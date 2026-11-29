@@ -74,6 +74,7 @@ function renderGame(){
   const view=activeIndex===3?'summary':activeIndex<guesses.length?'result':'question';
   $('#game-content').className='game-content is-'+view;$('#game-shell').dataset.view=view;$('#game-shell').dataset.tone=view==='question'?(window.CATEGORIES?.[activeDay.questions[activeIndex].category]?.tone||'coral'):'';
   $('.game-card')?.classList.remove('explaining','is-casi','casi-fresh');
+  if(view!=='summary'){clearInterval(summaryClock);$('#summary-extra')?.remove()}
   const detail={view,index:activeIndex,mode:activeDay.practice||activeDay.id===todayKey?'daily':'archive'};
   if(view==='summary'){renderSummary();detail.average=activeDay.questions.reduce((sum,q,i)=>sum+score(guesses[i],q.answer),0)/3}
   else if(view==='result')Object.assign(detail,renderResult(guesses));else renderQuestion();
@@ -264,12 +265,64 @@ addEventListener('resize',()=>{if($('#explain-panel.open'))placeExplain()});
 // Degradado abajo mientras quede texto por leer dentro de la hoja.
 function markMore(panel){panel.classList.toggle('more',panel.scrollTop+panel.clientHeight<panel.scrollHeight-6)}
 document.addEventListener('scroll',event=>{if(event.target.id==='explain-panel')markMore(event.target)},true);
+// Resumen del día (decisión 0132): una tarjeta con la puntuación, cómo le fue a todos y las tres preguntas, y debajo,
+// fuera de la tarjeta, el próximo reto, tus últimos 7 días con tus cifras y, al final, Plus. Inspirado en fermi.gg.
+let summaryClock=null;
+const dirArrow=(guess,answer)=>unanswered(guess)?'':guess<answer?'<span class="sum-dir" title="Te quedaste corto" aria-label="Te quedaste corto">↓</span>':guess>answer?'<span class="sum-dir" title="Te pasaste" aria-label="Te pasaste">↑</span>':'';
+const resultEmoji=value=>!Number.isFinite(value)?'⬜':value<1.1?'🎯':value<2?'🟩':value<5?'🟨':'🟥';
 function renderSummary(){const guesses=getGuesses(activeDay),scores=activeDay.questions.map((q,i)=>score(guesses[i],q.answer)),average=scores.reduce((a,b)=>a+b,0)/3;
   // Con alguna pregunta sin respuesta el día no tiene media: ni comparación, ni tarjeta para compartir, ni reto extra
   // (el servidor solo da por completado un día con sus tres cifras).
   const complete=Number.isFinite(average),official=!activeDay.practice;
-  $('#game-content').innerHTML=`<p class="result-question">${activeDay.name} · ${prettyDate(activeDay.date||activeDay.id)}</p><h2 id="game-title" class="sr-only">Tu resultado</h2><div class="daily-score-visual${complete||!official?'':' is-blank'}"><div id="daily-score-chart" aria-hidden="true"></div><div class="summary-score${complete?'':' is-blank'}">${complete?format(average)+'×':'Sin media'}</div></div><p class="daily-population-caption" id="daily-score-caption" aria-live="polite">${complete?'Consultando las puntuaciones del día…':'Dejaste alguna pregunta sin responder: este día no tiene distancia media y no cuenta para la racha, las ligas ni el premio del reto.'}</p><div class="summary-list">${activeDay.questions.map((q,i)=>`<button type="button" class="summary-row" data-review-index="${i}"><span>${q.title}</span><strong>${Number.isFinite(scores[i])?format(scores[i])+'×':'Sin respuesta'}</strong></button>`).join('')}</div><div class="summary-actions">${official&&complete?'<button class="game-primary" id="share-result" type="button">Compartir</button>':''}<button class="game-secondary" id="another-day" type="button">Volver al inicio</button></div>${!official||(complete&&activeDay.id===todayKey)?'<div data-plus-slot="daily"></div><div data-continue-slot="daily"></div>':''}${moreDaysMarkup(activeDay)}`;
+  const rows=activeDay.questions.map((q,i)=>`<button type="button" class="sum-row" data-review-index="${i}"><span class="sum-row-title">${q.title}</span><strong>${Number.isFinite(scores[i])?dirArrow(guesses[i],q.answer)+format(scores[i])+'×':'Sin respuesta'}</strong></button>`).join('');
+  $('#game-content').innerHTML=`<h2 id="game-title" class="sr-only">Tu resultado · ${activeDay.name} · ${prettyDate(activeDay.date||activeDay.id)}</h2>
+  <div class="sum-grid">
+    <section class="sum-score-col" aria-label="Tu puntuación">
+      <p class="sum-label">Puntuación</p>
+      <p class="sum-score${complete?'':' is-blank'}">${complete?format(average)+'×':'Sin media'}</p>
+      <p class="sum-rank" id="daily-score-rank" hidden></p>
+      ${complete||!official?'<p class="sum-label sum-label-chart">Cómo le fue a todos</p><div id="daily-score-chart" class="sum-chart" aria-hidden="true"></div>':''}
+      <p class="sum-caption" id="daily-score-caption" aria-live="polite">${complete?'Consultando las puntuaciones del día…':'Dejaste alguna pregunta sin responder: este día no tiene media y no cuenta para la racha, las ligas ni el premio.'}</p>
+    </section>
+    <section class="sum-q-col" aria-label="Tus tres preguntas">
+      <p class="sum-label">Preguntas</p>
+      <div class="sum-rows">${rows}</div>
+    </section>
+  </div>
+  ${official&&complete?'<div class="sum-actions"><button class="sum-share" id="share-result" type="button">Compartir</button><button class="sum-copy" id="copy-result" type="button">Copiar texto</button></div>':''}`;
+  renderSummaryExtra(complete);
   if(complete||!official)loadDailyDistribution(activeDay,guesses)}
+// Lo que va debajo de la tarjeta, en tarjetas blancas: próximo reto, tus últimos 7 días y tus cifras, y Plus al final.
+function renderSummaryExtra(complete){
+  clearInterval(summaryClock);$('#summary-extra')?.remove();
+  const extra=document.createElement('div');extra.id='summary-extra';extra.className='sum-extra';
+  const isToday=activeDay.id===todayKey,todayPending=currentDay&&!isToday&&getGuesses(currentDay).length<3;
+  const next=activeDay.practice?'<section class="sum-card"><p class="sum-label">Práctica extra</p><p class="sum-note">No cambia el reto oficial, la racha, las ligas ni los premios diarios.</p></section>'
+    :`<section class="sum-card sum-next"><div><p class="sum-label">${todayPending?'Reto de hoy':'Próximo reto'}</p>${todayPending?`<p class="sum-next-today">Nº ${editionNumber(todayKey)} · aún sin jugar</p>`:'<p class="sum-clock" id="summary-clock">--:--:--</p><p class="sum-note">Tres preguntas nuevas cada día a medianoche.</p>'}</div>
+      ${todayPending?`<button type="button" class="sum-dark" data-open-day="${todayKey}">Jugar el reto de hoy →</button>`:'<button type="button" class="sum-dark" id="more-calendar">Explorar el archivo →</button>'}</section>`;
+  const plus=(!activeDay.practice&&complete&&isToday)||activeDay.practice?'<section class="sum-card sum-plus"><div data-plus-slot="daily" data-compact="true"></div><div data-continue-slot="daily"></div></section>':'';
+  extra.innerHTML=`${next}${weekMarkup()}${plus}<button type="button" class="sum-home" id="another-day">Volver al inicio</button>`;
+  $('.game-card').after(extra);
+  const clock=$('#summary-clock');if(clock){const tick=()=>{if(!clock.isConnected){clearInterval(summaryClock);return}clock.textContent=untilMidnight()};tick();summaryClock=setInterval(tick,1000)}
+}
+// Horas, minutos y segundos hasta la medianoche de Madrid, cuando sale el reto siguiente.
+function untilMidnight(){const madrid=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Madrid'}));const left=Math.max(0,86400-(madrid.getHours()*3600+madrid.getMinutes()*60+madrid.getSeconds()));return [Math.floor(left/3600),Math.floor(left%3600/60),left%60].map(n=>String(n).padStart(2,'0')).join(':')}
+// Tus últimos 7 días (hasta hoy) y tus cifras de todos los retos jugados en este navegador.
+function weekMarkup(){
+  const all=archiveDays(),days=new Map(all.map(d=>[d.id,d])),base=new Date(todayKey+'T12:00:00Z'),label=new Intl.DateTimeFormat('es-ES',{weekday:'short',timeZone:'UTC'});
+  const cells=Array.from({length:7},(_,i)=>{const date=new Date(base);date.setUTCDate(base.getUTCDate()-6+i);const id=date.toISOString().slice(0,10),day=days.get(id),value=day?dayScore(day):null;
+    const text=value==null?'':value===Infinity?'—':format(value,1)+'×',name=label.format(date).replace('.','');
+    const cls=`sum-day${value!=null?' is-played':''}${id===activeDay.id?' is-current':''}`;
+    return day&&id!==activeDay.id?`<button type="button" class="${cls}" data-open-day="${id}" aria-label="${name}: ${value==null?'sin jugar':text}"><b>${text||'▸'}</b><small>${name}</small></button>`:`<div class="${cls}"><b>${text}</b><small>${name}</small></div>`});
+  const values=all.map(dayScore).filter(v=>v!=null),finite=values.filter(Number.isFinite);
+  const mean=finite.length?finite.reduce((a,b)=>a+b,0)/finite.length:null,best=finite.length?Math.min(...finite):null,streak=window.Progress?.streak?.()??0;
+  return `<section class="sum-card"><p class="sum-label">Tus últimos 7 días</p><div class="sum-week">${cells.join('')}</div>
+    <p class="sum-label">Tus cifras</p><dl class="sum-stats"><div><dd>${mean?format(mean)+'×':'—'}</dd><dt>Media</dt></div><div><dd>${streak}</dd><dt>Racha</dt></div><div><dd>${best?format(best)+'×':'—'}</dd><dt>Mejor día</dt></div><div><dd>${values.length}</dd><dt>Retos jugados</dt></div></dl></section>`;
+}
+// «Copiar texto»: el resultado sin destripar las respuestas, para pegarlo en cualquier chat.
+async function copyResult(){const guesses=getGuesses(activeDay),scores=activeDay.questions.map((q,i)=>score(guesses[i],q.answer)),average=scores.reduce((a,b)=>a+b,0)/3;
+  const text=`Faraday.gg Nº ${editionNumber(activeDay.id)} · ${format(average)}×\n${scores.map(resultEmoji).join('')} ${scores.map(s=>format(s)+'×').join(' · ')}\n${inviteUrl()}`;
+  try{await navigator.clipboard.writeText(text);showToast('Resultado copiado. Pégalo donde quieras.')}catch{showToast('No se ha podido copiar el resultado.')}}
 // «Otros días» (decisión 0021): el día anterior y el siguiente del archivo, con su estado, y el calendario completo en el menú.
 function moreDaysMarkup(day){if(day.practice)return '<p class="daily-population-caption">Práctica extra: no cambia el reto oficial, la racha, las ligas ni los premios diarios.</p>';
   const days=archiveDays(),i=days.findIndex(d=>d.id===day.id),prev=i>0?days[i-1]:null,next=i>=0&&i<days.length-1?days[i+1]:null;
@@ -487,7 +540,8 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menuOpen()&
 $('#game-content').addEventListener('submit',event=>{if(event.target.id==='guess-form')submitGuess(event)});
 $('#game-content').addEventListener('input',event=>{if(event.target.id!=='guess-input')return;if(!event.isComposing)formatEstimateInput(event.target);setDraft(clockKey(activeDay,activeIndex),event.target.value)});
 $('#game-content').addEventListener('beforeinput',event=>{const input=event.target;if(input.id!=='guess-input'||input.selectionStart!==input.selectionEnd)return;const cursor=input.selectionStart;if(event.inputType==='deleteContentBackward'&&input.value[cursor-1]==='.'){event.preventDefault();input.setRangeText('',Math.max(0,cursor-2),cursor,'end');formatEstimateInput(input)}else if(event.inputType==='deleteContentForward'&&input.value[cursor]==='.'){event.preventDefault();input.setRangeText('',cursor,cursor+2,'end');formatEstimateInput(input)}});
-$('#game-content').addEventListener('click',event=>{if($('.game-card.explaining')&&event.target.closest('.verdict,.ledger,.population')){toggleExplain(false);return}const id=event.target.closest('button')?.id;if(id==='workspace-toggle')toggleWorkspace($('#workspace-panel').hidden);if(id==='hint-toggle')askHint();if(id==='explain-toggle')toggleExplain();if(id==='explain-close')toggleExplain(false);if(id==='next-question'){activeIndex++;renderGame()}const back=event.target.closest('[data-open-step]');if(back){activeIndex=Number(back.dataset.openStep);renderGame()}if(id==='share-result')shareResult();if(id==='another-day')closeGame();if(id==='more-calendar')toggleMenu(true);const other=event.target.closest('[data-open-day]');if(other)openDate(other.dataset.openDay);});
+$('#game-content').addEventListener('click',event=>{if($('.game-card.explaining')&&event.target.closest('.verdict,.ledger,.population')){toggleExplain(false);return}const id=event.target.closest('button')?.id;if(id==='workspace-toggle')toggleWorkspace($('#workspace-panel').hidden);if(id==='hint-toggle')askHint();if(id==='explain-toggle')toggleExplain();if(id==='explain-close')toggleExplain(false);if(id==='next-question'){activeIndex++;renderGame()}const back=event.target.closest('[data-open-step]');if(back){activeIndex=Number(back.dataset.openStep);renderGame()}if(id==='share-result')shareResult();if(id==='copy-result')copyResult();if(id==='another-day')closeGame();if(id==='more-calendar')toggleMenu(true);const other=event.target.closest('[data-open-day]');if(other)openDate(other.dataset.openDay);});
+$('.game-stage').addEventListener('click',event=>{if(!event.target.closest('#summary-extra'))return;const id=event.target.closest('button')?.id;if(id==='another-day')closeGame();if(id==='more-calendar')toggleMenu(true);const other=event.target.closest('[data-open-day]');if(other)openDate(other.dataset.openDay)});
 $('#game-steps').addEventListener('click',event=>{const step=event.target.closest('[data-step]');if(step&&!step.disabled){activeIndex=Number(step.dataset.step);renderGame()}});
 
 $('#game-content').addEventListener('click',event=>{const review=event.target.closest('[data-review-index]');if(review){activeIndex=Number(review.dataset.reviewIndex);renderGame()}});
