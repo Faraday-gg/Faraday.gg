@@ -1086,8 +1086,21 @@ button.sum-day{cursor:pointer}button.sum-day:hover b{transform:translateY(-2px);
 .sum-stats div{display:flex;flex-direction:column;gap:6px}
 .sum-stats dt{color:var(--muted);font:700 11px/1 var(--font);letter-spacing:.06em;text-transform:uppercase}
 .sum-stats dd{margin:0;font:700 30px/1 var(--display);letter-spacing:-.03em}
-.sum-plus{padding:6px 10px;background:transparent;box-shadow:none}
-.sum-plus .plus-offer{margin-top:0}
+/* Plus en el resumen: una franja oscura y baja, distinta de la tarjeta amarilla del resultado (decisión 0132). */
+#summary-extra .sum-plus{display:grid;gap:10px;padding:0;background:transparent;box-shadow:none}
+#summary-extra .sum-plus .plus-offer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 18px;margin:0;padding:16px 20px;border:0;border-radius:18px;background:var(--ink);color:var(--paper);box-shadow:none}
+#summary-extra .sum-plus .plus-offer-badge{grid-column:1;justify-self:start;padding:3px 8px;border:1px solid #ffdb7088;border-radius:999px;color:var(--yellow);font-size:10px}
+#summary-extra .sum-plus .plus-offer h4{grid-column:1;margin:4px 0 0;color:var(--paper);font-size:17px;line-height:1.2}
+#summary-extra .sum-plus .plus-offer-benefits{grid-column:1;margin:0;color:#d8d3c8;font-size:12.5px;line-height:1.35}
+#summary-extra .sum-plus .plus-offer-description,#summary-extra .sum-plus .plus-offer-note{display:none}
+#summary-extra .sum-plus .plus-offer-action{grid-column:2;grid-row:1/span 3;width:auto;min-height:40px;padding:0 18px;gap:10px;border:0;background:var(--yellow);color:var(--ink);font-size:13px}
+#summary-extra .sum-plus .plus-offer-action:hover{background:#ffe9a8}
+#summary-extra .sum-plus .continue-offer{margin:0;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:transparent}
+#summary-extra .sum-plus .continue-offer h4{margin:0 0 8px;font-size:13px}
+#summary-extra .sum-plus .continue-offer button{min-height:38px;font-size:13px}
+#summary-extra .sum-plus .continue-offer p{margin:6px 0 0;font-size:11.5px}
+#summary-extra .sum-plus .continue-offer small{display:none}
+@media(max-width:640px){#summary-extra .sum-plus .plus-offer{grid-template-columns:minmax(0,1fr)}#summary-extra .sum-plus .plus-offer-action{grid-column:1;grid-row:auto;justify-content:space-between;width:100%;margin-top:8px}}
 .sum-plus:not(:has(*:not(:empty))){display:none}
 .sum-home{justify-self:center;padding:8px 14px;border:0;background:none;color:var(--muted);font:700 14px var(--font);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 @keyframes sum-pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}

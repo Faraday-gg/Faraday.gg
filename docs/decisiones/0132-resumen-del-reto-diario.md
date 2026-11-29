@@ -22,7 +22,7 @@ Misma estructura que fermi.gg, con el estilo de Faraday:
   - «Jugar el reto de hoy», solo si se está repasando otro día y el de hoy sigue pendiente. No hay cuenta atrás hasta el siguiente reto: Luis no la quiere.
   - «Tus últimos 7 días», con la media de cada día (se puede abrir cada uno) y el enlace «Explorar el archivo».
   - «Tus cifras»: media, mejor día, racha y retos jugados.
-- **Plus y la continuación con anuncios, al final** y con la oferta en versión compacta; siguen apareciendo solo tras el reto de hoy completo, como antes.
+- **Plus y la continuación con anuncios, al final.** Plus es una franja oscura y baja, con el título, una línea de ventajas y el botón amarillo «Descubrir Plus»: no puede confundirse con la tarjeta amarilla del resultado. Siguen apareciendo solo tras el reto de hoy completo, como antes.
 - «Volver al inicio» pasa a un enlace al pie; «Seguir jugando» (día anterior y siguiente) lo sustituyen los 7 días y el archivo.
 - En el resumen no se ve el avatar, para que la tarjeta respire.
 
