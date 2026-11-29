@@ -74,18 +74,18 @@ try{
   clock+=RULES.introMs;
   a=await duel('estado',ana,{id});
   assert.equal(a.data.phase,'question');assert.equal(a.data.round.deadline-a.data.round.startsAt,RULES.roundMs);assert.equal(a.data.round.rushed,false);
-  assert.deepEqual([RULES.roundMs,RULES.rushMs],[60000,20000],'Tiempos del duelo de estimación');
+  assert.deepEqual([RULES.roundMs,RULES.rushMs],[120000,45000],'Tiempos del duelo de estimación');
   // El navegador pinta el reloj con lo que dice la vista: el juego y sus tiempos.
-  assert.equal(a.data.game,'estimacion');assert.deepEqual(a.data.rules,{roundMs:60000,rushMs:20000,revealMs:RULES.revealMs,maxRounds:10});
+  assert.equal(a.data.game,'estimacion');assert.deepEqual(a.data.rules,{roundMs:120000,rushMs:45000,revealMs:RULES.revealMs,maxRounds:10});
   assert(!('explain' in a.data.round)&&!('answer' in a.data.round)&&!('answer' in a.data.round.question)&&!('guesses' in a.data.round),'La cifra real no viaja durante la pregunta');
   const real=answers.get(a.data.round.question.id);assert(real>0);
 
-  // Ana responde a los 20 s: a Luis le quedan otros 20 s y sabe que Ana ha respondido, pero no qué.
-  clock+=20000;
+  // Ana responde cuando solo quedan 20 s de los 2 min: a Luis le dan 45 s nuevos (el plazo se alarga) y sabe que Ana ha respondido, pero no qué.
+  clock+=RULES.roundMs-20000;
   a=await duel('responder',ana,{id,guess:real*2});
   assert.equal(a.data.round.yourGuess,real*2);assert.deepEqual(a.data.round.answered,[true,false]);
   b=await duel('estado',luis,{id});
-  assert.equal(b.data.round.rushed,true);assert.equal(b.data.round.deadline,clock+RULES.rushMs);assert.equal(b.data.round.yourGuess,null);assert(!('guesses' in b.data.round));
+  assert.equal(b.data.round.rushed,true);assert.equal(b.data.round.deadline,clock+RULES.rushMs);assert(b.data.round.deadline>a.data.round.startsAt+RULES.roundMs,'Con poco tiempo restante, el rival recibe 45 s completos');assert.equal(b.data.round.yourGuess,null);assert(!('guesses' in b.data.round));
   assert.equal((await duel('responder',ana,{id,guess:real})).data.round.yourGuess,real*2,'La primera respuesta es la que vale');
 
   // Luis no responde: al acabar el tiempo pierde tantos puntos de vida como puntos sacó Ana.

@@ -134,6 +134,7 @@ Registro de decisiones tomadas. Cada una en un archivo numerado `NNNN-titulo-bre
 | [0128](0128-chat-del-lobby-en-todos-los-juegos.md) | Chat público del lobby, también dentro de los juegos, con filtro básico, límites y silenciar | Sin uso (depende del lobby) | 2026-11-27 |
 | [0129](0129-celebraciones-emotes-y-amigos-con-avatar.md) | Celebraciones y emotes como categorías del armario con filtros, y amigos en línea y desconectados con avatar | Prototipo | 2026-11-27 |
 | [0130](0130-reto-diario-boton-principal.md) | El reto diario, botón principal de la portada: botón coral con el ≈ bajo el avatar | Implementada | 2026-11-29 |
+| [0131](0131-duelos-2-minutos-y-45-segundos-al-responder.md) | Duelos de estimación: 2 min por pregunta y 45 s completos para el rival al responder el primero | Prototipo | 2026-11-29 |
 
 ## Plantilla
 
