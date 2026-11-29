@@ -100,7 +100,9 @@ async function loadDailyDistribution(day,guesses){
     const response=await fetch('/api/daily-scores',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({date:day.id,player}),signal:AbortSignal.timeout(8000)});if(!response.ok)throw Error('Sin comparación');
     const data=await response.json();if(!chart.isConnected)return;
     chart.innerHTML=dailyScoreSvg(data);
-    caption.textContent=data.count?`Tu posición entre ${format(data.count)} ${data.count===1?'participante que ha':'participantes que han'} completado este día.${data.count>=5?` Tu puntuación es mejor que el ${data.closerPercent}% de esta muestra.`:' La muestra aún es pequeña.'}`:'Tu marcador ya está situado. La distribución aparecerá cuando otros jugadores completen las tres preguntas.';
+    // El puesto va en una etiqueta junto a la puntuación (decisión 0132); el texto de debajo solo dice cuántos han jugado.
+    const rank=document.getElementById('daily-score-rank');if(rank&&data.count>=5){rank.textContent='Mejor que el '+data.closerPercent+' %';rank.hidden=false}
+    caption.textContent=data.count?`${format(data.count)} ${data.count===1?'persona ha':'personas han'} completado este reto${data.count<5?' · la muestra aún es pequeña':''}.`:'Eres de los primeros: la comparación aparecerá cuando más gente complete el reto.';
   }catch{if(caption.isConnected)caption.textContent='No se ha podido consultar la distribución diaria. Tu puntuación está guardada.'}
 }
 function dailyScoreSvg(data){

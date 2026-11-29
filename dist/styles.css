@@ -1039,3 +1039,78 @@ body.lightbox-open{overflow:hidden}
 .question-away-back{flex:none;border:1.5px solid currentColor;border-radius:30px;background:none;color:inherit;padding:6px 12px;font:700 13px var(--font);cursor:pointer}
 .question-away-back:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 @media(max-width:480px){.question-away .round-timer-bar{display:none}.question-away .question-timer{display:flex;justify-content:flex-end}}
+
+/* Resumen del día (decisión 0132): tarjeta con puntuación, gráfico y preguntas; debajo, tarjetas blancas. */
+.game-shell[data-view=summary] .game-card{width:min(680px,100%)}
+.game-shell[data-view=summary] .game-avatar{display:none}
+.sum-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;margin-top:6px}
+.sum-label{margin:0 0 8px;color:var(--g-muted);font:800 11px/1 var(--font);letter-spacing:.09em;text-transform:uppercase}
+.sum-score{margin:0;font:700 clamp(64px,10vw,104px)/.95 var(--display);letter-spacing:-.06em;color:var(--g-fg);font-variant-numeric:tabular-nums lining-nums;animation:sum-pop .6s cubic-bezier(.34,1.56,.64,1) both}
+.sum-score.is-blank{font-size:clamp(40px,7vw,56px);letter-spacing:-.04em}
+.sum-rank{display:inline-block;margin:12px 0 0;padding:6px 12px;border-radius:999px;background:var(--g-fg);color:var(--g-bg);font:800 12px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;animation:sum-pop .5s .25s cubic-bezier(.34,1.56,.64,1) both}
+.sum-rank[hidden]{display:none}
+.sum-label-chart{margin-top:22px}
+.sum-chart{min-height:118px}
+.sum-chart .daily-distribution-svg{max-height:160px}
+.sum-caption{margin:6px 0 0;color:var(--g-muted);font-size:12.5px;line-height:1.45}
+.sum-rows{display:grid}
+.sum-row{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:8px 2px;border:0;border-bottom:1px solid var(--g-line);background:transparent;color:var(--g-fg);text-align:left;cursor:pointer;font:600 12.5px/1.3 var(--font)}
+.sum-row-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.sum-row:first-child{padding-top:2px}
+.sum-row:hover .sum-row-title{text-decoration:underline;text-underline-offset:3px}
+.sum-row strong{flex:none;font:700 15px/1.2 var(--num,var(--display));font-variant-numeric:tabular-nums;white-space:nowrap}
+.sum-dir{margin-right:3px;font-size:14px;opacity:.7}
+.sum-actions{display:flex;gap:10px;margin-top:26px}
+.sum-share,.sum-copy{min-height:46px;padding:0 24px;border-radius:999px;font:800 13px/1 var(--font);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:transform .15s}
+.sum-share{border:0;background:var(--g-fg);color:var(--g-bg)}
+.sum-copy{border:1.5px solid var(--g-fg);background:transparent;color:var(--g-fg)}
+.sum-share:hover,.sum-copy:hover{transform:translateY(-1px)}
+.sum-extra{display:grid;gap:14px;width:min(680px,100%);margin:16px auto 32px}
+.sum-card{padding:22px 26px;border-radius:22px;background:var(--paper);color:var(--ink);box-shadow:0 1px 2px #20263014,0 14px 30px -20px #20263055}
+.sum-card .sum-label{color:var(--muted)}
+.sum-next{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.sum-clock{margin:0;font:700 clamp(36px,6vw,48px)/1 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.sum-next-today{margin:0;font:700 22px/1.2 var(--display)}
+.sum-note{margin:6px 0 0;color:var(--muted);font-size:13px}
+.sum-dark{min-height:46px;padding:0 22px;border:0;border-radius:999px;background:var(--ink);color:var(--yellow);font:800 13px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.sum-card-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.sum-link{padding:0;border:0;background:none;color:var(--ink);font:700 13px var(--font);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.sum-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:22px}
+.sum-day{display:grid;gap:6px;justify-items:center;padding:0;border:0;background:none;color:var(--ink);font:inherit}
+.sum-day b{display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:12px;background:#efebe2;font:700 clamp(11px,2.6vw,15px)/1 var(--display);color:var(--muted)}
+.sum-day.is-played b{background:#ffe9a8;color:var(--ink)}
+.sum-day.is-current b{background:var(--yellow);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+button.sum-day{cursor:pointer}button.sum-day:hover b{transform:translateY(-2px);transition:transform .15s}
+.sum-day small{color:var(--muted);font:700 10px/1 var(--font);letter-spacing:.06em;text-transform:uppercase}
+.sum-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin:0}
+.sum-stats div{display:flex;flex-direction:column;gap:6px}
+.sum-stats dt{color:var(--muted);font:700 11px/1 var(--font);letter-spacing:.06em;text-transform:uppercase}
+.sum-stats dd{margin:0;font:700 30px/1 var(--display);letter-spacing:-.03em}
+/* Plus en el resumen: una franja oscura y baja, distinta de la tarjeta amarilla del resultado (decisión 0132). */
+#summary-extra .sum-plus{display:grid;gap:10px;padding:0;background:transparent;box-shadow:none}
+#summary-extra .sum-plus .plus-offer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 18px;margin:0;padding:16px 20px;border:0;border-radius:18px;background:var(--ink);color:var(--paper);box-shadow:none}
+#summary-extra .sum-plus .plus-offer-badge{grid-column:1;justify-self:start;padding:3px 8px;border:1px solid #ffdb7088;border-radius:999px;color:var(--yellow);font-size:10px}
+#summary-extra .sum-plus .plus-offer h4{grid-column:1;margin:4px 0 0;color:var(--paper);font-size:17px;line-height:1.2}
+#summary-extra .sum-plus .plus-offer-benefits{grid-column:1;margin:0;color:#d8d3c8;font-size:12.5px;line-height:1.35}
+#summary-extra .sum-plus .plus-offer-description,#summary-extra .sum-plus .plus-offer-note{display:none}
+#summary-extra .sum-plus .plus-offer-action{grid-column:2;grid-row:1/span 3;width:auto;min-height:40px;padding:0 18px;gap:10px;border:0;background:var(--yellow);color:var(--ink);font-size:13px}
+#summary-extra .sum-plus .plus-offer-action:hover{background:#ffe9a8}
+#summary-extra .sum-plus .continue-offer{margin:0;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:transparent}
+#summary-extra .sum-plus .continue-offer h4{margin:0 0 8px;font-size:13px}
+#summary-extra .sum-plus .continue-offer button{min-height:38px;font-size:13px}
+#summary-extra .sum-plus .continue-offer p{margin:6px 0 0;font-size:11.5px}
+#summary-extra .sum-plus .continue-offer small{display:none}
+@media(max-width:640px){#summary-extra .sum-plus .plus-offer{grid-template-columns:minmax(0,1fr)}#summary-extra .sum-plus .plus-offer-action{grid-column:1;grid-row:auto;justify-content:space-between;width:100%;margin-top:8px}}
+.sum-plus:not(:has(*:not(:empty))){display:none}
+.sum-home{justify-self:center;padding:8px 14px;border:0;background:none;color:var(--muted);font:700 14px var(--font);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@keyframes sum-pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+@media(max-width:640px){
+  .sum-grid{grid-template-columns:minmax(0,1fr);gap:22px}
+  .sum-actions>*{flex:1;padding:0 12px}
+  .sum-card{padding:18px}
+  .sum-extra{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.sum-score,.sum-rank{animation:none}}
+.game-shell[data-view=summary] .game-stage{flex-direction:column;align-items:center;justify-content:flex-start}
+.sum-chart#daily-score-chart{position:static;inset:auto;z-index:auto;display:block}
+#game-shell[data-view=summary] .game-card{margin-top:0}
