@@ -41,8 +41,8 @@ const samples={};
 try{
   // Tiempos (contrato del equipo): ni tan largos que dé tiempo a buscarlo, ni tan cortos que no dé tiempo a responder.
   assert.deepEqual(GAME_IDS,['estimacion','ascension','traza','archivo']);
-  assert.deepEqual(GAME_IDS.map(id=>[GAME_RULES[id].roundMs,GAME_RULES[id].rushMs]),[[60000,20000],[25000,10000],[45000,15000],[45000,15000]]);
-  assert.deepEqual([RULES.roundMs,RULES.rushMs],[60000,20000],'RULES son los tiempos del duelo de estimación');
+  assert.deepEqual(GAME_IDS.map(id=>[GAME_RULES[id].roundMs,GAME_RULES[id].rushMs]),[[120000,45000],[25000,10000],[45000,15000],[45000,15000]]);
+  assert.deepEqual([RULES.roundMs,RULES.rushMs],[120000,45000],'RULES son los tiempos del duelo de estimación');
   for(const id of GAME_IDS){const rules=GAME_RULES[id];assert(rules.bot[0]+rules.bot[1]+rules.rushMs<rules.roundMs,`El bot de ${id} responde con tiempo para que quede entero el plazo recortado`);assert(rules.rushMs<rules.roundMs&&rules.maxRounds>=5&&rules.maxRounds<=10)}
   assert.equal(gameId(undefined),'estimacion');assert.equal(gameId('traza'),'traza');assert.equal(gameId('ajedrez'),null);assert.equal(gameId(7),null);
   assert.deepEqual([1,2,3,4,5].map(r=>scaledMultiplier(r,5)),[.2,.4,.8,1.25,2],'Con cinco rondas el daño de la práctica sube más deprisa');
@@ -65,7 +65,7 @@ try{
   assert.deepEqual(a.data.rules,{roundMs:25000,rushMs:10000,revealMs:GAME_RULES.ascension.revealMs,maxRounds:7});
   let b=await call('buscar',luis,{name:'Luis'});
   assert.notEqual(b.data.id,a.data.id,'Quien busca estimación no entra en un duelo de Ascensión');assert.equal(b.data.game,'estimacion');
-  assert.deepEqual(b.data.rules,{roundMs:60000,rushMs:20000,revealMs:RULES.revealMs,maxRounds:10});
+  assert.deepEqual(b.data.rules,{roundMs:120000,rushMs:45000,revealMs:RULES.revealMs,maxRounds:10});
   let c=await call('buscar',eva,{name:'Eva',game:'traza'});
   assert.notEqual(c.data.id,a.data.id);assert.equal(c.data.game,'traza');
   await call('salir',luis,{id:b.data.id});await call('salir',eva,{id:c.data.id});
