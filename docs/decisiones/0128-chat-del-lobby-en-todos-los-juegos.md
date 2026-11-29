@@ -1,6 +1,6 @@
 # 0128. Chat público del lobby, también dentro de los juegos
 
-- **Estado:** prototipo para revisión
+- **Estado:** sin uso desde el 2026-11-29: depende del lobby, retirado de la portada (ver 0124).
 - **Fecha:** 2026-11-27
 - **Quién:** Luis, con Claude
 
