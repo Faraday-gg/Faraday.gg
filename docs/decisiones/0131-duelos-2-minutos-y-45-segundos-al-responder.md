@@ -1,4 +1,4 @@
-# 0130 · Duelos de estimación: 2 minutos y 45 segundos al responder
+# 0131 · Duelos de estimación: 2 minutos y 45 segundos al responder
 
 **Fecha:** 2026-11-29
 

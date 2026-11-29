@@ -189,6 +189,8 @@ Dos o tres jugadores responden a la vez la misma pregunta. Cada uno empieza con 
 
 ## Lobby, chat, voz y tiempos (rama `feat/lobby-social`)
 
+**El lobby y su chat están retirados de la portada desde el 29 de noviembre** (la portada vuelve a ser la de antes; el código del lobby sigue en el repositorio sin cargarse). Lo que sigue describe cómo funcionan si se vuelven a activar.
+
 Desde la rama `feat/lobby-social` (decisiones [0124](docs/decisiones/0124-lobby-publico-al-entrar.md) a [0129](docs/decisiones/0129-celebraciones-emotes-y-amigos-con-avatar.md)), la portada es un lobby público.
 
 - **Lobby.** `dist/lobby.js` dibuja la plaza en 3D (Three.js, la misma copia que el avatar) y sondea `POST /api/lobby` con la acción `pulso`: 1,5 s con actividad, 6 s en reposo, 8 s dentro de un juego (3 s con el chat abierto) y nada con la pestaña oculta. `lib/lobby.mjs` reparte a los jugadores en salas de 20, guarda una fila por jugador en `lobby_presence` y los mensajes y señales (retos, amistad) en `lobby_events`. Vale para invitados (cookie `faraday_jugador`) y para cuentas. Sin las tablas, la ruta responde 503 y la portada enseña el lobby en solitario.

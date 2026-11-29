@@ -227,8 +227,8 @@ html:has(.home-screen) { overflow: hidden; overscroll-behavior: none; }
   font-weight: 800;
 }
 .avatar-edit:hover { background: #ffe4d8; }
-.portal-chests { background: #ffdb70; font-size: 12px; white-space: nowrap; }
-.portal-chests:hover { background: #ffeaaa; }
+.portal-chests { border: 1.5px solid #ffdb7088; background: transparent; color: #ffe2a5; font-size: 12px; white-space: nowrap; }
+.portal-chests:hover { background: #ffdb7022; }
 .portal-chests[hidden], .daily-steps[hidden] { display: none; }
 
 .portal-modes { grid-area: play; min-height: 0; display: grid; grid-template-rows: auto minmax(0,1fr); gap: 8px; }
@@ -329,8 +329,8 @@ html:has(.home-screen) { overflow: hidden; overscroll-behavior: none; }
 .portal-plus .plus-offer h4 { font-size: clamp(21px,2.1vw,29px); margin: 7px 0 3px; }
 .portal-plus .plus-offer p { color: var(--portal-muted); font-size: 13px; margin-bottom: 9px; }
 .portal-plus .plus-offer .plus-offer-note { color: var(--portal-muted); }
-.portal-plus .plus-offer-action { padding: 7px 9px; min-height: 37px; border: 0; border-radius: 7px; background: #ffdb70; color: var(--ink); }
-.portal-plus .plus-offer-action:hover { background: #fff1ba; }
+.portal-plus .plus-offer-action { padding: 7px 9px; min-height: 37px; border: 1.5px solid #ffdb7088; border-radius: 7px; background: transparent; color: #ffe2a5; }
+.portal-plus .plus-offer-action:hover { background: #ffdb7022; }
 
 .portal-social { padding: 6px; border-radius: 13px; border: 1px solid var(--portal-border); background: var(--portal-panel); }
 .portal-social button { width: 100%; border: 0; border-radius: 7px; color: var(--portal-text); font-weight: 800; }
@@ -508,21 +508,64 @@ html:has(.home-screen) { overflow: hidden; overscroll-behavior: none; }
 /* Con sesión iniciada, la cuenta se abre desde el personaje (botón «Perfil» de su panel): fuera la inicial. */
 .home-header .home-account.is-signed { display: none; }
 
-/* ---------- Lobby en la portada (lobby.js; el resto de sus estilos está en lobby.css) ----------
-   Con el 3D en marcha, la plaza (.plaza-stage) ocupa toda la columna central: el avatar suelto y su órbita se
-   quitan, y el título y la zona intermedia dejan pasar los clics al lienzo. Sin 3D no cambia nada de lo anterior. */
-.portal-avatar.is-3d .portal-orbit, .portal-avatar.is-3d #home-avatar { display: none; }
-.portal-avatar.is-3d .portal-avatar-scene { z-index: 1; pointer-events: none; }
-.portal-avatar.is-3d h1 { pointer-events: none; text-shadow: 0 2px 16px #1b1e2c, 0 0 4px #1b1e2c; }
-/* Ampliado: la columna pasa a ocupar la ventana entera. Los modos y los diálogos se siguen abriendo por encima. */
-.portal-avatar.is-expanded {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  grid-template-rows: minmax(0,1fr);
-  padding: max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
-  background: #1b1e2c;
+/* Reto diario: el botón principal de la portada, bajo el avatar (decisión 0130). La tarjeta de la columna «Jugar»
+   se oculta para no repetirlo; sigue en el DOM porque app.js le pone el progreso. */
+#hero-play { display: none; }
+.portal-mode-grid { grid-template-rows: repeat(5,minmax(0,1fr)); }
+.portal-avatar { grid-template-rows: auto minmax(0,1fr) auto auto; }
+.portal-daily-cta {
+  z-index: 2;
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 4px 0 14px;
+  padding: 18px 40px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg,#ff8466,#ff6548);
+  color: #231923;
+  font: 700 clamp(22px,2vw,30px)/1 var(--display);
+  letter-spacing: -.035em;
+  box-shadow: 0 6px 0 #b9432f,0 20px 44px -12px #ff6548aa;
+  cursor: pointer;
+  animation: portal-daily-glow 2.6s ease-in-out infinite;
+  transition: transform .15s, box-shadow .15s;
 }
-.portal-avatar.is-expanded > h1, .portal-avatar.is-expanded > .portal-avatar-foot { display: none; }
-.portal-avatar.is-expanded .plaza-stage { border-radius: 0; }
-.portal-avatar.is-expanded .plaza-stage::before { height: 110px; }
+.portal-daily-cta:hover:not(:disabled) { transform: translateY(-2px); }
+.portal-daily-cta:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 #b9432f; }
+.portal-daily-cta:disabled { cursor: default; opacity: .6; animation: none; }
+.home .portal-daily-cta:focus-visible { outline: 3px solid #f9cf82; outline-offset: 4px; }
+.portal-daily-mark {
+  display: grid;
+  place-items: center;
+  width: 1.35em;
+  height: 1.35em;
+  border-radius: 50%;
+  background: #231923;
+  color: #ff8466;
+  font-size: .95em;
+}
+@keyframes portal-daily-glow {
+  0%,100% { box-shadow: 0 6px 0 #b9432f,0 20px 44px -12px #ff6548aa; }
+  50% { box-shadow: 0 6px 0 #b9432f,0 20px 62px -6px #ff6548dd; }
+}
+/* En una columna, la portada se desplaza: así el avatar y el botón no se aplastan. */
+@media (max-width: 960px) and (min-height: 530px), (max-width: 619px) {
+  html:has(.home-screen) { overflow: auto; }
+  .home-screen { height: auto; min-height: 100dvh; overflow: visible; }
+  .home-portal { grid-template-rows: auto auto auto auto; align-content: start; }
+  .portal-avatar-scene { min-height: 230px; }
+  .portal-mode-grid { grid-template-rows: repeat(3,58px); }
+  .portal-daily-cta { margin: 2px 0 10px; font-size: 24px; }
+}
+@media (max-width: 619px) {
+  .portal-avatar h1 { font-size: 28px; }
+}
+@media (max-height: 529px) and (min-width: 620px) {
+  .portal-daily-cta { margin: 2px 0 8px; padding: 11px 30px; font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portal-daily-cta { animation: none; transition: none; }
+}
