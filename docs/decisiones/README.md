@@ -133,6 +133,7 @@ Registro de decisiones tomadas. Cada una en un archivo numerado `NNNN-titulo-bre
 | [0127](0127-tiempo-limite-en-todos-los-modos.md) | Tiempo límite en todos los modos: 60 s en duelos, 90 s en el reto y 45 s en Traza y Archivo Vivo | Prototipo | 2026-11-27 |
 | [0128](0128-chat-del-lobby-en-todos-los-juegos.md) | Chat público del lobby, también dentro de los juegos, con filtro básico, límites y silenciar | Sin uso (depende del lobby) | 2026-11-27 |
 | [0129](0129-celebraciones-emotes-y-amigos-con-avatar.md) | Celebraciones y emotes como categorías del armario con filtros, y amigos en línea y desconectados con avatar | Prototipo | 2026-11-27 |
+| [0130](0130-reto-diario-boton-principal.md) | El reto diario, botón principal de la portada: botón coral con el ≈ bajo el avatar | Implementada | 2026-11-29 |
 
 ## Plantilla
 
