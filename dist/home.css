@@ -461,7 +461,8 @@ html:has(.home-screen) { overflow: hidden; overscroll-behavior: none; }
   #home-progress-note { font-size: 10px; }
 }
 
-@media (max-width: 350px) {
+/* Hasta 370 px la cabecera no cabe entera (en un ordenador, la barra de desplazamiento resta unos 15 px): versión compacta. */
+@media (max-width: 370px) {
   .home-header-inner { gap: 6px; }
   .home-header .home-actions { gap: 3px; }
   .home-header .home-brand { font-size: 18px; }
@@ -510,6 +511,8 @@ html:has(.home-screen) { overflow: hidden; overscroll-behavior: none; }
 
 /* Reto diario: el botón principal de la portada, bajo el avatar (decisión 0130). La tarjeta de la columna «Jugar»
    se oculta para no repetirlo; sigue en el DOM porque app.js le pone el progreso. */
+/* Una sola columna de ancho fijo: la cabecera no puede ensanchar la portada por encima de la ventana. */
+.home-screen { grid-template-columns: minmax(0,1fr); }
 #hero-play { display: none; }
 .portal-mode-grid { grid-template-rows: repeat(5,minmax(0,1fr)); }
 .portal-avatar { grid-template-rows: auto minmax(0,1fr) auto auto; }
