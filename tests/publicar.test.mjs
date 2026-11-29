@@ -14,7 +14,19 @@ function fakeSupabase(){
     if(url.pathname===`/storage/v1/object/list/${BUCKET}`)return Response.json([...objects].map(([name,data])=>({name,metadata:{eTag:`"${createHash('md5').update(data).digest('hex')}"`,size:data.length}})));
     if(url.pathname.startsWith(`/storage/v1/object/${BUCKET}/`)){assert.equal(headers.get('x-upsert'),'true');objects.set(decodeURIComponent(url.pathname.split('/').pop()),Buffer.from(init.body));return new Response('{}',{status:200})}
     const table={days,questions}[url.pathname.replace('/rest/v1/','')];if(!table)return new Response('{}',{status:404});
-    if(method==='GET'){const offset=Number(url.searchParams.get('offset')),limit=Number(url.searchParams.get('limit'));return Response.json(structuredClone([...table.values()].sort((a,b)=>a.id<b.id?-1:1).slice(offset,offset+limit)))}
+    if(method==='GET'){
+      const offset=Number(url.searchParams.get('offset')),limit=Number(url.searchParams.get('limit'));
+      const rows=structuredClone([...table.values()].sort((a,b)=>a.id<b.id?-1:1).slice(offset,offset+limit));
+      if(table===questions&&url.searchParams.get('select').includes('answers(')){
+        for(const row of rows)row.answers=answered.has(row.id)?[{question_id:row.id}]:[];
+      }
+      return Response.json(rows);
+    }
+    if(method==='PATCH'){
+      const id=url.searchParams.get('id').replace(/^eq\./,'');
+      table.set(id,{...table.get(id),...JSON.parse(init.body)});
+      return new Response(null,{status:204});
+    }
     if(method==='DELETE'){const id=url.searchParams.get('id').replace(/^eq\./,'');if(answered.has(id))return new Response('{"code":"23503"}',{status:409});table.delete(id);return new Response(null,{status:204})}
     assert.match(headers.get('prefer'),/resolution=merge-duplicates/);
     for(const row of JSON.parse(init.body)){
@@ -33,14 +45,14 @@ const content=buildContent(URL_BASE);
 // 1. Primera publicación: todo.
 let result=await run();
 // Archivo (92 jornadas) + piloto (7) + banco editorial (29). Fotos distintas: las del archivo y el piloto (solo el 15–20 % lleva) y las del banco.
-assert.deepEqual(result,{images:60,days:128,questions:384,replaced:[]});
-assert.equal(sb.questions.size,384);assert.equal(sb.objects.size,60);
+assert.deepEqual(result,{images:66,days:128,questions:384,replaced:[],generated:0});
+assert.equal(sb.questions.size,384);assert.equal(sb.objects.size,66);
 assert([...sb.questions.values()].every(q=>!q.content.image||q.content.image.src.startsWith(`${URL_BASE}/storage/v1/object/public/${BUCKET}/`)),'Las imágenes (cuando la pregunta lleva) apuntan a Storage');
-assert.equal(sb.days.get('2026-11-09').source,'piloto');assert.equal(sb.days.get('2026-12-14').source,'banco-editorial');
+assert.equal(sb.days.get('2026-11-09').source,'piloto');assert.equal(sb.days.get('2026-12-14').source,'piloto');
 
 // 2. Sin cambios: no escribe nada (aunque Postgres haya reordenado las claves de jsonb).
 sb.calls.length=0;result=await run();
-assert.deepEqual(result,{images:0,days:0,questions:0,replaced:[]});
+assert.deepEqual(result,{images:0,days:0,questions:0,replaced:[],generated:0});
 assert(sb.calls.every(c=>c.method==='GET'||c.path.startsWith('/storage/v1/object/list/')),'Solo lecturas');
 
 // 3. Prueba en seco: cuenta, pero no escribe.
@@ -48,7 +60,7 @@ sb.questions.get('piloto-v2-2').title='editado a mano';sb.calls.length=0;
 assert.equal((await run({dryRun:true})).questions,1);assert.equal(sb.questions.get('piloto-v2-2').title,'editado a mano');
 
 // 4. Lo que cambia se vuelve a publicar: una pregunta y una imagen.
-sb.objects.set('las-canteras.jpg',Buffer.from('otra imagen'));
+sb.objects.set([...sb.objects.keys()][0],Buffer.from('otra imagen'));
 result=await run();assert.equal(result.questions,1);assert.equal(result.images,1);
 assert.notEqual(sb.questions.get('piloto-v2-2').title,'editado a mano');
 
@@ -58,14 +70,35 @@ sb.questions.delete(slot.id);sb.questions.set(old.id,old);
 result=await run();assert.deepEqual(result.replaced,['pregunta-antigua']);
 assert(!sb.questions.has('pregunta-antigua')&&sb.questions.has(slot.id));
 
-// 6. …y si tiene respuestas, la publicación falla sin tocarla.
+// 6. Una pregunta jugada y un id reutilizado con otro objetivo se conservan.
 sb.questions.delete(slot.id);sb.questions.set(old.id,old);sb.answered.add(old.id);
-await assert.rejects(run(),/ya tiene respuestas/);assert(sb.questions.has('pregunta-antigua'));
+const reuse=content.questions[0],published={...sb.questions.get(reuse.id),answer:reuse.answer*2};
+published.content={...published.content,answer:published.answer};
+sb.questions.set(reuse.id,published);
+const sameScore=sb.questions.get('piloto-v2-2');
+sameScore.answer=Number(sameScore.answer.toPrecision(15));
+sameScore.title='explicación anterior';
+result=await run();
+assert.deepEqual(new Set(result.preserved),new Set([old.id,reuse.id]));
+assert(sb.questions.has(old.id)&&!sb.questions.has(slot.id));
+assert.equal(sb.questions.get(reuse.id).answer,published.answer);
+assert.equal(sb.questions.get('piloto-v2-2').answer,sameScore.answer);
+assert.notEqual(sb.questions.get('piloto-v2-2').title,'explicación anterior','Se aplica la corrección compatible');
+sb.questions.set(reuse.id,structuredClone(reuse));
 
-// 7. En Vercel solo publica en producción, y sin claves no bloquea el despliegue.
+// 7. Las jornadas generadas con OpenAI (source «ia») no se tocan: ni la jornada ni sus preguntas.
+sb.answered.clear();sb.questions.delete(old.id);await run();
+const iaDay='2026-12-14';sb.days.get(iaDay).source='ia';
+for(const q of [...sb.questions.values()])if(q.day_id===iaDay)sb.questions.delete(q.id);
+for(const position of [1,2,3])sb.questions.set(`ia-${iaDay}-${position}`,{id:`ia-${iaDay}-${position}`,day_id:iaDay,position,revision:1,title:'generada',unit:'u',answer:1,content:{}});
+result=await run();
+assert.deepEqual(result,{images:0,days:0,questions:0,replaced:[],generated:1});
+assert.equal(sb.days.get(iaDay).source,'ia');assert(sb.questions.has(`ia-${iaDay}-1`),'Las preguntas generadas siguen ahí');
+
+// 8. En Vercel solo publica en producción, y sin claves no bloquea el despliegue.
 const script=env=>spawnSync(process.execPath,['scripts/publicar-contenido.mjs','--vercel'],{env:{PATH:process.env.PATH,...env},encoding:'utf8'});
 let r=script({VERCEL_ENV:'preview',SUPABASE_URL:'http://127.0.0.1:9',SUPABASE_SECRET_KEY:KEY});assert.equal(r.status,0);assert.match(r.stdout,/solo se publica en producción/);
 r=script({VERCEL_ENV:'production'});assert.equal(r.status,0);assert.match(r.stderr,/faltan SUPABASE_URL o SUPABASE_SECRET_KEY/);
 r=script({VERCEL_ENV:'production',SUPABASE_URL:'http://127.0.0.1:9',SUPABASE_SECRET_KEY:KEY});assert.equal(r.status,1,'Si Supabase falla en producción, el despliegue falla');
 
-console.log('OK: publicación incremental (primera carga, sin cambios, prueba en seco, cambios, sustitución segura) y build de Vercel solo en producción.');
+console.log('OK: publicación incremental (primera carga, sin cambios, prueba en seco, cambios, sustitución segura, jornadas generadas intactas) y build de Vercel solo en producción.');

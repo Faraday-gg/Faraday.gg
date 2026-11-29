@@ -1,0 +1,177 @@
+{
+  "id": "2026-11-17",
+  "name": "Martes",
+  "theme": "Colibrí, trompa y muralla",
+  "questions": [
+    {
+      "id": "jornada-2026-11-17-1",
+      "revision": 1,
+      "verifiedAt": "2026-11-17",
+      "category": "historia",
+      "ambito": "latam",
+      "tag": "Colibrí XXL",
+      "title": "¿Cuántos colibríes de verdad, pico con cola, harían falta en fila para medir lo que el colibrí de Nazca?",
+      "detail": "Mide el dibujo de pico a cola y pon en fila colibríes imaginarios de 10 cm, uno tras otro. Que se queden quietos ya es otro problema.",
+      "unit": "colibríes",
+      "answer": 930,
+      "math": "La Agencia Peruana de Noticias Andina da 93 m de largo para el geoglifo. Usamos aves de 10 cm, es decir, 0,10 m. 93 ÷ 0,10 = 930.",
+      "referenceExpression": "93 ÷ 0,10",
+      "assumptions": "El tamaño de 10 cm lo fija el juego: no es una media de todas las especies. Comparamos de pico a cola y no la longitud del trazo continuo.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Agencia Peruana de Noticias Andina · Galería de las Líneas de Nasca",
+          "url": "https://andina.pe/agencia/galeria-las-lineas-nasca-cumplen-30-anos-como-patrimonio-historico-y-cultural-de-la-humanidad-24289.aspx",
+          "fact": "El pie de foto de la vista aérea del colibrí da al geoglifo 93 metros de largo."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2026-11-17-1.jpg",
+        "alt": "El colibrí de las líneas de Nazca visto desde el aire: el contorno del ave, con su largo pico y las alas abiertas, trazado sobre el desierto",
+        "credit": "Unukorno",
+        "url": "https://commons.wikimedia.org/wiki/File:Nazca_Lines_Hummingbird.jpg",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+      },
+      "reasoning": {
+        "heading": "Cuenta diez colibríes por cada metro",
+        "steps": [
+          "La fotografía aérea de Andina permite ver la figura entera y su pie da 93 m de largo. Esa cifra describe su tamaño, no lo que caminarías dibujando el contorno.",
+          "Cada pájaro del juego mide 10 cm. En 1 m caben diez sin huecos, así que en 93 m caben 93 grupos de diez.",
+          "Si en vez de 10 cm fueran de 12 cm, entrarían 775. Al hacer más largo cada pájaro necesitas menos para llegar hasta la cola del dibujo."
+        ]
+      },
+      "calc": {
+        "intro": "Comparamos el largo de pico a cola del geoglifo con el de un pájaro de 10 cm.",
+        "rows": [
+          {
+            "label": "Largo del geoglifo",
+            "value": "93 m",
+            "source": 1
+          },
+          {
+            "label": "Largo de cada colibrí",
+            "value": "÷ 0,10 m",
+            "assumed": true
+          }
+        ],
+        "result": "Colibríes"
+      }
+    },
+    {
+      "id": "jornada-2026-11-17-2",
+      "revision": 1,
+      "verifiedAt": "2026-11-17",
+      "category": "naturaleza",
+      "ambito": "mundial",
+      "tag": "Merienda de elefante",
+      "title": "¿Cuántas manzanas pesa lo que come un elefante africano en un día de mucha hambre?",
+      "detail": "Compara el extremo alto de un intervalo de alimentación diario de elefantes con manzanas medianas de 182 g de porción de referencia.",
+      "unit": "manzanas",
+      "answer": 824.1758241758242,
+      "math": "El zoológico da un intervalo de 75 a 150 kg diarios. Tomamos 150 kg = 150.000 g y dividimos por los 182 g que el USDA asigna a una manzana mediana: unas 824 porciones.",
+      "referenceExpression": "150000 ÷ 182",
+      "assumptions": "150 kg es el extremo alto del intervalo citado, no un máximo biológico. Comparamos masas; la dieta real incluye hierbas, hojas y corteza.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "San Diego Zoo Wildlife Alliance · Elephant",
+          "url": "https://animals.sandiegozoo.org/animals/elephant",
+          "fact": "El zoológico indica un consumo aproximado de 75 a 150 kg diarios de vegetación."
+        },
+        {
+          "title": "USDA · Consumer-Level Food Loss Estimates",
+          "url": "https://ers.usda.gov/sites/default/files/_laserfiche/publications/47570/8043_tb1927.pdf",
+          "fact": "Al convertir recuentos de manzanas medianas de 3 pulgadas de diámetro, el USDA supone 182 g por manzana."
+        }
+      ],
+      "reasoning": {
+        "heading": "El apetito marca el intervalo",
+        "steps": [
+          "El zoológico describe un intervalo para elefantes, no una ración fija. Escogemos el extremo alto, 150 kg, porque el enunciado pide un día de mucha hambre.",
+          "Con manzanas de 200 g harían falta cinco por kilo, o 750 en total. La porción de 182 g que usa el USDA pesa algo menos: por eso el resultado sube a unas 824.",
+          "Si el elefante comiera 75 kg, la mitad de la masa, también saldría la mitad de porciones: unas 412. El apetito tiene mucho más efecto que el redondeo."
+        ]
+      },
+      "calc": {
+        "intro": "Usamos el extremo alto del intervalo del zoológico y lo expresamos en porciones de manzana.",
+        "rows": [
+          {
+            "label": "Ración diaria en el extremo alto",
+            "value": "150 kg",
+            "source": 1
+          },
+          {
+            "label": "Gramos en un kilo",
+            "value": "× 1.000 g/kg"
+          },
+          {
+            "label": "Porción de una manzana mediana",
+            "value": "÷ 182 g",
+            "source": 2
+          }
+        ],
+        "result": "Manzanas"
+      }
+    },
+    {
+      "id": "jornada-2026-11-17-3",
+      "revision": 1,
+      "verifiedAt": "2026-11-17",
+      "category": "lugares",
+      "ambito": "latam",
+      "tag": "Abrazo amurallado",
+      "title": "¿Cuántas personas de la mano harían falta para abrazar las murallas de Cartagena de Indias?",
+      "detail": "El centro histórico de Cartagena (Colombia) está rodeado por 11 km de murallas de piedra. Pon gente en fila, de la mano y con los brazos estirados, a lo largo de todo el muro. Cada persona abarca 1,70 m. Bajo el sol del Caribe, con sombrero.",
+      "unit": "personas",
+      "answer": 6470.588235294118,
+      "math": "Las murallas miden 11 km = 11.000 m. Con los brazos extendidos, un adulto abarca más o menos lo que mide: tomamos 1,70 m por persona. 11.000 ÷ 1,70 ≈ 6.471 personas.",
+      "referenceExpression": "11000 ÷ 1,70",
+      "assumptions": "1,70 m entre las manos es un supuesto del juego, no una envergadura media medida en Cartagena. No consideramos huecos, curvas cerradas ni zonas sin acceso.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Colombia Travel · Las murallas de Cartagena",
+          "url": "https://colombia.travel/es/cartagena/las-murallas-de-cartagena",
+          "fact": "La oficina de promoción turística indica que se conservan 11 km del cordón amurallado."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2026-11-17-3.jpg",
+        "alt": "Un tramo de la muralla de piedra de Cartagena de Indias junto al mar Caribe, con una garita en la esquina y una persona caminando al lado",
+        "credit": "Bernard Gagnon",
+        "url": "https://commons.wikimedia.org/wiki/File:City_walls_of_Cartagena_01.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "reasoning": {
+        "heading": "Un kilómetro ya requiere cientos de brazos",
+        "steps": [
+          "Colombia Travel da 11 km de muralla conservada. Usamos esa longitud, no el perímetro geométrico de todo el centro histórico.",
+          "Con brazos extendidos de 1,70 m de punta a punta, unas 588 personas cubren 1.000 m. Multiplica por once y salen unas 6.470 personas.",
+          "Si cada participante abarcara 1,50 m, harían falta unas 7.330 personas. Una diferencia de solo 20 cm por persona se nota al repetirla miles de veces."
+        ]
+      },
+      "calc": {
+        "intro": "Repartimos los kilómetros de muralla conservada entre la distancia que cubre cada persona.",
+        "rows": [
+          {
+            "label": "Cordón amurallado conservado",
+            "value": "11 km",
+            "source": 1
+          },
+          {
+            "label": "Metros por kilómetro",
+            "value": "× 1.000 m/km"
+          },
+          {
+            "label": "Envergadura elegida",
+            "value": "÷ 1,70 m",
+            "assumed": true
+          }
+        ],
+        "result": "Personas"
+      }
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 // Archivo de retos (decisión 0016): un calendario por meses con la puntuación de cada día jugado y un «Reto sorpresa».
-// Se dibuja en la portada y en el menú del juego. Usa las variables globales de app.js (DAYS, todayKey, getGuesses…).
+// Se abre desde la portada y desde el menú del juego. Usa las variables globales de app.js (DAYS, todayKey, getGuesses…).
 const ARC_MONTH = new Intl.DateTimeFormat('es-ES',{month:'long',timeZone:'UTC'});
 const ARC_WEEKDAY = new Intl.DateTimeFormat('es-ES',{weekday:'long',timeZone:'UTC'});
 const ARC_DICE = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="7" fill="currentColor"/><g fill="var(--arc-pip,#202630)"><circle cx="10.5" cy="10.5" r="2.4"/><circle cx="21.5" cy="10.5" r="2.4"/><circle cx="16" cy="16" r="2.4"/><circle cx="10.5" cy="21.5" r="2.4"/><circle cx="21.5" cy="21.5" r="2.4"/></g></svg>';
@@ -14,8 +14,10 @@ function archiveDays(){
   return [...byId.values()].filter(day=>day.id<=todayKey).sort((a,b)=>a.id<b.id?-1:1);
 }
 // Puntuación media de un día jugado. Las jornadas antiguas llegan sin respuestas, así que se guarda al calcularla.
+// Un día con alguna pregunta sin respuesta (se agotó el tiempo, app.js) está jugado pero no tiene media: vale Infinity.
 function dayScore(day){
   const guesses=getGuesses(day);if(guesses.length!==3)return null;
+  if(guesses.some(unanswered))return Infinity;
   const key=`casi-casi:score:${day.id}`;
   if(day.questions?.every(q=>Number.isFinite(q.answer))){
     const value=day.questions.reduce((sum,q,i)=>sum+score(guesses[i],q.answer),0)/3;
@@ -24,7 +26,7 @@ function dayScore(day){
   }
   try{const saved=Number(localStorage.getItem(key));return saved>=1?saved:0}catch{return 0}
 }
-const shortTimes = (value) => value?new Intl.NumberFormat('es-ES',value<1000?{maximumFractionDigits:value<10?1:0}:{notation:'compact',maximumFractionDigits:0}).format(value).replace(/\s/g,' ')+'×':'✓';
+const shortTimes = (value) => value===Infinity?'—':value?new Intl.NumberFormat('es-ES',value<1000?{maximumFractionDigits:value<10?1:0}:{notation:'compact',maximumFractionDigits:0}).format(value).replace(/\s/g,' ')+'×':'✓';
 
 function createArchive(container,{compact=false}={}){
   const state={container,compact,month:monthKey(todayKey),visible:false,rolling:false,direction:0};
@@ -79,7 +81,7 @@ function renderArchive(state){
     if(!day){cells.push(`<span class="arc-cell arc-tile arc-off" style="--i:${i}"><span class="arc-n">${n}</span></span>`);continue}
     const value=dayScore(day),done=value!==null,today=id===todayKey;
     const dots=categoriesOf(day).map(key=>`<i class="cat-${window.CATEGORIES?.[key]?.color||'paper'}"></i>`).join('');
-    const label=`Reto número ${editionNumber(id)}, ${prettyDate(id)}${today?', el de hoy':''}${done?`, jugado: ${shortTimes(value)}`:', sin jugar'}`;
+    const label=`Reto número ${editionNumber(id)}, ${prettyDate(id)}${today?', el de hoy':''}${done?(value===Infinity?', jugado, con preguntas sin responder':`, jugado: ${shortTimes(value)}`):', sin jugar'}`;
     cells.push(`<button type="button" class="arc-cell arc-tile ${done?'arc-done':'arc-open'}${today?' arc-today':''}" data-date="${id}" style="--i:${i}" aria-label="${label}"><span class="arc-n">${n}</span>${done?`<b class="arc-score">${shortTimes(value)}</b>`:`<span class="arc-dots" aria-hidden="true">${dots}</span>`}${today?'<span class="arc-flag">Hoy</span>':''}</button>`);
   }
   const grid=$in('[data-arc-grid]');
@@ -98,6 +100,13 @@ function renderPeek(state,id){
   const kicker=id?(today?'El de hoy':done?'Ya jugado':'Por jugar'):'Te espera';
   peek.innerHTML=`<button type="button" class="arc-peek-card" data-date="${day.id}"><span class="arc-peek-kicker">${kicker} · Nº ${editionNumber(day.id)}</span><strong>${titleCase(ARC_WEEKDAY.format(new Date(day.id+'T12:00:00Z')))} ${prettyDate(day.id).replace(/ de \d{4}$/,'')}</strong><span class="arc-peek-theme">${day.theme||''}</span><span class="arc-peek-icons" aria-hidden="true">${icons(day,'cat-icon')}</span><span class="arc-peek-go">${done?`${shortTimes(value)} · Repasar`:'Jugar'} <span aria-hidden="true">→</span></span></button>`;
 }
+// Sonido de la ruleta (sound.js, mismo silencio y volumen que el resto del juego): un soplo al arrancar, un clic seco en
+// cada salto, que baja un poco de tono según se frena, y una campanilla al caer en el día elegido.
+const rouletteSound={
+  start(){const s=window.Sound;s?.noise(0,.32,{gain:.035,from:700,to:2600,q:.7,attack:.05})},
+  tick(n){const s=window.Sound;if(!s)return;const pitch=1750-n*38+Math.random()*60;s.noise(0,.03,{gain:.08,from:3800,q:5,attack:.002});s.tone(pitch,0,.045,{type:'triangle',gain:.035})},
+  land(){const s=window.Sound;if(!s)return;s.noise(0,.04,{gain:.07,from:2600,q:4,attack:.002});s.bell(1047,.03,.9,{gain:.05});s.bell(1568,.12,1.1,{gain:.04})}
+};
 function changeMonth(state,delta){state.direction=delta;state.month=shiftMonth(state.month,delta);renderArchive(state)}
 // «Reto sorpresa»: elige un día sin jugar, va a su mes y hace una ruleta por los días pendientes antes de abrirlo.
 function surprise(state){
@@ -113,9 +122,9 @@ function surprise(state){
   let hops=0,delay=55,last;
   const hop=()=>{
     last?.classList.remove('arc-hit');
-    if(hops>=14&&target){target.classList.add('arc-hit','arc-picked');renderPeek(state,pick.id);setTimeout(()=>{state.rolling=false;state.container.classList.remove('is-rolling');target.classList.remove('arc-hit','arc-picked');window.openArchiveDay?.(pick.id)},650);return}
-    last=tiles[Math.floor(Math.random()*tiles.length)];last?.classList.add('arc-hit');hops++;delay*=1.13;setTimeout(hop,delay);
+    if(hops>=14&&target){target.classList.add('arc-hit','arc-picked');rouletteSound.land();renderPeek(state,pick.id);setTimeout(()=>{state.rolling=false;state.container.classList.remove('is-rolling');target.classList.remove('arc-hit','arc-picked');window.openArchiveDay?.(pick.id)},650);return}
+    last=tiles[Math.floor(Math.random()*tiles.length)];last?.classList.add('arc-hit');rouletteSound.tick(hops);hops++;delay*=1.13;setTimeout(hop,delay);
   };
-  setTimeout(hop,280);
+  rouletteSound.start();setTimeout(hop,280);
 }
 function renderArchives(){archives.forEach(state=>{if(state.container.isConnected)renderArchive(state)})}

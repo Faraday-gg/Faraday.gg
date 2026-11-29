@@ -1,6 +1,6 @@
 # Casi Casi
 
-Juego diario de estimaciones en español (Faraday.gg): tres preguntas al día, cada una con su categoría e icono. El archivo empieza el 9 de agosto de 2026 (reto Nº 1) y se puede jugar cualquier día anterior.
+«Ponle cifra a tu intuición.» es el lema de Faraday.gg, un juego de preguntas y estimaciones en español. Juega tres preguntas nuevas cada día, compite en Duelos, dibuja en Traza la tendencia, busca respuestas poco comunes en Ascensión o adivina el año de una foto en [Archivo Vivo](docs/decisiones/0108-archivo-vivo.md). El archivo empieza el 9 de agosto de 2026 (reto Nº 1).
 
 ## Probar en local
 
@@ -27,7 +27,62 @@ node tests/community.test.mjs
 node tests/editorial.test.mjs
 node tests/vercel.test.mjs
 node tests/publicar.test.mjs
+node tests/generar.test.mjs
+node tests/duelos.test.mjs
+node tests/cofres.test.mjs
+node tests/casi.test.mjs
+node tests/auth.test.mjs
+node tests/ligas.test.mjs
+node tests/comunidad.test.mjs
+node tests/medallas.test.mjs
+node tests/estadisticas.test.mjs
+node tests/pistas.test.mjs
+node tests/celebraciones.test.mjs
+node tests/ascension.test.mjs
+node tests/ascension-api.test.mjs
+node tests/ascension-banco.test.mjs
+node tests/ascension-anuncios.test.mjs
+node tests/ascension-chart.test.mjs
+node tests/ascension-flight.test.mjs
 ```
+
+## Amigos y ligas
+
+Abre el icono de personas en la cabecera. Desde el panel puedes entrar en tus ligas y al Circuito de amigos. Con tu cuenta puedes activar un apodo social, copiar tu enlace de amistad y aceptar invitaciones. Tus amigos pueden ver tu presencia y la fecha en que jugaste recientemente si compartes actividad. El chat directo funciona entre amistades activas y conserva hasta 60 mensajes por conversación. El modo local con sesión simulada se prueba con `node tests/social.test.mjs`. Consulta la [decisión 0102](docs/decisiones/0102-portada-avatar-y-amigos.md).
+
+## Probar las celebraciones del avatar
+
+Abre el perfil → Armario y, en la barra de categorías, «Celebraciones» (la categoría «Emotes» tiene el catálogo de gestos y los favoritos de tu rueda del lobby, [decisión 0129](docs/decisiones/0129-celebraciones-emotes-y-amigos-con-avatar.md)). Elige un gesto para cada resultado en «Todos los modos» y usa «Ver» para probarlo con tu avatar. El selector de modalidad permite excepciones para reto diario, archivo, duelos de dos y tres, clasificatorias, Traza y Ascensión. Cada hueco puede heredar la elección general, recuperar el original o quedarse sin gesto. Se guarda automáticamente; al recargar conserva la configuración y, con cuenta, utiliza la sincronización del perfil.
+
+Para comprobar la herencia, elige Robot en «Todos los modos / ¡Casi casi!» y Dab en «Archivo / ¡Casi casi!»: el reto diario usa Robot y el archivo usa Dab. Los rivales de los duelos reciben la configuración al entrar en la partida. `node tests/celebraciones.test.mjs` comprueba los umbrales, la herencia, los datos inválidos y el catálogo. La venta de nuevos emotes sigue pendiente; consulta la [decisión 0096](docs/decisiones/0096-celebraciones-por-resultado.md). Ascensión utiliza esta misma selección con seis niveles propios.
+
+## Probar Ascensión
+
+Con `node preview-server.mjs`, abre «Ascensión» en la portada o en «Juega» del menú. Son siete categorías y 25 segundos por respuesta. La rareza editorial suma 10, 30, 60, 85 o 100 puntos y el propulsor recorre diez metros por punto. Un hallazgo «1 de un millón» vale 100 puntos y da 1.500 m de vuelo, incluidos 500 de impulso extra. Cada partida combina cuatro categorías familiares, dos de descubrimiento y una difícil, de siete temas distintos. Al menos un turno de descubrimiento cruza dos condiciones verificables. Las erratas claras se aceptan en el primer envío. Si hay varias coincidencias igual de cercanas, puedes reintentar mientras quede tiempo. Después de cada respuesta puedes descubrir ejemplos de otros niveles y consultar las fuentes.
+
+El vuelo llena la ventana desde la plataforma hasta el espacio. El avatar lleva un propulsor y la tarjeta permanece legible a su lado en escritorio y debajo en móvil. El sonido distingue la fuerza del vuelo y las rarezas. Puedes seguir a la pregunta siguiente durante el vuelo, saltarlo o repetirlo. Con movimiento reducido, ves directamente la posición alcanzada.
+
+La edición diaria cambia a medianoche de Madrid: termina antes. La clasificación usa solo primeras partidas diarias terminadas de la misma edición y entorno; las prácticas quedan fuera y se desbloquean al terminar: una por anuncio de prueba (primero de 15 segundos, siguientes de 60), sin límite diario, o sin anuncios con Plus. Retomar una práctica abierta no exige otro anuncio. El gráfico incluye barras reales, curva normal ajustada desde dos resultados ajenos distintos y marca de tu puntuación. Cerrar o recargar conserva el progreso en el servidor y el tiempo sigue corriendo. «Personalizar» abre el armario en Ascensión para elegir un gesto por nivel de puntuación. La ropa y los emotes no cambian los puntos.
+
+El banco propio contiene 3.570 respuestas en 57 categorías. Se distribuye únicamente en la función del servidor, fuera de `dist/`. Fuentes, licencias y reproducción editorial en [research/ascension-fuentes.md](research/ascension-fuentes.md). Las pruebas `ascension`, `ascension-api`, `ascension-banco`, `ascension-anuncios` y `ascension-chart` cubren reglas, reloj, concurrencia, HTTP, persistencia, catálogo, desbloqueo con anuncios y curva. En local se guarda en `ascension.json` junto a `ANSWERS_FILE`; Vercel usa la tabla privada `ascension_runs`, cuya [migración](docs/base-de-datos.md#ascension) ya está aplicada con autorización de Álvaro. No requiere nuevas variables ni dependencias.
+
+## Probar las ofertas de Plus
+
+El portal y el resumen de los duelos muestran el módulo común con el cupo real compartido entre 1v1, tres jugadores, clasificatorias y bot. Al agotarse, la oferta se destaca y permite abrir el plan desde el perfil. Traza reutiliza la tarjeta conservando el anuncio gratuito; el resumen del reto diario invita a explorar Plus y ofrece retos extra de práctica. El archivo sigue accesible gratis. No se cambian precios ni límites económicos; cada anuncio completado añade una partida al cupo de duelos.
+
+`node tests/plus-offers.test.mjs` comprueba el componente. Para cualquier nueva modalidad, tenga o no un límite, sigue [Modalidades y Plus](docs/modalidades-y-plus.md).
+
+## Probar anuncios para continuar
+
+Al agotar el cupo de duelos o terminar la diaria de Traza o del reto de estimación aparece «También puedes seguir gratis», junto a Plus. El primer anuncio de prueba de cada modalidad y día de Madrid dura 15 s; los siguientes, 60 s, sin límite de repeticiones. Cierra uno a medias: no desbloquea una partida ni incrementa el contador. Complétalo y continúa. Recarga una práctica pendiente: debe ofrecer retomarla sin otro anuncio. Plus permite acceder directamente. Las variantes de duelo comparten cupo y créditos, pero tienen contadores de duración independientes.
+
+El reto extra conserva el avatar, preguntas y explicaciones; no modifica el resultado oficial, faradios, experiencia, racha o misiones. Archivo y prácticas de Ascensión siguen gratuitos sin anuncios. Ejecuta `node tests/anuncios.test.mjs` y `node tests/continuaciones.test.mjs`. La [migración de continuación](supabase/migrations/20261119111409_anuncios_continuacion.sql) ya está aplicada en el Supabase compartido con autorización de Álvaro; las API de preprod están verificadas. Los anuncios son simulados: el proveedor real aún no está integrado.
+
+## Probar Traza la tendencia
+
+Con el mismo servidor local, abre «Traza la tendencia» en la portada o en «Juega» del menú lateral. El aviso «Dibuja el resto» marca el tramo pendiente. Arrastra el punto amarillo para empezar o reanudar el dibujo. La lectura junto al punto muestra periodo subrayado, estimación y unidad; una banda destaca la columna activa. El trazo amortigua el temblor fino del ratón sin impedir giros deliberados. Agarra la línea para ajustarla o usa el editor por fecha. Al revelar se dibuja primero el dato real y luego todos los trazos de los demás a la vez. Si todavía no hay otras respuestas se muestran 200 ejemplos marcados como simulados. Al terminar la diaria o cualquier partida extra, «Ver anuncio de prueba y jugar» desbloquea otras tres gráficas. La oferta de Faraday Plus destaca las partidas sin anuncios y mantiene visible la alternativa gratuita. Con cuenta, el resumen recoge entre 10 y 35 faradios por la diaria y, desde 2.700 puntos, un cofre Chispa como máximo por semana.
+
+Ejecuta `node tests/premios-traza.test.mjs` para comprobar los premios y sus reintentos. `node scripts/simular-traza.mjs` compara su efecto en la economía con escenarios sintéticos. Ejecuta `node tests/tendencias.test.mjs` para verificar las 108 gráficas de la rotación, los límites de pendiente, las partidas extra y las comparaciones. Las cuatro migraciones de [Traza la tendencia](docs/base-de-datos.md#traza-la-tendencia) están aplicadas y su API de Vercel responde correctamente.
 
 ## Despliegue: Vercel y Supabase
 
@@ -35,14 +90,17 @@ node tests/publicar.test.mjs
 - Las respuestas se guardan en Supabase (proyecto *Faraday Game*, Frankfurt), mediante su API REST y sin SDK. El esquema está en `supabase/migrations/` y se explica en [docs/base-de-datos.md](docs/base-de-datos.md). Hay un solo entorno: local con variables, Preview y producción escriben en la misma base de datos.
 - Variables en Vercel (Settings → Environment Variables): `SUPABASE_URL` y `SUPABASE_SECRET_KEY` (clave `sb_secret_...`, solo servidor).
 - Para probar en local contra Supabase: copia `.env.example` como `.env`, rellena la clave y arranca con `node --env-file=.env preview-server.mjs`.
+- Para ver la jornada que generaría OpenAI para mañana, sin guardar nada: añade `OPENAI_API_KEY` al `.env` y ejecuta `node --env-file=.env scripts/generar-jornada.mjs --prueba` ([decisión 0017](docs/decisiones/0017-jornada-diaria-generada-con-openai.md)).
 
 ## Contenido en Supabase
 
-Las jornadas, preguntas e imágenes se sirven desde Supabase. Se editan en `content/archivo/` (una jornada por archivo, del 9 de agosto al 8 de noviembre de 2026), `dist/questions.json` (piloto), `content-engine.mjs` y `dist/assets/`. Para añadir o revisar jornadas del archivo: `node research/foto-commons.mjs` busca y descarga fotos de Commons solo con licencia libre y `node research/validar-archivo.mjs DESDE HASTA` comprueba cada jornada. **No hay que publicarlas a mano**: al fusionar en `main`, el despliegue de producción de Vercel sube a Supabase solo lo que ha cambiado (`buildCommand` de `vercel.json`). Para revisar qué cambiaría o publicar sin esperar a Vercel:
+Las jornadas, preguntas e imágenes se sirven desde Supabase. Se editan en `content/archivo/` (una jornada por archivo, del 9 de agosto al 8 de noviembre de 2026), `dist/questions.json` (piloto), `content/jornadas/` (una jornada por archivo, del 16 de noviembre al 14 de diciembre; se validan con `node research/validar-jornadas.mjs DESDE HASTA`), `content-engine.mjs` y `dist/assets/`. Para añadir o revisar jornadas del archivo: `node research/foto-commons.mjs` busca y descarga fotos de Commons solo con licencia libre y `node research/validar-archivo.mjs DESDE HASTA` comprueba cada jornada. **No hay que publicarlas a mano**: al fusionar en `main`, el despliegue de producción de Vercel sube a Supabase solo lo que ha cambiado (`buildCommand` de `vercel.json`). Para revisar qué cambiaría o publicar sin esperar a Vercel:
 
 ```sh
 node --env-file=.env scripts/publicar-contenido.mjs --prueba
 ```
+
+Para comprobar las operaciones de referencia del banco en local, ejecuta `node research/auditar-preguntas.mjs`. Los resultados del cotejo y el criterio para contrastar las fuentes están en la [auditoría editorial](docs/mejoras/auditoria-preguntas.md).
 
 Detalle en [docs/base-de-datos.md](docs/base-de-datos.md).
 

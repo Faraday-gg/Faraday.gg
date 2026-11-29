@@ -4,14 +4,14 @@ Lee también [ARQUITECTURA.md](ARQUITECTURA.md), [README.md](README.md) y [docs/
 
 ## En una frase
 
-Todo cambio nace en una rama creada **desde `preprod`**, entra en `preprod` mediante una PR que abre el agente y pasa a `main` con otra PR. **El agente llega hasta la PR; el merge lo hace siempre Luis (`borgesinmas`).** Nadie trabaja ni sube cambios directamente a `main` ni a `preprod`.
+Todo cambio nace en una rama creada **desde `preprod`**. El agente abre y fusiona la PR hacia `preprod` cuando está lista y las comprobaciones pasan. Para publicar en `main` se usa otra PR con autorización explícita de cualquiera de los dos responsables. Nadie trabaja ni sube cambios directamente a `main` ni a `preprod`.
 
 ## Ramas
 
 | Rama | Para qué | Quién escribe en ella |
 |---|---|---|
-| `main` | Producción. Lo que hay aquí es lo que ve la gente. | Solo el propietario, al aceptar la PR `preprod` → `main`. |
-| `preprod` | Integración y pruebas. Rama por defecto del repositorio. | Solo el propietario, al aceptar PR de ramas de tarea. |
+| `main` | Producción. Lo que hay aquí es lo que ve la gente. | La PR `preprod` → `main` con autorización explícita de Luis o Álvaro. |
+| `preprod` | Integración y pruebas. Rama por defecto del repositorio. | Las PR de ramas de tarea que fusionan los responsables o sus agentes al pasar las comprobaciones. |
 | `feat/...` | Una funcionalidad nueva. | El agente que hace la tarea. |
 | `fix/...` | Una corrección. | El agente que hace la tarea. |
 
@@ -62,6 +62,13 @@ Reglas para agentes:
 - Conserva las atribuciones y licencias de las imágenes y las fuentes de cada pregunta.
 - Los cambios visuales se miran antes de entregarlos: arranca la app y comprueba la pantalla que has tocado.
 
+## Modalidades y suscripción
+
+- Toda modalidad nueva debe integrar el módulo común `dist/plus-offers.js` en un momento adecuado, como el resumen, y registrar su contexto; sigue [docs/modalidades-y-plus.md](docs/modalidades-y-plus.md). No copies tarjetas de suscripción por modalidad.
+- Si tiene cupo de partidas, edición diaria o continuación con anuncios, toma el límite y las ventajas de la respuesta del servidor. Si no tiene límite, usa una invitación general sin inventar bloqueos. No prometas que Plus elimina un límite si no está decidido e implementado. El precio y el paquete definitivo se acuerdan aparte.
+- Toda modalidad con continuación mediante anuncios debe usar `dist/continuations.js` y registrar su política en el servidor: primer anuncio completado por modalidad/día de 15 s y siguientes de 60 s en pruebas, sin máximo; Plus omite anuncios. Valida recibos y conserva los límites económicos. No añadas anuncios a modos que ya sean gratuitos sin límite. Sigue la misma guía.
+- Mantén la oferta fuera de las rondas activas, ocúltala a suscriptores y conserva la alternativa gratuita disponible. Los límites económicos y desbloqueos por nivel no se presentan como ventajas de pago.
+
 ## Comprobaciones antes de abrir la PR
 
 - Siempre que cambies el servidor, el contenido diario, las preguntas o el flujo de respuestas:
@@ -71,14 +78,66 @@ Reglas para agentes:
   node tests/editorial.test.mjs
   node tests/vercel.test.mjs
   node tests/publicar.test.mjs
+  node tests/generar.test.mjs
+  node tests/duelos.test.mjs
+  node tests/duelos-tres.test.mjs
+  node tests/celebraciones.test.mjs
+  node tests/ascension.test.mjs
+  node tests/ascension-api.test.mjs
+  node tests/ascension-banco.test.mjs
+  node tests/ascension-anuncios.test.mjs
+  node tests/ascension-chart.test.mjs
+  node tests/ascension-flight.test.mjs
+
+  node tests/anuncios.test.mjs
+  node tests/continuaciones.test.mjs
+  node tests/plus-offers.test.mjs
+  node tests/cofres.test.mjs
+  node tests/casi.test.mjs
+  node tests/auth.test.mjs
+  node tests/ligas.test.mjs
+  node tests/comunidad.test.mjs
+  node tests/social.test.mjs
+  node tests/lobby.test.mjs
+  node tests/chat-dock.test.mjs
+  node tests/voz.test.mjs
+  node tests/duelos-juegos.test.mjs
+  node tests/tiempos.test.mjs
+  node tests/referidos.test.mjs
+  node tests/medallas.test.mjs
+  node tests/estadisticas.test.mjs
+  node tests/pistas.test.mjs
+  node tests/rangos.test.mjs
+  node tests/apuestas.test.mjs
+  node tests/premios-traza.test.mjs
+  node tests/economia.test.mjs
+  node tests/premios.test.mjs
+  node tests/misiones.test.mjs
+  node tests/tienda.test.mjs
+  node tests/cofres-servidor.test.mjs
+  node tests/circuito-servidor.test.mjs
+  node tests/cierre.test.mjs
+  node tests/tope-diario.test.mjs
+  node tests/ediciones.test.mjs
+  node tests/sumideros.test.mjs
+  node tests/fundicion.test.mjs
+  node tests/acabados.test.mjs
+  node tests/mercado.test.mjs
+  node tests/intercambios.test.mjs
+  node tests/suscripcion.test.mjs
+  node tests/ganadas.test.mjs
+  node tests/stripe.test.mjs
+  node tests/ordenes.test.mjs
+  node tests/vitrina.test.mjs
+  node tests/tarjetas.test.mjs
   ```
 
 - Cambios de interfaz: `node preview-server.mjs`, abre la app en el navegador y revisa lo que has cambiado, también en ancho de móvil.
 - Si una comprobación falla, no abras la PR como lista: arréglalo o explícalo en la PR.
 
-## La pull request la abre el agente
+## El agente abre y fusiona la pull request
 
-Sube la rama y abre tú la PR, con la base en `preprod`. Usa la cuenta de GitHub del colaborador con el que trabajas (`gh auth status` para comprobarlo).
+Sube la rama y abre tú la PR, con la base en `preprod`. Usa la cuenta de GitHub del colaborador con el que trabajas (`gh auth status` para comprobarlo): `borgesinmas` (Luis) o `sistemavivacegroup` (Álvaro). **Nunca abras una PR con una cuenta de Yellow Glasses** (`*-yellowglasses`) ni con otra que no sea la del colaborador: en ese caso sube la rama y entrega el enlace de comparación (`https://github.com/Faraday-gg/Faraday.gg/compare/preprod...<rama>?expand=1`) con la descripción lista.
 
 ```bash
 git push -u origin feat/descripcion-breve
@@ -88,7 +147,8 @@ gh pr create --base preprod --head feat/descripcion-breve --title "Añade rankin
 - **Título:** igual que un buen commit, en español y diciendo qué cambia.
 - **Descripción:** rellena la plantilla [.github/pull_request_template.md](.github/pull_request_template.md): qué y por qué, cómo probarlo, comprobaciones con su resultado y riesgos o pendientes. Escríbela para alguien que no ha visto la conversación.
 - Si la tarea no está terminada, abre la PR como borrador (`--draft`) y dilo en la descripción.
-- No hagas merge de tu propia PR, no la cierres y no borres ramas sin que el propietario lo pida.
+- Cuando la PR hacia `preprod` esté lista, verifica que las comprobaciones se completaron con éxito y fusiónala automáticamente. Ambos responsables tienen la misma autoridad para este flujo. Respeta los controles obligatorios de GitHub.
+- Cierra PR o borra ramas solo si lo pide el responsable.
 
 ### Comentarios en la PR
 
@@ -101,11 +161,11 @@ El agente también mantiene la conversación de la PR:
 
 ## Paso a producción (`preprod` → `main`)
 
-Solo cuando el propietario lo pida:
+Solo cuando Luis o Álvaro autorice expresamente esa publicación.
 
 1. Revisa qué va a subir: `git diff --stat origin/main...origin/preprod`.
 2. Abre la PR `gh pr create --base main --head preprod`, con un resumen de todas las PR que incluye.
-3. El propietario la revisa y hace el merge. Si al fusionar entra algo que no se revisó, se avisa y se comprueba.
+3. Comprueba el contenido y el resultado de las comprobaciones. Fusiona la PR autorizada cuando esté lista. Si la rama incorpora más cambios durante el trabajo, comprueba de nuevo qué va a subir antes del merge.
 
 Las urgencias siguen el mismo camino (`fix/...` → `preprod` → `main`), solo que más rápido. Para deshacer algo ya fusionado se abre otra PR con el `git revert`; nunca se reescribe el historial de `main` ni de `preprod` con `push --force`.
 
@@ -116,7 +176,7 @@ Al terminar cada tarea, dile al colaborador, de forma clara:
 1. Qué se añadió o corrigió y cualquier decisión relevante.
 2. El nombre exacto de la rama `feat/...` o `fix/...`.
 3. Qué comprobaciones ejecutaste y su resultado.
-4. El enlace directo a la PR dirigida a `preprod`, para que el propietario la revise, la acepte y haga el merge.
+4. El enlace directo a la PR hacia `preprod` y el resultado del merge.
 
 Si no puedes subir la rama o abrir la PR (por ejemplo, porque no tienes sesión en GitHub), explica el impedimento y dale los comandos que faltan. Nunca afirmes que existe un enlace que no has comprobado.
 

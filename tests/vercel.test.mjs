@@ -49,6 +49,12 @@ function fakeSupabase(){
       const embed=/questions\(/.test(url.searchParams.get('select')||'');
       return Response.json(rows.map(d=>embed?{id:d.id,name:d.name,theme:d.theme,questions:[...tables.questions.values()].filter(q=>q.day_id===d.id).map(({id,position,content})=>({id,position,content}))}:{id:d.id}));
     }
+    if(init.method==='PATCH'&&name==='questions'){
+      const id=(url.searchParams.get('id')||'').replace(/^eq\./,''),row=table.get(id);if(!row)return new Response(null,{status:204});
+      const next={...row,...JSON.parse(init.body)},error=violation(name,next);if(error)return error;
+      table.set(id,next);return new Response(null,{status:204});
+    }
+    if(name==='questions'&&url.searchParams.has('day_id')){const day=url.searchParams.get('day_id').replace(/^eq\./,'');return Response.json([...table.values()].filter(q=>q.day_id===day).map(({id,position})=>({id,position})))}
     if(name==='questions'){const q=tables.questions.get((url.searchParams.get('id')||'').replace(/^eq\./,''));return Response.json(q?[{day_id:q.day_id}]:[])}
     if(url.searchParams.has('player_hash')){const player=url.searchParams.get('player_hash').replace(/^eq./,'');return Response.json([...table.values()].filter(r=>r.player_hash===player).map(({question_id,guess})=>({question_id,guess:Number(guess.toPrecision(15))})))}
     const ids=JSON.parse('['+url.searchParams.get('question_id').replace(/^in\.\(|\)$/g,'')+']');
@@ -134,11 +140,21 @@ try{
   assert.equal((await call('/api/answers',{method:'POST',body:'{no'})).status,400);
   assert.equal((await call('/api/answers')).status,405);
   assert.equal((await call('/api/no-existe')).status,404);
+  // /api/duelo admite hasta 16 KB (la voz de los duelos); las demás rutas siguen en 2 KB.
+  assert.notEqual((await call('/api/duelo',{method:'POST',body:{action:'no-existe',relleno:'x'.repeat(15000)}})).status,413);
+  assert.equal((await call('/api/duelo',{method:'POST',body:'x'.repeat(17000)})).status,413);
+  // Lobby: la reescritura lo lleva a la función; sin jugador, 401; y mientras sus tablas no existan en Supabase
+  // (migración 20261126120000 sin aplicar) responde 503 sin tumbar nada más.
+  assert.equal((await call('/api/lobby',{method:'POST',body:{action:'pulso'}})).status,401);
+  assert.equal((await call('/api/lobby',{method:'POST',body:{action:'pulso'},cookie:'faraday_jugador='+first,origin:'https://otro.test'})).status,403);
+  const lobby=await call('/api/lobby',{method:'POST',body:{action:'pulso',name:'Ana'},cookie:'faraday_jugador='+first});
+  assert.equal(lobby.status,503);assert.deepEqual(lobby.data,{error:'El lobby no está disponible ahora mismo.'});
+  assert.equal((await call('/api/calendar')).status,200);
 
   // Respuestas guardadas con el jugador anonimizado; jornadas y preguntas publicadas una sola vez.
   assert.equal(supabase.tables.answers.size,9,'3 + 1 + 3 + 1 + 1 respuestas válidas');
   assert([...supabase.tables.answers.values()].every(row=>/^[0-9a-f]{64}$/.test(row.player_hash)&&row.player_hash!==first));
-  assert.deepEqual([...supabase.tables.days.values()].map(d=>[d.id,d.source]),[['2026-11-09','piloto'],['2026-11-16','banco-editorial']]);
+  assert.deepEqual([...supabase.tables.days.values()].map(d=>[d.id,d.source]),[['2026-11-09','piloto'],['2026-11-16','piloto']]);
   assert.equal(supabase.tables.questions.size,6);
   const pilotQuestion=supabase.tables.questions.get('piloto-v3-2026-11-09-1');assert.equal(pilotQuestion.position,1);assert.equal(pilotQuestion.revision,1);assert.equal(pilotQuestion.content.id,'piloto-v3-2026-11-09-1');
   assert.equal(supabase.calls.filter(c=>c.method==='POST'&&c.url.pathname.endsWith('/days')).length,2,'Cada jornada se publica una vez por instancia');
@@ -165,8 +181,66 @@ try{
   for(let i=0;i<2500;i++){const row={question_id:'q',player_hash:String(i).padStart(64,'0'),guess:i+1};big.tables.answers.set('q|'+row.player_hash,row)}
   assert.equal(Object.keys((await store.read(['q'])).q).length,2500);
 
-  // Sin variables de entorno: el calendario funciona y las respuestas fallan de forma controlada.
   const {createApi}=await import('../lib/api.mjs');
+  // Jornada a medias en Supabase: tiene dos de las tres preguntas y una está en otra posición (el contenido cambió
+  // después de publicarse). La API sirve la jornada entera del repositorio y la primera respuesta la completa.
+  {
+    const {getDay}=await import('../content-engine.mjs'),real=getDay('2026-11-13',{persist:false}),half=fakeSupabase();
+    const row=(q,position)=>({id:q.id,day_id:real.id,position,revision:q.revision??1,title:q.title,unit:q.unit,answer:q.answer,content:q});
+    half.tables.days.set(real.id,{id:real.id,name:real.name,theme:'',source:'piloto'});
+    half.tables.questions.set(real.questions[0].id,row(real.questions[0],1));half.tables.questions.set(real.questions[1].id,row(real.questions[1],3));
+    const partial=createApi({persistDays:false,store:supabaseStore({url:'https://proyecto.supabase.co',key:KEY,fetch:half.fetch}),log:()=>{}});
+    const ask=async(route,init)=>{const response=await partial.handle(new Request(SITE+'/api?route='+route,{headers:{host:'casi.test'},...init}));return {status:response.status,data:await response.json()}};
+    const ids=real.questions.map(q=>q.id);
+    assert.deepEqual((await ask('day&date='+real.id)).data.questions.map(q=>q.id),ids,'Una jornada a medias no se sirve: se usa la del repositorio');
+    assert.deepEqual((await ask('calendar')).data.days.find(day=>day.id===real.id).questions.map(q=>q.id),ids);
+    const answer=question=>ask('answers',{method:'POST',body:JSON.stringify({player:randomUUID(),guess:5,question})});
+    assert.equal((await answer(ids[2])).status,200,'Se puede responder la pregunta que faltaba');
+    assert.deepEqual(ids.map(id=>half.tables.questions.get(id)?.position),[1,2,3],'La jornada queda completa y en orden');
+    assert.equal((await answer(ids[1])).status,200);assert.equal((await answer(ids[0])).status,200);
+    assert.deepEqual((await ask('day&date='+real.id)).data.questions.map(q=>q.id),ids);
+  }
+
+  // Una pregunta jugada puede tener el mismo id y una respuesta distinta que
+  // el respaldo local. La petición fría debe puntuar con el contenido de Supabase.
+  {
+    const {getDay}=await import('../content-engine.mjs');
+    const local=getDay('2026-10-06',{persist:false}),historical=fakeSupabase(),reference=202;
+    const q={...local.questions[0],answer:reference};
+    const displaced={...local.questions[1],id:'pregunta-historica',answer:50};
+    historical.tables.days.set(local.id,{id:local.id,name:local.name,theme:'',source:'piloto'});
+    for(const [index,entry] of [q,displaced].entries()){
+      historical.tables.questions.set(entry.id,{id:entry.id,day_id:local.id,position:index+1,revision:entry.revision??1,title:entry.title,unit:entry.unit,answer:entry.answer,content:entry});
+    }
+    const api=createApi({persistDays:false,store:supabaseStore({url:'https://proyecto.supabase.co',key:KEY,fetch:historical.fetch}),log:()=>{}});
+    historical.tables.answers.set('previa',{question_id:q.id,player_hash:'f'.repeat(64),guess:reference});
+    const cold=await api.handle(new Request(SITE+'/api?route=answers',{method:'POST',headers:{host:'casi.test'},body:JSON.stringify({player:randomUUID(),guess:reference,question:q.id})}));
+    assert.equal(cold.status,200);
+    assert.equal((await cold.json()).near,1,'La distribución usa la referencia publicada incluso en frío');
+    const day=await api.handle(new Request(SITE+'/api?route=day&date='+local.id));
+    assert.deepEqual((await day.json()).questions.map(q=>q.id),[q.id,displaced.id,local.questions[2].id]);
+    assert.equal(historical.tables.questions.get(q.id).answer,reference);
+  }
+
+  // El panel de una plantilla almacenada usa la multiplicación y la división
+  // con sus datos completos aun cuando la base conserve el texto antiguo.
+  {
+    const {getDay}=await import('../content-engine.mjs');
+    const date='2026-12-04',historical=fakeSupabase(),day=getDay(date,{persist:false});
+    const q={...day.questions[0],id:'daily-v1-0-5-243683bb',revision:1,unit:'fichas de dominó',answer:124000000,referenceExpression:'155.000 ÷ 0,001'};
+    historical.tables.days.set(date,{id:date,name:day.name,theme:day.theme,source:'banco-editorial'});
+    for(const [index,entry] of [q,...day.questions.slice(1)].entries()){
+      historical.tables.questions.set(entry.id,{id:entry.id,day_id:date,position:index+1,revision:entry.revision,title:entry.title,unit:entry.unit,answer:entry.answer,content:entry});
+    }
+    const api=createApi({persistDays:false,store:supabaseStore({url:'https://proyecto.supabase.co',key:KEY,fetch:historical.fetch}),log:()=>{}});
+    const response=await api.handle(new Request(SITE+'/api?route=day&date='+date));
+    const shown=(await response.json()).questions[0];
+    assert.equal(shown.referenceExpression,'155000 ÷ 0,00125');
+    assert.equal(shown.answer,q.answer);
+    assert.equal(historical.tables.questions.get(q.id).content.referenceExpression,q.referenceExpression);
+  }
+
+  // Sin variables de entorno: el calendario funciona y las respuestas fallan de forma controlada.
   const bare=createApi({persistDays:false,store:supabaseStore({}),log:()=>{}});
   assert.equal((await bare.handle(new Request(SITE+'/api?route=calendar'))).status,200);
   const missing=await bare.handle(new Request(SITE+'/api?route=answers',{method:'POST',headers:{host:'casi.test'},body:JSON.stringify({player:first,guess:5,question:'piloto-v3-2026-11-09-1'})}));

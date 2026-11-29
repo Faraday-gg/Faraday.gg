@@ -6,9 +6,13 @@
   "regions": ["fra1"],
   "rewrites": [
     { "source": "/daily-content.js", "destination": "/api?route=daily-content.js" },
+    { "source": "/api/auth/:accion", "destination": "/api?route=auth/:accion" },
     { "source": "/api/:route", "destination": "/api?route=:route" }
   ],
   "functions": {
-    "api/index.mjs": { "includeFiles": "{dist/questions.json,content/archivo/*.json}" }
-  }
+    "api/index.mjs": { "includeFiles": "{dist/questions.json,dist/categories.js,dist/avatar.js,dist/chests.js,content/banco-base.json,content/ascension.json,content/tendencias*.json,content/archivo/*.json}", "maxDuration": 300 }
+  },
+  "crons": [
+    { "path": "/api/generar-dia", "schedule": "30 23 * * *" }
+  ]
 }
