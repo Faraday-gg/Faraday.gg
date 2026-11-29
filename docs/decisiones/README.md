@@ -135,7 +135,7 @@ Registro de decisiones tomadas. Cada una en un archivo numerado `NNNN-titulo-bre
 | [0129](0129-celebraciones-emotes-y-amigos-con-avatar.md) | Celebraciones y emotes como categorías del armario con filtros, y amigos en línea y desconectados con avatar | Prototipo | 2026-11-27 |
 | [0130](0130-reto-diario-boton-principal.md) | El reto diario, botón principal de la portada: botón coral con el ≈ bajo el avatar | Implementada | 2026-11-29 |
 | [0131](0131-duelos-2-minutos-y-45-segundos-al-responder.md) | Duelos de estimación: 2 min por pregunta y 45 s completos para el rival al responder el primero | Prototipo | 2026-11-29 |
-| [0132](0132-resumen-del-reto-diario.md) | Nuevo resumen del reto diario: una tarjeta con puntuación, gráfico y preguntas, y debajo próximo reto, 7 días y cifras | Implementada | 2026-11-29 |
+| [0132](0132-resumen-del-reto-diario.md) | Nuevo resumen del reto diario: una tarjeta con puntuación, gráfico y preguntas, y debajo tus 7 días y tus cifras | Implementada | 2026-11-29 |
 
 ## Plantilla
 

@@ -16,11 +16,11 @@ Misma estructura que fermi.gg, con el estilo de Faraday:
   - la puntuación en grande;
   - una etiqueta «Mejor que el X %» (solo con 5 o más jugadores, como antes);
   - el gráfico «Cómo le fue a todos», ya debajo del número y no detrás;
-  - las tres preguntas, cada una con su distancia y una flecha que dice si te quedaste corto (↓) o te pasaste (↑). Pulsar una lleva a su resultado.
+  - las tres preguntas en filas compactas, con el texto cortado a dos líneas (el completo aparece al pasar el ratón), su distancia y una flecha que dice si te quedaste corto (↓) o te pasaste (↑). Pulsar una lleva a su resultado.
 - **Dos botones:** «Compartir» (la tarjeta para stories de siempre) y «Copiar texto». Este último copia el resultado sin destripar las respuestas: número de reto, media, un emoji por pregunta según lo cerca que quedó, las tres distancias y el enlace.
 - **Debajo, tarjetas blancas aparte:**
-  - «Próximo reto», con la cuenta atrás hasta la medianoche de Madrid y «Explorar el archivo». Si se está jugando otro día y el de hoy está pendiente, se ofrece «Jugar el reto de hoy».
-  - «Tus últimos 7 días», con la media de cada día (se puede abrir cada uno).
+  - «Jugar el reto de hoy», solo si se está repasando otro día y el de hoy sigue pendiente. No hay cuenta atrás hasta el siguiente reto: Luis no la quiere.
+  - «Tus últimos 7 días», con la media de cada día (se puede abrir cada uno) y el enlace «Explorar el archivo».
   - «Tus cifras»: media, mejor día, racha y retos jugados.
 - **Plus y la continuación con anuncios, al final** y con la oferta en versión compacta; siguen apareciendo solo tras el reto de hoy completo, como antes.
 - «Volver al inicio» pasa a un enlace al pie; «Seguir jugando» (día anterior y siguiente) lo sustituyen los 7 días y el archivo.
