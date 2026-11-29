@@ -1,6 +1,6 @@
 # 0124. Lobby público al entrar: salas de 20, ir a por un jugador, retos y amistades
 
-- **Estado:** prototipo para revisión
+- **Estado:** retirada de la portada (2026-11-29). Retirado de la portada el 2026-11-29 a petición de Luis: en el móvil no se entendía y prefiere la portada anterior, con el avatar en el centro. `dist/lobby.js`, `dist/lobby-world.js` y `dist/lobby.css` siguen en el repositorio pero no se cargan; el servidor (`/api/lobby`) sigue disponible. Sin el lobby desaparecen con él el chat público (0128) y los retos y solicitudes de amistad desde la plaza.
 - **Fecha:** 2026-11-27
 - **Quién:** Luis, con Claude
 
