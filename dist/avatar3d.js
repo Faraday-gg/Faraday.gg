@@ -1048,7 +1048,11 @@ function animate(item,now){
     shoe.rotation.x=toes-tap-lift;shoe.rotation.z=out;
   });
   const since=t-item.blinkFrom,lid=Math.min(1,Math.max(P.lid,since<.15?Math.sin(since/.15*Math.PI):0));
-  const wide=Math.min(1,P.wide)*(1-lid),open=Math.min(1,P.open);
+  // Hablando por la voz del duelo (voice.js marca data-talking="1" en el contenedor): la boca se abre y se cierra a
+  // ritmo de sílabas, con dos ondas desfasadas para que no parezca un metrónomo.
+  const talking=!reduced&&item.el?.parentElement?.dataset.talking==='1';
+  const syllable=talking?Math.sin(t*17+item.seed)*.6+Math.sin(t*29+item.seed*2)*.4:-1;
+  const wide=Math.min(1,P.wide)*(1-lid),open=Math.min(1,Math.max(P.open,syllable>0?.35+.5*syllable:0));
   const eyeTravel=item.home ? .021 : .014;
   R.eyes.forEach(eye=>{eye.scale.y=1.55*(1-.9*lid)*(1+.28*wide);eye.scale.x=1+.2*wide;eye.position.x=eye.userData.x+cur.eye*eyeTravel;eye.position.y=eye.userData.y+cur.eyeY*eyeTravel});R.lids.forEach(part=>{part.visible=lid<.5&&wide<.25});
   if(R.lips){const down=P.frown>.5,{y,rz,frown}=R.lips.userData;R.lips.rotation.z=down?frown:rz;R.lips.position.y=down?y-.075:y;R.lips.visible=open<.3||!R.shout}

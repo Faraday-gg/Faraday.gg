@@ -160,11 +160,24 @@
     if(three()){
       const card=(player,seat)=>`<div class="duel-player${player.hp<=0?' is-out':''}" data-side="${seat===duel.you?'you':'rival'}" data-seat="${seat}">${avatar(player)}<div class="duel-who"><span class="duel-name">${seat===duel.you?'Tú':escapeHtml(player.name)}</span>${badge(player)}${betChip(player)}<span class="duel-level">${'Nv. '+player.level}</span><span class="duel-check" data-check="${seat}" hidden>✓</span></div><div class="hp" role="img" data-hp="${seat}"><i class="hp-ghost"></i><i class="hp-fill"></i></div>${vitals(seat)}</div>`;
       hud.innerHTML=`<div class="duel-mid"><span id="duel-round"></span><b id="duel-mult"></b></div>`+[duel.you,...others().map(one=>one.seat)].map(seat=>card(duel.players[seat],seat)).join('');
-      hud.hidden=false;hud.dataset.duel=duel.id;setHp(false);return;
+      hud.hidden=false;hud.dataset.duel=duel.id;setHp(false);paintFighters();return;
     }
     const side=(player,who)=>`<div class="duel-player" data-side="${who}">${avatar(player)}<div class="duel-who"><span class="duel-name">${escapeHtml(player.name)}</span>${badge(player)}${betChip(player)}<span class="duel-level">${player.bot?'Bot':'Nv. '+player.level}</span>${window.Ranked&&duel.mode==='ranked'?Ranked.chip(player.rank):''}<span class="duel-check" data-check="${who}" hidden>✓</span></div><div class="hp" role="img" data-hp="${who}"><i class="hp-ghost"></i><i class="hp-fill"></i></div>${vitals(who)}</div>`;
     hud.innerHTML=side(me(),'you')+`<div class="duel-mid"><span id="duel-round"></span><b id="duel-mult"></b></div>`+side(rival(),'rival');
-    hud.hidden=false;hud.dataset.duel=duel.id;setHp(false);
+    hud.hidden=false;hud.dataset.duel=duel.id;setHp(false);paintFighters();
+  }
+  // Personajes de cuerpo entero a cada lado de la tarjeta (solo en 1 vs 1 y si la pantalla es ancha; en el móvil no
+  // caben y se ocultan con CSS). Cada uno mira hacia la tarjeta. voice.js les pone data-talking="1" mientras ese
+  // jugador habla por la voz, y avatar3d.js les mueve la boca. Solo se rehacen si cambia el duelo o el aspecto.
+  const fighters=document.createElement('div');fighters.className='duel-fighters';fighters.setAttribute('aria-hidden','true');
+  shell.querySelector('.duel-card').prepend(fighters);
+  function paintFighters(){
+    if(three()){fighters.replaceChildren();fighters.dataset.key='';return}
+    const key=duel.id+JSON.stringify([lookOf(me()),lookOf(rival())]);
+    if(fighters.dataset.key===key&&fighters.childElementCount)return;
+    fighters.dataset.key=key;
+    const one=(player,who)=>`<div class="duel-fighter" data-side="${who}" data-talking="0">${Avatar.render(lookOf(player),{live:true,turn:who==='you'?.45:-.45})}</div>`;
+    fighters.innerHTML=one(me(),'you')+one(rival(),'rival');
   }
   function setHp(animate=true){
     for(const [who,player] of three()?duel.players.map((one,seat)=>[String(seat),one]):[['you',me()],['rival',rival()]]){
