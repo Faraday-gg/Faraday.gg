@@ -278,7 +278,7 @@ function renderSummary(){const guesses=getGuesses(activeDay),scores=activeDay.qu
   <div class="sum-grid">
     <section class="sum-score-col" aria-label="Tu puntuación">
       <p class="sum-label">Puntuación</p>
-      <p class="sum-score${complete?'':' is-blank'}">${complete?format(average)+'×':'Sin media'}</p>
+      <p class="sum-score${complete?'':' is-blank'}"${complete?` style="--chars:${(format(average)+'×').length}"`:''}>${complete?format(average)+'×':'Sin media'}</p>
       <p class="sum-rank" id="daily-score-rank" hidden></p>
       ${complete||!official?'<p class="sum-label sum-label-chart">Cómo le fue a todos</p><div id="daily-score-chart" class="sum-chart" aria-hidden="true"></div>':''}
       <p class="sum-caption" id="daily-score-caption" aria-live="polite">${complete?'Consultando las puntuaciones del día…':'Dejaste alguna pregunta sin responder: este día no tiene media y no cuenta para la racha, las ligas ni el premio.'}</p>
