@@ -113,6 +113,7 @@ Reglas para agentes:
   node tests/economia.test.mjs
   node tests/premios.test.mjs
   node tests/misiones.test.mjs
+  node tests/pase.test.mjs
   node tests/tienda.test.mjs
   node tests/cofres-servidor.test.mjs
   node tests/circuito-servidor.test.mjs
