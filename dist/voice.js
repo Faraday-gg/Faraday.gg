@@ -126,7 +126,7 @@
   function stopLocal(){
     stopStream(stream);stream=null;track=null;
     if(meter){try{meter.ctx.close().catch(()=>{})}catch{}meter=null}
-    spokeMe=spokeRival=0;
+    spokeMe=spokeRival=0;mouths(false,false);
   }
   // Cuelga sin avisar al servidor ni tocar lo que el jugador eligió (cambio de duelo, cierre de la página).
   function dropLocal(){
@@ -441,7 +441,7 @@
     try{
       const over=finalOver();
       const show=supported&&!!voice&&['intro','question','reveal','finished'].includes(phase)&&(!over||!!note);
-      if(!show){if(bar)bar.hidden=true;if(!joined&&!joining)stopTicker();return}
+      if(!show){mouths(false,false);if(bar)bar.hidden=true;if(!joined&&!joining)stopTicker();return}
       if(!mount())return;
       startTicker();
       const open=joined&&windowOpen(),live=open&&connected,now=Date.now();
@@ -467,7 +467,16 @@
       els.me.classList.toggle('is-speaking',live&&now-spokeMe<SPEAK_HOLD_MS);
       els.rival.classList.toggle('is-speaking',live&&!spkMuted&&now-spokeRival<SPEAK_HOLD_MS);
       els.mic.classList.toggle('is-speaking',live&&now-spokeMe<SPEAK_HOLD_MS);
+      mouths(live&&now-spokeMe<SPEAK_HOLD_MS,live&&!spkMuted&&now-spokeRival<SPEAK_HOLD_MS);
       bar.hidden=false;
+    }catch{}
+  }
+  // Los personajes grandes del duelo (duel.js, a los lados de la tarjeta) mueven la boca mientras su jugador habla:
+  // aquí solo se marca data-talking="1"/"0"; la animación la hace avatar3d.js.
+  function mouths(me,rival){
+    try{
+      for(const [side,on] of [['you',me],['rival',rival]])
+        document.querySelectorAll(`.duel-fighter[data-side=${side}]`).forEach(el=>{const value=on?'1':'0';if(el.dataset.talking!==value)el.dataset.talking=value});
     }catch{}
   }
 
