@@ -136,6 +136,8 @@ Registro de decisiones tomadas. Cada una en un archivo numerado `NNNN-titulo-bre
 | [0130](0130-reto-diario-boton-principal.md) | El reto diario, botón principal de la portada: botón coral con el ≈ bajo el avatar | Implementada | 2026-11-29 |
 | [0131](0131-duelos-2-minutos-y-45-segundos-al-responder.md) | Duelos de estimación: 2 min por pregunta y 45 s completos para el rival al responder el primero | Prototipo | 2026-11-29 |
 | [0132](0132-resumen-del-reto-diario.md) | Nuevo resumen del reto diario: una tarjeta con puntuación, gráfico y preguntas, y debajo tus 7 días y tus cifras | Implementada | 2026-11-29 |
+| [0133](0133-pase-de-batalla-de-misiones.md) | Pase de batalla de misiones: 30 niveles que suben al recoger misiones, con hitos, misiones extra y pista de premios Plus | Prototipo | 2026-12-01 |
+| [0134](0134-personajes-junto-a-la-tarjeta-del-duelo.md) | Duelos 1 vs 1: cada personaje de cuerpo entero junto a la tarjeta, y mueve la boca al hablar por la voz | Implementada | 2026-12-01 |
 
 ## Plantilla
 

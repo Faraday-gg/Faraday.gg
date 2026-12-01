@@ -267,6 +267,8 @@ RLS activado sin políticas y sin permisos para `anon` ni `authenticated`, como 
 
 Desde la [decisión 0095](decisiones/0095-plus-y-premios-de-traza.md), `stats.traza` conserva `{day, score, chest}` de la última diaria premiada y `stats.trazaChestWeek`, el lunes de la semana del último cofre de precisión. `ledger` registra el motivo `traza` con referencia igual a la fecha de Madrid. Los premios comparten el tope diario existente; no cambia el esquema.
 
+Desde la [decisión 0133](decisiones/0133-pase-de-batalla-de-misiones.md), `stats.pass` guarda el pase de batalla de la temporada en curso: `{s, pp, free, plus, d, w, c, chains}` (temporada, puntos, niveles recogidos en cada pista, contadores del día y de la semana con sus misiones Plus recogidas, contadores de la temporada y pasos recogidos de cada hito) y `stats.passOld` el de la anterior. El servidor apunta en `ledger` el motivo `pase` (referencia `<temporada>:<pista>:<nivel>`, `<temporada>:<hito>:<paso>` o `<día o lunes>:<misión>`). No cambia el esquema.
+
 Desde la [decisión 0069](decisiones/0069-protector-de-racha-y-cambio-de-mision.md), `stats` guarda también los días de racha protegidos (`shields`, los diez últimos) y las misiones cambiadas de cada periodo (`day.swap` y `week.swap`: `{la que tocaba: la nueva}`). El servidor apunta en `ledger` los motivos `protector` (referencia = el día protegido), `cambio-mision` (referencia `<día o lunes>:<misión>`) y sus devoluciones `protector-devuelto` y `cambio-devuelto`. No cambia el esquema.
 
 Desde esta decisión el servidor apunta también en `ledger` los motivos `misiones` (referencia `<día o lunes>:<misión>`) y `nivel`, que el navegador ya no puede declarar. `POST /api/answers` lee esta fila en cada respuesta para saber si el jugador tiene cuenta.

@@ -99,18 +99,26 @@ async function loadDailyDistribution(day,guesses){
     if(saved.some(response=>!response.ok))throw Error('No se pudo sincronizar el día');
     const response=await fetch('/api/daily-scores',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({date:day.id,player}),signal:AbortSignal.timeout(8000)});if(!response.ok)throw Error('Sin comparación');
     const data=await response.json();if(!chart.isConnected)return;
-    chart.innerHTML=dailyScoreSvg(data);
+    chart.innerHTML=dailyScoreSvg(data,day.id);
     // El puesto va en una etiqueta junto a la puntuación (decisión 0132); el texto de debajo solo dice cuántos han jugado.
     const rank=document.getElementById('daily-score-rank');if(rank&&data.count>=5){rank.textContent='Mejor que el '+data.closerPercent+' %';rank.hidden=false}
-    caption.textContent=data.count?`${format(data.count)} ${data.count===1?'persona ha':'personas han'} completado este reto${data.count<5?' · la muestra aún es pequeña':''}.`:'Eres de los primeros: la comparación aparecerá cuando más gente complete el reto.';
+    caption.textContent=data.count?`${format(data.count)} ${data.count===1?'persona ha':'personas han'} completado este reto${data.count<5?' · la muestra aún es pequeña':''}${data.count<SIM_MIN?'; la curva es una simulación hasta que haya más gente':''}.`:'Eres de los primeros: la curva es una simulación hasta que más gente complete el reto.';
   }catch{if(caption.isConnected)caption.textContent='No se ha podido consultar la distribución diaria. Tu puntuación está guardada.'}
 }
-function dailyScoreSvg(data){
-  const {bins,count,high,own}=data,baseline=170,width=520,max=Math.max(1,...bins),barWidth=width/bins.length;
+// Puntuación media simulada de un día (decisión 0014): media de tres factores de error, siempre la misma para cada día.
+function simulatedDailyBins(seed,high,size=32){
+  const random=seededRandom('dia-'+seed),normal=()=>Math.sqrt(-2*Math.log(1-random()))*Math.cos(2*Math.PI*random()),bins=Array(size).fill(0);
+  const factor=()=>10**Math.abs(random()<.82?-.06+.42*normal():-.25+1.05*normal());
+  for(let i=0;i<SIM_SIZE;i++){const log=Math.log10((factor()+factor()+factor())/3);if(log<high)bins[Math.min(size-1,Math.floor(log/high*size))]++}
+  return bins;
+}
+function dailyScoreSvg(data,seed=''){
+  const simulated=data.count<SIM_MIN,{high,own}=data,count=simulated?SIM_SIZE:data.count,bins=simulated?simulatedDailyBins(seed,high,data.bins.length):data.bins;
+  const baseline=170,width=520,max=Math.max(1,...bins),barWidth=width/bins.length;
   const bars=bins.map((n,i)=>n?`<rect x="${20+i*barWidth+1}" y="${baseline-n/max*125}" width="${barWidth-2}" height="${n/max*125}" rx="3"/>`:'').join('');
   let curve='';if(count>=5){const values=Array.from({length:97},(_,i)=>bins.reduce((sum,n,j)=>sum+n*Math.exp(-.5*((i/96*bins.length-j-.5)/1.2)**2),0)),peak=Math.max(...values);curve=`<path class="daily-density" d="${values.map((v,i)=>`${i?'L':'M'}${20+i/96*width},${baseline-v/peak*125}`).join(' ')}"/>`}
   const ownX=20+Math.log10(own)/high*width;
-  return `<svg viewBox="0 0 560 220" class="daily-distribution-svg"><path class="chart-grid" d="M20 170H540"/><g class="daily-bars">${bars}</g>${curve}<path class="daily-you-line" d="M${ownX} 25V178"/><rect class="daily-you-pill" x="${Math.max(20,Math.min(484,ownX-28))}" y="181" width="56" height="24" rx="12"/><text class="daily-you-label" x="${Math.max(48,Math.min(512,ownX))}" y="198" text-anchor="middle">Tú</text><text class="axis-label" x="20" y="218">1×</text><text class="axis-label" x="540" y="218" text-anchor="end">${compactNumber(10**high)}×</text></svg>`;
+  return `<svg viewBox="0 0 560 220" class="daily-distribution-svg"><path class="chart-grid" d="M20 170H540"/><g class="daily-bars">${bars}</g>${curve}<path class="daily-you-line" d="M${ownX} 25V178"/><rect class="daily-you-pill" x="${Math.max(20,Math.min(484,ownX-28))}" y="181" width="56" height="24" rx="12"/><text class="daily-you-label" x="${Math.max(48,Math.min(512,ownX))}" y="198" text-anchor="middle">Tú</text>${simulated?'<text class="axis-label" x="540" y="14" text-anchor="end">Muestra simulada</text>':''}<text class="axis-label" x="20" y="218">1×</text><text class="axis-label" x="540" y="218" text-anchor="end">${compactNumber(10**high)}×</text></svg>`;
 }
 async function refreshDailyCalendar(){
   try{const response=await fetch('/api/calendar',{cache:'no-store',signal:AbortSignal.timeout(6000)});if(!response.ok)return;const data=await response.json();if(data.date===todayKey)return;DAYS=data.days;todayKey=data.date;currentDay=DAYS.find(day=>day.id===todayKey)||null;renderWeek();showToast(currentDay?'Ya están disponibles los tres retos de hoy.':'La próxima edición está en preparación.')}catch{}
