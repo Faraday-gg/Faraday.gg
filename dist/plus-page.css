@@ -1,0 +1,53 @@
+/* Página de Faraday Plus (decisión 0137): pantalla completa encima del juego, con la estética de la oferta común. */
+.plus-page{position:fixed;inset:0;z-index:110;overflow-y:auto;overscroll-behavior:contain;background:var(--cream);color:var(--ink);
+  padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(16px,env(safe-area-inset-left,0px))}
+.plus-page[hidden]{display:none!important}
+html.plus-page-open,html.plus-page-open body{overflow:hidden}
+.plus-page-shell{max-width:720px;margin:0 auto;padding:0 0 48px;display:grid;gap:22px}
+.plus-page-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:14px 0;background:var(--cream)}
+.plus-page-badge{display:inline-block;padding:5px 10px;border:1.5px solid var(--ink);border-radius:30px;background:var(--yellow);font:800 11px var(--font);letter-spacing:.1em}
+.plus-page-close{width:44px;height:44px;border:1.5px solid var(--ink);border-radius:50%;background:var(--paper);color:var(--ink);font-size:18px;line-height:1}
+.plus-page-close:focus-visible,.plus-page-free:focus-visible,.plus-page-cta:focus-visible,.plus-page-faq summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.plus-page-hero{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:18px;align-items:center;padding:clamp(18px,4vw,28px);border:2px solid var(--ink);border-radius:24px;background:var(--yellow);box-shadow:0 4px 0 var(--ink)}
+.plus-page-hero h2{font:700 clamp(28px,6vw,40px)/1.04 var(--display);letter-spacing:-.04em;margin:0 0 10px;text-wrap:balance}
+.plus-page-hero p{font:400 15px/1.5 var(--font);margin:0}
+.plus-page-avatar{margin:0;display:grid;gap:6px;justify-items:center;text-align:center;font:700 13px/1.3 var(--font)}
+.plus-page-avatar>:first-child{width:160px;max-width:100%;aspect-ratio:1;border:1.5px solid var(--ink);border-radius:18px;background:var(--paper);overflow:hidden;display:grid;place-items:center}
+.plus-page-avatar>:first-child svg,.plus-page-avatar>:first-child img{width:100%;height:100%}
+.plus-page-avatar small{display:block;font-weight:500;color:var(--muted)}
+@media(max-width:560px){.plus-page-hero{grid-template-columns:1fr}.plus-page-avatar{justify-self:center}}
+.plus-page-kicker{margin:0;font:800 12px var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.plus-page-pass{display:grid;gap:6px;padding:18px;border:1.5px solid var(--ink);border-radius:18px;background:var(--paper)}
+.plus-page-pass.is-waiting{border-width:2px;box-shadow:0 3px 0 var(--ink)}
+.plus-page-pass p{margin:0;font:400 14px/1.5 var(--font)}
+.plus-page-pass .plus-page-pass-items{font:700 20px/1.25 var(--display);letter-spacing:-.02em}
+.plus-page-section{display:grid;gap:12px;min-width:0}
+.plus-page-section h3{margin:0;font:700 22px/1.1 var(--display);letter-spacing:-.03em}
+.plus-page-table{border:1.5px solid var(--line);border-radius:16px;background:var(--paper);overflow:hidden}
+.plus-page-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:10px;padding:11px 14px;border-top:1px solid var(--line);font:400 14px/1.4 var(--font)}
+.plus-page-row:first-child{border-top:0}
+.plus-page-row>span:first-child{font-weight:700}
+.plus-page-row .is-plus{font-weight:700}
+.plus-page-row.is-head{background:var(--cream);font:800 11px var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.plus-page-row.is-head>span{font-weight:800}
+@media(max-width:420px){.plus-page-row{font-size:13px;padding:10px 12px;gap:8px}}
+.plus-page-plans{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.plus-page-plans legend{margin-bottom:10px}
+.plus-page-plan{position:relative;display:grid;gap:2px;padding:14px 16px;border:1.5px solid var(--ink);border-radius:16px;background:var(--paper);cursor:pointer}
+.plus-page-plan.is-on{background:var(--yellow);border-width:2px;box-shadow:0 3px 0 var(--ink)}
+.plus-page-plan input{position:absolute;opacity:0;pointer-events:none}
+.plus-page-plan:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.plus-page-plan-name{font:800 13px var(--font);letter-spacing:.04em}
+.plus-page-plan-name b{margin-left:4px;padding:1px 7px;border-radius:20px;background:var(--coral);font-size:11px}
+.plus-page-plan-price{font:700 26px/1.1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.plus-page-plan small{font:400 12px/1.4 var(--font);color:var(--ink)}
+.plus-page-cta{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:52px;padding:14px 22px;border:1.5px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--paper);font:800 16px var(--font)}
+.plus-page-cta:disabled{opacity:.6;cursor:default}
+.plus-page-note{margin:0;font:400 13px/1.5 var(--font);color:var(--muted)}
+.plus-page-active{margin:0;font:700 16px/1.4 var(--font)}
+.plus-page-free{justify-self:center;border:0;background:none;color:var(--ink);font:700 14px var(--font);text-decoration:underline;text-underline-offset:3px;padding:8px}
+.plus-page-fair{margin:0;text-align:center;font:500 13px/1.5 var(--font);color:var(--muted)}
+.plus-page-faq{border-top:1px solid var(--line);padding:12px 0}
+.plus-page-faq summary{cursor:pointer;font:700 15px var(--font)}
+.plus-page-faq p{margin:8px 0 0;font:400 14px/1.5 var(--font);color:var(--muted)}
+.profile-plan .profile-plan-more{display:block;margin:10px auto 0;border:0;background:none;color:inherit;font:700 13px var(--font);text-decoration:underline;text-underline-offset:3px}

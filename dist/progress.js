@@ -649,7 +649,10 @@ ${chosen?medalDetail(chosen,stats):''}
   }
   const planPrice=()=>billing?.price&&Number.isFinite(billing.price.amount)
     ?`${new Intl.NumberFormat('es-ES',{style:'currency',currency:(billing.price.currency||'eur').toUpperCase()}).format(billing.price.amount/100)}${{month:' al mes',year:' al año',week:' a la semana',day:' al día'}[billing.price.interval]||''}`:'';
-  const planOffer=()=>({plus,pending:!planKnown&&!!link.owner,linked,enabled:!!billing?.enabled,price:planPrice()});
+  // planOffer = lo que necesitan las ofertas y la página de Plus (dist/plus-page.js, decisión 0137): prices = los planes
+  // que se pueden contratar, trialDays y trial = la prueba gratis y si a esta cuenta le toca, managed = ya es cliente.
+  const planOffer=()=>({plus,pending:!planKnown&&!!link.owner,linked,enabled:!!billing?.enabled,price:planPrice(),
+    prices:billing?.prices||(billing?.price?{month:billing.price}:{}),trialDays:billing?.trialDays||0,trial:!!billing?.trial,managed:!!billing?.managed,until:plusUntil});
   function planCard(){
     const price=planPrice();
     const until=plus&&plusUntil?`<small>Activo hasta el ${dateText(madrid(new Date(plusUntil)))}</small>`:'';
@@ -661,14 +664,17 @@ ${chosen?medalDetail(chosen,stats):''}
       <ul><li><b>Traza y Ascensión sin anuncios</b><span>Una partida tras otra, sin anuncios de continuación.</span></li>
       <li><b>Retos extra sin anuncios</b><span>Sigue practicando después de la edición diaria.</span></li>
       <li><b>Duelos ilimitados</b><span>Que las ganas de revancha pongan el límite.</span></li>
+      <li><b>Pase Plus</b><span>La pista Plus del pase de temporada, con misiones e hitos propios.</span></li>
       <li><b>Hazlo más tuyo</b><span>Piezas de suscriptor y anuncios sin tope en el mercado.</span></li></ul>
-      ${action}<p class="profile-plan-note">${note}</p>${until}
+      ${action}${plus?'':'<button type="button" class="profile-plan-more" data-open-plus="perfil">Comparar Gratis y Plus</button>'}<p class="profile-plan-note">${note}</p>${until}
       <p class="profile-plan-fair">Los premios se ganan jugando. El mismo mérito y las mismas recompensas para todos.</p>
     </section>`;
   }
   // Entrada común para las ofertas de todas las modalidades. Cada juego puede suspender su pantalla.
   function openPlan({mode='general'}={}){
     if(!document.dispatchEvent(new CustomEvent('faraday:before-plan',{detail:{mode},cancelable:true})))return;
+    // La página de Plus a pantalla completa (decisión 0137). Si no ha cargado, el recuadro del perfil.
+    if(window.PlusPage){window.PlusPage.open({mode});return}
     setTimeout(()=>{
       open();
       const plan=main.querySelector('.profile-plan');
