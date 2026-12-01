@@ -66,3 +66,72 @@
 @media (max-height: 560px) and (max-width: 960px) {
   .portal-friends{display:none}
 }
+
+/* ---- Personaje de cuerpo entero, búsqueda, solicitudes, retos y chat (decisión 0135) ---- */
+/* El personaje: el avatar entero sobre un foco claro, en una tarjeta 2:3. El punto de estado va en la esquina. */
+.friend-figure{--fig:46px;position:relative;flex:none;display:block;width:var(--fig);aspect-ratio:2/3;border-radius:12px;background:radial-gradient(circle at 50% 40%,#fffdf7 0,#efe7d4 64%,#e2d6bb 100%);box-shadow:inset 0 0 0 2px #2026301a;line-height:0}
+.friend-figure .avatar-view{width:100%;height:100%;border-radius:inherit;overflow:hidden}
+.friend-figure .friend-dot{right:-3px;bottom:-3px}
+.social-list .friend-figure{--fig:52px}
+#social-group-offline+.social-list .friend-figure .avatar-view,.friends-group[data-group=offline] .friend-figure .avatar-view{filter:grayscale(.55);opacity:.78}
+.friend-badge{flex:none;width:10px;height:10px;margin-left:auto;border-radius:50%;background:#e0483e;box-shadow:0 0 0 2px var(--friend-ring,var(--cream))}
+
+/* Buscador por nombre de usuario (fuera de #social-friends: el refresco de la lista no lo borra) */
+.social-search{margin:0 0 14px}
+#social-search-form{display:grid;gap:5px}
+.social-search-row{display:flex;gap:7px}
+.social-search-row input{flex:1}
+.social-results:not(:empty){margin-top:8px;padding:2px 10px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.social-results li:last-child{border-bottom:0}
+.social-results .friend-figure{--fig:40px}
+.friend-tag{flex:none;color:#51535a;font-size:12px;font-weight:700}
+
+/* Solicitudes de amistad recibidas y enviadas */
+.friend-requests{margin:0 0 16px;padding:10px 12px;border-radius:12px;background:#fff3cf}
+.friend-requests h3{margin:0 0 4px;font-size:15px}
+.friend-requests .social-list li:last-child{border-bottom:0}
+.friend-requests .friend-figure,.friend-sent .friend-figure{--fig:40px}
+.friend-sent{margin:14px 0 0}
+.friend-sent summary{cursor:pointer;color:#51535a;font-size:13px;font-weight:800}
+
+/* Fila de cada amigo: personaje, nombre, actividad y acciones (Chat, Retar y, si le han retado, Aceptar reto). Al pulsar
+   Retar se abre debajo la elección de juego. */
+.social-list .friend-card{flex-wrap:wrap;padding:7px 0}
+.friend-card .friend-who{flex:1 1 150px;min-width:0}
+.friend-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.friend-actions button{position:relative;display:inline-flex;align-items:center;gap:6px}
+.friend-actions .friend-badge{position:absolute;top:-3px;right:-3px;margin:0}
+.friend-card.has-reto{margin:4px -8px;padding:7px 8px;border-radius:12px;border-bottom-color:transparent;background:#fff3cf}
+.social-content small.friend-reto{color:#7a4b00;font-weight:800}
+.friend-games{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%;padding:8px 0 2px}
+.friend-games .game-secondary{min-height:36px}
+.friend-games-cancel{background:transparent;border:0;color:#51535a;font-size:13px;text-decoration:underline;padding:6px 4px}
+
+/* Cabecera del chat con el personaje del amigo y el botón de retar */
+.social-chat-who{display:flex;align-items:center;gap:10px;min-width:0}
+.social-chat-who h3{margin:0;overflow-wrap:anywhere}
+.social-chat-who small{display:block}
+#social-chat-face .friend-figure{--fig:54px}
+.social-chat-actions{display:flex;gap:7px;margin:4px 0 8px}
+#social-chat-games{padding:0 0 10px}
+.social-messages li.is-reto{max-width:94%;border:2px solid #f0b429;background:#fff3cf}
+.social-messages li.is-reto.mine{background:#fff8e3}
+.social-messages li.is-reto button{display:block;margin:6px 0 2px}
+
+/* Portada: cada amigo con su personaje; un reto pendiente resalta la fila. */
+.portal-friends .friend-figure{--fig:30px;--friend-ring:var(--portal-panel)}
+.portal-social .friend-row.has-reto{background:#f0b4292b}
+.portal-friends .friend-badge{--friend-ring:var(--portal-panel)}
+@media (max-width: 960px) and (min-height: 530px), (max-width: 619px) {
+  .portal-social .friend-row{position:relative;width:auto;min-height:48px;border-radius:10px;padding:2px}
+  .portal-friends .friend-figure{--fig:30px}
+  .portal-friends .friend-badge{position:absolute;top:1px;right:1px;margin:0}
+  .portal-friends .friends-cta{flex:none;max-width:62vw}
+  .portal-friends[data-state=ready] .friends-cta{order:1}
+  .portal-friends .friends-cta b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .portal-friends .friends-cta>span:first-child{min-width:0}
+}
+
+/* Menú: la entrada «Amigos y ligas» marca si hay algo nuevo (solicitudes, retos o mensajes). */
+.menu-link.has-news .menu-ico{position:relative}
+.menu-link.has-news .menu-ico::after{content:"";position:absolute;top:-2px;right:-2px;width:9px;height:9px;border-radius:50%;background:#e0483e}
