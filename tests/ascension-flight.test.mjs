@@ -45,9 +45,21 @@ tones = [];
 audio.response(0, { reason: 'timeout' });
 assert.equal(tones.length, 2);
 assert.ok(tones[0][0] > tones[1][0], 'El fin de tiempo suena descendente');
+for (const kind of ['birds', 'kite', 'heli', 'balloon', 'cloud', 'cirrus', 'plane', 'jet', 'weather', 'rocket', 'satellite', 'astronaut', 'asteroid', 'ufo']) {
+  tones = []; noises = [];
+  audio.element(kind);
+  assert.ok(tones.length + noises.length > 0, `Suena el paso de ${kind}`);
+  assert.ok([...tones.map(t => t[3]?.gain), ...noises.map(n => n[2]?.gain)].every(gain => gain <= .03), `${kind} suena por debajo de la respuesta`);
+}
+tones = [];
+audio.milestone();
+assert.equal(tones.length, 2, 'Los hitos tienen campanilla');
+
 tones = [];
 noises = [];
 window.Sound.on = false;
+audio.element('plane');
+audio.milestone();
 audio.play('start');
 audio.launch(100, true);
 window.Sound.on = true;

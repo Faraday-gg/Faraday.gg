@@ -139,6 +139,7 @@ Registro de decisiones tomadas. Cada una en un archivo numerado `NNNN-titulo-bre
 | [0133](0133-pase-de-batalla-de-misiones.md) | Pase de batalla de misiones: 30 niveles que suben al recoger misiones, con hitos, misiones extra y pista de premios Plus | Prototipo | 2026-12-01 |
 | [0134](0134-personajes-junto-a-la-tarjeta-del-duelo.md) | Duelos 1 vs 1: cada personaje de cuerpo entero junto a la tarjeta, y mueve la boca al hablar por la voz | Implementada | 2026-12-01 |
 | [0135](0135-amigos-buscar-online-chat-y-retos.md) | Amigos: buscar por nombre de usuario con solicitud, personaje de cuerpo entero, en línea en el menú, retos por el chat y sin botón en la cabecera | Implementada | 2026-12-01 |
+| [0136](0136-ascension-pixel-art-y-variedad.md) | Ascensión en pixel art: paisaje con elementos por altura, avatar pixelado, propulsor nuevo, sonidos de paso, logotipo y nueve categorías de preguntas | Implementada | 2026-12-01 |
 
 ## Plantilla
 
