@@ -5,9 +5,9 @@ import {validateAscensionBank,ascensionAnswer,ascensionNormalize,ascensionEditio
 
 const raw=JSON.parse(fs.readFileSync(new URL('../content/ascension.json',import.meta.url),'utf8'));
 const bank=validateAscensionBank(raw);
-assert.equal(bank.categories.length,57,'El banco editorial actual reúne 57 categorías');
+assert.equal(bank.categories.length,66,'El banco editorial actual reúne 66 categorías');
 const total=bank.categories.reduce((sum,category)=>sum+category.answers.length,0);
-assert.ok(total>=3570,`Hay ${total} respuestas canónicas, sin contar aliases`);
+assert.ok(total>=3711,`Hay ${total} respuestas canónicas, sin contar aliases`);
 assert.equal(raw.rarity,'editorial','No se presenta la clasificación como probabilidad real');
 const category=id=>{const one=bank.categories.find(c=>c.id===id);assert.ok(one,`Existe ${id}`);return one};
 const match=(id,value)=>ascensionAnswer(category(id),value).answer;
@@ -87,6 +87,29 @@ assert.equal(match('pixar','Frozen'),null,'Se conserva la frontera Pixar/Disney'
 assert.equal(match('mundial-femenino-2023','México'),null);
 assert.equal(match('deportes-paris','Béisbol'),null);
 assert.equal(match('legumbres-secas','cacahuate'),null);
+
+// Ampliación de diciembre de 2026: temas cercanos y trampas habituales.
+accepted('comunidades-autonomas','Euskadi','País Vasco');
+assert.equal(match('comunidades-autonomas','Gibraltar'),null,'Gibraltar no es una comunidad autónoma');
+accepted('capitales-sudamerica','Brasília','Brasilia');
+assert.equal(accepted('capitales-sudamerica','Sucre').points,85);
+assert.equal(match('capitales-sudamerica','Río de Janeiro'),null,'Fue capital, pero ya no lo es');
+assert.equal(accepted('paises-hispanohablantes','Guinea Ecuatorial').points,100);
+assert.equal(match('paises-hispanohablantes','Estados Unidos'),null,'Mucho hablado no equivale a oficial');
+accepted('dioses-olimpo','Dionisio','Dioniso');
+assert.equal(match('dioses-olimpo','Hades'),null,'Hades no es olímpico');
+assert.equal(match('dioses-olimpo','Júpiter'),null,'Se piden los nombres griegos');
+accepted('campeones-mundial-euro','Holanda','Países Bajos');
+accepted('campeones-mundial-euro','URSS','Unión Soviética');
+assert.equal(match('campeones-mundial-euro','Croacia'),null,'Fue finalista, no campeona');
+accepted('laliga-2026-27','Barça','FC Barcelona');
+assert.equal(match('laliga-2026-27','Girona'),null,'Descendió en 2026');
+accepted('parques-nacionales-espana','Ordesa','Ordesa y Monte Perdido');
+assert.equal(match('parques-nacionales-espana','Cazorla'),null,'Es parque natural, no nacional');
+accepted('novelas-ejemplares','Rinconete','Rinconete y Cortadillo');
+assert.equal(match('novelas-ejemplares','El Quijote'),null);
+accepted('beatles-albumes','Sargento Pimienta',"Sgt. Pepper's Lonely Hearts Club Band");
+assert.equal(match('beatles-albumes','Hey Jude'),null,'Un sencillo no es un álbum de estudio');
 
 const connections=bank.categories.filter(entry=>entry.connection);
 assert.equal(connections.length,8);

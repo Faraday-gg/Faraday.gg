@@ -1,4 +1,4 @@
-# 0135. Los duelos de Traza, Ascensión y Archivo Vivo se juegan igual que la partida individual
+# 0137. Los duelos de Traza, Ascensión y Archivo Vivo se juegan igual que la partida individual
 
 - **Estado:** implementada, pendiente de revisión
 - **Fecha:** 2026-12-01

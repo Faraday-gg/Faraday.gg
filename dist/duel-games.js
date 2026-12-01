@@ -4,7 +4,7 @@
 // juegos para el selector del portal. No guarda el duelo ni habla con el servidor: duel.js le pasa la vista que llega
 // del servidor y recoge de aquí la respuesta ya lista para enviar. Los tiempos tampoco están aquí: vienen en la vista.
 //
-// Cada juego se juega igual que en su partida individual (decisión 0135), con las mismas piezas:
+// Cada juego se juega igual que en su partida individual (decisión 0137), con las mismas piezas:
 //   Traza → el tablero de tendencias-tablero.js (la gráfica, el trazo, el editor por periodo y el resultado).
 //   Ascensión → la tarjeta de ascension.css y el vuelo del avatar de ascension-flight.js, con «Pasar pregunta».
 //   Archivo Vivo → la foto, el visor 360° y el selector de año de archivo-vivo.js (window.ArchivoVivo).
