@@ -33,7 +33,7 @@
   let stats={xp:0,wins:0,losses:0,draws:0,streak:0,best:0,lastWin:'',...saved.get('progreso',{})};
   // El nivel, la experiencia, los faradios y el aspecto del avatar viven en progress.js.
 
-  let duel=null,offset=0,shown='',pollTimer=0,ticker=0,endTimer=0,lastSecond=-1,inviteCode='',revealed='',finishedPolls=0,chatWake=0,busy=false;
+  let expired='',duel=null,offset=0,shown='',pollTimer=0,ticker=0,endTimer=0,lastSecond=-1,inviteCode='',revealed='',finishedPolls=0,chatWake=0,busy=false;
   let quotaState=null,quotaRequest=0,lastOfferMode='duel',lastAttempt=null;
   const serverNow=()=>Date.now()+offset;
   // ¿El duelo abierto es de un juego que pinta duel-games.js? Y su nombre, para añadirlo a los rótulos.
@@ -381,13 +381,12 @@ ${friend?`<p class="duel-code" aria-label="Código del duelo">${duel.code}</p><p
   }
   function renderQuestion(){
     if(hud.dataset.duel!==duel.id||hud.hidden)renderHud();
-    const round=duel.round,q=round.question,game=playsGame();switchWorkspace(`duelo:${duel.id}:${round.number}`);if(game)panel.hidden=true;
+    const round=duel.round,q=round.question,game=playsGame(),asked=game?Games.question(duel):`<h2 id="duel-title">${q.title}</h2>${q.image?questionMedia(q,{eager:true,links:false}):''}`;switchWorkspace(`duelo:${duel.id}:${round.number}`);if(game)panel.hidden=true;
     setView('question',game?gameMeta(duel.game).tone:window.CATEGORIES?.[q.category]?.tone||'coral');setHp(false);setRoundInfo();
     content.innerHTML=`<div class="duel-top"><span class="duel-kicker">Ronda ${round.number}${round.multipliers?'':` · daño ${times(round.multiplier)}`}</span><div class="duel-tools"><div class="duel-timer" id="duel-timer" role="timer" aria-label="Tiempo restante"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg><b id="duel-time"></b></div></div></div>
 <div class="duel-timebar" aria-hidden="true"><i id="duel-timebar"></i></div>
-${game?Games.question(duel):`<h2 id="duel-title">${q.title}</h2>${q.image?questionMedia(q,{eager:true,links:false}):''}`}
-<div id="duel-answer"></div>`;
-    lastSecond=-1;renderAnswerBox(true);sfx.go();
+${asked}${asked.includes('id="duel-answer"')?'':'<div id="duel-answer"></div>'}`;
+    lastSecond=-1;expired='';renderAnswerBox(true);if(game)Games.after?.(duel,content);sfx.go();
     const done=duel.players.flatMap((player,seat)=>seat!==duel.you&&round.answered[seat]?[player]:[]);
     if(done.length&&round.yourGuess==null)alertBar(`${avatar(done[0],'tiny')}<span>${joinNames(done.map(player=>player.name))} ${done.length>1?'ya han respondido':'ya ha respondido'}</span>`);
   }
@@ -501,6 +500,7 @@ ${parts.head}
 <p class="duel-outcome is-${mine?'you':any?'rival':'even'}">${outcome}${detail?` <small>${detail}</small>`:''}</p>
 ${parts.extra}
 ${final?'':`<p class="duel-note">${nextRoundNote(round)}</p>`}`;
+    Games.after?.(duel,content);
     content.querySelectorAll('[data-points]').forEach(element=>count(element,0,Number(element.dataset.points),1000));
     const won=three()?round.best.includes(duel.you)&&any:round.loser==='rival';
     setTimeout(()=>{if(!duel||revealed!==duel.id+':'+round.number)return;setHp(true);(mine?sfx.hit:won?sfx.good:sfx.even)()},reduced()?0:1100);
@@ -620,6 +620,9 @@ ${window.Bets&&duel.stakes!==false&&!rival().bot?Bets.picker({compact:true}):''}
         if(seconds!==lastSecond){lastSecond=seconds;if(mine&&seconds<=10&&seconds>0)sfx.tick()}
         blocTime(time.textContent,seconds<=10&&mine);
       }
+      if(playsGame()&&round.yourGuess==null&&left<=700&&expired!==duel.id+':'+round.number&&!busy){
+        expired=duel.id+':'+round.number;const taken=Games.expire?.(duel,content);if(taken)submit(null,taken.guess);
+      }
     }else blocTime('');
     if(duel.phase==='reveal'){const element=$('#duel-countdown');if(element)element.textContent=`Siguiente en ${Math.max(0,Math.ceil((round.nextAt-now)/1000))} s`}
   }
@@ -657,10 +660,12 @@ ${window.Bets&&duel.stakes!==false&&!rival().bot?Bets.picker({compact:true}):''}
     }
     return response;
   }
-  async function submit(event){
-    event.preventDefault();if(busy||!duel||duel.phase!=='question')return;
+  // preset: la respuesta que manda el juego al agotarse el tiempo (Games.expire), sin leer la caja.
+  async function submit(event,preset){
+    event?.preventDefault();if(busy||!duel||duel.phase!=='question')return;
     let guess;
-    if(playsGame()){
+    if(preset!==undefined)guess=preset;
+    else if(playsGame()){
       // La respuesta de los demás juegos (un texto, un trazo o un año) la prepara duel-games.js.
       const taken=Games.read(duel,content);
       if(taken.error){if($('#duel-help'))$('#duel-help').textContent=taken.error;return}
