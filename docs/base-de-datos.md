@@ -508,9 +508,9 @@ Añade una columna a `public.social_profiles` (migración `20261119111924_amigos
 | --- | --- | --- | --- |
 | `look` | `jsonb` | nulo u objeto | Aspecto del avatar del jugador, para enseñarlo en la lista de amigos. Lo guardan el `pulso` de `/api/social` y la entrada al Lobby, solo cuando cambia. |
 
-La tabla ya tiene RLS, `revoke all ... from public, anon, authenticated` y permisos de lectura, inserción y actualización para `service_role`: la columna nueva los hereda. Mientras la migración no esté aplicada, `lib/social-store.mjs` detecta el rechazo de PostgREST (`42703` al leer, `PGRST204` al escribir), sigue sin aspecto (`look: null` en la lista de amigos) y vuelve a probar a los 5 minutos.
+La tabla ya tiene RLS, `revoke all ... from public, anon, authenticated` y permisos de lectura, inserción y actualización para `service_role`: la columna nueva los hereda. Si la columna faltara (por ejemplo, en otro entorno sin la migración), `lib/social-store.mjs` detecta el rechazo de PostgREST (`42703` al leer, `PGRST204` al escribir), sigue sin aspecto (`look: null` en la lista de amigos) y vuelve a probar a los 5 minutos.
 
-### Solicitudes de amistad por nombre (migración `20261201120000_amigos_solicitudes`, pendiente de aplicar)
+### Solicitudes de amistad por nombre (migración `20261201120000_amigos_solicitudes`, aplicada el 2026-12-01)
 
 Añade una columna a `public.social_contacts` y el permiso de borrado para el servidor ([decisión 0135](decisiones/0135-amigos-buscar-online-chat-y-retos.md)).
 
@@ -619,7 +619,7 @@ Las usa `lib/stores.mjs`. Se configuran en el proyecto `faraday-gg` de Vercel, e
 | `20261121120000` | [salon_multijugador](../supabase/migrations/20261121120000_salon_multijugador.sql) | Crea `casino_rooms` (Salón multijugador), con RLS y sin permisos públicos. | 2026-11-21, por Luis desde el editor SQL (ver [Salón multijugador](#salón-multijugador)) |
 | `20261126120000` | [lobby](../supabase/migrations/20261126120000_lobby.sql) | Crea `lobby_presence` (sin registro en el WAL) y `lobby_events` (Lobby público, con el índice único de turnos `lobby_events_slot_idx`), con RLS y sin permisos públicos. | **Pendiente**: aplicar con confirmación del responsable. Hasta entonces `/api/lobby` responde 503 |
 | `20261126120100` | [amigos_aspecto](../supabase/migrations/20261126120100_amigos_aspecto.sql) | Añade `social_profiles.look` (avatar en la lista de amigos). | **Pendiente**: aplicar con confirmación del responsable. Hasta entonces los amigos salen sin aspecto |
-| `20261201120000` | [amigos_solicitudes](../supabase/migrations/20261201120000_amigos_solicitudes.sql) | Añade `social_contacts.requested_by` (solicitudes por nombre de usuario) y el permiso de borrado para `service_role`. | **Pendiente**: aplicar con confirmación del responsable. Hasta entonces no se puede pedir amistad por nombre |
+| `20261201120000` | [amigos_solicitudes](../supabase/migrations/20261201120000_amigos_solicitudes.sql) | Añade `social_contacts.requested_by` (solicitudes por nombre de usuario) y el permiso de borrado para `service_role`. | 2026-12-01, por Luis desde el editor SQL |
 
 ## Pendiente
 
