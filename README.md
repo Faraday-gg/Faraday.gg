@@ -48,7 +48,7 @@ node tests/ascension-flight.test.mjs
 
 ## Amigos y ligas
 
-Abre el icono de personas en la cabecera. Desde el panel puedes entrar en tus ligas y al Circuito de amigos. Con tu cuenta puedes activar un apodo social, copiar tu enlace de amistad y aceptar invitaciones. Tus amigos pueden ver tu presencia y la fecha en que jugaste recientemente si compartes actividad. El chat directo funciona entre amistades activas y conserva hasta 60 mensajes por conversación. El modo local con sesión simulada se prueba con `node tests/social.test.mjs`. Consulta la [decisión 0102](docs/decisiones/0102-portada-avatar-y-amigos.md).
+Pulsa «Amigos y ligas» en el bloque «Con amigos» de la portada o en el menú. Desde el panel puedes entrar en tus ligas y al Circuito de amigos. Con tu cuenta puedes activar un apodo social, buscar a otros por su nombre de usuario y pedirles amistad, copiar tu enlace de amistad y aceptar invitaciones. Cada amigo sale con su personaje, separado en «En línea» y «Desconectados», y con «Retar» le mandas por el chat un duelo del juego que elijas ([decisión 0135](docs/decisiones/0135-amigos-buscar-online-chat-y-retos.md)). Tus amigos pueden ver tu presencia y la fecha en que jugaste recientemente si compartes actividad. El chat directo funciona entre amistades activas y conserva hasta 60 mensajes por conversación. El modo local con sesión simulada se prueba con `node tests/social.test.mjs`. Consulta la [decisión 0102](docs/decisiones/0102-portada-avatar-y-amigos.md).
 
 ## Probar las celebraciones del avatar
 

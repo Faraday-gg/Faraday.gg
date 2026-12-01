@@ -114,7 +114,6 @@
           </div>
         </nav>
         <div class="home-actions">
-          <button class="home-friends" type="button" data-open-social aria-haspopup="dialog" aria-label="Amigos y ligas" title="Amigos y ligas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3.2 3.2 0 0 1 0 6m2 3a5 5 0 0 1 3 4v2"/></svg></button>
           <button class="home-profile" id="home-profile" type="button" data-open-profile aria-label="Tu avatar, nivel y faradios"></button>
           <button class="home-account" id="home-account" type="button" data-auth-open aria-haspopup="dialog"><span class="home-account-label">Entrar</span></button>
         </div>
@@ -215,10 +214,17 @@
         <button class="game-secondary" type="button" data-social-league>Mis ligas <span aria-hidden="true">↗</span></button>
         <button class="game-secondary" type="button" data-social-circuit>Circuito de amigos <span aria-hidden="true">↗</span></button>
       </div>
+      <section class="social-search" id="social-search" aria-label="Buscar amigos" hidden>
+        <form id="social-search-form" role="search"><label for="social-search-q">Buscar por nombre de usuario</label>
+          <div class="social-search-row"><input id="social-search-q" type="search" minlength="2" maxlength="24" autocomplete="off" placeholder="Apodo de tu amigo" required><button class="game-primary" type="submit">Buscar</button></div></form>
+        <ul class="social-list social-results" id="social-search-results" aria-label="Resultados de la búsqueda"></ul>
+      </section>
       <section id="social-friends" aria-label="Amigos"></section>
       <p class="social-feedback" role="status" id="social-feedback"></p>
       <section id="social-chat" aria-label="Chat directo" hidden>
-        <div class="social-chat-head"><h3 id="social-chat-title"></h3><button type="button" class="game-secondary" data-social-back>Volver a amigos</button></div>
+        <div class="social-chat-head"><span class="social-chat-who"><span id="social-chat-face"></span><span><h3 id="social-chat-title"></h3><small id="social-chat-status"></small></span></span><button type="button" class="game-secondary" data-social-back>Volver</button></div>
+        <div class="social-chat-actions"><button type="button" class="game-primary" data-social-chat-challenge>Retar a un duelo</button></div>
+        <div class="friend-games" id="social-chat-games" hidden></div>
         <ol class="social-messages" aria-label="Mensajes de la conversación"></ol>
         <form id="social-message-form"><label class="sr-only" for="social-message">Escribe un mensaje</label><input id="social-message" type="text" maxlength="300" autocomplete="off" placeholder="Escribe un mensaje" required><button class="game-primary" type="submit">Enviar</button></form>
         <button class="social-block" type="button" data-social-block>Bloquear amistad</button>

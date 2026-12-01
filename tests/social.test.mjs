@@ -9,7 +9,7 @@ import {createSocial,lookOf,sameLook} from '../lib/social.mjs';
 
 const dir=mkdtempSync(join(tmpdir(),'faraday-social-'));
 const file=join(dir,'social.json');
-const users=['ana','beto','clara'];
+const users=['ana','beto','clara','dani'];
 const accounts=Object.fromEntries(users.map(name=>[name,{player:randomUUID(),email:name+'@example.test'}]));
 const auth={async current(request,readCookie){
   const account=accounts[readCookie(request,'test-user')];
@@ -95,6 +95,63 @@ try{
   await expect(404,'beto','agregar',{code:(await expect(200,'ana','amigos')).invite});
   assert.deepEqual((await expect(200,'beto','amigos')).friends,[]);
 
+  // Buscar por nombre de usuario y pedir amistad: la solicitud no es amistad hasta que se acepta; pedírsela de vuelta
+  // la acepta; rechazar (o cancelar la propia) la borra.
+  {
+    await expect(400,'clara','buscar',{q:' a '});
+    await expect(400,'clara','buscar',{q:'*,()'});
+    const found=(await expect(200,'clara','buscar',{q:'ANA'})).results;
+    assert.deepEqual(found.map(({name,status})=>[name,status]),[['ana','']]);
+    assert.match(found[0].token,/^[a-f\d]{24}$/);
+    assert.ok(!JSON.stringify(found).includes(accounts.ana.player),'la búsqueda no enseña el identificador del jugador');
+    assert.deepEqual((await expect(200,'clara','buscar',{q:'clara'})).results,[],'uno mismo no sale');
+    await expect(404,'clara','solicitar',{name:'ana',token:'0'.repeat(24)});
+    const asked=await expect(200,'clara','solicitar',{name:'ana',token:found[0].token});
+    assert.equal(asked.sent,true);
+    assert.equal((await expect(200,'clara','solicitar',{name:'ana',token:found[0].token})).id,asked.id,'repetirla no crea otra');
+    assert.equal((await expect(200,'clara','buscar',{q:'an'})).results.find(one=>one.name==='ana').status,'enviada');
+    assert.equal((await expect(200,'ana','buscar',{q:'clara'})).results[0].status,'recibida');
+    const anaList=await expect(200,'ana','amigos');
+    assert.deepEqual(anaList.friends,[]);
+    assert.deepEqual(anaList.requests,{recibidas:[{id:asked.id,name:'clara',look:null}],enviadas:[]});
+    assert.deepEqual((await expect(200,'clara','amigos')).requests.enviadas.map(one=>one.name),['ana']);
+    await expect(404,'clara','chat',{id:asked.id});
+    await expect(404,'clara','aceptar',{id:asked.id});
+    await expect(404,'dani','aceptar',{id:asked.id});
+    assert.deepEqual((await expect(200,'ana','aceptar',{id:asked.id})).friend,{id:asked.id,name:'clara'});
+    assert.deepEqual((await expect(200,'ana','amigos')).friends.map(one=>one.name),['clara']);
+    assert.equal((await expect(200,'ana','buscar',{q:'clara'})).results[0].status,'amigo');
+    await expect(409,'clara','solicitar',{name:'ana',token:found[0].token});
+
+    // Cruzadas: dani se la pide a ana y ana a dani; la segunda acepta la primera.
+    const toAna=(await expect(200,'dani','buscar',{q:'ana'})).results[0],toDani=(await expect(200,'ana','buscar',{q:'dani'})).results[0];
+    await expect(200,'dani','solicitar',{name:'ana',token:toAna.token});
+    assert.equal((await expect(200,'ana','solicitar',{name:'dani',token:toDani.token})).friend.name,'dani');
+    // Rechazar borra la solicitud y se puede volver a pedir.
+    const clara=(await expect(200,'dani','buscar',{q:'clara'})).results[0];
+    const again=await expect(200,'dani','solicitar',{name:'clara',token:clara.token});
+    assert.deepEqual(await expect(200,'clara','rechazar',{id:again.id}),{removed:true});
+    assert.deepEqual((await expect(200,'dani','amigos')).requests.enviadas,[]);
+    await expect(200,'dani','solicitar',{name:'clara',token:clara.token});
+    const mine=(await expect(200,'dani','amigos')).requests.enviadas[0];
+    await expect(200,'dani','rechazar',{id:mine.id});
+
+    // Retar desde el chat: el reto es un mensaje con juego y código, y la lista lo enseña 10 minutos.
+    const pairId=asked.id;
+    await expect(400,'clara','retar',{id:pairId,message:randomUUID(),game:'parchis',code:'ABC234'});
+    await expect(400,'clara','retar',{id:pairId,message:randomUUID(),game:'traza',code:'abc'});
+    await expect(200,'clara','retar',{id:pairId,message:randomUUID(),game:'traza',code:'abc234'});
+    const retada=(await expect(200,'ana','amigos')).friends.find(one=>one.name==='clara');
+    assert.deepEqual([retada.reto.game,retada.reto.code],['traza','ABC234']);
+    assert.equal(retada.last,retada.reto.at);
+    const said=(await expect(200,'ana','chat',{id:pairId})).messages.at(-1);
+    assert.deepEqual([said.kind,said.game,said.code,said.mine,said.text],['reto','traza','ABC234',false,'Te reto a un duelo de Traza la tendencia.']);
+    assert.equal((await expect(200,'clara','amigos')).friends.find(one=>one.name==='ana').reto,undefined,'el propio reto no sale como recibido');
+    now+=11*60_000;
+    const stale=(await expect(200,'ana','amigos')).friends.find(one=>one.name==='clara');
+    assert.equal(stale.reto,undefined);assert.ok(stale.last);
+  }
+
   // Supabase sin la columna social_profiles.look (migración 20261126120100 aún sin aplicar): la lista de amigos y el
   // pulso siguen funcionando sin aspecto, sin insistir en cada petición. Con la columna, el aspecto se guarda y sale.
   {
@@ -105,7 +162,12 @@ try{
     const fake=async(raw,init={})=>{
       const url=new URL(raw),query=url.searchParams,table=url.pathname.split('/').pop(),wanted=query.get('player_hash')||'';
       if(broken)throw Error('Supabase respondió 500: caída');
-      if(table==='social_contacts')return Response.json([{id:'6a1f0c9e-0000-4000-8000-000000000001',first_player:A,second_player:B}]);
+      if(table==='social_contacts'){
+        // Sin la migración 20261201120000, filtrar por requested_by falla; con ella, no hay solicitudes pendientes.
+        const filter=query.get('requested_by');calls.push({method:'GET',pending:!!filter});
+        if(filter&&!migrated)reject('42703','column social_contacts.requested_by does not exist');
+        return Response.json(filter==='not.is.null'?[]:[{id:'6a1f0c9e-0000-4000-8000-000000000001',first_player:A,second_player:B}]);
+      }
       assert.equal(table,'social_profiles');
       if(init.method==='PATCH'){
         const patch=JSON.parse(init.body);calls.push({method:'PATCH',look:'look' in patch});
@@ -121,6 +183,10 @@ try{
     let listed=await remote(A,{action:'amigos'});
     assert.equal(listed.status,200);assert.deepEqual(listed.body.friends.map(friend=>[friend.name,friend.look,friend.online]),[['beto',null,true]]);
     assert.equal(tries(),1);
+    assert.deepEqual(listed.body.requests,{recibidas:[],enviadas:[]});
+    const pendingTries=calls.filter(entry=>entry.pending).length;
+    await remote(A,{action:'amigos'});
+    assert.equal(calls.filter(entry=>entry.pending).length,pendingTries,'tampoco se insiste con requested_by');
     assert.equal((await remote(B,{action:'pulso',look:{top:'camiseta-azul'}})).status,200);
     assert.equal((await remote(A,{action:'amigos'})).status,200);
     assert.equal(tries(),1,'no se vuelve a pedir la columna que falta en cada petición');
@@ -140,7 +206,7 @@ try{
     broken=true;
     await assert.rejects(remote(A,{action:'amigos'}),/500/);
   }
-  console.log('Panel social: sesión, invitaciones, avatar de los amigos, privacidad, chat, concurrencia, persistencia y columna look opcional correctos.');
+  console.log('Panel social: sesión, invitaciones, avatar de los amigos, privacidad, chat, búsqueda por nombre, solicitudes, retos por chat, concurrencia, persistencia y columna look opcional correctos.');
 }finally{
   rmSync(dir,{recursive:true,force:true});
 }
