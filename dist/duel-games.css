@@ -1,99 +1,86 @@
-/* Duelos de Ascensión, Traza la tendencia y Archivo Vivo (duel-games.js): el selector de juego del portal y, para cada
-   juego, la pregunta, la caja de respuesta, el resultado de la ronda y el repaso final. Usa los colores de la tarjeta
-   del duelo (--g-*), así vale tanto sobre el fondo de color de la pregunta como sobre el oscuro del resultado. */
+/* Duelos de Ascensión, Traza la tendencia y Archivo Vivo (duel-games.js): el selector de juego del portal y el encaje,
+   dentro de la tarjeta del duelo, de las piezas de cada partida individual (tendencias.css, ascension.css y
+   archivo-vivo.css): el juego se ve y se juega igual que en solitario. Lo que queda es lo propio del duelo. */
 
-/* Selector de juego: cuatro fichas en una fila; la elegida va rellena con su color. */
-.duel-games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
-.duel-game{display:grid;justify-items:center;gap:5px;min-width:0;padding:9px 4px 8px;border:0;border-radius:16px;background:var(--g-hover);color:var(--g-fg);cursor:pointer;box-shadow:0 3px 0 #0000002e;transition:transform .08s,box-shadow .08s,background .15s}
+/* Selector de juego: cuatro fichas en una fila. Cada una lleva su color también sin elegir (fondo teñido, borde e icono
+   en su color) para que se vean como juegos distintos y no como botones grises; la elegida va rellena, con labio,
+   y una marca de «elegido». */
+.duel-games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.duel-game{position:relative;display:grid;justify-items:center;align-content:center;gap:7px;min-width:0;min-height:96px;padding:12px 4px 10px;border:2px solid color-mix(in srgb,var(--tile) 70%,transparent);border-radius:18px;background:color-mix(in srgb,var(--tile) 22%,var(--g-bg));color:var(--g-fg);cursor:pointer;box-shadow:0 4px 0 color-mix(in srgb,var(--tile) 45%,#000),0 8px 16px -8px #0009;transition:transform .12s,box-shadow .12s,background .15s,filter .12s}
 .duel-game[data-tone=coral]{--tile:#ff6548}
-.duel-game-art{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:color-mix(in srgb,var(--tile) 34%,transparent)}
-.duel-game-art svg{width:22px;height:22px}
-.duel-game b{max-width:100%;font:800 12px/1.15 var(--display);letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.duel-game:hover{background:color-mix(in srgb,var(--tile) 26%,var(--g-hover))}
-.duel-game:active{transform:translateY(3px);box-shadow:0 0 0 transparent}
-.duel-game:focus-visible{outline:3px solid var(--g-accent);outline-offset:2px}
-.duel-game[aria-pressed=true]{background:var(--tile);color:#202630;box-shadow:0 3px 0 color-mix(in srgb,var(--tile) 60%,#000)}
-.duel-game[aria-pressed=true] .duel-game-art{background:#ffffff59}
+.duel-game-art{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--tile);color:#202630;box-shadow:0 3px 0 #00000033}
+.duel-game-art svg{width:26px;height:26px}
+.duel-game b{max-width:100%;font:800 15px/1.15 var(--display);letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.duel-game:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--tile) 34%,var(--g-bg));box-shadow:0 6px 0 color-mix(in srgb,var(--tile) 45%,#000),0 12px 20px -8px #000a}
+.duel-game:active{transform:translateY(4px);box-shadow:0 0 0 transparent}
+.duel-game:focus-visible{outline:3px solid var(--g-accent);outline-offset:3px}
+.duel-game[aria-pressed=true]{border-color:#fff;background:var(--tile);color:#202630;box-shadow:0 4px 0 color-mix(in srgb,var(--tile) 55%,#000),0 0 0 4px color-mix(in srgb,var(--tile) 35%,transparent),0 10px 22px -6px color-mix(in srgb,var(--tile) 70%,#000)}
+.duel-game[aria-pressed=true] .duel-game-art{background:#fffffff0}
+.duel-game[aria-pressed=true]:after{content:"";position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;background:#202630 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffdb70' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat;box-shadow:0 0 0 2px #fff}
+@media(max-width:420px){.duel-games{gap:7px}.duel-game{min-height:84px;padding:10px 2px 8px}.duel-game-art{width:40px;height:40px}.duel-game-art svg{width:23px;height:23px}.duel-game b{font-size:13px}}
 /* En la pantalla «VS», a qué se va a jugar. */
 .versus-game{position:absolute;top:max(18px,env(safe-area-inset-top));left:50%;z-index:5;transform:translateX(-50%);margin:0;padding:6px 14px;border-radius:40px;background:#11141cd9;color:#ffdb70;font:800 13px var(--display);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
-
-/* Pregunta */
-.duel-content .dg-title{margin:12px 0 8px;font-size:clamp(20px,5.2vw,28px);line-height:1.15}
-.dg-desc{margin:0 0 6px;font-size:14px;line-height:1.4;opacity:.88}
-.dg-meta{margin:0 0 12px;font-size:12px;font-weight:700;color:var(--g-muted)}
-.dg-form{margin-top:8px}
-.dg-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
-.dg-actions .duel-rival-state{flex:1}
-.dg-actions .game-primary,.dg-actions .game-secondary{flex:none;padding:13px 20px;white-space:nowrap}
-.dg-actions button:disabled{opacity:.45;cursor:not-allowed}
-/* Móvil: el botón flotante del chat (abajo a la derecha, duel-chat.css) no pisa «Enviar» / «Confirmar año». El estado
-   del rival sube a su propia línea y los botones dejan libre el hueco del flotante. */
-@media(max-width:560px){
-  .dg-actions{flex-wrap:wrap;padding-right:48px}
-  .dg-actions .duel-rival-state{order:-1;flex:1 0 100%}
-  .dg-actions .game-primary{flex:1}
-}
 .duel-sent .dg-sent{font:700 clamp(20px,5vw,28px)/1.15 var(--display);overflow-wrap:anywhere}
+/* La pregunta de los juegos ocupa la tarjeta entera, como la ventana de su partida individual. */
+.duel-content :is(.dg-trends,.dg-asc,.dg-av){margin-top:12px}
+.duel-content :is(.dg-trends,.dg-asc,.dg-av) .duel-rival-state{margin:12px 0 0}
 
-/* Traza: la gráfica va siempre sobre un panel oscuro, para que las líneas se lean igual en la pregunta y en el resultado. */
-.dg-chart{margin:6px 0 4px;padding:8px 4px 4px;border-radius:16px;background:#1c2c48;color:#fff8ec}
-.dg-plot{display:block;width:100%;height:auto;overflow:visible;-webkit-user-select:none;user-select:none}
-.dg-plot.is-drawing{touch-action:none;cursor:crosshair}
-.dg-zone{fill:#fff8ec14}
-.dg-grid{stroke:#fff8ec24;stroke-width:1}
-.dg-cut{stroke:#fff8ec;stroke-width:1.5;stroke-dasharray:3 4;opacity:.6}
-.dg-tick{fill:#fff8ec;opacity:.8;font:600 10px var(--font)}
-.dg-history,.dg-drawn,.dg-actual,.dg-guess{fill:none;stroke-linejoin:round;stroke-linecap:round}
-.dg-history{stroke:#fff8ec;stroke-width:2.5}
-.dg-pin{fill:#ffdb70;stroke:#1c2c48;stroke-width:2}
-.dg-drawn{stroke:#ffdb70;stroke-width:3}
-.dg-dots circle{fill:#ffdb70}
-.dg-hint{fill:#fff8ec;opacity:.6;font:800 13px var(--display);pointer-events:none}
-.dg-actual{stroke:#fff8ec;stroke-width:3.5}
-.dg-guess{stroke:var(--c);stroke-width:2.5;stroke-dasharray:6 4}
-.dg-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:2px 8px 4px;font-size:12px;font-weight:700}
-.dg-legend span{display:inline-flex;align-items:center;min-width:0}
-.dg-swatch{display:inline-block;flex:none;width:14px;height:4px;margin-right:6px;border-radius:4px;background:var(--c);vertical-align:middle}
-.dg-swatch.is-real{background:#fff8ec}
-.dg-unit{font-weight:600;opacity:.85}
-.dg-caption{margin:6px 0 2px;font-size:13px;line-height:1.4;color:var(--g-muted)}
-.dg-count{margin:0;min-height:18px;font-size:13px;font-weight:700}
-.dg-line{margin-top:6px;font-size:13px}
-.dg-line summary{cursor:pointer;font-weight:700;color:var(--g-muted)}
-.dg-line>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
-.dg-line label{flex:1 1 100%;font-size:12px}
-.dg-line input{flex:1;min-width:0;border:2px solid var(--g-line);border-radius:12px;background:transparent;color:var(--g-fg);font:700 16px var(--num);padding:8px 10px}
-.dg-line .game-secondary{padding:9px 16px}
+/* Traza: el tablero de la partida individual. En la tarjeta del duelo va la gráfica estrecha (la del móvil), con sus
+   mismos tamaños de letra. */
+.dg-trends{color:var(--ink);text-align:left}
+.dg-trends .trends-plot text{font-size:12px}
+.dg-trends .trends-plot .trends-axis-title{font-size:12px}
+.dg-trends .trends-plot .trends-end-label text{font-size:11px}
+.dg-trends .trends-plot .trends-hint-text{font-size:16px}
+.dg-trends .trends-question-controls .form-error:empty{display:none}
+.dg-trends-source{margin-top:12px;padding:12px 14px;border-radius:16px;background:var(--paper);color:var(--ink);text-align:left}
+.dg-trends-source .dg-credit{color:var(--muted)}
 
-/* Archivo Vivo: la foto (se amplía al tocarla) y el año, escrito o con el deslizador. */
-.dg-photo{display:block;width:100%;margin:4px 0 10px;padding:0;border:0;border-radius:16px;overflow:hidden;background:#11141c;cursor:zoom-in}
-.dg-photo img{display:block;width:100%;max-height:min(30vh,250px);object-fit:contain}
-.dg-photo.is-large{cursor:zoom-out}
-.dg-photo.is-large img{max-height:none}
-.dg-photo:focus-visible{outline:3px solid var(--g-accent);outline-offset:2px}
-.dg-clue{margin:0 0 8px;font-size:13px}
-.dg-clue summary{cursor:pointer;font-weight:700;color:var(--g-muted)}
-.dg-clue p{margin:6px 0 0;line-height:1.45}
-.dg-year{display:flex;align-items:center;gap:10px}
-.dg-year button{flex:none;width:46px;height:46px;border:2px solid var(--g-fg);border-radius:50%;background:transparent;color:var(--g-fg);font:700 24px/1 var(--display);cursor:pointer}
-.dg-year input{flex:1;min-width:0;border:0;border-bottom:2px solid var(--g-fg);border-radius:0;background:transparent;color:var(--g-fg);text-align:center;font:700 clamp(28px,8vw,40px) var(--display);padding:6px 0;outline:0;-moz-appearance:textfield;appearance:textfield}
-.dg-year input::-webkit-outer-spin-button,.dg-year input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-.dg-year input:focus{border-bottom-color:var(--g-accent)}
-.dg-year input::placeholder{font-size:20px;color:color-mix(in srgb,var(--g-fg) 42%,transparent)}
-.dg-range{display:block;width:100%;margin:14px 0 0;accent-color:var(--g-accent)}
-.dg-range-ends{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--g-muted)}
+/* Ascensión: el vuelo del avatar detrás y la tarjeta oscura de la partida individual delante. */
+.dg-asc{
+  --as-ink:#f5f3ec;--as-muted:#bcc8d5;--as-soft:#dbe4ec;--as-accent:#ffd48c;--as-line:#d4e6ff29;--as-panel:#101b2cf5;
+  position:relative;isolation:isolate;display:grid;gap:10px;padding:0 0 12px;overflow:hidden;
+  border-radius:20px;background:#101e34;color:var(--as-ink);color-scheme:dark;text-align:left;
+}
+.dg-asc *{box-sizing:border-box}
+.dg-asc-flight{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.dg-asc .ascension-expedition{position:relative;top:auto;z-index:1;min-height:clamp(190px,30svh,260px);padding:12px;align-items:flex-end}
+.dg-asc .ascension-altitude p{font-size:clamp(27px,7vw,40px)}
+.dg-asc .ascension-play{position:relative;z-index:1;width:auto;margin:0 12px;padding:20px 18px}
+.dg-asc .ascension-card h3{font-size:clamp(22px,5vw,32px)}
+.dg-asc .form-error:empty{display:none}
+.dg-asc .form-error{margin:8px 0 0;color:#ffb4a4}
+.dg-asc .duel-sent{color:var(--as-ink)}
+.dg-asc .duel-rival-state{color:var(--as-soft)}
+.dg-asc .ascension-outcome{margin-bottom:14px}
+.dg-asc-details{margin-top:12px;padding:12px 14px;border-radius:16px;background:#101b2c;color:#f5f3ec;text-align:left}
+.dg-asc-details summary{cursor:pointer;font-weight:650}
+.dg-asc-details ul{margin:8px 0 0;padding-left:18px;line-height:1.5}
+.dg-asc-details a{color:inherit}
+
+/* Archivo Vivo: la foto (con su botón para entrar en el año en 360°) y el panel del año de la partida individual. */
+.dg-av{
+  --av-dark:#1c2030;--av-surface:#272e45;--av-paper:#f8f4e9;--av-accent:#d4e0ff;
+  grid-template-columns:minmax(0,1fr);padding:12px;border-radius:19px;background:var(--av-dark);color:var(--av-paper);text-align:left;
+}
+.dg-av [hidden]{display:none}
+.dg-av .av-panel .duel-rival-state{color:#222738}
+.dg-av .av-panel h3{font-size:clamp(25px,6vw,38px)}
+/* Dentro del año: el visor ocupa toda la pantalla, con «Volver a responder» arriba, como en la partida individual. */
+.dg-av-immersive .dg-av .av-stage{position:fixed;inset:0;z-index:1000;display:block;background:#101217}
+.dg-av-immersive .dg-av .av-viewer{height:100%;aspect-ratio:auto;border:0;border-radius:0}
+.dg-av-bar{position:absolute;top:max(10px,env(safe-area-inset-top));left:10px;z-index:3;display:flex;align-items:center;gap:8px}
+.dg-av-clock{min-height:40px;display:inline-flex;align-items:center;padding:0 12px;border-radius:8px;background:#181d2bf2;color:#fff;font:750 15px var(--num);font-variant-numeric:tabular-nums}
+.dg-av-clock[hidden]{display:none}
+.dg-av-immersive .av-viewer-meta{top:max(60px,calc(env(safe-area-inset-top) + 50px))}
+.dg-av-back{min-height:40px;padding:0 14px;border:0;border-radius:8px;background:#ffe9bd;color:#1c2030;font:750 14px var(--font);cursor:pointer}
+.dg-av-back:hover{background:#fff2d6}
+.dg-av-back:focus-visible{outline:3px solid #7286c5;outline-offset:2px}
 
 /* Resultado de la ronda y repaso final */
 .duel-col .dg-col-guess{font:700 clamp(15px,3.6vw,19px)/1.2 var(--display)}
-.duel-real .dg-real-text{font:700 clamp(20px,5vw,28px)/1.15 var(--display);overflow-wrap:anywhere}
-.dg-solved{display:grid;grid-template-columns:minmax(0,104px) 1fr;gap:10px;align-items:stretch}
-.dg-solved img{display:block;width:100%;height:100%;max-height:120px;object-fit:cover;border-radius:14px}
-.dg-solved .duel-real{align-content:center}
 .dg-credit{margin:8px 0 0;font-size:12px;line-height:1.45;color:var(--g-muted)}
 .dg-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-.dg-examples{display:grid;gap:6px;margin:0;padding:0;list-style:none}
-.dg-examples li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px}
-.dg-examples span{flex:none;font-size:12px;font-weight:700;color:var(--g-muted)}
 .dg-review{padding:0 0 12px}
 .dg-review .duel-review-guesses{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 .dg-review .duel-review-guesses dd small{display:block;font-size:11px;color:var(--g-muted)}

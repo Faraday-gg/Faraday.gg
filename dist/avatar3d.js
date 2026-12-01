@@ -616,7 +616,7 @@ const SCALE=Math.min(window.devicePixelRatio||1,2),TURN=-.3,reduced=window.match
 // Encuadres: frame = alto que debe caber, width = ancho, target = altura a la que mira la cámara, x = desplazamiento lateral.
 // shoes se ve de lado, para que se vea el logotipo (la puntera queda a la izquierda, por eso se desplaza). Todos dejan margen
 // para el pelo más alto (afro, moño, corona), los saltos y la sombra, que no deben cortarse con el borde del lienzo.
-const VIEWS={full:{ratio:2/3,frame:3.45,width:2.3,target:1.55},bust:{ratio:1,frame:2.2,target:2},legs:{ratio:1,frame:1.5,target:.46},shoes:{ratio:1,frame:1.05,target:.24,x:-.08},torso:{ratio:1,frame:1.75,target:1},stage:{ratio:1,frame:3.5,target:1.58},flight:{ratio:1,frame:3.5,target:1.58,shadow:false},home:{ratio:1,frame:3.45,width:3.6,target:1.5}};
+const VIEWS={full:{ratio:2/3,frame:3.45,width:2.3,target:1.55},bust:{ratio:1,frame:2.2,target:2},legs:{ratio:1,frame:1.5,target:.46},shoes:{ratio:1,frame:1.05,target:.24,x:-.08},torso:{ratio:1,frame:1.75,target:1},stage:{ratio:1,frame:3.5,target:1.58},flight:{ratio:1,frame:4.4,target:1.15,shadow:false},home:{ratio:1,frame:3.45,width:3.6,target:1.5}};
 const TAN=Math.tan(THREE.MathUtils.degToRad(13.5));
 function renderAvatarFrame(context,width,height,viewCamera){
   renderer.setViewport(0,0,width,height);renderer.setScissor(0,0,width,height);renderer.clear();renderer.render(scene,viewCamera);
@@ -744,7 +744,10 @@ function firstPerson(canvas, look, ground) {
   };
 }
 
-const sizeOf=(el,mode)=>{const view=VIEWS[mode]||VIEWS.full,width=Math.min(BUF_W,Math.ceil(el.clientWidth*SCALE/16)*16,Math.floor(BUF_H*view.ratio));return [width,Math.round(width/view.ratio)]};
+// Con data-pixel (Ascensión) el avatar se pinta a baja resolución: un píxel del lienzo ocupa `pixel` px de pantalla.
+const sizeOf=(el,mode)=>{const view=VIEWS[mode]||VIEWS.full,pixel=+el.dataset.pixel;
+  if(pixel>0){const w=Math.max(24,Math.min(BUF_W,Math.round(el.clientWidth/pixel)));return [w,Math.round(w/view.ratio)]}
+  const width=Math.min(BUF_W,Math.ceil(el.clientWidth*SCALE/16)*16,Math.floor(BUF_H*view.ratio));return [width,Math.round(width/view.ratio)]};
 // Imágenes fijas (marcador, avisos, tienda): se dibujan una vez y se guardan.
 const shots=new Map();
 function snapshot(look,mode,width,height){
@@ -1048,7 +1051,11 @@ function animate(item,now){
     shoe.rotation.x=toes-tap-lift;shoe.rotation.z=out;
   });
   const since=t-item.blinkFrom,lid=Math.min(1,Math.max(P.lid,since<.15?Math.sin(since/.15*Math.PI):0));
-  const wide=Math.min(1,P.wide)*(1-lid),open=Math.min(1,P.open);
+  // Hablando por la voz del duelo (voice.js marca data-talking="1" en el contenedor): la boca se abre y se cierra a
+  // ritmo de sílabas, con dos ondas desfasadas para que no parezca un metrónomo.
+  const talking=!reduced&&item.el?.parentElement?.dataset.talking==='1';
+  const syllable=talking?Math.sin(t*17+item.seed)*.6+Math.sin(t*29+item.seed*2)*.4:-1;
+  const wide=Math.min(1,P.wide)*(1-lid),open=Math.min(1,Math.max(P.open,syllable>0?.35+.5*syllable:0));
   const eyeTravel=item.home ? .021 : .014;
   R.eyes.forEach(eye=>{eye.scale.y=1.55*(1-.9*lid)*(1+.28*wide);eye.scale.x=1+.2*wide;eye.position.x=eye.userData.x+cur.eye*eyeTravel;eye.position.y=eye.userData.y+cur.eyeY*eyeTravel});R.lids.forEach(part=>{part.visible=lid<.5&&wide<.25});
   if(R.lips){const down=P.frown>.5,{y,rz,frown}=R.lips.userData;R.lips.rotation.z=down?frown:rz;R.lips.position.y=down?y-.075:y;R.lips.visible=open<.3||!R.shout}
@@ -1235,6 +1242,88 @@ function loop(now){
     drawAvatar(item,now);
   }
 }
+// ---------- Propulsor de Ascensión (decisión 0136). Es una pieza más del modelo: gira con el cuerpo, recibe la misma luz
+// y se pixela con él. Va en el grupo del torso, así sigue las inclinaciones del tronco.
+function addJetpack(entry){
+  const R=entry.parts,host=R.torso?.parent||R.upper||R.body;
+  if(!host||entry.jetpack)return;
+  const steel=mat('#cfd6de'),dark=mat('#394156'),red=mat('#d8544a'),O=.03,front=entry.fem?.25:.31;
+  const pack=new THREE.Group();pack.position.set(0,1,-.42);host.add(pack);
+  add(pack,box(4),dark,[0,0,.06],[.3,.32,.08],[],O);
+  const flames=[];
+  for(const side of [-1,1]){
+    add(pack,capsule(.14,.4),steel,[side*.16,0,-.12],[],[],O);
+    for(const y of [.14,-.14])add(pack,ring(.143,.026),red,[side*.16,y,-.12],[],[Math.PI/2,0,0]);
+    add(pack,sphere(.055,12,8),red,[side*.16,.36,-.12]);
+    add(pack,new THREE.CylinderGeometry(.075,.11,.11,14),dark,[side*.16,-.4,-.12],[],[],O);
+    const flame=new THREE.Group();flame.position.set(side*.16,-.455,-.12);pack.add(flame);
+    add(flame,FLAME_SHAPE(),new THREE.MeshBasicMaterial({vertexColors:true}));
+    flame.visible=false;flames.push(flame);
+    // Correas: pasan por encima del hombro y bajan por el pecho, así de frente también se ve que lo lleva puesto.
+    add(host,box(3),dark,[side*.2,1.27,-.03],[.055,.04,.33],[],O);
+    add(host,box(3),dark,[side*.2,1.1,front],[.045,.17,.025],[],O);
+  }
+  add(host,box(3),dark,[0,1.06,front+.01],[.2,.035,.025],[],O);
+  entry.jetpack={pack,flames};
+}
+// Llama: una gota que baja desde la tobera, de blanco amarillento a rojo en la punta.
+const FLAME_STOPS=[[0,'#fff6c8'],[.22,'#ffd85a'],[.55,'#ff8a3d'],[1,'#d9402f']].map(([at,hex])=>[at,new THREE.Color(hex)]);
+function FLAME_SHAPE(){
+  const points=[];
+  for(let i=0;i<=12;i++){const t=i/12;points.push(new THREE.Vector2(.12*Math.sin(Math.PI*(.18+.82*t))**.8*(1-t*.55),-t))}
+  const geometry=new THREE.LatheGeometry(points,12),p=geometry.attributes.position,colors=[],c=new THREE.Color();
+  for(let i=0;i<p.count;i++){
+    const t=-p.getY(i),k=FLAME_STOPS.findIndex(([at])=>at>=t),[a0,c0]=FLAME_STOPS[Math.max(0,k-1)],[a1,c1]=FLAME_STOPS[Math.max(0,k)];
+    c.copy(c0).lerp(c1,a1>a0?(t-a0)/(a1-a0):0);colors.push(c.r,c.g,c.b);
+  }
+  geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+  return geometry;
+}
+// La escena escribe en el hueco del avatar `_flight` = {turn, thrust, hover, lean, airborne}. Aquí se suaviza y se aplica
+// encima de la animación normal: giro hacia el perfil, inclinación, piernas colgando hacia atrás y brazos pegados al empujar.
+function flightPose(item,now){
+  const f=item.el._flight;
+  if(!f)return;
+  const R=item.entry.parts,dt=Math.min(.1,Math.max(0,(now-(item.flightLast??now))/1000)),k=rate=>1-Math.exp(-dt*rate);
+  item.flightLast=now;
+  if(!item.dragging)item.turn+=((f.turn??item.turn)-item.turn)*(reduced?1:k(4.5));
+  const s=item.flightState||(item.flightState={air:0,lean:0,push:0});
+  s.air+=((f.airborne?1:0)-s.air)*(reduced?1:k(6));
+  s.lean+=((f.lean||0)-s.lean)*(reduced?1:k(7));
+  s.push+=((f.thrust||0)-s.push)*(reduced?1:k(14));
+  const air=s.air;
+  if(air>.01){
+    R.body.rotation.x=s.lean*air;
+    R.legs.forEach((leg,i)=>{
+      const side=i?1:-1,shoe=R.feet[i],[x,y,z]=shoe.userData.home,lift=(.08+i*.1-s.push*.04)*air,out=side*.04*air;
+      leg.rotation.set(-lift,0,out);leg.scale.y=1;
+      shoe.position.set(x+HIP*Math.sin(out),y+HIP*(1-Math.cos(out)*Math.cos(lift)),z+HIP*Math.cos(out)*Math.sin(lift));
+      shoe.rotation.set(.7*air-lift,shoe.rotation.y,out);
+    });
+    const w=Math.min(1,s.push*1.7)*air;
+    if(w>.01)R.arms.forEach(({arm,fore,side})=>{
+      arm.rotation.x+=(.5-arm.rotation.x)*w;arm.rotation.z+=(side*.3-arm.rotation.z)*w;
+      fore.rotation.x+=(-.4-fore.rotation.x)*w;
+    });
+  }
+  const power=Math.max(s.push,(f.hover||0)*air);
+  item.entry.jetpack.flames.forEach((flame,i)=>{
+    flame.visible=power>.02;
+    if(!flame.visible)return;
+    const flicker=reduced?0:Math.sin(now/21+i*2)*.5+Math.sin(now/13+i)*.5;
+    flame.scale.set(.8+power*.55,(.18+power*1.45)*(1+flicker*.14),.8+power*.55);
+  });
+}
+// Punta de cada llama en el lienzo (0 a 1), para que la escena suelte el humo justo ahí.
+const NOZZLE=new THREE.Vector3();
+function trackNozzles(item){
+  const out=[];
+  for(const flame of item.entry.jetpack.flames){
+    NOZZLE.set(0,-Math.max(.1,flame.visible?flame.scale.y:.1),0);flame.localToWorld(NOZZLE).project(camera);
+    out.push({x:(NOZZLE.x+1)/2,y:(1-NOZZLE.y)/2});
+  }
+  item.el._nozzles=out;
+}
 function drawAvatar(item,now){
   const [width,height]=sizeOf(item.el,item.data.mode);
   if(item.canvas.width!==width||item.canvas.height!==height){item.canvas.width=width;item.canvas.height=height}
@@ -1246,9 +1335,29 @@ function drawAvatar(item,now){
     else item.climbRelease=null;
   }
   animate(item,now);
+  if(item.entry.jetpack)flightPose(item,now);
   shoot(item.context,width,height,item.entry,item.data.mode,item.turn,pose);
+  if(item.entry.jetpack)trackNozzles(item);
   effects(item,width,height,now);
+  if(item.el.dataset.pixel)pixelArt(item.context,width,height);
   locate(item);
+}
+// Convierte el render suave en un sprite: alfa binario, paleta reducida y contorno de tinta de un píxel.
+function pixelArt(c,width,height){
+  const image=c.getImageData(0,0,width,height),d=image.data,solid=new Uint8Array(width*height);
+  for(let i=0,p=0;i<d.length;i+=4,p++){
+    if(d[i+3]<110){d[i+3]=0;continue}
+    solid[p]=1;d[i+3]=255;
+    for(let k=0;k<3;k++)d[i+k]=Math.min(255,Math.round(d[i+k]/28)*28);
+  }
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+    const p=y*width+x;
+    if(solid[p])continue;
+    if((x>0&&solid[p-1])||(x<width-1&&solid[p+1])||(y>0&&solid[p-width])||(y<height-1&&solid[p+width])){
+      const i=p*4;d[i]=24;d[i+1]=28;d[i+2]=48;d[i+3]=255;
+    }
+  }
+  c.putImageData(image,0,0);
 }
 function climb(el,pose){
   if(!el?.isConnected)return;
@@ -1362,7 +1471,9 @@ function hydrate(el){
   const [width,height]=sizeOf(el,data.mode),canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;el.dataset.ready='1';
   if(data.live){
     const born=performance.now(),emote=reduced?'':data.emote;
-    const item={el,canvas,context:canvas.getContext('2d'),entry:buildModel(data.look),data,turn:data.turn??TURN,spin:0,dragging:false,born,last:born,home:!!el.closest('.home'),after:null,
+    const entry=buildModel(data.look);
+    if(data.mode==='flight')addJetpack(entry);
+    const item={el,canvas,context:canvas.getContext('2d'),entry,data,turn:data.turn??TURN,spin:0,dragging:false,born,last:born,home:!!el.closest('.home'),after:null,
       seed:Math.random()*100,lean:Math.random()<.5?-1:1,mood:emote==='cheer'||emote==='sad'?emote:'',clip:null,wait:1.2+Math.random()*2.6,blinkAt:.8+Math.random()*3,blinkFrom:-9};
     if(FIRST[emote])play(item,any(FIRST[emote]),0);
     // En la portada, al pasar el ratón por encima vuelve a saludar.

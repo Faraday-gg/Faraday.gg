@@ -301,7 +301,8 @@ html:has(.home-screen) { overflow: hidden; overscroll-behavior: none; }
 }
 .mode-duels .mode-art i + i { background: #ff795f; transform: translateY(2px) rotate(13deg); }
 .mode-trends .mode-art { color: #8be9c3; background: radial-gradient(ellipse 62% 58% at 50% 50%,#8be9c326,transparent 72%); }
-.mode-ascent .mode-art { color: #694832; }
+.mode-ascent .mode-art { background: radial-gradient(ellipse 62% 58% at 50% 50%,#f7c87422,transparent 72%); }
+.mode-ascent .mode-art svg { image-rendering: pixelated; }
 .mode-copy { display: grid; align-content: center; gap: 3px; max-width: 62%; }
 .mode-copy b { font: 700 clamp(17px,1.7vw,25px)/1.04 var(--display); letter-spacing: -.045em; }
 .mode-copy small { color: var(--portal-muted); font-size: clamp(11px,1vw,14px); line-height: 1.28; }

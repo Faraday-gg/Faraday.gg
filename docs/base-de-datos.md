@@ -267,6 +267,8 @@ RLS activado sin políticas y sin permisos para `anon` ni `authenticated`, como 
 
 Desde la [decisión 0095](decisiones/0095-plus-y-premios-de-traza.md), `stats.traza` conserva `{day, score, chest}` de la última diaria premiada y `stats.trazaChestWeek`, el lunes de la semana del último cofre de precisión. `ledger` registra el motivo `traza` con referencia igual a la fecha de Madrid. Los premios comparten el tope diario existente; no cambia el esquema.
 
+Desde la [decisión 0133](decisiones/0133-pase-de-batalla-de-misiones.md), `stats.pass` guarda el pase de batalla de la temporada en curso: `{s, pp, free, plus, d, w, c, chains}` (temporada, puntos, niveles recogidos en cada pista, contadores del día y de la semana con sus misiones Plus recogidas, contadores de la temporada y pasos recogidos de cada hito) y `stats.passOld` el de la anterior. El servidor apunta en `ledger` el motivo `pase` (referencia `<temporada>:<pista>:<nivel>`, `<temporada>:<hito>:<paso>` o `<día o lunes>:<misión>`). No cambia el esquema.
+
 Desde la [decisión 0069](decisiones/0069-protector-de-racha-y-cambio-de-mision.md), `stats` guarda también los días de racha protegidos (`shields`, los diez últimos) y las misiones cambiadas de cada periodo (`day.swap` y `week.swap`: `{la que tocaba: la nueva}`). El servidor apunta en `ledger` los motivos `protector` (referencia = el día protegido), `cambio-mision` (referencia `<día o lunes>:<misión>`) y sus devoluciones `protector-devuelto` y `cambio-devuelto`. No cambia el esquema.
 
 Desde esta decisión el servidor apunta también en `ledger` los motivos `misiones` (referencia `<día o lunes>:<misión>`) y `nivel`, que el navegador ya no puede declarar. `POST /api/answers` lee esta fila en cada respuesta para saber si el jugador tiene cuenta.
@@ -506,7 +508,19 @@ Añade una columna a `public.social_profiles` (migración `20261119111924_amigos
 | --- | --- | --- | --- |
 | `look` | `jsonb` | nulo u objeto | Aspecto del avatar del jugador, para enseñarlo en la lista de amigos. Lo guardan el `pulso` de `/api/social` y la entrada al Lobby, solo cuando cambia. |
 
-La tabla ya tiene RLS, `revoke all ... from public, anon, authenticated` y permisos de lectura, inserción y actualización para `service_role`: la columna nueva los hereda. Mientras la migración no esté aplicada, `lib/social-store.mjs` detecta el rechazo de PostgREST (`42703` al leer, `PGRST204` al escribir), sigue sin aspecto (`look: null` en la lista de amigos) y vuelve a probar a los 5 minutos.
+La tabla ya tiene RLS, `revoke all ... from public, anon, authenticated` y permisos de lectura, inserción y actualización para `service_role`: la columna nueva los hereda. Si la columna faltara (por ejemplo, en otro entorno sin la migración), `lib/social-store.mjs` detecta el rechazo de PostgREST (`42703` al leer, `PGRST204` al escribir), sigue sin aspecto (`look: null` en la lista de amigos) y vuelve a probar a los 5 minutos.
+
+### Solicitudes de amistad por nombre (migración `20261201120000_amigos_solicitudes`, aplicada el 2026-12-01)
+
+Añade una columna a `public.social_contacts` y el permiso de borrado para el servidor ([decisión 0135](decisiones/0135-amigos-buscar-online-chat-y-retos.md)).
+
+| Columna | Tipo | Reglas | Notas |
+| --- | --- | --- | --- |
+| `requested_by` | `text` | nulo, `first_player` o `second_player` | Quien pidió la amistad buscando el apodo del otro. Mientras no sea nulo es una solicitud: no cuenta como amistad ni permite chatear. Al aceptarla se pone a nulo; al rechazarla o cancelarla se borra la fila. |
+
+Permisos: `grant delete on social_contacts to service_role` (rechazar una solicitud borra su fila, con la versión como condición). Mientras la migración no esté aplicada, `lib/social-store.mjs` detecta el rechazo de PostgREST (`42703`), lee las amistades sin ese filtro, devuelve la lista de solicitudes vacía y `solicitar` responde 503; vuelve a probar a los 5 minutos.
+
+Los retos entre amigos no necesitan columna: son mensajes de `social_contacts.messages` con `kind: 'reto'`, `game` y `code`.
 
 ## Funciones
 
@@ -605,6 +619,7 @@ Las usa `lib/stores.mjs`. Se configuran en el proyecto `faraday-gg` de Vercel, e
 | `20261121120000` | [salon_multijugador](../supabase/migrations/20261121120000_salon_multijugador.sql) | Crea `casino_rooms` (Salón multijugador), con RLS y sin permisos públicos. | 2026-11-21, por Luis desde el editor SQL (ver [Salón multijugador](#salón-multijugador)) |
 | `20261126120000` | [lobby](../supabase/migrations/20261126120000_lobby.sql) | Crea `lobby_presence` (sin registro en el WAL) y `lobby_events` (Lobby público, con el índice único de turnos `lobby_events_slot_idx`), con RLS y sin permisos públicos. | **Pendiente**: aplicar con confirmación del responsable. Hasta entonces `/api/lobby` responde 503 |
 | `20261126120100` | [amigos_aspecto](../supabase/migrations/20261126120100_amigos_aspecto.sql) | Añade `social_profiles.look` (avatar en la lista de amigos). | **Pendiente**: aplicar con confirmación del responsable. Hasta entonces los amigos salen sin aspecto |
+| `20261201120000` | [amigos_solicitudes](../supabase/migrations/20261201120000_amigos_solicitudes.sql) | Añade `social_contacts.requested_by` (solicitudes por nombre de usuario) y el permiso de borrado para `service_role`. | 2026-12-01, por Luis desde el editor SQL |
 
 ## Pendiente
 
@@ -662,7 +677,7 @@ La [migración 20261119111924](../supabase/migrations/20261119111924_amigos_y_ch
 | Tabla | Datos y restricciones |
 | --- | --- |
 | `social_profiles` | Clave `(scope, player_hash)`, apodo explícito, token de invitación único por ámbito, última presencia, última señal de juego y visibilidad de actividad. |
-| `social_contacts` | Una amistad por par ordenado y ámbito, con identificador UUID. Ambas referencias son al perfil del mismo ámbito. Guarda hasta 60 mensajes, la versión de escritura y quién bloqueó la relación si se bloqueó. |
+| `social_contacts` | Una amistad por par ordenado y ámbito, con identificador UUID. Ambas referencias son al perfil del mismo ámbito. Guarda hasta 60 mensajes (los retos son mensajes con `kind: 'reto'`), la versión de escritura, quién bloqueó la relación si se bloqueó y, si aún es una solicitud por nombre, quién la pidió (`requested_by`). |
 
 `scope` separa `publico` y `preview`. Las búsquedas de amistades usan la clave del par y un índice para el segundo integrante. Las tablas tienen RLS y permisos explícitos de lectura, inserción y actualización para `service_role`. La API verifica la sesión y la pertenencia a la conversación antes de enviar datos a los dos participantes.
 

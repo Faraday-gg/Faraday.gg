@@ -1047,6 +1047,9 @@ body.lightbox-open{overflow:hidden}
 .sum-label{margin:0 0 8px;color:var(--g-muted);font:800 11px/1 var(--font);letter-spacing:.09em;text-transform:uppercase}
 .sum-score{margin:0;font:700 clamp(64px,10vw,104px)/.95 var(--display);letter-spacing:-.06em;color:var(--g-fg);font-variant-numeric:tabular-nums lining-nums;animation:sum-pop .6s cubic-bezier(.34,1.56,.64,1) both}
 .sum-score.is-blank{font-size:clamp(40px,7vw,56px);letter-spacing:-.04em}
+/* La cifra se ajusta al ancho de su columna según cuántos caracteres tenga (--chars), para que no invada las preguntas. */
+.sum-score-col{container-type:inline-size;min-width:0}
+.sum-score:not(.is-blank){font-size:clamp(32px,calc(100cqw / (var(--chars,6) * .6)),104px);white-space:nowrap}
 .sum-rank{display:inline-block;margin:12px 0 0;padding:6px 12px;border-radius:999px;background:var(--g-fg);color:var(--g-bg);font:800 12px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;animation:sum-pop .5s .25s cubic-bezier(.34,1.56,.64,1) both}
 .sum-rank[hidden]{display:none}
 .sum-label-chart{margin-top:22px}

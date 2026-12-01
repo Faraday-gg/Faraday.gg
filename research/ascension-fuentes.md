@@ -1,12 +1,12 @@
 # Banco editorial de Ascensión: fuentes, cobertura y licencia
 
-- **Estado:** banco ampliado y validable, versión `2026-11-23-4`.
-- **Última revisión editorial:** 23 de noviembre de 2026.
+- **Estado:** banco ampliado y validable, versión `2026-12-01-1`.
+- **Última revisión editorial:** 1 de diciembre de 2026.
 - **Autoría editorial:** Álvaro, con Codex. Preguntas, selección de aliases y puntos propios de Faraday.
 
 ## Qué contiene
 
-`content/ascension.json` contiene 57 categorías y 3.570 entradas canónicas. La tabla describe los repertorios de lanzamiento. La segunda versión añadió 21 categorías y la tercera incorpora ocho cruces con 160 entradas. Los aliases no se cuentan como respuestas adicionales. Las etiquetas `theme` y `audience` permiten repartir temas y dificultad. El motor conserva su propia copia de las categorías de una partida empezada, con sus respuestas y puntuaciones.
+`content/ascension.json` contiene 66 categorías y 3.711 entradas canónicas. La tabla describe los repertorios de lanzamiento. La segunda versión añadió 21 categorías, la tercera incorpora ocho cruces con 160 entradas y la de diciembre suma nueve categorías cercanas ([ascension-variedad-2026-12.mjs](ascension-variedad-2026-12.mjs)). Los aliases no se cuentan como respuestas adicionales. Las etiquetas `theme` y `audience` permiten repartir temas y dificultad. El motor conserva su propia copia de las categorías de una partida empezada, con sus respuestas y puntuaciones.
 
 | Conjunto | Categorías | Respuestas canónicas | Cobertura |
 | --- | ---: | ---: | --- |
@@ -101,3 +101,26 @@ La prueba valida el banco real con el mismo normalizador del motor, la ausencia 
 ## Aviso de licencia Unicode
 
 Los datos adaptados de Unicode conservan su atribución tanto en el JSON como en las fuentes de cada categoría. La licencia completa descargada se conserva en [licenses/unicode-license.txt](licenses/unicode-license.txt). Copyright © 1991–2026 Unicode, Inc. Unicode y sus logotipos son marcas de Unicode, Inc.; el proyecto utiliza datos, sin sugerir afiliación ni respaldo.
+
+## Revisión de diciembre de 2026
+
+Auditoría pensada para un jugador medio, sin conocimientos especializados:
+
+- **Jerga en el enunciado.** «ISO 639-1», «curso legal el 1 de enero de 2024» o «grupo de herramientas de emoji» obligaban a leer la descripción para entender la pregunta. El título dice ahora qué se busca y la descripción fija el alcance.
+- **Descripciones copiadas.** Las agrupaciones de África, Asia y América repetían la mención al Vaticano y Kosovo. Las seis del Nobel explicaban el premio de Economía. Cada una describe ahora su propio conjunto.
+- **Reto demasiado concentrado.** Seis de las once categorías de reto eran del Nobel, con casi todas las respuestas en 85. Se añaden dos retos de otros temas y queda pendiente repartir sus puntos por familiaridad.
+- **Temas cercanos.** Faltaban preguntas de geografía española y latinoamericana, fútbol, mitología y literatura en español, que un jugador medio puede responder sin pensar en catálogos técnicos.
+
+| Categoría | Respuestas | Fuente |
+| --- | ---: | --- |
+| Comunidades y ciudades autónomas | 19 | [INE](https://www.ine.es/daco/daco42/codmun/cod_ccaa.htm) |
+| Capitales de Sudamérica | 13 | [CIA World Factbook](https://www.cia.gov/the-world-factbook/field/capital/) |
+| Países con el español como lengua oficial | 21 | [Instituto Cervantes, informe 2024](https://cvc.cervantes.es/lengua/espanol_lengua_viva/) |
+| Dioses del Olimpo | 13 | [Britannica: Twelve Olympians](https://www.britannica.com/topic/Twelve-Olympians) |
+| Campeones del Mundial o la Eurocopa masculinos | 14 | [FIFA](https://www.fifa.com/es/tournaments/mens/worldcup) · [UEFA](https://www.uefa.com/uefaeuro/history/) |
+| LaLiga 2026-27 | 20 | [LaLiga: clubes](https://www.laliga.com/laliga-easports/clubes), consultada el 1 de diciembre de 2026 |
+| Parques nacionales de España | 16 | [MITECO: Red de Parques Nacionales](https://www.miteco.gob.es/es/parques-nacionales-oapn/red-parques-nacionales.html) |
+| *Novelas ejemplares* | 12 | [Biblioteca Virtual Miguel de Cervantes](https://www.cervantesvirtual.com/portales/miguel_de_cervantes/) |
+| Álbumes de estudio de los Beatles | 13 | [The Beatles](https://www.thebeatles.com/) |
+
+Cada categoría nueva tiene cinco o más respuestas de 10 o 30 puntos cuando es familiar, una respuesta de cumbre ordinaria y una lista de trampas habituales que se rechazan aunque se parezcan a una respuesta válida (Hades, Río de Janeiro, Croacia, Cazorla, Girona…). No se añaden hallazgos de «1 de un millón».
