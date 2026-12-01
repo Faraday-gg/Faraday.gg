@@ -99,7 +99,7 @@ dist/                    Web pública: HTML, CSS, JavaScript, JSON e imágenes
   social.js              Invitaciones de amistad, presencia, actividad reciente y chat directo
   tendencias.js, tendencias.css  Traza la tendencia: dibujo de series históricas, comparación y avatar
   ascension.js, ascension.css  Respuestas raras: partida, reloj, resultados, clasificación y prácticas
-  ascension-flight.js, ascension-flight.css y ascension-audio.js  Paisaje, propulsor y sonido de Ascensión
+  ascension-flight.js, ascension-flight.css y ascension-audio.js  Paisaje en pixel art por capas, propulsor y sonido de Ascensión (decisión 0136)
   ascension-chart.js     Histograma, curva normal ajustada y marca del resultado propio
   archivo-vivo.js, archivo-vivo-rondas.js y archivo-vivo-visor.js  Fotografías históricas, puntuación local y visor 360° con el avatar en primera persona (decisiones 0108, 0109 y 0111)
   categories.js          Categorías de pregunta (deportes, comida…) con su icono
@@ -109,7 +109,7 @@ dist/                    Web pública: HTML, CSS, JavaScript, JSON e imágenes
 lib/ascension.mjs        Edición diaria, validación, reloj y clasificación de Ascensión
 lib/archivo-vivo.mjs     Partida fotográfica, rotación, continuación y reanudación en el almacén privado de anuncios
 lib/ascension-store.mjs  Persistencia local y Supabase con versión optimista
-content/ascension.json   Banco privado de 57 categorías y 3.570 respuestas, fuentes y rareza editorial
+content/ascension.json   Banco privado de 66 categorías y 3.711 respuestas, fuentes y rareza editorial
 lib/continuaciones.mjs   Recibos, contadores por modalidad/día y retos extra de práctica (POST /api/continuacion)
 lib/tendencias.mjs       Edición diaria y puntuación de Traza la tendencia
 content/tendencias*.json Banco vigente de 108 gráficas y bancos anteriores para partidas iniciadas
