@@ -744,7 +744,10 @@ function firstPerson(canvas, look, ground) {
   };
 }
 
-const sizeOf=(el,mode)=>{const view=VIEWS[mode]||VIEWS.full,width=Math.min(BUF_W,Math.ceil(el.clientWidth*SCALE/16)*16,Math.floor(BUF_H*view.ratio));return [width,Math.round(width/view.ratio)]};
+// Con data-pixel (Ascensión) el avatar se pinta a baja resolución: un píxel del lienzo ocupa `pixel` px de pantalla.
+const sizeOf=(el,mode)=>{const view=VIEWS[mode]||VIEWS.full,pixel=+el.dataset.pixel;
+  if(pixel>0){const w=Math.max(24,Math.min(BUF_W,Math.round(el.clientWidth/pixel)));return [w,Math.round(w/view.ratio)]}
+  const width=Math.min(BUF_W,Math.ceil(el.clientWidth*SCALE/16)*16,Math.floor(BUF_H*view.ratio));return [width,Math.round(width/view.ratio)]};
 // Imágenes fijas (marcador, avisos, tienda): se dibujan una vez y se guardan.
 const shots=new Map();
 function snapshot(look,mode,width,height){
@@ -1248,7 +1251,25 @@ function drawAvatar(item,now){
   animate(item,now);
   shoot(item.context,width,height,item.entry,item.data.mode,item.turn,pose);
   effects(item,width,height,now);
+  if(item.el.dataset.pixel)pixelArt(item.context,width,height);
   locate(item);
+}
+// Convierte el render suave en un sprite: alfa binario, paleta reducida y contorno de tinta de un píxel.
+function pixelArt(c,width,height){
+  const image=c.getImageData(0,0,width,height),d=image.data,solid=new Uint8Array(width*height);
+  for(let i=0,p=0;i<d.length;i+=4,p++){
+    if(d[i+3]<110){d[i+3]=0;continue}
+    solid[p]=1;d[i+3]=255;
+    for(let k=0;k<3;k++)d[i+k]=Math.min(255,Math.round(d[i+k]/28)*28);
+  }
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+    const p=y*width+x;
+    if(solid[p])continue;
+    if((x>0&&solid[p-1])||(x<width-1&&solid[p+1])||(y>0&&solid[p-width])||(y<height-1&&solid[p+width])){
+      const i=p*4;d[i]=24;d[i+1]=28;d[i+2]=48;d[i+3]=255;
+    }
+  }
+  c.putImageData(image,0,0);
 }
 function climb(el,pose){
   if(!el?.isConnected)return;
