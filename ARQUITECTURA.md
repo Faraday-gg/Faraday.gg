@@ -80,6 +80,7 @@ dist/                    Web pública: HTML, CSS, JavaScript, JSON e imágenes
   round-timer.js, round-timer.css  Reloj común del reto diario, Traza y Archivo Vivo (decisión 0127)
   amigos.css             Lista de amigos en línea y desconectados con avatar, en la portada y en el cajón (decisión 0129)
   progress.js            Nivel, faradios, racha, misiones, cofres, contador «Casi casi», cifras de las medallas y perfil con armario, tienda y vitrina (decisiones 0024, 0027, 0030 y 0035)
+  pase.js                Pase de batalla de misiones dentro de la pestaña «Misiones»: cabecera de temporada, hitos y pista de premios; solo pinta lo que dice el servidor (decisión 0133)
   medals.js              Medallas e insignias: catálogo, regla, dibujo, aviso y ceremonia (decisión 0035)
   stats.js               Estadísticas por juego del perfil: cuentas, comparación de metros y pestaña «Stats» (decisión 0113)
   medals.css             Estilos de las medallas (dibujo en CSS), la vitrina, la pestaña «Medallas», el aviso y la ceremonia
@@ -117,6 +118,7 @@ lib/stores.mjs           Almacenes de respuestas: archivo local y Supabase
 lib/duelos.mjs           Duelos 1 vs 1: reglas, reloj y estado de cada duelo (POST /api/duelo)
 lib/ligas.mjs            Ligas de amigos: miembros, clasificación semanal y resumen (POST /api/liga)
 lib/comunidad.mjs        Preguntas de la comunidad y progreso en la cuenta (POST /api/comunidad y /api/progreso)
+lib/pase.mjs             Pase de batalla: temporada, tabla de premios, misiones Plus, hitos y cuentas; vive en player_progress.stats.pass (acciones `pase`, `pase-mision`, `pase-hito` y `pase-recoger` de POST /api/progreso, decisión 0133)
 lib/referidos.mjs        Circuito de amigos: códigos, vínculos, conexiones y premios cobrados una vez (POST /api/referido)
 lib/social.mjs           Panel de amigos, conexiones por enlace y chat privado (POST /api/social)
 lib/social-store.mjs     Almacén local y Supabase, con control de versiones en el chat
