@@ -78,7 +78,7 @@
       if(card.dataset.plusKey!==value.key)card.outerHTML=render(card.dataset.plusMode,options);
     }
   }
-  // copy(mode) = el titular y el texto de una modalidad, para que la página de Plus (decisión 0137) hable del mismo contexto.
+  // copy(mode) = el titular y el texto de una modalidad, para que la página de Plus (decisión 0138) hable del mismo contexto.
   const copy=mode=>{const value=modes.get(mode)||generic;return {title:value.title,description:value.description}};
   window.PlusOffers={register,render,refresh,copy};
   if(typeof document==='undefined')return;

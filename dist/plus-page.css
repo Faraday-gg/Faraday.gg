@@ -1,4 +1,4 @@
-/* Página de Faraday Plus (decisión 0137): pantalla completa encima del juego, con la estética de la oferta común. */
+/* Página de Faraday Plus (decisión 0138): pantalla completa encima del juego, con la estética de la oferta común. */
 .plus-page{position:fixed;inset:0;z-index:110;overflow-y:auto;overscroll-behavior:contain;background:var(--cream);color:var(--ink);
   padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(16px,env(safe-area-inset-left,0px))}
 .plus-page[hidden]{display:none!important}

@@ -1,4 +1,4 @@
-# 0137. Página de Faraday Plus, plan anual y prueba gratis
+# 0138. Página de Faraday Plus, plan anual y prueba gratis
 
 - **Estado:** implementada en la rama `feat/pagina-plus`. El plan anual y la prueba solo aparecen cuando se configuran en Stripe (ver «Lo que tiene que hacer Luis»).
 - **Fecha:** 2026-12-01

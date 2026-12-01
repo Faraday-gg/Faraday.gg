@@ -20,7 +20,7 @@
     const had=view?.level;view=next;loadedAt=Date.now();
     if(view.season&&view.account&&had&&view.level>had)toast(`¡Nivel ${view.level} del pase de batalla!${view.ready?' Tienes premios por recoger.':''}`);
     redraw();
-    // La página de Plus enseña la pista Plus (decisión 0137): se entera de que hay datos nuevos.
+    // La página de Plus enseña la pista Plus (decisión 0138): se entera de que hay datos nuevos.
     document.dispatchEvent(new CustomEvent('faraday:pase'));
   }
   // Pregunta al servidor cómo va el pase. force = aunque se haya mirado hace poco.
@@ -197,7 +197,7 @@ ${view.account?'':'<p class="mission-chest">Entra con tu cuenta para que tus res
   window.Pase={header,tabs,plusMissions,body,pp,centre,load,sub:()=>sub,showing:()=>!!view?.season,
     // Lo que queda por recoger del pase (misiones Plus, hitos y premios de nivel), para el punto de la pestaña.
     todo:()=>view?.season&&view.account?(view.todo||0)+(view.ready||0):0,
-    // La pista Plus de la temporada para la página de Plus (decisión 0137), con lo que dijo el servidor:
+    // La pista Plus de la temporada para la página de Plus (decisión 0138), con lo que dijo el servidor:
     // waiting = premios Plus de niveles ya alcanzados que esperan a Plus; total = toda la pista Plus. Cada uno con
     // {coins, chests, items: [nombre]}. null si no hay temporada o aún no se sabe.
     plusTrack:()=>{

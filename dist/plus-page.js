@@ -1,4 +1,4 @@
-// Página de Faraday Plus (decisión 0137): a dónde llevan «Descubrir Plus» y todas las ofertas de PlusOffers. Pantalla
+// Página de Faraday Plus (decisión 0138): a dónde llevan «Descubrir Plus» y todas las ofertas de PlusOffers. Pantalla
 // completa encima del juego, con el titular de la modalidad de la que se viene, el avatar con la pieza de suscriptor, lo
 // que el jugador ya tiene esperando en la pista Plus del pase, la tabla Gratis frente a Plus, los planes y la prueba.
 // Aquí no hay reglas ni precios inventados: el precio y la prueba los dice el servidor (Stripe), el pase lo dice

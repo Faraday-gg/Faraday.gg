@@ -649,7 +649,7 @@ ${chosen?medalDetail(chosen,stats):''}
   }
   const planPrice=()=>billing?.price&&Number.isFinite(billing.price.amount)
     ?`${new Intl.NumberFormat('es-ES',{style:'currency',currency:(billing.price.currency||'eur').toUpperCase()}).format(billing.price.amount/100)}${{month:' al mes',year:' al año',week:' a la semana',day:' al día'}[billing.price.interval]||''}`:'';
-  // planOffer = lo que necesitan las ofertas y la página de Plus (dist/plus-page.js, decisión 0137): prices = los planes
+  // planOffer = lo que necesitan las ofertas y la página de Plus (dist/plus-page.js, decisión 0138): prices = los planes
   // que se pueden contratar, trialDays y trial = la prueba gratis y si a esta cuenta le toca, managed = ya es cliente.
   const planOffer=()=>({plus,pending:!planKnown&&!!link.owner,linked,enabled:!!billing?.enabled,price:planPrice(),
     prices:billing?.prices||(billing?.price?{month:billing.price}:{}),trialDays:billing?.trialDays||0,trial:!!billing?.trial,managed:!!billing?.managed,until:plusUntil});
@@ -673,7 +673,7 @@ ${chosen?medalDetail(chosen,stats):''}
   // Entrada común para las ofertas de todas las modalidades. Cada juego puede suspender su pantalla.
   function openPlan({mode='general'}={}){
     if(!document.dispatchEvent(new CustomEvent('faraday:before-plan',{detail:{mode},cancelable:true})))return;
-    // La página de Plus a pantalla completa (decisión 0137). Si no ha cargado, el recuadro del perfil.
+    // La página de Plus a pantalla completa (decisión 0138). Si no ha cargado, el recuadro del perfil.
     if(window.PlusPage){window.PlusPage.open({mode});return}
     setTimeout(()=>{
       open();

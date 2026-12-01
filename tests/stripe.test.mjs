@@ -97,7 +97,7 @@ try{
   // Con Stripe: el estado trae el precio. Suscribirse pide cuenta con correo y devuelve la página de pago, que vuelve a esta dirección.
   const month={amount:499,currency:'eur',interval:'month'};
   let s=await state(luis);assert.deepEqual([s.plus,s.billing],[false,{enabled:true,price:month,prices:{month},trialDays:0,trial:false,managed:false}]);
-  // Los precios se ven sin cuenta (decisión 0137).
+  // Los precios se ven sin cuenta (decisión 0138).
   assert.deepEqual((await post({action:'plan-precios'},null)).data,{enabled:true,prices:{month},trialDays:0});
   assert.equal((await post({action:'suscribirse'},null)).status,401);assert.equal((await post({action:'suscribirse'},'sin-correo:'+luis)).data.code,'cuenta');
   let r=await post({action:'suscribirse'},luis);assert.deepEqual(r.data,{url:'https://checkout.stripe.test/pagar'});
@@ -150,7 +150,7 @@ try{
   down=true;assert.equal((await hook(paid)).status,500);assert.equal((await post({action:'suscribirse'},ana)).data.code,'cobro');down=false;
   subs.get('sub_luis').status='active';assert.equal((await hook(paid)).status,200);assert.equal((await state(luis)).plus,true);
 
-  // Plan anual y prueba gratis (decisión 0137): con los dos precios se ofrecen los dos; la prueba solo a quien nunca ha
+  // Plan anual y prueba gratis (decisión 0138): con los dos precios se ofrecen los dos; la prueba solo a quien nunca ha
   // tenido la suscripción. Un valor de días fuera de rango apaga la prueba.
   {
     assert.equal(createStripe({secret:SECRET,price:PRICE,trialDays:'40'}).trialDays,0);assert.equal(createStripe({secret:SECRET,price:PRICE,trialDays:'abc'}).trialDays,0);

@@ -8,7 +8,7 @@
 //   STRIPE_SECRET_KEY    clave secreta de Stripe (sk_...), para cobrar la suscripción (decisión 0077; solo Production)
 //   STRIPE_WEBHOOK_SECRET secreto del aviso de pago de Stripe (whsec_...), para comprobar su firma
 //   STRIPE_PRICE_ID      el precio de la suscripción en Stripe (price_...)
-//   STRIPE_PRICE_ID_YEAR opcional: el precio anual (price_...), para ofrecer el plan anual (decisión 0137)
+//   STRIPE_PRICE_ID_YEAR opcional: el precio anual (price_...), para ofrecer el plan anual (decisión 0138)
 //   STRIPE_TRIAL_DAYS    opcional: días de prueba gratis para quien nunca ha tenido la suscripción (1 a 31)
 //   CRON_SECRET          secreto compartido con pg_cron y el cron de Vercel para llamar a /api/generar-dia
 // Esquema de la base de datos: docs/base-de-datos.md
