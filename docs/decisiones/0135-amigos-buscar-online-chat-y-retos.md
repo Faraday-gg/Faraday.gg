@@ -1,6 +1,6 @@
 # 0135. Amigos: buscar por nombre de usuario, personaje a la vista, chat y retos
 
-- **Estado:** implementada (la migración `20261201120000_amigos_solicitudes` está pendiente de aplicar)
+- **Estado:** implementada (migración `20261201120000_amigos_solicitudes` aplicada el 2026-12-01)
 - **Fecha:** 2026-12-01
 - **Quién:** Luis, con Claude Code
 
@@ -54,4 +54,4 @@ En el cajón «Amigos y ligas» solo se podía hacer amigos con el enlace de ami
 - El apodo del perfil de amigos pasa a ser buscable por cualquier jugador con perfil de amigos. Se avisa al activarlo.
 - La lista de amigos lee también los mensajes de cada conversación (hasta 60 por amistad) para saber el último y los retos.
 - La lista se refresca cada 24 s mientras el jugador esté activo, también dentro de los juegos, para que el menú esté al día.
-- Hay que aplicar la migración `20261201120000_amigos_solicitudes` para que funcionen las solicitudes por nombre.
+- La migración `20261201120000_amigos_solicitudes` la aplicó Luis desde el editor SQL el 2026-12-01; desde entonces funcionan las solicitudes por nombre.
