@@ -49,7 +49,6 @@
   background:linear-gradient(150deg,#24426b 4%,#457c9b 55%,#f0b583);
 }
 .ascension-flight__pilot{
-  --flight-thrust:0;
   z-index:1;
   position:absolute;
   top:0;
@@ -66,22 +65,10 @@
   width:100%;
   height:100%;
 }
-.ascension-flight__avatar{
-  filter:drop-shadow(0 4px 0 #080f2a40);
-}
 .ascension-flight__avatar :is(canvas,svg){
   display:block;
   width:100%;
   height:100%;
-}
-.ascension-flight__pack{
-  position:absolute;
-  left:9%;
-  top:50%;
-  transform:rotate(-8deg);
-  transform-origin:50% 0;
-  image-rendering:pixelated;
-  image-rendering:crisp-edges;
 }
 /* El avatar 3D se pinta a baja resolución dentro de Ascensión y se amplía sin suavizado. */
 .ascension-flight__avatar .avatar-view[data-pixel] canvas{

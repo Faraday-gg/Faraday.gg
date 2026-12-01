@@ -74,8 +74,6 @@
     rocket:['..r..','.rwr.','.www.','.wbw.','.www.','.www.','.www.','rwwwr','r.k.r'],
     astronaut:['..www..','.wbbbw.','.wbcbw.','..www..','wwwwwww','w.wow.w','..www..','..w.w..','..w.w..'],
     ufo:['....ccc....','...ccccc...','ggggggggggg','.gyg.gyg.g.','..ggggggg..'],
-    // Mochila propulsora: dos depósitos con franja, correa central y toberas.
-    pack:['.kkkk..kkkk.','kwwgGkkwwgGk','kwggGknwggGk','krrrRknkrrRk','kwggGknwggGk','kwggGknwggGk','kwgGGknwgGGk','kwgGGknwgGGk','krrrRknkrrRk','kgGGGknkGGGk','.kGGk..kGGk.','.kGkk..kGkk.','..kk....kk..'],
     asteroid:['..GGg..','.GgGGg.','GGGgGGG','gGGGGgG','.GGgGG.','..GG...']
   };
   let sprites=null;
@@ -298,7 +296,7 @@
       ctx.globalAlpha=1;
     }
 
-    function drawGround(ctx,W,H,feetX,feetY,camera,K){
+    function drawGround(ctx,W,H,feetX,feetY,camera,K,reach=14){
       if(!ground||ground.W!==W)buildGround(W);
       const at=f=>Math.floor(feetY+camera*K*f);
       // Montañas lejanas
@@ -323,14 +321,14 @@
         ctx.drawImage(ground.soil,0,y);
         if(y+ground.soil.height<H){ctx.fillStyle='#22422f';ctx.fillRect(0,y+ground.soil.height,W,H)}
         for(const t of ground.trees){
-          if(Math.abs(t.x-feetX)<22)continue;
+          if(Math.abs(t.x-feetX)<reach+12)continue;
           ctx.fillStyle='#5b3d27';ctx.fillRect(t.x,y-2,1,2);
           ctx.fillStyle='#2f7a4a';disc(ctx,t.x,y-2-Math.floor(t.h/2),Math.ceil(t.h/2));
         }
-        const pad=Math.floor(feetX);
-        ctx.fillStyle='#2a3446';ctx.fillRect(pad-14,y-2,28,3);
-        ctx.fillStyle='#f3c35b';ctx.fillRect(pad-12,y-2,24,1);
-        const tx=pad+16,th=Math.min(46,Math.floor(H*.3));
+        const pad=Math.floor(feetX),half=Math.max(12,Math.round(reach));
+        ctx.fillStyle='#2a3446';ctx.fillRect(pad-half,y-2,half*2,3);
+        ctx.fillStyle='#f3c35b';ctx.fillRect(pad-half+2,y-2,half*2-4,1);
+        const tx=pad+half+6,th=Math.min(46,Math.floor(H*.3));
         for(let i=0;i<th;i++){ctx.fillStyle=(Math.floor(i/4)%2)?'#f6f3ea':'#d8544a';ctx.fillRect(tx,y-2-i,1,1);ctx.fillRect(tx+4,y-2-i,1,1)}
         ctx.fillStyle='#9aa7b8';
         for(let i=0;i<th;i+=4){ctx.fillRect(tx,y-2-i,5,1)}
@@ -468,7 +466,7 @@
       }
       ctx.globalAlpha=1;
     }
-    function draw(ctx,fore,W,H,{camera,feetX,feetY,boost,bonus,time,motion,since,onPass}){
+    function draw(ctx,fore,W,H,{camera,feetX,feetY,reach,boost,bonus,time,motion,since,onPass}){
       const p=camera/spaceHeight,K=H/360;
       drawSky(ctx,W,H,p);
       drawStars(ctx,W,H,p,camera,motion?time:0);
@@ -481,7 +479,7 @@
       }
       drawEarth(ctx,W,H,p,motion?time:0);
       drawShootingStars(ctx,W,H,p,time,motion);
-      drawGround(ctx,W,H,feetX,feetY,camera,K);
+      drawGround(ctx,W,H,feetX,feetY,camera,K,reach);
       const margin=60,span=W+margin*2;
       layers.forEach((layer,li)=>{
         const scale=K*layer.f;
@@ -504,27 +502,11 @@
     return {draw,emit};
   }
 
-  // La llama crece con el empuje; en suspensión parpadea pequeña y en tierra está apagada.
-  function drawPack(c,thrust,hover,bonus,time){
-    c.clearRect(0,0,16,44);
-    c.drawImage(sprites.pack,2,0);
-    const power=Math.max(thrust,hover);
-    if(power<=0)return;
-    const flicker=Math.sin(time*47)*.5+Math.sin(time*31+1)*.5;
-    const len=Math.max(2,Math.round(2+power*26+flicker*(1+power*3)));
-    const core=bonus?'#ffffff':'#fff8d2',mid=bonus?'#ffe091':'#ffd27a',outer=bonus?'#ffb84d':'#ff8a4a',tip=bonus?'#f07a3a':'#d8544a';
-    for(const nozzle of [5,11]){
-      for(let i=0;i<len;i++){
-        const t=i/len,y=13+i;
-        const w=t<.15?2:t<.55?(power>.45?4:2):t<.85?2:1;
-        c.fillStyle=t<.2?core:t<.5?mid:t<.8?outer:tip;
-        c.globalAlpha=t>.85?.7:1;
-        c.fillRect(nozzle-Math.floor(w/2),y,w,1);
-      }
-      if(power>.5&&Math.random()<.5){c.fillStyle=mid;c.fillRect(nozzle+(Math.random()<.5?-3:2),13+Math.floor(Math.random()*len),1,1)}
-    }
-    c.globalAlpha=1;
-  }
+  // Encuadre del avatar en vuelo (VIEWS.flight de avatar3d.js): 4,4 unidades de alto mirando a 1,15, con sitio bajo los
+  // pies para las llamas. PIVOT es el pecho del personaje en el lienzo y FEET la distancia del pecho a los pies.
+  const FRAME=4.4,TARGET=1.15,PIVOT=.5+(TARGET-1.23)/FRAME,FEET=.5+TARGET/FRAME-PIVOT+.012;
+  // Giro del modelo: de frente en la plataforma y de perfil al jugar, para que se vea el propulsor de la espalda.
+  const FRONT=0,PROFILE=1.2,FINALE=.6;
 
   function mount(container,look,{onProgress}={}){
     if(!container||!window.Avatar)return null;
@@ -533,7 +515,7 @@
       <canvas class="ascension-flight__sky"></canvas>
       <div class="ascension-flight__marks"></div>
       <div class="ascension-flight__pilot">
-        <canvas class="ascension-flight__pack" width="16" height="44"></canvas><span class="ascension-flight__avatar"></span>
+        <span class="ascension-flight__avatar"></span>
       </div>
       <canvas class="ascension-flight__fore"></canvas>
     </div>`;
@@ -541,7 +523,6 @@
     const foreCanvas=root.querySelector('.ascension-flight__fore'),fctx=foreCanvas.getContext('2d');
     const marksLayer=root.querySelector('.ascension-flight__marks');
     const pilot=root.querySelector('.ascension-flight__pilot'),avatar=root.querySelector('.ascension-flight__avatar');
-    const pack=root.querySelector('.ascension-flight__pack'),pctx=pack.getContext('2d');
     const audio=()=>window.AscensionAudio;
     const motion=matchMedia('(prefers-reduced-motion: reduce)');
     const scene=ctx?createScene():null;
@@ -568,14 +549,14 @@
       const key=JSON.stringify(value||{});
       if(key===lookKey&&avatar.firstElementChild)return;
       lookKey=key;
-      avatar.innerHTML=window.Avatar.render(value,{zoom:'flight',live:true,turn:-.43,reaction:restReaction});
+      avatar.innerHTML=window.Avatar.render(value,{zoom:'flight',live:true,turn:FRONT,reaction:restReaction});
       spriteKey='';
     }
 
-    // El avatar y el propulsor comparten el tamaño de píxel del paisaje aunque el piloto se escale.
+    // El avatar comparte el tamaño de píxel del paisaje aunque el piloto se escale.
     function spritePixel(scale){
-      // Al menos 64 píxeles de ancho para que la cara y la ropa se reconozcan.
-      const target=Math.min(pixel/Math.max(.2,scale),viewportSize/64);
+      // Al menos 84 píxeles de lienzo (unos 64 de personaje) para que la cara y la ropa se reconozcan.
+      const target=Math.min(pixel/Math.max(.2,scale),viewportSize/84);
       return viewportSize/Math.max(1,Math.round(viewportSize/Math.max(.5,target)));
     }
     function pixelSprites(scale){
@@ -584,7 +565,6 @@
       spriteKey=key;
       const node=avatar.firstElementChild;
       if(node)node.dataset.pixel=String(exact);
-      pack.style.width=16*exact+'px';pack.style.height=44*exact+'px';
     }
 
     function feelSound(kind){
@@ -614,32 +594,35 @@
       const point=position(value,boost,lift);
       // En suspensión el piloto flota un píxel arriba y abajo.
       if(airborne&&!motion.matches&&!flight)point.y+=Math.round(Math.sin(now/520))*pixel;
-      const transform=`translate3d(${point.x-viewportSize*.5}px,${point.y-viewportSize*.60}px,0) scale(${point.scale}) rotate(${boost*8}deg)`;
+      const transform=`translate3d(${Math.round(point.x-viewportSize*.5)}px,${Math.round(point.y-viewportSize*PIVOT)}px,0) scale(${point.scale})`;
       if(transform!==pilotKey){
         pilotKey=transform;
         pilot.style.transform=transform;
-        pilot.style.setProperty('--flight-thrust',String(boost));
       }
+      // El modelo 3D recibe el giro, el empuje y la inclinación; avatar3d.js los suaviza y pinta las llamas.
+      const node=avatar.firstElementChild,moving=!motion.matches;
+      if(node)node._flight={
+        turn:!airborne&&state==='idle'?FRONT:state==='overview'?FINALE:PROFILE,
+        thrust:moving?boost:0,hover:airborne?.16:0,lean:airborne?.06+boost*.12:0,airborne
+      };
       if(!scene)return;
       pixelSprites(point.scale);
-      const moving=!motion.matches,bonus=root.dataset.bonus==='true';
-      drawPack(pctx,moving?boost:0,airborne?(moving?.12+.05*Math.sin(now/90):.12):0,bonus,now/1000);
-      const feetY=(point.y+point.size*.365)/pixel,feetX=point.x/pixel;
+      const bonus=root.dataset.bonus==='true';
+      const feetY=(point.y+point.size*FEET)/pixel,feetX=point.x/pixel;
       // Al abrir el plano, el suelo se aleja un poco aunque todavía no se haya despegado.
       const camera=value+zoom*28;
       const K=lowH/360;
-      // Toberas: posición aproximada en la pantalla de baja resolución.
-      if(moving&&airborne&&(boost>.05||now-lastPuff>240)){
+      // El humo sale de la punta de cada llama, que avatar3d.js calcula con la misma cámara que dibuja al avatar.
+      const tips=node?._nozzles;
+      if(moving&&airborne&&tips&&(boost>.05||now-lastPuff>240)){
         lastPuff=now;
-        const exact=spritePixel(point.scale);
-        for(const nozzle of [5,11]){
-          const fx=.09+nozzle*exact/viewportSize,fy=.5+(13+boost*12)*exact/viewportSize;
-          const nx=(point.x+(fx-.5)*viewportSize*point.scale)/pixel,ny=(point.y+(fy-.6)*viewportSize*point.scale)/pixel;
+        for(const tip of tips){
+          const nx=(point.x+(tip.x-.5)*point.size)/pixel,ny=(point.y+(tip.y-PIVOT)*point.size)/pixel;
           scene.emit(camera-(ny-feetY)/K,nx,{size:boost>.05?1+Math.round(boost):0,count:boost>.5?2:1,drift:boost>.05?20:10});
         }
       }
       const since=flight?lastCamera:camera;
-      scene.draw(ctx,fctx,lowW,lowH,{camera,feetX,feetY,boost,bonus,time:now/1000,motion:moving,since,onPass:flight&&moving?feelSound:null});
+      scene.draw(ctx,fctx,lowW,lowH,{camera,feetX,feetY,reach:point.size*.2/pixel,boost,bonus,time:now/1000,motion:moving,since,onPass:flight&&moving?feelSound:null});
       if(flight&&moving)for(const mark of marks)if(lastCamera<mark.at&&mark.at<=camera)audio()?.milestone?.();
       lastCamera=camera;
       for(const mark of marks){
@@ -658,10 +641,11 @@
         const value=parseFloat(css.getPropertyValue(name));
         return Number.isFinite(value)?clamp(value/100):fallback;
       };
-      anchorX=read('--ascension-pilot-x',mobile?.54:.28);
+      anchorX=read('--ascension-pilot-x',mobile?.44:.28);
       anchorY=read('--ascension-pilot-y',mobile?Math.min(.29,clamp(viewHeight*.20,132,167)/viewHeight):.46);
-      viewportSize=mobile?clamp(Math.min(width*.56,viewHeight*.32),138,230):clamp(Math.min(width*.32,viewHeight*.48),215,396);
+      viewportSize=(FRAME/3.5)*(mobile?clamp(Math.min(width*.56,viewHeight*.32),138,230):clamp(Math.min(width*.32,viewHeight*.48),215,396));
       pilot.style.width=viewportSize+'px';
+      pilot.style.transformOrigin=`50% ${PIVOT*100}%`;
       pilotKey='';
       // Factor entero: unos 180 px lógicos de alto, como un juego de 16 bits.
       pixel=Math.max(2,Math.round(viewHeight/(mobile?190:180)));
