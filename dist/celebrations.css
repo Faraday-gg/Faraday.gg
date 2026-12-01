@@ -16,6 +16,23 @@
 .celebration-row select{min-width:0;width:100%;font:inherit;color:#24262c;border:1px solid #c9c4bb;border-radius:10px;background:#fff;padding:11px}
 .celebration-row button{min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid #cbc5bb;background:#fff;cursor:pointer;color:#24262c;font:inherit}
 .celebration-row button:hover{border-color:var(--ink)}
+/* Barra deslizable de momentos (como las categorías del armario): uno abierto; los cambiados llevan un punto. */
+.cue-tabs{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 -18px 12px;padding:2px 18px 10px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}
+.cue-tabs::-webkit-scrollbar{display:none}
+.cue-tab{position:relative;flex:none;scroll-snap-align:start;display:grid;justify-items:center;gap:3px;min-width:96px;max-width:132px;border:0;border-radius:16px;background:var(--cream);padding:9px 10px 8px;color:var(--muted);font:700 12px/1.15 var(--font);text-align:center;cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.cue-tab:hover{color:var(--ink);transform:translateY(-1px)}
+.cue-tab[aria-selected=true]{background:var(--ink);color:var(--paper)}
+.cue-tab-icon{font-size:22px;line-height:1}
+.cue-tab small{font:600 10px var(--num);opacity:.7;white-space:nowrap}
+.cue-tab.is-changed::after{content:'';position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--coral)}
+/* Cartas de gestos del momento abierto: al pasar el ratón la carta se mueve y el avatar ensaya el gesto. */
+.cue-cards{margin-bottom:4px}
+.cue-card{color:inherit;font:inherit;cursor:pointer}
+.profile-tile.cue-card .tile-rarity{max-width:calc(100% - 12px);overflow:hidden;text-overflow:ellipsis}
+.cue-card:hover .emote-icon,.cue-card:focus-visible .emote-icon{animation:cue-wiggle .7s ease-in-out infinite}
+.cue-card:hover .tile-state:not(.on){background:var(--ink);color:var(--paper)}
+@keyframes cue-wiggle{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-4px) rotate(-8deg)}75%{transform:translateY(-2px) rotate(8deg)}}
+@media(prefers-reduced-motion:reduce){.cue-card:hover .emote-icon,.cue-card:focus-visible .emote-icon{animation:none}}
 .celebration-status{min-height:1.5em;margin:10px 0 0;font-size:13px;color:#555}
 .celebrations-reset{margin-top:14px}
 @media(max-width:650px){
@@ -49,8 +66,15 @@
 
 /* El probador enseña el cuerpo entero en estas dos categorías, para que quepa el gesto. */
 .profile-main.is-celebrations .profile-figure{width:100%}
+/* En escritorio el avatar acompaña al bajar por las cartas de gestos, para ver cada ensayo al pasar el ratón: la columna
+   del avatar se queda fija y lo que no cabe se desplaza dentro de ella. (En móvil el probador ya va fijo arriba.) */
+@media(min-width:761px){
+  .profile-main.is-celebrations .profile-card{position:sticky;top:76px;max-height:calc(100dvh - 92px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+}
 @media(max-width:760px){
   .profile-main.is-celebrations .profile-figure{width:calc(var(--stage) - 18px);margin:9px auto}
+  .cue-tabs{margin:0 -14px 10px;padding:2px 14px 10px}
+  .cue-tab{min-width:84px}
   .emote-star{top:4px;right:4px;width:32px;height:32px}
   .emote-star svg{width:17px;height:17px}
   .emote-move{margin:0 6px 8px}
