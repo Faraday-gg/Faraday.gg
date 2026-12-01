@@ -1,9 +1,47 @@
-.ascension-flight,.ascension-flight__sky{
+.ascension-flight{
   position:absolute;
   inset:0;
   width:100%;
   height:100%;
 }
+/* El paisaje se pinta a baja resolución y se amplía con un factor entero. */
+.ascension-flight__sky,.ascension-flight__fore{
+  position:absolute;
+  top:0;
+  left:0;
+  image-rendering:pixelated;
+  image-rendering:crisp-edges;
+}
+.ascension-flight__fore{z-index:2}
+.ascension-flight__marks{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+}
+.ascension-flight__mark{
+  position:absolute;
+  top:0;
+  left:max(12px,3vw);
+  display:flex;
+  align-items:center;
+  gap:6px;
+  max-width:min(44vw,320px);
+  margin-top:-.6em;
+  color:#f6f3eadd;
+  font:600 11px/1.2 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  text-shadow:0 1px 0 #0b1227,0 0 6px #0b122799;
+  white-space:nowrap;
+  will-change:transform;
+}
+.ascension-flight__mark::before{
+  content:"";
+  width:22px;
+  border-top:1px dashed currentColor;
+  opacity:.8;
+}
+.ascension-flight__mark[hidden]{display:none}
 .ascension-flight{
   isolation:isolate;
   overflow:hidden;
@@ -11,7 +49,7 @@
   background:linear-gradient(150deg,#24426b 4%,#457c9b 55%,#f0b583);
 }
 .ascension-flight__pilot{
-  --flight-thrust:0;
+  z-index:1;
   position:absolute;
   top:0;
   left:0;
@@ -27,53 +65,15 @@
   width:100%;
   height:100%;
 }
-.ascension-flight__avatar{
-  filter:drop-shadow(0 4px 5px #080f2a49);
-}
 .ascension-flight__avatar :is(canvas,svg){
   display:block;
   width:100%;
   height:100%;
 }
-.ascension-flight__pack{
-  position:absolute;
-  left:20%;
-  top:55.8%;
-  width:24%;
-  height:25.5%;
-  border:1px solid #ffedb13a;
-  border-radius:46% 40% 27% 27%/31% 34% 17% 18%;
-  box-shadow:inset -5px 0 0 #25334d55,0 4px 9px #0b12275c;
-  background:linear-gradient(100deg,#3a4e64 0%,#768297 32%,#aeb8b7 46%,#455977 78%,#23364e 100%);
-  transform:rotate(-10deg);
-}
-.ascension-flight__pack::before,.ascension-flight__pack::after{
-  position:absolute;
-  content:"";
-}
-.ascension-flight__pack::before{
-  left:19%;
-  right:22%;
-  top:88%;
-  height:18%;
-  border:1px solid #222638;
-  border-radius:26%;
-  background:linear-gradient(90deg,#303c50,#ac9b85 46%,#303c50);
-}
-.ascension-flight__pack::after{
-  left:15%;
-  right:18%;
-  top:105%;
-  height:190%;
-  opacity:min(1,calc(var(--flight-thrust)*1.75));
-  border-radius:42% 42% 55% 55%/9% 9% 95% 95%;
-  background:linear-gradient(180deg,#fff8d2 0%,#ffd793 13%,#f6a072a3 39%,#f6a07200 100%);
-  box-shadow:0 -3px 20px #ffbf75a3;
-  transform:scale(1,var(--flight-thrust));
-  transform-origin:50% 0;
-}
-.ascension-flight[data-bonus=true] .ascension-flight__pack::after{
-  background:linear-gradient(180deg,#fffef0 0%,#ffe091 13%,#fbc46ca8 43%,#fbc46c00 100%);
+/* El avatar 3D se pinta a baja resolución dentro de Ascensión y se amplía sin suavizado. */
+.ascension-flight__avatar .avatar-view[data-pixel] canvas{
+  image-rendering:pixelated;
+  image-rendering:crisp-edges;
 }
 @media(prefers-reduced-motion:reduce){
   .ascension-flight__pilot{will-change:auto}
