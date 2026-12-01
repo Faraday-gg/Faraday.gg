@@ -2,18 +2,22 @@
    juego, la pregunta, la caja de respuesta, el resultado de la ronda y el repaso final. Usa los colores de la tarjeta
    del duelo (--g-*), así vale tanto sobre el fondo de color de la pregunta como sobre el oscuro del resultado. */
 
-/* Selector de juego: cuatro fichas en una fila; la elegida va rellena con su color. */
-.duel-games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
-.duel-game{display:grid;justify-items:center;gap:5px;min-width:0;padding:9px 4px 8px;border:0;border-radius:16px;background:var(--g-hover);color:var(--g-fg);cursor:pointer;box-shadow:0 3px 0 #0000002e;transition:transform .08s,box-shadow .08s,background .15s}
+/* Selector de juego: cuatro fichas en una fila. Cada una lleva su color también sin elegir (fondo teñido, borde e icono
+   en su color) para que se vean como juegos distintos y no como botones grises; la elegida va rellena, con labio,
+   y una marca de «elegido». */
+.duel-games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.duel-game{position:relative;display:grid;justify-items:center;align-content:center;gap:7px;min-width:0;min-height:96px;padding:12px 4px 10px;border:2px solid color-mix(in srgb,var(--tile) 70%,transparent);border-radius:18px;background:color-mix(in srgb,var(--tile) 22%,var(--g-bg));color:var(--g-fg);cursor:pointer;box-shadow:0 4px 0 color-mix(in srgb,var(--tile) 45%,#000),0 8px 16px -8px #0009;transition:transform .12s,box-shadow .12s,background .15s,filter .12s}
 .duel-game[data-tone=coral]{--tile:#ff6548}
-.duel-game-art{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:color-mix(in srgb,var(--tile) 34%,transparent)}
-.duel-game-art svg{width:22px;height:22px}
-.duel-game b{max-width:100%;font:800 12px/1.15 var(--display);letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.duel-game:hover{background:color-mix(in srgb,var(--tile) 26%,var(--g-hover))}
-.duel-game:active{transform:translateY(3px);box-shadow:0 0 0 transparent}
-.duel-game:focus-visible{outline:3px solid var(--g-accent);outline-offset:2px}
-.duel-game[aria-pressed=true]{background:var(--tile);color:#202630;box-shadow:0 3px 0 color-mix(in srgb,var(--tile) 60%,#000)}
-.duel-game[aria-pressed=true] .duel-game-art{background:#ffffff59}
+.duel-game-art{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--tile);color:#202630;box-shadow:0 3px 0 #00000033}
+.duel-game-art svg{width:26px;height:26px}
+.duel-game b{max-width:100%;font:800 15px/1.15 var(--display);letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.duel-game:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--tile) 34%,var(--g-bg));box-shadow:0 6px 0 color-mix(in srgb,var(--tile) 45%,#000),0 12px 20px -8px #000a}
+.duel-game:active{transform:translateY(4px);box-shadow:0 0 0 transparent}
+.duel-game:focus-visible{outline:3px solid var(--g-accent);outline-offset:3px}
+.duel-game[aria-pressed=true]{border-color:#fff;background:var(--tile);color:#202630;box-shadow:0 4px 0 color-mix(in srgb,var(--tile) 55%,#000),0 0 0 4px color-mix(in srgb,var(--tile) 35%,transparent),0 10px 22px -6px color-mix(in srgb,var(--tile) 70%,#000)}
+.duel-game[aria-pressed=true] .duel-game-art{background:#fffffff0}
+.duel-game[aria-pressed=true]:after{content:"";position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;background:#202630 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffdb70' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat;box-shadow:0 0 0 2px #fff}
+@media(max-width:420px){.duel-games{gap:7px}.duel-game{min-height:84px;padding:10px 2px 8px}.duel-game-art{width:40px;height:40px}.duel-game-art svg{width:23px;height:23px}.duel-game b{font-size:13px}}
 /* En la pantalla «VS», a qué se va a jugar. */
 .versus-game{position:absolute;top:max(18px,env(safe-area-inset-top));left:50%;z-index:5;transform:translateX(-50%);margin:0;padding:6px 14px;border-radius:40px;background:#11141cd9;color:#ffdb70;font:800 13px var(--display);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
 
