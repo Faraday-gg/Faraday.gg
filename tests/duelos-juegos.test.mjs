@@ -93,7 +93,9 @@ try{
     const summit=category.answers.find(answer=>answer.points===100&&!answer.million),common=category.answers.find(answer=>answer.points===Math.min(...category.answers.map(one=>one.points)));
     assert(!JSON.stringify(a.data).includes(JSON.stringify(summit.name)),'Ninguna respuesta de la categoría sale durante la pregunta');
     // Validación: forma, respuesta que no está en el banco (se puede probar otra) y respuesta aceptada.
-    for(const bad of [7,'','   ','x'.repeat(161),'a\u0000b',['a'],null])assert.equal((await call('responder',ana,{id:asc,guess:bad})).status,400,`Respuesta no válida: ${JSON.stringify(bad)}`);
+    // «Pasar pregunta» (texto vacío) vale, como en la partida individual: se guarda y da 0 puntos.
+    {const adapter=createDuelGames().ascension;assert(adapter.shape(''));assert.deepEqual(adapter.accept(category,''),{guess:''});assert.equal(adapter.score(category,''),0);assert.equal(adapter.solved(category,['',null]).marks[0],null)}
+    for(const bad of [7,'   ','x'.repeat(161),'a\u0000b',['a'],null])assert.equal((await call('responder',ana,{id:asc,guess:bad})).status,400,`Respuesta no válida: ${JSON.stringify(bad)}`);
     const unknown=await call('responder',ana,{id:asc,guess:'zzqq no existe zzqq'});
     assert.equal(unknown.status,422);assert.equal(unknown.data.code,'unknown');
     a=await call('estado',ana,{id:asc});assert.deepEqual(a.data.round.answered,[false,false],'Una respuesta que no vale no cuenta como respondida');assert.equal(a.data.round.rushed,false);
@@ -402,7 +404,10 @@ try{
   for(const piece of ['window.Duel=','create(','join(','cancel(','open,create,join,cancel,GAMES','GAMES','Voice?.connect','Voice?.update','Voice?.reset'])assert(duelJs.includes(piece),`dist/duel.js ya no expone o engancha: ${piece}`);
   // dist/duel-games.js pinta esas mismas vistas: se carga aquí con un navegador de mentira y se le pasan las vistas reales.
   {
-    const page={window:{},document:{addEventListener(){}}};vm.runInNewContext(gamesJs,page);
+    // El tablero de Traza (dist/tendencias-tablero.js) es el mismo de la partida individual: se carga antes, como en la página.
+    const escapeHtml=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const page={window:{},document:{addEventListener(){},getElementById:()=>null},escapeHtml,matchMedia:()=>({matches:false}),addEventListener(){}};
+    vm.runInNewContext(read('dist/tendencias-tablero.js'),page);page.TrendsBoard=page.window.TrendsBoard;vm.runInNewContext(gamesJs,page);
     const Games=page.window.DuelGames,html=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     assert.deepEqual(JSON.parse(JSON.stringify(Games.GAMES.map(game=>[game.id,game.name]))),GAME_IDS.map(id=>[id,GAME_NAMES[id]]),'La lista de juegos del navegador es la del servidor');
     assert(Games.GAMES.every(game=>game.pitch&&game.unit&&game.how.length===2&&game.icon.startsWith('<svg')));
@@ -431,14 +436,18 @@ try{
     assert(Games.question(samples.traza.question).includes('<svg')&&Games.question(samples.traza.question).includes('is-drawing'));
     assert(Games.read(samples.traza.question,fields({})).error,'Sin trazo completo no se envía nada');
     const trend=Games.reveal(samples.traza.reveal,ui).head,source=samples.traza.reveal.round.reveal.source;
-    assert(trend.includes('dg-actual')&&trend.match(/class="dg-guess"/g).length===2,'El resultado dibuja la serie real y los dos trazos');
-    assert(trend.includes(html(source.title))&&trend.includes(html(source.url))&&trend.includes(html(source.license)),'La atribución de la serie está a la vista');
+    assert(trend.includes('trends-actual')&&trend.includes('class="trends-guess')&&/class="trends-peer-traces"[^>]*><polyline/.test(trend),'El resultado dibuja la serie real, tu trazo y el del rival, como en la partida individual');
+    const trendAll=trend+Games.reveal(samples.traza.reveal,ui).extra;
+    assert(trendAll.includes(html(source.title))&&trendAll.includes(html(source.url))&&trendAll.includes(html(source.license)),'La atribución de la serie está a la vista');
+    assert(trendAll.includes('trends-data'),'«Qué pasó» trae la tabla de datos por periodo');
     assert(Games.review(samples.traza.final,ui).includes(html(samples.traza.final.rounds[0].reveal.source.url)));
     // Archivo Vivo: la foto, el año entre 1840 y 2020 y, siempre, la autoría y la licencia.
     assert(Games.question(samples.archivo.question).includes(samples.archivo.question.round.question.photo));
-    assert(Games.form(samples.archivo.question).includes('min="1840"')&&Games.form(samples.archivo.question).includes('max="2020"')&&Games.form(samples.archivo.question).includes('type="range"'));
-    assert.deepEqual({...Games.read(samples.archivo.question,fields({'#dg-year':{valueAsNumber:1950}}))},{guess:1950});
-    for(const year of [1839,2021,1950.5,NaN])assert(Games.read(samples.archivo.question,fields({'#dg-year':{valueAsNumber:year}})).error);
+    assert(Games.form(samples.archivo.question).includes('min="1840"')&&Games.form(samples.archivo.question).includes('max="2020"')&&Games.form(samples.archivo.question).includes('data-av="year-up"'),'El selector de año es el de la partida individual');
+    assert.deepEqual({...Games.read(samples.archivo.question,fields({'#av-year':{valueAsNumber:1950}}))},{guess:1950});
+    for(const year of [1839,2021,1950.5,NaN])assert(Games.read(samples.archivo.question,fields({'#av-year':{valueAsNumber:year}})).error);
+    // Ascensión: la tarjeta de la partida individual con «Pasar pregunta».
+    assert(Games.form(samples.ascension.question).includes('data-dg="pass"')&&Games.question(samples.ascension.question).includes('ascension-card'));
     const photo=samples.archivo.reveal.round.reveal;
     for(const text of [Games.reveal(samples.archivo.reveal,ui).head,Games.review(samples.archivo.final,ui)])
       assert(text.includes(html(photo.credit))&&text.includes(html(photo.rights))&&text.includes(html(photo.source)),'La autoría, la licencia y la ficha de la foto se pintan siempre');

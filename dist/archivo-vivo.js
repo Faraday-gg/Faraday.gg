@@ -203,8 +203,7 @@ function stopViewer() {
   if (!immersion) return;
   const viewing = immersion;
   immersion = null;
-  viewing.viewer?.destroy();
-  stopAvatar(viewing);
+  viewing.destroy();
   dialog.classList.remove('av-immersive');
   close.textContent = '×';
   close.setAttribute('aria-label', 'Cerrar Archivo Vivo');
@@ -255,9 +254,10 @@ function showPhoto(scene, focusAnswer) {
   target.scrollIntoView({ block: 'nearest' });
 }
 
-function enterPhoto(scene, fromKeyboard) {
-  if (!scene.ground) return;
-  const stage = body.querySelector('.av-stage');
+// Visor 360° de una foto dentro de stage. Lo usan la partida individual y el duelo (duel-games.js), para que se juegue
+// igual en los dos sitios. back() es el botón que saca del visor: recibe el foco si el visor falla o si se entró con el teclado.
+const viewings = new Set();
+function openViewer(stage, scene, { fromKeyboard = false, back = () => null } = {}) {
   stage.innerHTML = `<div class="av-viewer">
     <img src="${photoUrl(scene)}" alt="${scene.alt}">
     <canvas class="av-panorama" hidden tabindex="0" aria-label="Panorama interactivo. Usa las flechas para girar y + o − para acercar o alejar."></canvas>
@@ -281,14 +281,15 @@ function enterPhoto(scene, fromKeyboard) {
   const viewing = {
     ground: scene.ground,
     avatarCanvas: stage.querySelector('.av-avatar'),
-    feetButton: stage.querySelector('[data-av="feet"]')
+    feetButton: stage.querySelector('[data-av="feet"]'),
+    destroy() {
+      viewings.delete(viewing);
+      viewing.viewer?.destroy();
+      viewing.viewer = null;
+      stopAvatar(viewing);
+    }
   };
-  immersion = viewing;
-  dialog.classList.add('av-immersive');
-  dialog.scrollTop = 0;
-  close.textContent = run.guesses.length === run.index ? 'Volver a responder' : 'Volver al resultado';
-  close.removeAttribute('aria-label');
-  close.focus({ preventScroll: true });
+  viewings.add(viewing);
   viewing.viewer = mountPanorama(canvas, scene, {
     ready() {
       canvas.hidden = false;
@@ -297,7 +298,7 @@ function enterPhoto(scene, fromKeyboard) {
       status.textContent = matchMedia('(pointer: coarse)').matches
         ? 'Arrastra para mirar alrededor.'
         : 'Arrastra o usa las flechas para mirar alrededor.';
-      if (fromKeyboard && document.activeElement === close) {
+      if (fromKeyboard && document.activeElement === back()) {
         canvas.focus({ preventScroll: true });
       }
     },
@@ -316,9 +317,33 @@ function enterPhoto(scene, fromKeyboard) {
       label.hidden = true;
       image.hidden = false;
       status.textContent = 'El visor 360° no está disponible. Puedes responder mirando la foto.';
-      if (focusInViewer) close.focus({ preventScroll: true });
+      if (focusInViewer) back()?.focus({ preventScroll: true });
     }
   });
+  return viewing;
+}
+
+// Los botones del visor (acercar, alejar, encuadre y mirar a los pies).
+function viewerAction(viewing, action) {
+  const viewer = viewing?.viewer;
+  if (!viewer) return false;
+  if (action === 'zoom-in') viewer.magnify(1.25);
+  else if (action === 'zoom-out') viewer.magnify(0.8);
+  else if (action === 'reset-view') viewer.reset();
+  else if (action === 'feet') viewer.lookAtFeet?.();
+  else return false;
+  return true;
+}
+
+function enterPhoto(scene, fromKeyboard) {
+  if (!scene.ground) return;
+  const stage = body.querySelector('.av-stage');
+  dialog.classList.add('av-immersive');
+  dialog.scrollTop = 0;
+  close.textContent = run.guesses.length === run.index ? 'Volver a responder' : 'Volver al resultado';
+  close.removeAttribute('aria-label');
+  close.focus({ preventScroll: true });
+  immersion = openViewer(stage, scene, { fromKeyboard, back: () => close });
 }
 
 function renderRound(scene, guess) {
@@ -427,10 +452,10 @@ dialog.addEventListener('click', event => {
   const scene = byId.get(run.scenes[run.index]);
   switch (button.dataset.av) {
     case 'enter': enterPhoto(scene, event.detail === 0); break;
-    case 'zoom-in': immersion?.viewer?.magnify(1.25); break;
-    case 'zoom-out': immersion?.viewer?.magnify(0.8); break;
-    case 'reset-view': immersion?.viewer?.reset(); break;
-    case 'feet': immersion?.viewer?.lookAtFeet?.(); break;
+    case 'zoom-in':
+    case 'zoom-out':
+    case 'reset-view':
+    case 'feet': viewerAction(immersion, button.dataset.av); break;
     case 'year-down':
     case 'year-up': {
       const input = body.querySelector('#av-year');
@@ -485,8 +510,12 @@ dialog.addEventListener('close', () => {
   opener?.focus({ preventScroll: true });
 });
 document.addEventListener('faraday:avatar3d-ready', () => {
-  if (immersion) drawAvatar(immersion);
+  for (const viewing of viewings) drawAvatar(viewing);
 });
+
+// Lo que el duelo de Archivo Vivo (duel-games.js) usa de aquí: las fotos, cómo se enseñan y el visor 360°.
+window.ArchivoVivo = { scene: id => byId.get(id), photo, openViewer, viewerAction, SECONDS, MIN_YEAR, MAX_YEAR, MAX_POINTS, scoreYear };
+document.dispatchEvent(new Event('faraday:archivo-vivo-ready'));
 document.addEventListener('faraday:before-plan', event => {
   if (!dialog.open) return;
   if (run && run.index === run.scenes.length) dialog.close();
