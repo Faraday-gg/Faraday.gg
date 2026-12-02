@@ -133,9 +133,23 @@ export function createWheel(canvas,R,reduced){
 }
 
 const coin='<span class="casino-coin" aria-hidden="true">≈</span>';
+// Reloj del turno. Las barras ([data-clock]) se vacían solas con una animación de CSS; aquí se les dice cuánto dura el
+// turno y cuánto queda, después de pintar la mesa. [data-clock-text] lleva los segundos que quedan, y lo actualiza
+// quien llama a esto en cada vuelta de su reloj. deadline y now en milisegundos de performance.now(). Cada barra se
+// ajusta una sola vez, al aparecer: volver a cambiarle el retraso a una animación en marcha la adelantaría.
+export function runClocks(root,deadline,total,now=performance.now()){
+  const left=Math.max(0,deadline-now);
+  for(const bar of root.querySelectorAll('[data-clock]:not(.is-running)')){
+    bar.style.setProperty('--total',`${total}ms`);bar.style.setProperty('--delay',`${Math.round(left-total)}ms`);bar.classList.add('is-running');
+  }
+  for(const text of root.querySelectorAll('[data-clock-text]'))text.textContent=String(Math.ceil(left/1000));
+  for(const box of root.querySelectorAll('[data-clock-box]'))box.classList.toggle('is-hurry',left<=5500);
+  return left;
+}
 // Mesa de póker. seats: los jugadores en el orden de la mesa empezando por quien mira (abajo, en el centro) y
 // siguiendo hacia su izquierda. Cada uno: {name, look, stack, bet, cards, folded, allin, button, turn, note, won, hand}.
 // cards: lista = boca arriba, null = boca abajo, undefined = sin cartas. center: aviso sobre el tapete (HTML).
+// Quien tiene el turno lleva debajo de su nombre la barra del reloj (ver runClocks).
 export function pokerTable({seats,board=[],pot=0,say='',center='',mine=''}){
   const places=[[],['tr'],['l','r'],['l','tl','r'],['l','tl','tr','r']][Math.min(4,seats.length-1)]||[];
   const avatar=look=>`<span class="pk-avatar" aria-hidden="true">${window.Avatar?window.Avatar.render(look||{},{bust:true}):''}</span>`;
@@ -143,21 +157,22 @@ export function pokerTable({seats,board=[],pot=0,say='',center='',mine=''}){
     const place=index?places[index-1]:'me';
     if(!place)return '';
     const cards=player.cards===undefined?'':`<span class="pk-cards">${(player.cards||[null,null]).map(card=>cardHtml(card)).join('')}</span>`;
-    const state=player.won?`+${int(player.won)}`:player.folded&&player.cards!==undefined?'Se retira':player.allin?'Lo apuesta todo':player.note||'';
+    const state=player.won?`+${int(player.won)}`:player.folded&&player.cards!==undefined?player.note||'Se retira':player.allin?'Lo apuesta todo':player.note||'';
     return `<div class="pk-seat at-${place}${player.turn?' is-turn':''}${player.folded&&player.cards!==undefined?' is-folded':''}${player.won?' is-winner':''}${index?'':' is-me'}">
       ${cards}
       <div class="pk-plate">${avatar(player.look)}<div><b>${escape(player.name)}${player.button?' <abbr class="pk-button" title="Reparte">D</abbr>':''}</b>
-        <span>${player.stack===undefined?'':`${int(player.stack)} ${coin}`}</span></div></div>
+        <span>${player.stack===undefined?'':`${int(player.stack)} ${coin}<span class="sr-only"> en fichas</span>`}</span></div>
+        ${player.turn&&player.clock?'<span class="pk-clock" data-clock aria-hidden="true"></span>':''}</div>
       ${state||player.hand?`<p class="pk-note">${escape(state)}${state&&player.hand?' · ':''}${escape(player.hand||'')}</p>`:''}
-      ${player.bet?`<span class="pk-bet"><i class="rt-chip"></i>${int(player.bet)}</span>`:''}
+      ${player.bet?`<span class="pk-bet" title="Apostado en esta ronda"><i class="pk-stack" aria-hidden="true"><i></i><i></i><i></i></i><b>${int(player.bet)}</b><span class="sr-only"> apostados</span></span>`:''}
     </div>`;
   };
   return `<div class="pk">
     <div class="pk-dealer">${dealer(say)}</div>
     <div class="pk-wrap">
       <div class="pk-felt">
+        ${pot?`<p class="pk-pot"><i class="pk-stack" aria-hidden="true"><i></i><i></i><i></i></i><span>Bote</span><b>${int(pot)} ${coin}</b></p>`:''}
         <div class="pk-board" aria-label="Cartas comunes">${[0,1,2,3,4].map(i=>board[i]?cardHtml(board[i]):'<span class="pc is-empty" aria-hidden="true"></span>').join('')}</div>
-        ${pot?`<p class="pk-pot">Bote <b>${int(pot)} ${coin}</b></p>`:''}
         ${center?`<div class="pk-center">${center}</div>`:''}
       </div>
       ${seats.map(seat).join('')}
@@ -166,13 +181,29 @@ export function pokerTable({seats,board=[],pot=0,say='',center='',mine=''}){
   </div>`;
 }
 // Las jugadas de quien tiene el turno. rules = HOLDEM.legal(); raise = cantidad elegida para subir.
-export function pokerActions(rules,raise,big){
+// table = {pot, current (la apuesta más alta de esta ronda), stack (tus fichas), clock (si hay reloj de turno)}: con
+// ellos se enseña qué tienes y cuánto cuesta seguir, y se ofrecen las cantidades rápidas (mínimo, medio bote, bote y
+// todo) como en las salas de póker en línea.
+export function pokerActions(rules,raise,big,{pot=0,current,stack,clock=false}={}){
   const to=Math.min(rules.maxTo,Math.max(rules.minTo,raise||rules.minTo));
-  return `<div class="stage-actions pk-actions">
+  const clamp=n=>Math.min(rules.maxTo,Math.max(rules.minTo,Math.round(n)));
+  const sizes=rules.canRaise&&current!==undefined&&rules.minTo<rules.maxTo
+    ?[['Mín.',rules.minTo],['½ bote',clamp(current+(pot+rules.toCall)/2)],['Bote',clamp(current+pot+rules.toCall)],['Todo',rules.maxTo]]:[];
+  const allIn=stack!==undefined&&rules.toCall>=stack;
+  const facts=[
+    stack===undefined?'':`Tus fichas <b>${int(stack)} ${coin}</b>`,
+    rules.canCheck?'Nadie ha apostado: puedes pasar gratis':`Para seguir <b>${int(rules.toCall)} ${coin}</b>`
+  ].filter(Boolean).join('<span aria-hidden="true"> · </span>');
+  return `<div class="pk-turn">
+    ${clock?`<p class="pk-turn-clock" data-clock-box><span>Tu turno</span><b><span data-clock-text></span> s</b><i data-clock aria-hidden="true"></i></p>`:''}
+    <p class="pk-facts">${facts}</p>
+  </div>
+  <div class="stage-actions pk-actions">
     <button type="button" class="casino-option" data-poker="fold">Retirarse</button>
-    <button type="button" class="casino-play" data-poker="${rules.canCheck?'check':'call'}">${rules.canCheck?'Pasar':`Igualar ${int(rules.toCall)}`}</button>
+    <button type="button" class="casino-play" data-poker="${rules.canCheck?'check':'call'}">${rules.canCheck?'Pasar':allIn?`Igualar con todo <b>${int(rules.toCall)}</b>`:`Igualar <b>${int(rules.toCall)}</b>`}</button>
     ${rules.canRaise?`<label class="pk-raise"><span class="sr-only">Cantidad a la que subes</span>
       <input type="range" data-poker-raise min="${rules.minTo}" max="${rules.maxTo}" step="1" value="${to}"></label>
-    <button type="button" class="casino-play is-raise" data-poker="raise">${rules.minTo===rules.maxTo?'Todo':'Subir a'} <b data-poker-to>${int(to)}</b></button>`:''}
-  </div>`;
+    <button type="button" class="casino-play is-raise" data-poker="raise">${rules.minTo===rules.maxTo?'Todo':current?'Subir a':'Apostar'} <b data-poker-to>${int(to)}</b></button>`:''}
+  </div>
+  ${sizes.length?`<div class="pk-sizes" role="group" aria-label="Cantidades rápidas para subir">${sizes.map(([label,value])=>`<button type="button" class="pk-size" data-poker-size="${value}" title="${int(value)}">${label}</button>`).join('')}</div>`:''}`;
 }
