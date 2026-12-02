@@ -76,7 +76,7 @@ dist/                    Web pública: HTML, CSS, JavaScript, JSON e imágenes
   lobby.js, lobby-world.js, lobby.css  Lobby público en 3D en el centro de la portada: presencia, ir a por un jugador, menú de acciones, retos y amistades (decisión 0124)
   chat-dock.js, chat-dock.css  Caja de chat del lobby, que acompaña al jugador en la portada y dentro de los juegos (decisión 0128)
   voice.js, voice.css    Voz entre preguntas en los duelos de dos: WebRTC, permisos y controles (decisión 0126)
-  duel-games.js, duel-games.css  Pregunta, respuesta, resultado y repaso de los duelos de Ascensión, Traza y Archivo Vivo (decisión 0125)
+  duel-games.js, duel-games.css  Duelos de Ascensión, Traza y Archivo Vivo con las piezas de cada partida individual: tablero de Traza, vuelo de Ascensión y visor 360° de Archivo Vivo (decisiones 0125 y 0137)
   round-timer.js, round-timer.css  Reloj común del reto diario, Traza y Archivo Vivo (decisión 0127)
   amigos.css             Lista de amigos en línea y desconectados con avatar, en la portada y en el cajón (decisión 0129)
   progress.js            Nivel, faradios, racha, misiones, cofres, contador «Casi casi», cifras de las medallas y perfil con armario, tienda y vitrina (decisiones 0024, 0027, 0030 y 0035)
@@ -98,10 +98,11 @@ dist/                    Web pública: HTML, CSS, JavaScript, JSON e imágenes
   home.css               Portada con tarjetas de juego, escenario del avatar y panel social
   social.js              Invitaciones de amistad, presencia, actividad reciente y chat directo
   tendencias.js, tendencias.css  Traza la tendencia: dibujo de series históricas, comparación y avatar
+  tendencias-tablero.js  Tablero de Traza (gráfica, trazo, editor por periodo y gráfica del resultado) que comparten la partida individual y el duelo (decisión 0137)
   ascension.js, ascension.css  Respuestas raras: partida, reloj, resultados, clasificación y prácticas
   ascension-flight.js, ascension-flight.css y ascension-audio.js  Paisaje en pixel art por capas, propulsor y sonido de Ascensión (decisión 0136)
   ascension-chart.js     Histograma, curva normal ajustada y marca del resultado propio
-  archivo-vivo.js, archivo-vivo-rondas.js y archivo-vivo-visor.js  Fotografías históricas, puntuación local y visor 360° con el avatar en primera persona (decisiones 0108, 0109 y 0111)
+  archivo-vivo.js, archivo-vivo-rondas.js y archivo-vivo-visor.js  Fotografías históricas, puntuación local y visor 360° con el avatar en primera persona (decisiones 0108, 0109 y 0111); `window.ArchivoVivo` presta el visor al duelo (decisión 0137)
   categories.js          Categorías de pregunta (deportes, comida…) con su icono
   questions.json         Preguntas piloto (origen editorial, se publica en Supabase)
   questions.js           Copia de respaldo de las preguntas piloto para el navegador
