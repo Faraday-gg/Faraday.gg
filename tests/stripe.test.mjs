@@ -52,7 +52,8 @@ const stripe=createStripe({secret:SECRET,webhookSecret:WHSEC,price:PRICE,fetch:f
   const player='a'.repeat(64);
   assert.equal(await stripe.checkout({player,email:'luis@example.test',customer:null,origin:'https://faraday.test'}),'https://checkout.stripe.test/pagar');
   assert.deepEqual([sent().method,sent().path,sent().auth,sent().type],['POST','/v1/checkout/sessions','Bearer '+SECRET,'application/x-www-form-urlencoded']);
-  assert.deepEqual(sent().form,{mode:'subscription','line_items[0][price]':PRICE,'line_items[0][quantity]':'1',success_url:'https://faraday.test/?suscripcion=ok',cancel_url:'https://faraday.test/?suscripcion=cancelada',
+  assert.deepEqual(sent().form,{mode:'subscription','line_items[0][price]':PRICE,'line_items[0][quantity]':'1',
+    'custom_text[submit][message]':'Faraday Plus se renueva automáticamente cada mes por el mismo importe hasta que lo canceles desde tu perfil. Sin permanencia.',success_url:'https://faraday.test/?suscripcion=ok',cancel_url:'https://faraday.test/?suscripcion=cancelada',
     client_reference_id:player,customer_email:'luis@example.test','metadata[player]':player,'subscription_data[metadata][player]':player});
   await stripe.checkout({player,email:'luis@example.test',customer:'cus_9',origin:'https://faraday.test'});
   assert.equal(sent().form.customer,'cus_9');assert.equal(sent().form.customer_email,undefined,'Quien ya es cliente no crea otro');
@@ -106,6 +107,7 @@ try{
   assert.equal((await post({action:'suscribirse'},null)).status,401);assert.equal((await post({action:'suscribirse'},'sin-correo:'+luis)).data.code,'cuenta');
   let r=await post({action:'suscribirse'},luis);assert.deepEqual(r.data,{url:'https://checkout.stripe.test/pagar'});
   assert.deepEqual([sent().form['line_items[0][price]'],sent().form['subscription_data[trial_period_days]']],[PRICE,undefined],'El mensual, sin días gratis');
+  assert.match(sent().form['custom_text[submit][message]'],/cada mes por el mismo importe/);
   await post({action:'suscribirse',plan:'year'},luis);assert.equal(sent().form['line_items[0][price]'],PRICE,'Sin precio anual se pide el mensual');
   assert.deepEqual([sent().form.client_reference_id,sent().form.customer_email,sent().form.success_url],[hash,luis.slice(0,8)+'@example.test','http://juego.faraday.test/?suscripcion=ok']);
   assert.equal((await post({action:'gestionar-suscripcion'},luis)).data.code,'sin-suscripcion');
@@ -166,6 +168,7 @@ try{
     assert.deepEqual((await post({action:'estado'},nueva,full)).data.billing,{enabled:true,price:month,prices:{month,year},managed:false});
     await post({action:'suscribirse',plan:'year'},nueva,full);
     assert.deepEqual([sent().form['line_items[0][price]'],sent().form['subscription_data[trial_period_days]']],['price_anual',undefined]);
+    assert.match(sent().form['custom_text[submit][message]'],/cada año por el mismo importe/,'Junto al botón de Stripe se explica la renovación anual');
     await post({action:'suscribirse',plan:'semana'},nueva,full);assert.equal(sent().form['line_items[0][price]'],PRICE,'Un plan desconocido es el mensual');
   }
 

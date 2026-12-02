@@ -8,7 +8,8 @@
   const int=n=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:0,useGrouping:'always'}).format(n);
   const money=(amount,currency='eur')=>new Intl.NumberFormat('es-ES',{style:'currency',currency:String(currency).toUpperCase()}).format(amount/100);
   const HEADLINE='Juega sin pausas.';
-  const SUMMARY='Duelos sin tope, partidas extra sin anuncios y la pista Plus del pase.';
+  // Las tres ventajas que caben en el titular, con un check: título corto y beneficio claro.
+  const TOP=['Duelos sin tope','Sin anuncios','Pista Plus del pase'];
   // Precios vistos sin cuenta (acción «plan-precios»): {enabled, prices}. null = todavía no se sabe.
   let publicOffer=null,asking=null,root=null,mode='general',chosen='year',back=null,busy=false;
 
@@ -22,8 +23,8 @@
   function askPrices(){
     if(asking||publicOffer)return asking;
     return asking=fetch('/api/progreso',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({action:'plan-precios'}),signal:AbortSignal.timeout(10000)})
-      .then(response=>response.ok?response.json():null).then(data=>{publicOffer=data&&typeof data==='object'?data:{enabled:false,prices:{}}})
-      .catch(()=>{publicOffer={enabled:false,prices:{}}}).finally(()=>{asking=null;draw()});
+      .then(response=>response.ok?response.json():null).then(data=>{publicOffer=data&&typeof data==='object'?data:{enabled:false,prices:{},failed:true}})
+      .catch(()=>{publicOffer={enabled:false,prices:{},failed:true}}).finally(()=>{asking=null;draw()});
   }
 
   // El avatar del jugador con la pieza de suscriptor de su cuerpo: se ve a sí mismo ya con Plus.
@@ -72,19 +73,20 @@
   // Los dos planes. El anual va primero y elegido, con su precio al mes y lo que se ahorra frente a pagar mes a mes.
   function plans(data){
     const {month,year}=data.prices||{};
-    if(!month&&!year)return '<p class="plus-page-note" aria-busy="true">Consultando el precio…</p>';
+    if(!month&&!year)return publicOffer===null||asking?'<p class="plus-page-note" aria-busy="true">Consultando el precio…</p>':'<p class="plus-page-note">No se pudo cargar el precio. Cierra y vuelve a intentarlo en un momento.</p>';
     if(!(chosen in data.prices))chosen=year?'year':'month';
     const same=month&&year&&month.currency===year.currency&&month.amount>0;
-    const saving=same?Math.round((1-year.amount/(month.amount*12))*100):0;
+    // Siempre hacia abajo: nunca se promete más ahorro del real.
+    const saving=same?Math.floor((1-year.amount/(month.amount*12))*100):0;
     const card=(id,body)=>`<label class="plus-page-plan${chosen===id?' is-on':''}${id==='year'?' is-year':''}">
       <input type="radio" name="plus-plan" id="plus-plan-${id}" value="${id}"${chosen===id?' checked':''}><span class="plus-page-radio" aria-hidden="true"></span>${body}</label>`;
     return `<fieldset class="plus-page-plans"><legend class="plus-page-kicker">Elige tu plan</legend>
       ${year?card('year',`<span class="plus-page-plan-head"><span class="plus-page-plan-name">Anual</span>${saving>0?`<span class="plus-page-save">Ahorra ${saving} %</span>`:''}</span>
         <span class="plus-page-plan-price">${esc(money(year.amount,year.currency))}<small> al año</small></span>
-        <span class="plus-page-plan-line">Solo ${esc(money(Math.round(year.amount/12),year.currency))} al mes${same?` · Mes a mes serían ${esc(money(month.amount*12,month.currency))}`:''}</span>`):''}
+        <span class="plus-page-plan-line">${saving>0?`Equivale a ${esc(money(Math.round(year.amount/12),year.currency))} al mes · Ahorras ${esc(money(month.amount*12-year.amount,year.currency))}`:'Un solo pago al año'}</span>`):''}
       ${month?card('month',`<span class="plus-page-plan-head"><span class="plus-page-plan-name">Mensual</span></span>
         <span class="plus-page-plan-price">${esc(money(month.amount,month.currency))}<small> al mes</small></span>
-        <span class="plus-page-plan-line">Se paga cada mes</span>`):''}
+        <span class="plus-page-plan-line">Se paga cada mes · ${esc(money(month.amount*12,month.currency))} al año</span>`):''}
     </fieldset>`;
   }
 
@@ -95,19 +97,20 @@
     const info=data.prices?.[chosen];
     if(!info)return '';
     const period=chosen==='year'?'al año':'al mes';
-    const label=!data.enabled?'Disponible muy pronto':!data.linked?'Entrar y activar Plus':`Activar Plus ${chosen==='year'?'anual':'mensual'}`;
+    // El botón solo lleva a la página de pago de Stripe; el que obliga a pagar es el de Stripe (decisión 0139).
+    const label=!data.enabled?'Disponible muy pronto':!data.linked?'Entrar y activar Plus':'Continuar al pago';
     return `<div class="plus-page-checkout is-${where}">
       <button type="button" class="game-primary plus-page-cta" data-plus-buy${data.enabled?'':' disabled'}><span>${esc(label)}</span><span class="plus-page-cta-price">${esc(money(info.amount,info.currency))} ${period}</span></button>
       <p class="plus-page-trust"><span>${lock}Pago seguro con Stripe</span><span>Cancela cuando quieras</span></p>
       ${where==='panel'?`<p class="plus-page-legal">${data.enabled
-        ?`Pagas ${esc(money(info.amount,info.currency))} ${period}, IVA incluido. Se renueva solo al mismo precio hasta que lo canceles desde tu perfil; mantienes Plus hasta el final del periodo pagado.`
-        :'Todavía no se puede contratar. Estos son los precios con IVA que tendrá cuando abra.'}</p>`:''}
+        ?`Hoy pagas ${esc(money(info.amount,info.currency))}, IVA incluido. Se renueva automáticamente ${chosen==='year'?'cada año':'cada mes'} por el mismo importe hasta que canceles en tu perfil («Gestionar mi suscripción»). Sin permanencia: mantienes Plus hasta el final del periodo pagado.`
+        :'Todavía no se puede contratar. Estos son los precios con IVA incluido que tendrá cuando abra.'}</p>`:''}
     </div>`;
   }
   const lock='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 
   const FAQ=[
-    ['¿Puedo cancelar cuando quiera?','Sí, desde tu perfil, en dos clics. Mantienes Plus hasta el final del periodo que ya has pagado y no se vuelve a cobrar.'],
+    ['¿Puedo cancelar cuando quiera?','Sí. En tu perfil, «Gestionar mi suscripción» abre el portal de pago, donde se cancela. Mantienes Plus hasta el final del periodo que ya has pagado y no se vuelve a cobrar.'],
     ['¿Plus da ventaja al jugar?','No. Las preguntas, los rangos, las clasificaciones y los faradios por jugar son los mismos para todos. Plus quita esperas y anuncios.'],
     ['¿Qué pasa con lo que consiga si cancelo?','Lo recogido del pase es tuyo para siempre. Las piezas de suscriptor solo se llevan mientras tengas Plus.'],
     ['Soy menor de edad','Pide a una persona adulta que lo contrate o te acompañe. En Faraday no se compran monedas ni cofres sueltos.']
@@ -120,7 +123,8 @@
     return `<div class="plus-page-shell${data.plus?' is-plus':''}">
       <header class="plus-page-bar"><span class="plus-page-badge">FARADAY PLUS</span><button type="button" class="plus-page-close" data-plus-close aria-label="Cerrar">${closeIcon}</button></header>
       <section class="plus-page-hero">
-        <div class="plus-page-hero-text"><h2 id="plus-page-title">${esc(title)}</h2><p>${esc(data.plus?until:SUMMARY)}</p></div>
+        <div class="plus-page-hero-text"><h2 id="plus-page-title">${esc(title)}</h2>${data.plus?`<p>${esc(until)}</p>`:
+          `<ul class="plus-page-top">${TOP.map(item=>`<li>${check}${esc(item)}</li>`).join('')}</ul>`}</div>
         ${avatar()}
       </section>
       <aside class="plus-page-panel" aria-label="${data.plus?'Tu suscripción':'Comprar Plus'}">
@@ -134,12 +138,14 @@
       ${data.plus?'':checkout(data,'dock')}
     </div>`;
   }
+  const check='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
   const closeIcon='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
   function draw(){
     if(!root||root.hidden)return;
     const focus=document.activeElement&&root.contains(document.activeElement)?document.activeElement:null;
-    const focusKey=focus?.id||(focus?.dataset&&('plusBuy' in focus.dataset)?'[data-plus-buy]':focus?.matches?.('[data-plus-close]')?'.plus-page-close':null);
+    const where=focus?.closest?.('.plus-page-checkout')?.classList.contains('is-dock')?'.is-dock ':'.is-panel ';
+    const focusKey=focus?.id||(focus?.dataset&&('plusBuy' in focus.dataset)?where+'[data-plus-buy]':focus?.matches?.('[data-plus-close]')?'.plus-page-close':null);
     const scroll=root.scrollTop,open=[...root.querySelectorAll('details[open]')].map(node=>node.querySelector('summary').textContent);
     root.innerHTML=view();root.scrollTop=scroll;
     for(const node of root.querySelectorAll('details'))if(open.includes(node.querySelector('summary').textContent))node.open=true;
@@ -185,6 +191,7 @@
 
   function open({mode:from='general'}={}){
     build();mode=typeof from==='string'?from:'general';chosen='year';
+    if(publicOffer?.failed)publicOffer=null; // Si la última vez no se pudo, se vuelve a preguntar.
     back=document.activeElement instanceof HTMLElement?document.activeElement:null;
     root.hidden=false;document.documentElement.classList.add('plus-page-open');root.scrollTop=0;
     draw();askPrices();window.Pase?.load?.();
