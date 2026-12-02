@@ -1,126 +1,155 @@
-// Página de Faraday Plus (decisión 0138): a dónde llevan «Descubrir Plus» y todas las ofertas de PlusOffers. Pantalla
-// completa encima del juego, con el titular de la modalidad de la que se viene, el avatar con la pieza de suscriptor, lo
-// que el jugador ya tiene esperando en la pista Plus del pase, la tabla Gratis frente a Plus, los planes y la prueba.
-// Aquí no hay reglas ni precios inventados: el precio y la prueba los dice el servidor (Stripe), el pase lo dice
-// lib/pase.mjs y la tabla solo enseña ventajas que ya existen. Al cerrar se vuelve a donde se estaba.
+// Página de Faraday Plus (decisión 0139, que rehace la 0138): a dónde llevan «Descubrir Plus» y todas las ofertas de
+// PlusOffers. Pantalla completa encima del juego con un solo producto en dos planes: mensual o anual, mucho más barato,
+// con el anual elegido de entrada. Arriba, sin bajar: el titular, los dos planes y el botón. Debajo, cuatro ventajas
+// y lo que el pase ya guarda en la pista Plus. En el móvil el botón queda fijo abajo.
+// Los precios los dice el servidor: los de Stripe o, sin Stripe, los de referencia (lib/stripe.mjs, PLUS_PRICES).
 (()=>{
   const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const int=n=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:0,useGrouping:'always'}).format(n);
   const money=(amount,currency='eur')=>new Intl.NumberFormat('es-ES',{style:'currency',currency:String(currency).toUpperCase()}).format(amount/100);
-  const toast=text=>{if(typeof showToast==='function')showToast(text)};
-  const DEFAULT={title:'Más juego. Menos pausas.',description:'Todo lo de siempre, sin anuncios para seguir jugando, con duelos sin tope y la pista Plus del pase.'};
-  // Precios vistos sin cuenta (acción «plan-precios»): {enabled, prices, trialDays}. null = todavía no se sabe.
+  const HEADLINE='Juega sin pausas.';
+  // Las tres ventajas que caben en el titular, con un check: título corto y beneficio claro.
+  const TOP=['Duelos sin tope','Sin anuncios','Pista Plus del pase'];
+  // Precios vistos sin cuenta (acción «plan-precios»): {enabled, prices}. null = todavía no se sabe.
   let publicOffer=null,asking=null,root=null,mode='general',chosen='year',back=null,busy=false;
 
   function offer(){
     const own=window.Progress?.planOffer?.()||{};
-    // Con cuenta manda lo que dice el estado; sin cuenta, lo público.
-    if(own.linked&&own.enabled!==undefined&&(own.enabled||!publicOffer))return own;
-    return {...own,enabled:!!publicOffer?.enabled,prices:publicOffer?.prices||{},trialDays:publicOffer?.trialDays||0,trial:!!publicOffer?.trialDays};
+    // Con cuenta y Stripe manda lo que dice el estado; si no, lo público (que sin Stripe trae los precios de referencia).
+    if(own.linked&&own.enabled)return own;
+    const prices=Object.keys(own.prices||{}).length?own.prices:publicOffer?.prices||{};
+    return {...own,enabled:!!(own.enabled||publicOffer?.enabled),prices};
   }
   function askPrices(){
     if(asking||publicOffer)return asking;
     return asking=fetch('/api/progreso',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({action:'plan-precios'}),signal:AbortSignal.timeout(10000)})
-      .then(response=>response.ok?response.json():null).then(data=>{publicOffer=data&&typeof data==='object'?data:{enabled:false,prices:{},trialDays:0}})
-      .catch(()=>{publicOffer={enabled:false,prices:{},trialDays:0}}).finally(()=>{asking=null;draw()});
+      .then(response=>response.ok?response.json():null).then(data=>{publicOffer=data&&typeof data==='object'?data:{enabled:false,prices:{},failed:true}})
+      .catch(()=>{publicOffer={enabled:false,prices:{},failed:true}}).finally(()=>{asking=null;draw()});
   }
 
-  // El avatar del jugador con la pieza de suscriptor de su cuerpo.
+  // El avatar del jugador con la pieza de suscriptor de su cuerpo: se ve a sí mismo ya con Plus.
   function avatar(){
     const Avatar=window.Avatar,look=window.Progress?.look?.();if(!Avatar||!look)return '';
     const pieces=Avatar.CATALOG.filter(item=>item.plus),item=pieces.find(one=>!one.for||one.for===look.body)||pieces[0];
     if(!item)return '';
     const dressed=item.for&&item.for!==look.body?Avatar.preview(item,item.for):{...look,[item.slot]:item.id};
-    return `<figure class="plus-page-avatar">${Avatar.render(dressed,{bust:true})}<figcaption>${esc(item.name)}<small>Pieza de suscriptor</small></figcaption></figure>`;
+    return `<figure class="plus-page-avatar" aria-label="Tu avatar con la ${esc(item.name.toLowerCase())}">${Avatar.render(dressed,{bust:true})}<span class="plus-page-avatar-tag" aria-hidden="true">PLUS</span></figure>`;
   }
 
-  // La pista Plus: lo ya alcanzado que espera, o lo que da la temporada entera.
-  const list=part=>[part.coins?`${int(part.coins)} ≈`:'',part.chests?`${part.chests} ${part.chests===1?'cofre':'cofres'}`:'',...part.items].filter(Boolean);
-  const join=items=>items.length<2?items.join(''):`${items.slice(0,-1).join(', ')} y ${items.at(-1)}`;
+  // Iconos de las ventajas, dibujados con el trazo del juego.
+  const ICON={
+    duels:'<path d="M3.5 12c0-2.2 1.6-3.8 3.7-3.8 3.6 0 5.6 7.6 9.4 7.6 2.1 0 3.9-1.6 3.9-3.8s-1.8-3.8-3.9-3.8c-3.8 0-5.8 7.6-9.4 7.6-2.1 0-3.7-1.6-3.7-3.8z"/>',
+    ads:'<path d="M4.5 6.5l7 5.5-7 5.5zM12.5 6.5l7 5.5-7 5.5z"/>',
+    pass:'<rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M3 7h18v3H3zM12 7v13M12 7c-1.6-3.2-5.6-3.2-5.6-.8 0 .8 1.2.8 5.6.8zM12 7c1.6-3.2 5.6-3.2 5.6-.8 0 .8-1.2.8-5.6.8z"/>',
+    star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.8L12 16.8l-5.3 2.8 1.1-5.8-4.3-4.1 5.9-.8z"/>'
+  };
+  const icon=name=>`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICON[name]}</svg>`;
+  // Solo ventajas que ya existen (decisiones 0076, 0099 y 0133). El tope de duelos lo dice el juego.
+  function benefits(){
+    const duels=window.Progress?.REWARD?.freeDuels??5;
+    const items=[
+      ['duels','Duelos sin tope',`Gratis tienes ${duels} al día. Con Plus, todos los que quieras, también clasificatorias.`],
+      ['ads','Sin anuncios','Partidas extra en retos, Traza, Ascensión y Archivo Vivo al momento.'],
+      ['pass','Pista Plus del pase','Cofres y piezas extra cada temporada, además de la pista gratuita.'],
+      ['star','Piezas y misiones Plus','La sudadera de suscriptor para tu avatar, más misiones e hitos.']
+    ];
+    return `<ul class="plus-page-benefits" aria-label="Qué incluye Plus">${items.map(([name,title,text])=>
+      `<li><span class="plus-page-icon">${icon(name)}</span><span><b>${esc(title)}</b>${esc(text)}</span></li>`).join('')}</ul>`;
+  }
+
+  // Lo que la pista Plus del pase ya guarda (o da la temporada): pocas cifras, no una lista de nombres.
   function passBlock(){
     const track=window.Pase?.plusTrack?.();if(!track)return '';
-    const waiting=list(track.waiting);
-    if(track.account&&waiting.length)return `<section class="plus-page-pass is-waiting"><p class="plus-page-kicker">Ya te esperan en la pista Plus</p>
-      <p class="plus-page-pass-items">${esc(join(waiting))}</p><p>Los has alcanzado jugando «${esc(track.season)}». Se recogen en cuanto actives Plus.</p></section>`;
-    const total=list(track.total);if(!total.length)return '';
-    return `<section class="plus-page-pass"><p class="plus-page-kicker">Pista Plus · ${esc(track.season)}</p>
-      <p class="plus-page-pass-items">${esc(join(total))}</p><p>${track.account?'Lo que alcances jugando, con Plus o sin él, se recoge al activar Plus.':'Con tu cuenta, el pase avanza al jugar y lo alcanzado se recoge al activar Plus.'}</p></section>`;
+    const waiting=track.account&&(track.waiting.coins||track.waiting.chests||track.waiting.items.length),part=waiting?track.waiting:track.total;
+    const chips=[part.chests?[int(part.chests),part.chests===1?'cofre':'cofres']:null,part.items.length?[int(part.items.length),part.items.length===1?'pieza':'piezas']:null,
+      part.coins?[int(part.coins),'faradios']:null].filter(Boolean);
+    if(!chips.length)return '';
+    return `<section class="plus-page-pass${waiting?' is-waiting':''}" aria-label="Pista Plus del pase">
+      <p class="plus-page-kicker">${waiting?'Ya te esperan en la pista Plus':`Pista Plus · ${esc(track.season)}`}</p>
+      <ul class="plus-page-chips">${chips.map(([n,what])=>`<li><b>${esc(n)}</b> ${esc(what)}</li>`).join('')}</ul>
+      <p>${waiting?'Los has ganado jugando. Se recogen en cuanto actives Plus.':'Lo que alcances jugando se recoge al activar Plus.'}</p></section>`;
   }
 
-  // Solo ventajas que ya existen (decisiones 0076, 0099 y 0133). El tope de duelos lo dice el servidor.
-  function table(){
-    const duels=window.Progress?.REWARD?.freeDuels??5;
-    const rows=[
-      ['Reto del día y archivo','Sí, sin límite','Sí, sin límite'],
-      ['Duelos y clasificatorias',`${duels} al día, más uno por anuncio`,'Ilimitados'],
-      ['Partidas extra: retos, Traza, Ascensión y Archivo Vivo','Con anuncio','Sin anuncios'],
-      ['Pase de temporada','Pista gratuita','Pista gratuita y pista Plus'],
-      ['Misiones e hitos','Los de siempre','Más misiones e hitos Plus'],
-      ['Piezas de suscriptor','—','Mientras tengas Plus'],
-      ['Anuncios en el mercado','3 a la vez','Sin tope'],
-      ['Faradios y premios por jugar','Los mismos','Los mismos']
-    ];
-    return `<div class="plus-page-table" role="table" aria-label="Gratis frente a Plus">
-      <div role="row" class="plus-page-row is-head"><span role="columnheader">Qué</span><span role="columnheader">Gratis</span><span role="columnheader">Plus</span></div>
-      ${rows.map(([what,free,plus])=>`<div role="row" class="plus-page-row"><span role="rowheader">${esc(what)}</span><span role="cell">${esc(free)}</span><span role="cell" class="is-plus">${esc(plus)}</span></div>`).join('')}
-    </div>`;
-  }
-
-  // Los planes: anual preseleccionado si existe, con su precio al mes y el ahorro frente al mensual.
+  // Los dos planes. El anual va primero y elegido, con su precio al mes y lo que se ahorra frente a pagar mes a mes.
   function plans(data){
     const {month,year}=data.prices||{};
-    if(!month&&!year)return '';
+    if(!month&&!year)return publicOffer===null||asking?'<p class="plus-page-note" aria-busy="true">Consultando el precio…</p>':'<p class="plus-page-note">No se pudo cargar el precio. Cierra y vuelve a intentarlo en un momento.</p>';
     if(!(chosen in data.prices))chosen=year?'year':'month';
-    const saving=month&&year&&month.currency===year.currency&&month.amount>0?Math.round((1-year.amount/(month.amount*12))*100):0;
-    const card=(id,info,name,line)=>`<label class="plus-page-plan${chosen===id?' is-on':''}"><input type="radio" name="plus-plan" id="plus-plan-${id}" value="${id}"${chosen===id?' checked':''}>
-      <span class="plus-page-plan-name">${name}${id==='year'&&saving>0?` <b>−${saving} %</b>`:''}</span><span class="plus-page-plan-price">${esc(money(info.amount,info.currency))}</span><small>${esc(line)}</small></label>`;
+    const same=month&&year&&month.currency===year.currency&&month.amount>0;
+    // Siempre hacia abajo: nunca se promete más ahorro del real.
+    const saving=same?Math.floor((1-year.amount/(month.amount*12))*100):0;
+    const card=(id,body)=>`<label class="plus-page-plan${chosen===id?' is-on':''}${id==='year'?' is-year':''}">
+      <input type="radio" name="plus-plan" id="plus-plan-${id}" value="${id}"${chosen===id?' checked':''}><span class="plus-page-radio" aria-hidden="true"></span>${body}</label>`;
     return `<fieldset class="plus-page-plans"><legend class="plus-page-kicker">Elige tu plan</legend>
-      ${year?card('year',year,'Anual',`${money(Math.round(year.amount/12),year.currency)} al mes, un solo pago al año`):''}
-      ${month?card('month',month,'Mensual','al mes'):''}</fieldset>`;
+      ${year?card('year',`<span class="plus-page-plan-head"><span class="plus-page-plan-name">Anual</span>${saving>0?`<span class="plus-page-save">Ahorra ${saving} %</span>`:''}</span>
+        <span class="plus-page-plan-price">${esc(money(year.amount,year.currency))}<small> al año</small></span>
+        <span class="plus-page-plan-line">${saving>0?`Equivale a ${esc(money(Math.round(year.amount/12),year.currency))} al mes · Ahorras ${esc(money(month.amount*12-year.amount,year.currency))}`:'Un solo pago al año'}</span>`):''}
+      ${month?card('month',`<span class="plus-page-plan-head"><span class="plus-page-plan-name">Mensual</span></span>
+        <span class="plus-page-plan-price">${esc(money(month.amount,month.currency))}<small> al mes</small></span>
+        <span class="plus-page-plan-line">Se paga cada mes · ${esc(money(month.amount*12,month.currency))} al año</span>`):''}
+    </fieldset>`;
   }
+
   const dayText=date=>new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'long',timeZone:'Europe/Madrid'}).format(date);
-  function action(data){
-    if(data.plus)return `<p class="plus-page-active">Plus activo${data.until?` hasta el ${esc(dayText(new Date(data.until)))}`:''}. Tus ventajas ya están en marcha.</p>
-      ${data.managed?'<button type="button" class="game-primary plus-page-cta" data-plus-manage>Gestionar mi suscripción</button>':''}`;
-    if(publicOffer===null&&!data.linked)return '<p class="plus-page-note" aria-busy="true">Consultando el precio…</p>';
-    if(!data.enabled)return '<p class="plus-page-note">Todavía no se puede contratar. Aquí verás el precio y podrás activarlo en cuanto esté disponible.</p>';
-    const info=data.prices?.[chosen]||data.prices?.month,trial=data.trialDays>0&&(data.linked?data.trial:true);
-    const end=trial?dayText(new Date(Date.now()+data.trialDays*86400000)):'';
-    const label=!data.linked?'Entrar para activar Plus':trial?`Probar ${data.trialDays} días gratis`:`Activar Plus${info?` · ${money(info.amount,info.currency)}`:''}`;
-    return `<button type="button" class="game-primary plus-page-cta" data-plus-buy>${esc(label)} <span aria-hidden="true">→</span></button>
-      ${trial?`<p class="plus-page-note">Hoy pagas 0 €. ${info?`El ${esc(end)} empieza el cobro de ${esc(money(info.amount,info.currency))}${chosen==='year'?' al año':' al mes'}`:'Después empieza el cobro'} si no cancelas antes. ${data.linked?'':'La prueba es para cuentas que nunca han tenido Plus.'}</p>`:''}
-      <p class="plus-page-note">Renovación automática. Cancela cuando quieras desde tu perfil. El pago lo hace Stripe: el juego no ve tu tarjeta.</p>`;
+  // El botón y la letra pequeña. Va en el panel de compra y, en el móvil, en la barra fija de abajo.
+  function checkout(data,where){
+    if(data.plus)return data.managed?`<button type="button" class="game-primary plus-page-cta" data-plus-manage>Gestionar mi suscripción</button>`:'';
+    const info=data.prices?.[chosen];
+    if(!info)return '';
+    const period=chosen==='year'?'al año':'al mes';
+    // El botón solo lleva a la página de pago de Stripe; el que obliga a pagar es el de Stripe (decisión 0139).
+    const label=!data.enabled?'Disponible muy pronto':!data.linked?'Entrar y activar Plus':'Continuar al pago';
+    return `<div class="plus-page-checkout is-${where}">
+      <button type="button" class="game-primary plus-page-cta" data-plus-buy${data.enabled?'':' disabled'}><span>${esc(label)}</span><span class="plus-page-cta-price">${esc(money(info.amount,info.currency))} ${period}</span></button>
+      <p class="plus-page-trust"><span>${lock}Pago seguro con Stripe</span><span>Cancela cuando quieras</span></p>
+      ${where==='panel'?`<p class="plus-page-legal">${data.enabled
+        ?`Hoy pagas ${esc(money(info.amount,info.currency))}, IVA incluido. Se renueva automáticamente ${chosen==='year'?'cada año':'cada mes'} por el mismo importe hasta que canceles en tu perfil («Gestionar mi suscripción»). Sin permanencia: mantienes Plus hasta el final del periodo pagado.`
+        :'Todavía no se puede contratar. Estos son los precios con IVA incluido que tendrá cuando abra.'}</p>`:''}
+    </div>`;
   }
+  const lock='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+
   const FAQ=[
-    ['¿Puedo cancelar?','Sí, cuando quieras, desde tu perfil. Mantienes Plus hasta el final del periodo pagado.'],
-    ['¿Plus da ventaja al jugar?','No. Los premios, los faradios por jugar, los rangos y las clasificaciones son los mismos para todos. Plus quita esperas y añade la pista Plus del pase.'],
-    ['¿Qué pasa con lo que consiga?','Lo recogido del pase es tuyo aunque canceles. Las piezas de suscriptor solo se pueden llevar mientras tengas Plus.'],
-    ['Soy menor de edad','Pide a una persona adulta que lo contrate desde su cuenta o te acompañe. No se compran monedas ni cofres sueltos.']
+    ['¿Puedo cancelar cuando quiera?','Sí. En tu perfil, «Gestionar mi suscripción» abre el portal de pago, donde se cancela. Mantienes Plus hasta el final del periodo que ya has pagado y no se vuelve a cobrar.'],
+    ['¿Plus da ventaja al jugar?','No. Las preguntas, los rangos, las clasificaciones y los faradios por jugar son los mismos para todos. Plus quita esperas y anuncios.'],
+    ['¿Qué pasa con lo que consiga si cancelo?','Lo recogido del pase es tuyo para siempre. Las piezas de suscriptor solo se llevan mientras tengas Plus.'],
+    ['Soy menor de edad','Pide a una persona adulta que lo contrate o te acompañe. En Faraday no se compran monedas ni cofres sueltos.']
   ];
 
   function view(){
-    const data=offer(),copy=mode==='general'||mode==='perfil'?DEFAULT:window.PlusOffers?.copy?.(mode)||DEFAULT;
-    return `<div class="plus-page-shell">
-      <header class="plus-page-bar"><span class="plus-page-badge">FARADAY PLUS</span><button type="button" class="plus-page-close" data-plus-close aria-label="Cerrar">✕</button></header>
-      <div class="plus-page-hero">
-        <div class="plus-page-hero-text"><h2 id="plus-page-title">${esc(data.plus?'Todo listo. Sigue jugando.':copy.title)}</h2><p>${esc(copy.description)}</p></div>
+    const data=offer();
+    const title=data.plus?'Ya eres Plus.':mode==='general'||mode==='perfil'?HEADLINE:window.PlusOffers?.copy?.(mode)?.title||HEADLINE;
+    const until=data.plus&&data.until?`Tus ventajas están activas hasta el ${dayText(new Date(data.until))}.`:'Tus ventajas ya están en marcha.';
+    return `<div class="plus-page-shell${data.plus?' is-plus':''}">
+      <header class="plus-page-bar"><span class="plus-page-badge">FARADAY PLUS</span><button type="button" class="plus-page-close" data-plus-close aria-label="Cerrar">${closeIcon}</button></header>
+      <section class="plus-page-hero">
+        <div class="plus-page-hero-text"><h2 id="plus-page-title">${esc(title)}</h2>${data.plus?`<p>${esc(until)}</p>`:
+          `<ul class="plus-page-top">${TOP.map(item=>`<li>${check}${esc(item)}</li>`).join('')}</ul>`}</div>
         ${avatar()}
-      </div>
-      ${data.plus?'':passBlock()}
-      <section class="plus-page-section"><h3>Gratis o Plus</h3>${table()}</section>
-      <section class="plus-page-section plus-page-buy">${data.plus?'':plans(data)}${action(data)}</section>
-      ${data.plus?'':'<button type="button" class="plus-page-free" data-plus-close>Seguir gratis</button>'}
-      <p class="plus-page-fair">Los premios se ganan jugando. El mismo mérito y las mismas recompensas para todos.</p>
-      <section class="plus-page-section"><h3>Preguntas</h3>${FAQ.map(([q,a])=>`<details class="plus-page-faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
+      </section>
+      <aside class="plus-page-panel" aria-label="${data.plus?'Tu suscripción':'Comprar Plus'}">
+        ${data.plus?'':plans(data)}
+        ${checkout(data,'panel')}
+        ${data.plus?'':'<button type="button" class="plus-page-free" data-plus-close>Seguir gratis</button>'}
+      </aside>
+      <section class="plus-page-value"><h3>${data.plus?'Lo que tienes con Plus':'Qué incluye Plus'}</h3>${benefits()}${data.plus?'':passBlock()}
+        <p class="plus-page-fair">Plus no da ventaja: los premios y los rangos se ganan jugando, igual para todos.</p></section>
+      <section class="plus-page-faqs"><h3>Preguntas</h3>${FAQ.map(([q,a])=>`<details class="plus-page-faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
+      ${data.plus?'':checkout(data,'dock')}
     </div>`;
   }
+  const check='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
+  const closeIcon='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
   function draw(){
     if(!root||root.hidden)return;
-    const focus=document.activeElement?.id,scroll=root.scrollTop,open=[...root.querySelectorAll('details[open]')].map(node=>node.querySelector('summary').textContent);
+    const focus=document.activeElement&&root.contains(document.activeElement)?document.activeElement:null;
+    const where=focus?.closest?.('.plus-page-checkout')?.classList.contains('is-dock')?'.is-dock ':'.is-panel ';
+    const focusKey=focus?.id||(focus?.dataset&&('plusBuy' in focus.dataset)?where+'[data-plus-buy]':focus?.matches?.('[data-plus-close]')?'.plus-page-close':null);
+    const scroll=root.scrollTop,open=[...root.querySelectorAll('details[open]')].map(node=>node.querySelector('summary').textContent);
     root.innerHTML=view();root.scrollTop=scroll;
     for(const node of root.querySelectorAll('details'))if(open.includes(node.querySelector('summary').textContent))node.open=true;
-    if(focus)document.getElementById(focus)?.focus();
+    if(focusKey)(focusKey.startsWith('[')||focusKey.startsWith('.')?root.querySelector(focusKey):document.getElementById(focusKey))?.focus();
   }
   function build(){
     if(root)return root;
@@ -138,7 +167,7 @@
       if(event.key==='Escape'){event.preventDefault();close();return}
       // El foco no sale de la página mientras está abierta.
       if(event.key!=='Tab')return;
-      const items=[...root.querySelectorAll('button,input,summary,[tabindex]:not([tabindex="-1"])')].filter(node=>!node.disabled&&node.offsetParent!==null);
+      const items=[...root.querySelectorAll('button,input,summary,[tabindex]:not([tabindex="-1"])')].filter(node=>!node.disabled&&node.getClientRects().length);
       if(!items.length)return;
       const first=items[0],last=items.at(-1);
       if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
@@ -148,6 +177,7 @@
   }
   function buy(button){
     const data=offer();
+    if(!data.enabled)return;
     if(!data.linked){close();window.Auth?.open?.();return}
     if(busy||!window.Progress?.ask)return;busy=true;button.disabled=true;
     Progress.ask('suscribirse',{plan:chosen},'No se pudo abrir la página de pago. Inténtalo otra vez.','Ya tienes la suscripción activa.')
@@ -160,7 +190,8 @@
   }
 
   function open({mode:from='general'}={}){
-    build();mode=typeof from==='string'?from:'general';
+    build();mode=typeof from==='string'?from:'general';chosen='year';
+    if(publicOffer?.failed)publicOffer=null; // Si la última vez no se pudo, se vuelve a preguntar.
     back=document.activeElement instanceof HTMLElement?document.activeElement:null;
     root.hidden=false;document.documentElement.classList.add('plus-page-open');root.scrollTop=0;
     draw();askPrices();window.Pase?.load?.();
@@ -172,7 +203,7 @@
     if(back?.isConnected)back.focus();back=null;
   }
   // Al cambiar la cuenta, el plan o el pase, se vuelve a pintar con lo nuevo.
-  for(const name of ['faraday:plan','faraday:cuenta'])document.addEventListener(name,()=>{if(name==='faraday:cuenta')publicOffer=null;draw()});
+  for(const name of ['faraday:plan','faraday:cuenta'])document.addEventListener(name,()=>{if(name==='faraday:cuenta')publicOffer=null;draw();if(name==='faraday:cuenta'&&root&&!root.hidden)askPrices()});
   document.addEventListener('faraday:pase',draw);
   window.PlusPage={open,close,isOpen:()=>!!root&&!root.hidden};
 })();

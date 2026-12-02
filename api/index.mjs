@@ -8,8 +8,7 @@
 //   STRIPE_SECRET_KEY    clave secreta de Stripe (sk_...), para cobrar la suscripción (decisión 0077; solo Production)
 //   STRIPE_WEBHOOK_SECRET secreto del aviso de pago de Stripe (whsec_...), para comprobar su firma
 //   STRIPE_PRICE_ID      el precio de la suscripción en Stripe (price_...)
-//   STRIPE_PRICE_ID_YEAR opcional: el precio anual (price_...), para ofrecer el plan anual (decisión 0138)
-//   STRIPE_TRIAL_DAYS    opcional: días de prueba gratis para quien nunca ha tenido la suscripción (1 a 31)
+//   STRIPE_PRICE_ID_YEAR el precio anual (price_...): el mismo plan, cobrado una vez al año (decisión 0139)
 //   CRON_SECRET          secreto compartido con pg_cron y el cron de Vercel para llamar a /api/generar-dia
 // Esquema de la base de datos: docs/base-de-datos.md
 import {createApi,json} from '../lib/api.mjs';
@@ -33,7 +32,7 @@ const auth=createAuth({url:process.env.SUPABASE_URL,key:process.env.SUPABASE_SEC
 // Filtro de las preguntas que proponen los jugadores. Sin OPENAI_API_KEY (Preview) solo hay comprobaciones básicas.
 const moderate=openaiModerator({apiKey:process.env.OPENAI_API_KEY});
 // El cobro de la suscripción (decisión 0077). Sin las variables de Stripe no se puede contratar; lo demás funciona.
-const stripe=createStripe({secret:process.env.STRIPE_SECRET_KEY,webhookSecret:process.env.STRIPE_WEBHOOK_SECRET,price:process.env.STRIPE_PRICE_ID,priceYear:process.env.STRIPE_PRICE_ID_YEAR,trialDays:process.env.STRIPE_TRIAL_DAYS});
+const stripe=createStripe({secret:process.env.STRIPE_SECRET_KEY,webhookSecret:process.env.STRIPE_WEBHOOK_SECRET,price:process.env.STRIPE_PRICE_ID,priceYear:process.env.STRIPE_PRICE_ID_YEAR});
 const api=createApi({persistDays:false,store,generator,auth,moderate,stripe,trendScope:process.env.VERCEL_ENV==='production'?'publico':'preview'});
 
 export default {

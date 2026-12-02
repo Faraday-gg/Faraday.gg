@@ -1,6 +1,6 @@
 # 0138. Página de Faraday Plus, plan anual y prueba gratis
 
-- **Estado:** implementada en la rama `feat/pagina-plus`. El plan anual y la prueba solo aparecen cuando se configuran en Stripe (ver «Lo que tiene que hacer Luis»).
+- **Estado:** sustituida por la [0139](0139-plus-mensual-y-anual.md), que rehace la página y quita la prueba gratis. Se conservan la acción `plan-precios`, el plan anual y la apertura desde `Progress.openPlan`.
 - **Fecha:** 2026-12-01
 - **Quién:** Luis, con Claude Code
 - **Continúa:** [0077](0077-cobro-con-stripe.md) (cobro con Stripe), [0095](0095-plus-y-premios-de-traza.md) y [0097](0097-modulo-plus-por-modalidad.md) (ofertas por modalidad) y [0133](0133-pase-de-batalla-de-misiones.md) (pase con pista Plus).
