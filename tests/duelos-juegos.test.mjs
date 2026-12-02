@@ -41,7 +41,7 @@ const samples={};
 try{
   // Tiempos (contrato del equipo): ni tan largos que dé tiempo a buscarlo, ni tan cortos que no dé tiempo a responder.
   assert.deepEqual(GAME_IDS,['estimacion','ascension','traza','archivo']);
-  assert.deepEqual(GAME_IDS.map(id=>[GAME_RULES[id].roundMs,GAME_RULES[id].rushMs]),[[120000,45000],[25000,10000],[45000,15000],[45000,15000]]);
+  assert.deepEqual(GAME_IDS.map(id=>[GAME_RULES[id].roundMs,GAME_RULES[id].rushMs]),[[120000,45000],[45000,10000],[45000,15000],[45000,15000]]);
   assert.deepEqual([RULES.roundMs,RULES.rushMs],[120000,45000],'RULES son los tiempos del duelo de estimación');
   for(const id of GAME_IDS){const rules=GAME_RULES[id];assert(rules.bot[0]+rules.bot[1]+rules.rushMs<rules.roundMs,`El bot de ${id} responde con tiempo para que quede entero el plazo recortado`);assert(rules.rushMs<rules.roundMs&&rules.maxRounds>=5&&rules.maxRounds<=10)}
   assert.equal(gameId(undefined),'estimacion');assert.equal(gameId('traza'),'traza');assert.equal(gameId('ajedrez'),null);assert.equal(gameId(7),null);
@@ -53,7 +53,7 @@ try{
   const listed=await call('juegos',ana);
   assert.equal(listed.status,200);assert.deepEqual(listed.data.games.map(game=>game.id),GAME_IDS);
   assert.deepEqual(listed.data.games.map(game=>game.name),GAME_IDS.map(id=>GAME_NAMES[id]));
-  assert.deepEqual(listed.data.games[1].rules,{roundMs:25000,rushMs:10000,maxRounds:7});
+  assert.deepEqual(listed.data.games[1].rules,{roundMs:45000,rushMs:10000,maxRounds:7});
   assert(listed.data.games.every(game=>game.bot&&game.sizes.includes(2)&&game.sizes.includes(3)));
   assert.deepEqual(gameList().map(game=>game.ranked),[true,false,false,false],'Solo la estimación tiene clasificatorias');
   assert.deepEqual(listed.data.games.map(game=>game.ranked),[false,false,false,false],'Sin motor de clasificatorias no se ofrece ninguna');
@@ -62,7 +62,7 @@ try{
   // Emparejamiento: la partida rápida solo junta a quienes buscan el mismo juego.
   let a=await call('buscar',ana,{name:'Ana',game:'ascension'});
   assert.equal(a.status,200);assert.equal(a.data.status,'waiting');assert.equal(a.data.game,'ascension');
-  assert.deepEqual(a.data.rules,{roundMs:25000,rushMs:10000,revealMs:GAME_RULES.ascension.revealMs,maxRounds:7});
+  assert.deepEqual(a.data.rules,{roundMs:45000,rushMs:10000,revealMs:GAME_RULES.ascension.revealMs,maxRounds:7});
   let b=await call('buscar',luis,{name:'Luis'});
   assert.notEqual(b.data.id,a.data.id,'Quien busca estimación no entra en un duelo de Ascensión');assert.equal(b.data.game,'estimacion');
   assert.deepEqual(b.data.rules,{roundMs:120000,rushMs:45000,revealMs:RULES.revealMs,maxRounds:10});
@@ -85,7 +85,7 @@ try{
     assert(state.questions.every(id=>categoryById.has(id)&&!today.has(id)),'No sale ninguna categoría de la Ascensión diaria de hoy');
     t+=RULES.introMs;
     a=await call('estado',ana,{id:asc});
-    assert.equal(a.data.phase,'question');assert.equal(a.data.round.deadline-a.data.round.startsAt,25000);assert.equal(a.data.round.rushed,false);
+    assert.equal(a.data.phase,'question');assert.equal(a.data.round.deadline-a.data.round.startsAt,45000);assert.equal(a.data.round.rushed,false);
     samples.ascension={question:a.data};
     const category=categoryById.get(a.data.round.question.id);
     assert.deepEqual(Object.keys(a.data.round.question).sort(),['count','description','id','theme','title'],'La categoría viaja sin sus respuestas');
@@ -120,10 +120,10 @@ try{
     assert(b.data.round.reveal.examples.every(example=>![summit.name,common.name].includes(example.name)&&example.label));
     assert.equal(b.data.round.nextAt-b.data.round.resolvedAt,GAME_RULES.ascension.revealMs);
     assert.deepEqual(b.data.players.map(player=>player.hp),[6000,6000-b.data.round.damage]);
-    // Nadie responde: se acaba el plazo de 25 s y nadie pierde vida.
+    // Nadie responde: se acaba el plazo de 45 s y nadie pierde vida.
     t+=GAME_RULES.ascension.revealMs;
     a=await call('estado',ana,{id:asc});assert.equal(a.data.phase,'question');assert.equal(a.data.round.number,2);
-    t+=25000+RULES.graceMs-1;assert.equal((await call('estado',ana,{id:asc})).data.phase,'question','Hasta el último instante se puede responder');
+    t+=45000+RULES.graceMs-1;assert.equal((await call('estado',ana,{id:asc})).data.phase,'question','Hasta el último instante se puede responder');
     t+=1;a=await call('estado',ana,{id:asc});
     assert.equal(a.data.phase,'reveal');assert.deepEqual(a.data.round.points,[0,0]);assert.deepEqual(a.data.round.marks,[null,null]);assert.equal(a.data.round.loser,null);
     assert.equal((await call('responder',ana,{id:asc,guess:'algo'})).status,409,'Fuera de tiempo');

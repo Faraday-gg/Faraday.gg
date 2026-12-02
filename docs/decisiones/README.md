@@ -143,6 +143,7 @@ Registro de decisiones tomadas. Cada una en un archivo numerado `NNNN-titulo-bre
 | [0137](0137-duelos-iguales-que-la-partida-individual.md) | Los duelos de Traza, Ascensión y Archivo Vivo se juegan con las mismas piezas que la partida individual (gráfica, vuelo, visor 360° y «Pasar pregunta») | Implementada | 2026-12-01 |
 | [0138](0138-pagina-de-plus.md) | Página de Faraday Plus a pantalla completa con tabla Gratis/Plus, pista Plus del pase, plan anual y prueba gratis opcionales | Sustituida por la 0139 | 2026-12-01 |
 | [0139](0139-plus-mensual-y-anual.md) | Plus con dos planes, mensual y anual mucho más barato, sin prueba gratis; página de compra rehecha | Implementada | 2026-12-02 |
+| [0140](0140-ascension-45-segundos.md) | Ascensión pasa de 25 a 45 s por respuesta, en la partida individual y en el duelo | Aceptada | 2026-12-02 |
 
 ## Plantilla
 
