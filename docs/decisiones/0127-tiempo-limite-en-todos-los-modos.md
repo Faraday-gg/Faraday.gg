@@ -15,12 +15,12 @@ Criterio: lo justo para leer, pensar, usar la calculadora y escribir; no lo bast
 | Modo | Tiempo |
 | --- | --- |
 | Duelo de estimación (1 contra 1, de tres, clasificatoria y práctica) | 60 s por pregunta; 20 s para los demás cuando alguien responde |
-| Duelo de Ascensión | 25 s; 10 s tras la primera respuesta |
+| Duelo de Ascensión | 45 s; 10 s tras la primera respuesta (antes 25 s, ver [0140](0140-ascension-45-segundos.md)) |
 | Duelo de Traza y de Archivo Vivo | 45 s; 15 s tras la primera respuesta |
 | Reto diario, días del archivo y reto extra | 90 s por pregunta |
 | Traza la tendencia | 45 s por gráfica |
 | Archivo Vivo | 45 s por foto |
-| Ascensión | 25 s (ya los tenía) |
+| Ascensión | 45 s (antes 25 s, ver [0140](0140-ascension-45-segundos.md)) |
 | Póker del Salón | 30 s por turno (ya los tenía) |
 
 - **En los duelos manda el servidor.** Los tiempos de cada juego están en `lib/duelos-juegos.mjs`, viajan en la vista (`rules`) y el navegador los pinta sin valores propios.

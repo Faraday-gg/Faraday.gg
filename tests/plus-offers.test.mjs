@@ -91,7 +91,7 @@ listeners.get('click')({target:{closest:()=>({dataset:{openPlus:'daily'}})}});as
   const animate=options=>{climbs.push(options);return new Promise(resolve=>{endClimb=resolve})};
   const scene={setHeight:(_height,options)=>options.animate?animate(options):Promise.resolve(),
     replay:animate,finish(){endClimb?.(true)},setState(){},refreshLook(){},destroy(){endClimb?.(false)}};
-  const fixture={date:'2026-11-19',game:0,phase:'finished',round:6,rounds:7,seconds:25,score:70,height:700,now:Date.now(),ranking:null,
+  const fixture={date:'2026-11-19',game:0,phase:'finished',round:6,rounds:7,seconds:45,score:70,height:700,now:Date.now(),ranking:null,
     results:Array.from({length:7},(_,round)=>({round,answer:'Respuesta',title:'Categoría',points:10,height:100,tier:{name:'Conocida'},sources:[]}))};
   let response=fixture;
   const page={document:{documentElement:{},getElementById:id=>elements[id],querySelector:()=>button,
@@ -131,7 +131,7 @@ listeners.get('click')({target:{closest:()=>({dataset:{openPlus:'daily'}})}});as
     assert.equal(requests.at(-1).action,'practica');assert.equal(requests.at(-1).game,3);assert.equal(requests.at(-1).ticket,'recibo-de-prueba');assert.match(content.innerHTML,/Despegar/);
     delete replies['preparar-practica'];delete replies.practica;
     dialog.close();
-    response={...fixture,phase:'question',round:0,results:[],score:0,height:0,now:Date.now(),deadline:Date.now()+25000,
+    response={...fixture,phase:'question',round:0,results:[],score:0,height:0,now:Date.now(),deadline:Date.now()+45000,
       current:{title:'Categoría activa',description:'Responde mientras corre el reloj',count:2}};
     openClick();await flush();assert.equal(activeSlot,null,'La oferta no interrumpe las preguntas');
     openedMode=null;dispatch({type:'click',target:{closest:()=>({dataset:{openPlus:'ascension'}})}});
