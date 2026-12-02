@@ -54,6 +54,12 @@ Las variantes de duelo comparten cinco partidas base y los créditos de sus anun
 
 Prueba siempre primer anuncio, siguiente largo, cancelación, reintento sin duplicado, recarga y continuación, cambio de cuenta, cambio de día y acceso Plus. Ejecuta `node tests/anuncios.test.mjs`, `node tests/continuaciones.test.mjs` y las pruebas del modo. [Decisión 0099](decisiones/0099-anuncios-para-continuar.md).
 
+## Anuncios laterales
+
+Las dos columnas de anuncios a los lados del juego (`dist/side-ads.js`, [decisión 0140](decisiones/0140-anuncios-laterales.md)) son ajenas a las modalidades. No son una continuación, no dan recompensa y no cuentan para ningún cupo. Solo salen en escritorio ancho y nunca en las vistas inmersivas ni durante un duelo en curso. Los suscriptores Plus no las ven.
+
+Una modalidad nueva no añade anuncios dentro de sus rondas ni junto a sus controles. Si tiene una vista inmersiva o a pantalla completa, debe quedar fuera de las columnas igual que el casino, Ascensión, Archivo Vivo y Traza: revisa cómo lo decide `dist/side-ads.js` y compruébalo en escritorio ancho.
+
 ## Estados que comprobar
 
 - Invitado y cuenta gratuita; con cobro configurado y sin él.
