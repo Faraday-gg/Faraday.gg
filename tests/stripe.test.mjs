@@ -7,7 +7,7 @@ import path from 'node:path';
 import {randomUUID,createHash,createHmac} from 'node:crypto';
 import {createApi} from '../lib/api.mjs';
 import {fileStore} from '../lib/stores.mjs';
-import {createStripe,BILLING} from '../lib/stripe.mjs';
+import {createStripe,BILLING,PLUS_PRICES} from '../lib/stripe.mjs';
 
 const SECRET='sk_test_prueba',WHSEC='whsec_prueba',PRICE='price_prueba',DAY=86400000;
 let clock=Date.parse('2026-11-20T09:00:00Z');
@@ -88,20 +88,24 @@ try{
   const luis=randomUUID(),ana=randomUUID(),hash=hashOf(luis),end=clock+30*DAY,seconds=ms=>Math.floor(ms/1000);
   for(const player of [luis,ana])await post({action:'guardar',state:{v:1,xp:0},delta:0},player);
 
-  // Sin Stripe configurado: el estado lo dice y no se puede contratar.
+  // Sin Stripe configurado: el estado lo dice y no se puede contratar. La página de Plus enseña los precios de referencia
+  // (decisión 0139): el mensual y el anual, mucho más barato.
+  assert.deepEqual([PLUS_PRICES.month.amount,PLUS_PRICES.year.amount],[199,999]);
+  assert.ok(PLUS_PRICES.year.amount<=PLUS_PRICES.month.amount*6,'El anual cuesta como mucho medio año del mensual');
   await post({action:'guardar',state:{v:1,xp:0},delta:0},luis,plain);
-  assert.deepEqual((await post({action:'estado'},luis,plain)).data.billing,{enabled:false,price:null,prices:{},trialDays:0,trial:false,managed:false});
-  assert.deepEqual((await post({action:'plan-precios'},null,plain)).data,{enabled:false,prices:{},trialDays:0},'Sin Stripe, la página de Plus lo sabe sin cuenta');
+  const reference={month:{...PLUS_PRICES.month},year:{...PLUS_PRICES.year}};
+  assert.deepEqual((await post({action:'estado'},luis,plain)).data.billing,{enabled:false,price:null,prices:reference,managed:false});
+  assert.deepEqual((await post({action:'plan-precios'},null,plain)).data,{enabled:false,prices:reference},'Sin Stripe, la página de Plus lo sabe sin cuenta');
   assert.deepEqual((await post({action:'suscribirse'},luis,plain)).data.code,'cobro');assert.equal((await hook({type:'x'},{on:plain})).status,503);
 
   // Con Stripe: el estado trae el precio. Suscribirse pide cuenta con correo y devuelve la página de pago, que vuelve a esta dirección.
   const month={amount:499,currency:'eur',interval:'month'};
-  let s=await state(luis);assert.deepEqual([s.plus,s.billing],[false,{enabled:true,price:month,prices:{month},trialDays:0,trial:false,managed:false}]);
-  // Los precios se ven sin cuenta (decisión 0138).
-  assert.deepEqual((await post({action:'plan-precios'},null)).data,{enabled:true,prices:{month},trialDays:0});
+  let s=await state(luis);assert.deepEqual([s.plus,s.billing],[false,{enabled:true,price:month,prices:{month},managed:false}]);
+  // Los precios se ven sin cuenta (decisión 0139). Con Stripe mandan los de Stripe.
+  assert.deepEqual((await post({action:'plan-precios'},null)).data,{enabled:true,prices:{month}});
   assert.equal((await post({action:'suscribirse'},null)).status,401);assert.equal((await post({action:'suscribirse'},'sin-correo:'+luis)).data.code,'cuenta');
   let r=await post({action:'suscribirse'},luis);assert.deepEqual(r.data,{url:'https://checkout.stripe.test/pagar'});
-  assert.deepEqual([sent().form['line_items[0][price]'],sent().form['subscription_data[trial_period_days]']],[PRICE,undefined],'Sin anual ni prueba: el mensual, sin días gratis');
+  assert.deepEqual([sent().form['line_items[0][price]'],sent().form['subscription_data[trial_period_days]']],[PRICE,undefined],'El mensual, sin días gratis');
   await post({action:'suscribirse',plan:'year'},luis);assert.equal(sent().form['line_items[0][price]'],PRICE,'Sin precio anual se pide el mensual');
   assert.deepEqual([sent().form.client_reference_id,sent().form.customer_email,sent().form.success_url],[hash,luis.slice(0,8)+'@example.test','http://juego.faraday.test/?suscripcion=ok']);
   assert.equal((await post({action:'gestionar-suscripcion'},luis)).data.code,'sin-suscripcion');
@@ -150,25 +154,19 @@ try{
   down=true;assert.equal((await hook(paid)).status,500);assert.equal((await post({action:'suscribirse'},ana)).data.code,'cobro');down=false;
   subs.get('sub_luis').status='active';assert.equal((await hook(paid)).status,200);assert.equal((await state(luis)).plus,true);
 
-  // Plan anual y prueba gratis (decisión 0138): con los dos precios se ofrecen los dos; la prueba solo a quien nunca ha
-  // tenido la suscripción. Un valor de días fuera de rango apaga la prueba.
+  // Plan anual (decisión 0139): con los dos precios se ofrecen los dos. No hay prueba gratis, ni aunque se pida.
   {
-    assert.equal(createStripe({secret:SECRET,price:PRICE,trialDays:'40'}).trialDays,0);assert.equal(createStripe({secret:SECRET,price:PRICE,trialDays:'abc'}).trialDays,0);
     assert.deepEqual(createStripe({secret:SECRET,price:PRICE}).plans(),['month']);assert.deepEqual(createStripe({priceYear:'price_anual'}).plans(),[]);
     const both=createStripe({secret:SECRET,webhookSecret:WHSEC,price:PRICE,priceYear:'price_anual',trialDays:'7',fetch:fake,now:()=>clock});
     assert.deepEqual(both.plans(),['month','year']);
     const full=createApi({playedDays:async()=>200,store,persistDays:false,now:()=>clock,auth,stripe:both,log:()=>{}});
     const year={amount:1499,currency:'eur',interval:'year'};
-    assert.deepEqual((await post({action:'plan-precios'},null,full)).data,{enabled:true,prices:{month,year},trialDays:7});
+    assert.deepEqual((await post({action:'plan-precios'},null,full)).data,{enabled:true,prices:{month,year}});
     const nueva=randomUUID();await post({action:'guardar',state:{v:1,xp:0},delta:0},nueva,full);
-    assert.deepEqual((await post({action:'estado'},nueva,full)).data.billing,{enabled:true,price:month,prices:{month,year},trialDays:7,trial:true,managed:false});
+    assert.deepEqual((await post({action:'estado'},nueva,full)).data.billing,{enabled:true,price:month,prices:{month,year},managed:false});
     await post({action:'suscribirse',plan:'year'},nueva,full);
-    assert.deepEqual([sent().form['line_items[0][price]'],sent().form['subscription_data[trial_period_days]']],['price_anual','7']);
+    assert.deepEqual([sent().form['line_items[0][price]'],sent().form['subscription_data[trial_period_days]']],['price_anual',undefined]);
     await post({action:'suscribirse',plan:'semana'},nueva,full);assert.equal(sent().form['line_items[0][price]'],PRICE,'Un plan desconocido es el mensual');
-    // Quien ya tuvo la suscripción (Luis) no repite la prueba.
-    assert.equal((await post({action:'estado'},luis,full)).data.billing.trial,false);
-    subs.get('sub_luis').status='canceled';await hook({type:'customer.subscription.deleted',data:{object:{id:'sub_luis'}}},{on:full});
-    await post({action:'suscribirse'},luis,full);assert.equal(sent().form['subscription_data[trial_period_days]'],undefined);
   }
 
   console.log('stripe: OK');

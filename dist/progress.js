@@ -649,10 +649,10 @@ ${chosen?medalDetail(chosen,stats):''}
   }
   const planPrice=()=>billing?.price&&Number.isFinite(billing.price.amount)
     ?`${new Intl.NumberFormat('es-ES',{style:'currency',currency:(billing.price.currency||'eur').toUpperCase()}).format(billing.price.amount/100)}${{month:' al mes',year:' al año',week:' a la semana',day:' al día'}[billing.price.interval]||''}`:'';
-  // planOffer = lo que necesitan las ofertas y la página de Plus (dist/plus-page.js, decisión 0138): prices = los planes
-  // que se pueden contratar, trialDays y trial = la prueba gratis y si a esta cuenta le toca, managed = ya es cliente.
+  // planOffer = lo que necesitan las ofertas y la página de Plus (dist/plus-page.js, decisión 0139): prices = el mensual
+  // y el anual (de Stripe o, sin Stripe, los de referencia), managed = ya es cliente.
   const planOffer=()=>({plus,pending:!planKnown&&!!link.owner,linked,enabled:!!billing?.enabled,price:planPrice(),
-    prices:billing?.prices||(billing?.price?{month:billing.price}:{}),trialDays:billing?.trialDays||0,trial:!!billing?.trial,managed:!!billing?.managed,until:plusUntil});
+    prices:billing?.prices||(billing?.price?{month:billing.price}:{}),managed:!!billing?.managed,until:plusUntil});
   function planCard(){
     const price=planPrice();
     const until=plus&&plusUntil?`<small>Activo hasta el ${dateText(madrid(new Date(plusUntil)))}</small>`:'';
@@ -666,7 +666,7 @@ ${chosen?medalDetail(chosen,stats):''}
       <li><b>Duelos ilimitados</b><span>Que las ganas de revancha pongan el límite.</span></li>
       <li><b>Pase Plus</b><span>La pista Plus del pase de temporada, con misiones e hitos propios.</span></li>
       <li><b>Hazlo más tuyo</b><span>Piezas de suscriptor y anuncios sin tope en el mercado.</span></li></ul>
-      ${action}${plus?'':'<button type="button" class="profile-plan-more" data-open-plus="perfil">Comparar Gratis y Plus</button>'}<p class="profile-plan-note">${note}</p>${until}
+      ${action}${plus?'':'<button type="button" class="profile-plan-more" data-open-plus="perfil">Ver planes: mensual o anual</button>'}<p class="profile-plan-note">${note}</p>${until}
       <p class="profile-plan-fair">Los premios se ganan jugando. El mismo mérito y las mismas recompensas para todos.</p>
     </section>`;
   }
