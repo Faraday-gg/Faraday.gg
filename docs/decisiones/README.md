@@ -144,6 +144,7 @@ Registro de decisiones tomadas. Cada una en un archivo numerado `NNNN-titulo-bre
 | [0138](0138-pagina-de-plus.md) | Página de Faraday Plus a pantalla completa con tabla Gratis/Plus, pista Plus del pase, plan anual y prueba gratis opcionales | Sustituida por la 0139 | 2026-12-01 |
 | [0139](0139-plus-mensual-y-anual.md) | Plus con dos planes, mensual y anual mucho más barato, sin prueba gratis; página de compra rehecha | Implementada | 2026-12-02 |
 | [0140](0140-ascension-45-segundos.md) | Ascensión pasa de 25 a 45 s por respuesta, en la partida individual y en el duelo | Aceptada | 2026-12-02 |
+| [0141](0141-salon-saldo-sonidos-y-reloj.md) | Salón: panel de saldo con lo que está en juego, sonidos de fichas y cartas, y reloj de 20 s por jugada en el póker | Prototipo para revisión | 2026-12-02 |
 
 ## Plantilla
 

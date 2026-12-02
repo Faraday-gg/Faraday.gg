@@ -428,7 +428,10 @@
     <header class="casino-hud">
       <button class="casino-exit" type="button" data-casino-close aria-label="Salir del Salón">← <span>Vestíbulo</span></button>
       <div class="casino-identity"><h2 id="casino-title">Salón <span aria-hidden="true">≈</span></h2></div>
-      <div id="casino-wallet" class="casino-wallet" aria-label="Monedero de prueba"></div>
+      <div class="casino-corner">
+        <button class="casino-sound" id="casino-sound" type="button" aria-pressed="true" aria-label="Sonido" title="Sonido"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="casino-sound-on" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="casino-sound-off" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
+        <section id="casino-wallet" class="casino-wallet" aria-label="Tus faradios de prueba"></section>
+      </div>
     </header>
     <p id="casino-fallback" class="casino-fallback" role="status"></p>
     <p id="casino-presence" class="casino-presence" hidden></p>
