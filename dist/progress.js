@@ -465,7 +465,7 @@ ${shown.length?`<div class="cue-tabs" role="tablist" aria-label="Momentos">${tab
     const own=owns(item),worn=current[item.slot]===item.id,zoom=ZOOM[item.slot]||'',rarity=Avatar.rarity(item);
     const gate=own||item.edition?'':item.plus?'Suscripción':item.level?`Nivel ${item.level}`:item.casi?`${item.casi} «Casi casi»`:item.rango?`Rango ${rankName(item.rango)}`:item.medalla?Medals.label(item.medalla):item.circuito?(item.circuito==='bienvenida'?'Invitados':item.circuito===1?'1 amigo':item.circuito+' amigos'):'';
     const status=worn?'<span class="tile-state on">Puesto</span>':own?`<span class="tile-state">${item.edition?`N.º ${serialOf(item)} de ${item.edition.total}`:'Tuya'}</span>`:item.edition?`<span class="tile-state price">Edición · ${coins(item.edition.price)}</span>`:gate?`<span class="tile-state lock">${LOCK}${gate}</span>`:`<span class="tile-state price">${coins(item.price)}</span>`;
-    return `<button type="button" class="profile-tile${worn?' is-on':''}${trying===item?' is-trying':''}${own?'':' is-locked'}${gate?' is-gated':''}" data-item="${item.slot}:${item.id}" data-rarity="${rarity}"${item.finish?` data-finish="${item.finish}"`:''} aria-pressed="${worn}"><span class="tile-art">${Avatar.render(Avatar.preview(item,current.body),{bust:!zoom,zoom})}</span>${item.finish?`<span class="tile-rarity">${Avatar.FINISHES[item.finish].label}</span>`:RARITY[rarity]?`<span class="tile-rarity">${RARITY[rarity]}</span>`:''}${item.edition?'<span class="tile-trade">Comerciable</span>':''}${worn?'<span class="tile-badge" aria-hidden="true">✓</span>':''}<span class="tile-name">${item.name}</span>${status}</button>`;
+    return `<button type="button" class="profile-tile${worn?' is-on':''}${trying===item?' is-trying':''}${own?'':' is-locked'}${gate?' is-gated':''}" data-item="${item.slot}:${item.id}" data-rarity="${rarity}"${item.finish?` data-finish="${item.finish}"`:''} aria-pressed="${worn}"><span class="tile-art">${Avatar.render(Avatar.preview(item,current.body),{bust:!zoom,zoom})}</span>${item.finish?`<span class="tile-rarity">${Avatar.FINISHES[item.finish].label}</span>`:RARITY[rarity]?`<span class="tile-rarity">${RARITY[rarity]}</span>`:''}${item.edition?'<span class="tile-trade">De colección</span>':''}${worn?'<span class="tile-badge" aria-hidden="true">✓</span>':''}<span class="tile-name">${item.name}</span>${status}</button>`;
   }
   // Lo que se dice de una edición de colección al probarla, y el botón de compra si se puede (decisión 0067).
   // editionInfo = {edición: {left}} que da el servidor al abrir el perfil.
@@ -622,7 +622,7 @@ ${shown.length?`<div class="cue-tabs" role="tablist" aria-label="Momentos">${tab
   // Quita del armario las piezas fundidas.
   function lose(keys){state.owned=state.owned.filter(key=>!keys.includes(key));melt=[]}
   // La entrada al mercado desde el armario (decisiones 0073 y 0074; la pantalla está en dist/market.js).
-  const marketDoor=()=>'<div class="foundry-door market-door"><p><b>Mercado</b><small>Compra, vende y puja por artículos de colección con otros jugadores. Son las piezas con la etiqueta «Comerciable».</small></p><button type="button" class="game-secondary" data-open-market>Abrir</button></div>';
+  const marketDoor=()=>'<div class="foundry-door market-door"><p><b>Mercado</b><small>Compra, vende e intercambia artículos de colección con otros jugadores. Son las piezas con la etiqueta «De colección».</small></p><button type="button" class="game-secondary" data-open-market>Abrir</button></div>';
   // Pestaña Medallas: resumen, la ficha de la elegida, las medallas con su nivel y avance, y las insignias.
   let picked='';
   const dateText=day=>new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Madrid'}).format(new Date(day+'T12:00:00Z'));
@@ -749,13 +749,18 @@ ${trying?`<div class="profile-try"><p>Probando <b>${trying.name}</b></p>${trying
     if(heldKey&&refocus(heldKey)&&caret)try{document.activeElement.setSelectionRange(...caret)}catch{}
     if(gestures&&slot==='celebraciones')previewCelebration(previewCue);
   }
-  function open(which){
+  // piece = el artículo de colección al que se viene desde el mercado («Conseguirla en el armario», «Verla en mi
+  // armario»): se abre su categoría sin filtros, con la pieza a la vista y, si aún no se tiene, probándola.
+  function open(which,piece){
     syncEditions();
     const fresh=state.medals.fresh.length>0;
     // «Editar avatar» abre el armario por la ropa, no por los gestos que se miraron la última vez.
     if(which==='armario'&&GESTURES.includes(slot))slot='top';
     if(which)goto(which);else if(fresh)tab='medallas';else if(chestTotal())tab='cofres';trying=null;picked='';shell.hidden=false;document.body.classList.add('modal-open');
+    const target=which==='armario'&&typeof piece==='string'&&piece?(Avatar.CATALOG.find(entry=>entry.edition?.id===piece&&entry.for===look().body)||Avatar.CATALOG.find(entry=>entry.edition?.id===piece)):null;
+    if(target){slot=target.slot;show='todo';query='';grade='';if(!owns(target))trying=target}
     if(typeof toggleMenu==='function')toggleMenu(false);draw();$('#profile-close').focus();
+    if(target)main.querySelector(`[data-item="${target.slot}:${target.id}"]`)?.scrollIntoView({block:'center'});
     if(fresh&&tab==='medallas')celebrateFresh();
   }
   function close(){
@@ -1153,6 +1158,9 @@ ${trying?`<div class="profile-try"><p>Probando <b>${trying.name}</b></p>${trying
   // Si el servidor no contesta, la oferta de Plus no se queda oculta para siempre.
   setTimeout(()=>{if(!planKnown){planKnown=true;document.dispatchEvent(new CustomEvent('faraday:plan'))}},8000);
   document.addEventListener('faraday:cuenta',({detail})=>{if(detail?.account)attach();else if(detail&&'account' in detail)detach()});
+  // community.js puede haber avisado ya de la cuenta: si /api/jugador contesta antes de que este archivo se ejecute, el
+  // aviso se perdía, la cuenta quedaba sin enlazar hasta recargar y el mercado pedía entrar a quien ya había entrado.
+  if(typeof currentAccount!=='undefined'&&currentAccount)attach();
   document.addEventListener('faraday:cuenta',()=>{if(!shell.hidden&&tab==='perfil')draw()});
   shell.addEventListener('change',event=>{if(event.target.id==='profile-name')saveNickname(event.target.value)});
   // Gastar faradios fuera de la tienda (las pistas, decisión 0039). Devuelve false si no llegan.

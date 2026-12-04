@@ -1,184 +1,592 @@
-/* Mercado de artículos de colección (decisiones 0073 y 0074, dist/market.js). Pantalla propia, con los colores del perfil. */
+/* Mercado de artículos de colección (dist/market.js; decisiones 0073, 0074, 0075, 0078, 0079 y 0142).
+   Pantalla a todo el alto: cabecera, secciones (abajo en el móvil, arriba en pantallas anchas), contenido con su propio
+   scroll y una hoja para confirmar y rellenar (abajo en el móvil, arriba y centrada en pantallas anchas).
+   Dos medidas que se respetan en todo el archivo: ningún texto baja de 12 px (salvo los nombres de la barra de secciones
+   en móviles de menos de 350 px de ancho, que van a 11 px para caber en una línea) y nada que se toque mide menos de 40 px. */
 .market-shell[hidden]{display:none}
-.market-shell{position:fixed;inset:0;z-index:107;background:var(--cream);color:var(--ink)}
-.market-layout{height:100dvh;overflow:auto;display:flex;flex-direction:column}
-.market-shell .game-bar{grid-template-columns:44px 1fr auto;background:var(--cream)}
-.market-shell .game-primary{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.market-shell .game-primary:hover{background:#3a4350}
-.market-shell .game-primary:disabled,.market-shell .game-secondary:disabled{opacity:.5;cursor:default}
-.market-shell .game-primary,.market-shell .game-secondary{padding:10px 16px;font-size:13px;white-space:nowrap}
-.market-main{width:min(1080px,100%);margin:0 auto;padding:8px 16px 56px;display:grid;gap:14px;align-content:start}
-.mk-top h2{margin:0;font:700 clamp(26px,5vw,36px) var(--display);letter-spacing:-.03em}
-.mk-top p{margin:4px 0 0;color:var(--muted);font-size:14px}
-.mk-muted{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
-.mk-muted b{color:var(--ink)}
-.mk-note{margin:0;padding:12px 14px;border-radius:14px;background:var(--paper);font-size:13px;line-height:1.5;color:var(--muted)}
-.mk-note b{color:var(--ink)}
-.mk-empty{margin:0;padding:18px 14px;border:1.5px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted);font-size:13px}
+.market-shell{position:fixed;inset:0;z-index:107;background:var(--cream);color:var(--ink);--mk-green:#136c3f;--mk-green-bg:#dcf3e5;--mk-amber:#a65200;--mk-amber-bg:#ffe9cf;--mk-red:#bf3327;--mk-red-bg:#ffe1db;--mk-soft:#efe9da}
+.market-layout{position:relative;height:100dvh;display:flex;flex-direction:column;overflow:hidden;overflow:clip}
+.market-shell .game-bar{position:static;flex:none;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;padding:8px 12px 8px 6px;background:var(--cream)}
+.market-name{margin:0;font:700 21px var(--display);letter-spacing:-.03em}
+.market-tools{display:flex;align-items:center;gap:8px}
+.market-help{flex:none;width:44px;height:44px;border:1.5px solid var(--line);border-radius:50%;background:var(--paper);color:var(--ink);font:700 17px var(--display);cursor:pointer}
+.market-help:hover{border-color:var(--ink)}
+/* El saldo es un botón: arriba lo que se puede gastar y, debajo, lo apartado en pujas y ofertas. Al tocarlo, el detalle. */
+.market-shell .market-wallet{display:grid;justify-items:end;align-content:center;gap:1px;min-height:44px;padding:4px 14px;border:0;color:var(--ink);font:500 14.5px/1.2 var(--num);cursor:pointer}
+.market-shell .market-wallet:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.mk-wallet-held{display:inline-flex;align-items:center;gap:3px;font-size:12px;color:var(--muted)}
+.mk-wallet-held .mk-ico{width:12px;height:12px}
+/* «N novedades»: flota sobre el contenido sin empujarlo. Va abajo y centrada (en el móvil, justo encima de la barra de
+   secciones): ahí no tapa los títulos ni el principio de las listas. Mientras está a la vista, el contenido gana
+   sitio al final para que la última fila no quede debajo, y los mensajes emergentes suben (ver el final del archivo). */
+.market-fresh{position:absolute;left:50%;bottom:calc(74px + env(safe-area-inset-bottom));z-index:6;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 16px 6px 12px;border:0;border-radius:999px;background:var(--ink);color:var(--paper);font-size:13.5px;font-weight:700;white-space:nowrap;box-shadow:0 10px 22px -8px #202630b3;cursor:pointer;animation:mk-rise .25s cubic-bezier(.22,1,.36,1)}
+.market-fresh[hidden]{display:none}
+.market-fresh .mk-ico{width:17px;height:17px}
+body.market-news .market-main{padding-bottom:72px}
+/* position:relative en las zonas con scroll: lo que va oculto para lectores de pantalla (.sr-only) es absoluto y, sin
+   esto, se saldría de la zona y dejaría la pantalla entera desplazable. */
+.market-main{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:grid;gap:22px;align-content:start;padding:6px max(14px,calc((100% - 1040px)/2)) 32px;outline:0}
+.market-main>*{min-width:0}
+.market-shell ul,.market-shell ol{list-style:none;margin:0;padding:0}
+.market-shell button{font-family:var(--font)}
 
-/* Indicadores */
-.mk-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:8px}
-.mk-kpi{display:grid;gap:2px;align-content:start;padding:11px 13px;border-radius:14px;background:var(--paper);min-width:0}
-.mk-kpi small{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
-.mk-kpi b{font:600 19px var(--num);font-variant-numeric:tabular-nums;white-space:nowrap}
-.mk-kpi span{font-size:11.5px;color:var(--muted)}
-.mk-global .mk-kpi{background:var(--ink);color:var(--paper)}
-.mk-global .mk-kpi small,.mk-global .mk-kpi span{color:#ffffffb3}
-.mk-change{font:700 11.5px var(--num);white-space:nowrap}
-.mk-change.up{color:#1f9d5c}.mk-change.down{color:#d6453a}
+/* Secciones: abajo en el móvil, como en una app; arriba y en fila en pantallas anchas. Cada botón mide lo que su
+   nombre («Pujas y ofertas» es más largo que «Vender») y el sitio que sobra se reparte: así caben todos a 12 px. */
+.market-nav{flex:none;order:3;display:flex;gap:1px;padding:5px 3px calc(5px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--paper)}
+.market-nav[hidden]{display:none}
+.market-nav button{position:relative;flex:1 1 auto;min-width:0;display:grid;justify-items:center;align-content:center;gap:2px;min-height:54px;padding:6px 1px 4px;border:0;border-radius:14px;background:none;color:var(--muted);font:700 12px/1.2 var(--font);letter-spacing:-.015em;white-space:nowrap;cursor:pointer}
+/* El marco del foco va por dentro: por fuera lo cortaría el borde de la pantalla. */
+.market-nav button:focus-visible{outline-offset:-3px}
+.market-nav button .mk-ico{width:23px;height:23px}
+.market-nav button[aria-current]{background:var(--mk-soft);color:var(--ink)}
+.market-nav i{position:absolute;top:3px;left:calc(50% + 6px);display:grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--ink);color:var(--paper);font:700 12px var(--num);font-style:normal}
+.market-nav i.hot{background:var(--coral);color:var(--ink)}
 
-/* Pestañas y herramientas */
-.mk-tabs{display:flex;gap:4px;padding:5px;border-radius:40px;background:var(--paper);overflow-x:auto;scrollbar-width:none}
-.mk-tabs button{flex:1 0 auto;border:0;border-radius:30px;background:none;padding:10px 14px;font-size:14px;font-weight:700;color:var(--muted);white-space:nowrap}
-.mk-tabs button[aria-selected=true]{background:var(--ink);color:var(--paper)}
-.mk-tabs i{display:inline-grid;place-items:center;min-width:18px;height:18px;margin-left:6px;padding:0 5px;border-radius:9px;background:var(--coral);color:#fff;font:700 11px var(--num);font-style:normal}
-.mk-view{display:grid;gap:14px}
-.mk-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.mk-search{flex:1 1 220px;display:flex;align-items:center;gap:8px;padding:0 14px;border:1.5px solid var(--line);border-radius:30px;background:var(--paper)}
-.mk-search svg{width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round}
-.mk-search input{flex:1;min-width:0;border:0;background:none;padding:11px 0;font-size:14px;color:var(--ink);outline:none}
-.mk-seg{display:flex;padding:4px;border-radius:30px;background:var(--paper)}
-.mk-seg button{border:0;border-radius:24px;background:none;padding:8px 13px;font-size:13px;font-weight:700;color:var(--muted)}
-.mk-seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-.mk-tools select,.mk-form select,.mk-form input,.mk-dialog-input input{border:1.5px solid var(--line);border-radius:14px;background:var(--paper);padding:10px 12px;font-size:14px;color:var(--ink)}
-.mk-title{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:6px 0 0;font:700 18px var(--display);letter-spacing:-.02em}
-.mk-title small{font:500 12px var(--font);letter-spacing:0;color:var(--muted)}
-#mk-results{display:grid;gap:12px}
+/* Lo común: cifras, iconos, etiquetas, botones y textos */
+.mk-coins{white-space:nowrap}
+.mk-ico{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mk-tag{display:inline-flex;align-items:center;border-radius:7px;padding:2px 7px;background:var(--mk-soft);color:var(--ink);font:700 12px/1.5 var(--font);white-space:nowrap}
+.mk-tag.ltd,.mk-tag.finish{background:#17804b;color:#fff;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.mk-tag.best{background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.mk-tag.low{background:#ffeaa6;color:#5f4500}
+.mk-tag.win{background:var(--mk-green-bg);color:var(--mk-green)}
+.mk-tag.out,.mk-tag.ext{background:var(--mk-amber-bg);color:var(--mk-amber)}
+.mk-tag.mine,.mk-tag.sale{background:var(--ink);color:var(--paper)}
+.mk-ltd{font:800 12px/1.4 var(--font);letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
+.mk-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 18px;border:1.5px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font:700 14.5px/1.2 var(--font);white-space:nowrap;cursor:pointer;transition:background .15s,transform .1s}
+.mk-btn:hover{background:#2026300d}
+.mk-btn:active{transform:scale(.97)}
+.mk-btn.primary{background:var(--ink);color:var(--paper)}
+.mk-btn.primary:hover{background:#3a4350}
+.mk-btn.big{width:100%;min-height:50px;font-size:16px}
+.mk-btn.small{min-height:40px;padding:6px 14px;font-size:13.5px}
+/* Un botón discreto, para lo que no conviene pulsar sin querer (cancelar un intercambio): sin borde y lejos del principal. */
+.mk-btn.plain{margin-right:auto;border-color:transparent;padding-inline:8px;font-weight:600;text-decoration:underline;text-decoration-color:#20263055;text-underline-offset:3px}
+.mk-btn:disabled{opacity:.42;cursor:default;transform:none}
+.mk-btn .coin{font-size:.86em}
+.mk-link{display:inline-flex;align-items:baseline;gap:5px;border:0;background:none;padding:0;color:var(--ink);font:inherit;text-align:left;text-decoration:underline;text-decoration-color:#20263055;text-underline-offset:3px;cursor:pointer}
+.mk-link:hover{text-decoration-color:var(--ink)}
+.mk-link.center{justify-self:center;align-items:center;min-height:44px;padding:0 12px;font-size:13.5px;font-weight:700}
+.mk-x{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.mk-x:hover{background:#2026300f}
+.mk-sec{display:grid;gap:10px}
+/* Nada dentro de una sección o de un recuadro puede ensanchar la pantalla: lo que no cabe, se parte o se encoge. */
+.mk-sec>*,.mk-panel>*,.mk-trade>*,.mk-item>*,.mk-news>*{min-width:0}
+.mk-stack{flex:1 1 150px;display:grid;gap:1px;min-width:0}
+.mk-stack>.mk-link{justify-self:start}
+.mk-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px}
+.mk-head h3{margin:0;font:700 19px var(--display);letter-spacing:-.02em}
+.mk-head h3 small{margin-left:4px;font:600 13px var(--num);letter-spacing:0;color:var(--muted)}
+.mk-head p{flex-basis:100%;margin:0;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.mk-empty{margin:0;padding:20px 16px;border:1.5px dashed var(--line);border-radius:16px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.5}
+div.mk-empty{display:grid;justify-items:center;gap:12px}
+.mk-empty p{margin:0}
+.mk-quiet{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5}
+.mk-quiet b{color:var(--ink)}
+.mk-panel{display:grid;gap:12px;padding:16px;border-radius:18px;background:var(--paper)}
+.mk-panel h4{margin:0;font:700 16.5px var(--display);letter-spacing:-.01em}
+.mk-banner{display:flex;align-items:flex-start;gap:10px;margin:0;padding:12px 14px;border-radius:14px;background:var(--mk-amber-bg);color:#5c2e00;font-size:13.5px;line-height:1.45}
+.mk-banner.calm{background:var(--mk-soft);color:var(--ink)}
+.mk-banner .mk-ico{margin-top:1px}
+.mk-lock{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.mk-lock .mk-ico{width:15px;height:15px}
+.mk-hint{font-size:12px;color:var(--muted);text-align:right}
+.mk-good{color:var(--mk-green)}
+.mk-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px}
+.mk-actions.center{justify-content:center}
+.mk-actions.start{justify-content:flex-start}
+/* Una nota que acompaña a una lista o a un campo: qué se está viendo, por qué sale eso y no otra cosa. */
+.mk-filters,.mk-note{margin:0;padding:9px 12px;border-radius:12px;background:var(--mk-soft);font-size:13px;line-height:1.5}
+.mk-filters .mk-link{font-weight:700}
+/* Una nota con su botón: al lado si cabe y, si no, debajo. */
+.mk-note.with-btn{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.mk-note.with-btn p{flex:1 1 220px;margin:0}
 
-/* Etiquetas */
-.mk-tag,.tile-trade{display:inline-block;border-radius:20px;padding:2px 8px;background:#1f9d5c;color:#fff;font:800 9px/1.5 var(--font);letter-spacing:.08em;text-transform:uppercase}
-.mk-chip{display:inline-block;border-radius:20px;padding:3px 9px;background:var(--cream);font-size:11.5px;font-weight:700;white-space:nowrap}
-.mk-chip.win{background:#d3f3e2;color:#14693c}.mk-chip.lose{background:#ffdccf;color:#a8321f}
-.mk-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+/* Avisos y bienvenida. En cada aviso: icono, texto y la ×; si lleva un botón, va debajo del texto en el móvil. */
+.mk-news,.mk-inbox{display:grid;gap:6px}
+.mk-inbox li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:2px 10px;padding:4px 2px 4px 12px;border-radius:14px;font-size:13.5px;line-height:1.4}
+.mk-inbox li.ok{background:var(--mk-green-bg);color:#0d4a2b}
+.mk-inbox li.warn{background:var(--mk-amber-bg);color:#5c2e00}
+.mk-inbox li>.mk-ico{grid-area:1/1}
+.mk-inbox p{grid-area:1/2;margin:0;padding:6px 0}
+.mk-inbox .mk-x{grid-area:1/3;width:40px;height:40px;color:inherit}
+.mk-inbox .mk-btn{grid-area:2/2;justify-self:start;margin-bottom:6px;border-color:currentColor;color:inherit}
+.mk-inbox .mk-btn.primary{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.mk-news-foot{display:flex;justify-content:flex-end;gap:4px 18px;margin:0;font-size:13px}
+.mk-news-foot .mk-link{align-items:center;min-height:36px;font-weight:700}
+/* Dentro de una hoja (las novedades que esperaban) los avisos no llevan ×, y el botón va siempre debajo del texto. */
+.mk-sheet .mk-inbox{gap:8px}
+.mk-sheet .mk-inbox li{grid-template-columns:auto minmax(0,1fr);padding:6px 12px;font-size:14px}
+.mk-sheet .mk-inbox .mk-btn{grid-area:2/2;margin-bottom:6px}
+.mk-intro{display:grid;gap:10px;padding:16px;border-radius:20px;background:var(--ink);color:var(--paper)}
+.mk-intro h3{margin:0;font:700 19px var(--display);letter-spacing:-.02em}
+.mk-intro>p{margin:0;font-size:13.5px;line-height:1.45;color:#ffffffd9}
+.mk-intro>p b{color:#fff}
+.mk-ways{display:grid;gap:8px}
+.mk-ways li{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:14px;background:var(--paper);font-size:13px;line-height:1.4;color:var(--muted)}
+.mk-ways li b{display:block;font-size:14px;color:var(--ink)}
+.mk-ways .mk-ico{margin-top:2px;color:var(--coral)}
+.mk-ways i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--paper);font:700 13px var(--num);font-style:normal}
+/* En el móvil la bienvenida va apretada (sin recuadros), para que debajo ya se vea el mercado. */
+.mk-intro .mk-ways{gap:2px}
+.mk-intro .mk-ways li{padding:5px 0;background:none;color:#ffffffc7}
+.mk-intro .mk-ways li b{color:#fff}
+.mk-intro-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.mk-intro .mk-btn{border-color:#ffffff73;color:#fff}
+.mk-intro .mk-btn:hover{background:#ffffff1a}
+.mk-intro .mk-btn.primary{background:var(--paper);border-color:var(--paper);color:var(--ink)}
 
-/* Tarjetas de artículo */
-.mk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
-.mk-card{display:flex;flex-direction:column;border:0;border-radius:18px;background:var(--paper);padding:0;overflow:hidden;text-align:left;color:var(--ink);transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s}
-.mk-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px -14px #20263066}
-.mk-card-art{position:relative;display:block;aspect-ratio:4/3;background:radial-gradient(circle at 50% 36%,#fffdf7 0,#efe7d4 70%)}
-.mk-card-art .avatar-view{display:block;width:100%;height:100%}
-.mk-card-art .mk-tag{position:absolute;top:10px;left:10px}
-.mk-card-body{display:grid;gap:3px;padding:12px 14px 14px}
-.mk-card-body>b{font:700 16px var(--display)}
-.mk-card-body small{font-size:12px;color:var(--muted)}
-.mk-card-price{margin-top:4px;font:600 18px var(--num)}
-.mk-card-meta,.mk-card-last{font-size:12px;color:var(--muted)}
-.mk-spark{display:block;width:100%;height:28px;margin-top:6px}
-.mk-spark polyline{fill:none;stroke:var(--coral);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+/* Artículos de colección: tantas columnas como quepan de 300 px, repartiéndose el ancho. Una tarjeta sola no se estira
+   sin medida: se queda en 520 px, a la izquierda. */
+.mk-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.mk-card{position:relative;max-width:520px;border-radius:18px;background:var(--paper);transition:transform .2s,box-shadow .2s}
+.mk-card-main{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center;width:100%;padding:8px;border:0;border-radius:inherit;background:none;color:inherit;text-align:left;cursor:pointer}
+.mk-card-art{aspect-ratio:1;border-radius:12px;overflow:hidden;background:radial-gradient(circle at 50% 36%,#fffdf7 0,#efe7d4 72%)}
+.mk-card-art .avatar-view,.mk-thumb .avatar-view,.mk-item-art .avatar-view,.mk-unit-art .avatar-view,.mk-shelf-art .avatar-view,.mk-face .avatar-view,.mk-done-art .avatar-view,.mk-hero-art .avatar-view{display:block;width:100%;height:100%}
+.mk-card-body{display:grid;gap:2px;min-width:0;padding-right:36px}
+.mk-card-body>b{font:700 17px/1.2 var(--display);letter-spacing:-.01em}
+.mk-card-body small{font-size:12.5px;color:var(--muted)}
+.mk-card-price{margin-top:5px;font:600 20px var(--num);font-variant-numeric:tabular-nums}
+.mk-card-price small{display:block;font:500 12.5px var(--font)}
+.mk-heart{position:absolute;top:2px;right:2px;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer}
+.mk-heart .mk-ico{width:22px;height:22px}
+.mk-heart:hover{color:var(--ink)}
+.mk-heart[aria-pressed=true]{color:var(--coral)}
+.mk-heart[aria-pressed=true] .mk-ico{fill:currentColor}
 
-/* Filas de anuncio */
-.mk-rows,.mk-lines{list-style:none;display:grid;gap:6px;margin:0;padding:0}
-.mk-row{display:grid;grid-template-columns:minmax(150px,1.5fr) repeat(3,minmax(92px,1fr)) auto;align-items:center;gap:10px;padding:8px 12px 8px 8px;border-radius:16px;background:var(--paper)}
-.mk-row-item{display:flex;align-items:center;gap:10px;min-width:0;border:0;background:none;padding:0;text-align:left;color:var(--ink)}
-.mk-row-item>span:last-child{display:grid;min-width:0}
-.mk-row-item b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mk-row-item small,.mk-cell small{font-size:11px;color:var(--muted)}
-.mk-thumb{flex:0 0 46px;width:46px;height:46px;border-radius:12px;overflow:hidden;background:var(--cream)}
-.mk-thumb .avatar-view{display:block;width:100%;height:100%}
-.mk-cell{display:grid;gap:1px;min-width:0}
-.mk-cell b{font:600 14px var(--num);font-variant-numeric:tabular-nums;white-space:nowrap}
-.mk-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px}
-.mk-line{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 14px;padding:10px 14px;border-radius:14px;background:var(--paper);font-size:13.5px}
-.mk-line small{font-size:12px;color:var(--muted)}
-.mk-link,.mk-back{border:0;background:none;padding:0;color:var(--ink);font-size:13.5px;text-align:left}
-.mk-link:hover b,.mk-back:hover{text-decoration:underline}
-.mk-back{justify-self:start;font-weight:700;color:var(--muted)}
+/* Buscar, filtrar y ordenar */
+.mk-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.mk-search{flex:1 1 100%;display:flex;align-items:center;gap:8px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);color:var(--muted)}
+.mk-search:focus-within{border-color:var(--ink)}
+/* 16 px: con menos, el iPhone amplía la página al tocar el campo. */
+.mk-search input{flex:1;min-width:0;border:0;background:none;padding:11px 0;font:500 16px var(--font);color:var(--ink);outline:0}
+.mk-seg{display:flex;padding:3px;border-radius:999px;background:var(--mk-soft)}
+.mk-seg button{min-height:40px;padding:6px 13px;border:0;border-radius:999px;background:none;color:var(--muted);font-size:13.5px;font-weight:700;white-space:nowrap;cursor:pointer}
+.mk-seg button small{margin-left:1px;font:600 12px var(--num)}
+.mk-seg button[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px #20263026}
+.mk-chip,.mk-chips button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-size:13.5px;font-weight:700;white-space:nowrap;cursor:pointer}
+.mk-chip:hover,.mk-chips button:hover{border-color:var(--ink)}
+.mk-chip .mk-ico{width:16px;height:16px}
+.mk-chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.mk-chip[aria-pressed=true] .mk-ico{fill:var(--coral);stroke:var(--coral)}
+/* Ordenar: va a la derecha del título de la lista, para no gastar una fila entera en el móvil. */
+.mk-select{align-self:center;display:inline-flex;align-items:center;gap:2px;max-width:100%;margin-left:auto;padding-left:10px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);color:var(--muted)}
+.mk-select .mk-ico{width:16px;height:16px}
+.mk-select:focus-within{border-color:var(--ink)}
+.mk-select select{min-height:40px;min-width:0;max-width:100%;border:0;border-radius:999px;background:none;padding:4px 8px 4px 4px;font:700 13.5px var(--font);color:var(--ink);cursor:pointer}
+#mk-results{display:grid;gap:10px}
+
+/* Una unidad en venta. En el móvil: a la izquierda qué es y cuánto le queda; a la derecha el precio y el botón.
+   is-plain = no hay nada que decir bajo el nombre (ni reloj ni pujas): el nombre ocupa las dos líneas.
+   is-two = lleva dos botones: van en una tercera línea, a todo el ancho, para que quepan sin apretarse. */
+.mk-rows,.mk-lines{display:grid;gap:8px}
+.mk-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 12px;padding:10px 12px 10px 10px;border:1.5px solid transparent;border-radius:16px;background:var(--paper)}
+.mk-row.is-win{border-color:#2ca26a}
+.mk-row.is-out{border-color:#e58a2e}
+.mk-row.is-focus{border-color:var(--ink)}
+.mk-row-main{grid-column:1;grid-row:1;display:flex;align-items:center;gap:10px;min-width:0;padding:0;border:0;background:none;color:inherit;font-size:inherit;text-align:left}
+button.mk-row-main{cursor:pointer}
+button.mk-row-main:hover b{text-decoration:underline;text-underline-offset:3px}
+.mk-row.is-plain .mk-row-main{grid-row:1/3}
+.mk-row-text{display:grid;gap:1px;min-width:0}
+.mk-row-text b{font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+.mk-row-text small{font-size:12.5px;color:var(--muted)}
+.mk-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.mk-row-meta{grid-column:1;grid-row:2;display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;padding-left:58px;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.mk-row-meta:empty{display:none}
+.mk-row-price{grid-column:2;grid-row:1;display:grid;justify-items:end;text-align:right}
+.mk-row-price small{font-size:12px;color:var(--muted)}
+.mk-row-price b{font:600 17px/1.25 var(--num);font-variant-numeric:tabular-nums}
+.mk-row-price .mk-short{color:var(--mk-red);font-weight:700}
+.mk-row-actions{grid-column:2;grid-row:2;display:flex;justify-content:flex-end;align-items:center;gap:6px}
+.mk-row-actions:empty{display:none}
+.mk-row.is-two .mk-row-actions{grid-column:1/-1;grid-row:3}
+.mk-row.is-two .mk-row-actions .mk-btn{flex:1}
+/* Las filas y las líneas reciben el foco cuando el botón que lo tenía desaparece (al pujar, al retirar, al ver más). */
+.mk-row:focus-visible,.mk-own:focus-visible,.mk-unit:focus-visible,.mk-line:focus-visible,.mk-inbox li:focus-visible{outline:3px solid #5586a5;outline-offset:2px}
+.mk-thumb{flex:0 0 48px;width:48px;height:48px;border-radius:12px;overflow:hidden;background:radial-gradient(circle at 50% 36%,#fffdf7 0,#efe7d4 75%)}
+.mk-thumb.big{flex-basis:64px;width:64px;height:64px;border-radius:14px}
+/* El reloj de una subasta: en ámbar cuando quedan menos de diez minutos y en rojo en el último. */
+.mk-when{display:inline-flex;align-items:center;gap:4px;font:600 12.5px var(--num);font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.mk-when .mk-ico{width:14px;height:14px}
+.mk-when.soon{color:var(--mk-amber)}
+.mk-when.last{color:var(--mk-red)}
+.mk-change{font:700 12px/1.3 var(--num)}
+.mk-change i{font-style:normal}
+.mk-change.up{color:var(--mk-green)}.mk-change.down{color:var(--mk-red)}
+
+/* Líneas sencillas: ventas, historial, ofertas, intercambios y coleccionistas */
+.mk-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;min-height:52px;padding:8px 14px;border-radius:14px;background:var(--paper);font-size:14px}
+.mk-line.start{justify-content:flex-start}
+.mk-line small{font-size:12.5px;color:var(--muted)}
+.mk-line-end{display:grid;justify-items:end;margin-left:auto;text-align:right}
+.mk-line-end b{font:600 15px var(--num);font-variant-numeric:tabular-nums}
+.mk-line-item{align-items:center;gap:10px;text-decoration:none}
+.mk-line-item>span:last-child{display:grid}
+/* Una línea entera que se toca: una venta (abre el artículo) o un coleccionista (abre su vitrina). */
+button.mk-line.as-btn{width:100%;border:0;color:inherit;text-align:left;cursor:pointer}
+button.mk-line.as-btn:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.mk-line.as-btn>.mk-ico{color:var(--muted)}
+.mk-line.as-btn.is-own{box-shadow:inset 0 0 0 1.5px var(--line)}
 
 /* Ficha de un artículo */
-.mk-item{display:grid;grid-template-columns:minmax(200px,300px) 1fr;gap:16px;align-items:start}
-.mk-item-art{border-radius:20px;overflow:hidden;aspect-ratio:1;background:radial-gradient(circle at 50% 36%,#fffdf7 0,#efe7d4 62%,#e4d9bf 100%)}
-.mk-item-art .avatar-view{display:block;width:100%;height:100%}
-.mk-item-info{display:grid;gap:10px;min-width:0}
-.mk-item-info h3{margin:0;font:700 clamp(22px,4vw,30px) var(--display);letter-spacing:-.03em}
-.mk-panel{display:grid;gap:10px;padding:16px;border-radius:18px;background:#fffdf7aa}
-.mk-panel .mk-title{margin:0}
-.mk-chart{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 8px}
-.mk-chart svg{width:100%;height:180px;border-radius:12px;background:var(--paper)}
-.mk-chart-y{display:flex;flex-direction:column;justify-content:space-between;padding:6px 0;font:500 11px var(--num);color:var(--muted);text-align:right}
-.mk-chart figcaption{grid-column:2;display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.mk-back{justify-self:start;display:inline-flex;align-items:center;gap:4px;min-height:44px;margin:-4px 0 -12px -6px;padding:0 12px 0 4px;border:0;border-radius:999px;background:none;color:var(--ink);font-size:14px;font-weight:700;cursor:pointer}
+.mk-back:hover{background:#2026300d}
+.mk-item{display:grid;gap:14px}
+.mk-item-art{position:relative;justify-self:center;width:min(100%,210px);aspect-ratio:1;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 36%,#fffdf7 0,#efe7d4 62%,#e4d9bf 100%)}
+.mk-item-art .mk-tag{position:absolute;left:10px;bottom:10px}
+.mk-item-info{display:grid;gap:12px;align-content:start;min-width:0}
+.mk-item-title{display:grid;gap:4px 12px;justify-items:start}
+.mk-item-title h3{margin:0;font:700 clamp(24px,5vw,32px)/1.1 var(--display);letter-spacing:-.03em}
+.mk-item-title p{margin:0;font-size:13.5px;color:var(--muted)}
+.mk-wish{margin-top:6px}
+.mk-buybox{display:grid;gap:6px;padding:16px;border-radius:20px;background:var(--paper)}
+/* Si lo más barato es comprarla nueva en el armario, ese recuadro va primero y resaltado. */
+.mk-buybox.is-new{box-shadow:inset 0 0 0 2px var(--ink)}
+.mk-buybox p{margin:0}
+.mk-buybox-label{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.mk-buybox-price{font:600 34px/1.1 var(--num);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.mk-buybox-sub{font-size:13.5px;line-height:1.45;color:var(--muted)}
+.mk-buybox-note{font-size:12.5px;line-height:1.45;color:var(--muted)}
+.mk-buybox-note.bad{color:var(--mk-red);font-weight:700}
+.mk-buybox .mk-btn{margin-top:6px}
+/* Lo que el jugador ya tiene de este artículo, y la nota sobre las nuevas del armario. */
+.mk-owns{display:grid;gap:6px}
+.mk-own,.mk-new{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0;padding:8px 14px;border-radius:14px;font-size:13.5px;line-height:1.4}
+.mk-own{background:var(--mk-green-bg);color:#0d4a2b}
+.mk-own>span:not(.mk-lock),.mk-new>span{flex:1 1 180px}
+.mk-own .mk-btn{border-color:currentColor;color:inherit}
+.mk-own .mk-btn.primary{background:#0d4a2b;border-color:#0d4a2b;color:#fff}
+.mk-own .mk-lock{color:inherit}
+.mk-new{background:var(--mk-soft)}
+.mk-new .mk-ico{color:var(--coral)}
+.mk-new .mk-link{align-items:center;min-height:40px;font-weight:700}
+.mk-instant{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;padding:12px 14px;border-radius:16px;background:var(--yellow);font-size:13.5px;line-height:1.4}
+.mk-instant.calm{background:var(--mk-soft)}
+.mk-instant>div{flex:1 1 200px}
+.mk-instant p{margin:2px 0 0}
+.mk-book{display:grid;gap:4px}
+.mk-book li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.mk-book li:last-child{border-bottom:0}
+.mk-book b{font:600 15px var(--num);font-variant-numeric:tabular-nums;color:var(--ink)}
+.mk-book li.top b{color:var(--mk-green)}
+.mk-panel>.mk-btn{justify-self:start}
+.mk-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mk-stat{display:grid;gap:2px;align-content:start;min-width:0;padding:11px 12px;border-radius:14px;background:var(--paper)}
+.mk-stat small{font-size:12px;font-weight:700;color:var(--muted)}
+.mk-stat b{font:600 17px var(--num);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mk-stat>span{font-size:12px;line-height:1.3;color:var(--muted)}
+.mk-chart{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 8px}
+.mk-chart svg{width:100%;height:170px;border-radius:12px;background:var(--cream)}
+.mk-chart-y{display:flex;flex-direction:column;justify-content:space-between;padding:6px 0;font:500 12px var(--num);color:var(--muted);text-align:right;white-space:nowrap}
+.mk-chart figcaption{grid-column:2;display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
 .mk-chart-area{fill:#ff654822}
 .mk-chart-line{fill:none;stroke:var(--coral);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .mk-chart circle{fill:var(--paper);stroke:var(--coral);stroke-width:2;vector-effect:non-scaling-stroke}
-.mk-table{width:100%;border-collapse:collapse;font-size:13.5px}
-.mk-table th{padding:6px 8px;text-align:left;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
-.mk-table td{padding:8px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
-.mk-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.mk-form label{display:grid;gap:4px;font-size:12px;font-weight:700;color:var(--muted)}
-.mk-form input,.mk-form select{width:100%;font-family:var(--num)}
-.mk-sell .game-primary{justify-self:start}
-.mk-gate{justify-items:start}
-.mk-gate h3{margin:0;font:700 20px var(--display)}
+.mk-fold summary{display:inline-flex;align-items:center;min-height:44px;font-size:13.5px;font-weight:700;text-decoration:underline;text-decoration-color:#20263055;text-underline-offset:3px;cursor:pointer}
+.mk-facts{display:grid;margin:4px 0 0}
+.mk-facts div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:13.5px}
+.mk-facts dt{color:var(--muted)}
+.mk-facts dd{margin:0;font:600 14px var(--num);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 
-/* Órdenes de compra y lista de deseos */
-.mk-wish,.mk-wishfilter{border:1.5px solid var(--line);border-radius:20px;background:var(--paper);padding:3px 10px;font-size:11.5px;font-weight:700;color:var(--ink);white-space:nowrap}
-.mk-wishfilter{padding:9px 13px;font-size:13px}
-.mk-wish[aria-pressed=true],.mk-wishfilter[aria-pressed=true]{border-color:var(--coral);background:#ff654818;color:#c23a22}
-.mk-wishfilter small{font:700 11px var(--num)}
-.mk-order{grid-template-columns:minmax(140px,220px) auto;align-items:end;justify-content:start}
-.mk-sellnow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:12px 14px;border-radius:14px;background:var(--yellow);font-size:13.5px}
-.mk-sellnow p{margin:0}
+/* Vender: lo que tiene el jugador */
+.mk-units{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:8px}
+.mk-unit{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:12px;padding:8px 12px 8px 8px;border-radius:16px;background:var(--paper)}
+.mk-unit-art{aspect-ratio:1;border-radius:12px;overflow:hidden;background:radial-gradient(circle at 50% 36%,#fffdf7 0,#efe7d4 72%)}
+.mk-unit-body{display:grid;gap:1px;min-width:0}
+.mk-unit-body b{font-size:15px;line-height:1.25}
+.mk-unit-body small{font-size:12.5px;line-height:1.35;color:var(--muted)}
+.mk-unit-body .mk-tags{margin:2px 0}
 
-/* Vitrinas de colecciones */
-.mk-units{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:0;padding:0}
-.mk-unit{display:grid;gap:3px;border-radius:16px;background:var(--paper);overflow:hidden;padding-bottom:10px;text-align:center}
-.mk-unit .mk-card-art{border:0;padding:0;width:100%;cursor:pointer}
-.mk-unit span.mk-card-art{cursor:default}
-.mk-unit b{padding:6px 8px 0;font-size:13.5px}
-.mk-unit small{font-size:12px;color:var(--muted)}
-.mk-unit[data-finish=cr] .mk-tag{background:#7d8a9c}.mk-unit[data-finish=ho] .mk-tag{background:#b06cf0}.mk-unit[data-finish=or] .mk-tag{background:#d99a06}
-.mk-rank{display:inline-grid;place-items:center;min-width:24px;font:700 13px var(--num);color:var(--muted)}
-.mk-gallery-actions{justify-content:flex-start;flex-wrap:wrap}
-
-/* Intercambios privados */
-.mk-trade{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+/* Intercambios */
+.mk-steps{display:flex;gap:6px}
+.mk-steps li{flex:1;display:flex;align-items:center;gap:7px;min-width:0;padding:8px 10px;border-radius:12px;background:var(--mk-soft);font-size:12.5px;font-weight:700;line-height:1.2;color:var(--muted)}
+.mk-steps i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--paper);font:700 12px var(--num);font-style:normal}
+.mk-steps li[aria-current]{background:var(--ink);color:var(--paper)}
+.mk-steps li[aria-current] i{color:var(--ink)}
+.mk-steps li.done{color:var(--mk-green)}
+.mk-trade{display:grid;gap:10px;align-items:start}
 .mk-who{display:flex;align-items:center;gap:8px;min-width:0}
-.mk-face{flex:0 0 34px;width:34px;height:34px;border-radius:50%;overflow:hidden;background:var(--paper)}
-.mk-face .avatar-view{display:block;width:100%;height:100%}
+.mk-who>span:not(.mk-face):not(.mk-tag):not(.mk-rank){flex:1;min-width:0}
+.mk-face{flex:0 0 36px;width:36px;height:36px;border-radius:50%;overflow:hidden;background:var(--cream)}
 .mk-sub{margin:6px 0 0;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.mk-panel .mk-line{padding-left:8px;background:var(--cream)}
+.mk-worth{margin:0;font-size:13px;color:var(--muted);text-align:right}
+.mk-worth b{color:var(--ink)}
 .mk-picks{display:grid;gap:6px}
-.mk-picks button{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);padding:6px 12px 6px 6px;font-size:13.5px;text-align:left;color:var(--ink)}
+.mk-picks button{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 12px 6px 6px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);font-size:14px;text-align:left;cursor:pointer}
 .mk-picks button>span:nth-child(2){flex:1;min-width:0}
-.mk-picks button i{font-style:normal;font-size:12px;font-weight:700;color:var(--muted)}
-.mk-picks button[aria-pressed=true]{border-color:var(--coral);background:#ff654814}
-.mk-picks small,.mk-lines small{font-size:12px;color:var(--muted)}
-.mk-trade .mk-line{justify-content:flex-start}
+.mk-picks small{font-size:12.5px;color:var(--muted)}
+.mk-picks i{font-style:normal;font-size:12.5px;font-weight:700;color:var(--muted)}
+.mk-picks button[aria-pressed=true]{border-color:var(--mk-green);background:var(--mk-green-bg)}
+.mk-picks button[aria-pressed=true] i{color:var(--mk-green)}
 .mk-code{justify-items:center;text-align:center}
-.mk-code-big{margin:0;font:700 clamp(30px,8vw,44px) var(--num);letter-spacing:.18em}
-.mk-code .mk-dialog-actions{justify-content:center;flex-wrap:wrap}
-.mk-state{margin:0;font-size:15px;font-weight:700}
-.mk-trade-foot .mk-dialog-actions{flex-wrap:wrap}
+.mk-code p{margin:0;font-size:13.5px;color:var(--muted)}
+.mk-code p.mk-code-big{font:700 clamp(32px,9vw,46px) var(--num);letter-spacing:.18em;color:var(--ink)}
+.mk-state{margin:0;font-size:15.5px;font-weight:700}
+/* El «¿seguro?» de cancelar un intercambio ocupa su línea, encima de los dos botones que lo responden. */
+.mk-ask{flex:1 1 100%;font-size:13.5px;font-weight:700;text-align:right}
 .mk-join{display:flex;gap:8px}
-.mk-join input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);padding:10px 12px;font:600 18px var(--num);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.mk-join input{flex:1 1 0px;width:0;min-width:0;min-height:44px;border:1.5px solid var(--line);border-radius:14px;background:var(--cream);padding:8px 12px;font:600 18px var(--num);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
 
-/* Avisos y diálogo */
-.mk-inbox{list-style:none;display:grid;gap:6px;margin:0;padding:12px 14px;border-radius:16px;background:var(--yellow);font-size:13.5px}
-.mk-inbox .mk-link{font-weight:700;text-decoration:underline}
-.mk-dialog{position:fixed;inset:0;z-index:2;display:grid;place-items:center;padding:16px;background:#20263099}
-.mk-dialog-box{width:min(420px,100%);display:grid;gap:10px;padding:22px;border-radius:22px;background:var(--cream)}
-.mk-dialog-box h3{margin:0;font:700 22px var(--display)}
-.mk-dialog-price{margin:0;font:600 30px var(--num)}
-.mk-dialog-input input{width:100%;font:600 22px var(--num)}
-.mk-quick{display:flex;gap:6px}
-.mk-quick button{flex:1;border:1.5px solid var(--line);border-radius:20px;background:var(--paper);padding:7px;font-size:12.5px;font-weight:700;color:var(--ink)}
-.mk-dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
+/* Vitrinas. De cada unidad de colección, lo que más se ve es su número. */
+.mk-shelves{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.mk-shelf{display:grid;gap:2px;align-content:start;padding-bottom:10px;border-radius:16px;background:var(--cream);overflow:hidden;text-align:center}
+.mk-shelf-main{display:grid;gap:2px;width:100%;padding:0;border:0;background:none;color:inherit;text-align:center;cursor:pointer}
+.mk-shelf-art{position:relative;display:block;width:100%;aspect-ratio:4/3;background:radial-gradient(circle at 50% 36%,#fffdf7 0,#efe7d4 72%)}
+.mk-shelf-art .mk-tag{position:absolute;left:8px;bottom:8px}
+.mk-shelf-num{padding-top:6px;font:700 17px var(--num)}
+.mk-shelf-name{padding:0 8px;font-size:12.5px;line-height:1.35;color:var(--muted)}
+b.mk-shelf-name{padding-top:6px;font-size:13.5px;color:var(--ink)}
+.mk-shelf-main:hover .mk-shelf-num{text-decoration:underline;text-underline-offset:3px}
+.mk-shelf[data-finish=cr] .mk-tag{background:#66758a}.mk-shelf[data-finish=ho] .mk-tag{background:#8a3fd1}.mk-shelf[data-finish=or] .mk-tag{background:#8f6400}
+.mk-rank{flex:none;display:inline-grid;place-items:center;min-width:22px;font:700 13px var(--num);color:var(--muted)}
+.mk-link.mk-who{align-items:center;text-decoration:none}
+.mk-propose{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.mk-propose>div{flex:1 1 240px;display:grid;gap:4px}
+.mk-url{margin:0;padding:8px 12px;border-radius:10px;background:var(--cream);font:500 13px var(--num);overflow-wrap:anywhere;user-select:all}
 
-/* Entradas al mercado: portada y armario */
-.tile-trade{position:absolute;top:30px;left:8px;z-index:1}
+/* Entrada sin cuenta, carga y error */
+.mk-hero{display:grid;justify-items:center;gap:12px;max-width:440px;margin:6vh auto 0;padding:24px 20px;border-radius:22px;background:var(--paper);text-align:center}
+.mk-hero h3{margin:0;font:700 24px var(--display);letter-spacing:-.02em}
+.mk-hero p{margin:0;font-size:14.5px;line-height:1.5;color:var(--muted)}
+.mk-hero-art{display:flex;justify-content:center;gap:8px}
+.mk-hero-art>span{width:92px;aspect-ratio:1;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 36%,#fffdf7 0,#efe7d4 72%)}
+.mk-skel{display:grid;gap:10px}
+.mk-skel span{height:76px;border-radius:16px;background:linear-gradient(90deg,var(--mk-soft) 25%,var(--paper) 50%,var(--mk-soft) 75%);background-size:200% 100%;animation:mk-shine 1.2s linear infinite}
+.mk-skel span:first-child{height:120px}
+
+/* La hoja */
+.market-sheet{position:absolute;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.market-sheet[hidden]{display:none}
+.mk-sheet-back{position:absolute;inset:0;background:#202630a6}
+.mk-sheet{position:relative;display:flex;flex-direction:column;width:min(480px,100%);max-height:min(92dvh,780px);border-radius:24px 24px 0 0;background:var(--cream);box-shadow:0 -12px 40px #20263040;outline:0}
+.mk-sheet.wide{width:min(580px,100%)}
+/* La hoja de vender mide siempre lo mismo: al pasar de «Comprar ya» a subasta, nada se mueve bajo el dedo. */
+.mk-sheet.tall{height:min(92dvh,780px)}
+.market-sheet.opening .mk-sheet-back{animation:mk-fade .18s ease-out}
+.market-sheet.opening .mk-sheet{animation:mk-up .24s cubic-bezier(.22,1,.36,1)}
+/* Cabecera: la flecha de volver (solo si se viene de otra hoja), el título y la × de cerrar. */
+.mk-sheet-head{flex:none;display:flex;align-items:center;gap:6px;padding:10px 8px 2px 20px}
+.mk-sheet-head h3{flex:1;min-width:0;margin:0;font:700 21px var(--display);letter-spacing:-.02em}
+.mk-sheet-head .mk-x:first-child{margin-left:-14px}
+/* El cuerpo se desplaza por dentro; una sombra arriba o abajo avisa de que hay más. */
+.mk-sheet-body{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:grid;gap:14px;align-content:start;padding:8px 20px 16px;
+  background:linear-gradient(var(--cream) 40%,transparent) top/100% 28px no-repeat local,linear-gradient(transparent,var(--cream) 60%) bottom/100% 28px no-repeat local,
+    radial-gradient(farthest-side at 50% 0,#20263033,transparent) top/100% 9px no-repeat scroll,radial-gradient(farthest-side at 50% 100%,#20263033,transparent) bottom/100% 9px no-repeat scroll}
+.mk-sheet-body>*{min-width:0}
+.mk-sheet-foot{flex:none;display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.mk-sheet-foot:empty{display:none}
+.mk-sheet-foot .mk-btn{flex:1 1 0;min-height:50px;padding-inline:12px;font-size:15px}
+/* Lo que se recibe, se paga o queda, encima de los botones: se ve siempre, aunque el resto de la hoja haya que
+   desplazarlo. Debajo, en pequeño, lo que conviene saber antes de pulsar (el saldo, si se puede deshacer). */
+.mk-total{flex:1 1 100%;display:grid;gap:1px;margin:0 0 2px}
+/* Alto fijo: con cifra o con una raya, la línea mide lo mismo y los botones no se mueven. */
+.mk-total p{display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-height:32px;margin:0;font-size:14.5px;font-weight:700}
+.mk-total b{font:600 21px var(--num);font-variant-numeric:tabular-nums;text-align:right}
+.mk-total small{font-size:12.5px;line-height:1.4;color:var(--muted)}
+.mk-total.bad b{color:var(--mk-red)}
+.mk-sheet-item{display:flex;align-items:center;gap:12px}
+.mk-sheet-item>span:last-child{display:grid;gap:1px;min-width:0}
+.mk-sheet-item b{font:700 17px var(--display);letter-spacing:-.01em}
+.mk-sheet-item small{font-size:13px;color:var(--muted)}
+.mk-sheet-item .mk-tags{margin-top:2px}
+.mk-sheet-body .mk-link{font-size:13.5px;font-weight:700;line-height:1.4}
+.mk-sheet-body>.mk-link,[data-live]>.mk-link{justify-self:start;align-items:center;min-height:40px}
+.mk-lead{margin:0;font-size:14.5px;line-height:1.5}
+.mk-fine{margin:0;font-size:13px;line-height:1.45;color:var(--muted)}
+.mk-fine:empty{display:none}
+.mk-fine b{color:var(--ink)}
+.mk-fine.bad{color:var(--mk-red);font-weight:700}
+.mk-fine.ok{color:var(--mk-green);font-weight:700}
+.mk-fine.quiet{font-size:12.5px}
+.mk-warn{display:flex;align-items:flex-start;gap:8px;margin:0;padding:10px 12px;border-radius:12px;background:var(--mk-amber-bg);color:#5c2e00;font-size:13px;line-height:1.45}
+.mk-warn .mk-ico{width:18px;height:18px;margin-top:1px}
+.mk-break{display:grid;margin:0;padding:4px 14px;border-radius:14px;background:var(--paper)}
+.mk-break div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.mk-break div:last-child{border-bottom:0}
+.mk-break dt{color:var(--muted)}
+.mk-break dd{margin:0;font:600 15px var(--num);font-variant-numeric:tabular-nums;text-align:right}
+.mk-break .total dt{color:var(--ink);font-weight:700}
+.mk-break .total dd{font-size:18px}
+.mk-break .bad dt,.mk-break .bad dd{color:var(--mk-red);font-weight:700}
+[data-live]{display:grid;gap:10px}
+[data-live]:empty{display:none}
+.mk-sheet-foot[data-live]{display:flex}
+.mk-field{display:grid;gap:6px}
+.mk-field>label,.mk-field>span,.mk-refs>small,.mk-opts legend{font-size:13px;font-weight:700;color:var(--ink)}
+.mk-field>small{font-size:12.5px;color:var(--muted)}
+/* Bajo cada campo hay siempre sitio para una línea de aviso: al aparecer o quitarse, lo de debajo no salta. En las
+   hojas de pujar y de hacer una oferta (steady) el aviso cambia de largo con cada cifra: se le guardan tres líneas. */
+.mk-field>[data-live],.mk-field>[data-live]:empty{display:grid;min-height:19px}
+.mk-sheet.steady .mk-field>[data-live],.mk-sheet.steady .mk-field>[data-live]:empty{min-height:58px;align-content:start}
+.mk-stepper{display:grid;grid-template-columns:50px minmax(0,1fr) 50px;gap:8px}
+.mk-stepper button{display:grid;place-items:center;height:54px;border:1.5px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);cursor:pointer}
+.mk-stepper button:hover{border-color:var(--ink)}
+.mk-stepper-box{display:flex;align-items:center;justify-content:center;gap:6px;height:54px;padding:0 14px;border:1.5px solid var(--ink);border-radius:16px;background:var(--paper);font-size:20px}
+.mk-stepper-box:focus-within{outline:3px solid #5586a5;outline-offset:2px}
+.mk-stepper-box:has([aria-invalid=true]){border-color:var(--mk-red)}
+.mk-stepper input{width:100%;min-width:0;border:0;background:none;padding:0;font:600 24px var(--num);font-variant-numeric:tabular-nums;text-align:center;color:var(--ink);outline:0}
+/* Precios de referencia: cada uno es un botón que pone esa cifra en el campo. */
+.mk-refs{display:grid;gap:6px}
+.mk-refs>small{font-weight:500;color:var(--muted)}
+.mk-ref-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px}
+.mk-ref-grid button{display:grid;gap:1px;align-content:center;min-height:50px;padding:7px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);text-align:left;cursor:pointer}
+.mk-ref-grid button:hover{border-color:var(--ink)}
+.mk-ref-grid small{font-size:12px;line-height:1.25;color:var(--muted)}
+.mk-ref-grid b{font:600 15px var(--num);font-variant-numeric:tabular-nums}
+.mk-chips{display:flex;flex-wrap:wrap;gap:6px}
+.mk-chips button{font-weight:600}
+.mk-chips button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.mk-chips .coin{font-size:.85em}
+.mk-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mk-pair>div{display:grid;gap:1px;align-content:start;padding:10px 12px;border-radius:14px;background:var(--paper)}
+.mk-pair small{font-size:12px;color:var(--muted)}
+.mk-pair b{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font:600 19px var(--num);font-variant-numeric:tabular-nums}
+.mk-pair .mk-when{font-size:19px}
+.mk-pair .mk-when .mk-ico{width:17px;height:17px}
+.mk-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;padding:0;border:0;min-width:0}
+.mk-opts legend{margin-bottom:6px;padding:0}
+.mk-opts button{display:grid;gap:3px;align-content:start;padding:12px;border:1.5px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);text-align:left;cursor:pointer}
+.mk-opts button b{font-size:15px}
+.mk-opts button small{font-size:12.5px;line-height:1.4;color:var(--muted)}
+.mk-opts button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.mk-check{display:flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font-size:14px;font-weight:700;text-align:left;cursor:pointer}
+.mk-check i{flex:none;display:grid;place-items:center;width:24px;height:24px;border:1.5px solid var(--ink);border-radius:7px;background:var(--paper)}
+.mk-check[aria-pressed=true] i{background:var(--ink)}
+.mk-check[aria-pressed=true] i::after{content:'';width:11px;height:6px;margin-top:-2px;border-left:2.5px solid var(--paper);border-bottom:2.5px solid var(--paper);transform:rotate(-45deg)}
+.mk-done{display:grid;justify-items:center;gap:6px;text-align:center}
+.mk-done p{margin:0;font-size:15px}
+.mk-done-art{width:min(70%,210px);aspect-ratio:1;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 36%,#fffdf7 0,#efe7d4 62%,#e4d9bf 100%)}
+.mk-help{display:grid;gap:16px}
+.mk-help h4{margin:0 0 4px;font:700 15.5px var(--display)}
+.mk-help p,.mk-help li{margin:0;font-size:14px;line-height:1.55;color:#3d444d}
+.mk-help ul{display:grid;gap:6px;margin:0 0 6px}
+.mk-help li{padding-left:14px;border-left:3px solid var(--coral)}
+.mk-help b{color:var(--ink)}
+
+/* Entradas al mercado desde el armario (dist/progress.js) */
+.tile-trade{display:inline-block;border-radius:20px;padding:2px 8px;background:#1f9d5c;color:#fff;font:800 9px/1.5 var(--font);letter-spacing:.08em;text-transform:uppercase;position:absolute;top:30px;left:8px;z-index:1}
 .market-door{margin:0 0 14px;background:var(--ink)!important;color:var(--paper)}
 .market-door small{color:#ffffffb3!important}
 .market-door .game-secondary{border-color:var(--paper);color:var(--paper)}
 .market-door .game-secondary:hover{background:#ffffff22}
 
+@keyframes mk-fade{from{opacity:0}}
+@keyframes mk-up{from{transform:translateY(48px);opacity:0}}
+@keyframes mk-pop{from{transform:scale(.96);opacity:0}}
+@keyframes mk-rise{from{transform:translate(-50%,12px);opacity:0}}
+@keyframes mk-shine{to{background-position:-200% 0}}
+/* Con el mercado abierto, los mensajes emergentes van más grandes (dicen cosas que importan: una puja, una venta) y
+   no tapan nada: en el móvil salen por encima de la barra de secciones; si está el botón «N novedades», por encima
+   de él; y, con una hoja abierta, arriba del todo, lejos de sus botones. */
+body.market-open .toast{font-size:14px}
+body.market-news .toast{bottom:68px}
 @media(max-width:760px){
-  .mk-item,.mk-trade{grid-template-columns:1fr}
-  .mk-item-art{max-width:260px;justify-self:center;width:100%}
-  .mk-row{grid-template-columns:repeat(3,1fr);gap:8px 10px;padding:10px 12px}
-  .mk-row-item{grid-column:1/-1}
-  .mk-actions{grid-column:1/-1;justify-content:stretch}
-  .mk-actions .game-primary,.mk-actions .game-secondary{flex:1}
-  .mk-kpis{grid-template-columns:repeat(2,1fr)}
-  .mk-item-info .mk-kpis{grid-template-columns:repeat(3,1fr)}
-  .mk-item-info .mk-kpi{padding:9px 10px}
-  .mk-item-info .mk-kpi b{font-size:15px}
+  body.market-open .toast{bottom:calc(76px + env(safe-area-inset-bottom))}
+  body.market-news .toast{bottom:calc(126px + env(safe-area-inset-bottom))}
+  /* Un anuncio propio con pujas no lleva botones sino una frase: va en su línea, a todo el ancho, bajo el reloj. */
+  .mk-row.is-note .mk-row-meta{grid-column:1/-1}
+  .mk-row.is-note .mk-row-actions{grid-column:1/-1;grid-row:3;justify-content:flex-start;padding-left:58px}
+  .mk-row.is-note .mk-hint{text-align:left}
 }
-@media(prefers-reduced-motion:reduce){.mk-card{transition:none}}
+body.market-sheet-open .toast{top:calc(10px + env(safe-area-inset-top));bottom:auto}
+@media(hover:hover){.mk-card:hover{transform:translateY(-2px);box-shadow:0 12px 24px -14px #20263059}}
+@media(min-width:761px){
+  .market-shell .game-bar{padding:12px clamp(16px,3vw,28px) 6px}
+  .market-name{font-size:24px}
+  .market-main{gap:26px;padding-top:18px;padding-bottom:48px}
+  body.market-news .market-main{padding-bottom:76px}
+  .market-fresh{bottom:16px}
+  .market-nav{order:0;justify-content:center;gap:6px;padding:2px 16px 12px;border-top:0;border-bottom:1px solid var(--line);background:var(--cream)}
+  .market-nav button{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;font-size:14.5px;letter-spacing:0}
+  .market-nav button:focus-visible{outline-offset:3px}
+  .market-nav button:hover{background:var(--mk-soft)}
+  .market-nav button .mk-ico{width:19px;height:19px}
+  .market-nav button[aria-current],.market-nav button[aria-current]:hover{background:var(--ink);color:var(--paper)}
+  .market-nav i{position:static;min-width:20px;height:20px;border-radius:10px}
+  .market-nav button[aria-current] i:not(.hot){background:var(--paper);color:var(--ink)}
+  .mk-head h3{font-size:21px}
+  .mk-card-main{grid-template-columns:132px minmax(0,1fr);gap:16px;padding:10px}
+  .mk-card-body>b{font-size:19px}
+  .mk-card-price{font-size:22px}
+  .mk-search{flex:1 1 240px}
+  .mk-ways{grid-template-columns:repeat(3,minmax(0,1fr))}
+  /* La bienvenida ocupa poco alto: el texto a la izquierda, los dos botones a su derecha y, debajo, las tres formas. */
+  .mk-intro{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 24px;padding:18px}
+  .mk-intro h3,.mk-intro>p{grid-column:1}
+  .mk-intro-actions{grid-column:2;grid-row:1/3;margin-top:0}
+  .mk-intro .mk-ways{grid-column:1/-1;gap:8px;margin-top:4px}
+  .mk-intro .mk-ways li{padding:10px 12px;background:#ffffff14}
+  .mk-inbox li{grid-template-columns:auto minmax(0,1fr) auto auto}
+  .mk-inbox .mk-btn{grid-area:1/3;margin-bottom:0}
+  .mk-inbox .mk-x{grid-area:1/4}
+  /* Las filas van en cuatro columnas: qué es, cómo va, cuánto cuesta y qué se puede hacer. */
+  .mk-row{grid-template-columns:minmax(0,1.6fr) minmax(170px,1fr) minmax(120px,auto) minmax(150px,auto);gap:14px;padding:10px 14px 10px 10px}
+  .mk-row-main,.mk-row.is-plain .mk-row-main,.mk-row-meta,.mk-row-price,.mk-row-actions,.mk-row.is-two .mk-row-actions{grid-column:auto;grid-row:auto}
+  .mk-row-meta{padding-left:0}
+  .mk-row-meta:empty,.mk-row-actions:empty{display:flex}
+  .mk-row.is-two .mk-row-actions .mk-btn{flex:none}
+  .mk-item{grid-template-columns:minmax(260px,380px) minmax(0,1fr);gap:24px;align-items:start}
+  .mk-item-art{width:100%}
+  .mk-buybox{padding:20px}
+  .mk-buybox-price{font-size:40px}
+  .mk-buybox .mk-btn.big{max-width:360px}
+  .mk-stat{padding:14px 16px}
+  .mk-stat b{font-size:20px}
+  .mk-chart svg{height:210px}
+  .mk-trade{grid-template-columns:1fr 1fr}
+  .mk-shelves{grid-template-columns:repeat(auto-fill,minmax(168px,1fr))}
+  .mk-shelf-num{font-size:19px}
+  /* La hoja sale arriba y centrada: si cambia de alto, solo se mueve su borde de abajo. En pantallas bajas (un
+     portátil) se pega más arriba, para que quepa más hoja sin desplazar. */
+  .market-sheet{align-items:flex-start;padding:clamp(16px,6vh,88px) 24px 24px}
+  .mk-sheet{max-height:min(780px,calc(100dvh - clamp(16px,6vh,88px) - 24px));border-radius:24px;box-shadow:0 24px 60px #20263059}
+  .mk-sheet.tall{height:min(740px,calc(100dvh - clamp(16px,6vh,88px) - 24px))}
+  /* Las de pujar y de hacer una oferta también miden siempre lo mismo: el aviso bajo la cifra cambia de largo según se
+     escribe y, sin esto, los botones de abajo subirían y bajarían. (En el móvil la hoja va pegada abajo: no se mueven.) */
+  .mk-sheet.steady{height:min(700px,calc(100dvh - clamp(16px,6vh,88px) - 24px))}
+  .market-sheet.opening .mk-sheet{animation-name:mk-pop}
+}
+/* Entre 761 y 899 px los cinco nombres de las secciones, con sus contadores, van justos: se aprietan un poco. */
+@media(min-width:761px) and (max-width:899px){
+  .market-nav{gap:2px;padding-inline:8px}
+  .market-nav button{gap:6px;padding-inline:10px;font-size:13.5px}
+}
+/* Con sitio de sobra (desde 1000 px), la columna de los botones mide lo mismo en todas las listas, lleve uno o dos
+   (240 px: lo que ocupan «Cambiar precio» y «Retirar» juntos): el precio cae en el mismo sitio en Comprar, en Vender
+   y en la ficha de un artículo, y nada se mueve cuando esos dos botones pasan a ser «No» y «Sí, retirar». */
+@media(min-width:1000px){.mk-row{grid-template-columns:minmax(0,1.6fr) minmax(170px,1fr) minmax(120px,auto) minmax(240px,auto)}}
+/* Donde el navegador lo permite (subgrid), las cuatro columnas son las mismas en todas las filas de una lista: los
+   precios quedan uno debajo de otro y los botones también, tengan el ancho que tengan. */
+@supports (grid-template-columns:subgrid){
+  @media(min-width:761px){
+    .mk-rows{grid-template-columns:minmax(180px,1.4fr) minmax(150px,1fr) auto minmax(150px,auto);gap:8px 14px}
+    .mk-row{grid-column:1/-1;grid-template-columns:subgrid}
+  }
+  /* 256 px = los 240 de los botones más el margen y el borde derechos de la fila, que con subgrid cuentan en la columna. */
+  @media(min-width:1000px){.mk-rows{grid-template-columns:minmax(180px,1.4fr) minmax(150px,1fr) minmax(120px,auto) minmax(256px,auto)}}
+}
+/* En pantallas medianas, dos botones en una fila no caben uno al lado del otro: van uno encima del otro. */
+@media(min-width:761px) and (max-width:999px){.mk-row.is-two .mk-row-actions{flex-direction:column;align-items:stretch}}
+/* «Añadir a mis deseados» solo se pone al lado del nombre cuando la columna es ancha; si no, el nombre se quedaba sin sitio. */
+@media(min-width:1000px){
+  .mk-item-title{grid-template-columns:minmax(0,1fr) auto}
+  .mk-item-title h3,.mk-item-title p{grid-column:1}
+  .mk-wish{grid-column:2;grid-row:1/3;align-self:start;margin-top:0}
+}
+/* En pantallas bajas la imagen de la ficha se encoge para que el precio y «Comprar ya» se vean sin desplazar. */
+@media(max-width:760px) and (max-height:720px){.mk-item-art{width:min(100%,168px)}.mk-thumb.big{flex-basis:52px;width:52px;height:52px}}
+@media(max-width:380px){
+  .market-shell .game-bar{gap:6px}
+  .market-shell .market-wallet{padding-inline:11px;font-size:13.5px}
+  .mk-wallet-word{display:none}
+  .mk-card-main{grid-template-columns:88px minmax(0,1fr);gap:10px}
+  .mk-seg button{padding:6px 10px}
+  .mk-sheet-head{padding-left:16px}
+  .mk-sheet-body{padding-inline:16px}
+  .mk-sheet-foot{padding-inline:16px}
+  .mk-steps li{padding:8px;font-size:12px}
+}
+@media(max-width:349px){.market-nav button{font-size:11px;letter-spacing:-.02em}}
+@media(prefers-reduced-motion:reduce){.mk-card,.mk-btn{transition:none}.market-sheet.opening .mk-sheet,.market-sheet.opening .mk-sheet-back,.mk-skel span,.market-fresh{animation:none}}
