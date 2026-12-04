@@ -84,6 +84,16 @@ Con el mismo servidor local, abre «Traza la tendencia» en la portada o en «Ju
 
 Ejecuta `node tests/premios-traza.test.mjs` para comprobar los premios y sus reintentos. `node scripts/simular-traza.mjs` compara su efecto en la economía con escenarios sintéticos. Ejecuta `node tests/tendencias.test.mjs` para verificar las 108 gráficas de la rotación, los límites de pendiente, las partidas extra y las comparaciones. Las cuatro migraciones de [Traza la tendencia](docs/base-de-datos.md#traza-la-tendencia) están aplicadas y su API de Vercel responde correctamente.
 
+## Probar el mercado
+
+En local no hay inicio de sesión, así que con `node preview-server.mjs` el mercado solo pide entrar. Para verlo lleno, arranca el mercado de demostración:
+
+```sh
+node scripts/mercado-demo.mjs
+```
+
+Abre <http://localhost:4600> y, en el menú, «Mercado». Cada puerto, del 4600 al 4607, es una cuenta inventada distinta: Demo (lo tiene todo), Nico (nivel 6, aún no puede vender), Sergio (le han superado una puja), Carmen (nivel 4, sin artículos), Dani (mucho saldo y tres unidades), Lucía (dos unidades y casi sin saldo), Marta (una unidad) y Hugo (una de cada artículo). Los demás jugadores son de guion: superan tu puja medio minuto después, compran lo que anuncias a un precio razonable, aceptan tu oferta si es la más alta y, en Intercambios, «Vega» espera con el código `FARA22`. Todo vive en una carpeta temporal que se crea de cero al arrancar: no toca `runtime/` ni Supabase. `node tests/mercado.test.mjs`, `node tests/ordenes.test.mjs`, `node tests/intercambios.test.mjs` y `node tests/vitrina.test.mjs` comprueban las reglas del servidor ([decisión 0142](docs/decisiones/0142-mercado-rediseno.md)).
+
 ## Despliegue: Vercel y Supabase
 
 - Vercel sirve `dist/` como web estática y la API con una única función, `api/index.mjs`. `vercel.json` reescribe `/api/<ruta>` y `/daily-content.js` hacia ella y fija la región `fra1`, junto a la base de datos.
