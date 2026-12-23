@@ -7,6 +7,12 @@
 // PENDIENTE: Three.js se carga desde una CDN; hay que traer la librería al repositorio (docs/mejoras).
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 import {LOGOS} from './avatar-logos.js';
+// Piezas añadidas por categorías (decisión 0112): cada módulo de avatar-piezas/ exporta meta (tipos de gorro, peinados)
+// y build(ctx), que añade sus piezas al personaje ya montado. Si uno falla al cargar, el avatar sigue saliendo sin él.
+const PIECE_FILES=['gorros','gafas','cuello','pendientes','muneca','anillos','peinados','tatuajes','rostro'];
+const PIECE_MODULES=(await Promise.allSettled(PIECE_FILES.map(name=>import('./avatar-piezas/'+name+'.js')))).flatMap((result,i)=>{if(result.status==='fulfilled')return [result.value];console.error('avatar-piezas/'+PIECE_FILES[i],result.reason);return []});
+const pieceMeta=key=>Object.assign({},...PIECE_MODULES.map(module=>module.meta&&module.meta[key]||{}));
+const OPEN_HATS=pieceMeta('openHats'),FADED_HAIR=pieceMeta('fadedHair'),BALD_HAIR=pieceMeta('baldHair');
 
 const INK='#1b1f27',PAPER='#fffdf7',GOLD='#ffc93c';
 const {SKIN,HAIR:HAIR_COLORS,CLOTH,DENIM}=window.Avatar.PALETTE;
@@ -274,7 +280,7 @@ const dotted=()=>paint((c,S)=>{c.fillStyle='#e5383b';c.fillRect(0,0,S,S);c.fillS
 const FEM_HAIR={calva:{bald:1},liso:{skirt:1,back:.42,sides:.4,fringe:'cortina'},bob:{skirt:1,fringe:'recto'},ondas:{skirt:1,back:.34,curls:1,fringe:'cortina'},pixie:{fringe:'lado',nape:1},
   media:{skirt:1,back:.27,fringe:'lado'},'mono-alto':{bun:1,fringe:'cortina'},'dos-trenzas':{braids:2,fringe:'recto'},coletas:{tails:1,fringe:'recto'},box:{box:1},afro:{afro:1},
   flequillo:{skirt:1,back:.42,sides:.4,fringe:'recto'},'coleta-alta':{pony:1,fringe:'lado'},trenza:{braids:1,nape:1,fringe:'lado'},semi:{skirt:1,back:.42,sides:.4,knot:1,fringe:'cortina'},
-  monos:{skirt:1,buns:1,fringe:'recto'},extra:{skirt:1,back:.62,sides:.62,fringe:'cortina'}};
+  monos:{skirt:1,buns:1,fringe:'recto'},extra:{skirt:1,back:.62,sides:.62,fringe:'cortina'},...pieceMeta('femHair')};
 // Esqueleto: body (cadera) → upper (gira por la cintura: torso y brazos) → neck (cuello) → head. Cada brazo dobla por el codo
 // (fore) y las zapatillas van aparte de las piernas para que se queden en el suelo cuando la cadera se mueve.
 const WAIST=.7,NECK=1.3,SHOULDER=1.16,ELBOW=.3;
@@ -439,7 +445,7 @@ function buildModel(look){
 
   // Pelo: una capa sobre el cráneo y, encima, los mechones de cada peinado. Con gorro solo asoma lo que cabe.
   // sway = lo que cuelga (melena, coletas, trenzas): al animar se balancea con retardo respecto a la cabeza.
-  const hat=look.hat,hair=look.hair,hooded=hat==='capucha',covered=!!hat&&!['capucha','corona','aureola','atomo','lazo','diadema','tiara'].includes(hat),F=fem?FEM_HAIR[hair]:null,sway=[];
+  const hat=look.hat,hair=look.hair,hooded=hat==='capucha',covered=!!hat&&!['capucha','corona','aureola','atomo','lazo','diadema','tiara'].includes(hat)&&!OPEN_HATS[hat],F=fem?FEM_HAIR[hair]:null,sway=[];
   const scalp=(front=.34,back=.8,grow=1.045)=>add(head,hairCap(front,back),hairM,[],[HEAD.a*grow,HEAD.b*grow,HEAD.c*grow],[],.02);
   const spike=(x,y,z,rx,rz,size=1)=>add(head,new THREE.ConeGeometry(.1*size,.3*size,8),hairM,[x,y,z],[1,1,.7],[rx,0,rz],.05);
   // Flequillo de cortina: dos mechones pegados a la frente, dentro de la silueta de la cabeza (antes sobresalían como dos
@@ -468,8 +474,8 @@ function buildModel(look){
       if(F.knot)add(head,sphere(.15),hairM,[0,.52,-.42],[],[],.06);
       if(F.afro)add(head,sphere(.82,32,24),hairM,[0,.34,-.2],[],[],.025);
     }
-  }}else if(hair!=='calvo'){
-    if(['rapado','degradado','mono','cresta'].includes(hair))add(head,hairCap(.36,.8,.06),mat('#'+new THREE.Color(hairC).lerp(new THREE.Color(SKIN[look.skin]||SKIN.miel),.45).getHexString()),[],[HEAD.a*1.028,HEAD.b*1.028,HEAD.c*1.028],[],.016);
+  }}else if(hair!=='calvo'&&!BALD_HAIR[hair]){
+    if(['rapado','degradado','mono','cresta'].includes(hair)||FADED_HAIR[hair])add(head,hairCap(.36,.8,.06),mat('#'+new THREE.Color(hairC).lerp(new THREE.Color(SKIN[look.skin]||SKIN.miel),.45).getHexString()),[],[HEAD.a*1.028,HEAD.b*1.028,HEAD.c*1.028],[],.016);
     else scalp();
     if(!hooded){
       if(hair==='mullet')add(head,box(3),hairM,[0,-.36,-.42],[.46,.34,.2],[.25,0,0],O);
@@ -543,6 +549,12 @@ function buildModel(look){
     const alt=has('cascos2');add(head,ring(.7,.04,Math.PI),mat(alt?PAPER:INK),[0,0,-.02],[1,1.03,1],[],.06);
     for(const side of [-1,1])add(head,box(3),mat(alt?CLOTH.lila:CLOTH.coral),[side*.7,-.06,-.02],[.08,.2,.17],[],O);
   }
+  // Piezas de avatar-piezas/: reciben el personaje montado y las herramientas de este archivo.
+  const skinC=SKIN[look.skin]||SKIN.miel,fin=(slot,fn)=>{finish=look[slot+'Finish']||'';try{return fn()}finally{finish=''}};
+  const ctx={THREE,look,has,fem,K,O,add,mat,flat,shade,light,tint,fin,sphere,capsule,ring,limb,box,shell,lathe,blob,hairCap,paint,heart,decal,onHead,onChain,chain,HEAD,INK,PAPER,GOLD,CLOTH,DENIM,SKIN,HAIR_COLORS,
+    skin,skinC,hairM,hairC,gold,ink,white,main,trim,pantsC,model,body,upper,up,neck,head,torso,arms,legs,feet,eyes,sway,dangle,scalp,spike,curtain,hat,hair,covered,hooded,hidden,face,mouth,
+    type,sleeved,bare,crop,cut,short,skirt,tights,boots,lift,gap,WAIST,NECK,SHOULDER,ELBOW};
+  for(const module of PIECE_MODULES)if(module.build)try{module.build(ctx)}catch(error){console.error('avatar-piezas',error)}finally{finish=''}
   return {group:model,parts:{body,upper,torso,neck,head,arms,legs,feet,eyes,lids,lips,sway},base:lift,fem};
 }
 

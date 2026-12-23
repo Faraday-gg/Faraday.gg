@@ -315,7 +315,7 @@
   }
   const shieldNote=days=>`Ayer no jugaste: tu racha de ${days} días está a punto de perderse. Puedes protegerla en tu perfil.`;
   // Cada pieza se enseña sobre el muñeco por defecto, con el encuadre que mejor la muestra.
-  const ZOOM={top:'torso',neck:'torso',bottom:'legs',shoes:'shoes'},RARITY={especial:'Especial',rara:'Rara',epica:'Épica',legendaria:'Legendaria',nivel:'Exclusiva'},SLOT_NAME=Object.fromEntries(Avatar.SLOTS);
+  const ZOOM={top:'torso',neck:'torso',bottom:'legs',shoes:'shoes',wrist:'torso',ring:'torso',tattoo:'torso'},RARITY={especial:'Especial',rara:'Rara',epica:'Épica',legendaria:'Legendaria',nivel:'Exclusiva'},SLOT_NAME=Object.fromEntries(Avatar.SLOTS);
   // Iconos de línea de cada parte del avatar, para las pestañas del probador.
   const SLOT_ICON={
     top:'M8.5 4 4 6.5l1.8 4 2.2-1V20h8V9.5l2.2 1 1.8-4L15.5 4c-.5 1.6-1.9 2.6-3.5 2.6S9 5.6 8.5 4z',
@@ -327,6 +327,11 @@
     glasses:'M3 12.5a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0zM14 12.5a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0zM10 12.5c1.2-1 2.8-1 4 0',
     neck:'M6 4c0 5 2.8 8 6 8s6-3 6-8M12 12v2.5M9.5 14.5h5L12 20z',
     extra:'M12 3.5l2.1 5.4 5.4 2.1-5.4 2.1L12 18.5l-2.1-5.4L4.5 11l5.4-2.1zM18.5 17l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z',
+    ear:'M9 4.5a4.5 4.5 0 0 1 6 4.2c0 2.3-2 3-2 5M10 17.500a3 3 0 1 0 6 0 3 3 0 1 0-6 0',
+    wrist:'M8 3.5h8l-.6 3.5H8.6zM8.6 17h6.8l.6 3.5H8zM7 12a5 5 0 1 0 10 0 5 5 0 1 0-10 0M12 9.8V12l1.6 1',
+    ring:'M6 14.5a6 6 0 1 0 12 0 6 6 0 1 0-12 0M9.5 3.5h5l1.5 2.5-4 3-4-3z',
+    tattoo:'M12 3.5v17M10 5.5a2 2 0 1 0 4 0 2 2 0 1 0-4 0M6 13c0 4 2.7 6.5 6 7.5 3.3-1 6-3.5 6-7.5M4.5 14.5 6 13l1.5 1.5M16.5 14.5 18 13l1.5 1.5',
+    facial:'M5 9c0 7 3 11.5 7 11.5S19 16 19 9c-1.5 2-3.5 3-7 3S6.5 11 5 9zM9.5 15.5c1.5 1 3.5 1 5 0',
     face:'M3.5 12a8.5 8.5 0 1 0 17 0 8.5 8.5 0 1 0-17 0zM8.5 14.5c2 2 5 2 7 0M9 9.5v.5M15 9.5v.5',
     skin:'M12 20.5a8.5 8.5 0 1 1 8.5-8.5c0 1.9-1.4 3-3 3h-2.2a1.8 1.8 0 0 0-1.2 3.1c.8.8.3 2.4-2.1 2.4zM7.5 11.5h.01M10 7.5h.01M14.5 7.5h.01'
   };
