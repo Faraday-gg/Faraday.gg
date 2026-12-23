@@ -3,7 +3,7 @@
 - **Estado:** pendiente. No hay dominio propio, ni cuenta de AdSense, ni variables en Vercel. Hoy las columnas muestran «Anuncio simulado».
 - **Fecha:** 2026-12-02
 - **Para:** Álvaro, que es quien tiene el panel de Vercel. Las cuentas de Google y AdSense las abre quien sea titular del sitio.
-- **Decisión:** [0140](decisiones/0140-anuncios-laterales.md). Código: [`lib/publicidad.mjs`](../lib/publicidad.mjs) (servidor) y [`dist/side-ads.js`](../dist/side-ads.js) (columnas).
+- **Decisión:** [0143](decisiones/0143-anuncios-laterales.md). Código: [`lib/publicidad.mjs`](../lib/publicidad.mjs) (servidor) y [`dist/side-ads.js`](../dist/side-ads.js) (columnas).
 
 El código ya está hecho. Activar los anuncios reales es configurar tres paneles externos (dominio, AdSense y Vercel) y redesplegar producción. No hace falta tocar código.
 
@@ -62,7 +62,7 @@ Si `/ads.txt` da 404 con `ADSENSE_CLIENT` puesta, revisa que esté en Production
 
 1. AdSense revisa el sitio entero. Suele tardar unos días y a veces de 2 a 4 semanas. **No se pueden mostrar anuncios hasta que el sitio esté aprobado** ([conectar un sitio](https://support.google.com/adsense/answer/7584263?hl=es)). El estado se ve en la tarjeta **Sitios**.
 2. Durante la revisión, la web tiene que abrirse sin contraseña y sin bloquear el rastreador de AdSense en `robots.txt`.
-3. **Deja desactivados los «Anuncios automáticos» del sitio** (Anuncios → icono de editar junto al sitio → Configuración de anuncios; ver [configurar anuncios automáticos](https://support.google.com/adsense/answer/9261307?hl=es)). Si se activan, Google pone anuncios donde decide, también dentro de las rondas y en el móvil, y se salta todas las reglas de la [0140](decisiones/0140-anuncios-laterales.md).
+3. **Deja desactivados los «Anuncios automáticos» del sitio** (Anuncios → icono de editar junto al sitio → Configuración de anuncios; ver [configurar anuncios automáticos](https://support.google.com/adsense/answer/9261307?hl=es)). Si se activan, Google pone anuncios donde decide, también dentro de las rondas y en el móvil, y se salta todas las reglas de la [0143](decisiones/0143-anuncios-laterales.md).
 
 ## 5. Crear los dos bloques de anuncios **[panel externo]**
 
@@ -145,7 +145,7 @@ En `docs/bitacora/AAAA-MM.md`, por PR, una entrada por cada sesión en la que se
 - **Comprobaciones:** el resultado del paso 9.
 - **Si se usa `ADS_DISABLED`:** cuándo y por qué.
 
-Después, actualiza la fila de Google AdSense en «Entornos y servicios» de [ARQUITECTURA.md](../ARQUITECTURA.md) y el estado de la [0140](decisiones/0140-anuncios-laterales.md).
+Después, actualiza la fila de Google AdSense en «Entornos y servicios» de [ARQUITECTURA.md](../ARQUITECTURA.md) y el estado de la [0143](decisiones/0143-anuncios-laterales.md).
 
 ## Nota sobre `ads.txt` y las variables
 

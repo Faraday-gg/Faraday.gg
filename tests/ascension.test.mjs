@@ -52,7 +52,7 @@ try{
   assert.equal((await call('estado',{date:'2026-11-20'})).status,409);
   assert.equal((await call('practica')).status,409,'No ensaya antes de terminar la diaria');
   const started=await Promise.all([call('empezar',{round:0}),call('empezar',{round:0})]);
-  assert.equal(started[0].body.deadline,clock+25000);assert.equal(started[1].body.deadline,started[0].body.deadline);
+  assert.equal(started[0].body.deadline,clock+45000);assert.equal(started[1].body.deadline,started[0].body.deadline);
   assert.equal(started[0].body.current.id,ascensionEdition(date,bank)[0].id);
   assert(!('answers' in started[0].body.current));assert(!('sources' in started[0].body.current));
   clock+=4000;
@@ -161,7 +161,7 @@ try{
     await firstProcess('resume',{action:'estado'});
     const active=await firstProcess('resume',{action:'empezar',date,game:0,round:0});
     const secondProcess=createAscension({store:fileAscension(savedFile),bank,now:()=>localClock});
-    localClock+=24000;
+    localClock+=44000;
     const afterReload=await secondProcess('resume',{action:'estado'});
     assert.equal(afterReload.body.phase,'question');assert.equal(afterReload.body.deadline,active.body.deadline);
     localClock+=1000;

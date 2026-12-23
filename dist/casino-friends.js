@@ -1,10 +1,14 @@
 // Presencia y mesa compartida de Texas Hold'em. El servidor reparte, guarda las cartas de cada uno, lleva los
 // turnos y liquida el bote; aquí solo se enseña la mesa y se envían las jugadas. Por el mismo camino van el chat
 // y los gestos: cada latido lleva el último gesto y trae los mensajes de los amigos.
-import {pokerTable,pokerActions} from './casino-tables.js';
+import {pokerTable,pokerActions,runClocks} from './casino-tables.js';
+import {casinoSound as sfx} from './casino-sound.js';
 
 export function casinoFriends({panel,shell,onPresence,position,closeSalon,onChat,onNotice}){
   let enabled=false,active=false,working=false,state=null,error='',raise=0,turnKey='',signature='',epoch=0,timer,flight,receivedAt=0;
+  // Reloj del turno: cuándo se acaba (en tiempo de este navegador), cuánto dura y el último segundo que sonó.
+  let deadline=0,ticker=0,second=0;
+  const turnTime=()=>state?.table?.round?.turnTime||30000;
   // Chat y gestos: el último gesto propio, el número del último mensaje ya enseñado y si es la primera respuesta.
   let act=null,heard=0,first=true;
   const escape=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -36,13 +40,13 @@ export function casinoFriends({panel,shell,onPresence,position,closeSalon,onChat
     const stand=button('stand','Levantarme');
     // La última mano se sigue viendo hasta que se reparte la siguiente; quien acaba de llegar ve los asientos.
     if(round&&(live||mine>=0)){
-      const list=round.seats.map((seat,i)=>({...seat,button:i===round.button,turn:i===round.turn,allin:seat.allin&&live,
+      const list=round.seats.map((seat,i)=>({...seat,bet:live?seat.bet:0,button:i===round.button,turn:i===round.turn,clock:live&&i===round.turn,allin:seat.allin&&live,
         cards:seat.cards||(seat.folded&&!live?undefined:null)}));
       const at=Math.max(0,mine),turn=round.seats[round.turn];
       return {seats:[...list.slice(at),...list.slice(0,at)],board:round.board,pot:live?round.pot:0,
         say:!live?'Mano terminada':round.turn===mine?'Tú hablas':`Habla ${turn?.name||''}`,
-        mine:live?`Tiempo para jugar <strong data-casino-clock></strong>`:'',
-        bar:round.legal?pokerActions(round.legal,raise,big)
+        mine:live&&round.turn!==mine?`A ${escape(turn?.name||'')} le quedan <strong><span data-clock-text></span> s</strong>`:'',
+        bar:round.legal?pokerActions(round.legal,raise,big,{pot:round.pot,current:Math.max(0,...round.seats.map(seat=>seat.bet||0)),stack:round.seats[mine]?.stack,clock:true})
           :live?`<div class="stage-actions"><p class="pk-wait">${mine>=0&&!round.seats[mine].folded?`Habla ${escape(turn?.name||'')}…`:'Esperando a la siguiente mano.'}</p>${stand}</div>`
           :balance+actions(button('ready',me?.ready?'Cancelar listo':'Listo para otra mano',!me?.ready&&coins<big,'casino-play'),
             host?button('deal','Repartir',seats.length<2||seats.some(seat=>!seat.ready)):'',stand)};
@@ -69,16 +73,42 @@ export function casinoFriends({panel,shell,onPresence,position,closeSalon,onChat
       (replacement||panel.querySelector('[data-casino-leave]'))?.focus({preventScroll:true});
     }
   }
+  // Barras y segundos del turno. Con el turno propio, los últimos cinco segundos suenan.
   function updateClock(){
-    const clock=active&&panel.querySelector('[data-casino-clock]');
-    if(clock)clock.textContent=Math.max(0,Math.ceil((state.table.round.ends-state.serverTime-(performance.now()-receivedAt))/1000))+' s';
+    const round=state?.table?.round;
+    if(!active||!round||round.stage==='done'||round.turn===null||!deadline)return;
+    runClocks(panel,deadline,turnTime());
+    const left=Math.ceil((deadline-performance.now())/1000);
+    if(round.legal&&left!==second&&left>0&&left<=5)sfx.tick(left<=3);
+    second=left;
+  }
+  // Los sonidos de la mesa salen de comparar lo que había con lo que llega: reparto, cartas comunes, la jugada de
+  // quien tenía el turno, tu turno y quién se lleva el bote. Si entre dos latidos pasan varias jugadas, suena la última.
+  function cue(before,after){
+    if(!after)return;
+    if(!before||before.id!==after.id){if(after.stage!=='done'){sfx.chips(10);sfx.deal(after.seats.length)}return}
+    if(after.board.length>before.board.length)setTimeout(()=>sfx.board(after.board.length-before.board.length),300);
+    const who=before.turn,was=before.seats[who],now=after.seats[who];
+    if(who!==null&&was&&now&&(who!==after.turn||before.stage!==after.stage)){
+      if(now.folded&&!was.folded)sfx.fold();
+      else if(now.allin&&!was.allin)sfx.allIn();
+      else if(now.stack<was.stack)sfx[after.board.length===before.board.length&&now.bet>Math.max(...before.seats.map(seat=>seat.bet||0))?'raise':'call']();
+      else sfx.check();
+    }
+    if(after.legal&&!before.legal)sfx.turn();
+    if(after.stage==='done'&&before.stage!=='done'){
+      const me=after.seats.findIndex(seat=>seat.mine);
+      setTimeout(()=>me>=0&&after.seats[me].won>0?sfx.win():sfx.gather(),450);
+    }
   }
   function update(data){
     receivedAt=performance.now();
+    if(active)cue(state?.table?.round,data.table?.round);
     state=data;
     // La cantidad elegida para subir solo vale para el turno en que se eligió.
     const round=data.table?.round,key=round?`${round.id}:${round.stage}:${round.turn}`:'';
-    if(key!==turnKey){turnKey=key;raise=0}
+    if(key!==turnKey){turnKey=key;raise=0;second=0}
+    deadline=round&&round.ends?receivedAt+round.ends-data.serverTime:0;
     onPresence(data.players,data.table?.seat??null);
     // Mensajes nuevos de los amigos. Los que ya estaban al entrar, o los viejos, van al registro sin bocadillo.
     for(const message of data.chat||[]){
@@ -154,7 +184,8 @@ export function casinoFriends({panel,shell,onPresence,position,closeSalon,onChat
     else if(action==='stand'||action==='create')send(action);
   }
   return {
-    open(){active=true;signature='';render()},hide(){active=false},stop,click,raise(to){raise=to},
+    open(){active=true;signature='';render();clearInterval(ticker);ticker=setInterval(updateClock,250)},
+    hide(){active=false;clearInterval(ticker)},stop,click,raise(to){raise=to},
     // Un gesto o un salto: sale con el siguiente latido, que se adelanta para que los amigos lo vean pronto.
     act(value){act=value;if(enabled)pulse()},
     // Un mensaje para los amigos. Devuelve false si el Salón compartido no está abierto.

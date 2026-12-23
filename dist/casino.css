@@ -57,9 +57,55 @@
 .casino-identity { padding: 5px clamp(8px, 3vw, 25px); }
 .casino-identity h2 { margin: 0; font-size: clamp(1.15rem, 3vw, 2.1rem); }
 .casino-identity span, .casino-coin { color: #ffdb70; }
-.casino-wallet { justify-self: end; padding: 7px 12px; text-align: right; }
-.casino-wallet b { display: block; font-size: 1.15rem; }
-.casino-wallet small { display: block; color: #e0e2ec; font-size: .72rem; max-width: 16ch; }
+/* Saldo (casino.js, showWallet): el monedero arriba, lo que está en juego en la mesa debajo y, al pie, cuánto se puede
+   perder aún hoy con una barra. Al lado, el altavoz. */
+.casino-corner { position: relative; justify-self: end; display: flex; align-items: flex-start; gap: 6px; }
+.casino-sound {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid #ffffff32;
+  border-radius: 14px;
+  background: #202436f5;
+  color: #fffdf7;
+  box-shadow: 0 5px 18px #11132080;
+}
+.casino-sound:hover { background: #343951; }
+.casino-sound svg { width: 21px; height: 21px; }
+.casino-sound[aria-pressed="true"] .casino-sound-off, .casino-sound[aria-pressed="false"] .casino-sound-on { display: none; }
+.casino-sound[aria-pressed="false"] { color: #b9bccb; }
+.casino-wallet { display: grid; gap: 4px; min-width: 196px; padding: 9px 13px 8px; font-variant-numeric: tabular-nums; }
+.casino-wallet p { margin: 0; }
+.cw-main, .cw-row { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; white-space: nowrap; }
+.cw-main > span { color: #cfd3e6; font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.cw-main > span small { font-weight: 400; letter-spacing: 0; text-transform: none; }
+.cw-main b { font-size: 1.4rem; line-height: 1.1; }
+.cw-row { padding-top: 4px; border-top: 1px dashed #ffffff2e; font-size: .84rem; }
+.cw-row span { color: #e0e2ec; }
+.cw-row b { color: #ffdb70; }
+.cw-limit { display: grid; gap: 3px; margin-top: 2px; }
+.cw-limit small { color: #b9bccb; font-size: .68rem; }
+.cw-limit.is-out small { color: #ffa797; }
+.cw-meter { position: relative; height: 5px; overflow: hidden; border-radius: 99px; background: #9bddb0; }
+.cw-meter::after { content: ""; position: absolute; inset: 0 0 0 auto; width: calc(var(--used, 0) * 100%); background: #ff6548; }
+.cw-delta {
+  position: absolute;
+  right: 12px;
+  top: calc(100% + 6px);
+  margin: 0;
+  padding: 3px 12px;
+  border: 2px solid #1b1f27;
+  border-radius: 99px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  pointer-events: none;
+  animation: cw-delta 1.9s ease-out forwards;
+}
+.cw-delta.is-win { background: #9bddb0; color: #12301f; }
+.cw-delta.is-loss { background: #ffa797; color: #3a1210; }
+@keyframes cw-delta { 0% { opacity: 0; transform: translateY(-8px) scale(.8); } 12% { opacity: 1; transform: none; } 75% { opacity: 1; } to { opacity: 0; transform: translateY(10px); } }
 .casino-fallback {
   position: absolute;
   inset: 35% 12px auto;
@@ -111,6 +157,7 @@
 }
 .casino.is-playing .casino-presence { visibility: hidden; }
 .casino.is-social .casino-wallet { visibility: hidden; }
+.casino.is-social .casino-corner { padding-left: 0; }
 .casino.is-seated :is(.casino-keys, #casino-stick) { visibility: hidden; }
 .casino-shared-error { margin: 0; flex-basis: 100%; text-align: center; color: #ffa797; font-size: .85rem; }
 .casino-shared-error:empty { display: none; }
@@ -215,7 +262,7 @@
   align-items: center;
   gap: 12px;
   min-height: 62px;
-  padding: max(14px, env(safe-area-inset-top)) clamp(140px, 24vw, 230px) 6px clamp(10px, 3vw, 30px);
+  padding: max(14px, env(safe-area-inset-top)) clamp(150px, 30vw, 290px) 6px clamp(10px, 3vw, 30px);
 }
 .stage-head h3 { margin: 0; font-size: clamp(1.1rem, 2.6vw, 1.7rem); }
 .stage-head p { margin: 2px 0 0; font-size: .76rem; color: #dcd5e6; }
@@ -528,16 +575,32 @@
 .pc.is-red { color: #c8322f; }
 .pc.is-back { background: repeating-linear-gradient(135deg, #b3362f 0 5px, #d8554a 5px 10px); }
 .pc.is-empty { border: 2px dashed #ffffff45; background: #ffffff12; box-shadow: none; }
-.pk-pot { margin: 0; padding: 3px 14px; border-radius: 99px; background: #0007; font-size: .86rem; }
+/* El bote, en el centro del tapete, con su montón de fichas. */
+.pk-pot { display: flex; align-items: center; gap: 8px; margin: 0; padding: 4px 16px 4px 8px; border: 2px solid #ffdb7080; border-radius: 99px; background: #0b1f17d9; font-size: .8rem; box-shadow: 0 3px 10px #0006; }
+.pk-pot > span { color: #cfe8da; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.pk-pot b { color: #ffdb70; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.pk-pot .casino-coin { color: inherit; }
+/* Un montón de tres fichas de colores, para el bote y lo apostado por cada jugador. */
+.pk-stack { position: relative; display: inline-block; flex: none; width: 18px; height: 20px; }
+.pk-stack i { position: absolute; left: 0; width: 18px; height: 7px; border: 1.5px solid #1b1f27; border-radius: 50%; background: #d8402f; box-shadow: inset 0 -2px #0004; }
+.pk-stack i:nth-child(1) { bottom: 0; background: #2f6fd0; }
+.pk-stack i:nth-child(2) { bottom: 5px; background: #2f9d63; }
+.pk-stack i:nth-child(3) { bottom: 10px; }
 .pk-center { max-width: min(48ch, 74%); padding: 8px 14px; border-radius: 14px; background: #0f2a20d9; font-size: .86rem; text-align: center; }
 .pk-center p { margin: 3px 0; }
+.pk-center .pk-buyin { color: #cfe8da; font-size: .8rem; }
+.pk-center .pk-buyin b { color: #ffdb70; }
 .pk-seat { position: absolute; z-index: 2; translate: -50% -50%; display: grid; justify-items: center; gap: 3px; width: max-content; }
 .pk-seat.at-me { left: 50%; top: 100%; }
 .pk-seat.at-l { left: 4%; top: 54%; }
 .pk-seat.at-r { left: 96%; top: 54%; }
 .pk-seat.at-tl { left: 20%; top: 5%; }
 .pk-seat.at-tr { left: 80%; top: 5%; }
-.pk-plate { display: flex; align-items: center; gap: 7px; padding: 3px 13px 3px 3px; border: 2px solid #ffffff45; border-radius: 99px; background: #202436; font-size: .78rem; line-height: 1.2; }
+.pk-plate { position: relative; display: flex; align-items: center; gap: 7px; padding: 3px 13px 3px 3px; border: 2px solid #ffffff45; border-radius: 99px; background: #202436; font-size: .78rem; line-height: 1.2; }
+/* Reloj del turno (casino-tables.js, runClocks): una barra que se vacía y pasa de verde a amarillo y a rojo. */
+.pk-clock { position: absolute; left: 16px; right: 16px; bottom: -7px; height: 5px; overflow: hidden; border-radius: 99px; background: #0009; }
+:is(.pk-clock, .pk-turn-clock [data-clock])::after { content: ""; position: absolute; inset: 0; transform-origin: left; background: #9bddb0; animation: pk-clock var(--total, 20s) linear var(--delay, 0s) both; }
+@keyframes pk-clock { 0% { transform: scaleX(1); background: #9bddb0; } 55% { background: #ffdb70; } 80% { background: #ff8a6c; } to { transform: scaleX(0); background: #ff6548; } }
 .pk-plate b { display: block; }
 .pk-plate span { color: #ffdb70; }
 .pk-avatar { display: block; flex: none; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background: #efe7d4; }
@@ -549,8 +612,7 @@
 .pk-seat.is-winner .pk-plate { background: #23805a; border-color: #ffdb70; }
 .pk-note { margin: 0; padding: 1px 8px; border-radius: 8px; background: #fffdf7; color: #1b1f27; font-size: .72rem; font-weight: 700; }
 .pk-button { display: inline-grid; place-items: center; width: 17px; height: 17px; margin-left: 3px; border-radius: 50%; background: #fffdf7; color: #1b1f27; font-size: .62rem; text-decoration: none; }
-.pk-bet { position: absolute; display: flex; align-items: center; gap: 4px; font-size: .8rem; font-weight: 800; white-space: nowrap; text-shadow: 0 1px 2px #000; }
-.pk-bet .rt-chip { position: static; translate: none; min-width: 16px; height: 16px; }
+.pk-bet { position: absolute; display: flex; align-items: center; gap: 5px; padding: 2px 9px 2px 4px; border-radius: 99px; background: #0b1f17d9; color: #ffdb70; font-size: .85rem; font-weight: 800; white-space: nowrap; box-shadow: 0 2px 6px #0007; }
 .at-me .pk-bet { bottom: calc(100% + 6px); }
 .at-l .pk-bet { left: calc(100% + 8px); top: 40%; }
 .at-r .pk-bet { right: calc(100% + 8px); top: 40%; }
@@ -560,6 +622,23 @@
 .pk-wait { margin: 0; color: #dcd5e6; }
 .pk-raise { display: flex; align-items: center; }
 .pk-raise input { width: clamp(110px, 22vw, 240px); accent-color: #ff8a6c; }
+/* Barra de tu turno: el reloj, tus fichas y lo que cuesta seguir; debajo, las cantidades rápidas para subir. */
+.pk-turn { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 16px; flex-basis: 100%; }
+.pk-turn p { margin: 0; }
+.pk-turn-clock { position: relative; display: flex; align-items: baseline; gap: 8px; padding: 3px 12px 7px; border-radius: 10px; background: #2a2e42; font-variant-numeric: tabular-nums; }
+.pk-turn-clock > span { color: #cfd3e6; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.pk-turn-clock b { min-width: 3ch; font-size: 1.1rem; }
+.pk-turn-clock [data-clock] { position: absolute; left: 8px; right: 8px; bottom: 3px; height: 3px; overflow: hidden; border-radius: 99px; background: #0009; }
+.pk-turn-clock.is-hurry { background: #5a2430; animation: pk-hurry .5s ease-in-out infinite alternate; }
+.pk-turn-clock.is-hurry b { color: #ffa797; }
+@keyframes pk-hurry { to { box-shadow: 0 0 0 3px #ff654866; } }
+.pk-facts { font-size: .88rem; color: #e0e2ec; }
+.pk-facts b { color: #ffdb70; white-space: nowrap; }
+.pk-facts .casino-coin { color: inherit; }
+.casino-play b { font-variant-numeric: tabular-nums; }
+.pk-sizes { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; flex-basis: 100%; }
+.pk-size { min-height: 30px; padding: 3px 12px; border: 1px solid #ffffff40; border-radius: 99px; background: #2a2e42; color: #fffdf7; font-size: .8rem; font-weight: 700; }
+.pk-size:hover { background: #454c68; }
 
 /* ---------- Mesas dentro de la sala: la cámara se acerca y encima van el tapete y los botones ---------- */
 .casino-stage.is-world { background: linear-gradient(#15131fc4 0, #15131f00 120px, #15131f00 40%, #15131fb8 72%, #15131ff0 100%); }
@@ -589,8 +668,16 @@
 .casino .casino-play.is-cash { min-width: 230px; background: #9bddb0; }
 
 @media (max-width: 760px) {
+  .casino-wallet { min-width: 0; gap: 3px; padding: 6px 9px; }
+  .cw-main { gap: 8px; }
+  .cw-main > span small, .cw-limit small { display: none; }
+  .cw-main b { font-size: 1.1rem; }
+  .cw-row { gap: 8px; padding-top: 2px; font-size: .74rem; }
+  .casino-sound { width: 36px; height: 36px; border-radius: 12px; }
   .stage-head p { display: none; }
-  .stage-head { min-height: 84px; align-items: flex-start; }
+  .stage-head { min-height: 84px; align-items: flex-start; padding-right: 200px; }
+  .pk-facts { font-size: .8rem; }
+  .pk-sizes { gap: 4px; }
   .stage-head h3 { margin-top: 9px; }
   .rt { height: auto; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); grid-template-rows: auto auto; grid-template-areas: "dealer wheel" "felt felt"; row-gap: 8px; }
   .rt-dealer { height: auto; aspect-ratio: 1 / 1.05; margin-bottom: -20px; justify-content: flex-start; }

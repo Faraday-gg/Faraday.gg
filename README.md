@@ -58,7 +58,7 @@ Para comprobar la herencia, elige Robot en «Todos los modos / ¡Casi casi!» y 
 
 ## Probar Ascensión
 
-Con `node preview-server.mjs`, abre «Ascensión» en la portada o en «Juega» del menú. Son siete categorías y 25 segundos por respuesta. La rareza editorial suma 10, 30, 60, 85 o 100 puntos y el propulsor recorre diez metros por punto. Un hallazgo «1 de un millón» vale 100 puntos y da 1.500 m de vuelo, incluidos 500 de impulso extra. Cada partida combina cuatro categorías familiares, dos de descubrimiento y una difícil, de siete temas distintos. Al menos un turno de descubrimiento cruza dos condiciones verificables. Las erratas claras se aceptan en el primer envío. Si hay varias coincidencias igual de cercanas, puedes reintentar mientras quede tiempo. Después de cada respuesta puedes descubrir ejemplos de otros niveles y consultar las fuentes.
+Con `node preview-server.mjs`, abre «Ascensión» en la portada o en «Juega» del menú. Son siete categorías y 45 segundos por respuesta. La rareza editorial suma 10, 30, 60, 85 o 100 puntos y el propulsor recorre diez metros por punto. Un hallazgo «1 de un millón» vale 100 puntos y da 1.500 m de vuelo, incluidos 500 de impulso extra. Cada partida combina cuatro categorías familiares, dos de descubrimiento y una difícil, de siete temas distintos. Al menos un turno de descubrimiento cruza dos condiciones verificables. Las erratas claras se aceptan en el primer envío. Si hay varias coincidencias igual de cercanas, puedes reintentar mientras quede tiempo. Después de cada respuesta puedes descubrir ejemplos de otros niveles y consultar las fuentes.
 
 El vuelo llena la ventana desde la plataforma hasta el espacio. El avatar lleva un propulsor y la tarjeta permanece legible a su lado en escritorio y debajo en móvil. El sonido distingue la fuerza del vuelo y las rarezas. Puedes seguir a la pregunta siguiente durante el vuelo, saltarlo o repetirlo. Con movimiento reducido, ves directamente la posición alcanzada.
 
@@ -83,6 +83,16 @@ El reto extra conserva el avatar, preguntas y explicaciones; no modifica el resu
 Con el mismo servidor local, abre «Traza la tendencia» en la portada o en «Juega» del menú lateral. El aviso «Dibuja el resto» marca el tramo pendiente. Arrastra el punto amarillo para empezar o reanudar el dibujo. La lectura junto al punto muestra periodo subrayado, estimación y unidad; una banda destaca la columna activa. El trazo amortigua el temblor fino del ratón sin impedir giros deliberados. Agarra la línea para ajustarla o usa el editor por fecha. Al revelar se dibuja primero el dato real y luego todos los trazos de los demás a la vez. Si todavía no hay otras respuestas se muestran 200 ejemplos marcados como simulados. Al terminar la diaria o cualquier partida extra, «Ver anuncio de prueba y jugar» desbloquea otras tres gráficas. La oferta de Faraday Plus destaca las partidas sin anuncios y mantiene visible la alternativa gratuita. Con cuenta, el resumen recoge entre 10 y 35 faradios por la diaria y, desde 2.700 puntos, un cofre Chispa como máximo por semana.
 
 Ejecuta `node tests/premios-traza.test.mjs` para comprobar los premios y sus reintentos. `node scripts/simular-traza.mjs` compara su efecto en la economía con escenarios sintéticos. Ejecuta `node tests/tendencias.test.mjs` para verificar las 108 gráficas de la rotación, los límites de pendiente, las partidas extra y las comparaciones. Las cuatro migraciones de [Traza la tendencia](docs/base-de-datos.md#traza-la-tendencia) están aplicadas y su API de Vercel responde correctamente.
+
+## Probar el mercado
+
+En local no hay inicio de sesión, así que con `node preview-server.mjs` el mercado solo pide entrar. Para verlo lleno, arranca el mercado de demostración:
+
+```sh
+node scripts/mercado-demo.mjs
+```
+
+Abre <http://localhost:4600> y, en el menú, «Mercado». Cada puerto, del 4600 al 4607, es una cuenta inventada distinta: Demo (lo tiene todo), Nico (nivel 6, aún no puede vender), Sergio (le han superado una puja), Carmen (nivel 4, sin artículos), Dani (mucho saldo y tres unidades), Lucía (dos unidades y casi sin saldo), Marta (una unidad) y Hugo (una de cada artículo). Los demás jugadores son de guion: superan tu puja medio minuto después, compran lo que anuncias a un precio razonable, aceptan tu oferta si es la más alta y, en Intercambios, «Vega» espera con el código `FARA22`. Todo vive en una carpeta temporal que se crea de cero al arrancar: no toca `runtime/` ni Supabase. `node tests/mercado.test.mjs`, `node tests/ordenes.test.mjs`, `node tests/intercambios.test.mjs` y `node tests/vitrina.test.mjs` comprueban las reglas del servidor ([decisión 0142](docs/decisiones/0142-mercado-rediseno.md)).
 
 ## Despliegue: Vercel y Supabase
 

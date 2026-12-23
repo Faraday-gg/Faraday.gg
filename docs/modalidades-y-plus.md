@@ -56,7 +56,7 @@ Prueba siempre primer anuncio, siguiente largo, cancelación, reintento sin dupl
 
 ## Anuncios laterales
 
-Las dos columnas de anuncios a los lados del juego (`dist/side-ads.js`, [decisión 0140](decisiones/0140-anuncios-laterales.md)) son ajenas a las modalidades. No son una continuación, no dan recompensa y no cuentan para ningún cupo. Solo salen en escritorio ancho y nunca en las vistas inmersivas ni durante un duelo en curso. Los suscriptores Plus no las ven.
+Las dos columnas de anuncios a los lados del juego (`dist/side-ads.js`, [decisión 0143](decisiones/0143-anuncios-laterales.md)) son ajenas a las modalidades. No son una continuación, no dan recompensa y no cuentan para ningún cupo. Solo salen en escritorio ancho y nunca en las vistas inmersivas ni durante un duelo en curso. Los suscriptores Plus no las ven.
 
 Una modalidad nueva no añade anuncios dentro de sus rondas ni junto a sus controles. Si tiene una vista inmersiva o a pantalla completa, debe quedar fuera de las columnas igual que el casino, Ascensión, Archivo Vivo y Traza: revisa cómo lo decide `dist/side-ads.js` y compruébalo en escritorio ancho.
 

@@ -1,4 +1,4 @@
-# 0140. Anuncios laterales tipo periódico con Google AdSense, no personalizados y solo en escritorio ancho
+# 0143. Anuncios laterales tipo periódico con Google AdSense, no personalizados y solo en escritorio ancho
 
 - **Estado:** implementada en la rama `feat/anuncios-laterales` en modo simulado. Los anuncios reales se activan sin tocar código cuando haya dominio propio, cuenta de AdSense y variables en Vercel (Production). Hoy no hay cuenta de AdSense ni variables puestas.
 - **Fecha:** 2026-12-02
