@@ -39,6 +39,7 @@ Datos de referencia para todo el equipo (Luis y Álvaro). Aquí solo van identif
 | Preview de `preprod` | <https://faraday-gg-git-preprod-faraday-game.vercel.app>, que se actualiza con cada merge en `preprod`. Abierta sin iniciar sesión, como el resto de despliegues ([decisión 0007](docs/decisiones/0007-preview-de-vercel-sin-login.md)). |
 | Funciones y variables | Región `fra1` (Frankfurt), según `vercel.json`. Variables en Production y Preview: `SUPABASE_URL` y `SUPABASE_SECRET_KEY` (tipo *Secret*: su valor no se puede volver a leer en el panel). Ver [Despliegue](#despliegue-vercel-y-supabase). |
 | Stripe (cobro de la suscripción) | **Sin cuenta todavía.** El código está en `lib/stripe.mjs` ([decisión 0077](docs/decisiones/0077-cobro-con-stripe.md)). Necesita, solo en Production, las variables `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` y `STRIPE_PRICE_ID` y `STRIPE_PRICE_ID_YEAR` para el plan anual ([decisión 0139](docs/decisiones/0139-plus-mensual-y-anual.md); sin ella solo se contrata el mensual), y un destino de avisos en Stripe que apunte a `/api/stripe`. Sin ellas la suscripción no se puede contratar y todo lo demás funciona. No se ponen en Preview: comparte la base de datos con producción. |
+| Google AdSense (anuncios laterales) | **Sin cuenta todavía**, y sin dominio propio aprobado. El código está en `lib/publicidad.mjs` y `dist/side-ads.js` ([decisión 0143](docs/decisiones/0143-anuncios-laterales.md)); hoy las columnas son simuladas. Necesita, **solo en Production**, `ADSENSE_CLIENT` (`ca-pub-` y 16 cifras), `ADSENSE_SLOT_LEFT` y `ADSENSE_SLOT_RIGHT`. Con `ADSENSE_CLIENT`, `/ads.txt` sirve la línea de Google; sin ella da 404. `ADS_DISABLED` (`1` o `true`) quita las columnas. No se ponen en Preview: comparte la base de datos con producción y no es el dominio aprobado. Pasos para activarlo: [docs/anuncios-activacion.md](docs/anuncios-activacion.md). |
 
 ### Un solo entorno de Supabase
 
@@ -86,6 +87,7 @@ dist/                    Web pública: HTML, CSS, JavaScript, JSON e imágenes
   medals.css             Estilos de las medallas (dibujo en CSS), la vitrina, la pestaña «Medallas», el aviso y la ceremonia
   pistas.js, pistas.css  Pistas: una por pregunta del reto, pagando faradios o viendo un anuncio; entre qué potencias de 10 está la respuesta y por dónde empezar (decisión 0039)
   ads.js                 Anuncios con recompensa: de momento un anuncio simulado con cuenta atrás; aquí se integrarán los reales (decisión 0039)
+  side-ads.js, side-ads.css  Anuncios laterales en escritorio ancho: simulados o de Google AdSense no personalizados, según /api/publicidad; fuera de rondas, vistas inmersivas y Plus (decisión 0143)
   chests.js              Cofres: los seis que hay, probabilidades y sorteo (decisiones 0027 y 0036)
   chest-open.js          Apertura de un cofre: animación, partículas, cartas y sonido
   chest.css              Estilos de los cofres y de su apertura
@@ -112,6 +114,7 @@ lib/archivo-vivo.mjs     Partida fotográfica, rotación, continuación y reanud
 lib/ascension-store.mjs  Persistencia local y Supabase con versión optimista
 content/ascension.json   Banco privado de 66 categorías y 3.711 respuestas, fuentes y rareza editorial
 lib/continuaciones.mjs   Recibos, contadores por modalidad/día y retos extra de práctica (POST /api/continuacion)
+lib/publicidad.mjs       Anuncios laterales: proveedor según entorno y variables (GET /api/publicidad) y contenido de /ads.txt (decisión 0143)
 lib/tendencias.mjs       Edición diaria y puntuación de Traza la tendencia
 content/tendencias*.json Banco vigente de 108 gráficas y bancos anteriores para partidas iniciadas
 lib/api.mjs              Lógica de la API (Request → Response), compartida

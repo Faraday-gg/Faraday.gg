@@ -1,0 +1,26 @@
+/* Anuncios laterales (dist/side-ads.js). Columnas fijas a cada lado; el tamaño del hueco se reserva antes de que
+   llegue el anuncio para que nada salte. Encima de las pantallas de juego (z-index 100-107) y debajo de la página
+   de Plus (110) y del menú (115); de todos modos, side-ads.js las oculta con cualquiera de ellos abierto. */
+.side-ad{position:fixed;z-index:108;display:grid;justify-items:center;gap:6px;width:calc(var(--side-ad-w,160px) + 16px);
+  padding:6px 8px 4px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);
+  box-shadow:0 18px 40px -26px #20263066;font:400 12px/1.3 var(--font);box-sizing:border-box}
+.side-ad[hidden]{display:none!important}
+.side-ad-label{margin:0;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.side-ad-slot{width:var(--side-ad-w,160px);height:var(--side-ad-h,600px);overflow:hidden;border-radius:8px;contain:strict}
+.side-ad-slot ins.adsbygoogle{display:inline-block;vertical-align:top}
+.side-ad-mock{display:grid;place-items:center;align-content:center;gap:10px;width:100%;height:100%;padding:16px;box-sizing:border-box;
+  text-align:center;border-radius:8px;background:repeating-linear-gradient(-45deg,#ece6d8 0 14px,#e4ddcc 14px 28px);box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink)}
+.side-ad-mock b{font:700 17px/1.15 var(--display);letter-spacing:-.03em}
+.side-ad-mock small{font-size:11px;line-height:1.4;color:#4d5359}
+.side-ad-mock .side-ad-format{font-variant-numeric:tabular-nums;opacity:.8}
+.side-ad-mark{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--coral);color:var(--ink);font:700 26px/1 var(--display)}
+.side-ad-plus{min-height:24px;padding:2px 6px;border:0;border-radius:6px;background:transparent;color:var(--muted);font:700 11px/1.2 var(--font);
+  text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.side-ad-plus:hover{color:var(--ink)}
+.side-ad-plus:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.side-ad{animation:side-ad-in .25s ease-out both}}
+@keyframes side-ad-in{from{opacity:0}to{opacity:1}}
+/* Nunca en móvil ni tableta, aunque el script fallara al medir. */
+@media (max-width:1199px),(hover:none),(pointer:coarse){.side-ad{display:none!important}}
+/* Enlace del pie para reabrir el consentimiento de Google: solo con AdSense (lo muestra side-ads.js). */
+[data-privacy-choices][hidden]{display:none!important}

@@ -4,6 +4,7 @@ import path from 'node:path';
 import {createApi} from './lib/api.mjs';
 import {fileStore,supabaseStore} from './lib/stores.mjs';
 import {createAuth} from './lib/auth.mjs';
+import {adsConfig,adsTxt} from './lib/publicidad.mjs';
 
 // Con SUPABASE_URL y SUPABASE_SECRET_KEY usa Supabase; si no, el archivo local de siempre.
 const store=process.env.SUPABASE_URL&&process.env.SUPABASE_SECRET_KEY
@@ -13,13 +14,17 @@ const store=process.env.SUPABASE_URL&&process.env.SUPABASE_SECRET_KEY
 // El cobro de la suscripción con Stripe (decisión 0077): solo si están sus variables en .env (claves de prueba).
 const {createStripe}=await import('./lib/stripe.mjs');
 const stripe=createStripe({secret:process.env.STRIPE_SECRET_KEY,webhookSecret:process.env.STRIPE_WEBHOOK_SECRET,price:process.env.STRIPE_PRICE_ID,priceYear:process.env.STRIPE_PRICE_ID_YEAR});
-const api=createApi({store,stripe,trendScope:'preview',auth:createAuth({url:process.env.SUPABASE_URL,key:process.env.SUPABASE_SECRET_KEY})});
+// Anuncios laterales (lib/publicidad.mjs): en local, simulados. Con ADS_FORCE_PRODUCTION=1 en .env se prueba el modo AdSense
+// (si además están ADSENSE_CLIENT, ADSENSE_SLOT_LEFT y ADSENSE_SLOT_RIGHT); solo para probar, nunca en Vercel.
+const adsEnv={...process.env,production:process.env.ADS_FORCE_PRODUCTION==='1'},ads=adsConfig(adsEnv),adsText=adsTxt(adsEnv);
+const api=createApi({store,stripe,ads,adsText,trendScope:'preview',auth:createAuth({url:process.env.SUPABASE_URL,key:process.env.SUPABASE_SECRET_KEY})});
 const root=path.resolve('dist');
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.jpg':'image/jpeg'};
 const server=http.createServer(async(req,res)=>{
   try{
     const url=new URL(req.url,`http://${req.headers.host||'localhost'}`);
-    if(url.pathname==='/daily-content.js'||url.pathname==='/api'||url.pathname.startsWith('/api/')){
+    // /ads.txt también lo responde la API (lib/publicidad.mjs), como en Vercel.
+    if(url.pathname==='/daily-content.js'||url.pathname==='/ads.txt'||url.pathname==='/api'||url.pathname.startsWith('/api/')){
       let body;
       if(req.method!=='GET'&&req.method!=='HEAD'){
         // /api/progreso guarda el progreso entero del jugador con cuenta (decisión 0052): admite más tamaño.

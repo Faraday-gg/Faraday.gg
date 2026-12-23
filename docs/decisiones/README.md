@@ -146,6 +146,7 @@ Registro de decisiones tomadas. Cada una en un archivo numerado `NNNN-titulo-bre
 | [0140](0140-ascension-45-segundos.md) | Ascensión pasa de 25 a 45 s por respuesta, en la partida individual y en el duelo | Aceptada | 2026-12-02 |
 | [0141](0141-salon-saldo-sonidos-y-reloj.md) | Salón: panel de saldo con lo que está en juego, sonidos de fichas y cartas, y reloj de 20 s por jugada en el póker | Prototipo para revisión | 2026-12-02 |
 | [0142](0142-mercado-rediseno.md) | Mercado rehecho para que se entienda a la primera: palabras fijas, cinco secciones, «Tú recibes», hojas de confirmar con el total a la vista y avisos que no mueven la página; probado con siete usuarios simulados | Prototipo para revisión | 2026-12-04 |
+| [0143](0143-anuncios-laterales.md) | Anuncios laterales tipo periódico con Google AdSense: no personalizados, solo en escritorio ancho, fuera de rondas y vistas inmersivas, sin anuncios para Plus; consentimiento con la CMP de Google | Implementada en modo simulado (AdSense sin activar) | 2026-12-02 |
 
 ## Plantilla
 
