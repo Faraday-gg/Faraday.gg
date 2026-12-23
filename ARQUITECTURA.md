@@ -74,6 +74,7 @@ dist/                    Web pública: HTML, CSS, JavaScript, JSON e imágenes
   progress.js            Nivel, faradios, racha, misiones, cofres, contador «Casi casi», cifras de las medallas y perfil con armario, tienda y vitrina (decisiones 0024, 0027, 0030 y 0035)
   medals.js              Medallas e insignias: catálogo, regla, dibujo, aviso y ceremonia (decisión 0035)
   medals.css             Estilos de las medallas (dibujo en CSS), la vitrina, la pestaña «Medallas», el aviso y la ceremonia
+  golden.js, golden.css  Preguntas doradas: pantalla del reto, reintento tras 2 anuncios, cobro del cofre, música épica y locura del avatar (decisión 0080)
   pistas.js, pistas.css  Pistas: una por pregunta del reto, pagando faradios o viendo un anuncio; entre qué potencias de 10 está la respuesta y por dónde empezar (decisión 0039)
   ads.js                 Anuncios con recompensa: de momento un anuncio simulado con cuenta atrás; aquí se integrarán los reales (decisión 0039)
   chests.js              Cofres: los seis que hay, probabilidades y sorteo (decisiones 0027 y 0036)
@@ -89,6 +90,7 @@ dist/                    Web pública: HTML, CSS, JavaScript, JSON e imágenes
   assets/                Fotografías (origen; la web usa las de Supabase Storage) e icono
 lib/api.mjs              Lógica de la API (Request → Response), compartida
 lib/stores.mjs           Almacenes de respuestas: archivo local y Supabase
+lib/doradas.mjs          Preguntas doradas: sorteo estable, corrección en el servidor y billetes firmados del cofre (POST /api/dorada y «cobrar-dorada», decisión 0080)
 lib/duelos.mjs           Duelos 1 vs 1: reglas, reloj y estado de cada duelo (POST /api/duelo)
 lib/ligas.mjs            Ligas de amigos: miembros, clasificación semanal y resumen (POST /api/liga)
 lib/comunidad.mjs        Preguntas de la comunidad y progreso en la cuenta (POST /api/comunidad y /api/progreso)
@@ -98,6 +100,7 @@ vercel.json              Directorio público, región, reescrituras y archivos d
 preview-server.mjs       Servidor HTTP local: estáticos + lib/api.mjs
 content/archivo/         Jornadas del archivo, una por archivo AAAA-MM-DD.json (9 ago – 8 nov 2026)
 content/jornadas/        Jornadas escritas a mano tras el piloto, una por archivo AAAA-MM-DD.json (16 nov – 14 dic 2026, decisión 0046)
+content/doradas.json     Banco de preguntas doradas, de ámbito mundial (decisión 0080)
 content/banco-base.json  Las 21 preguntas del piloto tal como se publicaron, base fija del banco editorial
 content-engine.mjs       Calendario, archivo, piloto y banco editorial posterior al piloto
 lib/publicar.mjs         Publicación incremental de jornadas, preguntas e imágenes en Supabase

@@ -1,0 +1,564 @@
+{
+ "version": 1,
+ "note": "Preguntas doradas: de ámbito mundial, sin relación con España ni con países hispanohablantes. La respuesta solo sale del servidor tras acertar.",
+ "questions": [
+  {
+   "id": "dorada-01",
+   "category": "espacio",
+   "title": "¿A cuántos kilómetros de media está la Luna de la Tierra?",
+   "unit": "km",
+   "answer": 384400,
+   "math": "La distancia media entre los centros de la Tierra y la Luna es de unos 384.400 km.",
+   "referenceExpression": "384400",
+   "assumptions": "Cifra de referencia redondeada: basta con acercarte a menos de 1,2× para llevarte el cofre.",
+   "confidence": "Dato documentado",
+   "sources": [
+    {
+     "title": "Wikipedia · Moon",
+     "url": "https://en.wikipedia.org/wiki/Moon",
+     "fact": "La distancia media entre los centros de la Tierra y la Luna es de unos 384.400 km."
+    }
+   ]
+  },
+  {
+   "id": "dorada-02",
+   "category": "naturaleza",
+   "title": "¿Cuántos metros de profundidad tiene el punto más hondo del océano, el Challenger Deep?",
+   "unit": "metros",
+   "answer": 10935,
+   "math": "El Challenger Deep, en la fosa de las Marianas, mide unos 10.935 m de profundidad.",
+   "referenceExpression": "10935",
+   "assumptions": "Cifra de referencia redondeada: basta con acercarte a menos de 1,2× para llevarte el cofre.",
+   "confidence": "Dato documentado",
+   "sources": [
+    {
+     "title": "Wikipedia · Challenger Deep",
+     "url": "https://en.wikipedia.org/wiki/Challenger_Deep",
+     "fact": "El Challenger Deep, en la fosa de las Marianas, mide unos 10.935 m de profundidad."
+    }
+   ]
+  },
+  {
+   "id": "dorada-03",
+   "category": "lugares",
+   "title": "¿Cuántos kilómetros mide la Gran Muralla china, sumando todos sus tramos, según el estudio oficial de 2012?",
+   "unit": "km",
+   "answer": 21196,
+   "math": "El estudio del gobierno chino de 2012 midió 21.196 km entre muros, trincheras y barreras naturales.",
+   "referenceExpression": "21196",
+   "assumptions": "Cifra de referencia redondeada: basta con acercarte a menos de 1,2× para llevarte el cofre.",
+   "confidence": "Dato documentado",
+   "sources": [
+    {
+     "title": "Wikipedia · Great Wall of China",
+     "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+     "fact": "El estudio del gobierno chino de 2012 midió 21.196 km entre muros, trincheras y barreras naturales."
+    }
+   ]
+  },
+  {
+   "id": "dorada-04",
+   "category": "transporte",
+   "title": "¿Cuántos kilómetros recorre el ferrocarril Transiberiano de Moscú a Vladivostok?",
+   "unit": "km",
+   "answer": 9289,
+   "math": "La línea principal del Transiberiano mide 9.289 km y cruza siete husos horarios.",
+   "referenceExpression": "9289",
+   "assumptions": "Cifra de referencia redondeada: basta con acercarte a menos de 1,2× para llevarte el cofre.",
+   "confidence": "Dato documentado",
+   "sources": [
+    {
+     "title": "Wikipedia · Trans-Siberian Railway",
+     "url": "https://en.wikipedia.org/wiki/Trans-Siberian_Railway",
+     "fact": "La línea principal del Transiberiano mide 9.289 km y cruza siete husos horarios."
+    }
+   ]
+  },
+  {
+   "id": "dorada-05",
+   "category": "naturaleza",
+   "title": "¿Cuántos kilómetros cuadrados de superficie tiene el lago Baikal, en Siberia?",
+   "unit": "km²",
+   "answer": 31722,
+   "math": "El Baikal cubre 31.722 km², más que Bélgica.",
+   "referenceExpression": "31722",
+   "assumptions": "Cifra de referencia redondeada: basta con acercarte a menos de 1,2× para llevarte el cofre.",
+   "confidence": "Dato documentado",
+   "sources": [
+    {
+     "title": "Wikipedia · Lake Baikal",
+     "url": "https://en.wikipedia.org/wiki/Lake_Baikal",
+     "fact": "El Baikal cubre 31.722 km², más que Bélgica."
+    }
+   ]
+  },
+  {
+   "id": "dorada-06",
+   "category": "tecnologia",
+   "title": "¿Cuántos metros de profundidad alcanzó el pozo superprofundo de Kola, en Rusia, el agujero más hondo hecho por humanos?",
+   "unit": "metros",
+   "answer": 12262,
+   "math": "El pozo SG-3 de la península de Kola llegó a 12.262 m en 1989.",
+   "referenceExpression": "12262",
+   "assumptions": "Cifra de referencia redondeada: basta con acercarte a menos de 1,2× para llevarte el cofre.",
+   "confidence": "Dato documentado",
+   "sources": [
+    {
+     "title": "Wikipedia · Kola Superdeep Borehole",
+     "url": "https://en.wikipedia.org/wiki/Kola_Superdeep_Borehole",
+     "fact": "El pozo SG-3 de la península de Kola llegó a 12.262 m en 1989."
+    }
+   ]
+  },
+  {
+   "id": "dorada-07",
+   "category": "espacio",
+   "title": "¿Cuántos kilogramos pesa la Estación Espacial Internacional?",
+   "unit": "kg",
+   "answer": 419725,
+   "math": "La NASA da unas 925.000 libras para la ISS: 419.725 kg.",
+   "referenceExpression": "925000 × 0,4536",
+   "assumptions": "Cifra de referencia redondeada: basta con acercarte a menos de 1,2× para llevarte el cofre.",
+   "confidence": "Dato documentado",
+   "sources": [
+    {
+     "title": "Wikipedia · International Space Station",
+     "url": "https://en.wikipedia.org/wiki/International_Space_Station",
+     "fact": "La NASA da unas 925.000 libras para la ISS: 419.725 kg."
+    }
+   ]
+  },
+  {
+   "id": "dorada-08",
+   "category": "espacio",
+   "title": "¿A cuántos kilómetros por hora viaja la Estación Espacial Internacional en su órbita?",
+   "unit": "km/h",
+   "answer": 28163,
+   "math": "La NASA da unas 17.500 millas por hora: unos 28.160 km/h (da la vuelta a la Tierra cada 90 minutos).",
+   "referenceExpression": "17500 × 1,609",
+   "assumptions": "Cifra de referencia redondeada: basta con acercarte a menos de 1,2× para llevarte el cofre.",
+   "confidence": "Dato documentado",
+   "sources": [
+    {
+     "title": "Wikipedia · International Space Station",
+     "url": "https://en.wikipedia.org/wiki/International_Space_Station",
+     "fact": "La NASA da unas 17.500 millas por hora: unos 28.160 km/h (da la vuelta a la Tierra cada 90 minutos)."
+    }
+   ]
+  },
+  {
+   "id": "dorada-09",
+   "category": "cuerpo",
+   "title": "¿Cuántas neuronas tiene el cerebro humano adulto?",
+   "unit": "neuronas",
+   "answer": 86000000000,
+   "math": "El recuento más citado (Azevedo y otros, 2009) estima unas 86.000 millones de neuronas.",
+   "referenceExpression": "86000000000",
+   "assumptions": "Cifra de referencia redondeada: basta con acercarte a menos de 1,2× para llevarte el cofre.",
+   "confidence": "Dato documentado",
+   "sources": [
+    {
+     "title": "Wikipedia · Human brain",
+     "url": "https://en.wikipedia.org/wiki/Human_brain",
+     "fact": "El recuento más citado (Azevedo y otros, 2009) estima unas 86.000 millones de neuronas."
+    }
+   ]
+  },
+  {
+   "id": "dorada-10",
+   "category": "naturaleza",
+   "title": "¿Cuántos kilómetros cuadrados tiene el desierto del Sáhara?",
+   "unit": "km²",
+   "answer": 9200000,
+   "math": "El Sáhara ocupa unos 9,2 millones de km², casi como China o Estados Unidos.",
+   "referenceExpression": "9200000",
+   "assumptions": "Cifra de referencia redondeada: basta con acercarte a menos de 1,2× para llevarte el cofre.",
+   "confidence": "Dato documentado",
+   "sources": [
+    {
+     "title": "Wikipedia · Sahara",
+     "url": "https://en.wikipedia.org/wiki/Sahara",
+     "fact": "El Sáhara ocupa unos 9,2 millones de km², casi como China o Estados Unidos."
+    }
+   ]
+  },
+  {
+   "id": "dorada-11",
+   "category": "lugares",
+   "title": "¿Cuántos kilómetros cuadrados tiene Groenlandia, la mayor isla del mundo?",
+   "unit": "km²",
+   "answer": 2166086,
+   "math": "Groenlandia mide 2.166.086 km², casi cuatro veces Francia.",
+   "referenceExpression": "2166086",
+   "assumptions": "Cifra de referencia redondeada: basta con acercarte a menos de 1,2× para llevarte el cofre.",
+   "confidence": "Dato documentado",
+   "sources": [
+    {
+     "title": "Wikipedia · Greenland",
+     "url": "https://en.wikipedia.org/wiki/Greenland",
+     "fact": "Groenlandia mide 2.166.086 km², casi cuatro veces Francia."
+    }
+   ]
+  },
+  {
+   "id": "dorada-12",
+   "category": "naturaleza",
+   "title": "¿Cuántos metros de altura tiene el Everest según la medición conjunta de China y Nepal de 2020?",
+   "unit": "metros",
+   "answer": 8848.86,
+   "math": "La medición de 2020 dio 8.848,86 m sobre el nivel del mar.",
+   "referenceExpression": "8848,86",
+   "assumptions": "Cifra de referencia redondeada: basta con acercarte a menos de 1,2× para llevarte el cofre.",
+   "confidence": "Dato documentado",
+   "sources": [
+    {
+     "title": "Wikipedia · Mount Everest",
+     "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+     "fact": "La medición de 2020 dio 8.848,86 m sobre el nivel del mar."
+    }
+   ]
+  },
+  {
+   "id": "dorada-13",
+   "category": "arquitectura",
+   "title": "¿Cuántos metros de altura tiene el Burj Khalifa, en Dubái, el edificio más alto del mundo?",
+   "unit": "metros",
+   "answer": 828,
+   "math": "El Burj Khalifa mide 828 m y tiene 163 plantas.",
+   "referenceExpression": "828",
+   "assumptions": "Cifra de referencia redondeada: basta con acercarte a menos de 1,2× para llevarte el cofre.",
+   "confidence": "Dato documentado",
+   "sources": [
+    {
+     "title": "Wikipedia · Burj Khalifa",
+     "url": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+     "fact": "El Burj Khalifa mide 828 m y tiene 163 plantas."
+    }
+   ]
+  },
+  {
+   "id": "dorada-14",
+   "category": "espacio",
+   "title": "¿Cuántos años tiene la Tierra?",
+   "unit": "años",
+   "answer": 4540000000,
+   "math": "Las dataciones de meteoritos y rocas dan 4.540 millones de años (con un margen de 50 millones).",
+   "referenceExpression": "4540000000",
+   "assumptions": "Cifra de referencia redondeada: basta con acercarte a menos de 1,2× para llevarte el cofre.",
+   "confidence": "Dato documentado",
+   "sources": [
+    {
+     "title": "Wikipedia · Age of Earth",
+     "url": "https://en.wikipedia.org/wiki/Age_of_the_Earth",
+     "fact": "Las dataciones de meteoritos y rocas dan 4.540 millones de años (con un margen de 50 millones)."
+    }
+   ]
+  },
+  {
+   "id": "dorada-15",
+   "category": "espacio",
+   "title": "¿A cuántos kilómetros está la Tierra del Sol, de media?",
+   "unit": "km",
+   "answer": 149597871,
+   "math": "Esa distancia es 1 unidad astronómica: 149.597.871 km.",
+   "referenceExpression": "149597871",
+   "assumptions": "Cifra de referencia redondeada: basta con acercarte a menos de 1,2× para llevarte el cofre.",
+   "confidence": "Dato documentado",
+   "sources": [
+    {
+     "title": "Wikipedia · Astronomical unit",
+     "url": "https://en.wikipedia.org/wiki/Astronomical_unit",
+     "fact": "Esa distancia es 1 unidad astronómica: 149.597.871 km."
+    }
+   ]
+  },
+  {
+   "id": "dorada-16",
+   "category": "espacio",
+   "title": "¿Cuántos kilómetros de diámetro tiene el Sol?",
+   "unit": "km",
+   "answer": 1392700,
+   "math": "El Sol mide unos 1.392.700 km de diámetro: caben 109 Tierras en fila.",
+   "referenceExpression": "1392700",
+   "assumptions": "Cifra de referencia redondeada: basta con acercarte a menos de 1,2× para llevarte el cofre.",
+   "confidence": "Dato documentado",
+   "sources": [
+    {
+     "title": "Wikipedia · Sun",
+     "url": "https://en.wikipedia.org/wiki/Sun",
+     "fact": "El Sol mide unos 1.392.700 km de diámetro: caben 109 Tierras en fila."
+    }
+   ]
+  },
+  {
+   "id": "dorada-17",
+   "category": "espacio",
+   "title": "¿Cuántos kilogramos pesa la Tierra?",
+   "unit": "kg",
+   "answer": 5.972e+24,
+   "math": "La masa de la Tierra es de unos 5,972 × 10²⁴ kg.",
+   "referenceExpression": "5,972 × 10^24",
+   "assumptions": "Cifra de referencia redondeada: basta con acercarte a menos de 1,2× para llevarte el cofre.",
+   "confidence": "Dato documentado",
+   "sources": [
+    {
+     "title": "Wikipedia · Earth mass",
+     "url": "https://en.wikipedia.org/wiki/Earth_mass",
+     "fact": "La masa de la Tierra es de unos 5,972 × 10²⁴ kg."
+    }
+   ]
+  },
+  {
+   "id": "dorada-18",
+   "category": "naturaleza",
+   "title": "¿Cuántos kilómetros cuadrados tiene el océano Pacífico?",
+   "unit": "km²",
+   "answer": 165250000,
+   "math": "El Pacífico cubre unos 165,25 millones de km²: más que todas las tierras emergidas juntas.",
+   "referenceExpression": "165250000",
+   "assumptions": "Cifra de referencia redondeada: basta con acercarte a menos de 1,2× para llevarte el cofre.",
+   "confidence": "Dato documentado",
+   "sources": [
+    {
+     "title": "Wikipedia · Pacific Ocean",
+     "url": "https://en.wikipedia.org/wiki/Pacific_Ocean",
+     "fact": "El Pacífico cubre unos 165,25 millones de km²: más que todas las tierras emergidas juntas."
+    }
+   ]
+  },
+  {
+   "id": "dorada-19",
+   "category": "naturaleza",
+   "title": "¿Cuántos kilómetros mide el río Nilo?",
+   "unit": "km",
+   "answer": 6650,
+   "math": "La cifra tradicional es de unos 6.650 km, aunque algunas mediciones dan hasta 6.853 km.",
+   "referenceExpression": "6650",
+   "assumptions": "Cifra de referencia redondeada: basta con acercarte a menos de 1,2× para llevarte el cofre.",
+   "confidence": "Dato documentado",
+   "sources": [
+    {
+     "title": "Wikipedia · Nile",
+     "url": "https://en.wikipedia.org/wiki/Nile",
+     "fact": "La cifra tradicional es de unos 6.650 km, aunque algunas mediciones dan hasta 6.853 km."
+    }
+   ]
+  },
+  {
+   "id": "dorada-20",
+   "category": "naturaleza",
+   "title": "¿Cuántos metros mide Hyperion, el árbol más alto del mundo, una secuoya de California?",
+   "unit": "metros",
+   "answer": 115.9,
+   "math": "Hyperion mide 115,9 m (medido en 2019), más que la Estatua de la Libertad con su pedestal.",
+   "referenceExpression": "115,9",
+   "assumptions": "Cifra de referencia redondeada: basta con acercarte a menos de 1,2× para llevarte el cofre.",
+   "confidence": "Dato documentado",
+   "sources": [
+    {
+     "title": "Wikipedia · Hyperion (tree)",
+     "url": "https://en.wikipedia.org/wiki/Hyperion_(tree)",
+     "fact": "Hyperion mide 115,9 m (medido en 2019), más que la Estatua de la Libertad con su pedestal."
+    }
+   ]
+  },
+  {
+   "id": "dorada-21",
+   "category": "naturaleza",
+   "title": "¿Cuántos kilómetros cuadrados cubre la Gran Barrera de Coral, en Australia?",
+   "unit": "km²",
+   "answer": 344400,
+   "math": "La Gran Barrera ocupa unos 344.400 km² y se ve desde el espacio.",
+   "referenceExpression": "344400",
+   "assumptions": "Cifra de referencia redondeada: basta con acercarte a menos de 1,2× para llevarte el cofre.",
+   "confidence": "Dato documentado",
+   "sources": [
+    {
+     "title": "Wikipedia · Great Barrier Reef",
+     "url": "https://en.wikipedia.org/wiki/Great_Barrier_Reef",
+     "fact": "La Gran Barrera ocupa unos 344.400 km² y se ve desde el espacio."
+    }
+   ]
+  },
+  {
+   "id": "dorada-22",
+   "category": "espacio",
+   "title": "¿Cuántos kilómetros recorre la luz en un año?",
+   "unit": "km",
+   "answer": 9460700000000,
+   "math": "Un año luz son 9,4607 billones de km (299.792,458 km/s × 31.557.600 s).",
+   "referenceExpression": "299792,458 × 31557600",
+   "assumptions": "Cifra de referencia redondeada: basta con acercarte a menos de 1,2× para llevarte el cofre.",
+   "confidence": "Dato documentado",
+   "sources": [
+    {
+     "title": "Wikipedia · Light-year",
+     "url": "https://en.wikipedia.org/wiki/Light-year",
+     "fact": "Un año luz son 9,4607 billones de km (299.792,458 km/s × 31.557.600 s)."
+    }
+   ]
+  },
+  {
+   "id": "dorada-23",
+   "category": "cultura",
+   "title": "¿Cuántas lenguas vivas se hablan en el mundo, según el catálogo Ethnologue?",
+   "unit": "lenguas",
+   "answer": 7168,
+   "math": "Ethnologue (25.ª edición, 2022) cuenta 7.168 lenguas vivas, la mitad con menos de 10.000 hablantes.",
+   "referenceExpression": "7168",
+   "assumptions": "Cifra de referencia redondeada: basta con acercarte a menos de 1,2× para llevarte el cofre.",
+   "confidence": "Dato documentado",
+   "sources": [
+    {
+     "title": "Wikipedia · Ethnologue",
+     "url": "https://en.wikipedia.org/wiki/Ethnologue",
+     "fact": "Ethnologue (25.ª edición, 2022) cuenta 7.168 lenguas vivas, la mitad con menos de 10.000 hablantes."
+    }
+   ]
+  },
+  {
+   "id": "dorada-24",
+   "category": "arquitectura",
+   "title": "¿Cuántos bloques de piedra tiene la Gran Pirámide de Guiza?",
+   "unit": "bloques",
+   "answer": 2300000,
+   "math": "Se calcula que unos 2,3 millones de bloques, de 2,5 toneladas de media.",
+   "referenceExpression": "2300000",
+   "assumptions": "Cifra de referencia redondeada: basta con acercarte a menos de 1,2× para llevarte el cofre.",
+   "confidence": "Dato documentado",
+   "sources": [
+    {
+     "title": "Wikipedia · Great Pyramid of Giza",
+     "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+     "fact": "Se calcula que unos 2,3 millones de bloques, de 2,5 toneladas de media."
+    }
+   ]
+  },
+  {
+   "id": "dorada-25",
+   "category": "espacio",
+   "title": "¿Cuántos años tiene el universo?",
+   "unit": "años",
+   "answer": 13800000000,
+   "math": "La misión Planck (2018) fija la edad del universo en 13.800 millones de años.",
+   "referenceExpression": "13800000000",
+   "assumptions": "Cifra de referencia redondeada: basta con acercarte a menos de 1,2× para llevarte el cofre.",
+   "confidence": "Dato documentado",
+   "sources": [
+    {
+     "title": "Wikipedia · Age of the universe",
+     "url": "https://en.wikipedia.org/wiki/Age_of_the_universe",
+     "fact": "La misión Planck (2018) fija la edad del universo en 13.800 millones de años."
+    }
+   ]
+  },
+  {
+   "id": "dorada-26",
+   "category": "naturaleza",
+   "title": "¿Cuántas especies de escarabajos se han descrito?",
+   "unit": "especies",
+   "answer": 400000,
+   "math": "Se han descrito unas 400.000 especies: uno de cada cuatro animales conocidos es un escarabajo.",
+   "referenceExpression": "400000",
+   "assumptions": "Cifra de referencia redondeada: basta con acercarte a menos de 1,2× para llevarte el cofre.",
+   "confidence": "Dato documentado",
+   "sources": [
+    {
+     "title": "Wikipedia · Beetle",
+     "url": "https://en.wikipedia.org/wiki/Beetle",
+     "fact": "Se han descrito unas 400.000 especies: uno de cada cuatro animales conocidos es un escarabajo."
+    }
+   ]
+  },
+  {
+   "id": "dorada-27",
+   "category": "transporte",
+   "title": "¿Cuántos contenedores de 20 pies (TEU) caben en el Ever Ace, uno de los mayores portacontenedores del mundo?",
+   "unit": "contenedores",
+   "answer": 23992,
+   "math": "El Ever Ace puede cargar 23.992 TEU.",
+   "referenceExpression": "23992",
+   "assumptions": "Cifra de referencia redondeada: basta con acercarte a menos de 1,2× para llevarte el cofre.",
+   "confidence": "Dato documentado",
+   "sources": [
+    {
+     "title": "Wikipedia · Ever Ace",
+     "url": "https://en.wikipedia.org/wiki/Ever_Ace",
+     "fact": "El Ever Ace puede cargar 23.992 TEU."
+    }
+   ]
+  },
+  {
+   "id": "dorada-28",
+   "category": "deportes",
+   "title": "¿Cuántas personas caben sentadas en el estadio Narendra Modi, en India, el mayor del mundo?",
+   "unit": "personas",
+   "answer": 132000,
+   "math": "El estadio Narendra Modi de Ahmedabad tiene capacidad para 132.000 espectadores.",
+   "referenceExpression": "132000",
+   "assumptions": "Cifra de referencia redondeada: basta con acercarte a menos de 1,2× para llevarte el cofre.",
+   "confidence": "Dato documentado",
+   "sources": [
+    {
+     "title": "Wikipedia · Narendra Modi Stadium",
+     "url": "https://en.wikipedia.org/wiki/Narendra_Modi_Stadium",
+     "fact": "El estadio Narendra Modi de Ahmedabad tiene capacidad para 132.000 espectadores."
+    }
+   ]
+  },
+  {
+   "id": "dorada-29",
+   "category": "naturaleza",
+   "title": "¿Cuántos metros cúbicos de agua por segundo vierte el Amazonas al océano, de media?",
+   "unit": "m³/s",
+   "answer": 209000,
+   "math": "El caudal medio del Amazonas en su desembocadura es de unos 209.000 m³/s.",
+   "referenceExpression": "209000",
+   "assumptions": "Cifra de referencia redondeada: basta con acercarte a menos de 1,2× para llevarte el cofre.",
+   "confidence": "Dato documentado",
+   "sources": [
+    {
+     "title": "Wikipedia · Amazon River",
+     "url": "https://en.wikipedia.org/wiki/Amazon_River",
+     "fact": "El caudal medio del Amazonas en su desembocadura es de unos 209.000 m³/s."
+    }
+   ]
+  },
+  {
+   "id": "dorada-30",
+   "category": "cuerpo",
+   "title": "¿Cuántas células tiene el cuerpo humano adulto, de media?",
+   "unit": "células",
+   "answer": 37200000000000,
+   "math": "Un recuento de 2013 (Bianconi y otros) estimó 37,2 billones de células.",
+   "referenceExpression": "37200000000000",
+   "assumptions": "Cifra de referencia redondeada: basta con acercarte a menos de 1,2× para llevarte el cofre.",
+   "confidence": "Dato documentado",
+   "sources": [
+    {
+     "title": "Wikipedia · Human body",
+     "url": "https://en.wikipedia.org/wiki/Human_body",
+     "fact": "Un recuento de 2013 (Bianconi y otros) estimó 37,2 billones de células."
+    }
+   ]
+  },
+  {
+   "id": "dorada-31",
+   "category": "lugares",
+   "title": "¿Cuántos kilómetros hay en línea recta (por la superficie terrestre) entre Tokio y Sídney?",
+   "unit": "km",
+   "answer": 7826,
+   "math": "Con las coordenadas de las dos ciudades y la fórmula del círculo máximo sale una distancia de unos 7826 km.",
+   "referenceExpression": "círculo máximo entre 35,68° N 139,65° E y 33,87° S 151,21° E",
+   "assumptions": "Cifra de referencia redondeada: basta con acercarte a menos de 1,2× para llevarte el cofre.",
+   "confidence": "Dato documentado",
+   "sources": [
+    {
+     "title": "Wikipedia · Great-circle distance",
+     "url": "https://en.wikipedia.org/wiki/Great-circle_distance",
+     "fact": "Con las coordenadas de las dos ciudades y la fórmula del círculo máximo sale una distancia de unos 7826 km."
+    }
+   ]
+  }
+ ]
+}

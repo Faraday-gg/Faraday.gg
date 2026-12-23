@@ -136,7 +136,7 @@
   document.addEventListener('faraday:view',({detail})=>{
     reset();
     if(detail.view==='closed'){clearFx();return}
-    if(detail.view==='question'){act({mood:'nervous'});return}
+    if(detail.view==='question'){act(window.Golden?.active()?{mood:'frenzy',clip:'locura'}:{mood:'nervous'});return}
     if(detail.view==='summary'){act({mood:tierOf(detail.average).rest});return}
     const tier=tierOf(detail.factor);
     if(!detail.fresh){act({mood:tier.rest});crown(tier,false);return}

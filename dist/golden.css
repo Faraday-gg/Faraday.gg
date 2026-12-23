@@ -1,0 +1,43 @@
+/* Preguntas doradas (decisión 0080): la tarjeta dorada del reto, la ronda dorada de los duelos y su lluvia de estrellas. */
+.game-shell[data-view=question][data-tone=dorado],.game-shell[data-tone=dorado]{--g-bg:linear-gradient(155deg,#ffe58f 0%,#ffc83d 48%,#ff9f3a 100%);--g-fg:#202630}
+.game-shell[data-golden] .game-card{box-shadow:0 0 0 3px #fff3b8 inset,0 0 0 1px #202630,0 0 46px 6px #ffc83d99,0 18px 40px -18px #20263059;animation:golden-glow 2.4s ease-in-out infinite}
+@keyframes golden-glow{50%{box-shadow:0 0 0 3px #fff3b8 inset,0 0 0 1px #202630,0 0 70px 14px #ffdd6acc,0 18px 40px -18px #20263059}}
+.golden-card{display:flex;flex-direction:column;gap:14px;text-align:center}
+.golden-card h2{margin:0;font:700 clamp(22px,5.2vw,30px)/1.18 var(--display);letter-spacing:-.03em;text-wrap:balance}
+.golden-card h2 small{font:600 .55em/1 var(--font);letter-spacing:0;opacity:.75}
+.golden-kicker{margin:0;display:inline-flex;align-self:center;align-items:center;gap:10px;padding:7px 16px;border-radius:50px;background:var(--ink);color:#ffe58f;font:800 12px/1 var(--font);letter-spacing:.16em;text-transform:uppercase}
+.golden-star{display:inline-block;color:#ffc83d;animation:golden-twinkle 1.4s ease-in-out infinite}
+.golden-star:last-child{animation-delay:.7s}
+@keyframes golden-twinkle{50%{transform:scale(1.5) rotate(25deg);color:#fff}}
+.golden-rule{margin:0;font-size:15px;line-height:1.45;color:#202630d9}
+.golden-card .guess-row{background:var(--paper)}
+.golden-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.golden-card .game-actions{justify-content:space-between;flex-wrap:wrap;gap:12px}
+.golden-card .game-secondary{background:#fffdf766}
+.golden-card.is-miss .golden-kicker{background:#202630;color:#fffdf7cc}
+.golden-card.is-hit .golden-kicker{animation:golden-pop .6s cubic-bezier(.22,1,.36,1)}
+@keyframes golden-pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.golden-card .duel-explain{text-align:left}
+/* Lluvia de estrellas al acertar */
+.golden-rain{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:5}
+.golden-rain i{position:absolute;top:-30px;left:var(--x);font-style:normal;font-size:calc(22px*var(--s));color:#ffc83d;text-shadow:0 0 12px #fff3b8;animation:golden-fall 2.6s var(--d) cubic-bezier(.3,.6,.4,1) forwards}
+@keyframes golden-fall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(105vh) rotate(540deg);opacity:.2}}
+/* Ventana del reintento (duelos) */
+.golden-dialog{background:linear-gradient(160deg,#fff3b8,var(--cream) 60%)}
+.golden-dialog .hint-dialog-icon{color:#e9a400;font-size:42px}
+.golden-dialog .guess-row{margin:12px 0 4px}
+/* Duelo: ronda dorada */
+.duel-golden-banner{margin:0 auto 10px;width:fit-content}
+.duel-golden-stage{display:flex;justify-content:center;margin:2px 0 -6px;pointer-events:none}
+.duel-golden-stage .duel-figure{width:clamp(110px,26vw,170px)}
+.duel-golden .duel-timebar i{background:linear-gradient(90deg,#ffc83d,#ff9f3a)}
+.duel-gold-result{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 16px;border-radius:20px;background:#ffffffb3;text-align:center}
+.duel-gold-result b{font:700 20px/1.2 var(--display);letter-spacing:-.02em}
+.duel-gold-result.is-hit{background:linear-gradient(160deg,#fff3b8,#ffd66a);box-shadow:0 0 28px 2px #ffc83d99}
+.duel-gold-result p{margin:0;font-size:14px;line-height:1.4}
+.duel-gold-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.duel-gold-cols>div{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px;border-radius:16px;background:#ffffff80;font-size:13px}
+.duel-gold-cols strong{font:700 18px/1.1 var(--display)}
+.duel-gold-cols .is-hit{background:#ffd66acc}
+.duel-gold-retry{margin-top:6px}
+@media(prefers-reduced-motion:reduce){.golden-star,.game-shell[data-golden] .game-card,.golden-card.is-hit .golden-kicker{animation:none!important}.golden-rain{display:none}}

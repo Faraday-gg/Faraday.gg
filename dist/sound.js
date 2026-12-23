@@ -155,7 +155,43 @@
     else if(pick<.8)voice(['a','o','u'],{duration:.5,pitch:[600,760,420],gain:.11});
     else{voice(['a','i'],{duration:.22,pitch:[620,700,560],gain:.14});voice(['a','a','i'],{at:.24,duration:.34,pitch:[660,780,440],gain:.14})}
   }
+  // Música épica de las preguntas doradas (decisión 0080): un bucle de cuatro compases a 140 pulsos por minuto en re menor,
+  // generado con osciladores como el resto del sonido. Timbales, bajo que galopa, acordes de cuerdas con reverberación,
+  // un tema heroico de metales y un barrido que sube antes de repetir. Devuelve {stop()}; si el sonido está apagado, no suena.
+  const EPIC={gap:60/140/4,bars:[{root:5,third:3},{root:1,third:4},{root:8,third:4},{root:3,third:4}],
+    // Tema: [paso del compás, nota (semitonos sobre La1), duración en pasos] de cada uno de los cuatro compases.
+    theme:[[[0,41,4],[4,44,2],[6,48,2],[8,46,2],[10,44,2],[12,41,2],[14,44,2]],
+      [[0,49,4],[4,48,2],[6,46,2],[8,46,4],[12,44,4]],
+      [[0,44,2],[2,48,2],[4,51,4],[8,48,2],[10,44,2],[12,48,4]],
+      [[0,46,2],[2,43,2],[4,44,2],[6,46,2],[8,48,4],[12,51,2],[14,53,2]]]};
+  const semi=n=>55*2**(n/12);
+  function epic(){
+    if(!on||!context())return {stop(){}};
+    let step=0,next=audio.currentTime+.06,stopped=false;
+    const play=(index,at)=>{
+      const bar=Math.floor(index/16)%4,pos=index%16,chord=EPIC.bars[bar],root=chord.root;
+      // Timbal: golpe en el 1 y el 3, y un redoble al final del último compás.
+      if(pos===0||pos===8||(bar===3&&pos>=12)||(bar%2===1&&pos===6)){
+        const roll=bar===3&&pos>=12;
+        tone(roll?150:112,at,.45,{to:44,gain:roll?.12+(pos-12)*.025:.2,wet:.2});noise(at,.18,{from:420,gain:roll?.04:.08,filter:'lowpass'});
+      }
+      // Bajo al galope: corcheas, con la octava en los tiempos fuertes.
+      if(pos%2===0){tone(semi(root),at,.2,{type:'sawtooth',gain:.034});tone(semi(root+(pos%8===0?12:0)),at,.2,{type:'triangle',gain:.05})}
+      // Cuerdas: el acorde entero al empezar el compás, largo y con reverberación.
+      if(pos===0)for(const interval of [0,chord.third,7]){tone(semi(root+12+interval),at,EPIC.gap*15,{type:'sawtooth',gain:.011,wet:.5});tone(semi(root+24+interval),at,EPIC.gap*15,{type:'triangle',gain:.009,wet:.6})}
+      // Tema de metales: una voz fuerte y su octava arriba, más suave.
+      for(const [from,note,length] of EPIC.theme[bar])if(from===pos){
+        const long=Math.max(.18,length*EPIC.gap*.95);
+        tone(semi(note),at,long,{type:'sawtooth',gain:.024,wet:.3});tone(semi(note),at,long,{type:'triangle',gain:.032,wet:.25});tone(semi(note+12),at,long,{type:'triangle',gain:.012,wet:.4});
+      }
+      // Barrido que sube justo antes de repetir.
+      if(bar===3&&pos===8)noise(at,EPIC.gap*8,{from:500,to:7000,gain:.05,q:.7,filter:'bandpass',attack:EPIC.gap*6,wet:.15});
+    };
+    const pump=()=>{while(!stopped&&next<audio.currentTime+.35){play(step++,Math.max(0,next-audio.currentTime));next+=EPIC.gap}};
+    const timer=setInterval(pump,80);pump();
+    return {stop(){stopped=true;clearInterval(timer)}};
+  }
   // Al activar el sonido (siempre desde un botón, dentro del gesto) se desbloquea en ese mismo momento.
   function set(value){on=!!value;if(on)unlock();try{localStorage.setItem(KEY,JSON.stringify(on))}catch{}document.dispatchEvent(new CustomEvent('faraday:sonido',{detail:{on}}))}
-  window.Sound={tone,noise,bell,bed,casi,voice,ay,context,set,toggle:()=>{set(!on);return on},resume,get on(){return on}};
+  window.Sound={tone,noise,bell,bed,casi,voice,ay,epic,context,set,toggle:()=>{set(!on);return on},resume,get on(){return on}};
 })();

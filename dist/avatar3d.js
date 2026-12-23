@@ -582,6 +582,18 @@ function basePose(item,t){
     if(wait){P.aS-=1.32;P.aE-=1.72+jit*.05;P.aI-=.6;P.aO-=.2}else{P.aS-=.3;P.aE-=1.2;P.aI-=1.1;P.fb=tap*.4}
     P.wide=wait?1:.3;P.eye=wait?0:Math.sin(t*1.7+item.seed)*.9*m;P.frown=1;
   }
+  // Locura (preguntas doradas, decisión 0080): no para quieto. Brazos como aspas, la cabeza de un lado a otro, saltos,
+  // zarandeos de cadera, los ojos como platos y dando vueltas, y la boca castañeteando.
+  if(mood==='frenzy'){
+    const k=reduced?0:1,s=item.seed;
+    P.px+=Math.sin(t*8.3+s)*.09*k;P.py-=Math.abs(Math.sin(t*11))*.03*k;P.air+=Math.max(0,Math.sin(t*5.6+s))*.07*k;
+    P.rz+=Math.sin(t*7.1)*.12*k;P.ry+=Math.sin(t*2.9+s)*1.1*k;P.sz+=Math.sin(t*9.2)*.2*k;P.sx+=.1+Math.sin(t*5.3)*.12*k;P.sy+=Math.sin(t*6.7)*.2*k;
+    P.hx+=Math.sin(t*7)*.3*k;P.hy+=Math.sin(t*5.2+s)*.95*k;P.hz+=Math.sin(t*6.1)*.4*k;
+    P.aS+=Math.sin(t*6.5+1)*2.3*k;P.bS+=Math.sin(t*5.6+2.2)*2.3*k;P.aO+=1.2+Math.sin(t*7.3)*.9*k;P.bO+=1.2+Math.cos(t*6.7)*.9*k;
+    P.aE+=Math.sin(t*10)*.6*k;P.bE+=Math.cos(t*9)*.6*k;P.aI+=Math.sin(t*8)*.5*k;P.bI+=Math.cos(t*7.5)*.5*k;
+    P.fa=Math.max(0,Math.sin(t*9))*.5*k;P.fb=Math.max(0,-Math.sin(t*9))*.5*k;
+    P.eye=Math.sin(t*14)*1.5*k;P.eyeY=Math.cos(t*11)*.8*k;P.wide=1;P.frown=Math.sin(t*17)>0?1:0;
+  }
   if(mood==='meh')P.frown=1;
   if(mood==='ko'){for(const key in KO)P[key]+=KO[key];P.ry+=koTurn(item);P.lid=1;P.frown=1}
   return P;
@@ -641,6 +653,8 @@ const CLIPS={
     const lie=u<.62?0:Math.min(1,((u-.62)/.16)**2),bounce=u>.78?Math.sin((u-.78)/.22*Math.PI*2)*(1-(u-.78)/.22)*.06:0,dizzy=ease(u/.1)*(1-lie),a=t*7,hand=hold(Math.min(1,u/.5),.2,.7);
     return {...scaled(KO,lie),fall:(lie-Math.abs(bounce))*KO.fall,ry:ease((u-.16)/.46)*(Math.PI*2+koTurn(item)),hz:Math.sin(a)*.24*dizzy,hx:(-.12+Math.cos(a)*.12)*dizzy+KO.hx*lie,px:Math.sin(a*.8)*.07*dizzy,rz:-Math.sin(a*.8)*.05*dizzy,
       aO:1.75*hand+KO.aO*lie,aI:1.45*hand,bO:.9*ease((u-.2)/.2)*(1-lie)+KO.bO*lie,air:Math.sin(Math.min(1,Math.max(0,(u-.2)/.4))*Math.PI)*.05,lid:u>.1?1:.5,frown:1}}},
+  // Locura (decisión 0080): el estallido con el que se vuelve loco al aparecer una pregunta dorada; después sigue el ánimo 'frenzy'.
+  locura:{d:1.4,end:item=>{item.pose.ry-=Math.PI*4},f:(u,t)=>{const k=hold(u,.08,.85),jump=Math.abs(Math.sin(u*Math.PI*3));return {air:jump*.16*k,ry:ease(u)*Math.PI*4,...both({O:2.4*k,E:.15*k}),aS:Math.sin(t*20)*.9*k,bS:-Math.sin(t*20)*.9*k,hx:-.3*k,hz:Math.sin(t*24)*.3*k,wide:k,frown:k}}},
   // Tumbado: de vez en cuando le da un tic en el pie.
   espasmo:{d:1.1,f:u=>{const k=Math.sin(u*Math.PI);return {fb:Math.max(0,Math.sin(u*Math.PI*6))*.6*k,bE:Math.sin(u*Math.PI*6)*.12*k}}},
   // Nervioso: un escalofrío.
@@ -665,7 +679,7 @@ const CLIPS={
 };
 const DANCES=['robot','aspersor','disco','twist','balanceo','dab','correr'];
 const IDLE=['mirar','peso','estirar','rascar','jarras','botar','pie','hombros','bailar','cuello','pensar','mirar','peso','robot','twist','balanceo'];
-const POOL={cheer:['salto','puno','giro','bailar',...DANCES],sad:['suspiro','negar','pie'],meh:['hombros','rascar','negar','suspiro'],nervous:['mirar','temblor','mirar','botar'],wait:[],ko:['espasmo']},FIRST={wave:['saludo','saludo2'],cheer:['salto','puno'],hurt:['golpe','tambaleo']};
+const POOL={cheer:['salto','puno','giro','bailar',...DANCES],sad:['suspiro','negar','pie'],meh:['hombros','rascar','negar','suspiro'],nervous:['mirar','temblor','mirar','botar'],wait:[],frenzy:[],ko:['espasmo']},FIRST={wave:['saludo','saludo2'],cheer:['salto','puno'],hurt:['golpe','tambaleo']};
 const any=list=>list[Math.random()*list.length|0];
 function play(item,name,t){const clip=CLIPS[name];if(!clip)return;item.clip=clip;item.clipAt=t;item.lastClip=name;if(clip.start)clip.start(item)}
 function nextClip(item,t){let pool=POOL[item.mood]||(item.data.emote==='wave'?[...IDLE,'saludo','saludo2']:IDLE);if(attentive())pool=pool.filter(name=>name!=='mirar'&&name!=='pensar')||pool;if(!pool.length){item.wait=t+1;return}let name=any(pool);while(pool.length>1&&name===item.lastClip)name=any(pool);play(item,name,t)}
@@ -700,7 +714,7 @@ function gaze(item,P,dt){
   }
   const k=1-Math.exp(-dt*LOOK);look.w+=(w-look.w)*(1-Math.exp(-dt*2.4));look.y+=(yaw-look.y)*k;look.p+=(pitch-look.p)*k;
   if(look.w<.001)return;
-  const head=(item.clip&&!CALM.has(item.lastClip)?.25:1)*(item.mood==='wait'?.2:1)*look.w,eyes=look.w;
+  const head=(item.clip&&!CALM.has(item.lastClip)?.25:1)*(item.mood==='wait'||item.mood==='frenzy'?.2:1)*look.w,eyes=look.w;
   P.hy+=(look.y*.72-P.hy*.6)*head;P.sy+=look.y*.16*head;P.hx+=(look.p*.62-P.hx*.4)*head;P.hz*=1-.4*head;
   // Los ojos apuntan del todo, también lo que la cabeza aún no ha girado.
   P.eye+=(clamp((yaw-look.y*.72*head)*2.4+look.y*.4,-2,2)-P.eye)*eyes;P.eyeY+=(clamp(-pitch*2.6,-1.4,1.4)-P.eyeY)*eyes;

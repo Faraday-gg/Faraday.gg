@@ -84,7 +84,7 @@
   const avatar=(player,extra='')=>`<span class="duel-avatar ${extra}" aria-hidden="true">${Avatar.render(lookOf(player),{bust:true})}</span>`;
   // Cuerpo entero y animado para las pantallas grandes (portal, presentación, resultado de la ronda y final).
   const figure=(player,extra='',options={})=>`<span class="duel-figure ${extra}" aria-hidden="true">${Avatar.render(lookOf(player),{live:true,...options})}</span>`;
-  const setView=(view,tone='')=>{shell.dataset.view=view;shell.dataset.tone=tone;shell.dataset.screen=duel?.phase||'lobby'};
+  const setView=(view,tone='')=>{shell.dataset.view=view;shell.dataset.tone=tone;shell.dataset.screen=duel?.phase||'lobby';shell.dataset.golden=duel?.round?.question?.golden&&(duel.phase==='question'||duel.phase==='reveal')?'1':''};
   function alertBar(html,ms=4200){const bar=$('#duel-alert');bar.innerHTML=html;bar.classList.add('show');clearTimeout(alertBar.timer);alertBar.timer=setTimeout(()=>bar.classList.remove('show'),ms)}
 
   // Marcador: avatar, nombre, nivel y barra de vida de cada jugador. La vida perdida se queda un momento
@@ -176,12 +176,12 @@ ${friend?`<p class="duel-code" aria-label="Código del duelo">${duel.code}</p><p
   }
   function renderQuestion(){
     if(hud.dataset.duel!==duel.id||hud.hidden)renderHud();
-    const round=duel.round,q=round.question;switchWorkspace(`duelo:${duel.id}:${round.number}`);setView('question',window.CATEGORIES?.[q.category]?.tone||'coral');setHp(false);setRoundInfo();
-    content.innerHTML=`<div class="duel-top"><span class="duel-kicker">Ronda ${round.number} · daño ${times(round.multiplier)}</span><div class="duel-tools"><div class="duel-timer" id="duel-timer" role="timer" aria-label="Tiempo restante"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg><b id="duel-time">3:00</b></div></div></div>
+    const round=duel.round,q=round.question;switchWorkspace(`duelo:${duel.id}:${round.number}`);setView('question',q.golden?'dorado':window.CATEGORIES?.[q.category]?.tone||'coral');setHp(false);setRoundInfo();
+    content.innerHTML=`<div class="duel-top"><span class="duel-kicker">Ronda ${round.number} · ${q.golden?'★ dorada · sin daño':`daño ${times(round.multiplier)}`}</span><div class="duel-tools"><div class="duel-timer" id="duel-timer" role="timer" aria-label="Tiempo restante"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg><b id="duel-time">3:00</b></div></div></div>
 <div class="duel-timebar" aria-hidden="true"><i id="duel-timebar"></i></div>
-<h2 id="duel-title">${q.title}</h2>${q.image?questionMedia(q,{eager:true,links:false}):''}
+${q.golden?goldenIntro():''}<h2 id="duel-title">${q.title}</h2>${q.image?questionMedia(q,{eager:true,links:false}):''}
 <div id="duel-answer"></div>`;
-    lastSecond=-1;renderAnswerBox(true);sfx.go();
+    lastSecond=-1;renderAnswerBox(true);sfx.go();if(q.golden)goldenStart(q,round.number);
     if(round.answered[1-duel.you]&&round.yourGuess==null)alertBar(`${avatar(rival(),'tiny')}<span><b>${escapeHtml(rival().name)}</b> ya ha respondido</span>`);
   }
   function renderAnswerBox(focus){
@@ -215,11 +215,48 @@ ${friend?`<p class="duel-code" aria-label="Código del duelo">${duel.code}</p><p
   function reviewMarkup(){
     const rounds=(duel.rounds||[]).filter(r=>r.question);if(!rounds.length)return '';
     const guess=(value,unit)=>value==null?'Sin respuesta':`${whole(value)} ${unit}`;
-    return `<section class="duel-review" aria-labelledby="duel-review-title"><h3 id="duel-review-title">Repasa las preguntas</h3>${rounds.map((r,i)=>{const q=r.question;
+    return `<section class="duel-review" aria-labelledby="duel-review-title"><h3 id="duel-review-title">Repasa las preguntas</h3>${rounds.map((r,i)=>{const q=r.question;if(r.golden)return goldenReview(r,i);
       return `<details class="duel-review-item"><summary><span>R${i+1}</span>${escapeHtml(q.title)}</summary><dl class="duel-review-guesses"><div><dt>Real</dt><dd>≈ ${rounded(q.answer)} ${q.unit}</dd></div><div><dt>Tú</dt><dd>${guess(r.guesses?.[duel.you],q.unit)}</dd></div><div><dt>${escapeHtml(rival().name)}</dt><dd>${guess(r.guesses?.[1-duel.you],q.unit)}</dd></div></dl>${explainInner(q,q.answer,r.explain)}</details>`}).join('')}</section>`;
+  }
+  // ---------- Preguntas doradas (decisión 0080, golden.js): rondas sin daño, de ámbito mundial, con cofre para quien se acerca a menos de 1,2×.
+  const goldenQs=new Map();
+  const goldenFor=number=>duel.goldens?.find(item=>item.number===number)||(duel.round?.number===number?duel.round.golden:null);
+  const goldenIntro=()=>`<p class="golden-kicker duel-golden-banner"><span class="golden-star" aria-hidden="true">★</span> Pregunta dorada <span class="golden-star" aria-hidden="true">★</span></p><div class="duel-golden-stage" aria-hidden="true">${figure(me(),'')}</div><p class="golden-rule duel-golden-rule">Acércate a menos de <b>1,2×</b> y ganas un cofre <b>épico</b> (o, con suerte, <b>legendario</b>). Esta ronda no quita vida a nadie.</p>`;
+  function goldenStart(q,number){
+    goldenQs.set(duel.id+':'+number,{title:q.title,unit:q.unit});
+    window.Golden?.frenzy(content.querySelector('.duel-golden-stage .duel-figure'));window.Golden?.scream();
+  }
+  function renderGoldenReveal(final){
+    const round=duel.round,q=round.question,g=goldenFor(round.number)||round.golden,mine=round.guesses[duel.you],theirs=round.guesses[1-duel.you];
+    setView('result','dorado');shell.dataset.golden='1';setRoundInfo();revealed=duel.id+':'+round.number;
+    const prize=g.hit&&g.ticket?Golden.label(Golden.prizeOf(g.ticket)):'';
+    const cell=(name,guess,hit)=>`<div class="${hit?'is-hit':''}"><span>${name}</span><strong>${guess==null?'Sin respuesta':whole(guess)}</strong><small>${hit?'★ ¡Dorada!':guess==null?'—':'Fuera de 1,2×'}</small></div>`;
+    content.innerHTML=`<div class="duel-top"><span class="duel-kicker">★ Resultado · ronda ${round.number}</span><span class="duel-kicker" id="duel-countdown"></span></div>
+<h2 id="duel-title" class="duel-q-small">${q.title}</h2>
+<div class="duel-gold-cols">${cell('Tú',mine,g.hit)}${cell(escapeHtml(rival().name),theirs,g.rivalHit)}</div>
+${g.hit?`<div class="duel-gold-result is-hit"><b>¡Dorada conseguida!</b><p>Era ≈ ${rounded(g.answer)} ${q.unit}</p><p>Cofre <b>${escapeHtml(prize)}</b> para ti.</p></div>${explainBlock(q,g.answer,g.explain)}`
+:`<div class="duel-gold-result"><b>${g.tried?'Otra vez será':'Has fallado'}</b><p>La cifra real es un secreto: solo la ve quien acierta.</p>${g.canRetry?`<button class="game-primary duel-gold-retry" type="button" data-duel="golden-retry" data-round="${round.number}"><span aria-hidden="true">▶</span> Ver 2 anuncios y reintentar</button>`:''}</div>`}
+<p class="duel-outcome is-even">Ronda dorada: nadie pierde vida.</p>
+${final?'':'<p class="duel-note">Prepárate para la siguiente pregunta.</p>'}`;
+    setTimeout(()=>{if(!duel||revealed!==duel.id+':'+round.number)return;(g.hit?sfx.win:sfx.even)();if(g.hit&&!reduced())Golden.rain(shell)},reduced()?0:400);
+  }
+  // Reintento de una ronda dorada fallada: 2 anuncios seguidos y una estimación nueva, que corrige el servidor.
+  async function goldenRetry(number){
+    const info=goldenFor(number);if(!info?.canRetry||busy||!window.Golden)return;
+    const text=goldenQs.get(duel.id+':'+number)||(duel.round?.number===number&&duel.round.question)||duel.rounds?.[number-1]?.question;if(!text)return;
+    const id=duel.id;
+    await Golden.retry({question:{title:text.title,unit:text.unit,number},ask:async guess=>{const response=await call('reintento',{id,round:number,guess});if(response.ok&&duel?.id===id)apply(response.data);return response}});
+    // Si se sigue en esa pantalla, se repinta con el resultado del reintento.
+    if(!duel||duel.id!==id||shell.hidden)return;
+    if(duel.phase==='reveal'&&duel.round.number===number)renderReveal(false);else if(duel.phase==='finished')renderEnd();
+  }
+  function goldenReview(r,index){
+    const q=r.question,g=r.golden,guess=value=>value==null?'Sin respuesta':`${whole(value)} ${q.unit}`;
+    return `<details class="duel-review-item"><summary><span>R${index+1}</span>★ ${escapeHtml(q.title)}</summary><dl class="duel-review-guesses"><div><dt>Real</dt><dd>${g.hit?`≈ ${rounded(q.answer)} ${q.unit}`:'Secreto'}</dd></div><div><dt>Tú</dt><dd>${guess(r.guesses?.[duel.you])}</dd></div><div><dt>${escapeHtml(rival().name)}</dt><dd>${guess(r.guesses?.[1-duel.you])}</dd></div></dl>${g.hit?explainInner(q,q.answer,r.explain):g.canRetry?`<button class="game-secondary duel-gold-retry" type="button" data-duel="golden-retry" data-round="${index+1}">▶ Reintentar con 2 anuncios</button>`:''}</details>`;
   }
   function renderReveal(final){
     if(hud.dataset.duel!==duel.id||hud.hidden)renderHud();
+    if(duel.round.question.golden){renderGoldenReveal(final);return}
     const round=duel.round,q=round.question,mine=round.guesses[duel.you],theirs=round.guesses[1-duel.you],myPoints=round.points[duel.you],theirPoints=round.points[1-duel.you];
     setView('result');setRoundInfo();revealed=duel.id+':'+round.number;
     const column=(player,guess,pointsWon,who)=>`<div class="duel-col${round.loser&&round.loser!==who?' is-best':''}">${figure(player,'col',{emote:round.loser===who?'hurt':round.loser?'cheer':''})}<span class="duel-col-name">${who==='you'?'Tú':escapeHtml(player.name)}</span><strong class="duel-col-guess">${guess==null?'Sin respuesta':whole(guess)}</strong><span class="duel-col-x">${guess==null?'—':times(Math.max(guess/round.answer,round.answer/guess))}</span>${guess!=null&&window.CasiCasi?.is(Math.max(guess/round.answer,round.answer/guess))?'<em class="duel-casi">¡Casi casi!</em>':''}<b class="duel-col-points" data-points="${pointsWon}">0</b><small>puntos</small></div>`;
@@ -278,7 +315,7 @@ ${window.Ranked?Ranked.result(duel):''}
 <div class="duel-reward"><div class="duel-xp"><span><b>Nivel ${progress.level}${result?.levelUp?' <em>¡Subes de nivel!</em>':''}</b><small>${result?`+${result.gained} XP · +${result.coins+result.levelCoins} ≈`:`${int(progress.done)} / ${int(progress.need)} XP`}</small></span><div class="duel-xpbar"><i style="--xp:${result&&!result.levelUp?result.fromRatio:0}" data-xp="${progress.ratio}"></i></div></div>
 ${result?`<ul class="duel-chips">${result.parts.map(([label,xp])=>`<li>${escapeHtml(label)} <b>+${xp}</b></li>`).join('')}${stats.streak>1?`<li class="hot">🔥 ${stats.streak} seguidas</li>`:''}${result.notes.map(note=>`<li>${escapeHtml(note)}</li>`).join('')}</ul>`:''}</div>
 ${window.Bets?Bets.result(duel):''}
-${duel.rounds?.length?`<ol class="duel-rounds">${duel.rounds.map((r,i)=>`<li><span>R${i+1}</span><b class="${r.loser==='rival'?'up':''}">${int(r.points[duel.you])}</b><i>–</i><b class="${r.loser==='you'?'up':''}">${int(r.points[1-duel.you])}</b><em class="${r.loser||'even'}">${r.loser===null?'=':r.loser==='rival'?'+'+int(r.damage):'−'+int(r.damage)}</em></li>`).join('')}</ol>`:''}
+${duel.rounds?.length?`<ol class="duel-rounds">${duel.rounds.map((r,i)=>r.golden?`<li><span>R${i+1}</span><b class="up">★</b><i>–</i><b class="up">★</b><em class="even">=</em></li>`:`<li><span>R${i+1}</span><b class="${r.loser==='rival'?'up':''}">${int(r.points[duel.you])}</b><i>–</i><b class="${r.loser==='you'?'up':''}">${int(r.points[1-duel.you])}</b><em class="${r.loser||'even'}">${r.loser===null?'=':r.loser==='rival'?'+'+int(r.damage):'−'+int(r.damage)}</em></li>`).join('')}</ol>`:''}
 ${reviewMarkup()}
 ${window.Bets&&!rival().bot?Bets.picker({compact:true}):''}
 <p class="form-error" id="duel-error" role="alert"></p>
@@ -296,7 +333,7 @@ ${window.Bets&&!rival().bot?Bets.picker({compact:true}):''}
 
   // Estado que llega del servidor: se repinta al cambiar de fase y, dentro de la misma fase, solo se actualiza lo que cambia.
   function apply(view){
-    const previous=duel;offset=view.now-Date.now();duel=view;window.Bets?.track(view);
+    const previous=duel;offset=view.now-Date.now();duel=view;window.Bets?.track(view);window.Golden?.duelSync(view);
     if(view.status!=='finished')saved.set('actual',view.id);
     const key=`${view.id}:${view.phase}:${view.round?.number||0}`;
     if(key!==shown){
@@ -326,7 +363,7 @@ ${window.Bets&&!rival().bot?Bets.picker({compact:true}):''}
   function tick(){
     if(!duel||shell.hidden)return;
     const now=serverNow(),round=duel.round;
-    if(duel.phase==='question')startMusic(round.rushed?'rush':'calm');else stopMusic();
+    if(duel.phase==='question'&&round.question.golden){stopMusic();window.Golden?.music(true)}else{window.Golden?.music(false);if(duel.phase==='question')startMusic(round.rushed?'rush':'calm');else stopMusic()}
     shell.dataset.rush=duel.phase==='question'&&round.rushed?'1':'';
     if(duel.phase==='waiting'&&duel.public){const offer=$('#duel-bot-offer');if(offer?.hidden&&now-(tick.waitFrom||(tick.waitFrom=now))>9000){offer.hidden=false;$('#duel-wait-note').textContent='Ahora mismo no hay nadie buscando duelo. Puedes seguir esperando o practicar con el bot.'}}
     else tick.waitFrom=0;
@@ -357,7 +394,7 @@ ${window.Bets&&!rival().bot?Bets.picker({compact:true}):''}
     finishedPolls=0;pollTimer=setTimeout(poll,duel.phase==='waiting'?1500:1000);
   }
   function startTimers(){if(!ticker)ticker=setInterval(tick,200);tick();schedule()}
-  function stopTimers(){clearTimeout(pollTimer);clearTimeout(endTimer);clearInterval(ticker);ticker=0;stopMusic();shell.dataset.rush=''}
+  function stopTimers(){clearTimeout(pollTimer);clearTimeout(endTimer);clearInterval(ticker);ticker=0;stopMusic();window.Golden?.music(false);shell.dataset.rush=''}
 
   // Acciones
   function readProfile(){const input=$('#duel-name');if(input){profile.name=input.value.replace(/\s+/g,' ').trim().slice(0,16)||profile.name}saved.set('perfil',profile)}
@@ -432,6 +469,7 @@ ${window.Bets&&!rival().bot?Bets.picker({compact:true}):''}
     const action=event.target.closest('[data-duel]')?.dataset.duel;if(!action)return;
     sfx.tap();
     if(action==='calc'){toggleCalc();return}
+    if(action==='golden-retry'){goldenRetry(Number(event.target.closest('[data-round]')?.dataset.round));return}
     if(action==='quick')begin('buscar',{mode:window.Ranked?.mode()||'normal'});
     if(action==='friend')begin('crear');
     if(action==='accept')begin('unirse',{code:inviteCode});
