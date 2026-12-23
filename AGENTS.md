@@ -2,20 +2,20 @@
 
 Lee también [ARQUITECTURA.md](ARQUITECTURA.md), [README.md](README.md) y [docs/README.md](docs/README.md) antes de modificar el proyecto. Estas reglas son obligatorias para cualquier persona o agente (Claude, Codex, Copilot, Cursor u otro) que cambie este repositorio, y se aplican a todo él.
 
-## En una frase
+## Flujo de trabajo
 
-Todo cambio nace en una rama creada **desde `preprod`**. El agente abre y fusiona la PR hacia `preprod` cuando está lista y las comprobaciones pasan. Para publicar en `main` se usa otra PR con autorización explícita de cualquiera de los dos responsables. Nadie trabaja ni sube cambios directamente a `main` ni a `preprod`.
+Cada tarea independiente parte de `origin/preprod`. En Orca, reutiliza el workspace y la rama de la tarea. Entrega los cambios para revisión local antes de subirlos. Abrir una PR y fusionarla requieren autorizaciones distintas. Nadie trabaja ni sube cambios directamente a `main` ni a `preprod`.
 
 ## Ramas
 
 | Rama | Para qué | Quién escribe en ella |
 |---|---|---|
 | `main` | Producción. Lo que hay aquí es lo que ve la gente. | La PR `preprod` → `main` con autorización explícita de Luis o Álvaro. |
-| `preprod` | Integración y pruebas. Rama por defecto del repositorio. | Las PR de ramas de tarea que fusionan los responsables o sus agentes al pasar las comprobaciones. |
+| `preprod` | Integración y pruebas. Rama por defecto del repositorio. | PR revisadas que fusiona un responsable o, por encargo expreso, su agente tras pasar las comprobaciones. |
 | `feat/...` | Una funcionalidad nueva. | El agente que hace la tarea. |
 | `fix/...` | Una corrección. | El agente que hace la tarea. |
 
-- Una rama por tarea. Nombre en minúsculas, con guiones, sin espacios ni acentos, que diga qué hace: `feat/ranking-semanal`, `fix/imagen-pregunta-18`. Si una tarea mezcla ambas cosas, elige el prefijo de su objetivo principal.
+- Una rama por tarea independiente. Al crearla, usa nombres como `feat/ranking-semanal` o `fix/imagen-pregunta-18`. Si Orca ya asignó un nombre a la rama de la tarea, consérvalo aunque tenga otro prefijo.
 - No uses nombres que empiecen por `main/` o `preprod/`, ni reutilices una rama ya fusionada: crea otra.
 - GitHub no bloquea los push directos a `main` ni a `preprod` en este repositorio. Lo que lo impide es esta norma, así que cúmplela aunque técnicamente puedas saltártela.
 
@@ -41,18 +41,11 @@ Reglas para agentes:
 
 ## Antes de empezar
 
-1. Comprueba dónde estás: `git status -sb`. Si hay cambios sin guardar que no son tuyos, no los borres, no los mezcles con tu tarea y pregunta al colaborador qué hacer con ellos.
-2. Trae lo último: `git fetch origin`.
-3. Crea la rama desde `preprod` remoto, no desde lo que haya en local:
-
-   ```bash
-   git switch -c feat/descripcion-breve origin/preprod
-   git branch --unset-upstream
-   ```
-
-   (Quitar el seguimiento evita que un `git push` sin argumentos acabe en `preprod`.)
-
-4. Comprueba la rama otra vez antes de cada commit y cada push. Si otra conversación o herramienta ha cambiado de rama en la misma carpeta, para y avisa.
+1. Comprueba la carpeta, la rama y el estado con `git rev-parse --show-toplevel`, `git status -sb` y `git worktree list`. Las consultas y revisiones de solo lectura se pueden hacer en el espacio principal sin crear nada.
+2. Antes de editar, ejecuta `git fetch origin`. Si hay cambios ajenos, no los borres ni los mezcles y consulta al colaborador antes de tocarlos. Si la rama es dudosa, ya está fusionada o estás en HEAD separado, aclara la situación antes de escribir.
+3. **Tarea en curso.** Trabaja en el mismo workspace y la misma rama para los ajustes, pruebas, nuevos chats y comentarios de revisión de esa tarea. No crees otra rama ni otro worktree para cada petición.
+4. **Tarea independiente en Orca.** Si aún no tiene workspace, crea uno desde `origin/preprod` en el proyecto Git del repositorio. Deja el espacio principal en `preprod` y trabaja en la carpeta nueva. Si Orca ya creó la rama de tarea, úsala directamente. Si estás fuera de Orca y necesitas una rama nueva en una copia libre, usa `git switch --no-track -c feat/descripcion-breve origin/preprod`.
+5. Antes de cada commit y push, comprueba que sigues en la carpeta y rama de la tarea. Si han cambiado de forma inesperada, para y avisa.
 
 ## Mientras trabajas
 
@@ -138,20 +131,23 @@ Reglas para agentes:
 - Cambios de interfaz: `node preview-server.mjs`, abre la app en el navegador y revisa lo que has cambiado, también en ancho de móvil.
 - Si una comprobación falla, no abras la PR como lista: arréglalo o explícalo en la PR.
 
-## El agente abre y fusiona la pull request
+## Revisión local y PR hacia `preprod`
 
-Sube la rama y abre tú la PR, con la base en `preprod`. Usa la cuenta de GitHub del colaborador con el que trabajas (`gh auth status` para comprobarlo): `borgesinmas` (Luis) o `sistemavivacegroup` (Álvaro). **Nunca abras una PR con una cuenta de Yellow Glasses** (`*-yellowglasses`) ni con otra que no sea la del colaborador: en ese caso sube la rama y entrega el enlace de comparación (`https://github.com/Faraday-gg/Faraday.gg/compare/preprod...<rama>?expand=1`) con la descripción lista.
+1. **Revisión local.** Deja los cambios probados en el workspace. Indica la carpeta, la rama y cómo probarlos allí. Espera a que el responsable autorice subir los cambios o pida abrir la PR. Pedir una modificación o sincronizar la documentación no autoriza un push.
+2. **Publicación.** Si te piden abrir la PR, sube la rama y abre una sola PR hacia `preprod`. Si ya existe, actualízala en la misma rama cuando te lo pidan. Si el responsable prefiere abrirla, limita tu intervención a lo que haya solicitado.
+3. **Fusión.** Deja la PR abierta para revisión. Solo puedes fusionarla si Luis o Álvaro lo pide expresamente para esa PR y las comprobaciones pasan. No actives el merge automático. Si cambia el contenido después de la autorización, presenta los cambios antes de fusionar. Respeta las autorizaciones ya dadas para la misma versión y el mismo alcance.
+
+Comprueba la identidad de GitHub antes de publicar (`gh auth status`). Usa `borgesinmas` para Luis o `sistemavivacegroup` para Álvaro. Nunca publiques desde una cuenta de Yellow Glasses (`*-yellowglasses`) ni desde la de otra persona. Si falta la cuenta correcta, conserva los cambios en local y entrega la descripción preparada.
 
 ```bash
-git push -u origin feat/descripcion-breve
-gh pr create --base preprod --head feat/descripcion-breve --title "Añade ranking semanal" --body-file <archivo-con-la-descripcion>
+git push -u origin HEAD
+gh pr create --base preprod --head "$(git branch --show-current)" --title "Añade ranking semanal" --body-file <archivo-con-la-descripcion>
 ```
 
 - **Título:** igual que un buen commit, en español y diciendo qué cambia.
 - **Descripción:** rellena la plantilla [.github/pull_request_template.md](.github/pull_request_template.md): qué y por qué, cómo probarlo, comprobaciones con su resultado y riesgos o pendientes. Escríbela para alguien que no ha visto la conversación.
 - Si la tarea no está terminada, abre la PR como borrador (`--draft`) y dilo en la descripción.
-- Cuando la PR hacia `preprod` esté lista, verifica que las comprobaciones se completaron con éxito y fusiónala automáticamente. Ambos responsables tienen la misma autoridad para este flujo. Respeta los controles obligatorios de GitHub.
-- Cierra PR o borra ramas solo si lo pide el responsable.
+- Respeta los controles obligatorios de GitHub. No cierres PR, borres ramas ni elimines workspaces manualmente salvo petición expresa. Tras el merge, deja la limpieza a GitHub y Orca según su configuración. Si queda trabajo local pendiente, avisa y consérvalo.
 
 ### Comentarios en la PR
 
@@ -177,9 +173,9 @@ Las urgencias siguen el mismo camino (`fix/...` → `preprod` → `main`), solo 
 Al terminar cada tarea, dile al colaborador, de forma clara:
 
 1. Qué se añadió o corrigió y cualquier decisión relevante.
-2. El nombre exacto de la rama `feat/...` o `fix/...`.
+2. La carpeta del workspace, la rama exacta y cómo probar los cambios localmente.
 3. Qué comprobaciones ejecutaste y su resultado.
-4. El enlace directo a la PR hacia `preprod` y el resultado del merge.
+4. Si quedó en local, si se subió o si hay una PR. En ese caso, incluye el enlace verificado y su estado real.
 
 Si no puedes subir la rama o abrir la PR (por ejemplo, porque no tienes sesión en GitHub), explica el impedimento y dale los comandos que faltan. Nunca afirmes que existe un enlace que no has comprobado.
 
