@@ -820,7 +820,7 @@ const CLIPS={
   mirar:{d:3.6,f:u=>{const k=hold(u,.15,.85),side=Math.sin(u*Math.PI*2);return {hy:side*.55*k,sy:side*.14*k,eye:side*k,hx:-.05*k}}},
   peso:{d:1.3,start:item=>{item.lean=-item.lean},f:u=>({py:-.016*Math.sin(u*Math.PI)})},
   estirar:{d:3.4,f:u=>{const k=hold(u,.3,.72);return {...both({O:2.3*k,E:.25*k,I:.25*k,Y:.04*k}),sx:-.13*k,hx:-.2*k,py:.03*k,lid:.8*k}}},
-  rascar:{d:2.8,f:(u,t)=>{const k=hold(u,.22,.78);return {aO:1.75*k,aI:(1.45+Math.sin(t*15)*.13)*k,aE:.2*k,hz:.15*k,hx:.06*k,sz:.05*k}}},
+  rascar:{d:2.8,f:(u,t)=>{const k=hold(u,.22,.78);return {aO:2.05*k,aS:.55*k,aI:(1.05+Math.sin(t*15)*.13)*k,aE:.2*k,hz:.15*k,hx:.06*k,sz:.05*k}}},
   jarras:{d:4.4,f:(u,t,item)=>{const k=hold(u,.14,.88);return {...both({O:.6*k,I:(item.entry.fem?-1.95:-1.75)*k,S:.3*k,E:.1*k}),sx:-.05*k,hx:-.04*k}}},
   botar:{d:1.5,f:u=>{const h=Math.abs(Math.sin(u*Math.PI*2)),k=hold(u,.1,.9);return {air:h*.07*k,py:-.03*(1-h)*k,...both({O:.12*h*k,E:-.2*h*k})}}},
   pie:{d:2.6,f:(u,t)=>{const k=hold(u,.15,.85);return {fb:Math.max(0,Math.sin(t*11))*.4*k,hx:.12*k,hy:.18*k,...both({S:.25*k,O:-.1*k,I:-.5*k})}}},
@@ -830,7 +830,7 @@ const CLIPS={
   pensar:{d:4,f:u=>{const k=hold(u,.18,.82);return {bS:-1.25*k,bE:-1.75*k,bI:-.55*k,bO:-.15*k,aS:-.5*k,aE:-.9*k,aI:-.9*k,hz:-.1*k,hx:-.06*k,hy:-.2*k,eye:-.8*k,sz:-.03*k}}},
   // Saludos
   saludo:{d:2.4,f:(u,t)=>{const k=hold(u,.18,.8);return {bO:2.05*k,bI:(.2+Math.sin(t*11)*.4)*k,bE:.2*k,hz:.1*k,sz:-.05*k,aO:.06*k}}},
-  saludo2:{d:2.2,f:(u,t)=>{const k=hold(u,.2,.8);return {bO:.9*k,bI:(1.85+Math.sin(t*12)*.3)*k,bE:.15*k,bS:-.2*k,hz:-.08*k,hy:.1*k}}},
+  saludo2:{d:2.2,f:(u,t)=>{const k=hold(u,.2,.8);return {bO:1.3*k,bI:(1.1+Math.sin(t*12)*.3)*k,bE:.15*k,bS:-.2*k,hz:-.08*k,hy:.1*k}}},
   // Celebrar
   salto:{d:1.5,f:u=>{const crouch=u<.22?Math.sin(u/.22*Math.PI/2):u<.3?1-(u-.22)/.08:u>.82?Math.sin((1-u)/.18*Math.PI)*.6:0,fly=u>.26&&u<.82?Math.sin((u-.26)/.56*Math.PI):0,arms=ease((u-.18)/.14)*ease((1-u)/.2);return {py:-.08*crouch,air:.3*fly,...both({O:2.3*arms,E:.2*arms}),hx:-.15*fly}}},
   puno:{d:1.9,f:u=>{const k=hold(u,.15,.85),p=Math.max(0,Math.sin(u*Math.PI*5));return {bO:(1.7+p*.6)*k,bI:(1-p*.8)*k,bE:.15*k,air:p*.05*k,aO:.1*k,aE:-.9*k,hx:-.1*k,sz:-.06*k}}},
@@ -940,12 +940,12 @@ const CLIPS={
   // Fallo (10× a 20×): se tapa la cara con la mano y niega despacio.
   facepalm:{d:3.4,f:u=>{const k=hold(u,.13,.86);return {bS:-1.45*k,bE:-1.95*k,bI:-.7*k,bO:-.25*k,hx:.2*k,sx:.07*k,hy:Math.sin(u*Math.PI*6)*.13*k,py:-.03*k,lid:k,frown:k}}},
   // Desastre (20× a 100×): manos a la cabeza, se tambalea y acaba hundido.
-  horror:{d:3.4,f:(u,t)=>{const k=hold(u,.07,.86),drop=ease((u-.55)/.2),w=Math.sin(t*9)*(1-drop);return {...both({O:1.8*k,I:1.5*k,E:.2*k}),sx:(-.2+.34*drop)*k,hx:(-.25+.5*drop)*k,px:w*.06*k,rz:-w*.04*k,sz:w*.05*k,py:-.1*drop*k,wide:k*(1-drop),lid:drop*k,frown:k}}},
+  horror:{d:3.4,f:(u,t)=>{const k=hold(u,.07,.86),drop=ease((u-.55)/.2),w=Math.sin(t*9)*(1-drop);return {...both({O:2.05*k,I:1.05*k,E:.2*k,S:.55*k}),sx:(-.2+.34*drop)*k,hx:(-.25+.5*drop)*k,px:w*.06*k,rz:-w*.04*k,sz:w*.05*k,py:-.1*drop*k,wide:k*(1-drop),lid:drop*k,frown:k}}},
   // Desmayo (100× o más): se marea, da una vuelta sobre sí mismo y cae redondo. Al acabar se queda tumbado (mood 'ko').
   desmayo:{d:3.4,end:item=>{item.pose.ry-=Math.PI*2},f:(u,t,item)=>{
     const lie=u<.62?0:Math.min(1,((u-.62)/.16)**2),bounce=u>.78?Math.sin((u-.78)/.22*Math.PI*2)*(1-(u-.78)/.22)*.06:0,dizzy=ease(u/.1)*(1-lie),a=t*7,hand=hold(Math.min(1,u/.5),.2,.7);
     return {...scaled(KO,lie),fall:(lie-Math.abs(bounce))*KO.fall,ry:ease((u-.16)/.46)*(Math.PI*2+koTurn(item)),hz:Math.sin(a)*.24*dizzy,hx:(-.12+Math.cos(a)*.12)*dizzy+KO.hx*lie,px:Math.sin(a*.8)*.07*dizzy,rz:-Math.sin(a*.8)*.05*dizzy,
-      aO:1.75*hand+KO.aO*lie,aI:1.45*hand,bO:.9*ease((u-.2)/.2)*(1-lie)+KO.bO*lie,air:Math.sin(Math.min(1,Math.max(0,(u-.2)/.4))*Math.PI)*.05,lid:u>.1?1:.5,frown:1}}},
+      aO:2.05*hand+KO.aO*lie,aS:.55*hand+KO.aS*lie,aI:1.05*hand,bO:.9*ease((u-.2)/.2)*(1-lie)+KO.bO*lie,air:Math.sin(Math.min(1,Math.max(0,(u-.2)/.4))*Math.PI)*.05,lid:u>.1?1:.5,frown:1}}},
   // Tumbado: de vez en cuando le da un tic en el pie.
   espasmo:{d:1.1,f:u=>{const k=Math.sin(u*Math.PI);return {fb:Math.max(0,Math.sin(u*Math.PI*6))*.6*k,bE:Math.sin(u*Math.PI*6)*.12*k}}},
   // Nervioso: un escalofrío.
@@ -955,10 +955,10 @@ const CLIPS={
   // nombre de ningún juego. Los pasos sueltos de baile social no tienen copyright; una coreografía concreta, sí.
   // Robot: posturas fijas que cambian a golpes, con los codos en ángulo recto y la cabeza a tirones.
   robot:{d:4,f:u=>{const k=hold(u,.08,.92),beat=Math.floor(u*16),side=beat%4<2?1:-1,tick=beat%2?1:-1;return {ry:side*.22*k,hy:-side*.3*k,hx:tick*.04*k,aS:(side>0?-.9:.3)*k,bS:(side>0?.3:-.9)*k,...both({E:-1.55*k,O:.3*k}),aI:(side>0?.2:-.2)*k,bI:(side>0?-.2:.2)*k,py:-.02*k,eye:-side*.6*k}}},
-  // Aspersor: una mano en la nuca y el otro brazo estirado, que barre a saltitos y vuelve de golpe.
-  aspersor:{d:3.6,f:(u,t)=>{const k=hold(u,.1,.9),cycle=(u*3)%1,step=Math.floor(cycle*5)/4,sweep=cycle<.8?step:1-(cycle-.8)/.2;return {aO:1.75*k,aI:1.45*k,aE:.2*k,bS:-.35*k,bO:1.5*k,bE:.05*k,ry:(-.4+sweep*.8)*k,hy:(-.2+sweep*.4)*k,py:-Math.abs(Math.sin(t*12))*.012*k,sx:.04*k}}},
+  // Aspersor: una mano en la cadera (en la nuca se metería en el pelo) y el otro brazo estirado, que barre a saltitos y vuelve de golpe.
+  aspersor:{d:3.6,f:(u,t,item)=>{const k=hold(u,.1,.9),cycle=(u*3)%1,step=Math.floor(cycle*5)/4,sweep=cycle<.8?step:1-(cycle-.8)/.2;return {aO:.6*k,aI:(item.entry.fem?-1.95:-1.75)*k,aS:.3*k,aE:.1*k,bS:-.35*k,bO:1.5*k,bE:.05*k,ry:(-.4+sweep*.8)*k,hy:(-.2+sweep*.4)*k,py:-Math.abs(Math.sin(t*12))*.012*k,sx:.04*k}}},
   // Disco: el dedo al cielo en diagonal y luego cruzando hacia la cadera contraria, con la cadera al compás.
-  disco:{d:4,f:(u,t)=>{const k=hold(u,.1,.9),s=Math.sin(t*5.4),up=s>0?1:0;return {bO:(.3+2.2*up)*k,bE:.08*k,bI:(up?.1:-.9)*k,bS:(up?-.15:-.55)*k,aO:.4*k,aE:-1.2*k,aI:-.9*k,px:s*.05*k,rz:-s*.035*k,sz:s*.06*k,hz:-s*.08*k,hy:(up?.25:-.15)*k,py:-Math.abs(s)*.025*k}}},
+  disco:{d:4,f:(u,t)=>{const k=hold(u,.1,.9),s=Math.sin(t*5.4),up=s>0?1:0;return {bO:(.3+1.9*up)*k,bE:.08*k,bI:(up?-.35:-.9)*k,bS:(up?-.15:-.55)*k,aO:.4*k,aE:-1.2*k,aI:-.9*k,px:s*.05*k,rz:-s*.035*k,sz:s*.06*k,hz:-s*.08*k,hy:(up?.25:-.15)*k,py:-Math.abs(s)*.025*k}}},
   // Twist: la cadera gira a un lado y los hombros al otro, con las rodillas flexionadas y los brazos doblados.
   twist:{d:3.8,f:(u,t)=>{const k=hold(u,.12,.88),s=Math.sin(t*7.2);return {ry:s*.3*k,sy:-s*.42*k,hy:s*.2*k,py:(-.05-Math.abs(s)*.015)*k,sx:.06*k,...both({E:-1.3*k,O:.35*k}),aS:s*.35*k,bS:-s*.35*k,fa:Math.max(0,s)*.25*k,fb:Math.max(0,-s)*.25*k}}},
   // Balanceo: los dos brazos estirados van juntos a un lado mientras la cadera va al contrario, a buen ritmo.
@@ -1521,5 +1521,8 @@ function actor(entry){
     step(now=performance.now()){animate(item,now)}
   };
 }
-window.Avatar3D={ready:true,shot,climb,firstPerson,build:buildModel,dispose,actor,lookAt:(el,x,y)=>{if(el?.isConnected)targets.set(el,{x,y,at:performance.now()})},views:live,clips:Object.keys(CLIPS),dances:DANCES,gags:[...GAGS,...BIG],react:el=>{for(const item of live)if(item.el===el)apply(item,el._react)},play:(name,index)=>{[...live].forEach((item,i)=>{if(index===undefined||index===i)play(item,name,(performance.now()-item.born)/1000)})}};
+// dance(root) hace bailar a los avatares que hay dentro de root con un baile al azar distinto del anterior (botón «Bailar» del perfil).
+let lastDance='';
+function dance(root){if(reduced)return '';let name=any(DANCES);while(name===lastDance)name=any(DANCES);lastDance=name;for(const item of live)if(root.contains(item.el)){item.mood='';item.after=null;play(item,name,(performance.now()-item.born)/1000)}return name}
+window.Avatar3D={ready:true,shot,climb,firstPerson,build:buildModel,dispose,actor,lookAt:(el,x,y)=>{if(el?.isConnected)targets.set(el,{x,y,at:performance.now()})},views:live,clips:Object.keys(CLIPS),dances:DANCES,dance,gags:[...GAGS,...BIG],react:el=>{for(const item of live)if(item.el===el)apply(item,el._react)},play:(name,index)=>{[...live].forEach((item,i)=>{if(index===undefined||index===i)play(item,name,(performance.now()-item.born)/1000)})}};
 document.dispatchEvent(new Event('faraday:avatar3d-ready'));
