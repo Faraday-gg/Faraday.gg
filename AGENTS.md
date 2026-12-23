@@ -90,8 +90,10 @@ Reglas para agentes:
   node tests/ascension-flight.test.mjs
 
   node tests/anuncios.test.mjs
+  node tests/publicidad.test.mjs
   node tests/continuaciones.test.mjs
   node tests/plus-offers.test.mjs
+  node tests/side-ads.test.mjs
   node tests/cofres.test.mjs
   node tests/casi.test.mjs
   node tests/auth.test.mjs
