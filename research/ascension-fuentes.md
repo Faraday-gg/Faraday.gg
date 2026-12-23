@@ -1,12 +1,12 @@
 # Banco editorial de Ascensión: fuentes, cobertura y licencia
 
-- **Estado:** banco ampliado y validable, versión `2026-11-19-2`.
-- **Fecha de preparación:** 19 de noviembre de 2026.
-- **Autoría editorial:** Álvaro, con Codex. Preguntas, selección de aliases y puntos propios de Faraday; no se ha descargado ni copiado el banco de Krillion.
+- **Estado:** banco ampliado y validable, versión `2026-12-01-1`.
+- **Última revisión editorial:** 1 de diciembre de 2026.
+- **Autoría editorial:** Álvaro, con Codex. Preguntas, selección de aliases y puntos propios de Faraday.
 
 ## Qué contiene
 
-`content/ascension.json` contiene 49 categorías y 3.410 entradas canónicas. La tabla describe el contenido inicial. La ampliación añade 21 categorías y 773 entradas. Los aliases no se cuentan como respuestas adicionales. Las etiquetas `theme` y `audience` permiten repartir temas y dificultad. El motor conserva su propia copia de las categorías de una partida empezada: cambiar el banco después no debe cambiar sus respuestas o puntuación.
+`content/ascension.json` contiene 66 categorías y 3.711 entradas canónicas. La tabla describe los repertorios de lanzamiento. La segunda versión añadió 21 categorías, la tercera incorpora ocho cruces con 160 entradas y la de diciembre suma nueve categorías cercanas ([ascension-variedad-2026-12.mjs](ascension-variedad-2026-12.mjs)). Los aliases no se cuentan como respuestas adicionales. Las etiquetas `theme` y `audience` permiten repartir temas y dificultad. El motor conserva su propia copia de las categorías de una partida empezada, con sus respuestas y puntuaciones.
 
 | Conjunto | Categorías | Respuestas canónicas | Cobertura |
 | --- | ---: | ---: | --- |
@@ -22,7 +22,22 @@
 
 El total suma entradas por categoría, no entidades distintas en todo el juego. Los conjuntos geográficos se solapan y hay personas premiadas en más de una disciplina. La versión del JSON es la fuente de verdad sobre las cantidades.
 
-El fichero [ascension-cultura-general.py](ascension-cultura-general.py) recoge las nuevas preguntas, el alcance y una referencia por categoría. Incluye títulos habituales de España y Latinoamérica, nombres de disciplinas y equivalentes culinarios. El juego utiliza los nombres de entidades y los títulos como datos identificativos. Las preguntas, descripciones y niveles son editoriales de Faraday.
+El fichero [ascension-cultura-general.py](ascension-cultura-general.py) recoge los conjuntos de cultura general, los alcances y sus fuentes. Incluye títulos habituales de España y Latinoamérica, nombres de disciplinas y equivalentes culinarios. [ascension-cruces.py](ascension-cruces.py) prepara los cruces a partir de los mismos repertorios. El juego utiliza los nombres de entidades y los títulos como datos identificativos. Las preguntas, descripciones y niveles son editoriales de Faraday.
+
+## Qué hace jugable una pregunta
+
+- **Krillion** describe una curación que parte de listas legítimas, revisa manualmente las respuestas y valora la familiaridad dentro de cada pregunta. En las rondas observadas, una condición cotidiana daba un primer camino de recuerdo y dejaba espacio para opciones menos obvias. En Ascensión este criterio se traduce en varias respuestas de 10 y 30, una progresión con los cinco niveles y una respuesta de cumbre que se entiende al revelarla. [FAQ de Krillion](https://krillion.io/faq) · [Observaciones previas](../docs/ideas/ascension-respuestas-raras.md)
+- **Spaceillion** muestra cómo un instrumento muy conocido y uno menos inmediato pueden pertenecer al mismo repertorio. En Ascensión, la rareza depende de cuánto cuesta pensar en la respuesta dentro del enunciado. El arpa queda en 30 al preguntar por instrumentos con emoji, un conjunto menos inmediato que la orquesta, donde vale 10. El tamboril ocupa el nivel de cumbre de los emojis. [FAQ de Spaceillion](https://spaceillion.com/faq)
+- **Immaculate Grid** pide que una respuesta cumpla a la vez las condiciones de una fila y una columna. Esto permite partir de cualquiera de las dos pistas. Ascensión mantiene la respuesta libre y reserva al menos un turno de descubrimiento por partida para combinar criterios comprobables. [Reglas de Sports Reference](https://faq.sports-reference.com/portal/en/kb/articles/rules-for-immaculate-grid)
+
+| Banco anterior | Aplicación en el banco actual |
+| --- | --- |
+| Nombrar cualquier selección de Catar 2022. | Encontrar un país presente en las fases finales del Mundial masculino de 2022 y el femenino de 2023. Se puede empezar por cualquiera de los dos torneos. |
+| Nombrar cualquier elemento de la tabla. | Identificar un elemento con un símbolo de una sola letra. Se puede partir del elemento o de la letra y se aceptan las dos formas. |
+| Recordar de memoria una película «animada de Disney». | El título identifica Walt Disney Animation Studios y el texto breve fija el último estreno admitido. |
+| Elegir «qué planeta visitarías». | El enunciado avisa de que también cuentan planetas enanos, por ejemplo Plutón. |
+
+Los puntos siguen siendo editoriales y reproducibles. La distribución de resultados de la diaria se calcula aparte con partidas reales. Una categoría nueva entra tras comprobar el repertorio con fuentes y revisar respuestas previsibles, casos cercanos que quedan fuera, variantes de nombres y presencia de opciones en los cinco niveles.
 
 ## Fuentes primarias consultadas
 
@@ -48,6 +63,10 @@ Los puntos son una clasificación editorial fija de familiaridad estimada. No so
 Se distinguen 10, 30, 60, 85 y 100 puntos. Las listas manuales del preparador separan referencias muy reconocibles, conocidas, menos inmediatas y especializadas. El resto recibe el nivel base de su dominio: por ejemplo, muchos laureados poco presentes en cultura general quedan en 85, mientras que muchos objetos cotidianos quedan en 60. Hay al menos una respuesta de 100 puntos en cada categoría para que 700 puntos sea un resultado alcanzable.
 
 Esta calibración es una primera valoración editorial, no un estudio de familiaridad de la población hispanohablante. Antes de ampliar la competición conviene revisar qué respuestas se rechazan, la distribución real de aciertos y si alguna categoría concede puntos de forma demasiado fácil. Cualquier corrección crea una versión nueva; no cambia una edición ya iniciada. No se presenta el nivel de 100 como una única respuesta secreta ni se promete que solo pueda existir una por categoría.
+
+«1 de un millón» identifica once hallazgos extremos, uno por categoría marcada. Son respuestas válidas y poco inmediatas que se pueden recuperar con conocimiento del tema. Por ejemplo, *Música maestro* figura en la filmografía oficial de Disney Animation y *Two Against Nature* ganó el Grammy a álbum del año en 2001. Cada una vale 100 puntos y suma 500 metros adicionales de vuelo. La edición nueva ofrece al menos una oportunidad para descubrirlas y conserva las opciones de 100 puntos sin impulso. [Disney Animation](https://www.disneyanimation.com/films/make-mine-music/) · [Recording Academy](https://www.grammy.com/albums/two-against-nature/)
+
+El nombre expresa una valoración editorial. Los metros de impulso se guardan con el resultado y llegan al perfil. La clasificación diaria se calcula con los 700 puntos posibles y se separa por versión de la selección. Los ejemplos después de responder siguen mostrando los niveles ordinarios y reservan la rareza extrema para quien la descubre.
 
 ## Alias y normalización
 
@@ -82,3 +101,26 @@ La prueba valida el banco real con el mismo normalizador del motor, la ausencia 
 ## Aviso de licencia Unicode
 
 Los datos adaptados de Unicode conservan su atribución tanto en el JSON como en las fuentes de cada categoría. La licencia completa descargada se conserva en [licenses/unicode-license.txt](licenses/unicode-license.txt). Copyright © 1991–2026 Unicode, Inc. Unicode y sus logotipos son marcas de Unicode, Inc.; el proyecto utiliza datos, sin sugerir afiliación ni respaldo.
+
+## Revisión de diciembre de 2026
+
+Auditoría pensada para un jugador medio, sin conocimientos especializados:
+
+- **Jerga en el enunciado.** «ISO 639-1», «curso legal el 1 de enero de 2024» o «grupo de herramientas de emoji» obligaban a leer la descripción para entender la pregunta. El título dice ahora qué se busca y la descripción fija el alcance.
+- **Descripciones copiadas.** Las agrupaciones de África, Asia y América repetían la mención al Vaticano y Kosovo. Las seis del Nobel explicaban el premio de Economía. Cada una describe ahora su propio conjunto.
+- **Reto demasiado concentrado.** Seis de las once categorías de reto eran del Nobel, con casi todas las respuestas en 85. Se añaden dos retos de otros temas y queda pendiente repartir sus puntos por familiaridad.
+- **Temas cercanos.** Faltaban preguntas de geografía española y latinoamericana, fútbol, mitología y literatura en español, que un jugador medio puede responder sin pensar en catálogos técnicos.
+
+| Categoría | Respuestas | Fuente |
+| --- | ---: | --- |
+| Comunidades y ciudades autónomas | 19 | [INE](https://www.ine.es/daco/daco42/codmun/cod_ccaa.htm) |
+| Capitales de Sudamérica | 13 | [CIA World Factbook](https://www.cia.gov/the-world-factbook/field/capital/) |
+| Países con el español como lengua oficial | 21 | [Instituto Cervantes, informe 2024](https://cvc.cervantes.es/lengua/espanol_lengua_viva/) |
+| Dioses del Olimpo | 13 | [Britannica: Twelve Olympians](https://www.britannica.com/topic/Twelve-Olympians) |
+| Campeones del Mundial o la Eurocopa masculinos | 14 | [FIFA](https://www.fifa.com/es/tournaments/mens/worldcup) · [UEFA](https://www.uefa.com/uefaeuro/history/) |
+| LaLiga 2026-27 | 20 | [LaLiga: clubes](https://www.laliga.com/laliga-easports/clubes), consultada el 1 de diciembre de 2026 |
+| Parques nacionales de España | 16 | [MITECO: Red de Parques Nacionales](https://www.miteco.gob.es/es/parques-nacionales-oapn/red-parques-nacionales.html) |
+| *Novelas ejemplares* | 12 | [Biblioteca Virtual Miguel de Cervantes](https://www.cervantesvirtual.com/portales/miguel_de_cervantes/) |
+| Álbumes de estudio de los Beatles | 13 | [The Beatles](https://www.thebeatles.com/) |
+
+Cada categoría nueva tiene cinco o más respuestas de 10 o 30 puntos cuando es familiar, una respuesta de cumbre ordinaria y una lista de trampas habituales que se rechazan aunque se parezcan a una respuesta válida (Hades, Río de Janeiro, Croacia, Cazorla, Girona…). No se añaden hallazgos de «1 de un millón».

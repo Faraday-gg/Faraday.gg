@@ -12,7 +12,7 @@ const store=process.env.SUPABASE_URL&&process.env.SUPABASE_SECRET_KEY
 // El inicio de sesión solo funciona con Supabase configurado (crea usuarios reales: solo hay producción).
 // El cobro de la suscripción con Stripe (decisión 0077): solo si están sus variables en .env (claves de prueba).
 const {createStripe}=await import('./lib/stripe.mjs');
-const stripe=createStripe({secret:process.env.STRIPE_SECRET_KEY,webhookSecret:process.env.STRIPE_WEBHOOK_SECRET,price:process.env.STRIPE_PRICE_ID});
+const stripe=createStripe({secret:process.env.STRIPE_SECRET_KEY,webhookSecret:process.env.STRIPE_WEBHOOK_SECRET,price:process.env.STRIPE_PRICE_ID,priceYear:process.env.STRIPE_PRICE_ID_YEAR});
 const api=createApi({store,stripe,trendScope:'preview',auth:createAuth({url:process.env.SUPABASE_URL,key:process.env.SUPABASE_SECRET_KEY})});
 const root=path.resolve('dist');
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.jpg':'image/jpeg'};
@@ -23,7 +23,8 @@ const server=http.createServer(async(req,res)=>{
       let body;
       if(req.method!=='GET'&&req.method!=='HEAD'){
         // /api/progreso guarda el progreso entero del jugador con cuenta (decisión 0052): admite más tamaño.
-        const chunks=[],max=url.pathname==='/api/progreso'?65536:2048;let size=0;
+        // /api/duelo lleva la voz (hasta 16 KB) y /api/lobby el aspecto del avatar (4 KB): los mismos topes que lib/api.mjs.
+        const chunks=[],max={'/api/progreso':65536,'/api/duelo':16384,'/api/lobby':4096}[url.pathname]||2048;let size=0;
         for await(const chunk of req){size+=chunk.length;if(size>max){res.writeHead(413,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify({error:'Solicitud demasiado grande'}));return}chunks.push(chunk)}
         body=Buffer.concat(chunks);
       }

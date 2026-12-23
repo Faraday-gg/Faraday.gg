@@ -44,11 +44,12 @@
   background: #101217;
   color: #fff;
 }
-.av-photo { display: block; padding: 0; cursor: zoom-in; text-align: left; }
+.av-photo { display: block; padding: 0; text-align: left; }
+button.av-photo { cursor: zoom-in; }
 .av-photo img, .av-viewer img, .av-viewer canvas { display: block; width: 100%; height: 100%; }
 .av-photo img, .av-viewer img { object-fit: contain; }
 .av-photo img { transition: transform .23s ease; }
-.av-photo:hover img { transform: scale(1.025); }
+button.av-photo:hover img { transform: scale(1.025); }
 .av-enter {
   position: absolute;
   inset: auto auto clamp(9px, 2vw, 16px) clamp(9px, 2vw, 16px);
@@ -94,7 +95,10 @@
 .av-viewer-controls {
   position: absolute;
   z-index: 2;
-  inset: auto auto max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  bottom: max(10px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
   display: flex;
   gap: 3px;
   padding: 3px;
@@ -177,7 +181,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .av-photo img { transition: none; }
-  .av-photo:hover img { transform: none; }
+  button.av-photo:hover img { transform: none; }
 }
 
 .archivo-vivo.av-immersive[open] {
@@ -214,3 +218,9 @@
   }
   .av-immersive .archivo-vivo-header h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
+
+/* Reloj de la foto (round-timer.js, 45 s): una fila propia en la cabecera fija, para que siga a la vista con el
+   panel de respuesta desplazado y dentro del visor 360°. */
+.av-timer { grid-column: 1 / -1; min-width: 0; --rt-alert: #d9482f; }
+.av-timer:empty { display: none; }
+.av-panel .av-time-note { margin: 10px 0 0; color: #565b6b; font-size: 13px; }

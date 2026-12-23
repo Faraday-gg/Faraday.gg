@@ -1,8 +1,8 @@
 {
-  "version": "2026-11-19-2",
-  "date": "2026-11-19",
+  "version": "2026-12-01-1",
+  "date": "2026-12-01",
   "rarity": "editorial",
-  "rarityNote": "Puntos editoriales fijos de familiaridad estimada, no probabilidades ni porcentajes de jugadores. No se modifican con las respuestas recibidas.",
+  "rarityNote": "Puntos y niveles editoriales de familiaridad estimada. «1 de un millón» identifica un hallazgo extremo con impulso adicional. La etiqueta no representa una frecuencia medida.",
   "attribution": "Contiene datos adaptados de Unicode CLDR 46 y Unicode Emoji 16.0 (© Unicode, Inc.; Unicode-3.0), datos abiertos de Nobel Prize API (CC0), y listas de hechos de fuentes oficiales. Fuentes, criterios, hashes y licencias en research/ascension-fuentes.md.",
   "categories": [
     {
@@ -1623,7 +1623,7 @@
     {
       "id": "territorios-europa",
       "title": "Nombra un país o territorio de Europa",
-      "description": "La agrupación usada es la de Unicode CLDR 46. Se aceptan países y territorios con entrada geográfica regular en Unicode CLDR 46; no es una lista de Estados soberanos. Incluye Vaticano, Palestina y Kosovo. Se aceptan nombres habituales y variantes regionales.",
+      "description": "Vale cualquier país o territorio que Unicode CLDR 46 agrupa en Europa. No es una lista de Estados soberanos: también cuentan territorios con nombre propio. Se aceptan nombres habituales y variantes regionales. Incluye Vaticano y Kosovo.",
       "theme": "geografia",
       "sources": [
         {
@@ -1976,7 +1976,7 @@
     {
       "id": "territorios-asia",
       "title": "Nombra un país o territorio de Asia",
-      "description": "La agrupación usada es la de Unicode CLDR 46. Se aceptan países y territorios con entrada geográfica regular en Unicode CLDR 46; no es una lista de Estados soberanos. Incluye Vaticano, Palestina y Kosovo. Se aceptan nombres habituales y variantes regionales.",
+      "description": "Vale cualquier país o territorio que Unicode CLDR 46 agrupa en Asia. No es una lista de Estados soberanos: también cuentan territorios con nombre propio. Se aceptan nombres habituales y variantes regionales. Incluye Palestina.",
       "theme": "geografia",
       "sources": [
         {
@@ -2318,7 +2318,7 @@
     {
       "id": "territorios-africa",
       "title": "Nombra un país o territorio de África",
-      "description": "La agrupación usada es la de Unicode CLDR 46. Se aceptan países y territorios con entrada geográfica regular en Unicode CLDR 46; no es una lista de Estados soberanos. Incluye Vaticano, Palestina y Kosovo. Se aceptan nombres habituales y variantes regionales.",
+      "description": "Vale cualquier país o territorio que Unicode CLDR 46 agrupa en África. No es una lista de Estados soberanos: también cuentan territorios con nombre propio. Se aceptan nombres habituales y variantes regionales. Incluye Sáhara Occidental.",
       "theme": "geografia",
       "sources": [
         {
@@ -2725,7 +2725,7 @@
     {
       "id": "territorios-america",
       "title": "Nombra un país o territorio de América",
-      "description": "La agrupación usada es la de Unicode CLDR 46. Se aceptan países y territorios con entrada geográfica regular en Unicode CLDR 46; no es una lista de Estados soberanos. Incluye Vaticano, Palestina y Kosovo. Se aceptan nombres habituales y variantes regionales.",
+      "description": "Vale cualquier país o territorio que Unicode CLDR 46 agrupa en América. No es una lista de Estados soberanos: también cuentan territorios con nombre propio. Se aceptan nombres habituales y variantes regionales.",
       "theme": "geografia",
       "sources": [
         {
@@ -3096,7 +3096,7 @@
     {
       "id": "territorios-oceania",
       "title": "Nombra un país o territorio de Oceanía",
-      "description": "La agrupación usada es la de Unicode CLDR 46. Se aceptan países y territorios con entrada geográfica regular en Unicode CLDR 46; no es una lista de Estados soberanos. Incluye Vaticano, Palestina y Kosovo. Se aceptan nombres habituales y variantes regionales.",
+      "description": "Vale cualquier país o territorio que Unicode CLDR 46 agrupa en Oceanía. No es una lista de Estados soberanos: también cuentan territorios con nombre propio. Se aceptan nombres habituales y variantes regionales. Incluye islas pequeñas del Pacífico.",
       "theme": "geografia",
       "sources": [
         {
@@ -3204,7 +3204,8 @@
           "id": "nf",
           "name": "Isla Norfolk",
           "aliases": [],
-          "points": 85
+          "points": 100,
+          "million": true
         },
         {
           "id": "cc",
@@ -3326,7 +3327,7 @@
     {
       "id": "emoji-animales",
       "title": "Nombra un animal que tenga emoji oficial",
-      "description": "Se acepta el concepto en español, sus variantes regionales registradas. Conjunto fijo de Unicode Emoji 16.0 y nombres CLDR 46. Las variantes gráficas del mismo concepto se agrupan. No incluye propuestas de emoji posteriores a esa versión.",
+      "description": "Vale cualquier concepto que tenga emoji en Unicode 16.0 (2024), con su nombre en español o una variante regional. Las variantes del mismo emoji cuentan como una sola respuesta.",
       "theme": "emojis",
       "sources": [
         {
@@ -4040,7 +4041,7 @@
     {
       "id": "emoji-comida",
       "title": "Nombra un alimento o bebida con emoji oficial",
-      "description": "Se acepta el concepto en español, sus variantes regionales registradas. Conjunto fijo de Unicode Emoji 16.0 y nombres CLDR 46. Las variantes gráficas del mismo concepto se agrupan. No incluye propuestas de emoji posteriores a esa versión.",
+      "description": "Vale cualquier concepto que tenga emoji en Unicode 16.0 (2024), con su nombre en español o una variante regional. Las variantes del mismo emoji cuentan como una sola respuesta.",
       "theme": "emojis",
       "sources": [
         {
@@ -4888,7 +4889,7 @@
     {
       "id": "emoji-transportes",
       "title": "Nombra un vehículo o medio de transporte con emoji oficial",
-      "description": "Se acepta el concepto en español, sus variantes regionales registradas. Conjunto fijo de Unicode Emoji 16.0 y nombres CLDR 46. Las variantes gráficas del mismo concepto se agrupan. No incluye propuestas de emoji posteriores a esa versión.",
+      "description": "Vale cualquier concepto que tenga emoji en Unicode 16.0 (2024), con su nombre en español o una variante regional. Las variantes del mismo emoji cuentan como una sola respuesta.",
       "theme": "emojis",
       "sources": [
         {
@@ -5226,7 +5227,7 @@
     {
       "id": "emoji-ropa",
       "title": "Nombra una prenda o accesorio con emoji oficial",
-      "description": "Se acepta el concepto en español, sus variantes regionales registradas. Conjunto fijo de Unicode Emoji 16.0 y nombres CLDR 46. Las variantes gráficas del mismo concepto se agrupan. No incluye propuestas de emoji posteriores a esa versión.",
+      "description": "Vale cualquier concepto que tenga emoji en Unicode 16.0 (2024), con su nombre en español o una variante regional. Las variantes del mismo emoji cuentan como una sola respuesta.",
       "theme": "emojis",
       "sources": [
         {
@@ -5578,7 +5579,7 @@
     {
       "id": "emoji-musica",
       "title": "Nombra un instrumento musical con emoji oficial",
-      "description": "Se acepta el concepto en español, sus variantes regionales registradas. Conjunto fijo de Unicode Emoji 16.0 y nombres CLDR 46. Las variantes gráficas del mismo concepto se agrupan. No incluye propuestas de emoji posteriores a esa versión.",
+      "description": "Vale cualquier concepto que tenga emoji en Unicode 16.0 (2024), con su nombre en español o una variante regional. Las variantes del mismo emoji cuentan como una sola respuesta.",
       "theme": "emojis",
       "sources": [
         {
@@ -5607,6 +5608,12 @@
             "piano"
           ],
           "points": 10
+        },
+        {
+          "id": "arpa",
+          "name": "arpa",
+          "aliases": [],
+          "points": 30
         },
         {
           "id": "flauta",
@@ -5649,12 +5656,6 @@
           "points": 60
         },
         {
-          "id": "banjo",
-          "name": "banjo",
-          "aliases": [],
-          "points": 60
-        },
-        {
           "id": "maracas",
           "name": "maracas",
           "aliases": [
@@ -5663,17 +5664,17 @@
           "points": 60
         },
         {
+          "id": "banjo",
+          "name": "banjo",
+          "aliases": [],
+          "points": 85
+        },
+        {
           "id": "tamboril",
           "name": "tamboril",
           "aliases": [
             "djembe"
           ],
-          "points": 60
-        },
-        {
-          "id": "arpa",
-          "name": "arpa",
-          "aliases": [],
           "points": 100
         }
       ],
@@ -5682,7 +5683,7 @@
     {
       "id": "emoji-deportes",
       "title": "Nombra un deporte o material deportivo con emoji oficial",
-      "description": "Se acepta el concepto en español, sus variantes regionales registradas. Conjunto fijo de Unicode Emoji 16.0 y nombres CLDR 46. Las variantes gráficas del mismo concepto se agrupan. No incluye propuestas de emoji posteriores a esa versión.",
+      "description": "Vale cualquier concepto que tenga emoji en Unicode 16.0 (2024), con su nombre en español o una variante regional. Las variantes del mismo emoji cuentan como una sola respuesta.",
       "theme": "emojis",
       "sources": [
         {
@@ -5911,7 +5912,7 @@
     {
       "id": "emoji-oficina",
       "title": "Nombra un objeto de papelería, correo u oficina con emoji oficial",
-      "description": "Se acepta el concepto en español, sus variantes regionales registradas. Conjunto fijo de Unicode Emoji 16.0 y nombres CLDR 46. Las variantes gráficas del mismo concepto se agrupan. No incluye propuestas de emoji posteriores a esa versión.",
+      "description": "Vale cualquier concepto que tenga emoji en Unicode 16.0 (2024), con su nombre en español o una variante regional. Las variantes del mismo emoji cuentan como una sola respuesta.",
       "theme": "emojis",
       "sources": [
         {
@@ -6257,8 +6258,8 @@
     },
     {
       "id": "emoji-herramientas",
-      "title": "Nombra una herramienta u objeto del grupo de herramientas de emoji",
-      "description": "Se acepta el concepto en español, sus variantes regionales registradas. Conjunto fijo de Unicode Emoji 16.0 y nombres CLDR 46. Las variantes gráficas del mismo concepto se agrupan. No incluye propuestas de emoji posteriores a esa versión.",
+      "title": "¿Qué herramienta tiene su propio emoji?",
+      "description": "Vale cualquier concepto que tenga emoji en Unicode 16.0 (2024), con su nombre en español o una variante regional. Las variantes del mismo emoji cuentan como una sola respuesta.",
       "theme": "emojis",
       "sources": [
         {
@@ -6446,7 +6447,7 @@
     {
       "id": "emoji-casa",
       "title": "Nombra un objeto doméstico con emoji oficial",
-      "description": "Se acepta el concepto en español, sus variantes regionales registradas. Conjunto fijo de Unicode Emoji 16.0 y nombres CLDR 46. Las variantes gráficas del mismo concepto se agrupan. No incluye propuestas de emoji posteriores a esa versión.",
+      "description": "Vale cualquier concepto que tenga emoji en Unicode 16.0 (2024), con su nombre en español o una variante regional. Las variantes del mismo emoji cuentan como una sola respuesta.",
       "theme": "emojis",
       "sources": [
         {
@@ -6650,7 +6651,7 @@
     {
       "id": "emoji-tecnologia",
       "title": "Nombra un aparato u objeto de tecnología con emoji oficial",
-      "description": "Se acepta el concepto en español, sus variantes regionales registradas. Conjunto fijo de Unicode Emoji 16.0 y nombres CLDR 46. Las variantes gráficas del mismo concepto se agrupan. No incluye propuestas de emoji posteriores a esa versión.",
+      "description": "Vale cualquier concepto que tenga emoji en Unicode 16.0 (2024), con su nombre en español o una variante regional. Las variantes del mismo emoji cuentan como una sola respuesta.",
       "theme": "emojis",
       "sources": [
         {
@@ -6869,7 +6870,7 @@
     {
       "id": "nobel-physics",
       "title": "Nombra una persona premiada con el Nobel de Física",
-      "description": "Se admiten laureados de 1901 a 2025, inclusive, aunque hayan fallecido. El de Economía es el premio del Banco de Suecia en memoria de Alfred Nobel. El apellido solo se acepta cuando identifica a una única respuesta dentro de esta categoría.",
+      "description": "Cuentan laureados de 1901 a 2025, aunque hayan fallecido. El apellido solo vale cuando identifica a una única persona de la lista.",
       "theme": "nobel",
       "sources": [
         {
@@ -8665,7 +8666,8 @@
           "aliases": [
             "Bothe"
           ],
-          "points": 85
+          "points": 100,
+          "million": true
         },
         {
           "id": "nobel-16",
@@ -8772,7 +8774,7 @@
     {
       "id": "nobel-chemistry",
       "title": "Nombra una persona premiada con el Nobel de Química",
-      "description": "Se admiten laureados de 1901 a 2025, inclusive, aunque hayan fallecido. El de Economía es el premio del Banco de Suecia en memoria de Alfred Nobel. El apellido solo se acepta cuando identifica a una única respuesta dentro de esta categoría.",
+      "description": "Cuentan laureados de 1901 a 2025, aunque hayan fallecido. El apellido solo vale cuando identifica a una única persona de la lista.",
       "theme": "nobel",
       "sources": [
         {
@@ -10426,7 +10428,7 @@
     {
       "id": "nobel-medicine",
       "title": "Nombra una persona premiada con el Nobel de Medicina o Fisiología",
-      "description": "Se admiten laureados de 1901 a 2025, inclusive, aunque hayan fallecido. El de Economía es el premio del Banco de Suecia en memoria de Alfred Nobel. El apellido solo se acepta cuando identifica a una única respuesta dentro de esta categoría.",
+      "description": "Cuentan laureados de 1901 a 2025, aunque hayan fallecido. El apellido solo vale cuando identifica a una única persona de la lista.",
       "theme": "nobel",
       "sources": [
         {
@@ -12384,7 +12386,7 @@
     {
       "id": "nobel-literature",
       "title": "Nombra una persona premiada con el Nobel de Literatura",
-      "description": "Se admiten laureados de 1901 a 2025, inclusive, aunque hayan fallecido. El de Economía es el premio del Banco de Suecia en memoria de Alfred Nobel. El apellido solo se acepta cuando identifica a una única respuesta dentro de esta categoría.",
+      "description": "Cuentan laureados de 1901 a 2025, aunque hayan fallecido. El apellido solo vale cuando identifica a una única persona de la lista.",
       "theme": "nobel",
       "sources": [
         {
@@ -13059,7 +13061,7 @@
         },
         {
           "id": "nobel-641",
-          "name": "Miguel Angel Asturias",
+          "name": "Miguel Ángel Asturias",
           "aliases": [
             "Asturias"
           ],
@@ -13375,7 +13377,7 @@
     {
       "id": "nobel-peace",
       "title": "Nombra una persona o entidad premiada con el Nobel de la Paz",
-      "description": "Se admiten laureados de 1901 a 2025, inclusive, aunque hayan fallecido. El de Economía es el premio del Banco de Suecia en memoria de Alfred Nobel. El apellido solo se acepta cuando identifica a una única respuesta dentro de esta categoría.",
+      "description": "Cuentan laureados de 1901 a 2025, aunque hayan fallecido. El apellido solo vale cuando identifica a una única persona de la lista.",
       "theme": "nobel",
       "sources": [
         {
@@ -14521,7 +14523,7 @@
     {
       "id": "nobel-economics",
       "title": "Nombra una persona premiada con el Nobel de Economía",
-      "description": "Se admiten laureados de 1901 a 2025, inclusive, aunque hayan fallecido. El de Economía es el premio del Banco de Suecia en memoria de Alfred Nobel. El apellido solo se acepta cuando identifica a una única respuesta dentro de esta categoría.",
+      "description": "Cuentan laureados de 1901 a 2025, aunque hayan fallecido. El apellido solo vale cuando identifica a una única persona de la lista. Es el premio del Banco de Suecia en memoria de Alfred Nobel, desde 1969.",
       "theme": "nobel",
       "sources": [
         {
@@ -17049,7 +17051,8 @@
           "aliases": [
             "Reticulum"
           ],
-          "points": 85
+          "points": 100,
+          "million": true
         },
         {
           "id": "const-sextans",
@@ -17631,8 +17634,8 @@
     },
     {
       "id": "idiomas",
-      "title": "Nombra una lengua con código ISO 639-1",
-      "description": "Se aceptan las lenguas con código ISO 639-1 de dos letras de la lista consultada, incluidos latín, esperanto y otras lenguas históricas o construidas presentes. Escribe su nombre, no hace falta conocer el código.",
+      "title": "Nombra un idioma del mundo",
+      "description": "Valen las 183 lenguas con código ISO 639-1, que cubren los idiomas más hablados, el latín y el esperanto. Escribe su nombre en español; no hace falta saber el código.",
       "theme": "lengua",
       "sources": [
         {
@@ -18874,7 +18877,8 @@
           "aliases": [
             "Kwanyama"
           ],
-          "points": 85
+          "points": 100,
+          "million": true
         },
         {
           "id": "idioma-li",
@@ -19047,8 +19051,8 @@
     },
     {
       "id": "monedas",
-      "title": "Nombra una moneda de curso legal el 1 de enero de 2024",
-      "description": "Conjunto fijado a esa fecha con el historial de monedas de Unicode CLDR 46. Se aceptan nombres específicos y códigos ISO; «peso», «dólar» o «franco» sin país no identifican una moneda concreta. No incluye criptomonedas ni monedas ya retiradas en esa fecha.",
+      "title": "Nombra la moneda oficial de algún país",
+      "description": "Cuenta cualquier moneda de curso legal el 1 de enero de 2024, según Unicode CLDR 46. Di la moneda concreta: «peso», «dólar» o «franco» sin país no bastan. Vale el código ISO. No cuentan criptomonedas ni monedas retiradas, como la peseta.",
       "theme": "economia",
       "sources": [
         {
@@ -20098,7 +20102,8 @@
           "aliases": [
             "STN"
           ],
-          "points": 85
+          "points": 100,
+          "million": true
         },
         {
           "id": "moneda-fjd",
@@ -20321,8 +20326,8 @@
     },
     {
       "id": "pixar",
-      "title": "¿Qué película de Pixar pondrías en una noche de cine?",
-      "description": "Cuentan los largometrajes estrenados hasta 2025. Puedes usar el título original o el de tu región.",
+      "title": "¿Qué largometraje estrenó Pixar hasta 2025?",
+      "description": "Cuenta la filmografía del estudio hasta 2025 inclusive. Puedes usar el título original o el de tu región.",
       "theme": "cine",
       "sources": [
         {
@@ -20546,8 +20551,8 @@
     },
     {
       "id": "disney-animacion",
-      "title": "¿Qué película animada de Disney recordarías de memoria?",
-      "description": "Cuentan las películas de Walt Disney Animation Studios hasta Vaiana 2. Puedes usar el título de tu región.",
+      "title": "¿Qué película estrenó Walt Disney Animation Studios?",
+      "description": "Cuenta la filmografía de ese estudio hasta Vaiana 2 (Moana 2), inclusive. Vale el título de tu región.",
       "theme": "cine",
       "sources": [
         {
@@ -21028,7 +21033,8 @@
           "aliases": [
             "Make Mine Music"
           ],
-          "points": 100
+          "points": 100,
+          "million": true
         },
         {
           "id": "saludosamigos",
@@ -21058,7 +21064,7 @@
     },
     {
       "id": "oscar-animacion",
-      "title": "¿Qué película ha ganado el Óscar a mejor animación?",
+      "title": "¿Qué película ganó el Óscar a mejor largometraje animado?",
       "description": "Busca ganadoras del premio a largometraje animado en las ceremonias de 2002 a 2025. Valen títulos originales y traducidos.",
       "theme": "cine",
       "sources": [
@@ -21251,7 +21257,7 @@
     },
     {
       "id": "pokemon-kanto",
-      "title": "¿Recuerdas algún Pokémon de los 151 originales?",
+      "title": "Nombra uno de los primeros 151 Pokémon",
       "description": "Vale cualquier especie de la Pokédex de Kanto, del número 1 al 151. Escribe el nombre de la especie.",
       "theme": "videojuegos",
       "sources": [
@@ -22809,7 +22815,7 @@
     },
     {
       "id": "deportes-paris",
-      "title": "¿En qué deporte competirías en París 2024?",
+      "title": "¿Qué deporte formó parte de los Juegos Olímpicos de París 2024?",
       "description": "Cuenta cualquiera de los 32 deportes del programa. Puedes nombrar una disciplina y se agrupa con su deporte.",
       "theme": "deporte",
       "sources": [
@@ -23085,7 +23091,7 @@
     },
     {
       "id": "mundial-catar",
-      "title": "Nombra una selección que jugó el Mundial de Catar 2022",
+      "title": "¿Qué selección jugó el Mundial masculino de Catar 2022?",
       "description": "Son las 32 selecciones de la fase final masculina. Escribe el país o el nombre habitual de la selección.",
       "theme": "deporte",
       "sources": [
@@ -23995,8 +24001,8 @@
     },
     {
       "id": "legumbres-secas",
-      "title": "¿Qué legumbre seca echarías en una olla?",
-      "description": "Busca las clases de semillas secas de la FAO. Se agrupan los nombres regionales y las variedades del mismo tipo.",
+      "title": "¿Qué legumbre se cosecha como semilla seca para comer?",
+      "description": "Usamos la clasificación de legumbres secas de la FAO. Las variedades y los nombres regionales cuentan por su tipo.",
       "theme": "cocina",
       "sources": [
         {
@@ -24402,7 +24408,7 @@
     },
     {
       "id": "planetas-y-enanos",
-      "title": "En el sistema solar, ¿qué planeta visitarías?",
+      "title": "¿Qué planeta o planeta enano del sistema solar visitarías?",
       "description": "Valen los ocho planetas y los cinco planetas enanos de la lista de la NASA.",
       "theme": "espacio",
       "sources": [
@@ -24586,7 +24592,7 @@
     },
     {
       "id": "capitales-ue",
-      "title": "Haz una escapada a una capital de la Unión Europea",
+      "title": "¿Qué ciudad es capital de un país de la Unión Europea?",
       "description": "Nombra la capital de uno de los 27 países de la UE. Valen sus nombres habituales en español y en el idioma local.",
       "theme": "geografia",
       "sources": [
@@ -25608,7 +25614,8 @@
           "aliases": [
             "Timon of Athens"
           ],
-          "points": 85
+          "points": 100,
+          "million": true
         },
         {
           "id": "titoandronico",
@@ -25807,7 +25814,8 @@
           "id": "twoagainstnature",
           "name": "Two Against Nature",
           "aliases": [],
-          "points": 85
+          "points": 100,
+          "million": true
         },
         {
           "id": "riverthejoniletters",
@@ -25998,6 +26006,2589 @@
         }
       ],
       "audience": "challenge"
+    },
+    {
+      "id": "territorios-misma-letra",
+      "title": "¿Qué país o territorio empieza y acaba por la misma letra?",
+      "description": "Usamos los nombres de CLDR en español con variantes regionales. Las tildes no cambian la letra.",
+      "theme": "geografia",
+      "sources": [
+        {
+          "title": "Unicode CLDR 46: nombres y agrupaciones territoriales",
+          "url": "https://raw.githubusercontent.com/unicode-org/cldr/release-46/common/main/es.xml",
+          "license": "Unicode-3.0",
+          "attribution": "© Unicode, Inc.; licencia en research/ascension-fuentes.md."
+        },
+        {
+          "title": "CLDR 46: códigos geográficos regulares",
+          "url": "https://raw.githubusercontent.com/unicode-org/cldr/release-46/common/validity/region.xml",
+          "license": "Unicode-3.0"
+        },
+        {
+          "title": "FundéuRAE, Arabia Saudí y Arabia Saudita",
+          "url": "https://www.fundeu.es/recomendacion/arabia-saudiarabia-saudita/"
+        }
+      ],
+      "answers": [
+        {
+          "id": "de",
+          "name": "Alemania",
+          "aliases": [],
+          "points": 10
+        },
+        {
+          "id": "ar",
+          "name": "Argentina",
+          "aliases": [],
+          "points": 10
+        },
+        {
+          "id": "au",
+          "name": "Australia",
+          "aliases": [],
+          "points": 10
+        },
+        {
+          "id": "ad",
+          "name": "Andorra",
+          "aliases": [],
+          "points": 30
+        },
+        {
+          "id": "aq",
+          "name": "Antártida",
+          "aliases": [],
+          "points": 30
+        },
+        {
+          "id": "sa",
+          "name": "Arabia Saudita",
+          "aliases": [],
+          "points": 30
+        },
+        {
+          "id": "dz",
+          "name": "Argelia",
+          "aliases": [],
+          "points": 30
+        },
+        {
+          "id": "at",
+          "name": "Austria",
+          "aliases": [],
+          "points": 30
+        },
+        {
+          "id": "al",
+          "name": "Albania",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "ao",
+          "name": "Angola",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "ag",
+          "name": "Antigua y Barbuda",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "am",
+          "name": "Armenia",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "aw",
+          "name": "Aruba",
+          "aliases": [],
+          "points": 85
+        },
+        {
+          "id": "kn",
+          "name": "San Cristóbal y Nieves",
+          "aliases": [],
+          "points": 85
+        },
+        {
+          "id": "vc",
+          "name": "San Vicente y las Granadinas",
+          "aliases": [],
+          "points": 85
+        },
+        {
+          "id": "ai",
+          "name": "Anguila",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "id": "sc",
+          "name": "Seychelles",
+          "aliases": [],
+          "points": 100
+        }
+      ],
+      "audience": "discovery",
+      "connection": true,
+      "excludedGuesses": [
+        "Arabia Saudí"
+      ]
+    },
+    {
+      "id": "elementos-simbolo-una-letra",
+      "title": "¿Qué elemento químico tiene un símbolo de una sola letra?",
+      "description": "Vale escribir el nombre del elemento o su símbolo actual en la tabla periódica.",
+      "theme": "ciencia",
+      "sources": [
+        {
+          "title": "IUPAC: tabla periódica de los elementos",
+          "url": "https://iupac.org/what-we-do/periodic-table-of-elements/"
+        },
+        {
+          "title": "Real Sociedad Española de Química: nombres en español",
+          "url": "https://gehci.rseq.org/wp-content/uploads/2024/11/4a_El_Club_del_Alambique_Vol2_No1_Marzo_2024_corregido.pdf"
+        }
+      ],
+      "answers": [
+        {
+          "id": "elemento-16",
+          "name": "Azufre",
+          "aliases": [
+            "S"
+          ],
+          "points": 10
+        },
+        {
+          "id": "elemento-6",
+          "name": "Carbono",
+          "aliases": [
+            "C"
+          ],
+          "points": 10
+        },
+        {
+          "id": "elemento-1",
+          "name": "Hidrógeno",
+          "aliases": [
+            "H"
+          ],
+          "points": 10
+        },
+        {
+          "id": "elemento-7",
+          "name": "Nitrógeno",
+          "aliases": [
+            "N"
+          ],
+          "points": 10
+        },
+        {
+          "id": "elemento-8",
+          "name": "Oxígeno",
+          "aliases": [
+            "O"
+          ],
+          "points": 10
+        },
+        {
+          "id": "elemento-9",
+          "name": "Flúor",
+          "aliases": [
+            "F"
+          ],
+          "points": 30
+        },
+        {
+          "id": "elemento-15",
+          "name": "Fósforo",
+          "aliases": [
+            "P"
+          ],
+          "points": 30
+        },
+        {
+          "id": "elemento-19",
+          "name": "Potasio",
+          "aliases": [
+            "K"
+          ],
+          "points": 30
+        },
+        {
+          "id": "elemento-92",
+          "name": "Uranio",
+          "aliases": [
+            "U"
+          ],
+          "points": 30
+        },
+        {
+          "id": "elemento-53",
+          "name": "Yodo",
+          "aliases": [
+            "I",
+            "Iodo"
+          ],
+          "points": 30
+        },
+        {
+          "id": "elemento-5",
+          "name": "Boro",
+          "aliases": [
+            "B"
+          ],
+          "points": 60
+        },
+        {
+          "id": "elemento-74",
+          "name": "Wolframio",
+          "aliases": [
+            "W",
+            "Tungsteno",
+            "Volframio"
+          ],
+          "points": 60
+        },
+        {
+          "id": "elemento-23",
+          "name": "Vanadio",
+          "aliases": [
+            "V"
+          ],
+          "points": 85
+        },
+        {
+          "id": "elemento-39",
+          "name": "Itrio",
+          "aliases": [
+            "Y",
+            "Ytrio"
+          ],
+          "points": 100
+        }
+      ],
+      "audience": "discovery",
+      "connection": true
+    },
+    {
+      "id": "mundiales-catar-australia",
+      "title": "¿Qué país jugó el Mundial masculino de 2022 y el femenino de 2023?",
+      "description": "La selección del país debe aparecer en la fase final de ambos Mundiales de fútbol.",
+      "theme": "deporte",
+      "sources": [
+        {
+          "title": "FIFA, selecciones y grupos de Catar 2022",
+          "url": "https://www.fifa.com/es/articles/qatar-2022-todo-lo-que-tienes-que-saber"
+        },
+        {
+          "title": "FIFA, selecciones clasificadas al Mundial femenino de 2023",
+          "url": "https://www.fifa.com/es/articles/los-equipos-clasificados-a-la-copa-mundial-femenina-de-la-fifa-2023"
+        }
+      ],
+      "answers": [
+        {
+          "id": "argentina",
+          "name": "Argentina",
+          "aliases": [
+            "La Albiceleste"
+          ],
+          "points": 10
+        },
+        {
+          "id": "brasil",
+          "name": "Brasil",
+          "aliases": [
+            "Brazil"
+          ],
+          "points": 10
+        },
+        {
+          "id": "espana",
+          "name": "España",
+          "aliases": [
+            "Spain"
+          ],
+          "points": 10
+        },
+        {
+          "id": "estadosunidos",
+          "name": "Estados Unidos",
+          "aliases": [
+            "USA",
+            "EEUU"
+          ],
+          "points": 10
+        },
+        {
+          "id": "inglaterra",
+          "name": "Inglaterra",
+          "aliases": [
+            "England"
+          ],
+          "points": 10
+        },
+        {
+          "id": "alemania",
+          "name": "Alemania",
+          "aliases": [
+            "Germany"
+          ],
+          "points": 30
+        },
+        {
+          "id": "francia",
+          "name": "Francia",
+          "aliases": [
+            "France"
+          ],
+          "points": 30
+        },
+        {
+          "id": "japon",
+          "name": "Japón",
+          "aliases": [
+            "Japan"
+          ],
+          "points": 30
+        },
+        {
+          "id": "paisesbajos",
+          "name": "Países Bajos",
+          "aliases": [
+            "Holanda",
+            "Netherlands"
+          ],
+          "points": 30
+        },
+        {
+          "id": "australia",
+          "name": "Australia",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "canada",
+          "name": "Canadá",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "coreadelsur",
+          "name": "Corea del Sur",
+          "aliases": [
+            "República de Corea"
+          ],
+          "points": 60
+        },
+        {
+          "id": "marruecos",
+          "name": "Marruecos",
+          "aliases": [
+            "Morocco"
+          ],
+          "points": 60
+        },
+        {
+          "id": "portugal",
+          "name": "Portugal",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "dinamarca",
+          "name": "Dinamarca",
+          "aliases": [
+            "Denmark"
+          ],
+          "points": 85
+        },
+        {
+          "id": "suiza",
+          "name": "Suiza",
+          "aliases": [
+            "Switzerland"
+          ],
+          "points": 85
+        },
+        {
+          "id": "costarica",
+          "name": "Costa Rica",
+          "aliases": [],
+          "points": 100
+        }
+      ],
+      "audience": "discovery",
+      "connection": true
+    },
+    {
+      "id": "pixar-oscar-animacion",
+      "title": "¿Qué película de Pixar ganó el Óscar a mejor largometraje animado?",
+      "description": "Cuentan las ceremonias hasta 2025 inclusive. Vale el título original o el de tu región.",
+      "theme": "cine",
+      "sources": [
+        {
+          "title": "Filmografía oficial de Pixar",
+          "url": "https://www.pixar.com/feature-films/"
+        },
+        {
+          "title": "Base de datos oficial de los Óscar",
+          "url": "https://awardsdatabase.oscars.org/"
+        }
+      ],
+      "answers": [
+        {
+          "id": "buscandoanemo",
+          "name": "Buscando a Nemo",
+          "aliases": [
+            "Finding Nemo"
+          ],
+          "points": 10
+        },
+        {
+          "id": "coco",
+          "name": "Coco",
+          "aliases": [],
+          "points": 10
+        },
+        {
+          "id": "ratatouille",
+          "name": "Ratatouille",
+          "aliases": [],
+          "points": 10
+        },
+        {
+          "id": "delreves",
+          "name": "Del revés",
+          "aliases": [
+            "Intensamente",
+            "Inside Out"
+          ],
+          "points": 30
+        },
+        {
+          "id": "losincreibles",
+          "name": "Los Increíbles",
+          "aliases": [
+            "The Incredibles"
+          ],
+          "points": 30
+        },
+        {
+          "id": "up",
+          "name": "Up",
+          "aliases": [
+            "Up Una aventura de altura"
+          ],
+          "points": 30
+        },
+        {
+          "id": "walle",
+          "name": "WALL·E",
+          "aliases": [],
+          "points": 30
+        },
+        {
+          "id": "toystory3",
+          "name": "Toy Story 3",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "toystory4",
+          "name": "Toy Story 4",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "valiente",
+          "name": "Valiente",
+          "aliases": [
+            "Brave",
+            "Indomable"
+          ],
+          "points": 85
+        },
+        {
+          "id": "soul",
+          "name": "Soul",
+          "aliases": [],
+          "points": 100
+        }
+      ],
+      "audience": "discovery",
+      "connection": true
+    },
+    {
+      "id": "kanto-tipo-agua",
+      "title": "¿Qué Pokémon de Kanto tiene el tipo Agua?",
+      "description": "Busca entre los 151 originales y piensa en su forma de Kanto. Las especies con un segundo tipo también cuentan.",
+      "theme": "videojuegos",
+      "sources": [
+        {
+          "title": "Pokédex oficial y repertorio original de Kanto",
+          "url": "https://www.pokemon.com/el/pokedex"
+        }
+      ],
+      "answers": [
+        {
+          "id": "blastoise",
+          "name": "Blastoise",
+          "aliases": [],
+          "points": 10
+        },
+        {
+          "id": "gyarados",
+          "name": "Gyarados",
+          "aliases": [],
+          "points": 10
+        },
+        {
+          "id": "magikarp",
+          "name": "Magikarp",
+          "aliases": [],
+          "points": 10
+        },
+        {
+          "id": "psyduck",
+          "name": "Psyduck",
+          "aliases": [],
+          "points": 10
+        },
+        {
+          "id": "squirtle",
+          "name": "Squirtle",
+          "aliases": [],
+          "points": 10
+        },
+        {
+          "id": "lapras",
+          "name": "Lapras",
+          "aliases": [],
+          "points": 30
+        },
+        {
+          "id": "poliwag",
+          "name": "Poliwag",
+          "aliases": [],
+          "points": 30
+        },
+        {
+          "id": "slowpoke",
+          "name": "Slowpoke",
+          "aliases": [],
+          "points": 30
+        },
+        {
+          "id": "staryu",
+          "name": "Staryu",
+          "aliases": [],
+          "points": 30
+        },
+        {
+          "id": "vaporeon",
+          "name": "Vaporeon",
+          "aliases": [],
+          "points": 30
+        },
+        {
+          "id": "cloyster",
+          "name": "Cloyster",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "dewgong",
+          "name": "Dewgong",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "golduck",
+          "name": "Golduck",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "horsea",
+          "name": "Horsea",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "kabutops",
+          "name": "Kabutops",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "kingler",
+          "name": "Kingler",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "krabby",
+          "name": "Krabby",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "poliwhirl",
+          "name": "Poliwhirl",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "poliwrath",
+          "name": "Poliwrath",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "shellder",
+          "name": "Shellder",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "slowbro",
+          "name": "Slowbro",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "starmie",
+          "name": "Starmie",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "tentacool",
+          "name": "Tentacool",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "tentacruel",
+          "name": "Tentacruel",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "wartortle",
+          "name": "Wartortle",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "goldeen",
+          "name": "Goldeen",
+          "aliases": [],
+          "points": 85
+        },
+        {
+          "id": "kabuto",
+          "name": "Kabuto",
+          "aliases": [],
+          "points": 85
+        },
+        {
+          "id": "omanyte",
+          "name": "Omanyte",
+          "aliases": [],
+          "points": 85
+        },
+        {
+          "id": "seadra",
+          "name": "Seadra",
+          "aliases": [],
+          "points": 85
+        },
+        {
+          "id": "seel",
+          "name": "Seel",
+          "aliases": [],
+          "points": 85
+        },
+        {
+          "id": "omastar",
+          "name": "Omastar",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "id": "seaking",
+          "name": "Seaking",
+          "aliases": [],
+          "points": 100,
+          "million": true
+        }
+      ],
+      "audience": "discovery",
+      "connection": true
+    },
+    {
+      "id": "aves-con-emoji",
+      "title": "¿Qué ave real tiene su propio emoji?",
+      "description": "Usamos Unicode Emoji 16.0. Las versiones de un mismo animal cuentan juntas, como las de un pollito.",
+      "theme": "emojis",
+      "sources": [
+        {
+          "title": "Unicode Emoji 16.0 y nombres españoles CLDR 46",
+          "url": "https://unicode.org/Public/emoji/16.0/emoji-test.txt",
+          "license": "Unicode-3.0",
+          "attribution": "© Unicode, Inc. Nombres y clasificación adaptados; licencia y fuentes en research/ascension-fuentes.md."
+        },
+        {
+          "title": "CLDR 46: nombres españoles de emoji",
+          "url": "https://raw.githubusercontent.com/unicode-org/cldr/release-46/common/annotations/es.xml",
+          "license": "Unicode-3.0"
+        }
+      ],
+      "answers": [
+        {
+          "id": "gallina",
+          "name": "gallina",
+          "aliases": [],
+          "points": 10
+        },
+        {
+          "id": "pajaro",
+          "name": "pájaro",
+          "aliases": [
+            "ave"
+          ],
+          "points": 10
+        },
+        {
+          "id": "pato",
+          "name": "pato",
+          "aliases": [],
+          "points": 10
+        },
+        {
+          "id": "pinguino",
+          "name": "pingüino",
+          "aliases": [],
+          "points": 10
+        },
+        {
+          "id": "pollito",
+          "name": "pollito",
+          "aliases": [
+            "pollito rompiendo el cascarón",
+            "pollito",
+            "pollito de frente"
+          ],
+          "points": 10
+        },
+        {
+          "id": "aguila",
+          "name": "águila",
+          "aliases": [],
+          "points": 30
+        },
+        {
+          "id": "buho",
+          "name": "búho",
+          "aliases": [
+            "lechuza"
+          ],
+          "points": 30
+        },
+        {
+          "id": "gallo",
+          "name": "gallo",
+          "aliases": [],
+          "points": 30
+        },
+        {
+          "id": "loro",
+          "name": "loro",
+          "aliases": [],
+          "points": 30
+        },
+        {
+          "id": "paloma",
+          "name": "paloma",
+          "aliases": [],
+          "points": 30
+        },
+        {
+          "id": "cisne",
+          "name": "cisne",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "flamenco",
+          "name": "flamenco",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "pavo",
+          "name": "pavo",
+          "aliases": [
+            "guajolote"
+          ],
+          "points": 60
+        },
+        {
+          "id": "pavoreal",
+          "name": "pavo real",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "oca",
+          "name": "oca",
+          "aliases": [
+            "ganso"
+          ],
+          "points": 85
+        },
+        {
+          "id": "pajaronegro",
+          "name": "pájaro negro",
+          "aliases": [
+            "cuervo",
+            "grajo",
+            "mirlo"
+          ],
+          "points": 85
+        },
+        {
+          "id": "dodo",
+          "name": "dodo",
+          "aliases": [],
+          "points": 100
+        }
+      ],
+      "audience": "discovery",
+      "connection": true,
+      "excludedGuesses": [
+        "ciervo"
+      ]
+    },
+    {
+      "id": "monedas-dolar-peso-franco",
+      "title": "¿Qué moneda de 2024 lleva «dólar», «peso» o «franco» en su nombre?",
+      "description": "Se toma el nombre en español y el curso legal el 1 de enero de 2024. Identifica la moneda concreta o escribe su código ISO.",
+      "theme": "economia",
+      "sources": [
+        {
+          "title": "Unicode CLDR 46: monedas por territorio e historial",
+          "url": "https://raw.githubusercontent.com/unicode-org/cldr/release-46/common/supplemental/supplementalData.xml",
+          "license": "Unicode-3.0"
+        },
+        {
+          "title": "Unicode CLDR 46: nombres españoles de monedas",
+          "url": "https://raw.githubusercontent.com/unicode-org/cldr/release-46/common/main/es.xml",
+          "license": "Unicode-3.0"
+        }
+      ],
+      "answers": [
+        {
+          "id": "moneda-usd",
+          "name": "dólar estadounidense",
+          "aliases": [
+            "dólar americano",
+            "dólar de Estados Unidos",
+            "USD"
+          ],
+          "points": 10
+        },
+        {
+          "id": "moneda-ars",
+          "name": "peso argentino",
+          "aliases": [
+            "ARS"
+          ],
+          "points": 10
+        },
+        {
+          "id": "moneda-clp",
+          "name": "peso chileno",
+          "aliases": [
+            "CLP"
+          ],
+          "points": 10
+        },
+        {
+          "id": "moneda-cop",
+          "name": "peso colombiano",
+          "aliases": [
+            "COP"
+          ],
+          "points": 10
+        },
+        {
+          "id": "moneda-mxn",
+          "name": "peso mexicano",
+          "aliases": [
+            "MXN"
+          ],
+          "points": 10
+        },
+        {
+          "id": "moneda-aud",
+          "name": "dólar australiano",
+          "aliases": [
+            "AUD"
+          ],
+          "points": 30
+        },
+        {
+          "id": "moneda-cad",
+          "name": "dólar canadiense",
+          "aliases": [
+            "CAD"
+          ],
+          "points": 30
+        },
+        {
+          "id": "moneda-chf",
+          "name": "franco suizo",
+          "aliases": [
+            "CHF"
+          ],
+          "points": 30
+        },
+        {
+          "id": "moneda-cup",
+          "name": "peso cubano",
+          "aliases": [
+            "CUP"
+          ],
+          "points": 30
+        },
+        {
+          "id": "moneda-dop",
+          "name": "peso dominicano",
+          "aliases": [
+            "DOP"
+          ],
+          "points": 30
+        },
+        {
+          "id": "moneda-uyu",
+          "name": "peso uruguayo",
+          "aliases": [
+            "UYU"
+          ],
+          "points": 30
+        },
+        {
+          "id": "moneda-bsd",
+          "name": "dólar bahameño",
+          "aliases": [
+            "BSD"
+          ],
+          "points": 60
+        },
+        {
+          "id": "moneda-bbd",
+          "name": "dólar barbadense",
+          "aliases": [
+            "BBD"
+          ],
+          "points": 60
+        },
+        {
+          "id": "moneda-bzd",
+          "name": "dólar beliceño",
+          "aliases": [
+            "BZD"
+          ],
+          "points": 60
+        },
+        {
+          "id": "moneda-bmd",
+          "name": "dólar bermudeño",
+          "aliases": [
+            "BMD"
+          ],
+          "points": 60
+        },
+        {
+          "id": "moneda-bnd",
+          "name": "dólar bruneano",
+          "aliases": [
+            "BND"
+          ],
+          "points": 60
+        },
+        {
+          "id": "moneda-kyd",
+          "name": "dólar de las Islas Caimán",
+          "aliases": [
+            "KYD"
+          ],
+          "points": 60
+        },
+        {
+          "id": "moneda-xcd",
+          "name": "dólar del Caribe Oriental",
+          "aliases": [
+            "XCD"
+          ],
+          "points": 60
+        },
+        {
+          "id": "moneda-ttd",
+          "name": "dólar de Trinidad y Tobago",
+          "aliases": [
+            "TTD"
+          ],
+          "points": 60
+        },
+        {
+          "id": "moneda-gyd",
+          "name": "dólar guyanés",
+          "aliases": [
+            "GYD"
+          ],
+          "points": 60
+        },
+        {
+          "id": "moneda-hkd",
+          "name": "dólar hongkonés",
+          "aliases": [
+            "HKD"
+          ],
+          "points": 60
+        },
+        {
+          "id": "moneda-jmd",
+          "name": "dólar jamaicano",
+          "aliases": [
+            "JMD"
+          ],
+          "points": 60
+        },
+        {
+          "id": "moneda-lrd",
+          "name": "dólar liberiano",
+          "aliases": [
+            "LRD"
+          ],
+          "points": 60
+        },
+        {
+          "id": "moneda-nzd",
+          "name": "dólar neozelandés",
+          "aliases": [
+            "NZD"
+          ],
+          "points": 60
+        },
+        {
+          "id": "moneda-sgd",
+          "name": "dólar singapurense",
+          "aliases": [
+            "SGD"
+          ],
+          "points": 60
+        },
+        {
+          "id": "moneda-zwl",
+          "name": "dólar zimbabuense",
+          "aliases": [
+            "ZWL"
+          ],
+          "points": 60
+        },
+        {
+          "id": "moneda-xaf",
+          "name": "franco CFA de África Central",
+          "aliases": [
+            "XAF"
+          ],
+          "points": 60
+        },
+        {
+          "id": "moneda-xof",
+          "name": "franco CFA de África Occidental",
+          "aliases": [
+            "XOF"
+          ],
+          "points": 60
+        },
+        {
+          "id": "moneda-cdf",
+          "name": "franco congoleño",
+          "aliases": [
+            "CDF"
+          ],
+          "points": 60
+        },
+        {
+          "id": "moneda-gnf",
+          "name": "franco guineano",
+          "aliases": [
+            "GNF"
+          ],
+          "points": 60
+        },
+        {
+          "id": "moneda-rwf",
+          "name": "franco ruandés",
+          "aliases": [
+            "RWF"
+          ],
+          "points": 60
+        },
+        {
+          "id": "moneda-twd",
+          "name": "nuevo dólar taiwanés",
+          "aliases": [
+            "TWD"
+          ],
+          "points": 60
+        },
+        {
+          "id": "moneda-php",
+          "name": "peso filipino",
+          "aliases": [
+            "PHP"
+          ],
+          "points": 60
+        },
+        {
+          "id": "moneda-fjd",
+          "name": "dólar fiyiano",
+          "aliases": [
+            "FJD"
+          ],
+          "points": 85
+        },
+        {
+          "id": "moneda-nad",
+          "name": "dólar namibio",
+          "aliases": [
+            "NAD"
+          ],
+          "points": 85
+        },
+        {
+          "id": "moneda-sbd",
+          "name": "dólar salomonense",
+          "aliases": [
+            "SBD"
+          ],
+          "points": 85
+        },
+        {
+          "id": "moneda-srd",
+          "name": "dólar surinamés",
+          "aliases": [
+            "SRD"
+          ],
+          "points": 85
+        },
+        {
+          "id": "moneda-bif",
+          "name": "franco burundés",
+          "aliases": [
+            "BIF"
+          ],
+          "points": 85
+        },
+        {
+          "id": "moneda-xpf",
+          "name": "franco CFP",
+          "aliases": [
+            "XPF"
+          ],
+          "points": 85
+        },
+        {
+          "id": "moneda-djf",
+          "name": "franco yibutiano",
+          "aliases": [
+            "DJF"
+          ],
+          "points": 100,
+          "million": true
+        },
+        {
+          "id": "moneda-kmf",
+          "name": "franco comorense",
+          "aliases": [
+            "KMF"
+          ],
+          "points": 100
+        }
+      ],
+      "audience": "discovery",
+      "connection": true
+    },
+    {
+      "id": "nobel-literatura-espanol",
+      "title": "¿Qué Nobel de Literatura escribió su obra en español?",
+      "description": "Cuenta cualquier autor o autora de lengua española que haya recibido el Nobel de Literatura hasta 2025.",
+      "theme": "nobel",
+      "sources": [
+        {
+          "title": "Nobel Prize API: laureados y categorías, corte 2025",
+          "url": "https://api.nobelprize.org/v1/laureate.json",
+          "license": "CC0-1.0",
+          "attribution": "Nobel Prize API, datos abiertos; solo nombres y pertenencia a categoría."
+        },
+        {
+          "title": "Instituto Cervantes, Premios Nobel de literatura en español",
+          "url": "https://londres.cervantes.es/FichasCultura/Ficha91118_22_1.htm"
+        }
+      ],
+      "answers": [
+        {
+          "id": "nobel-659",
+          "name": "Gabriel García Márquez",
+          "aliases": [
+            "García Márquez"
+          ],
+          "points": 10
+        },
+        {
+          "id": "nobel-854",
+          "name": "Mario Vargas Llosa",
+          "aliases": [
+            "Vargas Llosa"
+          ],
+          "points": 10
+        },
+        {
+          "id": "nobel-645",
+          "name": "Pablo Neruda",
+          "aliases": [
+            "Neruda"
+          ],
+          "points": 10
+        },
+        {
+          "id": "nobel-666",
+          "name": "Camilo José Cela",
+          "aliases": [
+            "Cela"
+          ],
+          "points": 30
+        },
+        {
+          "id": "nobel-615",
+          "name": "Gabriela Mistral",
+          "aliases": [],
+          "points": 30
+        },
+        {
+          "id": "nobel-667",
+          "name": "Octavio Paz",
+          "aliases": [
+            "Paz"
+          ],
+          "points": 30
+        },
+        {
+          "id": "nobel-627",
+          "name": "Juan Ramón Jiménez",
+          "aliases": [
+            "Jiménez"
+          ],
+          "points": 60
+        },
+        {
+          "id": "nobel-653",
+          "name": "Vicente Aleixandre",
+          "aliases": [
+            "Aleixandre"
+          ],
+          "points": 60
+        },
+        {
+          "id": "nobel-592",
+          "name": "Jacinto Benavente",
+          "aliases": [
+            "Benavente"
+          ],
+          "points": 100,
+          "million": true
+        },
+        {
+          "id": "nobel-641",
+          "name": "Miguel Ángel Asturias",
+          "aliases": [
+            "Asturias"
+          ],
+          "points": 85
+        },
+        {
+          "id": "nobel-574",
+          "name": "José Echegaray",
+          "aliases": [
+            "Echegaray"
+          ],
+          "points": 100
+        }
+      ],
+      "audience": "discovery",
+      "connection": true
+    },
+    {
+      "id": "comunidades-autonomas",
+      "title": "Nombra una comunidad o ciudad autónoma de España",
+      "theme": "geografia",
+      "audience": "familiar",
+      "description": "Valen las 17 comunidades autónomas y las ciudades autónomas de Ceuta y Melilla, con su nombre oficial o el habitual. Las provincias no cuentan por separado.",
+      "sources": [
+        {
+          "title": "INE: relación de comunidades y ciudades autónomas con sus códigos",
+          "url": "https://www.ine.es/daco/daco42/codmun/cod_ccaa.htm"
+        }
+      ],
+      "excludedGuesses": [
+        "Bilbao",
+        "Barcelona",
+        "Sevilla",
+        "Valencia capital",
+        "Gibraltar"
+      ],
+      "answers": [
+        {
+          "id": "andalucia",
+          "name": "Andalucía",
+          "aliases": [],
+          "points": 10
+        },
+        {
+          "id": "cataluna",
+          "name": "Cataluña",
+          "aliases": [
+            "Catalunya"
+          ],
+          "points": 10
+        },
+        {
+          "id": "comunidad-de-madrid",
+          "name": "Comunidad de Madrid",
+          "aliases": [
+            "Madrid"
+          ],
+          "points": 10
+        },
+        {
+          "id": "galicia",
+          "name": "Galicia",
+          "aliases": [],
+          "points": 10
+        },
+        {
+          "id": "pais-vasco",
+          "name": "País Vasco",
+          "aliases": [
+            "Euskadi",
+            "Euskal Herria"
+          ],
+          "points": 10
+        },
+        {
+          "id": "canarias",
+          "name": "Canarias",
+          "aliases": [
+            "Islas Canarias"
+          ],
+          "points": 10
+        },
+        {
+          "id": "comunidad-valenciana",
+          "name": "Comunidad Valenciana",
+          "aliases": [
+            "Valencia",
+            "País Valenciano",
+            "Comunitat Valenciana"
+          ],
+          "points": 30
+        },
+        {
+          "id": "castilla-y-leon",
+          "name": "Castilla y León",
+          "aliases": [],
+          "points": 30
+        },
+        {
+          "id": "castilla-la-mancha",
+          "name": "Castilla-La Mancha",
+          "aliases": [
+            "Castilla la Mancha"
+          ],
+          "points": 30
+        },
+        {
+          "id": "islas-baleares",
+          "name": "Islas Baleares",
+          "aliases": [
+            "Baleares",
+            "Illes Balears"
+          ],
+          "points": 30
+        },
+        {
+          "id": "asturias",
+          "name": "Asturias",
+          "aliases": [
+            "Principado de Asturias"
+          ],
+          "points": 30
+        },
+        {
+          "id": "aragon",
+          "name": "Aragón",
+          "aliases": [],
+          "points": 30
+        },
+        {
+          "id": "extremadura",
+          "name": "Extremadura",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "region-de-murcia",
+          "name": "Región de Murcia",
+          "aliases": [
+            "Murcia"
+          ],
+          "points": 60
+        },
+        {
+          "id": "navarra",
+          "name": "Navarra",
+          "aliases": [
+            "Comunidad Foral de Navarra",
+            "Nafarroa"
+          ],
+          "points": 60
+        },
+        {
+          "id": "cantabria",
+          "name": "Cantabria",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "la-rioja",
+          "name": "La Rioja",
+          "aliases": [
+            "Rioja"
+          ],
+          "points": 85
+        },
+        {
+          "id": "ceuta",
+          "name": "Ceuta",
+          "aliases": [],
+          "points": 85
+        },
+        {
+          "id": "melilla",
+          "name": "Melilla",
+          "aliases": [],
+          "points": 100
+        }
+      ]
+    },
+    {
+      "id": "capitales-sudamerica",
+      "title": "¿Qué ciudad es capital de un país de Sudamérica?",
+      "theme": "geografia",
+      "audience": "familiar",
+      "description": "Cuentan las capitales de los 12 países soberanos de América del Sur. Bolivia tiene dos: La Paz, sede del Gobierno, y Sucre, capital constitucional. Río de Janeiro ya no es capital de Brasil.",
+      "sources": [
+        {
+          "title": "CIA World Factbook: capitales de los países",
+          "url": "https://www.cia.gov/the-world-factbook/field/capital/"
+        }
+      ],
+      "excludedGuesses": [
+        "Río de Janeiro",
+        "Rio de Janeiro",
+        "São Paulo",
+        "Sao Paulo",
+        "Cayena",
+        "Medellín",
+        "Córdoba"
+      ],
+      "answers": [
+        {
+          "id": "buenos-aires",
+          "name": "Buenos Aires",
+          "aliases": [],
+          "points": 10
+        },
+        {
+          "id": "lima",
+          "name": "Lima",
+          "aliases": [],
+          "points": 10
+        },
+        {
+          "id": "bogota",
+          "name": "Bogotá",
+          "aliases": [
+            "Santa Fe de Bogotá"
+          ],
+          "points": 10
+        },
+        {
+          "id": "santiago-de-chile",
+          "name": "Santiago de Chile",
+          "aliases": [
+            "Santiago"
+          ],
+          "points": 10
+        },
+        {
+          "id": "caracas",
+          "name": "Caracas",
+          "aliases": [],
+          "points": 10
+        },
+        {
+          "id": "montevideo",
+          "name": "Montevideo",
+          "aliases": [],
+          "points": 30
+        },
+        {
+          "id": "quito",
+          "name": "Quito",
+          "aliases": [],
+          "points": 30
+        },
+        {
+          "id": "brasilia",
+          "name": "Brasilia",
+          "aliases": [
+            "Brasília"
+          ],
+          "points": 30
+        },
+        {
+          "id": "la-paz",
+          "name": "La Paz",
+          "aliases": [],
+          "points": 30
+        },
+        {
+          "id": "asuncion",
+          "name": "Asunción",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "sucre",
+          "name": "Sucre",
+          "aliases": [],
+          "points": 85
+        },
+        {
+          "id": "georgetown",
+          "name": "Georgetown",
+          "aliases": [],
+          "points": 85
+        },
+        {
+          "id": "paramaribo",
+          "name": "Paramaribo",
+          "aliases": [],
+          "points": 100
+        }
+      ]
+    },
+    {
+      "id": "paises-hispanohablantes",
+      "title": "¿En qué país o territorio es oficial el español?",
+      "theme": "lengua",
+      "audience": "familiar",
+      "description": "Valen los 20 países con el español como lengua oficial y Puerto Rico. No cuentan los países donde se habla mucho sin ser oficial, como Estados Unidos o Andorra.",
+      "sources": [
+        {
+          "title": "Instituto Cervantes: El español, una lengua viva. Informe 2024",
+          "url": "https://cvc.cervantes.es/lengua/espanol_lengua_viva/"
+        }
+      ],
+      "excludedGuesses": [
+        "Estados Unidos",
+        "Brasil",
+        "Filipinas",
+        "Andorra",
+        "Belice",
+        "Gibraltar",
+        "Sáhara Occidental"
+      ],
+      "answers": [
+        {
+          "id": "espana",
+          "name": "España",
+          "aliases": [],
+          "points": 10
+        },
+        {
+          "id": "mexico",
+          "name": "México",
+          "aliases": [
+            "Mexico"
+          ],
+          "points": 10
+        },
+        {
+          "id": "argentina",
+          "name": "Argentina",
+          "aliases": [],
+          "points": 10
+        },
+        {
+          "id": "colombia",
+          "name": "Colombia",
+          "aliases": [],
+          "points": 10
+        },
+        {
+          "id": "chile",
+          "name": "Chile",
+          "aliases": [],
+          "points": 10
+        },
+        {
+          "id": "peru",
+          "name": "Perú",
+          "aliases": [],
+          "points": 10
+        },
+        {
+          "id": "venezuela",
+          "name": "Venezuela",
+          "aliases": [],
+          "points": 30
+        },
+        {
+          "id": "cuba",
+          "name": "Cuba",
+          "aliases": [],
+          "points": 30
+        },
+        {
+          "id": "uruguay",
+          "name": "Uruguay",
+          "aliases": [],
+          "points": 30
+        },
+        {
+          "id": "ecuador",
+          "name": "Ecuador",
+          "aliases": [],
+          "points": 30
+        },
+        {
+          "id": "bolivia",
+          "name": "Bolivia",
+          "aliases": [],
+          "points": 30
+        },
+        {
+          "id": "paraguay",
+          "name": "Paraguay",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "costa-rica",
+          "name": "Costa Rica",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "panama",
+          "name": "Panamá",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "republica-dominicana",
+          "name": "República Dominicana",
+          "aliases": [
+            "Dominicana"
+          ],
+          "points": 60
+        },
+        {
+          "id": "guatemala",
+          "name": "Guatemala",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "honduras",
+          "name": "Honduras",
+          "aliases": [],
+          "points": 85
+        },
+        {
+          "id": "el-salvador",
+          "name": "El Salvador",
+          "aliases": [
+            "Salvador"
+          ],
+          "points": 85
+        },
+        {
+          "id": "nicaragua",
+          "name": "Nicaragua",
+          "aliases": [],
+          "points": 85
+        },
+        {
+          "id": "puerto-rico",
+          "name": "Puerto Rico",
+          "aliases": [],
+          "points": 85
+        },
+        {
+          "id": "guinea-ecuatorial",
+          "name": "Guinea Ecuatorial",
+          "aliases": [],
+          "points": 100
+        }
+      ]
+    },
+    {
+      "id": "dioses-olimpo",
+      "title": "Nombra uno de los dioses del Olimpo griego",
+      "theme": "mitologia",
+      "audience": "familiar",
+      "description": "Valen los doce olímpicos de la mitología griega, contando a Hestia y a Dioniso, que se alternan en las listas. Escribe el nombre griego; los romanos, como Júpiter o Venus, no cuentan. Hades vive en el inframundo y no se incluye.",
+      "sources": [
+        {
+          "title": "Encyclopaedia Britannica: Twelve Olympians",
+          "url": "https://www.britannica.com/topic/Twelve-Olympians"
+        }
+      ],
+      "excludedGuesses": [
+        "Hades",
+        "Júpiter",
+        "Venus",
+        "Marte",
+        "Neptuno",
+        "Minerva",
+        "Baco",
+        "Cupido",
+        "Eros",
+        "Hércules",
+        "Heracles",
+        "Cronos",
+        "Gea",
+        "Perséfone"
+      ],
+      "answers": [
+        {
+          "id": "zeus",
+          "name": "Zeus",
+          "aliases": [],
+          "points": 10
+        },
+        {
+          "id": "poseidon",
+          "name": "Poseidón",
+          "aliases": [
+            "Poseidon"
+          ],
+          "points": 10
+        },
+        {
+          "id": "afrodita",
+          "name": "Afrodita",
+          "aliases": [],
+          "points": 10
+        },
+        {
+          "id": "atenea",
+          "name": "Atenea",
+          "aliases": [
+            "Palas Atenea",
+            "Atena"
+          ],
+          "points": 30
+        },
+        {
+          "id": "hera",
+          "name": "Hera",
+          "aliases": [],
+          "points": 30
+        },
+        {
+          "id": "apolo",
+          "name": "Apolo",
+          "aliases": [],
+          "points": 30
+        },
+        {
+          "id": "ares",
+          "name": "Ares",
+          "aliases": [],
+          "points": 30
+        },
+        {
+          "id": "hermes",
+          "name": "Hermes",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "artemisa",
+          "name": "Artemisa",
+          "aliases": [
+            "Ártemis",
+            "Artemis"
+          ],
+          "points": 60
+        },
+        {
+          "id": "dioniso",
+          "name": "Dioniso",
+          "aliases": [
+            "Dionisio",
+            "Dionysos"
+          ],
+          "points": 60
+        },
+        {
+          "id": "hefesto",
+          "name": "Hefesto",
+          "aliases": [],
+          "points": 85
+        },
+        {
+          "id": "demeter",
+          "name": "Deméter",
+          "aliases": [
+            "Demeter"
+          ],
+          "points": 85
+        },
+        {
+          "id": "hestia",
+          "name": "Hestia",
+          "aliases": [],
+          "points": 100
+        }
+      ]
+    },
+    {
+      "id": "campeones-mundial-euro",
+      "title": "¿Qué selección masculina ha ganado un Mundial o una Eurocopa?",
+      "theme": "deporte",
+      "audience": "discovery",
+      "description": "Cuentan las campeonas de la Copa del Mundo masculina hasta 2022 y de la Eurocopa hasta 2024. Alemania incluye los títulos de la RFA. La URSS y Checoslovaquia cuentan por su nombre histórico.",
+      "sources": [
+        {
+          "title": "FIFA: historial de la Copa Mundial",
+          "url": "https://www.fifa.com/es/tournaments/mens/worldcup"
+        },
+        {
+          "title": "UEFA: historial de la Eurocopa",
+          "url": "https://www.uefa.com/uefaeuro/history/"
+        }
+      ],
+      "excludedGuesses": [
+        "Croacia",
+        "México",
+        "Rusia",
+        "Bélgica",
+        "Hungría",
+        "Suecia",
+        "República Checa",
+        "Chequia",
+        "Eslovaquia",
+        "Escocia"
+      ],
+      "answers": [
+        {
+          "id": "brasil",
+          "name": "Brasil",
+          "aliases": [],
+          "points": 10
+        },
+        {
+          "id": "argentina",
+          "name": "Argentina",
+          "aliases": [],
+          "points": 10
+        },
+        {
+          "id": "espana",
+          "name": "España",
+          "aliases": [],
+          "points": 10
+        },
+        {
+          "id": "alemania",
+          "name": "Alemania",
+          "aliases": [
+            "RFA",
+            "Alemania Federal",
+            "Alemania Occidental"
+          ],
+          "points": 10
+        },
+        {
+          "id": "francia",
+          "name": "Francia",
+          "aliases": [],
+          "points": 10
+        },
+        {
+          "id": "italia",
+          "name": "Italia",
+          "aliases": [],
+          "points": 10
+        },
+        {
+          "id": "portugal",
+          "name": "Portugal",
+          "aliases": [],
+          "points": 30
+        },
+        {
+          "id": "uruguay",
+          "name": "Uruguay",
+          "aliases": [],
+          "points": 30
+        },
+        {
+          "id": "inglaterra",
+          "name": "Inglaterra",
+          "aliases": [],
+          "points": 30
+        },
+        {
+          "id": "grecia",
+          "name": "Grecia",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "paises-bajos",
+          "name": "Países Bajos",
+          "aliases": [
+            "Holanda"
+          ],
+          "points": 60
+        },
+        {
+          "id": "dinamarca",
+          "name": "Dinamarca",
+          "aliases": [],
+          "points": 85
+        },
+        {
+          "id": "union-sovietica",
+          "name": "Unión Soviética",
+          "aliases": [
+            "URSS"
+          ],
+          "points": 85
+        },
+        {
+          "id": "checoslovaquia",
+          "name": "Checoslovaquia",
+          "aliases": [],
+          "points": 100
+        }
+      ]
+    },
+    {
+      "id": "laliga-2026-27",
+      "title": "¿Qué equipo juega en Primera División esta temporada?",
+      "theme": "deporte",
+      "audience": "discovery",
+      "description": "Cuentan los 20 clubes de LaLiga EA Sports en la temporada 2026-27, incluidos los ascendidos Racing de Santander, Deportivo y Málaga. Basta el nombre habitual del club.",
+      "sources": [
+        {
+          "title": "LaLiga: clubes de LaLiga EA Sports",
+          "url": "https://www.laliga.com/laliga-easports/clubes"
+        }
+      ],
+      "excludedGuesses": [
+        "Girona",
+        "Mallorca",
+        "Real Oviedo",
+        "Oviedo",
+        "Valladolid",
+        "Real Valladolid",
+        "Las Palmas",
+        "Leganés",
+        "Zaragoza",
+        "Real Zaragoza",
+        "Granada",
+        "Cádiz",
+        "Almería",
+        "Sporting",
+        "Sporting de Gijón"
+      ],
+      "answers": [
+        {
+          "id": "real-madrid",
+          "name": "Real Madrid",
+          "aliases": [],
+          "points": 10
+        },
+        {
+          "id": "fc-barcelona",
+          "name": "FC Barcelona",
+          "aliases": [
+            "Barcelona",
+            "Barça",
+            "Barca"
+          ],
+          "points": 10
+        },
+        {
+          "id": "atletico-de-madrid",
+          "name": "Atlético de Madrid",
+          "aliases": [
+            "Atlético",
+            "Atleti",
+            "Atletico"
+          ],
+          "points": 10
+        },
+        {
+          "id": "sevilla",
+          "name": "Sevilla",
+          "aliases": [
+            "Sevilla FC"
+          ],
+          "points": 30
+        },
+        {
+          "id": "real-betis",
+          "name": "Real Betis",
+          "aliases": [
+            "Betis"
+          ],
+          "points": 30
+        },
+        {
+          "id": "valencia",
+          "name": "Valencia",
+          "aliases": [
+            "Valencia CF"
+          ],
+          "points": 30
+        },
+        {
+          "id": "athletic-club",
+          "name": "Athletic Club",
+          "aliases": [
+            "Athletic",
+            "Athletic de Bilbao"
+          ],
+          "points": 30
+        },
+        {
+          "id": "real-sociedad",
+          "name": "Real Sociedad",
+          "aliases": [],
+          "points": 30
+        },
+        {
+          "id": "villarreal",
+          "name": "Villarreal",
+          "aliases": [
+            "Villarreal CF"
+          ],
+          "points": 30
+        },
+        {
+          "id": "celta",
+          "name": "Celta",
+          "aliases": [
+            "Celta de Vigo",
+            "RC Celta"
+          ],
+          "points": 60
+        },
+        {
+          "id": "osasuna",
+          "name": "Osasuna",
+          "aliases": [
+            "CA Osasuna"
+          ],
+          "points": 60
+        },
+        {
+          "id": "getafe",
+          "name": "Getafe",
+          "aliases": [
+            "Getafe CF"
+          ],
+          "points": 60
+        },
+        {
+          "id": "espanyol",
+          "name": "Espanyol",
+          "aliases": [
+            "RCD Espanyol"
+          ],
+          "points": 60
+        },
+        {
+          "id": "rayo-vallecano",
+          "name": "Rayo Vallecano",
+          "aliases": [
+            "Rayo"
+          ],
+          "points": 60
+        },
+        {
+          "id": "deportivo-de-la-coruna",
+          "name": "Deportivo de La Coruña",
+          "aliases": [
+            "Deportivo",
+            "Dépor",
+            "Depor",
+            "RC Deportivo"
+          ],
+          "points": 60
+        },
+        {
+          "id": "malaga",
+          "name": "Málaga",
+          "aliases": [
+            "Málaga CF"
+          ],
+          "points": 60
+        },
+        {
+          "id": "deportivo-alaves",
+          "name": "Deportivo Alavés",
+          "aliases": [
+            "Alavés"
+          ],
+          "points": 85
+        },
+        {
+          "id": "levante",
+          "name": "Levante",
+          "aliases": [
+            "Levante UD"
+          ],
+          "points": 85
+        },
+        {
+          "id": "racing-de-santander",
+          "name": "Racing de Santander",
+          "aliases": [
+            "Racing",
+            "Real Racing Club"
+          ],
+          "points": 85
+        },
+        {
+          "id": "elche",
+          "name": "Elche",
+          "aliases": [
+            "Elche CF"
+          ],
+          "points": 100
+        }
+      ]
+    },
+    {
+      "id": "parques-nacionales-espana",
+      "title": "Nombra un parque nacional de España",
+      "theme": "naturaleza",
+      "audience": "discovery",
+      "description": "Cuentan los 16 parques de la Red de Parques Nacionales, de Picos de Europa (1918) a Sierra de las Nieves (2021). Basta con la parte reconocible del nombre, como «Ordesa».",
+      "sources": [
+        {
+          "title": "MITECO: Red de Parques Nacionales",
+          "url": "https://www.miteco.gob.es/es/parques-nacionales-oapn/red-parques-nacionales.html"
+        }
+      ],
+      "excludedGuesses": [
+        "Covadonga",
+        "Montseny",
+        "Cazorla",
+        "Sierra de Cazorla",
+        "Albufera",
+        "Delta del Ebro",
+        "Urdaibai",
+        "Gredos",
+        "Sierra de Gredos",
+        "Montes de Toledo"
+      ],
+      "answers": [
+        {
+          "id": "donana",
+          "name": "Doñana",
+          "aliases": [],
+          "points": 10
+        },
+        {
+          "id": "teide",
+          "name": "Teide",
+          "aliases": [
+            "El Teide",
+            "Cañadas del Teide"
+          ],
+          "points": 10
+        },
+        {
+          "id": "picos-de-europa",
+          "name": "Picos de Europa",
+          "aliases": [],
+          "points": 10
+        },
+        {
+          "id": "sierra-nevada",
+          "name": "Sierra Nevada",
+          "aliases": [],
+          "points": 30
+        },
+        {
+          "id": "ordesa-y-monte-perdido",
+          "name": "Ordesa y Monte Perdido",
+          "aliases": [
+            "Ordesa",
+            "Monte Perdido"
+          ],
+          "points": 30
+        },
+        {
+          "id": "timanfaya",
+          "name": "Timanfaya",
+          "aliases": [],
+          "points": 30
+        },
+        {
+          "id": "garajonay",
+          "name": "Garajonay",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "monfrague",
+          "name": "Monfragüe",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "caldera-de-taburiente",
+          "name": "Caldera de Taburiente",
+          "aliases": [
+            "Taburiente"
+          ],
+          "points": 60
+        },
+        {
+          "id": "sierra-de-guadarrama",
+          "name": "Sierra de Guadarrama",
+          "aliases": [
+            "Guadarrama"
+          ],
+          "points": 60
+        },
+        {
+          "id": "islas-atlanticas-de-galicia",
+          "name": "Islas Atlánticas de Galicia",
+          "aliases": [
+            "Islas Atlánticas",
+            "Islas Cíes",
+            "Cíes"
+          ],
+          "points": 60
+        },
+        {
+          "id": "cabaneros",
+          "name": "Cabañeros",
+          "aliases": [],
+          "points": 85
+        },
+        {
+          "id": "tablas-de-daimiel",
+          "name": "Tablas de Daimiel",
+          "aliases": [
+            "Daimiel"
+          ],
+          "points": 85
+        },
+        {
+          "id": "aiguestortes-i-estany-de-sant-maurici",
+          "name": "Aigüestortes i Estany de Sant Maurici",
+          "aliases": [
+            "Aigüestortes",
+            "Aiguestortes"
+          ],
+          "points": 85
+        },
+        {
+          "id": "archipielago-de-cabrera",
+          "name": "Archipiélago de Cabrera",
+          "aliases": [
+            "Cabrera"
+          ],
+          "points": 85
+        },
+        {
+          "id": "sierra-de-las-nieves",
+          "name": "Sierra de las Nieves",
+          "aliases": [],
+          "points": 100
+        }
+      ]
+    },
+    {
+      "id": "novelas-ejemplares",
+      "title": "Nombra una de las Novelas ejemplares de Cervantes",
+      "theme": "literatura",
+      "audience": "challenge",
+      "description": "Cuentan las doce novelas de la colección de 1613. «El casamiento engañoso» y «El coloquio de los perros» se publican juntas, pero cada una cuenta por separado. El Quijote no forma parte de ellas.",
+      "sources": [
+        {
+          "title": "Biblioteca Virtual Miguel de Cervantes: portal de Miguel de Cervantes",
+          "url": "https://www.cervantesvirtual.com/portales/miguel_de_cervantes/"
+        }
+      ],
+      "excludedGuesses": [
+        "Don Quijote",
+        "El Quijote",
+        "La Galatea",
+        "Persiles",
+        "Los trabajos de Persiles y Sigismunda",
+        "La tía fingida",
+        "Lazarillo de Tormes"
+      ],
+      "answers": [
+        {
+          "id": "rinconete-y-cortadillo",
+          "name": "Rinconete y Cortadillo",
+          "aliases": [
+            "Rinconete"
+          ],
+          "points": 10
+        },
+        {
+          "id": "el-coloquio-de-los-perros",
+          "name": "El coloquio de los perros",
+          "aliases": [
+            "Coloquio de los perros"
+          ],
+          "points": 30
+        },
+        {
+          "id": "el-licenciado-vidriera",
+          "name": "El licenciado Vidriera",
+          "aliases": [
+            "Licenciado Vidriera"
+          ],
+          "points": 30
+        },
+        {
+          "id": "la-gitanilla",
+          "name": "La gitanilla",
+          "aliases": [
+            "Gitanilla"
+          ],
+          "points": 30
+        },
+        {
+          "id": "el-celoso-extremeno",
+          "name": "El celoso extremeño",
+          "aliases": [
+            "Celoso extremeño"
+          ],
+          "points": 60
+        },
+        {
+          "id": "la-ilustre-fregona",
+          "name": "La ilustre fregona",
+          "aliases": [
+            "Ilustre fregona"
+          ],
+          "points": 60
+        },
+        {
+          "id": "el-casamiento-enganoso",
+          "name": "El casamiento engañoso",
+          "aliases": [
+            "Casamiento engañoso"
+          ],
+          "points": 60
+        },
+        {
+          "id": "la-espanola-inglesa",
+          "name": "La española inglesa",
+          "aliases": [
+            "Española inglesa"
+          ],
+          "points": 85
+        },
+        {
+          "id": "el-amante-liberal",
+          "name": "El amante liberal",
+          "aliases": [
+            "Amante liberal"
+          ],
+          "points": 85
+        },
+        {
+          "id": "la-fuerza-de-la-sangre",
+          "name": "La fuerza de la sangre",
+          "aliases": [
+            "Fuerza de la sangre"
+          ],
+          "points": 85
+        },
+        {
+          "id": "la-senora-cornelia",
+          "name": "La señora Cornelia",
+          "aliases": [
+            "Señora Cornelia"
+          ],
+          "points": 100
+        },
+        {
+          "id": "las-dos-doncellas",
+          "name": "Las dos doncellas",
+          "aliases": [
+            "Dos doncellas"
+          ],
+          "points": 100
+        }
+      ]
+    },
+    {
+      "id": "beatles-albumes",
+      "title": "¿Qué álbum de estudio publicaron los Beatles?",
+      "theme": "musica",
+      "audience": "challenge",
+      "description": "Cuentan los doce LP del catálogo británico de 1963 a 1970 y «Magical Mystery Tour», incluido en el catálogo oficial. No cuentan sencillos, recopilatorios ni directos.",
+      "sources": [
+        {
+          "title": "The Beatles: discografía oficial",
+          "url": "https://www.thebeatles.com/"
+        }
+      ],
+      "excludedGuesses": [
+        "1",
+        "Anthology",
+        "Love",
+        "Hey Jude",
+        "Yesterday",
+        "Past Masters",
+        "Live at the BBC",
+        "Imagine",
+        "Let It Be... Naked"
+      ],
+      "answers": [
+        {
+          "id": "abbey-road",
+          "name": "Abbey Road",
+          "aliases": [],
+          "points": 10
+        },
+        {
+          "id": "let-it-be",
+          "name": "Let It Be",
+          "aliases": [],
+          "points": 10
+        },
+        {
+          "id": "sgt-pepper-s-lonely-hearts-club-band",
+          "name": "Sgt. Pepper's Lonely Hearts Club Band",
+          "aliases": [
+            "Sgt Pepper",
+            "Sargento Pimienta",
+            "Sgt. Pepper's"
+          ],
+          "points": 10
+        },
+        {
+          "id": "revolver",
+          "name": "Revolver",
+          "aliases": [],
+          "points": 30
+        },
+        {
+          "id": "help",
+          "name": "Help!",
+          "aliases": [
+            "Help"
+          ],
+          "points": 30
+        },
+        {
+          "id": "yellow-submarine",
+          "name": "Yellow Submarine",
+          "aliases": [
+            "Submarino amarillo"
+          ],
+          "points": 30
+        },
+        {
+          "id": "the-beatles",
+          "name": "The Beatles",
+          "aliases": [
+            "White Album",
+            "Álbum blanco",
+            "Disco blanco"
+          ],
+          "points": 30
+        },
+        {
+          "id": "a-hard-day-s-night",
+          "name": "A Hard Day's Night",
+          "aliases": [
+            "A Hard Days Night"
+          ],
+          "points": 30
+        },
+        {
+          "id": "rubber-soul",
+          "name": "Rubber Soul",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "magical-mystery-tour",
+          "name": "Magical Mystery Tour",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "please-please-me",
+          "name": "Please Please Me",
+          "aliases": [],
+          "points": 60
+        },
+        {
+          "id": "with-the-beatles",
+          "name": "With the Beatles",
+          "aliases": [],
+          "points": 85
+        },
+        {
+          "id": "beatles-for-sale",
+          "name": "Beatles for Sale",
+          "aliases": [],
+          "points": 100
+        }
+      ]
     }
   ]
 }

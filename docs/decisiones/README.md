@@ -115,6 +115,37 @@ Registro de decisiones tomadas. Cada una en un archivo numerado `NNNN-titulo-bre
 | [0106](0106-escalada-con-agarres.md) | Escalada con apoyos visibles, dos vías y llegada a repisa con el avatar del armario | Implementada | 2026-11-20 |
 | [0107](0107-lema-de-portada.md) | Lema de portada «Ponle cifra a tu intuición.» | Implementada | 2026-11-20 |
 | [0110](0110-pie-y-paginas-legales.md) | Pie de página con privacidad, términos y cookies en `dist/legal/` | Aceptada; faltan los datos del titular | 2026-11-21 |
+| [0112](0112-skins-de-personajes.md) | Skins completas de personajes (Sulley, Stitch, Spider-Man, Iron Man) en un hueco nuevo del avatar | Propuesta; riesgo legal por confirmar | 2026-11-21 |
+| [0113](0113-estadisticas-en-el-perfil.md) | Pestaña «Stats» del perfil: partidas, victorias, «Casi casi» y metros de Ascensión por juego, con comparaciones | Implementada | 2026-11-21 |
+| [0114](0114-golpes-con-gracia-del-avatar.md) | Golpes con gracia: quince reacciones más del avatar al tocarlo (voltereta, culetazo, calambre…), cada una con su sonido | Aceptada | 2026-11-21 |
+| [0115](0115-archivo-vivo-postura-y-apoyo.md) | Postura, escala, apoyo y referencias de las recreaciones de Archivo Vivo | Implementada | 2026-11-21 |
+| [0116](0116-salon-casino-de-prueba.md) | Salón 3D con ruleta, tragaperras y póker y un monedero local de prueba | Prototipo | 2026-11-21 |
+| [0117](0117-salon-mesas-a-pantalla-completa-y-holdem.md) | Mesas del Salón a pantalla completa: tapete de ruleta con rueda animada, Texas Hold'em y crupier | Prototipo | 2026-11-21 |
+| [0118](0118-manos-en-archivo-vivo.md) | Dedos, nudillos y muñeca del avatar al explorar Archivo Vivo | Implementada | 2026-11-23 |
+| [0119](0119-montana-y-preguntas-de-ascension.md) | Montaña continua, ritmo por rareza y preguntas de descubrimiento de Ascensión | Implementada | 2026-11-23 |
+| [0120](0120-salon-mesas-en-la-sala-y-crash.md) | Mesas del Salón dentro de la sala (la cámara se acerca con la E), sala de casino y juego de crash | Prototipo | 2026-11-23 |
+| [0121](0121-tragaperras-tormenta.md) | Tragaperras «Tormenta»: rejilla de 6 × 5 con caídas, esferas multiplicadoras y tiradas gratis | Prototipo | 2026-11-23 |
+| [0122](0122-salon-gestos-correr-saltar-y-chat.md) | Salón: gestos, correr, saltar y chat con bocadillos entre amigos | Prototipo | 2026-11-23 |
+| [0123](0123-vuelo-y-sonido-de-ascension.md) | Ascensión a pantalla completa con propulsor, sonido por rareza e impulso extremo | Implementada | 2026-11-24 |
+| [0124](0124-lobby-publico-al-entrar.md) | Lobby público en 3D al entrar: salas de 20, ir a por un jugador, retos y solicitudes de amistad | Retirada de la portada | 2026-11-27 |
+| [0125](0125-duelos-en-todos-los-juegos.md) | Duelos de Ascensión, Traza y Archivo Vivo con el mismo motor y puntos de 0 a 5000 | Prototipo | 2026-11-27 |
+| [0126](0126-voz-entre-preguntas-en-los-duelos.md) | Voz entre preguntas en los duelos de dos, solo si ambos la activan (WebRTC y STUN públicos) | Prototipo | 2026-11-27 |
+| [0127](0127-tiempo-limite-en-todos-los-modos.md) | Tiempo límite en todos los modos: 60 s en duelos, 90 s en el reto y 45 s en Traza y Archivo Vivo | Prototipo | 2026-11-27 |
+| [0128](0128-chat-del-lobby-en-todos-los-juegos.md) | Chat público del lobby, también dentro de los juegos, con filtro básico, límites y silenciar | Sin uso (depende del lobby) | 2026-11-27 |
+| [0129](0129-celebraciones-emotes-y-amigos-con-avatar.md) | Celebraciones y emotes como categorías del armario con filtros, y amigos en línea y desconectados con avatar | Prototipo | 2026-11-27 |
+| [0130](0130-reto-diario-boton-principal.md) | El reto diario, botón principal de la portada: botón coral con el ≈ bajo el avatar | Implementada | 2026-11-29 |
+| [0131](0131-duelos-2-minutos-y-45-segundos-al-responder.md) | Duelos de estimación: 2 min por pregunta y 45 s completos para el rival al responder el primero | Prototipo | 2026-11-29 |
+| [0132](0132-resumen-del-reto-diario.md) | Nuevo resumen del reto diario: una tarjeta con puntuación, gráfico y preguntas, y debajo tus 7 días y tus cifras | Implementada | 2026-11-29 |
+| [0133](0133-pase-de-batalla-de-misiones.md) | Pase de batalla de misiones: 30 niveles que suben al recoger misiones, con hitos, misiones extra y pista de premios Plus | Prototipo | 2026-12-01 |
+| [0134](0134-personajes-junto-a-la-tarjeta-del-duelo.md) | Duelos 1 vs 1: cada personaje de cuerpo entero junto a la tarjeta, y mueve la boca al hablar por la voz | Implementada | 2026-12-01 |
+| [0135](0135-amigos-buscar-online-chat-y-retos.md) | Amigos: buscar por nombre de usuario con solicitud, personaje de cuerpo entero, en línea en el menú, retos por el chat y sin botón en la cabecera | Implementada | 2026-12-01 |
+| [0136](0136-ascension-pixel-art-y-variedad.md) | Ascensión en pixel art: paisaje con elementos por altura, avatar pixelado, propulsor nuevo, sonidos de paso, logotipo y nueve categorías de preguntas | Implementada | 2026-12-01 |
+| [0137](0137-duelos-iguales-que-la-partida-individual.md) | Los duelos de Traza, Ascensión y Archivo Vivo se juegan con las mismas piezas que la partida individual (gráfica, vuelo, visor 360° y «Pasar pregunta») | Implementada | 2026-12-01 |
+| [0138](0138-pagina-de-plus.md) | Página de Faraday Plus a pantalla completa con tabla Gratis/Plus, pista Plus del pase, plan anual y prueba gratis opcionales | Sustituida por la 0139 | 2026-12-01 |
+| [0139](0139-plus-mensual-y-anual.md) | Plus con dos planes, mensual y anual mucho más barato, sin prueba gratis; página de compra rehecha | Implementada | 2026-12-02 |
+| [0140](0140-ascension-45-segundos.md) | Ascensión pasa de 25 a 45 s por respuesta, en la partida individual y en el duelo | Aceptada | 2026-12-02 |
+| [0141](0141-salon-saldo-sonidos-y-reloj.md) | Salón: panel de saldo con lo que está en juego, sonidos de fichas y cartas, y reloj de 20 s por jugada en el póker | Prototipo para revisión | 2026-12-02 |
+| [0142](0142-mercado-rediseno.md) | Mercado rehecho para que se entienda a la primera: palabras fijas, cinco secciones, «Tú recibes», hojas de confirmar con el total a la vista y avisos que no mueven la página; probado con siete usuarios simulados | Prototipo para revisión | 2026-12-04 |
 
 ## Plantilla
 

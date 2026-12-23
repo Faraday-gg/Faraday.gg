@@ -87,7 +87,7 @@ Reglas para agentes:
   node tests/ascension-banco.test.mjs
   node tests/ascension-anuncios.test.mjs
   node tests/ascension-chart.test.mjs
-  node tests/ascension-route.test.mjs
+  node tests/ascension-flight.test.mjs
 
   node tests/anuncios.test.mjs
   node tests/continuaciones.test.mjs
@@ -98,8 +98,14 @@ Reglas para agentes:
   node tests/ligas.test.mjs
   node tests/comunidad.test.mjs
   node tests/social.test.mjs
+  node tests/lobby.test.mjs
+  node tests/chat-dock.test.mjs
+  node tests/voz.test.mjs
+  node tests/duelos-juegos.test.mjs
+  node tests/tiempos.test.mjs
   node tests/referidos.test.mjs
   node tests/medallas.test.mjs
+  node tests/estadisticas.test.mjs
   node tests/pistas.test.mjs
   node tests/rangos.test.mjs
   node tests/apuestas.test.mjs
@@ -107,6 +113,7 @@ Reglas para agentes:
   node tests/economia.test.mjs
   node tests/premios.test.mjs
   node tests/misiones.test.mjs
+  node tests/pase.test.mjs
   node tests/tienda.test.mjs
   node tests/cofres-servidor.test.mjs
   node tests/circuito-servidor.test.mjs

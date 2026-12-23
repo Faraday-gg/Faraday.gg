@@ -38,7 +38,7 @@ Datos de referencia para todo el equipo (Luis y Álvaro). Aquí solo van identif
 | Producción (Vercel) | Rama `main` → <https://faraday-gg.vercel.app> |
 | Preview de `preprod` | <https://faraday-gg-git-preprod-faraday-game.vercel.app>, que se actualiza con cada merge en `preprod`. Abierta sin iniciar sesión, como el resto de despliegues ([decisión 0007](docs/decisiones/0007-preview-de-vercel-sin-login.md)). |
 | Funciones y variables | Región `fra1` (Frankfurt), según `vercel.json`. Variables en Production y Preview: `SUPABASE_URL` y `SUPABASE_SECRET_KEY` (tipo *Secret*: su valor no se puede volver a leer en el panel). Ver [Despliegue](#despliegue-vercel-y-supabase). |
-| Stripe (cobro de la suscripción) | **Sin cuenta todavía.** El código está en `lib/stripe.mjs` ([decisión 0077](docs/decisiones/0077-cobro-con-stripe.md)). Necesita, solo en Production, las variables `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` y `STRIPE_PRICE_ID`, y un destino de avisos en Stripe que apunte a `/api/stripe`. Sin ellas la suscripción no se puede contratar y todo lo demás funciona. No se ponen en Preview: comparte la base de datos con producción. |
+| Stripe (cobro de la suscripción) | **Sin cuenta todavía.** El código está en `lib/stripe.mjs` ([decisión 0077](docs/decisiones/0077-cobro-con-stripe.md)). Necesita, solo en Production, las variables `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` y `STRIPE_PRICE_ID` y `STRIPE_PRICE_ID_YEAR` para el plan anual ([decisión 0139](docs/decisiones/0139-plus-mensual-y-anual.md); sin ella solo se contrata el mensual), y un destino de avisos en Stripe que apunte a `/api/stripe`. Sin ellas la suscripción no se puede contratar y todo lo demás funciona. No se ponen en Preview: comparte la base de datos con producción. |
 
 ### Un solo entorno de Supabase
 
@@ -72,9 +72,17 @@ dist/                    Web pública: HTML, CSS, JavaScript, JSON e imágenes
   avatar.css             Estilos del avatar 3D, la tienda con rarezas y las animaciones nuevas del duelo
   armario.css            Armario y tienda del avatar: probador con el avatar siempre a la vista (fijo arriba en el móvil), pestañas con icono, filtro y cartas por rareza (decisión 0047)
   celebrations.js       Catálogo de 22 gestos, tramos de resultado, herencia y selección por modalidad (decisión 0096)
-  celebrations.css      Selector de celebraciones y emotes dentro del armario
+  celebrations.css      Categorías «Celebraciones» y «Emotes» del armario (decisión 0129)
+  lobby.js, lobby-world.js, lobby.css  Lobby público en 3D en el centro de la portada: presencia, ir a por un jugador, menú de acciones, retos y amistades (decisión 0124)
+  chat-dock.js, chat-dock.css  Caja de chat del lobby, que acompaña al jugador en la portada y dentro de los juegos (decisión 0128)
+  voice.js, voice.css    Voz entre preguntas en los duelos de dos: WebRTC, permisos y controles (decisión 0126)
+  duel-games.js, duel-games.css  Duelos de Ascensión, Traza y Archivo Vivo con las piezas de cada partida individual: tablero de Traza, vuelo de Ascensión y visor 360° de Archivo Vivo (decisiones 0125 y 0137)
+  round-timer.js, round-timer.css  Reloj común del reto diario, Traza y Archivo Vivo (decisión 0127)
+  amigos.css             Lista de amigos en línea y desconectados con avatar, en la portada y en el cajón (decisión 0129)
   progress.js            Nivel, faradios, racha, misiones, cofres, contador «Casi casi», cifras de las medallas y perfil con armario, tienda y vitrina (decisiones 0024, 0027, 0030 y 0035)
+  pase.js                Pase de batalla de misiones dentro de la pestaña «Misiones»: cabecera de temporada, hitos y pista de premios; solo pinta lo que dice el servidor (decisión 0133)
   medals.js              Medallas e insignias: catálogo, regla, dibujo, aviso y ceremonia (decisión 0035)
+  stats.js               Estadísticas por juego del perfil: cuentas, comparación de metros y pestaña «Stats» (decisión 0113)
   medals.css             Estilos de las medallas (dibujo en CSS), la vitrina, la pestaña «Medallas», el aviso y la ceremonia
   pistas.js, pistas.css  Pistas: una por pregunta del reto, pagando faradios o viendo un anuncio; entre qué potencias de 10 está la respuesta y por dónde empezar (decisión 0039)
   ads.js                 Anuncios con recompensa: de momento un anuncio simulado con cuenta atrás; aquí se integrarán los reales (decisión 0039)
@@ -90,10 +98,11 @@ dist/                    Web pública: HTML, CSS, JavaScript, JSON e imágenes
   home.css               Portada con tarjetas de juego, escenario del avatar y panel social
   social.js              Invitaciones de amistad, presencia, actividad reciente y chat directo
   tendencias.js, tendencias.css  Traza la tendencia: dibujo de series históricas, comparación y avatar
+  tendencias-tablero.js  Tablero de Traza (gráfica, trazo, editor por periodo y gráfica del resultado) que comparten la partida individual y el duelo (decisión 0137)
   ascension.js, ascension.css  Respuestas raras: partida, reloj, resultados, clasificación y prácticas
-  ascension-route.js, ascension-scene.js, ascension-scene.css  Agarres, montaña y avatar de Ascensión
+  ascension-flight.js, ascension-flight.css y ascension-audio.js  Paisaje en pixel art por capas, propulsor y sonido de Ascensión (decisión 0136)
   ascension-chart.js     Histograma, curva normal ajustada y marca del resultado propio
-  archivo-vivo.js, archivo-vivo-rondas.js y archivo-vivo-visor.js  Fotografías históricas, puntuación local y visor 360° con el avatar en primera persona (decisiones 0108, 0109 y 0111)
+  archivo-vivo.js, archivo-vivo-rondas.js y archivo-vivo-visor.js  Fotografías históricas, puntuación local y visor 360° con el avatar en primera persona (decisiones 0108, 0109 y 0111); `window.ArchivoVivo` presta el visor al duelo (decisión 0137)
   categories.js          Categorías de pregunta (deportes, comida…) con su icono
   questions.json         Preguntas piloto (origen editorial, se publica en Supabase)
   questions.js           Copia de respaldo de las preguntas piloto para el navegador
@@ -101,7 +110,7 @@ dist/                    Web pública: HTML, CSS, JavaScript, JSON e imágenes
 lib/ascension.mjs        Edición diaria, validación, reloj y clasificación de Ascensión
 lib/archivo-vivo.mjs     Partida fotográfica, rotación, continuación y reanudación en el almacén privado de anuncios
 lib/ascension-store.mjs  Persistencia local y Supabase con versión optimista
-content/ascension.json   Banco privado de 49 categorías y 3.410 respuestas, fuentes y rareza editorial
+content/ascension.json   Banco privado de 66 categorías y 3.711 respuestas, fuentes y rareza editorial
 lib/continuaciones.mjs   Recibos, contadores por modalidad/día y retos extra de práctica (POST /api/continuacion)
 lib/tendencias.mjs       Edición diaria y puntuación de Traza la tendencia
 content/tendencias*.json Banco vigente de 108 gráficas y bancos anteriores para partidas iniciadas
@@ -110,9 +119,14 @@ lib/stores.mjs           Almacenes de respuestas: archivo local y Supabase
 lib/duelos.mjs           Duelos 1 vs 1: reglas, reloj y estado de cada duelo (POST /api/duelo)
 lib/ligas.mjs            Ligas de amigos: miembros, clasificación semanal y resumen (POST /api/liga)
 lib/comunidad.mjs        Preguntas de la comunidad y progreso en la cuenta (POST /api/comunidad y /api/progreso)
+lib/pase.mjs             Pase de batalla: temporada, tabla de premios, misiones Plus, hitos y cuentas; vive en player_progress.stats.pass (acciones `pase`, `pase-mision`, `pase-hito` y `pase-recoger` de POST /api/progreso, decisión 0133)
 lib/referidos.mjs        Circuito de amigos: códigos, vínculos, conexiones y premios cobrados una vez (POST /api/referido)
 lib/social.mjs           Panel de amigos, conexiones por enlace y chat privado (POST /api/social)
 lib/social-store.mjs     Almacén local y Supabase, con control de versiones en el chat
+lib/lobby.mjs            Lobby público: salas de 20, presencia, chat con filtro, retos y solicitudes de amistad (POST /api/lobby)
+lib/lobby-store.mjs      Almacén local y Supabase del lobby: una fila por jugador y eventos de solo inserción
+lib/duelos-juegos.mjs    Tiempos por juego y adaptadores de Ascensión, Traza y Archivo Vivo para los duelos
+lib/voz.mjs              Señalización de la voz de los duelos dentro del estado del duelo (acción `voz` de /api/duelo)
 api/index.mjs            Función de Vercel para toda la API
 vercel.json              Directorio público, región, reescrituras y archivos de la función
 preview-server.mjs       Servidor HTTP local: estáticos + lib/api.mjs
@@ -169,12 +183,25 @@ En local se usa `runtime/continuaciones.json`. En Vercel se usa `continuation_st
 
 ## Duelos
 
-Dos o tres jugadores responden a la vez la misma pregunta. Cada uno empieza con 6000 de vida y una respuesta vale de 0 a 5000 puntos según su proximidad a la cifra real. En el 1v1 normal, el 1v1 clasificatorio y el 1v1v1, quien puntúa por debajo del primero pierde la diferencia por el multiplicador del líder. Cada jugador empieza en ×1 y suma 0,5 al ganar una ronda en solitario, con efecto desde la siguiente pregunta. En un empate en cabeza se aplica el mayor multiplicador de los líderes al daño a terceros. La práctica con Faraday-bot usa un multiplicador común que sube al avanzar de ronda. Hay 3 minutos por pregunta, que bajan a 30 segundos al recibir la primera respuesta. [Decisión sobre los multiplicadores](docs/decisiones/0083-multiplicadores-personales-en-duelos.md).
+Dos o tres jugadores responden a la vez la misma pregunta. Cada uno empieza con 6000 de vida y una respuesta vale de 0 a 5000 puntos según su proximidad a la cifra real. En el 1v1 normal, el 1v1 clasificatorio y el 1v1v1, quien puntúa por debajo del primero pierde la diferencia por el multiplicador del líder. Cada jugador empieza en ×1 y suma 0,5 al ganar una ronda en solitario, con efecto desde la siguiente pregunta. En un empate en cabeza se aplica el mayor multiplicador de los líderes al daño a terceros. La práctica con Faraday-bot usa un multiplicador común que sube al avanzar de ronda. En el duelo de estimación hay 2 minutos por pregunta; cuando responde el primero, los demás tienen 45 segundos completos desde ese momento (aunque quedaran menos); los duelos de Ascensión, Traza y Archivo Vivo tienen sus propios tiempos ([decisión 0127](docs/decisiones/0127-tiempo-limite-en-todos-los-modos.md)). [Decisión sobre los multiplicadores](docs/decisiones/0083-multiplicadores-personales-en-duelos.md).
 
 - `lib/duelos.mjs` guarda el estado del duelo y lo pone al día con el reloj en cada petición. La única ruta es `POST /api/duelo`, con el campo `action`: `buscar` (partida rápida), `crear` y `unirse` (reto con código), `estado`, `activo` (¿tengo un duelo en marcha?, decisión 0042), `responder`, `bot`, `salir` y `revancha`.
 - `dist/duel.js` pregunta el estado una vez por segundo y pinta el marcador, con la vida y el multiplicador de cada jugador, el temporizador, los avisos y los sonidos. No hay conexiones abiertas. La cifra real y la respuesta del rival llegan al navegador al terminar la ronda.
 - El estado se guarda en memoria en local y en la tabla `duels` de Supabase en Vercel. La migración `20261112005952_duelos` se aplicó el 12 de noviembre de 2026; si la tabla fallara, la ruta responde 503 sin afectar al resto.
 - El perfil (apodo y avatar), el nivel, la XP y la racha se guardan en `localStorage`.
+
+## Lobby, chat, voz y tiempos (rama `feat/lobby-social`)
+
+**El lobby y su chat están retirados de la portada desde el 29 de noviembre** (la portada vuelve a ser la de antes; el código del lobby sigue en el repositorio sin cargarse). Lo que sigue describe cómo funcionan si se vuelven a activar.
+
+Desde la rama `feat/lobby-social` (decisiones [0124](docs/decisiones/0124-lobby-publico-al-entrar.md) a [0129](docs/decisiones/0129-celebraciones-emotes-y-amigos-con-avatar.md)), la portada es un lobby público.
+
+- **Lobby.** `dist/lobby.js` dibuja la plaza en 3D (Three.js, la misma copia que el avatar) y sondea `POST /api/lobby` con la acción `pulso`: 1,5 s con actividad, 6 s en reposo, 8 s dentro de un juego (3 s con el chat abierto) y nada con la pestaña oculta. `lib/lobby.mjs` reparte a los jugadores en salas de 20, guarda una fila por jugador en `lobby_presence` y los mensajes y señales (retos, amistad) en `lobby_events`. Vale para invitados (cookie `faraday_jugador`) y para cuentas. Sin las tablas, la ruta responde 503 y la portada enseña el lobby en solitario.
+- **Chat.** `dist/chat-dock.js` es una sola caja que se cuelga del lobby en la portada y de la barra superior en el reto diario, Traza, Ascensión, Archivo Vivo, ligas, comunidad y circuito. Usa `window.Lobby` y los eventos `faraday:lobby` y `faraday:lobby-chat`.
+- **Duelos de varios juegos.** El duelo lleva `game` (`estimacion`, `ascension`, `traza`, `archivo`); `lib/duelos-juegos.mjs` aporta banco, validación, puntos de 0 a 5000 y tiempos por juego, que llegan al navegador en `rules`. `window.Duel` (`open`, `create`, `join`, `cancel`, `GAMES`) lo usa el lobby para retar.
+- **Voz.** En los duelos de dos, `dist/voice.js` negocia audio directo entre navegadores con WebRTC; la oferta y la respuesta viajan por el sondeo del duelo (`lib/voz.mjs`). Usa los STUN públicos de Google y Cloudflare; no hay TURN ni servidor de medios.
+- **Tiempos.** `dist/round-timer.js` pone 90 s por pregunta al reto diario y 45 s a Traza y Archivo Vivo. Solo el de Archivo Vivo lo comprueba también el servidor; los duelos ya los controlaba el servidor (2 min y 45 s en estimación).
+- **Migraciones pendientes de aplicar:** `20261126120000_lobby` y `20261126120100_amigos_aspecto` ([docs/base-de-datos.md](docs/base-de-datos.md)).
 
 ## Ligas de amigos
 
@@ -281,13 +308,13 @@ El servidor escucha en `127.0.0.1:4173` por defecto. `HOST`, `PORT` y `ANSWERS_F
 
 ## Ascensión
 
-`POST /api/ascension` obtiene la identidad desde la cuenta o la cookie HttpOnly existente, calcula su hash y ejecuta `lib/ascension.mjs`. El servidor determina categorías, plazos y puntos; ignora identidad y puntuación enviadas por el navegador. Una edición combina cuatro categorías familiares, dos de descubrimiento y una difícil, con siete temas distintos. Se priorizan preguntas que no salieron recientemente y las prácticas evitan las de ese día cuando hay alternativas. La API acepta automáticamente una errata si hay una única respuesta más cercana y dentro de la tolerancia. Cada partida guarda una copia privada de sus categorías y una huella de edición: una actualización editorial conserva los intentos abiertos y separa su clasificación.
+`POST /api/ascension` obtiene la identidad desde la cuenta o la cookie HttpOnly existente, calcula su hash y ejecuta `lib/ascension.mjs`. El servidor determina categorías, plazos y puntos; ignora identidad y puntuación enviadas por el navegador. Una edición combina cuatro categorías familiares, dos de descubrimiento y una difícil, con siete temas distintos y al menos un cruce de criterios entre los dos turnos de descubrimiento. Se priorizan preguntas que no salieron recientemente y las prácticas evitan las de ese día cuando hay alternativas. La API acepta automáticamente una errata si hay una única respuesta más cercana y dentro de la tolerancia. Cada partida guarda una copia privada de sus categorías y una huella de edición: una actualización editorial conserva los intentos abiertos y separa su clasificación.
 
 `lib/ascension-store.mjs` persiste en archivo local y en `public.ascension_runs` en Vercel. La clave `(scope, day, player_hash, game)` identifica la diaria (`game=0`) y prácticas sucesivas. Inserción única y actualización condicionada a `version` impiden que dos pestañas puntúen o avancen dos veces. Los plazos vencidos se resuelven en la siguiente petición, sin depender de memoria de una instancia. La fecha utiliza Madrid; una partida del día anterior da paso a la edición nueva. `scope=preview` separa los resultados de pruebas de `publico` dentro del único Supabase compartido.
 
 El banco se incluye expresamente en la función de `vercel.json`, fuera de los archivos públicos. No hay consultas a fuentes externas ni generación de respuestas durante el juego. La API revela solo la categoría activa, resultados resueltos y hasta cinco ejemplos posteriores. La clasificación compara únicamente diarias completadas de la misma fecha, edición y entorno; muestra empates, percentil y distribución de otros jugadores. Sin otros resultados, lo dice expresamente.
 
-La interfaz reutiliza avatar, ropa, sonido y selección de celebraciones del armario. `ascension-route.js` sitúa presas y repisas para Directa y Travesía. `ascension-scene.js` usa esas coordenadas para dibujar la pared y la cuerda, mover la cámara y orientar manos, codos, piernas y pies del avatar 3D. Cada tramo termina en la repisa, donde se ejecuta el emote elegido. Con movimiento reducido, se muestra la llegada inmediatamente. La vía, el salto de la animación y la repetición se resuelven localmente. [Decisión 0106](docs/decisiones/0106-escalada-con-agarres.md) · [investigación de escalada](research/ascension-escalada.md).
+La interfaz reutiliza el avatar, la ropa y las celebraciones del armario. `ascension-flight.js` proyecta la distancia del servidor en una trayectoria ficticia sobre un lienzo a pantalla completa. `ascension-audio.js` sintetiza el sonido de motor y los motivos por rareza a través del mezclador compartido. Las respuestas «1 de un millón» añaden 500 m al tramo de 1.000 m. Los metros del vuelo se suman desde los resultados de cada ronda y los puntos siguen entre 0 y 700. El salto, la repetición y el movimiento reducido se resuelven en el navegador. [Decisión 0123](docs/decisiones/0123-vuelo-y-sonido-de-ascension.md).
 
 La migración `20261119055720_ascension` está aplicada con autorización expresa de Álvaro. La tabla usa RLS y acceso exclusivo del servidor. Las fuentes de las preguntas se documentan en [research/ascension-fuentes.md](research/ascension-fuentes.md).
 

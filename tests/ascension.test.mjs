@@ -52,7 +52,7 @@ try{
   assert.equal((await call('estado',{date:'2026-11-20'})).status,409);
   assert.equal((await call('practica')).status,409,'No ensaya antes de terminar la diaria');
   const started=await Promise.all([call('empezar',{round:0}),call('empezar',{round:0})]);
-  assert.equal(started[0].body.deadline,clock+25000);assert.equal(started[1].body.deadline,started[0].body.deadline);
+  assert.equal(started[0].body.deadline,clock+45000);assert.equal(started[1].body.deadline,started[0].body.deadline);
   assert.equal(started[0].body.current.id,ascensionEdition(date,bank)[0].id);
   assert(!('answers' in started[0].body.current));assert(!('sources' in started[0].body.current));
   clock+=4000;
@@ -108,8 +108,13 @@ try{
   assert.equal(late.body.phase,'result');assert.equal(late.body.score,10);
 
   // Un proceso nuevo recupera el reloj y la referencia editorial guardados.
-  const reloaded=createAscension({store:fileAscension(file),bank:{...bank,version:'fixture-2',categories:bank.categories.map(category=>({...category,answers:category.answers.map(answer=>({...answer,points:100}))}))},now:()=>clock,scope:'preview',planOf:async()=>({plus:true})});
-  assert.equal((await call('estado',{},'jugador-a',reloaded)).body.bankVersion,'fixture-1');
+  const expandedBank={version:'fixture-2',categories:bank.categories.map(category=>({...category,answers:[
+    ...category.answers.map(answer=>({...answer,points:100})),{name:'Hallazgo extremo',aliases:[],points:100,million:true}
+  ]}))};
+  const reloaded=createAscension({store:fileAscension(file),bank:expandedBank,now:()=>clock,scope:'preview',planOf:async()=>({plus:true})});
+  const oldEdition=(await call('estado',{},'jugador-a',reloaded)).body;
+  assert.equal(oldEdition.bankVersion,'fixture-1');
+  assert.equal(oldEdition.maxHeight,7000,'Las categorías guardadas fijan el máximo de altura de la partida');
   await call('siguiente',{round:1},'jugador-a',reloaded);
   await call('empezar',{round:2},'jugador-a',reloaded);
   const preserved=await call('responder',{round:2,answer:'Quebrantahuesos'},'jugador-a',reloaded);
@@ -130,6 +135,7 @@ try{
 
   const practice=await Promise.all([call('practica',{game:0},'jugador-a',reloaded),call('practica',{game:0},'jugador-a',reloaded)]);
   assert(practice.every(result=>result.body.game===1));assert(practice.every(result=>result.body.ranking===null));
+  assert(practice.every(result=>result.body.maxHeight===10500),'Una práctica nueva usa el repertorio nuevo');
   const resumed=await call('practica',{game:0},'jugador-a',reloaded);assert.equal(resumed.body.game,1);
   assert.equal((await call('estado',{game:1},'jugador-a',reloaded)).body.phase,'ready');
 
@@ -155,7 +161,7 @@ try{
     await firstProcess('resume',{action:'estado'});
     const active=await firstProcess('resume',{action:'empezar',date,game:0,round:0});
     const secondProcess=createAscension({store:fileAscension(savedFile),bank,now:()=>localClock});
-    localClock+=24000;
+    localClock+=44000;
     const afterReload=await secondProcess('resume',{action:'estado'});
     assert.equal(afterReload.body.phase,'question');assert.equal(afterReload.body.deadline,active.body.deadline);
     localClock+=1000;

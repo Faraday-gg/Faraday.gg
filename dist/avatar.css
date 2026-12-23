@@ -43,6 +43,20 @@
 .duel-search{align-items:flex-end}
 .duel-col .duel-figure{margin-bottom:2px}
 @media(min-width:741px){.duel-player .duel-avatar{--size:56px}}
+/* Duelos 1 vs 1: cada jugador de cuerpo entero a su lado de la tarjeta, mirándola (duel.js). Solo si caben sin tapar
+   nada; mientras habla por la voz mueve la boca (voice.js + avatar3d.js). */
+.duel-fighters{display:none}
+@media(min-width:1040px){
+  .duel-fighters{display:block;position:absolute;inset:0 0 auto;height:0;pointer-events:none}
+  .duel-hud[hidden]~.game-stage .duel-fighters,.duel-hud.is-three~.game-stage .duel-fighters{display:none}
+  .duel-fighter{--w:clamp(170px,calc((100vw - 640px)/2 - 36px),250px);position:absolute;top:24px;width:var(--w);filter:drop-shadow(0 14px 10px #2026302e);animation:duel-fighter-in .6s cubic-bezier(.34,1.56,.64,1) both}
+  .duel-fighter[data-side=you]{right:calc(100% + 14px)}
+  .duel-fighter[data-side=rival]{left:calc(100% + 14px)}
+  .duel-fighter:after{content:"";position:absolute;left:18%;right:18%;bottom:2px;height:14px;border-radius:50%;background:#2026301f;z-index:-1}
+  .duel-fighter .avatar-view{display:block;width:100%}
+}
+@keyframes duel-fighter-in{from{opacity:0;transform:translateY(16px) scale(.94)}}
+@media(prefers-reduced-motion:reduce){.duel-fighter{animation:none}}
 
 /* Duelos: destello al encontrar rival, campana y apuro cuando corre el reloj de 30 segundos */
 .duel-content{position:relative}

@@ -14,4 +14,5 @@ Formato de cada entrada:
 - **Pendiente:** lo que queda, o "Nada"
 ```
 
+- [2026-12](2026-12.md)
 - [2026-11](2026-11.md)
