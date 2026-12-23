@@ -10,6 +10,9 @@
 .profile-figure{width:min(260px,86%);filter:none}
 .profile-figure svg{animation:none}
 .profile-hint{margin:-6px 0 0;text-align:center;font-size:11px;color:var(--muted)}
+.profile-dance{display:block;margin:8px auto 0;padding:6px 14px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.profile-dance:hover{background:#ffffff40}
+@media (prefers-reduced-motion:reduce){.profile-dance{display:none}}
 .profile-body{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 0 12px;padding:4px;border-radius:30px;background:var(--cream)}
 .profile-body button{border:0;border-radius:30px;background:transparent;padding:7px 20px;font:700 13px var(--font);color:var(--muted);cursor:pointer}
 .profile-body button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
