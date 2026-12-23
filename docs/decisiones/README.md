@@ -90,7 +90,7 @@ Registro de decisiones tomadas. Cada una en un archivo numerado `NNNN-titulo-bre
 | [0086](0086-traza-la-tendencia.md) | Traza la tendencia: partida diaria de gráficas con avatar y comparación comunitaria | En revisión | 2026-11-17 |
 | [0087](0087-graficas-y-partida-extra.md) | Gráficas ampliadas, avatar lateral, banco de cultura popular y una partida extra diaria | En revisión | 2026-11-17 |
 | [0088](0088-conservar-referencias-publicadas.md) | Conservar la referencia con la que se juega una pregunta | Propuesta | 2026-11-17 |
-| [0089](0089-merge-automatico-de-pr.md) | Merge automático de PR comprobadas hacia preprod | Aceptada | 2026-11-17 |
+| [0089](0089-merge-automatico-de-pr.md) | Merge automático de PR comprobadas hacia preprod | Sustituida por 0144 | 2026-11-17 |
 | [0090](0090-curva-editable-y-banco-de-historias.md) | Ajuste de curvas antes de revelar y banco de historias con fuentes | Implementada | 2026-11-18 |
 | [0091](0091-reanudar-trazos-y-partidas-extra.md) | Punto para reanudar el dibujo, trazos simulados y partidas extra sin límite | Implementada | 2026-11-18 |
 | [0092](0092-graficas-con-pendientes-estables.md) | Auditoría de pendientes y nueva rotación con ciclos mensuales y series por bienios | Implementada | 2026-11-18 |
@@ -147,6 +147,7 @@ Registro de decisiones tomadas. Cada una en un archivo numerado `NNNN-titulo-bre
 | [0141](0141-salon-saldo-sonidos-y-reloj.md) | Salón: panel de saldo con lo que está en juego, sonidos de fichas y cartas, y reloj de 20 s por jugada en el póker | Prototipo para revisión | 2026-12-02 |
 | [0142](0142-mercado-rediseno.md) | Mercado rehecho para que se entienda a la primera: palabras fijas, cinco secciones, «Tú recibes», hojas de confirmar con el total a la vista y avisos que no mueven la página; probado con siete usuarios simulados | Prototipo para revisión | 2026-12-04 |
 | [0143](0143-anuncios-laterales.md) | Anuncios laterales tipo periódico con Google AdSense: no personalizados, solo en escritorio ancho, fuera de rondas y vistas inmersivas, sin anuncios para Plus; consentimiento con la CMP de Google | Implementada en modo simulado (AdSense sin activar) | 2026-12-02 |
+| [0144](0144-revision-local-y-workspaces.md) | Revisión local y espacios de trabajo en Orca | Aceptada | 2026-12-23 |
 
 ## Plantilla
 
