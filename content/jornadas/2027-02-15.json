@@ -1,0 +1,197 @@
+{
+  "id": "2027-02-15",
+  "name": "Lunes",
+  "theme": "Plata, mariposas y cuevas",
+  "questions": [
+    {
+      "id": "jornada-2027-02-15-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "historia",
+      "ambito": "latam",
+      "tag": "El puente de plata",
+      "title": "Se decía que con la plata de Potosí se podía hacer un puente hasta Madrid. Con 1 metro de ancho, ¿cuántos milímetros de grosor tendría?",
+      "detail": "El Cerro Rico, en la actual Bolivia, fue la mayor mina de plata del Imperio español. Vamos a ver si la leyenda aguanta tu peso.",
+      "unit": "mm",
+      "answer": 0.6184163778919854,
+      "math": "60.000 toneladas de plata ocupan 5.720 m³. Repartidos en 9.249 km por 1 m: 0,6 mm.",
+      "referenceExpression": "60000000 ÷ 10490 ÷ 9249000 × 1000",
+      "assumptions": "En línea recta y con toda la plata extraída, que es una estimación. Miles de personas murieron trabajando allí.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Potosí",
+          "url": "https://en.wikipedia.org/wiki/Potos%C3%AD",
+          "fact": "Se calcula que del Cerro Rico salieron unas 60.000 toneladas de plata."
+        },
+        {
+          "title": "Wikipedia · Silver",
+          "url": "https://en.wikipedia.org/wiki/Silver",
+          "fact": "La plata pesa unos 10.490 kg por metro cúbico."
+        }
+      ],
+      "reasoning": {
+        "heading": "Más papel que puente",
+        "steps": [
+          "60.000 toneladas parecen una barbaridad, pero la plata es muy pesada y ocupa poco: dos piscinas olímpicas.",
+          "De Potosí a Madrid hay más de 9.000 kilómetros: cada metro de puente se lleva solo 6 kilos.",
+          "El grosor sería de 0,6 milímetros, más fino que una tarjeta de crédito. La leyenda es cierta, pero mejor ir en avión."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos la plata a volumen y la repartimos.",
+        "rows": [
+          {
+            "label": "Plata de Potosí",
+            "value": "60.000.000 kg",
+            "source": 1
+          },
+          {
+            "label": "Peso de 1 m³ de plata",
+            "value": "÷ 10.490 kg",
+            "source": 2
+          },
+          {
+            "label": "Distancia a Madrid",
+            "value": "÷ 9.249.000 m"
+          },
+          {
+            "label": "Milímetros por metro",
+            "value": "× 1.000"
+          }
+        ],
+        "result": "Milímetros de grosor"
+      }
+    },
+    {
+      "id": "jornada-2027-02-15-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "naturaleza",
+      "ambito": "latam",
+      "tag": "Si tú fueras mariposa",
+      "title": "Si una persona de 1,70 m viajara, para su tamaño, tanto como una mariposa monarca hasta México, ¿cuántas vueltas daría a la Tierra?",
+      "detail": "Pesa medio gramo y vuela 4.830 km desde Canadá para pasar el invierno en los bosques de Michoacán. Nunca ha estado allí y no se pierde.",
+      "unit": "vueltas",
+      "answer": 2.0489082969432313,
+      "math": "El viaje son 48,3 millones de veces su envergadura de 10 cm. × 1,70 m = 82.110 km: 2 vueltas.",
+      "referenceExpression": "4830000 ÷ 0,1 × 1,7 ÷ 1000 ÷ 40075",
+      "assumptions": "Usamos el viaje más largo y la envergadura de una monarca grande.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Monarch butterfly migration",
+          "url": "https://en.wikipedia.org/wiki/Monarch_butterfly_migration",
+          "fact": "La población del este viaja hasta 4.830 km para llegar a México."
+        },
+        {
+          "title": "Wikipedia · Monarch butterfly",
+          "url": "https://en.wikipedia.org/wiki/Monarch_butterfly",
+          "fact": "Tiene una envergadura de entre 8,9 y 10,2 cm."
+        },
+        {
+          "title": "Wikipedia · Earth",
+          "url": "https://en.wikipedia.org/wiki/Earth",
+          "fact": "La circunferencia de la Tierra por el ecuador es de unos 40.075 km."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-02-15-2.jpg",
+        "alt": "Una mariposa monarca posada en la punta de una rama, con el cielo azul detrás",
+        "credit": "MariCOAP",
+        "url": "https://commons.wikimedia.org/wiki/File:Danaus_plexippus_%22Mariposa_monarca%22.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "reasoning": {
+        "heading": "Medio gramo con mucha voluntad",
+        "steps": [
+          "De ala a ala mide unos 10 centímetros. En cada kilómetro caben 10.000 mariposas.",
+          "Su viaje son más de 48 millones de veces su propio tamaño.",
+          "Para una persona serían 82.000 km, dos vueltas al planeta. Sin mapa, sin maleta y sin quejarse del asiento."
+        ]
+      },
+      "calc": {
+        "intro": "Vemos cuántas veces recorre su tamaño y lo pasamos al tuyo.",
+        "rows": [
+          {
+            "label": "Viaje de la monarca",
+            "value": "4.830.000 m",
+            "source": 1
+          },
+          {
+            "label": "Envergadura",
+            "value": "÷ 0,1 m",
+            "source": 2
+          },
+          {
+            "label": "Altura de una persona",
+            "value": "× 1,7 m",
+            "assumed": true
+          },
+          {
+            "label": "Metros por km",
+            "value": "÷ 1.000"
+          },
+          {
+            "label": "Vuelta a la Tierra",
+            "value": "÷ 40.075 km",
+            "source": 3
+          }
+        ],
+        "result": "Vueltas a la Tierra"
+      }
+    },
+    {
+      "id": "jornada-2027-02-15-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "lugares",
+      "ambito": "latam",
+      "tag": "Buceo sin salida",
+      "title": "Buceando a 2 km/h sin parar, ¿cuántos días tardarías en recorrer todos los túneles inundados de Sac Actun, en México?",
+      "detail": "Está bajo la selva de Tulum, conecta más de 200 cenotes y es de las cuevas inundadas más largas del mundo. Lleva linterna. Y otra.",
+      "unit": "días",
+      "answer": 7.886666666666667,
+      "math": "378,56 km a 2 km/h son 189 horas: 7,9 días.",
+      "referenceExpression": "378,56 ÷ 2 ÷ 24",
+      "assumptions": "Solo cuenta lo explorado hasta ahora, y cada año se descubre algo más. No hay tanque de aire que dure tanto.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Sistema Sac Actun",
+          "url": "https://en.wikipedia.org/wiki/Sistema_Sac_Actun",
+          "fact": "Tiene 378,56 km de galerías bajo el agua exploradas."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un laberinto bajo la selva",
+        "steps": [
+          "Los cenotes son agujeros en el suelo de Yucatán. Por debajo, muchos están unidos.",
+          "A 2 km/h, que nadando es ir ligero, en un día entero harías 48 kilómetros.",
+          "Tardarías 7,9 días. Dentro han aparecido huesos de perezosos gigantes, y ninguno llevaba linterna."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos de kilómetros a horas y de horas a días.",
+        "rows": [
+          {
+            "label": "Túneles inundados",
+            "value": "378,56 km",
+            "source": 1
+          },
+          {
+            "label": "Ritmo de buceo",
+            "value": "÷ 2 km/h",
+            "assumed": true
+          },
+          {
+            "label": "Horas de un día",
+            "value": "÷ 24"
+          }
+        ],
+        "result": "Días buceando"
+      }
+    }
+  ]
+}

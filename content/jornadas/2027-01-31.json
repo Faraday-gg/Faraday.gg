@@ -1,0 +1,160 @@
+{
+  "id": "2027-01-31",
+  "name": "Domingo",
+  "theme": "Despecho, tiburones y polvo de estrellas",
+  "questions": [
+    {
+      "id": "jornada-2027-01-31-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cultura",
+      "ambito": "espana",
+      "tag": "Cuentas de despecho",
+      "title": "En la canción de Joaquín Sabina, olvidar costó «19 días y 500 noches». Con días y noches de 12 horas, ¿cuántos días completos de 24 horas son?",
+      "detail": "El cantante español cuenta mal a propósito: se ve que de noche el olvido va mucho más despacio.",
+      "unit": "días",
+      "answer": 259.5,
+      "math": "19 días y 500 noches son 519 ratos de 12 horas: 6.228 horas. Entre 24: 259,5 días.",
+      "referenceExpression": "(19 + 500) × 12 ÷ 24",
+      "assumptions": "Suponemos que el día y la noche duran 12 horas cada uno. En la canción, las noches duran bastante más.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · 19 días y 500 noches",
+          "url": "https://es.wikipedia.org/wiki/19_d%C3%ADas_y_500_noches",
+          "fact": "Es el disco de Joaquín Sabina publicado en 1999 que incluye la canción del mismo nombre."
+        }
+      ],
+      "reasoning": {
+        "heading": "Las matemáticas del corazón roto",
+        "steps": [
+          "Lo normal sería que hubiera tantos días como noches. Aquí hay 481 noches de propina.",
+          "Cada día y cada noche son medio día completo: 519 mitades.",
+          "La mitad de 519 es 259,5: ocho meses y medio. Para un gran amor, tampoco es tanto."
+        ]
+      },
+      "calc": {
+        "intro": "Sumamos ratos de 12 horas y los pasamos a días enteros.",
+        "rows": [
+          {
+            "label": "Días de la canción",
+            "value": "19",
+            "source": 1
+          },
+          {
+            "label": "Noches de la canción",
+            "value": "+ 500",
+            "source": 1
+          },
+          {
+            "label": "Horas de cada rato",
+            "value": "× 12",
+            "assumed": true
+          },
+          {
+            "label": "Horas de un día",
+            "value": "÷ 24"
+          }
+        ],
+        "result": "Días completos"
+      }
+    },
+    {
+      "id": "jornada-2027-01-31-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "naturaleza",
+      "ambito": "mundial",
+      "tag": "Socio desde siempre",
+      "title": "¿Cuántos Mundiales de fútbol, uno cada cuatro años, cabrían en la vida del tiburón de Groenlandia más viejo que se ha estudiado?",
+      "detail": "Vive en aguas heladas, nada a paso de abuelo y no es adulto hasta los 150 años. La adolescencia tiene que ser larguísima.",
+      "unit": "Mundiales",
+      "answer": 98,
+      "math": "Se le calcularon unos 392 años. 392 ÷ 4 = 98 Mundiales.",
+      "referenceExpression": "392 ÷ 4",
+      "assumptions": "La edad es una estimación con un margen de 120 años arriba o abajo. Fútbol, en realidad, solo hay desde 1863.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Greenland shark",
+          "url": "https://en.wikipedia.org/wiki/Greenland_shark",
+          "fact": "El ejemplar más viejo estudiado tenía unos 392 años, con un margen de 120."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un tiburón del siglo XVII",
+        "steps": [
+          "Si nació hacia 1624, el Quijote era una novedad y Galileo todavía miraba el cielo con su telescopio.",
+          "Mundiales de verdad solo se han jugado 23, desde 1930.",
+          "En su vida cabrían 98. Y seguiría sin entender el fuera de juego."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos su edad entre los años de un Mundial a otro.",
+        "rows": [
+          {
+            "label": "Edad del tiburón",
+            "value": "392 años",
+            "source": 1
+          },
+          {
+            "label": "Años entre Mundiales",
+            "value": "÷ 4"
+          }
+        ],
+        "result": "Mundiales"
+      }
+    },
+    {
+      "id": "jornada-2027-01-31-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "espacio",
+      "ambito": "mundial",
+      "tag": "Llueve hierro",
+      "title": "¿Cuántos autos de tonelada y media pesa el material del espacio que cae en la Tierra en un año?",
+      "detail": "Casi todo es polvo finísimo que ni se nota. Seguro que ahora mismo tienes un poco en el tejado.",
+      "unit": "autos",
+      "answer": 10706.666666666666,
+      "math": "Caen unos 44.000 kg al día. En un año, 16 millones de kg: unos 10.700 autos.",
+      "referenceExpression": "44000 × 365 ÷ 1500",
+      "assumptions": "Es una estimación media de la NASA; otras fuentes dan cifras mayores.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "NASA · Meteors and meteorites",
+          "url": "https://science.nasa.gov/solar-system/meteors-meteorites/",
+          "fact": "Se calcula que cada día caen en la Tierra unos 44.000 kg de material de meteoritos."
+        }
+      ],
+      "reasoning": {
+        "heading": "Polvo de estrellas de verdad",
+        "steps": [
+          "44 toneladas al día son unos 29 autos cayendo del cielo cada jornada, pero en forma de polvo.",
+          "En un mes serían casi 900 autos.",
+          "En un año, unos 10.700. Repartido por todo el planeta, ni tu aspiradora se entera."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos de kilos al día a autos al año.",
+        "rows": [
+          {
+            "label": "Material al día",
+            "value": "44.000 kg",
+            "source": 1
+          },
+          {
+            "label": "Días del año",
+            "value": "× 365"
+          },
+          {
+            "label": "Un auto",
+            "value": "÷ 1.500 kg",
+            "assumed": true
+          }
+        ],
+        "result": "Autos al año"
+      }
+    }
+  ]
+}

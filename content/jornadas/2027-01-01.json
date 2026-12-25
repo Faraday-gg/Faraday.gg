@@ -1,0 +1,151 @@
+{
+  "id": "2027-01-01",
+  "name": "Viernes",
+  "theme": "Propósitos, bares y vueltas al mundo",
+  "questions": [
+    {
+      "id": "jornada-2027-01-01-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "lugares",
+      "ambito": "espana",
+      "tag": "Ronda infinita",
+      "title": "Visitando un bar distinto cada día, ¿cuántos años tardarías en conocer todos los bares de España?",
+      "detail": "Año nuevo, propósito nuevo. En España hay bares hasta en pueblos donde ya no quedan tiendas.",
+      "unit": "años",
+      "answer": 504.1095890410959,
+      "math": "Más de 184.000 bares y establecimientos de bebidas. Uno al día: 184.000 ÷ 365 = 504 años.",
+      "referenceExpression": "184000 ÷ 365",
+      "assumptions": "La cifra incluye bares, cafeterías y otros establecimientos de bebidas. Suponemos que ninguno abre ni cierra mientras tanto.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Bolsamanía · Los españoles son fieles a los bares",
+          "url": "https://www.bolsamania.com/noticias_amp/empresas/economia--los-espanoles-son-fieles-a-los-bares-pero-reducen-sus-visitas-por-la-inflacion-segun-un-estudio--19250238.html",
+          "fact": "Según el INE, España tiene más de 184.000 establecimientos de este tipo."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un café y al siguiente",
+        "steps": [
+          "Hay un bar por cada 270 habitantes, más o menos: en un pueblo de mil personas tocan casi cuatro.",
+          "A uno por día, en un año conocerías 365. En diez años, 3.650, y no habrías hecho ni una muesca.",
+          "Para los 184.000 harían falta 504 años: si hubieras empezado con la primera vuelta al mundo, estarías terminando ahora."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos los bares entre los días del año.",
+        "rows": [
+          {
+            "label": "Bares de España",
+            "value": "184.000",
+            "source": 1
+          },
+          {
+            "label": "Días del año",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Años de ronda"
+      }
+    },
+    {
+      "id": "jornada-2027-01-01-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "hogar",
+      "ambito": "mundial",
+      "tag": "Un poquito cada día",
+      "title": "Si en 2027 mejoraras en algo un 1 % cada día, ¿cuántas veces mejor serías el 31 de diciembre?",
+      "detail": "Es el truco favorito de los libros de hábitos: cada día mejoras sobre lo que ya habías mejorado el día anterior.",
+      "unit": "veces",
+      "answer": 37.78343433288728,
+      "math": "1,01 multiplicado por sí mismo 365 veces da 37,8.",
+      "referenceExpression": "1,01^365",
+      "assumptions": "Es un juego de matemáticas: en la vida real nadie mejora un 1 % exacto cada día, y menos los lunes.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "James Clear · Atomic Habits Summary",
+          "url": "https://jamesclear.com/atomic-habits-summary",
+          "fact": "Mejorar un 1 % cada día durante un año equivale a acabar unas 37 veces mejor."
+        }
+      ],
+      "reasoning": {
+        "heading": "El interés compuesto de los propósitos",
+        "steps": [
+          "Si sumaras un 1 % fijo cada día, acabarías el año unas 4,7 veces mejor. Pero aquí cada mejora se apoya en la anterior.",
+          "A ese ritmo te duplicas cada 70 días: en un año caben algo más de cinco duplicaciones.",
+          "Dos por dos, cinco veces, son 32; con el pico que sobra, 37,8. Y si empeoras un 1 % al día, acabas en el 3 %."
+        ]
+      },
+      "calc": {
+        "intro": "Multiplicamos la mejora de cada día por la del siguiente.",
+        "rows": [
+          {
+            "label": "Mejora de un día",
+            "value": "1,01",
+            "assumed": true
+          },
+          {
+            "label": "Días de 2027",
+            "value": "elevado a 365"
+          }
+        ],
+        "result": "Veces mejor"
+      }
+    },
+    {
+      "id": "jornada-2027-01-01-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "deportes",
+      "ambito": "espana",
+      "tag": "Alonso, la vuelta larga",
+      "title": "Con los kilómetros que Fernando Alonso había corrido en carreras de Fórmula 1 al llegar a su Gran Premio número 400, ¿cuántas vueltas daría a la Tierra?",
+      "detail": "El piloto asturiano debutó en 2001. Solo contamos los domingos: ni entrenamientos ni clasificaciones.",
+      "unit": "vueltas",
+      "answer": 2.693724266999376,
+      "math": "107.951 km en carrera entre los 40.075 km del ecuador: 2,7 vueltas a la Tierra.",
+      "referenceExpression": "107951 ÷ 40075",
+      "assumptions": "Datos a octubre de 2024, cuando cumplió 400 grandes premios. Si se suman pruebas y entrenamientos, la distancia pasa de 360.000 km.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Motorsport · Las cifras más curiosas de la carrera de Fernando Alonso",
+          "url": "https://es.motorsport.com/f1/news/fernando-alonso-cifras-curiosas-carrera-formula1/10665860/",
+          "fact": "En carreras llevaba 107.951 km recorridos."
+        },
+        {
+          "title": "Wikipedia · Earth",
+          "url": "https://en.wikipedia.org/wiki/Earth",
+          "fact": "La circunferencia de la Tierra por el ecuador es de unos 40.075 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "Domingos de 300 kilómetros",
+        "steps": [
+          "Un gran premio dura unos 300 kilómetros, y Alonso había corrido cerca de 400, aunque no siempre llegó al final.",
+          "400 carreras de 300 km serían 120.000 km. Quitando abandonos, algo más de 100.000.",
+          "Entre los 40.075 km del ecuador salen 2,7 vueltas al mundo, y sin salirse casi nunca de la pista."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos los kilómetros corridos entre la vuelta a la Tierra.",
+        "rows": [
+          {
+            "label": "Kilómetros en carrera",
+            "value": "107.951 km",
+            "source": 1
+          },
+          {
+            "label": "Vuelta a la Tierra",
+            "value": "÷ 40.075 km",
+            "source": 2
+          }
+        ],
+        "result": "Vueltas al planeta"
+      }
+    }
+  ]
+}

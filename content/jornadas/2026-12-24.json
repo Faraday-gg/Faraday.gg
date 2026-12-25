@@ -1,0 +1,157 @@
+{
+  "id": "2026-12-24",
+  "name": "Jueves",
+  "theme": "Loterías, chimeneas y brindis",
+  "questions": [
+    {
+      "id": "jornada-2026-12-24-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "dinero",
+      "ambito": "espana",
+      "tag": "Paciencia infinita",
+      "title": "Si cada Navidad compraras un solo décimo, ¿cuántos años necesitarías de media para que te tocara el Gordo una vez?",
+      "detail": "El Gordo de la Lotería de Navidad española es un único número entre todos los del bombo. El turrón, mientras tanto, se paga aparte.",
+      "unit": "años",
+      "answer": 100000,
+      "math": "En el bombo hay 100.000 números y solo uno es el Gordo. Con un número al año, toca de media una vez cada 100.000 años.",
+      "referenceExpression": "100000 ÷ 1",
+      "assumptions": "Es una media: podría tocarte el primer año o no tocarte nunca. No contamos los demás premios.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Sorteo Extraordinario de Navidad",
+          "url": "https://es.wikipedia.org/wiki/Sorteo_Extraordinario_de_Navidad",
+          "fact": "Desde 2011 participan los 100.000 números, del 00000 al 99999."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un número entre todo el bombo",
+        "steps": [
+          "Los décimos llevan números de cinco cifras, del 00000 al 99999: hay 100.000 posibles.",
+          "Cada año tienes una oportunidad entre 100.000, así que de media hacen falta 100.000 sorteos.",
+          "100.000 años son muchos: hace ese tiempo todavía había neandertales en Europa."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos los números del bombo entre los que juegas.",
+        "rows": [
+          {
+            "label": "Números en el bombo",
+            "value": "100.000",
+            "source": 1
+          },
+          {
+            "label": "Números que juegas al año",
+            "value": "÷ 1",
+            "assumed": true
+          }
+        ],
+        "result": "Años de espera"
+      }
+    },
+    {
+      "id": "jornada-2026-12-24-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "transporte",
+      "ambito": "mundial",
+      "tag": "Reparto urgente",
+      "title": "Para visitar en una sola noche la casa de todos los niños del mundo, ¿cuántas casas por segundo tendría que atender Papá Noel?",
+      "detail": "Gracias a los husos horarios, si viaja de este a oeste la noche le dura unas 31 horas. Contamos a los menores de 15 años, con 2,5 por casa.",
+      "unit": "casas/s",
+      "answer": 7188.0070000000005,
+      "math": "2.005 millones de niños entre 2,5 por casa son 802 millones de casas. Entre 111.600 segundos: unas 7.190 por segundo.",
+      "referenceExpression": "2005453953 ÷ 2,5 ÷ 111600",
+      "assumptions": "Suponemos que visita a todos, celebren o no la Navidad, y que todos se han portado bien. Las 31 horas y los 2,5 niños por casa son supuestos clásicos de este cálculo.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Banco Mundial · Población de 0 a 14 años",
+          "url": "https://data.worldbank.org/indicator/SP.POP.0014.TO",
+          "fact": "En 2025 había en el mundo unos 2.005 millones de niños de 0 a 14 años."
+        }
+      ],
+      "reasoning": {
+        "heading": "Una noche de 31 horas",
+        "steps": [
+          "En el mundo hay unos 2.000 millones de menores de 15 años. Agrupados en familias, son unos 800 millones de casas.",
+          "La noche, persiguiéndola hacia el oeste, dura unas 31 horas: algo más de 100.000 segundos.",
+          "Salen unas 7.190 casas por segundo. Para cada una tiene poco más de una diezmilésima de segundo, galleta incluida."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos de niños a casas y repartimos las casas en la noche.",
+        "rows": [
+          {
+            "label": "Niños en el mundo",
+            "value": "2.005.453.953",
+            "source": 1
+          },
+          {
+            "label": "Niños por casa",
+            "value": "÷ 2,5",
+            "assumed": true
+          },
+          {
+            "label": "Segundos en 31 horas",
+            "value": "÷ 111.600",
+            "assumed": true
+          }
+        ],
+        "result": "Casas por segundo"
+      }
+    },
+    {
+      "id": "jornada-2026-12-24-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "hogar",
+      "ambito": "mundial",
+      "tag": "Chin chin",
+      "title": "En una cena de Nochebuena, doce personas brindan todas con todas. ¿Cuántas veces chocan dos copas?",
+      "detail": "Cada pareja choca sus copas una sola vez. El primo que intenta brindar dos veces no cuenta.",
+      "unit": "choques",
+      "answer": 66,
+      "math": "Cada una de las 12 personas brinda con otras 11: 132. Como cada choque es de dos, se divide entre 2: 66.",
+      "referenceExpression": "12 × 11 ÷ 2",
+      "assumptions": "Contamos un choque por pareja, sin brindis en grupo ni repeticiones.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wolfram MathWorld · Handshake Problem",
+          "url": "https://mathworld.wolfram.com/HandshakeProblem.html",
+          "fact": "El número de saludos entre n personas, todas con todas, es n(n−1)/2."
+        }
+      ],
+      "reasoning": {
+        "heading": "El problema de los saludos",
+        "steps": [
+          "Tú brindas con 11 personas. Las otras 11 hacen lo mismo, así que parece que son 12 × 11 = 132.",
+          "Pero el choque entre tú y tu abuela es el mismo visto desde los dos lados: hay que dividir entre dos.",
+          "Quedan 66 choques. Si llegan ocho invitados más, serían 190: brindar crece mucho más rápido que la mesa."
+        ]
+      },
+      "calc": {
+        "intro": "Contamos las parejas que se pueden formar.",
+        "rows": [
+          {
+            "label": "Personas en la mesa",
+            "value": "12",
+            "assumed": true
+          },
+          {
+            "label": "Brindis de cada una",
+            "value": "× 11"
+          },
+          {
+            "label": "Cada choque es de dos",
+            "value": "÷ 2",
+            "source": 1
+          }
+        ],
+        "result": "Choques de copas"
+      }
+    }
+  ]
+}

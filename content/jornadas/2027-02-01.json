@@ -1,0 +1,170 @@
+{
+  "id": "2027-02-01",
+  "name": "Lunes",
+  "theme": "Alas, tamales y trenes",
+  "questions": [
+    {
+      "id": "jornada-2027-02-01-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "naturaleza",
+      "ambito": "latam",
+      "tag": "Sin mover un ala",
+      "title": "Un cóndor de los Andes voló 172 km sin aletear ni una sola vez. ¿Cuántos maratones son?",
+      "detail": "Tardó más de cinco horas, planeando de corriente en corriente. Es la envidia de cualquiera que haya corrido uno de verdad.",
+      "unit": "maratones",
+      "answer": 4.076312359284275,
+      "math": "172 km entre los 42,195 de un maratón: 4,1 maratones.",
+      "referenceExpression": "172 ÷ 42,195",
+      "assumptions": "El vuelo lo registraron unos científicos con aparatos sujetos a las aves, en la Patagonia argentina.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Universidad de Swansea · Soaring birds",
+          "url": "https://www.swansea.ac.uk/press-office/news-events/news/2020/07/experts-high-flying-study-puts-soaring-birds-in-spotlight.php",
+          "fact": "Un cóndor voló más de cinco horas sin aletear y recorrió 172 km."
+        },
+        {
+          "title": "Wikipedia · Marathon",
+          "url": "https://en.wikipedia.org/wiki/Marathon",
+          "fact": "La distancia oficial del maratón es de 42,195 km."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-02-01-1.jpg",
+        "alt": "Un cóndor de los Andes planea con las alas completamente abiertas bajo un cielo con nubes",
+        "credit": "Thomas Fuhrmann",
+        "url": "https://commons.wikimedia.org/wiki/File:Andean_condor_(Vultur_gryphus)_at_Colca_Canyon.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "reasoning": {
+        "heading": "El arte de no cansarse",
+        "steps": [
+          "El cóndor pesa hasta 15 kilos y aletear le cuesta muchísimo, así que casi nunca lo hace.",
+          "Aprovecha el aire caliente que sube y el viento que choca contra las montañas.",
+          "172 kilómetros son más de cuatro maratones seguidos. Y al llegar no publica ninguna foto."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos el vuelo entre un maratón.",
+        "rows": [
+          {
+            "label": "Vuelo sin aletear",
+            "value": "172 km",
+            "source": 1
+          },
+          {
+            "label": "Un maratón",
+            "value": "÷ 42,195 km",
+            "source": 2
+          }
+        ],
+        "result": "Maratones planeados"
+      }
+    },
+    {
+      "id": "jornada-2027-02-01-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "comida",
+      "ambito": "latam",
+      "tag": "Paga el del muñequito",
+      "title": "Si pusieras en fila todos los tamales que se venden en México por el Día de la Candelaria, ¿cuántos kilómetros medirían?",
+      "detail": "Se comen cada 2 de febrero. Los invita quien encontró el muñequito en la rosca de Reyes, y curiosamente nadie admite haberlo visto.",
+      "unit": "km",
+      "answer": 4500,
+      "math": "Unos 30 millones de tamales de 15 cm: 4.500 km.",
+      "referenceExpression": "30000000 × 0,15 ÷ 1000",
+      "assumptions": "30 millones es la parte alta de lo que se calculó para 2025. Los 15 cm por tamal son un supuesto.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "El Imparcial · Día de la Candelaria",
+          "url": "https://www.elimparcial.com/mexico/2025/01/31/dia-de-la-candelaria-se-venderan-hasta-30-millones-de-tamales-en-mexico/",
+          "fact": "En 2025 se calculaba que se venderían en México entre 25 y 30 millones de tamales."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un camino de masa y salsa",
+        "steps": [
+          "Seis tamales y medio, uno detrás de otro, hacen un metro.",
+          "Un millón de tamales son 150 kilómetros. Treinta millones, treinta veces más.",
+          "La fila mide 4.500 km, más que de Ciudad de México a Nueva York. Y de verdes nunca quedan."
+        ]
+      },
+      "calc": {
+        "intro": "Multiplicamos los tamales por su largo.",
+        "rows": [
+          {
+            "label": "Tamales vendidos",
+            "value": "30.000.000",
+            "source": 1
+          },
+          {
+            "label": "Largo de un tamal",
+            "value": "× 0,15 m",
+            "assumed": true
+          },
+          {
+            "label": "Metros por km",
+            "value": "÷ 1.000"
+          }
+        ],
+        "result": "Kilómetros de tamales"
+      }
+    },
+    {
+      "id": "jornada-2027-02-01-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "transporte",
+      "ambito": "espana",
+      "tag": "Tren de tren de tren",
+      "title": "¿Cuántos trenes AVE de 200 metros, uno detrás de otro, harían falta para llenar toda la red de alta velocidad de España?",
+      "detail": "Es la red más larga de Europa y la segunda del mundo, después de la de China. No quedaría sitio para que se moviera ninguno.",
+      "unit": "trenes",
+      "answer": 19865,
+      "math": "3.973 km ÷ 0,2 km por tren = 19.865 trenes.",
+      "referenceExpression": "3973 ÷ 0,2",
+      "assumptions": "Longitud de la red en julio de 2026, contada con una sola fila de trenes.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · High-speed rail in Spain",
+          "url": "https://en.wikipedia.org/wiki/High-speed_rail_in_Spain",
+          "fact": "En julio de 2026 la red medía 3.973 km, la más larga de Europa y la segunda del mundo."
+        },
+        {
+          "title": "Wikipedia · AVE Class 103",
+          "url": "https://en.wikipedia.org/wiki/AVE_Class_103",
+          "fact": "El tren tiene ocho vagones de unos 25 metros."
+        }
+      ],
+      "reasoning": {
+        "heading": "El atasco más rápido del mundo",
+        "steps": [
+          "Cada tren de ocho vagones mide 200 metros: en un kilómetro caben cinco.",
+          "Con 3.973 kilómetros, basta multiplicar por cinco.",
+          "Harían falta 19.865 trenes, con más de ocho millones de asientos. Todos con ventanilla a otro tren."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos la red entre el largo de un tren.",
+        "rows": [
+          {
+            "label": "Red de alta velocidad",
+            "value": "3.973 km",
+            "source": 1
+          },
+          {
+            "label": "Un tren",
+            "value": "÷ 0,2 km",
+            "source": 2
+          }
+        ],
+        "result": "Trenes en fila"
+      }
+    }
+  ]
+}

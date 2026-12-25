@@ -1,0 +1,165 @@
+{
+  "id": "2027-02-20",
+  "name": "Sábado",
+  "theme": "Gallinas, caritas y rescates",
+  "questions": [
+    {
+      "id": "jornada-2027-02-20-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "naturaleza",
+      "ambito": "mundial",
+      "tag": "Nos superan en número",
+      "title": "¿Cuántos pollos y gallinas hay en el mundo por cada persona?",
+      "detail": "Es el ave más numerosa del planeta, con muchísima diferencia. Por ahora no se han organizado.",
+      "unit": "gallinas",
+      "answer": 3.2252724210954367,
+      "math": "26.500 millones de aves ÷ 8.216 millones de personas = 3,2.",
+      "referenceExpression": "26500000000 ÷ 8216360214",
+      "assumptions": "Son las vivas en un momento dado. En un año se crían muchas más.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Chicken",
+          "url": "https://en.wikipedia.org/wiki/Chicken",
+          "fact": "En 2023 había en el mundo más de 26.500 millones de gallinas y pollos vivos."
+        },
+        {
+          "title": "Banco Mundial · Población mundial",
+          "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+          "fact": "En 2025 había en el mundo unos 8.216 millones de personas."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un planeta de plumas",
+        "steps": [
+          "Con una por persona serían 8.200 millones. Hay más del triple.",
+          "No hay otra ave que se acerque: del gorrión común se calculan unos 1.600 millones.",
+          "Tocan a 3,2 por cabeza. Si alguna vez se ponen de acuerdo, tenemos un problema."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos una población entre la otra.",
+        "rows": [
+          {
+            "label": "Gallinas y pollos",
+            "value": "26.500 millones",
+            "source": 1
+          },
+          {
+            "label": "Personas",
+            "value": "÷ 8.216 millones",
+            "source": 2
+          }
+        ],
+        "result": "Gallinas por persona"
+      }
+    },
+    {
+      "id": "jornada-2027-02-20-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "tecnologia",
+      "ambito": "mundial",
+      "tag": "Una carita al día",
+      "title": "Usando un emoji distinto cada día, ¿cuántos años tardarías en estrenarlos todos?",
+      "detail": "Contando los tonos de piel, las banderas y ese que nadie sabe para qué sirve. En la práctica usas siempre los mismos cinco.",
+      "unit": "años",
+      "answer": 10.882191780821918,
+      "math": "3.972 emojis ÷ 365 = 10,9 años.",
+      "referenceExpression": "3972 ÷ 365",
+      "assumptions": "Emojis oficiales de la versión de 2026, contando todas las variantes. Cada año se añaden algunos más.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Emoji",
+          "url": "https://en.wikipedia.org/wiki/Emoji",
+          "fact": "Con Unicode 18.0 hay 3.972 emojis, contando las variantes."
+        }
+      ],
+      "reasoning": {
+        "heading": "Una década de caritas",
+        "steps": [
+          "La cuenta sube rápido porque una misma mano saludando tiene seis versiones, según el tono de piel.",
+          "A uno por día, en un año gastas 365.",
+          "Tardarías 10,9 años. Suerte con el día en que toque la bandera de una isla sin habitantes."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos los emojis entre los días del año.",
+        "rows": [
+          {
+            "label": "Emojis oficiales",
+            "value": "3.972",
+            "source": 1
+          },
+          {
+            "label": "Días del año",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Años de emojis"
+      }
+    },
+    {
+      "id": "jornada-2027-02-20-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "historia",
+      "ambito": "latam",
+      "tag": "El rescate de Atahualpa",
+      "title": "El inca Atahualpa ofreció llenar de oro una habitación para que lo soltaran. Fundido, ¿qué grosor en milímetros tendría ese oro en el suelo?",
+      "detail": "Pasó en Cajamarca, en 1532. Juntaron joyas y vasijas de todo el imperio: 6.087 kg de oro. La sala medía 7,3 × 5,5 metros.",
+      "unit": "mm",
+      "answer": 7.855257809122527,
+      "math": "6.087 kg de oro ocupan 0,315 m³. Repartidos en 40 m² de suelo: 7,9 mm.",
+      "referenceExpression": "6087 ÷ 19300 ÷ (7,3 × 5,5) × 1000",
+      "assumptions": "Oro puro, a 19.300 kg por metro cúbico. Las medidas de la sala cambian un poco según el cronista.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "El Comercio · El tesoro inca de Atahualpa",
+          "url": "https://www.elcomercio.com/tendencias/buscadores-tesoro-inca-atahualpa-incas/",
+          "fact": "El rescate sumó 6.087 kg de oro y casi el doble de plata."
+        },
+        {
+          "title": "World History Encyclopedia · Pizarro y Atahualpa",
+          "url": "https://www.worldhistory.org/trans/es/2-704/pizarro-y-atahualpa-la-maldicion-inca-del-oro-perd/",
+          "fact": "Atahualpa ofreció llenar de tesoros una sala para recuperar la libertad."
+        }
+      ],
+      "reasoning": {
+        "heading": "Una habitación llena de aire",
+        "steps": [
+          "Con vasijas y máscaras enteras, la sala parecía llena hasta donde llegaba la mano.",
+          "Al fundirlas casi todo era hueco: el oro cabía en un par de bañeras.",
+          "Quedaría una capa de 7,9 milímetros. Atahualpa cumplió; Pizarro cobró el rescate y no lo soltó."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos el oro a volumen y lo extendemos por el suelo.",
+        "rows": [
+          {
+            "label": "Oro del rescate",
+            "value": "6.087 kg",
+            "source": 1
+          },
+          {
+            "label": "Peso de 1 m³ de oro",
+            "value": "÷ 19.300 kg"
+          },
+          {
+            "label": "Suelo de la sala",
+            "value": "÷ 40,15 m²",
+            "source": 2
+          },
+          {
+            "label": "Milímetros por metro",
+            "value": "× 1.000"
+          }
+        ],
+        "result": "Milímetros de oro"
+      }
+    }
+  ]
+}

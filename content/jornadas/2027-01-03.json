@@ -1,0 +1,165 @@
+{
+  "id": "2027-01-03",
+  "name": "Domingo",
+  "theme": "Rapunzel tenía razón",
+  "questions": [
+    {
+      "id": "jornada-2027-01-03-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cuerpo",
+      "ambito": "mundial",
+      "tag": "Colgados de un pelo",
+      "title": "Si se repartiera bien el peso, ¿cuántos elefantes africanos podrían colgar de una melena entera?",
+      "detail": "Un solo cabello aguanta unos 100 gramos antes de romperse. En la cabeza tienes unos 120.000. El cuero cabelludo prefiere no opinar.",
+      "unit": "elefantes",
+      "answer": 2,
+      "math": "120.000 cabellos × 100 g son 12.000 kg. Entre 6.000 kg por elefante: 2 elefantes.",
+      "referenceExpression": "120000 × 0,1 ÷ 6000",
+      "assumptions": "Es la resistencia del pelo, no la de la piel: el cuero cabelludo cedería mucho antes. Suponemos que todos los cabellos tiran a la vez.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "HairFinder · The strength of human hair",
+          "url": "https://www.hairfinder.com/hair5/strength-human-hair.htm",
+          "fact": "Un cabello soporta hasta 100 gramos y una cabellera entera podría aguantar unas 12 toneladas."
+        },
+        {
+          "title": "Wikipedia · African bush elephant",
+          "url": "https://en.wikipedia.org/wiki/African_bush_elephant",
+          "fact": "Un macho adulto pesa entre 5,2 y 6,9 toneladas."
+        }
+      ],
+      "reasoning": {
+        "heading": "La fuerza del montón",
+        "steps": [
+          "Un cabello solo aguanta una tableta de chocolate. Parece poco, pero nadie tiene un solo cabello.",
+          "Con 100.000 cabellos a 100 gramos cada uno ya salen 10.000 kilos.",
+          "Con 120.000 son 12 toneladas: dos elefantes. Los que trepaban por la trenza de Rapunzel iban sobrados."
+        ]
+      },
+      "calc": {
+        "intro": "Sumamos lo que aguanta cada cabello y dividimos entre un elefante.",
+        "rows": [
+          {
+            "label": "Cabellos en la cabeza",
+            "value": "120.000",
+            "assumed": true
+          },
+          {
+            "label": "Peso que aguanta cada uno",
+            "value": "× 0,1 kg",
+            "source": 1
+          },
+          {
+            "label": "Un elefante",
+            "value": "÷ 6.000 kg",
+            "source": 2
+          }
+        ],
+        "result": "Elefantes colgados"
+      }
+    },
+    {
+      "id": "jornada-2027-01-03-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "tecnologia",
+      "ambito": "espana",
+      "tag": "Gigantes con aspas",
+      "title": "Si don Quijote volviera hoy y se enfrentara a un aerogenerador cada día, ¿cuántos años tardaría en atacarlos todos?",
+      "detail": "Los molinos de La Mancha se le han quedado pequeños: España está llena de gigantes de cien metros. Rocinante pide vacaciones.",
+      "unit": "años",
+      "answer": 61.46027397260274,
+      "math": "En España hay 22.433 aerogeneradores. A uno por día: 22.433 ÷ 365 = 61 años.",
+      "referenceExpression": "22433 ÷ 365",
+      "assumptions": "Dato del sector eólico de 2026, solo en tierra firme. No contamos los días de descanso para curarse los golpes.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Energías Renovables · La eólica consolida su peso en España",
+          "url": "https://www.energias-renovables.com/eolica/la-e-lica-consolida-su-peso-en-20260716",
+          "fact": "España dispone de 22.433 aerogeneradores repartidos en 1.454 parques eólicos."
+        }
+      ],
+      "reasoning": {
+        "heading": "De treinta gigantes a veinte mil",
+        "steps": [
+          "En la novela, don Quijote ve treinta o cuarenta molinos y ya le parecen un ejército.",
+          "Hoy hay más de veinte mil, repartidos en más de mil parques. A uno por día, cada 3.650 son diez años.",
+          "Los 22.433 dan para 61 años de batalla. Con la edad del hidalgo, unos cincuenta, terminaría pasados los 110."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos los aerogeneradores entre los días del año.",
+        "rows": [
+          {
+            "label": "Aerogeneradores en España",
+            "value": "22.433",
+            "source": 1
+          },
+          {
+            "label": "Días del año",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Años de batalla"
+      }
+    },
+    {
+      "id": "jornada-2027-01-03-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "dinero",
+      "ambito": "mundial",
+      "tag": "Ganga polar",
+      "title": "Cuando Estados Unidos compró Alaska a Rusia en 1867, ¿cuántas canchas de fútbol se llevó por cada dólar?",
+      "detail": "La prensa se burló del negocio y lo llamó «la nevera de Seward». Luego aparecieron el oro y el petróleo.",
+      "unit": "canchas",
+      "answer": 29.544039838157484,
+      "math": "1.518.800 km² por 7,2 millones de dólares son 210.900 m² por dólar. Entre 7.140 m² por cancha: unas 30.",
+      "referenceExpression": "1518800 × 1000000 ÷ 7200000 ÷ 7140",
+      "assumptions": "Dólares de 1867, sin ajustar la inflación: hoy serían más de 150 millones. Cancha de 105 × 68 m.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Alaska Purchase",
+          "url": "https://en.wikipedia.org/wiki/Alaska_Purchase",
+          "fact": "Rusia vendió Alaska por 7,2 millones de dólares: 586.412 millas cuadradas, unos 1.518.800 km²."
+        }
+      ],
+      "reasoning": {
+        "heading": "El dólar mejor gastado",
+        "steps": [
+          "Alaska es enorme: ocupa más que España, Francia y Alemania juntas.",
+          "Si repartes esa superficie entre 7 millones de dólares, cada dólar compra unos 200.000 m².",
+          "Eso son casi 30 canchas de fútbol por dólar. Hoy, por ese dinero, en Alaska no te dan ni un café."
+        ]
+      },
+      "calc": {
+        "intro": "Repartimos la superficie entre los dólares y la medimos en canchas.",
+        "rows": [
+          {
+            "label": "Superficie de Alaska",
+            "value": "1.518.800 km²",
+            "source": 1
+          },
+          {
+            "label": "De km² a m²",
+            "value": "× 1.000.000"
+          },
+          {
+            "label": "Precio pagado",
+            "value": "÷ 7.200.000 $",
+            "source": 1
+          },
+          {
+            "label": "Una cancha",
+            "value": "÷ 7.140 m²"
+          }
+        ],
+        "result": "Canchas por dólar"
+      }
+    }
+  ]
+}

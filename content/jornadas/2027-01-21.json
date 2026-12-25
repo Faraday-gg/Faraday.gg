@@ -1,0 +1,169 @@
+{
+  "id": "2027-01-21",
+  "name": "Jueves",
+  "theme": "Viñas, inquilinos y palabras",
+  "questions": [
+    {
+      "id": "jornada-2027-01-21-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "naturaleza",
+      "ambito": "espana",
+      "tag": "Parcelita con uvas",
+      "title": "Si se repartiera el viñedo de España entre sus habitantes, ¿cuántos metros cuadrados de viña le tocarían a cada uno?",
+      "detail": "Es el país con más viñas del planeta, por delante de Francia e Italia. Vendimiar tu parte ya es cosa tuya.",
+      "unit": "m²",
+      "answer": 186.18616939440548,
+      "math": "919.000 hectáreas son 9.190 millones de m². Entre 49,4 millones de habitantes: 186 m².",
+      "referenceExpression": "919000 × 10000 ÷ 49359198",
+      "assumptions": "Dato de 2025. Incluye la uva para vino, para mesa y para pasas.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "OIV · Estado del sector vitivinícola mundial",
+          "url": "https://www.oiv.int/sites/default/files/2026-05/OIV_ES_Press_release_State-of_the_World-Wine_Sector.pdf",
+          "fact": "España sigue siendo el país con más superficie de viñedo del mundo, con 919.000 hectáreas."
+        },
+        {
+          "title": "Banco Mundial · Población de España",
+          "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=ES",
+          "fact": "España tenía unos 49.359.000 habitantes en 2025."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-01-21-1.jpg",
+        "alt": "Hileras de viñas verdes que se pierden en el horizonte en La Rioja",
+        "credit": "LBM1948",
+        "url": "https://commons.wikimedia.org/wiki/File:La_Rioja,_vi%C3%B1edos_1990_01.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "reasoning": {
+        "heading": "Una viña más grande que tu casa",
+        "steps": [
+          "Una hectárea son 10.000 metros cuadrados, algo más que una cancha de fútbol.",
+          "España tiene casi un millón de hectáreas de viña para casi 50 millones de personas: una hectárea para cada cincuenta y pico.",
+          "Tocan a 186 m² por cabeza, el doble que un apartamento normal. Da para unas 40 cepas y varias cenas largas."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos las hectáreas a metros y repartimos.",
+        "rows": [
+          {
+            "label": "Viñedo de España",
+            "value": "919.000 ha",
+            "source": 1
+          },
+          {
+            "label": "Metros cuadrados por ha",
+            "value": "× 10.000"
+          },
+          {
+            "label": "Habitantes",
+            "value": "÷ 49.359.198",
+            "source": 2
+          }
+        ],
+        "result": "Metros cuadrados"
+      }
+    },
+    {
+      "id": "jornada-2027-01-21-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cuerpo",
+      "ambito": "mundial",
+      "tag": "Minoría en tu propia casa",
+      "title": "¿Cuántas bacterias viven en tu cuerpo por cada célula humana que tienes?",
+      "detail": "Están en la piel, en la boca y, sobre todo, en el intestino. No pagan alquiler, pero ayudan a hacer la digestión.",
+      "unit": "bacterias",
+      "answer": 1.0857142857142856,
+      "math": "Hay unos 38 billones de bacterias y unos 35 billones de células humanas. 38 ÷ 35 = 1,1.",
+      "referenceExpression": "38 ÷ 35",
+      "assumptions": "Las estimaciones de células humanas van de 30 a 40 billones; usamos el centro. Un billón es un millón de millones.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Human microbiome",
+          "url": "https://en.wikipedia.org/wiki/Human_microbiome",
+          "fact": "Se calculan unos 38 billones de bacterias y entre 30 y 40 billones de células humanas."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un empate técnico",
+        "steps": [
+          "Durante décadas se repitió que había diez bacterias por cada célula tuya. Era un cálculo rápido que nadie había revisado.",
+          "Cuando se hicieron bien las cuentas, salió casi un empate.",
+          "Hay 1,1 bacterias por célula. Pero son tan pequeñas que todas juntas pesan solo unos 200 gramos."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos una población entre la otra.",
+        "rows": [
+          {
+            "label": "Bacterias en el cuerpo",
+            "value": "38 billones",
+            "source": 1
+          },
+          {
+            "label": "Células humanas",
+            "value": "÷ 35 billones",
+            "source": 1
+          }
+        ],
+        "result": "Bacterias por célula"
+      }
+    },
+    {
+      "id": "jornada-2027-01-21-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cultura",
+      "ambito": "espana",
+      "tag": "Diez palabras al día",
+      "title": "Aprendiendo diez palabras nuevas al día, ¿cuántos años tardarías en saberte el diccionario de la Real Academia Española?",
+      "detail": "La edición número 24 salió en octubre de 2026 con 99.990 entradas. Les faltaron diez para el número redondo, y así se quedó.",
+      "unit": "años",
+      "answer": 27.394520547945206,
+      "math": "99.990 entradas a diez por día son 9.999 días: 27,4 años.",
+      "referenceExpression": "99990 ÷ 10 ÷ 365",
+      "assumptions": "Contamos entradas, no significados: hay unos 209.000. Y suponemos que no olvidas ninguna, que es mucho suponer.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Diccionario de la lengua española",
+          "url": "https://es.wikipedia.org/wiki/Diccionario_de_la_lengua_espa%C3%B1ola",
+          "fact": "La 24.ª edición, del 30 de octubre de 2026, tiene 99.990 entradas y cerca de 209.000 acepciones."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un vocabulario para media vida",
+        "steps": [
+          "Una persona adulta conoce unas 30.000 palabras y usa muchas menos cada día.",
+          "Diez al día son 3.650 al año: en diez años, 36.500.",
+          "Para las 99.990 harían falta 27,4 años. Al terminar habría otra edición, y vuelta a empezar."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos las entradas entre las que aprendes al año.",
+        "rows": [
+          {
+            "label": "Entradas del diccionario",
+            "value": "99.990",
+            "source": 1
+          },
+          {
+            "label": "Palabras al día",
+            "value": "÷ 10",
+            "assumed": true
+          },
+          {
+            "label": "Días del año",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Años de estudio"
+      }
+    }
+  ]
+}

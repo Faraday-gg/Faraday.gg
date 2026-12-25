@@ -1,0 +1,151 @@
+{
+  "id": "2027-01-14",
+  "name": "Jueves",
+  "theme": "Silbidos, aviones de papel y vikingos",
+  "questions": [
+    {
+      "id": "jornada-2027-01-14-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cultura",
+      "ambito": "espana",
+      "tag": "WhatsApp de silbidos",
+      "title": "¿Cuántos silbadores de La Gomera harían falta en cadena para llevar un mensaje silbado desde la isla hasta Madrid?",
+      "detail": "El silbo gomero es un idioma canario que se silba de barranco a barranco y es Patrimonio de la Humanidad. Los del mar, que lleven flotador.",
+      "unit": "silbadores",
+      "answer": 368.6,
+      "math": "De La Gomera a Madrid hay unos 1.843 km. Cada silbido llega hasta 5 km: 1.843 ÷ 5 = 369.",
+      "referenceExpression": "1843 ÷ 5",
+      "assumptions": "Distancia en línea recta calculada con las coordenadas. Los 5 km son el alcance máximo, con buen viento y sin tráfico.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Silbo Gomero",
+          "url": "https://en.wikipedia.org/wiki/Silbo_Gomero",
+          "fact": "El silbo permite comunicarse a distancias de hasta 5 km."
+        },
+        {
+          "title": "Wikipedia · La Gomera",
+          "url": "https://en.wikipedia.org/wiki/La_Gomera",
+          "fact": "Coordenadas de La Gomera: 28°07′ N, 17°13′ O."
+        }
+      ],
+      "reasoning": {
+        "heading": "El teléfono estropeado más largo",
+        "steps": [
+          "En La Gomera, bajar un barranco y subir por el otro lado puede llevar horas. Silbar lleva segundos.",
+          "Un silbido alcanza unos cinco kilómetros. Para 1.000 km harían falta 200 personas.",
+          "Hasta Madrid, 369. El sonido viaja a 340 metros por segundo: sin errores, el mensaje tardaría una hora y media."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos la distancia entre el alcance de un silbido.",
+        "rows": [
+          {
+            "label": "De La Gomera a Madrid",
+            "value": "1.843 km",
+            "source": 2
+          },
+          {
+            "label": "Alcance del silbo",
+            "value": "÷ 5 km",
+            "source": 1
+          }
+        ],
+        "result": "Silbadores"
+      }
+    },
+    {
+      "id": "jornada-2027-01-14-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "hogar",
+      "ambito": "mundial",
+      "tag": "Maratón de papel",
+      "title": "Lanzando siempre tan lejos como el récord del mundo, ¿cuántos vuelos de avión de papel harían falta para completar un maratón?",
+      "detail": "El récord lo batieron unos estudiantes chinos en diciembre de 2025: 98,43 metros. El tuyo, el del otro día, no pasó del sofá.",
+      "unit": "vuelos",
+      "answer": 428.6802804023163,
+      "math": "Un maratón son 42.195 m. Entre 98,43 m por vuelo: 429 lanzamientos.",
+      "referenceExpression": "42195 ÷ 98,43",
+      "assumptions": "Suponemos que cada avión despega justo donde aterrizó el anterior y que siempre repites el récord.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Guinness World Records · Farthest flight by a paper aircraft",
+          "url": "https://www.guinnessworldrecords.com/world-records/farthest-flight-by-a-paper-aircraft",
+          "fact": "El récord es de 98,43 metros, en Shanghái, el 28 de diciembre de 2025."
+        }
+      ],
+      "reasoning": {
+        "heading": "Una hoja que cruza la cancha",
+        "steps": [
+          "98 metros es casi el largo de una cancha de fútbol, con una simple hoja doblada.",
+          "Con 100 metros por vuelo harían falta 10 lanzamientos por kilómetro y unos 420 en total.",
+          "Como no llega a 100, salen 429. Un avión de papel normal vuela unos 10 metros: con el tuyo serían más de 4.000."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos el maratón entre un vuelo de récord.",
+        "rows": [
+          {
+            "label": "Un maratón",
+            "value": "42.195 m"
+          },
+          {
+            "label": "Vuelo de récord",
+            "value": "÷ 98,43 m",
+            "source": 1
+          }
+        ],
+        "result": "Vuelos"
+      }
+    },
+    {
+      "id": "jornada-2027-01-14-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "historia",
+      "ambito": "mundial",
+      "tag": "Llegaron antes",
+      "title": "¿Cuántos años antes que Cristóbal Colón había vikingos cortando madera en América?",
+      "detail": "En un pueblo de Terranova, en Canadá, quedan restos de sus casas. La madera delató el año exacto gracias a una tormenta solar.",
+      "unit": "años",
+      "answer": 471,
+      "math": "Los vikingos cortaron madera en L'Anse aux Meadows en el año 1021. 1492 − 1021 = 471 años.",
+      "referenceExpression": "1492 − 1021",
+      "assumptions": "1021 es la fecha segura que da la madera estudiada. Pudieron llegar algunos años antes, hacia el año 1000.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · L'Anse aux Meadows",
+          "url": "https://en.wikipedia.org/wiki/L%27Anse_aux_Meadows",
+          "fact": "El análisis de la madera demostró que los vikingos estaban allí en el año 1021."
+        }
+      ],
+      "reasoning": {
+        "heading": "La tormenta que puso la fecha",
+        "steps": [
+          "En el año 993 una tormenta solar dejó una marca en los anillos de todos los árboles del mundo.",
+          "Los científicos contaron 28 anillos desde esa marca hasta la corteza: el árbol se cortó en 1021.",
+          "Colón llegó 471 años más tarde. Eso sí, los vikingos se marcharon pronto y no dejaron ni una reseña."
+        ]
+      },
+      "calc": {
+        "intro": "Restamos las dos fechas.",
+        "rows": [
+          {
+            "label": "Llegada de Colón",
+            "value": "1492"
+          },
+          {
+            "label": "Madera cortada por vikingos",
+            "value": "− 1021",
+            "source": 1
+          }
+        ],
+        "result": "Años de adelanto"
+      }
+    }
+  ]
+}

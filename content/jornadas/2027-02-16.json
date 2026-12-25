@@ -1,0 +1,175 @@
+{
+  "id": "2027-02-16",
+  "name": "Martes",
+  "theme": "Marte, polvo y vértigo",
+  "questions": [
+    {
+      "id": "jornada-2027-02-16-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "espacio",
+      "ambito": "mundial",
+      "tag": "Paso de tortuga marciana",
+      "title": "¿Cuántos metros al día avanzaba, de media, el robot Opportunity en Marte?",
+      "detail": "Lo mandaron para 90 días y aguantó más de catorce años. Nadie ha manejado tan despacio y ha sido tan querido.",
+      "unit": "metros",
+      "answer": 8.601904761904763,
+      "math": "Recorrió 45,16 km en 5.250 días: 8,6 metros al día.",
+      "referenceExpression": "45160 ÷ 5250",
+      "assumptions": "Contamos desde que aterrizó, en enero de 2004, hasta su último mensaje, en junio de 2018. Muchos días no se movía.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Opportunity (rover)",
+          "url": "https://en.wikipedia.org/wiki/Opportunity_(rover)",
+          "fact": "Recorrió 45,16 km hasta el 10 de junio de 2018, su último contacto con la NASA."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-02-16-1.jpg",
+        "alt": "Ilustración del robot de seis ruedas sobre el suelo rojizo de Marte, con los paneles solares abiertos",
+        "credit": "NASA/JPL/Cornell University, Maas Digital LLC",
+        "url": "https://commons.wikimedia.org/wiki/File:NASA_Mars_Rover.jpg",
+        "license": "Public domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:NASA_Mars_Rover.jpg"
+      },
+      "reasoning": {
+        "heading": "Un maratón en once años",
+        "steps": [
+          "45 kilómetros en catorce años: tardó once en completar la distancia de un maratón.",
+          "Si fueran 10 metros al día, en 5.000 días haría 50 kilómetros. Se queda un poco por debajo.",
+          "8,6 metros al día: del sofá a la cocina y vuelta. Una tormenta de polvo le tapó los paneles solares y se quedó dormido."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos el recorrido entre los días de misión.",
+        "rows": [
+          {
+            "label": "Distancia recorrida",
+            "value": "45.160 m",
+            "source": 1
+          },
+          {
+            "label": "Días activo",
+            "value": "÷ 5.250"
+          }
+        ],
+        "result": "Metros al día"
+      }
+    },
+    {
+      "id": "jornada-2027-02-16-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "naturaleza",
+      "ambito": "mundial",
+      "tag": "El viento más fuerte del gimnasio",
+      "title": "¿Cuántos elefantes de 6 toneladas pesa el polvo que el viento saca del Sáhara cada minuto?",
+      "detail": "Parte cruza el Atlántico y acaba abonando la selva del Amazonas. Otra parte acaba en tu auto recién lavado.",
+      "unit": "elefantes",
+      "answer": 57.71182141045154,
+      "math": "182 millones de toneladas al año son 346 por minuto. Entre 6: 58 elefantes.",
+      "referenceExpression": "182000000 ÷ 525600 ÷ 6",
+      "assumptions": "Es la media de siete años medidos por satélite, solo del polvo que sale hacia el oeste.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "NASA · Saharan dust feeds Amazon's plants",
+          "url": "https://www.nasa.gov/missions/calipso/nasa-satellite-reveals-how-much-saharan-dust-feeds-amazons-plants/",
+          "fact": "El viento levanta de media 182 millones de toneladas de polvo al año y las saca por el oeste del Sáhara."
+        },
+        {
+          "title": "Wikipedia · African bush elephant",
+          "url": "https://en.wikipedia.org/wiki/African_bush_elephant",
+          "fact": "Un macho adulto pesa entre 5,2 y 6,9 toneladas."
+        }
+      ],
+      "reasoning": {
+        "heading": "Una estampida invisible",
+        "steps": [
+          "182 millones de toneladas al año son medio millón al día.",
+          "Un año tiene 525.600 minutos: tocan a casi 350 toneladas por minuto.",
+          "Son 58 elefantes, casi uno por segundo, volando sobre el Atlántico. Dumbo tenía escuela."
+        ]
+      },
+      "calc": {
+        "intro": "Repartimos el polvo de un año por minutos.",
+        "rows": [
+          {
+            "label": "Polvo al año",
+            "value": "182.000.000 t",
+            "source": 1
+          },
+          {
+            "label": "Minutos por año",
+            "value": "÷ 525.600"
+          },
+          {
+            "label": "Un elefante",
+            "value": "÷ 6 t",
+            "source": 2
+          }
+        ],
+        "result": "Elefantes por minuto"
+      }
+    },
+    {
+      "id": "jornada-2027-02-16-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "lugares",
+      "ambito": "espana",
+      "tag": "Sujeta bien el sombrero",
+      "title": "Desde los 100 metros de altura del Caminito del Rey, en Málaga, ¿cuántos segundos tardaría en caer al río una piedra?",
+      "detail": "Es una pasarela colgada de la pared de un desfiladero. Hace años la llamaban «el camino más peligroso del mundo». Ahora lleva barandilla, y casco.",
+      "unit": "segundos",
+      "answer": 4.5175395145262565,
+      "math": "El tiempo de caída es √(2 × altura ÷ gravedad) = √(200 ÷ 9,8) = 4,5 segundos.",
+      "referenceExpression": "√(2 × 100 ÷ 9,8)",
+      "assumptions": "No contamos el aire, que frenaría un poco la piedra. No tires piedras: abajo puede haber gente.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Caminito del Rey",
+          "url": "https://en.wikipedia.org/wiki/Caminito_del_Rey",
+          "fact": "La pasarela tiene un metro de ancho y se alza 100 metros por encima del río."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-02-16-3.jpg",
+        "alt": "La pasarela del Caminito del Rey, colgada de la pared de un desfiladero, con el río al fondo",
+        "credit": "Viajes con flow",
+        "url": "https://commons.wikimedia.org/wiki/File:Caminito_del_Rey_en_Ardales.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "reasoning": {
+        "heading": "Cuatro segundos y medio muy largos",
+        "steps": [
+          "En el primer segundo la piedra cae solo 5 metros. En el siguiente, 15 más.",
+          "Cada segundo cae más deprisa: a los cuatro ya lleva casi 80 metros.",
+          "Llega en 4,5 segundos y a 160 km/h. Lo justo para decir: «¿por qué he mirado abajo?»."
+        ]
+      },
+      "calc": {
+        "intro": "La altura y la gravedad dan el tiempo de caída.",
+        "rows": [
+          {
+            "label": "Altura",
+            "value": "100 m",
+            "source": 1
+          },
+          {
+            "label": "Doble de la altura entre la gravedad",
+            "value": "200 ÷ 9,8 = 20,4"
+          },
+          {
+            "label": "Raíz cuadrada",
+            "value": "√20,4"
+          }
+        ],
+        "result": "Segundos de caída"
+      }
+    }
+  ]
+}

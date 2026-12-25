@@ -1,0 +1,157 @@
+{
+  "id": "2027-01-17",
+  "name": "Domingo",
+  "theme": "Muñecas, atascos y picaduras",
+  "questions": [
+    {
+      "id": "jornada-2027-01-17-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cultura",
+      "ambito": "mundial",
+      "tag": "Sesión rosa",
+      "title": "¿Cuántas muñecas Barbie se venden en el mundo mientras ves la película «Barbie»?",
+      "detail": "Cada segundo salen unas cuantas de las jugueterías. La película de Margot Robbie dura 114 minutos, sin contar el tiempo de elegir la ropa rosa.",
+      "unit": "muñecas",
+      "answer": 20520,
+      "math": "Se venden 3 Barbies por segundo. La película dura 114 minutos, 6.840 segundos: 20.520 muñecas.",
+      "referenceExpression": "3 × 114 × 60",
+      "assumptions": "El ritmo de ventas es el que daba Mattel, la marca, en 2006. Suponemos que se mantiene.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Barbie",
+          "url": "https://en.wikipedia.org/wiki/Barbie",
+          "fact": "Mattel afirmaba en 2006 que se vendían tres Barbies por segundo."
+        },
+        {
+          "title": "Wikipedia · Barbie (película)",
+          "url": "https://en.wikipedia.org/wiki/Barbie_(film)",
+          "fact": "La película dura 114 minutos."
+        }
+      ],
+      "reasoning": {
+        "heading": "Tres por segundo no parece mucho",
+        "steps": [
+          "Un minuto tiene 60 segundos: a tres muñecas cada uno, son 180 por minuto.",
+          "En una hora ya van casi 11.000, y la película dura casi dos.",
+          "Al encenderse las luces se habrán vendido 20.520. Y Ken, mientras tanto, siendo solo Ken."
+        ]
+      },
+      "calc": {
+        "intro": "Multiplicamos el ritmo de ventas por lo que dura la película.",
+        "rows": [
+          {
+            "label": "Barbies por segundo",
+            "value": "3",
+            "source": 1
+          },
+          {
+            "label": "Duración de la película",
+            "value": "× 114 min",
+            "source": 2
+          },
+          {
+            "label": "Segundos por minuto",
+            "value": "× 60"
+          }
+        ],
+        "result": "Barbies vendidas"
+      }
+    },
+    {
+      "id": "jornada-2027-01-17-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "transporte",
+      "ambito": "mundial",
+      "tag": "Mejor a pie",
+      "title": "En 1980 hubo en Francia un atasco de 175 km entre Lyon y París. ¿Cuántas horas habrías tardado en recorrerlo caminando entre los autos?",
+      "detail": "Miles de familias volvían a la vez de esquiar y encima hacía mal tiempo. A 5 km/h y sin pararte a charlar con nadie.",
+      "unit": "horas",
+      "answer": 35,
+      "math": "175 km a 5 km/h: 35 horas de caminata.",
+      "referenceExpression": "175 ÷ 5",
+      "assumptions": "Suponemos un paso constante de 5 km/h, sin dormir ni comer.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Traffic congestion",
+          "url": "https://en.wikipedia.org/wiki/Traffic_congestion",
+          "fact": "El atasco Lyon-París del 16 de febrero de 1980 midió 175 km, uno de los más largos de la historia."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un paseo muy largo",
+        "steps": [
+          "175 kilómetros son más de cuatro maratones, todos con autos parados a los lados.",
+          "A 5 km/h, en un día entero sin dormir harías 120.",
+          "Harían falta 35 horas. Lo malo es que puede que ganaras a los autos."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos la longitud del atasco entre tu paso.",
+        "rows": [
+          {
+            "label": "Longitud del atasco",
+            "value": "175 km",
+            "source": 1
+          },
+          {
+            "label": "Paso de una persona",
+            "value": "÷ 5 km/h",
+            "assumed": true
+          }
+        ],
+        "result": "Horas caminando"
+      }
+    },
+    {
+      "id": "jornada-2027-01-17-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cuerpo",
+      "ambito": "mundial",
+      "tag": "Banquete de verano",
+      "title": "¿Cuántos mosquitos harían falta para beberse toda la sangre de una persona?",
+      "detail": "Un adulto tiene unos 5 litros. Cada mosquita, porque solo pican ellas, se lleva una gotita y el picor lo deja de regalo.",
+      "unit": "mosquitos",
+      "answer": 999999.9999999999,
+      "math": "Cada picadura se lleva unos 5 microlitros. 5 litros son 5 millones de microlitros: 1 millón de mosquitos.",
+      "referenceExpression": "5 ÷ 0,000005",
+      "assumptions": "Una sola toma por mosquito. Sería mortal mucho antes de terminar: con perder la mitad ya no lo contarías.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "WeatherSTEM · Female mosquitoes",
+          "url": "https://learn.weatherstem.com/modules/learn/lessons/132/10.html",
+          "fact": "Un mosquito extrae unos 5 microlitros de sangre por picadura, hasta tres veces su propio peso."
+        }
+      ],
+      "reasoning": {
+        "heading": "Una gota, un millón de veces",
+        "steps": [
+          "Una gota de agua tiene unos 50 microlitros: cada picadura se lleva la décima parte de una gota.",
+          "En un litro hay un millón de microlitros, así que un litro da para 200.000 mosquitos.",
+          "Cinco litros, para un millón. Dormir con la ventana abierta sigue siendo una decisión personal."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos la sangre del cuerpo entre una picadura.",
+        "rows": [
+          {
+            "label": "Sangre de un adulto",
+            "value": "5 L",
+            "assumed": true
+          },
+          {
+            "label": "Una picadura",
+            "value": "÷ 0,000005 L",
+            "source": 1
+          }
+        ],
+        "result": "Mosquitos"
+      }
+    }
+  ]
+}

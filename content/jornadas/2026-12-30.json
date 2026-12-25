@@ -1,0 +1,166 @@
+{
+  "id": "2026-12-30",
+  "name": "Miércoles",
+  "theme": "Maletas, roedores y templos",
+  "questions": [
+    {
+      "id": "jornada-2026-12-30-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cultura",
+      "ambito": "latam",
+      "tag": "Maleta viajera",
+      "title": "En muchos países de Latinoamérica se da una vuelta a la manzana con la maleta en Nochevieja para viajar mucho. ¿Cuántas vueltas harían falta para completar la vuelta al mundo?",
+      "detail": "Manzana de 100 metros de lado, o sea, 400 metros por vuelta. La maleta, vacía, que ya bastante tienes.",
+      "unit": "vueltas",
+      "answer": 100187.5,
+      "math": "La Tierra mide 40.075 km por el ecuador. Entre 0,4 km por vuelta: unas 100.200 vueltas.",
+      "referenceExpression": "40075 ÷ 0,4",
+      "assumptions": "La manzana cuadrada de 100 metros es la típica de muchas ciudades latinoamericanas; las hay más grandes y más pequeñas.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Earth",
+          "url": "https://en.wikipedia.org/wiki/Earth",
+          "fact": "La circunferencia de la Tierra por el ecuador es de unos 40.075 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "De la esquina al ecuador",
+        "steps": [
+          "Dar la vuelta a una manzana de 100 metros de lado son 400 metros. Dos vueltas y media, un kilómetro.",
+          "La Tierra tiene unos 40.000 kilómetros de contorno: 2,5 vueltas por cada uno son 100.000.",
+          "La cifra exacta es 100.200 vueltas. A una por año nuevo, el viaje saldría un poco largo."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos la vuelta al mundo entre la vuelta a la manzana.",
+        "rows": [
+          {
+            "label": "Vuelta a la Tierra",
+            "value": "40.075 km",
+            "source": 1
+          },
+          {
+            "label": "Vuelta a la manzana",
+            "value": "÷ 0,4 km",
+            "assumed": true
+          }
+        ],
+        "result": "Vueltas a la manzana"
+      }
+    },
+    {
+      "id": "jornada-2026-12-30-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "naturaleza",
+      "ambito": "latam",
+      "tag": "Primo de bolsillo",
+      "title": "¿Cuántos cuyes hacen falta para igualar el peso de un carpincho?",
+      "detail": "Son parientes: el carpincho, capibara o chigüire es el roedor más grande del mundo, y el cuy o conejillo de Indias, el pariente que cabe en las manos.",
+      "unit": "cuyes",
+      "answer": 51.473684210526315,
+      "math": "Un carpincho pesa de media 48,9 kg en los Llanos de Venezuela. Un cuy, unos 0,95 kg. 48,9 ÷ 0,95 = 51.",
+      "referenceExpression": "48,9 ÷ 0,95",
+      "assumptions": "Usamos el centro del rango del cuy adulto, de 700 a 1.200 gramos.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Capybara",
+          "url": "https://en.wikipedia.org/wiki/Capybara",
+          "fact": "En los Llanos venezolanos pesan de media 48,9 kg."
+        },
+        {
+          "title": "Wikipedia · Guinea pig",
+          "url": "https://en.wikipedia.org/wiki/Guinea_pig",
+          "fact": "Un cuy adulto pesa entre 700 y 1.200 gramos."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2026-12-30-2.jpg",
+        "alt": "Un carpincho caminando por el pasto, con árboles de flores rosas al fondo",
+        "credit": "Giles Laurent",
+        "url": "https://commons.wikimedia.org/wiki/File:028_Capybara_and_Pink_Ip%C3%AA_trees_in_Encontro_das_%C3%81guas_State_Park_Photo_by_Giles_Laurent.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "reasoning": {
+        "heading": "Misma familia, distinta báscula",
+        "steps": [
+          "El carpincho pesa como una persona menuda; el cuy cabe en dos manos y pesa como una botella de litro.",
+          "Con un kilo por cuy harían falta unos 49.",
+          "Afinando el peso salen 51. Y todos a la vez en la bañera, porque a los dos les encanta la verdura, pero nadar solo le gusta a uno."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos el peso del grande entre el del pequeño.",
+        "rows": [
+          {
+            "label": "Peso de un carpincho",
+            "value": "48,9 kg",
+            "source": 1
+          },
+          {
+            "label": "Peso de un cuy",
+            "value": "÷ 0,95 kg",
+            "source": 2
+          }
+        ],
+        "result": "Cuyes"
+      }
+    },
+    {
+      "id": "jornada-2026-12-30-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "arquitectura",
+      "ambito": "espana",
+      "tag": "Obra sin prisa",
+      "title": "En el tiempo que la Sagrada Família llevaba en obras en 2026, ¿cuántas Grandes Pirámides habrían terminado los egipcios, una detrás de otra?",
+      "detail": "Gaudí decía que su cliente no tenía prisa. Los faraones, por lo visto, sí.",
+      "unit": "pirámides",
+      "answer": 5.538461538461538,
+      "math": "La Sagrada Família empezó en 1882: 144 años en 2026. La Gran Pirámide llevó unos 26. 144 ÷ 26 = 5,5.",
+      "referenceExpression": "(2026 − 1882) ÷ 26",
+      "assumptions": "La duración de la obra de la pirámide es una estimación de los historiadores; otras hablan de 20 años.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Sagrada Familia",
+          "url": "https://es.wikipedia.org/wiki/Templo_Expiatorio_de_la_Sagrada_Familia",
+          "fact": "La construcción comenzó en 1882."
+        },
+        {
+          "title": "Wikipedia · Great Pyramid of Giza",
+          "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+          "fact": "Se construyó en unos 26 años."
+        }
+      ],
+      "reasoning": {
+        "heading": "Dos gigantes, dos calendarios",
+        "steps": [
+          "La pirámide tenía a miles de personas trabajando a la vez para un solo faraón. El templo de Barcelona avanza con donativos y entradas.",
+          "De 1882 a 2026 pasan 144 años; con pirámides de un cuarto de siglo, caben entre cinco y seis.",
+          "Salen 5,5 pirámides. Eso sí, los egipcios no tuvieron que parar por una guerra civil ni por la vista de los vecinos."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos los años de una obra entre los de la otra.",
+        "rows": [
+          {
+            "label": "Obras de 1882 a 2026",
+            "value": "144 años",
+            "source": 1
+          },
+          {
+            "label": "Obra de la pirámide",
+            "value": "÷ 26 años",
+            "source": 2
+          }
+        ],
+        "result": "Pirámides"
+      }
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "id": "2026-12-29",
+  "name": "Martes",
+  "theme": "Millones, linces y una sonrisa",
+  "questions": [
+    {
+      "id": "jornada-2026-12-29-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "dinero",
+      "ambito": "mundial",
+      "tag": "Derrochar con calma",
+      "title": "Si hubieras gastado un millón de dólares cada día desde el año 1 hasta hoy, ¿cuántos miles de millones llevarías gastados?",
+      "detail": "Empezaste a gastar cuando gobernaba el emperador Augusto y no has parado ni un domingo.",
+      "unit": "miles de millones de dólares",
+      "answer": 739.981305,
+      "math": "2.026 años × 365,2425 días son unos 740.000 días. A un millón al día: 740.000 millones de dólares.",
+      "referenceExpression": "2026 × 365,2425 ÷ 1000",
+      "assumptions": "Usamos el calendario gregoriano para todo el periodo y redondeamos a años completos.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Calendario gregoriano",
+          "url": "https://es.wikipedia.org/wiki/Calendario_gregoriano",
+          "fact": "El año gregoriano dura de media 365,2425 días."
+        }
+      ],
+      "reasoning": {
+        "heading": "Millón y mil millones no se parecen",
+        "steps": [
+          "Mil días gastando un millón son mil millones: hacen falta menos de tres años para lograrlo.",
+          "En 2.000 años hay unos 730.000 días, y cada mil días suman mil millones.",
+          "Llevarías 740.000 millones. Ni gastando así desde la época de Augusto llegarías a un billón, un millón de millones."
+        ]
+      },
+      "calc": {
+        "intro": "Contamos días y los convertimos en miles de millones.",
+        "rows": [
+          {
+            "label": "Años desde el año 1",
+            "value": "2.026"
+          },
+          {
+            "label": "Días por año",
+            "value": "× 365,2425",
+            "source": 1
+          },
+          {
+            "label": "Millones por mil millones",
+            "value": "÷ 1.000"
+          }
+        ],
+        "result": "Miles de millones"
+      }
+    },
+    {
+      "id": "jornada-2026-12-29-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "naturaleza",
+      "ambito": "espana",
+      "tag": "El regreso del lince",
+      "title": "En 2002 quedaban solo 94 linces ibéricos. ¿Por cuánto se había multiplicado la población en 2025?",
+      "detail": "Estuvo a punto de ser el primer felino en extinguirse desde los dientes de sable. Este es uno de los mejores finales felices de la naturaleza.",
+      "unit": "veces",
+      "answer": 28.329787234042552,
+      "math": "El censo de 2025 contó 2.663 linces en España y Portugal. 2.663 ÷ 94 = 28 veces más.",
+      "referenceExpression": "2663 ÷ 94",
+      "assumptions": "El dato de 2002 cuenta los ejemplares de las dos poblaciones que quedaban en Andalucía. El de 2025 suma adultos y cachorros.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "MITECO · La población de lince ibérico alcanzó los 2.663 ejemplares en 2025",
+          "url": "https://www.miteco.gob.es/es/prensa/ultimas-noticias/2026/junio/la-poblacion-de-lince-iberico-alcanzo-los-2-663-ejemplares-en-20.html",
+          "fact": "El censo de 2025 registró 2.663 linces ibéricos."
+        },
+        {
+          "title": "Wikipedia · Iberian lynx",
+          "url": "https://en.wikipedia.org/wiki/Iberian_lynx",
+          "fact": "En 2002 sobrevivían solo 94 ejemplares en dos zonas de Andalucía."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2026-12-29-2.jpg",
+        "alt": "Un lince ibérico de pelaje manchado y orejas con pinceles, de pie entre la hierba",
+        "credit": "Fernando Diz",
+        "url": "https://commons.wikimedia.org/wiki/File:Lince_iberico_2.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "reasoning": {
+        "heading": "De una sala de cine a un pueblo",
+        "steps": [
+          "En 2002, todos los linces ibéricos del mundo habrían cabido en una sala de cine pequeña.",
+          "Dos décadas de cría en cautividad y de conejos en el campo los han llevado a pasar de dos mil.",
+          "2.663 entre 94 da 28 veces más. Si la población humana creciera igual, seríamos más de 200.000 millones."
+        ]
+      },
+      "calc": {
+        "intro": "Comparamos el censo de hoy con el de 2002.",
+        "rows": [
+          {
+            "label": "Linces en 2025",
+            "value": "2.663",
+            "source": 1
+          },
+          {
+            "label": "Linces en 2002",
+            "value": "÷ 94",
+            "source": 2
+          }
+        ],
+        "result": "Veces más"
+      }
+    },
+    {
+      "id": "jornada-2026-12-29-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "tecnologia",
+      "ambito": "mundial",
+      "tag": "Digan «whisky»",
+      "title": "En los dos segundos que tardas en decir «whisky» para una foto, ¿cuántas fotos se hacen en todo el mundo?",
+      "detail": "Cuenta selfis, platos de comida, gatos y esa foto borrosa del concierto que nunca volverás a mirar.",
+      "unit": "fotos",
+      "answer": 138888.88888888888,
+      "math": "Unos 6.000 millones de fotos al día son 69.400 por segundo. En 2 segundos: unas 139.000.",
+      "referenceExpression": "6000000000 ÷ 86400 × 2",
+      "assumptions": "Es una estimación de 2026 para todas las cámaras y teléfonos. Los dos segundos son un supuesto.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Photutorial · Photo statistics",
+          "url": "https://photutorial.com/photos-statistics/",
+          "fact": "En 2026 se toman unos 6.000 millones de fotos al día, casi 70.000 por segundo."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un planeta que no suelta la cámara",
+        "steps": [
+          "Hay más de 8.000 millones de personas y la mayoría lleva una cámara en el bolsillo.",
+          "A algo menos de una foto diaria por persona, son unos 6.000 millones al día.",
+          "Eso da casi 70.000 por segundo y unas 139.000 en dos. Más o menos la mitad, con alguien con los ojos cerrados."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos de fotos al día a fotos en dos segundos.",
+        "rows": [
+          {
+            "label": "Fotos al día",
+            "value": "6.000.000.000",
+            "source": 1
+          },
+          {
+            "label": "Segundos de un día",
+            "value": "÷ 86.400"
+          },
+          {
+            "label": "Tiempo de posar",
+            "value": "× 2 s",
+            "assumed": true
+          }
+        ],
+        "result": "Fotos en el mundo"
+      }
+    }
+  ]
+}

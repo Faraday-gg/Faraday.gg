@@ -1,0 +1,155 @@
+{
+  "id": "2027-02-25",
+  "name": "Jueves",
+  "theme": "Continentes, vaqueros y puertas",
+  "questions": [
+    {
+      "id": "jornada-2027-02-25-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "lugares",
+      "ambito": "mundial",
+      "tag": "Colón lo tendría más lejos",
+      "title": "Desde el primer viaje de Colón, en 1492, ¿cuántos metros se ha alejado América de Europa?",
+      "detail": "El Atlántico se ensancha sin parar, más o menos a la velocidad a la que te crecen las uñas. No hace falta que corras a despedirte.",
+      "unit": "metros",
+      "answer": 13.375,
+      "math": "535 años a 2,5 cm por año son 1.337 cm: 13,4 metros.",
+      "referenceExpression": "(2027 − 1492) × 2,5 ÷ 100",
+      "assumptions": "Usamos la media de todo el océano. En el Atlántico Norte la separación es algo más lenta.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Mid-Atlantic Ridge",
+          "url": "https://en.wikipedia.org/wiki/Mid-Atlantic_Ridge",
+          "fact": "El fondo del Atlántico se separa unos 2,5 cm al año de media."
+        }
+      ],
+      "reasoning": {
+        "heading": "La maleta, un poco más larga",
+        "steps": [
+          "El fondo del océano está partido por la mitad, y por esa grieta sale roca nueva que empuja a los dos lados.",
+          "2,5 centímetros al año son 2,5 metros en un siglo.",
+          "En 535 años, 13,4 metros: el largo de un autobús. Colón ni lo habría notado; bastante tenía con creer que era Asia."
+        ]
+      },
+      "calc": {
+        "intro": "Multiplicamos los años por la separación anual.",
+        "rows": [
+          {
+            "label": "Años desde 1492",
+            "value": "535"
+          },
+          {
+            "label": "Separación al año",
+            "value": "× 2,5 cm",
+            "source": 1
+          },
+          {
+            "label": "Centímetros por metro",
+            "value": "÷ 100"
+          }
+        ],
+        "result": "Metros más lejos"
+      }
+    },
+    {
+      "id": "jornada-2027-02-25-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cultura",
+      "ambito": "espana",
+      "tag": "El Oeste está en Almería",
+      "title": "Viendo sin parar las más de 300 películas que dejó el spaghetti western, ¿cuántos días pasarías en el sofá?",
+      "detail": "Clint Eastwood no cabalgaba por Texas, sino por el desierto de Tabernas, en el sur de España. Los indios eran de los pueblos de al lado.",
+      "unit": "días",
+      "answer": 19.791666666666668,
+      "math": "300 películas de 95 minutos son 28.500 minutos. Entre 1.440 por día: 19,8 días.",
+      "referenceExpression": "300 × 95 ÷ 1440",
+      "assumptions": "95 minutos por película es un supuesto. No todas se rodaron en Tabernas, pero sí las más famosas.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "El Español · El único desierto de Europa",
+          "url": "https://www.elespanol.com/malaga/vivir/20260412/unico-desierto-europa-espana-joya-natural-convirtio-icono-hollywood-trt/1003744199651_0.html",
+          "fact": "El spaghetti western, nacido de los rodajes en Tabernas, dio lugar a más de 300 películas."
+        }
+      ],
+      "reasoning": {
+        "heading": "Muchos duelos al sol",
+        "steps": [
+          "Rodar allí era barato, había sol todo el año y el paisaje era igualito que Arizona.",
+          "En un día entero, sin dormir, caben unas 15 películas.",
+          "Necesitarías 19,8 días. Al terminar mirarías a todo el mundo entrecerrando los ojos."
+        ]
+      },
+      "calc": {
+        "intro": "Sumamos los minutos y los pasamos a días.",
+        "rows": [
+          {
+            "label": "Películas",
+            "value": "300",
+            "source": 1
+          },
+          {
+            "label": "Duración media",
+            "value": "× 95 min",
+            "assumed": true
+          },
+          {
+            "label": "Minutos por día",
+            "value": "÷ 1.440"
+          }
+        ],
+        "result": "Días de sofá"
+      }
+    },
+    {
+      "id": "jornada-2027-02-25-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "hogar",
+      "ambito": "mundial",
+      "tag": "¿Cambias de puerta?",
+      "title": "Hay un auto tras una de tres puertas. Eliges una, el presentador abre otra vacía y te deja cambiar. Si juegas 90 veces y cambias siempre, ¿cuántos autos ganas?",
+      "detail": "El presentador sabe dónde está el premio y nunca lo abre. Es un acertijo tan traicionero que hasta matemáticos muy serios lo fallaron.",
+      "unit": "autos",
+      "answer": 60,
+      "math": "Al principio fallas 2 de cada 3 veces, y en esas, cambiar te da el auto. 90 × 2 ÷ 3 = 60.",
+      "referenceExpression": "90 × 2 ÷ 3",
+      "assumptions": "Es lo que saldría de media. En 90 partidas reales puede variar unas cuantas.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Monty Hall problem",
+          "url": "https://en.wikipedia.org/wiki/Monty_Hall_problem",
+          "fact": "Cambiar de puerta gana dos de cada tres veces; quedarse, solo una de cada tres."
+        }
+      ],
+      "reasoning": {
+        "heading": "Tu primera elección suele ser mala",
+        "steps": [
+          "Con tres puertas aciertas a la primera una de cada tres veces. Las otras dos, el auto está en alguna de las otras.",
+          "El presentador te hace un favor: abre la vacía. Si habías fallado, la que queda tiene el premio seguro.",
+          "Cambiando siempre ganas 60 de 90; quedándote, solo 30. Y si no te lo crees, prueba con tres vasos."
+        ]
+      },
+      "calc": {
+        "intro": "Contamos las veces que la primera elección falla.",
+        "rows": [
+          {
+            "label": "Partidas",
+            "value": "90",
+            "assumed": true
+          },
+          {
+            "label": "Veces que cambiar gana",
+            "value": "× 2 ÷ 3",
+            "source": 1
+          }
+        ],
+        "result": "Autos ganados"
+      }
+    }
+  ]
+}

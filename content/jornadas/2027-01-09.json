@@ -1,0 +1,165 @@
+{
+  "id": "2027-01-09",
+  "name": "Sábado",
+  "theme": "Playas, un centímetro y chocolate",
+  "questions": [
+    {
+      "id": "jornada-2027-01-09-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "lugares",
+      "ambito": "espana",
+      "tag": "Verano sin fin",
+      "title": "Yendo cada día a una playa distinta, ¿cuántos años tardarías en pisar todas las de España?",
+      "detail": "Entre la península, las Baleares y las Canarias hay más de 3.000. No vale repetir la del chiringuito bueno.",
+      "unit": "años",
+      "answer": 8.219178082191782,
+      "math": "Más de 3.000 playas a una por día: 3.000 ÷ 365 = 8,2 años.",
+      "referenceExpression": "3000 ÷ 365",
+      "assumptions": "Usamos 3.000 como cifra redonda; el recuento cambia según se cuenten o no las calas más pequeñas.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "eltiempo.es · Cuántas playas hay en España",
+          "url": "https://www.eltiempo.es/noticias/cuantas-playas-espana-numero-regiones-provincias",
+          "fact": "España tiene más de 3.000 playas; Galicia es la comunidad con más, con 872."
+        }
+      ],
+      "reasoning": {
+        "heading": "Ocho años con la toalla al hombro",
+        "steps": [
+          "Quien piensa en playa piensa en el Mediterráneo, pero la campeona es Galicia, en el Atlántico, con 872.",
+          "365 playas al año son 3.650 en una década, así que hace falta algo menos.",
+          "Salen 8,2 años de sol, arena y bocadillo. También en enero, que el reto no perdona."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos las playas entre los días del año.",
+        "rows": [
+          {
+            "label": "Playas de España",
+            "value": "3.000",
+            "source": 1
+          },
+          {
+            "label": "Días del año",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Años de playa"
+      }
+    },
+    {
+      "id": "jornada-2027-01-09-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "deportes",
+      "ambito": "latam",
+      "tag": "Por los pelos",
+      "title": "¿Cuántos centímetros por encima del travesaño de una portería de fútbol pasó el cubano Javier Sotomayor en su récord mundial de salto de altura?",
+      "detail": "Fue en 1993 y nadie lo ha superado todavía. Mira una portería y piensa que alguien saltó por encima sin pértiga ni trampolín.",
+      "unit": "cm",
+      "answer": 1,
+      "math": "Sotomayor saltó 2,45 m. El travesaño está a 2,44 m del suelo. 245 − 244 = 1 cm.",
+      "referenceExpression": "245 − 244",
+      "assumptions": "La medida oficial va hasta el borde inferior del travesaño, que tiene además unos 12 cm de grosor.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Javier Sotomayor",
+          "url": "https://en.wikipedia.org/wiki/Javier_Sotomayor",
+          "fact": "Tiene el récord mundial de salto de altura con 2,45 m, logrado en Salamanca en 1993."
+        },
+        {
+          "title": "Wikipedia · Goal (sports)",
+          "url": "https://en.wikipedia.org/wiki/Goal_(sports)",
+          "fact": "El travesaño de una portería de fútbol está a 2,44 m del suelo."
+        }
+      ],
+      "reasoning": {
+        "heading": "La portería como medida",
+        "steps": [
+          "Una portería mide 2,44 metros de alto. A un portero le cuesta llegar arriba con las manos y saltando.",
+          "Sotomayor medía 1,95 y pasó el cuerpo entero por encima de un listón situado medio metro más arriba que su cabeza.",
+          "Saltó 2,45: un centímetro más que la portería. Es uno de los récords más viejos del atletismo."
+        ]
+      },
+      "calc": {
+        "intro": "Restamos la altura de la portería a la del salto.",
+        "rows": [
+          {
+            "label": "Récord de Sotomayor",
+            "value": "245 cm",
+            "source": 1
+          },
+          {
+            "label": "Altura de la portería",
+            "value": "− 244 cm",
+            "source": 2
+          }
+        ],
+        "result": "Centímetros de margen"
+      }
+    },
+    {
+      "id": "jornada-2027-01-09-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "dinero",
+      "ambito": "latam",
+      "tag": "Monedero comestible",
+      "title": "En el México antiguo se pagaba con granos de cacao. Con los que lleva una tableta de chocolate puro de 100 gramos, ¿cuántos tamales podías comprar?",
+      "detail": "Un tamal costaba un grano. Comerse el dinero era, literalmente, una opción.",
+      "unit": "tamales",
+      "answer": 88.18342151675485,
+      "math": "Hacen falta unos 400 granos para una libra de chocolate (453,6 g). Para 100 g: 88 granos, 88 tamales.",
+      "referenceExpression": "400 × 100 ÷ 453,6",
+      "assumptions": "Precio de un tamal según un documento del siglo XVI. Los precios cambiaban con la época y con la calidad del grano.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Cocoa bean",
+          "url": "https://en.wikipedia.org/wiki/Cocoa_bean",
+          "fact": "Hacen falta unos 400 granos secos para una libra de chocolate."
+        },
+        {
+          "title": "Wikipedia · History of chocolate",
+          "url": "https://en.wikipedia.org/wiki/History_of_chocolate",
+          "fact": "Los granos de cacao se usaban como moneda; con uno se compraba un tamal."
+        }
+      ],
+      "reasoning": {
+        "heading": "El dinero crecía en los árboles",
+        "steps": [
+          "Los pueblos de Mesoamérica pagaban el mercado con cacao. Había hasta quien falsificaba granos rellenándolos de barro.",
+          "Una libra de chocolate lleva unos 400 granos, así que cada gramo necesita casi uno.",
+          "100 gramos son 88 granos: 88 tamales. Hoy, con el precio de una tableta, no te llega ni para tres."
+        ]
+      },
+      "calc": {
+        "intro": "Vemos cuántos granos lleva la tableta.",
+        "rows": [
+          {
+            "label": "Granos por libra de chocolate",
+            "value": "400",
+            "source": 1
+          },
+          {
+            "label": "Una tableta",
+            "value": "× 100 g"
+          },
+          {
+            "label": "Una libra",
+            "value": "÷ 453,6 g"
+          },
+          {
+            "label": "Precio de un tamal",
+            "value": "1 grano",
+            "source": 2
+          }
+        ],
+        "result": "Tamales"
+      }
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "id": "2027-02-21",
+  "name": "Domingo",
+  "theme": "Letra pequeña, trenes largos y atajos",
+  "questions": [
+    {
+      "id": "jornada-2027-02-21-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "hogar",
+      "ambito": "mundial",
+      "tag": "He leído y acepto",
+      "title": "Si leyeras de verdad todas las políticas de privacidad que aceptas, ¿cuántos minutos al día tendrías que dedicarles?",
+      "detail": "Es la mentira más repetida de internet. Unos investigadores calcularon que leerlas de verdad llevaría 244 horas al año.",
+      "unit": "minutos",
+      "answer": 40.10958904109589,
+      "math": "244 horas son 14.640 minutos. Entre 365 días: 40 minutos diarios.",
+      "referenceExpression": "244 × 60 ÷ 365",
+      "assumptions": "El estudio es de 2008 y de Estados Unidos. Desde entonces hay más páginas y los textos no han encogido.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "ABA Journal · Want to actually read online privacy policies?",
+          "url": "https://www.abajournal.com/news/article/want_to_actually_read_online_privacy_policies_prepare_to_give_up_40_minutes",
+          "fact": "Leer todas las políticas de privacidad que uno encuentra llevaría unas 244 horas al año, 40 minutos al día."
+        }
+      ],
+      "reasoning": {
+        "heading": "La novela que nadie termina",
+        "steps": [
+          "Cada texto lleva unos diez minutos, y visitas muchísimas páginas al año.",
+          "244 horas son más de diez días enteros, sin dormir, leyendo letra pequeña.",
+          "Son 40 minutos al día: lo que dura el capítulo de una serie. Y el final siempre es el mismo: aceptas."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos las horas a minutos y las repartimos.",
+        "rows": [
+          {
+            "label": "Horas de lectura al año",
+            "value": "244",
+            "source": 1
+          },
+          {
+            "label": "Minutos por hora",
+            "value": "× 60"
+          },
+          {
+            "label": "Días del año",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Minutos al día"
+      }
+    },
+    {
+      "id": "jornada-2027-02-21-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "transporte",
+      "ambito": "mundial",
+      "tag": "Apague el motor",
+      "title": "Si el tren más largo de la historia pasara a 60 km/h por un cruce, ¿cuántos minutos estarías esperando con la barrera bajada?",
+      "detail": "Circuló en Sudáfrica en 2026 con 696 vagones. Cuenta desde que llega la locomotora hasta que se va el último.",
+      "unit": "minutos",
+      "answer": 7.602,
+      "math": "El tren medía 7,602 km. A 60 km/h avanza 1 km por minuto: 7,6 minutos.",
+      "referenceExpression": "7,602 ÷ 60 × 60",
+      "assumptions": "Los 60 km/h son un supuesto razonable para un tren de carga. No contamos lo que tarda en subir la barrera.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Longest trains",
+          "url": "https://en.wikipedia.org/wiki/Longest_trains",
+          "fact": "El más largo hasta la fecha es de Transnet, en Sudáfrica: 7,602 km y 696 vagones, en 2026."
+        }
+      ],
+      "reasoning": {
+        "heading": "Siete kilómetros de vagones",
+        "steps": [
+          "Un tren de pasajeros largo mide 400 metros. Este, casi veinte veces más.",
+          "A 60 km/h, el tren avanza un kilómetro cada minuto.",
+          "Esperarías 7,6 minutos. Da para dos canciones, media discusión y contar 696 vagones."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos el largo del tren entre su velocidad.",
+        "rows": [
+          {
+            "label": "Largo del tren",
+            "value": "7,602 km",
+            "source": 1
+          },
+          {
+            "label": "Velocidad",
+            "value": "÷ 60 km/h",
+            "assumed": true
+          },
+          {
+            "label": "Minutos por hora",
+            "value": "× 60"
+          }
+        ],
+        "result": "Minutos de espera"
+      }
+    },
+    {
+      "id": "jornada-2027-02-21-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "lugares",
+      "ambito": "latam",
+      "tag": "El atajo más caro",
+      "title": "¿Cuántos días de viaje se ahorra un barco que cruza el canal de Panamá en vez de rodear Sudamérica?",
+      "detail": "El rodeo son unos 13.000 km más, por el cabo de Hornos y con olas de las que salen en las películas. El barco va a 37 km/h.",
+      "unit": "días",
+      "answer": 14.63963963963964,
+      "math": "A 37 km/h un barco hace 888 km al día. 13.000 ÷ 888 = 14,6 días.",
+      "referenceExpression": "13000 ÷ (37 × 24)",
+      "assumptions": "37 km/h son 20 nudos, una velocidad normal para un barco de contenedores. No contamos la espera para entrar.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Jan De Nul · Canal de Panamá",
+          "url": "https://www.jandenul.com/node/734",
+          "fact": "El canal ahorra a los barcos un rodeo de unos 13.000 km por el cabo de Hornos."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-02-21-3.jpg",
+        "alt": "Un barco cargado de contenedores entra en las esclusas de Miraflores, en el canal de Panamá, ayudado por un remolcador",
+        "credit": "Elemaki",
+        "url": "https://commons.wikimedia.org/wiki/File:06._Canal_de_Panama_(24).JPG",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+      },
+      "reasoning": {
+        "heading": "Dos semanas en 80 kilómetros",
+        "steps": [
+          "El canal mide 80 kilómetros y se cruza en unas diez horas.",
+          "Dar la vuelta añade 13.000: un tercio de la vuelta al mundo.",
+          "El ahorro son 14,6 días, con su combustible y su café. Por eso algunos barcos pagan casi un millón de dólares de peaje sin protestar."
+        ]
+      },
+      "calc": {
+        "intro": "Calculamos lo que avanza el barco en un día y dividimos.",
+        "rows": [
+          {
+            "label": "Rodeo que se evita",
+            "value": "13.000 km",
+            "source": 1
+          },
+          {
+            "label": "Velocidad del barco",
+            "value": "÷ 37 km/h",
+            "assumed": true
+          },
+          {
+            "label": "Horas de un día",
+            "value": "÷ 24"
+          }
+        ],
+        "result": "Días ahorrados"
+      }
+    }
+  ]
+}

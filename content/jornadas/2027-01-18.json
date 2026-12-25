@@ -1,0 +1,156 @@
+{
+  "id": "2027-01-18",
+  "name": "Lunes",
+  "theme": "Caminos, cochinillos y escaleras",
+  "questions": [
+    {
+      "id": "jornada-2027-01-18-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "historia",
+      "ambito": "latam",
+      "tag": "Senderista del inca",
+      "title": "Caminando 30 km al día, ¿cuántos años tardarías en recorrer toda la red de caminos del Imperio inca?",
+      "detail": "El Qhapaq Ñan cruzaba seis países de hoy, de Colombia a Argentina, sin una sola rueda. Lleva calzado cómodo.",
+      "unit": "años",
+      "answer": 3.65296803652968,
+      "math": "Unos 40.000 km de caminos. A 30 km al día son 1.333 días: 3,7 años.",
+      "referenceExpression": "40000 ÷ 30 ÷ 365",
+      "assumptions": "Red principal y ramales. Suponemos 30 km diarios todos los días, también a 4.000 metros de altura.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Inca road system",
+          "url": "https://en.wikipedia.org/wiki/Inca_road_system",
+          "fact": "La red de caminos incas medía en total unos 40.000 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "Una vuelta al mundo sin salir de los Andes",
+        "steps": [
+          "40.000 kilómetros son la vuelta completa a la Tierra, pero con cuestas.",
+          "A 30 km al día, en un año harías unos 11.000.",
+          "Necesitarías 3,7 años. Los mensajeros incas eran más rápidos, pero se turnaban: así cualquiera."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos los caminos entre lo que andas al día y al año.",
+        "rows": [
+          {
+            "label": "Caminos incas",
+            "value": "40.000 km",
+            "source": 1
+          },
+          {
+            "label": "Etapa diaria",
+            "value": "÷ 30 km",
+            "assumed": true
+          },
+          {
+            "label": "Días del año",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Años de caminata"
+      }
+    },
+    {
+      "id": "jornada-2027-01-18-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "comida",
+      "ambito": "espana",
+      "tag": "Abierto desde 1725",
+      "title": "Si el restaurante más antiguo del mundo hubiera dado de cenar todas las noches desde que abrió, ¿cuántas noches llevaría?",
+      "detail": "Botín, en Madrid, abrió en 1725. Dicen que Goya fregó allí platos de joven y que Hemingway iba por el cochinillo asado.",
+      "unit": "noches",
+      "answer": 110230,
+      "math": "De 1725 a 2027 van 302 años. 302 × 365 = 110.230 noches.",
+      "referenceExpression": "(2027 − 1725) × 365",
+      "assumptions": "Suponemos que no cerró nunca, ni en Navidad. La fecha es la que reconoce el récord Guinness.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Sobrino de Botín",
+          "url": "https://en.wikipedia.org/wiki/Sobrino_de_Bot%C3%ADn",
+          "fact": "Está en el libro Guinness como el restaurante más antiguo del mundo, fundado en 1725."
+        }
+      ],
+      "reasoning": {
+        "heading": "Tres siglos con el horno encendido",
+        "steps": [
+          "En 1725 no existían Estados Unidos ni la bombilla, pero en Botín ya olía a asado.",
+          "300 años por 365 noches son 109.500.",
+          "Con dos años más salen 110.230 cenas. El horno de leña es el mismo: presumen de no haberlo dejado apagar nunca."
+        ]
+      },
+      "calc": {
+        "intro": "Contamos los años y los pasamos a noches.",
+        "rows": [
+          {
+            "label": "Año actual",
+            "value": "2027"
+          },
+          {
+            "label": "Año de apertura",
+            "value": "− 1725",
+            "source": 1
+          },
+          {
+            "label": "Noches por año",
+            "value": "× 365",
+            "assumed": true
+          }
+        ],
+        "result": "Noches de cena"
+      }
+    },
+    {
+      "id": "jornada-2027-01-18-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "transporte",
+      "ambito": "espana",
+      "tag": "Escalera sin destino",
+      "title": "Subiendo a una distinta cada minuto, ¿cuántas horas tardarías en probar todas las escaleras mecánicas del metro de Madrid?",
+      "detail": "Es de los metros con más escaleras mecánicas del mundo. Quédate a la derecha, que por la izquierda viene alguien que llega tarde.",
+      "unit": "horas",
+      "answer": 28.483333333333334,
+      "math": "1.709 escaleras a una por minuto: 1.709 ÷ 60 = 28,5 horas.",
+      "referenceExpression": "1709 ÷ 60",
+      "assumptions": "No contamos el viaje de una estación a otra ni las que estén averiadas.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Madrid Metro",
+          "url": "https://en.wikipedia.org/wiki/Madrid_Metro",
+          "fact": "En septiembre de 2025 la red tenía 1.709 escaleras mecánicas y 571 ascensores."
+        }
+      ],
+      "reasoning": {
+        "heading": "Más de un día sin dar un paso",
+        "steps": [
+          "El metro de Madrid tiene unas 300 estaciones, y muchas son profundas: tocan a varias escaleras por estación.",
+          "A una por minuto, en 24 horas probarías 1.440.",
+          "Las 1.709 llevan 28,5 horas. El metro cierra por la noche, así que tendrías que hacerlo en dos días."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos los minutos a horas.",
+        "rows": [
+          {
+            "label": "Escaleras mecánicas",
+            "value": "1.709",
+            "source": 1
+          },
+          {
+            "label": "Escaleras por hora",
+            "value": "÷ 60",
+            "assumed": true
+          }
+        ],
+        "result": "Horas de escalera"
+      }
+    }
+  ]
+}

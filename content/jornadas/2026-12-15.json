@@ -1,0 +1,157 @@
+{
+  "id": "2026-12-15",
+  "name": "Martes",
+  "theme": "Luces, pulpos y un iceberg",
+  "questions": [
+    {
+      "id": "jornada-2026-12-15-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "lugares",
+      "ambito": "espana",
+      "tag": "Ciudad encendida",
+      "title": "¿Cuántas luces de Navidad le tocan a cada habitante de Vigo?",
+      "detail": "Vigo presume cada año de tener la Navidad más iluminada del planeta. Reparte todas sus luces LED entre los vecinos, bebés incluidos.",
+      "unit": "luces",
+      "answer": 40.42718054105043,
+      "math": "Unos 12 millones de luces LED entre 296.830 habitantes dan unas 40 luces por persona.",
+      "referenceExpression": "12000000 ÷ 296830",
+      "assumptions": "Los 12 millones son la cifra que anunció la ciudad para la campaña 2026-2027; la población es la de 2024. Repartimos solo las luces de la calle, no las de cada casa.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "ESdiario · Vigo arranca la instalación de su Navidad",
+          "url": "https://www.esdiario.com/nacional/260729/194404/vigo-arranca-instalacion-navidad-12-millones-luces-led.html",
+          "fact": "La Navidad de Vigo de 2026 suma unos 12 millones de luces LED."
+        },
+        {
+          "title": "Wikipedia · Vigo",
+          "url": "https://en.wikipedia.org/wiki/Vigo",
+          "fact": "Vigo tenía 296.830 habitantes en 2024."
+        }
+      ],
+      "reasoning": {
+        "heading": "De la ciudad entera a tu ventana",
+        "steps": [
+          "Vigo es una ciudad mediana: no llega a 300.000 habitantes, pero pone luces como si fuera una capital mundial.",
+          "Si fueran 10 millones de luces y 300.000 vecinos, tocarían a unas 33 por persona.",
+          "Con 12 millones de luces y 296.830 habitantes salen 40: suficiente para que cada vecino decore su propio arbolito."
+        ]
+      },
+      "calc": {
+        "intro": "Repartimos las luces de la ciudad entre sus vecinos.",
+        "rows": [
+          {
+            "label": "Luces LED",
+            "value": "12.000.000",
+            "source": 1
+          },
+          {
+            "label": "Habitantes de Vigo",
+            "value": "÷ 296.830",
+            "source": 2
+          }
+        ],
+        "result": "Luces por habitante"
+      }
+    },
+    {
+      "id": "jornada-2026-12-15-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "naturaleza",
+      "ambito": "mundial",
+      "tag": "Partido con tentáculos",
+      "title": "Si dos equipos de pulpos jugaran un partido de fútbol, con un pulpo de árbitro, ¿cuántos corazones latirían en la cancha?",
+      "detail": "Once pulpos por equipo y uno con silbato. Los porteros, por cierto, tendrían ventaja.",
+      "unit": "corazones",
+      "answer": 69,
+      "math": "Son 22 jugadores y un árbitro: 23 pulpos. Cada pulpo tiene 3 corazones: 23 × 3 = 69.",
+      "referenceExpression": "(11 × 2 + 1) × 3",
+      "assumptions": "No contamos suplentes ni árbitros asistentes. El modelo supone que los pulpos aguantan 90 minutos fuera del agua, que ya es suponer.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Natural History Museum · Octopuses keep surprising us",
+          "url": "https://www.nhm.ac.uk/discover/octopuses-keep-surprising-us-here-are-eight-examples-how.html",
+          "fact": "Los pulpos tienen tres corazones: uno mueve la sangre por el cuerpo y dos la llevan a las branquias."
+        }
+      ],
+      "reasoning": {
+        "heading": "Primero los jugadores, luego los corazones",
+        "steps": [
+          "Un partido tiene 22 jugadores en la cancha y un árbitro: 23 pulpos en total.",
+          "El truco está en la anatomía: un pulpo no tiene un corazón, sino tres, uno para el cuerpo y dos para las branquias.",
+          "23 pulpos por 3 corazones son 69. Con jugadores humanos serían 23, justo la tercera parte."
+        ]
+      },
+      "calc": {
+        "intro": "Contamos pulpos y multiplicamos por sus corazones.",
+        "rows": [
+          {
+            "label": "Jugadores y árbitro",
+            "value": "23 pulpos"
+          },
+          {
+            "label": "Corazones por pulpo",
+            "value": "× 3",
+            "source": 1
+          }
+        ],
+        "result": "Corazones"
+      }
+    },
+    {
+      "id": "jornada-2026-12-15-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cultura",
+      "ambito": "mundial",
+      "tag": "Más lenta que el iceberg",
+      "title": "¿Cuántos minutos más dura la película «Titanic» que el hundimiento real del barco?",
+      "detail": "Desde el choque con el iceberg hasta que el barco desapareció bajo el agua, comparado con la película de James Cameron, créditos incluidos.",
+      "unit": "minutos",
+      "answer": 35,
+      "math": "La película dura 195 minutos. El Titanic chocó a las 23:40 y se hundió a las 2:20: 160 minutos. 195 − 160 = 35.",
+      "referenceExpression": "195 − 160",
+      "assumptions": "Horas del barco del 14 y el 15 de abril de 1912. La duración incluye los créditos finales.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Titanic (película de 1997)",
+          "url": "https://en.wikipedia.org/wiki/Titanic_(1997_film)",
+          "fact": "La película dura 195 minutos."
+        },
+        {
+          "title": "Wikipedia · Titanic",
+          "url": "https://en.wikipedia.org/wiki/Titanic",
+          "fact": "El barco se hundió a las 2:20 del 15 de abril de 1912, tras chocar a las 23:40 del día anterior."
+        }
+      ],
+      "reasoning": {
+        "heading": "Dos relojes para un mismo barco",
+        "steps": [
+          "La película es famosa por larga: supera las tres horas. El hundimiento también fue lento para un naufragio.",
+          "Entre el choque, poco antes de medianoche, y el final, pasadas las dos, hay unas dos horas y media: la diferencia tiene que ser de menos de una hora.",
+          "160 minutos de hundimiento frente a 195 de película: con los 35 que sobran daría tiempo a otro capítulo de una serie."
+        ]
+      },
+      "calc": {
+        "intro": "Restamos la duración del hundimiento a la de la película.",
+        "rows": [
+          {
+            "label": "Duración de la película",
+            "value": "195 min",
+            "source": 1
+          },
+          {
+            "label": "De las 23:40 a las 2:20",
+            "value": "− 160 min",
+            "source": 2
+          }
+        ],
+        "result": "Minutos de más"
+      }
+    }
+  ]
+}

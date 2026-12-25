@@ -1,0 +1,164 @@
+{
+  "id": "2027-01-26",
+  "name": "Martes",
+  "theme": "Chocolate, abejas y autorretratos",
+  "questions": [
+    {
+      "id": "jornada-2027-01-26-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "comida",
+      "ambito": "latam",
+      "tag": "Emperador goloso",
+      "title": "Si el emperador azteca Moctezuma se bebía 60 tazas de chocolate al día, ¿cuántas bañeras llenaba en un año?",
+      "detail": "Lo tomaba frío, con espuma, picante y en copa de oro. Tazas de 200 ml y bañeras de 150 litros.",
+      "unit": "bañeras",
+      "answer": 29.2,
+      "math": "60 tazas × 0,2 litros son 12 litros al día. En un año, 4.380 litros: 29 bañeras.",
+      "referenceExpression": "60 × 0,2 × 365 ÷ 150",
+      "assumptions": "La cifra de 60 raciones viene de crónicas españolas y seguramente es exagerada. El tamaño de la taza es un supuesto.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Moctezuma II",
+          "url": "https://en.wikipedia.org/wiki/Moctezuma_II",
+          "fact": "Según se cuenta, tomaba no menos de 60 raciones de chocolate al día, servidas en copa de oro."
+        }
+      ],
+      "reasoning": {
+        "heading": "Doce litros de chocolate diarios",
+        "steps": [
+          "60 tazas al día es una cada 16 minutos mientras estás despierto.",
+          "Son 12 litros diarios, una cubeta entera. En un año, más de 4.000 litros.",
+          "Llenaría 29 bañeras. Los cronistas quizá exageraban, o el emperador no dormía nunca."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos de tazas a litros y de litros a bañeras.",
+        "rows": [
+          {
+            "label": "Tazas al día",
+            "value": "60",
+            "source": 1
+          },
+          {
+            "label": "Una taza",
+            "value": "× 0,2 L",
+            "assumed": true
+          },
+          {
+            "label": "Días del año",
+            "value": "× 365"
+          },
+          {
+            "label": "Una bañera",
+            "value": "÷ 150 L",
+            "assumed": true
+          }
+        ],
+        "result": "Bañeras de chocolate"
+      }
+    },
+    {
+      "id": "jornada-2027-01-26-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "naturaleza",
+      "ambito": "mundial",
+      "tag": "Madre de familia numerosa",
+      "title": "¿Cuántos huevos pone una abeja reina durante los 90 minutos de un partido de fútbol?",
+      "detail": "En primavera no hace otra cosa, de día y de noche. Las demás abejas le dan de comer, la limpian y no le preguntan cómo está.",
+      "unit": "huevos",
+      "answer": 93.75,
+      "math": "Unos 1.500 huevos al día, algo más de uno por minuto. En 90 minutos: 94.",
+      "referenceExpression": "1500 ÷ 1440 × 90",
+      "assumptions": "Es el ritmo de una buena reina en plena primavera. En invierno pone muchos menos o ninguno.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Queen bee",
+          "url": "https://en.wikipedia.org/wiki/Queen_bee",
+          "fact": "Una reina de calidad puede poner unos 1.500 huevos al día en primavera, más que su propio peso."
+        }
+      ],
+      "reasoning": {
+        "heading": "Más de uno por minuto",
+        "steps": [
+          "Un día tiene 1.440 minutos y la reina pone unos 1.500 huevos: casi un huevo por minuto, sin dormir.",
+          "En 90 minutos serán algo más de noventa.",
+          "Exactamente 94: más de cuatro equipos enteros en cada parte. Y al final del día ha puesto su propio peso en huevos."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos de huevos al día a huevos por partido.",
+        "rows": [
+          {
+            "label": "Huevos al día",
+            "value": "1.500",
+            "source": 1
+          },
+          {
+            "label": "Minutos de un día",
+            "value": "÷ 1.440"
+          },
+          {
+            "label": "Minutos de partido",
+            "value": "× 90"
+          }
+        ],
+        "result": "Huevos por partido"
+      }
+    },
+    {
+      "id": "jornada-2027-01-26-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cultura",
+      "ambito": "latam",
+      "tag": "El tema que mejor conozco",
+      "title": "De cada 100 cuadros que pintó Frida Kahlo, ¿en cuántos salía ella misma?",
+      "detail": "La artista mexicana pasó largas temporadas en cama, con un espejo colgado encima. «Me pinto a mí misma porque estoy sola», decía.",
+      "unit": "cuadros",
+      "answer": 38.46153846153847,
+      "math": "55 autorretratos de 143 pinturas: 55 ÷ 143 = 38 de cada 100.",
+      "referenceExpression": "55 ÷ 143 × 100",
+      "assumptions": "Los recuentos varían un poco según el catálogo. Solo contamos pinturas, no dibujos ni el diario.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Galerie · Essential facts about Frida Kahlo",
+          "url": "https://galeriemagazine.com/essential-facts-about-frida-kahlo/",
+          "fact": "Pintó 143 cuadros en tres décadas, 55 de ellos autorretratos."
+        }
+      ],
+      "reasoning": {
+        "heading": "Mucho antes de las selfis",
+        "steps": [
+          "Pintó 143 cuadros, no muchos para alguien tan famoso.",
+          "Un tercio de 143 serían 48. Los autorretratos son 55, así que la respuesta pasa de 33.",
+          "Son 38 de cada 100. Rembrandt también se pintaba mucho, pero no tenía un mono ni un colibrí."
+        ]
+      },
+      "calc": {
+        "intro": "Comparamos los autorretratos con el total.",
+        "rows": [
+          {
+            "label": "Autorretratos",
+            "value": "55",
+            "source": 1
+          },
+          {
+            "label": "Pinturas en total",
+            "value": "÷ 143",
+            "source": 1
+          },
+          {
+            "label": "De cada 100",
+            "value": "× 100"
+          }
+        ],
+        "result": "Cuadros con ella"
+      }
+    }
+  ]
+}

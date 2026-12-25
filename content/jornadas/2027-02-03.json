@@ -1,0 +1,163 @@
+{
+  "id": "2027-02-03",
+  "name": "Miércoles",
+  "theme": "Cuadros, multitudes y palomas",
+  "questions": [
+    {
+      "id": "jornada-2027-02-03-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cultura",
+      "ambito": "espana",
+      "tag": "Dalí en miniatura",
+      "title": "¿Cuántos cuadros como el de los relojes blandos de Dalí cabrían dentro del «Guernica» de Picasso?",
+      "detail": "El de Dalí, «La persistencia de la memoria», es famosísimo y mide lo que una hoja de papel. Mucha gente se lleva un chasco en el museo.",
+      "unit": "cuadros",
+      "answer": 342.46395202020204,
+      "math": "El «Guernica» mide 349,3 × 776,5 cm; el de Dalí, 24 × 33 cm. Dividiendo superficies: 342.",
+      "referenceExpression": "349,3 × 776,5 ÷ (24 × 33)",
+      "assumptions": "Comparamos superficies sin marcos.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Guernica (Picasso)",
+          "url": "https://en.wikipedia.org/wiki/Guernica_(Picasso)",
+          "fact": "El cuadro mide 349,3 × 776,5 cm."
+        },
+        {
+          "title": "Wikipedia · La persistencia de la memoria",
+          "url": "https://es.wikipedia.org/wiki/La_persistencia_de_la_memoria",
+          "fact": "El óleo de Salvador Dalí, de 1931, mide 24 × 33 cm."
+        }
+      ],
+      "reasoning": {
+        "heading": "El tamaño no hace la fama",
+        "steps": [
+          "El «Guernica» ocupa una pared entera: casi 8 metros de largo.",
+          "El de Dalí cabría en tu mochila. No llega a la décima parte de un metro cuadrado.",
+          "Cabrían 342 relojes blandos dentro. Los dos, eso sí, ocupan lo mismo en la memoria."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos una superficie entre la otra.",
+        "rows": [
+          {
+            "label": "Superficie del Guernica",
+            "value": "271.231 cm²",
+            "source": 1
+          },
+          {
+            "label": "Superficie del Dalí",
+            "value": "÷ 792 cm²",
+            "source": 2
+          }
+        ],
+        "result": "Cuadros de Dalí"
+      }
+    },
+    {
+      "id": "jornada-2027-02-03-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "lugares",
+      "ambito": "mundial",
+      "tag": "Todos a Mónaco",
+      "title": "Si toda la humanidad viviera tan apretada como en Mónaco, ¿cuántos km² ocuparía?",
+      "detail": "Es el país con más gente por metro cuadrado del mundo. Y encima hay que dejar sitio para los yates.",
+      "unit": "km²",
+      "answer": 445427.74661173153,
+      "math": "8.216 millones de personas a 18.446 por km²: unos 445.000 km².",
+      "referenceExpression": "8216360214 ÷ 18446",
+      "assumptions": "Densidad de Mónaco según su población y superficie actuales. Población mundial de 2025.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Monaco",
+          "url": "https://en.wikipedia.org/wiki/Monaco",
+          "fact": "Es el Estado soberano con mayor densidad de población: unas 18.446 personas por km²."
+        },
+        {
+          "title": "Banco Mundial · Población mundial",
+          "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+          "fact": "En 2025 había en el mundo unos 8.216 millones de personas."
+        }
+      ],
+      "reasoning": {
+        "heading": "Cabríamos todos en España",
+        "steps": [
+          "En un kilómetro cuadrado de Mónaco viven más de 18.000 personas.",
+          "Con mil millones de personas a ese ritmo harían falta unos 54.000 km². Somos ocho veces más.",
+          "Bastarían 445.000 km²: menos que España. El resto del planeta quedaría libre, y el alquiler, por las nubes."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos la población entre la densidad.",
+        "rows": [
+          {
+            "label": "Población mundial",
+            "value": "8.216.360.214",
+            "source": 2
+          },
+          {
+            "label": "Habitantes por km² en Mónaco",
+            "value": "÷ 18.446",
+            "source": 1
+          }
+        ],
+        "result": "Kilómetros cuadrados"
+      }
+    },
+    {
+      "id": "jornada-2027-02-03-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "tecnologia",
+      "ambito": "mundial",
+      "tag": "Correo con plumas",
+      "title": "Para mandar 1 terabyte de fotos a 100 km, ¿cuántas veces más rápido llega con una paloma mensajera que con una conexión de 100 megas?",
+      "detail": "La paloma lleva una tarjeta de memoria en la pata y vuela a 80 km/h. En 2009, en Sudáfrica, una llamada Winston ya le ganó a internet.",
+      "unit": "veces",
+      "answer": 17.77777777777778,
+      "math": "Por internet: 8 millones de megabits a 100 por segundo, 80.000 s. La paloma: 1 hora y cuarto, 4.500 s. 17,8 veces.",
+      "referenceExpression": "(8000000 ÷ 100) ÷ (100 ÷ 80 × 3600)",
+      "assumptions": "No contamos lo que se tarda en copiar la tarjeta, ni que la paloma pare a comer migas.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · IP over Avian Carriers",
+          "url": "https://en.wikipedia.org/wiki/IP_over_Avian_Carriers",
+          "fact": "En 2009 la paloma Winston llevó 4 GB a 60 km antes de que la conexión pasara del 4 % del envío."
+        },
+        {
+          "title": "Wikipedia · Homing pigeon",
+          "url": "https://en.wikipedia.org/wiki/Homing_pigeon",
+          "fact": "Las palomas mensajeras vuelan de media a unos 97 km/h en distancias de cientos de kilómetros."
+        }
+      ],
+      "reasoning": {
+        "heading": "Lento, pero lleva mucho",
+        "steps": [
+          "Un terabyte son ocho millones de megabits. A 100 por segundo, casi un día entero de descarga.",
+          "La paloma tarda lo mismo lleve una foto o un millón: una hora y cuarto.",
+          "Llega casi 18 veces antes. Eso sí, si se cruza con un halcón, no hay copia de seguridad."
+        ]
+      },
+      "calc": {
+        "intro": "Comparamos los dos tiempos en segundos.",
+        "rows": [
+          {
+            "label": "Envío por internet",
+            "value": "80.000 s",
+            "assumed": true
+          },
+          {
+            "label": "Vuelo de la paloma",
+            "value": "÷ 4.500 s",
+            "assumed": true
+          }
+        ],
+        "result": "Veces más rápida"
+      }
+    }
+  ]
+}

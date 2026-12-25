@@ -1,0 +1,166 @@
+{
+  "id": "2026-12-27",
+  "name": "Domingo",
+  "theme": "El vaso vacío, el muñeco gigante y el salto lunar",
+  "questions": [
+    {
+      "id": "jornada-2026-12-27-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "lugares",
+      "ambito": "latam",
+      "tag": "Paciencia de desierto",
+      "title": "Si dejaras un vaso de 10 cm de alto a la intemperie en Arica, Chile, ¿cuántos años tardaría en llenarse de lluvia?",
+      "detail": "Arica está junto al desierto de Atacama y pasa por ser la ciudad más seca del mundo. Suponemos que nadie se bebe el agua ni se evapora.",
+      "unit": "años",
+      "answer": 131.57894736842104,
+      "math": "En Arica caen de media 0,76 mm al año. Para 100 mm: 100 ÷ 0,76 = 132 años.",
+      "referenceExpression": "100 ÷ 0,76",
+      "assumptions": "Vaso de paredes rectas y sin evaporación. Es la media histórica del aeropuerto: hay años en los que no cae ni una gota.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Arica",
+          "url": "https://en.wikipedia.org/wiki/Arica",
+          "fact": "La precipitación media anual es de 0,76 mm, medida en el aeropuerto."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2026-12-27-1.jpg",
+        "alt": "El Morro de Arica, un cerro seco de color tierra, detrás de una hilera de palmeras",
+        "credit": "Alejandroven",
+        "url": "https://commons.wikimedia.org/wiki/File:Morro_de_Arica-Palmas.JPG",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "reasoning": {
+        "heading": "Menos de un milímetro al año",
+        "steps": [
+          "Un milímetro de lluvia es una capa de agua de ese grosor. En Arica no se llega ni a eso en todo un año.",
+          "A casi un milímetro por año, 100 milímetros piden más de un siglo.",
+          "Salen 132 años. En Madrid o en Ciudad de México, el mismo vaso se llenaría en unos meses."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos la altura del vaso entre la lluvia de un año.",
+        "rows": [
+          {
+            "label": "Altura del vaso",
+            "value": "100 mm",
+            "assumed": true
+          },
+          {
+            "label": "Lluvia al año",
+            "value": "÷ 0,76 mm",
+            "source": 1
+          }
+        ],
+        "result": "Años de espera"
+      }
+    },
+    {
+      "id": "jornada-2026-12-27-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cultura",
+      "ambito": "mundial",
+      "tag": "Señora de la nieve",
+      "title": "¿Cuántos muñecos de nieve de metro y medio, uno encima de otro, igualarían a la muñeca de nieve más alta de la historia?",
+      "detail": "Se llamaba Olympia, la construyó un pueblo de Maine, en Estados Unidos, y tenía árboles enteros en lugar de brazos.",
+      "unit": "muñecos",
+      "answer": 24.80666666666667,
+      "math": "Olympia medía 37,21 m. Entre 1,5 m por muñeco: unos 25.",
+      "referenceExpression": "37,21 ÷ 1,5",
+      "assumptions": "Los muñecos de metro y medio se apilan enteros, con sombrero y zanahoria, sin aplastarse.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Snowman",
+          "url": "https://en.wikipedia.org/wiki/Snowman",
+          "fact": "La muñeca de nieve Olympia, de Bethel (Maine), medía 37,21 m en 2008."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un edificio de nieve",
+        "steps": [
+          "Un muñeco de jardín llega al hombro de un adulto. Olympia era tan alta como un edificio de doce pisos.",
+          "Con 1,5 metros por muñeco, 20 de ellos ya son 30 metros.",
+          "Para 37,21 hacen falta casi 25. Sus pestañas eran esquís, y su bufanda, de unos treinta metros."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos la altura del récord entre un muñeco normal.",
+        "rows": [
+          {
+            "label": "Altura de Olympia",
+            "value": "37,21 m",
+            "source": 1
+          },
+          {
+            "label": "Un muñeco de jardín",
+            "value": "÷ 1,5 m",
+            "assumed": true
+          }
+        ],
+        "result": "Muñecos apilados"
+      }
+    },
+    {
+      "id": "jornada-2026-12-27-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "deportes",
+      "ambito": "mundial",
+      "tag": "Canasta espacial",
+      "title": "Si Michael Jordan hiciera en la Luna su mejor salto, ¿cuántos segundos estaría en el aire?",
+      "detail": "Mismo impulso, menos gravedad y nada de traje espacial. En la Tierra se le atribuye un vuelo de 0,92 segundos.",
+      "unit": "segundos",
+      "answer": 5.565432098765433,
+      "math": "En la Luna la gravedad es 9,8 ÷ 1,62 = 6 veces menor, así que el vuelo dura 6 veces más: 0,92 × 6,05 = 5,6 segundos.",
+      "referenceExpression": "0,92 × 9,8 ÷ 1,62",
+      "assumptions": "Suponemos que despega con la misma velocidad que en la Tierra. El dato de 0,92 segundos es el que suele citarse de su mate desde la línea de tiros libres.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "ScienceABC · Michael Jordan's hang time",
+          "url": "https://www.scienceabc.com/pure-sciences/secret-jordan-slam-dunks-basketball-math-physics-hang-time-jump.html",
+          "fact": "El mayor tiempo de vuelo que se le atribuye es de 0,92 segundos."
+        },
+        {
+          "title": "NASA · Moon Fact Sheet",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+          "fact": "La gravedad en la superficie lunar es de 1,62 m/s², frente a 9,80 en la Tierra."
+        }
+      ],
+      "reasoning": {
+        "heading": "Seis veces más tiempo para posar",
+        "steps": [
+          "Saltando con la misma fuerza, el tiempo en el aire depende solo de la gravedad.",
+          "En la Luna es unas seis veces más débil, así que todo salto dura seis veces más.",
+          "Los 0,92 segundos se convierten en 5,6. Le daría tiempo a sacar la lengua, saludar a la cámara y elegir canasta."
+        ]
+      },
+      "calc": {
+        "intro": "Alargamos el salto según cambia la gravedad.",
+        "rows": [
+          {
+            "label": "Vuelo en la Tierra",
+            "value": "0,92 s",
+            "source": 1
+          },
+          {
+            "label": "Gravedad terrestre",
+            "value": "× 9,8 m/s²",
+            "source": 2
+          },
+          {
+            "label": "Gravedad lunar",
+            "value": "÷ 1,62 m/s²",
+            "source": 2
+          }
+        ],
+        "result": "Segundos en el aire"
+      }
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "id": "2026-12-16",
+  "name": "Miércoles",
+  "theme": "Villancicos en órbita y calcetines fugados",
+  "questions": [
+    {
+      "id": "jornada-2026-12-16-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "espacio",
+      "ambito": "mundial",
+      "tag": "Villancico orbital",
+      "title": "¿Cuántos kilómetros recorrió la nave Gemini 6 mientras sus astronautas tocaban 20 segundos de «Jingle Bells»?",
+      "detail": "El 16 de diciembre de 1965, dos astronautas sacaron a escondidas una armónica y unos cascabeles y tocaron en órbita. Dijeron que habían visto a Papá Noel.",
+      "unit": "km",
+      "answer": 156,
+      "math": "En una órbita baja se viaja a unos 7,8 km por segundo. En 20 segundos: 7,8 × 20 = 156 km.",
+      "referenceExpression": "7,8 × 20",
+      "assumptions": "Los 20 segundos son un supuesto del juego. La velocidad es la media de una órbita terrestre baja como la de la Gemini 6.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Jingle Bells",
+          "url": "https://en.wikipedia.org/wiki/Jingle_Bells",
+          "fact": "Los astronautas de la Gemini 6 Tom Stafford y Wally Schirra tocaron la canción en el espacio el 16 de diciembre de 1965."
+        },
+        {
+          "title": "Wikipedia · Low Earth orbit",
+          "url": "https://en.wikipedia.org/wiki/Low_Earth_orbit",
+          "fact": "La velocidad media para mantener una órbita baja es de unos 7,8 km/s."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2026-12-16-1.jpg",
+        "alt": "La cápsula Gemini 7, blanca y negra, flotando en órbita sobre la Tierra, fotografiada desde la Gemini 6",
+        "credit": "NASA",
+        "url": "https://commons.wikimedia.org/wiki/File:Gemini_7_in_orbit_-_GPN-2006-000035.jpg",
+        "license": "Public domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Gemini_7_in_orbit_-_GPN-2006-000035.jpg"
+      },
+      "reasoning": {
+        "heading": "Un estribillo a toda velocidad",
+        "steps": [
+          "Para no caer, una nave en órbita baja tiene que ir a casi 8 kilómetros por segundo, unas 25 veces la velocidad del sonido.",
+          "Con 8 km por segundo, 20 segundos de música son unos 160 km.",
+          "Con 7,8 km por segundo salen 156 km: empezaron el estribillo sobre una ciudad y lo terminaron sobre otra."
+        ]
+      },
+      "calc": {
+        "intro": "Multiplicamos la velocidad en órbita por lo que dura la música.",
+        "rows": [
+          {
+            "label": "Velocidad en órbita baja",
+            "value": "7,8 km/s",
+            "source": 2
+          },
+          {
+            "label": "Duración del villancico",
+            "value": "× 20 s",
+            "assumed": true
+          }
+        ],
+        "result": "Kilómetros"
+      }
+    },
+    {
+      "id": "jornada-2026-12-16-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "hogar",
+      "ambito": "mundial",
+      "tag": "Calcetines fugitivos",
+      "title": "¿Cuántos calcetines pierde una persona a lo largo de 80 años de vida?",
+      "detail": "Hablamos de los que entran en la lavadora y no vuelven jamás. Cada calcetín (o media) cuenta por separado, porque nunca se fugan en pareja.",
+      "unit": "calcetines",
+      "answer": 1248,
+      "math": "Un estudio calculó que perdemos 1,3 calcetines al mes. 1,3 × 12 × 80 = 1.248.",
+      "referenceExpression": "1,3 × 12 × 80",
+      "assumptions": "El dato viene de una encuesta a 2.000 personas en el Reino Unido, encargada por un fabricante de lavadoras. Suponemos el mismo ritmo desde que naces.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Samsung · Mystery of missing socks is solved",
+          "url": "https://news.samsung.com/za/mystery-of-missing-socks-is-solved",
+          "fact": "Cada participante perdía de media 1,3 calcetines al mes, más de 15 al año."
+        }
+      ],
+      "reasoning": {
+        "heading": "Del cajón a toda una vida",
+        "steps": [
+          "Casi todo el mundo tiene un cajón de calcetines viudos. El estudio puso cifra al misterio: algo más de uno al mes.",
+          "Con uno al mes serían 12 al año y unos 960 en 80 años; el dato real es un poco más alto.",
+          "Con 1,3 al mes salen 1.248 calcetines: más de tres años estrenando uno suelto cada día."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos de un mes a un año y de un año a una vida.",
+        "rows": [
+          {
+            "label": "Calcetines perdidos al mes",
+            "value": "1,3",
+            "source": 1
+          },
+          {
+            "label": "Meses al año",
+            "value": "× 12"
+          },
+          {
+            "label": "Años de vida",
+            "value": "× 80",
+            "assumed": true
+          }
+        ],
+        "result": "Calcetines perdidos"
+      }
+    },
+    {
+      "id": "jornada-2026-12-16-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "comida",
+      "ambito": "mundial",
+      "tag": "Corredor de tomate",
+      "title": "Si el kétchup corriera un maratón a la velocidad con la que sale del frasco, ¿cuántos días tardaría en llegar a la meta?",
+      "detail": "Heinz mide la velocidad de su kétchup: si va demasiado rápido, no pasa el control. Sin avituallamiento y sin papas fritas por el camino.",
+      "unit": "días",
+      "answer": 39.06944444444445,
+      "math": "A 0,045 km/h, los 42,195 km de un maratón llevan unas 938 horas, es decir, unos 39 días.",
+      "referenceExpression": "42,195 ÷ 0,045 ÷ 24",
+      "assumptions": "Usamos la velocidad máxima que admite la marca, 0,028 millas por hora, y suponemos que avanza sin pararse.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Heinz · Sustainability",
+          "url": "https://www.heinz.com/en-IE/sustainability",
+          "fact": "El kétchup debe salir de la botella a no más de 0,028 millas por hora."
+        },
+        {
+          "title": "Empack Madrid · Heinz ketchup has an official starting speed",
+          "url": "https://www.empackmadrid.com/en/2025/09/17/heinz-ketchup-has-an-official-starting-speed/",
+          "fact": "0,028 millas por hora son unos 0,045 km/h."
+        }
+      ],
+      "reasoning": {
+        "heading": "La salsa que nunca tiene prisa",
+        "steps": [
+          "El kétchup de calidad es espeso a propósito: avanza unos 45 metros por hora, más o menos como un caracol con paciencia.",
+          "A 45 metros por hora, un kilómetro lleva casi un día entero; 42 km serán unos 40 días.",
+          "La cuenta exacta da 39 días. Un corredor aficionado termina en cuatro horas: el kétchup llegaría más de un mes después."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos la distancia entre la velocidad y pasamos a días.",
+        "rows": [
+          {
+            "label": "Un maratón",
+            "value": "42,195 km"
+          },
+          {
+            "label": "Velocidad del kétchup",
+            "value": "÷ 0,045 km/h",
+            "source": 2
+          },
+          {
+            "label": "Horas de un día",
+            "value": "÷ 24 h"
+          }
+        ],
+        "result": "Días de carrera"
+      }
+    }
+  ]
+}

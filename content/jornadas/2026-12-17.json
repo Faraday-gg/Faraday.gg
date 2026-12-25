@@ -1,0 +1,156 @@
+{
+  "id": "2026-12-17",
+  "name": "Jueves",
+  "theme": "Guerras mal contadas y casas comestibles",
+  "questions": [
+    {
+      "id": "jornada-2026-12-17-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "historia",
+      "ambito": "mundial",
+      "tag": "Cuentas medievales",
+      "title": "¿Cuántos años duró en realidad la guerra de los Cien Años?",
+      "detail": "Francia e Inglaterra se pelearon entre los siglos XIV y XV. Quien le puso el nombre no era muy bueno con las matemáticas.",
+      "unit": "años",
+      "answer": 116,
+      "math": "La guerra empezó en 1337 y acabó en 1453: 1453 − 1337 = 116 años.",
+      "referenceExpression": "1453 − 1337",
+      "assumptions": "Usamos las fechas que suelen dar los historiadores. Hubo treguas largas, así que no se combatió sin parar.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Hundred Years' War",
+          "url": "https://en.wikipedia.org/wiki/Hundred_Years%27_War",
+          "fact": "La guerra se fecha entre 1337 y 1453 y suele considerarse que duró 116 años."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un nombre redondeado",
+        "steps": [
+          "El nombre se lo pusieron los historiadores siglos después, y redondearon para que sonara bien.",
+          "La pista es que «cien» es aproximado: tiene que ser algo más, pero no el doble.",
+          "De 1337 a 1453 van 116 años: los nietos de quienes la empezaron no vieron el final."
+        ]
+      },
+      "calc": {
+        "intro": "Restamos el año del comienzo al año del final.",
+        "rows": [
+          {
+            "label": "Final de la guerra",
+            "value": "1453",
+            "source": 1
+          },
+          {
+            "label": "Comienzo de la guerra",
+            "value": "− 1337",
+            "source": 1
+          }
+        ],
+        "result": "Años de guerra"
+      }
+    },
+    {
+      "id": "jornada-2026-12-17-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "comida",
+      "ambito": "mundial",
+      "tag": "Hipoteca de jengibre",
+      "title": "Comiendo solo trozos de la casa de jengibre más calórica jamás construida, ¿cuántos años podría alimentarse una persona?",
+      "detail": "Se levantó en Texas en 2013, con paredes de galleta y tamaño de casa de verdad. A 2.000 kilocalorías al día y sin pelearse con el dentista.",
+      "unit": "años",
+      "answer": 49.04109589041096,
+      "math": "La casa tenía más de 35,8 millones de kilocalorías. A 2.000 al día duran 17.900 días: unos 49 años.",
+      "referenceExpression": "35800000 ÷ 2000 ÷ 365",
+      "assumptions": "No es un consejo de nutrición. Usamos 2.000 kcal diarias como referencia y suponemos que la galleta no se pone dura.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Gingerbread house",
+          "url": "https://en.wikipedia.org/wiki/Gingerbread_house",
+          "fact": "La casa de récord de Texas tenía un valor calórico estimado de más de 35,8 millones de kilocalorías."
+        }
+      ],
+      "reasoning": {
+        "heading": "Una casa entera en la despensa",
+        "steps": [
+          "La casa ocupaba como una vivienda real y llevaba más de una tonelada de azúcar moreno.",
+          "Una persona come cerca de 730.000 kcal al año. Con 35 millones habría para casi 50 años.",
+          "La cuenta da 49 años. Una familia de cuatro personas la terminaría en unos 12 años, tejado incluido."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos las calorías de la casa entre las de cada día.",
+        "rows": [
+          {
+            "label": "Calorías de la casa",
+            "value": "35.800.000 kcal",
+            "source": 1
+          },
+          {
+            "label": "Consumo diario",
+            "value": "÷ 2.000 kcal",
+            "assumed": true
+          },
+          {
+            "label": "Días de un año",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Años de galleta"
+      }
+    },
+    {
+      "id": "jornada-2026-12-17-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "naturaleza",
+      "ambito": "mundial",
+      "tag": "Velocista de cocina",
+      "title": "Si una persona de 1,70 m corriera en proporción como una cucaracha, ¿a cuántos km/h iría?",
+      "detail": "La cucaracha americana recorre unas 50 veces su propio cuerpo cada segundo. Por eso siempre llega antes que tu zapatilla.",
+      "unit": "km/h",
+      "answer": 306,
+      "math": "50 cuerpos por segundo × 1,70 m = 85 m/s. Por 3,6 son 306 km/h.",
+      "referenceExpression": "50 × 1,7 × 3,6",
+      "assumptions": "Es una comparación de proporciones: un cuerpo humano no podría correr así. Usamos una altura de 1,70 m.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · American cockroach",
+          "url": "https://en.wikipedia.org/wiki/American_cockroach",
+          "fact": "Se ha registrado a 5,4 km/h, unas 50 longitudes de su cuerpo por segundo."
+        }
+      ],
+      "reasoning": {
+        "heading": "Cambiar de talla sin perder el ritmo",
+        "steps": [
+          "La cucaracha corre a poco más de 5 km/h, como una persona a paso rápido, pero mide solo unos centímetros.",
+          "Usain Bolt avanza unos 6 cuerpos por segundo. La cucaracha, 50: ocho veces más.",
+          "A 50 cuerpos por segundo, alguien de 1,70 m iría a 306 km/h, la velocidad de un tren de alta velocidad."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos de cuerpos por segundo a kilómetros por hora.",
+        "rows": [
+          {
+            "label": "Cuerpos por segundo",
+            "value": "50",
+            "source": 1
+          },
+          {
+            "label": "Altura de la persona",
+            "value": "× 1,70 m",
+            "assumed": true
+          },
+          {
+            "label": "De m/s a km/h",
+            "value": "× 3,6"
+          }
+        ],
+        "result": "Velocidad humana"
+      }
+    }
+  ]
+}

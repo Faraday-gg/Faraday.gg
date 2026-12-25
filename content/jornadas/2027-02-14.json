@@ -1,0 +1,161 @@
+{
+  "id": "2027-02-14",
+  "name": "Domingo",
+  "theme": "Anuncios, besos y conquistas",
+  "questions": [
+    {
+      "id": "jornada-2027-02-14-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "deportes",
+      "ambito": "mundial",
+      "tag": "Mucho ruido y poco balón",
+      "title": "¿Cuántos partidos como la Super Bowl harían falta para juntar los 90 minutos de juego de un partido de fútbol?",
+      "detail": "Hoy se juega la final del fútbol americano. Dura más de tres horas, pero el balón solo se mueve unos 11 minutos. El resto son pausas, anuncios y aperitivos.",
+      "unit": "partidos",
+      "answer": 8.181818181818182,
+      "math": "Un partido tiene unos 11 minutos de juego real. 90 ÷ 11 = 8,2 partidos.",
+      "referenceExpression": "90 ÷ 11",
+      "assumptions": "11 minutos es la media que se midió cronometrando partidos. En el fútbol tampoco se juegan los 90 enteros: el balón se mueve menos de 60.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Fox Sports · Football games have 11 minutes of action",
+          "url": "https://www.foxsports.com/stories/nfl/football-games-have-11-minutes-of-action",
+          "fact": "Un partido de la NFL tiene unos 11 minutos de juego real."
+        }
+      ],
+      "reasoning": {
+        "heading": "Once minutos en tres horas",
+        "steps": [
+          "El reloj marca 60 minutos, pero sigue corriendo mientras los equipos se colocan y conversan.",
+          "Cada jugada dura unos cuatro segundos. Sumadas todas, 11 minutos.",
+          "Harían falta 8,2 partidos. Los anuncios, en cambio, sí que se disfrutan enteros."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos los 90 minutos entre el juego real.",
+        "rows": [
+          {
+            "label": "Un partido de fútbol",
+            "value": "90 min"
+          },
+          {
+            "label": "Juego real de fútbol americano",
+            "value": "÷ 11 min",
+            "source": 1
+          }
+        ],
+        "result": "Partidos"
+      }
+    },
+    {
+      "id": "jornada-2027-02-14-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cuerpo",
+      "ambito": "mundial",
+      "tag": "Romanticismo con lupa",
+      "title": "¿Cuántos minutos de besos hacen falta para pasarse tantas bacterias como personas hay en el mundo?",
+      "detail": "Un beso de diez segundos traspasa unos 80 millones. Feliz San Valentín. Son inofensivas, tranquilidad.",
+      "unit": "minutos",
+      "answer": 17.1174171125,
+      "math": "8.216 millones ÷ 80 millones = 103 besos de diez segundos: 1.027 segundos, 17 minutos.",
+      "referenceExpression": "8216360214 ÷ 80000000 × 10 ÷ 60",
+      "assumptions": "Suponemos que el ritmo se mantiene. En realidad, las parejas que se besan mucho acaban teniendo bacterias muy parecidas.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Live Science · Kissing swaps 80 million bacteria",
+          "url": "https://www.livescience.com/48771-kissing-microbiota-bacteria.html",
+          "fact": "Un beso de diez segundos puede traspasar 80 millones de bacterias."
+        },
+        {
+          "title": "Banco Mundial · Población mundial",
+          "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+          "fact": "En 2025 había en el mundo unos 8.216 millones de personas."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un planeta entero en la boca",
+        "steps": [
+          "Cada segundo de beso son ocho millones de bacterias: más que habitantes tiene Paraguay.",
+          "En un minuto, 480 millones. Harían falta más de quince.",
+          "Con 17 minutos has traspasado una humanidad entera. Si lo cuentas durante el beso, probablemente será el último."
+        ]
+      },
+      "calc": {
+        "intro": "Vemos cuántos besos hacen falta y los pasamos a minutos.",
+        "rows": [
+          {
+            "label": "Personas en el mundo",
+            "value": "8.216.360.214",
+            "source": 2
+          },
+          {
+            "label": "Bacterias por beso",
+            "value": "÷ 80.000.000",
+            "source": 1
+          },
+          {
+            "label": "Duración del beso",
+            "value": "× 10 s",
+            "source": 1
+          },
+          {
+            "label": "Segundos por minuto",
+            "value": "÷ 60"
+          }
+        ],
+        "result": "Minutos de besos"
+      }
+    },
+    {
+      "id": "jornada-2027-02-14-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cultura",
+      "ambito": "espana",
+      "tag": "El catálogo de Don Juan",
+      "title": "A una conquista por semana, ¿cuántos años habría tardado Don Juan en completar su lista en la ópera de Mozart?",
+      "detail": "Su criado la lee cantando: 640 en Italia, 231 en Alemania, 100 en Francia, 91 en Turquía y, en España, ya van 1.003.",
+      "unit": "años",
+      "answer": 39.71153846153846,
+      "math": "La lista suma 2.065 conquistas. A una por semana, 52 al año: 39,7 años.",
+      "referenceExpression": "(640 + 231 + 100 + 91 + 1003) ÷ 52",
+      "assumptions": "Nos fiamos del criado, que cobraba por llevar la cuenta. El personaje nació en el teatro español, en Sevilla.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Madamina, il catalogo è questo",
+          "url": "https://en.wikipedia.org/wiki/Madamina,_il_catalogo_%C3%A8_questo",
+          "fact": "El catálogo suma 640 italianas, 231 alemanas, 100 francesas, 91 turcas y 1.003 españolas."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un mentiroso con buena letra",
+        "steps": [
+          "Casi la mitad de la lista está en España: jugaba en casa.",
+          "A una por semana son 52 al año. En veinte años no pasaría de 1.040.",
+          "Necesitaría 39,7 años sin faltar una semana. O exageraba, o no tenía tiempo ni de cenar."
+        ]
+      },
+      "calc": {
+        "intro": "Sumamos la lista y la repartimos por semanas.",
+        "rows": [
+          {
+            "label": "Conquistas de la lista",
+            "value": "2.065",
+            "source": 1
+          },
+          {
+            "label": "Semanas por año",
+            "value": "÷ 52",
+            "assumed": true
+          }
+        ],
+        "result": "Años de conquistas"
+      }
+    }
+  ]
+}

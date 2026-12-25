@@ -1,0 +1,186 @@
+{
+  "id": "2027-01-30",
+  "name": "Sábado",
+  "theme": "Piscinas de monedas, vacas y naranjos",
+  "questions": [
+    {
+      "id": "jornada-2027-01-30-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "dinero",
+      "ambito": "mundial",
+      "tag": "Chapuzón de millonario",
+      "title": "¿Cuántos millones de dólares en monedas de 25 centavos harían falta para nadar como el Tío Rico McPato en una piscina de casa?",
+      "detail": "Al Tío Gilito, como lo llaman en España, no le duelen los golpes. Piscina de 8 × 4 metros y metro y medio de fondo. No lo intentes de cabeza.",
+      "unit": "millones de dólares",
+      "answer": 8.899876390605685,
+      "math": "48 m³ con un 60 % de metal y el resto huecos. Cada moneda ocupa 0,809 cm³: 35,6 millones de monedas, 8,9 millones de dólares.",
+      "referenceExpression": "8 × 4 × 1,5 × 1000000 × 0,6 ÷ 0,809 × 0,25 ÷ 1000000",
+      "assumptions": "El 60 % es lo que suelen ocupar las monedas echadas a montón. Usamos la moneda actual de cuarto de dólar.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Quarter (United States coin)",
+          "url": "https://en.wikipedia.org/wiki/Quarter_(United_States_coin)",
+          "fact": "La moneda mide 24,26 mm de diámetro y 1,75 mm de grosor."
+        },
+        {
+          "title": "Wikipedia · Scrooge McDuck",
+          "url": "https://en.wikipedia.org/wiki/Scrooge_McDuck",
+          "fact": "El personaje guarda su fortuna en un depósito lleno de monedas en el que se baña."
+        }
+      ],
+      "reasoning": {
+        "heading": "Más barato de lo que parece",
+        "steps": [
+          "Una moneda de 25 centavos ocupa menos de un centímetro cúbico, pero entre moneda y moneda quedan huecos.",
+          "En la piscina caben unos 35 millones, a cuatro por dólar.",
+          "Son 8,9 millones de dólares. Pesarían unas 200 toneladas, así que avisa al vecino de abajo."
+        ]
+      },
+      "calc": {
+        "intro": "Contamos las monedas de la piscina y las pasamos a dólares.",
+        "rows": [
+          {
+            "label": "Volumen de la piscina",
+            "value": "48.000.000 cm³",
+            "assumed": true
+          },
+          {
+            "label": "Parte que es metal",
+            "value": "× 0,6",
+            "assumed": true
+          },
+          {
+            "label": "Volumen de una moneda",
+            "value": "÷ 0,809 cm³",
+            "source": 1
+          },
+          {
+            "label": "Valor de cada una",
+            "value": "× 0,25 $"
+          }
+        ],
+        "result": "Millones de dólares"
+      }
+    },
+    {
+      "id": "jornada-2027-01-30-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "naturaleza",
+      "ambito": "mundial",
+      "tag": "Fábrica de globos",
+      "title": "¿Cuántos globos de 10 litros podría inflar una vaca en un día solo con sus eructos?",
+      "detail": "El metano le sale casi todo por delante, no por detrás. La vaca lo hace sin querer y con cara de no haber sido.",
+      "unit": "globos",
+      "answer": 41.70054836221097,
+      "math": "Una vaca eructa unos 100 kg de metano al año, 152.000 litros. Entre 365 días: 417 litros, unos 42 globos.",
+      "referenceExpression": "100 ÷ 0,657 × 1000 ÷ 365 ÷ 10",
+      "assumptions": "Solo contamos el metano. Un kilo ocupa unos 1.520 litros a temperatura ambiente. No acercar a una vela.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Cattle",
+          "url": "https://en.wikipedia.org/wiki/Cattle",
+          "fact": "Cada vaca eructa unos 100 kg de metano al año."
+        }
+      ],
+      "reasoning": {
+        "heading": "Una fiesta en el establo",
+        "steps": [
+          "El metano se forma en el estómago de la vaca, donde los microbios digieren el pasto.",
+          "100 kilos al año son unos 270 gramos al día. Al ser un gas, ocupan más de 400 litros.",
+          "Dan para 42 globos diarios. En una granja de cien vacas, un cumpleaños que se vería desde el espacio."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos de kilos al año a litros al día.",
+        "rows": [
+          {
+            "label": "Metano al año",
+            "value": "100 kg",
+            "source": 1
+          },
+          {
+            "label": "Densidad del metano",
+            "value": "÷ 0,657 kg/m³"
+          },
+          {
+            "label": "Litros por m³",
+            "value": "× 1.000"
+          },
+          {
+            "label": "Días del año",
+            "value": "÷ 365"
+          },
+          {
+            "label": "Un globo",
+            "value": "÷ 10 L",
+            "assumed": true
+          }
+        ],
+        "result": "Globos al día"
+      }
+    },
+    {
+      "id": "jornada-2027-01-30-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "lugares",
+      "ambito": "espana",
+      "tag": "Sombra con premio",
+      "title": "Si pusieras en fila los naranjos de las calles de Sevilla, uno cada 4 metros, ¿cuántos kilómetros mediría el paseo?",
+      "detail": "Huelen de maravilla en primavera. Las naranjas son tan amargas que solo un turista por árbol las prueba, y solo una vez.",
+      "unit": "km",
+      "answer": 190.8,
+      "math": "Hay más de 47.700 naranjos. Uno cada 4 metros: 190,8 km.",
+      "referenceExpression": "47700 × 4 ÷ 1000",
+      "assumptions": "La separación de 4 metros es un supuesto habitual en las aceras.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Maldita.es · Mermelada con las naranjas de Sevilla",
+          "url": "https://maldita.es/malditaciencia/20230329/mermelada-arboles-sevilla-contaminacion/",
+          "fact": "En Sevilla hay más de 47.700 naranjos."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-01-30-3.jpg",
+        "alt": "Dos naranjas amargas maduras entre las hojas de un naranjo",
+        "credit": "A. Barra",
+        "url": "https://commons.wikimedia.org/wiki/File:Citrus_aurantium.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "reasoning": {
+        "heading": "Un túnel de azahar",
+        "steps": [
+          "Con un árbol cada 4 metros, en un kilómetro caben 250.",
+          "Mil kilómetros pedirían 250.000 árboles. Sevilla tiene casi 48.000, la quinta parte.",
+          "Salen 190,8 km: de Sevilla casi hasta Málaga, todo a la sombra. En agosto se agradecería."
+        ]
+      },
+      "calc": {
+        "intro": "Multiplicamos los árboles por la separación.",
+        "rows": [
+          {
+            "label": "Naranjos de Sevilla",
+            "value": "47.700",
+            "source": 1
+          },
+          {
+            "label": "Separación",
+            "value": "× 4 m",
+            "assumed": true
+          },
+          {
+            "label": "Metros por km",
+            "value": "÷ 1.000"
+          }
+        ],
+        "result": "Kilómetros de paseo"
+      }
+    }
+  ]
+}

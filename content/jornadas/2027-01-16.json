@@ -1,0 +1,168 @@
+{
+  "id": "2027-01-16",
+  "name": "Sábado",
+  "theme": "La pizza más cara, siestas mínimas y mil helados",
+  "questions": [
+    {
+      "id": "jornada-2027-01-16-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "dinero",
+      "ambito": "mundial",
+      "tag": "La pizza del arrepentimiento",
+      "title": "En 2010 alguien pagó 10.000 bitcoines por dos pizzas. Al precio récord de 2025, ¿cuántos millones de dólares valdría cada porción?",
+      "detail": "Las pidió un programador de Florida para demostrar que la moneda servía para algo. Dos pizzas de ocho porciones. Esperamos que estuvieran buenas.",
+      "unit": "millones de dólares",
+      "answer": 78.88125,
+      "math": "10.000 bitcoines a 126.210 dólares son 1.262 millones. Entre 16 porciones: 79 millones cada una.",
+      "referenceExpression": "10000 × 126210 ÷ 16 ÷ 1000000",
+      "assumptions": "Usamos el máximo del 6 de octubre de 2025. El precio cambia mucho: a mediados de 2026 había caído a menos de la mitad.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · History of bitcoin",
+          "url": "https://en.wikipedia.org/wiki/History_of_bitcoin",
+          "fact": "En mayo de 2010 se pagaron 10.000 bitcoines por dos pizzas; el récord de precio fue de 126.210 dólares, el 6 de octubre de 2025."
+        }
+      ],
+      "reasoning": {
+        "heading": "Dos pizzas, una fortuna",
+        "steps": [
+          "Aquel día los 10.000 bitcoines valían unos 41 dólares: un precio normal por dos pizzas a domicilio.",
+          "Quince años después, cada bitcoin llegó a pasar de los 120.000 dólares. Multiplica por diez mil.",
+          "Son 1.262 millones por la cena, 79 por porción. Con diez mordiscos por porción, cada uno valía casi 8 millones."
+        ]
+      },
+      "calc": {
+        "intro": "Valoramos las pizzas y las cortamos en porciones.",
+        "rows": [
+          {
+            "label": "Precio de las pizzas",
+            "value": "10.000 bitcoines",
+            "source": 1
+          },
+          {
+            "label": "Récord del bitcoin",
+            "value": "× 126.210 $",
+            "source": 1
+          },
+          {
+            "label": "Porciones de dos pizzas",
+            "value": "÷ 16",
+            "assumed": true
+          },
+          {
+            "label": "Dólares por millón",
+            "value": "÷ 1.000.000"
+          }
+        ],
+        "result": "Millones por porción"
+      }
+    },
+    {
+      "id": "jornada-2027-01-16-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "naturaleza",
+      "ambito": "mundial",
+      "tag": "Campeón de la siesta",
+      "title": "El pingüino barbijo duerme en microsiestas de 4 segundos, unas 10.000 al día. ¿Cuántas horas de sueño suma?",
+      "detail": "Vive en la Antártida y no puede despistarse: si cierra los ojos de verdad, le roban el huevo.",
+      "unit": "horas",
+      "answer": 11.11111111111111,
+      "math": "10.000 siestas × 4 segundos son 40.000 segundos: 11,1 horas.",
+      "referenceExpression": "10000 × 4 ÷ 3600",
+      "assumptions": "Dato de pingüinos que estaban empollando en la isla Rey Jorge. Cuatro segundos es la duración media.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Chinstrap penguin",
+          "url": "https://en.wikipedia.org/wiki/Chinstrap_penguin",
+          "fact": "Duermen en más de 10.000 microsueños diarios de unos 4 segundos, unas 11 horas en total."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-01-16-2.jpg",
+        "alt": "Un pingüino barbijo, con su línea negra bajo la barbilla, camina por la hierba con las aletas abiertas",
+        "credit": "Gordon Leggett",
+        "url": "https://commons.wikimedia.org/wiki/File:2019-03-03_Chinstrap_penguin_on_Barrientos_Island,_Antarctica.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "reasoning": {
+        "heading": "Dormir a pellizcos",
+        "steps": [
+          "Tú también das cabezadas de cuatro segundos en el sofá, pero no diez mil al día.",
+          "Cada 900 siestas suman una hora. Con 10.000 salen unas once.",
+          "Son 11,1 horas diarias, más que tú. Y ninguna alarma podría despertarlo: ya está despierto."
+        ]
+      },
+      "calc": {
+        "intro": "Sumamos todas las siestas y las pasamos a horas.",
+        "rows": [
+          {
+            "label": "Microsiestas al día",
+            "value": "10.000",
+            "source": 1
+          },
+          {
+            "label": "Duración de cada una",
+            "value": "× 4 s",
+            "source": 1
+          },
+          {
+            "label": "Segundos de una hora",
+            "value": "÷ 3.600"
+          }
+        ],
+        "result": "Horas dormidas"
+      }
+    },
+    {
+      "id": "jornada-2027-01-16-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "comida",
+      "ambito": "latam",
+      "tag": "Un sabor cada día",
+      "title": "Probando un sabor distinto cada día, ¿cuántos años tardarías en terminar la carta de la heladería Coromoto de Venezuela?",
+      "detail": "Esta heladería de Mérida tuvo durante años el récord mundial de sabores: 860. Había hasta de ajo, de frijoles y de espaguetis con queso.",
+      "unit": "años",
+      "answer": 2.356164383561644,
+      "math": "860 sabores a uno por día: 860 ÷ 365 = 2,4 años.",
+      "referenceExpression": "860 ÷ 365",
+      "assumptions": "Es la cifra con la que logró el récord Guinness, que ya le han quitado. No todos los sabores estaban disponibles a la vez.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Heladería Coromoto",
+          "url": "https://en.wikipedia.org/wiki/Helader%C3%ADa_Coromoto",
+          "fact": "Ofrecía 860 sabores, antiguo récord mundial Guinness."
+        }
+      ],
+      "reasoning": {
+        "heading": "De la vainilla al aguacate",
+        "steps": [
+          "Una heladería normal tiene unos 20 sabores: en tres semanas los has probado todos.",
+          "Con 860 harían falta más de dos años, sin repetir ni un domingo.",
+          "Son 2,4 años. Primero vendrían los fáciles; el de trucha lo dejarías para el último día."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos los sabores entre los días del año.",
+        "rows": [
+          {
+            "label": "Sabores en la carta",
+            "value": "860",
+            "source": 1
+          },
+          {
+            "label": "Días del año",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Años de helado"
+      }
+    }
+  ]
+}

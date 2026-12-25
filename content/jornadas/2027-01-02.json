@@ -1,0 +1,170 @@
+{
+  "id": "2027-01-02",
+  "name": "Sábado",
+  "theme": "Saltos, corazones gigantes y estrellas en el suelo",
+  "questions": [
+    {
+      "id": "jornada-2027-01-02-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "deportes",
+      "ambito": "mundial",
+      "tag": "Aterrice como pueda",
+      "title": "¿Cuántos aviones Airbus A380, puestos en fila, sobrevolaría el récord mundial de salto de esquí?",
+      "detail": "El esloveno Domen Prevc voló 254,5 metros sin motor, sin alas y sin servicio de bebidas. El A380 es el avión de pasajeros más grande del mundo.",
+      "unit": "aviones",
+      "answer": 3.49972497249725,
+      "math": "254,5 m de vuelo entre los 72,72 m de largo de un A380: 3,5 aviones.",
+      "referenceExpression": "254,5 ÷ 72,72",
+      "assumptions": "Récord oficial a finales de 2026, medido sobre la ladera. En 2024 el japonés Ryōyū Kobayashi llegó a 291 m, pero en una rampa especial y sin homologar.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Ski flying",
+          "url": "https://en.wikipedia.org/wiki/Ski_flying",
+          "fact": "Domen Prevc tiene el récord mundial con 254,5 m, logrados en Planica en 2025."
+        },
+        {
+          "title": "Wikipedia · Airbus A380",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A380",
+          "fact": "El A380 mide 72,72 m de largo."
+        }
+      ],
+      "reasoning": {
+        "heading": "Una pista en el aire",
+        "steps": [
+          "El vuelo más largo de los hermanos Wright, el primer día, fue de 260 metros. Prevc casi lo iguala con dos tablas en los pies.",
+          "Un A380 mide unos 73 metros: tres ya suman casi 220.",
+          "En 254,5 metros caben tres aviones y medio. Y el aterrizaje, además, puntúa por elegancia."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos el vuelo entre el largo de un avión.",
+        "rows": [
+          {
+            "label": "Récord de vuelo con esquís",
+            "value": "254,5 m",
+            "source": 1
+          },
+          {
+            "label": "Largo de un A380",
+            "value": "÷ 72,72 m",
+            "source": 2
+          }
+        ],
+        "result": "Aviones en fila"
+      }
+    },
+    {
+      "id": "jornada-2027-01-02-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "naturaleza",
+      "ambito": "mundial",
+      "tag": "Gran corazón",
+      "title": "¿Cuántos corazones humanos pesan lo mismo que el de una ballena azul?",
+      "detail": "El corazón de la ballena azul es el más grande que ha existido, que sepamos. Aun así, late solo unas pocas veces por minuto cuando se sumerge.",
+      "unit": "corazones",
+      "answer": 600,
+      "math": "El corazón de una ballena azul pesa unos 180 kg; el humano, unos 0,3 kg. 180 ÷ 0,3 = 600.",
+      "referenceExpression": "180 ÷ 0,3",
+      "assumptions": "Usamos 300 gramos, el centro del rango humano (250 a 350 g).",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Blue whale",
+          "url": "https://en.wikipedia.org/wiki/Blue_whale",
+          "fact": "Se midió un corazón de ballena azul de unos 180 kg."
+        },
+        {
+          "title": "Wikipedia · Heart",
+          "url": "https://en.wikipedia.org/wiki/Heart",
+          "fact": "El corazón de un adulto pesa entre 250 y 350 gramos."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un corazón del tamaño de un sofá",
+        "steps": [
+          "Un corazón humano pesa como dos manzanas. El de la ballena, como dos personas adultas y media.",
+          "Con tres corazones humanos por kilo, 180 kilos son más de 500.",
+          "Salen 600 corazones. Curiosamente, la leyenda decía que tenía el tamaño de un auto: es grande, pero no tanto."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos un corazón entre el otro.",
+        "rows": [
+          {
+            "label": "Corazón de ballena azul",
+            "value": "180 kg",
+            "source": 1
+          },
+          {
+            "label": "Corazón humano",
+            "value": "÷ 0,3 kg",
+            "source": 2
+          }
+        ],
+        "result": "Corazones humanos"
+      }
+    },
+    {
+      "id": "jornada-2027-01-02-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cultura",
+      "ambito": "mundial",
+      "tag": "Mirando al suelo",
+      "title": "Parándote cinco segundos en cada estrella, ¿cuántas horas tardarías en leer entero el Paseo de la Fama de Hollywood?",
+      "detail": "Hay cantantes, actrices, presentadores y hasta Godzilla y Mickey Mouse. Las selfis no cuentan.",
+      "unit": "horas",
+      "answer": 3.888888888888889,
+      "math": "Unas 2.800 estrellas × 5 segundos son 14.000 segundos: 3,9 horas.",
+      "referenceExpression": "2800 × 5 ÷ 3600",
+      "assumptions": "La cifra de estrellas crece unas dos docenas al año. Los cinco segundos incluyen dar el paso hasta la siguiente.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Hollywood Walk of Fame",
+          "url": "https://en.wikipedia.org/wiki/Hollywood_Walk_of_Fame",
+          "fact": "El paseo tiene más de 2.800 estrellas repartidas en las aceras de Hollywood Boulevard y Vine Street."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-01-02-3.jpg",
+        "alt": "Una estrella rosa del Paseo de la Fama de Hollywood sobre la acera negra, con la sombra de un árbol",
+        "credit": "dconvertini",
+        "url": "https://commons.wikimedia.org/wiki/File:Hollywood_Walk_of_Fame_-_Los_Angeles,_California,_USA_2022.jpg",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      "reasoning": {
+        "heading": "Un paseo con la vista en el suelo",
+        "steps": [
+          "A 5 segundos por estrella, un minuto da para 12 nombres y una hora para 720.",
+          "Con más de 2.000 estrellas harán falta varias horas.",
+          "2.800 entre 720 son 3,9 horas: lo que dura una película larga con su segunda parte, y con dolor de cuello."
+        ]
+      },
+      "calc": {
+        "intro": "Multiplicamos las estrellas por el tiempo en cada una.",
+        "rows": [
+          {
+            "label": "Estrellas del paseo",
+            "value": "2.800",
+            "source": 1
+          },
+          {
+            "label": "Segundos por estrella",
+            "value": "× 5 s",
+            "assumed": true
+          },
+          {
+            "label": "Segundos de una hora",
+            "value": "÷ 3.600"
+          }
+        ],
+        "result": "Horas de paseo"
+      }
+    }
+  ]
+}

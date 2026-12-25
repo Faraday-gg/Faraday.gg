@@ -1,0 +1,171 @@
+{
+  "id": "2027-02-08",
+  "name": "Lunes",
+  "theme": "Dientes, huesos y semáforos",
+  "questions": [
+    {
+      "id": "jornada-2027-02-08-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cultura",
+      "ambito": "espana",
+      "tag": "Turno de noche",
+      "title": "¿Cuántos dientes recoge cada noche el Ratoncito Pérez en España?",
+      "detail": "Trabaja solo, sin vacaciones y con pago al contado. Su historia más famosa la escribió el padre Coloma para un rey niño, Alfonso XIII.",
+      "unit": "dientes",
+      "answer": 20426.13698630137,
+      "math": "Cada año pierden sus 20 dientes de leche unos 372.777 niños. En total, 7,5 millones al año: 20.400 por noche.",
+      "referenceExpression": "372777 × 20 ÷ 365",
+      "assumptions": "Usamos los nacidos en 2018 y suponemos que todos los años cambian los dientes tantos niños como nacieron ese año.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Demographics of Spain",
+          "url": "https://en.wikipedia.org/wiki/Demographics_of_Spain",
+          "fact": "En 2018 nacieron en España 372.777 niños."
+        },
+        {
+          "title": "Wikipedia · Deciduous teeth",
+          "url": "https://en.wikipedia.org/wiki/Deciduous_teeth",
+          "fact": "La dentición de leche tiene veinte dientes."
+        },
+        {
+          "title": "Wikipedia · Ratoncito Pérez",
+          "url": "https://es.wikipedia.org/wiki/Ratoncito_P%C3%A9rez",
+          "fact": "El cuento de Luis Coloma se escribió para el rey niño Alfonso XIII."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un ratón con mucha logística",
+        "steps": [
+          "Cada niño da veinte viajes: uno por cada diente de leche.",
+          "Con más de 370.000 niños por generación salen 7,5 millones de dientes al año.",
+          "Son 20.400 cada noche, casi uno cada segundo y medio. Normal que alguna vez se le olvide y venga al día siguiente."
+        ]
+      },
+      "calc": {
+        "intro": "Contamos los dientes de un año y los repartimos por noches.",
+        "rows": [
+          {
+            "label": "Niños por generación",
+            "value": "372.777",
+            "source": 1
+          },
+          {
+            "label": "Dientes de leche",
+            "value": "× 20",
+            "source": 2
+          },
+          {
+            "label": "Noches del año",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Dientes por noche"
+      }
+    },
+    {
+      "id": "jornada-2027-02-08-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cuerpo",
+      "ambito": "mundial",
+      "tag": "Huesos desaparecidos",
+      "title": "¿Cuántos huesos menos que un recién nacido tiene un adulto?",
+      "detail": "Tranquilidad: no se pierde ninguno por el camino. Pregunta trampa para el pediatra.",
+      "unit": "huesos",
+      "answer": 64,
+      "math": "Un bebé nace con unos 270 huesos; un adulto tiene 206. La diferencia es 64.",
+      "referenceExpression": "270 − 206",
+      "assumptions": "La cifra del bebé es aproximada: depende de cómo se cuenten las piezas que aún son de cartílago.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Human skeleton",
+          "url": "https://en.wikipedia.org/wiki/Human_skeleton",
+          "fact": "Al nacer hay unos 270 huesos, que se quedan en unos 206 de adulto porque algunos se unen."
+        }
+      ],
+      "reasoning": {
+        "heading": "Se juntan, no se van",
+        "steps": [
+          "El cráneo de un bebé viene en varias piezas para poder pasar por un sitio muy estrecho.",
+          "Al crecer, muchas piezas se sueldan: el final de la columna, por ejemplo, pasa de cinco huesos a uno.",
+          "De 270 a 206 van 64 huesos menos. Es como un mueble que se monta solo durante 25 años."
+        ]
+      },
+      "calc": {
+        "intro": "Restamos los de adulto a los de bebé.",
+        "rows": [
+          {
+            "label": "Huesos al nacer",
+            "value": "270",
+            "source": 1
+          },
+          {
+            "label": "Huesos de adulto",
+            "value": "− 206",
+            "source": 1
+          }
+        ],
+        "result": "Huesos de diferencia"
+      }
+    },
+    {
+      "id": "jornada-2027-02-08-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "tecnologia",
+      "ambito": "mundial",
+      "tag": "Demuestra que eres humano",
+      "title": "Cada día, ¿cuántos años pierde la humanidad entre todos marcando semáforos y bicicletas para demostrar que no es un robot?",
+      "detail": "Se tarda una media de 32 segundos. Y siempre queda la duda de si el palo del semáforo también cuenta.",
+      "unit": "años",
+      "answer": 466.76813800101473,
+      "math": "Unos 460 millones de pruebas al día por 32 segundos: 14.720 millones de segundos, 467 años.",
+      "referenceExpression": "4600000000 ÷ 10 × 32 ÷ 31536000",
+      "assumptions": "Suponemos que cada usuario de internet encuentra una de estas pruebas cada diez días, como la empresa que hizo el cálculo en 2021.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Cloudflare · Humanity wastes about 500 years per day on CAPTCHAs",
+          "url": "https://blog.cloudflare.com/introducing-cryptographic-attestation-of-personhood/",
+          "fact": "Con 4.600 millones de usuarios, 32 segundos por prueba y una cada diez días, se pierden unos 500 años al día."
+        }
+      ],
+      "reasoning": {
+        "heading": "Siglos de semáforos",
+        "steps": [
+          "32 segundos no son nada. Pero 460 millones de personas al día los pierden.",
+          "Un año tiene 31,5 millones de segundos, y entre todos gastamos casi 15.000 millones.",
+          "Son 467 años cada día. Los robots, mientras tanto, ya las resuelven mejor que nosotros."
+        ]
+      },
+      "calc": {
+        "intro": "Sumamos el tiempo de todos y lo pasamos a años.",
+        "rows": [
+          {
+            "label": "Usuarios de internet",
+            "value": "4.600.000.000",
+            "source": 1
+          },
+          {
+            "label": "Días entre pruebas",
+            "value": "÷ 10",
+            "source": 1
+          },
+          {
+            "label": "Tiempo por prueba",
+            "value": "× 32 s",
+            "source": 1
+          },
+          {
+            "label": "Segundos por año",
+            "value": "÷ 31.536.000"
+          }
+        ],
+        "result": "Años perdidos al día"
+      }
+    }
+  ]
+}

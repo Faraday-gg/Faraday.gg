@@ -1,0 +1,160 @@
+{
+  "id": "2026-12-23",
+  "name": "Miércoles",
+  "theme": "Pollo frito, volcanes nevados y guerras exprés",
+  "questions": [
+    {
+      "id": "jornada-2026-12-23-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "comida",
+      "ambito": "mundial",
+      "tag": "Nochebuena crujiente",
+      "title": "En Japón es tradición cenar pollo frito de KFC en Navidad. Con tres personas por familia, ¿cuántos estadios de 80.000 asientos llenarían quienes lo hacen?",
+      "detail": "La costumbre nació de una campaña de publicidad de los años setenta. Hay quien reserva su cubo de pollo con semanas de antelación.",
+      "unit": "estadios",
+      "answer": 135,
+      "math": "3,6 millones de familias por 3 personas son 10,8 millones. Entre 80.000: 135 estadios.",
+      "referenceExpression": "3600000 × 3 ÷ 80000",
+      "assumptions": "La cifra de familias es una estimación que recoge la BBC. Las tres personas por familia son un supuesto.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "BBC · Why Japan celebrates Christmas with KFC",
+          "url": "https://www.bbc.com/worklife/article/20161216-why-japan-celebrates-christmas-with-kfc",
+          "fact": "Unos 3,6 millones de familias japonesas comen pollo de KFC cada Navidad."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un país en la cola del pollo",
+        "steps": [
+          "Japón tiene más de 120 millones de habitantes y millones de familias siguen esta tradición.",
+          "Si fueran 10 millones de personas y cada estadio tuviera 80.000 asientos, saldrían 125 estadios.",
+          "Con 3,6 millones de familias de tres personas son 135 estadios llenos, todos con las manos grasientas."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos de familias a personas y de personas a estadios.",
+        "rows": [
+          {
+            "label": "Familias con pollo",
+            "value": "3.600.000",
+            "source": 1
+          },
+          {
+            "label": "Personas por familia",
+            "value": "× 3",
+            "assumed": true
+          },
+          {
+            "label": "Asientos por estadio",
+            "value": "÷ 80.000",
+            "assumed": true
+          }
+        ],
+        "result": "Estadios llenos"
+      }
+    },
+    {
+      "id": "jornada-2026-12-23-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "naturaleza",
+      "ambito": "mundial",
+      "tag": "Montaña tramposa",
+      "title": "Medido desde su base en el fondo del mar, ¿cuántos metros más alto que el Everest es el Mauna Kea de Hawái?",
+      "detail": "Casi todo el volcán está bajo el agua. Y sí, aunque esté en Hawái, en invierno su cima se cubre de nieve.",
+      "unit": "metros",
+      "answer": 1361,
+      "math": "El Mauna Kea mide unos 10.210 m de la base a la cima. El Everest, 8.849 m sobre el mar. 10.210 − 8.849 = 1.361 m.",
+      "referenceExpression": "10210 − 8849",
+      "assumptions": "Comparamos dos medidas distintas a propósito: de base a cima en un caso y desde el nivel del mar en el otro. Sobre el mar, el Mauna Kea se queda en 4.207 m.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "NOAA · What is the highest point on Earth?",
+          "url": "https://oceanservice.noaa.gov/facts/highestpoint.html",
+          "fact": "El Mauna Kea es la montaña más alta de base a cima, con más de 10.210 m, y el Everest mide 8.849 m sobre el nivel del mar."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2026-12-23-2.jpg",
+        "alt": "La cumbre del Mauna Kea cubierta de nieve sobre un campo de roca volcánica negra, en blanco y negro",
+        "credit": "SABO123",
+        "url": "https://commons.wikimedia.org/wiki/File:Big_Island_Summit_Winter_1971_(2).jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "reasoning": {
+        "heading": "La parte que no se ve",
+        "steps": [
+          "El Everest es el punto más alto sobre el nivel del mar, pero se apoya en una meseta que ya está a más de 4.000 metros.",
+          "El Mauna Kea nace en el fondo del Pacífico, a unos 6.000 metros de profundidad, y asoma otros 4.200.",
+          "En total pasa de los 10.200 metros y le saca 1.361 al Everest: más de cuatro torres Eiffel de ventaja."
+        ]
+      },
+      "calc": {
+        "intro": "Restamos la altura del Everest a la del volcán completo.",
+        "rows": [
+          {
+            "label": "Mauna Kea, de base a cima",
+            "value": "10.210 m",
+            "source": 1
+          },
+          {
+            "label": "Everest sobre el mar",
+            "value": "− 8.849 m",
+            "source": 1
+          }
+        ],
+        "result": "Metros de ventaja"
+      }
+    },
+    {
+      "id": "jornada-2026-12-23-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "historia",
+      "ambito": "mundial",
+      "tag": "Guerra exprés",
+      "title": "¿Cuántas veces cabe la guerra más corta de la historia en un partido de fútbol de 90 minutos?",
+      "detail": "El 27 de agosto de 1896, el Reino Unido y Zanzíbar se declararon la guerra después del desayuno. A media mañana ya había terminado.",
+      "unit": "veces",
+      "answer": 2.3684210526315788,
+      "math": "La guerra anglo-zanzibariana duró unos 38 minutos. 90 ÷ 38 = 2,4 veces.",
+      "referenceExpression": "90 ÷ 38",
+      "assumptions": "Las fuentes dan entre 38 y 45 minutos; usamos la cifra más citada. No contamos el descuento del partido.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Anglo-Zanzibar War",
+          "url": "https://en.wikipedia.org/wiki/Anglo-Zanzibar_War",
+          "fact": "El conflicto duró entre 38 y 45 minutos, la guerra más corta registrada."
+        }
+      ],
+      "reasoning": {
+        "heading": "Menos que una primera parte",
+        "steps": [
+          "Zanzíbar tenía un palacio de madera y un yate; enfrente había cinco barcos de guerra británicos.",
+          "No llegó ni a los 45 minutos de una primera parte, así que en un partido caben más de dos.",
+          "Con 38 minutos salen 2,4 veces: dos guerras completas y aún sobraría rato para la charla del entrenador."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos el partido entre lo que duró la guerra.",
+        "rows": [
+          {
+            "label": "Un partido de fútbol",
+            "value": "90 min"
+          },
+          {
+            "label": "Duración de la guerra",
+            "value": "÷ 38 min",
+            "source": 1
+          }
+        ],
+        "result": "Veces"
+      }
+    }
+  ]
+}
