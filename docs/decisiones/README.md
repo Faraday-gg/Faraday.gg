@@ -148,6 +148,7 @@ Registro de decisiones tomadas. Cada una en un archivo numerado `NNNN-titulo-bre
 | [0142](0142-mercado-rediseno.md) | Mercado rehecho para que se entienda a la primera: palabras fijas, cinco secciones, «Tú recibes», hojas de confirmar con el total a la vista y avisos que no mueven la página; probado con siete usuarios simulados | Prototipo para revisión | 2026-12-04 |
 | [0143](0143-anuncios-laterales.md) | Anuncios laterales tipo periódico con Google AdSense: no personalizados, solo en escritorio ancho, fuera de rondas y vistas inmersivas, sin anuncios para Plus; consentimiento con la CMP de Google | Implementada en modo simulado (AdSense sin activar) | 2026-12-02 |
 | [0144](0144-revision-local-y-workspaces.md) | Revisión local y espacios de trabajo en Orca | Aceptada | 2026-12-23 |
+| [0145](0145-jornadas-a-mano-hasta-marzo.md) | Jornadas escritas a mano hasta el 1 de marzo de 2027, con guiños navideños en diciembre; el último día sale de los archivos | Aceptada | 2026-12-25 |
 
 ## Plantilla
 

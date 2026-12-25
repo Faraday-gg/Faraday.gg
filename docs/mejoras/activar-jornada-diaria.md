@@ -2,10 +2,14 @@
 
 - **Estado:** pendiente
 - **Fecha:** 2026-11-10
-- **Responsable:** Luis (`borgesinmas`); el paso 5 lo hace Álvaro (`sistemavivacegroup`), porque el proyecto de Vercel está en su cuenta
+- **Responsable:** Luis (`borgesinmas`); el paso 5, quien administre el proyecto de Vercel en uso (desde el 21 de diciembre de 2026, Luis en `Avora`)
 - **Contexto:** [decisión 0017](../decisiones/0017-jornada-diaria-generada-con-openai.md) y PR #27, ya fusionada en `preprod`
 
-El código que crea cada noche, a las 00:01 de Madrid, la jornada de mañana con 3 preguntas nuevas escritas por OpenAI ya está en el repositorio, pero **no funciona hasta completar estos pasos**. Mientras falte alguno no se rompe nada: la web sigue con las preguntas del banco de plantillas, que se acaba el 14 de diciembre de 2026.
+El código que crea cada noche, a las 00:01 de Madrid, la jornada de mañana con 3 preguntas nuevas escritas por OpenAI ya está en el repositorio, pero **no funciona hasta completar estos pasos**. Mientras falte alguno no se rompe nada: la web sigue con las jornadas escritas a mano, que se acaban el **1 de marzo de 2027** ([decisión 0145](../decisiones/0145-jornadas-a-mano-hasta-marzo.md)). El 2 de marzo no habrá reto si para entonces no está activada o no se han escrito más.
+
+Ya pasó una vez: las jornadas a mano acababan el 14 de diciembre de 2026, esta lista seguía pendiente y la web se quedó sin reto nuevo desde el 15.
+
+Las fechas con jornada escrita a mano no se generan. Por eso, aunque se active antes de marzo, no creará jornadas ni «lunes de la comunidad» hasta el 2 de marzo.
 
 Nunca se escriben en el repositorio, en la bitácora ni en el chat de un agente la clave de OpenAI ni el secreto del cron.
 
@@ -32,7 +36,7 @@ Nunca se escriben en el repositorio, en la bitácora ni en el chat de un agente 
 - [ ] **4. Pasar `preprod` a `main`** (Luis)
   - PR `preprod` → `main` y merge, como siempre.
 
-- [ ] **5. Variables en Vercel** (Álvaro, a petición de Luis)
+- [ ] **5. Variables en Vercel** (quien administre el proyecto en uso)
   - Proyecto `faraday-gg` → *Settings → Environment Variables*, solo en **Production**: `OPENAI_API_KEY` (paso 1) y `CRON_SECRET` (paso 2). Opcional: `OPENAI_MODEL`.
   - Volver a desplegar producción: las variables nuevas solo llegan a los despliegues posteriores.
 
@@ -43,6 +47,7 @@ Nunca se escriben en el repositorio, en la bitácora ni en el chat de un agente 
     ```
 
 - [ ] **7. Aplicar la migración `20261110120000_jornadas_generadas`** (Luis, o un agente con su confirmación expresa)
+  - **Antes hay que corregirla:** la tarea programada llama a `https://faraday-gg.vercel.app`, que responde 402 desde que Vercel pausó esa cuenta. Tiene que llamar a la dirección de producción que esté en uso.
   - Admite `source = 'ia'` en `days`, activa `pg_cron` y `pg_net` y programa la tarea `generar-jornada` a las 00:01 de Madrid. Ver [base-de-datos.md](../base-de-datos.md).
   - Apuntarlo en la [bitácora](../bitacora/) y marcar la migración como aplicada en `base-de-datos.md`.
 
