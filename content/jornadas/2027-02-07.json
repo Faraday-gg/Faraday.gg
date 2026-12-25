@@ -1,0 +1,169 @@
+{
+  "id": "2027-02-07",
+  "name": "Domingo",
+  "theme": "Música, baile y lágrimas",
+  "questions": [
+    {
+      "id": "jornada-2027-02-07-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "espacio",
+      "ambito": "mundial",
+      "tag": "Con la música puesta",
+      "title": "El auto que Elon Musk lanzó al espacio en 2018 llevaba «Space Oddity» sonando sin parar. Si siguiera funcionando, ¿cuántas veces la habría puesto ya?",
+      "detail": "Va al volante un maniquí con traje de astronauta. La canción de David Bowie dura 5 minutos y 15 segundos.",
+      "unit": "veces",
+      "answer": 901851.4285714285,
+      "math": "Del 6 de febrero de 2018 a hoy van 3.288 días, 284 millones de segundos. Entre 315: unas 902.000 veces.",
+      "referenceExpression": "3288 × 86400 ÷ 315",
+      "assumptions": "Es un supuesto: la batería duró unas horas, y en el vacío nadie podría oírla.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Elon Musk's Tesla Roadster",
+          "url": "https://en.wikipedia.org/wiki/Elon_Musk%27s_Tesla_Roadster",
+          "fact": "El auto se lanzó el 6 de febrero de 2018 con «Space Oddity» sonando en bucle."
+        },
+        {
+          "title": "Wikipedia · Space Oddity",
+          "url": "https://en.wikipedia.org/wiki/Space_Oddity",
+          "fact": "La versión del álbum dura 5 minutos y 15 segundos."
+        }
+      ],
+      "reasoning": {
+        "heading": "El peor vecino del sistema solar",
+        "steps": [
+          "En una hora sonaría once veces y media. En un día, 274.",
+          "Un año son unas 100.000 repeticiones, y el auto lleva nueve dando vueltas al Sol.",
+          "Serían unas 902.000 veces. En 2028 llegaría al millón, y el maniquí seguiría sin cambiar de disco."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos el tiempo de viaje entre la canción.",
+        "rows": [
+          {
+            "label": "Días en el espacio",
+            "value": "3.288",
+            "source": 1
+          },
+          {
+            "label": "Segundos por día",
+            "value": "× 86.400"
+          },
+          {
+            "label": "Duración de la canción",
+            "value": "÷ 315 s",
+            "source": 2
+          }
+        ],
+        "result": "Repeticiones"
+      }
+    },
+    {
+      "id": "jornada-2027-02-07-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cultura",
+      "ambito": "latam",
+      "tag": "Que siga la diablada",
+      "title": "En el Carnaval de Oruro, en Bolivia, ¿cuántos bailarines arrancan el recorrido cada minuto?",
+      "detail": "Son 28.000 personas en procesión durante veinte horas, muchas con máscaras de diablo que pesan varios kilos. Y a 3.700 metros de altura.",
+      "unit": "bailarines",
+      "answer": 23.333333333333332,
+      "math": "28.000 bailarines entre 1.200 minutos: 23 por minuto.",
+      "referenceExpression": "28000 ÷ (20 × 60)",
+      "assumptions": "Suponemos que pasan a ritmo constante. Aparte van unos 10.000 músicos.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "UNESCO · Carnaval de Oruro",
+          "url": "https://ich.unesco.org/en/RL/carnival-of-oruro-00003",
+          "fact": "Participan más de 28.000 bailarines y 10.000 músicos en una procesión de veinte horas."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-02-07-2.jpg",
+        "alt": "Filas de bailarines con trajes y máscaras de colores desfilan por una calle en el Carnaval de Oruro",
+        "credit": "Consuelo Labra",
+        "url": "https://commons.wikimedia.org/wiki/File:CarnavalOruro4.JPG",
+        "license": "Public domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:CarnavalOruro4.JPG"
+      },
+      "reasoning": {
+        "heading": "Un río de máscaras",
+        "steps": [
+          "Veinte horas son 1.200 minutos sin que pare la música.",
+          "Con 20 por minuto saldrían 24.000 bailarines: faltan unos cuantos.",
+          "Son 23 cada minuto: dos equipos de fútbol y el árbitro. Vestidos de diablo, que al árbitro le pega."
+        ]
+      },
+      "calc": {
+        "intro": "Repartimos los bailarines entre los minutos.",
+        "rows": [
+          {
+            "label": "Bailarines",
+            "value": "28.000",
+            "source": 1
+          },
+          {
+            "label": "Horas de procesión",
+            "value": "÷ 20",
+            "source": 1
+          },
+          {
+            "label": "Minutos por hora",
+            "value": "÷ 60"
+          }
+        ],
+        "result": "Bailarines por minuto"
+      }
+    },
+    {
+      "id": "jornada-2027-02-07-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cuerpo",
+      "ambito": "mundial",
+      "tag": "Baño de lágrimas",
+      "title": "¿Cuántos años tardarías en llenar una bañera de 150 litros con tus lágrimas?",
+      "detail": "No hace falta que veas dramas: el ojo fabrica lágrimas todo el día, solo para no secarse. El desamor es un extra.",
+      "unit": "años",
+      "answer": 1.7647058823529411,
+      "math": "El cuerpo produce entre 57 y 114 litros al año, unos 85 de media. 150 ÷ 85 = 1,8 años.",
+      "referenceExpression": "150 ÷ 85",
+      "assumptions": "Casi todas se van por un tubito a la nariz sin que lo notes. Habría que ser muy hábil para recogerlas.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Academia Americana de Oftalmología · Facts about tears",
+          "url": "https://www.aao.org/eye-health/tips-prevention/facts-about-tears",
+          "fact": "Una persona produce entre 15 y 30 galones de lágrimas al año, de 57 a 114 litros."
+        }
+      ],
+      "reasoning": {
+        "heading": "Lloras más de lo que crees",
+        "steps": [
+          "Cada parpadeo reparte una capa finísima de lágrima por el ojo.",
+          "Al día son unos 230 mililitros, una taza. En un año, más de 80 litros.",
+          "La bañera se llena en 1,8 años. Está salada y tibia: como el mar, pero más triste."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos la bañera entre las lágrimas de un año.",
+        "rows": [
+          {
+            "label": "Una bañera",
+            "value": "150 L",
+            "assumed": true
+          },
+          {
+            "label": "Lágrimas al año",
+            "value": "÷ 85 L",
+            "source": 1
+          }
+        ],
+        "result": "Años de lágrimas"
+      }
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "id": "2027-01-10",
+  "name": "Domingo",
+  "theme": "Un chasquido, una tortilla y una canción",
+  "questions": [
+    {
+      "id": "jornada-2027-01-10-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "historia",
+      "ambito": "mundial",
+      "tag": "El chasquido de Thanos",
+      "title": "Si Thanos chasqueara los dedos y borrara a la mitad de la humanidad, ¿cuántos años atrás volvería la población del mundo?",
+      "detail": "En «Vengadores: Infinity War» parecía el fin de todo. Compara la mitad de la gente que somos hoy con la que había en otras épocas.",
+      "unit": "años",
+      "answer": 49,
+      "math": "La mitad de 8.216 millones son 4.108 millones, casi los mismos que en 1976 (4.136 millones). 2025 − 1976 = 49 años.",
+      "referenceExpression": "2025 − 1976",
+      "assumptions": "Comparamos con los datos anuales del Banco Mundial y tomamos el año más parecido.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Banco Mundial · Población mundial",
+          "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+          "fact": "La población mundial era de 8.216 millones en 2025 y de 4.136 millones en 1976."
+        }
+      ],
+      "reasoning": {
+        "heading": "La mitad de hoy fue el total de ayer",
+        "steps": [
+          "La mitad de la humanidad son unos 4.100 millones de personas. Suena a película de catástrofes.",
+          "Pero la población se ha duplicado en muy poco tiempo: en 1960 éramos solo 3.000 millones.",
+          "4.108 millones éramos hacia 1976, cuando ya existían los Rolling Stones y Rocky. Thanos solo ganaría 49 años."
+        ]
+      },
+      "calc": {
+        "intro": "Buscamos cuándo éramos la mitad y restamos.",
+        "rows": [
+          {
+            "label": "Año con datos más recientes",
+            "value": "2025",
+            "source": 1
+          },
+          {
+            "label": "Año con la mitad de gente",
+            "value": "− 1976",
+            "source": 1
+          }
+        ],
+        "result": "Años hacia atrás"
+      }
+    },
+    {
+      "id": "jornada-2027-01-10-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "comida",
+      "ambito": "espana",
+      "tag": "Con o sin cebolla",
+      "title": "¿Cuántas tortillas españolas de seis huevos salían con los huevos de la tortilla gigante de Vitoria de 2014?",
+      "detail": "Medía más de cinco metros de ancho y llevaba 26 kilos de cebolla, así que alguien ganó aquella discusión.",
+      "unit": "tortillas",
+      "answer": 2666.6666666666665,
+      "math": "Se usaron 16.000 huevos. 16.000 ÷ 6 = 2.667 tortillas.",
+      "referenceExpression": "16000 ÷ 6",
+      "assumptions": "Tortilla de huevo y papa cocinada el 2 de agosto de 2014. Guinness no llegó a darle el récord por un problema con las condiciones.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Turespaña · Vitoria-Gasteiz, la tortilla más grande",
+          "url": "https://socialnewsroom.spain.info/vitoria-gasteiz-obtains-the-record-of-the-worlds-largest-tortilla/",
+          "fact": "La tortilla llevó 16.000 huevos, 1.600 kg de papas, 150 litros de aceite y 26 kg de cebolla."
+        },
+        {
+          "title": "The Irish Times · Five-metre omelette",
+          "url": "https://www.irishtimes.com/news/world/europe/spanish-mayor-refusing-to-pay-for-five-metre-omelette-1.2204056",
+          "fact": "Guinness no reconoció el récord de la tortilla de cinco metros."
+        }
+      ],
+      "reasoning": {
+        "heading": "Una sartén de cinco metros",
+        "steps": [
+          "Una tortilla para cuatro personas lleva unos seis huevos.",
+          "Con 6.000 huevos salen mil tortillas. En Vitoria usaron más del doble.",
+          "Los 16.000 dan para 2.667 tortillas, más de 10.000 raciones. Lo difícil no fue el huevo: fue darle la vuelta."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos los huevos entre los de una tortilla normal.",
+        "rows": [
+          {
+            "label": "Huevos de la tortilla gigante",
+            "value": "16.000",
+            "source": 1
+          },
+          {
+            "label": "Huevos por tortilla",
+            "value": "÷ 6",
+            "assumed": true
+          }
+        ],
+        "result": "Tortillas normales"
+      }
+    },
+    {
+      "id": "jornada-2027-01-10-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "espacio",
+      "ambito": "mundial",
+      "tag": "Mamma mia, qué velocidad",
+      "title": "¿Cuántos kilómetros recorre la Estación Espacial Internacional mientras suena «Bohemian Rhapsody» de Queen?",
+      "detail": "Un astronauta podría empezar el «Mamaaa» sobre Portugal. La pregunta es dónde lo pilla la parte de los gritos.",
+      "unit": "km",
+      "answer": 2761.1111111111113,
+      "math": "La estación va a unos 28.000 km/h. La canción dura 5:55, es decir, 355 segundos: 2.761 km.",
+      "referenceExpression": "28000 × 355 ÷ 3600",
+      "assumptions": "Versión original de 5 minutos y 55 segundos. La velocidad es la media en órbita, redondeada.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · International Space Station",
+          "url": "https://en.wikipedia.org/wiki/International_Space_Station",
+          "fact": "La estación da la vuelta a la Tierra a unos 28.000 km/h, a unos 400 km de altura."
+        },
+        {
+          "title": "Wikipedia · Bohemian Rhapsody",
+          "url": "https://en.wikipedia.org/wiki/Bohemian_Rhapsody",
+          "fact": "La canción dura 5 minutos y 55 segundos."
+        }
+      ],
+      "reasoning": {
+        "heading": "Ópera en órbita",
+        "steps": [
+          "La estación recorre casi 8 kilómetros cada segundo: cruza una ciudad en lo que dura un parpadeo lento.",
+          "En un minuto hace unos 470 km. La canción dura casi seis minutos.",
+          "Son 2.761 km: si empieza en Lisboa, la guitarra final la pilla sobre Polonia."
+        ]
+      },
+      "calc": {
+        "intro": "Multiplicamos la velocidad por lo que dura la canción.",
+        "rows": [
+          {
+            "label": "Velocidad de la estación",
+            "value": "28.000 km/h",
+            "source": 1
+          },
+          {
+            "label": "Duración de la canción",
+            "value": "× 355 s",
+            "source": 2
+          },
+          {
+            "label": "Segundos de una hora",
+            "value": "÷ 3.600"
+          }
+        ],
+        "result": "Kilómetros por canción"
+      }
+    }
+  ]
+}

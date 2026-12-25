@@ -1,0 +1,162 @@
+{
+  "id": "2027-02-22",
+  "name": "Lunes",
+  "theme": "Dinosaurios, mamuts y vapor",
+  "questions": [
+    {
+      "id": "jornada-2027-02-22-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cultura",
+      "ambito": "mundial",
+      "tag": "¿Y los dinosaurios?",
+      "title": "De cada 100 minutos de «Parque Jurásico», la de 1993, ¿en cuántos salen dinosaurios?",
+      "detail": "La película dura 127 minutos. Spielberg los enseña mucho menos de lo que recuerdas: el resto es barro, lluvia y gente gritando.",
+      "unit": "minutos",
+      "answer": 11.811023622047244,
+      "math": "Salen en 15 de los 127 minutos: 11,8 de cada 100.",
+      "referenceExpression": "15 ÷ 127 × 100",
+      "assumptions": "Sumamos los muñecos mecánicos y los digitales.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Jurassic Park (película)",
+          "url": "https://en.wikipedia.org/wiki/Jurassic_Park_(film)",
+          "fact": "De los 127 minutos de película, los dinosaurios aparecen en 15: nueve con muñecos mecánicos y seis con efectos digitales."
+        }
+      ],
+      "reasoning": {
+        "heading": "El truco de enseñar poco",
+        "steps": [
+          "En tu memoria el tiranosaurio está en todas partes. En realidad, hace cameos.",
+          "La décima parte de 127 serían 12,7 minutos. Salen 15, un poquito más.",
+          "Son 11,8 minutos de cada 100. El vaso de agua que tiembla da más miedo que cualquier dinosaurio."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos el tiempo con dinosaurios entre el total.",
+        "rows": [
+          {
+            "label": "Minutos con dinosaurios",
+            "value": "15",
+            "source": 1
+          },
+          {
+            "label": "Duración de la película",
+            "value": "÷ 127",
+            "source": 1
+          },
+          {
+            "label": "De cada 100",
+            "value": "× 100"
+          }
+        ],
+        "result": "Minutos con dinosaurios"
+      }
+    },
+    {
+      "id": "jornada-2027-02-22-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "historia",
+      "ambito": "mundial",
+      "tag": "Vecinos en el calendario",
+      "title": "Cuando se levantó la Gran Pirámide de Giza todavía quedaban mamuts vivos. ¿Cuántos años más aguantaron?",
+      "detail": "Los últimos vivían en la isla de Wrangel, al norte de Siberia. No, no ayudaron a cargar piedras.",
+      "unit": "años",
+      "answer": 560,
+      "math": "La pirámide es de hacia 2560 a. C. y los últimos mamuts desaparecieron hacia 2000 a. C.: unos 560 años después.",
+      "referenceExpression": "2560 − 2000",
+      "assumptions": "Las dos fechas son aproximadas. La de los mamuts sale de huesos de hace unos 4.000 años.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Woolly mammoth",
+          "url": "https://en.wikipedia.org/wiki/Woolly_mammoth",
+          "fact": "Los últimos mamuts lanudos vivieron en la isla de Wrangel hasta hace unos 4.000 años."
+        },
+        {
+          "title": "Wikipedia · Great Pyramid of Giza",
+          "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+          "fact": "La Gran Pirámide se construyó hacia el año 2560 a. C. y pesa unos 6 millones de toneladas."
+        }
+      ],
+      "reasoning": {
+        "heading": "Faraones y mamuts, a la vez",
+        "steps": [
+          "Imaginamos a los mamuts con los hombres de las cavernas. La mayoría sí, pero unos cuantos se quedaron aislados en una isla.",
+          "Hace 4.000 años es más o menos el año 2000 antes de Cristo.",
+          "Convivieron con la pirámide unos 560 años: más de lo que nos separa de Colón. Nadie avisó al faraón."
+        ]
+      },
+      "calc": {
+        "intro": "Restamos las dos fechas antes de Cristo.",
+        "rows": [
+          {
+            "label": "Gran Pirámide",
+            "value": "2560 a. C.",
+            "source": 2
+          },
+          {
+            "label": "Últimos mamuts",
+            "value": "− 2000 a. C.",
+            "source": 1
+          }
+        ],
+        "result": "Años de convivencia"
+      }
+    },
+    {
+      "id": "jornada-2027-02-22-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "lugares",
+      "ambito": "mundial",
+      "tag": "Hazme sitio",
+      "title": "Si todos los finlandeses entraran a la sauna a la vez, ¿cuántas personas habría en cada una?",
+      "detail": "En Finlandia hay saunas en casas, oficinas, barcos y hasta en el Parlamento. Se entra sin ropa y se habla poco.",
+      "unit": "personas",
+      "answer": 2.825,
+      "math": "5,65 millones de habitantes ÷ 2 millones de saunas = 2,8 personas.",
+      "referenceExpression": "5650000 ÷ 2000000",
+      "assumptions": "Usamos la cifra oficial más baja. La Sociedad Finlandesa de la Sauna cree que puede haber hasta 3,2 millones.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Sauna",
+          "url": "https://en.wikipedia.org/wiki/Sauna",
+          "fact": "En Finlandia hay al menos 2 millones de saunas, según los registros oficiales."
+        },
+        {
+          "title": "Wikipedia · Finland",
+          "url": "https://en.wikipedia.org/wiki/Finland",
+          "fact": "El país tiene unos 5,65 millones de habitantes."
+        }
+      ],
+      "reasoning": {
+        "heading": "Más saunas que familias",
+        "steps": [
+          "Un hogar finlandés tiene, de media, dos personas. Salen más de dos saunas por cada tres casas.",
+          "Con una sauna por persona harían falta más de cinco millones. Hay dos.",
+          "Tocan a 2,8 personas por sauna: cabe todo el país y sobra banco. Muy pocos países pueden decirlo."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos los habitantes entre las saunas.",
+        "rows": [
+          {
+            "label": "Habitantes",
+            "value": "5.650.000",
+            "source": 2
+          },
+          {
+            "label": "Saunas",
+            "value": "÷ 2.000.000",
+            "source": 1
+          }
+        ],
+        "result": "Personas por sauna"
+      }
+    }
+  ]
+}

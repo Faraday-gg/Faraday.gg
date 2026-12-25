@@ -1,0 +1,169 @@
+{
+  "id": "2027-01-15",
+  "name": "Viernes",
+  "theme": "Piedras lunares, gases y una apuesta",
+  "questions": [
+    {
+      "id": "jornada-2027-01-15-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "espacio",
+      "ambito": "mundial",
+      "tag": "Exceso de equipaje",
+      "title": "Si los astronautas del programa Apolo hubieran facturado sus rocas lunares, ¿cuántas maletas de 23 kilos habrían necesitado?",
+      "detail": "Seis misiones trajeron piedras y polvo de la Luna. A 60 dólares por maleta de más, la NASA se lo habría pensado.",
+      "unit": "maletas",
+      "answer": 16.565217391304348,
+      "math": "Trajeron 381 kg de muestras. 381 ÷ 23 = 16,6: hacen falta 17 maletas.",
+      "referenceExpression": "381 ÷ 23",
+      "assumptions": "Peso en la Tierra. En la Luna, donde las recogieron, pesaban seis veces menos.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Moon rock",
+          "url": "https://en.wikipedia.org/wiki/Moon_rock",
+          "fact": "Las seis misiones Apolo que aterrizaron trajeron 2.200 muestras que pesaban 381 kg."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-01-15-1.jpg",
+        "alt": "Rocas traídas de la Luna dentro de una vitrina de laboratorio con ventanas redondas",
+        "credit": "Pharmattila",
+        "url": "https://commons.wikimedia.org/wiki/File:Moon_rocks_1.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "reasoning": {
+        "heading": "Un recuerdo muy caro",
+        "steps": [
+          "Cada misión trajo más que la anterior: la primera, 22 kilos; la última, 110.",
+          "Sumando las seis salen casi 400 kilos, y cada maleta admite 23.",
+          "Son 16,6 maletas. Cincuenta años después, parte de ese equipaje sigue sin abrir, guardado a propósito para el futuro."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos el peso de las rocas entre una maleta.",
+        "rows": [
+          {
+            "label": "Muestras de la Luna",
+            "value": "381 kg",
+            "source": 1
+          },
+          {
+            "label": "Una maleta facturada",
+            "value": "÷ 23 kg",
+            "assumed": true
+          }
+        ],
+        "result": "Maletas"
+      }
+    },
+    {
+      "id": "jornada-2027-01-15-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cuerpo",
+      "ambito": "mundial",
+      "tag": "Nadie ha sido",
+      "title": "¿Cuántos gases se le escapan a una persona a lo largo de 80 años de vida?",
+      "detail": "Todo el mundo lo hace y nadie lo reconoce. Los médicos lo han contado y es mucho más normal de lo que admites en público.",
+      "unit": "gases",
+      "answer": 321200,
+      "math": "Lo habitual es de 8 a 14 veces al día, unas 11 de media. 11 × 365 × 80 = 321.200.",
+      "referenceExpression": "11 × 365 × 80",
+      "assumptions": "Usamos el centro del rango normal que dan los médicos. Hasta 25 al día se considera corriente.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "NIDDK · Symptoms & causes of gas in the digestive tract",
+          "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/gas-digestive-tract/symptoms-causes",
+          "fact": "Las personas expulsan gases unas 8 a 14 veces al día, y hasta 25 se considera normal."
+        }
+      ],
+      "reasoning": {
+        "heading": "La estadística más silenciosa",
+        "steps": [
+          "La mitad ocurre sin que te enteres, sobre todo mientras duermes.",
+          "A unas diez veces al día son 3.650 al año; en 80 años, casi 300.000.",
+          "Con 11 salen 321.200. El perro tiene fama de culpable, pero las matemáticas te señalan a ti."
+        ]
+      },
+      "calc": {
+        "intro": "Multiplicamos los de un día por los días de una vida.",
+        "rows": [
+          {
+            "label": "Veces al día",
+            "value": "11",
+            "source": 1
+          },
+          {
+            "label": "Días del año",
+            "value": "× 365"
+          },
+          {
+            "label": "Años de vida",
+            "value": "× 80",
+            "assumed": true
+          }
+        ],
+        "result": "Gases en una vida"
+      }
+    },
+    {
+      "id": "jornada-2027-01-15-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "transporte",
+      "ambito": "mundial",
+      "tag": "Phileas Fogg sin prisa",
+      "title": "Para dar la vuelta al mundo en 80 días sin parar ni de noche, ¿a cuántos km/h hay que ir?",
+      "detail": "El personaje de Julio Verne usó trenes, barcos, un trineo y un elefante. Calcula la velocidad media por el ecuador.",
+      "unit": "km/h",
+      "answer": 20.872395833333332,
+      "math": "40.075 km en 80 días de 24 horas, 1.920 horas: 20,9 km/h.",
+      "referenceExpression": "40075 ÷ (80 × 24)",
+      "assumptions": "Vuelta por el ecuador en línea recta. Fogg siguió una ruta más corta por el hemisferio norte, pero con esperas.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Around the World in Eighty Days",
+          "url": "https://en.wikipedia.org/wiki/Around_the_World_in_Eighty_Days",
+          "fact": "Phileas Fogg apuesta que puede dar la vuelta al mundo en 80 días."
+        },
+        {
+          "title": "Wikipedia · Earth",
+          "url": "https://en.wikipedia.org/wiki/Earth",
+          "fact": "La circunferencia de la Tierra por el ecuador es de unos 40.075 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "La vuelta al mundo en bicicleta",
+        "steps": [
+          "En 1873 parecía una locura: 80 días para 40.000 kilómetros, 500 kilómetros cada día.",
+          "Pero un día tiene 24 horas, y 500 entre 24 son poco más de 20.",
+          "Salen 20,9 km/h, la velocidad de una bicicleta tranquila. El truco no es correr: es no parar nunca."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos la distancia entre las horas del viaje.",
+        "rows": [
+          {
+            "label": "Vuelta a la Tierra",
+            "value": "40.075 km",
+            "source": 2
+          },
+          {
+            "label": "Días de la apuesta",
+            "value": "÷ 80",
+            "source": 1
+          },
+          {
+            "label": "Horas de un día",
+            "value": "÷ 24"
+          }
+        ],
+        "result": "Velocidad media"
+      }
+    }
+  ]
+}

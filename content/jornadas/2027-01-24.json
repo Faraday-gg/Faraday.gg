@@ -1,0 +1,187 @@
+{
+  "id": "2027-01-24",
+  "name": "Domingo",
+  "theme": "Volcanes, brochas y pelotitas",
+  "questions": [
+    {
+      "id": "jornada-2027-01-24-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "naturaleza",
+      "ambito": "latam",
+      "tag": "Sorpresa en el maizal",
+      "title": "En 1943 le nació un volcán en el campo a un agricultor mexicano. Durante su primer año, ¿cuántos centímetros crecía al día?",
+      "detail": "Dionisio Pulido vio abrirse la tierra mientras preparaba la siembra. El Paricutín pasó de grieta a montaña de 305 metros en doce meses.",
+      "unit": "cm",
+      "answer": 83.56164383561644,
+      "math": "305 metros en un año son 30.500 cm. Entre 365 días: 84 cm al día.",
+      "referenceExpression": "305 × 100 ÷ 365",
+      "assumptions": "Es una media: el primer día creció decenas de metros y luego fue frenando. Otras fuentes dan 336 metros en ese año.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Smithsonian · Parícutin",
+          "url": "https://naturalhistory.si.edu/node/9458",
+          "fact": "El volcán creció más de 305 metros en su primer año."
+        },
+        {
+          "title": "Wikipedia · Parícutin",
+          "url": "https://en.wikipedia.org/wiki/Par%C3%ADcutin",
+          "fact": "Surgió de repente en 1943 en el campo de maíz de Dionisio Pulido, en Michoacán."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-01-24-1.jpg",
+        "alt": "La torre de la iglesia de San Juan Parangaricutiro asoma sobre el campo de lava negra del Paricutín",
+        "credit": "LBM1948",
+        "url": "https://commons.wikimedia.org/wiki/File:San_Juan_Parangaricutiro,_vistas_4.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "reasoning": {
+        "heading": "El vecino que crece demasiado",
+        "steps": [
+          "Un volcán normal tarda miles de años en formarse. Este tenía prisa.",
+          "300 metros en un año es casi un metro cada día.",
+          "La media da 84 centímetros diarios: lo que un niño tarda nueve años en crecer, el volcán lo hacía en un día."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos los metros a centímetros y repartimos por días.",
+        "rows": [
+          {
+            "label": "Altura en un año",
+            "value": "305 m",
+            "source": 1
+          },
+          {
+            "label": "Centímetros por metro",
+            "value": "× 100"
+          },
+          {
+            "label": "Días del año",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Centímetros al día"
+      }
+    },
+    {
+      "id": "jornada-2027-01-24-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "arquitectura",
+      "ambito": "mundial",
+      "tag": "Otra mano más",
+      "title": "Contando todas las veces que se ha pintado la torre Eiffel, ¿cuántos elefantes de 6 toneladas pesa la pintura usada?",
+      "detail": "Se repinta cada siete años más o menos, a mano y con brocha. Ha sido roja, amarilla y marrón.",
+      "unit": "elefantes",
+      "answer": 200,
+      "math": "Se ha pintado 20 veces con unas 60 toneladas cada vez: 1.200 toneladas, 200 elefantes.",
+      "referenceExpression": "20 × 60 ÷ 6",
+      "assumptions": "Suponemos 60 toneladas en todas las campañas. La mayor parte de la pintura vieja se ha ido con la lluvia y el viento.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Torre Eiffel · Painting the Eiffel Tower",
+          "url": "https://www.toureiffel.paris/en/the-monument/painting-eiffel-tower",
+          "fact": "La torre se ha repintado 20 veces en 136 años, una cada siete años de media."
+        },
+        {
+          "title": "France.fr · Eiffel Tower anecdotes",
+          "url": "https://www.france.fr/en/article/9-anecdotes-revealing-all-you-need-to-know-about-the-eiffel-tower/",
+          "fact": "La torre lleva 7.300 toneladas de hierro y 60 toneladas de pintura."
+        }
+      ],
+      "reasoning": {
+        "heading": "Una torre con muchas capas",
+        "steps": [
+          "En cada mano de pintura se gastan 60 toneladas: diez elefantes.",
+          "Con una cada siete años, en más de 130 años salen unas 20 manos.",
+          "En total, 200 elefantes de pintura. Nadie sabe de qué color la pondrán la próxima vez, pero alguien se quejará."
+        ]
+      },
+      "calc": {
+        "intro": "Multiplicamos las campañas por la pintura y dividimos.",
+        "rows": [
+          {
+            "label": "Veces que se ha pintado",
+            "value": "20",
+            "source": 1
+          },
+          {
+            "label": "Pintura por campaña",
+            "value": "× 60 t",
+            "source": 2
+          },
+          {
+            "label": "Un elefante",
+            "value": "÷ 6 t",
+            "assumed": true
+          }
+        ],
+        "result": "Elefantes de pintura"
+      }
+    },
+    {
+      "id": "jornada-2027-01-24-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "transporte",
+      "ambito": "mundial",
+      "tag": "Plan absurdo, cuentas serias",
+      "title": "¿Cuántos millones de pelotas de ping-pong harían falta para sacar a flote el Titanic?",
+      "detail": "En un cómic de 1949, el Pato Donald reflotó un barco llenándolo de pelotitas. Vamos a hacerlo a lo grande.",
+      "unit": "millones de pelotas",
+      "answer": 1698.3766233766235,
+      "math": "El Titanic pesaba 52.310 toneladas. Cada pelota levanta 33,5 − 2,7 = 30,8 gramos: unos 1.700 millones de pelotas.",
+      "referenceExpression": "52310 × 1000000 ÷ (33,5 − 2,7) ÷ 1000000",
+      "assumptions": "Suponemos que aguantan la presión, y no es así: a casi 4 km de profundidad se aplastarían. El acero sumergido, además, pesa algo menos.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Titanic",
+          "url": "https://en.wikipedia.org/wiki/Titanic",
+          "fact": "El barco desplazaba 52.310 toneladas."
+        },
+        {
+          "title": "Wikipedia · Table tennis",
+          "url": "https://en.wikipedia.org/wiki/Table_tennis",
+          "fact": "La pelota mide 40 mm de diámetro y pesa 2,7 gramos."
+        }
+      ],
+      "reasoning": {
+        "heading": "Empuje de bolsillo",
+        "steps": [
+          "Una pelota de 40 milímetros desplaza 33,5 gramos de agua y pesa solo 2,7. La diferencia es lo que empuja hacia arriba.",
+          "Son unos 31 gramos por pelota: para levantar una tonelada hacen falta más de 32.000.",
+          "Para 52.310 toneladas, unos 1.700 millones. Harían falta varios Titanics solo para llevarlas."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos el peso del barco entre lo que levanta una pelota.",
+        "rows": [
+          {
+            "label": "Peso del Titanic",
+            "value": "52.310 t",
+            "source": 1
+          },
+          {
+            "label": "Agua que desplaza una pelota",
+            "value": "33,5 g"
+          },
+          {
+            "label": "Peso de la pelota",
+            "value": "− 2,7 g",
+            "source": 2
+          },
+          {
+            "label": "Empuje de una pelota",
+            "value": "÷ 30,8 g"
+          }
+        ],
+        "result": "Millones de pelotas"
+      }
+    }
+  ]
+}

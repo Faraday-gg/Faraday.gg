@@ -1,0 +1,153 @@
+{
+  "id": "2027-02-17",
+  "name": "Miércoles",
+  "theme": "Cartas, tortillas y paciencia",
+  "questions": [
+    {
+      "id": "jornada-2027-02-17-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "tecnologia",
+      "ambito": "mundial",
+      "tag": "Nintendo antes de Nintendo",
+      "title": "¿Cuántos años llevaba existiendo Nintendo cuando salió a la venta la Game Boy?",
+      "detail": "Antes de Mario fabricó de todo: arroz instantáneo, juguetes y, según dicen, hasta tuvo hoteles. Empezó con las cartas.",
+      "unit": "años",
+      "answer": 100,
+      "math": "Nintendo se fundó en 1889 y la Game Boy salió en 1989: 100 años.",
+      "referenceExpression": "1989 − 1889",
+      "assumptions": "Fechas de Japón. La consola llegó allí el 21 de abril de 1989.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Nintendo",
+          "url": "https://en.wikipedia.org/wiki/Nintendo",
+          "fact": "Se fundó en 1889 en Kioto para fabricar cartas de la baraja japonesa."
+        },
+        {
+          "title": "Wikipedia · Game Boy",
+          "url": "https://en.wikipedia.org/wiki/Game_Boy",
+          "fact": "Salió a la venta en Japón el 21 de abril de 1989."
+        }
+      ],
+      "reasoning": {
+        "heading": "Una empresa del siglo XIX",
+        "steps": [
+          "Cuando nació Nintendo, la torre Eiffel acababa de abrir y Van Gogh todavía pintaba.",
+          "Sus primeros juegos eran cartas japonesas hechas a mano, y todavía las vende.",
+          "La Game Boy llegó 100 años después, justos. Mario es de 1981: un recién llegado."
+        ]
+      },
+      "calc": {
+        "intro": "Restamos las dos fechas.",
+        "rows": [
+          {
+            "label": "Sale la Game Boy",
+            "value": "1989",
+            "source": 2
+          },
+          {
+            "label": "Se funda Nintendo",
+            "value": "− 1889",
+            "source": 1
+          }
+        ],
+        "result": "Años de empresa"
+      }
+    },
+    {
+      "id": "jornada-2027-02-17-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "comida",
+      "ambito": "latam",
+      "tag": "Otra docena, por favor",
+      "title": "¿Cuántas tortillas de maíz come al año una persona en México?",
+      "detail": "Acompañan al desayuno, a la comida y a la cena. Y si no hay cuchara, también hacen de cuchara.",
+      "unit": "tortillas",
+      "answer": 2350,
+      "math": "65,8 kg por persona al año. Con tortillas de 28 g: 2.350.",
+      "referenceExpression": "65800 ÷ 28",
+      "assumptions": "Consumo medio según las autoridades mexicanas. Los 28 g corresponden a una tortilla de tortillería.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Crónica · Consumo de tortilla de maíz",
+          "url": "https://www.cronica.com.mx/negocios/2026/04/06/recomiendan-consumir-tortilla-de-maiz-imss-y-profeco-la-respaldan/",
+          "fact": "El consumo por persona en México es de 65,8 kg de tortilla de maíz al año."
+        }
+      ],
+      "reasoning": {
+        "heading": "El peso de una persona en tortillas",
+        "steps": [
+          "En un kilo entran unas 35 tortillas.",
+          "65 kilos al año es más o menos lo que pesa una persona adulta: te comes a ti mismo en maíz.",
+          "Son 2.350 al año, seis o siete al día. Y siempre se queda corta la última salsa."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos el consumo entre el peso de una.",
+        "rows": [
+          {
+            "label": "Tortilla al año",
+            "value": "65.800 g",
+            "source": 1
+          },
+          {
+            "label": "Una tortilla",
+            "value": "÷ 28 g",
+            "assumed": true
+          }
+        ],
+        "result": "Tortillas al año"
+      }
+    },
+    {
+      "id": "jornada-2027-02-17-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "deportes",
+      "ambito": "mundial",
+      "tag": "¿Quién se cansa antes?",
+      "title": "En el punto más largo de la historia del tenis, ¿cuántas veces por minuto pasó la pelota por encima de la red?",
+      "detail": "Fue en 1984, entre las estadounidenses Vicki Nelson y Jean Hepner: 643 golpes en 29 minutos. Un solo punto.",
+      "unit": "golpes",
+      "answer": 22.17241379310345,
+      "math": "643 golpes entre 29 minutos: 22,2 por minuto.",
+      "referenceExpression": "643 ÷ 29",
+      "assumptions": "Contamos que todos los golpes pasaron la red menos el último, así que da igual uno arriba o abajo.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Vicki Nelson",
+          "url": "https://en.wikipedia.org/wiki/Vicki_Nelson",
+          "fact": "Su partido contra Jean Hepner tuvo un punto de 643 golpes y 29 minutos, el más largo registrado."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un punto de media hora",
+        "steps": [
+          "Un punto normal dura menos de diez segundos y tiene cuatro o cinco golpes.",
+          "Con 20 golpes por minuto, en 29 minutos serían 580. Hubo algunos más.",
+          "22,2 por minuto, uno cada 2,7 segundos. Al terminar, Nelson se fue al suelo con calambres. Y había ganado el punto."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos los golpes entre los minutos.",
+        "rows": [
+          {
+            "label": "Golpes del punto",
+            "value": "643",
+            "source": 1
+          },
+          {
+            "label": "Duración",
+            "value": "÷ 29 min",
+            "source": 1
+          }
+        ],
+        "result": "Golpes por minuto"
+      }
+    }
+  ]
+}

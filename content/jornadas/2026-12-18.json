@@ -1,0 +1,160 @@
+{
+  "id": "2026-12-18",
+  "name": "Viernes",
+  "theme": "Candados, melenas y panetones",
+  "questions": [
+    {
+      "id": "jornada-2026-12-18-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "tecnologia",
+      "ambito": "mundial",
+      "tag": "Maleta rebelde",
+      "title": "Has olvidado la clave de 4 cifras de tu maleta. Probando una cada 5 segundos, ¿cuántas horas tardarías en probarlas todas?",
+      "detail": "Empiezas en 0000 y terminas en 9999. Lo peor sería que fuera la última.",
+      "unit": "horas",
+      "answer": 13.88888888888889,
+      "math": "De 0000 a 9999 hay 10.000 combinaciones. A 5 segundos cada una son 50.000 segundos: unas 13,9 horas.",
+      "referenceExpression": "10000 × 5 ÷ 3600",
+      "assumptions": "Suponemos cuatro ruedas con cifras del 0 al 9 y un ritmo constante, sin descansos para llorar.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Personal identification number",
+          "url": "https://en.wikipedia.org/wiki/Personal_identification_number",
+          "fact": "Una clave de cuatro cifras, de 0000 a 9999, tiene 10.000 combinaciones posibles."
+        }
+      ],
+      "reasoning": {
+        "heading": "Contar claves sin escribirlas",
+        "steps": [
+          "Cada rueda tiene 10 cifras y hay 4 ruedas: 10 × 10 × 10 × 10 = 10.000 claves.",
+          "A 5 segundos por clave, un minuto da para 12 y una hora para 720.",
+          "10.000 claves entre 720 por hora son casi 14 horas. De media la encontrarías a mitad de camino, en unas 7."
+        ]
+      },
+      "calc": {
+        "intro": "Multiplicamos las claves por el tiempo de cada intento.",
+        "rows": [
+          {
+            "label": "Claves de 4 cifras",
+            "value": "10.000",
+            "source": 1
+          },
+          {
+            "label": "Tiempo por intento",
+            "value": "× 5 s",
+            "assumed": true
+          },
+          {
+            "label": "Segundos de una hora",
+            "value": "÷ 3.600"
+          }
+        ],
+        "result": "Horas probando"
+      }
+    },
+    {
+      "id": "jornada-2026-12-18-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cuerpo",
+      "ambito": "mundial",
+      "tag": "Melena de torre",
+      "title": "¿Cuántos años sin cortarse el pelo necesitaría una persona real para tener la melena de Rapunzel?",
+      "detail": "En la película «Enredados», Disney le puso 21 metros de pelo. En el cuento tiene 18 años, así que algo no cuadra.",
+      "unit": "años",
+      "answer": 177.83333333333334,
+      "math": "70 pies son 21,34 m. El pelo crece cerca de 1 cm al mes, 0,12 m al año. 21,34 ÷ 0,12 = 178 años.",
+      "referenceExpression": "21,34 ÷ 0,12",
+      "assumptions": "Suponemos que el pelo no se cae ni se rompe. En la vida real, cada cabello se cae a los pocos años y rara vez pasa de un metro.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Disney Animation · Simulating Rapunzel's Hair",
+          "url": "https://www.disneyanimation.com/publications/simulating-rapunzels-hair-in-disneys-tangled",
+          "fact": "El equipo simuló 70 pies de cabello para Rapunzel."
+        },
+        {
+          "title": "Wikipedia · Hair",
+          "url": "https://en.wikipedia.org/wiki/Hair",
+          "fact": "El cabello crece de media alrededor de 1 cm al mes."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un centímetro al mes, sin prisa",
+        "steps": [
+          "El pelo parece crecer rápido cuando el flequillo tapa los ojos, pero avanza solo un centímetro al mes.",
+          "Son 12 cm al año: en diez años, poco más de un metro. Para 20 metros harán falta más de 150 años.",
+          "Con 21,34 m salen 178 años: el príncipe tendría que esperar unas siete generaciones al pie de la torre."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos el largo de la melena entre lo que crece en un año.",
+        "rows": [
+          {
+            "label": "Pelo de Rapunzel",
+            "value": "21,34 m",
+            "source": 1
+          },
+          {
+            "label": "Crecimiento al año",
+            "value": "÷ 0,12 m",
+            "source": 2
+          }
+        ],
+        "result": "Años sin tijeras"
+      }
+    },
+    {
+      "id": "jornada-2026-12-18-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "comida",
+      "ambito": "latam",
+      "tag": "Reino del panetón",
+      "title": "¿Cuántos panetones por segundo se comen en Perú durante el mes de diciembre?",
+      "detail": "Perú es uno de los países más fanáticos de este pan dulce con pasas y fruta confitada. Con chocolate caliente, aunque allí sea verano.",
+      "unit": "panetones/s",
+      "answer": 11.947431302270013,
+      "math": "Unos 32 millones de panetones en los 31 días de diciembre son 1.032.000 al día: 12 por segundo.",
+      "referenceExpression": "32000000 ÷ 31 ÷ 86400",
+      "assumptions": "El sector calcula entre 28 y 36 millones en diciembre; usamos el punto medio y repartimos el consumo por igual todos los días.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Andina · El panetón, rey de la Navidad en Perú",
+          "url": "https://andina.pe/agencia/noticia-rey-de-navidad-peru-paneton-se-reinventa-formulas-maiz-morado-o-quinua-1104527.aspx",
+          "fact": "Se prevé un consumo de entre 28 y 36 millones de panetones solo en diciembre, aproximadamente uno por persona."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un panetón por peruano",
+        "steps": [
+          "La cuenta que hace el sector es fácil de recordar: más o menos un panetón por habitante, y en Perú viven más de 30 millones de personas.",
+          "30 millones en 30 días son un millón al día; entre 86.400 segundos, unos 12 por segundo.",
+          "Con 32 millones salen 11,9. En lo que tardas en leer esta frase han caído unos sesenta."
+        ]
+      },
+      "calc": {
+        "intro": "Repartimos los panetones del mes entre sus segundos.",
+        "rows": [
+          {
+            "label": "Panetones en diciembre",
+            "value": "32.000.000",
+            "source": 1
+          },
+          {
+            "label": "Días de diciembre",
+            "value": "÷ 31"
+          },
+          {
+            "label": "Segundos de un día",
+            "value": "÷ 86.400"
+          }
+        ],
+        "result": "Panetones por segundo"
+      }
+    }
+  ]
+}

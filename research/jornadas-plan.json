@@ -752,5 +752,2007 @@
         "photo": true
       }
     ]
+  },
+  {
+    "date": "2026-12-15",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "espana",
+        "category": "lugares",
+        "idea": "¿Cuántas luces de Navidad le tocan a cada habitante de Vigo?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "naturaleza",
+        "idea": "Si dos equipos de pulpos jugaran un partido de fútbol, con un pulpo de árbitro, ¿cuántos corazones latirían en la cancha?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "cultura",
+        "idea": "¿Cuántos minutos más dura la película «Titanic» que el hundimiento real del barco?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2026-12-16",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "espacio",
+        "idea": "¿Cuántos kilómetros recorrió la nave Gemini 6 mientras sus astronautas tocaban 20 segundos de «Jingle Bells»?",
+        "photo": true
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "hogar",
+        "idea": "¿Cuántos calcetines pierde una persona a lo largo de 80 años de vida?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "comida",
+        "idea": "Si el kétchup corriera un maratón a la velocidad con la que sale del frasco, ¿cuántos días tardaría en llegar a la meta?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "historia",
+        "idea": "¿Cuántos años duró en realidad la guerra de los Cien Años?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "comida",
+        "idea": "Comiendo solo trozos de la casa de jengibre más calórica jamás construida, ¿cuántos años podría alimentarse una persona?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "naturaleza",
+        "idea": "Si una persona de 1,70 m corriera en proporción como una cucaracha, ¿a cuántos km/h iría?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "tecnologia",
+        "idea": "Has olvidado la clave de 4 cifras de tu maleta. Probando una cada 5 segundos, ¿cuántas horas tardarías en probarlas todas?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "cuerpo",
+        "idea": "¿Cuántos años sin cortarse el pelo necesitaría una persona real para tener la melena de Rapunzel?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "latam",
+        "category": "comida",
+        "idea": "¿Cuántos panetones por segundo se comen en Perú durante el mes de diciembre?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2026-12-19",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "lugares",
+        "idea": "¿Cuántos papas por kilómetro cuadrado hay en la Ciudad del Vaticano?",
+        "photo": true
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "transporte",
+        "idea": "¿A cuántos autos podría ponerles las cuatro ruedas cada día LEGO, el mayor fabricante de neumáticos del mundo?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "dinero",
+        "idea": "En 1990, Kevin pagó 19,83 dólares en el supermercado en «Solo en casa». ¿Cuántos dólares costaba la misma compra en diciembre de 2026?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2026-12-20",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "espacio",
+        "idea": "¿Cuántos elefantes adelgaza el Sol cada segundo?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "latam",
+        "category": "transporte",
+        "idea": "Si hubiera camino por encima del mar, ¿cuántos días tardaría el burrito sabanero en ir de Caracas a Belén?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "cultura",
+        "idea": "Diez amigos juegan al amigo invisible. ¿De cuántas maneras distintas puede salir el sorteo sin que nadie se regale a sí mismo?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2026-12-21",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "espacio",
+        "idea": "En Nochebuena, ¿cuántos días lleva sin ver el Sol quien vive en el Polo Norte?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "latam",
+        "category": "naturaleza",
+        "idea": "¿Cuántas veces al año baja del árbol para ir al baño un perezoso de tres dedos?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "comida",
+        "idea": "Beethoven contaba uno a uno los granos de café de su taza. Con una taza cada mañana, ¿cuántos granos contaba al año?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "latam",
+        "category": "naturaleza",
+        "idea": "¿Cuántos chihuahuas pesan lo mismo que los nueve renos de Papá Noel, Rodolfo incluido?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "lugares",
+        "idea": "Enroscando una bombilla cada 10 segundos, ¿cuántas horas tardarías en poner todas las luces del árbol del Rockefeller Center?",
+        "photo": true
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "hogar",
+        "idea": "Si pospones la alarma cada mañana lo mismo que la gente que usa ese botón, ¿cuántos días enteros de tu vida pasas así en 60 años?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2026-12-23",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "comida",
+        "idea": "En Japón es tradición cenar pollo frito de KFC en Navidad. Con tres personas por familia, ¿cuántos estadios de 80.000 asientos llenarían quienes lo hacen?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "naturaleza",
+        "idea": "Medido desde su base en el fondo del mar, ¿cuántos metros más alto que el Everest es el Mauna Kea de Hawái?",
+        "photo": true
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "historia",
+        "idea": "¿Cuántas veces cabe la guerra más corta de la historia en un partido de fútbol de 90 minutos?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2026-12-24",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "espana",
+        "category": "dinero",
+        "idea": "Si cada Navidad compraras un solo décimo, ¿cuántos años necesitarías de media para que te tocara el Gordo una vez?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "transporte",
+        "idea": "Para visitar en una sola noche la casa de todos los niños del mundo, ¿cuántas casas por segundo tendría que atender Papá Noel?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "hogar",
+        "idea": "En una cena de Nochebuena, doce personas brindan todas con todas. ¿Cuántas veces chocan dos copas?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2026-12-25",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "cuerpo",
+        "idea": "Si Papá Noel comiera una galleta en cada casa con niños del mundo, ¿cuántas toneladas engordaría esta noche?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "arquitectura",
+        "idea": "¿Cuántos rollos de papel de regalo harían falta para envolver la Gran Pirámide de Giza?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "cultura",
+        "idea": "Si una tienda pusiera solo «All I Want for Christmas Is You» sin parar del 1 al 24 de diciembre, ¿cuántas veces sonaría?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2026-12-26",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "latam",
+        "category": "cultura",
+        "idea": "En «Cien años de soledad», ¿cuántos días seguidos estuvo lloviendo en Macondo?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "cuerpo",
+        "idea": "¿Cuántos días enteros de tu vida pasas haciendo pis?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "espana",
+        "category": "comida",
+        "idea": "Si repartieran entre todos los habitantes de España los mantecados y polvorones que hace Estepa en una campaña, ¿cuántos tocarían a cada uno?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2026-12-27",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "latam",
+        "category": "lugares",
+        "idea": "Si dejaras un vaso de 10 cm de alto a la intemperie en Arica, Chile, ¿cuántos años tardaría en llenarse de lluvia?",
+        "photo": true
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "cultura",
+        "idea": "¿Cuántos muñecos de nieve de metro y medio, uno encima de otro, igualarían a la muñeca de nieve más alta de la historia?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "deportes",
+        "idea": "Si Michael Jordan hiciera en la Luna su mejor salto, ¿cuántos segundos estaría en el aire?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2026-12-28",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "espana",
+        "category": "comida",
+        "idea": "¿Cuántas uvas se comen en toda España la noche del 31 de diciembre?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "espana",
+        "category": "historia",
+        "idea": "¿Cuántas veces más vieja que Nueva York es la ciudad de Cádiz?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "cultura",
+        "idea": "La nariz de Pinocho mide 5 cm y se duplica con cada mentira. ¿Cuántos kilómetros mediría después de 30 mentiras?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2026-12-29",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "dinero",
+        "idea": "Si hubieras gastado un millón de dólares cada día desde el año 1 hasta hoy, ¿cuántos miles de millones llevarías gastados?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "espana",
+        "category": "naturaleza",
+        "idea": "En 2002 quedaban solo 94 linces ibéricos. ¿Por cuánto se había multiplicado la población en 2025?",
+        "photo": true
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "tecnologia",
+        "idea": "En los dos segundos que tardas en decir «whisky» para una foto, ¿cuántas fotos se hacen en todo el mundo?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2026-12-30",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "latam",
+        "category": "cultura",
+        "idea": "En muchos países de Latinoamérica se da una vuelta a la manzana con la maleta en Nochevieja para viajar mucho. ¿Cuántas vueltas harían falta para completar la vuelta al mundo?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "latam",
+        "category": "naturaleza",
+        "idea": "¿Cuántos cuyes hacen falta para igualar el peso de un carpincho?",
+        "photo": true
+      },
+      {
+        "position": 3,
+        "ambito": "espana",
+        "category": "arquitectura",
+        "idea": "En el tiempo que la Sagrada Família llevaba en obras en 2026, ¿cuántas Grandes Pirámides habrían terminado los egipcios, una detrás de otra?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2026-12-31",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "espana",
+        "category": "deportes",
+        "idea": "¿Cuántos latidos se ahorraba al día el corazón de Miguel Induráin en reposo, comparado con uno normal?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "espana",
+        "category": "historia",
+        "idea": "Si los 850.000 años desde los primeros humanos de Atapuerca fueran un solo día, ¿cuántos segundos antes de medianoche habría llegado Colón a América?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "espacio",
+        "idea": "Sin moverte del sofá, ¿cuántos millones de kilómetros has viajado alrededor del Sol durante todo 2026?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-01-01",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "espana",
+        "category": "lugares",
+        "idea": "Visitando un bar distinto cada día, ¿cuántos años tardarías en conocer todos los bares de España?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "hogar",
+        "idea": "Si en 2027 mejoraras en algo un 1 % cada día, ¿cuántas veces mejor serías el 31 de diciembre?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "espana",
+        "category": "deportes",
+        "idea": "Con los kilómetros que Fernando Alonso había corrido en carreras de Fórmula 1 al llegar a su Gran Premio número 400, ¿cuántas vueltas daría a la Tierra?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-01-02",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "deportes",
+        "idea": "¿Cuántos aviones Airbus A380, puestos en fila, sobrevolaría el salto de esquí más largo de la historia?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "naturaleza",
+        "idea": "¿Cuántos corazones humanos pesan lo mismo que el de una ballena azul?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "cultura",
+        "idea": "Parándote cinco segundos en cada estrella, ¿cuántas horas tardarías en leer entero el Paseo de la Fama de Hollywood?",
+        "photo": true
+      }
+    ]
+  },
+  {
+    "date": "2027-01-03",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "cuerpo",
+        "idea": "Si se repartiera bien el peso, ¿cuántos elefantes africanos podrían colgar de una melena entera?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "espana",
+        "category": "tecnologia",
+        "idea": "Si don Quijote volviera hoy y se enfrentara a un aerogenerador cada día, ¿cuántos años tardaría en atacarlos todos?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "dinero",
+        "idea": "Cuando Estados Unidos compró Alaska a Rusia en 1867, ¿cuántas canchas de fútbol se llevó por cada dólar?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-01-04",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "deportes",
+        "idea": "¿En cuántos partidos de fútbol de 90 minutos cabe el partido de tenis más largo de la historia?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "hogar",
+        "idea": "¿Cuántos kilómetros de alto podría medir una torre de ladrillos LEGO antes de que el de abajo se aplastara?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "cultura",
+        "idea": "¿Cuántas vueltas a la Tierra por el ecuador son las famosas «20.000 leguas» de la novela de Julio Verne?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-01-05",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "espana",
+        "category": "cultura",
+        "idea": "¿Cuántos caramelos lanzaron los Reyes Magos en la cabalgata de Madrid de 2026?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "latam",
+        "category": "comida",
+        "idea": "En la megarrosca de Reyes que repartió la Ciudad de México en enero de 2026, ¿cuántos centímetros de rosca le tocaron a cada persona?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "latam",
+        "category": "lugares",
+        "idea": "Medido desde el centro de la Tierra, ¿cuántos pisos de 3 metros le saca el Chimborazo de Ecuador al Everest?",
+        "photo": true
+      }
+    ]
+  },
+  {
+    "date": "2027-01-06",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "espana",
+        "category": "comida",
+        "idea": "Si pusieras en fila todos los roscones de Reyes que se comen en España en una temporada, ¿cuántos kilómetros mediría?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "transporte",
+        "idea": "Si los Reyes Magos salieron de Babilonia en Nochebuena y llegaron a Belén el 6 de enero, ¿cuántos kilómetros hicieron de media cada noche?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "espacio",
+        "idea": "¿Cuántos años faltan en 2027 para que Plutón complete su primera vuelta al Sol desde que lo descubrimos?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-01-07",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "latam",
+        "category": "naturaleza",
+        "idea": "¿Cuántas veces más ADN tiene el ajolote mexicano que tú?",
+        "photo": true
+      },
+      {
+        "position": 2,
+        "ambito": "latam",
+        "category": "dinero",
+        "idea": "¿Cuántos ceros en total le quitó Venezuela a su moneda, el bolívar, entre 2008 y 2021?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "cuerpo",
+        "idea": "Charles Osborne tuvo hipo durante 68 años seguidos. ¿Cuántas veces hipaba por minuto, de media?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-01-08",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "espana",
+        "category": "dinero",
+        "idea": "Si repartieras entre todos los habitantes de España las pesetas que nunca se cambiaron por euros, ¿cuántas pesetas le tocarían a cada uno?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "espana",
+        "category": "arquitectura",
+        "idea": "Se acerca una tormenta. Cerrando una ventana cada 20 segundos, ¿cuántas horas tardarías en cerrar todas las del monasterio de El Escorial?",
+        "photo": true
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "naturaleza",
+        "idea": "¿Cuántas vibraciones produce un gato que ronronea durante una hora en tu regazo?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-01-09",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "espana",
+        "category": "lugares",
+        "idea": "Yendo cada día a una playa distinta, ¿cuántos años tardarías en pisar todas las de España?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "latam",
+        "category": "deportes",
+        "idea": "¿Cuántos centímetros por encima del travesaño de una portería de fútbol pasó el cubano Javier Sotomayor en su récord mundial de salto de altura?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "latam",
+        "category": "dinero",
+        "idea": "En el México antiguo se pagaba con granos de cacao. Con los que lleva una tableta de chocolate puro de 100 gramos, ¿cuántos tamales podías comprar?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-01-10",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "historia",
+        "idea": "Si Thanos chasqueara los dedos y borrara a la mitad de la humanidad, ¿cuántos años atrás volvería la población del mundo?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "espana",
+        "category": "comida",
+        "idea": "¿Cuántas tortillas españolas de seis huevos salían con los huevos de la tortilla gigante de Vitoria de 2014?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "espacio",
+        "idea": "¿Cuántos kilómetros recorre la Estación Espacial Internacional mientras suena «Bohemian Rhapsody» de Queen?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-01-11",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "arquitectura",
+        "idea": "Con lo que suben y bajan los ascensores de la torre Eiffel en un año, ¿cuántas vueltas darían a la Tierra?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "latam",
+        "category": "transporte",
+        "idea": "¿Cuántas llamas harían falta para subir un piano de cola de concierto a los Andes?",
+        "photo": true
+      },
+      {
+        "position": 3,
+        "ambito": "espana",
+        "category": "comida",
+        "idea": "En elBulli, el restaurante de Ferran Adrià, ¿cuántas peticiones llegaban por cada persona que conseguía cenar?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-01-12",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "latam",
+        "category": "naturaleza",
+        "idea": "¿Cuántos relámpagos caen en una sola noche de tormenta sobre el Catatumbo, en Venezuela?",
+        "photo": true
+      },
+      {
+        "position": 2,
+        "ambito": "latam",
+        "category": "cultura",
+        "idea": "Leyendo un libro por semana, ¿cuántos años tardarías en terminar una sola sala de la biblioteca de Babel de Borges?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "latam",
+        "category": "historia",
+        "idea": "Cuando los mexicas fundaron Tenochtitlan, ¿cuántos años llevaban dando clase en la Universidad de Oxford?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-01-13",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "espana",
+        "category": "dinero",
+        "idea": "Si se repartiera todo el oro del Banco de España entre los habitantes del país, ¿cuántos gramos le tocarían a cada uno?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "comida",
+        "idea": "¿Cuántas bañeras de 150 litros de agua hacen falta para producir una sola hamburguesa?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "naturaleza",
+        "idea": "Si una persona de 70 kg fuera tan fuerte como el escarabajo pelotero, ¿cuántos autos de tonelada y media podría arrastrar a la vez?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-01-14",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "espana",
+        "category": "cultura",
+        "idea": "¿Cuántos silbadores de La Gomera harían falta en cadena para llevar un mensaje silbado desde la isla hasta Madrid?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "hogar",
+        "idea": "Lanzando siempre tan lejos como el récord del mundo, ¿cuántos vuelos de avión de papel harían falta para completar un maratón?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "historia",
+        "idea": "¿Cuántos años antes que Cristóbal Colón había vikingos cortando madera en América?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-01-15",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "espacio",
+        "idea": "Si los astronautas del programa Apolo hubieran facturado sus rocas lunares, ¿cuántas maletas de 23 kilos habrían necesitado?",
+        "photo": true
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "cuerpo",
+        "idea": "¿Cuántos gases se le escapan a una persona a lo largo de 80 años de vida?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "transporte",
+        "idea": "Para dar la vuelta al mundo en 80 días sin parar ni de noche, ¿a cuántos km/h hay que ir?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-01-16",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "dinero",
+        "idea": "En 2010 alguien pagó 10.000 bitcoines por dos pizzas. Al precio récord de 2025, ¿cuántos millones de dólares valdría cada porción?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "naturaleza",
+        "idea": "El pingüino barbijo duerme en microsiestas de 4 segundos, unas 10.000 al día. ¿Cuántas horas de sueño suma?",
+        "photo": true
+      },
+      {
+        "position": 3,
+        "ambito": "latam",
+        "category": "comida",
+        "idea": "Probando un sabor distinto cada día, ¿cuántos años tardarías en terminar la carta de la heladería Coromoto de Venezuela?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-01-17",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "cultura",
+        "idea": "¿Cuántas muñecas Barbie se venden en el mundo mientras ves la película «Barbie»?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "transporte",
+        "idea": "En 1980 hubo en Francia un atasco de 175 km entre Lyon y París. ¿Cuántas horas habrías tardado en recorrerlo caminando entre los autos?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "cuerpo",
+        "idea": "¿Cuántos mosquitos harían falta para beberse toda la sangre de una persona?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-01-18",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "latam",
+        "category": "historia",
+        "idea": "Caminando 30 km al día, ¿cuántos años tardarías en recorrer toda la red de caminos del Imperio inca?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "espana",
+        "category": "comida",
+        "idea": "Si el restaurante más antiguo del mundo hubiera dado de cenar todas las noches desde que abrió, ¿cuántas noches llevaría?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "espana",
+        "category": "transporte",
+        "idea": "Subiendo a una distinta cada minuto, ¿cuántas horas tardarías en probar todas las escaleras mecánicas del metro de Madrid?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-01-19",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "espana",
+        "category": "cultura",
+        "idea": "¿Cuántos castells de diez pisos, uno encima de otro, igualarían la torre más alta de la Sagrada Família?",
+        "photo": true
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "espacio",
+        "idea": "¿Cuántas Grandes Pirámides de Giza pesa una cucharadita de estrella de neutrones?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "comida",
+        "idea": "¿Cuántos kilos de espinacas frescas tendría que comer Popeye para tragarse el hierro de un clavo de 5 gramos?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-01-20",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "espana",
+        "category": "historia",
+        "idea": "La presencia musulmana en la península ibérica duró de 711 a 1492. ¿Cuántos años faltan en 2027 para que haya pasado el mismo tiempo desde su final?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "deportes",
+        "idea": "Al caer desde los 6,31 metros de su récord, ¿a cuántos km/h se acerca al suelo el saltador de pértiga Armand Duplantis?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "tecnologia",
+        "idea": "Con el primer teléfono portátil de la historia, de 1983, ¿cuántas horas de carga hacían falta para poder hablar los 90 minutos de un partido?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-01-21",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "espana",
+        "category": "naturaleza",
+        "idea": "Si se repartiera el viñedo de España entre sus habitantes, ¿cuántos metros cuadrados de viña le tocarían a cada uno?",
+        "photo": true
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "cuerpo",
+        "idea": "¿Cuántas bacterias viven en tu cuerpo por cada célula humana que tienes?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "espana",
+        "category": "cultura",
+        "idea": "Aprendiendo diez palabras nuevas al día, ¿cuántos años tardarías en saberte el diccionario de la Real Academia Española?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-01-22",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "latam",
+        "category": "lugares",
+        "idea": "¿Cuántas veces más largo que ancho es Chile?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "tecnologia",
+        "idea": "¿Cuántos puntitos se come Pac-Man en una partida perfecta, hasta que el juego se rompe?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "comida",
+        "idea": "En los diez minutos que tardas en encontrar la salida de IKEA, ¿cuántas albóndigas vende la marca en todo el mundo?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-01-23",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "latam",
+        "category": "comida",
+        "idea": "Comiendo una variedad distinta cada día, ¿cuántos años tardarías en probar todas las papas de los Andes?",
+        "photo": true
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "historia",
+        "idea": "¿Cuántos días seguidos fue reina Isabel II del Reino Unido?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "espana",
+        "category": "deportes",
+        "idea": "Si el Real Madrid apilara todas sus Copas de Europa, ¿cuántos metros mediría la torre?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-01-24",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "latam",
+        "category": "naturaleza",
+        "idea": "En 1943 le nació un volcán en el campo a un agricultor mexicano. Durante su primer año, ¿cuántos centímetros crecía al día?",
+        "photo": true
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "arquitectura",
+        "idea": "Contando todas las veces que se ha pintado la torre Eiffel, ¿cuántos elefantes de 6 toneladas pesa la pintura usada?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "transporte",
+        "idea": "¿Cuántos millones de pelotas de ping-pong harían falta para sacar a flote el Titanic?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-01-25",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "espana",
+        "category": "deportes",
+        "idea": "Cuando España ganó el Mundial de 2010, ¿cada cuántos minutos marcaba un gol?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "latam",
+        "category": "cultura",
+        "idea": "¿Cuántas noches seguidas tendría que llenarse el Teatro Colón para que pasaran por él todos los habitantes de Buenos Aires?",
+        "photo": true
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "espacio",
+        "idea": "¿Cuántas veces más lejos llegó el golpe de golf más largo de un torneo en la Tierra que el mejor golpe de Alan Shepard en la Luna?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-01-26",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "latam",
+        "category": "comida",
+        "idea": "Si el emperador azteca Moctezuma se bebía 60 tazas de chocolate al día, ¿cuántas bañeras llenaba en un año?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "naturaleza",
+        "idea": "¿Cuántos huevos pone una abeja reina durante los 90 minutos de un partido de fútbol?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "latam",
+        "category": "cultura",
+        "idea": "De cada 100 cuadros que pintó Frida Kahlo, ¿en cuántos salía ella misma?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-01-27",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "espacio",
+        "idea": "En una semana terrestre, ¿cuántos días pasan en Júpiter?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "cuerpo",
+        "idea": "Llevas un poquito de oro dentro del cuerpo. ¿Entre cuántas personas se juntaría suficiente para un anillo de 4 gramos?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "espana",
+        "category": "comida",
+        "idea": "Si se repartieran todos los jamones que salen en un año en España entre sus habitantes, ¿cuántos le tocarían a cada uno?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-01-28",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "latam",
+        "category": "deportes",
+        "idea": "De cada 100 carreras de Fórmula 1 que corrió, ¿cuántas habría ganado el argentino Juan Manuel Fangio?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "naturaleza",
+        "idea": "¿Cuántas ballenas azules de 100 toneladas pesan lo mismo que Pando, el ser vivo más pesado del mundo?",
+        "photo": true
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "tecnologia",
+        "idea": "En el segundo que tardas en decir «¿qué hago de cena?», ¿cuántos mensajes recibe ChatGPT en todo el mundo?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-01-29",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "cultura",
+        "idea": "¿Cuántos autos de tonelada y media podrían colgar de las cuerdas de un piano de cola?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "transporte",
+        "idea": "¿Cuántas veces cabe el vuelo de línea más corto del mundo en el que va de Singapur a Nueva York?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "latam",
+        "category": "comida",
+        "idea": "¿Cuántos años duraría la sal del salar de Uyuni si toda la humanidad la usara para comer?",
+        "photo": true
+      }
+    ]
+  },
+  {
+    "date": "2027-01-30",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "dinero",
+        "idea": "¿Cuántos millones de dólares en monedas de 25 centavos harían falta para nadar como el Tío Rico McPato en una piscina de casa?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "naturaleza",
+        "idea": "¿Cuántos globos de 10 litros podría inflar una vaca en un día solo con sus eructos?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "espana",
+        "category": "lugares",
+        "idea": "Si pusieras en fila los naranjos de las calles de Sevilla, uno cada 4 metros, ¿cuántos kilómetros mediría el paseo?",
+        "photo": true
+      }
+    ]
+  },
+  {
+    "date": "2027-01-31",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "espana",
+        "category": "cultura",
+        "idea": "En la canción de Joaquín Sabina, olvidar costó «19 días y 500 noches». Con días y noches de 12 horas, ¿cuántos días completos de 24 horas son?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "naturaleza",
+        "idea": "¿Cuántos Mundiales de fútbol, uno cada cuatro años, cabrían en la vida del tiburón de Groenlandia más viejo que se ha estudiado?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "espacio",
+        "idea": "¿Cuántos autos de tonelada y media pesa el material del espacio que cae en la Tierra en un año?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-02-01",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "latam",
+        "category": "naturaleza",
+        "idea": "Un cóndor de los Andes voló 172 km sin aletear ni una sola vez. ¿Cuántos maratones son?",
+        "photo": true
+      },
+      {
+        "position": 2,
+        "ambito": "latam",
+        "category": "comida",
+        "idea": "Si pusieras en fila todos los tamales que se venden en México por el Día de la Candelaria, ¿cuántos kilómetros medirían?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "espana",
+        "category": "transporte",
+        "idea": "¿Cuántos trenes AVE de 200 metros, uno detrás de otro, harían falta para llenar toda la red de alta velocidad de España?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-02-02",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "espana",
+        "category": "lugares",
+        "idea": "¿Cuántos rascacielos Empire State apilados igualarían al Teide, medido desde el fondo del océano?",
+        "photo": true
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "cultura",
+        "idea": "Si Bill Murray pasó diez años atrapado en el Día de la Marmota y oyó cada mañana la canción completa del despertador, ¿cuántas horas la escuchó?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "transporte",
+        "idea": "¿A cuántos caballos de carne y hueso, dándolo todo, equivale el motor de 1.500 caballos de un Bugatti Chiron?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-02-03",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "espana",
+        "category": "cultura",
+        "idea": "¿Cuántos cuadros como el de los relojes blandos de Dalí cabrían dentro del «Guernica» de Picasso?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "lugares",
+        "idea": "Si toda la humanidad viviera tan apretada como en Mónaco, ¿cuántos km² ocuparía?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "tecnologia",
+        "idea": "Para mandar 1 terabyte de fotos a 100 km, ¿cuántas veces más rápido llega con una paloma mensajera que con una conexión de 100 megas?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-02-04",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "espana",
+        "category": "cultura",
+        "idea": "¿Cuántas canchas de fútbol llenaría, a dos personas por metro cuadrado, el público que bailó con Celia Cruz en Tenerife?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "latam",
+        "category": "comida",
+        "idea": "¿Cuántos alfajores se podrían rellenar con el dulce de leche que come un argentino al año?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "naturaleza",
+        "idea": "¿Cuántas veces más caliente que la superficie del Sol está el aire por donde pasa un rayo?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-02-05",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "naturaleza",
+        "idea": "¿Cuántos elefantes de 6 toneladas pesa una nube de las blancas y esponjosas?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "espana",
+        "category": "arquitectura",
+        "idea": "En un día clarísimo, ¿a cuántos kilómetros mar adentro empieza a verse la punta de la Torre de Hércules?",
+        "photo": true
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "comida",
+        "idea": "Con cajas de nuggets de 6, 9 y 20 piezas, ¿cuál es el número más alto que es imposible pedir justo?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-02-06",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "latam",
+        "category": "cultura",
+        "idea": "¿Cuántas veces más largo que el de Río de Janeiro es el carnaval de Montevideo?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "latam",
+        "category": "comida",
+        "idea": "En el punto más alto del Tren a las Nubes, en Argentina, ¿a cuántos grados hierve el agua?",
+        "photo": true
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "naturaleza",
+        "idea": "Contando una oveja por segundo, sin dormirte, ¿cuántos años tardarías en contar todas las del mundo?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-02-07",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "espacio",
+        "idea": "El auto que Elon Musk lanzó al espacio en 2018 llevaba «Space Oddity» sonando sin parar. Si siguiera funcionando, ¿cuántas veces la habría puesto ya?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "latam",
+        "category": "cultura",
+        "idea": "En el Carnaval de Oruro, en Bolivia, ¿cuántos bailarines arrancan el recorrido cada minuto?",
+        "photo": true
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "cuerpo",
+        "idea": "¿Cuántos años tardarías en llenar una bañera de 150 litros con tus lágrimas?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-02-08",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "espana",
+        "category": "cultura",
+        "idea": "¿Cuántos dientes recoge cada noche el Ratoncito Pérez en España?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "cuerpo",
+        "idea": "¿Cuántos huesos menos que un recién nacido tiene un adulto?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "tecnologia",
+        "idea": "Cada día, ¿cuántos años pierde la humanidad entre todos marcando semáforos y bicicletas para demostrar que no es un robot?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-02-09",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "dinero",
+        "idea": "Con lo que se pagó por la banana pegada a la pared del artista Maurizio Cattelan, ¿cuántos millones de bananas normales de 30 centavos podrías comprar?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "cultura",
+        "idea": "¿Cada cuántos días terminaba un cuadro al óleo Vincent van Gogh?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "espana",
+        "category": "lugares",
+        "idea": "¿Cuántas veces más alto que un toro de verdad es el toro de Osborne que se ve junto a las carreteras de España?",
+        "photo": true
+      }
+    ]
+  },
+  {
+    "date": "2027-02-10",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "deportes",
+        "idea": "En el partido que acabó 149 a 0, ¿cada cuántos segundos caía un gol?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "espana",
+        "category": "naturaleza",
+        "idea": "Si la sardina de 5 metros que se quema en el Carnaval de Las Palmas fuera de carne y espina, ¿cuántos kilos pesaría?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "dinero",
+        "idea": "En Zimbabue hubo billetes de 100 billones de dólares. Al cambio final de 2015, ¿cuántos hacían falta para un café de 4 dólares estadounidenses?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-02-11",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "historia",
+        "idea": "Los cuadernos de Marie Curie todavía son radiactivos. ¿Cuántos años tardará el radio que los manchó en quedarse en la octava parte?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "tecnologia",
+        "idea": "¿Cuántos años después de la muerte del rey vikingo Harald Diente Azul se presentó la tecnología que lleva su nombre?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "latam",
+        "category": "naturaleza",
+        "idea": "Con los tallos de todas las flores que exporta Colombia para San Valentín, puestos en fila, ¿cuántas vueltas darías a la Tierra?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-02-12",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "historia",
+        "idea": "De cada 10 días de su famoso viaje en el Beagle, ¿cuántos pasó Charles Darwin en tierra firme?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "comida",
+        "idea": "¿Cuántas toneladas pesan todas las Big Mac que se ha comido el estadounidense Don Gorske?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "espacio",
+        "idea": "Todos los demás planetas del sistema solar, puestos en fila, caben entre la Tierra y la Luna. ¿Cuántos kilómetros sobran?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-02-13",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "lugares",
+        "idea": "En 2015 París quitó los candados que los enamorados habían puesto en un puente. ¿Cuántos autos de tonelada y media pesaban?",
+        "photo": true
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "hogar",
+        "idea": "De cada 100 fiestas con 23 personas, ¿en cuántas habrá dos invitados que cumplan años el mismo día?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "cultura",
+        "idea": "En una iglesia alemana suena un concierto que empezó en 2001 y acabará en 2640. ¿Cuántos años le quedan?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-02-14",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "deportes",
+        "idea": "¿Cuántos partidos como la Super Bowl harían falta para juntar los 90 minutos de juego de un partido de fútbol?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "cuerpo",
+        "idea": "¿Cuántos minutos de besos hacen falta para pasarse tantas bacterias como personas hay en el mundo?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "espana",
+        "category": "cultura",
+        "idea": "A una conquista por semana, ¿cuántos años habría tardado Don Juan en completar su lista en la ópera de Mozart?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-02-15",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "latam",
+        "category": "historia",
+        "idea": "Se decía que con la plata de Potosí se podía hacer un puente hasta Madrid. Con 1 metro de ancho, ¿cuántos milímetros de grosor tendría?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "latam",
+        "category": "naturaleza",
+        "idea": "Si una persona de 1,70 m viajara, para su tamaño, tanto como una mariposa monarca hasta México, ¿cuántas vueltas daría a la Tierra?",
+        "photo": true
+      },
+      {
+        "position": 3,
+        "ambito": "latam",
+        "category": "lugares",
+        "idea": "Buceando a 2 km/h sin parar, ¿cuántos días tardarías en recorrer todos los túneles inundados de Sac Actun, en México?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-02-16",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "espacio",
+        "idea": "¿Cuántos metros al día avanzaba, de media, el robot Opportunity en Marte?",
+        "photo": true
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "naturaleza",
+        "idea": "¿Cuántos elefantes de 6 toneladas pesa el polvo que el viento saca del Sáhara cada minuto?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "espana",
+        "category": "lugares",
+        "idea": "Desde los 100 metros de altura del Caminito del Rey, en Málaga, ¿cuántos segundos tardaría en caer al río una piedra?",
+        "photo": true
+      }
+    ]
+  },
+  {
+    "date": "2027-02-17",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "tecnologia",
+        "idea": "¿Cuántos años llevaba existiendo Nintendo cuando salió a la venta la Game Boy?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "latam",
+        "category": "comida",
+        "idea": "¿Cuántas tortillas de maíz come al año una persona en México?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "deportes",
+        "idea": "En el punto más largo de la historia del tenis, ¿cuántas veces por minuto pasó la pelota por encima de la red?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-02-18",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "latam",
+        "category": "transporte",
+        "idea": "Si estacionaras todos los autos clásicos de Cuba en el malecón de La Habana, ¿cuántas filas harían falta?",
+        "photo": true
+      },
+      {
+        "position": 2,
+        "ambito": "espana",
+        "category": "arquitectura",
+        "idea": "Visitando un castillo distinto cada fin de semana, ¿cuántos años tardarías en conocer todos los de España?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "espacio",
+        "idea": "En Punto Nemo, el lugar del océano más alejado de tierra, ¿cuántas veces más cerca tienes a los astronautas que la isla más próxima?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-02-19",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "cuerpo",
+        "idea": "¿Cuántos gramos menos marca la báscula si una persona de 70 kg viaja del Polo Norte al ecuador?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "cultura",
+        "idea": "¿Cuántas Estrellas de la Muerte cabrían, fundidas, dentro de nuestra Luna?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "latam",
+        "category": "naturaleza",
+        "idea": "Regalando una especie distinta de orquídea cada día, ¿cuántos años tardarías en regalar todas las que crecen en Colombia?",
+        "photo": true
+      }
+    ]
+  },
+  {
+    "date": "2027-02-20",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "naturaleza",
+        "idea": "¿Cuántos pollos y gallinas hay en el mundo por cada persona?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "tecnologia",
+        "idea": "Usando un emoji distinto cada día, ¿cuántos años tardarías en estrenarlos todos?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "latam",
+        "category": "historia",
+        "idea": "El inca Atahualpa ofreció llenar de oro una habitación para que lo soltaran. Fundido, ¿qué grosor en milímetros tendría ese oro en el suelo?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-02-21",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "hogar",
+        "idea": "Si leyeras de verdad todas las políticas de privacidad que aceptas, ¿cuántos minutos al día tendrías que dedicarles?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "transporte",
+        "idea": "Si el tren más largo de la historia pasara a 60 km/h por un cruce, ¿cuántos minutos estarías esperando con la barrera bajada?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "latam",
+        "category": "lugares",
+        "idea": "¿Cuántos días de viaje se ahorra un barco que cruza el canal de Panamá en vez de rodear Sudamérica?",
+        "photo": true
+      }
+    ]
+  },
+  {
+    "date": "2027-02-22",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "cultura",
+        "idea": "De cada 100 minutos de «Parque Jurásico», la de 1993, ¿en cuántos salen dinosaurios?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "historia",
+        "idea": "Cuando se levantó la Gran Pirámide de Giza todavía quedaban mamuts vivos. ¿Cuántos años más aguantaron?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "lugares",
+        "idea": "Si todos los finlandeses entraran a la sauna a la vez, ¿cuántas personas habría en cada una?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-02-23",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "espana",
+        "category": "naturaleza",
+        "idea": "La pradera submarina de posidonia entre Ibiza y Formentera tendría unos 100.000 años. ¿Cuántas veces más vieja que la Gran Pirámide es?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "latam",
+        "category": "historia",
+        "idea": "¿Cuántos autos de tonelada y media pesa la piedra más grande de Sacsayhuamán, la fortaleza inca de Cusco?",
+        "photo": true
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "deportes",
+        "idea": "En 2012 Felix Baumgartner cayó 36.402 metros en 4 minutos y 19 segundos antes de abrir el paracaídas. ¿Cuál fue su velocidad media en km/h?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-02-24",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "espana",
+        "category": "dinero",
+        "idea": "¿Cuántas toneladas pesaban los 984 millones de euros en billetes de 50 que se llevaron en el primer atraco de «La casa de papel»?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "cultura",
+        "idea": "Si Bart Simpson hubiera cumplido años como todo el mundo, ¿cuántos tendría hoy?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "naturaleza",
+        "idea": "El iceberg A23a llegó a pesar casi un billón de toneladas. Derretido, ¿cuántos años daría de beber a toda la humanidad?",
+        "photo": true
+      }
+    ]
+  },
+  {
+    "date": "2027-02-25",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "lugares",
+        "idea": "Desde el primer viaje de Colón, en 1492, ¿cuántos metros se ha alejado América de Europa?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "espana",
+        "category": "cultura",
+        "idea": "Viendo sin parar las más de 300 películas que dejó el spaghetti western, ¿cuántos días pasarías en el sofá?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "hogar",
+        "idea": "Hay un auto tras una de tres puertas. Eliges una, el presentador abre otra vacía y te deja cambiar. Si juegas 90 veces y cambias siempre, ¿cuántos autos ganas?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-02-26",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "historia",
+        "idea": "¿Cuántos años coincidieron en el mundo el invento del fax y los samuráis?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "espana",
+        "category": "cultura",
+        "idea": "Con el máximo permitido en cada una, ¿cuántos kilos de pólvora se queman en las mascletàs de las Fallas de Valencia, una al día del 1 al 19 de marzo?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "comida",
+        "idea": "¿Cuántas tazas de té se beben cada segundo en el Reino Unido?",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-02-27",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "transporte",
+        "idea": "Si hubiera un túnel que atravesara la Tierra por el centro y te dejaras caer, ¿cuántos minutos tardarías en salir por el otro lado?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "cuerpo",
+        "idea": "¿Cuántas veces se ríe una persona en 80 años de vida?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "latam",
+        "category": "naturaleza",
+        "idea": "¿Cuántas ranitas coquí vivirían en un trozo de bosque de Puerto Rico del tamaño de una cancha de fútbol?",
+        "photo": true
+      }
+    ]
+  },
+  {
+    "date": "2027-02-28",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "cultura",
+        "idea": "Alguien nacido el 29 de febrero de 2004 llega a los 100 años en 2104. ¿Cuántas veces habrá podido celebrar su cumpleaños en su día exacto?",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "historia",
+        "idea": "En 1932 el ejército de Australia salió a combatir a los emús. ¿Cuántas balas gastó por cada uno que dijo haber abatido?",
+        "photo": true
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "espacio",
+        "idea": "Plutón es más grande que Rusia, pero por poco. ¿Cuántos km² le saca?",
+        "photo": true
+      }
+    ]
+  },
+  {
+    "date": "2027-03-01",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "latam",
+        "category": "arquitectura",
+        "idea": "¿Cuántos metros más alto es el Cristo de Cochabamba, en Bolivia, que el famoso Cristo de Río de Janeiro?",
+        "photo": true
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "espacio",
+        "idea": "Los astronautas crecen hasta un 3 % en el espacio. ¿Cuántos centímetros ganaría Lionel Messi, que mide 1,70 m?",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "hogar",
+        "idea": "En un sudoku normal de 9 × 9, ¿cuántas casillas se pueden dejar vacías como máximo para que tenga una sola solución?",
+        "photo": false
+      }
+    ]
   }
 ]

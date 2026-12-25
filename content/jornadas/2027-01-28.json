@@ -1,0 +1,164 @@
+{
+  "id": "2027-01-28",
+  "name": "Jueves",
+  "theme": "Un piloto, un bosque y un robot",
+  "questions": [
+    {
+      "id": "jornada-2027-01-28-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "deportes",
+      "ambito": "latam",
+      "tag": "El maestro Fangio",
+      "title": "De cada 100 carreras de Fórmula 1 que corrió, ¿cuántas habría ganado el argentino Juan Manuel Fangio?",
+      "detail": "Ganó cinco títulos en los años cincuenta, sin cinturón de seguridad y casi todos pasados los cuarenta años.",
+      "unit": "carreras",
+      "answer": 47.05882352941176,
+      "math": "Ganó 24 de las 51 carreras en las que salió. 24 ÷ 51 = 47 de cada 100.",
+      "referenceExpression": "24 ÷ 51 × 100",
+      "assumptions": "Contamos solo grandes premios del Campeonato del Mundo en los que tomó la salida.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Juan Manuel Fangio",
+          "url": "https://en.wikipedia.org/wiki/Juan_Manuel_Fangio",
+          "fact": "Ganó 24 de las 51 carreras del mundial en las que tomó la salida y fue campeón cinco veces."
+        }
+      ],
+      "reasoning": {
+        "heading": "Casi una de cada dos",
+        "steps": [
+          "Corrió pocas carreras: en su época había siete u ocho por temporada, no veinticuatro.",
+          "Si hubiera ganado 25 de 50, sería la mitad justa.",
+          "Con 24 de 51 se queda en 47 de cada 100. Ningún otro campeón del mundo llega a esa proporción."
+        ]
+      },
+      "calc": {
+        "intro": "Comparamos victorias y carreras.",
+        "rows": [
+          {
+            "label": "Victorias",
+            "value": "24",
+            "source": 1
+          },
+          {
+            "label": "Carreras disputadas",
+            "value": "÷ 51",
+            "source": 1
+          },
+          {
+            "label": "De cada 100",
+            "value": "× 100"
+          }
+        ],
+        "result": "Victorias por cada 100"
+      }
+    },
+    {
+      "id": "jornada-2027-01-28-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "naturaleza",
+      "ambito": "mundial",
+      "tag": "El árbol que parece un bosque",
+      "title": "¿Cuántas ballenas azules de 100 toneladas pesan lo mismo que Pando, el ser vivo más pesado del mundo?",
+      "detail": "Está en Utah, en Estados Unidos, y parece un bosque de 47.000 árboles. En realidad es uno solo: todos comparten la misma raíz.",
+      "unit": "ballenas",
+      "answer": 60,
+      "math": "Pando pesa unas 6.000 toneladas. Entre 100 por ballena: 60.",
+      "referenceExpression": "6000 ÷ 100",
+      "assumptions": "El peso de Pando es una estimación. Una ballena azul adulta pesa normalmente entre 72 y 135 toneladas.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Pando (tree)",
+          "url": "https://en.wikipedia.org/wiki/Pando_(tree)",
+          "fact": "Es un álamo con unos 47.000 troncos unidos por una sola raíz, el árbol más grande por peso."
+        },
+        {
+          "title": "Wikipedia · Blue whale",
+          "url": "https://en.wikipedia.org/wiki/Blue_whale",
+          "fact": "Una ballena azul adulta suele pesar entre 72 y 135 toneladas."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-01-28-2.jpg",
+        "alt": "Los troncos blancos y las hojas amarillas de Pando en otoño, bajo un cielo azul intenso",
+        "credit": "J Zapell",
+        "url": "https://commons.wikimedia.org/wiki/File:FallPando02.jpg",
+        "license": "Public domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:FallPando02.jpg"
+      },
+      "reasoning": {
+        "heading": "Un gigante disfrazado",
+        "steps": [
+          "Cada tronco parece un árbol independiente, pero todos tienen el mismo ADN: son ramas que salen del suelo.",
+          "En total ocupa unas 43 hectáreas, sesenta canchas de fútbol.",
+          "Pesa como 60 ballenas azules. En otoño se vuelve amarillo todo a la vez, y es lo que lo delata."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos el peso del árbol entre una ballena.",
+        "rows": [
+          {
+            "label": "Peso de Pando",
+            "value": "6.000 t",
+            "source": 1
+          },
+          {
+            "label": "Una ballena azul",
+            "value": "÷ 100 t",
+            "source": 2
+          }
+        ],
+        "result": "Ballenas azules"
+      }
+    },
+    {
+      "id": "jornada-2027-01-28-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "tecnologia",
+      "ambito": "mundial",
+      "tag": "Pregúntale al robot",
+      "title": "En el segundo que tardas en decir «¿qué hago de cena?», ¿cuántos mensajes recibe ChatGPT en todo el mundo?",
+      "detail": "Desde deberes de matemáticas hasta cartas de amor. Y siempre hay alguien que le da las gracias, por si acaso.",
+      "unit": "mensajes",
+      "answer": 28935.185185185186,
+      "math": "2.500 millones de mensajes al día entre 86.400 segundos: unos 29.000 por segundo.",
+      "referenceExpression": "2500000000 ÷ 86400",
+      "assumptions": "Es la cifra que dio la empresa en julio de 2025; hoy será mayor.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "TechCrunch · ChatGPT users send 2.5 billion prompts a day",
+          "url": "https://techcrunch.com/2025/07/21/chatgpt-users-send-2-5-billion-prompts-a-day/",
+          "fact": "ChatGPT recibe 2.500 millones de mensajes diarios de usuarios de todo el mundo."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un estadio preguntando a la vez",
+        "steps": [
+          "2.500 millones al día es casi un mensaje por cada tres habitantes del planeta.",
+          "Un día tiene 86.400 segundos: con mil millones ya serían más de 11.000 por segundo.",
+          "Salen unos 29.000. Es como si un estadio entero levantara la mano cada segundo."
+        ]
+      },
+      "calc": {
+        "intro": "Repartimos los mensajes de un día entre sus segundos.",
+        "rows": [
+          {
+            "label": "Mensajes al día",
+            "value": "2.500.000.000",
+            "source": 1
+          },
+          {
+            "label": "Segundos de un día",
+            "value": "÷ 86.400"
+          }
+        ],
+        "result": "Mensajes por segundo"
+      }
+    }
+  ]
+}

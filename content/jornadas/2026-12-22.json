@@ -1,0 +1,177 @@
+{
+  "id": "2026-12-22",
+  "name": "Martes",
+  "theme": "Trineos raros, bombillas y despertadores",
+  "questions": [
+    {
+      "id": "jornada-2026-12-22-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "naturaleza",
+      "ambito": "latam",
+      "tag": "Trineo mexicano",
+      "title": "¿Cuántos chihuahuas pesan lo mismo que los nueve renos de Papá Noel, Rodolfo incluido?",
+      "detail": "Imagina que los renos se enferman y México presta a sus perros más famosos. Falta por ver si el trineo despega o solo tiembla.",
+      "unit": "chihuahuas",
+      "answer": 675,
+      "math": "Nueve renos de 150 kg son 1.350 kg. Entre 2 kg por chihuahua: 675.",
+      "referenceExpression": "9 × 150 ÷ 2",
+      "assumptions": "Un reno adulto pesa entre 109 y 318 kg; tomamos 150 kg. Para el perro usamos el centro del estándar, de 1,5 a 2,5 kg.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "National Geographic · Caribou",
+          "url": "https://www.nationalgeographic.com/animals/mammals/facts/caribou",
+          "fact": "Un reno o caribú pesa entre 240 y 700 libras, de 109 a 318 kg."
+        },
+        {
+          "title": "Wikipedia · Chihuahua",
+          "url": "https://en.wikipedia.org/wiki/Chihuahua_(dog_breed)",
+          "fact": "El estándar internacional prefiere ejemplares de entre 1,5 y 2,5 kg."
+        }
+      ],
+      "reasoning": {
+        "heading": "De la nieve al bolso",
+        "steps": [
+          "Un reno pesa como dos personas adultas; un chihuahua, como una bolsa de dos kilos de arroz.",
+          "Harán falta unos 75 perros por cada reno, y hay nueve renos.",
+          "75 × 9 = 675 chihuahuas. El ruido de los ladridos se oiría desde la Luna, si en el espacio se oyera algo."
+        ]
+      },
+      "calc": {
+        "intro": "Pesamos los renos y dividimos entre un chihuahua.",
+        "rows": [
+          {
+            "label": "Renos del trineo",
+            "value": "9"
+          },
+          {
+            "label": "Peso de un reno",
+            "value": "× 150 kg",
+            "source": 1
+          },
+          {
+            "label": "Peso de un chihuahua",
+            "value": "÷ 2 kg",
+            "source": 2
+          }
+        ],
+        "result": "Chihuahuas"
+      }
+    },
+    {
+      "id": "jornada-2026-12-22-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "lugares",
+      "ambito": "mundial",
+      "tag": "Bombilla a bombilla",
+      "title": "Enroscando una bombilla cada 10 segundos, ¿cuántas horas tardarías en poner todas las luces del árbol del Rockefeller Center?",
+      "detail": "El árbol más famoso de Nueva York se enciende cada diciembre junto a la pista de hielo. Tienes escalera, pero estás solo.",
+      "unit": "horas",
+      "answer": 138.88888888888889,
+      "math": "El árbol lleva unas 50.000 luces. A 10 segundos cada una son 500.000 segundos: unas 139 horas.",
+      "referenceExpression": "50000 × 10 ÷ 3600",
+      "assumptions": "El ritmo es un supuesto del juego. En la realidad las luces vienen ya montadas en cables y las coloca un equipo.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Rockefeller Center Christmas Tree",
+          "url": "https://en.wikipedia.org/wiki/Rockefeller_Center_Christmas_Tree",
+          "fact": "El árbol se decora con unas 50.000 luces LED de colores y una estrella de cristal."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2026-12-22-2.jpg",
+        "alt": "El árbol de Navidad del Rockefeller Center iluminado al pie de un rascacielos, entre dos filas de ángeles con trompetas",
+        "credit": "CGP Grey",
+        "url": "https://commons.wikimedia.org/wiki/File:Rockefeller_Center-_Angels_-_Christmas_Tree_(4887934861).jpg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "reasoning": {
+        "heading": "Un árbol de 25 metros en tus manos",
+        "steps": [
+          "Un árbol de casa lleva unas 200 luces. El del Rockefeller mide más de 20 metros y necesita miles.",
+          "A 10 segundos por bombilla pones 360 en una hora. Para 50.000 harán falta más de cien horas.",
+          "50.000 entre 360 son 139 horas: casi seis días sin dormir, o tres semanas y media con horario de oficina."
+        ]
+      },
+      "calc": {
+        "intro": "Multiplicamos las luces por el tiempo de cada una.",
+        "rows": [
+          {
+            "label": "Luces del árbol",
+            "value": "50.000",
+            "source": 1
+          },
+          {
+            "label": "Tiempo por bombilla",
+            "value": "× 10 s",
+            "assumed": true
+          },
+          {
+            "label": "Segundos de una hora",
+            "value": "÷ 3.600"
+          }
+        ],
+        "result": "Horas enroscando"
+      }
+    },
+    {
+      "id": "jornada-2026-12-22-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "hogar",
+      "ambito": "mundial",
+      "tag": "Cinco minutitos más",
+      "title": "Si pospones la alarma cada mañana lo mismo que la gente que usa ese botón, ¿cuántos días enteros de tu vida pasas así en 60 años?",
+      "detail": "Un estudio midió cuánto rato pasamos en ese limbo entre la primera alarma y levantarnos de verdad.",
+      "unit": "días",
+      "answer": 167.29166666666669,
+      "math": "11 minutos al día son 4.015 al año, 2,8 días. En 60 años: unos 167 días.",
+      "referenceExpression": "11 × 365 ÷ 1440 × 60",
+      "assumptions": "La media de 11 minutos corresponde a las noches registradas en la aplicación Sleep Cycle. Suponemos que lo haces todos los días.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Mass General Brigham · Don't hit snooze",
+          "url": "https://www.massgeneralbrigham.org/en/about/newsroom/press-releases/dont-hit-snooze-on-new-research-about-waking-up-each-morning",
+          "fact": "Más de la mitad de los registros acababan posponiendo la alarma, con una media de 11 minutos al día."
+        }
+      ],
+      "reasoning": {
+        "heading": "El limbo de las siete de la mañana",
+        "steps": [
+          "Los investigadores analizaron tres millones de noches y vieron que el ratito extra dura de media 11 minutos.",
+          "Diez minutos al día son unas 60 horas al año, dos días y medio. En 60 años, unos 150 días.",
+          "Con 11 minutos salen 167 días: cinco meses y medio de vida en modo «ya voy»."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos de minutos al día a días en toda una vida.",
+        "rows": [
+          {
+            "label": "Minutos pospuestos al día",
+            "value": "11",
+            "source": 1
+          },
+          {
+            "label": "Días del año",
+            "value": "× 365"
+          },
+          {
+            "label": "Minutos de un día",
+            "value": "÷ 1.440"
+          },
+          {
+            "label": "Años con despertador",
+            "value": "× 60",
+            "assumed": true
+          }
+        ],
+        "result": "Días de cinco minutitos"
+      }
+    }
+  ]
+}

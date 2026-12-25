@@ -1,0 +1,156 @@
+{
+  "id": "2027-01-06",
+  "name": "Miércoles",
+  "theme": "Reyes, camellos y un planeta con paciencia",
+  "questions": [
+    {
+      "id": "jornada-2027-01-06-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "comida",
+      "ambito": "espana",
+      "tag": "Fila con sorpresa",
+      "title": "Si pusieras en fila todos los roscones de Reyes que se comen en España en una temporada, ¿cuántos kilómetros mediría?",
+      "detail": "Roscones de 30 centímetros, uno pegado al otro. En alguno está el haba y en otro, la figurita que te hace rey por un día.",
+      "unit": "km",
+      "answer": 9000,
+      "math": "30 millones de roscones × 30 cm = 9.000 km.",
+      "referenceExpression": "30000000 × 0,3 ÷ 1000",
+      "assumptions": "La cifra es la estimación del sector para la campaña 2025-2026. El tamaño de 30 cm es de un roscón familiar.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "OCU · Roscones de Reyes",
+          "url": "https://www.ocu.org/organizacion/prensa/notas-de-prensa/2025/rosconesnata291225",
+          "fact": "Se calcula que en España se venden unos 30 millones de roscones en estas fechas."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un roscón por casa y otro de repuesto",
+        "steps": [
+          "En España hay unos 19 millones de hogares, así que tocan a más de un roscón y medio por casa.",
+          "Tres roscones de 30 cm hacen casi un metro. Diez millones de metros son 10.000 km.",
+          "Salen 9.000 km de roscones: la distancia de Madrid a Ciudad de México, con nata todo el camino."
+        ]
+      },
+      "calc": {
+        "intro": "Multiplicamos los roscones por su diámetro.",
+        "rows": [
+          {
+            "label": "Roscones vendidos",
+            "value": "30.000.000",
+            "source": 1
+          },
+          {
+            "label": "Diámetro de uno",
+            "value": "× 0,3 m",
+            "assumed": true
+          },
+          {
+            "label": "Metros por km",
+            "value": "÷ 1.000"
+          }
+        ],
+        "result": "Kilómetros de roscón"
+      }
+    },
+    {
+      "id": "jornada-2027-01-06-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "transporte",
+      "ambito": "mundial",
+      "tag": "Camellos con prisa",
+      "title": "Si los Reyes Magos salieron de Babilonia en Nochebuena y llegaron a Belén el 6 de enero, ¿cuántos kilómetros hicieron de media cada noche?",
+      "detail": "Viajaban de noche, para no perder la estrella. En línea recta, doce noches y cero áreas de servicio.",
+      "unit": "km",
+      "answer": 72.70833333333333,
+      "math": "De Babilonia a Belén hay unos 872 km en línea recta. Entre 12 noches: 73 km por noche.",
+      "referenceExpression": "872,5 ÷ 12",
+      "assumptions": "El Evangelio solo dice que venían «de Oriente»; Babilonia es una de las hipótesis. Distancia calculada con las coordenadas de ambas ciudades.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Babylon",
+          "url": "https://en.wikipedia.org/wiki/Babylon",
+          "fact": "Las ruinas de Babilonia están en 32°32′ N, 44°25′ E, en el actual Irak."
+        },
+        {
+          "title": "Wikipedia · Bethlehem",
+          "url": "https://en.wikipedia.org/wiki/Bethlehem",
+          "fact": "Coordenadas de Belén: 31°42′ N, 35°12′ E."
+        }
+      ],
+      "reasoning": {
+        "heading": "Doce noches por el desierto",
+        "steps": [
+          "Entre Babilonia, en el actual Irak, y Belén hay un desierto de casi 900 kilómetros.",
+          "Un camello cargado camina a unos 5 km/h: en una noche larga de invierno puede hacer 50 o 60 km.",
+          "Para llegar a tiempo tenían que hacer 73 cada noche. O los camellos trotaban, o el oro pesaba menos de lo que decían."
+        ]
+      },
+      "calc": {
+        "intro": "Repartimos el camino entre las noches del viaje.",
+        "rows": [
+          {
+            "label": "De Babilonia a Belén",
+            "value": "872,5 km"
+          },
+          {
+            "label": "Noches de viaje",
+            "value": "÷ 12",
+            "assumed": true
+          }
+        ],
+        "result": "Kilómetros por noche"
+      }
+    },
+    {
+      "id": "jornada-2027-01-06-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "espacio",
+      "ambito": "mundial",
+      "tag": "Feliz primer cumpleaños",
+      "title": "¿Cuántos años faltan en 2027 para que Plutón complete su primera vuelta al Sol desde que lo descubrimos?",
+      "detail": "Un granjero convertido en astrónomo lo encontró en 1930. Ha pasado de planeta a planeta enano sin haber cumplido ni un solo año.",
+      "unit": "años",
+      "answer": 150.94,
+      "math": "Plutón tarda 247,94 años en dar una vuelta. Han pasado 97 desde 1930: faltan 151.",
+      "referenceExpression": "247,94 − (2027 − 1930)",
+      "assumptions": "Contamos desde el año del descubrimiento, anunciado en marzo de 1930.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "NASA · Pluto Fact Sheet",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html",
+          "fact": "El periodo orbital de Plutón es de 247,94 años y se descubrió el 18 de febrero de 1930."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un año que dura casi 248",
+        "steps": [
+          "Plutón está tan lejos que su año dura casi 248 de los nuestros.",
+          "Lo descubrió Clyde Tombaugh en 1930: desde entonces han pasado 97 años, poco más de un tercio de la vuelta.",
+          "Faltan 151. La fiesta será en 2178, así que da tiempo a decidir otra vez si es un planeta."
+        ]
+      },
+      "calc": {
+        "intro": "Restamos a la vuelta completa los años que han pasado.",
+        "rows": [
+          {
+            "label": "Un año de Plutón",
+            "value": "247,94 años",
+            "source": 1
+          },
+          {
+            "label": "Años desde 1930",
+            "value": "− 97 años",
+            "source": 1
+          }
+        ],
+        "result": "Años para la fiesta"
+      }
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "id": "2027-02-26",
+  "name": "Viernes",
+  "theme": "Mensajes, pólvora y té",
+  "questions": [
+    {
+      "id": "jornada-2027-02-26-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "historia",
+      "ambito": "mundial",
+      "tag": "Samurái, tiene un fax",
+      "title": "¿Cuántos años coincidieron en el mundo el invento del fax y los samuráis?",
+      "detail": "El fax parece de oficina de los ochenta, pero es más viejo que el teléfono. Los samuráis dejaron de llevar la espada en 1876.",
+      "unit": "años",
+      "answer": 33,
+      "math": "El primer fax se patentó en 1843. En 1876 se prohibió a los samuráis llevar espada: 33 años.",
+      "referenceExpression": "1876 − 1843",
+      "assumptions": "Tomamos esa prohibición como el final de los samuráis. El primer fax era una máquina experimental con péndulos.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Fax",
+          "url": "https://en.wikipedia.org/wiki/Fax",
+          "fact": "Alexander Bain patentó su máquina el 27 de mayo de 1843."
+        },
+        {
+          "title": "Wikipedia · Samurai",
+          "url": "https://en.wikipedia.org/wiki/Samurai",
+          "fact": "En 1876 se prohibió llevar espadas en público a los antiguos samuráis."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un cruce de épocas",
+        "steps": [
+          "El escocés Alexander Bain inventó una máquina para mandar dibujos por un cable más de treinta años antes que el teléfono.",
+          "En Japón, mientras tanto, seguía habiendo guerreros con dos espadas en la cintura.",
+          "Coincidieron 33 años. Abraham Lincoln también vivía: podría haber recibido un fax de un samurái."
+        ]
+      },
+      "calc": {
+        "intro": "Restamos las dos fechas.",
+        "rows": [
+          {
+            "label": "Fin de los samuráis",
+            "value": "1876",
+            "source": 2
+          },
+          {
+            "label": "Primer fax",
+            "value": "− 1843",
+            "source": 1
+          }
+        ],
+        "result": "Años de coincidencia"
+      }
+    },
+    {
+      "id": "jornada-2027-02-26-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cultura",
+      "ambito": "espana",
+      "tag": "Despertador valenciano",
+      "title": "Con el máximo permitido en cada una, ¿cuántos kilos de pólvora se queman en las mascletàs de las Fallas de Valencia, una al día del 1 al 19 de marzo?",
+      "detail": "No son para mirar, sino para escuchar: petardos a las dos de la tarde, a plena luz, que se sienten en el pecho.",
+      "unit": "kg",
+      "answer": 2280,
+      "math": "120 kg al día como máximo, durante 19 días: 2.280 kg.",
+      "referenceExpression": "120 × 19",
+      "assumptions": "Contamos solo las de la plaza del Ayuntamiento y siempre al límite. Algunas usan menos.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Mascletà",
+          "url": "https://en.wikipedia.org/wiki/Masclet%C3%A0",
+          "fact": "Por seguridad, la pólvora está limitada a 120 kg por mascletà."
+        }
+      ],
+      "reasoning": {
+        "heading": "Música con mecha",
+        "steps": [
+          "Una mascletà dura unos seis minutos y el ruido llega a los 120 decibelios, como un concierto pegado al altavoz.",
+          "Diez días a tope serían 1.200 kilos. Son casi el doble de días.",
+          "2.280 kilos de pólvora: el peso de auto y medio, en polvo. El turista que dormía la siesta ya no duerme."
+        ]
+      },
+      "calc": {
+        "intro": "Multiplicamos el límite diario por los días.",
+        "rows": [
+          {
+            "label": "Pólvora por mascletà",
+            "value": "120 kg",
+            "source": 1
+          },
+          {
+            "label": "Días de marzo",
+            "value": "× 19"
+          }
+        ],
+        "result": "Kilos de pólvora"
+      }
+    },
+    {
+      "id": "jornada-2027-02-26-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "comida",
+      "ambito": "mundial",
+      "tag": "Keep calm",
+      "title": "¿Cuántas tazas de té se beben cada segundo en el Reino Unido?",
+      "detail": "Hay té para celebrar, té para las malas noticias y té para cuando no se sabe qué decir. Es decir, siempre.",
+      "unit": "tazas",
+      "answer": 1157.4074074074074,
+      "math": "100 millones de tazas al día ÷ 86.400 segundos = 1.157 por segundo.",
+      "referenceExpression": "100000000 ÷ 86400",
+      "assumptions": "Media de las 24 horas. A las tres de la madrugada, seguramente, baja un poco.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "UK Tea & Infusions Association · Tea FAQs",
+          "url": "https://www.tea.co.uk/tea-faqs",
+          "fact": "En el Reino Unido se beben unos 100 millones de tazas de té al día."
+        }
+      ],
+      "reasoning": {
+        "heading": "Una lluvia constante de té",
+        "steps": [
+          "Son unos 70 millones de habitantes: casi una taza y media por persona al día, bebés incluidos.",
+          "En una hora caen más de cuatro millones de tazas.",
+          "Son 1.157 por segundo. En lo que tardas en decir «¿con leche?» ya van otras mil."
+        ]
+      },
+      "calc": {
+        "intro": "Repartimos las tazas de un día entre sus segundos.",
+        "rows": [
+          {
+            "label": "Tazas al día",
+            "value": "100.000.000",
+            "source": 1
+          },
+          {
+            "label": "Segundos de un día",
+            "value": "÷ 86.400"
+          }
+        ],
+        "result": "Tazas por segundo"
+      }
+    }
+  ]
+}

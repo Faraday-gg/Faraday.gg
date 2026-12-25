@@ -1,0 +1,161 @@
+{
+  "id": "2027-02-10",
+  "name": "Miércoles",
+  "theme": "Goleada, funeral y billetes",
+  "questions": [
+    {
+      "id": "jornada-2027-02-10-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "deportes",
+      "ambito": "mundial",
+      "tag": "La mayor goleada de la historia",
+      "title": "En el partido que acabó 149 a 0, ¿cada cuántos segundos caía un gol?",
+      "detail": "Pasó en Madagascar en 2002. Un equipo, enfadado con el árbitro, se metió todos los goles a sí mismo en señal de protesta.",
+      "unit": "segundos",
+      "answer": 36.241610738255034,
+      "math": "90 minutos son 5.400 segundos. Entre 149 goles: 36 segundos.",
+      "referenceExpression": "90 × 60 ÷ 149",
+      "assumptions": "No contamos el descuento. El rival ni siquiera tenía que tocar la pelota.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · AS Adema 149-0 SO l'Emyrne",
+          "url": "https://en.wikipedia.org/wiki/AS_Adema_149%E2%80%930_SO_l%27Emyrne",
+          "fact": "Los jugadores del SO l'Emyrne se marcaron 149 goles, uno cada 36 segundos, en protesta por el arbitraje."
+        }
+      ],
+      "reasoning": {
+        "heading": "Portero, no te muevas",
+        "steps": [
+          "Cien goles en 90 minutos ya sería uno cada 54 segundos.",
+          "Con 149 no daba tiempo a mucho más que sacar del centro y volver corriendo.",
+          "Uno cada 36 segundos. El público pidió que le devolvieran el dinero, aunque goles vio."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos la duración del partido entre los goles.",
+        "rows": [
+          {
+            "label": "Segundos de partido",
+            "value": "5.400 s"
+          },
+          {
+            "label": "Goles",
+            "value": "÷ 149",
+            "source": 1
+          }
+        ],
+        "result": "Segundos por gol"
+      }
+    },
+    {
+      "id": "jornada-2027-02-10-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "naturaleza",
+      "ambito": "espana",
+      "tag": "Miércoles de sardina",
+      "title": "Si la sardina de 5 metros que se quema en el Carnaval de Las Palmas fuera de carne y espina, ¿cuántos kilos pesaría?",
+      "detail": "Hoy es Miércoles de Ceniza: en España muchos carnavales terminan con un entierro muy llorado, el de una sardina gigante. Una de verdad mide 20 cm y pesa 70 g.",
+      "unit": "kg",
+      "answer": 1093.75,
+      "math": "Es 25 veces más larga, más ancha y más alta: 25³ = 15.625 veces más pesada. × 70 g = 1.094 kg.",
+      "referenceExpression": "(5 ÷ 0,2)^3 × 0,07",
+      "assumptions": "Suponemos la misma forma a escala. El peso de una sardina de 20 cm es aproximado.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "RTVC · Gran Canaria entierra a su sardina",
+          "url": "https://rtvc.es/gran-canaria-entierra-a-su-sardina-1-de-marzo-de-2026/",
+          "fact": "La sardina de 2026 medía 5 metros de largo, hecha de madera y corcho."
+        },
+        {
+          "title": "Wikipedia · European pilchard",
+          "url": "https://en.wikipedia.org/wiki/European_pilchard",
+          "fact": "La sardina europea mide entre 15 y 25 cm."
+        }
+      ],
+      "reasoning": {
+        "heading": "La trampa de crecer en tres direcciones",
+        "steps": [
+          "La primera tentación es multiplicar 70 gramos por 25: ni dos kilos. Pero también es 25 veces más ancha y más alta.",
+          "Hay que multiplicar tres veces por 25, y eso son 15.625 sardinas.",
+          "Pesaría 1.094 kilos, como un auto pequeño. Con esa se invita a todo el carnaval, viudas incluidas."
+        ]
+      },
+      "calc": {
+        "intro": "Multiplicamos el tamaño en las tres direcciones.",
+        "rows": [
+          {
+            "label": "Veces más larga",
+            "value": "5 ÷ 0,2 = 25",
+            "source": 1
+          },
+          {
+            "label": "Veces más pesada",
+            "value": "25³ = 15.625"
+          },
+          {
+            "label": "Una sardina de 20 cm",
+            "value": "× 0,07 kg",
+            "assumed": true
+          }
+        ],
+        "result": "Kilos de sardina"
+      }
+    },
+    {
+      "id": "jornada-2027-02-10-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "dinero",
+      "ambito": "mundial",
+      "tag": "Pobres billonarios",
+      "title": "En Zimbabue hubo billetes de 100 billones de dólares. Al cambio final de 2015, ¿cuántos hacían falta para un café de 4 dólares estadounidenses?",
+      "detail": "Un 1 con catorce ceros. Los precios subían tan rápido que convenía pagar el almuerzo antes de comérselo.",
+      "unit": "billetes",
+      "answer": 10,
+      "math": "Se cambiaban 250 billones de dólares de Zimbabue por 1 estadounidense. 4 dólares son 1.000 billones: 10 billetes.",
+      "referenceExpression": "4 × 250 ÷ 100",
+      "assumptions": "Un billón es un millón de millones. Hoy los coleccionistas pagan bastante más por cada billete.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Banknote News · Zimbabwe dollar to be demonetized",
+          "url": "https://banknotenews.com/?p=7463",
+          "fact": "El billete de 100 billones valía 0,40 dólares estadounidenses en 2015; el cambio era de 250 billones a 1."
+        }
+      ],
+      "reasoning": {
+        "heading": "El dinero que no valía nada",
+        "steps": [
+          "Con 100 billones en la mano podías comprar... 40 centavos de cualquier cosa.",
+          "Un dólar estadounidense eran 250 billones: dos billetes y medio.",
+          "Para el café de 4 dólares, 10 billetes. La propina, otro billón, y quedas como un tacaño."
+        ]
+      },
+      "calc": {
+        "intro": "Calculamos el café en billones y dividimos.",
+        "rows": [
+          {
+            "label": "Precio del café",
+            "value": "4 $",
+            "assumed": true
+          },
+          {
+            "label": "Billones por dólar",
+            "value": "× 250",
+            "source": 1
+          },
+          {
+            "label": "Valor de un billete",
+            "value": "÷ 100 billones",
+            "source": 1
+          }
+        ],
+        "result": "Billetes"
+      }
+    }
+  ]
+}

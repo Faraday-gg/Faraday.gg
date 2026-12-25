@@ -126,10 +126,10 @@ try{
   // generateDay: los lunes prueba antes con la comunidad; los demás días ni la mira.
   let asked=0;const saved=[];
   const fakeStore={async dayInfo(){return null},async saveGeneratedDay(day){saved.push(day)}};
-  const fromCommunity={day:{id:'2027-03-01',questions:[{title:'¿A?'}]},done:async()=>{asked++}};
-  r=await generateDay({date:'2027-03-01',store:fakeStore,apiKey:'x',log:()=>{},community:async()=>fromCommunity});
+  const fromCommunity={day:{id:'2030-03-04',questions:[{title:'¿A?'}]},done:async()=>{asked++}};
+  r=await generateDay({date:'2030-03-04',store:fakeStore,apiKey:'x',log:()=>{},community:async()=>fromCommunity});
   assert.equal(r.reason,'preguntas de la comunidad');assert.equal(saved[0],fromCommunity.day);assert.equal(asked,1);
-  await assert.rejects(generateDay({date:'2027-03-02',store:fakeStore,apiKey:'x',log:()=>{},attempts:1,fetch:async()=>{throw Error('sin red')},community:async()=>{asked+=10;return fromCommunity}}),/sin red/);
+  await assert.rejects(generateDay({date:'2030-03-05',store:fakeStore,apiKey:'x',log:()=>{},attempts:1,fetch:async()=>{throw Error('sin red')},community:async()=>{asked+=10;return fromCommunity}}),/sin red/);
   assert.equal(asked,1,'Un martes no se usa la comunidad');
 
   // Libro contable (decisión 0057): cada cambio de saldo queda apuntado y los apuntes suman el saldo.

@@ -1,0 +1,164 @@
+{
+  "id": "2027-02-09",
+  "name": "Martes",
+  "theme": "Bananas de lujo, pinceles y toros",
+  "questions": [
+    {
+      "id": "jornada-2027-02-09-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "dinero",
+      "ambito": "mundial",
+      "tag": "Arte fresco",
+      "title": "Con lo que se pagó por la banana pegada a la pared del artista Maurizio Cattelan, ¿cuántos millones de bananas normales de 30 centavos podrías comprar?",
+      "detail": "En 2024 un empresario pagó 6,2 millones de dólares por la obra. Unos días después se la comió delante de los periodistas.",
+      "unit": "millones de bananas",
+      "answer": 20.666666666666668,
+      "math": "6,2 millones de dólares ÷ 0,30 = 20,7 millones de bananas.",
+      "referenceExpression": "6200000 ÷ 0,3 ÷ 1000000",
+      "assumptions": "30 centavos es más o menos lo que le costó al artista cada banana en una tienda de Miami. No incluye cinta adhesiva.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Comedian (artwork)",
+          "url": "https://en.wikipedia.org/wiki/Comedian_(artwork)",
+          "fact": "En noviembre de 2024 se vendió por 6,2 millones de dólares; el artista compró las bananas a unos 30 centavos."
+        }
+      ],
+      "reasoning": {
+        "heading": "Lo caro es el certificado",
+        "steps": [
+          "Lo que se compra no es la fruta, sino un papel que explica cómo pegarla. La banana se cambia cuando se pone fea.",
+          "Con un dólar compras tres bananas; con un millón, más de tres millones.",
+          "Con 6,2 millones de dólares, 20,7 millones. Pegarlas todas llevaría bastante cinta."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos el precio de la obra entre una banana.",
+        "rows": [
+          {
+            "label": "Precio de la obra",
+            "value": "6.200.000 $",
+            "source": 1
+          },
+          {
+            "label": "Una banana",
+            "value": "÷ 0,30 $",
+            "source": 1
+          },
+          {
+            "label": "Para verlo en millones",
+            "value": "÷ 1.000.000"
+          }
+        ],
+        "result": "Millones de bananas"
+      }
+    },
+    {
+      "id": "jornada-2027-02-09-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cultura",
+      "ambito": "mundial",
+      "tag": "Manos a la obra",
+      "title": "¿Cada cuántos días terminaba un cuadro al óleo Vincent van Gogh?",
+      "detail": "Empezó a pintar tarde, casi a los 30 años, y murió a los 37. En ese rato hizo unos 860 óleos y casi no vendió ninguno.",
+      "unit": "días",
+      "answer": 4.244186046511628,
+      "math": "Diez años son 3.650 días. Entre 860 óleos: uno cada 4,2 días.",
+      "referenceExpression": "10 × 365 ÷ 860",
+      "assumptions": "Contamos toda su década de artista. No incluimos dibujos ni acuarelas: con ellos pasan de 2.000 obras.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Vincent van Gogh",
+          "url": "https://en.wikipedia.org/wiki/Vincent_van_Gogh",
+          "fact": "En poco más de una década creó unas 2.100 obras, entre ellas unos 860 óleos."
+        }
+      ],
+      "reasoning": {
+        "heading": "Más de uno por semana",
+        "steps": [
+          "860 cuadros en diez años son 86 al año.",
+          "Un año tiene 52 semanas, así que tocan a más de uno y medio por semana.",
+          "Uno cada 4,2 días. En los últimos meses iba a casi un cuadro diario. El óleo ni se había secado."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos los días de su carrera entre los cuadros.",
+        "rows": [
+          {
+            "label": "Años pintando",
+            "value": "10",
+            "source": 1
+          },
+          {
+            "label": "Días por año",
+            "value": "× 365"
+          },
+          {
+            "label": "Óleos",
+            "value": "÷ 860",
+            "source": 1
+          }
+        ],
+        "result": "Días por cuadro"
+      }
+    },
+    {
+      "id": "jornada-2027-02-09-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "lugares",
+      "ambito": "espana",
+      "tag": "El toro de la colina",
+      "title": "¿Cuántas veces más alto que un toro de verdad es el toro de Osborne que se ve junto a las carreteras de España?",
+      "detail": "Nació en 1956 como anuncio de un brandy. Quisieron quitarlos, la gente protestó y ahí siguen, sin decir ya qué anuncian.",
+      "unit": "veces",
+      "answer": 9.333333333333334,
+      "math": "La silueta mide 14 m; un toro bravo, alrededor de 1,5 m hasta el lomo. 14 ÷ 1,5 = 9,3 veces.",
+      "referenceExpression": "14 ÷ 1,5",
+      "assumptions": "La altura del toro real es un supuesto. También hay algunas siluetas más pequeñas, de 7 metros.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Osborne bull",
+          "url": "https://en.wikipedia.org/wiki/Osborne_bull",
+          "fact": "Las siluetas grandes miden 14 metros y pesan 4 toneladas; en julio de 2022 quedaban 92."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-02-09-3.jpg",
+        "alt": "La silueta negra del toro de Osborne sobre un campo de cereal recién cortado",
+        "credit": "Miguel Angel Masegosa Martínez",
+        "url": "https://commons.wikimedia.org/wiki/File:Toro_de_Osborne_(49323741342).jpg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "reasoning": {
+        "heading": "Cuatro toneladas de chapa",
+        "steps": [
+          "Un toro de lidia te llega más o menos por el pecho. Mejor no comprobarlo.",
+          "La silueta tiene la altura de un edificio de cinco plantas.",
+          "Es 9,3 veces más alta. Aguanta vientos muy fuertes, y no embiste: por eso es tan querida."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos una altura entre la otra.",
+        "rows": [
+          {
+            "label": "Toro de Osborne",
+            "value": "14 m",
+            "source": 1
+          },
+          {
+            "label": "Un toro de verdad",
+            "value": "÷ 1,5 m",
+            "assumed": true
+          }
+        ],
+        "result": "Veces más alto"
+      }
+    }
+  ]
+}

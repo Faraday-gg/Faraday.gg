@@ -1,0 +1,165 @@
+{
+  "id": "2027-03-01",
+  "name": "Lunes",
+  "theme": "Estatuas, estirones y casillas",
+  "questions": [
+    {
+      "id": "jornada-2027-03-01-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "arquitectura",
+      "ambito": "latam",
+      "tag": "Duelo de brazos abiertos",
+      "title": "¿Cuántos metros más alto es el Cristo de Cochabamba, en Bolivia, que el famoso Cristo de Río de Janeiro?",
+      "detail": "El de Río sale en todas las postales. El boliviano, el Cristo de la Concordia, es más alto y casi nadie lo sabe.",
+      "unit": "metros",
+      "answer": 3.4399999999999977,
+      "math": "El de Cochabamba mide 33,44 m; el de Río, 30. La diferencia es de 3,44 m.",
+      "referenceExpression": "33,44 − 30",
+      "assumptions": "Comparamos solo las estatuas, sin los pedestales.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Cristo de la Concordia",
+          "url": "https://en.wikipedia.org/wiki/Cristo_de_la_Concordia",
+          "fact": "La estatua mide 33,44 metros, sin contar un pedestal de 6,24."
+        },
+        {
+          "title": "Wikipedia · Christ the Redeemer",
+          "url": "https://en.wikipedia.org/wiki/Christ_the_Redeemer_(statue)",
+          "fact": "La estatua mide 30 metros, sin contar un pedestal de 8."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-03-01-1.jpg",
+        "alt": "El Cristo de la Concordia, una estatua blanca con los brazos abiertos, en lo alto de un cerro de Cochabamba",
+        "credit": "Einar Paz",
+        "url": "https://commons.wikimedia.org/wiki/File:Camino_al_Cristo_de_la_Concordia_-_Cocha.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "reasoning": {
+        "heading": "Treinta y tres metros y un poquito",
+        "steps": [
+          "Los dos abren los brazos sobre su ciudad, y los dos se ven desde casi cualquier calle.",
+          "El boliviano mide algo más de 33 metros: un metro por cada año de la vida de Cristo, y un poquito más.",
+          "Le saca 3,44 metros, más que la altura de un aro de baloncesto. Río responde con mejores playas."
+        ]
+      },
+      "calc": {
+        "intro": "Restamos las dos alturas.",
+        "rows": [
+          {
+            "label": "Cristo de la Concordia",
+            "value": "33,44 m",
+            "source": 1
+          },
+          {
+            "label": "Cristo Redentor",
+            "value": "− 30 m",
+            "source": 2
+          }
+        ],
+        "result": "Metros de diferencia"
+      }
+    },
+    {
+      "id": "jornada-2027-03-01-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "espacio",
+      "ambito": "mundial",
+      "tag": "Messi, talla L",
+      "title": "Los astronautas crecen hasta un 3 % en el espacio. ¿Cuántos centímetros ganaría Lionel Messi, que mide 1,70 m?",
+      "detail": "Sin la gravedad apretando, la columna se estira como un muelle. Habría que rehacerle los pantalones.",
+      "unit": "cm",
+      "answer": 5.1,
+      "math": "El 3 % de 170 cm son 5,1 cm.",
+      "referenceExpression": "170 × 0,03",
+      "assumptions": "Es el máximo que se ha visto en estancias largas. Al volver a la Tierra se pierde en unos meses.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Space.com · Astronauts taller in space",
+          "url": "https://www.space.com/19116-astronauts-taller-space-spines.html",
+          "fact": "Los astronautas pueden crecer hasta un 3 % durante su estancia en el espacio."
+        },
+        {
+          "title": "Wikipedia · Lionel Messi",
+          "url": "https://en.wikipedia.org/wiki/Lionel_Messi",
+          "fact": "Mide 1,70 m."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un estirón a los treinta y tantos",
+        "steps": [
+          "Entre las vértebras hay unas almohadillas que en la Tierra van siempre aplastadas.",
+          "En órbita se hinchan. Un 1 % serían 1,7 centímetros; un 3 %, el triple.",
+          "Ganaría 5,1 centímetros. Más cabezazos, menos regates: no compensa."
+        ]
+      },
+      "calc": {
+        "intro": "Calculamos el tres por ciento de su altura.",
+        "rows": [
+          {
+            "label": "Altura de Messi",
+            "value": "170 cm",
+            "source": 2
+          },
+          {
+            "label": "Estirón en el espacio",
+            "value": "× 0,03",
+            "source": 1
+          }
+        ],
+        "result": "Centímetros ganados"
+      }
+    },
+    {
+      "id": "jornada-2027-03-01-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "hogar",
+      "ambito": "mundial",
+      "tag": "Con 16 no se puede",
+      "title": "En un sudoku normal de 9 × 9, ¿cuántas casillas se pueden dejar vacías como máximo para que tenga una sola solución?",
+      "detail": "Durante años nadie sabía el límite. Un equipo irlandés lo resolvió con máquinas que probaron millones y millones de sudokus.",
+      "unit": "casillas",
+      "answer": 64,
+      "math": "Hacen falta al menos 17 números de pista. De 81 casillas, quedan 64 vacías.",
+      "referenceExpression": "81 − 17",
+      "assumptions": "Un sudoku bien hecho tiene una única solución. Con menos de 17 pistas, nunca hay una sola.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Mathematics of Sudoku",
+          "url": "https://en.wikipedia.org/wiki/Mathematics_of_Sudoku",
+          "fact": "En 2014 se publicó la demostración de que un sudoku necesita al menos 17 pistas."
+        }
+      ],
+      "reasoning": {
+        "heading": "El sudoku más vacío del mundo",
+        "steps": [
+          "Un sudoku tiene 9 × 9 casillas: 81. Los del periódico suelen traer entre 25 y 35 pistas.",
+          "Se conocían miles con 17 pistas, pero ninguno con 16. Demostrar que no existe ninguno llevó un año de cálculo.",
+          "Como máximo, 64 casillas vacías. Suerte, y usa lápiz."
+        ]
+      },
+      "calc": {
+        "intro": "Restamos las pistas mínimas a todas las casillas.",
+        "rows": [
+          {
+            "label": "Casillas del sudoku",
+            "value": "9 × 9 = 81"
+          },
+          {
+            "label": "Pistas mínimas",
+            "value": "− 17",
+            "source": 1
+          }
+        ],
+        "result": "Casillas vacías"
+      }
+    }
+  ]
+}

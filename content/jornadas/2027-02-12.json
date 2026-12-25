@@ -1,0 +1,166 @@
+{
+  "id": "2027-02-12",
+  "name": "Viernes",
+  "theme": "Naturalistas, hamburguesas y planetas",
+  "questions": [
+    {
+      "id": "jornada-2027-02-12-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "historia",
+      "ambito": "mundial",
+      "tag": "Marinero en tierra",
+      "title": "De cada 10 días de su famoso viaje en el Beagle, ¿cuántos pasó Charles Darwin en tierra firme?",
+      "detail": "Hoy es su cumpleaños. Fueron casi cinco años de vuelta al mundo, y él se mareaba muchísimo en el barco.",
+      "unit": "días",
+      "answer": 6.842105263157895,
+      "math": "Pasó 39 meses en tierra y 18 en el mar. 39 ÷ 57 = 6,8 de cada 10.",
+      "referenceExpression": "39 ÷ (39 + 18) × 10",
+      "assumptions": "Contamos los 57 meses que suman las dos partes del viaje, entre 1831 y 1836.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Second voyage of HMS Beagle",
+          "url": "https://en.wikipedia.org/wiki/Second_voyage_of_HMS_Beagle",
+          "fact": "Darwin pasó tres años y tres meses en tierra y 18 meses en el mar."
+        }
+      ],
+      "reasoning": {
+        "heading": "El peor marinero de la ciencia",
+        "steps": [
+          "Todo el mundo lo imagina en cubierta, mirando al horizonte. La verdad es que bajaba siempre que podía.",
+          "Tres años y tres meses son 39 meses a pie y a caballo, sobre todo por Sudamérica.",
+          "Son 6,8 días de cada 10. Las grandes ideas le llegaron con los pies en el suelo y el estómago tranquilo."
+        ]
+      },
+      "calc": {
+        "intro": "Comparamos los meses en tierra con el total.",
+        "rows": [
+          {
+            "label": "Meses en tierra",
+            "value": "39",
+            "source": 1
+          },
+          {
+            "label": "Meses de viaje",
+            "value": "÷ (39 + 18)",
+            "source": 1
+          },
+          {
+            "label": "De cada 10 días",
+            "value": "× 10"
+          }
+        ],
+        "result": "Días en tierra"
+      }
+    },
+    {
+      "id": "jornada-2027-02-12-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "comida",
+      "ambito": "mundial",
+      "tag": "Lo de siempre, por favor",
+      "title": "¿Cuántas toneladas pesan todas las Big Mac que se ha comido el estadounidense Don Gorske?",
+      "detail": "Tiene el récord mundial: más de 35.000 desde 1972, casi dos al día. Guarda las cajas y dice que está sano.",
+      "unit": "toneladas",
+      "answer": 7.7,
+      "math": "35.000 hamburguesas × 220 g = 7.700 kg: 7,7 toneladas.",
+      "referenceExpression": "35000 × 0,22 ÷ 1000",
+      "assumptions": "220 g es un supuesto para la hamburguesa ya hecha: McDonald's da 240 g antes de cocinarla.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Guinness World Records · Don Gorske",
+          "url": "https://www.guinnessworldrecords.com/news/2025/3/man-who-enjoys-daily-burgers-has-35000th-big-mac-since-1972-where-did-the-time-go",
+          "fact": "Alcanzó las 35.000 Big Mac en 2025, contando desde 1972."
+        },
+        {
+          "title": "McDonald's · Weight of a Big Mac",
+          "url": "https://www.mcdonalds.com/gb/en-gb/help/faq/what-s-the-average-weight-in-grams-of-a-big-mac.html",
+          "fact": "Una Big Mac pesa 240 g antes de cocinarla."
+        }
+      ],
+      "reasoning": {
+        "heading": "Más de un elefante de hamburguesas",
+        "steps": [
+          "Cinco hamburguesas pasan del kilo. Con dos al día, son más de 150 kilos al año.",
+          "Mil hamburguesas pesan 220 kilos. Él lleva 35 veces mil.",
+          "Son 7,7 toneladas, más que un elefante. Las papas fritas, dice, casi nunca las pide: hay que cuidarse."
+        ]
+      },
+      "calc": {
+        "intro": "Multiplicamos las hamburguesas por su peso.",
+        "rows": [
+          {
+            "label": "Big Mac comidas",
+            "value": "35.000",
+            "source": 1
+          },
+          {
+            "label": "Peso de cada una",
+            "value": "× 0,22 kg",
+            "assumed": true
+          },
+          {
+            "label": "Kilos por tonelada",
+            "value": "÷ 1.000"
+          }
+        ],
+        "result": "Toneladas de Big Mac"
+      }
+    },
+    {
+      "id": "jornada-2027-02-12-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "espacio",
+      "ambito": "mundial",
+      "tag": "Cabe justito",
+      "title": "Todos los demás planetas del sistema solar, puestos en fila, caben entre la Tierra y la Luna. ¿Cuántos kilómetros sobran?",
+      "detail": "Sí, hasta Júpiter y Saturno, si dejas los anillos en casa. Es el dato favorito de cualquier astrónomo en una fiesta.",
+      "unit": "km",
+      "answer": 4384.599999999977,
+      "math": "Los siete diámetros suman 380.015 km. Hasta la Luna hay 384.400: sobran unos 4.385 km.",
+      "referenceExpression": "384400 − 2 × (2439,4 + 6051,8 + 3389,5 + 69911 + 58232 + 25362 + 24622)",
+      "assumptions": "Usamos el radio medio de cada planeta y la distancia media a la Luna, que cambia a lo largo del mes.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "NASA JPL · Planetary physical parameters",
+          "url": "https://ssd.jpl.nasa.gov/planets/phys_par.html",
+          "fact": "Da el radio medio de cada planeta; el de Júpiter, 69.911 km."
+        },
+        {
+          "title": "NASA · Moon Fact Sheet",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+          "fact": "La distancia media entre la Tierra y la Luna es de unos 384.400 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "El hueco más grande que parece pequeño",
+        "steps": [
+          "Júpiter y Saturno juntos ya ocupan más de 256.000 kilómetros. Parece que no va a caber nada más.",
+          "Urano y Neptuno suman otros 100.000, y los tres pequeños, menos de 24.000.",
+          "Sobran 4.385 km: lo justo para meter también a Plutón, que mide 2.377. Pobre, para una vez que lo invitan."
+        ]
+      },
+      "calc": {
+        "intro": "Restamos los siete diámetros a la distancia.",
+        "rows": [
+          {
+            "label": "Distancia a la Luna",
+            "value": "384.400 km",
+            "source": 2
+          },
+          {
+            "label": "Los siete planetas en fila",
+            "value": "− 380.015 km",
+            "source": 1
+          }
+        ],
+        "result": "Kilómetros de sobra"
+      }
+    }
+  ]
+}
