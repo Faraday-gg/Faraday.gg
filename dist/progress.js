@@ -9,7 +9,7 @@
 // Y las medallas e insignias (decisión 0035): aquí se llevan las cifras que las miden, se guarda lo conseguido y se pinta
 // la pestaña «Medallas» y la vitrina del perfil. El catálogo, la regla y el dibujo están en medals.js.
 (()=>{
-  const KEY='casi-casi:progreso',shell=$('#profile-shell'),main=$('#profile-main'),chip=$('#home-profile'),stage=$('#home-avatar');
+  const KEY='casi-casi:progreso',shell=$('#profile-shell'),layout=shell.querySelector('.profile-layout'),main=$('#profile-main'),chip=$('#home-profile'),stage=$('#home-avatar');
   const homeProgress=$('#home-progress'),homeProgressLevel=$('#home-progress-level'),homeProgressNote=$('#home-progress-note'),homeProgressFill=$('#home-progress-fill');
   const int=n=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:0,useGrouping:'always'}).format(n);
   const COIN='<span class="coin" aria-hidden="true">≈</span>',coins=n=>`${int(n)} ${COIN}<span class="sr-only"> faradios</span>`;
@@ -180,6 +180,8 @@
   // Mira si hay logros nuevos. Se llama tras cada cambio del progreso (refresh); al cargar la página no se anuncia.
   let booted=false;
   function checkMedals(){
+    // Con un cofre abriéndose se espera a que se cierre: el aviso destriparía el premio.
+    if(ChestOpen.open||opening)return;
     const fresh=Medals.earned(medalStats()).filter(id=>!state.medals.got[id]);if(!fresh.length)return;
     const today=madrid();for(const id of fresh)state.medals.got[id]=today;
     state.medals.fresh=[...new Set([...state.medals.fresh,...fresh])];save();
@@ -191,7 +193,7 @@
   // La ceremonia enseña las que aún no se han visto y las da por vistas.
   function celebrateFresh(){
     const fresh=state.medals.fresh;if(!fresh.length)return;
-    state.medals.fresh=[];save();Medals.celebrate(fresh,{onClose:()=>{refresh();$('#profile-close').focus()}});
+    state.medals.fresh=[];save();Medals.celebrate(fresh,{onClose:()=>{refresh();$('#profile-close').focus({preventScroll:true})}});
   }
 
   // Al llegar a un rango nuevo en las clasificatorias (ranked.js), se avisa de las piezas que da y se repinta.
@@ -259,7 +261,8 @@
   });
 
   // Chapa de la portada: avatar, nivel, faradios y un punto si hay misiones por recoger o cofres por abrir.
-  function refresh(){
+  // sync = llega del servidor: si no ha cambiado nada de lo que se pinta, el perfil abierto no se rehace.
+  function refresh(sync=false){
     checkMedals();
     const boxes=chestTotal(),missions=pending(),level=info();
     if(chip){chip.setAttribute('aria-label',`Tu perfil, nivel ${level.level}, ${state.coins} faradios`);const waiting=missions+boxes+state.medals.fresh.length;chip.innerHTML=`<span class="duel-avatar small">${Avatar.render(look(),{bust:true})}</span><span class="home-profile-text"><b>Nv. ${level.level}</b><span>${coins(state.coins)}</span></span>${waiting?`<i class="profile-dot" aria-label="${waiting} avisos: misiones por recoger, cofres por abrir o medallas nuevas">${waiting}</i>`:''}`}
@@ -279,8 +282,10 @@
       chest.hidden=!boxes;
       chest.textContent=boxes===1?'Abrir 1 cofre':`Abrir ${boxes} cofres`;
     }
-    if(!shell.hidden)draw();
+    if(!shell.hidden&&!(sync&&drawn===drawKey()))draw();
   }
+  let drawn='';
+  const drawKey=()=>JSON.stringify([{...state,savedAt:0},linked,plus,plusUntil,billing,planKnown,shield,editionInfo,madrid()]);
 
   // Perfil: el avatar a la izquierda y, a la derecha, el armario (con tienda), las misiones o los cofres.
   let tab='armario',slot='top',trying=null,show='todo',query='',grade='';
@@ -340,7 +345,7 @@
       const {cue,selected,inheritedName,name}=open,kinds=Object.fromEntries(Celebrations.KINDS);
       // Cada opción, con el gesto que de verdad haría (para el icono y el color de la carta).
       const options=[['',celebrationMode==='all'?'Original del juego':'Como en general',celebrationMode==='all'?'':inheritedName],
-        ...(celebrationMode==='all'?[]:[['default','Original de este modo','']]),['none','Sin gesto','Se queda quieto'],
+        ...(celebrationMode==='all'?[]:[['default','Original de este modo','']]),['none','Sin gesto','Quieto'],
         ...CLIPS.map(item=>[item.id,item.name,''])];
       cards=options.map(([value,label,note])=>{
         const clip=cueReaction(cue.id,value).clip,item=emoteOf(clip),on=selected===value,kind=value==='none'?'neutro':item?.kind||'neutro';
@@ -350,7 +355,7 @@
     }
     return `<div class="wardrobe-filter gesture-filter" role="group" aria-label="Qué momentos ver">${chips.map(([id,label,list])=>`<button type="button" aria-pressed="${id===cueGroup}" data-cue-group="${id}">${label} <small>${list.length}</small></button>`).join('')}<button type="button" class="gesture-toggle" aria-pressed="${cueChanged}" data-cue-changed>Solo las que he cambiado <small>${changed.length}</small></button></div>
 ${shown.length?`<div class="cue-tabs" role="tablist" aria-label="Momentos">${tabs}</div>
-<p class="gesture-note">Pasa el ratón por un gesto para verlo en tu avatar y tócalo para elegirlo en <b>${open.name}</b>. Se guarda al momento; todos están incluidos.</p>
+<p class="gesture-note">${matchMedia('(hover:none)').matches?'Toca un gesto para elegirlo y verlo en tu avatar. Se guarda al momento.':`Pasa el ratón por un gesto para verlo en tu avatar y tócalo para elegirlo en <b>${open.name}</b>. Se guarda al momento; todos están incluidos.`}</p>
 <div class="profile-items emote-items cue-cards" role="group" aria-label="Gestos para ${open.name}">${cards}</div>`:`<p class="wardrobe-empty">${empty}</p>`}
 <button type="button" class="duel-link celebrations-reset" data-reset-celebrations>Restablecer ${celebrationMode==='all'?'la selección general':'este modo'}</button>`;
   }
@@ -473,14 +478,14 @@ ${shown.length?`<div class="cue-tabs" role="tablist" aria-label="Momentos">${tab
   function editionTry(item,missing){
     const edition=item.edition,left=editionInfo[edition.id]?.left;
     const note=`<p class="profile-try-note">Edición de colección n.º ${edition.n}: ${int(edition.total)} unidades numeradas, una por cuenta.${Number.isInteger(left)?(left>0?` Quedan ${int(left)}.`:' Está agotada.'):''} Se puede comprar y vender en el mercado.</p><button type="button" class="game-secondary" data-open-market="${edition.id}">Ver en el mercado</button>`;
-    if(!linked)return note+'<p class="profile-try-note">Las ediciones se compran con cuenta: entra para conseguir la tuya.</p>';
+    if(!linked)return note+'<p class="profile-try-note">Se compra con cuenta: entra para conseguir la tuya.</p>';
     if(left===0)return note;
     if(levelOf(state.xp)<edition.level)return note+`<p class="profile-try-note">Se compra desde el nivel ${edition.level}.</p>`;
     return note+`<button type="button" class="game-primary" data-buy-edition${missing>0?' disabled':''}>${missing>0?`Te faltan ${coins(missing)}`:`Comprar · ${coins(edition.price)}`}</button>`;
   }
   async function syncEditions(){
     if(!linked)return;
-    try{const {editions}=await cloud('ediciones');editionInfo=Object.fromEntries(editions.map(one=>[one.id,one]));if(!shell.hidden)refresh()}catch{}
+    try{const {editions}=await cloud('ediciones');editionInfo=Object.fromEntries(editions.map(one=>[one.id,one]));if(!shell.hidden)refresh(true)}catch{}
   }
   // Pestaña Armario: colección, cuerpo, categorías (las partes del avatar con lo que tienes de cada una y, al final,
   // Celebraciones y Emotes), los filtros de la categoría elegida y sus cartas o filas.
@@ -528,8 +533,8 @@ ${shown.length?`<div class="cue-tabs" role="tablist" aria-label="Momentos">${tab
     if(linked){
       if(opening)return;opening=true;
       serverAsk('abrir-cofre',{type},'No se pudo abrir el cofre. Inténtalo otra vez.','Ese cofre ya no está.').then(data=>{
-        opening=false;if(!data){syncServer();return}
-        applyServer(data,true);state.stats.chests++;showChest(type,data.rewards,false);serverCoins(data.coins);
+        if(!data){opening=false;refresh();syncServer();return}
+        applyServer(data,true);opening=false;state.stats.chests++;showChest(type,data.rewards,false);serverCoins(data.coins);
       });
       return;
     }
@@ -552,10 +557,13 @@ ${shown.length?`<div class="cue-tabs" role="tablist" aria-label="Momentos">${tab
       const [itemSlot,id]=key.split(':'),item=Avatar.find(itemSlot,id),zoom=ZOOM[itemSlot]||'';
       return {...reward,key,name:item.name,slot:SLOT_NAME[itemSlot],art:Avatar.render(Avatar.preview(item,current.body),{bust:!zoom,zoom}),figure:Avatar.render(wear(current,itemSlot,id),{live:true,reaction:reaction('all','reward')})};
     });
-    save();refresh();
-    ChestOpen.play(type,rewards,{more:chestTotal(),onClose:refresh,
+    // Se guarda antes de la animación y se repinta con ella ya en pantalla. Al cerrar, el repintado espera un instante:
+    // si se encadena «Abrir otro», las medallas se anuncian cuando se cierre el último.
+    save();
+    ChestOpen.play(type,rewards,{more:chestTotal(),onClose:()=>setTimeout(refresh),
       onEquip:key=>{const [itemSlot,id]=key.split(':');state.look={...look(),[itemSlot]:id};save()},
       onMore:()=>openChest(state.chests[type]?type:Chests.TYPES.find(other=>state.chests[other]))});
+    refresh();
   }
   // Comprar un cofre con faradios: como mucho Chests.BUY_CAP al día. Se abre en el momento.
   function buyChest(type){
@@ -628,7 +636,7 @@ ${shown.length?`<div class="cue-tabs" role="tablist" aria-label="Momentos">${tab
   const dateText=day=>new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Madrid'}).format(new Date(day+'T12:00:00Z'));
   function medalTile(def,stats){
     const p=Medals.progress(def,stats),id=Medals.idOf(def,Math.max(1,p.level)),isMedal=def.kind==='medalla',isNew=state.medals.fresh.some(fresh=>Medals.parse(fresh).def===def);
-    const status=p.complete?`<small>${isMedal?'Completada':'Conseguida'}</small>`:`<div class="mission-bar"><i style="--m:${p.ratio}"></i></div><small>${int(Math.min(p.value,p.goal))} / ${int(p.goal)}${def.unit?' '+def.unit:''}</small>`;
+    const status=p.complete?`<small>${isMedal?'Completada':'Conseguida'}</small>`:`<div class="mission-bar"><i style="--m:${p.ratio}"></i></div><small>${int(Math.min(p.value,p.goal))} / ${int(p.goal)}${p.unit?' '+p.unit:''}</small>`;
     return `<button type="button" class="medal-tile${p.level?' is-got':''}${picked===def.id?' is-picked':''}" data-medal="${def.id}" aria-pressed="${picked===def.id}">${isNew?'<span class="medal-new">Nueva</span>':''}${Medals.art(id,{locked:!p.level,extra:isNew?'is-new':''})}<b>${def.name}</b>${isMedal?`<span class="medal-tier">${p.level?Medals.tierName(p.level):'Sin conseguir'}</span><span class="medal-pips" aria-hidden="true">${def.goals.map((_,i)=>`<i class="${i<p.level?'on':''}"></i>`).join('')}</span>`:''}${isMedal||def.goals[0]>1||p.complete?status:''}</button>`;
   }
   function medalDetail(def,stats){
@@ -723,35 +731,76 @@ ${account?`<p class="profile-account-note">Sesión iniciada con <b>${escapeHtml(
   }
   // Pase de batalla (decisión 0133, pase.js): su cabecera y sus vistas van encima de las misiones de siempre.
   const paseWrap=list=>{const pase=window.Pase;if(!pase)return list;return pase.header()+pase.tabs()+(!pase.showing()||pase.sub()==='misiones'?list+pase.plusMissions():pase.body())};
-  function draw(){
+  // light = primera apertura por el armario: la ficha y las pestañas se pintan ya, y las cartas en el fotograma
+  // siguiente. Cualquier otro draw() entre medias lo pinta todo y deja sin efecto lo pendiente.
+  let pendingSide=0;
+  function draw(light=false){
+    cancelAnimationFrame(pendingSide);pendingSide=0;
     if(trying&&owns(trying))trying=null; // Recién desbloqueada (nivel o «Casi casi»): ya no se está probando.
     const current=look(),preview=trying?wear(current,trying.slot,trying.id):current,level=info(),[day,week]=periods(),waiting=pending()+(window.Pase?.todo?.()||0);
     $('#profile-coins').innerHTML=coins(coinShow??state.coins);
     const missing=trying?(trying.edition?trying.edition.price:trying.price)-state.coins:0;
-    const side=tab==='perfil'?profileTab():tab==='stats'?statsTab():tab==='medallas'?medalTab():tab==='cofres'?(foundry?foundryTab():chestTab()+foundryDoor()):tab==='armario'?marketDoor()+wardrobe(current)
+    const side=tab==='perfil'?profileTab():tab==='stats'?statsTab():tab==='medallas'?medalTab():tab==='cofres'?(foundry?foundryTab():chestTab()+foundryDoor()):tab==='armario'?(light?'':marketDoor()+wardrobe(current))
       :paseWrap(`<h3 class="mission-title">Hoy <small>cambian a medianoche</small></h3><ul class="mission-list">${day.ids.map(id=>missionRow(day,id)).join('')}</ul><p class="mission-chest${day.chest?' is-open':''}">${day.chest?`Las tres de hoy, recogidas: +${REWARD.daySet} ≈ ✓`:`Recoge las tres de hoy y llévate ${REWARD.daySet} ≈ más`}</p><h3 class="mission-title">Esta semana <small>cambian el lunes</small></h3><ul class="mission-list">${week.ids.map(id=>missionRow(week,id)).join('')}</ul><p class="mission-chest${week.chest?' is-open':''}">${week.chest?'Cofre Rayo de la semana conseguido ✓':'Recoge las tres de la semana y llévate un cofre Rayo'}</p>`);
     // En el armario, el avatar se queda a la vista mientras se mira el catálogo (en el móvil, fijo arriba como un probador).
-    const slotsScroll=main.querySelector('.wardrobe-slots')?.scrollLeft||0,paseScroll=main.querySelector('.pase-track')?.scrollLeft;
+    const slotsScroll=main.querySelector('.wardrobe-slots')?.scrollLeft||0,paseScroll=main.querySelector('.pase-track')?.scrollLeft,cardScroll=main.querySelector('.profile-card')?.scrollTop;
     // Un control del armario (buscador, filtro, estrella…) conserva el foco aunque el perfil se redibuje entero, por
     // ejemplo cuando llega el guardado de la cuenta.
     const held=document.activeElement?.closest?.('.wardrobe-slots,.wardrobe-tools,.wardrobe-results')&&main.contains(document.activeElement)?document.activeElement:null;
     const heldKey=held?focusKey(held):'',caret=held?.matches('[data-search]')?[held.selectionStart,held.selectionEnd]:null;
     // En Celebraciones y Emotes el probador enseña el cuerpo entero, con sitio para el gesto.
     const gestures=tab==='armario'&&GESTURES.includes(slot);
-    main.classList.toggle('is-wardrobe',tab==='armario');
-    main.classList.toggle('is-celebrations',gestures);
+    dressMain();
     main.innerHTML=`<section class="profile-card" style="background:${Avatar.background(preview)}"><h2 id="profile-title" class="sr-only">Tu avatar</h2><button type="button" class="profile-edit" data-tab="perfil" aria-pressed="${tab==='perfil'}" aria-label="Editar perfil y cuenta" title="Editar perfil y cuenta"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Perfil</span></button><div class="profile-figure">${Avatar.render(preview,{label:'Tu avatar',live:true,drag:true,zoom:gestures?'stage':''})}</div><p class="profile-hint">Arrastra para girarlo</p><button type="button" class="profile-dance" data-dance><span aria-hidden="true">♪</span> Bailar</button>
-${trying?`<div class="profile-try"><p>Probando <b>${trying.name}</b></p>${trying.plus?'<p class="profile-try-note">Pieza de suscriptor: se puede llevar mientras la suscripción esté activa. Todavía no se puede contratar.</p>':trying.level?`<p class="profile-try-note">Se desbloquea gratis al llegar al nivel ${trying.level}.</p>`:trying.casi?`<p class="profile-try-note">Exclusiva: se desbloquea gratis al conseguir ${trying.casi} «Casi casi» (respuestas a menos de 1,1×). Llevas ${int(state.casi.n)}.</p>`:trying.rango?`<p class="profile-try-note">Exclusiva de las clasificatorias: se desbloquea al llegar al rango ${rankName(trying.rango)}. Ni se compra ni sale en cofres, y no se pierde si luego bajas de rango.</p>`:trying.medalla?`<p class="profile-try-note">Exclusiva: se desbloquea con «${Medals.label(trying.medalla)}». ${medalText(trying.medalla)} Ni se compra ni sale en cofres.</p>`:trying.circuito?`<p class="profile-try-note">Exclusiva del Circuito de amigos: ${trying.circuito==='bienvenida'?'para quien entra invitado por un amigo y juega su primer reto.':`se desbloquea cuando ${trying.circuito===1?'un amigo que invites juegue':trying.circuito+' amigos que invites jueguen'} 3 retos del día. Llevas ${int(state.circuito.n)}.`}</p><button type="button" class="game-secondary" data-open-circuit>Invitar amigos</button>`:trying.edition?editionTry(trying,missing):`<button type="button" class="game-primary" data-buy${missing>0?' disabled':''}>${missing>0?`Te faltan ${int(missing)} ${COIN}`:`Comprar · ${int(trying.price)} ${COIN}`}</button>`}<button type="button" class="duel-link" data-cancel>Quitar</button></div>`:''}
+${trying?`<div class="profile-try"><p><span class="try-word">Probando </span><b>${trying.name}</b></p>${trying.plus?'<p class="profile-try-note">Pieza de suscriptor: se puede llevar mientras la suscripción esté activa. Todavía no se puede contratar.</p>':trying.level?`<p class="profile-try-note">Se desbloquea gratis al llegar al nivel ${trying.level}.</p>`:trying.casi?`<p class="profile-try-note">Exclusiva: se desbloquea gratis al conseguir ${trying.casi} «Casi casi» (respuestas a menos de 1,1×). Llevas ${int(state.casi.n)}.</p>`:trying.rango?`<p class="profile-try-note">Exclusiva de las clasificatorias: se desbloquea al llegar al rango ${rankName(trying.rango)}. Ni se compra ni sale en cofres, y no se pierde si luego bajas de rango.</p>`:trying.medalla?`<p class="profile-try-note">Exclusiva: se desbloquea con «${Medals.label(trying.medalla)}». ${medalText(trying.medalla)} Ni se compra ni sale en cofres.</p>`:trying.circuito?`<p class="profile-try-note">Exclusiva del Circuito de amigos: ${trying.circuito==='bienvenida'?'para quien entra invitado por un amigo y juega su primer reto.':`se desbloquea cuando ${trying.circuito===1?'un amigo que invites juegue':trying.circuito+' amigos que invites jueguen'} 3 retos del día. Llevas ${int(state.circuito.n)}.`}</p><button type="button" class="game-secondary" data-open-circuit>Invitar amigos</button>`:trying.edition?editionTry(trying,missing):`<button type="button" class="game-primary" data-buy${missing>0?' disabled':''}>${missing>0?`Te faltan ${int(missing)} ${COIN}`:`Comprar · ${int(trying.price)} ${COIN}`}</button>`}<button type="button" class="duel-link" data-cancel>Quitar</button></div>`:''}
 <div class="profile-level"><span><b>Nivel ${level.level}</b><small>${int(level.done)} / ${int(level.need)} XP</small></span><div class="duel-xpbar"><i style="--xp:${level.ratio}"></i></div>${state.streak.count>1&&state.streak.last>=shift(madrid(),-1)?`<p>🔥 ${state.streak.count} días seguidos</p>`:''}${shieldOffer()?`<div class="profile-shield"><p>🔥 Ayer no jugaste: tu racha de ${shieldOffer().days} días está a punto de perderse.</p><button type="button" class="game-secondary" data-shield${state.coins<REWARD.shield.price?' disabled':''}>${state.coins<REWARD.shield.price?`Te faltan ${int(REWARD.shield.price-state.coins)} ${COIN}`:`Proteger la racha · ${REWARD.shield.price} ${COIN}`}</button></div>`:''}<p class="profile-casi" title="Respuestas a menos de 1,1× de la cifra real"><span aria-hidden="true">🎯</span> ${int(state.casi.n)} «Casi casi»${state.casi.n<CasiCasi.GOAL?` <small>· ${CasiCasi.GOAL-state.casi.n} más para la sudadera exclusiva</small>`:''}</p></div>${showcase()}${planCard()}</section>
 <section class="profile-side"><div class="profile-tabs" role="tablist"><button type="button" role="tab" aria-selected="${tab==='armario'}" data-tab="armario">Armario</button><button type="button" role="tab" aria-selected="${tab==='misiones'}" data-tab="misiones">Misiones${waiting?`<i class="profile-dot">${waiting}</i>`:''}</button><button type="button" role="tab" aria-selected="${tab==='cofres'}" data-tab="cofres">Cofres${chestTotal()?`<i class="profile-dot">${chestTotal()}</i>`:''}</button><button type="button" role="tab" aria-selected="${tab==='medallas'}" data-tab="medallas">Medallas${state.medals.fresh.length?`<i class="profile-dot">${state.medals.fresh.length}</i>`:''}</button><button type="button" role="tab" aria-selected="${tab==='stats'}" data-tab="stats">Stats</button></div>${side}</section>`;
     const slots=main.querySelector('.wardrobe-slots');if(slots)slots.scrollLeft=slotsScroll;
+    if(cardScroll)main.querySelector('.profile-card').scrollTop=cardScroll;
     window.Pase?.centre?.(paseScroll);
     if(heldKey&&refocus(heldKey)&&caret)try{document.activeElement.setSelectionRange(...caret)}catch{}
     if(gestures&&slot==='celebraciones')previewCelebration(previewCue);
+    drawn=drawKey();
+    if(light)pendingSide=requestAnimationFrame(()=>{pendingSide=requestAnimationFrame(()=>{
+      pendingSide=0;main.querySelector('.profile-side').insertAdjacentHTML('beforeend',marketDoor()+wardrobe(look()));
+    })});
+  }
+  let painted='';
+  function dressMain(){
+    painted=tab;
+    main.classList.toggle('is-wardrobe',tab==='armario');
+    main.classList.toggle('is-celebrations',tab==='armario'&&GESTURES.includes(slot));
+  }
+  // Lo que va en el primer fotograma: el saldo y el sitio de la ficha, con su fondo. En un móvil lento, dibujar el resto
+  // tarda y el perfil se veía vacío.
+  function frame(){
+    $('#profile-coins').innerHTML=coins(coinShow??state.coins);
+    if(main.firstElementChild&&painted===tab)return; // Si se reabre por otra pestaña, la de antes no llega a verse.
+    dressMain();
+    main.innerHTML=`<section class="profile-card" style="background:${Avatar.background(look())}"></section><section class="profile-side"></section>`;
+  }
+  // Lleva algo del perfil justo debajo de la cabecera. Solo al pedirlo el jugador, nunca al redibujar.
+  // Si ya se ve entero no se mueve nada, salvo con force. Espera a que ranked.js vuelva a poner el rango en la ficha
+  // (lo hace al terminar draw), que ocupa sitio por encima.
+  const reveal=(selector,{smooth=false,force=false}={})=>queueMicrotask(()=>{
+    const box=main.querySelector(selector)?.getBoundingClientRect();if(!box)return;
+    const bar=layout.querySelector('.game-bar').getBoundingClientRect().bottom;
+    if(!force&&box.top>=bar&&box.bottom<=innerHeight)return;
+    layout.scrollTo({top:layout.scrollTop+box.top-bar-8,behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'instant'});
+  });
+  // En el móvil la ficha ocupa más de una pantalla: al pedir una pestaña se baja hasta ella. El armario empieza arriba,
+  // con el probador y las pestañas a la vista.
+  function revealTab(){
+    if(!matchMedia('(max-width:760px)').matches)return;
+    if(tab==='armario')layout.scrollTop=0;else reveal('.profile-tabs',{force:true});
   }
   // piece = el artículo de colección al que se viene desde el mercado («Conseguirla en el armario», «Verla en mi
   // armario»): se abre su categoría sin filtros, con la pieza a la vista y, si aún no se tiene, probándola.
-  function open(which,piece){
+  // tap = se abre con un botón: desde la portada se pinta antes el marco, con su foco, y la ficha en el fotograma siguiente.
+  // Quien abre desde el código usa el contenido nada más volver, así que ahí va todo seguido.
+  function open(which,piece,{tap=false}={}){
+    // Quién lo abre, para devolverle el foco al cerrar (antes de que el menú lo mueva).
+    if(shell.hidden){const from=document.activeElement;opener=from instanceof HTMLElement&&from!==document.body?from:null}
     syncEditions();
     const fresh=state.medals.fresh.length>0;
     // «Editar avatar» abre el armario por la ropa, no por los gestos que se miraron la última vez.
@@ -759,14 +808,33 @@ ${trying?`<div class="profile-try"><p>Probando <b>${trying.name}</b></p>${trying
     if(which)goto(which);else if(fresh)tab='medallas';else if(chestTotal())tab='cofres';trying=null;picked='';shell.hidden=false;document.body.classList.add('modal-open');
     const target=which==='armario'&&typeof piece==='string'&&piece?(Avatar.CATALOG.find(entry=>entry.edition?.id===piece&&entry.for===look().body)||Avatar.CATALOG.find(entry=>entry.edition?.id===piece)):null;
     if(target){slot=target.slot;show='todo';query='';grade='';if(!owns(target))trying=target}
-    if(typeof toggleMenu==='function')toggleMenu(false);draw();$('#profile-close').focus();
+    if(typeof toggleMenu==='function')toggleMenu(false);
+    if(tap&&!document.body.classList.contains('home-covered')){
+      frame();$('#profile-close').focus({preventScroll:true});
+      const turn=++opened;afterPaint().then(()=>{if(turn===opened&&!shell.hidden)fill(which,target,fresh)});
+    }else{opened++;fill(which,target,fresh);$('#profile-close').focus({preventScroll:true})}
+  }
+  let opened=0,opener=null;
+  function fill(which,target,fresh){
+    draw(!drawn&&tab==='armario'&&!target&&!GESTURES.includes(slot));
+    layout.scrollTop=0;if(which)revealTab();
     if(target)main.querySelector(`[data-item="${target.slot}:${target.id}"]`)?.scrollIntoView({block:'center'});
     if(fresh&&tab==='medallas')celebrateFresh();
   }
   function close(){
-    shell.hidden=true;trying=null;
+    opened++;shell.hidden=true;trying=null;
     if($('#game-shell').hidden&&$('#duel-shell').hidden)document.body.classList.remove('modal-open');
     document.dispatchEvent(new CustomEvent('faraday:look'));
+    restoreFocus();
+  }
+  // Sin nada guardado (en un iPhone un toque no enfoca) no se pone el foco en ningún sitio. Si quien abrió ya no se ve
+  // (era del menú), al botón del menú.
+  function restoreFocus(){
+    const back=opener;opener=null;if(!back)return;
+    const reachable=el=>el?.isConnected&&el.getClientRects().length&&!el.closest('[inert]')&&getComputedStyle(el).visibility!=='hidden';
+    // El lobby de Duelos se redibuja al cerrar el perfil: su botón es ya otro igual.
+    const inline=back.dataset.openProfileInline,again=inline===undefined?null:document.querySelector(`#duel-shell:not([hidden]) [data-open-profile-inline="${inline}"]`);
+    [back,again,$('#home-menu-toggle'),$('#menu-toggle')].find(reachable)?.focus({preventScroll:true});
   }
   const DANCE_NAMES={robot:'Robot',aspersor:'Aspersor',disco:'Disco',twist:'Twist',balanceo:'Balanceo',dab:'Dab',correr:'Correr en el sitio'};
   // Buscador y rareza del armario: al escribir solo se rehacen las cartas, así el campo no pierde el foco.
@@ -837,8 +905,9 @@ ${trying?`<div class="profile-try"><p>Probando <b>${trying.name}</b></p>${trying
       // Si la flecha pulsada se queda sin recorrido (primer o último puesto), el foco pasa a la otra.
       setWheel(next,`[data-emote-move="${id}:${step}"]:not(:disabled),[data-emote-move^="${id}:"]:not(:disabled)`,`«${emoteOf(id).name}», ahora en el puesto ${to+1} de tu rueda.`);return;
     }
-    if(target.dataset.tab){goto(target.dataset.tab);trying=null;swapping=null;foundry=false;melt=[];melting='';picked=target.dataset.showMedal||'';draw();if(tab==='medallas')celebrateFresh();if(tab==='perfil')main.querySelector('.profile-account')?.scrollIntoView({block:'start',behavior:'smooth'});return}
-    if(target.dataset.medal){picked=picked===target.dataset.medal?'':target.dataset.medal;draw();if(picked)main.querySelector('.medal-detail')?.scrollIntoView({block:'nearest',behavior:'smooth'});return}
+    // Al redibujar, el botón pulsado desaparece: con teclado, el foco sigue en la pestaña o en la medalla elegida.
+    if(target.dataset.tab){const held=document.activeElement===target;goto(target.dataset.tab);trying=null;swapping=null;foundry=false;melt=[];melting='';picked=target.dataset.showMedal||'';draw();revealTab();if(held)refocus(`.profile-tabs [data-tab="${tab}"],.profile-edit[data-tab="${tab}"]`);if(picked)reveal('.medal-detail',{smooth:true});if(tab==='medallas')celebrateFresh();if(tab==='perfil')reveal('.profile-account',{smooth:true});return}
+    if(target.dataset.medal){const held=document.activeElement===target,id=target.dataset.medal;picked=picked===id?'':id;draw();if(held)refocus(`.medal-tile[data-medal="${id}"]`);reveal('.medal-detail',{smooth:true});return}
     if(target.dataset.pin){state.medals.pin=target.dataset.pin;save();draw();document.dispatchEvent(new CustomEvent('faraday:look'));showToast('Destacada: la verán tus rivales en los duelos y tu grupo en las ligas.');return}
     if(target.dataset.slot){slot=target.dataset.slot;trying=null;emotePlaying='';draw();main.querySelector('.wardrobe-slots [aria-selected=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});return}
     if(target.dataset.show){show=target.dataset.show;draw();return}
@@ -852,6 +921,7 @@ ${trying?`<div class="profile-try"><p>Probando <b>${trying.name}</b></p>${trying
     }
     if(target.dataset.item!==undefined){
       const [itemSlot,id]=target.dataset.item.split(':'),item=Avatar.find(itemSlot,id);
+      main.querySelector('.profile-card').scrollTop=0; // Para ver la pieza puesta.
       if(owns(item)){state.look=wear(look(),itemSlot,id);trying=null;save();refresh()}else{trying=trying===item?null:item;draw()}
       return;
     }
@@ -875,7 +945,7 @@ ${trying?`<div class="profile-try"><p>Probando <b>${trying.name}</b></p>${trying
     if(target.dataset.openChest){openChest(target.dataset.openChest);return}
     if(target.dataset.buyChest){buyChest(target.dataset.buyChest);return}
     // Fundición (decisión 0071): abrir y cerrar, elegir piezas, y reciclar o fundir (el primer toque pide confirmar).
-    if('foundry' in target.dataset){foundry=!foundry;melt=[];melting='';draw();return}
+    if('foundry' in target.dataset){foundry=!foundry;melt=[];melting='';draw();reveal(foundry?'.foundry-head':'.foundry-door');return}
     if(target.dataset.melt){
       const key=target.dataset.melt;melting='';
       if(melt.includes(key))melt=melt.filter(one=>one!==key);else if(melt.length<REWARD.foundry.max)melt.push(key);
@@ -967,10 +1037,10 @@ ${trying?`<div class="profile-try"><p>Probando <b>${trying.name}</b></p>${trying
     }
   });
   $('#profile-close').addEventListener('click',close);
-  document.querySelectorAll('[data-open-profile]').forEach(button=>button.addEventListener('click',()=>open()));
-  document.addEventListener('click',event=>{const button=event.target.closest('[data-open-profile-inline]');if(button)open(button.dataset.openProfileInline||undefined)});
+  document.querySelectorAll('[data-open-profile]').forEach(button=>button.addEventListener('click',()=>open(undefined,undefined,{tap:true})));
+  document.addEventListener('click',event=>{const button=event.target.closest('[data-open-profile-inline]');if(button)open(button.dataset.openProfileInline||undefined,undefined,{tap:true})});
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!shell.hidden&&!document.querySelector('.medal-stage')){event.stopImmediatePropagation();close()}},true);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh(true)});
 
   // Premios del Circuito (circuito.js): el servidor ya los ha marcado como cobrados; aquí solo se entregan.
   // Devuelve el texto del aviso y el cofre que conviene abrir. connections = amigos conectados según el servidor.
@@ -1056,7 +1126,7 @@ ${trying?`<div class="profile-try"><p>Probando <b>${trying.name}</b></p>${trying
       // Lo apuntado mientras viajaba la petición se queda para el siguiente guardado.
       if(link.moves)for(const [reason,amount] of Object.entries(moves)){link.moves[reason]=(link.moves[reason]||0)-amount;if(!link.moves[reason])delete link.moves[reason]}
       // Lo ganado o gastado mientras viajaba la petición se conserva.
-      state.coins=Math.max(0,coins+(state.coins-sent));link.acked=coins;keepLink();store();refresh();
+      state.coins=Math.max(0,coins+(state.coins-sent));link.acked=coins;keepLink();store();refresh(true);
     }catch{}finally{sending=false;if(again)schedule();else collect()}
   }
   // Pide al servidor que pague una misión completada. Devuelve el saldo, o null si no la da por completada o falla.
@@ -1081,7 +1151,7 @@ ${trying?`<div class="profile-try"><p>Probando <b>${trying.name}</b></p>${trying
     }
     // La experiencia también es la del servidor (decisión 0065): así el nivel que se ve es el que cuenta.
     if(Number.isInteger(data.xp)&&data.xp>=0)state.xp=data.xp;
-    store();refresh();
+    store();refresh(true);
     if(!quiet&&chestTotal()>before)showToast(chestTotal()-before===1?'¡Tienes un cofre nuevo!':`¡Tienes ${chestTotal()-before} cofres nuevos!`);
   }
   async function syncServer(){if(!linked)return false;try{applyServer(await cloud('estado'));return true}catch{return false}}
@@ -1093,7 +1163,7 @@ ${trying?`<div class="profile-try"><p>Probando <b>${trying.name}</b></p>${trying
       if(Array.isArray(items))state.owned=items.map(one=>one.item).filter(key=>typeof key==='string');
       // Las unidades de colección: de cada edición se enseña el número de serie más bajo que se tenga.
       if(Array.isArray(collectibles)){state.editions={};for(const one of collectibles)if(!state.editions[one.edition]||one.serial<state.editions[one.edition])state.editions[one.edition]=one.serial}
-      store();refresh();
+      store();refresh(true);
     }catch{}
     syncEditions();
   }
@@ -1103,7 +1173,8 @@ ${trying?`<div class="profile-try"><p>Probando <b>${trying.name}</b></p>${trying
     while(sending||collecting)await new Promise(resolve=>setTimeout(resolve,150));
     collecting=true;
     try{return await cloud(action,extra)}
-    catch(error){showToast(error.status===402?'No te llegan los faradios.':error.status===409?notYet:failed);return null}
+    // Sin status y sin ser una respuesta ilegible es cosa de la red: el mismo aviso que en el resto del juego.
+    catch(error){showToast(error.status===402?'No te llegan los faradios.':error.status===409?notYet:error.status||error instanceof SyntaxError?failed:'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.');return null}
     finally{collecting=false;if(again)schedule()}
   }
   // Pagar algo fuera de la tienda (las pistas). Sin cuenta, se resta aquí; con cuenta, lo cobra el servidor (decisión 0062).
@@ -1124,7 +1195,7 @@ ${trying?`<div class="profile-try"><p>Probando <b>${trying.name}</b></p>${trying
   // Saldo que devuelve el servidor tras cobrar algo (votos y propuestas de la comunidad).
   function serverCoins(coins){
     if(!Number.isInteger(coins))return;
-    state.coins=Math.max(0,coins+(state.coins-(link.acked??state.coins)));link.acked=coins;keepLink();store();refresh();
+    state.coins=Math.max(0,coins+(state.coins-(link.acked??state.coins)));link.acked=coins;keepLink();store();refresh(true);
   }
   async function attach(){
     await playerReady;const owner=playerId();let remote;

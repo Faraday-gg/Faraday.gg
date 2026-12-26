@@ -1,14 +1,9 @@
-.portal-mode-grid:has(.mode-casino) {
-  grid-template-rows: minmax(0, 1.46fr) repeat(5, minmax(0, 1fr));
-}
 .mode-casino { --card-accent: #f8c877; }
 .mode-casino .mode-art {
-  inset: auto 14% auto auto;
   color: #f8c877;
-  font-size: clamp(2rem, 6dvh, 3.5rem);
+  background: radial-gradient(ellipse 62% 58% at 50% 50%, #f8c87722, transparent 72%);
+  font-size: clamp(2.4rem, 6dvh, 3.5rem);
   line-height: 1;
-  transform: rotate(-12deg);
-  opacity: .65;
 }
 
 .casino {
@@ -165,6 +160,7 @@
 .casino-shared-balance strong { margin-left: 8px; color: #ffdb70; white-space: nowrap; }
 .casino-seats { list-style: none; padding: 0; margin: 8px 0 0; text-align: left; }
 .casino-seats li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 5px 0; overflow-wrap: anywhere; }
+.casino-seats button { flex: none; white-space: nowrap; } /* se parte el nombre de la mesa, no el botón */
 .casino-keys, #casino-prompt {
   position: absolute;
   left: 50%;
@@ -253,6 +249,7 @@
   inset: 0;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   background: radial-gradient(ellipse 90% 62% at 50% 0, #5d3448 0, #2b1d33 50%, #15131f 100%);
   color: #fffdf7;
   overflow: hidden;
@@ -321,6 +318,7 @@
   font-size: .84rem;
   font-weight: 700;
   white-space: nowrap;
+  pointer-events: none; /* solo se lee: el toque es de lo que tenga debajo */
 }
 .dealer-say:empty { display: none; }
 .dealer-eyes { transform-box: fill-box; transform-origin: center; animation: dealer-blink 4.6s infinite; }
@@ -541,7 +539,7 @@
 /* Póker */
 .pk { position: relative; display: flex; flex-direction: column; align-items: center; height: 100%; min-height: 440px; }
 .pk-dealer { flex: 0 0 clamp(110px, 30dvh, 280px); margin-bottom: -26px; }
-.pk-wrap { position: relative; flex: 1 1 auto; width: min(100%, 940px); min-height: 220px; margin-bottom: 84px; }
+.pk-wrap { position: relative; flex: 1 1 auto; width: min(100% - 90px, 940px); min-height: 220px; margin-bottom: 100px; }
 .pk-felt {
   position: absolute;
   inset: 0;
@@ -555,6 +553,7 @@
   box-shadow: inset 0 0 0 3px #1b1f27, inset 0 0 44px #0006, 0 16px 36px #000a;
 }
 .pk-board { display: flex; gap: 6px; --card: clamp(34px, 5.4vw, 58px); }
+.pk-felt:not(:has(.pk-pot, .pk-center)) .pk-board { translate: 0 22px; } /* sin bote no suben: se quedan donde estaban */
 .pc {
   display: grid;
   place-content: center;
@@ -587,9 +586,14 @@
 .pk-stack i:nth-child(2) { bottom: 5px; background: #2f9d63; }
 .pk-stack i:nth-child(3) { bottom: 10px; }
 .pk-center { max-width: min(48ch, 74%); padding: 8px 14px; border-radius: 14px; background: #0f2a20d9; font-size: .86rem; text-align: center; }
-.pk-center p { margin: 3px 0; }
+.pk-center p { margin: 3px 0; text-wrap: balance; }
 .pk-center .pk-buyin { color: #cfe8da; font-size: .8rem; }
 .pk-center .pk-buyin b { color: #ffdb70; }
+/* Con mesas de amigos abiertas el tapete crece con la lista: con alto fijo se salía por arriba y tu placa tapaba un
+   «Sentarme». Aún no estás en ninguna, así que la placa sobra. */
+.pk-wrap:has(.casino-seats) { display: grid; flex-shrink: 0; margin-bottom: 14px; }
+.pk-wrap:has(.casino-seats) .pk-felt { position: relative; padding-block: 12px; }
+.pk-wrap:has(.casino-seats) .pk-seat { display: none; }
 .pk-seat { position: absolute; z-index: 2; translate: -50% -50%; display: grid; justify-items: center; gap: 3px; width: max-content; }
 .pk-seat.at-me { left: 50%; top: 100%; }
 .pk-seat.at-l { left: 4%; top: 54%; }
@@ -611,15 +615,24 @@
 .pk-seat.is-folded > :not(.pk-note) { opacity: .45; }
 .pk-seat.is-winner .pk-plate { background: #23805a; border-color: #ffdb70; }
 .pk-note { margin: 0; padding: 1px 8px; border-radius: 8px; background: #fffdf7; color: #1b1f27; font-size: .72rem; font-weight: 700; }
+.pk-seat.is-me .pk-note { position: absolute; top: calc(100% + 6px); white-space: nowrap; }
 .pk-button { display: inline-grid; place-items: center; width: 17px; height: 17px; margin-left: 3px; border-radius: 50%; background: #fffdf7; color: #1b1f27; font-size: .62rem; text-decoration: none; }
 .pk-bet { position: absolute; display: flex; align-items: center; gap: 5px; padding: 2px 9px 2px 4px; border-radius: 99px; background: #0b1f17d9; color: #ffdb70; font-size: .85rem; font-weight: 800; white-space: nowrap; box-shadow: 0 2px 6px #0007; }
-.at-me .pk-bet { bottom: calc(100% + 6px); }
+.at-me .pk-bet { left: calc(100% + 8px); top: 10px; } /* al lado de tus cartas: encima taparía una de las comunes */
 .at-l .pk-bet { left: calc(100% + 8px); top: 40%; }
 .at-r .pk-bet { right: calc(100% + 8px); top: 40%; }
 :is(.at-tl, .at-tr) .pk-bet { top: calc(100% + 5px); }
-.pk-mine { margin: 0 0 4px; font-size: .86rem; }
+.pk-mine { margin: 0 0 4px; min-height: 1.5em; font-size: .86rem; line-height: 1.5; }
 .pk-mine b, .pk-mine strong { color: #ffdb70; }
 .pk-wait { margin: 0; color: #dcd5e6; }
+/* En una mano la barra mide siempre lo mismo, para que la mesa no salte al cambiar el turno. Con poco alto (móvil
+   tumbado, portátil bajo) manda la mesa: la barra ocupa solo lo suyo. */
+@media (min-height: 800px) {
+  .stage-bar:has(.pk-wait, .pk-turn, [data-poker="deal"]) { min-height: 143px; align-content: center; }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .stage-bar:has(.pk-wait, .pk-turn, [data-poker="deal"]) { min-height: 194px; align-content: center; }
+}
 .pk-raise { display: flex; align-items: center; }
 .pk-raise input { width: clamp(110px, 22vw, 240px); accent-color: #ff8a6c; }
 /* Barra de tu turno: el reloj, tus fichas y lo que cuesta seguir; debajo, las cantidades rápidas para subir. */
@@ -668,7 +681,18 @@
 .casino .casino-play.is-cash { min-width: 230px; background: #9bddb0; }
 
 @media (max-width: 760px) {
+  /* El título va junto a la flecha; al saldo le queda el resto y, si no cabe, la cifra pasa debajo de su rótulo. */
+  .casino-hud { grid-template-columns: auto auto minmax(0, 1fr); }
+  .cw-main, .cw-row { flex-wrap: wrap; row-gap: 0; }
+  .cw-main b, .cw-row b { margin-left: auto; }
   .casino-wallet { min-width: 0; gap: 3px; padding: 6px 9px; }
+  /* En la mesa no hay sitio para un saldo de dos líneas: si el rótulo no cabe junto a la cifra, cae a una segunda
+     línea que no se ve (la caja ya tiene su nombre para lectores de pantalla). */
+  .casino.is-playing .cw-main { flex-direction: row-reverse; justify-content: flex-start; align-content: flex-start; height: 1.21rem; overflow: hidden; }
+  .casino.is-playing .cw-main b { order: -1; } /* la cifra, primera: es la que se queda */
+  /* En la mesa de amigos el saldo no se ve: que no ocupe, y así el título cabe en una línea. */
+  .casino.is-social .casino-wallet { display: none; }
+  .casino.is-social .stage-head h3 { white-space: nowrap; }
   .cw-main { gap: 8px; }
   .cw-main > span small, .cw-limit small { display: none; }
   .cw-main b { font-size: 1.1rem; }
@@ -676,7 +700,7 @@
   .casino-sound { width: 36px; height: 36px; border-radius: 12px; }
   .stage-head p { display: none; }
   .stage-head { min-height: 84px; align-items: flex-start; padding-right: 200px; }
-  .pk-facts { font-size: .8rem; }
+  .pk-own { display: none; } /* ya salen en tu placa */
   .pk-sizes { gap: 4px; }
   .stage-head h3 { margin-top: 9px; }
   .rt { height: auto; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); grid-template-rows: auto auto; grid-template-areas: "dealer wheel" "felt felt"; row-gap: 8px; }
@@ -685,7 +709,6 @@
   .dealer-say { left: 62%; top: 4%; font-size: .74rem; }
   .rt-felt { border-width: 7px; }
   .is-world .rt-dealer { flex: none; aspect-ratio: auto; height: 36dvh; margin: 0; }
-  .is-world .pk-dealer { flex-basis: 30dvh; }
   .rt-layout { flex: none; aspect-ratio: auto; height: max(56dvh, 540px); }
   .rt-spot {
     top: calc(var(--x) / 14 * 100%);
@@ -694,44 +717,127 @@
     width: calc(var(--h) / 4.6 * 100%);
   }
   .rt-spot.is-cell { font-size: .82rem; }
+  /* Fijo a la izquierda, sobre las apuestas sencillas: no se va con el tapete ni pisa los números. */
+  .rt-number, .is-world .rt-number { position: fixed; left: 10px; right: auto; top: 92px; bottom: auto; translate: none; z-index: 3; width: 62px; font-size: 1.7rem; pointer-events: none; }
+  .casino-stage:not(.is-rolling) .rt-number { display: none; }
   .rt-spot.is-green { border-radius: 30px 30px 0 0; }
   .casino-chip { width: 40px; height: 40px; }
-  .pk { min-height: 520px; }
+  /* Si falta alto, cede el hueco de la crupier. */
+  .pk { min-height: 304px; }
+  .pk-dealer, .is-world .pk-dealer { flex: 0 1 30dvh; min-height: 0; }
   .pk-felt { border-width: 10px; border-radius: 120px; }
   .pk-seat.at-l, .pk-seat.at-tl { left: 0; translate: -4px -50%; justify-items: start; }
   .pk-seat.at-r, .pk-seat.at-tr { left: auto; right: 0; translate: 4px -50%; justify-items: end; }
   .pk-seat.at-tl, .pk-seat.at-tr { top: 16%; }
-  .pk-seat.at-l, .pk-seat.at-r { top: 62%; }
-  .pk-plate { padding-right: 9px; font-size: .72rem; }
-  .pk-avatar { width: 32px; height: 32px; }
+  /* Los laterales, lo justo por debajo de las cartas comunes, mida lo que mida el tapete. */
+  .pk-seat.at-l, .pk-seat.at-r { top: calc(50% + 66px); }
+  /* La nota cuelga sin mover el asiento (y la apuesta, debajo de ella): si no, las cartas suben hasta el saldo o las comunes. */
+  .pk-seat:not(.is-me) .pk-note { position: absolute; top: calc(100% + 1px); width: max-content; }
+  :is(.at-l, .at-tl) .pk-note { left: 0; }
+  :is(.at-r, .at-tr) .pk-note { right: 0; }
+  :is(.at-l, .at-r) .pk-note { max-width: calc(50vw - 60px); } /* que no llegue a tus cartas */
+  .pk-seat:not(.is-me) .pk-note + .pk-bet { margin-top: 16px; }
+  /* Con el aviso en el centro, las placas de abajo bajan a las esquinas para no taparlo. */
+  .pk-wrap { width: 100%; margin-bottom: 84px; }
+  .pk-wrap:has(.pk-center) { min-height: 250px; }
+  .pk:has(.casino-seats) .pk-dealer { min-height: 64px; } /* sitio para «Mesa de amigos» sobre la lista */
+  .pk-wrap:has(.pk-center) :is(.at-l, .at-r) { top: 82%; }
+  .pk-felt:has(.pk-center) .pk-board { display: none; }
   .pk-cards { --card: 24px; }
   .at-l .pk-bet, .at-tl .pk-bet { left: 6px; right: auto; top: calc(100% + 4px); }
   .at-r .pk-bet, .at-tr .pk-bet { right: 6px; left: auto; top: calc(100% + 4px); }
+  .at-me .pk-bet { left: calc(100% + 4px); top: auto; bottom: 9px; }
+}
+/* Móvil, derecho o tumbado: placas pequeñas. No pueden llegar a tus cartas: el apodo largo se corta y la ficha de quien
+   reparte va sobre el avatar. */
+@media (max-width: 760px), (max-height: 500px) {
+  .pk-plate { padding-right: 9px; font-size: .72rem; }
+  .pk-name { display: block; max-width: min(8ch, 50vw - 115px); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .pk-plate .pk-button { position: absolute; left: 23px; bottom: 1px; margin: 0; }
+  .pk-avatar { width: 32px; height: 32px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .dealer-eyes, .dealer svg > g:first-child, .rt-spot.is-hit, .st :is(.st-cell, .st-cell *, .st-cell::before, .st-frame, .st-frame::after, .st-meter, .st-banner *) { animation: none; }
   .casino-bubble { animation: none; }
-}
-@media (max-width: 960px) and (min-height: 530px), (max-width: 619px) {
-  .portal-mode-grid:has(.mode-casino) { grid-template-rows: repeat(3, clamp(43px, 7.4dvh, 67px)); }
-  .portal-mode-grid:has(.mode-casino) .mode-photo { grid-column: auto; }
-}
-@media (max-height: 430px) and (max-width: 619px) {
-  .portal-mode-grid:has(.mode-casino) { grid-template-rows: repeat(3, 38px); }
+  .casino-chat-log { transition: none; }
 }
 @media (pointer: coarse) {
   #casino-prompt kbd { display: none; }
   #casino-stick { display: grid; }
   .casino-keys { display: none; }
   #casino-prompt { bottom: 173px; }
+  .casino .casino-exit { min-width: 44px; min-height: 44px; }
+  .casino-tables button { min-height: 44px; }
   .casino-chat { top: 116px; bottom: auto; left: 10px; width: min(250px, 62vw); }
-  .casino-chat-log { max-height: 82px; }
+  /* El registro se desvanece sin mensajes; lo que no se ve no debe frenar el arrastre de la cámara. */
+  .casino-social > .casino-chat { pointer-events: none; }
+  .casino-chat :is(input, .casino-chat-log) { pointer-events: auto; }
+  .casino-chat-log { max-height: 82px; transition: opacity .4s; }
+  .casino-chat:not(:focus-within) .casino-chat-log.is-idle { opacity: 0; pointer-events: none; }
+  .casino-chat input { min-height: 44px; font-size: 1rem; }
   .casino-acts { bottom: 77px; }
   .casino-emotes { bottom: 132px; }
   .casino-emotes kbd { display: none; }
 }
-@media (max-width: 410px) {
+@media (max-height: 700px) {
+  .st { gap: 4px; }
+  .st-logo { display: none; } /* la cabecera ya dice «Tormenta» */
+}
+/* Móvil tumbado: la mesa de póker sube al hueco de la crupier y la barra se aprieta, para ver las comunes y el bote. */
+@media (max-height: 500px) {
+  .is-world .pk-dealer { flex: 0 0 26px; }
+  .stage-bar:has(.pk-wait, .pk-turn, [data-poker="deal"]) { row-gap: 4px; padding-block: 4px max(7px, env(safe-area-inset-bottom)); }
+  /* El reloj y las cantidades rápidas comparten fila; las jugadas, debajo. */
+  .pk-turn, .pk-sizes { flex-basis: auto; }
+  .pk-actions { order: 1; flex-basis: 100%; }
+  /* En la mano, tus cartas van a la izquierda de las comunes y a su altura: debajo las tapaba la barra. */
+  .pk:not(:has(.pk-center)) { height: auto; min-height: 0; }
+  .pk-wrap:not(:has(.pk-center)) { --comun: clamp(34px, 5.4vw, 58px); --tuya: clamp(40px, 6vw, 62px); --corre: 0px; flex: none; height: 274px; min-height: 0; margin-bottom: 8px; }
+  .pk-felt:not(:has(.pk-center)) { padding-left: calc(2 * var(--corre)); }
+  .pk-wrap:not(:has(.pk-center)) .is-me { left: calc(50% + var(--corre) - 2.5 * var(--comun) - 34px); top: calc(50% + 22px + .7 * var(--comun)); translate: -100% -100%; justify-items: end; }
+  .pk-wrap:not(:has(.pk-center)) .is-me .pk-plate { order: -1; }
+  .pk-wrap:not(:has(.pk-center)) .is-me .pk-cards { --card: var(--tuya); }
+  .pk-wrap:not(:has(.pk-center)) .is-me .pk-note { left: 0; }
+  .is-me .pk-clock { display: none; } /* ya está en la barra */
+  /* Lo que apuestan los de los lados, encima de sus cartas: al costado caería sobre las tuyas. */
+  :is(.at-l, .at-r) .pk-bet { top: auto; bottom: calc(100% + 4px); }
+  .at-me .pk-bet { left: auto; top: auto; bottom: calc(100% + 6px); }
+}
+@media (max-height: 500px) and (max-width: 760px) {
+  /* Tus cartas y las comunes, centradas juntas: así no rozas a quien se sienta arriba a la izquierda. */
+  .pk-wrap:not(:has(.pk-center)) { --corre: calc(var(--tuya) + 14px); height: 204px; }
+  .pk-turn-clock > span { position: absolute; clip-path: inset(50%); } /* solo el tiempo: así el turno cabe en una fila */
+}
+/* Tumbado y ancho: al subir la mesa, los dos de arriba se arriman al centro para no meterse bajo el saldo. */
+@media (max-height: 500px) and (min-width: 761px) {
+  .pk-seat.at-tl { left: 37%; }
+  .pk-seat.at-tr { left: 63%; }
+  :is(.at-l, .at-r) .pk-bet { left: 50%; right: auto; translate: -50%; }
+}
+/* Ordenador: si falta alto, la crupier se lo cede al tapete, y tu asiento baja un poco: así tus cartas no pisan las comunes. */
+@media (min-width: 761px) and (min-height: 501px) {
+  .is-world .pk-dealer { flex-basis: clamp(18dvh, 100dvh - 629px, min(30dvh, 300px)); }
+  .is-world .pk-wrap { min-height: 260px; }
+  .pk-wrap { margin-bottom: 114px; }
+  .pk-seat.at-me { top: calc(100% + 14px); }
+}
+@media (max-width: 480px) {
   .casino-exit span { display: none; }
-  .casino-tables button { padding: 9px; font-size: .82rem; }
+  /* Las cinco mesas se reparten el ancho: sin iconos caben sin deslizar. */
+  .casino-tables { width: calc(100% - 16px); }
+  .casino-tables button { flex: 1 1 auto; padding: 9px 4px; font-size: .82rem; }
+  .casino-tables button span { display: none; }
+}
+@media (max-width: 410px) {
   .casino-wallet { padding-inline: 7px; }
+  .casino:not(.is-social) .pk-wrap:not(:has(.pk-center)) :is(.at-tl, .at-tr) { top: calc(16% + 16px); } /* el saldo llega más abajo que sus cartas */
+}
+@media (max-width: 340px) {
+  .casino-hud { gap: 5px; }
+  .casino-identity { padding-inline: 5px; }
+  .cw-row { gap: 4px; }
+  .stage-head h3 { font-size: .95rem; }
+  .casino-tables button { padding-inline: 2px; font-size: .78rem; }
+  .pk-wrap:has(.pk-center) :is(.at-l, .at-r) { top: 90%; }
+  .at-me .pk-bet { bottom: -6px; } /* más abajo: a su altura está lo que apuesta quien se sienta a la derecha */
 }

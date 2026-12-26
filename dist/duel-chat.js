@@ -16,7 +16,7 @@
 
   const dock=document.createElement('div');dock.className='chat-dock';dock.hidden=true;
   dock.innerHTML=`<section class="duel-chat" id="duel-chat" hidden aria-labelledby="duel-chat-title">
-  <header class="chat-head"><b id="duel-chat-title">Chat</b><button type="button" class="chat-x" data-chat="close" aria-label="Cerrar el chat">×</button></header>
+  <header class="chat-head"><b id="duel-chat-title">Chat</b><button type="button" class="chat-x" data-chat="close" aria-label="Cerrar el chat"><i class="icon-x" aria-hidden="true"></i></button></header>
   <ol class="chat-log" id="chat-log" aria-live="polite" aria-relevant="additions"></ol>
   <div class="chat-reactions" role="group" aria-label="Reacciones">${Object.entries(REACTIONS).map(([id,emoji])=>`<button type="button" data-react="${id}" aria-label="Reaccionar ${emoji}">${emoji}</button>`).join('')}</div>
   <div class="chat-phrases" id="chat-phrases" role="group" aria-label="Frases rápidas"></div>
@@ -88,8 +88,8 @@
   function open(){
     box.hidden=false;fab.setAttribute('aria-expanded','true');dock.classList.add('is-open');unread=0;setBadge();peek.classList.remove('show');
     log.scrollTop=log.scrollHeight;
-    // En móvil no se abre el teclado solo: tapaba las reacciones, que es lo que más se usa.
-    if(matchMedia('(min-width:561px)').matches)input.focus({preventScroll:true});
+    // En pantallas táctiles no se abre el teclado solo: tapaba las reacciones, que es lo que más se usa.
+    if(matchMedia('(min-width:561px) and (pointer:fine)').matches)input.focus({preventScroll:true});
   }
   function close(focus=true){box.hidden=true;fab.setAttribute('aria-expanded','false');dock.classList.remove('is-open');if(focus)fab.focus({preventScroll:true})}
   async function send(kind,value){

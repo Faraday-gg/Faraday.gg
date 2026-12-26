@@ -1,5 +1,5 @@
-/* Chat de la partida en los duelos (decisión 0040, duel-chat.js). Un botón fijo abajo a la derecha del duelo abre el
-   panel: mensajes, reacciones, frases rápidas y una caja para escribir. Lo que llega se ve también como bocadillo junto
+/* Chat de la partida en los duelos (decisión 0040, duel-chat.js). Un botón fijo abajo a la derecha del duelo (en la
+   cabecera si la tarjeta llega hasta ahí) abre el panel: mensajes, reacciones, frases rápidas y una caja para escribir. Lo que llega se ve también como bocadillo junto
    al jugador en el marcador. Los colores siguen la paleta del duelo (--g-*), que cambia con cada pantalla. */
 .chat-dock{position:sticky;bottom:0;z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:10px;margin-top:auto;padding:0 18px 18px;pointer-events:none}
 .chat-dock[hidden]{display:none}
@@ -18,9 +18,11 @@
 @keyframes chat-in{from{opacity:0;transform:translateY(14px) scale(.97)}}
 .chat-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 10px 8px 18px}
 .chat-head b{font:700 16px var(--display);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chat-x{width:34px;height:34px;flex:none;border:0;border-radius:50%;background:#2026300f;color:var(--ink);font-size:22px;line-height:1}
+.chat-x{position:relative;width:34px;height:34px;flex:none;border:0;border-radius:50%;background:#2026300f;color:var(--ink)}
+.chat-x::after{content:'';position:absolute;inset:-5px}
 .chat-x:hover{background:#2026301f}
-.chat-log{flex:1;min-height:90px;margin:0;padding:6px 14px 10px;list-style:none;overflow-y:auto;display:flex;flex-direction:column;gap:6px;overscroll-behavior:contain}
+/* Si falta alto, encoge antes el registro (se desplaza) que la fila de frases, que se aplastaba. */
+.chat-log{flex:1 99 0%;min-height:90px;margin:0;padding:6px 14px 10px;list-style:none;overflow-y:auto;display:flex;flex-direction:column;gap:6px;overscroll-behavior:contain}
 .chat-msg{display:flex;flex-direction:column;align-items:flex-start;max-width:85%}
 .chat-msg[data-from=you]{align-self:flex-end;align-items:flex-end}
 .chat-msg small{margin:0 0 2px 10px;font-size:11px;font-weight:700;color:var(--muted)}
@@ -53,14 +55,26 @@
 .duel-player[data-side=rival] .chat-bubble{left:auto;right:14px;border-radius:16px 4px 16px 16px}
 .chat-bubble.is-emoji{padding:2px 8px;background:var(--paper);font-size:30px;line-height:1.2;animation-duration:2.6s}
 @keyframes chat-bubble{0%{opacity:0;transform:translateY(-6px) scale(.7)}10%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0;transform:translateY(-4px)}}
+/* Sin sitio al lado de la tarjeta (móvil, tableta o la calculadora abierta), el botón va en la cabecera, junto al sonido:
+   abajo tapaba «Confirmar» y los resultados. El panel y el aviso salen de debajo de la cabecera. */
+@media(max-width:1103px){
+  .chat-dock{--edge:clamp(12px,3vw,28px);top:0;bottom:auto;order:-1;flex:none;height:0;margin:0;padding:0}
+  .chat-fab{position:absolute;top:12px;right:calc(var(--edge) + 50px);width:44px;height:44px;background:#20263012;color:var(--ink);box-shadow:none}
+  .chat-badge{top:-2px;right:-4px;box-shadow:0 0 0 2px var(--cream)}
+  .duel-chat{position:absolute;top:64px;right:var(--edge);max-height:min(520px,calc(100dvh - 80px))}
+  .chat-peek{top:64px;right:var(--edge);bottom:auto;border-radius:18px 4px 18px 18px}
+}
+@media(max-width:760px){.chat-dock{--edge:10px}.chat-fab{top:6px}}
+@media(max-width:340px){.chat-fab{top:8px;right:56px;width:40px;height:40px}}
+/* Tableta vertical: desde la cabecera el panel tapaba el reloj, la vida del rival y la pregunta; abajo sobra sitio. Solo en el
+   duelo de estimación: en los otros juegos la tarjeta llega hasta abajo y taparía la gráfica o el año y «Confirmar». */
+@media(min-width:761px) and (max-width:1103px) and (orientation:portrait){
+  .duel-shell[data-game=estimacion] .duel-chat{position:fixed;top:auto;bottom:var(--edge);max-height:min(520px,44dvh)}
+}
 @media(max-width:560px){
-  .chat-dock{padding:0 12px 12px}
-  .chat-fab{width:50px;height:50px}
   /* En móvil el panel es una hoja que sube desde abajo, a todo lo ancho. */
-  .duel-chat{position:fixed;left:0;right:0;bottom:0;width:100%;max-height:72dvh;border-radius:24px 24px 0 0;padding-bottom:env(safe-area-inset-bottom)}
-  .chat-dock.is-open .chat-fab{visibility:hidden}
+  .duel-chat{position:fixed;top:auto;left:0;right:0;bottom:0;width:100%;max-height:72dvh;border-radius:24px 24px 0 0;padding-bottom:env(safe-area-inset-bottom)}
   .chat-reactions{grid-template-columns:repeat(5,1fr);gap:4px}
   .chat-reactions button{aspect-ratio:auto;height:42px;font-size:24px}
-  .chat-peek{right:12px;bottom:72px}
 }
 @media(prefers-reduced-motion:reduce){.duel-chat,.chat-bubble,.chat-peek,.chat-badge,.chat-emoji{animation:none!important;transition:none!important}}

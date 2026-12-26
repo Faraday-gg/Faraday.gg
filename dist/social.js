@@ -62,7 +62,7 @@
       const response=await fetch('/api/social',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...extra}),signal:AbortSignal.timeout(6500)});
       const data=await response.json();
       return {ok:response.ok,status:response.status,...data};
-    }catch{return {ok:false,error:'Sin conexión. Inténtalo de nuevo.'}}
+    }catch(fallo){return {ok:false,error:fallo instanceof SyntaxError?'No se ha podido completar. Inténtalo de nuevo.':'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.'}}
   }
 
   function renderGuest(){
@@ -73,7 +73,7 @@
   function renderSetup(){
     friendsSection.innerHTML=`<h3>${invite?'Activa tu perfil para aceptar la invitación':'Activa tu perfil de amigos'}</h3>
       <p>Tus amistades podrán ver tu apodo, tu personaje, si estás en línea y cuándo jugaste. Con ese apodo te podrán buscar para pedirte amistad. Puedes ocultar la actividad en cualquier momento.</p>
-      <form id="social-setup"><label for="social-name">Tu apodo</label><input id="social-name" name="nickname" maxlength="24" autocomplete="nickname" required><button class="game-primary" type="submit">Activar amigos</button></form>`;
+      <form id="social-setup"><label for="social-name">Tu apodo</label><input id="social-name" name="nickname" maxlength="24" autocomplete="nickname" placeholder="Cómo te verán tus amigos" required><button class="game-primary" type="submit">Activar amigos</button></form>`;
   }
   function activity(player){
     if(!player.activity)return 'Actividad privada';
@@ -120,7 +120,7 @@
     portal.dataset.state=state;portal.innerHTML=markup;portal.markup=markup;
     if(mark)(portal.querySelector(`[${mark.name}="${CSS.escape(mark.value)}"]`)||portalHost.querySelector('.portal-social-open'))?.focus({preventScroll:true});
   }
-  // La entrada «Amigos y ligas» del menú (se ve desde cualquier pantalla): cuántos amigos hay en línea y si hay algo nuevo.
+  // La entrada «Amigos» del menú (se ve desde cualquier pantalla): cuántos amigos hay en línea y si hay algo nuevo.
   const menuNote=document.querySelector('#menu-drawer [data-open-social] small'),menuDefault=menuNote?.textContent||'';
   function paintMenu(){
     if(!menuNote)return;
@@ -189,7 +189,7 @@
       if(enabled!==true){
         const state=await call('estado');
         if(mine!==era)return;
-        if(!state.ok){listError=state.error||'Sin conexión. Inténtalo de nuevo.';return}
+        if(!state.ok){listError=state.error||'No se han podido cargar tus amigos.';return}
         enabled=state.enabled;
       }
       if(!enabled){list=null;listError='';return}
@@ -197,7 +197,7 @@
       if(mine!==era)return;
       if(data.ok&&Array.isArray(data.friends)){list=data;friends=data.friends;listError=''}
       else if(data.status===409){enabled=false;list=null;listError=''}
-      else listError=data.error||'Sin conexión. Inténtalo de nuevo.';
+      else listError=data.error||'No se han podido cargar tus amigos.';
     })();
     loading=job;job.finally(()=>{if(loading===job)loading=null});
     return job;

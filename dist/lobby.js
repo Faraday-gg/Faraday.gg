@@ -114,7 +114,7 @@ async function request(action,extra={}){
     const response=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({action,...extra}),signal:AbortSignal.timeout(6000)});
     let data=null;try{data=await response.json()}catch{}
     return {ok:response.ok,status:response.status,data,error:clean(data?.error,160)};
-  }catch{return {ok:false,status:0,data:null,error:'Se ha perdido la conexión.'}}
+  }catch{return {ok:false,status:0,data:null,error:'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.'}}
 }
 // Las acciones que no son el pulso piden estar presente: si el servidor ya nos daba por idos (409 «Vuelve a entrar
 // al lobby»), se entra otra vez con un pulso y se repite la acción una sola vez.
@@ -353,7 +353,7 @@ function notify({key,from=null,parts,actions=[],ttl=6000,onExpire=null}){
   for(const part of parts)text.append(typeof part==='string'?part:el('b',{text:part.b}));
   const bar=el('div',{class:'plaza-notice-actions'});
   for(const action of actions.length?actions:[{label:'Cerrar',close:true}]){
-    const button=el('button',{type:'button',class:action.primary?'is-primary':action.close?'is-close':'',text:action.close?'×':action.label,'aria-label':action.close?'Cerrar el aviso':null});
+    const button=el('button',{type:'button',class:action.primary?'is-primary':action.close?'is-close':'',[action.close?'html':'text']:action.close?'<i class="icon-x" aria-hidden="true"></i>':action.label,'aria-label':action.close?'Cerrar el aviso':null});
     button.addEventListener('click',()=>{dismiss(key);action.run?.()});
     bar.append(button);
   }
@@ -530,7 +530,7 @@ function openMenu(id,anchor=null){
     group:el('div',{class:'plaza-menu-games',role:'group','aria-label':'Retar a un duelo'},el('h3',{text:'Retar a…'})),
     busy:el('small',{text:'Ahora mismo está en un duelo.'}),fact:el('p',{class:'plaza-menu-fact',text:'Ya sois amigos'}),
     friend:button('friend','Añadir a amigos'),why:el('small'),wave:button('wave','Saludar'),mute:button('mute','Silenciar'),
-    close:el('button',{type:'button',class:'plaza-menu-close','data-do':'close','aria-label':'Cerrar',text:'×'})};
+    close:el('button',{type:'button',class:'plaza-menu-close','data-do':'close','aria-label':'Cerrar',html:'<i class="icon-x" aria-hidden="true"></i>'})};
   p.group.append(p.busy);
   menu.box=el('div',{class:'plaza-menu',role:'dialog'},
     el('header',{},p.avatar,el('div',{},p.name,p.sub),p.close),

@@ -3,6 +3,7 @@ import {randomUUID} from 'node:crypto';
 import {mkdtempSync,readFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
+import vm from 'node:vm';
 import {createApi,PLAYER_COOKIE} from '../lib/api.mjs';
 import {fileStore,supabaseStore} from '../lib/stores.mjs';
 import {createTrends,fileTrends,simulateTrends,trendEdition,trendReplay,trendScore} from '../lib/tendencias.mjs';
@@ -65,6 +66,48 @@ assert(varied>=20);
 const rotation=Array.from({length:36},(_,i)=>trendReplay('2026-11-18',undefined,undefined,i+1).map(chart=>chart.id));
 assert.equal(new Set(rotation.slice(0,35).flat()).size,105);
 assert.deepEqual(rotation[35],rotation[0]);
+
+// El tablero en el navegador (dist/tendencias-tablero.js): los valores se redondean solo al pintarlos; el trazo que se envía, no.
+{
+  const page={window:{},escapeHtml:String,matchMedia:()=>({matches:true}),DOMPoint:class{constructor(x,y){this.x=x;this.y=y}matrixTransform(){return this}}};
+  vm.runInNewContext(readFileSync(new URL('../dist/tendencias-tablero.js',import.meta.url),'utf8'),page);
+  const {create,fmtValue}=page.window.TrendsBoard;
+  const whole={history:[12,188],precision:3},percent={history:[57.41,97.5],precision:2},fine={history:[.0297,.03],precision:4};
+  assert.deepEqual([249.586,1021.629,1097.0973,23.456,3.4567,0].map(value=>fmtValue(whole,value)),['250','1.022','1.097','23,5','3,46','0']);
+  assert.deepEqual([97.57,100,1.2345].map(value=>fmtValue(percent,value)),['97,57','100','1,23'],'Los decimales de la serie se conservan');
+  assert.equal(fmtValue(fine,.03224),'0,0322');
+  assert.equal(fmtValue({...whole,actual:[2.25]},12.3456),'12,35','El dato real también marca los decimales');
+  for(const day of ['2026-11-18','2026-11-19','2026-11-29','2026-12-10','2026-12-18'])for(const chart of trendEdition(day)){
+    const q={...chart,history:chart.values.slice(0,chart.cut+1),actual:chart.values.slice(chart.cut+1)};
+    for(const value of chart.values)assert.equal(Number(fmtValue(q,value).replaceAll('.','').replace(',','.')),value,chart.id+': el dato real se lee entero');
+  }
+
+  const nodes=new Map(),events={};
+  const node=()=>({attributes:{},style:{},classList:{toggle(){},remove(){}},offsetWidth:90,offsetHeight:40,
+    setAttribute(name,value){this.attributes[name]=value},querySelector:selector=>element(selector),addEventListener:(name,run)=>{events[name]=run},
+    getScreenCTM:()=>({a:1,d:1,inverse(){return this}}),setPointerCapture(){},parentElement:{getBoundingClientRect:()=>({left:0,top:0,width:360,height:334})}});
+  const element=selector=>nodes.get(selector)||nodes.set(selector,node()).get(selector);
+  let sent=false;
+  const board=create({element,locked:()=>sent}),chart=trendEdition('2026-12-10')[0];
+  const q={...chart,history:chart.values.slice(0,chart.cut+1),end:chart.start+chart.values.length-1};
+  board.start(q);
+  const pin=board.plot(q).match(/class="trends-pin" cx="([\d.]+)" cy="([\d.]+)"/).slice(1).map(Number);
+  board.bind();
+  const event=(x,y)=>({pointerId:1,isPrimary:true,button:0,pointerType:'mouse',clientX:x,clientY:y});
+  events.pointerdown(event(...pin));
+  for(let i=1;i<=40;i++)events.pointermove(event(pin[0]+(344-pin[0])*i/40,pin[1]-i*1.7));
+  events.pointerup(event(344,pin[1]-68));
+  assert(board.complete(),'El trazo llega al final de la gráfica ancha');
+  assert(board.draft.every(value=>value===Number(value.toFixed(q.precision)))&&board.draft.some(value=>!Number.isInteger(value)),'Se envía con toda la precisión de la serie');
+  const label=element('[data-trends-coordinate]'),before=JSON.stringify(board.draft);
+  assert.equal(label.hidden,false);
+  assert.equal(element('[data-trends-estimate]').textContent,fmtValue(q,board.draft.at(-1)));
+  sent=true;board.update();
+  assert.equal(label.hidden,true,'Al enviar desaparecen la etiqueta y su banda');
+  assert.equal(element('.trends-period-band').attributes.visibility,'hidden');
+  board.plot(q,{...q,actual:chart.values.slice(chart.cut+1),guess:board.draft});
+  assert.equal(JSON.stringify(board.draft),before,'Revelar no toca el trazo');
+}
 
 const temp=mkdtempSync(path.join(tmpdir(),'faraday-tendencias-'));
 let clock=start;

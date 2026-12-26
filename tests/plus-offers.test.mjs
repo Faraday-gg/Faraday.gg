@@ -101,7 +101,7 @@ listeners.get('click')({target:{closest:()=>({dataset:{openPlus:'daily'}})}});as
       openPlan({mode}){if(dispatch(event('faraday:before-plan',{mode})))openedMode=mode}},
     AscensionFlight:{mount:()=>scene},Sound:{on:false},escapeHtml:value=>String(value),
     Continuations:{register(mode,play,prepare){assert.equal(mode,'ascension');continuation={play,prepare}},refresh(){}},
-    playerReady:Promise.resolve(),fetch:async(_url,options)=>{const data=JSON.parse(options.body);requests.push(data);return {ok:true,json:async()=>structuredClone(replies[data.action]||response)}},
+    playerReady:Promise.resolve(),afterPaint:async()=>{},fetch:async(_url,options)=>{const data=JSON.parse(options.body);requests.push(data);return {ok:true,json:async()=>structuredClone(replies[data.action]||response)}},
     AbortController,Event,Date,URL,URLSearchParams,location:{search:'',pathname:'/',origin:'https://faraday.test'},navigator:{},
     setTimeout,clearTimeout,setInterval,clearInterval,addEventListener(){},matchMedia:()=>({get matches(){return reducedMotion}})};
   page.window=page;vm.createContext(page);vm.runInContext(source,page);

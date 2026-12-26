@@ -4,6 +4,7 @@
   if(!dialog||!window.AscensionFlight)return;
   const alert=document.getElementById('ascension-alert'),steps=document.getElementById('ascension-steps'),modeLine=document.getElementById('ascension-mode');
   const fmt=new Intl.NumberFormat('es-ES',{maximumFractionDigits:0,useGrouping:'always'}).format,esc=value=>escapeHtml(String(value??''));
+  const points=n=>`${n} ${n===1?'punto':'puntos'}`;
   const metres=document.getElementById('ascension-metres'),zone=document.getElementById('ascension-zone');
   const canAutoFocus=matchMedia('(pointer: fine)');
   function paintFlight({height,zone:label}){
@@ -24,7 +25,8 @@
   const audio=window.AscensionAudio;
   const refs=()=>({date:run.date,game:run.game,round:run.round});
   const viewKey=value=>value?`${value.date}:${value.game}:${value.round}:${value.phase}`:'';
-  const notice=message=>{alert.textContent=message||''};
+  let offline=false; // el aviso a la vista es el de sin conexión: se quita solo en cuanto el servidor vuelve a responder
+  const notice=(message,lost=false)=>{alert.textContent=message||'';offline=lost};
   function stopClock(){clearInterval(ticker);ticker=0}
   function mount(){if(!scene)scene=AscensionFlight.mount(stage,Progress.look(),{onProgress:paintFlight});else scene.refreshLook(Progress.look())}
   const cue=points=>points>=100?'clavada':points>=85?'acierto':points>=60?'cerca':points>=30?'lejos':points>0?'fallo':'ko';
@@ -160,7 +162,7 @@
         </div>`:''}
       </div>
       <div class="ascension-result-details">
-        ${last.discoveries?.length?`<details><summary>Otras respuestas</summary><ul>${last.discoveries.map(one=>`<li>${esc(one.name)} · ${one.points} pts</li>`).join('')}</ul></details>`:''}
+        ${last.discoveries?.length?`<details><summary>Otras respuestas</summary><ul>${last.discoveries.map(one=>`<li>${esc(one.name)} · ${points(one.points)}</li>`).join('')}</ul></details>`:''}
         <details><summary>Ver pregunta y fuentes</summary><p>${esc(last.title)}</p><ul>${sources(last)}</ul></details>
       </div>
     </section>`;
@@ -178,11 +180,11 @@
     const rank=run.ranking,total=run.score,maxScore=run.maxScore||700;
     scene.setState('overview',{height:run.height,round:run.rounds,reaction:Progress.reaction('ascension',cue(total/run.rounds),{animate:false})});
     const histogram=window.AscensionChart?.render(rank,total)||'';
-    const ranked=run.game?'<div class="ascension-rank"><strong>Un camino para practicar</strong><p>Esta ascensión no modifica tu resultado diario ni la clasificación.</p></div>':rank?`<div class="ascension-rank"><strong>${rank.others?`Puesto ${fmt(rank.position)} de ${fmt(rank.total)}${rank.tied>1?' · compartido':''}`:'Has abierto camino'}</strong><p>${rank.others?`Superas al ${rank.percentile} % de las otras ascensiones completadas de esta edición.`:'Todavía no hay otras partidas terminadas para comparar. Vuelve más tarde para ver cómo quedas.'}</p>${histogram}</div>`:'';
+    const ranked=run.game?'<div class="ascension-rank"><strong>Un camino para practicar</strong><p>Esta ascensión no modifica tu resultado diario ni la clasificación.</p></div>':rank?`<div class="ascension-rank"><strong>${rank.others?`Puesto ${fmt(rank.position)} de ${fmt(rank.total)}${rank.tied>1?' · compartido':''}`:'Has abierto camino'}</strong><p>${rank.others?window.AscensionChart?.standing(rank):'Todavía no hay otras partidas terminadas para comparar. Vuelve más tarde para ver cómo quedas.'}</p>${histogram}</div>`:'';
     content.innerHTML=`<section class="ascension-card"><p class="ascension-eyebrow">${run.game?'Práctica completada':'Tu ascensión de hoy'}</p><h3 tabindex="-1">Has llegado <em>hasta aquí.</em></h3>
       <div class="ascension-total"><b>${fmt(total)}</b><span>de ${fmt(maxScore)} puntos<br>${fmt(run.height)} metros</span></div>${ranked}
       <div class="ascension-actions">${button('Compartir mi ascensión','share',false)}${button('Refrescar clasificación','refresh',false,!run.game?'':'hidden')}</div><p class="ascension-share-status" role="status"></p>
-      <details class="ascension-log"><summary>Ver las ${run.rounds} respuestas</summary><ol>${run.results.map(one=>`<li><span>${esc(one.answer||(one.reason==='timeout'?'Sin tiempo':'Sin respuesta'))}</span> · <b>+${fmt(one.height)} m</b><p>${esc(one.title)}<br>${esc(one.tier?.name||'')} · ${one.points} puntos<br>${(one.sources||[]).map(source=>`<a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.title)}</a>`).join(' · ')}</p></li>`).join('')}</ol></details>
+      <details class="ascension-log"><summary>Ver las ${run.rounds} respuestas</summary><ol>${run.results.map(one=>`<li><span>${esc(one.answer||(one.reason==='timeout'?'Sin tiempo':'Sin respuesta'))}</span> · <b>+${fmt(one.height)} m</b><p>${esc(one.title)}<br>${esc(one.tier?.name||'')} · ${points(one.points)}<br>${(one.sources||[]).map(source=>`<a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.title)}</a>`).join(' · ')}</p></li>`).join('')}</ol></details>
       <h4>Sigue practicando</h4><div data-continue-slot="ascension"></div><div data-plus-slot="ascension"></div></section>`;
     window.PlusOffers?.refresh(content);window.Continuations?.refresh();
     content.querySelector('h3').focus({preventScroll:true});
@@ -195,14 +197,15 @@
     pending=true;if(!silent){dialog.dataset.phase='loading';content.innerHTML='<p class="ascension-loading">Preparando el vuelo…</p>'}
     try{
       const data=await request('estado',run?{date:run.date,game:run.game}:{});if(stamp!==token)return;
-      adopt(data);pending=false;
+      adopt(data);pending=false;if(!silent||offline)notice();
       if(silent&&key===viewKey(run)&&run.phase!=='finished'){tick();return}
       render();
     }catch(error){
       if(stamp!==token)return;
       if(error.data?.code==='edition'){run=null;pending=false;load();return}
-      if(!silent)content.innerHTML=`<section class="ascension-card"><h3>No pudimos cargar la partida.</h3><p class="ascension-lead">${esc(error.message||'Comprueba tu conexión.')}</p>${button('Reintentar','refresh')}</section>`;
-      notice(error.status?error.message:'Comprueba tu conexión. Tu progreso aceptado sigue guardado.');
+      const why=error.status?error.message:error instanceof SyntaxError?'No se pudo completar la acción.':'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo. Tu progreso aceptado sigue guardado.';
+      if(!silent)content.innerHTML=`<section class="ascension-card"><h3>No pudimos cargar la partida.</h3><p class="ascension-lead">${esc(why)}</p>${button('Reintentar','refresh')}</section>`;
+      notice(silent?why:'',silent&&!error.status);
     }finally{if(stamp===token)pending=false}
   }
   async function mutate(action,extra={}){
@@ -221,7 +224,7 @@
       if(stamp!==token)return;
       if(error.data?.phase){const wasQuestion=run.phase==='question';adopt(error.data);if(!wasQuestion||run.phase!=='question')render()}
       if(action==='responder'&&run.phase==='question'&&error.status===422)audio?.play('retry');
-      notice(error.status?error.message:'No hemos podido confirmar la respuesta. Reintenta o vuelve a cargar la partida.');
+      notice(error.status?error.message:error instanceof SyntaxError?'No hemos podido confirmar la respuesta. Reintenta o vuelve a cargar la partida.':'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.',!error.status);
       if(['date','edition'].includes(error.data?.code)){run=null;pending=false;load();return}
       if(!error.status){alert.innerHTML=`${esc(alert.textContent)} <button type="button" class="duel-link" data-ascension="refresh">Reconectar</button>`}
     }finally{if(stamp===token){pending=false;for(const b of content.querySelectorAll('button'))b.disabled=false;flightControls();focusAnswer();tick()}}
@@ -248,8 +251,18 @@
     const status=content.querySelector('.ascension-share-status');
     try{if(navigator.share)await navigator.share({title:'Mi Ascensión — Faraday.gg',text,url:url.href});else{await navigator.clipboard.writeText(text+'\n'+url.href);status.textContent='Resultado copiado. ¡Compártelo con tu gente!'}}catch(error){if(error.name!=='AbortError')status.textContent='No se pudo compartir desde este navegador.'}
   }
-  function open(button){dialog.querySelector('[data-ascension=sound]').setAttribute('aria-pressed',String(Sound.on));opener=button;if(typeof menuOpen==='function'&&menuOpen())toggleMenu(false);token++;run=null;pending=false;flying=false;mount();dialog.showModal();load()}
-  document.querySelectorAll('[data-open-ascension]').forEach(button=>button.addEventListener('click',()=>open(button)));
+  // Sin nada guardado (en un iPhone un toque no enfoca) no se pone el foco en ningún sitio. Si quien abrió ya no se ve
+  // (era del menú), al botón del menú.
+  function restoreFocus(){
+    const back=opener;opener=null;if(!back)return;
+    back.focus({preventScroll:true});
+    if(document.activeElement!==back)document.getElementById('home-menu-toggle').focus({preventScroll:true});
+  }
+  function open(){dialog.querySelector('[data-ascension=sound]').setAttribute('aria-pressed',String(Sound.on));const from=document.activeElement;opener=from===document.body?null:from;notice();if(typeof menuOpen==='function'&&menuOpen())toggleMenu(false);token++;run=null;pending=false;flying=false;dialog.showModal();load();
+    // La escena tarda en construirse: se monta con el marco ya pintado. Si la partida llega antes, la monta render().
+    const stamp=token;afterPaint().then(()=>{if(stamp===token&&dialog.open)mount()});
+  }
+  document.querySelectorAll('[data-open-ascension]').forEach(button=>button.addEventListener('click',open));
   dialog.addEventListener('click',event=>{
     const button=event.target.closest('button');if(!button)return;
     if(button.hasAttribute('data-close-ascension')){dialog.close();return}
@@ -260,9 +273,10 @@
       const last=run.results.at(-1);
       playFlight(()=>scene.replay({onCue:event=>flightSound(event,last,true)}),{replaying:true});
     }
-    else if(action==='wardrobe'){dialog.close();Progress.open('celebraciones');const select=document.querySelector('[data-celebration-mode]');if(select){select.value='ascension';select.dispatchEvent(new Event('change',{bubbles:true}))}}
+    else if(action==='wardrobe'){dialog.close();restoreFocus();Progress.open('celebraciones');const select=document.querySelector('[data-celebration-mode]');if(select){select.value='ascension';select.dispatchEvent(new Event('change',{bubbles:true}))}}
     else if(action==='sound'){Sound.toggle();button.setAttribute('aria-pressed',String(Sound.on))}
   });
+  dialog.addEventListener('scroll',()=>dialog.classList.toggle('is-scrolled',dialog.scrollTop>4),{passive:true});
   dialog.addEventListener('submit',event=>{if(event.target.id!=='ascension-form')return;event.preventDefault();const input=content.querySelector('#ascension-answer');if(input?.value.trim())submit(input.value.trim())});
   dialog.addEventListener('keydown',event=>{
     if(event.key==='Escape'){event.stopPropagation();event.preventDefault();dialog.close()}
@@ -275,17 +289,18 @@
     pending=false;flying=false;replayKey='';syncAfterFlight=false;
     scene?.destroy();scene=null;
   }
-  dialog.addEventListener('close',()=>{clearScene();opener?.focus({preventScroll:true})});
+  dialog.addEventListener('close',()=>{clearScene();restoreFocus()});
   motion.addEventListener?.('change',flightControls);
   document.addEventListener('visibilitychange',()=>{if(dialog.open&&!document.hidden)load({silent:true})});
   window.addEventListener('online',()=>{if(dialog.open)load({silent:true})});
   document.addEventListener('faraday:before-plan',event=>{
     if(!dialog.open)return;
     if(run?.phase!=='finished'||pending||flying){event.preventDefault();return}
-    dialog.close();
+    // El foco vuelve ya, antes de que la pantalla de Plus coja el suyo: el aviso «close» llega después y se lo quitaría.
+    dialog.close();restoreFocus();
   });
   document.addEventListener('faraday:sonido',()=>dialog.querySelector('[data-ascension=sound]').setAttribute('aria-pressed',String(Sound.on)));
   for(const name of ['faraday:look','faraday:progreso'])document.addEventListener(name,()=>{if(dialog.open)scene?.refreshLook(Progress.look())});
   document.addEventListener('faraday:cuenta',()=>{if(dialog.open){clearScene();run=null;mount();load()}});
-  if(new URLSearchParams(location.search).has('ascension'))setTimeout(()=>open(document.querySelector('[data-open-ascension]')),0);
+  if(new URLSearchParams(location.search).has('ascension'))setTimeout(open,0);
 })();

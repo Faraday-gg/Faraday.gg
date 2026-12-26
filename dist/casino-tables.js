@@ -160,7 +160,7 @@ export function pokerTable({seats,board=[],pot=0,say='',center='',mine=''}){
     const state=player.won?`+${int(player.won)}`:player.folded&&player.cards!==undefined?player.note||'Se retira':player.allin?'Lo apuesta todo':player.note||'';
     return `<div class="pk-seat at-${place}${player.turn?' is-turn':''}${player.folded&&player.cards!==undefined?' is-folded':''}${player.won?' is-winner':''}${index?'':' is-me'}">
       ${cards}
-      <div class="pk-plate">${avatar(player.look)}<div><b>${escape(player.name)}${player.button?' <abbr class="pk-button" title="Reparte">D</abbr>':''}</b>
+      <div class="pk-plate">${avatar(player.look)}<div><b><bdi class="pk-name">${escape(player.name)}</bdi>${player.button?' <abbr class="pk-button" title="Reparte">D</abbr>':''}</b>
         <span>${player.stack===undefined?'':`${int(player.stack)} ${coin}<span class="sr-only"> en fichas</span>`}</span></div>
         ${player.turn&&player.clock?'<span class="pk-clock" data-clock aria-hidden="true"></span>':''}</div>
       ${state||player.hand?`<p class="pk-note">${escape(state)}${state&&player.hand?' · ':''}${escape(player.hand||'')}</p>`:''}
@@ -177,7 +177,7 @@ export function pokerTable({seats,board=[],pot=0,say='',center='',mine=''}){
       </div>
       ${seats.map(seat).join('')}
     </div>
-    ${mine?`<p class="pk-mine" aria-live="polite">${mine}</p>`:''}
+    ${mine||pot?`<p class="pk-mine" aria-live="polite">${mine}</p>`:''}
   </div>`;
 }
 // Las jugadas de quien tiene el turno. rules = HOLDEM.legal(); raise = cantidad elegida para subir.
@@ -191,9 +191,9 @@ export function pokerActions(rules,raise,big,{pot=0,current,stack,clock=false}={
     ?[['Mín.',rules.minTo],['½ bote',clamp(current+(pot+rules.toCall)/2)],['Bote',clamp(current+pot+rules.toCall)],['Todo',rules.maxTo]]:[];
   const allIn=stack!==undefined&&rules.toCall>=stack;
   const facts=[
-    stack===undefined?'':`Tus fichas <b>${int(stack)} ${coin}</b>`,
-    rules.canCheck?'Nadie ha apostado: puedes pasar gratis':`Para seguir <b>${int(rules.toCall)} ${coin}</b>`
-  ].filter(Boolean).join('<span aria-hidden="true"> · </span>');
+    stack===undefined?'':`<span class="pk-own">Tus fichas <b>${int(stack)} ${coin}</b><span aria-hidden="true"> · </span></span>`,
+    rules.canCheck?'Puedes pasar gratis':`Para seguir <b>${int(rules.toCall)} ${coin}</b>`
+  ].join('');
   return `<div class="pk-turn">
     ${clock?`<p class="pk-turn-clock" data-clock-box><span>Tu turno</span><b><span data-clock-text></span> s</b><i data-clock aria-hidden="true"></i></p>`:''}
     <p class="pk-facts">${facts}</p>

@@ -222,7 +222,7 @@
 .plaza-menu header b { font: 700 16px/1.15 var(--display); overflow-wrap: anywhere; }
 .plaza-menu small { color: #5a5c63; font-size: 11.5px; line-height: 1.3; }
 .plaza-menu button { color: #1b1f27; }
-.plaza-menu-close { flex: none; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: transparent; font-size: 20px; line-height: 1; }
+.plaza-menu-close { flex: none; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: transparent; }
 .plaza-menu-close:hover { background: #ece6da; }
 .plaza-menu-list { display: grid; gap: 6px; }
 .plaza-menu-games { display: grid; gap: 5px; padding: 8px; border-radius: 12px; background: #f3ecdf; }
@@ -288,7 +288,7 @@
 }
 .plaza-notice-actions button:hover { background: #ffe4d8; }
 .plaza-notice-actions button.is-primary { background: #ffdb70; }
-.plaza-notice-actions button.is-close { width: 34px; min-height: 34px; padding: 0; border: 0; border-radius: 50%; font-size: 19px; }
+.plaza-notice-actions button.is-close { width: 34px; min-height: 34px; padding: 0; border: 0; border-radius: 50%; }
 .plaza-notice-timer { position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; background: #ff6548; transform-origin: left; animation: plaza-timer linear forwards; }
 @keyframes plaza-timer { to { transform: scaleX(0); } }
 

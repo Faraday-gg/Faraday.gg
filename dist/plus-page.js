@@ -121,7 +121,7 @@
     const title=data.plus?'Ya eres Plus.':mode==='general'||mode==='perfil'?HEADLINE:window.PlusOffers?.copy?.(mode)?.title||HEADLINE;
     const until=data.plus&&data.until?`Tus ventajas están activas hasta el ${dayText(new Date(data.until))}.`:'Tus ventajas ya están en marcha.';
     return `<div class="plus-page-shell${data.plus?' is-plus':''}">
-      <header class="plus-page-bar"><span class="plus-page-badge">FARADAY PLUS</span><button type="button" class="plus-page-close" data-plus-close aria-label="Cerrar">${closeIcon}</button></header>
+      <header class="plus-page-bar"><span class="plus-page-badge">FARADAY PLUS</span><button type="button" class="plus-page-close" data-plus-close aria-label="Cerrar"><i class="icon-x" aria-hidden="true"></i></button></header>
       <section class="plus-page-hero">
         <div class="plus-page-hero-text"><h2 id="plus-page-title">${esc(title)}</h2>${data.plus?`<p>${esc(until)}</p>`:
           `<ul class="plus-page-top">${TOP.map(item=>`<li>${check}${esc(item)}</li>`).join('')}</ul>`}</div>
@@ -139,7 +139,6 @@
     </div>`;
   }
   const check='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
-  const closeIcon='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
   function draw(){
     if(!root||root.hidden)return;

@@ -12,7 +12,10 @@
 .wardrobe-head .profile-body{flex:none;margin:0}
 
 /* Partes del avatar: una fila de pestañas con icono que se desliza */
-.wardrobe-slots{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 -18px 10px;padding:2px 18px 10px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}
+.wardrobe-slots{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 -18px 10px;padding:2px 34px 10px 18px;scroll-padding-inline:18px 34px}
+/* El final se desvanece con una capa encima y no con una máscara: la barra se queda fija al bajar, y la máscara también
+   borraba su fondo, así que por ese lado se veían pasar las cartas. */
+.wardrobe-slots::after{content:"";flex:none;position:sticky;right:-34px;width:34px;margin:0 -34px 0 -6px;background:linear-gradient(90deg,#fffdf700,var(--paper));pointer-events:none}
 .wardrobe-slots::-webkit-scrollbar{display:none}
 .wardrobe-slots button{flex:none;scroll-snap-align:start;display:grid;justify-items:center;gap:2px;min-width:74px;border:0;border-radius:16px;background:var(--cream);padding:9px 8px 7px;color:var(--muted);font:700 12px/1.1 var(--font);transition:background .2s,color .2s,transform .15s}
 .wardrobe-slots button:hover{color:var(--ink);transform:translateY(-1px)}
@@ -32,7 +35,12 @@
 .wardrobe-grade{flex:none;max-width:44%;border:1.5px solid var(--line);border-radius:30px;background:var(--paper);padding:9px 12px;font:700 13px var(--font);color:var(--ink);cursor:pointer}
 .wardrobe-grade:focus{border-color:var(--ink);outline:0}
 .wardrobe-empty .duel-link{margin-top:8px}
-@media(max-width:560px){.wardrobe-search input{font-size:16px;padding-top:8px;padding-bottom:8px}.wardrobe-grade{padding:9px 8px;font-size:12px}}
+/* Con menos de 16 px, el iPhone y el iPad amplían la página al tocar el campo. Si a ese tamaño no caben los dos en una
+   fila (tableta en vertical), el desplegable baja a la suya y la ocupa entera. */
+@media(max-width:560px),(pointer:coarse){
+  .wardrobe-search input,.wardrobe-grade{font-size:16px;padding-top:8px;padding-bottom:8px}
+  .wardrobe-tools{flex-wrap:wrap}.wardrobe-search{flex:99 1 230px}.wardrobe-grade{flex:1 0 auto;max-width:none}
+}
 /* Móvil estrecho: en una sola fila el texto de ayuda del buscador se cortaba («Buscar momer»). El buscador ocupa su
    fila y el desplegable (rareza, modo o tipo), la de debajo. */
 @media(max-width:480px){.wardrobe-tools{flex-wrap:wrap}.wardrobe-search{flex:1 1 100%}.wardrobe-grade{flex:1;max-width:none}}
@@ -90,13 +98,32 @@
   .profile-main.is-wardrobe .profile-figure{width:calc((var(--stage) - 18px)*2/3);margin:10px auto 0}
   .profile-main.is-wardrobe .profile-card:has(.profile-try) .profile-figure{width:calc((var(--stage) - 74px)*2/3);margin-top:4px}
   .profile-main.is-wardrobe .profile-try{position:absolute;left:10px;right:10px;bottom:10px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:4px 8px;padding:8px 8px 8px 14px;text-align:left;box-shadow:0 10px 24px -12px #202630aa}
-  .profile-main.is-wardrobe .profile-try p{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .profile-main.is-wardrobe .profile-try p{font-size:13px;line-height:1.25}
+  /* El nombre puede ocupar dos líneas; «Probando» solo se quita de la vista, los lectores de pantalla lo siguen leyendo. */
+  .profile-main.is-wardrobe .profile-try p:not(.profile-try-note){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+  .profile-main.is-wardrobe .profile-try .try-word{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
   .profile-main.is-wardrobe .profile-try .profile-try-note{grid-column:1/-1;grid-row:2;white-space:normal;font-size:11px;line-height:1.3}
+  /* Las ediciones de colección traen dos notas: la segunda, debajo, no encima de la primera. */
+  .profile-main.is-wardrobe .profile-try .profile-try-note~.profile-try-note{grid-row:3}
+  /* En móviles bajos la descripción larga taparía al muñeco: con otra nota o con «Comprar» debajo, se queda en una línea. */
+  @media(max-height:700px){
+    .profile-main.is-wardrobe .profile-try:is(:has(.profile-try-note~.profile-try-note),:has([data-buy-edition])) .profile-try-note:nth-child(2){display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  }
+  /* Con «Ver en el mercado» y «Comprar» a la vez no queda columna para el nombre: nombre y nota arriba, botones debajo. */
+  .profile-main.is-wardrobe .profile-try:has([data-buy-edition]){display:flex;flex-wrap:wrap}
+  .profile-main.is-wardrobe .profile-try:has([data-buy-edition])>p{flex:1 1 100%}
+  .profile-main.is-wardrobe .profile-try:has([data-buy-edition])>p:first-child{flex-basis:60%;order:-2}
+  .profile-main.is-wardrobe .profile-try:has([data-buy-edition])>.duel-link{order:-1;margin-block:-6px}
+  .profile-main.is-wardrobe .profile-try:has([data-buy-edition])>button:not(.duel-link){flex:1}
   .profile-main.is-wardrobe .profile-try .game-primary,.profile-main.is-wardrobe .profile-try .game-secondary{padding:9px 14px;font-size:13px;white-space:nowrap}
   .profile-main.is-wardrobe .profile-try .duel-link{margin:0;padding:6px;font-size:13px}
   .profile-main.is-wardrobe .profile-side{margin-top:4px}
-  .profile-main.is-wardrobe .wardrobe-slots{position:sticky;top:calc(var(--bar) + var(--stage) - 8px);z-index:3;background:var(--paper);margin:0 -14px 10px;padding:10px 14px}
+  .profile-main.is-wardrobe .wardrobe-slots{position:sticky;top:calc(var(--bar) + var(--stage) - 8px);z-index:3;background:var(--paper);margin:0 -14px 10px;padding:10px 34px 10px 14px;scroll-padding-inline:14px 34px}
   .wardrobe-head{gap:10px}
+  /* En móviles estrechos el recuento no cabía junto a «Colección»: se aprieta el selector de cuerpo y, si aun así no
+     entra, baja de línea en vez de meterse debajo. */
+  .wardrobe-head .profile-body button{padding:7px 14px}
+  .wardrobe-collection p{flex-wrap:wrap;gap:0 6px}
   .wardrobe-slots button{min-width:68px;padding:8px 6px 6px}
   .profile-items{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .profile-tile{border-radius:16px}
@@ -106,4 +133,11 @@
   .tile-badge{top:5px;right:5px;width:20px;height:20px;font-size:11px}
 }
 @media(max-width:360px){.profile-items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:400px){
+  /* Probador: los botones se aprietan para que el nombre de la pieza quepa en dos líneas. */
+  .profile-main.is-wardrobe .profile-try{column-gap:4px;padding-left:10px}
+  .profile-main.is-wardrobe .profile-try .game-primary,.profile-main.is-wardrobe .profile-try .game-secondary{padding-inline:8px;font-size:12px}
+  .profile-main.is-wardrobe .profile-try .duel-link{padding-inline:2px;font-size:12px}
+}
+@media(max-width:340px){.profile-main.is-wardrobe .profile-try p:not(.profile-try-note){font-size:12px}}
 @media(prefers-reduced-motion:reduce){.profile-tile[data-rarity=legendaria] .tile-art::after{animation:none;display:none}}

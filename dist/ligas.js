@@ -10,8 +10,10 @@
   const DAY=86400000,shift=(id,n)=>new Date(Date.parse(id+'T12:00:00Z')+n*DAY).toISOString().slice(0,10);
   const monday=id=>shift(id,-((new Date(id+'T12:00:00Z').getUTCDay()+6)%7));
   const shortDate=id=>new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'long',timeZone:'Europe/Madrid'}).format(new Date(id+'T12:00:00Z'));
+  // Dentro del mismo mes, el mes se dice una vez.
+  const weekLabel=({start,end})=>`Semana del ${start.slice(0,7)===end.slice(0,7)?Number(start.slice(8)):shortDate(start)} al ${shortDate(end)}`;
   const WEEKDAYS=['L','M','X','J','V','S','D'];
-  const times=n=>n==null?'—':format(n)+'×';
+  const avg=n=>n==null?'—':times(n); // times (app.js): el mismo formato que el resumen del reto
   const ordinal=n=>n+'º';
   const avatar=(look,size='small')=>`<span class="duel-avatar ${size}" aria-hidden="true">${window.Avatar?Avatar.render(look||{},{bust:true}):''}</span>`;
   // badge = la medalla destacada (decisión 0035): viaja con el avatar y el grupo la ve junto al nombre.
@@ -24,7 +26,7 @@
       await playerReady;
       const response=await fetch('/api/liga',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,player:playerId(),...extra}),signal:AbortSignal.timeout(8000)});
       return {ok:response.ok,status:response.status,data:await response.json()};
-    }catch{return {ok:false,status:0,data:{error:'Sin conexión con el servidor'}}}
+    }catch(fallo){return {ok:false,status:0,data:fallo instanceof SyntaxError?{}:{error:'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.'}}}
   }
   // Se recuerdan los códigos de tus ligas para no preguntar al servidor por el resumen si no estás en ninguna.
   const remember=codes=>saved.set('mias',codes);
@@ -54,7 +56,7 @@
   function renderLobby(message='',leagues=null){
     current=null;shell.dataset.screen='lobby';
     const list=leagues?leagues.length?`<ul class="league-list">${leagues.map(league=>`<li><button type="button" class="league-item" data-league-open="${league.code}">
-<span class="league-item-main"><b>${escapeHtml(league.name)}</b><small>${league.members} ${league.members===1?'persona':'personas'}${league.position?` · vas ${ordinal(league.position)}`:''}${league.average!=null?` · ${times(league.average)}`:''}</small></span>
+<span class="league-item-main"><b>${escapeHtml(league.name)}</b><small>${league.members} ${league.members===1?'persona':'personas'}${league.position?` · vas ${ordinal(league.position)}`:''}${league.average!=null?` · ${avg(league.average)}`:''}</small></span>
 ${league.leader?`<span class="league-item-leader" title="Va primero: ${escapeHtml(league.leader.name)}">${avatar(league.leader.avatar,'tiny')}<small>${league.leader.you?'Tú':escapeHtml(league.leader.name)}</small></span>`:''}<span aria-hidden="true">→</span></button></li>`).join('')}</ul>`
       :'<p class="duel-note">Aún no estás en ninguna liga. Crea una y comparte el enlace con tu grupo.</p>'
       :'<p class="duel-note league-loading">Cargando tus ligas…</p>';
@@ -63,9 +65,9 @@ ${league.leader?`<span class="league-item-leader" title="Va primero: ${escapeHtm
     content.innerHTML=`<p class="duel-kicker">Ligas con amigos</p>
 <h2 id="league-title">Tu grupo, cada semana. <em>Gana quien más se acerca.</em></h2>
 ${inviteCard}${nameField()}
-<p class="form-error" id="league-error" role="alert">${escapeHtml(message)}</p>
 <h3 class="league-subtitle">Tus ligas</h3>${list}
-<form class="league-create" id="league-create"><label for="league-new">Crear una liga</label><div class="league-row"><input id="league-new" type="text" maxlength="24" autocomplete="off" placeholder="Nombre, p. ej. «Los del curro»" required><button class="game-primary" type="submit">Crear</button></div></form>
+<p class="form-error" id="league-error" role="alert">${escapeHtml(message)}</p>
+<form class="league-create" id="league-create"><label for="league-new">Crear una liga</label><div class="league-row"><input id="league-new" type="text" maxlength="24" autocomplete="off" placeholder="P. ej. «Los del curro»" required><button class="game-primary" type="submit">Crear</button></div></form>
 <form class="duel-join league-join" id="league-join"><label class="sr-only" for="league-code">Código de liga</label><input id="league-code" type="text" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="¿Tienes un código?"><button class="game-secondary" type="submit">Unirme</button></form>
 ${rules}`;
   }
@@ -74,10 +76,12 @@ ${rules}`;
     const response=await call('mias');if(shell.hidden||current||token!==seq)return;
     if(!response.ok){
       // Sin servidor de ligas (por ejemplo, 503 mientras la migración no está aplicada) no se ofrece crear ni unirse.
-      content.innerHTML=`<p class="duel-kicker">Ligas con amigos</p><h2 id="league-title">${escapeHtml(response.data.error||'No se han podido cargar tus ligas.')}</h2><p class="duel-note">El reto diario y los duelos siguen funcionando. Vuelve a intentarlo más tarde.</p><button class="game-secondary" type="button" data-league="retry">Reintentar</button>`;
+      content.innerHTML=`<p class="duel-kicker">Ligas con amigos</p><h2 id="league-title">${escapeHtml(response.data.error||'No se han podido cargar tus ligas.')}</h2>${!response.status&&response.data.error?'':'<p class="duel-note">El reto diario y los duelos siguen funcionando. Vuelve a intentarlo más tarde.</p>'}<button class="game-secondary" type="button" data-league="retry">Reintentar</button>`;
       return;
     }
     remember(response.data.leagues.map(league=>league.code));renderLobby(message,response.data.leagues);syncProfile();
+    // El aviso va junto a los formularios, al final de la lista: si llega con la carga, se lleva a la vista.
+    if(message)$('#league-error').scrollIntoView({block:'nearest'});
   }
 
   function dayCell(day,id,today,from){
@@ -91,7 +95,7 @@ ${rules}`;
     const week=league.week,me=league.rows.find(row=>row.you),playedToday=me?.days[week.days.indexOf(week.today)]?.played!=null;
     const today=typeof currentDay!=='undefined'&&currentDay&&!playedToday?`<button class="game-primary league-play" type="button" data-league="play">Jugar el reto de hoy <span aria-hidden="true">→</span></button>`:'';
     content.innerHTML=`<button class="duel-link league-back" type="button" data-league="back">← Tus ligas</button>
-<p class="duel-kicker">Semana del ${shortDate(week.start)} al ${shortDate(week.end)}</p>
+<p class="duel-kicker">${weekLabel(week)}</p>
 <h2 id="league-title">${escapeHtml(league.name)}</h2>
 <div class="league-share"><span class="league-code" aria-label="Código de la liga">${league.code}</span><span class="league-count">${league.members} de ${league.max}</span><button class="${league.members===1?'game-primary':'game-secondary'}" type="button" data-league="share">Invitar a tu grupo</button></div>
 ${league.members===1?'<p class="duel-note">Comparte el enlace con tu grupo: entran con un toque y sin registrarse.</p>':''}
@@ -101,9 +105,9 @@ ${today}
 ${league.rows.map(row=>`<li class="league-row-item${row.you?' is-you':''}"><span class="league-pos">${row.average==null?'–':ordinal(row.position)}</span>
 <span class="league-who">${avatar(row.avatar)}<span><b>${escapeHtml(row.name)}${badge(row.avatar)}${row.you?' <small>(tú)</small>':''}</b><small>${row.played} ${row.played===1?'día':'días'}</small></span></span>
 <span class="league-week" aria-label="${row.played} de 7 días jugados">${row.days.map((day,i)=>dayCell(day,week.days[i],week.today,week.from||week.start)).join('')}</span>
-<strong class="league-avg">${times(row.average)}</strong></li>`).join('')}
+<strong class="league-avg">${avg(row.average)}</strong></li>`).join('')}
 </ol>
-<p class="league-legend"><i class="league-day is-played is-good"></i> jugado <i class="league-day is-missed"></i> sin jugar: cuenta la peor distancia del día (mín. ${league.missed}×)</p>
+<p class="league-legend"><span><i class="league-day is-played is-good"></i>menos de 2×</span><span><i class="league-day is-played"></i>de 2× a 5×</span><span><i class="league-day is-played is-bad"></i>5× o más</span><span><i class="league-day is-missed"></i>sin jugar: cuenta la peor distancia del día (mín. ${league.missed}×)</span></p>
 ${rules}
 <button class="duel-link league-leave" type="button" data-league="leave">Salir de la liga</button>`;
   }
@@ -117,13 +121,13 @@ ${rules}
   // Resumen de la semana pasada: el ganador (o los ganadores, si empatan) con su avatar y tu puesto.
   function renderSummary(data){
     current=null;shell.dataset.screen='summary';
-    content.innerHTML=`<p class="duel-kicker">Semana del ${shortDate(data.week.start)} al ${shortDate(data.week.end)}</p>
+    content.innerHTML=`<p class="duel-kicker">${weekLabel(data.week)}</p>
 <h2 id="league-title">Así acabó la semana</h2>
 ${data.leagues.map(league=>{const top=league.winners[0],won=league.winners.some(w=>w.you);return `<section class="league-summary${won?' is-winner':''}">
 <p class="league-summary-name">${escapeHtml(league.name)}</p>
 <div class="league-summary-winner">${avatar(top.avatar,'big')}<span class="league-crown" aria-hidden="true">👑</span></div>
-<p class="league-summary-text">${won?'<b>¡Has ganado!</b>':`Ganó <b>${league.winners.map(w=>escapeHtml(w.name)).join(' y ')}</b>`} con ${times(top.average)}</p>
-<p class="league-summary-you">${won?`${league.total} personas en la liga`:`Quedaste <b>${ordinal(league.position)}</b> de ${league.total} · ${times(league.average)}`}</p>
+<p class="league-summary-text">${won?'<b>¡Has ganado!</b>':`Ganó <b>${league.winners.map(w=>escapeHtml(w.name)).join(' y ')}</b>`} con ${avg(top.average)}</p>
+<p class="league-summary-you">${won?`${league.total} personas en la liga`:`Quedaste <b>${ordinal(league.position)}</b> de ${league.total} · ${avg(league.average)}`}</p>
 <button class="game-secondary" type="button" data-league-open="${league.code}">Ver la liga de esta semana</button></section>`}).join('')}
 <button class="game-primary league-summary-close" type="button" data-league="close">Seguir</button>`;
   }
@@ -141,7 +145,7 @@ ${data.leagues.map(league=>{const top=league.winners[0],won=league.winners.some(
   async function act(action,extra={}){
     if(busy)return null;busy=true;saveName();shell.classList.add('is-busy');
     const response=await call(action,{...identity(),...extra});busy=false;shell.classList.remove('is-busy');
-    if(!response.ok){const error=$('#league-error');if(error)error.textContent=response.data.error||'No se ha podido completar.';else showToast(response.data.error||'No se ha podido completar.');return null}
+    if(!response.ok){const error=$('#league-error');if(error){error.textContent=response.data.error||'No se ha podido completar.';error.scrollIntoView({block:'nearest'})}else showToast(response.data.error||'No se ha podido completar.');return null}
     return response.data;
   }
   async function share(league){

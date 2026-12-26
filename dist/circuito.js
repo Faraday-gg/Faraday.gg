@@ -12,7 +12,6 @@
   const identity=()=>({name:nickname()||'Jugador',avatar:window.Progress?Progress.look():{}});
   const avatar=(look,size='small')=>`<span class="duel-avatar ${size}" aria-hidden="true">${window.Avatar?Avatar.render(look||{},{bust:true}):''}</span>`;
   const shortDate=id=>new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'long',timeZone:'Europe/Madrid'}).format(new Date(id+'T12:00:00Z'));
-  const times=n=>format(n)+'×';
   // Quien no ha puesto apodo sale como «Jugador»: en las frases se dice «tu amigo».
   const named=name=>name&&name!=='Jugador'?name:null;
   // Escalones del Circuito: lo que se gana al llegar a cada número de amigos conectados (además del cofre por amigo).
@@ -31,7 +30,7 @@
       await playerReady;
       const response=await fetch('/api/referido',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,player:playerId(),...extra}),signal:AbortSignal.timeout(8000)});
       return {ok:response.ok,status:response.status,data:await response.json()};
-    }catch{return {ok:false,status:0,data:{error:'Sin conexión con el servidor'}}}
+    }catch(fallo){return {ok:false,status:0,data:fallo instanceof SyntaxError?{}:{error:'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.'}}}
   }
   // Tu código, guardado junto al jugador al que pertenece (al iniciar sesión el jugador puede cambiar).
   const myCode=()=>{const own=saved.get('codigo',null);return own&&typeof playerId==='function'&&own.player===playerId()?own.code:null};
@@ -48,9 +47,10 @@
     try{const target=new URL(url,location.href);target.searchParams.set('de',code);return target.toString()}catch{return url}
   }
 
+  let lost=''; // aviso de «sin corriente» si la última carga no llegó al servidor
   // Pide el estado, cobra lo pendiente (el servidor lo marca antes) y carga la corriente compartida.
   async function sync(){
-    const response=await call('estado');if(!response.ok)return null;
+    const response=await call('estado');lost=!response.ok&&!response.status&&response.data.error||'';if(!response.ok)return null;
     state=response.data;const notes=[];
     if(state.pending>0){
       const claimed=await call('reclamar');
@@ -105,6 +105,7 @@ ${sponsor}
 <li><b>Cuando juegue 3 retos del día</b> en sus primeras dos semanas, se conecta: tú ganas un cofre Rayo y él, 150 ≈.</li></ol>
 ${pending.length||on.length?`<h3 class="league-subtitle">Tus invitados</h3><ul class="circuit-friends">${[...on,...pending].map(friendRow).join('')}</ul>`:''}
 ${current}
+<p class="circuit-faraday">La jaula existió. En 1836 Faraday mandó construir un cubo de más de tres metros y medio, lo cargó de electricidad por fuera y se metió dentro. No notó nada.</p>
 <details class="league-rules"><summary>Reglas</summary><ul>
 <li>Solo cuentan amigos <b>nuevos</b>: quien ya jugaba no puede entrar por tu enlace.</li>
 <li>Un amigo se conecta al jugar el reto del día, ese mismo día, en <b>3 días distintos</b> dentro de sus primeros 14. El archivo no cuenta.</li>
@@ -132,7 +133,7 @@ ${current}
     if(!$('#profile-shell').hidden)$('#profile-close').click();
     open();render();const token=++seq;
     await loadCode();const result=await sync();if(shell.hidden||token!==seq)return;
-    if(!result){content.innerHTML=`<p class="duel-kicker">Circuito de amigos</p><h2 id="circuit-title">No se ha podido cargar tu Circuito.</h2><p class="duel-note">El reto diario sigue funcionando. Vuelve a intentarlo más tarde.</p><button class="game-secondary" type="button" data-circuit="retry">Reintentar</button>`;return}
+    if(!result){content.innerHTML=`<p class="duel-kicker">Circuito de amigos</p><h2 id="circuit-title">${escapeHtml(lost||'No se ha podido cargar tu Circuito.')}</h2>${lost?'':'<p class="duel-note">El reto diario sigue funcionando. Vuelve a intentarlo más tarde.</p>'}<button class="game-secondary" type="button" data-circuit="retry">Reintentar</button>`;return}
     render();
   }
 

@@ -25,6 +25,8 @@
 /* Cómo funciona */
 .circuit-steps{margin:18px 0 0;padding-left:22px;display:grid;gap:8px;font-size:14px;line-height:1.45}
 
+.circuit-faraday{margin:14px 0 0;font-size:14px;line-height:1.45;color:var(--muted)}
+
 /* Invitados y corriente compartida */
 .circuit-friends,.circuit-current{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .circuit-friend{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:16px;padding:8px 12px}

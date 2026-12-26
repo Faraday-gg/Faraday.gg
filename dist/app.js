@@ -1,7 +1,7 @@
 let DAYS = window.PILOT_DAYS;
 
 const $ = (selector) => document.querySelector(selector);
-const format = (n, digits=2) => new Intl.NumberFormat('es-ES',{maximumFractionDigits:digits}).format(n);
+const format = (n, digits=2) => new Intl.NumberFormat('es-ES',{maximumFractionDigits:digits,useGrouping:'always'}).format(n);
 const prettyDate = (id) => new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Madrid'}).format(new Date(`${id}T12:00:00Z`));
 const dateParts = Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(part=>[part.type,part.value]));
 let todayKey = window.DAILY_CALENDAR?.date || `${dateParts.year}-${dateParts.month}-${dateParts.day}`;
@@ -13,7 +13,9 @@ const icons = (day, className) => categoriesOf(day).map(key=>window.categoryIcon
 const loadedDays = new Map();
 let activeDay = currentDay;
 let activeIndex = 0;
-let toastTimer;
+let toastTimer,toastEcho;
+// Quien abrió el reto, para devolverle el foco al cerrarlo.
+let gameOpener=null;
 const sessionGuesses = new Map();
 const sessionWorkspaces = new Map();
 let workspaceData = {note:'',history:[]};
@@ -41,9 +43,16 @@ function art(kind){
     earth:`<circle cx="150" cy="76" r="61" fill="#b9d6e1" stroke="#202630" stroke-width="4"/><path d="M113 29 99 50l12 16 29-5 10-27-17-13M187 28l-17 17 10 18 24-2 6 22-16 21-16-7-14 19" fill="#85aa76" stroke="#202630" stroke-width="3"/><path d="M31 75c18 30 62 48 119 48s101-18 119-48" ${common}/>`
   };return paths[kind]?`<div class="question-visual" aria-hidden="true"><svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">${paths[kind]}</svg></div>`:'';
 }
+// Sin reto hoy pero con días en el archivo, los accesos al reto llevan allí en vez de apagarse.
+const archiveInstead=()=>!currentDay&&archiveDays().length>0;
 function renderWeek(){
-  $('#home-daily-number').textContent=currentDay?'Reto nº '+editionNumber(todayKey):'En preparación';
-  document.querySelectorAll('[data-play]').forEach(button=>button.disabled=!currentDay);
+  $('#home-daily-number').textContent=currentDay?'Reto n.º\u00a0'+editionNumber(todayKey):'En preparación';
+  const toArchive=archiveInstead(),cta=$('#home-daily-cta');
+  document.querySelectorAll('[data-play]').forEach(button=>button.disabled=!currentDay&&!toArchive);
+  cta.classList.toggle('is-archive',toArchive);
+  cta.lastElementChild.textContent=toArchive?'Jugar un reto del archivo':'Reto diario';
+  $('#home-daily-note').hidden=!toArchive;
+  if(toArchive)cta.setAttribute('aria-describedby','home-daily-note');else cta.removeAttribute('aria-describedby');
   // Un día con alguna pregunta sin respuesta está terminado, pero sin media: no se da por «3 de 3».
   const guesses=currentDay?getGuesses(currentDay):[],played=guesses.length,answered=guesses.filter(guess=>!unanswered(guess)).length,blank=played===3&&answered<3;
   $('#hero-play').classList.toggle('has-progress',played>0);
@@ -65,8 +74,14 @@ async function openDate(id){
 }
 // El juego ocupa toda la pantalla. activeIndex 0-2 es una pregunta (o su resultado si ya está respondida) y 3 es el resumen.
 // Abrir el juego añade una entrada al historial: el botón «atrás» del navegador o del móvil vuelve a la portada.
-function openDay(day){activeDay=day;activeIndex=getGuesses(day).length;toggleWorkspace(false);const wasOpen=!$('#game-shell').hidden;$('#game-shell').hidden=false;document.body.classList.add('modal-open');if(!wasOpen&&!history.state?.faradayGame)history.pushState({faradayGame:true},'');renderGame()}
-function hideGame(){stopClock();toggleMenu(false);toggleWorkspace(false);$('#game-shell').hidden=true;document.body.classList.remove('modal-open');announceView({view:'closed'});renderWeek()}
+function openDay(day){activeDay=day;activeIndex=getGuesses(day).length;toggleWorkspace(false);const wasOpen=!$('#game-shell').hidden;if(!wasOpen){const focused=document.activeElement;gameOpener=focused===document.body?null:focused}$('#game-shell').hidden=false;document.body.classList.add('modal-open');if(!wasOpen&&!history.state?.faradayGame)history.pushState({faradayGame:true},'');renderGame()}
+function hideGame(){stopClock();toggleMenu(false);toggleWorkspace(false);$('#game-shell').hidden=true;document.body.classList.remove('modal-open');restoreFocus();announceView({view:'closed'});renderWeek()}
+// Si no había foco al abrir (un toque en el iPhone), no se pone ninguno. Si quien abrió ya no se ve, al botón del menú.
+function restoreFocus(){
+  const back=gameOpener;gameOpener=null;if(!back)return;
+  back.focus({preventScroll:true});
+  if(document.activeElement!==back)$('#home-menu-toggle').focus({preventScroll:true});
+}
 function closeGame(){if(history.state?.faradayGame)history.back();else hideGame()}
 window.addEventListener('popstate',()=>{if(!$('#game-shell').hidden)hideGame()});
 function renderGame(){
@@ -176,7 +191,7 @@ addEventListener('storage',event=>{
 let justAnswered=false;
 function announceView(detail){document.dispatchEvent(new CustomEvent('faraday:view',{detail}))}
 function renderBar(guesses){
-  $('#game-edition').textContent=activeDay.practice?'RETO EXTRA':'Nº '+editionNumber(activeDay.id);
+  $('#game-edition').textContent=activeDay.practice?'RETO EXTRA':'N.º\u00a0'+editionNumber(activeDay.id);
   const steps=activeDay.questions.map((q,i)=>`<button type="button" class="game-step${i<guesses.length?' done':''}" data-step="${i}"${i>guesses.length?' disabled':''}${i===activeIndex?' aria-current="step"':''} aria-label="Pregunta ${i+1}${i<guesses.length?', respondida':''}">${window.categoryIcon?.(q.category,'cat-icon')||''}<span>${i+1}</span></button>`);
   steps.push(`<button type="button" class="game-step${guesses.length===3?' done':''}" data-step="3"${guesses.length<3?' disabled':''}${activeIndex===3?' aria-current="step"':''}><span>Total</span></button>`);
   $('#game-steps').innerHTML=steps.join('');
@@ -199,11 +214,13 @@ const whole=(n)=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:n<10?2:0,u
 const rounded=(n)=>new Intl.NumberFormat('es-ES',{maximumSignificantDigits:3,useGrouping:'always'}).format(n);
 const times=(f)=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:f<10?2:f<100?1:0,useGrouping:'always'}).format(f)+'×';
 const CARD_TOOLS='<button class="workspace-launch" type="button" id="workspace-toggle" aria-label="Abrir calculadora y notas" aria-expanded="false" aria-controls="workspace-panel" title="Calculadora y notas"><svg aria-hidden="true" viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="1.5" width="25" height="33" rx="3.5"/><rect x="8" y="6" width="16" height="7" rx="1"/><path d="M9 19h3m6 0h3M9 24h3m6 0h3M9 29h3m6 0h3"/></svg></button><button class="explain-toggle" type="button" id="explain-toggle" aria-expanded="false" aria-controls="explain-panel">Cómo se calcula <span aria-hidden="true">▴</span></button>';
+// Los billones no caben en media tarjeta del móvil: si hay que partirlos, solo tras un punto de miles.
+const byThousands=text=>text.replace(/\./g,'.<wbr>');
 // Tarjeta de una pregunta sin respuesta: la cifra real y su explicación, sin multiplicador ni comparación con los demás
 // (no hay cifra tuya que situar en la distribución). El avatar reacciona con el tramo «ko», el de «sin respuesta».
 function renderUnanswered(q){
   $('#game-content').innerHTML=`${awayClock(getGuesses(activeDay))}<h2 id="game-title" class="sr-only">Resultado de la pregunta ${activeIndex+1}: ${q.title}</h2>
-${authorLine(q)}<dl class="ledger"><div><dt>Tú</dt><dd>—</dd></div><div class="ledger-real"><dt>Real</dt><dd>≈ ${rounded(q.answer)}</dd><p class="ledger-source">${sourceLine(q)}</p></div><p class="ledger-unit">${q.unit}</p></dl>
+${authorLine(q)}<dl class="ledger"><div><dt>Tú</dt><dd>—</dd></div><div class="ledger-real"><dt>Real</dt><dd>≈ ${byThousands(rounded(q.answer))}</dd><p class="ledger-unit">${q.unit}</p><p class="ledger-source">${sourceLine(q)}</p></div></dl>
 <div class="verdict verdict-timeout is-long"><strong class="verdict-x">Sin respuesta</strong><span class="verdict-chip">Se acabó el tiempo</span></div>
 <p class="timeout-note">${activeDay.practice?'En la práctica no pasa nada: mira cómo se calcula y sigue con la siguiente.':'Esta pregunta no entra en las estadísticas y el día se queda sin distancia media: no cuenta para la racha, las ligas ni el premio del reto.'}</p>
 <div class="card-actions">${CARD_TOOLS}<button class="game-primary" id="next-question" type="button">${activeIndex===2?'Ver total':'Siguiente'} <span aria-hidden="true">→</span></button></div>
@@ -216,7 +233,7 @@ function renderResult(guesses){
   if(unanswered(guess))return renderUnanswered(q);
   const verdict=guess<q.answer?['low','↓','Corto']:guess>q.answer?['high','↑','Te pasaste']:['exact','✓','Exacto'];
   $('#game-content').innerHTML=`${awayClock(guesses)}<h2 id="game-title" class="sr-only">Resultado de la pregunta ${activeIndex+1}: ${q.title}</h2>
-${authorLine(q)}<dl class="ledger${Math.max(whole(guess).length,rounded(q.answer).length)>=9?' is-long':''}"><div><dt>Tú</dt><dd>${whole(guess)}</dd></div><div class="ledger-real"><dt>Real</dt><dd>≈ ${rounded(q.answer)}</dd><p class="ledger-source">${sourceLine(q)}</p></div><p class="ledger-unit">${q.unit}${window.Pistas?.used(q.id)?' · <span class="hint-used">con pista</span>':''}</p></dl>
+${authorLine(q)}<dl class="ledger${Math.max(whole(guess).length,rounded(q.answer).length)>=9?' is-long':''}"><div><dt>Tú</dt><dd>${byThousands(whole(guess))}</dd><p class="ledger-unit">${q.unit}${window.Pistas?.used(q.id)?' · <span class="hint-used">con pista</span>':''}</p></div><div class="ledger-real"><dt>Real</dt><dd>≈ ${byThousands(rounded(q.answer))}</dd><p class="ledger-unit">${q.unit}</p><p class="ledger-source">${sourceLine(q)}</p></div></dl>
 <div class="verdict verdict-${verdict[0]}${times(factor).length>=11?' is-long is-xlong':times(factor).length>=8?' is-long':''}"><strong class="verdict-x">${times(factor)}</strong><span class="verdict-chip"><span aria-hidden="true">${verdict[1]}</span> ${verdict[2]}</span><span class="verdict-rank" id="rank-${q.id}" aria-live="polite"></span></div>
 ${populationMarkup(q)}
 <div class="card-actions">${CARD_TOOLS}<button class="game-primary" id="next-question" type="button">${activeIndex===2?'Ver total':'Siguiente'} <span aria-hidden="true">→</span></button></div>
@@ -233,7 +250,7 @@ function sourceLine(q){const source=q.sources?.[0];if(!source)return '';const ti
 // siempre con los decimales de la cifra final y su ancho reservado, para que no baile, y frenando despacio al llegar.
 function animateTimes(element,factor){
   if(!element||factor<=1.01||matchMedia('(prefers-reduced-motion: reduce)').matches)return 0;
-  const final=times(factor),digits=(final.split(',')[1]||'').replace(/D/g,'').length,
+  const final=times(factor),digits=(final.split(',')[1]||'').replace(/\D/g,'').length,
     fmt=new Intl.NumberFormat('es-ES',{minimumFractionDigits:digits,maximumFractionDigits:digits,useGrouping:'always'}),
     start=performance.now()+420,duration=Math.min(2200,1300+Math.log10(factor)*180),end=Math.log10(factor);
   element.style.minWidth=element.getBoundingClientRect().width+'px';
@@ -257,7 +274,7 @@ function placeExplain(){
 function toggleExplain(open){const panel=$('#explain-panel'),button=$('#explain-toggle'),card=$('.game-card');if(!panel)return false;open??=panel.hidden;button.setAttribute('aria-expanded',String(open));
   if(open){
     // Si la tarjeta no cabe entera, se recoloca una vez con el multiplicador arriba.
-    const view=$('.game-panel'),box=card.getBoundingClientRect();if(box.bottom>innerHeight||box.top<0)view.scrollTop+=box.top-8; // Pantallas bajas: el multiplicador arriba; los botones quedan pegados abajo (sticky).
+    const view=$('.game-panel'),box=card.getBoundingClientRect();if(box.bottom>innerHeight||box.top<0)view.scrollTop+=box.top-$('#game-shell .game-bar').getBoundingClientRect().bottom-8; // Pantallas bajas: la tarjeta justo bajo la barra, que si no tapa el principio de la hoja; los botones quedan pegados abajo (sticky).
     placeExplain();panel.hidden=false;panel.scrollTop=0;card.classList.add('explaining');markMore(panel);requestAnimationFrame(()=>requestAnimationFrame(()=>panel.classList.add('open')));
   }else{panel.classList.remove('open');card.classList.remove('explaining');setTimeout(()=>{if(!panel.classList.contains('open'))panel.hidden=true},380)}
   return true}
@@ -265,6 +282,12 @@ addEventListener('resize',()=>{if($('#explain-panel.open'))placeExplain()});
 // Degradado abajo mientras quede texto por leer dentro de la hoja.
 function markMore(panel){panel.classList.toggle('more',panel.scrollTop+panel.clientHeight<panel.scrollHeight-6)}
 document.addEventListener('scroll',event=>{if(event.target.id==='explain-panel')markMore(event.target)},true);
+// Media de los últimos 7 días en su casilla: cifra corta para que quepa a 320 px (la completa va en el nombre accesible).
+// Los cortes son 99,95 y 999,5 para que el redondeo no dé «100,0» ni «1000».
+function dayShort(value){if(!value)return '✓';let n=value,unit='';
+  if(n>=999.5){n/=1000;unit=' mil';if(n>=999.5){n/=1000;unit=' M'}}
+  return new Intl.NumberFormat('es-ES',{maximumFractionDigits:n<99.95?1:0,useGrouping:'always'}).format(n)+unit+'×'}
+const sumPhrase=average=>!Number.isFinite(average)?'Se fue la luz a mitad.':average<1.1?'Chispazo de genio.':average<2?'Buen contacto.':average<5?'Hay corriente.':average<20?'Algún cable suelto.':'Cortocircuito. Mañana se arregla.';
 // Resumen del día (decisión 0132): una tarjeta con la puntuación, cómo le fue a todos y las tres preguntas, y debajo,
 // fuera de la tarjeta, el próximo reto, tus últimos 7 días con tus cifras y, al final, Plus. Inspirado en fermi.gg.
 const dirArrow=(guess,answer)=>unanswered(guess)?'':guess<answer?'<span class="sum-dir" title="Te quedaste corto" aria-label="Te quedaste corto">↓</span>':guess>answer?'<span class="sum-dir" title="Te pasaste" aria-label="Te pasaste">↑</span>':'';
@@ -273,12 +296,13 @@ function renderSummary(){const guesses=getGuesses(activeDay),scores=activeDay.qu
   // Con alguna pregunta sin respuesta el día no tiene media: ni comparación, ni tarjeta para compartir, ni reto extra
   // (el servidor solo da por completado un día con sus tres cifras).
   const complete=Number.isFinite(average),official=!activeDay.practice;
-  const rows=activeDay.questions.map((q,i)=>`<button type="button" class="sum-row" data-review-index="${i}" title="${q.title.replace(/"/g,'&quot;')}"><span class="sum-row-title">${q.title}</span><strong>${Number.isFinite(scores[i])?dirArrow(guesses[i],q.answer)+format(scores[i])+'×':'Sin respuesta'}</strong></button>`).join('');
+  const rows=activeDay.questions.map((q,i)=>`<button type="button" class="sum-row" data-review-index="${i}" title="${q.title.replace(/"/g,'&quot;')}"><span class="sum-row-title">${q.title}</span><strong>${Number.isFinite(scores[i])?dirArrow(guesses[i],q.answer)+times(scores[i]):'Sin respuesta'}</strong></button>`).join('');
   $('#game-content').innerHTML=`<h2 id="game-title" class="sr-only">Tu resultado · ${activeDay.name} · ${prettyDate(activeDay.date||activeDay.id)}</h2>
   <div class="sum-grid">
     <section class="sum-score-col" aria-label="Tu puntuación">
       <p class="sum-label">Puntuación</p>
-      <p class="sum-score${complete?'':' is-blank'}"${complete?` style="--chars:${(format(average)+'×').length}"`:''}>${complete?format(average)+'×':'Sin media'}</p>
+      <p class="sum-score${complete?'':' is-blank'}"${complete?` style="--chars:${times(average).length}"`:''}>${complete?times(average):'Sin media'}</p>
+      <p class="sum-phrase">${sumPhrase(average)}</p>
       <p class="sum-rank" id="daily-score-rank" hidden></p>
       ${complete||!official?'<p class="sum-label sum-label-chart">Cómo le fue a todos</p><div id="daily-score-chart" class="sum-chart" aria-hidden="true"></div>':''}
       <p class="sum-caption" id="daily-score-caption" aria-live="polite">${complete?'Consultando las puntuaciones del día…':'Dejaste alguna pregunta sin responder: este día no tiene media y no cuenta para la racha, las ligas ni el premio.'}</p>
@@ -297,33 +321,36 @@ function renderSummaryExtra(complete){
   const extra=document.createElement('div');extra.id='summary-extra';extra.className='sum-extra';
   const isToday=activeDay.id===todayKey,todayPending=currentDay&&!isToday&&getGuesses(currentDay).length<3;
   const next=activeDay.practice?'<section class="sum-card"><p class="sum-label">Práctica extra</p><p class="sum-note">No cambia el reto oficial, la racha, las ligas ni los premios diarios.</p></section>'
-    :todayPending?`<section class="sum-card sum-next"><div><p class="sum-label">Reto de hoy</p><p class="sum-next-today">Nº ${editionNumber(todayKey)} · aún sin jugar</p></div><button type="button" class="sum-dark" data-open-day="${todayKey}">Jugar el reto de hoy →</button></section>`:'';
+    :todayPending?`<section class="sum-card sum-next"><div><p class="sum-label">Reto de hoy</p><p class="sum-next-today">N.º\u00a0${editionNumber(todayKey)} · aún sin jugar</p></div><button type="button" class="sum-dark" data-open-day="${todayKey}">Jugar el reto de hoy →</button></section>`:'';
   const plus=(!activeDay.practice&&complete&&isToday)||activeDay.practice?'<section class="sum-card sum-plus"><div data-plus-slot="daily" data-compact="true"></div><div data-continue-slot="daily"></div></section>':'';
-  extra.innerHTML=`${next}${weekMarkup()}${plus}<button type="button" class="sum-home" id="another-day">Volver al inicio</button>`;
+  // Solo al terminar el primer reto: es el único día con media de todos los guardados (el archivo también cuenta).
+  const why=!activeDay.practice&&complete&&archiveDays().map(dayScore).filter(Number.isFinite).length===1?'<section class="sum-card"><p class="sum-label">Por qué Faraday</p><p class="sum-note">Michael Faraday cambió la electricidad casi sin saber matemáticas: intuición y a comprobar. Lo que acabas de hacer tú, vaya.</p></section>':'';
+  extra.innerHTML=`${why}${next}${weekMarkup()}${plus}<button type="button" class="sum-home" id="another-day">Volver al inicio</button>`;
   $('.game-card').after(extra);
 }
 // Tus últimos 7 días (hasta hoy) y tus cifras de todos los retos jugados en este navegador.
 function weekMarkup(){
   const all=archiveDays(),days=new Map(all.map(d=>[d.id,d])),base=new Date(todayKey+'T12:00:00Z'),label=new Intl.DateTimeFormat('es-ES',{weekday:'short',timeZone:'UTC'});
   const cells=Array.from({length:7},(_,i)=>{const date=new Date(base);date.setUTCDate(base.getUTCDate()-6+i);const id=date.toISOString().slice(0,10),day=days.get(id),value=day?dayScore(day):null;
-    const text=value==null?'':value===Infinity?'—':format(value,1)+'×',name=label.format(date).replace('.','');
+    const text=value==null?'':value===Infinity?'—':dayShort(value),name=label.format(date).replace('.','');
+    const said=`${name}: ${value==null?'sin jugar':value===Infinity?'sin media':value?times(value):'jugado'}`;
     const cls=`sum-day${value!=null?' is-played':''}${id===activeDay.id?' is-current':''}`;
-    return day&&id!==activeDay.id?`<button type="button" class="${cls}" data-open-day="${id}" aria-label="${name}: ${value==null?'sin jugar':text}"><b>${text||'▸'}</b><small>${name}</small></button>`:`<div class="${cls}"><b>${text}</b><small>${name}</small></div>`});
+    return day&&id!==activeDay.id?`<button type="button" class="${cls}" data-open-day="${id}" aria-label="${said}"><b>${text||'▸'}</b><small>${name}</small></button>`:`<div class="${cls}"${value!=null?` role="img" aria-label="${said}"`:''}><b>${text}</b><small>${name}</small></div>`});
   const values=all.map(dayScore).filter(v=>v!=null),finite=values.filter(Number.isFinite);
   const mean=finite.length?finite.reduce((a,b)=>a+b,0)/finite.length:null,best=finite.length?Math.min(...finite):null,streak=window.Progress?.streak?.()??0;
   return `<section class="sum-card"><div class="sum-card-head"><p class="sum-label">Tus últimos 7 días</p><button type="button" class="sum-link" id="more-calendar">Explorar el archivo →</button></div><div class="sum-week">${cells.join('')}</div>
-    <p class="sum-label">Tus cifras</p><dl class="sum-stats"><div><dd>${mean?format(mean)+'×':'—'}</dd><dt>Media</dt></div><div><dd>${streak}</dd><dt>Racha</dt></div><div><dd>${best?format(best)+'×':'—'}</dd><dt>Mejor día</dt></div><div><dd>${values.length}</dd><dt>Retos jugados</dt></div></dl></section>`;
+    <p class="sum-label">Tus cifras</p><dl class="sum-stats"><div><dd>${mean?times(mean):'—'}</dd><dt>Media</dt></div><div><dd>${streak}</dd><dt>Racha</dt></div><div><dd>${best?times(best):'—'}</dd><dt>Mejor día</dt></div><div><dd>${values.length}</dd><dt>Retos jugados</dt></div></dl></section>`;
 }
 // «Copiar texto»: el resultado sin destripar las respuestas, para pegarlo en cualquier chat.
 async function copyResult(){const guesses=getGuesses(activeDay),scores=activeDay.questions.map((q,i)=>score(guesses[i],q.answer)),average=scores.reduce((a,b)=>a+b,0)/3;
-  const text=`Faraday.gg Nº ${editionNumber(activeDay.id)} · ${format(average)}×\n${scores.map(resultEmoji).join('')} ${scores.map(s=>format(s)+'×').join(' · ')}\n${inviteUrl()}`;
+  const text=`Faraday.gg N.º\u00a0${editionNumber(activeDay.id)} · ${times(average)} · ${sumPhrase(average)}\n${scores.map(resultEmoji).join('')} ${scores.map(times).join(' · ')}\n${inviteUrl()}`;
   try{await navigator.clipboard.writeText(text);showToast('Resultado copiado. Pégalo donde quieras.')}catch{showToast('No se ha podido copiar el resultado.')}}
 // «Otros días» (decisión 0021): el día anterior y el siguiente del archivo, con su estado, y el calendario completo en el menú.
 function moreDaysMarkup(day){if(day.practice)return '<p class="daily-population-caption">Práctica extra: no cambia el reto oficial, la racha, las ligas ni los premios diarios.</p>';
   const days=archiveDays(),i=days.findIndex(d=>d.id===day.id),prev=i>0?days[i-1]:null,next=i>=0&&i<days.length-1?days[i+1]:null;
   const short=id=>new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'short',timeZone:'Europe/Madrid'}).format(new Date(id+'T12:00:00Z')).replace('.','');
-  const state=d=>{const value=dayScore(d);return value==null?(getGuesses(d).length?'A medias':'Sin jugar'):value===Infinity?'Sin media':format(value)+'×'};
-  const link=(d,dir)=>d?`<button type="button" class="more-day more-day-${dir}" data-open-day="${d.id}"><span class="more-day-arrow" aria-hidden="true">${dir==='prev'?'←':'→'}</span><span><small>${dir==='prev'?'Anterior':'Siguiente'} · Nº ${editionNumber(d.id)}</small><b>${d.id===todayKey?'Hoy':short(d.id)}</b><em>${state(d)}</em></span></button>`:'<span class="more-day more-day-empty" aria-hidden="true"></span>';
+  const state=d=>{const value=dayScore(d);return value==null?(getGuesses(d).length?'A medias':'Sin jugar'):value===Infinity?'Sin media':times(value)};
+  const link=(d,dir)=>d?`<button type="button" class="more-day more-day-${dir}" data-open-day="${d.id}"><span class="more-day-arrow" aria-hidden="true">${dir==='prev'?'←':'→'}</span><span><small>${dir==='prev'?'Anterior':'Siguiente'} · N.º\u00a0${editionNumber(d.id)}</small><b>${d.id===todayKey?'Hoy':short(d.id)}</b><em>${state(d)}</em></span></button>`:'<span class="more-day more-day-empty" aria-hidden="true"></span>';
   const today=currentDay&&day.id!==todayKey&&getGuesses(currentDay).length<3?`<button type="button" class="game-primary more-today" data-open-day="${todayKey}">Jugar el reto de hoy <span aria-hidden="true">→</span></button>`:'';
   return `<section class="more-days" aria-labelledby="more-days-title"><h3 id="more-days-title">Seguir jugando</h3>${today}<div class="more-days-nav">${link(prev,'prev')}<button type="button" class="more-calendar" id="more-calendar"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Elegir día</span></button>${link(next,'next')}</div></section>`;
 }
@@ -447,11 +474,38 @@ function pressCalcKey(key){
   setCalc(calcCompact(before+after),calcCompact(before).length);
 }
 function insertInNote(text){const input=$('#scratch-note'),start=input.selectionStart??input.value.length,end=input.selectionEnd??start;input.setRangeText(text,start,end,'end');input.focus();workspaceData.note=input.value;saveWorkspace()}
-function showToast(message){const toast=$('#toast');toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),3000)}
+// Los juegos que son <dialog> van en la capa superior del navegador y taparían el aviso: con uno abierto, sube con ellos (popover).
+function showToast(message,ms=3000){
+  const toast=$('#toast');toast.textContent=message;
+  toast.togglePopover?.(false);if($('dialog[open]'))toast.togglePopover?.(true);
+  echoToast(message);
+  placeToast();toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>{toast.classList.remove('show');toastEcho?.remove()},ms);
+}
+// Con un diálogo modal abierto el resto de la página queda inerte y el aviso no se lee: se repite, oculto, en el de encima
+// (el que tiene el foco). La región entra vacía y el texto llega un instante después, que es lo que hace que se anuncie.
+function echoToast(message){
+  toastEcho?.remove();
+  const modal=document.activeElement?.closest('dialog:modal')||[...document.querySelectorAll('dialog:modal')].at(-1);
+  if(!modal)return;
+  const echo=toastEcho=document.createElement('p');echo.className='sr-only';echo.setAttribute('role','status');
+  modal.append(echo);setTimeout(()=>echo.textContent=message,100);
+}
+// Dónde sale. En el móvil, con una pantalla abierta, abajo están el campo y los botones: va arriba, bajo su cabecera. En un duelo,
+// ahí están el marcador y el reloj: va sobre la cabecera, encima del logotipo. Si ya está el aviso de medalla, debajo de él.
+// El mercado tiene su sitio propio (market.css).
+function placeToast(){
+  const toast=$('#toast'),seen=selector=>[...document.querySelectorAll(selector)].filter(node=>node.getClientRects().length),medal=$('.medal-banner');
+  const bars=innerWidth>760||document.body.classList.contains('market-open')?[]:seen('.game-bar,.trends-header,.ascension-header,.archivo-vivo-header,.social-head,.plus-page-bar,.casino-hud');
+  const under=bars.length&&!seen('#duel-hud').length?Math.max(0,...bars.map(bar=>bar.getBoundingClientRect().bottom))+6:0;
+  toast.style.setProperty('--toast-top',Math.max(under,medal?medal.offsetTop+medal.offsetHeight+6:0)+'px');
+  if(toast.classList.contains('is-top')===bars.length>0)return;
+  // Al cambiar de lado, que no se vea el viaje: la entrada empieza ya desde el lado nuevo.
+  toast.style.transition='none';toast.classList.toggle('is-top',bars.length>0);void toast.offsetWidth;toast.style.transition='';
+}
 // Compartir abre la tarjeta para stories (share-card.js, decisión 0032); si no ha cargado, se comparte solo el texto.
 // Enlace del juego con tu código del Circuito de amigos (?de=, circuito.js), para que compartir sea invitar.
 const inviteUrl=()=>window.Circuito?Circuito.link(location.origin+location.pathname):location.href;
-async function shareResult(){if(window.ShareCard)return window.ShareCard.open(activeDay,getGuesses(activeDay),editionNumber(activeDay.id));const guesses=getGuesses(activeDay),scores=activeDay.questions.map((q,i)=>score(guesses[i],q.answer)),average=scores.reduce((a,b)=>a+b,0)/3,text=`Faraday.gg · ${activeDay.name} ${prettyDate(activeDay.date||activeDay.id)}\nMi distancia media: ${format(average)}×\n${scores.map((s,i)=>`${i+1}. ${format(s)}×`).join(' · ')}\n¿Y tú qué tanto te acercas?`;try{if(navigator.share){await navigator.share({title:'Mi resultado en Faraday.gg',text,url:inviteUrl()});return}await navigator.clipboard.writeText(`${text}\n${inviteUrl()}`);showToast('Resultado copiado al portapapeles.')}catch{showToast('No se pudo compartir ahora mismo.')}}
+async function shareResult(){if(window.ShareCard)return window.ShareCard.open(activeDay,getGuesses(activeDay),editionNumber(activeDay.id));const guesses=getGuesses(activeDay),scores=activeDay.questions.map((q,i)=>score(guesses[i],q.answer)),average=scores.reduce((a,b)=>a+b,0)/3,text=`Faraday.gg · ${activeDay.name} ${prettyDate(activeDay.date||activeDay.id)}\nMi distancia media: ${times(average)}\n${scores.map((s,i)=>`${i+1}. ${times(s)}`).join(' · ')}\n¿Y tú qué tanto te acercas?`;try{if(navigator.share){await navigator.share({title:'Mi resultado en Faraday.gg',text,url:inviteUrl()});return}await navigator.clipboard.writeText(`${text}\n${inviteUrl()}`);showToast('Resultado copiado al portapapeles.')}catch{showToast('No se pudo compartir ahora mismo.')}}
 
 // Menú hamburguesa (decisión 0016): en el juego y en la portada. Reto de hoy, volver al inicio y el archivo para saltar a otro día.
 const menuArchive=createArchive($('#menu-archive'),{compact:true});
@@ -468,27 +522,31 @@ function toggleMenu(open=!menuOpen(),{archive=false,opener=null}={}){
   if(open){
     menuOpener=opener;
     const todayGuesses=currentDay?getGuesses(currentDay):[],played=todayGuesses.length,blank=played===3&&todayGuesses.some(unanswered);
-    $('#menu-today').disabled=!currentDay;$('#menu-today-number').textContent=currentDay?'Nº '+editionNumber(todayKey):'';
+    const toArchive=archiveInstead();
+    $('#menu-today').disabled=!currentDay&&!toArchive;$('#menu-today-number').textContent=currentDay?'N.º\u00a0'+editionNumber(todayKey):'';
     $('#menu-today').classList.toggle('is-done',played===3);
-    $('#menu-today-title').textContent=!currentDay?'En preparación':blank?'Reto terminado · sin media':played===3?'Reto completado':played===2?'Te queda 1 pregunta':played?'Te quedan 2 preguntas':'Tres preguntas nuevas';
-    $('#menu-today-sub').textContent=played===3?'Mira tu resultado':prettyDate(todayKey);
+    $('#menu-today-title').textContent=toArchive?'Jugar un reto del archivo':!currentDay?'En preparación':blank?'Reto terminado · sin media':played===3?'Reto completado':played===2?'Te queda 1 pregunta':played?'Te quedan 2 preguntas':'Tres preguntas nuevas';
+    $('#menu-today-sub').textContent=toArchive?'El reto de hoy se está preparando':played===3?'Mira tu resultado':prettyDate(todayKey);
     if(inGame&&activeDay)menuArchive.month=activeDay.id.slice(0,7);renderArchive(menuArchive);
-    const target=archive?$('#menu-archive-title'):$('#menu-today:not(:disabled)')||drawer.querySelector('.menu-link:not(:disabled):not([hidden])');
-    // Desde el enlace «Archivo» el menú baja hasta el final, donde está el calendario para jugar otros días.
-    const panel=drawer.querySelector('.menu-panel');
-    if(archive)panel.scrollTop=0;
+    const target=$('#menu-today:not(:disabled)')||drawer.querySelector('.menu-link:not(:disabled):not([hidden])');
+    if(archive)drawer.querySelector('.menu-panel').scrollTop=0;
     setTimeout(()=>{
       if(!menuOpen())return;
-      target?.focus({preventScroll:archive});
-      if(archive)panel.scrollTo({top:panel.scrollHeight,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+      if(archive)showMenuArchive();else target?.focus();
     },archive?220:60);
   }else{
     (menuOpener||toggle).focus({preventScroll:true});
     menuOpener=null;
   }
 }
+// El calendario para jugar otros días está al final del menú: baja hasta él y deja el foco en su título.
+function showMenuArchive(){
+  const panel=$('#menu-drawer .menu-panel');
+  $('#menu-archive-title').focus({preventScroll:true});
+  panel.scrollTo({top:panel.scrollHeight,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
 renderWeek();
-document.querySelectorAll('[data-play]').forEach(button=>button.addEventListener('click',()=>{if(currentDay)openDay(currentDay)}));
+document.querySelectorAll('[data-play]').forEach(button=>button.addEventListener('click',()=>{if(currentDay)openDay(currentDay);else toggleMenu(true,{archive:true,opener:button})}));
 $('#menu-toggle').addEventListener('click',()=>toggleMenu());
 $('#home-menu-toggle').addEventListener('click',()=>toggleMenu());
 archiveLink.addEventListener('click',event=>{
@@ -499,7 +557,7 @@ function openArchiveLink(){if(location.hash==='#archivo')toggleMenu(true,{archiv
 window.addEventListener('hashchange',openArchiveLink);
 openArchiveLink();
 document.querySelectorAll('[data-menu-close]').forEach(el=>el.addEventListener('click',()=>toggleMenu(false)));
-$('#menu-today').addEventListener('click',()=>{toggleMenu(false);if(currentDay)openDay(currentDay)});
+$('#menu-today').addEventListener('click',()=>{if(!currentDay){showMenuArchive();return}toggleMenu(false);openDay(currentDay)});
 $('#menu-home').addEventListener('click',goHome);
 // El logo lleva al inicio (decisión 0041): cierra el menú y las pantallas abiertas, de arriba abajo, con el cierre propio
 // de cada una. Si el duelo pide confirmación para abandonarlo y se cancela, se queda donde estaba.
@@ -535,8 +593,36 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menuOpen()&
 $('#game-content').addEventListener('submit',event=>{if(event.target.id==='guess-form')submitGuess(event)});
 $('#game-content').addEventListener('input',event=>{if(event.target.id!=='guess-input')return;if(!event.isComposing)formatEstimateInput(event.target);setDraft(clockKey(activeDay,activeIndex),event.target.value)});
 $('#game-content').addEventListener('beforeinput',event=>{const input=event.target;if(input.id!=='guess-input'||input.selectionStart!==input.selectionEnd)return;const cursor=input.selectionStart;if(event.inputType==='deleteContentBackward'&&input.value[cursor-1]==='.'){event.preventDefault();input.setRangeText('',Math.max(0,cursor-2),cursor,'end');formatEstimateInput(input)}else if(event.inputType==='deleteContentForward'&&input.value[cursor]==='.'){event.preventDefault();input.setRangeText('',cursor,cursor+2,'end');formatEstimateInput(input)}});
-$('#game-content').addEventListener('click',event=>{if($('.game-card.explaining')&&event.target.closest('.verdict,.ledger,.population')){toggleExplain(false);return}const id=event.target.closest('button')?.id;if(id==='workspace-toggle')toggleWorkspace($('#workspace-panel').hidden);if(id==='hint-toggle')askHint();if(id==='explain-toggle')toggleExplain();if(id==='explain-close')toggleExplain(false);if(id==='next-question'){activeIndex++;renderGame()}const back=event.target.closest('[data-open-step]');if(back){activeIndex=Number(back.dataset.openStep);renderGame()}if(id==='share-result')shareResult();if(id==='copy-result')copyResult();if(id==='another-day')closeGame();if(id==='more-calendar')toggleMenu(true);const other=event.target.closest('[data-open-day]');if(other)openDate(other.dataset.openDay);});
-$('.game-stage').addEventListener('click',event=>{if(!event.target.closest('#summary-extra'))return;const id=event.target.closest('button')?.id;if(id==='another-day')closeGame();if(id==='more-calendar')toggleMenu(true);const other=event.target.closest('[data-open-day]');if(other)openDate(other.dataset.openDay)});
+$('#game-content').addEventListener('click',event=>{if($('.game-card.explaining')&&event.target.closest('.verdict,.ledger,.population,.casi-moment')){toggleExplain(false);return}const id=event.target.closest('button')?.id;if(id==='workspace-toggle')toggleWorkspace($('#workspace-panel').hidden);if(id==='hint-toggle')askHint();if(id==='explain-toggle')toggleExplain();if(id==='explain-close')toggleExplain(false);if(id==='next-question'){activeIndex++;renderGame()}const back=event.target.closest('[data-open-step]');if(back){activeIndex=Number(back.dataset.openStep);renderGame()}if(id==='share-result')shareResult();if(id==='copy-result')copyResult();if(id==='another-day')closeGame();if(id==='more-calendar')toggleMenu(true,{archive:true,opener:event.target.closest('button')});const other=event.target.closest('[data-open-day]');if(other)openDate(other.dataset.openDay);});
+$('.game-stage').addEventListener('click',event=>{if(!event.target.closest('#summary-extra'))return;const id=event.target.closest('button')?.id;if(id==='another-day')closeGame();if(id==='more-calendar')toggleMenu(true,{archive:true,opener:event.target.closest('button')});const other=event.target.closest('[data-open-day]');if(other)openDate(other.dataset.openDay)});
 $('#game-steps').addEventListener('click',event=>{const step=event.target.closest('[data-step]');if(step&&!step.disabled){activeIndex=Number(step.dataset.step);renderGame()}});
 
 $('#game-content').addEventListener('click',event=>{const review=event.target.closest('[data-review-index]');if(review){activeIndex=Number(review.dataset.reviewIndex);renderGame()}});
+
+// Un secreto de la portada: tocar el disco de cobre lo hace girar, como el de Faraday. Se escucha en la escena porque el
+// canto sobresale de la caja del avatar.
+const discScene=$('.portal-avatar-scene'),discStage=$('.portal-stage'),discTap=document.createElement('canvas');
+let discTold=false;
+// El disco son la elipse de la cara y su canto, que baja un 22 % más (home.css).
+function onDisc({clientX,clientY}){
+  const box=$('.portal-disc').getBoundingClientRect(),x=(clientX-box.left)/box.width*2-1,y=(clientY-box.top)/box.height*2-1,edge=Math.sqrt(1-x*x);
+  return y>=-edge&&y<=edge+.44;
+}
+// Encima del personaje manda su propia reacción. Con «reducir movimiento», o si el toque fue largo, avatar3d.js lo deja
+// pasar: se mira si hay dibujo en ese punto. Se copia a un lienzo aparte para no leer del que se anima.
+function onAvatar({clientX,clientY}){
+  const canvas=$('#home-avatar canvas'),box=canvas?.getBoundingClientRect();if(!box?.width)return false;
+  const scale=canvas.width/box.width,side=discTap.width=discTap.height=Math.ceil(12*scale),pen=discTap.getContext('2d',{willReadFrequently:true});
+  pen.drawImage(canvas,side/2-(clientX-box.left)*scale,side/2-(clientY-box.top)*scale);
+  return pen.getImageData(0,0,side,side).data.some((value,i)=>i%4===3&&value>60);
+}
+discScene.addEventListener('click',event=>{
+  if(!onDisc(event)||onAvatar(event))return;
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)discStage.classList.add('is-spinning');
+  try{discTold||=sessionStorage.getItem('casi-casi:disco')==='1';sessionStorage.setItem('casi-casi:disco','1')}catch{}
+  if(!discTold)showToast('28 de octubre de 1831: Faraday giró un disco de cobre y salió corriente. Acabas de repetirlo.',5000);
+  discTold=true;
+});
+// Safari de iPhone solo aplica :active si la página escucha los toques.
+document.addEventListener('touchstart',()=>{},{passive:true});
+for(const end of ['animationend','animationcancel'])discScene.addEventListener(end,event=>{if(event.animationName==='portal-disc-spin')discStage.classList.remove('is-spinning')});

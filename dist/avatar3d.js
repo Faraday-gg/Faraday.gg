@@ -616,10 +616,12 @@ const SCALE=Math.min(window.devicePixelRatio||1,2),TURN=-.3,reduced=window.match
 // Encuadres: frame = alto que debe caber, width = ancho, target = altura a la que mira la cámara, x = desplazamiento lateral.
 // shoes se ve de lado, para que se vea el logotipo (la puntera queda a la izquierda, por eso se desplaza). Todos dejan margen
 // para el pelo más alto (afro, moño, corona), los saltos y la sombra, que no deben cortarse con el borde del lienzo.
-const VIEWS={full:{ratio:2/3,frame:3.45,width:2.3,target:1.55},bust:{ratio:1,frame:2.2,target:2},legs:{ratio:1,frame:1.5,target:.46},shoes:{ratio:1,frame:1.05,target:.24,x:-.08},torso:{ratio:1,frame:1.75,target:1},stage:{ratio:1,frame:3.5,target:1.58},flight:{ratio:1,frame:4.4,target:1.15,shadow:false},home:{ratio:1,frame:3.45,width:3.6,target:1.5}};
+// home: el disco de cobre de la portada se dibuja en CSS (.portal-disc) sobre este encuadre; floor recorta la sombra a ese disco.
+const VIEWS={full:{ratio:2/3,frame:3.45,width:2.3,target:1.55},bust:{ratio:1,frame:2.2,target:2},legs:{ratio:1,frame:1.5,target:.46},shoes:{ratio:1,frame:1.05,target:.24,x:-.08},torso:{ratio:1,frame:1.75,target:1},stage:{ratio:1,frame:3.5,target:1.58},flight:{ratio:1,frame:4.4,target:1.15,shadow:false},home:{ratio:1,frame:3.45,width:3.6,target:1.5,floor:.14}};
 const TAN=Math.tan(THREE.MathUtils.degToRad(13.5));
 function renderAvatarFrame(context,width,height,viewCamera){
   renderer.setViewport(0,0,width,height);renderer.setScissor(0,0,width,height);renderer.clear();renderer.render(scene,viewCamera);
+  if(!context)return;
   context.clearRect(0,0,width,height);context.drawImage(renderer.domElement,0,BUF_H-height,width,height,0,0,width,height);
 }
 function shoot(context,width,height,entry,mode,turn,climbPose){
@@ -627,7 +629,9 @@ function shoot(context,width,height,entry,mode,turn,climbPose){
   const x=view.x||0;camera.aspect=aspect;camera.position.set(x,view.target+distance*.03,distance);camera.lookAt(x,view.target,0);camera.updateProjectionMatrix();camera.updateMatrixWorld(true);
   entry.group.rotation.y=turn;scene.add(entry.group);
   if(climbPose||entry.climbing)climbingPose(entry,climbPose,turn);
-  floor.visible=view.shadow!==false&&(!climbPose||(climbPose.mix??1)<.5);
+  floor.scale.setScalar(view.floor||1);floor.visible=view.shadow!==false&&(!climbPose||(climbPose.mix??1)<.5);
+  // Solo el suelo recibe sombra: sin él, calcularla es dibujar el modelo dos veces para nada.
+  renderer.shadowMap.autoUpdate=floor.visible;
   renderAvatarFrame(context,width,height,camera);
   scene.remove(entry.group);floor.visible=true;
 }
@@ -749,9 +753,9 @@ const sizeOf=(el,mode)=>{const view=VIEWS[mode]||VIEWS.full,pixel=+el.dataset.pi
   if(pixel>0){const w=Math.max(24,Math.min(BUF_W,Math.round(el.clientWidth/pixel)));return [w,Math.round(w/view.ratio)]}
   const width=Math.min(BUF_W,Math.ceil(el.clientWidth*SCALE/16)*16,Math.floor(BUF_H*view.ratio));return [width,Math.round(width/view.ratio)]};
 // Imágenes fijas (marcador, avisos, tienda): se dibujan una vez y se guardan.
-const shots=new Map();
+const shots=new Map(),shotId=(look,mode,width)=>mode+width+JSON.stringify(look);
 function snapshot(look,mode,width,height){
-  const id=mode+width+JSON.stringify(look);let canvas=shots.get(id);
+  const id=shotId(look,mode,width);let canvas=shots.get(id);
   if(!canvas){
     canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
     const entry=buildModel(look);shoot(canvas.getContext('2d'),width,height,entry,mode,mode==='shoes'?-1.05:TURN);dispose(entry);
@@ -1230,14 +1234,16 @@ function climbingPose(entry,pose,neutralTurn){
   }
 }
 
-let running=false,last=0;
+// Con más de dos avatares a la vista se baja el ritmo. Los de pantallas ya cerradas siguen vivos, pero no cuentan.
+let running=false,last=0,seen=0;
 function loop(now){
   if(!live.size){running=false;return}
-  requestAnimationFrame(loop);if(document.hidden||now-last<(live.size>2?30:14))return;last=now;
-  const covered=document.body.classList.contains('modal-open');
+  requestAnimationFrame(loop);if(document.hidden||now-last<(seen>2?30:14))return;last=now;seen=0;
+  const covered=window.HomeCover?.avatar;
   for(const item of live){
     if(!item.el.isConnected){dispose(item.entry);live.delete(item);continue}
     if(!item.el.clientWidth||(covered&&item.home))continue;
+    seen++;
     if(now-item.climbFrame<24)continue;
     drawAvatar(item,now);
   }
@@ -1336,15 +1342,33 @@ function drawAvatar(item,now){
   }
   animate(item,now);
   if(item.entry.jetpack)flightPose(item,now);
-  shoot(item.context,width,height,item.entry,item.data.mode,item.turn,pose);
+  const pixel=!!item.el.dataset.pixel;
+  shoot(pixel?null:item.context,width,height,item.entry,item.data.mode,item.turn,pose);
   if(item.entry.jetpack)trackNozzles(item);
-  effects(item,width,height,now);
-  if(item.el.dataset.pixel)pixelArt(item.context,width,height);
+  if(pixel){
+    let image=readFrame(item.context,width,height);
+    if(hasEffects(item,now)){item.context.putImageData(image,0,0);effects(item,width,height,now);image=item.context.getImageData(0,0,width,height)}
+    pixelArt(image);item.context.putImageData(image,0,0);
+  }else effects(item,width,height,now);
   locate(item);
 }
+// Los píxeles recién dibujados, leídos de la tarjeta gráfica: pasar por el lienzo 2D copia el de trabajo entero y tarda más
+// del doble. Vienen de abajo arriba y con el color multiplicado por el alfa.
+let frameBytes=new Uint8Array(0);
+function readFrame(context,width,height){
+  const gl=renderer.getContext(),image=context.createImageData(width,height),d=image.data,row=width*4;
+  if(frameBytes.length!==d.length)frameBytes=new Uint8Array(d.length);
+  gl.readPixels(0,0,width,height,gl.RGBA,gl.UNSIGNED_BYTE,frameBytes);
+  for(let y=0;y<height;y++)for(let x=0,from=(height-1-y)*row,to=y*row;x<width;x++,from+=4,to+=4){
+    const alpha=frameBytes[from+3];if(!alpha)continue;
+    for(let k=0;k<3;k++)d[to+k]=frameBytes[from+k]*255/alpha;
+    d[to+3]=alpha;
+  }
+  return image;
+}
 // Convierte el render suave en un sprite: alfa binario, paleta reducida y contorno de tinta de un píxel.
-function pixelArt(c,width,height){
-  const image=c.getImageData(0,0,width,height),d=image.data,solid=new Uint8Array(width*height);
+function pixelArt({data:d,width,height}){
+  const solid=new Uint8Array(width*height);
   for(let i=0,p=0;i<d.length;i+=4,p++){
     if(d[i+3]<110){d[i+3]=0;continue}
     solid[p]=1;d[i+3]=255;
@@ -1357,7 +1381,6 @@ function pixelArt(c,width,height){
       const i=p*4;d[i]=24;d[i+1]=28;d[i+2]=48;d[i+3]=255;
     }
   }
-  c.putImageData(image,0,0);
 }
 function climb(el,pose){
   if(!el?.isConnected)return;
@@ -1380,9 +1403,11 @@ function locate(item){FACE.set(0,-.04,.5);item.entry.parts.head.localToWorld(FAC
 // ---------- Adornos de cómic de los golpes con gracia (decisión 0114). Se pintan en 2D encima del avatar ya dibujado, con el
 // mismo contorno de tinta: estallido donde se le toca, estrellas del mareo, lágrimas, rayos, marca de enfado y polvo.
 const SPOT=new THREE.Vector3(),BLUE='#7fd6ff',RED='#ff4b3a';
+const hitNow=(item,now)=>item.hit&&now-item.hit.at<280?item.hit:null;
+const hasEffects=(item,now)=>{const P=item.fx;return !!P&&!!(hitNow(item,now)||P.stars>.02||P.tears>.02||P.bolts>.02||P.rage>.02||P.dust>0)};
 function effects(item,width,height,now){
-  const P=item.fx,hit=item.hit&&now-item.hit.at<280?item.hit:null;
-  if(!P||!(hit||P.stars>.02||P.tears>.02||P.bolts>.02||P.rage>.02||P.dust>0))return;
+  if(!hasEffects(item,now))return;
+  const P=item.fx,hit=hitNow(item,now);
   const c=item.context,t=item.fxT,at=(x,y)=>{SPOT.set(x,y,0).project(camera);return [(SPOT.x+1)/2*width,(1-SPOT.y)/2*height]};
   const U=at(0,0)[1]-at(0,1)[1],line=Math.max(1.5,U*.024),head=item.entry.parts.head.getWorldPosition(SPOT).clone(),[hx,hy]=at(head.x,head.y);
   const inked=(fill,alpha=1)=>{c.globalAlpha=alpha;c.lineWidth=line;c.lineJoin='round';c.strokeStyle=INK;c.stroke();c.fillStyle=fill;c.fill()};
@@ -1464,11 +1489,11 @@ function grab(item){
   el.addEventListener('pointermove',event=>{if(!item.dragging)return;const delta=(event.clientX-lastX)*.014;item.turn+=delta;item.spin=delta;lastX=event.clientX});
   for(const name of ['pointerup','pointercancel'])el.addEventListener(name,()=>{item.dragging=false});
 }
-function hydrate(el){
+function hydrate(el,size){
   if(el.dataset.ready||!el.isConnected)return;
-  if(!el.clientWidth){asleep.add(el);return}
+  if(!size&&!el.clientWidth){asleep.add(el);return}
   let data;try{data=JSON.parse(decodeURIComponent(el.dataset.avatar))}catch{return}
-  const [width,height]=sizeOf(el,data.mode),canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;el.dataset.ready='1';
+  const [width,height]=size||sizeOf(el,data.mode),canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;el.dataset.ready='1';
   if(data.live){
     const born=performance.now(),emote=reduced?'':data.emote;
     const entry=buildModel(data.look);
@@ -1484,19 +1509,59 @@ function hydrate(el){
     if(!running){running=true;requestAnimationFrame(loop)}
   }else{canvas.getContext('2d').drawImage(snapshot(data.look,data.mode,width,height),0,0);el.replaceChildren(canvas)}
 }
-// Los huecos se rellenan por tandas cortas para no bloquear la página (la tienda tiene decenas de piezas).
+// Construir un modelo cuesta (de 70 a 300 ms en un móvil modesto) y el armario tiene más de cien: solo se hacen los que están
+// a la vista o a punto de estarlo, y uno por fotograma. Mientras tanto se ve la silueta. scrollMargin da el mismo margen dentro
+// de lo que se desplaza por su cuenta; donde no existe, se empieza al asomar.
+const arrivals=new Set(),waiting=new Set();
+const nearby=new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries)if(waiting.has(target)){if(isIntersecting)queue.add(target);else queue.delete(target)}
+  if(queue.size)schedule();
+},{rootMargin:'300px',scrollMargin:'300px'});
+const forget=el=>{waiting.delete(el);queue.delete(el);nearby.unobserve(el)};
 let scheduled=false;
 function schedule(){
   if(scheduled)return;scheduled=true;
-  requestAnimationFrame(()=>{scheduled=false;const stop=performance.now()+12;for(const el of queue){queue.delete(el);hydrate(el);if(performance.now()>stop)break}if(queue.size)schedule()});
+  requestAnimationFrame(()=>{scheduled=false;settle();build();if(queue.size)schedule()});
+}
+// Recién llegados: los animados pasan a la cola, los que ya tienen foto se pintan sin esperar y el resto aguarda a estar cerca.
+// Primero se miden todos y después se pintan: medir y pintar carta por carta recolocaba el armario entero una vez por cada una.
+function settle(){
+  const drawn=[];
+  for(const el of arrivals){
+    if(!el.isConnected||el.dataset.ready)continue;
+    let data;try{data=JSON.parse(decodeURIComponent(el.dataset.avatar))}catch{continue}
+    if(data.live){queue.add(el);continue}
+    const size=el.clientWidth?sizeOf(el,data.mode):null;
+    if(size&&shots.has(shotId(data.look,data.mode,size[0])))drawn.push([el,size]);
+    else{waiting.add(el);nearby.observe(el)}
+  }
+  arrivals.clear();
+  for(const [el,size] of drawn){forget(el);hydrate(el,size)}
+}
+// La pantalla que se abre se pinta antes que su avatar: construirlo en ese primer fotograma retrasaba la respuesta al toque.
+// La silueta no llega a verse, porque la entrada (screen-in, en styles.css) empieza transparente.
+const opening=()=>document.getAnimations().some(one=>one.animationName==='screen-in'&&!one.currentTime);
+function build(){
+  let next=null,best=Infinity;
+  for(const el of queue){
+    if(!el.isConnected||el.dataset.ready){forget(el);continue}
+    // Primero los animados y después lo más cercano a la pantalla.
+    const box=waiting.has(el)?el.getBoundingClientRect():null;
+    const far=box?Math.max(0,box.top-innerHeight,-box.bottom)+Math.max(0,box.left-innerWidth,-box.right):-1;
+    if(far<best){best=far;next=el}
+  }
+  if(next&&!opening()){forget(next);hydrate(next)}
 }
 function enqueue(root){
   if(root.nodeType!==1)return;
-  if(root.classList.contains('avatar-view'))queue.add(root);
-  root.querySelectorAll('.avatar-view:not([data-ready])').forEach(el=>queue.add(el));
-  if(queue.size)schedule();
+  if(root.matches('.avatar-view:not([data-ready])'))arrivals.add(root);
+  root.querySelectorAll('.avatar-view:not([data-ready])').forEach(el=>arrivals.add(el));
+  if(arrivals.size)schedule();
 }
-new MutationObserver(records=>{for(const record of records)for(const node of record.addedNodes)enqueue(node)}).observe(document.body,{childList:true,subtree:true});
+new MutationObserver(records=>{
+  for(const record of records)for(const node of record.addedNodes)enqueue(node);
+  for(const el of waiting)if(!el.isConnected)forget(el);
+}).observe(document.body,{childList:true,subtree:true});
 // Los que nacen dentro de algo oculto esperan a tener tamaño.
 setInterval(()=>{for(const el of asleep){if(!el.isConnected)asleep.delete(el);else if(el.clientWidth){asleep.delete(el);queue.add(el)}}if(queue.size)schedule()},350);
 enqueue(document.body);

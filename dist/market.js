@@ -29,14 +29,7 @@
   const stored=name=>{try{return localStorage.getItem(name)}catch{return null}},store=(name,value)=>{try{localStorage.setItem(name,value)}catch{}};
   const kept=(name,empty)=>{try{return JSON.parse(stored(name))??empty}catch{return empty}};
   // Mensaje emergente. Las frases largas se quedan el doble de tiempo: hay que poder leerlas enteras.
-  let lingering=0;
-  function toast(message,long=message.length>46){
-    if(typeof showToast!=='function')return;
-    showToast(message);clearTimeout(lingering);
-    if(!long)return;
-    const box=document.getElementById('toast');
-    lingering=setTimeout(()=>{if(!box||box.textContent!==message)return;box.classList.add('show');lingering=setTimeout(()=>{if(box.textContent===message)box.classList.remove('show')},2600)},3020);
-  }
+  const toast=(message,long=message.length>46)=>{if(typeof showToast==='function')showToast(message,long?5600:3000)};
   const ICONS={
     comprar:'<path d="M5.5 8.5h13l1 11.5h-15z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/>',
     vender:'<path d="M3.5 12.2V4.5h7.7l9.3 9.3-7.7 7.7z"/><circle cx="8" cy="9" r="1.2"/>',
@@ -223,7 +216,7 @@
   function notices(){
     const list=scoped();if(!list.length)return '';
     const shown=more.avisos?list:list.slice(0,2);
-    return `<section class="mk-news" aria-label="Novedades"><ul class="mk-inbox" role="list" data-list="avisos">${shown.map(([note,i])=>{const [tone,html,action]=noteLine(note);return `<li class="${tone}">${icon(tone==='ok'?'ok':'aviso')}<p>${html}</p>${action}<button type="button" class="mk-x" data-dismiss="${i}" aria-label="Quitar este aviso">×</button></li>`}).join('')}</ul>
+    return `<section class="mk-news" aria-label="Novedades"><ul class="mk-inbox" role="list" data-list="avisos">${shown.map(([note,i])=>{const [tone,html,action]=noteLine(note);return `<li class="${tone}">${icon(tone==='ok'?'ok':'aviso')}<p>${html}</p>${action}<button type="button" class="mk-x" data-dismiss="${i}" aria-label="Quitar este aviso"><i class="icon-x" aria-hidden="true"></i></button></li>`}).join('')}</ul>
 ${list.length>1?`<p class="mk-news-foot">${list.length>shown.length?`<button type="button" class="mk-link" data-more="avisos">Ver ${plural(list.length-shown.length,'aviso','avisos')} más</button>`:''}<button type="button" class="mk-link" data-dismiss="all">Quitar todos</button></p>`:''}</section>`;
   }
   // El botón flotante «N novedades»: enseña que hay avisos esperando sin empujar la página. Va abajo y en el centro,
@@ -505,11 +498,13 @@ ${board.orders.length?`<ul class="mk-lines">${board.orders.map(order).join('')}<
     if(!linked())return;
     try{swaps=await window.Progress.cloud('intercambios');if(room){const fresh=swaps.trades.find(one=>one.id===room.id);if(fresh)room=fresh;roomUnits=swaps.units}if(!shell.hidden){if(tab==='intercambios'&&!item&&!typing())draw();else drawNav()}}catch{}
   }
+  // Sin status y sin ser una respuesta ilegible es cosa de la red: el mismo aviso que en el resto del juego.
+  const failText=(error,text)=>error.status||error instanceof SyntaxError?text:'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.';
   // Pide algo de un intercambio. Devuelve la respuesta, o null si falla (y avisa con el texto que toque).
   async function swap(action,extra,conflict){
     if(busy)return null;busy=true;
     try{const data=await window.Progress.cloud(action,extra);if(data.trade){const was=room?.status;room=data.trade;if(data.units)roomUnits=data.units;if(room.status==='hecho'&&was!=='hecho')swapped()}return data}
-    catch(error){toast(error.status===409?conflict:error.status===400?'Ese código no es válido: son 6 letras y números.':'No se pudo hacer. Inténtalo otra vez.');return null}
+    catch(error){toast(error.status===409?conflict:error.status===400?'Ese código no es válido: son 6 letras y números.':failText(error,'No se pudo hacer. Inténtalo otra vez.'));return null}
     finally{busy=false;draw();patchSheet()}
   }
   function swapped(){window.Progress.syncItems();toast('¡Intercambio hecho! Lo que has recibido ya está en tu armario.');load(true)}
@@ -571,7 +566,7 @@ ${!swaps?'<p class="mk-empty">Cargando…</p>':list.length?`<ul class="mk-lines"
   async function showcase(action,extra,missing){
     if(busy)return null;busy=true;
     try{return await window.Progress.cloud(action,extra)}
-    catch(error){toast(error.status===404||error.status===400?missing:'No se pudo hacer. Inténtalo otra vez.');return null}
+    catch(error){toast(error.status===404||error.status===400?missing:failText(error,'No se pudo hacer. Inténtalo otra vez.'));return null}
     finally{busy=false}
   }
   async function openShowcase(code){const data=await showcase('vitrina',{code},'Esa vitrina no existe o su dueño no la enseña.');if(data){settle();shown=data.showcase;tab='vitrinas';item='';focus=0;draw();main.scrollTop=0;main.querySelector('[data-gallery-back]')?.focus({preventScroll:true})}}
@@ -849,7 +844,7 @@ ${listing?`<p class="mk-fine">Ahora la tienes ${isAuction(listing)?'en subasta, 
   // Una hoja que se abre desde otra (comprar desde la de hacer una oferta, por ejemplo) lleva una flecha para volver.
   // wide = más ancha (la ayuda); tall = de alto fijo (vender); steady = reserva sitio para la nota del campo, y así los
   // botones no se mueven cuando la nota cambia de largo (pujar y hacer una oferta).
-  const sheetHtml=view=>`<div class="mk-sheet-back" data-close></div><section class="mk-sheet${view.wide?' wide':''}${view.tall?' tall':''}${view.steady?' steady':''}" role="dialog" aria-modal="true" aria-labelledby="mk-sheet-title" tabindex="-1"><header class="mk-sheet-head">${sheet?.back?`<button type="button" class="mk-x" data-close aria-label="Volver">${icon('atras')}</button>`:''}<h3 id="mk-sheet-title">${view.title}</h3><button type="button" class="mk-x" data-close-all aria-label="Cerrar">×</button></header><div class="mk-sheet-body">${view.body}</div><footer class="mk-sheet-foot" data-live="pie">${view.foot||''}</footer></section>`;
+  const sheetHtml=view=>`<div class="mk-sheet-back" data-close></div><section class="mk-sheet${view.wide?' wide':''}${view.tall?' tall':''}${view.steady?' steady':''}" role="dialog" aria-modal="true" aria-labelledby="mk-sheet-title" tabindex="-1"><header class="mk-sheet-head">${sheet?.back?`<button type="button" class="mk-x" data-close aria-label="Volver">${icon('atras')}</button>`:''}<h3 id="mk-sheet-title">${view.title}</h3><button type="button" class="mk-x" data-close-all aria-label="Cerrar"><i class="icon-x" aria-hidden="true"></i></button></header><div class="mk-sheet-body">${view.body}</div><footer class="mk-sheet-foot" data-live="pie">${view.foot||''}</footer></section>`;
   const zones=root=>[...root.querySelectorAll('[data-live]')];
   // Marca el campo que tiene un error, para quien no ve el color.
   const mark=view=>{for(const input of sheetBox.querySelectorAll('[data-field]'))input.setAttribute('aria-invalid',String(view.bad===input.dataset.field))};

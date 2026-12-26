@@ -10,6 +10,15 @@
   const samplesPerPeriod=10;
   const number=new Intl.NumberFormat('es-ES',{maximumFractionDigits:4,useGrouping:'always'});
   const fmt=value=>number.format(value);
+  // Un valor de la serie, solo para leerlo: tres cifras significativas, sin redondear nunca las unidades (1.022, no 1.020)
+  // ni enseñar menos decimales que los que trae la propia serie. El trazo que se guarda y se envía no pasa por aquí.
+  const digits=Array.from({length:5},(_,maximumFractionDigits)=>new Intl.NumberFormat('es-ES',{maximumFractionDigits,useGrouping:'always'}));
+  const decimalsOf=value=>(String(value).split('.')[1]||'').length;
+  function fmtValue(q,value){
+    const own=Math.max(0,...[...(q.history||[]),...(q.actual||[])].map(decimalsOf));
+    const significant=value?Math.max(0,2-Math.floor(Math.log10(Math.abs(value)))):0;
+    return digits[Math.min(q.precision??4,4,Math.max(own,significant))].format(value);
+  }
   const text=value=>escapeHtml(String(value));
   const clamp=(value,min,max)=>Math.min(max,Math.max(min,value));
   const shortDate=new Intl.DateTimeFormat('es',{month:'short',year:'2-digit',timeZone:'UTC'});
@@ -103,9 +112,12 @@
 
     // peers: trazos de otros jugadores que se pintan ya en el resultado (en el duelo, los de los rivales).
     function plot(q,result,ownTrace,peers=[]){
-      box=compact()
-        ?{width:360,height:334,left:52,right:290,top:34,bottom:300,split:.32}
-        :{width:880,height:442,left:77,right:746,top:36,bottom:398,split:.37};
+      // Mientras se dibuja, la gráfica llega casi al borde; el sitio de las etiquetas finales solo se reserva en el resultado.
+      const narrow=compact();
+      box=narrow
+        ?{width:360,height:334,left:52,right:result?290:344,top:34,bottom:300,split:.32}
+        :{width:880,height:442,left:77,right:result?746:846,top:36,bottom:398,split:.37};
+      box.drawn=narrow?344:846;
       const marker=x(q,q.cut),cutYear=q.start+q.cut;
       const years=[q.start,cutYear,cutYear+Math.round((q.end-cutYear)/2),q.end];
       const tick=q.tick;
@@ -170,20 +182,20 @@
     function controlsInner(q,{seconds,reveal='<button class="game-primary" type="button" data-trends-reveal disabled>Revelar</button>',note=''}){
       const cut=q.start+q.cut;
       const options=draft.map((_,i)=>`<option value="${i}">${text(dateLabel(q,cut+i+1))}</option>`).join('');
-      return `<p class="trends-caption">Arrastra desde el punto amarillo hasta ${text(dateLabel(q,q.end))}. Agarra la línea para ajustarla. Tienes ${seconds} segundos: al agotarse se revela el trazo que lleves.</p>
+      return `<div class="trends-actions">
+          <button class="game-secondary" type="button" data-trends-clear disabled>Borrar trazo</button>
+          ${reveal}
+        </div>
+        <p class="trends-caption" data-trends-count aria-live="polite"></p>
+        <p class="trends-caption">Arrastra desde el punto amarillo hasta ${text(dateLabel(q,q.end))}. Agarra la línea para ajustarla. Tienes ${seconds} segundos: al agotarse se revela el trazo que lleves.</p>
         <details class="trends-editor"><summary>Editar valores por ${unitOfTime(q)}</summary>
           <div class="trends-controls">
             <label>${timeLabel(q)}<select data-trends-year>${options}</select></label>
             <label>Tu estimación<input data-trends-value type="number" min="${q.min}" max="${q.max}" step="any"></label>
             <button class="game-secondary" type="button" data-trends-set>Guardar punto</button>
           </div>
-          <p class="trends-caption">Último dato conocido: ${text(dateLabel(q,cut))} · ${fmt(q.history.at(-1))} ${text(q.unit)}.</p>
+          <p class="trends-caption">Último dato conocido: ${text(dateLabel(q,cut))} · ${fmtValue(q,q.history.at(-1))} ${text(q.unit)}.</p>
         </details>
-        <div class="trends-actions">
-          <button class="game-secondary" type="button" data-trends-clear disabled>Borrar trazo</button>
-          ${reveal}
-        </div>
-        <p class="trends-caption" data-trends-count aria-live="polite"></p>
         ${note?`<p class="trends-caption">${note}</p>`:''}`;
     }
 
@@ -221,7 +233,7 @@
       for(const [name,value] of Object.entries({x:from,y:box.top,width:to-from,height:box.bottom-box.top}))column.setAttribute(name,value);
       band.querySelector('path').setAttribute('d',`M${from} ${box.bottom-2}H${to}`);
       output.querySelector('[data-trends-period]').textContent=dateLabel(chart,date);
-      output.querySelector('[data-trends-estimate]').textContent=fmt(value);
+      output.querySelector('[data-trends-estimate]').textContent=fmtValue(chart,value);
       output.hidden=false;
       // Se coloca en píxeles de pantalla para conservar legibilidad y margen al cambiar el ancho.
       const point=new DOMPoint(px,py).matrixTransform(svg.getScreenCTM());
@@ -239,12 +251,12 @@
     function update(index){
       const drawn=element('.trends-drawn');if(!drawn)return;
       drawn.setAttribute('d',tracePath(chart,trace));
-      const hasTrace=trace.some((value,i)=>i>0&&value!==null);
+      const hasTrace=trace.some((value,i)=>i>0&&value!==null),busy=locked();
       element('.trends-draw-hint')?.setAttribute('visibility',hasTrace?'hidden':'visible');
-      if(!hasTrace)updateCoordinates();
+      if(!hasTrace||busy)updateCoordinates();
       else if(index>0)updateCoordinates(index);
       const count=draft.filter(value=>value!==null).length;
-      const end=endOfTrace(), handle=element('.trends-resume'),busy=locked();
+      const end=endOfTrace(), handle=element('.trends-resume');
       if(handle){
         handle.setAttribute('cx',x(chart,chart.cut+end/samplesPerPeriod));
         handle.setAttribute('cy',y(chart,trace[end]));
@@ -454,10 +466,24 @@
       return true;
     }
 
+    // Al revelar, la gráfica cede el sitio de las etiquetas: encoge desde el ancho del dibujo en vez de saltar.
+    function settle(graph,duration){
+      const {left,right,drawn}=box,k=(drawn-left)/(right-left),timing={duration,easing:'ease-out'};
+      for(const node of graph.querySelectorAll('.trends-zone,.trends-guide,.trends-grid,.trends-cut,.trends-history,.trends-peer-traces polyline,:scope>.trends-result-halo,.trends-guess'))
+        node.animate([{transform:`translateX(${left*(1-k)}px) scaleX(${k})`},{transform:'translateX(0px) scaleX(1)'}],timing);
+      // Los textos y el punto solo se desplazan: estirarlos los deformaría.
+      for(const node of graph.querySelectorAll('.trends-date-tick,.trends-axis-title,.trends-pin')){
+        const at=Number(node.getAttribute('x')??node.getAttribute('cx'));
+        node.animate([{transform:`translateX(${(at-left)*(k-1)}px)`},{transform:'translateX(0px)'}],timing);
+      }
+      graph.querySelector('.trends-end-labels').animate([{opacity:0},{opacity:0,offset:.6},{opacity:1}],timing);
+    }
+
     function sweep(graph,kind,duration){
-      const mask=graph.querySelector(`#trends-clip-${kind} rect`);
+      const mask=graph.querySelector(`#trends-clip-${kind} rect`),delay=kind==='real'?260:0;
+      if(delay)settle(graph,delay);
       return mask.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],
-        {duration,easing:'ease-in-out',fill:'backwards'}).finished.catch(()=>{});
+        {duration,delay,easing:'ease-in-out',fill:'backwards'}).finished.catch(()=>{});
     }
 
     return {start,heading,chartMarkup,controlsInner,plot,bind,update,refresh,syncEditor,storePoint,load,clear,finish,sweep,labelEnds,line,
@@ -465,5 +491,5 @@
       complete:()=>!!draft&&draft.every(value=>value!==null)};
   }
 
-  window.TrendsBoard={create,dateLabel,unitOfTime,timeLabel,times,fmt,samplesPerPeriod};
+  window.TrendsBoard={create,dateLabel,unitOfTime,timeLabel,times,fmt,fmtValue,samplesPerPeriod};
 })();

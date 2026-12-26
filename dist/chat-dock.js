@@ -136,7 +136,7 @@
     const panel=el('section','cdock-panel',{id:'cdock-panel','aria-label':'Chat del lobby'});
     const title=el('span','cdock-room',{text:'Lobby'});
     const more=el('button','cdock-more',{type:'button','aria-label':'Opciones del chat','aria-expanded':'false','aria-controls':'cdock-menu',html:ICON.more});
-    const shut=el('button','cdock-x',{type:'button','aria-label':'Cerrar el chat',text:'×'});
+    const shut=el('button','cdock-x',{type:'button','aria-label':'Cerrar el chat',html:'<i class="icon-x" aria-hidden="true"></i><span aria-hidden="true">–</span>'});
     const head=el('div','cdock-head');head.append(title,more,shut);
     const menu=el('div','cdock-menu',{id:'cdock-menu',role:'group','aria-label':'Opciones del chat'});menu.hidden=true;
     const list=el('ol','cdock-log',{'aria-live':'polite','aria-relevant':'additions','aria-label':'Mensajes del lobby'});
@@ -199,7 +199,7 @@
       fab.setAttribute('aria-label',open?'Cerrar el chat del lobby':unread?`Abrir el chat del lobby (${unread} sin leer)`:'Abrir el chat del lobby');
       mark.hidden=!count;setText(mark,count);
       setText(title,name);setText(fabLabel,`Chat · ${name}`);
-      shut.setAttribute('aria-label',place==='slot'?'Plegar el chat':'Cerrar el chat');setText(shut,place==='slot'?'–':'×');
+      shut.setAttribute('aria-label',place==='slot'?'Plegar el chat':'Cerrar el chat');
       form.hidden=!live;off.hidden=live;
       setText(off,ever||Date.now()-born>12000?'Chat no disponible':'Conectando con el lobby…');
     }
