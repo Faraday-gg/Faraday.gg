@@ -1,6 +1,6 @@
 # 0149. El armario deja de regalar piezas: casi todo se paga
 
-- **Estado:** implementada; pendiente de revisar en la PR
+- **Estado:** aceptada; en producción desde el 2026-12-26 (PR #217 y #218)
 - **Fecha:** 2026-12-26
 - **Quién:** Luis, con Claude Code
 - **Cambia a:** la [0146](0146-armario-ampliado-y-trajes.md) en lo que mezclaba piezas gratis en cada categoría, y la [0147](0147-gestos-de-pago-y-celebraciones-en-dos-pasos.md) en lo que dejaba gratis los 16 gestos de serie. Sigue la misma idea de conservar lo que ya se usaba. No necesita migración.

@@ -54,7 +54,13 @@ Pulsa «Amigos» en el bloque «Con amigos» de la portada o en el menú. Desde 
 
 Abre el perfil → Armario y, en la barra de categorías, «Celebraciones». Primero eliges el momento («¿Cuándo?») y después el gesto («¿Qué hace?»): si es tuyo, se pone al tocarlo; si no, se prueba y se compra ahí mismo. La categoría «Emotes» tiene el catálogo y tu rueda del Salón ([decisión 0147](docs/decisiones/0147-gestos-de-pago-y-celebraciones-en-dos-pasos.md)). El selector de modalidad permite excepciones para reto diario, archivo, duelos de dos y tres, clasificatorias, Traza y Ascensión. Cada hueco puede heredar la elección general, recuperar el original o quedarse sin gesto. Se guarda automáticamente; al recargar conserva la configuración y, con cuenta, utiliza la sincronización del perfil.
 
-Para comprobar la herencia, elige Salto en «Todos los modos / ¡Casi casi!» y Giro en «Archivo / ¡Casi casi!» (los dos son gratis): el reto diario usa Salto y el archivo usa Giro. Los rivales de los duelos reciben la configuración al entrar en la partida. `node tests/celebraciones.test.mjs` comprueba los umbrales, la herencia, los datos inválidos y el catálogo. Los tramos y la herencia son los de la [decisión 0096](docs/decisiones/0096-celebraciones-por-resultado.md). Ascensión utiliza esta misma selección con seis niveles propios.
+Para comprobar la herencia, elige Salto en «Todos los modos / ¡Casi casi!» y Saludo en «Archivo / ¡Casi casi!» (los dos son gratis): el reto diario usa Salto y el archivo usa Saludo. Los rivales de los duelos reciben la configuración al entrar en la partida. `node tests/celebraciones.test.mjs` comprueba los umbrales, la herencia, los datos inválidos y el catálogo. Los tramos y la herencia son los de la [decisión 0096](docs/decisiones/0096-celebraciones-por-resultado.md). Ascensión utiliza esta misma selección con seis niveles propios.
+
+## Probar la guía
+
+Abre la portada en una ventana privada, para entrar como jugador nuevo: con la portada quieta un segundo sale la bienvenida. Cada capítulo sale solo la primera vez que entras en su sección; en el reto y en los juegos con reloj, al tocar el botón y antes de abrirlos. Entre dos apariciones pasan al menos 30 segundos y salen como mucho tres capítulos por visita. El botón «Guía» de la portada y la entrada «Guía» del menú abren el panel: desde ahí se empieza o se repite un capítulo y se apaga que salga sola. Para volver a verla como jugador nuevo, abre otra ventana privada.
+
+Las reglas y los premios están en la [decisión 0150](docs/decisiones/0150-guia-con-recompensas.md). `node tests/guia.test.mjs` comprueba cuándo sale sola, los cobros del navegador y del servidor y que sus cifras coinciden.
 
 ## Probar Ascensión
 
