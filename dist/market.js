@@ -557,7 +557,6 @@ ${!swaps?'<p class="mk-empty">Cargando…</p>':list.length?`<ul class="mk-lines"
   // ---------- Vitrinas de colecciones (decisión 0079): lo que tiene cada jugador, a la vista de los demás si él quiere.
   // gallery = la vitrina propia; collectors = los coleccionistas que enseñan la suya; shown = la de otro que se está viendo.
   let gallery=null,collectors=null,shown=null;
-  const ZOOMS={top:'torso',bottom:'legs',shoes:'shoes'};
   async function loadGallery(){
     if(!linked())return;
     try{const [own,list]=await Promise.all([window.Progress.cloud('vitrina'),window.Progress.cloud('coleccionistas')]);gallery=own.showcase;collectors=list.collectors;if(!shell.hidden&&tab==='vitrinas'&&!item)draw()}catch{}
@@ -573,7 +572,7 @@ ${!swaps?'<p class="mk-empty">Cargando…</p>':list.length?`<ul class="mk-lines"
   // Lo que hay en una vitrina: las unidades de colección, con su número bien a la vista, y las piezas con acabado.
   function showcaseBody(show){
     const has=show.mine?'tienes':'tiene',kinds=Object.values(Avatar.FINISHES||{}).map(one=>one.label);
-    const finishes=show.finishes.map(key=>{const [part,id]=key.split(':'),entry=Avatar.find(part,id);return entry?`<li class="mk-shelf" data-finish="${entry.finish}"><span class="mk-shelf-art">${Avatar.render(Avatar.preview(entry,entry.for||body()),{zoom:ZOOMS[part]||'',bust:!ZOOMS[part]})}<span class="mk-tag finish">${Avatar.FINISHES[entry.finish].label}</span></span><b class="mk-shelf-name">${entry.name}</b></li>`:''}).join('');
+    const finishes=show.finishes.map(key=>{const [part,id]=key.split(':'),entry=Avatar.find(part,id);return entry?`<li class="mk-shelf" data-finish="${entry.finish}"><span class="mk-shelf-art">${Avatar.render(Avatar.preview(entry,entry.for||body()),Avatar.framing(entry))}<span class="mk-tag finish">${Avatar.FINISHES[entry.finish].label}</span></span><b class="mk-shelf-name">${entry.name}</b></li>`:''}).join('');
     const units=show.units.map(unit=>`<li class="mk-shelf"><button type="button" class="mk-shelf-main" data-item="${unit.edition}" data-serial="${unit.serial}" aria-label="${esc(unitName(unit.edition,unit.serial))}${unit.listed?', en venta':''}: verla en el mercado"><span class="mk-shelf-art">${art(unit.edition)}${unit.listed?'<span class="mk-tag sale">En venta</span>':''}</span><b class="mk-shelf-num">N.º ${unit.serial}</b><span class="mk-shelf-name">${nameOf(unit.edition)}${unit.serial<=LOW?' · número bajo':''}</span></button></li>`).join('');
     return `<p class="mk-quiet">${show.mine?'Tienes':'Tiene'} <b>${plural(show.units.length,'unidad de colección','unidades de colección')}</b>${show.units.length?`, de ${show.editions===1?'1 artículo':`${int(show.editions)} artículos distintos`} (han salido ${int(show.released)})`:''}, y <b>${plural(show.finishes.length,'pieza con acabado','piezas con acabado')}</b>.</p>
 <h5 class="mk-sub">Artículos de colección</h5>

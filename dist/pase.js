@@ -39,13 +39,12 @@
     const found=keys.map(key=>{const [slot,id]=key.split(':');return window.Avatar?.find(slot,id)}).filter(Boolean);
     return found.find(one=>one.for===bodyOf())||found[0]||null;
   }
-  const ZOOM={top:'torso',neck:'torso',bottom:'legs',shoes:'shoes'};
   // Cómo se enseña un premio: {art, name, text}. text = la frase larga, para los avisos.
   function show(reward){
     if(reward.kind==='coins')return {art:'<span class="pase-coin" aria-hidden="true">≈</span>',name:`+${int(reward.amount)}`,text:`${int(reward.amount)} faradios`};
     if(reward.kind==='chest'){const chest=window.Chests?.CHESTS?.[reward.type];return {art:window.ChestOpen?.art?.(reward.type)||'',name:`Cofre ${chest?.name||''}`,text:`Cofre ${chest?.name||''}`}}
-    const item=piece(reward),zoom=item?ZOOM[item.slot]||'':'';
-    return {art:item?Avatar.render(Avatar.preview(item,bodyOf()),{bust:!zoom,zoom}):'',name:item?.name||'Pieza',text:item?.name||'Pieza nueva'};
+    const item=piece(reward);
+    return {art:item?Avatar.render(Avatar.preview(item,bodyOf()),Avatar.framing(item)):'',name:item?.name||'Pieza',text:item?.name||'Pieza nueva'};
   }
   const KIND={coins:'Faradios',chest:'Cofre',item:'Pieza'};
   const plusOn=()=>!!view?.plus;

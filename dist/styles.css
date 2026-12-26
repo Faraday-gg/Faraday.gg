@@ -913,6 +913,9 @@ body.menu-open .menu-panel>:nth-child(n+8){animation-delay:.2s}
 .profile-layout{height:100dvh;overflow:auto;overflow-anchor:none;display:flex;flex-direction:column}
 .profile-shell .game-bar{grid-template-columns:44px 1fr auto;background:var(--cream)}
 .coin-pill{display:inline-flex;align-items:center;gap:5px;border-radius:30px;background:var(--paper);padding:8px 14px;font:500 15px var(--num);font-variant-numeric:tabular-nums;box-shadow:inset 0 0 0 1.5px var(--line)}
+/* La pastilla mide 35 px de alto; la zona de toque llega a 45 sin que se vea más grande. */
+button.coin-pill{position:relative}
+button.coin-pill::after{content:'';position:absolute;inset:-5px 0}
 /* Un saldo de ocho cifras se salía de la cabecera. */
 @media(max-width:340px){.profile-shell .coin-pill{font-size:13px}}
 .profile-main{display:grid;grid-template-columns:minmax(260px,330px) minmax(0,1fr);gap:20px;align-items:start;width:min(1000px,calc(100% - 32px));margin:8px auto 40px}

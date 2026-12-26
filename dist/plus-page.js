@@ -32,7 +32,7 @@
     const Avatar=window.Avatar,look=window.Progress?.look?.();if(!Avatar||!look)return '';
     const pieces=Avatar.CATALOG.filter(item=>item.plus),item=pieces.find(one=>!one.for||one.for===look.body)||pieces[0];
     if(!item)return '';
-    const dressed=item.for&&item.for!==look.body?Avatar.preview(item,item.for):{...look,[item.slot]:item.id};
+    const dressed=item.for&&item.for!==look.body?Avatar.preview(item,item.for):Avatar.wear(look,item.slot,item.id);
     return `<figure class="plus-page-avatar" aria-label="Tu avatar con la ${esc(item.name.toLowerCase())}">${Avatar.render(dressed,{bust:true})}<span class="plus-page-avatar-tag" aria-hidden="true">PLUS</span></figure>`;
   }
 

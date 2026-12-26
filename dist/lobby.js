@@ -6,7 +6,6 @@
 // que habla con este archivo por window.Lobby y los eventos faraday:lobby y faraday:lobby-chat.
 // Sin WebGL, con «reducir movimiento» o con ahorro de datos queda la vista plana: el avatar de siempre y la lista
 // de jugadores, con las mismas acciones. Un fallo aquí no debe romper la portada: todo lo ajeno va con «?.».
-import {EMOTES} from './casino-chat.js';
 import {createPlaza,collide,inside,SPAWN} from './lobby-world.js';
 
 const THREE_URL='https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js',API='/api/lobby';
@@ -647,21 +646,10 @@ function approach(id,anchor=null){
 }
 
 // ---------- Gestos ----------
-// Los que se pueden hacer: los clips que conoce avatar3d.js. Un nombre que llegue de fuera y no esté ahí se ignora.
-let acts=null;
-const ACTS=()=>acts||(window.Avatar3D?.clips?.length?acts=new Set(window.Avatar3D.clips):new Set(EMOTES.map(item=>item.id)));
-// La rueda: la que tenga elegida el jugador (Progress.emoteWheel, si existe) o la del Salón.
-function emoteList(){
-  let list=null;try{list=window.Progress?.emoteWheel?.()}catch{}
-  const known=new Map(EMOTES.map(item=>[item.id,item])),out=[];
-  for(const item of Array.isArray(list)&&list.length?list:EMOTES){
-    const id=typeof item==='string'?item:item?.id;
-    if(typeof id!=='string'||!ACTS().has(id)||out.some(one=>one.id===id))continue;
-    const base=known.get(id),extra=item&&typeof item==='object'?item:{};
-    out.push({id,icon:clean(extra.icon??base?.icon??'',8),name:clean(extra.name??base?.name??id,18)});
-  }
-  return out.length?out.slice(0,16):EMOTES;
-}
+// Los que se pueden hacer: los del catálogo. Un nombre que llegue de fuera y no esté ahí se ignora.
+const ACTS=new Set(window.Celebrations.EMOTES.map(item=>item.id));
+// La rueda del jugador: sus favoritos o, si no ha elegido, la de serie y lo que haya conseguido.
+const emoteList=()=>window.Progress?.emoteWheel?.()||[];
 let wheelList=[];
 function showWheel(open){
   if(!wheel||!emoteToggle)return;
@@ -689,7 +677,7 @@ function jump(){
 }
 function emote(id){
   if(id==='jump')return jump();
-  if(!ACTS().has(id))return;
+  if(!ACTS.has(id))return;
   // Para hacer el gesto se queda quieto (pero sigue girándose hacia quien salude).
   goal=null;
   if(hero){if(hero.air>0)return;hero.gesture=id;hero.gestureUntil=performance.now()+900}
@@ -790,7 +778,7 @@ function pose(body,now){
   const walk=body.pace;
   if(body.actor&&walk<.04&&body.air<=0){
     if(body.walking){body.walking=false;body.actor.reset()}
-    if(body.gesture){if(now<body.gestureUntil&&ACTS().has(body.gesture))body.actor.play(body.gesture);body.gesture=''}
+    if(body.gesture){if(now<body.gestureUntil&&ACTS.has(body.gesture))body.actor.play(body.gesture);body.gesture=''}
     body.actor.step(now);
     return;
   }
@@ -1238,6 +1226,8 @@ async function start3d(){
   try{
     await avatarReady();
     if(!window.Avatar3D?.build||!window.Avatar?.resolve)return flat();
+    // Los dibujos de la ampliación del armario: aquí se construyen avatares de otros jugadores sin esperar por cada uno.
+    await window.Avatar3D.load?.();
     THREE=await import(THREE_URL);
     // El lienzo necesita tamaño antes de construir nada.
     stage.hidden=false;section.classList.add('is-3d');

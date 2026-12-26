@@ -2,13 +2,8 @@
 // la rueda de gestos y el botón de saltar. Aquí solo está la interfaz: casino.js mueve al personaje y coloca los
 // bocadillos, y casino-friends.js lleva los mensajes y los gestos a los amigos.
 
-// Gestos que se pueden hacer. «id» es el nombre del gesto en avatar3d.js (CLIPS) y el que viaja al servidor
-// (SALON_ACTS en lib/casino.mjs). Los diez primeros tienen tecla: del 1 al 0.
-export const EMOTES=[
-  {id:'saludo',icon:'👋',name:'Saludar'},{id:'puno',icon:'✊',name:'¡Vamos!'},{id:'giro',icon:'🌀',name:'Giro'},{id:'bailar',icon:'💃',name:'Bailar'},
-  {id:'robot',icon:'🤖',name:'Robot'},{id:'disco',icon:'🕺',name:'Disco'},{id:'twist',icon:'🎶',name:'Twist'},{id:'dab',icon:'😎',name:'Dab'},
-  {id:'negar',icon:'🙅',name:'No'},{id:'pensar',icon:'🤔',name:'Pensar'},{id:'hombros',icon:'🤷',name:'Ni idea'},{id:'suspiro',icon:'😮‍💨',name:'Suspiro'}
-];
+// Los gestos son los de la rueda del jugador (Progress.emoteWheel, la misma del Lobby). «id» es el nombre del gesto en avatar3d.js
+// (CLIPS) y el que viaja al servidor (SALON_ACTS en lib/casino.mjs). Los diez tienen tecla: del 1 al 0.
 const MAX=140,LINES=40;
 
 export function casinoChat({root,onSay,onEmote,onJump}){
@@ -21,9 +16,7 @@ export function casinoChat({root,onSay,onEmote,onJump}){
       <form><label class="sr-only" for="casino-chat-input">Mensaje para el chat</label>
         <input id="casino-chat-input" type="text" maxlength="${MAX}" autocomplete="off" enterkeyhint="send" placeholder="${coarse.matches?'Escribe un mensaje':'Escribe aquí (Enter)'}"></form>
     </section>
-    <div class="casino-emotes" id="casino-emotes" role="group" aria-label="Gestos" hidden>
-      ${EMOTES.map((emote,i)=>`<button type="button" data-emote="${emote.id}"><span aria-hidden="true">${emote.icon}</span>${emote.name}${i<10?`<kbd aria-hidden="true">${(i+1)%10}</kbd>`:''}</button>`).join('')}
-    </div>
+    <div class="casino-emotes" id="casino-emotes" role="group" aria-label="Gestos" hidden></div>
     <div class="casino-acts">
       <button type="button" data-act="emotes" aria-expanded="false" aria-controls="casino-emotes"><span aria-hidden="true">👋</span> Gestos</button>
       <button type="button" data-act="jump"><span aria-hidden="true">⤴</span> Saltar</button>
@@ -82,6 +75,13 @@ export function casinoChat({root,onSay,onEmote,onJump}){
       bubble.el.classList.toggle('is-fading',bubble.until-now<500);
     }
   }
+  // La rueda se rellena al empezar y cada vez que cambia en el perfil.
+  let emotes=[];
+  function fillWheel(){
+    emotes=window.Progress?.emoteWheel?.()||[];
+    wheel.innerHTML=emotes.map((emote,i)=>`<button type="button" data-emote="${emote.id}"><span aria-hidden="true">${emote.icon}</span>${emote.name}${i<10?`<kbd aria-hidden="true">${(i+1)%10}</kbd>`:''}</button>`).join('');
+  }
+  fillWheel();document.addEventListener('faraday:emotes',fillWheel);
   // Los bocadillos se pintan por encima de todo: con la rueda abierta se esconden para no tapar gestos.
   function showWheel(open){
     wheel.hidden=!open;layer.hidden=open;toggle.setAttribute('aria-expanded',open);
@@ -109,6 +109,8 @@ export function casinoChat({root,onSay,onEmote,onJump}){
     blur(){input.blur()},
     typing:()=>document.activeElement===input,
     toggleEmotes(){showWheel(wheel.hidden)},
+    // El gesto de una tecla: el 1 es el primero y el 0, el décimo.
+    emoteAt:digit=>emotes[(digit+9)%10]?.id,
     clear(){for(const bubble of bubbles.values())bubble.el.remove();bubbles.clear();showWheel(false);sleep()}
   };
 }

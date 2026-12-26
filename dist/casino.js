@@ -11,7 +11,7 @@ import {casinoFriends} from './casino-friends.js';
 import {dealer,rouletteLayout,createWheel,pokerTable,pokerActions,runClocks} from './casino-tables.js';
 import {casinoSound as sfx} from './casino-sound.js';
 import {slotBody,mountSlots} from './casino-slots.js';
-import {casinoChat,EMOTES} from './casino-chat.js';
+import {casinoChat} from './casino-chat.js';
 import {createWorld,ROOM,STATIONS,SOLIDS,CAMERAS,pokerSeats} from './casino-world.js';
 
 let THREE;
@@ -185,11 +185,15 @@ function showPeers(players,seat=null){
   }
 }
 function movePeers(dt,now){
+  let arrived=false; // Entra uno por fotograma: construir a todos de golpe congelaba la sala.
   for(const friend of presence){
     const target=pokerSeats[friend.seat]??friend,sat=!!pokerSeats[friend.seat];
     let peer=peers.get(friend.id);
     if(!peer){
-      peer=stand(window.Avatar3D.build(window.Avatar.resolve(friend.look)));
+      const look=window.Avatar.resolve(friend.look);
+      if(arrived||window.Avatar3D.painting?.(look,true))continue;
+      arrived=true;
+      peer=stand(window.Avatar3D.build(look));
       const texture=world.paint(512,92,(context,w,h)=>{
         context.fillStyle='#202436';context.beginPath();context.roundRect(0,0,w,h,30);context.fill();
         context.fillStyle=PAPER;context.font='bold 48px Arial';context.textAlign='center';context.textBaseline='middle';
@@ -333,7 +337,7 @@ dialog.addEventListener('keydown',event=>{
   const digit=/^Digit(\d)$/.exec(event.code);
   if(event.code==='Space'){event.preventDefault();jump()}
   else if(event.code==='KeyG')chat.toggleEmotes();
-  else if(digit&&!event.ctrlKey&&!event.metaKey&&!event.altKey){const pick=EMOTES[(Number(digit[1])+9)%10];if(pick)emote(pick.id)}
+  else if(digit&&!event.ctrlKey&&!event.metaKey&&!event.altKey){const pick=chat.emoteAt(Number(digit[1]));if(pick)emote(pick)}
   else if(event.code==='Enter'||event.code==='KeyT'||event.code==='Slash'){event.preventDefault();chat.focus()}
 });
 // Lo que hace el personaje y ven los amigos: un salto o un gesto. «n» distingue uno del siguiente.
@@ -944,7 +948,11 @@ async function open(){
   try{
     // La sala tarda en construirse: primero se pinta el marco, que es la respuesta al toque.
     await afterPaint();
+    const art=window.Avatar3D?.load?.();
     THREE??=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
+    // Los dibujos de la ampliación del armario, para construir a la gente de la sala sin esperar por cada uno.
+    await art;
+    await window.Avatar3D?.painting?.(window.Avatar.resolve(window.Progress?.look?.()),true);
     if(!dialog.open)return;
     if(!built)build();
     buildHero();

@@ -56,16 +56,26 @@ function add(parent,geometry,material,[x=0,y=0,z=0]=[],[sx=1,sy=1,sz=1]=[],[rx=0
   if(line){const edge=new THREE.Mesh(geometry,lineMat);edge.scale.setScalar(1+line);mesh.add(edge)}
   return mesh;
 }
-const sphere=(r=1,w=28,h=20)=>new THREE.SphereGeometry(r,w,h),capsule=(r,length)=>new THREE.CapsuleGeometry(r,length,8,20);
-const ring=(r,tube,arc=Math.PI*2)=>new THREE.TorusGeometry(r,tube,10,36,arc);
+// Las formas de siempre se calculan una vez y se copian: cada muñeco lleva cien y el armario, cientos de muñecos. Se copian, y no se
+// comparten, porque cada dibujo puede doblar la suya y al quitarlo se destruye.
+const molds=new Map();
+function mold(key,make){
+  let from=molds.get(key);if(!from){from=make();if(molds.size<400)molds.set(key,from)}
+  const geometry=new THREE.BufferGeometry(),copy=({array,itemSize})=>new THREE.BufferAttribute(array.slice(),itemSize);
+  for(const name in from.attributes)geometry.setAttribute(name,copy(from.attributes[name]));
+  if(from.index)geometry.setIndex(copy(from.index));
+  return geometry;
+}
+const sphere=(r=1,w=28,h=20)=>mold(`s${r},${w},${h}`,()=>new THREE.SphereGeometry(r,w,h)),capsule=(r,length)=>mold(`c${r},${length}`,()=>new THREE.CapsuleGeometry(r,length,8,20));
+const ring=(r,tube,arc=Math.PI*2)=>mold(`r${r},${tube},${arc}`,()=>new THREE.TorusGeometry(r,tube,10,36,arc));
 // Miembro: cápsula que se estrecha de r1 (arriba, en y = 0) a r2 (abajo, en y = -length). El brazo y el antebrazo comparten
 // radio en el codo, así que estirados forman una sola pieza, sin anillos en la unión.
-function limb(r1,r2,length){
+const limb=(r1,r2,length)=>mold(`l${r1},${r2},${length}`,()=>{
   const points=[];
   for(let i=0;i<=8;i++){const a=Math.PI/2*i/8;points.push(new THREE.Vector2(Math.sin(a)*r2,-length-Math.cos(a)*r2))}
   for(let i=0;i<=8;i++){const a=Math.PI/2*i/8;points.push(new THREE.Vector2(Math.cos(a)*r1,Math.sin(a)*r1))}
   return new THREE.LatheGeometry(points,22);
-}
+});
 // Cubo redondeado: se lleva cada vértice de una esfera a la «esfera» de norma n. Las normales salen de la fórmula.
 function blob(geometry,n=4){
   const p=geometry.attributes.position,normal=geometry.attributes.normal,v=new THREE.Vector3();
@@ -76,8 +86,8 @@ function blob(geometry,n=4){
   }
   return geometry;
 }
-const box=(n=4)=>blob(sphere(1,32,24),n);
-const shell=(n,phi0,phi,theta0,theta)=>blob(new THREE.SphereGeometry(1,40,20,phi0,phi,theta0,theta),n);
+const box=(n=4)=>mold('b'+n,()=>blob(sphere(1,32,24),n));
+const shell=(n,phi0,phi,theta0,theta)=>mold(`h${n},${phi0},${phi},${theta0},${theta}`,()=>blob(new THREE.SphereGeometry(1,40,20,phi0,phi,theta0,theta),n));
 
 function drawHand(group, side, material, { immersive = false, claw, bare = false } = {}) {
   if (!immersive) {
@@ -341,25 +351,111 @@ const FEM_HAIR={calva:{bald:1},liso:{skirt:1,back:.42,sides:.4,fringe:'cortina'}
 const WAIST=.7,NECK=1.3,SHOULDER=1.16,ELBOW=.3,HIP=.64;
 // Skins completas (decisión 0112): personajes enteros, en avatar-skins.js, montados sobre este mismo esqueleto.
 const SKINS=createSkins({THREE,add,mat,flat,metal,shade,sphere,capsule,ring,limb,box,lathe,paint,drawHand,onHead,HEAD,INK,PAPER,WAIST,NECK,SHOULDER,ELBOW});
+// ---------- Dibujos de la ampliación del armario (decisión 0146). Cada apartado vive en dist/armario/<apartado>.js y exporta
+// kit => ({pieza: dibujo}); un look los nombra «apartado/pieza» (avatar.js, MORE). No se cargan con la página: se piden cuando un
+// avatar los lleva, y todos, al abrir el armario o el Salón. Lo que devuelve cada apartado:
+//   trajes      {lift, bare, hat, neck, hood, draw(ctx), drawHat(ctx)}: draw viste piernas, pies, torso y mangas y deja el torso en ctx.torso
+//   skins       immersive => personaje, como los de avatar-skins.js
+//   zapatillas  {lift, barefoot, draw(ctx)}: una llamada por pie
+//   peinados · cuello · extras · caras · gafas  {draw(ctx)}; las gafas que tapan los ojos llevan hides:true
+//   tintes · pieles  {material(), tint(x,y,z,mesh)}: color de cada vértice según su sitio en el personaje en reposo. Las pieles,
+//     además, draw(ctx): lo que va encima (pecas, escamas, costuras)
+//   celebraciones · emotes  {clips:{gesto}, effects:[{key,draw(c,herramientas)}]}: se suman a CLIPS y a los adornos del lienzo. Cada
+//     gesto, además de lo de CLIPS: still = de 0 a 1, su momento más claro (la foto de su carta); prop(parts,entry) = objeto que lo acompaña
+const PACKS=['trajes','skins','zapatillas','peinados','tintes','gafas','cuello','extras','caras','pieles','celebraciones','emotes'],drawn={},loading={};
+const packOf=id=>{const cut=typeof id==='string'?id.indexOf('/'):-1,pack=cut>0?id.slice(0,cut):'';return PACKS.includes(pack)?[pack,id.slice(cut+1)]:null};
+const drawing=id=>{const found=packOf(id);return found&&drawn[found[0]]?.[found[1]]||null};
+// Apartados que le faltan por cargar a un look para dibujarse entero.
+const pending=look=>[...new Set(Object.values(look||{}).flat().map(packOf).filter(found=>found&&!drawn[found[0]]).map(([pack])=>pack))];
+// Una piel con dibujo se pinta a ratos antes de construir a quien la lleva: devuelve la espera, o null si no hace falta.
+const painting=(look,first)=>!look.costume&&drawing(look.skinTint)?.listo?.(!!first)||null;
+const load=(names=PACKS)=>{if(names===PACKS)setTimeout(warm,250);return Promise.all(names.map(name=>loading[name]||=bring(name)))};
+// Pide un apartado. Lo que no llega en 8 s se da por perdido: ni un avatar ni el Salón se quedan esperando un archivo colgado.
+async function ask(name,turn){
+  let timer;const late=new Promise((_,fail)=>{timer=setTimeout(()=>fail(new Error('tarda demasiado')),8000)});
+  try{return (await Promise.race([import(`./armario/${name}.js${turn>1?'?otra='+turn:''}`),late])).default(toolbox())}finally{clearTimeout(timer)}
+}
+async function bring(name){
+  for(let turn=1;!drawn[name];turn++){
+    try{learn(name,await ask(name,turn))}
+    catch(error){
+      // Sin ese archivo (sin conexión, por ejemplo) el avatar sale igual, con la forma básica de la pieza, y se sigue intentando.
+      if(turn===3){console.warn('Armario: no se ha podido cargar '+name,error);drawn[name]={};retry(name,turn+1)}
+      else await new Promise(done=>setTimeout(done,500*turn));
+    }
+  }
+}
+// Vuelve a pedir un apartado perdido a los 15 s, y cada vez más tarde (como mucho, cada 4 minutos). Al llegar, se redibuja.
+function retry(name,turn){
+  setTimeout(async()=>{
+    try{learn(name,await ask(name,turn))}catch{retry(name,turn+1);return}
+    redraw(name);
+  },Math.min(240000,15000*2**(turn-4)));
+}
+// Rehace los avatares que salieron con la forma básica por faltarles ese apartado. El dibujo anterior sigue a la vista hasta entonces.
+function redraw(name){
+  const mark=name==='celebraciones'||name==='emotes'?'"gesture":':`"${name}/`;shots.clear();
+  for(const el of document.querySelectorAll('.avatar-view[data-ready]')){
+    let text='';try{text=decodeURIComponent(el.dataset.avatar)}catch{}
+    if(!text.includes(mark))continue;
+    for(const item of live)if(item.el===el){dispose(item.entry);live.delete(item)}
+    delete el.dataset.ready;enqueue(el);
+  }
+}
+function learn(name,made){
+  Object.assign(CLIPS,made.clips);
+  for(const effect of made.effects||[]){FX.push(effect);STILL_FX[effect.key]=0}
+  drawn[name]=made;
+}
+let tools=null;
+const toolbox=()=>tools||=Object.freeze({THREE,add,mat,flat,metal,shade,light,sphere,capsule,ring,limb,box,blob,shell,lathe,hairCap,paint,stripes,heart,drawHand,onHead,torsoTexture,rand:seeded,tinted,
+  HEAD,INK,PAPER,GOLD,CLOTH,DENIM,SKIN,HAIR:HAIR_COLORS,WAIST,NECK,SHOULDER,ELBOW,HIP,HEAD_Y:1.8,CENTER,FLOOR,KO,koTurn,ease,hold,drift,both,scaled,seg,glide,arc,win,spring,thump,puff});
+// Azar con semilla: lo que se reparte al azar (pecas, manchas, brillos) sale siempre en el mismo sitio.
+const seeded=seed=>()=>(seed=seed*16807%2147483647)/2147483647;
+// Material cuyo color pone cada vértice (tintes y pieles con dibujo).
+const tinted=(material=mat('#ffffff'))=>{material.vertexColors=true;return material};
+function tintMeshes(root,name,color){
+  root.updateWorldMatrix(true,true);const v=new THREE.Vector3(),ink=new THREE.Color(),seen=new Set();
+  root.traverse(mesh=>{
+    if(mesh.material?.name!==name||!mesh.material.vertexColors)return;
+    if(seen.has(mesh.geometry)){const own=mesh.geometry.clone();for(const edge of mesh.children)if(edge.geometry===mesh.geometry)edge.geometry=own;mesh.geometry=own}
+    seen.add(mesh.geometry);const p=mesh.geometry.attributes.position,out=new Float32Array(p.count*3);
+    for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(mesh.matrixWorld);const made=color(v.x,v.y,v.z,mesh);if(made?.isColor)ink.copy(made);else ink.set(made);ink.toArray(out,i*3)}
+    mesh.geometry.setAttribute('color',new THREE.BufferAttribute(out,3));
+  });
+}
+// Una pieza que falla no puede dejar sin avatar a quien la lleva.
+const attempt=(piece,ctx,step='draw')=>{try{piece[step]?.(ctx)}catch(error){console.error('Armario: una pieza no se ha podido dibujar',error)}};
 // Construye el personaje de un look ya traducido (Avatar.resolve) y devuelve el grupo y las partes que se animan.
 function buildModel(look,{immersive=false}={}){
-  if(look.costume&&Object.hasOwn(SKINS,look.costume)){finish='';return SKINS[look.costume](immersive)}
+  const character=look.costume&&(Object.hasOwn(SKINS,look.costume)?SKINS[look.costume]:drawing(look.costume));
+  if(character){finish='';try{return character(immersive)}catch(error){console.error('Armario: una skin no se ha podido dibujar',error)}}
   const model=new THREE.Group(),fem=look.body==='mujer',K=fem?.88:1; // K: la mujer es algo más fina de brazos y piernas
-  const has=id=>(look.extras||[]).includes(id),skin=mat(SKIN[look.skin]||SKIN.miel),hairC=HAIR_COLORS[look.hairColor]||HAIR_COLORS.negro,hairM=mat(hairC);
+  const outfit=drawing(look.outfit),shoeArt=outfit?null:drawing(look.shoes),hairArt=drawing(look.hair),faceArt=drawing(look.face),skinArt=drawing(look.skinTint),hairTint=drawing(look.hairTint);
+  // Un traje con su propio cuello (corbata, pañuelo) que choca con los collares no los deja puestos.
+  const extras=(look.extras||[]).filter(id=>!outfit?.neck||!(['cadena','colgante','perlas','panuelo'].includes(id)||id.startsWith('cuello/'))),added=extras.map(drawing).filter(Boolean);
+  const has=id=>extras.includes(id),skinC=SKIN[look.skin]||SKIN.miel,skin=skinArt?.material?.()||(skinArt?.tint?tinted():mat(skinC)),hairC=HAIR_COLORS[look.hairColor]||HAIR_COLORS.negro,hairM=hairTint?.material?.()||(hairTint?.tint?tinted():mat(hairC));
+  skin.name='piel';hairM.name='pelo';
   // Con acabado, la prenda pierde su color: queda clara (y su segundo color, gris) y el brillo lo pone el material.
   const tint=(color,key,k=1)=>look[key]?shade(FINISH_TINT,k):color;
   finish=look.bottomFinish||'';
   const main=tint(CLOTH[look.topColor]||PAPER,'topFinish'),trim=tint(CLOTH[look.trimColor]||INK,'topFinish',.6),pantsC=tint(DENIM[look.bottomColor]||DENIM.lavado,'bottomFinish'),pants=mat(pantsC),pantsDark=mat(shade(pantsC,.78));
   finish='';
   const ink=flat(INK),white=mat(PAPER),gold=new THREE.MeshStandardMaterial({color:GOLD,roughness:.28,metalness:.75});
-  const type=look.top,sleeved=!['camiseta','baloncesto'].includes(type),bare=type==='baloncesto',O=.03,brandKey=look.print&&look.print[0]==='@'?look.print.slice(1):'';
+  const type=outfit?'':look.top,sleeved=!outfit&&!['camiseta','baloncesto'].includes(type),bare=outfit?!!outfit.bare:type==='baloncesto',O=.03,brandKey=look.print&&look.print[0]==='@'?look.print.slice(1):'';
   const body=new THREE.Group(),upper=new THREE.Group(),up=new THREE.Group(),neck=new THREE.Group(),head=new THREE.Group();
   model.add(body);upper.position.y=WAIST;up.position.y=-WAIST;upper.add(up);body.add(upper);neck.position.y=NECK;up.add(neck);head.position.y=1.8-NECK;neck.add(head);
+  // Lo que reciben las piezas de la ampliación: el esqueleto, los materiales y lo que se va construyendo. back = lo que se lleva a
+  // la espalda (se quita con la mochila propulsora).
+  const legs=[],feet=[],arms=[],eyes=[],lids=[],sway=[],back=new THREE.Group();up.add(back);
+  const ctx={look,fem,K,O,immersive,has,outfit,model,body,upper,up,neck,head,back,legs,feet,arms,eyes,lids,sway,skin,skinHex:skinC,hair:hairM,hairHex:hairC,ink,white,gold,torso:null,lips:null};
 
   finish=look.bottomFinish||'';
   // Piernas: pantalón ancho que se arruga sobre la zapatilla. En mujer hay además falda (con calcetín) y mallas.
-  const lift={plataforma:.08,runner:.04,botas:.03}[look.shoes]||0,boots=look.shoes==='botas',short=look.bottom==='corto',skirt=fem&&look.bottom==='falda',tights=fem&&look.bottom==='mallas',gap=fem?.16:.18,legs=[],feet=[];body.position.y=lift;
-  if(skirt){
+  const lift=(outfit||shoeArt)?(outfit||shoeArt).lift||0:{plataforma:.08,runner:.04,botas:.03}[look.shoes]||0,boots=look.shoes==='botas',short=look.bottom==='corto',skirt=fem&&look.bottom==='falda',tights=fem&&look.bottom==='mallas',gap=fem?.16:.18,sock=shoeArt?.barefoot?skin:white;body.position.y=lift;
+  const foot=side=>{const shoe=new THREE.Group();shoe.position.set(side*gap,-lift,.07);shoe.rotation.y=side*.14;if(fem)shoe.scale.setScalar(.92);shoe.userData.home=[side*gap,-lift,.07];body.add(shoe);feet.push(shoe);return shoe};
+  if(outfit){/* lo viste el traje */}
+  else if(skirt){
     add(body,lathe([[0,-.215],[.4,-.215],[.42,-.2],[.36,-.05],[.3,.1],[.285,.15],[.25,.17],[0,.17]]),mat(pantsC,pleats(pantsC)),[0,.62,0],[1.02,1,.84],[],O);
     add(body,ring(.285,.03),pantsDark,[0,.765,0],[1.02,.84,1],[Math.PI/2,0,0]);
     if(look.bottomLogo==='levis')add(body,new THREE.BoxGeometry(.03,.05,.014),flat('#c8102e'),[.2,.69,.268]);
@@ -372,9 +468,10 @@ function buildModel(look,{immersive=false}={}){
   for(const side of [-1,1]){
     finish=look.bottomFinish||'';
     const leg=new THREE.Group();leg.position.set(side*gap,.64,0);body.add(leg);legs.push(leg);
-    if(skirt){add(leg,capsule(.092,.3),skin,[0,-.3,0],[],[],O);add(leg,new THREE.CylinderGeometry(.1,.1,.13,20),white,[0,-.47,0],[],[],O)}
+    if(outfit){foot(side);continue}
+    if(skirt){add(leg,capsule(.092,.3),skin,[0,-.3,0],[],[],O);add(leg,new THREE.CylinderGeometry(.1,.1,.13,20),sock,[0,-.47,0],[],[],O)}
     else if(tights)add(leg,capsule(.125,.3),pants,[0,-.28,0],[1,1,.95],[],O);
-    else if(short){add(leg,capsule(.1*K,.2),skin,[0,-.4,0],[],[],O);add(leg,capsule(.185*K,fem?.1:.16),pants,[0,fem?-.13:-.17,0],[1,1,.95],[],O);add(leg,new THREE.CylinderGeometry(.108*K,.108*K,.16,20),white,[0,-.46,0],[],[],O)}
+    else if(short){add(leg,capsule(.1*K,.2),skin,[0,-.4,0],[],[],O);add(leg,capsule(.185*K,fem?.1:.16),pants,[0,fem?-.13:-.17,0],[1,1,.95],[],O);add(leg,new THREE.CylinderGeometry(.108*K,.108*K,.16,20),sock,[0,-.46,0],[],[],O)}
     else{add(leg,capsule(.178*K,.22),pants,[0,-.26,0],[1,1,.95],[],O);for(const [y,r] of [[-.39,.176],[-.465,.188]])add(leg,ring(r*K,.05),pants,[0,y,0],[1,1,1],[Math.PI/2,0,0],O)}
     if(look.bottom==='cargo')add(leg,box(5),pantsDark,[side*.17*K,-.24,0],[.05,.1,.11],[],O);
     const bands=look.bottomLogo==='adidas'?[-.05,0,.05]:look.bottomLogo?[]:[-.035,.035];
@@ -384,9 +481,10 @@ function buildModel(look,{immersive=false}={}){
     else if(look.bottomLogo&&side===1&&!(tights&&look.bottomLogo==='adidas'))decal(leg,look.bottomLogo,light(pantsC)?INK:PAPER,[0,short?(fem?-.13:-.17):-.2,tights?.128:(short?.184:.178)*K],tights?.1:.12);
     // Con pantalón largo, lo que queda dentro del bajo (lengüeta, caña de las altas y de las botas) no se dibuja: asomaba por la tela.
     const tucked=!skirt&&!tights&&!short;
-    const shoe=new THREE.Group();shoe.position.set(side*gap,-lift,.07);shoe.rotation.y=side*.14;if(fem)shoe.scale.setScalar(.92);shoe.userData.home=[side*gap,-lift,.07];body.add(shoe);feet.push(shoe);
+    const shoe=foot(side);
     finish=look.shoesFinish||'';
     const shoeC=tint(CLOTH[look.shoesColor]||PAPER,'shoesFinish'),trimC=CLOTH[look.shoesTrim]&&tint(CLOTH[look.shoesTrim],'shoesFinish',.6),upperM=mat(shoeC),sole=mat(boots?'#2e2823':look.shoesSole==='goma'?'#b98a4f':light(shoeC)?'#e6e0d0':PAPER),accent=trimC?mat(trimC):null;
+    if(shoeArt){attempt(shoeArt,{...ctx,shoe,leg,side,lift,tucked,skirt,tights,short,color:shoeC,trim:trimC,material:upperM,accent,sole});continue}
     add(shoe,box(),upperM,[0,.15+lift,.02],[.17,.115,.265],[],O);
     add(shoe,box(),sole,[0,.055+lift/2,.02],[.185,.06+lift/2,.285],[],O);
     add(shoe,box(),sole,[0,.12+lift,.215],[.15,.07,.08]);
@@ -409,13 +507,12 @@ function buildModel(look,{immersive=false}={}){
     :fem?[[0,-.4],[.25,-.4],[.3,-.37],[.31,-.28],[.285,-.12],[.275,-.02],[.295,.1],[.32,.2],[.29,.29],[.2,.36],[.1,.4],[0,.4]]
     :type!=='baloncesto'?[[0,-.4],[.3,-.4],[.36,-.385],[.372,-.33],[.4,-.27],[.412,-.05],[.4,.14],[.36,.27],[.26,.36],[.12,.4],[0,.4]]:[[0,-.4],[.27,-.4],[.33,-.37],[.35,-.2],[.345,.1],[.3,.27],[.2,.36],[.1,.4],[0,.4]];
   if(crop)add(up,lathe([[0,-.4],[.25,-.4],[.29,-.3],[.275,-.15],[.27,-.05],[.28,.04],[0,.04]]),skin,[0,.94,0],tscale,[],O);
-  const torso=add(up,lathe(profile),type==='plumas'?mat(main):mat(main,torsoTexture(type,main,trim,look.print,fem?{stretch:crop?3.8:cut?3.1:2.4,k:crop?.72:.9}:{})),[0,.94,0],tscale,[],O);
+  const torso=outfit?null:add(up,lathe(profile),type==='plumas'?mat(main):mat(main,torsoTexture(type,main,trim,look.print,fem?{stretch:crop?3.8:cut?3.1:2.4,k:crop?.72:.9}:{})),[0,.94,0],tscale,[],O);
   if(type==='plumas'){
     for(const y of fem?[.8,.94,1.07,1.2]:[.68,.84,1,1.16])add(up,ring(fem?.335:.37,fem?.058:.062),mat(brandKey&&y>1.1?trim:main),[0,y,0],[1.1,.82,1],[Math.PI/2,0,0],O);
     add(up,new THREE.BoxGeometry(.02,fem?.46:.6,.02),flat(INK),[0,fem?1:.92,fem?.318:.35]);
     if(brandKey)decal(up,brandKey,light(trim)?INK:PAPER,fem?[.17,1.17,.335]:[.2,1.15,.365],fem?.15:.17,[0,.5,0]);
   }
-  const arms=[];
   for(const side of [-1,1]){
     const arm=new THREE.Group(),fore=new THREE.Group();arm.position.set(side*(bare?(fem?.335:.385):fem?.355:.41),SHOULDER,0);arm.rotation.z=side*.34;fore.position.y=-ELBOW;fore.rotation.set(-.28,0,side*-.08);arm.add(fore);up.add(arm);
     const sleeveC=type==='universitaria'?trim:main,sleeve=type==='chandal'&&(!brandKey||brandKey==='adidas')?mat(main,sleeveTexture(main,brandKey?trim:PAPER,!!brandKey)):mat(sleeveC);
@@ -426,7 +523,7 @@ function buildModel(look,{immersive=false}={}){
       const cuff=type==='universitaria'?mat(null,stripes([trim,PAPER,trim,PAPER,trim])):mat(shade(sleeveC,.78));
       if(type!=='plumas')add(fore,new THREE.CylinderGeometry(.125*K,.118*K,.085,24),cuff,[0,-.12,0],[],[],O);
       else for(const [part,y] of [[arm,-.1],[arm,-.24],[fore,-.08]])add(part,ring(.135*K,.05),brandKey&&part===arm&&y>-.2?mat(trim):sleeve,[0,y,0],[1,1,1],[Math.PI/2,0,0],O);
-    }else if(!bare)add(arm,capsule(crop?.132:.165,crop?.07:.1),mat(main),[0,crop?-.07:-.09,0],[],[],O);
+    }else if(!bare&&!outfit)add(arm,capsule(crop?.132:.165,crop?.07:.1),mat(main),[0,crop?-.07:-.09,0],[],[],O);
     const hand=new THREE.Group();hand.position.y=-.2;hand.rotation.y=side*-.7;hand.scale.setScalar(K*1.15);fore.add(hand);
     drawHand(hand,side,skin,{immersive,bare:true});
     arms.push({arm,fore,hand,side});
@@ -440,8 +537,12 @@ function buildModel(look,{immersive=false}={}){
     if(type==='sudadera')for(const x of [-.075,.075])add(up,new THREE.CylinderGeometry(.014,.014,fem?.16:.2),white,[x,fem?1.1:1.08,fem?.295:.33]);
   }
   finish='';
+  // Punto de la superficie del torso a la altura y, girando a desde el pecho (0 = delante, π = espalda). out = cuánto se separa.
+  Object.assign(ctx,{profile,tscale,onTorso(a,y,out=1){const rows=ctx.profile,h=y-.94;let r=0;for(let i=1;i<rows.length;i++){const [r0,y0]=rows[i-1],[r1,y1]=rows[i];if(y1>y0&&h>=y0&&h<=y1)r=r0+(r1-r0)*(h-y0)/(y1-y0)}return [Math.sin(a)*r*ctx.tscale[0]*out,y,Math.cos(a)*r*ctx.tscale[2]*out]}});
+  if(outfit)attempt(outfit,ctx);
   // Collares: un aro inclinado que cae sobre el pecho. onChain da el punto del aro en el ángulo a (π/2 = delante y abajo).
   const chain=fem?{r:.2,z:.04}:{r:.25,z:.1},onChain=a=>[Math.cos(a)*chain.r,1.13+Math.sin(a)*chain.r*1.3*Math.cos(2.05),chain.z+Math.sin(a)*chain.r*1.3*Math.sin(2.05)];
+  Object.assign(ctx,{chain,onChain});
   if(has('cadena'))add(up,ring(chain.r,.022),gold,[0,1.13,chain.z],[1,1.3,1],[2.05,0,0]);
   if(has('colgante')){const [x,y,z]=onChain(Math.PI/2);add(up,ring(chain.r,.011),gold,[0,1.13,chain.z],[1,1.3,1],[2.05,0,0]);add(up,heart(),mat(CLOTH.rojo),[x,y-.01,z+.025],[.5,.5,1]).castShadow=false}
   if(has('perlas'))for(let i=0;i<22;i++)add(up,sphere(.03,12,8),white,onChain(i/22*Math.PI*2));
@@ -454,32 +555,33 @@ function buildModel(look,{immersive=false}={}){
     if(has('arosg'))add(head,ring(.09,.014),gold,[side*.665,-.25,-.02],[1,1,1],[0,Math.PI/2,0]);
     if(has('diamantes'))add(head,new THREE.OctahedronGeometry(.045),new THREE.MeshStandardMaterial({color:'#dff3ff',roughness:.1,metalness:.55}),[side*.66,-.17,-.02]);
   }
-  const eyes=[],lids=[],face=look.face,hidden=has('sol')||has('visor')||has('visor2')||has('corazon');
-  if(!hidden)for(const side of [-1,1]){
+  const face=look.face,hidden=has('sol')||has('visor')||has('visor2')||has('corazon')||added.some(piece=>piece.hides);
+  let lips=null,mouth=onHead(face==='chulo'?.06:0,-.27,1.012);ctx.hidden=hidden;
+  if(faceArt){ctx.mouth=mouth;attempt(faceArt,ctx);({lips,mouth}=ctx)}
+  if(!hidden&&!faceArt)for(const side of [-1,1]){
     const eye=add(head,sphere(fem?.074:.07),ink,onHead(side*.215,-.04,1.004),[1,1.55,.4]);eye.castShadow=false;eye.userData.x=eye.position.x;eye.userData.y=eye.position.y;eyes.push(eye);
     add(eye,sphere(.024),flat(PAPER),[side*-.012,.022,.06],[1,.65,1]).castShadow=false;
     if(fem)for(const [dx,dy,rz] of [[.062,.1,.75],[.09,.062,1.15]])add(head,capsule(.011,.045),ink,onHead(side*(.215+dx),-.04+dy,1.012),[1,1,.6],[0,0,-side*rz]).castShadow=false;
     if(face!=='feliz'){const lid=add(head,sphere(),skin,onHead(side*.215,.055,1.02),[.095,.075,.04],[0,0,side*(face==='serio'?.32:.16)]);lid.castShadow=false;lids.push(lid)}
   }
-  for(const side of [-1,1]){
+  if(!faceArt)for(const side of [-1,1]){
     const brow=add(head,capsule(fem?.015:.02,.12),flat(shade(hairC,.6)),onHead(side*.215,face==='feliz'?.2:.15,1.02),[1,1,.6],[0,0,Math.PI/2+side*(face==='feliz'?-.12:face==='serio'?.38:.24)]);brow.castShadow=false;
     if(fem&&face==='feliz')add(head,new THREE.CircleGeometry(.075,20),flat('#ff7aa8',.38),onHead(side*.37,-.2,1.025),[1,.7,1],[0,side*.55,0]).castShadow=false;
   }
-  const mouth=onHead(face==='chulo'?.06:0,-.27,1.012);
   if(face==='serio')add(head,capsule(.016,.13),ink,mouth,[1,1,.6],[0,0,Math.PI/2+.04]).castShadow=false;
-  let lips=null;
-  if(face!=='serio'){lips=add(head,ring(.09,.017,Math.PI*(face==='chulo'?.62:1)),ink,mouth,[1,1,1],[.38,0,Math.PI+(face==='chulo'?.5:0)]);lips.castShadow=false;lips.userData={y:lips.position.y,rz:lips.rotation.z,frown:face==='chulo'?.6:0}}
+  if(face!=='serio'&&!faceArt){lips=add(head,ring(.09,.017,Math.PI*(face==='chulo'?.62:1)),ink,mouth,[1,1,1],[.38,0,Math.PI+(face==='chulo'?.5:0)]);lips.castShadow=false;lips.userData={y:lips.position.y,rz:lips.rotation.z,frown:face==='chulo'?.6:0}}
   // Boca abierta de grito o de risa: un óvalo de tinta que tapa la boca normal mientras dura (canal «open»).
   const shout=add(head,sphere(.052),ink,[mouth[0],mouth[1]-.012,mouth[2]+.004],[1,1.2,.3]);shout.castShadow=false;shout.visible=false;
-  if(has('oro')&&face!=='serio')add(head,new THREE.BoxGeometry(.035,.04,.02),gold,[mouth[0]+.03,mouth[1]-.045,mouth[2]+.004],[],[.38,0,0]);
+  const tooth=faceArt?ctx.tooth:face!=='serio'&&[mouth[0]+.03,mouth[1]-.045,mouth[2]+.004];
+  if(has('oro')&&tooth)add(head,new THREE.BoxGeometry(.035,.04,.02),gold,tooth,[],[.38,0,0]);
   if(has('visor')||has('visor2')){
     const frame=flat(INK),[lens,band]=has('visor')?['#ff6548','#ffc93c']:['#ff9dbd','#cdbcff'];add(head,new THREE.BoxGeometry(.6,.03,.035),frame,[0,.035,.6]);add(head,new THREE.BoxGeometry(.58,.14,.02),flat(lens),[0,-.045,.6]);add(head,new THREE.BoxGeometry(.5,.035,.012),flat(band),[0,-.005,.612]);
     add(head,new THREE.BoxGeometry(.07,.05,.03),frame,[0,-.115,.6]);for(const side of [-1,1])add(head,new THREE.BoxGeometry(.035,.05,.5),frame,[side*.31,-.01,.36],[],[0,side*-.3,0]);
   }
   if(has('aviador')||has('redondas')){
     const tall=has('aviador')?1.12:1;
-    for(const side of [-1,1]){add(head,new THREE.CircleGeometry(.125,28),flat('#2f3a4a',.72),[side*.2,-.05,.606],[1,tall,1]).castShadow=false;add(head,ring(.125,.012),gold,[side*.2,-.05,.608],[1,tall,1]);add(head,new THREE.BoxGeometry(.016,.016,.46),gold,[side*.35,-.01,.38],[],[0,side*-.28,0])}
-    if(has('aviador')){add(head,new THREE.BoxGeometry(.16,.014,.014),gold,[0,.02,.615]);add(head,new THREE.BoxGeometry(.1,.014,.014),gold,[0,-.03,.615])}else add(head,new THREE.BoxGeometry(.1,.014,.014),gold,[0,-.02,.615]);
+    for(const side of [-1,1]){add(head,new THREE.CircleGeometry(.125,28),flat('#2f3a4a',.72),[side*.2,-.05,.647],[1,tall,1]).castShadow=false;add(head,ring(.125,.012),gold,[side*.2,-.05,.649],[1,tall,1]);add(head,new THREE.BoxGeometry(.016,.016,.46),gold,[side*.37,-.01,.421],[],[0,side*-.28,0])}
+    if(has('aviador')){add(head,new THREE.BoxGeometry(.16,.014,.014),gold,[0,.02,.649]);add(head,new THREE.BoxGeometry(.16,.014,.014),gold,[0,-.03,.649])}else add(head,new THREE.BoxGeometry(.16,.014,.014),gold,[0,-.02,.649]);
   }
   if(has('sol')){
     const frame=flat(INK);add(head,new THREE.BoxGeometry(.56,.105,.03),frame,[0,-.03,.595]);
@@ -504,25 +606,42 @@ function buildModel(look,{immersive=false}={}){
 
   // Pelo: una capa sobre el cráneo y, encima, los mechones de cada peinado. Con gorro solo asoma lo que cabe.
   // sway = lo que cuelga (melena, coletas, trenzas): al animar se balancea con retardo respecto a la cabeza.
-  const hat=look.hat,hair=look.hair,hooded=hat==='capucha',covered=!!hat&&!['capucha','corona','aureola','atomo','lazo','diadema','tiara'].includes(hat),F=fem?FEM_HAIR[hair]:null,sway=[];
+  // Un traje puede traer su gorro (hat: 'cubre' = tapa el pelo, 'encima' = no lo tapa, 'capucha'); si el jugador lleva otro, manda el suyo.
+  const hat=look.hat,ownHat=!hat&&outfit?.hat||'',hair=look.hair,hooded=hat==='capucha'||ownHat==='capucha',covered=ownHat==='cubre'||(!!hat&&!['capucha','corona','aureola','atomo','lazo','diadema','tiara'].includes(hat)),F=fem?FEM_HAIR[hair]:null;
   const scalp=(front=.34,back=.8,grow=1.045)=>add(head,hairCap(front,back),hairM,[],[HEAD.a*grow,HEAD.b*grow,HEAD.c*grow],[],.02);
   const spike=(x,y,z,rx,rz,size=1)=>add(head,new THREE.ConeGeometry(.1*size,.3*size,8),hairM,[x,y,z],[1,1,.7],[rx,0,rz],.05);
   // Flequillo de cortina: dos mechones pegados a la frente, dentro de la silueta de la cabeza (antes sobresalían como dos
   // cojines por encima y por los lados y dejaban ver el cráneo entre ellos).
-  const curtain=low=>{for(const side of [-1,1]){const y=low?.21:.31,[x,,z]=onHead(side*.25,y,1.04);add(head,box(3),hairM,[x,y,z],[.27,.11,.065],[.32,side*.32,side*-.5],O)}};
+  // Bajo la visera, recoge solo la raíz del flequillo y la parte alta de la melena.
+  const ajustarPelo=['plana','atras','ladeada','pescador','gorro'].includes(hat);
+  const melena=()=>{
+    const geo=shell(2.8,Math.PI/2+.8,Math.PI*2-1.6,Math.PI*.27,Math.PI*.5);
+    if(ajustarPelo){
+      const p=geo.attributes.position;
+      for(let i=0;i<p.count;i++){
+        const k=1-.105*glide(p.getY(i),-.09,.29);
+        p.setXYZ(i,p.getX(i)*k,p.getY(i),p.getZ(i)*k);
+      }
+      geo.computeVertexNormals();
+    }
+    return geo;
+  };
+  const curtain=low=>{for(const side of [-1,1]){const y=low?.21:.31,[x,,z]=onHead(side*.25,y,1.04);add(head,box(3),hairM,[x,y,ajustarPelo?z-.062:z],[.27,.11,.065],ajustarPelo?[-.48,side*.32,side*-.4]:[.32,side*.32,side*-.5],O)}};
   const dangle=(x,y,z)=>{const group=new THREE.Group();group.position.set(x,y,z);head.add(group);sway.push(group);return group};
-  if(F){if(!F.bald){
+  Object.assign(ctx,{hat,ownHat,covered,hooded,scalp,spike,curtain,dangle});
+  if(hairArt)attempt(hairArt,ctx);
+  else if(F){if(!F.bald){
     const low=covered||hooded;scalp();
     if(F.fringe==='cortina')curtain(low);
     if(F.fringe==='recto')add(head,box(3),hairM,[0,low?.2:.3,.5],[.5,.15,.11],[.16,0,0],O);
-    if(F.fringe==='lado'){add(head,box(3),hairM,[.1,low?.2:.32,.5],[.46,.15,.11],[.14,.12,-.3],O);add(head,box(3),hairM,[-.42,low?.15:.24,.4],[.16,.12,.1],[.1,-.5,.5],O)}
+    if(F.fringe==='lado'){add(head,box(3),hairM,[.1,low?.2:.32,.5],[.46,.15,.11],[ajustarPelo?-.32:.14,.12,-.3],O);add(head,box(3),hairM,[-.42,low?.15:.24,.4],[.16,.12,.1],[.1,-.5,.5],O)}
     if(!hooded){
-      if(F.skirt)add(head,shell(2.8,Math.PI/2+.8,Math.PI*2-1.6,Math.PI*.27,Math.PI*.5),hairM,[0,.02,-.03],[HEAD.a*1.13,HEAD.b*1.1,HEAD.c*1.1],[],.02).material.side=THREE.DoubleSide;
+      if(F.skirt)add(head,melena(),hairM,[0,.02,-.03],[HEAD.a*1.13,HEAD.b*1.1,HEAD.c*1.1],[],.02).material.side=THREE.DoubleSide;
       if(F.back)add(dangle(0,-.1,-.42),box(3),hairM,[0,.05-F.back,0],[.52,F.back,.2],[.1,0,0],O);
       if(F.sides)for(const side of [-1,1])add(dangle(side*.62,-.2,-.1),capsule(.1,F.sides),hairM,[0,-.1-F.sides/2,0],[.8,1,1.2],[0,0,side*-.06],.06);
       if(F.curls)for(let i=0;i<9;i++){const a=Math.PI*i/8;add(head,sphere(.17),hairM,[Math.cos(a)*.66,-.62-(i%2)*.1,-Math.sin(a)*.5-.05],[],[],.06)}
       if(F.nape)add(head,box(3),hairM,[0,-.3,-.45],[.42,.2,.16],[.2,0,0],O);
-      if(F.pony){const tail=dangle(0,covered?.05:.42,-.6);add(tail,sphere(.14),hairM,[],[],[],.06);add(tail,capsule(.11,.5),hairM,[0,-.36,-.03],[1,1,.8],[.07,0,0],.06)}
+      if(F.pony){const tail=dangle(0,covered?-.15:.42,covered?-.64:-.6);add(tail,sphere(.14),hairM,[],[],[],.06);add(tail,capsule(.11,.5),hairM,[0,-.36,-.03],[1,1,.8],[.07,0,0],.06)}
       if(F.tails)for(const side of [-1,1]){const tail=dangle(side*.62,covered?0:.22,-.12);add(tail,sphere(.12),hairM,[],[],[],.06);add(tail,capsule(.105,.45),hairM,[side*.07,-.36,0],[1,1,.85],[0,0,side*.16],.06)}
       if(F.braids)for(const side of F.braids===2?[-1,1]:[1]){const braid=dangle(side*.5,-.28,F.braids===2?-.15:-.05),fwd=F.braids===2?.03:.05;for(let i=0;i<9;i++)add(braid,sphere(.095-i*.005),hairM,[side*i*.012,-i*.125,i*fwd],[],[],.06);add(braid,sphere(.05),mat(CLOTH.coral),[side*.1,-1.07,9*fwd])}
       if(F.box)for(let i=0;i<13;i++){const a=Math.PI*i/12,length=.75+((i*7)%3)*.1;add(head,capsule(.05,length),hairM,[Math.cos(a)*.63,-.08-length/2,-Math.sin(a)*.57-.03],[],[0,0,Math.cos(a)*.08],.07)}
@@ -538,10 +657,10 @@ function buildModel(look,{immersive=false}={}){
     else scalp();
     if(!hooded){
       if(hair==='mullet')add(head,box(3),hairM,[0,-.36,-.42],[.46,.34,.2],[.25,0,0],O);
-      if(hair==='coleta'){const tail=dangle(0,.28,-.62);add(tail,sphere(.13),hairM,[],[],[],.06);add(tail,capsule(.095,.34),hairM,[0,-.27,-.03],[1,1,.8],[.08,0,0],.06)}
+      if(hair==='coleta'){const tail=dangle(0,covered?-.15:.28,covered?-.65:-.62);add(tail,sphere(.13),hairM,[],[],[],.06);add(tail,capsule(.095,.34),hairM,[0,-.27,-.03],[1,1,.8],[.08,0,0],.06)}
       // Melena: una falda de pelo abierta por delante, de las sienes a la mandíbula (o hasta los hombros si es larga).
       if(hair==='melena'||hair==='largo'){
-        add(head,shell(2.8,Math.PI/2+.8,Math.PI*2-1.6,Math.PI*.27,Math.PI*.5),hairM,[0,.02,-.03],[HEAD.a*1.13,HEAD.b*1.1,HEAD.c*1.1],[],.02).material.side=THREE.DoubleSide;
+        add(head,melena(),hairM,[0,.02,-.03],[HEAD.a*1.13,HEAD.b*1.1,HEAD.c*1.1],[],.02).material.side=THREE.DoubleSide;
         if(hair==='largo'){add(head,box(3),hairM,[0,-.5,-.42],[.52,.5,.2],[.12,0,0],O);for(const side of [-1,1])add(head,capsule(.1,.42),hairM,[side*.62,-.5,-.12],[.8,1,1.2],[0,0,side*-.06],.06)}
       }
       if(hair==='trenzas')for(const side of [-1,1])for(let i=0;i<6;i++)add(head,sphere(.085-i*.006),hairM,[side*(.5+i*.012),-.3-i*.13,-.3+i*.012],[],[],.06);
@@ -566,12 +685,14 @@ function buildModel(look,{immersive=false}={}){
     const cap=new THREE.Group(),hatC=tint(CLOTH[look.hatColor]||INK,'hatFinish'),hatTrim=tint(CLOTH[look.hatTrim]||trim,'hatFinish',.6),color=mat(hatC),dark=mat(shade(hatC,.72));head.add(cap);
     if(['plana','atras','ladeada'].includes(hat)){
       cap.rotation.set(-.14,hat==='atras'?Math.PI:hat==='ladeada'?-.7:0,hat==='ladeada'?.1:0);
-      add(cap,shell(3.2,0,Math.PI*2,0,Math.PI*.5),color,[0,.14,0],[.69,.6,.66],[],.025);
-      add(cap,shell(3.2,Math.PI/2-.62,1.24,.12,Math.PI/2-.12),mat(hatTrim),[0,.14,0],[.7,.608,.67]);
-      add(cap,new THREE.CylinderGeometry(.5,.5,.045,36,1,false,-Math.PI/2,Math.PI),dark,[0,.16,.5],[1.02,1,.86],[.06,0,0],.03);
+      // Ladeada: giran la visera y el dibujo, no la copa, que sigue a la cabeza. Girada, dejaba fuera las esquinas.
+      const lado=hat==='ladeada'?.7:0,fuera=lado?.09:0;
+      add(cap,shell(3.2,0,Math.PI*2,0,Math.PI*.5),color,[0,.14,0],[.69,.6,.66],[0,lado,0],.025);
+      add(cap,shell(3.2,Math.PI/2-.62-lado,1.24,.12,Math.PI/2-.12),mat(hatTrim),[0,.14,0],[.7,.608,.67],[0,lado,0]);
+      add(cap,new THREE.CylinderGeometry(.5,.5,.045,36,1,false,-Math.PI/2,Math.PI),dark,[0,.16,.5+fuera],[1.02,1,.86],[.06,0,0],.03);
       add(cap,sphere(.05),dark,[0,.745,0]);
-      add(cap,new THREE.PlaneGeometry(.3,.3),new THREE.MeshBasicMaterial({map:look.hatBrand?logoTexture(look.hatBrand,light(hatTrim)?INK:PAPER):capLogo(PAPER,INK),transparent:true}),[0,.42,.665],[look.hatBrand?1.15:1,look.hatBrand?1.15:1,1],[-.2,0,0]).castShadow=false;
-      add(cap,new THREE.CircleGeometry(.07,20),flat(GOLD),[.24,.188,.75],[],[-Math.PI/2+.06,0,0]).castShadow=false;
+      add(cap,new THREE.PlaneGeometry(.3,.3),new THREE.MeshBasicMaterial({map:look.hatBrand?logoTexture(look.hatBrand,light(hatTrim)?INK:PAPER):capLogo(PAPER,INK),transparent:true}),[0,.42,.665+fuera],[look.hatBrand?1.15:1,look.hatBrand?1.15:1,1],[-.2,0,0]).castShadow=false;
+      add(cap,new THREE.CircleGeometry(.07,20),flat(GOLD),[.24,.188,.75+fuera],[],[-Math.PI/2+.06,0,0]).castShadow=false;
     }
     if(hat==='gorro'){cap.rotation.x=-.3;add(cap,shell(3,0,Math.PI*2,0,Math.PI*.5),color,[0,.12,0],[.685,.66,.655],[],.025);add(cap,ring(.63,.085),dark,[0,.16,0],[1.07,1.02,1],[Math.PI/2,0,0],.03);add(cap,sphere(),color,[0,.66,-.2],[.26,.18,.26],[.5,0,0],O);if(look.hatBrand)decal(cap,look.hatBrand,light(shade(hatC,.72))?INK:PAPER,[0,.16,.75],.2)}
     if(hat==='pescador'){cap.rotation.x=-.16;add(cap,shell(3.4,0,Math.PI*2,0,Math.PI*.5),color,[0,.2,0],[.67,.5,.64],[],.025);add(cap,new THREE.CylinderGeometry(.66,.95,.2,40,1,true),color,[0,.2,0]).material.side=THREE.DoubleSide;add(cap,ring(.675,.03),mat(hatTrim),[0,.3,0],[1,.97,1],[Math.PI/2,0,0]);if(look.hatBrand)decal(cap,look.hatBrand,light(hatC)?INK:PAPER,[0,.45,.66],.2,[-.12,0,0])}
@@ -598,8 +719,10 @@ function buildModel(look,{immersive=false}={}){
     for(let i=-2;i<=2;i++){const a=i*.24,h=.2-Math.abs(i)*.05;add(tiara,new THREE.ConeGeometry(.055,h,4),gold,[Math.sin(a)*.42,.04+h/2,Math.cos(a)*.42])}
     add(tiara,sphere(.04),mat(CLOTH.rosa),[0,.27,.42]);
   }
-  finish=look.topFinish||'';
-  if(hooded){
+  if(ownHat)attempt(outfit,ctx,'drawHat');
+  finish=outfit?'':look.topFinish||'';
+  if(hat==='capucha'){
+    const main=outfit?outfit.hood||look.wear?.[0]||PAPER:tint(CLOTH[look.topColor]||PAPER,'topFinish');
     add(head,shell(2.8,Math.PI/2+.85,Math.PI*2-1.7,0,Math.PI*.78),mat(shade(main,.92)),[0,.03,-.04],[HEAD.a*1.2,HEAD.b*1.2,HEAD.c*1.16]).material.side=THREE.DoubleSide;
     add(head,ring(.62,.05,Math.PI*1.25),mat(shade(main,.75)),[0,.03,.33],[1.05,1.05,1],[0,0,-Math.PI*.125]);
   }
@@ -608,7 +731,11 @@ function buildModel(look,{immersive=false}={}){
     const alt=has('cascos2');add(head,ring(.7,.04,Math.PI),mat(alt?PAPER:INK),[0,0,-.02],[1,1.03,1],[],.06);
     for(const side of [-1,1])add(head,box(3),mat(alt?CLOTH.lila:CLOTH.coral),[side*.7,-.06,-.02],[.08,.2,.17],[],O);
   }
-  return {group:model,parts:{body,upper,torso,neck,head,arms,legs,feet,eyes,lids,lips,shout,sway},base:lift,fem};
+  for(const piece of added)attempt(piece,ctx);
+  if(skinArt)attempt(skinArt,ctx);
+  if(skinArt?.tint)tintMeshes(model,'piel',skinArt.tint);
+  if(hairTint?.tint)tintMeshes(model,'pelo',hairTint.tint);
+  return {group:model,parts:{body,upper,torso:torso||ctx.torso||new THREE.Group(),neck,head,arms,legs,feet,eyes,lids,lips,shout,sway,back},base:lift,fem};
 }
 
 // ---------- Motor: un solo contexto 3D que dibuja cada avatar y lo copia a su lienzo
@@ -617,7 +744,7 @@ const SCALE=Math.min(window.devicePixelRatio||1,2),TURN=-.3,reduced=window.match
 // shoes se ve de lado, para que se vea el logotipo (la puntera queda a la izquierda, por eso se desplaza). Todos dejan margen
 // para el pelo más alto (afro, moño, corona), los saltos y la sombra, que no deben cortarse con el borde del lienzo.
 // home: el disco de cobre de la portada se dibuja en CSS (.portal-disc) sobre este encuadre; floor recorta la sombra a ese disco.
-const VIEWS={full:{ratio:2/3,frame:3.45,width:2.3,target:1.55},bust:{ratio:1,frame:2.2,target:2},legs:{ratio:1,frame:1.5,target:.46},shoes:{ratio:1,frame:1.05,target:.24,x:-.08},torso:{ratio:1,frame:1.75,target:1},stage:{ratio:1,frame:3.5,target:1.58},flight:{ratio:1,frame:4.4,target:1.15,shadow:false},home:{ratio:1,frame:3.45,width:3.6,target:1.5,floor:.14}};
+const VIEWS={full:{ratio:2/3,frame:3.45,width:2.3,target:1.55},bust:{ratio:1,frame:2.2,target:2},legs:{ratio:1,frame:1.5,target:.46},shoes:{ratio:1,frame:1.05,target:.24,x:-.08,turn:-1.05},face:{ratio:1,frame:1.72,target:1.87},ear:{ratio:1,frame:1.5,target:1.78,turn:-.95},back:{ratio:1,frame:2.7,target:1.25,turn:Math.PI-.5},hand:{ratio:1,frame:1.15,target:.86,x:.42,turn:-.2},torso:{ratio:1,frame:1.75,target:1},stage:{ratio:1,frame:3.5,target:1.58},flight:{ratio:1,frame:4.4,target:1.15,shadow:false},home:{ratio:1,frame:3.45,width:3.6,target:1.5,floor:.14}};
 const TAN=Math.tan(THREE.MathUtils.degToRad(13.5));
 function renderAvatarFrame(context,width,height,viewCamera){
   renderer.setViewport(0,0,width,height);renderer.setScissor(0,0,width,height);renderer.clear();renderer.render(scene,viewCamera);
@@ -636,7 +763,31 @@ function shoot(context,width,height,entry,mode,turn,climbPose){
   scene.remove(entry.group);floor.visible=true;
 }
 
+// Al destruir el último material de un tipo se borraba también su programa de la tarjeta gráfica, y la carta siguiente tenía que
+// compilarlo otra vez (hasta medio segundo por categoría en un móvil). Son pocos y siempre los mismos: se apuntan una vez más y se quedan.
+const keptPrograms=new WeakSet();
+const keepPrograms=()=>{for(const program of renderer.info.programs)if(!keptPrograms.has(program)){keptPrograms.add(program);program.usedTimes++}};
+// Al abrir el armario o el Salón se piden ya, de uno en uno y sin esperar por ellos, los tipos de material que usan las piezas: si no, la
+// primera skin o el primer traje paraba la pantalla mientras se compilaban.
+let warmed=false;
+function warm(){
+  if(warmed)return;warmed=true;
+  const list=[],shape=new THREE.BufferGeometry().copy(new THREE.PlaneGeometry(.01,.01)),map=paint(()=>{},4);
+  shape.setAttribute('color',new THREE.BufferAttribute(new Float32Array(12).fill(1),3));
+  for(const side of [THREE.FrontSide,THREE.DoubleSide])for(const picture of [null,map]){
+    list.push(()=>mat('#fff',picture),()=>metal('#fff','cr',picture),()=>flat('#fff'),()=>flat('#fff',.5));
+    const last=list.splice(-4);for(const make of last)list.push(()=>{const one=make();one.side=side;if(picture)one.map=picture;return one});
+  }
+  list.push(()=>tinted(),()=>tinted(metal('#fff')),()=>tinted(flat('#fff')));
+  const next=()=>{
+    const make=list.shift();if(!make){shape.dispose();map.dispose();return}
+    const mesh=new THREE.Mesh(shape,make());
+    renderer.compileAsync(mesh,camera,scene).then(()=>{keepPrograms();mesh.material.dispose();setTimeout(next)},()=>{});
+  };
+  next();
+}
 function dispose(entry){
+  keepPrograms();
   const geometry=new Set(),materials=new Set();
   entry.group.traverse(part=>{
     if(part.geometry)geometry.add(part.geometry);
@@ -753,12 +904,15 @@ const sizeOf=(el,mode)=>{const view=VIEWS[mode]||VIEWS.full,pixel=+el.dataset.pi
   if(pixel>0){const w=Math.max(24,Math.min(BUF_W,Math.round(el.clientWidth/pixel)));return [w,Math.round(w/view.ratio)]}
   const width=Math.min(BUF_W,Math.ceil(el.clientWidth*SCALE/16)*16,Math.floor(BUF_H*view.ratio));return [width,Math.round(width/view.ratio)]};
 // Imágenes fijas (marcador, avisos, tienda): se dibujan una vez y se guardan.
-const shots=new Map(),shotId=(look,mode,width)=>mode+width+JSON.stringify(look);
-function snapshot(look,mode,width,height){
-  const id=shotId(look,mode,width);let canvas=shots.get(id);
+// gesture = el gesto que está haciendo, en su momento más claro (cartas de Celebraciones y Emotes).
+const shots=new Map(),shotId=(look,mode,width,turn='',gesture='')=>mode+width+turn+gesture+JSON.stringify(look);
+function snapshot(look,mode,width,height,turn,gesture){
+  const id=shotId(look,mode,width,turn,gesture);let canvas=shots.get(id);
   if(!canvas){
     canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
-    const entry=buildModel(look);shoot(canvas.getContext('2d'),width,height,entry,mode,mode==='shoes'?-1.05:TURN);dispose(entry);
+    const entry=buildModel(look),context=canvas.getContext('2d'),facing=turn??VIEWS[mode]?.turn??TURN,item=CLIPS[gesture]&&strike(entry,gesture,facing);
+    shoot(context,width,height,entry,mode,facing);if(item){item.context=context;effects(item,width,height,0)}
+    dispose(entry);
     if(shots.size>400)shots.delete(shots.keys().next().value);shots.set(id,canvas);
   }
   return canvas;
@@ -816,7 +970,16 @@ function neutralPose(item,t){
     hx:sad*.3+d(.45,3,.04),hy:d(.36,1,sad?.05:.15),hz:-lean*.05-.02+d(.3,7,.03),
     aS:.02+d(.6,11,.05),aO:.34-sad*.1+br*.012,aE:-.28+sad*.1+br*.02,aI:-.08,aY:br*.006-sad*.02,
     bS:.02+d(.55,12,.05),bO:.34-sad*.1+br*.012,bE:-.28+sad*.1-br*.015,bI:-.08,bY:br*.006-sad*.02,
-    fa:0,fb:0,eye:d(.8,13,.5),eyeY:0,lid:sad*.3,la:0,lb:0,oa:0,ob:0,sq:0,zm:0,hd:0,open:0,stars:0,tears:0,bolts:0,rage:0,dust:0,dustX:0,dustY:0};
+    fa:0,fb:0,eye:d(.8,13,.5),eyeY:0,lid:sad*.3,la:0,lb:0,oa:0,ob:0,sq:0,zm:0,hd:0,open:0,stars:0,tears:0,bolts:0,rage:0,dust:0,dustX:0,dustY:0,...STILL_FX};
+}
+// Adornos que añade la ampliación del armario (learn): cada uno tiene su canal, que en reposo vale 0.
+const FX=[],STILL_FX={};
+// Objeto que acompaña a un gesto (clip.prop): se monta al empezar y se quita al acabar o si otro gesto lo corta.
+function syncProp(item){
+  const clip=item.clip?.prop?item.clip:null;if((item.propOf||null)===clip)return;
+  if(item.prop){item.prop.removeFromParent();dispose({group:item.prop});item.prop=null}
+  item.propOf=clip;
+  if(clip)try{item.prop=clip.prop(item.entry.parts,item.entry)||null}catch(error){console.error('Armario: el objeto de un gesto no se ha podido dibujar',error)}
 }
 // Gestos. d = duración en segundos; f(u, t, item) = lo que suma a la postura base (u va de 0 a 1).
 const CLIPS={
@@ -972,13 +1135,17 @@ const CLIPS={
   // Correr en el sitio: bota sobre los pies alternos con los brazos bombeando.
   correr:{d:3.4,f:(u,t)=>{const k=hold(u,.1,.9),w=t*9.5,s=Math.sin(w);return {py:-Math.abs(s)*.035*k,air:Math.max(0,Math.cos(w*2))*.025*k,fa:Math.max(0,s)*.6*k,fb:Math.max(0,-s)*.6*k,aS:s*.6*k,bS:-s*.6*k,...both({E:-1.35*k,O:.2*k}),sx:.05*k,hx:-.03*k,px:s*.015*k}}}
 };
-const DANCES=['robot','aspersor','disco','twist','balanceo','dab','correr'];
 // Lo que puede salir al tocarlo: el «¡Ay!» de siempre, los golpes cortos y los largos (más probables cuanto más se insiste).
 const POKES=['ay','ay2'],GAGS=['cojo','trompo','gelatina','tortuga','karate','calambre','cosquillas','matrix'],BIG=['voltereta','culetazo','cohete','berrinche','llorera','tronco','desinflar'];
-const IDLE=['mirar','peso','estirar','rascar','jarras','botar','pie','hombros','bailar','cuello','pensar','mirar','peso','robot','twist','balanceo'];
-const POOL={still:[],cheer:['salto','puno','giro','bailar',...DANCES],sad:['suspiro','negar','pie'],meh:['hombros','rascar','negar','suspiro'],nervous:['mirar','temblor','mirar','botar'],wait:[],ko:['espasmo']},FIRST={wave:['saludo','saludo2'],cheer:['salto','puno'],hurt:['golpe','tambaleo']};
+// Aquí solo entran gestos de serie: los que se compran (decisión 0147) no salen solos.
+const IDLE=['mirar','peso','estirar','rascar','jarras','botar','pie','hombros','bailar','cuello','pensar','mirar','peso'];
+const POOL={still:[],cheer:['salto','puno','giro','bailar'],sad:['suspiro','negar','pie'],meh:['hombros','rascar','negar','suspiro'],nervous:['mirar','temblor','mirar','botar'],wait:[],ko:['espasmo']},FIRST={wave:['saludo','saludo2'],cheer:['salto','puno'],hurt:['golpe','tambaleo']};
 const any=list=>list[Math.random()*list.length|0];
-function play(item,name,t){const clip=CLIPS[name];if(!clip)return;item.clip=clip;item.clipAt=t;item.lastClip=name;if(clip.start)clip.start(item)}
+function play(item,name,t){
+  const clip=CLIPS[name];item.asked=name;
+  // Un gesto de la ampliación que aún no ha llegado: se hace en cuanto cargue, si no se ha pedido otro entretanto.
+  if(!clip){if(!drawn.celebraciones||!drawn.emotes)load(['celebraciones','emotes']).then(()=>{if(CLIPS[name]&&item.asked===name)play(item,name,(performance.now()-item.born)/1000)});return}
+  item.clip=clip;item.clipAt=t;item.lastClip=name;if(clip.start)clip.start(item)}
 function nextClip(item,t){let pool=item.quiet?[]:item.repeat?[item.repeat]:POOL[item.mood]||(item.data.emote==='wave'?[...IDLE,'saludo','saludo2']:IDLE);if(attentive(item)&&!item.repeat)pool=pool.filter(name=>name!=='mirar'&&name!=='pensar')||pool;if(!pool.length){item.wait=t+1;return}let name=any(pool);while(pool.length>1&&name===item.lastClip)name=any(pool);play(item,name,t)}
 // Cambia el estado de un avatar animado desde fuera (reactions.js): mood = cómo se queda; clip = gesto que hace ahora;
 // then = estado al que pasa cuando el gesto termina.
@@ -1022,6 +1189,11 @@ function gaze(item,P,dt){
   // Los ojos apuntan del todo, también lo que la cabeza aún no ha girado.
   P.eye+=(clamp((yaw-look.y*headYaw*head)*2.4+look.y*.4,-2,2)-P.eye)*eyes;P.eyeY+=(clamp(-pitch*2.6,-1.4,1.4)-P.eyeY)*eyes;
 }
+// Coloca a un personaje recién construido en el momento más claro de un gesto, sin animarlo.
+function strike(entry,name,turn){
+  const clip=CLIPS[name],item={entry,data:{},turn,spin:0,dragging:false,born:0,last:0,home:false,after:null,seed:1,lean:1,mood:'',clip,clipAt:0,lastClip:name,wait:Infinity,quiet:true,repeat:'',blinkAt:Infinity,blinkFrom:-9};
+  clip.start?.(item);animate(item,clip.d*(clip.still??.5)*1000);return item;
+}
 function animate(item,now){
   const R=item.entry.parts,t=(now-item.born)/1000,dt=Math.min(.1,Math.max(0,(now-item.last)/1000));item.last=now;
   if(!item.dragging){item.turn+=item.spin;item.spin*=.92}
@@ -1031,8 +1203,8 @@ function animate(item,now){
     // Parpadeo a intervalos irregulares; de vez en cuando, doble.
     if(t>=item.blinkAt){item.blinkFrom=t;item.blinkAt=t+(Math.random()<.18?.3:1.8+Math.random()*4.2)}
   }
-  const P=basePose(item,t);
-  if(item.clip){const extra=item.clip.f(Math.max(0,(t-item.clipAt)/item.clip.d),t,item);for(const key in extra)P[key]+=extra[key]}
+  const P=basePose(item,t);syncProp(item);
+  if(item.clip){const extra=item.clip.f(Math.max(0,(t-item.clipAt)/item.clip.d),t,item);for(const key in extra)P[key]=(P[key]||0)+extra[key]}
   gaze(item,P,dt);
   const cur=item.pose||(item.pose={...P});
   for(const key of KEYS)cur[key]+=(P[key]-cur[key])*(1-Math.exp(-dt*(RATE[key]||18)));
@@ -1041,7 +1213,7 @@ function animate(item,now){
   const whole=item.entry.group;whole.rotation.order='ZYX';whole.rotation.z=cur.fall;whole.position.set(cur.gx,cur.gy,0);
   // Aplastarse y estirarse conservando el volumen (lo que pierde de alto lo gana de ancho), y tamaño del personaje entero.
   const size=Math.max(.05,1+cur.zm),girth=size*(1+cur.sq*.5);whole.scale.set(girth,size*(1-cur.sq),girth);
-  R.upper.rotation.set(cur.sx,cur.sy,cur.sz);R.torso.scale.y=1+P.br*.012;
+  R.upper.rotation.set(cur.sx,cur.sy,cur.sz);R.torso.scale.y=(R.torso.userData.tall??=R.torso.scale.y)*(1+P.br*.012);
   R.neck.position.x=0;R.neck.position.y=NECK+P.br*.007-cur.hd;R.neck.rotation.set(cur.hx,cur.hy,cur.hz);
   R.arms.forEach(({arm,fore,side},i)=>{const p=i?'b':'a';arm.position.y=SHOULDER+P.br*.008+cur[p+'Y'];arm.rotation.set(cur[p+'S'],0,side*cur[p+'O']);fore.rotation.set(cur[p+'E'],0,side*cur[p+'I'])});
   // Los pies se quedan en el suelo: la pierna se inclina y se encoge para seguir a la cadera. En el aire, las punteras caen.
@@ -1253,6 +1425,8 @@ function loop(now){
 function addJetpack(entry){
   const R=entry.parts,host=R.torso?.parent||R.upper||R.body;
   if(!host||entry.jetpack)return;
+  // Alas, capas y mochilas dejan su sitio a los propulsores.
+  if(R.back)R.back.visible=false;
   const steel=mat('#cfd6de'),dark=mat('#394156'),red=mat('#d8544a'),O=.03,front=entry.fem?.25:.31;
   const pack=new THREE.Group();pack.position.set(0,1,-.42);host.add(pack);
   add(pack,box(4),dark,[0,0,.06],[.3,.32,.08],[],O);
@@ -1404,7 +1578,7 @@ function locate(item){FACE.set(0,-.04,.5);item.entry.parts.head.localToWorld(FAC
 // mismo contorno de tinta: estallido donde se le toca, estrellas del mareo, lágrimas, rayos, marca de enfado y polvo.
 const SPOT=new THREE.Vector3(),BLUE='#7fd6ff',RED='#ff4b3a';
 const hitNow=(item,now)=>item.hit&&now-item.hit.at<280?item.hit:null;
-const hasEffects=(item,now)=>{const P=item.fx;return !!P&&!!(hitNow(item,now)||P.stars>.02||P.tears>.02||P.bolts>.02||P.rage>.02||P.dust>0)};
+const hasEffects=(item,now)=>{const P=item.fx;return !!P&&!!(hitNow(item,now)||P.stars>.02||P.tears>.02||P.bolts>.02||P.rage>.02||P.dust>0||FX.some(({key})=>P[key]>.02))};
 function effects(item,width,height,now){
   if(!hasEffects(item,now))return;
   const P=item.fx,hit=hitNow(item,now);
@@ -1445,6 +1619,7 @@ function effects(item,width,height,now){
     c.lineCap='round';
     for(const [color,width] of [[INK,line*2.6],[RED,line*1.4]]){c.globalAlpha=P.rage;c.strokeStyle=color;c.lineWidth=width;for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4,mx=x+Math.cos(a)*r*.45,my=y+Math.sin(a)*r*.45;c.beginPath();c.arc(mx+Math.cos(a)*r,my+Math.sin(a)*r,r,a+Math.PI-.75,a+Math.PI+.75);c.stroke()}}
   }
+  for(const {key,draw} of FX)if(P[key]>.02){c.save();draw(c,{P,amount:P[key],t,U,line,at,head,hx,hy,inked,spiky,width,height,item});c.restore()}
   if(hit){
     // Estallido donde cae el toque.
     const age=(now-hit.at)/280,x=hit.x*width,y=hit.y*height,r=(.14+.2*ease(age*1.6))*U;
@@ -1493,6 +1668,12 @@ function hydrate(el,size){
   if(el.dataset.ready||!el.isConnected)return;
   if(!size&&!el.clientWidth){asleep.add(el);return}
   let data;try{data=JSON.parse(decodeURIComponent(el.dataset.avatar))}catch{return}
+  // Lleva piezas de la ampliación que aún no han llegado: se queda la silueta y se dibuja en cuanto lleguen.
+  const absent=pending(data.look);if(data.gesture&&!CLIPS[data.gesture])absent.push(...['celebraciones','emotes'].filter(name=>!drawn[name]));
+  if(absent.length){load(absent).then(()=>{if(el.isConnected&&!el.dataset.ready){queue.add(el);schedule()}});return}
+  // Una piel con dibujo se pinta antes, a ratos, para no parar la pantalla.
+  const wet=!size&&painting(data.look,data.live);
+  if(wet){wet.then(()=>{if(el.isConnected&&!el.dataset.ready){queue.add(el);schedule()}});return}
   const [width,height]=size||sizeOf(el,data.mode),canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;el.dataset.ready='1';
   if(data.live){
     const born=performance.now(),emote=reduced?'':data.emote;
@@ -1507,7 +1688,22 @@ function hydrate(el,size){
     drawAvatar(item,item.born);
     el.replaceChildren(canvas);live.add(item);animatedItems.set(el,item);if(data.drag)grab(item);if(!reduced)poke(item);
     if(!running){running=true;requestAnimationFrame(loop)}
-  }else{canvas.getContext('2d').drawImage(snapshot(data.look,data.mode,width,height),0,0);el.replaceChildren(canvas)}
+    if(!item.home)prepare();
+  }else{
+    // La foto guardada se cuelga tal cual si no está ya en otra carta: copiarla siempre gastaba el doble de memoria.
+    const photo=snapshot(data.look,data.mode,width,height,undefined,data.gesture);
+    if(photo.isConnected)canvas.getContext('2d').drawImage(photo,0,0);
+    el.replaceChildren(photo.isConnected?canvas:photo);
+  }
+}
+// Al salir de la portada (reto, duelo, perfil) y con el navegador libre, se traen los gestos de la ampliación, propios o del rival, para que
+// el primero no llegue tarde. La portada no descarga nada que no lleve puesto. Con el ahorro de datos, solo lo que haga falta.
+let preparing=false;
+function prepare(){
+  if(preparing||navigator.connection?.saveData)return;preparing=true;
+  const calm=window.requestIdleCallback?fn=>requestIdleCallback(fn,{timeout:4000}):fn=>setTimeout(fn,300),left=['celebraciones','emotes'];
+  const next=()=>{const name=left.shift();if(name)load([name]).then(()=>calm(next))};
+  setTimeout(()=>calm(next),600);
 }
 // Construir un modelo cuesta (de 70 a 300 ms en un móvil modesto) y el armario tiene más de cien: solo se hacen los que están
 // a la vista o a punto de estarlo, y uno por fotograma. Mientras tanto se ve la silueta. scrollMargin da el mismo margen dentro
@@ -1526,13 +1722,15 @@ function schedule(){
 // Recién llegados: los animados pasan a la cola, los que ya tienen foto se pintan sin esperar y el resto aguarda a estar cerca.
 // Primero se miden todos y después se pintan: medir y pintar carta por carta recolocaba el armario entero una vez por cada una.
 function settle(){
-  const drawn=[];
+  const drawn=[],sizes=new Map();
   for(const el of arrivals){
     if(!el.isConnected||el.dataset.ready)continue;
     let data;try{data=JSON.parse(decodeURIComponent(el.dataset.avatar))}catch{continue}
     if(data.live){queue.add(el);continue}
-    const size=el.clientWidth?sizeOf(el,data.mode):null;
-    if(size&&shots.has(shotId(data.look,data.mode,size[0])))drawn.push([el,size]);
+    // Las cartas de una lista miden lo mismo: se mide la primera de cada encuadre, no las quinientas.
+    const list=el.closest('.profile-items'),key=list&&data.mode;let size=list&&sizes.get(key);
+    if(!size){size=el.clientWidth?sizeOf(el,data.mode):null;if(list&&size)sizes.set(key,size)}
+    if(size&&shots.has(shotId(data.look,data.mode,size[0],undefined,data.gesture)))drawn.push([el,size]);
     else{waiting.add(el);nearby.observe(el)}
   }
   arrivals.clear();
@@ -1569,7 +1767,8 @@ enqueue(document.body);
 // react(el) aplica a ese avatar el estado que reactions.js ha dejado en el._react (si aún no está dibujado, lo recoge al nacer).
 // Foto fija del avatar para dibujarla en otro lienzo (las tarjetas para compartir, decisión 0081): look ya traducido
 // (Avatar.resolve), en un encuadre de VIEWS y con el ancho pedido, sin pasar del tamaño del lienzo de trabajo.
-const shot=(look,mode='full',width=BUF_W)=>{const view=VIEWS[mode]||VIEWS.full,w=Math.max(16,Math.min(BUF_W,Math.round(width),Math.floor(BUF_H*view.ratio)));return snapshot(look,mode,w,Math.round(w/view.ratio))};
+// turn = hacia dónde mira (radianes), si no vale el del encuadre; gesture = el gesto que está haciendo.
+const shot=(look,mode='full',width=BUF_W,turn,gesture)=>{const view=VIEWS[mode]||VIEWS.full,w=Math.max(16,Math.min(BUF_W,Math.round(width),Math.floor(BUF_H*view.ratio)));return snapshot(look,mode,w,Math.round(w/view.ratio),turn,gesture)};
 // Un personaje que anima otro módulo dentro de su propia escena (el Salón 3D): no tiene lienzo ni hace gestos al
 // azar. Quien lo usa llama a step() en cada fotograma mientras el personaje está quieto, y a play() para un gesto.
 // Ojo: step() mueve el grupo del modelo (entry.group), así que para colocarlo en el mundo hay que meterlo en otro grupo.
@@ -1577,7 +1776,7 @@ function actor(entry){
   const born=performance.now();
   const item={entry,data:{},turn:0,spin:0,dragging:false,born,last:born,home:false,after:null,seed:Math.random()*100,lean:1,mood:'',clip:null,wait:Infinity,quiet:true,repeat:'',blinkAt:.8+Math.random()*3,blinkFrom:-9};
   return {
-    play(name){if(!CLIPS[name]||reduced)return false;play(item,name,(performance.now()-born)/1000);return true},
+    play(name){if(reduced||(!CLIPS[name]&&drawn.celebraciones&&drawn.emotes))return false;play(item,name,(performance.now()-born)/1000);return true},
     // Corta el gesto en curso.
     stop(){item.clip=null;item.pose=null},
     // Olvida la postura anterior: el siguiente step() coloca el cuerpo de golpe en lugar de llegar poco a poco.
@@ -1586,8 +1785,12 @@ function actor(entry){
     step(now=performance.now()){animate(item,now)}
   };
 }
-// dance(root) hace bailar a los avatares que hay dentro de root con un baile al azar distinto del anterior (botón «Bailar» del perfil).
+// dance(root, bailes) hace bailar a los avatares que hay dentro de root con uno al azar de los suyos, distinto del anterior si hay más
+// de uno (botón «Bailar» del perfil).
 let lastDance='';
-function dance(root){if(reduced)return '';let name=any(DANCES);while(name===lastDance)name=any(DANCES);lastDance=name;for(const item of live)if(root.contains(item.el)){item.mood='';item.after=null;play(item,name,(performance.now()-item.born)/1000)}return name}
-window.Avatar3D={ready:true,shot,climb,firstPerson,build:buildModel,dispose,actor,lookAt:(el,x,y)=>{if(el?.isConnected)targets.set(el,{x,y,at:performance.now()})},views:live,clips:Object.keys(CLIPS),dances:DANCES,dance,gags:[...GAGS,...BIG],react:el=>{for(const item of live)if(item.el===el)apply(item,el._react)},play:(name,index)=>{[...live].forEach((item,i)=>{if(index===undefined||index===i)play(item,name,(performance.now()-item.born)/1000)})}};
+function dance(root,names=['bailar']){if(reduced)return '';let name=any(names);while(names.length>1&&name===lastDance)name=any(names);lastDance=name;for(const item of live)if(root.contains(item.el)){item.mood='';item.after=null;play(item,name,(performance.now()-item.born)/1000)}return name}
+// load(apartados) trae los dibujos de la ampliación (sin argumento, todos); pending(look) = los que le faltan a un look. Quien construye
+// personajes por su cuenta (build, shot, firstPerson, actor) tiene que esperar a load antes, o salen con las formas básicas.
+// painting(look) = espera a que se pinte su piel, o null: construirlo sin esperar también vale, pero para la pantalla un momento.
+window.Avatar3D={ready:true,shot,climb,firstPerson,build:buildModel,dispose,actor,load,pending,painting,lookAt:(el,x,y)=>{if(el?.isConnected)targets.set(el,{x,y,at:performance.now()})},views:live,get clips(){return Object.keys(CLIPS)},dance,gags:[...GAGS,...BIG],react:el=>{for(const item of live)if(item.el===el)apply(item,el._react)},play:(name,index)=>{[...live].forEach((item,i)=>{if(index===undefined||index===i)play(item,name,(performance.now()-item.born)/1000)})}};
 document.dispatchEvent(new Event('faraday:avatar3d-ready'));

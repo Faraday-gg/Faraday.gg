@@ -113,7 +113,8 @@
     .map(f => document.fonts?.load(f).catch(() => null)));
   // El avatar del jugador tal como lo lleva (decisión 0081): una foto fija que hace avatar3d.js.
   // Si el 3D no ha cargado o falla, la tarjeta sale sin él.
-  function avatarShot(mode, width) {
+  async function avatarShot(mode, width) {
+    try { await window.Avatar3D?.load?.(Avatar3D.pending(Avatar.resolve(Progress.look()))); } catch { /* sale con las formas básicas */ }
     try { return window.Avatar3D?.shot && window.Avatar && window.Progress?.look ? Avatar3D.shot(Avatar.resolve(Progress.look()), mode, width) : null; } catch { return null; }
   }
   // Dibuja el avatar de pie: centrado en x, con los pies en «bottom» y una sombra en el suelo.
@@ -127,7 +128,7 @@
   async function draw(day, guesses, edition, sum, withPhoto = true) {
     await fonts();
     // Con avatar, las marcas, la media y la llamada se van a la derecha y él queda de pie a la izquierda.
-    const me = avatarShot('full', 640), mid = me ? 700 : W / 2;
+    const me = await avatarShot('full', 640), mid = me ? 700 : W / 2;
     const q = day.questions[sum.pick], guess = guesses[sum.pick];
     const tone = TONES[window.CATEGORIES?.[q.category]?.tone] || TONES.coral;
     const photo = withPhoto ? await loadImage(q.image?.src) : null;
@@ -270,7 +271,7 @@
     ctx.save(); ctx.shadowColor = '#20263055'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 24;
     ctx.fillStyle = PAPER; ctx.beginPath(); ctx.arc(W / 2, 930, 380, 0, Math.PI * 2); ctx.fill(); ctx.restore();
     ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.beginPath(); ctx.arc(W / 2, 930, 380, 0, Math.PI * 2); ctx.stroke();
-    const me = avatarShot('full', 640);
+    const me = await avatarShot('full', 640);
     if (me) stand(ctx, me, W / 2, 1378, 880);
     else { ctx.fillStyle = INK; ctx.font = `500 360px ${FONT}`; ctx.fillText('≈', W / 2, 1050); }
     // Placa con el nombre.

@@ -40,7 +40,9 @@ export const HOY={
   editions:null,protector:null,market:null,reroll:null,cap:null,
   // Lote de faradios cuando el cofre trae una pieza de una rareza que ya se tiene entera, en veces el de dist/chests.js.
   // Antes era cuatro veces el de ahora (40, 90, 180, 380 y 800).
-  fallback:4
+  fallback:4,
+  // Con el catálogo de entonces: sin la ampliación del armario (decisión 0146) ni gestos de pago (decisión 0147).
+  wide:false
 };
 // Economía nueva (decisiones 0055, 0056 y 0066). Lo que ya está en el juego: las tres misiones del día dan faradios,
 // el lote reducido, el tope diario, las apuestas en bote, las ediciones, el protector de racha y cambiar una misión
@@ -56,7 +58,7 @@ export const PROPUESTA={
   // Comisión destruida de lo que el jugador mueve en el mercado cada semana (profile.market).
   market:{fee:.1,level:10},
   reroll:{price:30},
-  cap:400,fallback:1
+  cap:400,fallback:1,wide:true
 };
 
 // Tres jugadores tipo. playToday = probabilidad de jugar el reto cada día; sigma = dispersión de sus respuestas (menos es
@@ -72,15 +74,15 @@ export const levelOf=xp=>Math.floor((1+Math.sqrt(1+xp/12.5))/2);
 function seeded(seed){return()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646}}
 const times=(mean,random)=>Math.floor(mean)+(random()<mean%1?1:0);
 function sample(pool,count,random){const list=[...pool];for(let i=list.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}return list.slice(0,count)}
-// Catálogo que ve un cuerpo: lo que se compra y puede salir en cofres.
-export function catalog(body='hombre'){
-  return Avatar.CATALOG.filter(item=>item.price>0&&!item.level&&(!item.for||item.for===body)).map(item=>({key:item.slot+':'+item.id,rarity:Avatar.rarity(item),price:item.price}));
+// Catálogo que ve un cuerpo: lo que se compra y puede salir en cofres. wide:false = el de antes de la ampliación del armario.
+export function catalog(body='hombre',{wide=true}={}){
+  return Avatar.CATALOG.filter(item=>item.price>0&&!item.level&&(!item.for||item.for===body)&&(wide||!item.wide&&item.slot!=='emote')).map(item=>({key:item.slot+':'+item.id,rarity:Avatar.rarity(item),price:item.price}));
 }
 
 // Simula un jugador. Devuelve lo emitido y lo gastado por concepto, el valor de las piezas recibidas en cofres, el día en
 // que completó el catálogo (o null) y una foto diaria del saldo.
 export function simulate({rules=HOY,profile=PERFILES.diario,days=180,seed=1,body='hombre'}={}){
-  const random=seeded(seed*7919+17),missing=new Map(catalog(body).map(item=>[item.key,item]));
+  const random=seeded(seed*7919+17),missing=new Map(catalog(body,rules).map(item=>[item.key,item]));
   const total=missing.size,emitted={},spent={},s={coins:0,xp:0,streak:0,charge:0,pity:0,chests:0,itemValue:0,target:null,complete:null,earnedToday:0,week:null,moved:0,daily:[],flow:[]};
   const add=(bag,key,amount)=>{bag[key]=(bag[key]||0)+amount},sum=bag=>Object.values(bag).reduce((a,b)=>a+b,0);
   // Lo que se gana pasa por el tope diario, si lo hay. Lo que sale de un cofre o de vender no cuenta para el tope.

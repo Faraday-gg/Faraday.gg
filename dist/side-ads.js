@@ -48,7 +48,25 @@
     return {show:true,size:{...size},sides:show,reason:''};
   }
 
-  window.SideAds={decide,SIZES,MARGIN,ALLOWED};
+  // La parte de un elemento que se ve de verdad: su caja recortada por los contenedores que esconden lo que se sale (una barra de
+  // pestañas que se desplaza, una lista). Devuelve null si queda fuera del todo. Lo que está en posición absoluta solo lo
+  // recortan desde su contenedor de referencia hacia arriba, y a lo fijo no lo recorta nadie: ante la duda, el elemento cuenta.
+  function visibleBox(node,styleOf){
+    let {left,right,top,bottom}=node.getBoundingClientRect();
+    for(let el=node;;){
+      const {position}=styleOf(el);if(position==='fixed')break;
+      el=position==='absolute'&&el.offsetParent!==undefined?el.offsetParent:el.parentElement;
+      if(!el||!el.parentElement||el.localName==='body')break;
+      const style=styleOf(el),hidesX=style.overflowX!=='visible',hidesY=style.overflowY!=='visible';if(!hidesX&&!hidesY)continue;
+      const box=el.getBoundingClientRect();
+      if(hidesX){left=Math.max(left,box.left);right=Math.min(right,box.right)}
+      if(hidesY){top=Math.max(top,box.top);bottom=Math.min(bottom,box.bottom)}
+      if(right-left<1||bottom-top<1)return null;
+    }
+    return {left,right,top,bottom};
+  }
+
+  window.SideAds={decide,visibleBox,SIZES,MARGIN,ALLOWED};
   if(typeof document==='undefined'||typeof window.addEventListener!=='function')return;
 
   // --- Configuración del servidor ---------------------------------------------------------------------------------
@@ -109,12 +127,15 @@
   function measure(root,band){
     const vw=document.documentElement.clientWidth;
     let left=vw/2,right=vw/2;
+    const styles=new Map(),styleOf=node=>{let style=styles.get(node);if(!style)styles.set(node,style=getComputedStyle(node));return style};
     const consider=node=>{
       const box=node.getBoundingClientRect();
       if(box.width<1||box.height<1||box.bottom<band.top||box.top>band.bottom||box.right<0||box.left>vw)return;
       if(box.width>=vw*.9&&node.firstElementChild)return;
-      if(!seen(node))return;
-      left=Math.min(left,Math.max(0,box.left));right=Math.min(right,Math.max(0,vw-box.right));
+      // Solo se mira con detalle lo que estrecharía el hueco: consultar el estilo de todos los elementos sería caro.
+      if((box.left>=left&&vw-box.right>=right)||!seen(node))return;
+      const shown=visibleBox(node,styleOf);if(!shown||shown.bottom<band.top||shown.top>band.bottom)return;
+      left=Math.min(left,Math.max(0,shown.left));right=Math.min(right,Math.max(0,vw-shown.right));
     };
     const walk=start=>{
       const walker=document.createTreeWalker(start,NodeFilter.SHOW_ELEMENT,{acceptNode(node){

@@ -6,7 +6,7 @@
 // medalla = al conseguir esa medalla o insignia (decisión 0080). Además de las marcas propias (≈, FRDY) hay piezas de marcas reales
 // (decisión 0026), con su logotipo y los colores de sus modelos. Los logotipos están en avatar-logos.js y avatar3d.js.
 // Hay dos cuerpos, hombre y mujer (decisión 0028), cada uno con su colección: las mismas piezas por hueco y a los mismos
-// precios. for = cuerpo al que pertenece la pieza; sin for vale para los dos (color de pelo, piel, skins completas y «Nada»).
+// precios. for = cuerpo al que pertenece la pieza; sin for vale para los dos (color de pelo, piel, skins completas, gestos y «Nada»).
 (()=>{
   const PAPER='#fffdf7';
   const PALETTE={
@@ -15,7 +15,7 @@
     CLOTH:{negro:'#262b35',blanco:PAPER,crema:'#efe7d4',gris:'#9aa0ab',marino:'#23395b',burdeos:'#7d1f2e',rojo:'#e5383b',coral:'#ff6548',amarillo:'#ffc93c',verde:'#2f7d55',menta:'#b9ecd6',azul:'#3fa9f5',morado:'#5b3fa0',lila:'#cdbcff',rosa:'#ff9dbd',oliva:'#6b7a4c',marron:'#8a5a33',trigo:'#d9a441'},
     DENIM:{lavado:'#a9c3e3',vaquero:'#5b7fb5',indigo:'#2f4674',negro:'#262b35',gris:'#9aa0ab',crema:'#efe7d4',arena:'#d9b98a',oliva:'#6b7a4c',burdeos:'#7d1f2e',morado:'#5b3fa0',rojo:'#e5383b',rosa:'#ff9dbd',lila:'#cdbcff'}
   };
-  const SLOTS=[['costume','Skins'],['top','Ropa'],['bottom','Pantalón'],['shoes','Zapatillas'],['hat','Cabeza'],['hair','Peinado'],['hairColor','Color de pelo'],['glasses','Gafas'],['neck','Cuello'],['extra','Extras'],['face','Gesto'],['skin','Piel']];
+  const SLOTS=[['costume','Skins'],['outfit','Trajes'],['top','Ropa'],['bottom','Pantalón'],['shoes','Zapatillas'],['hat','Cabeza'],['hair','Peinado'],['hairColor','Color de pelo'],['glasses','Gafas'],['neck','Cuello'],['extra','Extras'],['face','Cara'],['skin','Piel']];
   // set = lo que la pieza cambia en el dibujo; extras = accesorios que se suman.
   const item=(slot,id,name,price=0,more={})=>({slot,id,name,price,...more});
   const top=(id,name,price,type,color,trim,print='',more={})=>item('top',id,name,price,{set:{top:type,topColor:color,trimColor:trim,print},...more});
@@ -26,6 +26,336 @@
   // Piezas de marca: el estampado '@marca' pone su logotipo en la prenda; en gorros, pantalones y zapatillas va aparte.
   const brandHat=(id,name,price,type,color,trim,brand)=>hat(id,name,price,type,color,trim,{set:{hat:type,hatColor:color,hatTrim:trim,hatBrand:brand}});
   const BODIES=[['hombre','Hombre'],['mujer','Mujer']];
+  // ---------- Ampliación del armario (decisión 0146): veinte piezas nuevas por apartado. Sus dibujos no están en avatar3d.js
+  // sino en dist/armario/<apartado>.js, que se carga cuando hace falta; en el dibujo se nombran «apartado/pieza».
+  // Cada fila empieza por lo que cuesta: un precio en faradios (0 = gratis) o at(n) = gratis al llegar al nivel n.
+  // En las que tienen colección por cuerpo, la fila lleva la pieza de hombre y la de mujer: misma casilla, mismo precio.
+  const at=level=>({level});
+  const MORE={
+    // ==== inicio: trajes ====
+    // Conjunto completo: sustituye a la ropa, el pantalón y las zapatillas; la cara, el pelo y la piel siguen siendo los del
+    // jugador. wear = colores de la silueta de reserva (cuerpo, piernas y pies); capped:true si trae su propio gorro (al ponérselo se
+    // quita el que se llevara; después se puede cambiar por otro). [precio, [id, nombre, {set}], [id, nombre, {set}]]
+    outfit:[
+      [0,['pijama-ovejas','Cuenta ovejas',{set:{outfit:'trajes/pijama-h',wear:['#7fb6e8','#7fb6e8','#fffdf7']}}],['pijama-lunas','Pijama de lunas',{set:{outfit:'trajes/pijama-m',wear:['#4b3f8f','#4b3f8f','#ff9dbd']}}]],
+      [0,['peto-huerta','Peto de huerta',{set:{outfit:'trajes/huerta-h',wear:['#c4873c','#c4873c','#3c7a5a']}}],['peto-girasol','Peto girasol',{set:{outfit:'trajes/huerta-m',wear:['#4f9a8b','#4f9a8b','#ff7a5c']}}]],
+      [at(7),['mono-carreras','Vuelta rápida',{set:{outfit:'trajes/carreras-h',wear:['#d93434','#d93434','#fffdf7']}}],['mono-relampago','Piloto relámpago',{set:{outfit:'trajes/carreras-m',wear:['#1f7f86','#1f7f86','#fff3c9']}}]],
+      [at(20),['boxeo-kilovatio','Campeón Kilovatio',{set:{outfit:'trajes/boxeo-h',wear:['#26376b','#fffdf7','#d93434']}}],['boxeo-megavatia','Campeona Megavatia',{set:{outfit:'trajes/boxeo-m',wear:['#f4eefc','#2c2540','#7b4fd0']}}]],
+      [at(36),['armadura-sol','Armadura del alba',{set:{outfit:'trajes/armadura-h',wear:['#c3ccd8','#2a3350','#c3ccd8']}}],['armadura-rosa','Armadura de rosas',{set:{outfit:'trajes/armadura-m',wear:['#eab6a6','#4a2233','#eab6a6']}}]],
+      [150,['chef','Alta cocina',{capped:true,set:{outfit:'trajes/cocina-h',wear:['#fffdf7','#2b2f3a','#2b2f3a']}}],['repostera','Repostera de guardia',{capped:true,set:{outfit:'trajes/cocina-m',wear:['#fff6ee','#8fd8cf','#ff8fb0']}}]],
+      [200,['enfermero','Enfermero de planta',{set:{outfit:'trajes/enfermeria-h',wear:['#2f9c95','#2f9c95','#fffdf7']}}],['enfermera','Enfermera de urgencias',{set:{outfit:'trajes/enfermeria-m',wear:['#6fa8e8','#6fa8e8','#ff9dbd']}}]],
+      [250,['dia-charcos','Que llueva, que llueva',{capped:true,set:{outfit:'trajes/lluvia-h',wear:['#ffc93c','#3a4a66','#2f7dc2']}}],['rana-charco','Rana de charco',{capped:true,set:{outfit:'trajes/lluvia-m',wear:['#6cc46a','#3a4a66','#ffc93c']}}]],
+      [300,['judogi-negro','Cinturón negro',{set:{outfit:'trajes/judogi-h',wear:['#fffdf7','#fffdf7','#f2bd8c']}}],['judogi-amarillo','Reina del tatami',{set:{outfit:'trajes/judogi-m',wear:['#3a6fd0','#3a6fd0','#f2bd8c']}}]],
+      [350,['lab-probetas','Profesor Probeta',{set:{outfit:'trajes/laboratorio-h',wear:['#f7f8f6','#4a5568','#e0463c']}}],['lab-matraz','Doctora Matraz',{set:{outfit:'trajes/laboratorio-m',wear:['#f7f8f6','#2f3650','#ffc93c']}}]],
+      [400,['esmoquin','Esmoquin de medianoche',{set:{outfit:'trajes/esmoquin-h',wear:['#232a45','#232a45','#14171d']}}],['gala-marfil','Gala de marfil',{set:{outfit:'trajes/esmoquin-m',wear:['#fbf3e2','#23262f','#d9a441']}}]],
+      [450,['apicultor','Señor de las colmenas',{capped:true,set:{outfit:'trajes/apicultura-h',wear:['#f3ecd6','#f3ecd6','#8a5a33']}}],['apicultora','Abeja reina',{capped:true,set:{outfit:'trajes/apicultura-m',wear:['#ffd766','#ffd766','#7b4fd0']}}]],
+      [500,['bombero','Parque de bomberos',{capped:true,set:{outfit:'trajes/bomberos-h',wear:['#2c3550','#2c3550','#2b2622']}}],['bombera','Bombera al rescate',{capped:true,set:{outfit:'trajes/bomberos-m',wear:['#cf9b4e','#cf9b4e','#3a2c22']}}]],
+      [600,['zorro-mullido','Zorro mullido',{capped:true,set:{outfit:'trajes/zorro',wear:['#f0843a','#f0843a','#34313d']}}],['ajolote-mullido','Ajolote mullido',{capped:true,set:{outfit:'trajes/ajolote',wear:['#ffb3c8','#ffb3c8','#ff8fae']}}]],
+      [700,['paseo-espacial','Paseo espacial',{capped:true,set:{outfit:'trajes/espacio-h',wear:['#f4f5f2','#f4f5f2','#5d6878']}}],['comandante-luna','Comandante Luna',{capped:true,set:{outfit:'trajes/espacio-m',wear:['#e9e2fb','#e9e2fb','#4a4570']}}]],
+      [800,['don-caudales','Don Caudales',{set:{outfit:'trajes/magnate-h',wear:['#1f6b52','#5b2350','#7a4a2b']}}],['dona-dividendos','Doña Dividendos',{set:{outfit:'trajes/magnate-m',wear:['#c4276a','#262338','#e9b949']}}]],
+      [900,['buzo-hondo','Buzo de aguas hondas',{capped:true,set:{outfit:'trajes/buzo-h',wear:['#cda76a','#cda76a','#7a4a2b']}}],['buceadora','Dama del arrecife',{capped:true,set:{outfit:'trajes/buzo-m',wear:['#2f8f95','#2f8f95','#ff7a6b']}}]],
+      [1200,['gira-mundial','Estrella de estadio',{set:{outfit:'trajes/concierto-h',wear:['#d9c8f0','#1d1b2b','#ff3fa4']}}],['diva-neon','Diva de neón',{set:{outfit:'trajes/concierto-m',wear:['#2a1f52','#2a1f52','#ff4fa8']}}]],
+      [1500,['levita-bobinas','Levita de bobinas',{set:{outfit:'trajes/levita-h',wear:['#1f3f63','#1f3f63','#2b2430']}}],['dama-relampago','Dama del relámpago',{set:{outfit:'trajes/levita-m',wear:['#5a2b78','#5a2b78','#2b2430']}}]],
+      [2000,['jaula-faraday','Jaula de Faraday',{capped:true,set:{outfit:'trajes/jaula-h',wear:['#d98a55','#1c2440','#d98a55']}}],['jaula-aurora','Jaula de la aurora',{capped:true,set:{outfit:'trajes/jaula-m',wear:['#e3a08c','#33204f','#e3a08c']}}]],
+    ],
+    // ==== fin: trajes ====
+    // ==== inicio: skins ====
+    // Personajes enteros, para los dos cuerpos. tones = silueta de reserva (cabeza, cuerpo, piernas y pies). [precio, id, nombre, {set}]
+    costume:[
+      [at(14),'calcetin','Calcetín Suelto',{set:{costume:'skins/calcetin',tones:['#f3e6c8','#5b4bb0','#5b4bb0','#f08a3c']}}],
+      [at(24),'nimbo','Nimbo',{set:{costume:'skins/nimbo',tones:['#dfeaf7','#ffcf3d','#8fa7c8','#3565b8']}}],
+      [at(40),'bobino','Bobino',{set:{costume:'skins/bobino',tones:['#d9804a','#d9804a','#2c3440','#2a6f77']}}],
+      [at(60),'hojarasco','Hojarasco',{set:{costume:'skins/hojarasco',tones:['#7f8742','#ecd3a0','#7f8742','#7f8742']}}],
+      [700,'migas','Migas',{set:{costume:'skins/migas',tones:['#f6d79c','#a9622c','#f6d79c','#c9324a']}}],
+      [700,'pinchin','Pinchín',{set:{costume:'skins/pinchin',tones:['#4fa36a','#cf6f43','#4fa36a','#cf6f43']}}],
+      [900,'remiendo','Remiendo',{set:{costume:'skins/remiendo',tones:['#e9e4f7','#e9e4f7','#e9e4f7','#e5533d']}}],
+      [900,'remanso','Don Remanso',{set:{costume:'skins/remanso',tones:['#a9754a','#2fa79b','#a9754a','#f7f3e8']}}],
+      [1000,'malapila','Mala Pila',{set:{costume:'skins/malapila',tones:['#3a2f63','#3a2f63','#201b36','#c8e63c']}}],
+      [1000,'derretina','Derretina',{set:{costume:'skins/derretina',tones:['#f79ab8','#e8a955','#f79ab8','#6b3a26']}}],
+      [1200,'branquio','Branquio',{set:{costume:'skins/branquio',tones:['#7a467c','#1f8f86','#7a467c','#7a467c']}}],
+      [1200,'ulula','Doctora Ulula',{set:{costume:'skins/ulula',tones:['#8a5a3c','#f7f8fb','#2d5fae','#f2a02c']}}],
+      [1400,'filamento','Filamento',{set:{costume:'skins/filamento',tones:['#ffe88c','#26334f','#26334f','#d9a42c']}}],
+      [1400,'musgon','Musgón',{set:{costume:'skins/musgon',tones:['#6fae4a','#8d95a0','#8d95a0','#8d95a0']}}],
+      [1600,'tintero','Don Tintero',{set:{costume:'skins/tintero',tones:['#a8324e','#26304f','#a8324e','#a8324e']}}],
+      [1600,'burbujo','Burbujo',{set:{costume:'skins/burbujo',tones:['#7a56dd','#5b3fb0','#2a2350','#ff5d8f']}}],
+      [1800,'doncucu','Don Cucú',{set:{costume:'skins/doncucu',tones:['#8b4f2b','#2f7a55','#4e2a17','#8b4f2b']}}],
+      [2000,'medusela','Medusela',{set:{costume:'skins/medusela',tones:['#8f7bea','#4b3fa6','#1d2a63','#c9b8f5']}}],
+      [2400,'bigotes','Capitana Bigotes',{set:{costume:'skins/bigotes',tones:['#59617a','#f3f5fa','#f3f5fa','#27335a']}}],
+      [3000,'geodora','Geodora',{set:{costume:'skins/geodora',tones:['#8f5be8','#4a5578','#4a5578','#4a5578']}}],
+    ],
+    // ==== fin: skins ====
+    // ==== inicio: zapatillas ====
+    // [precio, [id, nombre, {set}], [id, nombre, {set}]]
+    shoes:[
+      [0,['alpargatas','Alpargatas de pueblo',{set:{shoes:'zapatillas/alpargata',shoesColor:'marino',shoesTrim:'blanco'}}],['alpargatas-lazo','Alpargatas de lazo',{set:{shoes:'zapatillas/alpargata-lazo',shoesColor:'rojo',shoesTrim:'crema'}}]],
+      [0,['chanclas-pisci','Chanclas de piscina',{set:{shoes:'zapatillas/chancla',shoesColor:'azul',shoesTrim:'blanco'}}],['chanclas-flor','Chanclas de flor',{set:{shoes:'zapatillas/chancla-flor',shoesColor:'coral',shoesTrim:'blanco'}}]],
+      [80,['zuecos','Zuecos de madera',{set:{shoes:'zapatillas/zueco',shoesColor:'trigo',shoesTrim:'azul'}}],['zuecos-flor','Zuecos floreados',{set:{shoes:'zapatillas/zueco-flor',shoesColor:'menta',shoesTrim:'rosa'}}]],
+      [100,['sandalia-calcetin','Sandalia y calcetín',{set:{shoes:'zapatillas/sandalia-calcetin',shoesColor:'marron',shoesTrim:'rojo'}}],['sandalia-volante','Sandalias con volante',{set:{shoes:'zapatillas/sandalia-volante',shoesColor:'morado',shoesTrim:'lila'}}]],
+      [120,['botas-charco','Botas de charco',{set:{shoes:'zapatillas/charco',shoesColor:'amarillo',shoesTrim:'marino'}}],['botas-topitos','Botas de topitos',{set:{shoes:'zapatillas/charco-lunares',shoesColor:'menta',shoesTrim:'coral'}}]],
+      [150,['mocasines','Mocasines con borlas',{set:{shoes:'zapatillas/mocasin',shoesColor:'burdeos',shoesTrim:'trigo'}}],['bailarinas','Bailarinas con lazo',{set:{shoes:'zapatillas/bailarina',shoesColor:'rosa',shoesTrim:'burdeos'}}]],
+      [180,['pantuflas-grunonas','Pantuflas gruñonas',{set:{shoes:'zapatillas/pantufla-grunona',shoesColor:'morado',shoesTrim:'amarillo'}}],['pantuflas-orejonas','Pantuflas orejonas',{set:{shoes:'zapatillas/pantufla-orejona',shoesColor:'lila',shoesTrim:'rosa'}}]],
+      [at(4),['garras-mullidas','Garras mullidas',{set:{shoes:'zapatillas/garras',shoesColor:'verde',shoesTrim:'amarillo'}}],['patitas-gato','Patitas de gato',{set:{shoes:'zapatillas/patitas-gato',shoesColor:'gris',shoesTrim:'marino'}}]],
+      [200,['botas-montana','Botas de montaña',{set:{shoes:'zapatillas/montana',shoesColor:'oliva',shoesTrim:'rojo'}}],['botas-nieve','Botas de nieve',{set:{shoes:'zapatillas/nieve',shoesColor:'azul',shoesTrim:'blanco'}}]],
+      [250,['zapatones-payaso','Zapatones de payaso',{set:{shoes:'zapatillas/payaso',shoesColor:'azul',shoesTrim:'coral'}}],['claque','Charol de claqué',{set:{shoes:'zapatillas/claque',shoesColor:'negro',shoesTrim:'rojo'}}]],
+      [280,['camperas','Camperas de rodeo',{set:{shoes:'zapatillas/campera',shoesColor:'marron',shoesTrim:'trigo'}}],['camperas-flecos','Camperas con flecos',{set:{shoes:'zapatillas/campera-flecos',shoesColor:'coral',shoesTrim:'crema'}}]],
+      [320,['aletas-buzo','Aletas de buzo',{set:{shoes:'zapatillas/aletas',shoesColor:'amarillo',shoesTrim:'negro'}}],['aletas-sirena','Aletas de sirena',{set:{shoes:'zapatillas/aletas-sirena',shoesColor:'verde',shoesTrim:'menta'}}]],
+      [380,['patines-pista','Patines de pista',{set:{shoes:'zapatillas/patin-pista',shoesColor:'rojo',shoesTrim:'amarillo'}}],['patines-disco','Patines de estrella',{set:{shoes:'zapatillas/patin-disco',shoesColor:'lila',shoesTrim:'coral'}}]],
+      [450,['patines-linea','Patines en línea',{set:{shoes:'zapatillas/patin-linea',shoesColor:'gris',shoesTrim:'verde'}}],['patines-hielo','Patines de hielo',{set:{shoes:'zapatillas/patin-hielo',shoesColor:'blanco',shoesTrim:'azul'}}]],
+      [at(16),['suelas-neon','Suelas de neón',{set:{shoes:'zapatillas/neon',shoesColor:'blanco',shoesTrim:'morado'}}],['plataformas-disco','Plataformas de espejos',{set:{shoes:'zapatillas/disco',shoesColor:'morado',shoesTrim:'rosa'}}]],
+      [550,['botas-muelle','Botas de muelle',{set:{shoes:'zapatillas/muelles',shoesColor:'verde',shoesTrim:'amarillo'}}],['botines-muelle','Botines saltarines',{set:{shoes:'zapatillas/muelles',shoesColor:'rosa',shoesTrim:'morado'}}]],
+      [700,['botas-lunares','Botas lunares',{set:{shoes:'zapatillas/lunar',shoesColor:'blanco',shoesTrim:'coral'}}],['botines-iman','Botines de imán',{set:{shoes:'zapatillas/iman',shoesColor:'crema',shoesTrim:'rojo'}}]],
+      [900,['botas-bobina','Botas de bobina',{set:{shoes:'zapatillas/bobina',shoesColor:'marino',shoesTrim:'amarillo'}}],['botas-constelacion','Botas de constelación',{set:{shoes:'zapatillas/constelacion',shoesColor:'marino',shoesTrim:'lila'}}]],
+      [at(32),['botas-cohete','Botas cohete',{set:{shoes:'zapatillas/cohete',shoesColor:'blanco',shoesTrim:'rojo'}}],['botas-aladas','Botas aladas',{set:{shoes:'zapatillas/alas',shoesColor:'menta',shoesTrim:'azul'}}]],
+      [1500,['botas-volcan','Corazón de volcán',{set:{shoes:'zapatillas/volcan',shoesColor:'negro',shoesTrim:'coral'}}],['tacones-aurora','Tacones de aurora',{set:{shoes:'zapatillas/aurora',shoesColor:'lila',shoesTrim:'azul'}}]],
+    ],
+    // ==== fin: zapatillas ====
+    // ==== inicio: peinados ====
+    // [precio, [id, nombre, {set}], [id, nombre, {set}]]
+    hair:[
+      [0,['raya-lado','Raya de domingo',{set:{hair:'peinados/raya-lado'}}],['monos-bajos','Ensaimadas bajas',{set:{hair:'peinados/monos-bajos'}}]],
+      [0,['tazon','Corte a tazón',{set:{hair:'peinados/tazon'}}],['coleta-lado','Coleta de lado',{set:{hair:'peinados/coleta-lado'}}]],
+      [0,['recien-levantado','Recién levantado',{set:{hair:'peinados/recien-levantado'}}],['horquillas','Tres horquillas',{set:{hair:'peinados/horquillas'}}]],
+      [0,['patillas','Patillas de gala',{set:{hair:'peinados/patillas'}}],['ondas-hombro','Ondas al hombro',{set:{hair:'peinados/ondas-hombro'}}]],
+      [0,['ola-lado','Ola de lado',{set:{hair:'peinados/ola-lado'}}],['flequillo-abierto','Flequillo abierto',{set:{hair:'peinados/flequillo-abierto'}}]],
+      [0,['coronilla','Coronilla al aire',{set:{hair:'peinados/coronilla'}}],['pixie-alborotado','Pixie alborotado',{set:{hair:'peinados/pixie-alborotado'}}]],
+      [at(9),['rizos-degradado','Rizos con degradado',{set:{hair:'peinados/rizos-degradado'}}],['coleta-burbuja','Coleta burbuja',{set:{hair:'peinados/coleta-burbuja'}}]],
+      [at(28),['electrizado','Pelo electrizado',{set:{hair:'peinados/electrizado'}}],['electrizada','Melena electrizada',{set:{hair:'peinados/electrizada'}}]],
+      [80,['surfista','Melena surfista',{set:{hair:'peinados/surfista'}}],['corte-lobo','Corte lobo',{set:{hair:'peinados/corte-lobo'}}]],
+      [80,['trenzas-pegadas','Trenzas en surcos',{set:{hair:'peinados/trenzas-pegadas'}}],['pina-rizos','Piña de rizos',{set:{hair:'peinados/pina-rizos'}}]],
+      [100,['coleta-guerrero','Coleta de guerrero',{set:{hair:'peinados/coleta-guerrero'}}],['mono-palillos','Moño con pasadores',{set:{hair:'peinados/mono-palillos'}}]],
+      [120,['afro-cinta','Afro con cinta',{set:{hair:'peinados/afro-cinta'}}],['recogido-pinza','Recogido con pinza',{set:{hair:'peinados/recogido-pinza'}}]],
+      [140,['rastas-recogidas','Rastas recogidas',{set:{hair:'peinados/rastas-recogidas'}}],['pompones-afro','Pompones afro',{set:{hair:'peinados/pompones-afro'}}]],
+      [160,['nudos','Nudos bantú',{set:{hair:'peinados/nudos'}}],['nudos-oro','Nudos con aros de oro',{set:{hair:'peinados/nudos-oro'}}]],
+      [180,['medio-rapado','Medio rapado',{set:{hair:'peinados/medio-rapado'}}],['bob-asimetrico','Bob a dos alturas',{set:{hair:'peinados/bob-asimetrico'}}]],
+      [200,['tupe-rulo','Tupé enrollado',{set:{hair:'peinados/tupe-rulo'}}],['ondas-agua','Ondas al agua',{set:{hair:'peinados/ondas-agua'}}]],
+      [240,['panuelo-atado','Pañuelo marinero',{set:{hair:'peinados/panuelo-atado'}}],['panuelo-lunares','Pañuelo de lunares',{set:{hair:'peinados/panuelo-lunares'}}]],
+      [280,['espiga-raiz','Espiga de raíz',{set:{hair:'peinados/espiga-raiz'}}],['trenza-corona','Corona de flores',{set:{hair:'peinados/trenza-corona'}}]],
+      [320,['rulos','Rulos de sábado',{set:{hair:'peinados/rulos'}}],['rulos-rosas','Rulos de peluquería',{set:{hair:'peinados/rulos-rosas'}}]],
+      [380,['palmera-rastas','Palmera de rastas',{set:{hair:'peinados/palmera-rastas'}}],['espiga-cintas','Espiga con cintas',{set:{hair:'peinados/espiga-cintas'}}]],
+    ],
+    // ==== fin: peinados ====
+    // ==== inicio: tintes ====
+    // color = el tono base (cejas, silueta de reserva y tintes lisos); set.hairTint = el dibujo, si no es liso. [precio, id, nombre, {color}]
+    hairColor:[
+      [0,'castano-claro','Castaño claro',{color:'#a06f45'}],
+      [0,'rubio-ceniza','Rubio ceniza',{color:'#cdb68a'}],
+      [0,'caoba','Caoba',{color:'#6f2a26'}],
+      [0,'cobrizo','Cobrizo',{color:'#a94e22'}],
+      [0,'negro-azulado','Negro azulado',{color:'#1c2b4d'}],
+      [0,'sal-pimienta','Sal y pimienta',{color:'#6e6e74',set:{hairTint:'tintes/sal-pimienta'}}],
+      [at(12),'mechas-sol','Mechas de sol',{color:'#8a5a33',set:{hairTint:'tintes/mechas-sol'}}],
+      [at(45),'nebulosa','Nebulosa',{color:'#4a2a9c',set:{hairTint:'tintes/nebulosa'}}],
+      [60,'cereza','Cereza',{color:'#b3123a'}],
+      [60,'menta','Helado de menta',{color:'#a5ecd0'}],
+      [60,'lavanda','Lavanda',{color:'#cdbbf5'}],
+      [80,'limon-electrico','Limón eléctrico',{color:'#dcf032'}],
+      [80,'mango-mora','Mango y mora',{color:'#8a3f86',set:{hairTint:'tintes/mango-mora'}}],
+      [80,'raices-frambuesa','Raíces de frambuesa',{color:'#8f2f5c',set:{hairTint:'tintes/raices-frambuesa'}}],
+      [100,'atardecer','Atardecer',{color:'#d9486f',set:{hairTint:'tintes/atardecer'}}],
+      [120,'arcoiris-nube','Arcoíris de nube',{color:'#c9a4e8',set:{hairTint:'tintes/arcoiris-nube'}}],
+      [150,'volcan','Volcán despierto',{color:'#7a2415',set:{hairTint:'tintes/volcan'}}],
+      [180,'nacar','Nácar',{color:'#e6dcea',set:{hairTint:'tintes/nacar'}}],
+      [220,'aurora','Aurora boreal',{color:'#1f7f86',set:{hairTint:'tintes/aurora'}}],
+      [300,'oro-liquido','Oro líquido',{color:'#d99a1c',set:{hairTint:'tintes/oro-liquido'}}],
+    ],
+    // ==== fin: tintes ====
+    // ==== inicio: gafas ====
+    // [precio, [id, nombre, {extras}], [id, nombre, {extras}]]
+    glasses:[
+      [0,['cine','Cine en 3D',{extras:['gafas/cine']}],['palomitas','Butaca y palomitas',{extras:['gafas/palomitas']}]],
+      [0,['cuadradas','Cuadradotas',{extras:['gafas/cuadradas']}],['panal','Panal',{extras:['gafas/panal']}]],
+      [0,['ocho-bits','Ocho bits',{extras:['gafas/ocho-bits']}],['arcade','Reina de los recreativos',{extras:['gafas/arcade']}]],
+      [at(6),['relampago','Relámpago doble',{extras:['gafas/relampago']}],['estrellas','Dos estrellas',{extras:['gafas/estrellas']}]],
+      [at(22),['biplano','Piloto de biplano',{extras:['gafas/biplano']}],['helice','Aviadora de hélice',{extras:['gafas/helice']}]],
+      [at(38),['bobina','Bobina de Faraday',{extras:['gafas/bobina']}],['induccion','Inducción',{extras:['gafas/induccion']}]],
+      [60,['media-luna','Media luna',{extras:['gafas/media-luna']}],['biblioteca','Cadenita de biblioteca',{extras:['gafas/biblioteca']}]],
+      [60,['siesta','Antifaz de siesta',{extras:['gafas/siesta']}],['cinco-minutos','Cinco minutos más',{extras:['gafas/cinco-minutos']}]],
+      [80,['largos','Cien largos',{extras:['gafas/largos']}],['escamas','Escamas de sirena',{extras:['gafas/escamas']}]],
+      [100,['corsario','Parche de corsario',{extras:['gafas/corsario']}],['parche-corazon','Parche de corazón',{extras:['gafas/parche-corazon']}]],
+      [120,['chaparron','Chaparrón',{extras:['gafas/chaparron']}],['margaritas','Margaritas',{extras:['gafas/margaritas']}]],
+      [140,['arrecife','Gafas y tubo',{extras:['gafas/arrecife']}],['coral','Buceadora de coral',{extras:['gafas/coral']}]],
+      [160,['polvo','Cumbre nevada',{extras:['gafas/polvo']}],['alpina','Atardecer alpino',{extras:['gafas/alpina']}]],
+      [180,['soldador','Chispa de soldador',{extras:['gafas/soldador']}],['soplete','Maestra del soplete',{extras:['gafas/soplete']}]],
+      [220,['parabrisas','Limpiaparabrisas',{extras:['gafas/parabrisas']}],['dia-de-lluvia','Ni una gota',{extras:['gafas/dia-de-lluvia']}]],
+      [260,['ojos-de-muelle','Ojos de muelle',{extras:['gafas/ojos-de-muelle']}],['ojos-saltones','Ojos saltones',{extras:['gafas/ojos-saltones']}]],
+      [320,['carnaval','Antifaz de arlequín',{extras:['gafas/carnaval']}],['relojera','Lupa de relojera',{extras:['gafas/relojera']}]],
+      [400,['inventor','Anteojos de inventor',{extras:['gafas/inventor']}],['plumas','Antifaz de plumas',{extras:['gafas/plumas']}]],
+      [550,['grafica','Gráfica en vivo',{extras:['gafas/grafica']}],['constelacion','Constelación',{extras:['gafas/constelacion']}]],
+      [800,['glaciar','Glaciar',{extras:['gafas/glaciar']}],['aurora','Alas de aurora',{extras:['gafas/aurora']}]],
+    ],
+    // ==== fin: gafas ====
+    // ==== inicio: cuello ====
+    // [precio, [id, nombre, {extras}], [id, nombre, {extras}]]
+    neck:[
+      [0,['vaquero','Pañuelo de vaquero',{extras:['cuello/vaquero']}],['nudo-lado','Pañuelo de nudo al lado',{extras:['cuello/nudo-lado']}]],
+      [0,['pajarita-lunares','Pajarita de lunares',{extras:['cuello/pajarita-lunares']}],['lazote','Lazo de bibliotecaria',{extras:['cuello/lazote']}]],
+      [0,['cuentas-gordas','Cuentas gordas',{extras:['cuello/cuentas-gordas']}],['conchas','Conchas de la orilla',{extras:['cuello/conchas']}]],
+      [60,['silbato','Silbato de recreo',{extras:['cuello/silbato']}],['metro','Metro de modista',{extras:['cuello/metro']}]],
+      [60,['toalla','Toalla de entreno',{extras:['cuello/toalla']}],['toalla-playa','Toalla de playa',{extras:['cuello/toalla-playa']}]],
+      [80,['abuela','Bufanda de la abuela',{extras:['cuello/abuela']}],['ochos','Cuello de ochos',{extras:['cuello/ochos']}]],
+      [100,['prensa','Pase de prensa',{extras:['cuello/prensa']}],['margaritas','Collar de margaritas',{extras:['cuello/margaritas']}]],
+      [120,['corbata-viernes','Corbata de viernes',{extras:['cuello/corbata-viernes']}],['cuello-corbatin','Cuello con corbatita',{extras:['cuello/cuello-corbatin']}]],
+      [140,['cencerro','Cencerro de montaña',{extras:['cuello/cencerro']}],['cascabel','Cascabel gigante',{extras:['cuello/cascabel']}]],
+      [160,['cascos-cuello','Cascos de descanso',{extras:['cuello/cascos-cuello']}],['reloj-bolsillo','Reloj de bolsillo',{extras:['cuello/reloj-bolsillo']}]],
+      [180,['serpiente-peluche','Serpiente de peluche',{extras:['cuello/serpiente-peluche']}],['boa-plumas','Boa de plumas',{extras:['cuello/boa-plumas']}]],
+      [at(11),['medalla-oro','Medalla de campeón',{extras:['cuello/medalla-oro']}],['escarapela','Escarapela de campeona',{extras:['cuello/escarapela']}]],
+      [220,['cadena-ancla','Cadena de marinero',{extras:['cuello/cadena-ancla']}],['candado-corazon','Candado de corazón',{extras:['cuello/candado-corazon']}]],
+      [260,['dientes-dino','Dientes de dinosaurio',{extras:['cuello/dientes-dino']}],['gorguera','Cuello isabelino',{extras:['cuello/gorguera']}]],
+      [at(26),['verbena','Bombillas de verbena',{extras:['cuello/verbena']}],['farolillos','Farolillos de papel',{extras:['cuello/farolillos']}]],
+      [320,['chorrera','Chorrera de duque',{extras:['cuello/chorrera']}],['prismaticos','Prismáticos de safari',{extras:['cuello/prismaticos']}]],
+      [400,['camara-turista','Cámara de turista',{extras:['cuello/camara-turista']}],['capelina','Capelina de invierno',{extras:['cuello/capelina']}]],
+      [550,['iman','Imán con limaduras',{extras:['cuello/iman']}],['anillo-induccion','Anillo de inducción',{extras:['cuello/anillo-induccion']}]],
+      [at(43),['laurel-oro','Laurel de oro',{extras:['cuello/laurel-oro']}],['sistema-solar','Sistema solar',{extras:['cuello/sistema-solar']}]],
+      [800,['pectoral','Pectoral del desierto',{extras:['cuello/pectoral']}],['zafiros','Cascada de zafiros',{extras:['cuello/zafiros']}]],
+    ],
+    // ==== fin: cuello ====
+    // ==== inicio: extras ====
+    // zoom = encuadre de la carta si no vale el de cabeza y hombros. [precio, [id, nombre, {extras}], [id, nombre, {extras}]]
+    extra:[
+      [0,['tirita-rayo','Tirita con chispa',{extras:['extras/tirita-rayo'],zoom:'ear'}],['tirita-corazon','Tirita de mimos',{extras:['extras/tirita-corazon'],zoom:'face'}]],
+      [0,['munequera','Muñequeras de felpa',{extras:['extras/munequera'],zoom:'hand'}],['cuentas','Pulseras de verano',{extras:['extras/cuentas'],zoom:'hand'}]],
+      [0,['lapiz','Lápiz en la oreja',{extras:['extras/lapiz'],zoom:'ear'}],['margarita','Margarita en la oreja',{extras:['extras/margarita'],zoom:'ear'}]],
+      [60,['limon','Pendientes de limón',{extras:['extras/limon'],zoom:'ear'}],['cereza','Pendientes de cereza',{extras:['extras/cereza'],zoom:'ear'}]],
+      [80,['cinto-herramientas','Cinturón manitas',{extras:['extras/cinto-herramientas'],zoom:'torso'}],['rinonera-luna','Riñonera de luna',{extras:['extras/rinonera-luna'],zoom:'torso'}]],
+      [100,['tirantes-sastre','Tirantes de sastre',{extras:['extras/tirantes-sastre'],zoom:'torso'}],['tirantes-arcoiris','Tirantes arcoíris',{extras:['extras/tirantes-arcoiris'],zoom:'torso'}]],
+      [120,['reloj-buzo','Reloj de buzo',{extras:['extras/reloj-buzo'],zoom:'hand'}],['reloj-girasol','Reloj girasol',{extras:['extras/reloj-girasol'],zoom:'hand'}]],
+      [150,['guantes-boxeo','Guantes de boxeo',{extras:['extras/guantes-boxeo'],zoom:'hand'}],['manoplas-nieve','Manoplas de nieve',{extras:['extras/manoplas-nieve'],zoom:'hand'}]],
+      [180,['globo-estrella','Globo estrella',{extras:['extras/globo-estrella'],zoom:'stage'}],['globo-corazon','Globo corazón',{extras:['extras/globo-corazon'],zoom:'stage'}]],
+      [220,['monopatin','Monopatín a la espalda',{extras:['extras/monopatin'],zoom:'back'}],['tabla-surf','Tabla de surf coral',{extras:['extras/tabla-surf'],zoom:'back'}]],
+      [260,['mochila-cole','Mochila de recreo',{extras:['extras/mochila-cole'],zoom:'back'}],['mochila-fresa','Mochila fresón',{extras:['extras/mochila-fresa'],zoom:'back'}]],
+      [320,['cola-dino','Cola de dinosaurio',{extras:['extras/cola-dino'],zoom:'back'}],['cola-zorro','Cola de zorro',{extras:['extras/cola-zorro'],zoom:'back'}]],
+      [400,['guitarra','Guitarra viajera',{extras:['extras/guitarra'],zoom:'back'}],['ukelele-pina','Ukelele piña',{extras:['extras/ukelele-pina'],zoom:'back'}]],
+      [500,['camaleon','Camaleón de guardia',{extras:['extras/camaleon']}],['pulpito','Pulpito marinero',{extras:['extras/pulpito']}]],
+      [650,['nube-grunona','Nube gruñona',{extras:['extras/nube-grunona']}],['nube-arcoiris','Nube con arcoíris',{extras:['extras/nube-arcoiris']}]],
+      [900,['capa-tormenta','Capa de tormenta',{extras:['extras/capa-tormenta'],zoom:'back'}],['capa-estrellas','Capa de estrellas',{extras:['extras/capa-estrellas'],zoom:'back'}]],
+      [1400,['alas-relojeria','Alas de relojería',{extras:['extras/alas-relojeria'],zoom:'back'}],['alas-cristal','Alas de cristal',{extras:['extras/alas-cristal'],zoom:'back'}]],
+      [at(13),['banda-campeon','Banda de campeón',{extras:['extras/banda-campeon'],zoom:'torso'}],['banda-gala','Banda de gala',{extras:['extras/banda-gala'],zoom:'torso'}]],
+      [at(30),['dron','Dron de compañía',{extras:['extras/dron']}],['planeta-bolsillo','Planeta de bolsillo',{extras:['extras/planeta-bolsillo']}]],
+      [at(50),['mochila-bobina','Mochila de la bobina',{extras:['extras/mochila-bobina'],zoom:'back'}],['mochila-plasma','Mochila de plasma',{extras:['extras/mochila-plasma'],zoom:'back'}]],
+    ],
+    // ==== fin: extras ====
+    // ==== inicio: caras ====
+    // [precio, [id, nombre, {set}], [id, nombre, {set}]]
+    face:[
+      [0,['sonrison','Sonrisón',{set:{face:'caras/sonrison'}}],['risa','Risa contagiosa',{set:{face:'caras/risa'}}]],
+      [0,['boquiabierto','Boquiabierto',{set:{face:'caras/boquiabierto'}}],['ojiplatica','Ojiplática',{set:{face:'caras/ojiplatica'}}]],
+      [0,['siesta','Modo siesta',{set:{face:'caras/siesta'}}],['cinco-minutos','Sueño profundo',{set:{face:'caras/cinco-minutos'}}]],
+      [0,['mosqueado','Mosqueado',{set:{face:'caras/mosqueado'}}],['enfurrunada','Enfurruñada',{set:{face:'caras/enfurrunada'}}]],
+      [0,['guino','Guiño pillo',{set:{face:'caras/guino'}}],['guino-pestanas','Guiño con pestañas',{set:{face:'caras/guino-pestanas'}}]],
+      [0,['colorado','Colorado',{set:{face:'caras/colorado'}}],['tierra-tragame','Qué corte',{set:{face:'caras/tierra-tragame'}}]],
+      [0,['puchero','Puchero',{set:{face:'caras/puchero'}}],['lagrimon','Lagrimón',{set:{face:'caras/lagrimon'}}]],
+      [at(21),['alto-voltaje','Alto voltaje',{set:{face:'caras/alto-voltaje'}}],['chispa-dorada','Chispa dorada',{set:{face:'caras/chispa-dorada'}}]],
+      [at(35),['hueso-contento','Hueso contento',{set:{face:'caras/hueso-contento'}}],['escamas-sirena','Sirena de gala',{set:{face:'caras/escamas-sirena'}}]],
+      [60,['lengua-fuera','Lengua fuera',{set:{face:'caras/lengua-fuera'}}],['burlona','Burlona',{set:{face:'caras/burlona'}}]],
+      [80,['ceja-sospechosa','Ceja sospechosa',{set:{face:'caras/ceja-sospechosa'}}],['no-cuela','Eso no cuela',{set:{face:'caras/no-cuela'}}]],
+      [100,['noche-examen','Noche de examen',{set:{face:'caras/noche-examen'}}],['cara-de-lunes','Cara de lunes',{set:{face:'caras/cara-de-lunes'}}]],
+      [120,['bigote-feria','Bigote de feria',{set:{face:'caras/bigote-feria'}}],['rabillo','Rabillo perfecto',{set:{face:'caras/rabillo'}}]],
+      [150,['bigoton','Bigotón de abuelo',{set:{face:'caras/bigoton'}}],['labios-cereza','Labios cereza',{set:{face:'caras/labios-cereza'}}]],
+      [180,['brackets','Brackets nuevos',{set:{face:'caras/brackets'}}],['brackets-arcoiris','Brackets arcoíris',{set:{face:'caras/brackets-arcoiris'}}]],
+      [220,['barba-lenador','Barba de leñador',{set:{face:'caras/barba-lenador'}}],['un-ojo-de-cada','Un ojo de cada',{set:{face:'caras/un-ojo-de-cada'}}]],
+      [260,['enamorado','Flechado',{set:{face:'caras/enamorado'}}],['corazonada','Corazonada',{set:{face:'caras/corazonada'}}]],
+      [320,['barba-trenzada','Barba trenzada',{set:{face:'caras/barba-trenzada'},zoom:'bust'}],['purpurina','Lluvia de purpurina',{set:{face:'caras/purpurina'}}]],
+      [400,['lince-feria','Tigre de feria',{set:{face:'caras/lince-feria'}}],['mariposa','Mariposa pintada',{set:{face:'caras/mariposa'}}]],
+      [550,['ojos-voltio','Mirada de voltio',{set:{face:'caras/ojos-voltio'}}],['mirada-estelar','Mirada estelar',{set:{face:'caras/mirada-estelar'}}]],
+    ],
+    // ==== fin: caras ====
+    // ==== inicio: pieles ====
+    // color = el tono base; set.skinTint = el dibujo, si no es lisa. [precio, id, nombre, {color}]
+    skin:[
+      [0,'nata','Nata con frambuesa',{color:'#ffe8db',set:{skinTint:'pieles/nata'}}],
+      [0,'melocoton','Melocotón',{color:'#f3b9a2'}],
+      [0,'aceituna','Aceituna dorada',{color:'#c0a06c'}],
+      [0,'jengibre','Jengibre',{color:'#dba86f'}],
+      [0,'arcilla','Arcilla roja',{color:'#a65d42'}],
+      [0,'cafe','Café solo',{color:'#5a3628',set:{skinTint:'pieles/cafe'}}],
+      [0,'pecas','Pecas de sol',{color:'#fbcdaa',set:{skinTint:'pieles/pecas'}}],
+      [0,'vitiligo','Vitíligo',{color:'#7c4a2f',set:{skinTint:'pieles/vitiligo'}}],
+      [0,'lunares','Avellana con lunares',{color:'#a56a45',set:{skinTint:'pieles/lunares'}}],
+      [0,'marca','Marca de nacimiento',{color:'#edbd94',set:{skinTint:'pieles/marca'}}],
+      [at(18),'cobre','Cobre con verdín',{color:'#e08d58',set:{skinTint:'pieles/cobre'}}],
+      [at(34),'lava','Lava dormida',{color:'#74697a',set:{skinTint:'pieles/lava'}}],
+      [at(55),'pompa','Pompa de jabón',{color:'#e3d3f7',set:{skinTint:'pieles/pompa'}}],
+      [120,'menta','Menta con pepitas',{color:'#a4e5ce',set:{skinTint:'pieles/menta'}}],
+      [150,'madera','Madera de pino',{color:'#dca765',set:{skinTint:'pieles/madera'}}],
+      [200,'cebra','Cebra de sorbete',{color:'#ffd9cf',set:{skinTint:'pieles/cebra'}}],
+      [250,'escamas','Escamas de lagarto',{color:'#7fc065',set:{skinTint:'pieles/escamas'}}],
+      [300,'marmol','Mármol con oro',{color:'#f1efee',set:{skinTint:'pieles/marmol'}}],
+      [400,'hielo','Hielo de glaciar',{color:'#b4e3fa',set:{skinTint:'pieles/hielo'}}],
+      [600,'galaxia','Galaxia',{color:'#7d58d4',set:{skinTint:'pieles/galaxia'}}],
+    ],
+    // ==== fin: pieles ====
+    // Gestos, para los dos cuerpos: lo que hace el avatar en cada celebración y en la rueda de emotes. [precio, id, nombre, {kind, icon, rest, label}]
+    emote:[
+      // ==== inicio: celebraciones ====
+      [60,'nube-propia','Nube propia',{kind:'decepcion',icon:'🌧️',rest:'sad'}],
+      [80,'confeti','Cañón de confeti',{kind:'celebracion',icon:'🎉',rest:'cheer',label:'Confeti'}],
+      [100,'yoyo','Yoyó sin mirar',{kind:'neutro',icon:'🪀',rest:'meh',label:'Yoyó'}],
+      [120,'despertador','¿Ya es la hora?',{kind:'neutro',icon:'⏰',rest:'meh',label:'Despertador'}],
+      [150,'bandera','Bandera blanca',{kind:'decepcion',icon:'🏳️',rest:'sad',label:'Me rindo'}],
+      [180,'globo','Globo con prisa',{kind:'celebracion',icon:'🎈',rest:'cheer',label:'Globo'}],
+      [220,'cafe','Sorbo de café',{kind:'neutro',icon:'☕',rest:'meh',label:'Café'}],
+      [260,'helado','Helado al suelo',{kind:'decepcion',icon:'🍦',rest:'sad',label:'Helado'}],
+      [320,'caja','No estoy',{kind:'decepcion',icon:'📦',rest:''}],
+      [400,'girasol','Girasol instantáneo',{kind:'celebracion',icon:'🌻',rest:'cheer',label:'Girasol'}],
+      [500,'hielo','Me quedo helado',{kind:'decepcion',icon:'🧊',rest:'sad',label:'Hielo'}],
+      [600,'hoyo','Tierra, trágame',{kind:'decepcion',icon:'🕳️',rest:'sad',label:'Al hoyo'}],
+      [700,'martillo','Martillo de feria',{kind:'celebracion',icon:'🔨',rest:'cheer',label:'Mazazo'}],
+      [900,'ola','En la cresta de la ola',{kind:'celebracion',icon:'🌊',rest:'cheer',label:'Ola'}],
+      [1200,'alta-tension','Alta tensión',{kind:'celebracion',icon:'⚡',rest:'cheer'}],
+      [1500,'fuegos','Fuegos artificiales',{kind:'celebracion',icon:'🎆',rest:'cheer',label:'Fuegos'}],
+      [2000,'gran-copa','La gran copa',{kind:'celebracion',icon:'🏆',rest:'cheer'}],
+      [at(17),'medalla','Medalla al cuello',{kind:'celebracion',icon:'🥇',rest:'cheer',label:'Medalla'}],
+      [at(29),'campana','Toque de campana',{kind:'celebracion',icon:'🔔',rest:'cheer',label:'Campana'}],
+      [at(42),'corona','Corona a medida',{kind:'celebracion',icon:'👑',rest:'cheer',label:'Corona'}],
+      // ==== fin: celebraciones ====
+      // ==== inicio: emotes ====
+      [at(19),'reverencia','Reverencia con flores',{kind:'celebracion',icon:'🙇',rest:'cheer',label:'Reverencia'}],
+      [at(33),'corazon','De corazón',{kind:'celebracion',icon:'🥰',rest:'cheer'}],
+      [at(48),'corriente','Corriente alterna',{kind:'baile',icon:'🧑‍🔬',rest:'cheer',label:'Corriente'}],
+      [60,'aplauso','Aplauso',{kind:'celebracion',icon:'👏',rest:'cheer'}],
+      [80,'acercate','¡Ven aquí!',{kind:'neutro',icon:'🙋',rest:''}],
+      [100,'pasacalles','Pasacalles',{kind:'baile',icon:'🥁',rest:'cheer'}],
+      [120,'chiton','Chitón',{kind:'neutro',icon:'🤫',rest:''}],
+      [150,'gallina','Gallinero',{kind:'baile',icon:'🐔',rest:'cheer'}],
+      [180,'cabezada','Cabezada',{kind:'decepcion',icon:'😴',rest:'meh'}],
+      [220,'zombi','Zombi con ritmo',{kind:'baile',icon:'🧟',rest:'cheer',label:'Zombi'}],
+      [260,'platano','Diga, diga',{kind:'neutro',icon:'🍌',rest:''}],
+      [320,'cangrejo','Paso del cangrejo',{kind:'baile',icon:'🦀',rest:'cheer',label:'Cangrejo'}],
+      [400,'palomitas','Palomitas',{kind:'neutro',icon:'🍿',rest:''}],
+      [500,'hinchable','Hinchable al viento',{kind:'baile',icon:'🤪',rest:'cheer',label:'Hinchable'}],
+      [600,'selfie','Foto de recuerdo',{kind:'celebracion',icon:'🤳',rest:'cheer',label:'Foto'}],
+      [700,'cocos','Ritmo de coco',{kind:'baile',icon:'🥥',rest:'cheer',label:'Cocos'}],
+      [900,'vals','Vals con la escoba',{kind:'baile',icon:'🎼',rest:'cheer',label:'Vals'}],
+      [1200,'malabares','Malabares de frutería',{kind:'celebracion',icon:'🤹',rest:'cheer',label:'Malabares'}],
+      [1500,'guitarra','Solo eléctrico',{kind:'baile',icon:'🎸',rest:'cheer',label:'Guitarra'}],
+      [2000,'claque','Noche de estreno',{kind:'baile',icon:'🎭',rest:'cheer',label:'Claqué'}],
+      // ==== fin: emotes ====
+    ]
+  };
+  for(const [slot,tones] of [['hairColor','HAIR'],['skin','SKIN']])for(const [,id,,{color}] of MORE[slot])PALETTE[tones][id]=color;
+  // wide = es de la ampliación (scripts/simular-economia.mjs compara la economía con ella y sin ella).
+  const graded=(slot,grade,[id,name,more])=>item(slot,id,name,typeof grade==='number'?grade:0,{...more,...(typeof grade==='number'?{}:grade),wide:true});
+  // which: 1 = la pieza de hombre de cada fila, 2 = la de mujer. Las filas compartidas llevan la pieza suelta.
+  const morePieces=which=>Object.entries(MORE).flatMap(([slot,rows])=>rows.filter(row=>Array.isArray(row[1])).map(row=>graded(slot,row[0],row[which])));
+  const moreShared=()=>Object.entries(MORE).flatMap(([slot,rows])=>rows.filter(row=>!Array.isArray(row[1])).map(([grade,...piece])=>graded(slot,grade,piece)));
+  // Gestos (decisión 0147): son piezas del catálogo como las demás (gratis, de pago, de cofre o por nivel), pero no se llevan
+  // puestas: se eligen para un momento (Celebraciones) o para la rueda (Emotes). Por eso «emote» no está en SLOTS. kind = tipo
+  // (celebracion, baile, decepcion o neutro); icon = su emoji; rest = cómo se queda el avatar después ('cheer' contento, 'sad'
+  // triste, 'meh' indiferente, 'ko' tumbado, '' normal); label = nombre corto para la rueda. Los que el juego usa de serie son gratis.
+  const gesture=(id,name,price,kind,icon,rest='',label='')=>item('emote',id,name,price,{kind,icon,rest,...(label?{label}:{})});
+  const GESTURES=()=>[
+    gesture('clavada','¡Clavada!',0,'celebracion','🎯','cheer'),gesture('salto','Salto',0,'celebracion','🙌','cheer'),
+    gesture('puno','Puño al cielo',0,'celebracion','✊','cheer','¡Vamos!'),gesture('giro','Giro',0,'celebracion','🌀','cheer'),
+    gesture('bailar','Baile',0,'baile','💃','cheer','Bailar'),gesture('robot','Robot',250,'baile','🤖','cheer'),
+    gesture('aspersor','Aspersor',120,'baile','💦','cheer'),gesture('disco','Disco',180,'baile','🕺','cheer'),
+    gesture('twist','Twist',150,'baile','🎶','cheer'),gesture('balanceo','Balanceo',100,'baile','👐','cheer'),
+    gesture('dab','Dab',220,'baile','😎','cheer'),gesture('correr','Correr en el sitio',80,'baile','🏃','cheer','Correr'),
+    gesture('casi','Por poco',0,'decepcion','😬'),gesture('encoger','Encoger los hombros',0,'neutro','😕','meh','Me da igual'),
+    gesture('facepalm','Mano a la cara',0,'decepcion','🤦','sad','Vaya fallo'),gesture('horror','Manos a la cabeza',0,'decepcion','😱','sad','¡Qué horror!'),
+    gesture('desmayo','Desmayo',0,'decepcion','😵','ko'),gesture('suspiro','Suspiro',0,'decepcion','😮‍💨','sad'),
+    gesture('negar','Negar',0,'decepcion','🙅','sad','No'),gesture('saludo','Saludo',0,'neutro','👋','','Saludar'),
+    gesture('saludo2','Saludo corto',0,'neutro','✋'),gesture('pensar','Pensar',0,'neutro','🤔'),gesture('hombros','Ni idea',0,'neutro','🤷','meh')
+  ];
   // Camisetas de selección (decisión 0045): todos los países hispanohablantes y algunos europeos. El estampado '#código' pone
   // la bandera en el pecho y las siglas del país a la espalda (avatar3d.js). [código, país, color de la prenda, color de las siglas].
   const FLAGS=[
@@ -249,14 +579,15 @@
     ...[['sulley','Sulley',2500,['#2bb6c9','#2bb6c9','#2bb6c9','#2bb6c9']],['stitch','Stitch',2500,['#4a8be0','#a9d6f6','#4a8be0','#4a8be0']],
       ['spiderman','Spider-Man',3000,['#d8212c','#d8212c','#2557c9','#d8212c']],['ironman','Iron Man',3500,['#c2161f','#c2161f','#f2b632','#c2161f']]
     ].map(([id,name,price,tones])=>item('costume',id,name,price,{set:{costume:id,tones}})),
-    item('hat','','Nada'),item('glasses','','Nada'),item('neck','','Nada'),item('extra','','Nada'),
+    item('outfit','','Ninguno'),item('hat','','Nada'),item('glasses','','Nada'),item('neck','','Nada'),item('extra','','Nada'),
     ...[['negro','Negro'],['castano','Castaño'],['rubio','Rubio'],['pelirrojo','Pelirrojo'],['gris','Gris'],['azul','Azul',60],['rosa','Rosa',60],['verde','Verde',60],['violeta','Violeta',60],['platino','Platino',80],['naranja','Naranja',80],['turquesa','Turquesa',80]].map(([id,name,price])=>item('hairColor',id,name,price,{color:PALETTE.HAIR[id]})),
-    ...[['clara','Clara'],['miel','Miel'],['tostada','Tostada'],['canela','Canela'],['cacao','Cacao'],['ebano','Ébano']].map(([id,name])=>item('skin',id,name,0,{color:PALETTE.SKIN[id]}))
+    ...[['clara','Clara'],['miel','Miel'],['tostada','Tostada'],['canela','Canela'],['cacao','Cacao'],['ebano','Ébano']].map(([id,name])=>item('skin',id,name,0,{color:PALETTE.SKIN[id]})),
+    ...GESTURES(),...moreShared()
   ];
   // Las piezas de mujer llevan el prefijo «mj-» en el identificador, para que no choquen con las de hombre.
-  const CATALOG=[...SHARED,...MEN.map(entry=>({...entry,for:'hombre'})),...WOMEN.map(entry=>({...entry,id:'mj-'+entry.id,for:'mujer'}))];
-  const DEFAULT={costume:'',top:'cam-blanca',bottom:'ancho-lavado',shoes:'skate-blanco',hat:'',hair:'puntas',hairColor:'negro',glasses:'',neck:'',extra:'',face:'chulo',skin:'miel'};
-  const DEFAULTS={hombre:DEFAULT,mujer:{costume:'',top:'mj-top-blanco',bottom:'mj-ancho-lavado',shoes:'mj-skate-blanco',hat:'',hair:'mj-liso',hairColor:'castano',glasses:'',neck:'',extra:'',face:'mj-chula',skin:'miel'}};
+  const CATALOG=[...SHARED,...[...MEN,...morePieces(1)].map(entry=>({...entry,for:'hombre'})),...[...WOMEN,...morePieces(2)].map(entry=>({...entry,id:'mj-'+entry.id,for:'mujer'}))];
+  const DEFAULT={costume:'',outfit:'',top:'cam-blanca',bottom:'ancho-lavado',shoes:'skate-blanco',hat:'',hair:'puntas',hairColor:'negro',glasses:'',neck:'',extra:'',face:'chulo',skin:'miel'};
+  const DEFAULTS={hombre:DEFAULT,mujer:{costume:'',outfit:'',top:'mj-top-blanco',bottom:'mj-ancho-lavado',shoes:'mj-skate-blanco',hat:'',hair:'mj-liso',hairColor:'castano',glasses:'',neck:'',extra:'',face:'mj-chula',skin:'miel'}};
   const bodyOf=look=>look&&look.body==='mujer'?'mujer':'hombre',defaults=body=>DEFAULTS[body]||DEFAULT;
   // Acabados (decisión 0072): versiones cromada, holográfica y dorada de las piezas de pago de ropa, pantalón,
   // zapatillas y cabeza. No están en el catálogo: salen de la pieza normal, con el acabado detrás de «--» en el
@@ -265,7 +596,9 @@
   // earned = la pieza se gana jugando (por nivel, «Casi casi», Circuito, rango o medalla): no pasa por la tienda.
   const earned=entry=>!!entry&&!!(entry.level||entry.casi||entry.circuito||entry.rango||entry.medalla);
   const finishable=entry=>!!entry&&FINISH_SLOTS.includes(entry.slot)&&entry.price>0&&!earned(entry)&&!entry.edition;
-  const plain=(slot,id)=>CATALOG.find(entry=>entry.slot===slot&&entry.id===id);
+  // Índice por hueco e identificador: cada carta traduce un look entero, y recorrer el catálogo cada vez frenaba el armario.
+  const byKey=new Map();for(const entry of CATALOG){const key=entry.slot+':'+entry.id;if(!byKey.has(key))byKey.set(key,entry)}
+  const plain=(slot,id)=>byKey.get(slot+':'+id);
   // Una pieza del catálogo, o una con acabado (finish = el acabado, base = el identificador de la pieza normal).
   function find(slot,id){
     const entry=plain(slot,id);if(entry||typeof id!=='string')return entry;
@@ -278,7 +611,7 @@
   }
   // Piezas de un hueco que puede llevar un cuerpo: las suyas y las compartidas.
   // Las ediciones que aún no han salido no se enseñan.
-  const madridToday=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date());
+  const madridDay=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}),madridToday=()=>madridDay.format(new Date());
   const pieces=(slot,body)=>{const today=madridToday();return CATALOG.filter(entry=>entry.slot===slot&&(!entry.for||entry.for===body)&&!(entry.edition&&entry.edition.from>today))};
   // Un look siempre completo: las piezas desconocidas (de una versión anterior o más nueva) o del otro cuerpo pasan a las de
   // por defecto. Un look sin cuerpo (anterior a la decisión 0028) es de hombre.
@@ -297,21 +630,37 @@
   // Cómo se enseña una pieza en la tienda: el muñeco por defecto con esa pieza puesta (las zapatillas, con pantalón corto).
   // Las piezas compartidas se enseñan sobre el cuerpo que se lleva puesto.
   function preview(entry,body='hombre'){const own=entry.for||body;return {...DEFAULTS[own],body:own,...(entry.slot==='shoes'?{bottom:own==='mujer'?'mj-corto-vaquero':'corto-negro'}:{}),[entry.slot]:entry.id}}
+  // Con qué encuadre se enseña cada pieza en su carta (armario, cofres, Pase y mercado): el de su hueco, o el suyo si lleva zoom.
+  // Devuelve las opciones de render.
+  const VIEW={costume:'stage',outfit:'stage',top:'torso',neck:'torso',bottom:'legs',shoes:'shoes',glasses:'face',face:'face',emote:'stage'};
+  const framing=entry=>{const zoom=entry.zoom||VIEW[entry.slot]||'bust';return zoom==='bust'?{bust:true}:{zoom,...(entry.slot==='emote'?{gesture:entry.id}:{})}};
+  // Ponerse una pieza sobre un look. Una skin completa (decisión 0112) tapa todo lo demás: ponerse cualquier otra cosa la quita.
+  // Un traje hace de ropa, pantalón y zapatillas: ponerse una de las tres lo quita.
+  // Los gestos no se llevan puestos.
+  function wear(look,slot,id){
+    if(slot==='emote')return look;
+    const next={...look,[slot]:id};
+    if(slot!=='costume')next.costume='';
+    if(['top','bottom','shoes'].includes(slot))next.outfit='';
+    if(slot==='outfit'&&find(slot,id)?.capped)next.hat='';
+    return next;
+  }
   // Rareza según el precio: da color a la etiqueta de la tienda.
   const rarity=entry=>earned(entry)||entry.edition||entry.plus?'nivel':entry.price>=1400?'legendaria':entry.price>=600?'epica':entry.price>=250?'rara':entry.price>=100?'especial':'comun';
   // Silueta plana de reserva: es lo que se ve hasta que carga el 3D, o si el navegador no puede con él.
   function fallback(raw,mode){
-    const T=raw.costume&&raw.tones,skin=T?T[0]:PALETTE.SKIN[raw.skin]||PALETTE.SKIN.miel,hair=PALETTE.HAIR[raw.hairColor]||PALETTE.HAIR.negro,body=T?T[1]:PALETTE.CLOTH[raw.topColor]||PAPER,legs=T?T[2]:PALETTE.DENIM[raw.bottomColor]||PALETTE.DENIM.lavado,feet=T?T[3]:PALETTE.CLOTH[raw.shoesColor]||PAPER;
-    const view={bust:'10 0 100 100',legs:'20 118 80 80',shoes:'30 128 60 60',torso:'15 78 90 90'}[mode]||'0 0 120 180';
+    const T=raw.costume&&raw.tones,O=!T&&raw.outfit&&raw.wear,skin=T?T[0]:PALETTE.SKIN[raw.skin]||PALETTE.SKIN.miel,hair=PALETTE.HAIR[raw.hairColor]||PALETTE.HAIR.negro,body=T?T[1]:O?O[0]:PALETTE.CLOTH[raw.topColor]||PAPER,legs=T?T[2]:O?O[1]:PALETTE.DENIM[raw.bottomColor]||PALETTE.DENIM.lavado,feet=T?T[3]:O?O[2]:PALETTE.CLOTH[raw.shoesColor]||PAPER;
+    const view={bust:'10 0 100 100',face:'20 10 80 80',ear:'20 10 80 80',legs:'20 118 80 80',shoes:'30 128 60 60',torso:'15 78 90 90',back:'0 60 120 120',hand:'50 90 60 60'}[mode]||'0 0 120 180';
     return `<svg class="avatar-fallback" viewBox="${view}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="#1b1f27" stroke-width="3" stroke-linejoin="round"><rect x="44" y="128" width="14" height="40" rx="6" fill="${legs}"/><rect x="62" y="128" width="14" height="40" rx="6" fill="${legs}"/><rect x="39" y="162" width="20" height="12" rx="5" fill="${feet}"/><rect x="61" y="162" width="20" height="12" rx="5" fill="${feet}"/><rect x="34" y="90" width="52" height="46" rx="14" fill="${body}"/><rect x="24" y="16" width="72" height="68" rx="26" fill="${skin}"/>${T||raw.hair==='calvo'?'':`<path d="M24 46Q24 14 60 14Q96 14 96 46Q78 30 60 34Q42 30 24 46Z" fill="${hair}"/>`}</g><ellipse cx="46" cy="54" rx="4" ry="7" fill="#1b1f27"/><ellipse cx="74" cy="54" rx="4" ry="7" fill="#1b1f27"/></svg>`;
   }
-  // bust: cabeza y hombros (marcador, avisos). zoom: 'legs', 'shoes' o 'torso' para la tienda, 'stage' = cuerpo entero con sitio a los lados (reto diario). live: animado, para las pantallas
+  // bust: cabeza y hombros (marcador, avisos). zoom: 'legs', 'shoes', 'torso', 'face', 'ear', 'back' o 'hand' para la tienda, 'stage' = cuerpo entero con sitio a los lados (reto diario). live: animado, para las pantallas
   // grandes; drag: se puede girar arrastrando; emote: gesto ('wave', 'cheer', 'sad' o 'hurt'); turn: hacia dónde mira (radianes).
-  function render(look,{bust=false,label='',zoom='',live=false,drag=false,emote='',turn,reaction}={}){
-    const raw=resolve(look),mode=bust?'bust':zoom||'full',data=encodeURIComponent(JSON.stringify({look:raw,mode,live,drag,emote,turn,reaction}));
+  // gesture: en una foto fija, el gesto del catálogo que está haciendo (en su momento más claro).
+  function render(look,{bust=false,label='',zoom='',live=false,drag=false,emote='',turn,reaction,gesture}={}){
+    const raw=resolve(look),mode=bust?'bust':zoom||'full',data=encodeURIComponent(JSON.stringify({look:raw,mode,live,drag,emote,turn,reaction,gesture}));
     return `<span class="avatar-view" data-mode="${mode}" data-avatar="${data}" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true"'}>${fallback(raw,mode)}</span>`;
   }
   // Ya no hay fondos: el avatar se enseña sobre un foco claro.
   const background=()=>'radial-gradient(circle at 50% 36%,#fffdf7 0,#efe7d4 62%,#e4d9bf 100%)';
-  window.Avatar={SLOTS,BODIES,CATALOG,RANKS,earned,EDITIONS,FINISHES,FINISH_SLOTS,finishable,DEFAULT,PALETTE,defaults,pieces,find,normalize,resolve,preview,render,background,rarity};
+  window.Avatar={SLOTS,BODIES,CATALOG,RANKS,earned,EDITIONS,FINISHES,FINISH_SLOTS,finishable,DEFAULT,PALETTE,defaults,pieces,find,normalize,resolve,preview,framing,wear,render,background,rarity};
 })();

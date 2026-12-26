@@ -227,6 +227,9 @@ function drawAvatar(viewing) {
   try {
     if (!viewing.avatar) {
       const look = window.Avatar.resolve(window.Progress?.look?.());
+      // Faltan dibujos del armario: en cuanto lleguen se vuelve a intentar.
+      const absent = window.Avatar3D.pending?.(look) || [];
+      if (absent.length) { window.Avatar3D.load(absent).then(() => drawAvatar(viewing)); return; }
       viewing.avatar = window.Avatar3D.firstPerson(viewing.avatarCanvas, look, viewing.ground);
     }
     if (viewing.avatar) {
