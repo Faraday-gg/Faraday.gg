@@ -14,7 +14,6 @@
   const link=url=>/^https?:\/\//.test(url||'')?esc(url):'#';
   const number=new Intl.NumberFormat('es-ES',{maximumFractionDigits:4,useGrouping:'always'}),fmt=value=>number.format(value);
   // Para el error medio de un trazo bastan tres cifras.
-  const rough=new Intl.NumberFormat('es-ES',{maximumSignificantDigits:3,useGrouping:'always'}),brief=value=>rough.format(value);
   const whole=new Intl.NumberFormat('es-ES',{maximumFractionDigits:0,useGrouping:'always'}),int=value=>whole.format(value);
   const icon=body=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
   // name = el nombre completo; short = el que cabe en el selector; unit = a qué se refiere el tiempo de cada ronda;
@@ -29,7 +28,7 @@
     {id:'traza',name:'Traza la tendencia',short:'Traza',tone:'cian',unit:'por gráfica',icon:icon('<path d="M3 20h18M4 15l4-5 4 3 3-5"/><path d="m15 8 5-4" stroke-dasharray="2 2.6"/>'),
       pitch:'Misma gráfica para los dos. Quien peor la continúa, pierde vida.',
       how:['Los dos veis el principio de la misma gráfica y dibujáis cómo siguió.','Quien más se separa de los datos reales pierde vida.']},
-    {id:'archivo',name:'Archivo Vivo',short:'Archivo',tone:'violeta',unit:'por foto',icon:icon('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="15.5" cy="9.5" r="1.5"/><path d="m3 17 6-6 7 8"/>'),
+    {id:'archivo',name:'Archivo Vivo',short:'Archivo Vivo',tone:'violeta',unit:'por foto',icon:icon('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="15.5" cy="9.5" r="1.5"/><path d="m3 17 6-6 7 8"/>'),
       pitch:'Misma foto para los dos. Quien más se aleja del año, pierde vida.',
       how:['Los dos veis la misma fotografía histórica, podéis entrar en ella en 360° y decís de qué año es.','Quien más se aleja del año real pierde vida.']}
   ];
@@ -115,8 +114,8 @@ ${card}</div></div>`;
   const Archive=()=>window.ArchivoVivo||null;
   const sceneOf=q=>Archive()?.scene(q.id)||null;
   // La foto como en el modo: con recreación 360° es un botón para entrar en el año; si no, la foto de archivo plana.
-  function archivePhoto(q){
-    const scene=sceneOf(q);if(scene)return Archive().photo(scene);
+  function archivePhoto(q,answered){
+    const scene=sceneOf(q);if(scene)return Archive().photo(scene,answered);
     return `<div class="av-photo"><img src="${esc(q.photo)}" alt="${esc(q.alt)}"></div><div class="av-photo-caption"><p>Fotografía de archivo</p></div>`;
   }
   // El año marcado de cada ronda: sobrevive a los repintados y es el que cuenta si se acaba el tiempo.
@@ -143,7 +142,7 @@ ${card}</div></div>`;
     if(!immersion)return false;
     const {viewing,stage,q,root,ticker}=immersion;immersion=null;
     clearInterval(ticker);viewing?.destroy();root.classList.remove('dg-av-immersive');
-    if(stage.isConnected){stage.innerHTML=archivePhoto(q);if(focus)(root.querySelector('#av-year')||root.querySelector('#duel-title'))?.focus({preventScroll:true})}
+    if(stage.isConnected){stage.innerHTML=archivePhoto(q,!root.querySelector('#duel-form'));if(focus)(root.querySelector('#av-year')||root.querySelector('#duel-title'))?.focus({preventScroll:true})}
     return true;
   }
 
@@ -250,7 +249,7 @@ ${raw?`<p class="ascension-eyebrow">${esc(mark.label)}</p>`:''}<h3 id="duel-titl
 <div class="ascension-outcome"><p><strong>${metres?'+':''}${int(metres)} m</strong><small>${raw?'+':''}${int(raw)} puntos</small></p>${bonus?`<p class="ascension-bonus">Incluye +${int(BONUS_METRES)} m de impulso extra</p>`:''}</div>
 ${columns(ui,ui.seats.map(seat=>column(view,ui,seat,answerText(round.guesses[seat]),marks[seat]?esc(marks[seat].label):'—')).join(''))}
 </section>`;
-      const extra=`<div class="ascension-result-details dg-asc-details">${(info.examples||[]).length?`<details><summary>Otras respuestas <small>· ${fmt(info.count||0)} en total</small></summary><ul>${info.examples.map(one=>`<li>${esc(one.name)} · ${int(one.raw)} pts · ${esc(one.label)}</li>`).join('')}</ul></details>`:''}
+      const extra=`<div class="ascension-result-details dg-asc-details">${(info.examples||[]).length?`<details><summary>Otras respuestas <small>· ${fmt(info.count||0)} en total</small></summary><ul>${info.examples.map(one=>`<li>${esc(one.name)} · ${int(one.raw)} ${one.raw===1?'punto':'puntos'} · ${esc(one.label)}</li>`).join('')}</ul></details>`:''}
 <details><summary>Ver pregunta y fuentes</summary><p>${esc(q.title)}</p><ul>${(info.sources||[]).map(source=>`<li>${sourceLine(source)}</li>`).join('')}</ul></details></div>`;
       return {head:ascensionLayout(view,card),extra};
     }
@@ -260,21 +259,22 @@ ${columns(ui,ui.seats.map(seat=>column(view,ui,seat,answerText(round.guesses[sea
       const drawn=mine!=null&&own.sent&&board.complete()?board.trace:null;
       const peers=ui.seats.filter(seat=>seat!==you&&!ui.out(seat)&&round.guesses[seat]!=null).map(seat=>round.guesses[seat]);
       const changeUnit=q.unit.startsWith('%')?'puntos porcentuales':q.unit;
+      const shown=value=>window.TrendsBoard.fmtValue(result,value);
       const head=`<section class="trends-card dg-trends">${trendHeading(q)}${board.plot(q,result,drawn,peers)}
-<div class="trends-points"><strong>${fmt(mark?.score||0)} pts</strong><span>${mine==null?'Sin trazo: se acabó el tiempo':`Error medio: ${fmt(mark?.error??0)} ${esc(changeUnit)}`}</span></div></section>
-${columns(ui,ui.seats.map(seat=>column(view,ui,seat,marks[seat]?`±${esc(brief(marks[seat].error))}`:'Sin trazo',marks[seat]?'de error medio':'—')).join(''))}`;
+<div class="trends-points"><strong>${fmt(mark?.score||0)} ${mark?.score===1?'punto':'puntos'}</strong><span>${mine==null?'Sin trazo: se acabó el tiempo':`Error medio: ${shown(mark?.error??0)} ${esc(changeUnit)}`}</span></div></section>
+${columns(ui,ui.seats.map(seat=>column(view,ui,seat,marks[seat]?`±${esc(shown(marks[seat].error))}`:'Sin trazo',marks[seat]?'de error medio':'—')).join(''))}`;
       // «Qué pasó», como en la partida individual: el contexto, los datos del tramo oculto, la fuente y la tabla.
       const {dateLabel,unitOfTime,timeLabel}=window.TrendsBoard,cut=q.start+q.cut,from=q.history.at(-1),last=actual.at(-1);
       let facts='';
       if(actual.length){
         const low=Math.min(...actual),high=Math.max(...actual);
         const extreme=low===high?'El dato se mantuvo constante en el tramo oculto.':
-          `En el tramo oculto, el mínimo fue ${fmt(low)} en ${esc(dateLabel(q,cut+actual.indexOf(low)+1))} y el máximo fue ${fmt(high)} en ${esc(dateLabel(q,cut+actual.indexOf(high)+1))}.`;
-        facts=(from===last?`Acabó en el mismo nivel que en ${esc(dateLabel(q,cut))} (${fmt(from)}).`:
-          `De ${fmt(from)} en ${esc(dateLabel(q,cut))} a ${fmt(last)} en ${esc(dateLabel(q,q.end))}, un cambio de ${fmt(Math.abs(last-from))} ${esc(changeUnit)}.`)+' '+extreme;
+          `En el tramo oculto, el mínimo fue ${shown(low)} en ${esc(dateLabel(q,cut+actual.indexOf(low)+1))} y el máximo fue ${shown(high)} en ${esc(dateLabel(q,cut+actual.indexOf(high)+1))}.`;
+        facts=(from===last?`Acabó en el mismo nivel que en ${esc(dateLabel(q,cut))} (${shown(from)}).`:
+          `De ${shown(from)} en ${esc(dateLabel(q,cut))} a ${shown(last)} en ${esc(dateLabel(q,q.end))}, un cambio de ${shown(Math.abs(last-from))} ${esc(changeUnit)}.`)+' '+extreme;
       }
       const heads=ui.seats.map(seat=>`<th scope="col">${seat===you?'Tu trazo':ui.label(seat)}</th>`).join('');
-      const rows=actual.map((value,i)=>`<tr><th scope="row">${esc(dateLabel(q,cut+i+1))}</th>${ui.seats.map(seat=>`<td>${round.guesses[seat]==null||ui.out(seat)?'—':fmt(round.guesses[seat][i])}</td>`).join('')}<td>${fmt(value)}</td></tr>`).join('');
+      const rows=actual.map((value,i)=>`<tr><th scope="row">${esc(dateLabel(q,cut+i+1))}</th>${ui.seats.map(seat=>`<td>${round.guesses[seat]==null||ui.out(seat)?'—':shown(round.guesses[seat][i])}</td>`).join('')}<td>${shown(value)}</td></tr>`).join('');
       const story=info.context?.story;
       const extra=`<details class="trends-source dg-trends-source"><summary>Qué pasó</summary>
 ${story?`<p>${esc(story)}${info.context.url?` <a href="${link(info.context.url)}" target="_blank" rel="noopener">Ver fuente del contexto ↗</a>`:''}</p>`:''}
@@ -285,7 +285,7 @@ ${facts?`<p>${facts}</p>`:''}<p>${esc(q.detail)}</p><p class="dg-credit">Fuente:
     }
     const mark=marks[you],solo=Math.round((round.points[you]||0)*(Archive()?.MAX_POINTS||1000)/5000);
     const said=mine==null?'Sin respuesta: se acabó el tiempo.':mark&&!mark.off?'¡Año exacto!':`Tu respuesta: ${esc(mine)} · Diferencia: ${years(mark?.off||0)}`;
-    const head=`<div class="av-round dg-av"><div class="av-stage">${archivePhoto(q)}</div>
+    const head=`<div class="av-round dg-av"><div class="av-stage">${archivePhoto(q,true)}</div>
 <section class="av-panel"><p class="av-score">${int(solo)} de ${int(Archive()?.MAX_POINTS||1000)} puntos</p><h3 id="duel-title" tabindex="-1">${esc(info.year)}</h3>
 <p>${said}</p><p><strong>${esc(info.title)}</strong><br>${esc(info.place)}</p><p>${esc(info.story)}</p>
 <p class="av-credit">${creditLine(info)}</p></section></div>
@@ -317,7 +317,7 @@ ${columns(ui,ui.seats.map(seat=>column(view,ui,seat,answerText(round.guesses[sea
       const round=view.round,mine=round.guesses[view.you],seats=[view.you,...round.guesses.map((_,seat)=>seat).filter(seat=>seat!==view.you)];
       const peers=seats.filter(seat=>seat!==view.you&&round.guesses[seat]!=null&&!(view.size===3&&!round.alive?.includes(seat))).map(seat=>round.guesses[seat]);
       const result={...round.question,actual:round.reveal?.actual||[],guess:mine??[],blank:mine==null};
-      const name=peers.length===1?(seats.length>2?'Rival':view.players?.[seats.find(seat=>seat!==view.you&&round.guesses[seat]!=null)]?.name||'Rival'):'Rivales';
+      const name=peers.length===1?'Rival':'Rivales'; // Un apodo largo se sale de la gráfica; entero sale debajo.
       const community=peers.length?{traces:peers,name}:null;
       const key=`${roundKey(view)}:reveal`,first=own.revealed!==key;own.revealed=key;
       const motion=first&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -331,11 +331,11 @@ ${columns(ui,ui.seats.map(seat=>column(view,ui,seat,answerText(round.guesses[sea
   // Repaso del final del duelo: cada ronda con lo que respondió cada uno y su fuente o atribución.
   function review(view,ui){
     const rounds=(view.rounds||[]).filter(round=>round.question);if(!rounds.length)return '';
-    const rows=(round,text)=>`<dl class="duel-review-guesses">${ui.seats.map(seat=>`<div><dt>${ui.label(seat)}</dt><dd>${text(seat)}<small>${esc(fmt(round.points?.[seat]||0))} pts</small></dd></div>`).join('')}</dl>`;
+    const rows=(round,text)=>`<dl class="duel-review-guesses">${ui.seats.map(seat=>`<div><dt>${ui.label(seat)}</dt><dd>${text(seat)}<small>${esc(fmt(round.points?.[seat]||0))} ${round.points?.[seat]===1?'punto':'puntos'}</small></dd></div>`).join('')}</dl>`;
     return `<section class="duel-review" aria-labelledby="duel-review-title"><h3 id="duel-review-title">Repasa las rondas</h3>${rounds.map((round,index)=>{
       const marks=round.marks||[],info=round.reveal||{},q=round.question;let title,body;
       if(view.game==='ascension'){title=esc(q.title);body=rows(round,seat=>round.guesses?.[seat]==null||round.guesses[seat]===PASS?answerText(round.guesses?.[seat]):`${esc(round.guesses[seat])} · ${esc(marks[seat]?.label||'')}`)+`<p class="dg-credit">Fuentes: ${(info.sources||[]).map(sourceLine).join(' · ')}</p>`}
-      else if(view.game==='traza'){title=esc(q.title);body=rows(round,seat=>marks[seat]?`±${esc(brief(marks[seat].error))} ${esc(q.unit)} de error medio`:'Sin trazo')+`<p class="dg-credit">Fuente: ${sourceLine(info.source)}</p>`}
+      else if(view.game==='traza'){title=esc(q.title);body=rows(round,seat=>marks[seat]?`±${esc(window.TrendsBoard.fmtValue(q,marks[seat].error))} ${esc(q.unit)} de error medio`:'Sin trazo')+`<p class="dg-credit">Fuente: ${sourceLine(info.source)}</p>`}
       else{title=`${esc(info.title)} · ${esc(info.year)}`;body=`<div class="dg-review-photo"><img src="${esc(q.photo)}" alt="${esc(q.alt)}" loading="lazy"><p>${esc(info.place)}. ${esc(info.story)}</p></div>`+rows(round,seat=>round.guesses?.[seat]==null?'Sin respuesta':`${esc(round.guesses[seat])}${marks[seat]?.off?` · a ${years(marks[seat].off)}`:' · exacto'}`)+`<p class="dg-credit">Foto: ${creditLine(info)}</p>`}
       return `<details class="duel-review-item"><summary><span>R${index+1}</span>${title}</summary><div class="dg-review">${body}</div></details>`}).join('')}</section>`;
   }

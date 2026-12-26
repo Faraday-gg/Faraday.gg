@@ -40,7 +40,7 @@
       const r=await post('codigo',{email:value}),data=await r.json().catch(()=>({}));
       if(!r.ok){say(data.error||'No hemos podido enviar el código.');return}
       email=value;$id('auth-sent-to').textContent=value;$id('auth-code').value='';step('code');$id('auth-code').focus();
-    }catch{say('No hay conexión. Inténtalo de nuevo.')}finally{busy=false}
+    }catch{say('Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.')}finally{busy=false}
   }
   async function verify(){
     if(busy)return;const code=$id('auth-code').value.replace(/\D/g,'');
@@ -51,7 +51,7 @@
       if(!r.ok){say(data.error||'El código no es correcto.');$id('auth-code').select();return}
       await syncPlayer();account=currentAccount||data.account;render();dialog.close();
       showToast('Sesión iniciada. Tu progreso ya se guarda en tu cuenta.');
-    }catch{say('No hay conexión. Inténtalo de nuevo.')}finally{busy=false}
+    }catch{say('Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.')}finally{busy=false}
   }
   async function logout(){
     if(busy)return;busy=true;say('Cerrando sesión…');

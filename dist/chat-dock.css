@@ -11,7 +11,7 @@
   --cd-fab-ink:var(--ink,#202630);--cd-fab-bg:transparent;--cd-fab-line:transparent;--cd-fab-hover:#ebe5d7;--cd-ring:var(--cream,#f7f3e9);
   position:relative;z-index:2;color:var(--cd-ink);color-scheme:light;font:500 14px/1.35 var(--font,'DM Sans',Arial,sans-serif);letter-spacing:0;text-align:left;text-transform:none}
 .cdock[hidden],.cdock [hidden]{display:none!important}
-.cdock button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cdock button{font-family:inherit;cursor:pointer}
 .cdock :focus-visible{outline:3px solid #5586a5;outline-offset:2px}
 .cdock-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
@@ -30,9 +30,11 @@
 
 /* Panel */
 .cdock-panel{position:absolute;z-index:1;top:calc(100% + 10px);left:0;display:flex;flex-direction:column;width:min(340px,calc(100vw - 24px));height:min(430px,calc(100dvh - 150px));min-height:220px;margin:0;border:1px solid var(--cd-line);border-radius:20px;background:var(--cd-bg);color:var(--cd-ink);box-shadow:0 2px 4px #20263014,0 24px 48px -18px #000c;overflow:hidden}
-.cdock-head{flex:none;display:flex;align-items:center;gap:2px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--cd-line)}
+.cdock-head{flex:none;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--cd-line)}
 .cdock-room{flex:1;min-width:0;color:var(--cd-ink);font:700 15px/1.2 var(--display,'Space Grotesk',Arial,sans-serif);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cdock-more,.cdock-x{flex:none;display:grid;place-items:center;width:38px;height:38px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:var(--cd-ink);font:400 23px/1 var(--font,Arial,sans-serif)}
+/* En el hueco del lobby se pliega (raya); fuera se cierra (aspa). */
+.cdock[data-place=slot] .cdock-x .icon-x,.cdock:not([data-place=slot]) .cdock-x span{display:none}
 .cdock-more:hover,.cdock-x:hover,.cdock-more[aria-expanded=true]{background:#2026300f}
 .cdock-more svg{width:20px;height:20px}
 .cdock-menu{position:absolute;z-index:2;top:52px;left:8px;right:8px;display:grid;gap:2px;max-height:calc(100% - 60px);padding:6px;border:1px solid var(--cd-line);border-radius:14px;background:var(--cd-bg);box-shadow:0 1px 2px #20263024,0 14px 30px -12px #20263080;overflow-y:auto}
@@ -93,7 +95,7 @@ body:has(.duel-reconnect) .cdock[data-place=home]{bottom:calc(84px + env(safe-ar
 /* Ligas, comunidad y circuito: en el hueco vacío de la derecha de la barra. */
 .cdock:is([data-place=league],[data-place=community],[data-place=circuit]){position:absolute;top:12px;right:clamp(12px,3vw,28px)}
 /* Traza: la cabecera va llena (cerrar, título y el reloj a la derecha), así que cuelga justo debajo, en el hueco que
-   hay sobre el avatar acompañante (columna izquierda); en móvil, a la derecha de ese avatar. Nunca sobre la gráfica. */
+   hay sobre el avatar acompañante (columna izquierda); en móvil, dentro de la cabecera. Nunca sobre la gráfica. */
 .cdock[data-place=trends]{position:absolute;top:calc(100% + 10px);left:max(16px,calc((100% - 1260px)/2 + 16px))}
 /* Ascensión: a la izquierda del botón de sonido. El reloj va dentro de la tarjeta de la pregunta. */
 .cdock[data-place=ascension]{position:absolute;top:calc(50% - 22px);right:calc(max(28px,(100vw - 1240px)/2) + 54px);--cd-fab-ink:#f8f6f1;--cd-fab-bg:#101c30a6;--cd-fab-line:#ecf2ff42;--cd-fab-hover:#22334f;--cd-ring:#101e34}
@@ -114,8 +116,10 @@ body:has(.duel-reconnect) .cdock[data-place=home]{bottom:calc(84px + env(safe-ar
   .cdock:not([data-place=home],[data-place=slot]) .cdock-show{margin:4px}
   .cdock[data-place=game]{top:10px;left:58px}
   .cdock:is([data-place=league],[data-place=community],[data-place=circuit]){top:10px;right:12px}
-  .cdock[data-place=trends]{top:calc(100% + 8px);left:auto;right:12px}
-  .cdock[data-place=trends] .cdock-panel{left:auto;right:0}
+  /* En la cabecera, en el sitio del avatar (que se aparta mientras hay chat): colgado debajo taparía el título. */
+  .cdock[data-place=trends]{top:10px;left:58px}
+  .cdock[data-place=trends] .cdock-panel{left:-46px;right:auto}
+  .trends-header:has(>.cdock:not([hidden]))+.trends-stage .trends-companion{visibility:hidden}
   .cdock[data-place=ascension]{top:calc(50% - 20px);right:64px}
   .cdock[data-place=archivo]{top:12px;left:calc(clamp(14px,2vw,24px) + 46px)}
 }

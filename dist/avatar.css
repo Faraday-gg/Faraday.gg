@@ -31,6 +31,7 @@
 @media(max-width:760px){
   .profile-figure{width:112px}
   .profile-hint{display:none}
+  .profile-dance{grid-column:2;grid-row:1;justify-self:start;align-self:end;margin:0}
   .profile-items{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
   .tile-art{width:80px;height:80px}
 }
@@ -61,17 +62,16 @@
 @keyframes duel-fighter-in{from{opacity:0;transform:translateY(16px) scale(.94)}}
 @media(prefers-reduced-motion:reduce){.duel-fighter{animation:none}}
 
-/* Duelos: destello al encontrar rival, campana y apuro cuando corre el reloj de 30 segundos */
+/* Duelos: la tarjeta late cuando alguien ya ha respondido y corre el reloj corto (duel.js pone data-rush).
+   .duel-flash y .duel-vs-mark ya no los usa nadie: la presentación está en duel-versus.css. */
 .duel-content{position:relative}
 .duel-flash{position:absolute;inset:-20px;z-index:2;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at 50% 40%,#fff 0,#fff0 62%);opacity:0;animation:duel-flash .9s ease-out .45s both}
 @keyframes duel-flash{0%{opacity:0}14%{opacity:.95}100%{opacity:0}}
 .duel-vs-mark{animation:duel-pop .5s cubic-bezier(.34,1.56,.64,1) .3s both,duel-clash .5s ease-out .8s}
 @keyframes duel-clash{0%{transform:scale(1.5) rotate(-8deg)}35%{transform:scale(.9) rotate(5deg)}70%{transform:scale(1.08) rotate(-2deg)}}
-.duel-bell{display:inline-block;transform-origin:50% 12%;animation:duel-bell .9s ease-in-out}
-@keyframes duel-bell{0%,100%{transform:rotate(0)}15%{transform:rotate(24deg)}35%{transform:rotate(-20deg)}55%{transform:rotate(14deg)}75%{transform:rotate(-8deg)}}
 .duel-shell[data-rush="1"] .duel-card{animation:duel-rush 1s ease-in-out infinite}
 @keyframes duel-rush{50%{box-shadow:0 0 0 4px #ff654866,0 0 40px 6px #ff65484d}}
-@media(prefers-reduced-motion:reduce){.duel-flash,.duel-bell,.duel-vs-mark,.duel-shell[data-rush="1"] .duel-card{animation:none!important;transition:none}}
+@media(prefers-reduced-motion:reduce){.duel-flash,.duel-vs-mark,.duel-shell[data-rush="1"] .duel-card{animation:none!important;transition:none}}
 
 
 /* Reto diario: el avatar acompaña a la tarjeta, y los aciertos se celebran (decisión 0033, reactions.js).
@@ -85,6 +85,8 @@
   #game-shell .game-card{margin-top:0}
   .game-avatar{left:auto;right:100%;bottom:-8px;width:clamp(250px,26cqw,360px);transform:translateX(16%)}
 }
+/* Móviles bajos: avatar menor para que quepan los botones; el lienzo sigue cuadrado y tumbado no se recorta. */
+@media(max-width:760px) and (max-height:700px){.game-avatar{width:96px}#game-shell .game-card{margin-top:70px}}
 .game-fx{position:absolute;inset:0;z-index:6;width:100%;height:100%;pointer-events:none}
 .verdict-chip.is-hit{background:var(--g-accent);color:var(--g-on-accent)}
 .verdict-chip.pop{animation:hit-stamp .5s cubic-bezier(.34,1.56,.64,1) both}
@@ -99,7 +101,6 @@
 @media(prefers-reduced-motion:reduce){.verdict-chip.pop,.verdict-x.is-hit,.verdict-x.is-hit::after,.game-card.is-hit,.game-card.is-thud{animation:none}}
 
 /* Perfil y cuenta junto al personaje: sustituye al botón con la inicial de la portada. */
-.profile-card{position:relative}
 .profile-edit{position:absolute;top:12px;right:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px 0 10px;border:0;border-radius:40px;background:var(--paper);color:var(--ink);font:800 13px var(--font);box-shadow:0 1px 2px #20263014,0 6px 14px -8px #20263066;cursor:pointer;transition:transform .15s,box-shadow .15s}
 .profile-edit:hover{transform:translateY(-1px);box-shadow:0 1px 2px #20263014,0 10px 18px -8px #20263080}
 .profile-edit[aria-pressed="true"]{background:var(--ink);color:var(--paper)}

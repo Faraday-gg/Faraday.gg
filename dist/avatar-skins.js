@@ -5,8 +5,9 @@
 // Son dibujos propios, hechos con formas básicas: no hay modelos, imágenes ni trazados copiados de nadie. Los personajes
 // sí son de terceros (ver los riesgos en la decisión 0112).
 // createSkins recibe de avatar3d.js sus utilidades de dibujo y devuelve {identificador: () => personaje}.
-export function createSkins(kit){
-  const {THREE,add,mat,flat,metal,shade,sphere,capsule,ring,limb,box,lathe,paint,drawHand,onHead,HEAD,INK,PAPER,WAIST,NECK,SHOULDER,ELBOW}=kit;
+// skinTools son las ayudas para montar un personaje; las usan también las skins de la ampliación (armario/skins.js).
+export function skinTools(kit){
+  const {THREE,add,mat,flat,shade,sphere,capsule,ring,box,paint,onHead,HEAD,INK,PAPER,WAIST,NECK,SHOULDER,ELBOW}=kit;
   const O=.03,PI=Math.PI;
   // Azar con semilla: las manchas salen siempre en el mismo sitio.
   const rand=seed=>()=>(seed=seed*16807%2147483647)/2147483647;
@@ -80,9 +81,20 @@ export function createSkins(kit){
   // El arco se inclina lo justo para apoyarse en la cara por el centro y por las comisuras.
   function smile(P,y,radius,arc,tube=.018){
     const drop=Math.cos(arc/2),low=onHead(0,y-radius,1.015)[2],end=onHead(radius*Math.sin(arc/2),y-radius*drop,1.015)[2],lean=Math.min(.8,Math.max(0,(end-low)/(radius*(1-drop))));
-    const lips=quiet(add(P.head,ring(radius,tube,arc),flat(INK),[0,y,low+radius*lean],[],[Math.asin(lean),0,PI+(PI-arc)/2]));
-    lips.userData={y:lips.position.y,rz:lips.rotation.z,frown:(PI-arc)/2};P.lips=lips;return lips;
+    // El arco y su desplazamiento al gesticular comparten el plano inclinado de la cara.
+    const d=radius*(1+drop)/2,plane=new THREE.Group();
+    plane.position.set(0,y-d*Math.sqrt(1-lean*lean),low+(radius-d)*lean);
+    plane.rotation.x=Math.asin(lean);P.head.add(plane);
+    // animate baja la boca .075 al girarla. Repartimos el recorrido alrededor del centro.
+    const half=.0375,g=ring(radius,tube,arc).rotateZ(PI+(PI-arc)/2).translate(0,d-half,0);
+    const lips=quiet(add(plane,g,flat(INK),[0,half,0]));
+    lips.userData={y:half,rz:0,frown:PI};P.lips=lips;return lips;
   }
+  return {rand,cone,quiet,tall,puppet,paw,wrapTex,HEAD_W,HEAD_H,headTex,skull,furTex,eyeball,smile};
+}
+export function createSkins(kit){
+  const {THREE,add,mat,flat,metal,shade,sphere,capsule,ring,limb,box,lathe,paint,drawHand,onHead,INK,PAPER,ELBOW}=kit;
+  const {cone,quiet,tall,puppet,paw,wrapTex,HEAD_W,HEAD_H,headTex,skull,furTex,eyeball,smile}=skinTools(kit),O=.03,PI=Math.PI;
 
   // ---------- Sulley: monstruo peludo turquesa con manchas moradas, cuernos, cola y garras.
   function sulley(immersive){

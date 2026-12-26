@@ -12,14 +12,15 @@ export function casinoFriends({panel,shell,onPresence,position,closeSalon,onChat
   // Chat y gestos: el último gesto propio, el número del último mensaje ya enseñado y si es la primera respuesta.
   let act=null,heard=0,first=true;
   const escape=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-  const money=n=>new Intl.NumberFormat('es-ES').format(n)+' ≈';
+  const money=n=>new Intl.NumberFormat('es-ES',{useGrouping:'always'}).format(n)+' ≈';
   const button=(action,label,disabled=false,kind='casino-option')=>`<button type="button" class="${kind}" data-casino-action="${action}" ${disabled?'disabled':''}>${label}</button>`;
   const actions=(...buttons)=>`<div class="stage-actions">${buttons.join('')}</div>`;
   async function request(action,extra={}){
     const response=await fetch('/api/casino',{
       method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({action,...extra}),signal:AbortSignal.timeout(5500)
-    });
+    }).catch(()=>null);
+    if(!response)return {ok:false,status:0,error:'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.'};
     return {ok:response.ok,status:response.status,...await response.json()};
   }
   // Lo que se ve: la mesa (para pokerTable) y la barra de abajo.
@@ -60,7 +61,8 @@ export function casinoFriends({panel,shell,onPresence,position,closeSalon,onChat
   function render(){
     if(!active)return;
     const {bar,...table}=view();
-    const html=shell('Póker con amigos',"Salón compartido · Texas Hold'em",pokerTable(table),`<p class="casino-shared-error" role="status">${escape(error)}</p>${bar}`);
+    // En móvil, corto: tiene que caber en una línea junto al saldo.
+    const html=shell(window.matchMedia('(max-width: 760px)').matches?'Con amigos':'Póker con amigos',"Salón compartido · Texas Hold'em",pokerTable(table),`<p class="casino-shared-error" role="status">${escape(error)}</p>${bar}`);
     if(html===signature)return;
     const focus=document.activeElement;
     const field=panel.contains(focus)?[...focus.attributes].find(attr=>attr.name==='data-poker'||attr.name==='data-casino-action'||attr.name==='data-casino-leave'):null;
@@ -144,7 +146,7 @@ export function casinoFriends({panel,shell,onPresence,position,closeSalon,onChat
       error='';
       update(data);
     }catch{
-      if(generation===epoch)error='Se ha perdido la conexión. Inténtalo de nuevo.';
+      if(generation===epoch)error='No se ha podido completar. Inténtalo de nuevo.';
     }finally{
       if(generation===epoch){working=false;render()}
     }

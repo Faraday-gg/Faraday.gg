@@ -51,7 +51,7 @@
   }
   function render(){
     const coins=window.Progress?.coins?.()??0,short=Math.max(0,COST-coins),ad=window.Ads;
-    dialog.innerHTML=`<button type="button" class="share-close" aria-label="Cerrar" data-hint-close>×</button>
+    dialog.innerHTML=`<button type="button" class="share-close" aria-label="Cerrar" data-hint-close><i class="icon-x" aria-hidden="true"></i></button>
 <p class="hint-dialog-icon" aria-hidden="true">💡</p>
 <h2 id="hint-title">¿Quieres una pista?</h2>
 <p class="hint-dialog-text">Te diremos entre qué cifras está la respuesta y por dónde empezar a calcularla. Una por pregunta.</p>

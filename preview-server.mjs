@@ -19,7 +19,7 @@ const stripe=createStripe({secret:process.env.STRIPE_SECRET_KEY,webhookSecret:pr
 const adsEnv={...process.env,production:process.env.ADS_FORCE_PRODUCTION==='1'},ads=adsConfig(adsEnv),adsText=adsTxt(adsEnv);
 const api=createApi({store,stripe,ads,adsText,trendScope:'preview',auth:createAuth({url:process.env.SUPABASE_URL,key:process.env.SUPABASE_SECRET_KEY})});
 const root=path.resolve('dist');
-const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.jpg':'image/jpeg'};
+const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.jpg':'image/jpeg','.woff2':'font/woff2'};
 const server=http.createServer(async(req,res)=>{
   try{
     const url=new URL(req.url,`http://${req.headers.host||'localhost'}`);

@@ -9,7 +9,7 @@ const mode = 'archivo-vivo';
 const legacyKey = 'faraday.archivo-vivo.v1';
 const draftKey = 'faraday.archivo-vivo.v2.draft';
 const byId = new Map(scenes.map(scene => [scene.id, scene]));
-const format = new Intl.NumberFormat('es-ES');
+const format = new Intl.NumberFormat('es-ES', { useGrouping: 'always' });
 const validYear = year => Number.isInteger(year) && year >= MIN_YEAR && year <= MAX_YEAR;
 const photoUrl = scene => `assets/archivo-vivo/${scene.id}-foto.jpg`;
 const yearError = `Escribe un año entre ${MIN_YEAR} y ${MAX_YEAR}.`;
@@ -117,8 +117,12 @@ function saveDraft() {
 }
 
 function adopt(data, legacy) {
-  if (!Array.isArray(data?.scenes) || !data.scenes.length || data.scenes.some(id => !byId.has(id))) {
+  if (!Array.isArray(data?.scenes) || !data.scenes.length) {
     throw Error('No se pudo recuperar la colección fotográfica.');
+  }
+  if (data.scenes.some(id => !byId.has(id))) {
+    // El servidor ya tiene fotos que esta pestaña no conoce. Lleva status para que no se cuente como fallo de red.
+    throw Object.assign(Error('Hay fotos nuevas. Recarga la página.'), { status: 409, stale: true });
   }
   const local = localRead(draftKey + '.' + data.id);
   const draft = local && local.index === data.index && /^\d{0,4}$/.test(local.value)
@@ -165,7 +169,9 @@ async function load(note = '') {
   } catch (error) {
     if (visit !== viewVersion || !dialog.open) return;
     body.innerHTML = '<section class="av-panel"><h3 tabindex="-1">No se pudo abrir Archivo Vivo</h3><p role="status"></p><button class="av-primary" type="button" data-av="retry">Reintentar</button></section>';
-    body.querySelector('[role="status"]').textContent = error.message;
+    // Con fotos nuevas, reintentar daría lo mismo: hay que recargar.
+    if (error.stale) Object.assign(body.querySelector('[data-av="retry"]'), { textContent: 'Recargar' }).dataset.av = 'reload';
+    body.querySelector('[role="status"]').textContent = error.status ? error.message : error instanceof SyntaxError ? '' : 'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.';
     body.querySelector('h3').focus({ preventScroll: true });
   }
 }
@@ -187,7 +193,7 @@ async function playAction(action, button, extra) {
       const status = body.querySelector('[data-av-error],#av-year-feedback');
       if (status) {
         status.hidden = false;
-        status.textContent = error.status ? error.message : 'Sin conexión. Inténtalo de nuevo.';
+        status.textContent = error.status ? error.message : error instanceof SyntaxError ? 'No se pudo guardar la partida.' : 'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.';
       }
     }
     return error;
@@ -205,7 +211,7 @@ function stopViewer() {
   immersion = null;
   viewing.destroy();
   dialog.classList.remove('av-immersive');
-  close.textContent = '×';
+  close.innerHTML = '<i class="icon-x" aria-hidden="true"></i>';
   close.setAttribute('aria-label', 'Cerrar Archivo Vivo');
 }
 
@@ -221,6 +227,9 @@ function drawAvatar(viewing) {
   try {
     if (!viewing.avatar) {
       const look = window.Avatar.resolve(window.Progress?.look?.());
+      // Faltan dibujos del armario: en cuanto lleguen se vuelve a intentar.
+      const absent = window.Avatar3D.pending?.(look) || [];
+      if (absent.length) { window.Avatar3D.load(absent).then(() => drawAvatar(viewing)); return; }
       viewing.avatar = window.Avatar3D.firstPerson(viewing.avatarCanvas, look, viewing.ground);
     }
     if (viewing.avatar) {
@@ -236,19 +245,23 @@ function drawAvatar(viewing) {
   }
 }
 
-function photo(scene) {
+// answered: con la foto ya respondida el pie no invita a investigarla, solo a volver a entrar.
+function photo(scene, answered) {
   if (!scene.ground) return `<div class="av-photo"><img src="${photoUrl(scene)}" alt="${scene.alt}"></div>
     <div class="av-photo-caption"><p>Fotografía de archivo</p></div>`;
-  return `<button class="av-photo" type="button" data-av="enter" aria-label="Entrar en el año en 360 grados" aria-describedby="av-photo-description">
-    <img id="av-photo-description" src="${photoUrl(scene)}" alt="${scene.alt}">
-    <span class="av-enter">${panoramaIcon} Entrar en el año <span class="av-enter-degrees">360°</span></span>
-  </button>
-  <div class="av-photo-caption"><p>Fotografía de archivo</p><p>Toca o haz clic en la foto para explorarla.</p></div>`;
+  const hint = answered ? 'Vuelve a entrar cuando quieras.'
+    : matchMedia('(pointer: coarse)').matches ? 'Toca la foto para explorarla.' : 'Haz clic en la foto para explorarla.';
+  // La foto y el pie son un solo botón (decisión 0109). En móvil el texto de la acción baja al pie para no tapar la foto.
+  return `<button class="av-enter-hit" type="button" data-av="enter" aria-label="Entrar en el año en 360 grados" aria-describedby="av-photo-description">
+    <span class="av-photo"><img id="av-photo-description" src="${photoUrl(scene)}" alt="${scene.alt}">
+      <span class="av-enter">${panoramaIcon} <span class="av-enter-label">Entrar en el año</span> <span class="av-enter-degrees">360°</span></span></span>
+    <span class="av-photo-caption"><span>Fotografía de archivo</span><span class="av-hint">${hint}</span><span class="av-enter-foot">Entrar en el año ›</span></span>
+  </button>`;
 }
 
 function showPhoto(scene, focusAnswer) {
   stopViewer();
-  body.querySelector('.av-stage').innerHTML = photo(scene);
+  body.querySelector('.av-stage').innerHTML = photo(scene, run.guesses[run.index] !== undefined);
   const target = (focusAnswer && body.querySelector('#av-year')) || body.querySelector('.av-panel h3');
   target.focus({ preventScroll: true });
   target.scrollIntoView({ block: 'nearest' });
@@ -373,7 +386,7 @@ function renderRound(scene, guess) {
        <p role="status" data-av-error hidden></p>
        <button class="av-primary" type="button" data-av="next">${run.index === run.scenes.length - 1 ? 'Ver resultado' : 'Siguiente foto'}</button>`;
   body.innerHTML = `<div class="av-round">
-    <div class="av-stage">${photo(scene)}</div>
+    <div class="av-stage">${photo(scene, guess !== undefined)}</div>
     <section class="av-panel">${content}</section>
   </div>`;
 }
@@ -389,7 +402,7 @@ function renderSummary() {
       <img src="${photoUrl(scene)}" alt="">
       <div><a href="${scene.source}" target="_blank" rel="noopener">${scene.title}</a>
         <small>${scene.year} · ${run.guesses[index] === null ? 'Sin respuesta' : `Tu respuesta: ${run.guesses[index]}`}</small></div>
-      <strong>${format.format(scores[index])} pts</strong>
+      <strong>${format.format(scores[index])} <small>${scores[index] === 1 ? 'punto' : 'puntos'}</small></strong>
     </li>`).join('')}</ol>
     <div data-continue-slot="${mode}"></div>
     <div data-plus-slot="archivo-vivo" data-compact="true"></div>
@@ -446,6 +459,10 @@ dialog.addEventListener('click', event => {
   }
   if (button.dataset.av === 'retry') {
     load();
+    return;
+  }
+  if (button.dataset.av === 'reload') {
+    location.reload();
     return;
   }
   if (!run || pending) return;

@@ -42,7 +42,7 @@
 .duel-hud.is-three .duel-player[data-side]{grid-template-columns:1fr;grid-template-areas:"av" "who" "hp" "num";justify-items:center;text-align:center;row-gap:4px;padding:10px 8px}
 .duel-hud.is-three .duel-player[data-side=you]{box-shadow:0 0 0 2px var(--g-accent),0 10px 22px -16px #20263066}
 .duel-hud.is-three .duel-player .duel-avatar{--size:40px}
-.duel-hud.is-three .duel-who{flex-wrap:wrap;justify-content:center;gap:4px}
+.duel-hud.is-three .duel-who{max-width:100%;flex-wrap:wrap;justify-content:center;gap:4px}
 .duel-hud.is-three .duel-name{max-width:100%;font-size:14px}
 .duel-hud.is-three .hp{width:100%}
 .duel-hud.is-three .hp-hit{right:8px;left:auto}
@@ -53,7 +53,7 @@
 
 /* Presentación VS en tres bandas */
 .duel-versus.is-three{display:grid;place-items:center;background:linear-gradient(160deg,#2a2f55,#11141c 70%)}
-.versus-cards{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.versus-cards{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .versus-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;padding:0 8px max(9vh,56px);animation:versus-rise .6s cubic-bezier(.22,1,.36,1) both}
 .versus-card:nth-child(2){animation-delay:.1s}.versus-card:nth-child(3){animation-delay:.2s}
 .versus-card[data-you=true]{background:linear-gradient(0deg,#ff654866,#ff654800 70%)}
@@ -64,10 +64,11 @@
 
 /* Resultado de la ronda: tres columnas */
 .duel-cols.is-three{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.duel-cols.is-three .duel-col{grid-template-columns:1fr;justify-items:center;text-align:center;padding:10px 6px}
-.duel-cols.is-three .duel-col-name{max-width:100%}
+.duel-cols.is-three .duel-col{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:10px 6px}
+.duel-cols.is-three .duel-figure{width:100%;max-width:72px}
+.duel-cols.is-three .duel-col-x{max-width:100%;overflow-wrap:anywhere}
 .duel-col.is-out{opacity:.5}
-.duel-col-hit{margin-top:4px;font:700 14px var(--num);color:#c8321a}
+.duel-col-hit{margin-top:4px;font:700 14px var(--num);color:#ff9a85}
 .duel-col-hit.is-safe{color:var(--g-muted);font-weight:500;font-size:12px}
 
 /* Final: puestos y rondas con tres marcadores */
@@ -87,11 +88,18 @@
   .duel-hud.is-three .duel-name{font-size:12px}
   .duel-hud.is-three .duel-level{font-size:10px}
   .duel-hud.is-three .hp-num{font-size:11px}
-  .duel-cols.is-three .duel-col-guess{font-size:15px}
+  .duel-cols.is-three .duel-col-name{font-size:12px}
+  .duel-cols.is-three .duel-col-guess{font-size:13px} /* cabe «331.000.000» en una línea */
   .duel-cols.is-three .duel-col-points{font-size:24px}
+  /* En Ascensión van dentro de otra tarjeta y son aún más estrechas. */
+  .dg-asc .duel-cols.is-three{gap:4px}
+  .dg-asc .duel-cols.is-three .duel-col{padding-inline:2px}
+  .dg-asc .duel-cols.is-three .duel-col-name{font-size:11px;letter-spacing:-.02em}
+  .dg-asc .duel-cols.is-three .duel-col-guess{font-size:12px}
   .versus-card{padding-bottom:max(12vh,60px)}
   .versus-card .versus-figure{width:min(30vw,34vh)}
   .duel-versus.is-three .versus-mark{font-size:clamp(64px,22vw,120px);top:30%}
   .duel-versus.is-three .versus-meta{display:none}
 }
+@media(max-width:340px){.duel-cols.is-three{gap:4px}.duel-cols.is-three .duel-col{padding-inline:2px}.duel-cols.is-three .duel-col-name{font-size:11px}.duel-cols.is-three .duel-col-guess{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.versus-card{animation:none}}

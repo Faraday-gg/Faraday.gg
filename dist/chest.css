@@ -18,7 +18,6 @@
 [data-glow=legendaria],[data-rarity=legendaria]{--glow:#ffc93c}
 
 /* ── Pestaña Cofres ── */
-.profile-tabs{grid-template-columns:repeat(3,1fr)}
 .battery{margin:0 0 18px;padding:12px 14px;border-radius:16px;background:var(--cream)}
 .battery p{margin:0 0 8px;display:flex;justify-content:space-between;gap:10px;font-size:13px}
 .battery b{font-family:var(--display)}
@@ -30,7 +29,7 @@
 .chest-item .chest-art{width:min(100%,104px)}
 .chest-item.has .chest-art{animation:chest-breathe 1.8s ease-in-out infinite}
 .chest-item h4{margin:0;font:700 16px var(--display)}
-.chest-item p{margin:0;font-size:12px;line-height:1.35;color:var(--muted)}
+.chest-item p{flex:1;margin:0;font-size:12px;line-height:1.35;color:var(--muted)}
 .chest-count{position:absolute;top:8px;right:8px}
 .chest-item button{width:100%;padding:9px 8px;font-size:13px;gap:5px}
 .chest-item .chest-buy{border:1.5px solid var(--ink);border-radius:50px;background:transparent;font-weight:700;color:var(--ink)}
@@ -81,7 +80,7 @@ body.chest-on{overflow:hidden}
 .chest-stage :focus-visible{outline:3px solid #ffdb70;outline-offset:3px}
 .chest-kicker{margin:0;font:700 13px var(--font);letter-spacing:.14em;text-transform:uppercase;color:#fffdf7b3}
 .chest-scene{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;transition:opacity .35s,transform .45s}
-.chest-box{width:min(62vw,300px);padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transform-origin:50% 90%}
+.chest-box{width:min(62vw,300px);padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 90%}
 .chest-hint{margin:0;font:700 18px var(--display)}
 .chest-pips{display:flex;gap:8px;margin:0}
 .chest-pips i{width:26px;height:6px;border-radius:6px;background:#fffdf733;transition:background .2s,box-shadow .2s}
@@ -118,7 +117,7 @@ body.chest-on{overflow:hidden}
 .chest-hand{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,170px));gap:14px;justify-content:center;width:100%;perspective:1100px}
 .chest-hand[data-count="3"],.chest-hand[data-count="6"]{--cols:3}.chest-hand[data-count="4"]{--cols:4}.chest-hand[data-count="5"]{--cols:5}
 .chest-hand[data-count="6"]{grid-template-columns:repeat(3,minmax(0,150px))}
-.chest-card{aspect-ratio:3/4;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;
+.chest-card{aspect-ratio:3/4;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;
   animation:card-deal .5s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i)*160ms)}
 .card-inner{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .52s cubic-bezier(.3,1.4,.5,1)}
 .chest-card[data-state=up] .card-inner{transform:rotateY(180deg)}
@@ -132,7 +131,7 @@ body.chest-on{overflow:hidden}
 .card-art .avatar-view,.card-art canvas,.card-art svg{display:block;width:100%;height:100%}
 .card-name,.chest-loot b{font:700 14px/1.2 var(--display)}
 .card-rarity{padding:2px 8px;border-radius:20px;background:var(--glow);color:#1b1f27;font:800 9px/1.5 var(--font);letter-spacing:.08em;text-transform:uppercase}
-.card-front em,.chest-loot small{font-size:11px;font-style:normal;color:#666a6d}
+.card-front em,.chest-loot small:not(.card-rarity){font-size:11px;font-style:normal;color:#666a6d}
 .card-coin{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:3px solid #1b1f27;background:#ffdb70;font:700 30px/1 var(--display);color:#1b1f27}
 .card-amount{font:700 30px/1 var(--num,var(--display))}
 .chest-stage .game-primary{background:#ffdb70;border-color:#ffdb70;color:#1b1f27}
@@ -146,6 +145,7 @@ body.chest-on{overflow:hidden}
 .walk-slot{font:700 15px var(--font);letter-spacing:.16em;text-transform:uppercase}
 .walk-rarity{font:700 clamp(40px,11vw,76px)/1 var(--display);color:var(--glow);text-shadow:0 0 40px var(--glow)}
 .walk-figure{width:min(52vw,230px);aspect-ratio:2/3}
+.walk-figure:has([data-mode=stage]){width:min(74vw,320px);aspect-ratio:1}
 .walk-figure .avatar-view,.walk-figure canvas,.walk-figure svg{display:block;width:100%;height:100%}
 .walk-name{font:700 24px/1.2 var(--display);text-align:center}
 .chest-walk .walk-slot{animation:walk-in .45s cubic-bezier(.34,1.56,.64,1) both}

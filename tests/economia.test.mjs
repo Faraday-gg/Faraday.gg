@@ -42,12 +42,12 @@ for(const rules of [HOY,PROPUESTA])for(const profile of Object.values(PERFILES))
 }
 assert.ok(catalog('hombre').length>100&&catalog('mujer').length>100);
 
-// 3 y 4. Un año de juego, 40 jugadores por perfil.
-const year=(rules,profile)=>average({rules,profile,days:365,players:40});
-const hoy={diario:year(HOY,PERFILES.diario),intenso:year(HOY,PERFILES.intenso)};
-const nueva=Object.fromEntries(Object.entries(PERFILES).map(([id,profile])=>[id,year(PROPUESTA,profile)]));
+// 3 y 4. Antes de la economía nueva, un año de juego. Con la de ahora, tres: desde la ampliación del armario (decisión 0146) y los
+// gestos de pago (decisión 0147) completar la colección lleva algo más de dos, y lo que importa es qué pasa después.
+const hoy=Object.fromEntries(['diario','intenso'].map(id=>[id,average({rules:HOY,profile:PERFILES[id],days:365,players:40})]));
+const nueva=Object.fromEntries(Object.entries(PERFILES).map(([id,profile])=>[id,average({rules:PROPUESTA,profile,days:1095,players:40})]));
 
-// Hoy: el jugador diario completa el catálogo en menos de cinco meses y después casi no gasta; al intenso le sobra todo.
+// Antes: el jugador diario completa el catálogo en menos de cinco meses y después casi no gasta; al intenso le sobra todo.
 assert.equal(hoy.diario.completed,1);
 assert.ok(hoy.diario.completeDay<150,`Hoy el catálogo dura ${hoy.diario.completeDay} días`);
 assert.ok(hoy.diario.lateRatio<.3,`Hoy, al final, se gasta el ${hoy.diario.lateRatio}`);
@@ -55,11 +55,11 @@ assert.ok(hoy.intenso.perDay>2*PROPUESTA.cap,'Hoy el jugador intenso emite más 
 
 // Propuesta. La moneda pesa al menos la mitad de lo que recibe un jugador diario.
 assert.ok(nueva.diario.coinShare>=.5,`Peso de la moneda: ${nueva.diario.coinShare}`);
-// Pasado el año, el jugador diario sigue gastando entre el 80 y el 95 % de lo que gana; al intenso no le sobra más del 20 %.
+// Con la colección completa, el jugador diario sigue gastando entre el 80 y el 95 % de lo que gana; al intenso no le sobra más del 20 %.
 assert.ok(nueva.diario.lateRatio>=.8&&nueva.diario.lateRatio<=.95,`Gasto del jugador diario: ${nueva.diario.lateRatio}`);
 assert.ok(nueva.intenso.lateRatio>=.8&&nueva.intenso.lateRatio<=1,`Gasto del jugador intenso: ${nueva.intenso.lateRatio}`);
-// El catálogo permanente dura al menos el doble que hoy.
-assert.ok(nueva.diario.completeDay==null||nueva.diario.completeDay>2*hoy.diario.completeDay,`El catálogo dura ${nueva.diario.completeDay} días`);
+// El catálogo permanente dura al menos el doble que antes, pero se puede completar: jugando a diario, en menos de dos años y medio.
+assert.ok(nueva.diario.completeDay>2*hoy.diario.completeDay&&nueva.diario.completeDay<900,`El catálogo dura ${nueva.diario.completeDay} días`);
 // Jugar más da más, pero el intenso no gana más del doble que el diario, y el ocasional no se queda sin nada que comprar.
 assert.ok(nueva.intenso.perDay>nueva.diario.perDay&&nueva.intenso.perDay<2*nueva.diario.perDay);
 assert.ok(nueva.ocasional.perDay>=50&&nueva.ocasional.owned<1);

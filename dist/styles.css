@@ -1,13 +1,61 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Geist:wght@200;300;400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+/* Letras propias (licencia OFL en fonts/). Una regla por peso: con un rango, los intermedios (650, 750) cambiarían de grosor. */
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/dmsans-v17-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/dmsans-v17-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/dmsans-v17-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/dmsans-v17-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/dmsans-v17-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/dmsans-v17-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/dmsans-v17-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/dmsans-v17-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/dmsans-v17-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/dmsans-v17-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Geist';font-style:normal;font-weight:200;font-display:swap;src:url(fonts/geist-v5-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Geist';font-style:normal;font-weight:200;font-display:swap;src:url(fonts/geist-v5-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Geist';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/geist-v5-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Geist';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/geist-v5-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Geist';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/geist-v5-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Geist';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/geist-v5-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Geist';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/geist-v5-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Geist';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/geist-v5-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/spacegrotesk-v22-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/spacegrotesk-v22-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/spacegrotesk-v22-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/spacegrotesk-v22-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/spacegrotesk-v22-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/spacegrotesk-v22-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/spacegrotesk-v22-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/spacegrotesk-v22-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{--cream:#f7f3e9;--paper:#fffdf7;--ink:#202630;--muted:#666a6d;--coral:#ff6548;--yellow:#ffdb70;--blue:#b9d6e1;--line:#d8d2c6;--font:'DM Sans',Arial,sans-serif;--display:'Space Grotesk',Arial,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #5586a5;outline-offset:3px}.wrap{width:min(1180px,calc(100% - 64px));margin-inline:auto}
 /* Marca y componentes compartidos. */
 .brand-mark{width:32px;height:32px;display:inline-grid;place-items:center;background:var(--coral);border-radius:50%;font-size:27px;line-height:1;color:var(--ink);letter-spacing:0;font-weight:500}.brand-dot{color:var(--coral)}
 .home-brand{display:inline-flex;align-items:center;gap:8px;font:700 20px var(--display);letter-spacing:-.06em}
 .home-brand .brand-mark{width:26px;height:26px;font-size:22px}
+/* Aspa de cerrar: el mismo dibujo en todas las pantallas. Toma el color del botón. */
+.icon-x{display:block;flex:none;width:20px;height:20px;margin:auto;background:currentColor;forced-color-adjust:none;--x:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/100% no-repeat;-webkit-mask:var(--x);mask:var(--x)}
 .section-kicker{font-size:12px;font-weight:800;letter-spacing:.12em}
-.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:white;padding:11px 17px;border-radius:50px;font-size:12px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:120}.toast.show{opacity:1;transform:translate(-50%,0)}body.modal-open{overflow:hidden}
+/* Aviso común (showToast y placeToast, app.js). Lleva popover para verse sobre los <dialog>: display, inset, margin y border quitan lo que eso trae de serie. */
+.toast{display:block;position:fixed;inset:auto auto 25px 50%;z-index:120;width:max-content;max-width:calc(100vw - 24px);margin:0;border:0;border-radius:22px;background:var(--ink);color:white;padding:11px 17px;font-size:14px;font-weight:800;line-height:1.4;text-align:center;box-shadow:0 0 0 1px #ffffff2e,0 8px 24px #0005;opacity:0;transform:translate(-50%,var(--toast-from,20px));pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.is-top{--toast-from:-20px;top:max(var(--toast-top,0px),calc(5px + env(safe-area-inset-top)));bottom:auto;padding:8px 16px;line-height:1.3}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.toast,.toast.is-top{--toast-from:0px}}
+body.modal-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Respuesta al dedo, común a todo el juego: sustituye al recuadro que pinta el navegador. Todo va en :where() (peso cero) para que
+   ganen los gestos y las transiciones propios. Con «scale» y no con «transform» se suma a los botones centrados o animados.
+   Fuera: los que ya tienen gesto propio y las superficies grandes (fotos, tapete de la ruleta). */
+:where(button,a,summary,label,input,select,[role=button]){-webkit-tap-highlight-color:transparent}
+:where(button,summary,[role=button]){transition:scale .1s,opacity .1s}
+:where(a,label:has([type=checkbox],[type=radio])):where(:not(.brand-link,.auth-provider)):where(:active){opacity:.7}
+:where(button,summary,[role=button]):where(:not(:disabled,[aria-disabled=true],.mk-btn,.chest-box,.chest-card,.chat-reactions button,.duel-game,.lobby-play,.lobby-tile,.lobby-option,.portal-daily-cta,.pase-gold,.plus-page-cta,.arc-dice,.arc-tile,.brand-link,.menu-today,.menu-link,.photo-zoom,.av-enter-hit,.rt-spot)):where(:active){opacity:.8}
+@media(prefers-reduced-motion:no-preference){
+  :where(button,summary,[role=button]):where(:not(:disabled,[aria-disabled=true],.mk-btn,.chest-box,.chest-card,.chat-reactions button,.duel-game,.lobby-play,.lobby-tile,.lobby-option,.portal-daily-cta,.pase-gold,.plus-page-cta,.arc-dice,.arc-tile,.brand-link,.menu-today,.menu-link,.photo-zoom,.av-enter-hit,.rt-spot)):where(:active){scale:.985}
+  :where(.game-primary,.game-secondary,.sum-share,.sum-copy,.sum-dark,.share-primary,.share-secondary,.auth-submit,.auth-provider,.av-primary,.casino-play,.casino-option,.explain-toggle,.chest-buy,.chest-wear,.question-away-back,.dg-av-back,.duel-reconnect,.voice-btn,.portal-chests,.avatar-edit):where(:not(:disabled,[aria-disabled=true],.plus-page-cta)):where(:active){scale:.97;opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  :is(button,a):is(.mk-btn:not(:disabled),.brand-link,.arc-dice:not(:disabled),.arc-tile[data-date],.chat-reactions button):active{transform:none;opacity:.8}
+  .menu-today:active:not(:disabled) .menu-today-go{transform:none;opacity:.8}
+}
 
 /* Juego a pantalla completa: solo la pregunta y la respuesta. Sin marcos, sombras ni etiquetas de color. */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -35,6 +83,17 @@
 .legend-other{background:var(--blue)}.legend-answer{background:var(--ink)}.legend-you{background:var(--coral)}
 .game-shell[hidden]{display:none}
 .game-shell{position:fixed;inset:0;z-index:100;background:var(--cream)}
+/* Entrada de las pantallas, la misma para todas. No deja nada puesto al acabar: un transform cambiaría la referencia de los
+   elementos fijos de dentro. Al saltar de una pantalla a otra (body.home-covered, home-cover.js), juego, ligas, perfil y mercado
+   entran sin fundido: durante un instante se vería la portada. Plus y los juegos en diálogo se funden siempre.
+   avatar3d.js espera al primer fotograma de screen-in para construir el avatar. */
+@media(prefers-reduced-motion:no-preference){
+  body:not(.home-covered) :is(.game-shell,.league-shell,.profile-shell,.market-shell):not([hidden]),.plus-page:not([hidden]),:is(.trends-dialog,.ascension-dialog,.archivo-vivo,.casino)[open]{animation:screen-in .2s cubic-bezier(.22,1,.36,1)}
+  .social-drawer[open]{--screen-from:32px 0;animation:screen-in .24s cubic-bezier(.22,1,.36,1)}
+  :is(.trends-dialog,.ascension-dialog,.archivo-vivo,.casino,.social-drawer)[open]::backdrop{animation:screen-veil .2s ease-out}
+}
+@keyframes screen-in{from{opacity:0;translate:var(--screen-from,0 10px)}}
+@keyframes screen-veil{from{opacity:0}}
 .game-layout{display:flex;width:100%;height:100dvh;min-height:0}
 .game-panel{flex:1;min-width:0;height:100%;overflow:auto;display:flex;flex-direction:column}
 .game-bar{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:10px;padding:12px clamp(12px,3vw,28px);background:var(--cream)}
@@ -46,7 +105,7 @@
 .game-step .cat-icon svg{width:16px;height:16px}
 .game-step.done{color:var(--ink)}
 .game-step:disabled{cursor:default;color:#c3c0b8}
-.game-step:not(:disabled):hover{background:#ebe5d7}
+.game-step:not(:disabled):not([aria-current=step]):hover{background:#ebe5d7}
 .game-step[aria-current=step]{background:var(--ink);color:var(--paper)}
 .game-edition{font-size:12px;font-weight:700;color:var(--muted);text-align:right;white-space:nowrap}
 .game-content{flex:1;width:min(680px,100%);margin:0 auto;padding:clamp(28px,7vh,80px) 20px 72px;display:flex;flex-direction:column}
@@ -60,7 +119,7 @@
 .guess-unit{font-size:14px;font-weight:600;color:var(--muted);text-align:right;max-width:45%}
 .form-error{color:#b92c16;font-size:13px;font-weight:700;margin-top:10px;min-height:18px}
 .game-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
-.game-primary,.game-secondary{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:50px;padding:15px 26px;font-size:15px;font-weight:700;border:1.5px solid var(--ink);transition:background .15s}
+.game-primary,.game-secondary{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:50px;padding:15px 26px;font-size:15px;font-weight:700;border:1.5px solid var(--ink);transition:background .15s,scale .1s}
 .game-primary{background:var(--ink);color:var(--paper)}
 .game-primary:hover{background:#3a4350}
 .game-secondary{background:transparent;color:var(--ink)}
@@ -81,6 +140,8 @@
 .result-more>*{margin:0;padding:28px 0;border-bottom:1px solid var(--line)}
 .result-more h3{font:700 17px var(--display);letter-spacing:-.02em;margin:0 0 14px}
 .population-status{font-size:13px;line-height:1.6;margin:12px 0 0;color:var(--muted)}
+/* Mientras llegan los datos se guarda el sitio de la gráfica (560×214), para que «Siguiente» no se mueva. */
+.population-status.is-loading{aspect-ratio:560/214;display:grid;place-items:center;margin:0}
 .population-footer{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:11px;color:var(--muted)}
 .population-footer button{font-size:12px;font-weight:700;border:0;background:none;text-decoration:underline;text-underline-offset:3px;color:var(--ink);padding:4px;cursor:pointer}
 .population-legend{color:var(--muted)}
@@ -137,6 +198,7 @@
 .note-toolbar button:hover,.calc-head button:hover{border-color:var(--ink)}
 .note-toolbar .clear-note{margin-left:auto;color:#a7341c}
 #scratch-note{display:block;width:100%;min-height:140px;resize:vertical;border:1px solid var(--line);border-radius:8px;background:#fffef9;padding:12px;font-size:14px;line-height:1.55;color:var(--ink)}
+@media(max-width:560px),(pointer:coarse){#scratch-note{font-size:16px}}
 .save-note{font-size:11px;color:var(--muted);margin:8px 0 0}
 /* Historial (decisión 0051): cinta de recibo encima de la pantalla. La lista va en column-reverse, así el último
    cálculo queda abajo, pegado a la pantalla, y la cinta arranca ya desplazada hasta él. */
@@ -172,7 +234,7 @@
   .workspace-panel{position:fixed;inset:0;width:100%;height:auto;z-index:110;border-left:0;overflow:hidden;display:grid;place-items:center;padding:16px;background:rgba(14,20,32,.45);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);animation:ws-scrim .2s ease-out both}
   .workspace-sheet{width:min(420px,100%);max-height:min(86dvh,640px);overflow:auto;overscroll-behavior:contain;background:var(--paper);border-radius:22px;box-shadow:0 24px 60px -12px rgba(0,0,0,.5);animation:ws-sheet .28s cubic-bezier(.2,.8,.2,1) both}
   .game-bar{grid-template-columns:40px 1fr auto;padding:8px 10px}
-  .game-step{padding:7px 8px}
+  .game-step{min-width:31px;justify-content:center;padding:7px 8px}
   .game-step .cat-icon{display:none}
   .game-content{padding:24px 18px 48px}
   .game-content.is-question{justify-content:flex-start;padding-top:clamp(28px,8vh,72px)}
@@ -187,7 +249,9 @@
 .game-shell{--g-bg:var(--cream);--g-fg:var(--ink);--g-accent:var(--ink);--g-on-accent:var(--paper);
   --g-muted:color-mix(in srgb,var(--g-fg) 68%,transparent);--g-line:color-mix(in srgb,var(--g-fg) 22%,transparent);--g-hover:color-mix(in srgb,var(--g-fg) 9%,transparent);
   background:var(--g-bg);color:var(--g-fg)}
-.game-shell[data-view=question]{--g-bg:#ff6548;--g-fg:#202630;--g-accent:#23395b;--g-on-accent:#fff8ec}
+/* Sobre los tonos vivos, la tinta al 68 % se queda en 3,2:1: aquí el texto secundario va al 90 % y las píldoras, más claras. */
+.game-shell[data-view=question]{--g-bg:#ff6548;--g-fg:#202630;--g-accent:#23395b;--g-on-accent:#fff8ec;
+  --g-muted:color-mix(in srgb,var(--g-fg) 90%,transparent);--g-hover:color-mix(in srgb,var(--g-fg) 7%,transparent);--rt-pill:var(--g-hover)}
 .game-shell[data-view=result]{--g-bg:#23395b;--g-fg:#fff8ec;--g-accent:#ffdb70;--g-on-accent:#23395b}
 .game-shell[data-view=summary]{--g-bg:#ffdb70;--g-fg:#202630;--g-accent:#ff6548;--g-on-accent:#202630}
 /* Tarjeta de pregunta según la categoría (decisión 0018): seis tonos vivos, todos con texto tinta (≥ 5,2:1) y acento azul noche. */
@@ -198,10 +262,10 @@
 .game-shell[data-view=question][data-tone=rosa]{--g-bg:#ff7aa8}
 .game-bar{background:var(--g-bg)}
 .game-back{color:var(--g-fg)}
-.game-back:hover,.game-step:not(:disabled):hover,.game-secondary:hover,.summary-row:hover{background:var(--g-hover)}
+.game-back:hover,.game-step:not(:disabled):not([aria-current=step]):hover,.game-secondary:hover,.summary-row:hover{background:var(--g-hover)}
 .game-step{color:var(--g-muted)}
 .game-step.done{color:var(--g-fg)}
-.game-step:disabled{color:color-mix(in srgb,var(--g-fg) 38%,transparent)}
+.game-step:disabled{color:color-mix(in srgb,var(--g-fg) 68%,transparent)}
 .game-step[aria-current=step]{background:var(--g-fg);color:var(--g-bg)}
 .game-edition,.result-question,.result-numbers dt,.result-numbers small,.population-status,.population-footer,.population-legend,.reference-calculation,.question-photo figcaption,.sources li p,.source-confidence,.source-assumptions,.daily-population-caption,.guess-unit{color:var(--g-muted)}
 .population-footer button,.reference-calculation summary,.sources summary,.source-assumptions strong{color:var(--g-fg)}
@@ -209,7 +273,7 @@
 .guess-row{border-bottom-color:var(--g-fg)}
 .guess-row:focus-within{border-bottom-color:var(--g-accent)}
 .guess-row input{color:var(--g-fg)}
-.guess-row input::placeholder{color:color-mix(in srgb,var(--g-fg) 42%,transparent)}
+.guess-row input::placeholder{color:color-mix(in srgb,var(--g-fg) 68%,transparent)}
 .form-error{color:var(--g-fg)}
 .game-primary{background:var(--g-accent);border-color:var(--g-accent);color:var(--g-on-accent)}
 .game-primary:hover{background:color-mix(in srgb,var(--g-accent) 85%,var(--g-fg))}
@@ -282,14 +346,16 @@
 .game-card{position:relative}
 .verdict{display:grid;grid-template-columns:auto 1fr;align-items:end;column-gap:14px;row-gap:4px;margin:18px 0 0}
 .verdict-x{grid-row:span 2;font:700 clamp(64px,11vw,104px)/.9 var(--display);letter-spacing:-.06em;color:var(--g-accent)}
-.verdict-chip{justify-self:start;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:30px;background:var(--g-fg);color:var(--g-bg);font-size:14px;font-weight:700}
+.verdict-chip{justify-self:start;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:30px;background:var(--g-fg);color:var(--g-bg);font-size:14px;font-weight:700;white-space:nowrap}
 .verdict-rank{font-size:14px;color:var(--g-muted);min-height:20px}
-.ledger{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
+/* En el móvil el puesto ocupa dos líneas siempre, cargando o no y con datos reales o simulados: así tampoco mueve nada. */
+@media(max-width:760px){.verdict-rank{max-width:20ch;line-height:18px;min-height:36px}}
+.ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
 .ledger>div{padding:14px 16px;border-radius:16px;background:var(--g-hover)}
 .ledger .ledger-real{background:var(--g-fg);color:var(--g-bg)}
 .ledger dt{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
 .ledger dd{margin:6px 0 0;font:700 clamp(24px,4vw,34px)/1.05 var(--display);letter-spacing:-.04em;overflow-wrap:anywhere}
-.ledger-unit{grid-column:1/-1;margin:2px 0 0;font-size:13px;color:var(--g-muted);text-align:right}
+.ledger-unit{margin:3px 0 0;font-size:13px;line-height:1.3;opacity:.8}
 .is-result .population{margin:14px 0 0;padding:0;border:0}
 .is-result .distribution-svg{margin-top:0}
 .card-actions{position:sticky;bottom:0;z-index:5;background:var(--g-bg);box-shadow:0 -14px 14px -6px var(--g-bg);padding-bottom:12px;margin-bottom:-12px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;margin-top:18px}
@@ -308,10 +374,10 @@
   opacity:0;transform:translateY(28px) scale(.985);transform-origin:50% 100%;transition:opacity .3s ease,transform .5s cubic-bezier(.22,1,.36,1)}
 .explain-panel.open{opacity:1;transform:none}
 .explain-panel.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 40px),#0000);mask-image:linear-gradient(#000 calc(100% - 40px),#0000)}
-.game-card .verdict,.game-card .ledger,.game-card .population{transition:opacity .4s ease,transform .5s cubic-bezier(.22,1,.36,1),filter .4s ease}
-.game-card.explaining .population{opacity:.28;transform:translateY(-8px);filter:blur(1.5px);cursor:pointer}
+.game-card .verdict,.game-card .ledger,.game-card .population,.game-card .casi-moment{transition:opacity .4s ease,transform .5s cubic-bezier(.22,1,.36,1),filter .4s ease}
+.game-card.explaining .population,.game-card.explaining .casi-moment{opacity:.28;transform:translateY(-8px);filter:blur(1.5px);cursor:pointer}
 .game-card.explaining .verdict{cursor:pointer}
-@media(prefers-reduced-motion:reduce){.explain-panel,.game-card .ledger,.game-card .population{transition:opacity .2s}.explain-panel{transform:none}.game-card.explaining .ledger,.game-card.explaining .population{transform:none}}
+@media(prefers-reduced-motion:reduce){.explain-panel,.game-card .ledger,.game-card .population,.game-card .casi-moment{transition:opacity .2s}.explain-panel{transform:none}.game-card.explaining .ledger,.game-card.explaining .population,.game-card.explaining .casi-moment{transform:none}}
 .explain-inner>:first-child{margin-top:16px}
 .explain-inner{color:var(--g-fg)}
 .explain-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -352,6 +418,23 @@
   .card-actions{grid-template-columns:auto 1fr;}
   .card-actions .game-primary{grid-column:1/-1;width:100%}
 }
+/* Móviles bajos (360×640, 320×568): «Confirmar» y el sello «¡CASI CASI!» caben sin desplazarse. Menos aire, letra de la
+   pregunta algo menor y los botones del resultado en una fila; el avatar encoge en avatar.css. Solo el reto: el duelo comparte .game-card y .game-content. */
+@media(max-width:760px) and (max-height:700px){
+  #game-shell .game-card{padding-top:12px}
+  .card-head{margin-bottom:18px}
+  #game-content.is-question h2{margin-bottom:14px;font-size:clamp(22px,6.6vw,26px)}
+  #game-content.is-question .question-timer{margin-bottom:14px}
+  #game-content.is-question .hint-box{margin:-4px 0 10px}
+  #game-content.is-question .guess-row input{font-size:25px}
+  #game-content.is-question .game-actions{margin-top:4px}
+  #game-content.is-question .game-actions .game-primary{padding-inline:18px}
+  .verdict{margin-top:12px}
+  .card-actions{grid-template-columns:auto 1fr auto;gap:8px;margin-top:12px}
+  .card-actions .game-primary{grid-column:auto;width:auto;padding:0 16px;white-space:nowrap}
+  .explain-toggle{padding:0 12px;gap:6px;font-size:14px;line-height:1.15;text-align:left}
+}
+@media(max-width:340px) and (max-height:700px){.card-actions .game-primary{padding:0 13px}.card-actions .game-primary span{display:none}.explain-toggle{padding:0 10px;font-size:13px}}
 
 /* Cifras (decisión 0020): Geist fina, con números tabulares, para que las cifras respiren. */
 :root{--num:'Geist','DM Sans',Arial,sans-serif;--ease-calm:cubic-bezier(.22,1,.36,1)}
@@ -363,7 +446,7 @@
 /* Cifras largas (más de 7 caracteres): el multiplicador ocupa su propia línea y baja de tamaño para no salirse de la tarjeta. */
 .verdict.is-long .verdict-x{grid-column:1/-1;grid-row:auto;font-size:clamp(36px,10vw,52px)}
 .verdict.is-xlong .verdict-x{font-size:clamp(30px,9vw,46px)}
-.ledger.is-long dd{font-size:clamp(14px,4vw,24px);overflow-wrap:normal;white-space:nowrap}
+.ledger.is-long dd{font-size:clamp(14px,4vw,24px);overflow-wrap:normal}
 /* Entrada del resultado: todo aparece despacio y en orden, sin saltos. */
 @keyframes calm-rise{from{opacity:0;transform:translateY(10px)}}
 @keyframes calm-focus{from{opacity:0;filter:blur(8px);transform:translateY(6px)}}
@@ -373,14 +456,19 @@
 .verdict-rank:not(:empty){animation:calm-rise .7s var(--ease-calm) both}
 .ledger>div{animation:calm-rise .8s var(--ease-calm) both}
 .ledger>div+div{animation-delay:.1s}
-.ledger-unit{animation:calm-rise .8s var(--ease-calm) .2s both}
 .game-shell .distribution-bars rect{transform-box:fill-box;transform-origin:50% 100%;animation:calm-grow .9s var(--ease-calm) both;animation-delay:calc(var(--i,0) * 18ms)}
 .game-shell .distribution-svg .guess-line,.game-shell .distribution-svg .reference-line,.game-shell .distribution-svg .you-tag,.game-shell .distribution-svg .you-tag-text{animation:calm-rise .7s var(--ease-calm) .4s both}
-@media(prefers-reduced-motion:reduce){.verdict-x,.verdict-chip,.verdict-rank,.ledger>div,.ledger-unit,.game-shell .distribution-bars rect,.game-shell .distribution-svg *{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.verdict-x,.verdict-chip,.verdict-rank,.ledger>div,.game-shell .distribution-bars rect,.game-shell .distribution-svg *{animation:none!important}}
 .ledger-source{margin:8px 0 0;font-size:12px;line-height:1.4;opacity:.8}
 .ledger-source a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .game-shell .distribution-bars rect{fill:color-mix(in srgb,var(--g-fg) 32%,transparent)}
 .chart-sim-label{font:700 11px var(--font);letter-spacing:.06em;text-transform:uppercase;fill:var(--g-muted)}
+/* El dibujo mide 560 de ancho y en el móvil se queda en unos 320 px: las letras suben para leerse a unos 10 px. */
+@media(max-width:760px){
+  .distribution-svg .axis-label{font-size:18px}
+  .distribution-svg .axis-caption,.distribution-svg .chart-sim-label{font-size:16px}
+  .distribution-svg .you-tag-text{font-size:17px}
+}
 
 /* Categorías: icono por pregunta en la portada, el archivo y el juego. */
 .cat-icon{display:inline-grid;place-items:center;width:34px;height:34px;border:1.5px solid var(--ink);border-radius:50%;background:var(--paper);color:var(--ink);flex:none}
@@ -396,7 +484,7 @@
 .arc-progress [data-arc-total]{font:800 18px var(--num);color:var(--ink)}
 .arc-bar{height:10px;border-radius:10px;background:var(--cream);overflow:hidden;box-shadow:inset 0 0 0 1px #20263014}
 .arc-bar i{display:block;height:100%;width:100%;border-radius:inherit;background:linear-gradient(90deg,var(--yellow),var(--coral));transform-origin:left;transform:scaleX(0);transition:transform 1.3s cubic-bezier(.22,1,.36,1) .25s}
-.arc.is-visible .arc-bar i{transform:scaleX(max(var(--p,0),.02))}
+.arc.is-visible .arc-bar i{transform:scaleX(var(--p,0))}
 .arc-dice{--arc-pip:var(--coral);display:inline-flex;align-items:center;gap:10px;border:0;border-radius:50px;background:var(--coral);color:var(--ink);padding:10px 20px 10px 12px;font-size:15px;font-weight:800;box-shadow:0 10px 22px -12px #ff6548;transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s}
 .arc-dice-icon{display:grid;width:30px;height:30px;color:var(--ink)}
 .arc-dice-icon svg{width:100%;height:100%;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
@@ -425,9 +513,12 @@
 .arc-dots i.cat-yellow{background:var(--yellow)}.arc-dots i.cat-blue{background:var(--blue)}
 .arc-done{background:var(--yellow);border-color:var(--yellow)}
 .arc-score{position:absolute;right:8px;bottom:6px;font:800 15px var(--num);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.arc-today{background:var(--coral);border-color:var(--coral);animation:arc-pulse 2.2s ease-out infinite}
+.arc-today{background:var(--coral);border-color:var(--coral);isolation:isolate}
+/* El latido de hoy: solo con el menú a la vista, y se aparta cuando la casilla cambia de color. */
+.arc-today::after{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;background:#ff6548;opacity:0;pointer-events:none}
+.menu-open .arc-today:not(:hover,:focus-visible,.arc-hit,.arc-picked)::after{animation:arc-pulse 2.2s ease-out 1s infinite}
 .arc-flag{position:absolute;top:6px;right:6px;background:var(--ink);color:var(--paper);border-radius:20px;padding:2px 6px;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-@keyframes arc-pulse{0%{box-shadow:0 0 0 0 #ff654880}70%,100%{box-shadow:0 0 0 9px #ff654800}}
+@keyframes arc-pulse{from{opacity:.5}70%,100%{opacity:0;transform:scale(1.5)}}
 .arc-tile[data-date]:hover,.arc-tile[data-date]:focus-visible{transform:translateY(-4px) rotate(-3deg) scale(1.06);box-shadow:0 12px 20px -10px #202630aa;z-index:2}
 .arc-tile[data-date]:nth-child(even):hover,.arc-tile[data-date]:nth-child(even):focus-visible{transform:translateY(-4px) rotate(3deg) scale(1.06)}
 .arc-open:hover,.arc-open:focus-visible{background:var(--blue);border-color:var(--ink)}
@@ -439,11 +530,8 @@
 /* Entrada: las casillas saltan en cascada cuando el archivo aparece y se deslizan al cambiar de mes. */
 .arc:not(.is-visible) .arc-tile{opacity:0}
 .arc.is-visible .arc-tile{animation:arc-pop .5s cubic-bezier(.34,1.56,.64,1) backwards;animation-delay:calc(var(--i,0) * 14ms)}
-.arc.is-visible .arc-today{animation:arc-pop .5s cubic-bezier(.34,1.56,.64,1) backwards calc(var(--i,0) * 14ms),arc-pulse 2.2s ease-out 1s infinite}
 .arc-grid[data-direction=next] .arc-tile{animation-name:arc-from-right}
 .arc-grid[data-direction=prev] .arc-tile{animation-name:arc-from-left}
-.arc-grid[data-direction=next] .arc-today{animation-name:arc-from-right,arc-pulse}
-.arc-grid[data-direction=prev] .arc-today{animation-name:arc-from-left,arc-pulse}
 @keyframes arc-pop{from{opacity:0;transform:scale(.6) translateY(8px)}}
 @keyframes arc-from-right{from{opacity:0;transform:translateX(26px)}}
 @keyframes arc-from-left{from{opacity:0;transform:translateX(-26px)}}
@@ -470,9 +558,17 @@
 .arc-compact .arc-month{margin-top:18px}.arc-compact .arc-month-name{font-size:21px}
 .arc-compact .arc-progress strong{font-size:26px}
 .arc-compact .arc-n{top:4px;left:6px;font-size:11px}.arc-compact .arc-score{right:5px;bottom:3px;font-size:11px}
+/* «247 mil» y «891 M» se metían en el día de al lado. */
+.arc-compact .arc-score.is-big{right:3px;font-size:9px;letter-spacing:-.05em;word-spacing:-.1em}
 .arc-compact .arc-dots{left:6px;bottom:5px;gap:2px}.arc-compact .arc-dots i{width:6px;height:6px;border-width:1px}
+/* Con casillas de 27 px los puntos y la puntuación pisaban el número, y «563×» se salía. */
+@media(max-width:340px){.arc-compact .arc-done .arc-n{top:2px;left:4px;font-size:9px;line-height:12px}.arc-compact .arc-score{right:2px;bottom:1px;font-size:10px;line-height:12px;letter-spacing:-.05em}.arc-compact .arc-score.is-big{right:2px;font-size:8px}.arc-compact .arc-dots{left:4px;bottom:3px;gap:1px}.arc-compact .arc-dots i{width:5px;height:5px}}
 .arc-compact .arc-flag{display:none}
 .arc-compact .arc-peek-card strong{font-size:18px}
+.arc-compact .arc-peek-card{column-gap:8px}
+.arc-compact .arc-peek-kicker{letter-spacing:.04em;white-space:nowrap}
+/* Por debajo de 360 px esa línea no cabe al lado de los tres iconos, que se saldrían de la tarjeta: bajan encima del botón. */
+@media(max-width:359px){.arc-compact .arc-peek-card{grid-template-columns:1fr;grid-template-areas:"kicker" "date" "theme" "icons" "go"}.arc-compact .arc-peek-icons{justify-self:start;margin-top:6px}}
 @media(max-width:560px){
   .arc{border-radius:24px;padding:20px 14px 18px}
   .arc-top{gap:14px}.arc-dice{width:100%;justify-content:center}
@@ -524,7 +620,7 @@ body.menu-open .menu-panel{transform:none}
 .menu-today-kicker span{margin-left:4px;padding:2px 7px;border-radius:20px;background:var(--ink);color:var(--coral);font:600 11px var(--num);letter-spacing:.02em}
 .menu-today-kicker span:empty{display:none}
 .menu-today-title{font:700 22px/1.05 var(--display);letter-spacing:-.05em}
-.menu-today-sub{font:600 13px/1.3 var(--font);opacity:.78}
+.menu-today-sub{font:600 13px/1.3 var(--font);opacity:.9}
 .menu-today-go{position:relative;flex:none;width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--coral);display:grid;place-items:center;transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
 .menu-today-go svg{width:20px;height:20px}
 .menu-today:hover:not(:disabled){box-shadow:0 1px 2px #20263014,0 18px 32px -16px #202630bb;filter:saturate(1.08)}
@@ -540,6 +636,7 @@ body.menu-open .menu-panel{transform:none}
 .menu-list{list-style:none;margin:0;padding:4px;background:var(--paper);border-radius:20px;box-shadow:0 1px 2px #20263014,0 0 0 1px #2026300f}
 .menu-list li{position:relative}
 .menu-list li+li::before{content:'';position:absolute;top:0;left:62px;right:12px;height:1px;background:var(--line);opacity:.7}
+.menu-list li[hidden]:first-child+li::before{content:none}
 .menu-link{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:16px;background:transparent;padding:9px 10px;color:var(--ink);text-align:left;transition:background .15s}
 .menu-link:hover:not(:disabled){background:var(--cream)}
 .menu-link:active:not(:disabled){background:#ebe5d7}
@@ -554,7 +651,11 @@ body.menu-open .menu-panel{transform:none}
 .menu-link[data-tone=ink] .menu-ico{background:var(--ink);color:var(--paper)}
 .menu-text{flex:1;min-width:0;display:grid;gap:1px}
 .menu-text b{font:700 16px/1.2 var(--display);letter-spacing:-.03em;overflow-wrap:anywhere}
+#menu-account-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .menu-text small{font:500 12.5px/1.3 var(--font);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* A 320 px no queda sitio para una línea: mejor dos que un texto cortado. */
+@media(max-width:340px){.menu-text small{white-space:normal}}
+.menu-link-reconnect .menu-text small{white-space:normal}
 .menu-chev{flex:none;width:18px;height:18px;color:var(--muted);opacity:.55;transition:transform .15s,opacity .15s}
 .menu-link:hover:not(:disabled) .menu-chev{transform:translateX(2px);opacity:1}
 /* Volver al inicio (solo dentro del juego): una píldora discreta encima del reto. */
@@ -571,8 +672,8 @@ body.menu-open .menu-panel>:nth-child(3){animation-delay:.05s}
 body.menu-open .menu-panel>:nth-child(4),body.menu-open .menu-panel>:nth-child(5){animation-delay:.1s}
 body.menu-open .menu-panel>:nth-child(6),body.menu-open .menu-panel>:nth-child(7){animation-delay:.15s}
 body.menu-open .menu-panel>:nth-child(n+8){animation-delay:.2s}
-@media(prefers-reduced-motion:reduce){.menu-panel,.menu-scrim{transition:none}body.menu-open .menu-panel>*{animation:none}}
-@media(prefers-reduced-motion:reduce){.arc-tile,.arc-today,.arc-picked,.arc-peek-card,.arc.is-rolling .arc-dice svg{animation:none!important}.arc:not(.is-visible) .arc-tile{opacity:1}}
+@media(prefers-reduced-motion:reduce){.menu-panel,.menu-scrim{transition:none}body.menu-open .menu-panel>:not(.menu-head){animation:none}}
+@media(prefers-reduced-motion:reduce){.arc-tile,.arc-today::after,.arc-picked,.arc-peek-card,.arc.is-rolling .arc-dice svg{animation:none!important}.arc:not(.is-visible) .arc-tile{opacity:1}}
 
 /* Duelos 1 vs 1 (decisión 0023): marcador con avatar y barra de vida, temporizador, avisos y pantallas del duelo.
    La tarjeta reutiliza las paletas del juego: pregunta = tono de la categoría, resultado = azul noche, victoria = amarillo. */
@@ -587,7 +688,7 @@ body.menu-open .menu-panel>:nth-child(n+8){animation-delay:.2s}
 .duel-sound[aria-pressed=true] .duel-sound-off,.duel-sound[aria-pressed=false] .duel-sound-on{display:none}
 .duel-avatar{--size:44px;width:var(--size);height:var(--size);border-radius:50%;background:var(--av,#ffdb70);display:inline-grid;place-items:center;font-size:calc(var(--size)*.56);line-height:1;flex:none;box-shadow:inset 0 0 0 2px #2026301f}
 .duel-avatar.big{--size:84px}.duel-avatar.small{--size:34px}.duel-avatar.tiny{--size:24px}
-.duel-avatar.ghost{background:transparent;box-shadow:none;border:2px dashed currentColor;font:700 30px var(--display);opacity:.55}
+.duel-avatar.ghost{width:120px;height:auto;border-radius:0;background:transparent;box-shadow:none;font:700 30px var(--display);opacity:.7}
 /* Marcador */
 .duel-hud{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;width:min(600px,calc(100% - 32px));margin:4px auto 0}
 .duel-hud[hidden]{display:none}
@@ -623,15 +724,19 @@ body.menu-open .menu-panel>:nth-child(n+8){animation-delay:.2s}
 @keyframes duel-pop{from{transform:scale(.5);opacity:0}}
 /* Aviso dentro del duelo: «tu rival ha respondido» */
 .duel-card{position:relative}
-.duel-alert{position:absolute;top:-16px;left:50%;z-index:6;transform:translate(-50%,-60%) scale(.9);display:flex;align-items:center;gap:8px;max-width:calc(100% - 16px);background:var(--ink);color:var(--paper);border-radius:40px;padding:7px 14px 7px 8px;font-size:13px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .25s;box-shadow:0 12px 24px -12px #000a}
+.duel-alert{position:absolute;bottom:calc(100% - 16px);left:50%;z-index:9;transform:translate(-50%,-60%) scale(.9);display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 16px);background:var(--ink);color:var(--paper);border-radius:20px;padding:7px 14px 7px 8px;font-size:13px;font-weight:600;line-height:1.25;opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .25s;box-shadow:0 12px 24px -12px #000a}
 .duel-alert.show{transform:translate(-50%,0);opacity:1}
 .duel-alert b{color:var(--yellow)}
 .duel-alert>span:only-child{padding-left:6px}
+.duel-bolt{flex:none;color:var(--yellow);animation:duel-bolt .2s ease-out}
+.duel-bolt svg{display:block;width:20px;height:20px;fill:currentColor}
+@keyframes duel-bolt{from{opacity:0;transform:scale(1.7)}}
 /* Contenido común */
 .duel-kicker{margin:0;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--g-muted)}
 .duel-content h2{margin:14px 0 24px}
 .duel-content h2 em{font-family:Georgia,serif;font-weight:400;font-style:italic;color:var(--g-accent)}
 .duel-note{margin:0 0 6px;font-size:14px;line-height:1.5;color:var(--g-muted)}
+.duel-note.duel-next{margin-top:12px}
 .duel-modes{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .duel-modes>*{flex:1;white-space:nowrap}
 .duel-modes[hidden]{display:none}
@@ -674,7 +779,10 @@ body.menu-open .menu-panel>:nth-child(n+8){animation-delay:.2s}
 .duel-invite .game-primary{background:var(--g-on-accent);border-color:var(--g-on-accent);color:var(--g-accent)}
 /* Espera y presentación */
 .duel-search{display:flex;align-items:center;justify-content:center;gap:16px;margin:26px 0 8px}
-.duel-dots{display:flex;gap:6px}
+/* A media altura del personaje, que en su caja queda algo por debajo del centro. */
+.duel-dots{display:flex;gap:6px;align-self:center;margin-top:28px}
+/* Se recortan los lados vacíos de las dos figuras para que quepan en los móviles estrechos. */
+.duel-search:not(.is-three)>:is(.duel-figure,.duel-avatar){margin-inline:-14px}
 .duel-dots i{width:8px;height:8px;border-radius:50%;background:var(--g-fg);animation:duel-dot 1.2s ease-in-out infinite}
 .duel-dots i:nth-child(2){animation-delay:.15s}.duel-dots i:nth-child(3){animation-delay:.3s}
 @keyframes duel-dot{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1.2)}}
@@ -691,7 +799,10 @@ body.menu-open .menu-panel>:nth-child(n+8){animation-delay:.2s}
 @keyframes duel-from-left{from{opacity:0;transform:translateX(-40px)}}
 @keyframes duel-from-right{from{opacity:0;transform:translateX(40px)}}
 /* Pregunta y temporizador. Cuando el rival responde, el reloj cambia de color y late muy despacio. */
-.duel-top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:34px}
+.duel-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;min-height:34px}
+/* Si no caben en una línea, baja la cuenta atrás entera: nunca queda suelto el número o la «s». */
+.duel-top .duel-kicker{white-space:nowrap}
+@media(max-width:340px){.duel-top .duel-kicker{letter-spacing:.02em;font-size:11px}}
 .duel-timer{display:inline-flex;align-items:center;gap:6px;border-radius:40px;padding:6px 13px 6px 9px;background:var(--g-hover);color:var(--g-fg);font:500 17px var(--num);font-variant-numeric:tabular-nums;transition:background .5s,color .5s}
 .duel-timer svg{width:17px;height:17px}
 .duel-timer.is-rush{background:var(--g-fg);color:var(--g-bg);animation:duel-urge 1.3s ease-in-out infinite}
@@ -705,9 +816,9 @@ body.menu-open .menu-panel>:nth-child(n+8){animation-delay:.2s}
 .duel-rival-state{display:flex;align-items:center;gap:8px;min-width:0;margin:0;font-size:13px;color:var(--g-muted)}
 .duel-rival-state.done{color:var(--g-fg)}
 .duel-sent{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap;padding:14px 16px;border-radius:16px;background:var(--g-hover);margin-bottom:14px;animation:calm-rise .5s var(--ease-calm) both}
-.duel-sent small{width:100%;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.duel-sent small{width:100%;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .duel-sent strong{font:400 30px var(--num);font-variant-numeric:tabular-nums}
-.duel-sent span{font-size:13px;color:var(--g-muted)}
+.duel-sent span{font-size:13px}
 /* Resultado de la ronda */
 .duel-content .duel-q-small{font-size:16px;line-height:1.4;letter-spacing:-.01em;font-weight:600;margin:10px 0 14px;color:var(--g-muted)}
 .duel-real{display:flex;align-items:baseline;gap:2px 10px;flex-wrap:wrap;padding:14px 16px;border-radius:16px;background:var(--g-fg);color:var(--g-bg);animation:calm-rise .7s var(--ease-calm) both}
@@ -719,7 +830,7 @@ body.menu-open .menu-panel>:nth-child(n+8){animation-delay:.2s}
 .duel-col{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;align-items:center;min-width:0;padding:12px 14px;border-radius:16px;background:var(--g-hover);border:2px solid transparent;animation:calm-rise .8s var(--ease-calm) .25s both}
 .duel-col+.duel-col{animation-delay:.4s}
 .duel-col.is-best{border-color:var(--g-accent)}
-.duel-col-name{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.duel-col-name{max-width:100%;font-size:13px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
 .duel-col-guess{grid-column:1/-1;margin-top:6px;font:400 clamp(18px,3.4vw,24px) var(--num);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .duel-col-x{grid-column:1/-1;font-size:13px;color:var(--g-muted)}
 .duel-col-points{grid-column:1/-1;margin-top:6px;font:300 34px/1 var(--num);font-variant-numeric:tabular-nums;color:var(--g-accent)}
@@ -753,6 +864,7 @@ body.menu-open .menu-panel>:nth-child(n+8){animation-delay:.2s}
 .duel-explain>summary::after{content:'▾';transition:transform .2s}
 .duel-explain[open]>summary::after{transform:rotate(180deg)}
 .duel-explain>summary small{flex:1;font-weight:500;font-size:12px;color:var(--g-muted)}
+@media(max-width:340px){.duel-explain>summary{gap:6px;padding-inline:12px}.duel-explain>summary small{font-size:11px;line-height:1.3}}
 .duel-explain .explain-inner{padding:0 16px 14px}
 .duel-review{margin:18px 0 0;text-align:left}
 .duel-review h3{margin:0 0 8px;font:700 15px var(--display)}
@@ -777,7 +889,8 @@ body.menu-open .menu-panel>:nth-child(n+8){animation-delay:.2s}
   .duel-profile .duel-stage{width:92px}
   .duel-modes>*{flex-basis:100%}
   .duel-avatar.big{--size:68px}
-  .duel-col{padding:10px}
+  .duel-col{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:10px}
+  .duel-col .duel-figure.col{width:72px}
   .duel-col-points{font-size:28px}
   .duel-alert{font-size:12px}
 }
@@ -786,22 +899,45 @@ body.menu-open .menu-panel>:nth-child(n+8){animation-delay:.2s}
 /* Avatar, perfil, tienda y misiones (decisión 0024). El avatar es un SVG por capas (avatar.js); los faradios (≈) son la moneda del juego. */
 .avatar-svg{display:block;width:100%;height:100%}
 .duel-avatar{overflow:hidden}
-.coin{display:inline-grid;place-items:center;width:1.25em;height:1.25em;border-radius:50%;background:var(--coral);color:var(--ink);font:700 .95em/1 var(--display);vertical-align:-.2em;box-shadow:inset 0 0 0 1.5px #20263033}
-.toast{width:max-content;max-width:calc(100vw - 24px);text-align:center;border-radius:22px;line-height:1.4}
+.coin{display:inline-grid;place-items:center;width:1.25em;height:1.25em;border-radius:50%;background:var(--coral);color:var(--ink);font:700 .95em/1 var(--display);vertical-align:.04em;box-shadow:inset 0 0 0 1.5px #20263033}
 .profile-dot{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--coral);color:var(--ink);font:800 11px/1 var(--font);font-style:normal}
 .home-profile{position:fixed;top:14px;right:14px;z-index:60;display:flex;align-items:center;gap:8px;border:0;border-radius:40px;background:var(--paper);color:var(--ink);padding:5px 14px 5px 5px;box-shadow:0 1px 2px #20263014,0 8px 20px -10px #20263066;transition:transform .15s,box-shadow .15s}
 .home-profile:hover{transform:translateY(-2px);box-shadow:0 1px 2px #20263014,0 12px 24px -10px #20263080}
 .home-profile:empty{display:none}
 .home-profile-text{display:grid;text-align:left;line-height:1.2;font:500 12px var(--num);font-variant-numeric:tabular-nums}
 .home-profile-text b{font:700 13px var(--display)}
-.home-profile .profile-dot{position:absolute;top:-4px;right:-4px;animation:arc-pulse 2.2s ease-out infinite}
+.home-profile .profile-dot{position:absolute;top:-4px;right:-4px}
 .profile-shell[hidden]{display:none}
 .profile-shell{position:fixed;inset:0;z-index:106;background:var(--cream);color:var(--ink)}
-.profile-layout{height:100dvh;overflow:auto;display:flex;flex-direction:column}
+/* Sin anclaje: el perfil se redibuja entero y el navegador corregiría de más el desplazamiento. */
+.profile-layout{height:100dvh;overflow:auto;overflow-anchor:none;display:flex;flex-direction:column}
 .profile-shell .game-bar{grid-template-columns:44px 1fr auto;background:var(--cream)}
 .coin-pill{display:inline-flex;align-items:center;gap:5px;border-radius:30px;background:var(--paper);padding:8px 14px;font:500 15px var(--num);font-variant-numeric:tabular-nums;box-shadow:inset 0 0 0 1.5px var(--line)}
+/* La pastilla mide 35 px de alto; la zona de toque llega a 45 sin que se vea más grande. */
+button.coin-pill{position:relative}
+button.coin-pill::after{content:'';position:absolute;inset:-5px 0}
+/* Un saldo de ocho cifras se salía de la cabecera. */
+@media(max-width:340px){.profile-shell .coin-pill{font-size:13px}}
 .profile-main{display:grid;grid-template-columns:minmax(260px,330px) minmax(0,1fr);gap:20px;align-items:start;width:min(1000px,calc(100% - 32px));margin:8px auto 40px}
 .profile-card{position:sticky;top:76px;display:grid;gap:12px;border-radius:28px;padding:22px 20px 18px;box-shadow:0 1px 2px #20263014,0 18px 40px -18px #20263059;transition:background .4s}
+/* En escritorio la ficha acompaña al bajar; si es más alta que la pantalla, el resto se ve desplazándola por dentro, con
+   los botones de la prenda siempre abajo. En pantallas bajas (móvil tumbado) va suelta con la página: en esa ventanita no
+   se podía leer ni deslizar. */
+@media(min-width:761px) and (min-height:600px){
+  .profile-card{max-height:calc(100dvh - 92px);overflow-y:auto;scrollbar-width:thin}
+  /* Va pegada a los tres bordes de abajo: con un hueco, lo que se desliza por debajo asomaba. */
+  .profile-card .profile-try{order:1;position:sticky;bottom:-18px;z-index:3;margin:0 -20px -18px;border-radius:20px 20px 0 0;box-shadow:0 -10px 18px -14px #20263059}
+  /* El muñeco se encoge lo justo para que los botones no le tapen ni la pieza ni «Bailar»: a más texto, más sitio. */
+  .profile-card:has(.profile-try) .profile-hint{display:none}
+  .profile-card:has(.profile-try) .profile-figure{width:min(260px,86%,(100dvh - 300px)*2/3)}
+  .profile-card:has(.profile-try-note) .profile-figure{width:min(260px,86%,(100dvh - 330px)*2/3)}
+  .profile-card:has([data-open-market],[data-open-circuit]) .profile-figure{width:min(260px,86%,(100dvh - 390px)*2/3)}
+  .profile-card:has([data-buy-edition]) .profile-figure{width:min(260px,86%,(100dvh - 425px)*2/3)}
+}
+@media(min-width:761px) and (max-height:599px){.profile-card{position:relative;top:auto}}
+/* Lo que se ve mientras se dibuja la ficha (frame() en progress.js): su sitio, sin nada dentro. */
+.profile-card:empty,.profile-side:empty{min-height:calc(100dvh - 92px)}
+@media(max-width:760px){.profile-main.is-wardrobe>.profile-card:empty{min-height:0}}
 .profile-figure{width:min(210px,70%);margin:0 auto;filter:drop-shadow(0 12px 8px #2026302e)}
 .profile-figure svg{animation:avatar-bob 3.6s ease-in-out infinite}
 @keyframes avatar-bob{50%{transform:translateY(-4px)}}
@@ -819,9 +955,18 @@ body.menu-open .menu-panel>:nth-child(n+8){animation-delay:.2s}
 .profile-shell .game-primary:disabled{opacity:.55;cursor:default}
 .profile-try .duel-link{margin:0 auto;color:var(--muted)}
 .profile-side{background:var(--paper);border-radius:28px;padding:18px;box-shadow:0 1px 2px #20263014,0 18px 40px -18px #20263059}
-.profile-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--cream);border-radius:40px;padding:5px;margin-bottom:16px}
+.profile-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:var(--cream);border-radius:40px;padding:5px;margin-bottom:16px}
 .profile-tabs button{display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:40px;background:transparent;padding:10px;font:700 15px var(--display);color:var(--muted)}
 .profile-tabs button[aria-selected=true]{background:var(--ink);color:var(--paper)}
+/* Móvil y tableta en vertical: con columnas iguales y el número al lado, «Stats» se salía de la cinta. Cada columna se
+   ajusta a su texto y el número va en la esquina. */
+@media(max-width:920px){
+  .profile-tabs{grid-template-columns:repeat(5,auto);gap:4px}
+  .profile-tabs button{position:relative;min-height:44px;padding:9px 2px}
+  .profile-tabs .profile-dot{position:absolute;top:-5px;right:-3px;min-width:16px;height:16px;padding:0 4px}
+}
+@media(max-width:760px){.profile-tabs button{font-size:12px}}
+@media(max-width:340px){.profile-tabs button{font-size:11.5px}}
 .profile-slots{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;margin-bottom:8px;scrollbar-width:thin}
 .profile-slots button{flex:none;border:1.5px solid var(--line);border-radius:30px;background:transparent;padding:7px 13px;font-size:13px;font-weight:700;color:var(--ink)}
 .profile-slots button[aria-selected=true]{background:var(--yellow);border-color:var(--ink)}
@@ -835,10 +980,10 @@ body.menu-open .menu-panel>:nth-child(n+8){animation-delay:.2s}
 .tile-name{font-size:12px;font-weight:700;line-height:1.2;text-align:center}
 .tile-state{font:500 12px var(--num);color:var(--muted)}
 .tile-state.on,.tile-state.price{color:var(--ink);font-weight:700}
-.mission-title{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 10px;font:700 17px var(--display);letter-spacing:-.02em}
-.mission-title small{font:500 12px var(--font);letter-spacing:0;color:var(--muted)}
+.mission-title{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;margin:6px 0 10px;font:700 17px var(--display);letter-spacing:-.02em}
+.mission-title small{font:500 12px var(--font);letter-spacing:0;color:var(--muted);text-align:right}
 .mission-list{list-style:none;display:grid;gap:8px;margin:0 0 12px;padding:0}
-.mission{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;background:var(--cream);border-radius:16px;padding:12px 14px;transition:background .3s}
+.mission{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;background:var(--cream);border-radius:16px;padding:12px 14px;transition:background .3s}
 .mission p{margin:0 0 8px;font-size:14px;font-weight:600}
 .mission small{font-size:11px;color:var(--muted)}
 .mission-bar{height:8px;border-radius:8px;background:#2026301a;overflow:hidden;margin-bottom:3px}
@@ -885,20 +1030,21 @@ body.menu-open .menu-panel>:nth-child(n+8){animation-delay:.2s}
 .mission-chest.is-open{border-style:solid;color:var(--ink)}
 @media(max-width:760px){
   .profile-main{grid-template-columns:1fr;gap:12px;width:calc(100% - 20px)}
-  .profile-card{position:static;grid-template-columns:112px 1fr;align-items:center;padding:14px;border-radius:22px}
+  .profile-card{position:relative;top:auto;align-items:center;padding:14px;border-radius:22px}
+  .profile-level,.ranked-profile{grid-column:1/-1}
   .profile-figure{width:104px}
   .profile-try{grid-column:1/-1}
   .profile-side{border-radius:22px;padding:14px}
   .profile-items{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
   .tile-art{width:60px;height:60px}.tile-art.full{width:52px;height:74px}
-  .mission{grid-template-columns:1fr}
+  .mission:has(.game-primary){grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.profile-shell *,.home-profile *{animation:none!important}}
 
 .duel-figure{display:block;width:92px;margin:0 auto;filter:drop-shadow(0 8px 6px #2026302e)}
 .duel-figure.is-winner{animation:duel-win 1.2s cubic-bezier(.34,1.56,.64,1)}
 .profile-card,.profile-side,.profile-level{min-width:0}
-@media(max-width:760px){.profile-main{grid-template-columns:minmax(0,1fr)}.profile-card{grid-template-columns:104px minmax(0,1fr)}}
+@media(max-width:760px){.profile-main{grid-template-columns:minmax(0,1fr)}.profile-card{grid-template-columns:112px minmax(0,1fr)}}
 /* «Seguir jugando» al terminar un día (decisión 0021): día anterior, calendario y día siguiente. */
 .more-days{margin-top:28px;padding-top:22px;border-top:1px solid var(--g-line)}
 .more-days h3{margin:0 0 14px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--g-muted)}
@@ -998,6 +1144,12 @@ body.lightbox-open{overflow:hidden}
 /* Duelo: la calculadora abajo a la izquierda, como en el reto diario, junto al estado del rival y «Confirmar». */
 .duel-content .game-actions .workspace-launch{flex:none}
 .duel-content .game-actions .duel-rival-state{flex:1}
+@media(max-width:560px){
+  .duel-content .game-actions{flex-wrap:wrap}
+  .duel-content .game-actions .duel-rival-state{order:-1;flex:1 0 100%}
+}
+/* Al enfocar la respuesta (con el teclado abierto o en pantallas bajas) se ve también «Confirmar», no solo el campo. */
+#duel-guess{scroll-margin-bottom:150px}
 
 /* Foto de la pregunta en móvil y tableta: una polaroid inclinada a la derecha de la pregunta; el título la rodea.
    Se toca para ampliarla. La autoría y la licencia van dentro del marco, porque la vista ampliada no las enseña. */
@@ -1032,6 +1184,7 @@ body.lightbox-open{overflow:hidden}
 .daily-score-visual.is-blank .summary-score{padding:20px 0 16px}
 /* Bajo el reloj, qué pasa cuando se agota. */
 .timer-note{margin:-12px 0 18px;font-size:12.5px;line-height:1.4;color:var(--g-muted)}
+@media(max-width:760px) and (max-height:700px){.timer-note{margin:-8px 0 10px;font-size:12px;line-height:1.3}}
 /* Repasando una pregunta ya respondida con la siguiente abierta: su reloj sigue a la vista, con un botón para volver. */
 .question-away{display:flex;align-items:center;gap:10px;margin:-12px 0 18px;font-size:13px;font-weight:700}
 .question-away .question-timer{flex:1;min-width:0;min-height:0;margin:0}
@@ -1050,6 +1203,7 @@ body.lightbox-open{overflow:hidden}
 /* La cifra se ajusta al ancho de su columna según cuántos caracteres tenga (--chars), para que no invada las preguntas. */
 .sum-score-col{container-type:inline-size;min-width:0}
 .sum-score:not(.is-blank){font-size:clamp(32px,calc(100cqw / (var(--chars,6) * .6)),104px);white-space:nowrap}
+.sum-phrase{margin:8px 0 0;color:var(--g-fg);font:700 15px/1.3 var(--font)}
 .sum-rank{display:inline-block;margin:12px 0 0;padding:6px 12px;border-radius:999px;background:var(--g-fg);color:var(--g-bg);font:800 12px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;animation:sum-pop .5s .25s cubic-bezier(.34,1.56,.64,1) both}
 .sum-rank[hidden]{display:none}
 .sum-label-chart{margin-top:22px}
@@ -1064,7 +1218,7 @@ body.lightbox-open{overflow:hidden}
 .sum-row strong{flex:none;font:700 15px/1.2 var(--num,var(--display));font-variant-numeric:tabular-nums;white-space:nowrap}
 .sum-dir{margin-right:3px;font-size:14px;opacity:.7}
 .sum-actions{display:flex;gap:10px;margin-top:26px}
-.sum-share,.sum-copy{min-height:46px;padding:0 24px;border-radius:999px;font:800 13px/1 var(--font);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:transform .15s}
+.sum-share,.sum-copy{min-height:46px;padding:0 24px;border-radius:999px;font:800 15px/1 var(--font);cursor:pointer;transition:transform .15s}
 .sum-share{border:0;background:var(--g-fg);color:var(--g-bg)}
 .sum-copy{border:1.5px solid var(--g-fg);background:transparent;color:var(--g-fg)}
 .sum-share:hover,.sum-copy:hover{transform:translateY(-1px)}
@@ -1075,12 +1229,12 @@ body.lightbox-open{overflow:hidden}
 .sum-clock{margin:0;font:700 clamp(36px,6vw,48px)/1 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .sum-next-today{margin:0;font:700 22px/1.2 var(--display)}
 .sum-note{margin:6px 0 0;color:var(--muted);font-size:13px}
-.sum-dark{min-height:46px;padding:0 22px;border:0;border-radius:999px;background:var(--ink);color:var(--yellow);font:800 13px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.sum-dark{min-height:46px;padding:0 22px;border:0;border-radius:999px;background:var(--ink);color:var(--yellow);font:800 15px/1 var(--font);cursor:pointer}
 .sum-card-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .sum-link{padding:0;border:0;background:none;color:var(--ink);font:700 13px var(--font);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .sum-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:22px}
 .sum-day{display:grid;gap:6px;justify-items:center;padding:0;border:0;background:none;color:var(--ink);font:inherit}
-.sum-day b{display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:12px;background:#efebe2;font:700 clamp(11px,2.6vw,15px)/1 var(--display);color:var(--muted)}
+.sum-day b{display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:12px;background:#efebe2;font:700 clamp(10px,2.6vw,15px)/1.05 var(--display);padding:0 3px;text-align:center;color:var(--muted)}
 .sum-day.is-played b{background:#ffe9a8;color:var(--ink)}
 .sum-day.is-current b{background:var(--yellow);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 button.sum-day{cursor:pointer}button.sum-day:hover b{transform:translateY(-2px);transition:transform .15s}
@@ -1088,7 +1242,7 @@ button.sum-day{cursor:pointer}button.sum-day:hover b{transform:translateY(-2px);
 .sum-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin:0}
 .sum-stats div{display:flex;flex-direction:column;gap:6px}
 .sum-stats dt{color:var(--muted);font:700 11px/1 var(--font);letter-spacing:.06em;text-transform:uppercase}
-.sum-stats dd{margin:0;font:700 30px/1 var(--display);letter-spacing:-.03em}
+.sum-stats dd{margin:0;font:700 clamp(22px,7vw,30px)/1 var(--display);letter-spacing:-.03em}
 /* Plus en el resumen: una franja oscura y baja, distinta de la tarjeta amarilla del resultado (decisión 0132). */
 #summary-extra .sum-plus{display:grid;gap:10px;padding:0;background:transparent;box-shadow:none}
 #summary-extra .sum-plus .plus-offer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 18px;margin:0;padding:16px 20px;border:0;border-radius:18px;background:var(--ink);color:var(--paper);box-shadow:none}
@@ -1111,6 +1265,7 @@ button.sum-day{cursor:pointer}button.sum-day:hover b{transform:translateY(-2px);
   .sum-grid{grid-template-columns:minmax(0,1fr);gap:22px}
   .sum-actions>*{flex:1;padding:0 12px}
   .sum-card{padding:18px}
+  .sum-week{gap:4px}
   .sum-extra{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.sum-score,.sum-rank{animation:none}}

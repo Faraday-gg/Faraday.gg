@@ -28,7 +28,7 @@ let clock=at('2026-11-16'),seed=7;
 const random=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
 const auth={async current(request,read){const player=read(request,'faraday_sesion');return player?{account:{id:'u-'+player,email:'x@y.z',player},cookies:[]}:null}};
 const duels=memoryDuels(),hashOf=player=>createHash('sha256').update(player).digest('hex');
-const api=createApi({playedDays:async()=>200,store:{...fileStore(path.join(directory,'answers.json')),duels},persistDays:false,now:()=>clock,random,auth,log:()=>{}});
+const store={...fileStore(path.join(directory,'answers.json')),duels},api=createApi({playedDays:async()=>200,store,persistDays:false,now:()=>clock,random,auth,log:()=>{}});
 async function post(route,body,player){
   const headers={'Content-Type':'application/json'};if(player)headers.cookie='faraday_sesion='+player;
   const response=await api.handle(new Request('http://casi.test/api/'+route,{method:'POST',headers,body:JSON.stringify(body)}));
@@ -73,6 +73,13 @@ try{
     for(const reward of r.data.rewards.filter(reward=>reward.kind==='item')){assert.ok(!seen.has(reward.key),'Pieza repetida: '+reward.key);seen.add(reward.key)}
   }
   assert.equal((await progress('abrir-cofre',luis,{type:'rayo'})).data.code,'sin-cofre');
+  // Los gestos salen en los cofres como las demás piezas, pero nunca uno conservado (state.kept): ese jugador ya lo tiene.
+  const others=[...PIECES.keys()].filter(key=>key!=='emote:robot'),luck=async kept=>{
+    const player=randomUUID();await progress('guardar',player,{state:{v:1,look:{body:'hombre'},chests:{rayo:FIRST_CHESTS},kept},delta:0});await store.community.addItems(hashOf(player),others,'prueba');
+    const won=[];for(let n=0;n<FIRST_CHESTS;n++){const {data}=await progress('abrir-cofre',player,{type:'rayo'});won.push(...data.rewards.filter(reward=>reward.kind==='item').map(reward=>reward.key))}
+    return won.join();
+  };
+  assert.equal(await luck([]),'emote:robot');assert.equal(await luck(['emote:robot']),'');
   let moves=(await progress('movimientos',luis)).data.moves;
   assert.ok(moves.filter(move=>move.reason==='cofres').every(move=>move.source==='servidor'&&/^cofre-\d+-\d+$/.test(move.ref)&&move.amount>0));
 

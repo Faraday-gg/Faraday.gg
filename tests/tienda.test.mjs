@@ -20,6 +20,61 @@ assert.equal(catalogProblem,null);
   for(const item of paid)assert.equal(PIECES.get(item.slot+':'+item.id).price,item.price);
   for(const item of page.Avatar.CATALOG.filter(item=>item.level||item.casi||item.circuito||!item.price))assert.equal(PIECES.has(item.slot+':'+item.id),false,'Lo que se gana o es gratis no se vende');
 }
+// La ampliación del armario (decisión 0146): avisa si alguien añade mal una pieza. GRID = la rejilla acordada por apartado, con la
+// que está medida la economía: cuántas gratis, a qué niveles y a qué precios. pack = archivo de dist/armario con los dibujos.
+{
+  const page={};page.window=page;vm.createContext(page);vm.runInContext(fs.readFileSync(new URL('../dist/avatar.js',import.meta.url),'utf8'),page);
+  const all=Array.from(page.Avatar.CATALOG),wide=all.filter(item=>item.wide),gestures=wide.filter(item=>item.slot==='emote');
+  const shared=[60,80,100,120,150,180,220,260,320,400,500,600,700,900,1200,1500,2000],both=['hombre','mujer'],any=[null];
+  const GRID=[
+    ['skins','costume',any,0,[14,24,40,60],[700,700,900,900,1000,1000,1200,1200,1400,1400,1600,1600,1800,2000,2400,3000]],
+    ['trajes','outfit',both,2,[7,20,36],[150,200,250,300,350,400,450,500,600,700,800,900,1200,1500,2000]],
+    ['zapatillas','shoes',both,2,[4,16,32],[80,100,120,150,180,200,250,280,320,380,450,550,700,900,1500]],
+    ['peinados','hair',both,6,[9,28],[80,80,100,120,140,160,180,200,240,280,320,380]],
+    ['tintes','hairColor',any,6,[12,45],[60,60,60,80,80,80,100,120,150,180,220,300]],
+    ['gafas','glasses',both,3,[6,22,38],[60,60,80,100,120,140,160,180,220,260,320,400,550,800]],
+    ['cuello','neck',both,3,[11,26,43],[60,60,80,100,120,140,160,180,220,260,320,400,550,800]],
+    ['extras','extra',both,3,[13,30,50],[60,80,100,120,150,180,220,260,320,400,500,650,900,1400]],
+    ['caras','face',both,7,[21,35],[60,80,100,120,150,180,220,260,320,400,550]],
+    ['pieles','skin',any,10,[18,34,55],[120,150,200,250,300,400,600]],
+    ['celebraciones','emote',any,0,[17,29,42],shared],['emotes','emote',any,0,[19,33,48],shared]
+  ];
+  // Los dibujos, sin 3D: cada archivo recibe unas herramientas de mentira y solo se mira qué piezas trae.
+  const fake=()=>new Proxy(function(){},{get:(_,key)=>key===Symbol.toPrimitive?()=>1:key===Symbol.iterator?function*(){}:fake(),apply:()=>fake(),construct:()=>fake(),set:()=>true}),made={};
+  for(const [pack] of GRID)made[pack]=(await import('../dist/armario/'+pack+'.js')).default(fake());
+  const sorted=list=>[...list].sort((a,b)=>a-b).join();let count=0;
+  for(const [pack,slot,bodies,free,levels,prices] of GRID)for(const body of bodies){
+    const list=wide.filter(item=>item.slot===slot&&(!body||item.for===body)&&(slot!=='emote'||Object.hasOwn(made[pack].clips,item.id))),where=pack+(body?' de '+body:'');count+=list.length;
+    assert.equal(sorted(list.filter(item=>item.price).map(item=>item.price)),sorted(prices),'Precios fuera de la rejilla en '+where);
+    assert.equal(sorted(list.filter(item=>item.level).map(item=>item.level)),sorted(levels),'Niveles fuera de la rejilla en '+where);
+    assert.equal(list.filter(item=>!item.price&&!item.level).length,free,'Piezas gratis de más o de menos en '+where);
+  }
+  assert.equal(count,wide.length,'Hay una pieza de la ampliación en un hueco que no está en la rejilla o un gesto sin dibujo');
+  const ids=new Set(),names=new Map();
+  for(const item of all){
+    const key=item.slot+':'+item.id,name=item.name.toLowerCase();
+    assert.ok(!ids.has(key),'Identificador repetido: '+key);ids.add(key);
+    // Entre las de siempre sí hay nombres compartidos (la misma prenda en los dos cuerpos); los de la ampliación son únicos.
+    if(names.has(name))assert.ok(!item.wide&&!names.get(name).wide,'Nombre repetido: «'+item.name+'» en '+key);names.set(name,item);
+  }
+  for(const item of wide){
+    const key=item.slot+':'+item.id;
+    assert.match(item.id,/^[a-z0-9-]{1,28}$/,'Identificador no válido (el servidor lo descartaría): '+key);
+    assert.ok([...item.name].length<=26,'Nombre de más de 26 letras: '+item.name);
+    const drawings=[...Object.values(item.set||{}),...(item.extras||[])].filter(value=>typeof value==='string'&&value.includes('/'));
+    if(item.slot!=='emote')assert.ok(drawings.length||(['hairColor','skin'].includes(item.slot)&&item.color),'Pieza sin dibujo: '+key);
+    for(const one of drawings){const [pack,id]=one.split('/');assert.ok(made[pack]&&Object.hasOwn(made[pack],id),'Falta el dibujo '+one+' de '+key)}
+  }
+  for(const item of gestures){
+    const clip=(made.celebraciones.clips[item.id]||made.emotes.clips[item.id]);
+    assert.ok(clip.d>0&&typeof clip.f==='function','Gesto sin movimiento: '+item.id);
+    assert.ok(clip.still>=0&&clip.still<=1,'Gesto sin foto fija (still, de 0 a 1): '+item.id);
+    assert.ok([...(item.label||item.name)].length<=12,'El nombre corto pasa de 12 letras: '+(item.label||item.name));
+  }
+  // Los dibujos se piden sueltos y a destiempo: guardarlos mucho tiempo mezclaría los de una versión con el catálogo de otra.
+  const {headers}=JSON.parse(fs.readFileSync(new URL('../vercel.json',import.meta.url),'utf8'));
+  for(const {source,headers:list} of headers)if(new RegExp('^'+source+'$').test('/armario/trajes.js'))for(const one of list)assert.doesNotMatch(one.value,/immutable|stale|max-age=[1-9]/,'dist/armario no se guarda en caché sin preguntar');
+}
 assert.ok(fs.readFileSync(new URL('../dist/pistas.js',import.meta.url),'utf8').includes(`COST=${HINT_COST}`));
 assert.ok(JSON.parse(fs.readFileSync(new URL('../vercel.json',import.meta.url),'utf8')).functions['api/index.mjs'].includeFiles.includes('dist/avatar.js'),'En Vercel la función necesita dist/avatar.js');
 assert.ok(!REASONS.includes('tienda')&&!REASONS.includes('pistas'));
@@ -49,6 +104,12 @@ try{
   assert.deepEqual((await post({action:'inventario'},luis)).data.items,[{item:cheap,source:'tienda'}]);
   assert.deepEqual((await post({action:'inventario'},ana)).data.items,[],'El inventario es de cada jugador');
   assert.equal(await coinsOf(luis),HINT_COST+10,'El navegador no decide el precio: lo pone el servidor');
+
+  // Un gesto se compra como cualquier pieza; los que se ganan por nivel y los gratis no se venden.
+  const eva=randomUUID(),dance=PIECES.get('emote:robot').price;await post({action:'guardar',state:{v:1},delta:dance+5},eva);
+  assert.equal((await buy(eva,'emote:giro')).status,400);
+  assert.deepEqual((await buy(eva,'emote:robot')).data,{coins:5,item:'emote:robot',price:dance});
+  assert.equal((await buy(eva,'emote:robot')).data.code,'tienes');assert.equal((await buy(eva,'emote:dab')).data.code,'saldo');
 
   // Pista: 100 ≈, una vez por pregunta.
   assert.equal((await post({action:'pista',question:'piloto-v2-1'},null)).status,401);

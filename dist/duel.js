@@ -8,7 +8,8 @@
   const KEY='casi-casi:duelo:',shell=$('#duel-shell'),content=$('#duel-content'),hud=$('#duel-hud');
   const saved={get(key,fallback){try{return JSON.parse(localStorage.getItem(KEY+key))??fallback}catch{return fallback}},set(key,value){try{localStorage.setItem(KEY+key,JSON.stringify(value))}catch{}},remove(key){try{localStorage.removeItem(KEY+key)}catch{}}};
   const int=n=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:0,useGrouping:'always'}).format(n);
-  const times=n=>'×'+new Intl.NumberFormat('es-ES',{maximumFractionDigits:2}).format(n);
+  // Una distancia enorme no cabe en su columna: sin decimales desde mil y abreviada desde un millón («×45 M»).
+  const times=n=>'×'+new Intl.NumberFormat('es-ES',n<1e6?{maximumFractionDigits:n<1000?2:0,useGrouping:'always'}:{notation:'compact',maximumFractionDigits:0}).format(n);
   const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Juegos del duelo (duel-games.js). El portal recuerda el último elegido; sin ese archivo solo hay estimación.
   const Games=window.DuelGames||null;
@@ -98,7 +99,7 @@
       await playerReady;
       const response=await fetch('/api/duelo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,player:playerId(),...extra}),signal:AbortSignal.timeout(8000)});
       return {ok:response.ok,status:response.status,data:await response.json()};
-    }catch{return {ok:false,status:0,data:{error:'Sin conexión con el servidor'}}}
+    }catch(fallo){return {ok:false,status:0,data:fallo instanceof SyntaxError?{}:{error:'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.'}}}
   }
   // badge = la medalla destacada (decisión 0035): viaja con el avatar y el rival la ve junto al nombre.
   // bet = la apuesta elegida (decisión 0044, bets.js), o null.
@@ -237,9 +238,11 @@
     lock:svg('<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',2.4),
     heart:svg('<path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/>'),
     clock:svg('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/>'),
-    bolt:svg('<path d="M13 2.5 4.5 13.5H12l-1 8 8.5-11H12z"/>'),
-    close:svg('<path d="M6 6l12 12M18 6 6 18"/>',2.4)
+    bolt:svg('<path d="M13 2.5 4.5 13.5H12l-1 8 8.5-11H12z"/>')
   };
+  const BOLT=`<span class="duel-bolt" aria-hidden="true">${LOBBY_ICON.bolt}</span>`;
+  // Una cifra larga solo se parte detrás de un punto de los miles.
+  const figures=n=>whole(n).replace(/\./g,'.<wbr>');
   // Pantallas
   function renderLobby(message=''){
     duel=null;shown='lobby';hud.hidden=true;hideVersus(true);setView('result');stopTimers();saved.remove('actual');window.DuelChat?.reset();window.Voice?.reset();
@@ -282,7 +285,7 @@ ${estimation&&window.Ranked?.unlocked()?Ranked.lobby():''}
 <ul class="lobby-rules" id="duel-rules" aria-label="Reglas del duelo">${rulesMarkup()}</ul>
 <details class="lobby-how"><summary>¿Cómo se juega?</summary><ol id="duel-how">${howMarkup()}</ol></details>
 <dialog class="lobby-sheet" id="duel-friends" aria-labelledby="duel-friends-title">
-  <div class="lobby-sheet-head"><h3 id="duel-friends-title">Jugar con amigos</h3><button type="button" class="lobby-sheet-close" data-duel="friends-close" aria-label="Cerrar">${LOBBY_ICON.close}</button></div>
+  <div class="lobby-sheet-head"><h3 id="duel-friends-title">Jugar con amigos</h3><button type="button" class="lobby-sheet-close" data-duel="friends-close" aria-label="Cerrar"><i class="icon-x" aria-hidden="true"></i></button></div>
   ${Games?`<p class="lobby-sheet-game">Duelo de <b>${escapeHtml(meta.name)}</b>. El juego se elige en el portal.</p>`:''}
   <div class="lobby-sheet-options">
     <button type="button" class="lobby-option" data-tone="cian" data-duel="friend"><span class="lobby-tile-art" aria-hidden="true">${LOBBY_ICON.friends}</span><span><b>Retar a un amigo</b><small>1 vs 1 · te damos un enlace</small></span></button>
@@ -301,7 +304,7 @@ ${estimation&&window.Ranked?.unlocked()?Ranked.lobby():''}
   // «¿Cómo se juega?»: los pasos del juego elegido y cuántas rondas dura, que también lo dice el servidor.
   function howMarkup(){
     const meta=gameMeta(chosenGame),turns=rulesFor(chosenGame)?.maxRounds;
-    return `${meta.how.map(step=>`<li>${escapeHtml(step)}</li>`).join('')}<li>Tu daño empieza en ×1 y sube +0,5 por cada ronda que ganas.</li><li>Gana quien deja al otro sin vida o tiene más ${turns?`tras ${turns} rondas`:'al acabar las rondas'}.</li>`;
+    return `${meta.how.map(step=>`<li>${escapeHtml(step)}</li>`).join('')}<li>Tu daño empieza en ×1 y sube +0,5 por cada ronda que ganas.</li><li>En la práctica el daño empieza suave (×0,2) y sube en cada ronda.</li><li>Gana quien deja al otro sin vida o tiene más ${turns?`tras ${turns} rondas`:'al acabar las rondas'}.</li>`;
   }
   // Apuestas del portal: el selector (bets.js) si el juego las admite y ya hay nivel para ellas. En un juego sin
   // apuestas (Archivo Vivo) no hay selector, y debajo de los modos se dice por qué con una línea (tampoco pagan faradios: finishStats).
@@ -383,7 +386,7 @@ ${friend?`<p class="duel-code" aria-label="Código del duelo">${duel.code}</p><p
     if(hud.dataset.duel!==duel.id||hud.hidden)renderHud();
     const round=duel.round,q=round.question,game=playsGame(),asked=game?Games.question(duel):`<h2 id="duel-title">${q.title}</h2>${q.image?questionMedia(q,{eager:true,links:false}):''}`;switchWorkspace(`duelo:${duel.id}:${round.number}`);if(game)panel.hidden=true;
     setView('question',game?gameMeta(duel.game).tone:window.CATEGORIES?.[q.category]?.tone||'coral');setHp(false);setRoundInfo();
-    content.innerHTML=`<div class="duel-top"><span class="duel-kicker">Ronda ${round.number}${round.multipliers?'':` · daño ${times(round.multiplier)}`}</span><div class="duel-tools"><div class="duel-timer" id="duel-timer" role="timer" aria-label="Tiempo restante"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg><b id="duel-time"></b></div></div></div>
+    content.innerHTML=`<div class="duel-top"><span class="duel-kicker">Ronda ${round.number}</span><div class="duel-tools"><div class="duel-timer" id="duel-timer" role="timer" aria-label="Tiempo restante"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg><b id="duel-time"></b></div></div></div>
 <div class="duel-timebar" aria-hidden="true"><i id="duel-timebar"></i></div>
 ${asked}${asked.includes('id="duel-answer"')?'':'<div id="duel-answer"></div>'}`;
     lastSecond=-1;expired='';renderAnswerBox(true);if(game)Games.after?.(duel,content);sfx.go();
@@ -442,7 +445,7 @@ ${asked}${asked.includes('id="duel-answer"')?'':'<div id="duel-answer"></div>'}`
     if(three())return renderRevealThree(final);
     const round=duel.round,q=round.question,mine=round.guesses[duel.you],theirs=round.guesses[1-duel.you],myPoints=round.points[duel.you],theirPoints=round.points[1-duel.you];
     setView('result');setRoundInfo();revealed=duel.id+':'+round.number;
-    const column=(player,guess,pointsWon,who)=>`<div class="duel-col${round.loser&&round.loser!==who?' is-best':''}">${figure(player,'col',answerReaction(player,guess,round.answer))}<span class="duel-col-name">${who==='you'?'Tú':escapeHtml(player.name)}</span><strong class="duel-col-guess">${guess==null?'Sin respuesta':whole(guess)}</strong><span class="duel-col-x">${guess==null?'—':times(Math.max(guess/round.answer,round.answer/guess))}</span>${guess!=null&&window.CasiCasi?.is(Math.max(guess/round.answer,round.answer/guess))?'<em class="duel-casi">¡Casi casi!</em>':''}<b class="duel-col-points" data-points="${pointsWon}">0</b><small>puntos</small></div>`;
+    const column=(player,guess,pointsWon,who)=>`<div class="duel-col${round.loser&&round.loser!==who?' is-best':''}">${figure(player,'col',answerReaction(player,guess,round.answer))}<span class="duel-col-name">${who==='you'?'Tú':escapeHtml(player.name)}</span><strong class="duel-col-guess">${guess==null?'Sin respuesta':figures(guess)}</strong><span class="duel-col-x">${guess==null?'—':times(Math.max(guess/round.answer,round.answer/guess))}</span>${guess!=null&&window.CasiCasi?.is(Math.max(guess/round.answer,round.answer/guess))?'<em class="duel-casi">¡Casi casi!</em>':''}<b class="duel-col-points" data-points="${pointsWon}">0</b><small>puntos</small></div>`;
     const outcome=round.loser===null?'Empate en esta ronda: nadie pierde vida.':round.loser==='rival'?`Le quitas <b>${int(round.damage)}</b> de vida a ${escapeHtml(rival().name)}.`:`Pierdes <b>${int(round.damage)}</b> de vida.`;
     const damageDetail=round.multipliers?`${int(Math.abs(myPoints-theirPoints))} ${times(round.multiplier)}`:`Daño ${times(round.multiplier)}`;
     content.innerHTML=`<div class="duel-top"><span class="duel-kicker">Resultado · ronda ${round.number}</span><span class="duel-kicker" id="duel-countdown"></span></div>
@@ -451,7 +454,7 @@ ${asked}${asked.includes('id="duel-answer"')?'':'<div id="duel-answer"></div>'}`
 <div class="duel-cols">${column(me(),mine,myPoints,'you')}${column(rival(),theirs,theirPoints,'rival')}</div>
 <p class="duel-outcome is-${round.loser||'even'}">${outcome}${round.loser?` <small>${damageDetail}</small>`:''}</p>
 ${explainBlock(q,round.answer,round.explain,final?'':' <small>· también al final del duelo</small>')}
-${final?'':`<p class="duel-note">${nextRoundNote(round)}</p>`}`;
+${final?'':`<p class="duel-note duel-next">${nextRoundNote(round)}</p>`}`;
     content.querySelectorAll('[data-points]').forEach(element=>count(element,0,Number(element.dataset.points),1000));
     // La barra de vida baja un instante después de ver los puntos, con su golpe.
     setTimeout(()=>{if(!duel||revealed!==duel.id+':'+round.number)return;setHp(true);(round.loser==='you'?sfx.hit:round.loser==='rival'?sfx.good:sfx.even)()},reduced()?0:1100);
@@ -462,7 +465,7 @@ ${final?'':`<p class="duel-note">${nextRoundNote(round)}</p>`}`;
     const seats=[duel.you,...others().map(one=>one.seat)];
     const column=seat=>{
       const player=duel.players[seat],guess=round.guesses[seat],ratio=guess==null?null:Math.max(guess/round.answer,round.answer/guess),hurt=round.damages[seat]>0,out=!round.alive.includes(seat);
-      return `<div class="duel-col${round.best.includes(seat)&&!out?' is-best':''}${out?' is-out':''}">${figure(player,'col',answerReaction(player,out?null:guess,round.answer))}<span class="duel-col-name">${seat===duel.you?'Tú':escapeHtml(player.name)}</span><strong class="duel-col-guess">${out?'Fuera':guess==null?'Sin respuesta':whole(guess)}</strong><span class="duel-col-x">${ratio==null?'—':times(ratio)}</span>${ratio!=null&&window.CasiCasi?.is(ratio)?'<em class="duel-casi">¡Casi casi!</em>':''}<b class="duel-col-points" data-points="${round.points[seat]}">0</b><small>puntos</small>${hurt?`<span class="duel-col-hit">−${int(round.damages[seat])}</span>`:'<span class="duel-col-hit is-safe">sin daño</span>'}</div>`;
+      return `<div class="duel-col${round.best.includes(seat)&&!out?' is-best':''}${out?' is-out':''}">${figure(player,'col',answerReaction(player,out?null:guess,round.answer))}<span class="duel-col-name">${seat===duel.you?'Tú':escapeHtml(player.name)}</span><strong class="duel-col-guess">${out?'Fuera':guess==null?'Sin respuesta':figures(guess)}</strong><span class="duel-col-x">${ratio==null?'—':times(ratio)}</span>${ratio!=null&&window.CasiCasi?.is(ratio)?'<em class="duel-casi">¡Casi casi!</em>':''}<b class="duel-col-points" data-points="${round.points[seat]}">0</b><small>puntos</small>${hurt?`<span class="duel-col-hit">−${int(round.damages[seat])}</span>`:'<span class="duel-col-hit is-safe">sin daño</span>'}</div>`;
     };
     const hit=seats.filter(seat=>round.damages[seat]>0);
     const outcome=hit.length?hit.map(seat=>seat===duel.you?`Pierdes <b>${int(round.damages[seat])}</b> de vida.`:`${joinNames([duel.players[seat].name])} pierde <b>${int(round.damages[seat])}</b>.`).join(' '):'Empate en esta ronda: nadie pierde vida.';
@@ -472,7 +475,7 @@ ${final?'':`<p class="duel-note">${nextRoundNote(round)}</p>`}`;
 <div class="duel-cols is-three">${seats.map(column).join('')}</div>
 <p class="duel-outcome is-${round.damages[duel.you]>0?'you':hit.length?'rival':'even'}">${outcome}${hit.length?` <small>Daño ${times(round.multiplier)}</small>`:''}</p>
 ${explainBlock(q,round.answer,round.explain,final?'':' <small>· también al final del duelo</small>')}
-${final?'':`<p class="duel-note">${nextRoundNote(round)}</p>`}`;
+${final?'':`<p class="duel-note duel-next">${nextRoundNote(round)}</p>`}`;
     content.querySelectorAll('[data-points]').forEach(element=>count(element,0,Number(element.dataset.points),1000));
     setTimeout(()=>{if(!duel||revealed!==duel.id+':'+round.number)return;setHp(true);(round.damages[duel.you]>0?sfx.hit:round.best.includes(duel.you)?sfx.good:sfx.even)()},reduced()?0:1100);
   }
@@ -499,7 +502,7 @@ ${final?'':`<p class="duel-note">${nextRoundNote(round)}</p>`}`;
 ${parts.head}
 <p class="duel-outcome is-${mine?'you':any?'rival':'even'}">${outcome}${detail?` <small>${detail}</small>`:''}</p>
 ${parts.extra}
-${final?'':`<p class="duel-note">${nextRoundNote(round)}</p>`}`;
+${final?'':`<p class="duel-note duel-next">${nextRoundNote(round)}</p>`}`;
     Games.after?.(duel,content);
     content.querySelectorAll('[data-points]').forEach(element=>count(element,0,Number(element.dataset.points),1000));
     const won=three()?round.best.includes(duel.you)&&any:round.loser==='rival';
@@ -591,9 +594,9 @@ ${window.Bets&&duel.stakes!==false&&!rival().bot?Bets.picker({compact:true}):''}
       const before=previous?.round,round=view.round;
       const fresh=before?view.players.flatMap((player,seat)=>seat!==view.you&&!before.answered[seat]&&round.answered[seat]?[player]:[]):[];
       if(fresh.length){
-        // Un rival ha respondido: campana (o aviso corto si tú ya habías respondido) y el reloj se recorta.
+        // Un rival ha respondido: aviso con su rayo (o aviso corto si tú ya habías respondido) y el reloj se recorta.
         if(before.answered[view.you])sfx.rival();
-        if(round.yourGuess==null)alertBar(`<span class="duel-bell" aria-hidden="true">🔔</span>${avatar(fresh[0],'tiny')}<span>${joinNames(fresh.map(player=>player.name))} ${fresh.length>1?'han respondido':'ha respondido'} · te quedan <b>${Math.max(1,Math.ceil((round.deadline-serverNow())/1000))} s</b></span>`,5000);
+        if(round.yourGuess==null)alertBar(`${BOLT}${avatar(fresh[0],'tiny')}<span>${joinNames(fresh.map(player=>player.name))} ${fresh.length>1?'han respondido':'ha respondido'} · te quedan <b>${Math.max(1,Math.ceil((round.deadline-serverNow())/1000))} s</b></span>`,5000);
       }
       // La primera respuesta de la ronda, sea de quien sea, toca la campana: empieza la cuenta atrás.
       if(before&&!before.answered.some(Boolean)&&round.answered.some(Boolean))sfx.bell();
@@ -682,7 +685,7 @@ ${window.Bets&&duel.stakes!==false&&!rival().bot?Bets.picker({compact:true}):''}
       response=await call('responder',{id,guess});
     }
     busy=false;if(!duel||duel.id!==id)return;
-    if(response.ok){sfx.send();const first=!response.data.round?.answered.some((done,seat)=>done&&seat!==response.data.you)&&response.data.phase==='question';apply(response.data);if(first)alertBar(`<span class="duel-bell" aria-hidden="true">🔔</span><span>Has respondido primero · ${three()?'a los demás les quedan':`a <b>${escapeHtml(rival().name)}</b> le quedan`} <b>${Math.max(1,Math.ceil((duel.round.deadline-serverNow())/1000))} s</b></span>`,3500)}
+    if(response.ok){sfx.send();const first=!response.data.round?.answered.some((done,seat)=>done&&seat!==response.data.you)&&response.data.phase==='question';apply(response.data);if(first)alertBar(`${BOLT}<span>¡Primero! ${three()?'A los demás les quedan':`A <b>${escapeHtml(rival().name)}</b> le quedan`} <b>${Math.max(1,Math.ceil((duel.round.deadline-serverNow())/1000))} s</b></span>`,3500)}
     else if($('#duel-help')){
       $('#duel-help').textContent=response.data.error||'No se ha podido enviar. Inténtalo otra vez.';
       // Ascensión: la respuesta no está en la lista y aún queda tiempo para probar otra.
@@ -739,14 +742,29 @@ ${window.Bets&&duel.stakes!==false&&!rival().bot?Bets.picker({compact:true}):''}
     panel.hidden=true;$('#game-layout').append(panel);blocSlot()?.replaceChildren();switchWorkspace();
     if(typeof resumeDailyClock==='function')resumeDailyClock();
   }
+  let opener=null;
+  // Sin nada guardado (en un iPhone un toque no enfoca) no se pone el foco en ningún sitio. Si quien abrió ya no se ve
+  // (era del menú), al botón del menú.
+  function restoreFocus(){
+    const back=opener;opener=null;if(!back)return;
+    back.focus({preventScroll:true});
+    if(document.activeElement!==back)$($('#game-shell').hidden?'#home-menu-toggle':'#menu-toggle').focus({preventScroll:true});
+  }
   // resume: id de un duelo al que se vuelve desde «Reconectar a la partida» (decisión 0042); también se puede ver uno ya terminado.
   async function open({code='',resume='',friends=false}={}){
+    // Quién lo abre, para devolverle el foco al cerrar (antes de que el menú o el propio portal lo muevan).
+    if(shell.hidden){const from=document.activeElement;opener=from instanceof HTMLElement&&from!==document.body?from:null}
     attachWorkspace();
     inviteCode=/^[A-Za-z2-9]{6}$/.test(code)?code.toUpperCase():'';
     // renderLobby() borra «actual», así que se lee antes de pintarlo.
     let current=resume||saved.get('actual',null);
     shell.hidden=false;document.body.classList.add('modal-open');$('#duel-sound').setAttribute('aria-pressed',String(Sound.on));
     if(typeof toggleMenu==='function')toggleMenu(false);
+    // Desde la portada se pinta antes el marco. Desde otra pantalla no hay entrada suave que tape ese hueco.
+    if(!document.body.classList.contains('home-covered')){
+      if(!friends)$('#duel-close').focus({preventScroll:true});
+      await afterPaint();if(shell.hidden)return;
+    }
     renderLobby();loadGames();
     if(friends)openFriends();
     // Si se recarga la página (o se vuelve más tarde) en mitad de un duelo, se vuelve a él. Si el navegador no lo recuerda, se le pregunta al servidor.
@@ -765,6 +783,9 @@ ${window.Bets&&duel.stakes!==false&&!rival().bot?Bets.picker({compact:true}):''}
     }else if(duel?.phase==='waiting')call('salir',{id:duel.id});
     stopTimers();hideVersus(true);duel=null;shown='';hud.hidden=true;shell.hidden=true;saved.remove('actual');detachWorkspace();window.DuelChat?.reset();window.Voice?.reset();
     if($('#game-shell').hidden)document.body.classList.remove('modal-open');
+    // Vacío: al volver a abrir no se ve la partida anterior mientras se pinta la sala.
+    content.replaceChildren();setView('result');$('#duel-alert').classList.remove('show');
+    restoreFocus();
   }
 
   shell.addEventListener('click',event=>{
@@ -833,7 +854,7 @@ ${window.Bets&&duel.stakes!==false&&!rival().bot?Bets.picker({compact:true}):''}
   });
   document.querySelectorAll('[data-open-duel]').forEach(button=>button.addEventListener('click',()=>open()));
   document.querySelectorAll('[data-open-duel-friends]').forEach(button=>button.addEventListener('click',()=>open({friends:true})));
-  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!shell.hidden&&!document.querySelector('.ad-dialog[open]')){event.stopImmediatePropagation();if(window.DuelChat?.isOpen())DuelChat.close();else if(!panel.hidden)toggleCalc(false);else close()}},true);
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!shell.hidden&&!document.querySelector('.ad-dialog[open]')){event.stopImmediatePropagation();if(window.DuelChat?.isOpen())DuelChat.close();else if($('#duel-friends')?.open)closeFriends();else if(!panel.hidden)toggleCalc(false);else close()}},true);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&duel&&!shell.hidden)poll()});
   // Enlace de invitación: ?duelo=CÓDIGO abre el duelo directamente.
   window.DueloReconectar={open:id=>open({resume:id})};

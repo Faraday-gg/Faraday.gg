@@ -61,7 +61,7 @@ function questionMedia(q,{eager=false,links=true}={}){
   const photo=q.image;
   return `<figure class="question-photo"><button type="button" class="photo-zoom" data-photo-zoom aria-expanded="false" aria-label="Ampliar fotografía"><img src="${photo.src}" alt="${escapeHtml(photo.alt)}" loading="${eager?'eager" fetchpriority="high':'lazy'}"></button><figcaption>${links?`<a href="${photo.url}" target="_blank" rel="noopener">${photo.credit}</a> · <a href="${photo.licenseUrl}" target="_blank" rel="noopener">${photo.license}</a>`:`${photo.credit} · ${photo.license}`}</figcaption></figure>`;
 }
-function populationMarkup(q){return `<section class="population" aria-label="Cómo respondieron los demás"><div id="population-${q.id}"><p class="population-status">Cargando…</p></div></section>`;}
+function populationMarkup(q){return `<section class="population" aria-label="Cómo respondieron los demás"><div id="population-${q.id}"><p class="population-status is-loading">Cargando…</p></div></section>`;}
 function sourceLink(source){
   const title=escapeHtml(source.title||'Fuente');
   return /^https:\/\/[^\s]+$/i.test(source.url||'')?`<a href="${escapeHtml(source.url)}" target="_blank" rel="noopener">${title}</a>`:title;
@@ -101,8 +101,8 @@ async function loadDailyDistribution(day,guesses){
     const data=await response.json();if(!chart.isConnected)return;
     chart.innerHTML=dailyScoreSvg(data,day.id);
     // El puesto va en una etiqueta junto a la puntuación (decisión 0132); el texto de debajo solo dice cuántos han jugado.
-    const rank=document.getElementById('daily-score-rank');if(rank&&data.count>=5){rank.textContent='Mejor que el '+data.closerPercent+' %';rank.hidden=false}
-    caption.textContent=data.count?`${format(data.count)} ${data.count===1?'persona ha':'personas han'} completado este reto${data.count<5?' · la muestra aún es pequeña':''}${data.count<SIM_MIN?'; la curva es una simulación hasta que haya más gente':''}.`:'Eres de los primeros: la curva es una simulación hasta que más gente complete el reto.';
+    const rank=document.getElementById('daily-score-rank');if(rank&&data.count>=5&&data.closerPercent){rank.textContent='Mejor que el '+data.closerPercent+'\u00a0%';rank.hidden=false}
+    caption.textContent=data.count?`${whole(data.count)} ${data.count===1?'persona ha':'personas han'} completado este reto${data.count<5?' · la muestra aún es pequeña':''}${data.count<SIM_MIN?'; la curva es una simulación hasta que haya más gente':''}.`:'Eres de los primeros: la curva es una simulación hasta que más gente complete el reto.';
   }catch{if(caption.isConnected)caption.textContent='No se ha podido consultar la distribución diaria. Tu puntuación está guardada.'}
 }
 // Puntuación media simulada de un día (decisión 0014): media de tres factores de error, siempre la misma para cada día.
@@ -121,10 +121,12 @@ function dailyScoreSvg(data,seed=''){
   return `<svg viewBox="0 0 560 220" class="daily-distribution-svg"><path class="chart-grid" d="M20 170H540"/><g class="daily-bars">${bars}</g>${curve}<path class="daily-you-line" d="M${ownX} 25V178"/><rect class="daily-you-pill" x="${Math.max(20,Math.min(484,ownX-28))}" y="181" width="56" height="24" rx="12"/><text class="daily-you-label" x="${Math.max(48,Math.min(512,ownX))}" y="198" text-anchor="middle">Tú</text>${simulated?'<text class="axis-label" x="540" y="14" text-anchor="end">Muestra simulada</text>':''}<text class="axis-label" x="20" y="218">1×</text><text class="axis-label" x="540" y="218" text-anchor="end">${compactNumber(10**high)}×</text></svg>`;
 }
 async function refreshDailyCalendar(){
-  try{const response=await fetch('/api/calendar',{cache:'no-store',signal:AbortSignal.timeout(6000)});if(!response.ok)return;const data=await response.json();if(data.date===todayKey)return;DAYS=data.days;todayKey=data.date;currentDay=DAYS.find(day=>day.id===todayKey)||null;renderWeek();showToast(currentDay?'Ya están disponibles los tres retos de hoy.':'La próxima edición está en preparación.')}catch{}
+  try{const response=await fetch('/api/calendar',{cache:'no-store',signal:AbortSignal.timeout(6000)});if(!response.ok)return;const data=await response.json();if(data.date===todayKey&&(currentDay||!data.days.some(d=>d.id===data.date)))return;DAYS=data.days;todayKey=data.date;currentDay=DAYS.find(day=>day.id===todayKey)||null;renderWeek();showToast(currentDay?'Ya están disponibles los tres retos de hoy.':'La próxima edición está en preparación.')}catch{}
 }
 setInterval(refreshDailyCalendar,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDailyCalendar()});
+// Con un 0 % no se dice «más cerca que el 0 %»: es de las respuestas más lejanas. El espacio antes de % es duro.
+const closerText=(percent,who)=>percent?`Más cerca que el ${percent}\u00a0%${who}`:'De las más lejanas';
 async function loadDistribution(q,guess){
   if(activeDay?.practice){const box=document.getElementById('population-'+q.id);if(box)box.innerHTML='<p class="population-status">Práctica extra: consulta el cálculo y sus fuentes. Tu respuesta no modifica las estadísticas del reto oficial.</p>';return}
   const target=document.getElementById(`population-${q.id}`);if(!target)return;
@@ -138,7 +140,7 @@ async function loadDistribution(q,guess){
   if(!target.isConnected)return;
   if(data&&data.count>=SIM_MIN){
     target.innerHTML=distributionSvg(q,guess,{...data,simulated:false});
-    if(rank)rank.textContent=`Más cerca que el ${data.closerPercent}% de ${format(data.count)} jugadores`;
+    if(rank)rank.textContent=closerText(data.closerPercent,` de ${whole(data.count)} jugadores`);
     document.dispatchEvent(new CustomEvent('faraday:distribucion',{detail:{question:q.id,guess,data}}));
     return;
   }
@@ -146,7 +148,7 @@ async function loadDistribution(q,guess){
   for(const value of logs)if(value>=low&&value<=high)bins[Math.min(25,Math.floor((value-low)/(high-low)*26))]++;
   const farther=logs.filter(value=>Math.abs(value)>Math.log10(factor)).length;
   target.innerHTML=distributionSvg(q,guess,{bins,low,high,count:logs.length,simulated:true});
-  if(rank)rank.textContent=`Más cerca que el ${Math.round(farther/logs.length*100)}% · simulación`;
+  if(rank)rank.textContent=closerText(Math.round(farther/logs.length*100),'')+' · simulación';
   // data null = muestra simulada: casi.js no saca porcentajes de ella (decisión 0014).
   document.dispatchEvent(new CustomEvent('faraday:distribucion',{detail:{question:q.id,guess,data:null}}));
 }
@@ -163,8 +165,10 @@ function distributionSvg(q,guess,{bins,low,high,count,simulated}){
   const position=value=>20+(value-low)/(high-low)*520,ownLog=Math.log10(guess/q.answer),max=Math.max(1,...bins),height=120,base=166,barWidth=520/bins.length;
   const bars=bins.map((n,i)=>n?`<rect x="${(20+i*barWidth+1.5).toFixed(1)}" y="${(base-n/max*height).toFixed(1)}" width="${(barWidth-3).toFixed(1)}" height="${(n/max*height).toFixed(1)}" rx="3" style="--i:${i}"/>`:'').join('');
   const outside=ownLog<low?'left':ownLog>high?'right':'',own=outside==='left'?20:outside==='right'?540:position(ownLog),answer=position(0);
-  const label=outside==='left'?'‹ Tú':outside==='right'?'Tú ›':'Tú',tagWidth=outside?50:40,tagX=Math.max(20,Math.min(540-tagWidth,own-tagWidth/2));
-  return `<svg class="distribution-svg" viewBox="0 0 560 214" role="img" aria-label="${simulated?'Distribución simulada':count+' respuestas de otros jugadores'}. Tu estimación ${format(guess)}; referencia ${format(q.answer)}. Escala logarítmica."><path class="chart-grid" d="M20 166H540"/><g class="distribution-bars">${bars}</g><path class="reference-line" d="M${answer} 40V172"/><path class="guess-line" d="M${own} 36V172"/><rect class="you-tag" x="${tagX}" y="10" width="${tagWidth}" height="24" rx="12"/><text class="you-tag-text" x="${tagX+tagWidth/2}" y="27" text-anchor="middle">${label}</text><text class="axis-label" x="20" y="192">${compactNumber(q.answer*10**low)}</text><text class="axis-label answer-axis" x="${answer}" y="192" text-anchor="middle">${compactNumber(q.answer)}</text><text class="axis-label" x="540" y="192" text-anchor="end">${compactNumber(q.answer*10**high)}</text><text class="axis-caption" x="${answer}" y="209" text-anchor="middle">real</text>${simulated?'<text class="chart-sim-label" x="540" y="22" text-anchor="end">simulación</text>':''}</svg>`;
+  const label=outside==='left'?'‹ Tú':outside==='right'?'Tú ›':'Tú',tagWidth=outside?50:40,tagX=Math.max(20,Math.min(540-tagWidth,own-tagWidth/2)),
+    // «Simulación» va a la derecha; si la chapa «Tú» cae ahí, pasa a la izquierda. 125 es su ancho con la letra del móvil y algo de aire.
+    simLeft=tagX+tagWidth>540-125;
+  return `<svg class="distribution-svg" viewBox="0 0 560 214" role="img" aria-label="${simulated?'Distribución simulada':count+' respuestas de otros jugadores'}. Tu estimación ${format(guess)}; referencia ${format(q.answer)}. Escala logarítmica."><path class="chart-grid" d="M20 166H540"/><g class="distribution-bars">${bars}</g><path class="reference-line" d="M${answer} 40V172"/><path class="guess-line" d="M${own} 36V172"/><rect class="you-tag" x="${tagX}" y="10" width="${tagWidth}" height="24" rx="12"/><text class="you-tag-text" x="${tagX+tagWidth/2}" y="27" text-anchor="middle">${label}</text><text class="axis-label" x="20" y="192">${compactNumber(q.answer*10**low)}</text><text class="axis-label answer-axis" x="${answer}" y="192" text-anchor="middle">${compactNumber(q.answer)}</text><text class="axis-label" x="540" y="192" text-anchor="end">${compactNumber(q.answer*10**high)}</text><text class="axis-caption" x="${answer}" y="209" text-anchor="middle">real</text>${simulated?`<text class="chart-sim-label" x="${simLeft?20:540}" y="26" text-anchor="${simLeft?'start':'end'}">simulación</text>`:''}</svg>`;
 }
 document.addEventListener('click',event=>{const button=event.target.closest('[data-refresh-distribution]');if(!button)return;const index=activeDay.questions.findIndex(q=>q.id===button.dataset.refreshDistribution);if(index>=0)loadDistribution(activeDay.questions[index],getGuesses(activeDay)[index])});
 

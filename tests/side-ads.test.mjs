@@ -59,6 +59,26 @@ const slots=decide({...base,provider:'adsense',slots:{left:'123',right:null}});
 assert.deepEqual({...slots.sides},{left:true,right:false});
 assert.equal(decide({...base,provider:'adsense',slots:{left:null,right:null}}).show,false);
 
+// Lo que se mide es lo que se ve: las pestañas del armario que quedan fuera de su barra al desplazarla no quitan el anuncio,
+// pero nada que esté a la vista deja de contar.
+{
+  const {visibleBox}=context.window.SideAds,styleOf=node=>({position:'static',overflowX:'visible',overflowY:'visible',...node.style});
+  const node=(box,parentElement,style={},offsetParent=parentElement)=>({getBoundingClientRect:()=>({left:box[0],right:box[1],top:box[2]??100,bottom:box[3]??140}),parentElement,offsetParent,style,localName:'div'});
+  const html=node([0,1440,0,900],null),body={...node([0,1440,0,900],html),localName:'body'},panel=node([540,1220,60,900],body);
+  const bar=node([570,1220],panel,{overflowX:'auto',overflowY:'auto'}),of=(...args)=>{const box=visibleBox(node(...args),styleOf);return box&&[box.left,box.right]};
+  assert.equal(of([188,270],bar),null,'Una pestaña escondida a la izquierda no cuenta');
+  assert.equal(of([1300,1400],bar),null,'Ni a la derecha');
+  assert.deepEqual(of([540,640],bar),[570,640],'La que asoma cuenta por lo que se ve');
+  assert.deepEqual(of([188,270],panel),[188,270],'Un botón que se sale de un contenedor que no recorta cuenta entero');
+  assert.deepEqual(of([188,270],bar,{position:'fixed'}),[188,270],'Lo fijo cuenta siempre');
+  assert.deepEqual(of([188,270],bar,{position:'absolute'},panel),[188,270],'Lo absoluto que escapa de la barra también');
+  const tab=node([188,270],bar,{position:'relative'});
+  assert.equal(of([260,275],tab,{position:'absolute'}),null,'El aviso de una pestaña escondida, no');
+  assert.equal(of([600,700,20,50],bar),null,'Tampoco lo escondido por arriba');
+  // Con las pestañas escondidas fuera de la cuenta, a 1440 px vuelve a haber sitio a la izquierda.
+  assert.equal(decide({...base,width:1440,view:'profile',free:{left:220,right:220}}).sides.left,true);
+}
+
 // Sin argumentos: no se muestra nada.
 assert.equal(decide().show,false);assert.equal(decide({}).show,false);
 

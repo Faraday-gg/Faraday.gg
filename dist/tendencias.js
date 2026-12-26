@@ -6,7 +6,8 @@
   const alert=document.getElementById('trends-error');
   const home=document.querySelector('.home-trends');
   const prizes=new Map();
-  const {dateLabel,unitOfTime,timeLabel,fmt}=window.TrendsBoard;
+  const {dateLabel,unitOfTime,timeLabel,fmt,fmtValue}=window.TrendsBoard;
+  const pointsLabel=value=>`${fmt(value)} ${value===1?'punto':'puntos'}`;
   const text=value=>escapeHtml(String(value));
   let edition,chart,opener,view=0,lookKey='',pending=false;
   const element=selector=>content.querySelector(selector);
@@ -72,15 +73,21 @@
     return data;
   }
 
+  // El aviso se lee donde se ha tocado: bajo los botones de la gráfica; sin gráfica, tras el contenido. Se coloca cada vez
+  // porque al repintar la pantalla se va con ella.
   function notice(message=''){
-    alert.textContent=message;
+    const buttons=element('.trends-question-controls .trends-actions');
+    (buttons||content).after(alert);
     alert.hidden=!message;
+    alert.textContent=message;
+    // Solo se mueve si el botón estaba tan abajo que el aviso no cabe entero.
+    if(message)alert.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
   }
 
   function screen(markup,{focus=true}={}){
     stopClock();
-    notice();
     content.innerHTML=markup;
+    notice();
     dialog.scrollTop=0;
     if(focus)element('h3')?.focus({preventScroll:true});
   }
@@ -133,7 +140,7 @@
         return;
       }
       const transient=!error.status||error.status>=500;
-      if(!over)notice(error.status?error.message:'No se pudo mostrar el resultado. Vuelve a pulsar Revelar.');
+      if(!over)notice(error.status?error.message:error instanceof SyntaxError?'No se pudo mostrar el resultado. Vuelve a pulsar Revelar.':'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.');
       else if(transient&&++tries<MAX_TRIES){
         // Con el tiempo ya agotado la gráfica no se queda abierta: se vuelve a intentar cerrarla.
         notice('No se pudo guardar el resultado. Reintentando…');
@@ -204,20 +211,21 @@
   function renderResult(index,{animate=false,review=false}={}){
     const q=edition.results[index],cut=q.start+q.cut,observations=q.actual;
     const from=q.history.at(-1),last=observations.at(-1);
+    const shown=value=>fmtValue(q,value);
     const low=Math.min(...observations),high=Math.max(...observations);
     const extreme=low===high?'El dato se mantuvo constante en el tramo oculto.':
-      `En el tramo oculto, el mínimo fue ${fmt(low)} en ${text(dateLabel(q,cut+observations.indexOf(low)+1))} y el máximo fue ${fmt(high)} en ${text(dateLabel(q,cut+observations.indexOf(high)+1))}.`;
+      `En el tramo oculto, el mínimo fue ${shown(low)} en ${text(dateLabel(q,cut+observations.indexOf(low)+1))} y el máximo fue ${shown(high)} en ${text(dateLabel(q,cut+observations.indexOf(high)+1))}.`;
     const changeUnit=q.unit.startsWith('%')?'puntos porcentuales':q.unit;
-    const facts=from===last?`Acabó en el mismo nivel que en ${text(dateLabel(q,cut))} (${fmt(from)}).`:
-      `De ${fmt(from)} en ${text(dateLabel(q,cut))} a ${fmt(last)} en ${text(dateLabel(q,q.end))}, un cambio de ${fmt(Math.abs(last-from))} ${text(changeUnit)}.`;
-    const rows=observations.map((value,i)=>`<tr><th scope="row">${text(dateLabel(q,cut+i+1))}</th><td>${q.blank?'—':fmt(q.guess[i])}</td><td>${fmt(value)}</td></tr>`).join('');
+    const facts=from===last?`Acabó en el mismo nivel que en ${text(dateLabel(q,cut))} (${shown(from)}).`:
+      `De ${shown(from)} en ${text(dateLabel(q,cut))} a ${shown(last)} en ${text(dateLabel(q,q.end))}, un cambio de ${shown(Math.abs(last-from))} ${text(changeUnit)}.`;
+    const rows=observations.map((value,i)=>`<tr><th scope="row">${text(dateLabel(q,cut+i+1))}</th><td>${q.blank?'—':shown(q.guess[i])}</td><td>${shown(value)}</td></tr>`).join('');
     stopClock();
     progress.textContent=roundLabel(index);
     mood(q.score,animate);
     const result=`<section class="trends-result" data-trends-result="${index}" tabindex="-1" aria-label="Resultado del trazo">
       <p class="trends-caption" data-trends-trace-status role="status"></p>
       <button class="game-secondary" data-trends-retry-traces type="button" hidden>Reintentar la carga de trazos</button>
-      <div class="trends-points"><strong>${fmt(q.score)} pts</strong><span>${q.blank?'Sin trazo: se acabó el tiempo':`Error medio: ${fmt(q.error)} ${text(changeUnit)}`}</span></div>
+      <div class="trends-points"><strong>${pointsLabel(q.score)}</strong><span>${q.blank?'Sin trazo: se acabó el tiempo':`Error medio: ${shown(q.error)} ${text(changeUnit)}`}</span></div>
       <details class="trends-source" open><summary>Qué pasó</summary>
         ${q.context?`<p>${text(q.context.story)}${q.context.url?` <a href="${text(q.context.url)}" target="_blank" rel="noopener">Ver fuente del contexto ↗</a>`:''}</p>`:''}
         <p>${facts} ${extreme}</p>
@@ -253,8 +261,8 @@
     const heading=extra.length?'Tus partidas de hoy':'Tu resultado de hoy';
     progress.textContent=extra.length?'Partida extra completada':'Partida diaria completada';
     mood((extra.length?extraTotal:total)/edition.rounds,false);
-    const review=(results,offset)=>results.map((result,i)=>`<button class="game-secondary" type="button" data-trends-review="${i+offset}"><span>${text(result.title)}</span><b>${fmt(result.score)} pts</b></button>`).join('');
-    const score=total=>`<div class="trends-points"><strong>${fmt(total)} pts</strong><span>de ${fmt(1000*edition.rounds)}</span></div>`;
+    const review=(results,offset)=>results.map((result,i)=>`<button class="game-secondary" type="button" data-trends-review="${i+offset}"><span>${text(result.title)}</span><b>${pointsLabel(result.score)}</b></button>`).join('');
+    const score=total=>`<div class="trends-points"><strong>${pointsLabel(total)}</strong><span>de ${fmt(1000*edition.rounds)}</span></div>`;
     const offer=edition.plus?`<section class="trends-replay"><h4>Tu próxima curva te espera</h4><p>Plus activo · partidas sin anuncios.</p>
       <button class="game-primary" type="button" data-trends-extra>Jugar otras tres gráficas →</button></section>`:
       `${window.PlusOffers?.render('trends')||''}<div data-continue-slot="trends"></div>`;
@@ -321,7 +329,7 @@
     }catch(error){
       if(token!==view)return;
       screen('<section class="trends-card"><h3 tabindex="-1">No se pudo cargar la partida</h3><button class="game-secondary" type="button" data-trends-retry>Reintentar</button></section>');
-      notice(error.status?error.message:'Comprueba tu conexión e inténtalo de nuevo.');
+      notice(error.status?error.message:error instanceof SyntaxError?'':'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.');
     }
   }
 
@@ -332,8 +340,9 @@
       opener=document.querySelector(document.getElementById('game-shell').hidden?'#home-menu-toggle':'#menu-toggle');
       toggleMenu(false);
     }
-    dialog.showModal();
+    // El contenido se pone antes de abrir: así el navegador coloca la pantalla una sola vez.
     load();
+    dialog.showModal();
   }));
   dialog.addEventListener('click',event=>{
     const button=event.target.closest('button');

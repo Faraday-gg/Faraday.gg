@@ -20,4 +20,10 @@ assert.doesNotMatch(small,/class="ascension-chart-normal"/);assert.match(small,/
 const flat=render({others:5,bins,normal:{mean:300,deviation:0}},100);
 assert.doesNotMatch(flat,/class="ascension-chart-normal"/);assert.match(flat,/no hay dispersión/);
 assert.doesNotMatch(render({others:5,bins,normal:{mean:NaN,deviation:100}},100),/NaN|Infinity/);
+const {standing}=page.window.AscensionChart;
+assert.equal(standing({position:1,percentile:0}),'Compartes el primer puesto.');
+assert.equal(standing({position:2,percentile:0}),'Mañana tienes otra oportunidad de subir.');
+assert.match(standing({position:1,percentile:100}),/^Superas al 100\u00a0% de las otras/);
+assert.match(standing({position:2,percentile:100}),/^Superas al 99\u00a0%/,'Quien no es primero no supera a todos');
+assert.match(standing({position:1,percentile:75}),/^Superas al 75\u00a0%/);
 console.log('Ascensión: barras reales, curva normal, marca propia y casos límite: OK');

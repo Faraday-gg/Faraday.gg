@@ -33,7 +33,7 @@
 
   function shareText(day, sum, edition) {
     return [
-      `Faraday.gg · Nº ${edition} · ${day.name} ${longDate(day.id)}`,
+      `Faraday.gg · N.º\u00a0${edition} · ${day.name} ${longDate(day.id)}`,
       sum.marks.map(m => EMOJI[m]).join(''),
       `Distancia media: ${times(sum.average)}`,
       sum.golden ? '¡Casi casi! Clavé una.' : '¿Te acercas más que yo?',
@@ -113,7 +113,8 @@
     .map(f => document.fonts?.load(f).catch(() => null)));
   // El avatar del jugador tal como lo lleva (decisión 0081): una foto fija que hace avatar3d.js.
   // Si el 3D no ha cargado o falla, la tarjeta sale sin él.
-  function avatarShot(mode, width) {
+  async function avatarShot(mode, width) {
+    try { await window.Avatar3D?.load?.(Avatar3D.pending(Avatar.resolve(Progress.look()))); } catch { /* sale con las formas básicas */ }
     try { return window.Avatar3D?.shot && window.Avatar && window.Progress?.look ? Avatar3D.shot(Avatar.resolve(Progress.look()), mode, width) : null; } catch { return null; }
   }
   // Dibuja el avatar de pie: centrado en x, con los pies en «bottom» y una sombra en el suelo.
@@ -127,7 +128,7 @@
   async function draw(day, guesses, edition, sum, withPhoto = true) {
     await fonts();
     // Con avatar, las marcas, la media y la llamada se van a la derecha y él queda de pie a la izquierda.
-    const me = avatarShot('full', 640), mid = me ? 700 : W / 2;
+    const me = await avatarShot('full', 640), mid = me ? 700 : W / 2;
     const q = day.questions[sum.pick], guess = guesses[sum.pick];
     const tone = TONES[window.CATEGORIES?.[q.category]?.tone] || TONES.coral;
     const photo = withPhoto ? await loadImage(q.image?.src) : null;
@@ -151,7 +152,7 @@
     ctx.fillStyle = sum.golden ? GOLD[1] : tone; ctx.font = `500 56px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('≈', 110, HY + 20);
     ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.font = `700 54px ${DISPLAY}`; ctx.fillText('Faraday', 170, HY + 19);
     const fw = ctx.measureText('Faraday').width; ctx.fillStyle = PAPER; ctx.fillText('.', 170 + fw, HY + 19); ctx.fillStyle = INK; ctx.fillText('gg', 170 + fw + ctx.measureText('.').width, HY + 19);
-    ctx.textAlign = 'right'; ctx.font = `800 30px ${FONT}`; ctx.fillText(`RETO Nº ${edition}`, W - 70, HY - 6);
+    ctx.textAlign = 'right'; ctx.font = `800 30px ${FONT}`; ctx.fillText(`RETO N.º\u00a0${edition}`, W - 70, HY - 6);
     ctx.font = `600 30px ${FONT}`; ctx.fillText(`${day.name} · ${longDate(day.id)}`.toUpperCase(), W - 70, HY + 34);
     ctx.textAlign = 'left';
 
@@ -270,7 +271,7 @@
     ctx.save(); ctx.shadowColor = '#20263055'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 24;
     ctx.fillStyle = PAPER; ctx.beginPath(); ctx.arc(W / 2, 930, 380, 0, Math.PI * 2); ctx.fill(); ctx.restore();
     ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.beginPath(); ctx.arc(W / 2, 930, 380, 0, Math.PI * 2); ctx.stroke();
-    const me = avatarShot('full', 640);
+    const me = await avatarShot('full', 640);
     if (me) stand(ctx, me, W / 2, 1378, 880);
     else { ctx.fillStyle = INK; ctx.font = `500 360px ${FONT}`; ctx.fillText('≈', W / 2, 1050); }
     // Placa con el nombre.
@@ -309,7 +310,7 @@
     if (dialog) return dialog;
     dialog = document.createElement('dialog');
     dialog.className = 'share-dialog'; dialog.setAttribute('aria-labelledby', 'share-title');
-    dialog.innerHTML = `<button type="button" class="share-close" aria-label="Cerrar" data-share-close>×</button>
+    dialog.innerHTML = `<button type="button" class="share-close" aria-label="Cerrar" data-share-close><i class="icon-x" aria-hidden="true"></i></button>
 <h2 id="share-title">Tu tarjeta del día</h2>
 <p class="share-hint" id="share-hint">Súbela a tus stories: la cifra real va tapada para que nadie se la salte.</p>
 <div class="share-preview" aria-busy="true"><img id="share-image" alt="" hidden><p class="share-loading" role="status">Preparando la imagen…</p></div>
@@ -324,7 +325,7 @@
     dialog.querySelector('#share-download').addEventListener('click', download);
     return dialog;
   }
-  // El diálogo modal tapa el aviso general de la página: el mensaje se escribe dentro.
+  // Con la ventana abierta, el mensaje sale dentro, bajo sus botones; si ya se ha cerrado, en el aviso general.
   const toast = msg => { const status = dialog?.querySelector('#share-status'); if (status && dialog.open) status.textContent = msg; else window.showToast?.(msg); };
   async function copyText(text) {
     try { await navigator.clipboard.writeText(text); return true; } catch { return false; }
@@ -346,6 +347,13 @@
     } catch (e) { if (e?.name !== 'AbortError') toast('No se pudo compartir ahora mismo.'); }
   }
 
+  // La ventana se abre por arriba: sin preventScroll, el foco en «Compartir» la arrastra hasta el botón en móviles bajos.
+  function reveal(d) {
+    if (!d.open) d.showModal();
+    d.querySelector('#share-go').focus({preventScroll: true});
+    d.scrollTop = 0;
+  }
+
   async function open(day, guesses, edition) {
     const sum = summarize(day, guesses), text = shareText(day, sum, edition), d = ensureDialog();
     const img = d.querySelector('#share-image'), loading = d.querySelector('.share-loading'), preview = d.querySelector('.share-preview');
@@ -355,14 +363,13 @@
     d.querySelector('#share-text').textContent = text; d.querySelector('#share-status').textContent = '';
     img.hidden = true; loading.hidden = false; loading.textContent = 'Preparando la imagen…'; preview.setAttribute('aria-busy', 'true');
     const token = state = {text, fileName: `faraday-${day.id}.png`, blob: null, url: null};
-    if (!d.open) d.showModal();
-    d.querySelector('#share-go').focus();
+    reveal(d);
     try {
       const blob = await render(day, guesses, edition, sum);
       if (state !== token) return;
       token.blob = blob; token.url = URL.createObjectURL(blob);
       const q = day.questions[sum.pick];
-      img.alt = `Tarjeta de Faraday.gg, reto Nº ${edition}. Pregunta destacada: ${q.title} Yo dije ${whole(guesses[sum.pick])} ${q.unit}; la cifra real va tapada. Marcas: ${sum.marks.map(m => MARK_LABEL[m]).join(', ')}. Distancia media ${times(sum.average)}.${sum.golden ? ' Variante dorada: ¡Casi casi!' : ''}`;
+      img.alt = `Tarjeta de Faraday.gg, reto N.º\u00a0${edition}. Pregunta destacada: ${q.title} Yo dije ${whole(guesses[sum.pick])} ${q.unit}; la cifra real va tapada. Marcas: ${sum.marks.map(m => MARK_LABEL[m]).join(', ')}. Distancia media ${times(sum.average)}.${sum.golden ? ' Variante dorada: ¡Casi casi!' : ''}`;
       img.src = token.url; img.hidden = false; loading.hidden = true;
     } catch {
       if (state !== token) return;
@@ -382,8 +389,7 @@
     d.querySelector('#share-text').textContent = text; d.querySelector('#share-status').textContent = '';
     img.hidden = true; loading.hidden = false; loading.textContent = 'Preparando la imagen…'; preview.setAttribute('aria-busy', 'true');
     const token = state = {text, fileName: `faraday-duelo-${new Date().toISOString().slice(0, 10)}.png`, blob: null, url: null, back, title: 'Mi duelo en Faraday.gg'};
-    if (!d.open) d.showModal();
-    d.querySelector('#share-go').focus();
+    reveal(d);
     try {
       const blob = await toBlob(await drawDuel(info));
       if (state !== token) return;
