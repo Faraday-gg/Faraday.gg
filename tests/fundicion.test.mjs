@@ -90,6 +90,17 @@ try{
   await recycle(eva,[specials[1]]);r=await smelt(eva,commons.slice(0,5));
   assert.equal(r.data.item,specials[1]);
 
+  // Lo conservado (decisiones 0147 y 0149) no está en el inventario: no se recicla ni se funde, y la fundición no lo sortea.
+  {
+    const iris=randomUUID(),lost=specials[0],five=commons.slice(0,5),have=specials.slice(1);
+    await post({action:'guardar',state:{v:1,look:{body:'hombre'},owned:[...five,...have],keptBasics:['bottom:corto-negro']},delta:0},iris);
+    assert.equal((await recycle(iris,['bottom:corto-negro'])).data.code,'sin-pieza');
+    assert.equal((await smelt(iris,five)).data.item,lost,'Solo le faltaba esa especial');
+    const sara=randomUUID(),skin='skin:nata';
+    await post({action:'guardar',state:{v:1,look:{body:'hombre'},owned:[...five,...specials.filter(key=>key!==skin)],keptBasics:[skin]},delta:0},sara);
+    assert.equal((await smelt(sara,five)).data.code,'completa','Lo conservado no sale de la fundición');assert.equal((await keysOf(sara)).includes(skin),false);
+  }
+
   // El libro cuadra con el saldo.
   for(const player of [luis,eva])assert.equal((await post({action:'movimientos'},player)).data.moves.reduce((sum,one)=>sum+one.amount,0),await coinsOf(player));
 

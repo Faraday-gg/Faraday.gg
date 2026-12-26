@@ -41,7 +41,7 @@ export const HOY={
   // Lote de faradios cuando el cofre trae una pieza de una rareza que ya se tiene entera, en veces el de dist/chests.js.
   // Antes era cuatro veces el de ahora (40, 90, 180, 380 y 800).
   fallback:4,
-  // Con el catálogo de entonces: sin la ampliación del armario (decisión 0146) ni gestos de pago (decisión 0147).
+  // Con el catálogo de entonces: sin la ampliación del armario (decisión 0146), gestos de pago (0147) ni lo básico de pago (0149).
   wide:false
 };
 // Economía nueva (decisiones 0055, 0056 y 0066). Lo que ya está en el juego: las tres misiones del día dan faradios,
@@ -74,9 +74,10 @@ export const levelOf=xp=>Math.floor((1+Math.sqrt(1+xp/12.5))/2);
 function seeded(seed){return()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646}}
 const times=(mean,random)=>Math.floor(mean)+(random()<mean%1?1:0);
 function sample(pool,count,random){const list=[...pool];for(let i=list.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}return list.slice(0,count)}
-// Catálogo que ve un cuerpo: lo que se compra y puede salir en cofres. wide:false = el de antes de la ampliación del armario.
+// Catálogo que ve un cuerpo: lo que se compra y puede salir en cofres. wide:false = el de antes de la ampliación del armario,
+// cuando lo básico todavía era gratis (decisión 0149).
 export function catalog(body='hombre',{wide=true}={}){
-  return Avatar.CATALOG.filter(item=>item.price>0&&!item.level&&(!item.for||item.for===body)&&(wide||!item.wide&&item.slot!=='emote')).map(item=>({key:item.slot+':'+item.id,rarity:Avatar.rarity(item),price:item.price}));
+  return Avatar.CATALOG.filter(item=>item.price>0&&!item.level&&(!item.for||item.for===body)&&(wide||!item.wide&&item.slot!=='emote'&&item.freeUntil!==149)).map(item=>({key:item.slot+':'+item.id,rarity:Avatar.rarity(item),price:item.price}));
 }
 
 // Simula un jugador. Devuelve lo emitido y lo gastado por concepto, el valor de las piezas recibidas en cofres, el día en

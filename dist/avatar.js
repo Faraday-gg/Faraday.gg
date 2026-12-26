@@ -28,17 +28,22 @@
   const BODIES=[['hombre','Hombre'],['mujer','Mujer']];
   // ---------- Ampliación del armario (decisión 0146): veinte piezas nuevas por apartado. Sus dibujos no están en avatar3d.js
   // sino en dist/armario/<apartado>.js, que se carga cuando hace falta; en el dibujo se nombran «apartado/pieza».
-  // Cada fila empieza por lo que cuesta: un precio en faradios (0 = gratis) o at(n) = gratis al llegar al nivel n.
+  // Cada fila empieza por lo que cuesta: un precio en faradios (0 = gratis), at(n) = gratis al llegar al nivel n o basic(precio) =
+  // lo que fue gratis hasta la decisión 0149.
   // En las que tienen colección por cuerpo, la fila lleva la pieza de hombre y la de mujer: misma casilla, mismo precio.
   const at=level=>({level});
+  // Lo que fue gratis y ahora se paga lleva freeUntil = la decisión que le puso precio: quien ya jugaba lo conserva si lo usaba
+  // (conserved, más abajo). basic = lo básico del armario (decisión 0149): en las filas, el precio; suelta, la pieza.
+  // earlier = los siete gestos que ya costaban desde la 0147.
+  const basic=value=>typeof value==='number'?{price:value,freeUntil:149}:{...value,freeUntil:149},earlier=entry=>({...entry,freeUntil:147});
   const MORE={
     // ==== inicio: trajes ====
     // Conjunto completo: sustituye a la ropa, el pantalón y las zapatillas; la cara, el pelo y la piel siguen siendo los del
     // jugador. wear = colores de la silueta de reserva (cuerpo, piernas y pies); capped:true si trae su propio gorro (al ponérselo se
     // quita el que se llevara; después se puede cambiar por otro). [precio, [id, nombre, {set}], [id, nombre, {set}]]
     outfit:[
-      [0,['pijama-ovejas','Cuenta ovejas',{set:{outfit:'trajes/pijama-h',wear:['#7fb6e8','#7fb6e8','#fffdf7']}}],['pijama-lunas','Pijama de lunas',{set:{outfit:'trajes/pijama-m',wear:['#4b3f8f','#4b3f8f','#ff9dbd']}}]],
-      [0,['peto-huerta','Peto de huerta',{set:{outfit:'trajes/huerta-h',wear:['#c4873c','#c4873c','#3c7a5a']}}],['peto-girasol','Peto girasol',{set:{outfit:'trajes/huerta-m',wear:['#4f9a8b','#4f9a8b','#ff7a5c']}}]],
+      [basic(150),['pijama-ovejas','Cuenta ovejas',{set:{outfit:'trajes/pijama-h',wear:['#7fb6e8','#7fb6e8','#fffdf7']}}],['pijama-lunas','Pijama de lunas',{set:{outfit:'trajes/pijama-m',wear:['#4b3f8f','#4b3f8f','#ff9dbd']}}]],
+      [basic(150),['peto-huerta','Peto de huerta',{set:{outfit:'trajes/huerta-h',wear:['#c4873c','#c4873c','#3c7a5a']}}],['peto-girasol','Peto girasol',{set:{outfit:'trajes/huerta-m',wear:['#4f9a8b','#4f9a8b','#ff7a5c']}}]],
       [at(7),['mono-carreras','Vuelta rápida',{set:{outfit:'trajes/carreras-h',wear:['#d93434','#d93434','#fffdf7']}}],['mono-relampago','Piloto relámpago',{set:{outfit:'trajes/carreras-m',wear:['#1f7f86','#1f7f86','#fff3c9']}}]],
       [at(20),['boxeo-kilovatio','Campeón Kilovatio',{set:{outfit:'trajes/boxeo-h',wear:['#26376b','#fffdf7','#d93434']}}],['boxeo-megavatia','Campeona Megavatia',{set:{outfit:'trajes/boxeo-m',wear:['#f4eefc','#2c2540','#7b4fd0']}}]],
       [at(36),['armadura-sol','Armadura del alba',{set:{outfit:'trajes/armadura-h',wear:['#c3ccd8','#2a3350','#c3ccd8']}}],['armadura-rosa','Armadura de rosas',{set:{outfit:'trajes/armadura-m',wear:['#eab6a6','#4a2233','#eab6a6']}}]],
@@ -87,8 +92,8 @@
     // ==== inicio: zapatillas ====
     // [precio, [id, nombre, {set}], [id, nombre, {set}]]
     shoes:[
-      [0,['alpargatas','Alpargatas de pueblo',{set:{shoes:'zapatillas/alpargata',shoesColor:'marino',shoesTrim:'blanco'}}],['alpargatas-lazo','Alpargatas de lazo',{set:{shoes:'zapatillas/alpargata-lazo',shoesColor:'rojo',shoesTrim:'crema'}}]],
-      [0,['chanclas-pisci','Chanclas de piscina',{set:{shoes:'zapatillas/chancla',shoesColor:'azul',shoesTrim:'blanco'}}],['chanclas-flor','Chanclas de flor',{set:{shoes:'zapatillas/chancla-flor',shoesColor:'coral',shoesTrim:'blanco'}}]],
+      [basic(60),['alpargatas','Alpargatas de pueblo',{set:{shoes:'zapatillas/alpargata',shoesColor:'marino',shoesTrim:'blanco'}}],['alpargatas-lazo','Alpargatas de lazo',{set:{shoes:'zapatillas/alpargata-lazo',shoesColor:'rojo',shoesTrim:'crema'}}]],
+      [basic(50),['chanclas-pisci','Chanclas de piscina',{set:{shoes:'zapatillas/chancla',shoesColor:'azul',shoesTrim:'blanco'}}],['chanclas-flor','Chanclas de flor',{set:{shoes:'zapatillas/chancla-flor',shoesColor:'coral',shoesTrim:'blanco'}}]],
       [80,['zuecos','Zuecos de madera',{set:{shoes:'zapatillas/zueco',shoesColor:'trigo',shoesTrim:'azul'}}],['zuecos-flor','Zuecos floreados',{set:{shoes:'zapatillas/zueco-flor',shoesColor:'menta',shoesTrim:'rosa'}}]],
       [100,['sandalia-calcetin','Sandalia y calcetín',{set:{shoes:'zapatillas/sandalia-calcetin',shoesColor:'marron',shoesTrim:'rojo'}}],['sandalia-volante','Sandalias con volante',{set:{shoes:'zapatillas/sandalia-volante',shoesColor:'morado',shoesTrim:'lila'}}]],
       [120,['botas-charco','Botas de charco',{set:{shoes:'zapatillas/charco',shoesColor:'amarillo',shoesTrim:'marino'}}],['botas-topitos','Botas de topitos',{set:{shoes:'zapatillas/charco-lunares',shoesColor:'menta',shoesTrim:'coral'}}]],
@@ -112,12 +117,12 @@
     // ==== inicio: peinados ====
     // [precio, [id, nombre, {set}], [id, nombre, {set}]]
     hair:[
-      [0,['raya-lado','Raya de domingo',{set:{hair:'peinados/raya-lado'}}],['monos-bajos','Ensaimadas bajas',{set:{hair:'peinados/monos-bajos'}}]],
-      [0,['tazon','Corte a tazón',{set:{hair:'peinados/tazon'}}],['coleta-lado','Coleta de lado',{set:{hair:'peinados/coleta-lado'}}]],
-      [0,['recien-levantado','Recién levantado',{set:{hair:'peinados/recien-levantado'}}],['horquillas','Tres horquillas',{set:{hair:'peinados/horquillas'}}]],
-      [0,['patillas','Patillas de gala',{set:{hair:'peinados/patillas'}}],['ondas-hombro','Ondas al hombro',{set:{hair:'peinados/ondas-hombro'}}]],
-      [0,['ola-lado','Ola de lado',{set:{hair:'peinados/ola-lado'}}],['flequillo-abierto','Flequillo abierto',{set:{hair:'peinados/flequillo-abierto'}}]],
-      [0,['coronilla','Coronilla al aire',{set:{hair:'peinados/coronilla'}}],['pixie-alborotado','Pixie alborotado',{set:{hair:'peinados/pixie-alborotado'}}]],
+      [basic(60),['raya-lado','Raya de domingo',{set:{hair:'peinados/raya-lado'}}],['monos-bajos','Ensaimadas bajas',{set:{hair:'peinados/monos-bajos'}}]],
+      [basic(60),['tazon','Corte a tazón',{set:{hair:'peinados/tazon'}}],['coleta-lado','Coleta de lado',{set:{hair:'peinados/coleta-lado'}}]],
+      [basic(50),['recien-levantado','Recién levantado',{set:{hair:'peinados/recien-levantado'}}],['horquillas','Tres horquillas',{set:{hair:'peinados/horquillas'}}]],
+      [basic(80),['patillas','Patillas de gala',{set:{hair:'peinados/patillas'}}],['ondas-hombro','Ondas al hombro',{set:{hair:'peinados/ondas-hombro'}}]],
+      [basic(80),['ola-lado','Ola de lado',{set:{hair:'peinados/ola-lado'}}],['flequillo-abierto','Flequillo abierto',{set:{hair:'peinados/flequillo-abierto'}}]],
+      [basic(50),['coronilla','Coronilla al aire',{set:{hair:'peinados/coronilla'}}],['pixie-alborotado','Pixie alborotado',{set:{hair:'peinados/pixie-alborotado'}}]],
       [at(9),['rizos-degradado','Rizos con degradado',{set:{hair:'peinados/rizos-degradado'}}],['coleta-burbuja','Coleta burbuja',{set:{hair:'peinados/coleta-burbuja'}}]],
       [at(28),['electrizado','Pelo electrizado',{set:{hair:'peinados/electrizado'}}],['electrizada','Melena electrizada',{set:{hair:'peinados/electrizada'}}]],
       [80,['surfista','Melena surfista',{set:{hair:'peinados/surfista'}}],['corte-lobo','Corte lobo',{set:{hair:'peinados/corte-lobo'}}]],
@@ -137,12 +142,12 @@
     // ==== inicio: tintes ====
     // color = el tono base (cejas, silueta de reserva y tintes lisos); set.hairTint = el dibujo, si no es liso. [precio, id, nombre, {color}]
     hairColor:[
-      [0,'castano-claro','Castaño claro',{color:'#a06f45'}],
-      [0,'rubio-ceniza','Rubio ceniza',{color:'#cdb68a'}],
-      [0,'caoba','Caoba',{color:'#6f2a26'}],
-      [0,'cobrizo','Cobrizo',{color:'#a94e22'}],
-      [0,'negro-azulado','Negro azulado',{color:'#1c2b4d'}],
-      [0,'sal-pimienta','Sal y pimienta',{color:'#6e6e74',set:{hairTint:'tintes/sal-pimienta'}}],
+      [basic(50),'castano-claro','Castaño claro',{color:'#a06f45'}],
+      [basic(50),'rubio-ceniza','Rubio ceniza',{color:'#cdb68a'}],
+      [basic(50),'caoba','Caoba',{color:'#6f2a26'}],
+      [basic(50),'cobrizo','Cobrizo',{color:'#a94e22'}],
+      [basic(60),'negro-azulado','Negro azulado',{color:'#1c2b4d'}],
+      [basic(60),'sal-pimienta','Sal y pimienta',{color:'#6e6e74',set:{hairTint:'tintes/sal-pimienta'}}],
       [at(12),'mechas-sol','Mechas de sol',{color:'#8a5a33',set:{hairTint:'tintes/mechas-sol'}}],
       [at(45),'nebulosa','Nebulosa',{color:'#4a2a9c',set:{hairTint:'tintes/nebulosa'}}],
       [60,'cereza','Cereza',{color:'#b3123a'}],
@@ -162,9 +167,9 @@
     // ==== inicio: gafas ====
     // [precio, [id, nombre, {extras}], [id, nombre, {extras}]]
     glasses:[
-      [0,['cine','Cine en 3D',{extras:['gafas/cine']}],['palomitas','Butaca y palomitas',{extras:['gafas/palomitas']}]],
-      [0,['cuadradas','Cuadradotas',{extras:['gafas/cuadradas']}],['panal','Panal',{extras:['gafas/panal']}]],
-      [0,['ocho-bits','Ocho bits',{extras:['gafas/ocho-bits']}],['arcade','Reina de los recreativos',{extras:['gafas/arcade']}]],
+      [basic(60),['cine','Cine en 3D',{extras:['gafas/cine']}],['palomitas','Butaca y palomitas',{extras:['gafas/palomitas']}]],
+      [basic(60),['cuadradas','Cuadradotas',{extras:['gafas/cuadradas']}],['panal','Panal',{extras:['gafas/panal']}]],
+      [basic(60),['ocho-bits','Ocho bits',{extras:['gafas/ocho-bits']}],['arcade','Reina de los recreativos',{extras:['gafas/arcade']}]],
       [at(6),['relampago','Relámpago doble',{extras:['gafas/relampago']}],['estrellas','Dos estrellas',{extras:['gafas/estrellas']}]],
       [at(22),['biplano','Piloto de biplano',{extras:['gafas/biplano']}],['helice','Aviadora de hélice',{extras:['gafas/helice']}]],
       [at(38),['bobina','Bobina de Faraday',{extras:['gafas/bobina']}],['induccion','Inducción',{extras:['gafas/induccion']}]],
@@ -187,9 +192,9 @@
     // ==== inicio: cuello ====
     // [precio, [id, nombre, {extras}], [id, nombre, {extras}]]
     neck:[
-      [0,['vaquero','Pañuelo de vaquero',{extras:['cuello/vaquero']}],['nudo-lado','Pañuelo de nudo al lado',{extras:['cuello/nudo-lado']}]],
-      [0,['pajarita-lunares','Pajarita de lunares',{extras:['cuello/pajarita-lunares']}],['lazote','Lazo de bibliotecaria',{extras:['cuello/lazote']}]],
-      [0,['cuentas-gordas','Cuentas gordas',{extras:['cuello/cuentas-gordas']}],['conchas','Conchas de la orilla',{extras:['cuello/conchas']}]],
+      [basic(50),['vaquero','Pañuelo de vaquero',{extras:['cuello/vaquero']}],['nudo-lado','Pañuelo de nudo al lado',{extras:['cuello/nudo-lado']}]],
+      [basic(60),['pajarita-lunares','Pajarita de lunares',{extras:['cuello/pajarita-lunares']}],['lazote','Lazo de bibliotecaria',{extras:['cuello/lazote']}]],
+      [basic(60),['cuentas-gordas','Cuentas gordas',{extras:['cuello/cuentas-gordas']}],['conchas','Conchas de la orilla',{extras:['cuello/conchas']}]],
       [60,['silbato','Silbato de recreo',{extras:['cuello/silbato']}],['metro','Metro de modista',{extras:['cuello/metro']}]],
       [60,['toalla','Toalla de entreno',{extras:['cuello/toalla']}],['toalla-playa','Toalla de playa',{extras:['cuello/toalla-playa']}]],
       [80,['abuela','Bufanda de la abuela',{extras:['cuello/abuela']}],['ochos','Cuello de ochos',{extras:['cuello/ochos']}]],
@@ -212,9 +217,9 @@
     // ==== inicio: extras ====
     // zoom = encuadre de la carta si no vale el de cabeza y hombros. [precio, [id, nombre, {extras}], [id, nombre, {extras}]]
     extra:[
-      [0,['tirita-rayo','Tirita con chispa',{extras:['extras/tirita-rayo'],zoom:'ear'}],['tirita-corazon','Tirita de mimos',{extras:['extras/tirita-corazon'],zoom:'face'}]],
-      [0,['munequera','Muñequeras de felpa',{extras:['extras/munequera'],zoom:'hand'}],['cuentas','Pulseras de verano',{extras:['extras/cuentas'],zoom:'hand'}]],
-      [0,['lapiz','Lápiz en la oreja',{extras:['extras/lapiz'],zoom:'ear'}],['margarita','Margarita en la oreja',{extras:['extras/margarita'],zoom:'ear'}]],
+      [basic(50),['tirita-rayo','Tirita con chispa',{extras:['extras/tirita-rayo'],zoom:'ear'}],['tirita-corazon','Tirita de mimos',{extras:['extras/tirita-corazon'],zoom:'face'}]],
+      [basic(60),['munequera','Muñequeras de felpa',{extras:['extras/munequera'],zoom:'hand'}],['cuentas','Pulseras de verano',{extras:['extras/cuentas'],zoom:'hand'}]],
+      [basic(50),['lapiz','Lápiz en la oreja',{extras:['extras/lapiz'],zoom:'ear'}],['margarita','Margarita en la oreja',{extras:['extras/margarita'],zoom:'ear'}]],
       [60,['limon','Pendientes de limón',{extras:['extras/limon'],zoom:'ear'}],['cereza','Pendientes de cereza',{extras:['extras/cereza'],zoom:'ear'}]],
       [80,['cinto-herramientas','Cinturón manitas',{extras:['extras/cinto-herramientas'],zoom:'torso'}],['rinonera-luna','Riñonera de luna',{extras:['extras/rinonera-luna'],zoom:'torso'}]],
       [100,['tirantes-sastre','Tirantes de sastre',{extras:['extras/tirantes-sastre'],zoom:'torso'}],['tirantes-arcoiris','Tirantes arcoíris',{extras:['extras/tirantes-arcoiris'],zoom:'torso'}]],
@@ -237,13 +242,13 @@
     // ==== inicio: caras ====
     // [precio, [id, nombre, {set}], [id, nombre, {set}]]
     face:[
-      [0,['sonrison','Sonrisón',{set:{face:'caras/sonrison'}}],['risa','Risa contagiosa',{set:{face:'caras/risa'}}]],
-      [0,['boquiabierto','Boquiabierto',{set:{face:'caras/boquiabierto'}}],['ojiplatica','Ojiplática',{set:{face:'caras/ojiplatica'}}]],
-      [0,['siesta','Modo siesta',{set:{face:'caras/siesta'}}],['cinco-minutos','Sueño profundo',{set:{face:'caras/cinco-minutos'}}]],
-      [0,['mosqueado','Mosqueado',{set:{face:'caras/mosqueado'}}],['enfurrunada','Enfurruñada',{set:{face:'caras/enfurrunada'}}]],
-      [0,['guino','Guiño pillo',{set:{face:'caras/guino'}}],['guino-pestanas','Guiño con pestañas',{set:{face:'caras/guino-pestanas'}}]],
-      [0,['colorado','Colorado',{set:{face:'caras/colorado'}}],['tierra-tragame','Qué corte',{set:{face:'caras/tierra-tragame'}}]],
-      [0,['puchero','Puchero',{set:{face:'caras/puchero'}}],['lagrimon','Lagrimón',{set:{face:'caras/lagrimon'}}]],
+      [basic(60),['sonrison','Sonrisón',{set:{face:'caras/sonrison'}}],['risa','Risa contagiosa',{set:{face:'caras/risa'}}]],
+      [basic(60),['boquiabierto','Boquiabierto',{set:{face:'caras/boquiabierto'}}],['ojiplatica','Ojiplática',{set:{face:'caras/ojiplatica'}}]],
+      [basic(60),['siesta','Modo siesta',{set:{face:'caras/siesta'}}],['cinco-minutos','Sueño profundo',{set:{face:'caras/cinco-minutos'}}]],
+      [basic(50),['mosqueado','Mosqueado',{set:{face:'caras/mosqueado'}}],['enfurrunada','Enfurruñada',{set:{face:'caras/enfurrunada'}}]],
+      [basic(60),['guino','Guiño pillo',{set:{face:'caras/guino'}}],['guino-pestanas','Guiño con pestañas',{set:{face:'caras/guino-pestanas'}}]],
+      [basic(50),['colorado','Colorado',{set:{face:'caras/colorado'}}],['tierra-tragame','Qué corte',{set:{face:'caras/tierra-tragame'}}]],
+      [basic(50),['puchero','Puchero',{set:{face:'caras/puchero'}}],['lagrimon','Lagrimón',{set:{face:'caras/lagrimon'}}]],
       [at(21),['alto-voltaje','Alto voltaje',{set:{face:'caras/alto-voltaje'}}],['chispa-dorada','Chispa dorada',{set:{face:'caras/chispa-dorada'}}]],
       [at(35),['hueso-contento','Hueso contento',{set:{face:'caras/hueso-contento'}}],['escamas-sirena','Sirena de gala',{set:{face:'caras/escamas-sirena'}}]],
       [60,['lengua-fuera','Lengua fuera',{set:{face:'caras/lengua-fuera'}}],['burlona','Burlona',{set:{face:'caras/burlona'}}]],
@@ -262,16 +267,16 @@
     // ==== inicio: pieles ====
     // color = el tono base; set.skinTint = el dibujo, si no es lisa. [precio, id, nombre, {color}]
     skin:[
-      [0,'nata','Nata con frambuesa',{color:'#ffe8db',set:{skinTint:'pieles/nata'}}],
-      [0,'melocoton','Melocotón',{color:'#f3b9a2'}],
-      [0,'aceituna','Aceituna dorada',{color:'#c0a06c'}],
-      [0,'jengibre','Jengibre',{color:'#dba86f'}],
-      [0,'arcilla','Arcilla roja',{color:'#a65d42'}],
-      [0,'cafe','Café solo',{color:'#5a3628',set:{skinTint:'pieles/cafe'}}],
-      [0,'pecas','Pecas de sol',{color:'#fbcdaa',set:{skinTint:'pieles/pecas'}}],
-      [0,'vitiligo','Vitíligo',{color:'#7c4a2f',set:{skinTint:'pieles/vitiligo'}}],
-      [0,'lunares','Avellana con lunares',{color:'#a56a45',set:{skinTint:'pieles/lunares'}}],
-      [0,'marca','Marca de nacimiento',{color:'#edbd94',set:{skinTint:'pieles/marca'}}],
+      [basic(100),'nata','Nata con frambuesa',{color:'#ffe8db',set:{skinTint:'pieles/nata'}}],
+      [basic(80),'melocoton','Melocotón',{color:'#f3b9a2'}],
+      [basic(80),'aceituna','Aceituna dorada',{color:'#c0a06c'}],
+      [basic(80),'jengibre','Jengibre',{color:'#dba86f'}],
+      [basic(80),'arcilla','Arcilla roja',{color:'#a65d42'}],
+      [basic(100),'cafe','Café solo',{color:'#5a3628',set:{skinTint:'pieles/cafe'}}],
+      [basic(80),'pecas','Pecas de sol',{color:'#fbcdaa',set:{skinTint:'pieles/pecas'}}],
+      [basic(80),'vitiligo','Vitíligo',{color:'#7c4a2f',set:{skinTint:'pieles/vitiligo'}}],
+      [basic(80),'lunares','Avellana con lunares',{color:'#a56a45',set:{skinTint:'pieles/lunares'}}],
+      [basic(80),'marca','Marca de nacimiento',{color:'#edbd94',set:{skinTint:'pieles/marca'}}],
       [at(18),'cobre','Cobre con verdín',{color:'#e08d58',set:{skinTint:'pieles/cobre'}}],
       [at(34),'lava','Lava dormida',{color:'#74697a',set:{skinTint:'pieles/lava'}}],
       [at(55),'pompa','Pompa de jabón',{color:'#e3d3f7',set:{skinTint:'pieles/pompa'}}],
@@ -341,20 +346,21 @@
   // Gestos (decisión 0147): son piezas del catálogo como las demás (gratis, de pago, de cofre o por nivel), pero no se llevan
   // puestas: se eligen para un momento (Celebraciones) o para la rueda (Emotes). Por eso «emote» no está en SLOTS. kind = tipo
   // (celebracion, baile, decepcion o neutro); icon = su emoji; rest = cómo se queda el avatar después ('cheer' contento, 'sad'
-  // triste, 'meh' indiferente, 'ko' tumbado, '' normal); label = nombre corto para la rueda. Los que el juego usa de serie son gratis.
+  // triste, 'meh' indiferente, 'ko' tumbado, '' normal); label = nombre corto para la rueda. Gratis solo hay tres (decisión 0149); los que el juego usa
+  // de serie los hace igual el avatar, se tengan o no (celebrations.js).
   const gesture=(id,name,price,kind,icon,rest='',label='')=>item('emote',id,name,price,{kind,icon,rest,...(label?{label}:{})});
   const GESTURES=()=>[
-    gesture('clavada','¡Clavada!',0,'celebracion','🎯','cheer'),gesture('salto','Salto',0,'celebracion','🙌','cheer'),
-    gesture('puno','Puño al cielo',0,'celebracion','✊','cheer','¡Vamos!'),gesture('giro','Giro',0,'celebracion','🌀','cheer'),
-    gesture('bailar','Baile',0,'baile','💃','cheer','Bailar'),gesture('robot','Robot',250,'baile','🤖','cheer'),
-    gesture('aspersor','Aspersor',120,'baile','💦','cheer'),gesture('disco','Disco',180,'baile','🕺','cheer'),
-    gesture('twist','Twist',150,'baile','🎶','cheer'),gesture('balanceo','Balanceo',100,'baile','👐','cheer'),
-    gesture('dab','Dab',220,'baile','😎','cheer'),gesture('correr','Correr en el sitio',80,'baile','🏃','cheer','Correr'),
-    gesture('casi','Por poco',0,'decepcion','😬'),gesture('encoger','Encoger los hombros',0,'neutro','😕','meh','Me da igual'),
-    gesture('facepalm','Mano a la cara',0,'decepcion','🤦','sad','Vaya fallo'),gesture('horror','Manos a la cabeza',0,'decepcion','😱','sad','¡Qué horror!'),
-    gesture('desmayo','Desmayo',0,'decepcion','😵','ko'),gesture('suspiro','Suspiro',0,'decepcion','😮‍💨','sad'),
-    gesture('negar','Negar',0,'decepcion','🙅','sad','No'),gesture('saludo','Saludo',0,'neutro','👋','','Saludar'),
-    gesture('saludo2','Saludo corto',0,'neutro','✋'),gesture('pensar','Pensar',0,'neutro','🤔'),gesture('hombros','Ni idea',0,'neutro','🤷','meh')
+    basic(gesture('clavada','¡Clavada!',60,'celebracion','🎯','cheer')),gesture('salto','Salto',0,'celebracion','🙌','cheer'),
+    basic(gesture('puno','Puño al cielo',60,'celebracion','✊','cheer','¡Vamos!')),basic(gesture('giro','Giro',60,'celebracion','🌀','cheer')),
+    basic(gesture('bailar','Baile',60,'baile','💃','cheer','Bailar')),earlier(gesture('robot','Robot',250,'baile','🤖','cheer')),
+    earlier(gesture('aspersor','Aspersor',120,'baile','💦','cheer')),earlier(gesture('disco','Disco',180,'baile','🕺','cheer')),
+    earlier(gesture('twist','Twist',150,'baile','🎶','cheer')),earlier(gesture('balanceo','Balanceo',100,'baile','👐','cheer')),
+    earlier(gesture('dab','Dab',220,'baile','😎','cheer')),earlier(gesture('correr','Correr en el sitio',80,'baile','🏃','cheer','Correr')),
+    basic(gesture('casi','Por poco',50,'decepcion','😬')),gesture('encoger','Encoger los hombros',0,'neutro','😕','meh','Me da igual'),
+    basic(gesture('facepalm','Mano a la cara',50,'decepcion','🤦','sad','Vaya fallo')),basic(gesture('horror','Manos a la cabeza',50,'decepcion','😱','sad','¡Qué horror!')),
+    basic(gesture('desmayo','Desmayo',60,'decepcion','😵','ko')),basic(gesture('suspiro','Suspiro',50,'decepcion','😮‍💨','sad')),
+    basic(gesture('negar','Negar',50,'decepcion','🙅','sad','No')),gesture('saludo','Saludo',0,'neutro','👋','','Saludar'),
+    basic(gesture('saludo2','Saludo corto',50,'neutro','✋')),basic(gesture('pensar','Pensar',50,'neutro','🤔')),basic(gesture('hombros','Ni idea',50,'neutro','🤷','meh'))
   ];
   // Camisetas de selección (decisión 0045): todos los países hispanohablantes y algunos europeos. El estampado '#código' pone
   // la bandera en el pecho y las siglas del país a la espalda (avatar3d.js). [código, país, color de la prenda, color de las siglas].
@@ -437,7 +443,7 @@
     top('plu-tnf-negro','Plumas The North Face negro',1100,'plumas','negro','negro','@tnf'),top('plu-tnf-amarillo','Plumas The North Face amarillo',1600,'plumas','amarillo','negro','@tnf'),
     ...flagTops('Camiseta'),
 
-    bottom('ancho-lavado','Ancho lavado',0,'ancho','lavado'),bottom('ancho-vaquero','Ancho vaquero',0,'ancho','vaquero'),bottom('corto-negro','Corto negro',0,'corto','negro'),
+    bottom('ancho-lavado','Ancho lavado',0,'ancho','lavado'),basic(bottom('ancho-vaquero','Ancho vaquero',50,'ancho','vaquero')),basic(bottom('corto-negro','Corto negro',50,'corto','negro')),
     bottom('corto-vaquero','Corto vaquero',50,'corto','vaquero'),bottom('corto-crema','Corto crema',50,'corto','crema'),bottom('ancho-negro','Ancho negro',80,'ancho','negro'),bottom('ancho-crema','Ancho crema',80,'ancho','crema'),
     bottom('ancho-indigo','Ancho índigo',100,'ancho','indigo'),bottom('ancho-gris','Ancho gris',100,'ancho','gris'),bottom('cha-negro','Chándal negro',100,'chandal','negro'),bottom('cha-gris','Chándal gris',100,'chandal','gris'),
     bottom('corto-burdeos','Corto burdeos',120,'corto','burdeos'),bottom('corto-morado','Corto morado',120,'corto','morado'),bottom('cha-burdeos','Chándal burdeos',160,'chandal','burdeos'),bottom('cha-morado','Chándal morado',160,'chandal','morado'),
@@ -445,7 +451,7 @@
     bottom('corto-levis','Corto Levi\'s lavado',300,'corto','lavado','levis'),bottom('corto-nike','Corto Nike negro',300,'corto','negro','nike'),bottom('cha-adidas','Chándal Adidas negro',320,'chandal','negro','adidas'),
     bottom('cha-nike-gris','Chándal Nike gris',320,'chandal','gris','nike'),bottom('corto-jordan','Corto Jordan rojo',400,'corto','rojo','jordan'),
 
-    shoes('skate-blanco','Skate blancas',0,'skate','blanco'),shoes('skate-negro','Skate negras',0,'skate','negro'),shoes('skate-crema','Skate crema',100,'skate','crema'),
+    shoes('skate-blanco','Skate blancas',0,'skate','blanco'),basic(shoes('skate-negro','Skate negras',80,'skate','negro')),shoes('skate-crema','Skate crema',100,'skate','crema'),
     shoes('skate-rojo','Skate rojas',120,'skate','rojo'),shoes('skate-azul','Skate azules',120,'skate','azul'),shoes('skate-verde','Skate verdes',120,'skate','verde'),
     shoes('altas-negro','Caña alta negras',180,'altas','negro'),shoes('altas-blanco','Caña alta blancas',180,'altas','blanco'),shoes('altas-rojo','Caña alta rojas',220,'altas','rojo'),
     shoes('altas-morado','Caña alta moradas',260,'altas','morado'),shoes('altas-amarillo','Caña alta amarillas',300,'altas','amarillo'),
@@ -470,7 +476,7 @@
     brandHat('pesca-gucci','Pescador Gucci',1500,'pescador','crema','verde','gucci'),
     hat('gorra-oro','Gorra dorada',0,'plana','amarillo','negro',{level:5}),hat('aureola','Aureola',0,'aureola','amarillo','amarillo',{level:10}),hat('corona','Corona',0,'corona','amarillo','rojo',{level:15}),
 
-    item('hair','puntas','Flequillo de puntas'),item('hair','cortina','Cortina'),item('hair','rizos','Rizos'),item('hair','rapado','Rapado'),item('hair','calvo','Sin pelo'),
+    item('hair','puntas','Flequillo de puntas'),basic(item('hair','cortina','Cortina',60)),item('hair','rizos','Rizos'),basic(item('hair','rapado','Rapado',50)),item('hair','calvo','Sin pelo'),
     item('hair','degradado','Degradado',120),item('hair','mono','Moño alto',150),item('hair','trenzas','Trenzas',220),item('hair','mullet','Mullet',250),item('hair','rastas','Rastas',350),item('hair','afro','Afro',400),
     item('hair','tupe','Tupé',180),item('hair','coleta','Coleta',200),item('hair','melena','Melena corta',260),item('hair','cresta','Cresta',280),item('hair','monos','Dos moños',300),item('hair','largo','Pelo largo',320),
 
@@ -479,7 +485,7 @@
     item('extra','aros','Aros',80,{extras:['aros']}),item('extra','cascos','Cascos',200,{extras:['cascos']}),item('extra','aros-cascos','Aros y cascos',320,{extras:['aros','cascos']}),
     item('extra','oro','Diente de oro',0,{extras:['oro'],level:8}),
 
-    item('face','chulo','Chulo'),item('face','serio','Serio'),item('face','feliz','Feliz')
+    item('face','chulo','Chulo'),basic(item('face','serio','Serio',50)),item('face','feliz','Feliz')
   ];
   // Colección de mujer: pieza por pieza, la pareja de la de hombre (mismo hueco, mismo precio, misma rareza), con su corte:
   // tops cortos, sudaderas y chaquetas a la cintura, faldas, mallas, boinas, lazos, diademas y peinados largos.
@@ -527,7 +533,7 @@
     top('plu-tnf-negro','Plumas The North Face negro',1100,'plumas','negro','negro','@tnf'),top('plu-tnf-rosa','Plumas The North Face rosa',1600,'plumas','rosa','negro','@tnf'),
     ...flagTops('Top'),
 
-    bottom('ancho-lavado','Vaquero ancho lavado',0,'ancho','lavado'),bottom('falda-vaquera','Falda vaquera',0,'falda','vaquero'),bottom('mallas-negras','Mallas negras',0,'mallas','negro'),
+    bottom('ancho-lavado','Vaquero ancho lavado',0,'ancho','lavado'),basic(bottom('falda-vaquera','Falda vaquera',50,'falda','vaquero')),basic(bottom('mallas-negras','Mallas negras',50,'mallas','negro')),
     bottom('corto-vaquero','Corto vaquero',50,'corto','vaquero'),bottom('falda-crema','Falda crema',50,'falda','crema'),bottom('ancho-negro','Vaquero ancho negro',80,'ancho','negro'),bottom('falda-negra','Falda negra',80,'falda','negro'),
     bottom('ancho-indigo','Vaquero ancho índigo',100,'ancho','indigo'),bottom('falda-rosa','Falda rosa',100,'falda','rosa'),bottom('mallas-grises','Mallas grises',100,'mallas','gris'),bottom('cha-gris','Chándal gris',100,'chandal','gris'),
     bottom('corto-rosa','Corto rosa',120,'corto','rosa'),bottom('falda-lila','Falda lila',120,'falda','lila'),bottom('mallas-burdeos','Mallas burdeos',160,'mallas','burdeos'),bottom('mallas-moradas','Mallas moradas',160,'mallas','morado'),
@@ -535,7 +541,7 @@
     bottom('falda-levis','Falda Levi\'s vaquera',300,'falda','lavado','levis'),bottom('mallas-nike','Mallas Nike negras',300,'mallas','negro','nike'),bottom('mallas-adidas','Mallas Adidas negras',320,'mallas','negro','adidas'),
     bottom('corto-nike','Corto Nike gris',320,'corto','gris','nike'),bottom('corto-jordan','Corto Jordan rojo',400,'corto','rojo','jordan'),
 
-    shoes('skate-blanco','Skate blancas',0,'skate','blanco'),shoes('skate-negro','Skate negras',0,'skate','negro'),shoes('skate-rosa','Skate rosas',100,'skate','rosa'),
+    shoes('skate-blanco','Skate blancas',0,'skate','blanco'),basic(shoes('skate-negro','Skate negras',80,'skate','negro')),shoes('skate-rosa','Skate rosas',100,'skate','rosa'),
     shoes('skate-lila','Skate lila',120,'skate','lila'),shoes('skate-menta','Skate menta',120,'skate','menta'),shoes('skate-coral','Skate coral',120,'skate','coral'),
     shoes('altas-negro','Caña alta negras',180,'altas','negro'),shoes('altas-blanco','Caña alta blancas',180,'altas','blanco'),shoes('altas-rosa','Caña alta rosas',220,'altas','rosa'),
     shoes('altas-lila','Caña alta lila',260,'altas','lila'),shoes('altas-menta','Caña alta menta',300,'altas','menta'),
@@ -560,7 +566,7 @@
     brandHat('pesca-gucci','Pescador Gucci negro',1500,'pescador','negro','verde','gucci'),
     hat('diadema-oro','Diadema dorada',0,'diadema','oro','oro',{level:5}),hat('aureola','Aureola',0,'aureola','amarillo','amarillo',{level:10}),hat('tiara','Tiara',0,'tiara','amarillo','rosa',{level:15}),
 
-    hairF('liso','Melena lisa'),hairF('bob','Bob con flequillo'),hairF('ondas','Rizos largos'),hairF('pixie','Pixie'),hairF('calva','Sin pelo'),
+    hairF('liso','Melena lisa'),basic(hairF('bob','Bob con flequillo',60)),hairF('ondas','Rizos largos'),basic(hairF('pixie','Pixie',50)),hairF('calva','Sin pelo'),
     hairF('media','Media melena',120),hairF('mono-alto','Moño alto',150),hairF('dos-trenzas','Dos trenzas',220),hairF('coletas','Dos coletas',250),hairF('box','Trenzas africanas',350),hairF('afro','Afro',400),
     hairF('flequillo','Largo con flequillo',180),hairF('coleta-alta','Coleta alta',200),hairF('trenza','Trenza lateral',260),hairF('semi','Semirrecogido',280),hairF('monos','Dos moños y melena',300),hairF('extra','Pelo extralargo',320),
 
@@ -569,7 +575,7 @@
     item('extra','aros','Aros grandes',80,{extras:['arosg']}),item('extra','cascos','Cascos lila',200,{extras:['cascos2']}),item('extra','aros-cascos','Aros grandes y cascos',320,{extras:['arosg','cascos2']}),
     item('extra','diamantes','Pendientes de diamante',0,{extras:['diamantes'],level:8}),
 
-    item('face','chula','Chula',0,{set:{face:'chulo'}}),item('face','seria','Seria',0,{set:{face:'serio'}}),item('face','feliz','Feliz',0,{set:{face:'feliz'}})
+    item('face','chula','Chula',0,{set:{face:'chulo'}}),basic(item('face','seria','Seria',50,{set:{face:'serio'}})),item('face','feliz','Feliz',0,{set:{face:'feliz'}})
   ];
   const SHARED=[
     // Skins completas (decisión 0112): un personaje entero que sustituye al muñeco (cuerpo, cabeza y cara) mientras se
@@ -599,6 +605,20 @@
   // Índice por hueco e identificador: cada carta traduce un look entero, y recorrer el catálogo cada vez frenaba el armario.
   const byKey=new Map();for(const entry of CATALOG){const key=entry.slot+':'+entry.id;if(!byKey.has(key))byKey.set(key,entry)}
   const plain=(slot,id)=>byKey.get(slot+':'+id);
+  // De las claves «hueco:id» que el progreso trae como conservadas (decisiones 0147 y 0149), las que valen: lo que fue gratis
+  // (freeUntil) y, de lo que se lleva puesto, como mucho KEPT_PER_PLACE por hueco y cuerpo: quien juega en móvil, ordenador y
+  // tableta puede llevar una distinta en cada uno. Se quedan las primeras. Los gestos no tienen tope: se elige uno por momento.
+  // La usan el navegador (progress.js) y el servidor (lib/catalogo.mjs).
+  const KEPT_PER_PLACE=3;
+  function conserved(keys){
+    const kept=new Set(),places=new Map();
+    for(const key of Array.isArray(keys)?keys:[]){
+      const entry=typeof key==='string'&&byKey.get(key);if(!entry?.freeUntil||kept.has(key))continue;
+      if(entry.slot!=='emote'){const place=entry.slot+':'+(entry.for||''),n=places.get(place)||0;if(n>=KEPT_PER_PLACE)continue;places.set(place,n+1)}
+      kept.add(key);
+    }
+    return [...kept];
+  }
   // Una pieza del catálogo, o una con acabado (finish = el acabado, base = el identificador de la pieza normal).
   function find(slot,id){
     const entry=plain(slot,id);if(entry||typeof id!=='string')return entry;
@@ -662,5 +682,5 @@
   }
   // Ya no hay fondos: el avatar se enseña sobre un foco claro.
   const background=()=>'radial-gradient(circle at 50% 36%,#fffdf7 0,#efe7d4 62%,#e4d9bf 100%)';
-  window.Avatar={SLOTS,BODIES,CATALOG,RANKS,earned,EDITIONS,FINISHES,FINISH_SLOTS,finishable,DEFAULT,PALETTE,defaults,pieces,find,normalize,resolve,preview,framing,wear,render,background,rarity};
+  window.Avatar={SLOTS,BODIES,CATALOG,RANKS,earned,EDITIONS,FINISHES,FINISH_SLOTS,finishable,conserved,DEFAULT,PALETTE,defaults,pieces,find,normalize,resolve,preview,framing,wear,render,background,rarity};
 })();

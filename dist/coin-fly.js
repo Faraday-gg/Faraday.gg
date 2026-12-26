@@ -42,6 +42,7 @@
     label.style.left=`${rect.left+rect.width/2}px`;label.style.top=`${rect.bottom+4}px`;host().append(label);
     const done=()=>label.remove();
     try{label.animate([{opacity:0,transform:'translate(-50%,6px) scale(.8)'},{opacity:1,transform:'translate(-50%,0) scale(1.05)',offset:.25},{opacity:1,transform:'translate(-50%,-4px) scale(1)',offset:.7},{opacity:0,transform:'translate(-50%,-14px) scale(1)'}],{duration:1100,easing:'ease-out'}).onfinish=done}catch{done()}
+    return done;
   }
   // Puntos de una curva de Bézier cuadrática, para que la moneda no vaya en línea recta.
   function curve(a,c,b,steps=14){
@@ -51,18 +52,19 @@
   }
   // from: rectángulo (o elemento) de donde salen. pill: el contador. start → end: saldo antes y después.
   // paint(n): pinta ese saldo en el contador. done(): se llama al terminar (para volver a pintar el saldo real).
+  // Devuelve una función que cancela el vuelo: quita lo que quede en el aire, sin sonido, y deja pintado el saldo final.
   function fly({from,pill,start,end,paint,done=()=>{}}){
     const amount=end-start;
-    if(!(amount>0)||!pill){done();return}
+    if(!(amount>0)||!pill){done();return ()=>{}}
     const origin=from instanceof Element?from.getBoundingClientRect():from,target=pill.getBoundingClientRect();
     const visible=target.width>0&&origin&&origin.width>0;
-    if(!visible||calm()){paint(end);bump(pill,true);clinkSound(4);setTimeout(chimeSound,90);done();return}
+    if(!visible||calm()){paint(end);bump(pill,true);clinkSound(4);setTimeout(chimeSound,90);done();return ()=>{}}
     const count=Math.min(14,Math.max(5,Math.round(Math.sqrt(amount)*2))),a=center(origin),coin=pill.querySelector('.coin');
     const b=center(coin?coin.getBoundingClientRect():target),layer=host();
     paint(start);popSound();
-    let landed=0;
+    let landed=0,stopped=false,unplus=null;const flying=[];
     for(let i=0;i<count;i++){
-      const el=document.createElement('span');el.className='coin coin-fly';el.textContent='≈';layer.append(el);
+      const el=document.createElement('span');el.className='coin coin-fly';el.textContent='≈';layer.append(el);flying.push(el);
       // Estallido: cada moneda sale en una dirección al azar, a 35–80 px del botón.
       const angle=Math.random()*Math.PI*2,reach=35+Math.random()*45,spread={x:a.x+Math.cos(angle)*reach,y:a.y+Math.sin(angle)*reach*.75};
       // Punto de control de la curva: por fuera de la recta, hacia el lado de donde salió, para que el abanico se cierre.
@@ -79,15 +81,19 @@
       frames.sort((x,y)=>x.offset-y.offset);
       let gone=false;
       const arrive=()=>{
-        if(gone)return;gone=true;el.remove();landed++;
+        if(gone||stopped)return;gone=true;el.remove();landed++;
         paint(landed>=count?end:start+Math.round(amount*landed/count));
         bump(pill);clinkSound(landed-1);
-        if(landed>=count){setTimeout(()=>{bump(pill,true);chimeSound();plus(pill,amount)},60);done()}
+        if(landed>=count){setTimeout(()=>{if(stopped)return;bump(pill,true);chimeSound();unplus=plus(pill,amount)},60);done()}
       };
       // Respaldo: si la pestaña pasa a segundo plano, el navegador puede retrasar el fin de la animación; el temporizador
       // asegura que el contador acaba en el saldo real.
       try{el.animate(frames,{duration:total,fill:'forwards'}).onfinish=arrive;setTimeout(arrive,total+250)}catch{arrive()}
     }
+    return ()=>{
+      if(stopped)return;stopped=true;for(const el of flying)el.remove();unplus?.();
+      if(landed<count){paint(end);done()}
+    };
   }
   window.CoinFly={fly};
 })();
