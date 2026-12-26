@@ -48,6 +48,7 @@
   <link rel="stylesheet" href="amigos.css">
   <link rel="stylesheet" href="duel-games.css">
   <link rel="stylesheet" href="faraday.css">
+  <link rel="stylesheet" href="guia.css">
   <script src="round-timer.js" defer></script>
   <script src="categories.js" defer></script>
   <script src="questions.js" defer></script>
@@ -97,6 +98,7 @@
   <script src="ascension.js" defer></script>
   <script src="social.js" defer></script>
   <script src="chat-dock.js" defer></script>
+  <script src="guia.js" defer></script>
   <script type="module" src="avatar3d.js"></script>
   <script type="module" src="archivo-vivo.js"></script>
   <script src="casino-rules.js" defer></script>
@@ -132,6 +134,7 @@
     <main id="inicio" class="home">
       <div class="home-portal">
         <section class="portal-avatar" aria-labelledby="hero-title">
+          <button class="guia-boton" id="guia-boton" type="button" data-open-guia aria-haspopup="dialog" aria-label="Guía"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 2 4.8 13.4h5.9L9.4 22l9.2-12h-6.2z"/></svg>Guía<i aria-hidden="true"></i></button>
           <h1 id="hero-title">Ponle cifra a <em>tu intuición.</em></h1>
           <div class="portal-avatar-scene">
             <!-- Todo cuelga de .portal-stage, la caja cuadrada del avatar: medidas en % de su lado (ver home.css). -->
@@ -404,6 +407,7 @@
       <ul class="menu-list">
         <li><button type="button" class="menu-link" data-tone="yellow" data-open-profile><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="5"/><path d="M9 10.8 6.5 3h4l1.5 4 1.5-4h4L15 10.8"/><path d="M12 12.8v4.4M10 15h4"/></svg></span><span class="menu-text"><b>Avatar, misiones y medallas</b><small>Armario, cofres y logros</small></span><svg class="menu-chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></li>
         <li><button type="button" class="menu-link" data-tone="blue" data-open-market><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12v8h13v-8M10 20v-4.5h4V20"/></svg></span><span class="menu-text"><b>Mercado</b><small>Compra, vende e intercambia</small></span><svg class="menu-chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></li>
+        <li><button type="button" class="menu-link" data-tone="yellow" data-open-guia aria-haspopup="dialog"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13.6 2 4.8 13.4h5.9L9.4 22l9.2-12h-6.2z"/></svg></span><span class="menu-text"><b>Guía</b><small id="guia-menu-nota">Conoce la web, con premios</small></span><svg class="menu-chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></li>
         <li><button type="button" class="menu-link menu-account" data-tone="ink" id="menu-account" data-auth-open aria-haspopup="dialog"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="menu-text"><b id="menu-account-label">Entrar o crear cuenta</b><small id="menu-account-hint">Guarda tu progreso</small></span><svg class="menu-chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></li>
       </ul>
       <h2 class="menu-title" id="menu-archive-title" tabindex="-1">El archivo</h2>

@@ -53,14 +53,28 @@
     }
     return result;
   }
-  // Los gestos de pago que ya usaba quien viene de antes de que costaran (decisión 0147): los que tenía elegidos o en la rueda
-  // y no ha comprado. Solo los que entonces eran gratis: los de la ampliación (wide) nunca lo fueron.
-  const keepable=id=>EMOTES.some(item=>item.id===id&&item.price>0&&!item.wide);
-  function kept(saved){
-    const ids=[...Object.values(normalize(saved?.celebrations)).flatMap(cues=>Object.values(cues)),...favorites(saved?.emotes)],owned=Array.isArray(saved?.owned)?saved.owned:[];
-    return [...new Set(ids)].filter(keepable).map(id=>'emote:'+id).filter(key=>!owned.includes(key));
+  // Lo que ya usaba quien viene de antes de que costara y no ha comprado. Cada paso solo mira lo que dejó de ser gratis en su
+  // decisión (freeUntil en avatar.js) y se calcula una vez (progress.js). Valen piezas y gestos: Avatar.conserved.
+  const chosen=saved=>[...Object.values(normalize(saved?.celebrations)).flatMap(cues=>Object.values(cues)),...favorites(saved?.emotes)].map(id=>'emote:'+id);
+  // Lo que lleva puesto: el look de ahora y, del otro cuerpo, lo que guarda su armario. La piel y el color de pelo de ese otro
+  // no cuentan: al cambiar de cuerpo se llevan los de ahora.
+  function worn(saved){
+    const {Avatar}=window,now=Avatar.normalize(saved?.look),other=now.body==='mujer'?'hombre':'mujer',rest=saved?.closet?.[other];
+    const keys=(look,slots)=>slots.map(slot=>slot+':'+look[slot]),slots=Avatar.SLOTS.map(([slot])=>slot);
+    return [...keys(now,slots),...(rest?keys(Avatar.normalize({...rest,body:other}),slots.filter(slot=>slot!=='skin'&&slot!=='hairColor')):[])];
   }
-  const keepOnly=keys=>[...new Set(Array.isArray(keys)?keys:[])].filter(key=>typeof key==='string'&&key.startsWith('emote:')&&keepable(key.slice(6)));
+  function since(step,keys,saved){
+    const owned=Array.isArray(saved?.owned)?saved.owned:[],priced=key=>{const cut=key.indexOf(':');return window.Avatar.find(key.slice(0,cut),key.slice(cut+1))?.freeUntil===step};
+    return keepOnly(keys.filter(key=>priced(key)&&!owned.includes(key)));
+  }
+  // Paso de la decisión 0147: los siete gestos que tenía elegidos o en la rueda.
+  const kept=saved=>since(147,chosen(saved),saved);
+  // Paso de la decisión 0149: además de los gestos, las piezas que llevaba puestas.
+  const keptBasics=saved=>since(149,[...worn(saved),...chosen(saved)],saved);
+  const keepOnly=keys=>Array.from(window.Avatar.conserved(keys));
+  // Al juntar lo básico de este navegador y de la cuenta se suman las listas, hasta el tope por hueco y cuerpo. Delante van las
+  // de ellas que están puestas en algún progreso de `saves`, así el tope nunca quita una que se lleve; luego, las listas en orden.
+  const joinBasics=(saves,lists)=>{const all=lists.flatMap(list=>Array.isArray(list)?list:[]);return keepOnly([...saves.flatMap(worn).filter(key=>all.includes(key)),...all])};
   const loadout=(settings,mode)=>Object.fromEntries(CUES.map(({id})=>[id,choice(settings,mode,id)]));
 
   // ---- Categorías «Celebraciones» y «Emotes» del armario (progress.js).
@@ -72,19 +86,20 @@
     return CUES.filter(cue=>allowed.includes(cue.id));
   }
   const KINDS=[['celebracion','Alegría'],['baile','Baile'],['decepcion','Chasco'],['neutro','Indiferente']];
-  // La rueda de emotes: los favoritos del jugador (hasta WHEEL_MAX, en su orden) o, si no ha elegido, los ocho de serie y
+  // La rueda de emotes: los favoritos del jugador (hasta WHEEL_MAX, en su orden) o, si no ha elegido, los tres gratis y
   // detrás los que haya conseguido (mine). Las dos caben en las teclas del 1 al 0.
-  const WHEEL=['saludo','puno','giro','bailar','negar','pensar','hombros','suspiro'],WHEEL_MAX=10;
+  const WHEEL=['saludo','salto','encoger'],WHEEL_MAX=10;
   const favorites=raw=>Array.isArray(raw)?[...new Set(raw.filter(id=>typeof id==='string'&&EMOTES.some(item=>item.id===id)))].slice(0,WHEEL_MAX):[];
   function wheel(raw,mine=[]){
     const ids=favorites(raw);
     return (ids.length?ids:[...new Set([...WHEEL,...mine])].slice(0,WHEEL_MAX)).map(id=>{const item=EMOTES.find(one=>one.id===id);return {id,name:item.label,icon:item.icon}});
   }
-  // En cuántos momentos (de todos los modos) sale cada gesto con la selección del jugador: {gesto: n}. Los que salen no se funden.
+  // En cuántos momentos (de todos los modos) ha puesto el jugador cada gesto: {gesto: n}. Los que ha puesto no se funden. Los de
+  // serie no cuentan: el avatar los hace igual aunque se reciclen (decisión 0149).
   function used(settings){
     const count={};
-    for(const [mode] of MODES)for(const {id} of cuesOf(mode)){const {clip}=reaction(settings,mode,id);if(clip)count[clip]=(count[clip]||0)+1}
+    for(const [mode] of MODES)for(const {id} of cuesOf(mode)){const picked=choice(settings,mode,id);if(picked!=='default'&&picked!=='none')count[picked]=(count[picked]||0)+1}
     return count;
   }
-  window.Celebrations={EMOTES,MODES,TIERS,CUES,normalize,tierOf,trendTier,choice,reaction,allowed,kept,keepOnly,loadout,GROUPS,cuesOf,KINDS,WHEEL_MAX,favorites,wheel,used};
+  window.Celebrations={EMOTES,MODES,TIERS,CUES,normalize,tierOf,trendTier,choice,reaction,allowed,kept,keptBasics,keepOnly,joinBasics,loadout,GROUPS,cuesOf,KINDS,WHEEL_MAX,favorites,wheel,used};
 })();

@@ -150,8 +150,10 @@ Registro de decisiones tomadas. Cada una en un archivo numerado `NNNN-titulo-bre
 | [0144](0144-revision-local-y-workspaces.md) | Revisión local y espacios de trabajo en Orca | Aceptada | 2026-12-23 |
 | [0145](0145-jornadas-a-mano-hasta-marzo.md) | Jornadas escritas a mano hasta el 1 de marzo de 2027, con guiños navideños en diciembre; el último día sale de los archivos | Aceptada | 2026-12-25 |
 | [0146](0146-armario-ampliado-y-trajes.md) | Armario ampliado: 380 piezas nuevas, categoría «Trajes» y dibujos que se cargan aparte en `dist/armario/` | Implementada; pendiente de revisar | 2026-12-26 |
-| [0147](0147-gestos-de-pago-y-celebraciones-en-dos-pasos.md) | Los gestos son piezas que se compran o se ganan, y las celebraciones se eligen en dos pasos | Implementada; pendiente de revisar | 2026-12-26 |
+| [0147](0147-gestos-de-pago-y-celebraciones-en-dos-pasos.md) | Los gestos son piezas que se compran o se ganan, y las celebraciones se eligen en dos pasos | Implementada; pendiente de revisar; lo gratis, revisado en [0149](0149-armario-casi-todo-de-pago.md) | 2026-12-26 |
 | [0148](0148-pulido-general-y-tema-electrico.md) | Pulido general de la web (97 detalles) y tema eléctrico de Faraday | Implementada; pendiente de revisar | 2026-12-25 |
+| [0149](0149-armario-casi-todo-de-pago.md) | El armario deja de regalar piezas: gratis solo el aspecto de salida, unas variaciones, piel y pelo básicos y tres gestos; quien ya jugaba conserva lo que usaba | Implementada; pendiente de revisar | 2026-12-26 |
+| [0150](0150-guia-con-recompensas.md) | Guía de la web con recompensas: ocho capítulos cortos que se pueden saltar, 260 ≈ y un cofre Rayo | Implementada; pendiente de revisar | 2026-12-26 |
 
 ## Plantilla
 
