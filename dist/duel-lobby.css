@@ -2,6 +2,9 @@
    de color. Los botones tienen «labio» inferior y se hunden al pulsarlos, como en los juegos de móvil. */
 .lobby-me,.lobby-hero,.lobby-stage,.lobby-modes,.lobby-rules,.lobby-how,.lobby-soon{--lip:0 4px 0 color-mix(in srgb,var(--tile,#000) 62%,#000)}
 
+/* Hasta que se pinta la sala el marco está vacío: sin esto asomaba como una barra azul. */
+.duel-card:has(>.duel-content:empty){visibility:hidden}
+
 /* Perfil compacto: avatar en círculo, apodo, nivel con barra y marcador de victorias, derrotas y racha. */
 .lobby-me{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"avatar info" "avatar record";column-gap:12px;row-gap:4px;align-items:center;text-align:left}
 .lobby-me-avatar{grid-area:avatar;position:relative;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 50% 36%,#fffdf7 0,#efe7d4 70%);box-shadow:0 0 0 3px var(--g-accent)}
@@ -30,13 +33,20 @@
 .lobby-hero,.lobby-stage{--tile:#ff6548;position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:16px;padding:14px 16px 16px;border-radius:26px;background:var(--tile);color:#202630;text-align:center;overflow:hidden;box-shadow:var(--lip)}
 .lobby-hero.is-ranked{--tile:#ffb627}
 .lobby-hero:before,.lobby-stage:before{content:"";position:absolute;inset:auto -20% 46% -20%;height:120px;background:repeating-linear-gradient(-55deg,#ffffff14 0 14px,transparent 14px 28px);pointer-events:none}
-.lobby-vs{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:6px}
+.lobby-vs{--fig:clamp(120px,36vw,190px);position:relative;display:flex;align-items:flex-end;justify-content:center;gap:6px}
 /* El avatar 3D se pinta en un lienzo 2:3 (avatar.css): solo se fija el ancho para no deformarlo. */
-.lobby-vs .duel-figure{flex:none;width:clamp(120px,36vw,190px);margin:-8px 0 -6px}
+/* La silueta del rival ocupa la misma caja que el avatar (así pisan el mismo suelo y el VS queda en medio); las dos se
+   recortan por los lados, donde el lienzo está vacío. */
+.lobby-vs .duel-figure,.lobby-ghost{flex:none;width:var(--fig);margin:-8px calc(var(--fig)*-.12) -6px}
 .lobby-vs-mark{flex:none;align-self:center;margin:0 -2px;position:relative;z-index:1;padding:4px 10px;border-radius:12px;background:#202630;color:#ffdb70;font:800 22px var(--display);letter-spacing:-.03em;transform:rotate(-6deg);box-shadow:0 3px 0 #0008}
-.lobby-ghost{flex:none;display:grid;place-items:center;width:clamp(68px,20vw,120px);aspect-ratio:4/5;margin-bottom:clamp(18px,5vw,26px);border-radius:38px 38px 18px 18px;background:#20263026;color:#20263099;font:800 42px var(--display);border:2.5px dashed #20263055}
+.lobby-ghost,.duel-avatar.ghost{position:relative;isolation:isolate;display:grid;grid-template-rows:72% 1fr;place-items:center;aspect-ratio:2/3}
+.lobby-ghost:before,.duel-avatar.ghost:before{content:"";position:absolute;inset:0;z-index:-1;background:currentColor;opacity:.3;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 150'%3E%3Crect x='19' y='27' width='62' height='60' rx='27'/%3E%3Crect x='31' y='83' width='38' height='38' rx='12'/%3E%3Crect x='22' y='88' width='14' height='28' rx='7'/%3E%3Crect x='64' y='88' width='14' height='28' rx='7'/%3E%3Crect x='33' y='108' width='15' height='38' rx='6'/%3E%3Crect x='52' y='108' width='15' height='38' rx='6'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 150'%3E%3Crect x='19' y='27' width='62' height='60' rx='27'/%3E%3Crect x='31' y='83' width='38' height='38' rx='12'/%3E%3Crect x='22' y='88' width='14' height='28' rx='7'/%3E%3Crect x='64' y='88' width='14' height='28' rx='7'/%3E%3Crect x='33' y='108' width='15' height='38' rx='6'/%3E%3Crect x='52' y='108' width='15' height='38' rx='6'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.lobby-ghost{color:#202630a6;font:800 42px var(--display)}
+.duel-search.is-three .duel-avatar.ghost{max-width:30%}
 .lobby-hero-text h3{margin:0;font:800 24px/1.05 var(--display);letter-spacing:-.03em}
-.lobby-hero-text p{margin:4px auto 0;max-width:30ch;font-size:13px;line-height:1.35;font-weight:600;color:#202630cc}
+/* «Partida rápida · Archivo Vivo», en una línea también en móvil. */
+.lobby-stage[data-tone=violeta] .lobby-hero-text h3{font-size:clamp(18px,5.6vw,24px)}
+.lobby-hero-text p{margin:4px auto 0;max-width:30ch;font-size:13px;line-height:1.35;font-weight:600;color:#202630e6}
 .lobby-play{--tile:#ffdb70;width:100%;border:0;border-radius:18px;padding:16px 20px;background:var(--tile);color:#202630;font:800 22px var(--display);letter-spacing:-.01em;box-shadow:0 5px 0 #c99a1f,0 8px 18px -6px #0006;transition:transform .08s,box-shadow .08s;cursor:pointer}
 .lobby-play:hover{filter:brightness(1.04)}
 .lobby-play:active{transform:translateY(4px);box-shadow:0 1px 0 #c99a1f}
@@ -44,15 +54,15 @@
 /* Los demás modos: fichas de color con su icono, en rejilla de dos. */
 .lobby-modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .lobby-tile,.lobby-option{--tile:#3fc5f0;position:relative;display:grid;justify-items:start;align-content:end;gap:2px;min-height:112px;padding:12px 12px 12px;border:0;border-radius:20px;background:var(--tile);color:#202630;text-align:left;box-shadow:var(--lip);transition:transform .08s,box-shadow .08s;cursor:pointer;overflow:hidden}
-.lobby-tile:active,.lobby-option:active{transform:translateY(4px);box-shadow:0 0 0 transparent}
+.lobby-tile:not([aria-disabled=true]):active,.lobby-option:active{transform:translateY(4px);box-shadow:0 0 0 transparent}
 [data-tone=cian]{--tile:#3fc5f0}[data-tone=violeta]{--tile:#b49bff}[data-tone=verde]{--tile:#2fd67b}[data-tone=mostaza]{--tile:#ffb627}[data-tone=rosa]{--tile:#ff7aa8}
 .lobby-tile-art{display:grid;place-items:center;width:44px;height:44px;margin-bottom:auto;border-radius:14px;background:#ffffff59}
 .lobby-tile-art svg{width:28px;height:28px}
 .lobby-tile b,.lobby-option b{font:800 16px/1.1 var(--display);letter-spacing:-.02em}
-.lobby-tile small,.lobby-option small{font-size:12px;font-weight:600;color:#202630b3}
+.lobby-tile small,.lobby-option small{font-size:12px;font-weight:600;color:#202630e6}
 .lobby-tile-flag{position:absolute;top:12px;right:-30px;padding:3px 34px;background:#202630;color:#ffdb70;font:800 10px var(--display);letter-spacing:.06em;transform:rotate(35deg)}
 .lobby-tile.is-locked{background:color-mix(in srgb,var(--tile) 38%,var(--g-bg));color:var(--g-fg);cursor:not-allowed}
-.lobby-tile.is-locked small{color:var(--g-muted)}
+.lobby-tile.is-locked small{color:inherit}
 .lobby-tile.is-locked .lobby-tile-art{background:#ffffff1f;opacity:.7}
 .lobby-tile-lock{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--g-bg);color:var(--g-fg)}
 .lobby-tile-lock svg{width:15px;height:15px}
@@ -81,8 +91,8 @@
 @keyframes lobby-sheet-in{from{transform:translateY(40px);opacity:0}}
 .lobby-sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .lobby-sheet-head h3{margin:0;font:800 20px var(--display);letter-spacing:-.02em}
-.lobby-sheet-close{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:#fff8ec1f;color:inherit;cursor:pointer}
-.lobby-sheet-close svg{width:16px;height:16px}
+.lobby-sheet-close{position:relative;display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:#fff8ec1f;color:inherit;cursor:pointer}
+.lobby-sheet-close::after{content:"";position:absolute;inset:-4px}
 .lobby-sheet-game{margin:-6px 0 12px;font-size:13px;line-height:1.4;color:var(--g-muted)}
 .lobby-sheet-game b{color:var(--g-fg)}
 .lobby-sheet-options{display:grid;gap:10px}
@@ -94,7 +104,7 @@
 .lobby-join>div{display:flex;gap:10px;align-items:center}
 .lobby-join input{flex:1;min-width:0;border:2px solid var(--g-line);border-radius:14px;background:#0000002e;color:var(--g-fg);font:800 20px var(--display);letter-spacing:.16em;padding:10px 12px;outline:0}
 .lobby-join input:focus{border-color:var(--g-accent)}
-.lobby-join input::placeholder{letter-spacing:.16em;color:#fff8ec55}
+.lobby-join input::placeholder{letter-spacing:.16em;color:#fff8eca6}
 .lobby-join .game-primary{background:#ffdb70;color:#202630;border-color:#ffdb70;padding:13px 20px}
 .lobby-join .form-error{margin:0;min-height:0}
 

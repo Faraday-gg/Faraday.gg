@@ -1,0 +1,150 @@
+{
+  "id": "2026-12-21",
+  "name": "Lunes",
+  "theme": "Noche polar, perezosos y café",
+  "questions": [
+    {
+      "id": "jornada-2026-12-21-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "espacio",
+      "ambito": "mundial",
+      "tag": "Persianas bajadas",
+      "title": "En Nochebuena, ¿cuántos días lleva sin ver el Sol quien vive en el Polo Norte?",
+      "detail": "Hoy es el solsticio de diciembre y en casa de Papá Noel sigue siendo de noche. Cuenta desde la última puesta de Sol hasta el 24 de diciembre.",
+      "unit": "días",
+      "answer": 90,
+      "math": "El Sol se pone hacia el 25 de septiembre. Quedan 5 días de septiembre, 31 de octubre, 30 de noviembre y 24 de diciembre: 90 días.",
+      "referenceExpression": "5 + 31 + 30 + 24",
+      "assumptions": "Fecha aproximada de la última puesta de Sol en los 90° norte. Después hay semanas de crepúsculo antes de la noche cerrada.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Polar night",
+          "url": "https://en.wikipedia.org/wiki/Polar_night",
+          "fact": "En el Polo Norte, la noche polar va del 25 de septiembre al 17 de marzo, aproximadamente."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un solo atardecer al año",
+        "steps": [
+          "En el Polo Norte solo hay un amanecer y un atardecer al año: el Sol se va con el otoño y vuelve con la primavera.",
+          "El otoño empieza a finales de septiembre, así que en Nochebuena han pasado unos tres meses.",
+          "Del 25 de septiembre al 24 de diciembre van 90 días. Y aún faltan casi otros tantos para volver a verlo."
+        ]
+      },
+      "calc": {
+        "intro": "Sumamos los días de cada mes desde que se fue el Sol.",
+        "rows": [
+          {
+            "label": "Septiembre, desde el día 25",
+            "value": "5 días",
+            "source": 1
+          },
+          {
+            "label": "Octubre y noviembre",
+            "value": "+ 61 días"
+          },
+          {
+            "label": "Diciembre, hasta el día 24",
+            "value": "+ 24 días"
+          }
+        ],
+        "result": "Días sin Sol"
+      }
+    },
+    {
+      "id": "jornada-2026-12-21-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "naturaleza",
+      "ambito": "latam",
+      "tag": "Baño semanal",
+      "title": "¿Cuántas veces al año baja del árbol para ir al baño un perezoso de tres dedos?",
+      "detail": "El perezoso es uno de los animales más queridos de Costa Rica y Panamá. Hace todo despacio, también esto.",
+      "unit": "veces",
+      "answer": 52.142857142857146,
+      "math": "Baja más o menos una vez por semana: 365 ÷ 7 = 52 veces al año.",
+      "referenceExpression": "365 ÷ 7",
+      "assumptions": "Es una media: depende de la especie y de lo que coma. Hay estudios que dan un poco más de una semana entre bajadas.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Sloth",
+          "url": "https://en.wikipedia.org/wiki/Sloth",
+          "fact": "Los perezosos de tres dedos bajan al suelo a orinar y defecar una vez por semana, aproximadamente."
+        }
+      ],
+      "reasoning": {
+        "heading": "Una semana de aguante",
+        "steps": [
+          "El perezoso gasta tan poca energía que su digestión puede durar un mes entero.",
+          "Bajar del árbol es peligroso, porque en el suelo lo esperan los jaguares, así que lo hace lo menos posible.",
+          "Una vez por semana son 52 al año. Una persona va al baño más veces en ocho días que un perezoso en doce meses."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos el año entre una bajada y la siguiente.",
+        "rows": [
+          {
+            "label": "Días del año",
+            "value": "365"
+          },
+          {
+            "label": "Días entre bajadas",
+            "value": "÷ 7",
+            "source": 1
+          }
+        ],
+        "result": "Bajadas al año"
+      }
+    },
+    {
+      "id": "jornada-2026-12-21-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "comida",
+      "ambito": "mundial",
+      "tag": "Café en sol mayor",
+      "title": "Beethoven contaba uno a uno los granos de café de su taza. Con una taza cada mañana, ¿cuántos granos contaba al año?",
+      "detail": "Siempre ponía el mismo número exacto de granos, sobre todo si tenía invitados. Un genio con sus manías.",
+      "unit": "granos",
+      "answer": 21900,
+      "math": "Ponía 60 granos por taza. 60 × 365 = 21.900 granos al año.",
+      "referenceExpression": "60 × 365",
+      "assumptions": "La anécdota la cuenta su secretario, Anton Schindler, que no siempre fue fiable. Suponemos una sola taza al día.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Bibliolore · Beethoven's coffee",
+          "url": "https://bibliolore.org/2018/03/22/beethovens-coffee/",
+          "fact": "Según Schindler, Beethoven calculaba sesenta granos por taza y a menudo los contaba."
+        }
+      ],
+      "reasoning": {
+        "heading": "Primero una taza",
+        "steps": [
+          "Una taza de café fuerte lleva unos 8 gramos, y cada grano tostado pesa algo más de una décima de gramo.",
+          "Eso da entre 50 y 80 granos por taza. Beethoven lo tenía claro: ni uno más ni uno menos de 60.",
+          "60 por 365 mañanas son 21.900 granos. A uno por segundo, seis horas al año solo contando."
+        ]
+      },
+      "calc": {
+        "intro": "Multiplicamos los granos de una taza por los días del año.",
+        "rows": [
+          {
+            "label": "Granos por taza",
+            "value": "60",
+            "source": 1
+          },
+          {
+            "label": "Tazas al año",
+            "value": "× 365",
+            "assumed": true
+          }
+        ],
+        "result": "Granos al año"
+      }
+    }
+  ]
+}

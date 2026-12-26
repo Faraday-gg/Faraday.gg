@@ -1,0 +1,173 @@
+{
+  "id": "2027-02-19",
+  "name": "Viernes",
+  "theme": "Dietas, imperios y flores",
+  "questions": [
+    {
+      "id": "jornada-2027-02-19-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cuerpo",
+      "ambito": "mundial",
+      "tag": "Adelgace viajando",
+      "title": "¿Cuántos gramos menos marca la báscula si una persona de 70 kg viaja del Polo Norte al ecuador?",
+      "detail": "Sin dieta, sin gimnasio y sin mentir. Solo hay que cruzar medio hemisferio con la báscula en la maleta.",
+      "unit": "gramos",
+      "answer": 370.2196908055444,
+      "math": "La gravedad baja de 9,832 a 9,780: un 0,53 % menos. El 0,53 % de 70 kg son 370 gramos.",
+      "referenceExpression": "70 × (1 − 9,780 ÷ 9,832) × 1000",
+      "assumptions": "Báscula de muelle o digital ajustada en el polo, las dos veces a nivel del mar. Tu masa no cambia: cambia lo que tira la Tierra de ti.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Gravity of Earth",
+          "url": "https://en.wikipedia.org/wiki/Gravity_of_Earth",
+          "fact": "La gravedad a nivel del mar va de unos 9,780 m/s² en el ecuador a 9,832 en los polos."
+        }
+      ],
+      "reasoning": {
+        "heading": "La Tierra también tiene barriga",
+        "steps": [
+          "El planeta está un poco aplastado: en el ecuador estás 21 kilómetros más lejos del centro.",
+          "Además, al girar, la Tierra te empuja un poquito hacia fuera, como un carrusel.",
+          "La báscula marca 370 gramos menos: lo que pesa una lata de refresco. Que casualmente es lo que te pedirás al llegar."
+        ]
+      },
+      "calc": {
+        "intro": "Vemos cuánto baja la gravedad y lo aplicamos a 70 kg.",
+        "rows": [
+          {
+            "label": "Una persona",
+            "value": "70 kg",
+            "assumed": true
+          },
+          {
+            "label": "Gravedad en el ecuador",
+            "value": "9,780",
+            "source": 1
+          },
+          {
+            "label": "Gravedad en el polo",
+            "value": "÷ 9,832",
+            "source": 1
+          },
+          {
+            "label": "Gramos por kilo",
+            "value": "× 1.000"
+          }
+        ],
+        "result": "Gramos de menos"
+      }
+    },
+    {
+      "id": "jornada-2027-02-19-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cultura",
+      "ambito": "mundial",
+      "tag": "Eso no es una luna",
+      "title": "¿Cuántas Estrellas de la Muerte cabrían, fundidas, dentro de nuestra Luna?",
+      "detail": "La primera, la de «La guerra de las galaxias», medía 160 km de diámetro. A Obi-Wan le pareció una luna, pero era una luna muy pequeña.",
+      "unit": "Estrellas de la Muerte",
+      "answer": 10235.981548828124,
+      "math": "La Luna mide 3.474 km de diámetro: 21,7 veces más. En volumen, 21,7³ = 10.200 veces.",
+      "referenceExpression": "(3474 ÷ 160)^3",
+      "assumptions": "Volúmenes completos, sin huecos. No contamos el agujerito por donde entra el torpedo.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Death Star",
+          "url": "https://en.wikipedia.org/wiki/Death_Star",
+          "fact": "La primera Estrella de la Muerte mide 160 km de diámetro."
+        },
+        {
+          "title": "NASA · Moon Fact Sheet",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+          "fact": "El radio medio de la Luna es de 1.737,4 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "Pequeña, pero con mal carácter",
+        "steps": [
+          "La Luna es unas 22 veces más ancha. La tentación es contestar 22.",
+          "Pero también es 22 veces más alta y 22 más profunda: hay que multiplicar tres veces.",
+          "Caben más de 10.200. El Imperio habría ahorrado mucho comprando una luna usada."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos los diámetros y elevamos al cubo.",
+        "rows": [
+          {
+            "label": "Diámetro de la Luna",
+            "value": "3.474 km",
+            "source": 2
+          },
+          {
+            "label": "Diámetro de la Estrella",
+            "value": "÷ 160 km",
+            "source": 1
+          },
+          {
+            "label": "En las tres direcciones",
+            "value": "21,7 × 21,7 × 21,7"
+          }
+        ],
+        "result": "Estrellas de la Muerte"
+      }
+    },
+    {
+      "id": "jornada-2027-02-19-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "naturaleza",
+      "ambito": "latam",
+      "tag": "Dile algo con flores",
+      "title": "Regalando una especie distinta de orquídea cada día, ¿cuántos años tardarías en regalar todas las que crecen en Colombia?",
+      "detail": "Es el país con más orquídeas del mundo. Una de ellas, la «flor de mayo», es la flor nacional.",
+      "unit": "años",
+      "answer": 11.698630136986301,
+      "math": "4.270 especies a una por día: 4.270 ÷ 365 = 11,7 años.",
+      "referenceExpression": "4270 ÷ 365",
+      "assumptions": "Muchas están protegidas: se miran, se huelen y se dejan donde están.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Ministerio de Ambiente de Colombia · Diversidad de plantas",
+          "url": "https://www.minambiente.gov.co/colombia-segundo-pais-con-mayor-diversidad-de-plantas-del-planeta/",
+          "fact": "Colombia es el país con más especies de orquídeas del mundo: 4.270."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-02-19-3.jpg",
+        "alt": "Flores rosas de la orquídea Cattleya trianae, la flor nacional de Colombia",
+        "credit": "Alejandro Bayer Tamayo from Armenia, Colombia",
+        "url": "https://commons.wikimedia.org/wiki/File:Cattleya_trianae_(14824292213).jpg",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      "reasoning": {
+        "heading": "Doce años de detalles",
+        "steps": [
+          "En una floristería verás tres o cuatro tipos de orquídea. En Colombia hay miles.",
+          "Con una al día, en diez años habrías regalado 3.650.",
+          "Faltaría casi otro par de años: 11,7 en total. Y alguna mide menos que una uña, así que explica bien el regalo."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos las especies entre los días del año.",
+        "rows": [
+          {
+            "label": "Especies de orquídea",
+            "value": "4.270",
+            "source": 1
+          },
+          {
+            "label": "Días del año",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Años de regalos"
+      }
+    }
+  ]
+}

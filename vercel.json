@@ -6,12 +6,16 @@
   "regions": ["fra1"],
   "rewrites": [
     { "source": "/daily-content.js", "destination": "/api?route=daily-content.js" },
+    { "source": "/ads.txt", "destination": "/api?route=ads.txt" },
     { "source": "/api/auth/:accion", "destination": "/api?route=auth/:accion" },
     { "source": "/api/:route", "destination": "/api?route=:route" }
   ],
   "functions": {
-    "api/index.mjs": { "includeFiles": "{dist/questions.json,dist/categories.js,dist/avatar.js,dist/chests.js,content/banco-base.json,content/ascension.json,content/tendencias*.json,content/archivo/*.json}", "maxDuration": 300 }
+    "api/index.mjs": { "includeFiles": "{dist/questions.json,dist/categories.js,dist/avatar.js,dist/chests.js,content/banco-base.json,content/ascension.json,content/tendencias*.json,content/archivo/*.json,content/jornadas/*.json}", "maxDuration": 300 }
   },
+  "headers": [
+    { "source": "/fonts/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+  ],
   "crons": [
     { "path": "/api/generar-dia", "schedule": "30 23 * * *" }
   ]

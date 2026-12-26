@@ -1,0 +1,180 @@
+{
+  "id": "2027-01-29",
+  "name": "Viernes",
+  "theme": "Cuerdas, islas y un mar de sal",
+  "questions": [
+    {
+      "id": "jornada-2027-01-29-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cultura",
+      "ambito": "mundial",
+      "tag": "La tensión se nota",
+      "title": "¿Cuántos autos de tonelada y media podrían colgar de las cuerdas de un piano de cola?",
+      "detail": "Un piano de concierto tiene más de 200 cuerdas, y cada una está muy, muy tensa. Por eso lleva dentro una pieza enorme de hierro.",
+      "unit": "autos",
+      "answer": 13.612,
+      "math": "Las cuerdas suman una tensión de 20.418 kg. Entre 1.500 kg por auto: 13,6 autos.",
+      "referenceExpression": "20418 ÷ 1500",
+      "assumptions": "Sumamos la tensión de todas las cuerdas a la vez, en un piano Steinway modelo D bien afinado.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Steinway & Sons · Model D",
+          "url": "https://www.steinway.com/pianos/steinway/grand/model-d",
+          "fact": "La tensión total de las cuerdas del Modelo D es de 20.418 kg."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un instrumento de mucha fuerza",
+        "steps": [
+          "Cada cuerda aguanta una tensión de unos 85 kilos: como si colgara de ella una persona.",
+          "Con más de 200 cuerdas, el total pasa de los 17.000 kilos.",
+          "Son 20.418: casi 14 autos. Normal que el piano desafine de vez en cuando."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos la tensión total entre el peso de un auto.",
+        "rows": [
+          {
+            "label": "Tensión de las cuerdas",
+            "value": "20.418 kg",
+            "source": 1
+          },
+          {
+            "label": "Un auto",
+            "value": "÷ 1.500 kg",
+            "assumed": true
+          }
+        ],
+        "result": "Autos colgados"
+      }
+    },
+    {
+      "id": "jornada-2027-01-29-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "transporte",
+      "ambito": "mundial",
+      "tag": "¿Ya hemos llegado?",
+      "title": "¿Cuántas veces cabe el vuelo de línea más corto del mundo en el que va de Singapur a Nueva York?",
+      "detail": "El corto une dos islas de Escocia, Westray y Papa Westray. No hay servicio de bebidas: no da tiempo ni a abrocharse el cinturón.",
+      "unit": "veces",
+      "answer": 5684.814814814815,
+      "math": "De Singapur a Nueva York hay 15.349 km. Entre las islas, 2,7 km. 15.349 ÷ 2,7 = 5.685 veces.",
+      "referenceExpression": "15349 ÷ 2,7",
+      "assumptions": "Comparamos distancias en línea recta. El viaje largo dura más de 18 horas; el corto, un minuto y medio.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Longest flights",
+          "url": "https://en.wikipedia.org/wiki/Longest_flights",
+          "fact": "El vuelo de Singapore Airlines entre Singapur y Nueva York-JFK cubre 15.349 km."
+        },
+        {
+          "title": "Wikipedia · Westray to Papa Westray flight",
+          "url": "https://en.wikipedia.org/wiki/Westray_to_Papa_Westray_flight",
+          "fact": "Es el vuelo de línea más corto del mundo: 2,7 km y un minuto y medio."
+        }
+      ],
+      "reasoning": {
+        "heading": "De un salto a media vuelta al mundo",
+        "steps": [
+          "2,7 kilómetros se caminan en media hora. El avión los hace en un minuto con buen viento.",
+          "El vuelo largo recorre más de 15.000, casi media vuelta a la Tierra.",
+          "Cabe 5.685 veces. Haciendo la ida y la vuelta cada día, igualarlo llevaría casi ocho años."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos el viaje largo entre el corto.",
+        "rows": [
+          {
+            "label": "De Singapur a Nueva York",
+            "value": "15.349 km",
+            "source": 1
+          },
+          {
+            "label": "De Westray a Papa Westray",
+            "value": "÷ 2,7 km",
+            "source": 2
+          }
+        ],
+        "result": "Veces que cabe"
+      }
+    },
+    {
+      "id": "jornada-2027-01-29-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "comida",
+      "ambito": "latam",
+      "tag": "Pásame la sal",
+      "title": "¿Cuántos años duraría la sal del salar de Uyuni si toda la humanidad la usara para comer?",
+      "detail": "Está en Bolivia, a más de 3.600 metros de altura, y es el mayor desierto de sal del mundo. Hay hasta hoteles hechos de sal: prohibido lamer las paredes.",
+      "unit": "años",
+      "answer": 303.1342297606087,
+      "math": "La humanidad come unos 11 g de sal por persona al día: 33 millones de toneladas al año. 10.000 millones ÷ 33 millones = 303 años.",
+      "referenceExpression": "10000000000 ÷ (0,000011 × 8216360214 × 365)",
+      "assumptions": "11 gramos es la media mundial, más del doble de lo que recomiendan los médicos. Población de 2025.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Salar de Uyuni",
+          "url": "https://en.wikipedia.org/wiki/Salar_de_Uyuni",
+          "fact": "Se calcula que contiene 10.000 millones de toneladas de sal."
+        },
+        {
+          "title": "OMS · Reducción de la ingesta de sodio",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/sodium-reduction",
+          "fact": "La media mundial de los adultos equivale a unos 11 gramos de sal al día; se recomienda menos de 5."
+        },
+        {
+          "title": "Banco Mundial · Población mundial",
+          "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+          "fact": "En 2025 había en el mundo unos 8.216 millones de personas."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-01-29-3.jpg",
+        "alt": "El salar de Uyuni: una llanura blanca cubierta de hexágonos de sal hasta el horizonte",
+        "credit": "PsamatheM",
+        "url": "https://commons.wikimedia.org/wiki/File:03-Salar_de_Uyuni-nX-11.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "reasoning": {
+        "heading": "Un salero para tres siglos",
+        "steps": [
+          "Una persona come unos 4 kilos de sal al año, mucho más de lo que cree.",
+          "Multiplicado por 8.200 millones de personas son 33 millones de toneladas anuales.",
+          "Las 10.000 de millones del salar durarían 303 años. Con la dosis que aconsejan los médicos, más de 600."
+        ]
+      },
+      "calc": {
+        "intro": "Calculamos la sal de un año y vemos cuántos años caben.",
+        "rows": [
+          {
+            "label": "Sal del salar",
+            "value": "10.000 millones de t",
+            "source": 1
+          },
+          {
+            "label": "Sal por persona y día",
+            "value": "÷ 0,000011 t",
+            "source": 2
+          },
+          {
+            "label": "Habitantes del mundo",
+            "value": "÷ 8.216 millones",
+            "source": 3
+          },
+          {
+            "label": "Días del año",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Años de sal"
+      }
+    }
+  ]
+}

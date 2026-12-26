@@ -1,0 +1,175 @@
+{
+  "id": "2027-01-12",
+  "name": "Martes",
+  "theme": "Relámpagos, bibliotecas y un lago",
+  "questions": [
+    {
+      "id": "jornada-2027-01-12-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "naturaleza",
+      "ambito": "latam",
+      "tag": "Noche sin linterna",
+      "title": "¿Cuántos relámpagos caen en una sola noche de tormenta sobre el Catatumbo, en Venezuela?",
+      "detail": "Donde este río llega al lago de Maracaibo hay tormenta casi la mitad de las noches del año. Los marinos lo usaban como faro.",
+      "unit": "relámpagos",
+      "answer": 15120,
+      "math": "De 16 a 40 relámpagos por minuto, unos 28 de media, durante 9 horas: 28 × 60 × 9 = 15.120.",
+      "referenceExpression": "28 × 60 × 9",
+      "assumptions": "Usamos el centro del rango. Hay noches más tranquilas y temporadas en las que la tormenta casi desaparece.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Catatumbo lightning",
+          "url": "https://en.wikipedia.org/wiki/Catatumbo_lightning",
+          "fact": "El fenómeno dura unas nueve horas por noche, con entre 16 y 40 relámpagos por minuto."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-01-12-1.jpg",
+        "alt": "Un relámpago ramificado cruza el cielo nocturno sobre el Catatumbo",
+        "credit": "Fernando Flores from Caracas, Venezuela",
+        "url": "https://commons.wikimedia.org/wiki/File:Catatumbo_Lightning_-_Rayo_del_Catatumbo_(22668686290).jpg",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      "reasoning": {
+        "heading": "Una lámpara que parpadea",
+        "steps": [
+          "Medio relámpago por segundo es casi como tener una luz estropeada en el cielo.",
+          "A unos 30 por minuto, en una hora son 1.800.",
+          "Las nueve horas suman 15.120 relámpagos. Contar ovejas allí es imposible: te las ilumina."
+        ]
+      },
+      "calc": {
+        "intro": "Multiplicamos los relámpagos por los minutos de una noche.",
+        "rows": [
+          {
+            "label": "Relámpagos por minuto",
+            "value": "28",
+            "source": 1
+          },
+          {
+            "label": "Minutos de una hora",
+            "value": "× 60"
+          },
+          {
+            "label": "Horas de tormenta",
+            "value": "× 9",
+            "source": 1
+          }
+        ],
+        "result": "Relámpagos por noche"
+      }
+    },
+    {
+      "id": "jornada-2027-01-12-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cultura",
+      "ambito": "latam",
+      "tag": "Una sala de Babel",
+      "title": "Leyendo un libro por semana, ¿cuántos años tardarías en terminar una sola sala de la biblioteca de Babel de Borges?",
+      "detail": "En el cuento del escritor argentino hay salas infinitas. Cada una tiene cuatro muros con cinco anaqueles de 32 libros. Casi ninguno se entiende.",
+      "unit": "años",
+      "answer": 12.307692307692308,
+      "math": "4 muros × 5 anaqueles × 32 libros = 640 libros. A 52 por año: 12,3 años.",
+      "referenceExpression": "4 × 5 × 32 ÷ 52",
+      "assumptions": "Usamos las medidas de la versión definitiva del cuento. El reto de leer un libro sin sentido por semana es cosa nuestra.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Ciudad Seva · «La biblioteca de Babel», de Jorge Luis Borges",
+          "url": "https://ciudadseva.com/texto/la-biblioteca-de-babel/",
+          "fact": "A cada uno de los muros corresponden cinco anaqueles, y cada anaquel encierra treinta y dos libros de formato uniforme."
+        }
+      ],
+      "reasoning": {
+        "heading": "Una gota del infinito",
+        "steps": [
+          "Borges describe la sala con detalle de arquitecto: veinte anaqueles en total, 32 libros en cada uno.",
+          "Son 640 libros. Con 50 al año, en diez años llevarías 500.",
+          "La sala entera pide 12,3 años. Y la biblioteca tiene más salas que átomos hay en el universo."
+        ]
+      },
+      "calc": {
+        "intro": "Contamos los libros de la sala y los repartimos por semanas.",
+        "rows": [
+          {
+            "label": "Muros con libros",
+            "value": "4",
+            "source": 1
+          },
+          {
+            "label": "Anaqueles por muro",
+            "value": "× 5",
+            "source": 1
+          },
+          {
+            "label": "Libros por anaquel",
+            "value": "× 32",
+            "source": 1
+          },
+          {
+            "label": "Semanas del año",
+            "value": "÷ 52",
+            "assumed": true
+          }
+        ],
+        "result": "Años por sala"
+      }
+    },
+    {
+      "id": "jornada-2027-01-12-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "historia",
+      "ambito": "latam",
+      "tag": "Universidad con solera",
+      "title": "Cuando los mexicas fundaron Tenochtitlan, ¿cuántos años llevaban dando clase en la Universidad de Oxford?",
+      "detail": "Solemos imaginar a los aztecas como un pueblo antiquísimo y Oxford como algo casi moderno. Pues prepárate.",
+      "unit": "años",
+      "answer": 229,
+      "math": "Tenochtitlan se fundó en 1325. En Oxford ya se enseñaba en 1096. 1325 − 1096 = 229 años.",
+      "referenceExpression": "1325 − 1096",
+      "assumptions": "1325 es la fecha tradicional de la fundación. 1096 es la primera fecha con pruebas de enseñanza en Oxford.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Tenochtitlan",
+          "url": "https://en.wikipedia.org/wiki/Tenochtitlan",
+          "fact": "La ciudad se fundó hacia el 13 de marzo de 1325."
+        },
+        {
+          "title": "Wikipedia · University of Oxford",
+          "url": "https://en.wikipedia.org/wiki/University_of_Oxford",
+          "fact": "Hay pruebas de que se enseñaba en Oxford ya en 1096."
+        }
+      ],
+      "reasoning": {
+        "heading": "La historia no va en fila",
+        "steps": [
+          "Tenochtitlan, la capital azteca, es de comienzos del siglo XIV: la Edad Media en Europa.",
+          "Oxford es de finales del siglo XI, así que la diferencia tiene que ser de unos dos siglos.",
+          "229 años exactos. Cuando el águila se posó en el nopal, en Inglaterra ya había alumnos copiando en los exámenes."
+        ]
+      },
+      "calc": {
+        "intro": "Restamos las dos fechas.",
+        "rows": [
+          {
+            "label": "Fundación de Tenochtitlan",
+            "value": "1325",
+            "source": 1
+          },
+          {
+            "label": "Primeras clases en Oxford",
+            "value": "− 1096",
+            "source": 2
+          }
+        ],
+        "result": "Años de ventaja"
+      }
+    }
+  ]
+}

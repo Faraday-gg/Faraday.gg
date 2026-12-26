@@ -1,6 +1,6 @@
 # 0089. Merge automático de PR comprobadas hacia preprod
 
-- **Estado:** aceptada
+- **Estado:** sustituida por [0144](0144-revision-local-y-workspaces.md)
 - **Fecha:** 2026-11-17
 - **Quién:** Álvaro, con Codex
 

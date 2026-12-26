@@ -1,0 +1,161 @@
+{
+  "id": "2027-01-22",
+  "name": "Viernes",
+  "theme": "Países finos, fantasmas y albóndigas",
+  "questions": [
+    {
+      "id": "jornada-2027-01-22-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "lugares",
+      "ambito": "latam",
+      "tag": "País espagueti",
+      "title": "¿Cuántas veces más largo que ancho es Chile?",
+      "detail": "Va desde el desierto más seco del mundo hasta los hielos del sur sin engordar por el camino. Usa el ancho medio.",
+      "unit": "veces",
+      "answer": 24.114339070654488,
+      "math": "Chile mide 4.270 km de largo. Su superficie, 756.102 km², entre ese largo da un ancho medio de 177 km. 4.270 ÷ 177 = 24.",
+      "referenceExpression": "4270 ÷ (756102 ÷ 4270)",
+      "assumptions": "El ancho real va de 90 a 445 km. No contamos la isla de Pascua ni el territorio que reclama en la Antártida.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Chile",
+          "url": "https://es.wikipedia.org/wiki/Chile",
+          "fact": "La franja continental mide 4.270 km de largo, entre 90 y 445 km de ancho, y el país ocupa 756.102 km²."
+        }
+      ],
+      "reasoning": {
+        "heading": "El ancho escondido en la superficie",
+        "steps": [
+          "De norte a sur, Chile mide más que el viaje de Lisboa a Moscú.",
+          "Si repartes su superficie por todo ese largo, queda una cinta de unos 177 kilómetros.",
+          "Es 24 veces más largo que ancho. Un espagueti tiene peores proporciones, pero no mejores vistas."
+        ]
+      },
+      "calc": {
+        "intro": "Sacamos el ancho medio y comparamos.",
+        "rows": [
+          {
+            "label": "Largo de Chile",
+            "value": "4.270 km",
+            "source": 1
+          },
+          {
+            "label": "Superficie",
+            "value": "756.102 km²",
+            "source": 1
+          },
+          {
+            "label": "Ancho medio",
+            "value": "÷ 177 km"
+          }
+        ],
+        "result": "Veces más largo"
+      }
+    },
+    {
+      "id": "jornada-2027-01-22-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "tecnologia",
+      "ambito": "mundial",
+      "tag": "Dieta de puntitos",
+      "title": "¿Cuántos puntitos se come Pac-Man en una partida perfecta, hasta que el juego se rompe?",
+      "detail": "Son 255 laberintos completos. En el 256, media pantalla se llena de letras raras porque nadie pensó que alguien llegaría tan lejos.",
+      "unit": "puntitos",
+      "answer": 62220,
+      "math": "Cada laberinto tiene 244 puntos. 244 × 255 = 62.220.",
+      "referenceExpression": "244 × 255",
+      "assumptions": "Contamos los 240 puntos pequeños y las 4 pastillas grandes de cada nivel, sin frutas ni fantasmas.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "The Pac-Man Dossier",
+          "url": "https://pacman.holenet.info/",
+          "fact": "Cada laberinto tiene 244 puntos: 240 pequeños y 4 grandes; hay que comerlos todos para pasar de nivel."
+        },
+        {
+          "title": "Wikipedia · Pac-Man",
+          "url": "https://en.wikipedia.org/wiki/Pac-Man",
+          "fact": "Un error de programación estropea el nivel 256 y hace imposible terminarlo."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un empacho de seis horas",
+        "steps": [
+          "El laberinto es siempre el mismo, así que en cada nivel hay los mismos 244 puntos.",
+          "250 niveles por 244 puntos ya son 61.000.",
+          "Con los 255 que se pueden terminar salen 62.220. El primero que lo logró, en 1999, tardó unas seis horas."
+        ]
+      },
+      "calc": {
+        "intro": "Multiplicamos los puntos de un laberinto por los niveles.",
+        "rows": [
+          {
+            "label": "Puntos por laberinto",
+            "value": "244",
+            "source": 1
+          },
+          {
+            "label": "Niveles completos",
+            "value": "× 255",
+            "source": 2
+          }
+        ],
+        "result": "Puntitos comidos"
+      }
+    },
+    {
+      "id": "jornada-2027-01-22-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "comida",
+      "ambito": "mundial",
+      "tag": "Atajo por las albóndigas",
+      "title": "En los diez minutos que tardas en encontrar la salida de IKEA, ¿cuántas albóndigas vende la marca en todo el mundo?",
+      "detail": "Nadie va solo a mirar. Y nadie sale solo con lo que venía a comprar.",
+      "unit": "albóndigas",
+      "answer": 19025.875190258754,
+      "math": "Mil millones al año son 1.903 por minuto. En diez minutos: unas 19.000.",
+      "referenceExpression": "1000000000 ÷ 525600 × 10",
+      "assumptions": "Es la cifra que publicó la empresa en 2019. Repartimos las ventas por igual en todos los minutos del año.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Ingka Group · Plenty of food for thought at IKEA",
+          "url": "https://www.ingka.com/newsroom/plenty-of-food-for-thought-at-ikea/",
+          "fact": "Cada año se venden y sirven mil millones de albóndigas en las tiendas IKEA de todo el mundo."
+        }
+      ],
+      "reasoning": {
+        "heading": "Mil millones de bolitas",
+        "steps": [
+          "Mil millones al año son casi 3 millones al día.",
+          "Entre los 1.440 minutos de un día, salen unas 1.900 por minuto.",
+          "En diez minutos, 19.000. Y tú sigues en la sección de cortinas, por tercera vez."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos de un año a un minuto, y de ahí a diez.",
+        "rows": [
+          {
+            "label": "Albóndigas al año",
+            "value": "1.000.000.000",
+            "source": 1
+          },
+          {
+            "label": "Minutos de un año",
+            "value": "÷ 525.600"
+          },
+          {
+            "label": "Minutos perdidos",
+            "value": "× 10",
+            "assumed": true
+          }
+        ],
+        "result": "Albóndigas vendidas"
+      }
+    }
+  ]
+}

@@ -32,7 +32,7 @@ Los contextos existentes son `daily`, `trends`, `duel`, `duel3`, `ranked`, `prac
 | Ascensión | Una edición diaria competitiva; prácticas después de completarla: una por anuncio simulado (primero de 15 s, siguientes de 60 s) sin límite diario, o sin anuncios con Plus; reanudación gratuita | Resumen terminado de la diaria y de cada práctica, contexto `ascension` registrado por `dist/ascension.js` | Ventaja real: prácticas sin anuncios. La acción gratuita «Ver anuncio de prueba y jugar» permanece visible para cuentas gratuitas, con duración confirmada por API. La suscripción y el tiempo de desbloqueo se comprueban en el servidor. Ver [0100](decisiones/0100-ascension-anuncios-y-curva.md). |
 | Archivo Vivo | Una partida inicial de tres fotos por día de Madrid y partidas extra de tres fotos mediante el anuncio simulado común o sin anuncios con Plus. La partida en curso se puede retomar al cambiar de día. | Resumen, contexto `archivo-vivo` registrado por `dist/archivo-vivo.js` | El servidor valida el recibo y conserva la ronda. El primer anuncio del día dura 15 s y los siguientes 60 s. El contador es independiente. |
 
-La acción común abre `Progress.openPlan({mode})`. Antes emite `faraday:before-plan`, cancelable: el juego puede cerrar o suspender su contenedor, o impedir la apertura si hay una ronda en marcha. Traza cierra su diálogo y los duelos cierran únicamente portal o resumen. Ascensión solo permite abrir el plan desde el resumen terminado: cierra su diálogo antes de mostrar el perfil y bloquea la navegación durante las demás fases o peticiones. La navegación nunca debe abandonar una partida al pulsar una oferta.
+La acción común abre `Progress.openPlan({mode})`, que muestra la página de Plus a pantalla completa con el titular de esa modalidad y los dos planes, mensual y anual ([decisión 0139](decisiones/0139-plus-mensual-y-anual.md)). Antes emite `faraday:before-plan`, cancelable: el juego puede cerrar o suspender su contenedor, o impedir la apertura si hay una ronda en marcha. Traza cierra su diálogo y los duelos cierran únicamente portal o resumen. Ascensión solo permite abrir el plan desde el resumen terminado: cierra su diálogo antes de mostrar el perfil y bloquea la navegación durante las demás fases o peticiones. La navegación nunca debe abandonar una partida al pulsar una oferta.
 
 ## Continuación con anuncios
 
@@ -53,6 +53,19 @@ Antes hay que registrar el modo en `lib/continuaciones.mjs` y en las etiquetas d
 Las variantes de duelo comparten cinco partidas base y los créditos de sus anuncios, con contadores de duración independientes. El reto diario ofrece prácticas de tres preguntas después de terminar la oficial; no repite su resultado ni paga premios adicionales. Plus evita los anuncios. El archivo sigue libre. Por petición expresa de Álvaro, Ascensión añade esta continuación común después de su diaria; su contador y recibos viven en el JSON privado existente de la modalidad ([0100](decisiones/0100-ascension-anuncios-y-curva.md)). Nunca copies temporizadores o contadores por juego ni uses el contador del navegador como prueba de recompensa real.
 
 Prueba siempre primer anuncio, siguiente largo, cancelación, reintento sin duplicado, recarga y continuación, cambio de cuenta, cambio de día y acceso Plus. Ejecuta `node tests/anuncios.test.mjs`, `node tests/continuaciones.test.mjs` y las pruebas del modo. [Decisión 0099](decisiones/0099-anuncios-para-continuar.md).
+
+## Anuncios laterales
+
+Las dos columnas de anuncios a los lados del juego (`dist/side-ads.js`, [decisión 0143](decisiones/0143-anuncios-laterales.md)) son ajenas a las modalidades. No son una continuación, no dan recompensa y no cuentan para ningún cupo. Solo salen en escritorio ancho y nunca en las vistas inmersivas ni durante un duelo en curso. Los suscriptores Plus no las ven.
+
+Una modalidad nueva no añade anuncios dentro de sus rondas ni junto a sus controles. Si tiene una vista inmersiva o a pantalla completa, debe quedar fuera de las columnas igual que el casino, Ascensión, Archivo Vivo y Traza: revisa cómo lo decide `dist/side-ads.js` y compruébalo en escritorio ancho.
+
+## Pantallas nuevas
+
+Una pantalla que ocupa toda la ventana entra con el mismo movimiento que las demás y para lo que hay debajo ([decisión 0148](decisiones/0148-pulido-general-y-tema-electrico.md)):
+
+- Añádela a la regla de `screen-in` en `dist/styles.css`.
+- Si no es un `<dialog>`, añádela también a `LAYERS` en `dist/home-cover.js`. Sin eso, el avatar de la portada se sigue dibujando debajo sin que nadie lo vea.
 
 ## Estados que comprobar
 

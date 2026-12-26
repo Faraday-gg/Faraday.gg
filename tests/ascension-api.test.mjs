@@ -70,7 +70,7 @@ try{
     post({action:'empezar',date:day,game:0,round:0,deadline:clock+1e9},{cookie:guestCookie}),
     post({action:'empezar',date:day,game:0,round:0},{cookie:guestCookie})
   ]);
-  assert.equal(left.status,200);assert.equal(right.status,200);assert.equal(left.body.deadline,clock+25000);assert.equal(right.body.deadline,left.body.deadline);
+  assert.equal(left.status,200);assert.equal(right.status,200);assert.equal(left.body.deadline,clock+45000);assert.equal(right.body.deadline,left.body.deadline);
   assert(!('answers' in left.body.current));assert(!('sources' in left.body.current));assert(!JSON.stringify(left.body).includes('Respuesta de cumbre'));
   const invalid=await post({action:'responder',date:day,game:0,round:0,answer:'Texto personal que no pertenece al banco'},{cookie:guestCookie});
   assert.equal(invalid.status,422);assert.equal(invalid.body.deadline,left.body.deadline);assert.equal(invalid.body.results.length,0);

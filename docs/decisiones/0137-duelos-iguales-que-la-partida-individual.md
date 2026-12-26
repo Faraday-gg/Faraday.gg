@@ -27,5 +27,6 @@ El duelo usa las mismas piezas que la partida individual. Lo propio del duelo (m
 ## Consecuencias
 
 - Una mejora en `tendencias-tablero.js`, `ascension-flight.js` o el visor de `archivo-vivo.js` llega sola a los duelos. Se ha comprobado con el vuelo nuevo en pixel art (`feat/ascension-vuelo-parallax`, aún sin subir): funciona en el duelo sin tocar nada.
+  - *Actualización del 2026-12-01:* ese vuelo ya está en `preprod` ([decisión 0136](0136-ascension-pixel-art-y-variedad.md), PR #198) y se ha vuelto a comprobar en un duelo de práctica: el paisaje en pixel art, el piloto y el vuelo hasta la nueva altura se ven igual que en la partida individual.
 - Se mantienen las rondas de cada duelo (7 en Ascensión y 5 en Traza y en Archivo Vivo; la partida individual tiene 3 gráficas y 3 fotos) y sus tiempos ([0127](0127-tiempo-limite-en-todos-los-modos.md)).
 - Desaparecen el deslizador de año y la línea recta «sin arrastrar» de Traza, que solo existían en el duelo. Para escribir valores sin arrastrar queda el editor por periodo de la partida individual.

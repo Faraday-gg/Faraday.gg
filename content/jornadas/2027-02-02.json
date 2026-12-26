@@ -1,0 +1,175 @@
+{
+  "id": "2027-02-02",
+  "name": "Martes",
+  "theme": "Montañas, marmotas y caballos",
+  "questions": [
+    {
+      "id": "jornada-2027-02-02-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "lugares",
+      "ambito": "espana",
+      "tag": "Lo que esconde el mar",
+      "title": "¿Cuántos rascacielos Empire State apilados igualarían al Teide, medido desde el fondo del océano?",
+      "detail": "El volcán de Tenerife asoma 3.715 metros sobre el mar, pero la mitad de la montaña está bajo el agua. Es un iceberg de roca.",
+      "unit": "rascacielos",
+      "answer": 16.93002257336343,
+      "math": "El Teide se levanta 7.500 m desde el fondo del Atlántico. Entre 443 m por rascacielos: 16,9.",
+      "referenceExpression": "7500 ÷ 443",
+      "assumptions": "Contamos el Empire State hasta la punta de la antena.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Teide",
+          "url": "https://en.wikipedia.org/wiki/Teide",
+          "fact": "Se alza unos 7.500 metros desde el fondo del océano, lo que lo hace el tercer volcán más alto del mundo."
+        },
+        {
+          "title": "Empire State Building · Facts & figures",
+          "url": "https://esbnyc.com/about/facts-figures",
+          "fact": "Mide 443 metros contando la antena."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-02-02-1.jpg",
+        "alt": "El Teide con algo de nieve en la cumbre, rodeado de un paisaje volcánico",
+        "credit": "Photograph by Mike Peel (www.mikepeel.net).",
+        "url": "https://commons.wikimedia.org/wiki/File:At_Tenerife_2022_012.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "reasoning": {
+        "heading": "La mitad que nadie sube",
+        "steps": [
+          "Desde la playa parece una montaña de 3.700 metros. Falta contar lo que hay debajo del agua.",
+          "Desde la base son 7.500 metros, casi el doble.",
+          "Son 16,9 rascacielos. King Kong habría pedido el teleférico."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos la montaña entera entre un edificio.",
+        "rows": [
+          {
+            "label": "El Teide desde el fondo",
+            "value": "7.500 m",
+            "source": 1
+          },
+          {
+            "label": "Empire State con antena",
+            "value": "÷ 443 m",
+            "source": 2
+          }
+        ],
+        "result": "Rascacielos apilados"
+      }
+    },
+    {
+      "id": "jornada-2027-02-02-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cultura",
+      "ambito": "mundial",
+      "tag": "Otra vez la misma canción",
+      "title": "Si Bill Murray pasó diez años atrapado en el Día de la Marmota y oyó cada mañana la canción completa del despertador, ¿cuántas horas la escuchó?",
+      "detail": "En «Hechizo del tiempo», o «Atrapado en el tiempo», siempre suena «I Got You Babe» a las seis en punto. Dura 3 minutos y 11 segundos.",
+      "unit": "horas",
+      "answer": 193.78541666666666,
+      "math": "10 años son 3.652 mañanas. Por 191 segundos y entre 3.600: 194 horas.",
+      "referenceExpression": "10 × 365,25 × 191 ÷ 3600",
+      "assumptions": "La película no dice cuánto dura el encierro. Diez años es lo que calculó una vez el director, que luego dudó y dio cifras mayores.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Groundhog Day (película)",
+          "url": "https://en.wikipedia.org/wiki/Groundhog_Day_(film)",
+          "fact": "El director, Harold Ramis, dijo una vez que la historia duraba unos diez años."
+        },
+        {
+          "title": "Wikipedia · I Got You Babe",
+          "url": "https://en.wikipedia.org/wiki/I_Got_You_Babe",
+          "fact": "La canción de Sonny y Cher dura 3 minutos y 11 segundos."
+        }
+      ],
+      "reasoning": {
+        "heading": "Sonny y Cher sin descanso",
+        "steps": [
+          "Hoy es el Día de la Marmota en Estados Unidos, así que el despertador vuelve a sonar.",
+          "Tres minutos cada mañana no es nada. Pero diez años tienen 3.652 mañanas.",
+          "Suman 194 horas: ocho días enteros de la misma canción. Se entiende lo de tirar la radio."
+        ]
+      },
+      "calc": {
+        "intro": "Multiplicamos las mañanas por lo que dura la canción.",
+        "rows": [
+          {
+            "label": "Mañanas en diez años",
+            "value": "3.652,5",
+            "source": 1
+          },
+          {
+            "label": "Duración de la canción",
+            "value": "× 191 s",
+            "source": 2
+          },
+          {
+            "label": "Segundos por hora",
+            "value": "÷ 3.600"
+          }
+        ],
+        "result": "Horas de canción"
+      }
+    },
+    {
+      "id": "jornada-2027-02-02-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "transporte",
+      "ambito": "mundial",
+      "tag": "Caballos de verdad",
+      "title": "¿A cuántos caballos de carne y hueso, dándolo todo, equivale el motor de 1.500 caballos de un Bugatti Chiron?",
+      "detail": "Te va a sorprender: un caballo de verdad tiene bastante más de un caballo de potencia cuando pega un tirón.",
+      "unit": "caballos",
+      "answer": 99.33774834437087,
+      "math": "Un caballo llega a unos 15,1 caballos de potencia en un esfuerzo corto. 1.500 ÷ 15,1 = 99.",
+      "referenceExpression": "1500 ÷ 15,1",
+      "assumptions": "Es la potencia máxima, que solo aguanta unos segundos. Trabajando todo el día, un caballo da más o menos uno.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Horsepower",
+          "url": "https://en.wikipedia.org/wiki/Horsepower",
+          "fact": "La potencia máxima medida a un caballo durante unos segundos es de 14,88 hp, unos 15,1 caballos métricos."
+        },
+        {
+          "title": "Wikipedia · Bugatti Chiron",
+          "url": "https://en.wikipedia.org/wiki/Bugatti_Chiron",
+          "fact": "Su motor da 1.500 caballos métricos."
+        }
+      ],
+      "reasoning": {
+        "heading": "James Watt hizo trampa",
+        "steps": [
+          "El ingeniero James Watt inventó el «caballo» para vender máquinas de vapor, contando lo que rinde el animal en una jornada larga.",
+          "En un tirón corto, un caballo de verdad da quince veces más.",
+          "El Chiron equivale a 99 caballos en pleno esfuerzo. Y comen menos que él."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos la potencia del auto entre la de un animal.",
+        "rows": [
+          {
+            "label": "Motor del Chiron",
+            "value": "1.500 caballos",
+            "source": 2
+          },
+          {
+            "label": "Un caballo en pleno esfuerzo",
+            "value": "÷ 15,1 caballos",
+            "source": 1
+          }
+        ],
+        "result": "Caballos de verdad"
+      }
+    }
+  ]
+}

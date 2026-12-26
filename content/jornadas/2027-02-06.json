@@ -1,0 +1,174 @@
+{
+  "id": "2027-02-06",
+  "name": "Sábado",
+  "theme": "Carnaval, altura y rebaños",
+  "questions": [
+    {
+      "id": "jornada-2027-02-06-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cultura",
+      "ambito": "latam",
+      "tag": "Cuarenta días de fiesta",
+      "title": "¿Cuántas veces más largo que el de Río de Janeiro es el carnaval de Montevideo?",
+      "detail": "El de Río se lleva la fama y las plumas. El uruguayo tiene murgas, candombe y muchísima más resistencia.",
+      "unit": "veces",
+      "answer": 8,
+      "math": "En Montevideo dura unos 40 días; en Río, 5. 40 ÷ 5 = 8.",
+      "referenceExpression": "40 ÷ 5",
+      "assumptions": "Contamos las fechas oficiales. En Río también hay fiestas en la calle varias semanas antes.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Uruguayan Carnival",
+          "url": "https://en.wikipedia.org/wiki/Uruguayan_Carnival",
+          "fact": "La gran celebración es en Montevideo y puede durar hasta 40 días."
+        },
+        {
+          "title": "Wikipedia · Rio Carnival",
+          "url": "https://en.wikipedia.org/wiki/Rio_Carnival",
+          "fact": "El carnaval de Río dura 5 días."
+        }
+      ],
+      "reasoning": {
+        "heading": "El carnaval más largo del mundo",
+        "steps": [
+          "Cinco días de samba dejan a cualquiera agotado.",
+          "En Montevideo la fiesta empieza en enero y termina en marzo.",
+          "Dura ocho veces más. Los vecinos uruguayos que quieran dormir lo tienen crudo."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos una fiesta entre la otra.",
+        "rows": [
+          {
+            "label": "Carnaval de Montevideo",
+            "value": "40 días",
+            "source": 1
+          },
+          {
+            "label": "Carnaval de Río",
+            "value": "÷ 5 días",
+            "source": 2
+          }
+        ],
+        "result": "Veces más largo"
+      }
+    },
+    {
+      "id": "jornada-2027-02-06-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "comida",
+      "ambito": "latam",
+      "tag": "Té a cuatro mil metros",
+      "title": "En el punto más alto del Tren a las Nubes, en Argentina, ¿a cuántos grados hierve el agua?",
+      "detail": "El tren sube hasta los 4.220 metros. Allí arriba hierve antes, así que los fideos tardan más, aunque suene raro.",
+      "unit": "°C",
+      "answer": 84.61650627004958,
+      "math": "El agua hierve 1 °F antes por cada 152,4 m de subida. En 4.220 m baja 27,7 °F, 15,4 °C: hierve a 84,6 °C.",
+      "referenceExpression": "100 − 4220 ÷ 152,4 ÷ 1,8",
+      "assumptions": "Regla aproximada de cocina, con agua pura. El tiempo que haga también influye un poco.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · High-altitude cooking",
+          "url": "https://en.wikipedia.org/wiki/High-altitude_cooking",
+          "fact": "El punto de ebullición baja 1 °F por cada 152,4 metros de altitud."
+        },
+        {
+          "title": "Wikipedia · Tren a las Nubes",
+          "url": "https://en.wikipedia.org/wiki/Tren_a_las_Nubes",
+          "fact": "La línea sube hasta 4.220 metros sobre el nivel del mar."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-02-06-2.jpg",
+        "alt": "El viaducto metálico La Polvorilla, del Tren a las Nubes, cruzando un barranco seco",
+        "credit": "Aguila19",
+        "url": "https://commons.wikimedia.org/wiki/File:Viaducto_Las_Polvorillas_(48078).jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "reasoning": {
+        "heading": "Hierve, pero no quema tanto",
+        "steps": [
+          "Arriba hay menos aire apretando el agua, y a las burbujas les cuesta menos salir.",
+          "A 2.000 metros ya hierve a unos 93 °C. A 4.220 es más del doble de bajada.",
+          "Hierve a 84,6 °C. El té sale flojo y las papas, duras. Pero la vista desde el vagón lo compensa."
+        ]
+      },
+      "calc": {
+        "intro": "Restamos lo que baja con la altura.",
+        "rows": [
+          {
+            "label": "Agua a nivel del mar",
+            "value": "100 °C"
+          },
+          {
+            "label": "Subida del tren",
+            "value": "4.220 m",
+            "source": 2
+          },
+          {
+            "label": "Bajada de temperatura",
+            "value": "− 15,4 °C",
+            "source": 1
+          }
+        ],
+        "result": "Grados al hervir"
+      }
+    },
+    {
+      "id": "jornada-2027-02-06-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "naturaleza",
+      "ambito": "mundial",
+      "tag": "Contar ovejas en serio",
+      "title": "Contando una oveja por segundo, sin dormirte, ¿cuántos años tardarías en contar todas las del mundo?",
+      "detail": "Hoy empieza el Año de la Cabra en China, que también se traduce como el Año de la Oveja. Buen momento para pasar lista.",
+      "unit": "años",
+      "answer": 41.22272957889396,
+      "math": "1.300 millones de ovejas ÷ 31.536.000 segundos al año = 41 años.",
+      "referenceExpression": "1300000000 ÷ 31536000",
+      "assumptions": "Población mundial aproximada de ovejas domésticas. Suponemos que ninguna se mueve de su sitio.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Sheep",
+          "url": "https://en.wikipedia.org/wiki/Sheep",
+          "fact": "Hay más de mil millones de ovejas domésticas en el mundo, unos 1.300 millones."
+        },
+        {
+          "title": "Wikipedia · Goat (zodiac)",
+          "url": "https://en.wikipedia.org/wiki/Goat_(zodiac)",
+          "fact": "El Año de la Cabra, u Oveja, empieza el 6 de febrero de 2027."
+        }
+      ],
+      "reasoning": {
+        "heading": "La siesta más larga que no fue",
+        "steps": [
+          "Un día tiene 86.400 segundos, así que contarías 86.400 ovejas.",
+          "Para llegar a mil millones ya harían falta 32 años.",
+          "Con las 1.300 millones, 41 años. Y mientras cuentas nacen corderos: es una trampa."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos las ovejas entre los segundos de un año.",
+        "rows": [
+          {
+            "label": "Ovejas en el mundo",
+            "value": "1.300.000.000",
+            "source": 1
+          },
+          {
+            "label": "Segundos por año",
+            "value": "÷ 31.536.000"
+          }
+        ],
+        "result": "Años contando"
+      }
+    }
+  ]
+}

@@ -56,6 +56,17 @@ try{
   assert.deepEqual([move.reason,move.amount,move.source],['reciclaje',back,'servidor']);
   assert.equal((await recycle(luis,gone)).data.code,'sin-pieza','No se recicla dos veces');assert.equal(await coinsOf(luis),50+back);
 
+  // Comprar, reciclar y volver a comprar cobra cada vez: si no, reciclar daría faradios sin fin.
+  {
+    const ana=randomUUID(),key=commons.at(-1),{price}=PIECES.get(key),lost=price-recycleValue(price);
+    await post({action:'guardar',state:{v:1},delta:price*4},ana);
+    for(let turn=1;turn<=3;turn++){
+      const bought=await post({action:'comprar',item:key},ana);assert.equal(bought.status,200);
+      assert.equal(bought.data.coins,price*4-lost*(turn-1)-price,'La compra número '+turn+' se cobra');
+      assert.equal((await recycle(ana,[key])).data.coins,price*4-lost*turn);
+    }
+  }
+
   // Fundir: cinco justas, de la misma rareza, y no de la más alta.
   assert.equal((await smelt(null,commons.slice(0,5))).status,401);
   assert.equal((await smelt(luis,commons.slice(0,4))).data.code,'rareza');

@@ -15,7 +15,7 @@
   const avatar=(look,size='small')=>`<span class="duel-avatar ${size}" aria-hidden="true">${window.Avatar?Avatar.render(look||{},{bust:true}):''}</span>`;
   const badge=look=>window.Medals?Medals.chip(look?.badge):'';
   const COIN='<span class="coin" aria-hidden="true">≈</span>';
-  const coins=n=>`${n} ${COIN}<span class="sr-only"> faradios</span>`;
+  const coins=n=>`${Number(n).toLocaleString('es-ES',{useGrouping:'always'})} ${COIN}<span class="sr-only"> faradios</span>`;
   const longDate=id=>new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long',timeZone:'Europe/Madrid'}).format(new Date(id+'T12:00:00Z'));
   const daysBetween=(from,to)=>Math.round((Date.parse(to+'T12:00:00Z')-Date.parse(from+'T12:00:00Z'))/86400000);
   const votes=n=>`${n} ${n===1?'voto':'votos'}`;
@@ -40,7 +40,7 @@
       await playerReady;
       const response=await fetch('/api/comunidad',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({action,...extra}),signal:AbortSignal.timeout(action==='proponer'?60000:10000)});
       return {ok:response.ok,status:response.status,data:await response.json()};
-    }catch{return {ok:false,status:0,data:{error:'Sin conexión con el servidor'}}}
+    }catch(fallo){return {ok:false,status:0,data:fallo instanceof SyntaxError?{}:{error:'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.'}}}
   }
   const say=text=>{const error=$('#community-error');if(error)error.textContent=text||'';else if(text)showToast(text)};
 
@@ -49,7 +49,8 @@
     const left=daysBetween(r.today,r.closes);
     if(left<=0)return 'Se cierra <b>hoy a medianoche</b>';
     if(left===1)return 'Se cierra <b>mañana a medianoche</b>';
-    return `Quedan <b>${left} días</b> · hasta el ${longDate(r.closes)}`;
+    const weekday=new Intl.DateTimeFormat('es-ES',{weekday:'long',timeZone:'Europe/Madrid'}).format(new Date(r.closes+'T12:00:00Z'));
+    return `Quedan <b>${left} días</b> · hasta el ${weekday} ${Number(r.closes.slice(8))}`;
   }
 
   function card(p,{winner=false,place=0,top=0,cut=0}={}){
@@ -116,7 +117,7 @@ ${items?`<ol class="community-list">${items}</ol>`:`<p class="duel-note">${filte
 <h2 id="community-title-h">Tú preguntas, todos votan. <em>El lunes, al reto.</em></h2>
 <p class="community-lead">Las <b>3 más votadas</b> de la semana salen el lunes en el reto de todos, con el nombre y el avatar de quien las propuso. La IA busca la cifra en fuentes fiables y explica cómo se llega a ella.</p>
 <ol class="community-steps" aria-label="Cómo funciona, en tres pasos">
-<li><b>Propón</b><span>${coins(rules.proposeCost)}</span></li><li><b>Vota</b><span>${coins(rules.voteCost)} por voto</span></li><li><b>Sale el lunes</b><span>+${coins(rules.authorPrize)} para quien la propuso</span></li></ol>
+<li><b>Propón</b><span>${coins(rules.proposeCost)}</span></li><li><b>Vota</b><span>${coins(rules.voteCost)} por voto</span></li><li><b>Sale el lunes</b><span>+${coins(rules.authorPrize)} al autor</span></li></ol>
 <div class="community-meta"><span class="community-clock">${countdown(r)}</span>${r.account&&Number.isInteger(r.coins)?`<span class="coin-pill" id="community-coins">${coins(r.coins)}</span>`:''}</div>
 ${previous}
 ${form()}
@@ -141,7 +142,7 @@ ${form()}
     const token=++seq;
     if(!round)content.innerHTML='<p class="duel-kicker">Preguntas de la comunidad</p><p class="duel-note">Cargando las propuestas…</p>';
     const response=await call('ronda');if(shell.hidden||token!==seq)return;
-    if(!response.ok){content.innerHTML=`<p class="duel-kicker">Preguntas de la comunidad</p><h2 id="community-title-h">${escapeHtml(response.data.error||'No se han podido cargar las propuestas.')}</h2><p class="duel-note">El reto diario sigue funcionando. Vuelve a intentarlo más tarde.</p><button class="game-secondary" type="button" data-community="retry">Reintentar</button>`;return}
+    if(!response.ok){content.innerHTML=`<p class="duel-kicker">Preguntas de la comunidad</p><h2 id="community-title-h">${escapeHtml(response.data.error||'No se han podido cargar las propuestas.')}</h2>${!response.status&&response.data.error?'':'<p class="duel-note">El reto diario sigue funcionando. Vuelve a intentarlo más tarde.</p>'}<button class="game-secondary" type="button" data-community="retry">Reintentar</button>`;return}
     round=response.data;
     if(round.account&&Number.isInteger(round.coins)&&window.Progress?.linked())Progress.serverCoins(round.coins);
     render(message);

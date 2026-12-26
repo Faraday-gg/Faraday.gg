@@ -1,4 +1,6 @@
-# Instrucciones para escribir las jornadas del 16 de noviembre al 14 de diciembre de 2026
+# Instrucciones para escribir las jornadas a mano
+
+Se escribieron para las del 16 de noviembre al 14 de diciembre de 2026 y valen también para las siguientes, que llegan hasta el 1 de marzo de 2027 ([decisión 0145](../docs/decisiones/0145-jornadas-a-mano-hasta-marzo.md)).
 
 Estas jornadas sustituyen al banco de plantillas («¿Cuántos folios A4…?») por preguntas escritas a mano, pensadas para jugadores de España y de toda Latinoamérica ([decisión 0046](../docs/decisiones/0046-preguntas-de-latinoamerica.md)). El plan de cada día está en `research/jornadas-plan.json` (lo genera `research/jornadas-plan.mjs`).
 

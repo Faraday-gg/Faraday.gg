@@ -1,0 +1,171 @@
+{
+  "id": "2027-02-11",
+  "name": "Jueves",
+  "theme": "Cuadernos, vikingos y rosas",
+  "questions": [
+    {
+      "id": "jornada-2027-02-11-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "historia",
+      "ambito": "mundial",
+      "tag": "No tocar sin guantes",
+      "title": "Los cuadernos de Marie Curie todavía son radiactivos. ¿Cuántos años tardará el radio que los manchó en quedarse en la octava parte?",
+      "detail": "Se guardan en cajas de plomo en París, y para verlos hay que firmar un papel y ponerse protección. El radio se reduce a la mitad cada 1.600 años.",
+      "unit": "años",
+      "answer": 4800,
+      "math": "La mitad, la cuarta parte y la octava parte son tres reducciones. 3 × 1.600 = 4.800 años.",
+      "referenceExpression": "3 × 1600",
+      "assumptions": "Contamos desde que se mancharon, hacia 1900. Hoy es el Día de la Mujer y la Niña en la Ciencia.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Business Insider · Marie Curie's papers",
+          "url": "https://www.businessinsider.com/marie-curie-radioactive-papers-2015-8",
+          "fact": "Sus cuadernos se guardan en cajas de plomo y seguirán siendo radiactivos muchos siglos."
+        },
+        {
+          "title": "Wikipedia · Radium",
+          "url": "https://en.wikipedia.org/wiki/Radium",
+          "fact": "El radio-226 se reduce a la mitad cada 1.600 años."
+        }
+      ],
+      "reasoning": {
+        "heading": "Apuntes para la posteridad",
+        "steps": [
+          "En 1.600 años quedará la mitad del radio. En otros 1.600, la mitad de esa mitad.",
+          "La octava parte es partir por la mitad tres veces: un medio, un cuarto, un octavo.",
+          "Son 4.800 años, más de los que nos separan de las pirámides. Ganó dos premios Nobel y nadie puede pedirle los apuntes."
+        ]
+      },
+      "calc": {
+        "intro": "Contamos cuántas veces hay que partir por la mitad.",
+        "rows": [
+          {
+            "label": "Veces que se parte por la mitad",
+            "value": "3"
+          },
+          {
+            "label": "Años cada vez",
+            "value": "× 1.600",
+            "source": 2
+          }
+        ],
+        "result": "Años de espera"
+      }
+    },
+    {
+      "id": "jornada-2027-02-11-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "tecnologia",
+      "ambito": "mundial",
+      "tag": "Vikingo inalámbrico",
+      "title": "¿Cuántos años después de la muerte del rey vikingo Harald Diente Azul se presentó la tecnología que lleva su nombre?",
+      "detail": "Bluetooth es «diente azul» en inglés. El rey unió a los daneses; el invento, a tus audífonos con tu teléfono, cuando quiere.",
+      "unit": "años",
+      "answer": 1012,
+      "math": "El rey murió hacia el 986; Bluetooth se presentó en 1998. 1998 − 986 = 1.012 años.",
+      "referenceExpression": "1998 − 986",
+      "assumptions": "La fecha de la muerte es aproximada: hacia 985 o 986.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Bluetooth",
+          "url": "https://en.wikipedia.org/wiki/Bluetooth",
+          "fact": "Se presentó el 20 de mayo de 1998 y lleva el nombre del rey danés Harald Bluetooth."
+        },
+        {
+          "title": "Wikipedia · Harald Bluetooth",
+          "url": "https://en.wikipedia.org/wiki/Harald_Bluetooth",
+          "fact": "El rey de Dinamarca y Noruega murió hacia el año 985 o 986."
+        }
+      ],
+      "reasoning": {
+        "heading": "Runas en tu pantalla",
+        "steps": [
+          "El nombre lo propuso un ingeniero que estaba leyendo una novela de vikingos.",
+          "El símbolo de Bluetooth son las iniciales del rey en runas, las letras de los vikingos, una encima de otra.",
+          "Pasaron 1.012 años. Seguramente el rey tampoco conseguía conectar a la primera."
+        ]
+      },
+      "calc": {
+        "intro": "Restamos las dos fechas.",
+        "rows": [
+          {
+            "label": "Presentación de Bluetooth",
+            "value": "1998",
+            "source": 1
+          },
+          {
+            "label": "Muerte de Harald",
+            "value": "− 986",
+            "source": 2
+          }
+        ],
+        "result": "Años de diferencia"
+      }
+    },
+    {
+      "id": "jornada-2027-02-11-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "naturaleza",
+      "ambito": "latam",
+      "tag": "Ramo para el planeta",
+      "title": "Con los tallos de todas las flores que exporta Colombia para San Valentín, puestos en fila, ¿cuántas vueltas darías a la Tierra?",
+      "detail": "Son unos 900 millones de flores, casi todas a Estados Unidos. Salen de noche, en aviones refrigerados que huelen de maravilla.",
+      "unit": "vueltas",
+      "answer": 11.228945726762321,
+      "math": "900 millones de tallos de medio metro son 450.000 km. Entre 40.075: 11 vueltas.",
+      "referenceExpression": "900000000 × 0,5 ÷ 1000 ÷ 40075",
+      "assumptions": "El medio metro por tallo es un supuesto. El dato de flores es una estimación del sector.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "RCN Radio · San Valentín moviliza 900 millones de flores colombianas",
+          "url": "https://newsroom.rcnradio.com/colombia/san-valentin-moviliza-900-millones-de-flores-colombianas-hacia-estados-unidos",
+          "fact": "Colombia exporta cerca de 900 millones de tallos para San Valentín, según Asocolflores."
+        },
+        {
+          "title": "Wikipedia · Earth",
+          "url": "https://en.wikipedia.org/wiki/Earth",
+          "fact": "La circunferencia de la Tierra por el ecuador es de unos 40.075 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "Más lejos que la Luna",
+        "steps": [
+          "Dos tallos hacen un metro. Con 900 millones, 450 millones de metros.",
+          "La Luna está a 384.400 kilómetros: la fila de flores la pasaría de largo.",
+          "Son 11 vueltas a la Tierra. Y aun así habrá quien se acuerde el mismo día 14, a las ocho de la tarde."
+        ]
+      },
+      "calc": {
+        "intro": "Medimos la fila de flores y dividimos.",
+        "rows": [
+          {
+            "label": "Flores exportadas",
+            "value": "900.000.000",
+            "source": 1
+          },
+          {
+            "label": "Largo del tallo",
+            "value": "× 0,5 m",
+            "assumed": true
+          },
+          {
+            "label": "Metros por km",
+            "value": "÷ 1.000"
+          },
+          {
+            "label": "Vuelta a la Tierra",
+            "value": "÷ 40.075 km",
+            "source": 2
+          }
+        ],
+        "result": "Vueltas a la Tierra"
+      }
+    }
+  ]
+}

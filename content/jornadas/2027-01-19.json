@@ -1,0 +1,179 @@
+{
+  "id": "2027-01-19",
+  "name": "Martes",
+  "theme": "Torres humanas, estrellas pesadas y espinacas",
+  "questions": [
+    {
+      "id": "jornada-2027-01-19-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cultura",
+      "ambito": "espana",
+      "tag": "Suben los niños",
+      "title": "¿Cuántos castells de diez pisos, uno encima de otro, igualarían la torre más alta de la Sagrada Família?",
+      "detail": "Los castells son torres humanas de Cataluña: unos se suben a los hombros de otros y arriba del todo va un niño con casco.",
+      "unit": "castells",
+      "answer": 13.26923076923077,
+      "math": "Cada piso suma unos 1,3 m: un castell de diez mide unos 13 m. 172,5 ÷ 13 = 13,3 castells.",
+      "referenceExpression": "172,5 ÷ (10 × 1,3)",
+      "assumptions": "Los 1,3 m por piso son la altura aproximada de los hombros de una persona. Diez pisos es el máximo que se ha conseguido.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Castell",
+          "url": "https://en.wikipedia.org/wiki/Castell",
+          "fact": "Las torres humanas más altas conseguidas tienen diez pisos."
+        },
+        {
+          "title": "Wikipedia · Sagrada Família",
+          "url": "https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia",
+          "fact": "Su torre central mide 172,5 m y la convierte en la iglesia más alta del mundo."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-01-19-1.jpg",
+        "alt": "Varias torres humanas se levantan a la vez en una plaza de toros llena de gente durante un concurso de castells",
+        "credit": "Pere López",
+        "url": "https://commons.wikimedia.org/wiki/File:Concurs_de_Castells_2008_P1220723.JPG",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "reasoning": {
+        "heading": "De hombros a hombros",
+        "steps": [
+          "Cada persona se apoya en los hombros de la de abajo, a poco más de un metro del suelo.",
+          "Diez pisos son unos 13 metros: un edificio de cuatro plantas hecho de gente.",
+          "Harían falta más de 13 castells apilados. El de abajo pediría cambiar de turno enseguida."
+        ]
+      },
+      "calc": {
+        "intro": "Calculamos la altura de un castell y dividimos.",
+        "rows": [
+          {
+            "label": "Torre de la Sagrada Família",
+            "value": "172,5 m",
+            "source": 2
+          },
+          {
+            "label": "Pisos de un castell",
+            "value": "÷ 10",
+            "source": 1
+          },
+          {
+            "label": "Altura por piso",
+            "value": "÷ 1,3 m",
+            "assumed": true
+          }
+        ],
+        "result": "Castells apilados"
+      }
+    },
+    {
+      "id": "jornada-2027-01-19-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "espacio",
+      "ambito": "mundial",
+      "tag": "Una cucharadita, por favor",
+      "title": "¿Cuántas Grandes Pirámides de Giza pesa una cucharadita de estrella de neutrones?",
+      "detail": "Son estrellas muertas tan apretadas que caben en una ciudad. Una cucharadita de té son 5 mililitros. No la eches al café.",
+      "unit": "pirámides",
+      "answer": 400,
+      "math": "4,8 × 10^17 kg por m³ × 5 ml = 2,4 billones de kg. Entre 6.000 millones de kg por pirámide: 400.",
+      "referenceExpression": "4,8 × 10^17 × 0,000005 ÷ 6000000000",
+      "assumptions": "Usamos el centro del rango de densidad. Fuera de la estrella, ese material estallaría al instante.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Neutron star",
+          "url": "https://en.wikipedia.org/wiki/Neutron_star",
+          "fact": "Su densidad media está entre 3,7 × 10^17 y 5,9 × 10^17 kg por metro cúbico."
+        },
+        {
+          "title": "Wikipedia · Great Pyramid of Giza",
+          "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+          "fact": "La pirámide pesa unos 6 millones de toneladas."
+        }
+      ],
+      "reasoning": {
+        "heading": "Lo más pesado que cabe en una cuchara",
+        "steps": [
+          "En una estrella de neutrones los átomos están aplastados: casi todo lo que era hueco ha desaparecido.",
+          "Una cucharadita pesa unos 2.400 millones de toneladas. La Gran Pirámide, seis millones.",
+          "Son 400 pirámides en una cuchara. Al fondo del vaso llegaría, y luego al centro de la Tierra."
+        ]
+      },
+      "calc": {
+        "intro": "Pesamos la cucharadita y dividimos entre una pirámide.",
+        "rows": [
+          {
+            "label": "Densidad de la estrella",
+            "value": "4,8 × 10^17 kg/m³",
+            "source": 1
+          },
+          {
+            "label": "Una cucharadita",
+            "value": "× 0,000005 m³"
+          },
+          {
+            "label": "Una Gran Pirámide",
+            "value": "÷ 6.000.000.000 kg",
+            "source": 2
+          }
+        ],
+        "result": "Pirámides"
+      }
+    },
+    {
+      "id": "jornada-2027-01-19-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "comida",
+      "ambito": "mundial",
+      "tag": "El fraude de Popeye",
+      "title": "¿Cuántos kilos de espinacas frescas tendría que comer Popeye para tragarse el hierro de un clavo de 5 gramos?",
+      "detail": "Las espinacas tienen fama de ser hierro puro. Tampoco es para tanto. Se ruega no comerse el clavo.",
+      "unit": "kg",
+      "answer": 184.5018450184502,
+      "math": "100 g de espinacas llevan 2,71 mg de hierro. Para 5.000 mg hacen falta 184.500 g: 184,5 kg.",
+      "referenceExpression": "5000 ÷ 2,71 × 0,1",
+      "assumptions": "Espinacas crudas y un clavo de hierro puro. El cuerpo, además, aprovecha solo una parte pequeña de ese hierro.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Spinach",
+          "url": "https://en.wikipedia.org/wiki/Spinach",
+          "fact": "100 gramos de espinacas crudas tienen 2,71 mg de hierro."
+        }
+      ],
+      "reasoning": {
+        "heading": "La fama no alimenta",
+        "steps": [
+          "Un plato de 100 gramos aporta menos de 3 miligramos de hierro. Un clavo tiene 5.000.",
+          "A 3 miligramos por plato harían falta más de 1.600 platos.",
+          "Son 184,5 kilos de espinacas. Popeye habría hecho mejor negocio con las lentejas."
+        ]
+      },
+      "calc": {
+        "intro": "Vemos cuántas raciones hacen falta y las pesamos.",
+        "rows": [
+          {
+            "label": "Hierro de un clavo",
+            "value": "5.000 mg",
+            "assumed": true
+          },
+          {
+            "label": "Hierro en 100 g",
+            "value": "÷ 2,71 mg",
+            "source": 1
+          },
+          {
+            "label": "Peso de cada ración",
+            "value": "× 0,1 kg"
+          }
+        ],
+        "result": "Kilos de espinacas"
+      }
+    }
+  ]
+}

@@ -37,14 +37,22 @@
   let fresh=null;
   document.addEventListener('faraday:answer',({detail})=>{fresh=detail?.question||null});
   const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Arco eléctrico entre «Tú» y «Real»: salta una vez por el hueco que las separa, antes del sello, y se quita al apagarse.
+  // Son dos trazos que se relevan a mitad del salto; cada uno, un halo dorado con el centro claro.
+  function arc(box){
+    const real=box.querySelector('.ledger-real');if(!real||calm())return;
+    const bolt=d=>`<g><path d="${d}"/><path class="casi-arc-core" d="${d}"/></g>`;
+    real.insertAdjacentHTML('beforeend',`<svg class="casi-arc" viewBox="0 0 48 28" aria-hidden="true" focusable="false">${bolt('M2 11L12 7L16 15L25 9L28 20L36 13L46 17')}${bolt('M2 11L9 16L18 8L23 19L32 11L37 21L46 17')}</svg>`);
+    const svg=real.lastElementChild;svg.addEventListener('animationend',event=>{if(event.target===svg)svg.remove()});
+  }
   // Lo llama renderResult (app.js) con la tarjeta ya pintada.
   function card(q,factor,{today=true}={}){
     const verdict=document.querySelector('#game-content .verdict'),box=verdict?.closest('.game-card'),justNow=fresh===q.id;fresh=null;
     if(!verdict||!box||!is(factor))return;
     const count=justNow&&window.Progress?.casi?window.Progress.casi():0;
-    verdict.insertAdjacentHTML('afterend',`<div class="casi-moment" role="status"><strong class="casi-stamp">¡CASI CASI!</strong>${count?`<small class="casi-count">Tu nº ${count}</small>`:''}<p class="casi-social" data-casi-social="${q.id}" data-today="${today}"></p></div>`);
+    verdict.insertAdjacentHTML('afterend',`<div class="casi-moment" role="status"><strong class="casi-stamp">¡CASI CASI!</strong>${count?`<small class="casi-count">Tu n.º ${count}</small>`:''}<p class="casi-social" data-casi-social="${q.id}" data-today="${today}"></p></div>`);
     box.classList.add('is-casi');
-    if(justNow){box.classList.remove('casi-fresh');void box.offsetWidth;box.classList.add('casi-fresh');window.Sound?.resume?.();window.Sound?.casi?.(calm()?.05:.75)}
+    if(justNow){box.classList.remove('casi-fresh');void box.offsetWidth;box.classList.add('casi-fresh');arc(box);window.Sound?.resume?.();window.Sound?.casi?.(calm()?.05:.75)}
   }
   // community.js avisa cuando tiene la distribución de la pregunta (real o simulada).
   document.addEventListener('faraday:distribucion',({detail})=>{

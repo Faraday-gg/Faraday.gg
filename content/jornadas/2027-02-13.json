@@ -1,0 +1,158 @@
+{
+  "id": "2027-02-13",
+  "name": "Sábado",
+  "theme": "Amor eterno, fiestas y paciencia",
+  "questions": [
+    {
+      "id": "jornada-2027-02-13-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "lugares",
+      "ambito": "mundial",
+      "tag": "El peso del amor",
+      "title": "En 2015 París quitó los candados que los enamorados habían puesto en un puente. ¿Cuántos autos de tonelada y media pesaban?",
+      "detail": "Se ponía el candado y se tiraba la llave al Sena. Un trozo de barandilla ya se había caído de tanto amor.",
+      "unit": "autos",
+      "answer": 30,
+      "math": "45 toneladas de candados ÷ 1,5 = 30 autos.",
+      "referenceExpression": "45 ÷ 1,5",
+      "assumptions": "Es la cifra que recoge el récord Guinness. No cuenta las llaves, que siguen en el fondo del río.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Guinness World Records · Most love locks removed from a bridge",
+          "url": "https://www.guinnessworldrecords.com/world-records/723230-most-love-locks-removed-from-a-bridge",
+          "fact": "En junio de 2015 se retiraron del Pont des Arts 45 toneladas de candados."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-02-13-1.jpg",
+        "alt": "La barandilla de un puente de París cubierta por completo de candados de colores",
+        "credit": "Marios Amontaristos",
+        "url": "https://commons.wikimedia.org/wiki/File:Locks_edited.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "reasoning": {
+        "heading": "Treinta autos colgados de una barandilla",
+        "steps": [
+          "Un candado pequeño pesa menos que una manzana. El problema es que pusieron cientos de miles.",
+          "Diez toneladas ya serían casi siete autos. Había más de cuatro veces eso.",
+          "Eran 30 autos. Muchos de esos amores, seguramente, duraron menos que el candado."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos los candados entre el peso de un auto.",
+        "rows": [
+          {
+            "label": "Candados retirados",
+            "value": "45 t",
+            "source": 1
+          },
+          {
+            "label": "Un auto",
+            "value": "÷ 1,5 t",
+            "assumed": true
+          }
+        ],
+        "result": "Autos de candados"
+      }
+    },
+    {
+      "id": "jornada-2027-02-13-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "hogar",
+      "ambito": "mundial",
+      "tag": "¿Tú también?",
+      "title": "De cada 100 fiestas con 23 personas, ¿en cuántas habrá dos invitados que cumplan años el mismo día?",
+      "detail": "Parece que harían falta muchísimos más invitados. Haz la prueba en tu próxima cena o en tu salón de clase.",
+      "unit": "fiestas",
+      "answer": 50.04771540365807,
+      "math": "Con 23 personas hay 253 parejas posibles. La probabilidad de que ninguna coincida es (364 ÷ 365)^253, la mitad. En unas 50 sí coinciden.",
+      "referenceExpression": "(1 − (364 ÷ 365)^253) × 100",
+      "assumptions": "Suponemos que se nace por igual todos los días. El cálculo exacto da 50,7.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Birthday problem",
+          "url": "https://en.wikipedia.org/wiki/Birthday_problem",
+          "fact": "Con 23 personas, la probabilidad de que dos compartan cumpleaños pasa del 50 %."
+        }
+      ],
+      "reasoning": {
+        "heading": "No busques tu cumpleaños, busca parejas",
+        "steps": [
+          "La trampa es pensar en tu fecha. Aquí vale cualquier coincidencia entre dos invitados cualesquiera.",
+          "Con 23 personas se forman 253 parejas, y cada una tiene su pequeña oportunidad.",
+          "Coinciden en 50 de cada 100 fiestas: cara o cruz. Con 50 invitados, es casi seguro. Dos pasteles, por si acaso."
+        ]
+      },
+      "calc": {
+        "intro": "Contamos las parejas y vemos si alguna coincide.",
+        "rows": [
+          {
+            "label": "Parejas entre 23 personas",
+            "value": "23 × 22 ÷ 2 = 253",
+            "source": 1
+          },
+          {
+            "label": "Que una pareja no coincida",
+            "value": "364 ÷ 365"
+          },
+          {
+            "label": "Que no coincida ninguna",
+            "value": "0,4995"
+          }
+        ],
+        "result": "Fiestas con coincidencia"
+      }
+    },
+    {
+      "id": "jornada-2027-02-13-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cultura",
+      "ambito": "mundial",
+      "tag": "No se vaya, que ya termina",
+      "title": "En una iglesia alemana suena un concierto que empezó en 2001 y acabará en 2640. ¿Cuántos años le quedan?",
+      "detail": "Es una obra de John Cage titulada «Tan lento como sea posible». Cuando toca cambiar de nota, la gente viaja para verlo.",
+      "unit": "años",
+      "answer": 613,
+      "math": "2640 − 2027 = 613 años.",
+      "referenceExpression": "2640 − 2027",
+      "assumptions": "Suponemos que el órgano aguanta y que nadie se aburre. Dura 639 años en total.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · As Slow as Possible",
+          "url": "https://en.wikipedia.org/wiki/As_Slow_as_Possible",
+          "fact": "El concierto de Halberstadt empezó en 2001 y terminará en 2640."
+        }
+      ],
+      "reasoning": {
+        "heading": "El bis, para otro siglo",
+        "steps": [
+          "Cada nota puede sonar meses o años. La última en cambiar lo hizo en agosto de 2026.",
+          "Llevan más de 25 años tocando y no han llegado ni a la vigésima parte.",
+          "Quedan 613 años. El primer año y medio, por cierto, fue de silencio: la obra empieza con una pausa."
+        ]
+      },
+      "calc": {
+        "intro": "Restamos el año actual al del final.",
+        "rows": [
+          {
+            "label": "Año en que termina",
+            "value": "2640",
+            "source": 1
+          },
+          {
+            "label": "Año actual",
+            "value": "− 2027"
+          }
+        ],
+        "result": "Años de concierto"
+      }
+    }
+  ]
+}

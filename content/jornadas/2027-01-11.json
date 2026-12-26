@@ -1,0 +1,171 @@
+{
+  "id": "2027-01-11",
+  "name": "Lunes",
+  "theme": "Ascensores, llamas y listas de espera",
+  "questions": [
+    {
+      "id": "jornada-2027-01-11-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "arquitectura",
+      "ambito": "mundial",
+      "tag": "Arriba y abajo",
+      "title": "Con lo que suben y bajan los ascensores de la torre Eiffel en un año, ¿cuántas vueltas darían a la Tierra?",
+      "detail": "La torre mide 330 metros, pero sus ascensores no paran. Y aun así siempre hay cola.",
+      "unit": "vueltas",
+      "answer": 2.5701809107922644,
+      "math": "Los ascensores recorren unos 103.000 km al año. 103.000 ÷ 40.075 = 2,6 vueltas.",
+      "referenceExpression": "103000 ÷ 40075",
+      "assumptions": "Sumamos la distancia de todas las cabinas de la torre en un año normal de visitas.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Torre Eiffel · The lifts",
+          "url": "https://www.toureiffel.paris/en/the-monument/lifts",
+          "fact": "Las cabinas recorren en conjunto unos 103.000 km al año, dos vueltas y media a la Tierra."
+        },
+        {
+          "title": "Wikipedia · Earth",
+          "url": "https://en.wikipedia.org/wiki/Earth",
+          "fact": "La circunferencia de la Tierra por el ecuador es de unos 40.075 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "Viajes cortos, muchos viajes",
+        "steps": [
+          "Un viaje completo no llega a los 300 metros. Parece difícil llegar lejos así.",
+          "Pero la torre recibe unos 6 millones de visitantes al año, con cinco ascensores moviéndose de la mañana a la noche.",
+          "Juntando todos los viajes salen 103.000 km: 2,6 vueltas al mundo sin salir de París."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos los kilómetros de los ascensores entre la vuelta a la Tierra.",
+        "rows": [
+          {
+            "label": "Recorrido al año",
+            "value": "103.000 km",
+            "source": 1
+          },
+          {
+            "label": "Vuelta a la Tierra",
+            "value": "÷ 40.075 km",
+            "source": 2
+          }
+        ],
+        "result": "Vueltas al planeta"
+      }
+    },
+    {
+      "id": "jornada-2027-01-11-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "transporte",
+      "ambito": "latam",
+      "tag": "Mudanza andina",
+      "title": "¿Cuántas llamas harían falta para subir un piano de cola de concierto a los Andes?",
+      "detail": "Cada llama carga como mucho la cuarta parte de su peso. Si le pones un gramo de más, se sienta, escupe y se acabó el concierto.",
+      "unit": "llamas",
+      "answer": 12.88,
+      "math": "Un Steinway D pesa 483 kg. Una llama de 150 kg carga unos 37,5 kg. 483 ÷ 37,5 = 12,9: hacen falta 13.",
+      "referenceExpression": "483 ÷ (150 × 0,25)",
+      "assumptions": "Suponemos llamas de 150 kg y que el piano se puede repartir en trozos. Montarlo después es otro problema.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Steinway & Sons · Model D",
+          "url": "https://www.steinway.com/pianos/steinway/grand/model-d",
+          "fact": "El piano de concierto Modelo D pesa 483 kg."
+        },
+        {
+          "title": "Wikipedia · Llama",
+          "url": "https://en.wikipedia.org/wiki/Llama",
+          "fact": "Una llama puede cargar entre el 25 y el 30 % de su peso, que ronda los 130 a 200 kg."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-01-11-2.jpg",
+        "alt": "Una llama marrón y su cría caminan junto a una laguna rojiza del altiplano de Bolivia",
+        "credit": "kallerna",
+        "url": "https://commons.wikimedia.org/wiki/File:Lama_glama_Laguna_Colorada_2.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "reasoning": {
+        "heading": "La orquesta de cuatro patas",
+        "steps": [
+          "Un piano de concierto pesa casi media tonelada, como una vaca.",
+          "Una llama adulta carga entre 35 y 40 kilos: lo que pesa un niño de once años.",
+          "Harían falta 12,9: trece llamas de buen humor. Los incas movieron así medio imperio, aunque sin Chopin."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos el peso del piano entre lo que carga una llama.",
+        "rows": [
+          {
+            "label": "Piano de cola de concierto",
+            "value": "483 kg",
+            "source": 1
+          },
+          {
+            "label": "Peso de una llama",
+            "value": "÷ 150 kg",
+            "assumed": true
+          },
+          {
+            "label": "Parte que puede cargar",
+            "value": "÷ 0,25",
+            "source": 2
+          }
+        ],
+        "result": "Llamas"
+      }
+    },
+    {
+      "id": "jornada-2027-01-11-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "comida",
+      "ambito": "espana",
+      "tag": "Mesa para dos, si acaso",
+      "title": "En elBulli, el restaurante de Ferran Adrià, ¿cuántas peticiones llegaban por cada persona que conseguía cenar?",
+      "detail": "Estaba en una cala de la Costa Brava, abría solo medio año y fue elegido cinco veces el mejor restaurante del mundo. Las reservas de todo el año se asignaban en un solo día.",
+      "unit": "peticiones",
+      "answer": 250,
+      "math": "Más de 2 millones de peticiones para 8.000 comensales por temporada: 2.000.000 ÷ 8.000 = 250.",
+      "referenceExpression": "2000000 ÷ 8000",
+      "assumptions": "Cifras de los últimos años del restaurante, que cerró en 2011.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · elBulli",
+          "url": "https://en.wikipedia.org/wiki/ElBulli",
+          "fact": "Solo atendía a unos 8.000 comensales por temporada y recibía más de dos millones de peticiones."
+        }
+      ],
+      "reasoning": {
+        "heading": "Más difícil que una universidad de prestigio",
+        "steps": [
+          "El restaurante servía a unas 50 personas por noche, y solo la mitad del año.",
+          "Con 8.000 plazas y millones de interesados, lo normal era recibir un «no» muy amable.",
+          "250 peticiones por plaza: las mejores universidades del mundo admiten a uno de cada 25. Entrar en elBulli era diez veces más difícil."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos las peticiones entre las plazas.",
+        "rows": [
+          {
+            "label": "Peticiones por temporada",
+            "value": "2.000.000",
+            "source": 1
+          },
+          {
+            "label": "Comensales por temporada",
+            "value": "÷ 8.000",
+            "source": 1
+          }
+        ],
+        "result": "Peticiones por plaza"
+      }
+    }
+  ]
+}

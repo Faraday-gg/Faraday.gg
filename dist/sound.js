@@ -7,7 +7,8 @@
   try{const saved=Number(JSON.parse(localStorage.getItem(VOLUME_KEY)));if(localStorage.getItem(VOLUME_KEY)!==null&&saved>=0&&saved<=1)volume=saved}catch{}
   // El oído percibe el volumen de forma logarítmica: con la curva al cuadrado la barra baja de forma pareja.
   const level=()=>volume*volume;
-  // El contexto se crea la primera vez que hace falta: los navegadores solo lo dejan sonar tras un gesto del usuario.
+  // El contexto se crea en un rato libre (ver `prepare`) o, si hace falta antes, en ese momento. Nace parado: los
+  // navegadores solo lo dejan sonar tras un gesto del usuario.
   // Todo sale por `master`, la ganancia general que mueve la barra de volumen (también lo que ya está sonando).
   function context(){
     try{
@@ -17,7 +18,7 @@
   }
   // Desbloqueo para el móvil. iOS Safari y Chrome en Android crean el contexto «suspendido» y solo lo dejan arrancar si
   // resume() se llama dentro de un gesto (los sonidos se disparan a menudo tras una respuesta del servidor, fuera del
-  // gesto, y se quedaban mudos). Por eso, en cada toque o tecla mientras el contexto no esté sonando, se crea si falta,
+  // gesto, y se quedaban mudos). Por eso, en cada toque o tecla mientras el contexto no esté sonando, se crea si aún falta,
   // se reanuda y se reproduce un instante de silencio, que es lo que iOS necesita para abrir la salida. Así también se
   // recupera cuando la pestaña vuelve de segundo plano o una llamada lo deja «interrupted». Las notas programadas con
   // el contexto parado no se pierden: su reloj está quieto y suenan al reanudarse.
@@ -33,8 +34,18 @@
     resume();
     try{const source=audio.createBufferSource();source.buffer=audio.createBuffer(1,1,audio.sampleRate);source.connect(audio.destination);source.start(0)}catch{}
   }
-  // pointerup/touchend/click/keydown son los que cuentan como gesto en Chrome y Safari (un pointerdown táctil no).
-  for(const type of ['pointerdown','pointerup','touchend','click','keydown'])window.addEventListener(type,unlock,{capture:true,passive:true});
+  // pointerup/touchend/click/keydown son los que cuentan como gesto en Chrome y Safari. Un pointerdown solo cuenta con
+  // ratón; con el dedo se salta, para no trabajar justo cuando se pinta la pulsación o empieza un desplazamiento.
+  const gesture=event=>{if(event.type!=='pointerdown'||event.pointerType==='mouse')unlock()};
+  for(const type of ['pointerdown','pointerup','touchend','click','keydown'])window.addEventListener(type,gesture,{capture:true,passive:true});
+  // Crear el contexto bloquea el hilo (unos 100-200 ms en un móvil modesto) y antes lo pagaba el primer toque. Se
+  // adelanta a un rato libre, con la página cargada y el avatar ya a la vista (o a los 6 s, si el 3D no llega). Con el
+  // sonido apagado no se crea; si el toque llega antes, o esto falla, lo crea `unlock` como siempre.
+  const prepare=()=>{if(on&&!audio)context()};
+  const whenIdle=()=>window.requestIdleCallback?window.requestIdleCallback(prepare,{timeout:3000}):prepare();
+  const pageLoaded=new Promise(done=>document.readyState==='complete'?done():window.addEventListener('load',done,{once:true}));
+  const avatarSeen=new Promise(done=>{document.addEventListener('faraday:avatar3d-ready',done,{once:true});pageLoaded.then(()=>setTimeout(done,6000))});
+  Promise.all([pageLoaded,avatarSeen]).then(()=>setTimeout(whenIdle,800));
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&audio&&audio.state!=='running')resume()});
   // Reverberación hecha con ruido que se apaga: da espacio a los sonidos para que no suenen a pitido seco.
   function room(){

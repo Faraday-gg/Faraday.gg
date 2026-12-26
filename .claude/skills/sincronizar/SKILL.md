@@ -26,7 +26,7 @@ git status -sb
 git fetch origin
 ```
 
-- Si estás en `main` o `preprod`, **para**: crea una rama `feat/...` o `fix/...` desde `origin/preprod` como dice AGENTS.md antes de escribir nada.
+- Usa el workspace y la rama de la tarea según `AGENTS.md`. Si estás en `main` o `preprod`, localiza primero el espacio correcto. Solo crea uno si es una tarea independiente que todavía no tiene uno.
 - Si hay cambios sin guardar que no son de esta sesión, pregunta antes de mezclarlos.
 
 ### 2. Reunir qué se ha hecho
@@ -81,5 +81,5 @@ Normas:
 1. Enseña al colaborador un resumen de qué documentos cambiaste y por qué.
 2. Haz commit solo de esos archivos (`git add <archivo>`, nunca `git add -A`), en la rama de la tarea:
    `Sincroniza la documentación con <resumen breve>`.
-3. Sube la rama (`git push -u origin <rama>`). Si la PR ya existe, deja un comentario con lo que se ha documentado (`gh pr comment`); si no existe, ábrela hacia `preprod` usando la entrada de la bitácora como base de la descripción.
-4. Cuando la PR esté lista y las comprobaciones hayan pasado, fusiónala hacia `preprod` según [AGENTS.md](../../../AGENTS.md). Para publicar en `main` hace falta autorización explícita de Luis o Álvaro.
+3. Entrega la documentación para revisión local. Sincronizar por sí solo no autoriza subir la rama ni abrir o actualizar una PR.
+4. Sigue las autorizaciones de [AGENTS.md](../../../AGENTS.md) para publicar y fusionar. La fusión hacia `preprod` requiere permiso expreso para esa PR y comprobaciones satisfactorias. Publicar en `main` requiere autorización adicional.

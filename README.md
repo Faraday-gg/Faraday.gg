@@ -46,19 +46,19 @@ node tests/ascension-chart.test.mjs
 node tests/ascension-flight.test.mjs
 ```
 
-## Amigos y ligas
+## Amigos
 
-Pulsa «Amigos y ligas» en el bloque «Con amigos» de la portada o en el menú. Desde el panel puedes entrar en tus ligas y al Circuito de amigos. Con tu cuenta puedes activar un apodo social, buscar a otros por su nombre de usuario y pedirles amistad, copiar tu enlace de amistad y aceptar invitaciones. Cada amigo sale con su personaje, separado en «En línea» y «Desconectados», y con «Retar» le mandas por el chat un duelo del juego que elijas ([decisión 0135](docs/decisiones/0135-amigos-buscar-online-chat-y-retos.md)). Tus amigos pueden ver tu presencia y la fecha en que jugaste recientemente si compartes actividad. El chat directo funciona entre amistades activas y conserva hasta 60 mensajes por conversación. El modo local con sesión simulada se prueba con `node tests/social.test.mjs`. Consulta la [decisión 0102](docs/decisiones/0102-portada-avatar-y-amigos.md).
+Pulsa «Amigos» en el bloque «Con amigos» de la portada o en el menú. Desde el panel puedes entrar en tus ligas y al Circuito de amigos. Con tu cuenta puedes activar un apodo social, buscar a otros por su nombre de usuario y pedirles amistad, copiar tu enlace de amistad y aceptar invitaciones. Cada amigo sale con su personaje, separado en «En línea» y «Desconectados», y con «Retar» le mandas por el chat un duelo del juego que elijas ([decisión 0135](docs/decisiones/0135-amigos-buscar-online-chat-y-retos.md)). Tus amigos pueden ver tu presencia y la fecha en que jugaste recientemente si compartes actividad. El chat directo funciona entre amistades activas y conserva hasta 60 mensajes por conversación. El modo local con sesión simulada se prueba con `node tests/social.test.mjs`. Consulta la [decisión 0102](docs/decisiones/0102-portada-avatar-y-amigos.md).
 
 ## Probar las celebraciones del avatar
 
-Abre el perfil → Armario y, en la barra de categorías, «Celebraciones» (la categoría «Emotes» tiene el catálogo de gestos y los favoritos de tu rueda del lobby, [decisión 0129](docs/decisiones/0129-celebraciones-emotes-y-amigos-con-avatar.md)). Elige un gesto para cada resultado en «Todos los modos» y usa «Ver» para probarlo con tu avatar. El selector de modalidad permite excepciones para reto diario, archivo, duelos de dos y tres, clasificatorias, Traza y Ascensión. Cada hueco puede heredar la elección general, recuperar el original o quedarse sin gesto. Se guarda automáticamente; al recargar conserva la configuración y, con cuenta, utiliza la sincronización del perfil.
+Abre el perfil → Armario y, en la barra de categorías, «Celebraciones». Primero eliges el momento («¿Cuándo?») y después el gesto («¿Qué hace?»): si es tuyo, se pone al tocarlo; si no, se prueba y se compra ahí mismo. La categoría «Emotes» tiene el catálogo y tu rueda del Salón ([decisión 0147](docs/decisiones/0147-gestos-de-pago-y-celebraciones-en-dos-pasos.md)). El selector de modalidad permite excepciones para reto diario, archivo, duelos de dos y tres, clasificatorias, Traza y Ascensión. Cada hueco puede heredar la elección general, recuperar el original o quedarse sin gesto. Se guarda automáticamente; al recargar conserva la configuración y, con cuenta, utiliza la sincronización del perfil.
 
-Para comprobar la herencia, elige Robot en «Todos los modos / ¡Casi casi!» y Dab en «Archivo / ¡Casi casi!»: el reto diario usa Robot y el archivo usa Dab. Los rivales de los duelos reciben la configuración al entrar en la partida. `node tests/celebraciones.test.mjs` comprueba los umbrales, la herencia, los datos inválidos y el catálogo. La venta de nuevos emotes sigue pendiente; consulta la [decisión 0096](docs/decisiones/0096-celebraciones-por-resultado.md). Ascensión utiliza esta misma selección con seis niveles propios.
+Para comprobar la herencia, elige Salto en «Todos los modos / ¡Casi casi!» y Giro en «Archivo / ¡Casi casi!» (los dos son gratis): el reto diario usa Salto y el archivo usa Giro. Los rivales de los duelos reciben la configuración al entrar en la partida. `node tests/celebraciones.test.mjs` comprueba los umbrales, la herencia, los datos inválidos y el catálogo. Los tramos y la herencia son los de la [decisión 0096](docs/decisiones/0096-celebraciones-por-resultado.md). Ascensión utiliza esta misma selección con seis niveles propios.
 
 ## Probar Ascensión
 
-Con `node preview-server.mjs`, abre «Ascensión» en la portada o en «Juega» del menú. Son siete categorías y 25 segundos por respuesta. La rareza editorial suma 10, 30, 60, 85 o 100 puntos y el propulsor recorre diez metros por punto. Un hallazgo «1 de un millón» vale 100 puntos y da 1.500 m de vuelo, incluidos 500 de impulso extra. Cada partida combina cuatro categorías familiares, dos de descubrimiento y una difícil, de siete temas distintos. Al menos un turno de descubrimiento cruza dos condiciones verificables. Las erratas claras se aceptan en el primer envío. Si hay varias coincidencias igual de cercanas, puedes reintentar mientras quede tiempo. Después de cada respuesta puedes descubrir ejemplos de otros niveles y consultar las fuentes.
+Con `node preview-server.mjs`, abre «Ascensión» en la portada o en «Juega» del menú. Son siete categorías y 45 segundos por respuesta. La rareza editorial suma 10, 30, 60, 85 o 100 puntos y el propulsor recorre diez metros por punto. Un hallazgo «1 de un millón» vale 100 puntos y da 1.500 m de vuelo, incluidos 500 de impulso extra. Cada partida combina cuatro categorías familiares, dos de descubrimiento y una difícil, de siete temas distintos. Al menos un turno de descubrimiento cruza dos condiciones verificables. Las erratas claras se aceptan en el primer envío. Si hay varias coincidencias igual de cercanas, puedes reintentar mientras quede tiempo. Después de cada respuesta puedes descubrir ejemplos de otros niveles y consultar las fuentes.
 
 El vuelo llena la ventana desde la plataforma hasta el espacio. El avatar lleva un propulsor y la tarjeta permanece legible a su lado en escritorio y debajo en móvil. El sonido distingue la fuerza del vuelo y las rarezas. Puedes seguir a la pregunta siguiente durante el vuelo, saltarlo o repetirlo. Con movimiento reducido, ves directamente la posición alcanzada.
 
@@ -84,6 +84,16 @@ Con el mismo servidor local, abre «Traza la tendencia» en la portada o en «Ju
 
 Ejecuta `node tests/premios-traza.test.mjs` para comprobar los premios y sus reintentos. `node scripts/simular-traza.mjs` compara su efecto en la economía con escenarios sintéticos. Ejecuta `node tests/tendencias.test.mjs` para verificar las 108 gráficas de la rotación, los límites de pendiente, las partidas extra y las comparaciones. Las cuatro migraciones de [Traza la tendencia](docs/base-de-datos.md#traza-la-tendencia) están aplicadas y su API de Vercel responde correctamente.
 
+## Probar el mercado
+
+En local no hay inicio de sesión, así que con `node preview-server.mjs` el mercado solo pide entrar. Para verlo lleno, arranca el mercado de demostración:
+
+```sh
+node scripts/mercado-demo.mjs
+```
+
+Abre <http://localhost:4600> y, en el menú, «Mercado». Cada puerto, del 4600 al 4607, es una cuenta inventada distinta: Demo (lo tiene todo), Nico (nivel 6, aún no puede vender), Sergio (le han superado una puja), Carmen (nivel 4, sin artículos), Dani (mucho saldo y tres unidades), Lucía (dos unidades y casi sin saldo), Marta (una unidad) y Hugo (una de cada artículo). Los demás jugadores son de guion: superan tu puja medio minuto después, compran lo que anuncias a un precio razonable, aceptan tu oferta si es la más alta y, en Intercambios, «Vega» espera con el código `FARA22`. Todo vive en una carpeta temporal que se crea de cero al arrancar: no toca `runtime/` ni Supabase. `node tests/mercado.test.mjs`, `node tests/ordenes.test.mjs`, `node tests/intercambios.test.mjs` y `node tests/vitrina.test.mjs` comprueban las reglas del servidor ([decisión 0142](docs/decisiones/0142-mercado-rediseno.md)).
+
 ## Despliegue: Vercel y Supabase
 
 - Vercel sirve `dist/` como web estática y la API con una única función, `api/index.mjs`. `vercel.json` reescribe `/api/<ruta>` y `/daily-content.js` hacia ella y fija la región `fra1`, junto a la base de datos.
@@ -94,7 +104,7 @@ Ejecuta `node tests/premios-traza.test.mjs` para comprobar los premios y sus rei
 
 ## Contenido en Supabase
 
-Las jornadas, preguntas e imágenes se sirven desde Supabase. Se editan en `content/archivo/` (una jornada por archivo, del 9 de agosto al 8 de noviembre de 2026), `dist/questions.json` (piloto), `content/jornadas/` (una jornada por archivo, del 16 de noviembre al 14 de diciembre; se validan con `node research/validar-jornadas.mjs DESDE HASTA`), `content-engine.mjs` y `dist/assets/`. Para añadir o revisar jornadas del archivo: `node research/foto-commons.mjs` busca y descarga fotos de Commons solo con licencia libre y `node research/validar-archivo.mjs DESDE HASTA` comprueba cada jornada. **No hay que publicarlas a mano**: al fusionar en `main`, el despliegue de producción de Vercel sube a Supabase solo lo que ha cambiado (`buildCommand` de `vercel.json`). Para revisar qué cambiaría o publicar sin esperar a Vercel:
+Las jornadas, preguntas e imágenes se sirven desde Supabase. Se editan en `content/archivo/` (una jornada por archivo, del 9 de agosto al 8 de noviembre de 2026), `dist/questions.json` (piloto), `content/jornadas/` (una jornada por archivo, del 16 de noviembre de 2026 al 1 de marzo de 2027; se validan con `node research/validar-jornadas.mjs DESDE HASTA`), `content-engine.mjs` y `dist/assets/`. Para añadir o revisar jornadas del archivo: `node research/foto-commons.mjs` busca y descarga fotos de Commons solo con licencia libre y `node research/validar-archivo.mjs DESDE HASTA` comprueba cada jornada. **No hay que publicarlas a mano**: al fusionar en `main`, el despliegue de producción de Vercel sube a Supabase solo lo que ha cambiado (`buildCommand` de `vercel.json`). Para revisar qué cambiaría o publicar sin esperar a Vercel:
 
 ```sh
 node --env-file=.env scripts/publicar-contenido.mjs --prueba

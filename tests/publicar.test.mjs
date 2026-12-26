@@ -44,11 +44,11 @@ const content=buildContent(URL_BASE);
 
 // 1. Primera publicación: todo.
 let result=await run();
-// Archivo (92 jornadas) + piloto (7) + banco editorial (29). Fotos distintas: las del archivo y el piloto (solo el 15–20 % lleva) y las del banco.
-assert.deepEqual(result,{images:66,days:128,questions:384,replaced:[],generated:0});
-assert.equal(sb.questions.size,384);assert.equal(sb.objects.size,66);
+// Archivo (92 jornadas) + piloto (7) + escritas a mano después (106). Fotos distintas: las del archivo y el piloto (solo el 15–20 % lleva) y las del banco.
+assert.deepEqual(result,{images:108,days:205,questions:615,replaced:[],generated:0});
+assert.equal(sb.questions.size,615);assert.equal(sb.objects.size,108);
 assert([...sb.questions.values()].every(q=>!q.content.image||q.content.image.src.startsWith(`${URL_BASE}/storage/v1/object/public/${BUCKET}/`)),'Las imágenes (cuando la pregunta lleva) apuntan a Storage');
-assert.equal(sb.days.get('2026-11-09').source,'piloto');assert.equal(sb.days.get('2026-12-14').source,'piloto');
+assert.equal(sb.days.get('2026-11-09').source,'piloto');assert.equal(sb.days.get('2026-12-14').source,'piloto');assert.equal(sb.days.get('2027-03-01').source,'piloto');
 
 // 2. Sin cambios: no escribe nada (aunque Postgres haya reordenado las claves de jsonb).
 sb.calls.length=0;result=await run();

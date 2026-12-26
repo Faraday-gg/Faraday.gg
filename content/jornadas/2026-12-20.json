@@ -1,0 +1,156 @@
+{
+  "id": "2026-12-20",
+  "name": "Domingo",
+  "theme": "Un burrito, un sol a dieta y diez amigos",
+  "questions": [
+    {
+      "id": "jornada-2026-12-20-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "espacio",
+      "ambito": "mundial",
+      "tag": "Dieta solar",
+      "title": "¿Cuántos elefantes adelgaza el Sol cada segundo?",
+      "detail": "El Sol convierte parte de su masa en luz sin descanso. Medimos lo que pierde en elefantes africanos de 6 toneladas.",
+      "unit": "elefantes/s",
+      "answer": 710000,
+      "math": "El Sol transforma en energía 4.260 millones de kg por segundo. Entre 6.000 kg por elefante: 710.000 elefantes.",
+      "referenceExpression": "4260000000 ÷ 6000",
+      "assumptions": "Solo contamos la masa que se convierte en energía por fusión, no la que se escapa con el viento solar.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Sun",
+          "url": "https://en.wikipedia.org/wiki/Sun",
+          "fact": "El Sol convierte masa en energía a un ritmo de 4.260 millones de kg por segundo."
+        },
+        {
+          "title": "Wikipedia · African bush elephant",
+          "url": "https://en.wikipedia.org/wiki/African_bush_elephant",
+          "fact": "Un macho adulto pesa entre 5,2 y 6,9 toneladas."
+        }
+      ],
+      "reasoning": {
+        "heading": "La luz también pesa",
+        "steps": [
+          "Según la famosa fórmula de Einstein, la energía sale de la masa: el Sol brilla porque pierde peso.",
+          "Pierde unos 4 millones de toneladas por segundo. Con elefantes de 6 toneladas, serán cientos de miles.",
+          "Salen 710.000 elefantes por segundo. Tranquilidad: es tan grande que a ese ritmo no se le nota en miles de millones de años."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos la masa que pierde en un segundo entre un elefante.",
+        "rows": [
+          {
+            "label": "Masa perdida por segundo",
+            "value": "4.260.000.000 kg",
+            "source": 1
+          },
+          {
+            "label": "Un elefante africano",
+            "value": "÷ 6.000 kg",
+            "source": 2
+          }
+        ],
+        "result": "Elefantes por segundo"
+      }
+    },
+    {
+      "id": "jornada-2026-12-20-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "transporte",
+      "ambito": "latam",
+      "tag": "Si me ven, voy camino a Belén",
+      "title": "Si hubiera camino por encima del mar, ¿cuántos días tardaría el burrito sabanero en ir de Caracas a Belén?",
+      "detail": "El villancico venezolano no aclara la ruta. En línea recta, con ocho horas de marcha al día a 5 km/h y el lucerito mañanero de GPS.",
+      "unit": "días",
+      "answer": 262.925,
+      "math": "De Caracas a Belén hay unos 10.517 km en línea recta. A 40 km al día: unos 263 días.",
+      "referenceExpression": "10517 ÷ (5 × 8)",
+      "assumptions": "Distancia sobre la superficie de la Tierra calculada con las coordenadas de las dos ciudades. El paso y las horas de marcha son supuestos del juego.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Caracas",
+          "url": "https://en.wikipedia.org/wiki/Caracas",
+          "fact": "Coordenadas de Caracas: 10°30′ N, 66°55′ O."
+        },
+        {
+          "title": "Wikipedia · Bethlehem",
+          "url": "https://en.wikipedia.org/wiki/Bethlehem",
+          "fact": "Coordenadas de Belén: 31°42′ N, 35°12′ E."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un océano y muchas zanahorias",
+        "steps": [
+          "Entre Venezuela y Belén están el Atlántico y casi todo el Mediterráneo: más de una cuarta parte de la vuelta al mundo.",
+          "Un burrito a 5 km/h durante 8 horas hace 40 km al día. Para 10.000 km necesita 250 días.",
+          "Con 10.517 km son 263 días. Para llegar en Nochebuena tendría que salir a comienzos de abril."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos el viaje entre lo que avanza el burrito cada día.",
+        "rows": [
+          {
+            "label": "De Caracas a Belén",
+            "value": "10.517 km"
+          },
+          {
+            "label": "Avance por jornada",
+            "value": "÷ 40 km",
+            "assumed": true
+          }
+        ],
+        "result": "Días de camino"
+      }
+    },
+    {
+      "id": "jornada-2026-12-20-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cultura",
+      "ambito": "mundial",
+      "tag": "Sorteo secreto",
+      "title": "Diez amigos juegan al amigo invisible. ¿De cuántas maneras distintas puede salir el sorteo sin que nadie se regale a sí mismo?",
+      "detail": "También se llama amigo secreto. Cada persona saca un papelito y nadie puede sacar su propio nombre.",
+      "unit": "sorteos",
+      "answer": 1334961,
+      "math": "Hay 3.628.800 formas de repartir 10 papelitos. Quitando aquellas en las que alguien se toca a sí mismo quedan 1.334.961.",
+      "referenceExpression": "3628800 ÷ 2,718281828",
+      "assumptions": "Contamos cada reparto completo como un sorteo distinto. El resultado exacto es 1.334.961; dividir entre el número e y redondear da la misma cifra.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Derangement",
+          "url": "https://en.wikipedia.org/wiki/Derangement",
+          "fact": "Con 10 elementos hay 1.334.961 permutaciones en las que ninguno queda en su sitio."
+        }
+      ],
+      "reasoning": {
+        "heading": "Papelitos que se multiplican",
+        "steps": [
+          "El primero puede sacar 10 papelitos, el siguiente 9, luego 8… Multiplicando salen 3.628.800 repartos.",
+          "Hay que quitar los repartos en los que alguien saca su nombre. Un resultado curioso dice que siempre queda más o menos un 37 %.",
+          "El 37 % de 3,6 millones son 1.334.961 sorteos válidos. Con uno al año, habría para más de un millón de Navidades."
+        ]
+      },
+      "calc": {
+        "intro": "Contamos todos los repartos y nos quedamos con los válidos.",
+        "rows": [
+          {
+            "label": "Repartos posibles",
+            "value": "3.628.800"
+          },
+          {
+            "label": "Sin regalarse a uno mismo",
+            "value": "÷ 2,71828",
+            "source": 1
+          }
+        ],
+        "result": "Sorteos válidos"
+      }
+    }
+  ]
+}

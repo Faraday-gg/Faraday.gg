@@ -20,6 +20,8 @@
     const had=view?.level;view=next;loadedAt=Date.now();
     if(view.season&&view.account&&had&&view.level>had)toast(`¡Nivel ${view.level} del pase de batalla!${view.ready?' Tienes premios por recoger.':''}`);
     redraw();
+    // La página de Plus enseña la pista Plus (decisión 0138): se entera de que hay datos nuevos.
+    document.dispatchEvent(new CustomEvent('faraday:pase'));
   }
   // Pregunta al servidor cómo va el pase. force = aunque se haya mirado hace poco.
   function load(force=false){
@@ -37,13 +39,12 @@
     const found=keys.map(key=>{const [slot,id]=key.split(':');return window.Avatar?.find(slot,id)}).filter(Boolean);
     return found.find(one=>one.for===bodyOf())||found[0]||null;
   }
-  const ZOOM={top:'torso',neck:'torso',bottom:'legs',shoes:'shoes'};
   // Cómo se enseña un premio: {art, name, text}. text = la frase larga, para los avisos.
   function show(reward){
     if(reward.kind==='coins')return {art:'<span class="pase-coin" aria-hidden="true">≈</span>',name:`+${int(reward.amount)}`,text:`${int(reward.amount)} faradios`};
     if(reward.kind==='chest'){const chest=window.Chests?.CHESTS?.[reward.type];return {art:window.ChestOpen?.art?.(reward.type)||'',name:`Cofre ${chest?.name||''}`,text:`Cofre ${chest?.name||''}`}}
-    const item=piece(reward),zoom=item?ZOOM[item.slot]||'':'';
-    return {art:item?Avatar.render(Avatar.preview(item,bodyOf()),{bust:!zoom,zoom}):'',name:item?.name||'Pieza',text:item?.name||'Pieza nueva'};
+    const item=piece(reward);
+    return {art:item?Avatar.render(Avatar.preview(item,bodyOf()),Avatar.framing(item)):'',name:item?.name||'Pieza',text:item?.name||'Pieza nueva'};
   }
   const KIND={coins:'Faradios',chest:'Cofre',item:'Pieza'};
   const plusOn=()=>!!view?.plus;
@@ -63,7 +64,7 @@
     else if(view.plus)cta='<p class="pase-plus-on"><span aria-hidden="true">👑</span> Pase Plus activo: misiones, hitos y premios extra desbloqueados</p>';
     else{
       const extra=view.missions.length+view.chains.filter(one=>one.track==='plus').length;
-      cta=`<div class="pase-cta"><ul class="pase-perks"><li>${LOCK}<b>${view.missions.length} misiones Plus</b> al día y a la semana</li><li>${LOCK}<b>${view.chains.filter(one=>one.track==='plus').length} hitos</b> exclusivos y más puntos por paso</li><li>${LOCK}<b>Pista Plus</b> con cofres y piezas${view.waiting?`: <b>${view.waiting} ${view.waiting===1?'premio te espera':'premios te esperan'} ya</b>`:''}</li></ul>
+      cta=`<div class="pase-cta"><ul class="pase-perks"><li>${LOCK}<span><b>${view.missions.length} misiones Plus</b> al día y a la semana</span></li><li>${LOCK}<span><b>${view.chains.filter(one=>one.track==='plus').length} hitos</b> exclusivos y más puntos por paso</span></li><li>${LOCK}<span><b>Pista Plus</b> con cofres y piezas${view.waiting?`: <b>${view.waiting} ${view.waiting===1?'premio te espera':'premios te esperan'} ya</b>`:''}</span></li></ul>
 ${o.enabled?`<button type="button" class="pase-gold" data-subscribe>👑 Desbloquear el Pase Plus${o.price?` · ${o.price}`:''}</button><small>Va con Plus: un solo pago. Lo que ya has ganado se recoge de golpe.</small>`:'<small>El Pase Plus va con la suscripción Plus, que todavía no se puede contratar.</small>'}</div>`;
     }
     return `<section class="pase-hero" aria-label="Pase de batalla, temporada ${view.season.n}">
@@ -105,7 +106,7 @@ ${plusOn()?'':'<p class="mission-chest">Las misiones Plus avanzan mientras juega
   // Hitos: cinco pasos cada uno, con metas cada vez más altas; el siguiente se desbloquea al recoger el anterior.
   function chainCard(chain){
     const nodes=Array.from({length:chain.steps},(_,index)=>`<li class="${index<chain.step?'is-done':index===chain.step&&!chain.complete?'is-now':''}" aria-label="Paso ${index+1}${index<chain.step?', recogido':''}"><span>${index<chain.step?'✓':index+1}</span></li>`).join('');
-    const reward=chain.reward,prize=`${reward.chest?`Cofre ${window.Chests?.CHESTS?.[reward.chest]?.name||''}`:`+${int(reward.coins)} ${COIN}`} · +${reward.pp} PP`;
+    const reward=chain.reward,prize=`${reward.chest?`Cofre ${window.Chests?.CHESTS?.[reward.chest]?.name||''}`:`+${int(reward.coins)}&nbsp;${COIN}`}&nbsp;· +${reward.pp}&nbsp;PP`;
     const action=chain.complete?'<span class="mission-check" aria-label="Completado">✓</span>'
       :chain.done&&!chain.locked?`<button type="button" class="game-primary" data-pase-hito="${chain.id}">Recoger</button>`
       :`<span class="mission-side"><span class="mission-prize">${prize}</span>${chain.locked?`<span class="pase-lockline">${LOCK}Plus</span>`:''}</span>`;
@@ -121,7 +122,7 @@ ${view.account?'':'<p class="mission-chest">Entra con tu cuenta para que tus res
     const reward=row[track];
     if(!reward)return '<span class="pase-cell is-empty" aria-hidden="true"></span>';
     const state=reward.state,look=show(reward);
-    const badge=state==='claimed'?'<i class="pase-mark is-done" aria-hidden="true">✓</i>':state==='ready'?'<i class="pase-mark is-ready">Recoger</i>':state==='waiting'?`<i class="pase-mark is-wait">${LOCK}Te espera</i>`:track==='plus'&&!view.plus?`<i class="pase-mark is-lock" aria-hidden="true">${LOCK}</i>`:'';
+    const badge=state==='claimed'?'<i class="pase-mark is-done" aria-hidden="true">✓</i>':state==='ready'?'<i class="pase-mark is-ready">Recoger</i>':state==='waiting'||(track==='plus'&&!view.plus)?`<i class="pase-mark is-lock" aria-hidden="true">${LOCK}</i>`:'';
     const label=`Nivel ${row.level}, ${track==='plus'?'Plus':'gratis'}: ${look.text}. ${state==='claimed'?'Recogido':state==='ready'?'Listo para recoger':state==='waiting'?'Te espera con Plus':'Por conseguir'}`;
     return `<button type="button" class="pase-cell" data-state="${state}" data-kind="${reward.kind}" data-track="${track}" data-pase-level="${row.level}" aria-label="${label}"><span class="pase-cell-art">${look.art}</span><span class="pase-cell-name">${look.name}</span><small>${KIND[reward.kind]}</small>${badge}</button>`;
   }
@@ -156,7 +157,8 @@ ${view.account?'':'<p class="mission-chest">Entra con tu cuenta para que tus res
     const close=()=>{document.removeEventListener('keydown',onKey,true);box.remove()};
     const onKey=event=>{if(event.key==='Escape'){event.stopImmediatePropagation();close()}};
     box.addEventListener('click',event=>{if(event.target===box||event.target.closest('button'))close()});
-    document.addEventListener('keydown',onKey,true);document.body.append(box);box.querySelector('button').focus();
+    // preventScroll: con muchos premios, el foco en «Seguir» abría la ventana ya por abajo.
+    document.addEventListener('keydown',onKey,true);document.body.append(box);box.querySelector('button').focus({preventScroll:true});
   }
 
   // Recoger algo: misión Plus, hito o premios de nivel. Después se redibuja con lo que dice el servidor.
@@ -194,5 +196,14 @@ ${view.account?'':'<p class="mission-chest">Entra con tu cuenta para que tus res
   document.addEventListener('faraday:plan',()=>soon(500));
   window.Pase={header,tabs,plusMissions,body,pp,centre,load,sub:()=>sub,showing:()=>!!view?.season,
     // Lo que queda por recoger del pase (misiones Plus, hitos y premios de nivel), para el punto de la pestaña.
-    todo:()=>view?.season&&view.account?(view.todo||0)+(view.ready||0):0};
+    todo:()=>view?.season&&view.account?(view.todo||0)+(view.ready||0):0,
+    // La pista Plus de la temporada para la página de Plus (decisión 0138), con lo que dijo el servidor:
+    // waiting = premios Plus de niveles ya alcanzados que esperan a Plus; total = toda la pista Plus. Cada uno con
+    // {coins, chests, items: [nombre]}. null si no hay temporada o aún no se sabe.
+    plusTrack:()=>{
+      if(!view?.season)return null;
+      const sum=rows=>{const out={coins:0,chests:0,items:[]};for(const reward of rows){if(reward.kind==='coins')out.coins+=reward.amount||0;else if(reward.kind==='chest')out.chests++;else out.items.push(show(reward).name)}return out};
+      const plus=view.track.map(row=>row.plus).filter(Boolean);
+      return {season:view.season.name,days:view.season.days,account:!!view.account,level:view.level,waiting:sum(plus.filter(reward=>reward.state==='waiting')),total:sum(plus)};
+    }};
 })();

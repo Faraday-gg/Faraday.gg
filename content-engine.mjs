@@ -132,6 +132,9 @@ export function getDay(date,{persist=true,directory=process.env.DAYS_DIRECTORY||
  const day={id:date,name:new Intl.DateTimeFormat('es-ES',{weekday:'long',timeZone:'Europe/Madrid'}).format(new Date(date+'T12:00:00Z')),theme:questions.map(q=>q.tag).join(' · '),questions};
  if(persist){fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file+'.tmp',JSON.stringify(day));fs.renameSync(file+'.tmp',file)}return day;
 }
+// Último día con jornada: el del banco de plantillas o el de la última jornada escrita a mano, el que caiga más tarde.
+const bankEnd=new Date(start+(Math.floor(pool.length/3)-1)*dayMs).toISOString().slice(0,10);
+export const LAST_DAY=[bankEnd,editorialDays.at(-1).id].sort().at(-1);
 // options se pasa a getDay: {persist:false} evita escribir en disco (p. ej. en Vercel, de solo lectura).
 export function calendar(date=madridDate(),options={}){
  const end=Math.max(Date.parse('2026-11-15T12:00:00Z'),Date.parse(date+'T12:00:00Z'));
@@ -139,5 +142,5 @@ export function calendar(date=madridDate(),options={}){
  // Jornadas más antiguas que la ventana de 30 días: solo un resumen; el navegador pide la jornada completa a /api/day al abrirla.
  const from=new Date(end-29*dayMs).toISOString().slice(0,10);
  const older=editorialDays.filter(d=>d.id<from).map(d=>({id:d.id,name:d.name,theme:d.theme,categories:d.questions.map(q=>q.category)}));
- return {date,first:FIRST_DAY,days,archive:older,availableThrough:new Date(start+(Math.floor(pool.length/3)-1)*dayMs).toISOString().slice(0,10),generation:'verified-editorial-bank',exhausted:!getDay(date,options)};
+ return {date,first:FIRST_DAY,days,archive:older,availableThrough:LAST_DAY,generation:'verified-editorial-bank',exhausted:!getDay(date,options)};
 }

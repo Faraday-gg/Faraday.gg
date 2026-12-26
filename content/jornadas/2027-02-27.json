@@ -1,0 +1,166 @@
+{
+  "id": "2027-02-27",
+  "name": "Sábado",
+  "theme": "Túneles, carcajadas y ranitas",
+  "questions": [
+    {
+      "id": "jornada-2027-02-27-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "transporte",
+      "ambito": "mundial",
+      "tag": "Metro directo a las antípodas",
+      "title": "Si hubiera un túnel que atravesara la Tierra por el centro y te dejaras caer, ¿cuántos minutos tardarías en salir por el otro lado?",
+      "detail": "No hace falta motor: la gravedad te lleva hasta el centro y el impulso te saca por el otro lado. Agárrate a algo al llegar, o vuelves a caer.",
+      "unit": "minutos",
+      "answer": 42.21719621722748,
+      "math": "El viaje dura π × √(radio ÷ gravedad) = 3,14 × 806 = 2.533 segundos: 42 minutos.",
+      "referenceExpression": "π × √(6371000 ÷ 9,8) ÷ 60",
+      "assumptions": "Un planeta igual de denso por todas partes, sin aire en el túnel y sin roca derretida. O sea, un planeta más cómodo.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Gravity train",
+          "url": "https://en.wikipedia.org/wiki/Gravity_train",
+          "fact": "Un viaje en caída por un túnel recto a través de la Tierra duraría unos 42 minutos."
+        }
+      ],
+      "reasoning": {
+        "heading": "El viaje más barato de la historia",
+        "steps": [
+          "Al caer vas cada vez más rápido. En el centro pasarías a unos 28.000 km/h.",
+          "Desde ahí la gravedad te frena poco a poco, y llegas arriba justo con velocidad cero.",
+          "Son 42 minutos. Lo más raro: si el túnel no pasara por el centro, tardarías exactamente lo mismo."
+        ]
+      },
+      "calc": {
+        "intro": "El radio y la gravedad deciden el tiempo.",
+        "rows": [
+          {
+            "label": "Radio de la Tierra",
+            "value": "6.371.000 m"
+          },
+          {
+            "label": "Entre la gravedad",
+            "value": "÷ 9,8 m/s²"
+          },
+          {
+            "label": "Raíz cuadrada",
+            "value": "806 s"
+          },
+          {
+            "label": "Por π, y a minutos",
+            "value": "× 3,14 ÷ 60",
+            "source": 1
+          }
+        ],
+        "result": "Minutos de túnel"
+      }
+    },
+    {
+      "id": "jornada-2027-02-27-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cuerpo",
+      "ambito": "mundial",
+      "tag": "Ja, ja, ja",
+      "title": "¿Cuántas veces se ríe una persona en 80 años de vida?",
+      "detail": "Un adulto se ríe unas 18 veces al día, casi siempre acompañado y casi nunca por un chiste. Un lunes de lluvia, algunas menos.",
+      "unit": "risas",
+      "answer": 525600,
+      "math": "18 risas al día × 365 días × 80 años = 525.600.",
+      "referenceExpression": "18 × 365 × 80",
+      "assumptions": "Es una media de adultos. Los niños se ríen más, así que seguramente nos quedamos cortos.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Laughter",
+          "url": "https://en.wikipedia.org/wiki/Laughter",
+          "fact": "Un adulto se ríe de media unas 18 veces al día."
+        }
+      ],
+      "reasoning": {
+        "heading": "Medio millón de carcajadas",
+        "steps": [
+          "18 al día son más de 6.500 risas al año.",
+          "En diez años, unas 65.700. En ochenta, ocho veces más.",
+          "Salen 525.600, y qué casualidad: son justo los minutos que tiene un año. Una risa por minuto durante un año entero."
+        ]
+      },
+      "calc": {
+        "intro": "Multiplicamos las risas diarias por los días de una vida.",
+        "rows": [
+          {
+            "label": "Risas al día",
+            "value": "18",
+            "source": 1
+          },
+          {
+            "label": "Días del año",
+            "value": "× 365"
+          },
+          {
+            "label": "Años de vida",
+            "value": "× 80",
+            "assumed": true
+          }
+        ],
+        "result": "Risas en una vida"
+      }
+    },
+    {
+      "id": "jornada-2027-02-27-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "naturaleza",
+      "ambito": "latam",
+      "tag": "Concierto sin entrada",
+      "title": "¿Cuántas ranitas coquí vivirían en un trozo de bosque de Puerto Rico del tamaño de una cancha de fútbol?",
+      "detail": "Es una rana diminuta que canta su propio nombre, «co-quí», toda la noche y con un volumen increíble. Los puertorriqueños no saben dormir sin ella.",
+      "unit": "ranas",
+      "answer": 14280,
+      "math": "Hay unas 20.000 por hectárea. Una cancha ocupa 0,714 hectáreas: 14.280 ranas.",
+      "referenceExpression": "20000 × 0,714",
+      "assumptions": "Densidad estimada en los mejores bosques, y cambia con la época del año.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Common coquí",
+          "url": "https://en.wikipedia.org/wiki/Common_coqu%C3%AD",
+          "fact": "Se han estimado densidades de 20.000 ranas por hectárea."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-02-27-3.jpg",
+        "alt": "Una ranita coquí canta sobre una hoja con la garganta hinchada como un globo",
+        "credit": "Thibaud Aronson",
+        "url": "https://commons.wikimedia.org/wiki/File:Eleutherodactylus_coqui_457039369.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "reasoning": {
+        "heading": "Dos ranas por metro cuadrado",
+        "steps": [
+          "Una hectárea son 10.000 metros cuadrados: tocan a dos ranas en cada uno.",
+          "La cancha es algo menor que una hectárea, así que serán menos de 20.000.",
+          "Unas 14.280, y cantan los machos. Ningún estadio ha tenido nunca una afición tan entregada."
+        ]
+      },
+      "calc": {
+        "intro": "Multiplicamos la densidad por el tamaño de una cancha.",
+        "rows": [
+          {
+            "label": "Ranas por hectárea",
+            "value": "20.000",
+            "source": 1
+          },
+          {
+            "label": "Una cancha",
+            "value": "× 0,714 ha"
+          }
+        ],
+        "result": "Ranas en la cancha"
+      }
+    }
+  ]
+}

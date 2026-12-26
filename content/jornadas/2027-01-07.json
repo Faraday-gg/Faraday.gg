@@ -1,0 +1,170 @@
+{
+  "id": "2027-01-07",
+  "name": "Jueves",
+  "theme": "Ajolotes, ceros e hipo",
+  "questions": [
+    {
+      "id": "jornada-2027-01-07-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "naturaleza",
+      "ambito": "latam",
+      "tag": "Biblioteca con branquias",
+      "title": "¿Cuántas veces más ADN tiene el ajolote mexicano que tú?",
+      "detail": "Vive en los canales de Xochimilco, en Ciudad de México, sonríe siempre y puede volver a crecerle una pata entera. Todo eso hay que tenerlo apuntado en algún sitio.",
+      "unit": "veces",
+      "answer": 10.32258064516129,
+      "math": "El genoma del ajolote tiene 32.000 millones de bases; el humano, 3.100 millones. 32.000 ÷ 3.100 = 10,3 veces.",
+      "referenceExpression": "32000 ÷ 3100",
+      "assumptions": "Comparamos el tamaño del genoma. Más ADN no significa más inteligencia ni más genes útiles: mucho es texto repetido.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Axolotl",
+          "url": "https://en.wikipedia.org/wiki/Axolotl",
+          "fact": "Su genoma, de 32.000 millones de pares de bases, es de los más grandes secuenciados."
+        },
+        {
+          "title": "Wikipedia · Human genome",
+          "url": "https://en.wikipedia.org/wiki/Human_genome",
+          "fact": "El genoma humano tiene unos 3.100 millones de pares de bases."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-01-07-1.jpg",
+        "alt": "Un ajolote blanco con branquias rojas como plumas a los lados de la cabeza",
+        "credit": "Scazon",
+        "url": "https://commons.wikimedia.org/wiki/File:2Axolotl.jpg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "reasoning": {
+        "heading": "El libro gordo del ajolote",
+        "steps": [
+          "El ADN es como un libro de instrucciones. El humano tiene unos 3.000 millones de letras.",
+          "El del ajolote supera los 30.000 millones, así que la respuesta ronda las diez veces.",
+          "Salen 10,3. Tú no puedes regenerar una pierna, pero él no puede leer esto."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos un genoma entre el otro.",
+        "rows": [
+          {
+            "label": "Genoma del ajolote",
+            "value": "32.000 millones",
+            "source": 1
+          },
+          {
+            "label": "Genoma humano",
+            "value": "÷ 3.100 millones",
+            "source": 2
+          }
+        ],
+        "result": "Veces más ADN"
+      }
+    },
+    {
+      "id": "jornada-2027-01-07-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "dinero",
+      "ambito": "latam",
+      "tag": "Ceros a la basura",
+      "title": "¿Cuántos ceros en total le quitó Venezuela a su moneda, el bolívar, entre 2008 y 2021?",
+      "detail": "La inflación subía tanto que los precios no cabían en las calculadoras. Se hicieron tres recortes: en 2008, en 2018 y en 2021.",
+      "unit": "ceros",
+      "answer": 14,
+      "math": "Tres ceros en 2008, cinco en 2018 y seis en 2021: 3 + 5 + 6 = 14.",
+      "referenceExpression": "3 + 5 + 6",
+      "assumptions": "Contamos los ceros de las tres reconversiones monetarias oficiales.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Venezuelan bolívar",
+          "url": "https://en.wikipedia.org/wiki/Venezuelan_bol%C3%ADvar",
+          "fact": "El bolívar perdió tres ceros en 2008, cinco en 2018 y seis en 2021."
+        }
+      ],
+      "reasoning": {
+        "heading": "Tres cortes de tijera",
+        "steps": [
+          "El primer recorte, en 2008, quitó tres ceros: mil bolívares pasaron a ser uno.",
+          "Diez años después cayeron cinco más, y en 2021 otros seis, el recorte más grande.",
+          "En total, 14 ceros. Un bolívar de 2021 equivale a 100 billones de los de 2007: un uno seguido de catorce ceros."
+        ]
+      },
+      "calc": {
+        "intro": "Sumamos los ceros de cada recorte.",
+        "rows": [
+          {
+            "label": "Recorte de 2008",
+            "value": "3 ceros",
+            "source": 1
+          },
+          {
+            "label": "Recorte de 2018",
+            "value": "+ 5 ceros",
+            "source": 1
+          },
+          {
+            "label": "Recorte de 2021",
+            "value": "+ 6 ceros",
+            "source": 1
+          }
+        ],
+        "result": "Ceros eliminados"
+      }
+    },
+    {
+      "id": "jornada-2027-01-07-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cuerpo",
+      "ambito": "mundial",
+      "tag": "Hip, hip, hipo",
+      "title": "Charles Osborne tuvo hipo durante 68 años seguidos. ¿Cuántas veces hipaba por minuto, de media?",
+      "detail": "Le empezó en 1922 mientras pesaba un cerdo y le duró hasta 1990. Se calcula que hipó 430 millones de veces. Sí, le dieron sustos.",
+      "unit": "veces/min",
+      "answer": 12.02283331767569,
+      "math": "68 años son 35,8 millones de minutos. 430 millones ÷ 35,8 millones = 12 por minuto.",
+      "referenceExpression": "430000000 ÷ (68 × 525960)",
+      "assumptions": "Media de todo el periodo, día y noche. En sus peores años llegaba a 40 por minuto y al final bajó a unos 20.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Charles Osborne",
+          "url": "https://en.wikipedia.org/wiki/Charles_Osborne_(hiccups)",
+          "fact": "Tuvo hipo durante 68 años, de 1922 a 1990: unos 430 millones de veces."
+        }
+      ],
+      "reasoning": {
+        "heading": "El hipo más terco del mundo",
+        "steps": [
+          "Un año tiene algo más de medio millón de minutos; 68 años son unos 36 millones.",
+          "Si repartes 430 millones de hipos en 36 millones de minutos, tocan a más de diez en cada uno.",
+          "Salen 12 por minuto, uno cada cinco segundos. Aun así se casó dos veces y tuvo ocho hijos."
+        ]
+      },
+      "calc": {
+        "intro": "Repartimos los hipos entre los minutos de 68 años.",
+        "rows": [
+          {
+            "label": "Hipos en total",
+            "value": "430.000.000",
+            "source": 1
+          },
+          {
+            "label": "Años con hipo",
+            "value": "÷ 68",
+            "source": 1
+          },
+          {
+            "label": "Minutos de un año",
+            "value": "÷ 525.960"
+          }
+        ],
+        "result": "Hipos por minuto"
+      }
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "id": "2027-01-25",
+  "name": "Lunes",
+  "theme": "Goles contados, butacas y golf lunar",
+  "questions": [
+    {
+      "id": "jornada-2027-01-25-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "deportes",
+      "ambito": "espana",
+      "tag": "Campeones con lo justo",
+      "title": "Cuando España ganó el Mundial de 2010, ¿cada cuántos minutos marcaba un gol?",
+      "detail": "Fue campeona con solo 8 goles en siete partidos, el último con prórroga. En 2026 volvió a ganar, pero aquella primera se sufrió mucho más.",
+      "unit": "minutos",
+      "answer": 82.5,
+      "math": "Siete partidos de 90 minutos y 30 de prórroga son 660 minutos. 660 ÷ 8 = 82,5.",
+      "referenceExpression": "(7 × 90 + 30) ÷ 8",
+      "assumptions": "No contamos los minutos de descuento.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Spain at the FIFA World Cup",
+          "url": "https://en.wikipedia.org/wiki/Spain_at_the_FIFA_World_Cup",
+          "fact": "En 2010 España jugó 7 partidos, marcó 8 goles y fue campeona; repitió título en 2026."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un gol por partido, y gracias",
+        "steps": [
+          "Perdió el primer partido y ganó los cuatro últimos por el mismo resultado: 1 a 0.",
+          "Ocho goles en siete partidos es poco más de uno por encuentro.",
+          "Uno cada 82,5 minutos. El más famoso, el de Iniesta en la final, tardó 116 en llegar."
+        ]
+      },
+      "calc": {
+        "intro": "Sumamos los minutos jugados y dividimos entre los goles.",
+        "rows": [
+          {
+            "label": "Siete partidos",
+            "value": "630 min",
+            "source": 1
+          },
+          {
+            "label": "Prórroga de la final",
+            "value": "+ 30 min"
+          },
+          {
+            "label": "Goles marcados",
+            "value": "÷ 8",
+            "source": 1
+          }
+        ],
+        "result": "Minutos por gol"
+      }
+    },
+    {
+      "id": "jornada-2027-01-25-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cultura",
+      "ambito": "latam",
+      "tag": "Función para todos",
+      "title": "¿Cuántas noches seguidas tendría que llenarse el Teatro Colón para que pasaran por él todos los habitantes de Buenos Aires?",
+      "detail": "Tiene una de las mejores acústicas del mundo: dicen que se oye hasta al que abre un caramelo en la última fila.",
+      "unit": "noches",
+      "answer": 889.0163464295956,
+      "math": "Caben 2.487 personas sentadas y unas 1.000 de pie: 3.487. 3,1 millones ÷ 3.487 = 889 noches.",
+      "referenceExpression": "3100000 ÷ (2487 + 1000)",
+      "assumptions": "Contamos solo la ciudad, no su área metropolitana, que pasa de los 16 millones.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Teatro Colón",
+          "url": "https://en.wikipedia.org/wiki/Teatro_Col%C3%B3n",
+          "fact": "La sala tiene 2.487 butacas y sitio para 1.000 personas de pie."
+        },
+        {
+          "title": "Wikipedia · Buenos Aires",
+          "url": "https://en.wikipedia.org/wiki/Buenos_Aires",
+          "fact": "La ciudad tiene 3,1 millones de habitantes."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-01-25-2.jpg",
+        "alt": "La fachada del Teatro Colón de Buenos Aires, de piedra clara y con filas de ventanas y columnas",
+        "credit": "Gobierno de la Ciudad de Buenos Aires",
+        "url": "https://commons.wikimedia.org/wiki/File:Frente_del_Teatro_Col%C3%B3n.jpg",
+        "license": "CC BY 2.5 ar",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/deed.en"
+      },
+      "reasoning": {
+        "heading": "Tres millones de entradas",
+        "steps": [
+          "Con todo lleno entran unas 3.500 personas por función.",
+          "En cien noches pasarían 350.000. Para tres millones hacen falta casi novecientas.",
+          "Son 889 noches, dos años y medio de ópera diaria. Al tenor habría que darle miel y vacaciones."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos la población entre quienes caben cada noche.",
+        "rows": [
+          {
+            "label": "Habitantes de Buenos Aires",
+            "value": "3.100.000",
+            "source": 2
+          },
+          {
+            "label": "Butacas",
+            "value": "÷ (2.487",
+            "source": 1
+          },
+          {
+            "label": "Lugares de pie",
+            "value": "+ 1.000)",
+            "source": 1
+          }
+        ],
+        "result": "Noches de función"
+      }
+    },
+    {
+      "id": "jornada-2027-01-25-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "espacio",
+      "ambito": "mundial",
+      "tag": "Millas y millas",
+      "title": "¿Cuántas veces más lejos llegó el golpe de golf más largo de un torneo en la Tierra que el mejor golpe de Alan Shepard en la Luna?",
+      "detail": "En 1971 el astronauta coló un palo en el Apolo 14, golpeó dos bolas y dijo que volaban «millas y millas». Medio siglo después alguien lo midió.",
+      "unit": "veces",
+      "answer": 12.875,
+      "math": "El golpe récord fue de 515 yardas (471 m); el lunar, de 40 yardas (37 m). 515 ÷ 40 = 12,9 veces.",
+      "referenceExpression": "515 ÷ 40",
+      "assumptions": "El récord terrestre es de Mike Austin, en 1974, con mucho viento a favor. Shepard golpeaba con una mano y con traje espacial.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Astronomy · Alan Shepard smacked golf balls on the Moon",
+          "url": "https://www.astronomy.com/observing/alan-shepard-smacked-golf-balls-on-the-moon-and-now-we-know-where-they-landed/",
+          "fact": "El análisis de las fotos muestra que la segunda bola llegó solo a 40 yardas."
+        },
+        {
+          "title": "Wikipedia · Mike Austin",
+          "url": "https://en.wikipedia.org/wiki/Mike_Austin_(golfer)",
+          "fact": "En 1974 logró un golpe de 515 yardas, con viento a favor."
+        }
+      ],
+      "reasoning": {
+        "heading": "La mentirijilla más lejana",
+        "steps": [
+          "En la Luna no hay aire y la gravedad es seis veces menor: una bola bien golpeada volaría kilómetros.",
+          "Pero con un traje rígido y una sola mano, Shepard apenas la movió 37 metros.",
+          "El récord terrestre es casi 13 veces mayor. Aun así, nadie ha igualado las vistas de su campo."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos un golpe entre el otro.",
+        "rows": [
+          {
+            "label": "Récord en la Tierra",
+            "value": "515 yardas",
+            "source": 2
+          },
+          {
+            "label": "Golpe en la Luna",
+            "value": "÷ 40 yardas",
+            "source": 1
+          }
+        ],
+        "result": "Veces más lejos"
+      }
+    }
+  ]
+}

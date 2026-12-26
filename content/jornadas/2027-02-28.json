@@ -1,0 +1,173 @@
+{
+  "id": "2027-02-28",
+  "name": "Domingo",
+  "theme": "Cumpleaños raros, emús y Plutón",
+  "questions": [
+    {
+      "id": "jornada-2027-02-28-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cultura",
+      "ambito": "mundial",
+      "tag": "Eterna juventud",
+      "title": "Alguien nacido el 29 de febrero de 2004 llega a los 100 años en 2104. ¿Cuántas veces habrá podido celebrar su cumpleaños en su día exacto?",
+      "detail": "El 29 de febrero solo existe los años bisiestos, cada cuatro. Pero ojo, que hay un año tramposo por el camino.",
+      "unit": "veces",
+      "answer": 24,
+      "math": "Entre 2008 y 2104 habría 25 años bisiestos, pero 2100 no lo es: 24 cumpleaños.",
+      "referenceExpression": "100 ÷ 4 − 1",
+      "assumptions": "No contamos el día en que nació.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Leap year",
+          "url": "https://en.wikipedia.org/wiki/Leap_year",
+          "fact": "Los años que acaban en 00 solo son bisiestos si se pueden dividir entre 400: 2100 no lo es."
+        }
+      ],
+      "reasoning": {
+        "heading": "El año que falla",
+        "steps": [
+          "En cien años tocarían 25 bisiestos, uno cada cuatro.",
+          "Pero los años acabados en 00 no son bisiestos, salvo que se dividan entre 400. El 2000 lo fue; el 2100, no.",
+          "Quedan 24. Entre 2096 y 2104 pasará ocho años sin cumpleaños: ideal para no soplar cien velas de golpe."
+        ]
+      },
+      "calc": {
+        "intro": "Contamos los bisiestos y quitamos el que falla.",
+        "rows": [
+          {
+            "label": "Años de vida",
+            "value": "100"
+          },
+          {
+            "label": "Un bisiesto cada cuatro años",
+            "value": "÷ 4",
+            "source": 1
+          },
+          {
+            "label": "El 2100 no cuenta",
+            "value": "− 1",
+            "source": 1
+          }
+        ],
+        "result": "Cumpleaños de verdad"
+      }
+    },
+    {
+      "id": "jornada-2027-02-28-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "historia",
+      "ambito": "mundial",
+      "tag": "La guerra que ganaron los pájaros",
+      "title": "En 1932 el ejército de Australia salió a combatir a los emús. ¿Cuántas balas gastó por cada uno que dijo haber abatido?",
+      "detail": "Los emús, parientes del avestruz, se comían el trigo. Mandaron soldados con ametralladoras. Ellos corrían en zigzag.",
+      "unit": "balas",
+      "answer": 10,
+      "math": "9.860 balas ÷ 986 emús = 10 por cada uno.",
+      "referenceExpression": "9860 ÷ 986",
+      "assumptions": "Son las cifras del informe del comandante, que salen sospechosamente redondas.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Emu War",
+          "url": "https://en.wikipedia.org/wiki/Emu_War",
+          "fact": "El informe del mayor Meredith declaraba 986 emús abatidos con 9.860 balas, exactamente diez por ave."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-02-28-2.jpg",
+        "alt": "Un grupo de emús de plumas oscuras y cuello largo en una llanura",
+        "credit": "Jim Bendon from Karratha, Australia",
+        "url": "https://commons.wikimedia.org/wiki/File:A_close_encounter_(17968372636).jpg",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      "reasoning": {
+        "heading": "Emús 1, ejército 0",
+        "steps": [
+          "Había unos 20.000 emús, y en cuanto oían disparos se separaban en grupos pequeños.",
+          "El comandante contó 986 bajas. Con cinco balas por ave habría gastado la mitad.",
+          "Fueron justo 10 balas por emú. El ejército se retiró y los emús siguieron comiendo trigo."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos las balas entre los emús.",
+        "rows": [
+          {
+            "label": "Balas gastadas",
+            "value": "9.860",
+            "source": 1
+          },
+          {
+            "label": "Emús abatidos",
+            "value": "÷ 986",
+            "source": 1
+          }
+        ],
+        "result": "Balas por emú"
+      }
+    },
+    {
+      "id": "jornada-2027-02-28-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "espacio",
+      "ambito": "mundial",
+      "tag": "Defensa de Plutón",
+      "title": "Plutón es más grande que Rusia, pero por poco. ¿Cuántos km² le saca?",
+      "detail": "En 2006 dejó de ser un planeta y mucha gente sigue sin superarlo. Al menos en esta comparación gana.",
+      "unit": "km²",
+      "answer": 646184,
+      "math": "Plutón tiene 17,74 millones de km² de superficie; Rusia, 17,10. La diferencia: 646.184 km².",
+      "referenceExpression": "17744430 − 17098246",
+      "assumptions": "Usamos la superficie de Plutón como una esfera lisa, con un radio de 1.188 km.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Pluto",
+          "url": "https://en.wikipedia.org/wiki/Pluto",
+          "fact": "Tiene un radio de unos 1.188 km y una superficie de 17,7 millones de km²."
+        },
+        {
+          "title": "Wikipedia · Russia",
+          "url": "https://en.wikipedia.org/wiki/Russia",
+          "fact": "Es el país más grande del mundo: 17.098.246 km²."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-02-28-3.jpg",
+        "alt": "Plutón, con su mancha clara en forma de corazón, y su luna Caronte sobre un fondo negro",
+        "credit": "Camille Gévaudan from Paris, France",
+        "url": "https://commons.wikimedia.org/wiki/File:Hydra,_Charon_and_Pluto_(19540320858).jpg",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      "reasoning": {
+        "heading": "Por los pelos",
+        "steps": [
+          "Plutón parece enorme en los libros, pero es más pequeño que nuestra Luna.",
+          "Toda su superficie extendida mide 17,7 millones de km². Rusia pasa de los 17.",
+          "Le saca 646.184 km²: algo más que España con Portugal. Victoria ajustada, pero victoria."
+        ]
+      },
+      "calc": {
+        "intro": "Restamos las dos superficies.",
+        "rows": [
+          {
+            "label": "Superficie de Plutón",
+            "value": "17.744.430 km²",
+            "source": 1
+          },
+          {
+            "label": "Superficie de Rusia",
+            "value": "− 17.098.246 km²",
+            "source": 2
+          }
+        ],
+        "result": "Kilómetros cuadrados de ventaja"
+      }
+    }
+  ]
+}

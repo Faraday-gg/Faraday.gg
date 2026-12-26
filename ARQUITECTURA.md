@@ -38,7 +38,8 @@ Datos de referencia para todo el equipo (Luis y Álvaro). Aquí solo van identif
 | Producción (Vercel) | Rama `main` → <https://faraday-gg.vercel.app> |
 | Preview de `preprod` | <https://faraday-gg-git-preprod-faraday-game.vercel.app>, que se actualiza con cada merge en `preprod`. Abierta sin iniciar sesión, como el resto de despliegues ([decisión 0007](docs/decisiones/0007-preview-de-vercel-sin-login.md)). |
 | Funciones y variables | Región `fra1` (Frankfurt), según `vercel.json`. Variables en Production y Preview: `SUPABASE_URL` y `SUPABASE_SECRET_KEY` (tipo *Secret*: su valor no se puede volver a leer en el panel). Ver [Despliegue](#despliegue-vercel-y-supabase). |
-| Stripe (cobro de la suscripción) | **Sin cuenta todavía.** El código está en `lib/stripe.mjs` ([decisión 0077](docs/decisiones/0077-cobro-con-stripe.md)). Necesita, solo en Production, las variables `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` y `STRIPE_PRICE_ID`, y un destino de avisos en Stripe que apunte a `/api/stripe`. Sin ellas la suscripción no se puede contratar y todo lo demás funciona. No se ponen en Preview: comparte la base de datos con producción. |
+| Stripe (cobro de la suscripción) | **Sin cuenta todavía.** El código está en `lib/stripe.mjs` ([decisión 0077](docs/decisiones/0077-cobro-con-stripe.md)). Necesita, solo en Production, las variables `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` y `STRIPE_PRICE_ID` y `STRIPE_PRICE_ID_YEAR` para el plan anual ([decisión 0139](docs/decisiones/0139-plus-mensual-y-anual.md); sin ella solo se contrata el mensual), y un destino de avisos en Stripe que apunte a `/api/stripe`. Sin ellas la suscripción no se puede contratar y todo lo demás funciona. No se ponen en Preview: comparte la base de datos con producción. |
+| Google AdSense (anuncios laterales) | **Sin cuenta todavía**, y sin dominio propio aprobado. El código está en `lib/publicidad.mjs` y `dist/side-ads.js` ([decisión 0143](docs/decisiones/0143-anuncios-laterales.md)); hoy las columnas son simuladas. Necesita, **solo en Production**, `ADSENSE_CLIENT` (`ca-pub-` y 16 cifras), `ADSENSE_SLOT_LEFT` y `ADSENSE_SLOT_RIGHT`. Con `ADSENSE_CLIENT`, `/ads.txt` sirve la línea de Google; sin ella da 404. `ADS_DISABLED` (`1` o `true`) quita las columnas. No se ponen en Preview: comparte la base de datos con producción y no es el dominio aprobado. Pasos para activarlo: [docs/anuncios-activacion.md](docs/anuncios-activacion.md). |
 
 ### Un solo entorno de Supabase
 
@@ -68,15 +69,17 @@ dist/                    Web pública: HTML, CSS, JavaScript, JSON e imágenes
   circuito.js, circuito.css  Circuito de amigos (referidos): enlace ?de=, invitación, premios, tablero de enchufes y corriente compartida (decisión 0038)
   avatar.js              Catálogo de piezas del avatar (hombre y mujer) y traducción de un look a lo que se dibuja (decisiones 0024, 0025 y 0028)
   avatar3d.js            Avatar en 3D: construye el personaje con Three.js, lo anima y lo pinta en todos los huecos de la página (decisiones 0025, 0028 y 0033)
+  armario/               Dibujos de la ampliación del armario, un archivo por apartado (trajes, skins, peinados…); avatar3d.js los pide cuando hacen falta (decisión 0146)
+  avatar-skins.js        Skins de personajes y skinTools, las ayudas para montar un personaje que usan también armario/skins.js y armario/trajes.js (decisiones 0112 y 0146)
   avatar-logos.js        Trazados de los logotipos de las marcas reales de la tienda, copiados de Simple Icons (decisión 0026)
   avatar.css             Estilos del avatar 3D, la tienda con rarezas y las animaciones nuevas del duelo
   armario.css            Armario y tienda del avatar: probador con el avatar siempre a la vista (fijo arriba en el móvil), pestañas con icono, filtro y cartas por rareza (decisión 0047)
-  celebrations.js       Catálogo de 22 gestos, tramos de resultado, herencia y selección por modalidad (decisión 0096)
-  celebrations.css      Categorías «Celebraciones» y «Emotes» del armario (decisión 0129)
+  celebrations.js       Momentos, tramos de resultado, herencia y selección por modalidad de los gestos del catálogo, y rueda de emotes (decisiones 0096 y 0147)
+  celebrations.css      Categorías «Celebraciones», en dos pasos, y «Emotes» del armario (decisiones 0129 y 0147)
   lobby.js, lobby-world.js, lobby.css  Lobby público en 3D en el centro de la portada: presencia, ir a por un jugador, menú de acciones, retos y amistades (decisión 0124)
   chat-dock.js, chat-dock.css  Caja de chat del lobby, que acompaña al jugador en la portada y dentro de los juegos (decisión 0128)
   voice.js, voice.css    Voz entre preguntas en los duelos de dos: WebRTC, permisos y controles (decisión 0126)
-  duel-games.js, duel-games.css  Pregunta, respuesta, resultado y repaso de los duelos de Ascensión, Traza y Archivo Vivo (decisión 0125)
+  duel-games.js, duel-games.css  Duelos de Ascensión, Traza y Archivo Vivo con las piezas de cada partida individual: tablero de Traza, vuelo de Ascensión y visor 360° de Archivo Vivo (decisiones 0125 y 0137)
   round-timer.js, round-timer.css  Reloj común del reto diario, Traza y Archivo Vivo (decisión 0127)
   amigos.css             Lista de amigos en línea y desconectados con avatar, en la portada y en el cajón (decisión 0129)
   progress.js            Nivel, faradios, racha, misiones, cofres, contador «Casi casi», cifras de las medallas y perfil con armario, tienda y vitrina (decisiones 0024, 0027, 0030 y 0035)
@@ -86,6 +89,7 @@ dist/                    Web pública: HTML, CSS, JavaScript, JSON e imágenes
   medals.css             Estilos de las medallas (dibujo en CSS), la vitrina, la pestaña «Medallas», el aviso y la ceremonia
   pistas.js, pistas.css  Pistas: una por pregunta del reto, pagando faradios o viendo un anuncio; entre qué potencias de 10 está la respuesta y por dónde empezar (decisión 0039)
   ads.js                 Anuncios con recompensa: de momento un anuncio simulado con cuenta atrás; aquí se integrarán los reales (decisión 0039)
+  side-ads.js, side-ads.css  Anuncios laterales en escritorio ancho: simulados o de Google AdSense no personalizados, según /api/publicidad; fuera de rondas, vistas inmersivas y Plus (decisión 0143)
   chests.js              Cofres: los seis que hay, probabilidades y sorteo (decisiones 0027 y 0036)
   chest-open.js          Apertura de un cofre: animación, partículas, cartas y sonido
   chest.css              Estilos de los cofres y de su apertura
@@ -96,12 +100,16 @@ dist/                    Web pública: HTML, CSS, JavaScript, JSON e imágenes
   continuations.js, continuations.css  Continuación común con anuncios de prueba y acceso directo Plus
   plus-offers.js, plus-offers.css  Oferta común de Plus por modalidad y registro para futuros juegos
   home.css               Portada con tarjetas de juego, escenario del avatar y panel social
+  home-cover.js          Avisa de si otra pantalla tapa la portada, para parar su avatar y sus brillos (decisión 0148)
+  faraday.js, faraday.css  Cuadro de «¿Por qué Faraday?» y de qué es un faradio (decisión 0148)
+  fonts/                 DM Sans, Geist y Space Grotesk con sus licencias; ya no se piden a Google (decisión 0148)
   social.js              Invitaciones de amistad, presencia, actividad reciente y chat directo
   tendencias.js, tendencias.css  Traza la tendencia: dibujo de series históricas, comparación y avatar
+  tendencias-tablero.js  Tablero de Traza (gráfica, trazo, editor por periodo y gráfica del resultado) que comparten la partida individual y el duelo (decisión 0137)
   ascension.js, ascension.css  Respuestas raras: partida, reloj, resultados, clasificación y prácticas
   ascension-flight.js, ascension-flight.css y ascension-audio.js  Paisaje en pixel art por capas, propulsor y sonido de Ascensión (decisión 0136)
   ascension-chart.js     Histograma, curva normal ajustada y marca del resultado propio
-  archivo-vivo.js, archivo-vivo-rondas.js y archivo-vivo-visor.js  Fotografías históricas, puntuación local y visor 360° con el avatar en primera persona (decisiones 0108, 0109 y 0111)
+  archivo-vivo.js, archivo-vivo-rondas.js y archivo-vivo-visor.js  Fotografías históricas, puntuación local y visor 360° con el avatar en primera persona (decisiones 0108, 0109 y 0111); `window.ArchivoVivo` presta el visor al duelo (decisión 0137)
   categories.js          Categorías de pregunta (deportes, comida…) con su icono
   questions.json         Preguntas piloto (origen editorial, se publica en Supabase)
   questions.js           Copia de respaldo de las preguntas piloto para el navegador
@@ -111,6 +119,7 @@ lib/archivo-vivo.mjs     Partida fotográfica, rotación, continuación y reanud
 lib/ascension-store.mjs  Persistencia local y Supabase con versión optimista
 content/ascension.json   Banco privado de 66 categorías y 3.711 respuestas, fuentes y rareza editorial
 lib/continuaciones.mjs   Recibos, contadores por modalidad/día y retos extra de práctica (POST /api/continuacion)
+lib/publicidad.mjs       Anuncios laterales: proveedor según entorno y variables (GET /api/publicidad) y contenido de /ads.txt (decisión 0143)
 lib/tendencias.mjs       Edición diaria y puntuación de Traza la tendencia
 content/tendencias*.json Banco vigente de 108 gráficas y bancos anteriores para partidas iniciadas
 lib/api.mjs              Lógica de la API (Request → Response), compartida
@@ -130,7 +139,7 @@ api/index.mjs            Función de Vercel para toda la API
 vercel.json              Directorio público, región, reescrituras y archivos de la función
 preview-server.mjs       Servidor HTTP local: estáticos + lib/api.mjs
 content/archivo/         Jornadas del archivo, una por archivo AAAA-MM-DD.json (9 ago – 8 nov 2026)
-content/jornadas/        Jornadas escritas a mano tras el piloto, una por archivo AAAA-MM-DD.json (16 nov – 14 dic 2026, decisión 0046)
+content/jornadas/        Jornadas escritas a mano tras el piloto, una por archivo AAAA-MM-DD.json (16 nov 2026 – 1 mar 2027, decisiones 0046 y 0145)
 content/banco-base.json  Las 21 preguntas del piloto tal como se publicaron, base fija del banco editorial
 content-engine.mjs       Calendario, archivo, piloto y banco editorial posterior al piloto
 lib/publicar.mjs         Publicación incremental de jornadas, preguntas e imágenes en Supabase
@@ -149,7 +158,7 @@ runtime/                 Estado local generado; excluido de Git
 
 ## Recorrido de una partida
 
-1. La API lee de Supabase las jornadas de los últimos 30 días con sus preguntas. Las más antiguas del archivo van en el calendario solo como resumen (`archive`: fecha, tema y categorías) y el navegador pide la jornada completa a `/api/day` al abrirla. El calendario también indica `first`, la fecha del reto Nº 1, con la que se numeran los retos. Si una fecha no está publicada allí o Supabase no responde, recurre a `content-engine.mjs`, que funciona así: calcula la fecha en la zona `Europe/Madrid`. Del 9 de agosto al 8 de noviembre de 2026 devuelve las jornadas de `content/archivo/`; para el piloto del 9 al 15 de noviembre, las de `dist/questions.json`; del 16 de noviembre al 14 de diciembre, las de `content/jornadas/`, escritas para jugadores de España y de Latinoamérica ([decisión 0046](docs/decisiones/0046-preguntas-de-latinoamerica.md)). Si falta alguna de esas fechas, utiliza un banco editorial finito para generar tres preguntas por día, con referentes distintos, hasta el 14 de diciembre de 2026. La generación es determinista: la misma fecha produce siempre la misma jornada. Cuando la generación diaria esté activada ([decisión 0017](docs/decisiones/0017-jornada-diaria-generada-con-openai.md), [pasos pendientes](docs/mejoras/activar-jornada-diaria.md)), cada fecha tendrá en Supabase una jornada `ia` escrita por OpenAI la noche anterior, que manda sobre el banco. En local, además, una jornada generada se conserva en `runtime/days/`; en Vercel no se escribe en disco.
+1. La API lee de Supabase las jornadas de los últimos 30 días con sus preguntas. Las más antiguas del archivo van en el calendario solo como resumen (`archive`: fecha, tema y categorías) y el navegador pide la jornada completa a `/api/day` al abrirla. El calendario también indica `first`, la fecha del reto Nº 1, con la que se numeran los retos. Si una fecha no está publicada allí o Supabase no responde, recurre a `content-engine.mjs`, que funciona así: calcula la fecha en la zona `Europe/Madrid`. Del 9 de agosto al 8 de noviembre de 2026 devuelve las jornadas de `content/archivo/`; para el piloto del 9 al 15 de noviembre, las de `dist/questions.json`; del 16 de noviembre de 2026 al 1 de marzo de 2027, las de `content/jornadas/`, escritas para jugadores de España y de Latinoamérica ([decisión 0046](docs/decisiones/0046-preguntas-de-latinoamerica.md) y [decisión 0145](docs/decisiones/0145-jornadas-a-mano-hasta-marzo.md)). El último día con contenido (`LAST_DAY`) es el del último archivo de esa carpeta. Si falta alguna fecha hasta el 14 de diciembre de 2026, utiliza un banco editorial finito para generar tres preguntas, con referentes distintos. La generación es determinista: la misma fecha produce siempre la misma jornada. Cuando la generación diaria esté activada ([decisión 0017](docs/decisiones/0017-jornada-diaria-generada-con-openai.md), [pasos pendientes](docs/mejoras/activar-jornada-diaria.md)), cada fecha sin jornada escrita a mano tendrá en Supabase una `ia`, creada por OpenAI la noche anterior. En local, además, una jornada generada se conserva en `runtime/days/`; en Vercel no se escribe en disco.
 2. `lib/api.mjs` expone `GET /api/calendar`, `GET /api/day?date=AAAA-MM-DD` y `GET /daily-content.js`. En local los sirve `preview-server.mjs` junto con `dist/`; en Vercel, la función `api/index.mjs`. El navegador refresca el calendario al volver a la pestaña y periódicamente mientras está abierta.
 3. `app.js` muestra las preguntas, valida un número positivo y calcula la distancia multiplicativa a la respuesta de referencia: `max(estimación / referencia, referencia / estimación)`. `1×` es una respuesta exacta. La puntuación diaria es la media de las tres distancias.
 4. El navegador guarda la progresión y el bloc en `localStorage`. `community.js` crea y conserva un UUID anónimo por navegador. Al cargar, llama a `POST /api/jugador`, que guarda ese UUID en la cookie propia `faraday_jugador` (`HttpOnly`, un año). Si `localStorage` se ha vaciado, la cookie devuelve el UUID y las respuestas guardadas de ese jugador, y el navegador rellena su progreso ([decisión 0009](docs/decisiones/0009-jugador-sin-registro-con-cookie.md)). Sin registro, sin IP y sin huella del dispositivo. Al mostrar resultados, envía el identificador y la estimación a `POST /api/answers`.
@@ -237,19 +246,20 @@ Quien invita y quien es invitado ganan los dos ([decisión 0038](docs/decisiones
 
 ## Avatar, faradios y misiones
 
-Desde la [PR #142](https://github.com/Faraday-gg/Faraday.gg/pull/142), integrada en `preprod`, el armario permite elegir entre 22 gestos existentes para cada nivel de resultado. `dist/celebrations.js` centraliza el catálogo, los siete tramos de distancia del reto y los cinco niveles por puntos de Traza. Hay selección general y excepciones para reto diario, archivo, duelos de dos y tres, clasificatorias, Traza y Ascensión, además del saludo de portada y el premio de cofre. La vista previa utiliza el avatar vestido y respeta la preferencia de reducir movimiento. Detalle en la [decisión 0096](docs/decisiones/0096-celebraciones-por-resultado.md).
+Desde la [PR #142](https://github.com/Faraday-gg/Faraday.gg/pull/142), integrada en `preprod`, el armario permite elegir un gesto para cada nivel de resultado. `dist/celebrations.js` centraliza los siete tramos de distancia del reto y los cinco niveles por puntos de Traza. Hay selección general y excepciones para reto diario, archivo, duelos de dos y tres, clasificatorias, Traza y Ascensión, además del saludo de portada y el premio de cofre. La vista previa utiliza el avatar vestido y respeta la preferencia de reducir movimiento. Detalle en la [decisión 0096](docs/decisiones/0096-celebraciones-por-resultado.md).
 
 `Progress.reaction(mode, cue, options)` resuelve el gesto. Las preferencias viven en `state.celebrations`, dentro de `casi-casi:progreso`, y viajan con la sincronización existente de la cuenta. `Avatar.render` admite una reacción inicial y `Avatar3D.react` actualiza un avatar ya montado. Los duelos envían `gestures` para sus tres modalidades; `lib/duelos.mjs` limita los campos y el navegador receptor los contrasta con el catálogo. Los rivales reciben la selección al entrar en la partida. No hay migración ni ruta nueva.
 
-Los gestos actuales siguen incluidos para todos. La selección cosmética no acredita la propiedad de futuros emotes de pago: la tienda, cofres y mercado de nuevos gestos requieren inventario comprobado en el servidor. Ascensión incorpora seis niveles de celebración y una secuencia propia de escalada y llegada, descrita en la [decisión 0098](docs/decisiones/0098-ascension-respuestas-raras.md).
+Los 63 gestos son piezas del catálogo: 16 gratis, 41 de pago y 6 por nivel ([decisión 0147](docs/decisiones/0147-gestos-de-pago-y-celebraciones-en-dos-pasos.md)). El servidor comprueba precio, nivel e inventario al comprarlos, sortearlos, reciclarlos y fundirlos; enseñarlos en el Salón o en un duelo no se comprueba, como la ropa. Ascensión incorpora seis niveles de celebración y una secuencia propia de escalada y llegada, descrita en la [decisión 0098](docs/decisiones/0098-ascension-respuestas-raras.md).
 
-Cada jugador tiene un avatar en 3D de estética de calle (`dist/avatar3d.js`, con Three.js cargado desde una CDN; catálogo en `dist/avatar.js`: ropa, pantalón, zapatillas, cabeza, peinado, gafas, cuello, extras, gesto y piel; [decisión 0025](docs/decisiones/0025-avatar-3d.md)). El avatar puede ser de hombre o de mujer, cada uno con su catálogo de piezas, y se anima con una postura base y un repertorio de gestos ([decisión 0028](docs/decisiones/0028-avatar-de-mujer-y-animaciones.md)). Parte de la ropa y las zapatillas son de marcas reales, con su logotipo (`dist/avatar-logos.js`), sin licencia de las marcas ([decisión 0026](docs/decisiones/0026-marcas-reales-en-la-tienda.md)). Cada jugador tiene también un progreso (`dist/progress.js`): nivel y experiencia, faradios (≈, la moneda del juego), racha diaria y misiones diarias y semanales ([decisión 0024](docs/decisiones/0024-avatar-faradios-y-misiones.md)). Los faradios se ganan jugando y se emplean en cosméticos y las funciones de la economía documentadas en `docs/decisiones/`.
+Cada jugador tiene un avatar en 3D de estética de calle (`dist/avatar3d.js`, con Three.js cargado desde una CDN; catálogo en `dist/avatar.js`: skins, trajes, ropa, pantalón, zapatillas, cabeza, peinado y su color, gafas, cuello, extras, cara, piel y gestos; [decisión 0025](docs/decisiones/0025-avatar-3d.md)). El avatar puede ser de hombre o de mujer, cada uno con su catálogo de piezas, y se anima con una postura base y un repertorio de gestos ([decisión 0028](docs/decisiones/0028-avatar-de-mujer-y-animaciones.md)). Parte de la ropa y las zapatillas son de marcas reales, con su logotipo (`dist/avatar-logos.js`), sin licencia de las marcas ([decisión 0026](docs/decisiones/0026-marcas-reales-en-la-tienda.md)). Cada jugador tiene también un progreso (`dist/progress.js`): nivel y experiencia, faradios (≈, la moneda del juego), racha diaria y misiones diarias y semanales ([decisión 0024](docs/decisiones/0024-avatar-faradios-y-misiones.md)). Los faradios se ganan jugando y se emplean en cosméticos y las funciones de la economía documentadas en `docs/decisiones/`.
 
 - `app.js` y `duel.js` avisan con eventos del documento (`faraday:answer`, `faraday:day`, `faraday:duel`) y `progress.js` reparte la experiencia, los faradios y el avance de las misiones.
 - Los seis cofres ([decisión 0027](docs/decisiones/0027-cofres.md), ampliada por la [0036](docs/decisiones/0036-seis-cofres.md)) se ganan jugando o se compran con faradios. `chests.js` tiene las reglas y el sorteo, `progress.js` los guarda y reparte los premios, y `chest-open.js` enseña la apertura. Con cuenta, el servidor cobra la compra, sortea y concede los premios; sin cuenta se resuelve en el navegador ([decisión 0063](docs/decisiones/0063-cofres-en-el-servidor.md)).
 - Momento «¡Casi casi!» ([decisión 0030](docs/decisiones/0030-momento-casi-casi.md)): una respuesta a menos de 1,1× celebra en la tarjeta (`casi.js`, `casi.css`, `Sound.casi`) y dice qué porcentaje de los demás la clavó, con el campo `near` que devuelve `/api/answers` (nunca con la muestra simulada). `progress.js` lleva el contador, una vez por pregunta, y a los 10 desbloquea gratis la Sudadera «Casi casi» (pieza con `casi: 10`, como las de nivel). En los duelos solo hay un indicador, que no cuenta. `community.js` avisa de cada distribución cargada con el evento `faraday:distribucion`.
 - Medallas e insignias ([decisión 0035](docs/decisiones/0035-medallas-e-insignias.md)): 59 logros (12 medallas con cuatro niveles y 11 insignias). `medals.js` tiene el catálogo, la regla y el dibujo; `progress.js` lleva las cifras, guarda lo conseguido y pinta la vitrina y la pestaña «Medallas» del perfil. `ligas.js` avisa con el evento `faraday:liga`. La medalla destacada viaja con el avatar (campo `badge`) y se ve junto al nombre en los duelos y en las ligas.
 - Sin cuenta, el progreso se guarda en `localStorage` (clave `casi-casi:progreso`). Con cuenta se sincroniza con `player_progress`; saldo, premios e inventario tienen validaciones en el servidor (decisiones 0057–0065). La suscripción utiliza el flujo de la decisión 0077 cuando está configurado.
+- Los dibujos de la ampliación del armario ([decisión 0146](docs/decisiones/0146-armario-ampliado-y-trajes.md)) no van en `avatar3d.js`: viven en `dist/armario/` y se piden cuando un avatar los lleva o al abrir el armario o el Salón. Si uno no llega, el avatar sale con la forma básica de la pieza y se vuelve a pedir. Para añadir una pieza: su fila en `MORE` (`dist/avatar.js`), su dibujo en el archivo del apartado y `node tests/tienda.test.mjs`.
 - En los duelos, el navegador envía los identificadores de las piezas del avatar; el servidor los limpia y se los pasa al rival, sin comprobar que se hayan comprado.
 
 ## Contenido y recursos
@@ -267,7 +277,8 @@ Cada pregunta incluye una categoría (`category`, ver `dist/categories.js` y [de
 - `outputDirectory: dist`. Solo se publica la web: no se exponen `runtime/`, `research/`, `docs/` ni el código del servidor.
 - Reescrituras de `/api/<ruta>`, `/api/auth/<acción>` y `/daily-content.js` hacia `/api?route=<ruta>`.
 - Región `fra1` (Frankfurt), la misma que la base de datos. En el plan Hobby solo se admite una región.
-- `includeFiles` para que la función lleve `dist/questions.json`.
+- `includeFiles` para que la función lleve los archivos que lee en marcha, como `dist/questions.json` y `content/jornadas/*.json`.
+- `headers`: un año de caché para `/fonts/`. Lo demás se revisa en cada carga; si cambia una tipografía, su archivo tiene que cambiar de nombre.
 
 **Supabase** guarda las respuestas con el esquema descrito en [docs/base-de-datos.md](docs/base-de-datos.md) (migración `20261109213854_esquema_inicial`):
 

@@ -1,0 +1,158 @@
+{
+  "id": "2026-12-19",
+  "name": "Sábado",
+  "theme": "Papas, ruedas y un niño solo en casa",
+  "questions": [
+    {
+      "id": "jornada-2026-12-19-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "lugares",
+      "ambito": "mundial",
+      "tag": "Densidad papal",
+      "title": "¿Cuántos papas por kilómetro cuadrado hay en la Ciudad del Vaticano?",
+      "detail": "Hablamos del papa de Roma, no de las papas fritas. Pista: el Vaticano es el país más pequeño del mundo.",
+      "unit": "papas/km²",
+      "answer": 2.0408163265306123,
+      "math": "Hay un papa en 0,49 km². 1 ÷ 0,49 = 2,04 papas por kilómetro cuadrado.",
+      "referenceExpression": "1 ÷ 0,49",
+      "assumptions": "Contamos solo al papa en ejercicio. La superficie incluye la plaza de San Pedro.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Vatican City",
+          "url": "https://en.wikipedia.org/wiki/Vatican_City",
+          "fact": "La Ciudad del Vaticano tiene una superficie de 0,49 km²."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2026-12-19-1.jpg",
+        "alt": "La plaza de San Pedro del Vaticano, con el obelisco en el centro y la cúpula de la basílica detrás",
+        "credit": "Silar",
+        "url": "https://commons.wikimedia.org/wiki/File:2004_Saint_Peter%27s_Square.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "reasoning": {
+        "heading": "La densidad más absurda del mundo",
+        "steps": [
+          "Para saber cuántos hay por kilómetro cuadrado se divide la población, en este caso una sola persona, entre la superficie.",
+          "Como el país mide menos de un kilómetro cuadrado, el resultado tiene que ser mayor que uno.",
+          "Con 0,49 km² salen 2,04 papas por kilómetro cuadrado: la estadística es correcta, aunque solo haya uno."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos un papa entre la superficie del país.",
+        "rows": [
+          {
+            "label": "Papas en ejercicio",
+            "value": "1"
+          },
+          {
+            "label": "Superficie del Vaticano",
+            "value": "÷ 0,49 km²",
+            "source": 1
+          }
+        ],
+        "result": "Papas por km²"
+      }
+    },
+    {
+      "id": "jornada-2026-12-19-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "transporte",
+      "ambito": "mundial",
+      "tag": "Taller de juguete",
+      "title": "¿A cuántos autos podría ponerles las cuatro ruedas cada día LEGO, el mayor fabricante de neumáticos del mundo?",
+      "detail": "Sí, LEGO hace más neumáticos que cualquier marca de neumáticos. Son diminutos, pero cuentan.",
+      "unit": "autos",
+      "answer": 209589.04109589042,
+      "math": "306 millones de neumáticos al año son 838.000 al día. A 4 por auto: unos 209.600 autos.",
+      "referenceExpression": "306000000 ÷ 365 ÷ 4",
+      "assumptions": "Contamos por unidades: los neumáticos son para autos de juguete. La cifra es la producción anual que publica Guinness.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Guinness World Records · Largest annual volume toy tyre manufacturer",
+          "url": "https://guinnessworldrecords.com/world-records/100909-largest-tyre-manufacture-per-annum",
+          "fact": "LEGO fabrica unos 306 millones de neumáticos de goma al año desde 2006."
+        }
+      ],
+      "reasoning": {
+        "heading": "Goma en miniatura",
+        "steps": [
+          "LEGO fabrica cientos de millones de ruedas de goma al año, más que las grandes marcas de neumáticos de verdad.",
+          "300 millones al año son cerca de 800.000 al día; a cuatro por auto, unos 200.000.",
+          "La cuenta exacta da 209.600 autos al día. En una semana calzaría a más de un millón, siempre que quepan en una caja de zapatos."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos de neumáticos al año a autos al día.",
+        "rows": [
+          {
+            "label": "Neumáticos al año",
+            "value": "306.000.000",
+            "source": 1
+          },
+          {
+            "label": "Días del año",
+            "value": "÷ 365"
+          },
+          {
+            "label": "Ruedas por auto",
+            "value": "÷ 4"
+          }
+        ],
+        "result": "Autos al día"
+      }
+    },
+    {
+      "id": "jornada-2026-12-19-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "dinero",
+      "ambito": "mundial",
+      "tag": "Inflación navideña",
+      "title": "En 1990, Kevin pagó 19,83 dólares en el supermercado en «Solo en casa». ¿Cuántos dólares costaba la misma compra en diciembre de 2026?",
+      "detail": "La película también se llama «Mi pobre angelito». En la bolsa van leche, pan, detergente, pizza congelada, soldaditos y poco más.",
+      "unit": "dólares",
+      "answer": 65.210955,
+      "math": "La compra subió un 228,85 %: 19,83 × 3,2885 = 65,21 dólares.",
+      "referenceExpression": "19,83 × 3,2885",
+      "assumptions": "El precio de 2026 sale de comprar productos equivalentes en un supermercado de Estados Unidos, según recogió «Fortune». Cambia según la tienda y las marcas.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Fortune · Kevin McCallister's grocery run",
+          "url": "https://fortune.com/2026/12/14/home-alone-kevin-mccallister-grocery-prices-inflation",
+          "fact": "La compra de 19,83 dólares de 1990 costó 65,21 dólares en diciembre de 2026, un 228,85 % más."
+        }
+      ],
+      "reasoning": {
+        "heading": "La bolsa de Kevin, 36 años después",
+        "steps": [
+          "Con la inflación general de Estados Unidos, 20 dólares de 1990 equivalen a unos 50 de hoy.",
+          "La comida ha subido más que la media, así que la cifra real tiene que pasar de 50.",
+          "La compra repetida en 2026 costó 65,21 dólares: más del triple. Y Kevin además llevaba un cupón de descuento."
+        ]
+      },
+      "calc": {
+        "intro": "Aplicamos la subida de precios a la cuenta original.",
+        "rows": [
+          {
+            "label": "Compra de 1990",
+            "value": "19,83 $",
+            "source": 1
+          },
+          {
+            "label": "Subida hasta 2026",
+            "value": "× 3,2885",
+            "source": 1
+          }
+        ],
+        "result": "Dólares en 2026"
+      }
+    }
+  ]
+}

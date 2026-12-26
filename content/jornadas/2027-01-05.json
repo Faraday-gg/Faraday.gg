@@ -1,0 +1,160 @@
+{
+  "id": "2027-01-05",
+  "name": "Martes",
+  "theme": "Caramelos, rosca y un volcán con trampa",
+  "questions": [
+    {
+      "id": "jornada-2027-01-05-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cultura",
+      "ambito": "espana",
+      "tag": "Lluvia de caramelos",
+      "title": "¿Cuántos caramelos lanzaron los Reyes Magos en la cabalgata de Madrid de 2026?",
+      "detail": "Cayeron 1.200 kilos desde las carrozas. Abrir el paraguas al revés para cazar más está muy mal visto y funciona de maravilla.",
+      "unit": "caramelos",
+      "answer": 240000,
+      "math": "1.200 kg entre 5 gramos por caramelo: 240.000 caramelos.",
+      "referenceExpression": "1200 ÷ 0,005",
+      "assumptions": "Los 5 gramos por pieza son un tamaño habitual de caramelo blando envuelto.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "El Español · Cabalgata de Reyes de Madrid 2026",
+          "url": "https://www.elespanol.com/sociedad/20260105/cabalgata-reyes-magos-directo-ultima-hora-horario-cortes-trafico-recorrido-madrid-kw/1003744078932_10.html",
+          "fact": "Melchor, Gaspar y Baltasar completaron su recorrido tras lanzar 1.200 kilos de caramelos."
+        }
+      ],
+      "reasoning": {
+        "heading": "De la báscula al bolsillo",
+        "steps": [
+          "La noche del 5 de enero, en España, los Reyes Magos recorren las calles tirando dulces al público.",
+          "En un kilo caben unos 200 caramelos de 5 gramos.",
+          "200 por 1.200 kilos son 240.000. Los dentistas de Madrid también celebran los Reyes."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos los kilos lanzados entre el peso de un caramelo.",
+        "rows": [
+          {
+            "label": "Caramelos lanzados",
+            "value": "1.200 kg",
+            "source": 1
+          },
+          {
+            "label": "Un caramelo",
+            "value": "÷ 0,005 kg",
+            "assumed": true
+          }
+        ],
+        "result": "Caramelos"
+      }
+    },
+    {
+      "id": "jornada-2027-01-05-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "comida",
+      "ambito": "latam",
+      "tag": "Mi pedacito",
+      "title": "En la megarrosca de Reyes que repartió la Ciudad de México en enero de 2026, ¿cuántos centímetros de rosca le tocaron a cada persona?",
+      "detail": "Medía 400 metros y se repartió entre 28.000 personas. Lo importante es que no te toque el muñequito: quien lo encuentra paga los tamales.",
+      "unit": "cm",
+      "answer": 1.4285714285714286,
+      "math": "400 metros son 40.000 cm. Entre 28.000 personas: 1,4 cm por persona.",
+      "referenceExpression": "400 × 100 ÷ 28000",
+      "assumptions": "Repartimos el largo por igual. En la calle, los pedazos no salieron tan iguales.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "El Financiero · Megarrosca de Reyes en el Ángel de la Independencia",
+          "url": "https://www.elfinanciero.com.mx/cdmx/2026/01/05/celebra-clara-brugada-dia-de-reyes-con-megarosca-en-el-angel-asegura-trabajar-por-bienestar-de-las-infancias/",
+          "fact": "Se repartió una rosca de 400 metros para unas 28.000 personas."
+        }
+      ],
+      "reasoning": {
+        "heading": "Muchos invitados para una rosca",
+        "steps": [
+          "400 metros de pan parecen infinitos: casi cuatro canchas de fútbol puestas una detrás de otra.",
+          "Pero 28.000 personas son muchísimas. Si a cada una le tocaran 10 cm, harían falta 2,8 km.",
+          "Salen 1,4 cm por cabeza: lo justo para dos mordiscos y para que el muñequito no tenga donde esconderse."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos la rosca a centímetros y la repartimos.",
+        "rows": [
+          {
+            "label": "Largo de la rosca",
+            "value": "400 m",
+            "source": 1
+          },
+          {
+            "label": "Centímetros por metro",
+            "value": "× 100"
+          },
+          {
+            "label": "Personas",
+            "value": "÷ 28.000",
+            "source": 1
+          }
+        ],
+        "result": "Centímetros por persona"
+      }
+    },
+    {
+      "id": "jornada-2027-01-05-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "lugares",
+      "ambito": "latam",
+      "tag": "Campeón disfrazado",
+      "title": "Medido desde el centro de la Tierra, ¿cuántos pisos de 3 metros le saca el Chimborazo de Ecuador al Everest?",
+      "detail": "La Tierra está un poco gorda por el ecuador, y este volcán está justo encima de la barriga. Así cualquiera.",
+      "unit": "pisos",
+      "answer": 690.6666666666666,
+      "math": "La cima del Chimborazo está 2.072 m más lejos del centro de la Tierra que la del Everest. 2.072 ÷ 3 = 691 pisos.",
+      "referenceExpression": "2072 ÷ 3",
+      "assumptions": "Sobre el nivel del mar, el Everest gana de largo: 8.849 metros frente a unos 6.260.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "NOAA · What is the highest point on Earth?",
+          "url": "https://oceanservice.noaa.gov/facts/highestpoint.html",
+          "fact": "La cima del Chimborazo está unos 2.072 m más lejos del centro de la Tierra que la del Everest."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-01-05-3.jpg",
+        "alt": "El volcán Chimborazo con la cumbre nevada y nubes a un lado, sobre campos verdes",
+        "credit": "Bernard Gagnon",
+        "url": "https://commons.wikimedia.org/wiki/File:Chimborazo_05.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "reasoning": {
+        "heading": "La montaña que hace trampa",
+        "steps": [
+          "La Tierra no es una esfera perfecta: gira, y por eso se ensancha por el ecuador unos 21 kilómetros.",
+          "El Chimborazo está casi en el ecuador, así que parte con mucha ventaja, aunque sea 2.600 metros más bajo que el Everest.",
+          "Al final le saca 2.072 metros: un edificio de 691 pisos. Es el punto del planeta más cercano a las estrellas."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos la ventaja entre la altura de un piso.",
+        "rows": [
+          {
+            "label": "Ventaja del Chimborazo",
+            "value": "2.072 m",
+            "source": 1
+          },
+          {
+            "label": "Un piso",
+            "value": "÷ 3 m",
+            "assumed": true
+          }
+        ],
+        "result": "Pisos de ventaja"
+      }
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "id": "2026-12-25",
+  "name": "Viernes",
+  "theme": "Galletas, pirámides y Mariah Carey",
+  "questions": [
+    {
+      "id": "jornada-2026-12-25-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cuerpo",
+      "ambito": "mundial",
+      "tag": "Empacho mundial",
+      "title": "Si Papá Noel comiera una galleta en cada casa con niños del mundo, ¿cuántas toneladas engordaría esta noche?",
+      "detail": "Galletas pequeñas, de 50 kilocalorías. La leche se la dejamos a los renos.",
+      "unit": "toneladas",
+      "answer": 5208.971306493507,
+      "math": "802 millones de casas × 50 kcal son 40.100 millones de kcal. Un kilo de grasa equivale a unas 7.700 kcal: unas 5.200 toneladas.",
+      "referenceExpression": "2005453953 ÷ 2,5 × 50 ÷ 7700 ÷ 1000",
+      "assumptions": "Suponemos 2,5 niños por casa y que no gasta energía en toda la noche. Las 7.700 kcal por kilo son una regla aproximada.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Banco Mundial · Población de 0 a 14 años",
+          "url": "https://data.worldbank.org/indicator/SP.POP.0014.TO",
+          "fact": "En 2025 había en el mundo unos 2.005 millones de niños de 0 a 14 años."
+        },
+        {
+          "title": "National Library of Medicine · What is the required energy deficit per unit weight loss?",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376744/",
+          "fact": "La regla habitual es de 3.500 kcal por libra de peso, unas 7.700 kcal por kilo."
+        }
+      ],
+      "reasoning": {
+        "heading": "Una galleta no es nada, 800 millones sí",
+        "steps": [
+          "Ayer contamos unos 800 millones de casas con niños. Una galleta en cada una suma 40.000 millones de kilocalorías.",
+          "Hacen falta unas 7.700 kcal de más para ganar un kilo: unas 150 galletas por kilo.",
+          "Salen 5.200 toneladas, el peso de unos 870 elefantes. Eso explicaría por qué usa la chimenea solo una vez al año."
+        ]
+      },
+      "calc": {
+        "intro": "Sumamos calorías y las pasamos a kilos.",
+        "rows": [
+          {
+            "label": "Casas con niños",
+            "value": "802.000.000",
+            "source": 1
+          },
+          {
+            "label": "Una galleta",
+            "value": "× 50 kcal",
+            "assumed": true
+          },
+          {
+            "label": "Calorías por kilo",
+            "value": "÷ 7.700 kcal",
+            "source": 2
+          },
+          {
+            "label": "Kilos por tonelada",
+            "value": "÷ 1.000"
+          }
+        ],
+        "result": "Toneladas de más"
+      }
+    },
+    {
+      "id": "jornada-2026-12-25-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "arquitectura",
+      "ambito": "mundial",
+      "tag": "Regalo faraónico",
+      "title": "¿Cuántos rollos de papel de regalo harían falta para envolver la Gran Pirámide de Giza?",
+      "detail": "Rollos de 10 metros por 70 centímetros. Forramos las cuatro caras, sin la base, y del lazo ya hablaremos.",
+      "unit": "rollos",
+      "answer": 12268.691971428572,
+      "math": "Las cuatro caras suman 2 × 230,33 × 186,43 = 85.881 m². Cada rollo cubre 7 m²: unos 12.270 rollos.",
+      "referenceExpression": "2 × 230,33 × 186,43 ÷ 7",
+      "assumptions": "Usamos las medidas originales, con caras lisas. Los 186,43 m son la altura de cada cara inclinada, que sale de la base y los 146,6 m de altura. Sin solapar el papel.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Great Pyramid of Giza",
+          "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+          "fact": "La base medía 230,33 m de lado y la altura original era de 146,6 m."
+        }
+      ],
+      "reasoning": {
+        "heading": "Cuatro triángulos enormes",
+        "steps": [
+          "Cada cara es un triángulo de 230 metros de base y unos 186 de alto: más de 21.000 m², tres canchas de fútbol.",
+          "Cuatro caras son unos 86.000 m². Un rollo normal cubre 7.",
+          "Salen unos 12.270 rollos. Y la cinta adhesiva, en Egipto y al sol, no aguantaría ni una tarde."
+        ]
+      },
+      "calc": {
+        "intro": "Sumamos las cuatro caras y dividimos entre un rollo.",
+        "rows": [
+          {
+            "label": "Lado de la base",
+            "value": "230,33 m",
+            "source": 1
+          },
+          {
+            "label": "Cuatro caras de 186,43 m",
+            "value": "× 2 × 186,43 m"
+          },
+          {
+            "label": "Papel de un rollo",
+            "value": "÷ 7 m²",
+            "assumed": true
+          }
+        ],
+        "result": "Rollos de papel"
+      }
+    },
+    {
+      "id": "jornada-2026-12-25-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cultura",
+      "ambito": "mundial",
+      "tag": "Bucle navideño",
+      "title": "Si una tienda pusiera solo «All I Want for Christmas Is You» sin parar del 1 al 24 de diciembre, ¿cuántas veces sonaría?",
+      "detail": "La canción de Mariah Carey, día y noche, una detrás de otra. Nuestro pensamiento está con quien trabaja en esa tienda.",
+      "unit": "veces",
+      "answer": 8604.149377593361,
+      "math": "24 días son 2.073.600 segundos. La canción dura 4:01, es decir, 241 segundos: unas 8.600 veces.",
+      "referenceExpression": "24 × 86400 ÷ 241",
+      "assumptions": "Contamos las 24 horas de cada día y ninguna pausa entre una reproducción y la siguiente.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · All I Want for Christmas Is You",
+          "url": "https://en.wikipedia.org/wiki/All_I_Want_for_Christmas_Is_You",
+          "fact": "La versión original dura 4 minutos y 1 segundo."
+        }
+      ],
+      "reasoning": {
+        "heading": "Cuatro minutos en bucle",
+        "steps": [
+          "La canción dura unos cuatro minutos: cabe 15 veces en una hora y 360 en un día.",
+          "En 24 días, 360 × 24 son unas 8.640 veces.",
+          "Con el segundo que sobra salen 8.604. La nota aguda del final se oiría más que la caja registradora."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos los segundos de 24 días entre los de la canción.",
+        "rows": [
+          {
+            "label": "Días de tienda",
+            "value": "24",
+            "assumed": true
+          },
+          {
+            "label": "Segundos de un día",
+            "value": "× 86.400"
+          },
+          {
+            "label": "La canción",
+            "value": "÷ 241 s",
+            "source": 1
+          }
+        ],
+        "result": "Veces en bucle"
+      }
+    }
+  ]
+}

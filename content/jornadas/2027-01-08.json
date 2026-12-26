@@ -1,0 +1,168 @@
+{
+  "id": "2027-01-08",
+  "name": "Viernes",
+  "theme": "Pesetas, ventanas y ronroneos",
+  "questions": [
+    {
+      "id": "jornada-2027-01-08-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "dinero",
+      "ambito": "espana",
+      "tag": "Monedas bajo el sofá",
+      "title": "Si repartieras entre todos los habitantes de España las pesetas que nunca se cambiaron por euros, ¿cuántas pesetas le tocarían a cada uno?",
+      "detail": "El plazo terminó en 2021 y quedaron 1.575 millones de euros en huchas, abrigos viejos y cajones. Cada euro eran 166,386 pesetas.",
+      "unit": "pesetas",
+      "answer": 5309.201944488645,
+      "math": "1.575 millones de euros × 166,386 son 262.000 millones de pesetas. Entre 49,4 millones de habitantes: 5.309 pesetas.",
+      "referenceExpression": "1575000000 × 166,386 ÷ 49359198",
+      "assumptions": "Repartimos entre la población de 2025. 5.309 pesetas son unos 32 euros.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "RTVC · Los españoles dejan sin canjear pesetas por valor de 1.575 millones",
+          "url": "https://rtvc.es/los-espanoles-dejan-sin-canjear-pesetas-por-valor-de-1-575-millones/",
+          "fact": "Quedaron sin canjear pesetas por valor de 1.575 millones de euros."
+        },
+        {
+          "title": "Banco Mundial · Población de España",
+          "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=ES",
+          "fact": "España tenía unos 49.359.000 habitantes en 2025."
+        }
+      ],
+      "reasoning": {
+        "heading": "El tesoro de los cajones",
+        "steps": [
+          "1.575 millones de euros entre casi 50 millones de personas son unos 32 euros por cabeza.",
+          "Cada euro valía 166 pesetas: 30 euros son unas 5.000.",
+          "Salen 5.309 pesetas por persona, un billete de cinco mil y algo suelto. En los años noventa daba para una buena cena."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos los euros a pesetas y repartimos.",
+        "rows": [
+          {
+            "label": "Pesetas sin cambiar",
+            "value": "1.575.000.000 €",
+            "source": 1
+          },
+          {
+            "label": "Pesetas por euro",
+            "value": "× 166,386"
+          },
+          {
+            "label": "Habitantes de España",
+            "value": "÷ 49.359.198",
+            "source": 2
+          }
+        ],
+        "result": "Pesetas por persona"
+      }
+    },
+    {
+      "id": "jornada-2027-01-08-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "arquitectura",
+      "ambito": "espana",
+      "tag": "Cierra, que hay corriente",
+      "title": "Se acerca una tormenta. Cerrando una ventana cada 20 segundos, ¿cuántas horas tardarías en cerrar todas las del monasterio de El Escorial?",
+      "detail": "Felipe II mandó construir cerca de Madrid un edificio que es palacio, iglesia, biblioteca y tumba de reyes. Y nadie pensó en quien cierra.",
+      "unit": "horas",
+      "answer": 14.444444444444445,
+      "math": "2.600 ventanas × 20 segundos son 52.000 segundos: 14,4 horas.",
+      "referenceExpression": "2600 × 20 ÷ 3600",
+      "assumptions": "Las guías dan entre 2.600 y 2.673 ventanas. El ritmo no incluye perderse por los pasillos.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Barceló Guía · El Escorial",
+          "url": "https://www.barcelo.com/guia-turismo/es/espana/madrid/que-ver/escorial/",
+          "fact": "El monasterio tiene 15 claustros, 16 patios, 1.200 puertas y 2.600 ventanas."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-01-08-2.jpg",
+        "alt": "Una fachada del monasterio de El Escorial, larga y de piedra gris, con filas de ventanas pequeñas y una torre",
+        "credit": "FrDr",
+        "url": "https://commons.wikimedia.org/wiki/File:El_Escorial_100_06.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "reasoning": {
+        "heading": "Tres ventanas por minuto",
+        "steps": [
+          "A 20 segundos por ventana se cierran 180 en una hora, sin parar a descansar.",
+          "Con 2.000 ventanas ya serían 11 horas, y el edificio tiene bastantes más.",
+          "Las 2.600 llevan 14,4 horas. Para entonces la tormenta ya estaría en Portugal."
+        ]
+      },
+      "calc": {
+        "intro": "Multiplicamos las ventanas por el tiempo de cada una.",
+        "rows": [
+          {
+            "label": "Ventanas",
+            "value": "2.600",
+            "source": 1
+          },
+          {
+            "label": "Tiempo por ventana",
+            "value": "× 20 s",
+            "assumed": true
+          },
+          {
+            "label": "Segundos de una hora",
+            "value": "÷ 3.600"
+          }
+        ],
+        "result": "Horas cerrando"
+      }
+    },
+    {
+      "id": "jornada-2027-01-08-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "naturaleza",
+      "ambito": "mundial",
+      "tag": "Motor de gato",
+      "title": "¿Cuántas vibraciones produce un gato que ronronea durante una hora en tu regazo?",
+      "detail": "El ronroneo es una vibración muy regular de la garganta. Y sí, durante esa hora no te puedes levantar: son las normas.",
+      "unit": "vibraciones",
+      "answer": 90000,
+      "math": "Un gato ronronea a unas 25 vibraciones por segundo. En 3.600 segundos: 90.000.",
+      "referenceExpression": "25 × 3600",
+      "assumptions": "La frecuencia cambia de un gato a otro, de unos 20 a más de 100 vibraciones por segundo; usamos un valor típico.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Purr",
+          "url": "https://en.wikipedia.org/wiki/Purr",
+          "fact": "El ronroneo tiene una frecuencia de unos 25 hercios, es decir, 25 vibraciones por segundo."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un motor muy pequeño",
+        "steps": [
+          "El ronroneo suena grave porque es lento: un colibrí bate las alas más deprisa.",
+          "A 25 vibraciones por segundo son 1.500 en un minuto, como un motor de auto en marcha lenta.",
+          "En una hora, 90.000. Y tú, sin sentir las piernas desde la número 20.000."
+        ]
+      },
+      "calc": {
+        "intro": "Multiplicamos las vibraciones por los segundos de una hora.",
+        "rows": [
+          {
+            "label": "Vibraciones por segundo",
+            "value": "25",
+            "source": 1
+          },
+          {
+            "label": "Segundos de una hora",
+            "value": "× 3.600"
+          }
+        ],
+        "result": "Vibraciones"
+      }
+    }
+  ]
+}

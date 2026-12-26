@@ -1,0 +1,156 @@
+{
+  "id": "2027-01-27",
+  "name": "Miércoles",
+  "theme": "Semanas largas, anillos humanos y jamones",
+  "questions": [
+    {
+      "id": "jornada-2027-01-27-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "espacio",
+      "ambito": "mundial",
+      "tag": "Lunes cada diez horas",
+      "title": "En una semana terrestre, ¿cuántos días pasan en Júpiter?",
+      "detail": "Es el planeta más grande y también el que gira más deprisa. Allí el despertador suena muchas más veces.",
+      "unit": "días",
+      "answer": 16.925417342507984,
+      "math": "Una semana son 168 horas. El día de Júpiter dura 9,93 horas: 168 ÷ 9,93 = 16,9 días.",
+      "referenceExpression": "7 × 24 ÷ 9,9259",
+      "assumptions": "Usamos la duración del día de Júpiter que da la NASA. Es un planeta de gas y no todas las zonas giran igual.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "NASA · Jupiter Fact Sheet",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+          "fact": "Un día en Júpiter dura 9,9259 horas."
+        }
+      ],
+      "reasoning": {
+        "heading": "El gigante que no para quieto",
+        "steps": [
+          "Dentro de Júpiter cabrían más de mil Tierras, pero da una vuelta en menos de diez horas.",
+          "En un día nuestro caben casi dos días y medio de los suyos.",
+          "En una semana, 16,9. Más de dos lunes por cada lunes: mejor nos quedamos aquí."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos las horas de una semana entre un día de Júpiter.",
+        "rows": [
+          {
+            "label": "Horas de una semana",
+            "value": "168 h"
+          },
+          {
+            "label": "Un día en Júpiter",
+            "value": "÷ 9,9259 h",
+            "source": 1
+          }
+        ],
+        "result": "Días en Júpiter"
+      }
+    },
+    {
+      "id": "jornada-2027-01-27-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cuerpo",
+      "ambito": "mundial",
+      "tag": "Vales tu peso en... casi",
+      "title": "Llevas un poquito de oro dentro del cuerpo. ¿Entre cuántas personas se juntaría suficiente para un anillo de 4 gramos?",
+      "detail": "Es de verdad: hay una pizca de oro, sobre todo en la sangre. Los joyeros prefieren seguir usando minas.",
+      "unit": "personas",
+      "answer": 20000,
+      "math": "Cada persona lleva unos 0,2 miligramos de oro. 4 gramos ÷ 0,0002 = 20.000 personas.",
+      "referenceExpression": "4 ÷ 0,0002",
+      "assumptions": "Cantidad estimada para un adulto de 70 kg. El anillo sería de oro puro.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Composition of the human body",
+          "url": "https://en.wikipedia.org/wiki/Composition_of_the_human_body",
+          "fact": "Un cuerpo de 70 kg contiene unos 0,2 miligramos de oro."
+        }
+      ],
+      "reasoning": {
+        "heading": "La joya de todo un estadio",
+        "steps": [
+          "0,2 miligramos es menos que un grano de arena fina.",
+          "Cinco personas juntan un miligramo; 5.000 personas, un gramo.",
+          "Para los 4 gramos hacen falta 20.000: media grada de un estadio. Pedir la mano así lleva organización."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos el anillo entre el oro de una persona.",
+        "rows": [
+          {
+            "label": "Un anillo de oro",
+            "value": "4 g",
+            "assumed": true
+          },
+          {
+            "label": "Oro por persona",
+            "value": "÷ 0,0002 g",
+            "source": 1
+          }
+        ],
+        "result": "Personas"
+      }
+    },
+    {
+      "id": "jornada-2027-01-27-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "comida",
+      "ambito": "espana",
+      "tag": "Tocan a más de dos",
+      "title": "Si se repartieran todos los jamones que salen en un año en España entre sus habitantes, ¿cuántos le tocarían a cada uno?",
+      "detail": "Solo cuentan las patas traseras: las de delante son paletas, y confundirlas en España te puede costar una amistad.",
+      "unit": "jamones",
+      "answer": 2.2812364171719324,
+      "math": "56,3 millones de cerdos × 2 jamones = 112,6 millones. Entre 49,4 millones de habitantes: 2,3.",
+      "referenceExpression": "56300000 × 2 ÷ 49359198",
+      "assumptions": "Dato provisional de 2025. En realidad una buena parte se exporta y muchas patas se venden frescas.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Ministerio de Agricultura · Memoria 2025, ganadería",
+          "url": "https://www.mapa.gob.es/ca/dam/jcr:61a103ce-e30d-45ad-ba1e-ddd6c6503368/5_GANADERIA_memoria-mapa-2025_accesible.35022ba2e57b0d0ed2b59ccd57dd655a.pdf",
+          "fact": "En 2025 se sacrificaron 56,3 millones de cerdos, según datos provisionales."
+        },
+        {
+          "title": "Banco Mundial · Población de España",
+          "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=ES",
+          "fact": "España tenía unos 49.359.000 habitantes en 2025."
+        }
+      ],
+      "reasoning": {
+        "heading": "El país de las patas colgadas",
+        "steps": [
+          "España produce al año más cerdos que habitantes tiene: 56 millones frente a 49.",
+          "Cada uno da dos jamones, así que tienen que tocar a algo más de dos por persona.",
+          "Salen 2,3. Es para tener siempre uno abierto en la cocina y dos hermanas esperando turno."
+        ]
+      },
+      "calc": {
+        "intro": "Contamos dos jamones por cerdo y repartimos.",
+        "rows": [
+          {
+            "label": "Cerdos en 2025",
+            "value": "56.300.000",
+            "source": 1
+          },
+          {
+            "label": "Jamones por cerdo",
+            "value": "× 2"
+          },
+          {
+            "label": "Habitantes de España",
+            "value": "÷ 49.359.198",
+            "source": 2
+          }
+        ],
+        "result": "Jamones por persona"
+      }
+    }
+  ]
+}

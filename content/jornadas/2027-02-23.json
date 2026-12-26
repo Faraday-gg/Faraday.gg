@@ -1,0 +1,165 @@
+{
+  "id": "2027-02-23",
+  "name": "Martes",
+  "theme": "Praderas, piedras y un salto",
+  "questions": [
+    {
+      "id": "jornada-2027-02-23-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "naturaleza",
+      "ambito": "espana",
+      "tag": "La abuela del Mediterráneo",
+      "title": "La pradera submarina de posidonia entre Ibiza y Formentera tendría unos 100.000 años. ¿Cuántas veces más vieja que la Gran Pirámide es?",
+      "detail": "No es un alga: es una planta con flores que vive bajo el agua. Y es una sola, que lleva todo ese tiempo copiándose a sí misma.",
+      "unit": "veces",
+      "answer": 21.805494984736153,
+      "math": "La pirámide tiene unos 4.586 años. 100.000 ÷ 4.586 = 21,8 veces.",
+      "referenceExpression": "100000 ÷ (2560 + 2026)",
+      "assumptions": "La edad de la planta es una estimación a partir de su tamaño y de lo despacio que crece.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Posidonia oceanica",
+          "url": "https://en.wikipedia.org/wiki/Posidonia_oceanica",
+          "fact": "La colonia de Ibiza y Formentera mide 8 km y se calcula que tiene unos 100.000 años."
+        },
+        {
+          "title": "Wikipedia · Great Pyramid of Giza",
+          "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+          "fact": "La Gran Pirámide se construyó hacia el año 2560 a. C. y pesa unos 6 millones de toneladas."
+        }
+      ],
+      "reasoning": {
+        "heading": "Cuando nació no había nadie en Ibiza",
+        "steps": [
+          "Hace 100.000 años, en Europa vivían los neandertales, y nadie había inventado la agricultura.",
+          "La Gran Pirámide, que nos parece antiquísima, no llega a los 5.000 años.",
+          "La posidonia es 21,8 veces más vieja. Mide 8 kilómetros, y un ancla le rompe en un minuto lo que tardó siglos en crecer."
+        ]
+      },
+      "calc": {
+        "intro": "Calculamos la edad de la pirámide y dividimos.",
+        "rows": [
+          {
+            "label": "Edad de la posidonia",
+            "value": "100.000 años",
+            "source": 1
+          },
+          {
+            "label": "Edad de la pirámide",
+            "value": "÷ 4.586 años",
+            "source": 2
+          }
+        ],
+        "result": "Veces más vieja"
+      }
+    },
+    {
+      "id": "jornada-2027-02-23-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "historia",
+      "ambito": "latam",
+      "tag": "Rompecabezas inca",
+      "title": "¿Cuántos autos de tonelada y media pesa la piedra más grande de Sacsayhuamán, la fortaleza inca de Cusco?",
+      "detail": "Encaja con las de al lado tan bien que no entra ni una hoja de papel. Sin cemento, sin grúas y sin ruedas.",
+      "unit": "autos",
+      "answer": 85.33333333333333,
+      "math": "128 toneladas ÷ 1,5 = 85 autos.",
+      "referenceExpression": "128 ÷ 1,5",
+      "assumptions": "Usamos la estimación más baja: otras llegan a casi 200 toneladas.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Sacsayhuamán",
+          "url": "https://en.wikipedia.org/wiki/Sacsayhuam%C3%A1n",
+          "fact": "Las estimaciones del peso de la piedra más grande van de 128 a casi 200 toneladas."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-02-23-2.jpg",
+        "alt": "Varias personas junto a un muro de piedras gigantes de Sacsayhuamán, mucho más altas que ellas",
+        "credit": "W. Bulach",
+        "url": "https://commons.wikimedia.org/wiki/File:009_1568_Sacsayhuam%C3%A1n_-_Peru.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "reasoning": {
+        "heading": "Ochenta y cinco autos en una sola piedra",
+        "steps": [
+          "Una persona arrastra como mucho unas decenas de kilos. Harían falta cientos tirando a la vez.",
+          "Cien toneladas ya son 67 autos. Esta pasa de sobra.",
+          "Pesa como 85 autos. Los incas la movieron con cuerdas, rampas y muchísima gente que no tenía elección."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos el peso de la piedra entre un auto.",
+        "rows": [
+          {
+            "label": "Piedra más grande",
+            "value": "128 t",
+            "source": 1
+          },
+          {
+            "label": "Un auto",
+            "value": "÷ 1,5 t",
+            "assumed": true
+          }
+        ],
+        "result": "Autos de piedra"
+      }
+    },
+    {
+      "id": "jornada-2027-02-23-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "deportes",
+      "ambito": "mundial",
+      "tag": "El salto de la estratosfera",
+      "title": "En 2012 Felix Baumgartner cayó 36.402 metros en 4 minutos y 19 segundos antes de abrir el paracaídas. ¿Cuál fue su velocidad media en km/h?",
+      "detail": "El austriaco saltó desde un globo a 39 km de altura. Su velocidad máxima rompió la barrera del sonido, pero la media es otra cosa.",
+      "unit": "km/h",
+      "answer": 505.98208494208495,
+      "math": "4 minutos y 19 segundos son 259 segundos. 36.402,6 ÷ 259 = 140,6 m/s: 506 km/h.",
+      "referenceExpression": "36402,6 ÷ 259 × 3,6",
+      "assumptions": "Solo contamos la caída libre, sin el tramo con paracaídas.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Red Bull Stratos",
+          "url": "https://en.wikipedia.org/wiki/Red_Bull_Stratos",
+          "fact": "La caída libre duró 4 minutos y 19 segundos, y alcanzó 1.357,64 km/h."
+        }
+      ],
+      "reasoning": {
+        "heading": "Rápido arriba, lento abajo",
+        "steps": [
+          "Arriba casi no hay aire que frene: en menos de un minuto superó los 1.300 km/h.",
+          "Al bajar, el aire se vuelve más espeso y lo va frenando hasta unos 200 km/h.",
+          "La media es de 506 km/h. Un avión de pasajeros va más rápido, pero nadie va por fuera."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos la distancia entre el tiempo.",
+        "rows": [
+          {
+            "label": "Caída libre",
+            "value": "36.402,6 m",
+            "source": 1
+          },
+          {
+            "label": "Tiempo",
+            "value": "÷ 259 s",
+            "source": 1
+          },
+          {
+            "label": "De m/s a km/h",
+            "value": "× 3,6"
+          }
+        ],
+        "result": "Velocidad media"
+      }
+    }
+  ]
+}

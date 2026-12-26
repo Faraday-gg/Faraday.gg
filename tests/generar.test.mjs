@@ -40,17 +40,18 @@ function fakeStore(initial={}){
     saved
   };
 }
-const quiet=()=>{},now=new Date('2026-12-19T23:01:00Z');
-const even='2026-12-20',odd=addDays(even,1);assert.equal(wantsCurrent(even),!wantsCurrent(odd));
+// Fechas de 2030: lejos de las jornadas escritas a mano, que la generación no toca.
+const quiet=()=>{},now=new Date('2030-01-19T23:01:00Z');
+const even='2030-01-20',odd=addDays(even,1);assert.equal(wantsCurrent(even),!wantsCurrent(odd));
 const currentDate=wantsCurrent(even)?even:odd,calmDate=currentDate===even?odd:even;
 
 // 2. Genera, valida y guarda la jornada con ids ia-<fecha>-<posición>; las preguntas recientes van en el prompt.
-let ai=fakeOpenAI([jornada(true)]),store=fakeStore({'2026-12-01':{id:'2026-12-01',questions:[{title:'¿Pregunta reciente?'}],info:{source:SOURCE,questions:3}}});
+let ai=fakeOpenAI([jornada(true)]),store=fakeStore({'2030-01-01':{id:'2030-01-01',questions:[{title:'¿Pregunta reciente?'}],info:{source:SOURCE,questions:3}}});
 let result=await generateDay({date:currentDate,store,apiKey:'sk-prueba',fetch:ai.fetch,now,log:quiet});
 assert.equal(result.status,'creada');assert.equal(store.saved.length,1);assert.equal(store.saved[0].source,'ia');
 const day=store.saved[0].day;
 assert.deepEqual(day.questions.map(q=>q.id),[1,2,3].map(i=>`ia-${currentDate}-${i}`));
-assert.match(day.name,/^[A-ZÁÉÍÓÚ]/);assert.equal(day.questions[0].verifiedAt,'2026-12-20');assert.equal(day.questions[0].generated.by,'openai');
+assert.match(day.name,/^[A-ZÁÉÍÓÚ]/);assert.equal(day.questions[0].verifiedAt,'2030-01-20');assert.equal(day.questions[0].generated.by,'openai');
 assert.match(ai.requests[0].input[1].content,/Pregunta reciente/);assert.match(ai.requests[0].input[1].content,/debe ser de actualidad/);
 
 // 3. Si ya existe, no hace nada (pg_cron y Vercel pueden llamar varias veces).
@@ -59,7 +60,7 @@ assert.deepEqual([result.status,result.reason],['omitida','ya estaba generada'])
 
 // 4. No toca jornadas escritas a mano ni del banco que ya tengan respuestas.
 assert.equal((await generateDay({date:'2026-11-12',store:fakeStore(),apiKey:'sk-prueba',fetch:ai.fetch,log:quiet})).reason,'jornada escrita a mano');
-assert.equal((await generateDay({date:'2027-01-04',store:fakeStore({'2027-01-04':{id:'2027-01-04',info:{source:'banco-editorial',questions:3,answered:true}}}),apiKey:'sk-prueba',fetch:ai.fetch,log:quiet})).reason,'la jornada ya tiene respuestas');
+assert.equal((await generateDay({date:'2030-02-04',store:fakeStore({'2030-02-04':{id:'2030-02-04',info:{source:'banco-editorial',questions:3,answered:true}}}),apiKey:'sk-prueba',fetch:ai.fetch,log:quiet})).reason,'la jornada ya tiene respuestas');
 
 // 5. Un intento no válido se reintenta explicando el error; la jornada del banco sin respuestas se sustituye.
 const bad=jornada(false,{questions:[question('comida',false,'100 ÷ 5'),question('espacio'),question('deportes')]});

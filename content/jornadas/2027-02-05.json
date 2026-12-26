@@ -1,0 +1,169 @@
+{
+  "id": "2027-02-05",
+  "name": "Viernes",
+  "theme": "Nubes pesadas, faros y pollo",
+  "questions": [
+    {
+      "id": "jornada-2027-02-05-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "naturaleza",
+      "ambito": "mundial",
+      "tag": "Ligera como... no",
+      "title": "¿Cuántos elefantes de 6 toneladas pesa una nube de las blancas y esponjosas?",
+      "detail": "Las de los dibujos de los niños, de un kilómetro de lado. Flotan sobre tu cabeza y tú tan tranquilo.",
+      "unit": "elefantes",
+      "answer": 83.33333333333333,
+      "math": "Una nube de 1 km³ contiene unos 500.000 kg de agua. Entre 6.000: 83 elefantes.",
+      "referenceExpression": "500000 ÷ 6000",
+      "assumptions": "Una nube normal de buen tiempo, con medio gramo de agua por metro cúbico. Una de tormenta pesa muchísimo más.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "USGS · How much does a cloud weigh?",
+          "url": "https://www.usgs.gov/water-science-school/science/how-much-does-a-cloud-weigh",
+          "fact": "Un cúmulo típico de 1 km³ contiene unos 500.000 kg de agua."
+        },
+        {
+          "title": "Wikipedia · African bush elephant",
+          "url": "https://en.wikipedia.org/wiki/African_bush_elephant",
+          "fact": "Un macho adulto pesa entre 5,2 y 6,9 toneladas."
+        }
+      ],
+      "reasoning": {
+        "heading": "Ochenta elefantes flotando",
+        "steps": [
+          "En cada metro cúbico de nube hay medio gramo de agua: nada, unas pocas gotas.",
+          "Pero un kilómetro cúbico tiene mil millones de metros cúbicos.",
+          "Son 500 toneladas, 83 elefantes. No cae porque el agua va repartida en gotitas minúsculas."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos el agua de la nube entre un elefante.",
+        "rows": [
+          {
+            "label": "Agua de la nube",
+            "value": "500.000 kg",
+            "source": 1
+          },
+          {
+            "label": "Un elefante",
+            "value": "÷ 6.000 kg",
+            "source": 2
+          }
+        ],
+        "result": "Elefantes en el cielo"
+      }
+    },
+    {
+      "id": "jornada-2027-02-05-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "arquitectura",
+      "ambito": "espana",
+      "tag": "Tierra a la vista",
+      "title": "En un día clarísimo, ¿a cuántos kilómetros mar adentro empieza a verse la punta de la Torre de Hércules?",
+      "detail": "Es el faro romano de La Coruña, en el noroeste de España: casi dos mil años en el mismo trabajo. Cuenta con que la Tierra es redonda y la tapa.",
+      "unit": "km",
+      "answer": 37.77703005795983,
+      "math": "La punta está a 57 + 55 = 112 m sobre el mar. √(2 × 6.371 × 0,112) = 37,8 km.",
+      "referenceExpression": "√(2 × 6371 × 0,112)",
+      "assumptions": "Con los ojos a la altura del agua. Desde lo alto de un barco se ve antes.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Torre de Hércules",
+          "url": "https://es.wikipedia.org/wiki/Torre_de_H%C3%A9rcules",
+          "fact": "Mide 55 metros y es el faro más antiguo del mundo en funcionamiento."
+        },
+        {
+          "title": "Wikipedia · Tower of Hercules",
+          "url": "https://en.wikipedia.org/wiki/Tower_of_Hercules",
+          "fact": "Está a 57 metros sobre el nivel del mar."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-02-05-2.jpg",
+        "alt": "La Torre de Hércules, un faro alto y cuadrado de piedra, sobre una colina de césped",
+        "credit": "Daniel Csörföly",
+        "url": "https://commons.wikimedia.org/wiki/File:Spain_LaCoruna_tower.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "reasoning": {
+        "heading": "La Tierra se agacha",
+        "steps": [
+          "El mar no es plano: a lo lejos, su propia curva esconde lo que hay detrás.",
+          "Una persona de pie en la playa ve el horizonte a unos 5 kilómetros. Cuanto más alto está algo, desde más lejos se ve.",
+          "A 112 metros de altura, son 37,8 km. Los barcos romanos lo agradecían; los piratas, más todavía."
+        ]
+      },
+      "calc": {
+        "intro": "La altura y el radio de la Tierra dan la distancia.",
+        "rows": [
+          {
+            "label": "Altura de la colina",
+            "value": "57 m",
+            "source": 2
+          },
+          {
+            "label": "Altura de la torre",
+            "value": "+ 55 m",
+            "source": 1
+          },
+          {
+            "label": "Raíz de 2 × radio de la Tierra × altura",
+            "value": "√(2 × 6.371 × 0,112)"
+          }
+        ],
+        "result": "Kilómetros mar adentro"
+      }
+    },
+    {
+      "id": "jornada-2027-02-05-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "comida",
+      "ambito": "mundial",
+      "tag": "El número maldito",
+      "title": "Con cajas de nuggets de 6, 9 y 20 piezas, ¿cuál es el número más alto que es imposible pedir justo?",
+      "detail": "Un matemático lo pensó comiendo con su hijo y resolvió el problema en una servilleta. Es el pedido más estudiado de la historia.",
+      "unit": "nuggets",
+      "answer": 43,
+      "math": "Del 44 al 49 se pueden pedir todos, y sumando cajas de 6 salen todos los siguientes. El 43 no sale de ninguna forma.",
+      "referenceExpression": "44 − 1",
+      "assumptions": "Tamaños clásicos de las cajas de McDonald's. Si te venden también la caja de 4, el número baja a 11.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Coin problem",
+          "url": "https://en.wikipedia.org/wiki/Coin_problem",
+          "fact": "Con cajas de 6, 9 y 20 piezas, 43 es el mayor número de nuggets que no se puede pedir."
+        }
+      ],
+      "reasoning": {
+        "heading": "43, y ni uno más",
+        "steps": [
+          "44 son 20 + 6 + 6 + 6 + 6. 45 son cinco cajas de 9. 46 son 20 + 20 + 6. Y así hasta el 49.",
+          "Con seis números seguidos ya está todo hecho: para el 50 se añade una caja de 6 al 44, y sigue.",
+          "El 43 se resiste: pruebes como pruebes, siempre sobra o falta. Pide 44 y regala uno."
+        ]
+      },
+      "calc": {
+        "intro": "Buscamos seis números seguidos que sí salgan.",
+        "rows": [
+          {
+            "label": "Primer número de la racha",
+            "value": "44",
+            "source": 1
+          },
+          {
+            "label": "El de justo antes",
+            "value": "− 1"
+          }
+        ],
+        "result": "Nuggets imposibles"
+      }
+    }
+  ]
+}

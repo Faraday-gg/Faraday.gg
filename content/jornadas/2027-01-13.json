@@ -1,0 +1,158 @@
+{
+  "id": "2027-01-13",
+  "name": "Miércoles",
+  "theme": "Oro, hamburguesas y un escarabajo muy fuerte",
+  "questions": [
+    {
+      "id": "jornada-2027-01-13-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "dinero",
+      "ambito": "espana",
+      "tag": "Tu parte del tesoro",
+      "title": "Si se repartiera todo el oro del Banco de España entre los habitantes del país, ¿cuántos gramos le tocarían a cada uno?",
+      "detail": "Es la cámara acorazada que quieren vaciar en «La casa de papel». Está en Madrid, a más de 30 metros bajo tierra.",
+      "unit": "gramos",
+      "answer": 5.713220867162388,
+      "math": "282 toneladas son 282 millones de gramos. Entre 49,4 millones de habitantes: 5,7 g por persona.",
+      "referenceExpression": "282000000 ÷ 49359198",
+      "assumptions": "Repartimos la reserva oficial entera, aunque una parte se guarda fuera de España.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Gold reserve",
+          "url": "https://en.wikipedia.org/wiki/Gold_reserve",
+          "fact": "España tiene unas 282 toneladas de oro en sus reservas oficiales."
+        },
+        {
+          "title": "Banco Mundial · Población de España",
+          "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=ES",
+          "fact": "España tenía unos 49.359.000 habitantes en 2025."
+        }
+      ],
+      "reasoning": {
+        "heading": "De la cámara acorazada al bolsillo",
+        "steps": [
+          "282 toneladas parecen una barbaridad, pero el oro pesa tanto que todo cabría en un cuarto de baño.",
+          "Con unos 280 millones de gramos y casi 50 millones de personas, tocan a menos de seis gramos.",
+          "Son 5,7 gramos: un anillo fino de matrimonio cada uno. Mucho atraco para tan poca joya."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos el oro a gramos y lo repartimos.",
+        "rows": [
+          {
+            "label": "Reservas de oro",
+            "value": "282.000.000 g",
+            "source": 1
+          },
+          {
+            "label": "Habitantes de España",
+            "value": "÷ 49.359.198",
+            "source": 2
+          }
+        ],
+        "result": "Gramos por persona"
+      }
+    },
+    {
+      "id": "jornada-2027-01-13-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "comida",
+      "ambito": "mundial",
+      "tag": "Pide un vaso de agua",
+      "title": "¿Cuántas bañeras de 150 litros de agua hacen falta para producir una sola hamburguesa?",
+      "detail": "No está en el pan: es el agua que ha hecho crecer el pasto y el grano que se comió la vaca durante su vida.",
+      "unit": "bañeras",
+      "answer": 16,
+      "math": "Una hamburguesa de 150 g de carne necesita unos 2.400 litros de agua. 2.400 ÷ 150 = 16 bañeras.",
+      "referenceExpression": "2400 ÷ 150",
+      "assumptions": "Es la «huella hídrica» media mundial. La mayor parte es agua de lluvia que cae sobre pastos y cultivos.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Banco Mundial · The 2,400 liter hamburger",
+          "url": "https://blogs.worldbank.org/en/psd/the-2400-liter-hamburger",
+          "fact": "Producir una hamburguesa requiere unos 2.400 litros de agua."
+        }
+      ],
+      "reasoning": {
+        "heading": "El agua que no se ve",
+        "steps": [
+          "Una vaca bebe mucho, pero lo que más agua gasta es cultivar todo lo que come.",
+          "Cada kilo de carne de vacuno necesita unos 15.000 litros. En una hamburguesa hay 150 gramos.",
+          "Son 2.400 litros: 16 bañeras llenas. Y el refresco, aparte."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos el agua de una hamburguesa entre una bañera.",
+        "rows": [
+          {
+            "label": "Agua por hamburguesa",
+            "value": "2.400 L",
+            "source": 1
+          },
+          {
+            "label": "Una bañera",
+            "value": "÷ 150 L",
+            "assumed": true
+          }
+        ],
+        "result": "Bañeras"
+      }
+    },
+    {
+      "id": "jornada-2027-01-13-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "naturaleza",
+      "ambito": "mundial",
+      "tag": "Gimnasio de estiércol",
+      "title": "Si una persona de 70 kg fuera tan fuerte como el escarabajo pelotero, ¿cuántos autos de tonelada y media podría arrastrar a la vez?",
+      "detail": "El macho de una especie de este escarabajo es el insecto más fuerte del mundo. Usa la fuerza para echar a sus rivales de los túneles del amor.",
+      "unit": "autos",
+      "answer": 53.24666666666667,
+      "math": "Arrastra 1.141 veces su propio peso. 1.141 × 70 kg = 79.870 kg, unos 53 autos.",
+      "referenceExpression": "1141 × 70 ÷ 1500",
+      "assumptions": "La fuerza no crece igual que el tamaño: un escarabajo del tamaño de una persona no podría ni levantarse.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Onthophagus taurus",
+          "url": "https://en.wikipedia.org/wiki/Onthophagus_taurus",
+          "fact": "Puede arrastrar 1.141 veces su propio peso, como si una persona tirara de seis autobuses de dos pisos llenos."
+        }
+      ],
+      "reasoning": {
+        "heading": "Pequeño pero matón",
+        "steps": [
+          "Una hormiga levanta decenas de veces su peso. Este escarabajo tira de más de mil.",
+          "70 kilos por mil son 70 toneladas: un camión cargado y otro medio lleno.",
+          "Con 1.141 salen casi 80 toneladas, 53 autos en fila. Todo ese esfuerzo para impresionar a una escarabaja."
+        ]
+      },
+      "calc": {
+        "intro": "Multiplicamos su fuerza por tu peso y dividimos entre un auto.",
+        "rows": [
+          {
+            "label": "Veces su propio peso",
+            "value": "1.141",
+            "source": 1
+          },
+          {
+            "label": "Peso de la persona",
+            "value": "× 70 kg",
+            "assumed": true
+          },
+          {
+            "label": "Un auto",
+            "value": "÷ 1.500 kg",
+            "assumed": true
+          }
+        ],
+        "result": "Autos arrastrados"
+      }
+    }
+  ]
+}

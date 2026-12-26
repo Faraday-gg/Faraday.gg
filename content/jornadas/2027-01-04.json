@@ -1,0 +1,155 @@
+{
+  "id": "2027-01-04",
+  "name": "Lunes",
+  "theme": "Partidos eternos, torres imposibles y submarinos",
+  "questions": [
+    {
+      "id": "jornada-2027-01-04-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "deportes",
+      "ambito": "mundial",
+      "tag": "Último punto, de verdad",
+      "title": "¿En cuántos partidos de fútbol de 90 minutos cabe el partido de tenis más largo de la historia?",
+      "detail": "John Isner y Nicolas Mahut empezaron un martes en Wimbledon y terminaron un jueves. El marcador electrónico se rindió antes que ellos.",
+      "unit": "partidos",
+      "answer": 7.388888888888889,
+      "math": "El partido duró 11 horas y 5 minutos: 665 minutos. 665 ÷ 90 = 7,4 partidos.",
+      "referenceExpression": "(11 × 60 + 5) ÷ 90",
+      "assumptions": "Solo contamos el tiempo de juego, repartido en tres días de junio de 2010.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Isner–Mahut match",
+          "url": "https://en.wikipedia.org/wiki/Isner%E2%80%93Mahut_match_at_the_2010_Wimbledon_Championships",
+          "fact": "El partido duró 11 horas y 5 minutos de juego, en tres días."
+        }
+      ],
+      "reasoning": {
+        "heading": "Tres días para un partido",
+        "steps": [
+          "El quinto set acabó 70 a 68 y duró, él solo, más de ocho horas.",
+          "Once horas son 660 minutos. Con partidos de 90, siete ya son 630.",
+          "Salen 7,4 partidos de fútbol. Desde entonces Wimbledon cambió las reglas: nadie quería repetirlo."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos el partido a minutos y lo dividimos.",
+        "rows": [
+          {
+            "label": "Isner contra Mahut",
+            "value": "665 min",
+            "source": 1
+          },
+          {
+            "label": "Un partido de fútbol",
+            "value": "÷ 90 min"
+          }
+        ],
+        "result": "Partidos de fútbol"
+      }
+    },
+    {
+      "id": "jornada-2027-01-04-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "hogar",
+      "ambito": "mundial",
+      "tag": "No la toques",
+      "title": "¿Cuántos kilómetros de alto podría medir una torre de ladrillos LEGO antes de que el de abajo se aplastara?",
+      "detail": "Unos ingenieros metieron un ladrillo en una prensa y apretaron hasta que se rindió. Cada ladrillo mide 9,6 milímetros.",
+      "unit": "km",
+      "answer": 3.6,
+      "math": "El ladrillo aguanta el peso de unos 375.000 iguales. 375.000 × 9,6 mm = 3,6 km.",
+      "referenceExpression": "375000 × 9,6 ÷ 1000000",
+      "assumptions": "Torre perfectamente recta y sin viento. En la vida real se caería de lado muchísimo antes.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "BBC · How tall can a Lego tower get?",
+          "url": "https://www.bbc.com/news/magazine-20578627",
+          "fact": "Un ladrillo de 2 × 2 soportó unos 4.240 newtons, lo que pesan unos 375.000 ladrillos: una torre de unos 3,5 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "El héroe de la planta baja",
+        "steps": [
+          "Un ladrillo de LEGO pesa poco más de un gramo, pero aguanta más de 400 kilos: como seis personas encima.",
+          "Eso equivale a cientos de miles de ladrillos. A un centímetro cada uno, varios kilómetros.",
+          "La torre llegaría a 3,6 km, más que el pico más alto de los Pirineos. Y pisarlo descalzo seguiría doliendo igual."
+        ]
+      },
+      "calc": {
+        "intro": "Multiplicamos los ladrillos por la altura de cada uno.",
+        "rows": [
+          {
+            "label": "Ladrillos que aguanta",
+            "value": "375.000",
+            "source": 1
+          },
+          {
+            "label": "Altura de un ladrillo",
+            "value": "× 9,6 mm"
+          },
+          {
+            "label": "Milímetros por km",
+            "value": "÷ 1.000.000"
+          }
+        ],
+        "result": "Kilómetros de torre"
+      }
+    },
+    {
+      "id": "jornada-2027-01-04-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cultura",
+      "ambito": "mundial",
+      "tag": "Título con trampa",
+      "title": "¿Cuántas vueltas a la Tierra por el ecuador son las famosas «20.000 leguas» de la novela de Julio Verne?",
+      "detail": "El título habla de la distancia que recorre el submarino del capitán Nemo, no de la profundidad a la que baja.",
+      "unit": "vueltas",
+      "answer": 1.9962570180910792,
+      "math": "Con leguas métricas de 4 km, 20.000 leguas son 80.000 km. 80.000 ÷ 40.075 = 2 vueltas.",
+      "referenceExpression": "80000 ÷ 40075",
+      "assumptions": "Hay muchos tipos de legua. Usamos la métrica francesa, de 4 km, que es la que cuadra con la novela.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Twenty Thousand Leagues Under the Seas",
+          "url": "https://en.wikipedia.org/wiki/Twenty_Thousand_Leagues_Under_the_Seas",
+          "fact": "El título se refiere a la distancia recorrida bajo el mar: unos 80.000 km, casi dos vueltas a la Tierra."
+        },
+        {
+          "title": "Wikipedia · Earth",
+          "url": "https://en.wikipedia.org/wiki/Earth",
+          "fact": "La circunferencia de la Tierra por el ecuador es de unos 40.075 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "Hacia delante, no hacia abajo",
+        "steps": [
+          "Si 20.000 leguas fueran de profundidad, el submarino atravesaría la Tierra y saldría por el otro lado seis veces.",
+          "Lo que cuenta el título es el viaje: 20.000 leguas de cuatro kilómetros son 80.000 kilómetros.",
+          "Como el ecuador mide unos 40.000, son casi exactamente dos vueltas al mundo. Con un pulpo gigante de por medio."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos las leguas a kilómetros y dividimos.",
+        "rows": [
+          {
+            "label": "20.000 leguas de 4 km",
+            "value": "80.000 km",
+            "source": 1
+          },
+          {
+            "label": "Vuelta a la Tierra",
+            "value": "÷ 40.075 km",
+            "source": 2
+          }
+        ],
+        "result": "Vueltas al mundo"
+      }
+    }
+  ]
+}

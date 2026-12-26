@@ -1,0 +1,154 @@
+{
+  "id": "2026-12-31",
+  "name": "Jueves",
+  "theme": "Latidos, eras y órbitas",
+  "questions": [
+    {
+      "id": "jornada-2026-12-31-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "deportes",
+      "ambito": "espana",
+      "tag": "Corazón en modo ahorro",
+      "title": "¿Cuántos latidos se ahorraba al día el corazón de Miguel Induráin en reposo, comparado con uno normal?",
+      "detail": "El ciclista español ganó cinco Tours seguidos con un pulso que asustaba a los médicos. Comparamos un día entero de sofá.",
+      "unit": "latidos",
+      "answer": 54720,
+      "math": "Un pulso normal ronda 66 latidos por minuto; el suyo bajaba a 28. La diferencia, 38, por 1.440 minutos: 54.720.",
+      "referenceExpression": "(66 − 28) × 1440",
+      "assumptions": "Usamos el centro del rango habitual (60 a 72) y su pulso más bajo, como si durara todo el día.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Miguel Induráin",
+          "url": "https://en.wikipedia.org/wiki/Miguel_Indurain",
+          "fact": "Su pulso en reposo llegaba a 28 latidos por minuto, frente a los 60-72 de una persona media."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un motor de pocas revoluciones",
+        "steps": [
+          "Un corazón muy entrenado mueve más sangre en cada latido, así que necesita latir menos.",
+          "Si late unas 40 veces menos por minuto, en una hora se ahorra 2.400 latidos.",
+          "En un día son 54.720 latidos menos. Ver una película con él era ver latir su corazón cada dos segundos."
+        ]
+      },
+      "calc": {
+        "intro": "Restamos los pulsos y multiplicamos por los minutos del día.",
+        "rows": [
+          {
+            "label": "Pulso normal",
+            "value": "66 por minuto",
+            "source": 1
+          },
+          {
+            "label": "Pulso de Induráin",
+            "value": "− 28 por minuto",
+            "source": 1
+          },
+          {
+            "label": "Minutos de un día",
+            "value": "× 1.440"
+          }
+        ],
+        "result": "Latidos ahorrados"
+      }
+    },
+    {
+      "id": "jornada-2026-12-31-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "historia",
+      "ambito": "espana",
+      "tag": "Casi medianoche",
+      "title": "Si los 850.000 años desde los primeros humanos de Atapuerca fueran un solo día, ¿cuántos segundos antes de medianoche habría llegado Colón a América?",
+      "detail": "En esta sierra de Burgos aparecieron algunos de los restos humanos más antiguos de Europa. El día empieza con ellos y las campanadas suenan ahora mismo.",
+      "unit": "segundos",
+      "answer": 54.27952941176471,
+      "math": "De 1492 a 2026 van 534 años. 534 ÷ 850.000 × 86.400 segundos = 54 segundos.",
+      "referenceExpression": "(2026 − 1492) ÷ 850000 × 86400",
+      "assumptions": "Usamos la edad más alta de las dataciones del Homo antecessor, entre 780.000 y 850.000 años.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Homo antecessor",
+          "url": "https://es.wikipedia.org/wiki/Homo_antecessor",
+          "fact": "Los restos de Atapuerca se han fechado entre hace 780.000 y 850.000 años."
+        }
+      ],
+      "reasoning": {
+        "heading": "Toda la historia en 24 horas",
+        "steps": [
+          "En este reloj, cada segundo equivale a casi diez años.",
+          "Colón llegó hace algo más de 500 años, así que falta alrededor de un minuto para las doce.",
+          "Son 54 segundos. Los romanos llegarían tres minutos antes de medianoche, y tú, en los últimos segundos."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos años a segundos de un solo día.",
+        "rows": [
+          {
+            "label": "Años desde 1492",
+            "value": "534"
+          },
+          {
+            "label": "Años desde Atapuerca",
+            "value": "÷ 850.000",
+            "source": 1
+          },
+          {
+            "label": "Segundos de un día",
+            "value": "× 86.400"
+          }
+        ],
+        "result": "Segundos para las doce"
+      }
+    },
+    {
+      "id": "jornada-2026-12-31-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "espacio",
+      "ambito": "mundial",
+      "tag": "Viajero sin maleta",
+      "title": "Sin moverte del sofá, ¿cuántos millones de kilómetros has viajado alrededor del Sol durante todo 2026?",
+      "detail": "Esta noche completas la vuelta entera. Cinturón abrochado y copa en alto.",
+      "unit": "millones de km",
+      "answer": 939.963728,
+      "math": "La Tierra está a 149,6 millones de km del Sol. La vuelta completa mide 2 × π × 149,6 = 940 millones de km.",
+      "referenceExpression": "2 × 3,14159 × 149,6",
+      "assumptions": "Tratamos la órbita como un círculo; en realidad es una elipse casi redonda.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "NASA · Earth Fact Sheet",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+          "fact": "La distancia media al Sol es de 149,598 millones de km y la velocidad media en órbita, de 29,78 km/s."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un año es una vuelta",
+        "steps": [
+          "Un año es justo lo que tarda la Tierra en rodear al Sol, que está a unos 150 millones de kilómetros.",
+          "El borde de un círculo mide algo más de seis veces su radio: 6,28 × 150 son unos 940.",
+          "940 millones de km al año, casi 30 por segundo. ¡Feliz vuelta número 2027!"
+        ]
+      },
+      "calc": {
+        "intro": "Calculamos el borde del círculo que recorre la Tierra.",
+        "rows": [
+          {
+            "label": "Distancia al Sol",
+            "value": "149,6 millones de km",
+            "source": 1
+          },
+          {
+            "label": "Radio a vuelta completa",
+            "value": "× 2 × π"
+          }
+        ],
+        "result": "Millones de km"
+      }
+    }
+  ]
+}

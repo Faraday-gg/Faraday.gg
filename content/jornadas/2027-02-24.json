@@ -1,0 +1,184 @@
+{
+  "id": "2027-02-24",
+  "name": "Miércoles",
+  "theme": "Atracos, cumpleaños y hielo",
+  "questions": [
+    {
+      "id": "jornada-2027-02-24-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "dinero",
+      "ambito": "espana",
+      "tag": "Bella ciao, bella espalda",
+      "title": "¿Cuántas toneladas pesaban los 984 millones de euros en billetes de 50 que se llevaron en el primer atraco de «La casa de papel»?",
+      "detail": "Eran billetes sin marcar, recién impresos en la Fábrica de Moneda de Madrid. El plan del Profesor lo tenía todo previsto, menos la espalda.",
+      "unit": "toneladas",
+      "answer": 19.68,
+      "math": "984 millones ÷ 50 = 19,68 millones de billetes. A 1 gramo cada uno: 19,7 toneladas.",
+      "referenceExpression": "984000000 ÷ 50 × 1 ÷ 1000000",
+      "assumptions": "Un billete de 50 € pesa alrededor de un gramo; lo redondeamos.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Money Heist",
+          "url": "https://en.wikipedia.org/wiki/Money_Heist",
+          "fact": "En el primer atraco imprimen y se llevan 984 millones de euros."
+        }
+      ],
+      "reasoning": {
+        "heading": "El problema no era la policía",
+        "steps": [
+          "Un millón de euros en billetes de 50 son 20.000 billetes: 20 kilos, una maleta llena.",
+          "Con mil millones serían mil maletas como esa. Aquí son 984.",
+          "Pesaban 19,7 toneladas, más que tres elefantes. Con razón cavaron un túnel: por la puerta no salía."
+        ]
+      },
+      "calc": {
+        "intro": "Contamos los billetes y los pesamos.",
+        "rows": [
+          {
+            "label": "Dinero robado",
+            "value": "984.000.000 €",
+            "source": 1
+          },
+          {
+            "label": "Valor de un billete",
+            "value": "÷ 50 €",
+            "source": 1
+          },
+          {
+            "label": "Peso de un billete",
+            "value": "× 1 g",
+            "assumed": true
+          },
+          {
+            "label": "Gramos por tonelada",
+            "value": "÷ 1.000.000"
+          }
+        ],
+        "result": "Toneladas de billetes"
+      }
+    },
+    {
+      "id": "jornada-2027-02-24-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cultura",
+      "ambito": "mundial",
+      "tag": "¡Multiplícate por cero!",
+      "title": "Si Bart Simpson hubiera cumplido años como todo el mundo, ¿cuántos tendría hoy?",
+      "detail": "Tenía 10 cuando la serie se estrenó en diciembre de 1989, y ahí sigue, en cuarto grado. Haz la cuenta con cuidado: aún no es diciembre.",
+      "unit": "años",
+      "answer": 47,
+      "math": "De diciembre de 1989 a hoy, febrero de 2027, van 37 años completos. 10 + 37 = 47.",
+      "referenceExpression": "10 + 2026 − 1989",
+      "assumptions": "Contamos 10 años justos el día del estreno. Los cortos anteriores, de 1987, no cuentan.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Bart Simpson",
+          "url": "https://en.wikipedia.org/wiki/Bart_Simpson",
+          "fact": "El personaje tiene diez años y es el hijo mayor de Homer y Marge."
+        },
+        {
+          "title": "Wikipedia · The Simpsons",
+          "url": "https://en.wikipedia.org/wiki/The_Simpsons",
+          "fact": "La serie se estrenó el 17 de diciembre de 1989."
+        }
+      ],
+      "reasoning": {
+        "heading": "Más viejo que su padre",
+        "steps": [
+          "Han pasado más de 37 años y Bart sigue sin pasar de curso.",
+          "La trampa es el mes: hasta diciembre de 2027 no se cumplen 38.",
+          "Tendría 47 años, varios más que Homer, que ronda los 39. Y ya entendería por qué su padre lo perseguía."
+        ]
+      },
+      "calc": {
+        "intro": "Sumamos a su edad los años completos que han pasado.",
+        "rows": [
+          {
+            "label": "Edad en el estreno",
+            "value": "10",
+            "source": 1
+          },
+          {
+            "label": "Diciembre de 1989 a diciembre de 2026",
+            "value": "+ 37",
+            "source": 2
+          }
+        ],
+        "result": "Edad de Bart"
+      }
+    },
+    {
+      "id": "jornada-2027-02-24-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "naturaleza",
+      "ambito": "mundial",
+      "tag": "Un hielo para el refresco",
+      "title": "El iceberg A23a llegó a pesar casi un billón de toneladas. Derretido, ¿cuántos años daría de beber a toda la humanidad?",
+      "detail": "Un billón es un 1 con doce ceros. Fue el más grande del mundo, medía el doble que Londres y ya se ha hecho pedazos.",
+      "unit": "años",
+      "answer": 166.72382636833478,
+      "math": "Un billón de toneladas son mil billones de litros. A 2 litros por persona y día: 167 años.",
+      "referenceExpression": "1000000000000000 ÷ (8216360214 × 2 × 365)",
+      "assumptions": "Redondeamos el peso a un billón. Dos litros al día es lo que bebe una persona, sin contar cocina ni ducha.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "CBS News · World's largest iceberg weighs almost 1 trillion tons",
+          "url": "https://www.cbsnews.com/news/worlds-largest-iceberg-a23a-weighs-almost-1-trillion-tons",
+          "fact": "El iceberg A23a pesaba casi un billón de toneladas."
+        },
+        {
+          "title": "Banco Mundial · Población mundial",
+          "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+          "fact": "En 2025 había en el mundo unos 8.216 millones de personas."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-02-24-3.jpg",
+        "alt": "Un iceberg plano y alargado, parecido al de la pregunta, flotando en el océano Antártico",
+        "credit": "Godot13",
+        "url": "https://commons.wikimedia.org/wiki/File:South_Shetland-2016-Southern_Ocean_(off_Elephant_Island)%E2%80%93Iceberg_02.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "reasoning": {
+        "heading": "El vaso más grande del mundo",
+        "steps": [
+          "Una tonelada de hielo se convierte en mil litros de agua dulce, sin nada de sal.",
+          "Toda la humanidad bebe unos 16.000 millones de litros al día.",
+          "Habría agua para 167 años. El problema es el de siempre: quién va a buscarlo y con qué pajita."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos el agua del iceberg entre lo que bebemos.",
+        "rows": [
+          {
+            "label": "Agua del iceberg",
+            "value": "1.000 billones de L",
+            "source": 1
+          },
+          {
+            "label": "Habitantes",
+            "value": "÷ 8.216 millones",
+            "source": 2
+          },
+          {
+            "label": "Litros al día",
+            "value": "÷ 2",
+            "assumed": true
+          },
+          {
+            "label": "Días del año",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Años de agua"
+      }
+    }
+  ]
+}

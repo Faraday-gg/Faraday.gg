@@ -1,0 +1,171 @@
+{
+  "id": "2027-02-18",
+  "name": "Jueves",
+  "theme": "Clásicos, castillos y vecinos lejanos",
+  "questions": [
+    {
+      "id": "jornada-2027-02-18-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "transporte",
+      "ambito": "latam",
+      "tag": "Museo con ruedas",
+      "title": "Si estacionaras todos los autos clásicos de Cuba en el malecón de La Habana, ¿cuántas filas harían falta?",
+      "detail": "Son los «almendrones»: Chevrolet, Ford y Dodge de los años cincuenta que siguen rodando a base de ingenio y piezas de lavadora. El paseo mide 8 km.",
+      "unit": "filas",
+      "answer": 39,
+      "math": "60.000 autos de 5,2 m son 312 km. Entre los 8 km del malecón: 39 filas.",
+      "referenceExpression": "60000 × 5,2 ÷ 8000",
+      "assumptions": "La cifra de autos es una estimación de hace unos años. Los 5,2 metros por auto son un supuesto; no dejamos sitio entre ellos.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Yank tank",
+          "url": "https://en.wikipedia.org/wiki/Yank_tank",
+          "fact": "Se calcula que en Cuba circulan unos 60.000 autos clásicos estadounidenses."
+        },
+        {
+          "title": "Wikipedia · Malecón, Havana",
+          "url": "https://en.wikipedia.org/wiki/Malec%C3%B3n,_Havana",
+          "fact": "El paseo se extiende 8 km por la costa."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-02-18-1.jpg",
+        "alt": "Un auto clásico estadounidense azul celeste estacionado en La Habana",
+        "credit": "Ji-Elle",
+        "url": "https://commons.wikimedia.org/wiki/File:Automobile_%C3%A0_La_Havane_(22).jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "reasoning": {
+        "heading": "Trescientos kilómetros de cromados",
+        "steps": [
+          "Los autos de entonces eran larguísimos: más de 5 metros, sin contar el orgullo del dueño.",
+          "En los 8 kilómetros del paseo entran unos 1.500 en una fila.",
+          "Harían falta 39 filas. No cabrían ni quitando el mar."
+        ]
+      },
+      "calc": {
+        "intro": "Medimos la fila completa y la cortamos en trozos de 8 km.",
+        "rows": [
+          {
+            "label": "Autos clásicos",
+            "value": "60.000",
+            "source": 1
+          },
+          {
+            "label": "Largo de cada uno",
+            "value": "× 5,2 m",
+            "assumed": true
+          },
+          {
+            "label": "Malecón de La Habana",
+            "value": "÷ 8.000 m",
+            "source": 2
+          }
+        ],
+        "result": "Filas de autos"
+      }
+    },
+    {
+      "id": "jornada-2027-02-18-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "arquitectura",
+      "ambito": "espana",
+      "tag": "Príncipes no incluidos",
+      "title": "Visitando un castillo distinto cada fin de semana, ¿cuántos años tardarías en conocer todos los de España?",
+      "detail": "Hay más de diez mil, contando torres y fortalezas. Algunos son hoteles, otros están enteros y otros son cuatro piedras con muy buenas vistas.",
+      "unit": "años",
+      "answer": 196.15384615384616,
+      "math": "10.200 castillos a uno por semana: 10.200 ÷ 52 = 196 años.",
+      "referenceExpression": "10200 ÷ 52",
+      "assumptions": "Es el recuento de los expertos, que incluye torres, murallas y ruinas. Muchos no se pueden visitar.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "El Independiente · Castillos de España",
+          "url": "https://www.elindependiente.com/?p=428198",
+          "fact": "En España se han contado unas 10.200 fortificaciones."
+        }
+      ],
+      "reasoning": {
+        "heading": "Dos siglos de fines de semana",
+        "steps": [
+          "Hay regiones que se llaman Castilla por algo: siglos de fronteras dan para mucha muralla.",
+          "A uno por semana, en diez años verías 520, la vigésima parte.",
+          "Necesitarías 196 años. Tendrías que haber empezado antes de que hubiera trenes en España, y sin una gripe."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos los castillos entre las semanas del año.",
+        "rows": [
+          {
+            "label": "Castillos y fortalezas",
+            "value": "10.200",
+            "source": 1
+          },
+          {
+            "label": "Semanas por año",
+            "value": "÷ 52",
+            "assumed": true
+          }
+        ],
+        "result": "Años de visitas"
+      }
+    },
+    {
+      "id": "jornada-2027-02-18-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "espacio",
+      "ambito": "mundial",
+      "tag": "Los vecinos de arriba",
+      "title": "En Punto Nemo, el lugar del océano más alejado de tierra, ¿cuántas veces más cerca tienes a los astronautas que la isla más próxima?",
+      "detail": "Está en el Pacífico Sur. Cuando la Estación Espacial pasa por encima, son ellos los humanos más cercanos. Salúdalos.",
+      "unit": "veces",
+      "answer": 6.72,
+      "math": "La tierra más cercana está a 2.688 km; la Estación Espacial, a unos 400 km de altura. 2.688 ÷ 400 = 6,7.",
+      "referenceExpression": "2688 ÷ 400",
+      "assumptions": "La estación solo está tan cerca durante el rato en que pasa justo por encima. Su altura cambia un poco.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Pole of inaccessibility",
+          "url": "https://en.wikipedia.org/wiki/Pole_of_inaccessibility",
+          "fact": "Punto Nemo está a unos 2.688 km de las tres tierras más cercanas."
+        },
+        {
+          "title": "Wikipedia · International Space Station",
+          "url": "https://en.wikipedia.org/wiki/International_Space_Station",
+          "fact": "Gira a una altura media de unos 400 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "Arriba hay gente, a los lados no",
+        "steps": [
+          "Punto Nemo está tan lejos de todo que ni siquiera pasan barcos.",
+          "La estación, en cambio, gira a solo 400 kilómetros: la distancia de un viaje corto en auto.",
+          "Están 6,7 veces más cerca. Por eso allí se hunden las naves viejas: no hay a quién molestar."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos una distancia entre la otra.",
+        "rows": [
+          {
+            "label": "La isla más cercana",
+            "value": "2.688 km",
+            "source": 1
+          },
+          {
+            "label": "La Estación Espacial",
+            "value": "÷ 400 km",
+            "source": 2
+          }
+        ],
+        "result": "Veces más cerca"
+      }
+    }
+  ]
+}

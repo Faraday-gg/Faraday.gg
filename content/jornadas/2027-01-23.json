@@ -1,0 +1,164 @@
+{
+  "id": "2027-01-23",
+  "name": "Sábado",
+  "theme": "Papas, reinas y copas",
+  "questions": [
+    {
+      "id": "jornada-2027-01-23-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "comida",
+      "ambito": "latam",
+      "tag": "Una papa distinta",
+      "title": "Comiendo una variedad distinta cada día, ¿cuántos años tardarías en probar todas las papas de los Andes?",
+      "detail": "Las hay moradas, rojas, retorcidas y una tan difícil de pelar que la llaman «la que hace llorar a la nuera».",
+      "unit": "años",
+      "answer": 10.95890410958904,
+      "math": "Más de 4.000 variedades nativas. A una por día: 4.000 ÷ 365 = 11 años.",
+      "referenceExpression": "4000 ÷ 365",
+      "assumptions": "El Centro Internacional de la Papa, en Lima, habla de entre 4.000 y 4.500 variedades nativas comestibles.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Centro Internacional de la Papa · Potato",
+          "url": "https://cipotato.org/potato/",
+          "fact": "Hay más de 4.000 variedades comestibles de papa, la mayoría de los Andes."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-01-23-1.jpg",
+        "alt": "Montones de papas de distintos colores y tamaños en un puesto de mercado de Ayacucho, Perú",
+        "credit": "EduardoZambrano from Lima, Peru",
+        "url": "https://commons.wikimedia.org/wiki/File:Ayacucho_(4863373687).jpg",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      "reasoning": {
+        "heading": "Mucho más que papas fritas",
+        "steps": [
+          "En un supermercado encuentras tres o cuatro tipos de papa. En los Andes hay miles.",
+          "Con 365 al año, en diez años habrías probado 3.650.",
+          "Faltaría un año más: 11 en total. La nuera de la leyenda seguiría pelando la primera."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos las variedades entre los días del año.",
+        "rows": [
+          {
+            "label": "Variedades de papa",
+            "value": "4.000",
+            "source": 1
+          },
+          {
+            "label": "Días del año",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Años de papas"
+      }
+    },
+    {
+      "id": "jornada-2027-01-23-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "historia",
+      "ambito": "mundial",
+      "tag": "Jornada completa",
+      "title": "¿Cuántos días seguidos fue reina Isabel II del Reino Unido?",
+      "detail": "Empezó en febrero de 1952, con 25 años, y siguió hasta septiembre de 2022: 70 años y 214 días. Pasaron quince primeros ministros.",
+      "unit": "días",
+      "answer": 25782,
+      "math": "70 años son 25.550 días, más 18 por los bisiestos, más 214: 25.782 días.",
+      "referenceExpression": "70 × 365 + 18 + 214",
+      "assumptions": "Contamos del 6 de febrero de 1952 al 8 de septiembre de 2022. En esos 70 años hubo 18 años bisiestos.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Elizabeth II",
+          "url": "https://en.wikipedia.org/wiki/Elizabeth_II",
+          "fact": "Su reinado duró 70 años y 214 días, el más largo de la historia británica."
+        }
+      ],
+      "reasoning": {
+        "heading": "Setenta años sin jubilarse",
+        "steps": [
+          "Diez años son unos 3.650 días. Setenta, unos 25.550.",
+          "Falta sumar un día por cada año bisiesto y los siete meses del final.",
+          "Son 25.782 días. Si hubiera cambiado de sombrero cada mañana, habría necesitado un palacio más."
+        ]
+      },
+      "calc": {
+        "intro": "Sumamos años, bisiestos y días sueltos.",
+        "rows": [
+          {
+            "label": "70 años de 365 días",
+            "value": "25.550 días",
+            "source": 1
+          },
+          {
+            "label": "Días de años bisiestos",
+            "value": "+ 18"
+          },
+          {
+            "label": "Días finales",
+            "value": "+ 214",
+            "source": 1
+          }
+        ],
+        "result": "Días de reinado"
+      }
+    },
+    {
+      "id": "jornada-2027-01-23-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "deportes",
+      "ambito": "espana",
+      "tag": "La Decimoquinta",
+      "title": "Si el Real Madrid apilara todas sus Copas de Europa, ¿cuántos metros mediría la torre?",
+      "detail": "Tiene 15, más del doble que el siguiente. La copa la llaman «la Orejona», y enseguida verás por qué cuesta apilarlas.",
+      "unit": "metros",
+      "answer": 11.1,
+      "math": "15 copas × 74 cm = 11,1 metros.",
+      "referenceExpression": "15 × 0,74",
+      "assumptions": "Copas ganadas hasta la temporada 2025-2026, contando las de la antigua Copa de Europa. Equilibrio perfecto, asas incluidas.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Real Madrid CF",
+          "url": "https://en.wikipedia.org/wiki/Real_Madrid_CF",
+          "fact": "Tiene el récord de 15 Copas de Europa y Ligas de Campeones."
+        },
+        {
+          "title": "Wikipedia · European Champion Clubs' Cup",
+          "url": "https://en.wikipedia.org/wiki/European_Champion_Clubs%27_Cup",
+          "fact": "El trofeo mide 74 cm de alto."
+        }
+      ],
+      "reasoning": {
+        "heading": "Una torre de orejas",
+        "steps": [
+          "Cada copa mide 74 centímetros: te llega más o menos a la cadera.",
+          "Diez copas ya son 7,4 metros, dos pisos.",
+          "Con las 15 salen 11,1 metros, un edificio de casi cuatro plantas. Limpiarle el polvo, eso sí que es un título."
+        ]
+      },
+      "calc": {
+        "intro": "Multiplicamos las copas por la altura de una.",
+        "rows": [
+          {
+            "label": "Copas de Europa",
+            "value": "15",
+            "source": 1
+          },
+          {
+            "label": "Altura de cada una",
+            "value": "× 0,74 m",
+            "source": 2
+          }
+        ],
+        "result": "Metros de torre"
+      }
+    }
+  ]
+}

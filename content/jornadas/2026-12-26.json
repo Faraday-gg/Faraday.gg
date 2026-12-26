@@ -1,0 +1,172 @@
+{
+  "id": "2026-12-26",
+  "name": "Sábado",
+  "theme": "Lluvia mágica, baños y polvorones",
+  "questions": [
+    {
+      "id": "jornada-2026-12-26-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cultura",
+      "ambito": "latam",
+      "tag": "Diluvio en Macondo",
+      "title": "En «Cien años de soledad», ¿cuántos días seguidos estuvo lloviendo en Macondo?",
+      "detail": "García Márquez da la duración exacta del diluvio. En todo ese tiempo, nadie en la familia Buendía encontró el paraguas.",
+      "unit": "días",
+      "answer": 1797.8400000000001,
+      "math": "La novela dice cuatro años, once meses y dos días: 1.461 + 335 + 2, unos 1.798 días.",
+      "referenceExpression": "4 × 365,25 + 11 × 30,44 + 2",
+      "assumptions": "Usamos la duración media de un año (365,25 días) y de un mes (30,44 días).",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Cien años de soledad",
+          "url": "https://es.wikipedia.org/wiki/Cien_a%C3%B1os_de_soledad",
+          "fact": "Las lluvias sobre Macondo se prolongan cuatro años, once meses y dos días."
+        }
+      ],
+      "reasoning": {
+        "heading": "Casi cinco años sin escampar",
+        "steps": [
+          "La frase es de las más famosas del libro: el diluvio dura cuatro años, once meses y dos días.",
+          "Eso es casi un lustro. Cinco años serían 1.826 días, así que la respuesta queda un poco por debajo.",
+          "La cuenta da 1.798 días. Si hubieras lavado la ropa el primero, aún estaría húmeda."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos años y meses a días.",
+        "rows": [
+          {
+            "label": "Cuatro años",
+            "value": "1.461 días",
+            "source": 1
+          },
+          {
+            "label": "Once meses",
+            "value": "+ 334,8 días",
+            "source": 1
+          },
+          {
+            "label": "Dos días",
+            "value": "+ 2 días",
+            "source": 1
+          }
+        ],
+        "result": "Días de lluvia"
+      }
+    },
+    {
+      "id": "jornada-2026-12-26-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cuerpo",
+      "ambito": "mundial",
+      "tag": "Regla de los 21 segundos",
+      "title": "¿Cuántos días enteros de tu vida pasas haciendo pis?",
+      "detail": "Unos científicos descubrieron que casi todos los mamíferos grandes tardan lo mismo, elefante incluido, y ganaron por ello un premio Ig Nobel.",
+      "unit": "días",
+      "answer": 49.68055555555556,
+      "math": "21 segundos por 7 veces al día son 147 segundos. En 80 años suman 4,3 millones de segundos: unos 50 días.",
+      "referenceExpression": "21 × 7 × 365 × 80 ÷ 86400",
+      "assumptions": "La media de 21 segundos vale para mamíferos de más de un kilo. Las 7 veces al día y los 80 años son supuestos del juego.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Urination",
+          "url": "https://en.wikipedia.org/wiki/Urination",
+          "fact": "En mamíferos de más de un kilo, la micción dura de media unos 21 segundos sea cual sea su tamaño."
+        }
+      ],
+      "reasoning": {
+        "heading": "El tiempo que nadie cuenta",
+        "steps": [
+          "Vejigas grandes tienen tubos más largos y más presión: por eso un elefante acaba casi a la vez que tú.",
+          "Unos 20 segundos, 7 veces al día, son poco más de dos minutos diarios: unas 15 horas al año.",
+          "En 80 años salen unos 50 días. Casi dos meses mirando los azulejos."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos de una visita al baño a toda una vida.",
+        "rows": [
+          {
+            "label": "Duración media",
+            "value": "21 s",
+            "source": 1
+          },
+          {
+            "label": "Veces al día",
+            "value": "× 7",
+            "assumed": true
+          },
+          {
+            "label": "Días de 80 años",
+            "value": "× 29.200",
+            "assumed": true
+          },
+          {
+            "label": "Segundos de un día",
+            "value": "÷ 86.400"
+          }
+        ],
+        "result": "Días en total"
+      }
+    },
+    {
+      "id": "jornada-2026-12-26-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "comida",
+      "ambito": "espana",
+      "tag": "No silbes con la boca llena",
+      "title": "Si repartieran entre todos los habitantes de España los mantecados y polvorones que hace Estepa en una campaña, ¿cuántos tocarían a cada uno?",
+      "detail": "Estepa, en Sevilla, es la capital mundial de estos dulces de Navidad que se deshacen al mirarlos. De 35 gramos cada uno.",
+      "unit": "polvorones",
+      "answer": 9.261553584052502,
+      "math": "16 millones de kilos en piezas de 35 g son 457 millones. Entre 49,4 millones de habitantes: unos 9.",
+      "referenceExpression": "16000000 ÷ 0,035 ÷ 49359198",
+      "assumptions": "La producción es la prevista para la campaña de 2024. Los 35 gramos por pieza son un tamaño habitual.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Última Hora · Estepa arranca la campaña del mantecado",
+          "url": "https://www.ultimahora.es/noticias/comunidades/2024/09/09/2237929/estepa-sevilla-arranca-nueva-campana-del-mantecado-prevision-alcanzar-millones-kilos.html",
+          "fact": "Estepa preveía producir 16 millones de kilos en la campaña de 2024."
+        },
+        {
+          "title": "Banco Mundial · Población de España",
+          "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=ES",
+          "fact": "España tenía unos 49.359.000 habitantes en 2025."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un pueblo que endulza un país",
+        "steps": [
+          "Estepa tiene unos 12.000 habitantes, pero de sus hornos salen miles de toneladas cada otoño.",
+          "16 millones de kilos entre casi 50 millones de personas son unos 330 gramos por cabeza.",
+          "A 35 gramos la pieza, salen 9 por persona. Un consejo: no intentes decir «Pamplona» con uno en la boca."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos de kilos a piezas y repartimos.",
+        "rows": [
+          {
+            "label": "Producción de Estepa",
+            "value": "16.000.000 kg",
+            "source": 1
+          },
+          {
+            "label": "Una pieza",
+            "value": "÷ 0,035 kg",
+            "assumed": true
+          },
+          {
+            "label": "Habitantes de España",
+            "value": "÷ 49.359.198",
+            "source": 2
+          }
+        ],
+        "result": "Piezas por habitante"
+      }
+    }
+  ]
+}

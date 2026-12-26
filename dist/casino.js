@@ -8,9 +8,10 @@
 // de quien tiene cuenta lo lleva el servidor (decisión 0057) y un prototipo no debe escribir en él.
 // Usa la misma copia de Three.js que avatar3d.js (misma dirección, así que el navegador la carga una sola vez).
 import {casinoFriends} from './casino-friends.js';
-import {dealer,rouletteLayout,createWheel,pokerTable,pokerActions} from './casino-tables.js';
+import {dealer,rouletteLayout,createWheel,pokerTable,pokerActions,runClocks} from './casino-tables.js';
+import {casinoSound as sfx} from './casino-sound.js';
 import {slotBody,mountSlots} from './casino-slots.js';
-import {casinoChat,EMOTES} from './casino-chat.js';
+import {casinoChat} from './casino-chat.js';
 import {createWorld,ROOM,STATIONS,SOLIDS,CAMERAS,pokerSeats} from './casino-world.js';
 
 let THREE;
@@ -23,15 +24,42 @@ const $=id=>document.getElementById(id);
 const int=n=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:0,useGrouping:'always'}).format(n);
 const coins=n=>`${int(n)} <span class="casino-coin" aria-hidden="true">≈</span><span class="sr-only"> faradios de prueba</span>`;
 const madrid=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date());
-const wait=ms=>new Promise(resolve=>setTimeout(resolve,reduced?0:ms));
 
 // El monedero de prueba empieza con la misma cantidad para todos.
 function loadWallet(){let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch{}return R.wallet(saved,madrid())}
 let wallet=loadWallet();
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(wallet))}catch{}};
+// El panel de arriba a la derecha: el saldo del monedero y, mientras se juega, lo que está en juego en esa mesa (las
+// fichas con que te sentaste, lo apostado en la mano, en el tapete o en la ronda). Debajo, cuánto se puede perder aún
+// hoy (R.DAILY_LOSS), con una barra. «pending» es un premio ya cobrado que aún no se enseña: la ruleta y las
+// tragaperras pagan al pulsar, pero el saldo no sube hasta que la bola o los rodillos se paran.
+let pending=0;
+function stakes(){
+  if(game==='poker'&&pk.seated){
+    const me=pk.hand?.seats[0],live=pk.hand&&pk.hand.stage!=='done';
+    return [['En la mesa',me?me.stack:pk.stacks[0],'Fichas con las que juegas. Vuelven a tu saldo al levantarte.'],
+      ['En esta mano',live?me.total:0,'Lo que has metido en el bote en esta mano.']];
+  }
+  if(game==='roulette')return [['En el tapete',rtTotal(),'Lo que has apostado en este giro.']];
+  if(game==='slots')return [['Por tirada',bet,'Lo que cuesta cada tirada.']];
+  if(game==='crash')return cr.bet?[['En vuelo',cr.bet,'Tu apuesta en esta ronda. Retírate antes de que reviente.']]
+    :cr.next?[['Próxima ronda',cr.next,'Se cobra cuando despegue.']]:[];
+  return [];
+}
 function showWallet(){
-  const left=Math.max(0,R.DAILY_LOSS-Math.max(0,wallet.net));
-  $('casino-wallet').innerHTML=`<b>${coins(wallet.coins)}</b><small>${left?`De prueba · ${int(left)} de margen hoy`:'De prueba · límite de hoy'}</small>`;
+  const lost=Math.max(0,wallet.net),left=Math.max(0,R.DAILY_LOSS-lost);
+  $('casino-wallet').innerHTML=`<p class="cw-main"><span>Tu saldo <small>de prueba</small></span><b>${coins(wallet.coins-pending)}</b></p>
+    ${stakes().map(([label,amount,hint])=>`<p class="cw-row" title="${hint}"><span>${label}</span><b>${coins(amount)}</b></p>`).join('')}
+    <p class="cw-limit${left?'':' is-out'}" title="Lo que se puede perder en un día en el Salón. Vuelve a empezar cada día."><span class="cw-meter" style="--used:${Math.min(1,lost/R.DAILY_LOSS).toFixed(3)}" aria-hidden="true"></span>
+      <small>${left?`Puedes perder ${int(left)} más hoy`:'Límite de hoy alcanzado'}</small></p>`;
+}
+// Lo que se acaba de ganar o perder sale un momento bajo el saldo.
+function flashWallet(delta){
+  if(!delta||!dialog.open)return;
+  const corner=dialog.querySelector('.casino-corner'),tag=document.createElement('p');
+  tag.className=`cw-delta ${delta>0?'is-win':'is-loss'}`;tag.setAttribute('aria-hidden','true');
+  tag.textContent=`${delta>0?'+':'−'}${int(Math.abs(delta))} ≈`;
+  corner.append(tag);setTimeout(()=>tag.remove(),reduced?1200:1900);
 }
 const WHY={bet:`La apuesta va de ${R.MIN_BET} a ${R.MAX_BET}.`,coins:'No te llegan los faradios de prueba.',limit:'Elige una ficha más pequeña o vuelve mañana.'};
 
@@ -99,18 +127,32 @@ function poseHero(dt,now){
 
 function build(){
   const canvas=$('casino-canvas');
-  renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  // En el móvil, menos densidad y una sombra más pequeña desde el principio.
+  const lite=window.matchMedia('(pointer: coarse)').matches||innerWidth<620;
+  renderer=new THREE.WebGLRenderer({canvas,antialias:true});ratio=Math.min(window.devicePixelRatio||1,lite?1.5:2);renderer.setPixelRatio(ratio);
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(52,1,.1,90);
-  world=createWorld({THREE,R,scene,screens:crashScreens,rivals:RIVALS});
+  world=createWorld({THREE,R,scene,screens:crashScreens,rivals:RIVALS,lite});
   world.felt(rt.bets);
   Object.assign(eye,{at:new THREE.Vector3(),look:new THREE.Vector3(),spare:new THREE.Vector3()});
-  built=true;
+  built=true;settled=performance.now()+4000;
 }
 function resize(){
   if(!renderer)return;const w=dialog.clientWidth,h=dialog.clientHeight;if(!w||!h)return;
   view.w=w;view.h=h;
   renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<h?66:52;camera.updateProjectionMatrix();
+}
+
+// Si el equipo no llega (varios segundos por debajo de 22 imágenes por segundo), baja un escalón: primero la densidad y,
+// con ella al mínimo, la sombra. No vuelve a subir, para que no vaya y venga. La carga del principio no cuenta, y las
+// sombras no se quitan: habría que recompilar todos los materiales en plena partida y se notaría el tirón.
+let ratio=1,slow=0,settled=0;
+function easeOff(real,now){
+  if(now<settled)return;
+  slow=real>.045?slow+1:Math.max(0,slow-1);
+  if(slow<=90)return;
+  slow=0;
+  if(ratio>1){ratio=Math.max(1,ratio-.5);renderer.setPixelRatio(ratio)}else world.softenShadow();
 }
 
 // Choques: paredes, mesas, barra y demás muebles (círculos o cajas).
@@ -143,11 +185,15 @@ function showPeers(players,seat=null){
   }
 }
 function movePeers(dt,now){
+  let arrived=false; // Entra uno por fotograma: construir a todos de golpe congelaba la sala.
   for(const friend of presence){
     const target=pokerSeats[friend.seat]??friend,sat=!!pokerSeats[friend.seat];
     let peer=peers.get(friend.id);
     if(!peer){
-      peer=stand(window.Avatar3D.build(window.Avatar.resolve(friend.look)));
+      const look=window.Avatar.resolve(friend.look);
+      if(arrived||window.Avatar3D.painting?.(look,true))continue;
+      arrived=true;
+      peer=stand(window.Avatar3D.build(look));
       const texture=world.paint(512,92,(context,w,h)=>{
         context.fillStyle='#202436';context.beginPath();context.roundRect(0,0,w,h,30);context.fill();
         context.fillStyle=PAPER;context.font='bold 48px Arial';context.textAlign='center';context.textBaseline='middle';
@@ -199,14 +245,24 @@ function nearest(){
   }
   return best;
 }
+// Hasta dónde llega lo de arriba de la pantalla (saldo, altavoz y título de la mesa). Se guarda y solo se vuelve a
+// medir al cambiar de juego o al cambiar de tamaño el saldo o la ventana, para no leer la maquetación cada fotograma.
+let headerGame,headerBottom=0;
+const measureHeader=()=>Math.max(0,...[...dialog.querySelectorAll('.casino-sound,.casino-wallet,.stage-head h3')]
+  .filter(el=>getComputedStyle(el).visibility!=='hidden').map(el=>el.getBoundingClientRect().bottom));
+const headerWatch=new ResizeObserver(()=>{headerGame=undefined});
+for(const el of [dialog,dialog.querySelector('.casino-corner')])headerWatch.observe(el);
 function tick(now){
   if(!running)return;frame=requestAnimationFrame(tick);
-  const dt=Math.min(.05,(now-last)/1000);last=now;
+  // Pasos de hasta 0,1 s, como en la plaza: con un tope menor, por debajo de 20 imágenes por segundo se andaría a cámara lenta.
+  const real=Math.max(0,(now-last)/1000),dt=Math.min(.1,real);last=now;
   let ix=keys.right-keys.left+stick.x,iz=keys.down-keys.up+stick.y;const len=Math.hypot(ix,iz),moving=len>.08&&!game&&mySeat===null;
   if(moving){
     if(len>1){ix/=len;iz/=len}
     const dx=ix*Math.cos(yaw)+iz*Math.sin(yaw),dz=-ix*Math.sin(yaw)+iz*Math.cos(yaw),speed=4.6+run*3.2;
-    pos.x+=dx*speed*dt;pos.z+=dz*speed*dt;collide();
+    // En trozos de 0,05 s como mucho: de una sola zancada larga se saltaría los cordones de la entrada.
+    const parts=Math.ceil(dt/.05);
+    for(let i=0;i<parts;i++){pos.x+=dx*speed*dt/parts;pos.z+=dz*speed*dt/parts;collide()}
     let turn=Math.atan2(dx,dz)-heading;turn=Math.atan2(Math.sin(turn),Math.cos(turn));heading+=turn*Math.min(1,dt*12);
     stride+=dt*(9.5+run*4.5)*Math.min(1,len);
   }
@@ -239,7 +295,16 @@ function tick(now){
   const speaker=live&&game!=='crash'&&world.head(game==='roulette'?'roulette':'poker',eye.spare);
   if(speaker){
     speaker.project(camera);
-    stage.style.setProperty('--say-x',`${((speaker.x+1)/2*view.w).toFixed(1)}px`);stage.style.setProperty('--say-y',`${((1-speaker.y)/2*view.h).toFixed(1)}px`);
+    const x=(speaker.x+1)/2*view.w;let y=(1-speaker.y)/2*view.h;
+    // En móvil, si el bocadillo (unos 38 px sobre la cabeza) se metiera en la cabecera, baja hasta debajo de la barbilla.
+    if(view.w<=760){
+      if(headerGame!==game){headerGame=game;headerBottom=measureHeader()}
+      if(y-38<headerBottom){
+        world.head(game==='roulette'?'roulette':'poker',eye.spare).y-=.85;eye.spare.project(camera);
+        y=Math.max(headerBottom+6,(1-eye.spare.y)/2*view.h+4)+38;
+      }
+    }
+    stage.style.setProperty('--say-x',`${x.toFixed(1)}px`);stage.style.setProperty('--say-y',`${y.toFixed(1)}px`);
   }
   // Los bocadillos del chat van sobre la cabeza de quien habla.
   chat.frame(now,id=>{
@@ -253,10 +318,10 @@ function tick(now){
   const next=game||mySeat!==null?null:nearest();
   near=next;
   const prompt=$('casino-prompt'),seated=mySeat!==null&&!game;
-  const label=seated?'Volver a la mesa':near?`Jugar a ${near.name} <kbd>E</kbd>`:'';
+  const label=seated?'Volver a la mesa':near?`${`Jugar a ${near.name}`.replace('a el ','al ')} <kbd>E</kbd>`:'';
   if(prompt.dataset.label!==label){prompt.dataset.label=label;prompt.hidden=!label;prompt.innerHTML=label}
   // Las tragaperras tapan el salón: mientras tanto no hace falta pintarlo.
-  if(!game||live)renderer.render(scene,camera);
+  if(!game||live){easeOff(real,now);renderer.render(scene,camera)}
 }
 
 // ---------- Controles ----------
@@ -272,7 +337,7 @@ dialog.addEventListener('keydown',event=>{
   const digit=/^Digit(\d)$/.exec(event.code);
   if(event.code==='Space'){event.preventDefault();jump()}
   else if(event.code==='KeyG')chat.toggleEmotes();
-  else if(digit&&!event.ctrlKey&&!event.metaKey&&!event.altKey){const pick=EMOTES[(Number(digit[1])+9)%10];if(pick)emote(pick.id)}
+  else if(digit&&!event.ctrlKey&&!event.metaKey&&!event.altKey){const pick=chat.emoteAt(Number(digit[1]));if(pick)emote(pick)}
   else if(event.code==='Enter'||event.code==='KeyT'||event.code==='Slash'){event.preventDefault();chat.focus()}
 });
 // Lo que hace el personaje y ven los amigos: un salto o un gesto. «n» distingue uno del siguiente.
@@ -322,7 +387,9 @@ const friends=casinoFriends({
 });
 let bet=R.CHIPS[1],busy=false;
 const chips=(values=R.CHIPS,on=bet)=>`<div class="casino-chips" role="group" aria-label="Valor de la ficha">${values.map(n=>`<button type="button" class="casino-chip is-${n}${n===on?' is-on':''}" data-bet="${n}" aria-pressed="${n===on}">${n}</button>`).join('')}</div>`;
-const outcome=last=>!last?'<p class="casino-result" aria-live="polite"></p>':`<p class="casino-result ${last.delta>0?'is-win':last.delta<0?'is-loss':''}" aria-live="polite">${last.text} <b>${last.delta>0?'+':last.delta<0?'−':''}${coins(Math.abs(last.delta))}</b></p>`;
+// Con «Ganas» o «Pierdes» delante, el importe va sin signo.
+const change=last=>`<b>${/(Ganas|Pierdes)$/.test(last.text)||!last.delta?'':last.delta>0?'+':'−'}${coins(Math.abs(last.delta))}</b>`;
+const outcome=last=>!last?'<p class="casino-result" aria-live="polite"></p>':`<p class="casino-result ${last.delta>0?'is-win':last.delta<0?'is-loss':''}" aria-live="polite">${last.text} ${change(last)}</p>`;
 const plus='<div data-plus-slot="casino" data-compact="true"></div>';
 function refreshWallet(){wallet=loadWallet();showWallet()}
 const say=text=>{const bubble=stage.querySelector('[data-dealer-say]');if(bubble)bubble.textContent=text};
@@ -368,20 +435,32 @@ function updateRoulette(){
   $('rt-history').innerHTML=rt.history.map(n=>`<li class="is-${R.color(n)}">${n}</li>`).join('');
   if(rt.note!==null){const result=$('rt-result');result.className='casino-result is-loss';result.textContent=rt.note}
   world?.felt(rt.bets,rt.hit);
+  showWallet();
 }
 // Deja fichas en una o varias casillas de una vez (las anunciadas cubren varias). No pasa del máximo por giro.
 function placeChips(list){
   if(busy)return;
-  if(rtTotal()+list.reduce((sum,[,n])=>sum+n,0)>R.MAX_BET)rt.note=`El máximo por giro son ${R.MAX_BET} faradios de prueba.`;
-  else{for(const [id,n] of list)rt.bets[id]=(rt.bets[id]||0)+n;rt.moves.push(list);rt.note=''}
+  const amount=list.reduce((sum,[,n])=>sum+n,0);
+  if(rtTotal()+amount>R.MAX_BET){rt.note=`El máximo por giro son ${R.MAX_BET} faradios de prueba.`;sfx.deny()}
+  else{for(const [id,n] of list)rt.bets[id]=(rt.bets[id]||0)+n;rt.moves.push(list);rt.note='';sfx.chips(amount)}
   updateRoulette();
 }
 function editRoulette(action){
   if(busy)return;
-  if(action==='clear'){rt.bets={};rt.moves=[]}
-  else if(action==='undo')for(const [id,n] of rt.moves.pop()||[]){rt.bets[id]-=n;if(!rt.bets[id])delete rt.bets[id]}
-  else if(action==='repeat'&&rt.previous&&!rtTotal()){rt.bets={...rt.previous};rt.moves=[Object.entries(rt.bets)]}
+  if(action==='clear'){rt.bets={};rt.moves=[];sfx.sweep()}
+  else if(action==='undo'){for(const [id,n] of rt.moves.pop()||[]){rt.bets[id]-=n;if(!rt.bets[id])delete rt.bets[id]}sfx.sweep()}
+  else if(action==='repeat'&&rt.previous&&!rtTotal()){rt.bets={...rt.previous};rt.moves=[Object.entries(rt.bets)];sfx.chips(rtTotal())}
   rt.note='';updateRoulette();
+}
+// En el móvil el tapete no cabe entero: se desliza hasta la casilla que ha salido. Se mueve solo el tapete
+// (scrollIntoView podría mover también la página).
+function showHit(){
+  const body=stage.querySelector('.stage-body'),cell=stage.querySelector('.is-hit');
+  if(!cell||body.scrollHeight<=body.clientHeight)return;
+  const view=body.getBoundingClientRect(),box=cell.getBoundingClientRect();
+  if(box.top>=view.top+40&&box.bottom<=view.bottom)return;
+  body.scrollTo({top:body.scrollTop+box.top-view.top-(view.height-box.height)/2,behavior:reduced?'auto':'smooth'});
+  say(''); // la crupier queda detrás del tapete y su bocadillo taparía números; el resultado se lee abajo
 }
 async function spinRoulette(){
   const total=R.rouletteStake(rt.bets);
@@ -392,13 +471,15 @@ async function spinRoulette(){
   busy=true;rt.note=null;
   const n=R.spin(),back=R.rouletteReturn(rt.bets,n),result=R.settle(wallet,total,back/total);
   // Se cobra al lanzar la bola: cerrar la pestaña no deshace el giro. El monedero se enseña al acabar.
-  wallet=result.wallet;keep();
+  wallet=result.wallet;keep();pending=back;
   stage.classList.add('is-rolling');$('rt-result').textContent='';$('rt-plus').innerHTML='';
   $('rt-number').textContent='';$('rt-number').className='rt-number';
   stage.querySelectorAll('.is-hit,.is-won,.is-lost').forEach(el=>el.classList.remove('is-hit','is-won','is-lost'));
   updateRoulette();say('No va más');
+  if(!reduced)sfx.ball(6200);
   await (rt.wheel?rt.wheel.spin(n):world.spin(n,reduced));
-  showWallet();
+  pending=0;showWallet();flashWallet(result.delta);
+  if(result.delta>0)sfx.win();else if(back)sfx.gather();else sfx.lose();
   rt.history=[n,...rt.history].slice(0,12);rt.hit=n;world?.felt(rt.bets,n);
   const tone={green:'verde',red:'rojo',black:'negro'}[R.color(n)];
   say(`¡${n}, ${tone}${n?n%2?', impar':', par':''}!`);
@@ -408,16 +489,19 @@ async function spinRoulette(){
     if(id==='n'+n)button.classList.add('is-hit');
     if(rt.bets[id])button.classList.add(R.roulette(id,n)?'is-won':'is-lost');
   }
+  showHit();
   const text=$('rt-result');
   text.className=`casino-result ${result.delta>0?'is-win':result.delta<0?'is-loss':''}`;
-  text.innerHTML=`Sale el ${n}, ${tone}. ${back?`Cobras ${coins(back)}`:'Pierdes'} <b>${result.delta>0?'+':result.delta<0?'−':''}${coins(Math.abs(result.delta))}</b>`;
+  text.innerHTML=`Sale el ${n}, ${tone}. ${back?`Cobras ${coins(back)}${result.delta?` (${change({text:'',delta:result.delta})})`:''}`:`Pierdes <b>${coins(total)}</b>`}`;
   $('rt-history').innerHTML=rt.history.map(k=>`<li class="is-${R.color(k)}">${k}</li>`).join('');
-  await wait(2600);
+  // También con «reducir movimiento»: es el tiempo para leer qué ha salido.
+  await new Promise(resolve=>setTimeout(resolve,2600));
   rt.previous=rt.bets;rt.bets={};rt.moves=[];rt.hit=null;busy=false;
   stage.classList.remove('is-rolling');
   if(game!=='roulette')return world?.felt();
   stage.querySelectorAll('.is-won,.is-lost').forEach(el=>el.classList.remove('is-won','is-lost'));
-  say('Hagan juego');updateRoulette();$('rt-plus').innerHTML=plus;
+  // Con el tapete deslizado, el bocadillo caería sobre los números.
+  say(stage.querySelector('.stage-body').scrollTop?'':'Hagan juego');updateRoulette();$('rt-plus').innerHTML=plus;
 }
 
 // ---- Tragaperras «Tormenta»: rejilla de 6 × 5 sin líneas, con caídas, esferas y tiradas gratis (STORM en
@@ -429,7 +513,6 @@ function slotsView(){
     <div class="stage-actions">
       <button type="button" class="casino-option st-toggle" data-slot="fast" aria-pressed="false">Rápido</button>
       <button type="button" class="casino-play st-spin" data-slot="spin"></button>
-      <button type="button" class="casino-option st-toggle" data-slot="sound" aria-pressed="false">Sonido</button>
     </div>
     <p class="casino-result" id="st-result" aria-live="polite"></p>`,'<div id="st-plus"></div>');
 }
@@ -439,11 +522,11 @@ function updateSlots(){
   // Con la jugada en marcha, el botón sirve para saltarse lo que queda de animación.
   spin.innerHTML=busy?'Saltar':`Girar <small>${int(bet)} ≈</small>`;spin.disabled=!busy&&!status.ok;
   stage.querySelector('[data-slot="fast"]').setAttribute('aria-pressed',sl.fast);
-  stage.querySelector('[data-slot="sound"]').setAttribute('aria-pressed',window.Sound?.on??false);
+  showWallet();
   if(busy){result.className='casino-result';result.textContent='';return}
   const why=status.ok?'':WHY[status.reason],last=sl.last;
   result.className=`casino-result ${why?'is-loss':last?.delta>0?'is-win':last?.delta<0?'is-loss':''}`;
-  result.innerHTML=why||(last?`${last.text} <b>${last.delta>0?'+':last.delta<0?'−':''}${coins(Math.abs(last.delta))}</b>`:'');
+  result.innerHTML=why||(last?`${last.text} ${change(last)}`:'');
 }
 async function pullSlots(){
   refreshWallet();
@@ -452,11 +535,10 @@ async function pullSlots(){
   const stake=bet,round=R.STORM.play(),result=R.settle(wallet,stake,round.total),back=Math.round(stake*round.total);
   // Se cobra y se paga al pulsar: cerrar la pestaña no cambia el resultado. Mientras gira, el monedero enseña solo
   // la apuesta descontada; el premio aparece al acabar.
-  wallet=result.wallet;keep();
-  $('casino-wallet').querySelector('b').innerHTML=coins(wallet.coins-back);
+  wallet=result.wallet;keep();pending=back;
   updateSlots();
   sl.grid=await sl.ui.play(round,stake);
-  showWallet();
+  pending=0;showWallet();flashWallet(result.delta);
   const free=round.spins.length-1;
   sl.last={delta:result.delta,text:back?`${free?`${free} tiradas gratis. `:''}${back>stake?'Ganas':back===stake?'Recuperas la apuesta':`Vuelven ${int(back)} de ${int(stake)}`}`:'Sin premio'};
   busy=false;
@@ -469,10 +551,29 @@ async function pullSlots(){
 // se pierdan si se cierra la pestaña con una mano a medias (lo que ya esté en el bote, sí).
 const BUYIN=R.MAX_BET,BLINDS=[1,2],SEAT_KEY='casi-casi:casino-mesa';
 const RIVALS=[
-  {name:'Volta',look:{body:'mujer',hairColor:'rubio',top:'mj-top-blanco'}},{name:'Ohm',look:{hairColor:'castano',skin:'canela'}},
-  {name:'Curie',look:{body:'mujer',hairColor:'negro',skin:'cacao'}},{name:'Tesla',look:{hairColor:'rojo',skin:'claro'}}
+  {name:'Volta',look:{hair:'cortina',hairColor:'rubio',top:'cam-azul-tag'}},{name:'Ohm',look:{hairColor:'castano',skin:'canela'}},
+  {name:'Curie',look:{body:'mujer',hairColor:'negro',skin:'cacao'}},{name:'Tesla',look:{hairColor:'pelirrojo',skin:'clara'}}
 ];
-const pk={seated:false,hand:null,stacks:[0,BUYIN,BUYIN,BUYIN,BUYIN],button:0,notes:[],run:0,raise:0,cards:0,shown:-1,message:'',say:'¿Te sientas?'};
+const pk={seated:false,hand:null,stacks:[0,BUYIN,BUYIN,BUYIN,BUYIN],button:0,notes:[],run:0,raise:0,cards:0,shown:-1,message:'',say:'¿Te sientas?',
+  clock:{seat:null,deadline:0,timer:0,second:0}};
+// Cada jugada tiene tiempo limitado, como en las salas en línea: la barra del reloj se vacía bajo el nombre de quien
+// habla y, en los últimos segundos, suena. Si se te acaba, pasas si puedes y, si no, te retiras. Los de la casa
+// piensan mucho menos, pero su barra corre igual para que se vea quién tiene el turno.
+const TURN_MS=20000;
+function startClock(seat,run){
+  const clock=pk.clock;clearInterval(clock.timer);
+  Object.assign(clock,{seat,deadline:performance.now()+TURN_MS,second:0,timer:0});
+  if(seat!==0)return;
+  clock.timer=setInterval(()=>{
+    const s=pk.hand;
+    if(run!==pk.run||!s||s.turn!==0)return stopClock();
+    const left=game==='poker'?runClocks(stage,clock.deadline,TURN_MS):clock.deadline-performance.now(),second=Math.ceil(left/1000);
+    if(second!==clock.second&&second>0&&second<=5)sfx.tick(second<=3);
+    clock.second=second;
+    if(left<=0){stopClock();sfx.timeout();pokerMove(H.legal(s).canCheck?'check':'fold',true)}
+  },200);
+}
+function stopClock(){clearInterval(pk.clock.timer);Object.assign(pk.clock,{seat:null,deadline:0,timer:0})}
 // Devuelve faradios de prueba al monedero (fichas que se retiran de una mesa o un premio ya apostado).
 function pay(amount){if(amount>0){wallet=loadWallet();wallet.coins+=amount;wallet.net-=amount;keep();showWallet()}}
 function credit(amount){
@@ -504,7 +605,7 @@ function sitPoker(){
 }
 function standPoker(){
   if(!pk.seated)return;
-  pk.run++;
+  pk.run++;stopClock();
   if(pk.hand&&pk.hand.stage!=='done')H.leave(pk.hand,0);
   credit(pk.hand?pk.hand.seats[0].stack:pk.stacks[0]);
   Object.assign(pk,{seated:false,hand:null,message:'',say:'¿Te sientas?'});pk.stacks[0]=0;
@@ -515,7 +616,17 @@ function dealPoker(){
   pk.button=(pk.button+1)%pk.stacks.length;
   pk.hand=H.start({stacks:[...pk.stacks],button:pk.button,small:BLINDS[0],big:BLINDS[1],deck:R.deck()});
   Object.assign(pk,{notes:[],raise:0,cards:0,shown:-1,message:'',say:'Cartas repartidas'});
+  // Las ciegas a la mesa y dos cartas para cada uno.
+  sfx.chips(BLINDS[1]);sfx.deal(pk.hand.seats.length);
   keepSeat();playPoker();
+}
+// El sonido de cada jugada. «was» = cómo estaba el asiento antes de jugar.
+function moveSound(move,seat,was){
+  if(seat.allin&&!was.allin)return sfx.allIn();
+  if(move.type==='fold')return sfx.fold();
+  if(move.type==='check')return sfx.check();
+  if(move.type==='call')return sfx.call();
+  sfx.raise();
 }
 // Los de la casa juegan con una idea aproximada de lo que llevan: suben con mano fuerte, igualan si sale barato.
 function rivalMove(s,i){
@@ -540,42 +651,57 @@ const moveNote=(move,s,before)=>move.type==='fold'?'':move.type==='check'?'Pasa'
 async function playPoker(){
   const run=++pk.run,s=pk.hand;
   for(;;){
-    if(s.board.length!==pk.cards){pk.cards=s.board.length;pk.notes=[];pk.say=['','','','El flop','El turn','El river'][pk.cards]||''}
+    if(s.board.length!==pk.cards){
+      const added=s.board.length-pk.cards;
+      if(added>0)setTimeout(()=>{if(run===pk.run)sfx.board(added)},reduced?0:320);
+      pk.cards=s.board.length;pk.notes=[];pk.say=['','','','El flop','El turn','El river'][pk.cards]||'';
+    }
     if(s.turn===null)break;
+    startClock(s.turn,run);
     if(game==='poker')render();
-    if(s.turn===0){pk.say='Tú hablas';if(game==='poker')render();return}
+    if(s.turn===0){pk.say='Tú hablas';if(game==='poker')render();sfx.turn();return}
     await new Promise(resolve=>setTimeout(resolve,reduced?250:700+Math.random()*700));
     if(run!==pk.run)return;
-    const i=s.turn,before=s.current,move=rivalMove(s,i);
-    H.act(s,i,move);pk.notes[i]=moveNote(move,s,before);
+    const i=s.turn,before=s.current,move=rivalMove(s,i),was={...s.seats[i]};
+    H.act(s,i,move);pk.notes[i]=moveNote(move,s,before);moveSound(move,s.seats[i],was);
   }
+  stopClock();
   pk.stacks=s.seats.map(p=>p.stack);
   const names=s.result.winners.map(i=>i?RIVALS[i-1].name:'Tú');
   pk.say=names.length?`${names.join(' y ')} ${names.length>1||!names.includes('Tú')?names.length>1?'se reparten':'se lleva':'te llevas'} el bote`:'Bote devuelto';
   pk.notes=[];
+  // Lo que has ganado o perdido en la mano: sale bajo el saldo y suena según quién se lleva el bote.
+  const net=(s.result.won[0]||0)-s.seats[0].total;
+  setTimeout(()=>{if(run!==pk.run)return;if(s.result.winners.includes(0))sfx.win();else sfx.gather();flashWallet(net)},reduced?0:450);
   if(pk.stacks[0]<BLINDS[1]){credit(pk.stacks[0]);pk.stacks[0]=0;pk.seated=false;pk.message='Te has quedado sin fichas en la mesa.'}
   else keepSeat();
   if(game==='poker')render();
 }
-function pokerMove(type){
+// timedOut: la jugada la hace el reloj porque se acabó el tiempo.
+function pokerMove(type,timedOut=false){
   const s=pk.hand;
   if(!s||s.turn!==0)return;
-  const rules=H.legal(s),before=s.current,move={type,to:Math.min(rules.maxTo,Math.max(rules.minTo,pk.raise||rules.minTo))};
+  const rules=H.legal(s),before=s.current,was={...s.seats[0]},move={type,to:Math.min(rules.maxTo,Math.max(rules.minTo,pk.raise||rules.minTo))};
   if(!H.act(s,0,move))return;
-  pk.notes[0]=moveNote(move,s,before);pk.raise=0;keepSeat();playPoker();
+  stopClock();moveSound(move,s.seats[0],was);
+  pk.notes[0]=timedOut?`Sin tiempo · ${type==='check'?'Pasa':'Se retira'}`:moveNote(move,s,before);
+  if(timedOut)pk.say='Se te acabó el tiempo';
+  pk.raise=0;keepSeat();playPoker();
 }
 function pokerView(){
   const s=pk.hand,done=s?.stage==='done',rules=s&&s.turn===0?H.legal(s):null;
   const seats=[{name:'Tú',look:window.Progress?.look?.()},...RIVALS].map((player,i)=>{
     const p=s?.seats[i];
-    return {...player,stack:p?p.stack:i?pk.stacks[i]:pk.seated?pk.stacks[0]:undefined,bet:p?.bet,folded:p?.folded,allin:p?.allin&&!done,
+    return {...player,stack:p?p.stack:i?pk.stacks[i]:pk.seated?pk.stacks[0]:undefined,bet:done?0:p?.bet,folded:p?.folded,allin:p?.allin&&!done,
       cards:!p?.cards?undefined:!i||(done&&s.result.showdown&&!p.folded)?p.cards:null,
-      button:!!s&&s.button===i,turn:s?.turn===i,note:pk.notes[i],won:done?s.result.won[i]>p.total?s.result.won[i]:0:0,hand:done&&s.result.hands[i]||''};
+      button:!!s&&s.button===i,turn:s?.turn===i,clock:s?.turn===i&&pk.clock.seat===i,note:pk.notes[i],won:done?s.result.won[i]>p.total?s.result.won[i]:0:0,hand:done&&s.result.hands[i]||''};
   });
   const mine=s&&!s.seats[0].folded&&s.board.length?`Llevas <b>${H.best([...s.seats[0].cards,...s.board]).name}</b>`:'';
-  const center=pk.seated?'':`<p>${pk.message||`Texas Hold'em sin límite. Ciegas ${BLINDS.join(' y ')}.`}</p>`;
+  const center=pk.seated?'':`<p>${pk.message||`Texas Hold'em sin límite. Ciegas ${BLINDS.join(' y ')}.`}</p>
+    <p class="pk-buyin">Te sientas con <b>${coins(BUYIN)}</b>. Al levantarte recuperas lo que te quede.</p>
+    <p class="pk-buyin">Tienes ${TURN_MS/1000} s para cada jugada.</p>`;
   const why=pk.seated?'':(status=>status.ok?'':WHY[status.reason])(R.check(wallet,BUYIN));
-  const bar=rules?pokerActions(rules,pk.raise,BLINDS[1])
+  const bar=rules?pokerActions(rules,pk.raise,BLINDS[1],{pot:H.pot(s),current:s.current,stack:s.seats[0].stack,clock:pk.clock.seat===0})
     :!pk.seated?`<div class="stage-actions"><button type="button" class="casino-play" data-poker="sit"${why?' disabled':''}>Sentarme con ${int(BUYIN)} ≈</button>
         <button type="button" class="casino-option" data-casino-friends>Jugar con amigos</button></div>${why?`<p class="casino-result is-loss">${why}</p>`:''}`
     :done?`<div class="stage-actions"><button type="button" class="casino-play" data-poker="deal">Repartir otra mano</button>
@@ -648,8 +774,9 @@ drawCrashSides();
 function cashOut(){
   if(cr.phase!=='fly'||!cr.bet)return;
   const m=R.CRASH.cash(cr.m),back=Math.round(cr.bet*m);
-  pay(back);
-  Object.assign(cr,{result:{delta:back-cr.bet,text:`Te retiras a ${times(m)}. ${back>cr.bet?'Ganas':'Recuperas la apuesta'}`},cashed:m,bet:0});
+  const delta=back-cr.bet;
+  Object.assign(cr,{result:{delta,text:`Te retiras a ${times(m)}. ${back>cr.bet?'Ganas':'Recuperas la apuesta'}`},cashed:m,bet:0});
+  pay(back);sfx.cash();flashWallet(delta);
 }
 // Avanza la ronda. Lo llama el mundo en cada fotograma (o, sin 3D, la propia pantalla del juego).
 function stepCrash(now){
@@ -661,14 +788,16 @@ function stepCrash(now){
     if(cr.next){
       refreshWallet();
       const status=R.check(wallet,cr.next);
-      if(status.ok){wallet=R.settle(wallet,cr.next,0).wallet;keep();showWallet();cr.bet=cr.next}else cr.note=WHY[status.reason];
-      cr.next=0;
+      if(status.ok){wallet=R.settle(wallet,cr.next,0).wallet;keep();cr.bet=cr.next}else cr.note=WHY[status.reason];
+      cr.next=0;showWallet();
     }
+    if(game==='crash')sfx.takeoff();
     changed=true;
   }else if(cr.phase==='fly'){
     cr.m=R.CRASH.at((now-cr.from)/1000);
     if(cr.m>=cr.point){
-      if(cr.bet)cr.result={delta:-cr.bet,text:`Reventó a ${times(cr.point)}. Pierdes`};
+      if(game==='crash')sfx.bust();
+      if(cr.bet){cr.result={delta:-cr.bet,text:`Reventó a ${times(cr.point)}. Pierdes`};flashWallet(-cr.bet)}
       Object.assign(cr,{phase:'crash',from:now,m:cr.point,bet:0,history:[cr.point,...cr.history].slice(0,12)});
       drawCrashSides();changed=true;
     }
@@ -714,7 +843,8 @@ function render(){
   const focused=document.activeElement;
   const action=stage.contains(focused)?Object.entries(focused.dataset)[0]:null;
   stage.innerHTML=VIEWS[game]();
-  if(game==='poker')syncPoker();
+  showWallet();
+  if(game==='poker'){syncPoker();if(pk.clock.seat!==null)runClocks(stage,pk.clock.deadline,TURN_MS)}
   if(game==='crash')crashHud(performance.now());
   if(action){
     const [key,value]=action;
@@ -755,6 +885,7 @@ function leaveGame(){
   // Al levantarse de la silla se queda de pie junto a la mesa.
   if(sitting){sitting=false;pos.z+=1.1}
   game=null;stage.hidden=true;stage.innerHTML='';dialog.classList.remove('is-playing','is-live');stage.classList.remove('is-world');last=performance.now();
+  showWallet();
   syncPoker();
   if(dialog.open)(running?$('casino-canvas'):dialog.querySelector('[data-casino-game]')).focus();
 }
@@ -763,9 +894,16 @@ stage.addEventListener('click',event=>{
   if(busy&&el.dataset.slot==='spin')return sl.ui?.hurry();
   if(busy&&!('casinoLeave' in el.dataset))return;
   if('casinoLeave' in el.dataset)return leaveGame();
+  // Cantidades rápidas para subir: mueven la barra, y la barra avisa como si se hubiera arrastrado.
+  if(el.dataset.pokerSize){
+    const range=stage.querySelector('[data-poker-raise]');
+    if(range){range.value=el.dataset.pokerSize;range.dispatchEvent(new Event('input',{bubbles:true}));sfx.pick()}
+    return;
+  }
   if(game==='friends')return friends.click(event);
   if('casinoFriends' in el.dataset){leaveGame();return openGame('friends')}
   if(el.dataset.bet){
+    sfx.pick();
     if(game==='roulette'){rt.chip=Number(el.dataset.bet);return updateRoulette()}
     bet=Number(el.dataset.bet);return render();
   }
@@ -774,13 +912,13 @@ stage.addEventListener('click',event=>{
   if(el.dataset.rt)return editRoulette(el.dataset.rt);
   if('spin' in el.dataset)return spinRoulette();
   if(el.dataset.slot==='spin')return pullSlots();
-  if(el.dataset.slot){
-    if(el.dataset.slot==='fast'){sl.fast=!sl.fast;sl.ui?.fast(sl.fast)}else window.Sound?.toggle();
-    return updateSlots();
-  }
+  if(el.dataset.slot==='fast'){sl.fast=!sl.fast;sl.ui?.fast(sl.fast);return updateSlots()}
   if(el.dataset.crash){
     if(el.dataset.crash==='cash')cashOut();
-    else if(cr.phase!=='fly'){refreshWallet();cr.next=el.dataset.crash==='bet'&&R.check(wallet,bet).ok?bet:0}
+    else if(cr.phase!=='fly'){
+      refreshWallet();cr.next=el.dataset.crash==='bet'&&R.check(wallet,bet).ok?bet:0;
+      if(cr.next)sfx.chips(cr.next);else sfx.sweep();
+    }
     return render();
   }
   const move=el.dataset.poker;
@@ -797,15 +935,24 @@ stage.addEventListener('input',event=>{
 });
 
 // ---------- Abrir y cerrar ----------
+// El altavoz junto al saldo: el mismo silencio y volumen que el resto del juego (sound.js).
+let speakerReady=false;
 async function open(){
   if(dialog.open||opening)return;
+  if(!speakerReady&&window.Sound?.control){window.Sound.control($("casino-sound"));speakerReady=true}
   refreshWallet();recoverSeat();keep();
   dialog.showModal();document.body.classList.add('modal-open');
   const status=$('casino-fallback');
   status.textContent='Cargando el salón 3D… Puedes elegir una mesa mientras tanto.';
   opening=true;
   try{
+    // La sala tarda en construirse: primero se pinta el marco, que es la respuesta al toque.
+    await afterPaint();
+    const art=window.Avatar3D?.load?.();
     THREE??=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
+    // Los dibujos de la ampliación del armario, para construir a la gente de la sala sin esperar por cada uno.
+    await art;
+    await window.Avatar3D?.painting?.(window.Avatar.resolve(window.Progress?.look?.()),true);
     if(!dialog.open)return;
     if(!built)build();
     buildHero();

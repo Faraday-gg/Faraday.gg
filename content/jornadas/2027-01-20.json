@@ -1,0 +1,159 @@
+{
+  "id": "2027-01-20",
+  "name": "Miércoles",
+  "theme": "Siglos, caídas y llamadas cortas",
+  "questions": [
+    {
+      "id": "jornada-2027-01-20-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "historia",
+      "ambito": "espana",
+      "tag": "Empate a siglos",
+      "title": "La presencia musulmana en la península ibérica duró de 711 a 1492. ¿Cuántos años faltan en 2027 para que haya pasado el mismo tiempo desde su final?",
+      "detail": "Solemos pensar en Al-Ándalus como un capítulo corto. Echa cuentas antes de responder.",
+      "unit": "años",
+      "answer": 246,
+      "math": "De 711 a 1492 van 781 años. 1492 + 781 = 2273. Desde 2027 faltan 246 años.",
+      "referenceExpression": "1492 + (1492 − 711) − 2027",
+      "assumptions": "Contamos desde la llegada de los ejércitos musulmanes en 711 hasta la caída de Granada en 1492.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Reconquista",
+          "url": "https://en.wikipedia.org/wiki/Reconquista",
+          "fact": "La conquista musulmana comenzó en 711 y el proceso terminó en 1492, con la toma de Granada."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un capítulo muy largo",
+        "steps": [
+          "De 711 a 1492 pasaron casi ocho siglos: más tiempo del que ha pasado desde entonces hasta hoy.",
+          "Desde 1492 han pasado 535 años. Para llegar a unos 780 faltan cerca de 250.",
+          "El empate llegará en 2273, dentro de 246 años. Ese tiempo dejó miles de palabras: almohada, azúcar, aceite…"
+        ]
+      },
+      "calc": {
+        "intro": "Buscamos el año del empate y restamos el actual.",
+        "rows": [
+          {
+            "label": "Final de Al-Ándalus",
+            "value": "1492",
+            "source": 1
+          },
+          {
+            "label": "Años que duró",
+            "value": "+ 781",
+            "source": 1
+          },
+          {
+            "label": "Año actual",
+            "value": "− 2027"
+          }
+        ],
+        "result": "Años que faltan"
+      }
+    },
+    {
+      "id": "jornada-2027-01-20-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "deportes",
+      "ambito": "mundial",
+      "tag": "Lo que sube, baja",
+      "title": "Al caer desde los 6,31 metros de su récord, ¿a cuántos km/h se acerca al suelo el saltador de pértiga Armand Duplantis?",
+      "detail": "El sueco vuela más alto que una jirafa y luego tiene que bajar. Por suerte hay colchoneta.",
+      "unit": "km/h",
+      "answer": 40.03549625020277,
+      "math": "√(2 × 9,8 × 6,31) = 11,1 metros por segundo. Por 3,6 son 40 km/h.",
+      "referenceExpression": "√(2 × 9,8 × 6,31) × 3,6",
+      "assumptions": "Caída libre hasta el nivel del suelo, sin aire. La colchoneta lo recibe un poco antes, a unos 80 cm de altura.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Armand Duplantis",
+          "url": "https://en.wikipedia.org/wiki/Armand_Duplantis",
+          "fact": "Tiene el récord mundial de salto con pértiga: 6,31 m, en Uppsala, en 2026."
+        }
+      ],
+      "reasoning": {
+        "heading": "Una caída de dos pisos",
+        "steps": [
+          "6,31 metros es la altura de un segundo piso. La caída dura poco más de un segundo.",
+          "Cada segundo de caída suma unos 35 km/h de velocidad.",
+          "Llega a 40 km/h, como un auto por el centro de la ciudad. Y se levanta celebrándolo."
+        ]
+      },
+      "calc": {
+        "intro": "La gravedad y la altura dan la velocidad de caída.",
+        "rows": [
+          {
+            "label": "Altura del récord",
+            "value": "6,31 m",
+            "source": 1
+          },
+          {
+            "label": "Raíz de 2 × gravedad × altura",
+            "value": "11,1 m/s"
+          },
+          {
+            "label": "De m/s a km/h",
+            "value": "× 3,6"
+          }
+        ],
+        "result": "Velocidad de caída"
+      }
+    },
+    {
+      "id": "jornada-2027-01-20-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "tecnologia",
+      "ambito": "mundial",
+      "tag": "Te cuelgo, que se acaba",
+      "title": "Con el primer teléfono portátil de la historia, de 1983, ¿cuántas horas de carga hacían falta para poder hablar los 90 minutos de un partido?",
+      "detail": "El Motorola DynaTAC parecía un zapato: pesaba casi un kilo y costaba 4.000 dólares. Era el colmo del lujo.",
+      "unit": "horas",
+      "answer": 30,
+      "math": "Diez horas de carga daban 30 minutos de charla. Para 90 minutos, tres cargas: 30 horas.",
+      "referenceExpression": "90 ÷ 30 × 10",
+      "assumptions": "Suponemos la batería vacía cada vez. Los datos son del modelo 8000X.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Motorola DynaTAC",
+          "url": "https://en.wikipedia.org/wiki/Motorola_DynaTAC",
+          "fact": "Una carga completa llevaba unas 10 horas y ofrecía 30 minutos de conversación."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un día y medio en el enchufe",
+        "steps": [
+          "Era el sueño de cualquier ejecutivo: llamar desde la calle. Pero solo media hora.",
+          "90 minutos son tres veces 30, y cada media hora cuesta diez horas de enchufe.",
+          "En total, 30 horas de carga para radiar un partido. Hoy te quejas si tardas una hora."
+        ]
+      },
+      "calc": {
+        "intro": "Contamos cuántas cargas hacen falta.",
+        "rows": [
+          {
+            "label": "Minutos de partido",
+            "value": "90"
+          },
+          {
+            "label": "Minutos por carga",
+            "value": "÷ 30",
+            "source": 1
+          },
+          {
+            "label": "Horas por carga",
+            "value": "× 10",
+            "source": 1
+          }
+        ],
+        "result": "Horas de enchufe"
+      }
+    }
+  ]
+}

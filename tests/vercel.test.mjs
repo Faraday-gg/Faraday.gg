@@ -5,6 +5,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {randomUUID} from 'node:crypto';
+import {mock} from 'node:test';
+
+// Reloj fijo: la prueba usa jornadas de noviembre que tienen que caber en los 30 días del calendario.
+mock.timers.enable({apis:['Date'],now:new Date('2026-11-20T10:00:00Z')});
 
 const KEY='sb_secret_prueba',SITE='https://casi.test';
 const daysDirectory=fs.mkdtempSync(path.join(os.tmpdir(),'casi-vercel-'));fs.rmSync(daysDirectory,{recursive:true});

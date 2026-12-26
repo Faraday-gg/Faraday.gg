@@ -1,0 +1,162 @@
+{
+  "id": "2026-12-28",
+  "name": "Lunes",
+  "theme": "Uvas, ciudades y mentiras",
+  "questions": [
+    {
+      "id": "jornada-2026-12-28-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "comida",
+      "ambito": "espana",
+      "tag": "Doce por cabeza",
+      "title": "¿Cuántas uvas se comen en toda España la noche del 31 de diciembre?",
+      "detail": "Una uva por campanada, doce por persona y todo el país con la boca llena a la vez. Cuenta a todos los residentes, bebés y cuñados incluidos.",
+      "unit": "uvas",
+      "answer": 599227704,
+      "math": "España tenía 49.935.642 residentes a 1 de octubre de 2026. Con doce uvas cada uno: 49.935.642 × 12 = 599.227.704 uvas.",
+      "referenceExpression": "49935642 × 12",
+      "assumptions": "Contamos doce uvas por cada residente, aunque los bebés no las toman y no todo el mundo termina las suyas. La población es el dato provisional del INE a 1 de octubre de 2026.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "INE · Estadística Continua de Población (3.er trimestre de 2026)",
+          "url": "https://www.ine.es/dyngs/Prensa/ECP3T26.htm",
+          "fact": "Población residente en España a 1 de octubre de 2026: 49.935.642 personas (dato provisional)."
+        }
+      ],
+      "reasoning": {
+        "heading": "De un plato a un país entero",
+        "steps": [
+          "La costumbre ya da media cuenta hecha: una uva por cada una de las doce campanadas de la medianoche. Solo falta saber cuánta gente vive en España.",
+          "Si fueran unos 50 millones de personas, con doce uvas cada una saldrían 600 millones.",
+          "Con los 49.935.642 residentes que contó el INE en octubre de 2026 salen 599 millones de uvas. Si una de cada cuatro personas se rindiera en la octava, serían unos 549 millones."
+        ]
+      },
+      "calc": {
+        "intro": "Doce uvas por cada persona que vive en España.",
+        "rows": [
+          {
+            "label": "Residentes en España",
+            "value": "49.935.642",
+            "source": 1
+          },
+          {
+            "label": "Uvas por persona",
+            "value": "× 12",
+            "assumed": true
+          }
+        ],
+        "result": "Uvas"
+      }
+    },
+    {
+      "id": "jornada-2026-12-28-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "historia",
+      "ambito": "espana",
+      "tag": "La abuela de Europa",
+      "title": "¿Cuántas veces más vieja que Nueva York es la ciudad de Cádiz?",
+      "detail": "La fundaron los fenicios en el sur de España, y está considerada la ciudad más antigua de Europa occidental que sigue habitada. No aparenta la edad.",
+      "unit": "veces",
+      "answer": 7.77363184079602,
+      "math": "Cádiz tiene unos 3.125 años; Nueva York, 402. 3.125 ÷ 402 = 7,8 veces.",
+      "referenceExpression": "(1100 + 2026 − 1) ÷ (2026 − 1624)",
+      "assumptions": "La fecha de Cádiz, hacia 1100 a. C., es la tradicional; los restos encontrados son algo posteriores. Restamos uno porque no hubo año cero.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wikipedia · Cádiz",
+          "url": "https://en.wikipedia.org/wiki/C%C3%A1diz",
+          "fact": "Se fundó hacia el año 1100 a. C."
+        },
+        {
+          "title": "Wikipedia · New York City",
+          "url": "https://en.wikipedia.org/wiki/New_York_City",
+          "fact": "Los colonos holandeses se establecieron allí en 1624."
+        }
+      ],
+      "reasoning": {
+        "heading": "Tres mil años con vistas al mar",
+        "steps": [
+          "Cuando los fenicios fundaron Cádiz, en Egipto todavía mandaban los faraones y Roma no existía.",
+          "Nueva York acaba de pasar de los 400 años. Tres mil entre cuatrocientos son más de siete.",
+          "Salen 7,8 veces. Si Nueva York fuera una niña de 10 años, Cádiz sería su abuela de 78."
+        ]
+      },
+      "calc": {
+        "intro": "Calculamos las dos edades y dividimos.",
+        "rows": [
+          {
+            "label": "Edad de Cádiz",
+            "value": "3.125 años",
+            "source": 1
+          },
+          {
+            "label": "Edad de Nueva York",
+            "value": "÷ 402 años",
+            "source": 2
+          }
+        ],
+        "result": "Veces más vieja"
+      }
+    },
+    {
+      "id": "jornada-2026-12-28-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-25",
+      "category": "cultura",
+      "ambito": "mundial",
+      "tag": "La mentira más larga",
+      "title": "La nariz de Pinocho mide 5 cm y se duplica con cada mentira. ¿Cuántos kilómetros mediría después de 30 mentiras?",
+      "detail": "Hoy es el día de los Santos Inocentes: buen momento para mentir un poco. Pero treinta veces quizá es demasiado.",
+      "unit": "km",
+      "answer": 53687.0912,
+      "math": "5 cm duplicados 30 veces son 5 × 1.073.741.824 cm: unos 53.687 km.",
+      "referenceExpression": "5 × 2^30 ÷ 100000",
+      "assumptions": "Los 5 cm iniciales y la duplicación son reglas inventadas para el juego. En el cuento de Collodi la nariz crece, pero no dice cuánto.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Wikipedia · Pinocchio",
+          "url": "https://en.wikipedia.org/wiki/Pinocchio",
+          "fact": "La nariz de Pinocho crece cuando miente, según el personaje creado por Carlo Collodi."
+        },
+        {
+          "title": "Wikipedia · Earth",
+          "url": "https://en.wikipedia.org/wiki/Earth",
+          "fact": "La circunferencia de la Tierra por el ecuador es de unos 40.075 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "El peligro de duplicar",
+        "steps": [
+          "Con 10 mentiras la nariz se multiplica por 1.024: ya mide 51 metros. Parece mucho, pero no ha hecho más que empezar.",
+          "Con 20 mentiras pasa de los 52 km. Cada diez mentiras, mil veces más.",
+          "Con 30 llega a 53.687 km: daría la vuelta a la Tierra y le volvería a dar en la nuca."
+        ]
+      },
+      "calc": {
+        "intro": "Duplicamos treinta veces y pasamos a kilómetros.",
+        "rows": [
+          {
+            "label": "Nariz inicial",
+            "value": "5 cm",
+            "assumed": true
+          },
+          {
+            "label": "Treinta duplicaciones",
+            "value": "× 1.073.741.824",
+            "assumed": true
+          },
+          {
+            "label": "Centímetros por kilómetro",
+            "value": "÷ 100.000"
+          }
+        ],
+        "result": "Kilómetros de nariz"
+      }
+    }
+  ]
+}
