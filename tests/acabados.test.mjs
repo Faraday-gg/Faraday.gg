@@ -63,9 +63,9 @@ async function post(body,player){
   return {status:response.status,data:await response.json()};
 }
 try{
-  const luis=randomUUID(),hair=[...PIECES.keys()].filter(key=>key.startsWith('hairColor:'));
-  // Llega con todos los colores de pelo (no llevan acabado) y un cofre Imán, que solo trae piezas.
-  await post({action:'guardar',state:{v:1,look:{body:'hombre'},owned:hair,chests:{iman:1}},delta:0},luis);
+  const luis=randomUUID(),bare=[...PIECES].filter(([key,piece])=>piece.rarity==='comun'&&!Chests.FINISH_SLOTS.includes(key.split(':')[0])).map(([key])=>key);
+  // Llega con todo lo común que no lleva acabado (colores de pelo, gafas, gestos…) y un cofre Imán, que solo trae piezas.
+  await post({action:'guardar',state:{v:1,look:{body:'hombre'},owned:bare,chests:{iman:1}},delta:0},luis);
   const r=await post({action:'abrir-cofre',type:'iman'},luis);
   assert.equal(r.status,200);assert.equal(r.data.rewards.length,3);
   const owned=(await post({action:'inventario'},luis)).data.items;
@@ -74,7 +74,7 @@ try{
     assert.equal(reward.finish,'cr');
     for(const key of [reward.key,reward.key+'--cr'])assert.ok(owned.some(one=>one.item===key&&one.source==='cofre'),'Falta '+key);
   }
-  assert.equal(owned.length,hair.length+6);
+  assert.equal(owned.length,bare.length+6);
   // La versión con acabado no se recicla ni se funde ni se compra: solo la normal.
   const [first]=r.data.rewards;
   assert.equal((await post({action:'reciclar',items:[first.key+'--cr']},luis)).status,400);

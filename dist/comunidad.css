@@ -36,7 +36,7 @@
 .community-steps b{font:700 15px var(--display);letter-spacing:-.01em;color:var(--g-fg)}
 .community-clock::before{content:'';display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--coral);vertical-align:1px;animation:community-pulse 1.6s ease-in-out infinite}
 @keyframes community-pulse{50%{opacity:.25}}
-.community-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+.community-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-bottom:10px}
 .community-head span{font-size:13px;color:var(--g-muted)}
 .community-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .community-tabs button{border:0;border-radius:30px;padding:7px 13px;background:transparent;color:var(--g-fg);font:700 14px var(--font);box-shadow:inset 0 0 0 1.5px var(--g-line);cursor:pointer}

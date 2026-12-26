@@ -15,7 +15,7 @@ const sum=ShareCard.summarize(day,[210,2400,141]);
 assert.deepEqual([...sum.marks],['yellow','target','red']);assert.equal(sum.golden,true);assert.equal(sum.pick,1,'Con un «Casi casi», se destaca la más cercana');
 assert.equal(ShareCard.summarize(day,[210,4600,141]).pick,2,'Sin «Casi casi», aquella en la que más lejos se quedó');
 const text=ShareCard.shareText(day,sum,100);
-assert.match(text,/Nº 100/);assert.match(text,/Juega en faraday\.gg/);
+assert.match(text,/N\.º\u00a0100/);assert.match(text,/Juega en faraday\.gg/);
 for(const q of day.questions)assert.ok(!text.includes(String(q.answer)),'El texto no lleva cifras reales');
 
 // Duelo: resultado, rival, rondas y lo que se presume (rango y medalla), sin líneas vacías.

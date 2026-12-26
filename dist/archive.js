@@ -69,7 +69,7 @@ function renderArchive(state){
   const played=days.filter(day=>getGuesses(day).length===3).length;
   const $in=(selector)=>state.container.querySelector(selector);
   $in('[data-arc-played]').textContent=played;$in('[data-arc-total]').textContent=days.length;
-  $in('[data-arc-fill]').style.setProperty('--p',days.length?played/days.length:0);
+  $in('[data-arc-fill]').style.setProperty('--p',played?Math.max(played/days.length,.02):0);
   $in('[data-arc-random]').disabled=!days.some(day=>getGuesses(day).length<3);
   const [year,month]=state.month.split('-').map(Number),start=new Date(Date.UTC(year,month-1,1));
   $in('.arc-month-name').innerHTML=`${titleCase(ARC_MONTH.format(start))} <small>${year}</small>`;
@@ -82,7 +82,8 @@ function renderArchive(state){
     const value=dayScore(day),done=value!==null,today=id===todayKey;
     const dots=categoriesOf(day).map(key=>`<i class="cat-${window.CATEGORIES?.[key]?.color||'paper'}"></i>`).join('');
     const label=`Reto número ${editionNumber(id)}, ${prettyDate(id)}${today?', el de hoy':''}${done?(value===Infinity?', jugado, con preguntas sin responder':`, jugado: ${shortTimes(value)}`):', sin jugar'}`;
-    cells.push(`<button type="button" class="arc-cell arc-tile ${done?'arc-done':'arc-open'}${today?' arc-today':''}" data-date="${id}" style="--i:${i}" aria-label="${label}"><span class="arc-n">${n}</span>${done?`<b class="arc-score">${shortTimes(value)}</b>`:`<span class="arc-dots" aria-hidden="true">${dots}</span>`}${today?'<span class="arc-flag">Hoy</span>':''}</button>`);
+    const big=value>=1000&&value<Infinity; // «247 mil» y «891 M» van sin «×»: con él no caben en la casilla.
+    cells.push(`<button type="button" class="arc-cell arc-tile ${done?'arc-done':'arc-open'}${today?' arc-today':''}" data-date="${id}" style="--i:${i}" aria-label="${label}"><span class="arc-n">${n}</span>${done?`<b class="arc-score${big?' is-big':''}">${big?shortTimes(value).slice(0,-1):shortTimes(value)}</b>`:`<span class="arc-dots" aria-hidden="true">${dots}</span>`}${today?'<span class="arc-flag">Hoy</span>':''}</button>`);
   }
   const grid=$in('[data-arc-grid]');
   grid.dataset.direction=state.direction<0?'prev':state.direction>0?'next':'';
@@ -97,8 +98,8 @@ function renderPeek(state,id){
   const done=getGuesses(day).length===3,today=day.id===todayKey,value=done?dayScore(day):null;
   // pointerover salta al pasar por cada elemento de la casilla: solo se redibuja si cambia el día o su estado.
   const key=`${day.id}|${done}|${!!id}`;if(key===state.peekKey)return;state.peekKey=key;
-  const kicker=id?(today?'El de hoy':done?'Ya jugado':'Por jugar'):'Te espera';
-  peek.innerHTML=`<button type="button" class="arc-peek-card" data-date="${day.id}"><span class="arc-peek-kicker">${kicker} · Nº ${editionNumber(day.id)}</span><strong>${titleCase(ARC_WEEKDAY.format(new Date(day.id+'T12:00:00Z')))} ${prettyDate(day.id).replace(/ de \d{4}$/,'')}</strong><span class="arc-peek-theme">${day.theme||''}</span><span class="arc-peek-icons" aria-hidden="true">${icons(day,'cat-icon')}</span><span class="arc-peek-go">${done?`${shortTimes(value)} · Repasar`:'Jugar'} <span aria-hidden="true">→</span></span></button>`;
+  const kicker=id?(today?'El\u00a0de\u00a0hoy':done?'Ya\u00a0jugado':'Por\u00a0jugar'):'Te\u00a0espera';
+  peek.innerHTML=`<button type="button" class="arc-peek-card" data-date="${day.id}"><span class="arc-peek-kicker">${kicker}\u00a0· N.º\u00a0${editionNumber(day.id)}</span><strong>${titleCase(ARC_WEEKDAY.format(new Date(day.id+'T12:00:00Z')))} ${prettyDate(day.id).replace(/ de \d{4}$/,'')}</strong><span class="arc-peek-theme">${day.theme||''}</span><span class="arc-peek-icons" aria-hidden="true">${icons(day,'cat-icon')}</span><span class="arc-peek-go">${done?`${shortTimes(value)} · Repasar`:'Jugar'} <span aria-hidden="true">→</span></span></button>`;
 }
 // Sonido de la ruleta (sound.js, mismo silencio y volumen que el resto del juego): un soplo al arrancar, un clic seco en
 // cada salto, que baja un poco de tono según se frena, y una campanilla al caer en el día elegido.

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import vm from 'node:vm';
 import {randomUUID,createHash} from 'node:crypto';
 import {createContinuations,fileContinuations,CONTINUATION_MODES} from '../lib/continuaciones.mjs';
 import {createApi} from '../lib/api.mjs';
@@ -117,3 +118,15 @@ try{
   assert.equal((await ad(learner,'estado','daily')).data.watched,1,'Plus no cuenta como anuncio');
   console.log('continuaciones: 15/60 s, ilimitadas, cuotas, concurrencia, persistencia, Plus y prácticas sin premios correctos');
 }finally{fs.rmSync(directory,{recursive:true,force:true})}
+
+// En el navegador (dist/continuations.js): una respuesta que no es JSON no se enseña con el texto en inglés.
+{
+  const toasts=[];
+  const page={window:{},document:{addEventListener(){},querySelectorAll:()=>[],documentElement:{}},MutationObserver:class{observe(){}},showToast:message=>toasts.push(message),escapeHtml:String};
+  vm.runInNewContext(fs.readFileSync(new URL('../dist/continuations.js',import.meta.url),'utf8'),page);
+  const failures=[new SyntaxError("Unexpected token '<'"),Error('Aviso del servidor')];
+  page.window.Continuations.register('trends',()=>{},async()=>{throw failures.shift()});
+  await page.window.Continuations.play('trends');
+  await page.window.Continuations.play('trends');
+  assert.deepEqual(toasts,['No se pudo continuar. Inténtalo de nuevo.','Aviso del servidor']);
+}

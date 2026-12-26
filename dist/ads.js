@@ -9,7 +9,7 @@
     if(dialog)return dialog;
     dialog=document.createElement('dialog');
     dialog.className='ad-dialog';dialog.setAttribute('aria-labelledby','ad-title');
-    dialog.innerHTML=`<p class="ad-top"><span class="ad-label">Publicidad</span><button type="button" class="ad-close" aria-label="Cerrar el anuncio" data-ad-close>×</button></p>
+    dialog.innerHTML=`<p class="ad-top"><span class="ad-label">Publicidad</span><button type="button" class="ad-close" aria-label="Cerrar el anuncio" data-ad-close><i class="icon-x" aria-hidden="true"></i></button></p>
 <h2 id="ad-title" class="sr-only">Anuncio</h2>
 <div class="ad-slot" aria-hidden="true"><span class="ad-mock-mark">≈</span><b>Aquí irá el anuncio</b><small>Anuncio simulado · aún no hay anuncios reales</small></div>
 <div class="ad-progress" aria-hidden="true"><i></i></div>

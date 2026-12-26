@@ -47,7 +47,7 @@
     medal('redondo','Día redondo','estrella','round',[1,5,25,100],n=>n===1?'Termina un reto con una media por debajo de 1,5×.':`Termina ${int(n)} retos con una media por debajo de 1,5×.`,'retos'),
     medal('duelista','Duelista','espadas','wins',[1,10,50,200],n=>n===1?'Gana tu primer duelo contra otra persona.':`Gana ${int(n)} duelos contra otras personas.`,'victorias'),
     medal('imparable','Imparable','subida','duelStreak',[2,3,5,10],n=>`Gana ${int(n)} duelos seguidos contra otras personas.`,'seguidos'),
-    medal('voltaje','Alto voltaje','rayo','level',[5,10,20,35],n=>`Llega al nivel ${int(n)}.`,'nivel'),
+    medal('voltaje','Subida de tensión','rayo','level',[5,10,20,35],n=>`Llega al nivel ${int(n)}.`,'nivel'),
     medal('armario','Fondo de armario','percha','pieces',[3,15,50,120],n=>`Consigue ${int(n)} piezas para tu avatar, de la tienda o de los cofres.`,'piezas'),
     medal('cofres','Cazatormentas','cofre','chests',[1,10,50,150],n=>n===1?'Abre tu primer cofre.':`Abre ${int(n)} cofres.`,'cofres'),
     medal('misiones','Manos a la obra','lista','missions',[5,30,100,300],n=>`Recoge ${int(n)} misiones.`,'misiones'),
@@ -83,7 +83,8 @@
   // Avance hacia el siguiente nivel (o el último, si ya están todos).
   function progress(def,stats){
     const done=level(def,stats),goal=def.goals[Math.min(done,def.goals.length-1)],now=value(def,stats);
-    return {level:done,complete:done===def.goals.length,value:now,goal,ratio:Math.min(1,now/goal)};
+    // Con meta 1 la unidad va en singular: «0 / 1 reto». A todas las que empiezan en 1 les basta con quitar la «s».
+    return {level:done,complete:done===def.goals.length,value:now,goal,unit:goal===1?def.unit.replace(/s$/,''):def.unit,ratio:Math.min(1,now/goal)};
   }
   const tierName=tier=>TIERS[tier-1]?.[1]||'';
   const label=id=>{const found=parse(id);return found?found.def.kind==='medalla'?`${found.def.name} · ${tierName(found.tier)}`:found.def.name:''};
@@ -103,18 +104,31 @@
   // Aviso al conseguir una: una chapa arriba, que no tapa la partida. Al tocarla se abre la ceremonia en el perfil.
   const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
   const best=ids=>[...ids].sort((a,b)=>rank(b)-rank(a))[0];
-  let banner=null,bannerTimer=0,pending=[]; // pending = lo anunciado mientras el aviso sigue a la vista: se suma
+  // pending = lo anunciado y aún sin ver: lo nuevo se suma. Espera, sin perderse, mientras el menú, un juego en <dialog> o un
+  // duelo en marcha estén delante: no se vería, no se podría pulsar o taparía el marcador. watch avisa cuando se quitan.
+  let banner=null,bannerTimer=0,pending=[],opener=null,rung=false;
+  const covered=()=>document.body.classList.contains('menu-open')||!!document.querySelector('dialog[open],#duel-hud:not([hidden])');
+  const watch=typeof MutationObserver==='function'?new MutationObserver(present):null;
   function announce(ids,onOpen){
     if(!ids.length)return;
-    ids=pending=[...new Set([...(banner?pending:[]),...ids])];
-    banner?.remove();const top=best(ids),found=parse(top);
+    pending=[...new Set([...pending,...ids])];opener=onOpen;rung=false;banner?.remove();banner=null;
+    watch?.observe(document.body,{attributes:true,attributeFilter:['class']});
+    watch?.observe(document.documentElement,{attributes:true,attributeFilter:['open','hidden'],subtree:true});
+    present();
+  }
+  function present(){
+    if(watch&&covered()){drop();return}
+    if(banner)return;
+    const ids=pending,top=best(ids),found=parse(top);
     banner=document.createElement('button');banner.type='button';banner.className='medal-banner';
     banner.innerHTML=`${art(top)}<span><small>${ids.length>1?`${ids.length} logros nuevos`:found.def.kind==='medalla'?'Medalla conseguida':'Insignia conseguida'}</small><b>${label(top)}</b></span><span class="medal-banner-go" aria-hidden="true">→</span>`;
-    banner.addEventListener('click',()=>{hide();onOpen?.()});document.body.append(banner);
+    banner.addEventListener('click',()=>{hide();opener?.()});document.body.append(banner);root.placeToast?.();
     requestAnimationFrame(()=>banner?.classList.add('show'));clearTimeout(bannerTimer);bannerTimer=setTimeout(hide,6500);
+    if(rung)return;rung=true;
     try{root.Sound?.resume?.();[784,988,1175,1568].forEach((f,i)=>root.Sound?.tone?.(f,.05+i*.09,.32,{type:'triangle',gain:calm()?.02:.05}))}catch{}
   }
-  function hide(){const old=banner;banner=null;if(!old)return;old.classList.remove('show');setTimeout(()=>old.remove(),400)}
+  function drop(){clearTimeout(bannerTimer);const old=banner;banner=null;if(!old)return;old.classList.remove('show');setTimeout(()=>old.remove(),400)}
+  function hide(){pending=[];watch?.disconnect();drop()}
 
   // Ceremonia: la medalla a pantalla completa, de una en una, con cómo se consiguió.
   let stage=null;
@@ -124,6 +138,7 @@
     const top={};for(const id of ids){const found=parse(id);if(found&&!(top[found.def.id]?.tier>found.tier))top[found.def.id]={id,tier:found.tier}}
     const queue=Object.values(top).map(entry=>entry.id).sort((a,b)=>rank(b)-rank(a)).slice(0,5).reverse();let index=0;
     if(!queue.length)return;
+    hide(); // la ceremonia ya los enseña
     stage=document.createElement('div');stage.className='medal-stage';stage.setAttribute('role','dialog');stage.setAttribute('aria-modal','true');stage.setAttribute('aria-labelledby','medal-stage-title');
     const close=()=>{document.removeEventListener('keydown',onKey,true);stage.remove();stage=null;onClose?.()};
     const onKey=event=>{if(event.key==='Escape'){event.stopImmediatePropagation();close()}};

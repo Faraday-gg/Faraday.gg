@@ -9,11 +9,12 @@
 // Y las medallas e insignias (decisión 0035): aquí se llevan las cifras que las miden, se guarda lo conseguido y se pinta
 // la pestaña «Medallas» y la vitrina del perfil. El catálogo, la regla y el dibujo están en medals.js.
 (()=>{
-  const KEY='casi-casi:progreso',shell=$('#profile-shell'),main=$('#profile-main'),chip=$('#home-profile'),stage=$('#home-avatar');
+  const KEY='casi-casi:progreso',shell=$('#profile-shell'),layout=shell.querySelector('.profile-layout'),main=$('#profile-main'),chip=$('#home-profile'),stage=$('#home-avatar');
   const homeProgress=$('#home-progress'),homeProgressLevel=$('#home-progress-level'),homeProgressNote=$('#home-progress-note'),homeProgressFill=$('#home-progress-fill');
-  const int=n=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:0,useGrouping:'always'}).format(n);
+  // Los formatos se crean una vez: el armario escribe quinientos precios de golpe.
+  const whole=new Intl.NumberFormat('es-ES',{maximumFractionDigits:0,useGrouping:'always'}),int=n=>whole.format(n);
   const COIN='<span class="coin" aria-hidden="true">≈</span>',coins=n=>`${int(n)} ${COIN}<span class="sr-only"> faradios</span>`;
-  const madrid=(date=new Date())=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(date);
+  const madridDay=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}),madrid=(date=new Date())=>madridDay.format(date);
   const shift=(day,days)=>new Date(Date.parse(day+'T12:00:00Z')+days*86400000).toISOString().slice(0,10);
   const monday=day=>shift(day,-((new Date(day+'T12:00:00Z').getUTCDay()+6)%7));
 
@@ -57,7 +58,7 @@
 
   // chests = cofres sin abrir; charge = batería (0–99); pity = cofres seguidos sin épica ni legendaria; bought = compras de hoy.
   // look = lo que lleva puesto (incluye el cuerpo, hombre o mujer); closet = el último look de cada cuerpo, para recuperarlo al cambiar.
-  const fresh=()=>({v:1,xp:0,coins:0,owned:[],look:{...Avatar.DEFAULT},closet:{},days:[],streak:{count:0,last:''},missions:{},chests:{},charge:0,pity:0,bought:{day:'',count:0},casi:{n:0,ids:[]},
+  const fresh=()=>({v:1,xp:0,coins:0,owned:[],look:{...Avatar.DEFAULT},closet:{},days:[],streak:{count:0,last:''},missions:{},chests:{},charge:0,pity:0,kept:[],bought:{day:'',count:0},casi:{n:0,ids:[]},
     // stats = cifras de las medallas que no salen del resto del progreso; medals = got {id: fecha}, fresh = sin ver, pin = la destacada.
     stats:null,medals:{got:{},fresh:[],pin:''}});
   const STATS=['streak','near','round','exact','trio','early','archive','wins','run','duelStreak','flawless','chests','missions','weekSet','leagueWins','league','pioneer'];
@@ -72,13 +73,16 @@
       else{const old=JSON.parse(localStorage.getItem('casi-casi:duelo:progreso'));if(old?.xp>0)state.xp=old.xp}
     }catch{}
     if(!Number.isFinite(state.xp)||state.xp<0)state.xp=0;if(!Number.isFinite(state.coins)||state.coins<0)state.coins=0;
-    if(!Array.isArray(state.owned))state.owned=[];if(!Array.isArray(state.days))state.days=[];if(!state.closet||typeof state.closet!=='object')state.closet={};
+    state.owned=Array.isArray(state.owned)?state.owned.filter(key=>typeof key==='string'):[];if(!Array.isArray(state.days))state.days=[];if(!state.closet||typeof state.closet!=='object')state.closet={};
     if(!state.chests||typeof state.chests!=='object')state.chests={};if(!state.editions||typeof state.editions!=='object')state.editions={};
     for(const type of Chests.TYPES)if(!Number.isInteger(state.chests[type])||state.chests[type]<0)state.chests[type]=0;
     if(!Number.isFinite(state.charge)||state.charge<0)state.charge=0;if(!Number.isInteger(state.pity)||state.pity<0)state.pity=0;
     if(!state.bought||typeof state.bought!=='object')state.bought={day:'',count:0};
     state.casi=CasiCasi.normalize(state.casi);
     state.celebrations=Celebrations.normalize(state.celebrations);
+    // kept = los gestos de pago que ya usaba quien viene de antes de que costaran (decisión 0147): son suyos y ni se cobran ni se
+    // funden. Se mira una vez, con el primer progreso guardado que no lo trae.
+    state.kept=saved&&typeof saved==='object'&&!Array.isArray(saved.kept)?Celebrations.kept(saved):Celebrations.keepOnly(state.kept);
     // emotes = los emotes favoritos, en orden: la rueda de emotes del jugador (como mucho Celebrations.WHEEL_MAX).
     state.emotes=Celebrations.favorites(state.emotes);
     // Cifras de las medallas. Quien ya jugaba conserva lo que se puede saber: su racha y sus duelos ganados.
@@ -114,10 +118,12 @@
   const RANK_IDS=Avatar.RANKS.map(([id])=>id),rankName=id=>(Avatar.RANKS.find(([rank])=>rank===id)||[])[1]||id;
   const bestRank=()=>RANK_IDS.indexOf(window.Ranked?window.Ranked.best():stored('casi-casi:rango:mio')?.best);
   const reached=item=>bestRank()>=RANK_IDS.indexOf(item.rango),medalled=item=>!!state.medals?.got?.[item.medalla];
-  const owns=item=>item.plus?plus:(!item.price&&!Avatar.earned(item)&&!item.edition)||(item.rango&&reached(item))||(item.medalla&&medalled(item))||serialOf(item)>0||(item.circuito&&circuit(item))||(item.level&&levelOf(state.xp)>=item.level)||(item.casi&&state.casi.n>=item.casi)||state.owned.includes(item.slot+':'+item.id);
+  const owns=item=>item.plus?plus:(!item.price&&!Avatar.earned(item)&&!item.edition)||(item.rango&&reached(item))||(item.medalla&&medalled(item))||serialOf(item)>0||(item.circuito&&circuit(item))||(item.level&&levelOf(state.xp)>=item.level)||(item.casi&&state.casi.n>=item.casi)||state.owned.includes(item.slot+':'+item.id)||state.kept.includes(item.slot+':'+item.id);
   // Lo que se lleva puesto siempre es algo que se tiene: si no, vuelve la pieza por defecto.
   function look(){const result=Avatar.normalize(state.look),base=Avatar.defaults(result.body);for(const [slot] of Avatar.SLOTS)if(!owns(Avatar.find(slot,result[slot])))result[slot]=base[slot];return result}
-  const reaction=(mode,cue,options)=>Celebrations.reaction(state.celebrations,mode,cue,options);
+  // Los gestos elegidos, solo los que se tienen (decisión 0147): donde falte uno, el original del juego.
+  const mine=()=>Celebrations.allowed(state.celebrations,owns);
+  const reaction=(mode,cue,options)=>Celebrations.reaction(mine(),mode,cue,options);
 
   function periods(){
     const today=madrid(),week=monday(today),m=state.missions;
@@ -180,6 +186,8 @@
   // Mira si hay logros nuevos. Se llama tras cada cambio del progreso (refresh); al cargar la página no se anuncia.
   let booted=false;
   function checkMedals(){
+    // Con un cofre abriéndose se espera a que se cierre: el aviso destriparía el premio.
+    if(ChestOpen.open||opening)return;
     const fresh=Medals.earned(medalStats()).filter(id=>!state.medals.got[id]);if(!fresh.length)return;
     const today=madrid();for(const id of fresh)state.medals.got[id]=today;
     state.medals.fresh=[...new Set([...state.medals.fresh,...fresh])];save();
@@ -191,7 +199,7 @@
   // La ceremonia enseña las que aún no se han visto y las da por vistas.
   function celebrateFresh(){
     const fresh=state.medals.fresh;if(!fresh.length)return;
-    state.medals.fresh=[];save();Medals.celebrate(fresh,{onClose:()=>{refresh();$('#profile-close').focus()}});
+    state.medals.fresh=[];save();Medals.celebrate(fresh,{onClose:()=>{refresh();$('#profile-close').focus({preventScroll:true})}});
   }
 
   // Al llegar a un rango nuevo en las clasificatorias (ranked.js), se avisa de las piezas que da y se repinta.
@@ -259,8 +267,10 @@
   });
 
   // Chapa de la portada: avatar, nivel, faradios y un punto si hay misiones por recoger o cofres por abrir.
-  function refresh(){
+  // sync = llega del servidor: si no ha cambiado nada de lo que se pinta, el perfil abierto no se rehace.
+  function refresh(sync=false){
     checkMedals();
+    wheelChanged();
     const boxes=chestTotal(),missions=pending(),level=info();
     if(chip){chip.setAttribute('aria-label',`Tu perfil, nivel ${level.level}, ${state.coins} faradios`);const waiting=missions+boxes+state.medals.fresh.length;chip.innerHTML=`<span class="duel-avatar small">${Avatar.render(look(),{bust:true})}</span><span class="home-profile-text"><b>Nv. ${level.level}</b><span>${coins(state.coins)}</span></span>${waiting?`<i class="profile-dot" aria-label="${waiting} avisos: misiones por recoger, cofres por abrir o medallas nuevas">${waiting}</i>`:''}`}
     if(homeProgress){
@@ -279,137 +289,202 @@
       chest.hidden=!boxes;
       chest.textContent=boxes===1?'Abrir 1 cofre':`Abrir ${boxes} cofres`;
     }
-    if(!shell.hidden)draw();
+    if(!shell.hidden&&!(sync&&drawn===drawKey()))draw();
   }
+  let drawn='';
+  const drawKey=()=>JSON.stringify([{...state,savedAt:0},linked,plus,plusUntil,billing,planKnown,shield,editionInfo,madrid()]);
 
   // Perfil: el avatar a la izquierda y, a la derecha, el armario (con tienda), las misiones o los cofres.
   let tab='armario',slot='top',trying=null,show='todo',query='',grade='';
-  // «Celebraciones» y «Emotes» son dos categorías más del armario (como Ropa o Peinado), al final de la barra: viven en
-  // `slot`, no en `tab`. Cada una tiene sus filtros: cue* = los de Celebraciones (tipo de momento, solo las cambiadas,
-  // buscador); emote* = los de Emotes (todos, favoritos o en uso; tipo; buscador; el que se está viendo).
+  // «Celebraciones» y «Emotes» son dos categorías más del armario, al final de la barra: viven en `slot`, no en `tab`. Las dos
+  // enseñan los mismos gestos (piezas del hueco «emote») con las cartas, el buscador y los filtros de las demás.
   const GESTURES=['celebraciones','emotes'],GESTURE_NAME={celebraciones:'Celebraciones',emotes:'Emotes'};
+  // Celebraciones va en dos pasos: la lista de momentos (cueOpen vacío) y los gestos del momento abierto. celebrationMode = para qué
+  // modo se elige; kind = el tipo de gesto que se enseña; cueScroll = por dónde iba la lista; lastCue = el último momento visto;
+  // placing = el gesto que se trae de fuera para ponerlo en un momento; resetting = se ha pedido volver a los de siempre.
+  // En Emotes, wheelPick = el gesto de la rueda que se está moviendo. using = un gesto que ya se tiene, tocado desde «Todo».
+  let celebrationMode='all',cueOpen='',lastCue='clavada',cueScroll=0,kind='',placing='',resetting=false,wheelPick='',using=null;
+  function leaveGestures(){cueOpen='';placing='';resetting=false;wheelPick='';using=null}
   // Quien pide la pestaña «celebraciones» (Ascensión, enlaces antiguos) o «emotes» llega a su categoría del armario.
   const goto=which=>{if(GESTURES.includes(which)){tab='armario';slot=which}else tab=which};
-  // cueOpen = el momento abierto en la barra de momentos de Celebraciones.
-  let celebrationMode='all',previewCue='clavada',cueGroup='todo',cueChanged=false,cueQuery='',cueOpen='clavada';
-  let emoteShow='todo',emoteKind='',emoteQuery='',emotePlaying='';
-  const ascensionNames={clavada:'De cumbre',acierto:'Extraordinaria',cerca:'Rara',lejos:'Ingeniosa',fallo:'Conocida',ko:'Sin respuesta'};
-  const cueName=cue=>celebrationMode==='ascension'?ascensionNames[cue.id]:cue.name;
-  const emoteOf=id=>Celebrations.EMOTES.find(item=>item.id===id);
-  // Lo que se enseña en la pestaña de cada categoría: momentos con un gesto cambiado y favoritos de la rueda.
-  const gestureCounts=()=>({celebraciones:`${new Set(Celebrations.MODES.flatMap(([mode])=>Object.keys(state.celebrations[mode]||{}))).size}/${Celebrations.CUES.length}`,emotes:`${state.emotes.length}/${Celebrations.WHEEL_MAX}`});
-  const gestureSay=text=>{const note=main.querySelector('.celebration-status');if(note)note.textContent=text};
+  const emoteOf=id=>Celebrations.EMOTES.find(item=>item.id===id),kindName=id=>(Celebrations.KINDS.find(([key])=>key===id)||[])[1]||'';
+  const actorOf=()=>main.querySelector('.profile-figure .avatar-view');
+  const gestureSay=text=>{const note=main.querySelector('.gesture-status');if(note)note.textContent=text};
   const refocus=selector=>{const node=main.querySelector(selector);node?.focus({preventScroll:true});return !!node};
   // Cómo volver a encontrar un control tras redibujar: por su id o por su primer atributo data-.
   const focusKey=node=>{if(node.id)return '#'+CSS.escape(node.id);const mark=[...node.attributes].find(({name})=>name.startsWith('data-'));return mark?`${node.localName}[${mark.name}="${CSS.escape(mark.value)}"]`:''};
-  // Los momentos del modo elegido, con lo que el jugador ha puesto en cada uno.
-  function cueRows(){
-    const {CLIPS}=Celebrations;
-    const ascensionPoints={clavada:'100 puntos · desde +1.000 m',acierto:'85 puntos · +850 m',cerca:'60 puntos · +600 m',lejos:'30 puntos · +300 m',fallo:'10 puntos · +100 m',ko:'0 puntos'};
-    const ranges=['950–1.000 puntos','800–949 puntos','600–799 puntos','350–599 puntos','0–349 puntos'];
-    return Celebrations.cuesOf(celebrationMode).map((cue,i)=>{
-      const selected=state.celebrations[celebrationMode]?.[cue.id]||'';
-      const inherited=Celebrations.choice(state.celebrations,'all',cue.id),inheritedName=CLIPS.find(item=>item.id===inherited)?.name||(inherited==='none'?'Sin gesto':'Original del juego');
-      const name=cueName(cue),range=celebrationMode==='ascension'?ascensionPoints[cue.id]:celebrationMode==='trends'?ranges[i]:cue.range;
-      // Para el buscador: el momento, lo elegido y el gesto que de verdad se hace (aunque sea el original).
-      const doing=emoteOf(reaction(celebrationMode,cue.id).clip)?.name||'Sin gesto';
-      const chosen=selected==='none'?'Sin gesto':selected==='default'?'Original de este modo':selected?'':celebrationMode==='all'?'Original del juego':`General ${inheritedName}`;
-      return {cue,selected,inheritedName,name,range,group:Celebrations.groupOf(cue.id),text:plain(`${name} ${range} ${chosen} ${doing}`)};
-    });
+
+  // El avatar grande hace un gesto: act(reacción) o act(gesto) una vez.
+  const once=id=>({clip:id,mood:'',then:emoteOf(id)?.rest==='ko'?'ko':'',repeat:''});
+  function act(what){const actor=actorOf();if(!actor)return;actor._react=typeof what==='string'?once(what):what;window.Avatar3D?.react?.(actor)}
+  // Lo que toca hacer sin nada bajo el ratón: lo que se prueba o, en Celebraciones, el momento abierto.
+  function actNow(){
+    const item=trying?.slot==='emote'?trying:using;
+    if(item)act(item.id);else if(slot==='celebraciones')act(reaction(celebrationMode,cueOpen||lastCue));
   }
-  // Categoría Celebraciones: qué gesto hace tu avatar en cada resultado, por modo. Filtros: tipo de momento, solo las
-  // cambiadas y el buscador (el modo se elige arriba, junto al buscador).
-  function celebrationResults(){
-    const {CLIPS,GROUPS,MODES}=Celebrations,rows=cueRows(),words=plain(cueQuery).split(/\s+/).filter(Boolean);
-    const kinds=GROUPS.filter(([id])=>rows.some(row=>row.group===id));
-    if(!kinds.some(([id])=>id===cueGroup))cueGroup='todo';
-    const found=rows.filter(row=>words.every(word=>row.text.includes(word))),inGroup=cueGroup==='todo'?found:found.filter(row=>row.group===cueGroup);
-    const changed=inGroup.filter(row=>row.selected),shown=cueChanged?changed:inGroup,modeName=MODES.find(([id])=>id===celebrationMode)[1].toLowerCase();
-    const chips=kinds.length>1?[['todo','Todos',found],...kinds.map(([id,label])=>[id,label,found.filter(row=>row.group===id)])]:[];
-    const empty=words.length&&!inGroup.length?`No hay momentos con «${cueQuery.trim().replace(/[<>&"]/g,'')}» en ${modeName}.`:'Aquí no has cambiado ningún gesto todavía. <button type="button" class="duel-link" data-cue-changed>Ver todos los momentos</button>';
-    if(!shown.some(row=>row.cue.id===cueOpen))cueOpen=shown[0]?.cue.id||cueOpen;
-    const open=shown.find(row=>row.cue.id===cueOpen);
-    // Arriba, los momentos en una barra deslizable (como las categorías del armario); debajo, los gestos del momento
-    // abierto en cartas. Pasar el ratón (o el foco) por una carta la ensaya en el avatar; tocarla la elige.
-    const tabs=shown.map(({cue,selected,name,range})=>{
-      const clip=reaction(celebrationMode,cue.id).clip;
-      return `<button type="button" role="tab" class="cue-tab${selected?' is-changed':''}" aria-selected="${cue.id===cueOpen}" data-cue-open="${cue.id}"><span class="cue-tab-icon" aria-hidden="true">${emoteOf(clip)?.icon||'🧍'}</span><span class="cue-tab-name">${name}</span><small>${range}</small></button>`;
-    }).join('');
-    let cards='';
-    if(open){
-      const {cue,selected,inheritedName,name}=open,kinds=Object.fromEntries(Celebrations.KINDS);
-      // Cada opción, con el gesto que de verdad haría (para el icono y el color de la carta).
-      const options=[['',celebrationMode==='all'?'Original del juego':'Como en general',celebrationMode==='all'?'':inheritedName],
-        ...(celebrationMode==='all'?[]:[['default','Original de este modo','']]),['none','Sin gesto','Se queda quieto'],
-        ...CLIPS.map(item=>[item.id,item.name,''])];
-      cards=options.map(([value,label,note])=>{
-        const clip=cueReaction(cue.id,value).clip,item=emoteOf(clip),on=selected===value,kind=value==='none'?'neutro':item?.kind||'neutro';
-        const sub=note||(value===''||value==='default'?item?.name||'':kinds[kind]);
-        return `<button type="button" class="profile-tile emote-tile cue-card${on?' is-on':''}" data-kind="${kind}" data-cue-pick="${value}" aria-pressed="${on}" aria-label="${label}${sub?` (${sub})`:''} para «${name}»"><span class="tile-art"><span class="emote-icon" aria-hidden="true">${value==='none'?'🧍':item?.icon||'🙂'}</span>${sub?`<span class="tile-rarity">${sub}</span>`:''}</span><span class="tile-name">${label}</span><span class="tile-state${on?' on':''}">${on?'Elegido':'Elegir'}</span></button>`;
-      }).join('');
-    }
-    return `<div class="wardrobe-filter gesture-filter" role="group" aria-label="Qué momentos ver">${chips.map(([id,label,list])=>`<button type="button" aria-pressed="${id===cueGroup}" data-cue-group="${id}">${label} <small>${list.length}</small></button>`).join('')}<button type="button" class="gesture-toggle" aria-pressed="${cueChanged}" data-cue-changed>Solo las que he cambiado <small>${changed.length}</small></button></div>
-${shown.length?`<div class="cue-tabs" role="tablist" aria-label="Momentos">${tabs}</div>
-<p class="gesture-note">Pasa el ratón por un gesto para verlo en tu avatar y tócalo para elegirlo en <b>${open.name}</b>. Se guarda al momento; todos están incluidos.</p>
-<div class="profile-items emote-items cue-cards" role="group" aria-label="Gestos para ${open.name}">${cards}</div>`:`<p class="wardrobe-empty">${empty}</p>`}
-<button type="button" class="duel-link celebrations-reset" data-reset-celebrations>Restablecer ${celebrationMode==='all'?'la selección general':'este modo'}</button>`;
+
+  // ---- Momentos. El icono es fijo: dice qué momento es y no cambia con el gesto. Los de responder son una diana con la flecha
+  // cada vez más lejos: [centro x, y, radio, punta x, y]. En «Ni de cerca» no hay flecha: está en el suelo.
+  const TARGET={clavada:[10,14,7,10,14],acierto:[10,14,7,12.8,11.2],cerca:[10,14,7,15,9],lejos:[8,16,5.4,14.6,9.4],fallo:[6.6,17.4,4,15.2,8.8],desastre:[4.8,19.2,2.6,15.8,8.2],ko:[12,9.4,6.2]};
+  const CUE_ICON={victory:'M4 8.5l4.3 3.6L12 5l3.7 7.1L20 8.5l-1.6 9.5H5.6zM6.5 21h11',draw:'M5 9h14M5 15h14',defeat:'M6 21V4M6 5c4-2 7 2 12 0v9c-5 2-8-2-12 0',
+    welcome:'M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-6h4v6',reward:'M4 11V9a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2M4 11h16v8H4zM10.5 11v3h3v-3'};
+  function cueIcon(id){
+    const [x,y,r,tipX,tipY]=TARGET[id]||[],ring=size=>`<circle cx="${x}" cy="${y}" r="${size}"/>`;
+    const draw=!r?`<path d="${CUE_ICON[id]}"/>`:ring(r)+(r>3?ring(r*.42):'')+(tipX?`<path class="cue-dart" d="M${tipX} ${tipY}l4.6-4.6M${tipX+4.6} ${tipY-4.6}v-2.2l1.9-1.9v2.2h2.2l-1.9 1.9z"/>`:'<path class="cue-dart" d="M4.5 20.5h12M16.5 20.5l1.6-1.6h2.4l-1.6 1.6 1.6 1.6h-2.4z"/>');
+    return `<span class="cue-icon" data-cue="${id}"><svg viewBox="0 0 24 24" aria-hidden="true">${draw}</svg></span>`;
   }
-  // La reacción que tendría un momento si se eligiera `value` (sin guardarlo): para ensayarla al pasar el ratón.
+  // Nombre y cuándo pasa, según el modo: Ascensión y Traza puntúan de otra manera.
+  const CUE_TEXT={
+    ascension:{clavada:['De cumbre','Respuesta de 100 puntos'],acierto:['Extraordinaria','Respuesta de 85 puntos'],cerca:['Rara','Respuesta de 60 puntos'],lejos:['Ingeniosa','Respuesta de 30 puntos'],fallo:['Conocida','Respuesta de 10 puntos'],ko:['Sin respuesta','Te quedas en 0 puntos']},
+    trends:{clavada:['','De 950 a 1.000 puntos'],acierto:['','De 800 a 949 puntos'],cerca:['','De 600 a 799 puntos'],lejos:['','De 350 a 599 puntos'],fallo:['','Menos de 350 puntos']}
+  };
+  function cueText(id,mode=celebrationMode){const cue=Celebrations.CUES.find(item=>item.id===id),[name,when]=CUE_TEXT[mode]?.[id]||[];return {name:name||cue.name,when:when||cue.when}}
+  const modeName=(mode=celebrationMode)=>Celebrations.MODES.find(([id])=>id===mode)[1];
+  // Lo elegido en un momento: un gesto, 'none' (sin gesto), 'default' (el del juego, en un modo) o '' (el del juego o, en un modo, el general).
+  function cueValue(cue,mode=celebrationMode){const value=mine()[mode]?.[cue]||'';return mode==='all'&&value==='default'?'':value}
+  // La reacción que tendría un momento si se eligiera `value`, sin guardarlo: para enseñarla y ensayarla.
   function cueReaction(cue,value){
-    const settings={...state.celebrations,[celebrationMode]:{...state.celebrations[celebrationMode]}};
+    const settings=mine();settings[celebrationMode]={...settings[celebrationMode]};
     if(value)settings[celebrationMode][cue]=value;else delete settings[celebrationMode][cue];
     return Celebrations.reaction(settings,celebrationMode,cue);
   }
-  function rehearse(value){
-    const actor=main.querySelector('.profile-figure .avatar-view');if(!actor)return;
-    actor._react=cueReaction(cueOpen,value);window.Avatar3D?.react?.(actor);
+  function setCue(mode,cue,value){
+    if(value)state.celebrations[mode][cue]=value;else delete state.celebrations[mode][cue];
+    state.celebrations=Celebrations.normalize(state.celebrations);save();
   }
-  function previewCelebration(cue){
-    previewCue=cue;
-    const actor=main.querySelector('.profile-figure .avatar-view');if(!actor)return;
-    actor._react=reaction(celebrationMode,cue);window.Avatar3D?.react?.(actor);
-    gestureSay('Vista previa · '+cueName(Celebrations.CUES.find(item=>item.id===cue)));
+  // El avatar del jugador haciendo un gesto (o quieto), en foto.
+  const gesturePhoto=(clip,current=look())=>Avatar.render(current,clip?Avatar.framing(emoteOf(clip)):{zoom:'stage'});
+
+  // Paso 1: los momentos, cada uno con el gesto que lleva. Con `placing`, tocar uno le pone ese gesto.
+  function cueRow(cue,current){
+    const {name,when}=cueText(cue.id),clip=reaction(celebrationMode,cue.id).clip,item=emoteOf(clip),rarity=item?Avatar.rarity(item):'comun';
+    const doing=item?.name||'Sin gesto',inherits=celebrationMode!=='all'&&!cueValue(cue.id),note=inherits&&cueValue(cue.id,'all')?'El general':item?GRADE_NAME[rarity]:'Se queda quieto';
+    return `<button type="button" class="cue-row" data-cue-open="${cue.id}" aria-label="${name}: ${when}. Tu avatar hace: ${doing} (${note}). ${placing?`Poner aquí «${emoteOf(placing).name}»`:'Cambiar'}">${cueIcon(cue.id)}<span class="cue-text"><b>${name}</b><small>${when}</small></span><svg class="cue-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></svg><span class="cue-gesture" data-rarity="${rarity}"><span class="cue-photo">${gesturePhoto(clip,current)}</span><b>${doing}</b><small>${note}</small></span></button>`;
   }
-  // Tras cambiar un gesto no se rehace la lista (el selector no pierde el foco): solo se ponen al día las cifras.
-  function syncGestureCounts(){
-    const counts=gestureCounts();
-    for(const id of GESTURES){const small=main.querySelector(`.wardrobe-slots [data-slot="${id}"] small`);if(small)small.textContent=counts[id]}
-    const chip=main.querySelector('button[data-cue-changed] small');if(chip)chip.textContent=main.querySelectorAll('.cue-tab.is-changed').length;
+  function cueList(current){
+    const cues=Celebrations.cuesOf(celebrationMode),changed=Object.keys(mine()[celebrationMode]||{}).some(id=>cueValue(id)&&cues.some(cue=>cue.id===id));
+    const cerca=!CUE_TEXT[celebrationMode]?'<small>Según lo cerca que te quedes de la respuesta.</small>':'';
+    const groups=Celebrations.GROUPS.map(([id,label,ids])=>[id,label,cues.filter(cue=>ids.includes(cue.id))]).filter(([,,list])=>list.length);
+    return groups.map(([id,label,list])=>`<h4 class="cue-group" id="cue-${id}">${label}${id==='resultados'?cerca:''}</h4><div class="cue-list" role="group" aria-labelledby="cue-${id}">${list.map(cue=>cueRow(cue,current)).join('')}</div>`).join('')
+      +(changed?`<button type="button" class="duel-link cue-reset" data-reset-celebrations>${resetting?'¿Seguro? Toca otra vez':celebrationMode==='all'?'Volver a los gestos de siempre':'Quitar los cambios de este modo'}</button>`:'');
   }
-  // Categoría Emotes: el catálogo de gestos en cartas. Tocar una carta lo enseña en el probador; la estrella lo añade a la
-  // rueda de emotes (favoritos, hasta WHEEL_MAX y en orden). Filtros: todos, favoritos o en uso; tipo; buscador.
+  // Paso 2: los gestos para el momento abierto. Delante, las opciones que no son un gesto del catálogo. En un modo, «El general» solo
+  // sale si se ha elegido uno para todos: si no, sería el mismo que el de siempre.
+  const general=()=>celebrationMode!=='all'&&!!cueValue(cueOpen,'all');
+  function specials(){return general()||cueValue(cueOpen)==='default'?['','default','none']:['','none']}
+  function specialCard(value,current=look()){
+    const on=cueValue(cueOpen)===value,clip=cueReaction(cueOpen,value).clip,doing=emoteOf(clip)?.name||'Sin gesto';
+    const [name,note]=value==='none'?['Sin gesto','Se queda quieto']:value===''&&specials().length>2?['El general',doing]:['El de siempre',doing];
+    return `<button type="button" class="profile-tile cue-special${on?' is-on':''}" data-cue-pick="${value}" data-rarity="comun" aria-pressed="${on}"><span class="tile-art">${gesturePhoto(clip,current)}</span>${on?'<span class="tile-badge" aria-hidden="true">✓</span>':''}<span class="tile-name">${name}<small>${note}</small></span><span class="tile-state${on?' on':''}">${on?'Puesto':'Gratis'}</span></button>`;
+  }
+  // La carta de un gesto en su sitio: con «Puesto» si es el del momento abierto o, en Emotes, con su estrella para la rueda.
   const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"/></svg>';
-  function emoteResults(){
-    const {EMOTES,KINDS,WHEEL_MAX}=Celebrations,kindName=Object.fromEntries(KINDS),uses=Celebrations.used(state.celebrations),words=plain(emoteQuery).split(/\s+/).filter(Boolean);
-    const found=EMOTES.filter(item=>(!emoteKind||item.kind===emoteKind)&&words.every(word=>plain(`${item.name} ${item.label} ${kindName[item.kind]}`).includes(word)));
-    // Los favoritos se enseñan en el orden de la rueda.
-    const favorites=state.emotes.map(id=>found.find(item=>item.id===id)).filter(Boolean);
-    const filters=[['todo','Todos',found],['favoritos','Favoritos',favorites],['uso','En uso',found.filter(item=>uses[item.id])]],shown=filters.find(([id])=>id===emoteShow)[2];
-    const narrowed=words.length||emoteKind;
-    const empty=narrowed&&!found.length?`No hay emotes${emoteKind?` de tipo ${kindName[emoteKind].toLowerCase()}`:''}${words.length?` con «${emoteQuery.trim().replace(/[<>&"]/g,'')}»`:''}.`:emoteShow==='favoritos'?'Aún no tienes favoritos aquí: toca la estrella de un emote para añadirlo a tu rueda.':'Ninguno de estos emotes sale ahora en tus celebraciones.';
-    const card=item=>{
-      const at=state.emotes.indexOf(item.id),fav=at>=0,n=uses[item.id]||0;
-      const status=fav?`<span class="tile-state on">Rueda · ${at+1}</span>`:n?'<span class="tile-state">En uso</span>':'<span class="tile-state">Ver gesto</span>';
-      const move=emoteShow==='favoritos'?`<span class="emote-move"><button type="button" data-emote-move="${item.id}:-1" aria-label="Mover «${item.name}» antes en la rueda"${at<=0?' disabled':''}>‹</button><button type="button" data-emote-move="${item.id}:1" aria-label="Mover «${item.name}» después en la rueda"${at===state.emotes.length-1?' disabled':''}>›</button></span>`:'';
-      return `<div class="profile-tile emote-tile${fav?' is-on':''}${emotePlaying===item.id?' is-trying':''}" data-kind="${item.kind}" role="group" aria-label="${item.name}"><button type="button" class="emote-play" data-emote-preview="${item.id}" aria-label="Ver «${item.name}» en tu avatar. ${kindName[item.kind]}${n?`, en uso en ${n} ${n===1?'celebración':'celebraciones'}`:''}"><span class="tile-art"><span class="emote-icon" aria-hidden="true">${item.icon}</span><span class="tile-rarity">${kindName[item.kind]}</span></span><span class="tile-name">${item.name}</span>${status}</button><button type="button" class="emote-star" data-emote-fav="${item.id}" aria-pressed="${fav}" aria-label="${fav?`Quitar «${item.name}» de tu rueda de emotes`:`Añadir «${item.name}» a tu rueda de emotes`}" title="${fav?'Quitar de tu rueda':'Añadir a tu rueda'}">${STAR}</button>${move}</div>`;
-    };
-    return `<div class="wardrobe-filter gesture-filter" role="group" aria-label="Qué emotes ver">${filters.map(([id,label,list])=>`<button type="button" aria-pressed="${id===emoteShow}" data-emote-show="${id}">${label} <small>${list.length}</small></button>`).join('')}</div>
-<p class="gesture-note">Toca un emote para verlo en tu avatar. Marca con la estrella hasta ${WHEEL_MAX} favoritos: forman tu rueda de emotes, en ese orden. ${state.emotes.length?`<b>${state.emotes.length} de ${WHEEL_MAX}</b>`:'Sin favoritos, tu rueda es la de siempre.'}</p>
-<div class="profile-items emote-items">${shown.length?shown.map(card).join(''):`<p class="wardrobe-empty">${empty}</p>`}</div>`;
+  function gestureCard(item,current=look()){
+    if(slot==='celebraciones')return tile(item,current,{worn:cueValue(cueOpen)===item.id});
+    const at=wheelIds().indexOf(item.id),card=tile(item,current,{worn:false,badge:at>=0?`Rueda · ${at+1}`:''});if(!owns(item))return card;
+    return `<div class="emote-cell">${card}<button type="button" class="emote-star" data-emote-fav="${item.id}" aria-pressed="${at>=0}" aria-label="${at>=0?`Quitar «${item.name}» de tu rueda`:`Añadir «${item.name}» a tu rueda`}" title="${at>=0?'Quitar de tu rueda':'Añadir a tu rueda'}">${STAR}</button></div>`;
   }
-  function previewEmote(id){
-    const item=emoteOf(id),actor=main.querySelector('.profile-figure .avatar-view');if(!item||!actor)return;
-    emotePlaying=id;actor._react={clip:id,mood:'',then:item.rest==='ko'?'ko':'',repeat:''};window.Avatar3D?.react?.(actor);
-    for(const tile of main.querySelectorAll('.emote-tile'))tile.classList.toggle('is-trying',tile.querySelector('[data-emote-preview]').dataset.emotePreview===id);
-    gestureSay('Vista previa · '+item.name);
+  // Lo que va encima del buscador: en Celebraciones, para qué modo se elige o el momento abierto; en Emotes, la rueda.
+  function gestureHead(current=look()){
+    if(slot==='emotes')return wheelBox(current);
+    if(!cueOpen){
+      const own=id=>Celebrations.cuesOf(id).filter(cue=>cueValue(cue.id,id)).length;
+      const modes=Celebrations.MODES.map(([id,name])=>{const n=id==='all'?0:own(id);return `<option value="${id}"${id===celebrationMode?' selected':''}>${name}${n?` · ${n} ${n===1?'cambio':'cambios'}`:''}</option>`}).join('');
+      return `<div class="cue-intro"><div><h3>${placing?`¿Cuándo haces «${emoteOf(placing).name}»?`:'¿Cuándo?'}</h3><p>${placing?'Toca un momento y queda puesto. <button type="button" class="duel-link" data-place-cancel>Cancelar</button>':'Toca un momento y elige qué hace tu avatar.'}</p></div><label class="cue-mode">Vale para:<select class="wardrobe-grade" data-celebration-mode>${modes}</select></label></div>`;
+    }
+    const {name,when}=cueText(cueOpen),clip=reaction(celebrationMode,cueOpen).clip;
+    return `<button type="button" class="cue-back" data-cue-back aria-label="Volver a los momentos" title="Volver a los momentos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6.5L5.5 12l5.5 5.5"/></svg></button>${cueIcon(cueOpen)}<p class="cue-text"><b>${name}</b><small>${when}${celebrationMode==='all'?'':` · Solo en ${modeName()}`}</small><small>Puesto: <b>${emoteOf(clip)?.name||'Sin gesto'}</b></small></p>`;
   }
-  // La rueda ha cambiado: se guarda (y viaja a la cuenta con el progreso) y se avisa al Lobby y al Salón.
-  const emoteWheel=()=>Celebrations.wheel(state.emotes);
-  const wheelChanged=()=>document.dispatchEvent(new CustomEvent('faraday:emotes',{detail:{wheel:emoteWheel()}}));
-  function setWheel(list,focus,note){
-    state.emotes=Celebrations.favorites(list);save();wheelChanged();redrawResults();syncGestureCounts();
-    if(!refocus(focus))refocus(`[data-emote-show="${emoteShow}"]`);
+  const redrawHead=()=>{const head=main.querySelector('.gesture-head');if(head)head.innerHTML=gestureHead()};
+  // Cambia solo las cartas indicadas (gestos o las opciones de delante), sin rehacer la lista.
+  function repaint(ids){
+    for(const id of new Set(ids)){
+      const item=emoteOf(id),node=main.querySelector(item?`.wardrobe-results [data-item="emote:${id}"]`:`[data-cue-pick="${id}"]`);if(!node)continue;
+      const cell=node.closest('.emote-cell')||node,held=cell.contains(document.activeElement)?focusKey(document.activeElement):'';
+      cell.outerHTML=item?gestureCard(item):specialCard(id);if(held)refocus(held);
+    }
+  }
+  // Rehace la parte del armario sin tocar la ficha: el avatar grande no se corta al pasar de los momentos a los gestos.
+  function redrawSide(){
+    const box=main.querySelector('.wardrobe');if(!box){draw();return}
+    box.outerHTML=wardrobe(look());centreSlot();paintTry();
+  }
+  function openCue(id){
+    cueScroll=layout.scrollTop;cueOpen=lastCue=id;trying=null;show='todo';kind='';grade='';query='';
+    redrawSide();refocus('[data-cue-back]');actNow();
+    // La cabecera del momento, en su sitio fijo: las cartas empiezan justo debajo.
+    const head=main.querySelector('.gesture-head');layout.scrollTop=0;
+    const top=Math.max(0,head.getBoundingClientRect().top-layout.getBoundingClientRect().top-(parseFloat(getComputedStyle(head).top)||0));
+    layout.scrollTop=matchMedia('(max-width:760px)').matches?top:Math.min(top,cueScroll);
+  }
+  function closeCue(){const id=cueOpen;cueOpen='';trying=null;redrawSide();layout.scrollTop=cueScroll;refocus(`[data-cue-open="${id}"]`)}
+  // Elige lo que se hace en el momento abierto.
+  function pickCue(value){
+    const before=cueValue(cueOpen);trying=null;rehearsing='';setCue(celebrationMode,cueOpen,value);
+    repaint([before,value]);markTrying();paintTry();redrawHead();act(reaction(celebrationMode,cueOpen));
+    gestureSay(`Guardado en «${cueText(cueOpen).name}»: ${emoteOf(value)?.name||(value==='none'?'sin gesto':value===''&&general()?'el general':'el de siempre')}.`);
+  }
+  // Pone un gesto que se trae de fuera en el momento tocado.
+  function placeCue(id){
+    const item=emoteOf(placing),{name}=cueText(id);placing='';lastCue=id;setCue(celebrationMode,id,item.id);
+    redrawHead();redrawResults();refocus(`[data-cue-open="${id}"]`);actNow();showToast(`«${item.name}», puesto en «${name}».`);
+  }
+  const markTrying=()=>{for(const node of main.querySelectorAll('.wardrobe-results [data-item]'))node.classList.toggle('is-trying',!!trying&&node.dataset.item===trying.slot+':'+trying.id)};
+
+  // ---- Emotes. «Tu rueda»: sus gestos en orden; al tocar uno salen los botones para moverlo o quitarlo.
+  // La rueda cuenta con los gestos conseguidos, en el orden en que llegaron (los de nivel y los de siempre, primero).
+  const emoteWheel=()=>{
+    const won=Celebrations.EMOTES.filter(item=>(item.price>0||Avatar.earned(item))&&owns(item)).map(item=>[state.owned.indexOf('emote:'+item.id),item.id]).sort(([a],[b])=>a-b);
+    return Celebrations.wheel(state.emotes.filter(id=>owns(emoteOf(id))),won.map(([,id])=>id));
+  };
+  const wheelIds=()=>emoteWheel().map(({id})=>id);
+  // Se avisa al Lobby y al Salón cuando cambia, sea por la estrella o porque hay un gesto más o uno menos.
+  let wheelTold='';
+  function wheelChanged(){const wheel=emoteWheel(),now=JSON.stringify(wheel);if(now===wheelTold)return;wheelTold=now;document.dispatchEvent(new CustomEvent('faraday:emotes',{detail:{wheel}}))}
+  function wheelBox(current){
+    const ids=wheelIds(),max=Celebrations.WHEEL_MAX,at=ids.indexOf(wheelPick),picked=emoteOf(ids[at]);
+    const places=Array.from({length:max},(_,i)=>{
+      const item=emoteOf(ids[i]);if(!item)return `<li class="wheel-empty" aria-hidden="true"><span class="cue-photo">${i+1}</span></li>`;
+      return `<li><button type="button" data-wheel-pick="${item.id}" aria-pressed="${i===at}" aria-label="Puesto ${i+1}: ${item.name}"><span class="cue-photo">${gesturePhoto(item.id,current)}<i>${i+1}</i></span><span>${item.label}</span></button></li>`;
+    }).join('');
+    const move=(step,label,path)=>`<button type="button" data-wheel-move="${step}" aria-label="${label}"${ids[at+step]===undefined?' disabled':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg></button>`;
+    return `<section class="wheel" aria-labelledby="wheel-title"><h3 id="wheel-title">Tu rueda <small>${ids.length} de ${max}</small></h3><p>Los gestos que puedes hacer en el Salón, en este orden.</p><ol class="wheel-places">${places}</ol>
+<div class="wheel-bar">${picked?`<b>${picked.name}</b>${move(-1,'Mover antes','M14.5 6L8.5 12l6 6')}${move(1,'Mover después','M9.5 6l6 6-6 6')}<button type="button" data-emote-fav="${picked.id}">Quitar</button>`:`<p>Toca uno para moverlo o quitarlo. Con la estrella de cada carta añades ${ids.length<max?'más':'otros'}.</p>`}</div></section>`;
+  }
+  // Guarda la rueda y repinta lo justo: la propia rueda y las cartas que han cambiado de puesto.
+  function setWheel(list,note,focus){
+    const before=wheelIds();state.emotes=Celebrations.favorites(list);save();wheelChanged();const after=wheelIds();
+    repaint([...before,...after].filter(id=>before.indexOf(id)!==after.indexOf(id)));
+    const inHead=main.querySelector('.gesture-head')?.contains(document.activeElement);redrawHead();
+    if(inHead&&!refocus(focus))refocus('[data-wheel-pick]');
     gestureSay(note);
+  }
+  // Añade a la rueda o quita de ella. Devuelve si lo ha hecho.
+  function toggleWheel(id){
+    const item=emoteOf(id),ids=wheelIds(),on=ids.includes(id),max=Celebrations.WHEEL_MAX;if(!item||!owns(item))return false;
+    if(!on&&ids.length>=max){showToast(`Tu rueda ya tiene ${max} gestos: quita uno para añadir otro.`);return false}
+    if(on&&wheelPick===id)wheelPick='';
+    const next=on?ids.filter(one=>one!==id):[...ids,id];
+    setWheel(next,on?next.length?`«${item.name}» ya no está en tu rueda.`:'Vuelve la rueda de serie.':`«${item.name}», en el puesto ${next.length} de tu rueda.`,'[data-wheel-pick]');
+    if(!on)act(id);return true;
+  }
+
+  // ---- Tocar la carta de un gesto. Si se tiene: en Celebraciones queda puesto, en Emotes lo hace el avatar y en «Todo» se
+  // pregunta dónde usarlo. Si no se tiene, se prueba, con lo que falta para conseguirlo.
+  function tapGesture(item){
+    const own=owns(item);
+    if(!GESTURES.includes(slot)){using=own&&using!==item?item:null;trying=!own&&trying!==item?item:null;draw();return}
+    if(own&&slot==='celebraciones'){pickCue(item.id);return}
+    trying=own||trying===item?null:item;rehearsing='';markTrying();paintTry();
+    if(trying||own)act(item.id);else actNow();
+    gestureSay(own?`Vista previa: ${item.name}.`:trying?`Probando ${item.name}.`:'');
+  }
+  // Un gesto recién comprado queda en uso donde se estaba mirando. Devuelve lo que se le cuenta al jugador.
+  function settle(item,{part,mode,cue}){
+    if(part==='celebraciones'&&cue){setCue(mode,cue,item.id);return `Puesto en «${cueText(cue,mode).name}».`}
+    if(state.emotes.length&&wheelIds().length<Celebrations.WHEEL_MAX)state.emotes=Celebrations.favorites([...wheelIds(),item.id]);
+    const at=wheelIds().indexOf(item.id);if(part!=='emotes')using=item;
+    return at>=0?`Está en tu rueda, en el puesto ${at+1}.`:'Tu rueda está llena: quita uno para añadirlo.';
   }
   // swapping = la misión que se está a punto de cambiar (pide confirmar); shield = la oferta de proteger la racha que
   // da el servidor a quien tiene cuenta ({days}); shieldTold = ya se avisó en esta visita.
@@ -424,10 +499,11 @@ ${shown.length?`<div class="cue-tabs" role="tablist" aria-label="Momentos">${tab
   }
   const shieldNote=days=>`Ayer no jugaste: tu racha de ${days} días está a punto de perderse. Puedes protegerla en tu perfil.`;
   // Cada pieza se enseña sobre el muñeco por defecto, con el encuadre que mejor la muestra.
-  const ZOOM={costume:'stage',top:'torso',neck:'torso',bottom:'legs',shoes:'shoes'},RARITY={especial:'Especial',rara:'Rara',epica:'Épica',legendaria:'Legendaria',nivel:'Exclusiva'},SLOT_NAME=Object.fromEntries(Avatar.SLOTS);
+  const RARITY={especial:'Especial',rara:'Rara',epica:'Épica',legendaria:'Legendaria',nivel:'Exclusiva'},SLOT_NAME={...Object.fromEntries(Avatar.SLOTS),emote:'Gesto'};
   // Iconos de línea de cada parte del avatar, para las pestañas del probador.
   const SLOT_ICON={
     costume:'M12 3.5 14 8l4.5.6-3.3 3.2.8 4.7-4-2.2-4 2.2.8-4.7L5.5 8.6 10 8zM6 19.5h12',
+    outfit:'M8.5 3.5 4.5 6v14.5h15V6l-4-2.5L12 9.5zM12 9.5v11M8.3 7.6l-1.8 3 2 .7M15.7 7.6l1.8 3-2 .7',
     top:'M8.5 4 4 6.5l1.8 4 2.2-1V20h8V9.5l2.2 1 1.8-4L15.5 4c-.5 1.6-1.9 2.6-3.5 2.6S9 5.6 8.5 4z',
     bottom:'M7 3.5h10l1 17h-4.2L12 10l-1.8 10.5H6zM7 7h10',
     shoes:'M3 17.5V12c0-2 .8-4 2.3-4l3 3.2c1.8 1.2 5 2 8.7 2.3 2.3.2 4 1.3 4 3.2v.8zM3 17.5h18',
@@ -446,7 +522,7 @@ ${shown.length?`<div class="cue-tabs" role="tablist" aria-label="Momentos">${tab
   const byGrade=list=>list.map((item,i)=>[item,i]).sort(([a,i],[b,j])=>gradeOf(a)-gradeOf(b)||(a.edition?.price??a.price??0)-(b.edition?.price??b.price??0)||i-j).map(([item])=>item);
   // Buscador: sin mayúsculas ni tildes; busca en el nombre, la parte del avatar y la rareza.
   const plain=text=>String(text||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
-  const matches=(item,words)=>{const text=plain(`${item.name} ${SLOT_NAME[item.slot]||''} ${GRADE_NAME[Avatar.rarity(item)]||''}`);return words.every(word=>text.includes(word))};
+  const matches=(item,words)=>{const text=plain(`${item.name} ${SLOT_NAME[item.slot]||''} ${item.slot==='emote'?`${item.label||''} ${kindName(item.kind)}`:''} ${GRADE_NAME[Avatar.rarity(item)]||''}`);return words.every(word=>text.includes(word))};
   SLOT_ICON.todo='M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z';
   // Las dos categorías de gestos: una copa y un bocadillo que sonríe.
   SLOT_ICON.celebraciones='M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4';
@@ -459,13 +535,15 @@ ${shown.length?`<div class="cue-tabs" role="tablist" aria-label="Momentos">${tab
     const extra=state.owned.map(key=>{const [itemSlot,id]=String(key).split(':');return itemSlot===part&&id&&id.includes('--')?Avatar.find(itemSlot,id):null}).filter(item=>item&&(!item.for||item.for===body));
     return [...Avatar.pieces(part,body),...extra];
   }
-  // Ponerse una pieza. Una skin completa (decisión 0112) tapa todo lo demás, así que ponerse cualquier otra cosa la quita.
-  const wear=(base,part,id)=>({...base,...(part==='costume'?{}:{costume:''}),[part]:id});
-  function tile(item,current){
-    const own=owns(item),worn=current[item.slot]===item.id,zoom=ZOOM[item.slot]||'',rarity=Avatar.rarity(item);
+  // worn = se marca como puesta; badge = lo que dice abajo en vez de «Tuya». Los gestos los hace el avatar del jugador, con su ropa.
+  const {wear}=Avatar;
+  // Lo que tapa una skin o un traje no está puesto, aunque se recuerde para cuando se quiten.
+  const isWorn=(item,current)=>current[item.slot]===item.id&&(item.slot==='costume'||!current.costume)&&!(current.outfit&&['top','bottom','shoes'].includes(item.slot));
+  function tile(item,current,{worn=isWorn(item,current),badge=''}={}){
+    const own=owns(item),rarity=Avatar.rarity(item);
     const gate=own||item.edition?'':item.plus?'Suscripción':item.level?`Nivel ${item.level}`:item.casi?`${item.casi} «Casi casi»`:item.rango?`Rango ${rankName(item.rango)}`:item.medalla?Medals.label(item.medalla):item.circuito?(item.circuito==='bienvenida'?'Invitados':item.circuito===1?'1 amigo':item.circuito+' amigos'):'';
-    const status=worn?'<span class="tile-state on">Puesto</span>':own?`<span class="tile-state">${item.edition?`N.º ${serialOf(item)} de ${item.edition.total}`:'Tuya'}</span>`:item.edition?`<span class="tile-state price">Edición · ${coins(item.edition.price)}</span>`:gate?`<span class="tile-state lock">${LOCK}${gate}</span>`:`<span class="tile-state price">${coins(item.price)}</span>`;
-    return `<button type="button" class="profile-tile${worn?' is-on':''}${trying===item?' is-trying':''}${own?'':' is-locked'}${gate?' is-gated':''}" data-item="${item.slot}:${item.id}" data-rarity="${rarity}"${item.finish?` data-finish="${item.finish}"`:''} aria-pressed="${worn}"><span class="tile-art">${Avatar.render(Avatar.preview(item,current.body),{bust:!zoom,zoom})}</span>${item.finish?`<span class="tile-rarity">${Avatar.FINISHES[item.finish].label}</span>`:RARITY[rarity]?`<span class="tile-rarity">${RARITY[rarity]}</span>`:''}${item.edition?'<span class="tile-trade">De colección</span>':''}${worn?'<span class="tile-badge" aria-hidden="true">✓</span>':''}<span class="tile-name">${item.name}</span>${status}</button>`;
+    const status=worn||badge?`<span class="tile-state on">${badge||'Puesto'}</span>`:own?`<span class="tile-state">${item.edition?`N.º ${serialOf(item)} de ${item.edition.total}`:item.slot==='emote'?'Tuyo':'Tuya'}</span>`:item.edition?`<span class="tile-state price">${coins(item.edition.price)}</span>`:gate?`<span class="tile-state lock">${LOCK}${gate}</span>`:`<span class="tile-state price">${coins(item.price)}</span>`;
+    return `<button type="button" class="profile-tile${worn?' is-on':''}${trying===item?' is-trying':''}${own?'':' is-locked'}${gate?' is-gated':''}" data-item="${item.slot}:${item.id}" data-rarity="${rarity}"${item.finish?` data-finish="${item.finish}"`:''} aria-pressed="${worn}"><span class="tile-art">${Avatar.render(item.slot==='emote'?current:Avatar.preview(item,current.body),Avatar.framing(item))}</span>${item.finish?`<span class="tile-rarity">${Avatar.FINISHES[item.finish].label}</span>`:RARITY[rarity]?`<span class="tile-rarity">${RARITY[rarity]}</span>`:''}${item.edition?'<span class="tile-trade">De colección</span>':''}${worn?'<span class="tile-badge" aria-hidden="true">✓</span>':''}<span class="tile-name">${item.name}</span>${status}</button>`;
   }
   // Lo que se dice de una edición de colección al probarla, y el botón de compra si se puede (decisión 0067).
   // editionInfo = {edición: {left}} que da el servidor al abrir el perfil.
@@ -473,48 +551,65 @@ ${shown.length?`<div class="cue-tabs" role="tablist" aria-label="Momentos">${tab
   function editionTry(item,missing){
     const edition=item.edition,left=editionInfo[edition.id]?.left;
     const note=`<p class="profile-try-note">Edición de colección n.º ${edition.n}: ${int(edition.total)} unidades numeradas, una por cuenta.${Number.isInteger(left)?(left>0?` Quedan ${int(left)}.`:' Está agotada.'):''} Se puede comprar y vender en el mercado.</p><button type="button" class="game-secondary" data-open-market="${edition.id}">Ver en el mercado</button>`;
-    if(!linked)return note+'<p class="profile-try-note">Las ediciones se compran con cuenta: entra para conseguir la tuya.</p>';
+    if(!linked)return note+'<p class="profile-try-note">Se compra con cuenta: entra para conseguir la tuya.</p>';
     if(left===0)return note;
     if(levelOf(state.xp)<edition.level)return note+`<p class="profile-try-note">Se compra desde el nivel ${edition.level}.</p>`;
     return note+`<button type="button" class="game-primary" data-buy-edition${missing>0?' disabled':''}>${missing>0?`Te faltan ${coins(missing)}`:`Comprar · ${coins(edition.price)}`}</button>`;
   }
   async function syncEditions(){
     if(!linked)return;
-    try{const {editions}=await cloud('ediciones');editionInfo=Object.fromEntries(editions.map(one=>[one.id,one]));if(!shell.hidden)refresh()}catch{}
+    try{const {editions}=await cloud('ediciones');editionInfo=Object.fromEntries(editions.map(one=>[one.id,one]));if(!shell.hidden)refresh(true)}catch{}
   }
-  // Pestaña Armario: colección, cuerpo, categorías (las partes del avatar con lo que tienes de cada una y, al final,
-  // Celebraciones y Emotes), los filtros de la categoría elegida y sus cartas o filas.
+  // Categoría Armario: las categorías (las partes del avatar con lo que tienes de cada una y, al final, Celebraciones y Emotes), la
+  // entrada al mercado, la colección y el cuerpo, los filtros de la categoría elegida y sus cartas.
   function wardrobe(current){
-    const all=Avatar.SLOTS.flatMap(([id])=>piecesOf(id,current.body)),have=all.filter(owns).length,countOf=list=>`${list.filter(owns).length}/${list.length}`,counts=gestureCounts();
-    const tabs=[['todo','Todo',countOf(all)],...Avatar.SLOTS.map(([id,label])=>[id,label,countOf(piecesOf(id,current.body))]),...GESTURES.map(id=>[id,GESTURE_NAME[id],counts[id]])];
-    const search=(value,placeholder,label)=>`<label class="wardrobe-search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 1 0 0-13zM15.5 15.5 20 20"/></svg><input type="search" data-search value="${value.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" placeholder="${placeholder}" aria-label="${label}" autocomplete="off" enterkeyhint="search"></label>`;
+    const gestures=GESTURES.includes(slot),emotes=piecesOf('emote',current.body),all=everything(current),have=all.filter(owns).length,countOf=list=>`${list.filter(item=>item.id&&owns(item)).length}/${list.filter(item=>item.id).length}`;
+    const tabs=[['todo','Todo',countOf(all)],...Avatar.SLOTS.map(([id,label])=>[id,label,countOf(piecesOf(id,current.body))]),...GESTURES.map(id=>[id,GESTURE_NAME[id],countOf(emotes)])];
     const option=(id,label,chosen)=>`<option value="${id}"${id===chosen?' selected':''}>${label}</option>`;
-    const tools=slot==='celebraciones'?search(cueQuery,'Buscar momento o gesto','Buscar celebraciones')+`<select class="wardrobe-grade" data-celebration-mode aria-label="Dónde se aplica">${Celebrations.MODES.map(([id,name])=>option(id,name,celebrationMode)).join('')}</select>`
-      :slot==='emotes'?search(emoteQuery,'Buscar en emotes','Buscar emotes')+`<select class="wardrobe-grade" data-emote-kind aria-label="Tipo de emote"><option value="">Tipo: todos</option>${Celebrations.KINDS.map(([id,name])=>option(id,name,emoteKind)).join('')}</select>`
-      :search(query,`Buscar ${slot==='todo'?'en todo el armario':'en '+(SLOT_NAME[slot]||'').toLowerCase()}`,'Buscar piezas')+`<select class="wardrobe-grade" data-grade aria-label="Rareza"><option value="">Rareza: todas</option>${GRADES.map(id=>option(id,GRADE_NAME[id],grade)).join('')}</select>`;
-    return `<div class="wardrobe-head"><div class="wardrobe-collection"><p><b>Colección</b><span>${have} / ${all.length}</span></p><div class="mission-bar" role="img" aria-label="Tienes ${have} de ${all.length} piezas"><i style="--m:${have/all.length}"></i></div></div><div class="profile-body" role="group" aria-label="Cuerpo del avatar">${Avatar.BODIES.map(([id,label])=>`<button type="button" aria-pressed="${id===current.body}" data-body="${id}">${label}</button>`).join('')}</div></div>
-<div class="profile-slots wardrobe-slots" role="tablist" aria-label="Categorías del armario">${tabs.map(([id,label,count])=>`<button type="button" role="tab" aria-selected="${id===slot}" data-slot="${id}">${slotIcon(id)}<span>${label}</span><small>${count}</small></button>`).join('')}</div>
-<div class="wardrobe-tools">${tools}</div>
-<div class="wardrobe-results">${wardrobeResults(current,all)}</div>${GESTURES.includes(slot)?'<p class="celebration-status" role="status" aria-live="polite"></p>':''}`;
+    const hint=gestures?'Buscar gesto':'Buscar';
+    // El primer paso de Celebraciones es una lista de doce momentos: ni buscador ni filtros.
+    const tools=slot==='celebraciones'&&!cueOpen?'':`<div class="wardrobe-tools"><label class="wardrobe-search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 1 0 0-13zM15.5 15.5 20 20"/></svg><input type="search" data-search value="${query.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" placeholder="${hint}" aria-label="${gestures?'Buscar gestos':'Buscar piezas'}" autocomplete="off" enterkeyhint="search"></label>${gestures?`<select class="wardrobe-grade" data-kind aria-label="Tipo de gesto"><option value="">Tipo</option>${Celebrations.KINDS.map(([id,name])=>option(id,name,kind)).join('')}</select>`:''}<select class="wardrobe-grade" data-grade aria-label="Rareza"><option value="">Rareza</option>${GRADES.map(id=>option(id,GRADE_NAME[id],grade)).join('')}</select></div>`;
+    return `<div class="wardrobe">${cueOpen&&slot==='celebraciones'?'':`<div class="profile-slots wardrobe-slots" role="tablist" aria-label="Categorías del armario">${tabs.map(([id,label,count])=>`<button type="button" role="tab" aria-selected="${id===slot}" tabindex="${id===slot?0:-1}" data-slot="${id}">${slotIcon(id)}<span>${label}</span><small>${count}</small></button>`).join('')}</div>`}
+${gestures?`<div class="gesture-head${slot==='celebraciones'&&cueOpen?' cue-head':''}">${gestureHead(current)}</div>`:`${marketDoor()}<div class="wardrobe-head"><div class="wardrobe-collection"><p><b>Colección</b><span>${have} / ${all.length}</span></p><div class="mission-bar" role="img" aria-label="Tienes ${have} de ${all.length} piezas"><i style="--m:${have/all.length}"></i></div></div><div class="profile-body" role="group" aria-label="Cuerpo del avatar">${Avatar.BODIES.map(([id,label])=>`<button type="button" aria-pressed="${id===current.body}" data-body="${id}">${label}</button>`).join('')}</div></div>`}
+${tools}
+<div class="wardrobe-results">${wardrobeResults(current,all)}</div>${gestures?'<p class="sr-only gesture-status" role="status" aria-live="polite"></p>':''}</div>`;
   }
+  // Todo lo que se puede tener con este cuerpo, gestos incluidos. «Nada» y «Ninguno» (sin id) no son piezas: solo salen en su categoría.
+  const everything=current=>[...Avatar.SLOTS.map(([id])=>id),'emote'].flatMap(id=>piecesOf(id,current.body)).filter(item=>item.id);
   // Filtro (todas, tuyas, por conseguir) y cartas: se rehace solo esta parte al escribir en el buscador, para no perder el foco.
   function wardrobeResults(current,all){
-    if(slot==='celebraciones')return celebrationResults();
-    if(slot==='emotes')return emoteResults();
-    const words=plain(query).split(/\s+/).filter(Boolean);
-    const pieces=byGrade((slot==='todo'?all:piecesOf(slot,current.body)).filter(item=>(!grade||Avatar.rarity(item)===grade)&&matches(item,words)));
-    const filters=[['todo','Todo',pieces],['tuyo','Tuyas',pieces.filter(owns)],['tienda','Por conseguir',pieces.filter(item=>!owns(item))]],shown=filters.find(([id])=>id===show)[2];
-    const narrowed=words.length||grade,wider=slot!=='todo'&&narrowed?'<button type="button" class="duel-link" data-slot="todo">Buscar en todo el armario</button>':'';
-    const empty=narrowed&&!pieces.length?`No hay piezas${grade?` de rareza ${GRADE_NAME[grade].toLowerCase()}`:''}${words.length?` con «${query.trim().replace(/[<>&"]/g,'')}»`:''} ${slot==='todo'?'en el armario':`en ${(SLOT_NAME[slot]||'').toLowerCase()}`}.${wider?'<br>'+wider:''}`:show==='tuyo'?'Aún no tienes piezas de este tipo: pruébate las de la tienda.':'¡Ya las tienes todas!';
-    return `<div class="wardrobe-filter" role="group" aria-label="Qué piezas ver">${filters.map(([id,label,list])=>`<button type="button" aria-pressed="${id===show}" data-show="${id}">${label} <small>${list.length}</small></button>`).join('')}</div>
-<div class="profile-items">${shown.length?shown.map(item=>tile(item,current)).join(''):`<p class="wardrobe-empty">${empty}</p>`}</div>`;
+    if(slot==='celebraciones'&&!cueOpen)return cueList(current);
+    const gestures=GESTURES.includes(slot),words=plain(query).split(/\s+/).filter(Boolean);
+    const pieces=byGrade((slot==='todo'?all:piecesOf(gestures?'emote':slot,current.body)).filter(item=>(!grade||Avatar.rarity(item)===grade)&&(!gestures||!kind||item.kind===kind)&&matches(item,words)));
+    const filters=[['todo',gestures?'Todos':'Todo',pieces],['tuyo',gestures?'Tuyos':'Tuyas',pieces.some(item=>item.id&&owns(item))?pieces.filter(owns):[]],['tienda','Por conseguir',pieces.filter(item=>!owns(item))]],shown=filters.find(([id])=>id===show)[2];
+    const narrowed=words.length||grade||(gestures&&kind),wider=slot!=='todo'&&narrowed&&!gestures?'<button type="button" class="duel-link" data-slot="todo">Buscar en todo el armario</button>':'';
+    const what=gestures?'gestos':'piezas',where=gestures?'':slot==='todo'?' en el armario':` en ${(SLOT_NAME[slot]||'').toLowerCase()}`;
+    const empty=narrowed&&!pieces.length?`No hay ${what}${gestures&&kind?` de tipo ${kindName(kind).toLowerCase()}`:''}${grade?` de rareza ${GRADE_NAME[grade].toLowerCase()}`:''}${words.length?` con «${query.trim().replace(/[<>&"]/g,'')}»`:''}${where}.${wider?'<br>'+wider:''}`:show==='tuyo'?gestures?'Aún no tienes ninguno de estos: pruébalos en «Por conseguir».':'Aún no tienes piezas de este tipo: pruébate las de la tienda.':gestures?'¡Ya los tienes todos!':'¡Ya las tienes todas!';
+    const first=gestures&&slot==='celebraciones'&&!narrowed&&show!=='tienda'?specials().map(value=>specialCard(value,current)).join(''):'';
+    // «Todo» son más de quinientas cartas: van las primeras, y dealRest reparte las demás en los fotogramas siguientes. Con la lista
+    // ya bajada van todas, para que no se mueva de sitio.
+    const make=item=>gestures?gestureCard(item,current):tile(item,current),cut=shown.length>150&&layout.scrollTop<400?60:shown.length;
+    left=shown.slice(cut).map(item=>()=>make(item));
+    const cards=first+shown.slice(0,cut).map(make).join('');
+    return `<div class="wardrobe-filter" role="group" aria-label="Qué ${what} ver">${filters.map(([id,label,list])=>`<button type="button" aria-pressed="${id===show}" data-show="${id}">${label} <small>${list.filter(item=>item.id).length}</small></button>`).join('')}</div>
+<div class="profile-items"${gestures&&cueOpen?` role="group" aria-label="Gestos para «${cueText(cueOpen).name}»"`:''}>${cards||`<p class="wardrobe-empty">${empty}</p>`}</div>`;
+  }
+  let left=[],dealing=0;
+  function dealRest(){
+    cancelAnimationFrame(dealing);dealing=0;if(!left.length)return;
+    dealing=requestAnimationFrame(()=>{
+      const list=main.querySelector('.profile-items');if(!list){left=[];return}
+      list.insertAdjacentHTML('beforeend',left.splice(0,60).map(make=>make()).join(''));dealRest();
+    });
   }
   function redrawResults(){
     const box=main.querySelector('.wardrobe-results');if(!box){draw();return}
-    // La barra de momentos de Celebraciones conserva por dónde iba al rehacerse.
-    const cueScroll=box.querySelector('.cue-tabs')?.scrollLeft||0;
-    const current=look();box.innerHTML=wardrobeResults(current,GESTURES.includes(slot)?[]:Avatar.SLOTS.flatMap(([id])=>piecesOf(id,current.body)));
-    const tabs=box.querySelector('.cue-tabs');if(tabs)tabs.scrollLeft=cueScroll;
+    const current=look();box.innerHTML=wardrobeResults(current,everything(current));dealRest();markTrying();
+  }
+  // Las categorías enseñan siempre la elegida: al llegar a una que queda fuera, la barra se desliza hasta ella.
+  function centreSlot(){
+    const bar=main.querySelector('.wardrobe-slots'),chosen=bar?.querySelector('[aria-selected=true]');if(!chosen)return;
+    if(chosen.offsetLeft<bar.scrollLeft||chosen.offsetLeft+chosen.offsetWidth>bar.scrollLeft+bar.clientWidth-34)bar.scrollLeft=chosen.offsetLeft-(bar.clientWidth-chosen.offsetWidth)/2;
   }
   function missionRow(period,id){
     const mission=MISSIONS[id],progress=Math.min(mission.goal,period.progress[id]||0),done=progress>=mission.goal,claimed=period.claimed.includes(id);
@@ -528,8 +623,8 @@ ${shown.length?`<div class="cue-tabs" role="tablist" aria-label="Momentos">${tab
     if(linked){
       if(opening)return;opening=true;
       serverAsk('abrir-cofre',{type},'No se pudo abrir el cofre. Inténtalo otra vez.','Ese cofre ya no está.').then(data=>{
-        opening=false;if(!data){syncServer();return}
-        applyServer(data,true);state.stats.chests++;showChest(type,data.rewards,false);serverCoins(data.coins);
+        if(!data){opening=false;refresh();syncServer();return}
+        applyServer(data,true);opening=false;state.stats.chests++;showChest(type,data.rewards,false);serverCoins(data.coins);
       });
       return;
     }
@@ -542,20 +637,36 @@ ${shown.length?`<div class="cue-tabs" role="tablist" aria-label="Momentos">${tab
   // Enseña la apertura de un cofre con sus premios. local = sorteado aquí (sin cuenta): se suman los faradios y las
   // piezas; si lo sorteó el servidor, ya los ha repartido él y aquí solo se apuntan las piezas en el armario.
   function showChest(type,list,local){
-    const current=look();
+    const current=look(),uses=new Map();
     const rewards=Array.from(list).map(reward=>{
       if(reward.kind==='coins'){if(local)move(reward.amount,'cofres');return reward}
       if(!state.owned.includes(reward.key))state.owned.push(reward.key);
       // Con acabado (decisión 0072) se tienen las dos, la normal y la del acabado, y la que se enseña es la del acabado.
       const key=reward.finish&&Avatar.find(...(reward.key+'--'+reward.finish).split(':'))?reward.key+'--'+reward.finish:reward.key;
       if(!state.owned.includes(key))state.owned.push(key);
-      const [itemSlot,id]=key.split(':'),item=Avatar.find(itemSlot,id),zoom=ZOOM[itemSlot]||'';
-      return {...reward,key,name:item.name,slot:SLOT_NAME[itemSlot],art:Avatar.render(Avatar.preview(item,current.body),{bust:!zoom,zoom}),figure:Avatar.render(wear(current,itemSlot,id),{live:true,reaction:reaction('all','reward')})};
+      const [itemSlot,id]=key.split(':'),item=Avatar.find(itemSlot,id);
+      if(itemSlot==='emote'){
+        const use=useOf(item,[...uses.values()].filter(one=>one.wheel).length);uses.set(key,use);
+        const reaction={clip:id,mood:'',then:item.rest,repeat:id==='desmayo'?'':id};
+        return {...reward,key,name:item.name,slot:'Gesto · '+kindName(item.kind),art:gesturePhoto(id,current),figure:Avatar.render(current,{live:true,zoom:'stage',reaction}),moving:true,use:{label:use.label,done:use.done,place:use.place}};
+      }
+      return {...reward,key,name:item.name,slot:SLOT_NAME[itemSlot],art:Avatar.render(Avatar.preview(item,current.body),Avatar.framing(item)),figure:Avatar.render(wear(current,itemSlot,id),{live:true,reaction:reaction('all','reward')})};
     });
-    save();refresh();
-    ChestOpen.play(type,rewards,{more:chestTotal(),onClose:refresh,
-      onEquip:key=>{const [itemSlot,id]=key.split(':');state.look={...look(),[itemSlot]:id};save()},
+    // Se guarda antes de la animación y se repinta con ella ya en pantalla. Al cerrar, el repintado espera un instante:
+    // si se encadena «Abrir otro», las medallas se anuncian cuando se cierre el último.
+    save();
+    ChestOpen.play(type,rewards,{more:chestTotal(),onClose:()=>setTimeout(refresh),
+      onEquip:key=>{const [itemSlot,id]=key.split(':');if(uses.has(key))uses.get(key).apply();else state.look=wear(look(),itemSlot,id);save()},
       onMore:()=>openChest(state.chests[type]?type:Chests.TYPES.find(other=>state.chests[other]))});
+    refresh();
+  }
+  // Cómo se usa de un toque un gesto que toca en un cofre: va a la rueda si no está y cabe; si no, al final de un duelo que le pega.
+  // taken = sitios de la rueda que ya se han ofrecido a otros gestos del mismo cofre.
+  function useOf(item,taken){
+    const ids=wheelIds();
+    if(!ids.includes(item.id)&&ids.length+taken<Celebrations.WHEEL_MAX)return {wheel:true,place:'rueda:'+item.id,label:'Añadir a mi rueda',done:'En tu rueda ✓',apply(){if(!wheelIds().includes(item.id))state.emotes=Celebrations.favorites([...wheelIds(),item.id])}};
+    const cue={decepcion:'defeat',neutro:'draw'}[item.kind]||'victory',{name}=cueText(cue,'all');
+    return {wheel:false,place:'momento:'+cue,label:`Usar en «${name}»`,done:`En «${name}» ✓`,apply(){setCue('all',cue,item.id)}};
   }
   // Comprar un cofre con faradios: como mucho Chests.BUY_CAP al día. Se abre en el momento.
   function buyChest(type){
@@ -594,10 +705,12 @@ ${shown.length?`<div class="cue-tabs" role="tablist" aria-label="Momentos">${tab
   let foundry=false,melt=[],melting='';
   const keyOf=item=>item.slot+':'+item.id,sold=item=>item.price>0&&!item.level&&!item.casi&&!item.circuito&&!item.edition;
   const recycleValue=item=>Math.round(item.price*REWARD.foundry.back);
-  // Lo que se puede fundir: piezas compradas o de cofre que se tienen y no se llevan puestas (ni en el otro cuerpo).
+  // Lo que se puede fundir: piezas compradas o de cofre que se tienen y no se llevan puestas (ni en el otro cuerpo). De los gestos,
+  // los que no salen en ningún momento ni se han puesto en la rueda.
   function meltable(){
     const worn=new Set();
     for(const one of [look(),...Object.values(state.closet||{})])for(const [part,id] of Object.entries(one||{}))if(id)worn.add(part+':'+id);
+    for(const id of [...Object.keys(Celebrations.used(mine())),...state.emotes])worn.add('emote:'+id);
     return byGrade(Avatar.CATALOG.filter(item=>sold(item)&&state.owned.includes(keyOf(item))&&!worn.has(keyOf(item))));
   }
   // La rareza que saldría de fundir las elegidas, si son las justas, de la misma rareza y queda alguna pieza por conseguir.
@@ -611,24 +724,24 @@ ${shown.length?`<div class="cue-tabs" role="tablist" aria-label="Momentos">${tab
   function foundryTab(){
     const list=meltable(),body=look().body;melt=melt.filter(key=>list.some(item=>keyOf(item)===key));
     const chosen=list.filter(item=>melt.includes(keyOf(item))),back=chosen.reduce((sum,item)=>sum+recycleValue(item),0),into=smeltInto(chosen);
-    const card=item=>{const on=melt.includes(keyOf(item)),zoom=ZOOM[item.slot]||'',rarity=Avatar.rarity(item);
-      return `<button type="button" class="profile-tile${on?' is-trying':''}" data-melt="${keyOf(item)}" data-rarity="${rarity}" aria-pressed="${on}"><span class="tile-art">${Avatar.render(Avatar.preview(item,item.for||body),{bust:!zoom,zoom})}</span>${RARITY[rarity]?`<span class="tile-rarity">${RARITY[rarity]}</span>`:''}${on?'<span class="tile-badge" aria-hidden="true">✓</span>':''}<span class="tile-name">${item.name}</span><span class="tile-state price">+${coins(recycleValue(item))}</span></button>`};
+    const card=item=>{const on=melt.includes(keyOf(item)),rarity=Avatar.rarity(item);
+      return `<button type="button" class="profile-tile${on?' is-trying':''}" data-melt="${keyOf(item)}" data-rarity="${rarity}" aria-pressed="${on}"><span class="tile-art">${Avatar.render(item.slot==='emote'?look():Avatar.preview(item,item.for||body),Avatar.framing(item))}</span>${RARITY[rarity]?`<span class="tile-rarity">${RARITY[rarity]}</span>`:''}${on?'<span class="tile-badge" aria-hidden="true">✓</span>':''}<span class="tile-name">${item.name}</span><span class="tile-state price">+${coins(recycleValue(item))}</span></button>`};
     const smeltLabel=melting==='fundir'?`Confirmar: fundir ${REWARD.foundry.need}`:into?(into.pool.length?`Fundir ${REWARD.foundry.need} → 1 ${GRADE_NAME[into.next].toLowerCase()}`:`Ya tienes todas las de rareza ${GRADE_NAME[into.next].toLowerCase()}`):`Fundir: elige ${REWARD.foundry.need} de la misma rareza`;
     return `<div class="foundry-head"><button type="button" class="duel-link" data-foundry>← Volver a los cofres</button><h3 class="mission-title">Fundición <small>${chosen.length} ${chosen.length===1?'elegida':'elegidas'}</small></h3>
-<p class="foundry-note">Elige piezas que no lleves puestas. <b>Reciclar</b> devuelve el ${Math.round(REWARD.foundry.back*100)} % de su precio. <b>Fundir</b> ${REWARD.foundry.need} de la misma rareza da una pieza al azar de la rareza siguiente que no tengas. Las piezas elegidas se pierden; pueden volver a salir en cofres.</p></div>
-<div class="profile-items">${list.length?list.map(card).join(''):'<p class="wardrobe-empty">No tienes piezas para fundir: valen las compradas o de cofre que no lleves puestas.</p>'}</div>
+<p class="foundry-note">Elige piezas que no lleves puestas y gestos que no uses. <b>Reciclar</b> devuelve el ${Math.round(REWARD.foundry.back*100)} % de su precio. <b>Fundir</b> ${REWARD.foundry.need} de la misma rareza da una pieza al azar de la rareza siguiente que no tengas. Las piezas elegidas se pierden; pueden volver a salir en cofres.</p></div>
+<div class="profile-items">${list.length?list.map(card).join(''):'<p class="wardrobe-empty">No tienes piezas para fundir: valen las compradas o de cofre que no lleves puestas y los gestos que no uses.</p>'}</div>
 <div class="foundry-bar"><button type="button" class="game-secondary" data-recycle${chosen.length?'':' disabled'}>${melting==='reciclar'?`Confirmar: reciclar ${chosen.length}`:chosen.length?`Reciclar · +${int(back)} ${COIN}`:'Reciclar'}</button><button type="button" class="game-primary" data-smelt${into&&into.pool.length?'':' disabled'}>${smeltLabel}</button></div>`;
   }
   // Quita del armario las piezas fundidas.
   function lose(keys){state.owned=state.owned.filter(key=>!keys.includes(key));melt=[]}
   // La entrada al mercado desde el armario (decisiones 0073 y 0074; la pantalla está en dist/market.js).
-  const marketDoor=()=>'<div class="foundry-door market-door"><p><b>Mercado</b><small>Compra, vende e intercambia artículos de colección con otros jugadores. Son las piezas con la etiqueta «De colección».</small></p><button type="button" class="game-secondary" data-open-market>Abrir</button></div>';
+  const marketDoor=()=>'<div class="foundry-door market-door"><p><b>Mercado</b><small>Compra, vende e intercambia las piezas «De colección».</small></p><button type="button" class="game-secondary" data-open-market>Abrir</button></div>';
   // Pestaña Medallas: resumen, la ficha de la elegida, las medallas con su nivel y avance, y las insignias.
   let picked='';
   const dateText=day=>new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Madrid'}).format(new Date(day+'T12:00:00Z'));
   function medalTile(def,stats){
     const p=Medals.progress(def,stats),id=Medals.idOf(def,Math.max(1,p.level)),isMedal=def.kind==='medalla',isNew=state.medals.fresh.some(fresh=>Medals.parse(fresh).def===def);
-    const status=p.complete?`<small>${isMedal?'Completada':'Conseguida'}</small>`:`<div class="mission-bar"><i style="--m:${p.ratio}"></i></div><small>${int(Math.min(p.value,p.goal))} / ${int(p.goal)}${def.unit?' '+def.unit:''}</small>`;
+    const status=p.complete?`<small>${isMedal?'Completada':'Conseguida'}</small>`:`<div class="mission-bar"><i style="--m:${p.ratio}"></i></div><small>${int(Math.min(p.value,p.goal))} / ${int(p.goal)}${p.unit?' '+p.unit:''}</small>`;
     return `<button type="button" class="medal-tile${p.level?' is-got':''}${picked===def.id?' is-picked':''}" data-medal="${def.id}" aria-pressed="${picked===def.id}">${isNew?'<span class="medal-new">Nueva</span>':''}${Medals.art(id,{locked:!p.level,extra:isNew?'is-new':''})}<b>${def.name}</b>${isMedal?`<span class="medal-tier">${p.level?Medals.tierName(p.level):'Sin conseguir'}</span><span class="medal-pips" aria-hidden="true">${def.goals.map((_,i)=>`<i class="${i<p.level?'on':''}"></i>`).join('')}</span>`:''}${isMedal||def.goals[0]>1||p.complete?status:''}</button>`;
   }
   function medalDetail(def,stats){
@@ -723,127 +836,193 @@ ${account?`<p class="profile-account-note">Sesión iniciada con <b>${escapeHtml(
   }
   // Pase de batalla (decisión 0133, pase.js): su cabecera y sus vistas van encima de las misiones de siempre.
   const paseWrap=list=>{const pase=window.Pase;if(!pase)return list;return pase.header()+pase.tabs()+(!pase.showing()||pase.sub()==='misiones'?list+pase.plusMissions():pase.body())};
-  function draw(){
+  // light = primera apertura por el armario: la ficha y las pestañas se pintan ya, y las cartas en el fotograma
+  // siguiente. Cualquier otro draw() entre medias lo pinta todo y deja sin efecto lo pendiente.
+  let pendingSide=0;
+  // El recuadro bajo el avatar: la pieza que se prueba, con lo que falta para tenerla, o el gesto propio al que se le busca sitio.
+  let buying=''; // La pieza que el servidor está cobrando: hasta que conteste no se puede volver a pedir.
+  function tryBox(){
+    if(using){const on=wheelIds().includes(using.id);return `<div class="profile-try is-mine"><p><b>${using.name}</b> es tuyo${on?' y está en tu rueda.':'. ¿Dónde lo usas?'}</p><button type="button" class="game-primary" data-place>En una celebración</button><button type="button" class="game-secondary" data-emote-fav="${using.id}">${on?'Quitar de la rueda':'En mi rueda'}</button><button type="button" class="duel-link" data-cancel>Cerrar</button></div>`}
+    if(!trying)return '';
+    const missing=(trying.edition?trying.edition.price:trying.price)-state.coins;
+    return `<div class="profile-try"><p><span class="try-word">Probando </span><b>${trying.name}</b></p>${trying.slot==='emote'&&!GESTURES.includes(slot)?'<p class="profile-try-note">Vale para Celebraciones y para tu rueda.</p>':trying.slot==='outfit'?`<p class="profile-try-note">Va en lugar de la ropa, el pantalón y las zapatillas.</p>`:''}${trying.plus?'<p class="profile-try-note">Pieza de suscriptor: se puede llevar mientras la suscripción esté activa. Todavía no se puede contratar.</p>':trying.level?`<p class="profile-try-note">Se desbloquea gratis al llegar al nivel ${trying.level}.</p>`:trying.casi?`<p class="profile-try-note">Exclusiva: se desbloquea gratis al conseguir ${trying.casi} «Casi casi» (respuestas a menos de 1,1×). Llevas ${int(state.casi.n)}.</p>`:trying.rango?`<p class="profile-try-note">Exclusiva de las clasificatorias: se desbloquea al llegar al rango ${rankName(trying.rango)}. Ni se compra ni sale en cofres, y no se pierde si luego bajas de rango.</p>`:trying.medalla?`<p class="profile-try-note">Exclusiva: se desbloquea con «${Medals.label(trying.medalla)}». ${medalText(trying.medalla)} Ni se compra ni sale en cofres.</p>`:trying.circuito?`<p class="profile-try-note">Exclusiva del Circuito de amigos: ${trying.circuito==='bienvenida'?'para quien entra invitado por un amigo y juega su primer reto.':`se desbloquea cuando ${trying.circuito===1?'un amigo que invites juegue':trying.circuito+' amigos que invites jueguen'} 3 retos del día. Llevas ${int(state.circuito.n)}.`}</p><button type="button" class="game-secondary" data-open-circuit>Invitar amigos</button>`:trying.edition?editionTry(trying,missing):`<button type="button" class="game-primary" data-buy${missing>0||buying===keyOf(trying)?' disabled':''}>${buying===keyOf(trying)?'Comprando…':missing>0?`Te faltan ${int(missing)} ${COIN}`:`Comprar · ${int(trying.price)} ${COIN}`}</button>`}<button type="button" class="duel-link" data-cancel>Quitar</button></div>`;
+  }
+  function paintTry(){
+    const card=main.querySelector('.profile-card');card.querySelector('.profile-try')?.remove();
+    card.querySelector('.profile-dance').insertAdjacentHTML('afterend',tryBox());card.scrollTop=0;
+  }
+  function draw(light=false){
+    cancelAnimationFrame(pendingSide);pendingSide=0;
     if(trying&&owns(trying))trying=null; // Recién desbloqueada (nivel o «Casi casi»): ya no se está probando.
     const current=look(),preview=trying?wear(current,trying.slot,trying.id):current,level=info(),[day,week]=periods(),waiting=pending()+(window.Pase?.todo?.()||0);
     $('#profile-coins').innerHTML=coins(coinShow??state.coins);
-    const missing=trying?(trying.edition?trying.edition.price:trying.price)-state.coins:0;
-    const side=tab==='perfil'?profileTab():tab==='stats'?statsTab():tab==='medallas'?medalTab():tab==='cofres'?(foundry?foundryTab():chestTab()+foundryDoor()):tab==='armario'?marketDoor()+wardrobe(current)
+    const side=tab==='perfil'?profileTab():tab==='stats'?statsTab():tab==='medallas'?medalTab():tab==='cofres'?(foundry?foundryTab():chestTab()+foundryDoor()):tab==='armario'?(light?'':wardrobe(current))
       :paseWrap(`<h3 class="mission-title">Hoy <small>cambian a medianoche</small></h3><ul class="mission-list">${day.ids.map(id=>missionRow(day,id)).join('')}</ul><p class="mission-chest${day.chest?' is-open':''}">${day.chest?`Las tres de hoy, recogidas: +${REWARD.daySet} ≈ ✓`:`Recoge las tres de hoy y llévate ${REWARD.daySet} ≈ más`}</p><h3 class="mission-title">Esta semana <small>cambian el lunes</small></h3><ul class="mission-list">${week.ids.map(id=>missionRow(week,id)).join('')}</ul><p class="mission-chest${week.chest?' is-open':''}">${week.chest?'Cofre Rayo de la semana conseguido ✓':'Recoge las tres de la semana y llévate un cofre Rayo'}</p>`);
     // En el armario, el avatar se queda a la vista mientras se mira el catálogo (en el móvil, fijo arriba como un probador).
-    const slotsScroll=main.querySelector('.wardrobe-slots')?.scrollLeft||0,paseScroll=main.querySelector('.pase-track')?.scrollLeft;
+    const slotsScroll=main.querySelector('.wardrobe-slots')?.scrollLeft||0,paseScroll=main.querySelector('.pase-track')?.scrollLeft,cardScroll=main.querySelector('.profile-card')?.scrollTop;
     // Un control del armario (buscador, filtro, estrella…) conserva el foco aunque el perfil se redibuje entero, por
     // ejemplo cuando llega el guardado de la cuenta.
-    const held=document.activeElement?.closest?.('.wardrobe-slots,.wardrobe-tools,.wardrobe-results')&&main.contains(document.activeElement)?document.activeElement:null;
+    const held=document.activeElement?.closest?.('.wardrobe-slots,.gesture-head,.wardrobe-tools,.wardrobe-results')&&main.contains(document.activeElement)?document.activeElement:null;
     const heldKey=held?focusKey(held):'',caret=held?.matches('[data-search]')?[held.selectionStart,held.selectionEnd]:null;
-    // En Celebraciones y Emotes el probador enseña el cuerpo entero, con sitio para el gesto.
-    const gestures=tab==='armario'&&GESTURES.includes(slot);
-    main.classList.toggle('is-wardrobe',tab==='armario');
-    main.classList.toggle('is-celebrations',gestures);
+    // Con los gestos, el probador enseña el cuerpo entero, con sitio para moverse.
+    const gestures=showsGesture();
+    dressMain();
     main.innerHTML=`<section class="profile-card" style="background:${Avatar.background(preview)}"><h2 id="profile-title" class="sr-only">Tu avatar</h2><button type="button" class="profile-edit" data-tab="perfil" aria-pressed="${tab==='perfil'}" aria-label="Editar perfil y cuenta" title="Editar perfil y cuenta"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Perfil</span></button><div class="profile-figure">${Avatar.render(preview,{label:'Tu avatar',live:true,drag:true,zoom:gestures?'stage':''})}</div><p class="profile-hint">Arrastra para girarlo</p><button type="button" class="profile-dance" data-dance><span aria-hidden="true">♪</span> Bailar</button>
-${trying?`<div class="profile-try"><p>Probando <b>${trying.name}</b></p>${trying.plus?'<p class="profile-try-note">Pieza de suscriptor: se puede llevar mientras la suscripción esté activa. Todavía no se puede contratar.</p>':trying.level?`<p class="profile-try-note">Se desbloquea gratis al llegar al nivel ${trying.level}.</p>`:trying.casi?`<p class="profile-try-note">Exclusiva: se desbloquea gratis al conseguir ${trying.casi} «Casi casi» (respuestas a menos de 1,1×). Llevas ${int(state.casi.n)}.</p>`:trying.rango?`<p class="profile-try-note">Exclusiva de las clasificatorias: se desbloquea al llegar al rango ${rankName(trying.rango)}. Ni se compra ni sale en cofres, y no se pierde si luego bajas de rango.</p>`:trying.medalla?`<p class="profile-try-note">Exclusiva: se desbloquea con «${Medals.label(trying.medalla)}». ${medalText(trying.medalla)} Ni se compra ni sale en cofres.</p>`:trying.circuito?`<p class="profile-try-note">Exclusiva del Circuito de amigos: ${trying.circuito==='bienvenida'?'para quien entra invitado por un amigo y juega su primer reto.':`se desbloquea cuando ${trying.circuito===1?'un amigo que invites juegue':trying.circuito+' amigos que invites jueguen'} 3 retos del día. Llevas ${int(state.circuito.n)}.`}</p><button type="button" class="game-secondary" data-open-circuit>Invitar amigos</button>`:trying.edition?editionTry(trying,missing):`<button type="button" class="game-primary" data-buy${missing>0?' disabled':''}>${missing>0?`Te faltan ${int(missing)} ${COIN}`:`Comprar · ${int(trying.price)} ${COIN}`}</button>`}<button type="button" class="duel-link" data-cancel>Quitar</button></div>`:''}
+${tryBox()}
 <div class="profile-level"><span><b>Nivel ${level.level}</b><small>${int(level.done)} / ${int(level.need)} XP</small></span><div class="duel-xpbar"><i style="--xp:${level.ratio}"></i></div>${state.streak.count>1&&state.streak.last>=shift(madrid(),-1)?`<p>🔥 ${state.streak.count} días seguidos</p>`:''}${shieldOffer()?`<div class="profile-shield"><p>🔥 Ayer no jugaste: tu racha de ${shieldOffer().days} días está a punto de perderse.</p><button type="button" class="game-secondary" data-shield${state.coins<REWARD.shield.price?' disabled':''}>${state.coins<REWARD.shield.price?`Te faltan ${int(REWARD.shield.price-state.coins)} ${COIN}`:`Proteger la racha · ${REWARD.shield.price} ${COIN}`}</button></div>`:''}<p class="profile-casi" title="Respuestas a menos de 1,1× de la cifra real"><span aria-hidden="true">🎯</span> ${int(state.casi.n)} «Casi casi»${state.casi.n<CasiCasi.GOAL?` <small>· ${CasiCasi.GOAL-state.casi.n} más para la sudadera exclusiva</small>`:''}</p></div>${showcase()}${planCard()}</section>
-<section class="profile-side"><div class="profile-tabs" role="tablist"><button type="button" role="tab" aria-selected="${tab==='armario'}" data-tab="armario">Armario</button><button type="button" role="tab" aria-selected="${tab==='misiones'}" data-tab="misiones">Misiones${waiting?`<i class="profile-dot">${waiting}</i>`:''}</button><button type="button" role="tab" aria-selected="${tab==='cofres'}" data-tab="cofres">Cofres${chestTotal()?`<i class="profile-dot">${chestTotal()}</i>`:''}</button><button type="button" role="tab" aria-selected="${tab==='medallas'}" data-tab="medallas">Medallas${state.medals.fresh.length?`<i class="profile-dot">${state.medals.fresh.length}</i>`:''}</button><button type="button" role="tab" aria-selected="${tab==='stats'}" data-tab="stats">Stats</button></div>${side}</section>`;
+<section class="profile-side"><div class="profile-tabs" role="tablist" aria-label="Perfil"><button type="button" role="tab" aria-selected="${tab==='armario'}"${tab==='armario'||tab==='perfil'?'':' tabindex="-1"'} data-tab="armario">Armario</button><button type="button" role="tab" aria-selected="${tab==='misiones'}"${tab==='misiones'||tab==='perfil'?'':' tabindex="-1"'} data-tab="misiones">Misiones${waiting?`<i class="profile-dot">${waiting}</i>`:''}</button><button type="button" role="tab" aria-selected="${tab==='cofres'}"${tab==='cofres'||tab==='perfil'?'':' tabindex="-1"'} data-tab="cofres">Cofres${chestTotal()?`<i class="profile-dot">${chestTotal()}</i>`:''}</button><button type="button" role="tab" aria-selected="${tab==='medallas'}"${tab==='medallas'||tab==='perfil'?'':' tabindex="-1"'} data-tab="medallas">Medallas${state.medals.fresh.length?`<i class="profile-dot">${state.medals.fresh.length}</i>`:''}</button><button type="button" role="tab" aria-selected="${tab==='stats'}"${tab==='stats'||tab==='perfil'?'':' tabindex="-1"'} data-tab="stats">Stats</button></div>${side}</section>`;
     const slots=main.querySelector('.wardrobe-slots');if(slots)slots.scrollLeft=slotsScroll;
+    if(tab==='armario'&&slot!==slotShown){slotShown=slot;centreSlot()}
+    if(cardScroll)main.querySelector('.profile-card').scrollTop=cardScroll;
     window.Pase?.centre?.(paseScroll);
     if(heldKey&&refocus(heldKey)&&caret)try{document.activeElement.setSelectionRange(...caret)}catch{}
-    if(gestures&&slot==='celebraciones')previewCelebration(previewCue);
+    dealRest();
+    if(gestures)actNow();
+    drawn=drawKey();
+    // Los dibujos que falten de la ampliación del armario, de una vez: aquí se van a ver todos.
+    if(tab==='armario')window.Avatar3D?.load?.();
+    if(light)pendingSide=requestAnimationFrame(()=>{pendingSide=requestAnimationFrame(()=>{
+      pendingSide=0;main.querySelector('.profile-side').insertAdjacentHTML('beforeend',wardrobe(look()));dealRest();centreSlot();
+    })});
+  }
+  let painted='',slotShown='';
+  const showsGesture=()=>tab==='armario'&&(GESTURES.includes(slot)||trying?.slot==='emote'||!!using);
+  function dressMain(){
+    painted=tab;
+    main.classList.toggle('is-wardrobe',tab==='armario');
+    main.classList.toggle('is-gestures',showsGesture());
+  }
+  // Lo que va en el primer fotograma: el saldo y el sitio de la ficha, con su fondo. En un móvil lento, dibujar el resto
+  // tarda y el perfil se veía vacío.
+  function frame(){
+    $('#profile-coins').innerHTML=coins(coinShow??state.coins);
+    if(main.firstElementChild&&painted===tab)return; // Si se reabre por otra pestaña, la de antes no llega a verse.
+    dressMain();
+    main.innerHTML=`<section class="profile-card" style="background:${Avatar.background(look())}"></section><section class="profile-side"></section>`;
+  }
+  // Lleva algo del perfil justo debajo de la cabecera. Solo al pedirlo el jugador, nunca al redibujar.
+  // Si ya se ve entero no se mueve nada, salvo con force. Espera a que ranked.js vuelva a poner el rango en la ficha
+  // (lo hace al terminar draw), que ocupa sitio por encima.
+  const reveal=(selector,{smooth=false,force=false}={})=>queueMicrotask(()=>{
+    const box=main.querySelector(selector)?.getBoundingClientRect();if(!box)return;
+    const bar=layout.querySelector('.game-bar').getBoundingClientRect().bottom;
+    if(!force&&box.top>=bar&&box.bottom<=innerHeight)return;
+    layout.scrollTo({top:layout.scrollTop+box.top-bar-8,behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'instant'});
+  });
+  // En el móvil la ficha ocupa más de una pantalla: al pedir una pestaña se baja hasta ella. El armario empieza arriba,
+  // con el probador y las pestañas a la vista.
+  function revealTab(){
+    if(!matchMedia('(max-width:760px)').matches)return;
+    if(tab==='armario')layout.scrollTop=0;else reveal('.profile-tabs',{force:true});
   }
   // piece = el artículo de colección al que se viene desde el mercado («Conseguirla en el armario», «Verla en mi
   // armario»): se abre su categoría sin filtros, con la pieza a la vista y, si aún no se tiene, probándola.
-  function open(which,piece){
+  // tap = se abre con un botón: desde la portada se pinta antes el marco, con su foco, y la ficha en el fotograma siguiente.
+  // Quien abre desde el código usa el contenido nada más volver, así que ahí va todo seguido.
+  function open(which,piece,{tap=false}={}){
+    // Quién lo abre, para devolverle el foco al cerrar (antes de que el menú lo mueva).
+    if(shell.hidden){const from=document.activeElement;opener=from instanceof HTMLElement&&from!==document.body?from:null}
     syncEditions();
     const fresh=state.medals.fresh.length>0;
     // «Editar avatar» abre el armario por la ropa, no por los gestos que se miraron la última vez.
     if(which==='armario'&&GESTURES.includes(slot))slot='top';
-    if(which)goto(which);else if(fresh)tab='medallas';else if(chestTotal())tab='cofres';trying=null;picked='';shell.hidden=false;document.body.classList.add('modal-open');
+    if(which)goto(which);else if(fresh)tab='medallas';else if(chestTotal())tab='cofres';trying=null;picked='';leaveGestures();shell.hidden=false;document.body.classList.add('modal-open');
     const target=which==='armario'&&typeof piece==='string'&&piece?(Avatar.CATALOG.find(entry=>entry.edition?.id===piece&&entry.for===look().body)||Avatar.CATALOG.find(entry=>entry.edition?.id===piece)):null;
     if(target){slot=target.slot;show='todo';query='';grade='';if(!owns(target))trying=target}
-    if(typeof toggleMenu==='function')toggleMenu(false);draw();$('#profile-close').focus();
+    if(typeof toggleMenu==='function')toggleMenu(false);
+    if(tap&&!document.body.classList.contains('home-covered')){
+      frame();$('#profile-close').focus({preventScroll:true});
+      const turn=++opened;afterPaint().then(()=>{if(turn===opened&&!shell.hidden)fill(which,target,fresh)});
+    }else{opened++;fill(which,target,fresh);$('#profile-close').focus({preventScroll:true})}
+  }
+  let opened=0,opener=null;
+  function fill(which,target,fresh){
+    draw(!drawn&&tab==='armario'&&!target&&!GESTURES.includes(slot));
+    layout.scrollTop=0;if(which)revealTab();
     if(target)main.querySelector(`[data-item="${target.slot}:${target.id}"]`)?.scrollIntoView({block:'center'});
     if(fresh&&tab==='medallas')celebrateFresh();
   }
   function close(){
-    shell.hidden=true;trying=null;
+    opened++;shell.hidden=true;trying=null;
     if($('#game-shell').hidden&&$('#duel-shell').hidden)document.body.classList.remove('modal-open');
     document.dispatchEvent(new CustomEvent('faraday:look'));
+    restoreFocus();
   }
-  const DANCE_NAMES={robot:'Robot',aspersor:'Aspersor',disco:'Disco',twist:'Twist',balanceo:'Balanceo',dab:'Dab',correr:'Correr en el sitio'};
+  // Sin nada guardado (en un iPhone un toque no enfoca) no se pone el foco en ningún sitio. Si quien abrió ya no se ve
+  // (era del menú), al botón del menú.
+  function restoreFocus(){
+    const back=opener;opener=null;if(!back)return;
+    const reachable=el=>el?.isConnected&&el.getClientRects().length&&!el.closest('[inert]')&&getComputedStyle(el).visibility!=='hidden';
+    // El lobby de Duelos se redibuja al cerrar el perfil: su botón es ya otro igual.
+    const inline=back.dataset.openProfileInline,again=inline===undefined?null:document.querySelector(`#duel-shell:not([hidden]) [data-open-profile-inline="${inline}"]`);
+    [back,again,$('#home-menu-toggle'),$('#menu-toggle')].find(reachable)?.focus({preventScroll:true});
+  }
   // Buscador y rareza del armario: al escribir solo se rehacen las cartas, así el campo no pierde el foco.
   shell.addEventListener('input',event=>{
-    if(event.target.matches('[data-search]')){const value=event.target.value;if(slot==='celebraciones')cueQuery=value;else if(slot==='emotes')emoteQuery=value;else query=value;redrawResults()}
+    if(event.target.matches('[data-search]')){query=event.target.value;redrawResults()}
   });
-  // Cartas de gestos de Celebraciones: pasar el ratón (o llegar con el teclado) ensaya ese gesto en el avatar; al salir
-  // de las cartas vuelve el elegido.
+  // En Celebraciones y Emotes, pasar el ratón por un momento o una carta (o llegar con el teclado) lo ensaya en el avatar; al salir
+  // vuelve lo que tocaba.
   let rehearsing='';
-  const rehearseCard=event=>{
-    const card=event.target.closest?.('[data-cue-pick]');if(!card||!main.contains(card))return;
-    const value=card.dataset.cuePick;if(value===rehearsing)return;
-    rehearsing=value;rehearse(value);
-    gestureSay('Probando · '+card.querySelector('.tile-name').textContent);
+  const REHEARSE='[data-cue-pick],.wardrobe-results [data-item],[data-cue-open]';
+  const rehearse=event=>{
+    const node=GESTURES.includes(slot)&&event.target.closest?.(REHEARSE);if(!node||!main.contains(node))return;
+    const {cueOpen:cue,cuePick:value,item}=node.dataset,key=cue||item||'='+value;if(key===rehearsing)return;
+    rehearsing=key;act(cue?placing?placing:reaction(celebrationMode,cue):item?item.slice(6):cueReaction(cueOpen,value));
   };
-  shell.addEventListener('pointerover',event=>{if(event.pointerType!=='touch')rehearseCard(event)});
-  shell.addEventListener('focusin',event=>{if(event.target.matches?.('[data-cue-pick]:focus-visible'))rehearseCard(event)});
+  shell.addEventListener('pointerover',event=>{if(event.pointerType!=='touch')rehearse(event)});
+  shell.addEventListener('focusin',event=>{if(event.target.matches?.(':focus-visible'))rehearse(event)});
   shell.addEventListener('pointerout',event=>{
-    if(!rehearsing||!event.target.closest?.('.cue-cards')||event.relatedTarget?.closest?.('.cue-cards'))return;
-    rehearsing='';previewCelebration(cueOpen);
+    if(!rehearsing||!event.target.closest?.('.wardrobe-results')||event.relatedTarget?.closest?.('.wardrobe-results'))return;
+    rehearsing='';if(slot==='emotes'&&!trying)act({mood:''});else actNow();
+  });
+  // Las pestañas y las categorías se recorren con las flechas (Inicio y Fin van a los extremos); Intro abre la enfocada.
+  shell.addEventListener('keydown',event=>{
+    const tab=event.target.closest?.('.profile-tabs [role=tab],.wardrobe-slots [role=tab]');if(!tab||event.ctrlKey||event.altKey||event.metaKey)return;
+    const list=[...tab.parentElement.querySelectorAll('[role=tab]')],at=list.indexOf(tab),to={ArrowRight:(at+1)%list.length,ArrowLeft:(at-1+list.length)%list.length,Home:0,End:list.length-1}[event.key];
+    if(to===undefined)return;event.preventDefault();list[to].focus();
   });
   shell.addEventListener('change',event=>{
     const target=event.target;
     if(target.matches('[data-grade]')){grade=target.value;redrawResults()}
-    // El modo y el tipo están fuera de los resultados: al cambiarlos solo se rehace la lista y el selector conserva el foco.
-    if(target.matches('[data-celebration-mode]')&&Celebrations.MODES.some(([id])=>id===target.value)){celebrationMode=target.value;redrawResults();previewCelebration(cueOpen)}
-    if(target.matches('[data-emote-kind]')){emoteKind=target.value;redrawResults()}
-    if(target.dataset.celebrationCue){
-      const cue=target.dataset.celebrationCue;
-      if(target.value)state.celebrations[celebrationMode][cue]=target.value;else delete state.celebrations[celebrationMode][cue];
-      state.celebrations=Celebrations.normalize(state.celebrations);save();previewCelebration(cue);
-      target.closest('.celebration-row')?.classList.toggle('is-changed',!!target.value);syncGestureCounts();
-      gestureSay('Guardado · '+cueName(Celebrations.CUES.find(item=>item.id===cue)));
-    }
+    if(target.matches('[data-kind]')){kind=target.value;redrawResults()}
+    // El modo está fuera de los resultados: al cambiarlo solo se rehace la lista y el selector conserva el foco.
+    if(target.matches('[data-celebration-mode]')&&Celebrations.MODES.some(([id])=>id===target.value)){celebrationMode=target.value;resetting=false;redrawResults()}
   });
   shell.addEventListener('click',event=>{
     const target=event.target.closest('button');if(!target)return;
-    if(target.dataset.previewCue){previewCelebration(target.dataset.previewCue);return}
-    // Barra de momentos: abre ese momento (y lo enseña); las cartas de debajo eligen su gesto.
-    if(target.dataset.cueOpen){
-      cueOpen=target.dataset.cueOpen;redrawResults();refocus(`[data-cue-open="${cueOpen}"]`);
-      main.querySelector('.cue-tab[aria-selected=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});previewCelebration(cueOpen);return;
+    // Celebraciones: abrir un momento (o ponerle el gesto que se trae), volver, elegir y restablecer, que pide confirmar.
+    if(target.dataset.cueOpen){resetting=false;if(placing)placeCue(target.dataset.cueOpen);else openCue(target.dataset.cueOpen);return}
+    if('cueBack' in target.dataset){closeCue();return}
+    if('cuePick' in target.dataset){pickCue(target.dataset.cuePick);return}
+    if('placeCancel' in target.dataset){placing='';redrawSide();return}
+    if('resetCelebrations' in target.dataset){
+      if(resetting){state.celebrations[celebrationMode]={};save();gestureSay('Vuelven los gestos de siempre.')}
+      resetting=!resetting;redrawHead();redrawResults();if(!refocus('[data-reset-celebrations]'))refocus('[data-cue-open]');return;
     }
-    if('cuePick' in target.dataset){
-      const value=target.dataset.cuePick,cue=cueOpen;
-      if(value)state.celebrations[celebrationMode][cue]=value;else delete state.celebrations[celebrationMode][cue];
-      state.celebrations=Celebrations.normalize(state.celebrations);save();redrawResults();syncGestureCounts();rehearsing='';
-      refocus(`[data-cue-pick="${value}"]`);previewCelebration(cue);
-      gestureSay('Guardado · '+cueName(Celebrations.CUES.find(item=>item.id===cue)));return;
-    }
-    if(target.hasAttribute('data-reset-celebrations')){state.celebrations[celebrationMode]={};save();redrawResults();syncGestureCounts();refocus('[data-reset-celebrations]');previewCelebration(previewCue);gestureSay('Selección restablecida.');return}
-    // Filtros de Celebraciones y de Emotes: solo se rehacen los resultados y el botón pulsado conserva el foco.
-    if(target.dataset.cueGroup){cueGroup=target.dataset.cueGroup;redrawResults();refocus(`[data-cue-group="${cueGroup}"]`);return}
-    if('cueChanged' in target.dataset){cueChanged=!cueChanged;redrawResults();refocus('.gesture-toggle');return}
-    if(target.dataset.emoteShow){emoteShow=target.dataset.emoteShow;redrawResults();refocus(`[data-emote-show="${emoteShow}"]`);return}
-    if(target.dataset.emotePreview){previewEmote(target.dataset.emotePreview);return}
-    // La estrella añade el emote a la rueda o lo quita; en Favoritos, las flechas lo cambian de sitio.
-    if(target.dataset.emoteFav){
-      const id=target.dataset.emoteFav,item=emoteOf(id),on=state.emotes.includes(id),max=Celebrations.WHEEL_MAX;if(!item)return;
-      if(!on&&state.emotes.length>=max){const full=`Tu rueda ya tiene ${max} emotes: quita uno para añadir otro.`;gestureSay(full);showToast(full);return}
-      const next=on?state.emotes.filter(one=>one!==id):[...state.emotes,id];
-      setWheel(next,`[data-emote-fav="${id}"]`,on?`«${item.name}» ya no está en tu rueda.`:`«${item.name}» añadido a tu rueda (${next.length} de ${max}).`);return;
-    }
-    if(target.dataset.emoteMove){
-      const [id,step]=target.dataset.emoteMove.split(':'),from=state.emotes.indexOf(id),to=from+Number(step),next=[...state.emotes];
-      if(from<0||!(to>=0&&to<next.length))return;
-      next.splice(to,0,next.splice(from,1)[0]);
+    // Un gesto propio tocado en «Todo»: llevarlo a un momento.
+    if('place' in target.dataset){const id=using.id;leaveGestures();placing=id;celebrationMode='all';slot='celebraciones';draw();revealTab();refocus('[data-cue-open]');return}
+    // La rueda: elegir un puesto, moverlo, y añadir o quitar un gesto.
+    if(target.dataset.wheelPick){const id=target.dataset.wheelPick;wheelPick=wheelPick===id?'':id;redrawHead();refocus(`[data-wheel-pick="${id}"]`);if(wheelPick)act(id);return}
+    if(target.dataset.wheelMove){
+      const ids=wheelIds(),from=ids.indexOf(wheelPick),to=from+Number(target.dataset.wheelMove);if(from<0||ids[to]===undefined)return;
+      ids.splice(to,0,ids.splice(from,1)[0]);
       // Si la flecha pulsada se queda sin recorrido (primer o último puesto), el foco pasa a la otra.
-      setWheel(next,`[data-emote-move="${id}:${step}"]:not(:disabled),[data-emote-move^="${id}:"]:not(:disabled)`,`«${emoteOf(id).name}», ahora en el puesto ${to+1} de tu rueda.`);return;
+      setWheel(ids,`«${emoteOf(wheelPick).name}», ahora en el puesto ${to+1} de tu rueda.`,`[data-wheel-move="${target.dataset.wheelMove}"]:not(:disabled),[data-wheel-move]:not(:disabled)`);return;
     }
-    if(target.dataset.tab){goto(target.dataset.tab);trying=null;swapping=null;foundry=false;melt=[];melting='';picked=target.dataset.showMedal||'';draw();if(tab==='medallas')celebrateFresh();if(tab==='perfil')main.querySelector('.profile-account')?.scrollIntoView({block:'start',behavior:'smooth'});return}
-    if(target.dataset.medal){picked=picked===target.dataset.medal?'':target.dataset.medal;draw();if(picked)main.querySelector('.medal-detail')?.scrollIntoView({block:'nearest',behavior:'smooth'});return}
+    if(target.dataset.emoteFav){
+      const id=target.dataset.emoteFav,had=wheelIds().includes(id);if(!toggleWheel(id))return;
+      if(using){using=null;draw();showToast(had?`«${emoteOf(id).name}» ya no está en tu rueda.`:`«${emoteOf(id).name}», en tu rueda. Hazlo en el Salón.`)}
+      return;
+    }
+    // Al redibujar, el botón pulsado desaparece: con teclado, el foco sigue en la pestaña o en la medalla elegida.
+    if(target.dataset.tab){const held=document.activeElement===target;goto(target.dataset.tab);trying=null;leaveGestures();swapping=null;foundry=false;melt=[];melting='';picked=target.dataset.showMedal||'';draw();revealTab();if(held)refocus(`.profile-tabs [data-tab="${tab}"],.profile-edit[data-tab="${tab}"]`);if(picked)reveal('.medal-detail',{smooth:true});if(tab==='medallas')celebrateFresh();if(tab==='perfil')reveal('.profile-account',{smooth:true});return}
+    if(target.dataset.medal){const held=document.activeElement===target,id=target.dataset.medal;picked=picked===id?'':id;draw();if(held)refocus(`.medal-tile[data-medal="${id}"]`);reveal('.medal-detail',{smooth:true});return}
     if(target.dataset.pin){state.medals.pin=target.dataset.pin;save();draw();document.dispatchEvent(new CustomEvent('faraday:look'));showToast('Destacada: la verán tus rivales en los duelos y tu grupo en las ligas.');return}
-    if(target.dataset.slot){slot=target.dataset.slot;trying=null;emotePlaying='';draw();main.querySelector('.wardrobe-slots [aria-selected=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});return}
-    if(target.dataset.show){show=target.dataset.show;draw();return}
+    if(target.dataset.slot){slot=target.dataset.slot;trying=null;leaveGestures();draw();return}
+    if(target.dataset.show){show=target.dataset.show;redrawResults();refocus(`[data-show="${show}"]`);return}
     // «Bailar»: un baile al azar de los de la decisión 0053; el nombre sale en el botón.
-    if(target.dataset.dance!==undefined){const name=window.Avatar3D?.dance?.(main.querySelector('.profile-figure'));if(name)target.innerHTML=`<span aria-hidden="true">♪</span> ${DANCE_NAMES[name]||name}`;return}
+    if(target.dataset.dance!==undefined){const name=window.Avatar3D?.dance?.(main.querySelector('.profile-figure'),Celebrations.EMOTES.filter(item=>item.kind==='baile'&&owns(item)).map(item=>item.id));if(name)target.innerHTML=`<span aria-hidden="true">♪</span> ${emoteOf(name)?.name||name}`;return}
     // Cambiar de cuerpo: cada uno guarda su ropa y su peinado; la piel y el color de pelo se conservan.
     if(target.dataset.body){
       const now=look(),next=target.dataset.body;
@@ -852,10 +1031,17 @@ ${trying?`<div class="profile-try"><p>Probando <b>${trying.name}</b></p>${trying
     }
     if(target.dataset.item!==undefined){
       const [itemSlot,id]=target.dataset.item.split(':'),item=Avatar.find(itemSlot,id);
+      if(itemSlot==='emote'){tapGesture(item);return}
+      using=null;
+      main.querySelector('.profile-card').scrollTop=0; // Para ver la pieza puesta.
       if(owns(item)){state.look=wear(look(),itemSlot,id);trying=null;save();refresh()}else{trying=trying===item?null:item;draw()}
       return;
     }
-    if(target.hasAttribute('data-cancel')){trying=null;draw();return}
+    if(target.hasAttribute('data-cancel')){
+      const gone=trying||using;trying=null;using=null;
+      if(GESTURES.includes(slot)){markTrying();paintTry();actNow();if(gone)refocus(`[data-item="${gone.slot}:${gone.id}"]`)}else draw();
+      return;
+    }
     if(target.hasAttribute('data-buy-edition')&&trying?.edition&&linked){
       const item=trying,edition=item.edition;if(target.disabled)return;target.disabled=true;
       serverAsk('comprar-edicion',{edition:edition.id},'No se pudo comprar la edición. Inténtalo otra vez.','No se puede comprar esta edición ahora mismo.').then(data=>{
@@ -866,16 +1052,26 @@ ${trying?`<div class="profile-try"><p>Probando <b>${trying.name}</b></p>${trying
       return;
     }
     if(target.hasAttribute('data-buy')&&trying&&state.coins>=trying.price){
-      const item=trying,own=()=>{state.owned.push(item.slot+':'+item.id);state.look=wear(look(),item.slot,item.id);showToast(`${item.name}: ¡ya es tuyo!`);if(trying===item)trying=null;save();refresh()};
+      const item=trying,key=keyOf(item),from={part:slot,mode:celebrationMode,cue:cueOpen};
+      const own=()=>{
+        if(!state.owned.includes(key))state.owned.push(key);state.look=wear(look(),item.slot,item.id);if(trying===item)trying=null;
+        showToast(`¡Conseguido! ${item.name}.${item.slot==='emote'?' '+settle(item,from):''}`);save();refresh();
+        if(item.slot==='emote'){act(item.id);refocus(`[data-item="emote:${item.id}"]`)}
+      };
       if(!linked){move(-item.price,'tienda');own();return}
       // Con cuenta, la compra la cobra el servidor al precio de su catálogo y apunta la pieza (decisión 0062).
-      if(target.disabled)return;target.disabled=true;
-      serverAsk('comprar',{item:item.slot+':'+item.id},'No se pudo comprar. Inténtalo otra vez.').then(data=>{target.disabled=false;if(data){own();serverCoins(data.coins)}});return;
+      if(target.disabled||buying)return;buying=key;target.disabled=true;target.textContent='Comprando…';
+      serverAsk('comprar',{item:key},'No se pudo comprar. Inténtalo otra vez.','Un momento: comprobando tu compra…').then(async data=>{
+        // Si la respuesta se perdió, puede que ya esté cobrada: lo dice el inventario de la cuenta. El saldo llega con el guardado.
+        if(!data)await syncItems();
+        buying='';if(data||state.owned.includes(key))own();else paintTry();
+        if(data)serverCoins(data.coins);
+      });return;
     }
     if(target.dataset.openChest){openChest(target.dataset.openChest);return}
     if(target.dataset.buyChest){buyChest(target.dataset.buyChest);return}
     // Fundición (decisión 0071): abrir y cerrar, elegir piezas, y reciclar o fundir (el primer toque pide confirmar).
-    if('foundry' in target.dataset){foundry=!foundry;melt=[];melting='';draw();return}
+    if('foundry' in target.dataset){foundry=!foundry;melt=[];melting='';draw();reveal(foundry?'.foundry-head':'.foundry-door');return}
     if(target.dataset.melt){
       const key=target.dataset.melt;melting='';
       if(melt.includes(key))melt=melt.filter(one=>one!==key);else if(melt.length<REWARD.foundry.max)melt.push(key);
@@ -967,10 +1163,10 @@ ${trying?`<div class="profile-try"><p>Probando <b>${trying.name}</b></p>${trying
     }
   });
   $('#profile-close').addEventListener('click',close);
-  document.querySelectorAll('[data-open-profile]').forEach(button=>button.addEventListener('click',()=>open()));
-  document.addEventListener('click',event=>{const button=event.target.closest('[data-open-profile-inline]');if(button)open(button.dataset.openProfileInline||undefined)});
+  document.querySelectorAll('[data-open-profile]').forEach(button=>button.addEventListener('click',()=>open(undefined,undefined,{tap:true})));
+  document.addEventListener('click',event=>{const button=event.target.closest('[data-open-profile-inline]');if(button)open(button.dataset.openProfileInline||undefined,undefined,{tap:true})});
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!shell.hidden&&!document.querySelector('.medal-stage')){event.stopImmediatePropagation();close()}},true);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh(true)});
 
   // Premios del Circuito (circuito.js): el servidor ya los ha marcado como cobrados; aquí solo se entregan.
   // Devuelve el texto del aviso y el cofre que conviene abrir. connections = amigos conectados según el servidor.
@@ -1056,7 +1252,7 @@ ${trying?`<div class="profile-try"><p>Probando <b>${trying.name}</b></p>${trying
       // Lo apuntado mientras viajaba la petición se queda para el siguiente guardado.
       if(link.moves)for(const [reason,amount] of Object.entries(moves)){link.moves[reason]=(link.moves[reason]||0)-amount;if(!link.moves[reason])delete link.moves[reason]}
       // Lo ganado o gastado mientras viajaba la petición se conserva.
-      state.coins=Math.max(0,coins+(state.coins-sent));link.acked=coins;keepLink();store();refresh();
+      state.coins=Math.max(0,coins+(state.coins-sent));link.acked=coins;keepLink();store();refresh(true);
     }catch{}finally{sending=false;if(again)schedule();else collect()}
   }
   // Pide al servidor que pague una misión completada. Devuelve el saldo, o null si no la da por completada o falla.
@@ -1081,7 +1277,7 @@ ${trying?`<div class="profile-try"><p>Probando <b>${trying.name}</b></p>${trying
     }
     // La experiencia también es la del servidor (decisión 0065): así el nivel que se ve es el que cuenta.
     if(Number.isInteger(data.xp)&&data.xp>=0)state.xp=data.xp;
-    store();refresh();
+    store();refresh(true);
     if(!quiet&&chestTotal()>before)showToast(chestTotal()-before===1?'¡Tienes un cofre nuevo!':`¡Tienes ${chestTotal()-before} cofres nuevos!`);
   }
   async function syncServer(){if(!linked)return false;try{applyServer(await cloud('estado'));return true}catch{return false}}
@@ -1093,7 +1289,7 @@ ${trying?`<div class="profile-try"><p>Probando <b>${trying.name}</b></p>${trying
       if(Array.isArray(items))state.owned=items.map(one=>one.item).filter(key=>typeof key==='string');
       // Las unidades de colección: de cada edición se enseña el número de serie más bajo que se tenga.
       if(Array.isArray(collectibles)){state.editions={};for(const one of collectibles)if(!state.editions[one.edition]||one.serial<state.editions[one.edition])state.editions[one.edition]=one.serial}
-      store();refresh();
+      store();refresh(true);
     }catch{}
     syncEditions();
   }
@@ -1103,7 +1299,8 @@ ${trying?`<div class="profile-try"><p>Probando <b>${trying.name}</b></p>${trying
     while(sending||collecting)await new Promise(resolve=>setTimeout(resolve,150));
     collecting=true;
     try{return await cloud(action,extra)}
-    catch(error){showToast(error.status===402?'No te llegan los faradios.':error.status===409?notYet:failed);return null}
+    // Sin status y sin ser una respuesta ilegible es cosa de la red: el mismo aviso que en el resto del juego.
+    catch(error){showToast(error.status===402?'No te llegan los faradios.':error.status===409?notYet:error.status||error instanceof SyntaxError?failed:'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.');return null}
     finally{collecting=false;if(again)schedule()}
   }
   // Pagar algo fuera de la tienda (las pistas). Sin cuenta, se resta aquí; con cuenta, lo cobra el servidor (decisión 0062).
@@ -1124,20 +1321,22 @@ ${trying?`<div class="profile-try"><p>Probando <b>${trying.name}</b></p>${trying
   // Saldo que devuelve el servidor tras cobrar algo (votos y propuestas de la comunidad).
   function serverCoins(coins){
     if(!Number.isInteger(coins))return;
-    state.coins=Math.max(0,coins+(state.coins-(link.acked??state.coins)));link.acked=coins;keepLink();store();refresh();
+    state.coins=Math.max(0,coins+(state.coins-(link.acked??state.coins)));link.acked=coins;keepLink();store();refresh(true);
   }
   async function attach(){
     await playerReady;const owner=playerId();let remote;
     try{remote=await cloud('leer')}catch{return}
-    const has=remote.state&&typeof remote.state==='object'&&remote.state.v;
+    const has=remote.state&&typeof remote.state==='object'&&remote.state.v,kept=has&&link.owner===owner?state.kept:[];
     if(has&&(link.owner!==owner||(remote.state.savedAt||0)>(state.savedAt||0))){
       // La cuenta manda: su progreso sustituye al de este navegador.
       const other=link.owner!==owner;hydrate({...remote.state,coins:remote.coins});
       if(other&&booted)showToast('Hemos recuperado el avatar y los faradios de tu cuenta.');
     }else if(has)state.coins=Math.max(0,remote.coins+(state.coins-(link.acked??remote.coins)));
+    // Los gestos conservados de un lado y del otro se suman: un guardado viejo, sin ellos, no los borra.
+    if(has)state.kept=Celebrations.keepOnly([...kept,...state.kept,...(link.owner===owner&&Array.isArray(remote.state.kept)?remote.state.kept:[])]);
     // Si es la misma cuenta de antes, se conserva lo que quedó pendiente de apuntar (moves) y de cobrar (claims).
-    const kept=link.owner===owner?{moves:link.moves,claims:link.claims}:{};
-    link={owner,acked:has?remote.coins:remote.coins??0,...kept};keepLink();linked=true;store();refresh();
+    const waiting=link.owner===owner?{moves:link.moves,claims:link.claims}:{};
+    link={owner,acked:has?remote.coins:remote.coins??0,...waiting};keepLink();linked=true;store();refresh();
     if(!has||state.savedAt>(remote.state.savedAt||0))await push();else collect();
     syncItems();
     document.dispatchEvent(new CustomEvent('faraday:progreso'));wheelChanged();
@@ -1168,7 +1367,7 @@ ${trying?`<div class="profile-try"><p>Probando <b>${trying.name}</b></p>${trying
   shell.addEventListener('change',event=>{if(event.target.id==='profile-name')saveNickname(event.target.value)});
   // Gastar faradios fuera de la tienda (las pistas, decisión 0039). Devuelve false si no llegan.
   function spend(amount,reason='otros'){if(!(amount>0)||state.coins<amount)return false;move(-amount,reason);save();refresh();return true}
-  window.Progress={redraw:()=>{if(!shell.hidden)draw()},tally,reaction,gestures:mode=>Celebrations.loadout(state.celebrations,mode),
+  window.Progress={redraw:()=>{if(!shell.hidden)draw()},tally,reaction,gestures:mode=>Celebrations.loadout(mine(),mode),
     // emoteWheel = la rueda de emotes del jugador para el Lobby y el Salón: [{id,name,icon}] (sus favoritos o la de siempre).
     emoteWheel,plus:()=>plus,planOffer,openPlan,collectTrendPrize,look,spend,pay,serverCoins,cloud,ask:serverAsk,syncItems,claim,linked:()=>linked,circuit:()=>({...state.circuito}),circuitPrizes,circuitCurrent,level:()=>levelOf(state.xp),casi:()=>state.casi.n,info,coins:()=>state.coins,streak:()=>state.streak.count,reward,open,REWARD,chests:()=>({...state.chests}),openChest,
     // badge = la medalla destacada, que viaja con el avatar a los duelos y a las ligas; medals = todo lo conseguido.

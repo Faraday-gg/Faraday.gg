@@ -36,7 +36,8 @@ export const CAMERAS={
   crash:{at:[CR.x-8.3,2.7,CR.z],look:[CR.x,3,CR.z],lift:.05,stand:{x:CR.x-3.3,z:CR.z+5.6,heading:Math.PI/2}}
 };
 
-export function createWorld({THREE,R,scene,screens,rivals=[]}){
+// «lite» (móviles): sombra de 1024 en vez de 2048.
+export function createWorld({THREE,R,scene,screens,rivals=[],lite=false}){
   const ramp=new THREE.DataTexture(new Uint8Array([110,110,110,255,190,190,190,255,255,255,255,255]),3,1);
   ramp.minFilter=ramp.magFilter=THREE.NearestFilter;ramp.needsUpdate=true;
   const inkLine=new THREE.LineBasicMaterial({color:INK});
@@ -81,6 +82,7 @@ export function createWorld({THREE,R,scene,screens,rivals=[]}){
 
   // ---------- La sala ----------
   const W=ROOM.w/2,D=ROOM.d/2,H=ROOM.h;
+  let sun;
   function chandelier(x,z,size=1,drop=1.1){
     const group=new THREE.Group();group.position.set(x,H,z);scene.add(group);
     const gold=plain(GOLD),bulb=plain('#fff3cf'),crystal=plain('#ffe2a0');
@@ -126,7 +128,7 @@ export function createWorld({THREE,R,scene,screens,rivals=[]}){
   {
     scene.background=new THREE.Color(NIGHT);scene.fog=new THREE.Fog(NIGHT,24,50);
     scene.add(new THREE.HemisphereLight('#ffe9c9','#3a2a3c',1.25));
-    const sun=new THREE.DirectionalLight('#ffe6c2',1.6);sun.position.set(5,14,9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0006;sun.shadow.radius=5;
+    sun=new THREE.DirectionalLight('#ffe6c2',1.6);sun.position.set(5,14,9);sun.castShadow=true;sun.shadow.mapSize.setScalar(lite?1024:2048);sun.shadow.bias=-.0006;sun.shadow.radius=5;
     Object.assign(sun.shadow.camera,{left:-16,right:16,top:14,bottom:-14,near:1,far:40});scene.add(sun);
     lamp('#ffe7c4',[RT.x,4.4,RT.z+1],15);lamp('#ffe7c4',[PK.x,4.4,PK.z+1],15);lamp(YELLOW,[SL.x,3.6,SL.z+1.6],22,10);
     lamp('#8fd8ff',[CR.x-2.6,3.2,CR.z],24,10);lamp('#ffb070',[BAR.x+2.6,3.2,BAR.z],20,9);lamp('#ffd9a8',[0,4.4,3],26,13);
@@ -337,13 +339,15 @@ export function createWorld({THREE,R,scene,screens,rivals=[]}){
   }
 
   // ---------- Crash: tres pantallas en la pared de la derecha y un mostrador delante ----------
-  const screenTextures=[];
   {
     const x=CR.x,z=CR.z;
     box(.16,3.1,9.9,INK,[x-.08,3,z]);box(.08,3.3,10.1,GOLD,[x-.03,3,z],scene,false);
     [[screens.main,4.8,0],[screens.history,2.05,-3.75],[screens.guide,2.05,3.75]].forEach(([canvas,width,dz])=>{
-      const texture=live(canvas);screenTextures.push(texture);
+      const texture=live(canvas);
       const plane=new THREE.Mesh(new THREE.PlaneGeometry(width,2.6),plain('#fff',texture));plane.rotation.y=-Math.PI/2;plane.position.set(x-.17,3,z+dz);scene.add(plane);
+      // Solo se sube a la gráfica cuando se ve; las dos pequeñas cambian una vez por ronda y les basta con cuatro veces por segundo.
+      let next=0;
+      plane.onBeforeRender=()=>{const now=performance.now();if(now>=next){texture.needsUpdate=true;next=canvas===screens.main?0:now+250}};
     });
     glow('#7fd4ff',7,[x-.5,3,z],scene,.22);
     // Mostrador con botones, y taburetes para mirar.
@@ -354,6 +358,64 @@ export function createWorld({THREE,R,scene,screens,rivals=[]}){
     sign('CRASH',CORAL,[x-.2,4.95,z],3.4).rotation.y=-Math.PI/2;
   }
 
+  // ---------- Lo que no se mueve, junto ----------
+  // La sala son más de mil piezas de un solo color con su contorno, y cada persona, cien. Dibujarlas una a una es lo que
+  // más cuesta, así que las que se mueven a la vez se funden en unas pocas, con el color en los vértices: se ve lo mismo.
+  // Funde lo que cuelga de «root» sin entrar en «loose» (lo que se mueve por su cuenta). Lo invisible, lo transparente y
+  // lo que lleva textura se queda suelto. Con «zones» separa por zonas de la sala, para no dibujar las que no se ven.
+  function fuse(root,loose,zones=false){
+    const lots=new Map(),baked=[],center=new THREE.Vector3(),point=new THREE.Vector3(),turned=new THREE.Matrix3(),local=new THREE.Matrix4();
+    root.updateWorldMatrix(true,true);
+    const home=root.matrixWorld.clone().invert();
+    (function gather(node){
+      if(node!==root&&(!node.visible||loose.has(node)))return;
+      for(const child of node.children)gather(child);
+      const {geometry,material}=node,line=node.isLineSegments;
+      if(!line&&!(node.isMesh&&(material.isMeshToonMaterial||material.isMeshBasicMaterial)&&!material.map&&!material.transparent&&!material.vertexColors))return;
+      let key=[line?'line':material.type+material.side+(material.gradientMap?.id??''),node.castShadow,node.receiveShadow].join();
+      if(zones){
+        geometry.computeBoundingSphere();center.copy(geometry.boundingSphere.center).applyMatrix4(node.matrixWorld);
+        key+=[,Math.round(center.x/9),Math.round(center.z/7)];
+      }
+      if(!lots.has(key))lots.set(key,[]);
+      lots.get(key).push(node);baked.push(node);
+    })(root);
+    for(const nodes of lots.values()){
+      const first=nodes[0],line=first.isLineSegments,size=geometry=>geometry.index?.count??geometry.attributes.position.count;
+      let points=0,corners=0;
+      for(const {geometry} of nodes){points+=geometry.attributes.position.count;corners+=size(geometry)}
+      const position=new Float32Array(points*3),normal=line?null:new Float32Array(points*3),color=line?null:new Float32Array(points*3),index=line?null:new Uint32Array(corners);
+      let at=0,to=0;
+      for(const {geometry,material,matrixWorld} of nodes){
+        const from=geometry.attributes,count=from.position.count;
+        turned.getNormalMatrix(local.multiplyMatrices(home,matrixWorld));
+        for(let i=0;i<count;i++){
+          const k=(at+i)*3;
+          point.fromBufferAttribute(from.position,i).applyMatrix4(local).toArray(position,k);
+          if(line)continue;
+          point.fromBufferAttribute(from.normal,i).applyMatrix3(turned).normalize().toArray(normal,k);
+          material.color.toArray(color,k);
+        }
+        if(!line)for(let i=0,n=size(geometry);i<n;i++)index[to++]=(geometry.index?geometry.index.getX(i):i)+at;
+        at+=count;
+      }
+      const geometry=new THREE.BufferGeometry();
+      geometry.setAttribute('position',new THREE.BufferAttribute(position,3));
+      let whole;
+      if(line)whole=new THREE.LineSegments(geometry,inkLine);
+      else{
+        geometry.setAttribute('normal',new THREE.BufferAttribute(normal,3));geometry.setAttribute('color',new THREE.BufferAttribute(color,3));
+        geometry.setIndex(new THREE.BufferAttribute(index,1));
+        const material=first.material.clone();material.color.set('#fff');material.vertexColors=true;
+        whole=new THREE.Mesh(geometry,material);
+      }
+      whole.castShadow=first.castShadow;whole.receiveShadow=first.receiveShadow;root.add(whole);
+    }
+    // Las hijas van antes que su madre. Si a una pieza le queda algo colgando (un logotipo), sigue ahí pero no se dibuja.
+    for(const node of baked)if(node.children.length)node.layers.disableAll();else node.removeFromParent();
+  }
+  fuse(scene,new Set([wheel,...faces]),true);
+
   // ---------- Gente de la casa ----------
   const A3=window.Avatar3D,dealers={},guests=new THREE.Group();scene.add(guests);
   function person(look,{x,z,heading},seated,parent=scene){
@@ -361,6 +423,9 @@ export function createWorld({THREE,R,scene,screens,rivals=[]}){
     model.group.traverse(node=>{if(node.isMesh)node.castShadow=true});
     model.group.position.set(x,seated?-.28:0,z);model.group.rotation.y=heading;parent.add(model.group);
     if(seated)for(const leg of model.parts.legs)leg.rotation.x=-1.12;
+    // Solo mueven el tronco, el cuello y los brazos (pose y update).
+    const joints=[model.parts.upper,model.parts.neck,...model.parts.arms.flatMap(({arm,fore})=>[arm,fore])],moving=new Set(joints);
+    for(const joint of [model.group,...joints])fuse(joint,moving);
     return {model,x,z,heading,gesture:0,hand:1,seed:Math.random()*20};
   }
   const sitters=[];
@@ -423,7 +488,11 @@ export function createWorld({THREE,R,scene,screens,rivals=[]}){
         arms.forEach(({arm,fore,side})=>{arm.rotation.set(-.5,0,side*.22);fore.rotation.set(-.95+Math.sin(t*.9+side)*.04,0,side*-.3)});
       }
       for(const plane of faces)plane.rotation.y=Math.atan2(camera.position.x-plane.parent.position.x,camera.position.z-plane.parent.position.z);
-      for(const texture of screenTextures)texture.needsUpdate=true;
+    },
+    // Baja la sombra a 1024 en un equipo que no llega. Devuelve si había algo que bajar.
+    softenShadow(){
+      if(sun.shadow.mapSize.x<=1024)return false;
+      sun.shadow.mapSize.setScalar(1024);sun.shadow.map?.dispose();sun.shadow.map=null;return true;
     }
   };
 }

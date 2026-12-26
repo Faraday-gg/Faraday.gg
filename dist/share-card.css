@@ -5,8 +5,11 @@
 @keyframes share-in{from{opacity:0;transform:translateY(14px) scale(.98)}}
 .share-dialog h2{margin:0 40px 4px 0;font:700 24px/1.15 var(--display);letter-spacing:-.04em}
 .share-hint{margin:0 0 14px;font-size:14px;line-height:1.45;color:#4d5359}
-.share-close{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1.5px solid #20263040;background:transparent;color:var(--ink);font-size:24px;line-height:1}
+.share-close{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1.5px solid #20263040;background:transparent;color:var(--ink)}
 .share-close:hover{background:#2026300f}
+/* La × de esta ventana no se va con el contenido. La del cuadro de la pista sigue como está. */
+.share-dialog .share-close{display:block;position:sticky;top:-10px;right:auto;z-index:1;margin:-10px -10px -30px auto;background:var(--cream)}
+.share-dialog.is-golden .share-close{background:#fff4c4}
 .share-preview{display:grid;place-items:center;aspect-ratio:9/16;max-height:min(54vh,560px);margin:0 auto;border-radius:18px;background:#2026300f;overflow:hidden}
 .share-preview img{display:block;width:100%;height:100%;object-fit:contain}
 .share-loading{margin:0;padding:20px;text-align:center;font-size:14px;color:#4d5359}
@@ -21,5 +24,6 @@
 .share-status{margin:10px 0 0;min-height:1.4em;text-align:center;font-size:13px;font-weight:700;color:#4d5359}
 .share-status:empty{margin:0;min-height:0}
 .share-dialog.is-golden{background:linear-gradient(160deg,#fff4c4,#ffe58a)}
-@media(max-width:560px){.share-dialog{padding:18px 16px 14px;border-radius:24px}.share-preview{max-height:52vh}}
+@media(max-width:560px){.share-dialog{padding:18px 16px 14px;border-radius:24px}.share-dialog .share-close{top:-6px;margin:-6px -4px -34px auto}.share-preview{max-height:52vh}}
+@media(max-height:700px){.share-preview{max-height:40vh}.share-text{max-height:calc(6em + 20px);overflow:auto}}
 @media(prefers-reduced-motion:reduce){.share-dialog[open]{animation:none}}

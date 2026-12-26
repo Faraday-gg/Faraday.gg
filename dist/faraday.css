@@ -1,0 +1,24 @@
+/* Cuadro de «¿Por qué Faraday?» y de los faradios (faraday.js). El aspecto es el del cuadro de la cuenta (.auth-dialog, styles.css). */
+.faraday-dialog .auth-lead{margin-bottom:12px}
+.faraday-dialog .auth-lead:last-child{margin-bottom:6px}
+/* En la cuenta, <strong> es un correo y puede partirse por cualquier letra; aquí es un nombre o una cifra. */
+.faraday-dialog .auth-lead strong{word-break:normal}
+#faraday-amount{white-space:nowrap}
+#faraday-faradios .section-kicker{margin-right:40px}
+@media(prefers-reduced-motion:reduce){.faraday-dialog[open]{animation:none}}
+
+/* Pie de la portada: es un botón con el aspecto de los enlaces de al lado, y toma de ellos el alto en cada tamaño. */
+.portal-legal button{position:relative;align-self:stretch;border:0;padding:2px;background:none;font:700 12px var(--font);color:var(--portal-muted);white-space:nowrap}
+.portal-legal button:hover{text-decoration:underline;text-underline-offset:3px}
+/* En pantallas anchas la fila mide 22 px: la zona de toque baja hasta el borde de la página. Hacia arriba taparía GitHub y,
+   por debajo de 1250 px, los enlaces pasan a dos líneas y taparía «Términos». */
+@media(min-width:1250px){.portal-legal button::after{content:'';position:absolute;inset:0 0 -12px}}
+/* En una sola línea también a 320 px y en portátiles de 1280: el hueco entre enlaces es lo que sobra de la columna. */
+@media(max-width:359px),(min-width:1250px) and (max-width:1365px){.portal-legal{column-gap:clamp(4px,calc((100% - 288px)/3),12px)}}
+
+/* El saldo del perfil es un botón con el mismo aspecto de siempre. */
+#profile-coins{position:relative;border:0;color:var(--ink)}
+#profile-coins::after{content:'';position:absolute;inset:-5px 0}
+/* Al redibujarse el saldo se cambia la moneda: si el dedo estaba sobre ella, el toque se perdería. */
+#profile-coins .coin{pointer-events:none}
+@media(hover:hover){#profile-coins:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}}

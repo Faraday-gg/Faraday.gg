@@ -60,6 +60,13 @@ Las dos columnas de anuncios a los lados del juego (`dist/side-ads.js`, [decisi�
 
 Una modalidad nueva no añade anuncios dentro de sus rondas ni junto a sus controles. Si tiene una vista inmersiva o a pantalla completa, debe quedar fuera de las columnas igual que el casino, Ascensión, Archivo Vivo y Traza: revisa cómo lo decide `dist/side-ads.js` y compruébalo en escritorio ancho.
 
+## Pantallas nuevas
+
+Una pantalla que ocupa toda la ventana entra con el mismo movimiento que las demás y para lo que hay debajo ([decisión 0148](decisiones/0148-pulido-general-y-tema-electrico.md)):
+
+- Añádela a la regla de `screen-in` en `dist/styles.css`.
+- Si no es un `<dialog>`, añádela también a `LAYERS` en `dist/home-cover.js`. Sin eso, el avatar de la portada se sigue dibujando debajo sin que nadie lo vea.
+
 ## Estados que comprobar
 
 - Invitado y cuenta gratuita; con cobro configurado y sin él.

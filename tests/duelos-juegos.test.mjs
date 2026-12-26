@@ -402,6 +402,9 @@ try{
   assert(/rules\.rushMs/.test(duelJs)&&/rules\.roundMs/.test(duelJs),'El reloj del duelo usa los tiempos de la vista');
   for(const id of GAME_IDS)assert(gamesJs.includes(`id:'${id}'`),`dist/duel-games.js no conoce el juego ${id}`);
   for(const piece of ['window.Duel=','create(','join(','cancel(','open,create,join,cancel,GAMES','GAMES','Voice?.connect','Voice?.update','Voice?.reset'])assert(duelJs.includes(piece),`dist/duel.js ya no expone o engancha: ${piece}`);
+  // Cerrar deja el portal vacío (al reabrir no se ve la partida anterior) y Escape cierra primero «Jugar con amigos».
+  assert(duelJs.includes("content.replaceChildren();setView('result')"),'close() vacía el contenido del duelo');
+  assert(duelJs.includes("$('#duel-friends')?.open)closeFriends();"),'Escape cierra antes la ventana de amigos');
   // dist/duel-games.js pinta esas mismas vistas: se carga aquí con un navegador de mentira y se le pasan las vistas reales.
   {
     // El tablero de Traza (dist/tendencias-tablero.js) es el mismo de la partida individual: se carga antes, como en la página.
@@ -424,6 +427,7 @@ try{
       const shown=Games.reveal(reveal,ui);clean(shown.head,`El resultado de ${game}`);clean(shown.extra,`El detalle de ${game}`);
       assert.equal(shown.head.match(/data-points="/g).length,2,'Una columna con sus puntos por jugador');assert(shown.head.includes(`data-points="${reveal.round.points[1]}"`));
       clean(Games.review(final,ui),`El repaso de ${game}`);
+      assert(!/\bpts\b/.test(shown.extra+Games.review(final,ui)),`${game} escribe «puntos», no «pts»`);
       clean(Games.sent({...question,round:{...question.round,yourGuess:reveal.round.guesses[0]}},null),`La respuesta enviada de ${game}`);
     }
     // Ascensión: categoría, texto libre y, en el resultado, las fuentes de la categoría.

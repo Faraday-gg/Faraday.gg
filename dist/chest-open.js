@@ -94,8 +94,12 @@
   }
 
   let stage=null;
+  // El botón de cada pieza en el resumen: qué pone, qué queda puesto al tocarlo y dónde.
+  const useOf=reward=>reward.use||{label:'Ponérmelo',done:'Puesto ✓',place:reward.slot};
   // rewards: premios ya preparados por progress.js ({kind:'coins', amount, instead?} o {kind:'item', rarity, name,
-  // slot, art, figure, key}). more: cofres que quedan por abrir. onEquip(key) pone la pieza; onMore abre el siguiente.
+  // slot, art, figure, key}). moving = en el resumen se enseña su figura animada, no la foto (los gestos); use = {label, done, place}
+  // de su botón, si no es «Ponérmelo»: en cada sitio (place) solo cabe uno. more: cofres que quedan por abrir. onEquip(key) pone la
+  // pieza; onMore abre el siguiente.
   function play(type,rewards,{more=0,onMore,onClose,onEquip}={}){
     if(stage)return;
     const chest=Chests.CHESTS[type],opener=document.activeElement,timers=[],calm=reduced();
@@ -188,7 +192,7 @@
     // 8. Resumen: todo lo que ha tocado, con la opción de ponerse cada pieza.
     function finish(){
       timers.forEach(clearTimeout);timers.length=0;shown=Math.max(shown,top);bed.resolve(shown);set('summary');stage.dataset.rarity=best;cards.hidden=true;walk.hidden=true;summary.hidden=false;
-      summary.innerHTML=`<p class="chest-kicker">Cofre ${chest.name}</p><h2>¡Tus premios!</h2><ul class="chest-loot">${rewards.map((reward,i)=>`<li data-glow="${glowOf(reward)}">${reward.kind==='coins'?`<span class="card-coin" aria-hidden="true">≈</span><b>+${int(reward.amount)} faradios</b>${reward.instead?`<small>Ya tienes todas las ${PLURAL[reward.instead]}</small>`:''}`:`<span class="card-art">${reward.art}</span><b>${reward.name}</b><small class="card-rarity">${Chests.LABEL[reward.rarity]}</small><small>${reward.slot}</small><button type="button" class="chest-wear" data-wear="${i}">Ponérmelo</button>`}</li>`).join('')}</ul>
+      summary.innerHTML=`<p class="chest-kicker">Cofre ${chest.name}</p><h2>¡Tus premios!</h2><ul class="chest-loot">${rewards.map((reward,i)=>`<li data-glow="${glowOf(reward)}">${reward.kind==='coins'?`<span class="card-coin" aria-hidden="true">≈</span><b>+${int(reward.amount)} faradios</b>${reward.instead?`<small>Ya tienes todas las ${PLURAL[reward.instead]}</small>`:''}`:`<span class="card-art">${reward.moving?reward.figure:reward.art}</span><b>${reward.name}</b><small class="card-rarity">${Chests.LABEL[reward.rarity]}</small><small>${reward.slot}</small><button type="button" class="chest-wear" data-wear="${i}">${useOf(reward).label}</button>`}</li>`).join('')}</ul>
 <div class="chest-actions">${more?`<button type="button" class="game-primary" data-more>Abrir otro (${more}) <span aria-hidden="true">→</span></button>`:''}<button type="button" class="${more?'game-secondary':'game-primary'}" data-done>Listo</button></div>`;
       live.textContent='Premios: '+rewards.map(describe).join('; ');
       find(more?'[data-more]':'[data-done]').focus();
@@ -207,7 +211,11 @@
       if(target===box){tap();return}
       if(target.classList.contains('chest-card')){flip(target);return}
       if(target.classList.contains('chest-skip')){finish();return}
-      if(target.dataset.wear!==undefined){onEquip?.(rewards[Number(target.dataset.wear)].key);summary.querySelectorAll('.chest-wear').forEach(button=>{if(rewards[Number(button.dataset.wear)].slot===rewards[Number(target.dataset.wear)].slot){button.disabled=false;button.textContent='Ponérmelo'}});target.disabled=true;target.textContent='Puesto ✓';return}
+      if(target.dataset.wear!==undefined){
+        const reward=rewards[Number(target.dataset.wear)],use=useOf(reward);onEquip?.(reward.key);
+        summary.querySelectorAll('.chest-wear').forEach(button=>{const other=useOf(rewards[Number(button.dataset.wear)]);if(other.place===use.place){button.disabled=false;button.textContent=other.label}});
+        target.disabled=true;target.textContent=use.done;live.textContent=`${reward.name}: ${use.done.replace(' ✓','')}`;return;
+      }
       if(target.hasAttribute('data-more')){close(true);return}
       if(target.hasAttribute('data-done'))close();
     });

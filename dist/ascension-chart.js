@@ -20,5 +20,11 @@
     </svg><figcaption><span>▥ Resultados reales</span>${normal?'<span class="ascension-chart-key">Curva normal ajustada</span>':''}</figcaption>
     <p class="ascension-chart-note">${normal?'La curva aproxima la media y la dispersión de otros jugadores; las barras muestran sus resultados reales.':rank.others<2?'La curva aparecerá a partir de dos resultados de otros jugadores.':'Los resultados coinciden: no hay dispersión suficiente para ajustar una curva normal.'}</p></figure>`;
   }
-  window.AscensionChart={render};
+  // Frase bajo el puesto (con más jugadores): «Superas al 0 %» sonaba a castigo incluso empatando en cabeza.
+  function standing({position,percentile}){
+    if(percentile===0)return position===1?'Compartes el primer puesto.':'Mañana tienes otra oportunidad de subir.';
+    // Por detrás del primero, el redondeo no puede decir que superas a todos.
+    return `Superas al ${position>1?Math.min(99,percentile):percentile}\u00a0% de las otras ascensiones completadas de esta edición.`;
+  }
+  window.AscensionChart={render,standing};
 })();

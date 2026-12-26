@@ -50,9 +50,11 @@ assert.equal(earned(everything).length,TOTAL);assert.equal(new Set(earned(everyt
 
 // Avance hacia el siguiente nivel.
 const streak=MEDALS.find(def=>def.id==='racha');
-assert.deepEqual(plain(progress(streak,{streak:0})),{level:0,complete:false,value:0,goal:3,ratio:0});
-assert.deepEqual(plain(progress(streak,{streak:5})),{level:1,complete:false,value:5,goal:7,ratio:5/7});
-assert.deepEqual(plain(progress(streak,{streak:250})),{level:4,complete:true,value:250,goal:100,ratio:1});
+assert.deepEqual(plain(progress(streak,{streak:0})),{level:0,complete:false,value:0,goal:3,unit:'días',ratio:0});
+assert.deepEqual(plain(progress(streak,{streak:5})),{level:1,complete:false,value:5,goal:7,unit:'días',ratio:5/7});
+assert.deepEqual(plain(progress(streak,{streak:250})),{level:4,complete:true,value:250,goal:100,unit:'días',ratio:1});
+// La vitrina no dice «0 / 1 retos»: con meta 1 la unidad va en singular.
+assert.deepEqual(plain(MEDALS.filter(def=>def.goals[0]===1).map(def=>progress(def,{}).unit)),['«Casi casi»','reto','victoria','cofre','semana']);
 assert.equal(level(BADGES[0],{first:1}),1);
 
 // Identificadores: lo que no existe no se pinta (llega del servidor, escrito por otro jugador).
@@ -64,4 +66,29 @@ assert.match(art('casi-1',{locked:true}),/data-locked/);
 // La vitrina ordena por dificultad: diamante, oro e insignia, plata, bronce.
 assert.deepEqual(['racha-1','triplete','casi-4','retos-2','cerca-3'].sort((a,b)=>rank(b)-rank(a)),['casi-4','triplete','cerca-3','retos-2','racha-1']);
 
+// El aviso espera con el menú, un juego en <dialog> o un duelo delante, y no se pierde: sale al quitarse, con todo sumado.
+{
+  let covered=true,watch=null,shown=null;
+  const node=()=>({className:'',innerHTML:'',classList:{add(){},remove(){}},addEventListener(type,run){this.click=run},remove(){if(shown===this)shown=null}});
+  const body={classList:{contains:name=>name==='menu-open'&&covered},append(one){shown=one}};
+  const web={document:{body,documentElement:{},createElement:node,querySelector:()=>null},matchMedia:()=>({matches:true}),requestAnimationFrame:run=>run(),setTimeout:()=>0,clearTimeout(){},
+    MutationObserver:class{constructor(run){watch=run}observe(){}disconnect(){watch=null}}};
+  web.window=web;vm.createContext(web);vm.runInContext(fs.readFileSync(new URL('../dist/medals.js',import.meta.url),'utf8'),web,{filename:'dist/medals.js'});
+  let opened=0;const open=()=>opened++;
+  web.Medals.announce(['racha-1'],open);web.Medals.announce(['casi-2'],open);assert.equal(shown,null,'Con el menú abierto no sale');
+  covered=false;watch();assert.match(shown.innerHTML,/2 logros nuevos/,'Al cerrarlo sale, con los dos logros');
+  covered=true;watch();covered=false;watch();assert.match(shown.innerHTML,/2 logros nuevos/,'Si el menú se abre a mitad, vuelve a salir');
+  shown.click();assert.equal(opened,1);assert.equal(watch,null,'Una vez visto, deja de vigilar');
+}
+
+// El aviso de una medalla no destripa un cofre: con uno abierto (o pidiéndose al servidor) no se mira si hay logros nuevos,
+// y el premio se guarda antes de la animación y se repinta después de abrirla. Al cerrar, refresh() vuelve a mirarlo.
+{
+  const progress=fs.readFileSync(new URL('../dist/progress.js',import.meta.url),'utf8');
+  assert.match(progress,/function checkMedals\(\)\{[^}]*?if\(ChestOpen\.open\|\|opening\)return;/);
+  const show=progress.slice(progress.indexOf('function showChest('),progress.indexOf('function buyChest('));
+  const saved=show.indexOf('save();'),played=show.indexOf('ChestOpen.play('),painted=show.lastIndexOf('refresh();');
+  assert.ok(saved>0&&saved<played&&played<painted,'showChest: guardar, abrir la animación y repintar, en ese orden');
+  assert.match(show,/onClose:\(\)=>setTimeout\(refresh\)/,'Al cerrar el cofre se anuncian las medallas pendientes');
+}
 console.log(`OK: ${TOTAL} logros (${MEDALS.length} medallas de 4 niveles y ${BADGES.length} insignias), regla, avance e identificadores.`);

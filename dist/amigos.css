@@ -2,6 +2,14 @@
    como en «Tu perfil». Sale en dos sitios: compacta en el bloque «Con amigos» de la portada (#portal-friends, fondo
    oscuro) y completa en el cajón de amigos (#social-friends, fondo claro). Va después de home.css y pisa lo que haga falta. */
 
+/* El cajón queda fuera de las pantallas de juego, que son las que definen estas variables: sin ellas .game-primary
+   sale transparente. */
+.social-drawer{--g-accent:var(--ink);--g-on-accent:var(--paper);--g-fg:var(--ink)}
+/* En una conversación los accesos sobran y empujan el campo de escribir fuera de la pantalla. */
+.social-content:has(#social-chat:not([hidden])) .social-shortcuts{display:none}
+/* Apodo y buscador, como los demás campos del panel. */
+.social-content :is(#social-name,#social-search-q){-webkit-appearance:none;appearance:none;width:100%;min-width:0;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-size:16px}
+
 /* La cara y el punto de estado, comunes a los dos sitios */
 .friend-face{position:relative;flex:none;display:inline-grid;line-height:0}
 .friend-face .duel-avatar{--size:36px}
@@ -132,6 +140,6 @@
   .portal-friends .friends-cta>span:first-child{min-width:0}
 }
 
-/* Menú: la entrada «Amigos y ligas» marca si hay algo nuevo (solicitudes, retos o mensajes). */
+/* Menú: la entrada «Amigos» marca si hay algo nuevo (solicitudes, retos o mensajes). */
 .menu-link.has-news .menu-ico{position:relative}
 .menu-link.has-news .menu-ico::after{content:"";position:absolute;top:-2px;right:-2px;width:9px;height:9px;border-radius:50%;background:#e0483e}
