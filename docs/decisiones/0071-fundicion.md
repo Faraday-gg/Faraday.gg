@@ -5,6 +5,8 @@
 - **Quién:** Luis, con Claude Code
 - **Concreta a:** la [0055](0055-tokenomics-suscripcion-y-mercado.md). Es la segunda entrega de la fase 3 («escasez»), después de las ediciones de colección ([0067](0067-ediciones-de-coleccion.md)).
 
+> **Nota (2026-12-26):** volver a comprar una pieza reciclada o fundida no se cobraba con cuenta, porque el cobro se apuntaba solo con la clave de la pieza. Ahora el servidor cuenta en `stats.gone` cuántas veces se ha destruido cada pieza y lo añade a la referencia del apunte (`top:sud-gris#1`). Lo prueba `tests/fundicion.test.mjs`. No necesita migración.
+
 ## Contexto
 
 La 0055 pide una fundición: «quemar 5 artículos para obtener 1 de la rareza siguiente, o reciclarlos por un 20 % de su precio de emisión», para que cualquier pieza tenga un valor mínimo. Hasta ahora una pieza que no gustaba se quedaba en el armario para siempre, y quien abría muchos cofres acumulaba comunes sin uso.
