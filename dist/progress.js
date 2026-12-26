@@ -58,13 +58,14 @@
 
   // chests = cofres sin abrir; charge = batería (0–99); pity = cofres seguidos sin épica ni legendaria; bought = compras de hoy.
   // look = lo que lleva puesto (incluye el cuerpo, hombre o mujer); closet = el último look de cada cuerpo, para recuperarlo al cambiar.
-  const fresh=()=>({v:1,xp:0,coins:0,owned:[],look:{...Avatar.DEFAULT},closet:{},days:[],streak:{count:0,last:''},missions:{},chests:{},charge:0,pity:0,kept:[],bought:{day:'',count:0},casi:{n:0,ids:[]},
+  const fresh=()=>({v:1,xp:0,coins:0,owned:[],look:{...Avatar.DEFAULT},closet:{},days:[],streak:{count:0,last:''},missions:{},chests:{},charge:0,pity:0,kept:[],keptBasics:[],bought:{day:'',count:0},casi:{n:0,ids:[]},
     // stats = cifras de las medallas que no salen del resto del progreso; medals = got {id: fecha}, fresh = sin ver, pin = la destacada.
     stats:null,medals:{got:{},fresh:[],pin:''}});
   const STATS=['streak','near','round','exact','trio','early','archive','wins','run','duelStreak','flawless','chests','missions','weekSet','leagueWins','league','pioneer'];
   const stored=key=>{try{return JSON.parse(localStorage.getItem(key))}catch{return null}};
   // Prepara el progreso: el de este navegador al cargar o el de la cuenta (decisión 0052) al entrar en otro dispositivo.
   let state;
+  const guideOf=value=>({paid:Array.isArray(value?.paid)?value.paid.filter(id=>typeof id==='string'):[],chest:value?.chest===true});
   function hydrate(saved){
     state=fresh();
     try{
@@ -80,9 +81,13 @@
     if(!state.bought||typeof state.bought!=='object')state.bought={day:'',count:0};
     state.casi=CasiCasi.normalize(state.casi);
     state.celebrations=Celebrations.normalize(state.celebrations);
-    // kept = los gestos de pago que ya usaba quien viene de antes de que costaran (decisión 0147): son suyos y ni se cobran ni se
-    // funden. Se mira una vez, con el primer progreso guardado que no lo trae.
+    // kept = los siete gestos que ya usaba quien viene de antes de que costaran (decisión 0147); keptBasics = las piezas y gestos
+    // que llevaba o tenía elegidos cuando lo básico del armario pasó a costar (decisión 0149). Son suyos y ni se cobran, ni se
+    // funden, ni salen en cofres. Cada lista se calcula una vez, con el primer progreso guardado que no la trae: que venga, aunque
+    // vacía, es la señal de que ese paso ya está hecho. Una pestaña que ya estaba abierta con la versión anterior borra
+    // keptBasics al guardar, y la siguiente carga lo calcula otra vez con lo que se lleve puesto entonces (se acepta, 0149).
     state.kept=saved&&typeof saved==='object'&&!Array.isArray(saved.kept)?Celebrations.kept(saved):Celebrations.keepOnly(state.kept);
+    state.keptBasics=saved&&typeof saved==='object'&&!Array.isArray(saved.keptBasics)?Celebrations.keptBasics(saved):Celebrations.keepOnly(state.keptBasics);
     // emotes = los emotes favoritos, en orden: la rueda de emotes del jugador (como mucho Celebrations.WHEEL_MAX).
     state.emotes=Celebrations.favorites(state.emotes);
     // Cifras de las medallas. Quien ya jugaba conserva lo que se puede saber: su racha y sus duelos ganados.
@@ -97,6 +102,8 @@
     {const duels=stored('casi-casi:duelo:progreso')||{};state.plays=Stats.normalize(state.plays,{days:state.days.length,wins:duels.wins,draws:duels.draws,losses:duels.losses})}
     // Circuito de amigos (decisión 0038, circuito.js): welcome = entró invitado y cobró la bienvenida; n = amigos conectados
     // (lo dice el servidor); storm = ya recibió el cofre Tormenta de las 3 conexiones; current = días de corriente ya cargados.
+    // Guía (decisión 0150, guia.js): los capítulos ya cobrados y si se tiene su cofre final. Con cuenta lo dice el servidor.
+    state.guia=guideOf(state.guia);
     {const c=state.circuito&&typeof state.circuito==='object'?state.circuito:{};state.circuito={welcome:c.welcome===true,n:Number.isInteger(c.n)&&c.n>0?c.n:0,storm:c.storm===true,current:c.current&&typeof c.current==='object'?c.current:{}}}
   }
   hydrate(stored(KEY));
@@ -118,7 +125,7 @@
   const RANK_IDS=Avatar.RANKS.map(([id])=>id),rankName=id=>(Avatar.RANKS.find(([rank])=>rank===id)||[])[1]||id;
   const bestRank=()=>RANK_IDS.indexOf(window.Ranked?window.Ranked.best():stored('casi-casi:rango:mio')?.best);
   const reached=item=>bestRank()>=RANK_IDS.indexOf(item.rango),medalled=item=>!!state.medals?.got?.[item.medalla];
-  const owns=item=>item.plus?plus:(!item.price&&!Avatar.earned(item)&&!item.edition)||(item.rango&&reached(item))||(item.medalla&&medalled(item))||serialOf(item)>0||(item.circuito&&circuit(item))||(item.level&&levelOf(state.xp)>=item.level)||(item.casi&&state.casi.n>=item.casi)||state.owned.includes(item.slot+':'+item.id)||state.kept.includes(item.slot+':'+item.id);
+  const owns=item=>item.plus?plus:(!item.price&&!Avatar.earned(item)&&!item.edition)||(item.rango&&reached(item))||(item.medalla&&medalled(item))||serialOf(item)>0||(item.circuito&&circuit(item))||(item.level&&levelOf(state.xp)>=item.level)||(item.casi&&state.casi.n>=item.casi)||state.owned.includes(item.slot+':'+item.id)||state.kept.includes(item.slot+':'+item.id)||state.keptBasics.includes(item.slot+':'+item.id);
   // Lo que se lleva puesto siempre es algo que se tiene: si no, vuelve la pieza por defecto.
   function look(){const result=Avatar.normalize(state.look),base=Avatar.defaults(result.body);for(const [slot] of Avatar.SLOTS)if(!owns(Avatar.find(slot,result[slot])))result[slot]=base[slot];return result}
   // Los gestos elegidos, solo los que se tienen (decisión 0147): donde falte uno, el original del juego.
@@ -375,7 +382,7 @@
   function specialCard(value,current=look()){
     const on=cueValue(cueOpen)===value,clip=cueReaction(cueOpen,value).clip,doing=emoteOf(clip)?.name||'Sin gesto';
     const [name,note]=value==='none'?['Sin gesto','Se queda quieto']:value===''&&specials().length>2?['El general',doing]:['El de siempre',doing];
-    return `<button type="button" class="profile-tile cue-special${on?' is-on':''}" data-cue-pick="${value}" data-rarity="comun" aria-pressed="${on}"><span class="tile-art">${gesturePhoto(clip,current)}</span>${on?'<span class="tile-badge" aria-hidden="true">✓</span>':''}<span class="tile-name">${name}<small>${note}</small></span><span class="tile-state${on?' on':''}">${on?'Puesto':'Gratis'}</span></button>`;
+    return `<button type="button" class="profile-tile cue-special${on?' is-on':''}" data-cue-pick="${value}" data-rarity="comun" aria-pressed="${on}"><span class="tile-art">${gesturePhoto(clip,current)}</span>${on?'<span class="tile-badge" aria-hidden="true">✓</span>':''}<span class="tile-name">${name}<small>${note}</small></span><span class="tile-state${on?' on':''}">${on?'Puesto':'Incluido'}</span></button>`;
   }
   // La carta de un gesto en su sitio: con «Puesto» si es el del momento abierto o, en Emotes, con su estrella para la rueda.
   const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"/></svg>';
@@ -806,7 +813,7 @@ ${chosen?medalDetail(chosen,stats):''}
   function flyCoins(origin,before){
     const pill=$('#profile-coins'),paint=n=>{coinShow=n;pill.innerHTML=coins(n)};
     if(!window.CoinFly||shell.hidden||!(state.coins>before))return;
-    CoinFly.fly({from:origin,pill,start:before,end:state.coins,paint,done:()=>{coinShow=null}});
+    return CoinFly.fly({from:origin,pill,start:before,end:state.coins,paint,done:()=>{coinShow=null}});
   }
   // Perfil y cuenta (antes, el botón con la inicial de la portada): el apodo de duelos, ligas y comunidad, y entrar o salir.
   const NICK='casi-casi:duelo:perfil';
@@ -1022,7 +1029,8 @@ ${tryBox()}
     if(target.dataset.slot){slot=target.dataset.slot;trying=null;leaveGestures();draw();return}
     if(target.dataset.show){show=target.dataset.show;redrawResults();refocus(`[data-show="${show}"]`);return}
     // «Bailar»: un baile al azar de los de la decisión 0053; el nombre sale en el botón.
-    if(target.dataset.dance!==undefined){const name=window.Avatar3D?.dance?.(main.querySelector('.profile-figure'),Celebrations.EMOTES.filter(item=>item.kind==='baile'&&owns(item)).map(item=>item.id));if(name)target.innerHTML=`<span aria-hidden="true">♪</span> ${emoteOf(name)?.name||name}`;return}
+    // Quien aún no tiene ningún baile ve el de siempre.
+    if(target.dataset.dance!==undefined){const dances=Celebrations.EMOTES.filter(item=>item.kind==='baile'&&owns(item)).map(item=>item.id),name=window.Avatar3D?.dance?.(main.querySelector('.profile-figure'),dances.length?dances:undefined);if(name)target.innerHTML=`<span aria-hidden="true">♪</span> ${emoteOf(name)?.name||name}`;return}
     // Cambiar de cuerpo: cada uno guarda su ropa y su peinado; la piel y el color de pelo se conservan.
     if(target.dataset.body){
       const now=look(),next=target.dataset.body;
@@ -1265,6 +1273,7 @@ ${tryBox()}
       shield=data.shield&&Number.isInteger(data.shield.days)?{days:data.shield.days}:null;
       if(shield&&!shieldTold){shieldTold=true;showToast(shieldNote(shield.days))}
     }
+    if(data?.guide){state.guia=guideOf(data.guide);guideKnown=true;document.dispatchEvent(new CustomEvent('faraday:guia'))}
     if(!data?.chests||typeof data.chests!=='object')return;
     const before=chestTotal();
     for(const type of Chests.TYPES)state.chests[type]=Number.isInteger(data.chests[type])&&data.chests[type]>0?data.chests[type]:0;
@@ -1318,6 +1327,27 @@ ${tryBox()}
     if(data){serverCoins(data.coins);applyServer(data,true)}
     return data;
   }
+  // Cobra un capítulo de la guía (decisión 0150). Con cuenta lo paga el servidor; sin ella, este navegador, una vez cada uno.
+  // Es un premio único: no pasa por el tope diario. Devuelve {amount, chest, stop: cancela las monedas que vuelan} o null si no se ha podido cobrar (y ya se ha avisado).
+  let guideKnown=false;
+  async function payGuide(id,origin){
+    try{await playerReady}catch{}
+    const prizes=window.Guia?.PRIZES||{},guide=state.guia;let amount=0,chest='';
+    if(!Object.hasOwn(prizes,id))return null;
+    // Con cuenta pero sin enlazar (ha fallado `leer` al arrancar), lo pagado aquí se perdería al recargar: se cobra al enlazar.
+    const who=Guia.payer({linked,account:typeof currentAccount!=='undefined'&&!!currentAccount,owner:link.owner});
+    if(who==='luego'){showToast('Capítulo terminado. El premio llegará cuando conecte tu cuenta.');return null}
+    if(who==='servidor'){
+      const data=await serverAsk('guia',{id},'No se ha podido cobrar. Prueba otra vez desde la guía.');if(!data)return null;
+      serverCoins(data.coins);applyServer(data,true);amount=data.amount||0;chest=data.chest||'';
+    }else{
+      if(!guide.paid.includes(id)){guide.paid.push(id);amount=prizes[id];move(amount,'guia')}
+      if(!guide.chest&&Object.keys(prizes).every(one=>guide.paid.includes(one))){guide.chest=true;chest=Guia.CHEST;grant(chest)}
+      save();refresh();
+    }
+    const stop=amount?flyCoins(origin,state.coins-amount):null;
+    return {amount,chest,stop};
+  }
   // Saldo que devuelve el servidor tras cobrar algo (votos y propuestas de la comunidad).
   function serverCoins(coins){
     if(!Number.isInteger(coins))return;
@@ -1326,7 +1356,7 @@ ${tryBox()}
   async function attach(){
     await playerReady;const owner=playerId();let remote;
     try{remote=await cloud('leer')}catch{return}
-    const has=remote.state&&typeof remote.state==='object'&&remote.state.v,kept=has&&link.owner===owner?state.kept:[];
+    const has=remote.state&&typeof remote.state==='object'&&remote.state.v,same=has&&link.owner===owner,kept=same?state.kept:[],device=same?{look:state.look,closet:state.closet,keptBasics:state.keptBasics}:{};
     if(has&&(link.owner!==owner||(remote.state.savedAt||0)>(state.savedAt||0))){
       // La cuenta manda: su progreso sustituye al de este navegador.
       const other=link.owner!==owner;hydrate({...remote.state,coins:remote.coins});
@@ -1334,18 +1364,22 @@ ${tryBox()}
     }else if(has)state.coins=Math.max(0,remote.coins+(state.coins-(link.acked??remote.coins)));
     // Los gestos conservados de un lado y del otro se suman: un guardado viejo, sin ellos, no los borra.
     if(has)state.kept=Celebrations.keepOnly([...kept,...state.kept,...(link.owner===owner&&Array.isArray(remote.state.kept)?remote.state.kept:[])]);
+    // Lo básico también se suma, para que cada dispositivo conserve la suya, hasta tres por hueco y cuerpo: primero lo que
+    // este llevaba puesto y lo que se lleva ahora, después lo de la cuenta.
+    if(has)state.keptBasics=Celebrations.joinBasics([device,state],[same&&remote.state.keptBasics,device.keptBasics,state.keptBasics]);
     // Si es la misma cuenta de antes, se conserva lo que quedó pendiente de apuntar (moves) y de cobrar (claims).
     const waiting=link.owner===owner?{moves:link.moves,claims:link.claims}:{};
     link={owner,acked:has?remote.coins:remote.coins??0,...waiting};keepLink();linked=true;store();refresh();
     if(!has||state.savedAt>(remote.state.savedAt||0))await push();else collect();
     syncItems();
-    document.dispatchEvent(new CustomEvent('faraday:progreso'));wheelChanged();
+    // arrived = ha llegado el progreso de una cuenta que este navegador no tenía (guia.js: quien ya jugaba no es nuevo).
+    document.dispatchEvent(new CustomEvent('faraday:progreso',{detail:{arrived:!!has&&!same,days:state.days.length}}));wheelChanged();
   }
   // Al cerrar sesión, este navegador empieza de cero: el progreso queda en la cuenta (como las respuestas, decisión 0022).
   function detach(){
     const was=linked||link.owner;linked=false;plus=false;plusUntil=null;billing=null;planKnown=true;clearTimeout(timer);
     if(!was)return;
-    link={};keepLink();hydrate(null);state.welcome=true;state.cofres=true;store();refresh();wheelChanged();
+    link={};guideKnown=false;keepLink();hydrate(null);state.welcome=true;state.cofres=true;store();refresh();wheelChanged();
   }
   // Al volver de la página de pago de Stripe (decisión 0077): el aviso de pago puede tardar unos segundos, así que se
   // pregunta al servidor varias veces hasta que la suscripción aparece.
@@ -1369,7 +1403,11 @@ ${tryBox()}
   function spend(amount,reason='otros'){if(!(amount>0)||state.coins<amount)return false;move(-amount,reason);save();refresh();return true}
   window.Progress={redraw:()=>{if(!shell.hidden)draw()},tally,reaction,gestures:mode=>Celebrations.loadout(mine(),mode),
     // emoteWheel = la rueda de emotes del jugador para el Lobby y el Salón: [{id,name,icon}] (sus favoritos o la de siempre).
-    emoteWheel,plus:()=>plus,planOffer,openPlan,collectTrendPrize,look,spend,pay,serverCoins,cloud,ask:serverAsk,syncItems,claim,linked:()=>linked,circuit:()=>({...state.circuito}),circuitPrizes,circuitCurrent,level:()=>levelOf(state.xp),casi:()=>state.casi.n,info,coins:()=>state.coins,streak:()=>state.streak.count,reward,open,REWARD,chests:()=>({...state.chests}),openChest,
+    emoteWheel,plus:()=>plus,planOffer,openPlan,collectTrendPrize,payGuide,
+    // played = a qué juegos ha jugado ya alguna vez, con los nombres de guia.js.
+    played:()=>{const any=one=>!!one&&(one.played>0||Object.keys(one.seen||{}).length>0),{answers,traza,ascension,archivo}=state.plays;return {reto:answers>0||state.days.length>0,trends:any(traza),ascension:any(ascension),archivo:any(archivo)}},
+    // guide = lo cobrado de la guía ({paid, chest}), o null mientras el servidor no lo ha dicho.
+    guide:()=>linked&&!guideKnown?null:guideOf(state.guia),look,spend,pay,serverCoins,cloud,ask:serverAsk,syncItems,claim,linked:()=>linked,circuit:()=>({...state.circuito}),circuitPrizes,circuitCurrent,level:()=>levelOf(state.xp),casi:()=>state.casi.n,info,coins:()=>state.coins,streak:()=>state.streak.count,reward,open,REWARD,chests:()=>({...state.chests}),openChest,
     // badge = la medalla destacada, que viaja con el avatar a los duelos y a las ligas; medals = todo lo conseguido.
     badge:()=>featured()[0]||'',medals:()=>gotMedals()};
   // Regalo de bienvenida: lo justo para estrenar el armario con una primera pieza.

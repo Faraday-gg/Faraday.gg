@@ -80,6 +80,14 @@ try{
     return won.join();
   };
   assert.equal(await luck([]),'emote:robot');assert.equal(await luck(['emote:robot']),'');
+  // Lo mismo con una pieza de lo básico (state.keptBasics, decisión 0149); y de un mismo hueco solo valen las tres primeras.
+  const basics=async(missing,keptBasics)=>{
+    const player=randomUUID();await progress('guardar',player,{state:{v:1,look:{body:'hombre'},chests:{rayo:FIRST_CHESTS},keptBasics},delta:0});await store.community.addItems(hashOf(player),[...PIECES.keys()].filter(key=>!missing.includes(key)),'prueba');
+    const won=[];for(let n=0;n<FIRST_CHESTS;n++){const {data}=await progress('abrir-cofre',player,{type:'rayo'});won.push(...data.rewards.filter(reward=>reward.kind==='item').map(reward=>reward.key))}
+    return won.join();
+  };
+  assert.equal(await basics(['bottom:corto-negro'],[]),'bottom:corto-negro');assert.equal(await basics(['bottom:corto-negro'],['bottom:corto-negro']),'');
+  assert.equal(await basics(['hair:ola-lado'],['hair:tazon','hair:cortina','hair:raya-lado','hair:ola-lado']),'hair:ola-lado');
   let moves=(await progress('movimientos',luis)).data.moves;
   assert.ok(moves.filter(move=>move.reason==='cofres').every(move=>move.source==='servidor'&&/^cofre-\d+-\d+$/.test(move.ref)&&move.amount>0));
 

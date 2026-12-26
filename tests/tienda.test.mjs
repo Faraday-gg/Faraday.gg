@@ -22,21 +22,22 @@ assert.equal(catalogProblem,null);
 }
 // La ampliación del armario (decisión 0146): avisa si alguien añade mal una pieza. GRID = la rejilla acordada por apartado, con la
 // que está medida la economía: cuántas gratis, a qué niveles y a qué precios. pack = archivo de dist/armario con los dibujos.
+// Desde la decisión 0149 la ampliación no tiene ninguna gratis: las que lo eran cuestan 50–80 (trajes 150; pieles 80–100).
 {
   const page={};page.window=page;vm.createContext(page);vm.runInContext(fs.readFileSync(new URL('../dist/avatar.js',import.meta.url),'utf8'),page);
   const all=Array.from(page.Avatar.CATALOG),wide=all.filter(item=>item.wide),gestures=wide.filter(item=>item.slot==='emote');
   const shared=[60,80,100,120,150,180,220,260,320,400,500,600,700,900,1200,1500,2000],both=['hombre','mujer'],any=[null];
   const GRID=[
     ['skins','costume',any,0,[14,24,40,60],[700,700,900,900,1000,1000,1200,1200,1400,1400,1600,1600,1800,2000,2400,3000]],
-    ['trajes','outfit',both,2,[7,20,36],[150,200,250,300,350,400,450,500,600,700,800,900,1200,1500,2000]],
-    ['zapatillas','shoes',both,2,[4,16,32],[80,100,120,150,180,200,250,280,320,380,450,550,700,900,1500]],
-    ['peinados','hair',both,6,[9,28],[80,80,100,120,140,160,180,200,240,280,320,380]],
-    ['tintes','hairColor',any,6,[12,45],[60,60,60,80,80,80,100,120,150,180,220,300]],
-    ['gafas','glasses',both,3,[6,22,38],[60,60,80,100,120,140,160,180,220,260,320,400,550,800]],
-    ['cuello','neck',both,3,[11,26,43],[60,60,80,100,120,140,160,180,220,260,320,400,550,800]],
-    ['extras','extra',both,3,[13,30,50],[60,80,100,120,150,180,220,260,320,400,500,650,900,1400]],
-    ['caras','face',both,7,[21,35],[60,80,100,120,150,180,220,260,320,400,550]],
-    ['pieles','skin',any,10,[18,34,55],[120,150,200,250,300,400,600]],
+    ['trajes','outfit',both,0,[7,20,36],[150,150,150,200,250,300,350,400,450,500,600,700,800,900,1200,1500,2000]],
+    ['zapatillas','shoes',both,0,[4,16,32],[50,60,80,100,120,150,180,200,250,280,320,380,450,550,700,900,1500]],
+    ['peinados','hair',both,0,[9,28],[50,50,60,60,80,80,80,80,100,120,140,160,180,200,240,280,320,380]],
+    ['tintes','hairColor',any,0,[12,45],[50,50,50,50,60,60,60,60,60,80,80,80,100,120,150,180,220,300]],
+    ['gafas','glasses',both,0,[6,22,38],[60,60,60,60,60,80,100,120,140,160,180,220,260,320,400,550,800]],
+    ['cuello','neck',both,0,[11,26,43],[50,60,60,60,60,80,100,120,140,160,180,220,260,320,400,550,800]],
+    ['extras','extra',both,0,[13,30,50],[50,50,60,60,80,100,120,150,180,220,260,320,400,500,650,900,1400]],
+    ['caras','face',both,0,[21,35],[50,50,50,60,60,60,60,60,80,100,120,150,180,220,260,320,400,550]],
+    ['pieles','skin',any,0,[18,34,55],[80,80,80,80,80,80,80,80,100,100,120,150,200,250,300,400,600]],
     ['celebraciones','emote',any,0,[17,29,42],shared],['emotes','emote',any,0,[19,33,48],shared]
   ];
   // Los dibujos, sin 3D: cada archivo recibe unas herramientas de mentira y solo se mira qué piezas trae.
@@ -75,6 +76,38 @@ assert.equal(catalogProblem,null);
   const {headers}=JSON.parse(fs.readFileSync(new URL('../vercel.json',import.meta.url),'utf8'));
   for(const {source,headers:list} of headers)if(new RegExp('^'+source+'$').test('/armario/trajes.js'))for(const one of list)assert.doesNotMatch(one.value,/immutable|stale|max-age=[1-9]/,'dist/armario no se guarda en caché sin preguntar');
 }
+// El armario casi todo de pago (decisión 0149): solo el aspecto de salida, unas pocas variaciones, los colores de pelo y de piel
+// básicos y tres gestos. «Nada» y «Ninguno» (sin id) no son piezas; lo que se gana, las ediciones y la de Plus van aparte.
+{
+  const page={};page.window=page;vm.createContext(page);vm.runInContext(fs.readFileSync(new URL('../dist/avatar.js',import.meta.url),'utf8'),page);
+  const {Avatar}=page,all=Array.from(Avatar.CATALOG),pieces=all.filter(item=>item.id&&!Avatar.earned(item)&&!item.edition&&!item.plus);
+  const free=pieces.filter(item=>!item.price).map(item=>item.slot+':'+item.id);
+  const expected=['top:cam-blanca','top:cam-negra','bottom:ancho-lavado','shoes:skate-blanco','hair:puntas','hair:rizos','hair:calvo','face:chulo','face:feliz',
+    'top:mj-top-blanco','top:mj-top-negro','bottom:mj-ancho-lavado','shoes:mj-skate-blanco','hair:mj-liso','hair:mj-ondas','hair:mj-calva','face:mj-chula','face:mj-feliz',
+    ...['negro','castano','rubio','pelirrojo','gris'].map(id=>'hairColor:'+id),...['clara','miel','tostada','canela','cacao','ebano'].map(id=>'skin:'+id),
+    'emote:saludo','emote:salto','emote:encoger'];
+  assert.equal(expected.length,32);assert.deepEqual([...free].sort(),[...expected].sort(),'Lo único que sigue gratis');
+  // El aspecto de salida de cada cuerpo es el de siempre y está entero entre lo gratis.
+  for(const body of ['hombre','mujer']){
+    const look=Avatar.defaults(body);
+    for(const [slot] of Avatar.SLOTS){const item=Avatar.find(slot,look[slot]);assert.ok(item&&!item.price&&!Avatar.earned(item),`El aspecto de salida de ${body} usa una pieza que no es gratis: ${slot}:${look[slot]}`)}
+  }
+  assert.equal(Avatar.DEFAULT.top,'cam-blanca');assert.equal(Avatar.defaults('mujer').hair,'mj-liso');
+  // Lo que dejó de ser gratis: 93 piezas baratas, ninguna por encima de la más barata que ya se pagaba en su apartado.
+  const basic=all.filter(item=>item.freeUntil===149),before=all.filter(item=>item.price>0&&item.freeUntil!==149&&!Avatar.earned(item));
+  assert.equal(basic.length,93);assert.equal(all.filter(item=>item.freeUntil===147).length,7);
+  for(const item of basic){
+    const key=item.slot+':'+item.id,cheapest=Math.min(...before.filter(one=>one.slot===item.slot&&one.for===item.for).map(one=>one.price));
+    assert.ok(item.price>0&&item.price<=cheapest,`${key} cuesta ${item.price} y lo más barato de su apartado, ${cheapest}`);
+    if(item.slot==='outfit')assert.equal(item.price,150);
+    else if(item.slot==='skin')assert.ok(item.price>=80&&item.price<=120,key);
+    else assert.ok([50,60,80].includes(item.price)&&Avatar.rarity(item)==='comun',key);
+    assert.ok(PIECES.has(key),'Se vende y sale en cofres: '+key);
+  }
+  // Las filas con pareja cuestan lo mismo en los dos cuerpos.
+  const bySlot=body=>basic.filter(item=>item.for===body).map(item=>item.slot+' '+item.price).sort();
+  assert.deepEqual(bySlot('hombre'),bySlot('mujer'));
+}
 assert.ok(fs.readFileSync(new URL('../dist/pistas.js',import.meta.url),'utf8').includes(`COST=${HINT_COST}`));
 assert.ok(JSON.parse(fs.readFileSync(new URL('../vercel.json',import.meta.url),'utf8')).functions['api/index.mjs'].includeFiles.includes('dist/avatar.js'),'En Vercel la función necesita dist/avatar.js');
 assert.ok(!REASONS.includes('tienda')&&!REASONS.includes('pistas'));
@@ -107,7 +140,7 @@ try{
 
   // Un gesto se compra como cualquier pieza; los que se ganan por nivel y los gratis no se venden.
   const eva=randomUUID(),dance=PIECES.get('emote:robot').price;await post({action:'guardar',state:{v:1},delta:dance+5},eva);
-  assert.equal((await buy(eva,'emote:giro')).status,400);
+  assert.equal((await buy(eva,'emote:salto')).status,400);
   assert.deepEqual((await buy(eva,'emote:robot')).data,{coins:5,item:'emote:robot',price:dance});
   assert.equal((await buy(eva,'emote:robot')).data.code,'tienes');assert.equal((await buy(eva,'emote:dab')).data.code,'saldo');
 
