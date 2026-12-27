@@ -6,22 +6,32 @@
     {
       "id": "archivo-2026-08-20-1",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "cultura",
       "tag": "Maratón de la vecindad",
       "title": "¿Cuántas horas tardarías en ver todos los capítulos de El Chavo del Ocho?",
       "detail": "Todos los capítulos emitidos entre 1973 y 1980, uno detrás de otro y cada uno en su media hora de programa. Fue sin querer queriendo.",
       "unit": "horas",
       "answer": 145,
-      "math": "Se emitieron 290 capítulos y cada uno ocupaba un programa de media hora: 290 × 30 min = 8.700 min; 8.700 ÷ 60 = 145 horas.",
+      "math": "La prensa suele contar 290 capítulos y cada uno ocupaba un programa de media hora: 290 × 30 min = 8.700 min; 8.700 ÷ 60 = 145 horas.",
       "referenceExpression": "290 × 30 ÷ 60",
-      "assumptions": "Contamos 290 capítulos, la cifra del texto de la Wikipedia en español (la ficha dice 312 y la tabla de temporadas suma 295, porque se cuentan distinto las partes y las repeticiones). Cada capítulo ocupa la media hora del programa; sin anuncios cada uno dura algo menos.",
+      "assumptions": "No hay un recuento oficial de capítulos: según la fuente, van de 283 a 312. Usamos 290, la cifra que más repite la prensa. Cada capítulo ocupa la media hora del programa; sin anuncios dura algo menos.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Wikipedia · El Chavo del 8",
-          "url": "https://es.wikipedia.org/wiki/El_Chavo_del_8",
-          "fact": "Se emitió entre el 26 de febrero de 1973 y el 7 de enero de 1980 en programas de media hora; en total se transmitieron 290 capítulos."
+          "title": "La Prensa · Diez curiosidades de El Chavo del 8",
+          "url": "https://www.laprensani.com/2021/12/05/suplemento/la-prensa-domingo/2919030-diez-curiosidades-del-el-chavo-del-8-que-posiblemente-no-sabia",
+          "fact": "Se emitió desde el 26 de febrero de 1973 hasta el 7 de enero de 1980, con un total de 290 episodios."
+        },
+        {
+          "title": "Merca2.0 · ¿Cuántos capítulos tiene Chespirito, «Sin querer queriendo»?",
+          "url": "https://www.merca20.com/?p=12492807",
+          "fact": "Cuenta 312 episodios de El Chavo del 8 entre 1973 y 1980."
+        },
+        {
+          "title": "SensaCine · El Chavo del Ocho",
+          "url": "https://www.sensacine.com/series/serie-17169/",
+          "fact": "Su ficha de la serie cuenta 283 episodios."
         }
       ],
       "reasoning": {
@@ -31,27 +41,47 @@
           "300 capítulos × media hora = 150 horas. Unos seis días seguidos sin dormir delante del barril.",
           "Con 290 capítulos de media hora salen 145 horas. Sin los anuncios bajaría un poco, pero la torta de jamón no se perdona."
         ]
+      },
+      "calc": {
+        "intro": "Pasamos los capítulos a horas de programa.",
+        "rows": [
+          {
+            "label": "Capítulos emitidos",
+            "value": "290",
+            "source": 1
+          },
+          {
+            "label": "Minutos por programa",
+            "value": "× 30",
+            "assumed": true
+          },
+          {
+            "label": "Minutos de una hora",
+            "value": "÷ 60"
+          }
+        ],
+        "result": "Horas de maratón"
       }
     },
     {
       "id": "archivo-2026-08-20-2",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "hogar",
       "tag": "¿Qué había aquí?",
       "title": "Si cada vez que abres la nevera miras dentro diez segundos, ¿cuántos días de tu vida pasarás mirando la nevera?",
       "detail": "Veinte aperturas al día desde los 5 años hasta la esperanza de vida media en España, diez segundos cada una. La comida no aparece por mirar más.",
       "unit": "días",
-      "answer": 66.80185763888889,
-      "math": "La esperanza de vida al nacer es de 84,01 años (INE, 2024). Desde los 5 años quedan 79,01 años × 365,25 días × 20 aperturas ≈ 577.168 aperturas. Por 10 segundos son 5.771.681 s; entre los 86.400 s de un día ≈ 66,8 días.",
-      "referenceExpression": "(84,01 − 5) × 365,25 × 20 × 10 ÷ 86.400",
-      "assumptions": "Veinte aperturas diarias y diez segundos por apertura son suposiciones del juego, no estadísticas. Contamos desde los 5 años hasta la esperanza de vida media al nacer.",
+      "answer": 66.83567708333334,
+      "math": "La esperanza de vida al nacer es de 84,05 años (INE, 2025). Desde los 5 años quedan 79,05 años × 365,25 días × 20 aperturas ≈ 577.460 aperturas. Por 10 segundos son 5.774.603 s; entre los 86.400 s de un día ≈ 66,8 días.",
+      "referenceExpression": "(84,05 − 5) × 365,25 × 20 × 10 ÷ 86400",
+      "assumptions": "Veinte aperturas diarias y diez segundos por apertura son suposiciones, no estadísticas. Contamos desde los 5 años hasta la esperanza de vida media al nacer.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "INE · Movimiento Natural de la Población 2024 (nota de prensa)",
-          "url": "https://www.ine.es/dyngs/Prensa/MNP2024.htm",
-          "fact": "La esperanza de vida al nacimiento en España se situó en 84,01 años en 2024."
+          "title": "INE · Movimiento Natural de la Población e Indicadores Demográficos Básicos 2025",
+          "url": "https://www.ine.es/dyngs/Prensa/MNP2025.htm",
+          "fact": "La esperanza de vida al nacimiento en España se situó en 84,05 años en 2025."
         }
       ],
       "reasoning": {
@@ -59,8 +89,43 @@
         "steps": [
           "Diez segundos parecen nada, pero veinte veces al día durante ochenta años se acumulan. Seguro que son más de unos pocos días.",
           "20 × 10 s = 200 s al día, unos 3 minutos. 3 minutos × 365 × 80 años ≈ 88.000 minutos, unos 60 días.",
-          "Con 79,01 años de nevera salen 66,8 días: más de dos meses de tu vida con la puerta abierta y la luz encendida."
+          "Con 79,05 años de nevera salen 66,8 días: más de dos meses de tu vida con la puerta abierta y la luz encendida."
         ]
+      },
+      "calc": {
+        "intro": "Sumamos los segundos de todas las aperturas y los pasamos a días.",
+        "rows": [
+          {
+            "label": "Esperanza de vida en España en 2025",
+            "value": "84,05 años",
+            "source": 1
+          },
+          {
+            "label": "Edad de la primera apertura",
+            "value": "− 5 años",
+            "assumed": true
+          },
+          {
+            "label": "Días en un año medio",
+            "value": "× 365,25",
+            "assumed": true
+          },
+          {
+            "label": "Aperturas al día",
+            "value": "× 20",
+            "assumed": true
+          },
+          {
+            "label": "Segundos por apertura",
+            "value": "× 10 s",
+            "assumed": true
+          },
+          {
+            "label": "Segundos de un día",
+            "value": "÷ 86.400"
+          }
+        ],
+        "result": "Días mirando la nevera"
       }
     },
     {

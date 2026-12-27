@@ -6,22 +6,22 @@
     {
       "id": "archivo-2026-10-31-1",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "dinero",
       "tag": "Baño de oro",
       "title": "¿Cuántas bañeras llenaría todo el oro de Fort Knox?",
       "detail": "Funde todos los lingotes del depósito más famoso del mundo y viértelos en bañeras de 150 litros, llenas hasta el borde. Densidad del oro: 19,3 toneladas por metro cúbico. Nadie se mete dentro: cada bañera pesaría casi tres toneladas.",
       "unit": "bañeras",
       "answer": 1583.0742659758205,
-      "math": "El Tesoro de EE. UU. registraba en julio de 2020 unos 147,34 millones de onzas troy en Fort Knox, unas 4.583 toneladas. 4.583 t ÷ 19,3 t/m³ ≈ 237,5 m³. 237,5 m³ ÷ 0,15 m³ ≈ 1.583 bañeras.",
+      "math": "El Tesoro de EE. UU. registraba a 30 de noviembre de 2026 unos 147,34 millones de onzas troy en Fort Knox, unas 4.583 toneladas. 4.583 t ÷ 19,3 t/m³ ≈ 237,5 m³. 237,5 m³ ÷ 0,15 m³ ≈ 1.583 bañeras.",
       "referenceExpression": "4583 ÷ 19,3 ÷ 0,15",
-      "assumptions": "Usamos la cifra del informe del Tesoro de julio de 2020 y oro puro de 19,3 g/cm³. La bañera de 150 litros es un supuesto del modelo; las barras reales no son oro puro al 100 %.",
+      "assumptions": "Usamos el registro del Tesoro de 30 de noviembre de 2026 y oro puro de 19,3 g/cm³. La bañera de 150 litros es un supuesto del modelo; las barras reales no son oro puro al 100 %.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "Wikipedia · United States Bullion Depository",
-          "url": "https://en.wikipedia.org/wiki/United_States_Bullion_Depository",
-          "fact": "Según el informe del Tesoro de EE. UU. de 31 de julio de 2020, Fort Knox guarda 147,34 millones de onzas troy (4.583 toneladas) de oro."
+          "title": "Tesoro de EE. UU. · U.S. Treasury-Owned Gold (Fiscal Data)",
+          "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/gold_reserve?filter=location_desc:eq:Fort%20Knox,%20KY&sort=-record_date&page%5Bsize%5D=2",
+          "fact": "A 30 de noviembre de 2026, Fort Knox guarda 147.341.858 onzas troy de oro."
         },
         {
           "title": "Wikipedia · Gold",
@@ -36,12 +36,33 @@
           "5.000 entre 20 da 250 m³. Una bañera de 150 litros es 0,15 m³, así que caben unas 6 o 7 por metro cúbico: 250 × 6,7 ≈ 1.700 bañeras.",
           "Con las 4.583 toneladas del Tesoro y 19,3 t/m³ salen 237,5 m³ y 1.583 bañeras. Todo el oro más vigilado del planeta cabría en los baños de un par de hoteles grandes."
         ]
+      },
+      "calc": {
+        "intro": "Del peso al volumen, y del volumen a bañeras.",
+        "rows": [
+          {
+            "label": "Oro de Fort Knox",
+            "value": "4.583 toneladas",
+            "source": 1
+          },
+          {
+            "label": "Densidad del oro",
+            "value": "÷ 19,3 t/m³",
+            "source": 2
+          },
+          {
+            "label": "Capacidad de una bañera",
+            "value": "÷ 0,15 m³",
+            "assumed": true
+          }
+        ],
+        "result": "Bañeras de oro"
       }
     },
     {
       "id": "archivo-2026-10-31-2",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "naturaleza",
       "tag": "Picado internacional",
       "title": "A la velocidad de su picado, ¿cuántos minutos tardaría un halcón peregrino en cruzar el Canal de la Mancha?",
@@ -50,13 +71,18 @@
       "answer": 5.120822622107969,
       "math": "El paso de Calais mide 33,2 km entre South Foreland (Inglaterra) y el cabo Gris-Nez (Francia). El picado más rápido citado es de 389 km/h. 33,2 ÷ 389 × 60 ≈ 5,1 minutos.",
       "referenceExpression": "33,2 ÷ 389 × 60",
-      "assumptions": "Ningún halcón vuela en llano a su velocidad de picado. Los 389 km/h se midieron en 2005 en un picado de un halcón adiestrado; la mayor velocidad medida con radar de forma fiable es de 184 km/h, con la que tardaría casi 11 minutos.",
+      "assumptions": "Ningún halcón vuela en llano a su velocidad de picado. Los 389 km/h se midieron en 1999 en un picado de un halcón adiestrado; la mayor velocidad medida con radar de forma fiable es de 184 km/h, con la que tardaría casi 11 minutos.",
       "confidence": "Dato documentado + modelo imposible",
       "sources": [
         {
+          "title": "Guinness World Records · Fastest bird (diving)",
+          "url": "https://www.guinnessworldrecords.com/world-records/70929-fastest-bird-diving",
+          "fact": "En una serie de picados de 1999, el halcón peregrino Frightful, de Ken Franklin, alcanzó según sus aparatos 389,46 km/h."
+        },
+        {
           "title": "Wikipedia · Peregrine falcon",
           "url": "https://en.wikipedia.org/wiki/Peregrine_falcon",
-          "fact": "La mayor velocidad de picado medida de forma fiable es de 184 km/h; en un programa de National Geographic de 2005 se registró un picado de 389 km/h."
+          "fact": "La mayor velocidad de picado medida de forma fiable es de 184 km/h."
         },
         {
           "title": "Wikipedia · Strait of Dover",
@@ -71,6 +97,26 @@
           "A 400 km/h recorres casi 7 km por minuto; 30 km son algo menos de 5 minutos.",
           "Con 33,2 km y 389 km/h salen 5,1 minutos. Cambiaría de país en lo que dura una canción, aunque solo alcanza esa velocidad cayendo en picado."
         ]
+      },
+      "calc": {
+        "intro": "Dividimos la distancia entre la velocidad y pasamos las horas a minutos.",
+        "rows": [
+          {
+            "label": "Ancho del paso de Calais",
+            "value": "33,2 km",
+            "source": 3
+          },
+          {
+            "label": "Velocidad del picado",
+            "value": "÷ 389 km/h",
+            "source": 1
+          },
+          {
+            "label": "Minutos en una hora",
+            "value": "× 60"
+          }
+        ],
+        "result": "Minutos de vuelo"
       }
     },
     {

@@ -102,7 +102,7 @@
     {
       "id": "jornada-2026-12-21-3",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "comida",
       "ambito": "mundial",
       "tag": "Café en sol mayor",
@@ -116,9 +116,9 @@
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Bibliolore · Beethoven's coffee",
-          "url": "https://bibliolore.org/2018/03/22/beethovens-coffee/",
-          "fact": "Según Schindler, Beethoven calculaba sesenta granos por taza y a menudo los contaba."
+          "title": "Project Gutenberg · Anton Schindler, Life of Beethoven",
+          "url": "https://www.gutenberg.org/cache/epub/39093/pg39093.txt",
+          "fact": "Schindler cuenta que Beethoven ponía sesenta granos por taza y que tenía por norma contarlos, sobre todo cuando había visitas."
         }
       ],
       "reasoning": {

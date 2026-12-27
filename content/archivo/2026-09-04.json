@@ -6,22 +6,27 @@
     {
       "id": "archivo-2026-09-04-1",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "historia",
       "tag": "Correo inca",
       "title": "¿Cuántos días tardaban los chasquis incas en llevar un mensaje corriendo de Cuzco a Quito?",
-      "detail": "Los chasquis corrían por relevos por el Camino del Inca, de posta en posta, día y noche. Un cronista del siglo XVI calculó cuánto avanzaban al día; los mensajes no admitían devolución.",
+      "detail": "Los chasquis corrían por relevos por el Camino del Inca, de posta en posta, día y noche. Un funcionario español del siglo XVI dejó escrito cuánto avanzaban al día, según le contaron; los mensajes no admitían devolución.",
       "unit": "días",
       "answer": 10,
       "math": "Polo de Ondegardo cifra en 500 leguas (unos 2.500 km) el camino de Cuzco a Quito, y escribió que los chasquis cubrían unas 50 leguas (unos 250 km) entre un día y una noche. 500 ÷ 50 = 10 días.",
       "referenceExpression": "500 ÷ 50",
-      "assumptions": "Ritmo constante de 50 leguas diarias según el cronista Polo de Ondegardo, con la legua de unos 5 km. El propio Ondegardo dice que la ida y vuelta Quito–Cuzco se hacía en menos de 20 días, lo que cuadra con nuestro cálculo.",
+      "assumptions": "Ritmo constante de 50 leguas diarias, el que recoge el jurista Polo de Ondegardo, con la legua de unos 5 km. Él mismo escribe que la ida y vuelta entre Cuzco y Quito llevaba 20 días como mucho, lo que cuadra con nuestro cálculo. Las cartas que él recibió, ya sin la organización inca, iban a 35 leguas diarias.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
+          "title": "Polo de Ondegardo · Notables daños de no guardar a los indios sus fueros",
+          "url": "https://biblioteca-antologica.org/es/wp-content/uploads/2018/03/ONDEGARDO-Da%C3%B1os-de-no-guaradar-a-los-indios-sus-fueros.pdf",
+          "fact": "De Cuzco a Quito hay quinientas leguas. Le contaban que los chasquis corrían cincuenta leguas entre día y noche, y que tardaban veinte días como mucho en ir y volver. Él recibió cartas a razón de treinta y cinco leguas."
+        },
+        {
           "title": "Wikipedia · Chasqui",
           "url": "https://en.wikipedia.org/wiki/Chasqui",
-          "fact": "Según Polo de Ondegardo, los mensajeros cubrían unas 50 leguas entre un día y una noche, y las 500 leguas de Quito a Cuzco se podían recorrer en menos de 20 días ida y vuelta."
+          "fact": "Polo de Ondegardo era un jurista y funcionario colonial español."
         }
       ],
       "reasoning": {
@@ -31,6 +36,22 @@
           "Pero los chasquis se pasaban el mensaje cada pocos kilómetros y no paraban: unos 250 km al día. 2.500 km entre 250 dan unos 10 días.",
           "Salen 10 días: un mensaje inca cruzaba los Andes más rápido que muchas cartas certificadas de hoy."
         ]
+      },
+      "calc": {
+        "intro": "Dividimos el camino entre lo que avanzaban los relevos en un día y una noche.",
+        "rows": [
+          {
+            "label": "Camino de Cuzco a Quito",
+            "value": "500 leguas",
+            "source": 1
+          },
+          {
+            "label": "Avance al día",
+            "value": "÷ 50 leguas",
+            "source": 1
+          }
+        ],
+        "result": "Días"
       }
     },
     {
@@ -71,7 +92,7 @@
     {
       "id": "archivo-2026-09-04-3",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "espacio",
       "tag": "Monte de monte",
       "title": "¿Cuántos Everest apilados harían falta para igualar la altura del Olympus Mons de Marte?",
@@ -91,7 +112,7 @@
         {
           "title": "Wikipedia · Mount Everest",
           "url": "https://en.wikipedia.org/wiki/Mount_Everest",
-          "fact": "Su altura, medida en 2020 por Nepal y China, es de 8.848,86 m."
+          "fact": "Su altura oficial es de 8.848,86 m, anunciada por Nepal y China en diciembre de 2020."
         }
       ],
       "image": {
@@ -109,6 +130,22 @@
           "Si el volcán marciano supera los 20 km, caben algo más de dos Everest.",
           "Con 21.287 m salen 2,41 Everest: en Marte el techo del mundo se queda en primer piso."
         ]
+      },
+      "calc": {
+        "intro": "Altura del volcán entre la altura del Everest.",
+        "rows": [
+          {
+            "label": "Olympus Mons",
+            "value": "21.287 m",
+            "source": 1
+          },
+          {
+            "label": "Everest",
+            "value": "÷ 8.848,86 m",
+            "source": 2
+          }
+        ],
+        "result": "Everest apilados"
       }
     }
   ]

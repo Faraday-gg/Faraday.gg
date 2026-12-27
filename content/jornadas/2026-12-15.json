@@ -5,18 +5,18 @@
   "questions": [
     {
       "id": "jornada-2026-12-15-1",
-      "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "lugares",
       "ambito": "espana",
       "tag": "Ciudad encendida",
       "title": "¿Cuántas luces de Navidad le tocan a cada habitante de Vigo?",
       "detail": "Vigo presume cada año de tener la Navidad más iluminada del planeta. Reparte todas sus luces LED entre los vecinos, bebés incluidos.",
       "unit": "luces",
-      "answer": 40.42718054105043,
-      "math": "Unos 12 millones de luces LED entre 296.830 habitantes dan unas 40 luces por persona.",
-      "referenceExpression": "12000000 ÷ 296830",
-      "assumptions": "Los 12 millones son la cifra que anunció la ciudad para la campaña 2026-2027; la población es la de 2024. Repartimos solo las luces de la calle, no las de cada casa.",
+      "answer": 40.5776910617491,
+      "math": "Unos 12 millones de luces LED entre 295.729 habitantes dan unas 41 luces por persona.",
+      "referenceExpression": "12000000 ÷ 295729",
+      "assumptions": "Los 12 millones son la cifra que anunció la ciudad para la campaña 2026-2027; la población es la oficial del INE a 1 de enero de 2026. Repartimos solo las luces de la calle, no las de cada casa.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
@@ -25,9 +25,9 @@
           "fact": "La Navidad de Vigo de 2026 suma unos 12 millones de luces LED."
         },
         {
-          "title": "Wikipedia · Vigo",
-          "url": "https://en.wikipedia.org/wiki/Vigo",
-          "fact": "Vigo tenía 296.830 habitantes en 2024."
+          "title": "INE · Pontevedra: población por municipios y sexo",
+          "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/2890.csv",
+          "fact": "Vigo tenía 295.729 habitantes a 1 de enero de 2026."
         }
       ],
       "reasoning": {
@@ -35,7 +35,7 @@
         "steps": [
           "Vigo es una ciudad mediana: no llega a 300.000 habitantes, pero pone luces como si fuera una capital mundial.",
           "Si fueran 10 millones de luces y 300.000 vecinos, tocarían a unas 33 por persona.",
-          "Con 12 millones de luces y 296.830 habitantes salen 40: suficiente para que cada vecino decore su propio arbolito."
+          "Con 12 millones de luces y 295.729 habitantes salen casi 41: suficiente para que cada vecino decore su propio arbolito."
         ]
       },
       "calc": {
@@ -48,7 +48,7 @@
           },
           {
             "label": "Habitantes de Vigo",
-            "value": "÷ 296.830",
+            "value": "÷ 295.729",
             "source": 2
           }
         ],

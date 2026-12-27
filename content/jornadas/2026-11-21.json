@@ -6,7 +6,7 @@
     {
       "id": "jornada-2026-11-21-1",
       "revision": 1,
-      "verifiedAt": "2026-11-12",
+      "verifiedAt": "2026-12-27",
       "category": "naturaleza",
       "ambito": "mundial",
       "tag": "Carrera desigual",
@@ -16,7 +16,7 @@
       "answer": 63.86703067287618,
       "math": "A 104 km/h (28,9 m/s), el guepardo hace los 100 m en 3,46 s. Bolt corrió los 100 m en 9,58 s: 10,44 m/s de media. En 3,46 s recorre 36,1 m, así que le faltan 100 − 36,1 ≈ 63,9 m.",
       "referenceExpression": "100 − 100 ÷ (104 ÷ 3,6) × (100 ÷ 9,58)",
-      "assumptions": "El guepardo sale lanzado a su velocidad punta, sin acelerar; Bolt corre a la velocidad media de su récord. En una salida real los dos acelerarían y la cifra cambiaría un poco.",
+      "assumptions": "El guepardo sale lanzado a su velocidad punta, sin acelerar; Bolt corre a la velocidad media de su récord. Con los dos saliendo desde parado la ventaja sería menor: Sarah, una hembra de guepardo, tardó 5,95 s en 2012 y, en ese tiempo de su récord, a Bolt le faltaban unos 44 metros.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
@@ -25,9 +25,14 @@
           "fact": "La mayor velocidad de carrera medida de forma fiable en un guepardo es de 104 km/h."
         },
         {
-          "title": "World Athletics · Usain Bolt",
-          "url": "https://www.worldathletics.org/athletes/jamaica/usain-bolt-14201847",
-          "fact": "Su mejor marca en 100 m es 9,58 s (récord mundial), del 16 de agosto de 2009."
+          "title": "Track & Field News · Bolt Berlin WRs",
+          "url": "https://trackandfieldnews.com/wp-content/uploads/2019/08/Bolt-Berlin-WRs.pdf",
+          "fact": "En su récord de 9,58 s, Bolt pasó por los 50 m en 5,47 s y por los 60 m en 6,29 s, según los parciales medidos con láser."
+        },
+        {
+          "title": "Guinness World Records · Fastest 100 m by a land mammal",
+          "url": "https://www.guinnessworldrecords.com/world-records/91623-fastest-100-m-by-a-land-mammal",
+          "fact": "Sarah, una hembra de guepardo, corrió 100 m desde parado en 5,95 s el 20 de junio de 2012."
         }
       ],
       "reasoning": {
@@ -64,7 +69,7 @@
     {
       "id": "jornada-2026-11-21-2",
       "revision": 1,
-      "verifiedAt": "2026-11-12",
+      "verifiedAt": "2026-12-27",
       "category": "historia",
       "ambito": "latam",
       "tag": "Pirámide para nadar",
@@ -74,7 +79,7 @@
       "answer": 470,
       "math": "La pirámide tiene un volumen de algo más de 1.175.000 m³. Una piscina olímpica de 50 × 25 × 2 m tiene 2.500 m³. 1.175.000 ÷ 2.500 = 470 piscinas.",
       "referenceExpression": "1175000 ÷ 2500",
-      "assumptions": "Usamos el volumen sólido que da el INAH, «poco mayor» de 1.175.000 m³, y la profundidad mínima reglamentaria de 2 m para la piscina.",
+      "assumptions": "Usamos el volumen sólido que da el INAH, «poco mayor» de 1.175.000 m³, y una profundidad de 2 m, la habitual en estas comparaciones. Los Juegos Olímpicos y los Mundiales exigen hoy al menos 2,5 m; con esa profundidad serían 376 piscinas.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
@@ -85,7 +90,12 @@
         {
           "title": "Wikipedia · Olympic-size swimming pool",
           "url": "https://en.wikipedia.org/wiki/Olympic-size_swimming_pool",
-          "fact": "Una piscina olímpica mide 50 × 25 m y al menos 2 m de profundidad: unos 2.500 m³."
+          "fact": "Una piscina olímpica mide 50 × 25 m. Con una profundidad nominal de 2 m, caben 2.500 m³."
+        },
+        {
+          "title": "World Aquatics · Event Certification, Swimming",
+          "url": "https://resources.fina.org/fina/document/2025/11/04/519bd3d7-d991-45ba-9efb-b624d2d5dc36/WA-Event-Certification-Swimming.pdf",
+          "fact": "En los Juegos Olímpicos y los Mundiales, la piscina de 50 m debe tener al menos 2,5 m de profundidad."
         }
       ],
       "image": {

@@ -6,7 +6,7 @@
     {
       "id": "jornada-2026-11-27-1",
       "revision": 1,
-      "verifiedAt": "2026-11-12",
+      "verifiedAt": "2026-12-27",
       "category": "historia",
       "ambito": "mundial",
       "tag": "Cleopatra y el iPhone",
@@ -14,9 +14,9 @@
       "detail": "Mide desde la muerte de Cleopatra hacia atrás, hasta la Gran Pirámide de Guiza, y hacia delante, hasta el día en que salió a la venta el primer iPhone. Resta las dos distancias. Recuerda que no existe el año cero, y que Cleopatra no tenía cobertura.",
       "unit": "años",
       "answer": 534,
-      "math": "La Gran Pirámide se construyó hacia el 2600 a. C. y Cleopatra murió en el 30 a. C.: 2.600 − 30 = 2.570 años. Del 30 a. C. al 2007 d. C. hay 30 + 2.007 − 1 = 2.036 años (no hubo año cero). 2.570 − 2.036 = 534 años más cerca del iPhone.",
+      "math": "La Gran Pirámide se empezó a construir hacia el 2600 a. C. y Cleopatra murió en el 30 a. C.: 2.600 − 30 = 2.570 años. Del 30 a. C. al 2007 d. C. hay 30 + 2.007 − 1 = 2.036 años (no hubo año cero). 2.570 − 2.036 = 534 años más cerca del iPhone.",
       "referenceExpression": "(2600 − 30) − (30 + 2007 − 1)",
-      "assumptions": "La fecha de la Gran Pirámide es aproximada (hacia el 2600 a. C., con unos 26 años de obra); si se toma el final de la construcción, la diferencia cambia unas décadas. Medimos desde el año de la muerte de Cleopatra y hasta el lanzamiento del iPhone en 2007.",
+      "assumptions": "La fecha de la Gran Pirámide es aproximada: la obra empezó hacia el 2600 a. C. y duró unas décadas. Si se cuenta desde el final, la diferencia baja un poco. Medimos desde el año de la muerte de Cleopatra y hasta el lanzamiento del iPhone en 2007.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
@@ -54,24 +54,29 @@
     },
     {
       "id": "jornada-2026-11-27-2",
-      "revision": 1,
-      "verifiedAt": "2026-11-12",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "cultura",
       "ambito": "espana",
       "tag": "Infantas apiladas",
       "title": "¿Cuántas niñas de cinco años, una sobre la cabeza de otra, harían falta para llegar a lo alto de Las Meninas?",
       "detail": "La infanta Margarita tenía cinco años cuando Velázquez la pintó en el centro del cuadro. Imagina una torre de niñas de su edad, de estatura media, apiladas de los pies a la cabeza junto al lienzo del Prado. Decimales permitidos; las meninas no ayudan a sujetar.",
       "unit": "niñas",
-      "answer": 2.906764168190128,
-      "math": "Las Meninas mide 318 cm de alto. La estatura mediana de una niña de cinco años, según la OMS, es de 109,4 cm. 318 ÷ 109,4 ≈ 2,9 niñas.",
-      "referenceExpression": "318 ÷ 109,4",
-      "assumptions": "Usamos la estatura mediana actual de la OMS, no la de una niña del siglo XVII, que probablemente era algo menor. Algunas fichas dan 320,5 cm de alto para el lienzo; con esa medida saldrían también 2,9 niñas.",
+      "answer": 2.929616087751371,
+      "math": "Las Meninas mide 320,5 cm de alto. La estatura mediana de una niña de cinco años, según la OMS, es de 109,4 cm. 320,5 ÷ 109,4 ≈ 2,93 niñas.",
+      "referenceExpression": "320,5 ÷ 109,4",
+      "assumptions": "Usamos la estatura mediana actual de la OMS, no la de una niña del siglo XVII, que probablemente era algo menor. Algunas fichas dan 318 cm de alto para el lienzo; con esa medida saldrían 2,91 niñas.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "Wikipedia · Las Meninas",
+          "title": "Wikipedia · Las meninas",
+          "url": "https://es.wikipedia.org/wiki/Las_meninas",
+          "fact": "El lienzo mide 320,5 × 281,5 cm y se conserva en el Museo del Prado."
+        },
+        {
+          "title": "Wikipedia · Las Meninas (en inglés)",
           "url": "https://en.wikipedia.org/wiki/Las_Meninas",
-          "fact": "El cuadro mide 318 × 276 cm; la infanta Margarita Teresa, nacida en 1651, aparece con cinco años."
+          "fact": "La infanta Margarita Teresa, nacida en 1651, aparece con cinco años. Esta página da 318 × 276 cm."
         },
         {
           "title": "OMS · Patrones de crecimiento infantil: estatura para la edad, niñas de 2 a 5 años (percentiles)",
@@ -84,14 +89,14 @@
         "steps": [
           "Las Meninas es enorme: más alta que el techo de una casa, unos 3 metros. Una niña de cinco años mide algo más de un metro.",
           "Tres metros entre un metro son unas tres niñas: la torre no sería muy alta, pero sí poco estable.",
-          "Con 318 cm de cuadro y 109,4 cm por niña salen 2,9 niñas: a la tercera infanta le sobraría la cabeza por encima del marco."
+          "Con 320,5 cm de cuadro y 109,4 cm por niña salen 2,93 niñas: a la tercera infanta le asomaría la frente por encima del lienzo."
         ]
       },
       "calc": {
         "intro": "La altura del lienzo entre la estatura de una niña de cinco años.",
         "rows": [
-          {"label": "Alto de Las Meninas", "value": "318 cm"},
-          {"label": "Niña de cinco años", "value": "÷ 109,4 cm"}
+          {"label": "Alto de Las Meninas", "value": "320,5 cm", "source": 1},
+          {"label": "Niña de cinco años", "value": "÷ 109,4 cm", "source": 3}
         ],
         "result": "Niñas apiladas"
       },

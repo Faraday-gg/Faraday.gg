@@ -124,25 +124,25 @@
       }
     },
     {
-      "id": "jornada-2027-01-30-3",
+      "id": "jornada-2027-01-30-3-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "lugares",
       "ambito": "espana",
       "tag": "Sombra con premio",
       "title": "Si pusieras en fila los naranjos de las calles de Sevilla, uno cada 4 metros, ¿cuántos kilómetros mediría el paseo?",
       "detail": "Huelen de maravilla en primavera. Las naranjas son tan amargas que solo un turista por árbol las prueba, y solo una vez.",
       "unit": "km",
-      "answer": 190.8,
-      "math": "Hay más de 47.700 naranjos. Uno cada 4 metros: 190,8 km.",
-      "referenceExpression": "47700 × 4 ÷ 1000",
-      "assumptions": "La separación de 4 metros es un supuesto habitual en las aceras.",
+      "answer": 208,
+      "math": "Hay unos 52.000 naranjos. Uno cada 4 metros: 208 km.",
+      "referenceExpression": "52000 × 4 ÷ 1000",
+      "assumptions": "El número de naranjos es el de toda la ciudad, en febrero de 2026. La separación de 4 metros es un supuesto.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Maldita.es · Mermelada con las naranjas de Sevilla",
-          "url": "https://maldita.es/malditaciencia/20230329/mermelada-arboles-sevilla-contaminacion/",
-          "fact": "En Sevilla hay más de 47.700 naranjos."
+          "title": "Teleprensa (Europa Press) · El Ayuntamiento alcanza el 98% de la campaña de recogida de naranja amarga",
+          "url": "https://www.teleprensa.com/articulo/sevilla/ayuntamiento-alcanza-98-campana-recogida-naranja-amarga/202602271637342354588.html",
+          "fact": "En la ciudad de Sevilla hay aproximadamente 52.000 naranjos, según el Ayuntamiento, en febrero de 2026."
         }
       ],
       "image": {
@@ -157,8 +157,8 @@
         "heading": "Un túnel de azahar",
         "steps": [
           "Con un árbol cada 4 metros, en un kilómetro caben 250.",
-          "Mil kilómetros pedirían 250.000 árboles. Sevilla tiene casi 48.000, la quinta parte.",
-          "Salen 190,8 km: de Sevilla casi hasta Málaga, todo a la sombra. En agosto se agradecería."
+          "Mil kilómetros pedirían 250.000 árboles. Sevilla tiene unos 52.000, la quinta parte.",
+          "Salen 208 km: más o menos de Sevilla a Málaga por carretera, todo a la sombra. En agosto se agradecería."
         ]
       },
       "calc": {
@@ -166,7 +166,7 @@
         "rows": [
           {
             "label": "Naranjos de Sevilla",
-            "value": "47.700",
+            "value": "52.000",
             "source": 1
           },
           {

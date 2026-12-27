@@ -35,28 +35,28 @@
     },
     {
       "id": "archivo-2026-09-11-2",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "hogar",
       "tag": "Sofá vitalicio",
       "title": "¿Cuántos años de tu vida pasarás delante del televisor?",
       "detail": "Suma la tele de siempre y los otros usos del televisor (plataformas, consolas…) al ritmo medio de 2025, durante toda una vida media. El mando, aparte.",
       "unit": "años",
-      "answer": 12.484819444444444,
-      "math": "En 2025 se vieron 161 minutos de televisión tradicional y 53 de otros usos del televisor al día: 214 minutos. Es el 214 ÷ 1.440 = 14,9 % del día. 84,01 años × 0,149 ≈ 12,5 años.",
-      "referenceExpression": "84,01 × (161 + 53) ÷ 1440",
-      "assumptions": "Consumo medio de 2025 durante toda la vida, desde el nacimiento. La media por persona incluye a quien no ve nada y a quien no apaga nunca.",
+      "answer": 12.6075,
+      "math": "En 2025 se vieron 162 minutos de televisión tradicional y 54 de otros usos del televisor al día: 216 minutos. Es el 216 ÷ 1.440 = 15 % del día. 84,05 años × 0,15 ≈ 12,6 años.",
+      "referenceExpression": "84,05 × (162 + 54) ÷ 1440",
+      "assumptions": "Consumo medio por persona en España en 2025, mantenido durante toda la vida, desde el nacimiento. La media por persona incluye a quien no ve nada y a quien no apaga nunca.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Público · consumo de televisión en 2025 (datos de Barlovento y Kantar)",
-          "url": "https://www.publico.es/sociedad/consumo-television-marca-nuevo-minimo-2025-superar-tres-horas-dia.html",
-          "fact": "En 2025, la televisión tradicional bajó a 161 minutos por persona y día; los otros usos del televisor alcanzaron 53 minutos."
+          "title": "Espinof · Consumo de televisión en 2025 (datos de Barlovento)",
+          "url": "https://www.espinof.com/modelos-de-negocio/imaginabamos-que-streaming-le-habia-venido-mal-a-television-tradicional-ahora-sabemos-exactamente-cuanto",
+          "fact": "En 2025 se vieron unos 162 minutos diarios de televisión tradicional por persona, y otros usos del televisor sumaron unos 54 minutos."
         },
         {
-          "title": "INE · Movimiento Natural de la Población 2024",
-          "url": "https://www.ine.es/dyngs/Prensa/MNP2024.htm",
-          "fact": "La esperanza de vida al nacimiento se situó en 84,01 años en 2024."
+          "title": "INE · Movimiento Natural de la Población e Indicadores Demográficos Básicos 2025",
+          "url": "https://www.ine.es/dyngs/Prensa/MNP2025.htm",
+          "fact": "La esperanza de vida al nacimiento en España se situó en 84,05 años en 2025."
         }
       ],
       "reasoning": {
@@ -64,8 +64,33 @@
         "steps": [
           "Tres horas y media al día parecen poco, pero es casi un sexto del día, y una vida tiene más de 80 años.",
           "Un sexto de 84 años son 14 años. Con algo menos de un sexto, unos 12.",
-          "Con 214 minutos y 84,01 años salen 12,5 años. Contando solo la tele tradicional serían 9,4 años; sin dormir, la cuenta sería aún peor."
+          "Con 216 minutos y 84,05 años salen 12,6 años. Contando solo la tele tradicional serían 9,5 años; sin dormir, la cuenta sería aún peor."
         ]
+      },
+      "calc": {
+        "intro": "Aplicamos a toda una vida la parte del día que pasamos ante el televisor.",
+        "rows": [
+          {
+            "label": "Televisión tradicional al día",
+            "value": "162 min",
+            "source": 1
+          },
+          {
+            "label": "Otros usos del televisor al día",
+            "value": "+ 54 min",
+            "source": 1
+          },
+          {
+            "label": "Minutos de un día",
+            "value": "÷ 1.440"
+          },
+          {
+            "label": "Esperanza de vida en España en 2025",
+            "value": "× 84,05 años",
+            "source": 2
+          }
+        ],
+        "result": "Años ante el televisor"
       }
     },
     {

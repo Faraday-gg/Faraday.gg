@@ -114,42 +114,51 @@
       }
     },
     {
-      "id": "jornada-2026-12-29-3",
+      "id": "jornada-2026-12-29-3-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "tecnologia",
       "ambito": "mundial",
       "tag": "Digan «whisky»",
       "title": "En los dos segundos que tardas en decir «whisky» para una foto, ¿cuántas fotos se hacen en todo el mundo?",
       "detail": "Cuenta selfis, platos de comida, gatos y esa foto borrosa del concierto que nunca volverás a mirar.",
       "unit": "fotos",
-      "answer": 138888.88888888888,
-      "math": "Unos 6.000 millones de fotos al día son 69.400 por segundo. En 2 segundos: unas 139.000.",
-      "referenceExpression": "6000000000 ÷ 86400 × 2",
-      "assumptions": "Es una estimación de 2026 para todas las cámaras y teléfonos. Los dos segundos son un supuesto.",
+      "answer": 123668.1887366819,
+      "math": "1,95 billones de fotos al año son unas 61.800 por segundo. En 2 segundos: unas 124.000.",
+      "referenceExpression": "1950000000000 ÷ 365 ÷ 86400 × 2",
+      "assumptions": "Nadie puede contarlas todas: es la estimación para 2026 de la consultora Rise Above Research. La de Photutorial es un 13 % más alta. Un billón es un millón de millones. Los dos segundos son un supuesto.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
+          "title": "Rise Above Research · 2026 Worldwide Image Capture Forecast: 2025 – 2030",
+          "url": "https://riseaboveresearch.com/rar-reports/2026-worldwide-image-capture-forecast-2025-2030/",
+          "fact": "Calcula que en 2026 se harán alrededor de 1,95 billones de fotos en todo el mundo."
+        },
+        {
           "title": "Photutorial · Photo statistics",
           "url": "https://photutorial.com/photos-statistics/",
-          "fact": "En 2026 se toman unos 6.000 millones de fotos al día, casi 70.000 por segundo."
+          "fact": "Su propia estimación para 2026 es de 2,2 billones de fotos, y recoge que la de Rise Above Research es más prudente."
         }
       ],
       "reasoning": {
         "heading": "Un planeta que no suelta la cámara",
         "steps": [
           "Hay más de 8.000 millones de personas y la mayoría lleva una cámara en el bolsillo.",
-          "A algo menos de una foto diaria por persona, son unos 6.000 millones al día.",
-          "Eso da casi 70.000 por segundo y unas 139.000 en dos. Más o menos la mitad, con alguien con los ojos cerrados."
+          "Con dos fotos por persona cada tres días salen unos 5.500 millones al día. La estimación de los expertos se queda en unos 5.300 millones.",
+          "Eso da casi 62.000 por segundo y unas 124.000 en dos. Más o menos la mitad, con alguien con los ojos cerrados."
         ]
       },
       "calc": {
-        "intro": "Pasamos de fotos al día a fotos en dos segundos.",
+        "intro": "Pasamos de fotos al año a fotos en dos segundos.",
         "rows": [
           {
-            "label": "Fotos al día",
-            "value": "6.000.000.000",
+            "label": "Fotos al año",
+            "value": "1.950.000.000.000",
             "source": 1
+          },
+          {
+            "label": "Días del año",
+            "value": "÷ 365"
           },
           {
             "label": "Segundos de un día",

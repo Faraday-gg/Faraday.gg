@@ -5,24 +5,24 @@
   "questions": [
     {
       "id": "jornada-2026-12-09-1",
-      "revision": 1,
-      "verifiedAt": "2026-11-12",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "comida",
       "ambito": "mundial",
       "tag": "Fideos para todos",
       "title": "Si los fideos instantáneos que se comen en el mundo en un año se repartieran a partes iguales, ¿cuántos paquetes le tocarían a cada persona?",
       "detail": "Ramen de vaso, de sobre, picantes o de pollo: cuenta todas las raciones de fideos instantáneos que se comieron en el mundo en 2025 y repártelas entre todos los habitantes del planeta, bebés incluidos.",
       "unit": "raciones",
-      "answer": 15.088678328474247,
-      "math": "En 2025 se consumieron 124.210 millones de raciones de fideos instantáneos. En el mundo viven unos 8.232 millones de personas. 124.210 ÷ 8.232 ≈ 15,1 raciones por persona.",
-      "referenceExpression": "124210 ÷ 8232",
-      "assumptions": "Datos de demanda mundial de 2025 de la Asociación Mundial de Fideos Instantáneos (WINA). Población mundial estimada para 2025. Es un reparto teórico: en Corea del Sur o Vietnam se comen muchos más.",
+      "answer": 14.9944120505345,
+      "math": "En 2025 se consumieron 123.434 millones de raciones de fideos instantáneos, y en el mundo vivían unos 8.232 millones de personas. 123.434 ÷ 8.232 ≈ 15,0 raciones por persona.",
+      "referenceExpression": "123434 ÷ 8232",
+      "assumptions": "Datos de demanda mundial de 2025 de la Asociación Mundial de Fideos Instantáneos (WINA), revisados en octubre de 2026; no incluyen Irán. Población mundial estimada para 2025. Es un reparto teórico: en Corea del Sur o Vietnam se comen muchos más.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "The Standard · Global instant noodle demand tops 124 billion servings",
-          "url": "https://www.thestandard.com.hk/news/article/340748/Global-instant-noodle-demand-tops-124-billion-servings-China-and-Hong-Kong-lead",
-          "fact": "Según la WINA, el consumo mundial de fideos instantáneos llegó a 124.210 millones de raciones en 2025."
+          "title": "World Instant Noodles Association · Demand Rankings",
+          "url": "https://instantnoodles.org/en/noodles/demand/table/",
+          "fact": "El consumo mundial de fideos instantáneos fue de 123.434 millones de raciones en 2025, según la tabla revisada el 7 de octubre de 2026."
         },
         {
           "title": "Wikipedia · World population",
@@ -35,7 +35,7 @@
         "steps": [
           "Los fideos instantáneos se comen en todas partes, pero sobre todo en Asia. Si cada persona comiera uno al mes, serían unos 100.000 millones al año.",
           "Con más de 120.000 millones de raciones y 8.000 millones de personas, salen unas 15 por cabeza.",
-          "Con los datos de 2025: 124.210 millones ÷ 8.232 millones = 15,1 raciones por persona y año. Algo más de una al mes."
+          "Con los datos de 2025: 123.434 millones ÷ 8.232 millones = 15,0 raciones por persona y año. Algo más de una al mes."
         ]
       },
       "calc": {
@@ -43,11 +43,13 @@
         "rows": [
           {
             "label": "Raciones en 2025",
-            "value": "124.210 millones"
+            "value": "123.434 millones",
+            "source": 1
           },
           {
-            "label": "Población mundial",
-            "value": "÷ 8.232 millones"
+            "label": "Población mundial en 2025",
+            "value": "÷ 8.232 millones",
+            "source": 2
           }
         ],
         "result": "Raciones por persona"
@@ -55,18 +57,18 @@
     },
     {
       "id": "jornada-2026-12-09-2",
-      "revision": 1,
-      "verifiedAt": "2026-11-12",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "naturaleza",
       "ambito": "espana",
       "tag": "Olivo por cabeza",
       "title": "Si repartiéramos todos los olivos de España entre sus habitantes, ¿cuántos le tocarían a cada uno?",
       "detail": "España tiene el mayor olivar del mundo, con la provincia de Jaén como un mar de olivos. Reparte todos los árboles a partes iguales entre todos los que viven en el país. La cosecha corre de tu cuenta.",
       "unit": "olivos",
-      "answer": 6.876627080756115,
-      "math": "España tiene unos 340 millones de olivos y 49.442.844 habitantes. 340.000.000 ÷ 49.442.844 ≈ 6,9 olivos por persona.",
-      "referenceExpression": "340000000 ÷ 49442844",
-      "assumptions": "El número de olivos es una estimación de 2024 (no hay un censo oficial de árboles). Población residente a 1 de octubre de 2025, dato provisional del INE.",
+      "answer": 6.8087639686298616,
+      "math": "España tiene unos 340 millones de olivos y 49.935.642 habitantes. 340.000.000 ÷ 49.935.642 ≈ 6,8 olivos por persona.",
+      "referenceExpression": "340000000 ÷ 49935642",
+      "assumptions": "El número de olivos es una estimación de 2024 (no hay un censo oficial de árboles). Población residente a 1 de octubre de 2026, dato provisional del INE.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
@@ -76,8 +78,8 @@
         },
         {
           "title": "INE · Estadística Continua de Población",
-          "url": "https://www.ine.es/dyngs/Prensa/ECP3T25.htm",
-          "fact": "España tenía 49.442.844 habitantes a 1 de octubre de 2025, dato provisional."
+          "url": "https://www.ine.es/dyngs/Prensa/ECP3T26.htm",
+          "fact": "España tenía 49.935.642 habitantes a 1 de octubre de 2026, dato provisional."
         }
       ],
       "reasoning": {
@@ -85,7 +87,7 @@
         "steps": [
           "El olivar español ocupa casi 3 millones de hectáreas, más que muchas provincias juntas. Con unos cien árboles por hectárea, serían cientos de millones de olivos.",
           "Unos 300 millones de olivos entre unos 50 millones de personas dan unos 6 por cabeza.",
-          "Con 340 millones de olivos y 49,4 millones de habitantes: 6,9 olivos por persona. Una familia de cuatro tendría su pequeño olivar."
+          "Con 340 millones de olivos y 49,9 millones de habitantes: 6,8 olivos por persona. Una familia de cuatro tendría su pequeño olivar."
         ]
       },
       "calc": {
@@ -93,11 +95,13 @@
         "rows": [
           {
             "label": "Olivos en España",
-            "value": "340.000.000"
+            "value": "340.000.000",
+            "source": 1
           },
           {
             "label": "Habitantes",
-            "value": "÷ 49.442.844"
+            "value": "÷ 49.935.642",
+            "source": 2
           }
         ],
         "result": "Olivos por persona"

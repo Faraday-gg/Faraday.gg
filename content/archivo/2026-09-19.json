@@ -36,11 +36,11 @@
     {
       "id": "archivo-2026-09-19-2",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "cultura",
       "tag": "Lectura caballeresca",
       "title": "Leyendo 250 palabras por minuto, ¿cuántas horas tardarías en leer el Quijote completo?",
-      "detail": "Las dos partes, de la primera palabra del prólogo a la última del capítulo final. Lectura continua a 250 palabras por minuto, sin pausas para el bocadillo ni para buscar «yelmo» en el diccionario.",
+      "detail": "Las dos partes enteras, con índice, prólogos y demás preliminares. Lectura continua a 250 palabras por minuto, sin pausas para el bocadillo ni para buscar «yelmo» en el diccionario.",
       "unit": "horas",
       "answer": 25.576,
       "math": "El texto completo de la edición del Proyecto Gutenberg suma 383.640 palabras (recuento propio). A 250 palabras por minuto: 383.640 ÷ 250 = 1.534,6 minutos, es decir, 25,58 horas.",
@@ -61,27 +61,46 @@
           "A 250 palabras por minuto son 15.000 por hora. 370.000 ÷ 15.000 ≈ 25 horas.",
           "Con el recuento de 383.640 palabras salen 25,58 horas: un día entero leyendo sin parar. A 200 palabras por minuto serían 32 horas."
         ]
+      },
+      "calc": {
+        "intro": "Dividimos las palabras entre la velocidad de lectura.",
+        "rows": [
+          {
+            "label": "Palabras del texto",
+            "value": "383.640",
+            "source": 1
+          },
+          {
+            "label": "Palabras por minuto",
+            "value": "÷ 250"
+          },
+          {
+            "label": "Minutos de una hora",
+            "value": "÷ 60"
+          }
+        ],
+        "result": "Horas de lectura"
       }
     },
     {
       "id": "archivo-2026-09-19-3",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "hogar",
       "tag": "Bolsas de peso",
       "title": "¿Cuántos osos polares pesaría la basura que saca en un año una familia de cuatro?",
       "detail": "Toda la basura de un año de una familia de cuatro, reciclaje incluido, con la media española por persona. Compárala con un oso polar macho de 450 kg, que tampoco cabe en el contenedor.",
       "unit": "osos polares",
-      "answer": 4.1271,
-      "math": "En 2023 se recogieron en España 464,3 kg de residuos municipales por habitante. Cuatro personas suman 1.857,2 kg; entre 450 kg por oso: 4,13 osos polares.",
-      "referenceExpression": "464,3 × 4 ÷ 450",
+      "answer": 4.221333333333333,
+      "math": "En 2024 se recogieron en España 474,9 kg de residuos municipales por habitante. Cuatro personas suman 1.899,6 kg; entre 450 kg por oso: 4,22 osos polares.",
+      "referenceExpression": "474,9 × 4 ÷ 450",
       "assumptions": "La media por habitante incluye residuos de comercios y servicios que recogen los ayuntamientos, así que la cifra de un hogar es algo menor. Un macho adulto pesa entre 300 y 800 kg; 450 kg es un oso mediano.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "INE · Estadística sobre recogida y tratamiento de residuos urbanos 2023",
-          "url": "https://ine.es/dyngs/Prensa/ERTR2023.htm",
-          "fact": "En 2023 se recogieron 464,3 kilogramos de residuos municipales por habitante."
+          "title": "INE · Estadística sobre recogida y tratamiento de residuos. Año 2024",
+          "url": "https://ine.es/dyngs/Prensa/ERTR2024.htm",
+          "fact": "En 2024 se recogieron 474,9 kilogramos de residuos municipales por habitante."
         },
         {
           "title": "Wikipedia · Polar bear",
@@ -94,8 +113,29 @@
         "steps": [
           "Una persona tira cerca de un kilo de basura al día: unos 400 kg al año, casi un oso polar por cabeza.",
           "Cuatro personas son unos 1.600 kg, así que la familia rondaría los 3 o 4 osos.",
-          "Con los 464,3 kg por habitante de 2023 salen 1.857 kg: 4,13 osos de 450 kg bajando al contenedor."
+          "Con los 474,9 kg por habitante de 2024 salen 1.900 kg: 4,22 osos de 450 kg bajando al contenedor."
         ]
+      },
+      "calc": {
+        "intro": "Sumamos la basura de cuatro personas en un año y la dividimos entre lo que pesa un oso.",
+        "rows": [
+          {
+            "label": "Residuos por habitante en 2024",
+            "value": "474,9 kg",
+            "source": 1
+          },
+          {
+            "label": "Personas en la familia",
+            "value": "× 4",
+            "assumed": true
+          },
+          {
+            "label": "Peso de un oso polar macho",
+            "value": "÷ 450 kg",
+            "assumed": true
+          }
+        ],
+        "result": "Osos polares"
       }
     }
   ]

@@ -6,7 +6,7 @@
     {
       "id": "jornada-2026-12-17-1",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "historia",
       "ambito": "mundial",
       "tag": "Cuentas medievales",
@@ -23,12 +23,17 @@
           "title": "Wikipedia · Hundred Years' War",
           "url": "https://en.wikipedia.org/wiki/Hundred_Years%27_War",
           "fact": "La guerra se fecha entre 1337 y 1453 y suele considerarse que duró 116 años."
+        },
+        {
+          "title": "HISTORY · How long was the Hundred Years’ War?",
+          "url": "https://www.history.com/articles/how-long-was-the-hundred-years-war",
+          "fact": "El conflicto no se clasificó como guerra de los Cien Años hasta 1823. De 1337 a 1453 duró 116 años."
         }
       ],
       "reasoning": {
         "heading": "Un nombre redondeado",
         "steps": [
-          "El nombre se lo pusieron los historiadores siglos después, y redondearon para que sonara bien.",
+          "El nombre se lo pusieron los historiadores en el siglo XIX, y cien es solo una cifra redonda.",
           "La pista es que «cien» es aproximado: tiene que ser algo más, pero no el doble.",
           "De 1337 a 1453 van 116 años: los nietos de quienes la empezaron no vieron el final."
         ]
@@ -53,23 +58,33 @@
     {
       "id": "jornada-2026-12-17-2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "comida",
       "ambito": "mundial",
       "tag": "Hipoteca de jengibre",
-      "title": "Comiendo solo trozos de la casa de jengibre más calórica jamás construida, ¿cuántos años podría alimentarse una persona?",
-      "detail": "Se levantó en Texas en 2013, con paredes de galleta y tamaño de casa de verdad. A 2.000 kilocalorías al día y sin pelearse con el dentista.",
+      "title": "Comiendo solo trozos de la casa de jengibre que batió el récord mundial de tamaño en 2013, ¿cuántos años podría alimentarse una persona?",
+      "detail": "Se levantó en Texas, con paredes de galleta y tamaño de casa de verdad. A 2.000 kilocalorías al día y sin pelearse con el dentista.",
       "unit": "años",
       "answer": 49.04109589041096,
       "math": "La casa tenía más de 35,8 millones de kilocalorías. A 2.000 al día duran 17.900 días: unos 49 años.",
       "referenceExpression": "35800000 ÷ 2000 ÷ 365",
-      "assumptions": "No es un consejo de nutrición. Usamos 2.000 kcal diarias como referencia y suponemos que la galleta no se pone dura.",
+      "assumptions": "No es un consejo de nutrición. Usamos 2.000 kcal diarias como referencia y suponemos que la galleta no se pone dura. El récord de tamaño pasó en diciembre de 2025 a otra casa, en Los Ángeles.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
+          "title": "Guinness World Records · Largest gingerbread house for charity",
+          "url": "https://www.guinnessworldrecords.com/news/commercial/2013/12/largest-gingerbread-house-for-charity-gets-us-in-the-christmas-spirit-53619-53970",
+          "fact": "La casa de Bryan, Texas, batió el récord en 2013 y sumaba 35.823.400 calorías, contando masa y dulces."
+        },
+        {
           "title": "Wikipedia · Gingerbread house",
           "url": "https://en.wikipedia.org/wiki/Gingerbread_house",
-          "fact": "La casa de récord de Texas tenía un valor calórico estimado de más de 35,8 millones de kilocalorías."
+          "fact": "La casa de Texas llevaba 1.327 kg de azúcar moreno."
+        },
+        {
+          "title": "Guinness World Records · Largest gingerbread house",
+          "url": "https://guinnessworldrecords.com/world-records/largest-gingerbread-house",
+          "fact": "El récord actual es de una casa de 1.269,67 m³ construida en Los Ángeles el 18 de diciembre de 2025."
         }
       ],
       "reasoning": {
@@ -104,12 +119,12 @@
     {
       "id": "jornada-2026-12-17-3",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "naturaleza",
       "ambito": "mundial",
       "tag": "Velocista de cocina",
       "title": "Si una persona de 1,70 m corriera en proporción como una cucaracha, ¿a cuántos km/h iría?",
-      "detail": "La cucaracha americana recorre unas 50 veces su propio cuerpo cada segundo. Por eso siempre llega antes que tu zapatilla.",
+      "detail": "A toda velocidad, la cucaracha americana recorre unas 50 veces su propio cuerpo cada segundo. Por eso siempre llega antes que tu zapatilla.",
       "unit": "km/h",
       "answer": 306,
       "math": "50 cuerpos por segundo × 1,70 m = 85 m/s. Por 3,6 son 306 km/h.",

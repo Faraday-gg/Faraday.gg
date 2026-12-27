@@ -51,7 +51,7 @@
     {
       "id": "archivo-2026-08-18-2",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "cultura",
       "tag": "Maratón de Liverpool",
       "title": "¿Cuántas horas tardarías en escuchar toda la discografía de estudio de los Beatles?",
@@ -77,31 +77,46 @@
       "reasoning": {
         "heading": "Canciones cortas, catálogo largo",
         "steps": [
-          "Los Beatles grabaron unas 200 canciones y casi todas duran menos de tres minutos. 200 × 3 minutos son 600 minutos: unas 10 horas.",
+          "Los Beatles grabaron unas 200 canciones y de media duran algo menos de tres minutos. 200 × 3 minutos son 600 minutos: unas 10 horas.",
           "213 canciones a 2,8 minutos de media dan 596 minutos, casi exactamente 10 horas.",
           "La caja completa dura 10 h 19 min 33 s: 10,33 horas. Te cabe en un vuelo de Madrid a Nueva York con escala, y te sobra para cantar Hey Jude dos veces."
         ]
+      },
+      "calc": {
+        "intro": "La duración de la caja en segundos, pasada a horas.",
+        "rows": [
+          {
+            "label": "Duración de la caja (10 h 19 min 33 s)",
+            "value": "37.173 s",
+            "source": 2
+          },
+          {
+            "label": "Segundos en una hora",
+            "value": "÷ 3.600"
+          }
+        ],
+        "result": "Horas"
       }
     },
     {
       "id": "archivo-2026-08-18-3",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "tecnologia",
       "tag": "Torre de móviles",
       "title": "¿Cuántos iPhone tumbados uno sobre otro alcanzarían la cima del Popocatépetl?",
       "detail": "Apila iPhone 17, de 7,95 mm de grosor, desde el nivel del mar hasta la cima del volcán mexicano. Sin funda, que engorda.",
       "unit": "iPhone",
-      "answer": 680880.5031446541,
-      "math": "El Popocatépetl alcanza 5.413 m sobre el nivel del mar. Un iPhone 17 mide 7,95 mm de grosor (0,00795 m): 5.413 ÷ 0,00795 ≈ 680.881 iPhone.",
-      "referenceExpression": "5413 ÷ 0,00795",
-      "assumptions": "Contamos desde el nivel del mar, no desde la base del volcán. La altitud del Popocatépetl varía según la fuente (5.400 a 5.450 m) y cambia con la actividad del cráter.",
+      "answer": 681635.2201257861,
+      "math": "El Popocatépetl alcanza 5.419 m sobre el nivel del mar. Un iPhone 17 mide 7,95 mm de grosor (0,00795 m): 5.419 ÷ 0,00795 ≈ 681.635 iPhone.",
+      "referenceExpression": "5419 ÷ 0,00795",
+      "assumptions": "Contamos desde el nivel del mar, no desde la base del volcán. Usamos la altitud del INEGI en su edición de 2025. Otras fuentes varían en unas decenas de metros, y la cima cambia con la actividad del cráter.",
       "confidence": "Dato oficial + modelo",
       "sources": [
         {
-          "title": "Wikipedia · Popocatépetl",
-          "url": "https://es.wikipedia.org/wiki/Popocat%C3%A9petl",
-          "fact": "Altitud de 5.413 m sobre el nivel del mar (carta topográfica del INEGI, 2012)."
+          "title": "INEGI · Coordenadas geográficas y altitud de las elevaciones principales",
+          "url": "https://www.inegi.org.mx/app/cuadroentidad/Mex/2025/01/1_3",
+          "fact": "El volcán Popocatépetl tiene una altitud de 5.419 m sobre el nivel del mar."
         },
         {
           "title": "Apple · iPhone 17 · Especificaciones técnicas",
@@ -114,8 +129,24 @@
         "steps": [
           "Un móvil mide menos de un centímetro de grosor, así que cada metro de volcán pide más de cien móviles.",
           "Con unos 8 mm por móvil salen 125 por metro. 5.400 m × 125 dan unos 675.000 iPhone.",
-          "Con los 5.413 m del INEGI y los 7,95 mm de Apple salen 680.881 iPhone. Una torre de más de cinco kilómetros de pantallas, y sin cobertura arriba."
+          "Con los 5.419 m del INEGI y los 7,95 mm de Apple salen 681.635 iPhone. Una torre de más de cinco kilómetros de pantallas, y sin cobertura arriba."
         ]
+      },
+      "calc": {
+        "intro": "La altura del volcán entre el grosor de un iPhone.",
+        "rows": [
+          {
+            "label": "Altitud del Popocatépetl",
+            "value": "5.419 m",
+            "source": 1
+          },
+          {
+            "label": "Grosor de un iPhone 17 (7,95 mm)",
+            "value": "÷ 0,00795 m",
+            "source": 2
+          }
+        ],
+        "result": "iPhone apilados"
       }
     }
   ]

@@ -111,7 +111,7 @@
     {
       "id": "jornada-2027-01-23-3",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "deportes",
       "ambito": "espana",
       "tag": "La Decimoquinta",
@@ -119,26 +119,26 @@
       "detail": "Tiene 15, más del doble que el siguiente. La copa la llaman «la Orejona», y enseguida verás por qué cuesta apilarlas.",
       "unit": "metros",
       "answer": 11.1,
-      "math": "15 copas × 74 cm = 11,1 metros.",
+      "math": "El trofeo mide 73,5 cm, que redondeamos a 74. 15 copas × 74 cm = 11,1 metros.",
       "referenceExpression": "15 × 0,74",
-      "assumptions": "Copas ganadas hasta la temporada 2025-2026, contando las de la antigua Copa de Europa. Equilibrio perfecto, asas incluidas.",
+      "assumptions": "Copas ganadas hasta la temporada 2025-2026, contando las de la antigua Copa de Europa. El trofeo de las seis primeras, hasta 1966, era distinto: aquí todas miden como el actual. Equilibrio perfecto, asas incluidas.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "Wikipedia · Real Madrid CF",
-          "url": "https://en.wikipedia.org/wiki/Real_Madrid_CF",
-          "fact": "Tiene el récord de 15 Copas de Europa y Ligas de Campeones."
+          "title": "UEFA · Most titles",
+          "url": "https://www.uefa.com/uefachampionsleague/history/winners/",
+          "fact": "El Real Madrid ha ganado 15 títulos."
         },
         {
-          "title": "Wikipedia · European Champion Clubs' Cup",
-          "url": "https://en.wikipedia.org/wiki/European_Champion_Clubs%27_Cup",
-          "fact": "El trofeo mide 74 cm de alto."
+          "title": "UEFA · UEFA Champions League trophy: All you need to know",
+          "url": "https://www.uefa.com/uefachampionsleague/news/022a-0e6a4115e42c-7a8e91e430ec-1000--champions-league-trophy/",
+          "fact": "El trofeo actual mide 73,5 cm de alto. El Real Madrid se quedó el original tras su sexto título, en 1966."
         }
       ],
       "reasoning": {
         "heading": "Una torre de orejas",
         "steps": [
-          "Cada copa mide 74 centímetros: te llega más o menos a la cadera.",
+          "Cada copa mide unos 74 centímetros: te llega más o menos a la cadera.",
           "Diez copas ya son 7,4 metros, dos pisos.",
           "Con las 15 salen 11,1 metros, un edificio de casi cuatro plantas. Limpiarle el polvo, eso sí que es un título."
         ]

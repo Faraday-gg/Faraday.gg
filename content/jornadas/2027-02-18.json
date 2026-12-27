@@ -6,28 +6,28 @@
     {
       "id": "jornada-2027-02-18-1",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "transporte",
       "ambito": "latam",
       "tag": "Museo con ruedas",
       "title": "Si estacionaras todos los autos clásicos de Cuba en el malecón de La Habana, ¿cuántas filas harían falta?",
-      "detail": "Son los «almendrones»: Chevrolet, Ford y Dodge de los años cincuenta que siguen rodando a base de ingenio y piezas de lavadora. El paseo mide 8 km.",
+      "detail": "Son los «almendrones»: Chevrolet, Ford y Dodge de los años cincuenta mantenidos a base de ingenio y piezas de lavadora. El paseo mide 8 km.",
       "unit": "filas",
       "answer": 39,
       "math": "60.000 autos de 5,2 m son 312 km. Entre los 8 km del malecón: 39 filas.",
       "referenceExpression": "60000 × 5,2 ÷ 8000",
-      "assumptions": "La cifra de autos es una estimación de hace unos años. Los 5,2 metros por auto son un supuesto; no dejamos sitio entre ellos.",
+      "assumptions": "No hay cifra oficial: las estimaciones, de hace unos años, van de 60.000 a 75.000 autos, y usamos la más baja. Los 5,2 metros por auto son un supuesto; no dejamos sitio entre ellos.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Wikipedia · Yank tank",
-          "url": "https://en.wikipedia.org/wiki/Yank_tank",
-          "fact": "Se calcula que en Cuba circulan unos 60.000 autos clásicos estadounidenses."
+          "title": "OnCubaNews · Autos antiguos en Cuba: carrera contra el tiempo",
+          "url": "https://oncubanews.com/cuba/economia/autos-antiguos-cuba-carrera-tiempo",
+          "fact": "En 2018 se decía que en Cuba circulaban entre 60.000 y 75.000 autos antiguos, aunque la cifra no es oficial."
         },
         {
-          "title": "Wikipedia · Malecón, Havana",
-          "url": "https://en.wikipedia.org/wiki/Malec%C3%B3n,_Havana",
-          "fact": "El paseo se extiende 8 km por la costa."
+          "title": "EcuRed · Malecón de La Habana",
+          "url": "https://www.ecured.cu/Malec%C3%B3n_de_La_Habana",
+          "fact": "El malecón tiene ocho kilómetros de extensión."
         }
       ],
       "image": {
@@ -69,25 +69,25 @@
       }
     },
     {
-      "id": "jornada-2027-02-18-2",
+      "id": "jornada-2027-02-18-2-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "arquitectura",
       "ambito": "espana",
       "tag": "Príncipes no incluidos",
       "title": "Visitando un castillo distinto cada fin de semana, ¿cuántos años tardarías en conocer todos los de España?",
       "detail": "Hay más de diez mil, contando torres y fortalezas. Algunos son hoteles, otros están enteros y otros son cuatro piedras con muy buenas vistas.",
       "unit": "años",
-      "answer": 196.15384615384616,
-      "math": "10.200 castillos a uno por semana: 10.200 ÷ 52 = 196 años.",
-      "referenceExpression": "10200 ÷ 52",
-      "assumptions": "Es el recuento de los expertos, que incluye torres, murallas y ruinas. Muchos no se pueden visitar.",
+      "answer": 199.25,
+      "math": "10.361 castillos a uno por semana: 10.361 ÷ 52 = 199 años.",
+      "referenceExpression": "10361 ÷ 52",
+      "assumptions": "Es el catálogo de la Asociación Española de Amigos de los Castillos, consultado en diciembre de 2026. Incluye torres, murallas y ruinas. Muchos no se pueden visitar.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "El Independiente · Castillos de España",
-          "url": "https://www.elindependiente.com/?p=428198",
-          "fact": "En España se han contado unas 10.200 fortificaciones."
+          "title": "Asociación Española de Amigos de los Castillos · Buscador de castillos",
+          "url": "https://www.castillosdeespana.es/es/buscador-castillos",
+          "fact": "El número total de castillos del catálogo es de 10.361."
         }
       ],
       "reasoning": {
@@ -95,7 +95,7 @@
         "steps": [
           "Hay regiones que se llaman Castilla por algo: siglos de fronteras dan para mucha muralla.",
           "A uno por semana, en diez años verías 520, la vigésima parte.",
-          "Necesitarías 196 años. Tendrías que haber empezado antes de que hubiera trenes en España, y sin una gripe."
+          "Necesitarías 199 años. Tendrías que haber empezado antes de que hubiera trenes en España, y sin una gripe."
         ]
       },
       "calc": {
@@ -103,7 +103,7 @@
         "rows": [
           {
             "label": "Castillos y fortalezas",
-            "value": "10.200",
+            "value": "10.361",
             "source": 1
           },
           {
@@ -118,7 +118,7 @@
     {
       "id": "jornada-2027-02-18-3",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "espacio",
       "ambito": "mundial",
       "tag": "Los vecinos de arriba",
@@ -145,7 +145,7 @@
       "reasoning": {
         "heading": "Arriba hay gente, a los lados no",
         "steps": [
-          "Punto Nemo está tan lejos de todo que ni siquiera pasan barcos.",
+          "Punto Nemo está tan lejos de todo que casi nunca pasa un barco.",
           "La estación, en cambio, gira a solo 400 kilómetros: la distancia de un viaje corto en auto.",
           "Están 6,7 veces más cerca. Por eso allí se hunden las naves viejas: no hay a quién molestar."
         ]

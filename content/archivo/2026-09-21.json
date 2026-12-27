@@ -5,23 +5,23 @@
   "questions": [
     {
       "id": "archivo-2026-09-21-1",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "transporte",
       "tag": "Isla a bordo",
       "title": "¿Cuántos cruceros como el Wonder of the Seas harían falta para llevar a toda la población de Islandia?",
-      "detail": "Uno de los cruceros más grandes del mundo, lleno hasta su capacidad máxima de pasajeros, sin contar la tripulación. Embarca a todos los residentes de Islandia de mediados de 2026, géiseres aparte.",
+      "detail": "Uno de los cruceros más grandes del mundo, lleno hasta su capacidad máxima de pasajeros, sin contar la tripulación. Embarca a todos los residentes de Islandia de finales de septiembre de 2026, géiseres aparte.",
       "unit": "cruceros",
-      "answer": 56.7401,
-      "math": "Islandia tenía 396.500 habitantes a finales del segundo trimestre de 2026. El Wonder of the Seas lleva como máximo 6.988 pasajeros: 396.500 ÷ 6.988 = 56,74 cruceros.",
-      "referenceExpression": "396500 ÷ 6988",
+      "answer": 56.913279908414424,
+      "math": "Islandia tenía 397.710 habitantes a finales del tercer trimestre de 2026. El Wonder of the Seas lleva como máximo 6.988 pasajeros: 397.710 ÷ 6.988 = 56,91 cruceros.",
+      "referenceExpression": "397710 ÷ 6988",
       "assumptions": "Capacidad máxima de pasajeros según el texto de Wikipedia (la ficha da 7.084; a ocupación doble son 5.734). Hace falta un barco más para el que sobra: 57 en la práctica.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Statistics Iceland · Population in the 2nd quarter 2026",
-          "url": "https://www.statice.is/publications/news-archive/inhabitants/population-in-the-2nd-quarter-2026/",
-          "fact": "La población de Islandia al final del segundo trimestre de 2026 era de 396.500 personas."
+          "title": "Statistics Iceland · Population in the 3rd quarter 2026",
+          "url": "https://www.statice.is/publications/news-archive/inhabitants/population-in-the-3rd-quarter-2026/",
+          "fact": "La población de Islandia al final del tercer trimestre de 2026 era de 397.710 personas."
         },
         {
           "title": "Wikipedia · Wonder of the Seas",
@@ -42,8 +42,24 @@
         "steps": [
           "Islandia es un país pequeño: tiene menos habitantes que muchas ciudades medianas, unos 400.000.",
           "Un megacrucero lleva unas 7.000 personas, así que hablamos de unos 50 o 60 barcos.",
-          "Con 396.500 islandeses y 6.988 plazas salen 56,74 cruceros: una flota de 57 para que no se quede nadie en el muelle."
+          "Con 397.710 islandeses y 6.988 plazas salen 56,91 cruceros: una flota de 57 para que no se quede nadie en el muelle."
         ]
+      },
+      "calc": {
+        "intro": "Se reparte la población entre las plazas de un crucero.",
+        "rows": [
+          {
+            "label": "Habitantes de Islandia",
+            "value": "397.710",
+            "source": 1
+          },
+          {
+            "label": "Pasajeros por crucero",
+            "value": "÷ 6.988",
+            "source": 2
+          }
+        ],
+        "result": "56,91 cruceros"
       }
     },
     {

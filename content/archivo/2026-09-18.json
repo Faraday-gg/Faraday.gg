@@ -65,27 +65,32 @@
     {
       "id": "archivo-2026-09-18-2",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "tecnologia",
       "tag": "Vueltas de luz",
       "title": "¿Cuántos minutos tiene que girar un aerogenerador moderno a plena potencia para dar la luz que gasta un hogar en un año?",
-      "detail": "Un aerogenerador terrestre Vestas V172 de 7,2 MW con viento perfecto, frente a un hogar español medio, sin calefacción eléctrica ni coche que cargar. Molinos contra gigantes, versión Quijote moderna.",
+      "detail": "Un aerogenerador terrestre Vestas V172 de 7,2 MW con viento perfecto, frente a un hogar español medio. Molinos contra gigantes, versión Quijote moderna.",
       "unit": "minutos",
       "answer": 27.195833,
       "math": "Un hogar español consume entre 2.732 y 3.795 kWh al año; tomamos el punto medio, 3.263,5 kWh. Un aerogenerador de 7,2 MW produce 7.200 kWh cada hora a plena potencia: 3.263,5 ÷ 7.200 × 60 ≈ 27,2 minutos.",
       "referenceExpression": "(2732 + 3795) ÷ 2 ÷ 7200 × 60",
-      "assumptions": "Aerogenerador funcionando a su potencia nominal todo el tiempo, sin pérdidas de red. Consumo medio de un hogar español; en otros países puede ser mucho mayor.",
+      "assumptions": "Aerogenerador funcionando a su potencia nominal todo el tiempo, sin pérdidas de red. El consumo por hogar es el punto medio del intervalo que publica Endesa. Queda muy cerca del estudio del IDAE con datos de 2022, unos 3.221 kWh. En otros países puede ser mucho mayor.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Wikipedia · Vestas",
-          "url": "https://en.wikipedia.org/wiki/Vestas",
-          "fact": "El aerogenerador terrestre Vestas V172 tiene un rotor de 172 m y una potencia de 7,2 MW."
+          "title": "Vestas · V172-7.2 MW",
+          "url": "https://www.vestas.com/en/energy-solutions/onshore-wind-turbines/enventus-platform/V172-7-2-MW",
+          "fact": "El aerogenerador terrestre V172 tiene una potencia nominal de 7.200 kW."
         },
         {
           "title": "Endesa · Consumo energético de los hogares en España",
           "url": "https://www.endesa.com/es/blog/blog-de-endesa/luz/consumo-energetico-hogares-espana",
           "fact": "El consumo de electricidad por hogar en España está entre 2.732 kWh y 3.795 kWh al año."
+        },
+        {
+          "title": "IDAE · Estudio de consumo y gasto energético de los hogares españoles",
+          "url": "https://libreria.miteco.gob.es/ebook/6545/free_download/",
+          "fact": "En 2022 cada hogar consumió de media 0,277 tep de electricidad, que equivalen a unos 3.221 kWh."
         }
       ],
       "reasoning": {
@@ -95,6 +100,35 @@
           "Si un hogar gasta unos 3.000 kWh y el molino da 7.000 por hora, basta con menos de media hora.",
           "Con 3.263,5 kWh y 7,2 MW salen 27,2 minutos. En un día entero de buen viento, ese molino abastecería a más de 50 hogares durante un año."
         ]
+      },
+      "calc": {
+        "intro": "El gasto de un año de casa, entre lo que produce el molino.",
+        "rows": [
+          {
+            "label": "Consumo anual más bajo por hogar",
+            "value": "2.732 kWh",
+            "source": 2
+          },
+          {
+            "label": "Más el consumo más alto",
+            "value": "+ 3.795 kWh",
+            "source": 2
+          },
+          {
+            "label": "Punto medio",
+            "value": "÷ 2"
+          },
+          {
+            "label": "Producción en una hora a plena potencia",
+            "value": "÷ 7.200 kWh",
+            "source": 1
+          },
+          {
+            "label": "Minutos por hora",
+            "value": "× 60"
+          }
+        ],
+        "result": "Minutos de giro"
       }
     },
     {

@@ -35,28 +35,28 @@
     },
     {
       "id": "archivo-2026-11-01-2",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "cultura",
       "tag": "Bucle eterno",
       "title": "¿Cuántos años de reproducción seguida suman las visitas del videoclip de Despacito en YouTube?",
       "detail": "Pon el videoclip oficial en bucle y no lo quites hasta igualar todas sus visitas. Cada visita ve el vídeo entero, de principio a fin; nada de saltarse la intro.",
       "unit": "años",
-      "answer": 81934.68660981824,
-      "math": "El 10 de noviembre de 2026 el vídeo oficial marcaba 9.169.014.419 visitas y dura 282 segundos (4:42). 9.169.014.419 × 282 s ≈ 2,59 billones de segundos. Entre 31.557.600 s por año salen unos 81.935 años.",
-      "referenceExpression": "9169014419 × 282 ÷ (365,25 × 86400)",
-      "assumptions": "Todas las visitas ven el vídeo completo, algo que no pasa. El contador sigue subiendo cada día; fijamos la cifra del 10 de noviembre de 2026.",
+      "answer": 82396.34543235227,
+      "math": "El 25 de diciembre de 2026 el vídeo oficial sumaba 9.220.676.988 visitas y dura 282 segundos (4:42). 9.220.676.988 × 282 s ≈ 2,6 billones de segundos. Entre 31.557.600 s por año salen unos 82.396 años.",
+      "referenceExpression": "9220676988 × 282 ÷ (365,25 × 86400)",
+      "assumptions": "Todas las visitas ven el vídeo completo, algo que no pasa. El contador sigue subiendo cada día; fijamos la cifra del 25 de diciembre de 2026.",
       "confidence": "Dato fechado + modelo",
       "sources": [
         {
-          "title": "YouTube · Luis Fonsi - Despacito ft. Daddy Yankee",
-          "url": "https://www.youtube.com/watch?v=kJQP7kiw5Fk",
-          "fact": "A 10 de noviembre de 2026: 9.169.014.419 visualizaciones y duración de 282 segundos."
+          "title": "Kworb · YouTube Stats of Luis Fonsi - Despacito ft. Daddy Yankee",
+          "url": "https://kworb.net/youtube/video/kJQP7kiw5Fk.html",
+          "fact": "9.220.676.988 visitas en total, con datos hasta el 25 de diciembre de 2026."
         },
         {
-          "title": "Wikipedia · List of most-viewed YouTube videos",
-          "url": "https://en.wikipedia.org/wiki/List_of_most-viewed_YouTube_videos",
-          "fact": "Despacito figura con unos 9.110 millones de visitas a 30 de agosto de 2026, entre los vídeos más vistos de la plataforma."
+          "title": "YouTube · Luis Fonsi - Despacito ft. Daddy Yankee",
+          "url": "https://www.youtube.com/watch?v=kJQP7kiw5Fk",
+          "fact": "El videoclip oficial dura 282 segundos."
         }
       ],
       "reasoning": {
@@ -64,8 +64,32 @@
         "steps": [
           "Despacito tiene unos 9.000 millones de visitas. Si cada una dura unos 5 minutos, son 45.000 millones de minutos.",
           "Un año tiene algo más de medio millón de minutos (525.960). 45.000 millones entre medio millón da unos 90.000 años.",
-          "Con 9.169 millones de visitas y 4:42 exactos salen 81.935 años. Para llegar hoy al final, alguien tendría que haber pulsado play en plena Edad de Hielo."
+          "Con 9.221 millones de visitas y 4:42 exactos salen 82.396 años. Para llegar hoy al final, alguien tendría que haber pulsado play en plena Edad de Hielo."
         ]
+      },
+      "calc": {
+        "intro": "Los segundos de todas las visitas, pasados a años.",
+        "rows": [
+          {
+            "label": "Visitas al videoclip",
+            "value": "9.220.676.988",
+            "source": 1
+          },
+          {
+            "label": "Duración del vídeo",
+            "value": "× 282 s",
+            "source": 2
+          },
+          {
+            "label": "Segundos por día",
+            "value": "÷ 86.400"
+          },
+          {
+            "label": "Días por año",
+            "value": "÷ 365,25"
+          }
+        ],
+        "result": "Años de reproducción"
       }
     },
     {

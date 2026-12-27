@@ -108,7 +108,7 @@
     {
       "id": "jornada-2027-01-31-3",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "espacio",
       "ambito": "mundial",
       "tag": "Llueve hierro",
@@ -118,13 +118,18 @@
       "answer": 10706.666666666666,
       "math": "Caen unos 44.000 kg al día. En un año, 16 millones de kg: unos 10.700 autos.",
       "referenceExpression": "44000 × 365 ÷ 1500",
-      "assumptions": "Es una estimación media de la NASA; otras fuentes dan cifras mayores.",
+      "assumptions": "Es la estimación de la NASA. No hay acuerdo: otras fuentes dan cifras mayores y también menores. Un estudio con nieve de la Antártida calcula que al suelo llegan unas 5.200 toneladas de polvo al año, un tercio. El auto de 1.500 kg es un supuesto.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
           "title": "NASA · Meteors and meteorites",
           "url": "https://science.nasa.gov/solar-system/meteors-meteorites/",
           "fact": "Se calcula que cada día caen en la Tierra unos 44.000 kg de material de meteoritos."
+        },
+        {
+          "title": "Scientific American · Antarctic Study Shows How Much Space Dust Hits Earth Every Year",
+          "url": "https://www.scientificamerican.com/article/antarctic-study-shows-how-much-space-dust-hits-earth-every-year/",
+          "fact": "Un equipo que midió la nieve de la Antártida calcula que cada año caen a la Tierra unas 5.200 toneladas de micrometeoritos."
         }
       ],
       "reasoning": {

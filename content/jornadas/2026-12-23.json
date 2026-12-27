@@ -6,7 +6,7 @@
     {
       "id": "jornada-2026-12-23-1",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "comida",
       "ambito": "mundial",
       "tag": "Nochebuena crujiente",
@@ -16,13 +16,13 @@
       "answer": 135,
       "math": "3,6 millones de familias por 3 personas son 10,8 millones. Entre 80.000: 135 estadios.",
       "referenceExpression": "3600000 × 3 ÷ 80000",
-      "assumptions": "La cifra de familias es una estimación que recoge la BBC. Las tres personas por familia son un supuesto.",
+      "assumptions": "La cifra de familias es una estimación que recogió la BBC en diciembre de 2016. Las tres personas por familia son un supuesto.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
           "title": "BBC · Why Japan celebrates Christmas with KFC",
           "url": "https://www.bbc.com/worklife/article/20161216-why-japan-celebrates-christmas-with-kfc",
-          "fact": "Unos 3,6 millones de familias japonesas comen pollo de KFC cada Navidad."
+          "fact": "Se estima que 3,6 millones de familias japonesas comen pollo de KFC cada Navidad (artículo de 2016)."
         }
       ],
       "reasoning": {
@@ -58,23 +58,33 @@
     {
       "id": "jornada-2026-12-23-2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "naturaleza",
       "ambito": "mundial",
       "tag": "Montaña tramposa",
       "title": "Medido desde su base en el fondo del mar, ¿cuántos metros más alto que el Everest es el Mauna Kea de Hawái?",
-      "detail": "Casi todo el volcán está bajo el agua. Y sí, aunque esté en Hawái, en invierno su cima se cubre de nieve.",
+      "detail": "Más de la mitad del volcán está bajo el agua. Y sí, aunque esté en Hawái, en invierno su cima se cubre de nieve.",
       "unit": "metros",
       "answer": 1361,
       "math": "El Mauna Kea mide unos 10.210 m de la base a la cima. El Everest, 8.849 m sobre el mar. 10.210 − 8.849 = 1.361 m.",
       "referenceExpression": "10210 − 8849",
-      "assumptions": "Comparamos dos medidas distintas a propósito: de base a cima en un caso y desde el nivel del mar en el otro. Sobre el mar, el Mauna Kea se queda en 4.207 m.",
+      "assumptions": "Comparamos dos medidas distintas a propósito: de base a cima en un caso y desde el nivel del mar en el otro. Para el Everest usamos la altura oficial de 2020, 8.848,86 m, redondeada. Sobre el mar, el Mauna Kea se queda en 4.207 m.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
           "title": "NOAA · What is the highest point on Earth?",
           "url": "https://oceanservice.noaa.gov/facts/highestpoint.html",
-          "fact": "El Mauna Kea es la montaña más alta de base a cima, con más de 10.210 m, y el Everest mide 8.849 m sobre el nivel del mar."
+          "fact": "El Mauna Kea es la montaña más alta de base a cima, con más de 10.210 m."
+        },
+        {
+          "title": "The Kathmandu Post · 8,848.86 metres. That's the height of Mt Everest now",
+          "url": "https://kathmandupost.com/national/2020/12/08/it-s-official-mount-everest-is-8-848-86-metres-tall",
+          "fact": "La altura oficial del Everest, anunciada en 2020 por Nepal y China, es de 8.848,86 m."
+        },
+        {
+          "title": "USGS · Mauna Kea",
+          "url": "https://www.usgs.gov/volcanoes/mauna-kea",
+          "fact": "El Mauna Kea alcanza 4.207 m sobre el nivel del mar."
         }
       ],
       "image": {
@@ -104,7 +114,7 @@
           {
             "label": "Everest sobre el mar",
             "value": "− 8.849 m",
-            "source": 1
+            "source": 2
           }
         ],
         "result": "Metros de ventaja"
@@ -113,12 +123,12 @@
     {
       "id": "jornada-2026-12-23-3",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "historia",
       "ambito": "mundial",
       "tag": "Guerra exprés",
       "title": "¿Cuántas veces cabe la guerra más corta de la historia en un partido de fútbol de 90 minutos?",
-      "detail": "El 27 de agosto de 1896, el Reino Unido y Zanzíbar se declararon la guerra después del desayuno. A media mañana ya había terminado.",
+      "detail": "El 27 de agosto de 1896 venció el ultimátum británico al sultán de Zanzíbar y los barcos abrieron fuego después del desayuno. A media mañana ya había terminado la guerra.",
       "unit": "veces",
       "answer": 2.3684210526315788,
       "math": "La guerra anglo-zanzibariana duró unos 38 minutos. 90 ÷ 38 = 2,4 veces.",
@@ -130,6 +140,11 @@
           "title": "Wikipedia · Anglo-Zanzibar War",
           "url": "https://en.wikipedia.org/wiki/Anglo-Zanzibar_War",
           "fact": "El conflicto duró entre 38 y 45 minutos, la guerra más corta registrada."
+        },
+        {
+          "title": "Historic UK · The Shortest War in History",
+          "url": "https://www.historic-uk.com/HistoryUK/HistoryofBritain/The-Shortest-War-in-History/",
+          "fact": "El ultimátum británico vencía a las 9 de la mañana. A esa hora se ordenó bombardear el palacio, y a las 9:40 todo había acabado, tras 38 minutos."
         }
       ],
       "reasoning": {

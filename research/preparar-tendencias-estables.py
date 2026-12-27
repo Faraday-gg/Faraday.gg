@@ -2,6 +2,10 @@
 
 Uso: python3 research/preparar-tendencias-estables.py CARPETA [--auditar]
 Las descargas son instantáneas locales. Las URLs y los criterios se explican en la decisión 0092.
+
+OJO: el 27 de diciembre de 2026 se corrigieron 69 gráficas directamente en content/tendencias-estables.json
+(docs/mejoras/auditoria-2026-12-correcciones.md). Este programa todavía pide las fuentes anteriores (Google Books 2019,
+normales 1981-2010, nombres hasta 2020): si se ejecuta tal cual, devuelve los valores viejos.
 """
 import csv
 import io

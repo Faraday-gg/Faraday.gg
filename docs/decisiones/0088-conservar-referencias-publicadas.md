@@ -3,6 +3,7 @@
 - **Estado:** propuesta
 - **Fecha:** 2026-11-17
 - **Quién:** Álvaro, con Codex
+- **Relación:** ampliada por la [0151](0151-corregir-la-cifra-de-preguntas-jugadas.md): una revisión mayor corrige la cifra a propósito
 
 ## Contexto
 

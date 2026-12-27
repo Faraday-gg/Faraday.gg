@@ -5,17 +5,17 @@
   "questions": [
     {
       "id": "archivo-2026-09-15-1",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "transporte",
       "tag": "Esclusas sedientas",
       "title": "¿Cuántas piscinas olímpicas de agua dulce gasta al día el canal de Panamá para mover barcos?",
-      "detail": "Cada barco que cruza deja caer al mar un lago entero de agua dulce. Toma el año fiscal 2025 y cuenta todos los tránsitos como si usaran el agua de las esclusas Panamax.",
+      "detail": "Cada barco que cruza deja caer al mar un lago entero de agua dulce. Toma el año fiscal 2026 y cuenta todos los tránsitos como si usaran el agua de las esclusas Panamax.",
       "unit": "piscinas",
-      "answer": 3058.2808497539504,
-      "math": "En el año fiscal 2025 hubo 13.404 tránsitos: 36,72 al día. Cada tránsito equivalente usa unos 55 millones de galones, 208.198 m³. 36,72 × 208.198 = 7,65 millones de m³ al día; entre 2.500 m³ por piscina, unas 3.058 piscinas.",
-      "referenceExpression": "13404 ÷ 365 × 55000000 × 3,785411784 ÷ 1000 ÷ 2500",
-      "assumptions": "Todos los tránsitos con el consumo Panamax de 55 millones de galones; las esclusas Neopanamax con tinas de ahorro usan algo menos. Tránsitos repartidos por igual en el año.",
+      "answer": 3183.0853577228704,
+      "math": "En el año fiscal 2026 hubo 13.951 tránsitos: 38,22 al día. Cada tránsito equivalente usa unos 55 millones de galones, 208.198 m³. 38,22 × 208.198 = 7,96 millones de m³ al día; entre 2.500 m³ por piscina, unas 3.183 piscinas.",
+      "referenceExpression": "13951 ÷ 365 × 55000000 × 3,785411784 ÷ 1000 ÷ 2500",
+      "assumptions": "Todos los tránsitos con el consumo Panamax de 55 millones de galones; las esclusas Neopanamax con tinas de ahorro usan algo menos. Tránsitos repartidos por igual en el año. El año fiscal 2026 va de octubre de 2025 a septiembre de 2026.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
@@ -24,14 +24,14 @@
           "fact": "Un esclusaje equivalente (tránsito) por las Panamax usa unos 55 millones de galones de agua; por las Neopanamax, unos 51 millones con tinas de ahorro."
         },
         {
-          "title": "Autoridad del Canal de Panamá · Resultados del año fiscal 2025",
-          "url": "https://pancanal.com/canal-de-panama-mantiene-solidez-operativa-y-financiera/",
-          "fact": "En el año fiscal 2025 el Canal registró un total de 13.404 tránsitos."
+          "title": "Autoridad del Canal de Panamá · Canal de Panamá registra aumento de tránsitos y tonelaje durante el Año Fiscal 2026",
+          "url": "https://pancanal.com/canal-de-panama-registra-aumento-de-transitos-y-tonelaje-durante-el-ano-fiscal-2026/",
+          "fact": "En el año fiscal 2026, de octubre de 2025 a septiembre de 2026, el Canal registró 13.951 tránsitos."
         },
         {
           "title": "Wikipedia · Olympic-size swimming pool",
           "url": "https://en.wikipedia.org/wiki/Olympic-size_swimming_pool",
-          "fact": "50 × 25 m con 2 m de profundidad mínima: 2.500 m³ (2,5 millones de litros) de volumen nominal."
+          "fact": "50 × 25 m con 2 m de profundidad: 2.500 m³ (2,5 millones de litros) de volumen nominal."
         }
       ],
       "reasoning": {
@@ -39,29 +39,58 @@
         "steps": [
           "Una esclusa es una caja de cientos de metros llena de agua, y cada barco necesita varias. Por tránsito hablamos de cientos de miles de metros cúbicos.",
           "Si cruzan unos 35 barcos al día y cada uno gasta 200.000 m³, salen 7 millones de m³: unas 2.800 piscinas olímpicas.",
-          "Con 13.404 tránsitos en 2025 y 208.198 m³ por tránsito, salen 3.058 piscinas al día. Las esclusas nuevas reutilizan parte del agua, así que la cifra real puede ser algo menor."
+          "Con 13.951 tránsitos en el año fiscal 2026 y 208.198 m³ por tránsito, salen 3.183 piscinas al día. Las esclusas nuevas reutilizan parte del agua, así que la cifra real puede ser algo menor."
         ]
+      },
+      "calc": {
+        "intro": "Se calcula el agua que gastan los barcos de un día y se reparte en piscinas.",
+        "rows": [
+          {
+            "label": "Tránsitos del año fiscal 2026",
+            "value": "13.951",
+            "source": 2
+          },
+          {
+            "label": "Días del año",
+            "value": "÷ 365"
+          },
+          {
+            "label": "Agua por tránsito, en galones",
+            "value": "× 55 millones",
+            "source": 1
+          },
+          {
+            "label": "Galones a metros cúbicos",
+            "value": "× 0,003785411784"
+          },
+          {
+            "label": "Agua de una piscina olímpica",
+            "value": "÷ 2.500 m³",
+            "source": 3
+          }
+        ],
+        "result": "Piscinas al día"
       }
     },
     {
       "id": "archivo-2026-09-15-2",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "comida",
       "tag": "Uvas en camión",
       "title": "¿Cuántos camiones de 20 toneladas harían falta para llevar las uvas que se comen en España en Nochevieja?",
       "detail": "Todo el país masticando a la vez frente al reloj de la Puerta del Sol. Cuenta a toda la población residente, bebés incluidos, con 12 uvas de 6 gramos cada una, y camiones cargados con 20 toneladas.",
       "unit": "camiones",
-      "answer": 178.546954,
-      "math": "España tenía 49.596.376 residentes a 1 de enero de 2026. Doce uvas de 6 g son 72 g por persona: 49.596.376 × 0,072 = 3.570.939 kg. Entre 20.000 kg por camión: 178,5 camiones.",
-      "referenceExpression": "49596376 × 12 × 6 ÷ 1000 ÷ 20000",
-      "assumptions": "Todos los residentes comen sus doce uvas. Uva media de 6 g y camiones cargados con 20 toneladas.",
+      "answer": 179.7683112,
+      "math": "España tenía 49.935.642 residentes a 1 de octubre de 2026. Doce uvas de 6 g son 72 g por persona: 49.935.642 × 0,072 = 3.595.366 kg. Entre 20.000 kg por camión: 179,8 camiones.",
+      "referenceExpression": "49935642 × 12 × 6 ÷ 1000 ÷ 20000",
+      "assumptions": "Todos los residentes comen sus doce uvas. Uva media de 6 g y camiones cargados con 20 toneladas. La población es el dato provisional del INE a 1 de octubre de 2026.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "INE · Estadística Continua de Población (2.º trimestre de 2026)",
-          "url": "https://www.ine.es/dyngs/Prensa/en/ECP2T26.htm",
-          "fact": "Población residente en España a 1 de enero de 2026: 49.596.376 personas (dato provisional)."
+          "title": "INE · Estadística Continua de Población (1 de octubre de 2026)",
+          "url": "https://www.ine.es/dyngs/Prensa/ECP3T26.htm",
+          "fact": "Población residente en España a 1 de octubre de 2026: 49.935.642 personas (dato provisional)."
         }
       ],
       "reasoning": {
@@ -69,14 +98,43 @@
         "steps": [
           "Doce uvas pesan poco, unos 70 gramos. Pero somos casi 50 millones.",
           "50 millones × 70 g son unos 3,5 millones de kilos: 3.500 toneladas. Entre 20 t por camión, unos 175 camiones.",
-          "Con la población exacta salen 3.571 toneladas y 178,5 camiones, así que harían falta 179. Todo para comérselo en doce segundos."
+          "Con la población exacta salen 3.595 toneladas y 179,8 camiones, así que harían falta 180. Todo para comérselo en doce campanadas."
         ]
+      },
+      "calc": {
+        "intro": "Sumamos el peso de todas las uvas y lo repartimos en camiones.",
+        "rows": [
+          {
+            "label": "Residentes en España",
+            "value": "49.935.642 personas",
+            "source": 1
+          },
+          {
+            "label": "Uvas por persona",
+            "value": "× 12 uvas"
+          },
+          {
+            "label": "Peso de una uva",
+            "value": "× 6 g",
+            "assumed": true
+          },
+          {
+            "label": "Gramos por kilo",
+            "value": "÷ 1.000"
+          },
+          {
+            "label": "Carga de un camión",
+            "value": "÷ 20.000 kg",
+            "assumed": true
+          }
+        ],
+        "result": "Camiones"
       }
     },
     {
       "id": "archivo-2026-09-15-3",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "naturaleza",
       "tag": "Piscinas al minuto",
       "title": "¿Cuántas piscinas olímpicas caen por las cataratas del Niágara en un minuto?",
@@ -96,7 +154,7 @@
         {
           "title": "Wikipedia · Olympic-size swimming pool",
           "url": "https://en.wikipedia.org/wiki/Olympic-size_swimming_pool",
-          "fact": "50 × 25 m con 2 m de profundidad mínima: 2.500 m³ (2,5 millones de litros) de volumen nominal."
+          "fact": "50 × 25 m con 2 m de profundidad: 2.500 m³ (2,5 millones de litros) de volumen nominal."
         }
       ],
       "reasoning": {
@@ -106,6 +164,26 @@
           "En 60 segundos son 180.000 m³, y entre 2.500 m³ por piscina salen unas 70 piscinas cada minuto.",
           "El tratado fija 100.000 pies cúbicos por segundo (2.831,7 m³/s): salen 67,96 piscinas por minuto. De noche se permite la mitad, unas 34."
         ]
+      },
+      "calc": {
+        "intro": "Pasamos el caudal a un minuto y lo repartimos en piscinas.",
+        "rows": [
+          {
+            "label": "Caudal mínimo de día",
+            "value": "2.831,7 m³/s",
+            "source": 1
+          },
+          {
+            "label": "Segundos de un minuto",
+            "value": "× 60"
+          },
+          {
+            "label": "Una piscina olímpica",
+            "value": "÷ 2.500 m³",
+            "source": 2
+          }
+        ],
+        "result": "Piscinas por minuto"
       }
     }
   ]

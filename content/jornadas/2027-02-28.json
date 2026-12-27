@@ -57,12 +57,12 @@
     {
       "id": "jornada-2027-02-28-2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "historia",
       "ambito": "mundial",
       "tag": "La guerra que ganaron los pájaros",
       "title": "En 1932 el ejército de Australia salió a combatir a los emús. ¿Cuántas balas gastó por cada uno que dijo haber abatido?",
-      "detail": "Los emús, parientes del avestruz, se comían el trigo. Mandaron soldados con ametralladoras. Ellos corrían en zigzag.",
+      "detail": "Los emús, parientes del avestruz, se comían el trigo. Mandaron soldados con ametralladoras. Ellos se separaban en grupitos y echaban a correr.",
       "unit": "balas",
       "answer": 10,
       "math": "9.860 balas ÷ 986 emús = 10 por cada uno.",
@@ -112,7 +112,7 @@
     {
       "id": "jornada-2027-02-28-3",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "espacio",
       "ambito": "mundial",
       "tag": "Defensa de Plutón",
@@ -122,13 +122,13 @@
       "answer": 646184,
       "math": "Plutón tiene 17,74 millones de km² de superficie; Rusia, 17,10. La diferencia: 646.184 km².",
       "referenceExpression": "17744430 − 17098246",
-      "assumptions": "Usamos la superficie de Plutón como una esfera lisa, con un radio de 1.188 km.",
+      "assumptions": "Usamos la superficie de Plutón como una esfera lisa, con un radio de 1.188,3 km, y la de Rusia dentro de sus fronteras reconocidas internacionalmente.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
           "title": "Wikipedia · Pluto",
           "url": "https://en.wikipedia.org/wiki/Pluto",
-          "fact": "Tiene un radio de unos 1.188 km y una superficie de 17,7 millones de km²."
+          "fact": "Tiene un radio medio de 1.188,3 km y una superficie de 17,7 millones de km²."
         },
         {
           "title": "Wikipedia · Russia",

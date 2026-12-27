@@ -55,37 +55,53 @@
     },
     {
       "id": "archivo-2026-09-26-2",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "historia",
       "tag": "Caravana sin prisa",
-      "title": "A 30 km diarios, ¿cuántos días tardaba una caravana en recorrer la Ruta de la Seda de Xi'an a Constantinopla?",
+      "title": "A 30 km diarios, ¿cuántos días tardaba una caravana en recorrer la Ruta de la Seda de Xi'an a Antioquía, en la antigua Siria?",
       "detail": "Camellos, mercaderes y ni una gasolinera. Cuenta 30 km por jornada, todos los días, sin paradas largas en caravasares ni desvíos para regatear.",
       "unit": "días",
-      "answer": 213.33333333333334,
-      "math": "La Ruta de la Seda se extendía más de 6.400 km por tierra. A 30 km por jornada: 6.400 ÷ 30 ≈ 213 días, unos siete meses.",
-      "referenceExpression": "6400 ÷ 30",
-      "assumptions": "Tomamos los 6.400 km terrestres como el trayecto completo de Xi'an (la antigua Chang'an) a Constantinopla. En realidad era una red de caminos con muchos ramales, y las mercancías solían cambiar de manos por tramos en lugar de viajar de punta a punta con la misma caravana.",
+      "answer": 233.33333333333334,
+      "math": "De Chang'an, la actual Xi'an, a Antioquía había casi 7.000 km. A 30 km por jornada: 7.000 ÷ 30 ≈ 233 días, casi ocho meses.",
+      "referenceExpression": "7000 ÷ 30",
+      "assumptions": "Redondeamos a 7.000 km los «casi 7.000» que da el arqueólogo Folke Bergman. Los 30 km por jornada son un supuesto. En realidad era una red de caminos con muchos ramales, y las mercancías solían cambiar de manos por tramos en lugar de viajar de punta a punta con la misma caravana.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Wikipedia · Silk Road",
-          "url": "https://en.wikipedia.org/wiki/Silk_Road",
-          "fact": "La red se extendía más de 6.400 km (4.000 millas) por tierra."
+          "title": "Digital Silk Road (NII) · Archaeological Researches in Sinkiang, vol. 1, página 49",
+          "url": "https://dsr.nii.ac.jp/toyobunko/VIII-1-B-39/V-1/page/0049.html.en",
+          "fact": "La Ruta de la Seda partía de Chang'an y su final occidental era probablemente Antioquía, en Siria: una distancia de casi 7.000 km."
         },
         {
-          "title": "Wikipedia · Ruta de la seda",
-          "url": "https://es.wikipedia.org/wiki/Ruta_de_la_seda",
-          "fact": "Sus rutas comenzaban en Chang'an (actual Xi'an) y entre sus extremos occidentales figuraba Constantinopla."
+          "title": "The Geography of Transport Systems · The Silk Road and Arab Sea Routes",
+          "url": "https://transportgeography.org/contents/chapter1/emergence-of-mechanized-transportation-systems/silk-road-arab-sea-routes-12th-century/",
+          "fact": "La ruta empezaba en Chang'an (Xi'an) y acababa en Antioquía o Constantinopla. Las caravanas no hacían el recorrido entero: los mercaderes movían las mercancías de un centro comercial a otro."
         }
       ],
       "reasoning": {
         "heading": "Primero la distancia, luego el paso del camello",
         "steps": [
-          "De China al Bósforo se cruza media Asia: varios miles de kilómetros. Una primera apuesta sería unos 6.000 km.",
+          "De China a la costa del Mediterráneo se cruza casi toda Asia: varios miles de kilómetros. Una primera apuesta sería unos 6.000 km.",
           "A 30 km diarios, 6.000 km son 200 días. Ya sabemos que hablamos de más de medio año, no de semanas.",
-          "Con los más de 6.400 km de ruta terrestre salen 213 días, unos siete meses sin descanso. En la práctica las caravanas paraban, cambiaban de animales y la mercancía pasaba de mano en mano, así que el viaje real de un fardo de seda era más largo."
+          "Con los casi 7.000 km de ruta salen 233 días, casi ocho meses sin descanso. En la práctica las caravanas paraban, cambiaban de animales y la mercancía pasaba de mano en mano, así que el viaje real de un fardo de seda era más largo."
         ]
+      },
+      "calc": {
+        "intro": "Dividimos la distancia entre lo que avanza la caravana cada día.",
+        "rows": [
+          {
+            "label": "De Xi'an a Antioquía",
+            "value": "7.000 km",
+            "source": 1
+          },
+          {
+            "label": "Avance diario",
+            "value": "÷ 30 km",
+            "assumed": true
+          }
+        ],
+        "result": "≈ 233 días, casi ocho meses"
       }
     },
     {

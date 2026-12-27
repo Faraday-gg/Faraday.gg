@@ -44,16 +44,16 @@
     {
       "id": "archivo-2026-10-07-2",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "tecnologia",
       "tag": "Bombilla inmortal",
       "title": "¿Cuántas horas lleva encendida la bombilla centenaria de Livermore?",
-      "detail": "Cuelga en un parque de bomberos de California desde 1901 y ha visto pasar más alcaldes que fundidos. Cuenta 125 años justos, de 1901 a 2026, con años de 365,25 días y sin descontar apagones.",
+      "detail": "Alumbra a los bomberos de Livermore, en California, desde 1901 y ha visto pasar más alcaldes que fundidos. Cuenta 125 años justos, de 1901 a 2026, con años de 365,25 días y sin descontar apagones.",
       "unit": "horas",
       "answer": 1095750,
       "math": "De 1901 a 2026 van 125 años. 125 × 365,25 días × 24 h = 1.095.750 horas.",
       "referenceExpression": "125 × 365,25 × 24",
-      "assumptions": "No se conoce el día exacto de 1901 en que se colgó, así que contamos años completos. Ignoramos los pocos apagones documentados (una semana en 1937 durante una reforma y unas 9,5 horas en 2013), que no cambian la cifra en más de un 0,02 %.",
+      "assumptions": "No se conoce el día exacto de 1901 en que se colgó, así que contamos años completos. Ignoramos los pocos apagones documentados (una semana en 1937 durante una reforma, 22 minutos en 1976 durante una mudanza y unas 9,5 horas en 2013), que no cambian la cifra en más de un 0,02 %.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
@@ -64,7 +64,7 @@
         {
           "title": "Wikipedia · Centennial Light",
           "url": "https://en.wikipedia.org/wiki/Centennial_Light",
-          "fact": "Encendida por primera vez en 1901; solo se ha apagado unas pocas veces desde entonces."
+          "fact": "Encendida por primera vez en 1901; en la mudanza de 1976 estuvo solo 22 minutos sin corriente."
         }
       ],
       "reasoning": {
@@ -74,27 +74,46 @@
           "Un año son unas 365 × 24 ≈ 8.760 horas. Por 125 años salen algo más de un millón de horas: el orden de magnitud es el millón.",
           "Con años de 365,25 días (por los bisiestos) quedan 1.095.750 horas. Los apagones de 1937 y 2013 restan unas 180 horas, menos del 0,02 %: a efectos prácticos, 1,1 millones de horas."
         ]
+      },
+      "calc": {
+        "intro": "Pasamos los años a días y los días a horas.",
+        "rows": [
+          {
+            "label": "Años, de 1901 a 2026",
+            "value": "125",
+            "source": 1
+          },
+          {
+            "label": "Días de un año",
+            "value": "× 365,25"
+          },
+          {
+            "label": "Horas de un día",
+            "value": "× 24"
+          }
+        ],
+        "result": "Horas encendida"
       }
     },
     {
       "id": "archivo-2026-10-07-3",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "cuerpo",
       "tag": "ADN hasta Plutón",
       "title": "Si estiraras todo el ADN de tu cuerpo, ¿cuántas veces llegarías a Plutón?",
       "detail": "El ADN de todas las células con núcleo de un hombre adulto, puesto en fila, comparado con la distancia media del Sol a Plutón. Sin nudos ni enredos.",
       "unit": "veces",
-      "answer": 3.8567796610169487,
-      "math": "El cuerpo adulto tiene unos 37 billones de células (3,7 × 10¹³), pero el 70 % son glóbulos rojos, sin núcleo: quedan 1,11 × 10¹³ células con ADN. Cada núcleo de hombre guarda 2,05 m. 1,11 × 10¹³ × 2,05 m ≈ 2,28 × 10¹³ m: unos 22.755 millones de km. Plutón está de media a 5.900 millones de km del Sol. 22.755 ÷ 5.900 ≈ 3,86 veces.",
-      "referenceExpression": "3,7e13 × 0,3 × 2,05 ÷ 1000 ÷ 5,9e9",
-      "assumptions": "El número de células tiene un margen de ±0,8 × 10¹³, así que el resultado puede ir de unas 3 a casi 5 veces. Comparamos con la distancia media del Sol a Plutón.",
+      "answer": 2.432203389830508,
+      "math": "Un hombre adulto tiene unos 7 billones de células con núcleo (7 × 10¹²). Cada núcleo guarda 2,05 m de ADN. 7 × 10¹² × 2,05 m = 1,435 × 10¹³ m: 14.350 millones de km. Plutón está de media a 5.900 millones de km del Sol. 14.350 ÷ 5.900 ≈ 2,43 veces.",
+      "referenceExpression": "7e12 × 2,05 ÷ 1000 ÷ 5,9e9",
+      "assumptions": "El número de células es una estimación de 2023 para un hombre de referencia. Los glóbulos rojos y las plaquetas no cuentan, porque no tienen núcleo. Otro estudio, de 2016, calcula solo unos 3 billones: con él saldría cerca de 1 vez. Comparamos con la distancia media del Sol a Plutón.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "BioNumbers (Harvard) · Total cell number in body",
-          "url": "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=109716",
-          "fact": "3,7 × 10¹³ células (±0,8 × 10¹³); alrededor del 70 % son glóbulos rojos."
+          "title": "Hatton y otros, PNAS 2023 · The human cell count and size distribution",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10523466/",
+          "fact": "El hombre de referencia tiene unos 7 billones de células con núcleo (7 trillion en inglés)."
         },
         {
           "title": "Piovesan et al., BMC Research Notes 2019 · Europe PMC",
@@ -110,10 +129,35 @@
       "reasoning": {
         "heading": "Multiplica células por metros de ADN",
         "steps": [
-          "Cada célula guarda unos 2 m de ADN y tenemos billones de células: salen distancias astronómicas.",
-          "10 billones de células con núcleo × 2 m = 2 × 10¹³ m, es decir, 20.000 millones de km. Plutón está a unos 6.000 millones: 3 veces y pico.",
-          "Con 1,11 × 10¹³ células y 2,05 m por núcleo salen 22.755 millones de km: 3,9 viajes hasta Plutón. Y tú sin salir del sofá."
+          "Cada célula con núcleo guarda unos 2 m de ADN y tenemos billones de ellas: salen distancias astronómicas.",
+          "7 billones de células × 2 m son 14 billones de metros, es decir, 14.000 millones de km. Plutón está a unos 6.000 millones: dos veces y pico.",
+          "Con 2,05 m por núcleo salen 14.350 millones de km: 2,4 viajes hasta Plutón. Y tú sin salir del sofá."
         ]
+      },
+      "calc": {
+        "intro": "Sumamos el ADN de todas las células y lo dividimos entre la distancia a Plutón.",
+        "rows": [
+          {
+            "label": "Células con núcleo",
+            "value": "7.000.000.000.000",
+            "source": 1
+          },
+          {
+            "label": "ADN de cada núcleo",
+            "value": "× 2,05 m",
+            "source": 2
+          },
+          {
+            "label": "De metros a kilómetros",
+            "value": "÷ 1.000"
+          },
+          {
+            "label": "Del Sol a Plutón",
+            "value": "÷ 5.900.000.000 km",
+            "source": 3
+          }
+        ],
+        "result": "Veces hasta Plutón"
       }
     }
   ]

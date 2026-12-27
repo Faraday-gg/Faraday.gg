@@ -6,11 +6,11 @@
     {
       "id": "jornada-2027-01-20-1",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "historia",
       "ambito": "espana",
       "tag": "Empate a siglos",
-      "title": "La presencia musulmana en la península ibérica duró de 711 a 1492. ¿Cuántos años faltan en 2027 para que haya pasado el mismo tiempo desde su final?",
+      "title": "El dominio musulmán en la península ibérica duró de 711 a 1492. ¿Cuántos años faltan en 2027 para que haya pasado el mismo tiempo desde su final?",
       "detail": "Solemos pensar en Al-Ándalus como un capítulo corto. Echa cuentas antes de responder.",
       "unit": "años",
       "answer": 246,
@@ -107,7 +107,7 @@
     {
       "id": "jornada-2027-01-20-3",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "tecnologia",
       "ambito": "mundial",
       "tag": "Te cuelgo, que se acaba",
@@ -127,7 +127,7 @@
         }
       ],
       "reasoning": {
-        "heading": "Un día y medio en el enchufe",
+        "heading": "Un día y cuarto en el enchufe",
         "steps": [
           "Era el sueño de cualquier ejecutivo: llamar desde la calle. Pero solo media hora.",
           "90 minutos son tres veces 30, y cada media hora cuesta diez horas de enchufe.",

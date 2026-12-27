@@ -6,7 +6,7 @@
     {
       "id": "jornada-2026-12-03-1",
       "revision": 1,
-      "verifiedAt": "2026-11-12",
+      "verifiedAt": "2026-12-27",
       "category": "transporte",
       "ambito": "mundial",
       "tag": "Toda la humanidad sube",
@@ -34,7 +34,7 @@
         "steps": [
           "Otis es el mayor fabricante de ascensores del mundo y cada edificio hace miles de viajes al día. Aun así, mover a 8.000 millones de personas lleva tiempo.",
           "Si moviera unos 2.000 millones al día, harían falta 8.000 ÷ 2.000 = 4 días para igualar la población mundial.",
-          "Con su cifra de 2.500 millones diarios y 8.300.678.396 habitantes: 3,32 días. Desde el lunes por la mañana hasta el miércoles por la noche."
+          "Con su cifra de 2.500 millones diarios y 8.300.678.396 habitantes: 3,32 días. Desde el lunes por la mañana hasta el jueves por la tarde."
         ]
       },
       "referenceExpression": "8300678396 ÷ 2500000000",

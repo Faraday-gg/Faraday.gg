@@ -65,37 +65,57 @@
     },
     {
       "id": "archivo-2026-10-24-3",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "dinero",
       "tag": "Sed de aeropuerto",
       "title": "¿Cuántos litros de agua del grifo pagas con lo que cuesta una botellita de agua en un aeropuerto?",
       "detail": "Pasas el control, te han tirado el agua y tienes sed. Usa la botella de 50 cl «barata» a 1 € que Aena se comprometió a ofrecer en sus aeropuertos y el coste medio del agua del grifo en España, saneamiento incluido. Con las botellas de 2,50 € de algunas máquinas, multiplica.",
       "unit": "litros",
-      "answer": 520.8333333333334,
-      "math": "El agua del grifo en España costó de media 1,92 € por metro cúbico en 2022, es decir, 0,00192 € el litro. 1 € ÷ 0,00192 €/L ≈ 521 litros.",
-      "referenceExpression": "1 ÷ (1,92 ÷ 1000)",
-      "assumptions": "Precio de la botella de agua más barata que Aena se comprometió a ofrecer (1 €); en muchas máquinas y bares del aeropuerto cuesta bastante más. Coste unitario medio del agua en España, con suministro y saneamiento; cada municipio tiene sus tarifas.",
+      "answer": 495.049504950495,
+      "math": "El agua del grifo en España costó de media 2,02 € por metro cúbico en 2024, es decir, 0,00202 € el litro. 1 € ÷ 0,00202 €/L ≈ 495 litros.",
+      "referenceExpression": "1 ÷ (2,02 ÷ 1000)",
+      "assumptions": "Precio de la botella de agua más barata que Aena se comprometió a ofrecer en 2018 (1 €); en muchas máquinas y bares del aeropuerto cuesta bastante más. Coste unitario medio del agua en España en 2024, con suministro y saneamiento; cada municipio tiene sus tarifas.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "INE · Estadística sobre el suministro y saneamiento del agua 2022",
-          "url": "https://www.ine.es/dyngs/Prensa/es/ESSA2022.htm",
-          "fact": "El coste unitario del agua se situó en 1,92 euros por metro cúbico en 2022 (1,16 de suministro y 0,76 de saneamiento)."
+          "title": "INE · Estadística sobre el Suministro y Saneamiento del Agua. Año 2024",
+          "url": "https://ine.es/dyngs/Prensa/ESSA2024.htm",
+          "fact": "El coste unitario del agua se situó en 2,02 euros por metro cúbico en 2024 (1,09 de suministro y 0,93 de saneamiento)."
         },
         {
-          "title": "El Independiente · Aena venderá botellas de agua a un euro (19/3/2019)",
-          "url": "https://www.elindependiente.com/economia/2019/03/19/aena-aeropuertos-botellas-agua-un-euro/amp/",
-          "fact": "Aena prevé incluir la venta de botellas de agua a un euro en tiendas, quioscos y máquinas de sus aeropuertos."
+          "title": "elDiario.es · Aena obliga a las tiendas a vender las botellas de agua a 1 euro (26/3/2018)",
+          "url": "https://www.eldiario.es/economia/agua-aeropuerto-Aena-precio_0_754174746.html",
+          "fact": "Aena fijó en 1 euro el precio de las botellas de agua de 50 cl como requisito en sus nuevos concursos de tiendas y máquinas."
         }
       ],
       "reasoning": {
         "heading": "Precio de la botella entre precio del litro",
         "steps": [
           "El agua del grifo cuesta un par de euros por metro cúbico, es decir, unos 0,2 céntimos el litro.",
-          "Si una botellita cuesta 1 €, es como 500 litros de grifo: unas cuatro bañeras llenas.",
-          "Con 1,92 € por metro cúbico salen 521 litros. Con una botella de 2,50 €, serían unos 1.300 litros, casi lo que bebe una persona en un año y medio."
+          "Si una botellita cuesta 1 €, es como 500 litros de grifo: más de tres bañeras de 150 litros.",
+          "Con 2,02 € por metro cúbico salen 495 litros. Con una botella de 2,50 €, serían unos 1.240 litros: a dos litros al día, lo que bebe una persona en más de año y medio."
         ]
+      },
+      "calc": {
+        "intro": "Lo que cuesta la botella, dividido entre lo que cuesta un litro del grifo.",
+        "rows": [
+          {
+            "label": "Botella de agua en el aeropuerto",
+            "value": "1 €",
+            "source": 2
+          },
+          {
+            "label": "Precio de 1.000 litros del grifo",
+            "value": "÷ 2,02 €",
+            "source": 1
+          },
+          {
+            "label": "Litros en un metro cúbico",
+            "value": "× 1.000"
+          }
+        ],
+        "result": "Litros de agua del grifo"
       }
     }
   ]

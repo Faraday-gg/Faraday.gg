@@ -6,7 +6,7 @@
     {
       "id": "jornada-2026-11-19-1",
       "revision": 1,
-      "verifiedAt": "2026-11-12",
+      "verifiedAt": "2026-12-27",
       "category": "comida",
       "ambito": "mundial",
       "tag": "Avellanas contadas",
@@ -14,14 +14,14 @@
       "detail": "La crema de cacao más famosa del mundo es sobre todo azúcar y aceite, pero lleva avellanas de verdad. Cuenta las que caben en un frasco grande de 750 g. Para comprobarlo no hace falta comérselo entero... aunque ayuda.",
       "unit": "avellanas",
       "answer": 97.5,
-      "math": "La Nutella tiene un 13 % de avellanas. En un frasco de 750 g: 750 × 0,13 = 97,5 g de avellanas. Según la marca, eso son unas 97 avellanas, a 1 g cada una: 97,5 ÷ 1 ≈ 97 avellanas.",
+      "math": "La Nutella tiene un 13 % de avellanas. En un frasco de 750 g: 750 × 0,13 = 97,5 g de avellanas. A 1 g cada una: 97,5 ÷ 1 = 97,5 avellanas. La marca habla de unas 97.",
       "referenceExpression": "750 × 0,13 ÷ 1",
       "assumptions": "El 13 % y las «aproximadamente 97 avellanas» por frasco de 750 g son datos de la marca; de ahí sale una avellana de 1 g. La receta puede variar un poco según el país.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
           "title": "Nutella · Preguntas frecuentes",
-          "url": "https://www.nutella.com/in/en/faq",
+          "url": "https://www.nutella.com/int/en/faq",
           "fact": "Nutella tiene un 13 % de avellanas; un frasco de 750 g contiene aproximadamente 97 avellanas."
         }
       ],
@@ -125,12 +125,12 @@
     {
       "id": "jornada-2026-11-19-3",
       "revision": 1,
-      "verifiedAt": "2026-11-12",
+      "verifiedAt": "2026-12-27",
       "category": "arquitectura",
       "ambito": "mundial",
       "tag": "Baldosa imperial",
       "title": "¿Cuántas baldosas de 30 × 30 cm harían falta para cubrir la terraza de mármol que rodea el Taj Mahal?",
-      "detail": "El mausoleo del Taj Mahal (India) se levanta sobre un zócalo cuadrado de mármol de 95,5 m de lado. Cubre la parte al aire libre del zócalo, sin el edificio, con baldosas de 30 × 30 cm, sin huecos ni cortes. Quítate los zapatos: allí es obligatorio.",
+      "detail": "El mausoleo del Taj Mahal (India) se levanta sobre un zócalo cuadrado de mármol de 95,5 m de lado. Cubre la parte al aire libre del zócalo, sin el edificio, con baldosas de 30 × 30 cm, sin huecos ni cortes. Quítate los zapatos o cúbrelos, como los visitantes del mausoleo.",
       "unit": "baldosas",
       "answer": 64855.111111111124,
       "math": "El zócalo mide 95,5 × 95,5 = 9.120,25 m². El edificio ocupa unos 57,3 × 57,3 = 3.283,29 m². Queda una terraza de 5.836,96 m². Cada baldosa ocupa 0,3 × 0,3 = 0,09 m². 5.836,96 ÷ 0,09 ≈ 64.855 baldosas.",

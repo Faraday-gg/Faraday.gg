@@ -6,7 +6,7 @@
     {
       "id": "archivo-2026-10-02-1",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "cuerpo",
       "tag": "Censo cerebral",
       "title": "Contando una neurona por segundo, ¿cuántos años tardarías en contar las de tu cerebro?",
@@ -15,13 +15,18 @@
       "answer": 2725.17555200649,
       "math": "El cerebro adulto tiene unos 86.000 millones de neuronas. Un año tiene 365,25 × 86.400 = 31.557.600 segundos. 86.000.000.000 ÷ 31.557.600 ≈ 2.725 años.",
       "referenceExpression": "86000000000 ÷ 31557600",
-      "assumptions": "La estimación tiene un margen de ±8.000 millones de neuronas, lo que mueve el resultado unos 250 años arriba o abajo.",
+      "assumptions": "Usamos la cifra más citada, 86.000 millones de neuronas. No hay un recuento exacto: las estimaciones van de 61.000 a 99.000 millones, es decir, entre unos 1.900 y 3.100 años.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
           "title": "Wikipedia · Human brain",
           "url": "https://en.wikipedia.org/wiki/Human_brain",
           "fact": "Se estima que el cerebro humano adulto contiene 86 ± 8 miles de millones de neuronas."
+        },
+        {
+          "title": "Brain · Eighty-six billion and counting: do we know the number of neurons in the human brain?",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11884752/",
+          "fact": "El número real de neuronas es incierto: las estimaciones van de 61 a 99 miles de millones."
         }
       ],
       "reasoning": {
@@ -29,8 +34,23 @@
         "steps": [
           "El cerebro tiene decenas de miles de millones de neuronas, y un año, unos 30 millones de segundos.",
           "90.000 millones ÷ 30 millones = 3.000 años. Hablamos de milenios.",
-          "Con 86.000 millones y 31.557.600 segundos por año salen 2.725 años: si hubieras empezado en tiempos de los íberos, aún estarías contando. El margen del dato es de unos 250 años."
+          "Con 86.000 millones y 31.557.600 segundos por año salen 2.725 años: si hubieras empezado hacia el año 700 a. C., estarías acabando ahora. Según la estimación que se use, serían entre 1.900 y 3.100 años."
         ]
+      },
+      "calc": {
+        "intro": "Neuronas del cerebro entre los segundos que tiene un año.",
+        "rows": [
+          {
+            "label": "Neuronas del cerebro",
+            "value": "86.000.000.000",
+            "source": 1
+          },
+          {
+            "label": "Segundos en un año",
+            "value": "÷ 31.557.600"
+          }
+        ],
+        "result": "Años"
       }
     },
     {

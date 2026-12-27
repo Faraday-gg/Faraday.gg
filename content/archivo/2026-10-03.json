@@ -6,16 +6,16 @@
     {
       "id": "archivo-2026-10-03-1",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "transporte",
       "tag": "Parpadeo veloz",
       "title": "¿Cuántos metros recorre un AVE a velocidad máxima mientras parpadeas?",
-      "detail": "Tren a 300 km/h y un parpadeo lento de 0,3 segundos. Ojo, que en ese tiempo no ves nada.",
+      "detail": "Tren a 300 km/h y un parpadeo lento de 0,3 segundos, desde que el párpado empieza a bajar hasta que vuelve arriba.",
       "unit": "metros",
       "answer": 25,
       "math": "300 km/h son 83,33 m/s. En 0,3 s: 83,33 × 0,3 = 25 metros.",
       "referenceExpression": "300 ÷ 3,6 × 0,3",
-      "assumptions": "Un parpadeo dura entre 0,1 y 0,4 s; elegimos 0,3 s. Con un parpadeo rápido de 0,1 s serían algo más de 8 m.",
+      "assumptions": "Un parpadeo entero dura entre 0,1 y 0,4 s; elegimos 0,3 s. Con el ojo tapado del todo estás menos, unos 0,15 s: a ciegas, el tren avanza unos 12,5 m.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
@@ -27,6 +27,11 @@
           "title": "Wikipedia · Blinking",
           "url": "https://en.wikipedia.org/wiki/Blinking",
           "fact": "Un parpadeo dura de media entre 100 y 150 ms; otras fuentes dan entre 100 y 400 ms."
+        },
+        {
+          "title": "BioNumbers (Harvard) · Time during which the pupil is occluded during a normal blink",
+          "url": "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=113196",
+          "fact": "En un parpadeo normal, la pupila queda tapada y la visión se interrumpe entre 100 y 150 ms."
         }
       ],
       "reasoning": {
@@ -36,12 +41,32 @@
           "Dividir entre 3,6 pasa de km/h a m/s: 300 ÷ 3,6 ≈ 83 m/s. En un tercio de segundo, unos 28 m.",
           "Con 0,3 s exactos salen 25 m, más que una piscina de 20 metros. Con un parpadeo de 0,1 s serían 8,3 m."
         ]
+      },
+      "calc": {
+        "intro": "Pasamos la velocidad a metros por segundo y la multiplicamos por el parpadeo.",
+        "rows": [
+          {
+            "label": "Velocidad del tren",
+            "value": "300 km/h",
+            "source": 1
+          },
+          {
+            "label": "De km/h a m/s",
+            "value": "÷ 3,6"
+          },
+          {
+            "label": "Lo que dura el parpadeo",
+            "value": "× 0,3 s",
+            "source": 2
+          }
+        ],
+        "result": "Metros"
       }
     },
     {
       "id": "archivo-2026-10-03-2",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "dinero",
       "tag": "Elefante de calderilla",
       "title": "¿Cuántas monedas de un céntimo pesarían lo mismo que un elefante africano?",
@@ -69,29 +94,45 @@
         "steps": [
           "Un elefante pesa como unos cuantos coches, varias toneladas. Una moneda de céntimo apenas pesa un par de gramos.",
           "6 toneladas son 6 millones de gramos. Entre 2 g por moneda, unos 3 millones de monedas.",
-          "Con 2,30 g por moneda salen 2.608.696 céntimos: unos 26.000 €. Mucho dinero para tan poca calderilla, y ni así compras un elefante."
+          "Con 2,30 g por moneda salen 2.608.696 céntimos: unos 26.000 €. Mucho dinero, pero a ver quién lleva el monedero."
         ]
+      },
+      "calc": {
+        "intro": "Peso del elefante entre el peso de una moneda.",
+        "rows": [
+          {
+            "label": "Elefante macho adulto",
+            "value": "6.000.000 g",
+            "source": 2
+          },
+          {
+            "label": "Moneda de 1 céntimo",
+            "value": "÷ 2,3 g",
+            "source": 1
+          }
+        ],
+        "result": "Monedas"
       }
     },
     {
       "id": "archivo-2026-10-03-3",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "historia",
       "tag": "Corro maya",
       "title": "¿Cuántas personas cogidas de la mano harían falta para rodear la pirámide de Kukulcán en Chichén Itzá?",
       "detail": "Un corro de adultos con los brazos estirados, cogidos de la mano y pegados a la base cuadrada de El Castillo, la gran pirámide de Chichén Itzá. Cada persona ocupa 1,5 m de corro. Prohibido subir por las escaleras.",
       "unit": "personas",
-      "answer": 147.46666666666667,
-      "math": "La base cuadrada de la pirámide mide 55,3 m de lado: su perímetro es 4 × 55,3 = 221,2 m. Con 1,5 m por persona: 221,2 ÷ 1,5 ≈ 147,5, es decir, unas 148 personas.",
-      "referenceExpression": "4 × 55,3 ÷ 1,5",
+      "answer": 148,
+      "math": "La base cuadrada de la pirámide mide 55,5 m de lado: su perímetro es 4 × 55,5 = 222 m. Con 1,5 m por persona: 222 ÷ 1,5 = 148 personas.",
+      "referenceExpression": "4 × 55,5 ÷ 1,5",
       "assumptions": "La envergadura de un adulto se parece a su altura (unos 1,6-1,7 m); al darse la mano se pierde un poco, así que usamos 1,5 m por persona. No contamos las escalinatas que sobresalen de cada lado.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Wikipedia · El Castillo, Chichén Itzá",
-          "url": "https://en.wikipedia.org/wiki/El_Castillo,_Chichen_Itza",
-          "fact": "La base cuadrada mide 55,3 m de lado; la pirámide tiene 24 m de altura, más 6 m del templo de la cima."
+          "title": "INAH · Boletín 180 de 2026 (PDF)",
+          "url": "https://inah.gob.mx/images/boletines/2026/180/Boletin_180.pdf",
+          "fact": "La pirámide de El Castillo, o de Kukulcán, mide 55,5 metros por cada lado y tiene 30 metros de altura."
         }
       ],
       "image": {
@@ -107,8 +148,28 @@
         "steps": [
           "La pirámide es grande pero no tanto como las de Egipto: su base tendrá unos 50 m de lado.",
           "Cuatro lados de 50 m son 200 m. Con 1,5 m por persona, unas 130 personas.",
-          "Con 55,3 m de lado salen 221,2 m de perímetro y 147,5 personas: cabe un corro de unas 148, como tres autobuses de turistas bien avenidos."
+          "Con 55,5 m de lado salen 222 m de perímetro y 148 personas: el pasaje de unos tres autobuses de turistas bien avenidos."
         ]
+      },
+      "calc": {
+        "intro": "Medimos el contorno de la base y lo repartimos entre las personas del corro.",
+        "rows": [
+          {
+            "label": "Lados de la base",
+            "value": "4"
+          },
+          {
+            "label": "Largo de cada lado",
+            "value": "× 55,5 m",
+            "source": 1
+          },
+          {
+            "label": "Espacio por persona",
+            "value": "÷ 1,5 m",
+            "assumed": true
+          }
+        ],
+        "result": "Personas"
       }
     }
   ]

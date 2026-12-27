@@ -6,17 +6,17 @@
     {
       "id": "jornada-2027-01-22-1",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "lugares",
       "ambito": "latam",
       "tag": "País espagueti",
       "title": "¿Cuántas veces más largo que ancho es Chile?",
-      "detail": "Va desde el desierto más seco del mundo hasta los hielos del sur sin engordar por el camino. Usa el ancho medio.",
+      "detail": "Va desde uno de los desiertos más secos del mundo hasta los hielos del sur sin engordar por el camino. Usa el ancho medio.",
       "unit": "veces",
       "answer": 24.114339070654488,
       "math": "Chile mide 4.270 km de largo. Su superficie, 756.102 km², entre ese largo da un ancho medio de 177 km. 4.270 ÷ 177 = 24.",
       "referenceExpression": "4270 ÷ (756102 ÷ 4270)",
-      "assumptions": "El ancho real va de 90 a 445 km. No contamos la isla de Pascua ni el territorio que reclama en la Antártida.",
+      "assumptions": "El ancho real va de 90 a 445 km. El largo es el de la franja continental; la superficie incluye también la isla de Pascua, que apenas la cambia. No contamos el territorio que reclama en la Antártida.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
@@ -34,7 +34,7 @@
         ]
       },
       "calc": {
-        "intro": "Sacamos el ancho medio y comparamos.",
+        "intro": "El ancho medio es la superficie entre el largo. Dividir entre él es multiplicar por el largo y dividir entre la superficie.",
         "rows": [
           {
             "label": "Largo de Chile",
@@ -42,13 +42,14 @@
             "source": 1
           },
           {
-            "label": "Superficie",
-            "value": "756.102 km²",
+            "label": "Otra vez el largo",
+            "value": "× 4.270 km",
             "source": 1
           },
           {
-            "label": "Ancho medio",
-            "value": "÷ 177 km"
+            "label": "Superficie",
+            "value": "÷ 756.102 km²",
+            "source": 1
           }
         ],
         "result": "Veces más largo"
@@ -107,33 +108,33 @@
       }
     },
     {
-      "id": "jornada-2027-01-22-3",
+      "id": "jornada-2027-01-22-3-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "comida",
       "ambito": "mundial",
       "tag": "Atajo por las albóndigas",
       "title": "En los diez minutos que tardas en encontrar la salida de IKEA, ¿cuántas albóndigas vende la marca en todo el mundo?",
       "detail": "Nadie va solo a mirar. Y nadie sale solo con lo que venía a comprar.",
       "unit": "albóndigas",
-      "answer": 19025.875190258754,
-      "math": "Mil millones al año son 1.903 por minuto. En diez minutos: unas 19.000.",
-      "referenceExpression": "1000000000 ÷ 525600 × 10",
-      "assumptions": "Es la cifra que publicó la empresa en 2019. Repartimos las ventas por igual en todos los minutos del año.",
+      "answer": 26636.225266362253,
+      "math": "1.400 millones al año son unas 2.664 por minuto. En diez minutos: unas 26.600.",
+      "referenceExpression": "1400000000 ÷ 525600 × 10",
+      "assumptions": "Es la cifra que publicó IKEA en 2025 y cuenta todas sus bolas, también las de pollo, pescado y verduras. Repartimos las ventas por igual en todos los minutos del año.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Ingka Group · Plenty of food for thought at IKEA",
-          "url": "https://www.ingka.com/newsroom/plenty-of-food-for-thought-at-ikea/",
-          "fact": "Cada año se venden y sirven mil millones de albóndigas en las tiendas IKEA de todo el mundo."
+          "title": "IKEA · 40 years of having a ball",
+          "url": "https://www.ikea.com/global/en/stories/our-roots/meatball-40-years-251024",
+          "fact": "Cada año se venden 1.400 millones de bolas («1.4 billion»). La gama incluye también las de pollo, verduras y pescado."
         }
       ],
       "reasoning": {
-        "heading": "Mil millones de bolitas",
+        "heading": "Casi 4 millones de bolitas al día",
         "steps": [
-          "Mil millones al año son casi 3 millones al día.",
-          "Entre los 1.440 minutos de un día, salen unas 1.900 por minuto.",
-          "En diez minutos, 19.000. Y tú sigues en la sección de cortinas, por tercera vez."
+          "Con 1.400 millones al año, salen casi 4 millones al día.",
+          "Entre los 1.440 minutos de un día, son unas 2.700 por minuto.",
+          "En diez minutos, unas 26.600. Y tú sigues en la sección de cortinas, por tercera vez."
         ]
       },
       "calc": {
@@ -141,7 +142,7 @@
         "rows": [
           {
             "label": "Albóndigas al año",
-            "value": "1.000.000.000",
+            "value": "1.400.000.000",
             "source": 1
           },
           {

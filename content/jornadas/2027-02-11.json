@@ -6,12 +6,12 @@
     {
       "id": "jornada-2027-02-11-1",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "historia",
       "ambito": "mundial",
       "tag": "No tocar sin guantes",
       "title": "Los cuadernos de Marie Curie todavía son radiactivos. ¿Cuántos años tardará el radio que los manchó en quedarse en la octava parte?",
-      "detail": "Se guardan en cajas de plomo en París, y para verlos hay que firmar un papel y ponerse protección. El radio se reduce a la mitad cada 1.600 años.",
+      "detail": "Los guarda la Biblioteca Nacional de Francia, en París, y solo deja consultarlos en casos especiales y con mucho control. El radio se reduce a la mitad cada 1.600 años.",
       "unit": "años",
       "answer": 4800,
       "math": "La mitad, la cuarta parte y la octava parte son tres reducciones. 3 × 1.600 = 4.800 años.",
@@ -20,9 +20,9 @@
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "Business Insider · Marie Curie's papers",
-          "url": "https://www.businessinsider.com/marie-curie-radioactive-papers-2015-8",
-          "fact": "Sus cuadernos se guardan en cajas de plomo y seguirán siendo radiactivos muchos siglos."
+          "title": "BnF · Les cahiers de Marie Curie conservés à la BnF sont-ils radioactifs ?",
+          "url": "https://www.bnf.fr/fr/les-cahiers-de-marie-curie-conserves-la-bnf-sont-ils-radioactifs",
+          "fact": "Los cuadernos tienen restos de contaminación radiactiva y solo se consultan en casos muy particulares, con un protocolo muy estricto."
         },
         {
           "title": "Wikipedia · Radium",
@@ -35,7 +35,7 @@
         "steps": [
           "En 1.600 años quedará la mitad del radio. En otros 1.600, la mitad de esa mitad.",
           "La octava parte es partir por la mitad tres veces: un medio, un cuarto, un octavo.",
-          "Son 4.800 años, más de los que nos separan de las pirámides. Ganó dos premios Nobel y nadie puede pedirle los apuntes."
+          "Son 4.800 años, más de los que nos separan de las pirámides. Ganó dos premios Nobel y sus apuntes no se los prestan a cualquiera."
         ]
       },
       "calc": {
@@ -57,7 +57,7 @@
     {
       "id": "jornada-2027-02-11-2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "tecnologia",
       "ambito": "mundial",
       "tag": "Vikingo inalámbrico",
@@ -84,7 +84,7 @@
       "reasoning": {
         "heading": "Runas en tu pantalla",
         "steps": [
-          "El nombre lo propuso un ingeniero que estaba leyendo una novela de vikingos.",
+          "El nombre lo propuso un ingeniero después de que un colega le contara una novela de vikingos.",
           "El símbolo de Bluetooth son las iniciales del rey en runas, las letras de los vikingos, una encima de otra.",
           "Pasaron 1.012 años. Seguramente el rey tampoco conseguía conectar a la primera."
         ]
@@ -109,12 +109,12 @@
     {
       "id": "jornada-2027-02-11-3",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "naturaleza",
       "ambito": "latam",
       "tag": "Ramo para el planeta",
       "title": "Con los tallos de todas las flores que exporta Colombia para San Valentín, puestos en fila, ¿cuántas vueltas darías a la Tierra?",
-      "detail": "Son unos 900 millones de flores, casi todas a Estados Unidos. Salen de noche, en aviones refrigerados que huelen de maravilla.",
+      "detail": "Son unos 900 millones de flores, casi todas a Estados Unidos. Viajan en frío, en aviones que huelen de maravilla.",
       "unit": "vueltas",
       "answer": 11.228945726762321,
       "math": "900 millones de tallos de medio metro son 450.000 km. Entre 40.075: 11 vueltas.",

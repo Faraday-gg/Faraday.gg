@@ -1,0 +1,343 @@
+[
+  {
+    "id": "archivo-2026-10-06-3",
+    "title": "Viviendo en un cuarto sin ascensor, ¿cuántos metros subes al año?",
+    "revision": 2,
+    "fields": {
+      "assumptions": "La altura entre plantas es un supuesto; varía según el edificio. Si no hay ascensor, el Código Técnico limita cada escalón a 17,5 cm, así que 3 m son al menos 18 peldaños.",
+      "reasoning": {
+        "steps": [
+          "Un cuarto piso está a unos 12 metros de la calle. Subiendo dos veces al día, en un año salen miles de metros.",
+          "12 × 2 × 365 ≈ 8.800 m. El orden es de casi nueve kilómetros en vertical.",
+          "Con 3 m exactos por planta salen 8.760 m al año, más de 50.000 peldaños si cada uno mide como mucho 17,5 cm. Cada bajada extra por algo olvidado suma 12 m más."
+        ],
+        "heading": "Metros por subida, subidas por año"
+      },
+      "calc": {
+        "intro": "Multiplicamos lo que subes cada vez por las subidas de un año.",
+        "rows": [
+          {
+            "label": "Plantas hasta casa",
+            "value": "4"
+          },
+          {
+            "label": "Altura de cada planta",
+            "value": "× 3 m",
+            "assumed": true
+          },
+          {
+            "label": "Subidas al día",
+            "value": "× 2",
+            "assumed": true
+          },
+          {
+            "label": "Días del año",
+            "value": "× 365"
+          }
+        ],
+        "result": "Metros al año"
+      }
+    }
+  },
+  {
+    "id": "archivo-2026-10-07-3",
+    "title": "Si estiraras todo el ADN de tu cuerpo, ¿cuántas veces irías de la Tierra al Sol?",
+    "revision": 2,
+    "fields": {
+      "answer": 95.92382520455217,
+      "referenceExpression": "7e12 × 2,05 ÷ 149597870700",
+      "math": "Un cuerpo adulto tiene unos 36 billones de células, pero solo unos 7 billones (7 × 10¹²) tienen núcleo. Cada núcleo de hombre guarda 2,05 m de ADN: 7 × 10¹² × 2,05 m ≈ 1,44 × 10¹³ m. Entre los 149.597.870.700 m que hay de media hasta el Sol salen unas 96 veces.",
+      "assumptions": "Usamos el recuento de 2023 para un hombre de 70 kg y suponemos que cada célula con núcleo tiene dos copias completas del ADN. Es una estimación con mucho margen: otro estudio, de 2016, contaba solo unos 3 billones de células con núcleo, que darían unas 41 veces. El ADN de cada núcleo femenino mide 2,08 m.",
+      "sources": [
+        {
+          "title": "Hatton y otros, PNAS 2023 · The human cell count and size distribution",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10523466/",
+          "fact": "El hombre de referencia tiene unos 36 billones de células: unos 29 billones son células de la sangre sin núcleo y unos 7 billones tienen núcleo."
+        },
+        {
+          "title": "Piovesan et al., BMC Research Notes 2019 · Europe PMC",
+          "url": "https://europepmc.org/abstract/MED/30813969",
+          "fact": "El genoma nuclear diploide masculino mide 205,00 cm; el femenino, 208,23 cm."
+        },
+        {
+          "title": "Wikipedia · Astronomical unit",
+          "url": "https://en.wikipedia.org/wiki/Astronomical_unit",
+          "fact": "La unidad astronómica se define como 149.597.870.700 m exactos."
+        }
+      ],
+      "reasoning": {
+        "heading": "Primero el ovillo de una célula, luego el de todas",
+        "steps": [
+          "Una célula con núcleo guarda unos 2 m de ADN y el cuerpo tiene decenas de billones de células. Pero la mayoría son glóbulos rojos y plaquetas, que no tienen núcleo. Prueba con 10 billones: el hilo mediría 20 billones de metros.",
+          "El Sol está a unos 150.000 millones de metros. 20 billones entre 150.000 millones da algo más de 130: hablamos de unas cien idas, no de un par.",
+          "Con unos 7 billones de células con núcleo y 2,05 m en cada una salen unas 96 idas al Sol. Si contaras los 36 billones de células, el resultado sería cinco veces mayor: es el detalle que más pesa."
+        ]
+      },
+      "calc": {
+        "intro": "Sumamos el ADN de todas las células con núcleo y lo repartimos en viajes al Sol.",
+        "rows": [
+          {
+            "label": "Células con núcleo",
+            "value": "7.000.000.000.000",
+            "source": 1
+          },
+          {
+            "label": "ADN en cada núcleo",
+            "value": "× 2,05 m",
+            "source": 2
+          },
+          {
+            "label": "Distancia media al Sol",
+            "value": "÷ 149.597.870.700 m",
+            "source": 3
+          }
+        ],
+        "result": "Viajes de ida al Sol"
+      }
+    }
+  },
+  {
+    "id": "archivo-2026-10-09-1",
+    "title": "Si bajaras andando por todas las pistas de Sierra Nevada, ¿cuántas horas tardarías?",
+    "revision": 2,
+    "fields": {
+      "answer": 28.125,
+      "referenceExpression": "112,5 ÷ 4",
+      "math": "La estación suma 112,5 km esquiables. A 4 km/h: 112,5 ÷ 4 ≈ 28,1 horas.",
+      "assumptions": "Paso constante de 4 km/h cuesta abajo y sobre nieve, algo optimista. No cuenta el tiempo de subir en los remontes ni las paradas para recuperar el aliento. Usamos los kilómetros que publica la estación en su web en diciembre de 2026, con todas las pistas abiertas.",
+      "sources": [
+        {
+          "title": "Sierra Nevada · La estación",
+          "url": "https://sierranevada.es/es/invierno/la-estacion/",
+          "fact": "La estación tiene 112,5 km esquiables repartidos en 134 pistas."
+        }
+      ],
+      "reasoning": {
+        "heading": "Kilómetros de pista entre velocidad de paseo",
+        "steps": [
+          "Una gran estación española tiene del orden de cien kilómetros de pistas. Andando a 4 km/h, cada 4 km es una hora.",
+          "100 ÷ 4 = 25 horas: más de un día entero caminando, pero no una semana.",
+          "Con los 112,5 km de la estación salen 28,1 horas. Sobre nieve real irías más despacio que en asfalto, así que la cifra es un mínimo; si añades las colas del remonte, mejor reserva el fin de semana entero."
+        ]
+      },
+      "calc": {
+        "intro": "Repartimos los kilómetros de pistas a paso tranquilo.",
+        "rows": [
+          {
+            "label": "Kilómetros de pistas",
+            "value": "112,5 km",
+            "source": 1
+          },
+          {
+            "label": "Velocidad andando",
+            "value": "÷ 4 km/h",
+            "assumed": true
+          }
+        ],
+        "result": "Horas andando"
+      },
+      "detail": "Te olvidaste los esquís en casa, pero no el orgullo. Recorre a pie todas las pistas de la estación a 4 km/h, una sola vez cada una, y con remontes gratis para subir."
+    }
+  },
+  {
+    "id": "archivo-2026-10-09-2",
+    "title": "¿A cuántos pisos por segundo te sube el teleférico de Fuente Dé?",
+    "revision": 2,
+    "fields": {
+      "assumptions": "Ganancia de altura uniforme durante todo el viaje. En realidad la cabina recorre unos 1.420 m de cable a unos 6,5 m/s de media, con una máxima de 10 m/s, y solo una parte de ese movimiento es vertical.",
+      "sources": [
+        {
+          "title": "Cantur · Folleto de Fuente Dé (PDF)",
+          "url": "https://cantur.com/contenidoDinamico/NoticiasFicheros/58251D75-C147-BFCE-42F8-F86F0F02310C.pdf",
+          "fact": "Desnivel de 753 m, trayecto de 3 min 40 s, unos 1.420 m de cable y velocidad máxima de 10 m/s."
+        }
+      ],
+      "reasoning": {
+        "heading": "Sube metros y luego tradúcelos a pisos",
+        "steps": [
+          "El teleférico salva unos 750 m de pared en unos 4 minutos, es decir, unos 240 segundos.",
+          "750 entre 240 da algo más de 3 m por segundo, justo un piso de 3 m cada segundo.",
+          "Con los 220 s exactos salen 3,42 m/s y 1,14 pisos por segundo. Como el cable va inclinado, la cabina avanza más rápido, a unos 6,5 m/s de media; la cifra vertical es la que notas en los oídos."
+        ]
+      },
+      "calc": {
+        "intro": "Repartimos la subida entre los segundos del viaje y la contamos en pisos.",
+        "rows": [
+          {
+            "label": "Desnivel",
+            "value": "753 m",
+            "source": 1
+          },
+          {
+            "label": "Duración del viaje",
+            "value": "÷ 220 s",
+            "source": 1
+          },
+          {
+            "label": "Altura de un piso",
+            "value": "÷ 3 m",
+            "assumed": true
+          }
+        ],
+        "result": "Pisos por segundo"
+      }
+    }
+  },
+  {
+    "id": "archivo-2026-10-11-1",
+    "title": "¿Cuántos minutos tardaría el Concorde en volar de Madrid a Gran Canaria a su velocidad de crucero?",
+    "revision": 2,
+    "fields": {
+      "detail": "El avión supersónico ya está jubilado, pero soñar es gratis. Vuela en línea recta entre los aeropuertos de Barajas y Gran Canaria a velocidad de crucero constante, sin despegue ni aterrizaje.",
+      "calc": {
+        "intro": "Dividimos la distancia entre la velocidad y la pasamos a minutos.",
+        "rows": [
+          {
+            "label": "Distancia entre los aeropuertos",
+            "value": "1.764,81 km",
+            "source": 2
+          },
+          {
+            "label": "Velocidad de crucero",
+            "value": "÷ 2.150 km/h",
+            "source": 1
+          },
+          {
+            "label": "Minutos por hora",
+            "value": "× 60"
+          }
+        ],
+        "result": "Minutos de vuelo"
+      }
+    }
+  },
+  {
+    "id": "archivo-2026-11-06-1",
+    "title": "Si cada torre tardaba un minuto en repetir la señal, ¿cuántos minutos tardaba un mensaje del telégrafo óptico de Madrid a Irún?",
+    "revision": 2,
+    "fields": {
+      "assumptions": "Contamos un minuto por cada una de las 52 torres, incluida la de salida. El minuto por torre es un supuesto del juego. En la práctica, el tiempo dependía de lo largo que fuera el mensaje y de la niebla, que podía detenerlo.",
+      "sources": [
+        {
+          "title": "Lalana-Encinas y Santos y Ganges, revista TST n.º 45 (2021) · Las líneas del telégrafo óptico",
+          "url": "https://asihf.org/wp-content/uploads/2024/03/TST45_4.pdf",
+          "fact": "La línea Madrid-Irún tenía 52 torres. Madoz contaba en 1847 que el Gobierno había tenido respuesta desde el extremo de la línea en dos o tres horas. Hacia 1850, la diligencia tardaba dos o tres días."
+        }
+      ],
+      "reasoning": {
+        "heading": "Cuenta torres, no kilómetros",
+        "steps": [
+          "De Madrid a Irún hay unos 450-500 km por carretera. Si las torres estaban a unos 10 km, harían falta unas 45-50.",
+          "Con unas 50 torres y un minuto por torre, el mensaje tardaría algo menos de una hora.",
+          "Con las 52 torres documentadas salen 52 minutos. En 1847 se contaba que el Gobierno había recibido respuesta desde el otro extremo en dos o tres horas, aunque la niebla podía detener el mensaje. Aun así, ganaba por goleada a los dos o tres días de la diligencia."
+        ]
+      },
+      "calc": {
+        "intro": "Sumamos el minuto que tarda cada torre de la línea.",
+        "rows": [
+          {
+            "label": "Torres de Madrid a Irún",
+            "value": "52",
+            "source": 1
+          },
+          {
+            "label": "Tiempo por torre",
+            "value": "× 1 min",
+            "assumed": true
+          }
+        ],
+        "result": "Minutos de viaje"
+      }
+    }
+  },
+  {
+    "id": "archivo-2026-11-06-2",
+    "title": "A 30 km por jornada, ¿cuántos días tardaba una legión en ir de Mérida a Astorga por la Vía de la Plata?",
+    "revision": 2,
+    "fields": {
+      "answer": 15.433333333333334,
+      "referenceExpression": "463 ÷ 30",
+      "math": "La Vía de la Plata recorría unos 463 km (313 millas romanas) entre Augusta Emerita (Mérida) y Asturica Augusta (Astorga). 463 ÷ 30 ≈ 15,4 días.",
+      "sources": [
+        {
+          "title": "Junta de Castilla y León · La Vía de la Plata, de Benavente a Astorga",
+          "url": "https://jcyl.es/jcyl/patrimoniocultural/GuiaLugaresArqueologicos/interactivos/vp/Itinerario_4.pdf",
+          "fact": "La Vía de la Plata llega a Astorga después de recorrer 313 millas romanas desde Emerita, unos 463 km."
+        }
+      ],
+      "reasoning": {
+        "steps": [
+          "Mérida y Astorga están en extremos opuestos del oeste peninsular: unos 450-500 km.",
+          "A 30 km por día, 450 km son 15 días; 500 km, casi 17. Dos semanas largas.",
+          "Con los 463 km de la calzada salen 15,4 días, así que el decimosexto día llegaban a Astorga. Con un día de descanso por semana, llegarían el día 18."
+        ],
+        "heading": "Distancia entre jornada"
+      },
+      "calc": {
+        "intro": "La longitud de la calzada, repartida en jornadas de marcha.",
+        "rows": [
+          {
+            "label": "De Mérida a Astorga",
+            "value": "463 km",
+            "source": 1
+          },
+          {
+            "label": "Marcha de cada día",
+            "value": "÷ 30 km"
+          }
+        ],
+        "result": "Días de marcha"
+      }
+    }
+  },
+  {
+    "id": "piloto-v2-4",
+    "title": "Mientras tardas un minuto en encontrar tu tarjeta de embarque, ¿cuántos pasajeros pasan por los aeropuertos españoles?",
+    "revision": 3,
+    "fields": {
+      "answer": 611.8480136986301,
+      "referenceExpression": "321587316 ÷ (365 × 24 × 60)",
+      "math": "Aena registró 321.587.316 pasajeros en España en 2025. El año tuvo 365 × 24 × 60 = 525.600 minutos. Media: unos 612 pasajeros por minuto.",
+      "detail": "Usa la media de todo 2025 de la red de Aena en España, a cualquier hora del día. Cuenta registros de pasajeros, no personas únicas.",
+      "assumptions": "Media anual de 2025, el último año completo publicado; no es el tráfico observado en un minuto concreto. Una misma persona puede contar en varios viajes.",
+      "sources": [
+        {
+          "title": "Aena · Balance de pasajeros de 2025",
+          "url": "https://www.aena.es/doc/detalleprensa/260113-aena-estadisticas-2025.pdf",
+          "fact": "La red de Aena en España cerró 2025 con 321.587.316 pasajeros."
+        }
+      ],
+      "reasoning": {
+        "heading": "Convierte un año entero en un minuto cualquiera",
+        "steps": [
+          "Piensa primero cuántos pasajeros pueden sumar grandes aeropuertos como Madrid y Barcelona, después añade los turísticos y el resto. Cientos de millones al año es una escala razonable.",
+          "Un año tiene algo más de medio millón de minutos. Si apostaras por 300 millones de registros anuales, la división mental 300.000.000 ÷ 500.000 da unos 600 por minuto.",
+          "El dato de Aena para España en 2025 es 321.587.316. Entre 525.600 minutos salen 611,85. No significa que pasen exactamente 612 en cada minuto ni que todos sean personas diferentes."
+        ]
+      },
+      "calc": {
+        "intro": "Repartimos los pasajeros de 2025 entre todos los minutos del año.",
+        "rows": [
+          {
+            "label": "Pasajeros en 2025",
+            "value": "321.587.316",
+            "source": 1
+          },
+          {
+            "label": "Días del año",
+            "value": "÷ 365"
+          },
+          {
+            "label": "Horas por día",
+            "value": "÷ 24"
+          },
+          {
+            "label": "Minutos por hora",
+            "value": "÷ 60"
+          }
+        ],
+        "result": "Pasajeros por minuto"
+      }
+    }
+  }
+]

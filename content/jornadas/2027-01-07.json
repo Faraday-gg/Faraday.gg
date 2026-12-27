@@ -66,12 +66,12 @@
     {
       "id": "jornada-2027-01-07-2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "dinero",
       "ambito": "latam",
       "tag": "Ceros a la basura",
       "title": "¿Cuántos ceros en total le quitó Venezuela a su moneda, el bolívar, entre 2008 y 2021?",
-      "detail": "La inflación subía tanto que los precios no cabían en las calculadoras. Se hicieron tres recortes: en 2008, en 2018 y en 2021.",
+      "detail": "La inflación subía tanto que en 2018 la compra de cada día costaba millones. Se hicieron tres recortes: en 2008, en 2018 y en 2021.",
       "unit": "ceros",
       "answer": 14,
       "math": "Tres ceros en 2008, cinco en 2018 y seis en 2021: 3 + 5 + 6 = 14.",
@@ -83,6 +83,11 @@
           "title": "Wikipedia · Venezuelan bolívar",
           "url": "https://en.wikipedia.org/wiki/Venezuelan_bol%C3%ADvar",
           "fact": "El bolívar perdió tres ceros en 2008, cinco en 2018 y seis en 2021."
+        },
+        {
+          "title": "AFP en La Prensa · Venezuela, un país de millonarios... pobres",
+          "url": "https://www.laprensa.hn/mundo/venezuela-pais-millonarios-pobres-venezolanos-escasez-JFLP1190801",
+          "fact": "En junio de 2018, comprar harina, arroz o pan costaba cada día cifras de siete u ocho dígitos."
         }
       ],
       "reasoning": {
@@ -118,23 +123,28 @@
     {
       "id": "jornada-2027-01-07-3",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "cuerpo",
       "ambito": "mundial",
       "tag": "Hip, hip, hipo",
-      "title": "Charles Osborne tuvo hipo durante 68 años seguidos. ¿Cuántas veces hipaba por minuto, de media?",
-      "detail": "Le empezó en 1922 mientras pesaba un cerdo y le duró hasta 1990. Se calcula que hipó 430 millones de veces. Sí, le dieron sustos.",
+      "title": "Charles Osborne tuvo hipo durante 68 años seguidos. Si hipó 430 millones de veces, ¿cuántas salen por minuto, de media?",
+      "detail": "Le empezó en 1922 mientras pesaba un cerdo y le duró hasta 1990. Los 430 millones son una estimación. Sí, le dieron sustos.",
       "unit": "veces/min",
       "answer": 12.02283331767569,
       "math": "68 años son 35,8 millones de minutos. 430 millones ÷ 35,8 millones = 12 por minuto.",
       "referenceExpression": "430000000 ÷ (68 × 525960)",
-      "assumptions": "Media de todo el periodo, día y noche. En sus peores años llegaba a 40 por minuto y al final bajó a unos 20.",
+      "assumptions": "Repartimos el total estimado entre todo el periodo, día y noche. Las crónicas hablan de 20 a 40 hipos por minuto, más de lo que sale aquí: las dos estimaciones no cuadran entre sí.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "Wikipedia · Charles Osborne",
-          "url": "https://en.wikipedia.org/wiki/Charles_Osborne_(hiccups)",
-          "fact": "Tuvo hipo durante 68 años, de 1922 a 1990: unos 430 millones de veces."
+          "title": "Smithsonian Magazine · The Curious Case of Charles Osborne",
+          "url": "https://www.smithsonianmag.com/history/the-curious-case-of-charles-osborne-who-hiccupped-for-68-years-straight-180980232/",
+          "fact": "Se calcula que hipó 430 millones de veces en total. También dice que tenía de 20 a 40 espasmos por minuto."
+        },
+        {
+          "title": "Guinness World Records · Extreme measures person with 68-year attack of hiccups took",
+          "url": "https://www.guinnessworldrecords.com/news/2023/7/extreme-measures-person-with-68-year-attack-of-hiccups-took-to-try-and-stop-them-754877",
+          "fact": "Tuvo hipo sin parar durante 68 años, de 1922 a 1990. Se casó dos veces y tuvo ocho hijos."
         }
       ],
       "reasoning": {
@@ -156,7 +166,7 @@
           {
             "label": "Años con hipo",
             "value": "÷ 68",
-            "source": 1
+            "source": 2
           },
           {
             "label": "Minutos de un año",

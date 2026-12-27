@@ -92,22 +92,27 @@
     {
       "id": "jornada-2026-12-02-3",
       "revision": 1,
-      "verifiedAt": "2026-11-12",
+      "verifiedAt": "2026-12-27",
       "category": "cultura",
       "ambito": "espana",
       "tag": "Paseo con prisa",
       "title": "En el encierro más rápido de San Fermín, ¿cuántas veces más deprisa que alguien que va paseando iban los toros?",
-      "detail": "Recorrido de 875 m en 2 minutos y 5 segundos, frente a un paseo tranquilo de 5 km/h. Velocidad media de toda la carrera, curva de Estafeta incluida.",
+      "detail": "El más rápido desde que se televisan: 875 m en 2 minutos y 5 segundos, frente a un paseo tranquilo de 5 km/h. Velocidad media de toda la carrera, curva de Estafeta incluida.",
       "unit": "veces",
       "answer": 5.04,
       "math": "875 m en 125 s son 7 m/s, es decir, 25,2 km/h. Frente a un paseo de 5 km/h: 25,2 ÷ 5 = 5,04 veces más rápido.",
-      "assumptions": "Se toma el encierro más rápido de la lista de sanfermin.com (2 min 5 s, 14 de julio de 2015, toros de Miura). Paseo de 5 km/h fijado para el juego. Velocidad media del recorrido completo.",
+      "assumptions": "Se toma el encierro más rápido de los que tienen imágenes (2 min 5 s, 14 de julio de 2015, toros de Miura). A uno de 1975 la prensa le dio 1 min 50 s, pero no hay grabación. Los 875 m son la medida de sanfermin.com; EFE da 848 m, y saldrían 4,9 veces. El paseo de 5 km/h es un supuesto.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
           "title": "Sanfermin.com · The fastest running of the bulls in history",
           "url": "https://www.sanfermin.com/en/bullruns/the-fastest-running-of-the-bulls-in-history/",
-          "fact": "El recorrido mide 875 m; el encierro más rápido de la lista duró 2 min 5 s, el 14 de julio de 2015, con toros de Miura."
+          "fact": "El recorrido mide 875 m. El encierro más rápido de su lista, hecha con los que se pueden comprobar, duró 2 min 5 s, el 14 de julio de 2015, con toros de Miura."
+        },
+        {
+          "title": "EFE en Infobae · ¿Quién tarda menos en hacer el recorrido del encierro, un toro o una persona?",
+          "url": "https://www.infobae.com/espana/agencias/2025/05/31/quien-tarda-menos-en-hacer-el-recorrido-del-encierro-un-toro-o-una-persona/",
+          "fact": "Los Miura de 2015 son la manada más rápida desde que hay imagen de televisión. En 1975 una crónica dio 1 minuto y 50 segundos a los Benítez Cubero. El recorrido es de 848 metros."
         }
       ],
       "reasoning": {

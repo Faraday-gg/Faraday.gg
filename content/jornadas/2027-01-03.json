@@ -6,7 +6,7 @@
     {
       "id": "jornada-2027-01-03-1",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "cuerpo",
       "ambito": "mundial",
       "tag": "Colgados de un pelo",
@@ -16,18 +16,23 @@
       "answer": 2,
       "math": "120.000 cabellos × 100 g son 12.000 kg. Entre 6.000 kg por elefante: 2 elefantes.",
       "referenceExpression": "120000 × 0,1 ÷ 6000",
-      "assumptions": "Es la resistencia del pelo, no la de la piel: el cuero cabelludo cedería mucho antes. Suponemos que todos los cabellos tiran a la vez.",
+      "assumptions": "Es la resistencia del pelo, no la de la piel: el cuero cabelludo cedería mucho antes. En laboratorio, un cabello se rompe con entre 70 y 100 gramos; usamos la parte alta. Suponemos que todos los cabellos tiran a la vez.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "HairFinder · The strength of human hair",
-          "url": "https://www.hairfinder.com/hair5/strength-human-hair.htm",
-          "fact": "Un cabello soporta hasta 100 gramos y una cabellera entera podría aguantar unas 12 toneladas."
+          "title": "HairFinder · Facts about hair weight",
+          "url": "https://www.hairfinder.com/info/hair-facts2.htm",
+          "fact": "Un cabello aguanta 100 gramos y una cabellera entera, 12 toneladas: el peso de dos elefantes."
         },
         {
           "title": "Wikipedia · African bush elephant",
           "url": "https://en.wikipedia.org/wiki/African_bush_elephant",
           "fact": "Un macho adulto pesa entre 5,2 y 6,9 toneladas."
+        },
+        {
+          "title": "Journal of Cosmetic Science · Volume 60, No 6",
+          "url": "https://library.scconline.org/v060n06/28",
+          "fact": "Los ensayos suelen dar una fuerza de rotura de entre 70 y 100 gramos por cabello."
         }
       ],
       "reasoning": {
@@ -109,12 +114,12 @@
     {
       "id": "jornada-2027-01-03-3",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "dinero",
       "ambito": "mundial",
       "tag": "Ganga polar",
       "title": "Cuando Estados Unidos compró Alaska a Rusia en 1867, ¿cuántas canchas de fútbol se llevó por cada dólar?",
-      "detail": "La prensa se burló del negocio y lo llamó «la nevera de Seward». Luego aparecieron el oro y el petróleo.",
+      "detail": "Los críticos se burlaron del negocio y lo llamaron «la nevera de Seward». Luego aparecieron el oro y el petróleo.",
       "unit": "canchas",
       "answer": 29.544039838157484,
       "math": "1.518.800 km² por 7,2 millones de dólares son 210.900 m² por dólar. Entre 7.140 m² por cancha: unas 30.",

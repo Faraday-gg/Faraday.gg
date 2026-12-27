@@ -5,23 +5,28 @@
   "questions": [
     {
       "id": "archivo-2026-08-17-1",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "deportes",
       "tag": "Etapa con miga",
       "title": "¿Cuántas baguettes en fila cubrirían todo el recorrido del Tour de Francia?",
-      "detail": "Pon baguettes de 65 cm, punta con punta, a lo largo de las 21 etapas del Tour de 2025. Los ciclistas pueden ir mordiendo, pero entonces no vale.",
+      "detail": "Pon baguettes de 65 cm, punta con punta, a lo largo de las 21 etapas del Tour de 2026. Los ciclistas pueden ir mordiendo, pero entonces no vale.",
       "unit": "baguettes",
-      "answer": 5079846.153846154,
-      "math": "El Tour de Francia de 2025 recorrió 3.301,9 km, es decir, 3.301.900 m. Entre 0,65 m por baguette: unos 5.079.846 baguettes.",
-      "referenceExpression": "3301,9 × 1000 ÷ 0,65",
-      "assumptions": "Usamos la longitud habitual de una baguette, unos 65 cm; las hay hasta de 1 m. El recorrido cambia cada año y aquí no contamos los traslados entre etapas.",
+      "answer": 4992307.692307692,
+      "math": "Las 21 etapas del Tour de Francia de 2026 sumaron 3.245 km, es decir, 3.245.000 m. Entre 0,65 m por baguette: unas 4.992.308 baguettes.",
+      "referenceExpression": "3245 × 1000 ÷ 0,65",
+      "assumptions": "Usamos la longitud habitual de una baguette, unos 65 cm; las hay hasta de 1 m. Contamos las etapas de 2026 con los recortes de la 9 y la 21, sin los traslados. La clasificación oficial da 3.197 km, un 1,5 % menos.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Wikipedia · 2025 Tour de France",
-          "url": "https://en.wikipedia.org/wiki/2025_Tour_de_France",
-          "fact": "Distancia total: 3.301,9 km en 21 etapas."
+          "title": "Domestique · Tour de France 2026, Race overview",
+          "url": "https://www.domestiquecycling.com/en/cycling-races/tour-de-france/2026/",
+          "fact": "El Tour de 2026 tuvo 21 etapas y una distancia total de 3.245 km."
+        },
+        {
+          "title": "Tour de France · Official classifications, Stage 21",
+          "url": "https://www.letour.fr/en/rankings/stage-21",
+          "fact": "La clasificación general final de 2026 indica 3.197 km recorridos."
         },
         {
           "title": "Wikipedia · Baguette",
@@ -32,16 +37,36 @@
       "reasoning": {
         "heading": "Kilómetros de pan",
         "steps": [
-          "El Tour suele rondar los 3.300-3.500 km. Si cada barra mide más de medio metro, hacen falta más de 2 baguettes por metro.",
-          "3.300.000 m entre 0,65 m dan algo más de 5 millones de baguettes.",
-          "Con los 3.301,9 km de 2025 salen 5.079.846 baguettes: más de cinco millones de barras, suficientes para un bocadillo por cada aficionado de la cuneta."
+          "El Tour suele rondar los 3.200-3.500 km. Si cada barra mide más de medio metro, hacen falta menos de 2 baguettes por metro.",
+          "Con 3.200.000 m entre 0,65 m salen algo más de 4,9 millones de baguettes.",
+          "Con los 3.245 km de 2026 salen 4.992.308 baguettes: casi cinco millones de barras. Que alguien avise al panadero."
         ]
+      },
+      "calc": {
+        "intro": "Pasamos el recorrido a metros y lo dividimos en barras.",
+        "rows": [
+          {
+            "label": "Recorrido del Tour de 2026",
+            "value": "3.245 km",
+            "source": 1
+          },
+          {
+            "label": "En metros",
+            "value": "× 1.000"
+          },
+          {
+            "label": "Longitud de una baguette",
+            "value": "÷ 0,65 m",
+            "source": 3
+          }
+        ],
+        "result": "Baguettes"
       }
     },
     {
       "id": "archivo-2026-08-17-2",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "comida",
       "tag": "Arroz a granel",
       "title": "¿Cuántos granos de arroz lleva una paella valenciana para seis personas?",
@@ -50,13 +75,13 @@
       "answer": 24000,
       "math": "Seis raciones de 100 g suman 600 g de arroz. Con granos de 0,025 g (25 g por cada mil granos): 600 ÷ 0,025 = 24.000 granos.",
       "referenceExpression": "600 ÷ 0,025",
-      "assumptions": "Usamos 25 g por cada mil granos, dentro del rango de 15-45 g citado para el arroz; las variedades de grano redondo como el bomba pueden pesar algo más.",
+      "assumptions": "Suponemos 25 mg por grano, es decir, 25 g por cada mil. Está dentro del rango de 15 a 45 g que se cita para mil granos de arroz listos para almacenar. El peso cambia con la variedad, y el arroz blanco pesa algo menos que el grano entero porque ha perdido la cáscara y el salvado.",
       "confidence": "Rango documentado + modelo",
       "sources": [
         {
           "title": "Wikipedia (alemán) · Tausendkornmasse",
           "url": "https://de.wikipedia.org/wiki/Tausendkornmasse",
-          "fact": "La masa media de mil granos de arroz se sitúa entre 15 y 45 g."
+          "fact": "Mil granos de arroz listos para almacenar pesan de media entre 15 y 45 g."
         }
       ],
       "reasoning": {
@@ -66,6 +91,26 @@
           "Si mil granos pesan unos 25 g, cada 100 g son 4.000 granos. Seis raciones dan unos 24.000.",
           "El resultado es 24.000 granos. Con granos de 30 mg serían 20.000 y con granos de 20 mg, 30.000: el peso del grano es la clave."
         ]
+      },
+      "calc": {
+        "intro": "Dividimos el peso de todo el arroz entre lo que pesa un grano.",
+        "rows": [
+          {
+            "label": "Arroz crudo por ración",
+            "value": "100 g",
+            "assumed": true
+          },
+          {
+            "label": "Raciones",
+            "value": "× 6"
+          },
+          {
+            "label": "Peso de un grano",
+            "value": "÷ 0,025 g",
+            "assumed": true
+          }
+        ],
+        "result": "Granos de arroz"
       }
     },
     {

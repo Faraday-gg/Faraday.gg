@@ -5,23 +5,23 @@
   "questions": [
     {
       "id": "archivo-2026-09-01-1",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "comida",
       "tag": "Oro líquido",
       "title": "¿Cuántas piscinas olímpicas llenaría el aceite de oliva que produce España en un año?",
-      "detail": "Todo el aceite de oliva de la campaña española 2024/25, a piscina olímpica llena. Sin dejar ni una gota para el pan con tomate. Cada litro de aceite pesa 0,911 kg.",
+      "detail": "Todo el aceite de oliva de la campaña española 2025/26, a piscina olímpica llena. Sin dejar ni una gota para el pan con tomate. Cada litro de aceite pesa 0,911 kg.",
       "unit": "piscinas",
-      "answer": 623.198244,
-      "math": "La campaña 2024/25 produjo 1.419.334 t de aceite. 1.419.334.000 kg ÷ 0,911 kg/L ≈ 1.558 millones de litros = 1.557.996 m³. Una piscina olímpica tiene 2.500 m³: 1.557.996 ÷ 2.500 ≈ 623 piscinas.",
-      "referenceExpression": "1419334000 ÷ 0,911 ÷ 1000 ÷ 2500",
-      "assumptions": "Producción total de la campaña con datos del Ministerio de Agricultura a 30 de septiembre de 2025. Densidad de 0,911 kg/L (gravedad específica a 20 °C) y piscina de 50 × 25 × 2 m. La cosecha cambia mucho de un año a otro.",
+      "answer": 573.3602634467618,
+      "math": "La campaña 2025/26 produjo 1.305.828 t de aceite. 1.305.828.000 kg ÷ 0,911 kg/L ≈ 1.433 millones de litros = 1.433.401 m³. Una piscina olímpica tiene 2.500 m³: 1.433.401 ÷ 2.500 ≈ 573 piscinas.",
+      "referenceExpression": "1305828000 ÷ 0,911 ÷ 1000 ÷ 2500",
+      "assumptions": "Producción total de la campaña con datos provisionales de la AICA a 30 de septiembre de 2026. Densidad de 0,911 kg/L (gravedad específica a 20 °C) y piscina de 50 × 25 × 2 m. La cosecha cambia mucho de un año a otro.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Agronews Castilla y León · Existencias de aceite de oliva (31-10-2025)",
-          "url": "https://www.agronewscastillayleon.com/existencias-aceite-oliva-3/",
-          "fact": "Según el informe mensual del Ministerio de Agricultura, con datos a 30 de septiembre, la campaña 2024/25 tuvo una producción total de 1.419.334 toneladas."
+          "title": "Asaja · El aceite de oliva cierra la campaña 2025/26",
+          "url": "https://www.asaja.com/el-aceite-de-oliva-cierra-la-campana-2025-26-con-13-millones-de-toneladas-producidas-y-356-914-t-de-existencias/",
+          "fact": "Según los datos provisionales de la AICA a 30 de septiembre de 2026, la campaña 2025/26 acumuló 1.305.828 toneladas."
         },
         {
           "title": "Wikipedia · Olive oil",
@@ -38,9 +38,34 @@
         "heading": "Pasa de toneladas a piscinas",
         "steps": [
           "España es el mayor productor de aceite de oliva del mundo: más de un millón de toneladas en un buen año.",
-          "Una tonelada de aceite ocupa algo más de un metro cúbico. Millón y medio de m³ entre 2.500 m³ por piscina dan unos cientos de piscinas.",
-          "Con 1.419.334 t salen 623 piscinas olímpicas. Para nadar en ellas, mejor estilo croqueta."
+          "Una tonelada de aceite ocupa algo más de un metro cúbico. Casi millón y medio de m³ entre 2.500 m³ por piscina dan unos cientos de piscinas.",
+          "Con 1.305.828 t salen 573 piscinas olímpicas. Para nadar en ellas, mejor estilo croqueta."
         ]
+      },
+      "calc": {
+        "intro": "Pasamos el peso del aceite a volumen y lo repartimos en piscinas.",
+        "rows": [
+          {
+            "label": "Aceite de la campaña 2025/26",
+            "value": "1.305.828.000 kg",
+            "source": 1
+          },
+          {
+            "label": "Peso de un litro de aceite",
+            "value": "÷ 0,911 kg/L",
+            "source": 2
+          },
+          {
+            "label": "Litros por metro cúbico",
+            "value": "÷ 1.000"
+          },
+          {
+            "label": "Volumen de una piscina",
+            "value": "÷ 2.500 m³",
+            "source": 3
+          }
+        ],
+        "result": "Piscinas olímpicas"
       }
     },
     {
@@ -75,32 +100,62 @@
     },
     {
       "id": "archivo-2026-09-01-3",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "lugares",
       "tag": "Plaza a reventar",
       "title": "¿Cuántas personas cabrían de pie en el Zócalo de Ciudad de México?",
-      "detail": "Llenamos el Zócalo de Ciudad de México como en el concierto más multitudinario: 4 personas por metro cuadrado, apretados pero sin subirse al asta de la bandera.",
+      "detail": "Llenamos el Zócalo de Ciudad de México como en un gran concierto: 4 personas por metro cuadrado, apretados pero sin subirse al asta de la bandera.",
       "unit": "personas",
-      "answer": 230400,
-      "math": "La plaza mide 240 × 240 m = 57.600 m². A 4 personas por m²: 57.600 × 4 = 230.400 personas.",
-      "referenceExpression": "240 × 240 × 4",
-      "assumptions": "Superficie de 57.600 m² que da la fuente, toda ocupable. Cuatro personas por metro cuadrado es una multitud muy apretada; no descontamos el asta central ni escenarios.",
+      "answer": 187200,
+      "math": "La plaza mide 195 × 240 m = 46.800 m². A 4 personas por m²: 46.800 × 4 = 187.200 personas.",
+      "referenceExpression": "195 × 240 × 4",
+      "assumptions": "Superficie de 46.800 m² según la alcaldía Cuauhtémoc, toda ocupable. Cuatro personas por metro cuadrado es un supuesto de multitud muy apretada; no descontamos el asta central ni escenarios.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Wikipedia · Zócalo",
-          "url": "https://en.wikipedia.org/wiki/Z%C3%B3calo",
-          "fact": "El Zócalo actual de Ciudad de México mide 57.600 m² (240 × 240 m)."
+          "title": "Uno TV · ¿Cuánta gente cabe en el Zócalo de la CDMX?",
+          "url": "https://www.unotv.com/estados/ciudad-de-mexico/capacidad-zocalo-cdmx-personas-estadios-azteca/",
+          "fact": "Según la alcaldía Cuauhtémoc, el Zócalo mide 195 × 240 m: 46.800 m². En un evento de densidad alta calcula 4 personas por m²."
+        },
+        {
+          "title": "N+ · ¿Cuántas personas caben en el Zócalo de CDMX?",
+          "url": "https://www.nmas.com.mx/ciudad-de-mexico/cuantas-personas-caben-en-el-zocalo-cdmx-asi-se-puede-calcular-en-2023/",
+          "fact": "El Zócalo tiene una superficie de 46.800 m²."
         }
       ],
       "reasoning": {
         "heading": "Superficie por densidad de multitud",
         "steps": [
-          "El Zócalo es una de las plazas más grandes del mundo: un cuadrado de unos cuantos campos de fútbol.",
-          "Si mide unos 240 m de lado son unos 60.000 m². A 4 personas por m² caben más de 200.000.",
-          "Salen 230.400 personas: una ciudad mediana entera de pie en una sola plaza."
+          "El Zócalo es una de las plazas más grandes del mundo: un rectángulo donde caben varios campos de fútbol.",
+          "Si mide unos 200 × 250 m, son 50.000 m². A 4 personas por m² caben unas 200.000.",
+          "Con 195 × 240 m salen 187.200 personas: una ciudad mediana entera de pie en una sola plaza."
         ]
+      },
+      "calc": {
+        "intro": "Se calcula la superficie de la plaza y se llena a 4 personas por metro cuadrado.",
+        "rows": [
+          {
+            "label": "Ancho de la plaza",
+            "value": "195 m",
+            "source": 1
+          },
+          {
+            "label": "Largo de la plaza",
+            "value": "× 240 m",
+            "source": 1
+          },
+          {
+            "label": "Superficie",
+            "value": "= 46.800 m²"
+          },
+          {
+            "label": "Personas por metro cuadrado",
+            "value": "× 4",
+            "assumed": true
+          }
+        ],
+        "result": "187.200 personas"
       }
     }
   ]

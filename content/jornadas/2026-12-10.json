@@ -106,7 +106,7 @@
     {
       "id": "jornada-2026-12-10-3",
       "revision": 1,
-      "verifiedAt": "2026-11-12",
+      "verifiedAt": "2026-12-27",
       "category": "deportes",
       "ambito": "mundial",
       "tag": "Microondas en boxes",
@@ -120,9 +120,14 @@
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Formula 1 · 2023 DHL Fastest Pit Stop Award",
-          "url": "https://www.formula1.com/en/results/2023/awards/fastest-pit-stops",
-          "fact": "La parada en boxes más rápida de 2023 fue de McLaren en el Gran Premio de Catar: 1,80 s, récord mundial."
+          "title": "Formula 1 · McLaren set new F1 pit stop record",
+          "url": "https://www.formula1.com/en/latest/article/watch-mclaren-set-new-f1-pit-stop-record-with-spectacularly-quick-tyre.5ZBn7RJxE9iTVmSGfeeVHm",
+          "fact": "McLaren atendió el auto de Lando Norris en 1,80 s en Catar 2023 y superó el récord anterior, de 1,82 s."
+        },
+        {
+          "title": "Guinness World Records · Fastest Formula One pit stop",
+          "url": "https://www.guinnessworldrecords.com/world-records/108666-fastest-formula-one-pit-stop",
+          "fact": "La parada en boxes más rápida de la Fórmula 1 es de 1,80 s, de McLaren, en el Gran Premio de Catar, el 8 de octubre de 2023."
         }
       ],
       "reasoning": {

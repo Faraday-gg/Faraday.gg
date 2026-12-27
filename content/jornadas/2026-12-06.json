@@ -6,7 +6,7 @@
     {
       "id": "jornada-2026-12-06-1",
       "revision": 1,
-      "verifiedAt": "2026-11-12",
+      "verifiedAt": "2026-12-27",
       "category": "cuerpo",
       "ambito": "mundial",
       "tag": "Piel de chocolate",
@@ -14,9 +14,9 @@
       "detail": "Tu piel se renueva sin parar y va dejando escamas diminutas por todas partes: en la ropa, en la cama, en el polvo del salón. Súmalo todo a lo largo de una vida y compáralo con tabletas de chocolate de 100 g. Mejor no pensarlo mientras comes chocolate.",
       "unit": "tabletas",
       "answer": 350,
-      "math": "Un estudio de 2011 calcula que soltamos entre 0,03 y 0,09 g de piel por hora, unos 35 kg en toda la vida. 35.000 g ÷ 100 g = 350 tabletas.",
+      "math": "Un estudio de 2011 calcula que soltamos entre 0,03 y 0,09 g de piel por hora. BBC Science Focus lo suma a lo largo de una vida: unos 35 kg. 35.000 g ÷ 100 g = 350 tabletas.",
       "referenceExpression": "35000 ÷ 100",
-      "assumptions": "Usamos la cifra de unos 35 kg en toda la vida que da BBC Science Focus a partir de un estudio de 2011; las estimaciones varían bastante según la persona y la duración de la vida. La tableta de 100 g es un supuesto del modelo.",
+      "assumptions": "Usamos la cifra de unos 35 kg en toda la vida que da BBC Science Focus a partir de un estudio de 2011. Con el ritmo de ese estudio, en 80 años saldrían entre 21 y 63 kg, así que es una estimación con mucho margen. La tableta de 100 g es un supuesto del modelo.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
@@ -34,15 +34,17 @@
         ]
       },
       "calc": {
-        "intro": "Unos gramos al día durante toda una vida acaban sumando decenas de kilos.",
+        "intro": "Alrededor de un gramo al día durante toda una vida acaba sumando decenas de kilos.",
         "rows": [
           {
             "label": "Piel muerta en una vida",
-            "value": "35.000 g"
+            "value": "35.000 g",
+            "source": 1
           },
           {
             "label": "Una tableta de chocolate",
-            "value": "÷ 100 g"
+            "value": "÷ 100 g",
+            "assumed": true
           }
         ],
         "result": "Tabletas"
@@ -50,29 +52,29 @@
     },
     {
       "id": "jornada-2026-12-06-2",
-      "revision": 1,
-      "verifiedAt": "2026-11-12",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "transporte",
       "ambito": "espana",
       "tag": "AVE contra zapatillas",
       "title": "¿Cuántas veces más rápido que una persona caminando va el AVE de Madrid a Barcelona?",
       "detail": "Compara la velocidad media del AVE directo, de estación a estación, con la de alguien que camina a paso normal, sin pararse a comer ni a dormir. Los 621 km de vía, los mismos para los dos.",
       "unit": "veces",
-      "answer": 49.68,
-      "math": "La línea mide 621 km y el AVE directo tarda 2 h 30 min: 621 ÷ 2,5 = 248,4 km/h de media. Una persona camina a unos 5 km/h. 248,4 ÷ 5 ≈ 49,7 veces.",
-      "referenceExpression": "621 ÷ 2,5 ÷ 5",
-      "assumptions": "Velocidad media del tren más rápido sin paradas (2 h 30 min) sobre los 621 km de la línea, no su velocidad punta. Paso de 5 km/h, la media habitual de un adulto.",
+      "answer": 40.94505494505495,
+      "math": "La línea mide 621 km y el AVE directo más rápido tarda 3 h 2 min, o sea, 182 minutos: 621 ÷ 182 × 60 ≈ 204,7 km/h de media. Una persona camina a unos 5 km/h. 204,7 ÷ 5 ≈ 40,9 veces.",
+      "referenceExpression": "621 ÷ (182 ÷ 60) ÷ 5",
+      "assumptions": "Velocidad media del tren más rápido sobre los 621 km de la línea, no su velocidad punta. Es el horario de diciembre de 2026 (3 h 2 min). Paso de 5 km/h, la media habitual de un adulto.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "Wikipedia · Madrid–Barcelona high-speed rail line",
-          "url": "https://en.wikipedia.org/wiki/Madrid%E2%80%93Barcelona_high-speed_rail_line",
-          "fact": "La línea mide 620,9 km hasta Barcelona Sants y los trenes más rápidos tardan 2 h 30 min."
+          "title": "Railtrack · Trenes Madrid–Barcelona, con los horarios de Renfe",
+          "url": "https://railtrack.es/trenes/madrid-barcelona",
+          "fact": "En los horarios de Renfe de finales de diciembre de 2026, el AVE directo más rápido de Madrid a Barcelona tarda 3 h 02 min."
         },
         {
-          "title": "Turespaña (spain.info) · Viajar en trenes de alta velocidad",
-          "url": "https://www.spain.info/es/ruta/explore-spain-on-high-speed-trains/",
-          "fact": "Desde Madrid se llega a Barcelona en dos horas y media sin paradas."
+          "title": "Seat61 · Trains between Barcelona & Madrid",
+          "url": "https://www.seat61.com/trains-and-routes/barcelona-to-madrid-by-train.htm",
+          "fact": "La línea de alta velocidad entre Barcelona y Madrid mide 621 km."
         },
         {
           "title": "Wikipedia · Preferred walking speed",
@@ -83,9 +85,9 @@
       "reasoning": {
         "heading": "Primero la media del tren",
         "steps": [
-          "El AVE va muy rápido, pero arranca, frena y toma curvas: su media es menor que su velocidad punta. Caminando vamos a unos 5 km/h, así que la respuesta debería estar entre 40 y 60.",
-          "Unos 600 km en dos horas y media son unos 240 km/h. Divididos entre 5 km/h, salen casi 50 veces.",
-          "Con los 621 km de vía y 2 h 30 min, la media es 248,4 km/h. Entre 5 km/h: unas 49,7 veces. Caminando tardarías unas 124 horas, más de cinco días sin parar."
+          "El AVE va muy rápido, pero arranca, frena y toma curvas: su media es menor que su velocidad punta. Caminando vamos a unos 5 km/h, así que la respuesta debería estar entre 30 y 60.",
+          "Unos 600 km en tres horas son unos 200 km/h. Divididos entre 5 km/h, salen 40 veces.",
+          "Con los 621 km de vía y 3 h 2 min, la media es 204,7 km/h. Entre 5 km/h: unas 40,9 veces. Caminando tardarías unas 124 horas, más de cinco días sin parar."
         ]
       },
       "calc": {
@@ -93,15 +95,22 @@
         "rows": [
           {
             "label": "Longitud de la línea",
-            "value": "621 km"
+            "value": "621 km",
+            "source": 2
           },
           {
             "label": "Viaje más rápido",
-            "value": "÷ 2,5 h"
+            "value": "÷ 182 minutos",
+            "source": 1
+          },
+          {
+            "label": "Minutos de una hora",
+            "value": "× 60"
           },
           {
             "label": "Paso de una persona",
-            "value": "÷ 5 km/h"
+            "value": "÷ 5 km/h",
+            "source": 3
           }
         ],
         "result": "Veces más rápido"
@@ -110,7 +119,7 @@
     {
       "id": "jornada-2026-12-06-3",
       "revision": 1,
-      "verifiedAt": "2026-11-12",
+      "verifiedAt": "2026-12-27",
       "category": "comida",
       "ambito": "latam",
       "tag": "Guacamole olímpico",
@@ -131,7 +140,7 @@
         {
           "title": "Wikipedia · Olympic-size swimming pool",
           "url": "https://en.wikipedia.org/wiki/Olympic-size_swimming_pool",
-          "fact": "Una piscina olímpica mide 50 × 25 m con 2 m de fondo mínimo: unos 2.500 m³ (2,5 millones de litros)."
+          "fact": "Una piscina olímpica de 50 × 25 m, contando 2 m de fondo como medida de referencia, tiene 2.500 m³ (2,5 millones de litros)."
         }
       ],
       "reasoning": {

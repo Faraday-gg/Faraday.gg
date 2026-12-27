@@ -52,7 +52,7 @@
     {
       "id": "jornada-2027-01-27-2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "cuerpo",
       "ambito": "mundial",
       "tag": "Vales tu peso en... casi",
@@ -66,15 +66,20 @@
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Wikipedia · Composition of the human body",
-          "url": "https://en.wikipedia.org/wiki/Composition_of_the_human_body",
-          "fact": "Un cuerpo de 70 kg contiene unos 0,2 miligramos de oro."
+          "title": "Gold-Traders · How much gold is found in the human body?",
+          "url": "https://www.gold-traders.co.uk/gold-information/how-much-gold-human-body",
+          "fact": "Un cuerpo de 70 kg contiene unos 0,2 miligramos de oro, sobre todo en la sangre. Formarían un cubo de 0,22 milímetros de lado, según el libro The Elements, de John Emsley."
+        },
+        {
+          "title": "USGS · Tabla de tamaños de sedimentos",
+          "url": "https://pubs.usgs.gov/sir/2008/5093/table3.html",
+          "fact": "El límite entre arena media y arena fina está en 0,25 milímetros, y el de arena fina y muy fina en 0,125."
         }
       ],
       "reasoning": {
         "heading": "La joya de todo un estadio",
         "steps": [
-          "0,2 miligramos es menos que un grano de arena fina.",
+          "0,2 miligramos de oro forman un cubito de 0,22 milímetros de lado, del tamaño de un grano de arena fina.",
           "Cinco personas juntan un miligramo; 5.000 personas, un gramo.",
           "Para los 4 gramos hacen falta 20.000: media grada de un estadio. Pedir la mano así lleva organización."
         ]
@@ -97,38 +102,38 @@
       }
     },
     {
-      "id": "jornada-2027-01-27-3",
+      "id": "jornada-2027-01-27-3-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "comida",
       "ambito": "espana",
       "tag": "Tocan a más de dos",
       "title": "Si se repartieran todos los jamones que salen en un año en España entre sus habitantes, ¿cuántos le tocarían a cada uno?",
       "detail": "Solo cuentan las patas traseras: las de delante son paletas, y confundirlas en España te puede costar una amistad.",
       "unit": "jamones",
-      "answer": 2.2812364171719324,
-      "math": "56,3 millones de cerdos × 2 jamones = 112,6 millones. Entre 49,4 millones de habitantes: 2,3.",
-      "referenceExpression": "56300000 × 2 ÷ 49359198",
-      "assumptions": "Dato provisional de 2025. En realidad una buena parte se exporta y muchas patas se venden frescas.",
+      "answer": 2.2435576576746525,
+      "math": "56 millones de cerdos × 2 jamones = 112 millones. Entre 49,9 millones de habitantes: 2,2.",
+      "referenceExpression": "56016746 × 2 ÷ 49935642",
+      "assumptions": "Cerdos de todo 2025, incluidos los lechones, y población del 1 de octubre de 2026. En realidad una buena parte se exporta y muchas patas se venden frescas.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "Ministerio de Agricultura · Memoria 2025, ganadería",
-          "url": "https://www.mapa.gob.es/ca/dam/jcr:61a103ce-e30d-45ad-ba1e-ddd6c6503368/5_GANADERIA_memoria-mapa-2025_accesible.35022ba2e57b0d0ed2b59ccd57dd655a.pdf",
-          "fact": "En 2025 se sacrificaron 56,3 millones de cerdos, según datos provisionales."
+          "title": "Ministerio de Agricultura · Encuesta anual de sacrificio de ganado en mataderos 2025",
+          "url": "https://www.mapa.gob.es/dam/mapa/contenido/estadisticas/temas/estadisticas-agrarias/3.ganaderia/encuesta-de-sacrificio-de-ganado/2025/censoexhaustivo-2025.pdf",
+          "fact": "En 2025 se sacrificaron en España 56.016.746 cerdos."
         },
         {
-          "title": "Banco Mundial · Población de España",
-          "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=ES",
-          "fact": "España tenía unos 49.359.000 habitantes en 2025."
+          "title": "INE · Estadística Continua de Población",
+          "url": "https://www.ine.es/dyngs/Prensa/ECP3T26.htm",
+          "fact": "España tenía 49.935.642 habitantes el 1 de octubre de 2026, dato provisional."
         }
       ],
       "reasoning": {
         "heading": "El país de las patas colgadas",
         "steps": [
-          "España produce al año más cerdos que habitantes tiene: 56 millones frente a 49.",
+          "España produce al año más cerdos que habitantes tiene: 56 millones frente a casi 50.",
           "Cada uno da dos jamones, así que tienen que tocar a algo más de dos por persona.",
-          "Salen 2,3. Es para tener siempre uno abierto en la cocina y dos hermanas esperando turno."
+          "Salen 2,2. Es para tener siempre uno abierto en la cocina y otro esperando turno."
         ]
       },
       "calc": {
@@ -136,7 +141,7 @@
         "rows": [
           {
             "label": "Cerdos en 2025",
-            "value": "56.300.000",
+            "value": "56.016.746",
             "source": 1
           },
           {
@@ -145,7 +150,7 @@
           },
           {
             "label": "Habitantes de España",
-            "value": "÷ 49.359.198",
+            "value": "÷ 49.935.642",
             "source": 2
           }
         ],

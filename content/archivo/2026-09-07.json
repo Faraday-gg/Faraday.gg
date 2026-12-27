@@ -6,22 +6,27 @@
     {
       "id": "archivo-2026-09-07-1",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "tecnologia",
       "tag": "Vueltas cuánticas",
       "title": "¿Cuántas vueltas por segundo dan los protones en el Gran Colisionador de Hadrones del CERN?",
-      "detail": "Los protones del LHC dan vueltas a un anillo de 26.659 m bajo la frontera entre Francia y Suiza, a casi la velocidad de la luz. Un circuito sin curvas peligrosas ni radares.",
+      "detail": "Cuando el LHC funciona, sus protones dan vueltas a un anillo de 26.659 m bajo la frontera entre Francia y Suiza, a casi la velocidad de la luz. Un circuito sin curvas peligrosas ni radares.",
       "unit": "vueltas/s",
       "answer": 11245.450242,
       "math": "El anillo mide 26.659 m. Los protones van prácticamente a la velocidad de la luz, 299.792.458 m/s. 299.792.458 ÷ 26.659 ≈ 11.245 vueltas por segundo.",
       "referenceExpression": "299792458 ÷ 26659",
-      "assumptions": "Protones a la velocidad de la luz: a plena energía difieren de ella en menos de una parte por millón. El CERN da la misma cifra, 11.245 vueltas por segundo.",
+      "assumptions": "Protones a la velocidad de la luz: a plena energía difieren de ella en menos de una parte por millón. El CERN da la misma cifra, 11.245 vueltas por segundo. El LHC está parado por obras desde el 27 de junio de 2026 y el CERN prevé que vuelva a funcionar a mediados de 2030.",
       "confidence": "Dato documentado",
       "sources": [
         {
           "title": "CERN · The Large Hadron Collider",
           "url": "https://home.cern/science/accelerators/large-hadron-collider",
           "fact": "Circunferencia: 26.659 m. Número de vueltas por segundo: 11.245. Los haces viajan casi a la velocidad de la luz."
+        },
+        {
+          "title": "CERN · Long Shutdown 3",
+          "url": "https://home.cern/science/long-shutdown-3/",
+          "fact": "Los últimos haces del LHC se retiraron el 27 de junio de 2026 y el acelerador volverá a funcionar a mediados de 2030."
         }
       ],
       "image": {
@@ -39,21 +44,36 @@
           "300.000 entre 27 da algo más de 10.000 vueltas por segundo.",
           "Salen 11.245 vueltas por segundo: un protón da más vueltas al anillo en un parpadeo que tú a la manzana en toda tu vida."
         ]
+      },
+      "calc": {
+        "intro": "Lo que recorre la luz en un segundo entre la longitud del anillo.",
+        "rows": [
+          {
+            "label": "Velocidad de la luz, metros en un segundo",
+            "value": "299.792.458 m"
+          },
+          {
+            "label": "Anillo del LHC",
+            "value": "÷ 26.659 m",
+            "source": 1
+          }
+        ],
+        "result": "Vueltas por segundo"
       }
     },
     {
       "id": "archivo-2026-09-07-2",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "hogar",
       "tag": "Sonrisa kilométrica",
       "title": "Si usaras hilo dental cada noche, ¿cuántos kilómetros gastarías en toda tu vida?",
-      "detail": "Usas hilo dental cada noche, sin excusas, durante los 73,3 años de esperanza de vida mundial. Cada vez cortas los 18 pulgadas (45,72 cm) que recomiendan los dentistas.",
+      "detail": "Usas hilo dental cada noche, sin excusas, durante los 73,48 años de esperanza de vida mundial. Cada vez cortas las 18 pulgadas (45,72 cm) que recomiendan los dentistas.",
       "unit": "km",
-      "answer": 12.232157,
-      "math": "Cada uso son 45,72 cm. Al año: 0,4572 × 365 ≈ 166,9 m. En 73,3 años: 166,9 × 73,3 ≈ 12.232 m ≈ 12,2 km.",
-      "referenceExpression": "0,4572 × 365 × 73,3 ÷ 1000",
-      "assumptions": "Un uso diario de 18 pulgadas toda la vida, incluso de bebé, y esperanza de vida mundial de 2023. Empezando a los 10 años serían unos 10,5 km.",
+      "answer": 12.26219544,
+      "math": "Cada uso son 45,72 cm. Al año: 0,4572 × 365 ≈ 166,9 m. En 73,48 años: 166,9 × 73,48 ≈ 12.262 m ≈ 12,3 km.",
+      "referenceExpression": "0,4572 × 365 × 73,48 ÷ 1000",
+      "assumptions": "Un uso diario de 18 pulgadas toda la vida, incluso de bebé, y esperanza de vida mundial de 2024. Empezando a los 10 años serían unos 10,6 km.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
@@ -62,9 +82,9 @@
           "fact": "Recomienda cortar unas 18 pulgadas de hilo dental en cada uso."
         },
         {
-          "title": "OMS · Life expectancy and healthy life expectancy",
-          "url": "https://www.who.int/data/gho/data/themes/mortality-and-global-health-estimates/ghe-life-expectancy-and-healthy-life-expectancy",
-          "fact": "La esperanza de vida mundial subió a 73,3 años en 2023."
+          "title": "Banco Mundial · Life expectancy at birth, total (years), World",
+          "url": "https://api.worldbank.org/v2/country/WLD/indicator/SP.DYN.LE00.IN?format=json&per_page=5",
+          "fact": "La esperanza de vida al nacer en el mundo fue de 73,48 años en 2024."
         }
       ],
       "reasoning": {
@@ -72,14 +92,39 @@
         "steps": [
           "Cada noche usas poco hilo, menos de medio metro. Pero una vida tiene muchas noches.",
           "Medio metro al día son unos 170 m al año; en 70 y pico años, más de 10 km.",
-          "Salen 12,2 km de hilo dental: casi un recorrido de 10K con su vuelta de calentamiento."
+          "Salen 12,3 km de hilo dental: una carrera de 10K con más de dos kilómetros de calentamiento."
         ]
+      },
+      "calc": {
+        "intro": "Multiplicamos el hilo de cada noche por todas las noches de una vida media.",
+        "rows": [
+          {
+            "label": "Hilo por noche, 18 pulgadas",
+            "value": "0,4572 m",
+            "source": 1
+          },
+          {
+            "label": "Noches al año",
+            "value": "× 365",
+            "assumed": true
+          },
+          {
+            "label": "Esperanza de vida mundial en 2024",
+            "value": "× 73,48 años",
+            "source": 2
+          },
+          {
+            "label": "Metros en un kilómetro",
+            "value": "÷ 1.000"
+          }
+        ],
+        "result": "Kilómetros de hilo dental"
       }
     },
     {
       "id": "archivo-2026-09-07-3",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "cuerpo",
       "tag": "Tripa porteña",
       "title": "¿Cuántos intestinos delgados en fila harían falta para igualar la altura del Obelisco de Buenos Aires?",
@@ -115,8 +160,28 @@
         "steps": [
           "El Obelisco es como un edificio de unos 20 pisos. El intestino delgado mide varios metros.",
           "Unos 70 m entre unos 7 m dan unos 10 intestinos.",
-          "Salen 10,07 intestinos: diez personas bastarían para vestir el Obelisco de tripas. Mejor no se lo cuentes a nadie en la cena."
+          "Salen 10,07 intestinos: con diez personas te quedas a menos de medio metro del final. Mejor no se lo cuentes a nadie en la cena."
         ]
+      },
+      "calc": {
+        "intro": "Dividimos la altura del Obelisco entre lo que mide un intestino.",
+        "rows": [
+          {
+            "label": "Altura del Obelisco",
+            "value": "67,5 m",
+            "source": 2
+          },
+          {
+            "label": "Un intestino, en pies",
+            "value": "÷ 22",
+            "source": 1
+          },
+          {
+            "label": "Metros por pie",
+            "value": "÷ 0,3048"
+          }
+        ],
+        "result": "Intestinos"
       }
     }
   ]

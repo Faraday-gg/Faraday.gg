@@ -4,33 +4,38 @@
   "theme": "Propósitos, bares y vueltas al mundo",
   "questions": [
     {
-      "id": "jornada-2027-01-01-1",
+      "id": "jornada-2027-01-01-1-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "lugares",
       "ambito": "espana",
       "tag": "Ronda infinita",
       "title": "Visitando un bar distinto cada día, ¿cuántos años tardarías en conocer todos los bares de España?",
       "detail": "Año nuevo, propósito nuevo. En España hay bares hasta en pueblos donde ya no quedan tiendas.",
       "unit": "años",
-      "answer": 504.1095890410959,
-      "math": "Más de 184.000 bares y establecimientos de bebidas. Uno al día: 184.000 ÷ 365 = 504 años.",
-      "referenceExpression": "184000 ÷ 365",
-      "assumptions": "La cifra incluye bares, cafeterías y otros establecimientos de bebidas. Suponemos que ninguno abre ni cierra mientras tanto.",
+      "answer": 443.8986301369863,
+      "math": "En España hay 162.023 bares y otros locales de bebidas. Uno al día: 162.023 ÷ 365 = 444 años.",
+      "referenceExpression": "162023 ÷ 365",
+      "assumptions": "Dato del INE a 1 de enero de 2026. Incluye bares, cafeterías y otros locales de bebidas. Suponemos que ninguno abre ni cierra mientras tanto.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "Bolsamanía · Los españoles son fieles a los bares",
-          "url": "https://www.bolsamania.com/noticias_amp/empresas/economia--los-espanoles-son-fieles-a-los-bares-pero-reducen-sus-visitas-por-la-inflacion-segun-un-estudio--19250238.html",
-          "fact": "Según el INE, España tiene más de 184.000 establecimientos de este tipo."
+          "title": "INE · Locales por comunidad autónoma, actividad principal y asalariados",
+          "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=82315",
+          "fact": "A 1 de enero de 2026 había en España 162.023 locales de servicios de bebidas (grupo 563)."
+        },
+        {
+          "title": "INE · Estadística Continua de Población",
+          "url": "https://www.ine.es/dyngs/Prensa/ECP3T26.htm",
+          "fact": "España tenía 49.935.642 habitantes a 1 de octubre de 2026."
         }
       ],
       "reasoning": {
         "heading": "Un café y al siguiente",
         "steps": [
-          "Hay un bar por cada 270 habitantes, más o menos: en un pueblo de mil personas tocan casi cuatro.",
+          "Hay un bar por cada 300 habitantes, más o menos: en un pueblo de mil personas tocan algo más de tres.",
           "A uno por día, en un año conocerías 365. En diez años, 3.650, y no habrías hecho ni una muesca.",
-          "Para los 184.000 harían falta 504 años: si hubieras empezado con la primera vuelta al mundo, estarías terminando ahora."
+          "Para los 162.023 harían falta 444 años: si hubieras empezado en 1582, cuando se estrenó el calendario gregoriano, estarías terminando ahora."
         ]
       },
       "calc": {
@@ -38,7 +43,7 @@
         "rows": [
           {
             "label": "Bares de España",
-            "value": "184.000",
+            "value": "162.023",
             "source": 1
           },
           {
@@ -98,12 +103,12 @@
     {
       "id": "jornada-2027-01-01-3",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "deportes",
       "ambito": "espana",
       "tag": "Alonso, la vuelta larga",
       "title": "Con los kilómetros que Fernando Alonso había corrido en carreras de Fórmula 1 al llegar a su Gran Premio número 400, ¿cuántas vueltas daría a la Tierra?",
-      "detail": "El piloto asturiano debutó en 2001. Solo contamos los domingos: ni entrenamientos ni clasificaciones.",
+      "detail": "El piloto asturiano debutó en 2001. Solo contamos las carreras: ni entrenamientos ni clasificaciones.",
       "unit": "vueltas",
       "answer": 2.693724266999376,
       "math": "107.951 km en carrera entre los 40.075 km del ecuador: 2,7 vueltas a la Tierra.",
@@ -123,7 +128,7 @@
         }
       ],
       "reasoning": {
-        "heading": "Domingos de 300 kilómetros",
+        "heading": "Carreras de 300 kilómetros",
         "steps": [
           "Un gran premio dura unos 300 kilómetros, y Alonso había corrido cerca de 400, aunque no siempre llegó al final.",
           "400 carreras de 300 km serían 120.000 km. Quitando abandonos, algo más de 100.000.",
