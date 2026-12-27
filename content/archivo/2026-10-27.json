@@ -41,7 +41,7 @@
     {
       "id": "archivo-2026-10-27-2",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "comida",
       "tag": "Loncha a loncha",
       "title": "¿Cuántas lonchas finas salen de un jamón ibérico de bellota de 8 kg?",
@@ -50,13 +50,18 @@
       "answer": 688,
       "math": "Un jamón ibérico de bellota cortado a mano rinde aproximadamente un 43 % (La Estrella del Jamón). 8.000 g × 0,43 = 3.440 g; ÷ 5 g = 688 lonchas.",
       "referenceExpression": "8000 × 0,43 ÷ 5",
-      "assumptions": "Rendimiento orientativo de un comercio especializado: cada pieza varía. Loncha de 5 g; deshuesado y loncheado a máquina el rendimiento sube cerca del 58 %.",
+      "assumptions": "Rendimiento orientativo de un comercio especializado: cada pieza varía, y un productor de jamón de bellota da entre el 38 % y el 48 % del peso una vez loncheado. Con esa horquilla saldrían entre 608 y 768 lonchas. Loncha de 5 g.",
       "confidence": "Dato aproximado + modelo",
       "sources": [
         {
           "title": "La Estrella del Jamón · What is the yield of a jamón?",
           "url": "https://www.laestrelladeljamon.com/blog/en/what-is-the-yield-of-a-jamon/",
-          "fact": "Rendimiento aproximado del jamón ibérico de bellota (50 % ibérico) cortado a mano: 43 %; deshuesado y a máquina, 58 %."
+          "fact": "Rendimiento aproximado del jamón ibérico de bellota (50 % ibérico) cortado a mano: 43 %."
+        },
+        {
+          "title": "Cárdeno · Jamón de Bellota 100% Ibérico",
+          "url": "https://cardeno.es/producto/jamon-de-bellota-100-iberico-oferta/",
+          "fact": "Tras lonchear el jamón se aprovecha, aproximadamente, entre el 38 % y el 48 % del peso entero."
         }
       ],
       "reasoning": {
@@ -66,6 +71,25 @@
           "Del peso, más de la mitad es hueso, corteza y grasa que no se sirve. Si quedan unos 3,5 kg, a 5 g por loncha salen unas 700.",
           "Con un 43 % de rendimiento salen 688 lonchas. Si el cortador las hace de 3 g, casi 1.150."
         ]
+      },
+      "calc": {
+        "intro": "Primero lo que se aprovecha del jamón; luego, cuántas lonchas salen.",
+        "rows": [
+          {
+            "label": "Jamón entero",
+            "value": "8.000 g"
+          },
+          {
+            "label": "Parte que se aprovecha",
+            "value": "× 0,43",
+            "source": 1
+          },
+          {
+            "label": "Una loncha fina",
+            "value": "÷ 5 g"
+          }
+        ],
+        "result": "Lonchas"
       }
     },
     {

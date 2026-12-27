@@ -6,27 +6,32 @@
     {
       "id": "archivo-2026-10-18-1",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "lugares",
       "tag": "Arena para rato",
       "title": "¿Cuántas Españas cabrían en el desierto del Sáhara?",
       "detail": "Recortamos España entera, islas incluidas, y la vamos dejando caer sobre el desierto hasta llenarlo. Solo cuentan superficies: nada de encajar la costa en las dunas como un puzle.",
       "unit": "Españas",
       "answer": 18.577699250765342,
-      "math": "El Sáhara ocupa más de 9.400.000 km² (Wikipedia) y España 505.983 km² (INE, España en cifras 2019, dato de 2016). 9.400.000 ÷ 505.983 ≈ 18,6 Españas.",
+      "math": "El Sáhara ocupa unos 9.400.000 km² y España 505.983 km² (INE, España en cifras 2026). 9.400.000 ÷ 505.983 ≈ 18,6 Españas.",
       "referenceExpression": "9400000 ÷ 505983",
-      "assumptions": "El límite del Sáhara es difuso y las fuentes dan entre 9,2 y 9,4 millones de km²; usamos 9,4 millones. Con 9,2 millones saldrían unas 18,2 Españas.",
+      "assumptions": "El límite del Sáhara es difuso y las fuentes dan entre 8,6 y 9,4 millones de km²; usamos 9,4 millones. Con 8,6 millones saldrían unas 17 Españas. La superficie de España es la de 2025.",
       "confidence": "Dato documentado + división",
       "sources": [
         {
-          "title": "Wikipedia · Desierto del Sahara",
-          "url": "https://es.wikipedia.org/wiki/Desierto_del_Sahara",
-          "fact": "Superficie de más de 9.400.000 km²."
+          "title": "Live Science · The Sahara: Earth's largest hot desert",
+          "url": "https://www.livescience.com/23140-sahara-desert.html",
+          "fact": "El Sáhara cubre 9,4 millones de km², más o menos como Estados Unidos."
         },
         {
-          "title": "INE · España en cifras 2019, territorio",
-          "url": "https://www.ine.es/prodyser/espa_cifras/2019/4/",
-          "fact": "Superficie de España: 505.983 km² (dato de 2016, fuente Eurostat)."
+          "title": "Live Science · Biggest Deserts on Earth",
+          "url": "https://www.livescience.com/38592-biggest-deserts.html",
+          "fact": "Da al Sáhara 8,6 millones de km²."
+        },
+        {
+          "title": "INE · España en cifras 2026",
+          "url": "https://www.ine.es/prodyser/espa_cifras/EEC_2026_PUBLICACION_COMPLETA.pdf",
+          "fact": "Superficie de España en 2025: 505.983 km²."
         }
       ],
       "reasoning": {
@@ -34,8 +39,24 @@
         "steps": [
           "En el mapa, el Sáhara ocupa casi todo el norte de África, de un océano al mar Rojo. España, a su lado, parece una baldosa. La apuesta intuitiva suele quedarse en «unas cinco o seis».",
           "España tiene medio millón de km². Si el Sáhara anda por los 9 millones, la división da unos 18. Ya sabemos que es más de una decena.",
-          "Con 9.400.000 km² y los 505.983 km² del INE salen 18,6 Españas. El borde sur del desierto, el Sahel, es una transición gradual, así que otro autor podría dar uno o dos millones de km² de diferencia."
+          "Con 9.400.000 km² y los 505.983 km² del INE salen 18,6 Españas. El borde sur del desierto, el Sahel, es una transición gradual, así que otras fuentes le dan casi un millón de km² menos."
         ]
+      },
+      "calc": {
+        "intro": "Se divide la superficie del desierto entre la de España.",
+        "rows": [
+          {
+            "label": "Superficie del Sáhara",
+            "value": "9.400.000 km²",
+            "source": 1
+          },
+          {
+            "label": "Superficie de España",
+            "value": "÷ 505.983 km²",
+            "source": 3
+          }
+        ],
+        "result": "18,6 Españas"
       }
     },
     {

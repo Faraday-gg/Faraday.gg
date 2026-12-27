@@ -6,7 +6,7 @@
     {
       "id": "archivo-2026-09-20-1",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "dinero",
       "tag": "Oro con truco",
       "title": "¿Cuántos euros vale en metal una medalla de oro olímpica?",
@@ -14,28 +14,23 @@
       "unit": "euros",
       "answer": 1475.1622327360083,
       "math": "El 9 de noviembre de 2026 el oro cotizaba a 4.143,30 $/onza y la plata a 53,64 $/onza; con 1,1193 $/€ y 31,1035 g por onza: 119,01 €/g de oro y 1,54 €/g de plata. 6 × 119,01 + 494 × 1,54 = 714,07 + 761,09 = 1.475,16 €.",
-      "referenceExpression": "6 × 4143,30 ÷ 1,1193 ÷ 31,1035 + 494 × 53,637 ÷ 1,1193 ÷ 31,1035",
-      "assumptions": "Medalla de 500 g (las de París 2024 pesaban entre 455 y 529 g) y plata al 100%, aunque el reglamento exige como mínimo un 92,5%. Los precios de los metales cambian cada día.",
+      "referenceExpression": "6 × 4143,30 ÷ 1,1193 ÷ 31,1034768 + 494 × 53,637 ÷ 1,1193 ÷ 31,1034768",
+      "assumptions": "Medalla de 500 g (la de oro de París 2024 pesaba 529 g) y plata al 100%, aunque la de París llevaba un 92,5%. Precios del 9 de noviembre de 2026 a las 23:29 UTC; el cierre de ese día fue casi igual, con menos de un 0,4% de diferencia. Los precios de los metales cambian cada día.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Wikipedia · Olympic medal",
-          "url": "https://en.wikipedia.org/wiki/Olympic_medal",
-          "fact": "La medalla de oro se compone al menos en un 92,5% de plata, chapada con 6 gramos de oro."
+          "title": "Kitco · Paris Olympics gold medals contain only six grams of gold",
+          "url": "https://www.kitco.com/news/article/2024-07-26/paris-olympics-gold-medals-contain-only-six-grams-gold",
+          "fact": "La medalla de oro lleva solo 6 gramos de oro. La de París 2024 pesaba 529 g, con un 92,5% de plata."
         },
         {
-          "title": "Gold API · precio del oro (XAU)",
-          "url": "https://api.gold-api.com/price/XAU",
-          "fact": "Oro: 4.143,30 $/onza troy (9 de noviembre de 2026, 23:29 UTC)."
+          "title": "MetalCharts · Metals Market Report, November 9, 2026",
+          "url": "https://metalcharts.org/market-report/2026-11-09",
+          "fact": "El 9 de noviembre de 2026 el oro cerró a 4.140,69 $/onza y la plata a 53,44 $/onza."
         },
         {
-          "title": "Gold API · precio de la plata (XAG)",
-          "url": "https://api.gold-api.com/price/XAG",
-          "fact": "Plata: 53,64 $/onza troy (9 de noviembre de 2026, 23:29 UTC)."
-        },
-        {
-          "title": "Banco Central Europeo · tipos de cambio de referencia",
-          "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+          "title": "Banco Central Europeo · Tipo de cambio del dólar, 9 de noviembre de 2026",
+          "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2026-11-09&endPeriod=2026-11-09&format=csvdata",
           "fact": "9 de noviembre de 2026: 1 € = 1,1193 $."
         }
       ],
@@ -46,12 +41,26 @@
           "Si el oro va a unos 120 €/g, 6 g son unos 700 €. Casi 500 g de plata a 1,5 €/g suman otros 750 €. Total: unos 1.450 €.",
           "Con los precios del 9-11-2026 salen 1.475,16 €. Con plata al 92,5% el valor baja unos 57 €; el valor sentimental y de subasta es otra historia."
         ]
+      },
+      "calc": {
+        "intro": "Se valora cada metal por separado y se suma.",
+        "rows": [
+          {
+            "label": "Oro: 6 g a 119,01 €/g",
+            "value": "714,07 €"
+          },
+          {
+            "label": "Plata: 494 g a 1,54 €/g",
+            "value": "+ 761,09 €"
+          }
+        ],
+        "result": "Euros en metal"
       }
     },
     {
       "id": "archivo-2026-09-20-2",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "deportes",
       "tag": "Vuelta de balón",
       "title": "¿Cuántos balones de fútbol en fila darían la vuelta a una pista de atletismo olímpica?",
@@ -77,10 +86,30 @@
       "reasoning": {
         "heading": "Diámetro del balón, longitud de la vuelta",
         "steps": [
-          "Un balón de fútbol mide poco más de dos palmos de ancho: unos 20-25 cm.",
+          "Un balón de fútbol mide poco más de un palmo de ancho: unos 20-25 cm.",
           "Cuatro o cinco balones por metro; en 400 m caben entre 1.600 y 2.000.",
           "Con 69 cm de circunferencia, cada balón mide 21,96 cm y salen 1.821,2 balones para cerrar la vuelta."
         ]
+      },
+      "calc": {
+        "intro": "Sacamos cuántos balones caben en 400 m. Dividir entre el diámetro es dividir entre el contorno y multiplicar por π.",
+        "rows": [
+          {
+            "label": "Longitud de la calle 1",
+            "value": "400 m",
+            "source": 2
+          },
+          {
+            "label": "Contorno de un balón",
+            "value": "÷ 0,69 m",
+            "assumed": true
+          },
+          {
+            "label": "Número π",
+            "value": "× 3,14159"
+          }
+        ],
+        "result": "Balones en fila"
       }
     },
     {

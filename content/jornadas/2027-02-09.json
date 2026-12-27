@@ -55,33 +55,38 @@
       }
     },
     {
-      "id": "jornada-2027-02-09-2",
+      "id": "jornada-2027-02-09-2-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "cultura",
       "ambito": "mundial",
       "tag": "Manos a la obra",
       "title": "¿Cada cuántos días terminaba un cuadro al óleo Vincent van Gogh?",
-      "detail": "Empezó a pintar tarde, casi a los 30 años, y murió a los 37. En ese rato hizo unos 860 óleos y casi no vendió ninguno.",
+      "detail": "Empezó a pintar tarde, casi a los 30 años, y murió a los 37. En ese rato hizo unos 1.000 óleos y casi no vendió ninguno.",
       "unit": "días",
-      "answer": 4.244186046511628,
-      "math": "Diez años son 3.650 días. Entre 860 óleos: uno cada 4,2 días.",
-      "referenceExpression": "10 × 365 ÷ 860",
-      "assumptions": "Contamos toda su década de artista. No incluimos dibujos ni acuarelas: con ellos pasan de 2.000 obras.",
+      "answer": 3.65,
+      "math": "Diez años son 3.650 días. Entre 1.000 óleos: uno cada 3,65 días.",
+      "referenceExpression": "10 × 365 ÷ 1000",
+      "assumptions": "Contamos toda su década de artista y todos los cuadros que se calcula que pintó, según un estudio de 2026. Hoy se conservan 840. No incluimos dibujos ni acuarelas.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
+          "title": "The Art Newspaper · Why did Van Gogh sign his paintings simply as ‘Vincent’?",
+          "url": "https://theartnewspaper.com/2026/05/22/why-did-van-gogh-sign-his-paintings-as-vincent",
+          "fact": "Van Gogh pintó unos 1.000 cuadros, de los que se conservan 840, según el estudio de Julia Engelmayer que publicó el Museo Van Gogh."
+        },
+        {
           "title": "Wikipedia · Vincent van Gogh",
           "url": "https://en.wikipedia.org/wiki/Vincent_van_Gogh",
-          "fact": "En poco más de una década creó unas 2.100 obras, entre ellas unos 860 óleos."
+          "fact": "Creó toda su obra en poco más de una década."
         }
       ],
       "reasoning": {
-        "heading": "Más de uno por semana",
+        "heading": "Casi dos por semana",
         "steps": [
-          "860 cuadros en diez años son 86 al año.",
-          "Un año tiene 52 semanas, así que tocan a más de uno y medio por semana.",
-          "Uno cada 4,2 días. En los últimos meses iba a casi un cuadro diario. El óleo ni se había secado."
+          "1.000 cuadros en diez años son 100 al año.",
+          "Un año tiene 52 semanas, así que tocan a casi dos por semana.",
+          "Uno cada 3,65 días. En los últimos meses iba a casi un cuadro diario. El óleo ni se había secado."
         ]
       },
       "calc": {
@@ -90,7 +95,7 @@
           {
             "label": "Años pintando",
             "value": "10",
-            "source": 1
+            "source": 2
           },
           {
             "label": "Días por año",
@@ -98,7 +103,7 @@
           },
           {
             "label": "Óleos",
-            "value": "÷ 860",
+            "value": "÷ 1.000",
             "source": 1
           }
         ],
@@ -108,7 +113,7 @@
     {
       "id": "jornada-2027-02-09-3",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "lugares",
       "ambito": "espana",
       "tag": "El toro de la colina",
@@ -140,7 +145,7 @@
         "steps": [
           "Un toro de lidia te llega más o menos por el pecho. Mejor no comprobarlo.",
           "La silueta tiene la altura de un edificio de cinco plantas.",
-          "Es 9,3 veces más alta. Aguanta vientos muy fuertes, y no embiste: por eso es tan querida."
+          "Es 9,3 veces más alta. Y no embiste: por eso es tan querida."
         ]
       },
       "calc": {

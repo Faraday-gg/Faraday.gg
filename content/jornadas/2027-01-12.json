@@ -6,23 +6,28 @@
     {
       "id": "jornada-2027-01-12-1",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "naturaleza",
       "ambito": "latam",
       "tag": "Noche sin linterna",
-      "title": "¿Cuántos relámpagos caen en una sola noche de tormenta sobre el Catatumbo, en Venezuela?",
-      "detail": "Donde este río llega al lago de Maracaibo hay tormenta casi la mitad de las noches del año. Los marinos lo usaban como faro.",
+      "title": "¿Cuántos relámpagos se ven en una sola noche de tormenta sobre el Catatumbo, en Venezuela?",
+      "detail": "Donde este río llega al lago de Maracaibo hay tormenta unas 300 noches al año. Los marinos lo usaban como faro.",
       "unit": "relámpagos",
       "answer": 15120,
       "math": "De 16 a 40 relámpagos por minuto, unos 28 de media, durante 9 horas: 28 × 60 × 9 = 15.120.",
       "referenceExpression": "28 × 60 × 9",
-      "assumptions": "Usamos el centro del rango. Hay noches más tranquilas y temporadas en las que la tormenta casi desaparece.",
+      "assumptions": "Usamos el centro del rango y contamos la noche entera, de siete de la tarde a cuatro de la madrugada. Hay noches más tranquilas y temporadas en las que la tormenta casi desaparece.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "Wikipedia · Catatumbo lightning",
-          "url": "https://en.wikipedia.org/wiki/Catatumbo_lightning",
-          "fact": "El fenómeno dura unas nueve horas por noche, con entre 16 y 40 relámpagos por minuto."
+          "title": "Universidad del Zulia · Modelo electroatmosférico del relámpago sobre el río Catatumbo",
+          "url": "https://produccioncientifica.luz.edu.ve/index.php/ciencia/article/download/9042/9032",
+          "fact": "Hay entre 16 y 40 descargas por minuto, y el fenómeno se ve entre las 19 y las 4 horas."
+        },
+        {
+          "title": "Bulletin of the American Meteorological Society · Where Are the Lightning Hotspots on Earth?",
+          "url": "https://journals.ametsoc.org/view/journals/bams/97/11/bams-d-14-00193.1.xml",
+          "fact": "Sobre el lago de Maracaibo se forman tormentas nocturnas 297 días al año de media."
         }
       ],
       "image": {
@@ -65,12 +70,12 @@
     {
       "id": "jornada-2027-01-12-2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "cultura",
       "ambito": "latam",
       "tag": "Una sala de Babel",
       "title": "Leyendo un libro por semana, ¿cuántos años tardarías en terminar una sola sala de la biblioteca de Babel de Borges?",
-      "detail": "En el cuento del escritor argentino hay salas infinitas. Cada una tiene cuatro muros con cinco anaqueles de 32 libros. Casi ninguno se entiende.",
+      "detail": "En el cuento del escritor argentino hay un número indefinido de salas, tal vez infinito. Cada una tiene cuatro muros con cinco anaqueles de 32 libros. Casi ninguno se entiende.",
       "unit": "años",
       "answer": 12.307692307692308,
       "math": "4 muros × 5 anaqueles × 32 libros = 640 libros. A 52 por año: 12,3 años.",
@@ -122,7 +127,7 @@
     {
       "id": "jornada-2027-01-12-3",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "historia",
       "ambito": "latam",
       "tag": "Universidad con solera",
@@ -136,9 +141,9 @@
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "Wikipedia · Tenochtitlan",
-          "url": "https://en.wikipedia.org/wiki/Tenochtitlan",
-          "fact": "La ciudad se fundó hacia el 13 de marzo de 1325."
+          "title": "INAH · Boletín 316 de 2025",
+          "url": "https://www.inah.gob.mx/images/boletines/2025/316/Boletin%20316.pdf",
+          "fact": "Sitúa la fundación de México-Tenochtitlan en el año 2 Casa, 1325 de nuestra era."
         },
         {
           "title": "Wikipedia · University of Oxford",
@@ -151,7 +156,7 @@
         "steps": [
           "Tenochtitlan, la capital azteca, es de comienzos del siglo XIV: la Edad Media en Europa.",
           "Oxford es de finales del siglo XI, así que la diferencia tiene que ser de unos dos siglos.",
-          "229 años exactos. Cuando el águila se posó en el nopal, en Inglaterra ya había alumnos copiando en los exámenes."
+          "Salen 229 años. Cuando el águila se posó en el nopal, en Inglaterra ya había alumnos copiando en los exámenes."
         ]
       },
       "calc": {

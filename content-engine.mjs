@@ -36,14 +36,20 @@ const model = {
     assumptions: 'Los 50 m de ancho uniforme son un supuesto. La arena expuesta varía con el tramo y la marea.',
     rows: [{label:'Longitud de la playa',value:'3.100 m',source:1},{label:'Anchura de la franja',value:'× 50 m',assumed:true},{label:'Área estimada',value:'= 155.000 m²'}]
   },
-  1: {explanation:'La NASA toma como referencia 419.725 kg para la estación. La masa depende de su configuración y de los vehículos acoplados.'},
+  1: {
+    explanation:'La NASA da 419.725 kg para la estación. La cifra real varía según las naves que tenga acopladas.',
+    sources:[
+      {title:'NASA · Space Station Facts and Figures',url:'https://www.nasa.gov/international-space-station/space-station-facts-and-figures/',fact:'Masa: 419.725 kg.'},
+      {title:'NASA · International Space Station',url:'https://www.nasa.gov/reference/international-space-station/',fact:'Las cifras reales varían según llegan y se van las naves de carga.'}
+    ]
+  },
   2: {
     explanation:'El Museo Reina Sofía publica las medidas del lienzo. Multiplicamos 3,493 m por 7,766 m para obtener su superficie de unos 27,13 m².',
     rows:[{label:'Altura del lienzo',value:'3,493 m',source:1},{label:'Anchura del lienzo',value:'× 7,766 m',source:1}]
   },
   4: {explanation:'El Centro Nacional de Información Geográfica sitúa la cima a 3.715 m sobre el nivel del mar. Comparamos ese desnivel con una fila vertical.'},
   5: {
-    explanation:'LALIGA da 105 × 68 m para el terreno de juego. Su superficie rectangular es de 7.140 m².',
+    explanation:'LALIGA da 105 × 68 m para el terreno de juego. Son 7.140 m², sin contar el césped de fuera de las líneas.',
     rows:[{label:'Largo del campo',value:'105 m',source:1},{label:'Ancho del campo',value:'× 68 m',source:1}]
   },
   7: {
@@ -60,7 +66,7 @@ const model = {
     rows:[{label:'Distancia lunar de referencia',value:'384.400 km',source:1},{label:'Metros por kilómetro',value:'× 1.000 m/km'}]
   },
   10: {
-    explanation:'El certificado EASA suma 324.339 litros utilizables, incluidos los sistemas. La plantilla redondea a 320.000 L.',
+    explanation:'El certificado EASA suma 324.339 litros utilizables, incluidos los sistemas. Redondeamos a 320.000 L.',
     sources:[{title:'EASA · Certificado de tipo del Airbus A380, § 3.3',url:'https://www.easa.europa.eu/en/downloads/7309/en',fact:'El A380-841 y el A380-842 tienen 324.339 litros de combustible utilizable contando los sistemas.'}],
     rows:[{label:'Capacidad utilizable redondeada',value:'≈ 320.000 L',source:1}]
   },

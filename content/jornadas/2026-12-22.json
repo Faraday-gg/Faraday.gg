@@ -62,23 +62,23 @@
     {
       "id": "jornada-2026-12-22-2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "lugares",
       "ambito": "mundial",
       "tag": "Bombilla a bombilla",
       "title": "Enroscando una bombilla cada 10 segundos, ¿cuántas horas tardarías en poner todas las luces del árbol del Rockefeller Center?",
-      "detail": "El árbol más famoso de Nueva York se enciende cada diciembre junto a la pista de hielo. Tienes escalera, pero estás solo.",
+      "detail": "El árbol más famoso de Nueva York se enciende cada Navidad junto a la pista de hielo. Tienes escalera, pero estás solo.",
       "unit": "horas",
       "answer": 138.88888888888889,
       "math": "El árbol lleva unas 50.000 luces. A 10 segundos cada una son 500.000 segundos: unas 139 horas.",
       "referenceExpression": "50000 × 10 ÷ 3600",
-      "assumptions": "El ritmo es un supuesto del juego. En la realidad las luces vienen ya montadas en cables y las coloca un equipo.",
+      "assumptions": "El ritmo es un supuesto. En la realidad las luces vienen ya montadas en cables y las coloca un equipo.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Wikipedia · Rockefeller Center Christmas Tree",
-          "url": "https://en.wikipedia.org/wiki/Rockefeller_Center_Christmas_Tree",
-          "fact": "El árbol se decora con unas 50.000 luces LED de colores y una estrella de cristal."
+          "title": "New York City Tourism · Rockefeller Christmas Tree 2026",
+          "url": "https://www.nyctourism.com/articles/mind-blowing-facts-about-the-rockefeller-center-christmas-tree",
+          "fact": "El árbol de 2026 mide 76 pies, unos 23 metros, y lleva más de 50.000 luces."
         }
       ],
       "image": {
@@ -90,7 +90,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
       },
       "reasoning": {
-        "heading": "Un árbol de 25 metros en tus manos",
+        "heading": "Un árbol de 23 metros en tus manos",
         "steps": [
           "Un árbol de casa lleva unas 200 luces. El del Rockefeller mide más de 20 metros y necesita miles.",
           "A 10 segundos por bombilla pones 360 en una hora. Para 50.000 harán falta más de cien horas.",
@@ -121,7 +121,7 @@
     {
       "id": "jornada-2026-12-22-3",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "hogar",
       "ambito": "mundial",
       "tag": "Cinco minutitos más",
@@ -136,7 +136,7 @@
       "sources": [
         {
           "title": "Mass General Brigham · Don't hit snooze",
-          "url": "https://www.massgeneralbrigham.org/en/about/newsroom/press-releases/dont-hit-snooze-on-new-research-about-waking-up-each-morning",
+          "url": "https://news.massgeneralbrigham.org/en/dont-hit-snooze-on-new-research-about-waking-up-each-morning",
           "fact": "Más de la mitad de los registros acababan posponiendo la alarma, con una media de 11 minutos al día."
         }
       ],

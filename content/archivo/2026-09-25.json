@@ -102,22 +102,27 @@
     {
       "id": "archivo-2026-09-25-3",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "comida",
       "tag": "Caramelo kilométrico",
-      "title": "¿Cuántos kilómetros mediría en fila la producción récord de Chupa Chups en un solo día?",
-      "detail": "El caramelo con palo inventado en Barcelona, puesto en fila punta con punta. Cada Chupa Chups mide 11 cm de largo con su palo.",
+      "title": "¿Cuántos kilómetros medirían en fila los Chupa Chups que la marca fabricó en su día de récord de 2006?",
+      "detail": "El caramelo con palo que ideó Enric Bernat, puesto en fila punta con punta. Usamos la cifra que publica la propia marca. Cada Chupa Chups mide 11 cm de largo con su palo.",
       "unit": "km",
       "answer": 331.71434999999997,
-      "math": "En 2006 Chupa Chups batió el récord de producción en un día con 3.015.585 unidades. A 11 cm cada una: 3.015.585 × 0,11 = 331.714 m, unos 331,7 km.",
+      "math": "Chupa Chups cuenta que en 2006 logró un récord de producción al fabricar 3.015.585 unidades en un solo día. A 11 cm cada una: 3.015.585 × 0,11 = 331.714 m, unos 331,7 km.",
       "referenceExpression": "3015585 × 0,11 ÷ 1000",
-      "assumptions": "Longitud de 11 cm por caramelo, supuesto del modelo. Es la producción récord de un día, no la media.",
+      "assumptions": "Longitud de 11 cm por caramelo, supuesto del modelo. El récord lo cuenta la propia marca, que no aclara en qué fábrica se logró. No es el total diario de todas sus fábricas.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
           "title": "Chupa Chups · Historia",
           "url": "https://www.chupachups.es/historia",
-          "fact": "En 2006 la marca batió el récord mundial de producción en un solo día, con 3.015.585 Chupa Chups."
+          "fact": "La marca dice que en 2006 consiguió el récord mundial de producción al fabricar 3.015.585 Chupa Chups en un solo día. Atribuye la idea del caramelo a Enric Bernat."
+        },
+        {
+          "title": "FundingUniverse · History of Chupa Chups S.A.",
+          "url": "https://www.fundinguniverse.com/company-histories/chupa-chups-sa-history/",
+          "fact": "La empresa celebró su caramelo 10.000 millones hacia 1980 y el 40.000 millones a finales de los noventa."
         }
       ],
       "reasoning": {
@@ -127,6 +132,26 @@
           "Tres millones de caramelos por 0,11 m son unos 330.000 m: 330 km.",
           "Con 3.015.585 unidades salen 331,7 km, más o menos la distancia de Madrid a Valencia por carretera."
         ]
+      },
+      "calc": {
+        "intro": "Multiplicamos las unidades por el largo de cada caramelo y pasamos a kilómetros.",
+        "rows": [
+          {
+            "label": "Unidades fabricadas en el día del récord",
+            "value": "3.015.585 unidades",
+            "source": 1
+          },
+          {
+            "label": "Largo con el palo",
+            "value": "× 0,11 m",
+            "assumed": true
+          },
+          {
+            "label": "Metros por kilómetro",
+            "value": "÷ 1.000"
+          }
+        ],
+        "result": "Kilómetros"
       }
     }
   ]

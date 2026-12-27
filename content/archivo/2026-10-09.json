@@ -46,7 +46,7 @@
     {
       "id": "archivo-2026-10-09-2",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "transporte",
       "tag": "Subida exprés",
       "title": "¿A cuántos pisos por segundo sube el ascensor más rápido del mundo?",
@@ -74,8 +74,24 @@
         "steps": [
           "Un ascensor normal sube a uno o dos metros por segundo. El más rápido del mundo va como un coche por autovía, a unos 75 km/h.",
           "75 km/h son unos 20 m/s. Entre 3 m por piso, casi 7 pisos por segundo.",
-          "Con 21 m/s salen 7 pisos por segundo exactos: en lo que tardas en decir «buenos días» ya has subido una docena de plantas."
+          "Con 21 m/s salen 7 pisos por segundo exactos: en el segundo que tardas en decir «buenos días» con calma ya has subido siete plantas."
         ]
+      },
+      "calc": {
+        "intro": "Pasamos los metros por segundo a pisos.",
+        "rows": [
+          {
+            "label": "Velocidad máxima",
+            "value": "21 m/s",
+            "source": 1
+          },
+          {
+            "label": "Altura de cada piso",
+            "value": "÷ 3 m",
+            "assumed": true
+          }
+        ],
+        "result": "Pisos por segundo"
       }
     },
     {

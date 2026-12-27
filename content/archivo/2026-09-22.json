@@ -35,28 +35,28 @@
     },
     {
       "id": "archivo-2026-09-22-2",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "cultura",
       "tag": "Techo de Giocondas",
       "title": "¿Cuántos cuadros de La Gioconda harían falta para cubrir el techo de la Capilla Sixtina?",
       "detail": "Giocondas de tamaño real, una junto a otra sin dejar huecos, sobre la planta de la capilla como si el techo fuera plano. Miguel Ángel no tendría que pintar nada; Leonardo, unas cuantas.",
       "unit": "Giocondas",
-      "answer": 1342.9552,
-      "math": "La capilla mide 40,9 × 13,4 m: 548,06 m². La Gioconda mide 77 × 53 cm: 0,4081 m². 548,06 ÷ 0,4081 = 1.343,0 Giocondas.",
-      "referenceExpression": "40,9 × 13,4 ÷ (0,77 × 0,53)",
-      "assumptions": "Se toma la planta de la nave; la bóveda es curva y su superficie real es mayor, así que harían falta más cuadros. Wikipedia da 40,9 m en la ficha y unos 35 m en el texto.",
+      "answer": 1271.4318059604334,
+      "math": "La capilla mide 40,23 × 13,40 m: 539,08 m². La Gioconda mide 79,4 × 53,4 cm: 0,424 m². 539,08 ÷ 0,424 son unas 1.271 Giocondas.",
+      "referenceExpression": "40,23 × 13,40 ÷ (0,794 × 0,534)",
+      "assumptions": "Se toma la planta de la capilla; la bóveda es curva y su superficie real es mayor, así que harían falta más cuadros. La Gioconda se cuenta sin marco. Son las medidas que publican el Vaticano y el Louvre.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Wikipedia · Sistine Chapel",
-          "url": "https://en.wikipedia.org/wiki/Sistine_Chapel",
-          "fact": "Longitud de 40,9 m y anchura de la nave de 13,4 m (ficha del artículo)."
+          "title": "Santa Sede · Cappella Sistina",
+          "url": "https://www.vatican.va/content/vatican/it/ra/cappella-sistina.html",
+          "fact": "La Capilla Sixtina mide 40,23 m de largo y 13,40 m de ancho."
         },
         {
-          "title": "Wikipedia · Mona Lisa",
-          "url": "https://en.wikipedia.org/wiki/Mona_Lisa",
-          "fact": "La Gioconda mide 77 × 53 cm."
+          "title": "Museo del Louvre · La Joconde",
+          "url": "https://collections.louvre.fr/en/ark:/53355/cl010062370",
+          "fact": "La Gioconda mide 0,794 m de alto y 0,534 m de ancho, sin marco."
         }
       ],
       "image": {
@@ -72,29 +72,55 @@
         "steps": [
           "La Gioconda es pequeña: menos de un metro de alto, unos 0,4 m². El techo de la Sixtina es el de una iglesia de 40 m de largo.",
           "40 × 13 m son unos 520 m²; entre 0,4 m² salen unas 1.300 Giocondas.",
-          "Con 40,9 × 13,4 m y 77 × 53 cm salen 1.343,0. Con la curvatura de la bóveda serían bastantes más."
+          "Con 40,23 × 13,40 m y 79,4 × 53,4 cm salen 1.271. Con la curvatura de la bóveda serían bastantes más."
         ]
+      },
+      "calc": {
+        "intro": "Dividimos la superficie del techo entre la del cuadro.",
+        "rows": [
+          {
+            "label": "Largo de la capilla",
+            "value": "40,23 m",
+            "source": 1
+          },
+          {
+            "label": "Ancho de la capilla",
+            "value": "× 13,40 m",
+            "source": 1
+          },
+          {
+            "label": "Alto del cuadro",
+            "value": "÷ 0,794 m",
+            "source": 2
+          },
+          {
+            "label": "Ancho del cuadro",
+            "value": "÷ 0,534 m",
+            "source": 2
+          }
+        ],
+        "result": "Giocondas en el techo"
       }
     },
     {
       "id": "archivo-2026-09-22-3",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "comida",
       "tag": "Lluvia amarilla",
       "title": "¿Cuántos plátanos se cosechan en el mundo cada segundo?",
       "detail": "Toda la cosecha mundial de plátanos de postre de un año, sin contar los plátanos macho para cocinar. Supón que cada plátano pesa 180 g con piel y que se recogen al mismo ritmo día y noche.",
       "unit": "plátanos/s",
-      "answer": 23799.9605,
-      "math": "En 2022 se produjeron 135,1 millones de toneladas de plátanos. Son 135,1 billones de gramos; entre 180 g por plátano, 750.556 millones de plátanos. Entre los 31.536.000 segundos del año: 23.800 plátanos por segundo.",
-      "referenceExpression": "135100000 × 1000000 ÷ 180 ÷ (365 × 86400)",
-      "assumptions": "Usamos 180 g por plátano con piel como supuesto del juego. Los 118 g del USDA son comestibles; dividir el peso de cosecha por esa porción mezclaría magnitudes distintas. El resultado es una media anual, no una tasa real de recolección continua.",
+      "answer": 24559.88218050623,
+      "math": "En 2024 se produjeron 139,4 millones de toneladas de plátanos. Son 139,4 billones de gramos; entre 180 g por plátano, 774.520 millones de plátanos. Entre los 31.536.000 segundos del año: 24.560 plátanos por segundo.",
+      "referenceExpression": "139413680 × 1000000 ÷ 180 ÷ (365 × 86400)",
+      "assumptions": "La cosecha es la de 2024, la última que había publicado la FAO en diciembre de 2026. Usamos 180 g por plátano con piel como supuesto. Los 118 g del USDA son comestibles; dividir el peso de cosecha por esa porción mezclaría magnitudes distintas. El resultado es una media anual, no una tasa real de recolección continua.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Wikipedia · Banana",
-          "url": "https://en.wikipedia.org/wiki/Banana",
-          "fact": "En 2022 la producción mundial fue de 179 millones de toneladas: 135,1 millones de plátanos y 44,2 millones de plátanos macho (FAOSTAT)."
+          "title": "Our World in Data, con datos de la FAO · Banana production",
+          "url": "https://ourworldindata.org/grapher/banana-production?tab=line&country=~OWID_WRL",
+          "fact": "En 2024 se produjeron en el mundo 139.413.680 toneladas de plátanos de postre, sin contar los plátanos macho."
         },
         {
           "title": "USDA Agricultural Research Service · Pesos de porciones de fruta",
@@ -106,16 +132,16 @@
         "heading": "La cosecha se pesa con cáscara",
         "steps": [
           "El dato de producción es un peso de frutos cosechados. La cifra del USDA de 118 g corresponde a la porción comestible de una pieza mediana, de modo que no podemos usarla directamente.",
-          "Suponemos 180 g para la pieza entera. Con esa hipótesis, de cada kilo salen unas 5,6 piezas. Multiplicamos por 135.100 millones de kg en el año y dividimos por sus segundos.",
-          "Si la pieza entera pesara 200 g, saldrían unas 21.400 por segundo. La masa de cada fruto pesa más en la estimación que usar 365 o 365,25 días."
+          "Suponemos 180 g para la pieza entera. Con esa hipótesis, de cada kilo salen unas 5,6 piezas. Multiplicamos por 139.414 millones de kg en el año y dividimos por sus segundos.",
+          "Si la pieza entera pesara 200 g, saldrían unas 22.100 por segundo. La masa de cada fruto pesa más en la estimación que usar 365 o 365,25 días."
         ]
       },
       "calc": {
         "intro": "Convertimos el peso anual de cosecha en piezas enteras y luego en una media por segundo.",
         "rows": [
           {
-            "label": "Cosecha mundial en 2022",
-            "value": "135.100.000 t",
+            "label": "Cosecha mundial en 2024",
+            "value": "139.413.680 t",
             "source": 1
           },
           {
@@ -129,7 +155,7 @@
           },
           {
             "label": "Segundos del año",
-            "value": "÷ (365 × 86.400)"
+            "value": "÷ 31.536.000 s"
           }
         ],
         "result": "Plátanos por segundo"

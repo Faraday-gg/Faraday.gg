@@ -6,7 +6,7 @@
     {
       "id": "archivo-2026-10-04-1",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "hogar",
       "tag": "Fregona incansable",
       "title": "¿Cuántas pistas de tenis friega una fregona a lo largo de su vida útil?",
@@ -27,6 +27,11 @@
           "title": "Wikipedia · Tennis court",
           "url": "https://en.wikipedia.org/wiki/Tennis_court",
           "fact": "La pista mide 23,77 m de largo y 10,97 m de ancho para dobles."
+        },
+        {
+          "title": "Roland-Garros · 2021 : le stade Roland-Garros métamorphosé",
+          "url": "https://www.rolandgarros.com/fr-fr/article/edition-2021-stade-metamorphose-nouveautes-statues-courts-evenements-boutique",
+          "fact": "Tras la reforma terminada en 2021, el estadio tiene 18 pistas en total."
         }
       ],
       "reasoning": {
@@ -34,8 +39,34 @@
         "steps": [
           "Una fregona vive medio año y friega un piso normal varias veces por semana: miles de metros cuadrados en total.",
           "60 m² × 3 veces × 26 semanas ≈ 5.000 m². Una pista de tenis tiene unos 250 m²: unas 20 pistas.",
-          "Con 4.680 m² y pistas de 260,76 m² salen casi 18 pistas: medio Roland Garros fregado sin que nadie te aplauda."
+          "Con 4.680 m² y pistas de 260,76 m² salen casi 18 pistas: casi todo Roland Garros fregado sin que nadie te aplauda."
         ]
+      },
+      "calc": {
+        "intro": "Sumamos los metros fregados en seis meses y los dividimos entre una pista de dobles.",
+        "rows": [
+          {
+            "label": "Suelo del piso",
+            "value": "60 m²",
+            "assumed": true
+          },
+          {
+            "label": "Fregados por semana",
+            "value": "× 3",
+            "assumed": true
+          },
+          {
+            "label": "Semanas hasta cambiar el mocho",
+            "value": "× 26",
+            "source": 1
+          },
+          {
+            "label": "Superficie de una pista de dobles",
+            "value": "÷ 260,76 m²",
+            "source": 2
+          }
+        ],
+        "result": "Pistas de tenis"
       }
     },
     {

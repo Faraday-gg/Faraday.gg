@@ -51,22 +51,27 @@
     {
       "id": "archivo-2026-08-13-2",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "lugares",
       "tag": "Sombrilla con vistas",
       "title": "¿Cuántas sombrillas cabrían en la arena de la playa de Copacabana?",
       "detail": "Llena de sombrillas toda la arena de Copacabana, en Río de Janeiro, dejando 9 m² para cada una (sombrilla, toallas y un hueco para la caipiriña).",
       "unit": "sombrillas",
       "answer": 29972.222222222223,
-      "math": "La playa tiene unos 4,15 km de paseo y una franja de arena de 30 a 100 m. Con un ancho medio de 65 m: 4.150 × 65 ≈ 269.750 m². Entre 9 m² por sombrilla, unas 29.972 sombrillas.",
+      "math": "La playa tiene unos 4,15 km de paseo y una franja de arena de 30 a 100 m. Si suponemos 65 m de ancho: 4.150 × 65 ≈ 269.750 m². Entre 9 m² por sombrilla, unas 29.972 sombrillas.",
       "referenceExpression": "4150 × 65 ÷ 9",
-      "assumptions": "Tomamos el punto medio del ancho de la arena (65 m) y 9 m² por sombrilla, un cuadrado de 3 × 3 m. Las fuentes dan entre 4,15 y 4,5 km de largo, y el ancho cambia con la marea y la temporada.",
+      "assumptions": "Los 65 m de ancho son un supuesto: el punto medio entre 30 y 100 m, no una media medida. Como comprobación, el contorno de la playa en OpenStreetMap, sin contar Leme, encierra unos 274.000 m², casi lo mismo. Reservamos 9 m² por sombrilla, un cuadrado de 3 × 3 m. El ancho cambia con la marea y la temporada.",
       "confidence": "Dato documentado + geometría",
       "sources": [
         {
           "title": "Wikipedia (portugués) · Praia de Copacabana",
           "url": "https://pt.wikipedia.org/wiki/Praia_de_Copacabana",
           "fact": "Extensión del paseo marítimo: 4,15 km; franja de arena de 30 a 100 m de ancho."
+        },
+        {
+          "title": "OpenStreetMap · Contorno de la Praia de Copacabana",
+          "url": "https://nominatim.openstreetmap.org/search?q=Praia+de+Copacabana,Rio+de+Janeiro&format=json&polygon_geojson=1&limit=5",
+          "fact": "Da las coordenadas del contorno de la arena de Copacabana. El área que encierran la hemos calculado nosotros."
         }
       ],
       "reasoning": {
@@ -74,23 +79,44 @@
         "steps": [
           "Copacabana es una media luna de unos 4 km. Si tuviera 50 m de ancho, serían 200.000 m² de arena.",
           "Con 9 m² por sombrilla, 200.000 m² dan unas 22.000. Con algo más de ancho, la respuesta ronda las decenas de miles.",
-          "Con 4,15 km de largo y 65 m de ancho medio salen 269.750 m² y 29.972 sombrillas: casi 30.000 bajo el sol de Río."
+          "Con 4,15 km de largo y un ancho supuesto de 65 m salen 269.750 m² y 29.972 sombrillas: casi 30.000 bajo el sol de Río."
         ]
+      },
+      "calc": {
+        "intro": "Tratamos la playa como un rectángulo de arena y lo repartimos en parcelas.",
+        "rows": [
+          {
+            "label": "Largo de la playa",
+            "value": "4.150 m",
+            "source": 1
+          },
+          {
+            "label": "Ancho de la arena",
+            "value": "× 65 m",
+            "assumed": true
+          },
+          {
+            "label": "Espacio por sombrilla",
+            "value": "÷ 9 m²",
+            "assumed": true
+          }
+        ],
+        "result": "Sombrillas"
       }
     },
     {
       "id": "archivo-2026-08-13-3",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "historia",
       "tag": "Vecina del futuro",
       "title": "¿Cuántos años separan la construcción de la Gran Pirámide del reinado de Cleopatra?",
       "detail": "Mide desde la fecha de construcción de referencia de la Gran Pirámide hasta el inicio del reinado de Cleopatra VII. Las dos son «Antiguo Egipto», pero no eran vecinas.",
       "unit": "años",
       "answer": 2549,
-      "math": "La Gran Pirámide se construyó hacia el 2600 a. C. y Cleopatra VII empezó a reinar en el 51 a. C. 2.600 − 51 = 2.549 años.",
+      "math": "La Gran Pirámide se empezó a construir hacia el 2600 a. C. y Cleopatra VII empezó a reinar en el 51 a. C. 2.600 − 51 = 2.549 años.",
       "referenceExpression": "2600 − 51",
-      "assumptions": "Usamos fechas centrales: la construcción tiene incertidumbre de décadas (la datación por radiocarbono da entre 2620 y 2484 a. C.) y Cleopatra reinó del 51 al 30 a. C.",
+      "assumptions": "Contamos desde que empezó la obra, que duró unas décadas. La fecha es aproximada: la datación por radiocarbono da entre 2620 y 2484 a. C. Cleopatra reinó del 51 al 30 a. C.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
@@ -111,6 +137,22 @@
           "Pirámide hacia el 2600 a. C., Cleopatra a mediados del siglo I a. C.: restando, unos 2.550 años.",
           "Con 2600 y 51 a. C., la diferencia es de 2.549 años. Cleopatra vivió más cerca de nuestro tiempo (unos 2.076 años) que de la construcción de la Gran Pirámide."
         ]
+      },
+      "calc": {
+        "intro": "Restamos las dos fechas antes de Cristo.",
+        "rows": [
+          {
+            "label": "Empieza la Gran Pirámide",
+            "value": "2600 a. C.",
+            "source": 1
+          },
+          {
+            "label": "Empieza a reinar Cleopatra",
+            "value": "− 51 a. C.",
+            "source": 2
+          }
+        ],
+        "result": "Años de diferencia"
       }
     }
   ]

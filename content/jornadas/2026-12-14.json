@@ -5,29 +5,29 @@
   "questions": [
     {
       "id": "jornada-2026-12-14-1",
-      "revision": 1,
-      "verifiedAt": "2026-11-12",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "transporte",
       "ambito": "latam",
       "tag": "Cabina ocupada",
       "title": "¿Cuántos pasajeros lleva al día, de media, cada cabina de Mi Teleférico de La Paz y El Alto?",
       "detail": "Reparte todos los viajeros de un día de la red de teleféricos urbanos de Bolivia entre todas sus cabinas. Con vistas a los Andes incluidas en el billete.",
       "unit": "pasajeros",
-      "answer": 142.55167498218103,
-      "math": "Mi Teleférico transporta unas 200.000 personas al día con 1.403 cabinas. 200.000 ÷ 1.403 ≈ 143 pasajeros por cabina y día.",
-      "referenceExpression": "200000 ÷ 1403",
-      "assumptions": "Datos de EFE de abril de 2024, cuando la red sumaba 30,5 km de cable; en 2025 se hablaba de 10 líneas y 33 km. La cifra diaria es una media redondeada y cambia con el día de la semana.",
+      "answer": 196.10041839319297,
+      "math": "Mi Teleférico llevó 97.395.626 pasajeros en los primeros 354 días de 2026: unos 275.000 al día. Con 1.403 cabinas: 275.000 ÷ 1.403 ≈ 196 pasajeros por cabina y día.",
+      "referenceExpression": "97395626 ÷ 354 ÷ 1403",
+      "assumptions": "Pasajeros del 1 de enero al 20 de diciembre de 2026, un año de récord. El número de cabinas es de abril de 2024, el último total que hemos encontrado; no todas están en servicio a la vez. La media reparte por igual laborables y festivos.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "Gestión (EFE) · Una década del teleférico que une dos ciudades",
-          "url": "https://gestion.pe/mundo/una-decada-del-teleferico-que-une-dos-ciudades-y-transporta-a-200-mil-personas-al-dia-mundo-bolivia-teleferico-la-paz-transporte-noticia/",
-          "fact": "En abril de 2024, Mi Teleférico transportaba unas 200.000 personas al día, con 1.403 cabinas y 30,5 km de cable."
+          "title": "La Razón, en eju.tv · Récord: Mi Teleférico transportó más de 97 millones de pasajeros en 2026",
+          "url": "https://eju.tv/2026/12/record-mi-teleferico-transporto-mas-de-97-millones-de-pasajeros-en-2026/",
+          "fact": "Mi Teleférico transportó 97.395.626 pasajeros en 2026 hasta el 20 de diciembre, más que en todo 2019, su anterior récord."
         },
         {
-          "title": "Cadena 3 · El teleférico de La Paz y El Alto supera los 640 millones de usuarios",
-          "url": "https://www.cadena3.com/noticia/mundo/bolivia-el-teleferico-la-paz-y-el-alto-supera-los-640-millones-de-usuarios_460470",
-          "fact": "En septiembre de 2025 la red tenía 10 líneas y 33 km, y había llevado más de 640 millones de pasajeros en poco más de 11 años."
+          "title": "Gestión (EFE) · Una década del teleférico que une dos ciudades",
+          "url": "https://gestion.pe/mundo/una-decada-del-teleferico-que-une-dos-ciudades-y-transporta-a-200-mil-personas-al-dia-mundo-bolivia-teleferico-la-paz-transporte-noticia/",
+          "fact": "En abril de 2024, la red de Mi Teleférico tenía 1.403 cabinas y 30,5 km de cable."
         }
       ],
       "image": {
@@ -42,20 +42,26 @@
         "heading": "De la red entera a una sola cabina",
         "steps": [
           "Mi Teleférico es el transporte diario de cientos de miles de personas en La Paz y El Alto, con más de 30 km de cable y más de mil cabinas.",
-          "Si fueran unas 200.000 personas y unas 1.500 cabinas, cada cabina llevaría unas 130 personas al día.",
-          "Con 200.000 viajeros y 1.403 cabinas salen 143 pasajeros por cabina y día: como si cada cabina hiciera decenas de viajes llenos, de la mañana a la noche."
+          "Si fueran unas 300.000 personas y unas 1.500 cabinas, cada cabina llevaría unas 200 personas al día.",
+          "Con unos 275.000 viajeros y 1.403 cabinas salen 196 pasajeros por cabina y día: como llenar unas 20 veces una cabina de diez plazas, de la mañana a la noche."
         ]
       },
       "calc": {
-        "intro": "Repartimos los viajeros del día entre todas las cabinas.",
+        "intro": "Sacamos la media de pasajeros al día y la repartimos entre todas las cabinas.",
         "rows": [
           {
-            "label": "Pasajeros al día",
-            "value": "200.000"
+            "label": "Pasajeros en 2026, hasta el 20 de diciembre",
+            "value": "97.395.626",
+            "source": 1
+          },
+          {
+            "label": "Días contados",
+            "value": "÷ 354"
           },
           {
             "label": "Cabinas de la red",
-            "value": "÷ 1.403"
+            "value": "÷ 1.403",
+            "source": 2
           }
         ],
         "result": "Pasajeros por cabina"
@@ -113,12 +119,12 @@
     {
       "id": "jornada-2026-12-14-3",
       "revision": 1,
-      "verifiedAt": "2026-11-12",
+      "verifiedAt": "2026-12-27",
       "category": "naturaleza",
       "ambito": "mundial",
       "tag": "Lápiz gigante",
       "title": "¿Cuántos lápices saldrían de la madera de Hyperion, el árbol más alto del mundo?",
-      "detail": "Usa todo el tronco de Hyperion, la secuoya roja de California que mide más de 116 m, y lápices de 6 cm³ de madera. Su ubicación exacta es secreta, así que nadie va a ir a por él con una sierra.",
+      "detail": "Usa todo el tronco de Hyperion, la secuoya roja de California que mide más de 116 m, y lápices de 6 cm³ de madera. La zona está cerrada al público, así que deja la sierra en casa.",
       "unit": "lápices",
       "answer": 88333333.33333333,
       "math": "El tronco de Hyperion tiene unos 530 m³ de madera, es decir, 530.000.000 cm³. Entre 6 cm³ por lápiz: unos 88,3 millones de lápices.",
@@ -130,6 +136,11 @@
           "title": "Wikipedia · Hyperion (tree)",
           "url": "https://en.wikipedia.org/wiki/Hyperion_(tree)",
           "fact": "Hyperion mide 116,22 m de altura y su tronco tiene un volumen de unos 530 m³."
+        },
+        {
+          "title": "National Park Service · Should I Hike to Hyperion?",
+          "url": "https://www.nps.gov/redw/planyourvisit/hyperion.htm",
+          "fact": "La zona que rodea a Hyperion está cerrada al público para protegerla; las pisadas de los visitantes han dañado la base del árbol."
         }
       ],
       "image": {

@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {publish,buildContent,BUCKET} from '../lib/publicar.mjs';
+import {publish,buildContent,waitingDay,BUCKET} from '../lib/publicar.mjs';
 
 const URL_BASE='https://proyecto.supabase.co',KEY='sb_secret_prueba';
 function fakeSupabase(){
@@ -85,6 +85,39 @@ assert.equal(sb.questions.get(reuse.id).answer,published.answer);
 assert.equal(sb.questions.get('piloto-v2-2').answer,sameScore.answer);
 assert.notEqual(sb.questions.get('piloto-v2-2').title,'explicación anterior','Se aplica la corrección compatible');
 sb.questions.set(reuse.id,structuredClone(reuse));
+
+// 6b. Una revisión mayor corrige la cifra de una pregunta publicada, aunque ya se haya jugado (decisión 0151). Con la misma
+// revisión o con otra unidad, se conserva la publicada.
+for(const [change,fixed] of [[{revision:reuse.revision-1},true],[{},false],[{revision:reuse.revision-1,unit:'otra unidad'},false]]){
+  const before={...structuredClone(reuse),answer:reuse.answer*2,...change};before.content={...before.content,answer:before.answer,unit:before.unit};
+  sb.questions.set(reuse.id,before);sb.answered.add(reuse.id);sb.answered.delete(old.id);
+  assert.deepEqual((await run({dryRun:true})).corrected,fixed?[reuse.id]:undefined);assert.equal(sb.questions.get(reuse.id).answer,before.answer,'La prueba en seco no escribe');
+  result=await run();const after=sb.questions.get(reuse.id);
+  assert.equal(after.answer,fixed?reuse.answer:before.answer);assert.equal(after.content.answer,after.answer);assert.equal(after.revision,fixed?reuse.revision:before.revision);
+  assert.equal(result.preserved?.includes(reuse.id)??false,!fixed);
+  if(fixed)assert.deepEqual((await run()).questions,0,'Una vez corregida, no se vuelve a escribir');
+}
+{ // La del día no se corrige hasta que acaba el día.
+  const before={...structuredClone(reuse),answer:reuse.answer*2,revision:reuse.revision-1};sb.questions.set(reuse.id,before);
+  result=await run({today:reuse.day_id});assert.equal(result.corrected,undefined);assert(result.preserved.includes(reuse.id));assert.equal(sb.questions.get(reuse.id).answer,before.answer);
+  assert.deepEqual((await run({today:'2099-01-01'})).corrected,[reuse.id]);assert.equal(sb.questions.get(reuse.id).answer,reuse.answer);
+  // --corregir-hoy no espera, y solo vale para esa fecha.
+  const args=['--vercel','--corregir-hoy='+reuse.day_id];sb.questions.set(reuse.id,before);
+  assert.equal(waitingDay(['--vercel'],reuse.day_id),reuse.day_id);assert.equal(waitingDay(args,'2099-01-01'),'2099-01-01');
+  assert.deepEqual((await run({today:waitingDay(args,reuse.day_id)})).corrected,[reuse.id]);assert.equal(sb.questions.get(reuse.id).answer,reuse.answer);
+}
+sb.questions.set(reuse.id,structuredClone(reuse));
+
+// 6c. Una pregunta que solo sigue en la web se corrige con content/correcciones-web.json: cambia esos campos y nada más.
+sb.questions.set(old.id,{...old,revision:1});sb.questions.delete(slot.id);sb.answered.add(old.id);
+const web=[{id:old.id,title:old.title,revision:2,fields:{answer:old.answer*2,math:'cuenta corregida'}},{id:'no-esta-en-la-web',title:'otra',revision:2,fields:{answer:1}}];
+assert.equal((await run({web:[{...web[0],title:'Otra pregunta con el mismo id'}],dryRun:true})).questions,0,'Si el enunciado publicado es otro, no se toca');
+result=await run({web});const fixedWeb=sb.questions.get(old.id);
+assert.deepEqual(result.corrected,[old.id]);assert.equal(result.questions,1);assert(!sb.questions.has('no-esta-en-la-web')&&!sb.questions.has(slot.id));
+assert.equal(fixedWeb.answer,old.answer*2);assert.equal(fixedWeb.revision,2);assert.equal(fixedWeb.title,old.title);
+assert.deepEqual(fixedWeb.content,{...JSON.parse(JSON.stringify(old.content)),answer:old.answer*2,math:'cuenta corregida',revision:2});
+assert.equal((await run({web})).questions,0,'Una vez corregida, no se vuelve a escribir');
+sb.answered.delete(old.id);sb.questions.set(old.id,old);
 
 // 7. Las jornadas generadas con OpenAI (source «ia») no se tocan: ni la jornada ni sus preguntas.
 sb.answered.clear();sb.questions.delete(old.id);await run();

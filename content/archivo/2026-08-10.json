@@ -5,29 +5,29 @@
   "questions": [
     {
       "id": "archivo-2026-08-10-1",
-      "revision": 1,
-      "verifiedAt": "2026-11-17",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "hogar",
       "tag": "Torre de pan tostado",
       "title": "Si apilaras todas las tostadas que comerás en tu vida, ¿cuántos pisos de altura tendría la torre?",
       "detail": "Una tostada al día desde los 3 años hasta la esperanza de vida en España, con rebanadas de pan de molde de 12 mm y pisos de 3 m. La mantequilla, por fuera de la torre.",
       "unit": "pisos",
-      "answer": 118.35561,
-      "math": "La esperanza de vida en España es de 84,01 años (INE, 2024). Desde los 3 años quedan 81,01 años × 365,25 días ≈ 29.589 tostadas. Con 12 mm cada una, la pila mide unos 355 m: entre 3 m por piso, unos 118 pisos.",
-      "referenceExpression": "(84,01 − 3) × 365,25 × 0,012 ÷ 3",
-      "assumptions": "El juego fija una tostada al día desde los tres años, rebanadas de 12 mm y pisos de 3 m. La pila no se comprime.",
+      "answer": 118.41405000000002,
+      "math": "La esperanza de vida en España es de 84,05 años (INE, 2025). Desde los 3 años quedan 81,05 años × 365,25 días ≈ 29.604 tostadas. Con 12 mm cada una, la pila mide unos 355 m: entre 3 m por piso, unos 118 pisos.",
+      "referenceExpression": "(84,05 − 3) × 365,25 × 0,012 ÷ 3",
+      "assumptions": "Suponemos una tostada al día desde los tres años, rebanadas de 12 mm y pisos de 3 m. La pila no se comprime.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "INE · Indicadores Demográficos Básicos 2024",
-          "url": "https://www.ine.es/dyngs/Prensa/es/MNP2024.htm",
-          "fact": "La esperanza de vida al nacimiento en España se situó en 84,01 años en 2024."
+          "title": "INE · Movimiento Natural de la Población e Indicadores Demográficos Básicos 2025",
+          "url": "https://www.ine.es/dyngs/Prensa/MNP2025.htm",
+          "fact": "La esperanza de vida al nacimiento en España se situó en 84,05 años en 2025."
         }
       ],
       "reasoning": {
         "heading": "Cómo estimarlo",
         "steps": [
-          "El INE estima 84,01 años de esperanza de vida al nacer en España para 2024. Usamos esa cifra para una vida hipotética, con una tostada al día a partir de los tres años.",
+          "El INE estima 84,05 años de esperanza de vida al nacer en España para 2025. Usamos esa cifra para una vida hipotética, con una tostada al día a partir de los tres años.",
           "En 81 años caben casi 30.000 tostadas. Si cada una mide 12 mm, la pila supera por poco los 350 m.",
           "Cada 250 tostadas suman tres metros, un piso del modelo. Dividir unas 29.600 entre 250 da unos 118 pisos. Con una tostada cada dos días, saldrían 59."
         ]
@@ -36,8 +36,8 @@
         "intro": "Contamos una tostada diaria desde los tres años y dividimos su altura acumulada entre la de un piso.",
         "rows": [
           {
-            "label": "Esperanza de vida en España en 2024",
-            "value": "84,01 años",
+            "label": "Esperanza de vida en España en 2025",
+            "value": "84,05 años",
             "source": 1
           },
           {
@@ -96,28 +96,28 @@
     },
     {
       "id": "archivo-2026-08-10-3",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "arquitectura",
       "tag": "Banco con vistas",
       "title": "¿Cuántas personas caben sentadas en el banco ondulado del Park Güell?",
       "detail": "Reparte el famoso banco de trencadís de la plaza de la Naturaleza a 50 cm por persona. Nadie se tumba a echar la siesta.",
       "unit": "personas",
-      "answer": 220,
-      "math": "El banco ondulado mide 110 m. Con 0,5 m por persona: 110 ÷ 0,5 = 220 personas sentadas.",
-      "referenceExpression": "110 ÷ 0,5",
-      "assumptions": "Medimos el banco por su longitud total y damos 50 cm a cada persona. Las curvas cóncavas y convexas hacen que unos tramos sean más cómodos que otros.",
+      "answer": 300,
+      "math": "El banco ondulado mide 150 m. Con 0,5 m por persona: 150 ÷ 0,5 = 300 personas sentadas.",
+      "referenceExpression": "150 ÷ 0,5",
+      "assumptions": "Medimos el banco siguiendo las curvas, que es donde se sienta la gente, y damos 50 cm a cada persona. Muchas webs dan 110 m: es más o menos lo que mide el borde de la plaza sin contar las ondas.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Wikipedia · Park Güell",
-          "url": "https://es.wikipedia.org/wiki/Park_G%C3%BCell",
-          "fact": "En la plaza hay un banco de forma ondulada de 110 m de longitud, formado por módulos cóncavos y convexos de 1,5 m."
+          "title": "Universitat Politècnica de Catalunya · Parc Güell",
+          "url": "https://labmaterials.epseb.upc.edu/en/projects/Edificis-ang/Projectes-ang/parc%20guell-ang",
+          "fact": "La gran plaza del parque está bordeada por un banco ondulado de 150 m de largo."
         },
         {
-          "title": "Barcelona.com · Banco ondulado del Park Güell",
-          "url": "https://www.barcelona.com/es/monumentos/parque-guell/banco-ondulado",
-          "fact": "Mide aproximadamente 110 metros, siguiendo el borde de la explanada."
+          "title": "OpenStreetMap · Banc del Park Güell",
+          "url": "https://www.openstreetmap.org/way/1105836965",
+          "fact": "Medido sobre el mapa, el banco tiene unos 150 m siguiendo las curvas y unos 110 sin contar las ondas."
         }
       ],
       "image": {
@@ -131,10 +131,26 @@
       "reasoning": {
         "heading": "Mide el banco y reparte el sitio",
         "steps": [
-          "El banco rodea una plaza grande; parece medir más de cien metros. A medio metro por persona serían unas 200.",
-          "Un banco de autobús da unos 50 cm por pasajero. 100 m darían 200 personas; un poco más de longitud y nos vamos a 220.",
-          "Con los 110 m documentados caben 220 personas. Las curvas ayudan a sentarse en grupitos, pero en la práctica siempre hay alguien que ocupa dos sitios con la mochila."
+          "El banco rodea una plaza grande. En línea recta serían unos 100 metros, pero las curvas lo alargan bastante.",
+          "A medio metro por persona, en cada metro caben dos. Con 100 metros serían 200 personas; con las curvas, unas cuantas más.",
+          "Con los 150 metros documentados caben 300 personas. En la práctica siempre hay alguien que ocupa dos sitios con la mochila."
         ]
+      },
+      "calc": {
+        "intro": "Repartimos el largo del banco entre el sitio de cada persona.",
+        "rows": [
+          {
+            "label": "Largo del banco",
+            "value": "150 m",
+            "source": 1
+          },
+          {
+            "label": "Sitio por persona",
+            "value": "÷ 0,5 m",
+            "assumed": true
+          }
+        ],
+        "result": "Personas sentadas"
       }
     }
   ]

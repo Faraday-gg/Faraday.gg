@@ -4,38 +4,43 @@
   "theme": "Un concierto, un dulce y un rayo",
   "questions": [
     {
-      "id": "jornada-2027-02-04-1",
+      "id": "jornada-2027-02-04-1-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "cultura",
       "ambito": "espana",
       "tag": "¡Azúcar!",
       "title": "¿Cuántas canchas de fútbol llenaría, a dos personas por metro cuadrado, el público que bailó con Celia Cruz en Tenerife?",
-      "detail": "Fue en el Carnaval de Santa Cruz de 1987: 250.000 personas en una plaza y las calles de alrededor. Nadie pidió silla.",
+      "detail": "Fue en el Carnaval de Santa Cruz de 1987: 240.000 personas en una plaza y las calles de alrededor. Nadie pidió silla.",
       "unit": "canchas",
-      "answer": 17.50700280112045,
-      "math": "A dos personas por m² hacen falta 125.000 m². Entre 7.140 por cancha: 17,5 canchas.",
-      "referenceExpression": "250000 ÷ 2 ÷ 7140",
-      "assumptions": "Dos personas por metro cuadrado es un baile cómodo. La cifra de público es la que se registró entonces.",
+      "answer": 16.80672268907563,
+      "math": "A dos personas por m² hacen falta 120.000 m². Entre 7.140 por cancha: 16,8 canchas.",
+      "referenceExpression": "240000 ÷ 2 ÷ 7140",
+      "assumptions": "Dos personas por metro cuadrado es un supuesto, el de un baile cómodo: aquella noche estaban más apretados. La cifra de público es la que se anotó en el acta notarial.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Wikipedia · Carnival of Santa Cruz de Tenerife",
-          "url": "https://en.wikipedia.org/wiki/Carnival_of_Santa_Cruz_de_Tenerife",
-          "fact": "En 1987 unas 250.000 personas asistieron al baile con Celia Cruz y la orquesta Billo's Caracas Boys."
+          "title": "Diario de Avisos · El multitudinario baile que pasó a la historia con Celia Cruz",
+          "url": "https://diariodeavisos.elespanol.com/2017/03/multitudinario-baile-paso-la-historia-celia-cruz/",
+          "fact": "El acta notarial del baile de 1987 anotó 240.000 personas."
         },
         {
           "title": "Wikipedia · Football pitch",
           "url": "https://en.wikipedia.org/wiki/Football_pitch",
           "fact": "La FIFA recomienda un terreno de juego de 105 × 68 m."
+        },
+        {
+          "title": "Diario de Avisos · Ecos del Carnaval",
+          "url": "https://diariodeavisos.elespanol.com/2023/11/ecos-del-carnaval/amp/",
+          "fact": "El Libro Guinness de 1988 lo recoge como el baile de Carnaval con más personas: 240.000 en 60.000 m²."
         }
       ],
       "reasoning": {
         "heading": "La plaza más grande de España por una noche",
         "steps": [
           "En una cancha entera, a dos por metro cuadrado, bailan unas 14.000 personas.",
-          "Con diez canchas serían 143.000. Aún falta sitio para más de cien mil.",
-          "Harían falta 17,5 canchas. Fue récord Guinness de gente bailando en una plaza al aire libre."
+          "Con diez canchas serían 143.000. Aún falta sitio para casi cien mil.",
+          "Harían falta 16,8 canchas. Fue récord Guinness: el baile de Carnaval con más gente."
         ]
       },
       "calc": {
@@ -43,7 +48,7 @@
         "rows": [
           {
             "label": "Público",
-            "value": "250.000",
+            "value": "240.000",
             "source": 1
           },
           {
@@ -61,33 +66,38 @@
       }
     },
     {
-      "id": "jornada-2027-02-04-2",
+      "id": "jornada-2027-02-04-2-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "comida",
       "ambito": "latam",
       "tag": "Dulce condena",
       "title": "¿Cuántos alfajores se podrían rellenar con el dulce de leche que come un argentino al año?",
       "detail": "Hay quien lo unta en pan, quien lo pone en el flan y quien va directo al frasco con la cuchara. No juzgamos.",
       "unit": "alfajores",
-      "answer": 124,
-      "math": "3,1 kg por persona al año. Con 25 g de relleno por alfajor: 124.",
-      "referenceExpression": "3100 ÷ 25",
-      "assumptions": "Consumo medio en Argentina. Los 25 gramos de relleno son un supuesto de alfajor generoso.",
+      "answer": 88,
+      "math": "2,2 kg por persona al año. Con 25 g de relleno por alfajor: 88.",
+      "referenceExpression": "2200 ÷ 25",
+      "assumptions": "Consumo medio en Argentina, según el dato oficial difundido en noviembre de 2025. Los 25 gramos de relleno son un supuesto de alfajor generoso.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Forbes Argentina · Día del Dulce de Leche",
-          "url": "https://www.forbesargentina.com/negocios/dia-internacional-dulce-leche-datos-curiosos-conocias-n60891",
-          "fact": "El consumo medio en Argentina es de 3,1 kg por persona al año."
+          "title": "Billiken · Dulce de leche: cuántos kilogramos se consumen por persona en Argentina cada año",
+          "url": "https://billiken.lat/mi-pais/dulce-de-leche-cuantos-kilogramos-se-consumen-por-persona-en-argentina-cada-ano/",
+          "fact": "Según la Dirección Nacional de Lechería, cada persona consume de media 2,2 kg de dulce de leche al año."
+        },
+        {
+          "title": "Forbes Argentina · Quiénes son los dueños del dulce de leche",
+          "url": "https://www.forbesargentina.com/negocios/quienes-son-duenos-dulce-leche-como-reparten-negocio-millonario-n104009",
+          "fact": "El consumo en Argentina es de 2,2 kilos de dulce de leche por habitante al año."
         }
       ],
       "reasoning": {
-        "heading": "Uno cada tres días",
+        "heading": "Uno cada cuatro días",
         "steps": [
-          "3,1 kilos son unos ocho frascos de los normales.",
+          "2,2 kilos son entre cinco y seis frascos de los normales.",
           "Con 25 gramos por alfajor, de cada kilo salen 40.",
-          "Dan para 124 alfajores: uno cada tres días. Es la media, así que alguien se está comiendo los tuyos."
+          "Dan para 88 alfajores: uno cada cuatro días. Es la media, así que alguien se está comiendo los tuyos."
         ]
       },
       "calc": {
@@ -95,7 +105,7 @@
         "rows": [
           {
             "label": "Dulce de leche al año",
-            "value": "3.100 g",
+            "value": "2.200 g",
             "source": 1
           },
           {
@@ -108,19 +118,19 @@
       }
     },
     {
-      "id": "jornada-2027-02-04-3",
+      "id": "jornada-2027-02-04-3-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "naturaleza",
       "ambito": "mundial",
       "tag": "Más que el Sol",
       "title": "¿Cuántas veces más caliente que la superficie del Sol está el aire por donde pasa un rayo?",
       "detail": "Es un hilo de aire no más ancho que un dedo, y dura menos que un parpadeo. Por eso no nos achicharra a todos.",
       "unit": "veces",
-      "answer": 5.455537370430988,
-      "math": "Un rayo calienta el aire hasta unos 30.000 °C. La superficie del Sol está a 5.499 °C. 30.000 ÷ 5.499 = 5,5.",
-      "referenceExpression": "30000 ÷ 5499",
-      "assumptions": "Temperatura máxima aproximada. El centro del Sol, en cambio, llega a 15 millones de grados.",
+      "answer": 5.244802494802495,
+      "math": "Un rayo calienta el aire hasta unos 30.000 °C, que son 30.273 kelvin. La superficie del Sol está a 5.772 kelvin. 30.273 ÷ 5.772 = 5,2.",
+      "referenceExpression": "(30000 + 273) ÷ 5772",
+      "assumptions": "Temperatura aproximada del rayo. Comparamos en kelvin, la escala que empieza en el cero absoluto. El centro del Sol, en cambio, llega a 15 millones de grados.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
@@ -129,21 +139,21 @@
           "fact": "El canal del rayo puede calentar el aire hasta unos 30.000 °C."
         },
         {
-          "title": "Wikipedia · Sun",
-          "url": "https://en.wikipedia.org/wiki/Sun",
-          "fact": "La temperatura de la superficie del Sol es de 5.772 kelvin, unos 5.499 °C."
+          "title": "NASA · Sun Fact Sheet",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html",
+          "fact": "La temperatura efectiva de la superficie del Sol es de 5.772 kelvin."
         }
       ],
       "reasoning": {
         "heading": "El trueno es una explosión",
         "steps": [
           "La superficie del Sol está a unos 5.500 °C, suficiente para evaporar el hierro.",
-          "El rayo la supera con facilidad, aunque solo un instante y en un canal finísimo.",
-          "Es 5,5 veces más caliente. El aire se hincha tan de golpe que explota: eso es el trueno."
+          "El rayo la supera con facilidad: unos 30.000 °C, aunque solo un instante y en un canal finísimo.",
+          "En kelvin, que cuentan desde el frío absoluto, es 5,2 veces más caliente. El aire se hincha tan de golpe que explota: eso es el trueno."
         ]
       },
       "calc": {
-        "intro": "Dividimos una temperatura entre la otra.",
+        "intro": "Pasamos el rayo a kelvin y dividimos entre la temperatura del Sol.",
         "rows": [
           {
             "label": "Aire junto al rayo",
@@ -151,8 +161,12 @@
             "source": 1
           },
           {
+            "label": "De grados Celsius a kelvin",
+            "value": "+ 273"
+          },
+          {
             "label": "Superficie del Sol",
-            "value": "÷ 5.499 °C",
+            "value": "÷ 5.772 K",
             "source": 2
           }
         ],

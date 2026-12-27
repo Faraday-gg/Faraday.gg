@@ -5,17 +5,17 @@
   "questions": [
     {
       "id": "archivo-2026-11-02-1",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "naturaleza",
       "tag": "Sorbo siberiano",
       "title": "¿Cuántos años tardaría toda la humanidad en beberse el lago Baikal?",
-      "detail": "Toda la humanidad, 8.200 millones de personas, bebe solo agua del Baikal: 2 litros por cabeza al día. Mientras tanto, los ríos no le aportan ni una gota más.",
+      "detail": "Toda la humanidad, 8.300 millones de personas, bebe solo agua del Baikal: 2 litros por cabeza al día. Mientras tanto, los ríos no le aportan ni una gota más.",
       "unit": "años",
-      "answer": 3945.103575008353,
-      "math": "El Baikal contiene 23.615,39 km³, es decir, 23.615.390.000.000.000 litros. La humanidad (unos 8.200 millones de personas a mediados de 2024) bebe 8.200 millones × 2 L × 365 ≈ 5,99 billones de litros al año. División: unos 3.945 años.",
-      "referenceExpression": "23615,39 × 1000000000000 ÷ (8200000000 × 2 × 365)",
-      "assumptions": "Población constante de 8.200 millones (dato de la ONU para mediados de 2024) y 2 litros diarios por persona. El Baikal se recarga con sus ríos; aquí lo ignoramos.",
+      "answer": 3897.572206634758,
+      "math": "El Baikal contiene 23.615,39 km³, es decir, 23.615.390.000.000.000 litros. La humanidad (unos 8.300 millones de personas en 2026) bebe 8.300 millones × 2 L × 365 ≈ 6,06 billones de litros al año. División: unos 3.898 años.",
+      "referenceExpression": "23615,39 × 1000000000000 ÷ (8300000000 × 2 × 365)",
+      "assumptions": "Población constante de 8.300 millones (proyección de la ONU para 2026, redondeada) y 2 litros diarios por persona. El Baikal se recarga con sus ríos; aquí lo ignoramos.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
@@ -24,9 +24,9 @@
           "fact": "El lago contiene 23.615,39 km³ de agua."
         },
         {
-          "title": "Noticias ONU · World Population Prospects 2024",
-          "url": "https://news.un.org/en/story/2024/07/1151971",
-          "fact": "La población mundial llegó a casi 8.200 millones de personas a mediados de 2024."
+          "title": "Worldometer · World Population by Year",
+          "url": "https://www.worldometers.info/world-population/world-population-by-year/",
+          "fact": "La población mundial de 2026 se calcula en 8.300.678.396 personas."
         }
       ],
       "reasoning": {
@@ -34,29 +34,58 @@
         "steps": [
           "El Baikal es el lago más profundo del mundo; digamos que guarda unos 20.000 km³. Cada km³ son un billón de litros.",
           "Unos 8.000 millones de personas a 2 litros diarios beben unos 6 billones de litros al año. 20.000 billones entre 6 billones da unos 3.300 años.",
-          "Con los 23.615 km³ medidos y 8.200 millones de personas salen unos 3.945 años. Para terminar hoy habría que haber empezado en plena Edad del Bronce."
+          "Con los 23.615 km³ medidos y 8.300 millones de personas salen unos 3.898 años. Para terminar hoy habría que haber empezado en plena Edad del Bronce."
         ]
+      },
+      "calc": {
+        "intro": "Pasamos el lago a litros y lo dividimos entre lo que bebe la humanidad en un año.",
+        "rows": [
+          {
+            "label": "Agua del Baikal",
+            "value": "23.615,39 km³",
+            "source": 1
+          },
+          {
+            "label": "Litros en un km³",
+            "value": "× 1.000.000.000.000"
+          },
+          {
+            "label": "Personas en el mundo",
+            "value": "÷ 8.300.000.000",
+            "source": 2
+          },
+          {
+            "label": "Litros por persona al día",
+            "value": "÷ 2",
+            "assumed": true
+          },
+          {
+            "label": "Días en un año",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Años bebiendo"
       }
     },
     {
       "id": "archivo-2026-11-02-2",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "lugares",
       "tag": "Puerta giratoria nazarí",
       "title": "¿Cuántos visitantes entran a la Alhambra por cada minuto de apertura?",
       "detail": "Reparte todas las visitas de 2025 a partes iguales: 360 días abiertos y 11 horas al día. El portero no descansa y los turistas llegan como un reloj suizo, que aquí sería nazarí.",
       "unit": "visitantes/min",
-      "answer": 11.476729797979798,
-      "math": "El conjunto monumental de la Alhambra recibió 2.726.871 visitantes en 2025. 360 días × 11 h × 60 min = 237.600 minutos. 2.726.871 ÷ 237.600 ≈ 11,5 visitantes por minuto.",
-      "referenceExpression": "2726871 ÷ (360 × 11 × 60)",
+      "answer": 11.47668771043771,
+      "math": "El conjunto monumental de la Alhambra recibió 2.726.861 visitantes en 2025. 360 días × 11 h × 60 min = 237.600 minutos. 2.726.861 ÷ 237.600 ≈ 11,5 visitantes por minuto.",
+      "referenceExpression": "2726861 ÷ (360 × 11 × 60)",
       "assumptions": "Horario uniforme de 11 horas en 360 días; en realidad el horario cambia entre verano e invierno y hay visitas nocturnas. Los visitantes no llegan repartidos de forma regular.",
-      "confidence": "Dato provisional + modelo",
+      "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "El Debate · La Voz de Córdoba, monumentos más visitados de Andalucía en 2025 (14 de enero de 2026)",
-          "url": "https://www.eldebate.com/espana/la-voz-de-cordoba/cultura/20260114/sinagoga-cordoba-supera-medio-millon-visitas-2025_374437_amp.html",
-          "fact": "Con datos provisionales de la Junta de Andalucía, la Alhambra encabeza la lista con 2.726.871 visitantes en 2025."
+          "title": "Patronato de la Alhambra y Generalife · Memoria 2025",
+          "url": "https://www.alhambra-patronato.es/wp-content/uploads/2026/08/Memoria-2025.pdf",
+          "fact": "El Patronato cuenta 2.726.861 visitas a la Alhambra en 2025."
         }
       ],
       "reasoning": {
@@ -64,8 +93,33 @@
         "steps": [
           "La Alhambra es uno de los monumentos más visitados de España: unos 2,5-3 millones de entradas al año.",
           "Un año con 11 horas diarias da unos 240.000 minutos. 3 millones entre 240.000 son unos 12 visitantes por minuto.",
-          "Con los 2.726.871 visitantes de 2025 salen 11,5 por minuto: uno cada cinco segundos. En las horas punta, la puerta gira bastante más deprisa."
+          "Con los 2.726.861 visitantes de 2025 salen 11,5 por minuto: uno cada cinco segundos. En las horas punta, la puerta gira bastante más deprisa."
         ]
+      },
+      "calc": {
+        "intro": "Repartimos las visitas del año entre los minutos que abre el monumento.",
+        "rows": [
+          {
+            "label": "Visitas en 2025",
+            "value": "2.726.861",
+            "source": 1
+          },
+          {
+            "label": "Días abiertos al año",
+            "value": "÷ 360",
+            "assumed": true
+          },
+          {
+            "label": "Horas abiertas al día",
+            "value": "÷ 11",
+            "assumed": true
+          },
+          {
+            "label": "Minutos por hora",
+            "value": "÷ 60"
+          }
+        ],
+        "result": "Visitantes por minuto"
       }
     },
     {

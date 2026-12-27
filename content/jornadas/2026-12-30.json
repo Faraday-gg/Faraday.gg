@@ -6,7 +6,7 @@
     {
       "id": "jornada-2026-12-30-1",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "cultura",
       "ambito": "latam",
       "tag": "Maleta viajera",
@@ -30,7 +30,7 @@
         "steps": [
           "Dar la vuelta a una manzana de 100 metros de lado son 400 metros. Dos vueltas y media, un kilómetro.",
           "La Tierra tiene unos 40.000 kilómetros de contorno: 2,5 vueltas por cada uno son 100.000.",
-          "La cifra exacta es 100.200 vueltas. A una por año nuevo, el viaje saldría un poco largo."
+          "Afinando con 40.075 kilómetros, salen unas 100.200 vueltas. A una por año nuevo, el viaje saldría un poco largo."
         ]
       },
       "calc": {
@@ -113,7 +113,7 @@
     {
       "id": "jornada-2026-12-30-3",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "arquitectura",
       "ambito": "espana",
       "tag": "Obra sin prisa",
@@ -121,20 +121,25 @@
       "detail": "Gaudí decía que su cliente no tenía prisa. Los faraones, por lo visto, sí.",
       "unit": "pirámides",
       "answer": 5.538461538461538,
-      "math": "La Sagrada Família empezó en 1882: 144 años en 2026. La Gran Pirámide llevó unos 26. 144 ÷ 26 = 5,5.",
+      "math": "La Sagrada Família empezó en 1882: 144 años en 2026. Para la Gran Pirámide suponemos 26 años. 144 ÷ 26 = 5,5.",
       "referenceExpression": "(2026 − 1882) ÷ 26",
-      "assumptions": "La duración de la obra de la pirámide es una estimación de los historiadores; otras hablan de 20 años.",
+      "assumptions": "No se sabe cuánto duró la obra de la pirámide: las estimaciones van de unos 20 años a los 27 que reinó, como mínimo, el faraón Keops. Suponemos 26. Con 20 años saldrían 7,2 pirámides.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "Wikipedia · Sagrada Familia",
-          "url": "https://es.wikipedia.org/wiki/Templo_Expiatorio_de_la_Sagrada_Familia",
-          "fact": "La construcción comenzó en 1882."
+          "title": "Sagrada Família · History of the Temple",
+          "url": "https://sagradafamilia.org/en/history-of-the-temple",
+          "fact": "La primera piedra se puso el 19 de marzo de 1882."
         },
         {
-          "title": "Wikipedia · Great Pyramid of Giza",
-          "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
-          "fact": "Se construyó en unos 26 años."
+          "title": "HISTORY · How Long Did It Take to Build the Great Pyramid?",
+          "url": "https://www.history.com/articles/how-long-did-it-take-to-build-the-great-pyramid",
+          "fact": "Las estimaciones apuntan a que la obra duró unas dos décadas."
+        },
+        {
+          "title": "Smithsonian Magazine · The World's Oldest Papyrus",
+          "url": "https://www.smithsonianmag.com/history/ancient-egypt-shipping-mining-farming-economy-pyramids-180956619/",
+          "fact": "El diario de un transportista de piedra cuenta los últimos remates de la pirámide y está fechado en el año 27 del reinado de Keops."
         }
       ],
       "reasoning": {
@@ -156,7 +161,7 @@
           {
             "label": "Obra de la pirámide",
             "value": "÷ 26 años",
-            "source": 2
+            "assumed": true
           }
         ],
         "result": "Pirámides"

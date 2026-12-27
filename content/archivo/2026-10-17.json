@@ -36,16 +36,16 @@
     {
       "id": "archivo-2026-10-17-2",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "transporte",
       "tag": "Atasco en el puente",
       "title": "¿Cuántos taxis amarillos en fila cabrían a lo largo del puente de Brooklyn?",
-      "detail": "Un atasco perfecto: taxis de Nueva York parachoques con parachoques de punta a punta del puente, accesos incluidos. Usa la longitud total del puente y la de un Toyota Camry, uno de los modelos más habituales de la flota. Los cláxones, por cuenta de la casa.",
+      "detail": "Un atasco perfecto: taxis de Nueva York parachoques con parachoques de punta a punta del puente, accesos incluidos. Usa la longitud total del puente y la de un Toyota Camry, un sedán que también trabaja de taxi. Los cláxones, por cuenta de la casa.",
       "unit": "taxis",
       "answer": 375.81967213114757,
       "math": "El puente de Brooklyn mide 1.834 m con sus accesos. Un Toyota Camry mide unos 4,88 m. 1.834 ÷ 4,88 ≈ 376 taxis por carril.",
       "referenceExpression": "1834 ÷ 4,88",
-      "assumptions": "Una sola fila, sin hueco entre coches, todos Toyota Camry de 4,88 m. La longitud del puente incluye los accesos entre Park Row (Manhattan) y Sands Street (Brooklyn). Con un metro de separación entre coches cabrían unos 312.",
+      "assumptions": "Una sola fila, sin hueco entre coches, todos Toyota Camry de 4,88 m. La longitud del puente incluye los accesos entre Park Row (Manhattan) y Sands Street (Brooklyn). Con un metro de separación entre coches cabrían unos 312. El Camry se usa como medida: en octubre de 2026 el taxi amarillo más común era la Toyota Sienna.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
@@ -57,6 +57,11 @@
           "title": "Wikipedia · Toyota Camry (XV70)",
           "url": "https://en.wikipedia.org/wiki/Toyota_Camry_(XV70)",
           "fact": "Longitud total de 4.880 a 4.910 mm según la versión."
+        },
+        {
+          "title": "TLC Help · How Many Yellow Taxis Are on NYC Streets Today?",
+          "url": "https://tlchelp.io/questions/how-many-yellow-taxis-are-in-nyc",
+          "fact": "En octubre de 2026, 4.074 de los 10.236 taxis amarillos de Nueva York eran Toyota Sienna."
         }
       ],
       "reasoning": {
@@ -66,6 +71,22 @@
           "2.000 m entre 5 m dan 400 taxis. El orden es de centenares.",
           "Con 1.834 m y 4,88 m por Camry salen unos 376 taxis por fila. Si se dejara un metro entre coches, como en un atasco real, serían unos 312."
         ]
+      },
+      "calc": {
+        "intro": "Se divide el largo del puente entre el de un taxi.",
+        "rows": [
+          {
+            "label": "Largo del puente con accesos",
+            "value": "1.834 m",
+            "source": 1
+          },
+          {
+            "label": "Largo de un Toyota Camry",
+            "value": "÷ 4,88 m",
+            "source": 2
+          }
+        ],
+        "result": "376 taxis"
       }
     },
     {

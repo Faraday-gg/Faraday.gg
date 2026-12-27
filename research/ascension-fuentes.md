@@ -1,12 +1,12 @@
 # Banco editorial de Ascensión: fuentes, cobertura y licencia
 
-- **Estado:** banco ampliado y validable, versión `2026-12-01-1`.
-- **Última revisión editorial:** 1 de diciembre de 2026.
+- **Estado:** banco ampliado y validable, versión `2026-12-01-1`, con los datos puestos al día el 27 de diciembre de 2026.
+- **Última revisión editorial:** 27 de diciembre de 2026 ([qué cambió](#revisión-del-27-de-diciembre-de-2026)).
 - **Autoría editorial:** Álvaro, con Codex. Preguntas, selección de aliases y puntos propios de Faraday.
 
 ## Qué contiene
 
-`content/ascension.json` contiene 66 categorías y 3.711 entradas canónicas. La tabla describe los repertorios de lanzamiento. La segunda versión añadió 21 categorías, la tercera incorpora ocho cruces con 160 entradas y la de diciembre suma nueve categorías cercanas ([ascension-variedad-2026-12.mjs](ascension-variedad-2026-12.mjs)). Los aliases no se cuentan como respuestas adicionales. Las etiquetas `theme` y `audience` permiten repartir temas y dificultad. El motor conserva su propia copia de las categorías de una partida empezada, con sus respuestas y puntuaciones.
+`content/ascension.json` contiene 66 categorías y 3.898 entradas canónicas. La tabla describe los repertorios de lanzamiento. La segunda versión añadió 21 categorías, la tercera incorpora ocho cruces con 160 entradas y la de diciembre suma nueve categorías cercanas ([ascension-variedad-2026-12.mjs](ascension-variedad-2026-12.mjs)). Los aliases no se cuentan como respuestas adicionales. Las etiquetas `theme` y `audience` permiten repartir temas y dificultad. El motor conserva su propia copia de las categorías de una partida empezada, con sus respuestas y puntuaciones.
 
 | Conjunto | Categorías | Respuestas canónicas | Cobertura |
 | --- | ---: | ---: | --- |
@@ -124,3 +124,15 @@ Auditoría pensada para un jugador medio, sin conocimientos especializados:
 | Álbumes de estudio de los Beatles | 13 | [The Beatles](https://www.thebeatles.com/) |
 
 Cada categoría nueva tiene cinco o más respuestas de 10 o 30 puntos cuando es familiar, una respuesta de cumbre ordinaria y una lista de trampas habituales que se rechazan aunque se parezcan a una respuesta válida (Hades, Río de Janeiro, Croacia, Cazorla, Girona…). No se añaden hallazgos de «1 de un millón».
+
+## Revisión del 27 de diciembre de 2026
+
+Auditoría de las 66 listas, cada una por dos agentes que no veían el trabajo del otro. El banco pasa de 3.711 a 3.898 respuestas y suma más de 2.000 nombres alternativos. La lista completa está en [docs/mejoras/auditoria-2026-12-correcciones.md](../docs/mejoras/auditoria-2026-12-correcciones.md#listas-de-ascensión).
+
+- **Datos de 2026.** Premios Nobel, Óscar y Grammy de 2026, los estrenos de Pixar y Disney que faltaban, y el Mundial de 2026.
+- **Monedas.** Curso legal a 26 de diciembre de 2026 según [CLDR 49.1](https://raw.githubusercontent.com/unicode-org/cldr/release-49-1/common/supplemental/supplementalData.xml). Salen la leva búlgara (Bulgaria usa el euro desde enero de 2026), el dólar zimbabuense y el florín antillano; entran el florín caribeño y el oro zimbabuense.
+- **Emojis.** Unicode Emoji 18.0 en lugar de 16.0. Donde esta página dice «Unicode 16.0», «CLDR 46» o «enero de 2024» para emojis y monedas, ya no se aplica. Los países y territorios siguen con CLDR 46.
+- **Respuestas buenas que el juego rechazaba.** «Pan», «televisión», «Malala», «Arabia Saudita», «Qatar» o «Tejas», entre otras.
+- **Parecidos que no son lo mismo.** `excludedGuesses` impide que una errata convierta una respuesta en otra: Malvinas y Maldivas, Palencia y Valencia, o Washington D. C. y el estado de Washington.
+- **La versión no cambia** (`2026-12-01-1`): de ella depende qué listas tocan cada día. Las partidas empezadas conservan su copia. El día en que se publique, quien empiece después compite en una clasificación aparte, porque la selección se identifica también por su contenido.
+- **`preparar-ascension.py` y los demás preparadores se quedan atrás:** si se vuelven a ejecutar, devuelven el banco anterior. Hasta ponerlos al día, `content/ascension.json` se corrige directamente.

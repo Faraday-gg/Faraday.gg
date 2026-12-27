@@ -56,30 +56,35 @@
       }
     },
     {
-      "id": "jornada-2027-02-03-2",
+      "id": "jornada-2027-02-03-2-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "lugares",
       "ambito": "mundial",
       "tag": "Todos a Mónaco",
       "title": "Si toda la humanidad viviera tan apretada como en Mónaco, ¿cuántos km² ocuparía?",
       "detail": "Es el país con más gente por metro cuadrado del mundo. Y encima hay que dejar sitio para los yates.",
       "unit": "km²",
-      "answer": 445427.74661173153,
-      "math": "8.216 millones de personas a 18.446 por km²: unos 445.000 km².",
-      "referenceExpression": "8216360214 ÷ 18446",
-      "assumptions": "Densidad de Mónaco según su población y superficie actuales. Población mundial de 2025.",
+      "answer": 444332.06535965204,
+      "math": "Mónaco tiene 38.857 residentes en 2,08 km²: 18.681 por km². 8.300 millones de personas a ese ritmo ocupan unos 444.000 km².",
+      "referenceExpression": "8300678396 ÷ (38857 ÷ 2,08)",
+      "assumptions": "Residentes de Mónaco a finales de 2025 y superficie actual, con el barrio ganado al mar en 2024. Población mundial de 2026, según la proyección de la ONU.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "Wikipedia · Monaco",
-          "url": "https://en.wikipedia.org/wiki/Monaco",
-          "fact": "Es el Estado soberano con mayor densidad de población: unas 18.446 personas por km²."
+          "title": "IMSEE · Instituto de Estadística de Mónaco",
+          "url": "https://imsee.mc/en",
+          "fact": "Mónaco tenía 38.857 residentes en el censo de 2025."
         },
         {
-          "title": "Banco Mundial · Población mundial",
-          "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
-          "fact": "En 2025 había en el mundo unos 8.216 millones de personas."
+          "title": "Monaco Life · Monaco’s building boom explained",
+          "url": "https://monacolife.net/monacos-building-boom-total-floor-space-now-larger-than-the-country-itself",
+          "fact": "Mónaco mide 2,08 km² y es el país más densamente poblado del mundo."
+        },
+        {
+          "title": "Worldometer · World Population by Year",
+          "url": "https://www.worldometers.info/world-population/world-population-by-year/",
+          "fact": "La población mundial de 2026 es de 8.300.678.396 personas."
         }
       ],
       "reasoning": {
@@ -87,21 +92,26 @@
         "steps": [
           "En un kilómetro cuadrado de Mónaco viven más de 18.000 personas.",
           "Con mil millones de personas a ese ritmo harían falta unos 54.000 km². Somos ocho veces más.",
-          "Bastarían 445.000 km²: menos que España. El resto del planeta quedaría libre, y el alquiler, por las nubes."
+          "Bastarían 444.000 km²: menos que España. El resto del planeta quedaría libre, y el alquiler, por las nubes."
         ]
       },
       "calc": {
-        "intro": "Dividimos la población entre la densidad.",
+        "intro": "Sacamos la densidad de Mónaco y dividimos la población mundial entre ella.",
         "rows": [
           {
             "label": "Población mundial",
-            "value": "8.216.360.214",
-            "source": 2
+            "value": "8.300.678.396",
+            "source": 3
           },
           {
-            "label": "Habitantes por km² en Mónaco",
-            "value": "÷ 18.446",
+            "label": "Residentes de Mónaco",
+            "value": "÷ 38.857",
             "source": 1
+          },
+          {
+            "label": "Superficie de Mónaco",
+            "value": "× 2,08 km²",
+            "source": 2
           }
         ],
         "result": "Kilómetros cuadrados"

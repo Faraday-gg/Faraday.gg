@@ -50,7 +50,7 @@
     {
       "id": "jornada-2026-12-04-2",
       "revision": 1,
-      "verifiedAt": "2026-11-12",
+      "verifiedAt": "2026-12-27",
       "category": "lugares",
       "ambito": "mundial",
       "tag": "Doce cristales",
@@ -59,13 +59,18 @@
       "unit": "personas",
       "answer": 440,
       "math": "La nueva bola, la Constellation, lleva 5.280 cristales. A doce por persona: 5.280 ÷ 12 = 440 personas.",
-      "assumptions": "Cristales de la bola Constellation presentada en diciembre de 2025 (el doble que la anterior). Doce uvas por persona, como manda la tradición hispana.",
+      "assumptions": "Cristales de la bola Constellation presentada en noviembre de 2025 (casi el doble que la anterior). Doce uvas por persona, como manda la tradición hispana.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
           "title": "West Side Spirit · One Times Square rolls out new «Constellation» New Year's Eve ball, 5 de diciembre de 2025",
           "url": "https://www.westsidespirit.com/news/one-times-square-rolls-out-new-constellation-new-year-s-eve-ball-ID5324479",
           "fact": "La nueva bola mide 12,5 pies de diámetro y tiene el doble de cristales que la anterior: 5.280."
+        },
+        {
+          "title": "NBC New York · How to get a crystal from Times Square New Year's Eve ball",
+          "url": "https://www.nbcnewyork.com/manhattan/how-take-home-piece-times-square-new-years-eve-ball/6423117/",
+          "fact": "La bola Constellation lleva 5.280 cristales, casi el doble que la anterior."
         }
       ],
       "reasoning": {
@@ -89,7 +94,7 @@
     {
       "id": "jornada-2026-12-04-3",
       "revision": 1,
-      "verifiedAt": "2026-11-12",
+      "verifiedAt": "2026-12-27",
       "category": "tecnologia",
       "ambito": "mundial",
       "tag": "Reparto orbital",
@@ -117,7 +122,7 @@
         "steps": [
           "SpaceX lanza decenas de satélites cada pocas semanas y ya tiene más que todo el resto del mundo junto: hablamos de miles.",
           "Con unos 10.000 satélites entre unos 200 países: 10.000 ÷ 200 = 50 por país.",
-          "Con el dato real, 11.204 ÷ 193 = 58,05 satélites por país. A este ritmo, el reparto subirá antes de que acabe el año."
+          "Con el dato real, 11.204 ÷ 193 = 58,05 satélites por país. El número sube y baja: SpaceX lanza satélites nuevos mientras los viejos caen y se queman en la atmósfera."
         ]
       },
       "referenceExpression": "11204 ÷ 193",

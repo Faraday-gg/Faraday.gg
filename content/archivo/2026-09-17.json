@@ -36,16 +36,16 @@
     {
       "id": "archivo-2026-09-17-2",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "espacio",
       "tag": "Paraguas cósmicos",
       "title": "¿Cuántos paraguas de golf abiertos harían falta para cubrir el radiotelescopio FAST de China, el mayor del mundo?",
-      "detail": "Un plato de 500 m de diámetro encajado en un valle de Guizhou, tapado con paraguas de golf de 157 cm, sin solapes ni huecos. Por si llueve en el universo.",
+      "detail": "Un plato de 500 m de diámetro encajado en un valle de Guizhou, tapado con paraguas de golf muy grandes, de 157 cm de lado a lado, sin solapes ni huecos. Por si llueve en el universo.",
       "unit": "paraguas",
       "answer": 101243.438179,
       "math": "La superficie colectora de FAST es de 196.000 m². Un paraguas de golf de 157 cm cubre π × 0,785² ≈ 1,936 m². 196.000 ÷ 1,936 ≈ 101.243 paraguas.",
       "referenceExpression": "196000 ÷ (π × 0,785 × 0,785)",
-      "assumptions": "Solo se compara superficie, sin contar los huecos entre círculos ni la curvatura del plato. Paraguas de golf de 157 cm de diámetro.",
+      "assumptions": "Solo se compara superficie, sin contar los huecos entre círculos ni la curvatura del plato. Los 157 cm de diámetro son un supuesto: en línea recta, muchos paraguas de golf miden entre 135 y 150 cm, y harían falta más.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
@@ -54,9 +54,9 @@
           "fact": "El plato de FAST mide 500 m de diámetro y tiene una superficie colectora de 196.000 m²."
         },
         {
-          "title": "Wikipedia · Umbrella",
-          "url": "https://en.wikipedia.org/wiki/Umbrella",
-          "fact": "Los paraguas de golf, de los más grandes habituales, miden normalmente unas 62 pulgadas (157 cm) de lado a lado."
+          "title": "Vessel Golf · What Size of Golf Umbrella Should You Buy",
+          "url": "https://vesselgolf.com/blogs/golf/golf-umbrella-size",
+          "fact": "La talla se mide sobre la curva de la tela: un paraguas de 62 pulgadas cubre unas 53 en línea recta, y uno de 68, unas 59."
         }
       ],
       "image": {
@@ -74,12 +74,37 @@
           "Un círculo de 500 m de diámetro tiene unos 200.000 m². Entre 2 m² por paraguas, unos 100.000.",
           "Con los 196.000 m² oficiales salen 101.243 paraguas de golf. Con paraguas plegables normales, de 1 m, harían falta unos 250.000."
         ]
+      },
+      "calc": {
+        "intro": "Dividimos la superficie del plato entre la que cubre un paraguas.",
+        "rows": [
+          {
+            "label": "Superficie colectora de FAST",
+            "value": "196.000 m²",
+            "source": 1
+          },
+          {
+            "label": "Número pi, por el área del círculo",
+            "value": "÷ 3,141593"
+          },
+          {
+            "label": "Radio del paraguas",
+            "value": "÷ 0,785 m",
+            "assumed": true
+          },
+          {
+            "label": "Radio, otra vez",
+            "value": "÷ 0,785 m",
+            "assumed": true
+          }
+        ],
+        "result": "Paraguas de golf"
       }
     },
     {
       "id": "archivo-2026-09-17-3",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "dinero",
       "tag": "Hucha de lujo",
       "title": "Ahorrando 1 € al día, ¿cuántos años tardarías en comprarte un Ferrari?",
@@ -102,8 +127,23 @@
         "steps": [
           "Un Ferrari nuevo de los más baratos cuesta ya varios cientos de miles de euros. Un euro al día son unos 365 al año.",
           "250.000 entre 365 dan unos 700 años.",
-          "Con 240.000 € salen 657,5 años. Si hubieras empezado a ahorrar a mediados del siglo XIV, poco después de la peste negra, ahora estarías a punto de recogerlo."
+          "Con 240.000 € salen 657,5 años. Si hubieras empezado a ahorrar hacia 1369, unos veinte años después de la peste negra, ahora estarías a punto de recogerlo."
         ]
+      },
+      "calc": {
+        "intro": "Dividimos el precio entre lo que se ahorra en un año.",
+        "rows": [
+          {
+            "label": "Precio de la Ferrari Amalfi",
+            "value": "240.000 €",
+            "source": 1
+          },
+          {
+            "label": "Ahorro de un año, a 1 € al día",
+            "value": "÷ 365 €"
+          }
+        ],
+        "result": "657,5 años"
       }
     }
   ]

@@ -51,7 +51,7 @@
     {
       "id": "jornada-2026-11-18-2",
       "revision": 1,
-      "verifiedAt": "2026-11-12",
+      "verifiedAt": "2026-12-27",
       "category": "transporte",
       "ambito": "mundial",
       "tag": "Pesca de bicis",
@@ -61,7 +61,7 @@
       "answer": 41.0958904109589,
       "math": "Waternet, la autoridad del agua de Ámsterdam, saca de los canales entre 12.000 y 15.000 bicicletas al año. Con 15.000: 15.000 ÷ 365 ≈ 41 bicicletas al día.",
       "referenceExpression": "15000 ÷ 365",
-      "assumptions": "Usamos la cifra alta del récord Guinness (15.000 al año), que es la más citada; con 12.000 serían unas 33 al día. Repartimos por igual entre todos los días del año.",
+      "assumptions": "Guinness da entre 12.000 y 15.000 al año y usamos la cifra alta; con 12.000 serían unas 33 al día. Son estimaciones, no un recuento exacto. Repartimos por igual entre todos los días del año.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
@@ -75,7 +75,7 @@
         "steps": [
           "En una ciudad con cientos de miles de bicis y canales por todas partes, que caigan unas cuantas al día parece creíble, pero no cientos.",
           "Si fueran unas 10.000 al año, entre 365 días salen unas 30 al día.",
-          "Con las 15.000 bicicletas al año del récord Guinness salen 41 al día: casi dos por hora, día y noche."
+          "Con 15.000 bicicletas al año, la cifra más alta que da Guinness, salen 41 al día: casi dos por hora, día y noche."
         ]
       },
       "calc": {
@@ -96,7 +96,7 @@
     {
       "id": "jornada-2026-11-18-3",
       "revision": 1,
-      "verifiedAt": "2026-11-12",
+      "verifiedAt": "2026-12-27",
       "category": "arquitectura",
       "ambito": "mundial",
       "tag": "Torre de queso",
@@ -124,7 +124,7 @@
         "heading": "Primero la torre, luego el pan",
         "steps": [
           "El Burj Khalifa pasa de los 800 m: casi un kilómetro de edificio.",
-          "Una hamburguesa doble mide algo menos que un palmo de alto, unos 7 cm: en un metro caben unas 14. 800 × 14 son unas 11.000.",
+          "Una hamburguesa doble mide más o menos un tercio de palmo de alto, unos 7 cm: en un metro caben unas 14. 800 × 14 son unas 11.000.",
           "Con los 829,8 m hasta la punta y hamburguesas de 7 cm salen 11.854. Haría falta un cocinero muy rápido."
         ]
       },

@@ -54,33 +54,38 @@
       }
     },
     {
-      "id": "jornada-2027-02-25-2",
+      "id": "jornada-2027-02-25-2-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "cultura",
       "ambito": "espana",
       "tag": "El Oeste está en Almería",
-      "title": "Viendo sin parar las más de 300 películas que dejó el spaghetti western, ¿cuántos días pasarías en el sofá?",
+      "title": "Viendo sin parar los casi 500 spaghetti westerns que se estrenaron en Italia entre 1962 y 1980, ¿cuántos días pasarías en el sofá?",
       "detail": "Clint Eastwood no cabalgaba por Texas, sino por el desierto de Tabernas, en el sur de España. Los indios eran de los pueblos de al lado.",
       "unit": "días",
-      "answer": 19.791666666666668,
-      "math": "300 películas de 95 minutos son 28.500 minutos. Entre 1.440 por día: 19,8 días.",
-      "referenceExpression": "300 × 95 ÷ 1440",
-      "assumptions": "95 minutos por película es un supuesto. No todas se rodaron en Tabernas, pero sí las más famosas.",
+      "answer": 32.52430555555556,
+      "math": "493 películas de 95 minutos son 46.835 minutos. Entre 1.440 por día: 32,5 días.",
+      "referenceExpression": "493 × 95 ÷ 1440",
+      "assumptions": "493 es el cálculo del historiador Austin Fisher para los wésterns italianos estrenados en Italia entre 1962 y 1980. 95 minutos por película es un supuesto. No todas se rodaron en Tabernas, pero sí las más famosas.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
+          "title": "Austin Fisher · Spaghetti Western Box-Office Stats",
+          "url": "https://www.austinjfisher.com/post/spaghetti-western-box-office-stats",
+          "fact": "Calcula que entre 1962 y 1980 se estrenaron en Italia 493 wésterns italianos."
+        },
+        {
           "title": "El Español · El único desierto de Europa",
           "url": "https://www.elespanol.com/malaga/vivir/20260412/unico-desierto-europa-espana-joya-natural-convirtio-icono-hollywood-trt/1003744199651_0.html",
-          "fact": "El spaghetti western, nacido de los rodajes en Tabernas, dio lugar a más de 300 películas."
+          "fact": "En el desierto de Tabernas se rodaron spaghetti westerns de Sergio Leone."
         }
       ],
       "reasoning": {
         "heading": "Muchos duelos al sol",
         "steps": [
           "Rodar allí era barato, había sol todo el año y el paisaje era igualito que Arizona.",
-          "En un día entero, sin dormir, caben unas 15 películas.",
-          "Necesitarías 19,8 días. Al terminar mirarías a todo el mundo entrecerrando los ojos."
+          "En un día entero, sin dormir, caben unas 15 películas. Para 500 harían falta unos 33 días.",
+          "Con las 493 salen 32,5 días. Al terminar mirarías a todo el mundo entrecerrando los ojos."
         ]
       },
       "calc": {
@@ -88,7 +93,7 @@
         "rows": [
           {
             "label": "Películas",
-            "value": "300",
+            "value": "493",
             "source": 1
           },
           {

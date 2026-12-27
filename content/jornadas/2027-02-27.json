@@ -111,23 +111,28 @@
     {
       "id": "jornada-2027-02-27-3",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "naturaleza",
       "ambito": "latam",
       "tag": "Concierto sin entrada",
-      "title": "¿Cuántas ranitas coquí vivirían en un trozo de bosque de Puerto Rico del tamaño de una cancha de fútbol?",
+      "title": "¿Cuántas ranitas coquí podrían llegar a vivir en un trozo de bosque de Puerto Rico del tamaño de una cancha de fútbol?",
       "detail": "Es una rana diminuta que canta su propio nombre, «co-quí», toda la noche y con un volumen increíble. Los puertorriqueños no saben dormir sin ella.",
       "unit": "ranas",
       "answer": 14280,
-      "math": "Hay unas 20.000 por hectárea. Una cancha ocupa 0,714 hectáreas: 14.280 ranas.",
+      "math": "Se han llegado a estimar unas 20.000 por hectárea. Una cancha ocupa 0,714 hectáreas: 14.280 ranas.",
       "referenceExpression": "20000 × 0,714",
-      "assumptions": "Densidad estimada en los mejores bosques, y cambia con la época del año.",
+      "assumptions": "Usamos la densidad más alta publicada para Puerto Rico, de 1996. Los recuentos varían mucho: otros del mismo bosque dan entre 2.000 y 5.000 por hectárea, y saldrían de 1.400 a 3.600 ranas. La cancha mide 105 × 68 metros.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "Wikipedia · Common coquí",
-          "url": "https://en.wikipedia.org/wiki/Common_coqu%C3%AD",
-          "fact": "Se han estimado densidades de 20.000 ranas por hectárea."
+          "title": "UICN · Global Invasive Species Database, Eleutherodactylus coqui",
+          "url": "https://www.iucngisd.org/gisd/species.php?sc=105",
+          "fact": "El coquí alcanza unos 20.000 ejemplares por hectárea, una de las densidades más altas conocidas en un anfibio."
+        },
+        {
+          "title": "Servicio Forestal de EE. UU. · Coqui frog populations are negatively affected by canopy opening",
+          "url": "https://web.archive.org/web/2020/https://data.fs.usda.gov/research/pubs/iitf/ja_iitf_2014_Klawinski001.pdf",
+          "fact": "En el bosque de Luquillo se ha estimado que llega a 20.570 ranas por hectárea. Este estudio de 2014 contó unas 2.500 y, al revisar datos anteriores, obtuvo entre 2.000 y 5.000."
         }
       ],
       "image": {
@@ -139,18 +144,18 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "reasoning": {
-        "heading": "Dos ranas por metro cuadrado",
+        "heading": "Hasta dos ranas por metro cuadrado",
         "steps": [
-          "Una hectárea son 10.000 metros cuadrados: tocan a dos ranas en cada uno.",
+          "Una hectárea son 10.000 metros cuadrados. En la estimación más alta tocan a dos ranas en cada uno: 20.000.",
           "La cancha es algo menor que una hectárea, así que serán menos de 20.000.",
-          "Unas 14.280, y cantan los machos. Ningún estadio ha tenido nunca una afición tan entregada."
+          "Hasta unas 14.280, y cantan los machos. Ningún estadio ha tenido nunca una afición tan entregada."
         ]
       },
       "calc": {
-        "intro": "Multiplicamos la densidad por el tamaño de una cancha.",
+        "intro": "Multiplicamos la densidad más alta por el tamaño de una cancha.",
         "rows": [
           {
-            "label": "Ranas por hectárea",
+            "label": "Ranas por hectárea, como máximo",
             "value": "20.000",
             "source": 1
           },

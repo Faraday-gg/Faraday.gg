@@ -6,7 +6,7 @@
     {
       "id": "jornada-2027-02-24-1",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "dinero",
       "ambito": "espana",
       "tag": "Bella ciao, bella espalda",
@@ -23,6 +23,11 @@
           "title": "Wikipedia · Money Heist",
           "url": "https://en.wikipedia.org/wiki/Money_Heist",
           "fact": "En el primer atraco imprimen y se llevan 984 millones de euros."
+        },
+        {
+          "title": "Forbes Argentina · La casa de papel en cifras",
+          "url": "https://www.forbesargentina.com/negocios/cuarta-temporada-boom-espanol-casa-papel-cifras-n2062",
+          "fact": "Los billetes que fabrican los atracadores en la Fábrica Nacional de Moneda y Timbre son de 50 euros."
         }
       ],
       "reasoning": {
@@ -44,7 +49,7 @@
           {
             "label": "Valor de un billete",
             "value": "÷ 50 €",
-            "source": 1
+            "source": 2
           },
           {
             "label": "Peso de un billete",
@@ -112,19 +117,19 @@
       }
     },
     {
-      "id": "jornada-2027-02-24-3",
+      "id": "jornada-2027-02-24-3-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "naturaleza",
       "ambito": "mundial",
       "tag": "Un hielo para el refresco",
       "title": "El iceberg A23a llegó a pesar casi un billón de toneladas. Derretido, ¿cuántos años daría de beber a toda la humanidad?",
       "detail": "Un billón es un 1 con doce ceros. Fue el más grande del mundo, medía el doble que Londres y ya se ha hecho pedazos.",
       "unit": "años",
-      "answer": 166.72382636833478,
-      "math": "Un billón de toneladas son mil billones de litros. A 2 litros por persona y día: 167 años.",
-      "referenceExpression": "1000000000000000 ÷ (8216360214 × 2 × 365)",
-      "assumptions": "Redondeamos el peso a un billón. Dos litros al día es lo que bebe una persona, sin contar cocina ni ducha.",
+      "answer": 165.03024793235588,
+      "math": "Un billón de toneladas son mil billones de litros. A 2 litros por persona y día: 165 años.",
+      "referenceExpression": "1000000000000000 ÷ (8300678396 × 2 × 365)",
+      "assumptions": "Redondeamos el peso a un billón. La población es la que calcula la ONU para 2026. Dos litros al día es lo que bebe una persona, sin contar cocina ni ducha.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
@@ -133,9 +138,9 @@
           "fact": "El iceberg A23a pesaba casi un billón de toneladas."
         },
         {
-          "title": "Banco Mundial · Población mundial",
-          "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
-          "fact": "En 2025 había en el mundo unos 8.216 millones de personas."
+          "title": "Worldometer · World Population by Year (datos de la ONU)",
+          "url": "https://www.worldometers.info/world-population/world-population-by-year/",
+          "fact": "En 2026 hay en el mundo 8.300.678.396 personas."
         }
       ],
       "image": {
@@ -150,8 +155,8 @@
         "heading": "El vaso más grande del mundo",
         "steps": [
           "Una tonelada de hielo se convierte en mil litros de agua dulce, sin nada de sal.",
-          "Toda la humanidad bebe unos 16.000 millones de litros al día.",
-          "Habría agua para 167 años. El problema es el de siempre: quién va a buscarlo y con qué pajita."
+          "Toda la humanidad bebe unos 16.600 millones de litros al día.",
+          "Habría agua para 165 años. El problema es el de siempre: quién va a buscarlo y con qué pajita."
         ]
       },
       "calc": {
@@ -164,7 +169,7 @@
           },
           {
             "label": "Habitantes",
-            "value": "÷ 8.216 millones",
+            "value": "÷ 8.300.678.396",
             "source": 2
           },
           {

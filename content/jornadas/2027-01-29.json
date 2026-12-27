@@ -53,7 +53,7 @@
     {
       "id": "jornada-2027-01-29-2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "transporte",
       "ambito": "mundial",
       "tag": "¿Ya hemos llegado?",
@@ -78,10 +78,10 @@
         }
       ],
       "reasoning": {
-        "heading": "De un salto a media vuelta al mundo",
+        "heading": "De un salto a un viaje de más de 18 horas",
         "steps": [
           "2,7 kilómetros se caminan en media hora. El avión los hace en un minuto con buen viento.",
-          "El vuelo largo recorre más de 15.000, casi media vuelta a la Tierra.",
+          "El vuelo largo recorre más de 15.000, más de un tercio de la vuelta a la Tierra.",
           "Cabe 5.685 veces. Haciendo la ida y la vuelta cada día, igualarlo llevaría casi ocho años."
         ]
       },
@@ -103,25 +103,25 @@
       }
     },
     {
-      "id": "jornada-2027-01-29-3",
+      "id": "jornada-2027-01-29-3-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "comida",
       "ambito": "latam",
       "tag": "Pásame la sal",
       "title": "¿Cuántos años duraría la sal del salar de Uyuni si toda la humanidad la usara para comer?",
       "detail": "Está en Bolivia, a más de 3.600 metros de altura, y es el mayor desierto de sal del mundo. Hay hasta hoteles hechos de sal: prohibido lamer las paredes.",
       "unit": "años",
-      "answer": 303.1342297606087,
-      "math": "La humanidad come unos 11 g de sal por persona al día: 33 millones de toneladas al año. 10.000 millones ÷ 33 millones = 303 años.",
-      "referenceExpression": "10000000000 ÷ (0,000011 × 8216360214 × 365)",
-      "assumptions": "11 gramos es la media mundial, más del doble de lo que recomiendan los médicos. Población de 2025.",
+      "answer": 300.05499624064703,
+      "math": "La humanidad come unos 11 g de sal por persona al día: 33 millones de toneladas al año. 10.000 millones ÷ 33,3 millones = 300 años.",
+      "referenceExpression": "10000000000 ÷ (0,000011 × 8300678396 × 365)",
+      "assumptions": "11 gramos es la media mundial de los adultos, más del doble de lo que recomiendan los médicos, y la aplicamos a todo el mundo. Población de 2026.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "Wikipedia · Salar de Uyuni",
-          "url": "https://en.wikipedia.org/wiki/Salar_de_Uyuni",
-          "fact": "Se calcula que contiene 10.000 millones de toneladas de sal."
+          "title": "Guinness World Records · Largest salt flat",
+          "url": "https://www.guinnessworldrecords.com/world-records/82679-largest-salt-flat",
+          "fact": "Se calcula que el salar de Uyuni contiene 10.000 millones de toneladas de sal."
         },
         {
           "title": "OMS · Reducción de la ingesta de sodio",
@@ -129,9 +129,9 @@
           "fact": "La media mundial de los adultos equivale a unos 11 gramos de sal al día; se recomienda menos de 5."
         },
         {
-          "title": "Banco Mundial · Población mundial",
-          "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
-          "fact": "En 2025 había en el mundo unos 8.216 millones de personas."
+          "title": "ONU, en Our World in Data · Población mundial con proyecciones",
+          "url": "https://ourworldindata.org/grapher/population-with-un-projections.csv?csvType=filtered&country=OWID_WRL&time=2010..2040",
+          "fact": "La proyección de la ONU para 2026 es de 8.300.678.396 personas en el mundo."
         }
       ],
       "image": {
@@ -146,8 +146,8 @@
         "heading": "Un salero para tres siglos",
         "steps": [
           "Una persona come unos 4 kilos de sal al año, mucho más de lo que cree.",
-          "Multiplicado por 8.200 millones de personas son 33 millones de toneladas anuales.",
-          "Las 10.000 de millones del salar durarían 303 años. Con la dosis que aconsejan los médicos, más de 600."
+          "Multiplicado por 8.300 millones de personas son 33 millones de toneladas anuales.",
+          "Los 10.000 millones del salar durarían 300 años. Con la dosis que aconsejan los médicos, más de 600."
         ]
       },
       "calc": {
@@ -155,7 +155,7 @@
         "rows": [
           {
             "label": "Sal del salar",
-            "value": "10.000 millones de t",
+            "value": "10.000.000.000 t",
             "source": 1
           },
           {
@@ -165,7 +165,7 @@
           },
           {
             "label": "Habitantes del mundo",
-            "value": "÷ 8.216 millones",
+            "value": "÷ 8.300.678.396",
             "source": 3
           },
           {

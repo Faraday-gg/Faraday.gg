@@ -6,7 +6,7 @@
     {
       "id": "archivo-2026-08-26-1",
       "revision": 1,
-      "verifiedAt": "2026-11-17",
+      "verifiedAt": "2026-12-27",
       "category": "comida",
       "tag": "Pica que pica",
       "title": "Si todos pesaran lo mismo, ¿cuántos jalapeños contendrían tantos capsaicinoides como un Carolina Reaper?",
@@ -14,14 +14,19 @@
       "unit": "jalapeños",
       "answer": 328.2366,
       "math": "Guinness recoge 1.641.183 unidades Scoville para el Carolina Reaper analizado. Para un jalapeño de 5.000, el cociente es 328,2. A igual masa, esa relación aproxima la cantidad de capsaicinoides.",
-      "referenceExpression": "1.641.183 ÷ 5.000",
+      "referenceExpression": "1641183 ÷ 5000",
       "assumptions": "Igualamos las masas y usamos 5.000 unidades Scoville por jalapeño como valor del modelo. Cada fruto puede tener otra masa y otra concentración.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Guinness World Records · Carolina Reaper",
-          "url": "https://www.guinnessworldrecords.com/news/2013/11/confirmed-smokin-eds-carolina-reaper-sets-new-record-for-hottest-chilli-53033",
-          "fact": "El Carolina Reaper analizado promedió 1.641.183 unidades Scoville."
+          "title": "BBC Science Focus · Top 8 hottest peppers in the world",
+          "url": "https://www.sciencefocus.com/science/hottest-pepper-in-the-world",
+          "fact": "El Carolina Reaper promedia 1.641.183 unidades Scoville, dato confirmado por Guinness World Records en 2017."
+        },
+        {
+          "title": "Guinness World Records · Pepper X dethrones Carolina Reaper",
+          "url": "https://www.guinnessworldrecords.com/news/2023/10/pepper-x-dethrones-carolina-reaper-as-worlds-hottest-chilli-pepper-759706",
+          "fact": "El Carolina Reaper, anterior poseedor del récord, promedia 1,64 millones de unidades Scoville."
         },
         {
           "title": "UC Agriculture and Natural Resources · Peppers",
@@ -56,17 +61,17 @@
     },
     {
       "id": "archivo-2026-08-26-2",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "naturaleza",
       "tag": "Reparto de hormigas",
       "title": "Si repartiéramos todas las hormigas del planeta, ¿cuántas le tocarían a cada persona?",
-      "detail": "Con el recuento de un estudio de 2022 y la población mundial de 2024, a partes iguales. No se admiten devoluciones.",
+      "detail": "Con el recuento de un estudio de 2022 y la población mundial de 2026, a partes iguales. No se admiten devoluciones.",
       "unit": "hormigas",
-      "answer": 2439024.3902439023,
-      "math": "Un estudio de 2022 estima unos 20.000 billones de hormigas (2 × 10¹⁶). Entre 8.200 millones de personas: 2 × 10¹⁶ ÷ 8,2 × 10⁹ ≈ 2.439.024 hormigas por persona.",
-      "referenceExpression": "20.000.000.000.000.000 ÷ 8.200.000.000",
-      "assumptions": "La cifra de hormigas es una estimación conservadora con mucha incertidumbre; E. O. Wilson había estimado entre 1.000 y 10.000 billones. Población mundial de 2024 (ONU).",
+      "answer": 2409638.5542168673,
+      "math": "Un estudio de 2022 estima unos 20.000 billones de hormigas (2 × 10¹⁶). Entre 8.300 millones de personas: 2 × 10¹⁶ ÷ 8,3 × 10⁹ ≈ 2.409.639 hormigas por persona.",
+      "referenceExpression": "20000000000000000 ÷ 8300000000",
+      "assumptions": "La cifra de hormigas es una estimación conservadora con mucha incertidumbre; E. O. Wilson había estimado entre 1.000 y 10.000 billones. Población mundial de 2026, según la ONU.",
       "confidence": "Estimación científica + modelo",
       "sources": [
         {
@@ -75,9 +80,9 @@
           "fact": "Un estudio de 2022 estimó unos 20.000 billones (20 quadrillion) de hormigas en la Tierra, con 12 megatoneladas de carbono seco."
         },
         {
-          "title": "ONU · World Population Prospects 2024",
-          "url": "https://www.un.org/sustainabledevelopment/?p=114007",
-          "fact": "La población mundial era de 8.200 millones de personas en 2024."
+          "title": "Our World in Data · Población con proyecciones de la ONU",
+          "url": "https://ourworldindata.org/grapher/population-with-un-projections.csv?csvType=filtered&country=OWID_WRL&time=2025..2027",
+          "fact": "La ONU proyecta 8.300.678.396 habitantes en el mundo en 2026."
         }
       ],
       "reasoning": {
@@ -85,14 +90,30 @@
         "steps": [
           "Hay hormigas en cualquier jardín, en cualquier bosque y en casi cualquier cocina. Seguro que nos tocan muchísimas: millones.",
           "2 × 10¹⁶ ÷ 10¹⁰ = 2 × 10⁶. Unos dos millones por cabeza.",
-          "Con 8.200 millones de personas salen 2.439.024 hormigas. Unos cuantos hormigueros solo para ti."
+          "Con 8.300 millones de personas salen 2.409.639 hormigas. Unos cuantos hormigueros solo para ti."
         ]
+      },
+      "calc": {
+        "intro": "Repartimos todas las hormigas entre todas las personas.",
+        "rows": [
+          {
+            "label": "Hormigas de la Tierra",
+            "value": "20.000 billones",
+            "source": 1
+          },
+          {
+            "label": "Personas en 2026",
+            "value": "÷ 8.300 millones",
+            "source": 2
+          }
+        ],
+        "result": "Hormigas por persona"
       }
     },
     {
       "id": "archivo-2026-08-26-3",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "espacio",
       "tag": "Rover sin prisa",
       "title": "A su velocidad máxima, ¿cuántos días tardaría el rover Perseverance en ir de Madrid a Barcelona por la vía del AVE?",
@@ -113,6 +134,11 @@
           "title": "Wikipedia · Línea de alta velocidad Madrid-Zaragoza-Barcelona-Frontera Francesa",
           "url": "https://es.wikipedia.org/wiki/L%C3%ADnea_de_alta_velocidad_Madrid-Zaragoza-Barcelona-Frontera_Francesa",
           "fact": "La línea mide 621 km entre Madrid y Barcelona."
+        },
+        {
+          "title": "Ara · Madrid-Barcelona high-speed train journey will take 25 minutes longer",
+          "url": "https://en.ara.cat/politics/the-25-minute-increase-in-travel-time-between-madrid-and-barcelona-will-be-extended-until-the-end-of-the-year_1_5639216.html",
+          "fact": "Con la velocidad reducida en varios tramos, el AVE más rápido entre Barcelona y Madrid tarda al menos tres horas, en principio hasta finales de 2026."
         }
       ],
       "reasoning": {
@@ -120,8 +146,28 @@
         "steps": [
           "El rover va más despacio que una persona paseando: unos pocos metros por minuto. Madrid–Barcelona son más de 600 km.",
           "A unos 150 m por hora, 600 km son 4.000 horas: unos 170 días sin parar.",
-          "Con 152 m/h y los 621 km del AVE salen 170,2 días, casi medio año. El AVE tarda unas dos horas y media."
+          "Con 152 m/h y los 621 km del AVE salen 170,2 días, casi medio año. En 2026, con la velocidad limitada en varios tramos, el AVE más rápido tarda unas tres horas."
         ]
+      },
+      "calc": {
+        "intro": "Distancia entre velocidad, y luego de horas a días.",
+        "rows": [
+          {
+            "label": "Línea Madrid-Barcelona",
+            "value": "621 km",
+            "source": 2
+          },
+          {
+            "label": "Velocidad máxima del rover",
+            "value": "÷ 0,152 km/h",
+            "source": 1
+          },
+          {
+            "label": "De horas a días",
+            "value": "÷ 24"
+          }
+        ],
+        "result": "Días de viaje"
       }
     }
   ]

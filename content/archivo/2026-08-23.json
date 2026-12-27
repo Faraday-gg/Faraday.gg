@@ -5,17 +5,17 @@
   "questions": [
     {
       "id": "archivo-2026-08-23-1",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "lugares",
       "tag": "Todos de pie",
       "title": "¿Cuántas ciudades como París harían falta para que toda la humanidad cupiera de pie?",
       "detail": "Cuatro personas por metro cuadrado, como en un concierto apretado, dentro del término municipal de París. Nadie se queda en el Sena.",
       "unit": "Parises",
-      "answer": 19.449715370018975,
-      "math": "8.200 millones de personas a 4 por m² ocupan 2.050 millones de m², es decir, 2.050 km². París tiene 105,4 km²: 2.050 ÷ 105,4 ≈ 19,4 Parises.",
-      "referenceExpression": "8.200.000.000 × 0,25 ÷ 1.000.000 ÷ 105,4",
-      "assumptions": "Población mundial de unos 8.200 millones (ONU, 2024) y 4 personas por m² repartidas de forma uniforme, sin calles, edificios ni río.",
+      "answer": 19.686907020872866,
+      "math": "8.300 millones de personas a 4 por m² ocupan 2.075 millones de m², es decir, 2.075 km². París tiene 105,4 km²: 2.075 ÷ 105,4 ≈ 19,7 Parises.",
+      "referenceExpression": "8300000000 × 0,25 ÷ 1000000 ÷ 105,4",
+      "assumptions": "Población mundial de unos 8.300 millones (proyección de la ONU para 2026) y 4 personas por m² repartidas de forma uniforme, sin calles, edificios ni río.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
@@ -24,9 +24,9 @@
           "fact": "La ciudad de París tiene una superficie de 105,4 km²."
         },
         {
-          "title": "ONU · World Population Prospects 2024",
-          "url": "https://www.un.org/sustainabledevelopment/?p=114007",
-          "fact": "La población mundial era de 8.200 millones de personas en 2024."
+          "title": "Our World in Data · Población con proyecciones de la ONU",
+          "url": "https://ourworldindata.org/grapher/population-with-un-projections.csv?csvType=filtered&country=OWID_WRL&time=2025..2027",
+          "fact": "La ONU proyecta 8.300.678.396 habitantes en el mundo en 2026."
         }
       ],
       "reasoning": {
@@ -34,8 +34,33 @@
         "steps": [
           "La humanidad entera apretada parece enorme, pero de pie ocupamos muy poco. Seguramente unas cuantas ciudades bastan.",
           "8.000 millones ÷ 4 = 2.000 millones de m², unos 2.000 km². Entre 100 km² de París: unos 20.",
-          "Con 8.200 millones y 105,4 km² salen 19,4 Parises. Toda la humanidad, de pie, en un cuadrado de unos 45 km de lado."
+          "Con 8.300 millones y 105,4 km² salen 19,7 Parises. Toda la humanidad, de pie, en un cuadrado de unos 46 km de lado."
         ]
+      },
+      "calc": {
+        "intro": "Primero, cuánto suelo ocupa toda la humanidad de pie. Luego, cuántas veces cabe París en ese suelo.",
+        "rows": [
+          {
+            "label": "Población mundial en 2026",
+            "value": "8.300.000.000 personas",
+            "source": 2
+          },
+          {
+            "label": "Espacio por persona, a 4 por m²",
+            "value": "× 0,25 m²",
+            "assumed": true
+          },
+          {
+            "label": "De m² a km²",
+            "value": "÷ 1.000.000"
+          },
+          {
+            "label": "Superficie de París",
+            "value": "÷ 105,4 km²",
+            "source": 1
+          }
+        ],
+        "result": "19,7 Parises"
       }
     },
     {
@@ -70,23 +95,23 @@
     },
     {
       "id": "archivo-2026-08-23-3",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "transporte",
       "tag": "Hora punta perpetua",
       "title": "¿Cuántas personas suben al metro de Tokio por cada segundo del día?",
-      "detail": "Solo las líneas de Tokyo Metro, con los viajeros diarios del año fiscal 2024 repartidos entre los 86.400 segundos de un día. Los empujadores con guantes blancos no cuentan.",
+      "detail": "Solo las líneas de Tokyo Metro, con los viajeros diarios del año fiscal 2025 repartidos entre los 86.400 segundos de un día. Los empujadores con guantes blancos no cuentan.",
       "unit": "personas/s",
-      "answer": 79.16666666666667,
-      "math": "Tokyo Metro tuvo una media de unos 6,84 millones de viajeros diarios en el año fiscal 2024. 6.840.000 ÷ 86.400 ≈ 79,2 personas por segundo.",
-      "referenceExpression": "6.840.000 ÷ 86.400",
-      "assumptions": "Solo Tokyo Metro; sin las líneas de Toei, que suman unos 2,6 millones más. Repartimos los viajeros entre las 24 horas, aunque el metro cierra de madrugada: en hora punta el ritmo es mucho mayor.",
+      "answer": 81.48148148148148,
+      "math": "Tokyo Metro tuvo una media de 7,04 millones de viajeros diarios en el año fiscal 2025. 7.040.000 ÷ 86.400 ≈ 81,5 personas por segundo.",
+      "referenceExpression": "7040000 ÷ 86400",
+      "assumptions": "Solo Tokyo Metro, de abril de 2025 a marzo de 2026; sin las líneas de Toei, que suman unos 2,6 millones más. Repartimos los viajeros entre las 24 horas, aunque el metro cierra de madrugada: en hora punta el ritmo es mucho mayor.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Wikipedia · Tokyo Metro",
-          "url": "https://en.wikipedia.org/wiki/Tokyo_Metro",
-          "fact": "La compañía tuvo una media de unos 6,84 millones de viajeros diarios en el año fiscal 2024."
+          "title": "Tokyo Metro · Business Situation",
+          "url": "https://www.tokyometro.jp/lang_en/corporate/enterprise/transportation/conditions/index.html",
+          "fact": "La compañía tuvo una media de 7,04 millones de viajeros diarios en el año fiscal 2025."
         }
       ],
       "reasoning": {
@@ -94,8 +119,23 @@
         "steps": [
           "Millones de viajeros al día y un día con menos de cien mil segundos. Saldrán decenas de personas por segundo.",
           "7 millones ÷ 100.000 = 70. El orden de magnitud: unas decenas.",
-          "Con 6,84 millones y 86.400 segundos salen 79,2 personas por segundo. Un autobús lleno cada segundo, todo el día."
+          "Con 7,04 millones y 86.400 segundos salen 81,5 personas por segundo. Un autobús lleno cada segundo, todo el día."
         ]
+      },
+      "calc": {
+        "intro": "Los viajeros de un día, entre los segundos de un día.",
+        "rows": [
+          {
+            "label": "Viajeros diarios de Tokyo Metro",
+            "value": "7.040.000",
+            "source": 1
+          },
+          {
+            "label": "Segundos de un día",
+            "value": "÷ 86.400"
+          }
+        ],
+        "result": "Personas por segundo"
       }
     }
   ]

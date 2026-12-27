@@ -6,22 +6,27 @@
     {
       "id": "archivo-2026-10-30-1",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "historia",
       "tag": "Saludo imperial",
-      "title": "Dedicando diez segundos a cada uno, ¿cuántas horas tardarías en saludar a todos los guerreros de terracota de Xi'an?",
-      "detail": "Diez segundos por soldado: una reverencia, un «buenos días» y al siguiente. Cuenta solo los soldados, no los caballos ni los carros, y no pares ni para comer.",
+      "title": "Dedicando diez segundos a cada uno, ¿cuántas horas tardarías en saludar a todos los guerreros y caballos de terracota de Xi'an?",
+      "detail": "Diez segundos por figura: una reverencia, un «buenos días» y a la siguiente. Los caballos también cuentan, aunque no contesten; los carros, no. Y no pares ni para comer.",
       "unit": "horas",
       "answer": 22.22222222222222,
-      "math": "Las estimaciones de 2007 cifran en más de 8.000 los soldados de las tres fosas. 8.000 × 10 s = 80.000 s; 80.000 ÷ 3.600 ≈ 22,2 horas.",
+      "math": "El director del museo estima que las tres fosas suman cerca de 8.000 figuras, entre guerreros y caballos. 8.000 × 10 s = 80.000 s; 80.000 ÷ 3.600 ≈ 22,2 horas.",
       "referenceExpression": "8000 × 10 ÷ 3600",
-      "assumptions": "Usamos la estimación redonda de 8.000 figuras; muchas siguen enterradas y sin excavar. Suponemos que todas están accesibles y que no pierdes tiempo caminando entre fosas.",
+      "assumptions": "Usamos la estimación redonda de 8.000 figuras, de diciembre de 2024; muchas siguen enterradas y sin excavar. Suponemos que todas están accesibles y que no pierdes tiempo caminando entre fosas.",
       "confidence": "Dato estimado + modelo",
       "sources": [
         {
+          "title": "Global Times · New discoveries made at Terracotta Warriors site",
+          "url": "https://globaltimes.cn/page/202412/1325378.shtml",
+          "fact": "Li Gang, director del museo, calcula unas 6.000 figuras y caballos en la fosa 1 y un total cercano a 8.000 con las fosas 2 y 3."
+        },
+        {
           "title": "Wikipedia · Terracotta Army",
           "url": "https://en.wikipedia.org/wiki/Terracotta_Army",
-          "fact": "Según estimaciones de 2007, las tres fosas contienen más de 8.000 soldados, además de 130 carros y más de 600 caballos."
+          "fact": "Las fosas guardan 520 caballos de carro y 150 de caballería, según estimaciones de 2007."
         }
       ],
       "image": {
@@ -33,27 +38,51 @@
         "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
       },
       "reasoning": {
-        "heading": "Cuenta soldados y conviértelos en tiempo",
+        "heading": "Cuenta figuras y conviértelas en tiempo",
         "steps": [
           "El ejército de terracota suena a miles de figuras. Si fueran 10.000, a diez segundos cada una tendrías 100.000 segundos.",
           "Una hora tiene 3.600 segundos, así que 100.000 segundos son casi 28 horas: más de un día entero saludando.",
-          "Con la estimación de unos 8.000 soldados salen 80.000 segundos, 22,2 horas. Si sumaras los caballos, también habría que saludarlos, y la cifra subiría bastante."
+          "Con la estimación de unas 8.000 figuras salen 80.000 segundos, 22,2 horas. La mayoría son soldados: los caballos son unos cientos y apenas te quitan un par de horas."
         ]
+      },
+      "calc": {
+        "intro": "Multiplicamos las figuras por el tiempo de cada saludo y lo pasamos a horas.",
+        "rows": [
+          {
+            "label": "Guerreros y caballos",
+            "value": "8.000",
+            "source": 1
+          },
+          {
+            "label": "Tiempo por saludo",
+            "value": "× 10 s",
+            "assumed": true
+          },
+          {
+            "label": "Segundos en total",
+            "value": "= 80.000 s"
+          },
+          {
+            "label": "Segundos de una hora",
+            "value": "÷ 3.600"
+          }
+        ],
+        "result": "≈ 22,2 horas"
       }
     },
     {
       "id": "archivo-2026-10-30-2",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "arquitectura",
       "tag": "Torre de pelotas",
-      "title": "¿Cuántas pelotas de tenis cabrían dentro de la Torre de Pisa si fuera hueca?",
-      "detail": "Vacía la torre por dentro (ni muros ni escaleras) y llénala de pelotas de 6,7 cm de diámetro. Trátala como un cilindro recto; la inclinación no cambia el volumen, solo los nervios.",
+      "title": "¿Cuántas pelotas de tenis cabrían en la Torre de Pisa si no tuviera muros ni escaleras?",
+      "detail": "Cuenta todo el volumen exterior de la torre, como si fuera un vaso gigante, y llénalo de pelotas de 6,7 cm de diámetro. Trátala como un cilindro recto; la inclinación no cambia el volumen, solo los nervios.",
       "unit": "pelotas",
       "answer": 42747830.78554742,
-      "math": "Cilindro de 15,484 m de diámetro exterior y 55,86 m de altura: π × 7,742² × 55,86 ≈ 10.519 m³. Una pelota de 6,7 cm ocupa unos 0,000157 m³. Con un 64 % de llenado: 10.519 × 0,64 ÷ 0,000157 ≈ 42,7 millones.",
-      "referenceExpression": "π × 7,742² × 55,86 × 0,64 ÷ (4/3 × π × 0,0335³)",
-      "assumptions": "Modelo de cilindro macizo con el diámetro de la base y la altura del lado bajo. Las esferas iguales amontonadas al azar llenan en torno al 64 % del espacio. Usamos el centro del rango oficial de la ITF (6,54-6,86 cm).",
+      "math": "Cilindro de 15,484 m de diámetro exterior y 55,86 m de altura: π × 7,742² × 55,86 ≈ 10.519 m³. Una pelota de 6,7 cm ocupa unos 0,0001575 m³. Con un 64 % de llenado: 10.519 × 0,64 ÷ 0,0001575 ≈ 42,7 millones.",
+      "referenceExpression": "π × 7,742^2 × 55,86 × 0,64 ÷ (4 ÷ 3 × π × 0,0335^3)",
+      "assumptions": "Modelo de cilindro completo con el diámetro exterior de la base y la altura del lado bajo. La torre real ya tiene un hueco central, pero mucho más estrecho. Las esferas iguales amontonadas al azar llenan en torno al 64 % del espacio. Usamos el centro del rango oficial de la ITF (6,54-6,86 cm).",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
@@ -65,6 +94,11 @@
           "title": "Wikipedia · Tennis ball",
           "url": "https://en.wikipedia.org/wiki/Tennis_ball",
           "fact": "La ITF fija un diámetro oficial de 6,54 a 6,86 cm."
+        },
+        {
+          "title": "Ingenio · Gli interventi che hanno portato alla stabilizzazione della Torre di Pisa",
+          "url": "https://www.ingenio-web.it/articoli/il-consolidamento-della-torre-pendente-di-pisa/",
+          "fact": "El cuerpo central de la torre es un cilindro hueco."
         }
       ],
       "image": {
@@ -80,8 +114,34 @@
         "steps": [
           "La torre mide unos 55 m de alto y unos 15 m de ancho. Como cilindro: 3 × 7,5² × 55 da unos 9.000-10.000 m³.",
           "Una pelota de tenis cabe en un cubo de unos 7 cm: unas 3.000 pelotas por metro cúbico si las colocas en cuadrícula. 10.000 × 3.000 son unos 30 millones.",
-          "Con el volumen real de la esfera y un 64 % de llenado aleatorio salen 42,7 millones. Si restaras los muros de más de 2 m de grosor de la base, el hueco real sería bastante menor."
+          "Con el volumen real de la esfera y un 64 % de llenado aleatorio salen 42,7 millones. En la torre de verdad cabrían muchas menos: solo está libre el hueco central."
         ]
+      },
+      "calc": {
+        "intro": "Calculamos el volumen de la torre y lo dividimos entre el de una pelota.",
+        "rows": [
+          {
+            "label": "Superficie de la base, con 7,742 m de radio",
+            "value": "188,3026 m²",
+            "source": 1
+          },
+          {
+            "label": "Altura del lado bajo",
+            "value": "× 55,86 m",
+            "source": 1
+          },
+          {
+            "label": "Parte que llenan las pelotas",
+            "value": "× 0,64",
+            "assumed": true
+          },
+          {
+            "label": "Volumen de una pelota de 6,7 cm",
+            "value": "÷ 0,00015747914 m³",
+            "source": 2
+          }
+        ],
+        "result": "Pelotas de tenis"
       }
     },
     {

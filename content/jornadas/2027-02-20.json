@@ -4,38 +4,38 @@
   "theme": "Gallinas, caritas y rescates",
   "questions": [
     {
-      "id": "jornada-2027-02-20-1",
+      "id": "jornada-2027-02-20-1-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "naturaleza",
       "ambito": "mundial",
       "tag": "Nos superan en número",
       "title": "¿Cuántos pollos y gallinas hay en el mundo por cada persona?",
       "detail": "Es el ave más numerosa del planeta, con muchísima diferencia. Por ahora no se han organizado.",
       "unit": "gallinas",
-      "answer": 3.2252724210954367,
-      "math": "26.500 millones de aves ÷ 8.216 millones de personas = 3,2.",
-      "referenceExpression": "26500000000 ÷ 8216360214",
-      "assumptions": "Son las vivas en un momento dado. En un año se crían muchas más.",
+      "answer": 3.334755146439479,
+      "math": "27.681 millones de aves ÷ 8.301 millones de personas = 3,3.",
+      "referenceExpression": "27680730000 ÷ 8300678396",
+      "assumptions": "Son las aves vivas en un momento dado, con datos de 2024, el último año publicado. La población es la de 2026. En un año se crían muchas más.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "Wikipedia · Chicken",
-          "url": "https://en.wikipedia.org/wiki/Chicken",
-          "fact": "En 2023 había en el mundo más de 26.500 millones de gallinas y pollos vivos."
+          "title": "FAO (FAOSTAT), en Statistics of the World · Chickens, number of birds",
+          "url": "https://statisticsoftheworld.com/series/FAO.L.HEAD.CHICKENS.A",
+          "fact": "En 2024 había en el mundo 27.680.730.000 pollos y gallinas."
         },
         {
-          "title": "Banco Mundial · Población mundial",
-          "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
-          "fact": "En 2025 había en el mundo unos 8.216 millones de personas."
+          "title": "Worldometer · World Population by Year",
+          "url": "https://www.worldometers.info/world-population/world-population-by-year/",
+          "fact": "La población mundial en 2026 es de 8.300.678.396 personas."
         }
       ],
       "reasoning": {
         "heading": "Un planeta de plumas",
         "steps": [
-          "Con una por persona serían 8.200 millones. Hay más del triple.",
+          "Con una por persona serían 8.300 millones. Hay más del triple.",
           "No hay otra ave que se acerque: del gorrión común se calculan unos 1.600 millones.",
-          "Tocan a 3,2 por cabeza. Si alguna vez se ponen de acuerdo, tenemos un problema."
+          "Tocan a 3,3 por cabeza. Si alguna vez se ponen de acuerdo, tenemos un problema."
         ]
       },
       "calc": {
@@ -43,12 +43,12 @@
         "rows": [
           {
             "label": "Gallinas y pollos",
-            "value": "26.500 millones",
+            "value": "27.680.730.000",
             "source": 1
           },
           {
             "label": "Personas",
-            "value": "÷ 8.216 millones",
+            "value": "÷ 8.300.678.396",
             "source": 2
           }
         ],
@@ -104,28 +104,28 @@
     {
       "id": "jornada-2027-02-20-3",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "historia",
       "ambito": "latam",
       "tag": "El rescate de Atahualpa",
       "title": "El inca Atahualpa ofreció llenar de oro una habitación para que lo soltaran. Fundido, ¿qué grosor en milímetros tendría ese oro en el suelo?",
-      "detail": "Pasó en Cajamarca, en 1532. Juntaron joyas y vasijas de todo el imperio: 6.087 kg de oro. La sala medía 7,3 × 5,5 metros.",
+      "detail": "Pasó en Cajamarca, en 1532. Juntaron joyas y vasijas de todo el imperio: 6.087 kg de oro. Tomamos una sala de 7,3 × 5,5 metros.",
       "unit": "mm",
       "answer": 7.855257809122527,
       "math": "6.087 kg de oro ocupan 0,315 m³. Repartidos en 40 m² de suelo: 7,9 mm.",
       "referenceExpression": "6087 ÷ 19300 ÷ (7,3 × 5,5) × 1000",
-      "assumptions": "Oro puro, a 19.300 kg por metro cúbico. Las medidas de la sala cambian un poco según el cronista.",
+      "assumptions": "La sala es un supuesto: los testigos dan desde unos 6 × 4,6 metros hasta 9 × 10,7. El oro era de 22,5 quilates, pero lo contamos como puro, a 19.300 kg por metro cúbico.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "El Comercio · El tesoro inca de Atahualpa",
+          "title": "El Comercio · Buscadores del tesoro inca",
           "url": "https://www.elcomercio.com/tendencias/buscadores-tesoro-inca-atahualpa-incas/",
-          "fact": "El rescate sumó 6.087 kg de oro y casi el doble de plata."
+          "fact": "La fundición del rescate sumó 6.087 kg de oro de 22,5 quilates y 11.793 kg de plata."
         },
         {
-          "title": "World History Encyclopedia · Pizarro y Atahualpa",
-          "url": "https://www.worldhistory.org/trans/es/2-704/pizarro-y-atahualpa-la-maldicion-inca-del-oro-perd/",
-          "fact": "Atahualpa ofreció llenar de tesoros una sala para recuperar la libertad."
+          "title": "PBS · Conquistadors, Pizarro",
+          "url": "https://www.pbs.org/conquistadors/pizarro/pizarro_h02.html",
+          "fact": "Atahualpa ofreció llenar una sala. Jerez la describe de 22 × 17 pies, Mena de 25 × 15, Hernando Pizarro de 30 × 35 y Ruiz de Arce de 20 × 15."
         }
       ],
       "reasoning": {
@@ -146,12 +146,13 @@
           },
           {
             "label": "Peso de 1 m³ de oro",
-            "value": "÷ 19.300 kg"
+            "value": "÷ 19.300 kg",
+            "assumed": true
           },
           {
             "label": "Suelo de la sala",
             "value": "÷ 40,15 m²",
-            "source": 2
+            "assumed": true
           },
           {
             "label": "Milímetros por metro",

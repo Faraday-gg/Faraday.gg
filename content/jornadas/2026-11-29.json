@@ -6,7 +6,7 @@
     {
       "id": "jornada-2026-11-29-1",
       "revision": 1,
-      "verifiedAt": "2026-11-12",
+      "verifiedAt": "2026-12-27",
       "category": "cultura",
       "ambito": "mundial",
       "tag": "Ayer y siempre",
@@ -14,20 +14,25 @@
       "detail": "«Yesterday» es la canción más versionada de los Beatles: la han grabado desde Frank Sinatra hasta Marvin Gaye. Pon los auriculares y escucha una versión tras otra, cada una tan larga como la original, sin pausas ni anuncios.",
       "unit": "horas",
       "answer": 75.16666666666667,
-      "math": "Se calculan unas 2.200 versiones grabadas de «Yesterday». La original dura 2:03, es decir, 123 segundos. 2.200 × 123 = 270.600 segundos; entre 3.600, unas 75,2 horas.",
+      "math": "La web oficial de los Beatles habla de más de 2.200 versiones de «Yesterday»; tomamos 2.200. La original dura 2:03, es decir, 123 segundos. 2.200 × 123 = 270.600 segundos; entre 3.600, unas 75,2 horas.",
       "referenceExpression": "2200 × 123 ÷ 3600",
-      "assumptions": "El número de versiones no está cerrado: Guinness hablaba de 1.600 en 1986 y otras fuentes dan más de 2.200. Suponemos que todas duran lo mismo que la original; muchas son más largas.",
+      "assumptions": "Nadie tiene un recuento cerrado: Guinness hablaba de 1.600 versiones en 1986, la web de los Beatles da más de 2.200 y uDiscover Music calcula más de 3.000. Con 3.000 saldrían 102,5 horas. Suponemos que todas duran lo mismo que la original; muchas son más largas.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "Wikipedia · Yesterday (Beatles song)",
-          "url": "https://en.wikipedia.org/wiki/Yesterday_(Beatles_song)",
-          "fact": "La canción dura 2:03 y se le atribuyen unas 2.200 versiones; Guinness contaba 1.600 en enero de 1986."
+          "title": "The Beatles · Yesterday",
+          "url": "https://www.thebeatles.com/yesterday",
+          "fact": "La canción dura 2:03 y tiene más de 2.200 versiones."
         },
         {
-          "title": "Guinness World Records · Most covered act",
-          "url": "https://www.guinnessworldrecords.com/world-records/509167-most-covered-act",
-          "fact": "Los Beatles son el grupo más versionado y «Yesterday» (1965) es su composición con más versiones."
+          "title": "uDiscover Music · Is The Beatles’ ‘Yesterday’ The Best Song Ever Written?",
+          "url": "https://www.udiscovermusic.com/stories/beatles-yesterday-best-song-ever-written",
+          "fact": "Se calcula que hay más de 3.000 versiones de «Yesterday»."
+        },
+        {
+          "title": "Wikipedia · Yesterday (song)",
+          "url": "https://en.wikipedia.org/wiki/Yesterday_(song)",
+          "fact": "Guinness contaba 1.600 versiones en enero de 1986."
         }
       ],
       "reasoning": {
@@ -41,8 +46,8 @@
       "calc": {
         "intro": "Todas las versiones con la duración de la original, pasadas a horas.",
         "rows": [
-          {"label": "Versiones grabadas", "value": "2.200"},
-          {"label": "Duración de la canción", "value": "× 123 s"},
+          {"label": "Versiones grabadas", "value": "2.200", "source": 1},
+          {"label": "Duración de la canción", "value": "× 123 s", "source": 1},
           {"label": "Segundos por hora", "value": "÷ 3.600"}
         ],
         "result": "Horas de «Yesterday»"

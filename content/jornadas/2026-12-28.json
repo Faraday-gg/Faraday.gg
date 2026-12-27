@@ -53,7 +53,7 @@
     {
       "id": "jornada-2026-12-28-2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "historia",
       "ambito": "espana",
       "tag": "La abuela de Europa",
@@ -63,7 +63,7 @@
       "answer": 7.77363184079602,
       "math": "Cádiz tiene unos 3.125 años; Nueva York, 402. 3.125 ÷ 402 = 7,8 veces.",
       "referenceExpression": "(1100 + 2026 − 1) ÷ (2026 − 1624)",
-      "assumptions": "La fecha de Cádiz, hacia 1100 a. C., es la tradicional; los restos encontrados son algo posteriores. Restamos uno porque no hubo año cero.",
+      "assumptions": "La fecha de Cádiz, hacia 1100 a. C., es la tradicional; los restos más antiguos encontrados son unos tres siglos posteriores. Restamos uno porque no hubo año cero.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
@@ -75,6 +75,11 @@
           "title": "Wikipedia · New York City",
           "url": "https://en.wikipedia.org/wiki/New_York_City",
           "fact": "Los colonos holandeses se establecieron allí en 1624."
+        },
+        {
+          "title": "Universidad de Murcia · Gadir-Gades-Cádiz",
+          "url": "https://um.es/arqueologia/wp-content/uploads/2016/01/04-Gadir-Gades-Cádiz-Muchas-novedades-pendientes-de-una-interpretación-global.pdf",
+          "fact": "La tradición pone la fundación hacia 1100 a. C.; los materiales más antiguos encontrados son de finales del siglo IX a. C."
         }
       ],
       "reasoning": {
@@ -105,7 +110,7 @@
     {
       "id": "jornada-2026-12-28-3",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "cultura",
       "ambito": "mundial",
       "tag": "La mentira más larga",
@@ -115,13 +120,13 @@
       "answer": 53687.0912,
       "math": "5 cm duplicados 30 veces son 5 × 1.073.741.824 cm: unos 53.687 km.",
       "referenceExpression": "5 × 2^30 ÷ 100000",
-      "assumptions": "Los 5 cm iniciales y la duplicación son reglas inventadas para el juego. En el cuento de Collodi la nariz crece, pero no dice cuánto.",
+      "assumptions": "Los 5 cm iniciales y la duplicación son reglas inventadas para esta pregunta. En el cuento de Collodi la nariz crece dos dedos con la primera mentira y sigue alargándose con las siguientes, pero no dice que se duplique.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Wikipedia · Pinocchio",
-          "url": "https://en.wikipedia.org/wiki/Pinocchio",
-          "fact": "La nariz de Pinocho crece cuando miente, según el personaje creado por Carlo Collodi."
+          "title": "Wikisource · Le avventure di Pinocchio, capítulo 17",
+          "url": "https://it.wikisource.org/wiki/Le_avventure_di_Pinocchio/Capitolo_17",
+          "fact": "Con la primera mentira, la nariz de Pinocho crece de golpe dos dedos; con la segunda, sigue creciendo."
         },
         {
           "title": "Wikipedia · Earth",

@@ -35,23 +35,28 @@
     },
     {
       "id": "archivo-2026-09-16-2",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "lugares",
       "tag": "Cruce concurrido",
       "title": "¿Cuántas personas entran en Times Square por minuto, de media, a lo largo del día?",
       "detail": "El cruce más fotografiado del planeta, contado como si fuera un torniquete. Reparte los peatones diarios por igual en las 24 horas, aunque a las cuatro de la mañana haya menos gente.",
       "unit": "personas/min",
-      "answer": 152.77777777777777,
-      "math": "En 2024 entraron en Times Square unos 220.000 peatones al día. Un día tiene 1.440 minutos: 220.000 ÷ 1.440 = 152,8 personas por minuto.",
-      "referenceExpression": "220000 ÷ 1440",
-      "assumptions": "Reparto uniforme en 24 horas. En hora punta la cifra se multiplica y de madrugada cae mucho.",
+      "answer": 153.78958333333333,
+      "math": "En 2025 entraron en Times Square 221.457 personas al día de media. Un día tiene 1.440 minutos: 221.457 ÷ 1.440 = 153,8 personas por minuto.",
+      "referenceExpression": "221457 ÷ 1440",
+      "assumptions": "Media diaria de 2025, el último año completo publicado, con reparto uniforme en 24 horas. En hora punta la cifra se multiplica y de madrugada cae mucho.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
+          "title": "Times Square Alliance · 2026 Annual Report",
+          "url": "https://cdn.prod.website-files.com/66164ec19113caaa1f66178a/69f11e00939cec42f04a517a_TSA_Annual%20Report_2026-v2.pdf",
+          "fact": "En 2025 Times Square tuvo una media de 221.457 visitantes al día, un 1,2 % más que en 2024."
+        },
+        {
           "title": "Times Square Alliance · Market Research & Data",
           "url": "https://www.timessquarenyc.org/business-community/market-research-data",
-          "fact": "En 2024 entraron en Times Square unos 220.000 peatones al día; los días de más afluencia llegan a 330.000."
+          "fact": "Los días de más afluencia llegan a 330.000 peatones."
         }
       ],
       "reasoning": {
@@ -59,8 +64,23 @@
         "steps": [
           "Times Square recibe cientos de miles de personas al día: piensa en 200.000 como primer intento.",
           "Un día tiene 1.440 minutos. 200.000 ÷ 1.440 da unas 140 personas por minuto: más de dos por segundo.",
-          "Con los 220.000 peatones diarios de 2024 salen 152,8 personas por minuto. En un día punta de 330.000, serían 229."
+          "Con los 221.457 visitantes diarios de 2025 salen 153,8 personas por minuto. En un día punta de 330.000, serían 229."
         ]
+      },
+      "calc": {
+        "intro": "Se reparten las personas de un día medio entre los minutos que tiene el día.",
+        "rows": [
+          {
+            "label": "Personas al día en 2025",
+            "value": "221.457 personas",
+            "source": 1
+          },
+          {
+            "label": "Minutos de un día",
+            "value": "÷ 1.440 min"
+          }
+        ],
+        "result": "153,8 personas por minuto"
       }
     },
     {

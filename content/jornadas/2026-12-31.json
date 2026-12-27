@@ -4,47 +4,52 @@
   "theme": "Latidos, eras y órbitas",
   "questions": [
     {
-      "id": "jornada-2026-12-31-1",
+      "id": "jornada-2026-12-31-1-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "deportes",
       "ambito": "espana",
       "tag": "Corazón en modo ahorro",
       "title": "¿Cuántos latidos se ahorraba al día el corazón de Miguel Induráin en reposo, comparado con uno normal?",
       "detail": "El ciclista español ganó cinco Tours seguidos con un pulso que asustaba a los médicos. Comparamos un día entero de sofá.",
       "unit": "latidos",
-      "answer": 54720,
-      "math": "Un pulso normal ronda 66 latidos por minuto; el suyo bajaba a 28. La diferencia, 38, por 1.440 minutos: 54.720.",
-      "referenceExpression": "(66 − 28) × 1440",
-      "assumptions": "Usamos el centro del rango habitual (60 a 72) y su pulso más bajo, como si durara todo el día.",
+      "answer": 61920,
+      "math": "El corazón de un hombre adulto late de media 71 veces por minuto en reposo; el suyo bajaba a 28. La diferencia, 43, por 1.440 minutos: 61.920.",
+      "referenceExpression": "(71 − 28) × 1440",
+      "assumptions": "71 es la media de los hombres adultos medida en Estados Unidos. Para Induráin usamos los 28 que recuerda su médico, como si duraran todo el día.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "Wikipedia · Miguel Induráin",
-          "url": "https://en.wikipedia.org/wiki/Miguel_Indurain",
-          "fact": "Su pulso en reposo llegaba a 28 latidos por minuto, frente a los 60-72 de una persona media."
+          "title": "CDC · Resting Pulse Rate Reference Data",
+          "url": "https://www.cdc.gov/nchs/data/nhsr/nhsr041.pdf",
+          "fact": "El pulso medio en reposo de los hombres adultos es de 71 latidos por minuto."
+        },
+        {
+          "title": "Trendencias · El médico de Miguel Induráin recuerda su extraordinaria condición física",
+          "url": "https://www.trendencias.com/hombres/jose-calabuig-medico-miguel-indurain-tenia-28-pulsaciones-reposo-prueba-esfuerzo-pedaleaba-a-500-vatios-ponia-maquina-clinica-casi-al-rojo-vivo",
+          "fact": "Su médico cuenta que tenía 28 pulsaciones por minuto en reposo."
         }
       ],
       "reasoning": {
         "heading": "Un motor de pocas revoluciones",
         "steps": [
           "Un corazón muy entrenado mueve más sangre en cada latido, así que necesita latir menos.",
-          "Si late unas 40 veces menos por minuto, en una hora se ahorra 2.400 latidos.",
-          "En un día son 54.720 latidos menos. Ver una película con él era ver latir su corazón cada dos segundos."
+          "Si late unas 43 veces menos por minuto, en una hora se ahorra 2.580 latidos.",
+          "En un día son 61.920 latidos menos. Ver una película con él era ver latir su corazón cada dos segundos."
         ]
       },
       "calc": {
         "intro": "Restamos los pulsos y multiplicamos por los minutos del día.",
         "rows": [
           {
-            "label": "Pulso normal",
-            "value": "66 por minuto",
+            "label": "Pulso medio de un hombre",
+            "value": "71 por minuto",
             "source": 1
           },
           {
             "label": "Pulso de Induráin",
             "value": "− 28 por minuto",
-            "source": 1
+            "source": 2
           },
           {
             "label": "Minutos de un día",
@@ -57,23 +62,33 @@
     {
       "id": "jornada-2026-12-31-2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "historia",
       "ambito": "espana",
       "tag": "Casi medianoche",
-      "title": "Si los 850.000 años desde los primeros humanos de Atapuerca fueran un solo día, ¿cuántos segundos antes de medianoche habría llegado Colón a América?",
+      "title": "Si los 850.000 años desde el Homo antecessor de Atapuerca fueran un solo día, ¿cuántos segundos antes de medianoche habría llegado Colón a América?",
       "detail": "En esta sierra de Burgos aparecieron algunos de los restos humanos más antiguos de Europa. El día empieza con ellos y las campanadas suenan ahora mismo.",
       "unit": "segundos",
       "answer": 54.27952941176471,
       "math": "De 1492 a 2026 van 534 años. 534 ÷ 850.000 × 86.400 segundos = 54 segundos.",
       "referenceExpression": "(2026 − 1492) ÷ 850000 × 86400",
-      "assumptions": "Usamos la edad más alta de las dataciones del Homo antecessor, entre 780.000 y 850.000 años.",
+      "assumptions": "Usamos la edad redonda que da el equipo de la excavación en 2026. Un diente fechado directamente da entre 772.000 y 949.000 años. En Atapuerca hay restos humanos aún más antiguos, de otra especie.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "Wikipedia · Homo antecessor",
-          "url": "https://es.wikipedia.org/wiki/Homo_antecessor",
-          "fact": "Los restos de Atapuerca se han fechado entre hace 780.000 y 850.000 años."
+          "title": "IPHES-CERCA · Atapuerca reveals a much more complete Homo antecessor population",
+          "url": "https://comunicacio.iphes.cat/eng/news/new/1128.htm",
+          "fact": "El Homo antecessor vivió en la Gran Dolina de Atapuerca hace unos 850.000 años, según el equipo de la excavación en julio de 2026."
+        },
+        {
+          "title": "CORDIS · Una especie fósil de humano de Europa occidental podría tener casi un millón de años",
+          "url": "https://cordis.europa.eu/article/id/123543-a-human-fossil-species-in-western-europe-could-be-close-to-a-million-years-old/es",
+          "fact": "El Homo antecessor probablemente vivió hace entre 772.000 y 949.000 años."
+        },
+        {
+          "title": "Junta de Extremadura · Atapuerca reescribe la historia del primer poblamiento europeo",
+          "url": "https://www.juntaex.es/w/atapuerca-reescribe-la-historia-del-primer-poblamiento-europeo?inheritRedirect=true",
+          "fact": "Una cara hallada en la Sima del Elefante, atribuida a Homo affinis erectus, tiene entre 1,1 y 1,4 millones de años."
         }
       ],
       "reasoning": {
@@ -81,7 +96,7 @@
         "steps": [
           "En este reloj, cada segundo equivale a casi diez años.",
           "Colón llegó hace algo más de 500 años, así que falta alrededor de un minuto para las doce.",
-          "Son 54 segundos. Los romanos llegarían tres minutos antes de medianoche, y tú, en los últimos segundos."
+          "Son 54 segundos. Los romanos llegarían a Hispania casi cuatro minutos antes de medianoche, y tú, en los últimos segundos."
         ]
       },
       "calc": {
@@ -92,7 +107,7 @@
             "value": "534"
           },
           {
-            "label": "Años desde Atapuerca",
+            "label": "Años desde el Homo antecessor",
             "value": "÷ 850.000",
             "source": 1
           },

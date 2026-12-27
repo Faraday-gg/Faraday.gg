@@ -1,6 +1,6 @@
 # Auditoría editorial del banco de preguntas
 
-- **Estado:** Inventario y aritmética revisados en el repositorio y en Supabase. En curso la revisión individual de las fuentes.
+- **Estado:** hecha la [segunda auditoría](#segunda-auditoría-diciembre-de-2026), pregunta por pregunta y contra sus fuentes (27 de diciembre de 2026).
 - **Fecha de la primera pasada:** 17 de noviembre de 2026.
 
 ## Alcance y resultados
@@ -70,3 +70,66 @@ Otro ejemplo que requiere decidir cómo versionar la puntuación: el maratón de
 1. Revisar en tandas las fuentes pendientes. De las 98 preguntas no generadas por plantilla en la captura de Supabase, 17 coinciden por id con las reescrituras de las dos primeras tandas y 81 quedan pendientes de revisión individual. Priorizar los enlaces rotos, los datos que carecen de respaldo y las discrepancias de alcance.
 2. Ejecutar `node research/auditar-preguntas.mjs --json` para obtener un inventario del repositorio con valor calculado, respuesta, fuentes y alertas. `--snapshot archivo.json` analiza una captura de las jornadas de la API con el mismo criterio. La comprobación aritmética se hace sin red.
 3. Usar ids nuevos para las preguntas que cambien de objetivo y colocar esas versiones en jornadas donde puedan publicarse preservando el historial.
+
+## Segunda auditoría (diciembre de 2026)
+
+Empezó el 26 de diciembre de 2026, a petición de Luis: que ninguna respuesta use un dato inventado o anterior al último publicado. Cambios, uno a uno: [correcciones](auditoria-2026-12-correcciones.md).
+
+| Conjunto | Revisado | Se corrige |
+| --- | ---: | ---: |
+| Preguntas que aún no han salido (28 de diciembre a 1 de marzo) | 192 de 192, dos veces | 120 |
+| Preguntas ya jugadas (9 de agosto a 27 de diciembre) | 423 de 423, dos veces | 222 |
+| Preguntas que la web enseña distintas del repositorio | 32 de 32 | 8 |
+| Listas de Ascensión | 66 de 66 | 61 |
+| Gráficas de Traza | 108 de 108 | 69 |
+| Fotos de Archivo Vivo | 13 de 13 | 5 |
+
+**Método.** Un agente abre las fuentes de cada pregunta, rehace la cuenta y busca un dato más nuevo. Lo que marca pasa a un segundo agente, que calcula su propia respuesta antes de ver la del juego y la del primero. Lo que el primero da por bueno lo repasa otro agente que no ha visto el resultado. Después decide el coordinador, con las dos opiniones delante, y un tercer agente lee el texto final. Cada cifra que cambia tiene una fuente que se ha abierto y una cita literal.
+
+**Criterio.** Manda el último dato publicado por la fuente más directa. Si una fuente seria da otra cifra, se dice en `assumptions`. Un supuesto del juego (el peso de una maleta, los segundos de un gesto) se deja si es razonable y se declara como supuesto.
+
+**Qué se encontró.** De las 647 preguntas, 297 estaban bien del todo y en 202 solo fallaba una frase o una fuente. En 148 cambia la cifra, y en 136 de ellas el jugador lo nota, porque el resultado redondeado es otro. En 47, el cambio pasa del 10 %. De cada diez cifras que cambian, unas seis eran datos viejos, tres estaban mal y una no la respaldaba nadie.
+
+**Lo que más se repetía:**
+
+- Datos de 2023 o 2024 cuando ya había de 2025 o 2026: población, producción, visitantes, reproducciones, precios.
+- Cifras redondas repetidas en internet que la fuente original no da, como los 100.000 km de vasos sanguíneos (son de 9.000 a 19.000) o los 11 km de murallas de Cartagena (4,5 km).
+- Peso o medida de otra cosa: plátanos pesados sin piel y cosechados con ella, o la aguja entera del Big Ben como si toda fuera radio.
+- Frases del tercer paso que dejaban de ser verdad al hacer la cuenta: «casi dos meses» para 50 días.
+
+**Cuánto error puede quedar.** Al acabar se sortearon 48 preguntas entre las 615 del repositorio, mitad corregidas y mitad intactas, y cuatro agentes nuevos las comprobaron desde cero sin saber cuáles eran unas y otras. Las 48 respuestas estaban bien y al día; en dos había un detalle del texto o de la fuente, ya corregido. Con una muestra de ese tamaño, si quedaran respuestas malas serían como mucho unas seis de cada cien (con un 95 % de confianza).
+
+### Datos por vigilar
+
+Estaban al día el 27 de diciembre de 2026, pero es probable que cambien antes de que salga la pregunta o poco después.
+
+| Sale | Dato | Dónde mirarlo |
+| --- | --- | --- |
+| 2/1 | Estrellas del Paseo de la Fama de Hollywood | Web del paseo |
+| 7/1 | Ceros quitados al bolívar, si Venezuela vuelve a cambiar la moneda | Banco Central de Venezuela |
+| 14/1 | Récord de distancia de un avión de papel | Guinness |
+| 20/1 | Récord de salto con pértiga de Duplantis | World Athletics |
+| 21/1 | Población de España (sale en varias preguntas) | INE, estadística continua |
+| 28/1 | Mensajes diarios de ChatGPT | OpenAI |
+| 30/1 | Naranjos de Sevilla | Ayuntamiento |
+| 6 y 7/2 | Carnavales de Río y de Oruro | Organizadores, tras la edición de 2027 |
+| 11/2 | Exportación de flores de Colombia | Asocolflores |
+| 12/2 | Cuenta de Big Mac de Don Gorske | Guinness |
+| Archivo | Salario mínimo de 2027 (1.286 € según el BOE) y visitantes del Louvre de 2026 | BOE y museo |
+
+### Preguntas doradas de la PR #211
+
+Las 31 preguntas de esa PR, sin fusionar, también se comprobaron. No se han tocado. Antes de fusionarla conviene corregir diez:
+
+| Pregunta | Qué falla |
+| --- | --- |
+| `dorada-04` | El Transiberiano cruza ocho husos horarios; siete son las horas de diferencia |
+| `dorada-07` | La NASA dice 925.335 libras; con las 925.000 escritas la cuenta no da la respuesta |
+| `dorada-08` | La cuenta usa 1,609 y la respuesta, 1,609344 |
+| `dorada-16` | El diámetro del Sol es de 1.391.400 km, no 1.392.700 |
+| `dorada-19` | Las mediciones del Nilo llegan a 7.088 km, no a 6.853 |
+| `dorada-20` | Hyperion medía 116,22 m en 2026, no 115,9 |
+| `dorada-23` | Ethnologue cuenta 7.170 lenguas en su edición de 2026, no 7.168 |
+| `dorada-29` | El estudio más reciente da 206.000 m³/s para el Amazonas, como el resto del juego |
+| `dorada-30` | El recuento de 2023 da 32 billones de células de media entre hombre y mujer, no 37,2 |
+| `dorada-31` | La página enlazada no trae ni las coordenadas ni la distancia |

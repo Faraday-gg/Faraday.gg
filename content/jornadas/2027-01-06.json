@@ -6,7 +6,7 @@
     {
       "id": "jornada-2027-01-06-1",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "comida",
       "ambito": "espana",
       "tag": "Fila con sorpresa",
@@ -16,19 +16,24 @@
       "answer": 9000,
       "math": "30 millones de roscones × 30 cm = 9.000 km.",
       "referenceExpression": "30000000 × 0,3 ÷ 1000",
-      "assumptions": "La cifra es la estimación del sector para la campaña 2025-2026. El tamaño de 30 cm es de un roscón familiar.",
+      "assumptions": "La cifra es la previsión del sector para la campaña 2026-2027, de cerca de 30 millones. El tamaño de 30 cm es de un roscón familiar.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "OCU · Roscones de Reyes",
-          "url": "https://www.ocu.org/organizacion/prensa/notas-de-prensa/2025/rosconesnata291225",
-          "fact": "Se calcula que en España se venden unos 30 millones de roscones en estas fechas."
+          "title": "elDiario.es · Sin fantasías para el roscón de Reyes",
+          "url": "https://www.eldiario.es/consumoclaro/fantasias-roscon-reyes-nata-sigue-relleno-preferido-pm_1_13757877.html",
+          "fact": "La asociación de la industria panadera prevé esta campaña cerca de treinta millones de roscones."
+        },
+        {
+          "title": "INE · Estadística Continua de Población, 1 de octubre de 2026",
+          "url": "https://www.ine.es/dyngs/Prensa/ECP3T26.htm",
+          "fact": "En España había 19.953.529 hogares el 1 de octubre de 2026."
         }
       ],
       "reasoning": {
         "heading": "Un roscón por casa y otro de repuesto",
         "steps": [
-          "En España hay unos 19 millones de hogares, así que tocan a más de un roscón y medio por casa.",
+          "En España hay casi 20 millones de hogares, así que tocan a un roscón y medio por casa.",
           "Tres roscones de 30 cm hacen casi un metro. Diez millones de metros son 10.000 km.",
           "Salen 9.000 km de roscones: la distancia de Madrid a Ciudad de México, con nata todo el camino."
         ]
@@ -55,19 +60,19 @@
       }
     },
     {
-      "id": "jornada-2027-01-06-2",
+      "id": "jornada-2027-01-06-2-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "transporte",
       "ambito": "mundial",
       "tag": "Camellos con prisa",
       "title": "Si los Reyes Magos salieron de Babilonia en Nochebuena y llegaron a Belén el 6 de enero, ¿cuántos kilómetros hicieron de media cada noche?",
-      "detail": "Viajaban de noche, para no perder la estrella. En línea recta, doce noches y cero áreas de servicio.",
+      "detail": "Viajaban de noche, para no perder la estrella. En línea recta, trece noches y cero áreas de servicio.",
       "unit": "km",
-      "answer": 72.70833333333333,
-      "math": "De Babilonia a Belén hay unos 872 km en línea recta. Entre 12 noches: 73 km por noche.",
-      "referenceExpression": "872,5 ÷ 12",
-      "assumptions": "El Evangelio solo dice que venían «de Oriente»; Babilonia es una de las hipótesis. Distancia calculada con las coordenadas de ambas ciudades.",
+      "answer": 67.11538461538461,
+      "math": "De Babilonia a Belén hay unos 872 km en línea recta. Entre 13 noches: 67 km por noche.",
+      "referenceExpression": "872,5 ÷ 13",
+      "assumptions": "El Evangelio solo dice que venían «de Oriente»; Babilonia es una de las hipótesis. Distancia calculada con las coordenadas de ambas ciudades. Contamos desde la noche del 24 de diciembre hasta la del 5 de enero.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
@@ -82,11 +87,11 @@
         }
       ],
       "reasoning": {
-        "heading": "Doce noches por el desierto",
+        "heading": "Trece noches por el desierto",
         "steps": [
           "Entre Babilonia, en el actual Irak, y Belén hay un desierto de casi 900 kilómetros.",
           "Un camello cargado camina a unos 5 km/h: en una noche larga de invierno puede hacer 50 o 60 km.",
-          "Para llegar a tiempo tenían que hacer 73 cada noche. O los camellos trotaban, o el oro pesaba menos de lo que decían."
+          "Para llegar a tiempo tenían que hacer 67 cada noche. O los camellos trotaban, o el oro pesaba menos de lo que decían."
         ]
       },
       "calc": {
@@ -98,7 +103,7 @@
           },
           {
             "label": "Noches de viaje",
-            "value": "÷ 12",
+            "value": "÷ 13",
             "assumed": true
           }
         ],

@@ -116,20 +116,30 @@
     },
     {
       "id": "jornada-2026-11-17-3",
-      "revision": 1,
-      "verifiedAt": "2026-11-17",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "lugares",
       "ambito": "latam",
       "tag": "Abrazo amurallado",
       "title": "¿Cuántas personas de la mano harían falta para abrazar las murallas de Cartagena de Indias?",
-      "detail": "El centro histórico de Cartagena (Colombia) está rodeado por 11 km de murallas de piedra. Pon gente en fila, de la mano y con los brazos estirados, a lo largo de todo el muro. Cada persona abarca 1,70 m. Bajo el sol del Caribe, con sombrero.",
+      "detail": "Las murallas de piedra protegen el centro histórico de Cartagena (Colombia). Pon gente en fila, de la mano y con los brazos estirados, a lo largo de todo el muro que queda en pie. Cada persona abarca 1,70 m. Bajo el sol del Caribe, con sombrero.",
       "unit": "personas",
-      "answer": 6470.588235294118,
-      "math": "Las murallas miden 11 km = 11.000 m. Con los brazos extendidos, un adulto abarca más o menos lo que mide: tomamos 1,70 m por persona. 11.000 ÷ 1,70 ≈ 6.471 personas.",
-      "referenceExpression": "11000 ÷ 1,70",
-      "assumptions": "1,70 m entre las manos es un supuesto del juego, no una envergadura media medida en Cartagena. No consideramos huecos, curvas cerradas ni zonas sin acceso.",
+      "answer": 2647.0588235294117,
+      "math": "Las murallas del centro suman unos 4.500 m. Con los brazos extendidos, un adulto abarca más o menos lo que mide: tomamos 1,70 m por persona. 4.500 ÷ 1,70 ≈ 2.647 personas.",
+      "referenceExpression": "4500 ÷ 1,70",
+      "assumptions": "Contamos los 4.500 m de muralla de los sectores Centro, San Diego, Getsemaní y Espinal que da un estudio publicado en 2023. Algunas webs de turismo hablan de 11 km, sin explicar cómo los miden. 1,70 m entre las manos es un supuesto. No consideramos huecos, curvas cerradas ni zonas sin acceso.",
       "confidence": "Dato documentado + modelo",
       "sources": [
+        {
+          "title": "City, Territory and Architecture · Historical-architectural analysis of Cartagena de Indias heritage",
+          "url": "https://cityterritoryarchitecture.springeropen.com/articles/10.1186/s40410-022-00185-y",
+          "fact": "El estudio cuenta 4.500 metros lineales de murallas en los sectores Centro, San Diego, Getsemaní y Espinal."
+        },
+        {
+          "title": "Frommer's · Las Murallas",
+          "url": "https://www.frommers.com/destinations/cartagena/attractions/las-murallas",
+          "fact": "La guía da una longitud parecida a las murallas: 4 km."
+        },
         {
           "title": "Colombia Travel · Las murallas de Cartagena",
           "url": "https://colombia.travel/es/cartagena/las-murallas-de-cartagena",
@@ -147,22 +157,18 @@
       "reasoning": {
         "heading": "Un kilómetro ya requiere cientos de brazos",
         "steps": [
-          "Colombia Travel da 11 km de muralla conservada. Usamos esa longitud, no el perímetro geométrico de todo el centro histórico.",
-          "Con brazos extendidos de 1,70 m de punta a punta, unas 588 personas cubren 1.000 m. Multiplica por once y salen unas 6.470 personas.",
-          "Si cada participante abarcara 1,50 m, harían falta unas 7.330 personas. Una diferencia de solo 20 cm por persona se nota al repetirla miles de veces."
+          "El centro histórico se cruza a pie en un rato: rodearlo son unos pocos kilómetros. Pongamos 4 km de muralla.",
+          "Con brazos extendidos de 1,70 m de punta a punta, unas 588 personas cubren 1.000 m. Multiplica por cuatro y salen unas 2.350 personas.",
+          "Con los 4.500 m que cuenta un estudio de la muralla salen 2.647 personas. Si cada una abarcara 1,50 m, harían falta 3.000: 20 cm de brazos se notan al repetirlos miles de veces."
         ]
       },
       "calc": {
-        "intro": "Repartimos los kilómetros de muralla conservada entre la distancia que cubre cada persona.",
+        "intro": "Repartimos los metros de muralla entre la distancia que cubre cada persona.",
         "rows": [
           {
-            "label": "Cordón amurallado conservado",
-            "value": "11 km",
+            "label": "Murallas del centro histórico",
+            "value": "4.500 m",
             "source": 1
-          },
-          {
-            "label": "Metros por kilómetro",
-            "value": "× 1.000 m/km"
           },
           {
             "label": "Envergadura elegida",

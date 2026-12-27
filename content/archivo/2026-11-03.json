@@ -5,17 +5,17 @@
   "questions": [
     {
       "id": "archivo-2026-11-03-1",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "arquitectura",
       "tag": "Gigantes de piedra",
       "title": "¿Cuántos moáis de la Isla de Pascua pesarían lo mismo que la Estatua de la Libertad con su base de hormigón?",
-      "detail": "En un plato de una balanza gigante, la estatua de Nueva York (cobre y armazón) con su enorme cimentación de hormigón. En el otro, moáis de peso medio, de 12,5 toneladas cada uno. Pesos del Servicio de Parques Nacionales de EE. UU.",
+      "detail": "En un plato de una balanza gigante, la estatua de Nueva York (cobre y armazón) con su enorme cimentación de hormigón. En el otro, moáis de peso medio, de 9,86 toneladas cada uno. Procura no pillarte los dedos.",
       "unit": "moáis",
-      "answer": 1981.8720703936,
-      "math": "El Servicio de Parques Nacionales da 176.000 libras de cobre, 440.000 de armazón y 54 millones de libras de cimentación de hormigón: 54.616.000 libras ≈ 24.773 toneladas. 24.773 ÷ 12,5 ≈ 1.982 moáis.",
-      "referenceExpression": "(176000 + 440000 + 54000000) × 0,45359237 ÷ 1000 ÷ 12,5",
-      "assumptions": "Moái medio de 12,5 t; los hay mucho más ligeros y el más pesado que se llegó a levantar pesa 86 t. Contamos la estatua y la cimentación de hormigón con las cifras del NPS.",
+      "answer": 2512.515302223124,
+      "math": "El Servicio de Parques Nacionales da 176.000 libras de cobre, 440.000 de armazón y 54 millones de libras de cimentación de hormigón: 54.616.000 libras ≈ 24.773 toneladas. 24.773 ÷ 9,86 ≈ 2.513 moáis.",
+      "referenceExpression": "(176000 + 440000 + 54000000) × 0,45359237 ÷ 1000 ÷ 9,86",
+      "assumptions": "Moái medio de 9,86 t, el peso revisado por el equipo que midió 887 estatuas; con la piedra empapada puede pesar hasta un 10 % más. Contamos la estatua y la cimentación de hormigón con las cifras del Servicio de Parques Nacionales (NPS), sin el pedestal de piedra.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
@@ -24,9 +24,14 @@
           "fact": "Peso del cobre: 176.000 libras; peso del armazón: 440.000 libras; peso de la cimentación de hormigón: 54.000.000 libras."
         },
         {
+          "title": "Easter Island Statue Project · Megaliths and Mariners",
+          "url": "https://www.eisp.org/544/",
+          "fact": "El peso revisado de la estatua media es de 9,86 toneladas métricas. La estimación anterior, de 12,5, era incorrecta. El equipo midió 887 estatuas."
+        },
+        {
           "title": "Wikipedia · Moai",
           "url": "https://en.wikipedia.org/wiki/Moai",
-          "fact": "Los moáis miden de media unos 4 m y suelen pesar unas 12,5 toneladas; se conocen más de 900 y el más pesado erigido, en Ahu Tongariki, pesa 86 toneladas."
+          "fact": "Se conocen más de 900 moáis."
         }
       ],
       "image": {
@@ -41,15 +46,45 @@
         "heading": "Casi todo el peso está bajo sus pies",
         "steps": [
           "La estatua de cobre es hueca y pesa unos cientos de toneladas, pero su base de hormigón es una montaña: decenas de miles de toneladas.",
-          "Si el conjunto ronda las 25.000 toneladas y un moái pesa unas 12, salen unos 2.000 moáis.",
-          "Con las cifras del NPS (24.773 t) y 12,5 t por moái salen 1.982: más del doble de los moáis que se conocen en toda la isla. La estatua sola, sin la base, equivale a apenas 22."
+          "Si el conjunto ronda las 25.000 toneladas y un moái pesa unas 10, salen unos 2.500 moáis.",
+          "Con las cifras del NPS (24.773 t) y 9,86 t por moái salen 2.513: más del doble de los moáis que se conocen en toda la isla. La estatua sola, sin la base, equivale a apenas 28."
         ]
+      },
+      "calc": {
+        "intro": "Se suman los pesos de la estatua y se reparten en moáis.",
+        "rows": [
+          {
+            "label": "Cimentación de hormigón",
+            "value": "54.000.000 libras",
+            "source": 1
+          },
+          {
+            "label": "Armazón",
+            "value": "+ 440.000 libras",
+            "source": 1
+          },
+          {
+            "label": "Cobre",
+            "value": "+ 176.000 libras",
+            "source": 1
+          },
+          {
+            "label": "De libras a toneladas",
+            "value": "× 0,00045359237"
+          },
+          {
+            "label": "Un moái medio",
+            "value": "÷ 9,86 t",
+            "source": 2
+          }
+        ],
+        "result": "Moáis"
       }
     },
     {
       "id": "archivo-2026-11-03-2",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "transporte",
       "tag": "Vuelta al mundo en globo",
       "title": "¿A qué velocidad media dio la vuelta al mundo el Graf Zeppelin en 1929?",
@@ -58,13 +93,23 @@
       "answer": 65.22652186712898,
       "math": "La vuelta al mundo cubrió 33.234 km en 21 días, 5 horas y 31 minutos, incluidas las escalas. 21 × 24 + 5 + 31/60 ≈ 509,5 h. 33.234 ÷ 509,5 ≈ 65,2 km/h.",
       "referenceExpression": "33234 ÷ (21 × 24 + 5 + 31 ÷ 60)",
-      "assumptions": "Media sobre el tiempo total, con escalas. Si solo cuentas el tiempo de vuelo (12 días, 12 horas y 13 minutos) la media sube a unos 110 km/h.",
+      "assumptions": "Media sobre el tiempo total, con escalas. La distancia cambia según la fuente: 32.790 km en el Museo Zeppelin, 33.234 km en Wikipedia y casi 35.000 km en el Museo Histórico Alemán. Si solo cuentas el vuelo, con los 32.790 km y las 288 horas y 11 minutos del Museo Zeppelin, la media sube a unos 114 km/h.",
       "confidence": "Dato histórico + cálculo",
       "sources": [
         {
           "title": "Wikipedia · LZ 127 Graf Zeppelin",
           "url": "https://en.wikipedia.org/wiki/LZ_127_Graf_Zeppelin",
-          "fact": "La circunnavegación completa, con escalas, duró 21 días, 5 horas y 31 minutos y cubrió 33.234 km; el tiempo de vuelo fue de 12 días, 12 horas y 13 minutos."
+          "fact": "La circunnavegación completa, con escalas, duró 21 días, 5 horas y 31 minutos y cubrió 33.234 km."
+        },
+        {
+          "title": "Zeppelin Museum Friedrichshafen · Speisekarte: Weltfahrt von LZ 127 «Graf Zeppelin»",
+          "url": "https://bawue.museum-digital.de/object/69965",
+          "fact": "La vuelta al mundo de 1929 tuvo 32.790 km y 288 horas y 11 minutos de vuelo."
+        },
+        {
+          "title": "Deutsches Historisches Museum · Zeppeline",
+          "url": "https://www.dhm.de/lemo/kapitel/weimarer-republik/alltag/zeppeline",
+          "fact": "El viaje fue de casi 35.000 km en 21 días, 5 horas y 31 minutos."
         }
       ],
       "image": {
@@ -82,6 +127,22 @@
           "30.000 entre 500 son 60 km/h; 35.000 entre 500, 70. La media estará por ahí, como un coche por carretera secundaria.",
           "Con 33.234 km y 509,5 horas salen 65,2 km/h. Volando iba mucho más deprisa, pero cada escala era una fiesta multitudinaria que también cuenta en el reloj."
         ]
+      },
+      "calc": {
+        "intro": "Se divide la distancia entre todas las horas del viaje, con escalas.",
+        "rows": [
+          {
+            "label": "Distancia recorrida",
+            "value": "33.234 km",
+            "source": 1
+          },
+          {
+            "label": "21 días, 5 horas y 31 minutos",
+            "value": "÷ 509,52 h",
+            "source": 1
+          }
+        ],
+        "result": "65,2 km/h"
       }
     },
     {

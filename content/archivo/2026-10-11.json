@@ -6,7 +6,7 @@
     {
       "id": "archivo-2026-10-11-1",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "transporte",
       "tag": "Supersónico a Buenos Aires",
       "title": "A velocidad de crucero, ¿cuántos minutos tardaría el Concorde en ir de Madrid a Buenos Aires?",
@@ -14,7 +14,7 @@
       "unit": "minutos",
       "answer": 281.453915814776,
       "math": "La distancia ortodrómica entre los dos aeropuertos, calculada con sus coordenadas y un radio terrestre de 6.371 km, es de unos 10.085 km. A 2.150 km/h (Mach 2,02): 10.085 ÷ 2.150 × 60 ≈ 281 minutos.",
-      "referenceExpression": "10085,4 ÷ 2150 × 60",
+      "referenceExpression": "10085,432 ÷ 2150 × 60",
       "assumptions": "Suponemos crucero desde el primer al último minuto; en la realidad, despegar, subir y bajar añade tiempo, y el Concorde habría tenido que repostar por el camino.",
       "confidence": "Dato documentado + modelo",
       "sources": [
@@ -39,14 +39,33 @@
         "steps": [
           "Madrid–Buenos Aires son unas 12 horas en un avión normal, a unos 850 km/h: unos 10.000 km. El Concorde volaba a más del doble de la velocidad del sonido.",
           "10.000 km ÷ 2.000 km/h = 5 horas, unos 300 minutos.",
-          "Con 10.085 km y 2.150 km/h salen 281 minutos, menos de cinco horas: el mismo viaje que hoy dura media noche, en lo que tardas en ver dos películas."
+          "Con 10.085 km y 2.150 km/h salen 281 minutos, menos de cinco horas: el mismo viaje que hoy dura más de doce horas, en lo que tardas en ver dos películas."
         ]
+      },
+      "calc": {
+        "intro": "Dividimos la distancia entre la velocidad y pasamos a minutos.",
+        "rows": [
+          {
+            "label": "De Barajas a Ezeiza",
+            "value": "10.085,432 km"
+          },
+          {
+            "label": "Velocidad de crucero",
+            "value": "÷ 2.150 km/h",
+            "source": 1
+          },
+          {
+            "label": "Minutos por hora",
+            "value": "× 60"
+          }
+        ],
+        "result": "Minutos de viaje"
       }
     },
     {
       "id": "archivo-2026-10-11-2",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "naturaleza",
       "tag": "Millas de pájaro",
       "title": "¿Cuántas veces podría ir y volver a la Luna un charrán ártico con lo que vuela en toda su vida?",
@@ -82,23 +101,48 @@
         "steps": [
           "El charrán ártico va de polo a polo cada año: decenas de miles de kilómetros por temporada, durante décadas.",
           "70.000 km × 30 años = 2,1 millones de km. Ir y volver a la Luna son unos 770.000 km: casi 3 viajes.",
-          "Con 70.900 km al año salen 2,77 viajes de ida y vuelta: un pájaro que pesa como una manzana, más viajero que cualquier astronauta."
+          "Con 70.900 km al año salen 2,77 viajes de ida y vuelta: un pájaro que pesa como una manzana y vuela como para ir a la Luna y volver casi tres veces."
         ]
+      },
+      "calc": {
+        "intro": "Sumamos los vuelos de toda la vida y los dividimos entre un viaje a la Luna y vuelta.",
+        "rows": [
+          {
+            "label": "Vuelo de un año",
+            "value": "70.900 km",
+            "source": 1
+          },
+          {
+            "label": "Años de vida",
+            "value": "× 30",
+            "source": 1
+          },
+          {
+            "label": "Ida y vuelta",
+            "value": "÷ 2"
+          },
+          {
+            "label": "Distancia a la Luna",
+            "value": "÷ 384.400 km",
+            "source": 2
+          }
+        ],
+        "result": "Viajes de ida y vuelta"
       }
     },
     {
       "id": "archivo-2026-10-11-3",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "cuerpo",
       "tag": "Depuradora interna",
       "title": "¿Cuántas bañeras de sangre pasan por tu hígado cada día?",
-      "detail": "Un adulto en reposo, durante 24 horas. Bañeras domésticas llenas hasta arriba, de las que tardan un buen rato en llenarse.",
+      "detail": "Un adulto en reposo, durante 24 horas. Bañeras domésticas de 150 litros, llenas hasta arriba, de las que tardan un buen rato en llenarse.",
       "unit": "bañeras",
-      "answer": 14.89655172413793,
-      "math": "El flujo de sangre por el hígado ronda los 1.200-1.800 ml/min. Con 1,5 L/min y 1.440 minutos al día: 1,5 × 1.440 = 2.160 litros. Una bañera llena son unos 145 litros. 2.160 ÷ 145 ≈ 14,9 bañeras.",
-      "referenceExpression": "1,5 × 1440 ÷ 145",
-      "assumptions": "Usamos el punto medio del flujo hepático y una bañera media. Con 1,2 L/min saldrían 11,9 bañeras; con 1,8 L/min, 17,9.",
+      "answer": 14.4,
+      "math": "El flujo de sangre por el hígado ronda los 1.200-1.800 ml/min. Con 1,5 L/min y 1.440 minutos al día: 1,5 × 1.440 = 2.160 litros. Con bañeras de 150 litros: 2.160 ÷ 150 = 14,4 bañeras.",
+      "referenceExpression": "1,5 × 1440 ÷ 150",
+      "assumptions": "Usamos el punto medio del flujo hepático: con 1,2 L/min saldrían 11,5 bañeras; con 1,8 L/min, 17,3. Los 150 litros son un supuesto: el tamaño más pequeño de una bañera tradicional, que puede llegar a 300.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
@@ -107,9 +151,9 @@
           "fact": "El hígado recibe un flujo total de unos 1.200-1.800 ml/min, alrededor del 25 % del gasto cardiaco."
         },
         {
-          "title": "iAgua · Darse una ducha en la Comunidad de Madrid cuesta 66 céntimos",
-          "url": "https://www.iagua.es/blogs/facts-and-figures/darse-ducha-comunidad-madrid-cuesta-66-centimos",
-          "fact": "Con datos de tarifas de Canal de Isabel II, hacen falta unos 145 litros para llenar la bañera de casa."
+          "title": "Comunidad de Madrid · Guía sobre hidroeficiencia energética",
+          "url": "https://gestiona3.madrid.org/bvirtual/BVCM015283.pdf",
+          "fact": "La capacidad de una bañera tradicional puede ir de 150 a 300 litros."
         }
       ],
       "reasoning": {
@@ -117,8 +161,28 @@
         "steps": [
           "El corazón bombea unos 5 litros por minuto y una cuarta parte pasa por el hígado: algo más de 1 litro por minuto.",
           "1,5 L × 1.440 minutos ≈ 2.000 litros al día. Entre 150 L por bañera, unas 13-14 bañeras.",
-          "Con 2.160 litros y bañeras de 145 L salen 14,9 bañeras: tu hígado se da quince baños al día y ni se arruga."
+          "Con 2.160 litros exactos salen 14,4 bañeras: tu hígado se da catorce baños al día y ni se arruga."
         ]
+      },
+      "calc": {
+        "intro": "Calculamos los litros de un día y los repartimos en bañeras.",
+        "rows": [
+          {
+            "label": "Sangre por el hígado",
+            "value": "1,5 L/min",
+            "source": 1
+          },
+          {
+            "label": "Minutos de un día",
+            "value": "× 1.440"
+          },
+          {
+            "label": "Una bañera llena",
+            "value": "÷ 150 L",
+            "assumed": true
+          }
+        ],
+        "result": "Bañeras al día"
       }
     }
   ]

@@ -4,25 +4,25 @@
   "theme": "Estatuas, estirones y casillas",
   "questions": [
     {
-      "id": "jornada-2027-03-01-1",
+      "id": "jornada-2027-03-01-1-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "arquitectura",
       "ambito": "latam",
       "tag": "Duelo de brazos abiertos",
       "title": "¿Cuántos metros más alto es el Cristo de Cochabamba, en Bolivia, que el famoso Cristo de Río de Janeiro?",
       "detail": "El de Río sale en todas las postales. El boliviano, el Cristo de la Concordia, es más alto y casi nadie lo sabe.",
       "unit": "metros",
-      "answer": 3.4399999999999977,
-      "math": "El de Cochabamba mide 33,44 m; el de Río, 30. La diferencia es de 3,44 m.",
-      "referenceExpression": "33,44 − 30",
+      "answer": 4.2,
+      "math": "El de Cochabamba mide 34,2 m; el de Río, 30. La diferencia es de 4,2 m.",
+      "referenceExpression": "34,2 − 30",
       "assumptions": "Comparamos solo las estatuas, sin los pedestales.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "Wikipedia · Cristo de la Concordia",
-          "url": "https://en.wikipedia.org/wiki/Cristo_de_la_Concordia",
-          "fact": "La estatua mide 33,44 metros, sin contar un pedestal de 6,24."
+          "title": "Los Tiempos · Historias que guarda el Cristo",
+          "url": "https://www.lostiempos.com/oh/actualidad/20200127/historias-que-guarda-cristo",
+          "fact": "La imagen se proyectó de 33,60 metros, creció 60 centímetros al montar los moldes y acabó midiendo 34,20."
         },
         {
           "title": "Wikipedia · Christ the Redeemer",
@@ -39,11 +39,11 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "reasoning": {
-        "heading": "Treinta y tres metros y un poquito",
+        "heading": "El Cristo que creció en la obra",
         "steps": [
           "Los dos abren los brazos sobre su ciudad, y los dos se ven desde casi cualquier calle.",
-          "El boliviano mide algo más de 33 metros: un metro por cada año de la vida de Cristo, y un poquito más.",
-          "Le saca 3,44 metros, más que la altura de un aro de baloncesto. Río responde con mejores playas."
+          "El boliviano se pensó de 33 metros y un poco más, por los 33 años de Cristo. Al montar los moldes creció otros 60 centímetros.",
+          "Acabó en 34,2 metros y le saca 4,2 al de Río, más que la altura de un aro de baloncesto. Río responde con mejores playas."
         ]
       },
       "calc": {
@@ -51,7 +51,7 @@
         "rows": [
           {
             "label": "Cristo de la Concordia",
-            "value": "33,44 m",
+            "value": "34,2 m",
             "source": 1
           },
           {

@@ -6,27 +6,27 @@
     {
       "id": "archivo-2026-09-13-1",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "transporte",
       "tag": "Up sin casa",
       "title": "¿Cuántos globos de fiesta de helio harían falta para levantar un Mini?",
-      "detail": "Un Mini de los ligeros, de 1.160 kg, atado a globos de látex de 11 pulgadas llenos de helio, como los de los cumpleaños. No contamos lo que pesan el látex ni las cuerdas. Al estilo de la película Up, pero con coche.",
+      "detail": "Un Mini Cooper de 2014 con 75 kg de conductor y equipaje, 1.160 kg en total, atado a globos de látex de 11 pulgadas llenos de helio, como los de los cumpleaños. No contamos lo que pesan el látex ni las cuerdas. Al estilo de la película Up, pero con ruedas.",
       "unit": "globos",
       "answer": 73545.805021,
-      "math": "El Mini más ligero de su generación pesa 1.160 kg. Un globo de 11 pulgadas lleva 0,5 pies cúbicos de helio, unos 14,16 L. El helio levanta 1,114 g por litro: 15,77 g por globo. 1.160.000 ÷ 15,77 ≈ 73.546 globos.",
+      "math": "Un Mini Cooper manual de 2014 pesa 1.085 kg. Con 75 kg de conductor y equipaje son 1.160 kg. Un globo de 11 pulgadas lleva 0,5 pies cúbicos de helio, unos 14,16 L. El helio levanta 1,114 g por litro: 15,77 g por globo. 1.160.000 ÷ 15,77 ≈ 73.546 globos.",
       "referenceExpression": "1160000 ÷ (0,5 × 28,316846592 × 1,114)",
-      "assumptions": "Empuje bruto del helio a nivel del mar y 0 °C; no resta el peso del látex ni de las cuerdas, así que en la práctica harían falta bastantes más globos.",
+      "assumptions": "Los 75 kg de conductor y equipaje son los que suma la norma europea al peso del coche. Empuje bruto del helio a nivel del mar y 0 °C; no resta el peso del látex ni de las cuerdas, así que en la práctica harían falta bastantes más globos.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Wikipedia · Mini Hatch",
-          "url": "https://en.wikipedia.org/wiki/Mini_Hatch",
-          "fact": "La tercera generación del Mini (F55/F56/F57) pesa en vacío entre 1.160 y 1.295 kg según la versión."
+          "title": "Auto-Data · Mini Hatch (F56) 3-door Cooper 1.5 (136 Hp)",
+          "url": "https://www.auto-data.net/en/mini-hatch-f56-3-door-cooper-1.5-136hp-21549",
+          "fact": "El Mini Cooper manual de 3 puertas de 2014 pesa 1.085 kg."
         },
         {
           "title": "Go International · How much helium for balloons",
           "url": "https://www.gointernational.co.uk/blog/how-much-helium-for-balloons/",
-          "fact": "Un globo de látex estándar de 11 pulgadas usa aproximadamente 0,5 pies cúbicos de helio (unos 14,2 litros)."
+          "fact": "Un globo de látex estándar de 11 pulgadas usa aproximadamente 0,5 pies cúbicos de helio."
         },
         {
           "title": "Wikipedia · Lifting gas",
@@ -41,6 +41,36 @@
           "Si cada globo levanta unos 15 g, una tonelada necesita unos 67.000 globos. Ya sabemos que van decenas de miles.",
           "Con 1.160 kg y 15,77 g por globo salen 73.546 globos. Restando lo que pesa cada globo de látex, la cifra subiría mucho: inflarlos llevaría semanas."
         ]
+      },
+      "calc": {
+        "intro": "Se divide el peso total entre lo que levanta un globo.",
+        "rows": [
+          {
+            "label": "Peso del Mini Cooper",
+            "value": "1.085 kg",
+            "source": 1
+          },
+          {
+            "label": "Conductor y equipaje",
+            "value": "+ 75 kg",
+            "assumed": true
+          },
+          {
+            "label": "Gramos en un kilo",
+            "value": "× 1.000"
+          },
+          {
+            "label": "Helio de un globo (0,5 pies cúbicos)",
+            "value": "÷ 14,1584 L",
+            "source": 2
+          },
+          {
+            "label": "Lo que levanta cada litro",
+            "value": "÷ 1,114 g",
+            "source": 3
+          }
+        ],
+        "result": "Globos"
       }
     },
     {
@@ -81,22 +111,22 @@
     {
       "id": "archivo-2026-09-13-3",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "dinero",
       "tag": "Banca de cartón",
       "title": "¿Cuántos dólares de Monopoly vienen en la caja del juego clásico?",
-      "detail": "Contamos todos los billetes de la edición estándar estadounidense desde 2008, la de los billetes de 1 a 500 $. Antes de que el banco reparta y empiecen los pleitos familiares.",
+      "detail": "Contamos todos los billetes de la edición estándar estadounidense de 2008 a 2025, la de los billetes de 1 a 500 $. Antes de que el banco reparta y empiecen los pleitos familiares.",
       "unit": "dólares",
       "answer": 20580,
       "math": "La caja trae 30 billetes de cada uno de los siete valores: 1, 5, 10, 20, 50, 100 y 500 $. Suman 686 $ por juego de siete billetes: 30 × 686 = 20.580 $.",
       "referenceExpression": "30 × (1 + 5 + 10 + 20 + 50 + 100 + 500)",
-      "assumptions": "Edición estándar de Estados Unidos desde septiembre de 2008. Las ediciones anteriores traían 15.140 $, y las de otros países cambian de moneda y de cantidades.",
+      "assumptions": "Edición estándar de Estados Unidos vendida desde septiembre de 2008 hasta la renovación de 2025. Las ediciones anteriores traían 15.140 $, y las de otros países cambian de moneda y de cantidades.",
       "confidence": "Dato documentado",
       "sources": [
         {
           "title": "Wikipedia · Monopoly (game)",
           "url": "https://en.wikipedia.org/wiki/Monopoly_(game)",
-          "fact": "Las ediciones estadounidenses estándar desde septiembre de 2008 traen 30 billetes de cada valor (1, 5, 10, 20, 50, 100 y 500 $): 20.580 $ en total."
+          "fact": "Las ediciones de Estados Unidos posteriores a septiembre de 2008 traen 30 billetes de cada valor: 20.580 $ en total. En 2025 cambió el reparto inicial de billetes."
         }
       ],
       "reasoning": {
@@ -106,6 +136,21 @@
           "Un billete de cada valor suma casi 700 $. Si hay unas decenas de cada uno, el total va de unos 20.000 $.",
           "Con 30 billetes de cada valor salen exactamente 20.580 $. Las ediciones anteriores a 2008 traían bastante menos, 15.140 $: ni el Monopoly se libra de la inflación."
         ]
+      },
+      "calc": {
+        "intro": "Sumamos un billete de cada valor y multiplicamos por los que hay de cada uno.",
+        "rows": [
+          {
+            "label": "Un billete de cada valor: 1, 5, 10, 20, 50, 100 y 500 $",
+            "value": "686 $"
+          },
+          {
+            "label": "Billetes de cada valor",
+            "value": "× 30",
+            "source": 1
+          }
+        ],
+        "result": "20.580 $"
       }
     }
   ]

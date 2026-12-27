@@ -6,7 +6,7 @@
     {
       "id": "archivo-2026-08-12-1",
       "revision": 1,
-      "verifiedAt": "2026-11-17",
+      "verifiedAt": "2026-12-27",
       "category": "naturaleza",
       "tag": "Árbol de colegio",
       "title": "¿Cuántos lápices saldrían del tronco de la secuoya General Sherman, el árbol más grande del mundo?",
@@ -19,9 +19,14 @@
       "confidence": "Dato oficial + modelo",
       "sources": [
         {
+          "title": "National Park Service · The General Sherman Tree",
+          "url": "https://www.nps.gov/seki/learn/nature/sherman.htm",
+          "fact": "Estima el volumen del General Sherman en 52.500 pies cúbicos, 1.486,6 m³, y lo presenta como el árbol más grande del mundo por volumen."
+        },
+        {
           "title": "National Park Service · Los árboles más grandes del mundo",
           "url": "https://www.nps.gov/seki/learn/nature/largest-trees-in-world.htm",
-          "fact": "Clasifica a General Sherman como el mayor por volumen del tronco: 52.508 pies cúbicos, unos 1.487 m³."
+          "fact": "Ordena las secuoyas solo por el volumen del tronco, sin ramas. Da al General Sherman 52.508 pies cúbicos, unos 1.487 m³."
         }
       ],
       "image": {
@@ -103,28 +108,28 @@
     },
     {
       "id": "archivo-2026-08-12-3",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "transporte",
       "tag": "Torre de dos pisos",
       "title": "¿Cuántos autobuses londinenses de dos pisos apilados igualarían la altura de la noria London Eye?",
-      "detail": "Apila autobuses rojos New Routemaster, de 4,39 m de alto, hasta llegar a lo más alto de la noria de 135 m. Prohibido bajarse en marcha.",
+      "detail": "Apila autobuses rojos New Routemaster, de 4,42 m de alto, hasta llegar a lo más alto de la noria de 135 m. Prohibido bajarse en marcha.",
       "unit": "autobuses",
-      "answer": 30.751708428246015,
-      "math": "La London Eye mide 135 m. Un New Routemaster de dos pisos mide 4,39 m de alto: 135 ÷ 4,39 ≈ 30,8 autobuses.",
-      "referenceExpression": "135 ÷ 4,39",
+      "answer": 30.542986425339368,
+      "math": "La London Eye mide 135 m. Un New Routemaster de dos pisos mide 4,42 m de alto: 135 ÷ 4,42 ≈ 30,5 autobuses.",
+      "referenceExpression": "135 ÷ 4,42",
       "assumptions": "Apilamos autobuses del modelo New Routemaster sin holgura entre ellos. Otros autobuses londinenses de dos pisos miden alrededor de 4,4 m, así que el resultado apenas cambia.",
       "confidence": "Dato documentado + división",
       "sources": [
         {
-          "title": "Wikipedia · London Eye",
-          "url": "https://en.wikipedia.org/wiki/London_Eye",
-          "fact": "La estructura mide 135 m de altura."
+          "title": "London Eye · History and Facts",
+          "url": "https://www.londoneye.com/about-us/history/",
+          "fact": "La London Eye mide 135 m de altura."
         },
         {
-          "title": "Wikipedia · New Routemaster",
-          "url": "https://en.wikipedia.org/wiki/New_Routemaster",
-          "fact": "El nuevo autobús Routemaster de dos pisos mide 4,39 m de alto y 11,23 m de largo."
+          "title": "Transport for London · New Bus for London, Build Specification",
+          "url": "https://foi.tfl.gov.uk/FOI-2180-2021/NRM%20-%20Redacted%20Specification.pdf",
+          "fact": "El New Routemaster mide 4.420 mm de alto y 11.232 mm de largo."
         }
       ],
       "reasoning": {
@@ -132,8 +137,24 @@
         "steps": [
           "Un autobús de dos pisos mide más o menos lo que un edificio de un piso y medio, algo más de 4 m. La noria parece un edificio de 40 plantas.",
           "Con 135 m de noria y unos 4,5 m por autobús salen 30: una torre de unos 30 autobuses.",
-          "Con los 4,39 m del New Routemaster salen 30,8 autobuses. Para el último, ni el conductor más valiente."
+          "Con los 4,42 m del New Routemaster salen 30,5 autobuses. Para el último, ni el conductor más valiente."
         ]
+      },
+      "calc": {
+        "intro": "La altura de la noria, entre la de un autobús.",
+        "rows": [
+          {
+            "label": "Altura de la London Eye",
+            "value": "135 m",
+            "source": 1
+          },
+          {
+            "label": "Altura del New Routemaster",
+            "value": "÷ 4,42 m",
+            "source": 2
+          }
+        ],
+        "result": "Autobuses apilados"
       }
     }
   ]

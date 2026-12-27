@@ -56,7 +56,7 @@
     {
       "id": "jornada-2026-12-07-2",
       "revision": 1,
-      "verifiedAt": "2026-11-12",
+      "verifiedAt": "2026-12-27",
       "category": "comida",
       "ambito": "latam",
       "tag": "Piña de tequila",
@@ -64,15 +64,15 @@
       "detail": "El corazón del agave, la piña, se cuece, se muele, se fermenta y se destila. Toma una piña de tamaño medio y llena botellas de 750 ml. La resaca no entra en la cuenta.",
       "unit": "botellas",
       "answer": 6.271894498765433,
-      "math": "Una piña media pesa unas 70 libras: 70 × 0,4536 = 31,75 kg. Para un litro de tequila hacen falta entre 6,5 y 7 kg de agave; tomamos 6,75 kg. Una botella de 0,75 L necesita 6,75 × 0,75 = 5,06 kg. 31,75 ÷ 5,06 ≈ 6,3 botellas.",
+      "math": "Una piña madura pesa de media unos 32 kg, unas 70 libras: 70 × 0,4536 = 31,75 kg. Para un litro de tequila hacen falta entre 6,5 y 7 kg de agave; tomamos 6,75 kg. Una botella de 0,75 L necesita 6,75 × 0,75 = 5,06 kg. 31,75 ÷ 5,06 ≈ 6,3 botellas.",
       "referenceExpression": "70 × 0,45359237 ÷ (6,75 × 0,75)",
-      "assumptions": "Las piñas pesan entre 20 y 100 kg o más; usamos la media de unas 70 libras. Rendimiento de 6,75 kg de agave por litro, el punto medio de 6,5 a 7 kg. No ajustamos la graduación del tequila embotellado.",
+      "assumptions": "No hay un peso medio oficial y las piñas varían mucho, de 10 a 100 kg. Usamos una media de unas 70 libras (32 kg); en un estudio mexicano con nueve plantas la media fue de 50 kg, que darían casi 10 botellas. Rendimiento de 6,75 kg de agave por litro, el punto medio de 6,5 a 7 kg. No ajustamos la graduación del tequila embotellado.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Tasting Table · How much tequila can actually be made from one agave plant",
-          "url": "https://www.tastingtable.com/2161622/how-much-tequila-one-agave-plant-makes/",
-          "fact": "El rendimiento medio de un agave es de unas 70 libras de piña, y un agave azul medio da entre seis y siete botellas de tequila."
+          "title": "Vinmonopolet · Slik lages tequila og mezcal",
+          "url": "https://www.vinmonopolet.no/fag/artikler/slik-lages-tequila-og-mezcal",
+          "fact": "Una piña madura pesa de media 32 kilos, aunque puede ir de 10 a 100. Hacen falta unos 7 kilos por litro de tequila 100 % agave."
         },
         {
           "title": "Selecciones · El tequila de mi tierra",
@@ -80,9 +80,9 @@
           "fact": "Para elaborar un litro de tequila se requieren entre 6,5 y 7 kilos de agave azul, en promedio."
         },
         {
-          "title": "El Tiempo · Proceso de elaboración del tequila",
-          "url": "https://www.eltiempo.com/don-juan/historias/proceso-de-elaboracion-del-tequila-olmeca+articulo+16772164",
-          "fact": "Cada piña de agave puede pesar entre 20 y 100 kilos."
+          "title": "Revista Mexicana de Ciencias Agrícolas · Determinación de algunas propiedades físicas de Agave tequilana Weber",
+          "url": "https://www.redalyc.org/pdf/2631/263123205004.pdf",
+          "fact": "El peso medio de las piñas medidas fue de 50 kg, con un mínimo de 41 kg y un máximo de 60 kg."
         }
       ],
       "reasoning": {
@@ -118,18 +118,18 @@
     },
     {
       "id": "jornada-2026-12-07-3",
-      "revision": 1,
-      "verifiedAt": "2026-11-12",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "deportes",
       "ambito": "latam",
       "tag": "Festejo en bomboneras",
       "title": "¿Cuántas Bomboneras llenas harían falta para meter a toda la gente que salió a festejar el Mundial de 2022 en Buenos Aires?",
-      "detail": "El 20 de diciembre de 2022, la selección argentina campeona recorrió la ciudad y las calles se desbordaron. Mete a toda esa multitud en estadios como el de Boca, de 57.200 lugares, sin que sobre nadie fuera.",
+      "detail": "El 20 de diciembre de 2022, la selección argentina campeona salió a recorrer la ciudad en autobús. Había tanta gente que acabó saludando desde helicópteros. Mete a toda esa multitud en estadios como el de Boca, de 58.840 lugares, sin que sobre nadie fuera.",
       "unit": "Bomboneras",
-      "answer": 87.41258741258741,
-      "math": "El ministro de Seguridad estimó cinco millones de personas en las calles. La Bombonera tiene capacidad para 57.200 espectadores. 5.000.000 ÷ 57.200 ≈ 87,4 Bomboneras.",
-      "referenceExpression": "5000000 ÷ 57200",
-      "assumptions": "Usamos la estimación oficial más citada, cinco millones; la Policía de la Ciudad habló de al menos cuatro millones, que darían unas 70 Bomboneras. Capacidad actual, sin la ampliación proyectada.",
+      "answer": 84.9762066621346,
+      "math": "El ministro de Seguridad estimó cinco millones de personas en las calles. La Bombonera tiene capacidad para 58.840 espectadores. 5.000.000 ÷ 58.840 ≈ 85 Bomboneras.",
+      "referenceExpression": "5000000 ÷ 58840",
+      "assumptions": "Usamos la estimación oficial más citada, cinco millones; la Policía de la Ciudad habló de al menos cuatro millones, que darían unas 68 Bomboneras. Capacidad según la AFA en 2026, sin la ampliación proyectada.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
@@ -138,17 +138,17 @@
           "fact": "Cinco millones de personas coparon las calles de Buenos Aires el 20 de diciembre de 2022, según el ministro de Seguridad, Aníbal Fernández; la Policía de la Ciudad habló de al menos cuatro millones."
         },
         {
-          "title": "Billiken · La Bombonera, el emblemático estadio de Buenos Aires",
-          "url": "https://billiken.lat/mi-pais/la-bombonera-el-emblematico-estadio-de-buenos-aires-que-se-convirtio-en-un-icono-de-hormigon/",
-          "fact": "La Bombonera tiene capacidad para 57.200 espectadores."
+          "title": "Vía País · AFA publicó el ranking de los 9 estadios más grandes del fútbol argentino",
+          "url": "https://viapais.com.ar/deportes/afa-publico-ranking-9-estadios-grandes-futbol-argentino_0_xfdilacuDq.html",
+          "fact": "El último informe oficial de clubes de la AFA, difundido en febrero de 2026, da a La Bombonera 58.840 personas."
         }
       ],
       "reasoning": {
         "heading": "Primero la multitud",
         "steps": [
           "Fue una de las mayores concentraciones de la historia de Argentina: millones de personas. Un estadio grande mete unas 50.000, así que harán falta decenas de estadios.",
-          "Si fueran 5 millones y cada estadio metiera 50.000, saldrían 100. La Bombonera es algo más grande, así que algo menos.",
-          "Con 5.000.000 de personas y 57.200 lugares: 87,4 Bomboneras llenas. Con los cuatro millones de la policía, unas 70."
+          "Si fueran 5 millones y cada estadio metiera 50.000, saldrían 100. La Bombonera es algo más grande, así que harán falta menos.",
+          "Con 5.000.000 de personas y 58.840 lugares: 85 Bomboneras llenas. Con los cuatro millones de la policía, unas 68."
         ]
       },
       "calc": {
@@ -156,11 +156,13 @@
         "rows": [
           {
             "label": "Personas festejando",
-            "value": "5.000.000"
+            "value": "5.000.000",
+            "source": 1
           },
           {
             "label": "Capacidad de la Bombonera",
-            "value": "÷ 57.200"
+            "value": "÷ 58.840",
+            "source": 2
           }
         ],
         "result": "Bomboneras"

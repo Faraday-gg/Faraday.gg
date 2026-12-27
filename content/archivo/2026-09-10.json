@@ -52,7 +52,7 @@
     {
       "id": "archivo-2026-09-10-2",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "naturaleza",
       "tag": "Trabajo de colmena",
       "title": "¿Cuántas flores tienen que visitar las abejas para llenar un tarro de 500 g de miel?",
@@ -73,40 +73,78 @@
       "reasoning": {
         "heading": "Pasa de libras a tarros",
         "steps": [
-          "Una sola abeja apenas fabrica una cucharadita de miel en toda su vida. Un tarro entero necesita muchísimas visitas a flores: piensa en millones.",
+          "Una sola abeja fabrica en toda su vida una doceava parte de una cucharadita de miel. Un tarro entero necesita muchísimas visitas a flores: piensa en millones.",
           "Si una libra son unos 2 millones de flores y un tarro de medio kilo es algo más que una libra, la respuesta ronda los 2 millones largos.",
           "Con la proporción exacta salen 2.204.623 flores. Si visitaran una por segundo sin parar, tardarían más de 25 días."
         ]
+      },
+      "calc": {
+        "intro": "Pasamos la regla de la libra a un tarro de 500 g.",
+        "rows": [
+          {
+            "label": "Flores por libra de miel",
+            "value": "2.000.000",
+            "source": 1
+          },
+          {
+            "label": "Gramos del tarro",
+            "value": "× 500 g"
+          },
+          {
+            "label": "Gramos de una libra",
+            "value": "÷ 453,59237"
+          }
+        ],
+        "result": "Flores visitadas"
       }
     },
     {
       "id": "archivo-2026-09-10-3",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "comida",
       "tag": "Tarros por minuto",
       "title": "¿Cuántos tarros de Nutella de 750 g se fabrican en el mundo cada minuto?",
-      "detail": "Convertimos toda la producción mundial de Nutella de un año en tarros de 750 g y la repartimos entre los minutos del año. Con el dato de 2013, el último que da Wikipedia; hoy seguramente son más. Las cucharas, aparte.",
+      "detail": "Convertimos toda la producción mundial de Nutella de un año en tarros de 750 g y la repartimos entre los minutos del año. Con el dato que dio Ferrero en 2026. Las cucharas, aparte.",
       "unit": "tarros/min",
-      "answer": 887.874176,
-      "math": "En 2013 se produjeron unas 350.000 toneladas de Nutella: 350 millones de kg. En tarros de 0,75 kg son 466.666.667 tarros. Un año tiene 525.600 minutos: 466.666.667 ÷ 525.600 ≈ 888 tarros por minuto.",
-      "referenceExpression": "350000000 ÷ 0,75 ÷ (365 × 24 × 60)",
-      "assumptions": "Producción de 2013 repartida de forma uniforme entre todos los minutos del año, como si toda se envasara en tarros de 750 g. La producción actual probablemente es mayor.",
+      "answer": 1268.3916793505834,
+      "math": "Se producen unas 500.000 toneladas de Nutella al año: 500 millones de kg. En tarros de 0,75 kg son 666.666.667 tarros. Un año tiene 525.600 minutos: 666.666.667 ÷ 525.600 ≈ 1.268 tarros por minuto.",
+      "referenceExpression": "500000000 ÷ 0,75 ÷ (365 × 24 × 60)",
+      "assumptions": "Producción anual redondeada que dio Ferrero en abril de 2026, repartida de forma uniforme entre todos los minutos del año, como si toda se envasara en tarros de 750 g.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Wikipedia · Nutella",
-          "url": "https://en.wikipedia.org/wiki/Nutella",
-          "fact": "La producción mundial de Nutella en 2013 fue de unas 350.000 toneladas."
+          "title": "Ferrero · Nutella compie gli anni",
+          "url": "https://www.ferrero.com/it/it/news-media/comunicati-stampa/nutella-compie-gli-anni",
+          "fact": "Nutella alcanza una producción anual de unas 500.000 toneladas, según el comunicado del 20 de abril de 2026."
         }
       ],
       "reasoning": {
         "heading": "De toneladas a tarros y de años a minutos",
         "steps": [
           "Nutella se vende en todo el mundo: la producción va de cientos de miles de toneladas al año.",
-          "350.000 toneladas son unos 470 millones de tarros de 750 g. Un año tiene medio millón de minutos: salen cerca de mil tarros por minuto.",
-          "El cálculo exacto da 888 tarros cada minuto, unos 15 por segundo. Mientras lees esta frase, ya han salido otra treintena."
+          "500.000 toneladas son unos 670 millones de tarros de 750 g. Un año tiene algo más de medio millón de minutos: salen más de mil tarros por minuto.",
+          "El cálculo exacto da 1.268 tarros cada minuto, unos 21 por segundo. Mientras lees esta frase, ya han salido más de cuarenta."
         ]
+      },
+      "calc": {
+        "intro": "Pasamos la producción de un año a tarros y la repartimos entre sus minutos.",
+        "rows": [
+          {
+            "label": "Producción anual de Nutella",
+            "value": "500.000.000 kg",
+            "source": 1
+          },
+          {
+            "label": "Un tarro de 750 g",
+            "value": "÷ 0,75 kg"
+          },
+          {
+            "label": "Minutos de un año",
+            "value": "÷ 525.600 min"
+          }
+        ],
+        "result": "Tarros por minuto"
       }
     }
   ]

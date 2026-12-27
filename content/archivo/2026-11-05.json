@@ -5,38 +5,59 @@
   "questions": [
     {
       "id": "archivo-2026-11-05-1",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "naturaleza",
       "tag": "Salto olímpico",
       "title": "¿Cuántas veces su propia longitud puede saltar una pulga?",
-      "detail": "Compara el salto horizontal de una pulga campeona, 33 cm, con su cuerpo de 3 mm. Sin pértiga y sin carrerilla, que no le hace falta.",
+      "detail": "Compara el salto horizontal de una pulga campeona, 50 cm, con su cuerpo de 3 mm. Sin pértiga y sin carrerilla, que no le hace falta.",
       "unit": "veces",
-      "answer": 110,
-      "math": "Una pulga puede saltar hasta 33 cm en horizontal y mide unos 3 mm. 330 mm ÷ 3 mm = 110 veces su longitud.",
-      "referenceExpression": "330 ÷ 3",
-      "assumptions": "Usamos el salto máximo y un cuerpo de 3 mm; las pulgas miden entre 1,5 y 3,3 mm y la mayoría de sus saltos son más cortos.",
+      "answer": 166.66666666666666,
+      "math": "El salto más largo medido en una pulga del perro fue de 50 cm, y su cuerpo mide unos 3 mm. 500 mm ÷ 3 mm ≈ 167 veces su longitud.",
+      "referenceExpression": "500 ÷ 3",
+      "assumptions": "Usamos el salto más largo de un estudio de 2000 con pulgas del perro y del gato, y suponemos un cuerpo de 3 mm. Las pulgas miden entre 1,5 y 3,3 mm y la mayoría de sus saltos son más cortos: unos 30 cm de media en la del perro y 20 cm en la del gato.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
+          "title": "Veterinary Parasitology · A comparison of jump performances of the dog flea and the cat flea",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10962162/",
+          "fact": "La pulga del perro saltó 30,4 cm de media, con un máximo de 50 cm; la del gato, 19,9 cm de media, con un máximo de 48 cm."
+        },
+        {
           "title": "Wikipedia · Flea",
           "url": "https://en.wikipedia.org/wiki/Flea",
-          "fact": "Las pulgas miden de 1,5 a 3,3 mm; pueden saltar hasta 18 cm en vertical y 33 cm en horizontal, unas 110 veces su longitud."
+          "fact": "Las pulgas miden de 1,5 a 3,3 mm de largo."
         }
       ],
       "reasoning": {
         "heading": "Un récord humano a escala de pulga",
         "steps": [
-          "Una pulga es más pequeña que un grano de arroz: unos 2 o 3 mm. Cuando salta desaparece de tu vista; digamos que llega a un palmo, unos 20 o 30 cm.",
-          "30 cm entre 3 mm dan 100: unas cien veces su longitud.",
-          "Con el récord de 33 cm y 3 mm de cuerpo salen 110 veces. Una persona de 1,75 m que saltara igual recorrería más de 190 metros de un brinco."
+          "Una pulga es más pequeña que un grano de arroz: unos 2 o 3 mm. Un salto normal llega a un palmo o poco más, unos 20 o 30 cm; a una campeona dale casi el doble, medio metro.",
+          "Medio metro son 500 mm. Entre 3 mm de cuerpo salen más de 150 veces su longitud.",
+          "Con el salto récord de 50 cm y 3 mm de cuerpo salen unas 167 veces. Una persona de 1,75 m que saltara igual recorrería unos 290 metros de un brinco."
         ]
+      },
+      "calc": {
+        "intro": "Dividimos el salto entre el cuerpo, los dos en milímetros.",
+        "rows": [
+          {
+            "label": "Salto más largo, 50 cm",
+            "value": "500 mm",
+            "source": 1
+          },
+          {
+            "label": "Largo de la pulga",
+            "value": "÷ 3 mm",
+            "assumed": true
+          }
+        ],
+        "result": "Veces su longitud"
       }
     },
     {
       "id": "archivo-2026-11-05-2",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "espacio",
       "tag": "Mudanza gaseosa",
       "title": "¿Cuántas Tierras cabrían dentro de Júpiter?",
@@ -64,8 +85,24 @@
         "steps": [
           "Júpiter es unas 11 veces más ancho que la Tierra. Parece poco, pero el volumen va al cubo.",
           "11 × 11 × 11 = 1.331. Ya sabemos que hablamos de más de mil Tierras.",
-          "Con los volúmenes de la NASA salen 1.321 Tierras. El achatamiento de Júpiter, que gira muy deprisa, explica por qué no sale exactamente 11 al cubo."
+          "Con los volúmenes de la NASA salen 1.321 Tierras. No sale 11 al cubo porque el 11 es un redondeo: el radio medio de Júpiter es 10,97 veces el de la Tierra."
         ]
+      },
+      "calc": {
+        "intro": "Volumen de Júpiter entre volumen de la Tierra, los dos en 10¹⁰ km³.",
+        "rows": [
+          {
+            "label": "Volumen de Júpiter",
+            "value": "143.128",
+            "source": 1
+          },
+          {
+            "label": "Volumen de la Tierra",
+            "value": "÷ 108,321",
+            "source": 2
+          }
+        ],
+        "result": "Tierras"
       }
     },
     {

@@ -5,24 +5,29 @@
   "questions": [
     {
       "id": "jornada-2026-12-19-1",
-      "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "lugares",
       "ambito": "mundial",
       "tag": "Densidad papal",
       "title": "¿Cuántos papas por kilómetro cuadrado hay en la Ciudad del Vaticano?",
       "detail": "Hablamos del papa de Roma, no de las papas fritas. Pista: el Vaticano es el país más pequeño del mundo.",
       "unit": "papas/km²",
-      "answer": 2.0408163265306123,
-      "math": "Hay un papa en 0,49 km². 1 ÷ 0,49 = 2,04 papas por kilómetro cuadrado.",
-      "referenceExpression": "1 ÷ 0,49",
-      "assumptions": "Contamos solo al papa en ejercicio. La superficie incluye la plaza de San Pedro.",
+      "answer": 2.272727272727273,
+      "math": "Hay un papa en 0,44 km². 1 ÷ 0,44 ≈ 2,27 papas por kilómetro cuadrado.",
+      "referenceExpression": "1 ÷ 0,44",
+      "assumptions": "Contamos solo al papa en ejercicio. Es la superficie que publica el propio Vaticano, con la plaza de San Pedro incluida. Algunas enciclopedias dan 0,49 km², y entonces saldrían 2,04.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
+          "title": "Estado de la Ciudad del Vaticano · Geografia",
+          "url": "https://www.vaticanstate.va/it/stato-e-governo/note-generali/geografia.html",
+          "fact": "El territorio del Estado cubre una superficie de 0,44 km² (44 hectáreas) y llega hasta el borde de la plaza de San Pedro."
+        },
+        {
           "title": "Wikipedia · Vatican City",
           "url": "https://en.wikipedia.org/wiki/Vatican_City",
-          "fact": "La Ciudad del Vaticano tiene una superficie de 0,49 km²."
+          "fact": "Un atlas que daba 0,44 km² lo cambió por 0,49 km² en su edición de 1945-1946."
         }
       ],
       "image": {
@@ -38,7 +43,7 @@
         "steps": [
           "Para saber cuántos hay por kilómetro cuadrado se divide la población, en este caso una sola persona, entre la superficie.",
           "Como el país mide menos de un kilómetro cuadrado, el resultado tiene que ser mayor que uno.",
-          "Con 0,49 km² salen 2,04 papas por kilómetro cuadrado: la estadística es correcta, aunque solo haya uno."
+          "Con 0,44 km² salen 2,27 papas por kilómetro cuadrado: la estadística es correcta, aunque solo haya uno."
         ]
       },
       "calc": {
@@ -50,7 +55,7 @@
           },
           {
             "label": "Superficie del Vaticano",
-            "value": "÷ 0,49 km²",
+            "value": "÷ 0,44 km²",
             "source": 1
           }
         ],
@@ -110,30 +115,30 @@
     {
       "id": "jornada-2026-12-19-3",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "dinero",
       "ambito": "mundial",
       "tag": "Inflación navideña",
       "title": "En 1990, Kevin pagó 19,83 dólares en el supermercado en «Solo en casa». ¿Cuántos dólares costaba la misma compra en diciembre de 2026?",
-      "detail": "La película también se llama «Mi pobre angelito». En la bolsa van leche, pan, detergente, pizza congelada, soldaditos y poco más.",
+      "detail": "La película también se llama «Mi pobre angelito». En la bolsa van leche, pan, detergente, cena de pavo congelada, soldaditos y poco más.",
       "unit": "dólares",
       "answer": 65.210955,
       "math": "La compra subió un 228,85 %: 19,83 × 3,2885 = 65,21 dólares.",
       "referenceExpression": "19,83 × 3,2885",
-      "assumptions": "El precio de 2026 sale de comprar productos equivalentes en un supermercado de Estados Unidos, según recogió «Fortune». Cambia según la tienda y las marcas.",
+      "assumptions": "El precio de 2026 es el que pagó una usuaria de TikTok que repite la compra cada diciembre en Estados Unidos, según «Fortune». Como no encontró soldaditos, compró ositos de chocolate. Cambia según la tienda y las marcas.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
           "title": "Fortune · Kevin McCallister's grocery run",
           "url": "https://fortune.com/2026/12/14/home-alone-kevin-mccallister-grocery-prices-inflation",
-          "fact": "La compra de 19,83 dólares de 1990 costó 65,21 dólares en diciembre de 2026, un 228,85 % más."
+          "fact": "La compra de 19,83 dólares de 1990 costó 65,21 dólares en diciembre de 2026, un 228,85 % más. Kevin lleva una cena de pavo congelada, y la compradora cambió los soldaditos por ositos de chocolate."
         }
       ],
       "reasoning": {
         "heading": "La bolsa de Kevin, 36 años después",
         "steps": [
           "Con la inflación general de Estados Unidos, 20 dólares de 1990 equivalen a unos 50 de hoy.",
-          "La comida ha subido más que la media, así que la cifra real tiene que pasar de 50.",
+          "Esta bolsa se ha encarecido más que la media: lleva marcas conocidas y un detergente que hoy sale caro. La cifra real tiene que pasar de 50.",
           "La compra repetida en 2026 costó 65,21 dólares: más del triple. Y Kevin además llevaba un cupón de descuento."
         ]
       },

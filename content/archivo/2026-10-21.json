@@ -45,23 +45,28 @@
     },
     {
       "id": "archivo-2026-10-21-2",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "historia",
       "tag": "Imprenta con prisa",
       "title": "¿Cuántas páginas al día imprimía de media el taller de Gutenberg para terminar su Biblia?",
       "detail": "Contamos cada página de cada ejemplar de la tirada, y suponemos tres años de trabajo con 300 jornadas cada uno. Cero erratas, por supuesto.",
       "unit": "páginas/día",
-      "answer": 257.6,
-      "math": "Un ejemplar completo tiene 1.288 páginas y la tirada fue de unos 180 ejemplares (Wikipedia, «Gutenberg Bible»). 1.288 × 180 = 231.840 páginas; entre 3 × 300 = 900 jornadas ≈ 257,6 páginas al día.",
-      "referenceExpression": "1288 × 180 ÷ (3 × 300)",
+      "answer": 257.2,
+      "math": "Un ejemplar completo tiene 1.286 páginas y la tirada fue de unos 180 ejemplares. 1.286 × 180 = 231.480 páginas; entre 3 × 300 = 900 jornadas ≈ 257,2 páginas al día.",
+      "referenceExpression": "1286 × 180 ÷ (3 × 300)",
       "assumptions": "No se sabe con exactitud cuánto duró la impresión; suponemos tres años (empezó después de 1450 y los primeros ejemplares estaban en 1454-1455). Los historiadores estiman entre 160 y 185 ejemplares.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
+          "title": "Harry Ransom Center · Gutenberg's Blanks",
+          "url": "https://sites.utexas.edu/ransomcentermagazine/2020/04/28/gutenbergs-blanks/",
+          "fact": "La cifra habitual en la bibliografía es de 1.286 páginas; 1.277 llevan texto y nueve están en blanco."
+        },
+        {
           "title": "Wikipedia · Gutenberg Bible",
           "url": "https://en.wikipedia.org/wiki/Gutenberg_Bible",
-          "fact": "Un ejemplar completo tiene 1.288 páginas; una carta de 1455 habla de 158 o 180 ejemplares y los estudiosos estiman entre 160 y 185."
+          "fact": "Una carta de 1455 habla de 158 o 180 ejemplares y los estudiosos estiman entre 160 y 185."
         }
       ],
       "reasoning": {
@@ -69,8 +74,38 @@
         "steps": [
           "La Biblia es gorda y se imprimieron más de cien ejemplares. Pero en el siglo XV todo iba a mano: ¿decenas de páginas al día?",
           "Unas 1.300 páginas por 180 ejemplares superan las 230.000 páginas. Repartidas en unos 900 días, salen unas 250 al día.",
-          "El cálculo da 257,6 páginas diarias. Si la tarea duró cuatro años en vez de tres, bajaría a unas 190; con varias prensas trabajando a la vez, el ritmo por prensa era menor."
+          "El cálculo da 257,2 páginas diarias. Si la tarea duró cuatro años en vez de tres, bajaría a unas 190; con varias prensas trabajando a la vez, el ritmo por prensa era menor."
         ]
+      },
+      "calc": {
+        "intro": "Contamos todas las páginas de la tirada y las repartimos entre los días de trabajo.",
+        "rows": [
+          {
+            "label": "Páginas de un ejemplar",
+            "value": "1.286",
+            "source": 1
+          },
+          {
+            "label": "Ejemplares de la tirada",
+            "value": "× 180",
+            "source": 2
+          },
+          {
+            "label": "Páginas en total",
+            "value": "= 231.480"
+          },
+          {
+            "label": "Años de trabajo",
+            "value": "÷ 3",
+            "assumed": true
+          },
+          {
+            "label": "Jornadas por año",
+            "value": "÷ 300",
+            "assumed": true
+          }
+        ],
+        "result": "≈ 257 páginas al día"
       }
     },
     {

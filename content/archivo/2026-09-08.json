@@ -6,7 +6,7 @@
     {
       "id": "archivo-2026-09-08-1",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "cultura",
       "tag": "Maratón de museo",
       "title": "Mirando cada cuadro 30 segundos, ¿cuántas horas tardarías en ver toda la colección de pinturas del Prado?",
@@ -19,18 +19,42 @@
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
+          "title": "Museo Nacional del Prado · Banco de Imágenes",
+          "url": "https://www.imagebankmuseodelprado.com/",
+          "fact": "La colección del museo incluye 8.529 pinturas."
+        },
+        {
           "title": "Wikipedia · Museo del Prado",
           "url": "https://es.wikipedia.org/wiki/Museo_del_Prado",
-          "fact": "El inventario comprende, a diciembre de 2025, 39.755 piezas, desglosadas en 8.529 pinturas, entre otras."
+          "fact": "El inventario comprende, a diciembre de 2025, 39.755 piezas, de las que 8.529 son pinturas."
         }
       ],
       "reasoning": {
         "heading": "Cuenta cuadros y multiplica por medio minuto",
         "steps": [
-          "El Prado tiene miles de pinturas, aunque solo cuelgan unas 1.700. Pongamos unas 8.000.",
+          "El Prado tiene miles de pinturas, aunque solo cuelga una parte. Pongamos unas 8.000.",
           "8.000 × 30 s son 240.000 s, unas 67 horas: casi tres días sin dormir.",
           "Con 8.529 pinturas salen 71,1 horas. Si te quedas cinco minutos ante Las meninas, el maratón no se resiente; si lo haces con todas, necesitas un mes."
         ]
+      },
+      "calc": {
+        "intro": "Medio minuto por cada pintura de la colección.",
+        "rows": [
+          {
+            "label": "Pinturas del Prado",
+            "value": "8.529",
+            "source": 1
+          },
+          {
+            "label": "Segundos por cuadro",
+            "value": "× 30"
+          },
+          {
+            "label": "Segundos de una hora",
+            "value": "÷ 3.600"
+          }
+        ],
+        "result": "Horas mirando cuadros"
       }
     },
     {

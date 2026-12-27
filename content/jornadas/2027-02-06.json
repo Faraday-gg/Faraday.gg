@@ -6,7 +6,7 @@
     {
       "id": "jornada-2027-02-06-1",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "cultura",
       "ambito": "latam",
       "tag": "Cuarenta días de fiesta",
@@ -16,7 +16,7 @@
       "answer": 8,
       "math": "En Montevideo dura unos 40 días; en Río, 5. 40 ÷ 5 = 8.",
       "referenceExpression": "40 ÷ 5",
-      "assumptions": "Contamos las fechas oficiales. En Río también hay fiestas en la calle varias semanas antes.",
+      "assumptions": "En Río contamos los cinco días de carnaval, de viernes a miércoles de ceniza. Su programa de fiestas en la calle es mucho más largo: en 2026 fue del 17 de enero al 22 de febrero.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
@@ -27,7 +27,12 @@
         {
           "title": "Wikipedia · Rio Carnival",
           "url": "https://en.wikipedia.org/wiki/Rio_Carnival",
-          "fact": "El carnaval de Río dura 5 días."
+          "fact": "El carnaval de Río dura 5 días, de viernes a miércoles de ceniza."
+        },
+        {
+          "title": "O Povo · Carnaval oficial de rua do Rio começa no próximo fim de semana",
+          "url": "https://www.opovo.com.br/noticias/brasil/2026/01/14/carnaval-oficial-de-rua-do-rio-comeca-no-proximo-fim-de-semana.html",
+          "fact": "La programación oficial del carnaval de calle de Río de 2026 empezó el 17 de enero y llegó hasta el 22 de febrero."
         }
       ],
       "reasoning": {
@@ -56,30 +61,30 @@
       }
     },
     {
-      "id": "jornada-2027-02-06-2",
+      "id": "jornada-2027-02-06-2-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "comida",
       "ambito": "latam",
       "tag": "Té a cuatro mil metros",
       "title": "En el punto más alto del Tren a las Nubes, en Argentina, ¿a cuántos grados hierve el agua?",
       "detail": "El tren sube hasta los 4.220 metros. Allí arriba hierve antes, así que los fideos tardan más, aunque suene raro.",
       "unit": "°C",
-      "answer": 84.61650627004958,
-      "math": "El agua hierve 1 °F antes por cada 152,4 m de subida. En 4.220 m baja 27,7 °F, 15,4 °C: hierve a 84,6 °C.",
-      "referenceExpression": "100 − 4220 ÷ 152,4 ÷ 1,8",
-      "assumptions": "Regla aproximada de cocina, con agua pura. El tiempo que haga también influye un poco.",
+      "answer": 85.78552631578948,
+      "math": "La tabla da 85,9 °C a 4.191 m y 85,6 °C a 4.267 m. El tren llega a 4.220 m, entre los dos: hierve a 85,8 °C.",
+      "referenceExpression": "85,9 − (4220 − 4191) ÷ 76 × 0,3",
+      "assumptions": "Agua pura y presión normal para esa altura. El tiempo que haga puede moverlo unas décimas.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "Wikipedia · High-altitude cooking",
-          "url": "https://en.wikipedia.org/wiki/High-altitude_cooking",
-          "fact": "El punto de ebullición baja 1 °F por cada 152,4 metros de altitud."
+          "title": "Engineering ToolBox · Water - Boiling Points vs. Altitude",
+          "url": "https://www.engineeringtoolbox.com/boiling-points-water-altitude-d_1344.html",
+          "fact": "El agua hierve a 85,9 °C a 4.191 metros de altura y a 85,6 °C a 4.267 metros."
         },
         {
-          "title": "Wikipedia · Tren a las Nubes",
-          "url": "https://en.wikipedia.org/wiki/Tren_a_las_Nubes",
-          "fact": "La línea sube hasta 4.220 metros sobre el nivel del mar."
+          "title": "Canal 26 · El tren argentino que sube a 4.220 metros",
+          "url": "https://www.canal26.com/turismo/2026/09/04/el-tren-argentino-que-sube-a-4220-metros-la-obra-de-ingenieria-que-parece-suspendida-en-la-puna/",
+          "fact": "El Tren a las Nubes llega a 4.220 metros sobre el nivel del mar, en el viaducto La Polvorilla."
         }
       ],
       "image": {
@@ -94,51 +99,46 @@
         "heading": "Hierve, pero no quema tanto",
         "steps": [
           "Arriba hay menos aire apretando el agua, y a las burbujas les cuesta menos salir.",
-          "A 2.000 metros ya hierve a unos 93 °C. A 4.220 es más del doble de bajada.",
-          "Hierve a 84,6 °C. El té sale flojo y las papas, duras. Pero la vista desde el vagón lo compensa."
+          "El agua hierve más o menos 1 °C antes por cada 300 metros de subida. En 4.220 metros son unos 14 grados menos.",
+          "Hierve a 85,8 °C. El té sale flojo y las papas, duras. Pero la vista desde el vagón lo compensa."
         ]
       },
       "calc": {
-        "intro": "Restamos lo que baja con la altura.",
+        "intro": "Partimos de la altura más cercana de la tabla y subimos lo que falta.",
         "rows": [
           {
-            "label": "Agua a nivel del mar",
-            "value": "100 °C"
-          },
-          {
-            "label": "Subida del tren",
-            "value": "4.220 m",
-            "source": 2
-          },
-          {
-            "label": "Bajada de temperatura",
-            "value": "− 15,4 °C",
+            "label": "El agua hierve a 4.191 m",
+            "value": "85,9 °C",
             "source": 1
+          },
+          {
+            "label": "Bajada en los 29 m que faltan hasta el tren",
+            "value": "− 0,1145 °C"
           }
         ],
         "result": "Grados al hervir"
       }
     },
     {
-      "id": "jornada-2027-02-06-3",
+      "id": "jornada-2027-02-06-3-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "naturaleza",
       "ambito": "mundial",
       "tag": "Contar ovejas en serio",
       "title": "Contando una oveja por segundo, sin dormirte, ¿cuántos años tardarías en contar todas las del mundo?",
       "detail": "Hoy empieza el Año de la Cabra en China, que también se traduce como el Año de la Oveja. Buen momento para pasar lista.",
       "unit": "años",
-      "answer": 41.22272957889396,
-      "math": "1.300 millones de ovejas ÷ 31.536.000 segundos al año = 41 años.",
-      "referenceExpression": "1300000000 ÷ 31536000",
-      "assumptions": "Población mundial aproximada de ovejas domésticas. Suponemos que ninguna se mueve de su sitio.",
+      "answer": 43.20747526636225,
+      "math": "1.363 millones de ovejas ÷ 31.536.000 segundos al año = 43 años.",
+      "referenceExpression": "1362590940 ÷ 31536000",
+      "assumptions": "Ovejas vivas en 2024, el último dato de la FAO. Suponemos que ninguna se mueve de su sitio.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "Wikipedia · Sheep",
-          "url": "https://en.wikipedia.org/wiki/Sheep",
-          "fact": "Hay más de mil millones de ovejas domésticas en el mundo, unos 1.300 millones."
+          "title": "FAO (FAOSTAT), en Statistics of the World · Sheep, number of head",
+          "url": "https://statisticsoftheworld.com/series/FAO.L.HEAD.SHEEP.A",
+          "fact": "En 2024 había en el mundo 1.362.590.940 ovejas."
         },
         {
           "title": "Wikipedia · Goat (zodiac)",
@@ -151,7 +151,7 @@
         "steps": [
           "Un día tiene 86.400 segundos, así que contarías 86.400 ovejas.",
           "Para llegar a mil millones ya harían falta 32 años.",
-          "Con las 1.300 millones, 41 años. Y mientras cuentas nacen corderos: es una trampa."
+          "Con los 1.363 millones, 43 años. Y mientras cuentas nacen corderos: es una trampa."
         ]
       },
       "calc": {
@@ -159,7 +159,7 @@
         "rows": [
           {
             "label": "Ovejas en el mundo",
-            "value": "1.300.000.000",
+            "value": "1.362.590.940",
             "source": 1
           },
           {

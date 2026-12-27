@@ -5,23 +5,28 @@
   "questions": [
     {
       "id": "archivo-2026-08-19-1",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "dinero",
       "tag": "Dinero lunar",
       "title": "Puestos en fila, ¿cuántas veces llegarían a la Luna todos los billetes de 10 € en circulación?",
-      "detail": "Pon en fila, a lo largo, todos los billetes de 10 € que circulaban en abril de 2026 y compáralos con la distancia media a la Luna. El cambio, en monedas de 1 €.",
+      "detail": "Pon en fila, a lo largo, todos los billetes de 10 € que circulaban en noviembre de 2026 y compáralos con la distancia media a la Luna. El cambio, en monedas de 1 €.",
       "unit": "viajes a la Luna",
-      "answer": 1.0566886878485953,
-      "math": "En abril de 2026 había 3.198.355.367 billetes de 10 € en circulación, de 127 mm de largo. 3.198.355.367 × 0,127 m ≈ 406.191 km. Entre 384.400 km hasta la Luna: unos 1,06 viajes.",
-      "referenceExpression": "3198355367 × 0,127 ÷ 1000 ÷ 384400",
-      "assumptions": "El número de billetes cambia cada mes; usamos el dato de abril de 2026. Los ponemos a lo largo, sin hueco, y usamos la distancia media de la Luna, que varía entre 363.000 y 405.000 km.",
+      "answer": 1.0626865060119666,
+      "math": "En noviembre de 2026 había 3.216.509.393 billetes de 10 € en circulación, de 127 mm de largo. 3.216.509.393 × 0,127 m ≈ 408.497 km. Entre 384.400 km hasta la Luna: unos 1,06 viajes.",
+      "referenceExpression": "3216509393 × 0,127 ÷ 1000 ÷ 384400",
+      "assumptions": "El número de billetes cambia cada mes; usamos el dato de noviembre de 2026. Los ponemos a lo largo, sin hueco, y usamos la distancia media de la Luna, que varía entre 363.000 y 405.000 km.",
       "confidence": "Dato documentado con fecha + modelo",
       "sources": [
         {
-          "title": "Wikipedia · 10 euro note",
-          "url": "https://en.wikipedia.org/wiki/10_euro_note",
-          "fact": "3.198.355.367 billetes de 10 € en circulación en abril de 2026 (dato del BCE); miden 127 × 67 mm."
+          "title": "Banco Central Europeo · Billetes de 10 € en circulación",
+          "url": "https://data-api.ecb.europa.eu/service/data/BKN/M.U2.NC10.B.10P1.AS.S.Q?startPeriod=2026-03&format=csvdata",
+          "fact": "A finales de noviembre de 2026 había 3.216.509.393 billetes de 10 € en circulación (la serie viene en miles)."
+        },
+        {
+          "title": "Banco Central Europeo · Normas de reproducción de los billetes en euros",
+          "url": "https://www.ecb.europa.eu/euro/banknotes/images/html/ecb.faq_reproduction_rules_euro_banknotes.es.html",
+          "fact": "El billete de 10 € mide 127 × 67 mm."
         },
         {
           "title": "NASA Science · Moon Facts",
@@ -32,16 +37,41 @@
       "reasoning": {
         "heading": "Billetes hasta la Luna",
         "steps": [
-          "En la zona euro circulan miles de millones de billetes de 10 €, y cada uno mide algo más de una cuarta.",
-          "3.000 millones × 0,13 m son unos 390.000 km: casi lo que hay hasta la Luna.",
-          "Con 3.198.355.367 billetes de 127 mm salen 406.191 km: 1,06 viajes. Llegarías a la Luna y te sobrarían unos 22.000 km de billetes para el taxi."
+          "En la zona euro circulan miles de millones de billetes de 10 €, y cada uno mide casi 13 centímetros.",
+          "3.000 millones × 0,13 m son unos 390.000 km: un poco más de lo que hay hasta la Luna.",
+          "Con 3.216.509.393 billetes de 127 mm salen 408.497 km: 1,06 viajes. Llegarías a la Luna y te sobrarían unos 24.000 km de billetes para el taxi."
         ]
+      },
+      "calc": {
+        "intro": "Largo de la fila de billetes, entre la distancia a la Luna.",
+        "rows": [
+          {
+            "label": "Billetes de 10 €",
+            "value": "3.216.509.393",
+            "source": 1
+          },
+          {
+            "label": "Largo de un billete",
+            "value": "× 0,127 m",
+            "source": 2
+          },
+          {
+            "label": "De metros a kilómetros",
+            "value": "÷ 1.000"
+          },
+          {
+            "label": "Distancia media a la Luna",
+            "value": "÷ 384.400 km",
+            "source": 3
+          }
+        ],
+        "result": "Viajes a la Luna"
       }
     },
     {
       "id": "archivo-2026-08-19-2",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "lugares",
       "tag": "Corro papal",
       "title": "¿Cuántas personas cogidas de la mano harían falta para rodear la Ciudad del Vaticano?",
@@ -50,7 +80,7 @@
       "answer": 2333.3333333333335,
       "math": "La frontera del Vaticano con Italia mide unos 3,5 km. Con 1,5 m por persona: 3.500 ÷ 1,5 ≈ 2.333 personas.",
       "referenceExpression": "3500 ÷ 1,5",
-      "assumptions": "Tomamos 1,5 m por persona, que es lo que abarca un adulto con los brazos abiertos. Las fuentes dan entre 3,2 y 4 km de frontera según cómo se mida, lo que movería el corro entre 2.100 y 2.700 personas.",
+      "assumptions": "Tomamos 1,5 m por persona, que es lo que abarca un adulto con los brazos abiertos. Las fuentes dan entre 3,4 y 3,8 km de frontera según cómo se mida, lo que movería el corro entre 2.267 y 2.533 personas.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
@@ -59,9 +89,14 @@
           "fact": "Frontera con Italia de 3,5 km."
         },
         {
-          "title": "Wikipedia · Ciudad del Vaticano",
-          "url": "https://es.wikipedia.org/wiki/Ciudad_del_Vaticano",
-          "fact": "La ficha da 4 km de fronteras y una superficie de 0,49 km² (44 hectáreas)."
+          "title": "CIA World Factbook, copia de IndexMundi · Holy See (Vatican City) Land boundaries",
+          "url": "https://www.indexmundi.com/holy_see_(vatican_city)/land_boundaries.html",
+          "fact": "Da 3,4 km de frontera, toda con Italia."
+        },
+        {
+          "title": "Sovereign Limits · Italy–Vatican City Land Boundary",
+          "url": "https://sovereignlimits.com/boundaries/italy-vatican-city-land",
+          "fact": "Da 3,8 km de frontera entre Italia y el Vaticano."
         }
       ],
       "image": {
@@ -79,16 +114,32 @@
           "Si la frontera midiera 3 km, con 1,5 m por persona harían falta unas 2.000 personas: lo que cabe en un pabellón.",
           "Con 3,5 km de frontera salen 2.333 personas. Un país entero abrazado por menos gente de la que llena un concierto pequeño."
         ]
+      },
+      "calc": {
+        "intro": "Repartimos la frontera entre personas con los brazos abiertos.",
+        "rows": [
+          {
+            "label": "Frontera con Italia",
+            "value": "3.500 m",
+            "source": 1
+          },
+          {
+            "label": "Lo que abarca cada persona",
+            "value": "÷ 1,5 m",
+            "assumed": true
+          }
+        ],
+        "result": "Personas"
       }
     },
     {
       "id": "archivo-2026-08-19-3",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "historia",
       "tag": "Línea del tiempo",
       "title": "Si cada año fuera un milímetro, ¿cuántos kilómetros mediría la línea del tiempo hasta el último Tyrannosaurus rex?",
-      "detail": "Dibuja una línea en la que cada año desde hoy hacia atrás ocupe 1 mm, hasta la extinción de los últimos T. rex. Tu vida entera cabe en la uña del meñique.",
+      "detail": "Dibuja una línea en la que cada año desde hoy hacia atrás ocupe 1 mm, hasta la extinción de los últimos T. rex. Tu vida entera ocuparía unos pocos centímetros.",
       "unit": "km",
       "answer": 66,
       "math": "Los últimos Tyrannosaurus rex desaparecieron en la extinción del Cretácico, hace unos 66 millones de años. A 1 mm por año: 66.000.000 mm = 66 km.",
@@ -109,6 +160,26 @@
           "Un kilómetro tiene un millón de milímetros. Con 60-70 millones de años salen 60-70 km.",
           "Con 66 millones de años salen 66 km: un maratón y medio. Toda la historia escrita, unos 5.000 años, ocuparía los últimos 5 metros."
         ]
+      },
+      "calc": {
+        "intro": "Cada año ocupa un milímetro y pasamos los milímetros a kilómetros.",
+        "rows": [
+          {
+            "label": "Años desde los últimos T. rex",
+            "value": "66.000.000",
+            "source": 1
+          },
+          {
+            "label": "Milímetros por año",
+            "value": "× 1 mm",
+            "assumed": true
+          },
+          {
+            "label": "Milímetros en un kilómetro",
+            "value": "÷ 1.000.000"
+          }
+        ],
+        "result": "Kilómetros de línea"
       }
     }
   ]
