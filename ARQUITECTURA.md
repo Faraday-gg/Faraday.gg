@@ -118,7 +118,7 @@ dist/                    Web pública: HTML, CSS, JavaScript, JSON e imágenes
 lib/ascension.mjs        Edición diaria, validación, reloj y clasificación de Ascensión
 lib/archivo-vivo.mjs     Partida fotográfica, rotación, continuación y reanudación en el almacén privado de anuncios
 lib/ascension-store.mjs  Persistencia local y Supabase con versión optimista
-content/ascension.json   Banco privado de 66 categorías y 3.711 respuestas, fuentes y rareza editorial
+content/ascension.json   Banco privado de 66 categorías y 3.898 respuestas, fuentes y rareza editorial
 lib/continuaciones.mjs   Recibos, contadores por modalidad/día y retos extra de práctica (POST /api/continuacion)
 lib/publicidad.mjs       Anuncios laterales: proveedor según entorno y variables (GET /api/publicidad) y contenido de /ads.txt (decisión 0143)
 lib/tendencias.mjs       Edición diaria y puntuación de Traza la tendencia
@@ -143,6 +143,7 @@ preview-server.mjs       Servidor HTTP local: estáticos + lib/api.mjs
 content/archivo/         Jornadas del archivo, una por archivo AAAA-MM-DD.json (9 ago – 8 nov 2026)
 content/jornadas/        Jornadas escritas a mano tras el piloto, una por archivo AAAA-MM-DD.json (16 nov 2026 – 1 mar 2027, decisiones 0046 y 0145)
 content/banco-base.json  Las 21 preguntas del piloto tal como se publicaron, base fija del banco editorial
+content/correcciones-web.json  Correcciones de las preguntas que la web conserva y ya no están en el repositorio (decisión 0151)
 content-engine.mjs       Calendario, archivo, piloto y banco editorial posterior al piloto
 lib/publicar.mjs         Publicación incremental de jornadas, preguntas e imágenes en Supabase
 lib/generar.mjs          Generación de la jornada de mañana con la API de OpenAI (decisión 0017)
