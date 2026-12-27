@@ -3,8 +3,9 @@
 // A mano, desde la raíz del repo:
 //   node --env-file=.env scripts/publicar-contenido.mjs           publica los cambios
 //   node --env-file=.env scripts/publicar-contenido.mjs --prueba  solo cuenta lo que cambiaría
+// Con --corregir-hoy=AAAA-MM-DD corrige también la pregunta de ese día sin esperar al siguiente (decisión 0151).
 // Escribe en la única base de datos (producción). Ver docs/base-de-datos.md.
-import {publish} from '../lib/publicar.mjs';
+import {publish,waitingDay} from '../lib/publicar.mjs';
 
 const vercel=process.argv.includes('--vercel'),env=process.env.VERCEL_ENV;
 if(vercel&&env!=='production'){
@@ -17,7 +18,7 @@ if(vercel&&!(process.env.SUPABASE_URL&&process.env.SUPABASE_SECRET_KEY)){
   process.exit(0);
 }
 try{
-  await publish({url:process.env.SUPABASE_URL,key:process.env.SUPABASE_SECRET_KEY,dryRun:process.argv.includes('--prueba')});
+  await publish({url:process.env.SUPABASE_URL,key:process.env.SUPABASE_SECRET_KEY,dryRun:process.argv.includes('--prueba'),today:waitingDay(process.argv)});
 }catch(error){
   console.error('No se pudo publicar el contenido en Supabase:',error.message);
   process.exit(1);

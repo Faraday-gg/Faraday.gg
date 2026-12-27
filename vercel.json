@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "node scripts/publicar-contenido.mjs --vercel",
+  "buildCommand": "node scripts/publicar-contenido.mjs --vercel --corregir-hoy=2026-12-27",
   "outputDirectory": "dist",
   "regions": ["fra1"],
   "rewrites": [

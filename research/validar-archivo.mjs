@@ -20,7 +20,7 @@ for(let t=Date.parse(from+'T12:00:00Z');t<=Date.parse(to+'T12:00:00Z');t+=864000
   day.questions.forEach((q,i)=>{
     const p=m=>e(`P${i+1} ${m}`);count++;
     if(q.id!==`archivo-${id}-${i+1}`)p(`id debe ser archivo-${id}-${i+1}`);
-    if(q.revision!==1)p('revision debe ser 1');
+    if(!Number.isInteger(q.revision)||q.revision<1)p('revision debe ser 1, o más si se corrigió la cifra después de jugarse (decisión 0151)');
     if(!/^\d{4}-\d{2}-\d{2}$/.test(q.verifiedAt||''))p('falta verifiedAt');
     if(!categories.has(q.category))p('categoría no válida: '+q.category);
     for(const k of ['tag','title','detail','unit','math','referenceExpression','assumptions','confidence'])if(typeof q[k]!=='string'||!q[k].trim())p('falta '+k);

@@ -20,8 +20,9 @@ for(let id=from;id<=to;id=addDays(id,1)){
   for(const message of validate(day,{slots:planned.questions.map(q=>q.ambito)}))e(message);
   (day.questions||[]).forEach((q,i)=>{
     const p=m=>e(`P${i+1} ${m}`),want=planned.questions[i];count++;
-    if(q.id!==`jornada-${id}-${i+1}`)p(`id debe ser jornada-${id}-${i+1}`);
-    if(q.revision!==1)p('revision debe ser 1');
+    // «-v2», «-v3»…: misma pregunta con la cifra corregida antes de salir. El publicador conserva la anterior si se reutiliza el id (decisión 0088).
+    if(!new RegExp(`^jornada-${id}-${i+1}(-v[2-9])?$`).test(q.id||''))p(`id debe ser jornada-${id}-${i+1}, o con «-v2» si se ha corregido la cifra`);
+    if(!Number.isInteger(q.revision)||q.revision<1)p('revision debe ser 1, o más si se corrigió la cifra después de jugarse (decisión 0151)');
     if(!/^\d{4}-\d{2}-\d{2}$/.test(q.verifiedAt||''))p('falta verifiedAt');
     if(want&&q.category!==want.category)p(`la categoría del plan es «${want.category}»`);
     if('actualidad' in q||'generated' in q)p('las jornadas a mano no llevan actualidad ni generated');

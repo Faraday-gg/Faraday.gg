@@ -154,6 +154,7 @@ Registro de decisiones tomadas. Cada una en un archivo numerado `NNNN-titulo-bre
 | [0148](0148-pulido-general-y-tema-electrico.md) | Pulido general de la web (97 detalles) y tema eléctrico de Faraday | Implementada; pendiente de revisar | 2026-12-25 |
 | [0149](0149-armario-casi-todo-de-pago.md) | El armario deja de regalar piezas: gratis solo el aspecto de salida, unas variaciones, piel y pelo básicos y tres gestos; quien ya jugaba conserva lo que usaba | Aceptada; en producción (PR #217 y #218) | 2026-12-26 |
 | [0150](0150-guia-con-recompensas.md) | Guía de la web con recompensas: ocho capítulos cortos que se pueden saltar, 260 ≈ y un cofre Rayo | Aceptada; en producción (PR #217 y #218) | 2026-12-26 |
+| [0151](0151-corregir-la-cifra-de-preguntas-jugadas.md) | Corregir la cifra de una pregunta ya jugada subiendo su revisión; amplía la 0088 | Vigente | 2026-12-27 |
 
 ## Plantilla
 
