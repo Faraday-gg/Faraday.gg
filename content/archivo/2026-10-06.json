@@ -36,22 +36,27 @@
     {
       "id": "archivo-2026-10-06-2",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "naturaleza",
       "tag": "Géiser puntual",
       "title": "¿Cuántas veces entra en erupción al año el géiser Old Faithful de Yellowstone?",
       "detail": "Un año de 365,25 días y una erupción cada intervalo medio, sin vacaciones ni días de pereza. Los turistas que aplauden cada chorro van aparte.",
       "unit": "erupciones",
-      "answer": 5844,
-      "math": "Un año tiene 365,25 × 24 × 60 = 525.960 minutos. El intervalo medio entre erupciones es de unos 90 minutos. 525.960 ÷ 90 ≈ 5.844 erupciones.",
-      "referenceExpression": "525960 ÷ 90",
-      "assumptions": "El intervalo real varía entre 50 y 127 minutos y ha ido alargándose con los años; usamos la media de 90 minutos que da el Servicio de Parques Nacionales.",
+      "answer": 5655.4838709677415,
+      "math": "Un año tiene 365,25 × 24 × 60 = 525.960 minutos. El intervalo medio entre erupciones es de unos 93 minutos. 525.960 ÷ 93 ≈ 5.655 erupciones.",
+      "referenceExpression": "525960 ÷ 93",
+      "assumptions": "Media de 93 minutos en las 45 erupciones de un estudio publicado en 2026, con intervalos de entre 58 y 140 minutos; suponemos que vale para todo el año. El parque publica otro dato, la mediana: 102 minutos en enero de 2025. Para contar erupciones hace falta la media.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "National Park Service · Old Faithful Geyser",
-          "url": "https://www.nps.gov/articles/old-faithful-geyser.htm",
-          "fact": "Su intervalo medio entre erupciones es de unos 90 minutos, con variaciones entre 50 y 127 minutos."
+          "title": "IFLScience · The Water Output Of Yellowstone's Old Faithful Geyser Has Finally Been Properly Measured",
+          "url": "https://www.iflscience.com/old-faithfuls-water-output-has-finally-been-measured-and-it-would-fill-a-lot-of-bathtubs-83337",
+          "fact": "En las 45 erupciones observadas, los intervalos fueron de 58 a 140 minutos, con una media de 93 y una mediana de 99."
+        },
+        {
+          "title": "National Park Service · Old Faithful",
+          "url": "https://www.nps.gov/yell/planyourvisit/exploreoldfaithful.htm",
+          "fact": "La mediana del intervalo entre erupciones era de 102 minutos, con 10 de margen, en enero de 2025."
         }
       ],
       "reasoning": {
@@ -59,14 +64,29 @@
         "steps": [
           "Old Faithful es famoso por puntual: entra en erupción cada hora y media, más o menos.",
           "Eso son unas 16 erupciones al día. 16 × 365 ≈ 5.800 al año.",
-          "Con 525.960 minutos al año y 90 minutos de media salen 5.844 erupciones: unas 16 al día, más puntual que muchos trenes."
+          "Con 525.960 minutos al año y 93 minutos de media salen 5.655 erupciones: entre 15 y 16 al día, más puntual que muchos trenes."
         ]
+      },
+      "calc": {
+        "intro": "Dividimos los minutos de un año entre los de cada intervalo.",
+        "rows": [
+          {
+            "label": "Minutos de un año",
+            "value": "525.960"
+          },
+          {
+            "label": "Intervalo medio",
+            "value": "÷ 93 minutos",
+            "source": 1
+          }
+        ],
+        "result": "Erupciones al año"
       }
     },
     {
       "id": "archivo-2026-10-06-3",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "hogar",
       "tag": "Everest doméstico",
       "title": "Viviendo en un cuarto piso sin ascensor, ¿cuántas veces subes al año la altura del Everest?",
@@ -94,8 +114,33 @@
         "steps": [
           "Cuatro pisos son unos 12 m. Parece poco, pero lo subes cientos de veces al año.",
           "12 m × 2 × 365 ≈ 9.000 m. El Everest mide casi 9.000 m: más o menos uno.",
-          "Con 8.760 m y 8.848,86 m sale 0,99 Everest: te quedas a 89 m de la cima. Con subir a por el pan un par de domingos, coronas."
+          "Con 8.760 m y 8.848,86 m sale 0,99 Everest: te quedas a 89 m de la cima. Baja a por el pan ocho veces más y, al volver a casa, coronas."
         ]
+      },
+      "calc": {
+        "intro": "Sumamos los metros que subes en un año y los comparamos con la altura del Everest.",
+        "rows": [
+          {
+            "label": "Altura de cuatro plantas de 3 m",
+            "value": "12 m",
+            "assumed": true
+          },
+          {
+            "label": "Subidas al día",
+            "value": "× 2",
+            "assumed": true
+          },
+          {
+            "label": "Días de un año",
+            "value": "× 365"
+          },
+          {
+            "label": "Altitud del Everest",
+            "value": "÷ 8.848,86 m",
+            "source": 2
+          }
+        ],
+        "result": "Everest al año"
       }
     }
   ]

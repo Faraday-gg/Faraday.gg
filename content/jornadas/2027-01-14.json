@@ -6,12 +6,12 @@
     {
       "id": "jornada-2027-01-14-1",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "cultura",
       "ambito": "espana",
       "tag": "WhatsApp de silbidos",
       "title": "¿Cuántos silbadores de La Gomera harían falta en cadena para llevar un mensaje silbado desde la isla hasta Madrid?",
-      "detail": "El silbo gomero es un idioma canario que se silba de barranco a barranco y es Patrimonio de la Humanidad. Los del mar, que lleven flotador.",
+      "detail": "El silbo gomero es el español de la isla convertido en silbidos. Se silba de barranco a barranco y es Patrimonio de la Humanidad. Los del mar, que lleven flotador.",
       "unit": "silbadores",
       "answer": 368.6,
       "math": "De La Gomera a Madrid hay unos 1.843 km. Cada silbido llega hasta 5 km: 1.843 ÷ 5 = 369.",
@@ -20,9 +20,9 @@
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "Wikipedia · Silbo Gomero",
-          "url": "https://en.wikipedia.org/wiki/Silbo_Gomero",
-          "fact": "El silbo permite comunicarse a distancias de hasta 5 km."
+          "title": "Universidad de Granada · Observatorio del Patrimonio Histórico Español",
+          "url": "https://www.ugr.es/~ophe/029PINMATERIAL/029-003c.htm",
+          "fact": "El silbo gomero reproduce el español hablado en La Gomera y llega a escucharse hasta a cinco kilómetros."
         },
         {
           "title": "Wikipedia · La Gomera",
@@ -35,7 +35,7 @@
         "steps": [
           "En La Gomera, bajar un barranco y subir por el otro lado puede llevar horas. Silbar lleva segundos.",
           "Un silbido alcanza unos cinco kilómetros. Para 1.000 km harían falta 200 personas.",
-          "Hasta Madrid, 369. El sonido viaja a 340 metros por segundo: sin errores, el mensaje tardaría una hora y media."
+          "Hasta Madrid, 369. A 340 metros por segundo, solo el viaje del sonido dura una hora y media. Falta sumar lo que tarda cada uno en repetir el mensaje."
         ]
       },
       "calc": {
@@ -104,7 +104,7 @@
     {
       "id": "jornada-2027-01-14-3",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "historia",
       "ambito": "mundial",
       "tag": "Llegaron antes",
@@ -128,7 +128,7 @@
         "steps": [
           "En el año 993 una tormenta solar dejó una marca en los anillos de todos los árboles del mundo.",
           "Los científicos contaron 28 anillos desde esa marca hasta la corteza: el árbol se cortó en 1021.",
-          "Colón llegó 471 años más tarde. Eso sí, los vikingos se marcharon pronto y no dejaron ni una reseña."
+          "Colón llegó 471 años más tarde. Eso sí, los vikingos se marcharon pronto, y la reseña del viaje, las sagas islandesas, tardó unos dos siglos en escribirse."
         ]
       },
       "calc": {

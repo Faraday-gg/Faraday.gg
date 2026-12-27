@@ -36,11 +36,11 @@
     {
       "id": "archivo-2026-10-15-2",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "cultura",
       "tag": "Palomitas de Pandora",
       "title": "Si cada entrada vendida de Avatar llevara un cubo de palomitas de 5 L, ¿cuántas piscinas olímpicas llenarían?",
-      "detail": "La película más taquillera de la historia, una entrada por espectador y un cubo XXL de 5 litros para cada uno. Calcula las entradas dividiendo la recaudación mundial entre el precio medio de la entrada en Estados Unidos en 2010. Los azules de Pandora no comen palomitas, así que tocan a más.",
+      "detail": "Una de las películas más taquilleras de la historia, una entrada por espectador y un cubo XXL de 5 litros para cada uno. Calcula las entradas dividiendo la recaudación mundial entre el precio medio de la entrada en Estados Unidos en 2010. Los azules de Pandora no comen palomitas, así que tocan a más.",
       "unit": "piscinas",
       "answer": 735.5247064150943,
       "math": "Avatar recaudó 2.923.710.708 $ en todo el mundo. A 7,95 $ por entrada son unos 368 millones de entradas. 368 millones × 5 L ≈ 1.839 millones de litros. Una piscina olímpica tiene 2,5 millones de litros: 1.839 ÷ 2,5 ≈ 736 piscinas.",
@@ -69,14 +69,40 @@
         "steps": [
           "Avatar recaudó casi 3.000 millones de dólares. Con entradas de unos 10 $, son unos 300 millones de espectadores.",
           "300 millones de cubos de 5 L son 1.500 millones de litros; entre 2,5 millones por piscina, unas 600 piscinas. El orden es de centenares.",
-          "Con 2.924 millones de dólares y 7,95 $ por entrada salen unos 736 piscinas. Si el precio medio mundial fuera más alto, como en las salas 3D, saldrían menos."
+          "Con 2.924 millones de dólares y 7,95 $ por entrada salen unas 736 piscinas. Si el precio medio mundial fuera más alto, como en las salas 3D, saldrían menos."
         ]
+      },
+      "calc": {
+        "intro": "Las entradas vendidas, convertidas en litros de palomitas y repartidas en piscinas.",
+        "rows": [
+          {
+            "label": "Recaudación mundial",
+            "value": "2.923.710.708 $",
+            "source": 1
+          },
+          {
+            "label": "Precio medio de la entrada",
+            "value": "÷ 7,95 $",
+            "source": 2
+          },
+          {
+            "label": "Cubo de palomitas",
+            "value": "× 5 L",
+            "assumed": true
+          },
+          {
+            "label": "Piscina olímpica",
+            "value": "÷ 2.500.000 L",
+            "source": 3
+          }
+        ],
+        "result": "Piscinas de palomitas"
       }
     },
     {
       "id": "archivo-2026-10-15-3",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "deportes",
       "tag": "Vuelta a casa",
       "title": "¿Cuántos autobuses urbanos harían falta para llevar a casa a todo el aforo de La Bombonera?",
@@ -89,9 +115,9 @@
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Wikipedia · Estadio Alberto J. Armando",
-          "url": "https://es.wikipedia.org/wiki/Estadio_Alberto_J._Armando",
-          "fact": "Capacidad de 58.840 espectadores."
+          "title": "Vía País · AFA publicó el ranking de los 9 estadios más grandes del fútbol argentino",
+          "url": "https://viapais.com.ar/deportes/afa-publico-ranking-9-estadios-grandes-futbol-argentino_0_xfdilacuDq.html",
+          "fact": "El último informe oficial de clubes de la AFA, difundido en febrero de 2026, da a La Bombonera 58.840 personas."
         },
         {
           "title": "EPD International · Mercedes-Benz eCitaro",
@@ -106,6 +132,22 @@
           "60.000 entre 100 son 600 autobuses. El orden es de centenares: una caravana de varios kilómetros.",
           "Con 58.840 espectadores y 118 plazas por autobús salen unos 499 autobuses. Con autobuses más pequeños o menos apretados se pasaría de 600."
         ]
+      },
+      "calc": {
+        "intro": "Repartimos el estadio lleno en autobuses.",
+        "rows": [
+          {
+            "label": "Aforo de La Bombonera",
+            "value": "58.840",
+            "source": 1
+          },
+          {
+            "label": "Pasajeros por autobús, como máximo",
+            "value": "÷ 118",
+            "source": 2
+          }
+        ],
+        "result": "Autobuses"
       }
     }
   ]

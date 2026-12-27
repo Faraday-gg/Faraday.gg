@@ -4,30 +4,30 @@
   "theme": "Viñas, inquilinos y palabras",
   "questions": [
     {
-      "id": "jornada-2027-01-21-1",
+      "id": "jornada-2027-01-21-1-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "naturaleza",
       "ambito": "espana",
       "tag": "Parcelita con uvas",
       "title": "Si se repartiera el viñedo de España entre sus habitantes, ¿cuántos metros cuadrados de viña le tocarían a cada uno?",
       "detail": "Es el país con más viñas del planeta, por delante de Francia e Italia. Vendimiar tu parte ya es cosa tuya.",
       "unit": "m²",
-      "answer": 186.18616939440548,
-      "math": "919.000 hectáreas son 9.190 millones de m². Entre 49,4 millones de habitantes: 186 m².",
-      "referenceExpression": "919000 × 10000 ÷ 49359198",
-      "assumptions": "Dato de 2025. Incluye la uva para vino, para mesa y para pasas.",
+      "answer": 184.0368849167895,
+      "math": "919.000 hectáreas son 9.190 millones de m². Entre 49,9 millones de habitantes: 184 m².",
+      "referenceExpression": "919000 × 10000 ÷ 49935642",
+      "assumptions": "Viñedo de 2025, dato preliminar, y población a 1 de octubre de 2026, dato provisional. Incluye la uva para vino, para mesa y para pasas.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "OIV · Estado del sector vitivinícola mundial",
-          "url": "https://www.oiv.int/sites/default/files/2026-05/OIV_ES_Press_release_State-of_the_World-Wine_Sector.pdf",
-          "fact": "España sigue siendo el país con más superficie de viñedo del mundo, con 919.000 hectáreas."
+          "title": "OIV · State of the World Wine Sector in 2025",
+          "url": "https://www.oiv.int/sites/default/files/2026-05/OIV-State_of_the_World_Wine_Sector_in_2025.pdf",
+          "fact": "España tiene el mayor viñedo del mundo, con 919.000 hectáreas en 2025."
         },
         {
-          "title": "Banco Mundial · Población de España",
-          "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=ES",
-          "fact": "España tenía unos 49.359.000 habitantes en 2025."
+          "title": "INE · Estadística Continua de Población, 1 de octubre de 2026",
+          "url": "https://www.ine.es/dyngs/Prensa/ECP3T26.htm",
+          "fact": "España tenía 49.935.642 habitantes a 1 de octubre de 2026."
         }
       ],
       "image": {
@@ -43,7 +43,7 @@
         "steps": [
           "Una hectárea son 10.000 metros cuadrados, algo más que una cancha de fútbol.",
           "España tiene casi un millón de hectáreas de viña para casi 50 millones de personas: una hectárea para cada cincuenta y pico.",
-          "Tocan a 186 m² por cabeza, el doble que un apartamento normal. Da para unas 40 cepas y varias cenas largas."
+          "Tocan a 184 m² por cabeza, el doble que un apartamento normal. Da para unas 40 cepas y varias cenas largas."
         ]
       },
       "calc": {
@@ -60,7 +60,7 @@
           },
           {
             "label": "Habitantes",
-            "value": "÷ 49.359.198",
+            "value": "÷ 49.935.642",
             "source": 2
           }
         ],

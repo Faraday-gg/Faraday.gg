@@ -4,33 +4,33 @@
   "theme": "Anuncios, besos y conquistas",
   "questions": [
     {
-      "id": "jornada-2027-02-14-1",
+      "id": "jornada-2027-02-14-1-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "deportes",
       "ambito": "mundial",
       "tag": "Mucho ruido y poco balón",
       "title": "¿Cuántos partidos como la Super Bowl harían falta para juntar los 90 minutos de juego de un partido de fútbol?",
-      "detail": "Hoy se juega la final del fútbol americano. Dura más de tres horas, pero el balón solo se mueve unos 11 minutos. El resto son pausas, anuncios y aperitivos.",
+      "detail": "Hoy se juega la final del fútbol americano. Dura más de tres horas, pero el balón solo se mueve unos 18 minutos. El resto son pausas, anuncios y aperitivos.",
       "unit": "partidos",
-      "answer": 8.181818181818182,
-      "math": "Un partido tiene unos 11 minutos de juego real. 90 ÷ 11 = 8,2 partidos.",
-      "referenceExpression": "90 ÷ 11",
-      "assumptions": "11 minutos es la media que se midió cronometrando partidos. En el fútbol tampoco se juegan los 90 enteros: el balón se mueve menos de 60.",
+      "answer": 5,
+      "math": "Un partido tiene unos 18 minutos de juego real. 90 ÷ 18 = 5 partidos.",
+      "referenceExpression": "90 ÷ 18",
+      "assumptions": "18 minutos es la media de diez partidos de la temporada 2019. Es un recuento pequeño y otro de 2010 daba menos. En el fútbol tampoco se juegan los 90 enteros: el balón se mueve menos de 60.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "Fox Sports · Football games have 11 minutes of action",
-          "url": "https://www.foxsports.com/stories/nfl/football-games-have-11-minutes-of-action",
-          "fact": "Un partido de la NFL tiene unos 11 minutos de juego real."
+          "title": "FiveThirtyEight · How Much Football Is Even In A Football Broadcast?",
+          "url": "https://web.archive.org/web/2020/https://fivethirtyeight.com/features/how-much-football-is-even-in-a-football-broadcast/",
+          "fact": "La retransmisión media de la NFL dura más de tres horas y solo tiene 18 minutos de juego. Midieron diez partidos de la temporada regular."
         }
       ],
       "reasoning": {
-        "heading": "Once minutos en tres horas",
+        "heading": "Dieciocho minutos en tres horas",
         "steps": [
           "El reloj marca 60 minutos, pero sigue corriendo mientras los equipos se colocan y conversan.",
-          "Cada jugada dura unos cuatro segundos. Sumadas todas, 11 minutos.",
-          "Harían falta 8,2 partidos. Los anuncios, en cambio, sí que se disfrutan enteros."
+          "Cada jugada dura apenas unos segundos. Sumadas todas, unos 18 minutos: menos de un tercio del reloj.",
+          "Harían falta 5 partidos. Los anuncios, en cambio, sí que se disfrutan enteros."
         ]
       },
       "calc": {
@@ -42,7 +42,7 @@
           },
           {
             "label": "Juego real de fútbol americano",
-            "value": "÷ 11 min",
+            "value": "÷ 18 min",
             "source": 1
           }
         ],
@@ -50,19 +50,19 @@
       }
     },
     {
-      "id": "jornada-2027-02-14-2",
+      "id": "jornada-2027-02-14-2-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "cuerpo",
       "ambito": "mundial",
       "tag": "Romanticismo con lupa",
       "title": "¿Cuántos minutos de besos hacen falta para pasarse tantas bacterias como personas hay en el mundo?",
       "detail": "Un beso de diez segundos traspasa unos 80 millones. Feliz San Valentín. Son inofensivas, tranquilidad.",
       "unit": "minutos",
-      "answer": 17.1174171125,
-      "math": "8.216 millones ÷ 80 millones = 103 besos de diez segundos: 1.027 segundos, 17 minutos.",
-      "referenceExpression": "8216360214 ÷ 80000000 × 10 ÷ 60",
-      "assumptions": "Suponemos que el ritmo se mantiene. En realidad, las parejas que se besan mucho acaban teniendo bacterias muy parecidas.",
+      "answer": 17.293079991666666,
+      "math": "8.301 millones ÷ 80 millones = 104 besos de diez segundos: 1.038 segundos, 17 minutos.",
+      "referenceExpression": "8300678396 ÷ 80000000 × 10 ÷ 60",
+      "assumptions": "Población mundial de 2026. Suponemos que el ritmo se mantiene. En realidad, las parejas que se besan mucho acaban teniendo bacterias muy parecidas.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
@@ -71,9 +71,9 @@
           "fact": "Un beso de diez segundos puede traspasar 80 millones de bacterias."
         },
         {
-          "title": "Banco Mundial · Población mundial",
-          "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
-          "fact": "En 2025 había en el mundo unos 8.216 millones de personas."
+          "title": "Worldometer · World Population by Year",
+          "url": "https://www.worldometers.info/world-population/world-population-by-year/",
+          "fact": "En 2026 hay en el mundo unos 8.301 millones de personas."
         }
       ],
       "reasoning": {
@@ -89,7 +89,7 @@
         "rows": [
           {
             "label": "Personas en el mundo",
-            "value": "8.216.360.214",
+            "value": "8.300.678.396",
             "source": 2
           },
           {

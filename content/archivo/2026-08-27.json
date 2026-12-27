@@ -80,23 +80,23 @@
     },
     {
       "id": "archivo-2026-08-27-3",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "tecnologia",
       "tag": "Enciclopedia inclinada",
       "title": "Si imprimieras cada artículo de la Wikipedia en español en un folio, ¿cuántas Torres de Pisa mediría la pila?",
       "detail": "Un artículo, un folio, por larguísimo que sea. Cada folio mide 0,1 mm de grosor y la pila, a diferencia de la torre, no se inclina.",
       "unit": "Torres de Pisa",
-      "answer": 3.7920751720487034,
-      "math": "La Wikipedia en español tenía 2.148.969 artículos el 10 de noviembre de 2026. 2.148.969 × 0,1 mm ≈ 214,9 m. La Torre de Pisa mide 56,67 m por su lado alto: 214,9 ÷ 56,67 ≈ 3,79 Torres de Pisa.",
-      "referenceExpression": "2.148.969 × 0,1 ÷ 1.000 ÷ 56,67",
+      "answer": 3.8095094406211403,
+      "math": "La Wikipedia en español tenía 2.158.849 artículos el 27 de diciembre de 2026. 2.158.849 × 0,1 mm ≈ 215,9 m. La Torre de Pisa mide 56,67 m por su lado alto: 215,9 ÷ 56,67 ≈ 3,81 Torres de Pisa.",
+      "referenceExpression": "2158849 × 0,1 ÷ 1000 ÷ 56,67",
       "assumptions": "Un folio por artículo y 0,1 mm por folio. El número de artículos crece cada día. Usamos la altura del lado alto de la torre (56,67 m); por el bajo mide 55,86 m.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
           "title": "Wikipedia en español · Especial:Estadísticas",
           "url": "https://es.wikipedia.org/wiki/Especial:Estad%C3%ADsticas",
-          "fact": "Número de artículos: 2.148.969 (consultado el 10 de noviembre de 2026)."
+          "fact": "Número de artículos: 2.158.849 (consultado el 27 de diciembre de 2026)."
         },
         {
           "title": "Wikipedia · Leaning Tower of Pisa",
@@ -109,8 +109,33 @@
         "steps": [
           "Dos millones de folios son unos 4.000 paquetes de 500. Cada paquete mide unos 5 cm, así que la pila pasa de cien metros.",
           "2 millones × 0,1 mm = 200 m. Entre unos 55 m de torre: entre 3 y 4 Torres de Pisa.",
-          "Con 2.148.969 artículos sale una pila de 214,9 m: 3,79 Torres de Pisa, todas rectas."
+          "Con 2.158.849 artículos sale una pila de 215,9 m: 3,81 Torres de Pisa, todas rectas."
         ]
+      },
+      "calc": {
+        "intro": "La altura de la pila entre la de la torre.",
+        "rows": [
+          {
+            "label": "Artículos, a un folio cada uno",
+            "value": "2.158.849",
+            "source": 1
+          },
+          {
+            "label": "Grosor de un folio",
+            "value": "× 0,1 mm",
+            "assumed": true
+          },
+          {
+            "label": "De milímetros a metros",
+            "value": "÷ 1.000"
+          },
+          {
+            "label": "Torre de Pisa, lado alto",
+            "value": "÷ 56,67 m",
+            "source": 2
+          }
+        ],
+        "result": "Torres de Pisa"
       }
     }
   ]

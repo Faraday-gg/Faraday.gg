@@ -66,7 +66,7 @@
     {
       "id": "jornada-2027-02-01-2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "comida",
       "ambito": "latam",
       "tag": "Paga el del muñequito",
@@ -76,13 +76,13 @@
       "answer": 4500,
       "math": "Unos 30 millones de tamales de 15 cm: 4.500 km.",
       "referenceExpression": "30000000 × 0,15 ÷ 1000",
-      "assumptions": "30 millones es la parte alta de lo que se calculó para 2025. Los 15 cm por tamal son un supuesto.",
+      "assumptions": "La asociación de pequeños comerciantes ANPEC calculó para 2025 entre 25 y 30 millones de tamales vendidos; usamos la parte alta. No cuentan los que se hacen en casa. Los 15 cm por tamal son un supuesto.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "El Imparcial · Día de la Candelaria",
-          "url": "https://www.elimparcial.com/mexico/2025/01/31/dia-de-la-candelaria-se-venderan-hasta-30-millones-de-tamales-en-mexico/",
-          "fact": "En 2025 se calculaba que se venderían en México entre 25 y 30 millones de tamales."
+          "title": "ANPEC · Tamales de la Candelaria 15% más caros",
+          "url": "https://anpec.com.mx/boletines/95TamalesdelaCandelaria15mscaros.pdf",
+          "fact": "Calculaba que el 2 de febrero de 2025 se venderían en México entre 25 y 30 millones de tamales."
         }
       ],
       "reasoning": {
@@ -115,38 +115,43 @@
       }
     },
     {
-      "id": "jornada-2027-02-01-3",
+      "id": "jornada-2027-02-01-3-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "transporte",
       "ambito": "espana",
       "tag": "Tren de tren de tren",
       "title": "¿Cuántos trenes AVE de 200 metros, uno detrás de otro, harían falta para llenar toda la red de alta velocidad de España?",
       "detail": "Es la red más larga de Europa y la segunda del mundo, después de la de China. No quedaría sitio para que se moviera ninguno.",
       "unit": "trenes",
-      "answer": 19865,
-      "math": "3.973 km ÷ 0,2 km por tren = 19.865 trenes.",
-      "referenceExpression": "3973 ÷ 0,2",
-      "assumptions": "Longitud de la red en julio de 2026, contada con una sola fila de trenes.",
+      "answer": 20455,
+      "math": "4.091 km ÷ 0,2 km por tren = 20.455 trenes.",
+      "referenceExpression": "4091 ÷ 0,2",
+      "assumptions": "Longitud que dio el Ministerio de Transportes en noviembre de 2025, contada con una sola fila de trenes. Otros recuentos son más estrictos: Eurostat da 3.192 km con datos de 2024.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "Wikipedia · High-speed rail in Spain",
-          "url": "https://en.wikipedia.org/wiki/High-speed_rail_in_Spain",
-          "fact": "En julio de 2026 la red medía 3.973 km, la más larga de Europa y la segunda del mundo."
+          "title": "La Moncloa · Óscar Puente anticipa el plan para adquirir nuevos trenes",
+          "url": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/transportes-movilidad-sostenible/Paginas/2025/271125-puente-nuevos-trenes.aspx?mode=Dark",
+          "fact": "En noviembre de 2025, el ministro de Transportes cifró en 4.091 km la alta velocidad en España."
         },
         {
           "title": "Wikipedia · AVE Class 103",
           "url": "https://en.wikipedia.org/wiki/AVE_Class_103",
           "fact": "El tren tiene ocho vagones de unos 25 metros."
+        },
+        {
+          "title": "Ara · Por qué España es el país de la UE con más kilómetros de alta velocidad",
+          "url": "https://es.ara.cat/sociedad/sucesos/espana-pais-ue-kilometros-alta-velocidad_1_5893718.html",
+          "fact": "Eurostat cuenta 3.192 km de vías de alta velocidad en España, con datos de 2024."
         }
       ],
       "reasoning": {
         "heading": "El atasco más rápido del mundo",
         "steps": [
           "Cada tren de ocho vagones mide 200 metros: en un kilómetro caben cinco.",
-          "Con 3.973 kilómetros, basta multiplicar por cinco.",
-          "Harían falta 19.865 trenes, con más de ocho millones de asientos. Todos con ventanilla a otro tren."
+          "La red ronda los 4.000 kilómetros. Por cinco, son unos 20.000 trenes.",
+          "Con los 4.091 kilómetros que da el Gobierno salen 20.455 trenes, con más de ocho millones de asientos. Todos con ventanilla a otro tren."
         ]
       },
       "calc": {
@@ -154,7 +159,7 @@
         "rows": [
           {
             "label": "Red de alta velocidad",
-            "value": "3.973 km",
+            "value": "4.091 km",
             "source": 1
           },
           {

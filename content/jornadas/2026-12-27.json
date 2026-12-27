@@ -5,24 +5,24 @@
   "questions": [
     {
       "id": "jornada-2026-12-27-1",
-      "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "lugares",
       "ambito": "latam",
       "tag": "Paciencia de desierto",
       "title": "Si dejaras un vaso de 10 cm de alto a la intemperie en Arica, Chile, ¿cuántos años tardaría en llenarse de lluvia?",
       "detail": "Arica está junto al desierto de Atacama y pasa por ser la ciudad más seca del mundo. Suponemos que nadie se bebe el agua ni se evapora.",
       "unit": "años",
-      "answer": 131.57894736842104,
-      "math": "En Arica caen de media 0,76 mm al año. Para 100 mm: 100 ÷ 0,76 = 132 años.",
-      "referenceExpression": "100 ÷ 0,76",
-      "assumptions": "Vaso de paredes rectas y sin evaporación. Es la media histórica del aeropuerto: hay años en los que no cae ni una gota.",
+      "answer": 43.47826086956522,
+      "math": "En Arica caen de media 2,3 mm al año. Para 100 mm: 100 ÷ 2,3 = 43 años.",
+      "referenceExpression": "100 ÷ 2,3",
+      "assumptions": "Vaso de paredes rectas y sin evaporación. Usamos la lluvia anual normal del aeropuerto, consultada en diciembre de 2026. Un año concreto puede ser muy distinto: en 2026 cayeron más de 19 mm.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Wikipedia · Arica",
-          "url": "https://en.wikipedia.org/wiki/Arica",
-          "fact": "La precipitación media anual es de 0,76 mm, medida en el aeropuerto."
+          "title": "Dirección Meteorológica de Chile · Precipitación en Chacalluta, Arica",
+          "url": "https://climatologia.meteochile.gob.cl/application/diariob/visorEmaPrecipitacion/180005",
+          "fact": "La precipitación normal anual en la estación del aeropuerto de Arica es de 2,3 mm. En 2026 se habían acumulado 19,4 mm a 27 de diciembre."
         }
       ],
       "image": {
@@ -34,11 +34,11 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "reasoning": {
-        "heading": "Menos de un milímetro al año",
+        "heading": "Poco más de dos milímetros al año",
         "steps": [
-          "Un milímetro de lluvia es una capa de agua de ese grosor. En Arica no se llega ni a eso en todo un año.",
-          "A casi un milímetro por año, 100 milímetros piden más de un siglo.",
-          "Salen 132 años. En Madrid o en Ciudad de México, el mismo vaso se llenaría en unos meses."
+          "Un milímetro de lluvia es una capa de agua de ese grosor. En Arica caen poco más de dos en todo un año.",
+          "A unos dos milímetros por año, 100 milímetros piden cerca de medio siglo.",
+          "Salen 43 años. En Madrid o en Ciudad de México, el mismo vaso se llenaría en unos meses."
         ]
       },
       "calc": {
@@ -51,7 +51,7 @@
           },
           {
             "label": "Lluvia al año",
-            "value": "÷ 0,76 mm",
+            "value": "÷ 2,3 mm",
             "source": 1
           }
         ],
@@ -61,7 +61,7 @@
     {
       "id": "jornada-2026-12-27-2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "cultura",
       "ambito": "mundial",
       "tag": "Señora de la nieve",
@@ -75,9 +75,14 @@
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Wikipedia · Snowman",
-          "url": "https://en.wikipedia.org/wiki/Snowman",
-          "fact": "La muñeca de nieve Olympia, de Bethel (Maine), medía 37,21 m en 2008."
+          "title": "Guinness World Records · Tallest snowperson",
+          "url": "https://www.guinnessworldrecords.com/world-records/tallest-snowman/",
+          "fact": "La muñeca de nieve de Bethel (Maine), terminada el 26 de febrero de 2008, medía 37,21 m."
+        },
+        {
+          "title": "Bangor Daily News · Maine still holds the world record for the tallest snowman",
+          "url": "https://www.bangordailynews.com/2024/12/24/state/state-culture/maine-world-record-tallest-snowman-n6hjn1me0n",
+          "fact": "Olympia llevaba una bufanda de 130 pies (unos 40 m), dos píceas por brazos y esquís por pestañas."
         }
       ],
       "reasoning": {
@@ -85,7 +90,7 @@
         "steps": [
           "Un muñeco de jardín llega al hombro de un adulto. Olympia era tan alta como un edificio de doce pisos.",
           "Con 1,5 metros por muñeco, 20 de ellos ya son 30 metros.",
-          "Para 37,21 hacen falta casi 25. Sus pestañas eran esquís, y su bufanda, de unos treinta metros."
+          "Para 37,21 hacen falta casi 25. Sus pestañas eran esquís, y su bufanda, de unos cuarenta metros."
         ]
       },
       "calc": {

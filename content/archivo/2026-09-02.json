@@ -41,7 +41,7 @@
     {
       "id": "archivo-2026-09-02-2",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "cuerpo",
       "tag": "Bombilla pensante",
       "title": "¿Cuántas bombillas LED de 8 W podrías encender con la potencia de tu cerebro?",
@@ -64,8 +64,37 @@
         "steps": [
           "Pensar cansa, pero el cerebro no es un horno. Una apuesta rápida: algo parecido a una bombilla o dos.",
           "2.000 kcal al día equivalen a unos 100 W de media para todo el cuerpo. El 20 % de eso son unos 20 W: dos bombillas LED y media.",
-          "Con el cálculo fino salen 19,4 W y 2,42 bombillas de 8 W. Si comes más o menos, la cifra se mueve en proporción; lo que no cambia es que tu cerebro gasta menos que un portátil."
+          "Con el cálculo fino salen 19,4 W y 2,42 bombillas de 8 W. Si comes más o menos, la cifra se mueve en proporción; lo que no cambia es que tu cerebro no se apaga ni cuando duermes."
         ]
+      },
+      "calc": {
+        "intro": "Pasamos las calorías del cerebro a vatios y dividimos entre una bombilla.",
+        "rows": [
+          {
+            "label": "Energía al día",
+            "value": "2.000 kcal",
+            "assumed": true
+          },
+          {
+            "label": "Parte del cerebro",
+            "value": "× 0,2",
+            "source": 1
+          },
+          {
+            "label": "Julios por kilocaloría",
+            "value": "× 4.184"
+          },
+          {
+            "label": "Segundos de un día",
+            "value": "÷ 86.400"
+          },
+          {
+            "label": "Potencia de una bombilla",
+            "value": "÷ 8 W",
+            "assumed": true
+          }
+        ],
+        "result": "Bombillas"
       }
     },
     {

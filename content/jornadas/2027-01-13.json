@@ -4,38 +4,38 @@
   "theme": "Oro, hamburguesas y un escarabajo muy fuerte",
   "questions": [
     {
-      "id": "jornada-2027-01-13-1",
+      "id": "jornada-2027-01-13-1-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "dinero",
       "ambito": "espana",
       "tag": "Tu parte del tesoro",
       "title": "Si se repartiera todo el oro del Banco de España entre los habitantes del país, ¿cuántos gramos le tocarían a cada uno?",
-      "detail": "Es la cámara acorazada que quieren vaciar en «La casa de papel». Está en Madrid, a más de 30 metros bajo tierra.",
+      "detail": "Una parte está en la cámara acorazada que quieren vaciar en «La casa de papel»: en Madrid, a más de 30 metros bajo tierra.",
       "unit": "gramos",
-      "answer": 5.713220867162388,
-      "math": "282 toneladas son 282 millones de gramos. Entre 49,4 millones de habitantes: 5,7 g por persona.",
-      "referenceExpression": "282000000 ÷ 49359198",
-      "assumptions": "Repartimos la reserva oficial entera, aunque una parte se guarda fuera de España.",
+      "answer": 5.639258628135791,
+      "math": "281,6 toneladas son 281,6 millones de gramos. Entre 49,9 millones de habitantes: 5,6 g por persona.",
+      "referenceExpression": "281600000 ÷ 49935642",
+      "assumptions": "Oro a finales de 2025 y población a 1 de octubre de 2026. Repartimos la reserva entera, aunque está guardada a partes parecidas entre Madrid, Londres y Nueva York.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "Wikipedia · Gold reserve",
-          "url": "https://en.wikipedia.org/wiki/Gold_reserve",
-          "fact": "España tiene unas 282 toneladas de oro en sus reservas oficiales."
+          "title": "Banco de España · Las reservas de oro y divisas del Banco de España",
+          "url": "https://www.bde.es/wbe/es/sobre-banco/mision/funciones/las-reservas-de-oro-del-banco-de-espana.html",
+          "fact": "Las reservas de oro eran de 281,6 toneladas a finales de 2025, repartidas en proporciones similares entre Madrid, Londres y Nueva York."
         },
         {
-          "title": "Banco Mundial · Población de España",
-          "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=ES",
-          "fact": "España tenía unos 49.359.000 habitantes en 2025."
+          "title": "INE · Estadística Continua de Población, 1 de octubre de 2026",
+          "url": "https://www.ine.es/dyngs/Prensa/ECP3T26.htm",
+          "fact": "España tenía 49.935.642 habitantes a 1 de octubre de 2026 (dato provisional)."
         }
       ],
       "reasoning": {
         "heading": "De la cámara acorazada al bolsillo",
         "steps": [
-          "282 toneladas parecen una barbaridad, pero el oro pesa tanto que todo cabría en un cuarto de baño.",
+          "Más de 280 toneladas parecen una barbaridad, pero el oro pesa tanto que todo cabría en un cuarto de baño.",
           "Con unos 280 millones de gramos y casi 50 millones de personas, tocan a menos de seis gramos.",
-          "Son 5,7 gramos: un anillo fino de matrimonio cada uno. Mucho atraco para tan poca joya."
+          "Son 5,6 gramos: un anillo fino de matrimonio cada uno. Mucho atraco para tan poca joya."
         ]
       },
       "calc": {
@@ -43,12 +43,12 @@
         "rows": [
           {
             "label": "Reservas de oro",
-            "value": "282.000.000 g",
+            "value": "281.600.000 g",
             "source": 1
           },
           {
             "label": "Habitantes de España",
-            "value": "÷ 49.359.198",
+            "value": "÷ 49.935.642",
             "source": 2
           }
         ],
@@ -56,33 +56,38 @@
       }
     },
     {
-      "id": "jornada-2027-01-13-2",
+      "id": "jornada-2027-01-13-2-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "comida",
       "ambito": "mundial",
       "tag": "Pide un vaso de agua",
       "title": "¿Cuántas bañeras de 150 litros de agua hacen falta para producir una sola hamburguesa?",
       "detail": "No está en el pan: es el agua que ha hecho crecer el pasto y el grano que se comió la vaca durante su vida.",
       "unit": "bañeras",
-      "answer": 16,
-      "math": "Una hamburguesa de 150 g de carne necesita unos 2.400 litros de agua. 2.400 ÷ 150 = 16 bañeras.",
-      "referenceExpression": "2400 ÷ 150",
-      "assumptions": "Es la «huella hídrica» media mundial. La mayor parte es agua de lluvia que cae sobre pastos y cultivos.",
+      "answer": 15.666666666666666,
+      "math": "Una hamburguesa de ternera de 150 g necesita unos 2.350 litros de agua. 2.350 ÷ 150 = 15,7 bañeras.",
+      "referenceExpression": "2350 ÷ 150",
+      "assumptions": "Es la «huella hídrica» media mundial, según un estudio de 2011 que incluye el envase. La mayor parte es agua de lluvia que cae sobre pastos y cultivos.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Banco Mundial · The 2,400 liter hamburger",
-          "url": "https://blogs.worldbank.org/en/psd/the-2400-liter-hamburger",
-          "fact": "Producir una hamburguesa requiere unos 2.400 litros de agua."
+          "title": "Water Footprint Network · The water footprint of soy milk and soy burger",
+          "url": "https://www.waterfootprint.org/resources/Report49-WaterFootprintSoy.pdf",
+          "fact": "La huella hídrica media mundial de una hamburguesa de ternera de 150 gramos es de 2.350 litros, envase incluido."
+        },
+        {
+          "title": "Foro Económico Mundial · Which foods need the most water to produce?",
+          "url": "https://weforum.org/agenda/2021/06/water-footprint-food-sustainability",
+          "fact": "Producir un kilo de carne de vacuno requiere de media 15.415 litros de agua."
         }
       ],
       "reasoning": {
         "heading": "El agua que no se ve",
         "steps": [
           "Una vaca bebe mucho, pero lo que más agua gasta es cultivar todo lo que come.",
-          "Cada kilo de carne de vacuno necesita unos 15.000 litros. En una hamburguesa hay 150 gramos.",
-          "Son 2.400 litros: 16 bañeras llenas. Y el refresco, aparte."
+          "Cada kilo de carne de vacuno necesita algo más de 15.000 litros. En una hamburguesa hay 150 gramos.",
+          "Con el envase salen 2.350 litros: casi 16 bañeras llenas. Y el refresco, aparte."
         ]
       },
       "calc": {
@@ -90,7 +95,7 @@
         "rows": [
           {
             "label": "Agua por hamburguesa",
-            "value": "2.400 L",
+            "value": "2.350 L",
             "source": 1
           },
           {
@@ -105,7 +110,7 @@
     {
       "id": "jornada-2027-01-13-3",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "naturaleza",
       "ambito": "mundial",
       "tag": "Gimnasio de estiércol",
@@ -119,9 +124,9 @@
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Wikipedia · Onthophagus taurus",
-          "url": "https://en.wikipedia.org/wiki/Onthophagus_taurus",
-          "fact": "Puede arrastrar 1.141 veces su propio peso, como si una persona tirara de seis autobuses de dos pisos llenos."
+          "title": "Queen Mary University of London · Pulling power points the way to the world’s strongest insect",
+          "url": "https://www.qmul.ac.uk/news/latest-news/2010/se/pulling-power-points-the-way-to-the-worlds-strongest-insect.html",
+          "fact": "El escarabajo más fuerte arrastró 1.141 veces su propio peso: como si una persona de 70 kg levantara 80 toneladas, lo que pesan seis autobuses de dos pisos llenos."
         }
       ],
       "reasoning": {

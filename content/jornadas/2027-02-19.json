@@ -62,12 +62,12 @@
     {
       "id": "jornada-2027-02-19-2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "cultura",
       "ambito": "mundial",
       "tag": "Eso no es una luna",
       "title": "¿Cuántas Estrellas de la Muerte cabrían, fundidas, dentro de nuestra Luna?",
-      "detail": "La primera, la de «La guerra de las galaxias», medía 160 km de diámetro. A Obi-Wan le pareció una luna, pero era una luna muy pequeña.",
+      "detail": "La primera, la de «La guerra de las galaxias», medía 160 km de diámetro. Luke la tomó por una luna pequeña y Obi-Wan tuvo que corregirlo.",
       "unit": "Estrellas de la Muerte",
       "answer": 10235.981548828124,
       "math": "La Luna mide 3.474 km de diámetro: 21,7 veces más. En volumen, 21,7³ = 10.200 veces.",
@@ -84,6 +84,11 @@
           "title": "NASA · Moon Fact Sheet",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
           "fact": "El radio medio de la Luna es de 1.737,4 km."
+        },
+        {
+          "title": "IMSDb · Guion de Star Wars: A New Hope",
+          "url": "https://imsdb.com/scripts/Star-Wars-A-New-Hope.html",
+          "fact": "Luke habla de una luna pequeña y Obi-Wan responde que no es una luna, sino una estación espacial."
         }
       ],
       "reasoning": {
@@ -95,7 +100,7 @@
         ]
       },
       "calc": {
-        "intro": "Dividimos los diámetros y elevamos al cubo.",
+        "intro": "Dividimos los diámetros y repetimos esa proporción a lo alto y a lo hondo.",
         "rows": [
           {
             "label": "Diámetro de la Luna",
@@ -108,33 +113,42 @@
             "source": 1
           },
           {
-            "label": "En las tres direcciones",
-            "value": "21,7 × 21,7 × 21,7"
+            "label": "A lo alto",
+            "value": "× 21,7125"
+          },
+          {
+            "label": "A lo hondo",
+            "value": "× 21,7125"
           }
         ],
         "result": "Estrellas de la Muerte"
       }
     },
     {
-      "id": "jornada-2027-02-19-3",
+      "id": "jornada-2027-02-19-3-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "naturaleza",
       "ambito": "latam",
       "tag": "Dile algo con flores",
       "title": "Regalando una especie distinta de orquídea cada día, ¿cuántos años tardarías en regalar todas las que crecen en Colombia?",
       "detail": "Es el país con más orquídeas del mundo. Una de ellas, la «flor de mayo», es la flor nacional.",
       "unit": "años",
-      "answer": 11.698630136986301,
-      "math": "4.270 especies a una por día: 4.270 ÷ 365 = 11,7 años.",
-      "referenceExpression": "4270 ÷ 365",
-      "assumptions": "Muchas están protegidas: se miran, se huelen y se dejan donde están.",
+      "answer": 12.602739726027398,
+      "math": "4.600 especies a una por día: 4.600 ÷ 365 = 12,6 años.",
+      "referenceExpression": "4600 ÷ 365",
+      "assumptions": "Un estudio de 2026 habla de más de 4.600 especies; el último recuento del Ministerio de Ambiente, de 2019, daba 4.270. Muchas están protegidas: se miran, se huelen y se dejan donde están.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
+          "title": "Caldasia, Universidad Nacional de Colombia · Código de barras de ADN de Cattleya quadricolor",
+          "url": "https://doi.org/10.15446/caldasia.v48.116544",
+          "fact": "Colombia tiene la mayor riqueza de orquídeas, con más de 4.600 especies."
+        },
+        {
           "title": "Ministerio de Ambiente de Colombia · Diversidad de plantas",
           "url": "https://www.minambiente.gov.co/colombia-segundo-pais-con-mayor-diversidad-de-plantas-del-planeta/",
-          "fact": "Colombia es el país con más especies de orquídeas del mundo: 4.270."
+          "fact": "Colombia es el país con más especies de orquídeas del mundo. En 2019 tenía 4.270 registradas."
         }
       ],
       "image": {
@@ -146,11 +160,11 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
       },
       "reasoning": {
-        "heading": "Doce años de detalles",
+        "heading": "Más de doce años de detalles",
         "steps": [
           "En una floristería verás tres o cuatro tipos de orquídea. En Colombia hay miles.",
           "Con una al día, en diez años habrías regalado 3.650.",
-          "Faltaría casi otro par de años: 11,7 en total. Y alguna mide menos que una uña, así que explica bien el regalo."
+          "Faltarían otros dos años y medio: 12,6 en total. Y alguna mide menos que una uña, así que explica bien el regalo."
         ]
       },
       "calc": {
@@ -158,7 +172,7 @@
         "rows": [
           {
             "label": "Especies de orquídea",
-            "value": "4.270",
+            "value": "4.600",
             "source": 1
           },
           {

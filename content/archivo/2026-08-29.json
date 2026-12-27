@@ -66,7 +66,7 @@
     {
       "id": "archivo-2026-08-29-3",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "hogar",
       "tag": "Plato viajero",
       "title": "¿Cuántos kilómetros recorre en un año el borde del plato del microondas de casa?",
@@ -89,8 +89,37 @@
         "steps": [
           "El plato gira despacio, unas pocas vueltas por minuto. Parece que no va a ninguna parte.",
           "Diez minutos al día son unas 50 vueltas; en un año, unas 18.000. Cada vuelta del borde es casi un metro: salen más de 15 km.",
-          "Con 5 r/min y un plato de 30 cm, el borde recorre 17,2 km al año: un medio maratón y pico sin salir del electrodoméstico."
+          "Con 5 r/min y un plato de 30 cm, el borde recorre 17,2 km al año: unas cuatro quintas partes de un medio maratón, sin salir del electrodoméstico."
         ]
+      },
+      "calc": {
+        "intro": "Contamos las vueltas del plato en un año y las multiplicamos por lo que mide su borde.",
+        "rows": [
+          {
+            "label": "Vueltas por minuto",
+            "value": "5",
+            "source": 1
+          },
+          {
+            "label": "Minutos de uso al día",
+            "value": "× 10",
+            "assumed": true
+          },
+          {
+            "label": "Días del año",
+            "value": "× 365"
+          },
+          {
+            "label": "Borde del plato: π × 0,3 m de diámetro",
+            "value": "× 0,9425 m",
+            "assumed": true
+          },
+          {
+            "label": "Metros en un kilómetro",
+            "value": "÷ 1.000"
+          }
+        ],
+        "result": "Kilómetros al año"
       }
     }
   ]

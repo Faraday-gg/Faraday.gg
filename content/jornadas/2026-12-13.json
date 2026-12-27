@@ -54,45 +54,51 @@
     },
     {
       "id": "jornada-2026-12-13-2",
-      "revision": 1,
-      "verifiedAt": "2026-11-12",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "cultura",
       "ambito": "latam",
       "tag": "Flor para todos",
       "title": "Si se repartiera toda la cosecha de cempasúchil de México entre sus habitantes, ¿cuántos gramos de flor tocarían a cada uno?",
-      "detail": "Toda la flor de Día de Muertos producida en México en 2024, repartida a partes iguales entre todos sus habitantes, bebés incluidos. Como referencia, una manzana pesa unos 150 g.",
+      "detail": "La flor de Día de Muertos que México cosechó en 2025 y se mide en toneladas, sin contar plantas en maceta ni manojos, repartida a partes iguales, bebés incluidos. Como referencia, una manzana pesa unos 150 g.",
       "unit": "gramos",
-      "answer": 163.94207044765113,
-      "math": "En 2024 México produjo 20.659 toneladas de cempasúchil: 20.659 millones de gramos. Entre 126.014.024 habitantes: unos 164 g por persona.",
-      "referenceExpression": "20659 × 1000000 ÷ 126014024",
-      "assumptions": "Producción de 2024 según el SIAP de la Secretaría de Agricultura, recogida por la prensa. Población del Censo de 2020 (126.014.024 habitantes); con la población de 2024, algo mayor, tocaría un poco menos.",
+      "answer": 111.48968678380443,
+      "math": "En 2025 México cosechó 14.594 toneladas de cempasúchil: 14.594 millones de gramos. Entre 130,9 millones de habitantes, tocan unos 111 g por persona.",
+      "referenceExpression": "14594 × 1000000 ÷ 130900000",
+      "assumptions": "Cosecha de 2025 según la Secretaría de Agricultura, recogida por la prensa. Es la flor que se mide en toneladas; las plantas en maceta y los manojos se cuentan aparte. Población de 2025 según el INEGI.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "Por Esto! · Producción de cempasúchil en México",
-          "url": "https://www.poresto.com/mexico/2026/10/17/produccion-cempasuchil-mexico-mil-toneladas-millones-plantas-flor-muertos.html",
-          "fact": "Según el SIAP, en 2024 la producción nacional de cempasúchil fue de 20.659 toneladas en 2.203 hectáreas."
+          "title": "Excélsior · Cubierta demanda de flor de Cempasúchil para adornar altares de muertos",
+          "url": "https://www.excelsior.com.mx/ciudad-de-mexico/cubierta-demanda-flor-cempasuchil-para-adornar-altares-muertos",
+          "fact": "Con cifras de la DGSIAP, en 2025 se cosecharon en México 14.594 toneladas de cempasúchil."
         },
         {
-          "title": "Wikipedia · Censo de México de 2020 (datos del INEGI)",
-          "url": "https://es.wikipedia.org/wiki/Censo_de_M%C3%A9xico_de_2020",
-          "fact": "El censo de 2020 contó 126.014.024 habitantes."
+          "title": "INEGI · Encuesta Intercensal 2025",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ei/EIC2025-def_CP.pdf",
+          "fact": "En 2025 residían en México 130,9 millones de personas."
+        },
+        {
+          "title": "Por Esto! · Producción de cempasúchil en México",
+          "url": "https://www.poresto.com/mexico/2026/10/17/produccion-cempasuchil-mexico-mil-toneladas-millones-plantas-flor-muertos.html",
+          "fact": "La producción nacional se contabiliza en tres medidas distintas: toneladas, plantas y manojos."
         }
       ],
       "reasoning": {
         "heading": "De los campos naranjas a cada ofrenda",
         "steps": [
           "Para el Día de Muertos se llenan de cempasúchil altares, panteones y mercados de todo el país: la cosecha se mide en miles de toneladas.",
-          "Si fueran unas 20.000 toneladas para unos 125 millones de personas, saldrían unos 160 g por cabeza.",
-          "Con 20.659 toneladas y 126 millones de habitantes tocan 164 g de flor por persona: algo más que una manzana para cada ofrenda."
+          "Si fueran unas 15.000 toneladas para unos 130 millones de personas, saldrían unos 115 g por cabeza.",
+          "Con 14.594 toneladas y 130,9 millones de habitantes tocan 111 g de flor por persona: algo menos de lo que pesa una manzana."
         ]
       },
       "calc": {
         "intro": "Pasamos la cosecha a gramos y la repartimos.",
         "rows": [
           {
-            "label": "Cosecha de 2024",
-            "value": "20.659 t"
+            "label": "Cosecha de 2025",
+            "value": "14.594 t",
+            "source": 1
           },
           {
             "label": "En gramos",
@@ -100,7 +106,8 @@
           },
           {
             "label": "Habitantes de México",
-            "value": "÷ 126.014.024"
+            "value": "÷ 130.900.000",
+            "source": 2
           }
         ],
         "result": "Gramos por persona"
@@ -109,7 +116,7 @@
     {
       "id": "jornada-2026-12-13-3",
       "revision": 1,
-      "verifiedAt": "2026-11-12",
+      "verifiedAt": "2026-12-27",
       "category": "lugares",
       "ambito": "latam",
       "tag": "Jirafas en la selva",
@@ -125,7 +132,7 @@
         {
           "title": "Wikipedia · Tikal Temple IV",
           "url": "https://en.wikipedia.org/wiki/Tikal_Temple_IV",
-          "fact": "El Templo IV mide 64,6 m desde su plataforma hasta lo más alto de la crestería; es la segunda estructura precolombina en pie más alta de América."
+          "fact": "El Templo IV mide 64,6 m desde su plataforma hasta lo más alto de la crestería."
         },
         {
           "title": "San Diego Zoo · Giraffe",

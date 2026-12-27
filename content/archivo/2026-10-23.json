@@ -98,23 +98,28 @@
     },
     {
       "id": "archivo-2026-10-23-3",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "cultura",
       "tag": "De oca a oca",
       "title": "¿Cuántas tiradas de dado necesitas de media para recorrer las 63 casillas del juego de la oca?",
-      "detail": "Un solo dado, media de 3,5 por tirada, y ni ocas que te empujen ni pozos, cárceles o calaveras que te frenen.",
+      "detail": "Un solo dado, media de 3,5 por tirada, y ni ocas que te empujen ni pozos, cárceles o calaveras que te frenen. Sales de fuera del tablero y acabas al llegar a la 63 o pasarte.",
       "unit": "tiradas",
-      "answer": 18,
-      "math": "El tablero clásico tiene 63 casillas (Wikipedia). Un dado da de media (1+2+3+4+5+6) ÷ 6 = 3,5. 63 ÷ 3,5 = 18 tiradas.",
-      "referenceExpression": "63 ÷ 3,5",
-      "assumptions": "Sin casillas especiales ni la regla de llegar exacto a la 63, que en la práctica obliga a rebotar y alarga la partida.",
+      "answer": 18.476190476190478,
+      "math": "El tablero clásico tiene 63 casillas y un dado avanza de media 3,5. La última tirada suele pasarse de la 63: de media, 5 ÷ 3 ≈ 1,67 casillas. (63 + 1,67) ÷ 3,5 ≈ 18,5 tiradas.",
+      "referenceExpression": "(63 + 5 ÷ 3) ÷ 3,5",
+      "assumptions": "Se sale de fuera del tablero, sin casillas especiales. Tampoco se aplica la regla de llegar exacto a la 63, que en la práctica obliga a rebotar y alarga la partida. Lo que te pasas de media está calculado con todas las tiradas posibles.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
           "title": "Wikipedia · Juego de la oca",
           "url": "https://es.wikipedia.org/wiki/Juego_de_la_oca",
           "fact": "Tablero en forma de caracol con 63 casillas; la 63 es el «jardín de la oca»."
+        },
+        {
+          "title": "Universidad Complutense de Madrid · El juego de la oca en un tablero de infinitas casillas (PDF)",
+          "url": "https://www.ucm.es/imi/file/1-400-3",
+          "fact": "El valor esperado al lanzar un dado de seis caras es 3,5."
         }
       ],
       "reasoning": {
@@ -122,8 +127,28 @@
         "steps": [
           "Una partida de oca dura un rato largo, pero muchas veces por culpa de los castigos. Sin ellos, ¿cuántas tiradas?",
           "El dado da entre 1 y 6, de media 3,5. 63 casillas entre 3,5 salen unas 18.",
-          "Exactamente 18 tiradas. Con ocas a favor bajarían; con el pozo, la cárcel y la calavera, mejor no hacer planes para la tarde."
+          "La media real es algo mayor, 18,5 tiradas, porque la última suele pasarse de la meta. Con el pozo, la cárcel y la calavera, mejor no hacer planes para la tarde."
         ]
+      },
+      "calc": {
+        "intro": "Las casillas que avanzas de media hasta acabar, entre lo que da un dado.",
+        "rows": [
+          {
+            "label": "Casillas del tablero",
+            "value": "63",
+            "source": 1
+          },
+          {
+            "label": "Lo que te pasas de media",
+            "value": "+ 1,667"
+          },
+          {
+            "label": "Avance medio por tirada",
+            "value": "÷ 3,5",
+            "source": 2
+          }
+        ],
+        "result": "Tiradas de media"
       }
     }
   ]

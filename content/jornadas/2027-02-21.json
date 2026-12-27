@@ -105,25 +105,30 @@
       }
     },
     {
-      "id": "jornada-2027-02-21-3",
+      "id": "jornada-2027-02-21-3-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "lugares",
       "ambito": "latam",
       "tag": "El atajo más caro",
       "title": "¿Cuántos días de viaje se ahorra un barco que cruza el canal de Panamá en vez de rodear Sudamérica?",
-      "detail": "El rodeo son unos 13.000 km más, por el cabo de Hornos y con olas de las que salen en las películas. El barco va a 37 km/h.",
+      "detail": "Va de Nueva York a San Francisco. El rodeo son unos 14.600 km más, por el estrecho de Magallanes y con olas de las que salen en las películas. El barco va a 37 km/h.",
       "unit": "días",
-      "answer": 14.63963963963964,
-      "math": "A 37 km/h un barco hace 888 km al día. 13.000 ÷ 888 = 14,6 días.",
-      "referenceExpression": "13000 ÷ (37 × 24)",
-      "assumptions": "37 km/h son 20 nudos, una velocidad normal para un barco de contenedores. No contamos la espera para entrar.",
+      "answer": 16.419815315315315,
+      "math": "El canal ahorra 7.873 millas náuticas, que son 14.581 km. A 37 km/h un barco hace 888 km al día: 16,4 días.",
+      "referenceExpression": "7873 × 1,852 ÷ 37 ÷ 24",
+      "assumptions": "Es la ruta de Nueva York a San Francisco; con otros puertos el ahorro cambia. 37 km/h son 20 nudos, una velocidad normal para un barco de contenedores. No contamos la espera para entrar.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Jan De Nul · Canal de Panamá",
-          "url": "https://www.jandenul.com/node/734",
-          "fact": "El canal ahorra a los barcos un rodeo de unos 13.000 km por el cabo de Hornos."
+          "title": "Universidad del Sur de Florida · Trade Routes and Distances by the Panama Canal",
+          "url": "https://etc.usf.edu/maps/pages/10400/10479/10479z.htm",
+          "fact": "De Nueva York a San Francisco hay 13.135 millas náuticas por Magallanes y 5.262 por Panamá: se ahorran 7.873."
+        },
+        {
+          "title": "Bloomberg Línea · Naviera asiática paga la cifra récord de US$5,3 millones para cruzar el Canal de Panamá",
+          "url": "https://www.bloomberglinea.com/latinoamerica/panama/naviera-asiatica-paga-la-cifra-record-de-us53-millones-para-cruzar-el-canal-de-panama/",
+          "fact": "En 2026 una naviera ofreció 5,3 millones de dólares en una subasta para asegurar su lugar en el canal."
         }
       ],
       "image": {
@@ -135,20 +140,24 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
       },
       "reasoning": {
-        "heading": "Dos semanas en 80 kilómetros",
+        "heading": "Dos semanas largas en 80 kilómetros",
         "steps": [
           "El canal mide 80 kilómetros y se cruza en unas diez horas.",
-          "Dar la vuelta añade 13.000: un tercio de la vuelta al mundo.",
-          "El ahorro son 14,6 días, con su combustible y su café. Por eso algunos barcos pagan casi un millón de dólares de peaje sin protestar."
+          "Dar la vuelta añade unos 14.600: más de un tercio de la vuelta al mundo. A casi 900 km al día, son más de dos semanas.",
+          "El ahorro son 16,4 días, con su combustible y su café. Por eso en 2026 una naviera ofreció 5,3 millones de dólares en una subasta para asegurarse el turno."
         ]
       },
       "calc": {
-        "intro": "Calculamos lo que avanza el barco en un día y dividimos.",
+        "intro": "Pasamos el rodeo a kilómetros y lo dividimos entre lo que avanza el barco.",
         "rows": [
           {
             "label": "Rodeo que se evita",
-            "value": "13.000 km",
+            "value": "7.873 millas náuticas",
             "source": 1
+          },
+          {
+            "label": "Kilómetros por milla náutica",
+            "value": "× 1,852"
           },
           {
             "label": "Velocidad del barco",

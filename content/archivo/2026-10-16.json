@@ -5,23 +5,23 @@
   "questions": [
     {
       "id": "archivo-2026-10-16-1",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "hogar",
       "tag": "País de siesta",
       "title": "Si uno de cada cinco españoles echara una siesta de 20 minutos, ¿cuántos años de sueño sumaría España en un día?",
       "detail": "Una siesta corta, de las que no dejan marca de almohada. Suma los minutos de todos los que se la echan y conviértelos en años de 365,25 días.",
       "unit": "años",
-      "answer": 377.1396988364134,
-      "math": "España tenía 49.590.099 habitantes el 1 de enero de 2026. El 20 % son 9.918.020 personas. × 20 min = 198.360.396 minutos. ÷ 60 ÷ 24 ÷ 365,25 ≈ 377 años.",
-      "referenceExpression": "49590099 × 0,2 × 20 ÷ 60 ÷ 24 ÷ 365,25",
-      "assumptions": "El 20 % y los 20 minutos son condiciones del juego, no una estadística de hábitos de sueño. La población es provisional.",
+      "answer": 379.7676020990189,
+      "math": "España tenía 49.935.642 habitantes el 1 de octubre de 2026. El 20 % son 9.987.128 personas. × 20 min = 199.742.568 minutos. ÷ 60 ÷ 24 ÷ 365,25 ≈ 380 años.",
+      "referenceExpression": "49935642 × 0,2 × 20 ÷ 60 ÷ 24 ÷ 365,25",
+      "assumptions": "El 20 % y los 20 minutos son condiciones de la pregunta, no una estadística de hábitos de sueño. La población es provisional.",
       "confidence": "Dato oficial + modelo",
       "sources": [
         {
-          "title": "Eurostat · demo_gind, población de España",
-          "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?geo=ES&indic_de=JAN&sinceTimePeriod=2025&format=JSON&lang=EN",
-          "fact": "Población a 1 de enero de 2026: 49.590.099 habitantes (provisional)."
+          "title": "INE · Estadística Continua de Población, 1 de octubre de 2026",
+          "url": "https://www.ine.es/dyngs/Prensa/ECP3T26.htm",
+          "fact": "España tenía 49.935.642 habitantes a 1 de octubre de 2026 (dato provisional)."
         }
       ],
       "reasoning": {
@@ -29,8 +29,37 @@
         "steps": [
           "En España viven unos 50 millones de personas; uno de cada cinco son 10 millones de siesteros.",
           "10 millones × 20 minutos = 200 millones de minutos. Un año tiene unos 525.000 minutos: 200 millones entre medio millón dan unos 400 años.",
-          "Con la población de 2026 salen 377 años de sueño en un solo día: casi cuatro siglos de cabezadas. Si la siesta fuera de media hora, serían 566 años."
+          "Con la población de octubre de 2026 salen 380 años de sueño en un solo día: casi cuatro siglos de cabezadas. Si la siesta fuera de media hora, serían 570 años."
         ]
+      },
+      "calc": {
+        "intro": "Sumamos los minutos de todas las siestas y los pasamos a años.",
+        "rows": [
+          {
+            "label": "Habitantes de España",
+            "value": "49.935.642",
+            "source": 1
+          },
+          {
+            "label": "Uno de cada cinco",
+            "value": "× 0,2",
+            "assumed": true
+          },
+          {
+            "label": "Minutos de siesta",
+            "value": "× 20",
+            "assumed": true
+          },
+          {
+            "label": "De minutos a días",
+            "value": "÷ 1.440"
+          },
+          {
+            "label": "Días de un año",
+            "value": "÷ 365,25"
+          }
+        ],
+        "result": "Años de sueño"
       }
     },
     {

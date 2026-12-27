@@ -57,31 +57,36 @@
     {
       "id": "jornada-2027-01-18-2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "comida",
       "ambito": "espana",
       "tag": "Abierto desde 1725",
-      "title": "Si el restaurante más antiguo del mundo hubiera dado de cenar todas las noches desde que abrió, ¿cuántas noches llevaría?",
-      "detail": "Botín, en Madrid, abrió en 1725. Dicen que Goya fregó allí platos de joven y que Hemingway iba por el cochinillo asado.",
+      "title": "Si el restaurante más antiguo del mundo según Guinness hubiera dado de cenar todas las noches desde que abrió, ¿cuántas noches llevaría?",
+      "detail": "Botín, en Madrid, presume de llevar abierto desde 1725. La leyenda añade que Goya fregó allí platos de joven. De las propinas no cuenta nada.",
       "unit": "noches",
       "answer": 110230,
       "math": "De 1725 a 2027 van 302 años. 302 × 365 = 110.230 noches.",
       "referenceExpression": "(2027 − 1725) × 365",
-      "assumptions": "Suponemos que no cerró nunca, ni en Navidad. La fecha es la que reconoce el récord Guinness.",
+      "assumptions": "Suponemos que no cerró nunca, ni en Navidad. La fecha es la que reconoce el récord Guinness. Un estudio histórico de 2026 cree que es leyenda y que el local abrió en 1865.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Wikipedia · Sobrino de Botín",
-          "url": "https://en.wikipedia.org/wiki/Sobrino_de_Bot%C3%ADn",
-          "fact": "Está en el libro Guinness como el restaurante más antiguo del mundo, fundado en 1725."
+          "title": "Guinness World Records · Oldest operating restaurant",
+          "url": "https://www.guinnessworldrecords.com/world-records/73615-oldest-operating-restaurant",
+          "fact": "Reconoce a Casa Botín, en Madrid, como el restaurante en activo más antiguo del mundo, abierto desde 1725."
+        },
+        {
+          "title": "Revista Aportes · Quevedo, Velázquez, Goya y Hemingway en Botín",
+          "url": "https://www.revistaaportes.com/index.php/aportes/article/download/989/519/2660",
+          "fact": "Trata la fecha de 1725 como parte de una leyenda: Cándido Remis se instaló en la calle de Cuchilleros en 1865."
         }
       ],
       "reasoning": {
         "heading": "Tres siglos con el horno encendido",
         "steps": [
-          "En 1725 no existían Estados Unidos ni la bombilla, pero en Botín ya olía a asado.",
+          "En 1725 no existían Estados Unidos ni la bombilla, pero en Botín, según la leyenda, ya olía a asado.",
           "300 años por 365 noches son 109.500.",
-          "Con dos años más salen 110.230 cenas. El horno de leña es el mismo: presumen de no haberlo dejado apagar nunca."
+          "Con dos años más salen 110.230 cenas. Del horno de leña presumen de no haberlo dejado apagar nunca."
         ]
       },
       "calc": {
@@ -106,25 +111,25 @@
       }
     },
     {
-      "id": "jornada-2027-01-18-3",
+      "id": "jornada-2027-01-18-3-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "transporte",
       "ambito": "espana",
       "tag": "Escalera sin destino",
       "title": "Subiendo a una distinta cada minuto, ¿cuántas horas tardarías en probar todas las escaleras mecánicas del metro de Madrid?",
       "detail": "Es de los metros con más escaleras mecánicas del mundo. Quédate a la derecha, que por la izquierda viene alguien que llega tarde.",
       "unit": "horas",
-      "answer": 28.483333333333334,
-      "math": "1.709 escaleras a una por minuto: 1.709 ÷ 60 = 28,5 horas.",
-      "referenceExpression": "1709 ÷ 60",
-      "assumptions": "No contamos el viaje de una estación a otra ni las que estén averiadas.",
+      "answer": 28.533333333333335,
+      "math": "1.712 escaleras a una por minuto: 1.712 ÷ 60 = 28,5 horas.",
+      "referenceExpression": "1712 ÷ 60",
+      "assumptions": "Escaleras en servicio en octubre de 2026. No contamos el viaje de una estación a otra ni las que estén averiadas.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Wikipedia · Madrid Metro",
-          "url": "https://en.wikipedia.org/wiki/Madrid_Metro",
-          "fact": "En septiembre de 2025 la red tenía 1.709 escaleras mecánicas y 571 ascensores."
+          "title": "Moncloa.com · Metro Madrid invertirá 16,4 millones en renovar 294 escaleras mecánicas",
+          "url": "https://www.moncloa.com/2026/10/19/metro-madrid-escaleras-mecanicas-renovacion-3451560/",
+          "fact": "En octubre de 2026 el metro de Madrid tenía 1.712 escaleras mecánicas en servicio."
         }
       ],
       "reasoning": {
@@ -132,7 +137,7 @@
         "steps": [
           "El metro de Madrid tiene unas 300 estaciones, y muchas son profundas: tocan a varias escaleras por estación.",
           "A una por minuto, en 24 horas probarías 1.440.",
-          "Las 1.709 llevan 28,5 horas. El metro cierra por la noche, así que tendrías que hacerlo en dos días."
+          "Las 1.712 llevan 28,5 horas. El metro cierra por la noche, así que tendrías que hacerlo en dos días."
         ]
       },
       "calc": {
@@ -140,7 +145,7 @@
         "rows": [
           {
             "label": "Escaleras mecánicas",
-            "value": "1.709",
+            "value": "1.712",
             "source": 1
           },
           {

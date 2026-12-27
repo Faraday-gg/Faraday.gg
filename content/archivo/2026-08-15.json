@@ -55,7 +55,7 @@
     {
       "id": "archivo-2026-08-15-2",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "arquitectura",
       "tag": "Golosina monumental",
       "title": "¿Cuántos ositos de gominola en fila medirían lo mismo que la Estatua de la Libertad, de los pies a la antorcha?",
@@ -64,7 +64,7 @@
       "answer": 2302.5,
       "math": "De lo alto de la base a la antorcha, la estatua mide 46,05 m. Un osito de gominola mide unos 2 cm: 46,05 ÷ 0,02 ≈ 2.303 ositos.",
       "referenceExpression": "46,05 ÷ 0,02",
-      "assumptions": "Medimos solo la estatua, sin el pedestal de piedra (con él supera los 93 m). Usamos el tamaño típico de un osito, unos 2 cm; los de algunas marcas son algo más grandes y bajarían la cifra.",
+      "assumptions": "Medimos solo la estatua, sin el pedestal de piedra (con él llega a unos 93 m). Usamos el tamaño típico de un osito, unos 2 cm; los de algunas marcas son algo más grandes y bajarían la cifra.",
       "confidence": "Dato oficial + modelo",
       "sources": [
         {
@@ -93,27 +93,48 @@
           "A 50 ositos por metro, 45 m piden unos 2.250 ositos: un par de miles.",
           "Con los 46,05 m del Servicio de Parques Nacionales salen 2.303 ositos: unas cuantas bolsas grandes y mucho pulso."
         ]
+      },
+      "calc": {
+        "intro": "Se divide la altura de la estatua entre la de un osito.",
+        "rows": [
+          {
+            "label": "La estatua, sin pedestal",
+            "value": "46,05 m",
+            "source": 1
+          },
+          {
+            "label": "Un osito de gominola",
+            "value": "÷ 0,02 m",
+            "source": 2
+          }
+        ],
+        "result": "Ositos"
       }
     },
     {
       "id": "archivo-2026-08-15-3",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "transporte",
       "tag": "Fila de escarabajos",
       "title": "¿Cuántas vueltas a la Tierra daría una fila con todos los Volkswagen Escarabajo fabricados?",
       "detail": "Pon en fila, parachoques con parachoques, todos los Escarabajo originales que se fabricaron y estíralos sobre el ecuador. Por el mar también, que para eso es un juego.",
       "unit": "vueltas",
-      "answer": 2.1913573847107135,
-      "math": "Se fabricaron 21.529.464 Escarabajos de 4,079 m: unos 87.819 km de coches. El ecuador mide 2 × π × 6.378,137 ≈ 40.075 km: 87.819 ÷ 40.075 ≈ 2,19 vueltas.",
-      "referenceExpression": "21529464 × 4,079 ÷ 1000 ÷ (2 × 3,14159265 × 6378,137)",
-      "assumptions": "Usamos la versión más corta del Escarabajo (4.079 mm); con la más larga (4.140 mm) salen 2,22 vueltas. No dejamos hueco entre coches.",
+      "answer": 2.1865223230626634,
+      "math": "Se fabricaron 21.529.464 Escarabajos. Con 4,07 m cada uno son unos 87.625 km de coches. El ecuador mide 2 × π × 6.378,137 ≈ 40.075 km: 87.625 ÷ 40.075 ≈ 2,19 vueltas.",
+      "referenceExpression": "21529464 × 4,07 ÷ 1000 ÷ (2 × 3,14159265 × 6378,137)",
+      "assumptions": "Usamos la longitud del Escarabajo 1200, 4,07 m. Otras versiones miden unos centímetros más o menos, y el resultado apenas cambia. No dejamos hueco entre coches.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Wikipedia · Volkswagen Beetle",
-          "url": "https://en.wikipedia.org/wiki/Volkswagen_Beetle",
-          "fact": "Se fabricaron 21.529.464 unidades en todo el mundo; longitud de 4.079 a 4.140 mm según la versión."
+          "title": "Volkswagen Newsroom · Beetle (Käfer) 1600/1600i (1970–2003)",
+          "url": "https://www.volkswagen-newsroom.com/en/kaefer-16001600i-19702003-19603",
+          "fact": "La producción terminó con un total de 21.529.464 unidades."
+        },
+        {
+          "title": "Volkswagen Newsroom · Vehicle data Beetle (Käfer) 1200/1200L",
+          "url": "https://www.volkswagen-newsroom.com/en/vehicle-data-beetle-kaefer-12001200l-profile-19585",
+          "fact": "El Escarabajo 1200 mide 4.070 mm de largo."
         },
         {
           "title": "NASA · Earth Fact Sheet",
@@ -126,8 +147,33 @@
         "steps": [
           "Del Escarabajo se fabricaron más de 20 millones y cada uno mide unos 4 m: más de 80.000 km de coches.",
           "La Tierra mide unos 40.000 km de perímetro, así que la fila daría unas dos vueltas.",
-          "Con 21.529.464 unidades de 4,079 m salen 87.819 km: 2,19 vueltas a la Tierra. El atasco más largo y más simpático de la historia."
+          "Con 21.529.464 unidades de 4,07 m salen 87.625 km: 2,19 vueltas a la Tierra. El atasco más largo y más simpático de la historia."
         ]
+      },
+      "calc": {
+        "intro": "La fila de coches, entre la vuelta al ecuador.",
+        "rows": [
+          {
+            "label": "Escarabajos fabricados",
+            "value": "21.529.464",
+            "source": 1
+          },
+          {
+            "label": "Longitud del Escarabajo 1200",
+            "value": "× 4,07 m",
+            "source": 2
+          },
+          {
+            "label": "De metros a kilómetros",
+            "value": "÷ 1.000"
+          },
+          {
+            "label": "Vuelta al ecuador, con un radio de 6.378,137 km",
+            "value": "÷ 40.075,017 km",
+            "source": 3
+          }
+        ],
+        "result": "Vueltas a la Tierra"
       }
     }
   ]

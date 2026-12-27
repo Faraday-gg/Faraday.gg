@@ -5,24 +5,24 @@
   "questions": [
     {
       "id": "jornada-2026-12-08-1",
-      "revision": 1,
-      "verifiedAt": "2026-11-12",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "naturaleza",
       "ambito": "mundial",
       "tag": "Escalera al Fuji",
       "title": "¿Cuántos escalones tendría una escalera desde el nivel del mar hasta la cima del monte Fuji?",
       "detail": "Imagina una escalera recta que sale de la playa y sube hasta el cráter del volcán más famoso de Japón. Cada escalón mide 17,5 cm de alto, lo máximo que permite la norma española para escaleras públicas. Llévate agua.",
       "unit": "escalones",
-      "answer": 21578.514285714286,
-      "math": "La cima del Fuji está a 3.776,24 m: 377.624 cm. Con escalones de 17,5 cm: 377.624 ÷ 17,5 ≈ 21.579 escalones.",
-      "referenceExpression": "377624 ÷ 17,5",
-      "assumptions": "Contamos solo la altura; da igual lo larga que sea la escalera. Escalón de 17,5 cm, el tope del Código Técnico de la Edificación para escaleras de uso público.",
+      "answer": 21577.14285714286,
+      "math": "La cima del Fuji está a 3.776 m: 377.600 cm. Con escalones de 17,5 cm: 377.600 ÷ 17,5 ≈ 21.577 escalones.",
+      "referenceExpression": "377600 ÷ 17,5",
+      "assumptions": "Contamos solo la altura; da igual lo larga que sea la escalera. Escalón de 17,5 cm, el tope del Código Técnico de la Edificación para escaleras de uso público. La altitud es la oficial, que se mantuvo tras la medición por satélite de 2024.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "Wikipedia · Mount Fuji",
-          "url": "https://en.wikipedia.org/wiki/Mount_Fuji",
-          "fact": "La cima del monte Fuji está a 3.776,24 m sobre el nivel del mar."
+          "title": "Centro del Patrimonio Mundial del Monte Fuji · Columna n.º 47",
+          "url": "https://mtfuji-whc.jp/%E5%AF%8C%E5%A3%AB%E5%B1%B1%E4%B8%96%E7%95%8C%E9%81%BA%E7%94%A3%E3%82%B3%E3%83%A9%E3%83%A0%EF%BC%8847%E5%8F%B7%EF%BC%89/",
+          "fact": "La altitud del monte Fuji es de 3.776 m, y sigue igual tras la medición por satélite de 2024."
         },
         {
           "title": "Normatia · Medidas reglamentarias de huella y contrahuella según el CTE",
@@ -35,7 +35,7 @@
         "steps": [
           "Un piso de un edificio son unos 3 m y unos 17 escalones. El Fuji mide casi 3.800 m: más de mil pisos.",
           "Unos 1.250 pisos por 17 escalones cada uno dan algo más de 20.000 escalones.",
-          "Con 377.624 cm y escalones de 17,5 cm salen 21.579 escalones. A uno por segundo, seis horas sin parar."
+          "Con 377.600 cm y escalones de 17,5 cm salen 21.577 escalones. A uno por segundo, seis horas sin parar."
         ]
       },
       "calc": {
@@ -43,11 +43,13 @@
         "rows": [
           {
             "label": "Altura del Fuji",
-            "value": "377.624 cm"
+            "value": "377.600 cm",
+            "source": 1
           },
           {
             "label": "Un escalón",
-            "value": "÷ 17,5 cm"
+            "value": "÷ 17,5 cm",
+            "source": 2
           }
         ],
         "result": "Escalones"
@@ -106,7 +108,7 @@
     {
       "id": "jornada-2026-12-08-3",
       "revision": 1,
-      "verifiedAt": "2026-11-12",
+      "verifiedAt": "2026-12-27",
       "category": "transporte",
       "ambito": "espana",
       "tag": "Caravana de Seiscientos",
@@ -116,13 +118,23 @@
       "answer": 2613.59574,
       "math": "Se fabricaron 794.406 SEAT 600 y cada uno mide 3,29 m de largo. 794.406 × 3,29 = 2.613.596 m, unos 2.614 km.",
       "referenceExpression": "794406 × 3,29 ÷ 1000",
-      "assumptions": "Usamos la longitud de 3,29 m de la ficha del 600 E para todas las versiones, que medían casi lo mismo. Otras fuentes dan entre 794.406 y 799.419 unidades: la diferencia apenas mueve la fila 16 km.",
+      "assumptions": "Usamos la longitud de 3,29 m de la ficha del 600 E para todas las versiones, que medían casi lo mismo. Otras fuentes dan entre 783.745 y 799.419 unidades: la fila cambiaría como mucho unos 35 km.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "Autofácil · SEAT 600: el coche que motorizó España",
-          "url": "https://www.autofacil.es/seat-600-coche-motorizo-espana/",
-          "fact": "Se fabricaron 794.406 vehículos entre 1957 y agosto de 1973; el 600 E mide 3,29 m de largo, 1,38 m de ancho y 1,40 m de alto."
+          "title": "Autofácil · Seat 600: así era el coche que motorizó España",
+          "url": "https://www.autofacil.es/seat/seat-600-coche-motorizo-espana/165278.html",
+          "fact": "Se fabricaron 794.406 vehículos, hasta agosto de 1973; el 600 E mide 3,29 m de largo, 1,38 m de ancho y 1,40 m de alto."
+        },
+        {
+          "title": "Autofácil · El Seat 600 cumple 60 años",
+          "url": "https://www.autofacil.es/seat/2017/06/27/seat-600-cumple-60-anos-felicidades/39248.html",
+          "fact": "Da otra cifra de producción: 783.745 unidades."
+        },
+        {
+          "title": "MAPFRE · SEAT 600: el primer coche de la mayoría de españoles",
+          "url": "https://www.motor.mapfre.es/coches/noticias-coches/seat-600-casa-rodante-juan-espanol/",
+          "fact": "Da la cifra más alta: 799.419 unidades comercializadas hasta 1973."
         }
       ],
       "reasoning": {

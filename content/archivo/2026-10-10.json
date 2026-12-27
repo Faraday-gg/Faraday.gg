@@ -74,16 +74,16 @@
     {
       "id": "archivo-2026-10-10-3",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "historia",
       "tag": "Relevo galopante",
-      "title": "¿Cuántos caballos de relevo necesitaba el Pony Express para cubrir su ruta de punta a punta?",
+      "title": "¿Cuántos caballos de relevo harían falta para cubrir la ruta del Pony Express de punta a punta?",
       "detail": "El correo a caballo de 1860 cambiaba de montura cada pocas millas para ir siempre a galope. Usa un caballo fresco cada 12,5 millas (unos 20 km) sobre una ruta de 1.900 millas.",
       "unit": "caballos",
       "answer": 152,
       "math": "La ruta de St. Joseph (Misuri) a Sacramento (California) tenía cerca de 1.900 millas (unos 3.058 km). Con un caballo fresco cada 12,5 millas, punto medio de las 10-15 millas del NPS: 1.900 ÷ 12,5 = 152 caballos.",
       "referenceExpression": "1900 ÷ 12,5",
-      "assumptions": "Un caballo por tramo para un único envío de punta a punta. El Pony Express tenía muchos más animales en total, porque corría en los dos sentidos y necesitaba reservas. La separación entre postas variaba según el terreno.",
+      "assumptions": "Un caballo por tramo para un único envío de punta a punta, con todos los relevos a 12,5 millas. El Servicio de Parques Nacionales (NPS) habla de 75 caballos por viaje de ida, que equivalen a un relevo cada 25 millas: no encaja con las 10-15 millas que da la misma página. El Pony Express tenía muchos más animales en total, porque corría en los dos sentidos y necesitaba reservas.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
@@ -94,7 +94,7 @@
         {
           "title": "National Park Service · The First Ride",
           "url": "https://www.nps.gov/poex/learn/historyculture/the-first-ride.htm",
-          "fact": "El Pony Express se organizó para dar un caballo fresco cada 10-15 millas y un jinete fresco cada 75-100 millas."
+          "fact": "El Pony Express se organizó para dar un caballo fresco cada 10-15 millas y un jinete fresco cada 75-100 millas. La página cifra en 75 los caballos necesarios para un viaje de ida."
         }
       ],
       "reasoning": {
@@ -104,6 +104,22 @@
           "Si cambias cada 10 millas, son 200 caballos; si cambias cada 20, 100. El resultado está en el centenar largo.",
           "Con las 1.900 millas del NPS y un relevo cada 12,5 millas salen 152 caballos para un solo viaje. Con relevos cada 10 millas serían 190, y cada 15, unos 127."
         ]
+      },
+      "calc": {
+        "intro": "Dividimos la ruta en tramos, con un caballo fresco en cada uno.",
+        "rows": [
+          {
+            "label": "Longitud de la ruta",
+            "value": "1.900 millas",
+            "source": 1
+          },
+          {
+            "label": "Distancia entre relevos, punto medio de 10-15 millas",
+            "value": "÷ 12,5 millas",
+            "assumed": true
+          }
+        ],
+        "result": "152 caballos"
       }
     }
   ]

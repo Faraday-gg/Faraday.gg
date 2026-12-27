@@ -6,12 +6,12 @@
     {
       "id": "jornada-2027-02-10-1",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "deportes",
       "ambito": "mundial",
       "tag": "La mayor goleada de la historia",
       "title": "En el partido que acabó 149 a 0, ¿cada cuántos segundos caía un gol?",
-      "detail": "Pasó en Madagascar en 2002. Un equipo, enfadado con el árbitro, se metió todos los goles a sí mismo en señal de protesta.",
+      "detail": "Pasó en Madagascar en 2002. Un equipo se metió todos los goles a sí mismo para protestar por el arbitraje de un partido anterior.",
       "unit": "segundos",
       "answer": 36.241610738255034,
       "math": "90 minutos son 5.400 segundos. Entre 149 goles: 36 segundos.",
@@ -22,7 +22,7 @@
         {
           "title": "Wikipedia · AS Adema 149-0 SO l'Emyrne",
           "url": "https://en.wikipedia.org/wiki/AS_Adema_149%E2%80%930_SO_l%27Emyrne",
-          "fact": "Los jugadores del SO l'Emyrne se marcaron 149 goles, uno cada 36 segundos, en protesta por el arbitraje."
+          "fact": "Los jugadores del SO l'Emyrne se marcaron 149 goles, uno cada 36 segundos, en protesta por el arbitraje de un partido anterior."
         }
       ],
       "reasoning": {

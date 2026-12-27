@@ -6,7 +6,7 @@
     {
       "id": "jornada-2027-02-13-1",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "lugares",
       "ambito": "mundial",
       "tag": "El peso del amor",
@@ -16,13 +16,18 @@
       "answer": 30,
       "math": "45 toneladas de candados ÷ 1,5 = 30 autos.",
       "referenceExpression": "45 ÷ 1,5",
-      "assumptions": "Es la cifra que recoge el récord Guinness. No cuenta las llaves, que siguen en el fondo del río.",
+      "assumptions": "El Ayuntamiento de París habla de casi 45 toneladas en el Pont des Arts. Guinness da 45, pero suma los candados de un puente vecino. No contamos las llaves, que siguen en el fondo del río.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Guinness World Records · Most love locks removed from a bridge",
+          "title": "Ayuntamiento de París · Le pont des Arts se refait une beauté",
+          "url": "https://www.paris.fr/pages/le-pont-des-arts-se-refait-une-beaute-23624",
+          "fact": "Los candados cargaban el Pont des Arts con casi 45 toneladas de más, y en 2015 se cambiaron las rejas por paneles de vidrio."
+        },
+        {
+          "title": "Guinness World Records · Most love-locks removed from a bridge",
           "url": "https://www.guinnessworldrecords.com/world-records/723230-most-love-locks-removed-from-a-bridge",
-          "fact": "En junio de 2015 se retiraron del Pont des Arts 45 toneladas de candados."
+          "fact": "En junio de 2015 se retiraron los candados del Pont des Arts. Junto con los del vecino Pont de l’Archevêché pesaban 45 toneladas."
         }
       ],
       "image": {
@@ -59,19 +64,19 @@
       }
     },
     {
-      "id": "jornada-2027-02-13-2",
+      "id": "jornada-2027-02-13-2-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "hogar",
       "ambito": "mundial",
       "tag": "¿Tú también?",
       "title": "De cada 100 fiestas con 23 personas, ¿en cuántas habrá dos invitados que cumplan años el mismo día?",
       "detail": "Parece que harían falta muchísimos más invitados. Haz la prueba en tu próxima cena o en tu salón de clase.",
       "unit": "fiestas",
-      "answer": 50.04771540365807,
-      "math": "Con 23 personas hay 253 parejas posibles. La probabilidad de que ninguna coincida es (364 ÷ 365)^253, la mitad. En unas 50 sí coinciden.",
-      "referenceExpression": "(1 − (364 ÷ 365)^253) × 100",
-      "assumptions": "Suponemos que se nace por igual todos los días. El cálculo exacto da 50,7.",
+      "answer": 50.72972343239854,
+      "math": "El segundo invitado tiene 364 días libres para no coincidir; el tercero, 363; así hasta el 23.º, con 343. La probabilidad de que nadie coincida es 364 × 363 × … × 343 ÷ 365²²: un 49,3 %. En 50,7 de cada 100 fiestas sí coinciden.",
+      "referenceExpression": "100 − 100 × 364 × 363 × 362 × 361 × 360 × 359 × 358 × 357 × 356 × 355 × 354 × 353 × 352 × 351 × 350 × 349 × 348 × 347 × 346 × 345 × 344 × 343 ÷ 365^22",
+      "assumptions": "Suponemos que se nace por igual todos los días y no contamos el 29 de febrero.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
@@ -85,24 +90,19 @@
         "steps": [
           "La trampa es pensar en tu fecha. Aquí vale cualquier coincidencia entre dos invitados cualesquiera.",
           "Con 23 personas se forman 253 parejas, y cada una tiene su pequeña oportunidad.",
-          "Coinciden en 50 de cada 100 fiestas: cara o cruz. Con 50 invitados, es casi seguro. Dos pasteles, por si acaso."
+          "Coinciden en 50,7 de cada 100 fiestas: cara o cruz. Con 50 invitados, es casi seguro. Dos pasteles, por si acaso."
         ]
       },
       "calc": {
-        "intro": "Contamos las parejas y vemos si alguna coincide.",
+        "intro": "Calculamos en cuántas fiestas no coincide nadie y las restamos.",
         "rows": [
           {
-            "label": "Parejas entre 23 personas",
-            "value": "23 × 22 ÷ 2 = 253",
-            "source": 1
+            "label": "Fiestas",
+            "value": "100"
           },
           {
-            "label": "Que una pareja no coincida",
-            "value": "364 ÷ 365"
-          },
-          {
-            "label": "Que no coincida ninguna",
-            "value": "0,4995"
+            "label": "Sin coincidencias: 364 × 363 × … × 343 ÷ 365²² × 100",
+            "value": "− 49,27"
           }
         ],
         "result": "Fiestas con coincidencia"

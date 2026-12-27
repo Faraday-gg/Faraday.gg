@@ -45,7 +45,7 @@
     {
       "id": "jornada-2026-12-05-2",
       "revision": 1,
-      "verifiedAt": "2026-11-12",
+      "verifiedAt": "2026-12-27",
       "category": "deportes",
       "ambito": "mundial",
       "tag": "Fila de zapatillas",
@@ -54,18 +54,23 @@
       "unit": "maratones",
       "answer": 1.4036260220405261,
       "math": "Terminaron 59.226 corredores. A un metro cada uno, la fila mide 59.226 m; entre 42.195 m del maratón: 1,4 maratones.",
-      "assumptions": "Un metro por persona en fila india, fijado para el juego. Solo quienes terminaron la edición del 2 de noviembre de 2025, récord mundial de participación.",
+      "assumptions": "Un metro por persona en fila india es un supuesto redondo. Solo quienes terminaron la edición del 2 de noviembre de 2025, récord mundial de participación en ese momento. Nueva York lo volvió a batir en 2026, con 61.146.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
           "title": "ABC7 New York · TCS NYC Marathon breaks record for largest marathon ever, 4 de noviembre de 2025",
           "url": "https://abc7ny.com/post/2025-tcs-nyc-marathon-new-york-road-runners-breaks-record-59226-finishers/18110044/",
-          "fact": "59.226 corredores terminaron el Maratón de Nueva York de 2025, el mayor maratón de la historia."
+          "fact": "59.226 corredores terminaron el Maratón de Nueva York de 2025, el mayor maratón de la historia hasta esa fecha."
         },
         {
           "title": "Wikipedia · Marathon",
           "url": "https://en.wikipedia.org/wiki/Marathon",
           "fact": "La distancia oficial del maratón, 42,195 km, la fijó la IAAF en 1921."
+        },
+        {
+          "title": "Marathon Handbook · NYC Marathon Sets World Record With 61,146 Finishers",
+          "url": "https://marathonhandbook.com/nyc-marathon-61146-finishers-record/",
+          "fact": "61.146 corredores terminaron el Maratón de Nueva York de 2026, nuevo récord mundial."
         }
       ],
       "reasoning": {
@@ -89,7 +94,7 @@
     {
       "id": "jornada-2026-12-05-3",
       "revision": 1,
-      "verifiedAt": "2026-11-12",
+      "verifiedAt": "2026-12-27",
       "category": "cultura",
       "ambito": "mundial",
       "tag": "Ser o no ser… en voz alta",
@@ -98,13 +103,13 @@
       "unit": "jornadas",
       "answer": 12.286763888888888,
       "math": "La Folger cuenta 884.647 palabras. A 150 palabras por minuto son 5.897,6 minutos, unas 98,3 horas; entre 8 horas por jornada: unas 12,3 jornadas.",
-      "assumptions": "Recuento de Marvin Spevack citado por la Folger Shakespeare Library; otros recuentos varían un poco. Ritmo de lectura de 150 palabras por minuto, habitual en audiolibros, fijado para el juego.",
+      "assumptions": "Recuento de Marvin Spevack citado por la Folger Shakespeare Library; otros recuentos varían un poco. Suponemos un ritmo de lectura de 150 palabras por minuto, habitual en audiolibros.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
           "title": "Folger Shakespeare Library · Shakespeare FAQ",
           "url": "https://www.folger.edu/shakespeare-faq/",
-          "fact": "Según las concordancias de Marvin Spevack, las obras completas de Shakespeare suman 884.647 palabras y 118.406 versos."
+          "fact": "Según las concordancias de Marvin Spevack, las obras completas de Shakespeare suman 884.647 palabras y 118.406 líneas."
         }
       ],
       "reasoning": {

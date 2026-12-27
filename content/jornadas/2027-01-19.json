@@ -127,7 +127,7 @@
     {
       "id": "jornada-2027-01-19-3",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "comida",
       "ambito": "mundial",
       "tag": "El fraude de Popeye",
@@ -135,23 +135,33 @@
       "detail": "Las espinacas tienen fama de ser hierro puro. Tampoco es para tanto. Se ruega no comerse el clavo.",
       "unit": "kg",
       "answer": 184.5018450184502,
-      "math": "100 g de espinacas llevan 2,71 mg de hierro. Para 5.000 mg hacen falta 184.500 g: 184,5 kg.",
+      "math": "Con 2,71 mg de hierro por cada 100 g de espinacas, para 5.000 mg hacen falta 184.500 g: 184,5 kg.",
       "referenceExpression": "5000 ÷ 2,71 × 0,1",
-      "assumptions": "Espinacas crudas y un clavo de hierro puro. El cuerpo, además, aprovecha solo una parte pequeña de ese hierro.",
+      "assumptions": "Espinacas crudas, con el valor de la tabla general del USDA, y un clavo de hierro puro. Según la tabla y la muestra, 100 g llevan de 1 a 4 mg. El cuerpo, además, aprovecha solo una parte pequeña.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Wikipedia · Spinach",
-          "url": "https://en.wikipedia.org/wiki/Spinach",
+          "title": "USDA FoodData Central · Spinach, raw",
+          "url": "https://fdc.nal.usda.gov/food-details/168462/nutrients",
           "fact": "100 gramos de espinacas crudas tienen 2,71 mg de hierro."
+        },
+        {
+          "title": "USDA FoodData Central · Spinach, mature",
+          "url": "https://fdc.nal.usda.gov/food-details/1999633/nutrients",
+          "fact": "En ocho muestras publicadas en 2021, la media fue de 1,05 mg de hierro por cada 100 gramos."
+        },
+        {
+          "title": "Fundación Española de la Nutrición · Espinacas",
+          "url": "https://www.fen.org.es/MercadoAlimentosFEN/pdfs/espinacas.pdf",
+          "fact": "100 gramos de espinacas aportan 4 mg de hierro."
         }
       ],
       "reasoning": {
         "heading": "La fama no alimenta",
         "steps": [
-          "Un plato de 100 gramos aporta menos de 3 miligramos de hierro. Un clavo tiene 5.000.",
+          "Un plato de 100 gramos aporta unos 3 miligramos de hierro. Un clavo tiene 5.000.",
           "A 3 miligramos por plato harían falta más de 1.600 platos.",
-          "Son 184,5 kilos de espinacas. Popeye habría hecho mejor negocio con las lentejas."
+          "Con 2,71 miligramos exactos son 184,5 kilos de espinacas. Popeye habría hecho mejor negocio con las lentejas."
         ]
       },
       "calc": {

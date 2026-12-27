@@ -55,25 +55,30 @@
       }
     },
     {
-      "id": "jornada-2027-02-12-2",
+      "id": "jornada-2027-02-12-2-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "comida",
       "ambito": "mundial",
       "tag": "Lo de siempre, por favor",
       "title": "¿Cuántas toneladas pesan todas las Big Mac que se ha comido el estadounidense Don Gorske?",
-      "detail": "Tiene el récord mundial: más de 35.000 desde 1972, casi dos al día. Guarda las cajas y dice que está sano.",
+      "detail": "Tiene el récord mundial: casi 36.000 desde 1972, a casi dos al día. Guarda las cajas y dice que está sano.",
       "unit": "toneladas",
-      "answer": 7.7,
-      "math": "35.000 hamburguesas × 220 g = 7.700 kg: 7,7 toneladas.",
-      "referenceExpression": "35000 × 0,22 ÷ 1000",
-      "assumptions": "220 g es un supuesto para la hamburguesa ya hecha: McDonald's da 240 g antes de cocinarla.",
+      "answer": 7.86412,
+      "math": "35.746 hamburguesas × 220 g = 7.864 kg: 7,9 toneladas.",
+      "referenceExpression": "35746 × 0,22 ÷ 1000",
+      "assumptions": "Cuenta publicada en 2026; él sigue sumando. 220 g es un supuesto para la hamburguesa ya hecha: McDonald's da 240 g antes de cocinarla.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Guinness World Records · Don Gorske",
-          "url": "https://www.guinnessworldrecords.com/news/2025/3/man-who-enjoys-daily-burgers-has-35000th-big-mac-since-1972-where-did-the-time-go",
-          "fact": "Alcanzó las 35.000 Big Mac en 2025, contando desde 1972."
+          "title": "Demotivateur · Il croque son premier Big Mac en 1972",
+          "url": "https://www.demotivateur.fr/insolite/il-croque-son-premier-big-mac-le-17-mai-1972-et-en-mange-9-dans-la-journee-52-ans-plus-tard-cet-americain-en-a-avale-plus-de-34-000-51846",
+          "fact": "En 2026 su cuenta llegaba a 35.746 Big Mac."
+        },
+        {
+          "title": "The Guardian, en inkl · Record-setting Big Mac eater underwhelmed by McDonald's new Big Arch",
+          "url": "https://www.inkl.com/news/record-setting-big-mac-eater-underwhelmed-by-mcdonald-s-new-big-arch",
+          "fact": "Tiene el récord mundial, con casi 36.000 Big Mac comidas."
         },
         {
           "title": "McDonald's · Weight of a Big Mac",
@@ -85,8 +90,8 @@
         "heading": "Más de un elefante de hamburguesas",
         "steps": [
           "Cinco hamburguesas pasan del kilo. Con dos al día, son más de 150 kilos al año.",
-          "Mil hamburguesas pesan 220 kilos. Él lleva 35 veces mil.",
-          "Son 7,7 toneladas, más que un elefante. Las papas fritas, dice, casi nunca las pide: hay que cuidarse."
+          "Mil hamburguesas pesan 220 kilos. Él lleva casi 36 veces mil.",
+          "Son 7,9 toneladas, más que un elefante. Las papas fritas, dice, casi nunca las pide: hay que cuidarse."
         ]
       },
       "calc": {
@@ -94,7 +99,7 @@
         "rows": [
           {
             "label": "Big Mac comidas",
-            "value": "35.000",
+            "value": "35.746",
             "source": 1
           },
           {
@@ -111,30 +116,30 @@
       }
     },
     {
-      "id": "jornada-2027-02-12-3",
+      "id": "jornada-2027-02-12-3-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "espacio",
       "ambito": "mundial",
       "tag": "Cabe justito",
-      "title": "Todos los demás planetas del sistema solar, puestos en fila, caben entre la Tierra y la Luna. ¿Cuántos kilómetros sobran?",
+      "title": "Cuando la Luna está en su punto más lejano, todos los demás planetas del sistema solar, puestos en fila, caben entre ella y la Tierra. ¿Cuántos kilómetros sobran?",
       "detail": "Sí, hasta Júpiter y Saturno, si dejas los anillos en casa. Es el dato favorito de cualquier astrónomo en una fiesta.",
       "unit": "km",
-      "answer": 4384.599999999977,
-      "math": "Los siete diámetros suman 380.015 km. Hasta la Luna hay 384.400: sobran unos 4.385 km.",
-      "referenceExpression": "384400 − 2 × (2439,4 + 6051,8 + 3389,5 + 69911 + 58232 + 25362 + 24622)",
-      "assumptions": "Usamos el radio medio de cada planeta y la distancia media a la Luna, que cambia a lo largo del mes.",
+      "answer": 17376.199999999953,
+      "math": "De centro a centro hay 405.500 km. Sin los radios de la Tierra y de la Luna quedan 397.392 km libres. Los siete diámetros suman 380.015 km: sobran unos 17.376 km.",
+      "referenceExpression": "405500 − 6371 − 1737,4 − 2 × (2439,4 + 6051,8 + 3389,5 + 69911 + 58232 + 25362 + 24622)",
+      "assumptions": "Usamos el radio medio de cada planeta y la distancia media de la Luna en su punto más lejano, que cambia un poco cada mes. A la distancia media no cabrían: faltarían unos 3.700 km.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
           "title": "NASA JPL · Planetary physical parameters",
           "url": "https://ssd.jpl.nasa.gov/planets/phys_par.html",
-          "fact": "Da el radio medio de cada planeta; el de Júpiter, 69.911 km."
+          "fact": "Da el radio medio de cada planeta: el de Júpiter es de 69.911 km y el de la Tierra, de unos 6.371 km."
         },
         {
           "title": "NASA · Moon Fact Sheet",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
-          "fact": "La distancia media entre la Tierra y la Luna es de unos 384.400 km."
+          "fact": "En su punto más lejano, la Luna está a 0,4055 millones de km de la Tierra. Su radio medio es de 1.737,4 km."
         }
       ],
       "reasoning": {
@@ -142,20 +147,30 @@
         "steps": [
           "Júpiter y Saturno juntos ya ocupan más de 256.000 kilómetros. Parece que no va a caber nada más.",
           "Urano y Neptuno suman otros 100.000, y los tres pequeños, menos de 24.000.",
-          "Sobran 4.385 km: lo justo para meter también a Plutón, que mide 2.377. Pobre, para una vez que lo invitan."
+          "Suman 380.000 km y el hueco es de unos 397.000. Sobran 17.376 km: cabría hasta otra Tierra, por si esta se estropea."
         ]
       },
       "calc": {
-        "intro": "Restamos los siete diámetros a la distancia.",
+        "intro": "Quitamos a la distancia los dos radios y los siete diámetros.",
         "rows": [
           {
-            "label": "Distancia a la Luna",
-            "value": "384.400 km",
+            "label": "De centro a centro, con la Luna lejos",
+            "value": "405.500 km",
+            "source": 2
+          },
+          {
+            "label": "Radio de la Tierra",
+            "value": "− 6.371 km",
+            "source": 1
+          },
+          {
+            "label": "Radio de la Luna",
+            "value": "− 1.737,4 km",
             "source": 2
           },
           {
             "label": "Los siete planetas en fila",
-            "value": "− 380.015 km",
+            "value": "− 380.015,4 km",
             "source": 1
           }
         ],

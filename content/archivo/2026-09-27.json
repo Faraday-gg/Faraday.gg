@@ -6,27 +6,32 @@
     {
       "id": "archivo-2026-09-27-1",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "hogar",
       "tag": "Profesional de la siesta",
       "title": "¿Cuántos años de su vida pasa durmiendo un gato doméstico?",
       "detail": "Un gato casero medio, sin contar las horas que finge dormir para ignorarte. Supón 14 horas de sueño al día durante una vida de 13 años.",
       "unit": "años",
       "answer": 7.583333333333334,
-      "math": "Un gato duerme de media entre 13 y 14 horas al día, y la esperanza de vida de un gato doméstico ronda los 13 años. 14 ÷ 24 × 13 ≈ 7,6 años dormido.",
+      "math": "Más de la mitad de los gatos duermen entre 12 y 18 horas al día; tomamos 14. Para la vida suponemos 13 años. 14 ÷ 24 × 13 ≈ 7,6 años dormido.",
       "referenceExpression": "14 ÷ 24 × 13",
-      "assumptions": "Usamos una media fija para toda la vida, aunque los gatitos y los gatos mayores duermen más. Muchos gatos superan con creces los 13 años.",
+      "assumptions": "Los 13 años son un supuesto: un estudio británico de 2024 da 11,74 años de esperanza de vida al nacer y otro, publicado en 2015, una mediana de 14. Usamos las mismas horas de sueño toda la vida, aunque los gatos mayores suelen dormir más.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Wikipedia · Cat",
-          "url": "https://en.wikipedia.org/wiki/Cat",
-          "fact": "Los gatos duermen entre 12 y 16 horas al día, con 13 o 14 de media; la esperanza de vida de los gatos domésticos era de unos 13 años en 2014 y 2023."
+          "title": "Journal of Feline Medicine and Surgery · Life tables of annual life expectancy and risk factors for mortality in cats in the UK",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38714312/",
+          "fact": "La esperanza de vida al nacer de los gatos de compañía del Reino Unido es de 11,74 años."
+        },
+        {
+          "title": "Journal of Feline Medicine and Surgery · Longevity and mortality of cats attending primary care veterinary practices in England",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24925771/",
+          "fact": "En 4.009 gatos fallecidos en Inglaterra, la mediana de vida fue de 14,0 años."
         },
         {
           "title": "Sleep Foundation · How much do cats sleep?",
           "url": "https://www.sleepfoundation.org/animals-and-sleep/how-much-do-cats-sleep",
-          "fact": "Más de la mitad de los gatos duermen entre 12 y 18 horas al día."
+          "fact": "La mayoría de los gatos duermen entre 12 y 18 horas al día, y los mayores suelen dormir más que los jóvenes."
         }
       ],
       "reasoning": {
@@ -36,6 +41,26 @@
           "14 horas son 14/24 del día, casi el 60 %. El 60 % de 13 años es unos 7,8 años: ya tenemos el orden.",
           "Con 14 horas exactas salen 7,58 años, más de la mitad de su vida. Con 13 horas al día serían 7 años justos; un gato senior que duerma 18 horas pasaría bastante más."
         ]
+      },
+      "calc": {
+        "intro": "Calculamos qué parte del día duerme y la aplicamos a toda su vida.",
+        "rows": [
+          {
+            "label": "Horas de sueño al día",
+            "value": "14 h",
+            "assumed": true
+          },
+          {
+            "label": "Horas de un día",
+            "value": "÷ 24"
+          },
+          {
+            "label": "Años de vida",
+            "value": "× 13",
+            "assumed": true
+          }
+        ],
+        "result": "Años durmiendo"
       }
     },
     {
@@ -78,32 +103,56 @@
     },
     {
       "id": "archivo-2026-09-27-3",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "naturaleza",
       "tag": "Crece mientras miras",
       "title": "¿Cuántos centímetros crece un bambú gigante mientras ves una película de dos horas?",
-      "detail": "Un bambú de las especies más rápidas, en su mejor momento de crecimiento, mientras tú ves una película de dos horas justas. No hace falta que le pongas palomitas.",
+      "detail": "Un bambú de las especies más rápidas, al ritmo récord que recoge Guinness, mientras tú ves una película de dos horas justas. No hace falta que le pongas palomitas.",
       "unit": "cm",
-      "answer": 7.5833,
-      "math": "Algunas especies de bambú crecen hasta 91 cm al día: 91 ÷ 24 = 3,79 cm por hora. En dos horas: 7,58 cm.",
+      "answer": 7.583333333333333,
+      "math": "Guinness recoge que algunas especies de bambú crecen hasta 91 cm al día: 91 ÷ 24 = 3,79 cm por hora. En dos horas: 7,58 cm.",
       "referenceExpression": "91 ÷ 24 × 2",
-      "assumptions": "Se toma el récord y un crecimiento uniforme durante el día; el ritmo normal es menor y varía con la hora y la temperatura.",
+      "assumptions": "Se toma la cifra de Guinness y un crecimiento uniforme durante el día; el ritmo normal es menor y varía con la hora y la temperatura. En los años cincuenta, un investigador midió en Kioto 121 cm en un día: con ese dato saldrían unos 10 cm.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
           "title": "Guinness World Records · Fastest growing plant",
           "url": "https://www.guinnessworldrecords.com/world-records/fastest-growing-plant",
           "fact": "Algunas especies de bambú crecen hasta 91 cm al día, a 0,00003 km/h."
+        },
+        {
+          "title": "Universidad de Kioto · K. Ueda, Studies on the Physiology of Bamboo",
+          "url": "https://repository.kulib.kyoto-u.ac.jp/server/api/core/bitstreams/f768a52d-c1cb-4ccf-9c5e-90d579b149f1/content",
+          "fact": "En 1955 y 1956 el autor midió en la prefectura de Kioto crecimientos de 119 y 121 cm en un día en dos especies de bambú."
         }
       ],
       "reasoning": {
         "heading": "Crecimiento diario entre horas",
         "steps": [
-          "El bambú es la planta que más rápido crece: casi un metro al día en las mejores condiciones.",
+          "El bambú es la planta que más rápido crece: según Guinness, casi un metro al día en las especies más veloces.",
           "Un metro en 24 horas son 4 cm por hora: en una película, unos 8 cm.",
           "Con 91 cm al día salen 7,58 cm: lo que mide un dedo, mientras ruedan los créditos."
         ]
+      },
+      "calc": {
+        "intro": "Pasamos el crecimiento de un día a dos horas.",
+        "rows": [
+          {
+            "label": "Crecimiento en un día",
+            "value": "91 cm",
+            "source": 1
+          },
+          {
+            "label": "Horas de un día",
+            "value": "÷ 24"
+          },
+          {
+            "label": "Horas de película",
+            "value": "× 2"
+          }
+        ],
+        "result": "Centímetros que crece"
       }
     }
   ]

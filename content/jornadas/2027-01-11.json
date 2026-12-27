@@ -6,7 +6,7 @@
     {
       "id": "jornada-2027-01-11-1",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "arquitectura",
       "ambito": "mundial",
       "tag": "Arriba y abajo",
@@ -22,19 +22,24 @@
         {
           "title": "Torre Eiffel · The lifts",
           "url": "https://www.toureiffel.paris/en/the-monument/lifts",
-          "fact": "Las cabinas recorren en conjunto unos 103.000 km al año, dos vueltas y media a la Tierra."
+          "fact": "Los ascensores recorren en conjunto más de 103.000 km al año, dos vueltas y media a la Tierra."
         },
         {
           "title": "Wikipedia · Earth",
           "url": "https://en.wikipedia.org/wiki/Earth",
           "fact": "La circunferencia de la Tierra por el ecuador es de unos 40.075 km."
+        },
+        {
+          "title": "Torre Eiffel · An exceptional year for visitor numbers",
+          "url": "https://sete.toureiffel.paris/en/press/press-releases/exceptional-year-visitor-numbers-eiffel-tower",
+          "fact": "Más de 6,75 millones de personas subieron a la torre en 2025."
         }
       ],
       "reasoning": {
         "heading": "Viajes cortos, muchos viajes",
         "steps": [
           "Un viaje completo no llega a los 300 metros. Parece difícil llegar lejos así.",
-          "Pero la torre recibe unos 6 millones de visitantes al año, con cinco ascensores moviéndose de la mañana a la noche.",
+          "Pero la torre recibió más de 6,7 millones de visitantes en 2025, con los ascensores moviéndose de la mañana a la noche.",
           "Juntando todos los viajes salen 103.000 km: 2,6 vueltas al mundo sin salir de París."
         ]
       },
@@ -58,17 +63,17 @@
     {
       "id": "jornada-2027-01-11-2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "transporte",
       "ambito": "latam",
       "tag": "Mudanza andina",
       "title": "¿Cuántas llamas harían falta para subir un piano de cola de concierto a los Andes?",
-      "detail": "Cada llama carga como mucho la cuarta parte de su peso. Si le pones un gramo de más, se sienta, escupe y se acabó el concierto.",
+      "detail": "Cada llama carga la cuarta parte de su peso. Si le pones un gramo de más, se sienta, escupe y se acabó el concierto.",
       "unit": "llamas",
       "answer": 12.88,
       "math": "Un Steinway D pesa 483 kg. Una llama de 150 kg carga unos 37,5 kg. 483 ÷ 37,5 = 12,9: hacen falta 13.",
       "referenceExpression": "483 ÷ (150 × 0,25)",
-      "assumptions": "Suponemos llamas de 150 kg y que el piano se puede repartir en trozos. Montarlo después es otro problema.",
+      "assumptions": "Suponemos llamas de 150 kg, que cargan la cuarta parte de su peso, y que el piano se puede repartir en trozos. Montarlo después es otro problema.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
@@ -79,7 +84,7 @@
         {
           "title": "Wikipedia · Llama",
           "url": "https://en.wikipedia.org/wiki/Llama",
-          "fact": "Una llama puede cargar entre el 25 y el 30 % de su peso, que ronda los 130 a 200 kg."
+          "fact": "Una llama puede cargar entre el 25 y el 30 % de su peso, que va de 130 a 272 kg."
         }
       ],
       "image": {

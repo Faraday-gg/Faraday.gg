@@ -61,7 +61,7 @@
     {
       "id": "jornada-2027-01-15-2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "cuerpo",
       "ambito": "mundial",
       "tag": "Nadie ha sido",
@@ -71,19 +71,29 @@
       "answer": 321200,
       "math": "Lo habitual es de 8 a 14 veces al día, unas 11 de media. 11 × 365 × 80 = 321.200.",
       "referenceExpression": "11 × 365 × 80",
-      "assumptions": "Usamos el centro del rango normal que dan los médicos. Hasta 25 al día se considera corriente.",
+      "assumptions": "Usamos el centro del rango habitual que dan los médicos. Hasta 25 al día se considera normal. Un estudio reciente con sensores en la ropa interior contó 32 al día de media, así que quizá nos quedamos cortos.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
           "title": "NIDDK · Symptoms & causes of gas in the digestive tract",
           "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/gas-digestive-tract/symptoms-causes",
           "fact": "Las personas expulsan gases unas 8 a 14 veces al día, y hasta 25 se considera normal."
+        },
+        {
+          "title": "Universidad de Maryland · UMD Scientists Create ‘Smart Underwear’ to Measure Human Flatulence",
+          "url": "https://today.umd.edu/umd-scientists-create-smart-underwear-to-measure-human-flatulence",
+          "fact": "Con un sensor en la ropa interior, adultos sanos expulsaron gases una media de 32 veces al día, entre 4 y 59 según la persona."
+        },
+        {
+          "title": "Gut · Investigation of normal flatus production in healthy volunteers",
+          "url": "https://jeremy-brown-vpk4.squarespace.com/s/Investigation-of-normal-flatus-production-in-healthy-volunteers.pdf",
+          "fact": "Durmiendo se producen gases a menor ritmo que de día: 16 mililitros por hora frente a 34."
         }
       ],
       "reasoning": {
         "heading": "La estadística más silenciosa",
         "steps": [
-          "La mitad ocurre sin que te enteres, sobre todo mientras duermes.",
+          "Durmiendo también pasa, aunque se produce menos gas que de día. Nadie se libra.",
           "A unas diez veces al día son 3.650 al año; en 80 años, casi 300.000.",
           "Con 11 salen 321.200. El perro tiene fama de culpable, pero las matemáticas te señalan a ti."
         ]
@@ -112,7 +122,7 @@
     {
       "id": "jornada-2027-01-15-3",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "transporte",
       "ambito": "mundial",
       "tag": "Phileas Fogg sin prisa",
@@ -122,13 +132,13 @@
       "answer": 20.872395833333332,
       "math": "40.075 km en 80 días de 24 horas, 1.920 horas: 20,9 km/h.",
       "referenceExpression": "40075 ÷ (80 × 24)",
-      "assumptions": "Vuelta por el ecuador en línea recta. Fogg siguió una ruta más corta por el hemisferio norte, pero con esperas.",
+      "assumptions": "Vuelta por el ecuador, sin desvíos ni paradas. Fogg dio más rodeos: según la novela, recorrió 26.000 millas, más de 41.000 km, y además tuvo esperas.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "Wikipedia · Around the World in Eighty Days",
-          "url": "https://en.wikipedia.org/wiki/Around_the_World_in_Eighty_Days",
-          "fact": "Phileas Fogg apuesta que puede dar la vuelta al mundo en 80 días."
+          "title": "Project Gutenberg · Around the World in Eighty Days, de Julio Verne",
+          "url": "https://www.gutenberg.org/files/103/103-0.txt",
+          "fact": "Phileas Fogg tiene 80 días para dar la vuelta al mundo y, por los rodeos, debe recorrer 26.000 millas."
         },
         {
           "title": "Wikipedia · Earth",

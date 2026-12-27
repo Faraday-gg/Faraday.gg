@@ -55,30 +55,30 @@
       }
     },
     {
-      "id": "jornada-2027-01-25-2",
+      "id": "jornada-2027-01-25-2-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "cultura",
       "ambito": "latam",
       "tag": "Función para todos",
       "title": "¿Cuántas noches seguidas tendría que llenarse el Teatro Colón para que pasaran por él todos los habitantes de Buenos Aires?",
       "detail": "Tiene una de las mejores acústicas del mundo: dicen que se oye hasta al que abre un caramelo en la última fila.",
       "unit": "noches",
-      "answer": 889.0163464295956,
-      "math": "Caben 2.487 personas sentadas y unas 1.000 de pie: 3.487. 3,1 millones ÷ 3.487 = 889 noches.",
-      "referenceExpression": "3100000 ÷ (2487 + 1000)",
-      "assumptions": "Contamos solo la ciudad, no su área metropolitana, que pasa de los 16 millones.",
+      "answer": 1029.5470114170585,
+      "math": "Caben 2.478 personas sentadas y unas 500 de pie: 2.978. 3.065.991 habitantes ÷ 2.978 = 1.030 noches.",
+      "referenceExpression": "3065991 ÷ (2478 + 500)",
+      "assumptions": "Contamos solo la ciudad, no su área metropolitana, que pasa de los 16 millones. La población es la que proyecta el INDEC para julio de 2026.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "Wikipedia · Teatro Colón",
-          "url": "https://en.wikipedia.org/wiki/Teatro_Col%C3%B3n",
-          "fact": "La sala tiene 2.487 butacas y sitio para 1.000 personas de pie."
+          "title": "Teatro Colón · El Teatro",
+          "url": "https://teatrocolon.org.ar/el-teatro/",
+          "fact": "La sala tiene 2.478 localidades y admite alrededor de 500 personas de pie."
         },
         {
-          "title": "Wikipedia · Buenos Aires",
-          "url": "https://en.wikipedia.org/wiki/Buenos_Aires",
-          "fact": "La ciudad tiene 3,1 millones de habitantes."
+          "title": "INDEC · Estimaciones y proyecciones de población. Jurisdicciones. Años 2022-2040",
+          "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/proyecciones_jurisdicciones_2022_2040.pdf",
+          "fact": "La Ciudad Autónoma de Buenos Aires tiene 3.065.991 habitantes en 2026, según la proyección."
         }
       ],
       "image": {
@@ -92,9 +92,9 @@
       "reasoning": {
         "heading": "Tres millones de entradas",
         "steps": [
-          "Con todo lleno entran unas 3.500 personas por función.",
-          "En cien noches pasarían 350.000. Para tres millones hacen falta casi novecientas.",
-          "Son 889 noches, dos años y medio de ópera diaria. Al tenor habría que darle miel y vacaciones."
+          "Con todo lleno entran casi 3.000 personas por función.",
+          "En cien noches pasarían unas 300.000. Para tres millones hacen falta algo más de mil.",
+          "Son 1.030 noches, casi tres años de ópera diaria. Al tenor habría que darle miel y vacaciones."
         ]
       },
       "calc": {
@@ -102,17 +102,17 @@
         "rows": [
           {
             "label": "Habitantes de Buenos Aires",
-            "value": "3.100.000",
+            "value": "3.065.991",
             "source": 2
           },
           {
             "label": "Butacas",
-            "value": "÷ (2.487",
+            "value": "÷ (2.478",
             "source": 1
           },
           {
             "label": "Lugares de pie",
-            "value": "+ 1.000)",
+            "value": "+ 500)",
             "source": 1
           }
         ],
@@ -122,17 +122,17 @@
     {
       "id": "jornada-2027-01-25-3",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "espacio",
       "ambito": "mundial",
       "tag": "Millas y millas",
-      "title": "¿Cuántas veces más lejos llegó el golpe de golf más largo de un torneo en la Tierra que el mejor golpe de Alan Shepard en la Luna?",
+      "title": "¿Cuántas veces más lejos llegó el golpe récord de un torneo de golf en la Tierra que el mejor golpe de Alan Shepard en la Luna?",
       "detail": "En 1971 el astronauta coló un palo en el Apolo 14, golpeó dos bolas y dijo que volaban «millas y millas». Medio siglo después alguien lo midió.",
       "unit": "veces",
       "answer": 12.875,
       "math": "El golpe récord fue de 515 yardas (471 m); el lunar, de 40 yardas (37 m). 515 ÷ 40 = 12,9 veces.",
       "referenceExpression": "515 ÷ 40",
-      "assumptions": "El récord terrestre es de Mike Austin, en 1974, con mucho viento a favor. Shepard golpeaba con una mano y con traje espacial.",
+      "assumptions": "El récord terrestre es de Mike Austin, en 1974, con mucho viento a favor. No contamos el de Carl Cooper en 1992, de unas 787 yardas: rebotó en un camino de cemento y no se pudo confirmar. Shepard golpeaba con una mano y con traje espacial.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
@@ -141,9 +141,14 @@
           "fact": "El análisis de las fotos muestra que la segunda bola llegó solo a 40 yardas."
         },
         {
-          "title": "Wikipedia · Mike Austin",
-          "url": "https://en.wikipedia.org/wiki/Mike_Austin_(golfer)",
-          "fact": "En 1974 logró un golpe de 515 yardas, con viento a favor."
+          "title": "Golf Channel · Mike Austin Record Holder for Longest Drive Dead at 95",
+          "url": "https://www.golfchannel.com/news/article-associated-press-mike-austin-record-holder-longest-drive-dead-95",
+          "fact": "Su golpe de 515 yardas de 1974, con viento a favor, figura como el más largo en un torneo profesional."
+        },
+        {
+          "title": "Guinness World Records · Longest golf drive on the PGA Tour",
+          "url": "https://www.guinnessworldrecords.com/world-records/118749-longest-golf-drive-on-the-pga-tour",
+          "fact": "El golpe de 787 yardas de Carl Cooper en 1992 rebotó en un camino de cemento y no se puede confirmar oficialmente."
         }
       ],
       "reasoning": {

@@ -5,29 +5,29 @@
   "questions": [
     {
       "id": "jornada-2026-12-11-1",
-      "revision": 1,
-      "verifiedAt": "2026-11-12",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "comida",
       "ambito": "mundial",
       "tag": "Cinturón amarillo",
       "title": "Si pusieras en fila todas las bananas que se producen en un año, ¿cuántas vueltas darían a la Tierra por el ecuador?",
       "detail": "Toda la cosecha mundial de bananas (o plátanos) de un año, una detrás de otra, punta con punta, y bananas medianas de unos 18 cm. Los monos del mundo siguen la fila con mucho interés.",
       "unit": "vueltas",
-      "answer": 5142.476500629116,
-      "math": "En 2022 se produjeron 135,1 millones de toneladas de bananas. Con 118 g por banana mediana salen unos 1,14 billones de bananas. A 18 cm cada una suman unos 206 millones de km, que divididos entre los 40.075 km del ecuador dan unas 5.142 vueltas.",
-      "referenceExpression": "135100000 × 1000 ÷ 0,118 × 0,18 ÷ 1000 ÷ 40075",
-      "assumptions": "Contamos solo las bananas de postre (sin los plátanos para cocinar, otros 44,2 millones de toneladas en 2022). Peso y largo de una banana mediana según la tabla del USDA (de 7 a 7 7/8 pulgadas, unos 18 a 20 cm); tomamos 18 cm de punta a punta. El ecuador mide unos 40.075 km.",
+      "answer": 3478.819213973799,
+      "math": "En 2024 se produjeron 139,4 millones de toneladas de bananas. Con 180 g por banana, piel incluida, salen unos 775.000 millones de bananas. A 18 cm cada una suman unos 139 millones de km, que divididos entre los 40.075 km del ecuador dan unas 3.479 vueltas.",
+      "referenceExpression": "139413680 × 1000 ÷ 0,18 × 0,18 ÷ 1000 ÷ 40075",
+      "assumptions": "Cosecha de 2024, la última que había publicado la FAO en diciembre de 2026. Contamos solo las bananas de postre, sin los plátanos para cocinar. La cosecha se pesa con piel, así que suponemos 180 g por banana: los 118 g de la tabla del USDA son solo la parte que se come. Una banana mediana mide de 18 a 20 cm; tomamos 18 cm de punta a punta.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "Wikipedia · Banana (datos de FAOSTAT)",
-          "url": "https://en.wikipedia.org/wiki/Banana",
-          "fact": "En 2022 la producción mundial fue de 135,1 millones de toneladas de bananas y 44,2 millones de toneladas de plátanos para cocinar."
+          "title": "FAO, en Our World in Data · Banana production",
+          "url": "https://ourworldindata.org/grapher/banana-production.csv",
+          "fact": "La producción mundial de bananas fue de 139.413.680 toneladas en 2024."
         },
         {
           "title": "NutritionValue.org · Bananas, raw (datos del USDA)",
           "url": "https://www.nutritionvalue.org/Bananas%2C_raw_nutritional_value.html",
-          "fact": "Una banana mediana, de 7 a 7 7/8 pulgadas de largo, pesa 118 g."
+          "fact": "Una banana mediana mide de 7 a 7 7/8 pulgadas de largo (de 18 a 20 cm) y tiene 118 g de parte comestible."
         },
         {
           "title": "NASA · Earth Fact Sheet",
@@ -38,29 +38,41 @@
       "reasoning": {
         "heading": "De la frutería a la vuelta al mundo",
         "steps": [
-          "En el mundo se comen bananas a todas horas y en todas partes: la cosecha anual se mide en cientos de millones de toneladas, y cada banana pesa poco más de 100 g.",
-          "Si son unos 100 millones de toneladas y 100 g por banana, salen un billón de bananas. A unos 20 cm cada una, 200 millones de km: miles de vueltas de 40.000 km.",
-          "Con 135,1 millones de toneladas, 118 g por banana y 18 cm de largo, la fila mide unos 206 millones de km: 5.142 vueltas al ecuador. Más que suficiente para llegar a la Luna y volver más de 260 veces."
+          "En el mundo se comen bananas a todas horas y en todas partes: la cosecha anual se mide en cientos de millones de toneladas, y cada banana con su piel pesa casi 200 g.",
+          "Si son unos 100 millones de toneladas y 200 g por banana, sale medio billón de bananas. A unos 20 cm cada una, 100 millones de km: miles de vueltas de 40.000 km.",
+          "Con 139,4 millones de toneladas, 180 g por banana y 18 cm de largo, la fila mide unos 139 millones de km: 3.479 vueltas al ecuador. Más que suficiente para llegar a la Luna y volver unas 180 veces."
         ]
       },
       "calc": {
         "intro": "Primero contamos las bananas y luego las ponemos en fila.",
         "rows": [
           {
-            "label": "Cosecha mundial (2022)",
-            "value": "135.100.000 t"
+            "label": "Cosecha mundial (2024)",
+            "value": "139.413.680 t",
+            "source": 1
           },
           {
-            "label": "Bananas por tonelada",
-            "value": "× 1.000 kg ÷ 0,118 kg"
+            "label": "Kilos por tonelada",
+            "value": "× 1.000"
+          },
+          {
+            "label": "Peso de cada banana, con piel",
+            "value": "÷ 0,18 kg",
+            "assumed": true
           },
           {
             "label": "Largo de cada banana",
-            "value": "× 0,18 m"
+            "value": "× 0,18 m",
+            "source": 2
+          },
+          {
+            "label": "Metros por kilómetro",
+            "value": "÷ 1.000"
           },
           {
             "label": "Vuelta al ecuador",
-            "value": "÷ 40.075 km"
+            "value": "÷ 40.075 km",
+            "source": 3
           }
         ],
         "result": "Vueltas a la Tierra"

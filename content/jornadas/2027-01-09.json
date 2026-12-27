@@ -4,33 +4,43 @@
   "theme": "Playas, un centímetro y chocolate",
   "questions": [
     {
-      "id": "jornada-2027-01-09-1",
+      "id": "jornada-2027-01-09-1-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "lugares",
       "ambito": "espana",
       "tag": "Verano sin fin",
       "title": "Yendo cada día a una playa distinta, ¿cuántos años tardarías en pisar todas las de España?",
-      "detail": "Entre la península, las Baleares y las Canarias hay más de 3.000. No vale repetir la del chiringuito bueno.",
+      "detail": "Cuentan las playas de mar de la península, las islas, Ceuta y Melilla. No vale repetir la del chiringuito bueno.",
       "unit": "años",
-      "answer": 8.219178082191782,
-      "math": "Más de 3.000 playas a una por día: 3.000 ÷ 365 = 8,2 años.",
-      "referenceExpression": "3000 ÷ 365",
-      "assumptions": "Usamos 3.000 como cifra redonda; el recuento cambia según se cuenten o no las calas más pequeñas.",
+      "answer": 11.032876712328767,
+      "math": "4.027 playas a una por día: 4.027 ÷ 365 = 11 años.",
+      "referenceExpression": "4027 ÷ 365",
+      "assumptions": "Recuento difundido en mayo de 2026 con las banderas azules. El total cambia según qué calas se cuenten: un mapa de 2024 con datos del ministerio recoge 3.551.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "eltiempo.es · Cuántas playas hay en España",
+          "title": "RTVC · 52 playas canarias logran la bandera azul",
+          "url": "https://rtvc.es/52-playas-canarias-logran-la-bandera-azul-5-mayo-2026/",
+          "fact": "En España hay 4.027 playas marítimas, según la noticia de las banderas azules de mayo de 2026."
+        },
+        {
+          "title": "Eltiempo.es · ¿Cuántas playas hay en España?",
           "url": "https://www.eltiempo.es/noticias/cuantas-playas-espana-numero-regiones-provincias",
-          "fact": "España tiene más de 3.000 playas; Galicia es la comunidad con más, con 872."
+          "fact": "Galicia es la comunidad con más playas, con 872."
+        },
+        {
+          "title": "datos.gob.es · Gran Mapa de las Playas de España",
+          "url": "https://datos.gob.es/es/aplicaciones/gran-mapa-de-las-playas-de-espana",
+          "fact": "El mapa de RTVE, hecho con la base de datos del ministerio y publicado en 2024, recoge 3.551 playas."
         }
       ],
       "reasoning": {
-        "heading": "Ocho años con la toalla al hombro",
+        "heading": "Once años con la toalla al hombro",
         "steps": [
-          "Quien piensa en playa piensa en el Mediterráneo, pero la campeona es Galicia, en el Atlántico, con 872.",
-          "365 playas al año son 3.650 en una década, así que hace falta algo menos.",
-          "Salen 8,2 años de sol, arena y bocadillo. También en enero, que el reto no perdona."
+          "Quien piensa en playa piensa en el Mediterráneo, pero la campeona es Galicia, en el Atlántico, con 872. En toda España rondan las 4.000.",
+          "A una por día, en una década pisas 3.650, así que hace falta algo más.",
+          "Salen 11 años de sol, arena y bocadillo. También en enero, que el reto no perdona."
         ]
       },
       "calc": {
@@ -38,7 +48,7 @@
         "rows": [
           {
             "label": "Playas de España",
-            "value": "3.000",
+            "value": "4.027",
             "source": 1
           },
           {
@@ -52,35 +62,40 @@
     {
       "id": "jornada-2027-01-09-2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "deportes",
       "ambito": "latam",
       "tag": "Por los pelos",
-      "title": "¿Cuántos centímetros por encima del travesaño de una portería de fútbol pasó el cubano Javier Sotomayor en su récord mundial de salto de altura?",
-      "detail": "Fue en 1993 y nadie lo ha superado todavía. Mira una portería y piensa que alguien saltó por encima sin pértiga ni trampolín.",
+      "title": "¿Cuántos centímetros más que la altura de una portería de fútbol saltó el cubano Javier Sotomayor en su récord mundial?",
+      "detail": "Fue en 1993 y nadie lo ha superado todavía. La altura de una portería se mide hasta el borde de abajo del travesaño. Piensa que alguien saltó eso sin pértiga ni trampolín.",
       "unit": "cm",
       "answer": 1,
       "math": "Sotomayor saltó 2,45 m. El travesaño está a 2,44 m del suelo. 245 − 244 = 1 cm.",
       "referenceExpression": "245 − 244",
-      "assumptions": "La medida oficial va hasta el borde inferior del travesaño, que tiene además unos 12 cm de grosor.",
+      "assumptions": "La medida oficial de la portería, 2,44 m, va hasta el borde de abajo del travesaño, que puede tener hasta 12 cm de grosor.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "Wikipedia · Javier Sotomayor",
-          "url": "https://en.wikipedia.org/wiki/Javier_Sotomayor",
-          "fact": "Tiene el récord mundial de salto de altura con 2,45 m, logrado en Salamanca en 1993."
+          "title": "Guinness World Records · Highest high jump (male)",
+          "url": "https://www.guinnessworldrecords.com/world-records/highest-high-jump-(male)",
+          "fact": "Javier Sotomayor saltó 2,45 m en Salamanca, España, y es el récord masculino."
         },
         {
           "title": "Wikipedia · Goal (sports)",
           "url": "https://en.wikipedia.org/wiki/Goal_(sports)",
           "fact": "El travesaño de una portería de fútbol está a 2,44 m del suelo."
+        },
+        {
+          "title": "Olympedia · Javier Sotomayor",
+          "url": "https://www.olympedia.org/athletes/66830",
+          "fact": "Sotomayor medía 193 cm."
         }
       ],
       "reasoning": {
         "heading": "La portería como medida",
         "steps": [
-          "Una portería mide 2,44 metros de alto. A un portero le cuesta llegar arriba con las manos y saltando.",
-          "Sotomayor medía 1,95 y pasó el cuerpo entero por encima de un listón situado medio metro más arriba que su cabeza.",
+          "Una portería mide 2,44 metros de alto. Un portero salta para tocar el travesaño con las manos; subir el cuerpo entero hasta ahí es otra cosa.",
+          "Sotomayor medía 1,93 y superó un listón situado medio metro más arriba que su cabeza.",
           "Saltó 2,45: un centímetro más que la portería. Es uno de los récords más viejos del atletismo."
         ]
       },
@@ -104,7 +119,7 @@
     {
       "id": "jornada-2027-01-09-3",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "dinero",
       "ambito": "latam",
       "tag": "Monedero comestible",
@@ -123,9 +138,9 @@
           "fact": "Hacen falta unos 400 granos secos para una libra de chocolate."
         },
         {
-          "title": "Wikipedia · History of chocolate",
-          "url": "https://en.wikipedia.org/wiki/History_of_chocolate",
-          "fact": "Los granos de cacao se usaban como moneda; con uno se compraba un tamal."
+          "title": "Smithsonian Magazine · A Brief History of Chocolate",
+          "url": "https://www.smithsonianmag.com/arts-culture/a-brief-history-of-chocolate-21860917/",
+          "fact": "Los granos de cacao servían de moneda y con uno se conseguía un tamal, según un documento azteca del siglo XVI."
         }
       ],
       "reasoning": {
@@ -133,7 +148,7 @@
         "steps": [
           "Los pueblos de Mesoamérica pagaban el mercado con cacao. Había hasta quien falsificaba granos rellenándolos de barro.",
           "Una libra de chocolate lleva unos 400 granos, así que cada gramo necesita casi uno.",
-          "100 gramos son 88 granos: 88 tamales. Hoy, con el precio de una tableta, no te llega ni para tres."
+          "100 gramos son 88 granos: 88 tamales. Con lo que hoy es un antojo, entonces invitabas a todo el barrio."
         ]
       },
       "calc": {
@@ -154,7 +169,7 @@
           },
           {
             "label": "Precio de un tamal",
-            "value": "1 grano",
+            "value": "÷ 1 grano",
             "source": 2
           }
         ],

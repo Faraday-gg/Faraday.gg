@@ -5,17 +5,17 @@
   "questions": [
     {
       "id": "archivo-2026-08-30-1",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "cuerpo",
       "tag": "Atraco a ciegas",
       "title": "Con el tiempo que pasas al año con los ojos cerrados por parpadear, ¿cuántas veces podrías ver La casa de papel entera?",
-      "detail": "Parpadeas 17 veces por minuto durante las 16 horas que estás despierto, y cada parpadeo te deja a oscuras 0,15 s. La serie: 41 capítulos de 50 minutos. Atraco perfecto: ni lo ves venir.",
+      "detail": "Parpadeas 17 veces por minuto durante las 16 horas que estás despierto, y cada parpadeo te deja a oscuras 0,15 s. La serie: 41 capítulos que suman unas 40 horas. Atraco perfecto: ni lo ves venir.",
       "unit": "veces",
-      "answer": 7.26439,
-      "math": "17 parpadeos × 60 min × 16 h = 16.320 al día; × 365 = 5.956.800 al año; × 0,15 s = 893.520 s ≈ 248,2 horas. La casa de papel tiene 41 episodios de unos 50 minutos: 2.050 min ≈ 34,2 horas. 248,2 ÷ 34,2 ≈ 7,26 veces.",
-      "referenceExpression": "17 × 60 × 16 × 365 × 0,15 ÷ (41 × 50 × 60)",
-      "assumptions": "Ritmo de 17 parpadeos por minuto, medido en laboratorio (ante una pantalla se parpadea menos), y 0,15 s por parpadeo, el extremo alto de 100-150 ms. Serie de 41 episodios de 50 minutos según la ficha de Wikipedia; Netflix la reeditó en 48 capítulos y algunos duran más.",
+      "answer": 6.225752508361204,
+      "math": "17 parpadeos × 60 min × 16 h = 16.320 al día; × 365 = 5.956.800 al año; × 0,15 s = 893.520 s ≈ 248,2 horas. Los 15 primeros capítulos suman 1.076 minutos y los otros 26, 1.316: 2.392 min ≈ 39,9 horas. 248,2 ÷ 39,9 ≈ 6,2 veces.",
+      "referenceExpression": "17 × 60 × 16 × 365 × 0,15 ÷ ((1076 + 1316) × 60)",
+      "assumptions": "Ritmo de 17 parpadeos por minuto, medido en laboratorio (ante una pantalla se parpadea menos), y 0,15 s por parpadeo, el extremo alto de 100-150 ms. Contamos los 41 capítulos originales: los 15 primeros, de Antena 3, duran más de una hora. Netflix los dividió en 22 más cortos.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
@@ -24,33 +24,72 @@
           "fact": "Los adultos parpadean unas 17 veces por minuto en laboratorio; cada parpadeo dura de media 100-150 ms."
         },
         {
-          "title": "Wikipedia · La casa de papel",
-          "url": "https://es.wikipedia.org/wiki/La_casa_de_papel",
-          "fact": "La serie tiene 41 episodios en 2 temporadas (5 partes), de unos 50 minutos de duración."
+          "title": "TMDB · La casa de papel, temporada 1",
+          "url": "https://www.themoviedb.org/tv/71446-la-casa-de-papel/season/1",
+          "fact": "Da la duración de los 15 capítulos de Antena 3, de 64 a 90 minutos. Sumados son 1.076 minutos."
+        },
+        {
+          "title": "TVmaze · La casa de papel, episodios",
+          "url": "https://api.tvmaze.com/shows/27436/episodes",
+          "fact": "Da la duración de los 26 capítulos hechos para Netflix, de 41 a 76 minutos. Sumados son 1.316 minutos."
         }
       ],
       "reasoning": {
         "heading": "Suma décimas de segundo hasta llenar un maratón de series",
         "steps": [
           "Un parpadeo no dura nada, pero das miles cada hora. Al año tienen que sumar bastantes horas a oscuras.",
-          "Unos 6 millones de parpadeos de 0,15 s son casi 900.000 s: unas 250 horas. Una serie larga dura unas 30 o 40 horas.",
-          "Salen 248 horas con los ojos cerrados, que dan para ver La casa de papel entera 7,26 veces. El Profesor lo habría planeado mejor."
+          "Unos 6 millones de parpadeos de 0,15 s son casi 900.000 s: unas 250 horas. Entre las 40 horas de la serie, unas 6 veces.",
+          "Salen 248 horas con los ojos cerrados, que dan para ver La casa de papel entera 6,2 veces. El Profesor lo habría planeado mejor."
         ]
+      },
+      "calc": {
+        "intro": "Sumamos el tiempo a oscuras de un año y lo dividimos entre lo que dura la serie.",
+        "rows": [
+          {
+            "label": "Parpadeos por minuto",
+            "value": "17",
+            "source": 1
+          },
+          {
+            "label": "Minutos despierto al día",
+            "value": "× 960",
+            "assumed": true
+          },
+          {
+            "label": "Días de un año",
+            "value": "× 365"
+          },
+          {
+            "label": "Tiempo a oscuras por parpadeo",
+            "value": "× 0,15 s",
+            "source": 1
+          },
+          {
+            "label": "De segundos a minutos",
+            "value": "÷ 60"
+          },
+          {
+            "label": "Los 41 capítulos (1.076 + 1.316)",
+            "value": "÷ 2.392 min",
+            "source": 2
+          }
+        ],
+        "result": "Veces que verías la serie"
       }
     },
     {
       "id": "archivo-2026-08-30-2",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "dinero",
       "tag": "Factura de bolsillo",
       "title": "¿Cuántos euros cuesta la electricidad para cargar un iPhone cada día durante un año?",
       "detail": "Cargas un iPhone 16 de cero a cien cada día del año. El cargador pierde un 20 % por el camino y pagas la luz al precio medio de los hogares españoles.",
       "unit": "euros",
-      "answer": 1.394242,
-      "math": "La batería del iPhone 16 guarda 13,84 Wh. Con un 20 % de pérdidas: 13,84 × 1,2 ≈ 16,6 Wh por carga. × 365 = 6.062 Wh ≈ 6,06 kWh al año. A 0,23 €/kWh: 6,06 × 0,23 ≈ 1,39 €.",
-      "referenceExpression": "13,84 × 1,2 × 365 × 0,23 ÷ 1000",
-      "assumptions": "Una carga completa al día y un 20 % de pérdidas en el cargador, una cifra redonda supuesta. Precio medio doméstico en España del segundo semestre de 2024 según Eurostat; la factura real depende de la tarifa.",
+      "answer": 1.660359888,
+      "math": "La batería del iPhone 16 guarda 13,84 Wh. Con un 20 % de pérdidas: 13,84 × 1,2 ≈ 16,6 Wh por carga. × 365 = 6.062 Wh ≈ 6,06 kWh al año. A 0,2739 €/kWh: 6,06 × 0,2739 ≈ 1,66 €.",
+      "referenceExpression": "13,84 × 1,2 × 365 × 0,2739 ÷ 1000",
+      "assumptions": "Una carga completa al día y un 20 % de pérdidas en el cargador, una cifra redonda supuesta. Precio medio de todos los hogares de España en el primer semestre de 2026 según Eurostat, con impuestos; la factura real depende de la tarifa.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
@@ -59,18 +98,47 @@
           "fact": "La batería del iPhone 16 es de 13,84 Wh (3.561 mAh)."
         },
         {
-          "title": "Idealista · Spain’s low electricity prices in 2025",
-          "url": "https://www.idealista.com/en/news/node/866969",
-          "fact": "Según Eurostat, el precio medio de la electricidad para los hogares en España en el segundo semestre de 2024 fue de unos 0,23 €/kWh."
+          "title": "Eurostat · Electricity prices for household consumers",
+          "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_204?format=JSON&geo=ES&currency=EUR&unit=KWH&tax=I_TAX&nrg_cons=TOT_KWH&lastTimePeriod=1",
+          "fact": "En el primer semestre de 2026, los hogares de España pagaron de media 0,2739 €/kWh, impuestos incluidos."
         }
       ],
       "reasoning": {
         "heading": "Una batería pequeña por un precio diminuto",
         "steps": [
           "El móvil parece un devorador de enchufes, pero su batería es pequeña: mucho menos que una bombilla encendida todo el día.",
-          "Unos 15 Wh al día son unos 5 o 6 kWh al año. A unos 20 céntimos el kWh, la cuenta no llega ni a un par de euros.",
-          "Sale 1,39 € al año: menos que un café. Lo caro del iPhone no es cargarlo."
+          "Unos 15 Wh al día son unos 5 o 6 kWh al año. A algo menos de 30 céntimos el kWh, la cuenta no llega ni a un par de euros.",
+          "Sale 1,66 € al año: más o menos lo que un café. Lo caro del iPhone no es cargarlo."
         ]
+      },
+      "calc": {
+        "intro": "Sumamos la energía de un año de cargas y la pagamos a precio de hogar.",
+        "rows": [
+          {
+            "label": "Batería del iPhone 16",
+            "value": "13,84 Wh",
+            "source": 1
+          },
+          {
+            "label": "Pérdidas del cargador, un 20 % más",
+            "value": "× 1,2",
+            "assumed": true
+          },
+          {
+            "label": "Una carga al día",
+            "value": "× 365"
+          },
+          {
+            "label": "De Wh a kWh",
+            "value": "÷ 1.000"
+          },
+          {
+            "label": "Precio de la luz",
+            "value": "× 0,2739 € por kWh",
+            "source": 2
+          }
+        ],
+        "result": "1,66 € al año"
       }
     },
     {

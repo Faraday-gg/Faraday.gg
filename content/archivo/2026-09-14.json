@@ -43,23 +43,23 @@
     },
     {
       "id": "archivo-2026-09-14-2",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "hogar",
       "tag": "Ducha olímpica",
       "title": "Duchándote ocho minutos cada día, ¿cuántos años tardarías en gastar el agua de una piscina olímpica?",
       "detail": "Una ducha diaria de 8 minutos a 10 litros por minuto, cantando en el baño, hasta vaciar una piscina olímpica. Sin saltarte un día, ni siquiera en vacaciones.",
       "unit": "años",
-      "answer": 85.616438,
+      "answer": 85.61643835616438,
       "math": "Una piscina olímpica nominal tiene 2.500 m³: 2.500.000 litros. Cada ducha gasta 8 × 10 = 80 litros, así que hacen falta 31.250 duchas. A una al día: 31.250 ÷ 365 ≈ 85,6 años.",
       "referenceExpression": "2500000 ÷ (8 × 10) ÷ 365",
-      "assumptions": "Caudal de 10 L/min, en la parte baja del rango de 8 a 15 L/min. Una ducha diaria, sin años bisiestos.",
+      "assumptions": "Caudal de 10 L/min, en la parte baja del rango de 8 a 15 L/min. Una ducha diaria, sin años bisiestos. Contamos una piscina de 2 m de profundidad; las de los Juegos tienen más agua.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
           "title": "Wikipedia · Olympic-size swimming pool",
           "url": "https://en.wikipedia.org/wiki/Olympic-size_swimming_pool",
-          "fact": "50 × 25 m con 2 m de profundidad mínima: 2.500 m³ (2,5 millones de litros) de volumen nominal."
+          "fact": "50 × 25 m con 2 m de profundidad: 2.500 m³ (2,5 millones de litros) de volumen nominal."
         },
         {
           "title": "Endesa · Cómo ahorrar en la ducha",
@@ -72,18 +72,42 @@
         "steps": [
           "Una ducha de ocho minutos gasta lo que medio bidón grande: unos 80 litros. Una piscina olímpica tiene millones de litros.",
           "2,5 millones entre 80 dan unas 30.000 duchas. A una por día, unos 80 o 90 años.",
-          "El cálculo exacto da 85,6 años: toda una vida de duchas. Con un caudal de 15 L/min te sobraría media vida: 57 años."
+          "El cálculo exacto da 85,6 años: toda una vida de duchas. Con un caudal de 15 L/min acabarías mucho antes: en 57 años."
         ]
+      },
+      "calc": {
+        "intro": "Contamos cuántas duchas caben en la piscina y las pasamos a años.",
+        "rows": [
+          {
+            "label": "Agua de la piscina",
+            "value": "2.500.000 L",
+            "source": 1
+          },
+          {
+            "label": "Minutos de ducha",
+            "value": "÷ 8"
+          },
+          {
+            "label": "Litros por minuto",
+            "value": "÷ 10",
+            "source": 2
+          },
+          {
+            "label": "Días de un año",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Años de duchas"
       }
     },
     {
       "id": "archivo-2026-09-14-3",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "historia",
       "tag": "Ida y vuelta al Pacífico",
       "title": "¿Cuántas travesías hizo el Galeón de Manila durante los años que funcionó la ruta?",
-      "detail": "La primera gran ruta comercial que unió Asia y América, sin GPS ni puerto de escala. Cuenta una travesía de ida y otra de vuelta cada año, sin naufragios ni años en blanco.",
+      "detail": "La primera gran ruta comercial que unió Asia y América, sin GPS y con poco más que Guam para estirar las piernas. Cuenta una travesía de ida y otra de vuelta cada año, sin naufragios ni años en blanco.",
       "unit": "travesías",
       "answer": 500,
       "math": "El servicio se inauguró en 1565, con el tornaviaje de Urdaneta, y el último barco zarpó de Acapulco en 1815: 250 años. A dos travesías por año, 250 × 2 = 500 travesías.",
@@ -94,7 +118,7 @@
         {
           "title": "Wikipedia · Galeón de Manila",
           "url": "https://es.wikipedia.org/wiki/Gale%C3%B3n_de_Manila",
-          "fact": "El servicio fue inaugurado en 1565 y el último barco zarpó de Acapulco en 1815."
+          "fact": "El servicio fue inaugurado en 1565 y el último barco zarpó de Acapulco en 1815. El viaje de Acapulco a Filipinas incluía una escala en Guam."
         }
       ],
       "reasoning": {
@@ -104,6 +128,31 @@
           "Si cada año sale un barco en cada sentido, 250 años dan unas 500 travesías. El orden de magnitud son cientos, no miles.",
           "Con 1565 y 1815 como inicio y fin, salen exactamente 500 travesías en el modelo. La cifra real fue irregular: algunos años salieron dos galeones y otros ninguno, y varios se hundieron."
         ]
+      },
+      "calc": {
+        "intro": "Restamos las dos fechas y contamos dos travesías por año.",
+        "rows": [
+          {
+            "label": "Último barco",
+            "value": "1815",
+            "source": 1
+          },
+          {
+            "label": "Inauguración de la ruta",
+            "value": "− 1565",
+            "source": 1
+          },
+          {
+            "label": "Años de servicio",
+            "value": "= 250 años"
+          },
+          {
+            "label": "Travesías por año, una de ida y otra de vuelta",
+            "value": "× 2",
+            "assumed": true
+          }
+        ],
+        "result": "500 travesías"
       }
     }
   ]

@@ -71,31 +71,65 @@
     {
       "id": "archivo-2026-11-08-3",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "transporte",
       "tag": "Tráfico aéreo",
-      "title": "El 24 de julio de 2019, uno de los días con más vuelos de la historia, ¿cuántos aviones llegó a haber en el aire a la vez?",
-      "detail": "Cuenta todo lo que vuela con transpondedor y aparece en el rastreador Flightradar24: aviones de pasajeros, de carga, privados y avionetas. Las gaviotas y los drones del vecino no cuentan.",
+      "title": "El 25 de julio de 2019, el día con más vuelos de aquel año, ¿cuántos aviones en el aire a la vez anunció Flightradar24?",
+      "detail": "Flightradar24 es un rastreador de vuelos en directo. Ese día publicó cuántos seguía en ese momento: aviones de pasajeros, de carga, privados y avionetas. Las gaviotas y los drones del vecino no cuentan.",
       "unit": "aviones",
       "answer": 20000,
-      "math": "Flightradar24 registró más de 225.000 vuelos el 24 de julio de 2019 y anunció que se podían seguir más de 20.000 vuelos al mismo tiempo. Respuesta: unos 20.000 aviones.",
+      "math": "El 25 de julio de 2019, Flightradar24 anunció que en ese momento se podían seguir más de 20.000 vuelos. Respuesta: unos 20.000 aviones.",
       "referenceExpression": "20000",
-      "assumptions": "Es el pico que mostraba el rastreador, no una media: de madrugada en Europa y América vuelan muchos menos. Flightradar24 solo ve los aviones con transpondedor y cobertura.",
+      "assumptions": "Es la cifra redonda que publicó el rastreador en un momento del día, no el máximo del día. Flightradar24 no ve todos los aviones: deja fuera, por ejemplo, muchos vuelos militares.",
       "confidence": "Dato documentado",
       "sources": [
         {
           "title": "Mental Floss · Wednesday was the busiest air travel day ever",
           "url": "https://www.mentalfloss.com/transportation/planes-airports/wednesday-was-busiest-air-travel-day-ever",
-          "fact": "Flightradar24 registró más de 225.000 vuelos el miércoles 24 de julio de 2019 y tuiteó que se podían seguir más de 20.000 vuelos en ese momento."
+          "fact": "El 25 de julio de 2019, Flightradar24 invitó a seguir más de 20.000 vuelos en ese momento. El día anterior había registrado más de 225.000."
+        },
+        {
+          "title": "Flightradar24 · Flightradar24’s 2019 by the numbers",
+          "url": "https://www.flightradar24.com/blog/inside-flightradar24/flightradar24s-2019-by-the-numbers/",
+          "fact": "El día con más vuelos de 2019 fue el 25 de julio, con 230.409."
         }
       ],
       "reasoning": {
         "heading": "Vuelos del día por horas en el aire",
         "steps": [
-          "Ese día se registraron más de 200.000 vuelos. Si cada uno dura de media un par de horas, el cielo nunca se vacía.",
-          "225.000 vuelos × 2 horas ÷ 24 horas ≈ 19.000 aviones en el aire a la vez, de media.",
-          "Flightradar24 llegó a mostrar más de 20.000 a la vez: el pico supera algo a la media porque los vuelos se concentran en las horas de día de Europa y América."
+          "Ese día se registraron unos 230.000 vuelos. Supongamos que cada uno dura de media un par de horas: el cielo nunca se vacía.",
+          "230.000 vuelos × 2 horas ÷ 24 horas ≈ 19.000 aviones en el aire a la vez, de media.",
+          "Flightradar24 anunció más de 20.000 en ese momento: la estimación se queda muy cerca."
         ]
+      },
+      "calc": {
+        "intro": "Una cuenta rápida se queda muy cerca de lo que publicó el rastreador.",
+        "rows": [
+          {
+            "label": "Vuelos de aquel día",
+            "value": "≈ 230.000",
+            "source": 2
+          },
+          {
+            "label": "Horas de vuelo de media",
+            "value": "× 2",
+            "assumed": true
+          },
+          {
+            "label": "Horas del día",
+            "value": "÷ 24"
+          },
+          {
+            "label": "Aviones a la vez, de media",
+            "value": "≈ 19.000"
+          },
+          {
+            "label": "Los que anunció Flightradar24",
+            "value": "20.000",
+            "source": 1
+          }
+        ],
+        "result": "Aviones a la vez"
       }
     }
   ]

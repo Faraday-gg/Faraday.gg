@@ -6,7 +6,7 @@
     {
       "id": "jornada-2027-02-15-1",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "historia",
       "ambito": "latam",
       "tag": "El puente de plata",
@@ -16,25 +16,25 @@
       "answer": 0.6184163778919854,
       "math": "60.000 toneladas de plata ocupan 5.720 m³. Repartidos en 9.249 km por 1 m: 0,6 mm.",
       "referenceExpression": "60000000 ÷ 10490 ÷ 9249000 × 1000",
-      "assumptions": "En línea recta y con toda la plata extraída, que es una estimación. Miles de personas murieron trabajando allí.",
+      "assumptions": "En línea recta y con toda la plata extraída hasta 1996, que es una estimación. Miles de personas murieron trabajando allí.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
           "title": "Wikipedia · Potosí",
           "url": "https://en.wikipedia.org/wiki/Potos%C3%AD",
-          "fact": "Se calcula que del Cerro Rico salieron unas 60.000 toneladas de plata."
+          "fact": "El Cerro Rico dio hasta 60.000 toneladas de plata hasta 1996."
         },
         {
-          "title": "Wikipedia · Silver",
-          "url": "https://en.wikipedia.org/wiki/Silver",
-          "fact": "La plata pesa unos 10.490 kg por metro cúbico."
+          "title": "PeriodicTable.com · Technical data for Silver",
+          "url": "https://periodictable.com/Elements/047/data.html",
+          "fact": "La densidad de la plata es de 10,49 g/cm³, es decir, 10.490 kg por metro cúbico."
         }
       ],
       "reasoning": {
         "heading": "Más papel que puente",
         "steps": [
           "60.000 toneladas parecen una barbaridad, pero la plata es muy pesada y ocupa poco: dos piscinas olímpicas.",
-          "De Potosí a Madrid hay más de 9.000 kilómetros: cada metro de puente se lleva solo 6 kilos.",
+          "De Potosí a Madrid hay más de 9.000 kilómetros: cada metro de puente se lleva solo 6 kilos y medio.",
           "El grosor sería de 0,6 milímetros, más fino que una tarjeta de crédito. La leyenda es cierta, pero mejor ir en avión."
         ]
       },
@@ -143,25 +143,25 @@
       }
     },
     {
-      "id": "jornada-2027-02-15-3",
+      "id": "jornada-2027-02-15-3-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "lugares",
       "ambito": "latam",
       "tag": "Buceo sin salida",
       "title": "Buceando a 2 km/h sin parar, ¿cuántos días tardarías en recorrer todos los túneles inundados de Sac Actun, en México?",
       "detail": "Está bajo la selva de Tulum, conecta más de 200 cenotes y es de las cuevas inundadas más largas del mundo. Lleva linterna. Y otra.",
       "unit": "días",
-      "answer": 7.886666666666667,
-      "math": "378,56 km a 2 km/h son 189 horas: 7,9 días.",
-      "referenceExpression": "378,56 ÷ 2 ÷ 24",
-      "assumptions": "Solo cuenta lo explorado hasta ahora, y cada año se descubre algo más. No hay tanque de aire que dure tanto.",
+      "answer": 7.907687500000001,
+      "math": "379,57 km a 2 km/h son 190 horas: 7,9 días.",
+      "referenceExpression": "379,569 ÷ 2 ÷ 24",
+      "assumptions": "Solo cuenta lo explorado según la última medida del registro, de diciembre de 2024, y cada año se descubre algo más. No hay tanque de aire que dure tanto.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Wikipedia · Sistema Sac Actun",
-          "url": "https://en.wikipedia.org/wiki/Sistema_Sac_Actun",
-          "fact": "Tiene 378,56 km de galerías bajo el agua exploradas."
+          "title": "Quintana Roo Speleological Survey · Long Underwater Caves",
+          "url": "https://qrss.caves.org/qrlong.htm",
+          "fact": "Sac Actun mide 379.569 metros, según el dato de diciembre de 2024. Es la segunda de la lista de cuevas inundadas de Quintana Roo."
         }
       ],
       "reasoning": {
@@ -177,7 +177,7 @@
         "rows": [
           {
             "label": "Túneles inundados",
-            "value": "378,56 km",
+            "value": "379,569 km",
             "source": 1
           },
           {

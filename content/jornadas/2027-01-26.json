@@ -4,33 +4,38 @@
   "theme": "Chocolate, abejas y autorretratos",
   "questions": [
     {
-      "id": "jornada-2027-01-26-1",
+      "id": "jornada-2027-01-26-1-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "comida",
       "ambito": "latam",
       "tag": "Emperador goloso",
-      "title": "Si el emperador azteca Moctezuma se bebía 60 tazas de chocolate al día, ¿cuántas bañeras llenaba en un año?",
+      "title": "Si el emperador azteca Moctezuma se bebía 50 tazas de chocolate al día, ¿cuántas bañeras llenaba en un año?",
       "detail": "Lo tomaba frío, con espuma, picante y en copa de oro. Tazas de 200 ml y bañeras de 150 litros.",
       "unit": "bañeras",
-      "answer": 29.2,
-      "math": "60 tazas × 0,2 litros son 12 litros al día. En un año, 4.380 litros: 29 bañeras.",
-      "referenceExpression": "60 × 0,2 × 365 ÷ 150",
-      "assumptions": "La cifra de 60 raciones viene de crónicas españolas y seguramente es exagerada. El tamaño de la taza es un supuesto.",
+      "answer": 24.333333333333332,
+      "math": "50 tazas × 0,2 litros son 10 litros al día. En un año, 3.650 litros: 24 bañeras.",
+      "referenceExpression": "50 × 0,2 × 365 ÷ 150",
+      "assumptions": "Las 50 tazas son una leyenda. El cronista Bernal Díaz contó que vio traer unos cincuenta jarros grandes en una comida, no que se los bebiera todos. El tamaño de la taza es un supuesto.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Wikipedia · Moctezuma II",
-          "url": "https://en.wikipedia.org/wiki/Moctezuma_II",
-          "fact": "Según se cuenta, tomaba no menos de 60 raciones de chocolate al día, servidas en copa de oro."
+          "title": "Bernal Díaz del Castillo · Verdadera historia de la conquista de la Nueva España",
+          "url": "https://www.gutenberg.org/ebooks/64945.txt.utf-8",
+          "fact": "Cuenta que en las comidas de Moctezuma vio traer unos cincuenta jarros grandes de cacao con espuma, y que de eso bebía."
+        },
+        {
+          "title": "History Collection · Details About the History of Chocolate",
+          "url": "https://historycollection.com/20-downright-bizarre-details-about-the-history-of-chocolate-that-we-love-to-sink-our-teeth-into/10",
+          "fact": "Según la leyenda, Moctezuma bebía 50 tazas de chocolate al día, en copa de oro."
         }
       ],
       "reasoning": {
-        "heading": "Doce litros de chocolate diarios",
+        "heading": "Diez litros de chocolate diarios",
         "steps": [
-          "60 tazas al día es una cada 16 minutos mientras estás despierto.",
-          "Son 12 litros diarios, una cubeta entera. En un año, más de 4.000 litros.",
-          "Llenaría 29 bañeras. Los cronistas quizá exageraban, o el emperador no dormía nunca."
+          "50 tazas al día es una cada 19 minutos mientras estás despierto.",
+          "Son 10 litros diarios, una cubeta entera. En un año, 3.650 litros.",
+          "Llenaría 24 bañeras. O la leyenda exagera, o el emperador no dormía nunca."
         ]
       },
       "calc": {
@@ -38,8 +43,8 @@
         "rows": [
           {
             "label": "Tazas al día",
-            "value": "60",
-            "source": 1
+            "value": "50",
+            "source": 2
           },
           {
             "label": "Una taza",
@@ -62,7 +67,7 @@
     {
       "id": "jornada-2027-01-26-2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "naturaleza",
       "ambito": "mundial",
       "tag": "Madre de familia numerosa",
@@ -84,7 +89,7 @@
       "reasoning": {
         "heading": "Más de uno por minuto",
         "steps": [
-          "Un día tiene 1.440 minutos y la reina pone unos 1.500 huevos: casi un huevo por minuto, sin dormir.",
+          "Un día tiene 1.440 minutos y la reina pone unos 1.500 huevos: algo más de un huevo por minuto, sin dormir.",
           "En 90 minutos serán algo más de noventa.",
           "Exactamente 94: más de cuatro equipos enteros en cada parte. Y al final del día ha puesto su propio peso en huevos."
         ]
@@ -110,33 +115,38 @@
       }
     },
     {
-      "id": "jornada-2027-01-26-3",
+      "id": "jornada-2027-01-26-3-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "cultura",
       "ambito": "latam",
       "tag": "El tema que mejor conozco",
       "title": "De cada 100 cuadros que pintó Frida Kahlo, ¿en cuántos salía ella misma?",
       "detail": "La artista mexicana pasó largas temporadas en cama, con un espejo colgado encima. «Me pinto a mí misma porque estoy sola», decía.",
       "unit": "cuadros",
-      "answer": 38.46153846153847,
-      "math": "55 autorretratos de 143 pinturas: 55 ÷ 143 = 38 de cada 100.",
-      "referenceExpression": "55 ÷ 143 × 100",
-      "assumptions": "Los recuentos varían un poco según el catálogo. Solo contamos pinturas, no dibujos ni el diario.",
+      "answer": 36.18421052631579,
+      "math": "55 autorretratos de 152 pinturas: 55 ÷ 152 = 36 de cada 100.",
+      "referenceExpression": "55 ÷ 152 × 100",
+      "assumptions": "Los recuentos varían un poco según el catálogo. El total es el del catálogo de Taschen de 2021 y los autorretratos los cuenta el Harry Ransom Center. No entran los dibujos ni el diario.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "Galerie · Essential facts about Frida Kahlo",
-          "url": "https://galeriemagazine.com/essential-facts-about-frida-kahlo/",
-          "fact": "Pintó 143 cuadros en tres décadas, 55 de ellos autorretratos."
+          "title": "Harry Ransom Center · Self-Portrait with Thorn Necklace and Hummingbird",
+          "url": "https://www.hrc.utexas.edu/frida-kahlo-self-portrait/",
+          "fact": "Frida Kahlo pintó 55 autorretratos a lo largo de su vida."
+        },
+        {
+          "title": "Taschen · Frida Kahlo. The Complete Paintings",
+          "url": "https://www.taschen.com/en/books/art/01189/frida-kahlo-the-complete-paintings",
+          "fact": "El libro reúne todas las pinturas de Kahlo: 152."
         }
       ],
       "reasoning": {
         "heading": "Mucho antes de las selfis",
         "steps": [
-          "Pintó 143 cuadros, no muchos para alguien tan famoso.",
-          "Un tercio de 143 serían 48. Los autorretratos son 55, así que la respuesta pasa de 33.",
-          "Son 38 de cada 100. Rembrandt también se pintaba mucho, pero no tenía un mono ni un colibrí."
+          "Pintó 152 cuadros, no muchos para alguien tan famoso.",
+          "Un tercio de 152 serían 51. Los autorretratos son 55, así que la respuesta pasa de 33.",
+          "Son 36 de cada 100. Rembrandt también se pintaba mucho, pero no tenía un mono ni un colibrí."
         ]
       },
       "calc": {
@@ -149,8 +159,8 @@
           },
           {
             "label": "Pinturas en total",
-            "value": "÷ 143",
-            "source": 1
+            "value": "÷ 152",
+            "source": 2
           },
           {
             "label": "De cada 100",

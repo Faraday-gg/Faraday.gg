@@ -7,7 +7,7 @@
       {
         "id": "piloto-v3-2026-11-09-1",
         "revision": 1,
-        "verifiedAt": "2026-11-17",
+        "verifiedAt": "2026-12-27",
         "category": "lugares",
         "tag": "Toalla en la plaza",
         "title": "¿Cuántas toallas de playa harían falta para cubrir la Plaza de España de Sevilla?",
@@ -16,13 +16,13 @@
         "answer": 33333.333333333336,
         "math": "La Plaza de España ocupa unos 50.000 m² en total. Cada toalla mide 1 × 1,5 m = 1,5 m². 50.000 ÷ 1,5 ≈ 33.333 toallas.",
         "referenceExpression": "50000 ÷ (1 × 1,5)",
-        "assumptions": "Tomamos los 50.000 m² del recinto completo que publica Turismo de Sevilla, con sus edificios. La toalla de 100 × 150 cm es la que fija el juego. Comparamos áreas sin contar recortes ni solapes.",
+        "assumptions": "Tomamos los 50.000 m² del recinto completo que publica Turismo de Sevilla, con sus edificios. La toalla de 100 × 150 cm es un supuesto. Comparamos áreas sin contar recortes ni solapes.",
         "confidence": "Dato aproximado + cálculo",
         "sources": [
           {
-            "title": "Turismo de Sevilla · La Plaza de España",
-            "url": "https://www.legacy.visitasevilla.es/historia/la-plaza-de-espana",
-            "fact": "La plaza, inaugurada en 1929, ocupa unos 50.000 m² de superficie total."
+            "title": "Turismo de Sevilla · Plaza de España",
+            "url": "https://visitasevilla.es/en/plaza-de-espana/",
+            "fact": "La plaza, diseñada para la Exposición Iberoamericana de 1929, tiene una superficie total de 50.000 m²."
           }
         ],
         "image": {
@@ -61,7 +61,7 @@
       {
         "id": "piloto-v2-2",
         "revision": 2,
-        "verifiedAt": "2026-11-17",
+        "verifiedAt": "2026-12-27",
         "category": "espacio",
         "tag": "Charcutería orbital",
         "title": "¿Cuántos jamones pesarían lo mismo que la Estación Espacial Internacional?",
@@ -75,7 +75,12 @@
           {
             "title": "NASA · ISS: cifras y dimensiones",
             "url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
-            "fact": "Masa de referencia: 419.725 kg; cambia con los vehículos acoplados."
+            "fact": "Masa de la estación: 419.725 kg."
+          },
+          {
+            "title": "NASA · International Space Station",
+            "url": "https://www.nasa.gov/reference/international-space-station/",
+            "fact": "Es el mayor objeto fabricado por el ser humano que ha orbitado la Tierra. Sus cifras varían porque las naves de carga llegan y se van con frecuencia."
           }
         ],
         "reasoning": {
@@ -88,7 +93,7 @@
         },
         "referenceExpression": "419725 ÷ 7",
         "calc": {
-          "intro": "La NASA publica la masa de la estación; el juego fija cuánto pesa el jamón.",
+          "intro": "La NASA publica la masa de la estación; el peso del jamón lo suponemos.",
           "rows": [
             {
               "label": "Masa de referencia de la estación",
@@ -178,23 +183,23 @@
     "questions": [
       {
         "id": "piloto-v3-2026-11-10-1",
-        "revision": 1,
-        "verifiedAt": "2026-11-10",
+        "revision": 2,
+        "verifiedAt": "2026-12-27",
         "category": "transporte",
         "tag": "Despegues por minuto",
         "title": "Mientras tardas un minuto en encontrar tu tarjeta de embarque, ¿cuántos pasajeros despegan en todo el mundo?",
-        "detail": "Reparte por igual entre todos los minutos de 2026 los pasajeros que la IATA prevé para este año. Cada vuelo que toma una persona cuenta como un pasajero, y nadie pierde el avión.",
+        "detail": "Reparte por igual entre todos los minutos de 2026 los pasajeros que la IATA prevé para ese año. Cada vuelo que toma una persona cuenta como un pasajero, y nadie pierde el avión.",
         "unit": "pasajeros/min",
-        "answer": 9893.455098934552,
-        "math": "La IATA prevé 5.200 millones de pasajeros en 2026. Un año de 365 días tiene 525.600 minutos. 5.200.000.000 ÷ 525.600 ≈ 9.893 pasajeros por minuto.",
-        "referenceExpression": "5200000000 ÷ (365 × 24 × 60)",
-        "assumptions": "Es la previsión de la IATA publicada en diciembre de 2025. Repartimos igual de día que de noche, aunque de madrugada despegan muchos menos.",
+        "answer": 9516.742770167428,
+        "math": "La IATA calcula 5.002 millones de pasajeros en 2026. Un año de 365 días tiene 525.600 minutos. 5.002.000.000 ÷ 525.600 ≈ 9.517 pasajeros por minuto.",
+        "referenceExpression": "5002000000 ÷ (365 × 24 × 60)",
+        "assumptions": "Es la estimación de la IATA publicada en diciembre de 2026; la cifra definitiva del año saldrá en 2027. Repartimos igual de día que de noche, aunque de madrugada despegan muchos menos.",
         "confidence": "Previsión oficial + cálculo",
         "sources": [
           {
-            "title": "IATA · Nota de prensa del 9 de diciembre de 2025",
-            "url": "https://www.iata.org/en/pressroom/2025-releases/2025-12-09-01/",
-            "fact": "Se espera que el número de pasajeros alcance los 5.200 millones en 2026, un 4,4 % más que en 2025."
+            "title": "IATA · Industry Statistics (diciembre de 2026)",
+            "url": "https://www.iata.org/en/iata-repository/pressroom/fact-sheets/industry-statistics/",
+            "fact": "La IATA estima 5.002 millones de pasajeros en 2026, contando uno por cada tramo de vuelo."
           }
         ],
         "reasoning": {
@@ -202,7 +207,7 @@
           "steps": [
             "En el mundo vuelan miles de millones de pasajeros al año; digamos 5.000 millones.",
             "Un año tiene unos 500.000 minutos (365 × 1.440). 5.000 millones ÷ 500.000 = 10.000 pasajeros por minuto.",
-            "Con la previsión de la IATA, 5.200 millones, y 525.600 minutos salen 9.893 pasajeros por minuto: unos 165 cada segundo mientras rebuscas en el bolso."
+            "Con la estimación de la IATA, 5.002 millones, y 525.600 minutos salen 9.517 pasajeros por minuto: unos 159 cada segundo mientras rebuscas en el bolso."
           ]
         },
         "calc": {
@@ -210,7 +215,8 @@
           "rows": [
             {
               "label": "Pasajeros al año",
-              "value": "5.200.000.000"
+              "value": "5.002.000.000",
+              "source": 1
             },
             {
               "label": "Minutos en un año",
@@ -678,21 +684,21 @@
       {
         "id": "piloto-v2-15",
         "revision": 2,
-        "verifiedAt": "2026-11-09",
+        "verifiedAt": "2026-12-27",
         "category": "cultura",
         "tag": "Gazpacho para todo el barrio",
         "title": "¿Cuántos litros de gazpacho permitirían preparar los tomates de la Tomatina de 2024?",
         "detail": "Modelo de receta: medio kilo de tomates por litro de gazpacho final. Imagina tomates aptos para cocinar y cero desperdicio; los de la fiesta no se destinan al consumo.",
         "unit": "litros",
         "answer": 240000,
-        "math": "La información de RTVE sobre esa edición cifra los tomates en 120.000 kg. A 0,5 kg por litro final: 240.000 litros de gazpacho.",
+        "math": "La noticia de ese día cifra los tomates en 120.000 kg. A 0,5 kg por litro final: 240.000 litros de gazpacho.",
         "assumptions": "Receta ideal elegida para el cálculo. No describe un aprovechamiento real de los tomates usados en la batalla.",
         "confidence": "Cifra de edición + modelo",
         "sources": [
           {
-            "title": "RTVE Noticias · Tomatina 2024, 28/08/2024",
-            "url": "https://www.youtube.com/watch?v=MgGoAlWaeu4",
-            "fact": "La información de la edición de 2024 recoge 120.000 kg de tomates."
+            "title": "Europa Press, en Valencia Plaza · La Tomatina vuelve a teñir de rojo Buñol en su 77 edición",
+            "url": "https://valenciaplaza.com/tomatina-vuelve-tenir-rojo-bunol-77-edicion",
+            "fact": "En la edición del 28 de agosto de 2024 se lanzaron más de 120.000 kg de tomate, que pagó la Diputación de Valencia."
           }
         ],
         "reasoning": {
@@ -709,11 +715,13 @@
           "rows": [
             {
               "label": "Tomates lanzados",
-              "value": "120.000 kg"
+              "value": "120.000 kg",
+              "source": 1
             },
             {
               "label": "Tomate por litro",
-              "value": "÷ 0,5 kg"
+              "value": "÷ 0,5 kg",
+              "assumed": true
             }
           ],
           "result": "Litros de gazpacho"
@@ -722,7 +730,7 @@
       {
         "id": "piloto-v3-2026-11-13-3",
         "revision": 1,
-        "verifiedAt": "2026-11-10",
+        "verifiedAt": "2026-12-27",
         "category": "comida",
         "tag": "Ronda mundial",
         "title": "¿Cuántas piscinas olímpicas llenaría la cerveza que se bebe en el mundo en un solo día?",
@@ -731,7 +739,7 @@
         "answer": 212.15300546448088,
         "math": "Kirin estima 194,12 millones de kilolitros de cerveza en 2024: 194.120 millones de litros. Entre 366 días salen unos 530 millones de litros diarios. Una piscina olímpica tiene 2,5 millones de litros. 530,4 ÷ 2,5 ≈ 212 piscinas.",
         "referenceExpression": "194120000 × 1000 ÷ 366 ÷ 2500000",
-        "assumptions": "Consumo repartido igual cada día, aunque en verano y en fin de semana se bebe más. Piscina con la profundidad mínima de 2 m.",
+        "assumptions": "Consumo repartido igual cada día, aunque en verano y en fin de semana se bebe más. Piscina con 2 m de fondo, la medida habitual para comparar volúmenes.",
         "confidence": "Dato documentado + cálculo",
         "sources": [
           {
@@ -742,7 +750,7 @@
           {
             "title": "Wikipedia · Olympic-size swimming pool",
             "url": "https://en.wikipedia.org/wiki/Olympic-size_swimming_pool",
-            "fact": "Mide 50 × 25 m con 2 m de profundidad mínima: 2.500.000 litros."
+            "fact": "Con 50 × 25 m y 2 m de fondo, una piscina olímpica contiene 2.500.000 litros."
           }
         ],
         "reasoning": {
@@ -786,7 +794,7 @@
       {
         "id": "piloto-v3-2026-11-14-1",
         "revision": 1,
-        "verifiedAt": "2026-11-10",
+        "verifiedAt": "2026-12-27",
         "category": "historia",
         "tag": "Biblioteca infinita",
         "title": "Leyendo un rollo por semana, ¿cuántos años tardarías en leer la Biblioteca de Alejandría que soñaba Ptolomeo II?",
@@ -807,7 +815,7 @@
         "reasoning": {
           "heading": "Rollos entre semanas",
           "steps": [
-            "La biblioteca más famosa de la Antigüedad no tenía miles, sino cientos de miles de rollos; digamos medio millón.",
+            "Nadie sabe cuántos rollos tuvo la biblioteca más famosa de la Antigüedad, pero la tradición habla de cientos de miles. Para un rey que soñaba a lo grande, digamos medio millón.",
             "Al año lees unos 50: 500.000 ÷ 50 = 10.000 años.",
             "Con 500.000 rollos y 52 semanas exactas salen 9.615 años. Si hubieras empezado cuando se fundó la biblioteca, hace unos 2.300 años, aún no habrías leído ni la cuarta parte."
           ]
@@ -816,8 +824,9 @@
           "intro": "Un rollo por semana son 52 al año.",
           "rows": [
             {
-              "label": "Rollos de la biblioteca",
-              "value": "500.000"
+              "label": "Rollos que quería reunir",
+              "value": "500.000",
+              "source": 1
             },
             {
               "label": "Rollos al año",
@@ -933,7 +942,7 @@
       {
         "id": "piloto-v2-20",
         "revision": 2,
-        "verifiedAt": "2026-11-09",
+        "verifiedAt": "2026-12-27",
         "category": "naturaleza",
         "tag": "El grifo que nadie cerró",
         "title": "¿Cuántos años tardaría un grifo en llenar todos los océanos de la Tierra?",
@@ -945,9 +954,9 @@
         "confidence": "Estimación científica + modelo",
         "sources": [
           {
-            "title": "NOAA · Where is all of Earth’s water?",
-            "url": "https://oceanservice.noaa.gov/facts/wherewater.html",
-            "fact": "Volumen oceánico de referencia: 1.335.000.000 km³."
+            "title": "NOAA · How much water is in the ocean?",
+            "url": "https://oceanservice.noaa.gov/facts/oceanwater.html",
+            "fact": "Estima que en los océanos hay 1.335.000.000 km³ de agua."
           }
         ],
         "reasoning": {
@@ -958,21 +967,23 @@
             "NOAA estima 1.335 millones de km³ de agua oceánica. Pasados a litros y divididos entre el caudal anual, resultan unos 253,995 billones de años. Esto solo compara volúmenes; no explica el origen de los océanos."
           ]
         },
-        "referenceExpression": "1335000000 × 10¹² ÷ (10 × 60 × 24 × 365)",
+        "referenceExpression": "1335000000 × 10^12 ÷ (10 × 60 × 24 × 365)",
         "calc": {
           "intro": "Los océanos tienen más de mil millones de km³; un grifo echa 10 litros por minuto.",
           "rows": [
             {
               "label": "Agua de los océanos",
-              "value": "1.335.000.000 km³"
+              "value": "1.335.000.000 km³",
+              "source": 1
             },
             {
               "label": "Litros en un km³",
-              "value": "× 10¹²"
+              "value": "× 1.000.000.000.000"
             },
             {
               "label": "Litros por minuto del grifo",
-              "value": "÷ 10"
+              "value": "÷ 10",
+              "assumed": true
             },
             {
               "label": "Minutos en un año",
@@ -1042,7 +1053,7 @@
       {
         "id": "piloto-v3-2026-11-15-3",
         "revision": 1,
-        "verifiedAt": "2026-11-10",
+        "verifiedAt": "2026-12-27",
         "category": "comida",
         "tag": "Piscina con cafeína",
         "title": "¿Cuántos espressos harían falta para llenar una piscina olímpica?",
@@ -1051,18 +1062,23 @@
         "answer": 100000000,
         "math": "Una piscina olímpica de 50 × 25 × 2 m contiene 2.500 m³, 2.500.000 litros. Un espresso italiano certificado tiene 25 ml (0,025 L). 2.500.000 ÷ 0,025 = 100 millones de espressos.",
         "referenceExpression": "50 × 25 × 2 × 1000 ÷ 0,025",
-        "assumptions": "Profundidad mínima de 2 m; con los 3 m recomendados harían falta 150 millones. El volumen del espresso admite ± 2,5 ml.",
+        "assumptions": "Piscina con 2 m de fondo, la medida habitual para comparar volúmenes. Con los 2,5 m que hoy se exigen en unos Juegos Olímpicos harían falta 125 millones. El volumen del espresso admite ± 2,5 ml.",
         "confidence": "Dato documentado + cálculo",
         "sources": [
           {
             "title": "Wikipedia · Olympic-size swimming pool",
             "url": "https://en.wikipedia.org/wiki/Olympic-size_swimming_pool",
-            "fact": "Mide 50 × 25 m con 2 m de profundidad mínima: 2.500.000 litros."
+            "fact": "Con 50 × 25 m y 2 m de fondo, una piscina olímpica contiene 2.500.000 litros."
           },
           {
             "title": "Wikipedia · Espresso",
             "url": "https://en.wikipedia.org/wiki/Espresso",
             "fact": "El Istituto Nazionale Espresso Italiano fija un volumen en taza de 25 ± 2,5 ml, crema incluida."
+          },
+          {
+            "title": "World Aquatics · Event Certification Swimming",
+            "url": "https://resources.fina.org/fina/document/2025/11/04/519bd3d7-d991-45ba-9efb-b624d2d5dc36/WA-Event-Certification-Swimming.pdf",
+            "fact": "Las piscinas de 50 m de los Juegos Olímpicos y los Mundiales deben tener al menos 2,5 m de fondo."
           }
         ],
         "reasoning": {

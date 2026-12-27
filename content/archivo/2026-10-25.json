@@ -5,23 +5,23 @@
   "questions": [
     {
       "id": "archivo-2026-10-25-1",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "hogar",
       "tag": "Torre de vajilla",
       "title": "Si apilaras todos los platos que fregarás en tu vida, ¿cuántos Burj Khalifa de alto mediría la torre?",
       "detail": "Desde los 12 años friegas cuatro platos al día (desayuno, comida, cena y el del postre que nadie confiesa) y los apilas en vez de guardarlos. Usa la esperanza de vida en España y platos de 2 cm de grosor. Lavavajillas no vale.",
       "unit": "Burj Khalifa",
-      "answer": 2.541222463768116,
-      "math": "La esperanza de vida al nacer en España fue de 84,01 años en 2024. Desde los 12: 72,01 × 365,25 × 4 ≈ 105.207 platos. 105.207 × 0,02 m ≈ 2.104 m. 2.104 ÷ 828 ≈ 2,54 Burj Khalifa.",
-      "referenceExpression": "(84,01 − 12) × 365,25 × 4 × 0,02 ÷ 828",
+      "answer": 2.5426340579710143,
+      "math": "La esperanza de vida al nacer en España fue de 84,05 años en 2025. Desde los 12: 72,05 × 365,25 × 4 ≈ 105.265 platos. 105.265 × 0,02 m ≈ 2.105 m. 2.105 ÷ 828 ≈ 2,54 Burj Khalifa.",
+      "referenceExpression": "(84,05 − 12) × 365,25 × 4 × 0,02 ÷ 828",
       "assumptions": "Cuatro platos al día todos los días desde los 12 años hasta la esperanza de vida media. Platos de 2 cm de grosor apilados sin hueco. Burj Khalifa con su altura arquitectónica de 828 m.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "INE · Movimiento natural de la población 2024",
-          "url": "https://www.ine.es/dyngs/Prensa/es/MNP2024.htm",
-          "fact": "La esperanza de vida al nacimiento se situó en 84,01 años en 2024."
+          "title": "INE · Movimiento Natural de la Población e Indicadores Demográficos Básicos 2025",
+          "url": "https://ine.es/dyngs/Prensa/MNP2025.htm",
+          "fact": "La esperanza de vida al nacimiento se situó en 84,05 años en 2025."
         },
         {
           "title": "Wikipedia · Burj Khalifa",
@@ -34,23 +34,53 @@
         "steps": [
           "Cuatro platos al día durante unos 70 años son unos 100.000 platos.",
           "100.000 platos de 2 cm hacen una pila de 2 km. El Burj Khalifa mide algo menos de 1 km: salen dos o tres.",
-          "Con 84,01 años de esperanza de vida salen 105.207 platos, 2.104 m y 2,54 Burj Khalifa. Con platos hondos, más gruesos, la torre crecería."
+          "Con 84,05 años de esperanza de vida salen 105.265 platos, 2.105 m y 2,54 Burj Khalifa. Con platos hondos, más gruesos, la torre crecería."
         ]
+      },
+      "calc": {
+        "intro": "Contamos los platos de toda una vida y medimos la pila en rascacielos.",
+        "rows": [
+          {
+            "label": "Años fregando, de los 12 a los 84,05",
+            "value": "72,05 años",
+            "source": 1
+          },
+          {
+            "label": "Días al año",
+            "value": "× 365,25"
+          },
+          {
+            "label": "Platos al día",
+            "value": "× 4",
+            "assumed": true
+          },
+          {
+            "label": "Grosor de cada plato",
+            "value": "× 0,02 m",
+            "assumed": true
+          },
+          {
+            "label": "Altura del Burj Khalifa",
+            "value": "÷ 828 m",
+            "source": 2
+          }
+        ],
+        "result": "Burj Khalifa"
       }
     },
     {
       "id": "archivo-2026-10-25-2",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "espacio",
       "tag": "Sistema solar de bolsillo",
       "title": "Si el Sol fuera una naranja de 8 cm, ¿a cuántos km estaría Próxima Centauri?",
       "detail": "Encogemos el universo hasta que el Sol cabe en el frutero. La estrella más cercana sería otra fruta... en algún sitio.",
       "unit": "km",
       "answer": 2285.714285714286,
-      "math": "El Sol mide unos 1,4 millones de km de diámetro (NASA) y Próxima Centauri está a unos 4,22 años luz, unos 40 billones de km (Wikipedia). Escala: 0,08 m ÷ 1.400.000.000 m. 40.000.000.000.000 km × 0,08 ÷ 1.400.000.000 ≈ 2.286 km.",
+      "math": "El Sol mide unos 1,4 millones de km de diámetro (NASA) y Próxima Centauri está a unos 4,25 años luz, unos 40 billones de km (NASA). Escala: 0,08 m ÷ 1.400.000.000 m. 40.000.000.000.000 km × 0,08 ÷ 1.400.000.000 ≈ 2.286 km.",
       "referenceExpression": "40000000000000 × 0,08 ÷ 1400000000",
-      "assumptions": "Diámetro solar y distancia redondeados. Con la distancia más precisa (4,22 años luz) el resultado apenas cambia unas decenas de km.",
+      "assumptions": "Diámetro solar y distancia redondeados. Con los 40,208 billones de km que da la NASA saldrían unos 2.298 km, casi lo mismo.",
       "confidence": "Dato documentado + modelo de escala",
       "sources": [
         {
@@ -59,9 +89,9 @@
           "fact": "El diámetro del Sol es de unos 1,4 millones de kilómetros."
         },
         {
-          "title": "Wikipedia · Próxima Centauri",
-          "url": "https://es.wikipedia.org/wiki/Próxima_Centauri",
-          "fact": "Está a 4,22 años luz, unos 40.000.000.000.000 km."
+          "title": "NASA Goddard · The Nearest Neighbor Star",
+          "url": "https://imagine.gsfc.nasa.gov/features/cosmic/nearest_star_info.html",
+          "fact": "Próxima Centauri está a 4,25 años luz, unos 40.208.000.000.000 km."
         }
       ],
       "reasoning": {
@@ -71,6 +101,27 @@
           "La escala es 8 cm por cada 1,4 millones de km: 1 cm equivale a 175.000 km. 40 billones de km entre 175.000 km por cm son 230 millones de cm, unos 2.300 km.",
           "Salen 2.286 km: con el Sol-naranja en Madrid, Próxima estaría en otro país. Y entre ambas, casi nada."
         ]
+      },
+      "calc": {
+        "intro": "Encogemos la distancia en la misma proporción que el Sol.",
+        "rows": [
+          {
+            "label": "Distancia real, redondeada",
+            "value": "40.000.000.000.000 km",
+            "source": 2
+          },
+          {
+            "label": "Diámetro de la naranja",
+            "value": "× 0,08 m",
+            "assumed": true
+          },
+          {
+            "label": "Diámetro real del Sol",
+            "value": "÷ 1.400.000.000 m",
+            "source": 1
+          }
+        ],
+        "result": "Kilómetros hasta Próxima Centauri"
       }
     },
     {

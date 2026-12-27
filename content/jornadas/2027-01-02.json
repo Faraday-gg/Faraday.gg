@@ -108,25 +108,30 @@
       }
     },
     {
-      "id": "jornada-2027-01-02-3",
+      "id": "jornada-2027-01-02-3-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "cultura",
       "ambito": "mundial",
       "tag": "Mirando al suelo",
       "title": "Parándote cinco segundos en cada estrella, ¿cuántas horas tardarías en leer entero el Paseo de la Fama de Hollywood?",
       "detail": "Hay cantantes, actrices, presentadores y hasta Godzilla y Mickey Mouse. Las selfis no cuentan.",
       "unit": "horas",
-      "answer": 3.888888888888889,
-      "math": "Unas 2.800 estrellas × 5 segundos son 14.000 segundos: 3,9 horas.",
-      "referenceExpression": "2800 × 5 ÷ 3600",
-      "assumptions": "La cifra de estrellas crece unas dos docenas al año. Los cinco segundos incluyen dar el paso hasta la siguiente.",
+      "answer": 3.9805555555555556,
+      "math": "2.866 estrellas × 5 segundos son 14.330 segundos: casi 4 horas.",
+      "referenceExpression": "2866 × 5 ÷ 3600",
+      "assumptions": "Estrellas a 15 de diciembre de 2026; cada año se añaden unas 30. Los cinco segundos incluyen dar el paso hasta la siguiente.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Wikipedia · Hollywood Walk of Fame",
-          "url": "https://en.wikipedia.org/wiki/Hollywood_Walk_of_Fame",
-          "fact": "El paseo tiene más de 2.800 estrellas repartidas en las aceras de Hollywood Boulevard y Vine Street."
+          "title": "Latin Times · Robert Downey Jr. Finally Gets His Own Walk of Fame Star",
+          "url": "https://www.latintimes.com/robert-downey-jr-hollywood-walk-fame-star-602835",
+          "fact": "Robert Downey Jr. recibió la estrella número 2.866 del paseo el 15 de diciembre de 2026."
+        },
+        {
+          "title": "NBC Los Angeles · Who will be on Hollywood Walk of Fame in 2027?",
+          "url": "https://www.nbclosangeles.com/news/local/who-will-be-on-hollywood-walk-of-fame-in-2027/3921063/",
+          "fact": "La promoción de 2027 suma 32 nombres al paseo."
         }
       ],
       "image": {
@@ -142,7 +147,7 @@
         "steps": [
           "A 5 segundos por estrella, un minuto da para 12 nombres y una hora para 720.",
           "Con más de 2.000 estrellas harán falta varias horas.",
-          "2.800 entre 720 son 3,9 horas: lo que dura una película larga con su segunda parte, y con dolor de cuello."
+          "2.866 entre 720 son casi 4 horas: lo que dura una película larga con su segunda parte, y con dolor de cuello."
         ]
       },
       "calc": {
@@ -150,7 +155,7 @@
         "rows": [
           {
             "label": "Estrellas del paseo",
-            "value": "2.800",
+            "value": "2.866",
             "source": 1
           },
           {

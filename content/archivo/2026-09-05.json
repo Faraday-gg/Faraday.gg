@@ -6,7 +6,7 @@
     {
       "id": "archivo-2026-09-05-1",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "transporte",
       "tag": "Bala contra baba",
       "title": "¿Cuántas veces más rápido que un caracol va un tren bala japonés?",
@@ -15,18 +15,23 @@
       "answer": 37037.037037,
       "math": "El Shinkansen circula hasta a 320 km/h. Un caracol de competición va a 2,4 mm/s = 8,64 m/h = 0,00864 km/h. 320 ÷ 0,00864 ≈ 37.037 veces.",
       "referenceExpression": "320 ÷ (2,4 × 3,6 ÷ 1000)",
-      "assumptions": "Velocidad máxima comercial de los E5 en el Tōhoku Shinkansen y la mejor velocidad registrada en carreras de caracoles (Cornu aspersum). Un caracol paseando va bastante más lento.",
+      "assumptions": "Velocidad máxima comercial de los E5 en el Tōhoku Shinkansen. El récord de carreras de caracoles son 33 cm en 1995, y las fuentes no coinciden en el tiempo: 2 min 20 s (2,36 mm/s) o 2 min (2,75 mm/s, unas 32.300 veces). Un caracol paseando va bastante más lento.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Wikipedia · Shinkansen",
-          "url": "https://en.wikipedia.org/wiki/Shinkansen",
-          "fact": "Desde 2014 los Shinkansen circulan regularmente a hasta 320 km/h en el Tōhoku Shinkansen."
+          "title": "JR East · Tohoku Shinkansen",
+          "url": "https://www.jreast.co.jp/multi/en/routemaps/tohokushinkansen.html",
+          "fact": "Los trenes de la serie E5 circulan a 320 km/h desde el 16 de marzo de 2013."
         },
         {
-          "title": "Wikipedia · Cornu aspersum",
-          "url": "https://en.wikipedia.org/wiki/Cornu_aspersum",
-          "fact": "En competiciones de caracoles solo se han alcanzado velocidades de 2,4 mm/s."
+          "title": "National Geographic · Snails Race for Glory, Lettuce",
+          "url": "https://nationalgeographic.com/travel/article/130719-snail-races-escargot-world-championship-england",
+          "fact": "El caracol Archie fijó en 1995 el récord mundial en 2 minutos y 20 segundos sobre un recorrido de 33 cm: unos 2,4 mm/s."
+        },
+        {
+          "title": "Guinness World Records · Fastest snail racing",
+          "url": "https://www.guinnessworldrecords.com/world-records/70393-fastest-snail-racing",
+          "fact": "Da para la misma carrera de Archie, de 33 cm, un tiempo de 2 minutos: 2,75 mm/s."
         }
       ],
       "reasoning": {
@@ -36,27 +41,61 @@
           "Un caracol rápido hace unos pocos metros por hora, unos 0,01 km/h. 320 entre 0,01 da unas 30.000 veces.",
           "Salen 37.037 veces: lo que el tren recorre en un segundo, el caracol lo hace en más de 10 horas."
         ]
+      },
+      "calc": {
+        "intro": "La velocidad del tren, entre la del caracol, las dos en milímetros por segundo.",
+        "rows": [
+          {
+            "label": "Velocidad del Shinkansen",
+            "value": "320 km/h",
+            "source": 1
+          },
+          {
+            "label": "Milímetros de un kilómetro",
+            "value": "× 1.000.000"
+          },
+          {
+            "label": "Segundos de una hora",
+            "value": "÷ 3.600"
+          },
+          {
+            "label": "Velocidad del caracol de carreras",
+            "value": "÷ 2,4 mm/s",
+            "source": 2
+          }
+        ],
+        "result": "Veces más rápido"
       }
     },
     {
       "id": "archivo-2026-09-05-2",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "arquitectura",
       "tag": "Puente con bisagra",
       "title": "¿Cuántas veces al año se levanta el Tower Bridge de Londres para dejar pasar barcos?",
-      "detail": "El Tower Bridge de Londres levanta sus dos hojas para dejar pasar barcos altos por el Támesis. Contamos las aperturas de un año normal; los autobuses rojos esperan.",
+      "detail": "El Tower Bridge de Londres levanta sus dos hojas para dejar pasar barcos altos por el Támesis. Contamos todas las aperturas de un año, de abril de 2025 a marzo de 2026; los autobuses rojos esperan.",
       "unit": "aperturas",
-      "answer": 500,
-      "math": "Según la propia web del puente, el Tower Bridge se levanta unas 500 veces al año. Son 500 ÷ 365 ≈ 1,4 aperturas al día.",
-      "referenceExpression": "500",
-      "assumptions": "Cifra aproximada que da el puente; varía cada año según el tráfico de barcos y las obras de mantenimiento.",
+      "answer": 525,
+      "math": "Según el informe anual de la fundación que gestiona el puente, de abril de 2025 a marzo de 2026 se levantó 525 veces. Son 525 ÷ 365 ≈ 1,4 aperturas al día.",
+      "referenceExpression": "525",
+      "assumptions": "Es el recuento oficial del año fiscal 2025-2026. Cambia cada año según el tráfico de barcos: en el anterior fueron 570. Una página de la web del puente habla de unas 850, muy por encima de los dos recuentos.",
       "confidence": "Dato documentado",
       "sources": [
         {
-          "title": "Tower Bridge · Bridge lift times",
-          "url": "https://www.towerbridge.org.uk/lift-times",
-          "fact": "El Tower Bridge se levanta unas 500 veces al año."
+          "title": "City Bridge Foundation · Informe anual 2025-2026",
+          "url": "https://citybridgefoundation.org.uk/assets/documents/CBF-Annual-Report-2025-2026-lores.pdf",
+          "fact": "El Tower Bridge se levantó 525 veces en el año fiscal 2025-2026, que acabó el 31 de marzo de 2026."
+        },
+        {
+          "title": "City of London · Informe anual 2024-2025 de City Bridge Foundation",
+          "url": "https://democracy.cityoflondon.gov.uk/documents/g25158/Public%20reports%20pack%2015th-Jan-2026%2013.00%20Court%20of%20Common%20Council.pdf?T=10",
+          "fact": "En el año fiscal 2024-2025 el puente se levantó 570 veces para dejar pasar barcos."
+        },
+        {
+          "title": "Tower Bridge · About Tower Bridge",
+          "url": "https://www.towerbridge.org.uk/about-us",
+          "fact": "Otra página de la web oficial dice que el puente se levanta unas 850 veces al año."
         }
       ],
       "reasoning": {
@@ -64,8 +103,23 @@
         "steps": [
           "El puente es una de las imágenes de Londres, y cerrarlo al tráfico es un engorro: no se abrirá cada hora.",
           "Si se abre una o dos veces al día, salen entre 365 y 730 aperturas al año.",
-          "Son unas 500: algo más de una al día. Si ves subir las hojas, apunta la hora: lo publican con antelación."
+          "El recuento oficial de 2025-2026 da 525: algo más de una al día. Si te pilla con las hojas arriba, toca esperar."
         ]
+      },
+      "calc": {
+        "intro": "El puente publica el recuento del año y no hace falta más cuenta.",
+        "rows": [
+          {
+            "label": "Aperturas de abril de 2025 a marzo de 2026",
+            "value": "525",
+            "source": 1
+          },
+          {
+            "label": "Años contados",
+            "value": "× 1"
+          }
+        ],
+        "result": "Aperturas"
       }
     },
     {

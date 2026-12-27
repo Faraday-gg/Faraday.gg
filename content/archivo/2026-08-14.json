@@ -55,37 +55,57 @@
     },
     {
       "id": "archivo-2026-08-14-2",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "dinero",
       "tag": "Deseos con suelto",
       "title": "¿Cuántas monedas lanzan los turistas a la Fontana di Trevi cada día?",
       "detail": "Supón que todo el dinero que acaba en el agua son monedas de 50 céntimos. Una moneda, un deseo; dos, volver a Roma con pareja.",
       "unit": "monedas",
-      "answer": 7671.232876712329,
-      "math": "En 2016 se arrojaron a la fuente unos 1,4 millones de euros. Entre 365 días son unos 3.836 € diarios; a 0,50 € por moneda, unas 7.671 monedas al día.",
-      "referenceExpression": "1400000 ÷ 365 ÷ 0,5",
-      "assumptions": "Moneda media de 50 céntimos y reparto uniforme en el año. En la fuente caen monedas de todos los valores y países; la recaudación cambia de un año a otro.",
+      "answer": 10191.780821917808,
+      "math": "En 2025 se recogieron en la fuente unos 1,86 millones de euros. Entre 365 días son unos 5.096 € diarios; a 0,50 € por moneda, unas 10.192 monedas al día.",
+      "referenceExpression": "1860000 ÷ 365 ÷ 0,5",
+      "assumptions": "Moneda media de 50 céntimos, que es un supuesto, y reparto uniforme en el año. En la fuente caen monedas de todos los valores y países. La recaudación es la de 2025 y cambia de un año a otro.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Wikipedia · Trevi Fountain",
-          "url": "https://en.wikipedia.org/wiki/Trevi_Fountain",
-          "fact": "En 2016 se arrojaron a la fuente unos 1,4 millones de euros; se estima que caen unos 3.000 € al día."
+          "title": "Affaritaliani · Ecco dove finiscono le monetine della fontana di Trevi",
+          "url": "https://www.affaritaliani.it/roma/ecco-dove-finiscono-le-monetine-della-fondana-di-trevi-sfameranno-i-poveri-fino-al-2029.html",
+          "fact": "Según el informe de Cáritas de junio de 2026, en la fuente cayeron 1,86 millones de euros en 2025 y algo más de 1,93 millones en 2024."
         },
         {
-          "title": "QuiFinanza · Cosa succede alle monete della Fontana di Trevi?",
-          "url": "https://quifinanza.it/attualita/monete-fontana-di-trevi/799034/",
-          "fact": "En 2022 Cáritas financió proyectos con 1,4 millones de euros procedentes de las monedas de la fuente."
+          "title": "LRT · Miliony z Fontanny di Trevi trafiają do potrzebujących",
+          "url": "https://www.lrt.lt/pl/wiadomosci/1261/2985068/miliony-z-fontanny-di-trevi-trafiaja-do-potrzebujacych",
+          "fact": "El dinero de la fuente entregado a Cáritas de Roma fue de 1,86 millones de euros en 2025."
         }
       ],
       "reasoning": {
         "heading": "De euros al año a monedas al día",
         "steps": [
-          "La fuente recauda del orden de un millón de euros al año. Repartido en 365 días, son unos pocos miles de euros diarios.",
-          "Si cada día caen unos 4.000 € y la moneda media vale 50 céntimos, serían 8.000 monedas.",
-          "Con 1,4 millones al año salen 7.671 monedas diarias. Si la mayoría fueran de 10 céntimos, la cifra se multiplicaría por cinco: el valor de la moneda manda."
+          "La fuente recauda casi dos millones de euros al año. Repartidos en 365 días, son unos 5.000 € diarios.",
+          "Si la moneda media vale 50 céntimos, cada euro son dos monedas: unas 10.000 al día.",
+          "Con 1,86 millones al año salen 10.192 monedas diarias. Si todas fueran de 10 céntimos, la cifra se multiplicaría por cinco: el valor de la moneda manda."
         ]
+      },
+      "calc": {
+        "intro": "Repartimos lo recogido en un año entre los días y lo pasamos a monedas.",
+        "rows": [
+          {
+            "label": "Dinero recogido en 2025",
+            "value": "1.860.000 €",
+            "source": 1
+          },
+          {
+            "label": "Días del año",
+            "value": "÷ 365"
+          },
+          {
+            "label": "Valor medio de una moneda",
+            "value": "÷ 0,50 €",
+            "assumed": true
+          }
+        ],
+        "result": "10.192 monedas al día"
       }
     },
     {

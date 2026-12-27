@@ -6,22 +6,22 @@
     {
       "id": "archivo-2026-10-19-1",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "naturaleza",
       "tag": "Buen saque",
       "title": "¿Cuántas toneladas de comida come un elefante africano a lo largo de su vida?",
-      "detail": "Un elefante glotón que come cada día lo máximo de su ración, 150 kg de hierba, ramas y corteza, y vive 50 años. Sin postre.",
+      "detail": "Un elefante glotón que come cada día 150 kg de hierba, ramas y corteza, la parte alta de la ración habitual, y vive 50 años. Sin postre.",
       "unit": "toneladas",
       "answer": 2739.375,
       "math": "Un elefante en libertad come entre 74 y 150 kg al día, y los africanos rara vez pasan de 50 años (Elephant Managers Association). 150 × 365,25 × 50 = 2.739.375 kg ≈ 2.739 toneladas.",
       "referenceExpression": "150 × 365,25 × 50 ÷ 1000",
-      "assumptions": "Ración máxima todos los días desde el nacimiento, aunque una cría come mucho menos. Con la ración mínima (74 kg) saldría la mitad.",
+      "assumptions": "Ración alta todos los días desde el nacimiento, aunque una cría come mucho menos y un macho adulto grande puede comer el doble. Con la ración baja (74 kg) saldría la mitad.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
           "title": "Elephant Managers Association · Preguntas frecuentes sobre elefantes",
           "url": "https://elephantmanagers.com/Elephants",
-          "fact": "Los elefantes en libertad necesitan unos 74 a 150 kg de comida al día; los africanos rara vez llegan a los 50 años."
+          "fact": "Los elefantes en libertad necesitan unos 74 a 150 kg de comida al día, y un macho adulto grande puede comer el doble; los africanos rara vez llegan a los 50 años."
         }
       ],
       "reasoning": {
@@ -29,14 +29,38 @@
         "steps": [
           "Un elefante come como una cuadrilla entera: hablamos de cien kilos y pico al día. A lo largo de toda una vida, la cifra tiene que ser de miles de toneladas.",
           "Con 150 kg diarios son unas 55 toneladas al año. Por 50 años, unas 2.700 toneladas.",
-          "El cálculo exacto da 2.739 toneladas. Es un techo: las crías comen menos y muchos días el elefante se queda por debajo del máximo."
+          "El cálculo exacto da 2.739 toneladas. Es una cuenta redonda: las crías comen mucho menos y un macho adulto grande puede comer el doble."
         ]
+      },
+      "calc": {
+        "intro": "Multiplicamos la ración diaria por los días de vida y pasamos a toneladas.",
+        "rows": [
+          {
+            "label": "Comida al día",
+            "value": "150 kg",
+            "source": 1
+          },
+          {
+            "label": "Días de un año",
+            "value": "× 365,25"
+          },
+          {
+            "label": "Años de vida",
+            "value": "× 50",
+            "assumed": true
+          },
+          {
+            "label": "Kilos de una tonelada",
+            "value": "÷ 1.000"
+          }
+        ],
+        "result": "Toneladas de comida"
       }
     },
     {
       "id": "archivo-2026-10-19-2",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "deportes",
       "tag": "Culo inquieto",
       "title": "Probando un asiento distinto cada minuto, sin dormir, ¿cuántos días tardarías en sentarte en todos los del Camp Nou?",
@@ -57,16 +81,31 @@
       "reasoning": {
         "heading": "Asientos entre minutos del día",
         "steps": [
-          "El Camp Nou es el estadio más grande de Europa: unas 100.000 localidades. Un día tiene 1.440 minutos.",
+          "Cuando acaben las obras, el Camp Nou será el estadio más grande de Europa: unas 100.000 localidades. Un día tiene 1.440 minutos.",
           "100.000 entre 1.440 dan unos 70 días. Más de dos meses sin dormir: el orden es de decenas de días.",
           "Con las 104.000 localidades previstas salen 72,2 días. Con el aforo de marzo de 2026, unos 62.000, bastarían 43 días."
         ]
+      },
+      "calc": {
+        "intro": "Un asiento por minuto: dividimos los asientos entre los minutos de un día.",
+        "rows": [
+          {
+            "label": "Aforo previsto al acabar las obras",
+            "value": "104.000",
+            "source": 1
+          },
+          {
+            "label": "Minutos de un día",
+            "value": "÷ 1.440"
+          }
+        ],
+        "result": "Días"
       }
     },
     {
       "id": "archivo-2026-10-19-3",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "comida",
       "tag": "Bote de feria",
       "title": "¿Cuántos M&M's caben en una botella de agua de 1,5 litros?",
@@ -79,7 +118,7 @@
       "confidence": "Dato científico + modelo",
       "sources": [
         {
-          "title": "Donev et al., «Improving the Density of Jammed Disordered Packings Using Ellipsoids», Science 2004 (versión de la autora en NYU)",
+          "title": "Donev et al. · Improving the Density of Jammed Disordered Packings Using Ellipsoids (Science, 2004, versión del autor en NYU)",
           "url": "https://math.nyu.edu/inmemoriam/donev/Packing/JammedMM.pdf",
           "fact": "Los M&M's normales miden 1,34 × 0,693 cm de ejes y al echarlos al azar ocupan un 68,5 % ± 1 % del volumen."
         }
@@ -87,10 +126,30 @@
       "reasoning": {
         "heading": "Volumen útil entre volumen de un caramelo",
         "steps": [
-          "Un M&M ocupa menos que un garbanzo: algo más de medio centímetro cúbico. La botella tiene 1.500 cm³.",
+          "Un M&M ocupa más que un garbanzo seco: algo más de medio centímetro cúbico. La botella tiene 1.500 cm³.",
           "Si llenaran la botella sin huecos cabrían unos 2.300; con los huecos entre caramelos, algo más de la mitad o dos tercios. El orden es de un millar y pico.",
           "Con 0,65 cm³ por caramelo y el 68,5 % de llenado medido con M&M's reales salen unos 1.577. Las esferas dejan más hueco: si fueran bolitas, cabrían menos."
         ]
+      },
+      "calc": {
+        "intro": "Quitamos los huecos al volumen de la botella y dividimos entre lo que ocupa un caramelo.",
+        "rows": [
+          {
+            "label": "Volumen de la botella",
+            "value": "1.500 cm³"
+          },
+          {
+            "label": "Parte que se llena",
+            "value": "× 0,685",
+            "source": 1
+          },
+          {
+            "label": "Volumen de un M&M",
+            "value": "÷ 0,6515 cm³",
+            "source": 1
+          }
+        ],
+        "result": "M&M's"
       }
     }
   ]

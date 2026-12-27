@@ -104,22 +104,32 @@
     {
       "id": "archivo-2026-11-04-3",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "lugares",
       "tag": "Avenida porteña",
       "title": "¿Cuántos taxis en fila cabrían en un carril de la avenida 9 de Julio de Buenos Aires?",
       "detail": "Una fila de taxis negros y amarillos de punta a punta de la avenida, en un solo carril. Cada taxi mide 4,5 m y deja 30 cm hasta el siguiente. Los semáforos, por una vez, no importan.",
       "unit": "taxis",
       "answer": 708.3333333333334,
-      "math": "La avenida 9 de Julio mide 3,4 km. Cada taxi ocupa 4,5 + 0,3 = 4,8 m. 3.400 ÷ 4,8 ≈ 708 taxis.",
+      "math": "Tomamos 3,4 km de avenida. Cada taxi ocupa 4,5 + 0,3 = 4,8 m. 3.400 ÷ 4,8 ≈ 708 taxis.",
       "referenceExpression": "3400 ÷ (4,5 + 0,3)",
-      "assumptions": "Taxi de 4,5 m y 30 cm de separación como supuestos del modelo. Los cruces también cuentan como carril.",
+      "assumptions": "Las fuentes van de 3 a 3,7 km de largo, según dónde se corte la avenida: entre 625 y 771 taxis. Usamos 3,4 km, un valor intermedio. El taxi de 4,5 m y los 30 cm de separación son supuestos nuestros. Los cruces también cuentan como carril.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
           "title": "Wikipedia · Avenida 9 de Julio",
           "url": "https://en.wikipedia.org/wiki/Avenida_9_de_Julio",
           "fact": "Mide 3,4 km de largo y 110 m de ancho, con hasta siete carriles por sentido; se la describe como la avenida más ancha del mundo."
+        },
+        {
+          "title": "Turismo de Buenos Aires · 9 atractivos de la Av. 9 de Julio",
+          "url": "https://turismo.buenosaires.gob.ar/es/article/9-atractivos-de-la-av-9-de-julio",
+          "fact": "La web oficial de turismo de la ciudad le da 3 kilómetros de largo y catorce carriles en algunos tramos."
+        },
+        {
+          "title": "La Nación · Joyas perdidas: las 33 manzanas demolidas para trazar la 9 de Julio",
+          "url": "https://www.lanacion.com.ar/lifestyle/joyas-perdidas-que-tesoros-habia-en-las-33-manzanas-de-la-ciudad-que-fueron-demolidas-para-trazar-la-nid23092022/",
+          "fact": "El diario le da 140 metros de ancho y 3,7 kilómetros de largo."
         }
       ],
       "image": {
@@ -135,8 +145,24 @@
         "steps": [
           "La avenida es famosa por lo ancha, pero a lo largo cruza solo unos pocos kilómetros del centro de Buenos Aires; digamos 3.",
           "Un taxi con su hueco ocupa unos 5 m: 3.000 ÷ 5 = 600 taxis.",
-          "Con los 3,4 km reales y 4,8 m por taxi salen 708. Con siete carriles por sentido, la avenida entera se tragaría casi 10.000 taxis."
+          "Con 3,4 km y 4,8 m por taxi salen 708. Con siete carriles por sentido, la avenida entera se tragaría casi 10.000 taxis."
         ]
+      },
+      "calc": {
+        "intro": "Dividimos el largo de la avenida entre lo que ocupa cada taxi con su hueco.",
+        "rows": [
+          {
+            "label": "Largo de la avenida",
+            "value": "3.400 m",
+            "source": 1
+          },
+          {
+            "label": "Taxi de 4,5 m más 30 cm de hueco",
+            "value": "÷ 4,8 m",
+            "assumed": true
+          }
+        ],
+        "result": "Taxis"
       }
     }
   ]

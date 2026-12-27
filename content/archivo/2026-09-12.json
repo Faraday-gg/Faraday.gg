@@ -6,7 +6,7 @@
     {
       "id": "archivo-2026-09-12-1",
       "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "verifiedAt": "2026-12-27",
       "category": "historia",
       "tag": "Días perdidos",
       "title": "¿Cuántos días se desfasa el calendario juliano respecto a las estaciones cada mil años?",
@@ -33,9 +33,28 @@
         "heading": "Resta los dos años",
         "steps": [
           "Seis horas extra cada año suenan bien, pero el año real dura unos 11 minutos menos.",
-          "11 minutos al año son unos 7.800 minutos en mil años: más de cinco días; con la cifra exacta, cerca de 8.",
+          "11 minutos al año son unos 11.000 minutos en mil años. Un día tiene 1.440 minutos, así que salen más de siete días y medio.",
           "Con 0,0078 días al año salen 7,8 días por milenio. Por eso en 1582 hubo que saltar 10 días de golpe: del 4 al 15 de octubre."
         ]
+      },
+      "calc": {
+        "intro": "Restamos los dos años y dejamos correr la diferencia mil años.",
+        "rows": [
+          {
+            "label": "Año juliano",
+            "value": "365,25 días"
+          },
+          {
+            "label": "Año trópico",
+            "value": "− 365,2422 días",
+            "source": 1
+          },
+          {
+            "label": "Años que pasan",
+            "value": "× 1.000"
+          }
+        ],
+        "result": "Días de desfase"
       }
     },
     {

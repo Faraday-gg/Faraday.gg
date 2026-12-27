@@ -104,7 +104,7 @@
     {
       "id": "jornada-2027-01-05-3",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "lugares",
       "ambito": "latam",
       "tag": "Campeón disfrazado",
@@ -112,15 +112,20 @@
       "detail": "La Tierra está un poco gorda por el ecuador, y este volcán está justo encima de la barriga. Así cualquiera.",
       "unit": "pisos",
       "answer": 690.6666666666666,
-      "math": "La cima del Chimborazo está 2.072 m más lejos del centro de la Tierra que la del Everest. 2.072 ÷ 3 = 691 pisos.",
+      "math": "Según la NOAA, la cima del Chimborazo está algo más de 2.072 m más lejos del centro de la Tierra que la del Everest. 2.072 ÷ 3 = 691 pisos.",
       "referenceExpression": "2072 ÷ 3",
-      "assumptions": "Sobre el nivel del mar, el Everest gana de largo: 8.849 metros frente a unos 6.260.",
+      "assumptions": "Usamos la cifra de la NOAA. Otros cálculos dan más: la Biblioteca del Congreso de Estados Unidos habla de 2.163 metros, 721 pisos. Sobre el nivel del mar, el Everest gana de largo: 8.849 metros frente a unos 6.260.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "NOAA · What is the highest point on Earth?",
+          "title": "NOAA · What is the highest point on Earth as measured from Earth's center?",
           "url": "https://oceanservice.noaa.gov/facts/highestpoint.html",
-          "fact": "La cima del Chimborazo está unos 2.072 m más lejos del centro de la Tierra que la del Everest."
+          "fact": "La cima del Chimborazo está más de 2.072 m más lejos del centro de la Tierra que la del Everest."
+        },
+        {
+          "title": "Library of Congress · Extremities of the Earth: Farthest Point from the Center of the Earth",
+          "url": "https://blogs.loc.gov/maps/2020/11/extremities-of-the-earth-farthest-point-from-the-center-of-the-earth/",
+          "fact": "El Chimborazo está 2.163 m más lejos del centro de la Tierra que la cima del Everest."
         }
       ],
       "image": {
@@ -136,7 +141,7 @@
         "steps": [
           "La Tierra no es una esfera perfecta: gira, y por eso se ensancha por el ecuador unos 21 kilómetros.",
           "El Chimborazo está casi en el ecuador, así que parte con mucha ventaja, aunque sea 2.600 metros más bajo que el Everest.",
-          "Al final le saca 2.072 metros: un edificio de 691 pisos. Es el punto del planeta más cercano a las estrellas."
+          "Al final le saca unos 2.072 metros: un edificio de 691 pisos. Es el punto del planeta más cercano a las estrellas."
         ]
       },
       "calc": {

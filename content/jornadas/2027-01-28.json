@@ -6,12 +6,12 @@
     {
       "id": "jornada-2027-01-28-1",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "deportes",
       "ambito": "latam",
       "tag": "El maestro Fangio",
       "title": "De cada 100 carreras de Fórmula 1 que corrió, ¿cuántas habría ganado el argentino Juan Manuel Fangio?",
-      "detail": "Ganó cinco títulos en los años cincuenta, sin cinturón de seguridad y casi todos pasados los cuarenta años.",
+      "detail": "Ganó cinco títulos en los años cincuenta, sin cinturón de seguridad y todos con los cuarenta años ya cumplidos.",
       "unit": "carreras",
       "answer": 47.05882352941176,
       "math": "Ganó 24 de las 51 carreras en las que salió. 24 ÷ 51 = 47 de cada 100.",
@@ -23,6 +23,11 @@
           "title": "Wikipedia · Juan Manuel Fangio",
           "url": "https://en.wikipedia.org/wiki/Juan_Manuel_Fangio",
           "fact": "Ganó 24 de las 51 carreras del mundial en las que tomó la salida y fue campeón cinco veces."
+        },
+        {
+          "title": "Formula 1 · Who are the oldest world champions in the history of Formula 1?",
+          "url": "https://www.formula1.com/en/latest/article/from-fangio-to-hamilton-who-are-the-oldest-world-champions-in-the-history-of.5GOBodkkPk5NmobPhJXvzd",
+          "fact": "Fangio ganó el título de 1951 con 40 años y los siguientes con 43, 44, 45 y 46."
         }
       ],
       "reasoning": {
@@ -57,11 +62,11 @@
     {
       "id": "jornada-2027-01-28-2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "naturaleza",
       "ambito": "mundial",
       "tag": "El árbol que parece un bosque",
-      "title": "¿Cuántas ballenas azules de 100 toneladas pesan lo mismo que Pando, el ser vivo más pesado del mundo?",
+      "title": "¿Cuántas ballenas azules de 100 toneladas pesan lo mismo que Pando, el árbol más pesado del mundo?",
       "detail": "Está en Utah, en Estados Unidos, y parece un bosque de 47.000 árboles. En realidad es uno solo: todos comparten la misma raíz.",
       "unit": "ballenas",
       "answer": 60,
@@ -73,7 +78,7 @@
         {
           "title": "Wikipedia · Pando (tree)",
           "url": "https://en.wikipedia.org/wiki/Pando_(tree)",
-          "fact": "Es un álamo con unos 47.000 troncos unidos por una sola raíz, el árbol más grande por peso."
+          "fact": "Pando pesa unas 6.000 toneladas, tiene unos 47.000 troncos y es el árbol más pesado."
         },
         {
           "title": "Wikipedia · Blue whale",
@@ -115,33 +120,33 @@
       }
     },
     {
-      "id": "jornada-2027-01-28-3",
+      "id": "jornada-2027-01-28-3-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "category": "tecnologia",
       "ambito": "mundial",
       "tag": "Pregúntale al robot",
       "title": "En el segundo que tardas en decir «¿qué hago de cena?», ¿cuántos mensajes recibe ChatGPT en todo el mundo?",
       "detail": "Desde deberes de matemáticas hasta cartas de amor. Y siempre hay alguien que le da las gracias, por si acaso.",
       "unit": "mensajes",
-      "answer": 28935.185185185186,
-      "math": "2.500 millones de mensajes al día entre 86.400 segundos: unos 29.000 por segundo.",
-      "referenceExpression": "2500000000 ÷ 86400",
-      "assumptions": "Es la cifra que dio la empresa en julio de 2025; hoy será mayor.",
+      "answer": 34722.22222222222,
+      "math": "3.000 millones de mensajes al día entre 86.400 segundos: unos 34.700 por segundo.",
+      "referenceExpression": "3000000000 ÷ 86400",
+      "assumptions": "Es la última cifra diaria de la empresa que hemos encontrado, de agosto de 2025: «más de 3.000 millones». Hoy será mayor.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "TechCrunch · ChatGPT users send 2.5 billion prompts a day",
-          "url": "https://techcrunch.com/2025/07/21/chatgpt-users-send-2-5-billion-prompts-a-day/",
-          "fact": "ChatGPT recibe 2.500 millones de mensajes diarios de usuarios de todo el mundo."
+          "title": "CNBC · OpenAI’s ChatGPT to hit 700 million weekly users, up 4x from last year",
+          "url": "https://www.cnbc.com/2025/08/04/openai-chatgpt-700-million-users.html",
+          "fact": "Los usuarios de ChatGPT envían más de 3.000 millones de mensajes al día, según la empresa (agosto de 2025)."
         }
       ],
       "reasoning": {
         "heading": "Un estadio preguntando a la vez",
         "steps": [
-          "2.500 millones al día es casi un mensaje por cada tres habitantes del planeta.",
+          "3.000 millones al día es más de un mensaje por cada tres habitantes del planeta.",
           "Un día tiene 86.400 segundos: con mil millones ya serían más de 11.000 por segundo.",
-          "Salen unos 29.000. Es como si un estadio entero levantara la mano cada segundo."
+          "Con el triple salen unos 34.700. Es como si un estadio entero levantara la mano cada segundo."
         ]
       },
       "calc": {
@@ -149,7 +154,7 @@
         "rows": [
           {
             "label": "Mensajes al día",
-            "value": "2.500.000.000",
+            "value": "3.000.000.000",
             "source": 1
           },
           {

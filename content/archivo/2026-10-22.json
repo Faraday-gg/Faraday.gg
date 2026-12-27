@@ -36,10 +36,10 @@
     {
       "id": "archivo-2026-10-22-2",
       "revision": 1,
-      "verifiedAt": "2026-11-17",
+      "verifiedAt": "2026-12-27",
       "category": "espacio",
       "tag": "Escapada solar",
-      "title": "¿Cuántos años tardaría un coche a 120 km/h en llegar al Sol?",
+      "title": "¿Cuántos años tardarías en llegar al Sol conduciendo a 120 km/h?",
       "detail": "Una autopista recta hasta el Sol, sin peajes ni gasolineras, y tú al límite de velocidad de una autopista española. Usa la distancia media de la Tierra al Sol. Lleva crema solar, mucha.",
       "unit": "años",
       "answer": 142.21411390600045,
@@ -49,8 +49,8 @@
       "confidence": "Dato científico",
       "sources": [
         {
-          "title": "Unión Astronómica Internacional · Resolución B2 de 2012",
-          "url": "https://www.iau.org/static/resolutions/IAU2012_English.pdf",
+          "title": "Unión Astronómica Internacional · Resolución B2 de 2012 (copia del Observatorio de París)",
+          "url": "https://syrte.obspm.fr/IAU_resolutions/Res_IAU2012_B2.pdf",
           "fact": "La unidad astronómica equivale exactamente a 149.597.870.700 m."
         }
       ],
@@ -89,39 +89,39 @@
     },
     {
       "id": "archivo-2026-10-22-3",
-      "revision": 1,
-      "verifiedAt": "2026-11-17",
+      "revision": 2,
+      "verifiedAt": "2026-12-27",
       "category": "hogar",
       "tag": "Contenedor verde",
       "title": "¿A cuántas botellas de vino de 400 g equivale el vidrio que se deposita por persona en España al año?",
-      "detail": "Compara la masa de todos los envases depositados en el contenedor verde en 2024 con botellas de vino vacías de 400 g.",
+      "detail": "Compara la masa de todos los envases depositados en el contenedor verde en 2025 con botellas de vino vacías de 400 g.",
       "unit": "botellas",
-      "answer": 47.75,
-      "math": "Ecovidrio publica 19,1 kg de vidrio depositado por habitante. 19,1 ÷ 0,4 ≈ 47,75 botellas equivalentes.",
-      "referenceExpression": "19,1 ÷ 0,4",
-      "assumptions": "Suponemos botellas vacías de 400 g. La estadística suma todos los envases depositados, incluidos frascos y tarros.",
+      "answer": 50,
+      "math": "Ecovidrio calcula que en 2025 se depositaron 20 kg de vidrio por habitante. 20 ÷ 0,4 = 50 botellas equivalentes.",
+      "referenceExpression": "20 ÷ 0,4",
+      "assumptions": "Suponemos botellas vacías de 400 g. El dato es de 2025 y suma todos los envases depositados, incluidos frascos y tarros.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
-          "title": "Ecovidrio · Resultados de recogida de envases de vidrio 2024",
-          "url": "https://ecovidrio.es/resultados-reciclaje-envases-vidrio-espana-2024",
-          "fact": "En 2024 se depositaron 19,1 kg de vidrio por habitante, equivalentes a unos 65 envases de varios tipos."
+          "title": "Alimarket · Ecovidrio supera en más de dos puntos la tasa de reciclaje exigida por Bruselas para 2025",
+          "url": "https://www.alimarket.es/envase/noticia/423362/ecovidrio-supera-en-mas-de-dos-puntos-la-tasa-de-reciclaje-exigida-por-bruselas-para-2025",
+          "fact": "En 2025 cada ciudadano depositó 20 kg de vidrio, el equivalente a 68 envases por habitante."
         }
       ],
       "reasoning": {
         "heading": "Cómo estimarlo",
         "steps": [
-          "Ecovidrio estima que en España se depositaron 19,1 kg de vidrio por persona en 2024. La cifra incluye muchos tipos de envase.",
-          "Para comparar, imagina que todo ese vidrio fueran botellas vacías de 400 g. Cada kilo equivaldría a 2,5 botellas y 19,1 kg a unas 48.",
-          "El propio informe habla de unos 65 envases reales por persona, que en esta cuenta pesan menos de 300 g de media. Cambia el número porque el contenedor mezcla tamaños."
+          "Ecovidrio calcula que en España se depositaron 20 kg de vidrio por persona en 2025. La cifra incluye muchos tipos de envase.",
+          "Para comparar, imagina que todo ese vidrio fueran botellas vacías de 400 g. Cada kilo equivaldría a 2,5 botellas y 20 kg, a 50.",
+          "Ecovidrio habla de 68 envases reales por persona, que en esta cuenta pesan menos de 300 g de media. Cambia el número porque el contenedor mezcla tamaños."
         ]
       },
       "calc": {
         "intro": "Expresamos lo recogido en el contenedor verde como botellas de un peso fijo.",
         "rows": [
           {
-            "label": "Vidrio recogido por habitante en 2024",
-            "value": "19,1 kg",
+            "label": "Vidrio recogido por habitante en 2025",
+            "value": "20 kg",
             "source": 1
           },
           {
