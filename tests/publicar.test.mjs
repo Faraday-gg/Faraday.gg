@@ -117,6 +117,10 @@ assert.deepEqual(result.corrected,[old.id]);assert.equal(result.questions,1);ass
 assert.equal(fixedWeb.answer,old.answer*2);assert.equal(fixedWeb.revision,2);assert.equal(fixedWeb.title,old.title);
 assert.deepEqual(fixedWeb.content,{...JSON.parse(JSON.stringify(old.content)),answer:old.answer*2,math:'cuenta corregida',revision:2});
 assert.equal((await run({web})).questions,0,'Una vez corregida, no se vuelve a escribir');
+{ // Si el publicador no la conserva, manda el repositorio y la corrección de la web no actúa.
+  const q=content.questions.find(q=>q.id==='piloto-v2-15');
+  assert.equal((await run({web:[{id:q.id,title:q.title,revision:q.revision+1,fields:{math:'otra'}}]})).questions,0);assert.equal(sb.questions.get(q.id).revision,q.revision);
+}
 sb.answered.delete(old.id);sb.questions.set(old.id,old);
 
 // 7. Las jornadas generadas con OpenAI (source «ia») no se tocan: ni la jornada ni sus preguntas.
