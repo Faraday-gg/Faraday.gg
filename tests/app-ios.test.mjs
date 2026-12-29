@@ -1,0 +1,206 @@
+// La copia de la web que se empaqueta en la app de iOS (scripts/ios/) y el adaptador que habla con el teléfono
+// (dist/app-ios.js). Sin navegador, sin internet y sin «npm install»: three.js y Capacitor son de mentira.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import http from 'node:http';
+import os from 'node:os';
+import path from 'node:path';
+import vm from 'node:vm';
+import {conLetra} from '../scripts/ios/simulador/letra.mjs';
+import {spawnSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+import {FUERA,PROPIOS,WEB,preparar,servidorDeLaApi,sinSoloWeb,transformarIndex,transformarJs} from '../scripts/ios/preparar-web.mjs';
+import {PERMITIDAS,cadenas,revisarArmario,revisarArchivo,revisarTextos,visibleDe} from '../scripts/ios/textos.mjs';
+import {crearTelefono,leerCookie,próxima} from '../scripts/ios/simulador/telefono.mjs';
+import {conDedo,conZonas} from '../scripts/ios/simulador.mjs';
+
+const raiz=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),dist=path.join(raiz,'dist'),carpeta=fs.mkdtempSync(path.join(os.tmpdir(),'faraday-ios-'));
+const todos=donde=>fs.readdirSync(donde,{recursive:true,withFileTypes:true}).filter(uno=>uno.isFile()).map(uno=>path.relative(donde,path.join(uno.parentPath,uno.name)).replaceAll('\\','/')).sort();
+const huella=()=>{const uno=createHash('sha256');for(const nombre of todos(dist))uno.update(nombre+'\0').update(fs.readFileSync(path.join(dist,nombre)));return uno.digest('hex')};
+const three=path.join(carpeta,'three.js');fs.writeFileSync(three,'export const REVISION="de mentira";\n');
+const hacer=(nombre,más={})=>preparar({raiz,destino:path.join(carpeta,nombre,'www'),three,sinRed:true,api:WEB,...más});
+const guiones=html=>[...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map(uno=>uno[1]);
+
+try{
+  // ---------- Qué viaja en la app ----------
+  const antes=huella(),hecho=await hacer('app'),leer=nombre=>fs.readFileSync(path.join(hecho.destino,nombre),'utf8'),viajan=todos(hecho.destino);
+  assert.equal(huella(),antes,'Preparar la app no toca dist/');
+  for(const uno of FUERA){assert.ok(!viajan.includes(uno),`${uno} no viaja`);assert.ok(!leer('index.html').includes(`"${uno}"`),`la portada de la app no pide ${uno}`)}
+  for(const uno of ['voice.js','voice.css','bets.js','casino.js','ads.js','side-ads.js','plus-page.js'])assert.ok(FUERA.includes(uno),`${uno} está en la lista de lo que no va en la app`);
+  for(const uno of [...PROPIOS,'app.js','avatar.js','moderacion.js','moderacion.css','legal/privacidad.html','legal/terminos.html','vendor/three.module.min.js'])assert.ok(viajan.includes(uno),`${uno} tiene que viajar`);
+  assert.ok(!viajan.some(uno=>uno.startsWith('.well-known')),'Lo que demuestra que la web es nuestra no va en la app');
+  assert.ok(viajan.some(uno=>uno.startsWith('assets/archivo-vivo/')));assert.ok(!viajan.some(uno=>uno.startsWith('assets/')&&!uno.startsWith('assets/archivo-vivo')),'Las fotos de las preguntas las da la API');
+  assert.equal(leer('vendor/three.module.min.js'),fs.readFileSync(three,'utf8'));
+  assert.ok(!viajan.some(uno=>/^lobby/.test(uno)),'Lo que la portada no pide tampoco viaja');
+
+  // ---------- La portada ----------
+  const portada=leer('index.html'),orden=guiones(portada),web=fs.readFileSync(path.join(dist,'index.html'),'utf8');
+  assert.equal(orden[0],'app-ios.js','El adaptador va antes que ningún otro');assert.equal(orden.at(-1),'app-ios-pantallas.js','Las pantallas de la app van las últimas');
+  assert.doesNotMatch(portada.match(/<script[^>]*app-ios\.js[^>]*>/)[0],/defer|async/);assert.match(portada.match(/<script[^>]*app-ios-pantallas\.js[^>]*>/)[0],/defer/);
+  assert.equal([...portada.matchAll(/<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"/g)].at(-1)[1],'app-ios.css');
+  assert.ok(orden.indexOf('daily-content.js')>0);assert.match(leer('daily-content.js'),/^window\.DAILY_CALENDAR=FaradayCalendario\(null\)/);
+  assert.match(portada,/viewport-fit=cover/);assert.doesNotMatch(portada,/github\.com|data-privacy-choices|mode-casino|class="casino|\/api\/auth\/google/);
+  assert.match(portada,/legal\/privacidad\.html/,'Apple pide la política de privacidad dentro de la app');
+  for(const uno of PROPIOS)assert.ok(!web.includes(uno),`La web no carga ${uno}`);
+  assert.deepEqual(orden.filter(uno=>!PROPIOS.includes(uno)),guiones(web).filter(uno=>!FUERA.includes(uno)),'Los demás guiones, en el orden de la web');
+  for(const uno of viajan.filter(uno=>/^legal\/.*\.html$/.test(uno)))assert.match(leer(uno),/href="\.\.\/app-ios\.css"/);
+
+  // ---------- Los programas ----------
+  const vivos=viajan.filter(uno=>/\.js$/.test(uno)&&!uno.startsWith('vendor/')&&!PROPIOS.includes(uno));
+  for(const uno of vivos){const texto=leer(uno);assert.ok(!texto.includes('location.origin'),`${uno}: los enlaces que se comparten llevan a la web`);assert.ok(!texto.includes('cdn.jsdelivr.net'),`${uno}: nada se baja de fuera`)}
+  assert.ok(vivos.some(uno=>leer(uno).includes('FaradayApp.web')));assert.match(leer('avatar3d.js'),/\.\/vendor\/three\.module\.min\.js/);
+  assert.match(leer('avatar-logos.js'),/^export const LOGOS=\{\};\s*$/,'Los logotipos ajenos no van dentro');assert.match(leer('avatar-skins.js'),/createSkins=\(\)=>\(\{\}\)/);
+  assert.match(leer('avatar-skins.js'),/export function skinTools/);assert.doesNotMatch(leer('avatar3d.js'),/^ {2}supreme\(c\)/m);
+
+  // ---------- FARADAY_API ----------
+  const local=await hacer('local',{api:servidorDeLaApi('http://localhost:4173/')}),suyos=todos(local.destino);assert.deepEqual(suyos,viajan);
+  assert.deepEqual(suyos.filter(uno=>!fs.readFileSync(path.join(local.destino,uno)).equals(fs.readFileSync(path.join(hecho.destino,uno)))),['app-ios.js'],'Solo cambia el adaptador');
+  const [aquí,allí]=[hecho,local].map(uno=>fs.readFileSync(path.join(uno.destino,'app-ios.js'),'utf8').split('\n')),cambian=allí.filter((línea,i)=>línea!==aquí[i]);
+  assert.equal(cambian.length,1);assert.match(cambian[0],/const API='http:\/\/localhost:4173';/);assert.ok(allí.some(línea=>línea.includes(`const WEB='${WEB}'`)),'Los enlaces siguen llevando a la web publicada');
+  assert.equal(servidorDeLaApi(''),WEB);assert.equal(servidorDeLaApi('https://otra.example'),'https://otra.example');
+  for(const uno of ['http://faraday.example','localhost:4173','http://localhost:4173/api','ftp://localhost'])assert.throws(()=>servidorDeLaApi(uno),/FARADAY_API/,uno);
+
+  // ---------- Si algo no está como se espera, se para ----------
+  await assert.rejects(hacer('sin-three',{three:path.join(carpeta,'no.js')}),/falta three\.js/);await assert.rejects(preparar({raiz,destino:path.join(carpeta,'otra'),three,sinRed:true}),/www/);
+  assert.throws(()=>transformarIndex(web.replace('<meta charset="utf-8">','')),/preparar-web/);assert.throws(()=>transformarIndex(web.replace('</head>','<script src="app-ios.js"></script></head>')),/solo de la app/);
+  assert.throws(()=>transformarJs('sin la dirección','app-ios.js'),/preparar-web/);assert.throws(()=>transformarJs('otra cosa','avatar-logos.js'),/preparar-web/);
+  assert.equal(sinSoloWeb('<p>uno <span data-solo-web>dos <span>tres</span></span>cuatro</p>\n  <li data-solo-web>x</li>\nfin','prueba'),'<p>uno cuatro</p>\nfin');assert.throws(()=>sinSoloWeb('<p data-solo-web>x','prueba'),/no se cierra/);
+  assert.equal(sinSoloWeb('<h2 data-solo-app>Uno</h2><p class="a" data-solo-app id="b">Dos</p>','prueba'),'<h2>Uno</h2><p class="a" id="b">Dos</p>');for(const uno of viajan.filter(uno=>uno.endsWith('.html')))assert.doesNotMatch(leer(uno),/data-solo-(web|app)/,uno);
+
+  // Pedir ayuda o equivocarse en una opción no toca la carpeta: antes se borraba y se rehacía.
+  const testigo=path.join(carpeta,'testigo','www');fs.mkdirSync(testigo,{recursive:true});fs.writeFileSync(path.join(testigo,'uno.txt'),'sigo aquí');
+  for(const [más,sale,dice] of [[['--help'],0,/--sin-red/],[['--ayuda'],0,/--destino/],[['-h'],0,/--destino/],[['--sinred'],1,/no conozco «--sinred»/],[['www'],1,/no conozco «www»/],[['--three'],1,/le falta su valor/],[['--three','--sin-red'],1,/le falta su valor/]]){
+    const {status,stdout,stderr}=spawnSync(process.execPath,[path.join(raiz,'scripts/ios/preparar-web.mjs'),'--destino',testigo,...más],{encoding:'utf8'});
+    assert.equal(status,sale,más.join(' '));assert.match(stdout+stderr,dice);assert.deepEqual(todos(testigo),['uno.txt'],más.join(' '));
+  }
+  const ayuda=spawnSync(process.execPath,[path.join(raiz,'scripts/ios/simulador.mjs'),'--help'],{encoding:'utf8'});assert.equal(ayuda.status,0);assert.match(ayuda.stdout,/--puerto <n>/);
+
+  // ---------- Volver a cargar sola ----------
+  // Todo botón «Reintentar» lleva data-reintentar: app-ios.js los pulsa al volver la red. Los de continuations.js y ascension.js
+  // tienen su propia escucha, que también repasa lo que ya se ve.
+  for(const uno of vivos.filter(uno=>uno!=='continuations.js'))for(const [botón] of leer(uno).matchAll(/<button[^>]*>Reintentar/g))assert.match(botón,/ data-reintentar[ >]/,`${uno}: ${botón}`);
+  assert.match(portada,/id="auth-erase-what" hidden>[\s\S]*id="auth-erase-now"[\s\S]*id="auth-erase-retry"[^>]* data-reintentar hidden>/,'Hasta saber qué se borra no hay ni lista ni botón de borrar');
+
+  // ---------- Palabras que en la app no pueden leerse ----------
+  assert.deepEqual(hecho.textos,[],'Quedan textos que en la app no pueden salir. Cámbialos, o explica en scripts/ios/textos.mjs por qué valen');
+  const quejas=(código,nombre='prueba.js')=>revisarArchivo(nombre,código).length;
+  assert.equal(quejas("showToast('Ver un anuncio')"),1);assert.equal(quejas('x=`<p title="Pago con Stripe">${y}</p>`'),1);assert.equal(quejas('// un anuncio\nx=1/2;y=/anuncio/;'),0,'Ni comentarios ni expresiones regulares');
+  assert.equal(quejas("ask('/api/publicidad');$('.casino-hud');act('comprar-anuncio')"),0,'Ni direcciones, ni selectores, ni identificadores');
+  assert.equal(quejas("x=window.FaradayApp?.anuncios===false?'una recarga':'un anuncio'"),0,'Con su guarda al lado, es el texto de la web');
+  assert.equal(quejas("x=window.FaradayApp?.anuncios===false?'Lobby':'Salón'"),1,'Cada guarda vale para lo suyo');
+  assert.equal(quejas("const gratis=()=>window.FaradayApp?.plus===false;\nx=gratis()?'':'Pase Plus'"),0);assert.equal(quejas('window.adsbygoogle'),1);assert.equal(quejas('<p>Anuncio simulado</p>','prueba.html'),1);
+  assert.deepEqual(cadenas('a="uno";b=`dos ${c("tres")} cuatro`;// "no"\n/"no"/.test(d)/2;e=\'cinco\'').map(uno=>uno.texto),['uno','tres','dos … cuatro','cinco']);
+  assert.deepEqual(visibleDe('<b class="anuncio" aria-label="Hola">Adiós</b>'),['Adiós','Hola']);
+  for(const [archivo,señal,motivo] of PERMITIDAS)assert.ok(viajan.includes(archivo)&&señal instanceof RegExp&&motivo.length>20,`Excepción sin explicar: ${archivo} ${señal}`);
+  // Una excepción vale mientras siga la guarda que esconde el texto en la app.
+  const [archivo,,,guarda]=PERMITIDAS.find(una=>una[3]);assert.deepEqual(revisarArchivo(archivo,leer(archivo)),[]);assert.ok(revisarArchivo(archivo,leer(archivo).replaceAll(guarda,'')).length>0);
+  assert.deepEqual(revisarArmario(leer('avatar.js')),[],'Ninguna pieza lleva el nombre de una marca o de un personaje ajeno');
+  fs.appendFileSync(path.join(local.destino,'app.js'),"\nshowToast('Próximamente: el Salón');\n".replace('P','p'));assert.equal(revisarTextos(local.destino).quejas.length,2);
+
+  // ---------- El adaptador, con un Capacitor de mentira ----------
+  // responder(petición) hace de servidor: lo que devuelve es lo que da CapacitorHttp, o un Error si no hay red.
+  // hay = lo que se ve en la página ({trozo de selector: elemento}). cambia() avisa de que algo se ha abierto o cerrado.
+  function abrir({guion=leer('app-ios.js'),responder=()=>({status:200,data:{}}),nativa=true,permiso='granted',almacén={},hay={},botones=[],letra={px:17}}={}){
+    const estilo={};letra.puesto=estilo;
+    let cambia=()=>{};const dichos=[],oyentes={},documento={},visitas=[],pedido=[],fuera=[],avisos=[],llamadas=[];
+    const complemento=(nombre,métodos)=>({addListener(evento,hacer){(oyentes[nombre+'.'+evento]??=[]).push(hacer);return {remove(){}}},...Object.fromEntries(Object.entries(métodos).map(([uno,hacer])=>[uno,async opciones=>{llamadas.push([nombre+'.'+uno,opciones]);return hacer(opciones)}]))});
+    const Plugins={CapacitorHttp:complemento('CapacitorHttp',{async request(uno){pedido.push(uno);const dicho=await responder(uno);if(dicho instanceof Error)throw dicho;return {headers:{'content-type':'application/json','set-cookie':'secreto=1'},url:uno.url,...dicho}}}),
+      App:complemento('App',{}),Network:complemento('Network',{getStatus:()=>({connected:true})}),Haptics:complemento('Haptics',{impact(){},notification(){}}),Browser:complemento('Browser',{open(){}}),Keyboard:complemento('Keyboard',{setAccessoryBarVisible(){}}),
+      SplashScreen:complemento('SplashScreen',{hide(){}}),Filesystem:complemento('Filesystem',{writeFile:()=>({uri:'file:///x.png'})}),Share:complemento('Share',{share(uno){if(uno.text==='cerrar')throw Error('Share canceled');return {}}}),
+      LocalNotifications:complemento('LocalNotifications',{checkPermissions:()=>({display:permiso}),requestPermissions:()=>({display:permiso}),getPending:()=>({notifications:avisos}),removeAllDeliveredNotifications(){},
+        schedule({notifications}){avisos.splice(0,avisos.length,...notifications);return {notifications}},cancel({notifications}){for(const {id} of notifications){const i=avisos.findIndex(uno=>uno.id===id);if(i>=0)avisos.splice(i,1)}}})};
+    const lugar={href:'capacitor://localhost/',protocol:'capacitor:',host:'localhost',origin:'null',search:'',hash:'',replace(url){visitas.push(url)}};
+    const página={Capacitor:nativa?{isNativePlatform:()=>true,Plugins}:undefined,location:lugar,navigator:{onLine:true},localStorage:{getItem:uno=>almacén[uno]??null,setItem(uno,valor){almacén[uno]=valor}},
+      document:{documentElement:{classList:{add(){}},append(){},style:{getPropertyValue:uno=>estilo[uno]??'',setProperty(uno,valor){estilo[uno]=String(valor)}}},createElement:()=>({setAttribute(){},remove(){}}),addEventListener(evento,hacer){(documento[evento]??=[]).push(hacer)},dispatchEvent(evento){for(const uno of documento[evento.type]||[])uno(evento)},querySelector:uno=>Object.entries(hay).find(([trozo])=>uno.includes(trozo))?.[1]??null,querySelectorAll:uno=>uno==='[data-reintentar]'?botones:[],body:{}},showToast(uno){dichos.push(uno)},
+      getComputedStyle:()=>({fontSize:letra.px+'px'}),dispatchEvent(){},Event,addEventListener(){},fetch:async uno=>{fuera.push(uno);return new Response('de la web')},CustomEvent:class{constructor(type,{detail}={}){Object.assign(this,{type,detail})}},MutationObserver:class{constructor(hacer){cambia=hacer}observe(){}},
+      Headers,Response,URL,AbortSignal,AbortController,DOMException,TypeError,Promise,setTimeout,clearTimeout,requestAnimationFrame:setTimeout,console};
+    página.window=página;vm.runInNewContext(guion,página);
+    return {página,app:página.FaradayApp,cambia:()=>cambia(),dichos,visitas,pedido,fuera,avisos,llamadas,almacén,emitir:(evento,datos)=>{for(const uno of oyentes[evento]||[])uno(datos)},oír:(evento,hacer)=>página.document.addEventListener(evento,hacer)};
+  }
+  assert.equal(abrir({nativa:false}).app,undefined,'Fuera del teléfono no hace nada');
+
+  // El tamaño de letra del iPhone: se sigue hasta ×1,2, nunca por debajo del normal, y se vuelve a mirar al volver a la app.
+  for(const [px,veces] of [[14,undefined],[17,undefined],[19,'1.12'],[21,'1.2'],[53,'1.2'],[NaN,undefined]]){const letra={px};abrir({letra});assert.equal(letra.puesto['--letra'],veces,`letra de ${px} px`)}
+  const letra={px:23},grande=abrir({letra});assert.equal(letra.puesto['-webkit-text-size-adjust'],'120%');letra.px=17;grande.emitir('App.appStateChange',{isActive:true});assert.equal(letra.puesto['--letra'],'1');assert.equal(letra.puesto['-webkit-text-size-adjust'],'100%');
+  assert.equal(conLetra('a{font:800 12px/1.2 var(--font);line-height:18px}b{font-size:.5em}c{font-size:min(12px,3vw)!important}'),'a{font:800 calc((12px) * var(--letra,1))/1.2 var(--font);line-height:calc((18px) * var(--letra,1))}b{font-size:.5em}c{font-size:calc((min(12px,3vw)) * var(--letra,1)) !important}');
+
+  // El contrato que miran las pantallas.
+  const uno=abrir({responder:({url})=>url.endsWith('/api/mal')?{status:400,data:{error:'No puedes'}}:url.endsWith('/api/nada')?{status:204}:url.endsWith('/api/texto')?{status:200,data:'hola',headers:{'content-type':'text/plain'}}:url.endsWith('/api/roto')?{status:200,data:'The data couldn’t be read'}
+    :url.endsWith('/api/auth/estado')?{status:200,data:{providers:{email:true,google:true}}}:{status:200,data:{url,foto:'assets/reto.jpg',escena:'assets/archivo-vivo/uno.jpg'}}});
+  assert.deepEqual({...uno.app,entrar:[...uno.app.entrar],vibrar:0,compartir:0,recordatorio:0,abrirWeb:0},{ios:true,web:WEB,anuncios:false,plus:false,salon:false,apuestas:false,voz:false,textoLibre:false,entrar:['email'],conectada:true,vibrar:0,compartir:0,recordatorio:0,abrirWeb:0});
+  assert.throws(()=>{'use strict';uno.app.plus=true});
+
+  // Todo lo que va a la API sale por el teléfono, con su cabecera; lo demás, como siempre.
+  const {fetch}=uno.página,respuesta=await fetch('/api/duelo?x=1',{method:'post',headers:{'Content-Type':'application/json'},body:'{"action":"crear"}'}),dicho=uno.pedido.at(-1);
+  assert.equal(dicho.url,WEB+'/api/duelo?x=1');assert.equal(dicho.method,'POST');assert.equal(dicho.data,'{"action":"crear"}');assert.equal(dicho.headers['x-faraday-app'],'ios');assert.equal(dicho.headers['content-type'],'application/json');
+  assert.equal(respuesta.status,200);assert.equal(respuesta.headers.get('set-cookie'),null,'La página no ve las cookies');
+  assert.deepEqual(await respuesta.json(),{url:WEB+'/api/duelo?x=1',foto:WEB+'/assets/reto.jpg',escena:'assets/archivo-vivo/uno.jpg'},'Las fotos que no viajan se piden a la web');
+  await fetch('/api/voto',{method:'POST',body:'a'});assert.match(uno.pedido.at(-1).headers['content-type'],/^text\/plain/,'Sin tipo, Capacitor tiraría el cuerpo');
+  const mal=await fetch('/api/mal');assert.equal(mal.ok,false);assert.equal(mal.status,400);assert.deepEqual(await mal.json(),{error:'No puedes'});
+  assert.equal((await fetch('/api/nada')).status,204);assert.equal(await (await fetch('/api/texto')).text(),'hola');await assert.rejects((await fetch('/api/roto')).json(),SyntaxError);
+  assert.deepEqual((await (await fetch('/api/auth/estado')).json()).providers,{email:true},'En la app solo se entra con el correo');
+  const cuántos=uno.pedido.length;await fetch('home.css');await fetch('https://otra.example/api/x');assert.deepEqual(uno.fuera,['home.css','https://otra.example/api/x']);assert.equal(uno.pedido.length,cuántos);
+  const otra=abrir({guion:allí.join('\n')});await otra.página.fetch('/api/duelo');assert.equal(otra.pedido.at(-1).url,'http://localhost:4173/api/duelo');assert.equal(otra.app.web,WEB);
+
+  // Fallos y cancelación.
+  const cortada=abrir({responder:()=>Error('The Internet connection appears to be offline.')});
+  await assert.rejects(cortada.página.fetch('/api/duelo'),error=>error instanceof TypeError&&error.message==='Load failed','El mismo fallo que da Safari');
+  const lenta=abrir({responder:()=>new Promise(()=>{})}),mando=new AbortController(),espera=lenta.página.fetch('/api/duelo',{signal:mando.signal});mando.abort();
+  await assert.rejects(espera,{name:'AbortError'});const despierto=setTimeout(()=>{},5000);await assert.rejects(lenta.página.fetch('/api/duelo',{signal:AbortSignal.timeout(5)}),{name:'TimeoutError'});clearTimeout(despierto); // El plazo de AbortSignal no mantiene vivo a Node.
+  await assert.rejects(lenta.página.fetch('/api/duelo',{signal:AbortSignal.abort()}),{name:'AbortError'});
+
+  // Conexión: la pantalla se entera una vez por cambio.
+  const cambios=[];uno.oír('faraday:red',({detail})=>cambios.push(detail.conectada));uno.emitir('Network.networkStatusChange',{connected:false});uno.emitir('Network.networkStatusChange',{connected:false});assert.equal(uno.app.conectada,false);
+  uno.emitir('Network.networkStatusChange',{connected:true});assert.deepEqual(cambios,[false,true]);
+  // Al volver la red se pulsan los «Reintentar» que se ven, y solo esos.
+  const pulsados=[],botón=(nombre,seVe)=>({getClientRects:()=>seVe?[1]:[],click(){pulsados.push(nombre)}}),vuelve=abrir({botones:[botón('ligas',true),botón('circuito',false)]});
+  vuelve.emitir('Network.networkStatusChange',{connected:false});assert.deepEqual(pulsados,[]);vuelve.emitir('Network.networkStatusChange',{connected:true});vuelve.emitir('Network.networkStatusChange',{connected:true});assert.deepEqual(pulsados,['ligas']);
+
+  // Calendario: vale el más nuevo entre el que viaja y el último recibido, y el día es siempre el de Madrid.
+  const hoy=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date()),guardado={'faraday:app:calendario':JSON.stringify({date:'2026-12-20',days:[{id:'b'}]})};
+  const días=página=>empaquetado=>JSON.parse(JSON.stringify(página.FaradayCalendario(empaquetado))),con=días(abrir({almacén:guardado}).página);
+  assert.deepEqual(con({date:'2026-12-01',days:[{id:'a'}]}),{date:hoy,days:[{id:'b'}]});assert.deepEqual(con({date:'2026-12-25',days:[{id:'c'}]}),{date:hoy,days:[{id:'c'}]});assert.equal(abrir().página.FaradayCalendario(null),null);
+  const nuevo=abrir({responder:()=>({status:200,data:{date:'2026-12-29',days:[{id:'d'}]}})});await (await nuevo.página.fetch('/api/calendar')).json();
+  assert.equal(nuevo.pedido.filter(una=>una.url.endsWith('/api/calendar')).length,1,'El calendario se adelanta y no se pide dos veces');assert.match(nuevo.almacén['faraday:app:calendario'],/"id":"d"/);
+
+  // Enlaces que abren la app: solo los de la portada de la web.
+  const enlaces=abrir();for(const url of ['https://otra.example/?duelo=ABC','http://faraday-gg-two.vercel.app/?duelo=ABC',WEB+'/legal/privacidad.html?x=1','nada'])enlaces.emitir('App.appUrlOpen',{url});assert.deepEqual(enlaces.visitas,[]);
+  enlaces.emitir('App.appUrlOpen',{url:WEB+'/?duelo=ABC123'});assert.deepEqual(enlaces.visitas,['/?duelo=ABC123']);enlaces.emitir('App.appUrlOpen',{url:WEB+'/#amigos'});assert.equal(enlaces.visitas.at(-1),'/#amigos');
+  enlaces.emitir('App.appUrlOpen',{url:WEB+'/'});assert.equal(enlaces.visitas.length,2,'La portada a secas no quita lo que se esté viendo');
+  // Con una partida en marcha el enlace espera a que se cierre su pantalla, y vale el último. Un aviso tampoco la quita.
+  const hay={'#game-shell':{},'.round-timer':{}},partida=abrir({hay});partida.página.document.dispatchEvent({type:'DOMContentLoaded'});
+  partida.emitir('App.appUrlOpen',{url:WEB+'/?duelo=ABC123'});partida.emitir('App.appUrlOpen',{url:WEB+'/?liga=XYZ789'});partida.emitir('LocalNotifications.localNotificationActionPerformed',{});partida.cambia();
+  assert.deepEqual(partida.visitas,[]);assert.match(partida.dichos.at(-1),/se abrirá cuando termines/);
+  delete hay['.round-timer'];partida.cambia();assert.deepEqual(partida.visitas,[],'Con el resultado a la vista, todavía no');
+  delete hay['#game-shell'];partida.cambia();partida.cambia();assert.deepEqual(partida.visitas,['/?liga=XYZ789']);
+  // El enlace del duelo que ya se ve no recarga nada; el de otro espera.
+  const dentro=abrir({hay:{'#duel-shell':{dataset:{code:'ABC234'}}}});dentro.emitir('App.appUrlOpen',{url:WEB+'/?duelo=abc234'});assert.deepEqual([dentro.visitas,dentro.dichos],[[],[]]);
+  dentro.emitir('App.appUrlOpen',{url:WEB+'/?duelo=ZZZ234'});assert.deepEqual([dentro.visitas.length,dentro.dichos.length],[0,1]);
+
+  // Compartir, vibrar y recordatorio.
+  assert.equal(await uno.app.compartir({texto:'cerrar'}),false);assert.equal(await uno.app.compartir({titulo:'Faraday',texto:'¿Me ganas?',url:'/?de=ABC'}),true);
+  assert.deepEqual({...uno.llamadas.findLast(([qué])=>qué==='Share.share')[1]},{title:'Faraday',text:'¿Me ganas?',url:WEB+'/?de=ABC'});await assert.rejects(uno.página.navigator.share({text:'cerrar'}),{name:'AbortError'});
+  for(const [tipo,qué] of [['suave',{style:'LIGHT'}],['fuerte',{style:'HEAVY'}],['bien',{type:'SUCCESS'}],['mal',{type:'ERROR'}]]){uno.app.vibrar(tipo);assert.deepEqual({...uno.llamadas.at(-1)[1]},qué)}
+  const {recordatorio}=uno.app;assert.equal((await recordatorio.estado()).puesto,false);assert.equal(await recordatorio.poner({hora:9,minuto:30}),true);const puesto=await recordatorio.estado();assert.deepEqual([puesto.puesto,puesto.hora,puesto.minuto,puesto.permiso],[true,9,30,'granted']);
+  assert.equal(await recordatorio.poner({hora:25,minuto:0}),false);assert.equal(await recordatorio.quitar(),true);
+  const quitado=await recordatorio.estado();assert.deepEqual([quitado.puesto,quitado.hora,quitado.minuto],[false,9,30],'Quitarlo no olvida la hora elegida');assert.equal(await recordatorio.poner(),true);assert.equal((await recordatorio.estado()).hora,9);
+  assert.deepEqual((({hora,minuto})=>[hora,minuto])(await abrir().app.recordatorio.estado()),[20,0]);
+  const negado=abrir({permiso:'denied'});assert.equal(await negado.app.recordatorio.poner({hora:9,minuto:0}),false);assert.equal(negado.avisos.length,0);
+
+  // ---------- El simulador (scripts/ios/simulador.mjs) ----------
+  assert.equal(conZonas('a{top:env(safe-area-inset-top,0px);bottom:calc(8px + env( safe-area-inset-bottom ))}'),'a{top:var(--simulador-top,0px);bottom:calc(8px + var(--simulador-bottom,0px))}');
+  assert.equal(conDedo('@media (hover: hover) and (min-width:700px){a:hover{color:red}}'),'@media (min-width:99999px) and (min-width:700px){a:hover{color:red}}');
+  assert.deepEqual(leerCookie('faraday_sesion=a=b; Path=/; Max-Age=60; HttpOnly',1000),{nombre:'faraday_sesion',valor:'a=b',ruta:'/',caduca:61000});
+  const martes=new Date(2026,11,29,21);assert.equal(próxima({on:{weekday:3,hour:20,minute:0}},martes).getDate(),5);assert.equal(próxima({on:{weekday:4,hour:8,minute:30}},martes).getDate(),30);
+  const servidor=http.createServer((req,res)=>{res.writeHead(200,{'Content-Type':'application/json','Set-Cookie':'sesion=1; Path=/; Max-Age=60; HttpOnly'});res.end(JSON.stringify({z:1,a:req.headers.cookie||'',origen:req.headers.origin||''}))});
+  await new Promise(listo=>servidor.listen(0,'127.0.0.1',listo));
+  try{
+    const teléfono=crearTelefono({datos:path.join(carpeta,'teléfono'),web:WEB,destino:`http://127.0.0.1:${servidor.address().port}`}),pedir=opciones=>teléfono.llamar({complemento:'CapacitorHttp',metodo:'request',opciones});
+    await pedir({url:WEB+'/api/x'});const {ok}=await pedir({url:WEB+'/api/x'});assert.deepEqual(ok.data,{a:'sesion=1',origen:'',z:1},'Guarda la cookie, no manda Origin y entrega el JSON ya leído');
+    for(const url of ['https://otra.example/api/x','https://example.com/'])assert.match((await pedir({url,method:'POST'})).error.message,/solo contesta por/,'Nada sale a internet');
+    teléfono.conectar(false);assert.equal((await pedir({url:WEB+'/api/x'})).error.code,'NSURLErrorDomain');
+    assert.deepEqual(teléfono.llamadas.map(una=>una.complemento+(una.error?' mal':'')),['CapacitorHttp','CapacitorHttp','CapacitorHttp mal','CapacitorHttp mal','Sistema','CapacitorHttp mal']);
+  }finally{servidor.closeAllConnections();servidor.close()}
+}finally{fs.rmSync(carpeta,{recursive:true,force:true})}
+console.log('app-ios: lo que viaja en la app, FARADAY_API, los textos, el adaptador y el simulador correctos');

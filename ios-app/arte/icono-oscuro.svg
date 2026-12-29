@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><!-- Icono en modo oscuro: el azul noche de la portada y el ≈ en coral. -->
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2a2e42"/><stop offset="1" stop-color="#171a27"/></linearGradient>
+    <linearGradient id="onda" gradientUnits="userSpaceOnUse" x1="0" y1="271" x2="0" y2="753"><stop stop-color="#ff8466"/><stop offset="1" stop-color="#ff5b3c"/></linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#fondo)"/>
+  <path d="M212 400c49-40 96-78 150-78s101 38 150 78 96 78 150 78 101-38 150-78M212 624c49-40 96-78 150-78s101 38 150 78 96 78 150 78 101-38 150-78" fill="none" stroke="url(#onda)" stroke-width="102" stroke-linecap="round"/>
+</svg>

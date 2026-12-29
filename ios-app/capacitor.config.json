@@ -1,0 +1,25 @@
+{
+  "appId": "gg.faraday.app",
+  "appName": "Faraday",
+  "webDir": "www",
+  "backgroundColor": "#f7f3e9",
+  "zoomEnabled": false,
+  "loggingBehavior": "debug",
+  "ios": {
+    "contentInset": "never",
+    "allowsLinkPreview": false,
+    "preferredContentMode": "mobile"
+  },
+  "plugins": {
+    "CapacitorCookies": { "disabled": true },
+    "SystemBars": { "style": "LIGHT" },
+    "SplashScreen": {
+      "launchShowDuration": 5000,
+      "launchAutoHide": true,
+      "launchFadeOutDuration": 200,
+      "showSpinner": false
+    },
+    "Keyboard": { "resize": "native" },
+    "LocalNotifications": { "presentationOptions": ["banner", "list", "sound"] }
+  }
+}
