@@ -1,6 +1,6 @@
 # 0152. Aplicación de iPhone con el mismo proyecto que la web
 
-- **Estado:** implementada en `borgesinmas/Aplicación-iOS`; pendiente de que Luis la revise, de compilarla en un Mac y de probarla en un iPhone de verdad
+- **Estado:** implementada (PR #225) y compilada con Xcode 27.2 en GitHub Actions; pendiente de probarla en un iPhone de verdad
 - **Fecha:** 2026-12-29
 - **Quién:** Luis, con Claude Code
 - **Relación:** cumple la [0153](0153-denunciar-bloquear-y-borrar-la-cuenta.md), que Apple exige. Sin migración propia

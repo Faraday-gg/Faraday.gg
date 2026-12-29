@@ -24,7 +24,7 @@ days (1) ──< questions (3 por día) ──< answers (1 por pregunta y jugado
 | `public.leagues`, `public.league_members`, `public.daily_results` | `runtime/ligas.json` del servidor local | Ligas de amigos: las ligas, sus miembros (máximo 15) y la distancia media del reto diario jugado el mismo día. |
 | `public.referral_codes`, `public.referrals` | `runtime/referidos.json` del servidor local | Circuito de amigos (referidos): el código de cada jugador y quién invitó a quién, con los premios ya cobrados. |
 | `public.ranks` | `runtime/rangos.json` del servidor local | Clasificatorias de los duelos: valoración, partidas y colchón de cada jugador. |
-| `public.reports`, `public.player_blocks`, `public.sanctions`, `public.sanction_marks` | `runtime/moderacion.json` del servidor local | Denuncias, bloqueos entre jugadores, quién no puede escribir y huellas de cuentas sancionadas que se borraron. **Pendiente de aplicar.** |
+| `public.reports`, `public.player_blocks`, `public.sanctions`, `public.sanction_marks` | `runtime/moderacion.json` del servidor local | Denuncias, bloqueos entre jugadores, quién no puede escribir y huellas de cuentas sancionadas que se borraron. |
 
 ### Qué está en Supabase y qué no
 
@@ -251,7 +251,7 @@ Funciones (sin permisos para `anon` ni `authenticated`):
 
 - Desde la [decisión 0058](decisiones/0058-premios-del-reto-en-el-servidor.md), el servidor apunta también los motivos `reto` y `archivo` (con la fecha de la jornada en `ref`), que el navegador ya no puede declarar. No cambia el esquema. Desde la [decisión 0059](decisiones/0059-premios-de-los-duelos-en-el-servidor.md), también `duelos` y `duelos-bot` (con el id del duelo en `ref`); el tope diario de duelos se cuenta con esos apuntes. Desde la [decisión 0060](decisiones/0060-apuestas-en-bote.md), también `apuesta` (negativo, al empezar el duelo), `apuesta-premio` y `apuesta-devuelta`, con el id del duelo en `ref`.
 - `wallet_move(p_player, p_amount, p_reason, p_ref)`: mueve faradios desde el servidor y lo apunta. Devuelve `{coins}`; `{coins, repeated}` si ese motivo y referencia ya estaban apuntados, sin volver a mover nada; o `{error: 'saldo', coins}` si no llega para cobrar. Sustituye a `progress_credit`, que no se ha borrado.
-- `progress_save(..., p_moves)`: como antes, y además apunta el desglose `{"motivo": cantidad}`. La primera subida se apunta como `saldo-inicial`; lo que el tope o el saldo mínimo recortan, como `tope`. Con la migración `20261230120000_guardado_con_version` (**pendiente de aplicar**), si lo guardado tiene otra versión (`state.rev`) solo mueve el saldo y no pisa el progreso.
+- `progress_save(..., p_moves)`: como antes, y además apunta el desglose `{"motivo": cantidad}`. La primera subida se apunta como `saldo-inicial`; lo que el tope o el saldo mínimo recortan, como `tope`. Con la migración `20261230120000_guardado_con_version`, si lo guardado tiene otra versión (`state.rev`) solo mueve el saldo y no pisa el progreso.
 - `community_propose(...)` y `community_vote(...)`: como antes, y apuntan lo cobrado con la propuesta como referencia.
 
 RLS activado sin políticas y sin permisos para `anon` ni `authenticated`, como el resto.
@@ -529,7 +529,7 @@ Permisos: `grant delete on social_contacts to service_role` (rechazar una solici
 
 Los retos entre amigos no necesitan columna: son mensajes de `social_contacts.messages` con `kind: 'reto'`, `game` y `code`.
 
-### Denuncias, bloqueos y sanciones (migración `20261230100000_moderacion`, pendiente de aplicar)
+### Denuncias, bloqueos y sanciones (migración `20261230100000_moderacion`)
 
 Para denunciar y bloquear ([decisión 0153](decisiones/0153-denunciar-bloquear-y-borrar-la-cuenta.md)). Los jugadores van como en todo el esquema: SHA-256 de su UUID. Las cuatro tablas tienen RLS y solo entra el servidor. Desde el 30 de octubre de 2026 Supabase [no da permisos solo a las tablas nuevas](https://supabase.com/changelog/45329-breaking-change-tables-not-exposed-to-data-and-graphql-api-automatically): toda migración que cree una tabla tiene que darlos a `service_role`, y `tests/moderacion.test.mjs` lo comprueba.
 
@@ -559,17 +559,17 @@ Sin la migración, denunciar y bloquear responden 503, nadie aparece bloqueado y
 
 ### `public.report_add(...)` y `public.report_resolve(p_report, p_action, p_days)`
 
-Migración `20261230100000_moderacion`, **pendiente de aplicar**. `report_add` apunta una denuncia en una sola transacción, con sus topes: 10 al día por jugador y 20 guardadas al día contra el mismo jugador (las de invitados y las de cuentas se cuentan aparte). `report_resolve` es para el responsable: resuelve una denuncia y las demás del mismo contenido. Solo las ejecuta `service_role`, además del dueño de la base de datos en el editor SQL.
+Migración `20261230100000_moderacion`. `report_add` apunta una denuncia en una sola transacción, con sus topes: 10 al día por jugador y 20 guardadas al día contra el mismo jugador (las de invitados y las de cuentas se cuentan aparte). `report_resolve` es para el responsable: resuelve una denuncia y las demás del mismo contenido. Solo las ejecuta `service_role`, además del dueño de la base de datos en el editor SQL.
 
 ### `public.account_erase(p_player, p_guest, p_fee_percent, p_dry)`
 
-Migración `20261230110000_borrar_cuenta`, **pendiente de aplicar**. Borra todo lo de un jugador en una transacción: lo que es solo suyo desaparece y lo que comparte con otros (respuestas, duelos, mercado, libro contable) pasa a un alias al azar que no se guarda en ningún sitio. Con `p_dry = true`, que es lo que hace por defecto, no toca nada y devuelve lo que se perdería. La llama `lib/borrado.mjs`; la cuenta de `auth.users` la borra después el servidor con la API de administración.
+Migración `20261230110000_borrar_cuenta`. Borra todo lo de un jugador en una transacción: lo que es solo suyo desaparece y lo que comparte con otros (respuestas, duelos, mercado, libro contable) pasa a un alias al azar que no se guarda en ningún sitio. Con `p_dry = true`, que es lo que hace por defecto, no toca nada y devuelve lo que se perdería. La llama `lib/borrado.mjs`; la cuenta de `auth.users` la borra después el servidor con la API de administración.
 
 **Una tabla nueva con datos del jugador tiene que añadirse a esta función** en su propia migración. Sin ella, borrar la cuenta responde 503 y no toca nada.
 
 ### `public.player_taken(p_player, p_except)`
 
-En la misma migración, **pendiente de aplicar**. Dice si el jugador (UUID) ya es de una cuenta que no sea `p_except`, mirando `auth.users`. La llama `lib/auth.mjs` antes de dar a una cuenta nueva el jugador del dispositivo, para que dos cuentas no compartan progreso ([decisión 0154](decisiones/0154-que-se-guarda-al-crear-la-cuenta.md)). Solo la ejecuta `service_role`. Sin ella, las cuentas se enlazan como antes.
+En la misma migración. Dice si el jugador (UUID) ya es de una cuenta que no sea `p_except`, mirando `auth.users`. La llama `lib/auth.mjs` antes de dar a una cuenta nueva el jugador del dispositivo, para que dos cuentas no compartan progreso ([decisión 0154](decisiones/0154-que-se-guarda-al-crear-la-cuenta.md)). Solo la ejecuta `service_role`. Sin ella, las cuentas se enlazan como antes.
 
 ### `public.daily_scores(p_day date)`
 
@@ -668,9 +668,9 @@ Las usa `lib/stores.mjs`. Se configuran en el proyecto `faraday-gg` de Vercel, e
 | `20261126120000` | [lobby](../supabase/migrations/20261126120000_lobby.sql) | Crea `lobby_presence` (sin registro en el WAL) y `lobby_events` (Lobby público, con el índice único de turnos `lobby_events_slot_idx`), con RLS y sin permisos públicos. | **Pendiente**: aplicar con confirmación del responsable. Hasta entonces `/api/lobby` responde 503 |
 | `20261126120100` | [amigos_aspecto](../supabase/migrations/20261126120100_amigos_aspecto.sql) | Añade `social_profiles.look` (avatar en la lista de amigos). | **Pendiente**: aplicar con confirmación del responsable. Hasta entonces los amigos salen sin aspecto |
 | `20261201120000` | [amigos_solicitudes](../supabase/migrations/20261201120000_amigos_solicitudes.sql) | Añade `social_contacts.requested_by` (solicitudes por nombre de usuario) y el permiso de borrado para `service_role`. | 2026-12-01, por Luis desde el editor SQL |
-| `20261230100000` | [moderacion](../supabase/migrations/20261230100000_moderacion.sql) | Crea `reports`, `player_blocks`, `sanctions` y `sanction_marks` y las funciones `report_add`, `report_resolve`, `sanction_mark_keep` y `sanction_mark_apply`, con RLS y sin permisos públicos. | **Pendiente**: aplicar con confirmación del responsable, antes de publicar el código. Hasta entonces denunciar y bloquear responden 503 |
-| `20261230110000` | [borrar_cuenta](../supabase/migrations/20261230110000_borrar_cuenta.sql) | Crea `account_erase`, que borra los datos de un jugador, y `player_taken`, que dice si un jugador ya tiene cuenta. No borra nada al aplicarla. | **Pendiente**: aplicar después de la anterior, con confirmación del responsable. Hasta entonces borrar la cuenta responde 503 |
-| `20261230120000` | [guardado_con_version](../supabase/migrations/20261230120000_guardado_con_version.sql) | Vuelve a crear `progress_save` (siete parámetros) para que no pise un progreso guardado con otra versión. No toca datos. | **Pendiente**: aplicar con confirmación del responsable. Sin ella todo funciona, pero dos guardados que se cruzan pueden pisarse. Con ella puesta también guarda el servidor de antes, así que se puede volver atrás sin deshacerla |
+| `20261230100000` | [moderacion](../supabase/migrations/20261230100000_moderacion.sql) | Crea `reports`, `player_blocks`, `sanctions` y `sanction_marks` y las funciones `report_add`, `report_resolve`, `sanction_mark_keep` y `sanction_mark_apply`, con RLS y sin permisos públicos. | 2026-12-29, por Luis desde el editor SQL |
+| `20261230110000` | [borrar_cuenta](../supabase/migrations/20261230110000_borrar_cuenta.sql) | Crea `account_erase`, que borra los datos de un jugador, y `player_taken`, que dice si un jugador ya tiene cuenta. No borra nada al aplicarla. | 2026-12-29, por Luis desde el editor SQL |
+| `20261230120000` | [guardado_con_version](../supabase/migrations/20261230120000_guardado_con_version.sql) | Vuelve a crear `progress_save` (siete parámetros) para que no pise un progreso guardado con otra versión. No toca datos. | 2026-12-29, por Luis desde el editor SQL |
 
 ## Pendiente
 

@@ -2,7 +2,7 @@
 
 - **Fecha:** 2026-12-29
 - **Quién:** Luis, con Claude Code
-- **Estado:** implementada; pendiente de revisar. La migración `20261230120000_guardado_con_version` (sin aplicar) cierra el cruce que queda.
+- **Estado:** implementada. La migración `20261230120000_guardado_con_version` (aplicada el 2026-12-29) cierra el cruce que queda.
 - **Modifica:** qué progreso manda al entrar, de la [0052](0052-preguntas-de-la-comunidad.md) y la [0154](0154-que-se-guarda-al-crear-la-cuenta.md)
 
 ## Contexto
