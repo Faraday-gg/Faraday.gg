@@ -24,7 +24,8 @@ La fase 6 de la 0055 pide tres cosas: órdenes de compra, lista de deseos y vitr
 
 - Quien tiene una unidad y ve una orden de compra de otro jugador puede **venderla al momento** a ese precio, sin poner anuncio: «Vender ya por 1.500 ≈».
 - Se cumple la **orden más alta**; si hay varias al mismo precio, la más antigua.
-- El vendedor cobra el precio menos el **10 %**, que se destruye. Los requisitos son los de vender: correo comprobado y nivel 10.
+- Se vende solo al precio que el vendedor ha leído (`vender-ya` lleva `price`): si la orden más alta ya es otra, no se vende y la hoja pide revisarla.
+- El vendedor cobra el precio menos el **10 %**, que se destruye. Los requisitos son los de vender: correo comprobado y nivel 10. Desde la [0157](0157-freno-a-las-cuentas-en-serie.md), poner una orden también pide nivel 10.
 - No se puede vender ya una unidad que está anunciada: antes hay que retirar el anuncio.
 - Nadie se vende a sí mismo: las órdenes propias no cuentan.
 - La venta queda en el historial y en los indicadores como una más, marcada «orden». Quien puso la orden recibe el aviso «Se ha cumplido tu orden de compra».

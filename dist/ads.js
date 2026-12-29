@@ -1,9 +1,11 @@
 // Anuncios con recompensa (decisión 0039). De momento es solo la interfaz: un anuncio SIMULADO con cuenta atrás.
 // Cuando se integren anuncios de verdad, se cambia solo este archivo: quien lo usa llama a Ads.rewarded() y recibe
 // una promesa que vale true si el anuncio se vio entero (hay premio) y false si se cerró antes o falló (no lo hay).
+// Cerrar con la X un anuncio ya visto no pierde nada: la pista se enseña y la partida queda esperando (false, y
+// continuations.js guarda el recibo).
 (()=>{
   const SECONDS=15;
-  let dialog=null,pending=null,timer=null;
+  let dialog=null,pending=null,timer=null,hint=false;
 
   function build(){
     if(dialog)return dialog;
@@ -17,8 +19,9 @@
 <button type="button" class="game-primary ad-done" hidden>Ver la pista <span aria-hidden="true">→</span></button>`;
     document.body.append(dialog);
     dialog.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopPropagation()}); // Que Escape cierre el anuncio, no el juego.
-    dialog.addEventListener('cancel',()=>finish(false));
-    dialog.addEventListener('click',e=>{if(e.target.closest('[data-ad-close]'))finish(false);else if(e.target.closest('.ad-done')&&!dialog.querySelector('.ad-done').hidden)finish(true)});
+    const close=()=>finish(hint&&!dialog.querySelector('.ad-done').hidden);
+    dialog.addEventListener('cancel',close);
+    dialog.addEventListener('click',e=>{if(e.target.closest('[data-ad-close]'))close();else if(e.target.closest('.ad-done')&&!dialog.querySelector('.ad-done').hidden)finish(true)});
     return dialog;
   }
 
@@ -40,7 +43,7 @@
     const total=duration*1000,start=Date.now();
     const challenge=kind==='tendencias'||kind==='continuation';
     done.textContent=doneLabel||(challenge?'Jugar la partida extra →':'Ver la pista →');
-    done.hidden=true;bar.style.setProperty('--p','0');
+    done.hidden=true;hint=kind==='pista';bar.style.setProperty('--p','0');
     const tick=()=>{
       const left=Math.max(0,total-(Date.now()-start));bar.style.setProperty('--p',String(1-left/total));
       if(left>0){status.textContent=challenge?`La partida extra se desbloquea en ${Math.ceil(left/1000)} s`:`La pista llega en ${Math.ceil(left/1000)} s · si lo cierras antes, no hay pista`;return}

@@ -27,9 +27,10 @@ Esta decisión cubre lo primero.
   | Abandonar | 0 (si abandona el rival, cuenta como ganado) |
 
 - **El tope diario sale del libro contable**: el servidor cuenta los apuntes `duelos` y `duelos-bot` que el jugador tiene ese día. No hace falta ninguna tabla ni columna nueva.
-- **El navegador pide el premio** al terminar el duelo (`POST /api/progreso`, `action: 'premio'`, con `duel`), igual que con el reto. Un duelo se paga una sola vez: el apunte lleva el id del duelo como referencia.
+- **El navegador pide el premio** al terminar el duelo (`POST /api/progreso`, `action: 'premio'`, con `duel`), igual que con el reto. Un duelo se paga una sola vez: el apunte lleva el id del duelo como referencia. La respuesta dice lo que se ha apuntado (experiencia, faradios, nivel, racha y topes) y eso es lo que enseña la pantalla final; sin cuenta, lo calcula el navegador.
 - **El navegador ya no puede declarar el motivo `duelos`.**
 - La experiencia, la batería y las apuestas siguen en el navegador. Sin cuenta, todo sigue igual.
+- **Duelo de tres, ya eliminado:** quien sale antes del final no lo da por contado. Con cuenta, la petición del premio se conserva (los «aún no ha terminado» no gastan intentos; se espera hasta un día) y se paga al acabar; la portada ofrece ver el resultado.
 
 ### Fallo corregido
 

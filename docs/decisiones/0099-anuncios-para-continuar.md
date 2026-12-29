@@ -21,6 +21,8 @@ El servidor identifica al jugador mediante cuenta o cookie HttpOnly, calcula la 
 
 Las modalidades futuras con cupo deben registrar el modo en el servidor y conectar su continuación al componente compartido. Los modos sin límite mantienen su acceso gratuito y una invitación general a Plus; no necesitan un anuncio artificial.
 
+**29 de diciembre de 2026.** Un recibo cumplido ya no caduca a los 15 minutos: vale todo el día de Madrid, el navegador lo guarda hasta cobrarlo y sigue habiendo uno pendiente por modalidad como mucho. Antes, quien esperaba y se quedaba sin red, cerraba con la X o volvía más tarde tenía que esperar otra vez. El tiempo lo sigue midiendo el servidor. El detalle está en [modalidades-y-plus.md](../modalidades-y-plus.md#continuación-con-anuncios).
+
 ## Proveedor real
 
 La interfaz identifica los anuncios como simulados. El temporizador del servidor solo valida esta simulación, no acredita una impresión comercial. Al integrar un proveedor, el desbloqueo debe depender de su confirmación de recompensa completada; no basta con un contador del navegador. La creatividad, el inventario y la configuración del proveedor determinarán la duración disponible: no se garantizan piezas reales de exactamente 15 o 60 segundos. La [documentación oficial de Ad Placement](https://developers.google.com/ad-placement/apis?hl=en) describe la aceptación voluntaria y los eventos `adViewed` y `adDismissed`.

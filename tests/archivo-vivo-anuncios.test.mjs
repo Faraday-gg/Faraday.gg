@@ -50,6 +50,7 @@ await assert.rejects(post('archivo-extra',{from:initial.id}),{status:409});
 
 const cancelled=await post('preparar');
 assert.equal(cancelled.seconds,15);
+assert.equal((await post('estado')).fresh,3,'Quedan tres fotos por ver, y el botón lo sabe');
 await post('cancelar',{date:day,ticket:cancelled.ticket});
 assert.equal((await post('estado')).watched,0);
 await assert.rejects(post('completar',{date:day,ticket:cancelled.ticket}),{status:409});
@@ -85,6 +86,8 @@ time++;
 await post('completar',{date:day,ticket:second.ticket});
 const thirdSet=await post('archivo-extra',{from:firstDone.id,ticket:second.ticket});
 assert.equal(new Set([...initial.scenes,...extra.scenes,...thirdSet.scenes]).size,9);
+assert.equal((await post('estado')).fresh,0,'Vistas todas, la siguiente partida repite fotos');
+assert.ok(!('known' in thirdSet),'Lo que se ha visto no viaja en la partida');
 assert.equal((await database.get(archiveScope,rowDay,'invitado',adKey)).state.ad.grants.length,2);
 assert.equal(await database.get('preview',day,'invitado',adKey),null);
 const shared=createContinuations({store:database,scope:'preview',now:()=>time});
@@ -181,6 +184,20 @@ const curatedDone=await finish(curatedOpening,'curacion',true);
 const curatedExtra=await post('archivo-extra',{from:curatedDone.id},'curacion',true);
 assert.ok(curatedExtra.scenes.every(id=>activeSceneIds.includes(id)));
 assert.equal(new Set([...curatedOpening.scenes,...curatedExtra.scenes]).size,6);
+// Con las siete fotos activas, la tercera partida trae la única nueva y la cuarta ya las repite todas. Al día siguiente
+// no se olvida lo visto.
+const curatedNext=async run=>post('archivo-extra',{from:(await finish(run,'curacion',true)).id},'curacion',true);
+const curatedState=()=>post('estado',{},'curacion',true),newOnes=activeSceneIds.filter(id=>![...curatedOpening.scenes,...curatedExtra.scenes].includes(id));
+assert.equal((await curatedState()).fresh,Math.min(3,newOnes.length));
+let curatedRun=await curatedNext(curatedExtra);
+if(newOnes.length<=3)assert.ok(newOnes.every(id=>curatedRun.scenes.includes(id)),'Las nuevas salen antes que las repetidas');
+curatedRun=await curatedNext(curatedRun);
+if(newOnes.length<=3){
+  assert.equal((await curatedState()).fresh,0);
+  time+=24*3600_000;await finish(curatedRun,'curacion',true);
+  assert.equal((await curatedState()).fresh,0);
+  time-=24*3600_000;
+}
 assert.ok(!activeSceneIds.includes('02'));
 const legacyPhoto=await post('archivo-estado',{legacy:{index:1,guesses:[1940]}},'historial');
 assert.deepEqual(legacyPhoto.scenes,['01','02','03']);

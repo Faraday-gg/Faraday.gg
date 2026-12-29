@@ -6,7 +6,7 @@
 // (CLIPS) y el que viaja al servidor (SALON_ACTS en lib/casino.mjs). Los diez tienen tecla: del 1 al 0.
 const MAX=140,LINES=40;
 
-export function casinoChat({root,onSay,onEmote,onJump}){
+export function casinoChat({root,onSay,onEmote,onJump,onReport}){
   const coarse=window.matchMedia('(pointer: coarse)');
   const box=document.createElement('div');
   box.className='casino-social';
@@ -45,9 +45,11 @@ export function casinoChat({root,onSay,onEmote,onJump}){
     wake();
   }
   // Un mensaje: va al registro y, si no es antiguo («quiet»), sale en un bocadillo sobre quien habla.
-  function say({id,name,text,mine=false,quiet=false}){
-    const who=document.createElement('b');
+  function say({id,name,text,mine=false,quiet=false,n=null}){
+    // El nombre de otro jugador es un botón: abre la denuncia de ese mensaje (dist/moderacion.js).
+    const reportable=!mine&&n!=null&&onReport,who=document.createElement(reportable?'button':'b');
     who.textContent=name+': ';
+    if(reportable){who.type='button';who.setAttribute('aria-label',`${name}: denunciar o bloquear`);who.addEventListener('click',event=>{event.stopPropagation();onReport({n,name,text:String(text)})})}
     line([who,String(text)],mine?'is-mine':'');
     if(quiet)return;
     bubbles.get(id)?.el.remove();

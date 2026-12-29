@@ -6,24 +6,48 @@
   const alert=document.getElementById('trends-error');
   const home=document.querySelector('.home-trends');
   const prizes=new Map();
+  const EXPIRED='Tu sesión ha caducado. Entra otra vez para ver tu premio.',lost=()=>!!window.Progress?.expired?.();
   const {dateLabel,unitOfTime,timeLabel,fmt,fmtValue}=window.TrendsBoard;
   const pointsLabel=value=>`${fmt(value)} ${value===1?'punto':'puntos'}`;
   const text=value=>escapeHtml(String(value));
+  const COIN='<span aria-hidden="true">≈</span><span class="sr-only"> faradios</span>';
   let edition,chart,opener,view=0,lookKey='',pending=false;
   const element=selector=>content.querySelector(selector);
   // La gráfica y el trazo son los mismos que en los duelos (tendencias-tablero.js).
-  const board=TrendsBoard.create({element,locked:()=>pending||over,
-    onPointer:event=>window.Avatar3D?.lookAt?.(stage.firstElementChild,event.clientX,event.clientY)});
+  const board=TrendsBoard.create({element,locked:()=>pending||over||held,
+    onPointer:event=>window.Avatar3D?.lookAt?.(stage.firstElementChild,event.clientX,event.clientY),onChange:()=>keepDraft()});
 
   // Tiempo por gráfica (Contrato 5, round-timer.js): 45 s desde que la gráfica se ve por primera vez. La fecha de fin se
   // guarda por gráfica, así que recargar o cerrar y volver a abrir no la reinicia. Al agotarse se revela el trazo que
   // haya, completado en horizontal desde donde se dejó; sin trazo, la gráfica se cierra con 0 puntos (`timeout`).
   // El reloj es del navegador: el servidor no guarda cuándo sirvió cada gráfica (lib/tendencias.mjs).
-  // Si al agotarse el tiempo el resultado no se puede guardar, se reintenta solo ante fallos de red o del servidor (5xx)
-  // y como mucho MAX_TRIES veces; después, o ante un rechazo (4xx), se recarga el estado del servidor y la gráfica que
-  // siga abierta se queda sin reloj (gaveUp) para que el jugador la revele a mano en vez de quedarse bloqueado.
-  const MAX_TRIES=4,gaveUp=new Set();
-  let clock=null,clockKey='',over=false,tries=0;
+  // El trazo a medias se guarda al levantar el dedo y al pasar a segundo plano (DRAFT): tras una llamada o si iOS cierra
+  // la app vuelve como estaba y, con el tiempo ya agotado, se completa y se revela sin dejar dibujar más.
+  // Un trazo enviado que no llega (sin red o con el servidor caído) no se pierde ni se puede cambiar ya (held): se para el
+  // reloj, se guarda en el navegador y se manda otra vez, MAX_TRIES veces seguidas y luego al volver la conexión, al pulsar
+  // Revelar o al abrir Traza de nuevo. Ante un rechazo (4xx) con el tiempo agotado se recarga el estado del servidor y la
+  // gráfica que siga abierta se queda sin reloj (gaveUp) para que se revele a mano en vez de quedarse bloqueada.
+  const MAX_TRIES=4,gaveUp=new Set(),HELD='faraday:traza:pendiente',NEW_DAY='Ha empezado un día nuevo: estas son las gráficas de hoy.';
+  let clock=null,clockKey='',over=false,tries=0,held=false,again=0;
+  const saveTrace=trace=>{try{trace?localStorage.setItem(HELD,JSON.stringify(trace)):localStorage.removeItem(HELD)}catch{}};
+  const DRAFT='faraday:traza:trazo';
+  function keepDraft(){
+    if(over||held||!element('[data-trends-reveal]'))return; // Con el tiempo agotado o ya enviado no se toca.
+    const trace=board.trace;
+    try{trace.some((value,i)=>i>0&&value!==null)?localStorage.setItem(DRAFT,JSON.stringify({key:clockKey,trace})):localStorage.removeItem(DRAFT)}catch{}
+  }
+  const dropDraft=()=>{try{localStorage.removeItem(DRAFT)}catch{}};
+  function restoreDraft(){
+    let saved=null;try{saved=JSON.parse(localStorage.getItem(DRAFT))}catch{}
+    if(saved&&(saved.key!==clockKey||!board.restore(saved.trace)))dropDraft();
+  }
+  // El trazo que quedó por enviar de esta misma gráfica; el de otra ya no sirve.
+  function savedTrace(){
+    let saved=null;try{saved=JSON.parse(localStorage.getItem(HELD))}catch{}
+    if(saved?.key===clockKey&&saved.guess?.length===board.draft.length&&saved.guess.every(Number.isFinite))return saved.guess;
+    if(saved)saveTrace();
+    return null;
+  }
   const seconds=()=>edition?.seconds||window.RoundTimer?.SECONDS.traza||45;
   function stopClock(){clock?.stop();clock=null}
   function timerSlot(){
@@ -32,11 +56,9 @@
     return slot;
   }
   function startClock(){
-    stopClock();over=false;tries=0;
-    if(!window.RoundTimer)return;
+    stopClock();
+    if(!window.RoundTimer||gaveUp.has(clockKey))return;
     const token=view;
-    clockKey=`traza:${edition.date}:${edition.game}:${chart.id}`;
-    if(gaveUp.has(clockKey))return;
     clock=RoundTimer.start({key:clockKey,seconds:seconds(),mount:timerSlot(),onExpire:()=>{if(token===view&&dialog.open)timeUp()}});
   }
   function timeUp(){
@@ -76,12 +98,12 @@
   // El aviso se lee donde se ha tocado: bajo los botones de la gráfica; sin gráfica, tras el contenido. Se coloca cada vez
   // porque al repintar la pantalla se va con ella.
   function notice(message=''){
-    const buttons=element('.trends-question-controls .trends-actions');
+    const buttons=element('.trends-question-controls .trends-actions'),before=alert.isConnected&&alert.textContent;
     (buttons||content).after(alert);
     alert.hidden=!message;
     alert.textContent=message;
     // Solo se mueve si el botón estaba tan abajo que el aviso no cabe entero.
-    if(message)alert.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+    if(message&&message!==before)alert.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
   }
 
   function screen(markup,{focus=true}={}){
@@ -97,6 +119,8 @@
 
   function renderQuestion(){
     chart=edition.current;
+    over=held=false;tries=0;
+    clockKey=`traza:${edition.date}:${edition.game}:${chart.id}`;
     board.start(chart);
     progress.textContent=roundLabel(edition.results.length);
     avatar({mood:'nervous'});
@@ -104,57 +128,68 @@
       ${board.heading(chart)}
       ${board.chartMarkup(chart)}
       <div class="trends-question-controls">
-      ${board.controlsInner(chart,{seconds:seconds(),note:edition.game?'Partida extra de práctica · el premio se gana en la diaria.':'Hasta 35 ≈ al día. Cofre Chispa desde 2.700 puntos, una vez por semana.'})}
+      ${board.controlsInner(chart,{seconds:seconds(),note:edition.game?'Partida extra de práctica · el premio se gana en la diaria.':`Hasta 35\u00a0${COIN} al día. Cofre Chispa desde 2.700 puntos, una vez por semana.`})}
       </div>
     </section>`);
     board.bind();
-    startClock();
-    board.update();
+    const saved=savedTrace();
+    if(saved){held=true;board.load(saved);reveal()}
+    else{restoreDraft();startClock();board.update()} // Vencido el plazo, startClock lo revela antes de que se pueda tocar.
   }
 
   addEventListener('resize',()=>{if(dialog.open)board.refresh()});
 
   // timeout: se agotó el tiempo. Con el trazo completo (dibujado o rellenado en timeUp) se envía igual que al pulsar
   // Revelar; si no hay trazo, el servidor cierra la gráfica con 0 puntos.
-  async function reveal({timeout=false}={}){
+  async function reveal({timeout=over}={}){
+    clearTimeout(again); // Un reintento en espera sobra: ya va este.
     if(pending)return;
     pending=true;
-    notice();
+    if(!held)notice();
     board.update();
     const token=view,key=clockKey,asked=chart,draft=board.draft;
     const blank=draft.some(value=>value===null);
     avatar({mood:'wait'});
+    let result;
     try{
-      const result=await request('revelar',{date:edition.date,game:edition.game,chart:chart.id,guess:blank?undefined:draft,timeout:timeout||undefined});
-      window.RoundTimer?.clear(key);
-      document.dispatchEvent(new Event('faraday:played'));
-      if(token!==view)return;
-      edition=result;countStats();
-      const index=result.results.findLastIndex(item=>item.id===chart.id);
-      renderResult(index,{animate:true});
+      result=await request('revelar',{date:edition.date,game:edition.game,chart:chart.id,guess:blank?undefined:draft,timeout:timeout||undefined});
     }catch(error){
       if(token!==view)return;
       avatar({mood:'nervous'});
       if(error.status===409){
-        await load();
+        const day=edition.date;
+        saveTrace();await load();
+        if(edition.date!==day)notice(NEW_DAY);
         return;
       }
-      const transient=!error.status||error.status>=500;
-      if(!over)notice(error.status?error.message:error instanceof SyntaxError?'No se pudo mostrar el resultado. Vuelve a pulsar Revelar.':'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.');
-      else if(transient&&++tries<MAX_TRIES){
-        // Con el tiempo ya agotado la gráfica no se queda abierta: se vuelve a intentar cerrarla.
-        notice('No se pudo guardar el resultado. Reintentando…');
-        setTimeout(()=>{if(token===view&&chart===asked&&dialog.open&&over)timeUp()},3000);
-      }else{
-        gaveUp.add(key);
-        const message=transient?'No se pudo guardar el resultado. Revela la gráfica cuando vuelva la conexión.':error.message;
-        await load();
-        if(dialog.open&&element('[data-trends-reveal]'))notice(message);
+      if(error.status<500){
+        held=false;saveTrace();
+        if(!over){notice(error.message);return}
+        gaveUp.add(key);await load();
+        if(dialog.open&&element('[data-trends-reveal]'))notice(error.message);
         return;
       }
+      held=true;stopClock();
+      if(!blank)saveTrace({key,guess:draft});
+      notice((error.status||error instanceof SyntaxError?'No se pudo revelar la gráfica.':'Se ha ido la corriente.')+
+        (blank?' Se acabó el tiempo sin trazo: verás el resultado al volver la conexión.':' Tu trazo está guardado y se revela solo al volver la conexión.'));
+      if(++tries<MAX_TRIES)again=setTimeout(()=>{if(token===view&&chart===asked&&held&&dialog.open)reveal()},3000);
+      return;
     }finally{
-      if(token===view){pending=false;if(element('[data-trends-reveal]'))board.update()}
+      if(token===view){
+        pending=false;
+        if(element('[data-trends-reveal]')){board.update();if(held)element('[data-trends-reveal]').disabled=false}
+      }
     }
+    // Fuera del try: un fallo al pintar el resultado no es un corte de red.
+    window.RoundTimer?.clear(key);saveTrace();dropDraft();
+    document.dispatchEvent(new Event('faraday:played'));
+    if(token!==view)return;
+    held=false;notice();edition=result;countStats();
+    renderResult(result.results.findLastIndex(item=>item.id===asked.id),{animate:true});
+    const saved=result.results.findLast(item=>item.id===asked.id),near=.5*10**-(asked.precision??4)+1e-9;
+    if(!saved.blank&&(blank||saved.guess.some((value,i)=>Math.abs(value-draft[i])>near)))
+      element('.trends-points')?.insertAdjacentHTML('afterend','<p class="trends-caption">Esta gráfica ya la habías jugado en otro dispositivo: cuenta aquel trazo.</p>');
   }
 
   async function loadPeerTraces(result,animate=false){
@@ -197,7 +232,7 @@
       const [data]=await Promise.all([collect(),drawn]);
       if(!data||!layer.isConnected)return;
       layer.innerHTML=data.traces.map(values=>`<polyline points="${board.line(result,values)}"/>`).join('');
-      status.textContent=data.simulated?`${fmt(data.traces.length)} trazos simulados de ejemplo.`:
+      status.textContent=data.simulated?`${fmt(data.traces.length)} trazos ${window.FaradayApp?.ios?'':'simulados '}de ejemplo.`:
         `${fmt(data.traces.length)} ${data.traces.length===1?'trazo de otro jugador':'trazos de otros jugadores'} de hoy.`;
       if(motion)await board.sweep(graph,'others',950);
       if(layer.isConnected)board.labelEnds(graph,result,true,data);
@@ -224,7 +259,7 @@
     mood(q.score,animate);
     const result=`<section class="trends-result" data-trends-result="${index}" tabindex="-1" aria-label="Resultado del trazo">
       <p class="trends-caption" data-trends-trace-status role="status"></p>
-      <button class="game-secondary" data-trends-retry-traces type="button" hidden>Reintentar la carga de trazos</button>
+      <button class="game-secondary" data-trends-retry-traces data-reintentar type="button" hidden>Reintentar la carga de trazos</button>
       <div class="trends-points"><strong>${pointsLabel(q.score)}</strong><span>${q.blank?'Sin trazo: se acabó el tiempo':`Error medio: ${shown(q.error)} ${text(changeUnit)}`}</span></div>
       <details class="trends-source" open><summary>Qué pasó</summary>
         ${q.context?`<p>${text(q.context.story)}${q.context.url?` <a href="${text(q.context.url)}" target="_blank" rel="noopener">Ver fuente del contexto ↗</a>`:''}</p>`:''}
@@ -248,6 +283,7 @@
         ${board.plot(q,q)}${result}
       </section>`);
     }
+    window.decir?.(dialog,`${pointsLabel(q.score)}. ${q.blank?'Sin trazo: se acabó el tiempo':`Error medio: ${shown(q.error)} ${changeUnit}`}.`);
     loadPeerTraces(q,animate);
   }
 
@@ -263,16 +299,16 @@
     mood((extra.length?extraTotal:total)/edition.rounds,false);
     const review=(results,offset)=>results.map((result,i)=>`<button class="game-secondary" type="button" data-trends-review="${i+offset}"><span>${text(result.title)}</span><b>${pointsLabel(result.score)}</b></button>`).join('');
     const score=total=>`<div class="trends-points"><strong>${pointsLabel(total)}</strong><span>de ${fmt(1000*edition.rounds)}</span></div>`;
-    const offer=edition.plus?`<section class="trends-replay"><h4>Tu próxima curva te espera</h4><p>Plus activo · partidas sin anuncios.</p>
+    const offer=edition.plus?`<section class="trends-replay"><h4>Tu próxima curva te espera</h4><p>${window.FaradayApp?.plus===false?'Sin esperas.':'Plus activo · partidas sin anuncios.'}</p>
       <button class="game-primary" type="button" data-trends-extra>Jugar otras tres gráficas →</button></section>`:
       `${window.PlusOffers?.render('trends')||''}<div data-continue-slot="trends"></div>`;
     const reward=edition.reward;
     const prize=reward?`<section class="trends-prize" aria-label="Tu recompensa diaria"><div><span class="section-kicker">TU PREMIO DE HOY</span>
-      <h4 data-trends-prize-value>${fmt(reward.amount)} ≈${reward.chest?' · nivel Chispa':''}</h4></div>
-      <p data-trends-prize-status role="status">${window.Progress?.linked?.()?'Guardando tu recompensa…':'Entra con tu cuenta para recogerlo y guardarlo en tu perfil.'}</p>
-      <button class="game-secondary" type="button" data-trends-claim ${window.Progress?.linked?.()?'hidden':''}>Entrar y recoger mi premio</button>
-      <details><summary>Cómo se gana</summary><p>0–1.799 puntos: 10 ≈ · 1.800–2.399: 15 ≈ · 2.400–2.699: 25 ≈ · 2.700–3.000: 35 ≈ y opción a cofre Chispa.</p>
-        <p>El cofre se gana como máximo una vez por semana (de lunes a domingo), en la partida diaria. Los faradios cuentan para el tope común de 400 ≈ al día. Las partidas extra son para practicar, con los mismos premios tengas Plus o no.</p></details></section>`:'';
+      <h4 data-trends-prize-value>${fmt(reward.amount)} ${COIN}${reward.chest?' · nivel Chispa':''}</h4></div>
+      <p data-trends-prize-status role="status">${lost()?EXPIRED:window.Progress?.linked?.()?'Guardando tu recompensa…':'Entra con tu cuenta para recogerlo y guardarlo en tu perfil.'}</p>
+      <button class="game-secondary" type="button" data-trends-claim ${window.Progress?.linked?.()&&!lost()?'hidden':''}>${lost()?'Entrar':'Entrar y recoger mi premio'}</button>
+      <details><summary>Cómo se gana</summary><p>0–1.799 puntos: 10\u00a0≈ · 1.800–2.399: 15\u00a0≈ · 2.400–2.699: 25\u00a0≈ · 2.700–3.000: 35\u00a0≈ y opción a cofre Chispa.</p>
+        <p>El cofre se gana como máximo una vez por semana (de lunes a domingo), en la partida diaria. Los faradios cuentan para el tope común de 400\u00a0≈ al día. Las partidas extra son para practicar${window.FaradayApp?.plus===false?'':', con los mismos premios tengas Plus o no'}.</p></details></section>`:'';
     screen(`<section class="trends-card">
       <h3 tabindex="-1">${heading}</h3>
       ${extra.length?'<h4>Partida diaria</h4>':''}${score(total)}
@@ -282,7 +318,7 @@
       <p class="trends-detail">Mañana tendrás tres gráficas nuevas.</p>
       <div class="trends-actions"><button class="game-secondary" data-close-trends type="button">Cerrar partida</button></div>
     </section>`);
-    if(reward&&window.Progress?.linked?.())collectPrize();
+    if(reward&&window.Progress?.linked?.()&&!lost())collectPrize();
   }
 
   async function collectPrize(){
@@ -297,20 +333,27 @@
       if(result)prizes.set(day,result);
     }
     if(!status.isConnected)return;
+    if(!result&&lost()){status.textContent=EXPIRED;button.textContent='Entrar';button.hidden=false;return}
     if(!result){status.textContent='Tu resultado está guardado. Reintenta recoger el premio.';button.textContent='Recoger mi premio';button.hidden=false;return}
-    element('[data-trends-prize-value]').textContent=`${fmt(result.awarded)} ≈${result.chest?' + cofre Chispa':''}`;
-    status.textContent=result.capped?`${result.awarded?`${fmt(result.awarded)} ≈ guardados. `:''}Has alcanzado el tope diario de faradios.${result.chest?' Tu cofre Chispa está en el perfil.':''}`:
-      result.repeated?'Tu recompensa de hoy ya está guardada en tu perfil.':`+${fmt(result.amount)} ≈ guardados en tu perfil.${result.chest?' ¡Y un cofre Chispa para abrir!':''}`;
-    if(result.weeklyChestClaimed)status.textContent+=' El cofre de precisión de esta semana ya está recogido.';
+    element('[data-trends-prize-value]').innerHTML=`${fmt(result.awarded)} ${COIN}${result.chest?' + cofre Chispa':''}`;
+    status.innerHTML=result.capped?`${result.awarded?`${fmt(result.awarded)} ${COIN} guardados. `:''}Has alcanzado el tope diario de faradios.${result.chest?' Tu cofre Chispa está en el perfil.':''}`:
+      result.repeated?'Tu recompensa de hoy ya está guardada en tu perfil.':`+${fmt(result.amount)} ${COIN} guardados en tu perfil.${result.chest?' ¡Y un cofre Chispa para abrir!':''}`;
+    if(result.weeklyChestClaimed)status.textContent+=' El cofre Chispa de esta semana ya está recogido.';
   }
 
   async function startExtra(button){return window.Continuations?.play('trends',button)}
+  // La partida del servidor ya es otra (casi siempre, porque ha cambiado el día): se carga y se dice.
+  async function reload(error){
+    if(error.status!==409)throw error;
+    const day=edition.date;await load();
+    throw Object.assign(Error(edition.date===day?'Tu partida había cambiado: ya está al día.':NEW_DAY),{status:409});
+  }
   window.Continuations?.register('trends',async offer=>{
     if(!dialog.open)return;
-    const next=offer.results?offer:await request('preparar-extra',{date:edition.date,game:edition.game+1});
+    const next=offer.results?offer:await request('preparar-extra',{date:edition.date,game:edition.game+1}).catch(reload);
     if(next.watch)throw Error('No se pudo recuperar la partida desbloqueada. Inténtalo otra vez.');
     edition=next;if(next.current)renderQuestion();else summary();
-  },()=>request('preparar-extra',{date:edition.date,game:edition.game+1}));
+  },()=>request('preparar-extra',{date:edition.date,game:edition.game+1}).catch(reload));
 
   document.addEventListener('faraday:before-plan',()=>{if(dialog.open)dialog.close()});
 
@@ -328,12 +371,27 @@
       else summary();
     }catch(error){
       if(token!==view)return;
-      screen('<section class="trends-card"><h3 tabindex="-1">No se pudo cargar la partida</h3><button class="game-secondary" type="button" data-trends-retry>Reintentar</button></section>');
+      screen('<section class="trends-card"><h3 tabindex="-1">No se pudo cargar la partida</h3><button class="game-secondary" type="button" data-trends-retry data-reintentar>Reintentar</button></section>');
       notice(error.status?error.message:error instanceof SyntaxError?'':'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.');
     }
   }
 
-  document.addEventListener('faraday:cuenta',()=>prizes.clear());
+  // Al salir de la cuenta (el aviso llega sin «available»), un trazo por enviar no es de quien juegue después.
+  document.addEventListener('faraday:cuenta',({detail})=>{prizes.clear();if(detail&&!detail.account&&!detail.available){saveTrace();dropDraft()}});
+  const onLeave=()=>{if(document.hidden&&dialog.open)keepDraft()};
+  document.addEventListener('visibilitychange',onLeave);
+  addEventListener('pagehide',()=>{if(dialog.open)keepDraft()});
+  // Vuelve la red: se revela el trazo guardado. En la app de iOS lo dice faraday:red, y «Reintentar» lo pulsa app-ios.js.
+  const resend=()=>{if(held&&dialog.open){tries=0;reveal()}};
+  document.addEventListener('faraday:red',({detail})=>{if(detail.conectada)resend()});
+  window.addEventListener('online',()=>{if(dialog.open&&element('[data-trends-retry]'))load();else resend()});
+  // Al volver otro día con Traza abierta, lo que hay delante es de ayer y ya no deja seguir: se carga lo de hoy, una vez.
+  const madrid=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'});let seen='';
+  document.addEventListener('visibilitychange',()=>{
+    const today=madrid.format(new Date());
+    if(document.hidden||!dialog.open||!edition||edition.date>=today||seen===today)return;
+    const lost=held;seen=today;load().then(()=>{if(lost)notice(NEW_DAY)});
+  });
   document.querySelectorAll('[data-open-trends]').forEach(button=>button.addEventListener('click',()=>{
     opener=button;
     if(menuOpen()){
@@ -353,7 +411,8 @@
     else if(button.hasAttribute('data-trends-set'))board.storePoint();
     else if(button.hasAttribute('data-trends-extra'))startExtra(button);
     else if(button.hasAttribute('data-trends-claim')){
-      if(window.Progress?.linked?.())collectPrize();
+      if(lost()&&window.Auth){dialog.close();window.Auth.open()}
+      else if(window.Progress?.linked?.())collectPrize();
       else{dialog.close();document.getElementById('home-account')?.click()}
     }
     else if(button.hasAttribute('data-trends-retry-traces')){

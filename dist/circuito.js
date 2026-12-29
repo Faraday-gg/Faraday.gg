@@ -14,6 +14,8 @@
   const shortDate=id=>new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'long',timeZone:'Europe/Madrid'}).format(new Date(id+'T12:00:00Z'));
   // Quien no ha puesto apodo sale como «Jugador»: en las frases se dice «tu amigo».
   const named=name=>name&&name!=='Jugador'?name:null;
+  // Denunciar y bloquear a quien sale con nombre en el Circuito (dist/moderacion.js).
+  const safety=one=>one.id&&!one.blocked&&window.Moderation?Moderation.tools({kind:'circuito',id:one.id},one.name):'';
   // Escalones del Circuito: lo que se gana al llegar a cada número de amigos conectados (además del cofre por amigo).
   const TIERS=[[1,'Camiseta Cable pelado'],[3,'Cofre Tormenta'],[5,'Bobina de Tesla'],[10,'Jaula de Faraday']],SOCKETS=10;
   let state=null,busy=false,seq=0;
@@ -56,7 +58,7 @@
       const claimed=await call('reclamar');
       if(claimed.ok&&window.Progress){const result=Progress.circuitPrizes(claimed.data.prizes,claimed.data.connections,claimed.data.server);if(result.text)notes.push(result.text)}
     }else if(window.Progress)Progress.circuitPrizes([],state.connections,state.server);
-    if(window.Progress){const current=Progress.circuitCurrent(state.current,state.rules.currentCharge);if(current)notes.push(current)}
+    if(window.Progress){const current=Progress.circuitCurrent(state.current,state.rules.currentCharge,state.rules.currentFriends);if(current)notes.push(current)}
     if(notes.length)setTimeout(()=>showToast(notes.join(' · ')),400);
     if(!shell.hidden&&shell.dataset.screen==='main')render();
     return state;
@@ -68,22 +70,29 @@
     const response=await call('abrir',{code,...identity()});
     if(!response.ok&&response.status!==404&&response.status!==400)return; // sin servidor: se intenta la próxima vez
     saved.del('de');
-    if(response.ok&&response.data.linked){open();renderWelcome(response.data)}
+    if(response.ok&&response.data.linked)alQuedarLibre(()=>{open();renderWelcome(response.data)});
+  }
+  // El enlace de un duelo, de una liga o del mercado también lleva ?de=: la bienvenida espera a que se cierre esa pantalla, sin taparla.
+  function alQuedarLibre(hacer){
+    const delante=['#duel-shell','#league-shell','#market-shell','#game-shell'].map(id=>$(id)),libre=()=>delante.every(una=>una.hidden);
+    if(libre()){hacer();return}
+    const mira=new MutationObserver(()=>{if(libre()){mira.disconnect();hacer()}});
+    for(const una of delante)mira.observe(una,{attributeFilter:['hidden']});
   }
   function renderWelcome(data){
     shell.dataset.screen='welcome';const sponsor=data.sponsor,body=window.Progress?Progress.look().body:'hombre';
     content.innerHTML=`<p class="duel-kicker">Circuito de amigos</p>
 <div class="circuit-welcome">${avatar(sponsor.avatar,'big')}<span class="circuit-spark" aria-hidden="true">⚡</span></div>
 <h2 id="circuit-title">${named(sponsor.name)?`<b>${escapeHtml(sponsor.name)}</b> te ha invitado`:'Un amigo te ha invitado'}. <em>¿Te acercas más?</em></h2>
-<p class="circuit-lead">Juega el reto de hoy: al terminar verás su resultado y te llevas un <b>cofre Rayo</b> y ${body==='mujer'?'el <b>gorro':'la <b>gorra'} Enchufe</b>, exclusiva para quien entra invitado.</p>
-<p class="duel-note">Si juegas el reto ${data.days} días en tus primeras dos semanas, los dos ganáis más: tú, 150 ≈; ${named(sponsor.name)?escapeHtml(sponsor.name):'quien te invitó'}, otro cofre. Y cada día que juguéis los dos, batería extra.</p>
-<button class="game-primary" type="button" data-circuit="play">Jugar el reto de hoy <span aria-hidden="true">→</span></button>`;
+<p class="circuit-lead">Juega el reto de hoy: al terminar verás su resultado y te llevas un <b>cofre Rayo</b> y ${body==='mujer'?'el <b>gorro Enchufe</b>, exclusivo':'la <b>gorra Enchufe</b>, exclusiva'} para quien llega con invitación.</p>
+<p class="duel-note">Si juegas el reto ${data.days} días en tus primeras dos semanas y creas tu cuenta, los dos ganáis más: tú, 150\u00a0<span aria-hidden="true">≈</span><span class="sr-only"> faradios</span>; ${named(sponsor.name)?escapeHtml(sponsor.name):'quien te invitó'}, otro cofre. Y si la tenéis los dos, batería extra cada día que juguéis.</p>
+${safety(sponsor)}<button class="game-primary" type="button" data-circuit="play">Jugar el reto de hoy <span aria-hidden="true">→</span></button>`;
   }
 
   function friendRow(friend){
-    const state=friend.connected?'<span class="circuit-state is-on">Conectado ⚡</span>':friend.expired?'<span class="circuit-state is-off">Se acabó el plazo</span>'
+    const state=friend.connected?'<span class="circuit-state is-on">Conectado ⚡</span>':friend.needsAccount?'<span class="circuit-state">Falta que cree su cuenta</span>':friend.expired?'<span class="circuit-state is-off">Se acabó el plazo</span>'
       :`<span class="circuit-state">${friend.days} de 3 retos · hasta el ${shortDate(friend.until)}</span>`;
-    return `<li class="circuit-friend${friend.connected?' is-on':''}">${avatar(friend.avatar)}<span><b>${escapeHtml(friend.name)}</b>${state}</span></li>`;
+    return `<li class="circuit-friend${friend.connected?' is-on':''}">${avatar(friend.avatar)}<span><b>${escapeHtml(friend.name)}</b>${state}</span>${safety(friend)}</li>`;
   }
   function render(){
     shell.dataset.screen='main';
@@ -91,8 +100,8 @@
     const n=state.connections,on=state.friends.filter(f=>f.connected),next=TIERS.find(([goal])=>goal>n);
     const sockets=Array.from({length:SOCKETS},(_,i)=>{const friend=on[i],tier=TIERS.find(([goal])=>goal===i+1);
       return `<li class="circuit-socket${friend?' is-on':''}${tier?' is-tier':''}" title="${friend?escapeHtml(friend.name):`Enchufe ${i+1}`}${tier?` · ${tier[1]}`:''}">${friend?avatar(friend.avatar,'tiny'):`<span aria-hidden="true">${i+1}</span>`}${tier?`<small>${tier[1]}</small>`:''}</li>`}).join('');
-    const sponsor=state.sponsor?`<div class="circuit-sponsor">${avatar(state.sponsor.avatar)}<p>Te invitó <b>${escapeHtml(state.sponsor.name)}</b>. ${state.sponsor.connected?'Ya estáis conectados ⚡':state.sponsor.expired?'El plazo para conectaros terminó.':`Llevas ${state.sponsor.days} de 3 retos del día (hasta el ${shortDate(state.sponsor.until)}).`}${state.sponsor.today?` Hoy: tú ${times(state.sponsor.today.yours)}${state.sponsor.today.theirs!=null?`, ${escapeHtml(state.sponsor.name)} ${times(state.sponsor.today.theirs)}`:''}.`:''}</p></div>`:'';
-    const current=state.current.length?`<h3 class="league-subtitle">Corriente compartida</h3><ul class="circuit-current">${state.current.map(link=>`<li>⚡ <b>${escapeHtml(link.name)}</b>: +${state.rules.currentCharge} de batería cada día que jugáis los dos, hasta el ${shortDate(link.until)}</li>`).join('')}</ul>`:'';
+    const sponsor=state.sponsor?`<div class="circuit-sponsor">${avatar(state.sponsor.avatar)}<p>Te invitó <b>${escapeHtml(state.sponsor.name)}</b>. ${state.sponsor.connected?'Ya estáis conectados ⚡':state.sponsor.needsAccount?`Ya llevas los ${state.rules.days} retos: crea tu cuenta para conectaros.`:state.sponsor.expired?'El plazo para conectaros terminó.':`Llevas ${state.sponsor.days} de 3 retos del día (hasta el ${shortDate(state.sponsor.until)}).`}${state.sponsor.today?` Hoy: tú ${times(state.sponsor.today.yours)}${state.sponsor.today.theirs!=null?`, ${escapeHtml(state.sponsor.name)} ${times(state.sponsor.today.theirs)}`:''}.`:''}</p>${safety(state.sponsor)}</div>`:'';
+    const current=state.current.length?`<h3 class="league-subtitle">Corriente compartida</h3><ul class="circuit-current">${state.current.map(link=>`<li>⚡ <b>${escapeHtml(link.name)}</b>: ${link.account===false?'aún no tiene cuenta. Cuando la cree, ':''}+${state.rules.currentCharge} de batería cada día que jugáis los dos, hasta el ${shortDate(link.until)}${safety(link)}</li>`).join('')}</ul>`:'';
     const pending=state.friends.filter(f=>!f.connected);
     content.innerHTML=`<p class="duel-kicker">Circuito de amigos</p>
 <h2 id="circuit-title">Invita a tus amigos. <em>Ganáis los dos.</em></h2>
@@ -102,21 +111,21 @@ ${sponsor}
 <ol class="circuit-steps">
 <li><b>Comparte tu enlace.</b> También va dentro de tu tarjeta del reto, tus duelos y tus ligas.</li>
 <li><b>Tu amigo juega su primer reto</b> y se lleva un cofre Rayo y una pieza exclusiva.</li>
-<li><b>Cuando juegue 3 retos del día</b> en sus primeras dos semanas, se conecta: tú ganas un cofre Rayo y él, 150 ≈.</li></ol>
+<li><b>Cuando juegue 3 retos del día</b> en sus primeras dos semanas y tenga cuenta, se conecta: tú ganas un cofre Rayo y él, 150\u00a0<span aria-hidden="true">≈</span><span class="sr-only"> faradios</span>.</li></ol>
 ${pending.length||on.length?`<h3 class="league-subtitle">Tus invitados</h3><ul class="circuit-friends">${[...on,...pending].map(friendRow).join('')}</ul>`:''}
 ${current}
 <p class="circuit-faraday">La jaula existió. En 1836 Faraday mandó construir un cubo de más de tres metros y medio, lo cargó de electricidad por fuera y se metió dentro. No notó nada.</p>
 <details class="league-rules"><summary>Reglas</summary><ul>
 <li>Solo cuentan amigos <b>nuevos</b>: quien ya jugaba no puede entrar por tu enlace.</li>
-<li>Un amigo se conecta al jugar el reto del día, ese mismo día, en <b>3 días distintos</b> dentro de sus primeros 14. El archivo no cuenta.</li>
-<li>Las ${state.rules.chests} primeras conexiones dan un <b>cofre Rayo</b> cada una; desde la 11.ª, 50 ≈ (hasta 20 al mes).</li>
+<li>Un amigo se conecta al jugar el reto del día, ese mismo día, en <b>3 días distintos</b> dentro de sus primeros 14, y tener cuenta (si la crea después, esos días le valen). El archivo no cuenta.</li>
+<li>Las ${state.rules.chests} primeras conexiones dan un <b>cofre Rayo</b> cada una; desde la 11.ª, 50\u00a0<span aria-hidden="true">≈</span><span class="sr-only"> faradios</span> (hasta 20 al mes).</li>
 <li>Escalones: camiseta exclusiva con 1 amigo, cofre Tormenta con 3, sudadera Bobina de Tesla con 5 y universitaria Jaula de Faraday con 10.</li>
-<li>Durante ${state.rules.current} días, cada día que jugáis los dos el reto, <b>+${state.rules.currentCharge} de batería</b> para cada uno.</li></ul></details>`;
+<li>Durante ${state.rules.current} días, cada día que jugáis los dos el reto, <b>+${state.rules.currentCharge} de batería</b> para cada uno. Cuentan los amigos con cuenta, hasta ${state.rules.currentFriends||5} al día.</li></ul></details>`;
   }
   async function share(){
     const code=await loadCode();
     if(!code){showToast('No se ha podido preparar tu enlace. Inténtalo de nuevo.');return}
-    const url=link(location.origin+location.pathname),text='Juega conmigo a Faraday.gg: tres estimaciones al día. Si entras con mi enlace, los dos ganamos un cofre.';
+    const url=link(location.origin+location.pathname),text='Juega conmigo a Faraday.gg: tres estimaciones al día. Con mi enlace ganas un cofre; yo, otro si juegas 3 días y creas cuenta.';
     try{if(navigator.share){await navigator.share({title:'Faraday.gg',text,url});return}await navigator.clipboard.writeText(`${text}\n${url}`);showToast('Enlace copiado. Pégalo en tu grupo de WhatsApp.')}
     catch(error){if(error?.name!=='AbortError')showToast('No se pudo compartir ahora mismo.')}
   }
@@ -133,7 +142,7 @@ ${current}
     if(!$('#profile-shell').hidden)$('#profile-close').click();
     open();render();const token=++seq;
     await loadCode();const result=await sync();if(shell.hidden||token!==seq)return;
-    if(!result){content.innerHTML=`<p class="duel-kicker">Circuito de amigos</p><h2 id="circuit-title">${escapeHtml(lost||'No se ha podido cargar tu Circuito.')}</h2>${lost?'':'<p class="duel-note">El reto diario sigue funcionando. Vuelve a intentarlo más tarde.</p>'}<button class="game-secondary" type="button" data-circuit="retry">Reintentar</button>`;return}
+    if(!result){content.innerHTML=`<p class="duel-kicker">Circuito de amigos</p><h2 id="circuit-title">${escapeHtml(lost||'No se ha podido cargar tu Circuito.')}</h2>${lost?'':'<p class="duel-note">El reto diario sigue funcionando. Vuelve a intentarlo más tarde.</p>'}<button class="game-secondary" type="button" data-circuit="retry" data-reintentar>Reintentar</button>`;return}
     render();
   }
 
@@ -145,8 +154,13 @@ ${current}
   });
   $('#circuit-close').addEventListener('click',close);
   document.addEventListener('click',event=>{if(event.target.closest('[data-open-circuit]'))show()});
-  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!shell.hidden){event.stopImmediatePropagation();close()}},true);
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!shell.hidden&&!document.querySelector('dialog[open],.plus-page:not([hidden])')){event.stopImmediatePropagation();close()}},true);
   document.addEventListener('faraday:look',()=>{if(myCode())loadCode()});
+  document.addEventListener('faraday:bloqueo',()=>{
+    if(shell.hidden)return;
+    if(shell.dataset.screen==='welcome'){content.querySelector('.mod-tools')?.remove();content.querySelector('h2').innerHTML='Un amigo te ha invitado. <em>¿Te acercas más?</em>'}
+    else sync();
+  });
   // Al terminar el reto de hoy: tras guardar las respuestas, se cobra lo que haya y, si te invitaron, se enseña el
   // resultado de quien te invitó (solo ahora que ya has jugado).
   document.addEventListener('faraday:day',({detail})=>{

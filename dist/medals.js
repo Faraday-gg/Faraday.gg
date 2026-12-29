@@ -104,27 +104,39 @@
   // Aviso al conseguir una: una chapa arriba, que no tapa la partida. Al tocarla se abre la ceremonia en el perfil.
   const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
   const best=ids=>[...ids].sort((a,b)=>rank(b)-rank(a))[0];
-  // pending = lo anunciado y aún sin ver: lo nuevo se suma. Espera, sin perderse, mientras el menú, un juego en <dialog> o un
+  // pending = lo anunciado y aún sin ver: lo nuevo se suma. Espera, sin perderse, mientras el menú, un cofre, un juego en <dialog> o un
   // duelo en marcha estén delante: no se vería, no se podría pulsar o taparía el marcador. watch avisa cuando se quitan.
-  let banner=null,bannerTimer=0,pending=[],opener=null,rung=false;
-  const covered=()=>document.body.classList.contains('menu-open')||!!document.querySelector('dialog[open],#duel-hud:not([hidden])');
+  // left = lo que le queda por verse: al volver sigue por donde iba y, si ya se ha visto casi entero, no vuelve.
+  const SHOWN=6500,SEEN=1200;
+  let banner=null,bannerTimer=0,pending=[],opener=null,rung=false,left=SHOWN,since=0;
+  const covered=()=>['menu-open','chest-on'].some(name=>document.body.classList.contains(name))||!!document.querySelector('dialog[open],#duel-hud:not([hidden])');
   const watch=typeof MutationObserver==='function'?new MutationObserver(present):null;
   function announce(ids,onOpen){
     if(!ids.length)return;
-    pending=[...new Set([...pending,...ids])];opener=onOpen;rung=false;banner?.remove();banner=null;
+    pending=[...new Set([...pending,...ids])];opener=onOpen;rung=false;left=SHOWN;banner?.remove();banner=null;
     watch?.observe(document.body,{attributes:true,attributeFilter:['class']});
     watch?.observe(document.documentElement,{attributes:true,attributeFilter:['open','hidden'],subtree:true});
     present();
   }
   function present(){
-    if(watch&&covered()){drop();return}
+    if(watch&&covered()){
+      if(!banner)return;
+      left-=Date.now()-since;if(left<SEEN)hide();else drop();
+      return;
+    }
     if(banner)return;
     const ids=pending,top=best(ids),found=parse(top);
     banner=document.createElement('button');banner.type='button';banner.className='medal-banner';
     banner.innerHTML=`${art(top)}<span><small>${ids.length>1?`${ids.length} logros nuevos`:found.def.kind==='medalla'?'Medalla conseguida':'Insignia conseguida'}</small><b>${label(top)}</b></span><span class="medal-banner-go" aria-hidden="true">→</span>`;
     banner.addEventListener('click',()=>{hide();opener?.()});document.body.append(banner);root.placeToast?.();
-    requestAnimationFrame(()=>banner?.classList.add('show'));clearTimeout(bannerTimer);bannerTimer=setTimeout(hide,6500);
+    requestAnimationFrame(()=>banner?.classList.add('show'));clearTimeout(bannerTimer);since=Date.now();bannerTimer=setTimeout(hide,left);
     if(rung)return;rung=true;
+    // El aviso se va solo: se dice, y dentro de la capa modal que esté delante (lo de fuera no se lee).
+    if(root.decir){
+      const front=[...document.querySelectorAll('[aria-modal=true]')].filter(node=>node.getClientRects().length).at(-1)||document.body;
+      let host=front.querySelector(':scope>.medal-voz');if(!host){host=document.createElement('span');host.className='medal-voz sr-only';front.append(host)}
+      root.decir(host,`${banner.querySelector('small').textContent}: ${label(top)}.`);
+    }
     try{root.Sound?.resume?.();[784,988,1175,1568].forEach((f,i)=>root.Sound?.tone?.(f,.05+i*.09,.32,{type:'triangle',gain:calm()?.02:.05}))}catch{}
   }
   function drop(){clearTimeout(bannerTimer);const old=banner;banner=null;if(!old)return;old.classList.remove('show');setTimeout(()=>old.remove(),400)}

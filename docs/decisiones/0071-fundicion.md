@@ -30,6 +30,7 @@ La 0055 pide una fundición: «quemar 5 artículos para obtener 1 de la rareza s
 - Las legendarias no se funden: no hay rareza siguiente.
 - Si ya se tienen todas las de la rareza siguiente, no se puede fundir (y no se pierde nada).
 - No cuesta faradios.
+- Las piezas fijas, las que se trajeron de jugar sin cuenta sin que cupieran por precio ([0154](0154-que-se-guarda-al-crear-la-cuenta.md)), no se reciclan ni se funden.
 
 ### Lo que pasa con las piezas destruidas
 

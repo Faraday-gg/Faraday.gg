@@ -68,17 +68,22 @@ assert.deepEqual(['racha-1','triplete','casi-4','retos-2','cerca-3'].sort((a,b)=
 
 // El aviso espera con el menú, un juego en <dialog> o un duelo delante, y no se pierde: sale al quitarse, con todo sumado.
 {
-  let covered=true,watch=null,shown=null;
+  let covered=true,layer='menu-open',watch=null,shown=null,now=0,wait=0;
   const node=()=>({className:'',innerHTML:'',classList:{add(){},remove(){}},addEventListener(type,run){this.click=run},remove(){if(shown===this)shown=null}});
-  const body={classList:{contains:name=>name==='menu-open'&&covered},append(one){shown=one}};
-  const web={document:{body,documentElement:{},createElement:node,querySelector:()=>null},matchMedia:()=>({matches:true}),requestAnimationFrame:run=>run(),setTimeout:()=>0,clearTimeout(){},
-    MutationObserver:class{constructor(run){watch=run}observe(){}disconnect(){watch=null}}};
+  const body={classList:{contains:name=>name===layer&&covered},append(one){shown=one}};
+  const web={document:{body,documentElement:{},createElement:node,querySelector:()=>null},matchMedia:()=>({matches:true}),requestAnimationFrame:run=>run(),setTimeout:(run,ms)=>{if(ms!==400)wait=ms;return 0},clearTimeout(){},Date:{now:()=>now},
+    MutationObserver:class{constructor(run){this.run=run}observe(){watch=this.run}disconnect(){watch=null}}};
   web.window=web;vm.createContext(web);vm.runInContext(fs.readFileSync(new URL('../dist/medals.js',import.meta.url),'utf8'),web,{filename:'dist/medals.js'});
   let opened=0;const open=()=>opened++;
   web.Medals.announce(['racha-1'],open);web.Medals.announce(['casi-2'],open);assert.equal(shown,null,'Con el menú abierto no sale');
   covered=false;watch();assert.match(shown.innerHTML,/2 logros nuevos/,'Al cerrarlo sale, con los dos logros');
-  covered=true;watch();covered=false;watch();assert.match(shown.innerHTML,/2 logros nuevos/,'Si el menú se abre a mitad, vuelve a salir');
-  shown.click();assert.equal(opened,1);assert.equal(watch,null,'Una vez visto, deja de vigilar');
+  assert.equal(wait,6500);
+  now=2500;covered=true;watch();now=9000;covered=false;watch();assert.match(shown.innerHTML,/2 logros nuevos/,'Si el menú se abre a mitad, vuelve a salir');
+  assert.equal(wait,4000,'Y le queda lo que le quedaba: no empieza de nuevo');
+  now=10000;shown.click();assert.equal(opened,1);assert.equal(watch,null,'Una vez visto, deja de vigilar');
+  web.Medals.announce(['racha-2'],open);assert.equal(wait,6500,'Un logro nuevo sí empieza de cero');
+  now=15500;covered=true;watch();assert.equal(watch,null,'Visto casi entero, no vuelve al cerrar el menú');
+  layer='chest-on';shown=null;web.Medals.announce(['legendario'],open);assert.equal(shown,null,'Con un cofre abierto tampoco sale');covered=false;watch();assert.match(shown.innerHTML,/conseguida/);
 }
 
 // El aviso de una medalla no destripa un cofre: con uno abierto (o pidiéndose al servidor) no se mira si hay logros nuevos,
@@ -89,6 +94,6 @@ assert.deepEqual(['racha-1','triplete','casi-4','retos-2','cerca-3'].sort((a,b)=
   const show=progress.slice(progress.indexOf('function showChest('),progress.indexOf('function buyChest('));
   const saved=show.indexOf('save();'),played=show.indexOf('ChestOpen.play('),painted=show.lastIndexOf('refresh();');
   assert.ok(saved>0&&saved<played&&played<painted,'showChest: guardar, abrir la animación y repintar, en ese orden');
-  assert.match(show,/onClose:\(\)=>setTimeout\(refresh\)/,'Al cerrar el cofre se anuncian las medallas pendientes');
+  assert.match(show,/onClose:\(\)=>setTimeout\(\(\)=>\{refresh\(\);focusChest\(type\)\}\)/,'Al cerrar el cofre se anuncian las medallas pendientes');
 }
 console.log(`OK: ${TOTAL} logros (${MEDALS.length} medallas de 4 niveles y ${BADGES.length} insignias), regla, avance e identificadores.`);

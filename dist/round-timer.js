@@ -68,6 +68,15 @@
     if(entry.end-at>entry.total){entry.end=at+entry.total;return true}
     return false;
   }
+  // Los avisos hablados, también para los relojes que no son de aquí (duelos y Ascensión): con la duración de la ronda y
+  // los segundos que quedan al empezar a mirar, devuelve una función que da la frase de cada marca una sola vez (o '').
+  function avisos(total,left){
+    const said=new Set(MARKS.filter(mark=>mark>=left));
+    return secs=>{
+      const mark=secs>0&&MARKS.find(value=>secs<=value&&!said.has(value)&&total>value);if(!mark)return '';
+      MARKS.filter(value=>value>=secs).forEach(value=>said.add(value));return `Quedan ${secs} segundos`;
+    };
+  }
   const capOf=maxPause=>(maxPause===undefined?60:Math.max(0,Number(maxPause)||0))*1000;
 
   function build(target,label,first){
@@ -96,7 +105,7 @@
 
     const views=typeof document==='undefined'?[]:[].concat(mount||[]).filter(Boolean).map((target,index)=>build(target,label,index===0));
     let stopped=false,fired=false,auto=false,shown=null,ticker=null;
-    const said=new Set(MARKS.filter(mark=>mark>=Math.ceil(leftOf(entry,cap,Date.now())/1000)));
+    const cue=avisos(entry.total/1000,Math.ceil(leftOf(entry,cap,Date.now())/1000));
     const paused=()=>entry.since!=null;
     const remaining=()=>Math.max(0,leftOf(entry,cap,Date.now()));
     const quiet=()=>{if(!quietWhen)return false;try{return !!quietWhen()}catch{return false}};
@@ -112,8 +121,7 @@
       if(secs===shown)return;
       const before=shown;shown=secs;
       if(before===null||idle||secs===0)return;
-      const mark=MARKS.find(value=>secs<=value&&!said.has(value)&&entry.total>value*1000);
-      if(mark){MARKS.filter(value=>value>=secs).forEach(value=>said.add(value));say(`Quedan ${secs} segundos`)}
+      const text=cue(secs);if(text)say(text);
       if(sound&&secs<=5&&!quiet())try{window.Sound?.tone(880,0,.05,{gain:.022})}catch{}
     }
     function halt(){
@@ -167,5 +175,5 @@
     return {remaining:Math.max(0,left),total:entry.total,paused:entry.since!=null,expired:left<=0};
   }
 
-  window.RoundTimer={start,peek,clear:key=>save(key,null),SECONDS};
+  window.RoundTimer={start,peek,clear:key=>save(key,null),SECONDS,avisos};
 })();

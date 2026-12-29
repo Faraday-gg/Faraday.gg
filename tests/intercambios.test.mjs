@@ -4,11 +4,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {randomUUID} from 'node:crypto';
+import {createHash,randomUUID} from 'node:crypto';
 import {createApi} from '../lib/api.mjs';
 import {fileStore,supabaseStore} from '../lib/stores.mjs';
 import {EDITIONS} from '../lib/catalogo.mjs';
 import {TRADES,tradeCode} from '../lib/intercambios.mjs';
+import {MODERATION} from '../lib/moderacion.mjs';
 
 assert.deepEqual([TRADES.units,TRADES.open,TRADES.idle],[10,5,30*60000]);
 assert.match(tradeCode(()=>0),/^[A-Z2-9]{6}$/);assert.match(tradeCode(()=>.999),/^[A-Z2-9]{6}$/);
@@ -24,7 +25,8 @@ const directory=fs.mkdtempSync(path.join(os.tmpdir(),'casi-intercambios-'));
 let clock=Date.parse(first.from+'T09:00:00Z'),dice=0;
 const auth={async current(request,read){const player=read(request,'faraday_sesion');return player?{account:{id:'u-'+player,email:'x@y.z',player},cookies:[]}:null}};
 // Cada código sale distinto: el dado avanza con cada tirada.
-const api=createApi({playedDays:async()=>200,store:fileStore(path.join(directory,'answers.json')),persistDays:false,now:()=>clock,random:()=>(dice=(dice+.137)%1),auth,log:()=>{}});
+const store=fileStore(path.join(directory,'answers.json'));
+const api=createApi({playedDays:async()=>200,store,persistDays:false,now:()=>clock,random:()=>(dice=(dice+.137)%1),auth,log:()=>{}});
 async function post(body,player){
   const headers={'Content-Type':'application/json'};if(player)headers.cookie='faraday_sesion='+player;
   const response=await api.handle(new Request('http://casi.test/api/progreso',{method:'POST',headers,body:JSON.stringify(body)}));
@@ -37,14 +39,21 @@ const read=(player,id)=>post({action:'intercambio',id},player),cancel=(player,id
 try{
   const luis=randomUUID(),ana=randomUUID(),eva=randomUUID();
   // Luis y Ana compran la edición al salir (números 1 y 2). Eva no tiene nada.
+  // Las cuentas son de hace una semana: para intercambiar hacen falta 7 días (decisión 0157).
+  clock-=7*86400000;
   for(const [player,coins] of [[luis,first.price+500],[ana,first.price],[eva,100]])await post({action:'guardar',state:{v:1,xp:4500},delta:coins},player);
+  clock+=7*86400000;
   for(const player of [luis,ana])assert.equal((await post({action:'comprar-edicion',edition:first.id},player)).status,200);
   const money=async()=>Promise.all([luis,ana,eva].map(coinsOf)),before=await money();
 
   // La lista, vacía: las reglas y lo que se puede ofrecer.
   assert.equal((await post({action:'intercambios'},null)).status,401);
   let r=await post({action:'intercambios'},luis);
-  assert.deepEqual(r.data,{now:clock,rules:{units:10,open:5,minutes:30},trades:[],units:[unit(1)]});
+  assert.deepEqual(r.data,{now:clock,rules:{level:10,units:10,open:5,minutes:30},trades:[],units:[unit(1)]});
+
+  // Con nivel 9 no se crea ni se entra en ninguno (decisión 0157).
+  const verde=randomUUID();await post({action:'guardar',state:{v:1,xp:3600},delta:0},verde);
+  for(const one of [await create(verde,'Verde'),await join(verde,'ABCDEF','Verde'),await offer(verde,1,[]),await confirm(verde,1,0)])assert.deepEqual([one.status,one.data.code],[403,'nivel']);
 
   // Crear: da un código para compartir. El nombre y el avatar se limpian.
   assert.equal((await create(null,'Luis')).status,401);
@@ -107,10 +116,56 @@ try{
   assert.deepEqual(r.data.trades.map(trade=>trade.status),[...Array(TRADES.open).fill('caducado'),'cancelado','hecho']);
   assert.equal((await create(eva,'Eva')).status,200);
 
+  // Uno olvidado caduca aunque quien lo creó no vuelva a mirar: quien llega tarde con el código no entra.
+  r=await create(luis,'Luis');const stale=r.data.trade;clock+=TRADES.idle+1000;
+  r=await join(ana,stale.code,'Ana');assert.deepEqual([r.status,r.data.code],[409,'cerrado']);
+  assert.equal((await read(luis,stale.id)).data.trade.status,'caducado');
+
+  // Con un bloqueo de por medio no se entra: se contesta como a uno cerrado y la sala sigue abierta, sin nombrar a nadie.
+  {
+    const hashOf=player=>createHash('sha256').update(player).digest('hex');
+    for(const player of [ana,eva])await post({action:'guardar',state:{v:1,xp:4500},delta:0},player);
+    const before=(await post({action:'intercambios'},ana)).data.trades.length;
+    await store.moderation.block({blocker:hashOf(luis),blocked:hashOf(ana),name:'Ana',at:clock});clock+=MODERATION.cacheMs+1;
+    const room=(await create(luis,'Luis')).data.trade;
+    for(let n=0;n<2;n++){r=await join(ana,room.code,'Ana');assert.deepEqual([r.status,r.data],[409,{error:'Ese intercambio ya no está abierto.',code:'cerrado'}])}
+    r=await read(luis,room.id);assert.deepEqual([r.data.trade.status,r.data.trade.other,r.data.trade.version,r.data.trade.updatedAt],['abierto',null,0,room.updatedAt]);
+    assert.equal((await post({action:'intercambios'},ana)).data.trades.length,before,'A la persona bloqueada no le desaparece nada');
+    assert.ok((await post({action:'intercambios'},luis)).data.trades.every(trade=>trade.other?.name!=='Ana'),'Quien bloquea no ve los intercambios con la otra persona');
+    r=await join(eva,room.code,'Eva');assert.deepEqual([r.status,r.data.trade.other.name],[200,'Luis']);
+
+    // Si el bloqueo llega justo mientras entra, vuelve a salir: la sala no se cancela y entra otra persona.
+    const late=(await create(luis,'Luis')).data.trade,real=store.community.tradeByCode;
+    store.community.tradeByCode=async()=>null;
+    r=await join(ana,late.code,'Ana');store.community.tradeByCode=real;
+    assert.equal(r.data.code,'cerrado');
+    r=await read(luis,late.id);assert.deepEqual([r.data.trade.status,r.data.trade.other],['abierto',null]);
+    assert.equal((await join(eva,late.code,'Eva')).status,200);
+
+    // Al salir, la versión nunca vuelve atrás: si quien la creó ha cambiado su oferta mientras tanto, una confirmación
+    // de lo que vio antes no puede valer para la siguiente persona.
+    const busy=(await create(luis,'Luis')).data.trade,leave=store.community.tradeLeave;
+    store.community.tradeByCode=async()=>null;
+    store.community.tradeLeave=async(...args)=>{for(let n=0;n<3;n++)await offer(luis,busy.id,[]);return leave(...args)};
+    await join(ana,busy.code,'Ana');Object.assign(store.community,{tradeByCode:real,tradeLeave:leave});
+    r=await read(luis,busy.id);assert.deepEqual([r.data.trade.other,r.data.trade.version],[null,4]);
+    await cancel(luis,busy.id);
+
+    // Un intercambio a medias cuando llega el bloqueo: quien bloquea lo sigue viendo mientras esté abierto, para poder
+    // cancelarlo, y a la persona bloqueada su código le sigue abriendo la sala en la que ya estaba.
+    const gus='00000000-0000-4000-8000-00000000a0a0';await post({action:'guardar',state:{v:1,xp:4500},delta:0},gus);clock+=8*864e5;
+    const half=(await create(luis,'Luis')).data.trade;assert.equal((await join(gus,half.code,'Gus')).status,200);
+    await store.moderation.block({blocker:hashOf(luis),blocked:hashOf(gus),name:'Gus',at:clock});clock+=MODERATION.cacheMs+1;
+    assert.equal((await join(gus,half.code,'Gus')).status,200,'No se le niega la sala que tiene en su lista');
+    const listed=async()=>(await post({action:'intercambios'},luis)).data.trades.some(trade=>trade.id===half.id);
+    assert.ok(await listed(),'Quien bloquea ve el que sigue abierto');
+    assert.equal((await cancel(luis,half.id)).status,200);assert.ok(!await listed(),'Ya cerrado, deja de salirle');
+  }
+
   // Contra Supabase: entrar, ofrecer, confirmar y cancelar son funciones de la base de datos.
   const row={id:9,code:'ABCDEF',a:'a'.repeat(64),b:null,a_name:'Luis',b_name:'',a_avatar:{},b_avatar:{},offer_a:[],offer_b:[],ok_a:false,ok_b:false,status:'abierto',version:0,created_at:'2026-11-20T09:00:00Z',updated_at:'2026-11-20T09:05:00Z'};
   const calls=[],fake=async(url,init={})=>{const target=new URL(url);calls.push({path:target.pathname,query:Object.fromEntries(target.searchParams),method:init.method||'GET',body:init.body?JSON.parse(init.body):null});
-    return Response.json(target.pathname.endsWith('/rpc/trade_cancel')?{error:'cerrado'}:target.pathname.includes('/rpc/')?row:(init.method==='PATCH'?[]:[row]))};
+    return Response.json(target.pathname.endsWith('/rpc/trade_cancel')?{error:'cerrado'}:target.pathname.includes('/rpc/')?row:[row])};
   const remote=supabaseStore({url:'https://proyecto.supabase.co',key:'sb_secret_prueba',fetch:fake}).community,hash='c'.repeat(64),sent=()=>calls.at(-1);
   const made=await remote.tradeCreate(hash,'Luis',{top:'x'},'ABCDEF');
   assert.deepEqual([made.id,made.code,made.aName,made.offerA,made.updatedAt],[9,'ABCDEF','Luis',[],Date.parse('2026-11-20T09:05:00Z')]);
@@ -123,6 +178,12 @@ try{
   await remote.tradesOf(hash,12);assert.deepEqual([sent().query.or,sent().query.order,sent().query.limit],[`(a.eq.${hash},b.eq.${hash})`,'id.desc','12']);
   await remote.tradeExpire(hash,Date.parse('2026-11-20T09:00:00Z'));
   assert.deepEqual([sent().method,sent().query.status,sent().query.updated_at,sent().body],['PATCH','eq.abierto','lt.2026-11-20T09:00:00.000Z',{status:'caducado'}]);
+  await remote.tradeExpire(hash,Date.parse('2026-11-20T09:00:00Z'),'ABCDEF');
+  assert.deepEqual([sent().query.code,sent().query.or,sent().query.status],['eq.ABCDEF',undefined,'eq.abierto']);
+  // Sin migración nueva: la sala se busca y se abandona leyendo y cambiando la tabla.
+  assert.equal((await remote.tradeByCode('ABCDEF')).id,9);assert.deepEqual([sent().method,sent().query.code,sent().query.limit],['GET','eq.ABCDEF','1']);
+  Object.assign(row,{b:hash,version:6});await remote.tradeLeave({id:9,version:4},hash);
+  assert.deepEqual([sent().method,sent().query,sent().body],['PATCH',{select:'id',id:'eq.9',b:'eq.'+hash,status:'eq.abierto',version:'eq.6'},{b:null,b_name:'',b_avatar:{},offer_b:[],ok_a:false,ok_b:false,version:7}]);
 
   console.log('intercambios: OK');
 }finally{fs.rmSync(directory,{recursive:true,force:true})}

@@ -592,6 +592,23 @@
   ];
   // Las piezas de mujer llevan el prefijo «mj-» en el identificador, para que no choquen con las de hombre.
   const CATALOG=[...SHARED,...[...MEN,...morePieces(1)].map(entry=>({...entry,for:'hombre'})),...[...WOMEN,...morePieces(2)].map(entry=>({...entry,id:'mj-'+entry.id,for:'mujer'}))];
+  // Sin marcas ni personajes ajenos (App Store 5.2.1): mismo identificador, precio, rareza y color; cambian el nombre y el
+  // dibujo. Así no se rompen el armario guardado, los cofres, el Pase ni la fundición, que comparten claves con la web.
+  const PROPIAS={'vans-old':'Onda Skate','converse-chuck':'Onda Altas','adidas-samba':'Onda Goma','adidas-superstar':'Onda Plataforma','nb-574':'Onda Runner gris','nike-dunk':'Onda Panda','nike-airmax':'Onda Runner roja',martens:'Botas de cordones',timberland:'Botas de monte','jordan-1':'Onda Altas rojas','gucci-ace':'Onda Raya',
+    'mj-vans-old':'Onda Skate rosas','mj-converse-chuck':'Onda Altas blancas','mj-adidas-gazelle':'Onda Goma rosas','mj-adidas-superstar':'Onda Plataforma rosa','mj-nb-530':'Onda Runner blancas','mj-nike-dunk':'Onda Panda rosa','mj-nike-airmax':'Onda Runner lila','mj-martens':'Botas de cordones burdeos','mj-timberland':'Botas de monte rosas','mj-jordan-1':'Onda Altas azules','mj-gucci-ace':'Onda Raya crema',
+    'plus-rayo':'Sudadera del rayo','mj-plus-rayo':'Sudadera del rayo',aviador:'Gafas de aviador',visor:'Gafas deportivas','mj-redondas':'Gafas redondas doradas','mj-visor':'Gafas deportivas rosas'};
+  const PERSONAJES={sulley:'musgon',stitch:'burbujo',spiderman:'bigotes',ironman:'geodora'};
+  const MARCAS={'The North Face':'Cumbre','Under Armour':'Coraza',Balenciaga:'Voltaje',Suprimo:'Casi',Reebok:'Pista',Adidas:'Trazo',Jordan:'Salto',"Levi's":'Costura',Gucci:'Dinamo',Puma:'Brinco',Fila:'Franja',Nike:'Onda'};
+  if(globalThis.FaradayApp?.ios)for(const entry of CATALOG){
+    if(entry.slot==='costume'&&PERSONAJES[entry.id]){const own=CATALOG.find(one=>one.slot==='costume'&&one.id===PERSONAJES[entry.id]);entry.name=own.name;entry.set=own.set;entry.hidden=true;continue}
+    const set=entry.set&&{...entry.set};
+    if(set){
+      if(set.print?.[0]==='@')set.print=set.top==='baloncesto'?'':'@onda';
+      for(const key of ['hatBrand','bottomLogo','shoesLogo'])if(set[key])set[key]='onda';
+      entry.set=set;
+    }
+    entry.name=PROPIAS[entry.id]||entry.name.replace(new RegExp('\\b('+Object.keys(MARCAS).join('|')+')\\b'),name=>MARCAS[name]);
+  }
   const DEFAULT={costume:'',outfit:'',top:'cam-blanca',bottom:'ancho-lavado',shoes:'skate-blanco',hat:'',hair:'puntas',hairColor:'negro',glasses:'',neck:'',extra:'',face:'chulo',skin:'miel'};
   const DEFAULTS={hombre:DEFAULT,mujer:{costume:'',outfit:'',top:'mj-top-blanco',bottom:'mj-ancho-lavado',shoes:'mj-skate-blanco',hat:'',hair:'mj-liso',hairColor:'castano',glasses:'',neck:'',extra:'',face:'mj-chula',skin:'miel'}};
   const bodyOf=look=>look&&look.body==='mujer'?'mujer':'hombre',defaults=body=>DEFAULTS[body]||DEFAULT;
@@ -632,7 +649,7 @@
   // Piezas de un hueco que puede llevar un cuerpo: las suyas y las compartidas.
   // Las ediciones que aún no han salido no se enseñan.
   const madridDay=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}),madridToday=()=>madridDay.format(new Date());
-  const pieces=(slot,body)=>{const today=madridToday();return CATALOG.filter(entry=>entry.slot===slot&&(!entry.for||entry.for===body)&&!(entry.edition&&entry.edition.from>today))};
+  const pieces=(slot,body)=>{const today=madridToday();return CATALOG.filter(entry=>entry.slot===slot&&(!entry.for||entry.for===body)&&!entry.hidden&&!(entry.edition&&entry.edition.from>today))};
   // Un look siempre completo: las piezas desconocidas (de una versión anterior o más nueva) o del otro cuerpo pasan a las de
   // por defecto. Un look sin cuerpo (anterior a la decisión 0028) es de hombre.
   function normalize(look){

@@ -6,7 +6,7 @@
 .duel-trio-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .duel-trio-head b{font:700 16px var(--display);letter-spacing:-.01em}
 .duel-trio-head small{margin-left:auto;font:700 11px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--g-muted)}
-.duel-trio-new{padding:3px 9px;border-radius:50px;background:var(--g-accent);color:var(--g-on-accent);font:800 10px var(--display);letter-spacing:.12em;text-transform:uppercase}
+.duel-trio-new{padding:3px 9px;border-radius:50px;background:var(--g-accent);color:var(--g-on-accent);font:800 11px var(--display);letter-spacing:.1em;text-transform:uppercase}
 .duel-trio-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .duel-trio-actions .game-secondary{padding:11px 10px;font-size:14px;white-space:normal;line-height:1.2}
 .is-busy .duel-trio-actions button{opacity:.6;pointer-events:none}
@@ -37,15 +37,16 @@
 .duel-search.is-three .duel-figure{max-width:30%}
 
 /* Marcador: la franja de ronda arriba y tres tarjetas iguales, la tuya primera */
-.duel-hud.is-three{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:min(720px,calc(100% - 24px))}
+.duel-hud.is-three{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:8px;width:min(720px,calc(100% - 24px))}
 .duel-hud.is-three .duel-mid{grid-column:1/-1;display:flex;justify-content:center;gap:10px}
-.duel-hud.is-three .duel-player[data-side]{grid-template-columns:1fr;grid-template-areas:"av" "who" "hp" "num";justify-items:center;text-align:center;row-gap:4px;padding:10px 8px}
+.duel-hud.is-three .duel-player[data-side]{grid-template-columns:1fr;grid-template-areas:"av" "who" "hp" "num";justify-items:center;align-content:start;text-align:center;row-gap:4px;padding:10px 8px}
 .duel-hud.is-three .duel-player[data-side=you]{box-shadow:0 0 0 2px var(--g-accent),0 10px 22px -16px #20263066}
 .duel-hud.is-three .duel-player .duel-avatar{--size:40px}
-.duel-hud.is-three .duel-who{max-width:100%;flex-wrap:wrap;justify-content:center;gap:4px}
-.duel-hud.is-three .duel-name{max-width:100%;font-size:14px}
+/* El apodo, en su línea; la medalla y el nivel, debajo: igual en las tres tarjetas, tenga el nombre que tenga. */
+.duel-hud.is-three .duel-player[data-side] .duel-who{width:100%;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:2px 4px}
+.duel-hud.is-three .duel-name{flex:0 0 100%;min-width:0;font-size:14px}
 .duel-hud.is-three .hp{width:100%}
-.duel-hud.is-three .hp-hit{right:8px;left:auto}
+.duel-hud.is-three .duel-player[data-side] .hp-hit{top:20px;right:2px;left:auto;font-size:13px}
 .duel-hud.is-three .duel-level{display:inline}
 /* Eliminado: se queda a la vista, apagado y tachado */
 .duel-player.is-out{opacity:.5;filter:grayscale(.85)}
@@ -86,7 +87,7 @@
   .duel-hud.is-three .duel-player[data-side]{padding:8px 4px}
   .duel-hud.is-three .duel-player .duel-avatar{--size:34px}
   .duel-hud.is-three .duel-name{font-size:12px}
-  .duel-hud.is-three .duel-level{font-size:10px}
+  .duel-hud.is-three .duel-level{font-size:11px}
   .duel-hud.is-three .hp-num{font-size:11px}
   .duel-cols.is-three .duel-col-name{font-size:12px}
   .duel-cols.is-three .duel-col-guess{font-size:13px} /* cabe «331.000.000» en una línea */
@@ -96,7 +97,7 @@
   .dg-asc .duel-cols.is-three .duel-col{padding-inline:2px}
   .dg-asc .duel-cols.is-three .duel-col-name{font-size:11px;letter-spacing:-.02em}
   .dg-asc .duel-cols.is-three .duel-col-guess{font-size:12px}
-  .versus-card{padding-bottom:max(12vh,60px)}
+  .versus-card{padding-bottom:max(12vh,92px)}
   .versus-card .versus-figure{width:min(30vw,34vh)}
   .duel-versus.is-three .versus-mark{font-size:clamp(64px,22vw,120px);top:30%}
   .duel-versus.is-three .versus-meta{display:none}

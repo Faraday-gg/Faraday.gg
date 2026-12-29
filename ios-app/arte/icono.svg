@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><!-- Icono normal: el coral del disco de la marca llena el cuadrado y el ≈ lleva la forma del favicon. Sin esquinas: las pone iOS. -->
+  <defs><linearGradient id="fondo" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff7c5f"/><stop offset="1" stop-color="#ff5b3c"/></linearGradient></defs>
+  <rect width="1024" height="1024" fill="url(#fondo)"/>
+  <path d="M212 400c49-40 96-78 150-78s101 38 150 78 96 78 150 78 101-38 150-78M212 624c49-40 96-78 150-78s101 38 150 78 96 78 150 78 101-38 150-78" fill="none" stroke="#202630" stroke-width="102" stroke-linecap="round"/>
+</svg>

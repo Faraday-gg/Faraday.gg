@@ -12,8 +12,11 @@
 .lobby-me-avatar .duel-avatar svg,.lobby-me-avatar .duel-avatar img{width:100%;height:100%}
 .lobby-me-avatar .duel-edit{width:26px;height:26px;right:-6px;bottom:-4px;box-shadow:0 0 0 2.5px var(--g-bg)}
 .lobby-me-avatar .duel-edit svg{width:13px;height:13px}
+/* Zona de toque de 44 px: crece hacia el avatar y hacia abajo, sin llegar al apodo. */
+.lobby-me-avatar .duel-edit::after{content:'';position:absolute;inset:-9px -9px -12px -12px}
 .lobby-me-info{grid-area:info;min-width:0;display:grid;gap:4px}
 .lobby-name input{width:100%;min-width:0;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--g-fg);font:700 20px/1.1 var(--display);letter-spacing:-.02em;padding:0 0 2px;outline:0}
+@media(max-width:760px){.lobby-name input{padding-top:15px;margin-top:-15px}}
 .lobby-name input:hover{border-bottom-color:var(--g-line)}
 .lobby-name input:focus{border-bottom-color:var(--g-accent)}
 .lobby-level{display:flex;align-items:center;gap:8px}
@@ -60,7 +63,7 @@
 .lobby-tile-art svg{width:28px;height:28px}
 .lobby-tile b,.lobby-option b{font:800 16px/1.1 var(--display);letter-spacing:-.02em}
 .lobby-tile small,.lobby-option small{font-size:12px;font-weight:600;color:#202630e6}
-.lobby-tile-flag{position:absolute;top:12px;right:-30px;padding:3px 34px;background:#202630;color:#ffdb70;font:800 10px var(--display);letter-spacing:.06em;transform:rotate(35deg)}
+.lobby-tile-flag{position:absolute;top:12px;right:-30px;padding:3px 34px;background:#202630;color:#ffdb70;font:800 11px var(--display);letter-spacing:.03em;transform:rotate(35deg)}
 .lobby-tile.is-locked{background:color-mix(in srgb,var(--tile) 38%,var(--g-bg));color:var(--g-fg);cursor:not-allowed}
 .lobby-tile.is-locked small{color:inherit}
 .lobby-tile.is-locked .lobby-tile-art{background:#ffffff1f;opacity:.7}

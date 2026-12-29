@@ -13,6 +13,7 @@ Este documento describe el código existente a 9 de noviembre de 2026 y la evolu
 | Despliegue | Vercel: web estática de `dist/` y una función Node en `fra1` | Configurado en `vercel.json`. |
 | Persistencia personal | `localStorage` del navegador | Estimaciones del jugador, identificador anónimo, notas e historial de cálculos, y el progreso: nivel, faradios, misiones y avatar. |
 | Pruebas | `node:assert`, un proceso Node aislado y un Supabase simulado | Integración del servidor local, banco editorial y función de Vercel con Supabase. |
+| Aplicación de iPhone | Capacitor 9.2.1 en `ios-app/`, con una copia preparada de `dist/` | La misma web dentro de una app, que llama a la API publicada ([decisión 0152](docs/decisiones/0152-aplicacion-de-iphone.md)). |
 
 El esquema de Supabase está creado (ver [Entornos y servicios](#entornos-y-servicios) y [docs/base-de-datos.md](docs/base-de-datos.md)) y el código que lo usa desde el servidor local y desde Vercel está en el repositorio (ver [Despliegue](#despliegue-vercel-y-supabase)). El proyecto de Vercel `faraday-gg` está creado y producción sirve la versión actual desde el 9 de noviembre de 2026 (PR #13), con las dos variables de Supabase configuradas. No hay SDK de Supabase: se usa su API REST con `fetch`. El inicio de sesión opcional y el progreso de la cuenta se atienden desde el servidor; se describen más abajo.
 
@@ -137,6 +138,14 @@ lib/lobby.mjs            Lobby público: salas de 20, presencia, chat con filtro
 lib/lobby-store.mjs      Almacén local y Supabase del lobby: una fila por jugador y eventos de solo inserción
 lib/duelos-juegos.mjs    Tiempos por juego y adaptadores de Ascensión, Traza y Archivo Vivo para los duelos
 lib/voz.mjs              Señalización de la voz de los duelos dentro del estado del duelo (acción `voz` de /api/duelo)
+lib/moderacion.mjs       Denuncias, bloqueos y sanciones (POST /api/moderacion, decisión 0153)
+lib/moderacion-store.mjs Almacén local y Supabase de las denuncias y los bloqueos
+lib/palabras.mjs         Filtro de palabras de los apodos, los chats y las preguntas
+lib/borrado.mjs          Borrar la cuenta o los datos de un invitado (POST /api/auth/borrar, decisión 0153)
+ios-app/                 Proyecto de la app de iPhone (Capacitor y Xcode), con sus propias dependencias
+  arte/                  Dibujos del icono y del arranque; `generar.mjs` hace las imágenes
+  herramientas/          Comprobar el proyecto, registrar archivos Swift y sincronizar desde Windows
+scripts/ios/             Preparar la web para la app, textos que no pueden ir y simulador para Windows
 api/index.mjs            Función de Vercel para toda la API
 vercel.json              Directorio público, región, reescrituras y archivos de la función
 preview-server.mjs       Servidor HTTP local: estáticos + lib/api.mjs
@@ -162,7 +171,7 @@ runtime/                 Estado local generado; excluido de Git
 ## Recorrido de una partida
 
 1. La API lee de Supabase las jornadas de los últimos 30 días con sus preguntas. Las más antiguas del archivo van en el calendario solo como resumen (`archive`: fecha, tema y categorías) y el navegador pide la jornada completa a `/api/day` al abrirla. El calendario también indica `first`, la fecha del reto Nº 1, con la que se numeran los retos. Si una fecha no está publicada allí o Supabase no responde, recurre a `content-engine.mjs`, que funciona así: calcula la fecha en la zona `Europe/Madrid`. Del 9 de agosto al 8 de noviembre de 2026 devuelve las jornadas de `content/archivo/`; para el piloto del 9 al 15 de noviembre, las de `dist/questions.json`; del 16 de noviembre de 2026 al 1 de marzo de 2027, las de `content/jornadas/`, escritas para jugadores de España y de Latinoamérica ([decisión 0046](docs/decisiones/0046-preguntas-de-latinoamerica.md) y [decisión 0145](docs/decisiones/0145-jornadas-a-mano-hasta-marzo.md)). El último día con contenido (`LAST_DAY`) es el del último archivo de esa carpeta. Si falta alguna fecha hasta el 14 de diciembre de 2026, utiliza un banco editorial finito para generar tres preguntas, con referentes distintos. La generación es determinista: la misma fecha produce siempre la misma jornada. Cuando la generación diaria esté activada ([decisión 0017](docs/decisiones/0017-jornada-diaria-generada-con-openai.md), [pasos pendientes](docs/mejoras/activar-jornada-diaria.md)), cada fecha sin jornada escrita a mano tendrá en Supabase una `ia`, creada por OpenAI la noche anterior. En local, además, una jornada generada se conserva en `runtime/days/`; en Vercel no se escribe en disco.
-2. `lib/api.mjs` expone `GET /api/calendar`, `GET /api/day?date=AAAA-MM-DD` y `GET /daily-content.js`. En local los sirve `preview-server.mjs` junto con `dist/`; en Vercel, la función `api/index.mjs`. El navegador refresca el calendario al volver a la pestaña y periódicamente mientras está abierta.
+2. `lib/api.mjs` expone `GET /api/calendar`, `GET /api/day?date=AAAA-MM-DD` (solo hasta hoy en Madrid: las jornadas futuras dan 404) y `GET /daily-content.js`. En local los sirve `preview-server.mjs` junto con `dist/`; en Vercel, la función `api/index.mjs`. El navegador refresca el calendario al volver a la pestaña y periódicamente mientras está abierta.
 3. `app.js` muestra las preguntas, valida un número positivo y calcula la distancia multiplicativa a la respuesta de referencia: `max(estimación / referencia, referencia / estimación)`. `1×` es una respuesta exacta. La puntuación diaria es la media de las tres distancias.
 4. El navegador guarda la progresión y el bloc en `localStorage`. `community.js` crea y conserva un UUID anónimo por navegador. Al cargar, llama a `POST /api/jugador`, que guarda ese UUID en la cookie propia `faraday_jugador` (`HttpOnly`, un año). Si `localStorage` se ha vaciado, la cookie devuelve el UUID y las respuestas guardadas de ese jugador, y el navegador rellena su progreso ([decisión 0009](docs/decisiones/0009-jugador-sin-registro-con-cookie.md)). Sin registro, sin IP y sin huella del dispositivo. Al mostrar resultados, envía el identificador y la estimación a `POST /api/answers`.
    Con sesión iniciada (opcional, [decisión 0022](docs/decisiones/0022-inicio-de-sesion-desde-el-servidor.md)), `POST /api/jugador` devuelve el jugador enlazado a la cuenta y su progreso. El inicio de sesión va por `/api/auth/` (`estado`, `codigo`, `verificar`, `salir`, `google` y `callback`), que `lib/auth.mjs` resuelve con la API REST de Supabase Auth; la sesión queda en las cookies `HttpOnly` `faraday_sesion` y `faraday_refresco`. El navegador no habla con Supabase.
@@ -244,7 +253,7 @@ Quien invita y quien es invitado ganan los dos ([decisión 0038](docs/decisiones
 - **Premios.** Los marca el servidor (una vez cada uno) y los entrega `progress.js`:
   - el invitado recibe un cofre Rayo y la gorra Enchufe, y 150 ≈ al conectarse;
   - quien invita recibe un cofre Rayo por conexión (50 ≈ desde la 11.ª) y piezas exclusivas o un cofre Tormenta en 1, 3, 5 y 10 conexiones.
-- **Corriente compartida.** Durante 30 días, +15 de batería a los dos cada día que juegan ambos.
+- **Corriente compartida.** Durante 30 días, +15 de batería a los dos cada día que juegan ambos. Solo entre amigos con cuenta y 5 al día como mucho (decisión 0157).
 - **Dónde se guarda.** En local, en `runtime/referidos.json`. En Vercel, en las tablas `referral_codes` y `referrals`; la migración `20261112140721_referidos` se aplicó el 12 de noviembre de 2026; si Supabase fallara, la ruta responde 503 y la pantalla dice que el Circuito no está disponible.
 
 ## Avatar, faradios y misiones
@@ -301,6 +310,23 @@ La rama de producción de Vercel es `main`, aunque la rama por defecto del repos
 El repositorio es público y está en la organización `Faraday-gg`. Por eso, en el plan Hobby se despliegan los commits de cualquiera de los dos, aunque el proyecto sea de Álvaro. Ver [decisión 0006](docs/decisiones/0006-vercel-hobby-en-la-cuenta-de-alvaro.md).
 
 Pendiente: copias de seguridad y retención de datos, y observabilidad más allá de los registros de Vercel.
+
+## Aplicación de iPhone
+
+Ver la [decisión 0152](docs/decisiones/0152-aplicacion-de-iphone.md) y [cómo verla en Windows](README.md#ver-la-app-de-iphone-en-windows).
+
+- `scripts/ios/preparar-web.mjs` copia `dist/` a `ios-app/www` (no se sube a Git): quita lo marcado con `data-solo-web`, los archivos que la app no usa y las fotos de las preguntas, que se piden a la web; guarda el calendario del día y se para si queda un texto prohibido.
+- Tres archivos de `dist/` solo los carga la app: `app-ios.js` (crea `window.FaradayApp`, manda la API por HTTP nativo y habla con el teléfono), `app-ios-pantallas.js` (recarga, recordatorio y avisos de red) y `app-ios.css` (la isla y los bordes de la pantalla).
+- Un enlace que llega con una partida en marcha espera a que se cierre esa pantalla, y vale el último (`app-ios.js`). Los textos legales se abren en una capa encima del juego. Toda pantalla que no se pueda cargar sin red enseña un botón «Reintentar» con el atributo `data-reintentar`: al volver la red, la app lo pulsa sola.
+- La app llama a `https://faraday-gg-two.vercel.app` con la cabecera `X-Faraday-App: ios`. `FARADAY_API` cambia el servidor al prepararla.
+- `.github/workflows/ios.yml` pasa las pruebas, compila la app en un Mac de GitHub y la recorre en un iPhone simulado. Firmarla y subirla a TestFlight está pendiente: hace falta la cuenta de Apple Developer.
+
+Variables opcionales en Vercel, solo en Production:
+
+| Variable | Para qué |
+| --- | --- |
+| `REVIEW_EMAIL`, `REVIEW_CODE`, `REVIEW_PASSWORD` | Cuenta con la que Apple revisa la app: entra con un código fijo, sin recibir correo. Se ponen al enviar la app y se quitan después. Si falta una, está apagada. |
+| `MODERATION_WEBHOOK_URL` | Aviso de cada denuncia nueva en un canal de Discord o Slack, sin el texto ni los nombres. |
 
 ## Desarrollo y verificación
 

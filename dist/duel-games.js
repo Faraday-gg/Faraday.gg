@@ -56,8 +56,12 @@
       const entry={key,sent:false,root:null};
       entry.board=window.TrendsBoard.create({element:selector=>(entry.root?.isConnected?entry.root:contentRoot())?.querySelector(selector)??null,locked:()=>entry.sent,
         // La tarjeta del duelo es más estrecha que la pantalla: la gráfica estrecha (la del móvil) se lee mejor en ella.
-        compact:()=>(contentRoot()?.clientWidth||globalThis.innerWidth||0)<720});
+        compact:()=>(contentRoot()?.clientWidth||globalThis.innerWidth||0)<720,
+        onChange:()=>{clearTimeout(marking);marking=setTimeout(sendMark,700)}});
       entry.board.start(view.round.question);
+      // Al volver con la ronda viva (la app cerrada o recargada), se vuelve a dibujar el trazo que quedó apuntado.
+      const kept=view.round.yourMark;
+      if(kept){entry.board.load(kept);marked=`${key}:${JSON.stringify(kept)}`}
       trend=entry;
     }
     return trend;
@@ -69,8 +73,8 @@
   const ascensionCue=raw=>raw>=100?'clavada':raw>=85?'acierto':raw>=60?'cerca':raw>=30?'lejos':raw>0?'fallo':'ko';
   // Los metros que sube cada jugador por ronda (10 m por punto y 500 m de impulso con «1 de un millón»).
   const metresOf=mark=>mark?mark.raw*METRES+(mark.tier==='million'?BONUS_METRES:0):0;
-  // Altura acumulada de cada duelo de Ascensión: {id, rounds: {número: metros}}. Se guarda en la sesión del navegador
-  // para que recargar a mitad de duelo no devuelva el avatar a la plataforma.
+  // La altura la manda el servidor (view.round.climb: la de cada asiento en las rondas ya cerradas). Si no llega (un
+  // servidor anterior), vale lo visto: {id, rounds: {número: metros}}, guardado en la sesión del navegador.
   let climb={id:'',rounds:{}};
   function climbOf(view){
     if(climb.id!==view.id){
@@ -83,7 +87,7 @@
     const own=climbOf(view);if(own.rounds[number]===metres)return;
     own.rounds[number]=metres;try{sessionStorage.setItem('faraday:duelo-ascension',JSON.stringify(own))}catch{}
   }
-  const heightBefore=(view,number)=>Object.entries(climbOf(view).rounds).reduce((sum,[round,metres])=>Number(round)<number?sum+metres:sum,0);
+  const heightBefore=(view,number)=>view.round.climb?.[view.you]??Object.entries(climbOf(view).rounds).reduce((sum,[round,metres])=>Number(round)<number?sum+metres:sum,0);
   // El vuelo: una escena por duelo que se vuelve a colocar en cada pantalla (duel.js repinta el contenido entero).
   let flight=null;
   function flightFor(view,root){
@@ -168,8 +172,8 @@ ${q.detail?`<details class="av-clue"><summary>Pista de la foto original</summary
 <button class="game-primary" type="submit">Confirmar</button></form>
 <div class="form-error dg-asc-help" id="duel-help" role="alert"></div>
 <div class="ascension-question-footer"><button type="button" class="ascension-skip" data-dg="pass">Pasar pregunta</button><p>${fmt(q.count||0)} respuestas válidas</p></div>${rivalSlot}`;
-    if(view.game==='traza')return `<form id="duel-form" class="trends-question-controls" novalidate>${trendFor(view).board.controlsInner(q,{seconds:seconds(view),reveal:'<button class="game-primary" type="submit" data-trends-reveal disabled>Revelar</button>'})}
-<div class="form-error" id="duel-help" role="alert"></div>${rivalSlot}</form>`;
+    if(view.game==='traza')return `<form id="duel-form" class="trends-question-controls" novalidate>${trendFor(view).board.controlsInner(q,{seconds:seconds(view),closing:'al agotarse cuenta el trazo que lleves si sigues en el duelo o si sales de la app con conexión',reveal:'<button class="game-primary" type="submit" data-trends-reveal disabled>Revelar</button><div class="form-error" id="duel-help" role="alert"></div>'})}
+${rivalSlot}</form>`;
     return `<form id="duel-form" class="av-year-form" novalidate><label for="av-year">Año de la foto</label>
 <div class="av-year-controls"><button type="button" data-av="year-down" aria-label="Restar un año">−</button><input id="av-year" name="year" type="number" inputmode="numeric" step="1" min="${q.minYear}" max="${q.maxYear}" placeholder="${q.minYear}–${q.maxYear}" value="${esc(yearOf(view))}" aria-describedby="duel-help" required><button type="button" data-av="year-up" aria-label="Sumar un año">+</button></div>
 <p class="av-year-feedback" id="duel-help" role="alert"></p>
@@ -207,10 +211,14 @@ ${q.detail?`<details class="av-clue"><summary>Pista de la foto original</summary
     }
     return null;
   }
-  // El servidor no ha aceptado la respuesta (Ascensión: no está en la lista): se deja el texto seleccionado para probar otra.
+  // El servidor no ha aceptado la respuesta (Ascensión: no está en la lista): se deja el texto seleccionado para probar otra,
+  // con el aviso a la vista (con el teclado abierto quedaba debajo). Si al enfocar vuelve a salir el teclado, se mira otra vez.
   function retry(view,root){
     window.AscensionAudio?.play('retry');
-    const input=root.querySelector('#dg-text');if(input){input.focus();input.select()}
+    const input=root.querySelector('#dg-text');if(!input)return;
+    input.focus();input.select();
+    const help=root.querySelector('#duel-help'),see=()=>{if(help?.isConnected&&help.textContent)help.scrollIntoView({block:'nearest'})};
+    see();addEventListener('resize',see,{once:true});
   }
   function sent(view,root){
     const mine=view.round.yourGuess;
@@ -240,13 +248,14 @@ ${q.detail?`<details class="av-clue"><summary>Pista de la foto original</summary
   // Devuelve {head, extra}: lo que va antes de la frase de quién pierde vida y lo que va después.
   function reveal(view,ui){
     current=view;const round=view.round,q=round.question,info=round.reveal||{},marks=round.marks||[],you=view.you,mine=round.guesses[you];
+    const gone=ui.out(you); // Eliminado de un duelo de tres: no se le dice que no contestó a tiempo ni se le apuntan ceros.
     if(view.game==='ascension'){
       const mark=marks[you],raw=mark?.raw||0,metres=metresOf(mark),bonus=mark?.tier==='million';
       remember(view,round.number,metres);
-      const answer=mine==null?'Se acabó el tiempo':mine===PASS?'Pregunta pasada':esc(mine);
+      const answer=gone?'Estás fuera':mine==null?'Se acabó el tiempo':mine===PASS?'Pregunta pasada':esc(mine);
       const card=`<section class="ascension-card ascension-result" data-tier="${esc(mark?.tier||'miss')}">
 ${raw?`<p class="ascension-eyebrow">${esc(mark.label)}</p>`:''}<h3 id="duel-title" tabindex="-1">${answer}</h3>
-<div class="ascension-outcome"><p><strong>${metres?'+':''}${int(metres)} m</strong><small>${raw?'+':''}${int(raw)} puntos</small></p>${bonus?`<p class="ascension-bonus">Incluye +${int(BONUS_METRES)} m de impulso extra</p>`:''}</div>
+${gone?'':`<div class="ascension-outcome"><p><strong>${metres?'+':''}${int(metres)} m</strong><small>${raw?'+':''}${int(raw)} puntos</small></p>${bonus?`<p class="ascension-bonus">Incluye +${int(BONUS_METRES)} m de impulso extra</p>`:''}</div>`}
 ${columns(ui,ui.seats.map(seat=>column(view,ui,seat,answerText(round.guesses[seat]),marks[seat]?esc(marks[seat].label):'—')).join(''))}
 </section>`;
       const extra=`<div class="ascension-result-details dg-asc-details">${(info.examples||[]).length?`<details><summary>Otras respuestas <small>· ${fmt(info.count||0)} en total</small></summary><ul>${info.examples.map(one=>`<li>${esc(one.name)} · ${int(one.raw)} ${one.raw===1?'punto':'puntos'} · ${esc(one.label)}</li>`).join('')}</ul></details>`:''}
@@ -261,7 +270,7 @@ ${columns(ui,ui.seats.map(seat=>column(view,ui,seat,answerText(round.guesses[sea
       const changeUnit=q.unit.startsWith('%')?'puntos porcentuales':q.unit;
       const shown=value=>window.TrendsBoard.fmtValue(result,value);
       const head=`<section class="trends-card dg-trends">${trendHeading(q)}${board.plot(q,result,drawn,peers)}
-<div class="trends-points"><strong>${fmt(mark?.score||0)} ${mark?.score===1?'punto':'puntos'}</strong><span>${mine==null?'Sin trazo: se acabó el tiempo':`Error medio: ${shown(mark?.error??0)} ${esc(changeUnit)}`}</span></div></section>
+<div class="trends-points">${gone?'<strong>Estás fuera</strong>':`<strong>${fmt(mark?.score||0)} ${mark?.score===1?'punto':'puntos'}</strong><span>${mine==null?'Sin trazo: se acabó el tiempo':`Error medio: ${shown(mark?.error??0)} ${esc(changeUnit)}`}</span>`}</div></section>
 ${columns(ui,ui.seats.map(seat=>column(view,ui,seat,marks[seat]?`±${esc(shown(marks[seat].error))}`:'Sin trazo',marks[seat]?'de error medio':'—')).join(''))}`;
       // «Qué pasó», como en la partida individual: el contexto, los datos del tramo oculto, la fuente y la tabla.
       const {dateLabel,unitOfTime,timeLabel}=window.TrendsBoard,cut=q.start+q.cut,from=q.history.at(-1),last=actual.at(-1);
@@ -284,9 +293,9 @@ ${facts?`<p>${facts}</p>`:''}<p>${esc(q.detail)}</p><p class="dg-credit">Fuente:
       return {head,extra};
     }
     const mark=marks[you],solo=Math.round((round.points[you]||0)*(Archive()?.MAX_POINTS||1000)/5000);
-    const said=mine==null?'Sin respuesta: se acabó el tiempo.':mark&&!mark.off?'¡Año exacto!':`Tu respuesta: ${esc(mine)} · Diferencia: ${years(mark?.off||0)}`;
+    const said=gone?'Estás fuera.':mine==null?'Sin respuesta: se acabó el tiempo.':mark&&!mark.off?'¡Año exacto!':`Tu respuesta: ${esc(mine)} · Diferencia: ${years(mark?.off||0)}`;
     const head=`<div class="av-round dg-av"><div class="av-stage">${archivePhoto(q,true)}</div>
-<section class="av-panel"><p class="av-score">${int(solo)} de ${int(Archive()?.MAX_POINTS||1000)} puntos</p><h3 id="duel-title" tabindex="-1">${esc(info.year)}</h3>
+<section class="av-panel">${gone?'':`<p class="av-score">${int(solo)} de ${int(Archive()?.MAX_POINTS||1000)} puntos</p>`}<h3 id="duel-title" tabindex="-1">${esc(info.year)}</h3>
 <p>${said}</p><p><strong>${esc(info.title)}</strong><br>${esc(info.place)}</p><p>${esc(info.story)}</p>
 <p class="av-credit">${creditLine(info)}</p></section></div>
 ${columns(ui,ui.seats.map(seat=>column(view,ui,seat,answerText(round.guesses[seat]),marks[seat]?(marks[seat].off?`a ${years(marks[seat].off)}`:'¡Año exacto!'):'—')).join(''))}`;
@@ -302,13 +311,13 @@ ${columns(ui,ui.seats.map(seat=>column(view,ui,seat,answerText(round.guesses[sea
       const number=view.round.number,key=`${roundKey(view)}:${view.phase}`,first=flight.shown!==key;flight.shown=key;
       const before=heightBefore(view,number);
       if(view.phase==='question'){if(first)scene.setState('thinking',{height:before,round:number})}
-      else if(view.phase==='reveal'){
+      else if(view.phase==='reveal'||view.phase==='finished'){ // La última ronda se ve ya con el duelo terminado.
         const mark=view.round.marks?.[view.you],raw=mark?.raw||0,bonus=mark?.tier==='million',height=before+metresOf(mark);
         const reaction=window.Progress?.reaction?.('ascension',ascensionCue(raw),{animate:first});
         const options={animate:first,points:raw,bonus,reaction,round:number};
         const audio=window.AscensionAudio,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
         if(first&&raw>0&&!reduced)Promise.resolve(scene.setHeight(height,{...options,onCue:event=>{if(event==='launch')audio?.launch(raw,bonus);if(event==='land')audio?.response(raw,{bonus})}})).catch(()=>scene.setHeight(height,{animate:false}));
-        else{scene.setHeight(height,options);if(first)audio?.response(raw,{bonus,reason:view.round.guesses[view.you]==null?'timeout':undefined})}
+        else{scene.setHeight(height,options);if(first&&!(view.size===3&&!view.round.alive?.includes(view.you)))audio?.response(raw,{bonus,reason:view.round.guesses[view.you]==null?'timeout':undefined})}
       }
       return;
     }
@@ -365,14 +374,51 @@ ${columns(ui,ui.seats.map(seat=>column(view,ui,seat,answerText(round.guesses[sea
   document.addEventListener('input',event=>{
     if(event.target?.id!=='av-year'||!inDuel(event.target))return;
     if(current?.round)year={key:roundKey(current),value:/^\d{0,4}$/.test(event.target.value)?event.target.value:''};
-    const help=inDuel(event.target).querySelector('#duel-help');if(help)help.textContent='';
+    clearTimeout(marking);marking=setTimeout(sendMark,700);
+    const help=inDuel(event.target).querySelector('#duel-help');if(help&&!help.textContent.startsWith('Tu respuesta no se ha enviado'))help.textContent='';
   });
+  // El año o el trazo marcados se apuntan en el servidor (al dejar de escribir o levantar el dedo, y al pasar a segundo
+  // plano): si el plazo vence con la app parada, cuenta eso, como dice la pantalla. Sin red no llega.
+  let marking=0,marked='';
+  // Lo que se apuntaría ahora (null: nada; undefined: se deja como está). El trazo, solo completo; al irse (leaving) va
+  // el que haya, completado en horizontal como al agotarse el tiempo, sin tocar el dibujo.
+  function markable(view,leaving){
+    const q=view.round.question;
+    if(view.game==='archivo'){
+      if(year.key!==roundKey(view))return;
+      const value=Number(year.value);return year.value&&value>=q.minYear&&value<=q.maxYear?value:null;
+    }
+    if(view.game!=='traza'||trend?.key!==roundKey(view)||trend.sent)return;
+    const {draft,trace}=trend.board;
+    if(!trace.some((value,i)=>i>0&&value!==null))return null;
+    if(trend.board.complete())return [...draft];
+    if(!leaving)return;
+    let last=trace[0];const samples=trace.map(value=>value===null?last:(last=value)),step=(trace.length-1)/draft.length;
+    return draft.map((_,i)=>samples[(i+1)*step]);
+  }
+  async function sendMark(leaving){
+    clearTimeout(marking);
+    const view=current;
+    if(!view?.round||view.round.yourGuess!=null)return;
+    const guess=markable(view,leaving===true);if(guess===undefined)return;
+    const key=roundKey(view),sign=`${key}:${JSON.stringify(guess)}`;
+    if(sign===marked||guess===null&&!marked.startsWith(key+':'))return;
+    marked=sign;
+    try{
+      await playerReady;
+      const response=await fetch('/api/duelo',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'marcar',player:playerId(),id:view.id,round:view.round.number,...(guess!==null&&{guess})})});
+      if(!response.ok&&marked===sign)marked=key+':';
+    }catch{if(marked===sign)marked=key+':'} // No ha llegado: se vuelve a intentar a la próxima.
+  }
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)sendMark(true)});
+  addEventListener('pagehide',()=>sendMark(true));
   document.addEventListener('change',event=>{if(event.target?.matches?.('[data-trends-year]')&&inDuel(event.target))trend?.board.syncEditor()});
   document.addEventListener('keydown',event=>{
     if(!inDuel(event.target)&&!immersion)return;
     // Enter en el valor del editor guarda el punto (no envía el trazo), como en la partida individual.
     if(event.key==='Enter'&&event.target.matches?.('[data-trends-value]')){event.preventDefault();trend?.board.storePoint()}
-    if(event.key==='Escape'&&immersion){event.preventDefault();event.stopPropagation();leaveYear(true)}
+    // Immediate: duel.js escucha en el mismo sitio y con el mismo Escape cerraría además el duelo.
+    if(event.key==='Escape'&&immersion){event.preventDefault();event.stopImmediatePropagation();leaveYear(true)}
   },true);
   addEventListener('resize',()=>trend?.board.refresh());
 

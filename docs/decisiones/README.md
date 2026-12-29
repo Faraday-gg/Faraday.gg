@@ -155,6 +155,13 @@ Registro de decisiones tomadas. Cada una en un archivo numerado `NNNN-titulo-bre
 | [0149](0149-armario-casi-todo-de-pago.md) | El armario deja de regalar piezas: gratis solo el aspecto de salida, unas variaciones, piel y pelo básicos y tres gestos; quien ya jugaba conserva lo que usaba | Aceptada; en producción (PR #217 y #218) | 2026-12-26 |
 | [0150](0150-guia-con-recompensas.md) | Guía de la web con recompensas: ocho capítulos cortos que se pueden saltar, 260 ≈ y un cofre Rayo | Aceptada; en producción (PR #217 y #218) | 2026-12-26 |
 | [0151](0151-corregir-la-cifra-de-preguntas-jugadas.md) | Corregir la cifra de una pregunta ya jugada subiendo su revisión; amplía la 0088 | Vigente | 2026-12-27 |
+| [0152](0152-aplicacion-de-iphone.md) | Aplicación de iPhone con el mismo proyecto que la web: Capacitor en `ios-app/`, recarga en lugar de anuncios y sin Salón, Plus ni voz | Implementada; pendiente de revisar, compilar en un Mac y probar en un iPhone | 2026-12-29 |
+| [0153](0153-denunciar-bloquear-y-borrar-la-cuenta.md) | Denunciar, bloquear y borrar la cuenta, en la web y en la app | Implementada; pendiente de revisar y de aplicar sus dos migraciones | 2026-12-29 |
+| [0154](0154-que-se-guarda-al-crear-la-cuenta.md) | Al crear la cuenta se guarda lo ganado de verdad sin ella; las piezas que no caben se quedan, pero fijas; el apodo y el historial de duelos viajan con la cuenta | Aplicada en el código; pendiente de que Luis la confirme | 2026-12-29 |
+| [0155](0155-varios-dispositivos-se-suman.md) | Lo jugado en varios dispositivos con la misma cuenta se suma: guardados con versión y sin pisarse | Implementada; pendiente de revisar | 2026-12-29 |
+| [0156](0156-dos-toques-no-gastan-ni-destruyen.md) | Dos toques seguidos no borran, cobran ni destruyen nada; comprar un cofre pide confirmar | Implementada; pendiente de revisar | 2026-12-29 |
+| [0157](0157-freno-a-las-cuentas-en-serie.md) | Freno a las cuentas en serie: la batería la cargan 5 amigos con cuenta al día, nivel 10 y 7 días de cuenta para vender, comprar e intercambiar con otros jugadores, el Circuito solo conecta a invitados con cuenta, y en los duelos vale el nivel del servidor | Aplicada en el código; pendiente de confirmar | 2026-12-29 |
+| [0158](0158-repetir-no-cobra-dos-veces.md) | Repetir una operación que no tuvo respuesta no la cobra dos veces, y la bienvenida de una cuenta nueva la da el servidor | Aplicada en el código; pendiente de confirmar | 2026-12-29 |
 
 ## Plantilla
 

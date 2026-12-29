@@ -40,7 +40,7 @@ En cada ronda, **cada jugador pierde vida según lo que le falta para igualar al
 
 ### Abandono y desconexión
 
-- **Abandonar** (botón de salir o cerrar el duelo) equivale a quedar eliminado con 0 de vida en ese momento: la partida **continúa entre los otros dos**. Si abandonan dos, gana el que queda. El que abandona no cobra premio ni experiencia de resultado, y pierde su parte del bote (como en el 1vs1: abandonar es perder).
+- **Abandonar** (botón de salir o cerrar el duelo) equivale a quedar eliminado con 0 de vida en ese momento: la partida **continúa entre los otros dos**. Si abandonan dos, gana el que queda. El que abandona no cobra premio ni experiencia de resultado, y pierde su parte del bote (como en el 1vs1: abandonar es perder). Cerrar estando ya eliminado no es abandonar: se cobra al acabar ([0059](0059-premios-de-los-duelos-en-el-servidor.md)).
 - **Desconectarse** sin salir: igual que hoy, no hay detección de ausencia; quien no responde puntúa 0 en la ronda y los demás le quitan vida. Reconectar (0042) funciona igual: el duelo sigue y se vuelve a él.
 - Mientras se espera el tercer jugador, quien se va (que no sea el creador) simplemente libera su sitio; si se va el creador, el duelo se cancela.
 

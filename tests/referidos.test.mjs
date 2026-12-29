@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {randomUUID} from 'node:crypto';
+import {createHash,randomUUID} from 'node:crypto';
 import {createApi} from '../lib/api.mjs';
 import {fileStore} from '../lib/stores.mjs';
 import {RULES} from '../lib/referidos.mjs';
@@ -22,6 +22,8 @@ const post=async(route,body)=>{const response=await api.handle(new Request('http
 const ref=(action,player,extra={})=>post('referido',{action,player,...extra});
 // Juega el reto de un día, ese mismo día, multiplicando cada cifra real por factor.
 const play=async(player,date,factor=1.5)=>{clock=at(date);for(const q of days.get(date).questions){const r=await post('answers',{question:q.id,player,guess:q.answer*factor});assert.equal(r.status,200)}};
+// Crear la cuenta: el servidor guarda el progreso de ese jugador.
+const signUp=player=>store.community.saveProgress(createHash('sha256').update(player).digest('hex'),{v:1},0,'2026-11-09',0,0);
 const noHashes=data=>assert(!JSON.stringify(data).match(/[0-9a-f]{64}/),'Nunca salen los identificadores de nadie');
 
 try{
@@ -64,6 +66,10 @@ try{
   await play(luis,'2026-11-09',2);await play(marta,'2026-11-09',1.2);
   r=await ref('estado',marta);
   assert(Math.abs(r.data.sponsor.today.yours-1.2)<1e-9);assert(Math.abs(r.data.sponsor.today.theirs-2)<1e-9);assert.equal(r.data.pending,1);
+  // Solo carga con amigos que tengan cuenta (decisión 0157): sin ella, el vínculo sale pero sin días.
+  assert.deepEqual(r.data.current.map(c=>[c.account,c.days]),[[false,[]]]);
+  for(const player of [luis,marta])await signUp(player);
+  r=await ref('estado',marta);
   assert.deepEqual(r.data.current.map(c=>c.days),[['2026-11-09']],'Corriente compartida: el día que jugáis los dos');
   assert.equal((await ref('estado',luis)).data.current[0].name,'Marta');
   r=await ref('reclamar',marta);assert.deepEqual(r.data.prizes,[{kind:'bienvenida',chest:'rayo'}]);
@@ -87,10 +93,32 @@ try{
   // La corriente compartida dura 30 días desde el vínculo.
   clock=at('2026-12-09');assert.deepEqual((await ref('estado',marta)).data.current,[]);
 
+  // Bloqueo (decisión 0153): solo se le marca a quien bloquea. A la otra persona le sale «Jugador», sin nada que lo diga.
+  {
+    const hashOf=player=>createHash('sha256').update(player).digest('hex');
+    await store.moderation.block({blocker:hashOf(luis),blocked:hashOf(marta),name:'Marta',at:clock});
+    // Otra instancia del servidor, sin los bloqueos en memoria.
+    const later=createApi({store,persistDays:false,now:()=>clock,random,log:()=>{}});
+    const pide=async(player,data)=>(await (await later.handle(new Request('http://casi.test/api/referido',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,player})}))).json()),estado=player=>pide(player,{action:'estado'});
+    const mine=(await estado(luis)).friends.find(f=>f.name==='Jugador bloqueado'),theirs=(await estado(marta)).sponsor;
+    assert.deepEqual([mine.blocked,mine.avatar],[true,{}]);
+    assert.deepEqual([theirs.name,theirs.avatar,'blocked' in theirs],['Jugador',{},false]);
+    // Volver a abrir el enlace no le devuelve el apodo: con «Jugador» en el Circuito, lo delataría.
+    assert.deepEqual((await pide(marta,{action:'abrir',code,name:'Marta'})).sponsor,{name:'Jugador',avatar:{}});
+    const [entry]=await store.moderation.blocks(hashOf(luis));await store.moderation.unblock(hashOf(luis),entry.id);
+  }
+
   // A partir de la conexión 11, faradios en lugar de cofre.
   const many=Array.from({length:10},()=>randomUUID());
   clock=at('2026-11-09');for(const p of many)assert.equal((await ref('abrir',p,{code})).data.linked,true);
   for(const date of ['2026-11-09','2026-11-10','2026-11-11'])for(const p of many)await play(p,date);
+  // Sin cuenta no son conexión, por mucho que hayan jugado (decisión 0157): ni premio, ni plazo que se acabe.
+  r=await ref('reclamar',luis);assert.deepEqual([r.data.connections,r.data.prizes],[1,[]]);
+  clock=at('2026-11-30');r=await ref('estado',luis);
+  assert.deepEqual(r.data.friends.filter(f=>f.needsAccount).map(f=>[f.days,f.connected,f.expired]),Array(10).fill([3,false,false]));
+  r=await ref('estado',many[0]);assert.deepEqual([r.data.sponsor.needsAccount,r.data.sponsor.expired,r.data.sponsor.connected],[true,false,false]);
+  // Al crearla se conectan con los días que ya llevaban.
+  for(const p of many)await signUp(p);clock=at('2026-11-11');
   r=await ref('reclamar',luis);
   assert.equal(r.data.connections,11);
   assert.deepEqual(r.data.prizes.map(p=>p.chest||p.coins),[...Array(9).fill('rayo'),RULES.extraCoins],'Las 10 primeras conexiones dan cofre; la 11.ª, faradios');

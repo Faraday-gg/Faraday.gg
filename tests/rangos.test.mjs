@@ -7,7 +7,7 @@ import path from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {createApi} from '../lib/api.mjs';
 import {fileStore} from '../lib/stores.mjs';
-import {RANKED_MIN_LEVEL,RANKS,RULES,TOP,rankOf,applyResult,publicRank,expected,fresh,memoryRanks} from '../lib/rangos.mjs';
+import {RANKED_MIN_LEVEL,RANKS,RULES,TOP,rankOf,applyResult,publicRank,expected,fresh,memoryRanks,createRanked} from '../lib/rangos.mjs';
 import {RULES as DUEL} from '../lib/duelos.mjs';
 import {editorialDays} from '../content-engine.mjs';
 
@@ -15,7 +15,7 @@ const directory=fs.mkdtempSync(path.join(os.tmpdir(),'casi-rangos-'));
 let clock=Date.parse('2026-11-12T10:00:00Z'),seed=11;
 const random=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 function build(store){
-  const api=createApi({store,persistDays:false,now:()=>clock,random,log:()=>{}});
+  const api=createApi({playedDays:async()=>200,store,persistDays:false,now:()=>clock,random,log:()=>{}});
   return async(action,player,extra={})=>{
     const response=await api.handle(new Request('http://casi.test/api/duelo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,player,...extra})}));
     return {status:response.status,data:await response.json()};
@@ -131,6 +131,15 @@ try{
   // La cumbre: los Científicos se ordenan por puntos.
   const cumbre=await duel2('rango',players[0]);assert.equal(cumbre.data.position,1);assert.equal(cumbre.data.top[0].pr,100);assert.equal(cumbre.data.top[0].you,true);
   assert.equal((await duel2('rango',players[1])).data.position,null);assert.equal(low.data.players[1].rank.label,'Oro III');
+
+  // Con un bloqueo, solo quien bloquea ve la marca; la otra persona lee «Jugador» (decisión 0153).
+  {
+    const [mine,theirs]=[await hashOf(players[0]),await hashOf(players[1])];
+    const engine=createRanked({ranks,blocked:async()=>new Set([mine,theirs]),ownBlocks:async player=>new Set(player===mine?[theirs]:[])});
+    assert.deepEqual((await createRanked({ranks,blocked:async()=>new Set([mine])}).mine(theirs)).body.top[0],{position:1,name:'Jugador',avatar:{},pr:100,you:false});
+    await ranks.settle(theirs,'sube',()=>({record:placed(2150),outcome:{}}),{name:'Y',avatar:{top:'sud-gris'}});
+    assert.deepEqual((await engine.mine(mine)).body.top[1],{position:2,name:'Jugador bloqueado',avatar:{},blocked:true,pr:50,you:false});
+  }
 
   // Si el almacén de rangos falla (tabla sin crear), las clasificatorias se apagan y los duelos normales siguen.
   const broken={async get(){throw Error('relation "ranks" does not exist')},async settle(){throw Error('no')},async top(){throw Error('no')}};

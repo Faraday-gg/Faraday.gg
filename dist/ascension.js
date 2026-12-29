@@ -18,15 +18,46 @@
   const motion=matchMedia('(prefers-reduced-motion: reduce)'),reduced=()=>motion.matches;
   window.PlusOffers?.register('ascension',{
     title:'Tu próxima aventura empieza en Faraday.',
-    description:'Sigue ascendiendo sin anuncios con Faraday Plus. También puedes continuar gratis viendo un anuncio de prueba.'
+    description:window.FaradayApp?.plus===false?'':'Sigue ascendiendo sin anuncios con Faraday Plus. También puedes continuar gratis viendo un anuncio de prueba.'
   });
   let run=null,scene=null,opener=null,token=0,controller=null,pending=false,ticker=0,offset=0,timeoutSent=false,flying=false;
-  let replayKey='',syncAfterFlight=false,clockCue=false;
+  let replayKey='',syncAfterFlight=false,clockCue=false,warn=null; // warn: avisos hablados del reloj (round-timer.js)
   const audio=window.AscensionAudio;
   const refs=()=>({date:run.date,game:run.game,round:run.round});
   const viewKey=value=>value?`${value.date}:${value.game}:${value.round}:${value.phase}`:'';
   let offline=false; // el aviso a la vista es el de sin conexión: se quita solo en cuanto el servidor vuelve a responder
-  const notice=(message,lost=false)=>{alert.textContent=message||'';offline=lost};
+  // El aviso va pegado al campo y a la vista: con el teclado abierto, debajo de la tarjeta no se leía.
+  const show=()=>{if(alert.textContent)alert.scrollIntoView?.({block:'nearest'})};
+  function notice(message,lost=false){
+    const form=content.querySelector('#ascension-form');if(form)form.after(alert);else content.parentNode?.append(alert);
+    alert.textContent=message||'';offline=lost;show();
+  }
+  // La respuesta confirmada que no llegó por la red: se manda sola al volver, si queda tiempo. El reloj es del servidor.
+  // También queda apuntada en el teléfono, como el trazo de Traza, por si iOS cierra la app. Es de un jugador y de una ronda:
+  // la hora límite entra en la clave, así que no vale para otra.
+  const HELD='faraday:ascension:pendiente';
+  let unsent=null;
+  const roundKey=()=>`${run.date}:${run.game}:${run.round}:${run.deadline}`,lostAnswer=()=>run&&unsent?.key===roundKey()?unsent.answer:'';
+  const player=()=>typeof anonymousPlayer==='string'?anonymousPlayer:'';
+  const held=()=>{try{return JSON.parse(localStorage.getItem(HELD))}catch{return null}};
+  const drop=()=>{try{localStorage.removeItem(HELD)}catch{}};
+  const forget=()=>{unsent=null;drop()};
+  function keep(answer){unsent={key:roundKey(),player:player(),answer};try{localStorage.setItem(HELD,JSON.stringify(unsent))}catch{}}
+  // Con la partida recién llegada: se recupera la de esta misma ronda. Del teléfono se borra cuando ya no queda nada que
+  // enviar: ronda cerrada o pasada, otro día u otro jugador.
+  function recall(){
+    const saved=held();if(!saved)return;
+    const mine=saved.player===player(),same=mine&&saved.key===roundKey();
+    if(same)unsent=saved;
+    if(same?run.phase!=='question':!mine||!saved.key?.startsWith(run.date+':')||saved.key.startsWith(`${run.date}:${run.game}:`))drop();
+  }
+  const owed=()=>run?.phase==='question'?lostAnswer():''; // Ya puntuada, no queda nada por enviar: no se promete.
+  const cutNote=()=>'Se ha ido la corriente. '+(!owed()?'Revisa tu conexión e inténtalo de nuevo.':run.deadline-offset>Date.now()?'Tu respuesta se envía sola al volver, si queda tiempo.':'Se acabó el tiempo antes de poder enviar tu respuesta.');
+  function resend(){
+    if(!dialog.open||pending||run?.phase!=='question'||run.deadline<=Date.now()+offset||!lostAnswer())return;
+    const input=content.querySelector('#ascension-answer');if(input)input.value=lostAnswer();
+    submit(lostAnswer());
+  }
   function stopClock(){clearInterval(ticker);ticker=0}
   function mount(){if(!scene)scene=AscensionFlight.mount(stage,Progress.look(),{onProgress:paintFlight});else scene.refreshLook(Progress.look())}
   const cue=points=>points>=100?'clavada':points>=85?'acierto':points>=60?'cerca':points>=30?'lejos':points>0?'fallo':'ko';
@@ -42,7 +73,7 @@
       const data=await response.json();if(!response.ok)throw Object.assign(new Error(data.error||'No se pudo completar la acción.'),{status:response.status,data});return data;
     }finally{clearTimeout(timer);if(controller===activeController)controller=null}
   }
-  function adopt(data){run=data;if(Array.isArray(data?.results))window.Progress?.tally?.('ascension',`${data.date}:${data.game}`,data.results.map(one=>one.height),data.rounds,data.results.map(one=>one.points===100));offset=data.now-Date.now();timeoutSent=false;paintTop()}
+  function adopt(data){run=data;recall();if(Array.isArray(data?.results))window.Progress?.tally?.('ascension',`${data.date}:${data.game}`,data.results.map(one=>one.height),data.rounds,data.results.map(one=>one.points===100));offset=data.now-Date.now();timeoutSent=false;paintTop()}
   function paintTop(){
     dialog.dataset.phase=run.phase;
     modeLine.innerHTML=`<strong>${run.game?`Práctica ${run.game}`:'Edición diaria'}</strong><span>${run.phase==='finished'?`${fmt(run.score)} puntos`:`Pregunta ${Math.min(run.round+1,run.rounds)}/${run.rounds}`}</span>`;
@@ -51,8 +82,9 @@
   function button(label,action,primary=true,extra=''){return `<button class="game-${primary?'primary':'secondary'}" type="button" data-ascension="${action}" ${extra}>${label}</button>`}
   function render({animate=false}={}){
     if(run.phase==='result')content.querySelector('#ascension-answer')?.blur?.();
-    stopClock();notice();paintTop();mount();dialog.scrollTop=0;
+    stopClock();paintTop();mount();dialog.scrollTop=0;
     if(run.phase==='ready')ready();else if(run.phase==='question')question();else if(run.phase==='result')result(animate);else summary();
+    notice();
   }
   function ready(){
     scene.setState('idle',{height:run.height,round:run.results.length});
@@ -64,19 +96,19 @@
       <details class="ascension-fine"><summary>Cómo se juega</summary>
         <p>${run.rounds} preguntas y ${run.seconds} segundos para cada una. Puedes pasar o reintentar una respuesta desconocida mientras quede tiempo.</p>
         <p>Ganas de 10 a 100 puntos por respuesta y 10 m por punto. «1 de un millón» es un nivel editorial de rareza extrema que añade 500 m de impulso.</p>
-        ${run.game?'<p>Las prácticas quedan fuera de la clasificación diaria.</p>':'<p>La edición cambia a medianoche de Madrid. Al terminar puedes abrir prácticas con un anuncio de prueba o con Plus.</p>'}
+        ${run.game?'<p>Las prácticas quedan fuera de la clasificación diaria.</p>':`<p>La edición cambia a ${window.cambioDeDia?.().hora??'medianoche de Madrid'}. Al terminar puedes abrir prácticas con ${window.FaradayApp?.anuncios===false?'una recarga':'un anuncio de prueba o con Plus'}.</p>`}
       </details></section>`;
     content.querySelector('h3').focus({preventScroll:true});
   }
   function question(){
-    clockCue=false;
+    clockCue=false;warn=window.RoundTimer?.avisos(run.seconds,Math.ceil((run.deadline-(Date.now()+offset))/1000));
     scene.setState('thinking',{height:run.height,round:run.round+1});
     content.innerHTML=`<section class="ascension-card">
       <div class="ascension-clock" aria-label="Tiempo disponible"><div class="ascension-clock-track" aria-hidden="true"><i></i></div><strong id="ascension-seconds">${run.seconds} s</strong></div>
-      <h3 class="ascension-question" tabindex="-1">${esc(run.current.title)}</h3><p class="ascension-lead">${esc(run.current.description)}</p>
+      <h3 class="ascension-question" id="ascension-question" tabindex="-1">${esc(run.current.title)}</h3><p class="ascension-lead">${esc(run.current.description)}</p>
       <form class="ascension-entry" id="ascension-form">
         <label class="ascension-sr" for="ascension-answer">Tu respuesta</label>
-        <input class="ascension-input" id="ascension-answer" type="text" autocomplete="off" autocapitalize="sentences" enterkeyhint="go" spellcheck="false" maxlength="120" placeholder="Tu respuesta" required>
+        <input class="ascension-input" id="ascension-answer" aria-describedby="ascension-question" type="text" autocomplete="off" autocapitalize="sentences" enterkeyhint="go" spellcheck="false" maxlength="120" placeholder="Tu respuesta" required>
         <button class="game-primary" type="submit" id="ascension-submit">Confirmar</button>
       </form>
       <div class="ascension-question-footer"><button type="button" class="ascension-skip" data-ascension="pass">Pasar pregunta</button><p>${fmt(run.current.count||0)} respuestas válidas</p></div>
@@ -89,6 +121,7 @@
     if(!run||run.phase!=='question'||!dialog.open)return;
     const seconds=Math.max(0,Math.ceil((run.deadline-(Date.now()+offset))/1000)),clock=content.querySelector('.ascension-clock');
     if(clock){clock.classList.toggle('is-urgent',seconds<=7);clock.style.setProperty('--remaining',String(Math.max(0,(run.deadline-Date.now()-offset)/(run.seconds*1000))));content.querySelector('#ascension-seconds').textContent=`${seconds} s`}
+    const spoken=!pending&&warn?.(seconds);if(spoken)window.decir?.(dialog,spoken);
     if(seconds>0&&seconds<=5&&!clockCue){clockCue=true;if(!pending)audio?.play('clock')}
     if(seconds===0&&!pending&&!timeoutSent){timeoutSent=true;submit('')}
   }
@@ -149,6 +182,7 @@
       ${last.points?`<p class="ascension-eyebrow">${esc(tier.name)}</p>`:''}
       <h3 tabindex="-1" aria-describedby="ascension-outcome">${esc(answer)}</h3>
       ${last.corrected?'<p class="ascension-corrected">Ortografía corregida</p>':''}
+      ${last.reason==='timeout'&&lostAnswer()?`<p class="ascension-corrected">Tu respuesta, «${esc(lostAnswer())}», no llegó a tiempo por la conexión.</p>`:''}
       <div class="ascension-outcome" id="ascension-outcome">
         <p><strong>${last.height?'+':''}${distance} m</strong><small>${last.points?'+':''}${fmt(last.points)} puntos</small></p>
         ${bonus?`<p class="ascension-bonus">Incluye +${fmt(last.bonusHeight)} m de impulso extra</p>`:''}
@@ -198,12 +232,13 @@
     try{
       const data=await request('estado',run?{date:run.date,game:run.game}:{});if(stamp!==token)return;
       adopt(data);pending=false;if(!silent||offline)notice();
+      if(owed())setTimeout(resend); // Cuando «pending» ya esté suelto.
       if(silent&&key===viewKey(run)&&run.phase!=='finished'){tick();return}
       render();
     }catch(error){
       if(stamp!==token)return;
       if(error.data?.code==='edition'){run=null;pending=false;load();return}
-      const why=error.status?error.message:error instanceof SyntaxError?'No se pudo completar la acción.':'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo. Tu progreso aceptado sigue guardado.';
+      const why=error.status?error.message:error instanceof SyntaxError?'No se pudo completar la acción.':cutNote()+(owed()?'':' Tu progreso aceptado sigue guardado.');
       if(!silent)content.innerHTML=`<section class="ascension-card"><h3>No pudimos cargar la partida.</h3><p class="ascension-lead">${esc(why)}</p>${button('Reintentar','refresh')}</section>`;
       notice(silent?why:'',silent&&!error.status);
     }finally{if(stamp===token)pending=false}
@@ -212,8 +247,14 @@
     if(pending||flying||!run)return;
     pending=true;notice();const stamp=token;
     for(const b of content.querySelectorAll('button'))b.disabled=true;
+    // Confirmada: queda apuntada antes de salir, por si la app se cierra con la petición en camino. Aceptada o rechazada, fuera.
+    const sent=action==='responder'&&extra.answer;
+    if(sent)keep(sent);
     try{
-      let data=await request(action,{...refs(),...extra});if(stamp!==token)return;
+      // Si la contestación de «siguiente» se perdió, al repetirlo la ronda ya es otra: es la que se quería, sin aviso.
+      let data=await request(action,{...refs(),...extra}).catch(error=>{if(action==='siguiente'&&error.data?.code==='round'&&error.data.phase)return error.data;if(sent&&error.status)forget();throw error});
+      if(sent)drop(); // Si el servidor la cerró por tiempo, el resultado aún dice que no llegó.
+      if(stamp!==token)return;
       adopt(data);
       if(action==='responder'&&run.phase==='result')document.dispatchEvent(new Event('faraday:played'));
       if(action==='siguiente'&&run.phase==='ready'){data=await request('empezar',refs());if(stamp!==token)return;adopt(data)}
@@ -222,11 +263,12 @@
       if(action==='siguiente'&&run.phase==='finished')audio?.play('summary');
     }catch(error){
       if(stamp!==token)return;
+      // Sin tiempo se manda una respuesta vacía para cerrar la ronda: la que se confirmó antes sigue siendo la que no llegó.
       if(error.data?.phase){const wasQuestion=run.phase==='question';adopt(error.data);if(!wasQuestion||run.phase!=='question')render()}
       if(action==='responder'&&run.phase==='question'&&error.status===422)audio?.play('retry');
-      notice(error.status?error.message:error instanceof SyntaxError?'No hemos podido confirmar la respuesta. Reintenta o vuelve a cargar la partida.':'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.',!error.status);
+      notice(error.status?error.message:error instanceof SyntaxError?'No hemos podido confirmar la respuesta. Reintenta o vuelve a cargar la partida.':cutNote(),!error.status);
       if(['date','edition'].includes(error.data?.code)){run=null;pending=false;load();return}
-      if(!error.status){alert.innerHTML=`${esc(alert.textContent)} <button type="button" class="duel-link" data-ascension="refresh">Reconectar</button>`}
+      if(!error.status){alert.innerHTML=`${esc(alert.textContent)} <button type="button" class="duel-link" data-ascension="refresh">Reconectar</button>`;show()}
     }finally{if(stamp===token){pending=false;for(const b of content.querySelectorAll('button'))b.disabled=false;flightControls();focusAnswer();tick()}}
   }
   const submit=answer=>mutate('responder',{answer});
@@ -240,7 +282,7 @@
     const stamp=token;
     const data=offer.activate?await request('practica',{date:offer.date,game:offer.game,ticket:offer.ticket}):offer;
     if(stamp!==token||!dialog.open)return;
-    adopt(data);render();
+    adopt(data);render();resend(); // Una práctica que se retoma puede tener respuesta por enviar.
   },async()=>{
     if(pending||flying||run?.phase!=='finished')throw Error('Termina la partida antes de continuar.');
     return request('preparar-practica',{...refs(),game:run.continuation?.fromGame??run.game});
@@ -249,7 +291,7 @@
     const text=`Mi Ascensión en Faraday: ${fmt(run.score)}/${fmt(run.maxScore||700)} puntos · ${fmt(run.height)} m\n${run.results.map(one=>one.bonusHeight?'✦':one.points>=85?'🟪':one.points>=60?'🟦':one.points>=30?'🟨':one.points?'⬜':'⬛').join('')}${run.game?'\nPartida de práctica':''}`;
     const url=new URL(location.pathname,location.origin);url.searchParams.set('ascension','1');
     const status=content.querySelector('.ascension-share-status');
-    try{if(navigator.share)await navigator.share({title:'Mi Ascensión — Faraday.gg',text,url:url.href});else{await navigator.clipboard.writeText(text+'\n'+url.href);status.textContent='Resultado copiado. ¡Compártelo con tu gente!'}}catch(error){if(error.name!=='AbortError')status.textContent='No se pudo compartir desde este navegador.'}
+    try{if(navigator.share)await navigator.share({title:'Mi Ascensión — Faraday.gg',text,url:url.href});else{await navigator.clipboard.writeText(text+'\n'+url.href);status.textContent='Resultado copiado. ¡Compártelo con tu gente!'}}catch(error){if(error.name!=='AbortError')status.textContent=window.FaradayApp?'No se pudo compartir ahora mismo.':'No se pudo compartir desde este navegador.'}
   }
   // Sin nada guardado (en un iPhone un toque no enfoca) no se pone el foco en ningún sitio. Si quien abrió ya no se ve
   // (era del menú), al botón del menú.
@@ -267,7 +309,7 @@
     const button=event.target.closest('button');if(!button)return;
     if(button.hasAttribute('data-close-ascension')){dialog.close();return}
     const action=button.dataset.ascension;
-    if(action==='start')mutate('empezar');else if(action==='pass')submit('');else if(action==='next')next();else if(action==='refresh')load();else if(action==='share')share();
+    if(action==='start')mutate('empezar');else if(action==='pass'){forget();submit('')}else if(action==='next')next();else if(action==='refresh')load();else if(action==='share')share();
     else if(action==='skip-flight'&&flying)scene?.finish?.();
     else if(action==='replay-flight'&&!pending&&!flying&&!reduced()&&run?.phase==='result'&&replayKey===viewKey(run)&&typeof scene?.replay==='function'){
       const last=run.results.at(-1);
@@ -277,6 +319,7 @@
     else if(action==='sound'){Sound.toggle();button.setAttribute('aria-pressed',String(Sound.on))}
   });
   dialog.addEventListener('scroll',()=>dialog.classList.toggle('is-scrolled',dialog.scrollTop>4),{passive:true});
+  dialog.addEventListener('input',forget); // Si cambia la respuesta, ya no se manda sola.
   dialog.addEventListener('submit',event=>{if(event.target.id!=='ascension-form')return;event.preventDefault();const input=content.querySelector('#ascension-answer');if(input?.value.trim())submit(input.value.trim())});
   dialog.addEventListener('keydown',event=>{
     if(event.key==='Escape'){event.stopPropagation();event.preventDefault();dialog.close()}
@@ -293,6 +336,7 @@
   motion.addEventListener?.('change',flightControls);
   document.addEventListener('visibilitychange',()=>{if(dialog.open&&!document.hidden)load({silent:true})});
   window.addEventListener('online',()=>{if(dialog.open)load({silent:true})});
+  document.addEventListener('faraday:red',({detail})=>{if(detail.conectada&&dialog.open)load({silent:true})}); // Lo mismo, en la app de iOS.
   document.addEventListener('faraday:before-plan',event=>{
     if(!dialog.open)return;
     if(run?.phase!=='finished'||pending||flying){event.preventDefault();return}
@@ -301,6 +345,7 @@
   });
   document.addEventListener('faraday:sonido',()=>dialog.querySelector('[data-ascension=sound]').setAttribute('aria-pressed',String(Sound.on)));
   for(const name of ['faraday:look','faraday:progreso'])document.addEventListener(name,()=>{if(dialog.open)scene?.refreshLook(Progress.look())});
-  document.addEventListener('faraday:cuenta',()=>{if(dialog.open){clearScene();run=null;mount();load()}});
+  document.addEventListener('faraday:cuenta',()=>{unsent=null;setTimeout(()=>{const saved=held();if(saved&&saved.player!==player())drop()}); // Otro jugador: fuera. Al entrar, community.js lo cambia justo después.
+    if(dialog.open){clearScene();run=null;mount();load()}});
   if(new URLSearchParams(location.search).has('ascension'))setTimeout(open,0);
 })();

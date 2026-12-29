@@ -28,11 +28,14 @@ let viewVersion = 0;
 const SECONDS = window.RoundTimer?.SECONDS.archivo || 45;
 const pointsOf = (guess, scene) => guess === null ? 0 : scoreYear(guess, scene.year);
 let clock = null;
-// Si al agotarse el tiempo la respuesta no se puede guardar, se reintenta solo ante fallos de red o del servidor (5xx) y
-// como mucho MAX_TRIES veces; después, o ante un rechazo (4xx), se recarga la partida desde el servidor y la foto que
-// siga abierta se queda sin reloj (gaveUp) para que el jugador responda a mano en vez de quedarse bloqueado.
+// Una respuesta que no llega (sin red o con el servidor caído) no se pierde: el año se guarda con run.sent, ya no se puede
+// cambiar y se manda otra vez cada 3 s mientras quede tiempo, MAX_TRIES veces al agotarse (run.over) y luego al volver la
+// conexión, al pulsar el botón o al abrir Archivo Vivo de nuevo. Si llega tarde decide el servidor, y se dice qué ha pasado.
+// Ante un rechazo (4xx) con el tiempo agotado se recarga la partida y la foto que siga abierta se queda sin reloj (gaveUp)
+// para que se responda a mano en vez de quedarse bloqueada.
 const MAX_TRIES = 4;
 const gaveUp = new Set();
+let retry = 0;
 
 function stopClock() {
   clock?.stop();
@@ -70,29 +73,70 @@ async function startClock() {
       render(true);
     } else if (data.clock) {
       begin(data.clock.seconds, Date.now() + data.clock.deadline - data.clock.now);
+      sendMark(); // El año recuperado al volver a entrar, por si no llegó a apuntarse.
     }
   } catch {}
 }
 
-async function timeUp(current, key, attempt = 1) {
+function timeUp(current, key) {
   if (!current()) return;
-  // Otra petición en marcha (el jugador acaba de confirmar): se espera a que termine sin gastar un intento.
-  if (pending) {
-    setTimeout(() => timeUp(current, key, attempt), 1000);
-    return;
-  }
   backFromViewer();
-  const year = Number(run.draft);
-  const failure = await playAction('archivo-responder', null, run.draft && validYear(year) ? { guess: year, timeout: true } : { timeout: true });
-  if (!failure || !current()) return;
-  const transient = !failure.status || failure.status >= 500;
-  if (transient && attempt < MAX_TRIES) {
-    setTimeout(() => timeUp(current, key, attempt + 1), 3000);
+  run.over = key;
+  answer();
+}
+
+// El año marcado se apunta en el servidor antes de que venza el plazo (al dejar de escribir, al pasar a segundo plano y
+// al cerrar): si vence con la app parada, cuenta ese. Sin red no llega, y entonces manda lo que se envíe a tiempo.
+let marking = 0;
+function sendMark() {
+  clearTimeout(marking);
+  if (!run || run.index === run.scenes.length || run.guesses.length !== run.index) return;
+  const asked = run, year = run.draft && validYear(Number(run.draft)) ? Number(run.draft) : null;
+  if (year === (run.marked === undefined ? null : run.marked)) return;
+  run.marked = year;
+  request('archivo-marcar', { id: run.id, index: run.index, ...(year !== null && { guess: year }) }, { keepalive: true })
+    .catch(() => { asked.marked = 0; }); // 0 no es ningún año: se vuelve a intentar a la próxima.
+}
+
+// Manda el año de la foto abierta: el confirmado o, sin tiempo, el que marque el selector.
+async function answer(button = null, attempt = 1) {
+  clearTimeout(retry);
+  const asked = run, again = (wait, next) => { retry = setTimeout(() => { if (asked === run && dialog.open) answer(null, next); }, wait); };
+  // Otra petición en marcha: se espera a que termine sin gastar un intento.
+  if (pending) return again(1000, attempt);
+  const year = Number(run.draft), marked = !!run.draft && validYear(year);
+  run.sent = marked;
+  saveDraft();
+  const failure = await playAction('archivo-responder', button, { ...(marked && { guess: year }), ...(asked.over && { timeout: true }) });
+  if (!failure || asked !== run) return;
+  if (marked) asked.draft = String(year); // El que se mandó, aunque se haya tocado el campo mientras viajaba.
+  if (failure.status < 500) {
+    asked.sent = false;
+    saveDraft();
+    if (asked.over) {
+      gaveUp.add(asked.over);
+      await load(failure.message);
+    }
     return;
   }
-  gaveUp.add(key);
-  stopClock();
-  await load(transient ? 'No se pudo guardar la respuesta. Confirma el año cuando vuelva la conexión.' : failure.message);
+  showUnsent(failure);
+  if (!asked.over || attempt < MAX_TRIES) again(3000, asked.over ? attempt + 1 : 1);
+}
+
+// El año que espera a la red: a la vista, sin poder cambiarlo y diciendo qué va a pasar con él.
+function showUnsent(failure) {
+  run.lost = true; // Ha fallado la red de verdad: solo entonces se le echa la culpa en el resultado.
+  saveDraft();
+  const form = body.querySelector('.av-year-form');
+  if (!form) return;
+  form.elements.year.readOnly = true;
+  form.elements.year.value = run.draft;
+  for (const button of form.querySelectorAll('[data-av]')) button.disabled = true;
+  form.querySelector('[type="submit"]').textContent = 'Volver a enviar';
+  form.querySelector('#av-year-feedback').textContent = `${failure.status || failure instanceof SyntaxError ? 'No se pudo enviar.' : 'Se ha ido la corriente.'} ` +
+    (!run.sent ? 'Se acabó el tiempo: verás la respuesta al volver la conexión.'
+      : run.over ? `Se acabó el tiempo. Tu ${run.draft} se enviará al volver la conexión, pero puede que ya no cuente.`
+        : `Tu ${run.draft} está guardado y se envía solo. Cuenta si llega antes de que acabe el tiempo.`);
 }
 
 function localRead(key) {
@@ -111,7 +155,7 @@ function legacyRun() {
 function saveDraft() {
   const key = draftKey + '.' + run.id;
   try {
-    if (run.draft) localStorage.setItem(key, JSON.stringify({ index: run.index, value: run.draft }));
+    if (run.draft) localStorage.setItem(key, JSON.stringify({ index: run.index, value: run.draft, sent: run.sent, lost: run.lost }));
     else localStorage.removeItem(key);
   } catch {}
 }
@@ -122,13 +166,19 @@ function adopt(data, legacy) {
   }
   if (data.scenes.some(id => !byId.has(id))) {
     // El servidor ya tiene fotos que esta pestaña no conoce. Lleva status para que no se cuente como fallo de red.
+    // En la app de iOS las fotos viajan dentro: volver a cargar no las trae, hace falta la versión nueva.
+    if (window.FaradayApp) throw Object.assign(Error('Hay fotos nuevas. Actualiza la aplicación para verlas.'), { status: 409 });
     throw Object.assign(Error('Hay fotos nuevas. Recarga la página.'), { status: 409, stale: true });
   }
   const local = localRead(draftKey + '.' + data.id);
   const draft = local && local.index === data.index && /^\d{0,4}$/.test(local.value)
     ? local.value
     : data.kind === 'legacy' && legacy?.index === data.index ? legacy.draft : '';
-  run = { ...data, draft: data.index === data.guesses.length ? draft : '' };
+  // sent: el año se confirmó y no hay noticia de que llegara. Con la foto ya cerrada sin respuesta, es que llegó tarde.
+  const waiting = data.index === data.guesses.length || data.guesses[data.index] === null && !!local?.sent;
+  run = { ...data, draft: waiting ? draft : '', sent: waiting && !!draft && !!local?.sent, lost: waiting && !!local?.lost };
+  // Confirmado sin red y cerrada la foto con el año apuntado antes: se dice cuál cuenta.
+  if (!waiting && local?.lost && local.sent && data.guesses[data.index] !== null && local.index === data.index && local.value !== String(data.guesses[data.index])) run.late = local.value;
   run.guesses.forEach((_, index) => window.RoundTimer?.clear(`archivo:${run.id}:${index}`)); // Fotos ya cerradas: su reloj sobra.
   // Estadísticas del perfil (stats.js): los puntos de cada foto respondida de esta partida.
   window.Progress?.tally?.('archivo', `${run.date}:${run.id}`, run.guesses.map((year, index) => pointsOf(year, byId.get(run.scenes[index]))), run.scenes.length);
@@ -138,10 +188,10 @@ function adopt(data, legacy) {
   }
 }
 
-async function request(action, extra = {}) {
+async function request(action, extra = {}, options = {}) {
   await playerReady;
   const response = await fetch('/api/continuacion', {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
+    ...options, method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
     body: JSON.stringify({ mode, action, ...extra }), signal: AbortSignal.timeout(12000)
   });
   const data = await response.json();
@@ -168,9 +218,14 @@ async function load(note = '') {
     if (status) status.textContent = note;
   } catch (error) {
     if (visit !== viewVersion || !dialog.open) return;
-    body.innerHTML = '<section class="av-panel"><h3 tabindex="-1">No se pudo abrir Archivo Vivo</h3><p role="status"></p><button class="av-primary" type="button" data-av="retry">Reintentar</button></section>';
+    body.innerHTML = '<section class="av-panel"><h3 tabindex="-1">No se pudo abrir Archivo Vivo</h3><p role="status"></p><button class="av-primary" type="button" data-av="retry" data-reintentar>Reintentar</button></section>';
     // Con fotos nuevas, reintentar daría lo mismo: hay que recargar.
-    if (error.stale) Object.assign(body.querySelector('[data-av="retry"]'), { textContent: 'Recargar' }).dataset.av = 'reload';
+    if (error.stale) {
+      const again = body.querySelector('[data-av="retry"]');
+      again.textContent = 'Recargar';
+      again.dataset.av = 'reload';
+      again.removeAttribute('data-reintentar');
+    }
     body.querySelector('[role="status"]').textContent = error.status ? error.message : error instanceof SyntaxError ? '' : 'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.';
     body.querySelector('h3').focus({ preventScroll: true });
   }
@@ -377,8 +432,9 @@ function renderRound(scene, guess) {
        <p class="av-time-note">Tienes ${SECONDS} segundos por foto. Si se acaban, cuenta el año que hayas marcado.</p>
        <details class="av-clue"><summary>Pista de la foto original</summary><p>${scene.detail}</p></details>`
     : `<p class="av-score">${format.format(pointsOf(guess, scene))} de ${format.format(MAX_POINTS)} puntos</p>
+       ${run.late && /^\d+$/.test(run.late) ? `<p>Tu ${run.late} no llegó a tiempo por la conexión: cuenta el ${guess} que habías marcado.</p>` : ''}
        <h3 tabindex="-1">${scene.year}</h3>
-       <p>${guess === null ? 'Sin respuesta: se acabó el tiempo.' : guess === scene.year ? '¡Año exacto!' : `Tu respuesta: ${guess} · Diferencia: ${Math.abs(scene.year - guess)} ${Math.abs(scene.year - guess) === 1 ? 'año' : 'años'}`}</p>
+       <p>${guess === null ? run.sent ? run.lost ? `Tu ${run.draft} no llegó a tiempo por la conexión: esta foto no puntúa.` : `Se acabó el tiempo antes de confirmar tu ${run.draft}: esta foto no puntúa.` : 'Sin respuesta: se acabó el tiempo.' : guess === scene.year ? '¡Año exacto!' : `Tu respuesta: ${guess} · Diferencia: ${Math.abs(scene.year - guess)} ${Math.abs(scene.year - guess) === 1 ? 'año' : 'años'}`}</p>
        <p><strong>${scene.title}</strong><br>${scene.place}</p>
        <p>${scene.story}</p>
        <p class="av-credit">${scene.credit} · ${scene.rights}. <a href="${scene.source}" target="_blank" rel="noopener">Ver ficha de archivo</a>
@@ -416,6 +472,7 @@ function render(focus = false) {
   dialog.scrollTop = 0;
   if (focus) body.querySelector('h3').focus({ preventScroll: true });
   startClock(); // Solo arranca si hay una foto por responder; en el resultado y el resumen quita el reloj.
+  if (run.sent && run.guesses.length === run.index) answer(); // Se cerró con el año confirmado y sin enviar.
 }
 
 function updateDraft(input) {
@@ -423,11 +480,13 @@ function updateDraft(input) {
   body.querySelector('#av-year-feedback').textContent = '';
   input.removeAttribute('aria-invalid');
   saveDraft();
+  clearTimeout(marking);
+  marking = setTimeout(sendMark, 700);
 }
 
 window.PlusOffers?.register(mode, {
-  title: 'Sigue explorando con Faraday Plus',
-  description: 'Juega las partidas extra de Archivo Vivo sin anuncios.'
+  title: window.FaradayApp?.plus===false ? '' : 'Sigue explorando con Faraday Plus',
+  description: window.FaradayApp?.plus===false ? '' : 'Juega las partidas extra de Archivo Vivo sin anuncios.'
 });
 
 window.Continuations?.register(mode, async offer => {
@@ -436,6 +495,17 @@ window.Continuations?.register(mode, async offer => {
   if (visit !== viewVersion || !dialog.open) return;
   adopt(data);
   render(true);
+});
+
+// Vuelve la red: se manda el año que esperaba. En la app de iOS lo dice faraday:red, y «Reintentar» lo pulsa app-ios.js.
+function resend() {
+  if (dialog.open) sendMark();
+  if (dialog.open && run && (run.sent || run.over) && run.guesses.length === run.index) answer();
+}
+document.addEventListener('faraday:red', ({ detail }) => { if (detail.conectada) resend(); });
+window.addEventListener('online', () => {
+  if (dialog.open && body.querySelector('[data-av="retry"]')) load();
+  else resend();
 });
 
 document.querySelectorAll('[data-open-archivo-vivo]').forEach(button => button.addEventListener('click', () => {
@@ -494,6 +564,10 @@ body.addEventListener('input', event => {
 body.addEventListener('submit', event => {
   if (!event.target.matches('.av-year-form')) return;
   event.preventDefault();
+  if (run?.sent || run?.over) {
+    answer(event.submitter);
+    return;
+  }
   const input = event.target.elements.year;
   if (!validYear(input.valueAsNumber)) {
     input.setAttribute('aria-invalid', 'true');
@@ -501,8 +575,9 @@ body.addEventListener('submit', event => {
     input.focus({ preventScroll: true });
     return;
   }
-  if (!run || run.guesses.length !== run.index) return;
-  playAction('archivo-responder', event.submitter, { guess: input.valueAsNumber });
+  if (!run || pending || run.guesses.length !== run.index) return;
+  run.draft = String(input.valueAsNumber);
+  answer(event.submitter);
 });
 
 function backFromViewer(focusAnswer = false) {
@@ -520,7 +595,10 @@ dialog.addEventListener('keydown', event => {
 dialog.addEventListener('cancel', event => {
   if (backFromViewer()) event.preventDefault();
 });
+document.addEventListener('visibilitychange', () => { if (document.hidden && dialog.open) sendMark(); });
+window.addEventListener('pagehide', () => { if (dialog.open) sendMark(); });
 dialog.addEventListener('close', () => {
+  sendMark(); // Antes de soltar la partida: el plazo sigue corriendo.
   viewVersion++;
   stopViewer();
   stopClock(); // El plazo sigue corriendo: cerrar Archivo Vivo no para el tiempo de la foto abierta.

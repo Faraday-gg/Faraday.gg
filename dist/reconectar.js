@@ -9,7 +9,7 @@
   const canReconnect=()=>typeof window.DueloReconectar?.open==='function';
   const int=n=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:0,useGrouping:'always'}).format(n);
   const esc=text=>String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  let active=null,checking=false;
+  let active=null,checking=false,told=false,settled='';
 
   const pill=document.createElement('button');
   pill.type='button';pill.className='duel-reconnect';pill.hidden=true;
@@ -30,7 +30,7 @@
     if(duel.status==='finished')return {title:'Ver cómo acabó tu duelo',note:rival?`contra ${rival}`:''};
     if(duel.status==='waiting')return {title:'Reconectar a la partida',note:duel.size===3?`Esperando a ${duel.waitingFor} más · código ${esc(duel.code)}`:`Esperando rival · código ${esc(duel.code)}`};
     const round=duel.round?`Ronda ${duel.round} de ${duel.maxRounds} · `:'';
-    return {title:'Reconectar a la partida',note:`${round}${duel.size===3?`tu vida: ${int(duel.hp[0])}`:`${int(duel.hp[0])} – ${int(duel.hp[1])} de vida`}${rival?` · contra ${rival}`:''}`};
+    return {title:'Reconectar a la partida',note:`${round}${duel.size===3?duel.hp[0]>0?`tu vida: ${int(duel.hp[0])}`:'estás fuera':`${int(duel.hp[0])} – ${int(duel.hp[1])} de vida`}${rival?` · contra ${rival}`:''}`};
   }
   function render(){
     const show=!!active&&shell.hidden;
@@ -60,7 +60,12 @@
       const data=response.ok?await response.json():null;
       active=data?.active&&!(data.active.status==='finished'&&counted().includes(data.active.id))?data.active:null;
     }catch{/* sin conexión: se deja lo que había */}
+    // Eliminado de un duelo de tres que ya acabó: el premio que quedó pedido se cobra sin esperar a que se mire.
+    if(active?.status==='finished'&&active.size===3&&active.hp?.[0]<=0&&settled!==active.id){settled=active.id;window.Progress?.claim('duelo:'+active.id)}
     checking=false;render();
+    // Quien llega con un enlace que tapa la portada (una liga, una vitrina…) no ve la tarjeta: se le dice una vez.
+    if(!told&&active?.status==='playing'&&shell.hidden&&document.querySelector('body.modal-open,dialog[open]')&&typeof showToast==='function')showToast('Tu duelo sigue en marcha, en la portada.',5000);
+    told=true;
   }
   function go(){
     if(!active)return;
@@ -78,6 +83,7 @@
   new MutationObserver(()=>{if(shell.hidden)check();else render()}).observe(shell,{attributes:true,attributeFilter:['hidden']});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
   window.addEventListener('focus',check);
+  document.addEventListener('faraday:red',({detail})=>{if(detail.conectada)check()}); // App de iOS: vuelve la red.
   window.addEventListener('storage',event=>{if(event.key&&event.key.startsWith('casi-casi:duelo:'))check()});
   setInterval(check,20000);
   check();

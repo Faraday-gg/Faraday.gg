@@ -44,7 +44,7 @@ En el mercado, pestaña **«Vitrinas»**: la propia arriba y la lista de colecci
 ### Código
 
 - `lib/vitrina.mjs` (nuevo): las vitrinas del almacén en memoria y las acciones `vitrina`, `vitrina-publicar` y `coleccionistas` de `POST /api/progreso`. `lib/stores.mjs`: lo mismo contra Supabase. `lib/comunidad.mjs` solo lo conecta.
-- `dist/market.js` y `dist/market.css`: la pestaña, la vitrina de otro jugador y el enlace `?vitrina=CÓDIGO`.
+- `dist/market.js` y `dist/market.css`: la pestaña, la vitrina de otro jugador y el enlace `?vitrina=CÓDIGO`. Sin cuenta, ese enlace y el de `?intercambio=CÓDIGO` piden entrar y se abren solos después.
 - `supabase/migrations/20261116102311_vitrinas.sql` y `tests/vitrina.test.mjs` (nuevo, en la lista de [AGENTS.md](../../AGENTS.md)).
 
 ## Alternativas descartadas

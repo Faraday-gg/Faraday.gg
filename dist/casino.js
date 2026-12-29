@@ -351,7 +351,7 @@ function emote(id){
   act(id);
 }
 let hinted=false;
-const chat=casinoChat({root:dialog,onEmote:emote,onJump:jump,onSay(text){
+const chat=casinoChat({root:dialog,onEmote:emote,onJump:jump,onReport:({n,name,text})=>window.Moderation?.report({kind:'salon',n},{name,text}),onSay(text){
   chat.say({id:'me',name:'Tú',text,mine:true});
   // Sin el Salón compartido abierto, el mensaje no sale de este navegador.
   if(!friends.say(text)&&!hinted){hinted=true;chat.note('De momento solo lo ves tú. Entra en «Amigos» para que te lean tus amigos del Salón.')}
@@ -383,7 +383,7 @@ const shell=(title,note,body,bar,after='')=>`<header class="stage-head"><button 
   <div><h3>${title}</h3><p>${note}</p></div></header><div class="stage-body">${body}${after}</div><footer class="stage-bar">${bar}</footer>`;
 const friends=casinoFriends({
   panel:stage,shell,onPresence:showPeers,position:()=>({...pos,heading}),closeSalon:()=>dialog.close(),
-  onChat:message=>chat.say({id:message.id,name:message.name,text:message.text,quiet:message.old}),onNotice:text=>chat.note(text)
+  onChat:message=>chat.say({id:message.id,name:message.name,text:message.text,quiet:message.old,n:message.n}),onNotice:text=>chat.note(text)
 });
 let bet=R.CHIPS[1],busy=false;
 const chips=(values=R.CHIPS,on=bet)=>`<div class="casino-chips" role="group" aria-label="Valor de la ficha">${values.map(n=>`<button type="button" class="casino-chip is-${n}${n===on?' is-on':''}" data-bet="${n}" aria-pressed="${n===on}">${n}</button>`).join('')}</div>`;

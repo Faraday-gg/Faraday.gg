@@ -81,7 +81,7 @@
     const card=(id,body)=>`<label class="plus-page-plan${chosen===id?' is-on':''}${id==='year'?' is-year':''}">
       <input type="radio" name="plus-plan" id="plus-plan-${id}" value="${id}"${chosen===id?' checked':''}><span class="plus-page-radio" aria-hidden="true"></span>${body}</label>`;
     return `<fieldset class="plus-page-plans"><legend class="plus-page-kicker">Elige tu plan</legend>
-      ${year?card('year',`<span class="plus-page-plan-head"><span class="plus-page-plan-name">Anual</span>${saving>0?`<span class="plus-page-save">Ahorra ${saving} %</span>`:''}</span>
+      ${year?card('year',`<span class="plus-page-plan-head"><span class="plus-page-plan-name">Anual</span>${saving>0?`<span class="plus-page-save">Ahorra ${saving}\u00a0%</span>`:''}</span>
         <span class="plus-page-plan-price">${esc(money(year.amount,year.currency))}<small> al año</small></span>
         <span class="plus-page-plan-line">${saving>0?`Equivale a ${esc(money(Math.round(year.amount/12),year.currency))} al mes · Ahorras ${esc(money(month.amount*12-year.amount,year.currency))}`:'Un solo pago al año'}</span>`):''}
       ${month?card('month',`<span class="plus-page-plan-head"><span class="plus-page-plan-name">Mensual</span></span>
@@ -163,7 +163,6 @@
       if('plusManage' in target.dataset){manage(target)}
     });
     root.addEventListener('keydown',event=>{
-      if(event.key==='Escape'){event.preventDefault();close();return}
       // El foco no sale de la página mientras está abierta.
       if(event.key!=='Tab')return;
       const items=[...root.querySelectorAll('button,input,summary,[tabindex]:not([tabindex="-1"])')].filter(node=>!node.disabled&&node.getClientRects().length);
@@ -204,5 +203,10 @@
   // Al cambiar la cuenta, el plan o el pase, se vuelve a pintar con lo nuevo.
   for(const name of ['faraday:plan','faraday:cuenta'])document.addEventListener(name,()=>{if(name==='faraday:cuenta')publicOffer=null;draw();if(name==='faraday:cuenta'&&root&&!root.hidden)askPrices()});
   document.addEventListener('faraday:pase',draw);
+  // En window y en captura: tras tocar un texto el foco no está en la página y Escape no le llegaba. Y no cierra lo de debajo.
+  window.addEventListener?.('keydown',event=>{
+    if(event.key!=='Escape'||!root||root.hidden||document.querySelector('dialog[open]'))return;
+    event.preventDefault();event.stopImmediatePropagation();close();
+  },true);
   window.PlusPage={open,close,isOpen:()=>!!root&&!root.hidden};
 })();

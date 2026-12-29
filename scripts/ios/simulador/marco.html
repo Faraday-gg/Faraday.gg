@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faraday en un iPhone · simulador</title>
+<link rel="icon" href="/__simulador/icono.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:DM Sans;src:url(/fonts/dmsans-v17-latin.woff2) format('woff2');font-weight:100 1000}
+@font-face{font-family:Space Grotesk;src:url(/fonts/spacegrotesk-v22-latin.woff2) format('woff2');font-weight:300 700}
+:root{--tinta:#202630;--gris:#6d6a63;--papel:#f7f3e9;--claro:#fffdf7;--borde:#ddd6c6;--coral:#ff6548;--noche:#1b1e2c;--sistema:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{display:flex;justify-content:center;gap:clamp(28px,5vw,72px);padding:20px 28px;background:var(--papel);color:var(--tinta);font:500 14px/1.45 'DM Sans',sans-serif;overflow:hidden}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
+
+/* El teléfono. Dentro todo va en píxeles de iPhone; se encoge entero para que quepa en la ventana. */
+.hueco{flex:none;align-self:center}
+.telefono{position:relative;width:max-content;transform-origin:0 0;padding:13px;border-radius:68px;background:#17181c;box-shadow:0 0 0 2px #3a3b41,0 30px 60px -24px #20263073}
+.telefono[data-iphone=se]{padding:96px 16px 104px;border-radius:58px}
+.telefono[data-iphone=se]::before{content:'';position:absolute;top:44px;left:50%;width:58px;height:6px;margin-left:-29px;border-radius:3px;background:#2d2e34}
+.casa{position:absolute;bottom:22px;left:50%;width:62px;height:62px;margin-left:-31px;border:3px solid #3a3b41;border-radius:50%;background:#1d1e23}
+.pantalla{position:relative;overflow:hidden;border-radius:55px;background:var(--papel);isolation:isolate}
+[data-iphone=se] .pantalla{border-radius:0}
+iframe{display:block;width:100%;height:100%;border:0;background:var(--papel)}
+.telefono.vibra{animation:vibra .16s linear}
+@keyframes vibra{25%{margin-left:-2px}75%{margin-left:2px}}
+
+/* Lo que pinta iOS por encima de la app. */
+.estado{position:absolute;inset:0 0 auto;z-index:6;display:flex;align-items:center;justify-content:space-between;height:59px;padding:0 32px 0 50px;color:#000;font:600 17px var(--sistema);pointer-events:none}
+[data-iphone=se] .estado{height:20px;padding:0 6px;font-size:12px}
+.estado.clara{color:#fff}
+.estado span:last-child{display:flex;gap:6px;align-items:center}.estado svg{height:12px;fill:currentColor}
+.isla{position:absolute;top:11px;left:50%;z-index:7;width:124px;height:36px;margin-left:-62px;border-radius:18px;background:#000;pointer-events:none}
+.raya{position:absolute;bottom:8px;left:50%;z-index:9;width:139px;height:5px;margin-left:-69.5px;border-radius:3px;background:#fff;mix-blend-mode:difference;pointer-events:none}
+[data-iphone=se] :is(.isla,.raya),.telefono:not([data-iphone=se]) .casa{display:none}
+/* Copia de LaunchScreen.storyboard: la cabecera, el azul noche y el disco. */
+.arranque{position:absolute;inset:0;z-index:5;background:var(--noche);transition:opacity .2s}
+.arranque::before{content:'';position:absolute;inset:0 0 auto;height:var(--cabecera);background:#fffdf7;border-bottom:1px solid #d8d2c6}
+.arranque img{position:absolute;top:50%;left:50%;width:112px;margin:-56px}
+.arranque.fuera{opacity:0;pointer-events:none}
+.inicio{position:absolute;inset:0;z-index:8;border:0;padding:0;background:linear-gradient(170deg,#3e5c76,#1b2a41);color:#fff;font:400 12px var(--sistema)}
+.inicio img{position:absolute;top:104px;left:28px;width:62px;border-radius:14px}.inicio span{position:absolute;top:172px;left:28px;width:62px;text-align:center}
+[data-iphone=se] .inicio img{top:44px}[data-iphone=se] .inicio span{top:112px}
+.teclado{position:absolute;inset:auto 0 0;z-index:7;display:flex;flex-direction:column;background:#d1d4da;font:400 24px var(--sistema);color:#000;user-select:none}
+.teclado .barra{display:flex;justify-content:flex-end;height:45px;background:#eceef1;border-bottom:1px solid #c3c6cc}
+.teclado .barra button{border:0;padding:0 18px;background:none;color:#0a7aff;font:600 17px var(--sistema)}
+.teclas{flex:1;display:grid;gap:7px 6px;padding:7px 6px 6px}
+.teclado.cifras .teclas{grid-template-columns:repeat(3,1fr)}
+.teclado:not(.cifras) .teclas{grid-template-columns:repeat(20,1fr);font-size:22px}
+.teclas button{border:0;border-radius:6px;background:#fff;box-shadow:0 1px 0 #898b90;padding:0;font:inherit}
+.teclas button.sin{background:none;box-shadow:none}
+.pantalla:not(.se) .teclado .teclas{margin-bottom:var(--abajo)}
+.aviso{position:absolute;top:58px;left:9px;right:9px;z-index:10;display:flex;gap:10px;align-items:center;border:0;padding:12px 14px;border-radius:22px;background:#f3f3f5f2;color:#000;text-align:left;font:400 15px/1.3 var(--sistema);box-shadow:0 8px 24px #0003;animation:baja .3s ease-out}
+[data-iphone=se] .aviso{top:26px}
+.aviso img{width:38px;border-radius:9px}.aviso b{display:block;font-weight:600}
+@keyframes baja{from{transform:translateY(-140%)}}
+.velo{position:absolute;inset:0;z-index:11;display:grid;align-items:end;background:#0005}
+.velo.centro{place-items:center}.velo [role=dialog]{outline:0}
+.permiso{width:270px;border-radius:14px;background:#f5f5f7;color:#000;text-align:center;font:400 13px/1.35 var(--sistema)}
+.permiso p{margin:0;padding:18px 16px 16px}.permiso b{display:block;margin-bottom:4px;font-size:17px;font-weight:600}
+.permiso div{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #c9c9ce}
+.permiso button{height:44px;border:0;background:none;color:#0a7aff;font:400 17px var(--sistema)}.permiso button+button{border-left:1px solid #c9c9ce;font-weight:600}
+.hoja{padding:16px 16px calc(var(--abajo) + 16px);border-radius:14px 14px 0 0;background:#f2f2f6;color:#000;font:400 15px/1.35 var(--sistema);animation:sube .28s ease-out}
+@keyframes sube{from{transform:translateY(100%)}}
+.hoja-que{display:flex;gap:12px;align-items:center;margin-bottom:14px}.hoja-que img{width:64px;max-height:84px;border-radius:8px;object-fit:cover}
+.hoja-que p{margin:0;overflow-wrap:anywhere;white-space:pre-line;max-height:120px;overflow:auto}
+.hoja>button{display:block;width:100%;height:50px;margin-top:8px;border:0;border-radius:12px;background:#fff;color:#0a7aff;font:400 17px var(--sistema)}.hoja>button:last-child{font-weight:600}
+
+/* Los mandos. */
+.mandos{display:flex;flex-direction:column;width:min(370px,34vw);min-width:290px;min-height:0;max-height:860px;align-self:center;height:100%}
+h1{margin:0 0 2px;font:700 22px/1.2 'Space Grotesk',sans-serif}
+.mandos>p{margin:0 0 14px;color:var(--gris)}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.fila button,.enlace button{min-height:38px;border:1.5px solid var(--borde);border-radius:11px;padding:0 13px;background:var(--claro);font-weight:650;white-space:nowrap}
+.fila button:hover:enabled,.enlace button:hover{border-color:var(--tinta)}button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true]{background:var(--tinta)!important;border-color:var(--tinta)!important;color:var(--claro)}
+#red[aria-pressed=false]{background:var(--coral);border-color:var(--coral)}
+.enlace{display:flex;gap:8px;margin-bottom:6px}
+.enlace input{flex:1;min-width:0;height:38px;border:1.5px solid var(--borde);border-radius:11px;padding:0 12px;background:var(--claro)}.enlace button{flex:none}
+.casilla{display:flex;align-items:center;gap:8px;margin:0 0 12px;color:var(--gris);font-size:13px}.casilla input{accent-color:var(--tinta)}
+.dicho{min-height:20px;margin:0 0 8px;color:var(--gris);font-size:13px}
+.lista-cabeza{display:flex;align-items:baseline;justify-content:space-between;border-top:1.5px solid var(--borde);padding-top:12px}
+h2{margin:0;font:700 14px 'Space Grotesk',sans-serif}.lista-cabeza label{color:var(--gris);font-size:13px;display:flex;gap:6px;align-items:center}
+ol{flex:1;min-height:120px;margin:8px 0 0;padding:0;overflow:auto;list-style:none;font-size:13px;scrollbar-width:thin}
+li{display:grid;grid-template-columns:58px 1fr;gap:8px;padding:4px 0;overflow-wrap:anywhere}li time{color:var(--gris);font-variant-numeric:tabular-nums}li small{color:var(--gris);font-size:12px}
+li.mal small{color:#b3331b}
+@media(max-width:760px){body{display:block;overflow:auto;padding:12px}.hueco{margin:0 auto 20px}.mandos{width:auto;height:auto}}
+</style>
+</head>
+<body>
+<div class="hueco"><div class="telefono">
+  <div class="pantalla">
+    <iframe id="app" title="Faraday, la app"></iframe>
+    <div class="arranque" aria-hidden="true"><img src="/__simulador/arranque.svg" alt=""></div>
+    <button class="inicio" type="button" hidden aria-label="Abrir Faraday"><img src="/__simulador/icono.svg" alt=""><span>Faraday</span></button>
+    <div class="teclado" hidden aria-hidden="true"><div class="barra"><button type="button" tabindex="-1" data-tecla="ok">OK</button></div><div class="teclas"></div></div>
+    <div class="estado" aria-hidden="true"><span id="hora"></span><span><svg viewBox="0 0 18 12"><path d="M0 8h3v4H0zM5 5.500h3V12H5zM10 3h3v9h-3zM15 0h3v12h-3z"/></svg><svg id="wifi" viewBox="0 0 17 12"><path d="M8.500 2.400c2.300 0 4.400.9 6 2.400l1.200-1.200A10.300 10.300 0 0 0 8.500.7C5.700.7 3.200 1.800 1.300 3.600l1.200 1.200a8.700 8.700 0 0 1 6-2.400zm0 3.900c1.200 0 2.300.5 3.200 1.200l1.200-1.200a6.400 6.400 0 0 0-8.800 0l1.200 1.200c.9-.7 2-1.200 3.200-1.200zm0 3.300L6.700 10l1.800 2 1.800-2z"/></svg><svg viewBox="0 0 27 12"><path d="M3 0h18a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3zm0 1a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zm0 1h15a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm22.500 2v4a2 2 0 0 0 0-4z"/></svg></span></div>
+    <div class="isla"></div><div class="raya"></div>
+    <div id="encima"></div>
+  </div>
+  <div class="casa"></div>
+</div></div>
+
+<section class="mandos" aria-label="Mandos del simulador">
+  <h1>Faraday en un iPhone</h1>
+  <p id="entrar"></p>
+  <div class="fila" id="modelos"></div>
+  <div class="fila">
+    <button type="button" id="red" aria-pressed="true">Con conexión</button><button type="button" id="fondo">Salir a inicio</button>
+    <button type="button" id="cerrar">Cerrar y abrir</button><button type="button" id="borrar">Borrar la app</button>
+    <button type="button" id="avisar" title="El primer aviso programado salta ahora, sin esperar a su hora">Que salte el aviso</button><button type="button" id="rico" title="Nivel 12 y 9.000 faradios para la cuenta que ha entrado">9.000 faradios</button>
+  </div>
+  <form class="enlace"><input id="url" aria-label="Enlace que abre la app" placeholder="Pega un enlace de duelo, liga o amistad" autocomplete="off" spellcheck="false"><button>Abrir</button></form>
+  <label class="casilla"><input type="checkbox" id="cerrada"> como si la app estuviera cerrada</label>
+  <p class="dicho" role="status" id="dicho"></p>
+  <div class="lista-cabeza"><h2>Lo que la app pide al teléfono</h2><label title="También lo que pide por la red y lo que solo consulta"><input type="checkbox" id="todo"> todo</label></div>
+  <ol id="lista"></ol>
+</section>
+
+<script>
+const AJUSTES=__AJUSTES__,$=busca=>document.querySelector(busca),app=$('#app'),teléfono=$('.telefono'),pantalla=$('.pantalla'),teclado=$('.teclado'),encima=$('#encima');
+const orden=(ruta,datos={})=>fetch('/__simulador/'+ruta+'?'+new URLSearchParams(datos),{method:'POST'}).then(uno=>uno.json());
+const decir=texto=>{$('#dicho').textContent=texto||''};
+let modelo='15',hayTeclado=false,plazo=0,estado={};
+$('#entrar').textContent=AJUSTES.cuentas?'Para entrar vale cualquier correo, con el código 000000.':'Sin inicio de sesión: arráncalo con --cuentas para poder entrar.';
+$('#rico').hidden=!AJUSTES.cuentas;
+
+// ---------- El teléfono ----------
+function medir(){
+  const uno=AJUSTES.iphones[modelo],caja=pantalla.style;teléfono.dataset.iphone=modelo;
+  caja.width=uno.ancho+'px';caja.height=uno.alto+'px';caja.setProperty('--cabecera',uno.arriba+58+'px');caja.setProperty('--abajo',uno.abajo+'px');
+  app.style.height=uno.alto-(hayTeclado?uno.teclado:0)+'px';teclado.style.height=uno.teclado+'px';
+  teléfono.style.transform='';const {offsetWidth:ancho,offsetHeight:alto}=teléfono,k=Math.min(1,(innerHeight-40)/alto,(innerWidth-24)/ancho);
+  teléfono.style.transform=k<1?`scale(${k})`:'';Object.assign($('.hueco').style,{width:ancho*k+'px',height:alto*k+'px'});
+}
+addEventListener('resize',medir);
+const hora=()=>{$('#hora').textContent=new Date().toLocaleTimeString('es-ES',{hour:'numeric',minute:'2-digit'})};hora();setInterval(hora,5000);
+function abrir(){
+  encima.replaceChildren();ponerTeclado(false);$('.arranque').classList.remove('fuera');$('.inicio').hidden=true;
+  app.src='/'+location.search;clearTimeout(plazo);plazo=setTimeout(()=>$('.arranque').classList.add('fuera'),AJUSTES.espera);
+}
+async function cerrar(){app.src='about:blank';await new Promise(listo=>app.addEventListener('load',listo,{once:true}));await orden('cerrar')}
+
+// ---------- El teclado ----------
+// Al escribir en la app sale este, y la página se encoge como en el iPhone. Se puede escribir con él o con el del ordenador.
+function ponerTeclado(puesto,cifras=teclado.classList.contains('cifras')){
+  if(puesto&&teclado.classList.contains('cifras')!==cifras||!teclado.querySelector('.teclas').children.length){
+    teclado.classList.toggle('cifras',cifras);
+    const tecla=(uno,ancho=1)=>`<button type="button" tabindex="-1" data-tecla="${uno}"${cifras?'':` style="grid-column:span ${ancho}"`}>${uno==='espacio'?'':uno}</button>`,hueco='<button type="button" tabindex="-1" class="sin" disabled></button>';
+    teclado.querySelector('.teclas').innerHTML=cifras?[...'123456789'].map(uno=>tecla(uno)).join('')+tecla(',')+tecla('0')+tecla('⌫')
+      :[...'qwertyuiop'].map(uno=>tecla(uno,2)).join('')+[...'asdfghjklñ'].map(uno=>tecla(uno,2)).join('')+tecla('@',3)+[...'zxcvbnm'].map(uno=>tecla(uno,2)).join('')+tecla('⌫',3)+tecla('0',2)+tecla('.',3)+tecla('espacio',12)+tecla('-',3);
+  }
+  if(puesto===hayTeclado)return;hayTeclado=puesto;teclado.hidden=!puesto;medir();
+  app.contentWindow?.postMessage({simulador:'teclado',puesto,alto:AJUSTES.iphones[modelo].teclado},location.origin);
+}
+addEventListener('message',({data,origin,source})=>{if(origin===location.origin&&source===app.contentWindow&&data?.simulador==='teclado')ponerTeclado(data.puesto,data.cifras)});
+teclado.addEventListener('pointerdown',evento=>evento.preventDefault());teclado.addEventListener('mousedown',evento=>evento.preventDefault());
+teclado.addEventListener('click',({target})=>{
+  const tecla=target.closest('[data-tecla]')?.dataset.tecla,dentro=app.contentDocument;if(!tecla||!dentro)return;
+  if(tecla==='ok')dentro.activeElement?.blur();else if(tecla==='⌫')dentro.execCommand('delete');else dentro.execCommand('insertText',false,tecla==='espacio'?' ':tecla);
+});
+
+// ---------- Lo que pregunta iOS ----------
+function nodo(html){const uno=document.createElement('div');uno.innerHTML=html;return uno.firstElementChild}
+const limpio=texto=>String(texto).replace(/[&<>"]/g,uno=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[uno]));
+function preguntar({id,qué,contenido}){
+  const velo=nodo(qué==='permiso'
+    ?'<div class="velo centro"><div class="permiso" role="dialog" tabindex="-1" aria-label="Permiso"><p><b>«Faraday» quiere enviarte notificaciones</b>Pueden incluir alertas, sonidos y globos en los iconos.</p><div><button type="button" data-vale="no">No permitir</button><button type="button" data-vale="si">Permitir</button></div></div></div>'
+    :`<div class="velo"><div class="hoja" role="dialog" tabindex="-1" aria-label="Compartir"><div class="hoja-que">${contenido.imágenes.map(uno=>`<img src="/__simulador/cache/${encodeURIComponent(uno)}?${id}" alt="Imagen que se comparte">`).join('')}<p>${limpio([contenido.title,contenido.text,contenido.url].filter(Boolean).join('\n'))}</p></div>
+<button type="button" data-vale="si" data-hace="copiar">Copiar</button>${/^https?:/.test(contenido.url||contenido.text?.match(/https?:\S+/)?.[0]||'')?'<button type="button" data-vale="si" data-hace="jugador">Abrir como segundo jugador</button>':''}<button type="button" data-vale="no">Cerrar</button></div></div>`);
+  velo.addEventListener('click',({target})=>{
+    const botón=target.closest('[data-vale]');if(!botón&&(target!==velo||qué==='permiso'))return;
+    const url=contenido?.url||contenido?.text?.match(/https?:\S+/)?.[0];
+    if(botón?.dataset.hace==='copiar')navigator.clipboard?.writeText([contenido.text,contenido.url].filter(Boolean).join(' ')).catch(()=>{});
+    // El enlace lleva a la web publicada; la partida está en la API de este ordenador, así que se abre en la web local.
+    if(botón?.dataset.hace==='jugador')window.open(url.replace(AJUSTES.web,AJUSTES.local),'_blank');
+    velo.remove();orden('respuesta',{id,vale:botón?.dataset.vale||'no'});
+  });
+  encima.append(velo);velo.querySelector('[role=dialog]').focus();
+}
+function avisar({id,title,body}){
+  encima.querySelector('.aviso')?.remove();
+  const uno=nodo(`<button type="button" class="aviso"><img src="/__simulador/icono.svg" alt=""><span><b>${limpio(title)}</b>${limpio(body)}</span></button>`);
+  uno.addEventListener('click',()=>{uno.remove();orden('evento',{tipo:'aviso',id})});encima.append(uno);setTimeout(()=>uno.remove(),8000);
+}
+
+// ---------- Lo que cuenta el simulador ----------
+function pintar(nuevo){
+  const cambia=nuevo.iphone!==modelo;estado=nuevo;modelo=nuevo.iphone;
+  $('#red').setAttribute('aria-pressed',nuevo.red);$('#red').textContent=nuevo.red?'Con conexión':'Sin conexión';$('#wifi').style.display=nuevo.red?'':'none';
+  $('.inicio').hidden=nuevo.activa;$('#fondo').textContent=nuevo.activa?'Salir a inicio':'Volver a la app';$('#avisar').disabled=!nuevo.pendientes;
+  $('.estado').classList.toggle('clara',nuevo.barra==='DARK'||!nuevo.activa);
+  for(const uno of $('#modelos').children)uno.setAttribute('aria-pressed',uno.dataset.iphone===modelo);
+  medir();return cambia;
+}
+const NOMBRES={'Haptics.impact':'Vibra','Haptics.notification':'Vibra (aviso)','Share.share':'Comparte','LocalNotifications.schedule':'Programa avisos','LocalNotifications.cancel':'Quita avisos','LocalNotifications.requestPermissions':'Pide permiso para avisar','LocalNotifications.checkPermissions':'Mira el permiso','LocalNotifications.getPending':'Mira los avisos puestos','LocalNotifications.removeAllDeliveredNotifications':'Retira los avisos ya vistos',
+  'SplashScreen.hide':'Quita la imagen de arranque','SystemBars.setStyle':'Cambia la barra de arriba','Filesystem.writeFile':'Guarda un archivo','Browser.open':'Abre Safari','Network.getStatus':'Mira la conexión','Keyboard.setAccessoryBarVisible':'Pone la barra del teclado'};
+function detalle({complemento,opciones:o,resultado,error}){
+  if(complemento==='CapacitorHttp')return `${o.method} ${o.url.replace(AJUSTES.web,'')} · ${error||resultado.status}`;
+  const texto=error||(o.style||o.type||o.url||o.path||(o.notifications?o.notifications.length===1?JSON.stringify(o.notifications[0].schedule||''):`${o.notifications.length} avisos`:'')||o.text||o.title||(Object.keys(o).length?JSON.stringify(o):''));return String(texto).slice(0,160);
+}
+function apuntar(una){
+  const clave=una.complemento+'.'+una.metodo,red=una.complemento==='CapacitorHttp',callada=red||/^(get|check)/.test(una.metodo);
+  const fila=nodo(`<li class="${una.error?'mal':''}"${callada?' data-callada':''}><time>${new Date(una.hora).toLocaleTimeString('es-ES')}</time><span>${limpio(red?'Pide':NOMBRES[clave]||(una.complemento==='Sistema'?una.metodo[0].toUpperCase()+una.metodo.slice(1):clave))} <small>${limpio(detalle(una))}</small></span></li>`);
+  fila.hidden=callada&&!$('#todo').checked;$('#lista').prepend(fila);while($('#lista').children.length>300)$('#lista').lastChild.remove();
+  if(una.complemento==='Haptics'){teléfono.classList.remove('vibra');void teléfono.offsetWidth;teléfono.classList.add('vibra')}
+}
+(function escuchar(){
+  const canal=new WebSocket(location.origin.replace(/^http/,'ws')+'/__simulador/eventos?quien=marco');
+  canal.onmessage=({data})=>{
+    const uno=JSON.parse(data);
+    if(uno.tipo==='estado'&&pintar(uno.estado)&&app.src)abrir();
+    if(uno.tipo==='llamada')apuntar(uno.llamada);
+    if(uno.tipo==='pregunta')preguntar(uno);
+    if(uno.tipo==='aviso')avisar(uno.aviso);
+    if(uno.tipo==='arranque')$('.arranque').classList.toggle('fuera',!uno.puesto);
+  };
+  canal.onopen=()=>decir('');canal.onclose=()=>{decir('El simulador está parado: vuelve a arrancarlo.');setTimeout(escuchar,1500)};
+})();
+
+// ---------- Los mandos ----------
+for(const [id,uno] of Object.entries(AJUSTES.iphones)){const botón=nodo(`<button type="button" data-iphone="${id}">${uno.nombre}</button>`);botón.addEventListener('click',()=>orden('ajustes',{iphone:id}));$('#modelos').append(botón)}
+$('#red').addEventListener('click',()=>orden('red',{estado:'cambiar'}));
+$('#fondo').addEventListener('click',()=>orden('evento',{tipo:estado.activa?'fondo':'vuelta'}));$('.inicio').addEventListener('click',()=>orden('evento',{tipo:'vuelta'}));
+$('#cerrar').addEventListener('click',async()=>{await cerrar();abrir()});
+$('#avisar').addEventListener('click',()=>orden('evento',{tipo:'entregar'}).then(({error,resultado})=>decir(error||(estado.activa?`Con la app delante, iOS no lo enseña: sal a inicio y vuelve a pulsar.`:''))));
+$('#rico').addEventListener('click',()=>orden('rico').then(({error})=>{decir(error||'');if(!error)abrir()}));
+$('#borrar').addEventListener('click',async()=>{
+  if(!confirm('¿Borrar la app del iPhone simulado? Se va lo guardado en ella: la partida, la sesión y los avisos. Las cuentas siguen.'))return;
+  await cerrar();localStorage.clear();sessionStorage.clear();await orden('borrar');abrir();
+});
+$('.enlace').addEventListener('submit',async evento=>{
+  evento.preventDefault();const url=$('#url').value.trim();if(!url)return;
+  if($('#cerrada').checked){await cerrar();await orden('evento',{tipo:'enlace',url});abrir()}else await orden('evento',{tipo:'enlace',url});
+});
+$('#todo').addEventListener('change',({target})=>{for(const uno of document.querySelectorAll('[data-callada]'))uno.hidden=!target.checked});
+addEventListener('keydown',evento=>{if(evento.altKey&&evento.shiftKey&&evento.code==='KeyS'){evento.preventDefault();orden('red',{estado:'cambiar'})}});
+fetch('/__simulador/estado').then(uno=>uno.json()).then(uno=>{pintar(uno);abrir()});
+</script>
+</body>
+</html>

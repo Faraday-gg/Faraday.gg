@@ -21,7 +21,7 @@
 .profile-items{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
 .tile-art{width:96px;height:96px;border-radius:18px;background:var(--paper);overflow:hidden}
 .profile-tile.is-locked .tile-art{background:#fffdf7b3}
-.tile-rarity{border-radius:20px;padding:2px 8px;font:800 9px/1.4 var(--font);letter-spacing:.08em;text-transform:uppercase}
+.tile-rarity{border-radius:20px;padding:2px 8px;font:800 11px/1.4 var(--font);letter-spacing:.04em;text-transform:uppercase}
 [data-rarity=especial] .tile-rarity{background:#3fa9f52e;color:#1c5d92}
 [data-rarity=rara] .tile-rarity{background:#9a7df033;color:#4d33a8}
 [data-rarity=epica] .tile-rarity{background:#ff654833;color:#a82a12}
@@ -110,6 +110,6 @@
 .profile-name-field input{border-bottom-color:var(--line);color:var(--ink);text-transform:none}
 .profile-name-field input:focus{border-bottom-color:var(--ink)}
 .profile-account-note{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
-.profile-account-note b{color:var(--ink);word-break:break-all}
+.profile-account-note b{color:var(--ink);overflow-wrap:anywhere}
 .profile-account button{justify-self:start}
 @media(max-width:760px){.profile-edit{top:8px;right:8px;height:32px;padding:0 10px 0 8px}}

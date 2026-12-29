@@ -37,6 +37,7 @@
     const value=input.value.replace(/\s+/g,' ').trim().slice(0,16);if(!value)return;nickname=value;
     let profile={};try{profile=JSON.parse(localStorage.getItem(PROFILE))||{}}catch{}
     try{localStorage.setItem(PROFILE,JSON.stringify({...profile,name:value}))}catch{}
+    if(profile.name!==value)document.dispatchEvent(new CustomEvent('faraday:apodo',{detail:{name:value}}));
     syncProfile();
   }
   // Si cambias de apodo o de avatar, se actualiza en todas tus ligas.
@@ -56,12 +57,12 @@
   function renderLobby(message='',leagues=null){
     current=null;shell.dataset.screen='lobby';
     const list=leagues?leagues.length?`<ul class="league-list">${leagues.map(league=>`<li><button type="button" class="league-item" data-league-open="${league.code}">
-<span class="league-item-main"><b>${escapeHtml(league.name)}</b><small>${league.members} ${league.members===1?'persona':'personas'}${league.position?` · vas ${ordinal(league.position)}`:''}${league.average!=null?` · ${avg(league.average)}`:''}</small></span>
+<span class="league-item-main"><b>${escapeHtml(league.name)}</b><small>${league.members} ${league.members===1?'persona':'personas'}${league.average!=null?` · vas ${ordinal(league.position)} · ${avg(league.average)}`:''}</small></span>
 ${league.leader?`<span class="league-item-leader" title="Va primero: ${escapeHtml(league.leader.name)}">${avatar(league.leader.avatar,'tiny')}<small>${league.leader.you?'Tú':escapeHtml(league.leader.name)}</small></span>`:''}<span aria-hidden="true">→</span></button></li>`).join('')}</ul>`
       :'<p class="duel-note">Aún no estás en ninguna liga. Crea una y comparte el enlace con tu grupo.</p>'
       :'<p class="duel-note league-loading">Cargando tus ligas…</p>';
     const inviteCard=invite?`<div class="duel-invite league-invite">${invite.full?`<p><strong>«${escapeHtml(invite.name)}» está completa.</strong> Ya tiene ${invite.max} personas.</p>`
-      :`<p><strong>Te han invitado a «${escapeHtml(invite.name)}».</strong> ${invite.members} de ${invite.max} personas.</p><button class="game-primary" type="button" data-league="accept">Unirme a la liga <span aria-hidden="true">→</span></button>`}</div>`:'';
+      :`<p><strong>Te han invitado a «${escapeHtml(invite.name)}».</strong> ${invite.members} de ${invite.max} personas.</p><button class="game-primary" type="button" data-league="accept">Unirme a la liga <span aria-hidden="true">→</span></button>`}${window.Moderation?.tools({kind:'liga',code:invite.code},'quien la creó',{text:invite.name,only:'report'})||''}</div>`:'';
     content.innerHTML=`<p class="duel-kicker">Ligas con amigos</p>
 <h2 id="league-title">Tu grupo, cada semana. <em>Gana quien más se acerca.</em></h2>
 ${inviteCard}${nameField()}
@@ -76,22 +77,25 @@ ${rules}`;
     const response=await call('mias');if(shell.hidden||current||token!==seq)return;
     if(!response.ok){
       // Sin servidor de ligas (por ejemplo, 503 mientras la migración no está aplicada) no se ofrece crear ni unirse.
-      content.innerHTML=`<p class="duel-kicker">Ligas con amigos</p><h2 id="league-title">${escapeHtml(response.data.error||'No se han podido cargar tus ligas.')}</h2>${!response.status&&response.data.error?'':'<p class="duel-note">El reto diario y los duelos siguen funcionando. Vuelve a intentarlo más tarde.</p>'}<button class="game-secondary" type="button" data-league="retry">Reintentar</button>`;
+      content.innerHTML=`<p class="duel-kicker">Ligas con amigos</p><h2 id="league-title">${escapeHtml(response.data.error||'No se han podido cargar tus ligas.')}</h2>${!response.status&&response.data.error?'':'<p class="duel-note">El reto diario y los duelos siguen funcionando. Vuelve a intentarlo más tarde.</p>'}<button class="game-secondary" type="button" data-league="retry" data-reintentar>Reintentar</button>`;
       return;
     }
-    remember(response.data.leagues.map(league=>league.code));renderLobby(message,response.data.leagues);syncProfile();
+    listed=playerId();remember(response.data.leagues.map(league=>league.code));renderLobby(message,response.data.leagues);syncProfile();
     // El aviso va junto a los formularios, al final de la lista: si llega con la carga, se lleva a la vista.
     if(message)$('#league-error').scrollIntoView({block:'nearest'});
   }
 
+  // El color y la forma del cuadro dicen cómo fue el día; el texto oculto se lo cuenta al lector de pantalla.
   function dayCell(day,id,today,from){
-    const label=new Intl.DateTimeFormat('es-ES',{weekday:'long',timeZone:'Europe/Madrid'}).format(new Date(id+'T12:00:00Z'));
-    if(day?.played!=null)return `<i class="league-day is-played${day.played<2?' is-good':day.played>=5?' is-bad':''}" title="${label}: ${times(day.played)}"></i>`;
-    if(day?.missed!=null)return `<i class="league-day is-missed" title="${label}: sin jugar (cuenta ${times(day.missed)})"></i>`;
-    return `<i class="league-day${id===today?' is-today':''}${id<from?' is-before':''}" title="${label}: ${id<from?'antes de crear la liga, no cuenta':id>today?'aún no':'hoy, sin jugar todavía'}"></i>`;
+    const long=new Intl.DateTimeFormat('es-ES',{weekday:'long',timeZone:'Europe/Madrid'}).format(new Date(id+'T12:00:00Z')),label=long[0].toUpperCase()+long.slice(1);
+    const cell=(state,text,read=text)=>`<i class="league-day${state}" title="${label}: ${text}"><span class="sr-only">${label}: ${read}. </span></i>`;
+    if(day?.played!=null){const [state,word]=day.played<2?[' is-good','bien']:day.played>=5?[' is-bad','mal']:['','regular'];return cell(' is-played'+state,times(day.played),`${times(day.played)}, ${word}`)}
+    if(day?.missed!=null)return cell(' is-missed',`sin jugar (cuenta ${times(day.missed)})`);
+    return cell(`${id===today?' is-today':''}${id<from?' is-before':''}`,id<from?'antes de crear la liga, no cuenta':id>today?'aún no':'hoy, sin jugar todavía');
   }
   function renderLeague(league){
     current=league;shell.dataset.screen='league';
+    if(lost&&league.name===lost.name&&!lost.before.includes(league.code))lost=null; // ya se ha visto
     const week=league.week,me=league.rows.find(row=>row.you),playedToday=me?.days[week.days.indexOf(week.today)]?.played!=null;
     const today=typeof currentDay!=='undefined'&&currentDay&&!playedToday?`<button class="game-primary league-play" type="button" data-league="play">Jugar el reto de hoy <span aria-hidden="true">→</span></button>`:'';
     content.innerHTML=`<button class="duel-link league-back" type="button" data-league="back">← Tus ligas</button>
@@ -104,12 +108,12 @@ ${today}
 <li class="league-head" aria-hidden="true"><span></span><span></span><span class="league-week">${WEEKDAYS.map(d=>`<i>${d}</i>`).join('')}</span><span>Media</span></li>
 ${league.rows.map(row=>`<li class="league-row-item${row.you?' is-you':''}"><span class="league-pos">${row.average==null?'–':ordinal(row.position)}</span>
 <span class="league-who">${avatar(row.avatar)}<span><b>${escapeHtml(row.name)}${badge(row.avatar)}${row.you?' <small>(tú)</small>':''}</b><small>${row.played} ${row.played===1?'día':'días'}</small></span></span>
-<span class="league-week" aria-label="${row.played} de 7 días jugados">${row.days.map((day,i)=>dayCell(day,week.days[i],week.today,week.from||week.start)).join('')}</span>
+<span class="league-week">${row.days.map((day,i)=>dayCell(day,week.days[i],week.today,week.from||week.start)).join('')}</span>
 <strong class="league-avg">${avg(row.average)}</strong></li>`).join('')}
 </ol>
 <p class="league-legend"><span><i class="league-day is-played is-good"></i>menos de 2×</span><span><i class="league-day is-played"></i>de 2× a 5×</span><span><i class="league-day is-played is-bad"></i>5× o más</span><span><i class="league-day is-missed"></i>sin jugar: cuenta la peor distancia del día (mín. ${league.missed}×)</span></p>
 ${rules}
-<button class="duel-link league-leave" type="button" data-league="leave">Salir de la liga</button>`;
+<div class="league-foot"><button class="duel-link league-leave" type="button" data-league="leave">Salir de la liga</button>${window.Moderation?'<button class="duel-link league-leave" type="button" data-league="report">Denunciar un nombre</button>':''}</div>`;
   }
   async function openLeague(code){
     const token=++seq,response=await call('ver',{code});if(shell.hidden||token!==seq)return;
@@ -126,25 +130,75 @@ ${rules}
 ${data.leagues.map(league=>{const top=league.winners[0],won=league.winners.some(w=>w.you);return `<section class="league-summary${won?' is-winner':''}">
 <p class="league-summary-name">${escapeHtml(league.name)}</p>
 <div class="league-summary-winner">${avatar(top.avatar,'big')}<span class="league-crown" aria-hidden="true">👑</span></div>
-<p class="league-summary-text">${won?'<b>¡Has ganado!</b>':`Ganó <b>${league.winners.map(w=>escapeHtml(w.name)).join(' y ')}</b>`} con ${avg(top.average)}</p>
+<p class="league-summary-text">${won?'<b>¡Has ganado!</b>':`${league.winners.length>1?'Ganaron':'Ganó'} <b>${league.winners.map(w=>escapeHtml(w.name)).join(' y ')}</b>`} con ${avg(top.average)}</p>
 <p class="league-summary-you">${won?`${league.total} personas en la liga`:`Quedaste <b>${ordinal(league.position)}</b> de ${league.total} · ${avg(league.average)}`}</p>
 <button class="game-secondary" type="button" data-league-open="${league.code}">Ver la liga de esta semana</button></section>`}).join('')}
 <button class="game-primary league-summary-close" type="button" data-league="close">Seguir</button>`;
   }
+  // Solo con la portada libre: con algo delante (una partida, una hoja) se vuelve a probar en un momento, sin dar la semana por vista.
+  const libre=()=>shell.hidden&&!document.body.classList.contains('modal-open')&&!document.querySelector('dialog[open]');
+  let espera=0,mirando=false;
   async function checkSummary(){
-    if(!known().length||typeof todayKey==='undefined')return;
+    clearTimeout(espera);
+    if(mirando||!known().length||typeof todayKey==='undefined')return;
     const last=shift(monday(todayKey),-7);if(saved.get('resumen','')===last)return;
-    const response=await call('resumen');if(!response.ok)return;
+    if(!libre()){espera=setTimeout(checkSummary,3000);return}
+    mirando=true;const response=await call('resumen');mirando=false;if(!response.ok)return;
+    if(!libre()){espera=setTimeout(checkSummary,3000);return}
     saved.set('resumen',response.data.week.start);
     // Medalla «Campeón de liga»: semanas ganadas en ligas de al menos dos personas. El resumen se pide una vez por semana.
     const won=response.data.leagues.filter(league=>league.total>1&&league.winners.some(winner=>winner.you)).length;
     if(won)document.dispatchEvent(new CustomEvent('faraday:liga',{detail:{won}}));
-    if(response.data.leagues.length&&shell.hidden&&$('#game-shell').hidden){open();renderSummary(response.data)}
+    if(response.data.leagues.length){open();renderSummary(response.data)}
   }
 
+  // Crear con la respuesta perdida (como rescue en duel.js): antes de decir que ha fallado se mira en «mias» si la liga
+  // ya está, y no se repite sin haberlo mirado. lost = la creación de la que no se sabe nada (nombre y ligas que había);
+  // en cuanto se sabe vuelve a null, y se puede crear otra con el mismo nombre. listed = «mias» ya ha contestado.
+  // Las dos son de un jugador: con otra cuenta no valen.
+  let listed='',lost=null;
+  const UNKNOWN='No se sabe si la liga se ha creado: se ha ido la corriente. Cuando vuelva, toca «Crear»: se comprueba antes de crear otra.';
+  // El nombre tal como lo guarda el servidor (clean, lib/ligas.mjs).
+  const stored=name=>Array.from(name.replace(/[<>&"'`]/g,'').replace(/\s+/g,' ').trim()).slice(0,24).join('').trim();
+  // La que creó aquella petición: nueva, con ese nombre y contigo como única persona (nadie más tiene aún el código).
+  const made=leagues=>lost&&leagues.find(league=>league.name===lost.name&&league.members===1&&!lost.before.includes(league.code));
+  async function mine(){
+    let response=await call('mias');
+    if(!response.ok&&!shell.hidden){await new Promise(resolve=>setTimeout(resolve,2000));response=await call('mias')}
+    return response;
+  }
+  async function enter(code){
+    const response=await call('ver',{code});if(!response.ok||!response.data.member)return {ok:false,status:0,data:{error:UNKNOWN}};
+    lost=null;return response;
+  }
+  async function create(leagueName){
+    if(lost?.player!==playerId())lost=null;
+    const name=stored(leagueName),again=lost?.name===name;
+    if(again||listed!==playerId()){
+      const list=await mine();if(!list.ok)return again?{...list,data:{error:UNKNOWN}}:list;
+      if(again){const found=made(list.data.leagues);if(found)return enter(found.code)}
+      else{listed=playerId();remember(list.data.leagues.map(league=>league.code))}
+    }
+    const before=again?lost.before:known(),response=await call('crear',{...identity(),leagueName});
+    if(response.status&&response.status<500){lost=null;return response}
+    lost={name,before,player:playerId()};
+    const list=await mine();if(!list.ok)return {...response,data:{error:UNKNOWN}};
+    const found=made(list.data.leagues);return found?enter(found.code):response;
+  }
+  // Vuelve la red con la lista delante: si la liga quedó creada, se abre como si hubiera ido bien.
+  async function back(){
+    const here=()=>!shell.hidden&&shell.dataset.screen==='lobby'&&lost?.player===playerId();
+    if(busy||!here())return;
+    busy=true;shell.classList.add('is-busy');
+    const list=await mine(),found=list.ok&&here()&&made(list.data.leagues),response=found&&await call('ver',{code:found.code});busy=false;shell.classList.remove('is-busy');
+    // Si entre tanto se ha abierto otra liga, no se tapa.
+    if(response?.ok&&response.data.member&&here()){remember([...new Set([...known(),found.code])]);joined();renderLeague(response.data)}
+  }
+  window.addEventListener?.('online',back);document.addEventListener('faraday:red',({detail})=>{if(detail.conectada)back()});
   async function act(action,extra={}){
+    if(busy||action!=='salir'&&window.Moderation&&!await Moderation.agree())return null;
     if(busy)return null;busy=true;saveName();shell.classList.add('is-busy');
-    const response=await call(action,{...identity(),...extra});busy=false;shell.classList.remove('is-busy');
+    const response=action==='crear'?await create(extra.leagueName):await call(action,{...identity(),...extra});busy=false;shell.classList.remove('is-busy');
     if(!response.ok){const error=$('#league-error');if(error){error.textContent=response.data.error||'No se ha podido completar.';error.scrollIntoView({block:'nearest'})}else showToast(response.data.error||'No se ha podido completar.');return null}
     return response.data;
   }
@@ -159,20 +213,27 @@ ${data.leagues.map(league=>{const top=league.winners[0],won=league.winners.some(
     $('#league-close').focus();
   }
   function close(){
-    shell.hidden=true;current=null;invite=null;seq++;
+    shell.hidden=true;current=null;invite=null;invited='';seq++;
     if($('#game-shell').hidden&&$('#duel-shell').hidden)document.body.classList.remove('modal-open');
   }
 
   shell.addEventListener('click',async event=>{
     const opener=event.target.closest('[data-league-open]');if(opener){openLeague(opener.dataset.leagueOpen);return}
     const action=event.target.closest('[data-league]')?.dataset.league;if(!action)return;
-    if(action==='retry')loadLobby();
+    if(action==='retry')invited?openInvite():loadLobby();
     if(action==='back'||action==='close'){if(action==='close'&&shell.dataset.screen==='summary'){close();return}loadLobby()}
     if(action==='accept'){const league=await act('unirse',{code:invite.code});if(league){invite=null;remember([...new Set([...known(),league.code])]);joined();renderLeague(league);showToast(`Ya estás en «${league.name}».`)}}
     if(action==='share'&&current)share(current);
+    if(action==='report'&&current){
+      const code=current.code;
+      Moderation.pick('¿Qué quieres denunciar?',[{label:`El nombre de la liga: ${current.name}`,target:{kind:'liga',code},text:current.name,block:false},
+        ...current.rows.filter(row=>!row.you).map(row=>({label:row.name,target:{kind:'liga',code,name:row.name,avatar:row.avatar},name:row.name}))]);
+    }
     if(action==='play'){close();if(currentDay)openDay(currentDay)}
-    if(action==='leave'&&current&&window.confirm(`¿Salir de «${current.name}»? Podrás volver a entrar con el código si queda sitio.`)){
-      const code=current.code;if(await act('salir',{code})){remember(known().filter(c=>c!==code));showToast('Has salido de la liga.');loadLobby()}
+    // Con una sola persona, el servidor borra la liga al salir (leave, en lib/stores.mjs).
+    const alone=current?.members===1;
+    if(action==='leave'&&current&&window.confirm(`¿Salir de «${current.name}»? ${alone?'No hay nadie más: si sales, la liga se borra y su código y su enlace dejan de funcionar.':'Podrás volver a entrar con el código si queda sitio.'}`)){
+      const code=current.code;if(await act('salir',{code})){remember(known().filter(c=>c!==code));showToast(alone?'Liga borrada.':'Has salido de la liga.');loadLobby()}
     }
   });
   content.addEventListener('submit',async event=>{
@@ -185,14 +246,21 @@ ${data.leagues.map(league=>{const top=league.winners[0],won=league.winners.some(
   $('#league-close').addEventListener('click',close);
   document.querySelectorAll('[data-open-league]').forEach(button=>button.addEventListener('click',()=>{nickname=readName()||nickname;open();loadLobby()}));
   document.addEventListener('faraday:look',()=>syncProfile());
-  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!shell.hidden&&$('#profile-shell').hidden){event.stopImmediatePropagation();close()}},true);
+  document.addEventListener('faraday:apodo',event=>{nickname=event.detail.name});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!shell.hidden&&$('#profile-shell').hidden&&!document.querySelector('dialog[open],.plus-page:not([hidden])')){event.stopImmediatePropagation();close()}},true);
 
   // Enlace de invitación: ?liga=CÓDIGO abre la invitación; si no, al cargar se mira si hay resumen de la semana pasada.
-  const invited=(new URLSearchParams(location.search).get('liga')||'').toUpperCase();
-  if(/^[A-Z2-9]{6}$/.test(invited)){
-    history.replaceState(history.state,'',location.pathname);open();
-    (async()=>{const response=await call('ver',{code:invited});
-      if(response.ok&&response.data.member){remember([...new Set([...known(),invited])]);renderLeague(response.data)}
-      else{if(response.ok)invite=response.data;await loadLobby(response.ok?'':response.data.error||'')}})();
-  }else checkSummary();
+  // Sin red la invitación se guarda y «Reintentar» la vuelve a pedir; al cerrar la pantalla se olvida.
+  let invited=(new URLSearchParams(location.search).get('liga')||'').toUpperCase();
+  async function openInvite(){
+    const code=invited,response=await call('ver',{code});if(invited!==code)return;
+    if(response.status)invited='';
+    if(response.ok&&response.data.member){remember([...new Set([...known(),code])]);renderLeague(response.data)}
+    else{if(response.ok)invite=response.data;await loadLobby(response.ok?'':response.data.error||'')}
+  }
+  if(/^[A-Z2-9]{6}$/.test(invited)){history.replaceState(history.state,'',location.pathname);open();openInvite()}
+  else{invited='';checkSummary()}
+  // La app sigue viva de un día para otro: el resumen se mira también con el día nuevo (community.js) y al volver.
+  document.addEventListener('faraday:dia',()=>checkSummary());
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkSummary()});
 })();

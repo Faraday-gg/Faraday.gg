@@ -144,6 +144,8 @@
 .av-year-controls input { appearance: textfield; -moz-appearance: textfield; }
 .av-year-controls input::-webkit-inner-spin-button, .av-year-controls input::-webkit-outer-spin-button { appearance: none; margin: 0; }
 .av-year-controls button:hover { background: var(--av-accent); }
+/* La pista «1840–2020» cabe entera en la columna estrecha de la tableta. */
+.av-year-controls input::placeholder { font-size: 19px; }
 .av-year-form .av-year-feedback { min-height: 1.3em; margin: 0; color: #654042; font-size: 14px; }
 .av-primary {
   min-height: 47px;
@@ -157,8 +159,8 @@
 .av-primary:hover { background: #3c507e; }
 .av-panel .av-primary { width: 100%; }
 .av-clue { margin-top: 16px; border-top: 1px solid #c6c4c0; }
-.av-clue summary { padding: 11px 0 3px; cursor: pointer; font-size: 14px; font-weight: 800; }
-.av-clue p { margin: 6px 0 0; font-size: 14px; }
+.av-clue summary { padding: 13px 0; cursor: pointer; font-size: 14px; font-weight: 800; }
+.av-clue p { margin: 0; font-size: 14px; }
 .av-panel .av-score { margin-bottom: 7px; font-size: 14px; font-weight: 800; }
 .av-panel .av-credit { font-size: 13px; }
 .av-credit a { color: inherit; text-underline-offset: 3px; }
@@ -168,7 +170,7 @@
 .av-summary ol { margin: 0; padding: 0; list-style: none; }
 .av-summary li { display: grid; grid-template-columns: 58px 1fr auto; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid #51576e; }
 .av-summary img { width: 58px; height: 45px; object-fit: cover; border-radius: 5px; }
-.av-summary a { color: var(--av-accent); text-underline-offset: 3px; }
+.av-summary a { display: inline-block; margin-block: -12px; padding-block: 12px; color: var(--av-accent); text-underline-offset: 3px; }
 .av-summary li strong { text-align: right; }
 .av-summary li small { display: block; color: var(--av-accent); }
 .av-summary .av-primary { justify-self: start; }

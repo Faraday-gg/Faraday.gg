@@ -23,6 +23,7 @@ Se aplican ahora las tres que son solo cambiar un número. El protector de racha
 - **El tope cuenta** lo que se gana por el reto del día, el archivo, los duelos y las misiones. **No cuenta** los lotes de los cofres, el premio por nivel, los premios del Circuito, las apuestas ni la bienvenida.
 - Con el tope alcanzado se paga lo que quepa, o nada. **El reto, el duelo o la misión cuentan igual** para la experiencia, las misiones, la batería y la racha.
 - Las tres misiones de la semana siguen dando un cofre Rayo.
+- **La pantalla enseña lo pagado.** El reto, el archivo y las misiones anuncian lo que cabe y, con el tope lleno, dicen «Ya tienes todos los faradios de hoy»; las misiones lo avisan antes de recoger. Con cuenta, `estado` dice cuánto queda (`left`).
 - Vale para todos: con cuenta lo aplica el servidor (`lib/misiones.mjs`, `lib/comunidad.mjs`) y sin cuenta, el navegador (`dist/progress.js`). Las cifras están en los dos sitios y `tests/tope-diario.test.mjs` comprueba que coinciden.
 
 ### Lo que da el simulador

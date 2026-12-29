@@ -1,0 +1,4 @@
+node_modules/
+www/
+# Lo rehace «cap sync ios» en cada equipo. En Windows es una junction y Git la seguiría, copiando todo Capacitor.
+ios/App/CapApp-SPM/symlinks/

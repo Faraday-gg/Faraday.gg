@@ -3,7 +3,7 @@ html:has(.legal-page) { overflow: auto; }
 .legal-page { min-height: 100vh; background: var(--cream); }
 .legal-header { background: var(--paper); border-bottom: 1px solid var(--line); }
 .legal-header-inner { width: min(820px, calc(100% - 32px)); min-height: 64px; margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.legal-back { font: 800 13px var(--font); color: var(--muted); }
+.legal-back { font: 800 13px var(--font); color: var(--muted); padding: 14px 0; }
 .legal-back:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .legal-main { width: min(820px, calc(100% - 32px)); margin: 0 auto; padding: 36px 0 56px; line-height: 1.6; font-size: 16px; }
 .legal-main h1 { font: 700 clamp(30px, 6vw, 42px)/1.1 var(--display); letter-spacing: -.04em; margin: 6px 0 8px; }
@@ -13,6 +13,9 @@ html:has(.legal-page) { overflow: auto; }
 .legal-main ul { padding-left: 20px; }
 .legal-main li + li { margin-top: 4px; }
 .legal-main a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+/* Lo que solo vale en la aplicación para iPhone (data-solo-app) no se ve en la web. Al revés, lo de data-solo-web no va en
+   la aplicación: scripts/ios/preparar-web.mjs lo quita al empaquetar. No metas dentro otra etiqueta igual a la marcada. */
+[data-solo-app] { display: none; }
 .legal-updated { color: var(--muted); font-size: 13px; margin: 0; }
 .legal-summary { margin: 22px 0 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
 .legal-summary p { margin: 0; }
@@ -30,4 +33,12 @@ html:has(.legal-page) { overflow: auto; }
 @media (max-width: 619px) {
   .legal-main { padding-top: 24px; font-size: 15px; }
   .legal-main h2 { margin-top: 28px; }
+  /* Tres columnas no caben en un móvil con la letra grande: cada cookie, en su bloque. */
+  .legal-cards, .legal-cards tbody, .legal-cards tr, .legal-cards td { display: block; }
+  .legal-cards thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .legal-cards tr { padding: 11px 12px; border-bottom: 1px solid var(--line); }
+  .legal-cards tr:last-child { border-bottom: 0; }
+  .legal-table.legal-cards td { padding: 0; border: 0; }
+  .legal-cards td:last-child { margin-top: 2px; font-size: 13px; color: var(--muted); }
+  .legal-cards td:last-child::before { content: "Duración: "; font-weight: 800; }
 }
