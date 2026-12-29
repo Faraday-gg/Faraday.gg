@@ -44,7 +44,30 @@ node tests/ascension-banco.test.mjs
 node tests/ascension-anuncios.test.mjs
 node tests/ascension-chart.test.mjs
 node tests/ascension-flight.test.mjs
+node tests/aparatos.test.mjs
+node tests/sesion.test.mjs
+node tests/repetir.test.mjs
 ```
+
+## Ver la app de iPhone en Windows
+
+La app de iPhone lleva dentro esta misma web ([decisión 0152](docs/decisiones/0152-aplicacion-de-iphone.md)). Para verla sin un Mac:
+
+```sh
+cd ios-app
+npm ci
+npm run simulador
+```
+
+Abre un iPhone simulado en el navegador, con vibración, avisos, hoja de compartir y botones para cortar la red o abrir un enlace. Se entra con cualquier correo y el código `000000`. Los datos van en `runtime/ios-simulador`; no toca los de la web. Imita al iPhone, pero no lo sustituye: el teclado, la vibración y los gestos solo se ven de verdad en un teléfono.
+
+| Orden (dentro de `ios-app/`) | Qué hace |
+| --- | --- |
+| `npm run web` | Prepara la copia de `dist/` que va en la app. Se para si queda un texto que no puede ir. |
+| `npm run sincronizar` | Prepara el proyecto de Xcode con esa copia y los complementos. |
+| `npm run comprobar` | Revisa el proyecto de Xcode: icono, permisos, privacidad y archivos registrados. |
+
+Para compilarla hace falta un Mac con Xcode o el flujo `iOS` de GitHub Actions (`.github/workflows/ios.yml`).
 
 ## Amigos
 

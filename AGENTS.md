@@ -98,10 +98,12 @@ Reglas para agentes:
   node tests/voz.test.mjs
   node tests/duelos-juegos.test.mjs
   node tests/tiempos.test.mjs
+  node tests/sin-red.test.mjs
   node tests/referidos.test.mjs
   node tests/medallas.test.mjs
   node tests/estadisticas.test.mjs
   node tests/pistas.test.mjs
+  node tests/cifra.test.mjs
   node tests/rangos.test.mjs
   node tests/apuestas.test.mjs
   node tests/premios-traza.test.mjs
@@ -114,22 +116,39 @@ Reglas para agentes:
   node tests/cofres-servidor.test.mjs
   node tests/circuito-servidor.test.mjs
   node tests/cierre.test.mjs
+  node tests/cuenta-nueva.test.mjs
   node tests/tope-diario.test.mjs
+  node tests/trampas.test.mjs
+  node tests/nivel-servidor.test.mjs
   node tests/ediciones.test.mjs
   node tests/sumideros.test.mjs
   node tests/fundicion.test.mjs
   node tests/acabados.test.mjs
   node tests/mercado.test.mjs
   node tests/intercambios.test.mjs
+  node tests/confirmar.test.mjs
   node tests/suscripcion.test.mjs
   node tests/ganadas.test.mjs
   node tests/stripe.test.mjs
   node tests/ordenes.test.mjs
   node tests/vitrina.test.mjs
   node tests/tarjetas.test.mjs
+  node tests/moderacion.test.mjs
+  node tests/nombres.test.mjs
+  node tests/borrar-cuenta.test.mjs
+  node tests/app-ios.test.mjs
+  node tests/app-pantallas.test.mjs
+  node tests/toques.test.mjs
+  node tests/aparatos.test.mjs
+  node tests/sesion.test.mjs
+  node tests/repetir.test.mjs
+  node tests/dia-nuevo.test.mjs
+  node tests/hora-local.test.mjs
   ```
 
 - Cambios de interfaz: `node preview-server.mjs`, abre la app en el navegador y revisa lo que has cambiado, también en ancho de móvil.
+- Lo que cambies en `dist/` llega también a la app de iPhone ([decisión 0152](docs/decisiones/0152-aplicacion-de-iphone.md)): `tests/app-ios.test.mjs` avisa si un texto habla de anuncios, Plus o el Salón. Míralo en la app con `cd ios-app && npm ci && npm run simulador`.
+- Si tocas `ios-app/`: `npm run comprobar` allí dentro. Tras crear un archivo `.swift`, `node ios-app/herramientas/registrar-swift.mjs`; tras cambiar un complemento, `npm run sincronizar`.
 - Si una comprobación falla, no abras la PR como lista: arréglalo o explícalo en la PR.
 
 ## Revisión local y PR hacia `preprod`
@@ -182,6 +201,7 @@ Si no puedes subir la rama o abrir la PR (por ejemplo, porque no tienes sesión 
 
 ## Proyecto
 
+- El mismo proyecto es la web y la aplicación de iPhone. La app vive en `ios-app/` (Capacitor, con sus propias dependencias) y lleva una copia preparada de `dist/`. Lo que solo es de la app se mira con `window.FaradayApp`; sin él, la web no cambia. Lo que solo es de la web se marca en el HTML con `data-solo-web`.
 - La aplicación usa HTML, CSS y JavaScript en `dist/` y contenido diario en `content-engine.mjs`. La lógica de la API vive en `lib/api.mjs` y la comparten el servidor local (`preview-server.mjs`) y la función de Vercel (`api/index.mjs`). No hay dependencias de npm.
 - Las respuestas se guardan en `runtime/answers.json` en local y en Supabase en Vercel (`lib/stores.mjs`). Supabase tiene un solo entorno (`main`, producción, sin preprod); sus datos están en [ARQUITECTURA.md](ARQUITECTURA.md#entornos-y-servicios) y el esquema en [docs/base-de-datos.md](docs/base-de-datos.md). Los cambios de esquema van como migración en `supabase/migrations/` y se documentan en ese archivo en la misma PR. No apliques migraciones, borres datos ni cambies políticas en Supabase sin confirmación explícita del responsable.
 - La clave secreta de Supabase solo existe en variables de entorno (Vercel o `.env` local). Nunca en el código, en `dist/` ni en el navegador. Cuando se cree el proyecto de Vercel, documéntalo en ARQUITECTURA.md.

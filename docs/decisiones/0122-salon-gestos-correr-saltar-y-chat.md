@@ -18,7 +18,7 @@ En el Salón ([decisión 0116](0116-salon-casino-de-prueba.md)) el personaje sol
 - **Quién lee el chat: solo los amigos.** El Salón compartido ya era solo entre amigos (decisión 0116) y el chat sigue esa regla: un mensaje llega a quien lo escribe y a sus amigos presentes, a nadie más. Sin el Salón compartido abierto, el mensaje se ve solo en el propio navegador y se avisa de ello.
 - **Los mensajes y los gestos viajan con la presencia**, sin tabla ni servicio nuevos:
   - Nueva acción `chat` en `POST /api/casino`. Los mensajes se guardan en `state.chat` de la fila de `casino_rooms` (los 40 últimos) y llegan con el latido de cada 1,2 segundos. Se envían los de los dos últimos minutos.
-  - El texto pasa por la misma limpieza que el chat de los duelos (`chatText`, [decisión 0040](0040-chat-en-los-duelos.md)): fuera caracteres de control y de dirección del texto. El navegador lo pinta como texto, nunca como HTML.
+  - El texto pasa por la misma limpieza que el chat de los duelos (`chatText`, [decisión 0040](0040-chat-en-los-duelos.md)): fuera los caracteres de control, los invisibles y los de dirección del texto (la función única `cleanText` de `lib/palabras.mjs`, que usan también los apodos y las preguntas). El navegador lo pinta como texto, nunca como HTML.
   - Mismos límites que en los duelos: 6 mensajes cada 10 segundos y nunca dos en menos de 0,4 s.
   - El último gesto o salto va en el latido (`act: {name, n}`) y se guarda en la presencia. Solo valen los nombres de la lista (`SALON_ACTS` en `lib/casino.mjs`).
 - **No hace falta migración.**

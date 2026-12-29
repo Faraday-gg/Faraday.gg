@@ -22,7 +22,7 @@ Los cofres eran lo último grande que el navegador decidía solo: cuándo se gan
   | Chispa, Rayo o Dinamo | Al subir de nivel (según el nivel) |
   | Imán, Tormenta o Faraday | En los hitos de racha (3, 7, 14, 30, 50, 100…) |
 
-- **Comprar** (`action: 'comprar-cofre'`): el servidor cobra el precio y apunta el cofre. Tope de 3 al día, contado en el libro.
+- **Comprar** (`action: 'comprar-cofre'`): el servidor cobra el precio y apunta el cofre. Tope de 3 al día, contado en el libro; la referencia es el día y el número de compra (`2026-12-29:1`), así que varias peticiones a la vez tampoco lo pasan.
 - **Abrir** (`action: 'abrir-cofre'`): **el sorteo se hace en el servidor**, con la misma función que usaba el navegador (`dist/chests.js`, cargado tal cual). Solo salen piezas que el jugador no tiene, del cuerpo que lleva puesto. Las piezas van al inventario (`items`, origen `cofre`) y los lotes de faradios al saldo, con el cofre como referencia. El navegador recibe los premios y solo los enseña.
 - **La primera vez** se parte de lo que declara el navegador, con tope: hasta 30 cofres de cada tipo, la batería, la racha y **las piezas que ya tenía**, que pasan al inventario (origen `inicial`). Hacen falta para no sortear una pieza repetida.
 - **`action: 'estado'`** devuelve también los cofres, la batería y la racha. El navegador los copia de ahí; con cuenta ya no apunta cofres por su cuenta.

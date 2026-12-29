@@ -33,7 +33,7 @@ Además, al revisar el libro contable de la primera cuenta real (15 de noviembre
 - **No se puede cambiar:** la del reto de hoy, una completada o recogida, ni una que ya salió de un cambio (una vez por casilla).
 - **La nueva nunca sale completada**, ni puede ser una que ya se cambió ese día.
 - Valen las del día y las de la semana. De las semanales hay cuatro y salen tres, así que solo se puede cambiar una.
-- Con cuenta: motivo `cambio-mision`, referencia `<día o lunes>:<misión>`. Si el cambio falla después de cobrar, se devuelve (`cambio-devuelto`).
+- Con cuenta: motivo `cambio-mision`, referencia `<día o lunes>:<misión>`. Si al ir a cambiarla ya no se puede (se completó mientras tanto), se devuelve (`cambio-devuelto`). Si lo que falla es guardar, no se devuelve: al repetirlo sale sin cobrar otra vez. Lo mismo vale para el protector.
 
 ### Código
 

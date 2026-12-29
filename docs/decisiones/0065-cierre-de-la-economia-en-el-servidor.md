@@ -4,6 +4,7 @@
 - **Fecha:** 2026-11-15
 - **Quién:** Luis, con Claude Code. La regla de lo que se acepta la primera vez la propuso Claude Code y **Luis no la ha confirmado**: conviene revisarla al aceptar la PR.
 - **Concreta a:** la [0055](0055-tokenomics-suscripcion-y-mercado.md). Es la entrega 5, la última de la fase 1 («economía en el servidor»).
+- **Cambiada por:** la [0154](0154-que-se-guarda-al-crear-la-cuenta.md): además de los días jugados cuenta lo que el servidor puede comprobar, y las piezas que no caben se quedan, pero fijas.
 - **Cambia a:** la [0052](0052-preguntas-de-la-comunidad.md) (tope de 1.500 ≈ al día y de 5.000 ≈ la primera vez), la [0061](0061-experiencia-y-misiones-en-el-servidor.md) (experiencia inicial declarada) y la [0063](0063-cofres-en-el-servidor.md) (cofres y piezas iniciales declarados).
 
 ## Contexto
@@ -25,17 +26,17 @@ El tope diario de ganancias declaradas pasa de 1.500 a **0**. Si el navegador ma
 
 ### La primera subida se limita por los días jugados de verdad
 
-Con `D` = días en que el jugador completó el reto del día (según `daily_results`):
+Con `D` = días en que el jugador completó el reto del día (según `daily_results`) y, desde la [0154](0154-que-se-guarda-al-crear-la-cuenta.md), `J` = lo que el servidor comprueba que ganó jugando sin cuenta:
 
 | Qué | Se acepta hasta |
 |---|---|
-| Faradios | 100 + 300 × D |
-| Experiencia | 400 × D (y nunca más de 45.000) |
-| Piezas | Las que declare, en su orden, mientras su precio sume 300 + 700 × D como mucho |
-| Cofres sin abrir | 2 + D en total, empezando por los más baratos (y nunca más de 30 de un tipo) |
+| Faradios | 100 + el mayor de 300 × D y J más 100 por cofre abierto. Aparte, lo de la guía (0150) |
+| Experiencia | El mayor de 400 × D y J (y nunca más de 45.000) |
+| Piezas | Las que declare, en su orden, mientras su precio sume 300 + 700 × D como mucho. Las demás se quedan fijas (sin reciclar ni fundir), hasta tres por cofre abierto |
+| Cofres sin abrir | 2 + el mayor de D y J en total, empezando por los más baratos (y nunca más de 30 de un tipo). Imán y Dinamo piden 3 días; Tormenta, 7; Faraday, 30 |
 | Racha | D |
 
-- **Una cuenta nueva que no ha jugado** trae la bienvenida (100 ≈), dos cofres y piezas por 300 ≈, declare lo que declare.
+- **Una cuenta nueva que no ha jugado** trae la bienvenida (100 ≈), lo de un cofre abierto (hasta 100 ≈ y tres piezas fijas), dos cofres sin abrir y piezas por 300 ≈, declare lo que declare.
 - **Quien lleva tiempo jugando sin cuenta** conserva lo suyo: las cifras por día están por encima de lo que da jugar a diario con las reglas de hoy (unos 220 ≈ y 350 de experiencia, según el simulador de la [0056](0056-cifras-de-la-economia-con-simulador.md)).
 - **Quien declara menos de lo que le toca** se queda con lo que declara.
 
@@ -51,7 +52,7 @@ Sin cuenta, todo sigue igual, en el navegador.
 
 ### Código
 
-- `lib/comunidad.mjs`: `RULES.dailyGain` a 0, `FIRST` y `firstBudget`, los topes al iniciar el progreso y la fecha `since`. `lib/cofres.mjs`: topes de cofres y racha declarados. `lib/premios.mjs`: el premio del duelo dice cuándo se creó.
+- `lib/comunidad.mjs`: `RULES.dailyGain` a 0, `FIRST` y `firstBudget`, los topes al iniciar el progreso y la fecha `since`. `lib/cofres.mjs`: topes de cofres y racha declarados. `lib/premios.mjs`: el premio del duelo dice cuándo terminó (hasta el 29-12-2026, cuándo se creó).
 - `lib/api.mjs`: cuenta los días jugados en `daily_results`.
 - `dist/progress.js`: copia del servidor la experiencia y el inventario.
 - `tests/cierre.test.mjs` (nuevo, en la lista de [AGENTS.md](../../AGENTS.md)). Las demás pruebas fijan 200 días jugados para que el tope no las afecte.
@@ -62,13 +63,13 @@ Sin cuenta, todo sigue igual, en el navegador.
 - **Topes fijos y bajos para todos** (por ejemplo 500 ≈). Injusto con quien ha jugado mucho y regalo para quien no ha jugado nada.
 - **Aceptarlo todo hasta una fecha y cerrar después.** Sencillo, pero hasta esa fecha cualquier cuenta nueva puede declarar lo que quiera.
 - **Contar los días por las respuestas guardadas.** Las respuestas del archivo se pueden mandar de golpe para 30 días atrás; `daily_results` no.
-- **Reconstruir el saldo exacto repitiendo en el servidor todo lo jugado.** Sería lo justo, pero las misiones, los cofres y las compras de antes no dejaron rastro en el servidor.
+- **Reconstruir el saldo exacto repitiendo en el servidor todo lo jugado.** Sería lo justo, pero los cofres y las compras de antes no dejaron rastro en el servidor. La [0154](0154-que-se-guarda-al-crear-la-cuenta.md) lo hace con lo que sí lo dejó (respuestas, retos y duelos), como tope.
 
 ## Consecuencias
 
 - **Con esta entrega, el saldo, la experiencia, los cofres y las piezas de quien tiene cuenta ya no se pueden falsear desde el navegador.** Es lo que la 0055 pedía antes del mercado.
 - **Lo que no llegue al servidor se pierde.** Antes, si una llamada fallaba, el navegador conservaba lo ganado y lo subía después. Ahora los premios se piden hasta cinco veces y luego se abandonan.
-- **Quien haya acumulado mucho sin jugar el reto del día** (solo duelos o archivo) trae poco: esos días no cuentan. Es raro, pero puede pasar.
+- **Quien haya acumulado mucho sin jugar el reto del día** (solo duelos o archivo) traía poco. Desde la 0154 también cuentan sus 40 últimos duelos y sus respuestas del archivo.
 - **Varios dispositivos sin cuenta:** solo cuenta la historia del dispositivo donde se crea la cuenta.
 - **Quedan declaradas dos cosas menores:** lo que el jugador lleva puesto (`look`) y las medallas. No mueven faradios; el armario ya solo enseña como propias las piezas del inventario.
 - **La regla de los días se puede ajustar** cambiando `FIRST` en `lib/comunidad.mjs`; `tests/cierre.test.mjs` fija el comportamiento.

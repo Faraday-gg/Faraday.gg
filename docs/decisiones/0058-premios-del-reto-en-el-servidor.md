@@ -23,11 +23,11 @@ Se empieza por el reto del día y el archivo porque el servidor ya guarda todo l
   | Completar un reto del archivo | 5 |
 
 - **Cómo sabe el servidor qué es cada cosa:**
-  - Es **reto del día** si esa fecha está en `daily_results`, que solo se apunta cuando las tres preguntas se responden el mismo día (hora de Madrid).
+  - Es **reto del día** si esa fecha está en `daily_results`, que solo se apunta cuando las tres preguntas se responden el mismo día (hora de Madrid), o empezadas antes de medianoche y acabadas en los 10 minutos siguientes (ese reto cuenta para su fecha, no para las misiones ni la racha del día nuevo).
   - Es **archivo** si el jugador tiene las tres respuestas, pero las dio otro día.
   - La **racha** son los días seguidos que hay en `daily_results` hasta esa fecha.
-- **El navegador pide el premio, no lo suma.** Al completar una jornada, `dist/progress.js` llama a `POST /api/progreso` con `action: 'premio'` y la fecha. El servidor comprueba, paga y devuelve el saldo. Si falla la red, o el servidor todavía no ha recibido la última respuesta, el navegador lo vuelve a pedir en el siguiente guardado o al volver a entrar (hasta 5 veces).
-- **Cada jornada se paga una sola vez**: el apunte lleva la fecha como referencia y `wallet_move` no lo repite.
+- **El navegador pide el premio, no lo suma.** Al completar una jornada, `dist/progress.js` llama a `POST /api/progreso` con `action: 'premio'` y la fecha. El servidor comprueba, paga y devuelve el saldo. Si falla la red, o el servidor todavía no ha recibido la última respuesta, el navegador lo vuelve a pedir en el siguiente guardado o al volver a entrar (hasta 5 veces). Antes de pedirlo, y al volver la red o a la pestaña, manda las respuestas guardadas que falten (web y app); mientras no lleguen no pide el premio ni gasta ninguno de los 5 intentos.
+- **Cada jornada se paga una sola vez**: el apunte lleva la fecha como referencia y `wallet_move` no lo repite; además, lo pagado como reto no se paga como archivo, ni al revés (29-12-2026). El resultado se apunta en cuanto están las tres respuestas, en cualquier orden.
 - **El navegador ya no puede declarar los motivos `reto` y `archivo`.** Si un navegador antiguo los manda, se apuntan como `sin-desglose`.
 - **Sin cuenta, todo sigue igual**, en el navegador.
 - La experiencia, la batería, la racha que se enseña y los cofres de racha siguen en el navegador.

@@ -27,7 +27,7 @@ Quien entra por primera vez ve muchas cosas a la vez (reto, duelos, tres juegos 
 
 - Cada aviso lleva «Saltar», «Atrás», «Siguiente» y por dónde va. El último botón dice el premio. Escape también salta.
 - Saltar no pierde nada: el capítulo queda pendiente en el panel «Guía», al que se llega por el menú y por un botón de la portada que lleva un punto mientras quede algo. Desde ahí se empieza, se repite (sin volver a cobrar) y se apaga o enciende que salga sola.
-- Tocar un botón o un enlace señalado lo abre de verdad y aparta la guía, sin contar como salto. Lo señalado que no abre nada no hace nada.
+- Tocar un botón o un enlace señalado lo abre de verdad y aparta la guía, sin contar como salto; si lo que abre tiene capítulo propio sin ver, sale antes. Lo señalado que no abre nada no hace nada.
 - El aviso nunca tapa lo que señala: si no cabe al lado, señala una parte más pequeña o sale centrado y sin foco.
 
 ### Cuándo sale sola
@@ -39,7 +39,7 @@ La regla es una función sin efectos (`Guia.decide`, en `dist/guia.js`).
 - **Al volver otro día:** una tarjeta que no bloquea nada y se va a los 10 segundos. Al día siguiente, a los 3 días de esa, a los 7 y a los 14; después, nunca más.
 - **Quien ya jugaba:** solo la tarjeta «Nuevo: guía con premios», una vez. También quien entra en un navegador nuevo con una cuenta que ya había jugado y no ha cobrado ningún capítulo, si la guía aún no ha empezado en ese navegador.
 - **Dos capítulos saltados seguidos:** deja de salir sola, lo dice una vez, en la portada, y se puede deshacer. Solo cuentan los que han salido solos.
-- **Topes:** tres capítulos por visita y 30 segundos entre dos apariciones.
+- **Topes:** tres capítulos por visita y 30 segundos entre dos apariciones. No cuentan para lo que el jugador toca: si pulsa el reto justo después de la bienvenida, ve antes su capítulo (desde el 2026-12-29; antes se quedaba sin él y el reto empezaba sin explicar). Sí cuentan si acaba de saltarse un capítulo: quien salta no ve otro encima, y el resultado de su primera pregunta le explica qué es 1×.
 - **Nunca** con una ronda o un reloj en marcha, con algo abierto encima, mientras se escribe o con la pestaña oculta. Las tarjetas se quitan al cambiar de pantalla, las monedas que vuelan también, el premio no se anuncia encima de una partida y el aviso del cofre final espera a que no haya ninguna. Un reloj abandonado hace días no cuenta.
 - **Sin trabajo de fondo:** con la guía completa, apagada o la pestaña oculta no queda ningún reloj en marcha.
 
@@ -57,9 +57,9 @@ Se quedan las propuestas. Los 260 ≈ son algo más de un día de un jugador dia
 
 ### Cuentas falsas
 
-El servidor no puede saber si alguien ha leído los avisos: quien pida los ocho premios los cobra. Una cuenta nueva pasa de traer 100 ≈ a poder sumar 360 ≈ y un cofre. Se pueden pasar a otra cuenta comprándole caro un artículo en el mercado: para **vender** hace falta nivel 10 y correo comprobado, pero para **comprar** no. Quitando la comisión del 10 %, cada cuenta falsa puede dar a la principal unos 324 ≈, frente a los 90 ≈ de antes. También podría comprar un artículo de colección y pasarlo por un intercambio. Las piezas normales que da el cofre no se pueden pasar.
+El servidor no puede saber si alguien ha leído los avisos: quien pida los ocho premios los cobra. Una cuenta nueva pasa de traer 100 ≈ a poder sumar 360 ≈ y un cofre. Se pueden pasar a otra cuenta comprándole caro un artículo en el mercado: para **vender** hace falta nivel 10 y correo comprobado, pero para **comprar** no. Quitando la comisión del 10 %, cada cuenta falsa puede dar a la principal unos 324 ≈, frente a los 90 ≈ de antes. También podría comprar un artículo de colección y pasarlo por un intercambio. Las piezas normales que da el cofre no se pueden pasar. Con la [0154](0154-que-se-guarda-al-crear-la-cuenta.md) son 460 ≈ (unos 414 para la principal): se aceptan también los faradios del cofre de bienvenida.
 
-No se cierra aquí porque esa vía ya existía, pide una cuenta por cada cobro y cambiarla afecta al mercado. Si se ve abuso en el libro (motivo `guia` seguido de `mercado-compra`), lo más sencillo es pedir un nivel mínimo para comprar a otros jugadores y para intercambiar.
+Lo cierra la [0157](0157-freno-a-las-cuentas-en-serie.md): nivel 10 para comprar a otros jugadores y para intercambiar. No se cerró aquí porque esa vía ya existía, pide una cuenta por cada cobro y cambiarla afecta al mercado. Si se ve abuso en el libro (motivo `guia` seguido de `mercado-compra`), lo más sencillo es pedir un nivel mínimo para comprar a otros jugadores y para intercambiar.
 
 ### Código
 
@@ -81,5 +81,5 @@ No se cierra aquí porque esa vía ya existía, pide una cuenta por cada cobro y
 
 - **Cada pantalla que cambie puede dejar un aviso sin nada que señalar.** No se rompe: el aviso sale centrado o se salta, pero conviene revisar `CHAPTERS` al rediseñar una sección.
 - **Los textos caben en dos líneas a 375 px;** a 320 px algunos ocupan tres.
-- **Quien toque un juego antes de 30 segundos tras la bienvenida no ve su capítulo.** Como después ya habrá jugado, queda solo en el panel y en la tarjeta de pendientes.
+- **Quien toque un juego antes de 30 segundos tras saltarse un capítulo no ve el de ese juego.** Como después ya habrá jugado, queda solo en el panel y en la tarjeta de pendientes.
 - **Cerrar sesión deja la guía sin cobrar en ese navegador.** Lo que se cobre ahí como invitado no pasa a una cuenta que ya existe.

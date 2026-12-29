@@ -24,6 +24,7 @@ days (1) ──< questions (3 por día) ──< answers (1 por pregunta y jugado
 | `public.leagues`, `public.league_members`, `public.daily_results` | `runtime/ligas.json` del servidor local | Ligas de amigos: las ligas, sus miembros (máximo 15) y la distancia media del reto diario jugado el mismo día. |
 | `public.referral_codes`, `public.referrals` | `runtime/referidos.json` del servidor local | Circuito de amigos (referidos): el código de cada jugador y quién invitó a quién, con los premios ya cobrados. |
 | `public.ranks` | `runtime/rangos.json` del servidor local | Clasificatorias de los duelos: valoración, partidas y colchón de cada jugador. |
+| `public.reports`, `public.player_blocks`, `public.sanctions` | `runtime/moderacion.json` del servidor local | Denuncias, bloqueos entre jugadores y quién no puede escribir. **Pendiente de aplicar.** |
 
 ### Qué está en Supabase y qué no
 
@@ -134,7 +135,7 @@ Clave primaria `(league_id, player_hash)` e índice `league_members_player_idx` 
 | `score` | `double precision` | ≥ 1 | Distancia media del día (1 = exacto), calculada por el servidor a partir de `answers`. |
 | `created_at` | `timestamptz` | por defecto `now()` | |
 
-Clave primaria `(player_hash, day)`: vale la primera. El servidor solo inserta cuando el jugador completa las tres preguntas **el mismo día de la jornada** en hora de Madrid; lo jugado desde el archivo no se apunta. Se guarda para todos los jugadores, estén o no en una liga, para que quien se une a mitad de semana no pierda los días que ya jugó.
+Clave primaria `(player_hash, day)`: vale la primera. El servidor solo inserta cuando el jugador completa las tres preguntas **el mismo día de la jornada** en hora de Madrid (o empezó antes de medianoche y acaba en los 10 minutos siguientes: lo sabe por `answers.created_at`; en local, por `runtime/answers-horas.json`); lo jugado desde el archivo no se apunta. Se guarda para todos los jugadores, estén o no en una liga, para que quien se une a mitad de semana no pierda los días que ya jugó.
 
 Las tres tablas tienen RLS activado sin políticas y sin permisos para `anon` ni `authenticated`, como el resto. Contienen apodos escritos por los jugadores, pero ningún dato que los identifique.
 
@@ -195,7 +196,7 @@ RLS activado sin políticas y sin permisos para `anon` ni `authenticated`, como 
 | Columna | Tipo | Reglas | Notas |
 | --- | --- | --- | --- |
 | `player_hash` | `text` | clave primaria, 64 caracteres hexadecimales | SHA-256 del jugador de la cuenta. |
-| `state` | `jsonb` | por defecto `{}` | El progreso de `dist/progress.js` (nivel, avatar, misiones, cofres, medallas…) sin los faradios. |
+| `state` | `jsonb` | por defecto `{}` | El progreso de `dist/progress.js` (nivel, avatar, misiones, cofres, medallas…) sin los faradios. Desde la [decisión 0154](decisiones/0154-que-se-guarda-al-crear-la-cuenta.md) lleva también `nick` (el apodo, ya filtrado) y `duelo` (victorias, empates, derrotas y rachas). Desde la [decisión 0155](decisiones/0155-varios-dispositivos-se-suman.md), `rev` es la versión del último guardado. |
 | `coins` | `integer` | ≥ 0 | Saldo de faradios. Manda el servidor. |
 | `gain_day`, `gained` | `date`, `integer` | | Faradios ganados en el navegador y aceptados ese día (tope diario). Desde la [decisión 0065](decisiones/0065-cierre-de-la-economia-en-el-servidor.md) el tope es 0: el navegador ya no suma ganancias. |
 | `updated_at` | `timestamptz` | por defecto `now()` | |
@@ -250,7 +251,7 @@ Funciones (sin permisos para `anon` ni `authenticated`):
 
 - Desde la [decisión 0058](decisiones/0058-premios-del-reto-en-el-servidor.md), el servidor apunta también los motivos `reto` y `archivo` (con la fecha de la jornada en `ref`), que el navegador ya no puede declarar. No cambia el esquema. Desde la [decisión 0059](decisiones/0059-premios-de-los-duelos-en-el-servidor.md), también `duelos` y `duelos-bot` (con el id del duelo en `ref`); el tope diario de duelos se cuenta con esos apuntes. Desde la [decisión 0060](decisiones/0060-apuestas-en-bote.md), también `apuesta` (negativo, al empezar el duelo), `apuesta-premio` y `apuesta-devuelta`, con el id del duelo en `ref`.
 - `wallet_move(p_player, p_amount, p_reason, p_ref)`: mueve faradios desde el servidor y lo apunta. Devuelve `{coins}`; `{coins, repeated}` si ese motivo y referencia ya estaban apuntados, sin volver a mover nada; o `{error: 'saldo', coins}` si no llega para cobrar. Sustituye a `progress_credit`, que no se ha borrado.
-- `progress_save(..., p_moves)`: como antes, y además apunta el desglose `{"motivo": cantidad}`. La primera subida se apunta como `saldo-inicial`; lo que el tope o el saldo mínimo recortan, como `tope`.
+- `progress_save(..., p_moves)`: como antes, y además apunta el desglose `{"motivo": cantidad}`. La primera subida se apunta como `saldo-inicial`; lo que el tope o el saldo mínimo recortan, como `tope`. Con la migración `20261230120000_guardado_con_version` (**pendiente de aplicar**), si lo guardado tiene otra versión (`state.rev`) solo mueve el saldo y no pisa el progreso.
 - `community_propose(...)` y `community_vote(...)`: como antes, y apuntan lo cobrado con la propuesta como referencia.
 
 RLS activado sin políticas y sin permisos para `anon` ni `authenticated`, como el resto.
@@ -262,7 +263,7 @@ RLS activado sin políticas y sin permisos para `anon` ni `authenticated`, como 
 | Columna | Tipo | Reglas | Notas |
 | --- | --- | --- | --- |
 | `xp` | `integer` | ≥ 0, por defecto 0 | Experiencia que lleva el servidor. De ella salen el nivel y su premio (apunte `nivel`, referencia `nivel-N`). La de `state` es la que pinta el navegador. |
-| `stats` | `jsonb` | por defecto `{}` | Desde la [decisión 0063](decisiones/0063-cofres-en-el-servidor.md), también los cofres sin abrir (`chests`), la batería (`charge`), la racha (`streak`), la cuenta de mala suerte (`pity`), los cofres abiertos (`opened`) y, desde la [decisión 0064](decisiones/0064-premios-del-circuito-en-el-servidor.md), si ya se dio el cofre Tormenta del Circuito (`storm`) y los días de corriente compartida ya cargados (`current`). Contadores de las misiones del día y de la semana (`day`, `week`: clave, contadores y misiones recogidas), racha y duelos del día (`duel`) y las últimas preguntas y duelos ya contados (`seen`). Vacío hasta la primera vez; entonces `xp` parte de la experiencia declarada en `state`, con tope. |
+| `stats` | `jsonb` | por defecto `{}` | Desde la [decisión 0063](decisiones/0063-cofres-en-el-servidor.md), también los cofres sin abrir (`chests`), la batería (`charge`), la racha (`streak`), la cuenta de mala suerte (`pity`), los cofres abiertos (`opened`) y, desde la [decisión 0064](decisiones/0064-premios-del-circuito-en-el-servidor.md), si ya se dio el cofre Tormenta del Circuito (`storm`) y los días de corriente compartida ya cargados (`current`). Contadores de las misiones del día y de la semana (`day`, `week`: clave, contadores y misiones recogidas), racha y duelos del día (`duel`) las últimas preguntas contadas (`seen`) y lo que ya se cobró y no se repite (`done`: todas las jornadas en `days`, y en `duels` los duelos de los últimos 30 días, con su fecha; uno más antiguo ya no da experiencia). Vacío hasta la primera vez; entonces `xp` parte de la experiencia declarada en `state`, con tope. |
 | `stats_version` | `integer` | por defecto 0 | Concurrencia optimista, como en `duels`: el servidor guarda con `PATCH …?stats_version=eq.<leída>`. |
 
 Desde la [decisión 0095](decisiones/0095-plus-y-premios-de-traza.md), `stats.traza` conserva `{day, score, chest}` de la última diaria premiada y `stats.trazaChestWeek`, el lunes de la semana del último cofre de precisión. `ledger` registra el motivo `traza` con referencia igual a la fecha de Madrid. Los premios comparten el tope diario existente; no cambia el esquema.
@@ -270,6 +271,10 @@ Desde la [decisión 0095](decisiones/0095-plus-y-premios-de-traza.md), `stats.tr
 Desde la [decisión 0133](decisiones/0133-pase-de-batalla-de-misiones.md), `stats.pass` guarda el pase de batalla de la temporada en curso: `{s, pp, free, plus, d, w, c, chains}` (temporada, puntos, niveles recogidos en cada pista, contadores del día y de la semana con sus misiones Plus recogidas, contadores de la temporada y pasos recogidos de cada hito) y `stats.passOld` el de la anterior. El servidor apunta en `ledger` el motivo `pase` (referencia `<temporada>:<pista>:<nivel>`, `<temporada>:<hito>:<paso>` o `<día o lunes>:<misión>`). No cambia el esquema.
 
 Desde la [decisión 0150](decisiones/0150-guia-con-recompensas.md), `stats.guia` guarda la guía de la web: `{paid, before, chest}` (capítulos cobrados, los que ya había cobrado sin cuenta antes de la primera subida y si ya tiene el cofre final). El servidor apunta en `ledger` el motivo `guia`, con el capítulo como referencia y fuera del tope diario. No cambia el esquema.
+
+Desde la [decisión 0154](decisiones/0154-que-se-guarda-al-crear-la-cuenta.md), `stats` guarda qué hubo antes de la cuenta: `since` (el día en que empezó, de la 0065), `at` (el momento exacto) y `counted` (`{days, answers}`: jornadas completas y respuestas sueltas que ya entraron en lo que trajo). Nada de eso se paga otra vez. No cambia el esquema.
+
+Desde la [decisión 0158](decisiones/0158-repetir-no-cobra-dos-veces.md), `stats.ops` guarda las 20 últimas operaciones repetibles (`[referencia del navegador, lo que se contestó]`) y `stats.welcome` que ya se dio el cofre de bienvenida a una cuenta nueva abierta donde otra cerró sesión; sus 100 ≈ van al `ledger` con motivo `bienvenida` y referencia `alta`. No cambia el esquema.
 
 Desde la [decisión 0069](decisiones/0069-protector-de-racha-y-cambio-de-mision.md), `stats` guarda también los días de racha protegidos (`shields`, los diez últimos) y las misiones cambiadas de cada periodo (`day.swap` y `week.swap`: `{la que tocaba: la nueva}`). Desde el 2026-12-26, también cuántas veces se ha reciclado o fundido cada pieza (`gone`: `{hueco:id: veces}`, nota de la [decisión 0071](decisiones/0071-fundicion.md)). El servidor apunta en `ledger` los motivos `protector` (referencia = el día protegido), `cambio-mision` (referencia `<día o lunes>:<misión>`) y sus devoluciones `protector-devuelto` y `cambio-devuelto`. No cambia el esquema.
 
@@ -285,7 +290,7 @@ Desde esta decisión el servidor apunta también en `ledger` los motivos `mision
 | --- | --- | --- | --- |
 | `player_hash` | `text` | 64 caracteres hexadecimales | |
 | `item` | `text` | `hueco:id` | La clave de la pieza en `dist/avatar.js` (`top:cam-crema-logo`). |
-| `source` | `text` | | Una pieza con acabado ([decisión 0072](decisiones/0072-acabados.md)) es una fila más, con el acabado detrás de dos guiones en `item` (`top:sud-gris--or`). De dónde salió: `tienda`, `cofre`, `fundicion` (la que da fundir cinco piezas, [decisión 0071](decisiones/0071-fundicion.md)), `devuelta` (una fundición que no se completó) o `inicial` (las que el jugador ya tenía al empezar el servidor a llevar sus cofres, decisión 0063). |
+| `source` | `text` | | Una pieza con acabado ([decisión 0072](decisiones/0072-acabados.md)) es una fila más, con el acabado detrás de dos guiones en `item` (`top:sud-gris--or`). De dónde salió: `tienda`, `cofre`, `fundicion` (la que da fundir cinco piezas, [decisión 0071](decisiones/0071-fundicion.md)), `devuelta` (una fundición que no se completó), `inicial` (las que el jugador ya tenía al empezar el servidor a llevar sus cofres, decisión 0063) o `invitado` (las que ganó sin cuenta y no cabían por precio: no se reciclan ni se funden, [decisión 0154](decisiones/0154-que-se-guarda-al-crear-la-cuenta.md)). |
 | `created_at` | `timestamptz` | por defecto `now()` | |
 
 Clave primaria `(player_hash, item)`. Desde la [decisión 0071](decisiones/0071-fundicion.md) el servidor también **borra** filas: reciclar o fundir una pieza la quita de aquí; el reciclaje se paga con `wallet_move` (motivo `reciclaje`, con una referencia al azar). La compra cobra con `wallet_move` (motivo `tienda`, referencia = la pieza, o `pieza#N` si ya se ha destruido N veces) y después inserta aquí; las pistas se cobran con motivo `pistas` y la pregunta como referencia. RLS activado sin políticas y sin permisos para `anon` ni `authenticated`, como el resto.
@@ -373,7 +378,7 @@ La comisión no se apunta a nadie: es la diferencia entre lo que paga el comprad
 | `a_avatar`, `b_avatar` | `jsonb` | | El avatar de cada uno, para pintarlo en la sala. |
 | `offer_a`, `offer_b` | `jsonb` | lista de hasta 10 | Lo que ofrece cada uno: `[{"edition": …, "serial": …}]`. |
 | `ok_a`, `ok_b` | `boolean` | por defecto `false` | Las confirmaciones. Se quitan si cambia una oferta. |
-| `status` | `text` | `abierto`, `hecho`, `cancelado` o `caducado` | Caduca si nadie lo toca en 30 minutos (lo marca el servidor al leer). |
+| `status` | `text` | `abierto`, `hecho`, `cancelado` o `caducado` | Caduca si nadie lo toca en 30 minutos (lo marca el servidor al leer, y antes de dejar entrar a quien llega con el código). |
 | `version` | `integer` | por defecto 0 | Sube con cada cambio de oferta; confirmar exige la versión vista. |
 | `created_at`, `updated_at` | `timestamptz` | | |
 
@@ -524,7 +529,42 @@ Permisos: `grant delete on social_contacts to service_role` (rechazar una solici
 
 Los retos entre amigos no necesitan columna: son mensajes de `social_contacts.messages` con `kind: 'reto'`, `game` y `code`.
 
+### Denuncias, bloqueos y sanciones (migración `20261230100000_moderacion`, pendiente de aplicar)
+
+Para denunciar y bloquear ([decisión 0153](decisiones/0153-denunciar-bloquear-y-borrar-la-cuenta.md)). Los jugadores van como en todo el esquema: SHA-256 de su UUID. Las tres tablas tienen RLS y solo entra el servidor.
+
+| Tabla | Clave | Qué guarda |
+| --- | --- | --- |
+| `reports` | `id`; única por `reporter_hash`, `kind` y `ref` | Quién denuncia a quién, qué (`kind`: `lobby`, `duelo`, `amigo`, `salon`, `apodo`, `liga` o `pregunta`; `ref` dice cuál), el motivo, una nota y una copia del apodo (`name`) y del texto (`body`) que hace el propio servidor. `account` marca las denuncias de jugadores con cuenta. `status` empieza en `abierta`. |
+| `player_blocks` | `blocker`, `blocked` | A quién ha bloqueado cada jugador. `id` es lo único que ve el navegador, para poder desbloquear. |
+| `sanctions` | `player_hash` | Quién no puede escribir en ningún chat ni proponer preguntas, y hasta cuándo (`until`). |
+
+**Revisar las denuncias**, desde el editor SQL de Supabase:
+
+```sql
+select id, created_at, kind, reason, name, body, note from public.reports where status = 'abierta' order by created_at;
+select public.report_resolve(12, 'descartada');     -- no pasa nada
+select public.report_resolve(12, 'retirada');       -- borra el mensaje o la pregunta, o cambia el apodo o el nombre de la liga
+select public.report_resolve(12, 'sancionada', 7);  -- además, 7 días sin poder escribir
+```
+
+Sin la migración, denunciar y bloquear responden 503, nadie aparece bloqueado y el servidor vuelve a probar a los 5 minutos.
+
 ## Funciones
+
+### `public.report_add(...)` y `public.report_resolve(p_report, p_action, p_days)`
+
+Migración `20261230100000_moderacion`, **pendiente de aplicar**. `report_add` apunta una denuncia en una sola transacción, con sus topes: 10 al día por jugador y 20 guardadas al día contra el mismo jugador (las de invitados y las de cuentas se cuentan aparte). `report_resolve` es para el responsable: resuelve una denuncia y las demás del mismo contenido. Solo las ejecuta `service_role`, además del dueño de la base de datos en el editor SQL.
+
+### `public.account_erase(p_player, p_guest, p_fee_percent, p_dry)`
+
+Migración `20261230110000_borrar_cuenta`, **pendiente de aplicar**. Borra todo lo de un jugador en una transacción: lo que es solo suyo desaparece y lo que comparte con otros (respuestas, duelos, mercado, libro contable) pasa a un alias al azar que no se guarda en ningún sitio. Con `p_dry = true`, que es lo que hace por defecto, no toca nada y devuelve lo que se perdería. La llama `lib/borrado.mjs`; la cuenta de `auth.users` la borra después el servidor con la API de administración.
+
+**Una tabla nueva con datos del jugador tiene que añadirse a esta función** en su propia migración. Sin ella, borrar la cuenta responde 503 y no toca nada.
+
+### `public.player_taken(p_player, p_except)`
+
+En la misma migración, **pendiente de aplicar**. Dice si el jugador (UUID) ya es de una cuenta que no sea `p_except`, mirando `auth.users`. La llama `lib/auth.mjs` antes de dar a una cuenta nueva el jugador del dispositivo, para que dos cuentas no compartan progreso ([decisión 0154](decisiones/0154-que-se-guarda-al-crear-la-cuenta.md)). Solo la ejecuta `service_role`. Sin ella, las cuentas se enlazan como antes.
 
 ### `public.daily_scores(p_day date)`
 
@@ -579,6 +619,7 @@ Las usa `lib/stores.mjs`. Se configuran en el proyecto `faraday-gg` de Vercel, e
 | `SUPABASE_URL` | `https://umiqvlccxxafvafroxii.supabase.co` |
 | `SUPABASE_SECRET_KEY` | Clave secreta del servidor (panel → Project Settings → API Keys). Solo en el servidor. |
 | `OPENAI_API_KEY`, `OPENAI_MODEL`, `CRON_SECRET` | Generación diaria con OpenAI, solo en Production (ver arriba). |
+| `REVIEW_EMAIL`, `REVIEW_CODE`, `REVIEW_PASSWORD`, `MODERATION_WEBHOOK_URL` | Opcionales, de la app de iPhone y las denuncias (ver [ARQUITECTURA.md](../ARQUITECTURA.md#aplicación-de-iphone)). |
 
 ## Cómo se cambia el esquema
 
@@ -622,6 +663,9 @@ Las usa `lib/stores.mjs`. Se configuran en el proyecto `faraday-gg` de Vercel, e
 | `20261126120000` | [lobby](../supabase/migrations/20261126120000_lobby.sql) | Crea `lobby_presence` (sin registro en el WAL) y `lobby_events` (Lobby público, con el índice único de turnos `lobby_events_slot_idx`), con RLS y sin permisos públicos. | **Pendiente**: aplicar con confirmación del responsable. Hasta entonces `/api/lobby` responde 503 |
 | `20261126120100` | [amigos_aspecto](../supabase/migrations/20261126120100_amigos_aspecto.sql) | Añade `social_profiles.look` (avatar en la lista de amigos). | **Pendiente**: aplicar con confirmación del responsable. Hasta entonces los amigos salen sin aspecto |
 | `20261201120000` | [amigos_solicitudes](../supabase/migrations/20261201120000_amigos_solicitudes.sql) | Añade `social_contacts.requested_by` (solicitudes por nombre de usuario) y el permiso de borrado para `service_role`. | 2026-12-01, por Luis desde el editor SQL |
+| `20261230100000` | [moderacion](../supabase/migrations/20261230100000_moderacion.sql) | Crea `reports`, `player_blocks` y `sanctions` y las funciones `report_add` y `report_resolve`, con RLS y sin permisos públicos. | **Pendiente**: aplicar con confirmación del responsable, antes de publicar el código. Hasta entonces denunciar y bloquear responden 503 |
+| `20261230110000` | [borrar_cuenta](../supabase/migrations/20261230110000_borrar_cuenta.sql) | Crea `account_erase`, que borra los datos de un jugador, y `player_taken`, que dice si un jugador ya tiene cuenta. No borra nada al aplicarla. | **Pendiente**: aplicar después de la anterior, con confirmación del responsable. Hasta entonces borrar la cuenta responde 503 |
+| `20261230120000` | [guardado_con_version](../supabase/migrations/20261230120000_guardado_con_version.sql) | Vuelve a crear `progress_save` (siete parámetros) para que no pise un progreso guardado con otra versión. No toca datos. | **Pendiente**: aplicar con confirmación del responsable. Sin ella todo funciona, pero dos guardados que se cruzan pueden pisarse. Con ella puesta también guarda el servidor de antes, así que se puede volver atrás sin deshacerla |
 
 ## Pendiente
 
@@ -666,7 +710,7 @@ No se guardan los textos rechazados. Los resultados admitidos conservan el nombr
 
 `20261119111409_anuncios_continuacion.sql` crea `continuation_states`. Clave primaria `(scope, day, player_hash, key)`, estado JSON de objeto, versión positiva y fecha de creación. El ámbito y el hash se validan con restricciones; `key` admite `ad:daily`, `ad:trends`, `ad:duel`, `ad:duel3`, `ad:ranked`, `ad:practice` o `daily:<uuid>`.
 
-Archivo Vivo guarda su partida y el contador de anuncios en una sola fila privada `ad:practice` por jugador. Los ámbitos `archivo-vivo-publico` y `archivo-vivo-preview` separan los entornos y las modalidades. La fecha técnica fija `1970-01-01` permite recuperar la misma partida sin depender del día en que se abrió. `state.initialDay` y `state.ad.date` usan la fecha real de Madrid. La actualización por versión vincula un recibo a una partida y permite recuperar la misma partida tras un reintento. El motor usa la tabla y permisos existentes.
+Archivo Vivo guarda su partida y el contador de anuncios en una sola fila privada `ad:practice` por jugador. Los ámbitos `archivo-vivo-publico` y `archivo-vivo-preview` separan los entornos y las modalidades. La fecha técnica fija `1970-01-01` permite recuperar la misma partida sin depender del día en que se abrió. `state.initialDay` y `state.ad.date` usan la fecha real de Madrid. `state.seen` son las fotos de hoy y `state.known`, desde el 29 de diciembre de 2026, todas las que esa persona ha visto: sirve para sacar primero las nuevas y avisar de las repetidas. No necesita migración; en las filas anteriores se completa sola. La actualización por versión vincula un recibo a una partida y permite recuperar la misma partida tras un reintento. El motor usa la tabla y permisos existentes.
 
 Las filas `ad:` conservan un anuncio pendiente con plazo y los recibos completados. Las filas `daily:` guardan tres preguntas editoriales y las primeras estimaciones de la práctica. No contienen saldos ni premios. El contador y los recibos se actualizan con filtro de versión; las inserciones no sobrescriben conflictos. Las lecturas paginadas no introducen un máximo artificial de partidas.
 
