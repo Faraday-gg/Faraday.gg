@@ -168,7 +168,7 @@ async function pulse(){
 function alone(status){
   const was=solo;
   solo=true;view=null;joined=false;players=[];
-  if(!was)note(status===401?'No hemos podido identificarte en el lobby. Lo reintentamos en un momento.':'El lobby no está disponible ahora mismo: estás solo. Lo reintentamos en un momento.');
+  if(!was)note(status===401?'No hemos podido identificarte en el lobby. Lo reintentamos en un momento.':'El lobby no está disponible ahora mismo: no verás a nadie. Lo reintentamos en un momento.');
   refresh();
 }
 function player(raw){
@@ -467,7 +467,7 @@ async function challenge(one,game){
   // El servidor admite un reto al mismo jugador cada 15 s: se comprueba antes de crear el duelo.
   if(Date.now()-(challenged.get(one.id)||0)<15000){tell(`Ya has retado a ${one.name}. Espera unos segundos.`);return}
   let made=null;
-  try{made=await window.Duel.create({game:game.id})}catch{}
+  try{made=await window.Duel.create({game:game.id,rival:one.name,lobby:true})}catch{}
   const code=clean(made?.code,12);
   if(!code){tell(clean(made?.error,160)||'No se ha podido crear el duelo.');return}
   // Un reto anterior sin respuesta deja de esperarse: Duel.create ha reutilizado o sustituido su duelo.
@@ -528,12 +528,12 @@ function openMenu(id,anchor=null){
   const p={look:null,games:null,avatar:el('span',{class:'duel-avatar small'}),name:el('b'),sub:el('small'),
     group:el('div',{class:'plaza-menu-games',role:'group','aria-label':'Retar a un duelo'},el('h3',{text:'Retar a…'})),
     busy:el('small',{text:'Ahora mismo está en un duelo.'}),fact:el('p',{class:'plaza-menu-fact',text:'Ya sois amigos'}),
-    friend:button('friend','Añadir a amigos'),why:el('small'),wave:button('wave','Saludar'),mute:button('mute','Silenciar'),
+    friend:button('friend','Añadir a amigos'),why:el('small'),wave:button('wave','Saludar'),mute:button('mute','Silenciar'),block:button('block','Bloquear'),report:button('report','Denunciar'),
     close:el('button',{type:'button',class:'plaza-menu-close','data-do':'close','aria-label':'Cerrar',html:'<i class="icon-x" aria-hidden="true"></i>'})};
   p.group.append(p.busy);
   menu.box=el('div',{class:'plaza-menu',role:'dialog'},
     el('header',{},p.avatar,el('div',{},p.name,p.sub),p.close),
-    el('div',{class:'plaza-menu-list'},p.group,p.fact,p.friend,p.why,p.wave,p.mute));
+    el('div',{class:'plaza-menu-list'},p.group,p.fact,p.friend,p.why,p.wave,p.mute,...(window.Moderation?[p.block,p.report]:[])));
   Object.assign(menu,{id,anchor,parts:p,at:performance.now(),over:false,placed:false});
   menu.box.addEventListener('click',menuClick);menu.box.addEventListener('keydown',menuKey);
   menu.box.addEventListener('pointerenter',()=>{menu.over=true});menu.box.addEventListener('pointerleave',()=>{menu.over=false});
@@ -587,6 +587,7 @@ function menuClick(event){
   else if(button.dataset.do==='friend')befriend(one);
   else if(button.dataset.do==='wave')wave(one);
   else if(button.dataset.do==='mute')mute(one.id,!muted(one.id));
+  else if(button.dataset.do==='block'||button.dataset.do==='report'){closeMenu();window.Moderation[button.dataset.do]({kind:'lobby',to:one.id},{name:one.name})}
   else if(button.dataset.do==='close')closeMenu();
 }
 function menuKey(event){
@@ -1263,6 +1264,7 @@ function boot(){
   for(const name of ['faraday:look','faraday:progreso'])document.addEventListener(name,()=>{if(running)try{buildHero()}catch{}});
   // Otra cuenta, otra identidad en el lobby: se pregunta ya (apply() nota el cambio y empieza de cero).
   document.addEventListener('faraday:cuenta',()=>{if(!document.hidden)plan(400)});
+  document.addEventListener('faraday:bloqueo',()=>poke());
   document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer);else plan(0);syncRun()});
   window.addEventListener('pagehide',()=>{
     clearTimeout(timer);

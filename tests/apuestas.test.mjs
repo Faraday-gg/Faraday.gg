@@ -110,7 +110,7 @@ assert.equal(betTier('<b>',99),null);assert.equal(betTier('toString',99),null);
 const directory=fs.mkdtempSync(path.join(os.tmpdir(),'casi-apuestas-'));
 try{
   let clock=Date.parse('2026-11-12T10:00:00Z'),seed=11;
-  const api=createApi({store:fileStore(path.join(directory,'answers.json')),persistDays:false,now:()=>clock,random:()=>{seed=(seed*16807)%2147483647;return seed/2147483647},log:()=>{}});
+  const api=createApi({playedDays:async()=>200,store:fileStore(path.join(directory,'answers.json')),persistDays:false,now:()=>clock,random:()=>{seed=(seed*16807)%2147483647;return seed/2147483647},log:()=>{}});
   const duel=async(action,player,extra={})=>{const response=await api.handle(new Request('http://casi.test/api/duelo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,player,...extra})}));return {status:response.status,data:await response.json()}};
   const ana=randomUUID(),luis=randomUUID();
   let a=await duel('buscar',ana,{name:'Ana',level:15,bet:'alto-voltaje'});

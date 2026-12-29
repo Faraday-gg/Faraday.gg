@@ -20,5 +20,10 @@ watching=ads.rewarded({kind:'continuation',seconds:60});clock+=15000;tick();asse
 events.cancel();assert.equal(await watching,false);assert.equal(dialog.open,false);
 watching=ads.rewarded({kind:'continuation',seconds:60});clock+=60000;tick();assert.equal(done.hidden,false);
 events.click({target:{closest:selector=>selector==='.ad-done'?done:null}});assert.equal(await watching,true);
+// Cerrar con la X un anuncio ya visto no pierde nada: la pista se enseña; la partida no empieza (su recibo espera en continuations.js).
+const cross={target:{closest:selector=>selector==='[data-ad-close]'?{}:null}};
+watching=ads.rewarded({kind:'pista'});clock+=14000;tick();events.click(cross);assert.equal(await watching,false);
+watching=ads.rewarded({kind:'pista'});clock+=15000;tick();events.click(cross);assert.equal(await watching,true);
+watching=ads.rewarded({kind:'continuation',seconds:15});clock+=15000;tick();events.click(cross);assert.equal(await watching,false);
 page.window.Progress.plus=()=>true;assert.equal(await ads.rewarded({kind:'pista'}),true);assert.equal(dialog.open,false);
 console.log('anuncios: duración explícita de 15/60 s, cierre, confirmación y pistas Plus correctos');

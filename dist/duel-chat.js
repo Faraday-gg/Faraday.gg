@@ -12,7 +12,8 @@
   const shell=document.getElementById('duel-shell'),hud=document.getElementById('duel-hud'),panelHost=shell?.querySelector('.duel-panel');
   if(!shell||!hud||!panelHost)return;
   const esc=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-  let showText=true;try{showText=JSON.parse(localStorage.getItem(KEY))??true}catch{}
+  const soloFrases=!!window.FaradayApp?.ios;let showText=true;try{showText=JSON.parse(localStorage.getItem(KEY))??true}catch{}
+  if(soloFrases)showText=false;
 
   const dock=document.createElement('div');dock.className='chat-dock';dock.hidden=true;
   dock.innerHTML=`<section class="duel-chat" id="duel-chat" hidden aria-labelledby="duel-chat-title">
@@ -20,8 +21,9 @@
   <ol class="chat-log" id="chat-log" aria-live="polite" aria-relevant="additions"></ol>
   <div class="chat-reactions" role="group" aria-label="Reacciones">${Object.entries(REACTIONS).map(([id,emoji])=>`<button type="button" data-react="${id}" aria-label="Reaccionar ${emoji}">${emoji}</button>`).join('')}</div>
   <div class="chat-phrases" id="chat-phrases" role="group" aria-label="Frases rápidas"></div>
+  <p class="chat-note" id="chat-note" role="status"></p>
   <form class="chat-form" id="chat-form"><label class="sr-only" for="chat-input">Mensaje</label><input id="chat-input" type="text" maxlength="${MAX}" autocomplete="off" enterkeyhint="send" placeholder="Escribe un mensaje…"><button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form>
-  <div class="chat-foot"><label class="chat-mute"><input type="checkbox" id="chat-show-text"${showText?' checked':''}> Ver los mensajes escritos del rival</label><span class="chat-error" id="chat-error" role="alert"></span></div>
+  <div class="chat-foot"><label class="chat-mute"><input type="checkbox" id="chat-show-text"${showText?' checked':''}> Ver los mensajes escritos del rival</label><span class="chat-safety" id="chat-safety" hidden><button type="button" data-chat="report">Denunciar</button><button type="button" data-chat="block">Bloquear</button></span><span class="chat-error" id="chat-error" role="alert"></span></div>
 </section>
 <p class="chat-peek" id="chat-peek" aria-hidden="true"></p>
 <button type="button" class="chat-fab" data-chat="toggle" aria-controls="duel-chat" aria-expanded="false" aria-label="Abrir el chat"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10H9.5L5 19.5v-4H4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="2.8"/></svg><span class="chat-badge" id="chat-badge" hidden></span></button>`;
@@ -33,16 +35,58 @@
   const isOpen=()=>!box.hidden;
   const content=m=>m.kind==='reaction'?REACTIONS[m.value]:m.kind==='phrase'?PHRASES[m.value]:m.value;
   const hidden=m=>m.kind==='text'&&m.from==='rival'&&!showText;
+  // A quién se ha bloqueado en este duelo (asientos y apodo): de esa persona no se enseña nada, ni lo de antes. Se recuerda en
+  // la pestaña, para que al recargar no vuelva a verse lo que escribió.
+  const BLOCKED='casi-casi:duelo:bloqueado';let barred={id:'',seats:[],name:''},last=null;try{barred={...barred,...JSON.parse(sessionStorage.getItem(BLOCKED)||'{}')}}catch{}
+  const mine=()=>!!duelId&&barred.id===duelId,free=seat=>!mine()||!barred.seats.includes(seat);
+  const muted=m=>m.from==='rival'&&!free(m.seat??1-last?.you);
+  const visible=messages=>messages.filter(m=>!muted(m)&&!(soloFrases&&hidden(m)));
+  // En el 1 vs 1, un bloqueo cierra el chat a los dos (el servidor manda `closed` sin decir quién ha bloqueado a quién).
+  const shut=()=>last?.size!==3&&(mine()||!!last?.closed);
+  // A quién se puede denunciar o bloquear, con su último mensaje escrito si lo hay. En los duelos de tres son dos: se elige.
+  function suspects(){
+    const three=last?.size===3;
+    return (last?.players||[]).flatMap((one,seat)=>{
+      if(seat===last.you)return [];
+      const text=(last.chat||[]).findLast(m=>m.from==='rival'&&m.kind==='text'&&(!three||m.seat===seat)),name=one.name||'tu rival';
+      return [{label:name,name,target:{kind:'duelo',id:duelId,...(three?{seat}:{})},n:text?.n,text:text?.value||'',block:free(seat)}];
+    });
+  }
 
   function bubbleHtml(m){
     if(m.kind==='reaction')return `<span class="chat-emoji">${REACTIONS[m.value]||''}</span>`;
     if(hidden(m))return `<span class="chat-hidden">Mensaje escrito oculto</span>`;
     return `<span class="chat-text${m.kind==='phrase'?' is-phrase':''}">${esc(content(m)||'')}</span>`;
   }
-  function renderLog(messages){
-    const rival=bridge?.rival();
-    log.innerHTML=messages.length?messages.map(m=>`<li class="chat-msg" data-from="${m.from}" data-kind="${m.kind}">${m.from==='rival'?`<small>${esc((bridge?.speaker?.(m)||rival)?.name||'Rival')}</small>`:''}${bubbleHtml(m)}</li>`).join('')
-      :`<li class="chat-empty">${rival?.bot?'Faraday-bot no lee mensajes, pero a veces reacciona.':'Saluda a tu rival o reacciona a la jugada.'}</li>`;
+  // Lo que no se ve en el chat se explica en una línea, y lo que no se puede usar no se enseña.
+  function renderNote(messages){
+    const rivals=(last?.players||[]).filter((one,seat)=>seat!==last.you),away=soloFrases?[]:rivals.filter(one=>one.app),names=list=>list.map(one=>one.name).join(' y ');
+    const unseen=soloFrases?[...new Set(messages.filter(m=>hidden(m)&&!muted(m)).map(m=>(bridge?.speaker?.(m)||bridge?.rival())?.name))].filter(Boolean):[];
+    const note=mine()?`Has bloqueado a ${barred.name}: no os llega nada el uno del otro.`:shut()?'El chat está cerrado en este duelo.'
+      :unseen.length?`${unseen.join(' y ')} ${unseen.length>1?'han':'ha'} escrito un mensaje, pero aquí solo se ven frases y reacciones.`
+      :away.length?`${names(away)} ${away.length>1?'juegan':'juega'} desde la app: solo ${away.length>1?'les':'le'} llegan las frases y las reacciones.`:'';
+    const line=dock.querySelector('#chat-note');if(line.textContent!==note)line.textContent=note;
+    const deaf=rivals.length>0&&away.length===rivals.length;
+    dock.classList.toggle('is-shut',shut());dock.classList.toggle('no-text',soloFrases||deaf);
+    const block=dock.querySelector('[data-chat=block]'),all=mine()&&(last?.size!==3||barred.seats.length>1);block.disabled=all;block.textContent=all?'Bloqueado':'Bloquear';
+  }
+  // El lector anuncia lo que se añade a la lista: se ponen solo los mensajes nuevos y los demás no se tocan.
+  function paint(rows){
+    const keys=new Set(rows.map(([n])=>n));
+    for(const old of [...log.children])if(!keys.has(old.dataset.n))old.remove();
+    rows.forEach(([n,html],i)=>{
+      let item=log.children[i];
+      if(item?.dataset.n!==n){const holder=document.createElement('template');holder.innerHTML=html;item=log.insertBefore(holder.content.firstChild,item||null);item.html=html}
+      else if(item.html!==html){ // cambiar «ver los mensajes escritos»: se rehace en su sitio, sin volver a anunciarlo
+        const holder=document.createElement('template');holder.innerHTML=html;log.setAttribute('aria-live','off');item.replaceWith(holder.content.firstChild);log.children[i].html=html;setTimeout(()=>log.setAttribute('aria-live','polite'),100);
+      }
+    });
+  }
+  function renderLog(all){
+    const rival=bridge?.rival(),messages=visible(all);renderNote(all);
+    const rows=messages.length?messages.map(m=>[String(m.n),`<li class="chat-msg" data-n="${m.n}" data-from="${m.from}" data-kind="${m.kind}">${m.from==='rival'?`<small>${esc((bridge?.speaker?.(m)||rival)?.name||'Rival')}</small>`:''}${bubbleHtml(m)}</li>`])
+      :shut()?[]:[['',`<li class="chat-empty" data-n="">${rival?.bot?'Faraday-bot no lee mensajes, pero a veces reacciona.':'Saluda a tu rival o reacciona a la jugada.'}</li>`]];
+    paint(rows);
     log.scrollTop=log.scrollHeight;
   }
   function renderPhrases(){
@@ -54,7 +98,8 @@
   // Bocadillo junto al jugador en el marcador. Si el marcador no se ve (pantalla «VS»), sale encima del botón del chat.
   function bubble(m){
     if(hidden(m))return;
-    const card=hud.hidden?null:hud.querySelector(`.duel-player[data-side="${m.from}"]`);
+    // En un duelo de tres los dos rivales son «rival»: manda el asiento.
+    const card=hud.hidden?null:hud.querySelector(m.seat==null?`.duel-player[data-side="${m.from}"]`:`.duel-player[data-seat="${m.seat}"]`);
     if(card){
       card.querySelector('.chat-bubble')?.remove();
       const element=document.createElement('span');element.className='chat-bubble'+(m.kind==='reaction'?' is-emoji':'');element.setAttribute('aria-hidden','true');
@@ -71,18 +116,25 @@
   function update(view){
     const live=view&&view.players?.length>1&&view.status!=='waiting'&&view.round;
     dock.hidden=!live;if(!live){if(isOpen())close(false);return}
+    last=view;dock.querySelector('#chat-safety').hidden=!window.Moderation||(!view.size&&!!bridge?.rival()?.bot);
     const first=view.id!==duelId;
     if(first){duelId=view.id;seen=new Set();unread=0;phrases.dataset.phase='';log.innerHTML=''}
     phase=view.phase;renderPhrases();
     const messages=view.chat||[],fresh=messages.filter(m=>!seen.has(m.n));
     messages.forEach(m=>seen.add(m.n));
     dock.querySelector('#duel-chat-title').textContent=view.size===3?'Chat de la partida':`Chat con ${bridge?.rival()?.name||'tu rival'}`;
-    if(first||fresh.length)renderLog(messages);
+    // Si se cierra el chat a mitad (un bloqueo), se quita la invitación a saludar.
+    if(first||fresh.length||dock.classList.contains('is-shut')!==shut())renderLog(messages);else renderNote(messages);
     if(first)return; // al volver a un duelo (recarga) no se repiten los avisos de lo ya escrito
+    const heard=[];
     for(const m of fresh){
-      if(m.from==='rival'){if(!isOpen()){unread++;bubble(m)}else bubble(m);blip()}
+      // Lo que no se puede leer no suena ni cuenta como «sin leer».
+      if(muted(m)||hidden(m))continue;
+      if(m.from==='rival'){if(!isOpen()){unread++;heard.push(`${(bridge?.speaker?.(m)||bridge?.rival())?.name||'Rival'}: ${content(m)||''}`)}bubble(m);blip()}
       else bubble(m);
     }
+    // Con el chat cerrado el bocadillo no se oye (abierto, ya lo anuncia la lista).
+    if(heard.length)window.decir?.(dock,heard.join('. '));
     setBadge();
   }
   function open(){
@@ -104,11 +156,19 @@
     const target=event.target.closest('button');if(!target)return;
     if(target.dataset.chat==='toggle'){isOpen()?close():open();return}
     if(target.dataset.chat==='close'){close();return}
+    if(target.dataset.chat==='report'){
+      const all=suspects().map(one=>({...one,target:{...one.target,...(one.n!==undefined?{n:one.n}:{})}}));
+      if(all.length>1)Moderation.pick('¿A quién quieres denunciar?',all);else if(all[0])Moderation.report(all[0].target,all[0]);return;
+    }
+    if(target.dataset.chat==='block'){
+      const all=suspects().filter(one=>one.block);
+      if(all.length>1)Moderation.pick('¿A quién quieres bloquear?',all,{kicker:'BLOQUEAR',then:Moderation.block});else if(all[0])Moderation.block(all[0].target,all[0]);return;
+    }
     if(target.dataset.react)send('reaction',target.dataset.react);
     if(target.dataset.phrase)send('phrase',target.dataset.phrase);
   });
   dock.querySelector('#chat-form').addEventListener('submit',async event=>{
-    event.preventDefault();const text=input.value.replace(/\s+/g,' ').trim();if(!text)return;
+    event.preventDefault();const text=input.value.replace(/\s+/g,' ').trim();if(!text||window.Moderation&&!await Moderation.agree())return;
     if(await send('text',text.slice(0,MAX)))input.value='';
   });
   dock.querySelector('#chat-show-text').addEventListener('change',event=>{
@@ -118,6 +178,16 @@
   // Las teclas del chat no deben llegar al resto del duelo (Intro no confirma la respuesta, por ejemplo).
   input.addEventListener('keydown',event=>{if(event.key!=='Escape')event.stopPropagation()});
 
-  window.DuelChat={connect(next){bridge=next},update,reset,isOpen,close,
-    render(view){if(view&&view.id===duelId)renderLog(view.chat||[])}};
+  // Tras bloquear, no se ve nada más de esa persona en este duelo: ni textos, ni frases, ni reacciones.
+  document.addEventListener('faraday:bloqueo',({detail})=>{
+    if(detail?.target?.kind!=='duelo'||!last||detail.target.id!==duelId)return;
+    const seat=detail.target.seat??1-last.you,seats=(mine()?barred.seats:[]).filter(one=>one!==seat);if(detail.on)seats.push(seat);
+    barred={id:seats.length?duelId:'',seats,name:seats.map(one=>last.players[one]?.name).filter(Boolean).join(' y ')};
+    try{sessionStorage.setItem(BLOCKED,JSON.stringify(barred))}catch{}
+    hud.querySelectorAll('.duel-player:not([data-side=you]) .chat-bubble').forEach(one=>one.remove());peek.classList.remove('show');unread=0;setBadge();bridge?.refresh();
+  });
+
+  // blocked = el apodo de quien se ha bloqueado en este duelo, o ''.
+  window.DuelChat={connect(next){bridge=next},update,reset,isOpen,close,blocked:()=>mine()?barred.name:'',
+    render(view){if(view&&view.id===duelId){last=view;renderLog(view.chat||[])}}};
 })();

@@ -6,6 +6,13 @@ import os from 'node:os';
 import path from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {mock} from 'node:test';
+import {supabaseStore} from '../lib/stores.mjs';
+// PostgREST corta en 1000 filas aunque se pidan más: las respuestas de un jugador se leen por páginas.
+{
+  const all=Array.from({length:2300},(_,i)=>({question_id:'q'+i,guess:i+1,created_at:'2026-12-01T10:00:00Z'}));
+  const paged=supabaseStore({url:'https://base.test',key:'clave',fetch:async url=>{const {searchParams:q}=new URL(url),from=Number(q.get('offset')||0);return Response.json(all.slice(from,from+Math.min(1000,Number(q.get('limit')))))}});
+  assert.equal(Object.keys(await paged.byPlayer('a')).length,2300);assert.equal(Object.keys(await paged.answeredAt('a')).length,2300);
+}
 
 // Reloj fijo: la prueba usa jornadas de noviembre que tienen que caber en los 30 días del calendario.
 mock.timers.enable({apis:['Date'],now:new Date('2026-11-20T10:00:00Z')});
@@ -42,8 +49,8 @@ function fakeSupabase(){
       assert.equal(url.searchParams.get('on_conflict'),conflictKeys[name]);assert.match(headers.get('prefer'),/resolution=ignore-duplicates/);
       const rows=[].concat(JSON.parse(init.body));
       for(const row of rows){if(table.has(keyOf(name,row)))continue;const error=violation(name,row);if(error)return error}
-      for(const row of rows)if(!table.has(keyOf(name,row)))table.set(keyOf(name,row),row);
-      return new Response(null,{status:201});
+      const added=rows.filter(row=>!table.has(keyOf(name,row)));for(const row of added)table.set(keyOf(name,row),row);
+      return /return=representation/.test(headers.get('prefer'))?Response.json(added,{status:201}):new Response(null,{status:201});
     }
     if(name==='days'){
       let rows=[...table.values()];
@@ -236,7 +243,8 @@ try{
     for(const [index,entry] of [q,...day.questions.slice(1)].entries()){
       historical.tables.questions.set(entry.id,{id:entry.id,day_id:date,position:index+1,revision:entry.revision,title:entry.title,unit:entry.unit,answer:entry.answer,content:entry});
     }
-    const api=createApi({persistDays:false,store:supabaseStore({url:'https://proyecto.supabase.co',key:KEY,fetch:historical.fetch}),log:()=>{}});
+    // Con el reloj en su fecha: antes de salir, /api/day no la sirve.
+    const api=createApi({persistDays:false,store:supabaseStore({url:'https://proyecto.supabase.co',key:KEY,fetch:historical.fetch}),now:()=>Date.parse(date+'T10:00:00Z'),log:()=>{}});
     const response=await api.handle(new Request(SITE+'/api?route=day&date='+date));
     const shown=(await response.json()).questions[0];
     assert.equal(shown.referenceExpression,'155000 ÷ 0,00125');

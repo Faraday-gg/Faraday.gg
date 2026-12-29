@@ -49,8 +49,12 @@ try{
     assert(!('seen' in versus),'La lista de vistas no se queda guardada en el duelo');
     assert.deepEqual(versus.questions.slice(0,5).filter(id=>seen.includes(id)),[],'Con un rival nuevo salen primero las 5 que Pepa no ha visto');
     assert(versus.questions.slice(5).every(id=>seen.slice(0,10).includes(id)),'Después, las que Pepa vio hace más tiempo');
-    const remote=supabaseStore({url:'https://x.supabase.co',key:'clave',fetch:async url=>{assert.match(decodeURIComponent(String(url)),/select=questions:state->questions/);return new Response('[{"questions":["a","b"]},{"questions":null}]')}});
-    assert.deepEqual(await remote.duels.seen('h',25),[['a','b'],[]],'Supabase solo trae la lista de preguntas');
+    // Los retos del chat: cuáles de varios códigos siguen esperando rival, con una sola consulta.
+    const asked=[],open=supabaseStore({url:'https://x.supabase.co',key:'clave',fetch:async url=>{asked.push(decodeURIComponent(String(url)));return new Response('[{"code":"ABC234"}]')}});
+    assert.deepEqual(await open.duels.waiting(['ABC234','XYZ789']),['ABC234']);
+    assert.equal(asked.length,1);assert.match(asked[0],/select=code&code=in\.\(ABC234,XYZ789\)&status=eq\.waiting/);
+    const remote=supabaseStore({url:'https://x.supabase.co',key:'clave',fetch:async url=>{assert.match(decodeURIComponent(String(url)),/select=questions:state->questions/);return new Response('[{"questions":[]},{"questions":["a","b"]},{"questions":null},{"questions":["c"]},{"questions":["d"]}]')}});
+    assert.deepEqual(await remote.duels.seen('h',2),[['a','b'],['c']],'Supabase solo trae la lista de preguntas, y las búsquedas canceladas no ocupan sitio');
   }
 
   const duel=build(fileStore(path.join(directory,'answers.json')));
@@ -62,9 +66,10 @@ try{
   assert.equal(a.status,200);assert.equal(a.data.status,'waiting');assert.equal(a.data.players[0].name,'Ana b','El nombre se limpia');
   assert.deepEqual(a.data.players[0].gestures,{duel:{clavada:'robot',victory:'dab'},duel3:{clavada:'disco'},ranked:{defeat:'none'}},'Solo transmite los gestos y modos permitidos');
   const id=a.data.id;
-  let b=await duel('buscar',luis,{name:'Luis',avatar:99});
+  let b=await duel('buscar',luis,{name:'Luis',avatar:99,app:true});
   assert.equal(b.data.id,id,'Se une al duelo que estaba esperando');assert.equal(b.data.phase,'intro');assert.equal(b.data.you,1);assert.deepEqual(b.data.players[1].avatar,{},'Un avatar no válido se queda en el de por defecto');
   assert.equal(b.data.players[0].gestures.duel.victory,'dab','El rival recibe los gestos del otro jugador');
+  assert.deepEqual((await duel('estado',ana,{id})).data.players.map(p=>p.app),[undefined,true],'Quien juega en la web sabe que su rival está en la app, donde no se lee texto libre');
   assert.deepEqual(b.data.players.map(p=>p.hp),[RULES.maxHp,RULES.maxHp]);
   assert.deepEqual(b.data.round.multipliers,[1,1]);
   assert.equal((await duel('estado',otra,{id})).status,403,'Un tercero no puede mirar el duelo');
@@ -338,6 +343,115 @@ try{
       assert.equal((await go('estado',three,{id:id2})).data.voice.ended,true);
       assert.deepEqual((await base.get(id2)).state.voice.sig,[null,null],'Pasada la ventana final, la consulta de estado la recoge');
     }
+  }
+
+  // Al agotarse el reloj el navegador envía lo que hay escrito: esa respuesta cuenta, pero no le da al rival 45 s más.
+  {
+    const made=await duel('crear',ana,{name:'Ana'}),game=made.data.id;await duel('unirse',luis,{code:made.data.code,name:'Luis'});
+    clock+=RULES.introMs;const {deadline}=(await duel('estado',ana,{id:game})).data.round;
+    clock=deadline-600;let late=(await duel('responder',ana,{id:game,guess:5})).data;
+    assert.deepEqual([late.round.answered,late.round.deadline,late.round.rushed],[[true,false],deadline,false]);
+    clock=deadline+RULES.graceMs-100;late=(await duel('estado',luis,{id:game})).data;assert.equal(late.phase,'question');
+    clock+=200;late=(await duel('estado',luis,{id:game})).data;assert.deepEqual([late.phase,late.round.guesses],['reveal',[5,null]]);
+  }
+
+  // El tope no se salta abriendo las salas antes (decisión 0076): solo quedan abiertas las que caben y, al completarse
+  // una, se mira también el cupo de quien esperaba.
+  {
+    let t=Date.parse('2026-11-11T10:00:00Z'),s=5;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647};
+    const store=memoryDuels(),bank=new Map([...answers.keys()].slice(0,40).map(id=>[id,{id,answer:answers.get(id),title:id,unit:'u',sources:[]}]));
+    const duels=createDuels({duels:store,questions:bank,pool:()=>[...bank.keys()],now:()=>t,random:rnd,allowance:async()=>({limit:5})});
+    const go=(action,player,extra={})=>duels.handle({action,player,name:'X',...extra});
+    const open=async(owner,many,extra={})=>{const made=[];for(let i=0;i<many;i++){t+=1000;made.push((await go('crear',owner,extra)).body)}return made};
+    const started=async(made,action)=>{let many=0;for(const one of made)if((await action(one)).status===200)many++;return many};
+    const join=one=>go('unirse',randomUUID(),{code:one.code});
+    const yo=randomUUID(),salas=await open(yo,12);
+    assert.equal((await Promise.all(salas.map(async one=>(await store.get(one.id)).state.status))).filter(status=>status==='waiting').length,5,'Solo quedan abiertas cinco salas');
+    assert.equal(await started(salas,join),5);assert.equal((await go('limite',yo)).body.played,5);
+    // Quien esperaba gasta su cupo en otros duelos después de abrir la sala: el que entra lo ve claro.
+    const otro=randomUUID(),[vieja]=await open(otro,1);
+    for(let i=0;i<5;i++){const [host]=await open(randomUUID(),1);assert.equal((await go('unirse',otro,{code:host.code})).status,200)}
+    const amigo=randomUUID(),tarde=await go('unirse',amigo,{code:vieja.code});
+    assert.deepEqual([tarde.status,tarde.body.code],[409,'sin-cupo']);assert.match(tarde.body.error,/ya ha gastado sus duelos de hoy/);
+    assert.equal((await go('bot',otro,{id:vieja.id})).body.code,'limite','Ni contra el bot');
+    assert.equal((await go('limite',amigo)).body.played,0);
+    // Aunque las entradas lleguen a la vez.
+    const prisa=randomUUID(),juntas=await open(prisa,5);
+    assert.equal((await Promise.all(juntas.map(join))).filter(res=>res.status===200).length,5);
+    const lote=randomUUID(),todas=await Promise.all(Array.from({length:12},()=>go('crear',lote).then(res=>res.body)));
+    await Promise.all(todas.map(join));assert.ok((await go('limite',lote)).body.played<=5,'Creadas y completadas a la vez, tampoco pasan de cinco');
+    // Salas de tres abiertas de antemano: con la mesa a falta de uno, igual.
+    const trio=randomUUID(),mesas=[];
+    for(let i=0;i<2;i++){const [mesa]=await open(trio,1,{size:3});await join(mesa);mesas.push(mesa)}
+    for(let i=0;i<5;i++){const [host]=await open(randomUUID(),1);await go('unirse',trio,{code:host.code})}
+    assert.equal(await started(mesas,join),0);
+    // Con un solo duelo libre y dos salas, si se mira la vieja y la nueva está olvidada (sin señales en minutos), se juega la vieja.
+    const duo=randomUUID(),[mirada]=await open(duo,1),[dejada]=await open(duo,1);
+    for(let i=0;i<4;i++){const [host]=await open(randomUUID(),1);await go('unirse',duo,{code:host.code})}
+    assert.equal((await join(mirada)).body.code,'sin-cupo','Las dos vivas: solo la nueva');
+    t+=600000;await go('estado',duo,{id:mirada.id});
+    assert.equal((await join(mirada)).status,200);assert.equal((await store.get(dejada.id)).state.reason,'cancelado');assert.notEqual((await join(dejada)).status,200);
+    assert.equal((await go('limite',duo)).body.played,5);
+    // Una sala olvidada de ayer no deja fuera a nadie y cuenta el día en que se juega.
+    const ayer=randomUUID(),[olvidada]=await open(ayer,1);t+=2*86400000;
+    assert.equal((await join(olvidada)).status,200);assert.equal((await go('limite',ayer)).body.played,1);
+  }
+
+  // Se pierde la respuesta al crear, unirse, buscar, aceptar un reto o pedir revancha (la petición sí llegó): el
+  // navegador pregunta por «activo» y entra, sin decir que ha fallado. Se carga el begin() de dist/duel.js tal cual.
+  {
+    const source=fs.readFileSync(new URL('../dist/duel.js',import.meta.url),'utf8');
+    const code=source.slice(source.indexOf('  // Se ha cortado al crear'),source.indexOf('  // preset: la respuesta que manda el juego'));
+    assert.ok(code.includes('async function begin'),'dist/duel.js ya no tiene begin() donde se esperaba');
+    const bank=new Map([...answers.keys()].slice(0,40).map(id=>[id,{id,answer:answers.get(id),title:id,unit:'u',sources:[]}]));
+    const server=createDuels({duels:memoryDuels(),questions:bank,pool:()=>[...bank.keys()],now:()=>clock,random});
+    const screen=(player,{parked=''}={})=>{
+      // lose = la respuesta que se pierde; drop = la petición que ni llega.
+      const net={lose:'',drop:''},error={textContent:''};
+      const call=async(action,extra={})=>{
+        const lost={ok:false,status:0,data:{error:'sin red'}};
+        if(net.drop===action)return lost;
+        const res=await server.handle({action,player,name:'X',...extra});
+        return net.lose===action?lost:{ok:res.status<300,status:res.status,data:res.body};
+      };
+      const app=new Function('call','parked','error',`let busy=false,pressed=null,duel=null,inviteCode='',revealed='',shown='',lastOfferMode='duel',lastAttempt=null,quotaRequest=0,quotaState=null,chosenGame='estimacion',preparing=false;const painted=[],renderWaiting=()=>painted.push(preparing?'preparando':'sala');
+        const shell={hidden:false,classList:{add(){},remove(){}}},content={firstElementChild:{isConnected:true},querySelector:()=>null},tick={},saved={set(){},remove(){}};
+        const $=id=>id==='#duel-error'?error:null,readProfile=()=>{},identity=()=>({name:'X'}),offerMode=()=>'duel',apply=view=>{duel=view;if(view.status==='waiting')renderWaiting()},showToast=()=>{},escapeHtml=String,closeFriends=()=>{},paintQuota=()=>{};
+        ${code}
+        return {begin,painted,get duel(){return duel}}`)(call,parked,error);
+      return {app,net,error,call};
+    };
+    const enters=async(one,action,extra,status)=>{
+      one.net.lose=action;const res=await one.app.begin(action,extra);one.net.lose='';
+      assert.deepEqual([res?.ok,one.app.duel?.status,one.error.textContent],[true,status,''],`Respuesta perdida al «${action}»: se entra en el duelo`);
+      return one.app.duel;
+    };
+    const eva=screen(randomUUID()),leo=screen(randomUUID());
+    const room=await enters(eva,'crear',{game:'estimacion'},'waiting');
+    assert.equal((await enters(leo,'unirse',{code:room.code.toLowerCase()},'playing')).id,room.id);
+    await leo.call('salir',{id:room.id});
+    assert.notEqual((await enters(leo,'revancha',{id:room.id},'waiting')).id,room.id,'La revancha, no el duelo ya terminado');
+    assert.equal((await enters(screen(randomUUID()),'buscar',{mode:'normal',game:'estimacion'},'waiting')).public,true);
+    // Aceptar un reto con otra sala propia esperando (parked).
+    const guest=randomUUID(),host=screen(randomUUID()),old=(await screen(guest).call('crear',{game:'estimacion'})).data;
+    clock+=1000;const invite=(await host.call('crear',{game:'estimacion'})).data;clock+=1000;
+    assert.equal((await enters(screen(guest,{parked:old.id}),'unirse',{code:invite.code},'playing')).id,invite.id);
+    // La petición no llegó: se dice que ha fallado y no se entra en otro duelo (ni el terminado, ni la sala de antes).
+    const nia=screen(randomUUID()),own=(await nia.call('crear',{game:'estimacion'})).data;
+    nia.net.drop='unirse';assert.equal((await nia.app.begin('unirse',{code:'ZZZZZZ'})).ok,false);
+    assert.deepEqual([nia.app.duel,nia.error.textContent],[null,'sin red']);
+    // Al buscar o crear, la sala que quedó abierta de otra clase (otro juego, privada en vez de pública) tampoco vale.
+    for(const [action,extra] of [['crear',{game:'archivo'}],['buscar',{mode:'normal',game:'estimacion'}],['crear',{game:'estimacion',size:3}]]){
+      nia.net.drop=action;assert.equal((await nia.app.begin(action,extra)).ok,false,`Sin «${action}» no se entra en la sala vieja`);assert.equal(nia.app.duel,null);
+    }
+    leo.net.drop='revancha';await leo.call('salir',{id:leo.app.duel.id});
+    assert.equal((await leo.app.begin('revancha',{id:room.id})).ok,false,'Sin revancha creada no se entra en el duelo terminado');
+    assert.ok(own.id);
+    // La práctica crea una sala y pide el bot: entre medias no se enseña la sala para un amigo, salvo que el bot falle.
+    const solo=screen(randomUUID());await solo.app.begin('crear',{practice:true,game:'estimacion'});
+    assert.deepEqual([solo.app.duel.status,solo.app.painted],['playing',['preparando']]);
+    const sinBot=screen(randomUUID());sinBot.net.drop='bot';await sinBot.app.begin('crear',{practice:true,game:'estimacion'});
+    assert.deepEqual([sinBot.app.duel.status,sinBot.app.painted,sinBot.error.textContent],['waiting',['preparando','sala'],'sin red']);
   }
 
   // Almacén de Supabase contra una tabla duels simulada: control de versión y fallo si la tabla no existe.

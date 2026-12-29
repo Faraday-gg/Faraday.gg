@@ -49,6 +49,7 @@
   <link rel="stylesheet" href="duel-games.css">
   <link rel="stylesheet" href="faraday.css">
   <link rel="stylesheet" href="guia.css">
+  <link rel="stylesheet" href="moderacion.css">
   <script src="round-timer.js" defer></script>
   <script src="categories.js" defer></script>
   <script src="questions.js" defer></script>
@@ -89,6 +90,7 @@
   <script src="ligas.js" defer></script>
   <script src="comunidad.js" defer></script>
   <script src="reactions.js" defer></script>
+  <script src="moderacion.js" defer></script>
   <script src="auth.js" defer></script>
   <script src="faraday.js" defer></script>
   <script src="tendencias.js" defer></script>
@@ -222,7 +224,7 @@
 
         <footer class="portal-links" aria-label="Enlaces de Faraday">
           <a href="https://github.com/Faraday-gg/Faraday.gg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.5 21.65c.55.1.76-.24.76-.53l-.01-2.07c-3.1.68-3.76-1.32-3.76-1.32-.5-1.29-1.23-1.63-1.23-1.63-1-.69.08-.67.08-.67 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.2 3.23.92.1-.72.39-1.2.7-1.48-2.47-.28-5.08-1.24-5.08-5.5 0-1.22.44-2.22 1.15-3-.11-.28-.5-1.42.11-2.94 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.56 0c2.12-1.45 3.05-1.15 3.05-1.15.61 1.52.22 2.66.11 2.94.72.78 1.15 1.78 1.15 3 0 4.27-2.6 5.22-5.09 5.5.4.35.76 1.03.76 2.07l-.01 3.03c0 .29.2.64.77.53A11.1 11.1 0 0 0 12 .9Z"/></svg>GitHub</a>
-          <small class="portal-copy">© 2026 Faraday.gg</small>
+          <small class="portal-copy">© Faraday.gg</small>
           <nav class="portal-legal" aria-label="Información legal">
             <button type="button" id="faraday-why" aria-haspopup="dialog">¿Por qué Faraday?</button>
             <a href="legal/privacidad.html">Privacidad</a>
@@ -256,7 +258,7 @@
         <div class="friend-games" id="social-chat-games" hidden></div>
         <ol class="social-messages" aria-label="Mensajes de la conversación"></ol>
         <form id="social-message-form"><label class="sr-only" for="social-message">Escribe un mensaje</label><input id="social-message" type="text" maxlength="300" autocomplete="off" placeholder="Escribe un mensaje" required><button class="game-primary" type="submit">Enviar</button></form>
-        <button class="social-block" type="button" data-social-block>Bloquear amistad</button>
+        <div class="social-safety"><button class="social-block" type="button" data-social-report-chat>Denunciar</button><button class="social-block" type="button" data-social-block>Bloquear amistad</button></div>
       </section>
     </div>
   </dialog>
@@ -395,19 +397,20 @@
         <li><button type="button" class="menu-link" data-tone="blue" data-open-trends><span class="menu-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M6 15l4-5 4 3 6-7"/></svg></span><span class="menu-text"><b>Traza la tendencia</b><small>Dibuja lo que pasó después</small></span><svg class="menu-chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></li>
         <li><button type="button" class="menu-link" data-tone="yellow" data-open-ascension><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="5.5" height="11" rx="2.5"/><rect x="13.5" y="3" width="5.5" height="11" rx="2.5"/><path d="M5 7.5h5.5M13.5 7.5h5.5M10.5 6h3M7.75 17v4M16.25 17v4M5.5 18.5l-1 2M18.5 18.5l1 2"/></svg></span><span class="menu-text"><b>Ascensión</b><small>Respuestas raras para subir</small></span><svg class="menu-chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></li>
         <li><button type="button" class="menu-link" data-tone="blue" data-open-archivo-vivo aria-haspopup="dialog"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="15.5" cy="9.5" r="1.5"/><path d="m3 17 6-6 7 8"/></svg></span><span class="menu-text"><b>Archivo Vivo</b><small>Fotos históricas en 360°</small></span><svg class="menu-chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></li>
+        <li data-solo-web><button type="button" class="menu-link" data-tone="yellow" data-open-casino aria-haspopup="dialog"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.4 3.6 7.5 6 7.5 10.4a3.9 3.9 0 0 1-7.5 1.7 3.9 3.9 0 0 1-7.5-1.7C4.5 9 9.6 6.6 12 3Z"/><path d="M12 15.1c0 2.5-.8 4.4-2.5 5.9h5c-1.7-1.5-2.5-3.4-2.5-5.9Z"/></svg></span><span class="menu-text"><b>Salón</b><small>Ruleta, tragaperras y póker</small></span><svg class="menu-chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></li>
       </ul>
       <h2 class="menu-title">Comunidad</h2>
       <ul class="menu-list">
         <li><button type="button" class="menu-link" data-tone="coral" data-open-community><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z"/><path d="M10 7.5a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.5M12 13h.01"/></svg></span><span class="menu-text"><b>Preguntas de la comunidad</b><small>Propón y vota las del lunes</small></span><svg class="menu-chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></li>
         <li><button type="button" class="menu-link" data-tone="yellow" data-open-league><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5A2.5 2.5 0 0 0 7 11M17 6h2.5A2.5 2.5 0 0 1 17 11M12 14v4M8 21h8M9.5 18h5"/></svg></span><span class="menu-text"><b>Ligas con amigos</b><small>Gana la semana a tu grupo</small></span><svg class="menu-chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></li>
         <li><button type="button" class="menu-link" data-tone="blue" data-open-social aria-haspopup="dialog"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3.2 3.2 0 0 1 0 6m2 3a5 5 0 0 1 3 4v2"/></svg></span><span class="menu-text"><b>Amigos</b><small>Actividad y chats</small></span><svg class="menu-chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></li>
-        <li><button type="button" class="menu-link" data-tone="blue" data-open-circuit><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></svg></span><span class="menu-text"><b>Invitar amigos</b><small>Ganáis faradios los dos</small></span><svg class="menu-chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></li>
+        <li><button type="button" class="menu-link" data-tone="blue" data-open-circuit><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></svg></span><span class="menu-text"><b>Invitar amigos</b><small>Ganáis premio los dos</small></span><svg class="menu-chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></li>
       </ul>
       <h2 class="menu-title">Tú</h2>
       <ul class="menu-list">
         <li><button type="button" class="menu-link" data-tone="yellow" data-open-profile><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="5"/><path d="M9 10.8 6.5 3h4l1.5 4 1.5-4h4L15 10.8"/><path d="M12 12.8v4.4M10 15h4"/></svg></span><span class="menu-text"><b>Avatar, misiones y medallas</b><small>Armario, cofres y logros</small></span><svg class="menu-chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></li>
         <li><button type="button" class="menu-link" data-tone="blue" data-open-market><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12v8h13v-8M10 20v-4.5h4V20"/></svg></span><span class="menu-text"><b>Mercado</b><small>Compra, vende e intercambia</small></span><svg class="menu-chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></li>
-        <li><button type="button" class="menu-link" data-tone="yellow" data-open-guia aria-haspopup="dialog"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13.6 2 4.8 13.4h5.9L9.4 22l9.2-12h-6.2z"/></svg></span><span class="menu-text"><b>Guía</b><small id="guia-menu-nota">Conoce la web, con premios</small></span><svg class="menu-chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></li>
+        <li><button type="button" class="menu-link" data-tone="yellow" data-open-guia aria-haspopup="dialog"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13.6 2 4.8 13.4h5.9L9.4 22l9.2-12h-6.2z"/></svg></span><span class="menu-text"><b>Guía</b><small id="guia-menu-nota">Conoce Faraday, con premios</small></span><svg class="menu-chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></li>
         <li><button type="button" class="menu-link menu-account" data-tone="ink" id="menu-account" data-auth-open aria-haspopup="dialog"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="menu-text"><b id="menu-account-label">Entrar o crear cuenta</b><small id="menu-account-hint">Guarda tu progreso</small></span><svg class="menu-chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></li>
       </ul>
       <h2 class="menu-title" id="menu-archive-title" tabindex="-1">El archivo</h2>
@@ -432,6 +435,7 @@
         <input id="auth-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="tu@correo.com" required>
         <button class="auth-submit" type="submit">Enviarme un código</button>
       </form>
+      <div class="auth-tools"><button type="button" class="auth-link" data-mod-blocked>Jugadores bloqueados</button><button type="button" class="auth-link" data-auth-erase>Borrar mis datos</button></div>
     </section>
     <section class="auth-step" id="auth-step-code" hidden>
       <p class="section-kicker">REVISA TU CORREO</p>
@@ -449,9 +453,23 @@
       <h2 id="auth-account-title">Sesión iniciada</h2>
       <p class="auth-lead">Tu progreso se guarda en tu cuenta. Entra con <strong id="auth-account-email"></strong> en otro dispositivo para seguir donde lo dejaste.</p>
       <button class="auth-submit auth-logout" type="button" id="auth-logout">Cerrar sesión</button>
+      <div class="auth-tools"><button type="button" class="auth-link" data-mod-blocked>Jugadores bloqueados</button><button type="button" class="auth-link" data-auth-erase>Borrar mi cuenta</button></div>
+    </section>
+    <section class="auth-step" id="auth-step-borrar" hidden>
+      <p class="section-kicker">BORRAR</p>
+      <h2 id="auth-erase-title">Borrar tu cuenta</h2>
+      <div id="auth-erase-what" hidden>
+        <p class="auth-lead">Se borra para siempre y no se puede deshacer:</p>
+        <ul class="auth-erase-list" id="auth-erase-list"></ul>
+        <p class="auth-erase-plan" id="auth-erase-plan" hidden></p>
+        <p class="auth-lead" id="auth-erase-kept">Tus respuestas y tus partidas siguen contando para los demás, pero sin tu nombre ni nada que lleve a ti.</p>
+        <button class="auth-submit auth-erase-now" type="button" id="auth-erase-now">Borrar para siempre</button>
+      </div>
+      <button class="auth-submit" type="button" id="auth-erase-retry" data-auth-erase data-reintentar hidden>Reintentar</button>
+      <div class="auth-row"><button type="button" class="auth-link" id="auth-erase-back">No, volver</button></div>
     </section>
     <p class="auth-message" id="auth-message" role="alert"></p>
-    <p class="auth-fine">Solo usamos tu correo para identificar tu cuenta. Nada de publicidad ni boletines.</p>
+    <p class="auth-fine">Solo usamos tu correo para identificar tu cuenta. Nada de correos comerciales.</p>
   </dialog>
   <dialog class="auth-dialog faraday-dialog" id="faraday-dialog" aria-labelledby="faraday-nombre-title">
     <button class="game-back auth-close" type="button" id="faraday-close" aria-label="Cerrar"><i class="icon-x" aria-hidden="true"></i></button>

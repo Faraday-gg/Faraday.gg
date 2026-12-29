@@ -203,7 +203,7 @@ async function scenario(label,makeLobby,rest=null){
   assert.match(seen.you.id,UUID);
   assert.equal(seen.players.length,19);
   assert.ok(!seen.players.some(player=>player.id===seen.you.id),'la vista no me incluye');
-  assert.deepEqual(seen.players[0],{id:ids.g2,name:'Jugador 2',look:{top:'camiseta-roja'},level:3,x:1,z:2,heading:0.5,act:null,where:'lobby',friend:false,account:false});
+  assert.deepEqual(seen.players[0],{id:ids.g2,name:'Jugador 2',look:{top:'camiseta-roja'},level:1,x:1,z:2,heading:0.5,act:null,where:'lobby',friend:false,account:false});
   assert.deepEqual([seen.chat,seen.signals,seen.cursor,seen.serverTime],[[],[],0,clock]);
   for(const player of guests.values())assert.ok(!JSON.stringify(seen).includes(player)&&!JSON.stringify(seen).includes(hash(player)),'ni el identificador ni su hash salen del servidor');
   assert.deepEqual((await pulse('g21')).players,[]);
@@ -235,8 +235,8 @@ async function scenario(label,makeLobby,rest=null){
     look:{top:'camiseta-amarilla',_raw:{hair:'bad'},Bad:'x',hat:'<script>'},act:{name:'<script>',n:1}});
   let g2=peer(await pulse('g1'),'g2');
   assert.deepEqual([g2.x,g2.z,g2.heading],[LOBBY.w/2,-LOBBY.d/2,6.28]);
-  assert.equal(g2.name,'Ma ld ito nombre larguís');assert.equal(Array.from(g2.name).length,24);
-  assert.deepEqual([g2.look,g2.level,g2.where,g2.act],[{top:'camiseta-amarilla'},999,'lobby',null]);
+  assert.equal(g2.name,'Maldito nombre larguísim');assert.equal(Array.from(g2.name).length,24);
+  assert.deepEqual([g2.look,g2.level,g2.where,g2.act],[{top:'camiseta-amarilla'},1,'lobby',null],'el nivel lo comprueba el servidor: sin nada jugado, 1');
   clock+=1000;
   await pulse('g2',{name:'Gilipollas 99',where:'duel',act:{name:'saludo',n:1}});
   g2=peer(await pulse('g1'),'g2');
@@ -244,7 +244,7 @@ async function scenario(label,makeLobby,rest=null){
   clock+=1000;
   await pulse('g2',{});
   g2=peer(await pulse('g1'),'g2');
-  assert.deepEqual([g2.x,g2.z,g2.name,g2.level,g2.look,g2.act],[15,-11,'********** 99',999,{top:'camiseta-amarilla'},{name:'saludo',n:1}],'lo que no llega se queda como estaba');
+  assert.deepEqual([g2.x,g2.z,g2.name,g2.level,g2.look,g2.act],[15,-11,'********** 99',1,{top:'camiseta-amarilla'},{name:'saludo',n:1}],'lo que no llega se queda como estaba');
 
   // Escrituras mínimas: la fila solo se escribe si ha cambiado algo o han pasado 4 segundos.
   await wait(1000);
@@ -294,7 +294,7 @@ async function scenario(label,makeLobby,rest=null){
   assert.equal(news.chat.length,6);assert.ok(news.chat.every(message=>!message.mine&&message.n>said.cursor&&message.id===ids.g2));
   assert.equal(news.cursor,news.chat.at(-1).n);assert.deepEqual(news.chat.map(message=>message.n),[...news.chat.map(message=>message.n)].sort((a,b)=>a-b));
   clock+=1000;
-  assert.equal((await expect(200,'g1','chat',{text:'a'.repeat(139)+'😀',since:news.cursor})).chat.at(-1).text,'a'.repeat(139),'medio emoji no se guarda');
+  assert.equal((await expect(200,'g1','chat',{text:'a'.repeat(139)+'😀x',since:news.cursor})).chat.at(-1).text,'a'.repeat(139)+'😀','se cuenta en caracteres: el emoji no se parte');
   await wait(LOBBY_CHAT.shown+1000);
   assert.deepEqual((await pulse('g2',still)).chat,[],'pasados dos minutos los mensajes dejan de enviarse');
 
@@ -359,11 +359,11 @@ async function scenario(label,makeLobby,rest=null){
   const panel=await expect(200,'Ana','amigos',{},{route:'social'});
   assert.deepEqual(panel.friends,[{id:accepted.friend.id,name:'Beto',look:{top:'jersey-beto'},online:true,played:null,activity:true}]);
   assert.deepEqual((await expect(200,'Beto','chat',{id:accepted.friend.id},{route:'social'})).messages,[]);
-  // Bloquear desde el panel de amigos: deja de salir como amigo y no se le puede volver a pedir.
+  // Bloquear desde el panel de amigos: ninguno de los dos vuelve a ver al otro, tampoco en el lobby.
   await expect(200,'Ana','bloquear',{id:accepted.friend.id},{route:'social'});
   await wait(10001);
-  assert.equal(peer(await pulse('Ana'),'Beto').friend,false);
-  assert.equal((await expect(409,'Beto','amistad',{to:ids.Ana})).error,'No se puede enviar la solicitud a este jugador.');
+  assert.equal(peer(await pulse('Ana'),'Beto'),undefined);assert.equal(peer(await pulse('Beto'),'Ana'),undefined);
+  assert.equal((await expect(404,'Beto','amistad',{to:ids.Ana})).error,'Ese jugador ya no está en tu lobby.');
 
   // Otra instancia del servidor sobre los mismos datos: cada uno sigue en su lobby con su identificador.
   api=makeApi();
@@ -407,7 +407,7 @@ try{
   assert.equal(lobbyName(null),'');
   // El nombre no lleva marcas de HTML ni caracteres invisibles (ancho cero y dirección), como el perfil de los duelos y el chat.
   assert.equal(lobbyName('<img src=x onerror=alert(1)>'),'img src=x onerror=alert(');
-  assert.equal(lobbyName('Be\u200bto\u200d \u200e\u200fAna\u202e\u2066x\u2069\ufeff'),'Be to Ana x');
+  assert.equal(lobbyName('Be\u200bto\u200d \u200e\u200fAna\u202e\u2066x\u2069\ufeff'),'Beto Anax');
   assert.equal(lobbyName(`"O'Brien" & <b>\`co\`</b>`),'OBrien bco/b');
   assert.equal(lobbyName('<>&"\'`\u200b\u200c'),'','un nombre que se queda vacío no vale (se conserva el anterior)');
   assert.equal(lobbyName('p<u>ta'),'****','el filtro de palabras mira el nombre ya limpio');

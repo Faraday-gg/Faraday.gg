@@ -304,7 +304,8 @@
       if(time)line.setAttribute('title',time);
       // Pulsar el nombre de otro jugador ofrece silenciarlo.
       const who=mine?el('span','cdock-who',{text:'Tú'}):el('button','cdock-who',{type:'button','aria-haspopup':'true',text:item.name});
-      if(!mine&&id)who.addEventListener('click',()=>openMenu([[isMuted(id)?`Dejar de silenciar a ${item.name}`:`Silenciar a ${item.name}`,()=>setMute(id,item.name,!isMuted(id))]],who));
+      if(!mine&&id)who.addEventListener('click',()=>openMenu([[isMuted(id)?`Dejar de silenciar a ${item.name}`:`Silenciar a ${item.name}`,()=>setMute(id,item.name,!isMuted(id))],
+        ...(W.Moderation?[['Denunciar este mensaje',()=>W.Moderation.report({kind:'lobby',to:id,n:Number(item.n)},{name:item.name,text:item.text})],[`Bloquear a ${item.name}`,()=>W.Moderation.block({kind:'lobby',to:id},{name:item.name})]]:[])],who));
       line.append(who,el('span','cdock-text',{text}));item.el=line;
       if(!push(item))return;
       if(countsUnread(item,{muted:false,hidden:prefs.oculto,reading:reading()})){unread++;paint()}
@@ -365,13 +366,18 @@
       });
     }
 
+    // Al bloquear a alguien (moderacion.js), sus mensajes desaparecen del registro.
+    doc.addEventListener?.('faraday:bloqueo',({detail})=>{
+      if(detail?.on&&detail.target?.kind==='lobby')for(const item of log.items)if(item.kind==='msg'&&!item.mine&&item.id===String(detail.target.to)&&item.el)item.el.hidden=true;
+    });
+
     // ── Interacción ──
     fab.addEventListener('click',()=>setOpen(!expanded()));
     shut.addEventListener('click',()=>setOpen(false));
     show.addEventListener('click',()=>hide(false));
     more.addEventListener('click',()=>{
       if(!menu.hidden&&menuFrom===more){closeMenu(true);return}
-      openMenu([['Ocultar chat',()=>hide(true)],...[...mutedAll()].map(([id,name])=>[`Dejar de silenciar a ${name}`,()=>setMute(id,name,false)])],more);
+      openMenu([['Ocultar chat',()=>hide(true)],...[...mutedAll()].map(([id,name])=>[`Dejar de silenciar a ${name}`,()=>setMute(id,name,false)]),...(W.Moderation?[['Jugadores bloqueados',()=>W.Moderation.blocked()]]:[])],more);
     });
     input.addEventListener('input',()=>{const text=counter(input.value.length);setText(left,text);left.classList.toggle('is-low',text!==''&&Number(text)<=10)});
     form.addEventListener('submit',async event=>{

@@ -94,6 +94,7 @@ listeners.get('click')({target:{closest:()=>({dataset:{openPlus:'daily'}})}});as
   const fixture={date:'2026-11-19',game:0,phase:'finished',round:6,rounds:7,seconds:45,score:70,height:700,now:Date.now(),ranking:null,
     results:Array.from({length:7},(_,round)=>({round,answer:'Respuesta',title:'Categoría',points:10,height:100,tier:{name:'Conocida'},sources:[]}))};
   let response=fixture;
+  const loose=[]; // Lo que se deja para «en cuanto se pueda» (setTimeout sin espera).
   const page={document:{documentElement:{},getElementById:id=>elements[id],querySelector:()=>button,
     querySelectorAll:selector=>selector==='[data-open-ascension]'?[button]:slotsFor(selector),addEventListener:add,dispatchEvent:dispatch},
     MutationObserver:class{observe(){}},Progress:{look:()=>({}),reaction:()=>({mood:'still'}),
@@ -103,7 +104,7 @@ listeners.get('click')({target:{closest:()=>({dataset:{openPlus:'daily'}})}});as
     Continuations:{register(mode,play,prepare){assert.equal(mode,'ascension');continuation={play,prepare}},refresh(){}},
     playerReady:Promise.resolve(),afterPaint:async()=>{},fetch:async(_url,options)=>{const data=JSON.parse(options.body);requests.push(data);return {ok:true,json:async()=>structuredClone(replies[data.action]||response)}},
     AbortController,Event,Date,URL,URLSearchParams,location:{search:'',pathname:'/',origin:'https://faraday.test'},navigator:{},
-    setTimeout,clearTimeout,setInterval,clearInterval,addEventListener(){},matchMedia:()=>({get matches(){return reducedMotion}})};
+    setTimeout:(run,ms)=>{if(ms===undefined)loose.push(run);return setTimeout(run,ms)},clearTimeout,setInterval,clearInterval,addEventListener(){},matchMedia:()=>({get matches(){return reducedMotion}})};
   page.window=page;vm.createContext(page);vm.runInContext(source,page);
   vm.runInContext(fs.readFileSync(new URL('../dist/ascension.js',import.meta.url),'utf8'),page);
   const flush=()=>new Promise(resolve=>setImmediate(resolve));
@@ -153,6 +154,7 @@ listeners.get('click')({target:{closest:()=>({dataset:{openPlus:'daily'}})}});as
     const click=action=>dialogHandlers.get('click')({target:{closest:()=>({dataset:{ascension:action},hasAttribute:()=>false})}});
     skip.focus();click('skip-flight');await flush();
     assert.equal(requests.at(-1).action,'estado');assert.equal(status.textContent,'Vuelo completado');
+    assert.equal(loose.length,0,'Con la respuesta ya aceptada no se deja ningún reenvío pendiente');
     assert.equal(next.disabled,false);assert.equal(replay.hidden,false);assert.equal(page.document.activeElement,next);
     replay.focus();click('replay-flight');await flush();
     assert.equal(climbs.length,2);assert.equal(requests.length,activity+1,'La repetición solo afecta a la escena');
@@ -161,6 +163,22 @@ listeners.get('click')({target:{closest:()=>({dataset:{openPlus:'daily'}})}});as
     replies.siguiente={...question,round:1};
     dialogHandlers.get('keydown')({...event('keydown'),key:'Enter',target:focus});await flush();
     assert.equal(requests.at(-1).action,'siguiente');assert.equal(dialog.dataset.phase,'question');
+
+    // Una respuesta confirmada sin red se manda sola al volver; si ya no hay tiempo, el resultado dice que no llegó.
+    const alert=elements['ascension-alert'],connected=page.fetch,answers=()=>requests.filter(one=>one.action==='responder');
+    const online=async()=>{page.fetch=connected;dispatch({type:'faraday:red',detail:{conectada:true}});await flush();await new Promise(resolve=>setTimeout(resolve,5))};
+    const offlineAnswer=async answer=>{
+      page.fetch=async()=>{throw new TypeError('Load failed')};
+      input.value=answer;dialogHandlers.get('submit')({...event('submit'),target:{id:'ascension-form'}});await flush();
+    };
+    response={...replies.siguiente,now:Date.now()}; // La hora límite es la de la ronda: el servidor no la cambia.
+    replies.responder={...question,round:1,phase:'question',results:[]};
+    await offlineAnswer('Sin cobertura');assert.match(alert.textContent,/Tu respuesta se envía sola al volver, si queda tiempo/);
+    const before=answers().length;await online();
+    assert.deepEqual(answers().slice(before).map(one=>one.answer),['Sin cobertura']);
+    await offlineAnswer('Tarde');
+    response={...question,round:1,phase:'result',results:[{...fixture.results[1],points:0,height:0,reason:'timeout'}]};
+    await online();assert.equal(answers().length,before+1);assert.match(content.innerHTML,/Tu respuesta, «Tarde», no llegó a tiempo por la conexión/);
   }finally{dialog.close()}
 }
 console.log('plus-offers: oferta contextual, cuotas, precio dinámico, Plus y flujo de vuelo correctos');

@@ -375,6 +375,17 @@ const settled=()=>new Promise(resolve=>setImmediate(resolve));
   }finally{fs.rmSync(directory,{recursive:true,force:true})}
 }
 
+{ // Los avisos hablados sirven también a los relojes de duelos y Ascensión (VoiceOver): cada marca, una sola vez.
+  const {avisos}=page().Timer;
+  const ronda=avisos(45,45),oido=[];
+  for(let secs=45;secs>=0;secs--){oido.push(ronda(secs));oido.push(ronda(secs))}
+  assert.deepEqual(oido.filter(Boolean),['Quedan 30 segundos','Quedan 10 segundos','Quedan 5 segundos']);
+  const recortada=avisos(10,10); // El rival responde y quedan 10 s: eso ya lo dice su aviso, solo falta el de 5.
+  assert.deepEqual([10,9,6,5,4,0].map(recortada).filter(Boolean),['Quedan 5 segundos']);
+  const read=name=>fs.readFileSync(new URL('../dist/'+name,import.meta.url),'utf8');
+  assert.match(read('duel.js'),/RoundTimer\?\.avisos\(/);assert.match(read('ascension.js'),/RoundTimer\?\.avisos\(/);
+}
+
 // ---------- Los tres modos usan el reloj común y los tiempos del contrato
 {
   const read=name=>fs.readFileSync(new URL('../dist/'+name,import.meta.url),'utf8');

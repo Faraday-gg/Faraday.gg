@@ -55,16 +55,19 @@ const cancel=(player,listing)=>post({action:'retirar',listing},player),moves=asy
 const lastMove=async player=>{const [one]=await moves(player);return [one.reason,one.amount,one.source,one.ref]};
 const none={sold:[],expired:[],won:[],outbid:[]};
 try{
-  const luis=randomUUID(),ana=randomUUID(),eva=randomUUID(),novato=randomUUID(),everyone=[luis,ana,eva,novato];
-  // Luis y Ana tienen nivel 10 y compran la edición al salir (números 1 y 2). Eva tiene nivel 10 y saldo; el novato, nivel 9.
-  for(const [player,xp,coins] of [[luis,4500,first.price],[ana,4500,first.price+2000],[eva,4500,5000],[novato,3600,first.price]])await post({action:'guardar',state:{v:1,xp},delta:coins},player);
+  const luis=randomUUID(),ana=randomUUID(),eva=randomUUID(),novato=randomUUID(),verde=randomUUID(),everyone=[luis,ana,eva,novato];
+  // Luis y Ana tienen nivel 10 y compran la edición al salir (números 1 y 2). Eva y el novato tienen nivel 10 y saldo; el verde, nivel 9.
+  // Las cuentas son de hace una semana: para comprar a otros hacen falta 7 días (decisión 0157).
+  clock-=7*86400000;
+  for(const [player,xp,coins] of [[luis,4500,first.price],[ana,4500,first.price+2000],[eva,4500,5000],[novato,4500,first.price],[verde,3600,first.price]])await post({action:'guardar',state:{v:1,xp},delta:coins},player);
+  clock+=7*86400000;
   for(const player of [luis,ana])assert.equal((await post({action:'comprar-edicion',edition:first.id},player)).status,200);
   const total=async()=>(await Promise.all(everyone.map(coinsOf))).reduce((sum,coins)=>sum+coins,0);
 
   // El tablón, vacío: las reglas, los indicadores y las unidades de cada uno.
   assert.equal((await post({action:'mercado'},null)).status,401);
   let b=await board(luis);
-  assert.deepEqual(b.rules,{fee:10,max:3,level:10,maxPrice:MARKET.maxPrice,step:5,hours:MARKET.hours,orders:5});assert.deepEqual([b.level,b.verified,b.now,b.coins],[10,true,clock,0]);
+  assert.deepEqual(b.rules,{fee:10,max:3,level:10,days:7,maxPrice:MARKET.maxPrice,step:5,hours:MARKET.hours,orders:5});assert.deepEqual([b.level,b.verified,b.now,b.coins],[10,true,clock,0]);
   assert.deepEqual(b.stats.editions.map(one=>[one.id,one.minted,one.owners,one.onSale,one.floor,one.last]),[[first.id,2,2,0,null,null]]);
   assert.deepEqual(b.stats.global,{listings:0,auctions:0,sales24:0,volume24:0,sales7:0,volume7:0,burned7:0,items:1,orders:0});
   assert.deepEqual(b.units,[{edition:first.id,serial:1,listing:null}]);assert.deepEqual([b.listings,b.sales,b.mine,b.bids,b.notices],[[],[],[],[],none]);
@@ -157,8 +160,10 @@ try{
   assert.equal((await sell(eva,2,{startBid:1000,buyNow:1200,hours:1})).data.listing,6);
   assert.equal((await bid(novato,6,1000)).status,200);assert.equal(await coinsOf(novato),200);
   r=await buy(novato,6);assert.deepEqual(r.data,{coins:0,edition:first.id,serial:2,price:1200,total:first.total});
-  // El novato compra y puja, pero no vende: hace falta nivel 10.
-  assert.equal((await sell(novato,2,{buyNow:1100})).data.code,'nivel');
+  // Con nivel 9 se mira, pero no se compra, ni se puja, ni se ofrece, ni se vende (decisión 0157): no se mueve ni un faradio.
+  assert.equal((await board(verde)).level,9);
+  for(const one of [await sell(verde,2,{buyNow:1100}),await buy(verde,5),await bid(verde,5,1000),await post({action:'ordenar',edition:first.id,price:100},verde)])assert.deepEqual([one.status,one.data.code],[403,'nivel']);
+  assert.equal(await coinsOf(verde),first.price);
 
   // Tope de anuncios activos: tres por cuenta. Al retirar uno, cabe otro.
   const store=fileStore(path.join(directory,'otro','answers.json')).community,rico='a'.repeat(64),pobre='b'.repeat(64);

@@ -6,45 +6,151 @@ const PLAYER_KEY='casi-casi:anonymous-player',validPlayer=id=>/^[a-f0-9-]{36}$/i
 // junto con las respuestas guardadas, y se rellenan los días que no tengan progreso local.
 // Con sesión iniciada (decisión 0018) manda el jugador de la cuenta: su progreso sustituye al local
 // y los días jugados aquí sin cuenta se suben a ella. auth.js escucha el evento faraday:cuenta.
-let currentAccount=null;
-async function syncPlayer(){
-  let stored=null;try{stored=localStorage.getItem(PLAYER_KEY)}catch{}
+// Si el servidor no contesta (o no puede comprobar la sesión), se sigue con lo de aquí y se reintenta: a los 2 s, 4 s… hasta 1 min.
+// Si se pregunta otra vez antes de que conteste, vale la última: una respuesta de antes de entrar o salir no la pisa.
+let currentAccount=null,syncTurn=0,syncTries=0,lastSync=null;
+function syncPlayer(){return lastSync=askPlayer(++syncTurn)}
+async function askPlayer(turn){
+  const again=()=>setTimeout(()=>{if(turn===syncTurn)syncPlayer()},Math.min(60000,2000*2**syncTries++));
+  let stored=null,answered=false;try{stored=localStorage.getItem(PLAYER_KEY)}catch{}
   try{
     const response=await fetch('/api/jugador',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(validPlayer(stored)?{player:stored}:{}),credentials:'same-origin',signal:AbortSignal.timeout(8000)});
-    if(!response.ok)return;
-    const data=await response.json();
+    if(!response.ok){if(response.status>=500||response.status===429)again();return}
+    const data=await response.json();answered=true;syncTries=0;
+    if(data.erased){wipeDevice(data.player,'otro');return new Promise(()=>{})} // La página se recarga: nadie sigue con el jugador borrado.
+    if(turn!==syncTurn)return lastSync;
     if('account' in data){currentAccount=data.account;document.dispatchEvent(new CustomEvent('faraday:cuenta',{detail:{account:data.account,available:true}}))}
+    if(data.account&&data.player===stored){adoptDays(data.progress);return}
     if(!validPlayer(data.player)||data.player===stored||(validPlayer(stored)&&!data.account))return;
     anonymousPlayer=data.player;try{localStorage.setItem(PLAYER_KEY,anonymousPlayer)}catch{}
     const fromAccount=Boolean(data.account&&validPlayer(stored));
+    // foreign = lo jugado en este dispositivo es de otra cuenta, a la que se le acabó la sesión: se olvida y no se sube a esta.
+    // Si aquella se borró, el servidor ya no lo sabe, pero progress.js dejó apuntado de quién era.
+    let owner;try{owner=JSON.parse(localStorage.getItem('casi-casi:progreso:cuenta'))?.owner}catch{}
+    const foreign=data.foreign||!!owner&&owner!==data.player;
+    if(foreign){forgetDays();newNickname()}
     let restored=0;
     for(const [date,guesses] of Object.entries(data.progress||{})){
       if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Array.isArray(guesses)||!guesses.length||!guesses.every(n=>Number.isFinite(n)&&n>0))continue;
       try{const local=localStorage.getItem(`casi-casi:v2:${date}`);if(local&&(!fromAccount||local===JSON.stringify(guesses.slice(0,3))))continue;localStorage.setItem(`casi-casi:v2:${date}`,JSON.stringify(guesses.slice(0,3)));sessionGuesses.delete(date);restored++}catch{}
     }
-    if(fromAccount)await uploadLocalDays(data.progress||{});
-    if(restored){if(typeof renderWeek==='function')renderWeek();if(typeof showToast==='function')showToast(`Hemos recuperado tu progreso de ${restored} ${restored===1?'día':'días'}.`)}
-  }catch{}
+    if(fromAccount&&!foreign)await uploadLocalDays(data.progress||{});
+    // Con cuenta, lo recuperado lo cuenta progress.js.
+    if(restored){if(typeof renderWeek==='function')renderWeek();if(!fromAccount&&typeof showToast==='function')showToast(`Hemos recuperado tu progreso de ${restored} ${restored===1?'día':'días'}.`)}
+  }catch{if(!answered)again()}
+}
+// La cuenta (o los datos) se ha borrado, aquí o desde otro dispositivo: fuera todo lo que guarda el navegador, para que nada
+// del jugador borrado se vuelva a subir, y se empieza con uno nuevo. auth.js enseña el aviso de `why`.
+function wipeDevice(player,why='ok'){
+  sweep(player);try{sessionStorage.setItem(WIPED,player)}catch{}
+  location.replace('/?borrada='+why);
+}
+function sweep(player){
+  try{for(const key of Object.keys(localStorage))if(/^(casi-casi|faraday)[:.-]/.test(key))localStorage.removeItem(key);sessionStorage.clear();localStorage.setItem(PLAYER_KEY,player)}catch{}
+}
+// Hasta que la página se va, una petición a medias aún puede guardar lo que tenía en memoria: al recargar se barre otra vez.
+const WIPED='faraday:borrada';
+try{const player=sessionStorage.getItem(WIPED);if(validPlayer(player))sweep(player)}catch{}
+// Los días de la cuenta en un dispositivo que ya la tenía abierta: vale la respuesta que guardó el servidor, y detrás se
+// queda lo que aquí se haya respondido de más (sin red). Devuelve true si algo ha cambiado, y entonces se repinta.
+function adoptDays(progress){
+  // Otra pestaña ha cambiado de jugador mientras se preguntaba: estos días no son del que hay ahora.
+  try{const now=localStorage.getItem(PLAYER_KEY);if(now&&now!==playerId())return false}catch{}
+  let changed=false;
+  for(const [date,guesses] of Object.entries(progress||{})){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Array.isArray(guesses)||!guesses.length||!guesses.every(n=>Number.isFinite(n)&&n>0))continue;
+    try{
+      const key=`casi-casi:v2:${date}`,saved=JSON.parse(localStorage.getItem(key)||'[]'),local=Array.isArray(saved)?saved:[];
+      const next=JSON.stringify([...guesses,...local.slice(guesses.length)].slice(0,3));
+      if(next===JSON.stringify(local))continue;
+      localStorage.setItem(key,next);sessionGuesses.delete(date);changed=true;
+    }catch{}
+  }
+  if(changed&&typeof renderWeek==='function'){renderWeek();if(typeof syncGame==='function')syncGame()}
+  return changed;
+}
+// Al volver a la app, o si el servidor ya tenía otra respuesta: se piden los días de la cuenta otra vez.
+let daysAt=Date.now();
+async function refreshDays(){
+  if(!currentAccount)return false;daysAt=Date.now();
+  try{
+    const player=playerId(),response=await fetch('/api/jugador',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({player}),credentials:'same-origin',signal:AbortSignal.timeout(8000)});
+    if(!response.ok)return false;
+    const data=await response.json();if(data.erased){wipeDevice(data.player,'otro');return false}
+    return !!data.account&&data.player===player&&player===anonymousPlayer&&adoptDays(data.progress);
+  }catch{return false}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-daysAt>5000)refreshDays()});
+// La pregunta ya se respondió en otro dispositivo: vale aquella cifra y se enseña esa. shown = la cifra que se está
+// enseñando aquí: otra pestaña puede haber guardado ya la buena, y entonces no hay nada que adoptar pero sí que repintar.
+async function answeredElsewhere(day,index,shown){
+  if(!await refreshDays()&&(shown===undefined||index<0||getGuesses(day)[index]===shown))return false;
+  if(activeDay===day&&!document.getElementById('game-shell').hidden)renderGame();
+  showToast('Ya habías respondido en otro dispositivo: vale aquella respuesta.');return true;
+}
+// Lo respondido en una jornada, también si el navegador no dejó escribirlo (sessionGuesses, app.js).
+function answersOf(id){try{const list=sessionGuesses.get(id)||JSON.parse(localStorage.getItem(`casi-casi:v2:${id}`)||'[]');return Array.isArray(list)?list:[]}catch{return []}}
+// Manda al servidor lo respondido en una jornada (repetirlo no cuenta dos veces). Devuelve cuántas respuestas han entrado;
+// null si alguna se ha quedado por el camino (sin red o servidor caído) y hay que volver a intentarlo.
+async function sendDay(day,player){
+  const guesses=answersOf(day.id);let sent=0;
+  for(const [i,guess] of guesses.slice(0,day.questions.length).entries()){
+    if(!Number.isFinite(guess)||guess<=0)continue;
+    try{
+      const response=await fetch('/api/answers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:day.questions[i].id,player,guess}),signal:AbortSignal.timeout(8000)});
+      if(response.ok)sent++;else if(response.status>=500||response.status===429)return null;
+    }catch{return null}
+  }
+  return sent;
+}
+// Antes de pedir el premio de una jornada (progress.js): lo que se respondió sin red. false = aún falta algo por llegar.
+async function enviarDia(id){
+  if(sinRed())return false;
+  try{
+    let day=storedDay(id);
+    if(!day){
+      const response=await fetch('/api/day?date='+encodeURIComponent(id),{signal:AbortSignal.timeout(8000)});
+      if(!response.ok)return response.status<500&&response.status!==429;
+      day=await response.json();
+    }
+    return await sendDay(day,playerId())!==null;
+  }catch{return false}
 }
 // Días jugados en este navegador sin cuenta que la cuenta aún no tiene: se guardan con el jugador de la cuenta.
 async function uploadLocalDays(progress){
   for(const day of (typeof DAYS!=='undefined'?DAYS:[])){
     if(progress[day.id])continue;
-    let guesses=[];try{guesses=JSON.parse(localStorage.getItem(`casi-casi:v2:${day.id}`)||'[]')}catch{}
-    if(!Array.isArray(guesses))continue;
-    for(const [i,guess] of guesses.slice(0,day.questions.length).entries()){
-      if(!Number.isFinite(guess)||guess<=0)break;
-      try{await fetch('/api/answers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:day.questions[i].id,player:anonymousPlayer,guess}),signal:AbortSignal.timeout(8000)})}catch{break}
+    const sent=await sendDay(day,anonymousPlayer);
+    // El reto de hoy, entero: cuenta también en la cuenta (progress.js lo apunta y pide su premio).
+    if(typeof todayKey!=='undefined'&&day.id===todayKey&&sent===day.questions.length){
+      const guesses=answersOf(day.id);
+      const average=day.questions.reduce((sum,q,i)=>sum+Math.max(guesses[i]/q.answer,q.answer/guesses[i]),0)/sent;
+      document.dispatchEvent(new CustomEvent('faraday:subido',{detail:{day:day.id,average,owner:anonymousPlayer}}));
     }
   }
 }
 // Al salir de la cuenta el servidor da un jugador anónimo nuevo: el progreso queda en la cuenta, no en este navegador.
+// Con él se van sus ligas (daban la insignia «En equipo» a quien quedaba), su borrador de pregunta y qué mensajes ha
+// leído. También el reloj, las notas y la cifra a medias de cada pregunta: quien entre después empieza el reto con los suyos, y las
+// pistas que desbloqueó. El apodo vuelve a ser uno de los que se ponen solos.
+const LEAVING=/^(casi-casi:(v2:|workspace:|ligas:|circuito:perfil$|comunidad:borrador$|borradores$|pistas$)|faraday:(amigos-leido|relojes)$)/;
 function leaveAccount(player){
+  syncTurn++;lastSync=null; // Lo que se hubiera preguntado antes de salir ya no vale.
   currentAccount=null;anonymousPlayer=validPlayer(player)?player:crypto.randomUUID();
-  try{localStorage.setItem(PLAYER_KEY,anonymousPlayer);for(const key of Object.keys(localStorage))if(key.startsWith('casi-casi:v2:'))localStorage.removeItem(key)}catch{}
-  sessionGuesses.clear();if(typeof renderWeek==='function')renderWeek();
+  try{localStorage.setItem(PLAYER_KEY,anonymousPlayer)}catch{}
+  forgetDays();
   // progress.js vacía también el avatar y los faradios de este navegador (decisión 0052).
   document.dispatchEvent(new CustomEvent('faraday:cuenta',{detail:{account:null}}));
+  newNickname();
+}
+function forgetDays(){
+  try{for(const key of Object.keys(localStorage))if(LEAVING.test(key))localStorage.removeItem(key)}catch{}
+  globalThis.Pistas?.forget();sessionGuesses.clear();if(typeof forgetWorkspaces==='function')forgetWorkspaces();if(typeof renderWeek==='function')renderWeek();
+}
+function newNickname(){
+  const name='Jugador '+(100+Math.floor(Math.random()*900));
+  try{localStorage.setItem('casi-casi:duelo:perfil',JSON.stringify({name}))}catch{}
+  document.dispatchEvent(new CustomEvent('faraday:apodo',{detail:{name}}));
 }
 const playerReady=syncPlayer();
 function playerId(){
@@ -85,7 +191,7 @@ function explainMarkup(q){
   const sources=q.sources?.length?`<div class="explain-sources"><strong>De dónde salen los datos</strong><ul>${q.sources.map(s=>`<li>${sourceLink(s)}${s.fact?`<span>${escapeHtml(s.fact)}</span>`:''}</li>`).join('')}</ul></div>`:'';
   return `${explanation?`<p class="calc-intro">${escapeHtml(explanation)}</p>`:''}${table}${expression}${q.assumptions?`<p class="explain-note"><strong>Supuestos: </strong>${escapeHtml(q.assumptions)}</p>`:''}${sources}${steps}${questionMedia(q)}`;
 }
-function compactNumber(value){return new Intl.NumberFormat('es-ES',{notation:value>=1e12?'scientific':'compact',maximumFractionDigits:1}).format(value)}
+function compactNumber(value){return new Intl.NumberFormat('es-ES',value>=1e12?{notation:'compact',compactDisplay:'long',maximumFractionDigits:0}:{notation:'compact',maximumFractionDigits:1}).format(value)}
 function reasoningMarkup(q){
   if(!q.reasoning)return `<section class="reasoning"><h3>Cómo se calcula</h3><p>${escapeHtml(q.math)}</p></section>`;
   return `<section class="reasoning"><h3>Cómo se calcula</h3><ol>${q.reasoning.steps.map(step=>`<li>${escapeHtml(step)}</li>`).join('')}</ol><details class="reference-calculation"><summary>Ver el cálculo de referencia</summary><code>${escapeHtml(q.referenceExpression||'')}</code><p>= ${format(q.answer,6)} ${escapeHtml(q.unit)}</p><p>${escapeHtml(q.math)}</p></details></section>`;
@@ -96,6 +202,7 @@ async function loadDailyDistribution(day,guesses){
   try{
     await playerReady;const player=playerId();
     const saved=await Promise.all(day.questions.map((q,i)=>fetch('/api/answers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q.id,player,guess:guesses[i]}),signal:AbortSignal.timeout(8000)})));
+    if(saved.some(response=>response.status===409)&&await answeredElsewhere(day))return;
     if(saved.some(response=>!response.ok))throw Error('No se pudo sincronizar el día');
     const response=await fetch('/api/daily-scores',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({date:day.id,player}),signal:AbortSignal.timeout(8000)});if(!response.ok)throw Error('Sin comparación');
     const data=await response.json();if(!chart.isConnected)return;
@@ -118,24 +225,70 @@ function dailyScoreSvg(data,seed=''){
   const bars=bins.map((n,i)=>n?`<rect x="${20+i*barWidth+1}" y="${baseline-n/max*125}" width="${barWidth-2}" height="${n/max*125}" rx="3"/>`:'').join('');
   let curve='';if(count>=5){const values=Array.from({length:97},(_,i)=>bins.reduce((sum,n,j)=>sum+n*Math.exp(-.5*((i/96*bins.length-j-.5)/1.2)**2),0)),peak=Math.max(...values);curve=`<path class="daily-density" d="${values.map((v,i)=>`${i?'L':'M'}${20+i/96*width},${baseline-v/peak*125}`).join(' ')}"/>`}
   const ownX=20+Math.log10(own)/high*width;
-  return `<svg viewBox="0 0 560 220" class="daily-distribution-svg"><path class="chart-grid" d="M20 170H540"/><g class="daily-bars">${bars}</g>${curve}<path class="daily-you-line" d="M${ownX} 25V178"/><rect class="daily-you-pill" x="${Math.max(20,Math.min(484,ownX-28))}" y="181" width="56" height="24" rx="12"/><text class="daily-you-label" x="${Math.max(48,Math.min(512,ownX))}" y="198" text-anchor="middle">Tú</text>${simulated?'<text class="axis-label" x="540" y="14" text-anchor="end">Muestra simulada</text>':''}<text class="axis-label" x="20" y="218">1×</text><text class="axis-label" x="540" y="218" text-anchor="end">${compactNumber(10**high)}×</text></svg>`;
+  return `<svg viewBox="0 0 560 220" class="daily-distribution-svg"><path class="chart-grid" d="M20 170H540"/><g class="daily-bars">${bars}</g>${curve}<path class="daily-you-line" d="M${ownX} 25V178"/><rect class="daily-you-pill" x="${Math.max(20,Math.min(484,ownX-28))}" y="181" width="56" height="24" rx="12"/><text class="daily-you-label" x="${Math.max(48,Math.min(512,ownX))}" y="198" text-anchor="middle">Tú</text>${simulated?'<text class="axis-label" x="540" y="14" text-anchor="end">'+(window.FaradayApp?'Muestra de ejemplo':'Muestra simulada')+'</text>':''}<text class="axis-label" x="20" y="218">1×</text><text class="axis-label" x="540" y="218" text-anchor="end">${compactNumber(10**high)}×</text></svg>`;
 }
-async function refreshDailyCalendar(){
-  try{const response=await fetch('/api/calendar',{cache:'no-store',signal:AbortSignal.timeout(6000)});if(!response.ok)return;const data=await response.json();if(data.date===todayKey&&(currentDay||!data.days.some(d=>d.id===data.date)))return;DAYS=data.days;todayKey=data.date;currentDay=DAYS.find(day=>day.id===todayKey)||null;renderWeek();showToast(currentDay?'Ya están disponibles los tres retos de hoy.':'La próxima edición está en preparación.')}catch{}
+// El día del juego cambia a las 00:00 de Madrid. cambioDeDia(fecha) dice cuándo es eso en este teléfono para esa fecha de
+// Madrid (la de hoy, si no se dice): fin = el instante; hora = «medianoche» o «las 20:00», para «a …» y «antes de …».
+const diaDeMadrid=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date());
+function cambioDeDia(fecha=diaDeMadrid()){
+  let fin=Date.parse(fecha+'T00:00:00Z')+23*3600000; // Madrid va una o dos horas por delante de UTC.
+  if(Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',hour:'2-digit',hourCycle:'h23'}).format(fin)))fin-=3600000;
+  const aquí=new Date(fin),h=aquí.getHours(),m=aquí.getMinutes();
+  return {fin,hora:h||m?`${h===1?'la':'las'} ${h}:${String(m).padStart(2,'0')}`:'medianoche'};
 }
-setInterval(refreshDailyCalendar,60000);
+// Lo mismo para lo que cambia cada semana: «el lunes» o, fuera de la hora de Madrid, «el domingo a las 17:00».
+function cambioDeSemana(){
+  const domingo=new Date(diaDeMadrid()+'T12:00:00Z');domingo.setUTCDate(domingo.getUTCDate()+(7-domingo.getUTCDay())%7);
+  const {fin,hora}=cambioDeDia(domingo.toISOString().slice(0,10));
+  return hora==='medianoche'?'el lunes':`el ${new Intl.DateTimeFormat('es-ES',{weekday:'long'}).format(fin-1)} a ${hora}`;
+}
+// El reto es el de la fecha de Madrid, conteste o no el servidor: si el teléfono ha pasado de día desde que se supo cuál era
+// la jornada de hoy, la guardada ya es de archivo. Se mira al volver, cada minuto sin red y al tocar; cuando el servidor
+// contesta, manda él. fechaVista = la fecha del teléfono la última vez que se supo, para que un reloj mal puesto no le pise.
+var diaSinConfirmar=false; // Se ha pasado de día aquí y aún no se tiene la jornada nueva (noDailyNote, app.js).
+let fechaVista=diaDeMadrid();
+function pasarDeDia(){
+  const hoy=diaDeMadrid();if(hoy<=fechaVista)return false;
+  fechaVista=hoy;if(hoy<=todayKey)return false;
+  const antes=todayKey;todayKey=hoy;currentDay=DAYS.find(day=>day.id===hoy)||null;diaSinConfirmar=!currentDay;renderWeek();
+  document.dispatchEvent(new CustomEvent('faraday:dia',{detail:{antes,día:hoy}}));return true;
+}
+const sinRed=()=>window.navigator?.onLine===false||window.FaradayApp?.conectada===false;
+// quiet = la app acaba de abrirse y se pone al día: que ya esté el reto de hoy no es noticia, y taparía otro aviso.
+async function refreshDailyCalendar({quiet=false}={}){
+  if(sinRed())pasarDeDia();
+  const vista=diaDeMadrid(); // La de cuando se pregunta: la respuesta puede llegar ya pasada la medianoche.
+  try{const response=await fetch('/api/calendar',{cache:'no-store',signal:AbortSignal.timeout(6000)});if(!response.ok){pasarDeDia();return}const data=await response.json();
+    fechaVista=vista;const pendiente=diaSinConfirmar;diaSinConfirmar=false;
+    if(data.date===todayKey&&(currentDay||!data.days.some(d=>d.id===data.date))){if(pendiente)renderWeek();return}
+    const antes=todayKey;DAYS=data.days;todayKey=data.date;currentDay=DAYS.find(day=>day.id===todayKey)||null;if(window.DAILY_CALENDAR&&data.archive)window.DAILY_CALENDAR.archive=data.archive;renderWeek();if(!quiet&&data.date>=antes)showToast(currentDay?'Ya está el reto de hoy.':'La próxima edición está en preparación.');
+    // Día nuevo con la app viva: la racha, las misiones, las ligas y el archivo se ponen al día. Va detrás del aviso de arriba para que el de la racha en peligro lo tape.
+    // repetido = el día ya se había pasado aquí sin red: se vuelve a avisar, ahora que hay servidor, sin repetir ofertas.
+    if(antes!==todayKey||pendiente)document.dispatchEvent(new CustomEvent('faraday:dia',{detail:{antes,día:todayKey,...(antes===todayKey&&{repetido:true})}}))}catch{pasarDeDia()}
+}
+setInterval(()=>refreshDailyCalendar(),60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDailyCalendar()});
+window.addEventListener?.('online',()=>refreshDailyCalendar());
+// Con el resumen delante vuelve la red: se manda lo de ese día y se pide la comparación que faltó (en la app, app-ios-pantallas.js).
+window.addEventListener?.('online',()=>{if(!window.FaradayApp&&typeof activeDay!=='undefined'&&activeDay&&document.getElementById('daily-score-chart'))loadDailyDistribution(activeDay,getGuesses(activeDay))});
+// Al tocar, antes que nadie: ningún acceso abre como reto de hoy la jornada de ayer.
+document.addEventListener('click',event=>{
+  if(!pasarDeDia()||currentDay)return;
+  if(!sinRed())refreshDailyCalendar(); // Con red, la jornada nueva se pide ya, sin esperar al minuto.
+  else if(event.target.closest?.('[data-play],#menu-today,.sum-next,[data-league="play"]'))showToast(noDailyNote());
+},true);
 // Con un 0 % no se dice «más cerca que el 0 %»: es de las respuestas más lejanas. El espacio antes de % es duro.
 const closerText=(percent,who)=>percent?`Más cerca que el ${percent}\u00a0%${who}`:'De las más lejanas';
 async function loadDistribution(q,guess){
   if(activeDay?.practice){const box=document.getElementById('population-'+q.id);if(box)box.innerHTML='<p class="population-status">Práctica extra: consulta el cálculo y sus fuentes. Tu respuesta no modifica las estadísticas del reto oficial.</p>';return}
   const target=document.getElementById(`population-${q.id}`);if(!target)return;
-  const rank=document.getElementById(`rank-${q.id}`),factor=Math.max(guess/q.answer,q.answer/guess);
+  const rank=document.getElementById(`rank-${q.id}`),factor=Math.max(guess/q.answer,q.answer/guess),day=activeDay;
   let data=null;
   try{
     await playerReady;
     const response=await fetch('/api/answers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q.id,player:playerId(),guess}),signal:AbortSignal.timeout(8000)});
     if(response.ok)data=await response.json();
+    else if(response.status===409&&await answeredElsewhere(day,day.questions?.findIndex(one=>one.id===q.id),guess))return;
   }catch{}
   if(!target.isConnected)return;
   if(data&&data.count>=SIM_MIN){
@@ -168,7 +321,7 @@ function distributionSvg(q,guess,{bins,low,high,count,simulated}){
   const label=outside==='left'?'‹ Tú':outside==='right'?'Tú ›':'Tú',tagWidth=outside?50:40,tagX=Math.max(20,Math.min(540-tagWidth,own-tagWidth/2)),
     // «Simulación» va a la derecha; si la chapa «Tú» cae ahí, pasa a la izquierda. 125 es su ancho con la letra del móvil y algo de aire.
     simLeft=tagX+tagWidth>540-125;
-  return `<svg class="distribution-svg" viewBox="0 0 560 214" role="img" aria-label="${simulated?'Distribución simulada':count+' respuestas de otros jugadores'}. Tu estimación ${format(guess)}; referencia ${format(q.answer)}. Escala logarítmica."><path class="chart-grid" d="M20 166H540"/><g class="distribution-bars">${bars}</g><path class="reference-line" d="M${answer} 40V172"/><path class="guess-line" d="M${own} 36V172"/><rect class="you-tag" x="${tagX}" y="10" width="${tagWidth}" height="24" rx="12"/><text class="you-tag-text" x="${tagX+tagWidth/2}" y="27" text-anchor="middle">${label}</text><text class="axis-label" x="20" y="192">${compactNumber(q.answer*10**low)}</text><text class="axis-label answer-axis" x="${answer}" y="192" text-anchor="middle">${compactNumber(q.answer)}</text><text class="axis-label" x="540" y="192" text-anchor="end">${compactNumber(q.answer*10**high)}</text><text class="axis-caption" x="${answer}" y="209" text-anchor="middle">real</text>${simulated?`<text class="chart-sim-label" x="${simLeft?20:540}" y="26" text-anchor="${simLeft?'start':'end'}">simulación</text>`:''}</svg>`;
+  return `<svg class="distribution-svg" viewBox="0 0 560 214" role="img" aria-label="${simulated?(window.FaradayApp?'Distribución de ejemplo':'Distribución simulada'):count+' respuestas de otros jugadores'}. Tu estimación ${format(guess)}; referencia ${format(q.answer)}. Escala logarítmica."><path class="chart-grid" d="M20 166H540"/><g class="distribution-bars">${bars}</g><path class="reference-line" d="M${answer} 40V172"/><path class="guess-line" d="M${own} 36V172"/><rect class="you-tag" x="${tagX}" y="10" width="${tagWidth}" height="24" rx="12"/><text class="you-tag-text" x="${tagX+tagWidth/2}" y="27" text-anchor="middle">${label}</text><text class="axis-label" x="20" y="192">${compactNumber(q.answer*10**low)}</text><text class="axis-label answer-axis" x="${answer}" y="192" text-anchor="middle">${compactNumber(q.answer)}</text><text class="axis-label" x="540" y="192" text-anchor="end">${compactNumber(q.answer*10**high)}</text><text class="axis-caption" x="${answer}" y="209" text-anchor="middle">real</text>${simulated?`<text class="chart-sim-label" x="${simLeft?20:540}" y="26" text-anchor="${simLeft?'start':'end'}">simulación</text>`:''}</svg>`;
 }
 document.addEventListener('click',event=>{const button=event.target.closest('[data-refresh-distribution]');if(!button)return;const index=activeDay.questions.findIndex(q=>q.id===button.dataset.refreshDistribution);if(index>=0)loadDistribution(activeDay.questions[index],getGuesses(activeDay)[index])});
 

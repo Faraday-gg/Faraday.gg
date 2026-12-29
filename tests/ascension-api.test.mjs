@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {createHash,randomUUID} from 'node:crypto';
+import vm from 'node:vm';
 import {createApi,PLAYER_COOKIE} from '../lib/api.mjs';
 import {fileStore} from '../lib/stores.mjs';
 import {supabaseAscension} from '../lib/ascension-store.mjs';
@@ -214,6 +215,116 @@ try{
   operation='latest';assert.equal(await remote.latest('preview',day,player),3);empty=true;assert.equal(await remote.latest('preview',day,player),-1);empty=false;
   operation='scores';const before=calls.length;assert.deepEqual(await remote.scores('preview',day,edition),[10,30,60,85,100]);
   assert.deepEqual(calls.slice(before).map(entry=>entry.url.searchParams.get('offset')),['0','2','4'],'Pagina hasta completar la clasificación');
+}
+
+// La pantalla (dist/ascension.js) contra el servidor de verdad, con cortes: ya puntuada no promete enviar nada, y si se
+// pierde la contestación de «Siguiente», repetirlo pasa a la pregunta sin pedir que se recupere nada.
+{
+  await stop();await start('pantalla');
+  const made=new Map(),events={},net={mode:'on'};let cookie='';
+  const wait=()=>new Promise(resolve=>setTimeout(resolve,60));
+  const node=id=>made.get(id)||made.set(id,{id,innerHTML:'',textContent:'',value:'',dataset:{},style:{setProperty(){}},classList:{toggle(){},add(){},remove(){}},
+    addEventListener:(name,run)=>{events[id+':'+name]=run},setAttribute(){},after(){},append(){},focus(){},blur(){},scrollIntoView(){},showModal(){this.open=true},close(){this.open=false},
+    querySelector(selector){if(id==='ascension-dialog')return node(selector);const html=node('ascension-content').innerHTML,mark=selector.match(/[a-z0-9-]+(?=(="?[a-z-]+"?)?\]?$)/i)[0];return html.includes(mark)?node(selector):null},
+    querySelectorAll:()=>[]}).get(id);
+  const nothing=()=>{},page={matchMedia:()=>({matches:true}),addEventListener:(name,run)=>{events['window:'+name]=run},setInterval:()=>0,clearInterval:nothing,setTimeout,clearTimeout,AbortController,URL,URLSearchParams,Intl,Event,
+    location:{search:''},escapeHtml:String,playerReady:Promise.resolve(),afterPaint:()=>Promise.resolve(),Sound:{on:false},Progress:{look:()=>({}),reaction:()=>({}),tally:nothing},
+    AscensionFlight:{mount:()=>({setState:nothing,setHeight:nothing,refreshLook:nothing,destroy:nothing})},
+    document:{getElementById:node,querySelectorAll:()=>[node('abrir')],addEventListener:nothing,dispatchEvent:nothing,activeElement:null,body:null},
+    fetch:async(url,options)=>{
+      if(net.mode==='off')throw new TypeError('Failed to fetch');
+      const response=await fetch(origin+url,{...options,signal:undefined,headers:{...options.headers,Origin:origin,...(cookie?{Cookie:cookie}:{})}});
+      cookie=playerCookie({cookies:response.headers.getSetCookie()})||cookie;
+      if(net.mode==='lost')throw new TypeError('Failed to fetch'); // El servidor lo ha hecho, pero la contestación se pierde.
+      return response;
+    }};
+  page.window=page;vm.createContext(page);vm.runInContext(fs.readFileSync(new URL('../dist/ascension.js',import.meta.url),'utf8'),page);
+  const content=node('ascension-content'),alert=node('ascension-alert');
+  const click=async action=>{events['ascension-dialog:click']({target:{closest:()=>({hasAttribute:()=>false,dataset:{ascension:action}})}});await wait()};
+  events['abrir:click']();await wait();
+  await click('start');assert.match(content.innerHTML,/ascension-form/);
+  node('#ascension-answer').value='respuesta común';
+  net.mode='off';events['ascension-dialog:submit']({target:{id:'ascension-form'},preventDefault:nothing});await wait();
+  assert.match(alert.textContent,/se envía sola al volver/);
+  net.mode='on';events['window:online']();await wait();
+  assert.match(content.innerHTML,/ascension-result/,'La respuesta se envió sola');
+  net.mode='off';await click('next');
+  assert.equal(alert.textContent,'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.');
+  net.mode='lost';await click('next');
+  net.mode='on';await click('next');
+  assert.equal(alert.textContent,'');assert.match(content.innerHTML,/ascension-form/);assert.match(node('ascension-mode').innerHTML,/Pregunta 2\/7/);
+}
+
+// La respuesta confirmada sin red se apunta en el teléfono: si iOS cierra la app, al volver a la misma ronda se envía sola,
+// una vez. Nunca en otra ronda, con otro jugador, ya contestada, cambiada ni fuera de plazo (decisión 0158).
+{
+  await stop();await start('pendiente');
+  const HELD='faraday:ascension:pendiente',storage=new Map(),net={mode:'on',sent:[]},wait=()=>new Promise(resolve=>setTimeout(resolve,60));
+  let cookie='';
+  // Una carga de la app: memoria nueva; el teléfono (storage) y la cookie siguen. El reloj de la página es el del servidor.
+  async function open(player='jugador-1'){
+    const made=new Map(),events={},nothing=()=>{};
+    const node=id=>made.get(id)||made.set(id,{id,innerHTML:'',textContent:'',value:'',dataset:{},style:{setProperty(){}},classList:{toggle(){},add(){},remove(){}},
+      addEventListener:(name,run)=>{events[id+':'+name]=run},setAttribute(){},after(){},append(){},focus(){},blur(){},scrollIntoView(){},showModal(){this.open=true},close(){this.open=false},
+      querySelector(selector){if(id==='ascension-dialog')return node(selector);const html=node('ascension-content').innerHTML,mark=selector.match(/[a-z0-9-]+(?=(="?[a-z-]+"?)?\]?$)/i)[0];return html.includes(mark)?node(selector):null},
+      querySelectorAll:()=>[]}).get(id);
+    const page={matchMedia:()=>({matches:true}),addEventListener:(name,run)=>{events['window:'+name]=run},setInterval:()=>0,clearInterval:nothing,setTimeout,clearTimeout,AbortController,URL,URLSearchParams,Intl,Event,
+      location:{search:''},escapeHtml:String,playerReady:Promise.resolve(),afterPaint:()=>Promise.resolve(),Sound:{on:false},Progress:{look:()=>({}),reaction:()=>({}),tally:nothing},
+      AscensionFlight:{mount:()=>({setState:nothing,setHeight:nothing,refreshLook:nothing,destroy:nothing})},
+      document:{getElementById:node,querySelectorAll:()=>[node('abrir')],addEventListener:(name,run)=>{events['document:'+name]=run},dispatchEvent:nothing,activeElement:null,body:null},
+      localStorage:{getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,String(value)),removeItem:key=>storage.delete(key)},
+      clock:()=>clock,fetch:async(url,options)=>{
+        if(net.mode==='off')throw new TypeError('Failed to fetch');
+        const body=JSON.parse(options.body);if(body.action==='responder')net.sent.push(body);
+        const response=await fetch(origin+url,{...options,signal:undefined,headers:{...options.headers,Origin:origin,...(cookie?{Cookie:cookie}:{})}});
+        cookie=playerCookie({cookies:response.headers.getSetCookie()})||cookie;
+        if(net.mode==='lost')throw new TypeError('Failed to fetch');
+        return response;
+      }};
+    page.window=page;vm.createContext(page);vm.runInContext('{const Real=Date;Date=class extends Real{static now(){return clock()}}}let anonymousPlayer='+JSON.stringify(player),page);
+    vm.runInContext(fs.readFileSync(new URL('../dist/ascension.js',import.meta.url),'utf8'),page);
+    const app={content:node('ascension-content'),events,page,
+      async click(action){events['ascension-dialog:click']({target:{closest:()=>({hasAttribute:()=>false,dataset:{ascension:action}})}});await wait()},
+      async confirm(text){node('#ascension-answer').value=text;events['ascension-dialog:submit']({target:{id:'ascension-form'},preventDefault:nothing});await wait()},
+      type(){events['ascension-dialog:input']()}};
+    events['abrir:click']();await wait();await wait();
+    return app;
+  }
+  const held=()=>storage.has(HELD)?JSON.parse(storage.get(HELD)):null;
+  // Deja una respuesta confirmada sin red en la pregunta abierta y «cierra la app» (se abandona la página).
+  async function lose(text='respuesta común'){
+    net.mode='on';const app=await open();
+    if(/data-ascension="next"/.test(app.content.innerHTML))await app.click('next');
+    else if(/data-ascension="start"/.test(app.content.innerHTML))await app.click('start');
+    assert.match(app.content.innerHTML,/ascension-form/);net.sent.length=0;net.mode='off';await app.confirm(text);
+    assert.equal(held()?.answer,text,'Queda en el teléfono');return app;
+  }
+  await lose();clock+=5000;net.mode='on';let app=await open();
+  assert.equal(net.sent.length,1,'Se envía sola al volver');assert.match(app.content.innerHTML,/ascension-result/);assert.equal(held(),null);
+  await open();assert.equal(net.sent.length,1,'Y no dos veces');
+
+  // El servidor la recibió, la contestación se perdió y la app se cerró: ya está puntuada, no se repite.
+  app=await open();await app.click('next');net.sent.length=0;net.mode='lost';await app.confirm('respuesta común');assert(held());
+  net.mode='on';app=await open();assert.equal(net.sent.length,1);assert.match(app.content.innerHTML,/ascension-result/);assert.equal(held(),null);
+
+  // Lo apuntado de una ronda no vale para la siguiente.
+  await lose();const old=storage.get(HELD);net.mode='on';app=await open();await app.click('next');assert.match(app.content.innerHTML,/ascension-form/);
+  storage.set(HELD,old);net.sent.length=0;app=await open();assert.equal(net.sent.length,0,'Otra ronda: no se envía');assert.equal(held(),null);
+
+  // Fuera de plazo: no se envía, se dice que no llegó y se borra.
+  await lose();clock+=60000;net.mode='on';app=await open();
+  assert.equal(net.sent.length,0);assert.match(app.content.innerHTML,/no llegó a tiempo/);assert.equal(held(),null);
+
+  // Cambiar lo escrito o pasar la pregunta la borran.
+  app=await lose();app.type();assert.equal(held(),null);net.mode='on';await open();assert.equal(net.sent.length,0,'Cambiada: ya no se envía');
+  app=await lose();net.mode='on';net.sent.length=0;await app.click('pass');assert.equal(held(),null);assert.deepEqual(net.sent.map(one=>one.answer),['']);
+
+  // Rechazada por el servidor: fuera. Y la de otro jugador, o al cerrar sesión, ni se envía ni se guarda.
+  app=await open();await app.click('next');net.sent.length=0;await app.confirm('esto no está en ninguna lista');assert.equal(net.sent.length,1);assert.equal(held(),null);
+  await lose();net.mode='on';net.sent.length=0;await open('jugador-2');assert.equal(net.sent.length,0,'De otro jugador: no se envía');assert.equal(held(),null);
+  app=await lose();vm.runInContext("anonymousPlayer='jugador-3'",app.page);app.events['document:faraday:cuenta']({detail:{account:null}});await wait();
+  assert.equal(held(),null,'Al salir de la cuenta se borra');
+  await stop();fs.rmSync(directory,{recursive:true,force:true});
 }
 
 console.log('Ascensión HTTP: cookies, cuenta, origen, persistencia, puntos servidor y contrato Supabase correctos');

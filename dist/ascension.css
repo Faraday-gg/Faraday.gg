@@ -79,7 +79,7 @@
 }
 .ascension-altitude span{font-size:11px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:#ebd5b0}
 .ascension-altitude p{margin:0;font:750 clamp(27px,4.65vw,59px)/.96 var(--num,var(--display,sans-serif));letter-spacing:-.055em;font-variant-numeric:tabular-nums}
-.ascension-altitude small{font-size:.42em;letter-spacing:0;font-weight:650}
+.ascension-altitude small{font-size:max(11px,.42em);letter-spacing:0;font-weight:650}
 .ascension-wardrobe{
   display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 10px;
   border:0;border-radius:8px;background:#111f34c2;
@@ -123,7 +123,13 @@
 .ascension-fine{margin:14px 0 0;font-size:12px;line-height:1.55;color:var(--as-muted)}
 .ascension-fine a{color:inherit}
 .ascension-card summary{cursor:pointer;font-weight:650;line-height:1.45}
+/* Desplegables de 44 px: el aire de alrededor pasa a ser zona de toque. */
+.ascension-card details{margin-block:0}
+.ascension-card .ascension-log{margin-block:4px 6px}
+.ascension-card summary{padding-block:14px}
 .ascension-card details p{margin:8px 0 0}
+.ascension-card details>p{margin:0}
+.ascension-card details>ul{margin-top:0}
 .ascension-card details[open] summary{color:var(--as-ink)}
 
 .ascension-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:19px}
@@ -167,7 +173,7 @@
 .ascension-skip{min-height:44px}
 .ascension-question-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px}
 .ascension-question-footer p{margin:0;color:var(--as-muted);font-size:11px}
-.ascension-alert{color:#ffceb8;font-size:13px;line-height:1.45;margin-top:12px}
+.ascension-alert{color:#ffceb8;font-size:13px;line-height:1.45;margin-top:12px;scroll-margin-bottom:10px}
 .ascension-alert:empty,.ascension-flight-controls[hidden],.ascension-flight-action[hidden]{display:none}
 .ascension-loading{padding:24px 0;color:var(--as-soft)}
 .ascension-sr{
@@ -190,10 +196,12 @@
 .ascension-result .ascension-corrected{margin:5px 0;color:var(--as-muted);font-size:12px}
 .ascension-flight-action{min-height:44px;text-align:right}
 .ascension-result-details{
-  margin-top:14px;padding-top:11px;border-top:1px solid var(--as-line);
+  margin-top:14px;border-top:1px solid var(--as-line);
   color:var(--as-muted);font-size:12px;
 }
-.ascension-result-details details+details{margin-top:8px}
+/* Los nombres del banco van en minúscula («occitano»): aquí encabezan línea. */
+.ascension-result>h3::first-letter,.ascension-result-details li::first-letter,.ascension-log li>span::first-letter{text-transform:uppercase}
+.ascension-log li>span{display:inline-block}
 .ascension-result-details ul{margin:7px 0 0;padding-left:17px}
 .ascension-result-details a,.ascension-log a{color:var(--as-accent)}
 
@@ -224,9 +232,9 @@
 .ascension-chart-dot{fill:#ffb78f}
 .ascension-chart-label,.ascension-chart-own{font:13px var(--font);fill:#dbe4ec}
 .ascension-chart-own{fill:#ffb78f;font-weight:700}
-.ascension-distribution figcaption{display:flex;gap:4px 16px;flex-wrap:wrap;margin-top:4px;color:var(--as-muted);font-size:10px}
+.ascension-distribution figcaption{display:flex;gap:4px 16px;flex-wrap:wrap;margin-top:4px;color:var(--as-muted);font-size:11px}
 .ascension-chart-key::before{content:'';display:inline-block;vertical-align:middle;width:15px;border-top:2px solid #b2c9e8;margin-right:5px}
-.ascension-rank .ascension-chart-note{font-size:10px;margin-top:7px}
+.ascension-rank .ascension-chart-note{font-size:11px;margin-top:7px}
 
 @media(max-width:760px){
   .ascension-header{min-height:58px;padding:7px 14px}
@@ -235,11 +243,12 @@
   .ascension-expedition{position:relative;top:0;width:100%;min-height:clamp(142px,25svh,233px);justify-content:space-between;gap:8px}
   .ascension-altitude{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 10px;padding:7px 9px;border-radius:10px}
   .ascension-altitude p{font-size:24px}
-  .ascension-altitude span{font-size:9px}
-  .ascension-wardrobe{min-height:36px}
+  .ascension-altitude span{font-size:11px}
+  .ascension-wardrobe{position:relative;min-height:36px}
+  .ascension-wardrobe::after{content:'';position:absolute;inset:-4px 0}
   .ascension-play{max-width:500px;margin:auto;padding:18px 16px;border-radius:19px}
   .ascension-roundline{gap:6px;margin-bottom:14px}
-  .ascension-mode-line{font-size:10px}
+  .ascension-mode-line{font-size:11px}
   .ascension-card h3{margin-bottom:10px}
   .ascension-lead{margin-bottom:13px;font-size:14px}
   .ascension-clock{margin-bottom:9px}

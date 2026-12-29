@@ -47,9 +47,12 @@ const order=(player,price,edition=first.id)=>post({action:'ordenar',edition,pric
 const sellNow=(player,serial,edition=first.id)=>post({action:'vender-ya',edition,serial},player),wish=(player,edition,on)=>post({action:'desear',edition,on},player);
 const stat=async player=>(await board(player)).stats.editions[0];
 try{
-  const luis=randomUUID(),ana=randomUUID(),eva=randomUUID(),novato=randomUUID(),everyone=[luis,ana,eva,novato];
-  // Luis y Ana tienen nivel 10 y la edición (números 1 y 2). Eva tiene nivel 10 y saldo. El novato tiene saldo y una unidad (la 3), pero nivel 9.
-  for(const [player,xp,coins] of [[luis,4500,first.price],[ana,4500,first.price],[eva,4500,5000],[novato,3600,3000]])await post({action:'guardar',state:{v:1,xp},delta:coins},player);
+  const luis=randomUUID(),ana=randomUUID(),eva=randomUUID(),novato=randomUUID(),verde=randomUUID(),everyone=[luis,ana,eva,novato];
+  // Luis y Ana tienen nivel 10 y la edición (números 1 y 2). Eva tiene nivel 10 y saldo. El novato, nivel 10, saldo y una unidad (la 3). El verde, nivel 9.
+  // Las cuentas son de hace una semana: para ofrecer hacen falta 7 días (decisión 0157).
+  clock-=7*86400000;
+  for(const [player,xp,coins] of [[luis,4500,first.price],[ana,4500,first.price],[eva,4500,5000],[novato,4500,3000],[verde,3600,3000]])await post({action:'guardar',state:{v:1,xp},delta:coins},player);
+  clock+=7*86400000;
   for(const player of [luis,ana])assert.equal((await post({action:'comprar-edicion',edition:first.id},player)).status,200);
   await store.community.addCollectible(first.id,3,hashOf(novato));
   const total=async()=>(await Promise.all(everyone.map(coinsOf))).reduce((sum,coins)=>sum+coins,0);
@@ -72,9 +75,11 @@ try{
 
   // Vender ya: con correo comprobado, nivel 10 y una unidad propia sin anunciar. Va a la orden más alta.
   assert.equal((await sellNow(null,1)).status,401);for(const [serial,edition] of [[0,first.id],[1,'no-existe'],['1',first.id]])assert.equal((await sellNow(luis,serial,edition)).status,400);
-  assert.equal((await sellNow('sin-correo:'+luis,1)).data.code,'cuenta');assert.equal((await sellNow(novato,3)).data.code,'nivel');
+  assert.equal((await sellNow('sin-correo:'+luis,1)).data.code,'cuenta');assert.equal((await sellNow(verde,3)).data.code,'nivel');
   assert.equal((await sellNow(luis,2)).data.code,'no-tuya');
-  let before=await total();r=await sellNow(luis,1);
+  // Quien acepta una oferta que ya no es la más alta (la había leído antes de cambiar) no vende: la revisa.
+  r=await post({action:'vender-ya',edition:first.id,serial:1,price:1500},luis);assert.deepEqual([r.status,r.data.code],[409,'cambio']);assert.equal((await units(luis)).length,1);
+  let before=await total();r=await post({action:'vender-ya',edition:first.id,serial:1,price:1200},luis);
   assert.deepEqual(r.data,{coins:1080,edition:first.id,serial:1,price:1200,fee:120});
   assert.equal(await total(),before+1080,'Lo retenido pasa al vendedor, menos la comisión');assert.deepEqual(await lastMove(luis),['mercado-venta',1080,'orden-4']);
   assert.deepEqual(await units(luis),[]);assert.deepEqual(await units(novato),[{edition:first.id,serial:1},{edition:first.id,serial:3}]);
@@ -98,7 +103,7 @@ try{
   assert.equal((await cancel(eva,2)).data.code,'cerrado');assert.equal((await cancel(novato,4)).data.code,'cerrado','Una orden cumplida no se cancela');
 
   // Una orden por encima de un anuncio compra al momento, al precio del anuncio más barato, y no deja orden.
-  assert.equal((await post({action:'vender',edition:first.id,serial:1,buyNow:700},novato)).data.code,'nivel');
+  assert.equal((await post({action:'vender',edition:first.id,serial:1,buyNow:700},verde)).data.code,'nivel');
   await store.community.marketList(hashOf(novato),first.id,1,{buyNow:700},null,clock);await store.community.marketList(hashOf(novato),first.id,3,{buyNow:650},null,clock);
   before=await coinsOf(eva);r=await order(eva,900);
   assert.deepEqual(r.data,{coins:before-650,bought:true,edition:first.id,serial:3,price:650,total:first.total});assert.deepEqual((await board(eva)).orders,[]);

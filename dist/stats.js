@@ -81,34 +81,35 @@
   }
 
   // Lo que se pinta. `data` = las cifras del resto del progreso que también se enseñan (retos, racha, «Casi casi»…).
-  const percent=(part,all)=>all?`${number(part/all*100)} %`:'—';
+  const percent=(part,all)=>all?`${number(part/all*100)}\u00a0%`:'—';
   const tile=(value,label,strong=false)=>`<li${strong?' class="is-strong"':''}><b>${value}</b><span>${label}</span></li>`;
   const card=(id,name,note,tiles,extra='')=>`<article class="stats-card" data-stats="${id}"><h4>${name}<small>${note}</small></h4><ul class="stats-grid">${tiles.join('')}</ul>${extra}</article>`;
+  const counted=(value,one,more,strong)=>tile(number(value),value===1?one:more,strong); // en singular cuando es uno
   function render(plays,data={}){
     const n=key=>whole(data[key]),asc=plays.ascension,traza=plays.traza,archivo=plays.archivo,versus=compare(asc.total);
     const duels=DUELS.reduce((sum,mode)=>({played:sum.played+plays[mode].played,won:sum.won+plays[mode].won,draw:sum.draw+plays[mode].draw,lost:sum.lost+plays[mode].lost}),freshDuel());
-    const line=(mode,name)=>plays[mode].played?`<li><span>${name}</span><b>${number(plays[mode].won)} de ${number(plays[mode].played)} ganados</b></li>`:'';
+    const line=(mode,name)=>plays[mode].played?`<li><span>${name}</span><b>${number(plays[mode].won)} de ${number(plays[mode].played)} ${plays[mode].played===1?'ganado':'ganados'}</b></li>`:'';
     const modes=line('duel','Partida rápida y amigos')+line('ranked','Clasificatorias')+line('duel3','Duelo a tres');
     const games=n('days')+duels.played+asc.played+traza.played+archivo.played;
     return `<div class="stats-tab"><h3 class="mission-title">Tus estadísticas <small>${number(games)} ${games===1?'partida':'partidas'} en total</small></h3>
 ${card('reto','Reto del día','Estimaciones diarias y archivo',[
-  tile(number(n('days')),'retos completados',true),tile(number(Math.max(plays.answers,n('days')*3)),'respuestas'),
+  counted(n('days'),'reto completado','retos completados',true),counted(Math.max(plays.answers,n('days')*3),'respuesta','respuestas'),
   tile(number(n('casi')),'«Casi casi»',true),tile(number(n('near')),'a menos de 2×'),
-  tile(number(n('round')),'retos redondos'),tile(number(n('streak')),'mejor racha de días')],
+  counted(n('round'),'reto redondo','retos redondos'),tile(number(n('streak')),'mejor racha de días')],
   '<p class="stats-note">«Casi casi» es clavarla a menos de 1,1×. Un reto redondo queda por debajo de 1,5× de media.</p>')}
 ${card('duelos','Duelos','Contra otras personas',[
-  tile(number(duels.played),'duelos jugados',true),tile(number(duels.won),'ganados',true),
-  tile(percent(duels.won,duels.played),'de victorias'),tile(number(duels.draw),'empatados'),
-  tile(number(duels.lost),'perdidos'),tile(number(n('duelStreak')),'mejor racha')],
+  counted(duels.played,'duelo jugado','duelos jugados',true),counted(duels.won,'ganado','ganados',true),
+  tile(percent(duels.won,duels.played),'de victorias'),counted(duels.draw,'empatado','empatados'),
+  counted(duels.lost,'perdido','perdidos'),tile(number(n('duelStreak')),'mejor racha')],
   (modes?`<ul class="stats-lines">${modes}</ul>`:'')+'<p class="stats-note">No cuentan las prácticas con el bot ni los duelos abandonados.</p>')}
 ${card('ascension','Ascensión','Siete preguntas por partida',[
   tile(number(asc.played),asc.played===1?'ascensión':'ascensiones',true),tile(distance(asc.total),'ascendidos',true),
-  tile(distance(asc.best),'mejor ascensión'),tile(number(asc.top),'respuestas de cumbre')],
+  tile(distance(asc.best),'mejor ascensión'),counted(asc.top,'respuesta de cumbre','respuestas de cumbre')],
   `<p class="stats-compare"><span aria-hidden="true">↑</span><span><b>${asc.total?`Has ascendido ${distance(asc.total)}.`:'Aún no has subido nada.'}</b> ${versus.text}${versus.goal?` <small>${versus.goal}</small>`:''}</span></p>`)}
 ${card('traza','Traza','Dibuja cómo siguió la gráfica',[
-  tile(number(traza.played),traza.played===1?'partida':'partidas',true),tile(number(traza.total),'puntos'),tile(number(traza.best),'mejor partida')])}
+  tile(number(traza.played),traza.played===1?'partida':'partidas',true),counted(traza.total,'punto','puntos'),tile(number(traza.best),'mejor partida')])}
 ${card('archivo','Archivo Vivo','¿De qué año es la foto?',[
-  tile(number(archivo.played),archivo.played===1?'partida':'partidas',true),tile(number(archivo.total),'puntos'),tile(number(archivo.best),'mejor partida')])}
+  tile(number(archivo.played),archivo.played===1?'partida':'partidas',true),counted(archivo.total,'punto','puntos'),tile(number(archivo.best),'mejor partida')])}
 <p class="stats-note">Ascensión, Traza, Archivo Vivo y el desglose de duelos se cuentan desde que existe este apartado.</p></div>`;
   }
   window.Stats={normalize,tally,duel,compare,distance,render,PLACES};

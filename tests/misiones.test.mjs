@@ -34,7 +34,7 @@ for(const [id,mission] of Object.entries(MISSIONS))assert.match(progressJs,new R
   assert.equal(mondayOf('2026-11-15'),'2026-11-09');assert.equal(mondayOf('2026-11-16'),'2026-11-16');
 }
 // La experiencia del duelo es la de dist/duel.js.
-for(const text of ["parts.push(['Victoria',100])","parts.push(['Primera victoria del día',50])","Math.min(50,(stats.streak-1)*10)","parts.push(['Empate',60])","parts.push(['Duelo completado',40])","rounds*10","DAILY_FULL=3,CAPPED_FACTOR=.25,BOT_FACTOR=.5"])assert.ok(duelJs.includes(text),'dist/duel.js ha cambiado: '+text);
+for(const text of ["parts.push(['Victoria',100])","parts.push(['Primera victoria del día',50])","Math.min(50,(streak-1)*10)","parts.push(['Empate',60])","parts.push(['Duelo completado',40])","rounds*10","DAILY_FULL=3,CAPPED_FACTOR=.25,BOT_FACTOR=.5"])assert.ok(duelJs.includes(text),'dist/duel.js ha cambiado: '+text);
 assert.deepEqual(XP.duel,{win:100,firstWin:50,streakStep:10,streakMax:50,draw:60,loss:40,round:10,full:3,capped:.25,bot:.5});
 assert.ok(!REASONS.includes('misiones')&&!REASONS.includes('nivel'));
 
