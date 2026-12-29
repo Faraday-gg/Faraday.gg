@@ -17,9 +17,9 @@ export const WEB='https://faraday-gg-two.vercel.app';
 const CDN='https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js',VENDOR='vendor/three.module.min.js';
 // Lo que en la app no existe no viaja dentro de ella (Apple no admite funciones ocultas, directriz 2.3.1).
 export const FUERA=['ads.js','side-ads.js','side-ads.css','plus-page.js','plus-page.css','plus-offers.css','bets.js','bets-rules.js','bets.css','voice.js','voice.css','casino.css',
-  'casino.js','casino-rules.js','casino-chat.js','casino-friends.js','casino-slots.js','casino-sound.js','casino-tables.js','casino-world.js'];
-// Solo existen en la app: la web no los pide nunca y aquí tienen un sitio fijo.
-export const PROPIOS=['app-ios.js','app-ios-pantallas.js','app-ios.css'];
+  'casino.js','casino-rules.js','casino-chat.js','casino-friends.js','casino-slots.js','casino-sound.js','casino-tables.js','casino-world.js','sw.js'];
+// Solo existen en la app: la web no los pide nunca y aquí tienen un sitio fijo. Los de COMPARTIDOS puede pedirlos también la web.
+export const PROPIOS=['app-ios.js','app-ios-pantallas.js','app-ios.css','avisos.js','avisos.css'],COMPARTIDOS=['avisos.js','avisos.css'];
 // De assets/ solo viajan las fotos y escenas de Archivo Vivo (10 MB). Las de las preguntas las da la API (app-ios.js).
 const IMAGENES=/^assets\/archivo-vivo(\/|$)/;
 
@@ -64,6 +64,7 @@ export function sinSoloWeb(html,donde){
 }
 export function transformarIndex(html){
   html=sinSoloWeb(html.replace(/\r\n/g,'\n'),'index.html');
+  html=html.replace(new RegExp(`^ *<(?:script|link)[^\\n]*"(?:${COMPARTIDOS.map(escapar).join('|')})"[^\\n]*\\n`,'gm'),'');
   for(const uno of PROPIOS)if(html.includes(`"${uno}"`))parar(`index.html: la web no debe cargar ${uno}, que es solo de la app`);
   for(const nombre of FUERA.filter(uno=>html.includes(`"${uno}"`)))html=quitar(html,new RegExp(`^ *<(?:script|link)[^\\n]*"${escapar(nombre)}"[^\\n]*\\n`,'gm'),'index.html');
   html=quitar(html,/ *<button class="portal-mode mode-casino"[\s\S]*?<\/button>\n/g,'index.html');
@@ -80,7 +81,7 @@ export function transformarIndex(html){
   // app-ios.js va el primero, antes que cualquier otro script, y sin «defer»: envuelve fetch antes de que nadie lo use.
   html=cambiar(html,'<meta charset="utf-8">','<meta charset="utf-8">\n  <script src="app-ios.js"></script>','index.html');
   // app-ios-pantallas.js va el último: con «defer», corre cuando ya lo han hecho todos los demás.
-  html=cambiar(html,'</head>','  <script src="app-ios-pantallas.js" defer></script>\n</head>','index.html');
+  html=cambiar(html,'</head>','  <link rel="stylesheet" href="avisos.css">\n  <script src="avisos.js" defer></script>\n  <script src="app-ios-pantallas.js" defer></script>\n</head>','index.html');
   return cabecera(html,'index.html','');
 }
 // La pantalla llega hasta los bordes (viewport-fit=cover) y no se amplía sola al tocar un campo de letra pequeña.

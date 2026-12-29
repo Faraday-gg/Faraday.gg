@@ -25,6 +25,7 @@ days (1) ──< questions (3 por día) ──< answers (1 por pregunta y jugado
 | `public.referral_codes`, `public.referrals` | `runtime/referidos.json` del servidor local | Circuito de amigos (referidos): el código de cada jugador y quién invitó a quién, con los premios ya cobrados. |
 | `public.ranks` | `runtime/rangos.json` del servidor local | Clasificatorias de los duelos: valoración, partidas y colchón de cada jugador. |
 | `public.reports`, `public.player_blocks`, `public.sanctions`, `public.sanction_marks` | `runtime/moderacion.json` del servidor local | Denuncias, bloqueos entre jugadores, quién no puede escribir y huellas de cuentas sancionadas que se borraron. |
+| `public.avisos_preferencias`, `public.avisos_aparatos`, `public.avisos_enviados` | `runtime/avisos.json` del servidor local | Avisos push: qué ha encendido cada jugador, en qué aparatos y cuántos ha recibido. Migración **pendiente de aplicar**. |
 
 ### Qué está en Supabase y qué no
 
@@ -555,6 +556,22 @@ Para levantar una sanción antes de tiempo hay que borrar la fila de `sanctions`
 
 Sin la migración, denunciar y bloquear responden 503, nadie aparece bloqueado y el servidor vuelve a probar a los 5 minutos.
 
+### Avisos push (migración `20261230130000_avisos`, pendiente de aplicar)
+
+Los tres avisos de amigos y duelos ([docs/avisos.md](avisos.md)). Con RLS y sin permisos públicos, como las demás.
+
+| Tabla | Clave | Qué guarda |
+| --- | --- | --- |
+| `avisos_preferencias` | `scope`, `player_hash` | `duelo`, `amistad` y `superado`: la fecha en que se encendió cada uno, o nulo. `texto`: versión de lo que leyó. `amistad_espera`: tiene solicitudes por avisar. |
+| `avisos_aparatos` | `id` (SHA-256 del destino) | A dónde se manda (`tipo`, `destino`, `p256dh`, `auth`), su `zona` horaria y cuándo se usó (`visto`). Un aparato es de un solo jugador. Se borra con sus preferencias (cascade) o a los 90 días sin uso. |
+| `avisos_enviados` | `id` | Tipo y día de cada envío, para los topes, 30 días. Sin texto ni nombres. |
+
+- `aviso_reservar(...)` apunta un aviso si cabe en los topes y no se ha mandado ya, con un cerrojo por jugador. Devuelve su número o nulo.
+- La tarea `enviar-avisos` de `pg_cron` llama cada 15 minutos a `/api/avisos-enviar` con el secreto `cron_secret` de Vault, solo si hay algún aparato apuntado.
+- La migración vuelve a crear `account_erase` con el borrado de estas tablas.
+
+Sin la migración no hay avisos, el juego sigue igual y el servidor vuelve a mirar a los 5 minutos.
+
 ## Funciones
 
 ### `public.report_add(...)` y `public.report_resolve(p_report, p_action, p_days)`
@@ -624,6 +641,7 @@ Las usa `lib/stores.mjs`. Se configuran en el proyecto `faraday-gg` de Vercel, e
 | `SUPABASE_URL` | `https://umiqvlccxxafvafroxii.supabase.co` |
 | `SUPABASE_SECRET_KEY` | Clave secreta del servidor (panel → Project Settings → API Keys). Solo en el servidor. |
 | `OPENAI_API_KEY`, `OPENAI_MODEL`, `CRON_SECRET` | Generación diaria con OpenAI, solo en Production (ver arriba). |
+| `PUSH_VAPID_*`, `APNS_*` | Avisos push, solo en Production. Sin ellas están apagados (ver [avisos.md](avisos.md)). |
 | `REVIEW_EMAIL`, `REVIEW_CODE`, `REVIEW_PASSWORD`, `MODERATION_WEBHOOK_URL` | Opcionales, de la app de iPhone y las denuncias (ver [ARQUITECTURA.md](../ARQUITECTURA.md#aplicación-de-iphone)). |
 
 ## Cómo se cambia el esquema
@@ -671,6 +689,7 @@ Las usa `lib/stores.mjs`. Se configuran en el proyecto `faraday-gg` de Vercel, e
 | `20261230100000` | [moderacion](../supabase/migrations/20261230100000_moderacion.sql) | Crea `reports`, `player_blocks`, `sanctions` y `sanction_marks` y las funciones `report_add`, `report_resolve`, `sanction_mark_keep` y `sanction_mark_apply`, con RLS y sin permisos públicos. | 2026-12-29, por Luis desde el editor SQL |
 | `20261230110000` | [borrar_cuenta](../supabase/migrations/20261230110000_borrar_cuenta.sql) | Crea `account_erase`, que borra los datos de un jugador, y `player_taken`, que dice si un jugador ya tiene cuenta. No borra nada al aplicarla. | 2026-12-29, por Luis desde el editor SQL |
 | `20261230120000` | [guardado_con_version](../supabase/migrations/20261230120000_guardado_con_version.sql) | Vuelve a crear `progress_save` (siete parámetros) para que no pise un progreso guardado con otra versión. No toca datos. | 2026-12-29, por Luis desde el editor SQL |
+| `20261230130000` | [avisos](../supabase/migrations/20261230130000_avisos.sql) | Crea `avisos_preferencias`, `avisos_aparatos`, `avisos_enviados` y `aviso_reservar`, vuelve a crear `account_erase` para que los borre y programa la tarea `enviar-avisos`. No borra nada al aplicarla. | **Pendiente**: aplicar con confirmación del responsable. Hasta entonces no hay avisos push |
 
 ## Pendiente
 

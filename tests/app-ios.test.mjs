@@ -10,7 +10,7 @@ import {conLetra} from '../scripts/ios/simulador/letra.mjs';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
-import {FUERA,PROPIOS,WEB,preparar,servidorDeLaApi,sinSoloWeb,transformarIndex,transformarJs} from '../scripts/ios/preparar-web.mjs';
+import {COMPARTIDOS,FUERA,PROPIOS,WEB,preparar,servidorDeLaApi,sinSoloWeb,transformarIndex,transformarJs} from '../scripts/ios/preparar-web.mjs';
 import {PERMITIDAS,cadenas,revisarArmario,revisarArchivo,revisarTextos,visibleDe} from '../scripts/ios/textos.mjs';
 import {crearTelefono,leerCookie,próxima} from '../scripts/ios/simulador/telefono.mjs';
 import {conDedo,conZonas} from '../scripts/ios/simulador.mjs';
@@ -42,8 +42,8 @@ try{
   assert.ok(orden.indexOf('daily-content.js')>0);assert.match(leer('daily-content.js'),/^window\.DAILY_CALENDAR=FaradayCalendario\(null\)/);
   assert.match(portada,/viewport-fit=cover/);assert.doesNotMatch(portada,/github\.com|data-privacy-choices|mode-casino|class="casino|\/api\/auth\/google/);
   assert.match(portada,/legal\/privacidad\.html/,'Apple pide la política de privacidad dentro de la app');
-  for(const uno of PROPIOS)assert.ok(!web.includes(uno),`La web no carga ${uno}`);
-  assert.deepEqual(orden.filter(uno=>!PROPIOS.includes(uno)),guiones(web).filter(uno=>!FUERA.includes(uno)),'Los demás guiones, en el orden de la web');
+  for(const uno of PROPIOS)if(!COMPARTIDOS.includes(uno))assert.ok(!web.includes(uno),`La web no carga ${uno}`);
+  assert.deepEqual(orden.filter(uno=>!PROPIOS.includes(uno)),guiones(web).filter(uno=>!FUERA.includes(uno)&&!PROPIOS.includes(uno)),'Los demás guiones, en el orden de la web');
   for(const uno of viajan.filter(uno=>/^legal\/.*\.html$/.test(uno)))assert.match(leer(uno),/href="\.\.\/app-ios\.css"/);
 
   // ---------- Los programas ----------
@@ -182,17 +182,22 @@ try{
   assert.equal(await uno.app.compartir({texto:'cerrar'}),false);assert.equal(await uno.app.compartir({titulo:'Faraday',texto:'¿Me ganas?',url:'/?de=ABC'}),true);
   assert.deepEqual({...uno.llamadas.findLast(([qué])=>qué==='Share.share')[1]},{title:'Faraday',text:'¿Me ganas?',url:WEB+'/?de=ABC'});await assert.rejects(uno.página.navigator.share({text:'cerrar'}),{name:'AbortError'});
   for(const [tipo,qué] of [['suave',{style:'LIGHT'}],['fuerte',{style:'HEAVY'}],['bien',{type:'SUCCESS'}],['mal',{type:'ERROR'}]]){uno.app.vibrar(tipo);assert.deepEqual({...uno.llamadas.at(-1)[1]},qué)}
-  const {recordatorio}=uno.app;assert.equal((await recordatorio.estado()).puesto,false);assert.equal(await recordatorio.poner({hora:9,minuto:30}),true);const puesto=await recordatorio.estado();assert.deepEqual([puesto.puesto,puesto.hora,puesto.minuto,puesto.permiso],[true,9,30,'granted']);
-  assert.equal(await recordatorio.poner({hora:25,minuto:0}),false);assert.equal(await recordatorio.quitar(),true);
-  const quitado=await recordatorio.estado();assert.deepEqual([quitado.puesto,quitado.hora,quitado.minuto],[false,9,30],'Quitarlo no olvida la hora elegida');assert.equal(await recordatorio.poner(),true);assert.equal((await recordatorio.estado()).hora,9);
-  assert.deepEqual((({hora,minuto})=>[hora,minuto])(await abrir().app.recordatorio.estado()),[20,0]);
-  const negado=abrir({permiso:'denied'});assert.equal(await negado.app.recordatorio.poner({hora:9,minuto:0}),false);assert.equal(negado.avisos.length,0);
+  // Los avisos son de avisos.js (tests/avisos.test.mjs): aquí, que borrar la cuenta los quite y qué pasa al tocar uno.
+  let olvidado=0;uno.página.Avisos={olvidar(){olvidado++;return true}};assert.equal(await uno.app.recordatorio.quitar(),true);assert.equal(olvidado,1);assert.equal(await abrir().app.recordatorio.quitar(),undefined);
+  const tocar=(uno,tipo)=>uno.emitir('LocalNotifications.localNotificationActionPerformed',{notification:{extra:{tipo}}}),idos=[],libre=abrir();libre.página.Avisos={ir:tipo=>idos.push(tipo)};
+  tocar(libre,'liga');assert.deepEqual([idos,libre.visitas],[['liga'],[]],'En la portada se abre sin recargar');
+  const otraPantalla=abrir({hay:{'body.modal-open':{}}});otraPantalla.página.Avisos={};tocar(otraPantalla,'premio');assert.deepEqual(otraPantalla.visitas,['/?aviso=premio']);
+  const jugando={'#game-shell':{},'.round-timer':{},'body.modal-open':{}},ocupado=abrir({hay:jugando});ocupado.página.Avisos={};ocupado.página.document.dispatchEvent({type:'DOMContentLoaded'});
+  tocar(ocupado,'reto');assert.deepEqual([ocupado.visitas,ocupado.dichos],[[],[]],'Ya está jugando');tocar(ocupado,'liga');assert.deepEqual(ocupado.visitas,[]);
+  delete jugando['.round-timer'];delete jugando['#game-shell'];ocupado.cambia();assert.deepEqual(ocupado.visitas,['/?aviso=liga'],'Espera a que acabe la partida');
+  const cerrada=abrir(),direcciones=[];cerrada.página.history={replaceState:(a,b,url)=>direcciones.push(url)};tocar(cerrada,'ascension');assert.deepEqual([direcciones,cerrada.visitas],[['/?aviso=ascension'],[]],'Si el aviso abre la app, no se carga dos veces');
 
   // ---------- El simulador (scripts/ios/simulador.mjs) ----------
   assert.equal(conZonas('a{top:env(safe-area-inset-top,0px);bottom:calc(8px + env( safe-area-inset-bottom ))}'),'a{top:var(--simulador-top,0px);bottom:calc(8px + var(--simulador-bottom,0px))}');
   assert.equal(conDedo('@media (hover: hover) and (min-width:700px){a:hover{color:red}}'),'@media (min-width:99999px) and (min-width:700px){a:hover{color:red}}');
   assert.deepEqual(leerCookie('faraday_sesion=a=b; Path=/; Max-Age=60; HttpOnly',1000),{nombre:'faraday_sesion',valor:'a=b',ruta:'/',caduca:61000});
   const martes=new Date(2026,11,29,21);assert.equal(próxima({on:{weekday:3,hour:20,minute:0}},martes).getDate(),5);assert.equal(próxima({on:{weekday:4,hour:8,minute:30}},martes).getDate(),30);
+  assert.equal(próxima({on:{year:2027,month:1,day:12,hour:20,minute:15}},martes).getTime(),new Date(2027,0,12,20,15).getTime());assert.equal(próxima({on:{year:2026,month:12,day:29,hour:20,minute:0}},martes),null,'Con su fecha, suena una vez');
   const servidor=http.createServer((req,res)=>{res.writeHead(200,{'Content-Type':'application/json','Set-Cookie':'sesion=1; Path=/; Max-Age=60; HttpOnly'});res.end(JSON.stringify({z:1,a:req.headers.cookie||'',origen:req.headers.origin||''}))});
   await new Promise(listo=>servidor.listen(0,'127.0.0.1',listo));
   try{
