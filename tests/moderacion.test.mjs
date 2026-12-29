@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {createApi} from '../lib/api.mjs';
 import {fileStore} from '../lib/stores.mjs';
-import {MODERATION,missing,webhookNotice} from '../lib/moderacion.mjs';
+import {MODERATION,createModeration,missing,webhookNotice} from '../lib/moderacion.mjs';
 import {supabaseModeration} from '../lib/moderacion-store.mjs';
 import {filterWords,filterName} from '../lib/palabras.mjs';
 import {communityDay} from '../lib/comunidad.mjs';
@@ -69,6 +69,15 @@ try{
     await store.moderation.setSanction(hash(uuids.Ana),clock+3*86400000);wait(MODERATION.cacheMs+1);await good('Ana','lobby',{action:'pulso'});
     const stop=await call('Ana','lobby',{action:'chat',text:'hola'});assert.equal(stop.status,403);assert.equal(stop.data.code,'sancion');assert.match(stop.data.error,/hasta el 1 de enero de 2027/);
     wait(3*86400000);await good('Ana','lobby',{action:'pulso'});await good('Ana','lobby',{action:'chat',text:'ya puedo'});
+  }
+  // --- Huellas de cuentas sancionadas que se borran: a Supabase van por POST, y sin la tabla no pasa nada.
+  {
+    const sent=[],mark='a'.repeat(64),until=clock+86400000,make=reply=>supabaseModeration({endpoint:name=>'https://base.test/'+name,call:async(url,init)=>{sent.push([init.method,url,JSON.parse(init.body)]);return reply()}});
+    const real=make(()=>Response.json(new Date(until).toISOString()));await real.keepMark(mark,until,clock);assert.equal(await real.applyMark(mark,hash('x'),clock),until);
+    assert.deepEqual(sent,[['POST','https://base.test/rpc/sanction_mark_keep',{p_mark:mark,p_until:new Date(until).toISOString()}],['POST','https://base.test/rpc/sanction_mark_apply',{p_mark:mark,p_player:hash('x')}]]);
+    assert.equal(await make(()=>Response.json(null)).applyMark(mark,hash('x'),clock),null);
+    const logs=[],with_=error=>createModeration({store:make(()=>{throw Error(error)}),now:()=>clock,log:(...a)=>logs.push(a.join(' '))}),off=with_('404 PGRST202'),down=with_('500 '+mark);
+    assert.equal(await off.inherit(mark,hash('x')),true);await off.keepMark(mark,until);assert.equal(await down.inherit(mark,hash('x')),false);await assert.rejects(down.keepMark(mark,until),error=>!error.message.includes(mark));assert(!logs.join().includes(mark));
   }
   // --- Topes: por quien denuncia y por denunciado.
   {

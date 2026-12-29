@@ -7,6 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {createApi} from '../lib/api.mjs';
 import {fileStore,supabaseStore} from '../lib/stores.mjs';
+import {createAuth,plainEmail} from '../lib/auth.mjs';
 import {createStripe} from '../lib/stripe.mjs';
 
 const SITE='https://faraday.test',hash=player=>createHash('sha256').update(player).digest('hex');
@@ -146,5 +147,74 @@ try{
     assert.deepEqual((await beto.post('/api/auth/borrar',{preview:true})).data,{account:true,shared:true,coins:0,units:0,listings:0,leagues:0,friends:0,subscription:null});
     const done=await beto.post('/api/auth/borrar',{confirm:'BORRAR'});assert.equal(done.status,200);assert.deepEqual([seen,auth.removed,stripeCalls],[[true,true],['beto'],0],'No toca los datos ni la suscripción');assert.notEqual(done.data.player,same);
   }
-  console.log('OK: borrar los datos de un invitado y una cuenta (vista previa, confirmación, duelo, mercado, votos, amigos, Stripe, Apple, Auth), reintentos, migración sin aplicar, intentos de borrar lo ajeno y cuentas que comparten jugador.');
+  // 7. Borrar la cuenta no quita una sanción: vuelve con el mismo correo y sigue sin poder escribir hasta la misma fecha.
+  {
+    const DAY=86400000;let clock=Date.parse('2026-12-29T10:00:00Z');
+    const world=name=>{
+      const users=new Map(),tokens=new Map(),logs=[],fail={remove:0},reply=(status,data={})=>Response.json(data,{status});
+      const enter=user=>{const token=randomUUID();tokens.set(token,user.id);return reply(200,{access_token:token,refresh_token:'r'+token,expires_in:3600,user})};
+      const login=email=>{let user=[...users.values()].find(one=>one.email===email);if(!user){user={id:randomUUID(),email,app_metadata:{}};users.set(user.id,user)}return structuredClone(user)};
+      const auth=createAuth({url:'https://base.test',key:'clave',log:()=>{},now:()=>clock,review:{email:'revision@prueba.test',code:'12345678',password:'una-clave-larga'},fetch:async(url,init={})=>{
+        const {pathname}=new URL(url),route=pathname.replace('/auth/v1',''),data=init.body?JSON.parse(init.body):{},id=route.split('/')[3];
+        if(route==='/otp')return reply(200);
+        if(route==='/verify'||route==='/token')return enter(login(data.auth_code||data.email));
+        if(route==='/user'){const user=users.get(tokens.get(init.headers.Authorization.slice(7)));return user?reply(200,user):reply(403)}
+        if(init.method==='PUT'){const user=users.get(id);user.app_metadata={...user.app_metadata,...data.app_metadata};return reply(200,user)}
+        if(init.method==='DELETE'){if(fail.remove-->0)return reply(500);users.delete(id);return reply(200)}
+        return reply(404); // player_taken: sin su migración
+      }});
+      const store=fileStore(path.join(root,name,'answers.json')),api=createApi({store,auth,now:()=>clock,log:(...a)=>logs.push(a.join(' '))}),marks=()=>JSON.parse(fs.readFileSync(path.join(root,name,'moderacion.json'),'utf8')).marks;
+      // way: 'codigo' o 'google'. Devuelve el cliente y el jugador que le ha tocado.
+      const come=async(email,{way='codigo',player=randomUUID(),code='123456'}={})=>{
+        const me=client(api,{faraday_jugador:player});
+        if(way==='codigo')assert.equal((await me.post('/api/auth/verificar',{email,code,player})).status,200);
+        else{const response=await api.handle(new Request(SITE+'/api/auth/callback?code='+encodeURIComponent(email),{headers:{host:'faraday.test',cookie:'faraday_pkce=x; faraday_jugador='+player}}));assert.match(response.headers.get('location'),/sesion=ok/);for(const line of response.headers.getSetCookie()){const [key,value]=line.split('; ')[0].split('=');me.jar[key]=value}}
+        me.player=(await me.post('/api/jugador',{player})).data.player;await me.post('/api/lobby',{action:'pulso',name:'Ana'});return me;
+      };
+      return {store,logs,fail,users,marks,come};
+    };
+    const says=async(me,text='hola')=>{const r=await me.post('/api/lobby',{action:'chat',text});return r.status===200?'libre':r.data.code+' '+(/hasta el (.+) por/.exec(r.data.error)||[])[1]},stuck='sancion 5 de enero de 2027',bye=me=>me.post('/api/auth/borrar',{confirm:'BORRAR'});
+    const {store,logs,fail,users,marks,come}=world('huella'),until=clock+7*DAY;
+    let ana=await come('ana.perez@gmail.com');assert.equal(await says(ana),'libre');
+    // Sin sanción no se guarda nada ni se avisa de nada.
+    assert.equal((await ana.post('/api/auth/borrar',{preview:true})).data.sanction,undefined);assert.equal((await bye(ana)).status,200);assert.deepEqual(marks(),{});
+    ana=await come('ana.perez@gmail.com');assert.equal(await says(ana),'libre');
+    await store.moderation.setSanction(hash(ana.player),until);
+    assert.equal((await ana.post('/api/auth/borrar',{preview:true})).data.sanction,new Date(until).toISOString());assert.deepEqual(marks(),{},'La vista previa no guarda nada');
+    // Si no se puede guardar la huella, no se borra nada.
+    const keep=store.moderation.keepMark;store.moderation.keepMark=async mark=>{throw Error('Supabase respondió 500: '+mark)};
+    let r=await bye(ana);assert.equal(r.status,503);assert.match(r.data.error,/No se ha podido borrar ahora mismo/);assert.equal(users.size,1);assert.equal(await store.moderation.sanction(hash(ana.player)),until);
+    store.moderation.keepMark=keep;
+    // La cuenta no se cierra a la primera: mientras tanto sigue sancionada, y repetir no acorta la fecha.
+    fail.remove=1;assert.equal((await bye(ana)).status,502);assert.equal(await store.moderation.sanction(hash(ana.player)),until);
+    assert.equal((await bye(ana)).status,200);assert.equal(users.size,0);assert.deepEqual(Object.values(marks()),[until]);assert.match(Object.keys(marks())[0],/^[a-f0-9]{64}$/);
+    await store.moderation.keepMark(Object.keys(marks())[0],until-DAY,clock);assert.deepEqual(Object.values(marks()),[until]);
+    // Vuelve: el mismo correo escrito de otras formas, con Google y con un jugador anónimo que ya había jugado.
+    const guest=randomUUID();await store.community.credit(hash(guest),50,'premio','alta');
+    for(const [email,options] of [['ana.perez@gmail.com'],['Ana.Perez@Gmail.com'],['anaperez+otra@googlemail.com'],['ana.perez@gmail.com',{way:'google'}],['ana.perez@gmail.com',{player:guest}]]){
+      const back=await come(email,options);assert.equal(await says(back),stuck,email);assert.equal((await bye(back)).status,200);
+    }
+    // Dos entradas a la vez con jugadores distintos: la cuenta se queda con uno y ese lleva la sanción.
+    const both=await Promise.all([come('ana.perez@gmail.com'),come('ana.perez@gmail.com')]);for(const one of both)assert.equal(await says(one),stuck);
+    // Una sanción mayor no se acorta.
+    const other=randomUUID();await store.moderation.setSanction(hash(other),until+DAY);await bye(both[0]);await come('ana.perez@gmail.com',{player:other});assert.equal(await store.moderation.sanction(hash(other)),until+DAY);
+    // Otra persona, libre. La cuenta de revisión entra por el mismo camino.
+    assert.equal(await says(await come('beto@prueba.test')),'libre');
+    const reviewer=await come('revision@prueba.test',{code:'12345678'});await store.moderation.setSanction(hash(reviewer.player),until);await bye(reviewer);assert.equal(await says(await come('revision@prueba.test',{code:'12345678'})),stuck);
+    // Si no se puede mirar, entra igual y se mira en la siguiente visita. Nada de esto deja el correo ni la huella en los registros.
+    for(const user of [...users.values()])if(user.email.startsWith('ana'))users.delete(user.id);
+    const apply=store.moderation.applyMark;store.moderation.applyMark=async mark=>{throw Error('Supabase respondió 500: '+mark)};
+    const late=await come('ana.perez@gmail.com');assert.equal(await says(late),'libre');store.moderation.applyMark=apply;
+    assert.equal((await late.post('/api/jugador',{player:late.player})).data.player,late.player);clock+=1000;assert.equal(await says(late),stuck);
+    assert(!JSON.stringify([...users.values()]).includes('"sancion_sin_mirar":true'));
+    assert(!/ana|gmail|[a-f0-9]{64}/i.test(logs.join(' ').replaceAll('ha podido','')),logs.join(' | '));assert(!saved(path.join(root,'huella')).includes('gmail'));
+    // Caducada: vuelve libre y la huella ya no está.
+    await bye(late);clock=until+1;assert.equal(await says(await come('ana.perez@gmail.com')),'libre');assert.deepEqual(marks(),{});
+    // Sin la tabla, todo funciona como antes.
+    const bare=world('sin-huella'),gone=async()=>{throw Error('Supabase respondió 404: {"code":"PGRST202"}')};Object.assign(bare.store.moderation,{keepMark:gone,applyMark:gone});
+    const eva=await bare.come('eva@prueba.test');await bare.store.moderation.setSanction(hash(eva.player),clock+DAY);assert.equal((await bye(eva)).status,200);assert.equal(await says(await bare.come('eva@prueba.test')),'libre');
+    assert.deepEqual(['  A.B+c@GMAIL.com ','a.b+c@otro.es','+x@otro.es','','sin-arroba'].map(plainEmail),['ab@gmail.com','a.b@otro.es','+x@otro.es',null,null]);
+    const key=(key,email='a@b.es')=>createAuth({url:'https://base.test',key}).mark(email);assert.notEqual(key('una'),key('otra'),'La huella depende de la clave');assert.notEqual(key('una'),createHash('sha256').update('a@b.es').digest('hex'));
+  }
+  console.log('OK: borrar los datos de un invitado y una cuenta (vista previa, confirmación, duelo, mercado, votos, amigos, Stripe, Apple, Auth), reintentos, migración sin aplicar, intentos de borrar lo ajeno, cuentas que comparten jugador y sanciones que siguen al volver con el mismo correo.');
 }finally{fs.rmSync(root,{recursive:true,force:true})}

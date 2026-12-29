@@ -24,7 +24,7 @@ days (1) ──< questions (3 por día) ──< answers (1 por pregunta y jugado
 | `public.leagues`, `public.league_members`, `public.daily_results` | `runtime/ligas.json` del servidor local | Ligas de amigos: las ligas, sus miembros (máximo 15) y la distancia media del reto diario jugado el mismo día. |
 | `public.referral_codes`, `public.referrals` | `runtime/referidos.json` del servidor local | Circuito de amigos (referidos): el código de cada jugador y quién invitó a quién, con los premios ya cobrados. |
 | `public.ranks` | `runtime/rangos.json` del servidor local | Clasificatorias de los duelos: valoración, partidas y colchón de cada jugador. |
-| `public.reports`, `public.player_blocks`, `public.sanctions` | `runtime/moderacion.json` del servidor local | Denuncias, bloqueos entre jugadores y quién no puede escribir. **Pendiente de aplicar.** |
+| `public.reports`, `public.player_blocks`, `public.sanctions`, `public.sanction_marks` | `runtime/moderacion.json` del servidor local | Denuncias, bloqueos entre jugadores, quién no puede escribir y huellas de cuentas sancionadas que se borraron. **Pendiente de aplicar.** |
 
 ### Qué está en Supabase y qué no
 
@@ -531,13 +531,16 @@ Los retos entre amigos no necesitan columna: son mensajes de `social_contacts.me
 
 ### Denuncias, bloqueos y sanciones (migración `20261230100000_moderacion`, pendiente de aplicar)
 
-Para denunciar y bloquear ([decisión 0153](decisiones/0153-denunciar-bloquear-y-borrar-la-cuenta.md)). Los jugadores van como en todo el esquema: SHA-256 de su UUID. Las tres tablas tienen RLS y solo entra el servidor.
+Para denunciar y bloquear ([decisión 0153](decisiones/0153-denunciar-bloquear-y-borrar-la-cuenta.md)). Los jugadores van como en todo el esquema: SHA-256 de su UUID. Las cuatro tablas tienen RLS y solo entra el servidor.
 
 | Tabla | Clave | Qué guarda |
 | --- | --- | --- |
 | `reports` | `id`; única por `reporter_hash`, `kind` y `ref` | Quién denuncia a quién, qué (`kind`: `lobby`, `duelo`, `amigo`, `salon`, `apodo`, `liga` o `pregunta`; `ref` dice cuál), el motivo, una nota y una copia del apodo (`name`) y del texto (`body`) que hace el propio servidor. `account` marca las denuncias de jugadores con cuenta. `status` empieza en `abierta`. |
 | `player_blocks` | `blocker`, `blocked` | A quién ha bloqueado cada jugador. `id` es lo único que ve el navegador, para poder desbloquear. |
 | `sanctions` | `player_hash` | Quién no puede escribir en ningún chat ni proponer preguntas, y hasta cuándo (`until`). |
+| `sanction_marks` | `mark` | Huella del correo de una cuenta que se borró estando sancionada, hasta que acaba la sanción (`until`). Es un HMAC con una clave derivada de `SUPABASE_SECRET_KEY`: ni el correo ni el jugador. |
+
+Al borrar la cuenta, `sanction_mark_keep` guarda la huella; al crear otra con ese correo, `sanction_mark_apply` sanciona al jugador nuevo hasta la misma fecha. Las dos borran las caducadas. Como la huella no lleva al jugador, no hace falta en `account_erase`. Si se cambia `SUPABASE_SECRET_KEY`, las huellas guardadas dejan de valer.
 
 **Revisar las denuncias**, desde el editor SQL de Supabase:
 
@@ -547,6 +550,8 @@ select public.report_resolve(12, 'descartada');     -- no pasa nada
 select public.report_resolve(12, 'retirada');       -- borra el mensaje o la pregunta, o cambia el apodo o el nombre de la liga
 select public.report_resolve(12, 'sancionada', 7);  -- además, 7 días sin poder escribir
 ```
+
+Para levantar una sanción antes de tiempo hay que borrar la fila de `sanctions` y, si el jugador venía de una cuenta borrada, la de `sanction_marks` con la misma fecha `until`.
 
 Sin la migración, denunciar y bloquear responden 503, nadie aparece bloqueado y el servidor vuelve a probar a los 5 minutos.
 
@@ -663,7 +668,7 @@ Las usa `lib/stores.mjs`. Se configuran en el proyecto `faraday-gg` de Vercel, e
 | `20261126120000` | [lobby](../supabase/migrations/20261126120000_lobby.sql) | Crea `lobby_presence` (sin registro en el WAL) y `lobby_events` (Lobby público, con el índice único de turnos `lobby_events_slot_idx`), con RLS y sin permisos públicos. | **Pendiente**: aplicar con confirmación del responsable. Hasta entonces `/api/lobby` responde 503 |
 | `20261126120100` | [amigos_aspecto](../supabase/migrations/20261126120100_amigos_aspecto.sql) | Añade `social_profiles.look` (avatar en la lista de amigos). | **Pendiente**: aplicar con confirmación del responsable. Hasta entonces los amigos salen sin aspecto |
 | `20261201120000` | [amigos_solicitudes](../supabase/migrations/20261201120000_amigos_solicitudes.sql) | Añade `social_contacts.requested_by` (solicitudes por nombre de usuario) y el permiso de borrado para `service_role`. | 2026-12-01, por Luis desde el editor SQL |
-| `20261230100000` | [moderacion](../supabase/migrations/20261230100000_moderacion.sql) | Crea `reports`, `player_blocks` y `sanctions` y las funciones `report_add` y `report_resolve`, con RLS y sin permisos públicos. | **Pendiente**: aplicar con confirmación del responsable, antes de publicar el código. Hasta entonces denunciar y bloquear responden 503 |
+| `20261230100000` | [moderacion](../supabase/migrations/20261230100000_moderacion.sql) | Crea `reports`, `player_blocks`, `sanctions` y `sanction_marks` y las funciones `report_add`, `report_resolve`, `sanction_mark_keep` y `sanction_mark_apply`, con RLS y sin permisos públicos. | **Pendiente**: aplicar con confirmación del responsable, antes de publicar el código. Hasta entonces denunciar y bloquear responden 503 |
 | `20261230110000` | [borrar_cuenta](../supabase/migrations/20261230110000_borrar_cuenta.sql) | Crea `account_erase`, que borra los datos de un jugador, y `player_taken`, que dice si un jugador ya tiene cuenta. No borra nada al aplicarla. | **Pendiente**: aplicar después de la anterior, con confirmación del responsable. Hasta entonces borrar la cuenta responde 503 |
 | `20261230120000` | [guardado_con_version](../supabase/migrations/20261230120000_guardado_con_version.sql) | Vuelve a crear `progress_save` (siete parámetros) para que no pise un progreso guardado con otra versión. No toca datos. | **Pendiente**: aplicar con confirmación del responsable. Sin ella todo funciona, pero dos guardados que se cruzan pueden pisarse. Con ella puesta también guarda el servidor de antes, así que se puede volver atrás sin deshacerla |
 

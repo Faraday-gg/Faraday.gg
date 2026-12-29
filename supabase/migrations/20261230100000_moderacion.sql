@@ -3,6 +3,7 @@
 -- 2. player_blocks: a quién ha bloqueado cada jugador. Vale para el lobby, los duelos, los amigos (y con ellos, el Salón)
 --    y la comunidad.
 -- 3. sanctions: quién no puede escribir en los chats ni proponer preguntas, y hasta cuándo. La pone el responsable.
+-- 4. sanction_marks: huella del correo de una cuenta sancionada que se borra, para que la sanción siga si vuelve.
 -- Los jugadores van como en todo el esquema: SHA-256 de su UUID. Solo escribe el servidor.
 -- Documentación: docs/base-de-datos.md
 
@@ -49,6 +50,41 @@ create table public.sanctions (
   created_at timestamptz not null default now()
 );
 comment on table public.sanctions is 'Jugadores que no pueden escribir en ningún chat ni proponer preguntas hasta until.';
+
+-- Borrar la cuenta no quita la sanción. mark es un HMAC del correo con una clave que solo tiene el servidor (lib/auth.mjs).
+create table public.sanction_marks (
+  mark text primary key check (mark ~ '^[a-f0-9]{64}$'),
+  until timestamptz not null,
+  created_at timestamptz not null default now()
+);
+comment on table public.sanction_marks is 'Huella del correo de cada cuenta borrada mientras estaba sancionada, hasta que acaba la sanción. No guarda ni el correo ni el jugador.';
+
+-- Guarda una huella al borrar la cuenta. Repetirlo nunca acorta la fecha. De paso borra las caducadas.
+create function public.sanction_mark_keep(p_mark text, p_until timestamptz)
+returns void language plpgsql set search_path = '' as $$
+begin
+  delete from public.sanction_marks where until <= now();
+  if p_until > now() then
+    insert into public.sanction_marks as m (mark, until) values (p_mark, p_until)
+    on conflict (mark) do update set until = greatest(m.until, excluded.until);
+  end if;
+end $$;
+
+-- Al crear una cuenta: si su correo tiene huella vigente, sanciona al jugador hasta esa fecha (sin acortar otra mayor) y la
+-- devuelve; si no, null. La huella se queda hasta que caduca, por si vuelve a borrar la cuenta o entra dos veces a la vez.
+create function public.sanction_mark_apply(p_mark text, p_player text)
+returns timestamptz language plpgsql set search_path = '' as $$
+declare
+  v_until timestamptz;
+begin
+  delete from public.sanction_marks where until <= now();
+  select until into v_until from public.sanction_marks where mark = p_mark;
+  if v_until is not null then
+    insert into public.sanctions as s (player_hash, until, reason) values (p_player, v_until, 'cuenta anterior borrada')
+    on conflict (player_hash) do update set until = greatest(s.until, excluded.until);
+  end if;
+  return v_until;
+end $$;
 
 -- Apunta una denuncia. Todo va en una transacción para que los topes valgan con peticiones simultáneas.
 -- Devuelve {ok:true, id}, {ok:true, repeated:true} o {error:'tope'}. Cuando ya hay p_target_max denuncias del mismo
@@ -142,8 +178,13 @@ end $$;
 alter table public.reports enable row level security;
 alter table public.player_blocks enable row level security;
 alter table public.sanctions enable row level security;
-revoke all on table public.reports, public.player_blocks, public.sanctions from anon, authenticated;
+alter table public.sanction_marks enable row level security;
+revoke all on table public.reports, public.player_blocks, public.sanctions, public.sanction_marks from anon, authenticated;
 revoke execute on function public.report_add(text, text, text, text, text, text, text, text, boolean, integer, integer) from public, anon, authenticated;
 revoke execute on function public.report_resolve(bigint, text, integer) from public, anon, authenticated;
+revoke execute on function public.sanction_mark_keep(text, timestamptz) from public, anon, authenticated;
+revoke execute on function public.sanction_mark_apply(text, text) from public, anon, authenticated;
+grant execute on function public.sanction_mark_keep(text, timestamptz) to service_role;
+grant execute on function public.sanction_mark_apply(text, text) to service_role;
 grant execute on function public.report_add(text, text, text, text, text, text, text, text, boolean, integer, integer) to service_role;
 grant execute on function public.report_resolve(bigint, text, integer) to service_role;

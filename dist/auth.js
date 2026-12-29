@@ -91,6 +91,7 @@
   }
   // Borrar la cuenta o, sin cuenta, los datos de este jugador (lib/borrado.mjs). Primero se enseña qué se pierde: hasta
   // saberlo no hay ni lista ni botón de borrar.
+  let sanctionNote; // Solo si quien borra está sancionado: qué se guarda y hasta cuándo.
   let armed; // «Borrar para siempre» no responde hasta un segundo después de verse: hay que leer qué se pierde.
   const many=(count,one,more)=>`${count.toLocaleString('es-ES',{useGrouping:'always'})} ${count===1?one:more}`;
   async function askErase(){
@@ -100,7 +101,11 @@
     if($id('auth-step-borrar').hidden)return;
     if(!ok){retry.hidden=false;say(data.error||'No se ha podido comprobar.');return}
     // shared = otra cuenta usa este mismo progreso: se borra la cuenta y el progreso se queda con ella.
-    $id('auth-erase-kept').hidden=!!data.shared;
+    const kept=$id('auth-erase-kept');kept.hidden=!!data.shared;sanctionNote?.remove();sanctionNote=null;
+    if(data.sanction){
+      sanctionNote=document.createElement('p');sanctionNote.className='auth-lead';kept.after(sanctionNote);
+      sanctionNote.textContent=`No puedes escribir hasta el ${new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Madrid'}).format(new Date(data.sanction))}, y borrar la cuenta no lo cambia. Hasta ese día guardamos una huella de tu correo, que no deja leerlo, por si vuelves a entrar con él.`;
+    }
     const lines=data.shared?['Tu cuenta y tu correo.','El progreso no: también es de otra cuenta que entró en este dispositivo, y se queda en ella.']:[data.account?'Tu cuenta, tu correo, tu nombre y tu avatar.':'Tu nombre, tu avatar y tu progreso en este dispositivo.',
       [data.coins?many(data.coins,'faradio','faradios'):'',data.units?many(data.units,'pieza de colección','piezas de colección'):'','tu nivel, tus cofres y tus medallas'].filter(Boolean).join(', ')+'.',
       [data.friends?many(data.friends,'amistad','amistades')+' y sus mensajes':'',data.leagues?many(data.leagues,'liga','ligas'):''].filter(Boolean).join(' y ')];
