@@ -1,6 +1,6 @@
 # 0154. Qué se guarda al crear la cuenta
 
-- **Estado:** aplicada en el código, **pendiente de que Luis la confirme**; pendiente de aplicar `player_taken` (va en la migración `20261230110000_borrar_cuenta`)
+- **Estado:** aplicada. Luis la confirma el 2026-12-29
 - **Fecha:** 2026-12-29
 - **Quién:** Claude Code, por encargo de Luis (revisión de la web y la app)
 - **Cambia a:** la [0065](0065-cierre-de-la-economia-en-el-servidor.md) (lo que se acepta la primera vez), la [0063](0063-cofres-en-el-servidor.md) y la [0071](0071-fundicion.md) (piezas que no se funden)
