@@ -179,7 +179,12 @@ alter table public.reports enable row level security;
 alter table public.player_blocks enable row level security;
 alter table public.sanctions enable row level security;
 alter table public.sanction_marks enable row level security;
-revoke all on table public.reports, public.player_blocks, public.sanctions, public.sanction_marks from anon, authenticated;
+revoke all on table public.reports, public.player_blocks, public.sanctions, public.sanction_marks from public, anon, authenticated;
+-- Desde el 30-10-2026 Supabase no da permisos solo a las tablas nuevas: sin estas líneas el servidor no puede ni leerlas.
+grant select, insert on table public.reports to service_role;
+grant select, insert, delete on table public.player_blocks to service_role;
+grant select, insert, update on table public.sanctions to service_role;
+grant select, insert, update, delete on table public.sanction_marks to service_role;
 revoke execute on function public.report_add(text, text, text, text, text, text, text, text, boolean, integer, integer) from public, anon, authenticated;
 revoke execute on function public.report_resolve(bigint, text, integer) from public, anon, authenticated;
 revoke execute on function public.sanction_mark_keep(text, timestamptz) from public, anon, authenticated;

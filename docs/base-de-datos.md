@@ -531,7 +531,7 @@ Los retos entre amigos no necesitan columna: son mensajes de `social_contacts.me
 
 ### Denuncias, bloqueos y sanciones (migración `20261230100000_moderacion`, pendiente de aplicar)
 
-Para denunciar y bloquear ([decisión 0153](decisiones/0153-denunciar-bloquear-y-borrar-la-cuenta.md)). Los jugadores van como en todo el esquema: SHA-256 de su UUID. Las cuatro tablas tienen RLS y solo entra el servidor.
+Para denunciar y bloquear ([decisión 0153](decisiones/0153-denunciar-bloquear-y-borrar-la-cuenta.md)). Los jugadores van como en todo el esquema: SHA-256 de su UUID. Las cuatro tablas tienen RLS y solo entra el servidor. Desde el 30 de octubre de 2026 Supabase [no da permisos solo a las tablas nuevas](https://supabase.com/changelog/45329-breaking-change-tables-not-exposed-to-data-and-graphql-api-automatically): toda migración que cree una tabla tiene que darlos a `service_role`, y `tests/moderacion.test.mjs` lo comprueba.
 
 | Tabla | Clave | Qué guarda |
 | --- | --- | --- |

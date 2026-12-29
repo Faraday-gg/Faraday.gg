@@ -79,6 +79,15 @@ try{
     const logs=[],with_=error=>createModeration({store:make(()=>{throw Error(error)}),now:()=>clock,log:(...a)=>logs.push(a.join(' '))}),off=with_('404 PGRST202'),down=with_('500 '+mark);
     assert.equal(await off.inherit(mark,hash('x')),true);await off.keepMark(mark,until);assert.equal(await down.inherit(mark,hash('x')),false);await assert.rejects(down.keepMark(mark,until),error=>!error.message.includes(mark));assert(!logs.join().includes(mark));
   }
+  // --- Supabase no da permisos solo a las tablas nuevas: cada migración que crea una los da a service_role.
+  {
+    const dir=new URL('../supabase/migrations/',import.meta.url);let tables=0;
+    for(const file of fs.readdirSync(dir).filter(name=>name>='20261119')){
+      const sql=fs.readFileSync(new URL(file,dir),'utf8').replace(/--.*$/gm,''),grants=(sql.match(/^grant [^;]*to service_role;/gm)||[]).join(' ');
+      for(const [,name] of sql.matchAll(/create (?:unlogged )?table (?:if not exists )?(public\.\w+)/g)){tables++;assert(new RegExp(name.replace('.','\\.')+'\\b').test(grants),file+': falta el permiso de service_role en '+name)}
+    }
+    assert(tables>=12,'Ha encontrado las tablas: '+tables);
+  }
   // --- Topes: por quien denuncia y por denunciado.
   {
     const {store,call,good}=world('topes');const beto=(await good('Beto','lobby',{action:'pulso',name:'Beto'})).you.id;await good('Ana','lobby',{action:'pulso',name:'Ana'});
