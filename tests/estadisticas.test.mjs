@@ -84,7 +84,9 @@ const html=render(plays,{days:4,casi:3,near:7,round:1,streak:5,duelStreak:2});
 for(const id of ['reto','duelos','ascension','traza','archivo'])assert.ok(html.includes(`data-stats="${id}"`),`Ficha de ${id}`);
 assert.match(html,/<b>3<\/b><span>«Casi casi»<\/span>/);
 assert.match(html,/Has ascendido 4,6 km\./);
-assert.match(html,/Clasificatorias<\/span><b>1 de 1 ganados/);
+assert.match(html,/Clasificatorias<\/span><b>1 de 1 ganado</);
+const one=render(plays,{days:1,round:1});
+assert.match(one,/<b>1<\/b><span>reto completado</);assert.match(one,/<b>1<\/b><span>reto redondo</);assert.match(one,/<b>1<\/b><span>duelo jugado<|<b>\d+<\/b><span>duelos jugados</);
 // Un jugador nuevo ve ceros, no errores ni «NaN».
 const blank=render(normalize(null));
 assert.doesNotMatch(blank,/NaN|undefined|null/);assert.match(blank,/Aún no has subido nada/);

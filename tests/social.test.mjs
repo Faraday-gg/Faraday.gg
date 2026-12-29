@@ -140,13 +140,39 @@ try{
     const pairId=asked.id;
     await expect(400,'clara','retar',{id:pairId,message:randomUUID(),game:'parchis',code:'ABC234'});
     await expect(400,'clara','retar',{id:pairId,message:randomUUID(),game:'traza',code:'abc'});
-    await expect(200,'clara','retar',{id:pairId,message:randomUUID(),game:'traza',code:'abc234'});
-    const retada=(await expect(200,'ana','amigos')).friends.find(one=>one.name==='clara');
-    assert.deepEqual([retada.reto.game,retada.reto.code],['traza','ABC234']);
+    const duel=async(user,action,extra={})=>{
+      const response=await api.handle(new Request('https://faraday.test/api/duelo',{method:'POST',headers:{origin:'https://faraday.test'},body:JSON.stringify({action,player:accounts[user].player,name:user,...extra})}));
+      const body=await response.json();assert.equal(response.status,200,JSON.stringify(body));return body;
+    };
+    const first=await duel('clara','crear',{game:'traza'});
+    await expect(200,'clara','retar',{id:pairId,message:randomUUID(),game:'traza',code:first.code.toLowerCase()});
+    const fromClara=async()=>(await expect(200,'ana','amigos')).friends.find(one=>one.name==='clara');
+    const lastSaid=async user=>(await expect(200,user,'chat',{id:pairId})).messages.at(-1);
+    const retada=await fromClara();
+    assert.deepEqual([retada.reto.game,retada.reto.code],['traza',first.code]);
     assert.equal(retada.last,retada.reto.at);
-    const said=(await expect(200,'ana','chat',{id:pairId})).messages.at(-1);
-    assert.deepEqual([said.kind,said.game,said.code,said.mine,said.text],['reto','traza','ABC234',false,'Te reto a un duelo de Traza la tendencia.']);
+    const said=await lastSaid('ana');
+    assert.deepEqual([said.kind,said.game,said.code,said.mine,said.text,said.closed],['reto','traza',first.code,false,'Te reto a un duelo de Traza la tendencia.',undefined]);
     assert.equal((await expect(200,'clara','amigos')).friends.find(one=>one.name==='ana').reto,undefined,'el propio reto no sale como recibido');
+    assert.deepEqual(await expect(200,'ana','reto',{code:first.code}),{open:true});
+    await expect(400,'ana','reto',{code:'x),y'});
+
+    // Cancelado: ni aviso ni botón en el chat desde la siguiente consulta.
+    await duel('clara','salir',{id:first.id});
+    const cancelled=await fromClara();
+    assert.equal(cancelled.reto,undefined,'un reto cancelado no se ofrece');assert.equal(cancelled.last,retada.last);
+    assert.equal((await lastSaid('ana')).closed,true);
+    assert.equal((await lastSaid('clara')).closed,undefined);
+    assert.deepEqual(await expect(200,'ana','reto',{code:first.code}),{open:false});
+
+    // Jugado (o en marcha): tampoco.
+    now+=2000;
+    const second=await duel('clara','crear');
+    await expect(200,'clara','retar',{id:pairId,message:randomUUID(),code:second.code});
+    assert.equal((await fromClara()).reto.code,second.code);
+    await duel('ana','unirse',{code:second.code});
+    assert.equal((await fromClara()).reto,undefined,'un reto ya aceptado no se ofrece');
+    assert.equal((await lastSaid('ana')).closed,true);
     now+=11*60_000;
     const stale=(await expect(200,'ana','amigos')).friends.find(one=>one.name==='clara');
     assert.equal(stale.reto,undefined);assert.ok(stale.last);

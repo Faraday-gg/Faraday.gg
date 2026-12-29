@@ -52,7 +52,10 @@ async function playBot(player){
 }
 try{
   const luis=randomUUID(),ana=randomUUID(),anon=randomUUID();
+  // Las cuentas son de hace una semana: para vender hacen falta 7 días (decisión 0157).
+  clock-=7*DAY;
   for(const player of [luis,ana])await post('progreso',{action:'guardar',state:{v:1,xp:4500},delta:first.price*4},player);
+  clock+=7*DAY;
 
   // Sin suscripción: plan gratuito.
   let s=await state(luis);assert.deepEqual([s.plus,s.plusUntil,s.freeDuels],[false,null,5]);
@@ -62,6 +65,16 @@ try{
   assert.equal((await duel(anon,{action:'crear'})).status,200,'Crear y no jugar no gasta');
   assert.equal((await duel(anon,{action:'limite'})).data.played,0);
   for(const player of [luis,anon])for(let n=1;n<=PLAN.duels;n++){assert.equal((await playBot(player)).status,200,`Duelo ${n}`);assert.equal((await duel(player,{action:'limite'})).data.played,n)}
+  // Una búsqueda sin rival o un duelo creado que se cancela no gastan; salir cuando ya ha entrado el rival, sí.
+  {
+    const [eva,leo]=[randomUUID(),randomUUID()],used=async player=>(await duel(player,{action:'limite'})).data.played;
+    for(let n=0;n<=PLAN.duels;n++)for(const extra of [{action:'buscar'},{action:'crear'},{action:'crear',size:3}]){
+      const made=await duel(eva,{...extra,name:'Eva'});assert.equal(made.status,200,`Cancelar no gasta (${n})`);
+      assert.equal((await duel(eva,{action:'salir',id:made.data.id})).data.reason,'cancelado');assert.equal(await used(eva),0);
+    }
+    const made=await duel(eva,{action:'crear',name:'Eva'});await duel(leo,{action:'unirse',code:made.data.code,name:'Leo'});
+    assert.equal((await duel(eva,{action:'salir',id:made.data.id})).data.reason,'abandono');assert.deepEqual([await used(eva),await used(leo)],[1,1],'Con rival dentro, salir cuenta');
+  }
   for(const action of ['crear','buscar']){const stop=await duel(luis,{action});assert.equal(stop.status,403);assert.deepEqual([stop.data.code,stop.data.limit,stop.data.played],['limite',5,5]);assert.match(stop.data.error,/5 duelos/)}
   assert.equal((await duel(luis,{action:'unirse',code:'ABCDEF'})).data.code,'limite');assert.equal((await duel(anon,{action:'crear'})).data.code,'limite');
   // Lo que ya está en marcha se puede seguir: el tope solo mira al empezar.
@@ -91,14 +104,16 @@ try{
 
   // Contra Supabase: una fila por jugador y los duelos de hoy.
   const calls=[],fake=async(url,init={})=>{const target=new URL(url);calls.push({path:target.pathname,query:Object.fromEntries(target.searchParams),method:init.method||'GET',body:init.body?JSON.parse(init.body):null});
-    return Response.json(target.pathname.endsWith('/subscriptions')&&(init.method||'GET')==='GET'?[{until:'2026-12-20T09:00:00Z',source:'manual'}]:target.pathname.endsWith('/duels')?[{created_at:'2026-11-20T09:00:00Z'}]:[])};
+    return Response.json(target.pathname.endsWith('/subscriptions')&&(init.method||'GET')==='GET'?[{until:'2026-12-20T09:00:00Z',source:'manual'}]:target.pathname.endsWith('/duels')?[{created_at:'2026-11-20T09:00:00Z',reason:null},{created_at:'2026-11-20T10:00:00Z',reason:'cancelado'},{created_at:'2026-11-20T11:00:00Z',reason:'abandono'}]:[])};
   const remote=supabaseStore({url:'https://proyecto.supabase.co',key:'sb_secret_prueba',fetch:fake}),hash='c'.repeat(64),sent=()=>calls.at(-1);
   assert.deepEqual(await remote.community.subscriptionOf(hash),{until:Date.parse('2026-12-20T09:00:00Z'),source:'manual',customer:null});
   assert.deepEqual([sent().path,sent().query.player_hash,sent().query.limit],['/rest/v1/subscriptions','eq.'+hash,'1']);
   await remote.community.setSubscription(hash,Date.parse('2027-01-01T00:00:00Z'),'manual','x');
   assert.deepEqual([sent().method,sent().query.on_conflict,sent().body.player_hash,sent().body.until,sent().body.source,sent().body.ref],['POST','player_hash',hash,'2027-01-01T00:00:00.000Z','manual','x']);
-  assert.deepEqual(await remote.duels.played(hash,Date.parse('2026-11-19T00:00:00Z')),[Date.parse('2026-11-20T09:00:00Z')]);
-  assert.deepEqual([sent().query.status,sent().query.created_at,sent().query.state],['neq.waiting','gte.2026-11-19T00:00:00.000Z',`cs.${JSON.stringify({players:[{hash}]})}`]);
+  // El motivo se filtra aquí, no en la consulta: en PostgREST, un «neq» sobre el estado se llevaría también los que aún no tienen motivo.
+  assert.deepEqual(await remote.duels.played(hash,Date.parse('2026-11-19T00:00:00Z')),['09','11'].map(hour=>Date.parse(`2026-11-20T${hour}:00:00Z`)),'La búsqueda cancelada no cuenta; el duelo en marcha y el abandonado, sí');
+  assert.equal(sent().query.select,'created_at,reason:state->reason,started:state->startedAt');
+  assert.deepEqual([sent().query.status,sent().query.updated_at,sent().query.state],['neq.waiting','gte.2026-11-19T00:00:00.000Z',`cs.${JSON.stringify({players:[{hash}]})}`]);
 
   console.log('suscripcion: OK');
 }finally{fs.rmSync(directory,{recursive:true,force:true})}

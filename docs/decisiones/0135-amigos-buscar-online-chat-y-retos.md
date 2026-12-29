@@ -34,7 +34,8 @@ En el cajón «Amigos y ligas» solo se podía hacer amigos con el enlace de ami
 ### Retar e invitar
 
 - Botón **Retar** en cada amigo y en el chat: se elige el juego (los de `Duel.GAMES`), se crea el duelo con `Duel.create` (si ya se esperaba un duelo igual, se reutiliza su código: así sirve para invitar a la partida que ya tienes abierta) y se manda el código por el chat con la acción nueva `retar`.
-- El reto es un mensaje más de la conversación (`kind: 'reto'`, juego y código). Dura 10 minutos. Quien lo recibe lo ve resaltado en la lista, en la portada y en el chat, con **Aceptar reto**, que entra con `Duel.join`.
+- El reto es un mensaje más de la conversación (`kind: 'reto'`, juego y código). Dura 10 minutos. Quien lo recibe lo ve resaltado en la lista, en la portada y en el chat, con **Aceptar reto**, que entra con `Duel.join`. Además sale un aviso abajo con «Aceptar» (en la portada y en el resumen de una partida; nunca en mitad de una, tampoco entre pregunta y pregunta, ni con otra pantalla encima; en la sala de duelos y al acabar uno sale arriba, para no tapar los botones), y el botón «Amigos» y el del menú llevan un punto rojo.
+- El reto solo se ofrece mientras su duelo siga esperando rival: cancelado o jugado, `amigos` deja de mandarlo y en el chat sale «Reto cerrado». Antes de entrar se pregunta otra vez (acción `reto`), y si ya no vale sale un mensaje corto sin cambiar de pantalla. Si mientras se pregunta (red lenta) se ha empezado una partida, el duelo no se abre encima: el aviso vuelve al salir. El aviso apartado con la X (o ya aceptado) no vuelve al recargar: se guarda en el aparato lo que dura el reto (`localStorage`, `faraday:retos-apartados`).
 - Si el reto no se puede enviar, el duelo creado se cancela.
 
 ### Cabecera

@@ -19,7 +19,7 @@
       {target:'#home-daily-cta',text:'Son tres preguntas. Escribe la cifra que te parezca: nadie se la sabe exacta.'},
       {art:'nota',text:'1× es clavarla. Con 2×, te has ido al doble o a la mitad.'},
       {art:'calculadora',text:'Tienes 90 segundos por pregunta y una calculadora a mano.'},
-      {art:'pista',text:'¿Sin ideas? La bombilla da una pista, por faradios o un anuncio.'}]},
+      {art:'pista',text:'¿Sin ideas? La bombilla da una pista, por faradios o '+(window.FaradayApp?.anuncios===false?'una recarga.':'un anuncio.')}]},
     {id:'armario',name:'Armario',note:'Probar y comprar ropa',place:'armario',steps:[
       {target:'.profile-figure',text:'Este es tu probador. Toca una pieza y mira cómo te queda antes de comprarla.'},
       {target:'.wardrobe-slots',text:'Un apartado para cada cosa: pelo, ropa, zapatos… Deslízalos para verlos todos.'},
@@ -51,7 +51,9 @@
 
   // ---------- Cuándo sale sola. Funciones sin efectos: reciben el estado y devuelven otro o lo que hay que enseñar.
   // Recordatorios al volver con capítulos pendientes: al día siguiente, a los 3 días, a los 7 y a los 14. Después, nunca.
-  const RULES={gaps:[1,3,7,14],perVisit:3,between:30000,quiet:1000,skips:2,card:10000};
+  // Al entrar en una sección, su capítulo sale enseguida (enter) o ya no sale: ni si el jugador ha empezado a tocar cosas ni
+  // pasado un momento (late), porque cortaría lo que está haciendo. Queda para la próxima vez que entre, y en el panel.
+  const RULES={gaps:[1,3,7,14],perVisit:3,between:30000,quiet:1000,enter:250,late:2500,skips:2,card:10000};
   // kind = 'nuevo' o 'veterano' (ya jugaba cuando llegó la guía); auto = sale sola; seen = capítulos que ya han salido solos;
   // skips = saltados seguidos; nudges y nudgeDay = tarjetas enseñadas y día de la última; since = primer día; hello = la
   // tarjeta «Nuevo» ya enseñada; told = ya se dijo «No te molesto más»; due = terminados que no se pudieron cobrar.
@@ -68,25 +70,29 @@
     return state.nudges<RULES.gaps.length&&!!from&&daysBetween(from,today)>=RULES.gaps[state.nudges];
   }
   // context: ready (se sabe si hay cuenta y qué está cobrado), hidden, round (ronda o reloj en marcha), over (algo abierto
-  // encima), typing, quiet (ms con la pantalla quieta), place ('portada', 'armario'…), wants (capítulo de lo que el jugador
+  // encima), typing, quiet (ms con la pantalla quieta), place ('portada', 'armario'…), entered (ms desde que se entró en ese
+  // sitio), touched (ya ha tocado algo en él), wants (capítulo de lo que el jugador
   // acaba de tocar: se le enseña antes de abrirlo), invited (llegó con una invitación que aún no ha atendido), paid,
   // today, shown (capítulos que han salido solos en esta visita), last (hora de la última aparición).
   // played = ya ha jugado alguna vez a lo que acaba de tocar: no se le explica ni se le retrasa la partida.
+  // Lo que pide el jugador no espera a los topes (30 s y tres por visita): si no, un novato entraba al reto sin saber qué es
+  // 1×. Solo si acaba de saltarse uno se le deja en paz: se abre lo que ha tocado y el 1× se lo cuenta el resultado (app.js).
   // Devuelve {type:'chapter', id}, {type:'card', card:'nuevo'|'vuelta'|'silencio'} o null.
-  const calm=c=>!!c.ready&&!c.hidden&&!c.round&&!c.over&&!c.typing&&c.quiet>=RULES.quiet;
+  const calm=(c,quiet=RULES.quiet)=>!!c.ready&&!c.hidden&&!c.round&&!c.over&&!c.typing&&c.quiet>=quiet;
   const hushed=state=>!state.auto&&state.skips>=RULES.skips&&!state.told;
   function decide(state,now,context){
-    const c={paid:[],shown:0,last:0,quiet:0,...context};
-    if(!calm(c.wants?{...c,quiet:RULES.quiet}:c)||c.wants&&c.played)return null;
+    const c={paid:[],shown:0,last:0,quiet:0,entered:0,touched:false,...context},section=!c.wants&&c.place!=='portada';
+    if(!calm(c,c.wants?0:section?RULES.enter:RULES.quiet)||c.wants&&c.played)return null;
     // Quien llega con una invitación mira primero la suya: hasta volver a la portada no sale nada por su cuenta.
     if(c.invited&&!c.wants)return null;
+    if(section&&(c.touched||c.entered>RULES.late))return null;
     // Tras el segundo salto seguido, se avisa una vez de que ya no saldrá sola: en la portada, nunca encima de un juego.
     if(!state.auto)return hushed(state)&&c.place==='portada'&&!c.wants?{type:'card',card:'silencio'}:null;
-    if(c.last&&now-c.last<RULES.between)return null;
+    if(c.last&&now-c.last<RULES.between&&(!c.wants||state.skips))return null;
     const pending=pendingOf(c.paid);if(!pending.length)return null;
     if(state.kind==='veterano')return c.place==='portada'&&!c.wants&&!state.hello?{type:'card',card:'nuevo'}:null;
     if(state.kind!=='nuevo')return null;
-    const fresh=id=>pending.includes(id)&&!state.seen.includes(id)&&!state.due.includes(id)&&c.shown<RULES.perVisit?{type:'chapter',id}:null;
+    const fresh=id=>pending.includes(id)&&!state.seen.includes(id)&&!state.due.includes(id)&&(c.wants||c.shown<RULES.perVisit)?{type:'chapter',id}:null;
     if(c.wants)return fresh(c.wants);
     if(c.place==='portada'){
       return fresh('bienvenida')||(nudgeDue(state,c.today)?{type:'card',card:'vuelta'}:null);
@@ -201,13 +207,18 @@
   let away=false,shown=0,last=0,quietFrom=Date.now(),screen='';
   const disturb=()=>{quietFrom=Date.now()};
   for(const name of ['pointerdown','keydown','scroll','wheel'])addEventListener(name,disturb,{capture:true,passive:true});
+  // El sitio en el que está el jugador, desde cuándo y si ya ha tocado algo en él (solo cuenta lo que hace él: al abrirse,
+  // una pantalla también se desplaza sola). arrive devuelve si acaba de cambiar.
+  let spotNow='',enteredAt=0,touched=false;
+  const arrive=here=>{if(here===spotNow)return false;spotNow=here;enteredAt=Date.now();touched=false;return true};
+  for(const name of ['pointerdown','keydown','wheel'])addEventListener(name,()=>{if(touched&&spotNow===place())return;arrive(place());touched=true},{capture:true,passive:true});
   // El recuadro del foco solo se enseña a quien maneja la web con el teclado.
   let keyboard=false;
   for(const name of ['pointerdown','keydown'])addEventListener(name,()=>{keyboard=name==='keydown';box?.classList.toggle('con-teclado',keyboard)},{capture:true,passive:true});
   function context(extra={}){
     const account=typeof currentAccount!=='undefined'&&!!currentAccount;
     return {ready:known&&!!P()?.guide&&(!account||P().linked())&&P().guide()!==null,hidden:document.hidden,round:clockRunning(),over:!!document.querySelector(OVER),typing:typing(),
-      quiet:Date.now()-quietFrom,place:place(),invited,paid:paid(),today:today(),shown,last,...extra};
+      quiet:Date.now()-quietFrom,place:place(),entered:Date.now()-enteredAt,touched,invited,paid:paid(),today:today(),shown,last,...extra};
   }
 
   // ---------- Un capítulo en marcha
@@ -244,8 +255,8 @@
     const under=one=>{const b=one.getBoundingClientRect();return !one.disabled&&seen(one)&&x>=b.left&&x<=b.right&&y>=b.top&&y<=b.bottom};
     const button=[...node.querySelectorAll(PRESS)].filter(under).at(-1)||node.closest(PRESS);
     if(!button||button.disabled)return;
-    shut();
-    if(button.matches('select')){button.focus();try{button.showPicker?.()}catch{}}else button.click();
+    const reading=run.chapter.id;shut();
+    if(button.matches('select')){button.focus();try{button.showPicker?.()}catch{}}else if(!teach(button,reading))button.click();
   }
   function targetOf(step){
     if(!step.target)return null;
@@ -253,7 +264,7 @@
     return root?[...root.querySelectorAll(step.target)].find(node=>seen(node)&&!node.closest('[inert]'))||null:null;
   }
   // Hasta dónde llegan las barras fijas de arriba (la cabecera, el probador y los apartados del armario) que taparían un nodo.
-  const BARS='.game-bar,.wardrobe-slots,.profile-card,.social-head';
+  const BARS='.home-header,.game-bar,.wardrobe-slots,.profile-card,.social-head';
   function headOver(node){
     const r=node.getBoundingClientRect();
     return Math.max(0,...[...document.querySelectorAll(BARS)].filter(one=>seen(one)&&!one.contains(node)&&!node.contains(one)&&/sticky|fixed/.test(getComputedStyle(one).position))
@@ -303,6 +314,8 @@
     const shownSteps=steps.filter((one,i)=>i===index||!one.optional||targetOf(one));
     $id('guia-nombre').textContent=chapter.name;$id('guia-cuenta').textContent=`${shownSteps.indexOf(step)+1} de ${shownSteps.length}`;
     $id('guia-texto').textContent=step.text;
+    // El signo de la moneda, tras decir «faradios», no se lee.
+    if(step.text.includes('faradios ≈'))$id('guia-texto').innerHTML=step.text.replace('≈','<span aria-hidden="true">≈</span>');
     const art=box.querySelector('.guia-dibujo');art.hidden=!step.art;art.innerHTML=ART[step.art]||'';
     const back=box.querySelector('.guia-atras'),next=box.querySelector('.guia-seguir');
     back.textContent='Atrás';back.disabled=shownSteps[0]===step;box.querySelector('.guia-saltar').hidden=false;
@@ -399,15 +412,16 @@
   // En la portada y en el mercado, los faradios vuelan hasta el saldo de la cabecera. En el perfil lo hace progress.js.
   function fly(selector,origin,amount){
     const pill=document.querySelector(selector),end=P().coins();if(!pill||!window.CoinFly)return null;
-    const count=n=>{const text=document.querySelector(selector)?.firstChild;if(text?.nodeType===3)text.nodeValue=int(n)+' '};
-    return CoinFly.fly({from:origin,pill,start:end-amount,end,paint:count,done:()=>count(P().coins())});
+    // En el mercado el número va dentro de .mk-coins, con lo apartado al lado; al acabar repinta él su saldo y lo que lee VoiceOver.
+    const count=n=>{const pill=document.querySelector(selector),text=(pill?.querySelector('.mk-coins')||pill)?.firstChild;if(text?.nodeType===3)text.nodeValue=int(n)+' '};
+    return CoinFly.fly({from:origin,pill,start:end-amount,end,paint:count,done:()=>{count(P().coins());window.Market?.saldo?.()}});
   }
   // Solo lo llama el reloj de la guía, con la pantalla tranquila: nunca encima de una partida.
   function finale(){
     if(run||dialogs().length||!(P().chests()[CHEST]>0))return;
     build();const from=document.activeElement;
     run={finale:true,node:null,scrolls:new Map(),from:from instanceof HTMLElement&&from!==document.body?from:null,timer:0};
-    $id('guia-nombre').textContent='Guía completa';$id('guia-cuenta').textContent='';$id('guia-texto').textContent='Ya conoces toda la web. Aquí tienes tu cofre Rayo.';
+    $id('guia-nombre').textContent='Guía completa';$id('guia-cuenta').textContent='';$id('guia-texto').textContent='Ya conoces todo Faraday. Aquí tienes tu cofre Rayo.';
     const art=box.querySelector('.guia-dibujo'),back=box.querySelector('.guia-atras'),next=box.querySelector('.guia-seguir');
     art.hidden=false;art.innerHTML=ART.cofre;box.querySelector('.guia-saltar').hidden=true;
     back.disabled=false;back.textContent='Luego';next.textContent='Abrir cofre';next.classList.add('is-premio');
@@ -422,11 +436,11 @@
   function card(kind){
     hideCard();notePlace=place();
     const pending=pendingOf(paid()),prize=`${total(pending)} ≈ y un cofre Rayo`;
-    const text={nuevo:['Nuevo: guía con premios',`${prize} por conocer la web.`,'Ver la guía','Ahora no'],
+    const text={nuevo:['Nuevo: guía con premios',`${prize} por conocer Faraday.`,'Ver la guía','Ahora no'],
       vuelta:[pending.length===1?'Te queda 1 capítulo de la guía':`Te quedan ${pending.length} capítulos de la guía`,`Aún hay ${prize} para ti.`,'Seguir','Ahora no'],
       silencio:['No te molesto más','La guía sigue en el menú, con sus premios.','Deshacer','']}[kind];
     note=document.createElement('section');note.className='guia-tarjeta';note.dataset.tipo=kind;note.setAttribute('role','status');
-    note.innerHTML=`<span class="guia-rayo" aria-hidden="true">${BOLT}</span><p><b>${text[0]}</b><span>${text[1]}</span></p><div>${text[3]?`<button type="button" class="guia-atras" data-guia-tarjeta="no">${text[3]}</button>`:''}<button type="button" class="guia-seguir" data-guia-tarjeta="si">${text[2]}</button></div>`;
+    note.innerHTML=`<span class="guia-rayo" aria-hidden="true">${BOLT}</span><p><b>${text[0]}</b><span>${text[1].replace(/(\d )≈/,'$1<span aria-hidden="true">≈</span><span class="sr-only"> faradios</span>')}</span></p><div>${text[3]?`<button type="button" class="guia-atras" data-guia-tarjeta="no">${text[3]}</button>`:''}<button type="button" class="guia-seguir" data-guia-tarjeta="si">${text[2]}</button></div>`;
     note.addEventListener('click',safe(event=>{
       const what=event.target.closest('[data-guia-tarjeta]')?.dataset.guiaTarjeta;if(!what)return;
       hideCard();if(what!=='si'||clockRunning()||place()!==notePlace)return;
@@ -512,22 +526,23 @@
   // ---------- Lo que el jugador va a hacer: el capítulo de un juego con reloj sale antes de abrirlo, nunca con él en marcha
   const WANTS=[['[data-play],#menu-today','reto',''],['[data-open-trends]','juegos','trends'],['[data-open-ascension]','juegos','ascension'],['[data-open-archivo-vivo]','juegos','archivo']];
   let letting=false;
+  // Enseña el capítulo de lo que se ha tocado, si toca, y luego lo abre. Devuelve si lo ha hecho. reading = el que ya se leía.
+  function teach(target,reading){
+    const hit=WANTS.find(([selector])=>target.closest?.(selector));if(!hit||hit[1]===reading)return false;
+    hideCard();unsay();ground();
+    const [selector,id,first]=hit,button=target.closest(selector);
+    // Un reto empezado o terminado ya no se explica; sin reto de hoy, el botón lleva al archivo.
+    if(id==='reto'&&(typeof currentDay==='undefined'||!currentDay||getGuesses(currentDay).length))return false;
+    const fromMenu=typeof menuOpen==='function'&&menuOpen(),played=!!P()?.played?.()[first||id],what=decide(read(),Date.now(),context({wants:id,played,...(fromMenu?{over:false}:{})}));
+    // Si esta vez no toca (acaba de saltarse otro), los juegos ya no se explican solos: podría haber una partida a medias.
+    if(what?.type!=='chapter'){if(id==='juegos'&&!played&&read().kind==='nuevo')write(after.shown(read(),id));return false}
+    if(place()!=='portada')return false;
+    if(fromMenu)toggleMenu(false);
+    return start(id,{auto:true,first,then:()=>{letting=true;try{button.click()}finally{letting=false}}});
+  }
   window.addEventListener('click',event=>{
     if(letting||run||event.button||!event.isTrusted)return;
-    const hit=WANTS.find(([selector])=>event.target.closest?.(selector));if(!hit)return;
-    hideCard();unsay();ground();
-    safe(()=>{
-      const [selector,id,first]=hit,button=event.target.closest(selector);
-      // Un reto empezado o terminado ya no se explica; sin reto de hoy, el botón lleva al archivo.
-      if(id==='reto'&&(typeof currentDay==='undefined'||!currentDay||getGuesses(currentDay).length))return;
-      const fromMenu=typeof menuOpen==='function'&&menuOpen(),played=!!P()?.played?.()[first||id],what=decide(read(),Date.now(),context({wants:id,played,...(fromMenu?{over:false}:{})}));
-      // Si esta vez no toca (hace nada que ha salido otro), los juegos ya no se explican solos: podría haber una partida a medias.
-      if(what?.type!=='chapter'){if(id==='juegos'&&!played&&read().kind==='nuevo')write(after.shown(read(),id));return}
-      if(place()!=='portada')return;
-      event.preventDefault();event.stopImmediatePropagation();
-      if(fromMenu)toggleMenu(false);
-      start(id,{auto:true,first,then:()=>{letting=true;try{button.click()}finally{letting=false}}});
-    })();
+    if(safe(teach)(event.target)===true){event.preventDefault();event.stopImmediatePropagation()}
   },true);
 
   // ---------- El reloj de la guía. Solo anda mientras pueda salir algo (`waiting`) o haya algo a la vista que retirar; con
@@ -538,7 +553,7 @@
     if(on&&!loop)loop=setInterval(tick,400);else if(!on&&loop){clearInterval(loop);loop=0}
   }
   // Tras un toque la pantalla tarda un poco en cambiar: se mira al momento y otra vez cuando ya está puesta.
-  function wake(){for(const id of wakes)clearTimeout(id);wakes=[60,600].map(ms=>setTimeout(()=>tick(),ms))}
+  function wake(){for(const id of wakes)clearTimeout(id);wakes=[60,220,420,700].map(ms=>setTimeout(()=>tick(),ms))}
   const xp=()=>{const level=P()?.info?.();return level?(level.level-1)*100+level.done:0};
   function refresh(){
     const left=pendingOf(paid()).length,button=$id('guia-boton'),small=$id('guia-menu-nota');
@@ -549,6 +564,7 @@
   function look(){
     if(document.hidden||!known||!P()?.guide)return;
     const c=context();
+    if(arrive(c.place)){c.entered=0;c.touched=false;setTimeout(()=>tick(),RULES.enter+30)}
     // Nada de la guía se queda encima de una ronda ni de otra pantalla.
     if(note&&(c.round||c.place!==notePlace))hideCard();
     if(flight&&(c.round&&!c.place||c.place!==flight.place))ground();
@@ -572,11 +588,13 @@
     if(what.type==='chapter'){start(what.id,{auto:true});return}
     write(after.card(state,what.card,c.today));last=Date.now();card(what.card);
   }
-  document.addEventListener('faraday:progreso',({detail})=>{owed=true;if(detail?.arrived)arrived=detail;wake()});
+  document.addEventListener('faraday:progreso',({detail})=>{owed=true;if(detail?.nueva)write(clean({})); // Cuenta nueva donde otra cerró sesión: la guía, desde el principio.
+    if(detail?.arrived)arrived=detail;wake()});
   for(const name of ['faraday:guia','faraday:cuenta','visibilitychange'])document.addEventListener(name,()=>{if(name==='visibilitychange')keep();wake()});
   for(const name of ['click','keyup','popstate'])addEventListener(name,()=>{if(!paid().includes('mercado')&&seen(document.querySelector('.mk-intro')))marketSeen=true;wake()},true);
   document.addEventListener('click',event=>{if(event.target.closest('[data-open-guia]'))safe(openPanel)()});
   const begun=typeof playerReady!=='undefined'?playerReady:Promise.resolve();
   Promise.resolve(begun).catch(()=>{}).then(()=>{known=true;refresh();keep()});
-  Object.assign(window.Guia,{open:safe(openPanel),start:safe(begin)});
+  // knows: si ha terminado ese capítulo. Lo saltado no cuenta.
+  Object.assign(window.Guia,{open:safe(openPanel),start:safe(begin),knows:id=>paid().includes(id)||read().due.includes(id)});
 })();

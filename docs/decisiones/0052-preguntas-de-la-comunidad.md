@@ -7,6 +7,8 @@
 
 > **Nota (2026-11-15):** la [0065](0065-cierre-de-la-economia-en-el-servidor.md) quita el tope de 1.500 ≈ al día (el navegador ya no suma ganancias) y cambia el de 5.000 ≈ de la primera vez por uno que depende de los días jugados.
 
+> **Nota (2026-12-29):** la [0155](0155-varios-dispositivos-se-suman.md) cambia «Qué manda al entrar»: en un dispositivo que ya tenía la cuenta, lo de los dos lados se suma.
+
 ## Contexto
 Luis quiere que los jugadores propongan preguntas, que se voten y que cada lunes salgan en el reto diario las 3 mejores de la semana. La IA busca la respuesta y explica cómo se llega a ella, para que todo el mundo lo vea al responder. Pidió además:
 

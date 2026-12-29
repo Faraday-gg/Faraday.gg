@@ -26,6 +26,7 @@
   const COIN='<span class="coin" aria-hidden="true">≈</span>',coins=n=>`<span class="mk-coins">${int(n)} ${COIN}<span class="sr-only"> faradios</span></span>`;
   const esc=text=>String(text??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const plural=(n,one,many)=>`${int(n)} ${n===1?one:many}`;
+  const ANUNCIO=window.FaradayApp?'lote':'anuncio'; // En la app, «anuncio» suena a publicidad, que no hay.
   const stored=name=>{try{return localStorage.getItem(name)}catch{return null}},store=(name,value)=>{try{localStorage.setItem(name,value)}catch{}};
   const kept=(name,empty)=>{try{return JSON.parse(stored(name))??empty}catch{return empty}};
   // Mensaje emergente. Las frases largas se quedan el doble de tiempo: hay que poder leerlas enteras.
@@ -124,14 +125,27 @@
   const urgency=ms=>ms<LAST?' last':ms<SOON?' soon':'';
   // bare = el reloj va bajo un rótulo que ya dice «Termina en»: no se repite para los lectores de pantalla.
   const clock=(ends,id,bare)=>`<span class="mk-when${urgency(ends-now())}">${icon('reloj')}${bare?'':'<span class="sr-only">Termina en </span>'}<span data-ends="${ends}">${left(ends)}</span></span>${bumped.has(id)?'<span class="mk-tag ext" title="Alguien pujó en el último minuto y el reloj volvió a 1 minuto">Tiempo alargado</span>':''}`;
-  const change=value=>value==null?'':value===0?'<span class="mk-change">Igual que la venta anterior</span>':`<span class="mk-change ${value>0?'up':'down'}"><i aria-hidden="true">${value>0?'▲':'▼'}</i> ${Math.abs(value).toLocaleString('es-ES')} % ${value>0?'más':'menos'} que la anterior</span>`;
-  // Por qué no se puede vender ahora (null si se puede): cuenta sin comprobar, nivel o tope de unidades en venta.
+  const change=value=>value==null?'':value===0?'<span class="mk-change">Igual que la venta anterior</span>':`<span class="mk-change ${value>0?'up':'down'}"><i aria-hidden="true">${value>0?'▲':'▼'}</i> ${Math.abs(value).toLocaleString('es-ES')}\u00a0% ${value>0?'más':'menos'} que la anterior</span>`;
+  const bothNeeds=()=>`cuando llegues al nivel ${board.rules.level} (tienes el ${board.level}) y tu cuenta tenga ${board.rules.days} días (te ${board.wait===1?'falta 1':`faltan ${board.wait}`})`;
+  // Por qué no se puede vender ahora (null si se puede): cuenta sin comprobar, nivel, días de cuenta o tope de
+  // unidades en venta.
   function sellBlock(){
     const rules=board.rules,active=board.units.filter(unit=>unit.listing).length;
     return !board.verified?{why:'cuenta',short:'Cuenta sin comprobar',text:'Para vender hace falta una cuenta con el correo comprobado.'}
-      :board.level<rules.level?{why:'nivel',short:`Desde el nivel ${rules.level}`,text:`Podrás vender a partir del nivel ${rules.level}. Ahora tienes el nivel ${board.level}: sigue jugando para subir.`}
+      :board.level<rules.level?{why:'nivel',short:`Desde el nivel ${rules.level}`,text:board.wait?`Podrás vender ${bothNeeds()}.`:`Podrás vender a partir del nivel ${rules.level}. Ahora tienes el nivel ${board.level}: sigue jugando para subir.`}
+      :board.wait?{why:'dias',short:`En ${plural(board.wait,'día','días')}`,text:`Podrás vender en ${plural(board.wait,'día','días')}: tu cuenta tiene que tener ${rules.days}.`}
       :rules.max!=null&&active>=rules.max?{why:'tope',short:'Tope alcanzado',text:`Ya tienes ${rules.max} unidades en venta, que es el máximo. Retira una o espera a que se venda.`}:null;
   }
+  // Comprar, vender e intercambiar con otros jugadores piden nivel y unos días de cuenta (decisión 0157): qué falta, o ''
+  // si ya se puede.
+  const lowLevel=()=>{
+    if(!board)return '';
+    const {level,days}=board.rules,wait=board.wait||0;
+    if(board.level<level)return wait?`Podrás comprar, vender e intercambiar con otros jugadores cuando tengas el <b>nivel ${level}</b> (tienes el ${board.level}) y tu cuenta ${days} días (te ${wait===1?'falta 1':`faltan ${wait}`}).`
+      :`Podrás comprar, vender e intercambiar con otros jugadores a partir del <b>nivel ${level}</b>. Ahora tienes el ${board.level}: sigue jugando para subir.`;
+    return wait?`Podrás comprar, vender e intercambiar con otros jugadores <b>en ${plural(wait,'día','días')}</b>: tu cuenta tiene que tener ${days}.`:'';
+  };
+  const levelBanner=()=>lowLevel()?`<p class="mk-banner calm">${icon('candado')}<span>${lowLevel()}</span></p>`:'';
   // Lo que queda de un artículo por comprar nuevo en el armario: edition = sus datos (precio y nivel), fresh = cuántas
   // unidades no tienen dueño todavía, owned = el jugador ya tiene alguna y can = podría comprar una nueva (tiene el nivel
   // y la cuenta comprobada). Cada cuenta puede comprar una sola nueva: si ya lo hizo lo sabe el servidor, no el
@@ -172,6 +186,7 @@
     const bidOn=new Set(fresh.filter(note=>note.kind==='pujada').map(note=>note.listing)),before=inbox.length;
     inbox=inbox.filter(note=>note.kind==='superado'?!passed.has(note.listing):note.kind!=='pujada'||(note.listing in counts&&!bidOn.has(note.listing)));
     if(fresh.length)inbox=[...fresh,...inbox].slice(0,10);
+    for(const note of waiting)if(!inbox.includes(note))waiting.delete(note); // lo sustituido tampoco sigue esperando
     if(fresh.length||inbox.length!==before)saveInbox();
     // Si se están leyendo las novedades y llega otra de la misma subasta (una puja más), se cambia en la hoja abierta:
     // no vuelve a quedarse esperando.
@@ -184,7 +199,7 @@
   // El mismo aviso en una frase, para el mensaje emergente cuando llega con el mercado abierto.
   const newsText=note=>{
     const what=unitName(note.edition,note.serial);
-    return {vendido:`¡Vendida! ${what} por ${int(note.price)} ≈: recibes ${int(note.price-note.fee)} ≈.`,ganado:`¡Has ganado la subasta de ${what}!`,oferta:`Han aceptado tu oferta: ${what} es tuya.`,superado:`Te han superado en la subasta de ${what}. ${note.amount?`Tus ${int(note.amount)} ≈ han`:'Tus faradios han'} vuelto a tu saldo.`,caducado:`Tu subasta de ${what} terminó sin pujas.`,pujada:`Han pujado ${int(note.price)} ≈ por tu ${what}.`}[note.kind]||'Tienes una novedad en el mercado.';
+    return {vendido:`¡Vendida! ${what} por ${int(note.price)}\u00a0≈: recibes ${int(note.price-note.fee)}\u00a0≈.`,ganado:`¡Has ganado la subasta de ${what}!`,oferta:`Han aceptado tu oferta: ${what} es tuya.`,superado:`Te han superado en la subasta de ${what}. ${note.amount?`Tus ${int(note.amount)}\u00a0≈ han`:'Tus faradios han'} vuelto a tu saldo.`,caducado:`Tu subasta de ${what} terminó sin pujas.`,pujada:`Han pujado ${int(note.price)}\u00a0≈ por tu ${what}.`}[note.kind]||'Tienes una novedad en el mercado.';
   };
   // Cada aviso sale donde viene a cuento. En Comprar, que es por donde se entra, todos menos las pujas que recibe una
   // subasta propia (son cosa de Vender, que las señala con su contador en coral); en Vender, los de lo que se vende; en
@@ -235,7 +250,7 @@ ${list.length>1?`<p class="mk-news-foot">${list.length>shown.length?`<button typ
     const auction=isAuction(listing),fixed=listing.buyNow!=null,buy=asBuy(listing,view),label=esc(unitName(listing.edition,listing.serial));
     // out = el jugador pujó en esta subasta y otro le ha superado.
     const out=auction&&!listing.mine&&!listing.winning&&board.bids.some(one=>one.id===listing.id);
-    const tags=[listing.mine?tag('Tu anuncio','mine'):'',listing.winning?tag('Vas ganando','win'):'',out?tag('Te han superado','out'):'',seen?tag('La que mirabas','mine'):'',best?tag('Más barata','best'):'',listing.serial<=LOW?LOWTAG:''].join('');
+    const tags=[listing.mine?tag(`Tu ${ANUNCIO}`,'mine'):'',listing.winning?tag('Vas ganando','win'):'',out?tag('Te han superado','out'):'',seen?tag('La que mirabas','mine'):'',best?tag('Más barata','best'):'',listing.serial<=LOW?LOWTAG:''].join('');
     const who=`<span class="mk-thumb">${art(listing.edition)}</span><span class="mk-row-text">${named?`<b>${nameOf(listing.edition)}</b><small>${numbered(listing.serial,listing.edition)}</small>`:`<b>${numbered(listing.serial,listing.edition)}</b>`}${tags?`<span class="mk-tags">${tags}</span>`:''}</span>`;
     // short = lo que le falta al jugador para comprarla o para la puja mínima (0 si le llega, si es suya o si ya gana).
     const short=listing.mine?0:Math.max(0,buy?listing.buyNow-reachOf(listing):listing.winning?0:listing.minBid-have());
@@ -247,7 +262,7 @@ ${list.length>1?`<p class="mk-news-foot">${list.length>shown.length?`<button typ
     // Retirar pide una segunda pulsación: los dos botones del anuncio pasan a ser «No» y «Sí, retirar».
     const actions=listing.mine?(listing.bids?'<small class="mk-hint">Con pujas ya no se puede retirar</small>'
       :asking==='unlist:'+listing.id?`<button type="button" class="mk-btn" data-unask="${listing.id}">No</button><button type="button" class="mk-btn primary" data-unlist="${listing.id}" aria-label="Sí, retirar de la venta ${label}">Sí, retirar</button>`
-      :`${auction?'':`<button type="button" class="mk-btn" data-reprice="${listing.id}" aria-label="Cambiar el precio de ${label}">Cambiar precio</button>`}<button type="button" class="mk-btn" data-unlist="${listing.id}" aria-label="Retirar de la venta ${label}">Retirar</button>`)
+      :`${auction||board.wait?'':`<button type="button" class="mk-btn" data-reprice="${listing.id}" aria-label="Cambiar el precio de ${label}">Cambiar precio</button>`}<button type="button" class="mk-btn" data-unlist="${listing.id}" aria-label="Retirar de la venta ${label}">Retirar</button>`)
       :buy?`${auction&&view!=='compra'&&!listing.winning?bid:''}<button type="button" class="mk-btn${primary}" data-buy="${listing.id}" aria-label="Comprar ${label} por ${int(listing.buyNow)} faradios">Comprar</button>`
       :`${fixed?`<button type="button" class="mk-btn" data-buy="${listing.id}" aria-label="Comprar ya ${label} por ${int(listing.buyNow)} faradios">Comprar ya · ${coins(listing.buyNow)}</button>`:''}${listing.winning?'':bid}`;
     const two=(actions.match(/<button/g)||[]).length>1,meta=going+yours;
@@ -291,7 +306,7 @@ ${list.length>1?`<p class="mk-news-foot">${list.length>shown.length?`<button typ
     if(!list.length){
       const why=q?`No hay ${view==='subasta'?'ninguna subasta':view==='compra'?'nada con «Comprar ya»':'nada en venta'} que coincida con «${esc(q)}»`:filter.reach?'No hay nada a tu alcance ahora mismo':filter.wished?'Ninguno de tus deseados está en venta ahora':view==='subasta'?'No hay ninguna subasta abierta ahora':view==='compra'?'No hay nada con «Comprar ya» ahora':'Ahora mismo nadie vende nada';
       const but=!there?'':view==='compra'?`, pero sí ${there===1?'una subasta':`${int(there)} subastas`}`:`, pero sí ${there===1?'una unidad':`${int(there)} unidades`} con «Comprar ya»`;
-      const tip=there?'':filter.reach&&!q?' Puedes hacer una oferta más baja en la ficha de un artículo y esperar a que un vendedor acepte.':!narrowed&&view==='todo'?' Si tienes un artículo de colección, puedes ser el primero.':'';
+      const tip=there?'':filter.reach&&!q?' Puedes hacer una oferta más baja en la ficha de un artículo y esperar a que un vendedor acepte.':!narrowed&&view==='todo'?' ¿Tienes un artículo de colección? Estrena tú la lista.':'';
       return `<div class="mk-empty"><p>${why}${but}.${tip}</p><div class="mk-actions center">${jump}${narrowed?'<button type="button" class="mk-btn small" data-reset>Quitar filtros</button>':''}</div></div>`;
     }
     const best=new Set(board.stats.editions.map(one=>cheapest(one.id)?.id));
@@ -340,7 +355,7 @@ ${board.wishes.length?`<button type="button" class="mk-chip" aria-pressed="${fil
   }
   function buyTab(){
     const editions=board.stats.editions,found=matching();
-    return `${intro()}<section class="mk-sec"><header class="mk-head"><h3>Artículos de colección</h3><p>Ropa de edición limitada: cada unidad lleva su número. Es lo único que se compra y se vende entre jugadores.</p></header>
+    return `${intro()}${levelBanner()}<section class="mk-sec"><header class="mk-head"><h3>Artículos de colección</h3><p>Ropa de edición limitada: cada unidad lleva su número. Es lo único que se compra y se vende entre jugadores.</p></header>
 ${editions.length?`<ul class="mk-cards">${editions.map(card).join('')}</ul>`:'<p class="mk-empty">Todavía no ha salido ningún artículo de colección.</p>'}</section>
 <section class="mk-sec" id="mk-onsale"><header class="mk-head"><h3>En venta ahora <small id="mk-count">${int(tally(found))}</small></h3>${sorter()}</header>${tools(found)}<p class="sr-only" id="mk-status" role="status"></p><div id="mk-results">${results(found)}</div></section>${lastSales()}`;
   }
@@ -395,7 +410,7 @@ ${fact('Unidades en circulación',`${int(one.minted)} de ${int(one.total)}`)}${f
       // La que está en el armario se puede ir a ver (y a ponérsela); la que está en venta, cambiarla o retirarla.
       const action=listing?(listing.bids?''
           :asking==='unlist:'+listing.id?`<button type="button" class="mk-btn small" data-unask="${listing.id}">No</button><button type="button" class="mk-btn small primary" data-unlist="${listing.id}" aria-label="Sí, retirar de la venta ${name}">Sí, retirar</button>`
-          :`${isAuction(listing)?'':`<button type="button" class="mk-btn small" data-reprice="${listing.id}" aria-label="Cambiar el precio de ${name}">Cambiar precio</button>`}<button type="button" class="mk-btn small" data-unlist="${listing.id}" aria-label="Retirar de la venta ${name}">Retirar</button>`)
+          :`${isAuction(listing)||board.wait?'':`<button type="button" class="mk-btn small" data-reprice="${listing.id}" aria-label="Cambiar el precio de ${name}">Cambiar precio</button>`}<button type="button" class="mk-btn small" data-unlist="${listing.id}" aria-label="Retirar de la venta ${name}">Retirar</button>`)
         :unit.listing?'':`<button type="button" class="mk-btn small" data-armario="${unit.edition}" aria-label="Ver ${name} en mi armario">Ver en mi armario</button>${block&&block.why!=='tope'?`<span class="mk-lock">${icon('candado')}${block.short}</span>`:`<button type="button" class="mk-btn small" data-sell="${unit.edition}:${unit.serial}" aria-label="Vender ${name}">Vender</button>`}`;
       return `<li class="mk-own" data-unit="${unit.edition}:${unit.serial}" tabindex="-1">${icon('ok')}<span>Tienes la <b>n.º ${unit.serial}</b>${unit.serial<=LOW?` (número bajo: del 1 al ${LOW})`:''}: ${state}</span>${action}</li>`;
     }).join('');
@@ -414,11 +429,11 @@ ${fact('Unidades en circulación',`${int(one.minted)} de ${int(one.total)}`)}${f
       // Las nuevas del armario, cuando no son lo más barato o el jugador no puede comprarlas: cuánto cuestan, cuántas
       // quedan y qué le falta. Quien ya tiene una puede no haberla comprado allí (es una nueva por cuenta): se le explica.
       :`<p class="mk-new">${icon('rayo')}<span><b>Nueva en el armario: ${coins(edition.price)}.</b> ${fresh===1?'Queda 1 unidad':`Quedan ${int(fresh)} unidades`} sin dueño de las ${int(one.total)}${!board.verified?', pero para comprarla allí hace falta una cuenta con el correo comprobado.'
-          :board.level<edition.level?`, pero allí solo se compra desde el nivel ${edition.level} (tienes el ${board.level}). Aquí, en el mercado, se compra con cualquier nivel.`
+          :board.level<edition.level?`, pero allí solo se compra desde el nivel ${edition.level} (tienes el ${board.level}).`
           :units.length?'. Cada cuenta puede comprar allí una sola: si la tuya la compraste en el armario, las demás se consiguen aquí.':'. Es una por cuenta y te toca el siguiente número libre.'}</span>${board.verified&&board.level>=edition.level?`<button type="button" class="mk-link" data-armario="${item}">Ir al armario</button>`:''}</p>`;
     const sought=focus&&!offers.some(listing=>listing.serial===focus)&&!units.some(unit=>unit.serial===focus)?`<p class="mk-note">La n.º ${focus} no está en venta ahora. Puedes hacer una oferta por cualquier unidad o proponerle un intercambio a quien la tiene.</p>`:'';
     const sold=board.sales.filter(sale=>sale.edition===item),shownSales=sold.slice(0,more.ventasItem?40:5);
-    return `<button type="button" class="mk-back" data-back>${icon('atras')}Volver</button>
+    return `<button type="button" class="mk-back" data-back>${icon('atras')}Volver</button>${levelBanner()}
 <section class="mk-item"><div class="mk-item-art">${art(item,'stage')}<span class="mk-tag ltd">De colección</span></div>
 <div class="mk-item-info"><div class="mk-item-title"><h3>${nameOf(item)}</h3><p>Artículo de colección · ${int(one.total)} unidades numeradas</p><button type="button" class="mk-chip mk-wish" aria-pressed="${wished}" data-wish="${item}">${icon('corazon')}${wished?'En mis deseados':'Añadir a mis deseados'}</button></div>
 ${sought}${own?`<ul class="mk-owns" aria-label="Lo que tienes de este artículo">${own}</ul>`:''}${accept}${newBox}
@@ -449,7 +464,8 @@ ${locked?`<span class="mk-lock">${icon('candado')}${block.short}</span>`:`<butto
 ${sold?`<span class="mk-line-end"><b class="mk-good">Vendida por ${coins(one.soldPrice)}</b><small>Recibiste ${coins(one.soldPrice-one.fee)}</small></span>`:again?`<button type="button" class="mk-btn small" data-sell="${one.edition}:${one.serial}">Volver a vender</button>`:''}</li>`;
     };
     const lead=!locked?'Las unidades que tienes en el armario. Tú eliges cómo venderlas: «Comprar ya» (precio fijo) o subasta.'
-      :block.why==='nivel'?`Podrás venderlas cuando llegues al nivel ${board.rules.level} (tienes el ${board.level}). Mientras tanto puedes llevarlas puestas o intercambiarlas.`
+      :block.why==='nivel'?`Podrás venderlas ${board.wait?bothNeeds():`cuando llegues al nivel ${board.rules.level} (tienes el ${board.level})`}. Mientras tanto puedes llevarlas puestas.`
+      :block.why==='dias'?`Podrás venderlas en ${plural(board.wait,'día','días')}, cuando tu cuenta tenga ${board.rules.days}. Mientras tanto puedes llevarlas puestas.`
       :'Para venderlas hace falta una cuenta con el correo comprobado. Mientras tanto puedes llevarlas puestas o intercambiarlas.';
     return `${block&&block.why==='tope'?`<p class="mk-banner">${icon('aviso')}<span>${block.text}</span></p>`:''}
 <section class="mk-sec"><header class="mk-head"><h3>Mi colección <small>${free.length}</small></h3><p>${lead}</p></header>
@@ -500,14 +516,36 @@ ${board.orders.length?`<ul class="mk-lines">${board.orders.map(order).join('')}<
   }
   // Sin status y sin ser una respuesta ilegible es cosa de la red: el mismo aviso que en el resto del juego.
   const failText=(error,text)=>error.status||error instanceof SyntaxError?text:'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.';
-  // Pide algo de un intercambio. Devuelve la respuesta, o null si falla (y avisa con el texto que toque).
+  // Crear con la respuesta perdida (como rescue en duel.js): antes de decir que ha fallado se mira si la sala ya está y se
+  // entra; no se repite sin haberlo mirado. lost = los intercambios que había antes de una creación de la que no se sabe
+  // nada; en cuanto se sabe vuelve a null.
+  let lost=null;
+  const unsure=()=>Object.assign(Error('sin saber'),{status:400,data:{error:'No se sabe si el intercambio se ha creado: se ha ido la corriente. Cuando vuelva, toca «Crear intercambio»: se comprueba antes de crear otro.'}});
+  const readSwaps=()=>window.Progress.cloud('intercambios').catch(async error=>{if(error.status<500)throw error;await new Promise(resolve=>setTimeout(resolve,2000));return window.Progress.cloud('intercambios')}).then(data=>swaps=data);
+  async function createSwap(extra){
+    const list=await readSwaps().catch(error=>{throw lost?unsure():error}),before=lost||list.trades.map(one=>one.id);
+    const made=({trades})=>trades.find(one=>one.status==='abierto'&&one.host&&!one.other&&!before.includes(one.id));
+    const enter=one=>window.Progress.cloud('intercambio',{id:one.id}).catch(()=>{throw unsure()});
+    if(lost&&made(list))return enter(made(list));
+    try{return await window.Progress.cloud('intercambio-crear',extra)}
+    catch(error){
+      if(error.status<500){lost=null;throw error}
+      lost=before;
+      const found=made(await readSwaps().catch(()=>{throw unsure()}));
+      if(found)return enter(found);
+      throw error;
+    }
+  }
+  // Pide algo de un intercambio. Devuelve la respuesta, o null si falla (y avisa: con conflict si es un 409 y, si no, con
+  // lo que diga el servidor).
   async function swap(action,extra,conflict){
     if(busy)return null;busy=true;
-    try{const data=await window.Progress.cloud(action,extra);if(data.trade){const was=room?.status;room=data.trade;if(data.units)roomUnits=data.units;if(room.status==='hecho'&&was!=='hecho')swapped()}return data}
-    catch(error){toast(error.status===409?conflict:error.status===400?'Ese código no es válido: son 6 letras y números.':failText(error,'No se pudo hacer. Inténtalo otra vez.'));return null}
+    try{const data=await(action==='intercambio-crear'?createSwap(extra):window.Progress.cloud(action,extra));if(data.trade){if(lost&&data.trade.host&&!lost.includes(data.trade.id))lost=null;const was=room?.status;room=data.trade;if(data.units)roomUnits=data.units;if(room.status==='hecho'&&was!=='hecho')swapped()}return data}
+    catch(error){toast(error.status===409&&conflict?conflict:error.status<500&&error.data?.error||failText(error,'No se pudo hacer. Inténtalo otra vez.'));return null}
     finally{busy=false;draw();patchSheet()}
   }
-  function swapped(){window.Progress.syncItems();toast('¡Intercambio hecho! Lo que has recibido ya está en tu armario.');load(true)}
+  const madeText=()=>room?.other?.offer.length?'¡Intercambio hecho! Lo que has recibido ya está en tu armario.':'Intercambio hecho. No has recibido nada a cambio.';
+  function swapped(){window.Progress.syncItems();toast(madeText());load(true)}
   // Mientras la sala está abierta se mira cada pocos segundos si el otro ha entrado, ha cambiado lo que da o ha confirmado.
   function watch(){
     clearInterval(poll);
@@ -522,7 +560,7 @@ ${board.orders.length?`<ul class="mk-lines">${board.orders.map(order).join('')}<
     const me=room.me,other=room.other,live=room.status==='abierto',done=room.status==='hecho',link=`${location.origin}/?intercambio=${room.code}`,empty=!me.offer.length&&!(other?.offer.length),theirs=esc(other?.name||'La otra persona');
     const picks=roomUnits.length?`<div class="mk-picks">${roomUnits.map(unit=>{const on=me.offer.some(one=>unitKey(one)===unitKey(unit));return `<button type="button" aria-pressed="${on}" data-trade-unit="${unitKey(unit)}"><span class="mk-thumb">${art(unit.edition)}</span><span><b>${nameOf(unit.edition)}</b> <small>${numbered(unit.serial,unit.edition)}${unit.serial<=LOW?' · número bajo':''}</small></span><i>${on?'Quitar':'Añadir'}</i></button>`}).join('')}</div>`:'<p class="mk-quiet">No tienes artículos de colección para dar. Puedes recibir sin dar nada a cambio.</p>';
     const step=!live?0:!other?1:me.ok||other.ok?3:2;
-    const state=!live?(done?'¡Intercambio hecho! Lo que has recibido ya está en tu armario.':room.status==='cancelado'?'Este intercambio se canceló: nadie dio ni recibió nada.':'Este intercambio caducó: nadie lo tocó en media hora.')
+    const state=!live?(done?madeText():room.status==='cancelado'?'Este intercambio se canceló: nadie dio ni recibió nada.':'Este intercambio caducó: nadie lo tocó en media hora.')
       :!other?'Esperando a que entre la otra persona.':empty?'Elegid qué dais: hace falta al menos un artículo.':me.ok&&other.ok?'Haciendo el cambio…':me.ok?`Has confirmado. Falta ${theirs}.`:other.ok?`${theirs} ha confirmado. Revisa lo que recibes y confirma tú.`:'Cuando estéis de acuerdo, confirmad los dos.';
     const actions=asking==='trade-cancel'?`<span class="mk-ask">¿Cancelar el intercambio? Nadie da ni recibe nada.</span><button type="button" class="mk-btn" data-ask="">No, seguir</button><button type="button" class="mk-btn" data-trade-cancel>Sí, cancelar</button>`
       :`<button type="button" class="mk-btn plain" data-ask="trade-cancel">Cancelar intercambio</button>${me.ok?'<button type="button" class="mk-btn" data-trade-ok="no">Quitar mi confirmación</button>':`<button type="button" class="mk-btn primary" data-trade-review${!other||empty?' disabled':''}>Revisar y confirmar</button>`}`;
@@ -530,7 +568,7 @@ ${board.orders.length?`<ul class="mk-lines">${board.orders.map(order).join('')}<
 ${live?`<ol class="mk-steps" aria-label="Pasos del intercambio">${['Invitar','Elegir','Confirmar'].map((label,i)=>`<li${step===i+1?' aria-current="step"':step>i+1?' class="done"':''}><i>${i+1}</i>${label}</li>`).join('')}</ol>`:''}
 ${live&&!other?`<section class="mk-panel mk-code"><p>Pásale este código a la otra persona, o envíale el enlace:</p><p class="mk-code-big">${esc(room.code)}</p><div class="mk-actions center"><button type="button" class="mk-btn small" data-copy="${esc(room.code)}" data-copied="Código copiado: pásaselo a la otra persona.">Copiar código</button><button type="button" class="mk-btn small" data-copy="${esc(link)}" data-copied="Enlace del intercambio copiado.">Copiar enlace</button></div></section>`:''}
 <div class="mk-trade"><section class="mk-panel"><h4 class="mk-who">${face(me.avatar)}<span>${live?'Tú das':done?'Diste':'Ibas a dar'}</span>${me.ok&&live?tag('Confirmado','win'):''}</h4>${lot(me.offer,live?'Todavía no has puesto nada.':'Nada.')}${live?`<h5 class="mk-sub">Mis artículos de colección</h5>${picks}`:''}</section>
-<section class="mk-panel"><h4 class="mk-who">${other?face(other.avatar):''}<span>${live?'Tú recibes':done?'Recibiste':'Ibas a recibir'}${other?` de ${theirs}`:''}</span>${other?.ok&&live?tag('Confirmado','win'):''}</h4>${other?lot(other.offer,live?`${theirs} todavía no ha puesto nada.`:'Nada.'):'<p class="mk-quiet">Aún no ha entrado nadie.</p>'}</section></div>
+<section class="mk-panel"><h4 class="mk-who">${other?face(other.avatar):''}<span>${live?'Tú recibes':done?'Recibiste':'Ibas a recibir'}${other?` de ${theirs}`:''}</span>${other?.ok&&live?tag('Confirmado','win'):''}</h4>${other?lot(other.offer,live?`${theirs} todavía no ha puesto nada.`:'Nada.'):'<p class="mk-quiet">Aún no ha entrado nadie.</p>'}${other&&!other.blocked&&window.Moderation?Moderation.tools({kind:'intercambio',id:room.id},other.name||'Jugador'):''}</section></div>
 ${live&&!empty?`<p class="mk-quiet">El valor orientativo suma lo que se pagó por la última unidad vendida de cada artículo. Un número bajo (del 1 al ${LOW}) cuenta ahí como una unidad normal, aunque suele valer bastante más.</p>`:''}
 <section class="mk-panel mk-trade-foot"><p class="mk-state" role="status">${state}</p>${live?`<p class="mk-fine">Solo se mueven artículos, nunca faradios. Al confirmar los dos, el cambio se hace al momento y no se puede deshacer. Si alguien cambia lo que da, hay que volver a confirmar.</p>
 <div class="mk-actions">${actions}</div>`:done?'<div class="mk-actions"><button type="button" class="mk-btn" data-armario>Ir a mi armario</button></div>':''}</section>`;
@@ -538,11 +576,11 @@ ${live&&!empty?`<p class="mk-quiet">El valor orientativo suma lo que se pagó po
   function swapsTab(){
     if(room)return swapRoom();
     const list=swaps?.trades||[],rules=swaps?.rules,names=units=>(units||[]).map(unit=>unitName(unit.edition,unit.serial)).join(', ')||'nada';
-    const line=one=>`<li class="mk-line"><span class="mk-stack"><span>${one.other?`Con <b>${esc(one.other.name)}</b>`:'<b>Esperando a alguien</b>'} <small>· ${ago(one.updatedAt)}</small></span><small>${one.status==='hecho'?`Diste ${names(one.me?.offer)} · Recibiste ${names(one.other?.offer)}`:`Código ${esc(one.code)}`}</small></span><span class="mk-actions">${tag(STATUS[one.status]||one.status,one.status==='hecho'?'win':one.status==='abierto'?'mine':'out')}${one.status==='abierto'?`<button type="button" class="mk-btn small" data-trade-open="${one.id}">Abrir</button>`:''}</span></li>`;
+    const line=one=>`<li class="mk-line"><span class="mk-stack"><span>${one.other?`Con <b>${esc(one.other.name)}</b>`:'<b>Esperando a alguien</b>'} <small>· ${ago(one.updatedAt)}</small></span><small>${one.status==='hecho'?`Diste ${names(one.me?.offer)} · Recibiste ${names(one.other?.offer)}`:`Código ${esc(one.code)}`}</small></span><span class="mk-actions">${tag(STATUS[one.status]||one.status,one.status==='hecho'?'win':one.status==='abierto'?'mine':'out')}${one.status==='abierto'?`<button type="button" class="mk-btn small" data-trade-open="${one.id}">Abrir</button>`:''}</span>${one.other&&!one.other.blocked&&window.Moderation?Moderation.tools({kind:'intercambio',id:one.id},one.other.name||'Jugador'):''}</li>`;
     return `<section class="mk-sec"><header class="mk-head"><h3>Intercambios</h3><p>Cambia artículos de colección con otro jugador, sin faradios de por medio. Quien quiera cobrar en faradios, vende en el mercado.</p></header>
 <ol class="mk-ways"><li><i>1</i><span><b>Invitar</b> Creas un intercambio y le pasas el código a la otra persona.</span></li><li><i>2</i><span><b>Elegir</b> Cada uno pone lo que da y ve lo que recibe.</span></li><li><i>3</i><span><b>Confirmar</b> Cuando confirmáis los dos, el cambio se hace al momento.</span></li></ol>
-<div class="mk-trade"><section class="mk-panel"><h4>Empezar un intercambio</h4><p class="mk-quiet">Te damos un código para que se lo pases a la otra persona.</p><button type="button" class="mk-btn primary" data-trade-new>Crear intercambio</button></section>
-<section class="mk-panel"><h4><label for="mk-code">Tengo un código</label></h4><p class="mk-quiet">Escribe las 6 letras y números que te han pasado.</p><div class="mk-join"><input type="text" id="mk-code" data-code size="6" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABC123" value="${esc(joinCode)}"><button type="button" class="mk-btn" data-trade-join>Entrar</button></div></section></div></section>
+${levelBanner()||`<div class="mk-trade"><section class="mk-panel"><h4>Empezar un intercambio</h4><p class="mk-quiet">Te damos un código para que se lo pases a la otra persona.</p><button type="button" class="mk-btn primary" data-trade-new>Crear intercambio</button></section>
+<section class="mk-panel"><h4><label for="mk-code">Tengo un código</label></h4><p class="mk-quiet">Escribe las 6 letras y números que te han pasado.</p><div class="mk-join"><input type="text" id="mk-code" data-code size="6" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABC123" value="${esc(joinCode)}"><button type="button" class="mk-btn" data-trade-join>Entrar</button></div></section></div>`}</section>
 <section class="mk-sec"><header class="mk-head"><h3>Mis intercambios <small>${list.length}</small></h3></header>
 ${!swaps?'<p class="mk-empty">Cargando…</p>':list.length?`<ul class="mk-lines">${list.map(line).join('')}</ul>`:`<p class="mk-empty">Todavía no has hecho ninguno.${rules?` Un intercambio caduca si nadie lo toca en ${rules.minutes} minutos.`:''}</p>`}</section>`;
   }
@@ -574,7 +612,7 @@ ${!swaps?'<p class="mk-empty">Cargando…</p>':list.length?`<ul class="mk-lines"
     const has=show.mine?'tienes':'tiene',kinds=Object.values(Avatar.FINISHES||{}).map(one=>one.label);
     const finishes=show.finishes.map(key=>{const [part,id]=key.split(':'),entry=Avatar.find(part,id);return entry?`<li class="mk-shelf" data-finish="${entry.finish}"><span class="mk-shelf-art">${Avatar.render(Avatar.preview(entry,entry.for||body()),Avatar.framing(entry))}<span class="mk-tag finish">${Avatar.FINISHES[entry.finish].label}</span></span><b class="mk-shelf-name">${entry.name}</b></li>`:''}).join('');
     const units=show.units.map(unit=>`<li class="mk-shelf"><button type="button" class="mk-shelf-main" data-item="${unit.edition}" data-serial="${unit.serial}" aria-label="${esc(unitName(unit.edition,unit.serial))}${unit.listed?', en venta':''}: verla en el mercado"><span class="mk-shelf-art">${art(unit.edition)}${unit.listed?'<span class="mk-tag sale">En venta</span>':''}</span><b class="mk-shelf-num">N.º ${unit.serial}</b><span class="mk-shelf-name">${nameOf(unit.edition)}${unit.serial<=LOW?' · número bajo':''}</span></button></li>`).join('');
-    return `<p class="mk-quiet">${show.mine?'Tienes':'Tiene'} <b>${plural(show.units.length,'unidad de colección','unidades de colección')}</b>${show.units.length?`, de ${show.editions===1?'1 artículo':`${int(show.editions)} artículos distintos`} (han salido ${int(show.released)})`:''}, y <b>${plural(show.finishes.length,'pieza con acabado','piezas con acabado')}</b>.</p>
+    return `<p class="mk-quiet">${show.mine?'Tienes':'Tiene'} <b>${plural(show.units.length,'unidad de colección','unidades de colección')}</b>${show.units.length?`, de ${show.editions===1?'1 artículo':`${int(show.editions)} artículos distintos`} (han salido ${int(show.released)}),`:''} y <b>${plural(show.finishes.length,'pieza con acabado','piezas con acabado')}</b>.</p>
 <h5 class="mk-sub">Artículos de colección</h5>
 ${units?`<ul class="mk-shelves">${units}</ul>`:`<p class="mk-quiet">Todavía no ${has} ninguno.</p>`}
 <h5 class="mk-sub">Piezas con acabado</h5>
@@ -585,7 +623,7 @@ ${finishes?`<ul class="mk-shelves">${finishes}</ul>`:`<p class="mk-quiet">Todav�
     if(shown&&!shown.mine){
       const who=esc(shown.name||'este jugador');
       return `<button type="button" class="mk-back" data-gallery-back>${icon('atras')}Todas las vitrinas</button>
-<section class="mk-panel"><h4 class="mk-who">${face(shown.avatar)}<span>Vitrina de ${who}</span></h4>${showcaseBody(shown)}</section>
+<section class="mk-panel"><h4 class="mk-who">${face(shown.avatar)}<span>Vitrina de ${who}</span></h4>${window.Moderation?.tools({kind:'vitrina',code:shown.code},shown.name||'Jugador')||''}${showcaseBody(shown)}</section>
 <section class="mk-panel mk-propose"><div><b>¿Te interesa algo de ${who}?</b><p class="mk-quiet">Lo que lleva la etiqueta «En venta» se puede comprar en el mercado: tócalo. Para lo demás, crea un intercambio y pásale el código.</p></div><button type="button" class="mk-btn" data-trade-new>Crear un intercambio</button></section>`;
     }
     const link=gallery?.code?`${location.origin}/?vitrina=${gallery.code}`:'',me=esc(identity().name);
@@ -599,7 +637,7 @@ ${showcaseBody(gallery)}`;
     return `<section class="mk-sec"><header class="mk-head"><h3>Vitrinas</h3><p>Aquí se enseñan las colecciones: los artículos numerados y las piezas con acabado de cada jugador. La tuya solo se ve si tú quieres.</p></header>
 <section class="mk-panel"><h4>Mi vitrina</h4>${mine}</section></section>
 <section class="mk-sec"><header class="mk-head"><h3>Coleccionistas <small>${collectors?collectors.length:0}</small></h3><p>Ordenados por lo que tienen. Toca a uno para ver su vitrina.</p></header>
-${!collectors?'<p class="mk-empty">Cargando…</p>':collectors.length?`<ul class="mk-lines">${collectors.map(line).join('')}</ul>`:'<p class="mk-empty">Todavía nadie enseña su vitrina. Puedes ser el primero.</p>'}</section>`;
+${!collectors?'<p class="mk-empty">Cargando…</p>':collectors.length?`<ul class="mk-lines">${collectors.map(line).join('')}</ul>`:'<p class="mk-empty">Todavía nadie enseña su vitrina. Estrena tú la lista.</p>'}</section>`;
   }
 
   // ---------- La hoja: confirmar una compra, pujar, poner en venta, aceptar o hacer una oferta, el saldo y la ayuda.
@@ -610,7 +648,9 @@ ${!collectors?'<p class="mk-empty">Cargando…</p>':collectors.length?`<ul class
   const head=(edition,serial)=>`<div class="mk-sheet-item"><span class="mk-thumb big">${art(edition)}</span><span><b>${nameOf(edition)}</b><small>${serial?numbered(serial,edition):`Cualquier unidad · ${int(statOf(edition)?.total||0)} numeradas`}</small>${serial&&serial<=LOW?`<span class="mk-tags">${LOWTAG}</span>`:''}</span></div>`;
   const lines=list=>`<dl class="mk-break">${list.filter(Boolean).map(([label,value,tone=''])=>`<div class="${tone}"><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`;
   // Una nota bajo un campo: [tono, texto]. «warn» va en un recuadro (conviene revisarlo antes de seguir); «bad» es un error.
-  const say=note=>!note||!note[1]?'':note[0]==='warn'?`<p class="mk-warn">${icon('aviso')}<span>${note[1]}</span></p>`:`<p class="mk-fine ${note[0]}">${note[1]}</p>`;
+  // En los avisos hablados, «50 ≈» se lee «50 faradios».
+  const leida=text=>text.replace(/(\d\s?)≈/g,'$1<span aria-hidden="true">≈</span><span class="sr-only"> faradios</span>');
+  const say=note=>!note||!note[1]?'':note[0]==='warn'?`<p class="mk-warn">${icon('aviso')}<span>${leida(note[1])}</span></p>`:`<p class="mk-fine ${note[0]}">${leida(note[1])}</p>`;
   // El resumen del pie: qué es y la cifra, bien grande (sin cifra, solo la frase), y debajo lo que conviene saber.
   const total=(label,value,sub='',tone='')=>`<div class="mk-total ${tone}"><p><span>${label}</span>${value?`<b>${value}</b>`:''}</p>${sub?`<small>${sub}</small>`:''}</div>`;
   // Las cifras de los campos se enseñan con sus puntos de millar (1.450), que es como se leen.
@@ -659,13 +699,24 @@ ${!collectors?'<p class="mk-empty">Cargando…</p>':collectors.length?`<ul class
     delete map[form.unit];map[form.unit]={mode:form.mode,price:form.price,start:form.start,hours:Number(form.hours),withCap:form.withCap,cap:form.cap};
     store(FORMS,JSON.stringify(Object.fromEntries(Object.entries(map).slice(-20))));
   }
+  // Lo que se acepta es lo que se ha leído (sheet.seen: la versión del intercambio o la oferta que se aceptaba). Si cambia
+  // con la hoja abierta, se avisa y el botón pasa a pedir que se revise: ningún toque confirma lo que no se ha visto.
+  const current=view=>view.type==='trade'?room?.version:board.sellNow?.[view.unit.split(':')[0]];
+  const again=text=>`<p class="mk-warn" role="alert">${icon('aviso')}<span>${text}</span></p>`,REREAD='<button type="button" class="mk-btn primary" data-reread>Revisar el cambio</button>';
+  // Se pidió comprar (sheet.want) y la unidad ya está entre las propias: la compra llegó aunque se perdiera la respuesta.
+  const arrived=()=>{
+    const want=sheet.want;
+    if(!want||!board.units.some(one=>one.edition===want.edition&&one.serial===want.serial))return null;
+    sheet={type:'done',...want};return SHEETS.done();
+  };
   const SHEETS={
     buy(){
+      if(lowLevel())return gone('Todavía no puedes comprar',lowLevel());
       const listing=board.listings.find(one=>one.id===sheet.id);
-      if(!listing||listing.buyNow==null)return gone('Ya no está en venta','Alguien se te ha adelantado o el vendedor la ha retirado.');
+      if(!listing||listing.buyNow==null)return arrived()||gone('Ya no está en venta','Alguien se te ha adelantado o el vendedor la ha retirado.');
       const mine=reachOf(listing),short=listing.buyNow-mine,block=sellBlock(),rules=board.rules;
       const resale=block?.why==='nivel'?`Para volver a venderla hace falta el nivel ${rules.level} (tienes el ${board.level}). De cada venta, el mercado se queda un ${rules.fee} %.`
-        :block?.why==='cuenta'?`Para volver a venderla hace falta una cuenta con el correo comprobado. De cada venta, el mercado se queda un ${rules.fee} %.`:`Si más adelante la vendes, el mercado se queda un ${rules.fee} % del precio.`;
+        :block?.why==='cuenta'?`Para volver a venderla hace falta una cuenta con el correo comprobado. De cada venta, el mercado se queda un ${rules.fee}\u00a0%.`:`Si más adelante la vendes, el mercado se queda un ${rules.fee}\u00a0% del precio.`;
       // Si en el armario queda nueva y más barata, se dice antes de pagar de más (allí no se elige el número).
       const fresh=newOf(listing.edition),closet=fresh.can&&fresh.edition.price<listing.buyNow?`<div class="mk-note with-btn"><p>Nueva, en el armario, cuesta <b>${coins(fresh.edition.price)}</b>: ${coins(listing.buyNow-fresh.edition.price)} menos. Allí no eliges el número (te toca el siguiente libre) y es una por cuenta.</p><button type="button" class="mk-btn small" data-armario="${listing.edition}">Ir al armario</button></div>`:'';
       return {title:'Comprar ya',body:`${head(listing.edition,listing.serial)}<div data-live="cuenta">${lines([['Precio',coins(listing.buyNow)],['Tu saldo',coins(mine)]])}
@@ -674,11 +725,12 @@ ${short>0?`<p class="mk-fine bad">No te llegan los faradios.</p><p class="mk-fin
         foot:`${short>0?total('Te faltan',coins(short),'','bad'):total('Te quedarán',coins(mine-listing.buyNow),'La compra es inmediata y no se puede deshacer.')}<button type="button" class="mk-btn" data-close>${sheet.back?'Volver':'Cancelar'}</button>${short>0?`<button type="button" class="mk-btn primary" data-offer="${listing.edition}">Hacer una oferta</button>`:`<button type="button" class="mk-btn primary" data-confirm${busy?' disabled':''}>${busy?'Comprando…':`Comprar por ${coins(listing.buyNow)}`}</button>`}`};
     },
     bid(){
+      if(lowLevel())return gone('Todavía no puedes pujar',lowLevel());
       const listing=board.listings.find(one=>one.id===sheet.id),rules=board.rules;
-      if(!listing||!isAuction(listing)||listing.endsAt<=now())return gone('La subasta ha terminado','Ya no se puede pujar por esta unidad.');
+      if(!listing||!isAuction(listing)||listing.endsAt<=now())return arrived()||gone('La subasta ha terminado','Ya no se puede pujar por esta unidad.');
       const status=`<div class="mk-pair"><div><small>${listing.topBid?'Puja actual':'Precio inicial'}</small><b>${coins(listing.topBid||listing.startBid)}</b><small>${listing.bids?plural(listing.bids,'puja','pujas'):'Sin pujas todavía'}</small></div><div><small>Termina en</small><b>${clock(listing.endsAt,listing.id,true)}</b></div></div>`;
       if(listing.winning)return {title:'Vas ganando',body:`${head(listing.edition,listing.serial)}<div data-live="estado">${status}</div><p class="mk-lead">Tu puja de ${coins(listing.topBid)} es la más alta. Si nadie te supera antes de que termine, es tuya.</p>`,foot:'<button type="button" class="mk-btn primary" data-close>Entendido</button>'};
-      const flawed=flaw(sheet.amount,`Escribe tu puja: como mínimo, ${int(listing.minBid)} ≈.`),amount=flawed?NaN:Number(sheet.amount),enough=!flawed&&amount>=listing.minBid;
+      const flawed=flaw(sheet.amount,`Escribe tu puja: como mínimo, ${int(listing.minBid)}\u00a0≈.`),amount=flawed?NaN:Number(sheet.amount),enough=!flawed&&amount>=listing.minBid;
       // buys = la cifra llega al «Comprar ya»: se compra por ese precio, no por lo escrito.
       const buys=enough&&listing.buyNow!=null&&amount>=listing.buyNow,cost=buys?listing.buyNow:amount,short=enough?Math.max(0,cost-have()):0;
       // wild = una cifra muy por encima de la mínima: suele ser un cero de más, y en una subasta se paga lo que se puja.
@@ -693,8 +745,8 @@ ${short>0?`<p class="mk-fine bad">No te llegan los faradios.</p><p class="mk-fin
       const unit=listing.minBid<200?10:listing.minBid<2000?50:listing.minBid<10000?100:listing.minBid<100000?500:5000,up=Math.floor(listing.minBid/unit)*unit+unit;
       const quick=[listing.minBid,up,up+unit].filter(value=>value<=rules.maxPrice&&(listing.buyNow==null||value<listing.buyNow));
       return {title:'Pujar',steady:true,bad:(flawed&&flawed[0]==='bad')||(!flawed&&(!enough||short))?'amount':'',body:`${head(listing.edition,listing.serial)}
-<div data-live="estado">${status}${sheet.note?`<p class="mk-warn" role="alert">${icon('aviso')}<span>${sheet.note}</span></p>`:''}</div>
-<div class="mk-field"><label for="mk-f-amount">Tu puja</label>${stepper('amount',sheet.amount,true)}<div data-live="minimo"><small>${listing.topBid?`Como mínimo, ${coins(listing.minBid)}: cada puja tiene que superar a la anterior en un ${rules.step} % al menos.`:`Como mínimo, ${coins(listing.minBid)}, que es el precio inicial.`}</small><div class="mk-chips" role="group" aria-label="Cifras rápidas">${quick.map((value,i)=>`<button type="button" data-set="${value}" data-for="amount"${i?'':` aria-label="La mínima: ${int(value)} faradios"`}>${coins(value)}</button>`).join('')}</div></div></div>
+<div data-live="estado">${status}${sheet.note?`<p class="mk-warn" role="alert">${icon('aviso')}<span>${leida(sheet.note)}</span></p>`:''}</div>
+<div class="mk-field"><label for="mk-f-amount">Tu puja</label>${stepper('amount',sheet.amount,true)}<div data-live="minimo"><small>${listing.topBid?`Como mínimo, ${coins(listing.minBid)}: cada puja tiene que superar a la anterior en un ${rules.step}\u00a0% al menos.`:`Como mínimo, ${coins(listing.minBid)}, que es el precio inicial.`}</small><div class="mk-chips" role="group" aria-label="Cifras rápidas">${quick.map((value,i)=>`<button type="button" data-set="${value}" data-for="amount"${i?'':` aria-label="La mínima: ${int(value)} faradios"`}>${coins(value)}</button>`).join('')}</div></div></div>
 ${noteZone('amount',say(note))}
 <div data-live="extra">${listing.buyNow!=null&&!buys?`<button type="button" class="mk-link" data-buy="${listing.id}"><span>O cómprala ya por ${coins(listing.buyNow)}, sin esperar</span></button>`:''}</div>
 <p class="mk-fine quiet">Si alguien puja en el último minuto, el reloj vuelve a 1 minuto para que dé tiempo a responder.</p>`,
@@ -705,7 +757,7 @@ ${noteZone('amount',say(note))}
       if(!unit)return gone('Ya no tienes esta unidad','Puede que la hayas vendido o intercambiado.');
       const current=unit.listing?board.listings.find(one=>one.id===unit.listing):null;
       // Cambiar el precio vale mientras siga en venta a precio fijo; poner en venta, mientras no lo esté ya.
-      if(sheet.replace?(!current||current.id!==sheet.replace||isAuction(current)):!!unit.listing)return sheet.replace?gone('Ya no se puede cambiar','Puede que se acabe de vender o que ya no esté en venta.'):gone('Ya está en venta','Para cambiar el precio, usa «Cambiar precio» en su anuncio o retírala de la venta.');
+      if(sheet.replace?(!current||current.id!==sheet.replace||isAuction(current)):!!unit.listing)return sheet.replace?gone('Ya no se puede cambiar','Puede que se acabe de vender o que ya no esté en venta.'):gone('Ya está en venta',`Para cambiar el precio, usa «Cambiar precio» en su ${ANUNCIO} o retírala de la venta.`);
       const block=sellBlock(),rules=board.rules,one=statOf(edition),top=board.sellNow?.[edition]||0,floor=cheapest(edition)?.buyNow??null,low=serial<=LOW,shop=piece(edition)?.edition,fresh=one?one.total-one.minted:0;
       if(block&&block.why!=='tope')return gone('Todavía no puedes vender',block.text);
       const instant=top?`<div class="mk-instant${low?' calm':''}"><div><b>Un comprador ofrece ${coins(top)}</b><p>Es por cualquier unidad. Si aceptas, recibes ${coins(netOf(top))} ahora mismo.${low?' Ojo: la tuya es un número bajo y suele valer más.':''}</p></div><button type="button" class="mk-btn small" data-sellnow="${sheet.unit}">Aceptar oferta</button></div>`:'';
@@ -736,12 +788,12 @@ ${noteZone('amount',say(note))}
           :shop&&fresh>0&&price>shop.price?['',`Aún quedan ${int(fresh)} nuevas en el armario por ${coins(shop.price)} (una por cuenta, desde el nivel ${shop.level}). Por más de eso te la comprará sobre todo quien no pueda comprarla allí.`]:'';
         // Si lo que toca es aceptar la oferta, el pie dice lo que se cobra aceptándola, no lo que daría el precio escrito.
         gets=accept?total('Si aceptas la oferta, recibes',coins(netOf(top)),`Con tu precio de ${coins(price)} recibirías ${coins(netOf(price))}`)
-          :total('Tú recibes',coins(netOf(price)),`El comprador paga ${coins(price)} · comisión del ${rules.fee} %: −${coins(feeOf(price))}`);
+          :total('Tú recibes',coins(netOf(price)),`El comprador paga ${coins(price)} · comisión del ${rules.fee}\u00a0%: −${coins(feeOf(price))}`);
       }else if(check.ok){
         const start=check.startBid;
         advice=top>0&&start<top?['warn',`El precio inicial está por debajo de lo que ya ofrece un comprador (${coins(top)}). Si solo llega una puja, cobrarías menos que aceptando su oferta.`]
           :reference>0&&start>reference*(low?25:5)?['warn',`El precio inicial es muchísimo más de lo que se está pagando (${named}: ${coins(reference)}): es muy difícil que alguien puje. Revisa la cifra.`]:'';
-        gets=total('Si se vende, recibes al menos',coins(netOf(start)),`Comisión del ${rules.fee} % del precio final${check.buyNow!=null?` · con «Comprar ya», recibes ${coins(netOf(check.buyNow))}`:''}`);
+        gets=total('Si se vende, recibes al menos',coins(netOf(start)),`Comisión del ${rules.fee}\u00a0% del precio final${check.buyNow!=null?` · con «Comprar ya», recibes ${coins(netOf(check.buyNow))}`:''}`);
       }
       // Bajo cada campo, su error (en rojo) o, si no lo hay, el consejo sobre el precio.
       const zone=(field,main)=>noteZone(field,!check.ok&&check.field===field?say(check.note):main?say(advice):'');
@@ -761,14 +813,15 @@ ${auction?`<div class="mk-field"><label for="mk-f-start">Precio inicial</label>$
       if(!unit)return gone('Ya no tienes esta unidad','Puede que la hayas vendido o intercambiado.');
       if(unit.listing&&(!listing||listing.bids))return gone('Ahora no se puede','Está en una subasta con pujas (o a punto de cerrarse): ya no se puede retirar para venderla así.');
       if(!top)return gone('Ya no hay ofertas','Quien ofrecía ha cancelado o ya ha comprado otra unidad.');
-      const fee=feeOf(top),low=serial<=LOW;
-      return {title:'Aceptar oferta',body:`${head(edition,serial)}<div data-live="cuenta">${lines([['Un comprador ofrece',coins(top)],[`Comisión del mercado (${board.rules.fee} %)`,`−${coins(fee)}`]])}
+      const fee=feeOf(top),low=serial<=LOW,changed=sheet.seen!==top;
+      return {title:'Aceptar oferta',body:`${head(edition,serial)}<div data-live="cuenta">${changed||sheet.changed?again('La oferta ha cambiado. Revísala antes de vender.'):''}${lines([['Un comprador ofrece',coins(top)],[`Comisión del mercado (${board.rules.fee}\u00a0%)`,`−${coins(fee)}`]])}
 ${low?`<p class="mk-warn">${icon('aviso')}<span>Tu unidad es un <b>número bajo</b> y esta oferta es por cualquier unidad. Los números bajos suelen venderse por bastante más: piénsalo antes de aceptar.</span></p>`:''}
-${listing?`<p class="mk-fine">Ahora la tienes ${isAuction(listing)?'en subasta, sin pujas':`en venta por ${coins(listing.buyNow)}`}: al aceptar, ese anuncio se retira.</p>`:''}
+${listing?`<p class="mk-fine">Ahora la tienes ${isAuction(listing)?'en subasta, sin pujas':`en venta por ${coins(listing.buyNow)}`}: al aceptar, ese ${ANUNCIO} se retira.</p>`:''}
 <p class="mk-fine">Le vendes a quien más ofrece ahora mismo y cobras al momento.</p></div>`,
-        foot:`${total('Recibes ahora',coins(top-fee),'La venta es inmediata y no se puede deshacer.')}<button type="button" class="mk-btn" data-close>${sheet.back?'Volver':'Cancelar'}</button><button type="button" class="mk-btn primary" data-confirm${low?` data-risky="${top}"`:''}${busy?' disabled':''}>${busy?'Vendiendo…':low&&sheet.sure===String(top)?`Sí, vender por ${coins(top)}`:`Vender por ${coins(top)}`}</button>`};
+        foot:`${total('Recibes ahora',coins(top-fee),'La venta es inmediata y no se puede deshacer.')}<button type="button" class="mk-btn" data-close>${sheet.back?'Volver':'Cancelar'}</button>${changed?REREAD:`<button type="button" class="mk-btn primary" data-confirm${low?` data-risky="${top}"`:''}${busy||sheet.wait?' disabled':''}>${busy?'Vendiendo…':low&&sheet.sure===String(top)?`Sí, vender por ${coins(top)}`:`Vender por ${coins(top)}`}</button>`}`};
     },
     offer(){
+      if(lowLevel())return gone('Todavía no puedes hacer ofertas',lowLevel());
       const edition=sheet.edition,one=statOf(edition);if(!one)return null;
       const rules=board.rules,best=cheapest(edition),mine=board.orders.filter(order=>order.edition===edition),full=board.orders.length>=rules.orders,rival=board.sellNow?.[edition]||0;
       const flawed=flaw(sheet.price,'Escribe cuánto pagarías como mucho.'),price=flawed?NaN:Number(sheet.price),valid=!flawed;
@@ -788,7 +841,7 @@ ${listing?`<p class="mk-fine">Ahora la tienes ${isAuction(listing)?'en subasta, 
       const blocked=!valid||!!short||(full&&!buys);
       // Lo que costaría: la oferta o, si ya hay una en venta por eso o menos, su precio. lacking = lo que falta para pagarlo.
       const cost=buys?best.buyNow:price,lacking=valid?Math.max(0,cost-have()):0;
-      return {title:'Hacer una oferta',steady:true,bad:(flawed&&flawed[0]==='bad')||short?'price':'',body:`${head(edition)}<p class="mk-lead">Di cuánto pagarías por <b>cualquier unidad</b> de este artículo (no eliges el número). Si un vendedor acepta, es tuya al momento, aunque no estés conectado.</p>
+      return {title:'Hacer una oferta',steady:true,bad:(flawed&&flawed[0]==='bad')||short?'price':'',body:`${head(edition)}<p class="mk-lead">Di cuánto pagarías por <b>cualquier unidad</b> de este artículo (no eliges el número). Si un vendedor acepta, es tuya al momento, aunque no estés en línea.</p>
 <div class="mk-field"><label for="mk-f-price">Tu oferta</label>${stepper('price',sheet.price,true)}${noteZone('price',`${say(note)}${mine.length&&!buys?`<p class="mk-fine">Ya tienes ${mine.length===1?`una oferta de ${coins(mine[0].price)}`:`${mine.length} ofertas`} por este artículo. Esta sería otra más: no la sustituye.</p>`:''}`)}</div>${refs(hints,'price')}
 <p class="mk-fine quiet">Las ofertas no caducan: siguen abiertas hasta que un vendedor acepte o las canceles.</p>`,
         foot:`${lacking?total('Te faltan',coins(lacking),`Tu saldo: ${coins(have())}`,'bad'):total('Te quedarán',valid?coins(have()-cost):'—',`Tu saldo: ${coins(have())}${buys?' · comprándola ya':''}`)}<button type="button" class="mk-btn" data-close>${sheet.back?'Volver':'Cancelar'}</button>${buys?`<button type="button" class="mk-btn primary" data-buy="${best.id}">Comprar ya por ${coins(best.buyNow)}</button>`
@@ -799,13 +852,13 @@ ${listing?`<p class="mk-fine">Ahora la tienes ${isAuction(listing)?'en subasta, 
       if(!room||room.status!=='abierto'||!room.other)return gone('El intercambio ha cambiado','Ya no se puede confirmar: mira cómo ha quedado.');
       const me=room.me,other=room.other,theirs=esc(other.name||'la otra persona'),mine=worth(me.offer),yours=worth(other.offer),myLows=lowsIn(me.offer),theirLows=lowsIn(other.offer);
       // Lo que conviene mirar antes de confirmar: un regalo, dar números bajos sin recibirlos o dar bastante más valor.
-      const warn=!other.offer.length?['warn',`No recibes nada a cambio: es un regalo tuyo para ${theirs}.`]:!me.offer.length?['',`No das nada a cambio: es un regalo de ${theirs}.`]
+      const warn=!other.offer.length&&!me.offer.length?['warn','Ahora mismo nadie da nada: hace falta al menos un artículo.']:!other.offer.length?['warn',`No recibes nada a cambio: es un regalo tuyo para ${theirs}.`]:!me.offer.length?['',`No das nada a cambio: es un regalo de ${theirs}.`]
         :myLows>theirLows?['warn',`Das ${myLows===1?'un número bajo':`${myLows} números bajos`} y recibes ${theirLows===1?'solo uno':theirLows?`solo ${theirLows}`:'ninguno'}. Un número bajo suele valer bastante más que una unidad normal: el valor orientativo no lo cuenta.`]
         :mine&&yours&&mine>yours*1.5?['warn',`Según las últimas ventas, lo que das vale bastante más que lo que recibes (${coins(mine)} frente a ${coins(yours)}).`]:'';
-      return {title:'Confirmar el intercambio',body:`<div data-live="cambio">${sheet.version!==room.version?`<p class="mk-warn" role="alert">${icon('aviso')}<span>${theirs} ha cambiado lo que da. Revísalo otra vez antes de confirmar.</span></p>`:''}
+      return {title:'Confirmar el intercambio',body:`<div data-live="cambio">${sheet.seen!==room.version||sheet.changed?again(`${theirs} ha cambiado lo que da. Revísalo antes de confirmar.`):''}
 <h4 class="mk-sub">Tú das</h4>${lot(me.offer,'Nada.')}<h4 class="mk-sub">Tú recibes de ${theirs}</h4>${lot(other.offer,'Nada.')}${say(warn)}</div>
 <p class="mk-fine">Solo se mueven artículos, nunca faradios. El cambio se hace cuando confirméis los dos.</p>`,
-        foot:`${total('Al confirmar los dos, se hace el cambio','','No se puede deshacer.')}<button type="button" class="mk-btn" data-close>Volver</button><button type="button" class="mk-btn primary" data-confirm${busy||(!me.offer.length&&!other.offer.length)?' disabled':''}>Confirmar</button>`};
+        foot:`${total('Al confirmar los dos, se hace el cambio','','No se puede deshacer.')}<button type="button" class="mk-btn" data-close>Volver</button>${sheet.seen!==room.version?REREAD:`<button type="button" class="mk-btn primary" data-confirm${busy||sheet.wait||(!me.offer.length&&!other.offer.length)?' disabled':''}>Confirmar</button>`}`};
     },
     done(){
       return {title:'¡Es tuya!',body:`<div class="mk-done"><span class="mk-done-art">${art(sheet.edition,'stage')}</span><p><b>${nameOf(sheet.edition)}</b> · ${numbered(sheet.serial,sheet.edition)}</p><p class="mk-quiet">La has comprado por ${coins(sheet.price)}. Ya está en tu armario: póntela cuando quieras.</p></div>`,
@@ -829,11 +882,12 @@ ${listing?`<p class="mk-fine">Ahora la tienes ${isAuction(listing)?'en subasta, 
         foot:'<button type="button" class="mk-btn primary" data-close>Entendido</button>'};
     },
     help(){
-      const rules=board?.rules||{fee:10,level:10,max:3,orders:5,step:5};
+      const rules=board?.rules||{fee:10,level:10,days:7,max:3,orders:5,step:5};
       return {title:'Cómo funciona el mercado',wide:true,body:`<div class="mk-help">
 <section><h4>Qué se compra y se vende</h4><p>Solo <b>artículos de colección</b>: ropa de edición limitada. De cada artículo hay un número cerrado de unidades y cada una lleva su número, por ejemplo «N.º 37 de 500». Las del 1 al ${LOW} son <b>números bajos</b>: hay muy pocas y los coleccionistas suelen pagarlas mejor. La ropa normal de la tienda y de los cofres no se vende aquí.</p></section>
-<section><h4>Tres formas de conseguir uno</h4><ul><li><b>Comprar ya.</b> Pagas el precio que pide el vendedor y es tuyo al momento.</li><li><b>Subasta.</b> Pujas contra otros jugadores y, cuando se acaba el tiempo, se lo lleva la puja más alta. Cada puja tiene que superar a la anterior en un ${rules.step} % al menos y no se puede retirar. Si te superan, tus faradios vuelven a tu saldo. Si alguien puja en el último minuto, el reloj vuelve a 1 minuto.</li><li><b>Oferta.</b> Dices cuánto pagarías por cualquier unidad de un artículo (no eliges el número). Si un vendedor acepta, es tuyo aunque no estés conectado. No caduca y puedes cancelarla cuando quieras; puedes tener ${rules.orders} abiertas.</li></ul><p>Mientras queden unidades nuevas de un artículo, también se pueden comprar en el armario: una por cuenta.</p></section>
-<section><h4>Vender</h4><p>Se puede vender desde el <b>nivel ${rules.level}</b> y con el correo de la cuenta comprobado. Tú eliges entre «Comprar ya» (precio fijo) y subasta. Si un comprador ya tiene hecha una oferta por tu artículo, también puedes <b>aceptarla</b> y cobrar al momento. De cada venta se descuenta una <b>comisión del ${rules.fee} %</b>: antes de confirmar siempre ves cuánto recibes.${rules.max!=null?` Puedes tener hasta ${rules.max} unidades en venta a la vez.`:''}</p></section>
+<section><h4>Tres formas de conseguir uno</h4><ul><li><b>Comprar ya.</b> Pagas el precio que pide el vendedor y es tuyo al momento.</li><li><b>Subasta.</b> Pujas contra otros jugadores y, cuando se acaba el tiempo, se lo lleva la puja más alta. Cada puja tiene que superar a la anterior en un ${rules.step}\u00a0% al menos y no se puede retirar. Si te superan, tus faradios vuelven a tu saldo. Si alguien puja en el último minuto, el reloj vuelve a 1 minuto.</li><li><b>Oferta.</b> Dices cuánto pagarías por cualquier unidad de un artículo (no eliges el número). Si un vendedor acepta, es tuyo aunque no estés en línea. No caduca y puedes cancelarla cuando quieras; puedes tener ${rules.orders} abiertas.</li></ul><p>Mientras queden unidades nuevas de un artículo, también se pueden comprar en el armario: una por cuenta.</p></section>
+<section><h4>Desde qué nivel</h4><p>Para comprar, vender o intercambiar con otros jugadores hace falta el <b>nivel ${rules.level}</b> y que tu cuenta tenga <b>${rules.days||7} días</b>. Mirar, y retirar lo que tengas en venta, se puede siempre.</p></section>
+<section><h4>Vender</h4><p>Se puede vender desde el nivel ${rules.level}, con ${rules.days||7} días de cuenta y el correo comprobado. Tú eliges entre «Comprar ya» (precio fijo) y subasta. Si un comprador ya tiene hecha una oferta por tu artículo, también puedes <b>aceptarla</b> y cobrar al momento. De cada venta se descuenta una <b>comisión del ${rules.fee}\u00a0%</b>: antes de confirmar siempre ves cuánto recibes.${rules.max!=null?` Puedes tener hasta ${rules.max} unidades en venta a la vez.`:''}</p></section>
 <section><h4>Faradios</h4><p>Todo se paga con faradios ${COIN}, la moneda del juego, que se ganan jugando: con los retos, las rachas y las misiones. <b>Aquí no se usa dinero de verdad</b>: nada se compra ni se vende por euros. Lo que apartas en una puja o en una oferta sale de tu saldo hasta que se resuelve: lo ves tocando tu saldo, arriba.</p></section>
 <section><h4>Deseados</h4><p>El corazón guarda un artículo en tus deseados. Con el filtro «Mis deseados» ves solo lo que hay en venta de ellos.</p></section>
 <section><h4>Intercambios y vitrinas</h4><p>En <b>Intercambios</b> cambias artículos con otro jugador, sin faradios. En <b>Vitrinas</b> enseñas tu colección y ves las de los demás.</p></section></div>`,
@@ -932,14 +986,16 @@ ${listing?`<p class="mk-fine">Ahora la tienes ${isAuction(listing)?'en subasta, 
     return `<section class="mk-hero">${out.length?`<div class="mk-hero-art">${out.map(edition=>`<span>${art(edition.id)}</span>`).join('')}</div>`:''}<h3>Entra para usar el mercado</h3><p>Aquí los jugadores compran, venden e intercambian artículos de colección: ropa de edición limitada, con cada unidad numerada. Con tu cuenta se guardan tus faradios y tus artículos.</p><button type="button" class="mk-btn primary big" data-login>Entrar o crear cuenta</button></section>`;
   };
   const loading=()=>`<div class="mk-skel" role="status" aria-label="Cargando el mercado"><span></span><span></span><span></span><span></span></div>`;
-  const broken=()=>`<section class="mk-hero"><h3>El mercado no responde</h3><p>No se ha podido cargar ahora mismo. Suele arreglarse solo en unos segundos.</p><button type="button" class="mk-btn primary" data-retry>Reintentar</button></section>`;
+  const broken=()=>`<section class="mk-hero"><h3>El mercado no responde</h3><p>No se ha podido cargar ahora mismo. Suele arreglarse solo en unos segundos.</p><button type="button" class="mk-btn primary" data-retry data-reintentar>Reintentar</button></section>`;
+  // En la app abierta sin conexión no se sabe si hay cuenta: no se pide entrar, se espera a que vuelva.
+  const offline=()=>window.FaradayApp?.conectada===false,noSignal=()=>'<section class="mk-hero"><h3>Sin conexión</h3><p>El mercado se abre solo en cuanto vuelva la conexión.</p></section>';
   const PAGES={comprar:buyTab,vender:sellTab,pujas:bidsTab,intercambios:swapsTab,vitrinas:galleryTab};
   function draw(){
     drawPill();
     // Si el foco estaba en la página, no se pierde al repintarla: vuelve a su control, a su fila o, al menos, al contenido.
     const spot=spotOf(document.activeElement);
     drawNav();
-    main.innerHTML=!linked()?gate():!board?(failed?broken():loading()):`${notices()}${item?itemPage():PAGES[tab]()}`;
+    main.innerHTML=!linked()?offline()?noSignal():gate():!board?(failed?broken():loading()):`${notices()}${item?itemPage():PAGES[tab]()}`;
     drawFresh();
     if(spot&&!layout.contains(document.activeElement))(findSpot(spot)||main).focus({preventScroll:true});
     stale=false;
@@ -980,19 +1036,25 @@ ${listing?`<p class="mk-fine">Ahora la tienes ${isAuction(listing)?'en subasta, 
   }
   // Pide una operación al servidor. Devuelve lo que responde, o null si falla (y avisa). Después hay que volver a
   // traer el tablón con load(true).
-  async function act(action,extra,failedText,conflict){
+  async function act(action,extra,failedText,conflict,cut){
     if(busy)return null;busy=true;patchSheet();
-    const data=await window.Progress.ask(action,extra,failedText,conflict);busy=false;
+    const data=await window.Progress.ask(action,extra,failedText,conflict,null,cut);busy=false;
     if(data&&Number.isInteger(data.coins))window.Progress.serverCoins(data.coins);
     if(data)window.Progress.syncItems();
     return data;
   }
+  // La petición puede haber llegado y haberse perdido solo la respuesta (decisión 0158): se vuelve a traer el tablón y, si
+  // done(tablón) ve que está hecho, se da lo que habría contestado el servidor. Sin tablón nuevo, o sin hacer, null.
+  const landed=done=>async()=>{const old=board;await load();return board&&board!==old&&done(board)||null};
+  const unitIn=(data,edition,serial)=>data.units.find(one=>one.edition===edition&&one.serial===serial);
+  // Retirada = la unidad que estaba en ese anuncio vuelve a estar libre en el armario.
+  const withdrawn=id=>{const mine=board.units.find(one=>one.listing===id);return landed(now=>mine&&unitIn(now,mine.edition,mine.serial)?.listing===null&&{listing:id})};
   // Lo que se hace sin hoja (retirar, cancelar una oferta, deseados): se pide, se avisa y se repinta.
-  async function quick(target,action,extra,failedText,conflict,done){
+  async function quick(target,action,extra,failedText,conflict,done,cut){
     if(busy)return;
     // El botón se apaga mientras se pide. Un botón apagado puede soltar el foco: al acabar vuelve a él o a su fila.
     const spot=spotOf(target);target.disabled=true;
-    const data=await act(action,extra,failedText,conflict);await load(true);
+    const data=await act(action,extra,failedText,conflict,cut);await load(true);
     if(target.isConnected)target.disabled=false;
     if(!sheet&&!shell.hidden&&document.activeElement===document.body)(findSpot(spot)||main).focus({preventScroll:true});
     if(data&&done)toast(done(data));
@@ -1003,60 +1065,86 @@ ${listing?`<p class="mk-fine">Ahora la tienes ${isAuction(listing)?'en subasta, 
   // Confirmar lo que hay en la hoja. Si falla, la hoja se queda abierta con los datos al día. risky = la cifra que el
   // botón pide confirmar dos veces (un precio muy bajo, una puja muy alta, vender un número bajo a una oferta cualquiera).
   async function confirm(risky){
-    const form=sheet;if(!form||busy)return;
+    const form=sheet;if(!form||busy||form.wait)return;
     if(risky&&form.sure!==risky){form.sure=risky;patchSheet();return}
     // Después de la primera operación, la bienvenida ya sobra.
     const bought=data=>{store(INTRO,'1');sheet={type:'done',edition:data.edition,serial:data.serial,price:data.price}};
+    // Antes de comprar se apunta qué y por cuánto, por si la respuesta se pierde (arrived).
+    const wanting=listing=>{if(listing?.buyNow!=null)form.want={edition:listing.edition,serial:listing.serial,price:listing.buyNow}};
+    // La hoja ha acabado en «¡Es tuya!» sin respuesta: su aviso sustituye al de «se ha ido la corriente».
+    const late=data=>{if(!data&&sheet?.type==='done')toast('La compra sí había llegado: ya es tuya.')};
+    const got=()=>landed(now=>form.want&&unitIn(now,form.want.edition,form.want.serial)&&{...form.want});
     if(form.type==='buy'){
-      const data=await act('comprar-anuncio',{listing:form.id},'No se pudo comprar. Inténtalo otra vez.','Esa unidad ya no está en venta.');
+      wanting(board.listings.find(one=>one.id===form.id));
+      const data=await act('comprar-anuncio',{listing:form.id},'No se pudo comprar. Inténtalo otra vez.','Esa unidad ya no está en venta.',got());
       if(data)bought(data);
+      await load(true);drawSheet(true);late(data);return;
     }else if(form.type==='bid'){
       const listing=board.listings.find(one=>one.id===form.id),amount=Number(form.amount);if(!listing)return;
       const buys=listing.buyNow!=null&&amount>=listing.buyNow;
-      const data=buys?await act('comprar-anuncio',{listing:form.id},'No se pudo comprar. Inténtalo otra vez.','Esa unidad ya no está en venta.'):await act('pujar',{listing:form.id,amount},'No se pudo pujar. Inténtalo otra vez.','Alguien ha pujado antes o la subasta ha terminado.');
+      if(buys)wanting(listing);
+      const top=landed(now=>{const one=now.listings.find(one=>one.id===form.id);return one?.winning&&one.topBid===amount&&{topBid:amount,endsAt:one.endsAt}});
+      const data=buys?await act('comprar-anuncio',{listing:form.id},'No se pudo comprar. Inténtalo otra vez.','Esa unidad ya no está en venta.',got()):await act('pujar',{listing:form.id,amount},'No se pudo pujar. Inténtalo otra vez.','Alguien ha pujado antes o la subasta ha terminado.',top);
       if(data){
         inbox=inbox.filter(note=>!(note.kind==='superado'&&note.listing===form.id));saveInbox();store(INTRO,'1');
         if(buys||data.bought)bought(data);
         else{
           // Una puja en el último minuto devuelve el reloj a un minuto: se dice, para que no parezca un fallo.
           const extended=data.endsAt>listing.endsAt;if(extended)bumped.set(form.id,data.endsAt);
-          closeSheet();toast(`Puja de ${int(data.topBid)} ≈ hecha: vas ganando.${extended?' Como quedaba menos de un minuto, el reloj ha vuelto a 1 minuto.':''}`);
+          closeSheet();toast(`Puja de ${int(data.topBid)}\u00a0≈ hecha: vas ganando.${extended?' Como quedaba menos de un minuto, el reloj ha vuelto a 1 minuto.':''}`);
         }
       }
       await load(true);
       const fresh=board?.listings.find(one=>one.id===form.id);
-      if(!data&&sheet===form&&fresh&&amount<fresh.minBid){form.amount=String(fresh.minBid);form.sure='';form.note=`Alguien ha pujado antes que tú. Ahora la puja mínima es de ${int(fresh.minBid)} ≈.`}
-      drawSheet(true);return;
+      if(!data&&sheet===form&&fresh&&amount<fresh.minBid){form.amount=String(fresh.minBid);form.sure='';form.note=`Alguien ha pujado antes que tú. Ahora la puja mínima es de ${int(fresh.minBid)}\u00a0≈.`}
+      drawSheet(true);late(data);return;
     }else if(form.type==='sell'){
       const auction=form.mode==='subasta'&&!form.replace,check=sellCheck(auction?form:{...form,mode:'fijo'});if(!check.ok)return;
       const [edition,serial]=form.unit.split(':');
       // Cambiar el precio es retirar el anuncio y poner otro: si lo primero falla, no se toca nada.
       if(form.replace){
-        const off=await act('retirar',{listing:form.replace},'No se pudo cambiar el precio. Inténtalo otra vez.','Ya no se puede cambiar: se acaba de vender.');
+        const off=await act('retirar',{listing:form.replace},'No se pudo cambiar el precio. Inténtalo otra vez.','Ya no se puede cambiar: se acaba de vender.',withdrawn(form.replace));
         if(!off){await load(true);drawSheet(true);return}
       }
-      const data=await act('vender',{edition,serial:Number(serial),buyNow:check.buyNow,startBid:check.startBid,hours:check.hours},form.replace?'El anuncio se ha retirado, pero no se pudo poner el precio nuevo. Vuelve a ponerla en venta.':'No se pudo poner en venta. Inténtalo otra vez.','Esa unidad no se puede poner en venta ahora.');
+      const listedNow=landed(now=>{const id=unitIn(now,edition,Number(serial))?.listing,one=id&&now.listings.find(one=>one.id===id);return one&&one.buyNow===check.buyNow&&one.startBid===check.startBid&&{listing:id}});
+      const data=await act('vender',{edition,serial:Number(serial),buyNow:check.buyNow,startBid:check.startBid,hours:check.hours},form.replace?`El ${ANUNCIO} se ha retirado, pero no se pudo poner el precio nuevo. Vuelve a ponerla en venta.`:'No se pudo poner en venta. Inténtalo otra vez.','Esa unidad no se puede poner en venta ahora.',listedNow);
       if(data){
         if(form.replace)noteMoved(form.replace);
         remember({...form,mode:auction?'subasta':'fijo'});closeSheet();if(!item)tab='vender';
-        toast(form.replace?`Precio cambiado: ahora está en venta por ${int(check.buyNow)} ≈.`:auction?'Subasta en marcha. Aquí verás las pujas que lleguen.':`Ya está en venta por ${int(check.buyNow)} ≈.`);
+        toast(form.replace?`Precio cambiado: ahora está en venta por ${int(check.buyNow)}\u00a0≈.`:auction?'Subasta en marcha. Aquí verás las pujas que lleguen.':`Ya está en venta por ${int(check.buyNow)}\u00a0≈.`);
       }else form.replace=0;
     }else if(form.type==='sellnow'){
-      const [edition,text]=form.unit.split(':'),serial=Number(text),listed=board.units.find(one=>one.edition===edition&&one.serial===serial)?.listing;
+      // Se mira la oferta una vez más antes de tocar nada: si ya no es la que se ha leído, la hoja lo avisa.
+      busy=true;patchSheet();await load();busy=false;
+      if(sheet!==form)return;
+      if(current(form)!==form.seen){patchSheet();return}
+      const [edition,text]=form.unit.split(':'),serial=Number(text),listed=unitIn(board,edition,serial)?.listing;
       // Una unidad que está en venta (sin pujas) se retira antes: el servidor solo acepta ofertas con unidades libres.
       if(listed){
-        const off=await act('retirar',{listing:listed},'No se pudo vender. Inténtalo otra vez.','Ya no se puede: tiene pujas o se acaba de vender.');
+        const off=await act('retirar',{listing:listed},'No se pudo vender. Inténtalo otra vez.','Ya no se puede: tiene pujas o se acaba de vender.',withdrawn(listed));
         if(!off){await load(true);drawSheet(true);return}
       }
-      const data=await act('vender-ya',{edition,serial},'No se pudo vender. Inténtalo otra vez.',listed?'Esa oferta ya no está. Tu unidad ha vuelto a tu armario, sin anuncio.':'Ya no hay ninguna oferta para ese artículo.');
-      if(data){if(listed)noteMoved(listed);closeSheet();toast(`Vendida por ${int(data.price)} ≈: recibes ${int(data.price-data.fee)} ≈.`)}
+      // Sin respuesta ni al repetirla: la venta está en lo que se ha cerrado desde ahora.
+      const known=new Set(board.mine.map(one=>one.id));
+      const sold=landed(now=>{const one=now.mine.find(one=>!known.has(one.id)&&one.edition===edition&&one.serial===serial&&one.soldBy==='orden');return one&&{price:one.soldPrice,fee:one.fee}});
+      const data=await act('vender-ya',{edition,serial,price:form.seen},'No se pudo vender. Inténtalo otra vez.',listed?`La oferta ha cambiado. Tu unidad ha vuelto a tu armario, sin ${ANUNCIO}.`:'No se ha vendido: la oferta ha cambiado o ya no está.',sold);
+      if(data){if(listed)noteMoved(listed);closeSheet();toast(`Vendida por ${int(data.price)}\u00a0≈: recibes ${int(data.price-data.fee)}\u00a0≈.`)}
     }else if(form.type==='offer'){
-      const data=await act('ordenar',{edition:form.edition,price:Number(form.price)},'No se pudo hacer la oferta. Inténtalo otra vez.',`Ya tienes ${board.rules.orders} ofertas abiertas, o ese artículo ya no está.`);
-      if(data){store(INTRO,'1');if(data.bought)bought(data);else{closeSheet();toast(`Oferta hecha: ${int(data.price)} ≈ apartados de tu saldo.`)}}
+      const known=new Set(board.orders.map(one=>one.id)),price=Number(form.price);
+      // Si alguien vende por ese precio o menos, la oferta compra en el momento: no queda abierta, y lo que hay es una unidad nueva.
+      const had=new Set(board.units.filter(one=>one.edition===form.edition).map(one=>one.serial));
+      const placed=landed(now=>{
+        const one=now.orders.find(one=>!known.has(one.id)&&one.edition===form.edition&&one.price===price);if(one)return {order:one.id,price};
+        const sale=now.sales.find(one=>one.edition===form.edition&&one.by==='compra'&&one.price<=price&&!had.has(one.serial)&&unitIn(now,one.edition,one.serial));
+        return sale&&{bought:true,edition:sale.edition,serial:sale.serial,price:sale.price};
+      });
+      const data=await act('ordenar',{edition:form.edition,price},'No se pudo hacer la oferta. Inténtalo otra vez.',`Ya tienes ${board.rules.orders} ofertas abiertas, o ese artículo ya no está.`,placed);
+      if(data){store(INTRO,'1');if(data.bought)bought(data);else{closeSheet();toast(`Oferta hecha: ${int(data.price)}\u00a0≈ apartados de tu saldo.`)}}
     }else if(form.type==='trade'){
       if(!room){closeSheet();return}
+      if(current(form)!==form.seen){patchSheet();return}
       closeSheet();
-      const done=await swap('intercambio-confirmar',{id:room.id,version:room.version,ok:true},'No se ha podido confirmar: algo ha cambiado o alguna unidad ya no está disponible. Revísalo.');
+      const done=await swap('intercambio-confirmar',{id:room.id,version:form.seen,ok:true},'No se ha podido confirmar: algo ha cambiado o alguna unidad ya no está disponible. Revísalo.');
       if(!done)await swap('intercambio',{id:room.id},'');
       return;
     }else return;
@@ -1199,9 +1287,11 @@ ${listing?`<p class="mk-fine">Ahora la tienes ${isAuction(listing)?'en subasta, 
     if(data.bid){const listing=board.listings.find(one=>one.id===Number(data.bid));if(listing)openSheet({type:'bid',id:listing.id,amount:String(listing.minBid),note:'',sure:''},target);return}
     if(data.sell){openSheet(sellForm(data.sell),target);return}
     if(data.reprice){const listing=board.listings.find(one=>one.id===Number(data.reprice)&&one.mine);if(listing)openSheet(sellForm(`${listing.edition}:${listing.serial}`,{mode:'fijo',price:String(listing.buyNow),replace:listing.id}),target);return}
-    if(data.sellnow){openSheet({type:'sellnow',unit:data.sellnow,sure:''},target);return}
+    if(data.sellnow){openSheet({type:'sellnow',unit:data.sellnow,sure:'',seen:board.sellNow?.[data.sellnow.split(':')[0]]},target);return}
     if(data.offer){openSheet({type:'offer',edition:data.offer,price:''},target);return}
-    if('tradeReview' in data&&room){openSheet({type:'trade',version:room.version},target);return}
+    if('tradeReview' in data&&room){openSheet({type:'trade',seen:room.version},target);return}
+    // Al revisar el cambio, «Confirmar» tarda un momento en encenderse: un doble toque no lo acepta sin leerlo.
+    if('reread' in data){const view=sheet;Object.assign(view,{seen:current(view),changed:true,wait:true,sure:''});patchSheet();setTimeout(()=>{view.wait=false;if(sheet===view)patchSheet()},900);return}
     if('confirm' in data){confirm(data.risky||'');return}
     if(sheet&&data.step){nudge(data.for,Number(data.step));return}
     if(sheet&&data.set){setField(data.for,Number(data.set));return}
@@ -1213,7 +1303,7 @@ ${listing?`<p class="mk-fine">Ahora la tienes ${isAuction(listing)?'en subasta, 
     // primera cambia los dos botones por «No» y «Sí, retirar», con el foco en «No». Cancelar una oferta no la pide.
     if(data.unask){asking='';draw();(main.querySelector(`[data-unlist="${CSS.escape(data.unask)}"]`)||main).focus({preventScroll:true});return}
     if(data.unlist&&asking!=='unlist:'+data.unlist){asking='unlist:'+data.unlist;draw();(main.querySelector(`[data-unask="${CSS.escape(data.unlist)}"]`)||main).focus({preventScroll:true});return}
-    if(data.unlist){asking='';quick(target,'retirar',{listing:Number(data.unlist)},'No se pudo retirar. Inténtalo otra vez.','Ya no se puede retirar: tiene pujas o se ha vendido.',()=>'Retirada de la venta: vuelve a estar en tu armario.');return}
+    if(data.unlist){asking='';quick(target,'retirar',{listing:Number(data.unlist)},'No se pudo retirar. Inténtalo otra vez.','Ya no se puede retirar: tiene pujas o se ha vendido.',()=>'Retirada de la venta: vuelve a estar en tu armario.',withdrawn(Number(data.unlist)));return}
     if(data.cancelOrder){quick(target,'cancelar-orden',{order:Number(data.cancelOrder)},'No se pudo cancelar la oferta. Inténtalo otra vez.','Esa oferta ya no está abierta.',()=>'Oferta cancelada: los faradios vuelven a tu saldo.');return}
     // Vitrinas (decisión 0079): enseñar o dejar de enseñar la propia, abrir la de otro y volver.
     if(data.galleryPublic){const on=data.galleryPublic==='si';showcase('vitrina-publicar',{public:on,...identity()},'').then(done=>{if(!done)return;gallery=done.showcase;toast(on?'Tu vitrina ya se ve. Copia el enlace para compartirla.':'Tu vitrina vuelve a verla solo tú.');loadGallery();draw()});return}
@@ -1228,9 +1318,9 @@ ${listing?`<p class="mk-fine">Ahora la tienes ${isAuction(listing)?'en subasta, 
     if('ask' in data){asking=data.ask;draw();(main.querySelector(asking?'[data-ask=""]':'[data-ask]')||main).focus({preventScroll:true});return}
     if(data.tradeUnit&&room){
       const [edition,serial]=data.tradeUnit.split(':'),unit={edition,serial:Number(serial)},on=room.me.offer.some(one=>unitKey(one)===data.tradeUnit);
-      swap('intercambio-ofrecer',{id:room.id,units:on?room.me.offer.filter(one=>unitKey(one)!==data.tradeUnit):[...room.me.offer,unit]},'Esa unidad no se puede dar ahora: no es tuya o está en venta en el mercado.');return;
+      swap('intercambio-ofrecer',{id:room.id,units:on?room.me.offer.filter(one=>unitKey(one)!==data.tradeUnit):[...room.me.offer,unit]},'');return;
     }
-    if(data.tradeOk&&room){swap('intercambio-confirmar',{id:room.id,version:room.version,ok:data.tradeOk==='si'},'No se ha podido: algo ha cambiado. Revísalo.').then(done=>{if(!done)swap('intercambio',{id:room.id},'')});return}
+    if(data.tradeOk&&room){swap('intercambio-confirmar',{id:room.id,version:room.version,ok:data.tradeOk==='si'},'').then(done=>{if(!done)swap('intercambio',{id:room.id},'')});return}
     if('tradeCancel' in data&&room){swap('intercambio-cancelar',{id:room.id},'Ese intercambio ya no está abierto.').then(done=>{if(done){leaveRoom();toast('Intercambio cancelado: nadie ha dado ni recibido nada.')}else{asking='';draw()}});return}
     if(data.item){openItem(data.item,Number(data.serial)||0)}
   });
@@ -1264,13 +1354,37 @@ ${listing?`<p class="mk-fine">Ahora la tienes ${isAuction(listing)?'en subasta, 
   main.addEventListener('focusout',()=>{if(stale)setTimeout(()=>{if(stale&&!typing()&&!shell.hidden)draw()},0)});
   // Al entrar con la cuenta se miran las novedades (ventas, subastas ganadas, pujas superadas) y se avisa una vez.
   // Un enlace «?intercambio=CÓDIGO» abre el mercado y entra en ese intercambio (una vez, ya con la cuenta); uno
-  // «?vitrina=CÓDIGO» abre esa vitrina.
-  let invited=new URLSearchParams(location.search).get('intercambio')||'',invitedShowcase=new URLSearchParams(location.search).get('vitrina')||'';
+  // «?vitrina=CÓDIGO» abre esa vitrina. Sin cuenta se pide entrar y el enlace espera; se apunta en la pestaña porque al entrar
+  // con Google, Apple, Discord o Twitch se sale de la página y se vuelve a «/?sesion=ok».
+  const LINK='faraday:enlace-mercado',query=new URLSearchParams(location.search);
+  let invited=query.get('intercambio')||'',invitedShowcase=query.get('vitrina')||'';
+  try{
+    if(query.get('sesion')==='ok'&&!invited&&!invitedShowcase)[invited,invitedShowcase]=JSON.parse(sessionStorage.getItem(LINK))||['',''];
+    sessionStorage.removeItem(LINK);
+  }catch{}
+  if(invited||invitedShowcase)playerReady.then(()=>{
+    if(currentAccount||!navigator.onLine)return;
+    try{sessionStorage.setItem(LINK,JSON.stringify([invited,invitedShowcase]))}catch{}
+    window.Auth?.open({why:invited?'para ver este intercambio':'para ver esta vitrina'});
+  });
   document.addEventListener('faraday:progreso',()=>{
+    if(linked())try{sessionStorage.removeItem(LINK)}catch{}
     if(invitedShowcase&&linked()){const code=invitedShowcase.trim().toUpperCase();invitedShowcase='';history.replaceState(null,'',location.pathname);open();tab='vitrinas';loadGallery();load().then(()=>openShowcase(code))}
     if(invited&&linked()){const code=invited.trim().toUpperCase();invited='';history.replaceState(null,'',location.pathname);open();tab='intercambios';draw();joinSwap(code)}
   });
   document.addEventListener('faraday:progreso',()=>{load().then(fresh=>{if(fresh&&shell.hidden)toast(fresh===1?'Tienes una novedad en el mercado.':`Tienes ${fresh} novedades en el mercado.`)})});
-  document.addEventListener('faraday:cuenta',({detail})=>{if(detail&&'account' in detail&&!detail.account){board=null;stamp='';inbox=[];saveInbox();waiting.clear();bumped.clear();seenBids=null;store(SEEN,'null');seenOut=new Set();store(OUT,'[]');store(MOVED,'[]');store(FORMS,'{}');greeted=false;gallery=null;collectors=null;shown=null;swaps=null;room=null;asking='';clearInterval(poll);hideSheet();if(!shell.hidden)draw()}});
-  window.Market={open,close};
+  document.addEventListener('faraday:cuenta',({detail})=>{if(detail&&'account' in detail&&!detail.account){board=null;stamp='';inbox=[];saveInbox();waiting.clear();bumped.clear();seenBids=null;store(SEEN,'null');seenOut=new Set();store(OUT,'[]');store(MOVED,'[]');store(FORMS,'{}');greeted=false;gallery=null;collectors=null;shown=null;swaps=null;room=null;lost=null;asking='';clearInterval(poll);hideSheet();if(!shell.hidden)draw()}});
+  document.addEventListener('faraday:red',()=>{if(!shell.hidden&&!linked())draw()}); // App de iOS: la red va y viene.
+  // Al bloquear (moderacion.js) deja de verse esa persona: su vitrina se cierra y el intercambio abierto con ella se cancela.
+  document.addEventListener('faraday:bloqueo',async({detail})=>{
+    const {on,target}=detail||{};
+    if(on&&target?.kind==='vitrina')shown=null;
+    if(on&&target?.kind==='intercambio'&&room?.id===target.id){
+      if(room.status==='abierto')await swap('intercambio-cancelar',{id:room.id},'Ese intercambio ya no está abierto.');
+      leaveRoom();
+    }
+    collectors=null;if(!shell.hidden&&!item)draw();
+    loadGallery();if(!shell.hidden&&tab==='intercambios'&&!room)loadSwaps();
+  });
+  window.Market={open,close,saldo:drawPill};
 })();

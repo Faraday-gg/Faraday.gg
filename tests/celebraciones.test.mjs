@@ -143,19 +143,19 @@ assert.ok(custom.robot>0&&custom.giro>0,'Un gesto elegido está en uso');assert.
     get:(_,key)=>key===Symbol.toPrimitive?()=>'':key===Symbol.iterator?function*(){}:key==='then'?undefined:key==='length'?0:own.has(key)?own.get(key):own.set(key,node()).get(key),
     set:(_,key,value)=>{own.set(key,value);return true},apply:()=>node()})};
   let clock=Date.parse('2026-12-26T12:00:00Z');
-  const account=()=>({state:null,coins:0,items:[]});
+  const account=()=>({state:null,coins:0,items:[]}),told=[];
   async function load(storage,server,owner='p1'){
     const shell=node();shell.hidden=true;
-    const context={console,URLSearchParams,playerReady:Promise.resolve(),playerId:()=>owner,location:{search:'',pathname:'/'},history:node(),ChestOpen:node(),showToast(){},
+    const context={console,URLSearchParams,playerReady:Promise.resolve(),playerId:()=>owner,location:{search:'',pathname:'/'},history:node(),ChestOpen:node(),showToast(text){told.push(text)},
       localStorage:{getItem:key=>storage.has(key)?storage.get(key):null,setItem:(key,value)=>storage.set(key,String(value)),removeItem:key=>storage.delete(key)},
       document:Object.assign(node(),{hidden:false,querySelector:()=>null,querySelectorAll:()=>[],addEventListener(){},dispatchEvent(){}}),
-      $:selector=>selector==='#profile-shell'?shell:node(),CustomEvent:class{},setTimeout:()=>0,clearTimeout(){},setInterval:()=>0,
+      $:selector=>selector==='#profile-shell'?shell:selector==='#auth-dialog'?null:node(),CustomEvent:class{},setTimeout:()=>0,clearTimeout(){},setInterval:()=>0,
       requestAnimationFrame:()=>0,matchMedia:()=>({matches:true,addEventListener(){}}),IntersectionObserver:class{observe(){}disconnect(){}},AbortSignal:{timeout:()=>undefined},
       fetch:async(_,{body})=>{
         const {action,state,delta}=JSON.parse(body),copy=value=>JSON.parse(JSON.stringify(value));let answer={};
         if(action==='leer')answer={state:copy(server.state),coins:server.state?server.coins:null};
-        if(action==='guardar'){server.state=state;server.coins+=delta;answer={coins:server.coins}}
-        if(action==='inventario')answer={items:server.items.map(item=>({item})),collectibles:[]};
+        if(action==='guardar'){server.state=state;server.coins+=delta;answer={coins:server.coins,...(server.saved?{saved:server.saved}:{})}}
+        if(action==='inventario')answer={items:server.items.map(item=>item.item?item:{item}),collectibles:[]};
         return {ok:true,json:async()=>answer};
       }};
     context.window=context;context.addEventListener=()=>{};vm.createContext(context);context.clock=()=>++clock;vm.runInContext('Date.now=clock',context);
@@ -184,7 +184,7 @@ assert.ok(custom.robot>0&&custom.giro>0,'Un gesto elegido está en uso');assert.
     assert.deepEqual(mobile.kept(),['hair:cortina','hair:mj-bob','hair:tazon']);
     assert.equal(mobile.look().hair,'cortina','El móvil no pierde lo que lleva puesto');assert.ok(mobile.owns('hair:tazon'));
     pc=await(await load(computer,server)).connect();
-    assert.equal(pc.look().hair,'tazon');assert.ok(pc.owns('hair:cortina'));assert.deepEqual(pc.kept(),mobile.kept());
+    assert.equal(pc.look().hair,'cortina','Sin haber cambiado nada aquí, se ve lo último de la cuenta (0155)');assert.ok(pc.owns('hair:tazon')&&pc.owns('hair:cortina'));assert.deepEqual(pc.kept(),mobile.kept());
     assert.deepEqual(Array.from(server.state.keptBasics).sort(),mobile.kept(),'La cuenta se queda con la unión');
     // Aunque mande la cuenta (su progreso es más nuevo), lo del dispositivo sigue siendo suyo.
     server.state={...server.state,keptBasics:['hair:cortina'],look:{...server.state.look,hair:'cortina'},savedAt:clock+1e9};
@@ -233,6 +233,27 @@ assert.ok(custom.robot>0&&custom.giro>0,'Un gesto elegido está en uso');assert.
     const server=account();await(await load(veteran({hair:'cortina'},{owner:'p2'}),server,'p2')).connect();
     const device=await(await load(veteran({hair:'tazon'}),server,'p2')).connect();
     assert.deepEqual(device.kept(),['hair:cortina']);assert.equal(device.look().hair,'cortina');
+  }
+  // El apodo, el historial de duelos y la ropa van con la cuenta, y abrir el juego en otro dispositivo no los pisa (decisión 0154).
+  {
+    const NICK='casi-casi:duelo:perfil',DUELS='casi-casi:duelo:progreso',read=(storage,key)=>JSON.parse(storage.get(key)??'null'),duels=wins=>JSON.stringify({wins,losses:1,draws:0,streak:0,best:wins});
+    const server=account(),computer=new Map([[NICK,'{"name":"Berta"}'],[DUELS,duels(2)]]),phone=new Map([[NICK,'{"name":"Jugador 512"}']]);
+    server.saved={coins:260,level:2,pieces:3,out:{coins:1,pieces:2}};await(await load(computer,server)).connect();delete server.saved;
+    assert.equal(server.state.nick,'Berta');assert.equal(server.state.duelo.wins,2);
+    assert.equal(told.at(-1),'Guardado en tu cuenta: 260 faradios, nivel 2 y 3 piezas. No ha cabido todo: faltan 1 faradio y 2 piezas.');
+    server.items=[{item:'hair:tazon',source:'invitado'},'hair:cortina'];server.coins=1200;await(await load(phone,server)).connect();
+    assert.equal(read(phone,NICK).name,'Berta');assert.equal(read(phone,DUELS).wins,2);assert.equal(told.at(-1),'Hemos recuperado tu cuenta: 1.200 faradios, nivel 1 y 2 piezas.');
+    // Se cambia en uno (el apodo, un duelo más y el pelo) y el otro, que tenía lo de antes, lo recibe al abrirse.
+    phone.set(NICK,'{"name":"Berta Rayo"}');phone.set(DUELS,duels(3));edit(phone,state=>{state.look.hair='tazon';state.savedAt=clock+1});await(await load(phone,server)).connect();
+    const again=await(await load(computer,server)).connect();
+    assert.equal(read(computer,NICK).name,'Berta Rayo');assert.equal(read(computer,DUELS).wins,3);assert.equal(again.look().hair,'tazon');assert.equal(server.state.look.hair,'tazon');
+    // El que se pone solo no borra uno escrito, y lo que no pasa el filtro se cambia por lo que guarda el servidor.
+    server.state.nick='Jugador 700';await(await load(computer,server)).connect();assert.equal(read(computer,NICK).name,'Berta Rayo');assert.equal(server.state.nick,'Berta Rayo');
+    server.state.nick='****';await(await load(computer,server)).connect();assert.equal(read(computer,NICK).name,'****');
+    // Una cuenta que aún no lo ha subido enseña los duelos que cuentan sus estadísticas, y otra cuenta no hereda los de esta.
+    const old=account();old.state={v:1,look:{...Avatar.DEFAULT},plays:{duel:{played:4,won:3,draw:0,lost:1},ranked:{played:1,won:1}},stats:{duelStreak:2},savedAt:1};
+    await(await load(computer,old,'p9')).connect();assert.deepEqual(read(computer,DUELS),{wins:4,draws:0,losses:1,streak:0,best:2});
+    const blank=account();await(await load(computer,blank,'p10')).connect();assert.equal(read(computer,DUELS),null);assert.equal(blank.state.duelo,undefined);
   }
 }
 // El servidor: los gestos que se pueden enseñar salen del catálogo entero, también los de nivel; solo se venden los de pago.

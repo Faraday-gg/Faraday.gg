@@ -46,6 +46,14 @@ for(const chapter of CHAPTERS){
     assert.equal(told(seen,{place,paid:[place]}),null,'Lo cobrado no vuelve a salir');
   }
   assert.equal(told(seen,{place:'mercado'}),null);
+  // En una sección sale nada más entrar o no sale: si ya ha tocado algo o ha pasado un momento, le cortaría lo que hace.
+  for(const place of ['armario','misiones','duelos','amigos']){
+    assert.deepEqual(told(seen,{place,quiet:RULES.enter,entered:RULES.enter}),chapter(place),'Enseguida, sin esperar el segundo de la portada');
+    assert.equal(told(seen,{place,quiet:RULES.enter-50,entered:100}),null,'Mientras entra la pantalla, no');
+    assert.equal(told(seen,{place,entered:400,touched:true}),null,'Con un toque dentro, no');
+    assert.equal(told(seen,{place,entered:RULES.late+1}),null,'Pasado un momento, no');
+  }
+  assert.deepEqual(told(fresh,{entered:60000,touched:true}),chapter('bienvenida'),'La portada espera a que esté quieta');
   // Los juegos con reloj, antes de abrirlos: no hace falta que la pantalla esté quieta.
   assert.deepEqual(told(seen,{wants:'reto',quiet:0}),chapter('reto'));
   assert.deepEqual(told(seen,{wants:'juegos',quiet:0}),chapter('juegos'));
@@ -55,6 +63,13 @@ for(const chapter of CHAPTERS){
   // Topes: tres por visita y 30 segundos entre dos apariciones.
   assert.equal(told(seen,{place:'duelos',shown:3}),null);assert.ok(told(seen,{place:'duelos',shown:2}));
   assert.equal(told(seen,{place:'duelos',last:T-29000}),null);assert.ok(told(seen,{place:'duelos',last:T-30000}));
+  // Lo que toca el jugador no espera a los topes: quien acaba la bienvenida y toca el reto ve antes su capítulo, con el reloj
+  // aún sin correr. Si acaba de saltarse uno, no se le encadena otro.
+  for(const wants of ['reto','juegos']){
+    assert.deepEqual(told(seen,{wants,quiet:0,last:T-1000,shown:1}),chapter(wants));assert.deepEqual(told(seen,{wants,quiet:0,last:T-1000,shown:3}),chapter(wants));
+    const jumped=after.skipped(seen,true);assert.equal(told(jumped,{wants,quiet:0,last:T-1000,shown:1}),null);
+    assert.deepEqual(told(jumped,{wants,quiet:0,last:T-30000,shown:1}),chapter(wants));assert.equal(told(after.skipped(jumped,true),{wants}),null,'Dos saltos: silencio');
+  }
 
   // Al volver otro día: una tarjeta, no la guía. A 1, 3, 7 y 14 días de la anterior, y después nunca.
   let state=seen,at=0;const date=n=>new Date(Date.parse(day+'T12:00:00Z')+n*86400000).toISOString().slice(0,10);
@@ -210,10 +225,11 @@ try{
     let gifts=0;for(const id of IDS){r=await progress('guia',junta,{id});gifts=r.data.chests.rayo||0}
     assert.ok(r.data.coins<=FIRST.coins+total,'A la vez: '+r.data.coins);assert.ok(gifts<=1);
   }
-  // Las piezas que se aceptan se cuentan con el saldo que trajo, no con el que le queda al comprar después.
+  // Las piezas que se aceptan se cuentan con el saldo que trajo, no con el que le queda al comprar después. Las que no caben
+  // y se quedan fijas no cuentan: no se convierten en faradios (decisión 0154).
   const {PIECES}=await import('../lib/catalogo.mjs'),priced=[...PIECES].filter(([,piece])=>piece.price===50).map(([key])=>key);
   assert.ok(priced.length>=17);
-  const carga=randomUUID(),worthOf=async player=>(await progress('inventario',player)).data.items.reduce((sum,one)=>sum+PIECES.get(one.item).price,0);
+  const carga=randomUUID(),worthOf=async player=>(await progress('inventario',player)).data.items.filter(one=>one.source!=='invitado').reduce((sum,one)=>sum+PIECES.get(one.item).price,0);
   await progress('guardar',carga,{state:{v:1,owned:priced.slice(0,11),guia:{paid:IDS}},delta:5000});
   let bought=0;for(const item of priced.slice(11,17))if((await progress('comprar',carga,{item})).status===200)bought+=50;
   r=await progress('estado',carga);const purse=(await progress('guia',carga,{id:'reto'})).data.coins;

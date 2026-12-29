@@ -119,7 +119,8 @@
     const fx=particles(find('.chest-fx'));fx.size();
     const palette=rarity=>[COLOR[rarity],'#ffffff',COLOR[rarity],'#ffdb70'];
     const center=element=>{const rect=element.getBoundingClientRect();return [rect.left+rect.width/2,rect.top+rect.height/2]};
-    const set=name=>{phase=name;stage.dataset.phase=name};
+    // Con las cartas fuera, la escena del cofre ya no se ve: inert la quita también del lector de pantalla y del teclado.
+    const set=name=>{phase=name;stage.dataset.phase=name;if(name==='cards'||name==='summary')find('.chest-scene').inert=true};
     const describe=reward=>reward.kind==='coins'?`${int(reward.amount)} faradios`:`${reward.name}, ${reward.slot}, ${Chests.LABEL[reward.rarity]}`;
 
     // 1. El cofre cae y se queda esperando.
@@ -129,6 +130,7 @@
       if(phase!=='ready')return;
       charge++;stage.dataset.charge=charge;box.classList.remove('hit');void box.offsetWidth;box.classList.add('hit');
       sfx.charge(charge);bed.lift(charge);buzz(15);fx.burst(...center(box),8*charge,['#ffffff','#ffdb70'],{power:5+charge*2,life:40});
+      live.textContent=charge<TAPS?`${charge} de ${TAPS}. ${TAPS-charge===1?'Un toque más':'Toca otra vez'}`:'Abriendo el cofre';
       if(charge>=TAPS)rumble();
     }
     // 3. Tensión, 4. pista de rareza y silencio, 5. estallido.
@@ -198,6 +200,7 @@
       find(more?'[data-more]':'[data-done]').focus();
     }
     function close(next){
+      if(!stage)return; // Ya se está cerrando: un segundo «Listo» no hace nada.
       timers.forEach(clearTimeout);fx.stop();bed.stop();removeEventListener('resize',fx.size);removeEventListener('keydown',keys,true);document.removeEventListener('faraday:sonido',onSound);
       const node=stage;stage=null;node.classList.add('closing');document.body.classList.remove('chest-on');
       setTimeout(()=>node.remove(),calm?0:220);

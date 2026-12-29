@@ -25,7 +25,7 @@ Solo las **unidades numeradas de las ediciones de colección**. El catálogo nor
 | Espera para revender | Ninguna |
 | Anuncios activos | 3 por cuenta (sin tope para suscriptores, cuando exista la suscripción) |
 | Para vender | Cuenta con el correo comprobado y nivel 10 |
-| Para comprar | Cuenta. Sin nivel mínimo |
+| Para comprar | Cuenta. Sin nivel mínimo (desde la [0157](0157-freno-a-las-cuentas-en-serie.md), nivel 10) |
 
 ### Cómo funciona
 

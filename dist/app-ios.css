@@ -1,0 +1,68 @@
+/* Ajustes de la aplicación de iOS. Solo lo carga la copia que se empaqueta en la app (scripts/ios/preparar-web.mjs), la
+   última de todas: la web no lo pide. La página ocupa también la isla y la barra inferior (viewport-fit=cover). */
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+html{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+
+/* Cabeceras pegadas arriba. Un borde transparente las alarga con su propio color bajo la isla sin tocar el relleno, que
+   cambia con el ancho de la pantalla. */
+.home-header,.game-bar,.trends-header,.social-head,.legal-header,.ascension-header{border-top:var(--sat) solid transparent}
+.ascension-header{background-origin:border-box}
+@media(max-width:760px){.ascension-header{min-height:calc(58px + var(--sat))}}
+.menu-panel{padding-top:calc(10px + var(--sat));padding-bottom:calc(20px + max(8px,var(--sab)))}
+
+/* La cabecera de la portada se queda arriba al deslizar: sin ella, la hora y la batería (oscuras) caían sobre el fondo
+   oscuro y no se leían. 59 px es su alto (home.css). */
+@media(max-width:960px) and (min-height:530px),(max-width:619px){
+  .home-header{position:fixed;inset:0 0 auto;z-index:3}
+  .home-screen{box-sizing:border-box;padding-top:calc(59px + var(--sat))}
+  .home{grid-row:2}
+}
+
+/* Al deslizar el menú, sus textos no pasan por detrás de la hora: una franja de su color se queda arriba (Safari
+   cuenta el «top» desde dentro del relleno). */
+.menu-panel::before{content:"";position:sticky;top:calc(-10px - var(--sat));z-index:2;flex:none;height:var(--sat);margin:calc(-10px - var(--sat)) -16px 10px;background:var(--cream)}
+
+/* Lo que se coloca contando con la altura de esas cabeceras. */
+.ascension-flight__marks{-webkit-mask:linear-gradient(#0000 var(--sat),#000 calc(var(--sat) + 40px));mask:linear-gradient(#0000 var(--sat),#000 calc(var(--sat) + 40px))}
+/* El avatar de Ascensión, en porcentaje del alto: baja lo que ha crecido la cabecera para no tapar el título. */
+@media(max-width:760px) and (min-height:600px) and (max-height:779px){.ascension-dialog{--ascension-pilot-y:23}}
+@media(max-width:760px) and (min-height:780px){.ascension-dialog{--ascension-pilot-y:22.5}}
+@media(max-width:760px) and (min-height:890px){.ascension-dialog{--ascension-pilot-y:20.8}}
+/* El avatar de Traza se queda pegado junto al título, no en la franja de la hora. */
+@media(max-width:760px){.trends-companion{top:calc(6px + var(--sat))}}
+@media(max-width:1103px){.chat-dock .chat-fab,.chat-dock .chat-peek{margin-top:var(--sat)}}
+@media(max-width:760px){.profile-main.is-wardrobe{--bar:calc(60px + var(--sat))}}
+
+/* Lo que se queda pegado abajo o termina en el borde de la pantalla. */
+.card-actions{padding-bottom:max(12px,var(--sab))}
+@media(max-width:760px){.game-stage{padding-bottom:max(28px,calc(6px + var(--sab)))}}
+.toast:not(.is-top){bottom:calc(25px + var(--sab))}
+.social-content{padding-bottom:calc(18px + var(--sab))}
+
+/* Diálogos centrados (tarjeta, cuenta, borrar, denunciar, bloquear, pista y recarga): se centran entre la isla y la barra
+   de abajo, y uno largo no llega a ninguna de las dos. */
+.share-dialog,.auth-dialog,.hint-dialog,.ad-dialog{top:var(--sat);bottom:var(--sab);max-height:calc(100% - 16px - var(--sat) - var(--sab))}
+/* La tarjeta de compartir cabe entera, con su botón y su aviso, sin deslizar. */
+.share-preview{max-height:min(52dvh,100dvh - var(--sat) - var(--sab) - 366px*var(--letra,1))}
+
+/* Letra grande del iPhone (app-ios.js pone --letra, de 1 a 1,2). El nombre de un premio del pase cabe en dos líneas. */
+.pase-rail{--premio:calc(66px + 35px*var(--letra,1))}
+.pase-legend,.pase-tier{grid-template-rows:var(--premio) 30px var(--premio)}
+.pase-rail.is-gratis :is(.pase-legend,.pase-tier){grid-template-rows:var(--premio) 30px}
+.pase-cell{height:calc(var(--premio) - 6px)}
+.wardrobe-grade{padding-block:0}
+.pase-cell-name{overflow:visible;white-space:normal;overflow-wrap:anywhere}
+.pase-reveal,.lightbox{padding-top:max(16px,var(--sat));padding-bottom:max(16px,var(--sab))}
+
+/* Los textos legales, en una capa encima del juego (app-ios.js). Su cabecera se queda arriba: es la única vuelta. */
+.capa-legal{box-sizing:border-box;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0 0 var(--sab);border:0;background:var(--cream);color:var(--ink);overflow:auto;outline:0}
+.capa-legal .legal-header{position:sticky;top:0;z-index:1}
+
+/* «Descargar» no hace nada en una app: guardar la imagen está en la hoja de «Compartir». */
+#share-download{display:none}
+/* Sin el Salón, el último modo de la portada se queda solo en su fila. */
+.mode-photo{grid-column:1/-1}
+/* «Volver al inicio» del menú, con alto para el dedo. */
+.menu-panel .menu-back{min-height:44px}
+/* Mantener pulsada la tarjeta sí ofrece guardarla en Fotos. */
+.share-preview img{-webkit-touch-callout:default}

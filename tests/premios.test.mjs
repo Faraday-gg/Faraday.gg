@@ -54,7 +54,8 @@ async function finished(first,second,winner,reason='rondas'){
   await duels.create({id,code:id.slice(0,6).toUpperCase(),public:false,status:'finished',createdAt:clock,seenAt:clock,players:second?[one(first),one(second)]:[one(first)],questions:['q'],rounds:[{}],winner,reason,next:null});
   return id;
 }
-const api=createApi({playedDays:async()=>200,store:{...fileStore(path.join(directory,'answers.json')),duels},persistDays:false,now:()=>clock,auth,log:()=>{}});
+const store={...fileStore(path.join(directory,'answers.json')),duels};
+const api=createApi({playedDays:async()=>200,store,persistDays:false,now:()=>clock,auth,log:()=>{}});
 async function post(route,body,player){
   const headers={'Content-Type':'application/json'};if(player)headers.cookie='faraday_sesion='+player;
   const response=await api.handle(new Request('http://casi.test/api/'+route,{method:'POST',headers,body:JSON.stringify(body)}));
@@ -116,6 +117,29 @@ try{
   assert.deepEqual(moves.filter(move=>move.source==='servidor'&&move.reason!=='nivel').map(move=>[move.reason,move.ref,move.amount]).reverse(),
     [['reto','2026-11-16',37],['reto','2026-11-17',34],['reto','2026-11-19',22],['archivo','2026-11-18',5],['reto','2026-11-20',39]]);
 
+  // Una jornada, un premio. La de ayer empezada antes de medianoche y acabada en el margen, en cualquier orden, es reto
+  // desde que están las tres respuestas; y si ya se pagó como archivo, no se vuelve a pagar como reto.
+  {
+    const noa=randomUUID(),before=clock,questions=getDay('2026-11-20',{persist:false}).questions;
+    const answer=async(player,i)=>assert.equal((await post('answers',{question:questions[i].id,player,guess:questions[i].answer})).status,200);
+    await progress('guardar',noa,{state:{v:1,xp:43500},delta:0});
+    clock=Date.parse('2026-11-20T22:55:00Z');await answer(noa,2);
+    clock=Date.parse('2026-11-20T23:03:00Z');await answer(noa,0);await answer(noa,1);
+    let won=(await progress('premio',noa,{day:'2026-11-20'})).data;assert.deepEqual([won.reason,won.amount],['reto',37]);
+    await post('daily-scores',{date:'2026-11-20',player:noa});
+    assert.equal((await progress('premio',noa,{day:'2026-11-20'})).data.amount,0);
+    // Si se perdió el apunte del resultado, se apunta al cobrar dentro del margen: se paga como reto, no como archivo.
+    const mar=randomUUID(),record=store.leagues.record;clock=Date.parse('2026-11-20T22:55:00Z');await progress('guardar',mar,{state:{v:1,xp:43500},delta:0});await answer(mar,0);
+    store.leagues.record=async()=>{throw Error('corte')};clock=Date.parse('2026-11-20T23:03:00Z');await answer(mar,1);await answer(mar,2);store.leagues.record=record;
+    won=(await progress('premio',mar,{day:'2026-11-20'})).data;assert.deepEqual([won.reason,won.amount],['reto',37]);
+    const sol=randomUUID();clock=at('2026-11-19');await progress('guardar',sol,{state:{v:1,xp:43500},delta:0});
+    await store.community.move(hashOf(sol),5,'archivo','2026-11-19','2026-11-20');
+    for(const q of getDay('2026-11-19',{persist:false}).questions)await post('answers',{question:q.id,player:sol,guess:q.answer});
+    won=(await progress('premio',sol,{day:'2026-11-19'})).data;assert.deepEqual([won.amount,won.coins],[0,(await progress('leer',sol)).data.coins]);
+    assert.deepEqual((await ledger(sol)).filter(move=>move.ref==='2026-11-19').map(move=>move.reason),['archivo']);
+    clock=before;
+  }
+
   // Duelos (decisión 0059). El servidor mira el duelo guardado: quién ganó, si fue contra el bot y si alguien abandonó.
   clock=at('2026-11-21');
   const eva=randomUUID(),duel=(player,id)=>progress('premio',player,{duel:id});
@@ -123,9 +147,13 @@ try{
   const start=(await progress('leer',luis)).data.coins;
   let id=await finished(luis,eva,0);
   assert.equal((await duel(null,id)).status,401);
-  r=await duel(luis,id);assert.deepEqual(r.data,{coins:start+15,amount:15,reason:'duelos'});
-  assert.equal((await duel(luis,id)).data.coins,start+15,'Un duelo se cobra una vez');
-  assert.deepEqual((await duel(eva,id)).data,{coins:5,amount:5,reason:'duelos'},'Quien pierde cobra 5');
+  // La respuesta trae todo lo que se ha apuntado: la pantalla final del duelo enseña esto, no una cuenta del navegador.
+  const luisXp=(await progress('estado',luis)).data.xp;
+  r=await duel(luis,id);assert.deepEqual([r.data.coins,r.data.amount,r.data.reason],[start+15,15,'duelos']);
+  assert.deepEqual([r.data.duel,r.data.xp,r.data.levelCoins],[{first:true,rounds:1,xp:160,streak:1,xpCapped:false,coinsCapped:false},luisXp+160,0]);
+  assert.equal((await progress('estado',luis)).data.xp,r.data.xp,'Y es la experiencia que queda en la cuenta');
+  r=await duel(luis,id);assert.deepEqual([r.data.coins,r.data.amount,r.data.duel,r.data.xp],[start+15,0,undefined,luisXp+160],'Un duelo se cobra una vez');
+  r=await duel(eva,id);assert.deepEqual([r.data.coins,r.data.amount,r.data.reason,r.data.duel.xp],[5,5,'duelos',50],'Quien pierde cobra 5');
   assert.equal((await duel(ana,id)).status,409,'No es su duelo');
   for(const bad of [randomUUID(),'x',null,42])assert.equal((await duel(luis,bad)).status,409);
   // Sin terminar, cancelado o sin rival: nada que cobrar.
@@ -135,15 +163,16 @@ try{
   // Empate (8) y tercero del día; el cuarto ya va al 25 %.
   assert.equal((await duel(luis,await finished(eva,luis,'draw'))).data.amount,8);
   assert.equal((await duel(luis,await finished(eva,luis,1))).data.amount,15);
-  assert.equal((await duel(luis,await finished(luis,eva,0))).data.amount,4,'Pasado el tope diario, el 25 %');
+  r=await duel(luis,await finished(luis,eva,0));assert.deepEqual([r.data.amount,r.data.duel.xpCapped,r.data.duel.coinsCapped,r.data.duel.xp],[4,true,true,Math.round((100+20+10)*.25)],'Pasado el tope diario, el 25 %');
   assert.equal((await duel(luis,await finished(luis,eva,1))).data.amount,1);
   // Abandonar no da nada; que abandone el rival cuenta como victoria.
   id=await finished(eva,ana,1,'abandono');
-  assert.deepEqual((await duel(eva,id)).data,{coins:5,amount:0,reason:'duelos'});
+  r=await duel(eva,id);assert.deepEqual([r.data.coins,r.data.amount,r.data.reason,r.data.duel.xp],[5,0,'duelos',0]);
   assert.equal((await duel(ana,id)).data.amount,15);
   // Contra Faraday-bot solo se cobra el primero del día.
   r=await duel(ana,await finished(ana,'bot',0));assert.deepEqual([r.data.amount,r.data.reason],[15,'duelos-bot']);
-  assert.equal((await duel(ana,await finished(ana,'bot',0))).data.amount,0);
+  // El segundo no da faradios, pero sí experiencia (la mitad), y el servidor la cuenta.
+  r=await duel(ana,await finished(ana,'bot',0));assert.deepEqual([r.data.amount,r.data.duel.first,r.data.duel.xp>0],[0,false,true]);
   // Al día siguiente vuelve a haber tope entero y bot.
   clock=at('2026-11-22');
   assert.equal((await duel(luis,await finished(luis,eva,0))).data.amount,15);

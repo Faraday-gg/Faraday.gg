@@ -81,7 +81,7 @@
 .cw-row span { color: #e0e2ec; }
 .cw-row b { color: #ffdb70; }
 .cw-limit { display: grid; gap: 3px; margin-top: 2px; }
-.cw-limit small { color: #b9bccb; font-size: .68rem; }
+.cw-limit small { color: #b9bccb; font-size: .7rem; }
 .cw-limit.is-out small { color: #ffa797; }
 .cw-meter { position: relative; height: 5px; overflow: hidden; border-radius: 99px; background: #9bddb0; }
 .cw-meter::after { content: ""; position: absolute; inset: 0 0 0 auto; width: calc(var(--used, 0) * 100%); background: #ff6548; }
@@ -238,10 +238,10 @@
 .casino-acts button { min-height: 44px; padding: 6px 14px; border: 2px solid #1b1f27; border-radius: 14px; background: #fffdf7; color: #1b1f27; font-weight: 700; box-shadow: 0 3px #0b0a12; }
 .casino-acts button[aria-expanded="true"] { background: #ffdb70; }
 .casino-emotes { position: absolute; right: 12px; bottom: 164px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 8px; border: 1px solid #ffffff32; border-radius: 16px; background: #202436f5; box-shadow: 0 5px 18px #11132080; }
-.casino-emotes button { position: relative; display: grid; justify-items: center; gap: 1px; width: 66px; padding: 7px 2px 5px; border: 0; border-radius: 10px; background: #343951; color: #fffdf7; font-size: .68rem; }
+.casino-emotes button { position: relative; display: grid; justify-items: center; gap: 1px; width: 66px; padding: 7px 2px 5px; border: 0; border-radius: 10px; background: #343951; color: #fffdf7; font-size: .7rem; }
 .casino-emotes button:hover { background: #454c68; }
 .casino-emotes span { font-size: 1.5rem; line-height: 1.15; }
-.casino-emotes kbd { position: absolute; left: 4px; top: 2px; padding: 0; font-size: .62rem; opacity: .8; }
+.casino-emotes kbd { position: absolute; left: 4px; top: 2px; padding: 0; font-size: .7rem; opacity: .8; }
 
 /* ---------- Mesas: al sentarse, la mesa ocupa toda la pantalla ---------- */
 .casino-stage {
@@ -393,7 +393,7 @@
   color: #fffdf7;
   font-weight: 800;
 }
-.rt-spot.is-cell { display: grid; place-items: center; border: 1.5px solid #f4e9c8d0; font-size: clamp(.6rem, 1.45vw, 1.05rem); line-height: 1; }
+.rt-spot.is-cell { display: grid; place-items: center; border: 1.5px solid #f4e9c8d0; font-size: clamp(.69rem, 1.45vw, 1.05rem); line-height: 1; }
 .rt-spot.is-red { background: #d8402f; }
 .rt-spot.is-black { background: #1b1f27; }
 .rt-spot.is-green { background: #2f9d63; border-radius: 34% 0 0 34%; }
@@ -616,7 +616,7 @@
 .pk-seat.is-winner .pk-plate { background: #23805a; border-color: #ffdb70; }
 .pk-note { margin: 0; padding: 1px 8px; border-radius: 8px; background: #fffdf7; color: #1b1f27; font-size: .72rem; font-weight: 700; }
 .pk-seat.is-me .pk-note { position: absolute; top: calc(100% + 6px); white-space: nowrap; }
-.pk-button { display: inline-grid; place-items: center; width: 17px; height: 17px; margin-left: 3px; border-radius: 50%; background: #fffdf7; color: #1b1f27; font-size: .62rem; text-decoration: none; }
+.pk-button { display: inline-grid; place-items: center; width: 17px; height: 17px; margin-left: 3px; border-radius: 50%; background: #fffdf7; color: #1b1f27; font-size: .69rem; text-decoration: none; }
 .pk-bet { position: absolute; display: flex; align-items: center; gap: 5px; padding: 2px 9px 2px 4px; border-radius: 99px; background: #0b1f17d9; color: #ffdb70; font-size: .85rem; font-weight: 800; white-space: nowrap; box-shadow: 0 2px 6px #0007; }
 .at-me .pk-bet { left: calc(100% + 8px); top: 10px; } /* al lado de tus cartas: encima taparía una de las comunes */
 .at-l .pk-bet { left: calc(100% + 8px); top: 40%; }
@@ -840,4 +840,27 @@
   .casino-tables button { padding-inline: 2px; font-size: .78rem; }
   .pk-wrap:has(.pk-center) :is(.at-l, .at-r) { top: 90%; }
   .at-me .pk-bet { bottom: -6px; } /* más abajo: a su altura está lo que apuesta quien se sienta a la derecha */
+}
+/* Zonas de toque de 44 px en móvil: lo pequeño crece con un ::after invisible, sin llegar a lo de al lado. */
+@media (max-width: 760px) {
+  .casino-option, .casino-play { min-height: 44px; }
+  .casino-chip { width: 44px; height: 44px; }
+  .casino-sound, .pk-size, .rt-calls .casino-option, .st-pays summary { position: relative; }
+  :is(.casino-sound, .pk-size, .rt-calls .casino-option, .st-pays summary)::after { content: ""; position: absolute; inset: -8px -3px; }
+  .casino .casino-sound::after { inset: -5px -5px -5px -6px; }
+  .rt-calls .casino-option::after { inset: -7px -4px; }
+  .pk-raise input { height: 44px; }
+  .rt-calls { gap: 10px 6px; }
+  .rt-layout { height: max(56dvh, 616px); }
+  /* Las casillas, a la vista nada más sentarse: los cuatro botones en una fila y menos hueco para la crupier si falta alto. */
+  .stage-bar:has([data-rt]) { row-gap: 6px; }
+  .stage-bar [data-rt] { padding-inline: 10px; }
+  .stage-actions:has([data-rt]) { flex-wrap: nowrap; gap: 6px; width: 100%; }
+  .stage-actions:has([data-rt]) .casino-play { flex: 1 1 auto; min-width: 0; padding-inline: 8px; }
+  /* El tapete pasa por encima del bocadillo al deslizar, y el número que sale, por encima de todo. */
+  .is-world .rt-felt { z-index: 5; }
+  .is-world .rt-number { z-index: 6; }
+}
+@media (max-width: 760px) and (max-height: 740px) {
+  .is-world .rt-dealer { height: 160px; }
 }

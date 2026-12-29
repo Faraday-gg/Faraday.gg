@@ -1,7 +1,8 @@
 // Pistas (decisión 0039): una por pregunta del reto (del día o del archivo), nunca en los duelos.
 // Se desbloquea pagando faradios (Pistas.COST) o viendo un anuncio (ads.js, de momento simulado).
 // La pista sale de lo que ya trae cada pregunta, sin escribir nada nuevo: entre qué potencias de 10 está la
-// respuesta y, si la pregunta tiene razonamiento, por dónde empezar (su título).
+// respuesta y, si se puede decir sin dar ninguna cifra, con qué datos se calcula. El título del razonamiento no vale: está
+// escrito para leerse después y a veces es la respuesta («Casi cinco años sin escampar»).
 // Qué preguntas tienen la pista desbloqueada se guarda en este navegador, como el resto del progreso.
 (()=>{
   const KEY='casi-casi:pistas',COST=100;
@@ -9,6 +10,8 @@
   try{const data=JSON.parse(localStorage.getItem(KEY));if(data&&typeof data==='object')saved=data}catch{}
   const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch{}};
   const used=id=>saved[id]?.via||null;
+  // Al salir de la cuenta, quien entre después en este dispositivo no hereda las pistas (community.js borra la clave).
+  const forget=()=>{saved={}};
 
   // 10^n en palabras sencillas: 1.000, 10.000, 1 millón, 100 millones, 10.000 millones, 1 billón…
   const group=n=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:12,useGrouping:'always'}).format(n);
@@ -22,11 +25,21 @@
     const exp=Math.floor(Math.log10(answer)+1e-9);
     return [power(exp),power(exp+1)];
   }
+  // Los datos del cálculo, solo por su nombre y sin los resultados intermedios. Si uno lleva un número que no está ya en el
+  // enunciado, con cifras o con letra, no se enseña ninguno. El año de un dato («Cosecha de 2025») no cuenta, salvo que sea la respuesta.
+  const WORDS=new Set('cero dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince veinte treinta cuarenta cincuenta sesenta setenta ochenta noventa cien ciento cientos mil miles millón millones billón billones mitad doble triple tercio cuarto docena docenas'.split(' '));
+  const numbers=text=>String(text).match(/\d+(?:[.,]\d+)*/g)||[];
+  function data(q){
+    const names=(q.calc?.rows||[]).filter(row=>!/^\s*=/.test(row.value)).map(row=>row.label),given=new Set(numbers(q.title));
+    const year=n=>/^20[12]\d$/.test(n)&&Math.max(n/q.answer,q.answer/n)>1.1;
+    const tells=name=>name.toLowerCase().split(/[^a-záéíóúüñ]+/).some(word=>WORDS.has(word))||numbers(name).some(n=>!given.has(n)&&!year(n));
+    return names.some(tells)?[]:names;
+  }
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
   function box(q){
-    const [low,high]=range(q.answer),start=q.reasoning?.heading;
-    return `<aside class="hint-box" aria-label="Pista"><p class="hint-kicker"><span aria-hidden="true">💡</span> Pista</p><p>La respuesta está <b>entre ${low} y ${high}</b>${/ones$/.test(high)?' de':''} ${esc(q.unit)}.</p>${start?`<p class="hint-start">Por dónde empezar: ${esc(start)}</p>`:''}</aside>`;
+    const [low,high]=range(q.answer),names=data(q);
+    return `<aside class="hint-box" id="hint-text" aria-label="Pista"><p class="hint-kicker"><span aria-hidden="true">💡</span> Pista</p><p>La respuesta está <b>entre ${low} y ${high}</b>${/ll(ón|ones)$/.test(high)?' de':''} ${esc(q.unit)}.</p>${names.length?`<p class="hint-start">Se calcula con: ${names.map(esc).join(' · ')}</p>`:''}</aside>`;
   }
   const BULB='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3Z"/></svg>';
   // Lo que se pinta en la pregunta: la pista si ya está desbloqueada; si no, nada (el botón va aparte).
@@ -54,16 +67,17 @@
     dialog.innerHTML=`<button type="button" class="share-close" aria-label="Cerrar" data-hint-close><i class="icon-x" aria-hidden="true"></i></button>
 <p class="hint-dialog-icon" aria-hidden="true">💡</p>
 <h2 id="hint-title">¿Quieres una pista?</h2>
-<p class="hint-dialog-text">Te diremos entre qué cifras está la respuesta y por dónde empezar a calcularla. Una por pregunta.</p>
+<p class="hint-dialog-text">Te diremos entre qué cifras está la respuesta${data(current.q).length?' y con qué datos se calcula':''}. Una por pregunta.</p>
 <div class="hint-options">
 <button type="button" class="game-primary" data-hint-pay${short?' disabled':''}>Usar ${COST} <span class="coin" aria-hidden="true">≈</span><span class="sr-only"> faradios</span></button>
-<p class="hint-balance">${short?`Tienes ${coins} ≈: te faltan ${short}.`:`Tienes ${coins} ≈.`}</p>
-${ad?`<button type="button" class="game-secondary" data-hint-ad><span aria-hidden="true">▶</span> Ver un anuncio</button>${ad.simulated?'<p class="hint-balance">De momento el anuncio es de prueba.</p>':''}`:''}
+<p class="hint-balance">Tienes ${group(coins)} <span aria-hidden="true">≈</span><span class="sr-only"> faradio${coins===1?'':'s'}</span>${short?`: te faltan ${group(short)}`:''}.</p>
+${ad?`<button type="button" class="game-secondary" data-hint-ad>${window.FaradayApp?.anuncios===false?`<span aria-hidden="true">⚡</span> Gratis: espera ${ad.SECONDS}&nbsp;s`:'<span aria-hidden="true">▶</span> Ver un anuncio'}</button>${ad.simulated?'<p class="hint-balance">De momento el anuncio es de prueba.</p>':''}`:''}
 </div>`;
   }
+  const keep=(id,via)=>{saved[id]={via,at:new Date().toISOString().slice(0,10)};store()};
   function unlock(via){
     const {q,onUnlock}=current;
-    saved[q.id]={via,at:new Date().toISOString().slice(0,10)};store();
+    keep(q.id,via);
     if(dialog.open)dialog.close();
     document.dispatchEvent(new CustomEvent('faraday:hint',{detail:{question:q.id,via}}));
     onUnlock?.(box(q),via);
@@ -80,10 +94,12 @@ ${ad?`<button type="button" class="game-secondary" data-hint-ad><span aria-hidde
   async function watch(){
     if(!current||used(current.q.id)||!window.Ads)return;
     const entry=current;dialog.close();
-    const watched=await window.Ads.rewarded();
-    if(current!==entry||used(entry.q.id))return;
-    if(watched)unlock('ad');
-    else{window.showToast?.('Sin anuncio completo no hay pista.');document.getElementById('hint-toggle')?.focus()}
+    // En la app, la pista queda guardada en cuanto la recarga se completa, por si iOS la cierra antes de tocar el botón.
+    let full=false;
+    const watched=await window.Ads.rewarded({alCompletar:()=>{full=true;keep(entry.q.id,'ad')}});
+    if(current!==entry||!full&&used(entry.q.id))return;
+    if(watched||full)unlock('ad');
+    else{window.showToast?.(window.FaradayApp?.anuncios===false?'Sin recarga completa no hay pista.':'Sin anuncio completo no hay pista.');document.getElementById('hint-toggle')?.focus()}
   }
   // Abre la oferta para una pregunta. onUnlock(html, via) recibe la pista ya pintada.
   function open(q,onUnlock){
@@ -91,5 +107,5 @@ ${ad?`<button type="button" class="game-secondary" data-hint-ad><span aria-hidde
     current={q,onUnlock};build();render();dialog.showModal();
   }
 
-  window.Pistas={COST,used,markup,button,open,range};
+  window.Pistas={COST,used,markup,button,open,range,data,forget};
 })();

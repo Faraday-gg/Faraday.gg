@@ -1,0 +1,136 @@
+// Lee lo que un jugador puede llegar a ver en los archivos que se empaquetan en la app y busca palabras que allí no pueden
+// salir. Mira solo textos: ni comentarios, ni nombres de variables, ni clases, ni identificadores.
+// Sin dependencias: un lector de JavaScript de lo justo para separar cadenas, plantillas, comentarios y expresiones regulares.
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+
+const VISIBLES=/\s(?:aria-label|aria-description|title|placeholder|alt|label|content)="([^"]*)"/g;
+// De un trozo de HTML (o de texto suelto) queda lo que se lee: el texto y los atributos que se ven o se dicen en voz alta.
+export function visibleDe(trozo){
+  const atributos=[...trozo.matchAll(VISIBLES)].map(uno=>uno[1]);
+  const texto=trozo.replace(/<!--[\s\S]*?-->/g,' ').replace(/<(script|style)\b[\s\S]*?<\/\1>/g,' ').replace(/<\/?[a-z!][^<>]*(>|$)/gi,' ').replace(/^[^<>]*"[^<>]*>/,' ');
+  return [texto,...atributos].map(uno=>uno.replace(/&nbsp;|&#160;/g,' ').replace(/\s+/g,' ').trim()).filter(Boolean);
+}
+
+// Cadenas y plantillas de un programa, con su línea. En las plantillas, cada ${…} deja un hueco «…» y se mira aparte.
+export function cadenas(codigo){
+  const salida=[];let i=0;
+  const línea=hasta=>{let n=1;for(let k=codigo.indexOf('\n');k>=0&&k<hasta;k=codigo.indexOf('\n',k+1))n++;return n};
+  const ANTES_DE_REGEX=/(?:^|[=(,;:!&|?{}[+\-*%<>~^]|\b(?:return|typeof|case|in|of|delete|void|throw|new|else|do|yield|await|instanceof))$/;
+  function programa(dentro){
+    let últimos=''; // Los últimos caracteres que cuentan, para distinguir una división de una expresión regular.
+    let llaves=0;
+    while(i<codigo.length){
+      const c=codigo[i],d=codigo[i+1];
+      if(c==='/'&&d==='/'){i=codigo.indexOf('\n',i);if(i<0)i=codigo.length;continue}
+      if(c==='/'&&d==='*'){const fin=codigo.indexOf('*/',i+2);if(fin<0)throw Error('comentario sin cerrar');i=fin+2;continue}
+      if(c==="'"||c==='"'){const desde=i;let texto='';for(i++;codigo[i]!==c;i++){if(i>=codigo.length||codigo[i]==='\n')throw Error('cadena sin cerrar en la línea '+línea(desde));if(codigo[i]==='\\'){i++;texto+=codigo[i]==='n'?'\n':codigo[i]}else texto+=codigo[i]}
+        i++;salida.push({texto,línea:línea(desde)});últimos='"';continue}
+      if(c==='`'){plantilla();últimos='"';continue}
+      if(c==='/'&&ANTES_DE_REGEX.test(últimos)){let clase=false;for(i++;i<codigo.length&&(clase||codigo[i]!=='/');i++){if(codigo[i]==='\\')i++;else if(codigo[i]==='[')clase=true;else if(codigo[i]===']')clase=false;else if(codigo[i]==='\n')throw Error('expresión regular sin cerrar en la línea '+línea(i))}
+        i++;while(/[a-z]/.test(codigo[i]))i++;últimos='"';continue}
+      if(c==='{')llaves++;
+      if(c==='}'&&dentro&&!llaves--){i++;return}
+      if(c==='}'&&!dentro)llaves--;
+      if(!/\s/.test(c))últimos=(últimos+c).slice(-12);else if(/\w$/.test(últimos))últimos+=' '.repeat(0);
+      i++;
+    }
+    if(dentro)throw Error('plantilla sin cerrar');
+  }
+  function plantilla(){
+    const desde=i;let texto='';
+    for(i++;codigo[i]!=='`';){
+      if(i>=codigo.length)throw Error('plantilla sin cerrar en la línea '+línea(desde));
+      if(codigo[i]==='\\'){texto+=codigo[i+1]==='n'?'\n':codigo[i+1];i+=2}
+      else if(codigo[i]==='$'&&codigo[i+1]==='{'){i+=2;texto+='…';programa(true)}
+      else texto+=codigo[i++];
+    }
+    i++;salida.push({texto,línea:línea(desde)});
+  }
+  programa(false);return salida;
+}
+
+// ---------- Lo que en la app no puede leerse ----------
+// Las mayúsculas cuentan: «plus» o «adidas» en minúscula son identificadores del código, y «salón» una habitación cualquiera.
+// Pegada a un punto, un guion, una barra o una almohadilla, la palabra es parte de una dirección o de un selector.
+const L='(?<![\\p{L}\\p{N}_.#/-])',R='(?![\\p{L}\\p{N}_=-])',palabra=(texto,modo='u')=>new RegExp(L+'(?:'+texto+')'+R,modo);
+export const PROHIBIDAS=[
+  ['publicidad',palabra('anuncios?|anunciantes?|publicidad|publicitari[oa]s?|AdSense','iu')],
+  ['Plus',palabra('Plus|PLUS')],
+  ['pagos',palabra('Stripe|suscripci[oó]n(?:es)?|suscriptor(?:es)?|suscribirse|suscríbete','iu')],
+  ['Salón y apuestas',palabra('Salón|SALÓN|[Rr]uleta|[Tt]ragaperras|[Pp]óker|[Cc]asinos?|[Aa]puestas?|[Aa]postar|[Cc]rash')],
+  // Los avisos de que algo está a medias. «Muestra simulada» o «casa simulada» explican un dato y se quedan.
+  ['texto provisional',palabra('anuncio simulado|(?:de|en) pruebas?|muy pronto|próximamente|lorem ipsum|TODO|beta','u')],
+  ['voz',palabra('micrófonos?|chat de voz','iu')],
+  ['otras cuentas y servicios',palabra('Google|Discord|Twitch|GitHub|Vercel|Supabase','iu')],
+  ['marcas ajenas',palabra("Nike|Adidas|Puma|Reebok|Fila|Jordan|Gucci|Balenciaga|Supreme|Suprimo|Under Armour|The North Face|Levi['’]s|Vans|Converse|New Balance|Timberland|Dr\\.? Martens|Ray-?Ban|Oakley|Gazelle|Samba|Superstar|Air Max|Dunk|Air Force")],
+  ['personajes ajenos',palabra('Sulley|Stitch|Spider-?[Mm]an|Iron ?[Mm]an|Pok[eé]mon|Pikachu|Mario|Batman|Minion')],
+];
+// Restos de código que no deben viajar ni siquiera sin verse. Se miran en el archivo entero.
+const CÓDIGO=/adsbygoogle|googlesyndication|doubleclick\.net|js\.stripe\.com|checkout\.stripe\.com|cdn\.jsdelivr\.net/i;
+
+// Excepciones, con su porqué: [archivo, texto que las reconoce, motivo, lo que tiene que seguir en ese archivo]. Lo último es la
+// guarda que impide que se vea en la app: si alguien la quita, la excepción deja de valer y la preparación se para.
+const SIN_BETS="if(!window.Bets)return '';",TARJETA="function planCard(){\n    if(window.FaradayApp?.plus===false)return '';";
+export const PERMITIDAS=[
+  ['legal/privacidad.html',/^(?:Vercel|Supabase) Inc\./,'la política de privacidad tiene que decir quién guarda los datos'],
+  ['avatar.js',/^Sudadera de suscriptor$/,'nombre de la web: en la app se llama de otra manera',"'plus-rayo':'Sudadera del rayo'"],
+  ['duel.js',/no hay apuestas ni faradios en juego|^… Apuestas en el nivel/,'nota de las apuestas de los duelos: bets.js no viaja, así que no hay window.Bets',SIN_BETS],
+  ['pase.js',/Pase Plus activo|Desbloquear el Pase Plus|El Pase Plus va con|misiones Plus al día/,'cabecera del pase: en la app se queda en la rama gratuita',"else if(gratis())cta='';"],
+  ['pase.js',/^Misiones Plus|^Las misiones Plus/,'lista de misiones Plus: en la app no se pinta',"if(!view?.season||gratis())return '';"],
+  ['pase.js',/^…? ?Plus$|^…? ?Plus … \/|^Te espera con Plus$|Pase Plus/,'etiquetas de lo que es de Plus: la app lo quita de lo que manda el servidor','view=sinPlus(next)'],
+  ['progress.js',/^FARADAY PLUS|^Faraday Plus$|^Entrar y descubrir Plus|^Activar Plus|Gestionar mi suscripción|^Suscripción con renovación/,'tarjeta de Plus del perfil: en la app no se pinta',TARJETA],
+  ['progress.js',/^Ya tienes la suscripción activa/,'respuesta a los botones de esa misma tarjeta',TARJETA],
+  ['progress.js',/^¡Suscripción activa!|^El pago está hecho; la suscripción|activando tu suscripción/,'vuelta de la página de pago, que la app no abre nunca',"get('suscripcion')"],
+];
+// Un texto que comparte línea con su guarda («FaradayApp?.anuncios===false?…:…») es la mitad que se ve en la web. Cada guarda
+// vale solo para lo suyo: la de los anuncios no tapa un texto del Salón.
+const GUARDAS={publicidad:'anuncios|plus',Plus:'plus|anuncios',pagos:'plus','Salón y apuestas':'salon|apuestas','texto provisional':'anuncios|plus|ios',voz:'voz'};
+// También vale con nombre propio: «const gratis=()=>window.FaradayApp?.plus===false;» y, más abajo, «gratis()?'':…».
+function guardado(grupo,línea,contenido){
+  const cuál=GUARDAS[grupo]||'ios';
+  if(new RegExp(`FaradayApp(?:\\?\\.ios\\b|\\?(?!\\.)|\\?\\.(?:${cuál}) ?[!=]==? ?false)`).test(línea))return true;
+  return [...contenido.matchAll(new RegExp(`const (\\p{L}+)=(\\(\\)=>)?window\\.FaradayApp\\?\\.(?:${cuál})===false;`,'gu'))].some(([,nombre,función])=>new RegExp(`(?<![\\p{L}\\p{N}_.])${nombre}${función?'\\(\\)':''}\\?`,'u').test(línea));
+}
+
+export function revisarArchivo(nombre,contenido,usadas=new Set()){
+  const quejas=[],líneas=contenido.split('\n');
+  const mirar=(texto,línea,cómo)=>{
+    for(const [grupo,patrón] of PROHIBIDAS){
+      if(nombre==='avatar.js'&&/ ajen[oa]s$/.test(grupo))continue; // Lo mira revisarArmario.
+      const uno=patrón.exec(texto);if(!uno)continue;
+      if(cómo==='código'&&(guardado(grupo,líneas[línea-1],contenido)||/^[a-z0-9-]+$/.test(texto)))continue; // Una sola palabra en minúsculas es un identificador.
+      const vale=PERMITIDAS.find(([archivo,señal,,guarda])=>archivo===nombre&&señal.test(texto)&&(!guarda||contenido.includes(guarda)));
+      if(vale){usadas.add(vale);continue}
+      quejas.push(`${nombre}:${línea} (${grupo}) «${texto.slice(Math.max(0,uno.index-40),uno.index+uno[0].length+40)}»`);
+    }
+  };
+  const resto=CÓDIGO.exec(contenido);if(resto)quejas.push(`${nombre} (código) contiene «${resto[0]}»`);
+  if(nombre.endsWith('.html')){líneas.forEach((una,i)=>visibleDe(una).forEach(texto=>mirar(texto,i+1,'html')))}
+  else if(nombre.endsWith('.css'))for(const uno of contenido.replace(/\/\*[\s\S]*?\*\//g,'').matchAll(/content:\s*(["'])(.*?)\1/g))mirar(uno[2],1,'css');
+  else if(nombre.endsWith('.js'))for(const {texto,línea} of cadenas(contenido))for(const uno of visibleDe(texto))mirar(uno,línea,'código');
+  return quejas;
+}
+// avatar.js trae los nombres de la web y los cambia al arrancar dentro de la app. Se ejecuta como allí y se miran los que quedan.
+export function revisarArmario(contenido){
+  const página={FaradayApp:{ios:true,plus:false},localStorage:{getItem:()=>null,setItem(){}},document:{addEventListener(){}},Intl};página.window=página;
+  try{vm.runInNewContext(contenido,página,{timeout:5000})}catch(error){return ['avatar.js no arranca solo, y así no se puede mirar el armario: '+error.message]}
+  const piezas=página.Avatar?.CATALOG;if(!(piezas?.length>100))return ['avatar.js no enseña window.Avatar.CATALOG'];
+  return [...piezas].filter(({name})=>!PERMITIDAS.some(([archivo,señal])=>archivo==='avatar.js'&&señal.test(name))).flatMap(({id,name})=>PROHIBIDAS.filter(([,patrón])=>patrón.test(name)).map(([grupo])=>`avatar.js (${grupo}) la pieza ${id} se llama «${name}»`));
+}
+// Repasa la carpeta preparada. quejas: lo que no puede salir. avisos: lo que hay que saber y no para nada, como los datos del
+// titular que faltan en los textos legales. vendor/ es three.js; questions.js y daily-content.js son contenido editorial.
+export function revisarTextos(destino){
+  const EDITORIAL=new Set(['questions.js','daily-content.js']),quejas=[],avisos=[],usadas=new Set();
+  for(const uno of fs.readdirSync(destino,{recursive:true,withFileTypes:true})){
+    const nombre=path.relative(destino,path.join(uno.parentPath,uno.name)).replaceAll('\\','/');
+    if(!uno.isFile()||!/\.(js|css|html)$/.test(nombre)||nombre.startsWith('vendor/')||EDITORIAL.has(nombre))continue;
+    const contenido=fs.readFileSync(path.join(destino,nombre),'utf8');quejas.push(...revisarArchivo(nombre,contenido,usadas));
+    const huecos=/^legal\/.*\.html$/.test(nombre)&&visibleDe(contenido).join(' ').match(/\[[^\]]{2,60}\]/g);
+    if(huecos)avisos.push(`${nombre}: quedan datos sin rellenar: ${[...new Set(huecos)].join(', ')}`);
+    if(nombre==='avatar.js')quejas.push(...revisarArmario(contenido));
+  }
+  for(const una of PERMITIDAS)if(!usadas.has(una))avisos.push(`textos.mjs: ya no hace falta la excepción de ${una[0]} ${una[1]}`);
+  return {quejas,avisos};
+}

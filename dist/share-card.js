@@ -11,8 +11,8 @@
   const CLOSE = 1.1; // «¡Casi casi!»: a menos de 1,1× de la cifra real.
 
   const score = (guess, answer) => Math.max(guess / answer, answer / guess);
-  const times = f => new Intl.NumberFormat('es-ES', {maximumFractionDigits: f < 10 ? 2 : f < 100 ? 1 : 0, useGrouping: 'always'}).format(f) + '×';
-  const whole = n => new Intl.NumberFormat('es-ES', {maximumFractionDigits: n < 10 ? 2 : 0, useGrouping: 'always'}).format(n);
+  const times = f => f >= 1e12 ? '>1 billón×' : new Intl.NumberFormat('es-ES', {maximumFractionDigits: f < 10 ? 2 : f < 100 ? 1 : 0, useGrouping: 'always'}).format(f) + '×';
+  const whole = n => new Intl.NumberFormat('es-ES', {maximumFractionDigits: 6, useGrouping: 'always'}).format(n); // Tu cifra, tal como la escribiste.
   const longDate = id => new Intl.DateTimeFormat('es-ES', {day: 'numeric', month: 'long', timeZone: 'Europe/Madrid'}).format(new Date(`${id}T12:00:00Z`));
 
   // Una marca por pregunta: 🎯 < 1,1× · 🟩 < 1,5× · 🟨 < 3× · 🟥 el resto.
@@ -31,12 +31,14 @@
     return {scores, average, marks, golden, pick};
   }
 
+  // La app de iOS no pinta una dirección en la imagen: el enlace de verdad va en el texto.
+  const SITE = window.FaradayApp ? 'Juega a Faraday →' : 'Juega en faraday.gg →';
   function shareText(day, sum, edition) {
     return [
       `Faraday.gg · N.º\u00a0${edition} · ${day.name} ${longDate(day.id)}`,
       sum.marks.map(m => EMOJI[m]).join(''),
       `Distancia media: ${times(sum.average)}`,
-      sum.golden ? '¡Casi casi! Clavé una.' : '¿Te acercas más que yo?',
+      sum.golden ? `¡Casi casi! Clavé ${['una', 'dos', 'las tres'][sum.marks.filter(m => m === 'target').length - 1]}.` : '¿Te acercas más que yo?',
       window.Circuito ? `Juega conmigo: ${Circuito.link(location.origin + location.pathname)}` : 'Juega en faraday.gg'
     ].join('\n');
   }
@@ -200,7 +202,7 @@
     if (!photo && room > 120) drawIcon(ctx, q.category, W / 2, ty + 30 + room / 2, Math.min(room, 300), tone);
     ctx.fillStyle = '#f2ece0'; roundRect(ctx, cx + pad, boxY, half, BOX, 32); ctx.fill();
     ctx.fillStyle = '#4d5359'; ctx.font = `800 24px ${FONT}`; ctx.fillText('YO DIJE', cx + pad + 32, boxY + 54);
-    ctx.fillStyle = INK; fit(ctx, whole(guess), half - 64, 400, 84, NUM, 40); ctx.fillText(whole(guess), cx + pad + 32, boxY + 146);
+    ctx.fillStyle = INK; fit(ctx, whole(guess), half - 64, 400, 84, NUM, 24); ctx.fillText(whole(guess), cx + pad + 32, boxY + 146);
     ctx.fillStyle = '#4d5359'; ctx.font = `600 28px ${FONT}`; ctx.fillText(wrap(ctx, q.unit, half - 64, 1)[0], cx + pad + 32, boxY + 196);
 
     const rx = cx + pad + half + 24;
@@ -223,7 +225,7 @@
 
     // Llamada a jugar.
     ctx.font = `800 34px ${FONT}`;
-    const cta = 'Juega en faraday.gg →', ctaW = ctx.measureText(cta).width + 80;
+    const cta = SITE, ctaW = ctx.measureText(cta).width + 80;
     ctx.fillStyle = INK; roundRect(ctx, mid - ctaW / 2, 1688, ctaW, 84, 42); ctx.fill();
     ctx.fillStyle = PAPER; ctx.fillText(cta, mid, 1742);
     ctx.textAlign = 'left';
@@ -233,11 +235,16 @@
   // ---- Tarjeta de duelo (decisión 0081) ----
   // info = {result: 'win' | 'draw' | 'loss', name, rival, won, lost (rondas), level, ranked, rank, rankColor, medal}.
   const RESULT = {win: ['¡VICTORIA!', 'He ganado'], draw: ['EMPATE', 'He empatado'], loss: ['DERROTA', 'He perdido']};
-  const resultOf = info => RESULT[info.result] || RESULT.loss;
+  // En un duelo de tres (info.place = puesto) no hay «derrota»: se dice en qué puesto se ha quedado.
+  const resultOf = info => !info.place || info.result === 'win' ? RESULT[info.result] || RESULT.loss
+    : [`${info.place}.º PUESTO`, info.result === 'draw' ? 'He empatado en cabeza' : `He quedado ${info.place}.º`];
+  const rivalOf = info => info.rivals ? info.rivals.join(' y ') : info.rival;
+  // Un duelo que acaba porque alguien se va no se cuenta por rondas: podía ir perdiendo quien ha ganado.
+  const howOf = info => info.abandoned ? 'por abandono' : `${info.won}–${info.lost} en rondas`;
   function duelText(info) {
     return [
-      `Faraday.gg · Duelo${info.ranked ? ' clasificatorio' : ''}`,
-      `${resultOf(info)[1]} contra ${info.rival} · ${info.won}–${info.lost} en rondas`,
+      `Faraday.gg · Duelo${info.rivals ? ' de tres' : info.ranked ? ' clasificatorio' : ''}`,
+      `${resultOf(info)[1]} contra ${rivalOf(info)} · ${howOf(info)}`,
       [info.rank, info.medal].filter(Boolean).join(' · '),
       info.result === 'win' ? '¿Me ganas tú?' : '¿Lo haces mejor?',
       playLink()
@@ -262,11 +269,14 @@
     ctx.fillStyle = accent; ctx.font = `500 56px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('≈', 110, HY + 20);
     ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.font = `700 54px ${DISPLAY}`; ctx.fillText('Faraday', 170, HY + 19);
     const fw = ctx.measureText('Faraday').width; ctx.fillStyle = PAPER; ctx.fillText('.', 170 + fw, HY + 19); ctx.fillStyle = INK; ctx.fillText('gg', 170 + fw + ctx.measureText('.').width, HY + 19);
-    ctx.textAlign = 'right'; ctx.font = `800 30px ${FONT}`; ctx.fillText(info.ranked ? 'CLASIFICATORIA' : 'DUELO 1 VS 1', W - 70, HY + 14);
+    ctx.textAlign = 'right'; ctx.font = `800 30px ${FONT}`; ctx.fillText(info.rivals ? 'DUELO DE TRES' : info.ranked ? 'CLASIFICATORIA' : 'DUELO 1 VS 1', W - 70, HY + 14);
     // Resultado y rival.
     ctx.textAlign = 'center'; ctx.fillStyle = INK;
     fit(ctx, resultOf(info)[0], W - 160, 700, 156, DISPLAY, 80); ctx.fillText(resultOf(info)[0], W / 2, 420);
-    ctx.font = `600 46px ${FONT}`; ctx.fillText(wrap(ctx, `contra ${info.rival}`, W - 200, 1)[0], W / 2, 492);
+    // En un duelo de tres, un rival en cada línea: así caben los dos apodos enteros.
+    (info.rivals ? [`contra ${info.rivals[0]}`, `y ${info.rivals[1]}`] : [`contra ${info.rival}`]).forEach((line, i, all) => {
+      fit(ctx, line, W - 200, 600, all.length > 1 ? 42 : 46, FONT, 30); ctx.fillText(wrap(ctx, line, W - 200, 1)[0], W / 2, (all.length > 1 ? 484 : 492) + i * 48);
+    });
     // Foco claro y, encima, el avatar de cuerpo entero.
     ctx.save(); ctx.shadowColor = '#20263055'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 24;
     ctx.fillStyle = PAPER; ctx.beginPath(); ctx.arc(W / 2, 930, 380, 0, Math.PI * 2); ctx.fill(); ctx.restore();
@@ -289,10 +299,14 @@
       ctx.fillStyle = color; ctx.fillText(label, cx + widths[i] / 2, 1484 + chipSize * .36); cx += widths[i] + 16;
     });
     // Rondas ganadas y perdidas, y la llamada a jugar.
-    ctx.fillStyle = INK; ctx.font = `800 28px ${FONT}`; ctx.fillText('RONDAS', W / 2, 1566);
-    ctx.font = `300 100px ${NUM}`; ctx.fillText(`${info.won}–${info.lost}`, W / 2, 1658);
+    ctx.fillStyle = INK;
+    if (info.abandoned) { ctx.font = `700 64px ${DISPLAY}`; ctx.fillText('Por abandono', W / 2, 1626); }
+    else {
+      ctx.font = `800 28px ${FONT}`; ctx.fillText('RONDAS', W / 2, 1566);
+      ctx.font = `300 100px ${NUM}`; ctx.fillText(`${info.won}–${info.lost}`, W / 2, 1658);
+    }
     ctx.font = `800 34px ${FONT}`;
-    const cta = win ? '¿Me ganas? faraday.gg →' : 'Juega en faraday.gg →', ctaW = ctx.measureText(cta).width + 80;
+    const cta = win ? (window.FaradayApp ? '¿Me ganas en Faraday? →' : '¿Me ganas? faraday.gg →') : SITE, ctaW = ctx.measureText(cta).width + 80;
     ctx.fillStyle = INK; roundRect(ctx, (W - ctaW) / 2, 1688, ctaW, 84, 42); ctx.fill();
     ctx.fillStyle = PAPER; ctx.fillText(cta, W / 2, 1742);
     ctx.textAlign = 'left';
@@ -394,7 +408,7 @@
       const blob = await toBlob(await drawDuel(info));
       if (state !== token) return;
       token.blob = blob; token.url = URL.createObjectURL(blob);
-      img.alt = `Tarjeta de Faraday.gg de un duelo${info.ranked ? ' clasificatorio' : ''}. ${resultOf(info)[1]} contra ${info.rival}, ${info.won} a ${info.lost} en rondas. Sale el avatar de ${info.name}, nivel ${info.level}${info.rank ? ', ' + info.rank : ''}${info.medal ? ', medalla ' + info.medal : ''}.`;
+      img.alt = `Tarjeta de Faraday.gg de un duelo${info.ranked ? ' clasificatorio' : ''}. ${resultOf(info)[1]} contra ${rivalOf(info)}, ${info.abandoned ? 'por abandono' : `${info.won} a ${info.lost} en rondas`}. Sale el avatar de ${info.name}, nivel ${info.level}${info.rank ? ', ' + info.rank : ''}${info.medal ? ', medalla ' + info.medal : ''}.`;
       img.src = token.url; img.hidden = false; loading.hidden = true;
     } catch {
       if (state !== token) return;

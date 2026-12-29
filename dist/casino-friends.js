@@ -49,13 +49,13 @@ export function casinoFriends({panel,shell,onPresence,position,closeSalon,onChat
         mine:live&&round.turn!==mine?`A ${escape(turn?.name||'')} le quedan <strong><span data-clock-text></span> s</strong>`:'',
         bar:round.legal?pokerActions(round.legal,raise,big,{pot:round.pot,current:Math.max(0,...round.seats.map(seat=>seat.bet||0)),stack:round.seats[mine]?.stack,clock:true})
           :live?`<div class="stage-actions"><p class="pk-wait">${mine>=0&&!round.seats[mine].folded?`Habla ${escape(turn?.name||'')}…`:'Esperando a la siguiente mano.'}</p>${stand}</div>`
-          :balance+actions(button('ready',me?.ready?'Cancelar listo':'Listo para otra mano',!me?.ready&&coins<big,'casino-play'),
+          :balance+actions(button('ready',me?.ready?'Mejor espero':'Quiero otra mano',!me?.ready&&coins<big,'casino-play'),
             host?button('deal','Repartir',seats.length<2||seats.some(seat=>!seat.ready)):'',stand)};
     }
-    const at=Math.max(0,seats.indexOf(me)),list=seats.map(seat=>({...seat,note:seat.ready?'Listo':'Esperando'}));
+    const at=Math.max(0,seats.indexOf(me)),list=seats.map(seat=>({...seat,note:seat.ready?'Dentro':'Esperando'}));
     return {seats:[...list.slice(at),...list.slice(0,at)],say:'Hagan juego',
       center:`<p>${seats.length<2?'Esperando a que se siente algún amigo.':`Ciegas ${small} y ${big}. Cuando estéis todos listos, quien abrió la mesa reparte.`}</p>`,
-      bar:balance+actions(button('ready',me?.ready?'Cancelar listo':'Listo para jugar',!me?.ready&&coins<big,'casino-play'),
+      bar:balance+actions(button('ready',me?.ready?'Mejor espero':'Quiero jugar',!me?.ready&&coins<big,'casino-play'),
         host?button('deal','Repartir',seats.length<2||seats.some(seat=>!seat.ready)):'',stand)};
   }
   function render(){

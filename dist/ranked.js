@@ -51,17 +51,25 @@
   // best = el rango más alto alcanzado, que dice el servidor. Al subir se avisa a progress.js con «faraday:rango».
   const ORDER=Object.keys(RANKS).filter(id=>id!=='sin-rango');
   const best=()=>ORDER.includes(mine?.best)?mine.best:null;
-  function keep(rank){
+  // known = este navegador no sabía nada y se lo cuenta el servidor (al entrar): es suyo de antes y no se anuncia.
+  function keep(rank,known=false){
     const before=best();mine=rank;saved.set('mio',rank);
-    if(best()&&best()!==before)document.dispatchEvent(new CustomEvent('faraday:rango',{detail:{best:best(),before}}));
+    if(best()&&best()!==before)document.dispatchEvent(new CustomEvent('faraday:rango',{detail:{best:best(),before,known}}));
   }
+  // Al salir de la cuenta (el aviso llega sin «available»), su rango y sus piezas se van con ella.
+  document.addEventListener('faraday:cuenta',({detail})=>{
+    if(!detail||detail.account||detail.available)return;
+    const before=best();mine=null;top=[];position=null;saved.set('mio',null);paint();
+    document.dispatchEvent(new CustomEvent('faraday:rango',{detail:{best:null,before,known:true}}));
+  });
 
+  document.addEventListener('faraday:bloqueo',()=>{if(top.length)refresh()});
   async function refresh(){
     try{
       await playerReady;
       const response=await fetch('/api/duelo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'rango',player:playerId()}),signal:AbortSignal.timeout(8000)});
       if(!response.ok)return;
-      const data=await response.json();top=data.top||[];position=data.position;keep(data.rank);paint();
+      const data=await response.json();top=data.top||[];position=data.position;keep(data.rank,!mine);paint();
     }catch{}
   }
   // Barra de PR dentro de la división (o de las partidas de posicionamiento).
@@ -69,7 +77,7 @@
   function card(){
     if(!unlocked())return `<div class="ranked-card is-locked">${badge(null,{size:44,label:false})}<div><b>Clasificatoria</b><small><span aria-hidden="true">🔒</span> Se desbloquea en el nivel ${MIN_LEVEL}${level()<MIN_LEVEL?` · llevas el ${level()}`:''}</small></div></div>`;
     const rank=mine;
-    return `<div class="ranked-card">${badge(rank,{size:44})}<div><b>${escapeHtml(rank&&!rank.placing?rank.label:'Sin clasificar')}${rank?.top&&position?` <em>n.º ${position}</em>`:''}</b><small>${rank&&!rank.placing?rank.top?`${int(rank.pr)} PR`:`${rank.pr} / 100 PR`:`Posicionamiento: ${5-(rank?.placementLeft??5)} de 5 partidas jugadas`}</small>${bar(rank)}</div>${top.length?`<details class="ranked-top"><summary>Cumbre</summary><ol>${top.map(row=>`<li class="${row.you?'you':''}"><span>${row.position}</span><b>${escapeHtml(row.name)}</b><i>${int(row.pr)} PR</i></li>`).join('')}</ol></details>`:''}</div>`;
+    return `<div class="ranked-card">${badge(rank,{size:44})}<div><b>${escapeHtml(rank&&!rank.placing?rank.label:'Sin clasificar')}${rank?.top&&position?` <em>n.º ${position}</em>`:''}</b><small>${rank&&!rank.placing?rank.top?`${int(rank.pr)} PR`:`${rank.pr} / 100 PR`:`Posicionamiento: ${5-(rank?.placementLeft??5)} de 5 partidas jugadas`}</small>${bar(rank)}</div>${top.length?`<details class="ranked-top"><summary>Cumbre</summary><ol>${top.map(row=>`<li class="${row.you?'you':''}"><span>${row.position}</span><b>${escapeHtml(row.name)}</b><i>${int(row.pr)} PR</i>${row.you||row.blocked?'':window.Moderation?.tools({kind:'cumbre',name:row.name,position:row.position},row.name)||''}</li>`).join('')}</ol></details>`:''}</div>`;
   }
   // Selector del portal del duelo: «Normal» o «Clasificatoria» (con candado por debajo del nivel 10).
   function lobby(){
@@ -92,6 +100,13 @@
 
   // Resultado de una clasificatoria en la pantalla final: «+18 PR», barra y animación al cambiar de división o rango.
   const CHANGE={'rank-up':'¡Subes de rango!','division-up':'¡Subes de división!','rank-down':'Bajas de rango','division-down':'Bajas de división','placed':'¡Ya tienes rango!'};
+  const placement=left=>`Te ${left===1?'queda':'quedan'} ${left} ${left===1?'partida':'partidas'} de posicionamiento`;
+  // Al abandonar no hay pantalla final: esto es lo que se dice al volver a la portada.
+  function leftNote(r){
+    if(!r?.rank)return 'Has abandonado la clasificatoria: cuenta como derrota.';
+    const rank=r.rank;keep(rank);
+    return `Clasificatoria abandonada: ${r.delta>0?'+':r.delta<0?'−':'±'}${Math.abs(r.delta)} PR. ${rank.placing?placement(rank.placementLeft):`Te quedas en ${rank.label}, ${rank.top?int(rank.pr)+' PR':rank.pr+' / 100 PR'}`}.`;
+  }
   function result(duel){
     if(duel?.mode!=='ranked')return '';
     const r=duel.rankResult;
@@ -104,7 +119,7 @@
 <div class="ranked-result-info"><p class="ranked-result-head"><b>${escapeHtml(rank.placing?'Posicionamiento':rank.label)}</b><span class="ranked-delta ${up?'up':r.delta<0?'down':'even'}">${r.delta>0?'+':r.delta<0?'−':'±'}${Math.abs(r.delta)} PR</span></p>
 ${changed?`<p class="ranked-change">${changed}</p>`:''}
 <div class="ranked-bar"><i style="--pr:${from}" data-pr="${rank.placing?(5-rank.placementLeft)/5:rank.top?1:rank.pr/100}"></i></div>
-<small>${rank.placing?`Te quedan ${rank.placementLeft} ${rank.placementLeft===1?'partida':'partidas'} de posicionamiento`:rank.top?`${int(rank.pr)} PR en la cumbre`:`${rank.pr} / 100 PR`}${r.shielded?' · <b>Colchón:</b> acabas de subir y no bajas de división':''}${r.score===.5?' · Empate: nadie gana ni pierde PR':''}</small></div></div>`;
+<small>${rank.placing?placement(rank.placementLeft):rank.top?`${int(rank.pr)} PR en la cumbre`:`${rank.pr} / 100 PR`}${r.shielded?' · <b>Colchón:</b> acabas de subir y no bajas de división':''}${r.score===.5?' · Empate: nadie gana ni pierde PR':''}</small></div></div>`;
   }
   // Tras pintar la pantalla final: la barra se llena y, si cambia el rango, suena y la insignia salta.
   function animate(){
@@ -128,5 +143,5 @@ ${changed?`<p class="ranked-change">${changed}</p>`:''}
   if(main)new MutationObserver(injectProfile).observe(main,{childList:true});
   document.querySelectorAll('[data-open-profile],[data-open-duel]').forEach(button=>button.addEventListener('click',()=>{if(unlocked())refresh()}));
 
-  window.Ranked={MIN_LEVEL,RANKS,ORDER,best,badge,chip,text,lobby,mode,unlocked,refresh,result,animate,update,paint};
+  window.Ranked={MIN_LEVEL,RANKS,ORDER,best,badge,chip,text,lobby,mode,unlocked,refresh,result,leftNote,animate,update,paint};
 })();

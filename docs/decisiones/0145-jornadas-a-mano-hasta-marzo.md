@@ -26,5 +26,5 @@ Las jornadas escritas a mano acababan el 14 de diciembre de 2026. Desde el 15 te
 
 - El 2 de marzo de 2027 vuelve a no haber reto si no se escriben más jornadas o se activa la generación.
 - Hasta entonces no hay «lunes de la comunidad» ni preguntas de actualidad.
-- Las respuestas de los próximos meses están en un repositorio público, y `/api/day` las sirve antes de tiempo ([mejoras](../mejoras/README.md)).
+- Las respuestas de los próximos meses están en un repositorio público, aunque `/api/day` ya no las sirve antes de su día.
 - Algunos datos cambian con el tiempo (récords, población, precios). Cada pregunta dice de cuándo es el dato en `assumptions` o en su fuente.

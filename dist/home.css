@@ -272,8 +272,8 @@ html:has(.home-screen) { overflow: hidden; overscroll-behavior: none; }
   color: #dfd8e9;
   font-size: 11px;
   font-weight: 700;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  line-height: 1.1;
+  text-wrap: balance;
 }
 #home-progress.has-missions #home-progress-note { color: #ffe098; }
 .home-progress-meter { display: block; width: 100%; height: 3px; border-radius: 5px; overflow: hidden; background: #cbc3de55; }
@@ -374,7 +374,7 @@ html:has(.home-screen) { overflow: hidden; overscroll-behavior: none; }
 .mode-copy b { font: 700 clamp(17px,1.4vw,22px)/1.04 var(--display); letter-spacing: -.045em; }
 .mode-copy small { color: var(--portal-muted); font-size: clamp(11px,1vw,14px); line-height: 1.28; }
 .mode-daily .mode-copy b { font-size: clamp(21px,2vw,34px); }
-#home-daily-number { color: #ffdccf; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+#home-daily-number { color: #ffdccf; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
 #home-daily-action { width: fit-content; margin-top: 4px; padding: 5px 7px; border-radius: 5px; background: #ffad94; color: #231923; font-size: 11px; font-weight: 800; }
 .daily-steps { display: flex; align-items: center; gap: 3px; color: #fff0e7; font: 700 11px/1 var(--font); white-space: nowrap; }
 .daily-steps i { display: block; width: 10px; height: 3px; border-radius: 2px; background: #ffd9cf4d; }
@@ -438,6 +438,8 @@ html:has(.home-screen) { overflow: hidden; overscroll-behavior: none; }
   background: var(--cream);
   color: var(--ink);
 }
+/* En un teléfono de pie ocupa toda la pantalla (también el de 440 px): sin una tira de portada al lado. */
+@media (max-width: 480px) { .social-drawer { width: 100%; border-left: 0; } }
 .social-drawer::backdrop { background: #20263073; }
 .social-drawer[open] { display: flex; flex-direction: column; }
 .social-head { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: var(--paper); border-bottom: 1px solid var(--line); }
@@ -530,11 +532,11 @@ html:has(.home-screen) { overflow: hidden; overscroll-behavior: none; }
   .mode-copy b, .mode-daily .mode-copy b { font-size: clamp(14px,3.7vw,20px); }
   .mode-copy small, .portal-coop-title { display: none; }
   .mode-daily .mode-copy { gap: 3px; }
-  #home-daily-number { font-size: 9px; }
+  #home-daily-number { font-size: 11px; }
   #home-daily-action { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; margin: -1px; padding: 0; white-space: nowrap; }
   .mode-daily.has-progress { padding-block: 3px; }
   .mode-daily.has-progress #home-daily-number { display: none; }
-  .mode-daily.has-progress #home-daily-action { position: static; clip-path: none; width: auto; height: auto; margin: 0; background: none; color: #ffcab8; font-size: 10px; }
+  .mode-daily.has-progress #home-daily-action { position: static; clip-path: none; width: auto; height: auto; margin: 0; background: none; color: #ffcab8; font-size: 11px; }
   .mode-daily .mode-art { font-size: clamp(37px,9vw,78px); text-shadow: 2px 3px #333041,4px 5px #333041; }
   .mode-duels .mode-art i { font-size: clamp(16px,4.6vw,29px); width: clamp(20px,6vw,36px); }
   .mode-arrow { right: 10px; }
@@ -566,7 +568,7 @@ html:has(.home-screen) { overflow: hidden; overscroll-behavior: none; }
   .portal-avatar-foot { padding: 4px; gap: 4px; }
   #home-progress { padding-inline: 4px; }
   #home-progress-level { font-size: 13px; }
-  #home-progress-note { font-size: 10px; }
+  #home-progress-note { font-size: 11px; }
 }
 
 /* Hasta 370 px la cabecera no cabe entera (en un ordenador, la barra de desplazamiento resta unos 15 px): versión compacta. */
@@ -618,6 +620,8 @@ html:has(.home-screen) { overflow: hidden; overscroll-behavior: none; }
   .portal-avatar-foot:not(:has(.portal-chests[hidden])) .avatar-edit svg { display: none; }
   .avatar-edit, .portal-chests { padding-inline: 8px; font-size: 12px; }
   #home-progress { padding-inline: 4px; }
+  /* Y los dibujos de Traza y Ascensión, más estrechos, para que no pisen el nombre. */
+  .mode-trends .mode-art, .mode-ascent .mode-art { width: 24%; }
 }
 
 @media (max-height: 430px) and (max-width: 619px) {
@@ -625,7 +629,7 @@ html:has(.home-screen) { overflow: hidden; overscroll-behavior: none; }
   .portal-mode-grid { grid-template-rows: repeat(3,38px); }
   .portal-avatar { padding-block: 6px; }
   .portal-avatar h1 { font-size: 22px; }
-  .daily-steps { font-size: 9px; }
+  .daily-steps { font-size: 11px; }
   .portal-links a { min-height: 20px; }
 }
 
@@ -720,4 +724,11 @@ html:has(.home-screen) { overflow: hidden; overscroll-behavior: none; }
   .portal-daily-cta { transition: none; }
   .portal-daily-cta::after, .portal-spark, #home-avatar canvas, .home-header .profile-dot::after { animation: none; }
   #home-avatar .avatar-fallback { animation-duration: 1ms; }
+}
+/* Zonas de toque de 44 px en móvil en el panel de amigos. */
+@media (max-width: 760px) {
+  .social-invite > summary { margin-block: -12px; padding-block: 12px; }
+  .social-invite[open] > summary { margin-bottom: -4px; }
+  .social-privacy, .social-block { min-height: 44px; }
+  .social-privacy input { width: 18px; height: 18px; margin: 0; }
 }

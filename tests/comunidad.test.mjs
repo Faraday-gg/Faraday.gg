@@ -1,6 +1,12 @@
 // Prueba las preguntas de la comunidad y el progreso con cuenta (lib/comunidad.mjs, decisión 0052) a través de la API,
 // con un reloj controlado y una cuenta falsa: no usa red ni OpenAI.
 import assert from 'node:assert/strict';
+// La base de datos admite de 10 a 160 caracteres con los signos: ni uno más con 160 letras, ni diez medios emojis.
+{
+  const size=title=>Array.from(checkProposal({title,unit:'km',note:''}).title||'').length;
+  assert.equal(size('a'.repeat(160)),160);assert.equal(size('¿'+'a'.repeat(159)),160);assert.equal(size('😀'.repeat(200)),160);assert.equal(size('😀'.repeat(5)),0);
+  assert.equal(checkProposal({title:'¿cuánto mide el Tajo?',unit:'km',note:''}).title,'¿Cuánto mide el Tajo?');assert.equal(checkProposal({title:'cuánto mide el Tajo',unit:'km',note:''}).title,'¿Cuánto mide el Tajo?');
+}
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -100,7 +106,7 @@ try{
   // Domingo: la ronda se cierra (no se puede votar) y empieza la siguiente.
   clock=at('2026-11-22');
   assert.equal((await community('votar',eva,{id:eiffel.id})).data.code,'cerrada');
-  r=await community('ronda',ana);assert.equal(r.data.round,'2026-11-30');assert.equal(r.data.previous.round,'2026-11-23');assert.equal(r.data.previous.resolved,false);
+  r=await community('ronda',ana);assert.equal(r.data.round,'2026-11-30');assert.equal(r.data.previous.round,'2026-11-23');assert.equal(r.data.previous.resolved,false);assert.equal(typeof r.data.previous.total,'number','La nota del domingo solo sale si hubo propuestas');
 
   // Resolución del lunes: solo las que tienen votos; las que la IA no puede resolver se saltan y se completa con el banco.
   const sample={category:'naturaleza',ambito:'mundial',tag:'Piscina olímpica',detail:'Llena hasta arriba.',unit:'litros',answer:2500000,math:'50 × 25 × 2 m³',referenceExpression:'50 × 25 × 2 × 1000',

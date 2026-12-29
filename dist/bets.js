@@ -43,7 +43,7 @@
       :online()?`<p class="bet-help">Bote entre los jugadores: se juega la apuesta más baja de todos y tienen que apostar todos. Quien gana se lleva el bote menos un 10 %; si empatáis, cada uno recupera lo suyo; abandonar es perder. ${left?`Hoy te ${left===1?'queda 1 apuesta':`quedan ${left} apuestas`}.`:'Hoy ya no quedan apuestas.'} Contra el bot no se apuesta.</p>`
       :`<p class="bet-help">Contra la banca: si ganas, doblas; si pierdes o abandonas, la pierdes; si empatáis, la recuperas. ${left?`Hoy te ${left===1?'queda 1 apuesta':`quedan ${left} apuestas`}.`:'Hoy ya no quedan apuestas.'} Contra el bot no se apuesta.</p>`;
     return `<section class="bet-picker${compact?' is-compact':''}${locked?' is-locked':''}" id="bet-picker" aria-labelledby="bet-title">
-<div class="bet-top"><h3 id="bet-title">Apuesta${compact?' para la siguiente':''}</h3><span class="bet-balance">Tienes ${coins(balance())}</span></div>
+<div class="bet-top"><h3 id="bet-title">Apuesta${compact?' para la siguiente':''}</h3><span class="bet-balance">Tienes <span data-bet-saldo>${coins(balance())}</span></span></div>
 <div class="bet-cards" role="group" aria-label="Nivel de apuesta"><button type="button" class="bet-card bet-none" data-bet="" aria-pressed="${!chosen}"${locked?' disabled':''}><span class="bet-bolts" aria-hidden="true">—</span><b class="bet-name">Sin apuesta</b><span class="bet-amount">0 ${COIN}</span><small class="bet-note">Solo por honor</small></button>${R.IDS.map(card).join('')}</div>
 ${head}</section>`;
   }
@@ -134,7 +134,7 @@ ${head}</section>`;
       :entry.status==='draw'?'Empate: recuperas lo apostado.'
       :entry.status==='void'?'Duelo anulado: recuperas lo apostado.'
       :view.reason==='abandono'&&view.winner==='rival'?'Abandonar cuenta como perder: la apuesta se queda en la banca.':'La apuesta se queda en la banca.';
-    return `<div class="bet-result is-${kind}" role="status"><span class="bet-result-tag">${bolt.repeat(R.IDS.indexOf(entry.tier)+1)}Apuesta ${t.name}</span><strong class="bet-delta">${sign}${int(Math.abs(delta))} ${COIN}<span class="sr-only"> faradios</span></strong><p>${text}</p><small>Saldo: ${coins(balance())}</small></div>`;
+    return `<div class="bet-result is-${kind}" role="status"><span class="bet-result-tag">${bolt.repeat(R.IDS.indexOf(entry.tier)+1)}Apuesta ${t.name}</span><strong class="bet-delta">${sign}${int(Math.abs(delta))} ${COIN}<span class="sr-only"> faradios</span></strong><p>${text.replace(/(\d )≈/g,'$1<span aria-hidden="true">≈</span><span class="sr-only"> faradios</span>')}</p><small aria-live="off">Saldo: <span data-bet-saldo>${coins(balance())}</span></small></div>`;
   }
 
   // Si se cerró la página en mitad de un duelo con apuesta, al volver se pregunta cómo acabó y se liquida.
@@ -159,6 +159,8 @@ ${head}</section>`;
   });
   // El saldo y el nivel cambian al terminar un duelo o al comprar: se repinta si el selector está a la vista.
   document.addEventListener('faraday:duel',()=>setTimeout(repaint,0));
+  // El premio por jugar el duelo llega después que la apuesta: los saldos de la pantalla final se ponen al día.
+  document.addEventListener('faraday:premio',()=>setTimeout(()=>document.querySelectorAll('[data-bet-saldo]').forEach(one=>{one.innerHTML=coins(balance())}),0));
   setTimeout(recover,3000);
   window.Bets={picker,choice,chip,track,result};
 })();

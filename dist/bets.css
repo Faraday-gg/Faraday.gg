@@ -56,5 +56,5 @@
   .bet-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .bet-card{grid-template-columns:auto 1fr;grid-template-areas:"bolt name" "bolt amount" "note note";justify-items:start;align-items:center;column-gap:8px;padding:10px}
   .bet-bolts{grid-area:bolt}.bet-name{grid-area:name;text-align:left}.bet-amount{grid-area:amount}.bet-note{grid-area:note;text-align:left}
-  .duel-player .bet-chip{padding:1px 5px 1px 3px;font-size:10px}
+  .duel-player .bet-chip{padding:1px 5px 1px 3px;font-size:11px}
 }

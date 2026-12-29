@@ -9,7 +9,7 @@
   const PROFILE='casi-casi:duelo:perfil',DRAFT='casi-casi:comunidad:borrador';
   const WINNERS=3;   // las que salen el lunes (lib/comunidad.mjs): la línea de corte de la clasificación
   const readName=()=>{try{const value=JSON.parse(localStorage.getItem(PROFILE));if(typeof value?.name==='string'&&value.name.trim())return value.name}catch{}return ''};
-  const writeName=value=>{let profile={};try{profile=JSON.parse(localStorage.getItem(PROFILE))||{}}catch{}try{localStorage.setItem(PROFILE,JSON.stringify({...profile,name:value}))}catch{}};
+  const writeName=value=>{let profile={};try{profile=JSON.parse(localStorage.getItem(PROFILE))||{}}catch{}try{localStorage.setItem(PROFILE,JSON.stringify({...profile,name:value}))}catch{}if(profile.name!==value)document.dispatchEvent(new CustomEvent('faraday:apodo',{detail:{name:value}}))};
   const readDraft=()=>{try{const value=JSON.parse(localStorage.getItem(DRAFT));if(value&&typeof value==='object')return value}catch{}return {}};
   const writeDraft=value=>{try{if(value)localStorage.setItem(DRAFT,JSON.stringify(value));else localStorage.removeItem(DRAFT)}catch{}};
   const avatar=(look,size='small')=>`<span class="duel-avatar ${size}" aria-hidden="true">${window.Avatar?Avatar.render(look||{},{bust:true}):''}</span>`;
@@ -44,13 +44,14 @@
   }
   const say=text=>{const error=$('#community-error');if(error)error.textContent=text||'';else if(text)showToast(text)};
 
-  // Cuándo se cierra la votación, contado desde hoy (hora de Madrid, la que manda el servidor).
+  // Cuándo se cierra la votación: al acabar ese día en Madrid, dicho con el día y la hora de este teléfono (cambioDeDia).
   function countdown(r){
-    const left=daysBetween(r.today,r.closes);
-    if(left<=0)return 'Se cierra <b>hoy a medianoche</b>';
-    if(left===1)return 'Se cierra <b>mañana a medianoche</b>';
-    const weekday=new Intl.DateTimeFormat('es-ES',{weekday:'long',timeZone:'Europe/Madrid'}).format(new Date(r.closes+'T12:00:00Z'));
-    return `Quedan <b>${left} días</b> · hasta el ${weekday} ${Number(r.closes.slice(8))}`;
+    const {fin,hora}=window.cambioDeDia?.(r.closes)??{hora:'medianoche'},aquí=fecha=>new Date(fecha).toLocaleDateString('en-CA');
+    const último=fin?aquí(fin-1):r.closes,left=daysBetween(fin?aquí(Date.now()):r.today,último);
+    if(left<=0)return `Se cierra <b>hoy a ${hora}</b>`;
+    if(left===1)return `Se cierra <b>mañana a ${hora}</b>`;
+    const weekday=new Intl.DateTimeFormat('es-ES',{weekday:'long',timeZone:'Europe/Madrid'}).format(new Date(último+'T12:00:00Z'));
+    return `Quedan <b>${left} días</b> · hasta el ${weekday} ${Number(último.slice(8))}${hora==='medianoche'?'':' a '+hora}`;
   }
 
   function card(p,{winner=false,place=0,top=0,cut=0}={}){
@@ -60,13 +61,15 @@
       :r?.account?`<button class="game-secondary community-vote" type="button" data-community-vote="${p.id}"${poor?' disabled title="No tienes faradios suficientes"':''}>Votar · ${coins(r.rules.voteCost)}</button>`:'';
     // Fuera de las 3 primeras: cuántos votos le faltan para pasar a la tercera (a igualdad, gana la más antigua).
     const inTop=!winner&&place&&place<=WINNERS&&p.votes>0;
+    // Sin cuenta no se denuncia una pregunta (el servidor la pide), pero sí se bloquea a quien la firma.
+    const reportable=!p.mine&&r?.account&&window.Moderation,blockOnly=!p.mine&&!r?.account&&window.Moderation?Moderation.tools({kind:'pregunta',id:p.id},p.name,{only:'block'}):'';
     const note=!winner&&place>WINNERS&&cut?`<small class="community-gap">A ${votes(Math.max(1,cut-p.votes+1))} de entrar</small>`
       :inTop?'<small class="community-gap is-in">Saldría el lunes</small>':'';
     const bar=!winner&&top?`<span class="community-bar" aria-hidden="true"><i style="width:${Math.round(100*p.votes/top)}%"></i></span>`:'';
     return `<li class="community-card${p.mine?' is-mine':''}${inTop?' is-top':''}"${winner?'':` data-id="${p.id}"`}>
 <div class="community-author">${place?`<span class="community-place" aria-label="Puesto ${place}">${place}</span>`:''}${avatar(p.avatar)}<span><b>${escapeHtml(p.name)}${badge(p.avatar)}</b><small>${winner?'Salió en el reto':'propone'}</small></span><strong class="community-votes">${votes(p.votes)}</strong></div>
 ${bar}<p class="community-question">${escapeHtml(p.title)}</p><p class="community-unit">Se responde en ${escapeHtml(p.unit)}${p.note?` · ${escapeHtml(p.note)}`:''}</p>
-${action||note?`<div class="community-foot">${action}${note}</div>`:''}</li>`;
+${action||note||reportable||blockOnly?`<div class="community-foot">${action}${note}${blockOnly}${reportable?`<button type="button" class="community-report" data-community-report="${p.id}" aria-label="Denunciar la pregunta de ${escapeHtml(p.name)}">Denunciar</button>`:''}</div>`:''}</li>`;
   }
 
   // La clasificación, en el orden del servidor: más votos primero y, a igualdad, la que se propuso antes.
@@ -100,18 +103,20 @@ ${items?`<ol class="community-list">${items}</ol>`:`<p class="duel-note">${filte
 <label class="duel-name-field"><span>Tu pregunta <small class="community-count" id="community-count">${(draft.title||'').length}/160</small></span><textarea id="community-title" maxlength="160" rows="2" required placeholder="¿Cuántos plátanos mide la Torre Eiffel?">${escapeHtml(draft.title||'')}</textarea></label>
 <div class="community-row"><label class="duel-name-field"><span>Se responde en…</span><input id="community-unit" type="text" maxlength="24" required placeholder="plátanos, km, personas…" value="${escapeHtml(draft.unit||'')}"></label>
 <label class="duel-name-field"><span>Sale con tu nombre</span><input id="community-name" type="text" maxlength="16" required autocomplete="nickname" value="${escapeHtml(readName())}" placeholder="Tu apodo"></label></div>
-<label class="duel-name-field"><span>Aclaración (opcional)</span><input id="community-note" type="text" maxlength="280" placeholder="Por ejemplo: plátanos puestos de punta" value="${escapeHtml(draft.note||'')}"></label>
+<label class="duel-name-field"><span>Aclaración (opcional)</span><input id="community-note" type="text" maxlength="280" placeholder="Plátanos puestos de punta" value="${escapeHtml(draft.note||'')}"></label>
 <div class="community-preview" id="community-preview">${preview(draft)}</div>
+<label class="community-consent"><input type="checkbox" id="community-ai" aria-required="true"><span>Acepto que <b>OpenAI</b>, una empresa externa, revise mi pregunta y busque su respuesta. No recibe mi nombre ni mi correo. <a href="legal/privacidad.html"${window.FaradayApp?'':' target="_blank"'}>Más información</a></span></label>
 <p class="community-small">Funciona mejor si la respuesta es <b>un solo número</b> que se pueda buscar en fuentes fiables y si sorprende un poco.</p>
 <div class="community-submit"><button class="game-primary" type="submit"${short?' disabled':''}>Proponer · ${coins(rules.proposeCost)}</button>
-<p class="community-small">${short?`Te faltan <b>${rules.proposeCost-r.coins} ≈</b>. Juega el reto, duelos y misiones para ganar más.`:'La IA la revisa al momento: si no encaja (no tiene una cifra comprobable o no es apropiada), no se cobra.'}</p></div></form></details>`;
+<p class="community-small">${short?`Te faltan <b>${rules.proposeCost-r.coins}\u00a0≈</b>. Juega el reto, duelos y misiones para ganar más.`:'La IA la revisa al momento: si no encaja (no tiene una cifra comprobable o no es apropiada), no se cobra.'}</p></div></form></details>`;
   }
 
   const totals=r=>r.proposals.length?`${r.proposals.length} ${r.proposals.length===1?'propuesta':'propuestas'} · ${votes(r.proposals.reduce((sum,p)=>sum+p.votes,0))}`:'';
   function render(message=''){
     const r=round,rules=r.rules,sunday=!r.previous.resolved;
+    // Sin ninguna propuesta la semana pasada no sale nada el lunes: no se anuncia.
     const previous=sunday
-      ?`<div class="community-note">La votación de la semana pasada ya está cerrada: la IA está resolviendo las más votadas y salen <b>mañana, ${longDate(r.previous.round)}</b>, en el reto de hoy.</div>`
+      ?r.previous.total===0?'':`<div class="community-note">La votación de la semana pasada ya está cerrada: la IA está resolviendo las más votadas y salen <b>mañana, ${longDate(r.previous.round).replace(',','')}</b>, en el reto diario.</div>`
       :r.previous.winners.length?`<details class="community-past"><summary>Salieron el ${longDate(r.previous.round)}</summary><ul class="community-list">${r.previous.winners.map(p=>card(p,{winner:true})).join('')}</ul></details>`:'';
     content.innerHTML=`<p class="duel-kicker">Preguntas de la comunidad</p>
 <h2 id="community-title-h">Tú preguntas, todos votan. <em>El lunes, al reto.</em></h2>
@@ -142,7 +147,7 @@ ${form()}
     const token=++seq;
     if(!round)content.innerHTML='<p class="duel-kicker">Preguntas de la comunidad</p><p class="duel-note">Cargando las propuestas…</p>';
     const response=await call('ronda');if(shell.hidden||token!==seq)return;
-    if(!response.ok){content.innerHTML=`<p class="duel-kicker">Preguntas de la comunidad</p><h2 id="community-title-h">${escapeHtml(response.data.error||'No se han podido cargar las propuestas.')}</h2>${!response.status&&response.data.error?'':'<p class="duel-note">El reto diario sigue funcionando. Vuelve a intentarlo más tarde.</p>'}<button class="game-secondary" type="button" data-community="retry">Reintentar</button>`;return}
+    if(!response.ok){content.innerHTML=`<p class="duel-kicker">Preguntas de la comunidad</p><h2 id="community-title-h">${escapeHtml(response.data.error||'No se han podido cargar las propuestas.')}</h2>${!response.status&&response.data.error?'':'<p class="duel-note">El reto diario sigue funcionando. Vuelve a intentarlo más tarde.</p>'}<button class="game-secondary" type="button" data-community="retry" data-reintentar>Reintentar</button>`;return}
     round=response.data;
     if(round.account&&Number.isInteger(round.coins)&&window.Progress?.linked())Progress.serverCoins(round.coins);
     render(message);
@@ -153,11 +158,21 @@ ${form()}
     if(!response.ok){
       say(response.data.code==='saldo'?`${response.data.error} Juega el reto, duelos y misiones para ganar más.`:response.data.error||'No se ha podido completar.');
       if(response.data.code==='cuenta')load();
+      // El voto puede haber llegado aunque se perdiera la respuesta, o estar ya dado (409): se pide cómo ha quedado.
+      else if(action==='votar'&&(!response.status||response.status>=500||response.status===409))await catchUp(extra.id,response.status!==409);
       return null;
     }
     say('');
     if(window.Progress)Progress.serverCoins(response.data.coins);
     return response.data;
+  }
+  // Solo la clasificación y el saldo (como tras votar): lo escrito en el formulario no se toca. lost = no hubo respuesta.
+  async function catchUp(id,lost){
+    const token=seq,response=await call('ronda');if(shell.hidden||token!==seq||!response.ok)return;
+    round=response.data;
+    if(round.account&&Number.isInteger(round.coins)&&window.Progress?.linked())Progress.serverCoins(round.coins);
+    refreshRanking();
+    if(lost&&round.proposals.find(p=>p.id===id)?.voted)say('Tu voto sí había llegado.');
   }
   // Tras votar: se apunta el voto, se recoloca la propuesta (más votos primero; a igualdad, el orden que ya traía)
   // y se repinta la clasificación sin recargar la pantalla.
@@ -190,6 +205,8 @@ ${form()}
   shell.addEventListener('click',async event=>{
     const id=event.target.closest('[data-community-vote]')?.dataset.communityVote;
     if(id){const done=await act('votar',{id});if(done){showToast('¡Voto dado! −'+round.rules.voteCost+' ≈');voted(id,done)}return}
+    const reported=[...round?.proposals||[],...round?.previous?.winners||[]].find(p=>p.id===event.target.closest('[data-community-report]')?.dataset.communityReport);
+    if(reported){Moderation.report({kind:'pregunta',id:reported.id},{name:reported.name,text:reported.title});return}
     const tab=event.target.closest('[data-community-filter]')?.dataset.communityFilter;
     if(tab){filter=tab;$('#community-ranking').innerHTML=ranking();$(`[data-community-filter="${tab}"]`)?.focus();return}
     const idea=event.target.closest('[data-community-idea]')?.dataset.communityIdea;
@@ -201,6 +218,8 @@ ${form()}
   content.addEventListener('input',event=>{if(event.target.closest('#community-form'))typed()});
   content.addEventListener('submit',async event=>{
     if(event.target.id!=='community-form')return;event.preventDefault();
+    if(!$('#community-ai').checked){say('Marca la casilla de OpenAI para proponer tu pregunta.');return}
+    if(window.Moderation&&!await Moderation.agree())return;
     const name=$('#community-name').value.replace(/\s+/g,' ').trim().slice(0,16);if(name)writeName(name);
     const look=window.Progress?{...Progress.look(),badge:Progress.badge()}:{};
     const done=await act('proponer',{...formValues(),name,avatar:look});
@@ -211,5 +230,6 @@ ${form()}
   // Al entrar o salir de la cuenta con la pantalla abierta, se vuelve a pedir la ronda.
   document.addEventListener('faraday:progreso',()=>{if(!shell.hidden)load()});
   document.addEventListener('faraday:cuenta',()=>{if(!shell.hidden)load()});
-  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!shell.hidden){event.stopImmediatePropagation();close()}},true);
+  document.addEventListener('faraday:bloqueo',()=>{if(!shell.hidden)load()});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!shell.hidden&&!document.querySelector('dialog[open],.plus-page:not([hidden])')){event.stopImmediatePropagation();close()}},true);
 })();

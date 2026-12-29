@@ -14,7 +14,7 @@
 .ranked-card b{font:700 16px var(--display);letter-spacing:-.01em}
 .ranked-card b em{font:800 11px var(--font);font-style:normal;background:var(--ink);color:var(--paper);border-radius:50px;padding:2px 7px;margin-left:4px;vertical-align:2px}
 .ranked-card small{font-size:12px;color:var(--g-muted,var(--muted));font-variant-numeric:tabular-nums}
-.ranked-card.is-locked{opacity:.75}
+.ranked-card.is-locked .ranked-badge{opacity:.75}
 .ranked-card.is-locked .ranked-badge{filter:grayscale(1)}
 .ranked-bar{height:7px;border-radius:7px;background:var(--g-line,#2026301f);overflow:hidden;margin-top:4px}
 .ranked-bar i{display:block;height:100%;width:max(5px,calc(var(--pr,0)*100%));border-radius:inherit;background:linear-gradient(90deg,#2f74d0,#7a4cd0);transition:width 1.4s cubic-bezier(.22,1,.36,1) .5s}
@@ -32,7 +32,8 @@
 /* Chip del marcador y de la presentación */
 .ranked-chip{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:800;white-space:nowrap;color:var(--g-muted,var(--muted))}
 .ranked-chip .ranked-badge{filter:none}
-.duel-vs .ranked-chip{font-size:12px}
+/* En la presentación el fondo es rojo o azul: letra blanca y la misma pastilla que el nivel de al lado. */
+.versus-meta .ranked-chip{font:700 13px var(--display);padding:3px 10px;border-radius:99px;background:#ffffff26;box-shadow:inset 0 0 0 1px #ffffff40;color:#fff}
 @media (max-width:560px){.duel-hud .ranked-chip span{display:none}}
 
 /* Resultado: «+18 PR», barra y animación al subir o bajar */

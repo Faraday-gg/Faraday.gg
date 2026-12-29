@@ -31,11 +31,17 @@
   // El apodo también se cambia desde el perfil del personaje (progress.js).
   document.addEventListener('faraday:apodo',event=>{profile.name=event.detail.name;const input=document.getElementById('duel-name');if(input)input.value=profile.name});
   const DAILY_FULL=3,CAPPED_FACTOR=.25,BOT_FACTOR=.5;
-  let stats={xp:0,wins:0,losses:0,draws:0,streak:0,best:0,lastWin:'',...saved.get('progreso',{})};
+  const record=()=>({xp:0,wins:0,losses:0,draws:0,streak:0,best:0,lastWin:'',...saved.get('progreso',{})});
+  let stats=record();
+  // Al entrar o salir de la cuenta, progress.js deja aquí el historial que toca.
+  document.addEventListener('faraday:historial',()=>{stats=record();if(!shell.hidden&&shown==='lobby')renderLobby()});
   // El nivel, la experiencia, los faradios y el aspecto del avatar viven en progress.js.
 
-  let expired='',duel=null,offset=0,shown='',pollTimer=0,ticker=0,endTimer=0,lastSecond=-1,inviteCode='',revealed='',finishedPolls=0,chatWake=0,busy=false;
+  let expired='',duel=null,offset=0,shown='',pollTimer=0,ticker=0,endTimer=0,lastSecond=-1,inviteCode='',parked='',revealed='',finishedPolls=0,chatWake=0,busy=false;
   let quotaState=null,quotaRequest=0,lastOfferMode='duel',lastAttempt=null;
+  // missed = consultas seguidas sin respuesta y heard = cuándo contestó el servidor por última vez; prize = el premio que se
+  // le ha pedido al servidor para la pantalla final; pressed = el botón que ha empezado una búsqueda.
+  let missed=0,heard=0,prize=null,pressed=null;
   const serverNow=()=>Date.now()+offset;
   // ¿El duelo abierto es de un juego que pinta duel-games.js? Y su nombre, para añadirlo a los rótulos.
   const playsGame=()=>!!Games&&!!duel?.game&&duel.game!=='estimacion';
@@ -94,16 +100,21 @@
     music={mode,step:0,gap:mode==='calm'?.3:.165,next:audio.currentTime+.08,timer:setInterval(pump,90)};pump();
   }
 
+  const NO_NET='Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.';
+  // Una respuesta que no salió no se perdona al volver la red: sigue sin enviar hasta que se reintente o cambie la ronda.
+  const UNSENT='Tu respuesta no se ha enviado. Vuelve a confirmarla.';
+  const news=ok=>{if(ok){missed=0;heard=Date.now()}else missed++};
   async function call(action,extra={}){
     try{
       await playerReady;
-      const response=await fetch('/api/duelo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,player:playerId(),...extra}),signal:AbortSignal.timeout(8000)});
-      return {ok:response.ok,status:response.status,data:await response.json()};
-    }catch(fallo){return {ok:false,status:0,data:fallo instanceof SyntaxError?{}:{error:'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.'}}}
+      const response=await fetch('/api/duelo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,player:playerId(),...extra}),signal:AbortSignal.timeout(8000)}),data=await response.json();
+      news(response.status<500);return {ok:response.ok,status:response.status,data};
+    }catch(fallo){news(false);return {ok:false,status:0,data:fallo instanceof SyntaxError?{}:{error:NO_NET}}}
   }
   // badge = la medalla destacada (decisión 0035): viaja con el avatar y el rival la ve junto al nombre.
   // bet = la apuesta elegida (decisión 0044, bets.js), o null.
-  const identity=(game=chosenGame)=>({name:profile.name,avatar:{...Progress.look(),badge:Progress.badge()},level:Progress.level(),bet:stakesOf(game)?window.Bets?.choice()||null:null,
+  // app = en la aplicación no hay chat escrito: el servidor se lo dice al rival.
+  const identity=(game=chosenGame)=>({...(window.FaradayApp?.textoLibre===false?{app:true}:{}),name:profile.name,avatar:{...Progress.look(),badge:Progress.badge()},level:Progress.level(),bet:stakesOf(game)?window.Bets?.choice()||null:null,
     gestures:Object.fromEntries(['duel','duel3','ranked'].map(mode=>[mode,Object.fromEntries(Object.entries(Progress.gestures(mode)).filter(([,value])=>value!=='default'))]))});
   const reactionMode=()=>three()?'duel3':duel?.mode==='ranked'?'ranked':'duel';
   function playerReaction(player,cue){
@@ -124,8 +135,51 @@
   const avatar=(player,extra='')=>`<span class="duel-avatar ${extra}" aria-hidden="true">${Avatar.render(lookOf(player),{bust:true})}</span>`;
   // Cuerpo entero y animado para las pantallas grandes (portal, presentación, resultado de la ronda y final).
   const figure=(player,extra='',options={})=>`<span class="duel-figure ${extra}" aria-hidden="true">${Avatar.render(lookOf(player),{live:true,...options})}</span>`;
-  const setView=(view,tone='')=>{shell.dataset.view=view;shell.dataset.tone=tone;shell.dataset.screen=duel?.phase||'lobby';shell.dataset.game=duel?.game||''};
-  function alertBar(html,ms=4200){const bar=$('#duel-alert');bar.innerHTML=html;bar.classList.add('show');clearTimeout(alertBar.timer);alertBar.timer=setTimeout(()=>bar.classList.remove('show'),ms)}
+  const setView=(view,tone='')=>{shell.dataset.view=view;shell.dataset.tone=tone;shell.dataset.screen=duel?.phase||'lobby';shell.dataset.game=duel?.game||'';shell.dataset.code=duel?.code||''};
+  function alertBar(html,ms=4200){const bar=$('#duel-alert');bar.innerHTML=html;bar.classList.add('show');clearTimeout(alertBar.timer);alertBar.timer=setTimeout(hideAlert,ms)}
+  // Escondido, el aviso se vacía (tras fundirse): con opacidad 0 el lector de pantalla lo seguía leyendo como si fuera de ahora.
+  function hideAlert(){const bar=$('#duel-alert');clearTimeout(alertBar.timer);bar.classList.remove('show');alertBar.timer=setTimeout(()=>bar.innerHTML='',300)}
+  // Lo que se oye al resolver (la pantalla pasa sola): la cifra o el año real, cómo has quedado y la vida que se pierde.
+  function sayReveal(){
+    const round=duel.round,mine=round.guesses[duel.you],game=playsGame(),line=content.querySelector('.duel-outcome').cloneNode(true);line.querySelector('small')?.remove();
+    const real=!game?`La cifra real es ${rounded(round.answer)} ${round.question.unit}.`:round.reveal?.year?`El año real es ${round.reveal.year}.`:'';
+    const yours=mine==null?(isOut(round)?'Estás fuera.':'No has respondido a tiempo.'):game?`Sumas ${int(round.points[duel.you])} puntos.`:distancia(mine,round.answer);
+    decir($('#duel-layout'),`${real} ${yours} ${line.textContent}`.trim());
+  }
+  let warned='',warn=null; // Avisos hablados del reloj (round-timer.js); con un plazo nuevo se empieza de cero.
+
+  // Lo que no puede perderse de vista aunque la tarjeta se desplace o el teclado se coma media pantalla: en la cabecera, un
+  // reloj pequeño cuando el de la pregunta no se ve y la señal de «Sin conexión»; y el aviso del rival, fijo bajo ella (data-away).
+  const scroller=shell.querySelector('.duel-panel'),head=scroller.querySelector('.game-bar'),card=shell.querySelector('.duel-card'),status=document.createElement('span');
+  status.className='duel-status';status.setAttribute('role','status');status.hidden=true;head.querySelector('.game-brand').after(status);
+  // Un duelo a la vista que aún no ha terminado (también esperando rival).
+  const live=()=>!shell.hidden&&!!duel&&duel.phase!=='finished';
+  // Sin conexión: dos consultas seguidas sin respuesta (una, si el aparato ya sabe que no hay red) o 7 s sin noticias.
+  const offline=()=>live()&&(missed>(navigator.onLine===false||window.FaradayApp?.conectada===false?0:1)||Date.now()-heard>7000);
+  // Al volver la red, el error de cuando no la había ya no viene a cuento.
+  const forgive=()=>{for(const one of [$('#duel-help'),$('#duel-error')])if(one?.textContent===NO_NET)one.textContent=''};
+  function paintHead(){
+    const off=offline(),edge=head.getBoundingClientRect().bottom,clock=duel?.phase==='question'?$('#duel-timer'):null,small=!off&&!!clock&&clock.getBoundingClientRect().bottom<edge+4;
+    const kind=off?'off':small?'clock':'';
+    if((status.dataset.kind||'')!==kind){
+      status.dataset.kind=kind;status.hidden=!kind;
+      status.innerHTML=off?'<b>Sin conexión</b><small>Reconectando…</small>':small?`<span class="duel-status-time" aria-hidden="true">${LOBBY_ICON.clock}<b></b></span>`:'';
+      shell.dataset.net=off?'off':'';updateRivalState();
+      if(!off)forgive();
+    }
+    if(small){status.querySelector('b').textContent=$('#duel-time').textContent;for(const name of ['is-rush','is-last'])status.firstElementChild.classList.toggle(name,clock.classList.contains(name))}
+    const away=card.getBoundingClientRect().top<edge-8;shell.dataset.away=away?'1':'';if(away)shell.style.setProperty('--head',edge+'px');
+  }
+  scroller.addEventListener('scroll',()=>{if(live())paintHead()},{passive:true});
+  // En la web del móvil el teclado no encoge la página: la tapa, y el navegador la corre hasta el campo (la cabecera se iba por
+  // arriba). Mientras se escribe, el duelo ocupa solo lo que se ve. En la aplicación, el propio teléfono encoge la página.
+  const vv=window.visualViewport;
+  function fit(event){
+    const field=document.activeElement,on=!shell.hidden&&vv.scale<1.05&&innerHeight-vv.height>120&&content.contains(field);
+    shell.style.top=on?vv.offsetTop+'px':'';shell.style.height=on?vv.height+'px':'';shell.classList.toggle('is-typing',on);
+    if(on&&event?.type==='resize')field.scrollIntoView({block:'nearest'});
+  }
+  if(vv)for(const name of ['resize','scroll'])vv.addEventListener(name,fit);
 
   function offerMode(){
     if(duel?.players?.some(player=>player.bot))return 'practice';
@@ -242,10 +296,11 @@
   };
   const BOLT=`<span class="duel-bolt" aria-hidden="true">${LOBBY_ICON.bolt}</span>`;
   // Una cifra larga solo se parte detrás de un punto de los miles.
-  const figures=n=>whole(n).replace(/\./g,'.<wbr>');
+  const figures=n=>format(n,6).replace(/\./g,'.<wbr>');
   // Pantallas
   function renderLobby(message=''){
-    duel=null;shown='lobby';hud.hidden=true;hideVersus(true);setView('result');stopTimers();saved.remove('actual');window.DuelChat?.reset();window.Voice?.reset();
+    if(shown!=='lobby')scroller.scrollTop=0;
+    duel=null;shown='lobby';paintHead();hud.hidden=true;hideVersus(true);setView('result');stopTimers();saved.remove('actual');window.DuelChat?.reset();window.Voice?.reset();
     const progress=Progress.info();
     // El juego elegido en el selector decide a qué son la partida rápida, los retos con código y la práctica.
     const estimation=chosenGame==='estimacion',meta=gameMeta(chosenGame);
@@ -329,25 +384,42 @@ ${estimation&&window.Ranked?.unlocked()?Ranked.lobby():''}
   }
   function openFriends(code=false){const sheet=$('#duel-friends');if(sheet&&!sheet.open){sheet.showModal();sheet.querySelector(code?'#duel-code':'[data-duel=friend]')?.focus()}}
   function closeFriends(){const sheet=$('#duel-friends');if(sheet?.open)sheet.close()}
+  // En un teléfono el botón abre la hoja de compartir; donde no la hay, copia.
+  const SHARE_LABEL=navigator.share?'Compartir enlace':'Copiar enlace';
+  // La revancha y el reto a un amigo le llegan solos a esa persona: la espera lo dice y deja el código en segundo plano.
+  // who = {kind:'revancha'|'reto', name, gone: quién se fue del duelo anterior (puede no ver la revancha), lobby: el reto sale del
+  // lobby, donde llega como un aviso de 30 s}; se recuerda por si se recarga la página.
+  const called=()=>{const who=saved.get('espera',null);return who&&who.id===duel?.id?who:null};
   function renderWaitingThree(){
     hud.hidden=true;setView('result');
-    const friend=!duel.public,link=`${location.origin}${location.pathname}?duelo=${duel.code}`,missing=3-duel.players.length;
-    content.innerHTML=`<p class="duel-kicker">Duelo de tres · ${friend?'con amigos':'partida rápida'}${gameTag()}</p>
+    const who=called(),friend=!duel.public,link=`${location.origin}${location.pathname}?duelo=${duel.code}`,missing=3-duel.players.length;
+    content.innerHTML=`<p class="duel-kicker">Duelo de tres · ${who?'revancha':friend?'con amigos':'partida rápida'}${gameTag()}</p>
 <div class="duel-search is-three">${duel.players.map(player=>figure(player,'mid')).join('')}${'<span class="duel-avatar big ghost" aria-hidden="true">?</span>'.repeat(missing)}</div>
-<h2 id="duel-title">${friend?'Comparte el código':'Buscando rivales…'}</h2>
-${friend?`<p class="duel-code" aria-label="Código del duelo">${duel.code}</p>`:''}
-<p class="duel-note">${duel.players.length} de 3 en la sala. ${friend?`Empieza en cuanto entren ${missing===1?'el que falta':'los '+missing+' que faltan'} con el enlace o el código.`:`Faltan ${missing}: emparejando con quien entre.`}</p>
-${friend?`<div class="duel-modes"><button class="game-primary" type="button" data-duel="share" data-link="${link}">Copiar enlace</button></div>`:''}
+<h2 id="duel-title">${who?'Esperando a que acepten la revancha':friend?'Comparte el código':'Buscando rivales…'}</h2>
+${friend&&!who?`<p class="duel-code" aria-label="Código del duelo">${duel.code}</p>`:''}
+<p class="duel-note">${duel.players.length} de 3 en la sala. ${who?`${who.gone?`${escapeHtml(who.gone)} abandonó: puede que no vea el aviso. Empieza`:'Ya les ha salido el aviso: empieza'} en cuanto ${missing===1?'entre quien falta':'entren los dos'}.`:friend?`Empieza en cuanto ${missing===1?'entre quien falta':'entren los '+missing+' que faltan'} con el enlace o el código.`:`${missing===1?'Falta 1':'Faltan '+missing}: emparejando con quien entre.`}</p>
+${friend?`<div class="duel-modes"><button class="${who?'game-secondary':'game-primary'}" type="button" data-duel="share" data-link="${link}">${SHARE_LABEL}</button></div>${who?`<p class="duel-note">Código: <b>${duel.code}</b></p>`:''}`:''}
 <button class="duel-link" type="button" data-duel="cancel">Cancelar</button>`;
   }
+  // La práctica crea una sala y enseguida pide el bot: entre medias no se enseña el código para un amigo.
+  let preparing=false;
   function renderWaiting(){
     if(three())return renderWaitingThree();
-    hud.hidden=true;setView('result');
-    const friend=!duel.public,link=`${location.origin}${location.pathname}?duelo=${duel.code}`;
-    content.innerHTML=`<p class="duel-kicker">${friend?'Duelo con un amigo':duel.mode==='ranked'?'Clasificatoria':'Partida rápida'}${gameTag()}</p>
+    if(preparing){
+      hud.hidden=true;setView('result');
+      content.innerHTML=`<p class="duel-kicker">Práctica${gameTag()}</p>
 <div class="duel-search">${figure(me(),'mid')}<span class="duel-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="duel-avatar big ghost" aria-hidden="true">?</span></div>
-<h2 id="duel-title">${friend?'Comparte el código':'Buscando rival…'}</h2>
-${friend?`<p class="duel-code" aria-label="Código del duelo">${duel.code}</p><p class="duel-note">El duelo empieza en cuanto tu amigo abra el enlace o escriba el código.</p><div class="duel-modes"><button class="game-primary" type="button" data-duel="share" data-link="${link}">Copiar enlace</button><button class="game-secondary" type="button" data-duel="bot">Practicar con el bot</button></div>`
+<h2 id="duel-title">Preparando la práctica…</h2>
+<button class="duel-link" type="button" data-duel="cancel">Cancelar</button>`;
+      return;
+    }
+    hud.hidden=true;setView('result');
+    const who=called(),friend=!duel.public,link=`${location.origin}${location.pathname}?duelo=${duel.code}`,name=escapeHtml(who?.name||'');
+    content.innerHTML=`<p class="duel-kicker">${who?who.kind==='reto'?who.lobby?'Reto a '+name:'Reto a un amigo':'Revancha':friend?'Duelo con un amigo':duel.mode==='ranked'?'Clasificatoria':'Partida rápida'}${gameTag()}</p>
+<div class="duel-search">${figure(me(),'mid')}<span class="duel-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="duel-avatar big ghost" aria-hidden="true">?</span></div>
+<h2 id="duel-title">${who?`Esperando a que ${name} acepte ${who.kind==='reto'?'el reto':'la revancha'}`:friend?'Comparte el código':'Buscando rival…'}</h2>
+${who?`<p class="duel-note" id="duel-wait-note">${who.gone?'Abandonó el duelo: puede que no vea el aviso. Pásale el enlace o busca otro rival.':(who.lobby?'Le ha salido el aviso: tiene 30 segundos para aceptar.':who.kind==='reto'?'Lo tiene en vuestro chat.':'Ya le ha salido el aviso.')+' El duelo empieza en cuanto acepte.'}</p><div class="duel-modes" id="duel-late"${who.gone?'':' hidden'}><button class="game-primary" type="button" data-duel="again">Nuevo rival</button></div><div class="duel-modes"><button class="game-secondary" type="button" data-duel="share" data-link="${link}">${SHARE_LABEL}</button><button class="game-secondary" type="button" data-duel="bot">Practicar con el bot</button></div><p class="duel-note">Código: <b>${duel.code}</b></p>`
+:friend?`<p class="duel-code" aria-label="Código del duelo">${duel.code}</p><p class="duel-note">El duelo empieza en cuanto tu amigo abra el enlace o escriba el código.</p><div class="duel-modes"><button class="game-primary" type="button" data-duel="share" data-link="${link}">${SHARE_LABEL}</button><button class="game-secondary" type="button" data-duel="bot">Practicar con el bot</button></div>`
 :`<p class="duel-note" id="duel-wait-note">Emparejando con la primera persona que entre.</p><div class="duel-modes" id="duel-bot-offer" hidden><button class="game-primary" type="button" data-duel="bot">Jugar contra Faraday-bot</button></div>`}
 <button class="duel-link" type="button" data-duel="cancel">Cancelar</button>`;
   }
@@ -400,20 +472,23 @@ ${asked}${asked.includes('id="duel-answer"')?'':'<div id="duel-answer"></div>'}`
     }else if(playsGame()){
       // Ascensión, Traza y Archivo Vivo: la caja (texto, botones del trazo o selector de año) la pinta duel-games.js.
       if(round.yourGuess!=null)box.innerHTML=Games.sent(duel,content);
-      else if(!$('#duel-form')){box.innerHTML=Games.form(duel);Games.mount(duel,content);if(focus)box.querySelector('[data-dg-focus]')?.focus()}
+      else if(!$('#duel-form')){box.innerHTML=Games.form(duel);Games.mount(duel,content);const first=box.querySelector('[data-dg-focus]');first?.setAttribute('aria-describedby','duel-title duel-help');if(focus)first?.focus({preventScroll:true})}
     }else if(round.yourGuess!=null){
-      box.innerHTML=`<div class="duel-sent"><small>Tu respuesta</small><strong>${whole(round.yourGuess)}</strong><span>${round.question.unit}</span></div><p class="duel-rival-state" id="duel-rival-state"></p>`;
+      box.innerHTML=`<div class="duel-sent"><small>Tu respuesta</small><strong>${format(round.yourGuess,6)}</strong><span>${round.question.unit}</span></div><p class="duel-rival-state" id="duel-rival-state"></p>`;
     }else if(!$('#duel-form')){
-      box.innerHTML=`<form id="duel-form"><label class="sr-only" for="duel-guess">Tu estimación, en ${round.question.unit}</label><div class="guess-row"><input id="duel-guess" type="text" inputmode="decimal" autocomplete="off" placeholder="Tu estimación" aria-describedby="duel-help" required><span class="guess-unit">${round.question.unit}</span></div><div class="form-error" id="duel-help" role="alert"></div><div class="game-actions"><button class="workspace-launch" type="button" data-duel="calc" aria-label="${panel.hidden?'Abrir':'Cerrar'} calculadora y notas" aria-expanded="${!panel.hidden}" title="Calculadora y notas">${calcIcon}</button><p class="duel-rival-state" id="duel-rival-state"></p><button class="game-primary" type="submit">Confirmar <span aria-hidden="true">→</span></button></div></form>`;
-      if(focus)$('#duel-guess').focus();
+      box.innerHTML=`<form id="duel-form" novalidate><label class="sr-only" for="duel-guess">Tu estimación, en ${round.question.unit}</label><div class="guess-row"><input id="duel-guess" type="text" inputmode="decimal" autocomplete="off" placeholder="Tu estimación" aria-describedby="duel-title duel-help" required><span class="guess-unit">${round.question.unit}</span></div><div class="form-error" id="duel-help" role="alert"></div><div class="game-actions"><button class="workspace-launch" type="button" data-duel="calc" aria-label="${panel.hidden?'Abrir':'Cerrar'} calculadora y notas" aria-expanded="${!panel.hidden}" title="Calculadora y notas">${calcIcon}</button><p class="duel-rival-state" id="duel-rival-state"></p><button class="game-primary" type="submit">Confirmar <span aria-hidden="true">→</span></button></div></form>`;
+      window.watchFigure?.($('#duel-guess'));
+      if(focus)$('#duel-guess').focus({preventScroll:true}); // La ronda empieza arriba, con el reloj a la vista.
     }
     updateRivalState();
   }
   function updateRivalState(){
-    const element=$('#duel-rival-state');if(!element||!duel.round)return;
+    const element=$('#duel-rival-state');if(!element||!duel?.round)return;
+    // Sin conexión no se sabe qué ha hecho nadie: no se dice que sigue pensando.
+    if(offline()){element.innerHTML=`${avatar(rival(),'tiny')}<span>${three()?'Sin noticias de los demás':`Sin noticias de <b>${escapeHtml(rival().name)}</b>`}</span>`;element.classList.remove('done');return}
     if(three()){
       const round=duel.round,rest=others().filter(one=>round.alive.includes(one.seat)),done=rest.filter(one=>round.answered[one.seat]),waiting=rest.filter(one=>!round.answered[one.seat]);
-      element.innerHTML=`${avatar((done[0]||rest[0]||others()[0]).player,'tiny')}<span>${round.yourGuess!=null&&waiting.length?`Esperando a ${joinNames(waiting.map(one=>one.player.name))}…`:done.length?`${joinNames(done.map(one=>one.player.name))} ${done.length>1?'ya han respondido':'ya ha respondido'}`:'Estáis pensando…'}</span>`;
+      element.innerHTML=`${avatar((done[0]||rest[0]||others()[0]).player,'tiny')}<span>${round.yourGuess!=null&&waiting.length?`Esperando a ${joinNames(waiting.map(one=>one.player.name))}…`:done.length?`${joinNames(done.map(one=>one.player.name))} ${done.length>1?'ya han respondido':'ya ha respondido'}`:round.alive.includes(duel.you)?'Estáis pensando…':`${joinNames(waiting.map(one=>one.player.name))} ${waiting.length>1?'están':'está'} pensando…`}</span>`;
       element.classList.toggle('done',!waiting.length);return;
     }
     const answered=duel.round.answered[1-duel.you],name=escapeHtml(rival().name);
@@ -435,7 +510,7 @@ ${asked}${asked.includes('id="duel-answer"')?'':'<div id="duel-answer"></div>'}`
   function reviewMarkup(){
     if(playsGame())return Games.review(duel,gameUi(null));
     const rounds=(duel.rounds||[]).filter(r=>r.question);if(!rounds.length)return '';
-    const guess=(value,unit)=>value==null?'Sin respuesta':`${whole(value)} ${unit}`;
+    const guess=(value,unit)=>value==null?'Sin respuesta':`${format(value,6)} ${unit}`;
     return `<section class="duel-review" aria-labelledby="duel-review-title"><h3 id="duel-review-title">Repasa las preguntas</h3>${rounds.map((r,i)=>{const q=r.question;
       return `<details class="duel-review-item"><summary><span>R${i+1}</span>${escapeHtml(q.title)}</summary><dl class="duel-review-guesses"><div><dt>Real</dt><dd>≈ ${rounded(q.answer)} ${q.unit}</dd></div><div><dt>Tú</dt><dd>${guess(r.guesses?.[duel.you],q.unit)}</dd></div>${others().map(one=>`<div><dt>${escapeHtml(one.player.name)}</dt><dd>${guess(r.guesses?.[one.seat],q.unit)}</dd></div>`).join('')}</dl>${explainInner(q,q.answer,r.explain)}</details>`}).join('')}</section>`;
   }
@@ -455,6 +530,7 @@ ${asked}${asked.includes('id="duel-answer"')?'':'<div id="duel-answer"></div>'}`
 <p class="duel-outcome is-${round.loser||'even'}">${outcome}${round.loser?` <small>${damageDetail}</small>`:''}</p>
 ${explainBlock(q,round.answer,round.explain,final?'':' <small>· también al final del duelo</small>')}
 ${final?'':`<p class="duel-note duel-next">${nextRoundNote(round)}</p>`}`;
+    sayReveal();
     content.querySelectorAll('[data-points]').forEach(element=>count(element,0,Number(element.dataset.points),1000));
     // La barra de vida baja un instante después de ver los puntos, con su golpe.
     setTimeout(()=>{if(!duel||revealed!==duel.id+':'+round.number)return;setHp(true);(round.loser==='you'?sfx.hit:round.loser==='rival'?sfx.good:sfx.even)()},reduced()?0:1100);
@@ -476,6 +552,7 @@ ${final?'':`<p class="duel-note duel-next">${nextRoundNote(round)}</p>`}`;
 <p class="duel-outcome is-${round.damages[duel.you]>0?'you':hit.length?'rival':'even'}">${outcome}${hit.length?` <small>Daño ${times(round.multiplier)}</small>`:''}</p>
 ${explainBlock(q,round.answer,round.explain,final?'':' <small>· también al final del duelo</small>')}
 ${final?'':`<p class="duel-note duel-next">${nextRoundNote(round)}</p>`}`;
+    sayReveal();
     content.querySelectorAll('[data-points]').forEach(element=>count(element,0,Number(element.dataset.points),1000));
     setTimeout(()=>{if(!duel||revealed!==duel.id+':'+round.number)return;setHp(true);(round.damages[duel.you]>0?sfx.hit:round.best.includes(duel.you)?sfx.good:sfx.even)()},reduced()?0:1100);
   }
@@ -503,73 +580,137 @@ ${parts.head}
 <p class="duel-outcome is-${mine?'you':any?'rival':'even'}">${outcome}${detail?` <small>${detail}</small>`:''}</p>
 ${parts.extra}
 ${final?'':`<p class="duel-note duel-next">${nextRoundNote(round)}</p>`}`;
-    Games.after?.(duel,content);
+    Games.after?.(duel,content);sayReveal();
     content.querySelectorAll('[data-points]').forEach(element=>count(element,0,Number(element.dataset.points),1000));
     const won=three()?round.best.includes(duel.you)&&any:round.loser==='rival';
     setTimeout(()=>{if(!duel||revealed!==duel.id+':'+round.number)return;setHp(true);(mine?sfx.hit:won?sfx.good:sfx.even)()},reduced()?0:1100);
   }
+  // Lo que añade una victoria: la primera del día y la racha.
+  function winExtras(first,streak){
+    const parts=[];if(first)parts.push(['Primera victoria del día',50]);
+    if(streak>1)parts.push([`Racha de ${streak}`,Math.min(50,(streak-1)*10)]);
+    return parts;
+  }
+  const roundsPart=rounds=>[`${rounds} ${rounds===1?'ronda':'rondas'}`,rounds*10];
   function finishStats(){
-    const counted=saved.get('contados',[]);if(counted.includes(duel.id)||duel.reason==='cancelado'||duel.players.length<(duel.size||2))return null;
-    saved.set('contados',[...counted,duel.id].slice(-30));
-    const today=new Date().toLocaleDateString('en-CA'),rounds=duel.rounds?.length||0,parts=[];
+    const counted=saved.get('contados',[]),noted=saved.get('apuntados',[]);
+    if(counted.includes(duel.id)||duel.reason==='cancelado'||duel.players.length<(duel.size||2))return null;
+    // Eliminado de un duelo de tres que sigue: no se da por contado, para que la portada ofrezca el resultado al acabar. Con
+    // cuenta tampoco se apunta aún; sin ella sí (la derrota es segura y nadie lo apuntaría si no se vuelve a mirar).
+    const going=duel.status!=='finished'&&!(three()&&me().left);
+    if(going&&(Progress.linked()||noted.includes(duel.id)))return null;
+    saved.set(going?'apuntados':'contados',[...going?noted:counted,duel.id].slice(-30));
+    if(!going&&noted.includes(duel.id))return null;
+    const today=new Date().toLocaleDateString('en-CA'),rounds=duel.rounds?.length||0,parts=[];let extras=[];
     if(duel.winner==='you'){
       stats.wins++;stats.streak++;stats.best=Math.max(stats.best,stats.streak);parts.push(['Victoria',100]);
-      if(stats.lastWin!==today){parts.push(['Primera victoria del día',50]);stats.lastWin=today}
-      if(stats.streak>1)parts.push([`Racha de ${stats.streak}`,Math.min(50,(stats.streak-1)*10)]);
+      extras=winExtras(stats.lastWin!==today,stats.streak);stats.lastWin=today;
     }else if(duel.winner==='draw'){stats.draws++;parts.push(['Empate',60])}
     else{stats.losses++;stats.streak=0;if(duel.reason!=='abandono')parts.push(['Duelo completado',40])}
     const left=three()?!!me().left:duel.winner==='rival'&&duel.reason==='abandono';
-    if(rounds&&!left)parts.push([`${rounds} ${rounds===1?'ronda':'rondas'}`,rounds*10]);
+    if(rounds&&!left)parts.push(roundsPart(rounds));
     // Tope diario: los tres primeros duelos del día premian entero y los siguientes al 25 %. Contra el bot,
     // la mitad de experiencia y faradios solo en el primero del día: practicar no debe rendir más que el reto diario.
     const bot=!!rival()?.bot,daily=stats.day?.date===today?stats.day:{date:today,count:0,bot:0};
     const capped=daily.count>=DAILY_FULL,factor=(capped?CAPPED_FACTOR:1)*(bot?BOT_FACTOR:1);
-    const notes=[];if(bot)notes.push(daily.bot?'Práctica con el bot: mitad de XP, sin faradios':'Práctica con el bot: mitad de XP');
-    if(capped)notes.push(`Tope diario: premio al ${Math.round(CAPPED_FACTOR*100)} %`);
     const fromRatio=Progress.info().ratio,abandoned=left;
-    const gained=Math.round(parts.reduce((sum,[,xp])=>sum+xp,0)*factor);
+    const gained=Math.round([...parts,...extras].reduce((sum,[,xp])=>sum+xp,0)*factor);
     const key=duel.winner==='you'?'win':duel.winner==='draw'?'draw':'loss';
     // Sin faradios (duel.stakes===false, hoy Archivo Vivo): ni premio por el resultado ni apuesta; la experiencia sigue.
-    const dry=duel.stakes===false;if(dry)notes.push(`${gameMeta(duel.game).name}: sin faradios`);
+    const dry=duel.stakes===false;
     const coins=abandoned||dry||(bot&&daily.bot)?0:Math.round(Progress.REWARD.duel[key]*(capped?CAPPED_FACTOR:1));
     if(!abandoned)stats.day={date:today,count:daily.count+1,bot:daily.bot+(bot?1:0)};
     saved.set('progreso',stats);
-    // Con cuenta, los faradios del duelo los calcula y los paga el servidor (decisión 0059): aquí solo se piden.
-    const online=Progress.linked(),outcome=Progress.reward({xp:gained,coins:online?0:coins,reason:'duelos'});if(online&&coins)Progress.claim('duelo:'+duel.id);
+    // Con cuenta, la experiencia y los faradios los calcula y los paga el servidor (decisiones 0059 y 0061), que sabe lo que se
+    // ha jugado en otros aparatos. Se piden siempre, aunque no haya faradios: también cuentan para la experiencia, las
+    // misiones y la racha. La pantalla final enseña lo que contesta (faraday:premio).
+    const online=Progress.linked(),outcome=online?null:Progress.reward({xp:gained,coins,reason:'duelos'}),
+      early=online?saved.get('cobrado',[]).find(one=>one.id===duel.id):null; // Ya pagado sin la pantalla final delante.
+    if(online&&!early)Progress.claim('duelo:'+duel.id);
     // charge: lo que este duelo carga la batería de cofres (progress.js); sigue el mismo tope que el premio.
     document.dispatchEvent(new CustomEvent('faraday:duel',{detail:{result:key,mode:reactionMode(),game:duel.game||'estimacion',rounds,abandoned,bot,flawless:key==='win'&&me().hp>=duel.maxHp,charge:abandoned||(bot&&daily.bot)?0:capped?5:20}}));
-    return {parts,notes,gained,coins,fromRatio,levelUp:outcome.levelUp,levelCoins:outcome.levelCoins};
+    const base={id:duel.id,parts,fromRatio,bot,dry,name:gameMeta(duel.game).name};
+    prize=online?{...base,state:'asking',extras:[]}:{...base,state:'paid',extras,gained,coins:outcome.paid,levelUp:outcome.levelUp,levelCoins:outcome.levelCoins,streak:stats.streak,
+      notes:prizeNotes({bot,dry,free:bot&&!coins,xpCapped:capped,coinsCapped:capped&&!!coins,full:outcome.paid<coins})};
+    if(early)paidPrize(early.data);
+    return prize;
   }
+  // Por qué el premio no es el entero: el bot, un juego sin faradios, el tope de duelos del día o el de faradios.
+  function prizeNotes({bot,dry,free,xpCapped,coinsCapped,full},name=gameMeta(duel?.game).name){
+    const notes=[],part=`al ${Math.round(CAPPED_FACTOR*100)}\u00a0%`;
+    if(bot)notes.push(`Práctica con el bot: mitad de XP${free&&!dry?', sin faradios':''}`);
+    if(xpCapped||coinsCapped)notes.push(`Tope diario: ${xpCapped&&(coinsCapped||free||dry)?'premio':xpCapped?'experiencia':'faradios'} ${part}`);
+    if(dry)notes.push(`${name}: sin faradios`);else if(full)notes.push('Ya tienes todos los faradios de hoy');
+    return notes;
+  }
+  function rewardMarkup(result){
+    const progress=Progress.info(),paid=result?.state==='paid';
+    const line=!result||result.state==='done'?`${int(progress.done)} / ${int(progress.need)} XP`:paid?`+${int(result.gained)} XP · +${int(result.coins+result.levelCoins)} <span aria-hidden="true">≈</span><span class="sr-only"> faradios</span>`
+      :result.state==='asking'?'Apuntando tu premio…':result.state==='waiting'?'Tu premio se apuntará solo':'Este duelo no da premio';
+    const chips=result?[result.parts[0],...result.extras,...result.parts.slice(1)].filter(Boolean).map(([label,xp])=>`<li>${escapeHtml(label)} <b>+${xp}</b></li>`).join('')+(result.streak>1?`<li class="hot">🔥 ${result.streak} seguidas</li>`:'')+(result.levelCoins>0?`<li>Por subir de nivel <b>+${int(result.levelCoins)} <span aria-hidden="true">≈</span><span class="sr-only"> faradios</span></b></li>`:'')+(result.notes||[]).map(note=>`<li>${escapeHtml(note)}</li>`).join(''):'';
+    return `<div class="duel-xp"><span><b>Nivel ${progress.level}${result?.levelUp?' <em>¡Subes de nivel!</em>':''}</b><small>${line}</small></span><div class="duel-xpbar"><i style="--xp:${result&&!result.levelUp?result.fromRatio:0}" data-xp="${progress.ratio}"></i></div></div>
+${chips?`<ul class="duel-chips">${chips}</ul>`:''}`;
+  }
+  const fillBar=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{const bar=content.querySelector('[data-xp]');if(bar)bar.style.setProperty('--xp',bar.dataset.xp)}));
+  // Lo que ha pagado el servidor por este duelo. Sin red se queda apuntado y se vuelve a pedir al volver.
+  function paidPrize(data){
+    const {xp,first,streak,xpCapped,coinsCapped,rounds}=data.duel,won=prize.parts[0]?.[0]==='Victoria';
+    // El servidor cuenta también la ronda a medias en la que se fue el rival.
+    prize.parts=[...prize.parts.filter(([label])=>!/ rondas?$/.test(label)),...(rounds?[roundsPart(rounds)]:[])];
+    Object.assign(prize,{state:'paid',gained:xp,coins:data.amount||0,levelCoins:data.levelCoins||0,levelUp:data.levelCoins>0,streak,extras:won?winExtras(first,streak):[],
+      notes:prizeNotes({...prize,free:prize.bot&&!data.amount&&!data.capped,xpCapped,coinsCapped,full:data.capped},prize.name)});
+    stats.streak=streak;stats.best=Math.max(stats.best,streak);saved.set('progreso',stats);
+  }
+  document.addEventListener('faraday:premio',({detail:{key,data,waiting}})=>{
+    if(!prize||key!=='duelo:'+prize.id){
+      // Pagado sin su pantalla final delante (eliminado de un duelo de tres): se guarda para cuando se mire el resultado.
+      if(data?.duel&&key.startsWith('duelo:'))saved.set('cobrado',[...saved.get('cobrado',[]),{id:key.slice(6),data}].slice(-5));
+      return;
+    }
+    if(!data)prize.state=waiting?'waiting':'none';
+    else if(!data.duel)Object.assign(prize,{state:'done',extras:[]}); // Ya estaba apuntado (dos pestañas, una respuesta que se perdió).
+    else paidPrize(data);
+    const box=content.querySelector('.duel-reward');if(duel?.id!==prize.id||shell.dataset.screen!=='end'||!box)return;
+    box.innerHTML=rewardMarkup(prize);fillBar();if(prize.levelUp)sfx.level();
+  });
   function renderEnd(){
-    clearTimeout(endTimer);
+    clearTimeout(endTimer);scroller.scrollTop=0;
     if(duel.reason==='cancelado'||duel.players.length<(duel.size||2)){renderLobby();return}
     if(hud.dataset.duel!==duel.id||hud.hidden)renderHud();setHp(false);
-    const won=duel.winner==='you',draw=duel.winner==='draw',result=finishStats(),progress=Progress.info(),name=escapeHtml(rival().name);
+    const won=duel.winner==='you',draw=duel.winner==='draw',result=finishStats(),name=escapeHtml(rival().name);
     setView(won?'summary':'result');saved.remove('actual');shell.dataset.screen='end';
     const place=duel.places?.[duel.you],allRounds=duel.maxRounds===10?'Diez rondas':`${duel.maxRounds} rondas`;
-    const why=three()?(me().left?'Has abandonado el duelo.':duel.reason==='abandono'?(won?'Los demás han abandonado el duelo.':'Ha terminado: los demás han abandonado.'):duel.reason==='rondas'?(draw?`${allRounds} y la misma vida arriba: empatáis.`:won?`${allRounds}: ganas con más vida.`:`${allRounds}: gana quien conserva más vida.`):won?'Eres el último en pie.':me().hp<=0?'Te has quedado sin vida.':'Otro jugador ha ganado la partida.')
+    const gone=three()?others().filter(one=>one.player.left).map(one=>escapeHtml(one.player.name)):[];
+    const why=three()?(me().left?'Has abandonado el duelo.':duel.reason==='abandono'?(gone.length>1?'Los demás han abandonado el duelo.':won?`${gone[0]} ha abandonado y solo quedas tú en pie.`:`Te quedaste sin vida y ${gone[0]} ha abandonado.`):duel.reason==='rondas'?(draw?`${allRounds} y la misma vida arriba: empatáis.`:won?`${allRounds}: ganas con más vida.`:`${allRounds}: gana quien conserva más vida.`):won?'Solo quedas tú en pie.':me().hp<=0?'Te has quedado sin vida.':'Otro jugador ha ganado la partida.')
       :duel.reason==='abandono'?(won?`${name} ha abandonado el duelo.`:'Has abandonado el duelo.'):duel.reason==='rondas'?(draw?`${allRounds} y la misma vida. Nadie cede.`:`${allRounds}: gana quien conserva más vida.`):won?`Has dejado a ${name} sin vida.`:`${name} te ha dejado sin vida.`;
     content.innerHTML=`<p class="duel-kicker">Duelo terminado${gameTag()}</p>
 <div class="duel-final">${figure(me(),'end',reactionOptions(me(),won?'victory':draw?'draw':'defeat'))}<h2 id="duel-title">${won?'¡Victoria!':draw?'Empate':three()?`${place}.º puesto`:'Derrota'}</h2></div>
 <p class="duel-note">${why}</p>
 ${three()?`<ol class="duel-podium">${duel.players.map((player,seat)=>({player,seat})).sort((a,b)=>duel.places[a.seat]-duel.places[b.seat]||a.seat-b.seat).map(one=>`<li class="${one.seat===duel.you?'is-you':''}"><b>${duel.places[one.seat]}.º</b><span>${one.seat===duel.you?'Tú':escapeHtml(one.player.name)}</span><small>${one.player.left?'abandonó':int(one.player.hp)+' de vida'}</small></li>`).join('')}</ol>`:''}
 ${window.Ranked?Ranked.result(duel):''}
-<div class="duel-reward"><div class="duel-xp"><span><b>Nivel ${progress.level}${result?.levelUp?' <em>¡Subes de nivel!</em>':''}</b><small>${result?`+${result.gained} XP · +${result.coins+result.levelCoins} ≈`:`${int(progress.done)} / ${int(progress.need)} XP`}</small></span><div class="duel-xpbar"><i style="--xp:${result&&!result.levelUp?result.fromRatio:0}" data-xp="${progress.ratio}"></i></div></div>
-${result?`<ul class="duel-chips">${result.parts.map(([label,xp])=>`<li>${escapeHtml(label)} <b>+${xp}</b></li>`).join('')}${stats.streak>1?`<li class="hot">🔥 ${stats.streak} seguidas</li>`:''}${result.notes.map(note=>`<li>${escapeHtml(note)}</li>`).join('')}</ul>`:''}</div>
+<div class="duel-reward" aria-live="polite">${rewardMarkup(result)}</div>
 ${window.Bets&&duel.stakes!==false?Bets.result(duel):''}
 ${duel.rounds?.length&&three()?`<ol class="duel-rounds is-three">${duel.rounds.map((r,i)=>`<li><span>R${i+1}</span>${[duel.you,...others().map(one=>one.seat)].map(seat=>`<b class="${r.best?.includes(seat)?'up':''}">${int(r.points[seat])}</b>`).join('<i>·</i>')}<em class="${r.damages[duel.you]?'you':'even'}">${r.damages[duel.you]?'−'+int(r.damages[duel.you]):'='}</em></li>`).join('')}</ol>`:duel.rounds?.length?`<ol class="duel-rounds">${duel.rounds.map((r,i)=>`<li><span>R${i+1}</span><b class="${r.loser==='rival'?'up':''}">${int(r.points[duel.you])}</b><i>–</i><b class="${r.loser==='you'?'up':''}">${int(r.points[1-duel.you])}</b><em class="${r.loser||'even'}">${r.loser===null?'=':r.loser==='rival'?'+'+int(r.damage):'−'+int(r.damage)}</em></li>`).join('')}</ol>`:''}
 ${reviewMarkup()}
 ${window.Bets&&duel.stakes!==false&&!rival().bot?Bets.picker({compact:true}):''}
-<p class="form-error" id="duel-error" role="alert"></p>
-<div class="duel-modes"><button class="game-primary" type="button" data-duel="rematch" id="duel-rematch">Revancha <span aria-hidden="true">→</span></button><button class="game-secondary" type="button" data-duel="again">Nuevo rival</button></div>
+<div class="duel-end-bar"><p class="form-error" id="duel-error" role="alert"></p><p class="duel-note" id="duel-end-note">${duel.mode==='ranked'?'La revancha no cuenta para tu rango.':''}</p>
+<div class="duel-modes"><button class="game-primary" type="button" data-duel="rematch" id="duel-rematch">Revancha <span aria-hidden="true">→</span></button><button class="game-secondary" type="button" data-duel="again">Nuevo rival</button></div></div>
 <button class="duel-link" type="button" data-duel="share-result">Compartir resultado</button>
 <div data-duel-plan></div>`;
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{const bar=content.querySelector('[data-xp]');if(bar)bar.style.setProperty('--xp',bar.dataset.xp)}));
+    fillBar();
+    decir($('#duel-layout'),`${content.querySelector('#duel-title').textContent}. ${content.querySelector('.duel-note').textContent}`.replace('!.','!'));
     (won?sfx.win:draw?sfx.even:sfx.lose)();if(result?.levelUp)sfx.level();
     window.Ranked?.animate();updateRematch();refreshQuota();
   }
   function updateRematch(){
-    const button=$('#duel-rematch');if(!button||!duel?.next||button.dataset.offer)return;
+    const button=$('#duel-rematch');if(!button)return;
+    if(duel?.closed){
+      // Con un bloqueo por medio no hay revancha: queda solo «Nuevo rival», y se dice.
+      const mine=window.DuelChat?.blocked?.();
+      button.remove();content.querySelector('.duel-end-bar [data-duel=again]').classList.replace('game-secondary','game-primary');
+      hideAlert();$('#duel-error').textContent='';$('#duel-end-note').textContent=mine?`Has bloqueado a ${mine}: sin chat ni revancha.`:'La revancha no está disponible.';return;
+    }
+    if(!duel?.next||button.dataset.offer)return;
     button.dataset.offer='1';button.innerHTML=`Aceptar revancha <span aria-hidden="true">→</span>`;button.classList.add('is-offer');
     alertBar(`${avatar(rival(),'tiny')}<span>${three()?'Hay una revancha esperando':`<b>${escapeHtml(rival().name)}</b> quiere la revancha`}</span>`,6000);sfx.rival();
   }
@@ -578,12 +719,14 @@ ${window.Bets&&duel.stakes!==false&&!rival().bot?Bets.picker({compact:true}):''}
   function apply(view){
     const previous=duel;offset=view.now-Date.now();duel=view;window.Voice?.update(view);window.Bets?.track(view);
     if(view.status!=='finished')saved.set('actual',view.id);
-    const key=`${view.id}:${view.phase}:${view.round?.number||0}`;
+    // En la espera de un duelo de tres también cuenta quién hay en la sala.
+    const key=`${view.id}:${view.phase}:${view.phase==='waiting'?view.players.length:view.round?.number||0}`;
     if(key!==shown){
       quotaRequest++;
-      shown=key;clearTimeout(endTimer);
-      clearTimeout(alertBar.timer);$('#duel-alert').classList.remove('show'); // El aviso de la fase anterior («…ha respondido · te quedan 10 s») no sigue sobre la nueva.
+      shown=key;scroller.scrollTop=0;clearTimeout(endTimer);
+      hideAlert(); // El aviso de la fase anterior («…ha respondido · te quedan 10 s») no sigue sobre la nueva.
       if(view.phase!=='intro')hideVersus();
+      if(view.status!=='waiting')saved.remove('espera');
       if(view.phase==='waiting')renderWaiting();
       else if(view.phase==='intro')renderIntro();
       else if(view.phase==='question')renderQuestion();
@@ -596,39 +739,53 @@ ${window.Bets&&duel.stakes!==false&&!rival().bot?Bets.picker({compact:true}):''}
       if(fresh.length){
         // Un rival ha respondido: aviso con su rayo (o aviso corto si tú ya habías respondido) y el reloj se recorta.
         if(before.answered[view.you])sfx.rival();
-        if(round.yourGuess==null)alertBar(`${BOLT}${avatar(fresh[0],'tiny')}<span>${joinNames(fresh.map(player=>player.name))} ${fresh.length>1?'han respondido':'ha respondido'} · te quedan <b>${Math.max(1,Math.ceil((round.deadline-serverNow())/1000))} s</b></span>`,5000);
+        if(round.yourGuess==null)alertBar(`${BOLT}${avatar(fresh[0],'tiny')}<span>${joinNames(fresh.map(player=>player.name))} ${fresh.length>1?'han respondido':'ha respondido'}${isOut(round)?'':` · te quedan <b>${Math.max(1,Math.ceil((round.deadline-serverNow())/1000))} s</b>`}</span>`,5000);
       }
       // La primera respuesta de la ronda, sea de quien sea, toca la campana: empieza la cuenta atrás.
       if(before&&!before.answered.some(Boolean)&&round.answered.some(Boolean))sfx.bell();
       if(before&&before.yourGuess==null&&round.yourGuess!=null)renderAnswerBox(false);
+      // En un duelo de tres, quien se va a mitad de la ronda se apaga en el marcador y se dice: la ronda sigue.
+      const away=three()&&previous?view.players.filter((player,seat)=>seat!==view.you&&player.left&&!previous.players[seat].left):[];
+      if(away.length){setHp(false);alertBar(`<span>${joinNames(away.map(player=>player.name))} ${away.length>1?'han':'ha'} abandonado el duelo.</span>`,5000)}
       setRoundInfo();updateRivalState();
     }else if(view.phase==='finished'){updateRematch();window.Ranked?.update(view)}
     window.DuelChat?.update(view);
     startTimers();
   }
+  const isOut=round=>three()&&!!round.alive&&!round.alive.includes(duel.you);
   function tick(){
     if(!duel||shell.hidden)return;
-    const now=serverNow(),round=duel.round;
-    if(duel.phase==='question')startMusic(round.rushed?'rush':'calm');else stopMusic();
-    shell.dataset.rush=duel.phase==='question'&&round.rushed?'1':'';
-    if(duel.phase==='waiting'&&duel.public&&!three()){const offer=$('#duel-bot-offer');if(offer?.hidden&&now-(tick.waitFrom||(tick.waitFrom=now))>9000){offer.hidden=false;$('#duel-wait-note').textContent='Ahora mismo no hay nadie buscando duelo. Puedes seguir esperando o practicar con el bot.'}}
-    else tick.waitFrom=0;
+    const now=serverNow(),round=duel.round,held=offline();
+    if(duel.phase==='question')startMusic(round.rushed&&!isOut(round)?'rush':'calm');else stopMusic();
+    shell.dataset.rush=duel.phase==='question'&&round.rushed&&!isOut(round)?'1':'';
+    if(duel.phase==='waiting'&&!three()){
+      const waited=now-(tick.waitFrom||(tick.waitFrom=now)),offer=$('#duel-bot-offer'),late=$('#duel-late'),who=late?.hidden&&called();
+      if(who&&waited>(who.kind==='reto'?60:20)*1000){late.hidden=false;$('#duel-wait-note').textContent=`Puede que ${who.name} ya no esté. Pásale el enlace o busca otro rival.`}
+      if(offer?.hidden&&waited>9000){offer.hidden=false;$('#duel-wait-note').textContent='Ahora mismo no hay nadie buscando duelo. Puedes seguir esperando o practicar con el bot.'}
+    }else tick.waitFrom=0;
     if(duel.phase==='intro'){const element=$('#duel-countdown'),left=Math.max(1,Math.ceil((round.startsAt-now)/1000));if(element&&element.textContent!==String(left)){element.textContent=left;element.classList.remove('pop');void element.offsetWidth;element.classList.add('pop');sfx.tick()}}
     if(duel.phase==='question'){
       const left=Math.max(0,round.deadline-now),seconds=Math.ceil(left/1000),rush=round.rushed,total=(rush?duel.rules?.rushMs:duel.rules?.roundMs)||round.deadline-round.startsAt,time=$('#duel-time'),timer=$('#duel-timer');
       if(time){
-        time.textContent=`${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`;
+        // Sin conexión no se sabe si el rival ha respondido y ha recortado el plazo: el reloj se queda en espera en vez de mentir.
+        time.textContent=held?'–:––':`${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`;
         $('#duel-timebar').style.setProperty('--t',Math.min(1,left/total));
-        const mine=round.yourGuess==null;timer.classList.toggle('is-rush',rush&&mine);timer.classList.toggle('is-last',seconds<=10&&mine);content.classList.toggle('is-rush',rush&&mine);
+        const mine=round.yourGuess==null&&!held&&!isOut(round);timer.classList.toggle('is-rush',rush&&mine);timer.classList.toggle('is-last',seconds<=10&&mine);content.classList.toggle('is-rush',rush&&mine);
         if(seconds!==lastSecond){lastSecond=seconds;if(mine&&seconds<=10&&seconds>0)sfx.tick()}
+        const key=`${duel.id}:${round.number}:${round.deadline}`;if(warned!==key){warned=key;warn=window.RoundTimer?.avisos(total/1000,seconds)}
+        const spoken=mine&&warn?.(seconds);if(spoken)decir($('#duel-layout'),spoken);
         blocTime(time.textContent,seconds<=10&&mine);
       }
-      if(playsGame()&&round.yourGuess==null&&left<=700&&expired!==duel.id+':'+round.number&&!busy){
-        expired=duel.id+':'+round.number;const taken=Games.expire?.(duel,content);if(taken)submit(null,taken.guess);
+      // Reloj agotado: se envía lo que haya puesto, aunque no lo haya confirmado (como en el reto del día).
+      if(round.yourGuess==null&&!isOut(round)&&left<=700&&!held&&expired!==duel.id+':'+round.number&&!busy){
+        expired=duel.id+':'+round.number;const taken=playsGame()?Games.expire?.(duel,content):typed();
+        if(taken){submit(null,taken.guess);if(!playsGame())alertBar('<span>Se acabó el tiempo: se envía tu cifra.</span>')}
       }
     }else blocTime('');
-    if(duel.phase==='reveal'){const element=$('#duel-countdown');if(element)element.textContent=`Siguiente en ${Math.max(0,Math.ceil((round.nextAt-now)/1000))} s`}
+    if(duel.phase==='reveal'){const element=$('#duel-countdown');if(element)element.textContent=held?'':`Siguiente en ${Math.max(0,Math.ceil((round.nextAt-now)/1000))} s`}
+    paintHead();
   }
+  const typed=()=>{const guess=parseGuess($('#duel-guess')?.value||'');return guess===null?null:{guess}};
   async function poll(){
     clearTimeout(pollTimer);if(!duel||shell.hidden)return;
     const id=duel.id,response=await call('estado',{id});
@@ -648,21 +805,60 @@ ${window.Bets&&duel.stakes!==false&&!rival().bot?Bets.picker({compact:true}):''}
   function stopTimers(){clearTimeout(pollTimer);clearTimeout(endTimer);clearInterval(ticker);ticker=0;stopMusic();shell.dataset.rush=''}
 
   // Acciones
-  function readProfile(){const input=$('#duel-name');if(input){profile.name=input.value.replace(/\s+/g,' ').trim().slice(0,16)||profile.name}saved.set('perfil',profile)}
-  async function begin(action,extra={}){
+  function readProfile(){
+    const input=$('#duel-name'),before=profile.name;if(input){profile.name=input.value.replace(/\s+/g,' ').trim().slice(0,16)||profile.name}saved.set('perfil',profile);
+    if(profile.name!==before)document.dispatchEvent(new CustomEvent('faraday:apodo',{detail:{name:profile.name}}));
+  }
+  // Se ha cortado al crear, unirse, buscar, aceptar un reto o pedir revancha: puede que la petición sí llegara y solo se
+  // perdiera la respuesta. Antes de decir que ha fallado se pregunta al servidor si ya se está dentro de un duelo.
+  async function rescue(action,extra){
+    let found=await call('activo');
+    if(!found.ok&&!shell.hidden){await new Promise(resolve=>setTimeout(resolve,2000));if(!shell.hidden)found=await call('activo')}
+    const one=found.ok?found.data.active:null,code=String(extra.code||'').trim().toUpperCase();
+    // «activo» también da el último terminado y la sala que se iba a dejar (parked): esos no valen. Al unirse, solo el del
+    // código, y al pedir el bot, solo si ya se está jugando.
+    if(!one||one.status==='finished'||one.id===parked||action==='unirse'&&one.code!==code||action==='bot'&&one.status!=='playing')return null;
+    const state=await call('estado',{id:one.id}),room=state.data;
+    // Al crear o buscar, una sala que quedó abierta de otra clase (otro juego, tamaño o modo, privada o pública) no es la pedida.
+    if(state.ok&&room.status==='waiting'&&(action==='crear'||action==='buscar')&&((room.game||'estimacion')!==(extra.game||'estimacion')||(room.size===3)!==(extra.size===3)
+      ||!!room.public!==(action==='buscar')||(room.mode==='ranked')!==(extra.mode==='ranked')))return null;
+    return state.ok?state:null;
+  }
+  async function begin(action,extra={},who=null){
     if(busy)return null;busy=true;readProfile();shell.classList.add('is-busy');
+    // Con la red lenta la respuesta tarda: el botón pulsado lo dice desde el toque.
+    const button=pressed?.isConnected?pressed:null,label=button?.innerHTML;pressed=null;
+    if(button){button.setAttribute('aria-busy','true');if(button.matches('.lobby-play'))button.textContent=action==='buscar'?'Buscando rival…':'Un momento…'}
     const origin=content.firstElementChild;
     const mode=extra.practice||action==='bot'?'practice':extra.size===3?'duel3':duel?offerMode():extra.mode==='ranked'?'ranked':'duel';
     lastOfferMode=mode;lastAttempt={mode,action,extra};
-    const response=await call(action,{...identity(extra.game||duel?.game||chosenGame),...extra});busy=false;shell.classList.remove('is-busy');
+    let response=await call(action,{...identity(extra.game||duel?.game||chosenGame),...extra});
+    if(!response.status&&!shell.hidden)response=await rescue(action,extra)||response;
+    busy=false;shell.classList.remove('is-busy');
+    if(button){button.removeAttribute('aria-busy');if(button.innerHTML!==label)button.innerHTML=label}
     if(shell.hidden||!origin?.isConnected)return null;
-    if(response.ok){inviteCode='';revealed='';shown='';tick.waitFrom=0;apply(response.data);if(extra.practice&&action==='crear')await begin('bot',{id:response.data.id})}
+    if(response.ok){
+      if(who&&response.data.status==='waiting')saved.set('espera',{id:response.data.id,...who});
+      inviteCode='';revealed='';shown='';tick.waitFrom=0;
+      if(extra.practice&&action==='crear'){
+        preparing=true;apply(response.data);await begin('bot',{id:response.data.id});
+        if(preparing){preparing=false;if(!shell.hidden&&duel?.phase==='waiting')renderWaiting()}
+      }else apply(response.data);
+    }
     else{
+      if(preparing){preparing=false;renderWaiting()} // Sin bot, la sala sale entera: tiene el botón para volver a pedirlo.
       const error=$('#duel-friends')?.open?$('#duel-join-error'):$('#duel-error');if(error)error.textContent=response.data.error||'No se ha podido empezar el duelo.';else showToast(response.data.error||'No se ha podido empezar el duelo.');
+      // Una invitación que ya no vale no vuelve a salir.
+      if(action==='unirse'&&extra.code===inviteCode&&(response.status===404||response.status===409&&!/ocupado/.test(response.data.error))){
+        inviteCode='';const card=content.querySelector('.duel-invite');
+        if(card){card.innerHTML=`<p role="alert"><strong>Esta invitación ya no vale.</strong> ${escapeHtml(response.data.error)}.</p>`;$('#duel-error').textContent=''}
+      }
       if(response.data.code==='limite'){closeFriends();quotaRequest++;quotaState=response.data;paintQuota(quotaState,mode,true)}
     }
     return response;
   }
+  // Un aviso sobre la respuesta, siempre a la vista: en el iPhone SE, o con el teclado abierto, quedaba fuera de la pantalla.
+  function tell(text){const help=$('#duel-help');if(!help)return;help.textContent=text;help.scrollIntoView({block:'nearest'})}
   // preset: la respuesta que manda el juego al agotarse el tiempo (Games.expire), sin leer la caja.
   async function submit(event,preset){
     event?.preventDefault();if(busy||!duel||duel.phase!=='question')return;
@@ -671,23 +867,23 @@ ${window.Bets&&duel.stakes!==false&&!rival().bot?Bets.picker({compact:true}):''}
     else if(playsGame()){
       // La respuesta de los demás juegos (un texto, un trazo o un año) la prepara duel-games.js.
       const taken=Games.read(duel,content);
-      if(taken.error){if($('#duel-help'))$('#duel-help').textContent=taken.error;return}
+      if(taken.error){tell(taken.error);return}
       guess=taken.guess;
     }else{
-      const raw=$('#duel-guess').value.trim().replace(/[.\s]/g,'').replace(',','.');guess=Number(raw);
-      if(!/^\d+(\.\d+)?$/.test(raw)||!Number.isFinite(guess)||guess<=0){$('#duel-help').textContent='Escribe un número mayor que cero. Usa coma para los decimales.';return}
+      guess=parseGuess($('#duel-guess').value);
+      if(guess===null){$('#duel-help').textContent='Escribe un número mayor que cero.';$('#duel-guess').focus();return}
     }
     // 409 «El duelo está ocupado» (otra escritura a la vez): hasta dos reintentos con una espera corta antes de avisar.
-    busy=true;const id=duel.id;let response=await call('responder',{id,guess});
+    busy=true;const id=duel.id;if($('#duel-help'))$('#duel-help').textContent='';let response=await call('responder',{id,guess});
     for(let again=0;again<2&&response.status===409&&!response.data.code&&/ocupado/i.test(response.data.error||'');again++){
       await new Promise(resolve=>setTimeout(resolve,300+Math.random()*300));
       if(!duel||duel.id!==id||duel.phase!=='question'||duel.round.yourGuess!=null)break;
       response=await call('responder',{id,guess});
     }
     busy=false;if(!duel||duel.id!==id)return;
-    if(response.ok){sfx.send();const first=!response.data.round?.answered.some((done,seat)=>done&&seat!==response.data.you)&&response.data.phase==='question';apply(response.data);if(first)alertBar(`${BOLT}<span>¡Primero! ${three()?'A los demás les quedan':`A <b>${escapeHtml(rival().name)}</b> le quedan`} <b>${Math.max(1,Math.ceil((duel.round.deadline-serverNow())/1000))} s</b></span>`,3500)}
+    if(response.ok){sfx.send();const first=!response.data.round?.answered.some((done,seat)=>done&&seat!==response.data.you)&&response.data.phase==='question';apply(response.data);if(first&&duel.round.rushed)alertBar(`${BOLT}<span>¡Primero! ${three()?'A los demás les quedan':`A <b>${escapeHtml(rival().name)}</b> le quedan`} <b>${Math.max(1,Math.ceil((duel.round.deadline-serverNow())/1000))} s</b></span>`,3500)}
     else if($('#duel-help')){
-      $('#duel-help').textContent=response.data.error||'No se ha podido enviar. Inténtalo otra vez.';
+      tell(response.status?response.data.error||'No se ha podido enviar. Inténtalo otra vez.':UNSENT);
       // Ascensión: la respuesta no está en la lista y aún queda tiempo para probar otra.
       if(response.data.code==='unknown'&&playsGame())Games.retry(duel,content);
     }
@@ -717,7 +913,8 @@ ${window.Bets&&duel.stakes!==false&&!rival().bot?Bets.picker({compact:true}):''}
     panel.hidden=!open;
     const button=content.querySelector('[data-duel=calc]');
     if(button){button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',`${open?'Cerrar':'Abrir'} calculadora y notas`)}
-    if(open)$('#scratch-expression').focus();else(content.querySelector('#duel-guess')||button)?.focus();
+    window.behindBloc?.();
+    if(open)$(matchMedia('(max-width:760px)').matches?'#workspace-close':'#scratch-expression').focus();else(content.querySelector('#duel-guess')||button)?.focus();
   }
   // Mientras el duelo es el dueño del bloc, su cabecera enseña el tiempo de la ronda (en el móvil la calculadora tapa
   // el reloj del duelo), con el mismo aspecto que el reloj del reto (round-timer.css). tick() lo pone al día.
@@ -767,6 +964,14 @@ ${window.Bets&&duel.stakes!==false&&!rival().bot?Bets.picker({compact:true}):''}
     }
     renderLobby();loadGames();
     if(friends)openFriends();
+    // Un enlace no quita de en medio el duelo que se está jugando ni invita al propio: se vuelve a él. Si otro esperaba
+    // rival (parked), se cancela al aceptar la invitación.
+    if(inviteCode){
+      busy=true;shell.classList.add('is-busy');const found=await call('activo'),active=found.ok?found.data.active:null,same=active?.code===inviteCode;
+      busy=false;shell.classList.remove('is-busy');parked='';
+      if(active?.status==='playing'||active?.status==='waiting'&&same){inviteCode='';current=active.id;if(!same)showToast('Termina este duelo y abre el enlace de nuevo.',5000)}
+      else if(active?.status==='waiting')parked=active.id;
+    }
     // Si se recarga la página (o se vuelve más tarde) en mitad de un duelo, se vuelve a él. Si el navegador no lo recuerda, se le pregunta al servidor.
     if(!inviteCode&&!resume&&(!current||friends)){
       const found=await call('activo');
@@ -776,16 +981,18 @@ ${window.Bets&&duel.stakes!==false&&!rival().bot?Bets.picker({compact:true}):''}
     if(!shell.hidden&&(!friends||duel))$('#duel-close').focus();
   }
   async function close(){
-    quotaRequest++;
+    quotaRequest++;let note='';
     if(duel&&['intro','question','reveal'].includes(duel.phase)){
-      if(!(three()&&me().hp<=0)&&!window.confirm(three()?'¿Abandonar el duelo? Quedarás eliminado y los otros dos seguirán jugando.':'¿Abandonar el duelo? Tu rival ganará la partida.'))return;
-      const response=await call('salir',{id:duel.id});if(response.ok){duel=response.data;window.Bets?.track(duel);finishStats()}
+      if(!(three()&&me().hp<=0)&&!window.confirm(three()?'¿Abandonar el duelo? Quedarás fuera y los otros dos seguirán jugando.':duel.mode==='ranked'?'¿Abandonar la clasificatoria? Cuenta como derrota: perderás PR y tu rival ganará.':'¿Abandonar el duelo? Tu rival ganará la partida.'))return;
+      const response=await call('salir',{id:duel.id});if(response.ok){duel=response.data;window.Bets?.track(duel);finishStats();if(duel.mode==='ranked')note=window.Ranked?.leftNote(duel.rankResult)}
+      // Eliminado de un duelo de tres que sigue: el premio queda pedido y se paga cuando acabe, se haga lo que se haga.
+      if(three()&&me().hp<=0&&!me().left&&duel.status!=='finished')Progress.claim('duelo:'+duel.id);
     }else if(duel?.phase==='waiting')call('salir',{id:duel.id});
     stopTimers();hideVersus(true);duel=null;shown='';hud.hidden=true;shell.hidden=true;saved.remove('actual');detachWorkspace();window.DuelChat?.reset();window.Voice?.reset();
     if($('#game-shell').hidden)document.body.classList.remove('modal-open');
     // Vacío: al volver a abrir no se ve la partida anterior mientras se pinta la sala.
-    content.replaceChildren();setView('result');$('#duel-alert').classList.remove('show');
-    restoreFocus();
+    content.replaceChildren();setView('result');hideAlert();paintHead();if(vv)fit();
+    restoreFocus();if(note)showToast(note,6000);
   }
 
   shell.addEventListener('click',event=>{
@@ -797,34 +1004,34 @@ ${window.Bets&&duel.stakes!==false&&!rival().bot?Bets.picker({compact:true}):''}
       renderLobby();content.querySelector(`[data-duel-game="${chosenGame}"]`)?.focus();return;
     }
     const action=event.target.closest('[data-duel]')?.dataset.duel;if(!action)return;
-    sfx.tap();
+    sfx.tap();pressed=event.target.closest('[data-duel]');if($('#duel-error'))$('#duel-error').textContent='';
     if(action==='calc'){toggleCalc();return}
     if(action==='friends'){openFriends(event.target.closest('[data-duel]').dataset.focus==='code');return}
     if(action==='friends-close'){closeFriends();return}
     if(action==='quick'||action==='play')begin('buscar',{mode:quickMode(chosenGame),game:chosenGame});
     if(action==='friend')begin('crear',{game:chosenGame});
     if(action==='practice')begin('crear',{practice:true,game:chosenGame});
-    if(action==='accept')begin('unirse',{code:inviteCode});
+    if(action==='accept')begin('unirse',{code:inviteCode}).then(response=>{if(response?.ok&&parked)call('salir',{id:parked});if(response?.ok)parked=''});
     if(action==='bot')begin('bot',{id:duel.id});
-    if(action==='rematch')begin('revancha',{id:duel.id});
+    if(action==='rematch')begin('revancha',{id:duel.id},{kind:'revancha',name:rival().name,gone:(three()?others().filter(one=>one.player.left).map(one=>one.player.name):duel.reason==='abandono'&&duel.winner==='you'?[rival().name]:[]).join(' y ')});
     if(action==='quick3')begin('buscar',{size:3,game:chosenGame});
     if(action==='friend3')begin('crear',{size:3,game:chosenGame});
     // «Nuevo rival» busca otro duelo del mismo juego que el que acaba de terminar.
-    if(action==='again'){const again3=duel?.size===3,same=duel?.game||chosenGame;renderLobby();begin('buscar',again3?{size:3,game:same}:{mode:quickMode(same),game:same})}
+    if(action==='again'){const again3=duel?.size===3,same=duel?.game||chosenGame;if(duel?.phase==='waiting')call('salir',{id:duel.id});renderLobby();pressed=content.querySelector(again3?'[data-duel=quick3]':'.lobby-play');begin('buscar',again3?{size:3,game:same}:{mode:quickMode(same),game:same})}
     if(action==='cancel'){call('salir',{id:duel.id});renderLobby()}
     if(action==='share')share(`Te reto a un duelo${playsGame()?' de '+gameMeta(duel.game).name:''} en Faraday.gg. Código: ${duel.code}`,event.target.closest('[data-link]').dataset.link);
     // Con la tarjeta para stories cargada, el resultado se comparte como imagen con el avatar (decisión 0081).
     if(action==='share-result'&&window.ShareCard?.openDuel){
       const rounds=duel.rounds||[],rank=duel.mode==='ranked'&&duel.rankResult?.rank&&!duel.rankResult.rank.placing?duel.rankResult.rank:null;
-      ShareCard.openDuel({result:duel.winner==='you'?'win':duel.winner==='draw'?'draw':'loss',name:me().name,rival:three()?others().map(one=>one.player.name).join(' y '):rival().name,won:three()?rounds.filter(r=>r.best?.includes(duel.you)).length:rounds.filter(r=>r.loser==='rival').length,lost:three()?rounds.filter(r=>r.damages?.[duel.you]>0).length:rounds.filter(r=>r.loser==='you').length,
+      ShareCard.openDuel({abandoned:duel.reason==='abandono',result:duel.winner==='you'?'win':duel.winner==='draw'?'draw':'loss',name:me().name,rival:rival().name,...(three()?{rivals:others().map(one=>one.player.name),place:duel.places?.[duel.you]}:{}),won:three()?rounds.filter(r=>r.best?.includes(duel.you)).length:rounds.filter(r=>r.loser==='rival').length,lost:three()?rounds.filter(r=>r.damages?.[duel.you]>0).length:rounds.filter(r=>r.loser==='you').length,
         level:Progress.level(),ranked:duel.mode==='ranked',rank:rank?.label||'',rankColor:rank?.color||'',medal:window.Medals?Medals.label(Progress.badge()):''},event.target.closest('[data-duel]'));
-    }else if(action==='share-result')share(`${duel.winner==='you'?'He ganado':duel.winner==='draw'?'He empatado':'He perdido'} un duelo en Faraday.gg contra ${three()?others().map(one=>one.player.name).join(' y '):rival().name} (${three()?duel.players.map(player=>int(player.hp)).join(' – '):int(me().hp)+' – '+int(rival().hp)} de vida). ¿Te atreves?`,location.origin+location.pathname);
+    }else if(action==='share-result')share(`${duel.winner==='you'?'He ganado':duel.winner==='draw'?'He empatado':'He perdido'} un duelo en Faraday.gg contra ${three()?others().map(one=>one.player.name).join(' y '):rival().name} ${duel.reason==='abandono'?'por abandono':`(${three()?duel.players.map(player=>int(player.hp)).join(' – '):int(me().hp)+' – '+int(rival().hp)} de vida)`}. ¿Te atreves?`,location.origin+location.pathname);
   });
   content.addEventListener('submit',event=>{
     if(event.target.id==='duel-form')submit(event);
     if(event.target.id==='duel-join'){event.preventDefault();begin('unirse',{code:$('#duel-code').value})}
   });
-  content.addEventListener('input',event=>{if(event.target.id==='duel-guess'&&!event.isComposing)formatEstimateInput(event.target);if(event.target.id==='duel-code')event.target.value=event.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'')});
+  content.addEventListener('input',event=>{if(event.target.id==='duel-guess'){if($('#duel-help').textContent!==UNSENT)$('#duel-help').textContent='';if(!event.isComposing)formatEstimateInput(event.target)}if(event.target.id==='duel-code')event.target.value=event.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'')});
   content.addEventListener('change',event=>{if(event.target.id==='duel-name')readProfile()});
   $('#duel-close').addEventListener('click',close);
   // Al volver del armario, el portal del duelo enseña el avatar nuevo.
@@ -854,8 +1061,16 @@ ${window.Bets&&duel.stakes!==false&&!rival().bot?Bets.picker({compact:true}):''}
   });
   document.querySelectorAll('[data-open-duel]').forEach(button=>button.addEventListener('click',()=>open()));
   document.querySelectorAll('[data-open-duel-friends]').forEach(button=>button.addEventListener('click',()=>open({friends:true})));
-  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!shell.hidden&&!document.querySelector('.ad-dialog[open]')){event.stopImmediatePropagation();if(window.DuelChat?.isOpen())DuelChat.close();else if($('#duel-friends')?.open)closeFriends();else if(!panel.hidden)toggleCalc(false);else close()}},true);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&duel&&!shell.hidden)poll()});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!shell.hidden&&!document.querySelector('.ad-dialog[open],#market-shell:not([hidden]),dialog[open]:not(#duel-friends),.plus-page:not([hidden])')){event.stopImmediatePropagation();if(window.DuelChat?.isOpen())DuelChat.close();else if($('#duel-friends')?.open)closeFriends();else if(!panel.hidden)toggleCalc(false);else close()}},true);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&duel&&!shell.hidden){heard=Date.now();poll()}});
+  // Vuelve la red: se pregunta ya cómo va el duelo, sin esperar a la siguiente consulta, y se pide otra vez el premio que se quedó a medias.
+  const back=()=>{forgive();if(live())poll();if(prize?.state==='waiting')Progress.claim('duelo:'+prize.id)};
+  window.addEventListener('online',back);document.addEventListener('faraday:red',({detail})=>{if(detail.conectada)back()});
+  // Bloquear al rival (moderacion.js): deja de haber chat, voz y revancha desde el toque, sin esperar a que lo diga el servidor.
+  document.addEventListener('faraday:bloqueo',({detail})=>{
+    if(!detail?.on||detail.target?.kind!=='duelo'||!duel||detail.target.id!==duel.id)return;
+    duel.closed=true;duel.next=null;updateRematch();poll();
+  });
   // Enlace de invitación: ?duelo=CÓDIGO abre el duelo directamente.
   window.DueloReconectar={open:id=>open({resume:id})};
   // Para el resto de la web (el lobby la usa para retar a alguien): abrir el portal, crear un duelo privado de un juego
@@ -867,18 +1082,19 @@ ${window.Bets&&duel.stakes!==false&&!rival().bot?Bets.picker({compact:true}):''}
     // open() vuelve al duelo que hubiera en marcha: con uno a medias no se empieza otro.
     return midDuel()?'Ya tienes un duelo en marcha.':'';
   }
-  async function create({game:wanted}={}){
-    const id=wanted==null?'estimacion':wanted;
+  // rival = el apodo de la persona a la que se reta, si es alguien concreto: la espera lo dice. lobby = se le reta desde el lobby.
+  async function create({game:wanted,rival:name='',lobby=false}={}){
+    const id=wanted==null?'estimacion':wanted,who=name?{kind:'reto',name,lobby}:null;
     if(Games?!Games.valid(id):id!=='estimacion')return {error:'Juego no válido'};
     const stop=await ready();if(stop)return {error:stop};
     if(duel?.phase==='waiting'){
       // Ya esperaba con un reto igual: vale ese código. Si era otra espera, se cancela y se crea el duelo nuevo.
-      if(!duel.public&&!three()&&(duel.game||'estimacion')===id)return {code:duel.code};
+      if(!duel.public&&!three()&&(duel.game||'estimacion')===id&&!called()){if(who){saved.set('espera',{id:duel.id,...who});renderWaiting()}return {code:duel.code}}
       await call('salir',{id:duel.id});
     }
     if(Games){chosenGame=id;saved.set('juego',id)}
     renderLobby();
-    const response=await begin('crear',{game:id});
+    const response=await begin('crear',{game:id},who);
     return response?.ok?{code:response.data.code}:{error:response?.data?.error||'No se ha podido crear el duelo.'};
   }
   async function join(code){
@@ -905,7 +1121,8 @@ ${window.Bets&&duel.stakes!==false&&!rival().bot?Bets.picker({compact:true}):''}
     duel=null;await close(); // Ya se ha salido del duelo: close() solo recoge la pantalla.
     return {ok:true};
   }
-  window.Duel={open,create,join,cancel,GAMES:(Games?.GAMES||[{id:'estimacion',name:'Estimación'}]).map(({id,name})=>({id,name}))};
+  // live = hay un duelo a la vista sin terminar (o buscando rival): los avisos generales de la app no hablan de otra cosa.
+  window.Duel={open,create,join,cancel,GAMES:(Games?.GAMES||[{id:'estimacion',name:'Estimación'}]).map(({id,name})=>({id,name})),live};
   const invited=new URLSearchParams(location.search).get('duelo');
   if(invited){history.replaceState(history.state,'',location.pathname);open({code:invited})}
 })();

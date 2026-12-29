@@ -53,7 +53,7 @@ En la 0038 el servidor ya decidía qué premios tocaban y los marcaba como cobra
 
 - **Si el reparto falla después de marcar el premio como cobrado, ese premio se pierde.** Ya pasaba cuando lo sumaba el navegador y se cerraba la pestaña. Queda apuntado en el registro del servidor.
 - **Quien cobra sin sesión** (por ejemplo, con la sesión caducada) recibe los premios en el navegador como antes. Sus faradios entran como `sin-desglose`, bajo el tope diario.
-- **Quien juega con cuenta el mismo día que varios amigos** carga 15 de batería por cada uno, igual que antes.
+- **Quien juega con cuenta el mismo día que varios amigos** carga 15 de batería por cada uno. Desde la [0157](0157-freno-a-las-cuentas-en-serie.md), solo por los que tienen cuenta y 5 al día como mucho.
 - Lo único que el navegador sigue declarando es el saldo de la primera subida, la `bienvenida` y `otros`. Lo cierra la entrega 5.
 - Sin migración nueva.
 - Hay que aceptar antes la PR de la entrega 4b: esta rama parte de la suya.

@@ -7,6 +7,7 @@
 - La pregunta del duelo de estimación dura **2 minutos** (antes 60 s).
 - Cuando responde el primer jugador, los demás tienen **45 segundos completos desde ese momento** (antes 20 s como máximo).
 - El reloj corto **reinicia** el plazo: si el primero responde cuando quedan 10 s, el rival no se queda con 10 s, tiene 45 s. Antes el plazo solo podía recortarse (`min`).
+- **En el último segundo no se reinicia** (desde el 29-12-2026). Al agotarse el reloj, el navegador envía la cifra que haya escrita, como en el reto del día. Esa respuesta cuenta, pero no da 45 s más al rival, que ya ha tenido la ronda entera.
 
 ## Motivo
 

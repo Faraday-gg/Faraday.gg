@@ -144,6 +144,64 @@ try{
     await call('salir',luis,{id:b.data.id});
   }
 
+  // La altura de Ascensión sale del servidor (round.climb: metros de cada asiento en las rondas ya cerradas), para que
+  // no se pierda si el resultado de una ronda pasa con la app en segundo plano o cerrada.
+  {
+    const gamesCode=read('dist/duel-games.js');
+    // Una página recién abierta: sin nada visto ni guardado.
+    const fresh=()=>{const page={window:{},document:{addEventListener(){},getElementById:()=>null},addEventListener(){}};vm.runInNewContext(gamesCode,page);return page.window.DuelGames};
+    const ui={seats:[0,1],label:seat=>seat?'Rival':'Tú',figure:()=>'',best:()=>false,out:()=>false,hit:()=>''};
+    const shownMetres=text=>Number(text.match(/data-dg-metres>([\d.]+)</)[1].replace(/\./g,''));
+    const adapter=createDuelGames().ascension;
+    const extreme=ascensionBank.categories.find(category=>category.answers.some(answer=>answer.million)),rare=extreme.answers.find(answer=>answer.million);
+    assert.equal(adapter.metres(extreme,rare.name),1500,'«1 de un millón»: 100 puntos × 10 m y 500 m de impulso');
+    assert.equal(adapter.metres(extreme,''),0);assert.equal(adapter.metres(extreme,null),0);
+
+    for(const size of [2,3]){
+      const players=people(size),[p]=players,join=size===3?{size:3}:{};
+      let v;for(const [i,one] of players.entries())v=await call('buscar',one,{name:`J${i}`,game:'ascension',...join});
+      const id=v.data.id,zero=Array(size).fill(0),total=Array(size).fill(0);
+      t+=RULES.introMs;
+      for(let number=1;number<=2;number++){
+        v=await call('estado',p,{id});assert.equal(v.data.phase,'question');assert.equal(v.data.round.number,number);
+        assert.deepEqual(v.data.round.climb,total,'La pregunta trae la altura de las rondas cerradas');
+        const category=categoryById.get(v.data.round.question.id),answers=players.map((_,i)=>[...category.answers].filter(one=>!one.million).sort((x,y)=>y.points-x.points)[i]);
+        v=await call('responder',p,{id,guess:answers[0].name});
+        for(const one of players)assert.deepEqual((await call('estado',one,{id})).data.round.climb,total,'Nada de la ronda en curso se deduce de la altura');
+        for(let i=1;i<size;i++)v=await call('responder',players[i],{id,guess:answers[i].name});
+        assert.equal(v.data.phase,'reveal');assert.deepEqual(v.data.round.climb,total,'En el resultado, la altura de antes de la ronda: la pantalla suma una sola vez');
+        const card=fresh().reveal(v.data,{...ui,seats:players.map((_,i)=>i)}).head,me=size-1;
+        answers.forEach((answer,i)=>total[i]+=answer.points*10);
+        assert(card.includes(`+${new Intl.NumberFormat('es-ES',{maximumFractionDigits:0,useGrouping:'always'}).format(answers[me].points*10)} m`),'Los metros del servidor son los que pinta la tarjeta');
+        t+=GAME_RULES.ascension.revealMs;
+      }
+      // Sin haber visto ningún resultado (app recién abierta), la altura sale entera.
+      for(const [i,one] of players.entries()){
+        const view=(await call('estado',one,{id})).data;
+        assert.equal(view.you,i);assert.deepEqual(view.round.climb,total);assert.equal(shownMetres(fresh().question(view)),total[i]);
+      }
+      // Un duelo nuevo y la revancha empiezan en 0.
+      for(const one of players.slice(1))await call('salir',one,{id});
+      let again;for(const one of players)again=await call('revancha',one,{id,name:'J'});
+      assert.equal(again.data.phase,'intro');assert.deepEqual(again.data.round.climb,zero,'La revancha empieza en 0');
+      for(const one of players)await call('salir',one,{id:again.data.id});
+    }
+    // Contra un servidor sin el dato, la pantalla sigue sumando lo que ha visto.
+    const old=fresh(),view=JSON.parse(JSON.stringify(samples.ascension.reveal));delete view.round.climb;
+    old.reveal(view,ui);
+    const next=JSON.parse(JSON.stringify(view));next.phase='question';next.round.number=2;
+    assert.equal(shownMetres(old.question(next)),view.round.marks[view.you].raw*10);
+    // La última ronda se ve con el duelo ya terminado: el avatar también sube hasta el total, y repintar no suma otra vez.
+    const calls=[],scene={setState(){},setHeight:(height,{animate})=>{calls.push([height,animate])},destroy(){}},flight={mount:()=>scene,zoneFor:()=>'Plataforma'};
+    const page={window:{AscensionFlight:flight,Avatar:{}},AscensionFlight:flight,document:{addEventListener(){},getElementById:()=>null,createElement:()=>({})},matchMedia:()=>({matches:false}),addEventListener(){}};
+    vm.runInNewContext(gamesCode,page);
+    const last=samples.ascension.final,root={querySelector:selector=>selector==='[data-dg-scene]'?{replaceWith(){}}:null};
+    assert.equal(last.phase,'finished');assert(last.round.climb[0]>0);
+    const height=last.round.climb[0]+last.round.marks[0].raw*10;
+    page.window.DuelGames.after(last,root);page.window.DuelGames.after(last,root);
+    assert.deepEqual(calls,[[height,true],[height,false]]);
+  }
+
   // ── Traza la tendencia ────────────────────────────────────────────────────────────────────────────────────
   {
     // Con código: el enlace no lleva el juego; lo sabe el servidor.
@@ -182,6 +240,49 @@ try{
     assert.equal(a.data.winner,b.data.round.points[1]<5000?'you':'draw');
     assert(a.data.rounds.every(round=>round.question.title&&round.reveal.source.url),'El repaso conserva la fuente de cada gráfica');samples.traza.final=a.data;
     a=await call('revancha',ana,{id,name:'Ana'});assert.equal(a.data.game,'traza');await call('salir',ana,{id:a.data.id});
+  }
+
+  // Trazo apuntado sin confirmar («marcar»): si el plazo vence con la app parada, cuenta como confirmado.
+  {
+    const open=async(game='traza')=>{
+      const [x,y]=people(2),made=await call('crear',x,{name:'X',game}),id=made.data.id;await call('unirse',y,{code:made.data.code,name:'Y'});
+      t+=RULES.introMs;const {round}=(await call('estado',x,{id})).data,chart=chartById.get(round.question.id);
+      const actual=chart?.values.slice(chart.cut+1);
+      return {x,y,id,chart,actual,flat:actual?.map(()=>chart.values[chart.cut]),round};
+    };
+    const late=async(id,player)=>{t=(await stateOf(id)).rounds.at(-1).deadline+RULES.graceMs+1;return (await call('estado',player,{id})).data};
+    let d=await open();
+    assert.equal((await call('marcar',d.x,{id:d.id,round:1,guess:d.flat})).status,200);
+    assert.equal((await call('marcar',d.x,{id:d.id,round:1,guess:d.actual})).status,200,'Lo marcado se puede cambiar');
+    for(const bad of [5,'1,2',[],d.actual.slice(1),[...d.actual.slice(1),d.chart.max+1],[...d.actual.slice(1),'3'],[...d.actual.slice(1),NaN]])
+      assert.equal((await call('marcar',d.x,{id:d.id,guess:bad})).status,400,`Trazo marcado no válido: ${JSON.stringify(bad)}`);
+    assert.equal((await call('marcar',d.x,{id:d.id,round:2,guess:d.flat})).status,409,'Un envío de otra ronda no se apunta');
+    let mine=(await call('estado',d.x,{id:d.id})).data;
+    assert.deepEqual(mine.round.yourMark,d.actual,'Quien lo dibujó lo recupera; el envío rechazado no lo borra');
+    const rival=[(await call('estado',d.y,{id:d.id})).data,(await call('activo',d.y)).data,(await call('responder',d.y,{id:d.id,guess:d.flat})).data];
+    for(const seen of rival.map(one=>JSON.stringify(one))){
+      for(const piece of ['yourMark','"marks"','"guesses"',JSON.stringify(d.actual)])assert(!seen.includes(piece),`El rival no ve lo marcado: ${piece}`);
+    }
+    const done=await late(d.id,d.x);
+    assert.equal(done.phase,'reveal');assert.deepEqual(done.round.guesses,[d.actual,d.flat]);assert.equal(done.round.points[0],5000,'Puntúa igual que confirmado');
+    assert(!('yourMark' in done.round));
+    // Confirmado ya no se cambia.
+    d=await open();await call('marcar',d.x,{id:d.id,guess:d.actual});await call('responder',d.x,{id:d.id,guess:d.flat});
+    assert.equal((await call('marcar',d.x,{id:d.id,guess:d.actual})).status,200);
+    assert(!('yourMark' in (await call('estado',d.x,{id:d.id})).data.round));
+    assert.deepEqual((await late(d.id,d.x)).round.guesses[0],d.flat);
+    // Borrado el trazo, no queda nada apuntado.
+    d=await open();await call('marcar',d.x,{id:d.id,guess:d.actual});await call('marcar',d.x,{id:d.id});
+    assert.equal((await late(d.id,d.x)).round.guesses[0],null);
+    // Fuera de plazo no se apunta.
+    d=await open();t=d.round.deadline+RULES.graceMs+1;
+    assert.equal((await call('marcar',d.x,{id:d.id,guess:d.actual})).status,409);
+    assert.equal((await call('estado',d.x,{id:d.id})).data.round.guesses[0],null);
+    // Archivo Vivo, como estaba: un año que no vale borra lo marcado y no se devuelve a nadie.
+    d=await open('archivo');await call('marcar',d.x,{id:d.id,guess:1900});
+    assert(!('yourMark' in (await call('estado',d.x,{id:d.id})).data.round));
+    assert.equal((await call('marcar',d.x,{id:d.id,guess:'x'})).status,200);
+    assert.equal((await late(d.id,d.x)).round.guesses[0],null);
   }
 
   // ── Archivo Vivo ──────────────────────────────────────────────────────────────────────────────────────────
@@ -395,6 +496,9 @@ try{
     }finally{if(path.resolve(directory).startsWith(path.resolve(os.tmpdir())+path.sep))fs.rmSync(directory,{recursive:true,force:true})}
   }
 
+  // La altura es cosa de Ascensión: los otros juegos no la llevan.
+  assert(!('climb' in samples.traza.reveal.round)&&!('climb' in samples.archivo.reveal.round));
+
   // El navegador: los tiempos salen del servidor (sin copias en dist/duel.js) y la lista de juegos coincide.
   const duelJs=read('dist/duel.js'),gamesJs=read('dist/duel-games.js');
   for(const literal of ['180000','30000','3 min','3:00','<b>30 s</b>'])assert(!duelJs.includes(literal),`dist/duel.js sigue teniendo un tiempo fijo: ${literal}`);
@@ -456,9 +560,88 @@ try{
     for(const text of [Games.reveal(samples.archivo.reveal,ui).head,Games.review(samples.archivo.final,ui)])
       assert(text.includes(html(photo.credit))&&text.includes(html(photo.rights))&&text.includes(html(photo.source)),'La autoría, la licencia y la ficha de la foto se pintan siempre');
     assert(Games.reveal(samples.archivo.reveal,ui).head.includes('a 12 años')&&Games.reveal(samples.archivo.reveal,ui).head.includes('¡Año exacto!'));
+    // Eliminado de un duelo de tres: está fuera, no «se acabó el tiempo» ni ceros.
+    for(const game of ['ascension','traza','archivo']){
+      const view=JSON.parse(JSON.stringify(samples[game].reveal));const me=view.you;view.round.guesses[me]=null;view.round.marks=(view.round.marks||[]).map((mark,seat)=>seat===me?null:mark);
+      const gone=Games.reveal(view,{...ui,out:seat=>seat===me}).head;
+      assert(gone.includes('Estás fuera'),game);assert(!/se acabó el tiempo/i.test(gone),game);assert(!gone.includes('ascension-outcome')&&!gone.includes('av-score'),game);
+    }
     // Nada de lo que llega se pinta como HTML.
     const evil=JSON.parse(JSON.stringify(samples.ascension.reveal));evil.round.guesses[1]='<img src=x onerror=alert(1)>';evil.round.question.title='<script>x</script>';evil.round.reveal.sources[0].url='javascript:alert(1)';
     const painted=Games.reveal(evil,ui);assert(!(painted.head+painted.extra).includes('<img src=x')&&!painted.head.includes('<script>')&&!painted.extra.includes('javascript:'));
+  }
+  // Respuesta que no está en la lista: el texto queda seleccionado y el aviso, a la vista (también si el teclado vuelve a salir).
+  {
+    let seen=0,focused=0,later=null;
+    const page={window:{},document:{addEventListener(){},getElementById:()=>null},addEventListener:(name,run)=>{if(name==='resize')later=run}};
+    vm.runInNewContext(gamesJs,page);
+    const help={isConnected:true,textContent:'No encontramos una coincidencia clara.',scrollIntoView:()=>seen++};
+    page.window.DuelGames.retry({game:'ascension'},{querySelector:selector=>selector==='#duel-help'?help:selector==='#dg-text'?{focus:()=>focused++,select(){}}:null});
+    assert.equal(focused,1);assert.equal(seen,1,'El aviso se lleva a la vista');later();assert.equal(seen,2,'Y otra vez al cambiar el alto de la pantalla');
+  }
+  // El navegador apunta el trazo: al irse, el que haya completado en horizontal; sin repetir envíos; y lo redibuja al volver.
+  {
+    const sent=[],on={};let board=null;
+    const page={window:{},document:{hidden:true,addEventListener:(name,run)=>on[name]=run,getElementById:()=>null},addEventListener:(name,run)=>on[name]=run,
+      escapeHtml:String,matchMedia:()=>({matches:false}),setTimeout:run=>(on.timer=run,1),clearTimeout(){},playerReady:Promise.resolve(),playerId:()=>'p',
+      fetch:async(url,options)=>{sent.push(JSON.parse(options.body));return {ok:true}}};
+    vm.runInNewContext(read('dist/tendencias-tablero.js'),page);const {create}=page.TrendsBoard=page.window.TrendsBoard;
+    page.window.TrendsBoard.create=options=>board=create(options);vm.runInNewContext(gamesJs,page);
+    const view=samples.traza.question,flush=()=>new Promise(resolve=>setImmediate(resolve)),leave=async name=>{on[name]();await flush()};
+    page.window.DuelGames.question(view);
+    await leave('visibilitychange');assert.equal(sent.length,0,'Sin trazo no se manda nada');
+    const trace=[...board.trace],value=trace[0],length=board.draft.length;trace[10]=value;assert(board.restore(trace));
+    await leave('visibilitychange');await leave('pagehide');
+    assert.equal(sent.length,1,'Sin cambios no se repite');assert.deepEqual([sent[0].action,sent[0].round,sent[0].guess],['marcar',1,Array(length).fill(value)]);
+    assert.equal(board.complete(),false,'El dibujo a medias no se toca');
+    board.clear();await leave('timer');assert.equal(sent.length,2);assert(!('guess' in sent[1]),'Al borrar se borra lo apuntado');
+    // Otra pantalla (la app recién abierta): el trazo apuntado vuelve dibujado y no se reenvía.
+    const again={...view,round:{...view.round,number:2,yourMark:Array(length).fill(value)}};
+    page.window.DuelGames.question(again);
+    assert.equal(board.complete(),true);await leave('visibilitychange');assert.equal(sent.length,2);
+    board.clear();await leave('timer');assert.equal(sent.length,3,'Borrar lo redibujado también lo borra en el servidor');
+  }
+  // Con un diálogo (o la página de Plus) encima, Escape es suyo: la pantalla de debajo no se cierra.
+  for(const [file,above] of [['duel',['dialog[open]:not(#duel-friends)','.plus-page:not([hidden])']],['progress',['dialog[open]','.plus-page:not([hidden])','.pase-reveal']],
+    ['ligas',['dialog[open]','.plus-page:not([hidden])']],['comunidad',['dialog[open]','.plus-page:not([hidden])']],['circuito',['dialog[open]','.plus-page:not([hidden])']]]){
+    const line=read(`dist/${file}.js`).split('\n').find(text=>/^\s*document\.addEventListener\('keydown',.*'Escape'&&!shell\.hidden/.test(text));
+    assert(line,`dist/${file}.js ya no escucha Escape como se espera`);
+    for(const over of [null,...above]){
+      let listener,closed=0;
+      new Function('document','window','shell','panel','$','close','closeFriends','toggleCalc','DuelChat',line)(
+        {addEventListener:(name,run)=>listener=run,querySelector:selector=>over&&selector.split(',').includes(over)?{}:null},
+        {},{hidden:false},{hidden:true},()=>({hidden:true,open:false}),()=>closed++,()=>{},()=>{},null);
+      listener({key:'Escape',stopImmediatePropagation(){}});
+      assert.equal(closed,over?0:1,`${file}.js: Escape ${over?`con ${over} encima no`:'sin nada encima'} cierra la pantalla`);
+    }
+  }
+  // La página de Plus se cierra con Escape esté donde esté el foco (tras tocar un texto queda en el cuerpo), salvo con un diálogo encima.
+  {
+    const plus=read('dist/plus-page.js'),at=plus.indexOf("window.addEventListener?.('keydown'"),body=plus.slice(at,plus.indexOf('},true);',at)+8);assert(at>0,'dist/plus-page.js escucha Escape en window');
+    for(const over of [false,true]){
+      let listener,closed=0,stopped=0;
+      new Function('window','document','root','close',body)({addEventListener:(name,run)=>listener=run},{querySelector:()=>over?{}:null},{hidden:false},()=>closed++);
+      listener({key:'Escape',preventDefault(){},stopImmediatePropagation:()=>stopped++});assert.deepEqual([closed,stopped],over?[0,0]:[1,1]);
+    }
+  }
+  // El reto del día no se cierra con el Escape que cierra lo que tiene encima; tampoco con el del mercado, que se abre desde su menú.
+  {
+    const line=read('dist/app.js').split('\n').find(text=>text.startsWith("document.addEventListener('keydown'")&&text.includes('closeGame()'));
+    for(const over of [null,'dialog[open]','.plus-page:not([hidden])','#market-shell:not([hidden])']){
+      let listener,closed=0;
+      new Function('document','$','menuOpen','toggleMenu','toggleWorkspace','toggleExplain','closeGame',line)(
+        {addEventListener:(name,run)=>listener=run,querySelector:selector=>over&&selector.split(',').includes(over)?{}:null},
+        selector=>selector==='#explain-panel'?null:{hidden:selector!=='#game-shell'},()=>false,()=>{},()=>{},()=>{},()=>closed++);
+      listener({key:'Escape'});assert.equal(closed,over?0:1,`reto con ${over||'nada'} encima`);
+    }
+  }
+  // El premio de un duelo sin faradios que sube de nivel dice de dónde salen los faradios.
+  {
+    const body=duelJs.slice(duelJs.indexOf('function rewardMarkup('),duelJs.indexOf('const fillBar='));
+    const reward=new Function('Progress','int','escapeHtml',`${body};return rewardMarkup`)({info:()=>({level:4,done:10,need:100,ratio:.1})},String,String);
+    const result={state:'paid',gained:160,coins:0,levelCoins:30,levelUp:true,parts:[['Victoria',100]],extras:[],notes:['Archivo Vivo: sin faradios'],streak:1,fromRatio:0};
+    assert(/<li>Por subir de nivel <b>\+30 <span aria-hidden="true">≈<\/span><span class="sr-only"> faradios<\/span><\/b><\/li>/.test(reward(result)),'Los faradios del nivel se explican, también de viva voz');
+    assert(!reward({...result,levelCoins:0,levelUp:false}).includes('Por subir de nivel'));
   }
   // Vercel: la función solo lleva lo que se lista; los bancos que lee lib/duelos-juegos.mjs están dentro.
   const included=JSON.parse(read('vercel.json')).functions['api/index.mjs'].includeFiles;

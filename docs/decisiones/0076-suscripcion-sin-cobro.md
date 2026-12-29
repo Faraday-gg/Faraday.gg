@@ -26,6 +26,7 @@ Se hace **todo lo que da la suscripción, sin el cobro**. Quién la tiene es una
 
 - **5 duelos al día** (día de Madrid), con cuenta o sin ella. Cuenta cada duelo que llega a empezar, también contra Faraday-bot y las revanchas; uno creado que nadie acepta no cuenta.
 - El tope se mira al **empezar** un duelo (crear, buscar rival, entrar con código, revancha). El que ya está en marcha se termina.
+- **Abrir salas antes no lo salta** (29-12-2026): solo quedan abiertas tantas como duelos queden (las más viejas se cancelan) y, al completarse una, se mira también el cupo de quien esperaba. Cuenta el día en que el duelo empieza.
 - Al llegar al tope, el juego dice: «Hoy ya has jugado tus 5 duelos. Mañana tienes otros 5; con la suscripción son ilimitados».
 - El reto del día y el archivo no cambian.
 

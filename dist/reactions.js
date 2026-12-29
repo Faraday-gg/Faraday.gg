@@ -128,7 +128,8 @@
   document.addEventListener('faraday:view',({detail})=>{
     reset();
     if(detail.view==='closed'){clearFx();return}
-    if(detail.view==='question'){act({mood:'nervous'});return}
+    // El confeti es de la respuesta: no cae sobre la pregunta siguiente, que ya tiene su reloj en marcha.
+    if(detail.view==='question'){clearFx();act({mood:'nervous'});return}
     if(detail.view==='summary'){act(Progress.reaction(detail.mode,tierOf(detail.average).id,{animate:false}));return}
     const tier=tierOf(detail.factor);
     if(!detail.fresh){act(Progress.reaction(detail.mode,tier.id,{animate:false}));crown(tier,false);return}

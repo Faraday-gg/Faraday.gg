@@ -23,7 +23,7 @@
     const limit=integer(options.limit),remaining=integer(options.remaining);
     const exhausted=options.exhausted===true||(limit!==null&&remaining===0);
     // Con cuenta guardada, hasta que el servidor diga si es Plus no se pinta la oferta (evita que aparezca y se esconda).
-    const plus=typeof options.plus==='boolean'?options.plus:!!offer.plus||!!offer.pending;
+    const plus=window.FaradayApp?.plus===false||(typeof options.plus==='boolean'?options.plus:!!offer.plus||!!offer.pending); // En la app no hay ofertas.
     const quota=limit!==null&&remaining!==null
       ?exhausted?`Has usado los ${limit} duelos gratuitos de hoy.`:`Hoy te quedan ${Math.min(limit,remaining)} de ${limit} duelos gratuitos.`
       :exhausted?'Has llegado al límite gratuito de hoy.':'';

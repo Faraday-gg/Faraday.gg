@@ -6,6 +6,7 @@
 //   element(selector) → busca dentro de la pantalla donde está pintado el tablero
 //   locked()          → true mientras no se puede tocar el trazo (enviando o con el tiempo agotado)
 //   onPointer(event)  → se llama al dibujar (la partida individual hace que el avatar mire el puntero)
+//   onChange()        → el trazo ha cambiado y el dedo está levantado (la partida individual lo guarda)
 (()=>{
   const samplesPerPeriod=10;
   const number=new Intl.NumberFormat('es-ES',{maximumFractionDigits:4,useGrouping:'always'});
@@ -36,10 +37,14 @@
   }
   const unitOfTime=q=>({month:'mes',season:'mes',edition:'edición',biennium:'bienio'})[q.period]||'año';
   const timeLabel=q=>({month:'Mes',season:'Mes',edition:'Edición',biennium:'Bienio'})[q.period]||'Año';
+  const missing=(q,count)=>{
+    const [one,many]=({month:['mes','meses'],season:['mes','meses'],edition:['edición','ediciones'],biennium:['bienio','bienios']})[q.period]||['año','años'];
+    return count===1?`Falta 1 ${one}`:`Faltan ${count} ${many}`;
+  };
   const times=q=>({month:'meses trazados',season:'meses trazados',edition:'ediciones trazadas',biennium:'bienios trazados'})[q.period]||'años trazados';
 
   // compact() → true para la gráfica estrecha (la del móvil); por defecto, según el ancho de la pantalla.
-  function create({element,locked=()=>false,onPointer=()=>{},compact=()=>matchMedia('(max-width: 560px)').matches}){
+  function create({element,locked=()=>false,onPointer=()=>{},onChange=()=>{},compact=()=>matchMedia('(max-width: 560px)').matches}){
     let box,chart,draft,trace,stroke,coordinateIndex;
 
     function x(q,index){
@@ -72,7 +77,7 @@
       if(community?.traces.length){
         // Ancla la etiqueta del grupo a un trazo existente en el centro de sus extremos.
         const ends=community.traces.map(trace=>trace.at(-1)).sort((a,b)=>a-b);
-        const name=community.name||(community.simulated?(compact?'Simulados':'Trazos simulados'):(compact?'Otros':'Otros jugadores'));
+        const name=community.name||(community.simulated?(window.FaradayApp?(compact?'De ejemplo':'Trazos de ejemplo'):compact?'Simulados':'Trazos simulados'):(compact?'Otros':'Otros jugadores'));
         labels.push({kind:'peers',name,value:ends[Math.floor(ends.length/2)]});
       }
       const endpoints=labels.map(label=>({...label,end:y(result,label.value)})).sort((a,b)=>a.end-b.end);
@@ -110,8 +115,17 @@
         </g>`;
     }
 
+    // Lo que se ve de la curva, contado para quien no la ve: cómo empieza, su máximo y el último dato.
+    function known(q){
+      const at=index=>`${fmtValue(q,q.history[index])} en ${dateLabel(q,q.start+index)}`,top=q.history.indexOf(Math.max(...q.history));
+      return `Gráfica hasta ${dateLabel(q,q.start+q.cut)}: empieza en ${at(0)}, su máximo es ${at(top)} y el último dato conocido es ${at(q.history.length-1)}. El tramo sombreado es el que debes completar.`;
+    }
+
     // peers: trazos de otros jugadores que se pintan ya en el resultado (en el duelo, los de los rivales).
     function plot(q,result,ownTrace,peers=[]){
+      // Se pinta el trazo que puntúa: si el guardado es otro (la gráfica ya se jugó en otro dispositivo), el de aquí no vale.
+      const near=.5*10**-(q.precision??4)+1e-9;
+      if(ownTrace&&result&&!result.guess?.every((value,i)=>Math.abs(ownTrace[(i+1)*samplesPerPeriod]-value)<=near))ownTrace=undefined;
       // Mientras se dibuja, la gráfica llega casi al borde; el sitio de las etiquetas finales solo se reserva en el resultado.
       const narrow=compact();
       box=narrow
@@ -138,7 +152,7 @@
       }).join('');
       const clip=kind=>`<clipPath id="trends-clip-${kind}"><rect x="${marker-4}" y="${box.top-4}" width="${box.right-marker+8}" height="${box.bottom-box.top+8}"/></clipPath>`;
       const historyLabel=q.period==='season'?(box.width===360?'Meses':'Meses visibles'):'Historial';
-      return `<svg class="trends-plot${result?'':' is-drawing'}" viewBox="0 0 ${box.width} ${box.height}" role="img" aria-label="${result?'Comparación de tu trazo con el dato real y los demás trazos':'Gráfica hasta '+dateLabel(q,q.start+q.cut)+'. El tramo sombreado es el que debes completar.'}">
+      return `<svg class="trends-plot${result?'':' is-drawing'}" viewBox="0 0 ${box.width} ${box.height}" role="img" aria-label="${result?'Comparación de tu trazo con el dato real y los demás trazos':text(known(q))}">
         <rect class="trends-zone" x="${marker}" y="${box.top}" width="${box.right-marker}" height="${box.bottom-box.top}"/>
         <text class="trends-axis-title" x="${box.left}" y="${box.top-11}">${historyLabel}</text>
         ${result?`<text class="trends-axis-title" x="${marker+10}" y="${box.top-11}">Tramo revelado</text>`:''}
@@ -179,7 +193,7 @@
     }
     // Las instrucciones, el editor por periodo y los botones. reveal = el botón de revelar (en el duelo, el de enviar);
     // note = la línea final (premio de la diaria o, en el duelo, nada).
-    function controlsInner(q,{seconds,reveal='<button class="game-primary" type="button" data-trends-reveal disabled>Revelar</button>',note=''}){
+    function controlsInner(q,{seconds,reveal='<button class="game-primary" type="button" data-trends-reveal disabled>Revelar</button>',note='',closing='al agotarse se revela el trazo que lleves'}){
       const cut=q.start+q.cut;
       const options=draft.map((_,i)=>`<option value="${i}">${text(dateLabel(q,cut+i+1))}</option>`).join('');
       return `<div class="trends-actions">
@@ -187,7 +201,7 @@
           ${reveal}
         </div>
         <p class="trends-caption" data-trends-count aria-live="polite"></p>
-        <p class="trends-caption">Arrastra desde el punto amarillo hasta ${text(dateLabel(q,q.end))}. Agarra la línea para ajustarla. Tienes ${seconds} segundos: al agotarse se revela el trazo que lleves.</p>
+        <p class="trends-caption">Arrastra desde el punto amarillo hasta ${text(dateLabel(q,q.end))}. Agarra la línea para ajustarla. Tienes ${seconds} segundos: ${closing}.</p>
         <details class="trends-editor"><summary>Editar valores por ${unitOfTime(q)}</summary>
           <div class="trends-controls">
             <label>${timeLabel(q)}<select data-trends-year>${options}</select></label>
@@ -262,7 +276,8 @@
         handle.setAttribute('cy',y(chart,trace[end]));
         handle.setAttribute('visibility',busy||end===trace.length-1?'hidden':'visible');
       }
-      const caption=`${count} de ${draft.length} ${times(chart)}`;
+      // Al levantar el dedo sin haber llegado al final, dice lo que falta y por dónde seguir.
+      const caption=stroke||!count||count===draft.length?`${count} de ${draft.length} ${times(chart)}`:`${missing(chart,draft.length-count)}: sigue desde el punto amarillo`;
       const counter=element('[data-trends-count]');
       if(counter&&counter.textContent!==caption)counter.textContent=caption;
       const reveal=element('[data-trends-reveal]'),clear=element('[data-trends-clear]');
@@ -356,6 +371,12 @@
         return {...point,y:stroke.steadyY};
       }
 
+      // Soltar cerca del borde ya es haber llegado: el último tramo se completa en horizontal, como al agotarse el tiempo.
+      function closeEnough(event){
+        const end=endOfTrace(),gap=(box.right-x(chart,chart.cut+end/samplesPerPeriod))*position(event).scaleX;
+        return !stroke.edit&&end>0&&end<trace.length-1&&gap<=(event.pointerType==='touch'?28:12);
+      }
+
       function move(event){
         let index;
         if(stroke.edit)index=adjust(steady(position(event)));
@@ -397,6 +418,7 @@
       svg.addEventListener('pointerup',event=>{
         if(stroke?.id!==event.pointerId)return;
         move(event);
+        if(closeEnough(event)){fill();update(trace.length-1)}
         syncEditor();
       });
       svg.addEventListener('lostpointercapture',event=>{
@@ -404,6 +426,8 @@
         stroke=null;
         svg.classList.remove('is-editing');
         if(event.pointerType!=='touch')hover(event);
+        update();
+        onChange();
       });
       update();
     }
@@ -427,15 +451,20 @@
       draft[index]=quantize(input.valueAsNumber);
       const position=(index+1)*samplesPerPeriod;
       trace[position]=draft[index];
-      for(const adjacent of [index-1,index+1]){
-        const near=adjacent<0?trace[0]:draft[adjacent];
-        if(near==null)continue;
-        const endpoint=(adjacent+1)*samplesPerPeriod;
+      // Se une en línea recta con el punto escrito más cercano a cada lado (antes, como mucho, está el último dato conocido),
+      // y los periodos de en medio quedan completados: con un solo valor, el último, ya se puede revelar sin arrastrar.
+      let before=index-1;while(before>=0&&draft[before]==null)before--;
+      const after=draft.findIndex((value,i)=>i>index&&value!=null);
+      for(const other of after<0?[before]:[before,after]){
+        const near=other<0?trace[0]:draft[other];
+        const endpoint=(other+1)*samplesPerPeriod;
         for(let i=Math.min(position,endpoint)+1;i<Math.max(position,endpoint);i++){
           trace[i]=near+(draft[index]-near)*(i-endpoint)/(position-endpoint);
+          if(i%samplesPerPeriod===0)draft[i/samplesPerPeriod-1]=trace[i]=quantize(trace[i]);
         }
       }
       update(position);
+      onChange();
       if(index<draft.length-1){year.selectedIndex=index+1;syncEditor();input.focus()}
     }
 
@@ -453,6 +482,22 @@
       trace.fill(null,1);
       syncEditor();
       update();
+      onChange();
+    }
+
+    // Recupera un trazo a medias guardado tal cual (las muestras de `trace`); false si no es de esta gráfica.
+    function restore(samples){
+      if(!Array.isArray(samples)||samples.length!==trace.length||samples[0]!==trace[0]||!samples.every(value=>value===null||Number.isFinite(value)))return false;
+      trace=samples.slice();
+      draft=draft.map((_,i)=>trace[(i+1)*samplesPerPeriod]);
+      return true;
+    }
+
+    // Completa en horizontal lo que falte, desde el último valor trazado.
+    function fill(){
+      let last=trace[0];
+      for(let i=1;i<trace.length;i++){if(trace[i]===null)trace[i]=last;else last=trace[i]}
+      draft=draft.map((_,i)=>trace[(i+1)*samplesPerPeriod]);
     }
 
     // Se agotó el tiempo: suelta el dedo y, si hay trazo, lo completa en horizontal desde donde se dejó.
@@ -460,9 +505,7 @@
     function finish(){
       if(stroke){const id=stroke.id;stroke=null;try{element('.trends-plot')?.releasePointerCapture(id)}catch{}}
       if(!trace.some((value,i)=>i>0&&value!==null))return false;
-      let last=trace[0];
-      for(let i=1;i<trace.length;i++){if(trace[i]===null)trace[i]=last;else last=trace[i]}
-      draft=draft.map((_,i)=>trace[(i+1)*samplesPerPeriod]);
+      fill();
       return true;
     }
 
@@ -486,7 +529,7 @@
         {duration,delay,easing:'ease-in-out',fill:'backwards'}).finished.catch(()=>{});
     }
 
-    return {start,heading,chartMarkup,controlsInner,plot,bind,update,refresh,syncEditor,storePoint,load,clear,finish,sweep,labelEnds,line,
+    return {start,heading,chartMarkup,controlsInner,plot,bind,update,refresh,syncEditor,storePoint,load,restore,clear,finish,sweep,labelEnds,line,
       get chart(){return chart},get draft(){return draft},get trace(){return trace},
       complete:()=>!!draft&&draft.every(value=>value!==null)};
   }

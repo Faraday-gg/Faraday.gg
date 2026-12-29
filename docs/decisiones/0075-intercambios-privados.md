@@ -23,12 +23,12 @@ La 0055 pide intercambios privados desde el primer día, entre dos cuentas cuale
 2. Cuando están de acuerdo, **confirman los dos**.
 3. Con las dos confirmaciones, el servidor comprueba otra vez todos los artículos y los cambia de dueño en una sola operación.
 
-- **Si alguien cambia su oferta, se quitan las dos confirmaciones.** Además, confirmar lleva la versión de la oferta que se ha visto: si cambió mientras tanto, la confirmación no vale.
+- **Si alguien cambia su oferta, se quitan las dos confirmaciones.** Además, confirmar lleva la versión de la oferta que se ha visto: si cambió mientras tanto, la confirmación no vale. La versión que se envía es la que se ha leído en la hoja: si cambia con ella abierta, se avisa, hay que tocar «Revisar el cambio» y solo entonces vuelve «Confirmar».
 - Se puede quitar la confirmación mientras el otro no haya confirmado, y cualquiera de los dos puede cancelar.
 - **Vale dar sin recibir** (un regalo, o pasar algo a otra cuenta propia). Tiene que haber al menos un artículo en total.
 - **No se puede ofrecer lo que está anunciado en el mercado.** Si se anuncia después de ofrecerlo, el cambio no se hace y se quitan las confirmaciones.
-- Un intercambio **caduca si nadie lo toca en 30 minutos**. Cada cuenta puede tener 5 abiertos.
-- Solo pide tener cuenta: ni nivel ni correo comprobado.
+- Un intercambio **caduca si nadie lo toca en 30 minutos** (quien llega después con el código ya no entra). Cada cuenta puede tener 5 abiertos.
+- Solo pide tener cuenta: ni nivel ni correo comprobado. Desde la [0157](0157-freno-a-las-cuentas-en-serie.md), también nivel 10.
 
 ### Dónde está
 

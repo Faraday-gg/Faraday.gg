@@ -18,13 +18,14 @@ Limitaciones:
 
 - **Qué dice la pista.** Sale de lo que ya trae la pregunta, sin contenido nuevo:
   1. **Entre qué potencias de 10 está la respuesta**: «La respuesta está entre 10.000 y 100.000 toallas». Las cifras grandes van en palabras («entre 1.000 millones y 10.000 millones de croquetas»).
-  2. **Por dónde empezar**: el título del razonamiento («Primero la plaza, luego la toalla»), si lo hay. No se enseñan los pasos, que ya traen cifras.
+  2. **Con qué datos se calcula**: los nombres de los datos de «Cómo se calcula», sin sus valores («Se calcula con: Superficie de la plaza · Superficie de una toalla»). Si alguno lleva un número que no está en el enunciado, o la pregunta no trae datos, no sale ninguno y la ventana solo promete el intervalo. Hasta el 2026-12-29 se enseñaba el título del razonamiento, pero en muchas preguntas ese título era la respuesta o casi («La Giralda mide 101 metros»). No se enseñan los pasos, que ya traen cifras.
 - **Dónde.** Una por pregunta en el reto del día y en el archivo. **No en los duelos**: son a contrarreloj y contra otra persona.
 - **Cómo se pide.** Botón con una bombilla junto al de la calculadora. Abre una ventana con dos opciones:
   - **Usar 100 ≈.** Si no llegan, el botón sale desactivado y dice cuántos faltan.
   - **Ver un anuncio.** Un anuncio con recompensa: solo hay pista si se ve entero. Si se cierra antes, no hay pista.
 - **El anuncio, de momento, es simulado** (`dist/ads.js`): una ventana «Publicidad» con un hueco rayado («Aquí irá el anuncio»), una barra y una cuenta atrás de 15 s, y el botón «Ver la pista» al acabar. La interfaz avisa de que es de prueba. Quien lo usa llama a `Ads.rewarded()`, que devuelve una promesa con `true` (visto entero) o `false` (cerrado o fallido). **Para poner anuncios reales solo hay que cambiar `ads.js`.**
 - **Al desbloquearla** la pista aparece bajo el título sin borrar lo que se haya escrito, y se recuerda en el navegador (`casi-casi:pistas`): al volver a la pregunta sigue ahí. En el resultado, junto a la unidad, pone «con pista».
+- En la app de iPhone la recarga ocupa el sitio del anuncio: la pista se desbloquea y se guarda en cuanto la recarga se completa, aunque la app se cierre antes de tocar «Ver la pista».
 - `progress.js` gana `Progress.spend(cantidad)` para gastar faradios fuera de la tienda. El evento `faraday:answer` lleva `hint: true` si la pregunta tenía pista, y al desbloquearla se lanza `faraday:hint`.
 
 ## Alternativas descartadas

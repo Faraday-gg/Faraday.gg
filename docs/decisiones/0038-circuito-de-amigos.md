@@ -32,7 +32,7 @@ Limitaciones:
 
 ### Cuándo cuenta un amigo
 
-Un invitado pasa a ser **conexión** cuando juega el reto del día, ese mismo día, en **3 días distintos dentro de sus primeros 14**. Lo comprueba el servidor con `daily_results`. El archivo no cuenta.
+Un invitado pasa a ser **conexión** cuando juega el reto del día, ese mismo día, en **3 días distintos dentro de sus primeros 14**. Lo comprueba el servidor con `daily_results`. El archivo no cuenta. Desde la [0157](0157-freno-a-las-cuentas-en-serie.md) el invitado necesita además tener cuenta: si la crea después, los días ya jugados le valen.
 
 ### Premios
 
@@ -57,7 +57,7 @@ Detalles de las piezas y de los escalones:
 
 ### Corriente compartida
 
-Durante los 30 días siguientes al vínculo, cada día que **los dos** juegan el reto del día, a cada uno se le carga la batería **+15**. El servidor da los días en que jugaron los dos (los últimos 7) y el navegador recuerda cuáles ya ha cargado.
+Durante los 30 días siguientes al vínculo, cada día que **los dos** juegan el reto del día, a cada uno se le carga la batería **+15**. El servidor da los días en que jugaron los dos (los últimos 7) y el navegador recuerda cuáles ya ha cargado. Desde la [0157](0157-freno-a-las-cuentas-en-serie.md) solo cuentan los amigos con cuenta, 5 al día como mucho.
 
 ### Pantalla
 

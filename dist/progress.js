@@ -14,6 +14,7 @@
   // Los formatos se crean una vez: el armario escribe quinientos precios de golpe.
   const whole=new Intl.NumberFormat('es-ES',{maximumFractionDigits:0,useGrouping:'always'}),int=n=>whole.format(n);
   const COIN='<span class="coin" aria-hidden="true">≈</span>',coins=n=>`${int(n)} ${COIN}<span class="sr-only"> faradios</span>`;
+  const monedas=n=>`${int(n)}\u00a0${COIN}<span class="sr-only"> faradios</span>`; // La cifra y su signo, sin partirse.
   const madridDay=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}),madrid=(date=new Date())=>madridDay.format(date);
   const shift=(day,days)=>new Date(Date.parse(day+'T12:00:00Z')+days*86400000).toISOString().slice(0,10);
   const monday=day=>shift(day,-((new Date(day+'T12:00:00Z').getUTCDay()+6)%7));
@@ -39,6 +40,11 @@
     const today=madrid();if(state.earned?.day!==today)state.earned={day:today,n:0};
     const allowed=Math.max(0,Math.min(amount,REWARD.dayCap-state.earned.n));state.earned.n+=allowed;return allowed;
   }
+  // Lo que queda hoy bajo el tope. Con cuenta lo dice el servidor (room = {day, left}, con el estado o con un premio
+  // recortado). Sirve para no prometer faradios que no se van a pagar. dicho = los avisos de reto que aún esperan al servidor.
+  const FULL='Ya tienes todos los faradios de hoy',dicho={};let room=null;
+  const cabeHoy=()=>{const today=madrid();return !linked&&!link.owner?Math.max(0,REWARD.dayCap-(state.earned?.day===today?state.earned.n:0)):room?.day===today?room.left:Infinity};
+  const capped=data=>{if(data?.capped)room={day:madrid(),left:0}};
   const MISSIONS={
     'reto-hoy':{text:'Completa el reto de hoy',goal:1,coins:20,on:'day',when:d=>d.today},
     'cerca-2':{text:'Queda a menos de 2× en una pregunta',goal:1,coins:15,on:'answer',when:d=>d.factor<2},
@@ -64,14 +70,17 @@
   const STATS=['streak','near','round','exact','trio','early','archive','wins','run','duelStreak','flawless','chests','missions','weekSet','leagueWins','league','pioneer'];
   const stored=key=>{try{return JSON.parse(localStorage.getItem(key))}catch{return null}};
   // Prepara el progreso: el de este navegador al cargar o el de la cuenta (decisión 0052) al entrar en otro dispositivo.
-  let state;
+  // worn = la ropa que se tenía al último guardado o al cargar: cuando cambia se apunta la hora (state.lookAt, decisión 0155).
+  let state,worn;
+  const dressedIn=()=>JSON.stringify(Avatar.normalize(state.look));
   const guideOf=value=>({paid:Array.isArray(value?.paid)?value.paid.filter(id=>typeof id==='string'):[],chest:value?.chest===true});
-  function hydrate(saved){
-    state=fresh();
+  // left = se acaba de cerrar sesión: los duelos apuntados en este navegador son de la cuenta que se va.
+  function hydrate(saved,left=false){
+    const duels=!left&&stored('casi-casi:duelo:progreso')||{};state=fresh();
     try{
       if(saved&&typeof saved==='object')state={...state,...saved,look:Avatar.normalize(saved.look),streak:{...state.streak,...saved.streak}};
       // Quien ya jugó duelos antes de existir el perfil conserva su experiencia.
-      else{const old=JSON.parse(localStorage.getItem('casi-casi:duelo:progreso'));if(old?.xp>0)state.xp=old.xp}
+      else if(duels.xp>0)state.xp=duels.xp;
     }catch{}
     if(!Number.isFinite(state.xp)||state.xp<0)state.xp=0;if(!Number.isFinite(state.coins)||state.coins<0)state.coins=0;
     state.owned=Array.isArray(state.owned)?state.owned.filter(key=>typeof key==='string'):[];if(!Array.isArray(state.days))state.days=[];if(!state.closet||typeof state.closet!=='object')state.closet={};
@@ -91,7 +100,7 @@
     // emotes = los emotes favoritos, en orden: la rueda de emotes del jugador (como mucho Celebrations.WHEEL_MAX).
     state.emotes=Celebrations.favorites(state.emotes);
     // Cifras de las medallas. Quien ya jugaba conserva lo que se puede saber: su racha y sus duelos ganados.
-    if(!state.stats||typeof state.stats!=='object'){const duels=stored('casi-casi:duelo:progreso')||{};state.stats={streak:state.streak.count,wins:duels.wins,run:duels.streak,duelStreak:duels.best,pioneer:state.days.length&&madrid()<'2027-01-01'?1:0}}
+    if(!state.stats||typeof state.stats!=='object'){state.stats={streak:state.streak.count,wins:duels.wins,run:duels.streak,duelStreak:duels.best,pioneer:state.days.length&&madrid()<'2027-01-01'?1:0}}
     for(const key of STATS)if(!Number.isInteger(state.stats[key])||state.stats[key]<0)state.stats[key]=0;
     if(!state.medals||typeof state.medals!=='object')state.medals={};
     if(!state.medals.got||typeof state.medals.got!=='object')state.medals.got={};
@@ -99,16 +108,47 @@
     if(typeof state.medals.pin!=='string')state.medals.pin='';
     if(!state.trio||typeof state.trio!=='object')state.trio={day:'',n:0,ok:0};
     // Estadísticas por juego (decisión 0113, stats.js). Quien ya jugaba parte de sus retos y de los duelos de este navegador.
-    {const duels=stored('casi-casi:duelo:progreso')||{};state.plays=Stats.normalize(state.plays,{days:state.days.length,wins:duels.wins,draws:duels.draws,losses:duels.losses})}
+    state.plays=Stats.normalize(state.plays,{days:state.days.length,wins:duels.wins,draws:duels.draws,losses:duels.losses});
     // Circuito de amigos (decisión 0038, circuito.js): welcome = entró invitado y cobró la bienvenida; n = amigos conectados
     // (lo dice el servidor); storm = ya recibió el cofre Tormenta de las 3 conexiones; current = días de corriente ya cargados.
     // Guía (decisión 0150, guia.js): los capítulos ya cobrados y si se tiene su cofre final. Con cuenta lo dice el servidor.
     state.guia=guideOf(state.guia);
     {const c=state.circuito&&typeof state.circuito==='object'?state.circuito:{};state.circuito={welcome:c.welcome===true,n:Number.isInteger(c.n)&&c.n>0?c.n:0,storm:c.storm===true,current:c.current&&typeof c.current==='object'?c.current:{}}}
+    worn=dressedIn();
   }
   hydrate(stored(KEY));
-  function store(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}}
-  function save(){state.savedAt=Date.now();store();schedule()}
+  // Cada pestaña es de un jugador (decisión 0155). Si otra cierra sesión, borra la cuenta o entra en otra, esta ya no escribe ni
+  // manda nada con lo suyo (app.js la recarga).
+  const PLAYER='casi-casi:anonymous-player',saved=()=>{try{return localStorage.getItem(PLAYER)}catch{return null}};
+  const mio=()=>typeof playerId==='function'?playerId():null;
+  const relevado=()=>{const now=saved();return !!now&&!!mio()&&now!==mio()};
+  if(saved())mio(); // El de esta pestaña queda fijado al cargar.
+  // El progreso, el enlace con la cuenta y las versiones comunes se escriben juntos: así lo guardado es siempre de una pestaña.
+  function store(){
+    if(relevado())return;
+    // Con el navegador lleno se sueltan antes las versiones. Si ni así cabe, tampoco se escribe el enlace: un saldo viejo con el
+    // último confirmado se tomaría, al recargar, por faradios gastados.
+    const put=(key,value)=>{for(const last of [false,true])try{if(last)localStorage.removeItem(BASES);localStorage.setItem(key,value);return true}catch{}return false};
+    if(!put(KEY,JSON.stringify(state)))return;
+    if(!link.owner)return; // Sin cuenta no se escribe el enlace: podría borrar el que acaba de guardar otra pestaña.
+    // Los premios que tiene apuntados otra pestaña se conservan, menos los que esta ya ha resuelto (cobrados).
+    const otra=stored(LINK);
+    if(otra?.owner===link.owner)for(const key of Object.keys(otra.claims||{}))if(!(key in (link.claims||{}))&&!cobrados.has(key)){
+      (link.claims??={})[key]=otra.claims[key];if(otra.retos?.[key])(link.retos??={})[key]=otra.retos[key];
+    }
+    put(LINK,JSON.stringify(link));
+    try{localStorage.setItem(BASES,JSON.stringify(versions))}catch{try{localStorage.removeItem(BASES)}catch{}}
+  }
+  // savedAt siempre avanza, aunque se corrija un reloj que iba adelantado: si no, la otra pestaña no vería este guardado (alDia).
+  function save(){const now=Date.now(),wears=dressedIn();state.savedAt=Math.max(now,(state.savedAt||0)+1);if(wears!==worn){worn=wears;state.lookAt=now}store();schedule()}
+  // Dos pestañas sin cuenta comparten lo guardado: si la otra ha guardado después, se parte de lo suyo en vez de pisarlo.
+  function alDia(){
+    if(linked||link.owner||relevado())return;
+    const now=stored(KEY);if(!now?.v||!(now.savedAt>(state.savedAt||0)))return;
+    const wore=JSON.stringify(state.look);hydrate(now);refresh(true);
+    if(JSON.stringify(state.look)!==wore)document.dispatchEvent(new CustomEvent('faraday:look'));
+  }
+  window.addEventListener?.('storage',({key})=>{if(key===KEY)alDia()});
 
   // Nivel: cada uno pide 100 XP más que el anterior (nivel 2 a los 100 XP, nivel 3 a los 300, nivel 4 a los 600…).
   const levelOf=xp=>Math.floor((1+Math.sqrt(1+xp/12.5))/2),levelStart=level=>50*level*(level-1);
@@ -161,13 +201,15 @@
   // Suma experiencia y faradios. Al subir de nivel hay premio (faradios y un cofre) y se desbloquean las piezas de ese nivel.
   // reason = de dónde salen los faradios, para el libro contable del servidor (decisión 0057).
   function reward({xp=0,coins:gained=0,reason='otros'}={}){
+    if(expired){xp=0;gained=0} // Con la sesión caducada no se suma ni se celebra nada: se cobra al volver a entrar.
     const before=levelOf(state.xp);state.xp+=xp;const after=levelOf(state.xp),chests=[];
     for(let level=before+1;level<=after;level++){const type=REWARD.levelChest(level);grant(type);chests.push(Chests.CHESTS[type].name)}
     const levelCoins=(after-before)*REWARD.levelCoins;
     // Con cuenta, el premio por nivel lo paga el servidor (decisión 0061).
-    move(underCap(gained,reason),reason);move(linked?0:levelCoins,'nivel');save();refresh();
+    const paid=underCap(gained,reason);move(paid,reason);move(linked?0:levelCoins,'nivel');save();refresh();
     const body=look().body,unlocked=after>before?Avatar.CATALOG.filter(item=>item.level>before&&item.level<=after&&(!item.for||item.for===body)):[];
-    return {levelUp:after>before,level:after,levelCoins,unlocked,chests};
+    if(after>before)document.dispatchEvent(new CustomEvent('faraday:nivel',{detail:{level:after}})); // La app de iOS vibra.
+    return {levelUp:after>before,level:after,levelCoins,unlocked,chests,paid}; // paid = lo que ha cabido bajo el tope del día
   }
   const levelNote=result=>result.levelUp?` · ¡Nivel ${result.level}! +${result.levelCoins} ≈ y cofre ${result.chests.join(' y ')}${result.unlocked.length?` · Nuevo: ${result.unlocked.map(item=>item.name).join(', ')}`:''}`:'';
   const missionNote=count=>count?` · ${count===1?'Misión lista':count+' misiones listas'} para recoger`:'';
@@ -213,7 +255,7 @@
   document.addEventListener('faraday:rango',({detail})=>{
     const from=RANK_IDS.indexOf(detail.before),to=RANK_IDS.indexOf(detail.best),body=look().body;
     const won=Avatar.CATALOG.filter(item=>item.rango&&RANK_IDS.indexOf(item.rango)>from&&RANK_IDS.indexOf(item.rango)<=to&&(!item.for||item.for===body));
-    if(booted&&won.length&&typeof showToast==='function')setTimeout(()=>showToast(`¡Rango ${rankName(detail.best)}! Pieza nueva en tu armario: ${won.map(item=>item.name).join(', ')}`),1500);
+    if(booted&&!detail.known&&won.length&&typeof showToast==='function')setTimeout(()=>showToast(`¡Rango ${rankName(detail.best)}! Pieza nueva en tu armario: ${won.map(item=>item.name).join(', ')}`),1500);
     if(booted)refresh();
   });
 
@@ -227,24 +269,36 @@
     const s=state.stats,factor=detail.factor;state.plays.answers++;
     if(factor<2)s.near++;if(factor>=1&&factor<1.01)s.exact=1;
     // Triplete: las tres respuestas de un mismo reto a menos de 2×.
-    if(state.trio.day!==detail.day)state.trio={day:detail.day,n:0,ok:0};
+    if(state.trio.day!==detail.day)state.trio={day:detail.day,on:madrid(),n:0,ok:0}; // on = cuándo se empezó.
     state.trio.n++;if(factor<2)state.trio.ok++;if(state.trio.n===3&&state.trio.ok===3)s.trio=1;
-    const prize=countCasi(detail),done=bump('answer',detail),result=reward({xp:REWARD.answerXp});
-    if(done||result.levelUp||prize)showToast((`+${REWARD.answerXp} XP`+prize+levelNote(result)+missionNote(done)));
+    // La página puede no haberse enterado aún del cambio de día: lo de ayer no cuenta para las misiones de hoy.
+    const prize=countCasi(detail),done=bump('answer',{...detail,today:detail.today&&detail.day===madrid()}),result=reward({xp:REWARD.answerXp});
+    if(!expired&&(done||result.levelUp||prize))showToast((`+${REWARD.answerXp} XP`+prize+levelNote(result)+missionNote(done)));
   });
-  document.addEventListener('faraday:day',({detail})=>{
-    const done=bump('day',detail);
-    if(state.days.includes(detail.day)){save();refresh();if(done)showToast(missionNote(done).slice(3));return}
+  document.addEventListener('faraday:day',({detail})=>countDay(detail));
+  // Un reto de hoy hecho sin cuenta y subido a la cuenta (community.js) cuenta en ella como jugado: día, racha, misión y
+  // premio, que el servidor paga una sola vez. Espera a que la cuenta esté enlazada.
+  let carried=null,carriedDone=false;
+  document.addEventListener('faraday:subido',({detail})=>{carried=detail;carriedDone=false;takeCarried()});
+  function takeCarried(){
+    if(!carried||carriedDone||!linked||link.owner!==carried.owner)return;carriedDone=true;
+    if(!state.days.includes(carried.day))countDay({day:carried.day,today:true,average:carried.average},true);
+  }
+  function countDay(detail,quiet=false){
+    // El reto es el de su fecha, no el de la hora en que se acaba: vale como reto del día si es el de hoy, o si se empezó
+    // antes del cambio de día y no han pasado 10 minutos (el margen del servidor).
+    const hoy=madrid(),reto=detail.day===hoy?detail.today:detail.day===shift(hoy,-1)&&Date.now()<window.cambioDeDia?.(detail.day).fin+600000&&(detail.today||state.trio.day===detail.day&&state.trio.on===detail.day);
+    const done=bump('day',{...detail,today:reto&&detail.day===hoy});
+    if(state.days.includes(detail.day)){save();refresh();if(done&&!expired)showToast(missionNote(done).slice(3));return}
     state.days.push(detail.day);const s=state.stats;
-    if(detail.average<1.5)s.round++;if(!detail.today)s.archive++;if(madrid()<'2027-01-01')s.pioneer=1;
+    if(detail.average<1.5)s.round++;if(!reto)s.archive++;if(madrid()<'2027-01-01')s.pioneer=1;
     let gained=REWARD.archiveCoins,xp=REWARD.archiveXp,extra='',storm='';
-    const full=charge(detail.today?REWARD.charge.today:REWARD.charge.archive);
-    if(detail.today){
-      const today=madrid();
-      if(state.streak.last!==today){
-        state.streak.count=state.streak.last===shift(today,-1)?state.streak.count+1:1;state.streak.last=today;s.streak=Math.max(s.streak,state.streak.count);
+    const carga=charge(reto?REWARD.charge.today:REWARD.charge.archive);
+    if(reto){
+      if(state.streak.last<detail.day){
+        state.streak.count=state.streak.last===shift(detail.day,-1)?state.streak.count+1:1;state.streak.last=detail.day;s.streak=Math.max(s.streak,state.streak.count);
         // Madrugador: el reto de hoy, entre las 5:00 y las 8:00 (hora de Madrid).
-        const hour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',hour:'2-digit',hourCycle:'h23'}).format(new Date()));if(hour>=5&&hour<8)s.early=1;
+        const hour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',hour:'2-digit',hourCycle:'h23'}).format(new Date()));if(detail.day===hoy&&hour>=5&&hour<8)s.early=1;
         // Hitos de racha (3, 7, 14, 30, 50, 100…): un cofre Imán, Tormenta o Faraday según el hito.
         const prize=Chests.streakChest(state.streak.count);
         if(prize){grant(prize);storm=` · ¡${state.streak.count} días: cofre ${Chests.CHESTS[prize].name}!`}
@@ -253,9 +307,19 @@
       gained=REWARD.todayCoins+accuracy+streak;xp=REWARD.todayXp;extra=state.streak.count>1?` · 🔥 ${state.streak.count} días seguidos`:'';
     }
     // Con cuenta, los faradios del reto los calcula y los paga el servidor (decisión 0058): aquí solo se piden.
-    const result=reward({xp,coins:linked?0:gained,reason:detail.today?'reto':'archivo'});if(linked)claim(detail.day);
-    showToast(`Reto completado: +${gained} ≈ · +${xp} XP${extra}${storm}${chargeNote(full)}${levelNote(result)}${missionNote(done)}`);
-  });
+    // cuenta = este teléfono tiene una, aunque la app se haya abierto sin red y aún no la haya podido leer.
+    const cuenta=linked||!!link.owner,sinRed=window.FaradayApp?.conectada===false||window.navigator?.onLine===false,espera=cuenta&&reto&&(sinRed||detail.day!==hoy);
+    const result=reward({xp,coins:cuenta?0:gained,reason:reto?'reto':'archivo'});
+    // Se anuncia lo que cabe; con cuenta, si el servidor paga otra cosa, contado() repite el aviso con su cifra.
+    const pay=cuenta?Math.max(0,Math.min(gained,cabeHoy())):result.paid,full=pay<gained;
+    const texto=(amount,full)=>`Reto completado: ${amount||!full?`+${amount} ≈ · `:''}+${xp} XP${extra}${storm}${chargeNote(carga)}${levelNote(result)}${missionNote(done)}${full?` · ${FULL}`:''}`;
+    if(cuenta){if(reto)link.retos={...link.retos,[detail.day]:espera||expired?'espera':'dicho'};if(!quiet&&!espera&&!expired)dicho[detail.day]={pay,full,texto};claim(detail.day)}
+    // Sin red o con el día recién cambiado no se promete nada: lo que se paga lo decide el servidor cuando le llegue.
+    if(quiet)return;
+    if(expired)showToast('Reto completado. Tu sesión ha caducado: entra otra vez para cobrar el premio.',6000);
+    else if(espera)showToast(!sinRed?'Reto completado. El día acaba de cambiar: ahora verás lo que paga tu cuenta.':`Reto completado. Sin conexión: recupérala ${detail.day===hoy?'antes de '+horaDe(detail.day):'ya mismo'} para que cuenten tu racha y el premio entero.`,6000);
+    else showToast(texto(pay,full),full?6000:3000);
+  }
   document.addEventListener('faraday:duel',({detail})=>{
     const s=state.stats;Stats.duel(state.plays,detail);
     if(!detail.bot&&!detail.abandoned){
@@ -275,16 +339,19 @@
 
   // Chapa de la portada: avatar, nivel, faradios y un punto si hay misiones por recoger o cofres por abrir.
   // sync = llega del servidor: si no ha cambiado nada de lo que se pinta, el perfil abierto no se rehace.
+  let rachaVista;
   function refresh(sync=false){
+    // app.js repinta las cifras del resumen abierto cuando la racha cambia.
+    if(rachaVista!==state.streak.count){rachaVista=state.streak.count;document.dispatchEvent(new CustomEvent('faraday:racha'))}
     checkMedals();
     wheelChanged();
     const boxes=chestTotal(),missions=pending(),level=info();
-    if(chip){chip.setAttribute('aria-label',`Tu perfil, nivel ${level.level}, ${state.coins} faradios`);const waiting=missions+boxes+state.medals.fresh.length;chip.innerHTML=`<span class="duel-avatar small">${Avatar.render(look(),{bust:true})}</span><span class="home-profile-text"><b>Nv. ${level.level}</b><span>${coins(state.coins)}</span></span>${waiting?`<i class="profile-dot" aria-label="${waiting} avisos: misiones por recoger, cofres por abrir o medallas nuevas">${waiting}</i>`:''}`}
+    if(chip){chip.setAttribute('aria-label',`Tu perfil, nivel ${level.level}, ${int(state.coins)} faradios`);const waiting=missions+boxes+state.medals.fresh.length;chip.innerHTML=`<span class="duel-avatar small">${Avatar.render(look(),{bust:true})}</span><span class="home-profile-text"><b>Nv. ${level.level}</b><span>${coins(state.coins)}</span></span>${waiting?`<i class="profile-dot" aria-label="${waiting} ${waiting===1?'aviso':'avisos'}: misiones por recoger, cofres por abrir o medallas nuevas">${waiting}</i>`:''}`}
     if(homeProgress){
       const remaining=int(level.need-level.done),next=int(level.level+1);
       const ready=missions===1?'1 misión lista':`${int(missions)} misiones listas`;
       homeProgressLevel.textContent=`Nivel ${int(level.level)}`;
-      homeProgressNote.textContent=missions?`${ready} · ${remaining} XP`:`${remaining} XP para subir`;
+      homeProgressNote.textContent=missions?ready:`${remaining} XP para subir`;
       homeProgressFill.style.width=`${level.ratio*100}%`;
       homeProgress.classList.toggle('has-missions',missions>0);
       homeProgress.setAttribute('aria-label',`Ver misiones. Nivel ${int(level.level)}. Para subir al nivel ${next} necesitas ${remaining} XP.${missions?` ${ready} para recoger.`:''}`);
@@ -305,7 +372,9 @@
   let tab='armario',slot='top',trying=null,show='todo',query='',grade='';
   // «Celebraciones» y «Emotes» son dos categorías más del armario, al final de la barra: viven en `slot`, no en `tab`. Las dos
   // enseñan los mismos gestos (piezas del hueco «emote») con las cartas, el buscador y los filtros de las demás.
-  const GESTURES=['celebraciones','emotes'],GESTURE_NAME={celebraciones:'Celebraciones',emotes:'Emotes'};
+  // La rueda de Emotes solo se usa en el Salón y en el Lobby: en la app de iOS, que no los tiene, tampoco está su categoría.
+  const sinRueda=window.FaradayApp?.salon===false;
+  const GESTURES=sinRueda?['celebraciones']:['celebraciones','emotes'],GESTURE_NAME={celebraciones:'Celebraciones',emotes:'Emotes'};
   // Celebraciones va en dos pasos: la lista de momentos (cueOpen vacío) y los gestos del momento abierto. celebrationMode = para qué
   // modo se elige; kind = el tipo de gesto que se enseña; cueScroll = por dónde iba la lista; lastCue = el último momento visto;
   // placing = el gesto que se trae de fuera para ponerlo en un momento; resetting = se ha pedido volver a los de siempre.
@@ -313,7 +382,7 @@
   let celebrationMode='all',cueOpen='',lastCue='clavada',cueScroll=0,kind='',placing='',resetting=false,wheelPick='',using=null;
   function leaveGestures(){cueOpen='';placing='';resetting=false;wheelPick='';using=null}
   // Quien pide la pestaña «celebraciones» (Ascensión, enlaces antiguos) o «emotes» llega a su categoría del armario.
-  const goto=which=>{if(GESTURES.includes(which)){tab='armario';slot=which}else tab=which};
+  const goto=which=>{if(sinRueda&&which==='emotes')which='celebraciones';if(GESTURES.includes(which)){tab='armario';slot=which}else tab=which};
   const emoteOf=id=>Celebrations.EMOTES.find(item=>item.id===id),kindName=id=>(Celebrations.KINDS.find(([key])=>key===id)||[])[1]||'';
   const actorOf=()=>main.querySelector('.profile-figure .avatar-view');
   const gestureSay=text=>{const note=main.querySelector('.gesture-status');if(note)note.textContent=text};
@@ -455,7 +524,7 @@
       return `<li><button type="button" data-wheel-pick="${item.id}" aria-pressed="${i===at}" aria-label="Puesto ${i+1}: ${item.name}"><span class="cue-photo">${gesturePhoto(item.id,current)}<i>${i+1}</i></span><span>${item.label}</span></button></li>`;
     }).join('');
     const move=(step,label,path)=>`<button type="button" data-wheel-move="${step}" aria-label="${label}"${ids[at+step]===undefined?' disabled':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg></button>`;
-    return `<section class="wheel" aria-labelledby="wheel-title"><h3 id="wheel-title">Tu rueda <small>${ids.length} de ${max}</small></h3><p>Los gestos que puedes hacer en el Salón, en este orden.</p><ol class="wheel-places">${places}</ol>
+    return `<section class="wheel" aria-labelledby="wheel-title"><h3 id="wheel-title">Tu rueda <small>${ids.length} de ${max}</small></h3><p>Los gestos que puedes hacer en el ${window.FaradayApp?.salon===false?'Lobby':'Salón'}, en este orden.</p><ol class="wheel-places">${places}</ol>
 <div class="wheel-bar">${picked?`<b>${picked.name}</b>${move(-1,'Mover antes','M14.5 6L8.5 12l6 6')}${move(1,'Mover después','M9.5 6l6 6-6 6')}<button type="button" data-emote-fav="${picked.id}">Quitar</button>`:`<p>Toca uno para moverlo o quitarlo. Con la estrella de cada carta añades ${ids.length<max?'más':'otros'}.</p>`}</div></section>`;
   }
   // Guarda la rueda y repinta lo justo: la propia rueda y las cartas que han cambiado de puesto.
@@ -489,6 +558,7 @@
   // Un gesto recién comprado queda en uso donde se estaba mirando. Devuelve lo que se le cuenta al jugador.
   function settle(item,{part,mode,cue}){
     if(part==='celebraciones'&&cue){setCue(mode,cue,item.id);return `Puesto en «${cueText(cue,mode).name}».`}
+    if(sinRueda){using=item;return 'Ya puedes ponerlo en Celebraciones.'}
     if(state.emotes.length&&wheelIds().length<Celebrations.WHEEL_MAX)state.emotes=Celebrations.favorites([...wheelIds(),item.id]);
     const at=wheelIds().indexOf(item.id);if(part!=='emotes')using=item;
     return at>=0?`Está en tu rueda, en el puesto ${at+1}.`:'Tu rueda está llena: quita uno para añadirlo.';
@@ -496,6 +566,7 @@
   // swapping = la misión que se está a punto de cambiar (pide confirmar); shield = la oferta de proteger la racha que
   // da el servidor a quien tiene cuenta ({days}); shieldTold = ya se avisó en esta visita.
   let swapping=null,shield=null,shieldTold=false;
+  let chestAsk=''; // El cofre que se está a punto de comprar: pide confirmar, como cambiar una misión.
   // Una misión se puede cambiar si no es la del reto de hoy, no está completada ni recogida y no salió ya de un cambio.
   const canSwap=(period,id)=>id!=='reto-hoy'&&!(period.swapped||[]).includes(id)&&!period.claimed.includes(id)&&(period.progress[id]||0)<MISSIONS[id].goal;
   // Si la racha se puede proteger: {days}. Ayer no se jugó, hoy todavía tampoco y la racha era de 3 días o más.
@@ -505,6 +576,8 @@
     return state.streak.count>=REWARD.shield.from&&state.streak.last===shift(madrid(),-2)?{days:state.streak.count}:null;
   }
   const shieldNote=days=>`Ayer no jugaste: tu racha de ${days} días está a punto de perderse. Puedes protegerla en tu perfil.`;
+  // Sin cuenta, el aviso sale de este navegador (con cuenta lo da el servidor, en applyServer).
+  const warnGuest=()=>{const offer=!linked&&!shieldTold&&shieldOffer();if(offer){shieldTold=true;showToast(shieldNote(offer.days))}};
   // Cada pieza se enseña sobre el muñeco por defecto, con el encuadre que mejor la muestra.
   const RARITY={especial:'Especial',rara:'Rara',epica:'Épica',legendaria:'Legendaria',nivel:'Exclusiva'},SLOT_NAME={...Object.fromEntries(Avatar.SLOTS),emote:'Gesto'};
   // Iconos de línea de cada parte del avatar, para las pestañas del probador.
@@ -540,7 +613,8 @@
   // Las piezas de un hueco: las del catálogo y, detrás, las versiones con acabado que se tengan (decisión 0072).
   function piecesOf(part,body){
     const extra=state.owned.map(key=>{const [itemSlot,id]=String(key).split(':');return itemSlot===part&&id&&id.includes('--')?Avatar.find(itemSlot,id):null}).filter(item=>item&&(!item.for||item.for===body));
-    return [...Avatar.pieces(part,body),...extra];
+    // En la app de iOS no se puede contratar la suscripción: sus piezas solo se ven si ya se tienen.
+    return [...Avatar.pieces(part,body).filter(item=>!item.plus||window.FaradayApp?.plus!==false||owns(item)),...extra];
   }
   // worn = se marca como puesta; badge = lo que dice abajo en vez de «Tuya». Los gestos los hace el avatar del jugador, con su ropa.
   const {wear}=Avatar;
@@ -548,16 +622,16 @@
   const isWorn=(item,current)=>current[item.slot]===item.id&&(item.slot==='costume'||!current.costume)&&!(current.outfit&&['top','bottom','shoes'].includes(item.slot));
   function tile(item,current,{worn=isWorn(item,current),badge=''}={}){
     const own=owns(item),rarity=Avatar.rarity(item);
-    const gate=own||item.edition?'':item.plus?'Suscripción':item.level?`Nivel ${item.level}`:item.casi?`${item.casi} «Casi casi»`:item.rango?`Rango ${rankName(item.rango)}`:item.medalla?Medals.label(item.medalla):item.circuito?(item.circuito==='bienvenida'?'Invitados':item.circuito===1?'1 amigo':item.circuito+' amigos'):'';
+    const gate=own||item.edition?'':item.plus?window.FaradayApp?.plus===false?'':'Suscripción':item.level?`Nivel ${item.level}`:item.casi?`${item.casi} «Casi casi»`:item.rango?`Rango ${rankName(item.rango)}`:item.medalla?Medals.label(item.medalla):item.circuito?(item.circuito==='bienvenida'?'Invitados':item.circuito===1?'1 amigo':item.circuito+' amigos'):'';
     const status=worn||badge?`<span class="tile-state on">${badge||'Puesto'}</span>`:own?`<span class="tile-state">${item.edition?`N.º ${serialOf(item)} de ${item.edition.total}`:item.slot==='emote'?'Tuyo':'Tuya'}</span>`:item.edition?`<span class="tile-state price">${coins(item.edition.price)}</span>`:gate?`<span class="tile-state lock">${LOCK}${gate}</span>`:`<span class="tile-state price">${coins(item.price)}</span>`;
-    return `<button type="button" class="profile-tile${worn?' is-on':''}${trying===item?' is-trying':''}${own?'':' is-locked'}${gate?' is-gated':''}" data-item="${item.slot}:${item.id}" data-rarity="${rarity}"${item.finish?` data-finish="${item.finish}"`:''} aria-pressed="${worn}"><span class="tile-art">${Avatar.render(item.slot==='emote'?current:Avatar.preview(item,current.body),Avatar.framing(item))}</span>${item.finish?`<span class="tile-rarity">${Avatar.FINISHES[item.finish].label}</span>`:RARITY[rarity]?`<span class="tile-rarity">${RARITY[rarity]}</span>`:''}${item.edition?'<span class="tile-trade">De colección</span>':''}${worn?'<span class="tile-badge" aria-hidden="true">✓</span>':''}<span class="tile-name">${item.name}</span>${status}</button>`;
+    return `<button type="button" class="profile-tile${worn?' is-on':''}${trying===item?' is-trying':''}${own?'':' is-locked'}${gate?' is-gated':''}" data-item="${item.slot}:${item.id}" data-rarity="${rarity}"${item.finish?` data-finish="${item.finish}"`:''} aria-pressed="${worn}"><span class="tile-art">${Avatar.render(item.slot==='emote'?current:Avatar.preview(item,current.body),Avatar.framing(item))}</span>${item.finish?`<span class="tile-rarity">${Avatar.FINISHES[item.finish].label}</span>`:RARITY[rarity]?`<span class="tile-rarity">${item.edition?'De colección':RARITY[rarity]}</span>`:''}${worn?'<span class="tile-badge" aria-hidden="true">✓</span>':''}<span class="tile-name">${item.name}</span>${status}</button>`;
   }
   // Lo que se dice de una edición de colección al probarla, y el botón de compra si se puede (decisión 0067).
   // editionInfo = {edición: {left}} que da el servidor al abrir el perfil.
   let editionInfo={};
   function editionTry(item,missing){
     const edition=item.edition,left=editionInfo[edition.id]?.left;
-    const note=`<p class="profile-try-note">Edición de colección n.º ${edition.n}: ${int(edition.total)} unidades numeradas, una por cuenta.${Number.isInteger(left)?(left>0?` Quedan ${int(left)}.`:' Está agotada.'):''} Se puede comprar y vender en el mercado.</p><button type="button" class="game-secondary" data-open-market="${edition.id}">Ver en el mercado</button>`;
+    const note=`<p class="profile-try-note">Edición n.º ${edition.n}: ${left===0?`agotadas las ${int(edition.total)} unidades. Búscala`:`${left>0?`quedan ${int(left)} de ${int(edition.total)}`:`${int(edition.total)} unidades numeradas`}, una por cuenta. Se puede vender`} en el mercado.</p><button type="button" class="game-secondary" data-open-market="${edition.id}">Ver en el mercado</button>`;
     if(!linked)return note+'<p class="profile-try-note">Se compra con cuenta: entra para conseguir la tuya.</p>';
     if(left===0)return note;
     if(levelOf(state.xp)<edition.level)return note+`<p class="profile-try-note">Se compra desde el nivel ${edition.level}.</p>`;
@@ -620,7 +694,17 @@ ${tools}
   }
   function missionRow(period,id){
     const mission=MISSIONS[id],progress=Math.min(mission.goal,period.progress[id]||0),done=progress>=mission.goal,claimed=period.claimed.includes(id);
-    return `<li class="mission${claimed?' is-claimed':done?' is-done':''}"><div><p>${mission.text}</p><div class="mission-bar"><i style="--m:${progress/mission.goal}"></i></div><small>${progress} / ${mission.goal}</small></div>${claimed?'<span class="mission-check" aria-label="Recogida">✓</span>':done?`<button type="button" class="game-primary" data-claim="${id}">Recoger +${mission.coins} ${COIN}</button>`:`<span class="mission-side"><span class="mission-prize">+${coins(mission.coins)}</span>${window.Pase?.pp?.(period===state.missions.day?'day':'week')||''}${canSwap(period,id)?`<button type="button" class="mission-swap" data-swap="${id}">${swapping===id?`Confirmar · ${REWARD.swap} ≈`:'Cambiar'}</button>`:''}</span>`}</li>`;
+    return `<li class="mission${claimed?' is-claimed':done?' is-done':''}" data-mission="${id}"><div><p>${mission.text}</p><div class="mission-bar"><i style="--m:${progress/mission.goal}"></i></div><small>${progress} / ${mission.goal}</small></div>${claimed?'<span class="mission-check" aria-label="Recogida">✓</span>':done?`<button type="button" class="game-primary" aria-label="Recoger${Math.min(mission.coins,cabeHoy())?` ${Math.min(mission.coins,cabeHoy())} faradios`:''}: ${mission.text}" data-claim="${id}">Recoger${Math.min(mission.coins,cabeHoy())?` +${Math.min(mission.coins,cabeHoy())} ${COIN}`:''}</button>`:`<span class="mission-side"><span class="mission-prize">+${coins(mission.coins)}</span>${window.Pase?.pp?.(period===state.missions.day?'day':'week')||''}${canSwap(period,id)?`<button type="button" class="mission-swap" data-swap="${id}" aria-label="${swapping===id?`Confirmar el cambio por ${REWARD.swap} faradios`:'Cambiar'}: ${mission.text}">${swapping===id?`Confirmar · ${REWARD.swap} ≈`:'Cambiar'}</button>`:''}</span>`}</li>`;
+  }
+  // Al recoger, el botón desaparece: el foco pasa a la siguiente misión por recoger o, si no queda ninguna, al título «Hoy».
+  function focusMission(id){
+    const row=main.querySelector(`[data-mission="${id}"]`),ready=[...main.querySelectorAll('[data-claim]')];
+    (ready.find(one=>row&&row.compareDocumentPosition(one)&Node.DOCUMENT_POSITION_FOLLOWING)||ready[0]||main.querySelector('#mission-today'))?.focus({preventScroll:true});
+  }
+  // Con el tope de hoy lleno, o casi, se dice antes de recoger.
+  function capNote(day,week){
+    const cabe=cabeHoy();if(!cabe)return `<p class="mission-chest">${FULL}: las misiones dan solo experiencia.${new Date(madrid()+'T12:00:00Z').getUTCDay()?' Las de la semana puedes recogerlas otro día.':''}</p>`;
+    return [day,week].some(period=>period.ids.some(id=>!period.claimed.includes(id)&&(period.progress[id]||0)>=MISSIONS[id].goal&&MISSIONS[id].coins>cabe))?`<p class="mission-chest">Hoy solo te caben ${monedas(cabe)} más.</p>`:'';
   }
   // Abre un cofre. El sorteo se hace y se guarda aquí, antes de la animación: cerrar o recargar no cambia lo que ha tocado.
   const dice=()=>{try{return crypto.getRandomValues(new Uint32Array(1))[0]/2**32}catch{return Math.random()}};
@@ -662,16 +746,21 @@ ${tools}
     // Se guarda antes de la animación y se repinta con ella ya en pantalla. Al cerrar, el repintado espera un instante:
     // si se encadena «Abrir otro», las medallas se anuncian cuando se cierre el último.
     save();
-    ChestOpen.play(type,rewards,{more:chestTotal(),onClose:()=>setTimeout(refresh),
+    ChestOpen.play(type,rewards,{more:chestTotal(),onClose:()=>setTimeout(()=>{refresh();focusChest(type)}),
       onEquip:key=>{const [itemSlot,id]=key.split(':');if(uses.has(key))uses.get(key).apply();else state.look=wear(look(),itemSlot,id);save()},
       onMore:()=>openChest(state.chests[type]?type:Chests.TYPES.find(other=>state.chests[other]))});
     refresh();
+  }
+  // Al cerrar un cofre, el botón con el que se abrió o se compró puede haberse ido: el foco vuelve a ese cofre o a la pestaña.
+  function focusChest(type){
+    const active=document.activeElement;if(ChestOpen.open||shell.hidden||active&&active!==document.body&&!active.closest('.chest-stage'))return;
+    [`[data-open-chest="${type}"]`,`[data-buy-chest="${type}"]:not(:disabled)`,'[data-tab="cofres"]'].map(one=>main.querySelector(one)).find(Boolean)?.focus({preventScroll:true});
   }
   // Cómo se usa de un toque un gesto que toca en un cofre: va a la rueda si no está y cabe; si no, al final de un duelo que le pega.
   // taken = sitios de la rueda que ya se han ofrecido a otros gestos del mismo cofre.
   function useOf(item,taken){
     const ids=wheelIds();
-    if(!ids.includes(item.id)&&ids.length+taken<Celebrations.WHEEL_MAX)return {wheel:true,place:'rueda:'+item.id,label:'Añadir a mi rueda',done:'En tu rueda ✓',apply(){if(!wheelIds().includes(item.id))state.emotes=Celebrations.favorites([...wheelIds(),item.id])}};
+    if(!sinRueda&&!ids.includes(item.id)&&ids.length+taken<Celebrations.WHEEL_MAX)return {wheel:true,place:'rueda:'+item.id,label:'Añadir a mi rueda',done:'En tu rueda ✓',apply(){if(!wheelIds().includes(item.id))state.emotes=Celebrations.favorites([...wheelIds(),item.id])}};
     const cue={decepcion:'defeat',neutro:'draw'}[item.kind]||'victory',{name}=cueText(cue,'all');
     return {wheel:false,place:'momento:'+cue,label:`Usar en «${name}»`,done:`En «${name}» ✓`,apply(){setCue('all',cue,item.id)}};
   }
@@ -696,7 +785,7 @@ ${tools}
     const left=Math.max(0,Chests.BUY_CAP-bought()),percent=chance=>(chance*100).toLocaleString('es-ES',{maximumFractionDigits:1})+' %',lower=kind=>Chests.LABEL[kind].toLowerCase();
     const card=type=>{
       const chest=Chests.CHESTS[type],have=state.chests[type],sureKinds=Object.keys(chest.sure||{}),complete=sureKinds.length>0&&!sureKinds.some(lacks);
-      return `<li class="chest-item${have?' has':''}">${have?`<i class="profile-dot chest-count" aria-label="Tienes ${have}">${have}</i>`:''}${ChestOpen.art(type)}<h4>${chest.name}</h4><p>${Chests.count(type)} premios${chest.sure?`<br>1 ${lower(sureKinds[0])}${sureKinds.length>1?' o mejor':' segura'}`:chest.perk?`<br>${chest.perk}`:''}</p>${have?`<button type="button" class="game-primary" data-open-chest="${type}">Abrir</button>`:''}<button type="button" class="chest-buy" data-buy-chest="${type}"${state.coins<chest.price||!left||complete?' disabled':''} aria-label="${complete?`Cofre ${chest.name}: ya tienes todas las piezas que garantiza`:`Comprar cofre ${chest.name} por ${chest.price} faradios`}">${complete?'Ya lo tienes todo':`${int(chest.price)} ${COIN}`}</button></li>`;
+      return `<li class="chest-item${have?' has':''}">${have?`<i class="profile-dot chest-count" aria-label="Tienes ${have}">${have}</i>`:''}${ChestOpen.art(type)}<h4>${chest.name}</h4><p>${Chests.count(type)} premios${chest.sure?`<br>1 ${lower(sureKinds[0])}${sureKinds.length>1?' o mejor':' segura'}`:chest.perk?`<br>${chest.perk}`:''}</p>${have?`<button type="button" class="game-primary" data-open-chest="${type}">Abrir</button>`:''}<button type="button" class="chest-buy${chestAsk===type?' is-asking':''}" data-buy-chest="${type}"${state.coins<chest.price||!left||complete?' disabled':''} aria-label="${complete?`Cofre ${chest.name}: ya tienes todas las piezas que garantiza`:`Comprar cofre ${chest.name} por ${int(chest.price)} faradios${chestAsk===type?': confirmar':''}`}">${complete?'Ya lo tienes todo':`${chestAsk===type?'<span class="buy-ask">Confirmar</span>':''}${int(chest.price)} ${COIN}`}</button></li>`;
     };
     // Las probabilidades van en dos tablas de tres cofres, como las filas de arriba: así caben también en el móvil.
     const odds=types=>`<table><thead><tr><th scope="col">Cada premio</th>${types.map(type=>`<th scope="col">${Chests.CHESTS[type].name}</th>`).join('')}</tr></thead><tbody>${['faradios',...Chests.RARITIES].map(kind=>`<tr data-glow="${kind}"><td><i class="odds-dot" aria-hidden="true"></i>${Chests.LABEL[kind]}</td>${types.map(type=>`<td>${percent(Chests.CHESTS[type].odds[kind])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
@@ -715,10 +804,11 @@ ${tools}
   // Lo que se puede fundir: piezas compradas o de cofre que se tienen y no se llevan puestas (ni en el otro cuerpo). De los gestos,
   // los que no salen en ningún momento ni se han puesto en la rueda.
   function meltable(){
-    const worn=new Set();
-    for(const one of [look(),...Object.values(state.closet||{})])for(const [part,id] of Object.entries(one||{}))if(id)worn.add(part+':'+id);
+    // closet guarda también el último look del cuerpo de ahora, que ya no cuenta: para este vale lo que lleva puesto.
+    const worn=new Set(),now=look();
+    for(const one of [now,...Object.entries(state.closet||{}).filter(([body])=>body!==now.body).map(([,one])=>one)])for(const [part,id] of Object.entries(one||{}))if(id)worn.add(part+':'+id);
     for(const id of [...Object.keys(Celebrations.used(mine())),...state.emotes])worn.add('emote:'+id);
-    return byGrade(Avatar.CATALOG.filter(item=>sold(item)&&state.owned.includes(keyOf(item))&&!worn.has(keyOf(item))));
+    return byGrade(Avatar.CATALOG.filter(item=>sold(item)&&state.owned.includes(keyOf(item))&&!worn.has(keyOf(item))&&!fixed.includes(keyOf(item))));
   }
   // La rareza que saldría de fundir las elegidas, si son las justas, de la misma rareza y queda alguna pieza por conseguir.
   function smeltInto(chosen){
@@ -735,21 +825,23 @@ ${tools}
       return `<button type="button" class="profile-tile${on?' is-trying':''}" data-melt="${keyOf(item)}" data-rarity="${rarity}" aria-pressed="${on}"><span class="tile-art">${Avatar.render(item.slot==='emote'?look():Avatar.preview(item,item.for||body),Avatar.framing(item))}</span>${RARITY[rarity]?`<span class="tile-rarity">${RARITY[rarity]}</span>`:''}${on?'<span class="tile-badge" aria-hidden="true">✓</span>':''}<span class="tile-name">${item.name}</span><span class="tile-state price">+${coins(recycleValue(item))}</span></button>`};
     const smeltLabel=melting==='fundir'?`Confirmar: fundir ${REWARD.foundry.need}`:into?(into.pool.length?`Fundir ${REWARD.foundry.need} → 1 ${GRADE_NAME[into.next].toLowerCase()}`:`Ya tienes todas las de rareza ${GRADE_NAME[into.next].toLowerCase()}`):`Fundir: elige ${REWARD.foundry.need} de la misma rareza`;
     return `<div class="foundry-head"><button type="button" class="duel-link" data-foundry>← Volver a los cofres</button><h3 class="mission-title">Fundición <small>${chosen.length} ${chosen.length===1?'elegida':'elegidas'}</small></h3>
-<p class="foundry-note">Elige piezas que no lleves puestas y gestos que no uses. <b>Reciclar</b> devuelve el ${Math.round(REWARD.foundry.back*100)} % de su precio. <b>Fundir</b> ${REWARD.foundry.need} de la misma rareza da una pieza al azar de la rareza siguiente que no tengas. Las piezas elegidas se pierden; pueden volver a salir en cofres.</p></div>
+<p class="foundry-note">Elige piezas que no lleves puestas y gestos que no uses. <b>Reciclar</b> devuelve el ${Math.round(REWARD.foundry.back*100)}\u00a0% de su precio. <b>Fundir</b> ${REWARD.foundry.need} de la misma rareza da una pieza al azar de la rareza siguiente que no tengas. Las piezas elegidas se pierden; pueden volver a salir en cofres.${fixed.length?` ${fixed.length===1?'Hay una pieza que trajiste':`Hay ${fixed.length} piezas que trajiste`} de jugar sin cuenta: ${fixed.length===1?'se queda contigo y no se funde':'se quedan contigo y no se funden'}.`:''}</p></div>
 <div class="profile-items">${list.length?list.map(card).join(''):'<p class="wardrobe-empty">No tienes piezas para fundir: valen las compradas o de cofre que no lleves puestas y los gestos que no uses.</p>'}</div>
 <div class="foundry-bar"><button type="button" class="game-secondary" data-recycle${chosen.length?'':' disabled'}>${melting==='reciclar'?`Confirmar: reciclar ${chosen.length}`:chosen.length?`Reciclar · +${int(back)} ${COIN}`:'Reciclar'}</button><button type="button" class="game-primary" data-smelt${into&&into.pool.length?'':' disabled'}>${smeltLabel}</button></div>`;
   }
   // Quita del armario las piezas fundidas.
+  // fixed = las que trajo de jugar sin cuenta y no cabían por precio (decisión 0154): son suyas, pero no se funden.
+  let fixed=[];
   function lose(keys){state.owned=state.owned.filter(key=>!keys.includes(key));melt=[]}
   // La entrada al mercado desde el armario (decisiones 0073 y 0074; la pantalla está en dist/market.js).
-  const marketDoor=()=>'<div class="foundry-door market-door"><p><b>Mercado</b><small>Compra, vende e intercambia las piezas «De colección».</small></p><button type="button" class="game-secondary" data-open-market>Abrir</button></div>';
+  const marketDoor=()=>'<div class="foundry-door market-door"><p><b>Mercado</b><small>Compra, vende e intercambia las piezas «De colección».</small></p><button type="button" class="game-secondary" data-open-market><span class="door-wide">Abrir</span><span class="door-low">Mercado</span></button></div>';
   // Pestaña Medallas: resumen, la ficha de la elegida, las medallas con su nivel y avance, y las insignias.
   let picked='';
   const dateText=day=>new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Madrid'}).format(new Date(day+'T12:00:00Z'));
   function medalTile(def,stats){
     const p=Medals.progress(def,stats),id=Medals.idOf(def,Math.max(1,p.level)),isMedal=def.kind==='medalla',isNew=state.medals.fresh.some(fresh=>Medals.parse(fresh).def===def);
     const status=p.complete?`<small>${isMedal?'Completada':'Conseguida'}</small>`:`<div class="mission-bar"><i style="--m:${p.ratio}"></i></div><small>${int(Math.min(p.value,p.goal))} / ${int(p.goal)}${p.unit?' '+p.unit:''}</small>`;
-    return `<button type="button" class="medal-tile${p.level?' is-got':''}${picked===def.id?' is-picked':''}" data-medal="${def.id}" aria-pressed="${picked===def.id}">${isNew?'<span class="medal-new">Nueva</span>':''}${Medals.art(id,{locked:!p.level,extra:isNew?'is-new':''})}<b>${def.name}</b>${isMedal?`<span class="medal-tier">${p.level?Medals.tierName(p.level):'Sin conseguir'}</span><span class="medal-pips" aria-hidden="true">${def.goals.map((_,i)=>`<i class="${i<p.level?'on':''}"></i>`).join('')}</span>`:''}${isMedal||def.goals[0]>1||p.complete?status:''}</button>`;
+    return `<button type="button" class="medal-tile${p.level?' is-got':''}${picked===def.id?' is-picked':''}" data-medal="${def.id}" aria-pressed="${picked===def.id}">${isNew?'<span class="medal-new">Nueva</span>':''}${Medals.art(id,{locked:!p.level,extra:isNew?'is-new':''})}<b>${def.name}</b>${isMedal?`<span class="medal-tier">${p.level?Medals.tierName(p.level):'Sin conseguir'}</span><span class="medal-pips" aria-hidden="true">${def.goals.map((_,i)=>`<i class="${i<p.level?'on':''}"></i>`).join('')}</span>`:''}${isMedal||def.goals[0]>1||p.complete?status:'<small>Sin conseguir</small>'}</button>`;
   }
   function medalDetail(def,stats){
     const p=Medals.progress(def,stats),isMedal=def.kind==='medalla',id=Medals.idOf(def,Math.max(1,p.level)),got=state.medals.got[Medals.idOf(def,p.level)],shown=featured()[0]===id;
@@ -774,6 +866,7 @@ ${chosen?medalDetail(chosen,stats):''}
   const planOffer=()=>({plus,pending:!planKnown&&!!link.owner,linked,enabled:!!billing?.enabled,price:planPrice(),
     prices:billing?.prices||(billing?.price?{month:billing.price}:{}),managed:!!billing?.managed,until:plusUntil});
   function planCard(){
+    if(window.FaradayApp?.plus===false)return '';
     const price=planPrice();
     const until=plus&&plusUntil?`<small>Activo hasta el ${dateText(madrid(new Date(plusUntil)))}</small>`:'';
     const action=!linked?'<button type="button" class="game-primary" data-plan-login>Entrar y descubrir Plus →</button>':billing?.managed?'<button type="button" class="game-primary" data-manage-plan>Gestionar mi suscripción</button>':!plus&&billing?.enabled?`<button type="button" class="game-primary" data-subscribe>Activar Plus${price?` · ${escapeHtml(price)}`:''} →</button>`:'';
@@ -785,13 +878,14 @@ ${chosen?medalDetail(chosen,stats):''}
       <li><b>Retos extra sin anuncios</b><span>Sigue practicando después de la edición diaria.</span></li>
       <li><b>Duelos ilimitados</b><span>Que las ganas de revancha pongan el límite.</span></li>
       <li><b>Pase Plus</b><span>La pista Plus del pase de temporada, con misiones e hitos propios.</span></li>
-      <li><b>Hazlo más tuyo</b><span>Piezas de suscriptor y anuncios sin tope en el mercado.</span></li></ul>
+      <li><b>Hazlo más tuyo</b><span>Piezas de suscriptor y ventas sin tope en el mercado.</span></li></ul>
       ${action}${plus?'':'<button type="button" class="profile-plan-more" data-open-plus="perfil">Ver planes: mensual o anual</button>'}<p class="profile-plan-note">${note}</p>${until}
       <p class="profile-plan-fair">Los premios se ganan jugando. El mismo mérito y las mismas recompensas para todos.</p>
     </section>`;
   }
   // Entrada común para las ofertas de todas las modalidades. Cada juego puede suspender su pantalla.
   function openPlan({mode='general'}={}){
+    if(window.FaradayApp?.plus===false)return;
     if(!document.dispatchEvent(new CustomEvent('faraday:before-plan',{detail:{mode},cancelable:true})))return;
     // La página de Plus a pantalla completa (decisión 0138). Si no ha cargado, el recuadro del perfil.
     if(window.PlusPage){window.PlusPage.open({mode});return}
@@ -824,8 +918,9 @@ ${chosen?medalDetail(chosen,stats):''}
 <label class="duel-name-field profile-name-field"><span>Tu apodo</span><input id="profile-name" type="text" maxlength="16" autocomplete="nickname" placeholder="Cómo te verán los demás" value="${escapeHtml(nickname())}"></label>
 <p class="profile-account-note">Es el nombre con el que sales en los duelos, las ligas y las preguntas de la comunidad.</p>
 <h3 class="mission-title">Tu cuenta</h3>
-${account?`<p class="profile-account-note">Sesión iniciada con <b>${escapeHtml(account.email||account.name||'tu cuenta')}</b>. Tu progreso se guarda en tu cuenta.</p><button type="button" class="game-secondary profile-logout" data-auth-logout>Cerrar sesión</button>`
-:`<p class="profile-account-note">Juegas sin cuenta: tu progreso solo está en este navegador.</p><button type="button" class="game-primary" data-plan-login>Entrar o crear cuenta</button>`}</div>`;
+${expired?`<p class="profile-account-note"><b>Tu sesión ha caducado.</b> Entra otra vez para guardar y cobrar lo que juegues. Si sales, este ${window.FaradayApp?'iPhone':'navegador'} empieza de cero.</p><button type="button" class="game-primary" data-plan-login>Entrar otra vez</button><button type="button" class="duel-link profile-erase" data-auth-logout>Salir de la cuenta</button>`
+:account?`<p class="profile-account-note">Sesión iniciada con <b>${escapeHtml(account.email||account.name||'tu cuenta')}</b>. Tu progreso se guarda en tu cuenta.</p><button type="button" class="game-secondary profile-logout" data-auth-logout>Cerrar sesión</button><button type="button" class="duel-link profile-erase" data-auth-borrar>Borrar mi cuenta</button>`
+:`<p class="profile-account-note">Juegas sin cuenta: tu progreso solo está en este ${window.FaradayApp?'iPhone':'navegador'}.</p><button type="button" class="game-primary" data-plan-login>Entrar o crear cuenta</button>`}</div>`;
   }
   // Estadísticas (decisión 0113): las cifras de cada juego. El dibujo y las cuentas están en stats.js.
   const statsTab=()=>{const m=medalStats();return Stats.render(state.plays,{days:m.days,casi:m.casi,near:m.near,round:m.round,streak:m.streak,duelStreak:m.duelStreak})};
@@ -841,6 +936,24 @@ ${account?`<p class="profile-account-note">Sesión iniciada con <b>${escapeHtml(
     try{localStorage.setItem(NICK,JSON.stringify({...profile,name}))}catch{}
     document.dispatchEvent(new CustomEvent('faraday:apodo',{detail:{name}}));showToast('Apodo guardado.');
   }
+  // El apodo y el historial de duelos viajan con la cuenta dentro del progreso (decisión 0154), pero aquí siguen en las claves
+  // de duel.js: estas dos los cambian por los de la cuenta y avisan a quien los enseña.
+  const DUELS='casi-casi:duelo:progreso',autoName=name=>!name||/^Jugador \d{3}$/.test(name);
+  function rename(name){
+    try{localStorage.setItem(NICK,JSON.stringify({...stored(NICK),name}))}catch{}
+    document.dispatchEvent(new CustomEvent('faraday:apodo',{detail:{name,account:true}}));
+  }
+  function duelRecord(record){
+    try{if(record)localStorage.setItem(DUELS,JSON.stringify(record));else localStorage.removeItem(DUELS)}catch{}
+    document.dispatchEvent(new CustomEvent('faraday:historial'));
+  }
+  const duelsIn=record=>(record?.wins||0)+(record?.draws||0)+(record?.losses||0);
+  // El historial de una cuenta que aún no lo ha subido sale de sus estadísticas.
+  function recordOf({plays,stats}){
+    const all=key=>['duel','ranked','duel3'].reduce((sum,mode)=>sum+(plays?.[mode]?.[key]||0),0),wins=all('won'),draws=all('draw'),losses=all('lost');
+    return wins+draws+losses?{wins,draws,losses,streak:stats?.run||0,best:stats?.duelStreak||0}:null;
+  }
+  document.addEventListener('faraday:apodo',({detail})=>{const input=$('#profile-name');if(input)input.value=detail.name;if(linked&&!detail.account)save()});
   // Pase de batalla (decisión 0133, pase.js): su cabecera y sus vistas van encima de las misiones de siempre.
   const paseWrap=list=>{const pase=window.Pase;if(!pase)return list;return pase.header()+pase.tabs()+(!pase.showing()||pase.sub()==='misiones'?list+pase.plusMissions():pase.body())};
   // light = primera apertura por el armario: la ficha y las pestañas se pintan ya, y las cartas en el fotograma
@@ -849,10 +962,11 @@ ${account?`<p class="profile-account-note">Sesión iniciada con <b>${escapeHtml(
   // El recuadro bajo el avatar: la pieza que se prueba, con lo que falta para tenerla, o el gesto propio al que se le busca sitio.
   let buying=''; // La pieza que el servidor está cobrando: hasta que conteste no se puede volver a pedir.
   function tryBox(){
+    if(using&&sinRueda)return `<div class="profile-try is-mine"><p><b>${using.name}</b> es tuyo.</p><button type="button" class="game-primary" data-place>Usarlo en una celebración</button><button type="button" class="duel-link" data-cancel>Cerrar</button></div>`;
     if(using){const on=wheelIds().includes(using.id);return `<div class="profile-try is-mine"><p><b>${using.name}</b> es tuyo${on?' y está en tu rueda.':'. ¿Dónde lo usas?'}</p><button type="button" class="game-primary" data-place>En una celebración</button><button type="button" class="game-secondary" data-emote-fav="${using.id}">${on?'Quitar de la rueda':'En mi rueda'}</button><button type="button" class="duel-link" data-cancel>Cerrar</button></div>`}
     if(!trying)return '';
     const missing=(trying.edition?trying.edition.price:trying.price)-state.coins;
-    return `<div class="profile-try"><p><span class="try-word">Probando </span><b>${trying.name}</b></p>${trying.slot==='emote'&&!GESTURES.includes(slot)?'<p class="profile-try-note">Vale para Celebraciones y para tu rueda.</p>':trying.slot==='outfit'?`<p class="profile-try-note">Va en lugar de la ropa, el pantalón y las zapatillas.</p>`:''}${trying.plus?'<p class="profile-try-note">Pieza de suscriptor: se puede llevar mientras la suscripción esté activa. Todavía no se puede contratar.</p>':trying.level?`<p class="profile-try-note">Se desbloquea gratis al llegar al nivel ${trying.level}.</p>`:trying.casi?`<p class="profile-try-note">Exclusiva: se desbloquea gratis al conseguir ${trying.casi} «Casi casi» (respuestas a menos de 1,1×). Llevas ${int(state.casi.n)}.</p>`:trying.rango?`<p class="profile-try-note">Exclusiva de las clasificatorias: se desbloquea al llegar al rango ${rankName(trying.rango)}. Ni se compra ni sale en cofres, y no se pierde si luego bajas de rango.</p>`:trying.medalla?`<p class="profile-try-note">Exclusiva: se desbloquea con «${Medals.label(trying.medalla)}». ${medalText(trying.medalla)} Ni se compra ni sale en cofres.</p>`:trying.circuito?`<p class="profile-try-note">Exclusiva del Circuito de amigos: ${trying.circuito==='bienvenida'?'para quien entra invitado por un amigo y juega su primer reto.':`se desbloquea cuando ${trying.circuito===1?'un amigo que invites juegue':trying.circuito+' amigos que invites jueguen'} 3 retos del día. Llevas ${int(state.circuito.n)}.`}</p><button type="button" class="game-secondary" data-open-circuit>Invitar amigos</button>`:trying.edition?editionTry(trying,missing):`<button type="button" class="game-primary" data-buy${missing>0||buying===keyOf(trying)?' disabled':''}>${buying===keyOf(trying)?'Comprando…':missing>0?`Te faltan ${int(missing)} ${COIN}`:`Comprar · ${int(trying.price)} ${COIN}`}</button>`}<button type="button" class="duel-link" data-cancel>Quitar</button></div>`;
+    return `<div class="profile-try"><p><span class="try-word">Probando </span><b>${trying.name}</b></p>${trying.slot==='emote'&&!GESTURES.includes(slot)?`<p class="profile-try-note">Vale para ${sinRueda?'tus celebraciones':'Celebraciones y para tu rueda'}.</p>`:trying.slot==='outfit'?`<p class="profile-try-note">Va en lugar de la ropa, el pantalón y las zapatillas.</p>`:''}${trying.plus?'<p class="profile-try-note">Pieza de suscriptor: se puede llevar mientras la suscripción esté activa.'+(window.FaradayApp?.plus===false?'':' Todavía no se puede contratar.')+'</p>':trying.level?`<p class="profile-try-note">Se desbloquea gratis al llegar al nivel ${trying.level}.</p>`:trying.casi?`<p class="profile-try-note">Exclusiva: se desbloquea gratis al conseguir ${trying.casi} «Casi casi» (respuestas a menos de 1,1×). Llevas ${int(state.casi.n)}.</p>`:trying.rango?`<p class="profile-try-note">Exclusiva de las clasificatorias: se desbloquea al llegar al rango ${rankName(trying.rango)}. Ni se compra ni sale en cofres, y no se pierde si luego bajas de rango.</p>`:trying.medalla?`<p class="profile-try-note">Exclusiva: se desbloquea con «${Medals.label(trying.medalla)}». ${medalText(trying.medalla)} Ni se compra ni sale en cofres.</p>`:trying.circuito?`<p class="profile-try-note">Exclusiva del Circuito de amigos: ${trying.circuito==='bienvenida'?'si un amigo te invita y juegas tu primer reto.':`se desbloquea cuando ${trying.circuito===1?'un amigo que invites juegue':trying.circuito+' amigos que invites jueguen'} 3 retos del día. Llevas ${int(state.circuito.n)}.`}</p><button type="button" class="game-secondary" data-open-circuit>Invitar amigos</button>`:trying.edition?editionTry(trying,missing):`<button type="button" class="game-primary" data-buy${missing>0||buying===keyOf(trying)?' disabled':''}>${buying===keyOf(trying)?'Comprando…':missing>0?`Te faltan ${int(missing)} ${COIN}`:`Comprar · ${int(trying.price)} ${COIN}`}</button>`}<button type="button" class="duel-link" data-cancel>Quitar</button></div>`;
   }
   function paintTry(){
     const card=main.querySelector('.profile-card');card.querySelector('.profile-try')?.remove();
@@ -864,7 +978,7 @@ ${account?`<p class="profile-account-note">Sesión iniciada con <b>${escapeHtml(
     const current=look(),preview=trying?wear(current,trying.slot,trying.id):current,level=info(),[day,week]=periods(),waiting=pending()+(window.Pase?.todo?.()||0);
     $('#profile-coins').innerHTML=coins(coinShow??state.coins);
     const side=tab==='perfil'?profileTab():tab==='stats'?statsTab():tab==='medallas'?medalTab():tab==='cofres'?(foundry?foundryTab():chestTab()+foundryDoor()):tab==='armario'?(light?'':wardrobe(current))
-      :paseWrap(`<h3 class="mission-title">Hoy <small>cambian a medianoche</small></h3><ul class="mission-list">${day.ids.map(id=>missionRow(day,id)).join('')}</ul><p class="mission-chest${day.chest?' is-open':''}">${day.chest?`Las tres de hoy, recogidas: +${REWARD.daySet} ≈ ✓`:`Recoge las tres de hoy y llévate ${REWARD.daySet} ≈ más`}</p><h3 class="mission-title">Esta semana <small>cambian el lunes</small></h3><ul class="mission-list">${week.ids.map(id=>missionRow(week,id)).join('')}</ul><p class="mission-chest${week.chest?' is-open':''}">${week.chest?'Cofre Rayo de la semana conseguido ✓':'Recoge las tres de la semana y llévate un cofre Rayo'}</p>`);
+      :paseWrap(`${capNote(day,week)}<h3 class="mission-title" id="mission-today" tabindex="-1" style="outline:none">Hoy <small>cambian a ${window.cambioDeDia?.().hora??'medianoche'}</small></h3><ul class="mission-list">${day.ids.map(id=>missionRow(day,id)).join('')}</ul><p class="mission-chest${day.chest?' is-open':''}">${day.chest?`Las tres de hoy, recogidas${cabeHoy()?`: +${monedas(REWARD.daySet)}`:''} ✓`:cabeHoy()?`Recoge las tres de hoy y llévate ${monedas(Math.min(REWARD.daySet,cabeHoy()))} más`:'Recoge las tres de hoy'}</p><h3 class="mission-title">Esta semana <small>cambian ${window.cambioDeSemana?.()??'el lunes'}</small></h3><ul class="mission-list">${week.ids.map(id=>missionRow(week,id)).join('')}</ul><p class="mission-chest${week.chest?' is-open':''}">${week.chest?'Cofre Rayo de la semana conseguido ✓':'Recoge las tres de la semana y llévate un cofre Rayo'}</p>`);
     // En el armario, el avatar se queda a la vista mientras se mira el catálogo (en el móvil, fijo arriba como un probador).
     const slotsScroll=main.querySelector('.wardrobe-slots')?.scrollLeft||0,paseScroll=main.querySelector('.pase-track')?.scrollLeft,cardScroll=main.querySelector('.profile-card')?.scrollTop;
     // Un control del armario (buscador, filtro, estrella…) conserva el foco aunque el perfil se redibuje entero, por
@@ -916,6 +1030,16 @@ ${tryBox()}
     if(!force&&box.top>=bar&&box.bottom<=innerHeight)return;
     layout.scrollTo({top:layout.scrollTop+box.top-bar-8,behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'instant'});
   });
+  // Otra categoría empieza por sus primeras cartas: si se había bajado, la barra de categorías vuelve justo a su sitio fijo.
+  function listTop(){
+    const box=main.querySelector('.wardrobe'),bar=main.querySelector('.wardrobe-slots');if(!box||!bar)return;
+    const past=layout.getBoundingClientRect().top+parseFloat(getComputedStyle(bar).top)-box.getBoundingClientRect().top;if(past>0)layout.scrollTop-=past;
+  }
+  // Al probar o quitar una pieza en un móvil bajo cambia el alto del probador: la lista que se estaba mirando no se mueve.
+  function steady(change){
+    const top=()=>main.querySelector('.wardrobe')?.getBoundingClientRect().top||0,was=top();change();
+    if(layout.scrollTop>0)layout.scrollTop+=top()-was;
+  }
   // En el móvil la ficha ocupa más de una pantalla: al pedir una pestaña se baja hasta ella. El armario empieza arriba,
   // con el probador y las pestañas a la vista.
   function revealTab(){
@@ -950,7 +1074,7 @@ ${tryBox()}
     if(fresh&&tab==='medallas')celebrateFresh();
   }
   function close(){
-    opened++;shell.hidden=true;trying=null;
+    opened++;shell.hidden=true;trying=null;chestAsk='';
     if($('#game-shell').hidden&&$('#duel-shell').hidden)document.body.classList.remove('modal-open');
     document.dispatchEvent(new CustomEvent('faraday:look'));
     restoreFocus();
@@ -998,6 +1122,9 @@ ${tryBox()}
   });
   shell.addEventListener('click',event=>{
     const target=event.target.closest('button');if(!target)return;
+    // Con cuenta pero sin haberla podido leer (la app se abrió sin red), aquí no se cobra ni se entrega nada: lo lleva el
+    // servidor, y al enlazar se perdían la pieza y los faradios que había costado.
+    if(!linked&&link.owner&&(target.hasAttribute('data-buy')||['openChest','buyChest','recycle','smelt','swap','shield','claim'].some(key=>key in target.dataset))){showToast('Aún no hemos podido leer tu cuenta. Revisa tu conexión e inténtalo de nuevo.');reintentar();return}
     // Celebraciones: abrir un momento (o ponerle el gesto que se trae), volver, elegir y restablecer, que pide confirmar.
     if(target.dataset.cueOpen){resetting=false;if(placing)placeCue(target.dataset.cueOpen);else openCue(target.dataset.cueOpen);return}
     if('cueBack' in target.dataset){closeCue();return}
@@ -1019,14 +1146,14 @@ ${tryBox()}
     }
     if(target.dataset.emoteFav){
       const id=target.dataset.emoteFav,had=wheelIds().includes(id);if(!toggleWheel(id))return;
-      if(using){using=null;draw();showToast(had?`«${emoteOf(id).name}» ya no está en tu rueda.`:`«${emoteOf(id).name}», en tu rueda. Hazlo en el Salón.`)}
+      if(using){using=null;draw();showToast(had?`«${emoteOf(id).name}» ya no está en tu rueda.`:`«${emoteOf(id).name}», en tu rueda. Hazlo en el ${window.FaradayApp?.salon===false?'Lobby':'Salón'}.`)}
       return;
     }
     // Al redibujar, el botón pulsado desaparece: con teclado, el foco sigue en la pestaña o en la medalla elegida.
-    if(target.dataset.tab){const held=document.activeElement===target;goto(target.dataset.tab);trying=null;leaveGestures();swapping=null;foundry=false;melt=[];melting='';picked=target.dataset.showMedal||'';draw();revealTab();if(held)refocus(`.profile-tabs [data-tab="${tab}"],.profile-edit[data-tab="${tab}"]`);if(picked)reveal('.medal-detail',{smooth:true});if(tab==='medallas')celebrateFresh();if(tab==='perfil')reveal('.profile-account',{smooth:true});return}
+    if(target.dataset.tab){const held=document.activeElement===target;goto(target.dataset.tab);trying=null;leaveGestures();swapping=null;chestAsk='';foundry=false;melt=[];melting='';picked=target.dataset.showMedal||'';draw();revealTab();if(held)refocus(`.profile-tabs [data-tab="${tab}"],.profile-edit[data-tab="${tab}"]`);if(picked)reveal('.medal-detail',{smooth:true});if(tab==='medallas')celebrateFresh();if(tab==='perfil')reveal('.profile-account',{smooth:true});return}
     if(target.dataset.medal){const held=document.activeElement===target,id=target.dataset.medal;picked=picked===id?'':id;draw();if(held)refocus(`.medal-tile[data-medal="${id}"]`);reveal('.medal-detail',{smooth:true});return}
     if(target.dataset.pin){state.medals.pin=target.dataset.pin;save();draw();document.dispatchEvent(new CustomEvent('faraday:look'));showToast('Destacada: la verán tus rivales en los duelos y tu grupo en las ligas.');return}
-    if(target.dataset.slot){slot=target.dataset.slot;trying=null;leaveGestures();draw();return}
+    if(target.dataset.slot){slot=target.dataset.slot;trying=null;leaveGestures();listTop();draw();return}
     if(target.dataset.show){show=target.dataset.show;redrawResults();refocus(`[data-show="${show}"]`);return}
     // «Bailar»: un baile al azar de los de la decisión 0053; el nombre sale en el botón.
     // Quien aún no tiene ningún baile ve el de siempre.
@@ -1042,44 +1169,51 @@ ${tryBox()}
       if(itemSlot==='emote'){tapGesture(item);return}
       using=null;
       main.querySelector('.profile-card').scrollTop=0; // Para ver la pieza puesta.
-      if(owns(item)){state.look=wear(look(),itemSlot,id);trying=null;save();refresh()}else{trying=trying===item?null:item;draw()}
+      steady(()=>{if(owns(item)){state.look=wear(look(),itemSlot,id);trying=null;save();refresh()}else{trying=trying===item?null:item;draw()}});
       return;
     }
     if(target.hasAttribute('data-cancel')){
       const gone=trying||using;trying=null;using=null;
-      if(GESTURES.includes(slot)){markTrying();paintTry();actNow();if(gone)refocus(`[data-item="${gone.slot}:${gone.id}"]`)}else draw();
+      if(GESTURES.includes(slot)){markTrying();paintTry();actNow();if(gone)refocus(`[data-item="${gone.slot}:${gone.id}"]`)}else steady(draw);
       return;
     }
     if(target.hasAttribute('data-buy-edition')&&trying?.edition&&linked){
       const item=trying,edition=item.edition;if(target.disabled)return;target.disabled=true;
-      serverAsk('comprar-edicion',{edition:edition.id},'No se pudo comprar la edición. Inténtalo otra vez.','No se puede comprar esta edición ahora mismo.').then(data=>{
-        target.disabled=false;if(!data){syncEditions();return}
+      serverAsk('comprar-edicion',{edition:edition.id},'No se pudo comprar la edición. Inténtalo otra vez.','No se puede comprar esta edición ahora mismo.',()=>state.editions[edition.id]?{already:true}:null).then(data=>{
+        target.disabled=false;if(!data)return;
+        if(data.already){state.look=wear(look(),item.slot,item.id);if(trying===item)trying=null;showToast(`Ya era tuya: ${item.name}.`);save();refresh();return}
         state.editions={...state.editions,[edition.id]:data.serial};state.look=wear(look(),item.slot,item.id);if(trying===item)trying=null;
-        showToast(`${item.name}: ¡tuya! N.º ${data.serial} de ${data.total}`);save();refresh();serverCoins(data.coins);syncEditions();
+        showToast(`${item.name}: ¡tuya! N.º ${data.serial} de ${data.total}`);save();refresh();serverCoins(data.coins);refocus(`[data-item="${keyOf(item)}"]`);syncEditions();
       });
       return;
     }
     if(target.hasAttribute('data-buy')&&trying&&state.coins>=trying.price){
       const item=trying,key=keyOf(item),from={part:slot,mode:celebrationMode,cue:cueOpen};
-      const own=()=>{
+      const own=ya=>{
         if(!state.owned.includes(key))state.owned.push(key);state.look=wear(look(),item.slot,item.id);if(trying===item)trying=null;
-        showToast(`¡Conseguido! ${item.name}.${item.slot==='emote'?' '+settle(item,from):''}`);save();refresh();
-        if(item.slot==='emote'){act(item.id);refocus(`[data-item="emote:${item.id}"]`)}
+        showToast(`${ya?'Ya era tuya:':'¡Conseguido!'} ${item.name}.${item.slot==='emote'?' '+settle(item,from):''}`);save();refresh();
+        // El botón de comprar se ha ido: el foco pasa a la carta de lo comprado.
+        if(item.slot==='emote')act(item.id);refocus(`[data-item="${key}"]`);
       };
       if(!linked){move(-item.price,'tienda');own();return}
       // Con cuenta, la compra la cobra el servidor al precio de su catálogo y apunta la pieza (decisión 0062).
       if(target.disabled||buying)return;buying=key;target.disabled=true;target.textContent='Comprando…';
-      serverAsk('comprar',{item:key},'No se pudo comprar. Inténtalo otra vez.','Un momento: comprobando tu compra…').then(async data=>{
+      // repetida: el 409 llega tras repetirse sola esta misma compra (se perdió la respuesta), así que es una compra hecha.
+      serverAsk('comprar',{item:key},'No se pudo comprar. Inténtalo otra vez.','Un momento: comprobando tu compra…',repetida=>state.owned.includes(key)?{already:!repetida}:null).then(async data=>{
         // Si la respuesta se perdió, puede que ya esté cobrada: lo dice el inventario de la cuenta. El saldo llega con el guardado.
-        if(!data)await syncItems();
-        buying='';if(data||state.owned.includes(key))own();else paintTry();
+        if(!data){await syncItems();await balance()}
+        buying='';if(data||state.owned.includes(key))own(data?.already);else paintTry();
         if(data)serverCoins(data.coins);
       });return;
     }
     if(target.dataset.openChest){openChest(target.dataset.openChest);return}
-    if(target.dataset.buyChest){buyChest(target.dataset.buyChest);return}
+    if(target.dataset.buyChest){
+      const type=target.dataset.buyChest;
+      if(chestAsk!==type){const held=document.activeElement===target;chestAsk=type;draw();if(held)refocus(`[data-buy-chest="${type}"]`);return}
+      chestAsk='';draw();buyChest(type);return;
+    }
     // Fundición (decisión 0071): abrir y cerrar, elegir piezas, y reciclar o fundir (el primer toque pide confirmar).
-    if('foundry' in target.dataset){foundry=!foundry;melt=[];melting='';draw();reveal(foundry?'.foundry-head':'.foundry-door');return}
+    if('foundry' in target.dataset){foundry=!foundry;chestAsk='';melt=[];melting='';draw();reveal(foundry?'.foundry-head':'.foundry-door');return}
     if(target.dataset.melt){
       const key=target.dataset.melt;melting='';
       if(melt.includes(key))melt=melt.filter(one=>one!==key);else if(melt.length<REWARD.foundry.max)melt.push(key);
@@ -1115,9 +1249,12 @@ ${tryBox()}
       swapping=null;
       const period=periods().find(p=>p.ids.includes(id));if(!period||!canSwap(period,id)){draw();return}
       const apply=(to,progress=0)=>{
+        const period=periods().find(p=>p.ids.includes(id));if(!period)return draw(); // Puede haber llegado lo de otro dispositivo.
         if(!MISSIONS[to]||!period.ids.includes(id))return draw();
         period.ids[period.ids.indexOf(id)]=to;period.swapped=[...(period.swapped||[]),to];period.out=[...(period.out||[]),id];
         delete period.progress[id];period.progress[to]=progress;save();draw();showToast(`Misión nueva: ${MISSIONS[to].text}`);
+        // El foco pasa a la misión nueva, que así se lee.
+        const row=main.querySelector(`[data-mission="${to}"]`);if(row){row.tabIndex=-1;row.style.outline='none';row.focus({preventScroll:true})}
       };
       if(!linked){
         const pool=(period===state.missions.day?DAILY:WEEKLY).filter(other=>!period.ids.includes(other)&&!(period.out||[]).includes(other));
@@ -1133,6 +1270,7 @@ ${tryBox()}
     // Proteger la racha (decisión 0069): ayer cuenta como jugado y la racha sigue. Con cuenta lo cobra el servidor.
     // Suscripción (decisión 0077): el servidor da la dirección de la página de pago de Stripe, o la de su portal, y se va a ella.
     if('planLogin' in target.dataset){window.Auth?.open();return}
+    if('authBorrar' in target.dataset){window.Auth?.erase();return}
     if('authLogout' in target.dataset){if(!target.disabled){target.disabled=true;window.Auth?.logout().finally(()=>{target.disabled=false})}return}
     if('subscribe' in target.dataset||'managePlan' in target.dataset){
       if(target.disabled)return;target.disabled=true;
@@ -1147,24 +1285,34 @@ ${tryBox()}
       return;
     }
     if(target.dataset.claim){
-      const id=target.dataset.claim;
+      const id=target.dataset.claim,now=periods().find(p=>p.ids.includes(id));
+      // La hoja puede ser de antes de medianoche: esa misión ya no está, y no es que le falte algo.
+      if(!now||(now.progress[id]||0)<MISSIONS[id].goal){refresh();showToast(id.startsWith('sem-')?'Esa misión era de la semana pasada.':'Esa misión era de ayer. Ya tienes las de hoy.');return}
       // De dónde salen las monedas: el botón, tal como está ahora (al recoger se redibuja y desaparece).
       const origin=target.getBoundingClientRect(),before=state.coins;
-      const take=()=>{
+      const take=data=>{
       const period=periods().find(p=>p.ids.includes(id));
       if(!period||period.claimed.includes(id)||(period.progress[id]||0)<MISSIONS[id].goal)return;
       period.claimed.push(id);state.stats.missions++;let gained=MISSIONS[id].coins,won='';
       // Las tres del día dan faradios (decisión 0066); las tres de la semana, un cofre Rayo, que se abre en el momento.
       if(!period.chest&&period.ids.every(mission=>period.claimed.includes(mission))){period.chest=true;if(period===state.missions.day)gained+=REWARD.daySet;else{won='rayo';state.stats.weekSet=1;grant(won)}}
-      const result=reward({xp:REWARD.missionXp,coins:linked?0:gained,reason:'misiones'});showToast(`+${gained} ≈ · +${REWARD.missionXp} XP${won?` · ¡Cofre ${Chests.CHESTS[won].name}!`:''}${levelNote(result)}`);
+      capped(data);
+      // Lo pagado de verdad: lo dice el servidor o, sin cuenta, lo que ha cabido.
+      const result=reward({xp:REWARD.missionXp,coins:linked?0:gained,reason:'misiones'}),paid=data?(data.amount||0)+(data.bonus||0):result.paid,full=data?!!data.capped:paid<gained;
+      showToast(`${paid?`+${paid} ≈ · `:''}+${REWARD.missionXp} XP${won?` · ¡Cofre ${Chests.CHESTS[won].name}!`:''}${levelNote(result)}${full?` · ${FULL}`:''}`,full?6000:3000);
       if(!linked)flyCoins(origin,before);
+      focusMission(id);
       if(won&&!linked){tab='cofres';draw();openChest(won)}
       };
       // Con cuenta, la misión la comprueba y la paga el servidor (decisión 0061); aquí se marca y se da el cofre.
       if(!linked)take();
-      else if(!target.disabled){target.disabled=true;serverAsk('mision',{id},'No se pudo recoger la misión. Inténtalo otra vez.','El servidor todavía no da esa misión por completada. Prueba en unos segundos.').then(data=>{
+      else if(!target.disabled){target.disabled=true;
+        // Un 409 también es «ya está recogida» (en otro dispositivo): lo dice el estado de la cuenta.
+        const collected=()=>periods().find(p=>p.ids.includes(id))?.claimed.includes(id)?{already:true}:null;
+        serverAsk('mision',{id},'No se pudo recoger la misión. Inténtalo otra vez.','El servidor todavía no da esa misión por completada. Prueba en unos segundos.',collected).then(data=>{
         target.disabled=false;if(!data)return;
-        take();serverCoins(data.coins);flyCoins(origin,before);window.Pase?.load(true);
+        if(data.already){save();refresh();draw();focusMission(id);showToast('Esa misión ya estaba recogida.');return}
+        take(data);serverCoins(data.coins);flyCoins(origin,before);window.Pase?.load(true);
         // Si con esta se completan las tres, el servidor da el cofre: se trae y se abre.
         syncServer().then(()=>{if(data.chest){tab='cofres';draw();openChest(data.chest)}});
       })}
@@ -1173,17 +1321,22 @@ ${tryBox()}
   $('#profile-close').addEventListener('click',close);
   document.querySelectorAll('[data-open-profile]').forEach(button=>button.addEventListener('click',()=>open(undefined,undefined,{tap:true})));
   document.addEventListener('click',event=>{const button=event.target.closest('[data-open-profile-inline]');if(button)open(button.dataset.openProfileInline||undefined,undefined,{tap:true})});
-  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!shell.hidden&&!document.querySelector('.medal-stage')){event.stopImmediatePropagation();close()}},true);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh(true)});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!shell.hidden&&!document.querySelector('.medal-stage,.pase-reveal,.plus-page:not([hidden]),dialog[open]')){event.stopImmediatePropagation();close()}},true);
+  // Al volver a la app se pide el estado (la oferta de proteger la racha, cofres…): pudo pasar mucho tiempo dormida.
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(linked&&timer)push();return}
+    if(relevado()){location.reload();return} // Estaba dormida cuando la otra pestaña cambió de jugador y no le llegó el aviso.
+    alDia();refresh(true);pull().then(()=>{reintentar();if(!expired&&Date.now()-askedAt>60000)syncServer()})}); // pull ya suele pedirlo.
+  // Día nuevo con la app viva (lo avisa community.js): misiones del día, portada, hoja abierta y racha en peligro.
+  document.addEventListener('faraday:dia',({detail}={})=>{if(!detail?.repetido)shieldTold=false;shield=null;swapping=null;refresh();if(linked)syncServer();else warnGuest()});
 
   // Premios del Circuito (circuito.js): el servidor ya los ha marcado como cobrados; aquí solo se entregan.
   // Devuelve el texto del aviso y el cofre que conviene abrir. connections = amigos conectados según el servidor.
   // server = lo que ya ha repartido el servidor a quien tiene cuenta (saldo, cofres y batería): aquí solo se avisa.
   function circuitPrizes(prizes,connections,server=null){
-    const notes=[];let open=null;
+    const notes=[],had=JSON.stringify(state.circuito);let open=null;
     for(const prize of prizes){
       if(prize.kind==='bienvenida'){state.circuito.welcome=true;gift(prize.chest);open=prize.chest;notes.push(`¡Bienvenida al Circuito! Cofre Rayo y ${look().body==='mujer'?'gorro':'gorra'} Enchufe`)}
-      if(prize.kind==='conexion-invitado'){if(!server)move(prize.coins,'referidos');notes.push(`Ya estás conectado: +${prize.coins} ≈`)}
+      if(prize.kind==='conexion-invitado'){if(!server)move(prize.coins,'referidos');notes.push(`Conexión hecha: +${prize.coins} ≈`)}
       if(prize.kind==='conexion'){if(prize.chest){gift(prize.chest);open??=prize.chest;notes.push('Amigo conectado: ¡cofre Rayo!')}else if(prize.coins){if(!server)move(prize.coins,'referidos');notes.push(`Amigo conectado: +${prize.coins} ≈`)}}
     }
     const before=state.circuito.n;if(Number.isInteger(connections)&&connections>before)state.circuito.n=connections;
@@ -1191,21 +1344,22 @@ ${tryBox()}
     if(unlocked.length)notes.push(`Nuevo: ${unlocked.map(item=>item.name).join(', ')}`);
     // Escalón de 3 amigos: un cofre Tormenta, una sola vez.
     if(state.circuito.n>=3&&!state.circuito.storm){state.circuito.storm=true;gift('tormenta');notes.push('¡3 amigos conectados: cofre Tormenta!')}
-    save();refresh();
+    // Abrir la app no es un cambio: solo se guarda si hay algo nuevo.
+    if(prizes.length||had!==JSON.stringify(state.circuito))save();refresh();
     if(server){applyServer(server,true);serverCoins(server.coins)}
     return {text:notes.join(' · '),open};
   }
-  // Corriente compartida: batería extra por cada día que jugasteis los dos (una vez por amigo y día).
-  function circuitCurrent(list,amount){
-    let full=0;const names=[];
+  // Corriente compartida: batería extra por cada día que jugasteis los dos (una vez por amigo y día, y max amigos al día).
+  function circuitCurrent(list,amount,max=5){
+    let full=0;const names=[],had=JSON.stringify(state.circuito);
     for(const link of list||[])for(const day of link.days||[]){
       const key=link.id+':'+day;
-      if(state.circuito.current[key])continue;
+      if(state.circuito.current[key]||Object.keys(state.circuito.current).filter(one=>one.endsWith(day)).length>=max)continue;
       state.circuito.current[key]=true;full+=charge(amount);names.push(link.name);
     }
     // Solo se recuerdan los días que el servidor aún puede enseñar (los últimos 7): los anteriores ya no vuelven.
     const oldest=shift(madrid(),-8);for(const key of Object.keys(state.circuito.current))if(key.slice(-10)<oldest)delete state.circuito.current[key];
-    save();refresh();
+    if(had!==JSON.stringify(state.circuito))save();refresh();
     return names.length?`⚡ Corriente con ${[...new Set(names)].join(' y ')}: +${amount*names.length} de batería${chargeNote(full)}`:'';
   }
   // Progreso en la cuenta (decisión 0052). Con sesión iniciada, el progreso también se guarda en el servidor
@@ -1214,7 +1368,7 @@ ${tryBox()}
   // las preguntas de la comunidad y poner un tope diario a lo que se gana.
   const LINK='casi-casi:progreso:cuenta';
   let link=stored(LINK)||{},linked=false,timer=0,sending=false,again=false;
-  const keepLink=()=>{try{localStorage.setItem(LINK,JSON.stringify(link))}catch{}};
+  const keepLink=()=>store();
   // Todo cambio de saldo pasa por aquí. Con cuenta, se apunta el motivo (link.moves) para que el servidor lo anote en su
   // libro contable (decisión 0057); el desglose viaja con el siguiente guardado.
   function move(amount,reason){
@@ -1222,28 +1376,166 @@ ${tryBox()}
     if(linked){link.moves??={};link.moves[reason]=(link.moves[reason]||0)+amount;if(!link.moves[reason])delete link.moves[reason];keepLink()}
   }
   async function cloud(action,extra={}){
-    const response=await fetch('/api/progreso',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({action,...extra}),signal:AbortSignal.timeout(10000)});
-    if(!response.ok)throw Object.assign(Error('progreso '+response.status),{status:response.status});
-    return await response.json();
+    if(relevado())throw Error('otro jugador');
+    const quien=mio(),response=await fetch('/api/progreso',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({action,...extra}),signal:AbortSignal.timeout(10000)});
+    const data=response.ok?await response.json():await response.json().catch(()=>({}));
+    // Se ha salido o entrado mientras viajaba: lo que contesta (saldo, cofres, misiones) es del jugador anterior y no se apunta.
+    if(mio()!==quien||relevado())throw Object.assign(Error('otro jugador'),{status:409,code:'jugador'});
+    if(!response.ok){if(response.status===401)expire();throw Object.assign(Error('progreso '+response.status),{status:response.status,code:data.code,data})}
+    return data;
   }
+  // Sesión caducada (401 con la cuenta enlazada, o cerrada sin que la cierre el jugador): no se vacía ni se cobra nada. Lo
+  // pendiente (link.claims, link.moves) espera a que la misma cuenta vuelva a entrar. Se dice y se invita a entrar, fuera
+  // de las rondas (now = ya se puede: el jugador acaba de pedir algo o ha terminado el reto).
+  // Antes de invitar se pregunta una vez si la cuenta sigue existiendo (community.js): si se borró desde otro dispositivo, se
+  // vacía el navegador y no hay a qué entrar. asking = se espera esa respuesta; sure = ya se sabe que solo ha caducado.
+  let expired=false,lostTimer=0,asking=false,sure=false;
+  const LOST='Tu sesión ha caducado. Entra otra vez.';
+  function expire(){
+    if(expired||!linked||stored(LINK)?.owner!==link.owner)return;
+    expired=true;document.dispatchEvent(new CustomEvent('faraday:sesion'));tellExpired();
+  }
+  function tellExpired(now){
+    clearTimeout(lostTimer);if(!expired)return;
+    // Ascensión, Traza y Archivo Vivo se juegan en su propio diálogo.
+    const free=['#game-shell','#duel-shell'].every(id=>$(id)?.hidden!==false)&&!document.querySelector('dialog[open]:not(#auth-dialog)');
+    if(!window.Auth||now!==true&&!free)lostTimer=setTimeout(tellExpired,1000);
+    else if(!sure&&typeof syncPlayer==='function'){asking=true;syncPlayer()} // Sigue en detach (caducada) o en attach.
+    else window.Auth.open();
+  }
+  function revive(){asking=sure=false;if(expired){expired=false;document.dispatchEvent(new CustomEvent('faraday:sesion'))}}
   function schedule(){if(!linked)return;clearTimeout(timer);timer=setTimeout(push,1500)}
+  // Varios dispositivos (decisión 0155). Cada guardado pone una versión (link.rev) y el servidor rechaza el que se hizo sobre una
+  // anterior. BASES guarda lo que había en cada versión que pudo quedar en el servidor: con esa copia común se sabe qué ha
+  // cambiado cada dispositivo, y se suma en vez de pisarse. Sin ella (la primera vez), se queda lo mayor de cada lado.
+  // Cada pestaña junta con su propia copia (versions, en memoria); la guardada solo sirve para arrancar.
+  const BASES=KEY+':versiones';
+  let versions=stored(BASES)||{};
+  const bases=()=>versions,keepBases=all=>{versions=JSON.parse(JSON.stringify(all));store()};
+  const sorted=value=>JSON.stringify(value,(_,one)=>one&&typeof one==='object'&&!Array.isArray(one)?Object.fromEntries(Object.keys(one).sort().map(key=>[key,one[key]])):one);
+  // Lo que lleva el servidor por su cuenta (saldo, experiencia, cofres, piezas) no es un cambio que haya que guardar.
+  const SERVER=['coins','savedAt','xp','chests','charge','owned','editions','guia'];
+  const own=saved=>sorted({...Object.fromEntries(Object.entries(saved||{}).filter(([key])=>!SERVER.includes(key))),look:Avatar.normalize(saved?.look)}),same=(a,b)=>own(a)===own(b);
+  const ADDED=['near','round','archive','wins','chests','missions','leagueWins'];
+  function join(base,mine,theirs){
+    // La ropa se compara completa: el primer guardado de una cuenta va sin `body` y los siguientes, con él.
+    [base,mine,theirs]=[base,mine,theirs].map(one=>one?.look?{...one,look:Avatar.normalize(one.look)}:one);
+    const late=(mine.savedAt||0)>=(theirs.savedAt||0),eq=(a,b)=>sorted(a)===sorted(b),num=n=>Number.isFinite(n)?n:0,all=(a,b)=>[...new Set([...(a||[]),...(b||[])])];
+    const pick=(b,m,t,mine=late)=>t===undefined?m:m===undefined?t:base&&eq(m,b)?t:base&&eq(t,b)?m:mine?m:t;
+    const max=(b,m,t)=>Math.max(num(m),num(t)),sum=(b,m,t)=>base?Math.max(num(m),num(t),num(m)+num(t)-num(b)):max(b,m,t);
+    const each=(b,m,t,how)=>Object.fromEntries(all(Object.keys(t||{}),Object.keys(m||{})).map(key=>[key,how(b?.[key],m?.[key],t?.[key],key)]));
+    // En la ropa manda quien se cambió más tarde, no quien guardó más tarde (lookAt); sin las dos horas, como el resto.
+    const dressed=mine.lookAt&&theirs.lookAt?mine.lookAt>=theirs.lookAt:late;
+    const out=each(base,mine,theirs,(b,m,t,key)=>pick(b,m,t,key==='look'||key==='closet'?dressed:late));
+    if(mine.lookAt||theirs.lookAt)out.lookAt=max(0,mine.lookAt,theirs.lookAt);
+    // Las piezas son del inventario del servidor: al juntar no se elige una lista, se suman, y después se le pide (syncItems).
+    // Las que estaban en la versión común y aquí ya no están se han vendido o fundido: no vuelven con lo del otro.
+    const gone=(had,has,key)=>!!had?.[key]&&!has?.[key],set=list=>Object.fromEntries((list||[]).map(key=>[key,1])),had=set(base?.owned),has=set(mine.owned);
+    out.owned=all(theirs.owned,mine.owned).filter(key=>!gone(had,has,key));
+    out.editions=Object.fromEntries(Object.entries({...theirs.editions,...mine.editions}).filter(([id])=>!gone(base?.editions,mine.editions,id)));
+    out.savedAt=max(0,mine.savedAt,theirs.savedAt);out.xp=max(0,mine.xp,theirs.xp);out.days=all(theirs.days,mine.days);
+    // Racha: si solo ha cambiado en un lado, vale esa (puede haber bajado: el reto llegó tarde). Si en los dos, los tramos se
+    // unen si se tocan o se pisan.
+    if(base?.streak&&mine.streak&&theirs.streak&&(eq(mine.streak,base.streak)||eq(theirs.streak,base.streak)))out.streak=eq(mine.streak,base.streak)?theirs.streak:mine.streak;
+    else{
+      const [a,b]=[mine.streak,theirs.streak].map(one=>({count:0,last:'',...one})).sort((x,y)=>x.last<y.last?1:x.last>y.last?-1:y.count-x.count),from=one=>shift(one.last,1-Math.max(1,one.count));
+      out.streak=!a.last||!b.last||from(a)>shift(b.last,1)?a:{...a,count:Math.round((Date.parse(a.last)-Date.parse(from(a)<from(b)?from(a):from(b)))/86400000)+1};
+    }
+    out.stats=each(base?.stats,mine.stats,theirs.stats,(b,m,t,key)=>(key==='run'?pick:ADDED.includes(key)?sum:max)(b,m,t));
+    out.stats.streak=Math.max(num(out.stats.streak),out.streak.count);
+    // Una medalla sigue sin ver si no la ha visto ninguno de los que la tienen.
+    const got=each(null,mine.medals?.got,theirs.medals?.got,(b,m,t)=>m&&t?(m<t?m:t):m||t),unseen=(one,id)=>!one?.got?.[id]||(one.fresh||[]).includes(id);
+    out.medals={got,fresh:all(theirs.medals?.fresh,mine.medals?.fresh).filter(id=>unseen(mine.medals,id)&&unseen(theirs.medals,id)),pin:pick(base?.medals?.pin,mine.medals?.pin,theirs.medals?.pin)||''};
+    {
+      const m=CasiCasi.normalize(mine.casi),t=CasiCasi.normalize(theirs.casi),fresh=m.ids.filter(id=>!t.ids.includes(id)&&!base?.casi?.ids?.includes(id));
+      out.casi={n:Math.max(m.n,t.n+(base||m.n===m.ids.length?fresh.length:0)),ids:[...t.ids,...fresh]};
+    }
+    // Estadísticas: se suman, salvo que los dos hayan jugado la misma partida (se queda la mayor).
+    out.plays=each(base?.plays,mine.plays,theirs.plays,(b,m,t)=>{
+      if(typeof (m??t)!=='object')return sum(b,m,t);
+      const twice=Object.keys(m?.seen||{}).some(key=>num(m.seen[key])>num(b?.seen?.[key])&&num(t?.seen?.[key])>num(b?.seen?.[key]));
+      return each(b,m,t,(x,y,z,key)=>key==='seen'?each(null,y,z,max):(key==='best'||twice?max:sum)(x,y,z));
+    });
+    // Las misiones las cuenta el servidor, que ya suma los dos dispositivos (decisión 0061): aquí no se suman, vale la mayor y
+    // la siguiente lectura del servidor la corrige.
+    out.missions=each(null,mine.missions,theirs.missions,(_,m,t)=>{
+      if(!m||!t||m.key!==t.key)return !t||m&&m.key>t.key?m:t;
+      const main=(t.swapped?.length||0)>(m.swapped?.length||0)?t:m,progress=each(null,m.progress,t.progress,max);
+      return {...main,progress,claimed:all(t.claimed,m.claimed),chest:!!(m.chest||t.chest)};
+    });
+    const c=mine.circuito||{},d=theirs.circuito||{};
+    out.circuito={welcome:!!(c.welcome||d.welcome),storm:!!(c.storm||d.storm),n:max(0,c.n,d.n),current:{...d.current,...c.current}};
+    out.guia={paid:all(theirs.guia?.paid,mine.guia?.paid),chest:!!(mine.guia?.chest||theirs.guia?.chest)};
+    // Los gestos y lo básico conservados de un lado y del otro se suman: un guardado viejo, sin ellos, no los borra. De lo
+    // básico, hasta tres por hueco y cuerpo: primero lo que este dispositivo llevaba puesto y lo que se lleva ahora.
+    out.kept=Celebrations.keepOnly(all(mine.kept,Array.isArray(theirs.kept)?theirs.kept:late?[]:Celebrations.kept(theirs)));
+    out.keptBasics=Celebrations.joinBasics([mine,out],[theirs.keptBasics,mine.keptBasics,late||Array.isArray(theirs.keptBasics)?[]:Celebrations.keptBasics(theirs)]);
+    return out;
+  }
+  // Junta lo de la cuenta (remote = {state, coins, rev}) con lo de este dispositivo, que ya la tenía. Devuelve true si cambia algo.
+  function adopt(remote){
+    const {nick,duelo,...theirs}=remote.state,saved=bases(),mine=state,here=nickname();
+    const next=join(saved[remote.rev]||saved[link.rev]||null,mine,theirs),coins=Math.max(0,remote.coins+(mine.coins-(link.acked??remote.coins))),changed=!same(next,mine);
+    // Apodo: vale el de la cuenta, salvo que aquí se haya cambiado desde la última vez (link.nick). El escrito gana al que se pone solo.
+    if(typeof nick==='string'&&nick!==here&&(link.nick??here)===here&&(!autoName(nick)||autoName(here)))rename(nick);
+    // Historial de duelos: el que tiene más.
+    if(duelsIn(duelo)>duelsIn(stored(DUELS)))duelRecord(duelo);
+    if(changed)hydrate({...next,coins});else state.coins=coins;
+    Object.assign(link,{acked:remote.coins,nick,rev:remote.rev});keepLink();keepBases({[remote.rev]:remote.state});
+    return changed;
+  }
+  // Al volver a la app se pide lo último antes de guardar nada: puede haberse jugado en otro dispositivo.
+  let seenAt=0,unsure=false;
+  async function pull(){
+    if(!linked||sending||collecting||Date.now()-seenAt<5000)return;
+    // Caducada: puede haber vuelto (o haber sido un fallo pasajero). community.js lo pregunta y, si hay sesión, se enlaza de nuevo.
+    if(expired){seenAt=Date.now();if(typeof syncPlayer==='function')syncPlayer();return}
+    const owner=link.owner;let changed=false;clearTimeout(timer);timer=0;collecting=true;
+    try{const remote=await cloud('leer');if(!linked||link.owner!==owner||relevado())return;if(remote.state?.v)changed=adopt(remote);unsure=false;seenAt=Date.now()}
+    catch{}finally{collecting=false}
+    store();refresh(true);await push();syncItems();
+    if(changed){document.dispatchEvent(new CustomEvent('faraday:progreso',{detail:{arrived:false,days:state.days.length}}));document.dispatchEvent(new CustomEvent('faraday:look'))}
+  }
   // Premios que paga el servidor (decisión 0058). link.claims = {fecha: intentos} de las jornadas completadas que aún no
   // se han cobrado: se piden al momento y, si falla la red o el servidor todavía no tiene la última respuesta, otra vez
   // en el siguiente guardado o al volver a entrar. El servidor paga cada jornada una sola vez.
   let collecting=false;
-  // La clave es la fecha de la jornada o «duelo:<id>» (decisión 0059).
-  function claim(key){if(!linked)return;link.claims??={};link.claims[key]??=0;keepLink();setTimeout(collect,1500)}
+  // cobrados = los que esta pestaña ya ha resuelto: si la otra aún los tiene apuntados, aquí no vuelven.
+  const cobrados=new Set(),resuelto=key=>{cobrados.add(key);if(link.claims)delete link.claims[key]};
+  // La clave es la fecha de la jornada o «duelo:<id>» (decisión 0059). Un duelo se pide sin esperar: el servidor ya lo
+  // tiene, y la pantalla final aguarda la respuesta (faraday:premio) para enseñar lo que se ha pagado de verdad.
+  function claim(key){if(!linked&&(!link.owner||key.startsWith('duelo:')))return;cobrados.delete(key);link.claims??={};link.claims[key]??=0;keepLink();const duel=key.startsWith('duelo:');
+    if(expired){setTimeout(()=>duel?told(key,{waiting:true}):tellExpired(true),duel?0:1500);return}
+    setTimeout(collect,duel?0:1500);}
+  const told=(key,detail)=>document.dispatchEvent(new CustomEvent('faraday:premio',{detail:{key,...detail}}));
   async function collect(){
     // Nunca a la vez que un guardado: si el servidor paga mientras viaja un guardado, el navegador contaría el premio dos
     // veces. El guardado, al acabar, vuelve a llamar aquí.
-    if(!linked||collecting||sending||!link.claims||!Object.keys(link.claims).length)return;collecting=true;
+    if(!linked||expired||collecting||sending||!link.claims||!Object.keys(link.claims).length)return;collecting=true;
     try{
       for(const day of Object.keys(link.claims)){
-        try{const {coins}=await cloud('premio',day.startsWith('duelo:')?{duel:day.slice(6)}:{day});if(link.claims)delete link.claims[day];serverCoins(coins)}
-        catch(error){
+        // Antes de pedirlo, lo que se respondió sin red (enviarDia, community.js). Mientras falte, ni se pide ni gasta un intento.
+        if(!day.startsWith('duelo:')&&typeof enviarDia==='function'){
+          if(relevado())break; // Otra pestaña ha cambiado de jugador: lo guardado ya no es de este.
+          const listo=await enviarDia(day);if(!link.claims)break;
+          if(!listo){told(day,{waiting:true});contado(day,null);continue}
+        }
+        try{
+          const data=await cloud('premio',day.startsWith('duelo:')?{duel:day.slice(6)}:{day});hechos++;resuelto(day);
+          if(Number.isInteger(data.xp)){
+            const before=levelOf(state.xp),level=levelOf(state.xp=data.xp);
+            if(level>before)document.dispatchEvent(new CustomEvent('faraday:nivel',{detail:{level}}));
+          }
+          capped(data);serverCoins(data.coins);told(day,{data});contado(day,data);
+        }catch(error){
           if(!link.claims)break;
-          // 409: el servidor aún no ve el reto completo; se reintenta unas cuantas veces. Otros 4xx: no hay nada que cobrar.
-          if(error.status===409){if(++link.claims[day]>=5)delete link.claims[day]}else if(error.status>=400&&error.status<500)delete link.claims[day];
+          // 401: la sesión ha caducado. El premio se queda apuntado para cuando vuelva a entrar.
+          if(error.status===401){if(link.retos?.[day])link.retos[day]='espera';told(day,{waiting:true});if(!day.startsWith('duelo:'))tellExpired(true);break}
+          // 409: el servidor aún no ve el reto completo; se reintenta unas cuantas veces. Otros 4xx, o que sea de antes de la
+          // cuenta: no hay nada que cobrar.
+          // Un duelo puede seguir en juego (eliminado de uno de tres): no gasta intentos, se espera hasta un día desde el primero.
+          if(error.status===409&&error.code!=='anterior'){if(day.startsWith('duelo:')?Date.now()-(link.claims[day]>1e9?link.claims[day]:link.claims[day]=Date.now())>864e5:++link.claims[day]>=5)resuelto(day)}else if(error.status>=400&&error.status<500)resuelto(day);
+          told(day,{waiting:day in link.claims});contado(day,null,error);
         }
       }
       keepLink();
@@ -1251,27 +1543,98 @@ ${tryBox()}
     // Lo cobrado puede haber dado un cofre (batería, racha, nivel).
     syncServer();
   }
-  async function push(){
-    if(!linked)return;if(sending||collecting){again=true;return}
-    sending=true;again=false;
-    const sent=state.coins,moves={...link.moves},{coins:_,...rest}=state;
+  const horaDe=day=>window.cambioDeDia?.(day).hora??'medianoche';
+  // Lo que contesta el servidor de un reto del día (link.retos = {fecha: 'dicho' | 'espera'}): si hubo que esperar se dice lo
+  // pagado, y si llegó otro día se explica y la racha de aquí deja de contarlo.
+  function contado(day,data,error){
+    const antes=dicho[day];
+    if(antes&&!(link.claims&&day in link.claims)){delete dicho[day];
+      if(data&&link.retos?.[day]!=='espera'&&!(data.reason==='archivo'&&link.retos?.[day])&&(data.capped&&!antes.full||data.amount!==antes.pay&&(data.amount||data.capped)))showToast(antes.texto(data.amount,!!data.capped),6000)}
+    const como=link.retos?.[day];if(!como)return;
+    if(link.claims&&day in link.claims){
+      if(como==='dicho'&&!(error?.status<500)&&day===madrid()){link.retos[day]='espera';showToast(`Tu reto aún no ha llegado a tu cuenta: recupera la conexión antes de ${horaDe(day)} para que cuenten tu racha y el premio entero.`,6000)}
+      return;
+    }
+    delete link.retos[day];
+    const lleno=data?.capped?` ${FULL}.`:'';
+    if(data?.reason==='archivo'){
+      const {count,last}=state.streak,tras=Math.round((Date.parse(last)-Date.parse(day))/86400000);
+      if(tras>=0&&tras<count){state.streak=tras?{count:tras,last}:{count:count-1,last:count>1?shift(day,-1):''};save();refresh()}
+      shieldTold=true; // Que el aviso de la racha en peligro no tape la explicación: la oferta está en el perfil.
+      showToast(`El reto del ${dateText(day)} llegó después del cambio de día: se paga como archivo${data.amount?` (+${data.amount} ≈)`:''} y no suma racha.${lleno}`,7000);
+    }else if(data&&como==='espera')showToast((data.amount?`Reto del ${dateText(day)} en tu cuenta: +${data.amount} ≈.`:'Tu reto ya está en tu cuenta.')+lleno,5000);
+  }
+  // La app de iOS acaba de mandar lo que quedó sin red (app-ios-pantallas.js): se cobra ya, sin esperar al siguiente guardado.
+  document.addEventListener('faraday:enviado',function luego(){setTimeout(()=>sending||collecting?luego():collect(),1500)});
+  // Vuelve la red o la pestaña: se manda lo que falte y se cobra. Con la cuenta sin enlazar (falló la
+  // lectura al abrir), antes se pregunta otra vez por ella. Si algo pedido se quedó sin respuesta (link.ops), se mira si llegó.
+  function reintentar(){if(linked)push();else if(link.owner&&typeof syncPlayer==='function')syncPlayer();if(Object.keys(link.ops||{}).length)recover()}
+  window.addEventListener?.('online',reintentar);
+  document.addEventListener('faraday:red',({detail})=>{if(detail?.conectada)reintentar()});
+  async function push(tries=0){
+    if(!linked||expired)return;if(sending||collecting){again=true;return}
+    sending=true;again=false;clearTimeout(timer);timer=0;
+    const owner=link.owner,gone=()=>!linked||link.owner!==owner||relevado();let retry=false;
     try{
-      const {coins}=await cloud('guardar',{state:rest,delta:sent-(link.acked??0),moves});
+      // El guardado anterior se quedó sin respuesta: puede haber llegado, así que antes se mira qué hay.
+      if(unsure){const remote=await cloud('leer');if(gone())return;if(remote.state?.v){adopt(remote);await syncItems()}unsure=false;store();refresh(true)}
+      const sent=state.coins,moves={...link.moves},{coins:_,...rest}=state;Object.assign(rest,{nick:nickname()||undefined,duelo:stored(DUELS)||undefined});
+      const saved0=bases(),delta=sent-(link.acked??0);
+      // Sin cambios no se guarda nada (decisión 0155).
+      if(saved0[link.rev]&&!delta&&!Object.keys(moves).length&&same(rest,saved0[link.rev]))return;
+      const next=Date.now().toString(36)+Math.random().toString(36).slice(2,12);keepBases({...saved0,[next]:rest});
+      // saved = es la primera vez que esta cuenta guarda algo: lo que se ha quedado y, en `out`, lo que no ha cabido.
+      const {coins,saved}=await cloud('guardar',{state:rest,delta,moves,rev:link.rev??null,next});
+      if(gone())return;
       // Lo apuntado mientras viajaba la petición se queda para el siguiente guardado.
       if(link.moves)for(const [reason,amount] of Object.entries(moves)){link.moves[reason]=(link.moves[reason]||0)-amount;if(!link.moves[reason])delete link.moves[reason]}
       // Lo ganado o gastado mientras viajaba la petición se conserva.
-      state.coins=Math.max(0,coins+(state.coins-sent));link.acked=coins;keepLink();store();refresh(true);
-    }catch{}finally{sending=false;if(again)schedule();else collect()}
+      state.coins=Math.max(0,coins+(state.coins-sent));link.acked=coins;link.nick=rest.nick;link.rev=next;{const all=bases();keepBases({[next]:all[next]})}keepLink();store();refresh(true);
+      if(saved)announce(`Guardado en tu cuenta: ${listOf(saved)}.${saved.out?` No ha cabido todo: ${Object.values(saved.out).reduce((sum,n)=>sum+n,0)===1?'falta':'faltan'} ${listOf(saved.out)}.`:''}`);
+    }catch(error){
+      if(gone())return;
+      // Otro dispositivo ha guardado antes: se junta lo suyo con lo de aquí y se vuelve a mandar.
+      // Lo que lleva el servidor (misiones, cofres, piezas) puede quedarse corto al juntar: se le pide antes de volver a guardar.
+      if(error.code==='version'&&error.data?.state){adopt(error.data);store();refresh(true);retry=tries<3;await syncItems()}else unsure=true;
+    }finally{sending=false;if(retry)push(tries+1);else if(again)schedule();else collect()}
   }
+  const listOf=({coins,level,levels,pieces,chests})=>new Intl.ListFormat('es').format([[coins,'faradio'],[level&&'nivel '+level],[levels,'nivel','niveles'],[pieces,'pieza'],[chests,'cofre']]
+    .filter(([n])=>n).map(([n,one,more=one+'s'])=>one?`${int(n)} ${n===1?one:more}`:n));
+  // Con la ventana de entrar abierta, espera a que se cierre: si no, lo taparía el aviso de haber entrado.
+  function announce(text){const box=$('#auth-dialog'),say=()=>showToast(text,6000);if(box?.open)box.addEventListener('close',say,{once:true});else say()}
   // Pide al servidor que pague una misión completada. Devuelve el saldo, o null si no la da por completada o falla.
   // Espera a que no haya un guardado ni un cobro en marcha, para que no se cruce con ellos.
   // Cofres y batería según el servidor (decisión 0063). applyServer los copia aquí para pintarlos; quiet = sin avisar.
   let opening=false;
   function applyServer(data,quiet=false){
+    if(Number.isInteger(data?.left)&&data.periods?.day===periods()[0].key)room={day:madrid(),left:data.left};
     // La oferta de proteger la racha (decisión 0069): se avisa una vez por visita.
     if(data&&typeof data==='object'){
       shield=data.shield&&Number.isInteger(data.shield.days)?{days:data.shield.days}:null;
       if(shield&&!shieldTold){shieldTold=true;showToast(shieldNote(shield.days))}
+    }
+    // Con cuenta, las misiones son las del servidor (decisión 0061): así «Recoger» solo sale de lo que va a pagar.
+    // Solo las del día y la semana de aquí: con el reloj adelantado, o si la respuesta cruza la medianoche, serían las de ayer.
+    if(data?.periods&&data.missions){const [day,week]=periods(),now={day:day.key,week:week.key};data.missions=data.missions.filter(one=>data.periods[one.scope]===now[one.scope])}
+    if(linked&&data?.missions?.length){const [day,week]=periods();for(const [period,scope] of [[day,'day'],[week,'week']]){
+      const list=data.missions.filter(one=>one.scope===scope&&MISSIONS[one.id]);if(!list.length)continue;
+      // Lo que aquí va por detrás del servidor, o ya se daba por hecho, toma su cifra; lo demás puede estar aún sin enviar.
+      period.ids=list.map(one=>one.id);period.progress=Object.fromEntries(list.map(one=>{const mine=period.progress[one.id]||0;return [one.id,one.progress>mine||mine>=one.goal?one.progress:mine]}));
+    }store();refresh(true)}
+    // Lo que ya se recogió en otro dispositivo sale como recogido.
+    for(const done of data?.missions||[])if(done.claimed)for(const period of periods())if(period.ids.includes(done.id)&&!period.claimed.includes(done.id)){
+      period.claimed.push(done.id);period.progress[done.id]=MISSIONS[done.id].goal;if(period.ids.every(id=>period.claimed.includes(id)))period.chest=true;store();
+    }
+    // Lo que se hizo y aquí no se sabe porque se perdió la respuesta (decisión 0158): las que ya salieron de un cambio de
+    // misión, la racha protegida y las operaciones que estaban pendientes.
+    for(const {key,swap} of data?.swaps||[])for(const period of periods())if(period.key===key){
+      period.swapped=[...new Set([...(period.swapped||[]),...Object.values(swap)])];period.out=[...new Set([...(period.out||[]),...Object.keys(swap)])];
+    }
+    if(data?.shielded&&state.streak.last<data.shielded.day){state.streak={count:data.shielded.streak,last:data.shielded.day};save();refresh(true)}
+    // Con una petición en marcha no se toca: su respuesta está al llegar.
+    if(data?.done&&!collecting&&link.ops){
+      const late=Object.keys(link.ops).filter(key=>data.done.includes(link.ops[key]));for(const key of late)delete link.ops[key];
+      if(late.length){keepLink();showToast('Lo último que pediste sí llegó a hacerse: ya está aquí.')} // Sin ninguna, su respuesta llegó entre medias.
     }
     if(data?.guide){state.guia=guideOf(data.guide);guideKnown=true;document.dispatchEvent(new CustomEvent('faraday:guia'))}
     if(!data?.chests||typeof data.chests!=='object')return;
@@ -1289,13 +1652,19 @@ ${tryBox()}
     store();refresh(true);
     if(!quiet&&chestTotal()>before)showToast(chestTotal()-before===1?'¡Tienes un cofre nuevo!':`¡Tienes ${chestTotal()-before} cofres nuevos!`);
   }
-  async function syncServer(){if(!linked)return false;try{applyServer(await cloud('estado'));return true}catch{return false}}
+  // hechos = lo que el servidor ya ha hecho a petición de esta pestaña. Lo que se le preguntó antes y llega después es viejo (sin
+  // la pieza recién comprada, con el cofre recién abierto): se pregunta otra vez.
+  let askedAt=0,hechos=0;
+  async function fresco(action,extra){for(;;){const antes=hechos,data=await cloud(action,extra?.());if(antes===hechos)return data}}
+  async function syncServer(){if(!linked)return false;askedAt=Date.now();try{applyServer(await fresco('estado',()=>{const ops=Object.values(link.ops||{});return ops.length?{ops}:{}}));return true}catch{return false}}
   // El armario de quien tiene cuenta es el inventario del servidor (decisión 0065): se copia al entrar.
+  // Si entre medias se ha cruzado un guardado, el saldo bueno es el que trae él: con este se contaría dos veces lo gastado.
+  async function balance(){const acked=link.acked;try{const {coins}=await cloud('leer');if(!sending&&link.acked===acked)serverCoins(coins)}catch{}}
   async function syncItems(){
     if(!await syncServer())return;
     try{
-      const {items,collectibles}=await cloud('inventario');
-      if(Array.isArray(items))state.owned=items.map(one=>one.item).filter(key=>typeof key==='string');
+      const {items,collectibles}=await fresco('inventario');
+      if(Array.isArray(items)){state.owned=items.map(one=>one.item).filter(key=>typeof key==='string');fixed=items.filter(one=>one.source==='invitado').map(one=>one.item)}
       // Las unidades de colección: de cada edición se enseña el número de serie más bajo que se tenga.
       if(Array.isArray(collectibles)){state.editions={};for(const one of collectibles)if(!state.editions[one.edition]||one.serial<state.editions[one.edition])state.editions[one.edition]=one.serial}
       store();refresh(true);
@@ -1304,13 +1673,46 @@ ${tryBox()}
   }
   // Pide algo al servidor que cambia el saldo (recoger una misión, comprar, usar una pista). Devuelve su respuesta, o
   // null si falla (y avisa). Espera a que no haya un guardado ni un cobro en marcha, para no cruzarse con ellos.
-  async function serverAsk(action,extra,failed,notYet=failed){
+  // Repetir sin cobrar dos veces (decisión 0158). Lo que mueve faradios lleva una referencia (op) que se repite hasta que el
+  // servidor contesta (link.ops): si la respuesta se pierde se vuelve a pedir una vez y, si tampoco llega, el siguiente toque
+  // manda la misma. Una pieza, una pista o una misión ya son repetibles por sí solas. Del mercado solo se repite sola
+  // «vender-ya»: la unidad no se puede vender dos veces (una oferta repetida, en cambio, apartaría los faradios dos veces).
+  const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,12);
+  const WITH_OP=['comprar-cofre','abrir-cofre','comprar-edicion','reciclar','fundir','cambiar-mision','proteger-racha'],MARKET_OPS=['comprar-anuncio','pujar','ordenar','vender-ya'],TWICE=[...WITH_OP,'vender-ya','comprar','mision','pista','premio-traza','guia'];
+  // other = qué más puede querer decir un 409 (misión ya recogida). cut = sin respuesta, mira si aun así se hizo: devuelve
+  // lo que habría contestado el servidor, o nada (y entonces se avisa como siempre).
+  async function serverAsk(action,extra,failed,notYet=failed,other=null,cut=null){
     while(sending||collecting)await new Promise(resolve=>setTimeout(resolve,150));
     collecting=true;
-    try{return await cloud(action,extra)}
+    const key=WITH_OP.includes(action)||MARKET_OPS.includes(action)?action+' '+JSON.stringify(extra):'';
+    if(key){link.ops??={};extra={...extra,op:link.ops[key]??=newId()};keepLink()}
+    const answered=()=>{if(key&&link.ops){delete link.ops[key];keepLink()}};
+    let repetida=false; // Se ha vuelto a pedir sola porque la respuesta se perdió: lo que conteste es de esta misma petición.
+    try{
+      const data=await cloud(action,extra).catch(error=>{if(error.status||!TWICE.includes(action))throw error;repetida=true;return cloud(action,extra)});
+      hechos++;answered();return data;
+    }
     // Sin status y sin ser una respuesta ilegible es cosa de la red: el mismo aviso que en el resto del juego.
-    catch(error){showToast(error.status===402?'No te llegan los faradios.':error.status===409?notYet:error.status||error instanceof SyntaxError?failed:'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.');return null}
+    catch(error){
+      // Antes de pedir que se repita algo que quizá ya está hecho, se mira. Si lo está, no queda referencia que anunciar luego.
+      if(cut&&(repetida||!(error.status<500))){const found=await cut();if(found){hechos++;answered();recover();return found}}
+      // Sin respuesta, o con un fallo del servidor, puede que se haya hecho: se guarda la referencia y se pide lo que hay.
+      if(error.status<500)answered();else if(!error.status)recover();
+      // Un 402 es que el saldo de aquí se ha quedado viejo (gastado en otro dispositivo): se pone al día.
+      if(error.status===401)tellExpired(true);else if(error.status===402)await balance();
+      else if(error.status===409){const late=syncItems().then(balance);if(other){await late;const found=await other(repetida);if(found)return found}}
+      showToast(error.status===401?LOST:error.status===402?'No te llegan los faradios.':error.status===409?notYet:['nivel','dias','cuenta'].includes(error.code)&&error.data?.error?error.data.error:error.status||error instanceof SyntaxError?failed:'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.');return null
+    }
     finally{collecting=false;if(again)schedule()}
+  }
+  // Tras un fallo de red, la pantalla pide lo que hay de verdad (saldo, cofres, piezas, misiones). Sin red, insiste un poco.
+  let recoverTimer=0;
+  function recover(tries=0){
+    clearTimeout(recoverTimer);recoverTimer=setTimeout(async()=>{
+      if(!linked||expired)return;
+      if(sending||collecting||!await syncServer()){if(tries<4)recover(tries+1);return}
+      await balance();await syncItems();
+    },2000*(tries+1));
   }
   // Pagar algo fuera de la tienda (las pistas). Sin cuenta, se resta aquí; con cuenta, lo cobra el servidor (decisión 0062).
   async function pay(amount,reason,ref){
@@ -1324,7 +1726,7 @@ ${tryBox()}
     const owner=link.owner;
     const data=await serverAsk('premio-traza',{day},'No se pudo guardar el premio de Traza. Puedes reintentarlo.');
     if(!linked||link.owner!==owner)return null;
-    if(data){serverCoins(data.coins);applyServer(data,true)}
+    if(data){capped(data);serverCoins(data.coins);applyServer(data,true)}
     return data;
   }
   // Cobra un capítulo de la guía (decisión 0150). Con cuenta lo paga el servidor; sin ella, este navegador, una vez cada uno.
@@ -1354,37 +1756,50 @@ ${tryBox()}
     state.coins=Math.max(0,coins+(state.coins-(link.acked??state.coins)));link.acked=coins;keepLink();store();refresh(true);
   }
   async function attach(){
-    await playerReady;const owner=playerId();let remote;
-    try{remote=await cloud('leer')}catch{return}
-    const has=remote.state&&typeof remote.state==='object'&&remote.state.v,same=has&&link.owner===owner,kept=same?state.kept:[],device=same?{look:state.look,closet:state.closet,keptBasics:state.keptBasics}:{};
-    if(has&&(link.owner!==owner||(remote.state.savedAt||0)>(state.savedAt||0))){
+    await playerReady;while(sending||collecting)await new Promise(resolve=>setTimeout(resolve,150));
+    const owner=playerId();let remote;collecting=true;
+    try{remote=await cloud('leer')}catch{return}finally{collecting=false}
+    if(playerId()!==owner||relevado())return;seenAt=Date.now();unsure=false;
+    revive();
+    // foreign = lo que hay en este navegador es de otra cuenta; guest = lo ganó aquí jugando sin cuenta.
+    const has=remote.state&&typeof remote.state==='object'&&remote.state.v,ours=link.owner===owner,known=has&&ours,foreign=!!link.owner&&!ours,guest=!link.owner&&(state.xp>0||state.owned.length>0);
+    // La cuenta que ya había guardado vuelve sin nada: se borró (desde otro dispositivo) y esta es nueva. Lo de la borrada no
+    // se vuelve a subir: se vacía el navegador entero, como cuando lo descubre el servidor.
+    if(!has&&ours&&link.rev&&typeof wipeDevice==='function'){linked=false;wipeDevice(owner,'otro');return}
+    if(known)adopt(remote);
+    else{
+      if(!has&&foreign)empty();
+      const {nick,duelo,...theirs}=has?remote.state:{},here=nickname();
+      if(typeof nick==='string'&&nick!==here&&(!autoName(nick)||foreign||autoName(here)))rename(nick);
       // La cuenta manda: su progreso sustituye al de este navegador.
-      const other=link.owner!==owner;hydrate({...remote.state,coins:remote.coins});
-      if(other&&booted)showToast('Hemos recuperado el avatar y los faradios de tu cuenta.');
-    }else if(has)state.coins=Math.max(0,remote.coins+(state.coins-(link.acked??remote.coins)));
-    // Los gestos conservados de un lado y del otro se suman: un guardado viejo, sin ellos, no los borra.
-    if(has)state.kept=Celebrations.keepOnly([...kept,...state.kept,...(link.owner===owner&&Array.isArray(remote.state.kept)?remote.state.kept:[])]);
-    // Lo básico también se suma, para que cada dispositivo conserve la suya, hasta tres por hueco y cuerpo: primero lo que
-    // este llevaba puesto y lo que se lleva ahora, después lo de la cuenta.
-    if(has)state.keptBasics=Celebrations.joinBasics([device,state],[same&&remote.state.keptBasics,device.keptBasics,state.keptBasics]);
-    // Si es la misma cuenta de antes, se conserva lo que quedó pendiente de apuntar (moves) y de cobrar (claims).
-    const waiting=link.owner===owner?{moves:link.moves,claims:link.claims}:{};
-    link={owner,acked:has?remote.coins:remote.coins??0,...waiting};keepLink();linked=true;store();refresh();
-    if(!has||state.savedAt>(remote.state.savedAt||0))await push();else collect();
-    syncItems();
+      if(has){duelRecord(duelo||recordOf(theirs));hydrate({...theirs,coins:remote.coins})}
+      // Si es la misma cuenta de antes, se conserva lo que quedó pendiente de apuntar (moves) y de cobrar (claims).
+      link={owner,acked:remote.coins??0,nick,rev:remote.rev,...(ours?{moves:link.moves,claims:link.claims,retos:link.retos,ops:link.ops}:{})};keepLink();keepBases(has?{[remote.rev]:remote.state}:{});
+    }
+    linked=true;store();refresh();takeCarried();
+    await push();
+    syncItems().then(()=>{if(has&&!known&&linked&&booted)announce(`Hemos recuperado tu cuenta: ${listOf({coins:state.coins,level:levelOf(state.xp),pieces:state.owned.length})}.${guest?' Lo que ganaste aquí sin cuenta no se suma'+(carried?', salvo el reto de hoy':'')+'.':''}`)});
     // arrived = ha llegado el progreso de una cuenta que este navegador no tenía (guia.js: quien ya jugaba no es nuevo).
-    document.dispatchEvent(new CustomEvent('faraday:progreso',{detail:{arrived:!!has&&!same,days:state.days.length}}));wheelChanged();
+    document.dispatchEvent(new CustomEvent('faraday:progreso',{detail:{arrived:!!has&&!known,days:state.days.length,nueva:!has&&state.welcome==='cuenta'}}));wheelChanged();
   }
   // Al cerrar sesión, este navegador empieza de cero: el progreso queda en la cuenta (como las respuestas, decisión 0022).
+  // Pero si nadie la ha cerrado (la cuenta sigue siendo la del jugador de este navegador), ha caducado: se conserva todo.
   function detach(){
-    const was=linked||link.owner;linked=false;plus=false;plusUntil=null;billing=null;planKnown=true;clearTimeout(timer);
-    if(!was)return;
-    link={};guideKnown=false;keepLink();hydrate(null);state.welcome=true;state.cofres=true;store();refresh();wheelChanged();
+    if(relevado())return; // Otra pestaña ya ha cambiado de jugador: esta no toca nada.
+    const was=linked||link.owner;plus=false;plusUntil=null;billing=null;planKnown=true;clearTimeout(timer);
+    if(was&&link.owner===playerId()&&stored(LINK)?.owner===link.owner){
+      linked=sure=true;if(!expired)expire();else if(asking){asking=false;tellExpired(true)}
+      refresh();return;
+    }
+    linked=false;if(!was)return;
+    revive();
+    empty();store();refresh();wheelChanged();
   }
+  function empty(){link={};cobrados.clear();keepBases({});unsure=false;guideKnown=false;fixed=[];try{localStorage.removeItem(LINK);localStorage.removeItem(BASES)}catch{}duelRecord(null);hydrate(null,true);state.welcome=state.cofres='cuenta'} // 'cuenta' = la bienvenida la dará el servidor a una cuenta nueva.
   // Al volver de la página de pago de Stripe (decisión 0077): el aviso de pago puede tardar unos segundos, así que se
   // pregunta al servidor varias veces hasta que la suscripción aparece.
   const paid=new URLSearchParams(location.search).get('suscripcion');
-  if(paid){
+  if(paid&&window.FaradayApp?.plus!==false){
     history.replaceState(null,'',location.pathname);
     if(paid==='ok'){
       let tries=0;const check=async()=>{if(linked)await syncServer();if(plus){showToast('¡Suscripción activa! Gracias.');if(!shell.hidden)draw();return}if(++tries<10)setTimeout(check,2000);else showToast('El pago está hecho; la suscripción aparecerá en unos minutos.')};
@@ -1397,7 +1812,7 @@ ${tryBox()}
   // community.js puede haber avisado ya de la cuenta: si /api/jugador contesta antes de que este archivo se ejecute, el
   // aviso se perdía, la cuenta quedaba sin enlazar hasta recargar y el mercado pedía entrar a quien ya había entrado.
   if(typeof currentAccount!=='undefined'&&currentAccount)attach();
-  document.addEventListener('faraday:cuenta',()=>{if(!shell.hidden&&tab==='perfil')draw()});
+  for(const name of ['faraday:cuenta','faraday:sesion'])document.addEventListener(name,()=>{if(!shell.hidden&&tab==='perfil')draw()});
   shell.addEventListener('change',event=>{if(event.target.id==='profile-name')saveNickname(event.target.value)});
   // Gastar faradios fuera de la tienda (las pistas, decisión 0039). Devuelve false si no llegan.
   function spend(amount,reason='otros'){if(!(amount>0)||state.coins<amount)return false;move(-amount,reason);save();refresh();return true}
@@ -1407,14 +1822,14 @@ ${tryBox()}
     // played = a qué juegos ha jugado ya alguna vez, con los nombres de guia.js.
     played:()=>{const any=one=>!!one&&(one.played>0||Object.keys(one.seen||{}).length>0),{answers,traza,ascension,archivo}=state.plays;return {reto:answers>0||state.days.length>0,trends:any(traza),ascension:any(ascension),archivo:any(archivo)}},
     // guide = lo cobrado de la guía ({paid, chest}), o null mientras el servidor no lo ha dicho.
-    guide:()=>linked&&!guideKnown?null:guideOf(state.guia),look,spend,pay,serverCoins,cloud,ask:serverAsk,syncItems,claim,linked:()=>linked,circuit:()=>({...state.circuito}),circuitPrizes,circuitCurrent,level:()=>levelOf(state.xp),casi:()=>state.casi.n,info,coins:()=>state.coins,streak:()=>state.streak.count,reward,open,REWARD,chests:()=>({...state.chests}),openChest,
+    guide:()=>linked&&!guideKnown?null:guideOf(state.guia),look,spend,pay,serverCoins,cloud,ask:serverAsk,syncItems,claim,linked:()=>linked,expired:()=>expired,circuit:()=>({...state.circuito}),circuitPrizes,circuitCurrent,level:()=>levelOf(state.xp),casi:()=>state.casi.n,info,coins:()=>state.coins,streak:()=>state.streak.count,reward,open,REWARD,chests:()=>({...state.chests}),openChest,
     // badge = la medalla destacada, que viaja con el avatar a los duelos y a las ligas; medals = todo lo conseguido.
     badge:()=>featured()[0]||'',medals:()=>gotMedals()};
   // Regalo de bienvenida: lo justo para estrenar el armario con una primera pieza.
   if(!state.welcome){state.welcome=true;move(REWARD.welcome,'bienvenida')}
   // Un cofre Chispa de regalo para estrenar los cofres, también para quien ya jugaba antes de que existieran.
   if(!state.cofres){state.cofres=true;grant('chispa')}
-  periods();save();refresh();booted=true;
-  // Sin cuenta, el aviso de la racha en peligro sale de este navegador (con cuenta lo da el servidor, en applyServer).
-  setTimeout(()=>{const offer=!linked&&!shieldTold&&shieldOffer();if(offer){shieldTold=true;showToast(shieldNote(offer.days))}},4000);
+  // Sin tocar savedAt: abrir la app no es un cambio, y al entrar manda lo que se cambió más tarde, aquí o en otro dispositivo (0052).
+  periods();store();refresh();booted=true;
+  setTimeout(warnGuest,4000);
 })();

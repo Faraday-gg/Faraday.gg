@@ -1,0 +1,214 @@
+// Prueba las pantallas propias de la app de iOS (dist/app-ios-pantallas.js) y lo que cambian en la app los archivos que
+// comparte con la web: la recarga con los tiempos del servidor, los avisos sin «anuncio», las respuestas dadas sin conexión,
+// el recordatorio diario y el pase sin Plus. Sin FaradayApp, todo dice lo de siempre. Página de mentira; sin red.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+
+const leer=ruta=>fs.readFileSync(new URL('../'+ruta,import.meta.url),'utf8');
+const vuelta=()=>new Promise(resolver=>setTimeout(resolver,5));
+const APP={ios:true,plus:false,anuncios:false,salon:false,apuestas:false,conectada:true};
+
+// Un elemento de mentira: guarda sus oyentes y da siempre el mismo hijo para el mismo selector.
+function nodo(){
+  const hijos=new Map(),oyentes={},clases=new Set();
+  const uno={open:false,hidden:false,textContent:'',innerHTML:'',className:'',value:'',dataset:{},atributos:{},puestos:[],quitado:false,focos:0,
+    style:{valores:{},setProperty(nombre,valor){this.valores[nombre]=valor}},
+    classList:{add:nombre=>clases.add(nombre),remove:nombre=>clases.delete(nombre),contains:nombre=>clases.has(nombre)},
+    setAttribute(nombre,valor){this.atributos[nombre]=String(valor)},addEventListener(nombre,hacer){(oyentes[nombre]??=[]).push(hacer)},
+    querySelector(busca){if(!hijos.has(busca))hijos.set(busca,nodo());return hijos.get(busca)},querySelectorAll:()=>[],
+    append(...otros){this.puestos.push(...otros)},prepend(otro){this.puestos.unshift(otro)},remove(){this.quitado=true},
+    showModal(){this.open=true},close(){this.open=false},focus(){this.focos++},
+    emite:(nombre,evento)=>Promise.all((oyentes[nombre]||[]).map(hacer=>hacer(evento)))};
+  return uno;
+}
+// El clic en lo que cumpla ese selector.
+const clic=(busca,dataset={})=>({target:{closest:pedido=>pedido===busca?{dataset}:null}});
+
+function pagina({app=APP,storage={},lista=false,respuesta=()=>new Response('{}',{status:200}),...resto}={}){
+  const documento=nodo(),porId={},creados=[],latidos=new Map(),avisos=[],menu=nodo();let reloj=1e6,cuenta=0;
+  const p={creados,avisos,storage,menu,documento,porId,avanza(ms){reloj+=ms;for(const hacer of [...latidos.values()])hacer()},latidos};
+  Object.assign(documento,{head:nodo(),body:nodo(),documentElement:{},activeElement:null,
+    createElement:etiqueta=>{const uno=nodo();uno.etiqueta=etiqueta;creados.push(uno);return uno},
+    getElementById:id=>porId[id]||null,querySelectorAll:busca=>lista&&busca==='#menu-drawer .menu-list'?[nodo(),menu]:[],
+    dispatchEvent:evento=>documento.emite(evento.type,evento)});
+  const ctx={document:documento,localStorage:{getItem:clave=>storage[clave]??null,setItem:(clave,valor)=>{storage[clave]=String(valor)},removeItem:clave=>{delete storage[clave]}},
+    Date:class extends Date{static now(){return reloj}},setInterval:hacer=>{latidos.set(++cuenta,hacer);return cuenta},clearInterval:id=>latidos.delete(id),
+    setTimeout:hacer=>{hacer();return 0},clearTimeout(){},navigator:{},Response,CustomEvent:class{constructor(type,init){this.type=type;this.detail=init?.detail}},
+    MutationObserver:class{observe(){}},AbortSignal,showToast:texto=>avisos.push(texto),escapeHtml:String,todayKey:'2026-12-29',
+    playerReady:Promise.resolve(),fetch:(recurso,opciones)=>p.respuesta(recurso,opciones),...resto};
+  p.respuesta=async(...datos)=>respuesta(...datos);if(app)ctx.FaradayApp={...app};
+  ctx.window=ctx;vm.createContext(ctx);p.ctx=ctx;p.carga=(...rutas)=>{for(const ruta of rutas)vm.runInContext(leer(ruta),ctx,{filename:ruta});return p};
+  return p;
+}
+const PANTALLAS='dist/app-ios-pantallas.js';
+
+// 1. En la web, el archivo no hace nada aunque alguien lo cargara.
+{
+  const p=pagina({app:null}),antes=p.ctx.fetch;p.carga(PANTALLAS);
+  assert.equal(p.ctx.Ads,undefined);assert.equal(p.ctx.fetch,antes);assert.equal(p.creados.length,0);
+}
+
+// 2. La recarga cumple el contrato de ads.js con los segundos que manda el servidor.
+{
+  const vibra=[],p=pagina({app:{...APP,vibrar:tipo=>vibra.push(tipo)}}).carga(PANTALLAS),{Ads}=p.ctx;
+  assert.equal(Ads.SECONDS,15);assert.equal(Ads.simulated,false);
+  let espera=Ads.rewarded({kind:'continuation',seconds:15,doneLabel:'Continuar jugando →'});
+  const d=p.creados.find(uno=>uno.etiqueta==='dialog'),listo=d.querySelector('.ad-done');
+  assert.match(d.className,/\bad-dialog\b/,'app.js para el reloj de la pregunta con esta clase');
+  assert.equal(d.open,true);assert.equal(listo.hidden,true);assert.equal(d.querySelector('.recarga-cifra b').textContent,15);
+  assert.equal(await Ads.rewarded({kind:'pista'}),false,'Dos recargas a la vez, no');
+  p.avanza(14999);assert.equal(listo.hidden,true);await d.emite('click',clic('.ad-done'));assert.equal(d.open,true,'El botón escondido no cobra antes de tiempo');
+  assert.deepEqual(vibra,[]);p.avanza(1);assert.equal(listo.hidden,false);assert.equal(listo.textContent,'Continuar jugando →');assert.deepEqual(vibra,['suave']);
+  assert.equal(p.latidos.size,0);await d.emite('click',clic('.ad-done'));assert.equal(await espera,true);assert.equal(d.open,false);
+
+  espera=Ads.rewarded({kind:'continuation',seconds:60});assert.equal(listo.hidden,true);
+  p.avanza(15000);assert.equal(listo.hidden,true);assert.equal(d.querySelector('.recarga-cifra b').textContent,45);
+  assert.equal(d.querySelector('.recarga-pila').style.valores['--p'],'0.25');
+  await d.emite('cancel');assert.equal(await espera,false,'Con Escape no hay premio');assert.equal(p.latidos.size,0);
+  espera=Ads.rewarded();p.avanza(3000);await d.emite('click',clic('[data-recarga-cerrar]'));assert.equal(await espera,false);
+  espera=Ads.rewarded({kind:'continuation',seconds:60});p.avanza(61000);assert.equal(listo.hidden,false,'Si se sale de la app, cuenta el tiempo que ha pasado');
+  await d.emite('click',clic('.ad-done'));assert.equal(await espera,true);
+  // Cerrar con la X una recarga completa no la tira: la pista se ve y la partida queda esperando, y así lo dice.
+  const equis=d.querySelector('[data-recarga-cerrar]'),cerrar=()=>d.emite('click',clic('[data-recarga-cerrar]'));
+  espera=Ads.rewarded({kind:'pista'});assert.equal(equis.atributos['aria-label'],'Cerrar sin recargar');p.avanza(15000);assert.equal(equis.atributos['aria-label'],'Cerrar y ver la pista');await cerrar();assert.equal(await espera,true);
+  espera=Ads.rewarded({kind:'continuation',seconds:60});assert.equal(equis.atributos['aria-label'],'Cerrar sin recargar');p.avanza(60000);assert.equal(equis.atributos['aria-label'],'Cerrar y jugar luego');
+  assert.match(d.querySelector('.recarga-nota').textContent,/Si cierras, te espera/);await cerrar();assert.equal(await espera,false);
+  // Con el foco ya en el título, volver a enfocarlo no dice nada: el final lo dice la región viva, una sola vez.
+  const titulo=d.querySelector('h2'),focos=titulo.focos;p.documento.activeElement=titulo;
+  espera=Ads.rewarded({kind:'pista'});p.avanza(15000);assert.equal(d.querySelector('[role=status]').textContent,'¡Recarga completa!');assert.equal(titulo.focos,focos);
+  await cerrar();await espera;p.documento.activeElement=null;
+  p.ctx.Progress={plus:()=>true};assert.equal(await Ads.rewarded({kind:'pista'}),true);assert.equal(d.open,false);
+}
+
+// 3. Ningún aviso del servidor llega con la palabra «anuncio», y se entienden.
+{
+  const {sinAnuncios}=pagina().carga(PANTALLAS).ctx.FaradayPantallas;
+  for(const [dicho,esperado] of [
+    ['Completa un anuncio para jugar otra partida.','Completa una recarga para jugar otra partida.'],
+    ['Completa el anuncio de prueba para abrir otra ascensión.','Completa la recarga para abrir otra ascensión.'],
+    ['Ese anuncio ya desbloqueó otra partida.','Esa recarga ya desbloqueó otra partida.'],
+    ['Anuncio no válido.','Recarga no válida.'],['Acción de anuncio no válida.','Acción de recarga no válida.'],
+    ['Los anuncios para continuar no están disponibles ahora.','Las recargas para continuar no están disponibles ahora.']])assert.equal(sinAnuncios(dicho),esperado);
+  // En el mercado, un anuncio es lo que alguien vende; «oferta» ya es la de quien compra.
+  assert.equal(sinAnuncios('Ya tienes 6 anuncios activos.',true),'Ya tienes 6 lotes activos.');
+  assert.equal(sinAnuncios('Ese artículo está anunciado: retira antes el anuncio.',true),'Ese artículo está en venta: retira antes el lote.');
+  let vistos=0;
+  for(const archivo of fs.readdirSync(new URL('../lib',import.meta.url)).filter(uno=>uno.endsWith('.mjs')))
+    for(const [,texto] of leer('lib/'+archivo).matchAll(/['`]([^'`\n]*anunci[^'`\n]*)['`]/gi)){
+      if(!/ /.test(texto)||/^Sin anuncios conf|^Mercado \(/.test(texto))continue; // Claves, ads.txt y registros: no salen en pantalla.
+      vistos++;assert.doesNotMatch(sinAnuncios(texto,/^(mercado|intercambios)/.test(archivo)),/anunci|\b(un|el|ese|otro|los) recarga/i,archivo+': '+texto);
+    }
+  assert.ok(vistos>=15,'Se han leído los avisos de lib/');
+}
+
+// 4. Solo se tocan los fallos de /api/, y la respuesta conserva su código.
+{
+  let toca=()=>new Response('{"error":"Completa un anuncio para jugar otra partida."}',{status:403,headers:{'content-type':'application/json'}});
+  const p=pagina({respuesta:(...datos)=>toca(...datos)}).carga(PANTALLAS);
+  const mal=await p.ctx.fetch('/api/duelo',{method:'POST'});assert.equal(mal.status,403);assert.match(mal.headers.get('content-type'),/json/);
+  assert.equal((await mal.json()).error,'Completa una recarga para jugar otra partida.');
+  assert.match(await (await p.ctx.fetch('/otra.json')).text(),/un anuncio/);
+  toca=()=>new Response('{"error":"Ese anuncio es tuyo."}',{status:409});assert.equal((await (await p.ctx.fetch('/api/progreso')).json()).error,'Ese lote es tuyo.','El mercado va por /api/progreso');
+  toca=()=>new Response('{"nota":"un anuncio"}',{status:200});assert.match(await (await p.ctx.fetch('/api/pregunta')).text(),/un anuncio/);
+  toca=()=>new Response(null,{status:304});assert.equal((await p.ctx.fetch('/api/calendar')).status,304);
+}
+
+// 5. Lo respondido sin conexión se apunta y se manda al volver, con lo que ya tiene la web para subir días.
+{
+  const DAYS=[{id:'2026-12-28',questions:[{id:'a'}]},{id:'2026-12-29',questions:[{id:'b'},{id:'c'}]}],subidas=[];let red=false,jugador=0;
+  const p=pagina({app:{...APP,conectada:false},DAYS,currentDay:DAYS[1],activeDay:DAYS[1],getGuesses:()=>[],playerId:()=>'yo',
+    respuesta:()=>{if(!red)throw new TypeError('Load failed');return new Response('{}',{status:200})},
+    syncPlayer:async()=>{jugador++;await p.ctx.fetch('/api/jugador',{method:'POST'})},
+    uploadLocalDays:async hechos=>subidas.push(Object.keys(hechos)),loadDailyDistribution(){}});
+  const busca=p.documento.querySelector;let partida=null;p.documento.querySelector=cuál=>cuál.startsWith('dialog[open]')?partida:busca(cuál);p.carga(PANTALLAS);
+  assert.match(p.avisos[0],/Sin conexión\. El reto de hoy se puede jugar igual/);
+  for(const question of ['b','c'])await assert.rejects(p.ctx.fetch('/api/answers',{method:'POST',body:JSON.stringify({player:'yo',question,guess:3})}),/Load failed/);
+  assert.equal(p.storage['faraday:app:por-enviar'],'["2026-12-29"]','Un día se apunta una vez');
+  p.documento.emite('faraday:red',{detail:{conectada:false}});red=true;p.ctx.FaradayApp.conectada=true;
+  p.documento.emite('faraday:red',{detail:{conectada:true}});await vuelta();
+  assert.match(p.avisos.at(-1),/Vuelve la corriente/);
+  // En otra partida no se habla del reto: solo en la portada o dentro de él.
+  partida=nodo();p.documento.emite('faraday:red',{detail:{conectada:false}});assert.equal(p.avisos.at(-1),'Sin conexión. Lo jugado está guardado.');
+  partida=null;p.documento.emite('faraday:red',{detail:{conectada:true}});await vuelta();assert.equal(jugador,1,'La app arrancó sin red: antes hace falta la identidad');
+  assert.deepEqual(subidas,[['2026-12-28']],'Solo se manda el día apuntado');assert.equal(p.storage['faraday:app:por-enviar'],undefined);
+  // Un fallo del servidor también se apunta; una respuesta que rechaza, no.
+  p.respuesta=async()=>new Response('{}',{status:503});await p.ctx.fetch('/api/answers',{method:'POST',body:'{"question":"a"}'});assert.equal(p.storage['faraday:app:por-enviar'],'["2026-12-28"]');
+  p.documento.emite('faraday:cuenta',{detail:{available:false,account:null}});assert.equal(p.storage['faraday:app:por-enviar'],undefined,'Al salir de la cuenta no queda nada pendiente');
+  p.respuesta=async()=>new Response('{}',{status:409});await p.ctx.fetch('/api/answers',{method:'POST',body:'{"question":"a"}'});assert.equal(p.storage['faraday:app:por-enviar'],undefined);
+}
+
+// 6. El recordatorio: el permiso solo se pide si se toca.
+{
+  function monta({concede=true,estado={},dia='2026-12-29',storage={}}={}){
+    const llamadas=[],ahora={puesto:false,hora:20,minuto:0,permiso:'prompt',...estado},extra=nodo();
+    extra.querySelector=busca=>extra.puestos.find(uno=>uno.className.includes(busca.slice(1))&&!uno.quitado)||null;
+    const recordatorio={estado:async()=>({...ahora}),poner:async hora=>{llamadas.push(['poner',{...hora}]);if(!concede){ahora.permiso='denied';return false}Object.assign(ahora,hora,{puesto:true,permiso:'granted'});return true},quitar:async()=>{llamadas.push(['quitar']);ahora.puesto=false}};
+    const p=pagina({app:{...APP,recordatorio},lista:true,storage,activeDay:{id:dia}});p.porId['summary-extra']=extra;p.carga(PANTALLAS);
+    return Object.assign(p,{llamadas,extra,resumen:async detail=>{p.documento.emite('faraday:view',{detail:{view:'summary',mode:'daily',...detail}});await vuelta();return extra.puestos.filter(uno=>!uno.quitado).length}});
+  }
+  let p=monta();assert.equal(await p.resumen({mode:'archive'}),0);assert.equal(await p.resumen(),1);assert.equal(await p.resumen(),1,'La invitación no se repite');
+  assert.deepEqual(p.llamadas,[],'Enseñarla no pide permiso');
+  await p.extra.puestos[0].emite('click',clic('[data-aviso]',{aviso:'si'}));assert.deepEqual(p.llamadas,[['poner',{hora:20,minuto:0}]]);
+  assert.match(p.extra.puestos[0].querySelector('p').textContent,/20:00/);
+  p=monta();await p.resumen();await p.extra.puestos[0].emite('click',clic('[data-aviso]',{aviso:'no'}));assert.deepEqual(p.llamadas,[]);assert.equal(await p.resumen(),0,'«Ahora no» es que no');
+  p=monta({concede:false});await p.resumen();await p.extra.puestos[0].emite('click',clic('[data-aviso]',{aviso:'si'}));assert.match(p.extra.puestos[0].querySelector('p').textContent,/Ajustes › Notificaciones › Faraday/);
+  assert.equal(await monta({estado:{puesto:true}}).resumen(),0);assert.equal(await monta({estado:{permiso:'denied'}}).resumen(),0);assert.equal(await monta({dia:'2026-12-20'}).resumen(),0);
+  // El interruptor del menú, que está siempre.
+  p=monta();const fila=p.menu.puestos[0],interruptor=fila.querySelector('[role=switch]');await vuelta();
+  assert.equal(interruptor.atributos['aria-checked'],'false');await interruptor.emite('click',{});assert.equal(interruptor.atributos['aria-checked'],'true');
+  assert.equal(fila.querySelector('.app-hora').hidden,false);assert.equal(fila.querySelector('input').value,'20:00');
+  await interruptor.emite('click',{});assert.equal(p.llamadas.at(-1)[0],'quitar');assert.equal(interruptor.atributos['aria-checked'],'false');
+  p=monta({concede:false});await p.menu.puestos[0].querySelector('[role=switch]').emite('click',{});assert.match(p.menu.puestos[0].querySelector('[role=status]').textContent,/Ajustes/);
+}
+
+// 7. La oferta de seguir jugando y la de la pista: anuncio en la web, recarga en la app.
+{
+  const oferta=async(app,estado)=>{
+    const slot={dataset:{continueSlot:'trends'},innerHTML:''},p=pagina({app,respuesta:()=>{if(!estado)throw new TypeError('Load failed');return Response.json(estado)}});
+    p.documento.querySelectorAll=busca=>busca==='[data-continue-slot]'?[slot]:[];p.carga('dist/continuations.js');await vuelta();return {texto:slot.innerHTML,slot,p};
+  };
+  const primera={date:'2026-12-29',seconds:60,plus:false};
+  const web=(await oferta(null,primera)).texto,movil=(await oferta(APP,primera)).texto;
+  assert.match(web,/También puedes seguir gratis/);assert.match(web,/Ver anuncio de prueba · 60&nbsp;s y jugar otras tres gráficas/);assert.match(web,/Sin límite de anuncios/);assert.match(web,/Duración de prueba/);
+  assert.match(movil,/Recargar 60&nbsp;s y jugar otras tres gráficas/);assert.doesNotMatch(movil,/anuncio|Plus|prueba|undefined/i);
+  for(const estado of [{...primera,plus:true},{...primera,free:true},{...primera,id:'x'},{...primera,ready:true}]){
+    assert.doesNotMatch((await oferta(APP,estado)).texto,/anuncio|Plus|prueba|undefined/i);assert.doesNotMatch((await oferta(null,estado)).texto,/recarga|undefined/i);
+  }
+  assert.match((await oferta(null,null)).texto,/Los anuncios para continuar no están disponibles ahora/);
+  // Sin red se dice, y al volver se pregunta otra vez sin tocar nada.
+  const corte=await oferta({...APP,conectada:false},null);assert.match(corte.texto,/hace falta conexión/);
+  corte.p.respuesta=async()=>Response.json(primera);corte.p.documento.emite('faraday:red',{detail:{conectada:true}});await vuelta();assert.match(corte.slot.innerHTML,/Recargar 60/);
+
+  const pista=app=>{const p=pagina({app,Ads:{SECONDS:15,simulated:!app,rewarded:async()=>false}}).carga('dist/pistas.js');p.ctx.Pistas.open({id:'q',answer:5,unit:'x'},()=>{});return p};
+  assert.match(pista(null).creados[0].innerHTML,/Ver un anuncio.*De momento el anuncio es de prueba/s);
+  const p=pista(APP);assert.match(p.creados[0].innerHTML,/Gratis: espera 15&nbsp;s/);assert.doesNotMatch(p.creados[0].innerHTML,/anuncio|prueba/i);
+  p.creados[0].emite('click',clic('[data-hint-ad]'));await vuelta();assert.deepEqual(p.avisos,['Sin recarga completa no hay pista.']);
+}
+
+// 8. El pase: en la app solo está la pista gratuita, también para quien tenga Plus en la web.
+{
+  const hito=(id,track)=>({id,track,name:id,step:0,steps:5,goal:5,progress:5,done:true,locked:false,complete:false,text:'Juega 5 retos',reward:{coins:10,pp:20}});
+  const premio=(state,amount)=>({kind:'coins',amount,state});
+  const vista={season:{id:'t1',n:1,name:'Pioneros',days:33},account:true,plus:true,level:2,levels:2,into:0,step:120,earn:{day:30,daySet:10,week:90,weekSet:30},waiting:0,todo:3,ready:3,previous:null,
+    missions:[{id:'m1',scope:'day',text:'Misión extra',goal:1,progress:1,done:true,claimed:false,locked:false,coins:20,pp:30}],chains:[hito('constante','free'),hito('leyenda','plus')],
+    track:[{level:1,free:premio('ready',20),plus:premio('ready',50)},{level:2,free:null,plus:premio('ready',80)}]};
+  const pase=async app=>{
+    const p=pagina({app,Progress:{cloud:async()=>structuredClone(vista),redraw(){},look:()=>({body:'hombre'}),planOffer:()=>({})}}).carga('dist/pase.js');p.porId['profile-main']={contains:()=>true};
+    await p.ctx.Pase.load(true);
+    // Las tres vistas del pase, como si se tocaran sus pestañas.
+    const ver=paseSub=>{p.documento.emite('click',{target:{closest:()=>({dataset:{paseSub}})}});return p.ctx.Pase.body()};
+    return Object.assign(p.ctx.Pase,{hitos:ver('hitos'),premios:ver('premios')});
+  };
+  const movil=await pase(APP),web=await pase(null);
+  assert.equal(movil.todo(),2,'Un hito y un premio: lo de Plus no se cuenta');assert.equal(web.todo(),6);
+  assert.equal(movil.plusMissions(),'');assert.match(web.plusMissions(),/Misiones Plus/);
+  assert.doesNotMatch(movil.header()+movil.tabs()+movil.hitos+movil.premios,/Plus|suscripción|leyenda|undefined/);assert.match(web.header(),/Pase Plus activo/);
+  assert.match(movil.header(),/Recoger 1 premio del pase/);assert.match(movil.hitos,/constante/);assert.match(movil.premios,/Nivel 1, gratis: 20 faradios\. Listo para recoger/);
+  assert.match(web.hitos,/leyenda/);assert.match(web.premios,/Nivel 2, Plus: 80 faradios/);assert.match(web.premios,/👑 Plus/);
+  const sinRed=pagina({app:{...APP,conectada:false}}).carga('dist/pase.js').ctx.Pase;assert.match(sinRed.header(),/Sin conexión\. Tu pase vuelve/);
+}
+
+// 9. La hoja de estilos respeta «reducir movimiento».
+assert.match(leer(PANTALLAS),/@media\(prefers-reduced-motion:reduce\)\{\.recarga/);
+console.log('pantallas de la app: recarga 15/60 s, avisos sin anuncios, respuestas sin conexión, recordatorio y pase sin Plus correctos');

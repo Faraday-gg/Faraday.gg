@@ -1,0 +1,226 @@
+# Compila la app de iOS y la recorre en un iPhone simulado. Sin firma, sin cuenta de Apple y sin secretos.
+# Las pruebas juegan contra el servidor local del propio Mac de GitHub: nunca escriben en producción.
+name: iOS
+
+on:
+  pull_request:
+    branches: [preprod, main]
+    paths: ['ios-app/**', 'dist/**', 'lib/**', 'scripts/ios/**', 'content-engine.mjs', 'preview-server.mjs', 'tests/app-*.test.mjs', '.github/workflows/ios.yml']
+  workflow_dispatch:
+    inputs:
+      dispositivo:
+        description: iPhone simulado
+        type: choice
+        options: [iPhone 17, iPhone 17e, iPhone Air, iPhone 18 Pro Max]
+        default: iPhone 17
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  # «xcode-27» es la única imagen estándar con Xcode 27, que exige Capacitor 9 (macos-26 y macos-latest se quedan en Xcode 26).
+  DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+  APP_ID: gg.faraday.app
+  # Con «localhost», no con 127.0.0.1: desde iOS 17 las direcciones IP por HTTP están bloqueadas.
+  FARADAY_API: http://localhost:4173
+  CAP_TELEMETRY_DISABLED: '1'
+
+jobs:
+  compilar:
+    name: Compilar
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: ios-app/package-lock.json
+
+      - name: Versiones
+        run: |
+          echo "Imagen $ImageOS $ImageVersion · $(xcodebuild -version | tr '\n' ' ')· Node $(node --version)" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Pruebas de la parte web de la app
+        run: |
+          node tests/app-ios.test.mjs
+          node tests/app-pantallas.test.mjs
+
+      - name: Preparar la web y el proyecto
+        working-directory: ios-app
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run web
+          npx cap sync ios
+          # La app de pruebas tiene que hablar con el servidor local. Si no, se para aquí.
+          grep -qF "const API='$FARADAY_API'" ios/App/App/public/app-ios.js || { echo "::error::app-ios.js no usa FARADAY_API: las pruebas escribirían en producción"; exit 1; }
+          node herramientas/comprobar-ios.mjs
+          plutil -lint ios/App/App.xcodeproj/project.pbxproj ios/App/App/Info.plist
+          # Solo en esta copia: permiso para el servidor local por HTTP.
+          plutil -replace NSAppTransportSecurity -json '{"NSAllowsLocalNetworking":true}' ios/App/App/Info.plist
+
+      - name: Compilar la app y sus pruebas para el simulador
+        working-directory: ios-app
+        run: |
+          mkdir -p "$RUNNER_TEMP/salida"
+          xcodebuild build-for-testing \
+            -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/dd" \
+            ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO \
+            CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO DEVELOPMENT_TEAM= \
+            2>&1 | tee "$RUNNER_TEMP/salida/compilar.log" | xcbeautify --renderer github-actions
+          cp ios/App/App.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved "$RUNNER_TEMP/salida/" || true
+          # En un tar: los artefactos sueltos pierden los permisos de ejecución.
+          tar -C "$RUNNER_TEMP/dd/Build" -czf "$RUNNER_TEMP/simulador.tgz" Products
+
+      - name: Compilar para un iPhone real, sin firmar
+        if: github.event_name == 'workflow_dispatch'
+        working-directory: ios-app
+        run: |
+          xcodebuild build \
+            -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/dd-iphone" \
+            COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO \
+            2>&1 | tee "$RUNNER_TEMP/salida/compilar-iphone.log" | xcbeautify --renderer github-actions
+
+      - name: Librerías que no están en iOS 16 y 17
+        run: |
+          # SwiftUICore nació en iOS 18: enlazada como obligatoria, la app se cierra al abrirla en un iPhone anterior (ionic-team/capacitor#8844).
+          find "$RUNNER_TEMP"/dd*/Build/Products/*/App.app -type f \( -name App -o -name '*.dylib' \) > "$RUNNER_TEMP/binarios.txt"
+          test -s "$RUNNER_TEMP/binarios.txt"
+          while read -r BINARIO; do
+            if otool -l "$BINARIO" | awk '$1 == "cmd" { fija = ($2 == "LC_LOAD_DYLIB") } fija && $1 == "name" && /SwiftUICore/ { mal = 1 } END { exit !mal }'; then
+              echo "::warning::${BINARIO#"$RUNNER_TEMP"/} exige SwiftUICore: prueba la app en un iPhone con iOS 16 o 17 antes de publicarla"
+            fi
+          done < "$RUNNER_TEMP/binarios.txt"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: app-simulador
+          path: ${{ runner.temp }}/simulador.tgz
+          retention-days: 3
+          compression-level: 0
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: registro-compilacion
+          path: ${{ runner.temp }}/salida
+          retention-days: 7
+
+  probar:
+    name: Probar en el iPhone simulado
+    needs: compilar
+    runs-on: xcode-27
+    timeout-minutes: 60
+    env:
+      IPHONE: ${{ inputs.dispositivo || 'iPhone 17' }}
+      # iOS 27.0 se cuelga en esta imagen (actions/runner-images#15374) y 27.1 solo existe para el iPhone Duo (#15000).
+      IOS: com.apple.CoreSimulator.SimRuntime.iOS-27-2
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: app-simulador
+          path: ${{ runner.temp }}
+
+      - name: Servidor local de Faraday
+        run: |
+          mkdir -p "$RUNNER_TEMP/salida/capturas"
+          tar -C "$RUNNER_TEMP" -xzf "$RUNNER_TEMP/simulador.tgz"
+          ANSWERS_FILE="$RUNNER_TEMP/respuestas.json" PORT=4173 nohup node preview-server.mjs > "$RUNNER_TEMP/salida/servidor.log" 2>&1 &
+          curl -fsS --retry 20 --retry-delay 1 --retry-all-errors -o /dev/null "$FARADAY_API/api/calendar"
+
+      - name: Arrancar el iPhone
+        timeout-minutes: 20
+        run: |
+          UDID=$(xcrun simctl list devices available --json | jq -r --arg ios "$IOS" --arg nombre "$IPHONE" '[.devices[$ios][]? | select(.name == $nombre)][0].udid // empty')
+          if [ -z "$UDID" ]; then echo "::error::La imagen $ImageVersion no trae $IPHONE con $IOS"; xcrun simctl list devices available; exit 1; fi
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          # En modo oscuro a propósito: la app es siempre clara, y así se ve si la hora queda blanca sobre crema.
+          xcrun simctl ui "$UDID" appearance dark
+          # El primer arranque deja el Mac muy cargado: se le dan hasta 5 minutos para calmarse.
+          for _ in $(seq 20); do
+            CARGA=$(sysctl -n vm.loadavg | awk '{print int($2)}'); echo "Carga $CARGA"
+            if [ "$CARGA" -lt 25 ]; then break; fi
+            sleep 15
+          done
+          echo "Imagen $ImageVersion · $IPHONE · carga $CARGA" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Instalar y abrir la app
+        timeout-minutes: 8
+        run: |
+          xcrun simctl install "$UDID" "$RUNNER_TEMP/Products/Debug-iphonesimulator/App.app"
+          xcrun simctl launch --stdout="$RUNNER_TEMP/salida/app.log" --stderr="$RUNNER_TEMP/salida/app-errores.log" "$UDID" "$APP_ID"
+          sleep 25
+          xcrun simctl io "$UDID" screenshot "$RUNNER_TEMP/salida/capturas/0-primer-arranque.png"
+          xcrun simctl spawn "$UDID" launchctl list | grep -F "$APP_ID" || { echo "::error::La app se ha cerrado sola"; exit 1; }
+          xcrun simctl terminate "$UDID" "$APP_ID"
+
+      - name: Pruebas de interfaz
+        timeout-minutes: 30
+        run: |
+          # Con «set -m», el proceso de fondo sí recibe la señal que cierra bien el vídeo.
+          set -m
+          xcrun simctl io "$UDID" recordVideo --codec=h264 --force "$RUNNER_TEMP/salida/recorrido.mp4" > "$RUNNER_TEMP/salida/video.log" 2>&1 &
+          VIDEO=$!
+          set +e
+          xcodebuild test-without-building \
+            -xctestrun "$(ls "$RUNNER_TEMP"/Products/*.xctestrun)" \
+            -destination "platform=iOS Simulator,id=$UDID" -destination-timeout 180 \
+            -resultBundlePath "$RUNNER_TEMP/Pruebas.xcresult" \
+            -parallel-testing-enabled NO -collect-test-diagnostics never \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 480 \
+            -retry-tests-on-failure -test-iterations 2 \
+            2>&1 | tee "$RUNNER_TEMP/salida/pruebas.log" | xcbeautify --renderer github-actions
+          CODIGO=${PIPESTATUS[0]}
+          kill -INT "$VIDEO"
+          for _ in $(seq 20); do kill -0 "$VIDEO" 2>/dev/null || break; sleep 1; done
+          kill -9 "$VIDEO" 2>/dev/null
+          exit "$CODIGO"
+
+      - name: La respuesta ha llegado al servidor
+        run: jq -e '[.. | numbers] | length > 0' "$RUNNER_TEMP/respuestas.json"
+
+      - name: Recoger capturas y registro
+        if: always() && env.UDID != ''
+        timeout-minutes: 6
+        run: |
+          set +e
+          xcrun xcresulttool export attachments --path "$RUNNER_TEMP/Pruebas.xcresult" --output-path "$RUNNER_TEMP/salida/capturas/pruebas"
+          xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/Pruebas.xcresult" | jq -r '"Pruebas: \(.passedTests) bien, \(.failedTests) mal"' >> "$GITHUB_STEP_SUMMARY"
+          xcrun simctl spawn "$UDID" log show --last 20m --style compact --predicate 'process == "App" OR process BEGINSWITH "com.apple.WebKit"' > "$RUNNER_TEMP/salida/iphone.log"
+          cp ~/Library/Logs/DiagnosticReports/App-*.ips "$RUNNER_TEMP/salida/" 2>/dev/null
+          exit 0
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        timeout-minutes: 5
+        with:
+          name: capturas-registro-y-video
+          path: ${{ runner.temp }}/salida
+          retention-days: 7
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        timeout-minutes: 5
+        with:
+          name: resultado-de-xcode
+          path: ${{ runner.temp }}/Pruebas.xcresult
+          retention-days: 3
+          if-no-files-found: ignore

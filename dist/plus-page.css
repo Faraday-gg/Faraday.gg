@@ -27,7 +27,7 @@ html.plus-page-open,html.plus-page-open body{overflow:hidden}
 .plus-page-avatar{position:relative;margin:0 0 10px;width:clamp(96px,17vw,168px);aspect-ratio:1}
 .plus-page-avatar>:first-child{width:100%;height:100%;border:2px solid var(--ink);border-radius:50%;background:var(--yellow);overflow:hidden;box-shadow:0 0 0 5px color-mix(in srgb,var(--yellow) 30%,transparent)}
 .plus-page-avatar>:first-child svg,.plus-page-avatar>:first-child img{width:100%;height:100%}
-.plus-page-avatar-tag{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);padding:2px 9px;border:1.5px solid var(--ink);border-radius:20px;background:var(--coral);color:var(--ink);font:800 10px var(--font);letter-spacing:.12em}
+.plus-page-avatar-tag{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);padding:2px 9px;border:1.5px solid var(--ink);border-radius:20px;background:var(--coral);color:var(--ink);font:800 11px var(--font);letter-spacing:.1em}
 
 /* Panel de compra. */
 .plus-page-panel{grid-area:panel;display:grid;gap:12px;align-content:start;min-width:0}

@@ -48,7 +48,7 @@
 .league-rules ul{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}
 
 /* Una liga */
-.league-back{margin:0 0 6px;padding:0}
+.league-back{display:inline-flex;align-items:center;min-height:44px;margin:-14px 0 -7px;padding:0 12px 0 0}
 .league-content .duel-kicker{text-wrap:balance}
 .league-share{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:-6px 0 16px}
 .league-code{font:500 22px var(--num);letter-spacing:.18em;background:var(--cream);border-radius:12px;padding:6px 12px}
@@ -62,6 +62,7 @@
 .league-head .league-week i{background:none;font-style:normal;text-align:center;width:12px}
 .league-row-item:nth-child(even){background:#2026300a}
 .league-row-item.is-you{background:var(--yellow)}
+.league-row-item.is-you :is(.league-who small,.league-who>span:last-child>small){color:var(--ink)}
 .league-row-item.is-you .league-day.is-played{box-shadow:inset 0 0 0 1.5px var(--ink)}
 .league-pos{font:500 17px var(--num);font-variant-numeric:tabular-nums;text-align:center}
 .league-who{display:flex;align-items:center;gap:10px;min-width:0}
@@ -73,7 +74,7 @@
 .league-day{display:inline-block;width:12px;height:12px;border-radius:4px;background:#2026301a;flex:none}
 .league-day.is-before{opacity:.35}
 .league-day.is-today{box-shadow:inset 0 0 0 1.5px var(--ink);background:transparent}
-.league-day.is-played{background:#ffb627}.league-day.is-good{background:#2fd67b}.league-day.is-bad{background:var(--coral)}
+.league-day.is-played{background:#ffb627}.league-day.is-good{background:#2fd67b;border-radius:50%}.league-day.is-bad{background:var(--coral);border-radius:2px;transform:rotate(45deg) scale(.8)}
 .league-day.is-missed{background:transparent;box-shadow:inset 0 0 0 1.5px #20263066;position:relative}
 .league-day.is-missed::after{content:"";position:absolute;inset:5px 2px;background:#20263066;transform:rotate(-45deg);border-radius:2px}
 .league-avg{font:500 17px var(--num);font-variant-numeric:tabular-nums;text-align:right}

@@ -1,0 +1,69 @@
+/* Denunciar, bloquear y borrar la cuenta (moderacion.js, auth.js). Reutiliza el diálogo de «Tu cuenta» (styles.css). */
+.mod-dialog .auth-step h2{font-size:26px;overflow-wrap:anywhere}
+.mod-quote{margin:0 0 16px;padding:10px 14px;border-left:4px solid var(--coral);border-radius:0 12px 12px 0;background:var(--paper);font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.mod-reasons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 6px;padding:0;border:0;min-width:0}
+.mod-reasons label{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);font-size:14px;font-weight:700;line-height:1.25;cursor:pointer}
+.mod-reasons label:has(:checked){border-color:var(--ink);box-shadow:0 0 0 3px var(--yellow)}
+.mod-form .mod-reasons input,.mod-form .mod-also input{flex:none;width:18px;height:18px;margin:0;padding:0;accent-color:var(--ink)}
+.mod-form .mod-also{display:flex;align-items:flex-start;gap:9px;margin:4px 0;font-weight:600;line-height:1.35;cursor:pointer}
+.mod-list,.auth-erase-list{list-style:none;margin:0;padding:0}
+.mod-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;border-bottom:1.5px solid var(--line)}
+.mod-list b{min-width:0;overflow-wrap:anywhere}
+.mod-list .auth-link,.auth-tools .auth-link{min-height:44px}
+.mod-pick{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;border:0;padding:6px 0;background:none;color:inherit;font:700 15px/1.35 var(--font);text-align:left;overflow-wrap:anywhere;cursor:pointer}
+.mod-pick:after{content:'›';color:var(--muted)}
+.mod-dialog .auth-submit{width:100%}
+.mod-terms{margin-top:12px;font-size:13px}
+.mod-terms a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+/* La misma altura para el dedo en los enlaces de debajo del código y de «Borrar», sin mover nada. */
+.auth-row .auth-link{min-height:44px;margin-block:-9px}
+.auth-tools{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;margin-top:10px}
+.auth-tools .auth-link{color:var(--muted)}
+.auth-erase-list{display:grid;gap:6px;margin:0 0 16px;font-size:15px;line-height:1.45}
+.auth-erase-list li{padding-left:18px;position:relative}
+.auth-erase-list li:before{content:'';position:absolute;left:2px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--coral)}
+.auth-erase-plan{margin:0 0 16px;padding:12px 14px;border-radius:14px;background:var(--paper);font-size:14px;line-height:1.45}
+.auth-erase-plan[hidden]{display:none}
+.auth-erase-plan a{color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+#auth-erase-kept{margin-bottom:16px;font-size:14px}
+/* «Borrar mi cuenta» en Perfil › Tu cuenta. */
+.profile-account .profile-erase{min-height:44px;margin:0 0 0 -6px;color:var(--muted);font-size:14px}
+.auth-erase-now{max-width:calc(100% - 124px);padding-inline:14px;background:#b8321a;color:#fff}
+#auth-step-borrar .auth-row{justify-content:flex-end}
+/* Los accesos discretos dentro de cada pantalla */
+.chat-foot .chat-safety{display:flex;gap:4px 14px}
+.chat-foot .chat-safety[hidden]{display:none}
+.chat-safety button,.community-report,.social-report{border:0;padding:4px 0;background:none;color:inherit;font:700 12px/1.3 var(--font);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.chat-safety button{min-height:32px;color:var(--muted)}
+.community-foot .community-report{margin-left:auto;min-height:32px;color:var(--g-muted)}
+.community-consent{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.4;cursor:pointer}
+.community-consent input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--ink)}
+.community-consent a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+/* Lo que solo se ve en la app de iPhone: scripts/ios/preparar-web.mjs quita allí la marca (y no lleva lo de data-solo-web). */
+[data-solo-app]{display:none}
+.league-foot{display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px;margin-top:22px}
+.league-foot .duel-link{margin:0;min-height:44px}
+.casino-chat-log button{margin:0 .3em 0 0;border:0;padding:0;background:none;color:#ffdb70;font:inherit;font-weight:700;cursor:pointer}
+.casino-chat-log button:hover,.casino-chat-log button:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.social-messages li[data-social-message]{cursor:pointer}
+.social-messages .social-report{display:block;color:#51535a;font-weight:600}
+.social-safety{display:flex;flex-wrap:wrap;gap:0 24px}
+.friend-safety,.mod-tools{display:flex;flex-wrap:wrap;gap:0 16px;flex-basis:100%}
+.friend-safety button,.mod-tools button{min-height:32px;border:0;padding:4px 0;background:none;color:#51535a;font:700 12px/1.3 var(--font);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media(pointer:coarse){.casino-chat-log button{padding:9px 0}.chat-safety button,.community-foot .community-report,.social-messages .social-report,.friend-safety button,.mod-tools button{min-height:44px}}
+/* «Denunciar» y «Bloquear» de Moderation.tools: en una fila propia bajo lo que se denuncia, sin estrecharlo. */
+.mod-tools{margin:0;min-width:0}
+.mk-line:has(>.mod-tools),.circuit-friend,.circuit-current li,.circuit-sponsor,.social-results li,.friend-sent li{flex-wrap:wrap}
+/* En el móvil el nombre va en su propia línea: el estado y «Abrir» bajan en vez de partirlo. */
+@media(max-width:560px){.mk-line:has(>.mod-tools)>.mk-stack{flex-basis:100%}}
+.social-results li>.mod-tools{display:flex}
+/* El color del texto de cada pantalla: el gris fijo no se leía sobre la cumbre (azul), la invitación a una liga (coral)
+   ni la tarjeta de la pregunta. */
+.mod-tools button{color:inherit}
+/* El texto de quien te invitó se queda al lado de su avatar; los botones, debajo. */
+.circuit-sponsor>p{flex:1 1 0;min-width:0}
+.circuit-friend>.mod-tools,.circuit-current li>.mod-tools{display:flex}
+.ranked-top li>.mod-tools{grid-column:2/-1}
+.question-author{flex-wrap:wrap}
+.question-author>.mod-tools{display:flex;margin-top:-6px}
+@media(max-width:400px){.mod-reasons{grid-template-columns:1fr}}
