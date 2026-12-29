@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fffdf7">
-  <meta name="description" content="Qué datos trata Faraday.gg, para qué, con quién los comparte y cómo ejercer tus derechos.">
+  <meta name="description" content="Qué datos trata Faraday.gg en la web y en la aplicación para iPhone, para qué, con quién los comparte y cómo borrarlos.">
   <title>Política de privacidad — Faraday.gg</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/dmsans-v17-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/spacegrotesk-v22-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="legal.css">
+  <link rel="stylesheet" href="./legal.css">
 </head>
 <body class="legal-page">
   <header class="legal-header">
@@ -23,10 +23,11 @@
   <main class="legal-main">
     <p class="section-kicker">LEGAL</p>
     <h1>Política de privacidad</h1>
-    <p class="legal-updated">Última actualización: 25 de diciembre de 2026</p>
+    <p class="legal-updated">Última actualización: 29 de diciembre de 2026</p>
 
     <div class="legal-summary">
-      <p><strong>En resumen:</strong> puedes jugar sin registrarte. Para guardar tu partida usamos un identificador aleatorio, no tu nombre ni tu IP. Si creas una cuenta, guardamos tu correo. No vendemos tus datos y no usamos analítica de terceros. Hoy los anuncios que ves son simulados. Cuando activemos los anuncios reales de Google, serán siempre no personalizados y te pediremos permiso antes de usar cookies que no sean necesarias.</p>
+      <p data-solo-app><strong>En resumen:</strong> puedes jugar sin registrarte. Para guardar tu partida usamos un identificador aleatorio, no tu nombre ni tu IP. Si creas una cuenta, guardamos tu correo, y puedes borrarla cuando quieras desde la propia aplicación. No vendemos tus datos, no usamos analítica de terceros y no te seguimos por otras aplicaciones ni webs.</p>
+      <p data-solo-web><strong>En resumen:</strong> puedes jugar sin registrarte. Para guardar tu partida usamos un identificador aleatorio, no tu nombre ni tu IP. Si creas una cuenta, guardamos tu correo, y puedes borrarla cuando quieras desde el propio juego. No vendemos tus datos y no usamos analítica de terceros. Hoy los anuncios que ves son simulados. Cuando activemos los anuncios reales de Google, serán siempre no personalizados y te pediremos permiso antes de usar cookies que no sean necesarias.</p>
     </div>
 
     <h2>1. Quién es el responsable</h2>
@@ -35,31 +36,43 @@
     <h2>2. Qué datos tratamos</h2>
     <h3>Si juegas sin cuenta</h3>
     <ul>
-      <li><strong>Un identificador anónimo</strong> generado al azar en tu navegador. Se guarda en el almacenamiento local del navegador y en la cookie propia <code>faraday_jugador</code>, para no perder tu progreso.</li>
+      <li><strong>Un identificador anónimo</strong> generado al azar en tu navegador o en la aplicación. Se guarda en su almacenamiento local y en la cookie propia <code>faraday_jugador</code>, para no perder tu progreso.</li>
       <li><strong>Tus partidas:</strong> las cifras que respondes, la fecha, tus puntos, rachas, faradios, objetos, misiones y el avatar que montas.</li>
-      <li>Las notas de la calculadora y algunas preferencias (por ejemplo, el sonido) <strong>solo se guardan en tu navegador</strong>; no nos llegan.</li>
+      <li>Las notas de la calculadora y algunas preferencias (por ejemplo, el sonido) <strong>solo se guardan en tu navegador o en tu teléfono</strong>; no nos llegan. Las notas se borran al cerrar sesión.</li>
     </ul>
     <h3>Si juegas con otras personas</h3>
     <ul>
       <li><strong>El apodo y el avatar</strong> que eliges para amigos, ligas, duelos, clasificatorias y el circuito de amigos. Los ven los demás jugadores con los que coincides.</li>
-      <li><strong>Los mensajes</strong> que escribes en el chat de los duelos y en el chat con amigos, y a quién tienes como amigo o has bloqueado.</li>
-      <li><strong>Las preguntas que propones</strong> a la comunidad. Si se eligen, se publican con tu apodo y tu avatar.</li>
+      <li><strong>Los mensajes</strong> que escribes en los chats del juego, como el de tus amigos, y a quién tienes como amigo o has bloqueado.</li>
+      <li><strong>Las preguntas que propones</strong> a la comunidad. Antes las revisa OpenAI (lo explicamos en el punto 4). Si se eligen, se publican con tu apodo y tu avatar.</li>
+      <li><strong>Las denuncias:</strong> quién denuncia a quién, el motivo, lo que añadas y una copia del mensaje, el apodo o la pregunta. No le decimos a la otra persona quién la ha denunciado.</li>
+      <li data-solo-web><strong>La voz en los duelos</strong>, solo si la activas. El audio va cifrado y directo de tu navegador al de tu rival: no pasa por nuestros servidores ni se graba. Para conectarse, los dos navegadores se intercambian su dirección IP.</li>
     </ul>
     <h3>Si creas una cuenta</h3>
     <ul>
       <li><strong>Tu correo electrónico</strong>, para enviarte el código de acceso y reconocerte en otro dispositivo.</li>
-      <li>Si entras con <strong>Google, Apple, Discord o Twitch</strong>, el identificador y el nombre o alias que ese servicio nos facilita. No recibimos tu contraseña.</li>
+      <li data-solo-web>Si entras con <strong>Google, Apple, Discord o Twitch</strong>, el identificador y el nombre o alias que ese servicio nos facilita. No recibimos tu contraseña.</li>
     </ul>
-    <h3>Si te suscribes a Plus</h3>
-    <ul>
+    <h3 data-solo-web>Si te suscribes a Plus</h3>
+    <ul data-solo-web>
       <li>El pago lo gestiona <strong>Stripe</strong>. Nosotros no vemos ni guardamos el número de tu tarjeta. Guardamos si tu suscripción está activa, sus fechas y el identificador de cliente que nos da Stripe.</li>
+    </ul>
+    <h3>Si usas la aplicación para iPhone</h3>
+    <ul>
+      <li>Trata <strong>los mismos datos que la web</strong> para lo mismo: tu identificador, tus partidas y, si la creas, tu cuenta. Se entra solo con el código que te enviamos al correo.</li>
+      <li data-solo-web>No tiene anuncios, compras, suscripción, voz ni Salón, así que lo que esta política dice sobre eso no se aplica en ella.</li>
+      <li data-solo-app>Es gratuita y no incluye compras.</li>
+      <li><strong>No te sigue</strong> por otras aplicaciones ni webs, y no pide tu ubicación, tus contactos ni ver tus fotos. Si decides guardar la imagen de tu resultado, el iPhone te pide permiso para añadirla a Fotos.</li>
+      <li><strong>El recordatorio del reto</strong> es opcional. Lo programa el propio teléfono y la hora que eliges no nos llega.</li>
+      <li><strong>Al compartir</strong> se abre la hoja del iPhone y tú decides con quién. No sabemos a quién se lo mandas.</li>
+      <li>Apple gestiona la descarga. Si se lo permites en los ajustes del iPhone, nos da estadísticas de uso y de fallos que no dicen quién eres.</li>
     </ul>
     <h3>Datos técnicos</h3>
     <ul>
-      <li>Al visitar la web, nuestro proveedor de alojamiento recibe tu dirección IP y datos técnicos de la petición (navegador, hora), como cualquier servidor web. No usamos la IP ni la huella del dispositivo para identificarte.</li>
+      <li>Al visitar la web o usar la aplicación, nuestro proveedor de alojamiento recibe tu dirección IP y datos técnicos de la petición (navegador o aplicación, hora), como cualquier servidor web. No usamos la IP ni la huella del dispositivo para identificarte.</li>
     </ul>
-    <h3>Si ves anuncios</h3>
-    <ul>
+    <h3 data-solo-web>Si ves anuncios</h3>
+    <ul data-solo-web>
       <li><strong>Hoy</strong> los huecos de anuncios a los lados del juego son simulados: no cargan nada de terceros y no envían ningún dato a anunciantes.</li>
       <li><strong>Cuando los anuncios de Google estén activos</strong> (verás un aviso de consentimiento de Google y el enlace «Configuración de privacidad y cookies» al pie de la portada), tu navegador se conectará con Google para pedir los anuncios. Google recibirá datos técnicos como tu dirección IP, la página que visitas y, si lo permites, cookies o identificadores. Los usa para servir anuncios <strong>no personalizados</strong>, limitar cuántas veces ves el mismo anuncio, medirlos de forma agregada y prevenir el fraude. No le damos tu apodo, tu correo, tus partidas ni tu identificador de jugador.</li>
       <li>Si eres suscriptor Plus, no ves anuncios.</li>
@@ -71,14 +84,15 @@
         <thead><tr><th scope="col">Finalidad</th><th scope="col">Base legal</th></tr></thead>
         <tbody>
           <tr><td>Que puedas jugar, guardar tu progreso, recuperar tu partida y jugar con amigos.</td><td>Prestarte el servicio que pides (art. 6.1.b RGPD).</td></tr>
-          <tr><td>Gestionar tu cuenta y, si la contratas, tu suscripción.</td><td>Contrato (art. 6.1.b RGPD) y obligaciones legales de facturación (art. 6.1.c).</td></tr>
-          <tr><td>Moderar apodos, mensajes y preguntas, evitar trampas y abusos, y mantener la seguridad.</td><td>Interés legítimo en un juego seguro y justo (art. 6.1.f RGPD).</td></tr>
+          <tr><td>Gestionar tu cuenta<span data-solo-web> y, si la contratas, tu suscripción</span>.</td><td>Contrato (art. 6.1.b RGPD)<span data-solo-web> y obligaciones legales de facturación (art. 6.1.c)</span>.</td></tr>
+          <tr><td>Moderar apodos, mensajes y preguntas, atender las denuncias, evitar trampas y abusos, y mantener la seguridad.</td><td>Interés legítimo en un juego seguro y justo (art. 6.1.f RGPD).</td></tr>
+          <tr><td>Enviar a OpenAI la pregunta que propones, para revisarla y preparar su respuesta.</td><td>Tu consentimiento (art. 6.1.a RGPD), que te pedimos con una casilla antes de proponerla.</td></tr>
           <tr><td>Mostrar las distribuciones de respuestas de la comunidad.</td><td>Interés legítimo. Se muestran agregadas y sin identificar a nadie.</td></tr>
-          <tr><td>Cuando estén activos, mostrar anuncios no personalizados de Google a los lados del juego, con las cookies o identificadores que use Google para servirlos, limitar su frecuencia, medirlos y prevenir el fraude.</td><td>Tu consentimiento (art. 6.1.a RGPD y art. 22.2 LSSI), que pide el aviso de Google. Puedes retirarlo en «Configuración de privacidad y cookies». Si no lo das, el juego funciona igual.</td></tr>
+          <tr data-solo-web><td>Cuando estén activos, mostrar anuncios no personalizados de Google a los lados del juego, con las cookies o identificadores que use Google para servirlos, limitar su frecuencia, medirlos y prevenir el fraude.</td><td>Tu consentimiento (art. 6.1.a RGPD y art. 22.2 LSSI), que pide el aviso de Google. Puedes retirarlo en «Configuración de privacidad y cookies». Si no lo das, el juego funciona igual.</td></tr>
         </tbody>
       </table>
     </div>
-    <p>No tomamos decisiones automatizadas con efectos jurídicos sobre ti ni elaboramos perfiles con fines comerciales. A Google le pedimos siempre anuncios no personalizados.</p>
+    <p>No tomamos decisiones automatizadas con efectos jurídicos sobre ti ni elaboramos perfiles con fines comerciales.<span data-solo-web> A Google le pedimos siempre anuncios no personalizados.</span></p>
 
     <h2>4. Con quién los compartimos</h2>
     <p>No vendemos tus datos. Los tratan, por encargo nuestro y con contrato, estos proveedores:</p>
@@ -86,41 +100,53 @@
       <table class="legal-table">
         <thead><tr><th scope="col">Proveedor</th><th scope="col">Para qué</th></tr></thead>
         <tbody>
-          <tr><td>Vercel Inc.</td><td>Alojamiento de la web y del servidor (funciones en Frankfurt).</td></tr>
+          <tr><td>Vercel Inc.</td><td>Alojamiento de la web y del servidor del juego (funciones en Frankfurt).</td></tr>
           <tr><td>Supabase Inc.</td><td>Base de datos, cuentas y envío del código de acceso por correo.</td></tr>
-          <tr><td>OpenAI</td><td>Revisión automática de las preguntas que propones a la comunidad, para descartar contenido ofensivo. Solo recibe el texto de la pregunta.</td></tr>
-          <tr><td>Stripe</td><td>Cobro de la suscripción Plus, cuando esté disponible.</td></tr>
-          <tr><td>jsDelivr</td><td>Sirve la biblioteca con la que se dibujan en 3D tu avatar y el Salón. Al cargarla, tu navegador le envía tu dirección IP.</td></tr>
-          <tr><td>Google, Apple, Discord y Twitch</td><td>Solo si eliges entrar con ellos. Se rigen por sus propias políticas.</td></tr>
+          <tr><td>OpenAI</td><td>Revisión automática de las preguntas que propones a la comunidad, para descartar contenido ofensivo, y búsqueda de la respuesta de las elegidas. Solo recibe la pregunta, la unidad y la aclaración que escribes; nunca tu apodo, tu correo ni tu identificador.</td></tr>
+          <tr data-solo-web><td>Stripe</td><td>Cobro de la suscripción Plus, cuando esté disponible.</td></tr>
+          <tr data-solo-web><td>jsDelivr</td><td>Sirve en la web la biblioteca con la que se dibujan en 3D tu avatar y el Salón. Al cargarla, tu navegador le envía tu dirección IP. La aplicación para iPhone la lleva dentro y no la pide.</td></tr>
+          <tr data-solo-web><td>Google y Cloudflare</td><td>Solo si activas la voz en un duelo. Sus servidores reciben tu dirección IP para que tu navegador pueda conectarse con el de tu rival; el audio no pasa por ellos.</td></tr>
+          <tr><td>Apple</td><td>Distribuye la aplicación para iPhone en el App Store, con su propia política.</td></tr>
+          <tr data-solo-web><td>Google, Apple, Discord y Twitch</td><td>Solo si eliges entrar con ellos. Se rigen por sus propias políticas.</td></tr>
         </tbody>
       </table>
     </div>
-    <p><strong>Publicidad.</strong> Cuando los anuncios reales estén activos, Google (Google Ireland Limited, en el Espacio Económico Europeo) recibirá los datos técnicos que se explican en el punto 2 como tercero, con su propia política y solo con tu consentimiento. Cómo los usa lo explica en <a href="https://policies.google.com/technologies/partner-sites?hl=es" target="_blank" rel="noopener">cómo utiliza Google la información de los sitios web que usan sus servicios</a> y en su <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener">política de privacidad</a>. Hoy, con los anuncios simulados, Google no recibe nada por este motivo.</p>
+    <p data-solo-web><strong>Publicidad.</strong> Cuando los anuncios reales estén activos, Google (Google Ireland Limited, en el Espacio Económico Europeo) recibirá los datos técnicos que se explican en el punto 2 como tercero, con su propia política y solo con tu consentimiento. Cómo los usa lo explica en <a href="https://policies.google.com/technologies/partner-sites?hl=es" target="_blank" rel="noopener">cómo utiliza Google la información de los sitios web que usan sus servicios</a> y en su <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener">política de privacidad</a>. Hoy, con los anuncios simulados, Google no recibe nada por este motivo.</p>
     <p>Algunos de estos proveedores están en Estados Unidos. Las transferencias se amparan en el Marco de Privacidad de Datos UE-EE. UU. o en las cláusulas contractuales tipo de la Comisión Europea.</p>
 
     <h2>5. Cuánto tiempo los guardamos</h2>
     <ul>
-      <li>Los datos de juego y de la cuenta, mientras sigas jugando o tengas la cuenta, y hasta que nos pidas borrarlos.</li>
+      <li>Los datos de juego y de la cuenta, mientras sigas jugando o tengas la cuenta. Cuando la borras se eliminan en ese momento (punto 6).</li>
+      <li>Las denuncias, mientras hagan falta para revisarlas y para que el abuso no se repita. Si quien fue denunciado borra su cuenta, se vacían.</li>
       <li>La cookie <code>faraday_jugador</code> dura un año y se renueva cuando vuelves. Las cookies de sesión duran como máximo 60 días.</li>
-      <li>Los datos de facturación, el tiempo que exija la ley.</li>
+      <li data-solo-web>Los datos de facturación, el tiempo que exija la ley.</li>
       <li>Los registros técnicos del alojamiento, el tiempo que los conserve el proveedor para su funcionamiento y seguridad.</li>
-      <li>Las cookies de Google para los anuncios, cuando estén activos, el tiempo que indica Google en su política de cookies. Puedes borrarlas desde tu navegador.</li>
+      <li data-solo-web>Las cookies de Google para los anuncios, cuando estén activos, el tiempo que indica Google en su política de cookies. Puedes borrarlas desde tu navegador.</li>
     </ul>
 
-    <h2>6. Tus derechos</h2>
-    <p>Puedes pedir acceso a tus datos, corregirlos, borrarlos, oponerte a su tratamiento, limitarlo o recibirlos en un formato portable. Escríbenos a <span class="legal-pending">[correo de contacto]</span> indicando tu apodo o el correo de tu cuenta. Por ahora el borrado de la cuenta se hace así, a petición, y lo atendemos en el plazo máximo de un mes.</p>
+    <h2>6. Borrar tu cuenta y otros derechos</h2>
+    <h3>Borrar tu cuenta</h3>
+    <p>Lo haces tú, sin escribirnos, en la web y en la aplicación para iPhone: abre tu cuenta y pulsa «Borrar mi cuenta». Si juegas sin cuenta, en la misma pantalla está «Borrar mis datos». Antes de confirmar verás qué vas a perder, y no se puede deshacer.</p>
+    <ul>
+      <li><strong>Se borra en el momento:</strong> tu correo y tu cuenta, tu apodo y tu avatar, tu progreso (nivel, faradios, objetos, medallas y rachas), tus amistades y sus mensajes, tus mensajes en los demás chats, tu sitio en las ligas y las preguntas tuyas que aún no se han publicado.</li>
+      <li><strong>Se queda, sin nada que lleve a ti:</strong> lo que cuenta también para otras personas. Son las cifras que respondiste (para las medias), el resultado de tus duelos, las marcas de Ascensión, los movimientos del mercado, las denuncias que enviaste y tus preguntas ya publicadas, sin autor. Pasan a un alias al azar que no guardamos en ningún otro sitio.</li>
+      <li data-solo-web>Si tienes Plus, la suscripción se cancela en ese momento. Los datos de facturación se conservan el tiempo que exija la ley.</li>
+      <li>En las copias de seguridad de nuestro proveedor puede quedar rastro hasta que caduquen. No las usamos para nada más.</li>
+    </ul>
+    <h3>Tus otros derechos</h3>
+    <p>Puedes pedir acceso a tus datos, corregirlos, borrarlos, oponerte a su tratamiento, limitarlo o recibirlos en un formato portable. Escríbenos a <span class="legal-pending">[correo de contacto]</span> indicando tu apodo o el correo de tu cuenta. Lo atendemos en el plazo máximo de un mes.</p>
     <p>Si crees que no hemos atendido bien tu solicitud, puedes reclamar ante la <a href="https://www.aepd.es" target="_blank" rel="noopener">Agencia Española de Protección de Datos</a>.</p>
-    <p>También puedes borrar en cualquier momento los datos guardados en tu navegador desde su configuración; si borras a la vez la cookie y el almacenamiento local sin tener cuenta, empezarás de cero.</p>
+    <p>También puedes borrar en cualquier momento los datos guardados en tu navegador desde su configuración; si borras a la vez la cookie y el almacenamiento local sin tener cuenta, empezarás de cero. En el iPhone, al eliminar la aplicación se borra lo que guarda en el teléfono, pero no tu cuenta: para eso usa «Borrar mi cuenta».</p>
 
     <h2>7. Menores</h2>
-    <p>Faraday.gg es un juego de preguntas para todos los públicos, pero para crear una cuenta, usar el chat o suscribirse hay que tener al menos 14 años. Si tienes menos, necesitas el permiso de tu madre, padre o tutor. Si sabemos que una cuenta pertenece a un menor de 14 años sin ese permiso, la borraremos.</p>
-    <p>Como juegan menores y no sabemos la edad de cada jugador, cuando haya anuncios reales pediremos siempre anuncios no personalizados, nunca basados en tus intereses o tu historial. Si tienes menos de 14 años y te sale el aviso de consentimiento de Google, pide a tu madre, padre o tutor que lo decida contigo; rechazarlo no cambia nada en el juego.</p>
+    <p>Faraday.gg es un juego de preguntas para todos los públicos, pero para crear una cuenta o usar el chat<span data-solo-web>, y para suscribirse,</span> hay que tener al menos 14 años. Si tienes menos, necesitas el permiso de tu madre, padre o tutor. Si sabemos que una cuenta pertenece a un menor de 14 años sin ese permiso, la borraremos.</p>
+    <p data-solo-web>Como juegan menores y no sabemos la edad de cada jugador, cuando haya anuncios reales pediremos siempre anuncios no personalizados, nunca basados en tus intereses o tu historial. Si tienes menos de 14 años y te sale el aviso de consentimiento de Google, pide a tu madre, padre o tutor que lo decida contigo; rechazarlo no cambia nada en el juego.</p>
 
     <h2>8. Cookies</h2>
-    <p>Nuestras cookies son técnicas y propias, necesarias para el juego. Hoy no hay cookies de terceros. Cuando los anuncios de Google estén activos, Google podrá usar sus cookies solo si das tu permiso. Lo explicamos en la <a href="cookies.html">política de cookies</a>.</p>
+    <p>Nuestras cookies son técnicas y propias, necesarias para el juego.<span data-solo-web> Hoy no hay cookies de terceros. Cuando los anuncios de Google estén activos, Google podrá usar sus cookies solo si das tu permiso.</span> Lo explicamos en la <a href="cookies.html">política de cookies</a>.</p>
 
     <h2>9. Cambios</h2>
-    <p>Si cambiamos esta política, actualizaremos la fecha de arriba. Si el cambio es importante (por ejemplo, si añadimos analítica o un nuevo proveedor de publicidad), lo avisaremos en el juego y, cuando la ley lo exija, te pediremos permiso antes.</p>
+    <p>Si cambiamos esta política, actualizaremos la fecha de arriba. Si el cambio es importante (por ejemplo, si añadimos analítica o un proveedor nuevo<span data-solo-web> de publicidad</span>), lo avisaremos en el juego y, cuando la ley lo exija, te pediremos permiso antes.</p>
   </main>
 
   <footer class="legal-footer">

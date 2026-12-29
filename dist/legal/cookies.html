@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fffdf7">
-  <meta name="description" content="Qué cookies y almacenamiento local usa Faraday.gg, para qué, y qué cambia cuando hay anuncios de Google.">
+  <meta name="description" content="Qué cookies y almacenamiento local usa Faraday.gg, en la web y en la aplicación para iPhone, y para qué.">
   <title>Política de cookies — Faraday.gg</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/dmsans-v17-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/spacegrotesk-v22-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="legal.css">
+  <link rel="stylesheet" href="./legal.css">
 </head>
 <body class="legal-page">
   <header class="legal-header">
@@ -23,40 +23,51 @@
   <main class="legal-main">
     <p class="section-kicker">LEGAL</p>
     <h1>Política de cookies</h1>
-    <p class="legal-updated">Última actualización: 25 de diciembre de 2026</p>
+    <p class="legal-updated">Última actualización: 29 de diciembre de 2026</p>
 
     <div class="legal-summary">
       <p><strong>En resumen:</strong> nuestras cookies son propias y técnicas, imprescindibles para guardar tu partida y tu sesión. No usamos cookies de analítica.</p>
-      <p><strong>Hoy</strong> los huecos de anuncios que ves a los lados del juego en un ordenador son simulados: no cargan nada de terceros ni instalan cookies, y por eso no te mostramos ningún aviso para aceptarlas.</p>
-      <p><strong>Cuando activemos los anuncios reales de Google</strong>, Google podrá usar cookies para servir y medir anuncios no personalizados. Antes te pediremos permiso con un aviso, y podrás cambiar tu elección en «Configuración de privacidad y cookies», al pie de la portada. Si eres suscriptor Plus, no verás anuncios.</p>
+      <p data-solo-web><strong>Hoy</strong> los huecos de anuncios que ves a los lados del juego en un ordenador son simulados: no cargan nada de terceros ni instalan cookies, y por eso no te mostramos ningún aviso para aceptarlas.</p>
+      <p data-solo-web><strong>Cuando activemos los anuncios reales de Google</strong>, Google podrá usar cookies para servir y medir anuncios no personalizados. Antes te pediremos permiso con un aviso, y podrás cambiar tu elección en «Configuración de privacidad y cookies», al pie de la portada. Si eres suscriptor Plus, no verás anuncios.</p>
     </div>
 
     <h2>1. Qué son</h2>
-    <p>Las cookies son pequeños archivos que una web guarda en tu navegador. El almacenamiento local (<em>localStorage</em>) es parecido, pero sus datos no viajan al servidor en cada visita.</p>
+    <p>Las cookies son pequeños archivos que una web guarda en tu navegador. El almacenamiento local (<em>localStorage</em>) es parecido, pero sus datos no viajan al servidor en cada visita. La aplicación para iPhone usa las dos cosas, igual que la web.</p>
 
     <h2>2. Cookies que usamos</h2>
     <p>Todas son propias, solo las lee nuestro servidor (son <code>HttpOnly</code>: el código de la página no puede leerlas) y están exentas de consentimiento porque son necesarias para el servicio que pides (art. 22.2 de la LSSI).</p>
     <div class="legal-table-wrap">
-      <table class="legal-table">
+      <table class="legal-table legal-cards">
         <thead><tr><th scope="col">Cookie</th><th scope="col">Para qué</th><th scope="col">Duración</th></tr></thead>
         <tbody>
           <tr><td><code>faraday_jugador</code></td><td>Guarda tu identificador anónimo de jugador para recuperar tu progreso si el navegador lo pierde.</td><td>1 año, se renueva al volver</td></tr>
           <tr><td><code>faraday_sesion</code></td><td>Mantiene la sesión iniciada si tienes cuenta.</td><td>1 hora</td></tr>
           <tr><td><code>faraday_refresco</code></td><td>Renueva la sesión sin que tengas que volver a entrar.</td><td>60 días</td></tr>
-          <tr><td><code>faraday_pkce</code></td><td>Protege el inicio de sesión con Google, Apple, Discord o Twitch.</td><td>10 minutos</td></tr>
+          <tr><td><code>faraday_fin</code></td><td>Recuerda que tu sesión ha terminado, para comprobar si la cuenta se borró desde otro dispositivo.</td><td>Hasta que vuelves a abrir el juego, 60 días como mucho</td></tr>
+          <tr data-solo-web><td><code>faraday_pkce</code></td><td>Protege el inicio de sesión con Google, Apple, Discord o Twitch.</td><td>10 minutos</td></tr>
         </tbody>
       </table>
     </div>
 
     <h2>3. Almacenamiento local</h2>
-    <p>En el almacenamiento local de tu navegador guardamos tu identificador anónimo, tu progreso y tus resultados, las notas de la calculadora, tu avatar y preferencias como el sonido o el modo de juego. Algún dato pasajero, como la invitación de un amigo que estás aceptando, se guarda solo hasta que cierras la pestaña (<em>sessionStorage</em>). Sirve para que el juego funcione y cargue rápido, y no se usa para seguirte.</p>
+    <p>En el almacenamiento local de tu navegador guardamos tu identificador anónimo, tu progreso y tus resultados, las notas de la calculadora, tu avatar y preferencias como el sonido o el modo de juego. Si pides un código para entrar, guardamos también durante unos minutos el correo al que te lo hemos mandado, para que puedas ir a mirarlo y volver. Algún dato pasajero, como la invitación de un amigo que estás aceptando, se guarda solo hasta que cierras la pestaña (<em>sessionStorage</em>). Sirve para que el juego funcione y cargue rápido, y no se usa para seguirte.</p>
+    <h3>En la aplicación para iPhone</h3>
+    <ul>
+      <li>Las cookies de la tabla<span data-solo-web>, menos <code>faraday_pkce</code>,</span> y el almacenamiento local se guardan en el espacio privado de la aplicación. Ni Safari ni las demás aplicaciones pueden leerlos.</li>
+      <li>También guarda en el teléfono el calendario de retos, para que puedas seguir jugando sin conexión, y el recordatorio diario, si lo pones.</li>
+      <li>No hay cookies de terceros ni identificadores para seguirte.</li>
+      <li>Las páginas de fuera, como las fuentes de una pregunta, se abren en una ventana de Safari y siguen su propia política.</li>
+    </ul>
 
     <h2>4. Servicios de terceros</h2>
-    <p>Las tipografías se sirven desde la propia Faraday.gg, así que cargarlas no envía tu dirección IP a nadie más. La biblioteca que dibuja en 3D tu avatar y el Salón sí viene de otro servicio, jsDelivr, que recibe tu dirección IP al cargarla. Si entras con Google, Apple, Discord o Twitch, ese servicio puede usar sus propias cookies en su página de acceso, según su política.</p>
-    <p>Los anuncios para continuar partida y para ver una pista son, por ahora, simulados y no usan cookies.</p>
+    <p>Las tipografías se sirven desde la propia Faraday.gg, así que cargarlas no envía tu dirección IP a nadie más. <span data-solo-app>La aplicación lleva dentro la biblioteca que dibuja en 3D tu avatar y tampoco la pide a nadie.</span><span data-solo-web>La biblioteca que dibuja en 3D tu avatar y el Salón sí viene de otro servicio, jsDelivr, que recibe tu dirección IP al cargarla (la aplicación para iPhone la lleva dentro). Si entras con Google, Apple, Discord o Twitch, ese servicio puede usar sus propias cookies en su página de acceso, según su política. Si activas la voz en un duelo, unos servidores de Google y Cloudflare reciben tu dirección IP para conectar los dos navegadores, sin usar cookies.</span></p>
+    <p data-solo-web>Los anuncios para continuar partida y para ver una pista son, por ahora, simulados y no usan cookies.</p>
 
+    <h2 data-solo-app>5. Seguimiento</h2>
+    <p data-solo-app>No hay. No usamos cookies ni identificadores para seguirte y no compartimos tus datos con empresas que lo hagan.</p>
+    <section data-solo-web>
     <h2>5. Publicidad</h2>
-    <p>En un ordenador con la pantalla ancha, el juego puede mostrar dos columnas de anuncios, una a cada lado. No salen en el móvil ni en la tableta, ni en las modalidades a pantalla completa (casino, Ascensión, Archivo Vivo y Traza), ni durante un duelo, ni a los suscriptores Plus.</p>
+    <p>En un ordenador con la pantalla ancha, el juego puede mostrar dos columnas de anuncios, una a cada lado. No salen en el móvil ni en la tableta, ni en las modalidades a pantalla completa (casino, Ascensión, Archivo Vivo y Traza), ni durante un duelo, ni a los suscriptores Plus, ni en la aplicación para iPhone.</p>
     <h3>Hoy: anuncios simulados</h3>
     <p>Las columnas muestran un hueco con el texto «Anuncio simulado». No se carga ningún código de terceros, no se instalan cookies y no se envía ningún dato a anunciantes.</p>
     <h3>Cuando los anuncios de Google estén activos</h3>
@@ -69,9 +80,10 @@
       <li><strong>Nombres y duración:</strong> los decide Google y pueden cambiar. Los explica en <a href="https://policies.google.com/technologies/cookies?hl=es" target="_blank" rel="noopener">cómo utiliza Google las cookies</a>, y el uso que hace de los datos en los sitios que usan sus servicios, en <a href="https://policies.google.com/technologies/partner-sites?hl=es" target="_blank" rel="noopener">esta página de Google</a>.</li>
     </ul>
     <p>Nuestras cookies propias (las de la tabla del punto 2) no se usan para la publicidad ni se comparten con Google.</p>
+    </section>
 
     <h2>6. Cómo borrarlas</h2>
-    <p>Puedes borrar las cookies y el almacenamiento local desde la configuración de tu navegador. Si lo haces sin tener cuenta, perderás tu progreso; con cuenta, lo recuperarás al volver a entrar.</p>
+    <p>Puedes borrar las cookies y el almacenamiento local desde la configuración de tu navegador; en el iPhone se borran al eliminar la aplicación. Si lo haces sin tener cuenta, perderás tu progreso; con cuenta, lo recuperarás al volver a entrar.</p>
 
     <h2>7. Más información</h2>
     <p>Sobre cómo tratamos tus datos, consulta la <a href="privacidad.html">política de privacidad</a>.</p>
