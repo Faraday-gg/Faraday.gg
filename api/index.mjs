@@ -23,9 +23,13 @@
 //   APPLE_SIGNIN_APP y APPLE_SIGNIN_WEB opcionales; identificadores en Apple de la app (gg.faraday.app) y de la web (gg.faraday.web)
 //   MODERATION_WEBHOOK_URL opcional; webhook (Discord o Slack) que avisa de cada denuncia nueva, sin datos de jugadores
 //   MODERATION_EMAILS    opcional; direcciones separadas por comas que reciben un correo por las denuncias nuevas, sin datos de
-//                        jugadores. Necesita BREVO_API_KEY y CORREO_REMITENTE, nada más (docs/plus-web.md; solo Production)
+//                        jugadores. Necesita BREVO_API_KEY y CORREO_REMITENTE, nada más (docs/plus-web.md; solo Production).
+//                        También son las únicas que entran en /api/denuncias, la página donde se resuelven (lib/panel-denuncias.mjs):
+//                        con la cuenta de Faraday de ese correo y el código que llega a él. Sin la variable, la página no existe
+//   VERCEL_PROJECT_PRODUCTION_URL la pone Vercel: el dominio de producción, para el enlace de esos correos
 //   REVIEW_EMAIL, REVIEW_CODE y REVIEW_PASSWORD opcionales; cuenta de revisión de App Store: ese correo entra con un código fijo
-//                        de 8 a 10 cifras, sin enviar ningún mensaje. Si falta alguna, está apagada. Solo mientras Apple revisa
+//                        de 8 a 10 cifras, sin enviar ningún mensaje. Si falta alguna, está apagada. Solo mientras Apple revisa.
+//                        REVIEW_EMAIL nunca entra en /api/denuncias, aunque esté en MODERATION_EMAILS
 //   CRON_SECRET          secreto compartido con pg_cron y el cron de Vercel para llamar a /api/generar-dia y /api/repasar-devoluciones
 //   PUSH_VAPID_PUBLIC_KEY, PUSH_VAPID_PRIVATE_KEY y PUSH_VAPID_SUBJECT opcionales; avisos push de la web (docs/avisos.md)
 //   APNS_KEY, APNS_KEY_ID y APNS_TEAM_ID opcionales; avisos push de la app de iPhone. Sin unas ni otras, están apagados
@@ -76,7 +80,7 @@ function later(promise){
 }
 // La venta solo se abre en producción: las Preview comparten su base de datos.
 const correo=correoFromEnv(process.env),venta=process.env.VERCEL_ENV==='production'?process.env.PLUS_VENTA:'';
-const api=createApi({push:pushFromEnv(process.env),pushSecret:process.env.CRON_SECRET,cronSecret:process.env.CRON_SECRET,later,persistDays:false,store,generator,auth,moderate,stripe,titular:titularFromEnv(process.env),correo,venta,apple:appleFromEnv(),ads,adsText,notify:webhookNotice(process.env.MODERATION_WEBHOOK_URL),mail:mailNotice({correo,to:process.env.MODERATION_EMAILS,store:store.moderation,supabase:process.env.SUPABASE_URL}),trendScope:process.env.VERCEL_ENV==='production'?'publico':'preview'});
+const api=createApi({push:pushFromEnv(process.env),pushSecret:process.env.CRON_SECRET,cronSecret:process.env.CRON_SECRET,later,persistDays:false,store,generator,auth,moderate,stripe,titular:titularFromEnv(process.env),correo,venta,apple:appleFromEnv(),ads,adsText,notify:webhookNotice(process.env.MODERATION_WEBHOOK_URL),mail:mailNotice({correo,to:process.env.MODERATION_EMAILS,store:store.moderation,host:process.env.VERCEL_PROJECT_PRODUCTION_URL}),panel:{to:process.env.MODERATION_EMAILS,review:process.env.REVIEW_EMAIL},trendScope:process.env.VERCEL_ENV==='production'?'publico':'preview'});
 
 export default {
   async fetch(request){return await api.handle(request)??json(404,{error:'Ruta no disponible'})}

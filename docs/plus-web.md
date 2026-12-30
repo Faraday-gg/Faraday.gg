@@ -59,10 +59,10 @@ En este orden:
 1. `BREVO_API_KEY` y `CORREO_REMITENTE`: una cuenta de Brevo y un remitente verificado. Lo mejor es el dominio propio; sin él, Brevo puede cambiar el remitente o el correo acabar en spam. Las dos solas no abren el cobro.
 2. `MODERATION_EMAILS`: quién lo recibe, separado por comas. Por ejemplo, `persona@example.com, otra@example.com`. Van en el mismo correo y se ven entre sí.
 3. `CRON_SECRET`, que ya se usa para las jornadas: sin él no hay repaso diario.
-4. Que cada persona de la lista tenga **acceso al proyecto de Supabase** y pueda ejecutar consultas. Sin él, el correo le avisa pero no puede ver ni resolver nada.
+4. Que cada persona de la lista **entre en Faraday con esa misma dirección y el código que llega al correo**. Con Google, Apple, Discord o Twitch la página de denuncias no se abre, aunque el correo sea el mismo. En Supabase conviene tener encendido «Confirm email», para que nadie pueda ponerse un correo ajeno.
 5. Volver a desplegar.
 
-La primera denuncia de cada hora de reloj avisa enseguida. Si llegan más en esa hora, sale otro correo unos minutos después de que acabe: «hay más denuncias en esta hora», sin decir cuántas. Pueden ser dos si llegan en las dos medias horas: como mucho, tres por hora y persona. Además, el repaso diario (7:15 UTC) manda uno si queda alguna sin revisar, y así recoge lo que haya fallado. Nunca dicen el texto ni quién es. Se revisan en el editor SQL de Supabase; el correo trae el enlace y lo que hay que pegar.
+La primera denuncia de cada hora de reloj avisa enseguida. Si llegan más en esa hora, sale otro correo unos minutos después de que acabe: «hay más denuncias en esta hora», sin decir cuántas. Pueden ser dos si llegan en las dos medias horas: como mucho, tres por hora y persona. Además, el repaso diario (7:15 UTC) manda uno si queda alguna sin revisar, y así recoge lo que haya fallado. Nunca dicen el texto ni quién es. Se resuelven en la página privada `/api/denuncias`, que el correo enlaza. A quien no está en la lista, o no ha entrado, le sale «Ruta no disponible», como en cualquier dirección que no existe. Para la página basta con `MODERATION_EMAILS`: funciona aunque falte Brevo.
 
 **Antes de fiarte, pruébalo con Brevo de verdad:**
 
@@ -72,7 +72,7 @@ La primera denuncia de cada hora de reloj avisa enseguida. Si llegan más en esa
 
 Si Brevo falla después de apuntar la clave de un correo, da por mandado uno que no salió. No lo podemos distinguir: esas denuncias salen en el repaso diario, hasta 24 horas después.
 
-El plan gratuito de Brevo da 300 correos al día, y contamos uno por destinatario: son los mismos que usa el cobro. Para apagarlo, quita `MODERATION_EMAILS`. Si no llega nada, el registro de Vercel dice «Moderación, aviso» y el motivo.
+El plan gratuito de Brevo da 300 correos al día, y contamos uno por destinatario: son los mismos que usa el cobro. Para apagarlo, quita `MODERATION_EMAILS` (apaga también la página). Si no llega nada, el registro de Vercel dice «Moderación, aviso» y el motivo.
 
 ## Desistir y devolver
 

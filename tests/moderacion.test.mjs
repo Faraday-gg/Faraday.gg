@@ -96,8 +96,13 @@ try{
     for(const n of sent.slice(0,MODERATION.day))await good('Ana','moderacion',{action:'denunciar',kind:'lobby',to:beto,n,reason:'spam'});
     assert.equal((await call('Ana','moderacion',{action:'denunciar',kind:'lobby',to:beto,n:sent.at(-1),reason:'spam'})).status,429);
     const row=(reporter,ref)=>({reporter,target:hash(uuids.Beto),kind:'lobby',ref,reason:'spam',name:'',body:'',note:'',account:true});
-    for(let i=0;i<MODERATION.target;i++)await store.moderation.report(row(hash('r'+i),'x'+i),{max:10,targetMax:MODERATION.target,at:clock});
-    assert.equal((await store.moderation.list()).length,MODERATION.target,'Una campaña contra alguien no llena la tabla');
+    for(let i=0;i<MODERATION.target;i++)await store.moderation.report(row(hash('r'+i),'lobby:igual'),{max:10,targetMax:MODERATION.target,at:clock});
+    assert.equal((await store.moderation.list()).length,MODERATION.target,'Muchas denuncias del mismo mensaje no llenan la tabla');
+    // Pasado el tope, la primera de otro contenido se guarda; la segunda, mientras esa siga abierta, no.
+    const past=(who,ref)=>store.moderation.report(row(hash(who),ref),{max:10,targetMax:MODERATION.target,at:clock});
+    assert((await past('z1','lobby:grave')).id,'Nadie tapa una denuncia denunciándose antes');assert.deepEqual(await past('z2','lobby:grave'),{ok:true,full:true});
+    // De cada pregunta, las tres primeras, que son las que la ocultan.
+    const ask=who=>store.moderation.report({...row(hash(who),'pregunta-1'),kind:'pregunta'},{max:10,targetMax:MODERATION.target,at:clock});for(const who of ['p1','p2','p3'])assert((await ask(who)).id,who);assert.deepEqual(await ask('p4'),{ok:true,full:true});assert.deepEqual(await store.moderation.flagged('pregunta',MODERATION.hide),['pregunta-1']);
     // Quien llena su cupo denunciándose con invitados de usar y tirar no tapa las denuncias de las cuentas.
     const self=(who,account)=>({...row(hash(who),'apodo:x'+who),target:hash(uuids.Clara),account});
     for(let i=0;i<=MODERATION.target;i++)await store.moderation.report(self('falso'+i,false),{max:10,targetMax:MODERATION.target,at:clock});
@@ -181,6 +186,8 @@ try{
     // Con dos apodos iguales decide el avatar; si no se distinguen, no se bloquea a ciegas.
     const dani=rows.find(one=>one.avatar.hair==='corto');assert.equal((await call('Ana','moderacion',{action:'bloquear',kind:'liga',code,name:'Repe'})).status,404);
     await good('Ana','moderacion',{action:'bloquear',kind:'liga',code,name:dani.name,avatar:dani.avatar});assert.deepEqual([...await store.moderation.blocks(hash(uuids.Ana))].map(one=>one.blocked),[hash(uuids.Dani)]);
+    // Al denunciar, tampoco: con el mismo apodo y el mismo aspecto se dice que no se ha podido y qué hacer.
+    await store.leagues.updateProfile(hash(uuids.Clara),{name:'Repe',avatar:dani.avatar});const kept=(await store.moderation.list()).length,twins=await call('Ana','moderacion',{...report,name:'Repe',avatar:dani.avatar});assert.deepEqual([twins.status,twins.data.code],[409,'repetido']);assert.match(twins.data.error,/desde el lobby o desde un duelo/);assert.equal((await store.moderation.list()).length,kept);
     // Un apodo feo que ya estaba guardado se puede denunciar tal como se ve.
     await store.leagues.updateProfile(hash(uuids.Clara),{name:'puta',avatar:{}});await good('Ana','moderacion',{...report,name:'puta',avatar:{}});assert.equal((await last()).body,'puta');
   }
@@ -288,7 +295,7 @@ try{
       yo.pass=()=>{for(const [id,mail] of yo.queue)if(Date.parse(mail.scheduledAt)<=clock){yo.queue.delete(id);yo.sent.push(mail)}};
       return yo;
     };
-    const make=(post,store,extra={})=>{const logs=[];return {logs,...mailNotice({correo:createCorreo({clave:'clave-de-mentira',remitente:'avisos@example.com',fetch:post.fetch}),to:TO,store,supabase:'https://abc123.supabase.co',now:()=>clock,log:(...a)=>logs.push(a.join(' ')),pause:async()=>{},...extra})}};
+    const make=(post,store,extra={})=>{const logs=[];return {logs,...mailNotice({correo:createCorreo({clave:'clave-de-mentira',remitente:'avisos@example.com',fetch:post.fetch}),to:TO,store,host:'faraday.example',now:()=>clock,log:(...a)=>logs.push(a.join(' ')),pause:async()=>{},...extra})}};
     let who=0;const add=async store=>(await store.report({reporter:hash('r'+ ++who),target:hash('t'+who),kind:'lobby',ref:'lobby:'+who,reason:'acoso',name:'ApodoSecreto',body:'texto denunciado',note:'nota privada',account:true},{max:9,targetMax:99,at:clock})).id;
     const tell=async(mail,store)=>mail.notify({id:await add(store),kind:'lobby',reason:'acoso'});
     clock=Date.parse('2026-12-30T10:05:00Z');
@@ -296,14 +303,16 @@ try{
     {
       const post=brevo(),store=fileModeration(),mail=make(post,store);await tell(mail,store);
       const [one]=post.sent;assert.equal(post.sent.length,1);assert.deepEqual(one.to,[{email:'persona@example.com'},{email:'otra@example.com'}]);
-      assert.match(one.textContent,/mensaje del lobby, por acoso o amenazas/);assert.match(one.textContent,/11:05:00 \(hora de Madrid\)/);assert.match(one.textContent,/supabase\.com\/dashboard\/project\/abc123\/sql\/new/);assert.equal(one.textContent.match(/report_resolve\(1, /g).length,3,'Las tres órdenes llevan su número');assert.match(one.textContent,/copia solo una/);
+      assert.match(one.textContent,/mensaje del lobby, por acoso o amenazas/);assert.match(one.textContent,/11:05:00 \(hora de Madrid\)/);assert.match(one.textContent,/^Abrir las denuncias: https:\/\/faraday\.example\/api\/denuncias$/m);assert.match(one.htmlContent,/<a href="https:\/\/faraday\.example\/api\/denuncias" [^>]*>Abrir las denuncias<\/a>/);assert.match(one.textContent,/Si pone "Ruta no disponible", entra antes en Faraday con este correo y el código que te llega/);
       // Dos instancias, una detrás de otra: un solo correo más, al acabar la hora, con todas.
       const other=make(post,store);for(let i=0;i<3;i++){wait(60000);await tell(i%2?mail:other,store)}
       assert.equal(post.sent.length,1);assert.equal(post.queue.size,1);clock=Date.parse('2026-12-30T11:02:00Z');post.pass();
-      assert.equal(post.sent.length,2);assert.equal(post.sent[1].subject,'Hay más denuncias en Faraday.gg');assert.match(post.sent[1].textContent,/Hay más denuncias en esta hora: .*entre las 11:00 y las 12:00/);assert.match(post.sent[1].textContent,/report_resolve\(NÚMERO, /);assert.doesNotMatch(post.sent[1].textContent,/report_resolve\(\d/);
+      assert.equal(post.sent.length,2);assert.equal(post.sent[1].subject,'Hay más denuncias en Faraday.gg');assert.match(post.sent[1].textContent,/Hay más denuncias en esta hora: .*entre las 11:00 y las 12:00/);assert.match(post.sent[1].textContent,/faraday\.example\/api\/denuncias$/m);
       // A la hora siguiente vuelve a salir enseguida.
       await tell(other,store);assert.equal(post.sent.length,3);assert.equal(post.sent[2].subject,'Denuncia nueva en Faraday.gg');
-      for(const letter of post.sent)assert.doesNotMatch(JSON.stringify(letter),/ApodoSecreto|texto denunciado|nota privada|[a-f0-9]{64}/);
+      for(const letter of post.sent)assert.doesNotMatch(JSON.stringify(letter),/ApodoSecreto|texto denunciado|nota privada|[a-f0-9]{64}|report_resolve|select |supabase/i);
+      // Sin el dominio de Vercel, o con algo que no lo es, la web publicada.
+      for(const host of [undefined,'','malo.test/x?y','https://malo.test']){const other=brevo(),empty=fileModeration();await tell(make(other,empty,{host}),empty);assert.match(other.sent[0].textContent,/: https:\/\/faraday-gg-two\.vercel\.app\/api\/denuncias$/m)}
       // Avalancha en las dos medias horas: dos correos en camino, no uno por denuncia. El siguiente es de otra hora.
       for(let i=0;i<120;i++){wait(28000);await tell(i%2?mail:other,store)}
       assert.equal(post.sent.length,3);assert.equal(post.queue.size,2);
@@ -324,7 +333,7 @@ try{
       const post=brevo(),store=fileModeration(),blind=make(post,{...store,recent:async()=>{throw Error('sin tabla')}});clock=Date.parse('2026-12-30T15:05:00Z');for(let i=0;i<50;i++)await tell(blind,store);assert.deepEqual([post.sent.length,post.queue.size],[0,1]);post.queue.clear();wait(1800000);
       const mail=make(post,store);await tell(mail,store);assert.equal(post.queue.size,1);post.down=true;await assert.rejects(tell(mail,store));assert.equal(post.queue.size,1);
       // El repaso diario recoge lo perdido y no se repite si no queda nada.
-      assert.equal(await mail.remind(),'pendiente');assert.doesNotMatch(mail.logs.join(),/example\.com|clave-de-mentira/);post.down=false;assert.equal(await mail.remind(),'avisado');assert.match(post.sent.at(-1).subject,/^52 denuncias sin revisar/);assert.match(post.sent.at(-1).textContent,/report_resolve\(NÚMERO, /);
+      assert.equal(await mail.remind(),'pendiente');assert.doesNotMatch(mail.logs.join(),/example\.com|clave-de-mentira/);post.down=false;assert.equal(await mail.remind(),'avisado');assert.match(post.sent.at(-1).subject,/^52 denuncias sin revisar/);assert.match(post.sent.at(-1).textContent,/faraday\.example\/api\/denuncias$/m);
       assert.equal(await make(post,fileModeration()).remind(),'nada');assert.equal(await make(post,{open:async()=>{throw Error('42P01')}}).remind(),'nada');
     }
     // Con el correo caído o colgado, la denuncia se guarda y se contesta; nada de direcciones ni claves en el registro.

@@ -24,6 +24,21 @@
       return {ok:response.ok,...await response.json()};
     }catch{return {ok:false,error:'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.'}}
   }
+  // El servidor cambia por «Jugador» un apodo retirado por una denuncia y dice cuál era en esta cabecera: aquí se cambia también, para
+  // que se vea el mismo en todas partes. Si entre tanto se ha puesto otro, no se toca.
+  const NICK='casi-casi:duelo:perfil',plain=name=>String(name).replace(/\s+/g,' ').trim(),send=window.fetch;
+  window.fetch=async(...args)=>{
+    const response=await send.apply(window,args),said=response.headers?.get('x-faraday-apodo');
+    if(said)try{
+      const old=decodeURIComponent(said),profile=JSON.parse(localStorage.getItem(NICK))||{};
+      if(typeof profile.name==='string'&&profile.name!=='Jugador'&&plain(profile.name)===plain(old)){
+        localStorage.setItem(NICK,JSON.stringify({...profile,name:'Jugador'}));
+        document.dispatchEvent(new CustomEvent('faraday:apodo',{detail:{name:'Jugador'}}));
+        toast('Tu apodo se ha retirado por una denuncia. Ahora eres «Jugador»: puedes elegir otro en tu perfil.');
+      }
+    }catch{}
+    return response;
+  };
   // Un diálogo nuevo cada vez: se quita del documento al cerrarse y devuelve el resultado.
   function dialog(kicker,title,build){
     return new Promise(resolve=>{
