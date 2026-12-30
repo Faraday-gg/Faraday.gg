@@ -16,12 +16,12 @@ drop function if exists public.report_resolve(bigint, text, integer, text);
 drop function if exists public.report_resolve(bigint, text, integer, text, bigint);
 
 -- ¿Son el mismo apodo, tal como lo guarda un sitio que lo corta a p_max letras? Sin mayúsculas, espacios ni tildes; la eñe (110 + 771 al
--- separarla) es otra letra. Igual que sameName en lib/palabras.mjs.
+-- separarla) es otra letra, y la sigma final (962) es una sigma (963). Igual que sameName en lib/palabras.mjs.
 create or replace function public.report_same_name(p_one text, p_other text, p_max integer)
 returns boolean language sql immutable set search_path = '' as $$
   select k.one <> '' and k.one = k.other from (select
-    regexp_replace(replace(lower(normalize(left(btrim(p_one), p_max), NFKD)), chr(110) || chr(771), chr(241)), '[\s\u0300-\u036f<>&"''`]', '', 'g') as one,
-    regexp_replace(replace(lower(normalize(left(btrim(p_other), p_max), NFKD)), chr(110) || chr(771), chr(241)), '[\s\u0300-\u036f<>&"''`]', '', 'g') as other) k
+    regexp_replace(translate(replace(lower(normalize(left(btrim(p_one), p_max), NFKD)), chr(110) || chr(771), chr(241)), chr(962), chr(963)), '[\s\u0300-\u036f\u200b-\u200d\ufe00-\ufe0f<>&"''`]', '', 'g') as one,
+    regexp_replace(translate(replace(lower(normalize(left(btrim(p_other), p_max), NFKD)), chr(110) || chr(771), chr(241)), chr(962), chr(963)), '[\s\u0300-\u036f\u200b-\u200d\ufe00-\ufe0f<>&"''`]', '', 'g') as other) k
 $$;
 revoke execute on function public.report_same_name(text, text, integer) from public, anon, authenticated, service_role;
 
@@ -135,7 +135,7 @@ begin
     return jsonb_build_object('error', 'tope');
   end if;
   if (select count(*) from public.reports where target_hash = p_target and account = p_account and created_at > now() - interval '24 hours') >= p_target_max
-     and (select count(*) from public.reports where status = 'abierta' and target_hash = p_target and kind = p_kind and ref = p_ref) >= case when p_kind = 'pregunta' then 3 else 1 end then
+     and (select count(*) from public.reports where status = 'abierta' and target_hash = p_target and kind = p_kind and ref = p_ref) >= (case when p_kind = 'pregunta' then 3 else 1 end) then
     return jsonb_build_object('ok', true, 'full', true);
   end if;
   if v_before.id is not null then
