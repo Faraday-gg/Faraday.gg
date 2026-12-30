@@ -8,6 +8,8 @@ import {randomUUID,createHash,createHmac} from 'node:crypto';
 import {createApi} from '../lib/api.mjs';
 import {fileStore,supabaseStore} from '../lib/stores.mjs';
 import {createStripe,BILLING} from '../lib/stripe.mjs';
+import {titularFromEnv} from '../lib/titular.mjs';
+import {createCorreo} from '../lib/correo.mjs';
 import {APPLE,APPLE_ROOTS,createApple,appleFromEnv,tokenOf,verifyJws} from '../lib/apple-compras.mjs';
 import {tiendaFalsa} from '../scripts/ios/simulador/tienda.mjs';
 
@@ -59,16 +61,20 @@ const tienda=tiendaFalsa({ahora,entorno:'Production'}),otra=tiendaFalsa({ahora,e
 const directory=fs.mkdtempSync(path.join(os.tmpdir(),'casi-apple-'));
 const auth={async current(request,read){const id=read(request,'faraday_sesion');return id?{account:{id:'u-'+id,email:id.slice(0,8)+'@example.test',player:id},cookies:[]}:null}};
 const store=fileStore(path.join(directory,'answers.json'));
+// Lo demás que hace falta para vender en la web: titular y correo de mentira.
+const venta={titular:titularFromEnv({LEGAL_NOMBRE:'Nombre de Mentira',LEGAL_NIF:'00000000-FALSO',LEGAL_DOMICILIO:'Calle Inventada 0',LEGAL_CORREO:'contacto@example.test',LEGAL_TELEFONO:'000 000 000'}),
+  correo:createCorreo({clave:'de-mentira',remitente:'no-responder@example.test',fetch:async()=>Response.json({},{status:201})}),venta:'abierta'};
 // Stripe de mentira, para ver que una suscripción de la web y una compra de Apple no se pisan.
 const SECRET='sk_test_prueba',WHSEC='whsec_prueba',subs=new Map();
-const stripe=createStripe({secret:SECRET,webhookSecret:WHSEC,price:'price_prueba',now:ahora,fetch:async url=>{
+const stripe=createStripe({secret:SECRET,webhookSecret:WHSEC,price:'price_prueba',priceYear:'price_anual',now:ahora,fetch:async url=>{
   const target=new URL(url);if(target.pathname.startsWith('/v1/prices/'))return Response.json({unit_amount:199,currency:'eur',recurring:{interval:'month'}});
   if(target.pathname==='/v1/checkout/sessions')return Response.json({url:'https://checkout.stripe.test/pagar'});
+  if(['/v1/subscriptions','/v1/subscriptions/search'].includes(target.pathname))return Response.json({data:[]});
   const sub=subs.get(target.pathname.split('/').pop());return sub?Response.json(sub):Response.json({error:{message:'No existe'}},{status:404});
 }});
 const apple=createApple({enabled:true,roots:[tienda.raíz],now:ahora,appId:'6700000001'});
-const api=createApi({playedDays:async()=>200,store,persistDays:false,now:ahora,auth,stripe,apple,log:()=>{}});
-const apagada=createApi({playedDays:async()=>200,store:fileStore(path.join(directory,'apagada','answers.json')),persistDays:false,now:ahora,auth,stripe,log:()=>{}});
+const api=createApi({playedDays:async()=>200,store,persistDays:false,now:ahora,auth,stripe,...venta,apple,log:()=>{}});
+const apagada=createApi({playedDays:async()=>200,store:fileStore(path.join(directory,'apagada','answers.json')),persistDays:false,now:ahora,auth,stripe,...venta,log:()=>{}});
 async function post(body,session,on=api){
   const headers={'Content-Type':'application/json',host:'juego.faraday.test','x-faraday-app':'ios'};if(session)headers.cookie='faraday_sesion='+session;
   const response=await on.handle(new Request('http://interno/api/progreso',{method:'POST',headers,body:JSON.stringify(body)}));
@@ -324,19 +330,19 @@ try{
   });
   await caso('Página de pago abierta al iniciar una compra de Apple',async()=>{
     const uno=randomUUID(),expiradas=[];
-    const pasarela=createStripe({secret:SECRET,price:'price_prueba',fetch:async (url,init)=>{
+    const pasarela=createStripe({secret:SECRET,webhookSecret:WHSEC,price:'price_prueba',priceYear:'price_anual',fetch:async (url,init)=>{
       const ruta=new URL(url).pathname;
       if(ruta==='/v1/checkout/sessions'&&init.method==='GET')return Response.json({data:[{id:'cs_test',client_reference_id:hashOf(uno)},{id:'cs_ajena',client_reference_id:hashOf(ana)}]});
       if(ruta.endsWith('/expire'))expiradas.push(ruta);
-      return Response.json({});
+      return Response.json(init.method==='GET'?{data:[]}:{url:'https://checkout.stripe.test/pagar'});
     }});
-    const otraApi=createApi({store,auth,now:ahora,stripe:pasarela,apple});
+    const otraApi=createApi({store,auth,now:ahora,stripe:pasarela,...venta,apple});
     // Preguntar los precios no cierra nada. Preparar la compra cierra solo las páginas de pago de esa cuenta, y se puede repetir.
     await post({action:'plan-precios'},uno,otraApi);assert.deepEqual(expiradas,[]);
     for(let vez=0;vez<2;vez++)assert.equal((await post({action:'plan-precios',prepararApple:cuenta(uno)},uno,otraApi)).status,200);
     assert.deepEqual([...new Set(expiradas)],['/v1/checkout/sessions/cs_test/expire']);
     // Volver atrás en la página de Stripe y elegir otro plan enseguida también se puede.
-    for(let vez=0;vez<2;vez++)assert.equal((await post({action:'suscribirse'},uno,otraApi)).status,200);
+    for(let vez=0;vez<2;vez++)assert.equal((await post({action:'suscribirse',acepto:true},uno,otraApi)).status,200);
     const caída=createStripe({secret:SECRET,price:'price_prueba',fetch:async url=>url.includes('/prices/')?Response.json({unit_amount:199,currency:'eur'}):Response.json({},{status:500})});
     assert.equal((await post({action:'plan-precios',prepararApple:cuenta(uno)},uno,createApi({store,auth,now:ahora,stripe:caída,apple,log(){}}))).status,503,'Sin poder cerrarlas, la app no cobra');
   });
@@ -413,18 +419,18 @@ try{
     if(init.method==='POST'){filas.set(body.player_hash,{...body});return new Response(null,{status:201})}
     const uno=filas.get(target.searchParams.get('player_hash').slice(3));return Response.json(uno?[uno]:[]);
   };
-  const web=createStripe({secret:SECRET,webhookSecret:WHSEC,price:'price_prueba',now:ahora,fetch:async(url,init)=>{
+  const web=createStripe({secret:SECRET,webhookSecret:WHSEC,price:'price_prueba',priceYear:'price_anual',now:ahora,fetch:async(url,init)=>{
     const ruta=new URL(url).pathname,id=ruta.split('/').pop();
     if(ruta.includes('/prices/'))return Response.json({unit_amount:199,currency:'eur',recurring:{interval:'month'}});
     if(ruta.endsWith('/sessions')&&init.method==='POST')return Response.json({url:'https://stripe.test/'+(ruta.includes('portal')?'portal':'pagar')});
-    if(ruta.endsWith('/v1/subscriptions'))return Response.json({data:[...pasarela.values()]});
+    if(['/v1/subscriptions','/v1/subscriptions/search'].includes(ruta))return Response.json({data:[...pasarela.values()]});
     if(!pasarela.has(id))return Response.json({data:[]});
     if(init.method==='DELETE'){pasarela.get(id).status='canceled';quitadas.push(id)}
     return Response.json(pasarela.get(id));
   }});
-  const uno=randomUUID(),yo=hashOf(uno),hoy=createApi({store:supabaseStore({url:'https://ejemplo.supabase.co',key:'k',fetch:base}),persistDays:false,playedDays:async()=>0,now:ahora,auth:{...auth,async remove(){}},stripe:web,apple:appleFromEnv({}),log(){}});
+  const uno=randomUUID(),yo=hashOf(uno),hoy=createApi({store:supabaseStore({url:'https://ejemplo.supabase.co',key:'k',fetch:base}),persistDays:false,playedDays:async()=>0,now:ahora,auth:{...auth,async remove(){}},stripe:web,...venta,apple:appleFromEnv({}),log(){}});
   const avisa=async(status,fin)=>{pasarela.set('sub_hoy',{id:'sub_hoy',status,customer:'cus_hoy',metadata:{player:yo},items:{data:[{current_period_end:Math.floor(fin/1000)}]}});assert.equal(await stripeHook({type:'customer.subscription.updated',data:{object:{id:'sub_hoy'}}},hoy),200)};
-  const pide=async action=>{const r=await post({action},uno,hoy);return [r.status,r.data.url||r.data.code]},hasta=()=>Date.parse(filas.get(yo).until);
+  const pide=async action=>{const r=await post({action,acepto:true},uno,hoy);return [r.status,r.data.url||r.data.code]},hasta=()=>Date.parse(filas.get(yo).until);
   assert.deepEqual(await pide('gestionar-suscripcion'),[409,'sin-suscripcion']);
   for(let vez=0;vez<2;vez++)assert.deepEqual(await pide('suscribirse'),[200,'https://stripe.test/pagar'],'Se puede abrir la página de pago las veces que haga falta');
   const segundo=ms=>Math.floor(ms/1000)*1000;

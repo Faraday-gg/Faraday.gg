@@ -9,7 +9,7 @@ import {createApi} from '../lib/api.mjs';
 import {fileStore} from '../lib/stores.mjs';
 import {memoryDuels} from '../lib/duelos.mjs';
 import {Chests,chestProblem,CHARGE,FIRST_CHESTS} from '../lib/cofres.mjs';
-import {PIECES} from '../lib/catalogo.mjs';
+import {PIECES,NOT_DRAWN} from '../lib/catalogo.mjs';
 import {REASONS} from '../lib/comunidad.mjs';
 import {dailyIds} from '../lib/misiones.mjs';
 import {getDay} from '../content-engine.mjs';
@@ -80,6 +80,15 @@ try{
     return won.join();
   };
   assert.equal(await luck([]),'emote:robot');assert.equal(await luck(['emote:robot']),'');
+  // Los personajes (decisión 0165) solo salen con su probabilidad, también a quien ya tiene todo lo demás.
+  const lone=async chance=>{
+    const player=randomUUID(),fixed=createApi({playedDays:async()=>200,store,persistDays:false,now:()=>clock,random:()=>chance,auth,log:()=>{}});
+    await progress('guardar',player,{state:{v:1,look:{body:'hombre'},chests:{faraday:1}},delta:0});await store.community.addItems(hashOf(player),[...PIECES.keys()].filter(key=>!NOT_DRAWN.has(key)),'prueba');
+    const response=await fixed.handle(new Request('http://casi.test/api/progreso',{method:'POST',headers:{'Content-Type':'application/json',cookie:'faraday_sesion='+player},body:JSON.stringify({action:'abrir-cofre',type:'faraday'})}));
+    const {rewards}=await response.json(),won=(await inventory(player)).filter(one=>NOT_DRAWN.has(one.item)).map(one=>one.item);return {last:rewards.at(-1),won};
+  };
+  let lucky=await lone(.000999999);assert.ok(NOT_DRAWN.has(lucky.last.key));assert.deepEqual(lucky.won,[lucky.last.key]);
+  lucky=await lone(.001);assert.deepEqual(lucky,{last:{kind:'coins',amount:Chests.FALLBACK.legendaria,instead:'legendaria'},won:[]});
   // Lo mismo con una pieza de lo básico (state.keptBasics, decisión 0149); y de un mismo hueco solo valen las tres primeras.
   const basics=async(missing,keptBasics)=>{
     const player=randomUUID();await progress('guardar',player,{state:{v:1,look:{body:'hombre'},chests:{rayo:FIRST_CHESTS},keptBasics},delta:0});await store.community.addItems(hashOf(player),[...PIECES.keys()].filter(key=>!missing.includes(key)),'prueba');

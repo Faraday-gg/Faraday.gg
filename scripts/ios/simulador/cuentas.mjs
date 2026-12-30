@@ -8,6 +8,8 @@ import {createHash,randomUUID} from 'node:crypto';
 import {createApi} from '../../../lib/api.mjs';
 import {createAuth} from '../../../lib/auth.mjs';
 import {fileStore} from '../../../lib/stores.mjs';
+import {rellenarLegales} from '../../../lib/titular.mjs';
+import {bloques} from '../../../lib/stripe.mjs';
 
 export const CÓDIGO='000000';
 const TIPOS={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png','.woff2':'font/woff2'};
@@ -39,11 +41,13 @@ export function supabaseFalso(archivo){
   return {pedir,jugadorDe:ficha=>usuarios.get(fichas.get(ficha))?.app_metadata.jugador||null};
 }
 
+// stripe, titular, correo, venta, ahora y extra son de scripts/probar-cobro.mjs: el cobro, quien vende, su correo y si se vende, el reloj y sus páginas, extra(req,res,url), que devuelve true si
+// ha respondido. El servidor lleva colgado su almacén.
 // apple: la compra de Apple de mentira del simulador (--plus). Sin ella, Plus está apagado, como en la app publicada.
-export async function servirCuentas({raiz,datos,puerto,servidor='127.0.0.1',díasReales=false,apple=null}){
+export async function servirCuentas({raiz,datos,puerto,servidor='127.0.0.1',díasReales=false,apple=null,stripe=null,titular=null,correo=null,venta='',ahora,extra=null}){
   const dist=path.join(raiz,'dist'),supabase=supabaseFalso(path.join(datos,'cuentas.json')),almacén=fileStore(path.join(datos,'respuestas.json'));
   // playedDays: como quien lleva meses jugando, para no toparse con lo que pide días de juego. Con díasReales, los de verdad.
-  const api=createApi({store:almacén,apple,trendScope:'preview',playedDays:díasReales?null:async()=>200,auth:createAuth({url:'http://supabase.falso',key:'falsa',fetch:supabase.pedir})});
+  const api=createApi({store:almacén,apple,stripe,titular,correo,venta,now:ahora,trendScope:'preview',playedDays:díasReales?null:async()=>200,auth:createAuth({url:'http://supabase.falso',key:'falsa',fetch:supabase.pedir})});
   // Nivel 12 y 9.000 faradios para la cuenta de esa cookie, sin esperar a los topes diarios: para probar tienda, mercado y cofres.
   async function rico(galletas){
     const jugador=supabase.jugadorDe(/faraday_sesion=([^;]+)/.exec(galletas||'')?.[1]);if(!jugador)return [401,{error:'Entra antes con tu cuenta'}];
@@ -54,6 +58,7 @@ export async function servirCuentas({raiz,datos,puerto,servidor='127.0.0.1',día
     const json=(status,dato)=>{res.writeHead(status,{'Content-Type':TIPOS['.json'],'Cache-Control':'no-store'});res.end(JSON.stringify(dato))};
     try{
       const url=new URL(req.url,`http://${req.headers.host||'localhost'}`);
+      if(extra&&await extra(req,res,url))return;
       if(url.pathname==='/prueba/rico'){json(...await rico(req.headers.cookie));return}
       if(url.pathname==='/daily-content.js'||url.pathname==='/ads.txt'||url.pathname==='/api'||url.pathname.startsWith('/api/')){
         let body;
@@ -68,9 +73,10 @@ export async function servirCuentas({raiz,datos,puerto,servidor='127.0.0.1',día
       }
       const archivo=path.resolve(dist,'.'+(url.pathname==='/'?'/index.html':decodeURIComponent(url.pathname)));
       if(!archivo.startsWith(dist+path.sep)||!fs.existsSync(archivo)||!fs.statSync(archivo).isFile()){res.writeHead(404);res.end('No encontrado');return}
-      res.writeHead(200,{'Content-Type':TIPOS[path.extname(archivo)]||'application/octet-stream','Cache-Control':'no-cache'});fs.createReadStream(archivo).pipe(res);
+      res.writeHead(200,{'Content-Type':TIPOS[path.extname(archivo)]||'application/octet-stream','Cache-Control':'no-cache'});
+      if(/^\/legal\/[^/]+\.html$/.test(url.pathname))res.end(rellenarLegales(fs.readFileSync(archivo,'utf8'),titular,bloques({venta,stripe,titular,correo})));else fs.createReadStream(archivo).pipe(res);
     }catch(error){console.error(error);if(!res.headersSent)json(500,{error:'No se pudo procesar la solicitud'})}
   });
   await new Promise((sí,no)=>{atiende.once('error',no);atiende.listen(puerto,servidor,sí)});
-  return atiende;
+  return Object.assign(atiende,{almacén});
 }
