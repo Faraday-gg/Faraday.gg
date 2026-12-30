@@ -26,12 +26,12 @@
   }
   // El servidor cambia por «Jugador» un apodo retirado por una denuncia y dice cuál era en esta cabecera: aquí se cambia también, para
   // que se vea el mismo en todas partes. Si entre tanto se ha puesto otro, no se toca.
-  const NICK='casi-casi:duelo:perfil',short=name=>Array.from(String(name).replace(/\s+/g,' ').trim()).slice(0,14).join(''),send=window.fetch;
+  const NICK='casi-casi:duelo:perfil',plain=name=>String(name).replace(/\s+/g,' ').trim(),send=window.fetch;
   window.fetch=async(...args)=>{
     const response=await send.apply(window,args),said=response.headers?.get('x-faraday-apodo');
     if(said)try{
       const old=decodeURIComponent(said),profile=JSON.parse(localStorage.getItem(NICK))||{};
-      if(typeof profile.name==='string'&&profile.name!=='Jugador'&&short(profile.name)===short(old)){
+      if(typeof profile.name==='string'&&profile.name!=='Jugador'&&plain(profile.name)===plain(old)){
         localStorage.setItem(NICK,JSON.stringify({...profile,name:'Jugador'}));
         document.dispatchEvent(new CustomEvent('faraday:apodo',{detail:{name:'Jugador'}}));
         toast('Tu apodo se ha retirado por una denuncia. Ahora eres «Jugador»: puedes elegir otro en tu perfil.');

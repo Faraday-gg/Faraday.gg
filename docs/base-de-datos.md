@@ -549,7 +549,7 @@ Al borrar la cuenta, `sanction_mark_keep` guarda la huella del correo y, si entr
 select id, created_at, kind, reason, name, body, note from public.reports where status = 'abierta' order by created_at;
 select public.report_resolve(12, 'descartada');     -- no pasa nada
 select public.report_resolve(12, 'retirada');       -- borra el mensaje o la pregunta, o cambia el apodo o el nombre de la liga
-select public.report_resolve(12, 'sancionada', 7);  -- además, 7 días sin poder escribir
+select public.report_resolve(12, 'sancionada', 7);  -- además, 7 días sin poder escribir (el nombre de una liga, no)
 ```
 
 Para levantar una sanción antes de tiempo hay que borrar la fila de `sanctions` y, si el jugador venía de una cuenta borrada, la de `sanction_marks` con la misma fecha `until`.
@@ -600,7 +600,7 @@ El disparador `apple_purchases_apply` escribe `subscriptions` en la misma operac
 
 ### `public.report_add(...)` y `public.report_resolve(p_report, p_action, p_days, p_by, p_seen)`
 
-Migración `20261230100000_moderacion`. `report_add` apunta una denuncia en una sola transacción, con sus topes: 10 al día por jugador y 20 guardadas al día contra el mismo jugador (las de invitados y las de cuentas se cuentan aparte). Desde `20261231110000_denuncias_una_vez`, pasado ese tope se sigue guardando la primera de cada contenido, para que nadie esconda una denuncia denunciándose a sí mismo. También se puede denunciar otra vez lo que se retiró y ha vuelto: a la denuncia anterior se le añade `#` y su número en `ref` (por eso `service_role` puede cambiar esa columna, y ninguna otra). `report_resolve` es para el responsable: resuelve una denuncia y las demás del mismo contenido. Desde la migración `20261231110000_denuncias_una_vez`, si ya estaba resuelta no toca nada y devuelve `{error:'resuelta', status, at, by}`, aunque lleguen dos a la vez; `p_by` y `p_seen` son opcionales: con `p_seen`, las denuncias posteriores a esa siguen abiertas. Solo las ejecuta `service_role`, además del dueño de la base de datos en el editor SQL.
+Migración `20261230100000_moderacion`. `report_add` apunta una denuncia en una sola transacción, con sus topes: 10 al día por jugador y 20 guardadas al día contra el mismo jugador (las de invitados y las de cuentas se cuentan aparte). Desde `20261231110000_denuncias_una_vez`, pasado ese tope se sigue guardando la primera de cada contenido (de cada pregunta, las tres primeras, que son las que la ocultan), para que nadie esconda una denuncia denunciándose a sí mismo. También se puede denunciar otra vez un apodo o un nombre de liga que se retiró y ha vuelto (un mensaje o una pregunta no vuelven): a la denuncia anterior se le añade `#` y su número en `ref` (por eso `service_role` puede cambiar esa columna, y ninguna otra). `report_resolve` es para el responsable: resuelve una denuncia y las demás del mismo contenido. Desde la migración `20261231110000_denuncias_una_vez`, si ya estaba resuelta no toca nada y devuelve `{error:'resuelta', status, at, by}`, aunque lleguen dos a la vez; `p_by` y `p_seen` son opcionales: con `p_seen` (la lista de denuncias leídas), las demás del mismo contenido siguen abiertas; sin él se cierran todas. El nombre de una liga no se sanciona (`{error:'accion'}`), porque no se sabe quién lo puso. Al retirar un apodo solo se cambia donde siga puesto; lo compara `report_same_name`, que solo usa esta función. Solo las ejecuta `service_role`, además del dueño de la base de datos en el editor SQL.
 
 ### `public.account_erase(p_player, p_guest, p_fee_percent, p_dry)`
 

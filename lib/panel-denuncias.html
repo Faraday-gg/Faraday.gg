@@ -179,7 +179,7 @@ const REASONS={insultos:'Insultos u odio',acoso:'Acoso o amenazas',sexual:'Conte
 const chat=(what,where)=>({what,one:'este mensaje',gone:`Se borra este mensaje ${where}. No se puede deshacer.`,did:'Mensaje borrado.'});
 const KINDS={
   lobby:chat('Mensaje en el lobby','del lobby'),duelo:chat('Mensaje en un duelo','del duelo'),amigo:chat('Mensaje a un amigo','de la conversación'),salon:chat('Mensaje en el Salón','del Salón'),
-  apodo:{what:'Apodo',one:'este apodo',gone:'Su apodo pasa a ser «Jugador» en todo el juego. No podrá volver a ponerse ese, pero sí otro.',did:'Su apodo ya es «Jugador».'},
+  apodo:{what:'Apodo',one:'este apodo',gone:'Donde siga puesto, pasa a ser «Jugador». No podrá volver a ponerse ese, pero sí otro.',did:'Apodo retirado.'},
   liga:{what:'Nombre de una liga',one:'este nombre de liga',gone:'La liga pasa a llamarse «Liga».',did:'La liga ya se llama «Liga».'},
   pregunta:{what:'Pregunta de la comunidad',one:'esta pregunta',gone:'La pregunta se retira de la comunidad. Si ya se cerró la votación, no cambia.',did:'Pregunta retirada, si seguía en votación.'}
 };
@@ -262,7 +262,7 @@ function draw(item){
   node.setAttribute('aria-labelledby',title.id);
   if(item.kind==='apodo'||item.kind==='liga'){
     if(several)node.append(el('p',{className:'by',textContent:'Ha cambiado entre denuncias: salen todos.'}));
-    if(item.kind==='liga')node.append(el('p',{className:'by'},'Quien lleva más tiempo en la liga: ',theirs('bdi',item.name)));
+    if(item.kind==='liga')node.append(el('p',{className:'by',textContent:'No se sabe quién puso el nombre, así que no se puede sancionar.'}));
   }else{
     node.append(el('p',{className:'by'},item.kind==='pregunta'?'La propuso ':'Lo escribió ',theirs('bdi',item.name)));
   }
@@ -272,7 +272,7 @@ function draw(item){
     const hidden=item.moreNotes?[el('p',{textContent:item.moreNotes===1?'Hay 1 nota más que no cabe aquí.':`Hay ${item.moreNotes} notas más que no caben aquí.`})]:[],list=notes=>el('ul',{},...notes.map(one=>theirs('li',one))),rest=item.notes.slice(2);
     node.append(el('div',{className:'notes'},el('h3',{textContent:item.notes.length>1?'Notas de quienes denuncian':'Nota de quien denuncia'}),list(item.notes.slice(0,2)),...(rest.length?[el('details',{},el('summary',{textContent:rest.length===1?'Ver 1 nota más':`Ver ${rest.length} notas más`}),list(rest),...hidden)]:[])));
   }
-  const acts=el('div',{className:'acts',role:'group'},button('descartada','No pasa nada','quiet'),button('retirada','Retirar',''),button('sancionada','Sancionar','hard'));
+  const acts=el('div',{className:'acts',role:'group'},button('descartada','No pasa nada','quiet'),button('retirada','Retirar',''),...(item.kind==='liga'?[]:[button('sancionada','Sancionar','hard')]));
   acts.setAttribute('aria-labelledby',title.id);node.append(acts);return node;
 }
 const buttons=(id,off)=>{for(const one of nodes.get(id)?.node.querySelectorAll('.acts button')||[]){one.disabled=off;if(!off)one.classList.remove('going')}};
@@ -368,7 +368,7 @@ async function resolve(item,decision,length,button){
   busy.add(id);say('');const {node}=nodes.get(id);
   // El foco va al título antes de apagar los botones, para que no se pierda.
   node.setAttribute('aria-busy','true');node.querySelector('h2').focus({preventScroll:true});button?.classList.add('going');buttons(id,true);
-  const {status,data}=await send({action:'resolver',id,seen:item.seen,decision,...(decision==='sancionada'?{days:length}:{})});
+  const {status,data}=await send({action:'resolver',id,ids:item.ids,decision,...(decision==='sancionada'?{days:length}:{})});
   busy.delete(id);node.removeAttribute('aria-busy');
   if(status===404)return finish();
   if(ended)return;
@@ -390,7 +390,6 @@ function explain(){
   const {item,decision}=current,punish=decision==='sancionada',kind=kindOf(item.kind);
   $('ask-what').replaceChildren(...[kind.gone,
     punish&&`Además, no podrá escribir en ningún chat ni proponer preguntas durante ${days(chosen())}. Si ya tenía una sanción más larga, sigue la larga.`,
-    punish&&item.kind==='liga'&&'La sanción es para quien lleva más tiempo en la liga, que puede no ser quien le puso el nombre.',
     item.count>1&&`Se resuelven las ${item.count} a la vez.`].filter(Boolean).map(text=>el('li',{textContent:text})));
   $('ask-yes').textContent=punish?'Sancionar '+days(chosen()):'Retirar';
 }

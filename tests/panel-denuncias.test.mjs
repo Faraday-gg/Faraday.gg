@@ -39,10 +39,12 @@ function world(store,options={}){
   const [ana,beto]=[supabase.user('persona@example.com'),supabase.user('otra@example.com')];
   const ask=async(user,body)=>{const response=await raw(login(user),{body}),text=await response.text();assert.doesNotMatch(text,/[a-f0-9]{64}|@|"ref"|reporter|target|account/,'Nada de huellas, correos ni ref');return {status:response.status,data:JSON.parse(text)}};
   const list=async(user=ana)=>{const r=await ask(user,{action:'lista'});assert.equal(r.status,200,JSON.stringify(r.data));return r.data};
-  const solve=(user,id,decision,days)=>ask(user,{action:'resolver',id,seen:9999,decision,...(days===undefined?{}:{days})});
+  const solve=(user,id,decision,days)=>ask(user,{action:'resolver',id,ids:all(id),decision,...(days===undefined?{}:{days})});
   return {supabase,logs,api,raw,login,ana,beto,ask,list,solve};
 }
 let seq=0;
+// Los números de sobra no molestan: solo se cierran los del mismo contenido.
+const all=id=>[id,...Array.from({length:60},(_,i)=>i+1).filter(one=>one!==id)];
 const list0=w=>w.list(w.ana);
 const report=async(store,row)=>(await store.moderation.report({reporter:hash('quien'+ ++seq),target:hash('t'),kind:'lobby',ref:'lobby:1',reason:'acoso',name:'Malo',body:'texto feo',note:'',account:true,...row},{max:99,targetMax:999,at:clock})).id;
 const full=async response=>({status:response.status,body:await response.text(),headers:[...response.headers]});
@@ -98,12 +100,12 @@ try{
     }
     assert.equal(nonces.size,2,'Uno nuevo por respuesta');
     assert.equal((await raw(login(ana),{headers:{origin:'https://otra.test'}})).status,403);assert.equal((await raw(login(ana),{headers:{origin:SITE}})).status,200);assert.equal((await raw(login(ana),{method:'PUT'})).status,405);
-    assert.equal((await raw(login(ana),{body:'{roto'})).status,400);assert.equal((await raw(login(ana),{body:'x'.repeat(9000)})).status,413);
+    assert.equal((await raw(login(ana),{body:'{roto'})).status,400);assert.equal((await raw(login(ana),{body:'x'.repeat(40000)})).status,413);
     const id=await report(store);
     for(const body of [{},{action:'otra'},{action:'__proto__'},[]])assert.equal((await ask(ana,body)).status,400);
     for(const bad of [0,-1,1.5,'1',null,[1],{},1e300])assert.equal((await solve(ana,bad,'retirada')).status,400);
     for(const decision of ['cerrada','abierta','constructor',null,['retirada']])assert.equal((await solve(ana,id,decision)).status,400);
-    for(const days of [undefined,0,2,31,365,-7,'7',7.5,null,[7]])assert.equal((await ask(ana,{action:'resolver',id,seen:id,decision:'sancionada',days})).status,400,'días '+days);
+    for(const days of [undefined,0,2,31,365,-7,'7',7.5,null,[7]])assert.equal((await ask(ana,{action:'resolver',id,ids:[id],decision:'sancionada',days})).status,400,'días '+days);
     assert.deepEqual([(await solve(ana,99,'retirada')).status,(await solve(ana,99,'retirada')).data.code],[410,'no-existe']);assert.equal((await store.moderation.list())[0].status,'abierta');
     // En la función de Vercel la página viaja, y nunca en dist/, que es lo público y lo que lleva la app.
     assert.match(fs.readFileSync('vercel.json','utf8'),/includeFiles": "\{[^}]*lib\/panel-denuncias\.html/);assert(!fs.readdirSync('dist').some(name=>/panel-denuncias/.test(name)));assert.doesNotMatch(fs.readFileSync('preview-server.mjs','utf8'),/panel/);
@@ -117,7 +119,7 @@ try{
     // La misma referencia contra otra persona es otro contenido.
     const third=await report(store,{target:hash('otro')});
     let view=await list();assert.equal(view.total,3);assert.deepEqual(view.open.map(one=>one.id),[first,other,third]);
-    assert.deepEqual(view.open[0],{id:first,seen:4,kind:'apodo',at:start,due:start+DAY,count:3,reasons:[{reason:'spam',count:2},{reason:'acoso',count:1}],name:'Nuevo',texts:['Nuevo','Viejo'],moreTexts:0,notes:['nota dos','nota uno'],moreNotes:0});
+    assert.deepEqual(view.open[0],{id:first,ids:[1,3,4],kind:'apodo',at:start,due:start+DAY,count:3,reasons:[{reason:'spam',count:2},{reason:'acoso',count:1}],name:'Nuevo',texts:['Nuevo','Viejo'],moreTexts:0,notes:['nota dos','nota uno'],moreNotes:0});
     clock+=1000;const done=await solve(ana,first,'sancionada',30);assert.deepEqual(done,{status:200,data:{resolved:true,action:'sancionada',count:3,until:clock+30*DAY}});const at=clock;
     clock+=1000;await solve(beto,other,'descartada');
     view=await list();assert.deepEqual(view.done.map(one=>[one.id,one.by,one.action,one.until]),[[other,'otra','descartada',null],[first,'yo','sancionada',at+30*DAY]]);
@@ -151,8 +153,10 @@ try{
   {
     const store=fileStore(path.join(root,'vistas','answers.json')),{ana,ask,list}=world(store);
     const a=await report(store,{note:'una'}),[card]=(await list()).open;await report(store,{note:'¡amenaza!'});
-    assert.deepEqual((await ask(ana,{action:'resolver',id:a,seen:card.seen,decision:'descartada'})).data.count,1);assert.deepEqual((await list()).open.map(one=>[one.count,one.notes]),[[1,['¡amenaza!']]]);
-    for(const seen of [undefined,0,'9',a-1])assert.equal((await ask(ana,{action:'resolver',id:a,seen,decision:'descartada'})).status,400);
+    assert.deepEqual((await ask(ana,{action:'resolver',id:a,ids:card.ids,decision:'descartada'})).data.count,1);assert.deepEqual((await list()).open.map(one=>[one.count,one.notes]),[[1,['¡amenaza!']]]);
+    for(const ids of [undefined,0,'9',[],[a+1],[a,'2'],[a,0],[a,null],Array(2001).fill(a)])assert.equal((await ask(ana,{action:'resolver',id:a,ids,decision:'descartada'})).status,400);
+    // Tampoco una con un número más bajo que las vistas, que se guardó después de cargar la lista.
+    const [low,mid,high]=[await report(store,{ref:'lobby:7'}),await report(store,{ref:'lobby:7'}),await report(store,{ref:'lobby:7'})];assert.equal((await ask(ana,{action:'resolver',id:low,ids:[low,high],decision:'descartada'})).data.count,2);assert.equal((await store.moderation.list()).find(one=>one.id===mid).status,'abierta');
     for(let i=0;i<1100;i++)await store.moderation.report({reporter:hash('falso'+i),target:hash('f'+i),kind:'liga',ref:'liga:'+i,reason:'spam',name:'x',body:'x',note:'',account:false},{max:9,targetMax:9,at:clock});
     clock+=1000;const real=await report(store,{ref:'lobby:real'}),view=await list();assert(view.open.some(one=>one.id===real),'La de una cuenta sale aunque haya mil de invitados delante');assert.deepEqual([view.open.length,view.more],[50,true]);
     assert.deepEqual(view.open.map(one=>one.at),view.open.map(one=>one.at).sort((x,y)=>x-y));assert(!JSON.stringify(view).includes('account'));
@@ -189,6 +193,17 @@ try{
     const again={reporter:hash('r'),target:hash('t'),kind:'apodo',ref:'apodo:t:1',reason:'otro',name:'Vuelve',body:'Vuelve',note:'',account:true},put=()=>store.moderation.report(again,{max:10,targetMax:20,at:clock});
     const first=await put();assert((await put()).repeated);await store.moderation.resolve({id:first.id,action:'retirada',at:clock},store);const second=await put();assert(second.id>first.id);assert((await put()).repeated);
     await store.moderation.resolve({id:second.id,action:'descartada',at:clock});assert((await put()).repeated);assert.deepEqual(await store.moderation.retiredNames(hash('t')),['Vuelve']);
+    // Un mensaje o una pregunta retirados no vuelven: la misma denuncia no abre otra.
+    for(const kind of ['pregunta','lobby','duelo','amigo','salon']){const send=()=>store.moderation.report({...again,kind,ref:kind+':9',target:hash('otra')},{max:99,targetMax:99,at:clock}),{id}=await send();await store.moderation.resolve({id,action:'retirada',at:clock},{...store,duels:memoryDuels()});assert.deepEqual(await send(),{ok:true,repeated:true},kind)}
+    // Lo guardado en la cuenta antes de retirarlo tampoco vuelve al leerlo, ni al rechazar un guardado atrasado.
+    {const row=await store.community.progress(hash(uuid));assert.equal(row.state.nick,'Jugador');const get=store.community.progress;store.community.progress=async who=>{const one=await get(who);if(who===hash(uuid)&&one)one.state.nick='Señor Grave';return one};
+      assert.equal((await post('cuenta','progreso',{action:'leer'})).data.state.nick,'Jugador');const late=await post('cuenta','progreso',{action:'guardar',rev:'vieja',next:'otra',state:{coins:0,nick:'Grave'},delta:0});assert.deepEqual([late.status,late.data.state?.nick],[409,'Jugador']);store.community.progress=get}
+    // Es el mismo solo si lo es entero, con las letras que guarda cada sitio.
+    {const me2=randomUUID(),cookie='faraday_jugador='+me2,retire=async name=>{const {id}=await store.moderation.report({...again,reporter:hash(name),target:hash(me2),ref:'apodo:'+name,name},{max:99,targetMax:99,at:clock});await w.solve(ana,id,'retirada')};await retire('MarAzulBonito12');await retire('Mar Azul Muy Bonito 1');
+      const says=async(route,name,extra)=>(await post(cookie,route,{action:'pulso',name,player:me2,...extra})).name!==null;clock+=5000;
+      assert.deepEqual([await says('lobby','MarAzulBonito123'),await says('duelo','MarAzulBonito123',{action:'crear'})],[false,false]);clock+=5000;
+      assert.deepEqual([await says('lobby','MarAzulBonito12'),await says('duelo','MarAzulBonito12',{action:'crear'})],[true,true]);clock+=5000;
+      assert.deepEqual([await says('lobby','Mar Azul Muy Bonito 2'),await says('duelo','Mar Azul Muy Bonito 2',{action:'crear'})],[false,true],'En el lobby son distintos; en un duelo, cortados a 16, se verían iguales')}
     // Un duelo empezado antes y una solicitud de amistad anterior tampoco lo devuelven.
     {
       const one=randomUUID(),two=randomUUID(),as=id=>'faraday_jugador='+id,made=await post(as(one),'duelo',{action:'crear',player:one,name:'Mi ano'}),joined=await post(as(two),'duelo',{action:'unirse',player:two,code:made.data.code,name:'Rival'});assert.equal(joined.status,200,JSON.stringify(joined.data));
@@ -223,7 +238,13 @@ try{
     };
     const changed={lobby:{lobby:['bien']},duelo:{duelo:['bien']},amigo:{amigo:['bien']},salon:{salon:['bien']},liga:{liga:'Liga'},pregunta:{preguntas:[['descartada','Retirada',''],['publicada','Malo','nota']]},
       apodo:{presencia:'Jugador',perfil:'Jugador',miembros:['Jugador','Bueno'],circuito:'Jugador',vitrina:'Jugador',cumbre:'Jugador',preguntas:[['abierta','Jugador','nota'],['publicada','Jugador','nota']],trato:['Jugador','Bueno']}};
+    // El nombre de una liga no se sanciona, ni con la petición hecha a mano.
+    {const {store,look,refs,bad,ana,solve,list}=await make('liga-sancion'),before=await look(),id=await report(store,{kind:'liga',ref:refs.liga,target:bad});assert.equal((await solve(ana,id,'sancionada',7)).status,400);assert.deepEqual(await look(),before);assert.equal(await store.moderation.sanction(bad),null);assert.deepEqual([(await list()).open.length,(await list()).open[0].name],[1,''])}
+    // Al retirar un apodo, donde ya hay otro no se toca nada.
+    {const {store,look,refs,bad,ana,solve}=await make('apodo-nuevo');await store.community.showcaseSave(bad,{code:'VITRINA2',public:true,name:'Nube',avatar:{}});await store.lobby.rename(bad,'Nube');await store.leagues.rename(bad,'MALO');const before=await look(),id=await report(store,{kind:'apodo',ref:refs.apodo,target:bad});await solve(ana,id,'retirada');
+      assert.deepEqual(await look(),{...before,...changed.apodo,presencia:'Nube',vitrina:'Nube'})}
     for(const kind of Object.keys(changed))for(const decision of ['retirada','sancionada','descartada']){
+      if(kind==='liga'&&decision==='sancionada')continue;
       const {store,look,refs,bad,ana,solve}=await make(kind+'-'+decision),before=await look(),id=await report(store,{kind,ref:refs[kind],target:bad});
       const done=await solve(ana,id,decision,decision==='sancionada'?1:undefined);assert.equal(done.status,200);
       assert.deepEqual(await look(),decision==='descartada'?before:{...before,...changed[kind]},kind+' '+decision);assert.equal(await store.moderation.sanction(bad),decision==='sancionada'?clock+DAY:null);
@@ -276,7 +297,7 @@ try{
     assert.equal((await list()).total,5);const pide=(...wanted)=>assert.deepEqual(db.asked.map(one=>one[2]).map(one=>JSON.stringify(one)).sort(),wanted.map(one=>JSON.stringify(one)).sort());
     assert.deepEqual(db.asked.map(one=>one.slice(0,2)),[['GET','reports'],['GET','reports'],['GET','reports'],['GET','reports']]);pide(OPEN,{...OPEN,account:'is.false'},{select:PAST+',resolved_by',...DONE},{select:PAST,...DONE});assert(!JSON.stringify(db.asked).includes('reporter'));
     clear();const first=await solve(ana,1,'sancionada',7);assert.deepEqual(first,{status:200,data:{resolved:true,action:'sancionada',count:2,until:clock+7*DAY}});
-    assert.deepEqual(rpc(),[{p_report:1,p_action:'sancionada',p_days:7,p_by:me(ana.id),p_seen:9999},{p_report:1,p_action:'sancionada',p_days:7}]);assert.deepEqual(db.asked.at(-1),['GET','sanctions',{select:'until,reason',reason:'in.("denuncia 1")'}]);
+    assert.deepEqual(rpc(),[{p_report:1,p_action:'sancionada',p_days:7,p_by:me(ana.id),p_seen:all(1)},{p_report:1,p_action:'sancionada',p_days:7}]);assert.deepEqual(db.asked.at(-1),['GET','sanctions',{select:'until,reason',reason:'in.("denuncia 1")'}]);
     // Ya resuelta, también desde otra denuncia del grupo: no se llama a la función.
     clear();for(const id of [1,2]){const again=await solve(beto,id,'retirada');assert.deepEqual([again.status,again.data.action,again.data.at,again.data.until,again.data.by],[409,'sancionada',clock,clock+7*DAY,null])}assert.deepEqual(rpc(),[]);assert.equal(db.effects,1);
     assert.deepEqual((await list()).done.map(one=>[one.id,one.by,one.until]),[[1,null,clock+7*DAY]]);
@@ -287,7 +308,7 @@ try{
     db.race=true;const raced=await solve(ana,5,'retirada');db.rows.find(one=>one.id===6).status='descartada';assert.deepEqual([raced.status,raced.data.action],[200,'retirada'],'Quedaba otra abierta del grupo');
     db.race=true;const lost=await solve(ana,9,'retirada');assert.deepEqual([lost.status,lost.data.action,lost.data.by],[409,'descartada',null]);
     // Se pega la migración: la misma instancia empieza a guardar y a enseñar quién, sin volver a desplegar.
-    db.migrated=true;clock+=1000;clear();const effects=db.effects;assert.deepEqual((await solve(ana,7,'descartada')).data,{resolved:true,action:'descartada',count:2,until:null});assert.deepEqual(rpc(),[{p_report:7,p_action:'descartada',p_by:me(ana.id),p_seen:9999}]);
+    db.migrated=true;clock+=1000;clear();const effects=db.effects;assert.deepEqual((await solve(ana,7,'descartada')).data,{resolved:true,action:'descartada',count:2,until:null});assert.deepEqual(rpc(),[{p_report:7,p_action:'descartada',p_by:me(ana.id),p_seen:all(7)}]);
     assert.deepEqual([(await list(ana)).done[0].by,(await list(beto)).done[0].by,(await list(ana)).done.at(-1).by],['yo','otra',null]);
     clear();assert.deepEqual((await solve(beto,8,'retirada')).data,{code:'resuelta',error:'Esa denuncia ya estaba resuelta.',action:'descartada',at:clock,until:null,by:'otra'});assert.deepEqual(rpc(),[]);assert.equal(db.effects,effects+1);
     // Se adelantan entre la lectura y la función: contesta «resuelta» y no hay efecto.

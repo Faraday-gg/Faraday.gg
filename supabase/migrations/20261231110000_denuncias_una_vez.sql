@@ -13,18 +13,31 @@ comment on column public.reports.resolved_by is 'Huella de la cuenta que la reso
 -- Todo va en la misma transacción, así que nadie llega a ver que falta.
 drop function if exists public.report_resolve(bigint, text, integer);
 drop function if exists public.report_resolve(bigint, text, integer, text);
+drop function if exists public.report_resolve(bigint, text, integer, text, bigint);
+
+-- ¿Son el mismo apodo, tal como lo guarda un sitio que lo corta a p_max letras? Sin mayúsculas, espacios ni tildes; la eñe (110 + 771 al
+-- separarla) es otra letra. Igual que sameName en lib/palabras.mjs.
+create or replace function public.report_same_name(p_one text, p_other text, p_max integer)
+returns boolean language sql immutable set search_path = '' as $$
+  select k.one <> '' and k.one = k.other from (select
+    regexp_replace(replace(lower(normalize(left(btrim(p_one), p_max), NFKD)), chr(110) || chr(771), chr(241)), '[\s\u0300-\u036f<>&"''`]', '', 'g') as one,
+    regexp_replace(replace(lower(normalize(left(btrim(p_other), p_max), NFKD)), chr(110) || chr(771), chr(241)), '[\s\u0300-\u036f<>&"''`]', '', 'g') as other) k
+$$;
+revoke execute on function public.report_same_name(text, text, integer) from public, anon, authenticated, service_role;
 
 -- Resuelve una denuncia y las demás abiertas del mismo contenido. Desde el editor SQL, como siempre:
 --   select public.report_resolve(12, 'descartada');           no pasa nada
 --   select public.report_resolve(12, 'retirada');             borra el mensaje o la pregunta, o cambia el apodo o la liga
---   select public.report_resolve(12, 'sancionada', 7);        además, 7 días sin escribir
--- p_seen = la denuncia más nueva que había en la pantalla: las que hayan llegado después siguen abiertas, porque nadie las ha leído.
--- Devuelve {ok, target, reports}, {error:'no-existe'} o, si ya estaba resuelta, {error:'resuelta', status, at, by} sin tocar nada.
-create or replace function public.report_resolve(p_report bigint, p_action text, p_days integer default 7, p_by text default null, p_seen bigint default null)
+--   select public.report_resolve(12, 'sancionada', 7);        además, 7 días sin escribir (el nombre de una liga, no: no se sabe quién lo puso)
+-- p_seen = las denuncias que se han leído: las demás de ese contenido siguen abiertas. Sin p_seen se cierran todas.
+-- Devuelve {ok, target, reports}, {error:'no-existe'}, {error:'accion'} o, si ya estaba resuelta, {error:'resuelta', status, at, by} sin tocar nada.
+create or replace function public.report_resolve(p_report bigint, p_action text, p_days integer default 7, p_by text default null, p_seen bigint[] default null)
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare
   v_report public.reports;
   v_count integer;
+  v_ids bigint[];
+  v_names text[];
 begin
   if p_action is null or p_action not in ('descartada', 'retirada', 'sancionada') then return jsonb_build_object('error', 'accion'); end if;
   select * into v_report from public.reports where id = p_report;
@@ -36,6 +49,10 @@ begin
   if v_report.status <> 'abierta' then
     return jsonb_build_object('error', 'resuelta', 'status', v_report.status, 'at', v_report.resolved_at, 'by', v_report.resolved_by);
   end if;
+  if p_action = 'sancionada' and v_report.kind = 'liga' then return jsonb_build_object('error', 'accion'); end if;
+  select array_agg(id), array_agg(distinct name) into v_ids, v_names from public.reports
+   where status = 'abierta' and target_hash = v_report.target_hash and kind = v_report.kind and ref = v_report.ref
+     and (p_seen is null or id = p_report or id = any(p_seen));
   if p_action <> 'descartada' then
     if v_report.kind = 'lobby' and to_regclass('public.lobby_events') is not null then
       delete from public.lobby_events where kind = 'chat' and from_hash = v_report.target_hash and n::text = split_part(v_report.ref, ':', 2);
@@ -60,18 +77,27 @@ begin
       update public.community_proposals set status = 'descartada', name = 'Retirada', avatar = '{}', note = ''
        where id::text = v_report.ref and status = 'abierta';
     end if;
-    -- El apodo se cambia en todos los sitios donde se guarda. El jugador puede poner otro cuando quiera.
+    -- El apodo se cambia donde siga puesto. Si el jugador ya tiene otro, ese no se toca.
     if v_report.kind = 'apodo' then
-      update public.social_profiles set name = 'Jugador' where player_hash = v_report.target_hash;
-      update public.league_members set name = 'Jugador' where player_hash = v_report.target_hash;
-      update public.referral_codes set name = 'Jugador' where player_hash = v_report.target_hash;
-      update public.showcases set name = 'Jugador', updated_at = now() where player_hash = v_report.target_hash;
-      update public.ranks set name = 'Jugador', version = version + 1 where player_hash = v_report.target_hash;
-      update public.community_proposals set name = 'Jugador' where player_hash = v_report.target_hash;
-      update public.trades set a_name = case when a = v_report.target_hash then 'Jugador' else a_name end,
-             b_name = case when b = v_report.target_hash then 'Jugador' else b_name end where v_report.target_hash in (a, b);
+      update public.social_profiles set name = 'Jugador' where player_hash = v_report.target_hash
+         and exists (select 1 from unnest(v_names) n where public.report_same_name(name, n, 24));
+      update public.league_members set name = 'Jugador' where player_hash = v_report.target_hash
+         and exists (select 1 from unnest(v_names) n where public.report_same_name(name, n, 16));
+      update public.referral_codes set name = 'Jugador' where player_hash = v_report.target_hash
+         and exists (select 1 from unnest(v_names) n where public.report_same_name(name, n, 16));
+      update public.showcases set name = 'Jugador', updated_at = now() where player_hash = v_report.target_hash
+         and exists (select 1 from unnest(v_names) n where public.report_same_name(name, n, 24));
+      update public.ranks set name = 'Jugador', version = version + 1 where player_hash = v_report.target_hash
+         and exists (select 1 from unnest(v_names) n where public.report_same_name(name, n, 16));
+      update public.community_proposals set name = 'Jugador' where player_hash = v_report.target_hash
+         and exists (select 1 from unnest(v_names) n where public.report_same_name(name, n, 16));
+      update public.trades set a_name = 'Jugador' where a = v_report.target_hash
+         and exists (select 1 from unnest(v_names) n where public.report_same_name(a_name, n, 24));
+      update public.trades set b_name = 'Jugador' where b = v_report.target_hash
+         and exists (select 1 from unnest(v_names) n where public.report_same_name(b_name, n, 24));
       if to_regclass('public.lobby_presence') is not null then
-        update public.lobby_presence set name = 'Jugador' where player_hash = v_report.target_hash;
+        update public.lobby_presence set name = 'Jugador' where player_hash = v_report.target_hash
+           and exists (select 1 from unnest(v_names) n where public.report_same_name(name, n, 24));
       end if;
     end if;
   end if;
@@ -80,22 +106,20 @@ begin
     values (v_report.target_hash, now() + make_interval(days => greatest(1, least(coalesce(p_days, 7), 3650))), 'denuncia ' || p_report)
     on conflict (player_hash) do update set until = greatest(public.sanctions.until, excluded.until), reason = excluded.reason;
   end if;
-  update public.reports set status = p_action, resolved_at = now(), resolved_by = p_by
-   where status = 'abierta' and target_hash = v_report.target_hash and kind = v_report.kind and ref = v_report.ref
-     and (p_seen is null or id <= greatest(p_seen, p_report));
+  update public.reports set status = p_action, resolved_at = now(), resolved_by = p_by where id = any(v_ids) and status = 'abierta';
   get diagnostics v_count = row_count;
   return jsonb_build_object('ok', true, 'target', v_report.target_hash, 'reports', v_count);
 end $$;
 
-revoke execute on function public.report_resolve(bigint, text, integer, text, bigint) from public, anon, authenticated;
-grant execute on function public.report_resolve(bigint, text, integer, text, bigint) to service_role;
+revoke execute on function public.report_resolve(bigint, text, integer, text, bigint[]) from public, anon, authenticated;
+grant execute on function public.report_resolve(bigint, text, integer, text, bigint[]) to service_role;
 
 -- report_add se ejecuta con los permisos del servidor, que hasta ahora solo podía leer y añadir: necesita cambiar ref, y nada más que ref.
 grant update (ref) on table public.reports to service_role;
 
 -- Los mismos parámetros y respuestas que antes. Lo que cambia: con p_target_max denuncias en 24 horas contra alguien, {full:true}
--- solo sale si ese contenido ya tiene una abierta. Antes bastaba con denunciarse uno mismo muchas veces para que las demás se perdieran.
--- Y si lo que alguien denunció se retiró y ha vuelto, puede denunciarlo otra vez: a la anterior se le añade su número en ref.
+-- solo sale si ese contenido ya tiene una abierta, o tres si es una pregunta, que son las que la ocultan. Antes bastaba con denunciarse uno mismo muchas veces para que las demás se perdieran.
+-- Y si el apodo o la liga que alguien denunció se retiró y ha vuelto (un mensaje o una pregunta no vuelven), puede denunciarlo otra vez: a la anterior se le añade su número en ref.
 create or replace function public.report_add(p_reporter text, p_target text, p_kind text, p_ref text, p_reason text, p_name text, p_body text, p_note text, p_account boolean, p_max integer, p_target_max integer)
 returns jsonb language plpgsql set search_path = '' as $$
 declare
@@ -104,14 +128,14 @@ declare
 begin
   perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended('reports:' || p_reporter, 0));
   select * into v_before from public.reports where reporter_hash = p_reporter and kind = p_kind and ref = p_ref;
-  if v_before.id is not null and v_before.status not in ('retirada', 'sancionada') then
+  if v_before.id is not null and not (p_kind in ('apodo', 'liga') and v_before.status in ('retirada', 'sancionada')) then
     return jsonb_build_object('ok', true, 'repeated', true);
   end if;
   if (select count(*) from public.reports where reporter_hash = p_reporter and created_at > now() - interval '24 hours') >= p_max then
     return jsonb_build_object('error', 'tope');
   end if;
   if (select count(*) from public.reports where target_hash = p_target and account = p_account and created_at > now() - interval '24 hours') >= p_target_max
-     and exists (select 1 from public.reports where status = 'abierta' and target_hash = p_target and kind = p_kind and ref = p_ref) then
+     and (select count(*) from public.reports where status = 'abierta' and target_hash = p_target and kind = p_kind and ref = p_ref) >= case when p_kind = 'pregunta' then 3 else 1 end then
     return jsonb_build_object('ok', true, 'full', true);
   end if;
   if v_before.id is not null then
