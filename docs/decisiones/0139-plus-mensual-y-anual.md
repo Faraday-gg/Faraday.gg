@@ -3,7 +3,7 @@
 - **Estado:** implementada en la rama `feat/rediseno-pagina-plus`. El plan anual se contrata cuando exista su precio en Stripe (ver «Lo que tiene que hacer Luis»).
 - **Fecha:** 2026-12-02
 - **Quién:** Luis, con Claude Code
-- **Sustituye:** la página y la prueba gratis de la [0138](0138-pagina-de-plus.md). **Continúa:** [0077](0077-cobro-con-stripe.md) (cobro con Stripe) y [0133](0133-pase-de-batalla-de-misiones.md) (pase con pista Plus).
+- **Sustituye:** la página y la prueba gratis de la [0138](0138-pagina-de-plus.md). **Corregida por:** [0164](0164-desistimiento-y-titular.md) (botón de Stripe, aviso de renovación y desistimiento). **Continúa:** [0077](0077-cobro-con-stripe.md) (cobro con Stripe) y [0133](0133-pase-de-batalla-de-misiones.md) (pase con pista Plus).
 
 ## Contexto
 

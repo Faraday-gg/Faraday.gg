@@ -41,7 +41,7 @@ Ponle cifra a tu intuición
 
 **Categoría principal:** Juegos (*Games*). Subcategorías: **Trivial** y **Puzles**. Nunca Casino. **Categoría secundaria:** Entretenimiento. [S]
 
-**Derechos de contenido** (*Content Rights*): **Sí**, contiene contenido de terceros y **sí**, tienes los derechos. Son las fotos con licencia, con su autor y su fuente a la vista.
+**Derechos de contenido** (*Content Rights*): **Sí**, contiene contenido de terceros y **sí**, tienes los derechos. Son las fotos con licencia, con su autor y su fuente a la vista. La ropa y los personajes del avatar no cuentan: son creaciones propias ([decisión 0165](decisiones/0165-armario-sin-marcas.md)).
 
 **Contrato de licencia** (*License Agreement*): deja el estándar de Apple. Es el que citan nuestros términos.
 
@@ -172,7 +172,7 @@ https://[dominio]
 
 **Condiciones de uso:** no tienen casilla. Están en `https://[dominio]/legal/terminos.html` y dentro de la app.
 
-Abre las cuatro direcciones en una ventana privada antes de enviar. La de ayuda ya está hecha, pero **no se verá hasta que esta versión llegue a producción**, y ninguna puede enseñar huecos entre corchetes.
+Abre las cuatro direcciones en una ventana privada antes de enviar. La de ayuda ya está hecha, pero **no se verá hasta que esta versión llegue a producción**, y tienen que enseñar tu nombre, tu NIF, tu dirección y el correo. Si falta un dato en Vercel, la página sale sin él y no avisa.
 
 **Versión:** `1.0.0`. **Copyright** (pon el año en que se publique):
 
@@ -207,7 +207,7 @@ Quien revisa no puede leer nuestro correo, así que entra con un código fijo. E
 - **Es necesario iniciar sesión** (*Sign-in required*): marcado. **Usuario:** `[correo de revisión]`. **Contraseña:** `[código]`, no `REVIEW_PASSWORD`.
 - **Contacto:** `[titular]`, `[teléfono]` con +34 y `[correo de contacto]`.
 
-**Notas** (2.443/4.000 bytes, con los corchetes sin rellenar). Pega el bloque en inglés.
+**Notas** (2.578/4.000 bytes, con los corchetes sin rellenar). Pega el bloque en inglés.
 
 ```text
 Faraday.gg is a number-estimation game in Spanish. Players get a question, type a number and score by how close they are. There are three new questions a day, plus duels, chart drawing, word categories and historical photos.
@@ -238,6 +238,7 @@ VIRTUAL ITEMS
 The app has no purchases and no ads. The in-game currency ("faradios") is earned by playing. It cannot be bought with money, cashed out or used outside the game. Chests are earned by playing or cost faradios, never money, so we answered "No" to loot boxes. Their odds are shown anyway: menu > "Avatar, misiones y medallas" > "Cofres" > "Probabilidades".
 Some extra games and hints show a 15 or 60 second countdown. It is a waiting time, not an ad.
 The market and trades open at level 10.
+All clothing brands and characters in the avatar wardrobe are fictional and made by us. Real brands appear only as facts in questions.
 
 AI
 Proposed community questions are reviewed by OpenAI. We ask for consent with a checkbox first and send only the question, its unit and its note.
@@ -256,7 +257,7 @@ Haptic feedback; an optional daily reminder scheduled on the device (menu > "Avi
 >
 > **Contenido de usuarios:** hay filtro de insultos y normas que se aceptan antes de escribir. Texto libre, solo entre amigos aceptados; en los duelos, frases hechas y reacciones. Se explica dónde denunciar y bloquear en cada sitio, que miramos cada denuncia en 24 horas y que el contacto está en «Ayuda», al final de la portada.
 >
-> **Objetos virtuales:** sin compras ni anuncios. Los faradios se ganan jugando y no se compran ni se cobran. Los cofres se ganan o cuestan faradios, nunca dinero; por eso el «No» a las cajas sorpresa. Sus probabilidades se ven en menú › «Avatar, misiones y medallas» › «Cofres» › «Probabilidades». La cuenta atrás de 15 o 60 segundos es una espera, no un anuncio. El mercado se abre en el nivel 10.
+> **Objetos virtuales:** sin compras ni anuncios. Los faradios se ganan jugando y no se compran ni se cobran. Los cofres se ganan o cuestan faradios, nunca dinero; por eso el «No» a las cajas sorpresa. Sus probabilidades se ven en menú › «Avatar, misiones y medallas» › «Cofres» › «Probabilidades». La cuenta atrás de 15 o 60 segundos es una espera, no un anuncio. El mercado se abre en el nivel 10. Las marcas de ropa y los personajes del avatar son inventados; las marcas reales solo se citan como dato en las preguntas.
 >
 > **IA:** OpenAI revisa las preguntas propuestas, con permiso previo, y solo recibe la pregunta, la unidad y la aclaración.
 >

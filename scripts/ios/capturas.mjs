@@ -28,15 +28,15 @@ const raiz=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..'),ha
 const dormir=ms=>new Promise(listo=>setTimeout(listo,ms)),TOPE=85000;
 
 // ---------- Quién juega ----------
-// Apodos inventados y ropa sin marcas ni personajes ajenos: solo piezas propias de Faraday.
+// Apodos inventados y ropa de las marcas de la casa (decisión 0165).
 const jugador=n=>`00000000-0000-4000-8000-${String(n).padStart(12,'0')}`;
-const YO={id:jugador(1),nombre:'Lince',look:{body:'hombre',top:'sud-verde-tag',bottom:'cargo-arena',shoes:'altas-amarillo',hat:'',hair:'rizos',hairColor:'castano',glasses:'gafas',neck:'',extra:'',face:'feliz',skin:'miel',costume:'',outfit:''}};
+const YO={id:jugador(1),nombre:'Lince',look:{body:'hombre',top:'sud-ua-azul',bottom:'cargo-arena',shoes:'nike-dunk',hat:'',hair:'rizos',hairColor:'castano',glasses:'gafas',neck:'',extra:'',face:'feliz',skin:'miel',costume:'',outfit:''}};
 const RIVALES=[
-  {nombre:'Marea',nota:1.42,look:{body:'mujer',top:'mj-top-blanco',bottom:'mj-falda-vaquera',shoes:'mj-altas-menta',hair:'mj-coleta-alta',hairColor:'pelirrojo',face:'mj-risa',skin:'clara'}},
-  {nombre:'Búho',nota:1.71,look:{body:'hombre',top:'cha-azul',bottom:'cha-negro',shoes:'altas-blanco',hair:'afro',hairColor:'negro',face:'serio',skin:'cacao'}},
-  {nombre:'Cometa',nota:1.93,look:{body:'mujer',top:'mj-top-blanco',bottom:'mj-cargo-rosa',shoes:'mj-plat-lila',hair:'mj-dos-trenzas',hairColor:'negro',face:'mj-feliz',skin:'canela'}},
-  {nombre:'Tostada',nota:2.28,look:{body:'hombre',top:'plu-amarillo',bottom:'ancho-indigo',shoes:'skate-rojo',hat:'gorro-crema',hair:'cortina',hairColor:'rubio',face:'sonrison',skin:'tostada'}},
-  {nombre:'Nube',nota:2.67,look:{body:'mujer',top:'mj-top-blanco',bottom:'mj-ancho-indigo',shoes:'mj-skate-coral',hair:'mj-bob',hairColor:'castano',face:'mj-chula',skin:'miel'}},
+  {nombre:'Marea',nota:1.42,look:{body:'mujer',top:'mj-top-nike-negro',bottom:'mj-falda-levis',shoes:'mj-converse-chuck',hair:'mj-coleta-alta',hairColor:'pelirrojo',face:'mj-risa',skin:'clara'}},
+  {nombre:'Búho',nota:1.71,look:{body:'hombre',top:'cha-nike-rojo',bottom:'cha-nike-gris',shoes:'nike-airmax',hair:'afro',hairColor:'negro',face:'serio',skin:'cacao'}},
+  {nombre:'Cometa',nota:1.93,look:{body:'mujer',top:'mj-top-fila',bottom:'mj-cargo-rosa',shoes:'mj-adidas-superstar',hair:'mj-dos-trenzas',hairColor:'negro',face:'mj-feliz',skin:'canela'}},
+  {nombre:'Tostada',nota:2.28,look:{body:'hombre',top:'plu-tnf-amarillo',bottom:'ancho-indigo',shoes:'vans-old',hat:'gorro-tnf',hair:'cortina',hairColor:'rubio',face:'sonrison',skin:'tostada'}},
+  {nombre:'Nube',nota:2.67,look:{body:'mujer',top:'mj-sud-adidas',bottom:'mj-ancho-indigo',shoes:'mj-nike-dunk',hair:'mj-bob',hairColor:'castano',face:'mj-chula',skin:'miel'}},
 ].map((uno,i)=>({...uno,id:jugador(i+2)}));
 
 const SEMILLA=4200;

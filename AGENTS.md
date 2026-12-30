@@ -126,17 +126,28 @@ Reglas para agentes:
   node tests/cuenta-nueva.test.mjs
   node tests/tope-diario.test.mjs
   node tests/trampas.test.mjs
+  node tests/archivo-vivo.test.mjs
+  node tests/archivo-vivo-anuncios.test.mjs
+  node tests/casino.test.mjs
+  node tests/casino-multiplayer.test.mjs
+  node tests/tendencias.test.mjs
   node tests/nivel-servidor.test.mjs
   node tests/ediciones.test.mjs
   node tests/sumideros.test.mjs
   node tests/fundicion.test.mjs
   node tests/acabados.test.mjs
+  node tests/armario-propio.test.mjs
   node tests/mercado.test.mjs
   node tests/intercambios.test.mjs
   node tests/confirmar.test.mjs
   node tests/suscripcion.test.mjs
   node tests/ganadas.test.mjs
   node tests/stripe.test.mjs
+  node tests/stripe-preparar.test.mjs
+  node tests/probar-cobro.test.mjs
+  node tests/titular.test.mjs
+  node tests/correo.test.mjs
+  node tests/desistimiento.test.mjs
   node tests/ordenes.test.mjs
   node tests/vitrina.test.mjs
   node tests/tarjetas.test.mjs

@@ -167,10 +167,10 @@ const PANTALLAS='dist/app-ios-pantallas.js';
   const hito=(id,track)=>({id,track,name:id,step:0,steps:5,goal:5,progress:5,done:true,locked:false,complete:false,text:'Juega 5 retos',reward:{coins:10,pp:20}});
   const premio=(state,amount)=>({kind:'coins',amount,state});
   const vista={season:{id:'t1',n:1,name:'Pioneros',days:33},account:true,plus:true,level:2,levels:2,into:0,step:120,earn:{day:30,daySet:10,week:90,weekSet:30},waiting:0,todo:3,ready:3,previous:null,
-    missions:[{id:'m1',scope:'day',text:'Misión extra',goal:1,progress:1,done:true,claimed:false,locked:false,coins:20,pp:30}],chains:[hito('constante','free'),hito('leyenda','plus')],
+    missions:[{id:'m1',scope:'day',text:'Misión extra',goal:1,progress:1,done:true,claimed:false,locked:false,pp:30}],chains:[hito('constante','free'),{...hito('leyenda','plus'),reward:{pp:30}},{...hito('leyenda-dos','plus'),done:false,reward:{pp:30}}],
     track:[{level:1,free:premio('ready',20),plus:premio('ready',50)},{level:2,free:null,plus:premio('ready',80)}]};
-  const pase=async app=>{
-    const p=pagina({app,Progress:{cloud:async()=>structuredClone(vista),redraw(){},look:()=>({body:'hombre'}),planOffer:()=>({})}}).carga('dist/pase.js');p.porId['profile-main']={contains:()=>true};
+  const pase=async(app,offer={},cambios={})=>{
+    const p=pagina({app,Progress:{cloud:async()=>({...structuredClone(vista),...cambios}),redraw(){},look:()=>({body:'hombre'}),planOffer:()=>offer}}).carga('dist/pase.js');p.porId['profile-main']={contains:()=>true};
     await p.ctx.Pase.load(true);
     // Las tres vistas del pase, como si se tocaran sus pestañas.
     const ver=paseSub=>{p.documento.emite('click',{target:{closest:()=>({dataset:{paseSub}})}});return p.ctx.Pase.body()};
@@ -179,10 +179,50 @@ const PANTALLAS='dist/app-ios-pantallas.js';
   const movil=await pase(APP),web=await pase(null);
   assert.equal(movil.todo(),2,'Un hito y un premio: lo de Plus no se cuenta');assert.equal(web.todo(),6);
   assert.equal(movil.plusMissions(),'');assert.match(web.plusMissions(),/Misiones Plus/);
+  // Plus da puntos, no faradios: ni «+0 ≈» ni huecos raros en sus misiones y sus hitos.
+  assert.match(web.plusMissions(),/Recoger \+30 PP/);assert.doesNotMatch(web.plusMissions(),/≈|faradios|NaN|undefined/);
+  assert.match(web.hitos,/mission-prize">\+30&nbsp;PP</);assert.doesNotMatch(web.hitos,/≈|NaN|undefined/);
   assert.doesNotMatch(movil.header()+movil.tabs()+movil.hitos+movil.premios,/Plus|suscripción|leyenda|undefined/);assert.match(web.header(),/Pase Plus activo/);
   assert.match(movil.header(),/Recoger 1 premio del pase/);assert.match(movil.hitos,/constante/);assert.match(movil.premios,/Nivel 1, gratis: 20 faradios\. Listo para recoger/);
   assert.match(web.hitos,/leyenda/);assert.match(web.premios,/Nivel 2, Plus: 80 faradios/);assert.match(web.premios,/👑 Plus/);
+  // Sin Plus y con la venta cerrada: ni precio (aunque se sepa) ni botón de compra. Con la venta abierta, los dos. En las dos temporadas.
+  for(const season of [vista.season,{id:'t2',n:2,name:'La feria del buen ojo',days:33}]){
+    const step=season.id==='t2'?85:120;
+    const avance=async into=>(await pase(null,{},{season,step,into,level:1})).header();
+    assert.ok((await avance(17)).includes(`faltan ${step-17} para el nivel 2`));
+    assert.match(await avance(step-1),/· falta 1 para el nivel 2/);
+    const fin=(await pase(null,{},{season,step,into:step})).header();
+    assert.match(fin,/¡Pase completado!/);assert.doesNotMatch(fin,/falta|para el nivel/);
+    const cerrada=(await pase(null,{enabled:false,price:'1,99 €/mes'},{plus:false,season})).header(),abierta=(await pase(null,{enabled:true,price:'1,99 €/mes'},{plus:false,season})).header();
+    assert.match(cerrada,/todavía no se puede contratar/);assert.doesNotMatch(cerrada,/€|data-subscribe|Desbloquear/);assert.match(abierta,/data-subscribe.*1,99 €/s);
+  }
+  // Lo ganado en temporadas acabadas: un aviso arriba con su botón, haya temporada o no. En la app cuenta solo lo gratis y no nombra Plus.
+  const previous={names:['Pioneros'],pending:9,free:4},dos={...previous,names:['Pioneros','La feria']};
+  for(const cambios of [{previous},{season:null,previous,todo:0,ready:0}]){
+    const app=await pase(APP,{},cambios),pc=await pase(null,{},cambios);
+    assert.match(app.header(),/«Pioneros» ha terminado\. Te quedan <b>4<\/b> premios por recoger.*Recoger todo/s);assert.doesNotMatch(app.header(),/Plus/);assert.match(pc.header(),/<b>9<\/b> premios/);
+    assert.equal(pc.header().split('data-pase-old').length,2);assert.equal(app.todo(),(cambios.season===null?0:2)+4);
+    assert.doesNotMatch((await pase(APP,{},{...cambios,previous:{...previous,free:0}})).header(),/data-pase-old/,'Si solo queda lo de Plus, en la app no sale');
+  }
+  assert.match((await pase(null,{},{previous:dos})).header(),/De las temporadas anteriores te quedan/);
+  assert.match((await pase(null,{},{previous:{...previous,pending:1}})).header(),/Te queda <b>1<\/b> premio por recoger/);
+  assert.doesNotMatch(web.header()+movil.header(),/data-pase-old/);assert.equal((await pase(null,{},{season:null})).header(),'');
   const sinRed=pagina({app:{...APP,conectada:false}}).carga('dist/pase.js').ctx.Pase;assert.match(sinRed.header(),/Sin conexión\. Tu pase vuelve/);
+}
+
+// 7 bis. Un gesto del pase vale para los dos cuerpos: se ve al jugador haciéndolo, en la celda y en la ventana de recogida.
+{
+  const gesto={kind:'item',id:'emote:cocos',keys:['emote:cocos'],repeat:140,state:'ready'},figura=/gesture%22%3A%22cocos/;
+  for(const body of ['hombre','mujer']){
+    const vista={season:{id:'t2',n:2,name:'Feria',days:9},account:true,plus:false,level:1,levels:1,into:0,step:120,earn:{},waiting:0,todo:0,ready:1,missions:[],chains:[],track:[{level:1,free:gesto,plus:null}]};
+    const p=pagina({app:null,Progress:{cloud:async()=>structuredClone(vista),redraw(){},look:()=>({body}),planOffer:()=>({}),serverCoins(){},syncItems(){},
+      ask:async()=>({coins:0,rewards:[{...gesto,level:1,track:'free'}],pass:vista})}}).carga('dist/avatar.js','dist/pase.js');p.porId['profile-main']={contains:()=>true};
+    const pulsa=dataset=>p.documento.emite('click',{target:{closest:()=>({dataset})}});
+    await p.ctx.Pase.load(true);await pulsa({paseSub:'premios'});const celda=p.ctx.Pase.body();
+    assert.match(celda,figura);assert.match(celda,/<small>Gesto<\/small>/);assert.match(celda,new RegExp('body%22%3A%22'+body));
+    await pulsa({paseLevel:'1',track:'free'});await vuelta();
+    const ventana=p.creados.find(uno=>uno.className==='pase-reveal');assert.match(ventana.innerHTML,figura);assert.match(ventana.innerHTML,/Ritmo de coco/);
+  }
 }
 
 // 8. «Continuar con Apple» (dist/auth.js): en la app abre la hoja del iPhone; en la web, el botón sigue siendo un enlace.

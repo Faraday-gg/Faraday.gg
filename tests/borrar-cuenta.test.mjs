@@ -8,6 +8,7 @@ import path from 'node:path';
 import {createApi} from '../lib/api.mjs';
 import {fileStore,supabaseStore} from '../lib/stores.mjs';
 import {createAuth,plainEmail} from '../lib/auth.mjs';
+import {createErasure} from '../lib/borrado.mjs';
 import {createStripe} from '../lib/stripe.mjs';
 
 const SITE='https://faraday.test',hash=player=>createHash('sha256').update(player).digest('hex');
@@ -54,14 +55,14 @@ try{
     const dir=path.join(root,'cuenta'),store=fileStore(path.join(dir,'answers.json')),users={ana:randomUUID(),beto:randomUUID(),clara:randomUUID()},auth=fakeAuth(users,{fails:1});
     const calls=[],subs={sub_1:{id:'sub_1',status:'active',customer:'cus_1',metadata:{player:hash(users.ana)},current_period_end:Date.now()/1000+9e5},sub_0:{id:'sub_0',status:'canceled',customer:'cus_1',metadata:{player:hash(users.ana)},current_period_end:1}};
     // Ana tiene dos páginas de pago abiertas: una como clienta y otra de antes de serlo. La tercera es de otra persona.
-    const pages={cs_1:{id:'cs_1',by:'customer',client_reference_id:hash(users.ana)},cs_2:{id:'cs_2',by:'customer_details[email]',client_reference_id:hash(users.ana)},cs_3:{id:'cs_3',by:'customer_details[email]',client_reference_id:hash(users.beto)}},expired=[];
+    const pages={cs_1:{id:'cs_1',client_reference_id:hash(users.ana)},cs_2:{id:'cs_2',client_reference_id:hash(users.ana)},cs_3:{id:'cs_3',client_reference_id:hash(users.beto)}},expired=[];
     let broken=true;
     const stripe=createStripe({secret:'sk',price:'price_1',webhookSecret:'whsec',fetch:async(url,init)=>{
       const route=new URL(url),id=route.pathname.split('/').at(-1);calls.push(init.method+' '+route.pathname.slice(3));
       if(broken)return Response.json({error:{message:'caído'}},{status:500});
-      if(route.pathname.endsWith('/checkout/sessions')){assert.equal(route.searchParams.get('status'),'open');return Response.json({data:Object.values(pages).filter(page=>route.searchParams.has(page.by))})}
+      if(route.pathname.endsWith('/checkout/sessions')){assert.equal(route.searchParams.get('status'),'open');return Response.json({data:Object.values(pages)})}
       if(route.pathname.endsWith('/expire')){expired.push(route.pathname.split('/').at(-2));return Response.json({})}
-      if(route.pathname.endsWith('/subscriptions'))return Response.json({data:Object.values(subs)});
+      if(route.pathname.endsWith('/subscriptions')||route.pathname.endsWith('/search'))return Response.json({data:Object.values(subs)});
       if(init.method==='POST'){assert.equal(init.body,'metadata%5Bplayer%5D=');subs[id].metadata={}}
       if(init.method==='DELETE')subs[id].status='canceled';
       return Response.json(subs[id]);
@@ -91,7 +92,7 @@ try{
     // Auth falla al final: los datos ya no están, la sesión sigue y al repetir se termina.
     r=await ana.post('/api/auth/borrar',{confirm:'BORRAR'});assert.equal(r.status,502);assert.equal(r.data.code,'cuenta');assert.equal(ana.jar.quien,'ana');
     assert.deepEqual(expired,['cs_1','cs_2'],'Cierra sus páginas de pago abiertas y ninguna de otra persona');
-    assert.deepEqual(calls.filter(call=>!call.includes('/checkout/')),['GET /subscriptions','POST /subscriptions/sub_1','DELETE /subscriptions/sub_1','POST /subscriptions/sub_0'],'Primero se quita el jugador y después se cancela');
+    assert.deepEqual(calls.filter(call=>!call.includes('/checkout/')),['GET /subscriptions','GET /subscriptions','GET /subscriptions/search','DELETE /subscriptions/sub_1','POST /subscriptions/sub_1','POST /subscriptions/sub_0'],'Primero se cancela y después se quita el jugador');
     r=await ana.post('/api/auth/borrar',{confirm:'BORRAR'});assert.equal(r.status,200);assert.deepEqual(auth.removed,['ana']);
     const left=saved(dir);assert(!left.includes(A));for(const text of ['"Ana"','mensaje privado de Ana','gatos caben'])assert(!left.includes(text),text);
     // El rival gana el duelo y conserva lo suyo; del que se ha ido no queda nada.
@@ -109,11 +110,25 @@ try{
   // 3. Suscripción comprada en la aplicación: no se puede cancelar desde aquí, se avisa con el enlace de Apple.
   {
     const store=fileStore(path.join(root,'apple','answers.json')),users={ana:randomUUID()},auth=fakeAuth(users),
-      // Aunque Stripe no conteste, quien no paga por Stripe puede borrar su cuenta.
-      stripe=createStripe({secret:'sk',price:'p',fetch:async()=>{throw Error('sin red')}}),api=createApi({store,auth,stripe,log:()=>{}}),ana=client(api,{quien:'ana'});
+      red={cae:true},stripe=createStripe({secret:'sk',price:'p',fetch:async()=>{if(red.cae)throw Error('sin red');return Response.json({data:[]})}}),api=createApi({store,auth,stripe,log:()=>{}}),ana=client(api,{quien:'ana'});
+    // Con Stripe caído y una suscripción de la web en vigor, no se borra nada.
+    await store.community.setSubscription(hash(users.ana),Date.now()+9e8,'stripe','sub_1','cus_1');
+    assert.equal((await ana.post('/api/auth/borrar',{confirm:'BORRAR'})).data.code,'cobro');assert.deepEqual(auth.removed,[]);assert.ok(await store.community.subscriptionOf(hash(users.ana)));red.cae=false;
     await store.community.setSubscription(hash(users.ana),Date.now()+9e8,'apple','200000','');
     assert.equal((await ana.post('/api/auth/borrar',{preview:true})).data.subscription.manage,'https://apps.apple.com/account/subscriptions');
     const done=await ana.post('/api/auth/borrar',{confirm:'BORRAR'});assert.equal(done.status,200);assert.equal(done.data.manage,'https://apps.apple.com/account/subscriptions');
+  }
+  // Con Stripe caído, quien no tiene nada de la web en vigor se borra igual, y queda en el registro (sin su correo).
+  for(const [caso,fila,dice] of [['nunca',null,/se borra sin poder mirarlo:/],['acabada',['stripe','sub_1','cus_1',-1],/Comprueba en Stripe el cliente cus_1/],['apple',['apple','200000','',9e8],/se borra sin poder mirarlo:/]]){
+    const store=fileStore(path.join(root,'caido-'+caso,'answers.json')),users={ana:randomUUID()},auth=fakeAuth(users),logs=[],A=hash(users.ana);
+    const api=createApi({store,auth,stripe:createStripe({secret:'sk',price:'p',fetch:async()=>{throw Error('sin red')}}),log:(...a)=>logs.push(a.join(' '))}),ana=client(api,{quien:'ana'});
+    await store.community.credit(A,100,'premio','alta');if(fila)await store.community.setSubscription(A,Date.now()+fila[3],...fila.slice(0,3));
+    const done=await ana.post('/api/auth/borrar',{confirm:'BORRAR'});assert.equal(done.status,200,caso);assert.deepEqual(auth.removed,['ana'],caso);assert.match(logs.join('\n'),dice,caso);assert.doesNotMatch(logs.join(),/@/);
+  }
+  // Quien paga en Apple y en la web: manda la fecha de la de la web.
+  for(const [web,status] of [[Date.now()+9e8,502],[Date.now()-1,200]]){
+    const plan={source:'apple',until:new Date(Date.now()+9e8).toISOString(),customer:'cus_1',web:new Date(web).toISOString()},erasure=createErasure({hash,erase:async(_,{dry})=>dry?{coins:0,units:0,listings:0,leagues:0,friends:0,subscription:plan}:{erased:true},leave:async()=>{},cancel:async()=>{throw Error('caído')},remove:async()=>{},log(){}});
+    assert.equal((await erasure({player:randomUUID(),account:{id:'x',email:'x@example.test'}},{confirm:'BORRAR'})).status,status);
   }
   // 4. Supabase: la llamada, la migración sin aplicar, el invitado con cuenta y Auth caído.
   {

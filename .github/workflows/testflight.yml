@@ -117,7 +117,7 @@ jobs:
           node tests/apple-compras.test.mjs
           node tests/avisos.test.mjs
 
-      # El repositorio lleva los datos del titular en blanco y los rellena el despliegue de la web. Solo se aceptan páginas que digan lo
+      # El repositorio no lleva los datos del titular: los pone el despliegue de la web. Solo se aceptan páginas que digan lo
       # mismo que las de esta versión: si la web va por detrás de main, se para en vez de mezclar textos.
       - name: Traer los textos legales de la web publicada
         if: inputs.subir

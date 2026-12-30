@@ -12,7 +12,9 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {COMPARTIDOS,FUERA,PLUS,PROPIOS,WEB,conPlus,preparar,servidorDeLaApi,sinSoloWeb,transformarIndex,transformarJs} from '../scripts/ios/preparar-web.mjs';
 import {PERMITIDAS,cadenas,revisarArmario,revisarArchivo,revisarTextos,visibleDe} from '../scripts/ios/textos.mjs';
-import {coincide,faltan,traer} from '../scripts/ios/legales.mjs';
+import {datosDe,faltan,traer} from '../scripts/ios/legales.mjs';
+import {rellenarLegales} from '../lib/titular.mjs';
+import {passBox,passView} from '../lib/pase.mjs';
 import {crearTelefono,leerCookie,próxima} from '../scripts/ios/simulador/telefono.mjs';
 import {appleFalso,CORREO,OCULTO} from '../scripts/ios/simulador/apple.mjs';
 import {servirCuentas} from '../scripts/ios/simulador/cuentas.mjs';
@@ -71,34 +73,36 @@ try{
   const vivos=viajan.filter(uno=>/\.js$/.test(uno)&&!uno.startsWith('vendor/')&&!PROPIOS.includes(uno));
   for(const uno of vivos){const texto=leer(uno);assert.ok(!texto.includes('location.origin'),`${uno}: los enlaces que se comparten llevan a la web`);assert.ok(!texto.includes('cdn.jsdelivr.net'),`${uno}: nada se baja de fuera`)}
   assert.ok(vivos.some(uno=>leer(uno).includes('FaradayApp.web')));assert.match(leer('avatar3d.js'),/\.\/vendor\/three\.module\.min\.js/);
-  assert.match(leer('avatar-logos.js'),/^export const LOGOS=\{\};\s*$/,'Los logotipos ajenos no van dentro');assert.match(leer('avatar-skins.js'),/createSkins=\(\)=>\(\{\}\)/);
-  assert.match(leer('avatar-skins.js'),/export function skinTools/);assert.doesNotMatch(leer('avatar3d.js'),/^ {2}supreme\(c\)/m);
+  // El armario viaja tal cual: es el mismo que el de la web (decisión 0165).
+  for(const uno of ['avatar-logos.js','avatar-skins.js'])assert.equal(leer(uno),fs.readFileSync(new URL('../dist/'+uno,import.meta.url),'utf8').replace(/\r\n/g,'\n'));
 
   // ---------- Los textos legales ----------
-  const DATO='<span class="legal-pending">[correo de contacto]</span>',páginas=viajan.filter(uno=>/^legal\/.*\.html$/.test(uno)),origen=nombre=>fs.readFileSync(path.join(dist,nombre),'utf8').replace(/\r\n/g,'\n');
-  assert.equal(origen('legal/ayuda.html').split(DATO).length,2,'El correo de la ayuda va en el mismo hueco que en las demás');assert.match(origen('legal/ayuda.html'),/<p class="con-correo">[^\n]*legal-pending[^\n]*<\/p>\n\s*<p class="sin-correo">/,'Sin correo todavía, la ayuda enseña otra frase y no el hueco');
+  const páginas=viajan.filter(uno=>/^legal\/.*\.html$/.test(uno)),origen=nombre=>fs.readFileSync(path.join(dist,nombre),'utf8').replace(/\r\n/g,'\n');
+  assert.match(leer('legal/ayuda.html'),/Aquí tienes cómo resolver lo más habitual/);assert.doesNotMatch(leer('legal/ayuda.html'),/Escríbenos a/,'Sin correo todavía, la ayuda no promete ninguno');
+  assert.match(origen('legal/desistir.html'),/<a href="ayuda\.html">Ayuda<\/a>/);
   for(const uno of ['index.html','legal/ayuda.html','legal/privacidad.html','legal/terminos.html','legal/cookies.html'])for(const [dónde,texto] of [['web',origen(uno)],['app',leer(uno)]])assert.match(texto,/<a href="(?:legal\/)?ayuda\.html"[^>]*>Ayuda<\/a>/,`${uno} (${dónde}): enlace a la ayuda`);
   assert.match(portada,/Enviarme un código<\/button>\s*<p class="auth-fine">Para crear una cuenta necesitas 14 años o el permiso de tu madre, padre o tutor\.<\/p>/);
   assert.match(leer('legal/cookies.html'),/faraday_apple/);assert.doesNotMatch(leer('legal/cookies.html'),/faraday_pkce/);assert.match(origen('legal/cookies.html'),/<tr data-solo-web><td><code>faraday_pkce/);
   // Al subir, los datos del titular vienen de la web publicada, y solo de una página que diga lo mismo que la del repositorio.
   const nuestras=path.join(carpeta,'nuestras'),publicadas=path.join(carpeta,'publicadas'),nombresLegales=páginas.map(uno=>uno.slice(6));
   const poner=(donde,cambiar=uno=>uno)=>{fs.rmSync(donde,{recursive:true,force:true});fs.mkdirSync(donde);for(const uno of nombresLegales)fs.writeFileSync(path.join(donde,uno),cambiar(origen('legal/'+uno),uno))};
-  const RELLENO=/<span class="legal-pending">\[[^\]]*\]<\/span>/g,lleno=texto=>texto.replace(RELLENO,'Dato &#38; inventado');
-  poner(nuestras);poner(publicadas,lleno);assert.ok(faltan(nuestras).includes('correo de contacto'));
-  assert.deepEqual(traer({publicadas,legal:nuestras}),nombresLegales);assert.deepEqual(faltan(nuestras),[]);assert.match(fs.readFileSync(path.join(nuestras,'ayuda.html'),'utf8'),/Dato &#38; inventado/);
-  poner(nuestras);poner(publicadas);traer({publicadas,legal:nuestras});assert.ok(faltan(nuestras).includes('NIF'),'Una web sin los datos puestos se copia, y se dice qué falta');
-  for(const estropear of [texto=>lleno(texto).replace('30 de diciembre','29 de diciembre'),(texto,uno)=>uno==='ayuda.html'?'No encontrado':lleno(texto),texto=>texto.replace(RELLENO,'<script>x</script>'),texto=>lleno(texto)+'<p>más</p>']){
-    poner(nuestras);poner(publicadas,estropear);assert.throws(()=>traer({publicadas,legal:nuestras}),/no tiene los mismos textos/);
-    for(const uno of nombresLegales)assert.equal(fs.readFileSync(path.join(nuestras,uno),'utf8'),origen('legal/'+uno),'Si una no vale, no se copia ninguna');
+  const DATOS={nombre:'Nombre <de> "Mentira" & Cía. $&',nif:'00000000-FALSO',domicilio:'Calle Inventada, 0, 1.º, Ningún Sitio',correo:'contacto@example.test',telefono:'000 000 000'},VARIABLES=['LEGAL_NOMBRE','LEGAL_NIF','LEGAL_DOMICILIO','LEGAL_CORREO'];
+  const publica=(datos=DATOS,plus={},estropear=texto=>texto)=>{poner(nuestras);poner(publicadas,(texto,uno)=>estropear(rellenarLegales(texto,datos,plus),uno))},copiada=uno=>fs.readFileSync(path.join(nuestras,uno),'utf8');
+  // Con cualquier combinación de datos y de Plus, lo publicado se reconoce, se copia tal cual y se dice qué falta.
+  for(const plus of [{},{clientes:true},{clientes:true,venta:true}])for(let bits=0;bits<16;bits++){
+    const datos={...DATOS};['nombre','nif','domicilio','correo'].forEach((uno,i)=>{if(bits&1<<i)datos[uno]=''});publica(datos,plus);
+    assert.deepEqual(traer({publicadas,legal:nuestras}),nombresLegales);assert.deepEqual(faltan(nuestras),VARIABLES.filter((_,i)=>bits&1<<i));
+    for(const uno of nombresLegales)assert.equal(copiada(uno),fs.readFileSync(path.join(publicadas,uno),'utf8'));
   }
-  fs.rmSync(path.join(publicadas,'ayuda.html'));assert.throws(()=>traer({publicadas,legal:nuestras}),/ayuda\.html/);assert.ok(coincide('a.b','a.b')&&!coincide('a.b','axb'));
-  // Un dato: entre 1 y 200 caracteres y sin etiquetas. Ni una página enorme ni muchos huecos seguidos lo dejan colgado.
-  const dato=(texto,página=`<p>${DATO}</p>`)=>coincide(página,página.replace(DATO,()=>texto));
-  assert.ok(dato('a')&&dato('a'.repeat(200))&&dato(DATO));for(const mal of ['','a'.repeat(201),'a<b','a>b',DATO+'a'])assert.ok(!dato(mal),mal.slice(0,20));
-  assert.ok(coincide(DATO+', '+DATO+'.','Calle, 1, Ciudad.')&&!coincide(DATO+', '+DATO+'.','Calle 1.'));assert.ok(coincide(DATO+DATO,'ab')&&coincide(DATO+DATO,'a'+DATO)&&!coincide(DATO+DATO,'a'));
-  const inicio=Date.now(),seguidos=Array(20).fill(DATO).join(' ');
-  assert.ok(!coincide(seguidos+'.','a '.repeat(500000)));assert.ok(!coincide(seguidos+'.','a '.repeat(1000)+'<'));assert.ok(!coincide(origen('legal/privacidad.html'),origen('legal/privacidad.html').replace(RELLENO,'a '.repeat(50000))));
-  assert.ok(Date.now()-inicio<10000,'Un texto adverso no cuelga la comprobación');
+  publica();traer({publicadas,legal:nuestras});assert.match(copiada('ayuda.html'),/Escríbenos a contacto@example\.test\. Respondemos en 15 días como máximo/);
+  // Con esos textos se prepara la app de la tienda: salen los datos y nada de Plus, aunque la web lo venda.
+  publica(DATOS,{clientes:true,venta:true});traer({publicadas,legal:nuestras});for(const uno of nombresLegales){const texto=sinSoloWeb(rellenarLegales(copiada(uno)),uno);assert.doesNotMatch(texto,/Plus|desist/i,uno);assert.doesNotMatch(texto,/<!--/)}
+  for(const estropear of [texto=>texto.replace('30 de diciembre','29 de diciembre'),(texto,uno)=>uno==='ayuda.html'?'No encontrado':texto,texto=>texto.replace('00000000-FALSO','<script>x</script>'),texto=>texto+'<p>más</p>',(texto,uno)=>uno==='ayuda.html'?texto.replace('contacto@','otro@'):texto,texto=>texto.replaceAll('00000000-FALSO','a'.repeat(301))]){
+    publica(DATOS,{},estropear);assert.throws(()=>traer({publicadas,legal:nuestras}),/no tiene los mismos textos/);
+    for(const uno of nombresLegales)assert.equal(copiada(uno),origen('legal/'+uno),'Si una no vale, no se copia ninguna');
+  }
+  fs.rmSync(path.join(publicadas,'ayuda.html'));assert.throws(()=>traer({publicadas,legal:nuestras}),/ayuda\.html/);
+  const inicio=Date.now();datosDe({privacidad:'El responsable del tratamiento es '+', con NIF '.repeat(200000),terminos:', llama al '.repeat(200000)});assert.ok(Date.now()-inicio<5000,'Un texto adverso no cuelga la comprobación');
 
   // ---------- FARADAY_API ----------
   const local=await hacer('local',{api:servidorDeLaApi('http://localhost:4173/')}),suyos=todos(local.destino);assert.deepEqual(suyos,viajan);
@@ -111,7 +115,7 @@ try{
   // ---------- Si algo no está como se espera, se para ----------
   await assert.rejects(hacer('sin-three',{three:path.join(carpeta,'no.js')}),/falta three\.js/);await assert.rejects(preparar({raiz,destino:path.join(carpeta,'otra'),three,sinRed:true}),/www/);
   assert.throws(()=>transformarIndex(web.replace('<meta charset="utf-8">','')),/preparar-web/);assert.throws(()=>transformarIndex(web.replace('</head>','<script src="app-ios.js"></script></head>')),/solo de la app/);
-  assert.throws(()=>transformarJs('sin la dirección','app-ios.js'),/preparar-web/);assert.throws(()=>transformarJs('otra cosa','avatar-logos.js'),/preparar-web/);
+  assert.throws(()=>transformarJs('sin la dirección','app-ios.js'),/preparar-web/);
   assert.equal(sinSoloWeb('<p>uno <span data-solo-web>dos <span>tres</span></span>cuatro</p>\n  <li data-solo-web>x</li>\nfin','prueba'),'<p>uno cuatro</p>\nfin');assert.throws(()=>sinSoloWeb('<p data-solo-web>x','prueba'),/no se cierra/);
   assert.equal(sinSoloWeb('<h2 data-solo-app>Uno</h2><p class="a" data-solo-app id="b">Dos</p>','prueba'),'<h2>Uno</h2><p class="a" id="b">Dos</p>');for(const uno of viajan.filter(uno=>uno.endsWith('.html')))assert.doesNotMatch(leer(uno),/data-solo-(web|app)/,uno);
 
@@ -144,6 +148,40 @@ try{
   const [archivo,,,guarda]=PERMITIDAS.find(una=>una[3]);assert.deepEqual(revisarArchivo(archivo,suyo(archivo)),[]);assert.ok(revisarArchivo(archivo,suyo(archivo).replaceAll(guarda,'')).length>0);
   assert.deepEqual(revisarArmario(leer('avatar.js')),[],'Ninguna pieza lleva el nombre de una marca o de un personaje ajeno');
   fs.appendFileSync(path.join(local.destino,'app.js'),"\nshowToast('Próximamente: el Salón');\n".replace('P','p'));assert.equal(revisarTextos(local.destino).quejas.length,2);
+
+  // ---------- La temporada 2, sin Plus ----------
+  // La copia de la app con lo que manda el servidor de verdad (lib/pase.mjs), en cada momento: nada que se lea nombra Plus.
+  {
+    const visto=html=>visibleDe(html).join(' '),NADA=/\bplus\b|suscri|👑|undefined|NaN/i;
+    const cargar=app=>{const página={FaradayApp:app&&{ios:true,plus:false,conectada:true},localStorage:{getItem:()=>null,setItem(){}},document:{addEventListener(tipo,hacer){(página.oyentes[tipo]??=[]).push(hacer)},getElementById:id=>id==='profile-main'?{contains:()=>true}:null,querySelector:()=>null},oyentes:{},Intl,Date,setTimeout,showToast(texto){página.dichos.push(texto)},dichos:[]};
+      página.window=página;vm.createContext(página);vm.runInContext(leer('avatar.js'),página);return página};
+    const ver=(stats,today,plus)=>{const suyo=structuredClone(stats);passBox(suyo,today);return passView(suyo,{today,plus})}; // Como el servidor: al cambiar de día se cierra la temporada acabada.
+    const pase=async(app,stats,today,plus)=>{
+      const página=cargar(app);página.Progress={cloud:async()=>({account:true,...ver(stats,today,plus)}),redraw(){},look:()=>({body:'mujer'}),planOffer:()=>({enabled:true,price:'1,99 €/mes'})};
+      vm.runInContext(leer('pase.js'),página);await página.Pase.load(true);const tocar=dataset=>{for(const hacer of página.oyentes.click||[])hacer({target:{closest:()=>({dataset})}})};
+      let texto=página.Pase.header()+página.Pase.tabs()+página.Pase.plusMissions();for(const paseSub of ['misiones','hitos','premios']){tocar({paseSub});texto+=página.Pase.body()}
+      for(const {level:paseLevel,...pistas} of ver(stats,today,plus).track||[])for(const track of ['free','plus'])if(pistas[track]?.state!=='ready')tocar({paseLevel:String(paseLevel),track});
+      return {html:texto,lee:visto(texto),dichos:página.dichos.join(' ')};
+    };
+    const nada={},todo={};passBox(nada,'2027-02-10');passBox(todo,'2027-02-10');Object.assign(todo.pass,{pp:85*30});for(const cuenta of ['answers','near125','today','duels','wins','archive','near2'])todo.pass.c[cuenta]=500;
+    for(const stats of [nada,todo])for(const plus of [false,true])for(const today of ['2027-02-10','2027-03-29']){
+      const {html,lee,dichos}=await pase(true,stats,today,plus);assert.doesNotMatch(lee,NADA,today);assert.doesNotMatch(dichos,NADA);assert.doesNotMatch(lee,/pregoner|caramelos|Globo de la feria/i,'Lo que solo da Plus no se anuncia');
+      if(today==='2027-02-10')assert.match(lee,/La feria del buen ojo[^]*Doble noria/);else assert.equal(/data-pase-old/.test(html),stats===todo,'Los premios pendientes se avisan aunque no haya temporada');
+    }
+    const [deApp,deWeb]=[await pase(true,todo,'2027-03-29',true),await pase(false,todo,'2027-03-29',true)].map(({lee})=>Number(/quedan\s*(\d+)/.exec(lee)?.[1]));assert.ok(deApp>0&&deWeb>deApp,'La app cuenta solo lo gratis');
+    assert.match((await pase(false,todo,'2027-02-10',false)).lee,/Pregonera de la feria/,'En la web sí se enseña');
+
+    // La Fundición y el armario, con las líneas de progress.js que viajan.
+    const progreso=leer('progress.js'),línea=busca=>progreso.split('\n').find(una=>una.includes(busca))??assert.fail('progress.js ya no lleva «'+busca+'»');
+    for(const [app,dice] of [[true,'Premio de temporada: es para siempre'],[false,'Ganada con Plus: es para siempre']]){
+      const página=cargar(app),{Avatar}=página,piezas=[...Avatar.CATALOG].filter(una=>una.pase==='t2');assert.equal(piezas.length,6);
+      const carta=vm.runInContext('(look=>{'+línea('const keptTile=')+';return keptTile})(()=>({body:"hombre"}))',página);
+      for(const una of piezas){const texto=visto(carta(una));assert.ok(texto.includes(una.name)&&texto.includes(dice));if(app)assert.doesNotMatch(texto,NADA)}
+      const hueco=(una,tiene)=>vm.runInContext('((owns,extra,part,body)=>{'+línea('Avatar.pieces(part,body).filter(').trim()+'})',página)(()=>tiene,[],una.slot,una.for);
+      Avatar.PASES.t2.from='2000-01-01';Avatar.PASES.t2.to='2999-01-01'; // Con la temporada en marcha, sea el día que sea.
+      for(const una of piezas)assert.deepEqual([false,true].map(tiene=>hueco(una,tiene).includes(una)),[!(app&&una.soloPlus),true],una.id);
+    }
+  }
 
   // ---------- El adaptador, con un Capacitor de mentira ----------
   // responder(petición) hace de servidor: lo que devuelve es lo que da CapacitorHttp, o un Error si no hay red.

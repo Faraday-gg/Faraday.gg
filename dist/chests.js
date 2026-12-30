@@ -45,6 +45,9 @@
     for(const [finish,chance] of Object.entries(FINISH_ODDS)){left-=chance;if(left<0)return finish}
     return '';
   }
+  // Los cuatro personajes (decisión 0165) van aparte de las demás legendarias: cuando un premio sale legendario, 1 de cada
+  // 1.000 veces es uno de los que faltan. Es una probabilidad fija: no sube aunque ya no queden otras legendarias.
+  const CHARACTERS=['costume:sulley','costume:stitch','costume:spiderman','costume:ironman'],CHARACTER_ODDS=.001;
   const TYPES=Object.keys(CHESTS);
   const count=type=>CHESTS[type].slots+(CHESTS[type].sure?1:0);
   const rank=rarity=>RARITIES.indexOf(rarity);
@@ -60,10 +63,12 @@
   // seguidos sin épica o legendaria. Devuelve los premios y la nueva cuenta. No repite pieza dentro del mismo cofre.
   function roll(type,{items=[],pity=0,random=Math.random}={}){
     const chest=CHESTS[type],left={};
-    for(const rarity of RARITIES)left[rarity]=items.filter(item=>item.rarity===rarity);
+    for(const rarity of RARITIES)left[rarity]=items.filter(item=>item.rarity===rarity&&!CHARACTERS.includes(item.key));
+    const characters=items.filter(item=>CHARACTERS.includes(item.key));
     const coins=()=>{const [min,max]=chest.coins;return {kind:'coins',amount:min+5*Math.floor(random()*((max-min)/5+1))}};
     const piece=rarity=>{
-      const pool=left[rarity];if(!pool.length)return {kind:'coins',amount:FALLBACK[rarity],instead:rarity};
+      const pool=rarity==='legendaria'&&characters.length&&random()<CHARACTER_ODDS?characters:left[rarity];
+      if(!pool.length)return {kind:'coins',amount:FALLBACK[rarity],instead:rarity};
       const [item]=pool.splice(Math.floor(random()*pool.length),1);return {kind:'item',key:item.key,rarity};
     };
     const forced=pity>=PITY&&!chest.sure?{epica:.88,legendaria:.12}:null,rewards=[];
@@ -89,5 +94,5 @@
   const streakChest=days=>days===3?'iman':[7,14,30,50].includes(days)?'tormenta':days>=100&&days%100===0?'faraday':days>100&&days%50===0?'tormenta':null;
   // Cofre que da subir a un nivel: Dinamo en los múltiplos de 10, Rayo en los demás múltiplos de 5 y Chispa en el resto.
   const levelChest=level=>level%10===0?'dinamo':level%5===0?'rayo':'chispa';
-  root.Chests={CHESTS,TYPES,RARITIES,LABEL,FALLBACK,PITY,BUY_CAP,FINISH_ODDS,FINISH_SLOTS,finishOf,count,rank,high,roll,value,streakChest,levelChest};
+  root.Chests={CHESTS,TYPES,RARITIES,LABEL,FALLBACK,PITY,BUY_CAP,FINISH_ODDS,FINISH_SLOTS,CHARACTERS,CHARACTER_ODDS,finishOf,count,rank,high,roll,value,streakChest,levelChest};
 })(typeof window!=='undefined'?window:globalThis);

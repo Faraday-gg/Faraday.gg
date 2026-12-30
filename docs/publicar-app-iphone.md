@@ -28,8 +28,8 @@ Ninguna clave, correo ni dato personal va en el repositorio ni en el chat de un 
 Paga cuando todo esté marcado.
 
 - [ ] La web abre en el dominio nuevo y el código por correo llega a cualquiera.
-- [ ] En Vercel, solo en Production: `LEGAL_NOMBRE`, `LEGAL_NIF`, `LEGAL_DOMICILIO` y `LEGAL_CORREO`. Al volver a desplegar, los textos legales y la ayuda no enseñan ningún corchete.
-- [ ] Una denuncia de prueba llega por correo a los dos responsables.
+- [ ] En Vercel, solo en Production: `LEGAL_NOMBRE`, `LEGAL_NIF`, `LEGAL_DOMICILIO` y `LEGAL_CORREO`. Al volver a desplegar, se leen los cuatro en Privacidad, y el correo también en Ayuda. Si falta uno, la página sale sin él y sin avisar.
+- [ ] En Vercel, solo en Production: `MODERATION_EMAILS`, `BREVO_API_KEY` y `CORREO_REMITENTE` ([pasos](plus-web.md#correo-de-las-denuncias)). Una denuncia de prueba llega por correo a los dos responsables.
 - [ ] La página privada para resolver denuncias está publicada, y esa denuncia de prueba se ha resuelto desde el móvil.
 - [ ] Tu asesor ha confirmado que puedes declararte **«No comerciante»** (4.3).
 - [ ] La versión que se va a publicar está en `main` y Vercel la enseña.
@@ -107,7 +107,7 @@ En **App Store Connect › TestFlight**, crea un grupo interno con Luis y Álvar
 - [ ] Entrar con el código por correo y con una cuenta ya creada en la web.
 - [ ] Un reto, un duelo y una Ascensión; avatar fluido; vibración, compartir, avisos y teclado.
 - [ ] Modo avión: sigue abriendo y se puede jugar el reto del día.
-- [ ] Denunciar y bloquear. Privacidad, términos y ayuda se abren sin corchetes.
+- [ ] Denunciar y bloquear. Privacidad, términos y ayuda se abren y enseñan tus datos.
 
 ## 6. Enviar a revisión
 

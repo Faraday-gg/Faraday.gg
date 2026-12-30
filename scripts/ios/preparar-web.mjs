@@ -9,17 +9,19 @@
 //   GitHub. Solo cambia esa dirección en la copia: los enlaces que se comparten llevan siempre a la web publicada.
 // FARADAY_PLUS=1 (variable de entorno): mete Plus con la compra de Apple (app-ios-plus.js). Sin ella no viaja, y el servidor no
 //   puede encenderlo: Apple no admite nada dormido dentro de la app (norma 2.5.19).
+// LEGAL_NOMBRE y las demás (lib/titular.mjs): los datos del titular en los textos legales. Sin ellas, los textos salen sin nombrarlo.
 // --ayuda: enseña esto y no toca nada.
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {rellenarLegales,titularFromEnv} from '../../lib/titular.mjs';
 import {cadenas,revisarTextos} from './textos.mjs';
 
 export const WEB='https://faraday-gg-two.vercel.app';
 const CDN='https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js',VENDOR='vendor/three.module.min.js';
 // Lo que en la app no existe no viaja dentro de ella (Apple no admite funciones ocultas, directriz 2.3.1).
 export const FUERA=['ads.js','side-ads.js','side-ads.css','plus-page.js','plus-page.css','plus-offers.css','bets.js','bets-rules.js','bets.css','voice.js','voice.css','casino.css',
-  'casino.js','casino-rules.js','casino-chat.js','casino-friends.js','casino-slots.js','casino-sound.js','casino-tables.js','casino-world.js','sw.js',
+  'casino.js','casino-rules.js','casino-chat.js','casino-friends.js','casino-slots.js','casino-sound.js','casino-tables.js','casino-world.js','sw.js','legal/desistir.html','legal/desistir.js',
   'chat-dock.js','chat-dock.css']; // El chat de la plaza, que ya no se carga: sin ella no tiene con quién hablar.
 // Solo existen en la app: la web no los pide nunca y aquí tienen un sitio fijo. Los de COMPARTIDOS puede pedirlos también la web.
 export const PROPIOS=['app-ios.js','app-ios-valorar.js','app-ios-plus.js','app-ios-pantallas.js','app-ios.css','avisos.js','avisos.css'],COMPARTIDOS=['avisos.js','avisos.css'];
@@ -99,13 +101,6 @@ export function cabecera(html,donde,base){
   html=cambiar(html,'content="width=device-width, initial-scale=1"','content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"',donde);
   return cambiar(html,'</head>',`  <link rel="stylesheet" href="${base}app-ios.css">\n</head>`,donde);
 }
-// Los logotipos y los personajes ajenos ni viajan. avatar.js ya no los pide cuando corre en la app: usa dibujos propios.
-export function sinDibujosAjenos(texto,nombre){
-  if(nombre==='avatar-logos.js'){quitar(texto,/^export const LOGOS=\{$/gm,nombre);return 'export const LOGOS={};\n'}
-  if(nombre==='avatar-skins.js')return quitar(quitar(texto,/^(?:\/\/[^\n]*\n)+(?=export function skinTools\()/g,nombre),/^export function createSkins\(kit\)\{[\s\S]*$/gm,nombre,'export const createSkins=()=>({});\n');
-  if(nombre==='avatar3d.js')return quitar(texto,/^ {2}supreme\(c\)\{[\s\S]*?\n\};/gm,nombre,'};');
-  return texto;
-}
 // Plus no existe en la app. Queda la forma del módulo, para quien lo llama, sin ninguno de sus textos.
 function sinOfertas(texto){
   cambiar(texto,'window.PlusOffers={register,render,refresh,copy};','','plus-offers.js');
@@ -118,7 +113,7 @@ export function transformarJs(texto,nombre,api=WEB){
   if(PROPIOS.includes(nombre))return texto;
   if(nombre==='plus-offers.js')return sinOfertas(texto);
   // Todos los «location.origin» de la web son enlaces para compartir: en la app llevan a la web pública.
-  texto=sinDibujosAjenos(texto,nombre).replaceAll('location.origin','FaradayApp.web').replaceAll(CDN,'./'+VENDOR);
+  texto=texto.replaceAll('location.origin','FaradayApp.web').replaceAll(CDN,'./'+VENDOR);
   if(/cdn\.jsdelivr\.net/.test(texto))parar(nombre+': queda una dirección de jsDelivr sin cambiar');
   return texto;
 }
@@ -161,7 +156,7 @@ function pedidos(destino,archivos){
   return vistos;
 }
 
-export async function preparar({raiz,destino,three,sinRed=false,web=WEB,api=servidorDeLaApi(process.env.FARADAY_API),calendarioDe=calendario,plus=conPlus(process.env.FARADAY_PLUS)}){
+export async function preparar({raiz,destino,three,sinRed=false,web=WEB,api=servidorDeLaApi(process.env.FARADAY_API),calendarioDe=calendario,plus=conPlus(process.env.FARADAY_PLUS),titular=titularFromEnv()}){
   const origen=path.join(raiz,'dist');
   if(path.basename(destino)!=='www')parar('la carpeta de destino tiene que llamarse «www» (se borra entera)');
   if(!fs.existsSync(three))parar('falta three.js en '+three+' (npm ci en ios-app/)');
@@ -175,7 +170,7 @@ export async function preparar({raiz,destino,three,sinRed=false,web=WEB,api=serv
   const nombres=carpeta=>fs.readdirSync(path.join(destino,carpeta)).map(uno=>carpeta?carpeta+'/'+uno:uno);
 
   guardar('index.html',transformarIndex(leer('index.html'),{plus}));
-  for(const nombre of nombres('legal').filter(uno=>uno.endsWith('.html')))guardar(nombre,cabecera(sinSoloWeb(leer(nombre).replace(/\r\n/g,'\n'),nombre),nombre,'../'));
+  for(const nombre of nombres('legal').filter(uno=>uno.endsWith('.html')))guardar(nombre,cabecera(sinSoloWeb(rellenarLegales(leer(nombre).replace(/\r\n/g,'\n'),titular),nombre),nombre,'../'));
 
   // Los que nadie pide tampoco viajan: hoy, el lobby en 3D (la portada no lo carga) y questions.json (es del servidor).
   const código=[...nombres(''),...nombres('legal'),...nombres('armario')].filter(uno=>/\.(js|css|json|html)$/.test(uno)),quedan=pedidos(destino,código),sobran=código.filter(uno=>!quedan.has(uno));

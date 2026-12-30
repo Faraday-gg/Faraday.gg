@@ -1,46 +1,55 @@
 // Los datos del titular en los textos legales de la app que se sube a la tienda (.github/workflows/testflight.yml). El repositorio
-// lleva huecos a propósito (<span class="legal-pending">[…]</span>) y los rellena el despliegue de la web: aquí se toman de ella.
+// no los lleva: los pone el despliegue de la web (scripts/escribir-titular.mjs), y aquí se toman de ella.
 //
 //   node scripts/ios/legales.mjs --publicadas <carpeta> [--legal dist/legal]   copia a dist/legal las páginas bajadas de la web
-//   node scripts/ios/legales.mjs --faltan <carpeta>                             escribe los datos que faltan en esas páginas; nada, si no falta ninguno
+//   node scripts/ios/legales.mjs --faltan <carpeta>                             escribe qué variables faltan en esas páginas; nada, si no falta ninguna
 //
-// Una página bajada solo vale si es la del repositorio con los huecos rellenos. Si dice otra cosa (la web publicada va por detrás o
-// por delante de esta versión), se para y no copia ninguna. No escribe ningún dato del titular en el registro.
+// Una página bajada solo vale si es, letra a letra, la del repositorio preparada con los datos que ella misma enseña. Si dice otra cosa
+// (la web publicada va por detrás o por delante de esta versión), se para y no copia ninguna. No escribe ningún dato en el registro.
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {opciones} from './preparar-web.mjs';
+import {rellenarLegales} from '../../lib/titular.mjs';
+import {FUERA,opciones} from './preparar-web.mjs';
 
-const HUECO=/<span class="legal-pending">\[[^\]<]*\]<\/span>/g,leer=archivo=>fs.readFileSync(archivo,'utf8').replace(/\r\n/g,'\n');
-const páginas=carpeta=>fs.readdirSync(carpeta).filter(uno=>uno.endsWith('.html')).sort();
-// ¿Es «publicada» la página «nuestra» con sus huecos rellenos (o sin rellenar todavía)? Un dato no puede llevar etiquetas ni pasar de
-// 200 caracteres. Sin expresión regular: con varios huecos seguidos, un texto hecho a propósito la dejaría pensando sin fin. Aquí se
-// lleva la lista de sitios donde puede acabar cada trozo y cada letra se mira una vez por hueco.
-const LARGO=200;
-export function coincide(nuestra,publicada){
-  const fijos=nuestra.split(HUECO),huecos=nuestra.match(HUECO)||[];let sitios=publicada.startsWith(fijos[0])?[fijos[0].length]:[];
-  huecos.forEach((hueco,i)=>{
-    const fines=new Set();let puesto=0,etiqueta=-1;
-    for(const p of sitios){
-      if(publicada.startsWith(hueco,p))fines.add(p+hueco.length);
-      if(etiqueta<p)for(etiqueta=p;etiqueta<publicada.length&&!'<>'.includes(publicada[etiqueta]);)etiqueta++;
-      const tope=Math.min(p+LARGO,etiqueta);for(let fin=Math.max(p,puesto)+1;fin<=tope;fin++)fines.add(fin);
-      puesto=Math.max(puesto,tope);
-    }
-    sitios=[...fines].filter(fin=>publicada.startsWith(fijos[i+1],fin)).map(fin=>fin+fijos[i+1].length).sort((a,b)=>a-b);
-  });
-  return sitios.includes(publicada.length);
+const leer=archivo=>fs.readFileSync(archivo,'utf8').replace(/\r\n/g,'\n');
+// Las de Plus que no viajan en la app no se miran.
+const páginas=carpeta=>fs.readdirSync(carpeta).filter(uno=>uno.endsWith('.html')&&!FUERA.includes('legal/'+uno)).sort();
+// Los tres estados de Plus en la web (lib/stripe.mjs, bloques). En la app se quita todo lo suyo, pero la página publicada lo lleva.
+const PLUS=[{},{clientes:true},{clientes:true,venta:true}];
+// Lo que hay entre dos textos, si no lleva etiquetas ni pasa de 300 caracteres. Sin expresión regular: un texto hecho a propósito no la cuelga.
+function entre(texto,abre,...cierra){
+  const desde=texto.indexOf(abre);if(desde<0)return '';
+  const trozo=texto.slice(desde+abre.length,desde+abre.length+320),fin=Math.min(...cierra.map(uno=>trozo.indexOf(uno)).filter(uno=>uno>=0));
+  const dato=trozo.slice(0,Number.isFinite(fin)?fin:0);return dato.length>300||/[<>]/.test(dato)?'':dato.replace(/&#(\d+);/g,(_,n)=>String.fromCharCode(n));
 }
+// Los datos que enseñan la política de privacidad y los términos, sacados de las frases de lib/titular.mjs. Si se leyera uno mal, la
+// página no saldría igual al volver a prepararla.
+export function datosDe({privacidad='',terminos=''}){
+  const FIN=['. Puedes escribirnos a ','.</p>'];
+  const nombre=entre(privacidad,'El responsable del tratamiento es ',', con NIF ',', con domicilio en ',...FIN),con=nombre&&!nombre.startsWith('el titular de Faraday.gg');
+  return {nombre:con?nombre:'',
+    nif:con?entre(privacidad,', con NIF ',' y domicilio en ',...FIN):entre(privacidad,' NIF del titular: ','. Domicilio del titular: ',...FIN),
+    domicilio:con?entre(privacidad,' domicilio en ',...FIN):entre(privacidad,' Domicilio del titular: ',...FIN),
+    correo:entre(privacidad,'Puedes escribirnos a ',' para cualquier asunto'),telefono:entre(terminos,', llama al ',' o usa ')};
+}
+const datosEn=carpeta=>datosDe(Object.fromEntries(['privacidad','terminos'].map(uno=>[uno,leer(path.join(carpeta,uno+'.html'))])));
 // Mira todas antes de copiar ninguna. Devuelve las copiadas.
 export function traer({publicadas,legal}){
   const todas=páginas(legal);if(!todas.length)throw Error('no hay páginas en '+legal);
-  const mal=todas.filter(uno=>!fs.existsSync(path.join(publicadas,uno))||!coincide(leer(path.join(legal,uno)),leer(path.join(publicadas,uno))));
+  let mal=todas.filter(uno=>!fs.existsSync(path.join(publicadas,uno)));
+  if(!mal.length){
+    const datos=datosEn(publicadas),casos=PLUS.map(plus=>todas.filter(uno=>rellenarLegales(leer(path.join(legal,uno)),datos,plus)!==leer(path.join(publicadas,uno))));
+    mal=casos.reduce((menos,uno)=>uno.length<menos.length?uno:menos);
+  }
   if(mal.length)throw Error(`la web publicada no tiene los mismos textos que esta versión: ${mal.join(', ')}`);
   for(const uno of todas)fs.writeFileSync(path.join(legal,uno),leer(path.join(publicadas,uno)));
   return todas;
 }
-// Los nombres de los huecos que quedan, sin repetir.
-export const faltan=carpeta=>[...new Set(páginas(carpeta).flatMap(uno=>[...leer(path.join(carpeta,uno)).matchAll(/legal-pending[^>]*>([^<]*)/g)].map(([,nombre])=>nombre.replace(/^\[|\]$/g,''))))];
+// Las variables que hay que poner en Vercel para que esas páginas digan quién está detrás. El teléfono solo hace falta para vender Plus.
+export function faltan(carpeta){
+  const datos=datosEn(carpeta);return ['nombre','nif','domicilio','correo'].filter(uno=>!datos[uno]).map(uno=>'LEGAL_'+uno.toUpperCase());
+}
 
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   try{

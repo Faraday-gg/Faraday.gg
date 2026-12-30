@@ -613,8 +613,9 @@
   // Las piezas de un hueco: las del catálogo y, detrás, las versiones con acabado que se tengan (decisión 0072).
   function piecesOf(part,body){
     const extra=state.owned.map(key=>{const [itemSlot,id]=String(key).split(':');return itemSlot===part&&id&&id.includes('--')?Avatar.find(itemSlot,id):null}).filter(item=>item&&(!item.for||item.for===body));
-    // En la app de iOS no se puede contratar la suscripción: sus piezas solo se ven si ya se tienen.
-    return [...Avatar.pieces(part,body).filter(item=>!item.plus||window.FaradayApp?.plus!==false||owns(item)),...extra];
+    // En la app de iOS no se puede contratar la suscripción: sus piezas y las de la pista Plus del pase solo se ven si ya se tienen.
+    // Las de un pase que ya acabó, tampoco: no se pueden conseguir.
+    return [...Avatar.pieces(part,body).filter(item=>owns(item)||!((item.plus||item.soloPlus)&&window.FaradayApp?.plus===false||Avatar.over(item))),...extra];
   }
   // worn = se marca como puesta; badge = lo que dice abajo en vez de «Tuya». Los gestos los hace el avatar del jugador, con su ropa.
   const {wear}=Avatar;
@@ -622,7 +623,7 @@
   const isWorn=(item,current)=>current[item.slot]===item.id&&(item.slot==='costume'||!current.costume)&&!(current.outfit&&['top','bottom','shoes'].includes(item.slot));
   function tile(item,current,{worn=isWorn(item,current),badge=''}={}){
     const own=owns(item),rarity=Avatar.rarity(item);
-    const gate=own||item.edition?'':item.plus?window.FaradayApp?.plus===false?'':'Suscripción':item.level?`Nivel ${item.level}`:item.casi?`${item.casi} «Casi casi»`:item.rango?`Rango ${rankName(item.rango)}`:item.medalla?Medals.label(item.medalla):item.circuito?(item.circuito==='bienvenida'?'Invitados':item.circuito===1?'1 amigo':item.circuito+' amigos'):'';
+    const gate=own||item.edition?'':item.plus?window.FaradayApp?.plus===false?'':'Suscripción':item.level?`Nivel ${item.level}`:item.casi?`${item.casi} «Casi casi»`:item.rango?`Rango ${rankName(item.rango)}`:item.medalla?Medals.label(item.medalla):item.circuito?(item.circuito==='bienvenida'?'Invitados':item.circuito===1?'1 amigo':item.circuito+' amigos'):item.pase?`Pase · Temporada ${Avatar.PASES[item.pase].n}`:'';
     const status=worn||badge?`<span class="tile-state on">${badge||'Puesto'}</span>`:own?`<span class="tile-state">${item.edition?`N.º ${serialOf(item)} de ${item.edition.total}`:item.slot==='emote'?'Tuyo':'Tuya'}</span>`:item.edition?`<span class="tile-state price">${coins(item.edition.price)}</span>`:gate?`<span class="tile-state lock">${LOCK}${gate}</span>`:`<span class="tile-state price">${coins(item.price)}</span>`;
     return `<button type="button" class="profile-tile${worn?' is-on':''}${trying===item?' is-trying':''}${own?'':' is-locked'}${gate?' is-gated':''}" data-item="${item.slot}:${item.id}" data-rarity="${rarity}"${item.finish?` data-finish="${item.finish}"`:''} aria-pressed="${worn}"><span class="tile-art">${Avatar.render(item.slot==='emote'?current:Avatar.preview(item,current.body),Avatar.framing(item))}</span>${item.finish?`<span class="tile-rarity">${Avatar.FINISHES[item.finish].label}</span>`:RARITY[rarity]?`<span class="tile-rarity">${item.edition?'De colección':RARITY[rarity]}</span>`:''}${worn?'<span class="tile-badge" aria-hidden="true">✓</span>':''}<span class="tile-name">${item.name}</span>${status}</button>`;
   }
@@ -781,7 +782,7 @@ ${tools}
   // Pestaña Cofres: la batería, los cofres (abrir o comprar) y las probabilidades, siempre a la vista.
   function chestTab(){
     // Un cofre con premio seguro no se vende si ya se tienen todas las piezas de las rarezas que garantiza: daría faradios en su lugar.
-    const body=look().body,lacks=rarity=>Avatar.CATALOG.some(item=>item.price>0&&!item.level&&!owns(item)&&(!item.for||item.for===body)&&Avatar.rarity(item)===rarity);
+    const body=look().body,lacks=rarity=>Avatar.CATALOG.some(item=>item.price>0&&!item.level&&!owns(item)&&(!item.for||item.for===body)&&Avatar.rarity(item)===rarity&&!Chests.CHARACTERS.includes(keyOf(item)));
     const left=Math.max(0,Chests.BUY_CAP-bought()),percent=chance=>(chance*100).toLocaleString('es-ES',{maximumFractionDigits:1})+' %',lower=kind=>Chests.LABEL[kind].toLowerCase();
     const card=type=>{
       const chest=Chests.CHESTS[type],have=state.chests[type],sureKinds=Object.keys(chest.sure||{}),complete=sureKinds.length>0&&!sureKinds.some(lacks);
@@ -790,11 +791,14 @@ ${tools}
     // Las probabilidades van en dos tablas de tres cofres, como las filas de arriba: así caben también en el móvil.
     const odds=types=>`<table><thead><tr><th scope="col">Cada premio</th>${types.map(type=>`<th scope="col">${Chests.CHESTS[type].name}</th>`).join('')}</tr></thead><tbody>${['faradios',...Chests.RARITIES].map(kind=>`<tr data-glow="${kind}"><td><i class="odds-dot" aria-hidden="true"></i>${Chests.LABEL[kind]}</td>${types.map(type=>`<td>${percent(Chests.CHESTS[type].odds[kind])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
     const sure=Chests.TYPES.filter(type=>Chests.CHESTS[type].sure).map(type=>`${Chests.CHESTS[type].name} trae además un premio seguro: ${Object.entries(Chests.CHESTS[type].sure).map(([kind,chance])=>`${lower(kind)} ${percent(chance)}`).join(', ')}.`).join(' ');
+    // Los personajes que faltan, con su probabilidad (decisión 0165). Quien los tiene todos no ve la frase.
+    const characters=Avatar.CATALOG.filter(item=>Chests.CHARACTERS.includes(keyOf(item))&&!owns(item)).map(item=>item.name);
+    const rare=characters.length?`<p>1 de cada ${int(1/Chests.CHARACTER_ODDS)} premios legendarios es un personaje que te falta: ${new Intl.ListFormat('es',{type:'disjunction'}).format(characters)}.</p>`:'';
     return `<div class="battery"><p><b>Batería</b><span>${Math.floor(state.charge)} / ${REWARD.charge.full}</span></p><div class="battery-bar" role="img" aria-label="Batería al ${Math.floor(state.charge)} por ciento"><i style="--m:${state.charge/REWARD.charge.full}"></i></div><small>Se carga jugando: reto de hoy +${REWARD.charge.today}, reto del archivo +${REWARD.charge.archive}, duelo +20. Llena, da un cofre Chispa.</small></div>
 <ul class="chest-shelf">${Chests.TYPES.map(card).join('')}</ul>
 <p class="chest-note">Los cofres se ganan jugando: Chispa al llenar la batería y al subir de nivel; Imán a los 3 días de racha; Rayo con las tres misiones de la semana y cada 5 niveles; Dinamo cada 10 niveles; Tormenta con las rachas de 7, 14, 30 y 50 días; Faraday a los 100 días de racha y cada 100 después. También se compran con faradios: ${left?`hoy puedes comprar ${left} más`:'hoy ya has comprado todos los que se puede'} (máximo ${Chests.BUY_CAP} al día).</p>
 <details class="chest-odds"><summary>Probabilidades</summary>${[Chests.TYPES.slice(0,3),Chests.TYPES.slice(3)].map(odds).join('')}
-<p>${sure} Imán nunca trae lotes de faradios. Cada pieza de ropa, pantalón, zapatillas o cabeza que sale puede traer además su versión con acabado: ${Object.entries(Chests.FINISH_ODDS).map(([finish,chance])=>`${Avatar.FINISHES[finish].label.toLowerCase()} ${percent(chance)}`).join(', ')}. Nunca sale una pieza que ya tengas: si no quedan de esa rareza, recibes faradios. Si abres ${Chests.PITY} cofres seguidos sin una épica o legendaria, el siguiente la trae seguro (llevas ${Math.min(state.pity,Chests.PITY)}).</p></details>`;
+${rare}<p>${sure} Imán nunca trae lotes de faradios. Cada pieza de ropa, pantalón, zapatillas o cabeza que sale puede traer además su versión con acabado: ${Object.entries(Chests.FINISH_ODDS).map(([finish,chance])=>`${Avatar.FINISHES[finish].label.toLowerCase()} ${percent(chance)}`).join(', ')}. Nunca sale una pieza que ya tengas: si no quedan de esa rareza, recibes faradios. Si abres ${Chests.PITY} cofres seguidos sin una épica o legendaria, el siguiente la trae seguro (llevas ${Math.min(state.pity,Chests.PITY)}).</p></details>`;
   }
   // Fundición (decisión 0071), dentro de la pestaña Cofres. foundry = está abierta; melt = las piezas elegidas;
   // melting = lo que se está a punto de hacer con ellas ('reciclar' o 'fundir'), que pide confirmar.
@@ -808,30 +812,33 @@ ${tools}
     const worn=new Set(),now=look();
     for(const one of [now,...Object.entries(state.closet||{}).filter(([body])=>body!==now.body).map(([,one])=>one)])for(const [part,id] of Object.entries(one||{}))if(id)worn.add(part+':'+id);
     for(const id of [...Object.keys(Celebrations.used(mine())),...state.emotes])worn.add('emote:'+id);
-    return byGrade(Avatar.CATALOG.filter(item=>sold(item)&&state.owned.includes(keyOf(item))&&!worn.has(keyOf(item))&&!fixed.includes(keyOf(item))));
+    return byGrade(Avatar.CATALOG.filter(item=>sold(item)&&state.owned.includes(keyOf(item))&&!worn.has(keyOf(item))&&!fixed.includes(keyOf(item))&&!prized.includes(keyOf(item))));
   }
   // La rareza que saldría de fundir las elegidas, si son las justas, de la misma rareza y queda alguna pieza por conseguir.
   function smeltInto(chosen){
     const grades=[...new Set(chosen.map(item=>Avatar.rarity(item)))],next=grades.length===1?Chests.RARITIES[Chests.rank(grades[0])+1]:null,body=look().body;
     if(chosen.length!==REWARD.foundry.need||!next)return null;
-    const pool=Avatar.CATALOG.filter(item=>sold(item)&&!owns(item)&&(!item.for||item.for===body)&&Avatar.rarity(item)===next);
+    const pool=Avatar.CATALOG.filter(item=>sold(item)&&!owns(item)&&(!item.for||item.for===body)&&Avatar.rarity(item)===next&&!Chests.CHARACTERS.includes(keyOf(item)));
     return {next,pool};
   }
+  // Las ganadas en la pista Plus se ven apagadas, con el motivo. En la app de iOS, sin nombrar Plus.
+  const keptTile=item=>`<div class="profile-tile is-gated" data-rarity="${Avatar.rarity(item)}"><span class="tile-art">${Avatar.render(item.slot==='emote'?look():Avatar.preview(item,item.for||look().body),Avatar.framing(item))}</span><span class="tile-name">${item.name}</span><span class="tile-state lock">${window.FaradayApp?.plus===false?'Premio de temporada':'Ganada con Plus'}: es para siempre</span></div>`;
   const foundryDoor=()=>`<div class="foundry-door"><p><b>Fundición</b><small>Recicla las piezas que no uses por faradios, o funde ${REWARD.foundry.need} de la misma rareza para conseguir una de la siguiente.</small></p><button type="button" class="game-secondary" data-foundry>Abrir</button></div>`;
   function foundryTab(){
-    const list=meltable(),body=look().body;melt=melt.filter(key=>list.some(item=>keyOf(item)===key));
+    const list=meltable(),kept=byGrade(Avatar.CATALOG.filter(item=>prized.includes(keyOf(item))&&state.owned.includes(keyOf(item)))),body=look().body;melt=melt.filter(key=>list.some(item=>keyOf(item)===key));
     const chosen=list.filter(item=>melt.includes(keyOf(item))),back=chosen.reduce((sum,item)=>sum+recycleValue(item),0),into=smeltInto(chosen);
     const card=item=>{const on=melt.includes(keyOf(item)),rarity=Avatar.rarity(item);
       return `<button type="button" class="profile-tile${on?' is-trying':''}" data-melt="${keyOf(item)}" data-rarity="${rarity}" aria-pressed="${on}"><span class="tile-art">${Avatar.render(item.slot==='emote'?look():Avatar.preview(item,item.for||body),Avatar.framing(item))}</span>${RARITY[rarity]?`<span class="tile-rarity">${RARITY[rarity]}</span>`:''}${on?'<span class="tile-badge" aria-hidden="true">✓</span>':''}<span class="tile-name">${item.name}</span><span class="tile-state price">+${coins(recycleValue(item))}</span></button>`};
     const smeltLabel=melting==='fundir'?`Confirmar: fundir ${REWARD.foundry.need}`:into?(into.pool.length?`Fundir ${REWARD.foundry.need} → 1 ${GRADE_NAME[into.next].toLowerCase()}`:`Ya tienes todas las de rareza ${GRADE_NAME[into.next].toLowerCase()}`):`Fundir: elige ${REWARD.foundry.need} de la misma rareza`;
     return `<div class="foundry-head"><button type="button" class="duel-link" data-foundry>← Volver a los cofres</button><h3 class="mission-title">Fundición <small>${chosen.length} ${chosen.length===1?'elegida':'elegidas'}</small></h3>
 <p class="foundry-note">Elige piezas que no lleves puestas y gestos que no uses. <b>Reciclar</b> devuelve el ${Math.round(REWARD.foundry.back*100)}\u00a0% de su precio. <b>Fundir</b> ${REWARD.foundry.need} de la misma rareza da una pieza al azar de la rareza siguiente que no tengas. Las piezas elegidas se pierden; pueden volver a salir en cofres.${fixed.length?` ${fixed.length===1?'Hay una pieza que trajiste':`Hay ${fixed.length} piezas que trajiste`} de jugar sin cuenta: ${fixed.length===1?'se queda contigo y no se funde':'se quedan contigo y no se funden'}.`:''}</p></div>
-<div class="profile-items">${list.length?list.map(card).join(''):'<p class="wardrobe-empty">No tienes piezas para fundir: valen las compradas o de cofre que no lleves puestas y los gestos que no uses.</p>'}</div>
+<div class="profile-items">${list.length?'':'<p class="wardrobe-empty">No tienes piezas para fundir: valen las compradas o de cofre que no lleves puestas y los gestos que no uses.</p>'}${list.map(card).join('')}${kept.map(keptTile).join('')}</div>
 <div class="foundry-bar"><button type="button" class="game-secondary" data-recycle${chosen.length?'':' disabled'}>${melting==='reciclar'?`Confirmar: reciclar ${chosen.length}`:chosen.length?`Reciclar · +${int(back)} ${COIN}`:'Reciclar'}</button><button type="button" class="game-primary" data-smelt${into&&into.pool.length?'':' disabled'}>${smeltLabel}</button></div>`;
   }
   // Quita del armario las piezas fundidas.
   // fixed = las que trajo de jugar sin cuenta y no cabían por precio (decisión 0154): son suyas, pero no se funden.
-  let fixed=[];
+  // prized = las ganadas en la pista Plus del pase (decisión 0167): tampoco. Lo dice el servidor con el origen de cada pieza.
+  let fixed=[],prized=[];
   function lose(keys){state.owned=state.owned.filter(key=>!keys.includes(key));melt=[]}
   // La entrada al mercado desde el armario (decisiones 0073 y 0074; la pantalla está en dist/market.js).
   const marketDoor=()=>'<div class="foundry-door market-door"><p><b>Mercado</b><small>Compra, vende e intercambia las piezas «De colección».</small></p><button type="button" class="game-secondary" data-open-market><span class="door-wide">Abrir</span><span class="door-low">Mercado</span></button></div>';
@@ -862,15 +869,19 @@ ${chosen?medalDetail(chosen,stats):''}
   const planPrice=()=>billing?.price&&Number.isFinite(billing.price.amount)
     ?`${new Intl.NumberFormat('es-ES',{style:'currency',currency:(billing.price.currency||'eur').toUpperCase()}).format(billing.price.amount/100)}${{month:' al mes',year:' al año',week:' a la semana',day:' al día'}[billing.price.interval]||''}`:'';
   // planOffer = lo que necesitan las ofertas y la página de Plus (dist/plus-page.js, decisión 0139): prices = el mensual
-  // y el anual (de Stripe o, sin Stripe, los de referencia), managed = ya es cliente.
+  // y el anual (con la venta cerrada, los de referencia), managed = ya es cliente.
   const planOffer=()=>({plus,pending:!planKnown&&!!link.owner,linked,enabled:!!billing?.enabled,price:planPrice(),
-    prices:billing?.prices||(billing?.price?{month:billing.price}:{}),managed:!!billing?.managed,until:plusUntil});
+    prices:billing?.prices||(billing?.price?{month:billing.price}:{}),managed:!!billing?.managed,until:plusUntil,
+    // vende = quién vende; desistir = {hasta} mientras se puede desistir; apple = contratado en la app de iPhone; espera = {pedido, desde} si desistió hace
+    // menos de un año (decisión 0164).
+    vende:billing?.vende,espera:billing?.espera,desistir:billing?.desistir,apple:!!billing?.apple});
   function planCard(){
     if(window.FaradayApp?.plus===false)return '';
     const price=planPrice();
     const until=plus&&plusUntil?`<small>Activo hasta el ${dateText(madrid(new Date(plusUntil)))}</small>`:'';
-    const action=!linked?'<button type="button" class="game-primary" data-plan-login>Entrar y descubrir Plus →</button>':billing?.managed?'<button type="button" class="game-primary" data-manage-plan>Gestionar mi suscripción</button>':!plus&&billing?.enabled?`<button type="button" class="game-primary" data-subscribe>Activar Plus${price?` · ${escapeHtml(price)}`:''} →</button>`:'';
-    const note=plus?'Tus ventajas ya están activas.':!linked?'Entra con tu cuenta para consultar el precio y la disponibilidad.':billing?.enabled?'Suscripción con renovación automática. Cancela cuando quieras desde tu perfil.':'Todavía no se puede contratar. Aquí verás el precio y podrás activarlo cuando esté disponible.';
+    const action=!linked?'<button type="button" class="game-primary" data-plan-login>Entrar y descubrir Plus →</button>':plus&&billing?.apple&&!billing.managed?'':billing?.managed?`<button type="button" class="game-primary" data-manage-plan>${plus&&billing?.apple?'Gestionar mi suscripción de la web':'Gestionar mi suscripción'}</button>`:!plus&&billing?.enabled&&!billing.espera?`<button type="button" class="game-primary" data-subscribe>Activar Plus${price?` · ${escapeHtml(price)}`:''} →</button>`:'';
+    const undo=plus&&billing?.desistir?`<p class="profile-plan-note"><a href="legal/desistir.html">Desistir del contrato aquí</a> · ${billing.desistir.hasta?`hasta el ${dateText(madrid(new Date(billing.desistir.hasta)))}`:'en los primeros 14 días'}</p>`:'';
+    const note=plus&&billing?.apple?'Lo contrataste en la app de iPhone: se gestiona en los ajustes del iPhone y las devoluciones se piden a Apple, en reportaproblem.apple.com.':plus?'Tus ventajas ya están activas.':!linked?'Entra con tu cuenta para consultar el precio y la disponibilidad.':billing?.espera?`Pediste la devolución el ${dateText(madrid(new Date(billing.espera.pedido)))}. Podrás volver a contratarlo a partir del ${dateText(madrid(new Date(billing.espera.desde)))}.`:billing?.enabled?'Suscripción con renovación automática. Cancela cuando quieras desde tu perfil.':'Todavía no se puede contratar. Aquí verás el precio y podrás activarlo cuando esté disponible.';
     return `<section class="profile-plan${plus?' is-plus':''}" aria-label="Faraday Plus">
       <p><b>FARADAY PLUS</b><span>${plus?'Activo':'Tu siguiente nivel'}</span></p>
       <h3>${plus?'Todo listo. Sigue jugando.':'Más juego. Menos pausas.'}</h3>
@@ -879,7 +890,7 @@ ${chosen?medalDetail(chosen,stats):''}
       <li><b>Duelos ilimitados</b><span>Que las ganas de revancha pongan el límite.</span></li>
       <li><b>Pase Plus</b><span>La pista Plus del pase de temporada, con misiones e hitos propios.</span></li>
       <li><b>Hazlo más tuyo</b><span>Piezas de suscriptor y ventas sin tope en el mercado.</span></li></ul>
-      ${action}${plus?'':'<button type="button" class="profile-plan-more" data-open-plus="perfil">Ver planes: mensual o anual</button>'}<p class="profile-plan-note">${note}</p>${until}
+      ${action}${plus?'':'<button type="button" class="profile-plan-more" data-open-plus="perfil">'+(billing?.espera?'Ver qué incluye':'Ver planes: mensual o anual')+'</button>'}<p class="profile-plan-note">${note}</p>${undo}${until}
       <p class="profile-plan-fair">Los premios se ganan jugando. El mismo mérito y las mismas recompensas para todos.</p>
     </section>`;
   }
@@ -966,7 +977,7 @@ ${expired?`<p class="profile-account-note"><b>Tu sesión ha caducado.</b> Entra 
     if(using){const on=wheelIds().includes(using.id);return `<div class="profile-try is-mine"><p><b>${using.name}</b> es tuyo${on?' y está en tu rueda.':'. ¿Dónde lo usas?'}</p><button type="button" class="game-primary" data-place>En una celebración</button><button type="button" class="game-secondary" data-emote-fav="${using.id}">${on?'Quitar de la rueda':'En mi rueda'}</button><button type="button" class="duel-link" data-cancel>Cerrar</button></div>`}
     if(!trying)return '';
     const missing=(trying.edition?trying.edition.price:trying.price)-state.coins;
-    return `<div class="profile-try"><p><span class="try-word">Probando </span><b>${trying.name}</b></p>${trying.slot==='emote'&&!GESTURES.includes(slot)?`<p class="profile-try-note">Vale para ${sinRueda?'tus celebraciones':'Celebraciones y para tu rueda'}.</p>`:trying.slot==='outfit'?`<p class="profile-try-note">Va en lugar de la ropa, el pantalón y las zapatillas.</p>`:''}${trying.plus?'<p class="profile-try-note">Pieza de suscriptor: se puede llevar mientras la suscripción esté activa.'+(window.FaradayApp?.plus===false?'':' Todavía no se puede contratar.')+'</p>':trying.level?`<p class="profile-try-note">Se desbloquea gratis al llegar al nivel ${trying.level}.</p>`:trying.casi?`<p class="profile-try-note">Exclusiva: se desbloquea gratis al conseguir ${trying.casi} «Casi casi» (respuestas a menos de 1,1×). Llevas ${int(state.casi.n)}.</p>`:trying.rango?`<p class="profile-try-note">Exclusiva de las clasificatorias: se desbloquea al llegar al rango ${rankName(trying.rango)}. Ni se compra ni sale en cofres, y no se pierde si luego bajas de rango.</p>`:trying.medalla?`<p class="profile-try-note">Exclusiva: se desbloquea con «${Medals.label(trying.medalla)}». ${medalText(trying.medalla)} Ni se compra ni sale en cofres.</p>`:trying.circuito?`<p class="profile-try-note">Exclusiva del Circuito de amigos: ${trying.circuito==='bienvenida'?'si un amigo te invita y juegas tu primer reto.':`se desbloquea cuando ${trying.circuito===1?'un amigo que invites juegue':trying.circuito+' amigos que invites jueguen'} 3 retos del día. Llevas ${int(state.circuito.n)}.`}</p><button type="button" class="game-secondary" data-open-circuit>Invitar amigos</button>`:trying.edition?editionTry(trying,missing):`<button type="button" class="game-primary" data-buy${missing>0||buying===keyOf(trying)?' disabled':''}>${buying===keyOf(trying)?'Comprando…':missing>0?`Te faltan ${int(missing)} ${COIN}`:`Comprar · ${int(trying.price)} ${COIN}`}</button>`}<button type="button" class="duel-link" data-cancel>Quitar</button></div>`;
+    return `<div class="profile-try"><p><span class="try-word">Probando </span><b>${trying.name}</b></p>${trying.slot==='emote'&&!GESTURES.includes(slot)?`<p class="profile-try-note">Vale para ${sinRueda?'tus celebraciones':'Celebraciones y para tu rueda'}.</p>`:trying.slot==='outfit'?`<p class="profile-try-note">Va en lugar de la ropa, el pantalón y las zapatillas.</p>`:''}${trying.plus?'<p class="profile-try-note">Pieza de suscriptor: se puede llevar mientras la suscripción esté activa.'+(window.FaradayApp?.plus===false?'':' Todavía no se puede contratar.')+'</p>':trying.level?`<p class="profile-try-note">Se desbloquea gratis al llegar al nivel ${trying.level}.</p>`:trying.casi?`<p class="profile-try-note">Exclusiva: se desbloquea gratis al conseguir ${trying.casi} «Casi casi» (respuestas a menos de 1,1×). Llevas ${int(state.casi.n)}.</p>`:trying.rango?`<p class="profile-try-note">Exclusiva de las clasificatorias: se desbloquea al llegar al rango ${rankName(trying.rango)}. Ni se compra ni sale en cofres, y no se pierde si luego bajas de rango.</p>`:trying.medalla?`<p class="profile-try-note">Exclusiva: se desbloquea con «${Medals.label(trying.medalla)}». ${medalText(trying.medalla)} Ni se compra ni sale en cofres.</p>`:trying.circuito?`<p class="profile-try-note">Exclusiva del Circuito de amigos: ${trying.circuito==='bienvenida'?'si un amigo te invita y juegas tu primer reto.':`se desbloquea cuando ${trying.circuito===1?'un amigo que invites juegue':trying.circuito+' amigos que invites jueguen'} 3 retos del día. Llevas ${int(state.circuito.n)}.`}</p><button type="button" class="game-secondary" data-open-circuit>Invitar amigos</button>`:trying.pase?`<p class="profile-try-note">${Avatar.over(trying)?`Fue del pase de batalla de la temporada ${Avatar.PASES[trying.pase].n}.`:`<b>Solo en esta temporada.</b> Se consigue subiendo de nivel en ${trying.soloPlus?'la pista Plus d':''}el pase de batalla. Ni se compra ni sale en cofres.`}</p>`:trying.edition?editionTry(trying,missing):`<button type="button" class="game-primary" data-buy${missing>0||buying===keyOf(trying)?' disabled':''}>${buying===keyOf(trying)?'Comprando…':missing>0?`Te faltan ${int(missing)} ${COIN}`:`Comprar · ${int(trying.price)} ${COIN}`}</button>`}<button type="button" class="duel-link" data-cancel>Quitar</button></div>`;
   }
   function paintTry(){
     const card=main.querySelector('.profile-card');card.querySelector('.profile-try')?.remove();
@@ -1268,13 +1279,16 @@ ${tryBox()}
       return;
     }
     // Proteger la racha (decisión 0069): ayer cuenta como jugado y la racha sigue. Con cuenta lo cobra el servidor.
-    // Suscripción (decisión 0077): el servidor da la dirección de la página de pago de Stripe, o la de su portal, y se va a ella.
+    // Suscripción (decisión 0077): el servidor da la dirección del portal de Stripe y se va a ella.
     if('planLogin' in target.dataset){window.Auth?.open();return}
     if('authBorrar' in target.dataset){window.Auth?.erase();return}
     if('authLogout' in target.dataset){if(!target.disabled){target.disabled=true;window.Auth?.logout().finally(()=>{target.disabled=false})}return}
-    if('subscribe' in target.dataset||'managePlan' in target.dataset){
+    // Contratar pasa siempre por la página de Plus, que es la que lleva las condiciones y la casilla (decisión 0164).
+    // El botón enseña el precio mensual: la página se abre con ese plan elegido.
+    if('subscribe' in target.dataset){window.PlusPage?.prefer?.('month');openPlan({mode:'perfil'});window.PlusPage?.prefer?.();return}
+    if('managePlan' in target.dataset){
       if(target.disabled)return;target.disabled=true;
-      serverAsk('subscribe' in target.dataset?'suscribirse':'gestionar-suscripcion',{},'No se pudo abrir la página de pago. Inténtalo otra vez.','Ya tienes la suscripción activa.').then(data=>{if(data?.url)location.href=data.url;else target.disabled=false});
+      serverAsk('gestionar-suscripcion',{},'No se pudo abrir la página de gestión. Inténtalo otra vez.').then(data=>{if(data?.url)location.href=data.url;else target.disabled=false});
       return;
     }
     if('shield' in target.dataset){
@@ -1664,7 +1678,7 @@ ${tryBox()}
     if(!await syncServer())return;
     try{
       const {items,collectibles}=await fresco('inventario');
-      if(Array.isArray(items)){state.owned=items.map(one=>one.item).filter(key=>typeof key==='string');fixed=items.filter(one=>one.source==='invitado').map(one=>one.item)}
+      if(Array.isArray(items)){state.owned=items.map(one=>one.item).filter(key=>typeof key==='string');const from=source=>items.filter(one=>one.source===source).map(one=>one.item);fixed=from('invitado');prized=from('pase-plus')}
       // Las unidades de colección: de cada edición se enseña el número de serie más bajo que se tenga.
       if(Array.isArray(collectibles)){state.editions={};for(const one of collectibles)if(!state.editions[one.edition]||one.serial<state.editions[one.edition])state.editions[one.edition]=one.serial}
       store();refresh(true);
@@ -1701,7 +1715,7 @@ ${tryBox()}
       // Un 402 es que el saldo de aquí se ha quedado viejo (gastado en otro dispositivo): se pone al día.
       if(error.status===401)tellExpired(true);else if(error.status===402)await balance();
       else if(error.status===409){const late=syncItems().then(balance);if(other){await late;const found=await other(repetida);if(found)return found}}
-      showToast(error.status===401?LOST:error.status===402?'No te llegan los faradios.':error.status===409?notYet:['nivel','dias','cuenta'].includes(error.code)&&error.data?.error?error.data.error:error.status||error instanceof SyntaxError?failed:'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.');return null
+      showToast(error.status===401?LOST:error.status===402?'No te llegan los faradios.':error.status===409&&!['espera','pendiente'].includes(error.code)?notYet:['nivel','dias','cuenta','espera','pendiente'].includes(error.code)&&error.data?.error?error.data.error:error.status||error instanceof SyntaxError?failed:'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.');return null
     }
     finally{collecting=false;if(again)schedule()}
   }
@@ -1795,7 +1809,7 @@ ${tryBox()}
     revive();
     empty();store();refresh();wheelChanged();
   }
-  function empty(){link={};cobrados.clear();keepBases({});unsure=false;guideKnown=false;fixed=[];try{localStorage.removeItem(LINK);localStorage.removeItem(BASES)}catch{}duelRecord(null);hydrate(null,true);state.welcome=state.cofres='cuenta'} // 'cuenta' = la bienvenida la dará el servidor a una cuenta nueva.
+  function empty(){link={};cobrados.clear();keepBases({});unsure=false;guideKnown=false;fixed=[];prized=[];try{localStorage.removeItem(LINK);localStorage.removeItem(BASES)}catch{}duelRecord(null);hydrate(null,true);state.welcome=state.cofres='cuenta'} // 'cuenta' = la bienvenida la dará el servidor a una cuenta nueva.
   // Al volver de la página de pago de Stripe (decisión 0077): el aviso de pago puede tardar unos segundos, así que se
   // pregunta al servidor varias veces hasta que la suscripción aparece.
   const paid=new URLSearchParams(location.search).get('suscripcion');

@@ -78,7 +78,7 @@ const SIN_BETS="if(!window.Bets)return '';",TARJETA="function planCard(){\n    i
 export const PERMITIDAS=[
   ['legal/privacidad.html',/^(?:Vercel|Supabase) Inc\./,'la política de privacidad tiene que decir quién guarda los datos'],
   ['app-ios-plus.js',/[\s\S]/,'Plus con la compra de Apple: solo se pinta si el servidor lo enciende (docs/plus-iphone.md)',ENCENDIDO],
-  ['avatar.js',/^Sudadera de suscriptor$/,'nombre de la web: en la app se llama de otra manera',"'plus-rayo':'Sudadera del rayo'"],
+  ['avatar.js',/^Sudadera de suscriptor$/,'nombre de la web: en la app se llama de otra manera',"entry.name='Sudadera del rayo'"],
   ['duel.js',/no hay apuestas ni faradios en juego|^… Apuestas en el nivel/,'nota de las apuestas de los duelos: bets.js no viaja, así que no hay window.Bets',SIN_BETS],
   ['pase.js',/Pase Plus activo|Desbloquear el Pase Plus|El Pase Plus va con|misiones Plus al día/,'cabecera del pase: en la app se queda en la rama gratuita',"else if(gratis())cta='';"],
   ['pase.js',/^Misiones Plus|^Las misiones Plus/,'lista de misiones Plus: en la app no se pinta',"if(!view?.season||gratis())return '';"],
@@ -101,7 +101,6 @@ export function revisarArchivo(nombre,contenido,usadas=new Set()){
   const quejas=[],líneas=contenido.split('\n');
   const mirar=(texto,línea,cómo)=>{
     for(const [grupo,patrón] of PROHIBIDAS){
-      if(nombre==='avatar.js'&&/ ajen[oa]s$/.test(grupo))continue; // Lo mira revisarArmario.
       const uno=patrón.exec(texto);if(!uno)continue;
       if(cómo==='código'&&(guardado(grupo,líneas[línea-1],contenido)||/^[a-z0-9-]+$/.test(texto)))continue; // Una sola palabra en minúsculas es un identificador.
       const vale=PERMITIDAS.find(([archivo,señal,,guarda])=>archivo===nombre&&señal.test(texto)&&(!guarda||contenido.includes(guarda)));
@@ -115,7 +114,7 @@ export function revisarArchivo(nombre,contenido,usadas=new Set()){
   else if(nombre.endsWith('.js'))for(const {texto,línea} of cadenas(contenido))for(const uno of visibleDe(texto))mirar(uno,línea,'código');
   return quejas;
 }
-// avatar.js trae los nombres de la web y los cambia al arrancar dentro de la app. Se ejecuta como allí y se miran los que quedan.
+// El armario es el mismo en la web y en la app: avatar.js se ejecuta como allí y se miran los nombres de las piezas.
 export function revisarArmario(contenido){
   const página={FaradayApp:{ios:true,plus:false},localStorage:{getItem:()=>null,setItem(){}},document:{addEventListener(){}},Intl};página.window=página;
   try{vm.runInNewContext(contenido,página,{timeout:5000})}catch(error){return ['avatar.js no arranca solo, y así no se puede mirar el armario: '+error.message]}
