@@ -1,7 +1,7 @@
 // Página de Faraday Plus (decisión 0139, que rehace la 0138): a dónde llevan «Descubrir Plus» y todas las ofertas de
 // PlusOffers. Pantalla completa encima del juego con un solo producto en dos planes: mensual o anual, mucho más barato,
 // con el anual elegido de entrada. Arriba, sin bajar: el titular, los dos planes y el botón. Debajo, cuatro ventajas
-// y lo que el pase ya guarda en la pista Plus. En el móvil el botón queda fijo abajo.
+// y los premios de la pista Plus del pase, uno a uno. En el móvil el botón queda fijo abajo.
 // Los precios los dice el servidor: los de Stripe o, sin Stripe, los de referencia (lib/stripe.mjs, PLUS_PRICES).
 (()=>{
   const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -58,24 +58,28 @@
     const items=[
       ['duels','Duelos sin tope',`Gratis tienes ${duels} al día. Con Plus, todos los que quieras, también clasificatorias.`],
       ['ads','Sin anuncios','Partidas extra en retos, Traza, Ascensión y Archivo Vivo al momento.'],
-      ['pass','Pista Plus del pase','Cofres y piezas extra cada temporada, además de la pista gratuita.'],
+      ['pass','Pista Plus del pase','Piezas y faradios extra cada temporada. Abajo ves cuáles son.'],
       ['star','Piezas y misiones Plus','La sudadera de suscriptor para tu avatar, más misiones e hitos.']
     ];
     return `<ul class="plus-page-benefits" aria-label="Qué incluye Plus">${items.map(([name,title,text])=>
       `<li><span class="plus-page-icon">${icon(name)}</span><span><b>${esc(title)}</b>${esc(text)}</span></li>`).join('')}</ul>`;
   }
 
-  // Lo que la pista Plus del pase ya guarda (o da la temporada): pocas cifras, no una lista de nombres.
+  // Lo que la pista Plus del pase ya guarda (o da la temporada), en cifras, y todas sus piezas con nombre: quien paga ve
+  // antes lo que recibe (decisión 0163).
   function passBlock(){
     const track=window.Pase?.plusTrack?.();if(!track)return '';
-    const waiting=track.account&&(track.waiting.coins||track.waiting.chests||track.waiting.items.length),part=waiting?track.waiting:track.total;
-    const chips=[part.chests?[int(part.chests),part.chests===1?'cofre':'cofres']:null,part.items.length?[int(part.items.length),part.items.length===1?'pieza':'piezas']:null,
+    const waiting=track.account&&(track.waiting.coins||track.waiting.items.length),part=waiting?track.waiting:track.total;
+    const chips=[part.items.length?[int(part.items.length),part.items.length===1?'pieza':'piezas']:null,
       part.coins?[int(part.coins),'faradios']:null].filter(Boolean);
     if(!chips.length)return '';
     return `<section class="plus-page-pass${waiting?' is-waiting':''}" aria-label="Pista Plus del pase">
       <p class="plus-page-kicker">${waiting?'Ya te esperan en la pista Plus':`Pista Plus · ${esc(track.season)}`}</p>
       <ul class="plus-page-chips">${chips.map(([n,what])=>`<li><b>${esc(n)}</b> ${esc(what)}</li>`).join('')}</ul>
-      <p>${waiting?'Los has ganado jugando. Se recogen en cuanto actives Plus.':'Lo que alcances jugando se recoge al activar Plus.'}</p></section>`;
+      <p>${waiting?'Los has ganado jugando. Se recogen en cuanto actives Plus.':'Lo que alcances jugando se recoge al activar Plus.'}</p>
+      <p class="plus-page-kicker">Todas las piezas de la temporada</p>
+      <ul class="plus-page-pieces" aria-label="Piezas de la pista Plus">${[...track.total.items,...track.hitos].map(one=>`<li><span class="plus-page-piece-art" aria-hidden="true">${one.art}</span><b>${esc(one.name)}</b><small>${one.level?`Nivel ${one.level}`:`Hito ${esc(one.from)}`}</small><small>o +${int(one.repeat)} ≈</small></li>`).join('')}</ul>
+      <p>Son piezas para tu avatar y se quedan contigo. Si ya tienes una, recibes en su lugar los faradios (≈) que pone debajo.</p></section>`;
   }
 
   // Los dos planes. El anual va primero y elegido, con su precio al mes y lo que se ahorra frente a pagar mes a mes.

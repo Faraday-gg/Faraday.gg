@@ -19,4 +19,4 @@
 
 ## Consecuencias
 
-Apple se queda el 15 % con su programa para pequeñas empresas. La pista Plus del pase reparte diez cofres al azar: antes de encender la compra hay que decidir si se cambian por premios a la vista. No se ha compilado en un Mac con una compra real.
+Apple se queda el 15 % con su programa para pequeñas empresas. La pista Plus del pase ya no reparte cofres al azar, sino premios a la vista ([0163](0163-premios-de-plus-a-la-vista.md)). No se ha compilado en un Mac con una compra real.
