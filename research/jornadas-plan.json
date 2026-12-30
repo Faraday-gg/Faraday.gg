@@ -2754,5 +2754,707 @@
         "photo": false
       }
     ]
+  },
+  {
+    "date": "2027-03-02",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "tecnologia",
+        "idea": "Primera cámara digital (Kodak, 1975): cuántas de sus fotos caben en una de un teléfono de 12 megapíxeles",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "latam",
+        "category": "comida",
+        "idea": "Teocintle, el abuelo mexicano del maíz: cuántas veces más granos tiene una mazorca de hoy",
+        "photo": true
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "espacio",
+        "idea": "Australia y la Luna: cuántos kilómetros más ancha es Australia que la Luna",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-03-03",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "latam",
+        "category": "cultura",
+        "idea": "Mafalda, de Quino (Argentina): años para leer todas sus tiras a una por día",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "cuerpo",
+        "idea": "Dientes: cuántos dientes les salen en toda la vida a los 22 jugadores de un partido, contando los de leche",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "espana",
+        "category": "historia",
+        "idea": "Guerra de Huéscar (Granada) contra Dinamarca, 1809-1981, sin un solo disparo: años que duró",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-03-04",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "deportes",
+        "idea": "Shizo Kanaguri, el maratonista que tardó 54 años en acabar el maratón de Estocolmo 1912: metros por día",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "lugares",
+        "idea": "Lago Ness: cuántas humanidades enteras cabrían sumergidas en su agua",
+        "photo": true
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "hogar",
+        "idea": "Grifo que gotea una gota por segundo: bañeras o duchas que pierde en un año",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-03-05",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "espacio",
+        "idea": "Si el sistema solar entero pesara 1.000 kg: cuántos gramos serían la Tierra",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "comida",
+        "idea": "Cruasán: capas de mantequilla tras doblar la masa en tres, tres veces",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "espana",
+        "category": "lugares",
+        "idea": "Isla de los Faisanes (Irún y Hendaya): días al año que es de Francia",
+        "photo": true
+      }
+    ]
+  },
+  {
+    "date": "2027-03-06",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "naturaleza",
+        "idea": "Embarazo de una elefanta: cuántas camadas seguidas de hámster dorado caben en él",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "historia",
+        "idea": "Hora decimal de la Revolución Francesa: minutos de los nuestros que duraba cada una de sus diez horas",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "transporte",
+        "idea": "Primera multa por exceso de velocidad (Walter Arnold, 1896): cuántas veces superaba el límite",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-03-07",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "espana",
+        "category": "cultura",
+        "idea": "«La, la, la», la canción de Massiel que ganó Eurovisión 1968: cuántas veces dice «la»",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "tecnologia",
+        "idea": "Direcciones de internet IPv4: de cada 100 personas del mundo, cuántas se quedarían sin una",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "espana",
+        "category": "comida",
+        "idea": "Aceite de oliva: aceitunas que hacen falta para una botella de un litro",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-03-08",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "historia",
+        "idea": "Premios Nobel: hombres premiados por cada mujer (Día de la Mujer)",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "latam",
+        "category": "espacio",
+        "idea": "Cámara del Observatorio Vera Rubin (Chile): fotos de teléfono que caben en una de las suyas",
+        "photo": true
+      },
+      {
+        "position": 3,
+        "ambito": "latam",
+        "category": "deportes",
+        "idea": "Marta (Brasil), máxima goleadora de los Mundiales: goles por partido o minutos por gol",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-03-09",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "latam",
+        "category": "historia",
+        "idea": "Cruce de los Andes de San Martín (1817): mulas por cada soldado",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "naturaleza",
+        "idea": "Gusano de seda: capullos cuyo hilo, estirado, llegaría de la orilla del mar a la cima del Everest",
+        "photo": true
+      },
+      {
+        "position": 3,
+        "ambito": "espana",
+        "category": "deportes",
+        "idea": "Cesta punta (pelota vasca): segundos que tardaría su pelota más rápida en cruzar una cancha de fútbol",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-03-10",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "espana",
+        "category": "dinero",
+        "idea": "Tesoro de la fragata Mercedes: días contando sus monedas a una por segundo",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "arquitectura",
+        "idea": "Castillo de Neuschwanstein: días de obra por cada noche que Luis II durmió en él",
+        "photo": true
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "cuerpo",
+        "idea": "Riñones: cuántas veces filtran al día toda la sangre (o el plasma) del cuerpo",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-03-11",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "transporte",
+        "idea": "Bertha Benz y el primer viaje largo en auto (1888): velocidad media",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "naturaleza",
+        "idea": "Krakatoa (1883): horas que tardó su estruendo en llegar a la isla Rodrigues",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "hogar",
+        "idea": "Nudos de corbata: años para estrenar todos los posibles, uno por día",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-03-12",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "deportes",
+        "idea": "Juegos Olímpicos antiguos: ediciones que hubo entre el 776 a. C. y el 393 d. C.",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "latam",
+        "category": "lugares",
+        "idea": "Bogotá, «2.600 metros más cerca de las estrellas»: microsegundos antes que le llega su luz",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "espacio",
+        "idea": "Valles Marineris de Marte: cuántas veces más largo es que el Gran Cañón",
+        "photo": true
+      }
+    ]
+  },
+  {
+    "date": "2027-03-13",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "latam",
+        "category": "naturaleza",
+        "idea": "Ojos del Salado (Chile y Argentina), el volcán más alto del mundo: cuántos Vesubios apilados mide",
+        "photo": true
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "cultura",
+        "idea": "Walt Disney, la persona con más premios Óscar: kilos que pesan todas sus estatuillas",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "dinero",
+        "idea": "Moneda de un centavo de Estados Unidos: centavos que costaba fabricar cada una",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-03-14",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "latam",
+        "category": "lugares",
+        "idea": "Mitad del Mundo (Ecuador), día de pi: cuerda alrededor del ecuador con un metro de más, centímetros que se separa del suelo",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "latam",
+        "category": "comida",
+        "idea": "Piñas de Costa Rica: cuántas exporta cada segundo",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "espana",
+        "category": "arquitectura",
+        "idea": "Muralla romana de Lugo: vueltas por encima para completar un maratón",
+        "photo": true
+      }
+    ]
+  },
+  {
+    "date": "2027-03-15",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "tecnologia",
+        "idea": "«Toy Story» (1995): años que habría tardado una sola computadora en dibujarla",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "lugares",
+        "idea": "Mar Muerto: kilos de sal en una bañera de 150 litros de su agua",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "cuerpo",
+        "idea": "Robert Wadlow, la persona más alta de la historia: centímetros que tenía que agacharse para pasar por una puerta",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-03-16",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "latam",
+        "category": "transporte",
+        "idea": "Tren Chepe (México): cada cuántos kilómetros pasa por un túnel",
+        "photo": true
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "cultura",
+        "idea": "«Los viajes de Gulliver»: raciones de liliputiense que hacen falta para un gigante doce veces más alto",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "deportes",
+        "idea": "Los 100 puntos de Wilt Chamberlain en un partido: cada cuántos segundos de juego caía un punto",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-03-17",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "naturaleza",
+        "idea": "San Patricio: tréboles que hay que mirar de media para encontrar uno de cuatro hojas",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "latam",
+        "category": "historia",
+        "idea": "Juego de pelota mesoamericano: balones de fútbol que pesan lo mismo que una pelota de hule",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "espana",
+        "category": "cultura",
+        "idea": "Fallas de València: horas para ver todas las fallas plantadas a cinco minutos cada una",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-03-18",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "historia",
+        "idea": "Tapiz de Bayeux: segundos para recorrerlo caminando, u otra comparación con un cómic",
+        "photo": true
+      },
+      {
+        "position": 2,
+        "ambito": "latam",
+        "category": "naturaleza",
+        "idea": "Cristales gigantes de Naica (México): años que tardaban en engordar un centímetro",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "espacio",
+        "idea": "Sonda Parker, el objeto más rápido: segundos para ir de Nueva York a Londres",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-03-19",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "latam",
+        "category": "cultura",
+        "idea": "«Rayuela», de Cortázar (Argentina): de cada 100 capítulos, cuántos te puedes saltar con permiso del autor",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "latam",
+        "category": "naturaleza",
+        "idea": "Árbol del Tule (Oaxaca, México): personas tomadas de la mano para abrazar su tronco",
+        "photo": true
+      },
+      {
+        "position": 3,
+        "ambito": "latam",
+        "category": "dinero",
+        "idea": "Dolarización de Ecuador (2000): dólares que daban por una maleta o un fajo de billetes de sucres",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-03-20",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "espacio",
+        "idea": "Equinoccio: días de más que hay del equinoccio de marzo al de septiembre frente al camino de vuelta",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "hogar",
+        "idea": "Rompecabezas de 1.000 piezas (40 × 25): cuántas piezas son del borde",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "naturaleza",
+        "idea": "Balanza de mamíferos: cuántas veces pesa la humanidad más que todos los mamíferos salvajes de tierra firme",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-03-21",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "latam",
+        "category": "historia",
+        "idea": "Calendarios mayas de 260 y 365 días: cada cuántos años vuelven a coincidir",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "lugares",
+        "idea": "Fosa de las Marianas: metros de agua que quedarían encima del Everest si lo metieras dentro",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "arquitectura",
+        "idea": "Atomium de Bruselas: tamaño de algo diminuto (un glóbulo rojo) ampliado tanto como su cristal de hierro",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-03-22",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "naturaleza",
+        "idea": "Termiteros: metros que mediría el equivalente humano del más alto",
+        "photo": true
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "comida",
+        "idea": "Récord de Joey Chestnut comiendo perritos calientes: segundos por cada uno",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "tecnologia",
+        "idea": "Deep Blue contra Kaspárov (1997): años que tardaría una persona en mirar las jugadas que veía en un segundo",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-03-23",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "transporte",
+        "idea": "Lindbergh y el Spirit of St. Louis (1927): velocidad media de Nueva York a París",
+        "photo": true
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "cuerpo",
+        "idea": "Randy Gardner, el estudiante que pasó más tiempo despierto (1964): partidos de fútbol seguidos que caben",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "latam",
+        "category": "arquitectura",
+        "idea": "Catedral de Sal de Zipaquirá (Colombia): pisos de profundidad, o bolsas de sal que salieron de ella",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-03-24",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "dinero",
+        "idea": "Monedas de piedra de la isla de Yap: monedas de un euro que pesan lo mismo que la mayor",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "deportes",
+        "idea": "Portería de fútbol: balones pegados que hacen falta para taparla",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "lugares",
+        "idea": "Islas de Indonesia: años para visitarlas todas a una por día",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-03-25",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "arquitectura",
+        "idea": "Puente de Londres vendido a Arizona (1968): dólares por cada bloque de granito",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "tecnologia",
+        "idea": "Braille: signos distintos que se pueden hacer con seis puntos",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "espana",
+        "category": "cultura",
+        "idea": "Semana Santa de Sevilla: kilos que lleva encima cada costalero de un paso",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-03-26",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "espana",
+        "category": "naturaleza",
+        "idea": "Cerdo ibérico en montanera: bellotas que come al día",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "latam",
+        "category": "hogar",
+        "idea": "Dominó cubano del doble nueve: puntos que suman todas las fichas",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "espana",
+        "category": "lugares",
+        "idea": "Botafumeiro de la catedral de Santiago: metros que recorre, o algo que pesa lo mismo",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-03-27",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "espana",
+        "category": "transporte",
+        "idea": "Puente colgante de Vizcaya: vueltas a la Tierra, u otra distancia, que ha hecho su barquilla",
+        "photo": true
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "espacio",
+        "idea": "Valeri Poliakov, el viaje espacial más largo: amaneceres que vio en 437 días",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "comida",
+        "idea": "Huevos de gallina: cuántos se ponen en el mundo cada segundo",
+        "photo": false
+      }
+    ]
+  },
+  {
+    "date": "2027-03-28",
+    "questions": [
+      {
+        "position": 1,
+        "ambito": "mundial",
+        "category": "cultura",
+        "idea": "Domingo de Pascua: en cuántas fechas distintas puede caer",
+        "photo": false
+      },
+      {
+        "position": 2,
+        "ambito": "mundial",
+        "category": "naturaleza",
+        "idea": "La liebre y la tortuga: minutos de siesta que se puede echar la liebre en una carrera de un kilómetro",
+        "photo": false
+      },
+      {
+        "position": 3,
+        "ambito": "mundial",
+        "category": "dinero",
+        "idea": "Economía mundial: dólares que produce mientras dices «dinero»",
+        "photo": false
+      }
+    ]
   }
 ]
