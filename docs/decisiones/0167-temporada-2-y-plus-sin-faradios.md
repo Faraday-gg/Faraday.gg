@@ -17,6 +17,8 @@ La temporada 1 acaba el 31 de enero de 2027 y no había otra preparada: sin temp
 - **Cada temporada lleva lo suyo:** puntos por nivel (`step`), hitos (`chains`) y premios (`rewards`) en `lib/pase.mjs`. La 2 pide 85 puntos por nivel; la 1 sigue en 120.
 - **Seis piezas nuevas que no vuelven:** los trajes de pregonero y pregonera, el tarro de caramelos, el globo y las gafas doble diana y doble noria. Ni tienda, ni cofres, ni mercado de la casa. Se dice «Solo en esta temporada», una vez y sin cuentas atrás, porque juegan menores.
 - **Lo ganado no caduca:** acabada una temporada, haya otra o no, se recogen los premios de los niveles alcanzados y de los hitos cumplidos a tiempo, en todas las temporadas. Un aviso arriba del pase lo recoge todo. Desde el día siguiente no suma puntos ni cumple hitos: un hito cumplido y recogido tarde da sus faradios, su cofre o su pieza, pero no sus puntos. Lo de Plus sigue pidiendo tener Plus al recogerlo. Quien no jugó no ve el aviso.
+- **Un premio publicado no se cambia por otra pieza.** La tabla de la temporada 1 es la publicada, con piezas donde Plus daba faradios.
+- **Al recoger se manda la temporada que se está viendo.** Si ya es otra, el servidor no cobra nada (`otra-temporada`) y la pantalla se pone al día.
 - **Ningún premio puede ser algo que la cuenta ya tenga de serie.** Lo vigila `tests/pase.test.mjs`.
 
 El ritmo sale de `node scripts/simular-economia.mjs pase t2`, jugando solo contra Faraday-bot y con costumbres supuestas: gratis y a diario, nivel 30 hacia el día 38; tres días por semana, nivel 22 gratis y los 30 con Plus.
@@ -29,6 +31,7 @@ El ritmo sale de `node scripts/simular-economia.mjs pase t2`, jugando solo contr
 
 ## Consecuencias
 
+- Aceptado: si un nivel Plus que daba faradios se quedó a medias justo antes de publicar, pagado y sin apuntar, al reintentarlo llega además la pieza. Como mucho regala una, y aún no hay jugadores.
 - El 29 de marzo hace falta otra temporada, o no hay pase.
 - Faltan por escribir los retos diarios del 2 al 28 de marzo (27 días, 81 preguntas). Sin ellos no se llega a este ritmo.
 - El pase gratuito suma unos 30 faradios al día. A quien complete la tienda, hacia el día 500, le sobrarán: revisarlo antes de un año.

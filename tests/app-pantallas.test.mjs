@@ -225,6 +225,18 @@ const PANTALLAS='dist/app-ios-pantallas.js';
   }
 }
 
+// 7 ter. Recoger manda la temporada que se está viendo. Si entre medias ha cambiado, lo dice y enseña la nueva, sin dar nada por recogido.
+{
+  const vista=(id,state,previous)=>({season:{id,n:1,name:id,days:0},account:true,plus:false,level:1,levels:2,into:0,step:85,earn:{},waiting:0,todo:0,ready:state==='ready'?1:0,missions:[],chains:[],previous,track:[{level:1,free:{kind:'coins',amount:30,state},plus:null},{level:2,free:null,plus:null}]});
+  for(const boton of [{paseLevel:'1',track:'free'},{paseAll:''}])for(const corte of [false,true]){
+    let ahora=vista('t1','ready'),pedido;
+    const p=pagina({app:null,Progress:{cloud:async()=>structuredClone(ahora),redraw(){},look:()=>({body:'hombre'}),planOffer:()=>({}),serverCoins(){throw Error('No se ha cobrado nada')},
+      ask:async(_,body,fail,notYet,other,cut)=>{pedido=body;ahora=vista('t2','claimed',{names:['t1'],pending:1,free:1});return corte?cut():other()}}}).carga('dist/pase.js');p.porId['profile-main']={contains:()=>true};
+    await p.ctx.Pase.load(true);await p.documento.emite('click',{target:{closest:()=>({dataset:boton})}});await vuelta();
+    assert.equal(pedido.season,'t1');assert.deepEqual(p.avisos,['La temporada ha cambiado. Lo que te quedaba por recoger está arriba.']);assert.match(p.ctx.Pase.header(),/«t1» ha terminado/);
+  }
+}
+
 // 8. La hoja de estilos respeta «reducir movimiento».
 assert.match(leer(PANTALLAS),/@media\(prefers-reduced-motion:reduce\)\{\.recarga/);
 console.log('pantallas de la app: recarga 15/60 s, avisos sin anuncios, respuestas sin conexión y pase sin Plus correctos');
