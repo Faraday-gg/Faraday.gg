@@ -89,7 +89,7 @@ ${o.enabled?`<button type="button" class="pase-gold" data-subscribe>👑 Desbloq
 <div class="pase-top"><p class="pase-kicker">Pase de batalla · Temporada ${view.season.n}</p><span class="pase-days">⏳ ${days(view.season.days)}</span></div>
 <div class="pase-main"><span class="pase-badge" aria-hidden="true"><small>Nivel</small><b>${view.level}</b></span>
 <div class="pase-info"><h3>${view.season.name}</h3><div class="pase-bar" role="img" aria-label="${top?'Pase completado':`${view.into} de ${view.step} puntos del pase para el nivel ${view.level+1}`}"><i style="--p:${top?1:view.into/view.step}"></i></div>
-<p>${top?'¡Pase completado!':`<b>${int(view.into)} / ${int(view.step)} PP</b> para el nivel ${view.level+1}`}</p></div>
+<p>${top?'¡Pase completado!':`<b>${int(view.into)} / ${int(view.step)} PP</b> · ${view.step-view.into===1?'falta':'faltan'} ${int(view.step-view.into)} para el nivel ${view.level+1}`}</p></div>
 ${look?`<div class="pase-next" aria-label="Próximo premio: ${look.text}"><span class="pase-next-art">${look.art}</span><small>Nivel ${view.level+1}</small></div>`:''}</div>
 ${view.account&&unclaimed?`<button type="button" class="pase-gold" data-pase-all>Recoger ${unclaimed} ${unclaimed===1?'premio':'premios'} del pase</button>`:''}
 ${cta}</section>`;

@@ -58,7 +58,7 @@
     const items=[
       ['duels','Duelos sin tope',`Gratis tienes ${duels} al día. Con Plus, todos los que quieras, también clasificatorias.`],
       ['ads','Sin anuncios','Partidas extra en retos, Traza, Ascensión y Archivo Vivo al momento.'],
-      ['pass','Pista Plus del pase','Piezas y faradios extra cada temporada. Abajo ves cuáles son.'],
+      ['pass','Pista Plus del pase','Más piezas para tu avatar cada temporada. Abajo ves cuáles son.'],
       ['star','Piezas y misiones Plus','La sudadera de suscriptor para tu avatar, más misiones e hitos.']
     ];
     return `<ul class="plus-page-benefits" aria-label="Qué incluye Plus">${items.map(([name,title,text])=>
@@ -75,7 +75,7 @@
     return `<section class="plus-page-pass${waiting?' is-waiting':''}" aria-label="Pista Plus del pase">
       <p class="plus-page-kicker">${waiting?'Ya te esperan en la pista Plus':`Pista Plus · ${esc(track.season)}`}</p>
       <ul class="plus-page-chips">${chips.map(([n,what])=>`<li><b>${esc(n)}</b> ${esc(what)}</li>`).join('')}</ul>
-      <p>${waiting?'Los has ganado jugando. Se recogen en cuanto actives Plus.':'Lo que alcances jugando se recoge al activar Plus.'}</p>
+      <p>${waiting?'Las has ganado jugando. Se recogen en cuanto actives Plus.':'Lo que alcances jugando se recoge al activar Plus.'}</p>
       <p class="plus-page-kicker">Todas las piezas de la temporada</p>
       <ul class="plus-page-pieces" aria-label="Piezas de la pista Plus">${[...track.total.items,...track.hitos].map(one=>`<li><span class="plus-page-piece-art" aria-hidden="true">${one.art}</span><b>${esc(one.name)}</b><small>${one.type?`${esc(one.type)} · `:''}${one.level?`Nivel ${one.level}`:`Hito ${esc(one.from)}`}</small><small>o +${int(one.repeat)} ≈</small></li>`).join('')}</ul>
       <p>Son piezas para tu avatar y se quedan contigo. Si ya tienes una, recibes en su lugar los faradios (≈) que pone debajo.</p></section>`;

@@ -187,6 +187,12 @@ const PANTALLAS='dist/app-ios-pantallas.js';
   assert.match(web.hitos,/leyenda/);assert.match(web.premios,/Nivel 2, Plus: 80 faradios/);assert.match(web.premios,/👑 Plus/);
   // Sin Plus y con la venta cerrada: ni precio (aunque se sepa) ni botón de compra. Con la venta abierta, los dos. En las dos temporadas.
   for(const season of [vista.season,{id:'t2',n:2,name:'La feria del buen ojo',days:33}]){
+    const step=season.id==='t2'?85:120;
+    const avance=async into=>(await pase(null,{},{season,step,into,level:1})).header();
+    assert.ok((await avance(17)).includes(`faltan ${step-17} para el nivel 2`));
+    assert.match(await avance(step-1),/· falta 1 para el nivel 2/);
+    const fin=(await pase(null,{},{season,step,into:step})).header();
+    assert.match(fin,/¡Pase completado!/);assert.doesNotMatch(fin,/falta|para el nivel/);
     const cerrada=(await pase(null,{enabled:false,price:'1,99 €/mes'},{plus:false,season})).header(),abierta=(await pase(null,{enabled:true,price:'1,99 €/mes'},{plus:false,season})).header();
     assert.match(cerrada,/estará disponible muy pronto/);assert.doesNotMatch(cerrada,/€|data-subscribe|Desbloquear/);assert.match(abierta,/data-subscribe.*1,99 €/s);
   }
