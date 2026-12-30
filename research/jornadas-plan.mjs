@@ -132,7 +132,7 @@ const marzo={
     ['comida','Teocintle, el abuelo mexicano del maíz: cuántas veces más granos tiene una mazorca de hoy',1],
     ['espacio','Australia y la Luna: cuántos kilómetros más ancha es Australia que la Luna',0]],
   '2027-03-03':[
-    ['cultura','Mafalda, de Quino (Argentina): años para leer todas sus tiras a una por día',0],
+    ['cultura','Mafalda, de Quino (Argentina): años que lleva sin tiras nuevas por cada año que se publicó',0],
     ['cuerpo','Dientes: cuántos dientes les salen en toda la vida a los 22 jugadores de un partido, contando los de leche',0],
     ['historia','Guerra de Huéscar (Granada) contra Dinamarca, 1809-1981, sin un solo disparo: años que duró',0]],
   '2027-03-04':[
@@ -148,20 +148,20 @@ const marzo={
     ['historia','Hora decimal de la Revolución Francesa: minutos de los nuestros que duraba cada una de sus diez horas',0],
     ['transporte','Primera multa por exceso de velocidad (Walter Arnold, 1896): cuántas veces superaba el límite',0]],
   '2027-03-07':[
-    ['cultura','«La, la, la», la canción de Massiel que ganó Eurovisión 1968: cuántas veces dice «la»',0],
+    ['cultura','«La, la, la», la canción de Massiel que ganó Eurovisión 1968: cuántos de cada 100 votos se llevó',0],
     ['tecnologia','Direcciones de internet IPv4: de cada 100 personas del mundo, cuántas se quedarían sin una',0],
     ['comida','Aceite de oliva: aceitunas que hacen falta para una botella de un litro',0]],
   '2027-03-08':[
     ['historia','Premios Nobel: hombres premiados por cada mujer (Día de la Mujer)',0],
     ['espacio','Cámara del Observatorio Vera Rubin (Chile): fotos de teléfono que caben en una de las suyas',1],
-    ['deportes','Marta (Brasil), máxima goleadora de los Mundiales: goles por partido o minutos por gol',0]],
+    ['deportes','Marta (Brasil), máxima goleadora de los Mundiales: goles en una liga de 38 partidos a ese ritmo',0]],
   '2027-03-09':[
     ['historia','Cruce de los Andes de San Martín (1817): mulas por cada soldado',0],
     ['naturaleza','Gusano de seda: capullos cuyo hilo, estirado, llegaría de la orilla del mar a la cima del Everest',1],
     ['deportes','Cesta punta (pelota vasca): segundos que tardaría su pelota más rápida en cruzar una cancha de fútbol',0]],
   '2027-03-10':[
     ['dinero','Tesoro de la fragata Mercedes: días contando sus monedas a una por segundo',0],
-    ['arquitectura','Castillo de Neuschwanstein: días de obra por cada noche que Luis II durmió en él',1],
+    ['arquitectura','Castillo de Neuschwanstein, el refugio de Luis II: visitantes al día',1],
     ['cuerpo','Riñones: cuántas veces filtran al día toda la sangre (o el plasma) del cuerpo',0]],
   '2027-03-11':[
     ['transporte','Bertha Benz y el primer viaje largo en auto (1888): velocidad media',0],

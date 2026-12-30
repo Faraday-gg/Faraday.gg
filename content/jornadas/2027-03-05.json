@@ -1,0 +1,206 @@
+{
+  "id": "2027-03-05",
+  "name": "Viernes",
+  "theme": "Sol, mantequilla y frontera",
+  "questions": [
+    {
+      "id": "jornada-2027-03-05-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "espacio",
+      "ambito": "mundial",
+      "tag": "Reparto muy injusto",
+      "title": "Si el sistema solar entero pesara 1.000 kilos, ¿cuántos gramos serían la Tierra?",
+      "detail": "Entran el Sol, los planetas, las lunas y hasta el último pedrusco. Aviso: el Sol se sirvió primero.",
+      "unit": "gramos",
+      "answer": 2.99789726644638,
+      "math": "El Sol se queda con 998 kg. Pesa 332.900 veces más que la Tierra: 998.000 g ÷ 332.900 = 3 g.",
+      "referenceExpression": "1000000 × 0,998 ÷ 332900",
+      "assumptions": "La NASA redondea la parte del Sol al 99,8 %. Otros cálculos dan un 99,86 %, y el resultado casi no cambia.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "NASA · Sun: Facts",
+          "url": "https://science.nasa.gov/sun/facts/",
+          "fact": "El Sol reúne el 99,8 % de la masa del sistema solar."
+        },
+        {
+          "title": "NASA · Sun Fact Sheet",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html",
+          "fact": "El Sol tiene 332.900 veces la masa de la Tierra."
+        }
+      ],
+      "reasoning": {
+        "heading": "Las sobras del Sol",
+        "steps": [
+          "De los 1.000 kilos, 998 son del Sol. Quedan 2 kilos para todos los demás.",
+          "La Tierra es más de 300.000 veces más ligera que el Sol. Una tonelada entre 300.000 da unos 3 gramos.",
+          "Con las cifras exactas salen casi 3 gramos. Ahí dentro van los océanos, las montañas y tu lista de pendientes."
+        ]
+      },
+      "calc": {
+        "intro": "Apartamos la parte del Sol y la comparamos con la Tierra.",
+        "rows": [
+          {
+            "label": "Todo el sistema solar",
+            "value": "1.000.000 g",
+            "assumed": true
+          },
+          {
+            "label": "Parte que es Sol",
+            "value": "× 0,998",
+            "source": 1
+          },
+          {
+            "label": "Tierras que pesa el Sol",
+            "value": "÷ 332.900",
+            "source": 2
+          }
+        ],
+        "result": "Gramos de Tierra"
+      }
+    },
+    {
+      "id": "jornada-2027-03-05-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "comida",
+      "ambito": "mundial",
+      "tag": "Hojaldre con matemáticas",
+      "title": "Envuelves una capa de mantequilla en masa y doblas todo en tres, tres veces seguidas. ¿Cuántas capas de mantequilla tiene tu cruasán?",
+      "detail": "Se estira la masa entre un doblez y otro. Cuenta solo las capas de mantequilla, no las de masa. Las migas en la camisa van aparte.",
+      "unit": "capas",
+      "answer": 27,
+      "math": "1 capa × 3 × 3 × 3 = 27 capas de mantequilla.",
+      "referenceExpression": "1 × 3 × 3 × 3",
+      "assumptions": "Es la cuenta teórica de la plancha de masa, antes de enrollar cada cruasán y sin que la mantequilla se rompa. Hay recetas con otros dobleces, y quien suma también las capas de masa obtiene más.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "The Takeout · For 5x Flakier Croissants, Avoid This Common Mistake",
+          "url": "https://www.thetakeout.com/2246527/flakier-croissant-folding-mistake/",
+          "fact": "El pastelero Michael Kurowski calcula 27 capas de mantequilla con tres dobleces sencillos."
+        },
+        {
+          "title": "Institute of Culinary Education · The Science of Making Croissants",
+          "url": "https://ice.edu/blog/science-behind-croissants",
+          "fact": "Esta escuela de cocina explica que el doblez de carta crea tres capas."
+        }
+      ],
+      "reasoning": {
+        "heading": "Tres por tres por tres",
+        "steps": [
+          "Doblar en tres, como una carta, pone tres pisos donde había uno.",
+          "El primer doblez deja 3 capas y el segundo, 9. No se suma: se multiplica.",
+          "Con el tercero llegas a 27. Te las comes en cuatro bocados y nadie te felicita."
+        ]
+      },
+      "calc": {
+        "intro": "Cada doblez triplica las capas.",
+        "rows": [
+          {
+            "label": "Capa inicial",
+            "value": "1",
+            "assumed": true
+          },
+          {
+            "label": "Primer doblez",
+            "value": "× 3",
+            "source": 2
+          },
+          {
+            "label": "Segundo doblez",
+            "value": "× 3",
+            "source": 2
+          },
+          {
+            "label": "Tercer doblez",
+            "value": "× 3",
+            "source": 2
+          }
+        ],
+        "result": "Capas de mantequilla"
+      }
+    },
+    {
+      "id": "jornada-2027-03-05-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "lugares",
+      "ambito": "espana",
+      "tag": "Custodia compartida",
+      "title": "La isla de los Faisanes cambia de país dos veces al año. ¿Cuántos días de 2027 le tocan a Francia?",
+      "detail": "Está en el río Bidasoa, entre Irún y Hendaya. España la tiene desde el 1 de febrero hasta el 31 de julio y luego se la pasa a Francia. Nadie discute quién se queda la tele.",
+      "unit": "días",
+      "answer": 184,
+      "math": "Enero, 31 días. De agosto a diciembre, 153. En total, 184.",
+      "referenceExpression": "31 + 31 + 30 + 31 + 30 + 31",
+      "assumptions": "Contamos el año natural de 2027, que tiene 365 días. En los años bisiestos el día de más es para España. La isla es de los dos países a la vez; lo que se turnan es quién manda en ella.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Public Sénat · L'île des Faisans, le plus petit condominium au monde",
+          "url": "https://www.publicsenat.fr/actualites/politique/l-ile-des-faisans-a-la-frontiere-franco-espagnole-le-plus-petit-condominium-au",
+          "fact": "La isla está bajo autoridad española del 1 de febrero al 31 de julio y bajo autoridad francesa del 1 de agosto al 31 de enero."
+        },
+        {
+          "title": "Vozpópuli · La Armada se prepara para tomar la isla de los Faisanes",
+          "url": "https://www.vozpopuli.com/defensa/la-armada-se-prepara-para-tomar-la-isla-de-los-faisanes-en-el-rio-bidasoa-tras-6-meses-bajo-jurisdiccion-francesa.html",
+          "fact": "En enero de 2026 la Armada recordó que la isla vuelve a jurisdicción española el 1 de febrero."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-03-05-3.jpg",
+        "alt": "La isla de los Faisanes, pequeña y cubierta de árboles, en medio del río Bidasoa",
+        "credit": "Zarateman",
+        "url": "https://commons.wikimedia.org/wiki/File:Irun_-_Isla_de_los_Faisanes_sobre_el_r%C3%ADo_Bisasoa_01.jpg",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      "reasoning": {
+        "heading": "La culpa es de febrero",
+        "steps": [
+          "Medio año son 182 días y medio, así que la respuesta anda cerca.",
+          "A España le toca febrero, el mes corto: se queda en 181 días.",
+          "Francia disfruta de 184. Son tres días más de isla."
+        ]
+      },
+      "calc": {
+        "intro": "Sumamos los días de los seis meses franceses.",
+        "rows": [
+          {
+            "label": "Enero",
+            "value": "31 días",
+            "source": 1
+          },
+          {
+            "label": "Agosto",
+            "value": "+ 31",
+            "source": 1
+          },
+          {
+            "label": "Septiembre",
+            "value": "+ 30",
+            "source": 1
+          },
+          {
+            "label": "Octubre",
+            "value": "+ 31",
+            "source": 1
+          },
+          {
+            "label": "Noviembre",
+            "value": "+ 30",
+            "source": 1
+          },
+          {
+            "label": "Diciembre",
+            "value": "+ 31",
+            "source": 1
+          }
+        ],
+        "result": "Días franceses"
+      }
+    }
+  ]
+}
