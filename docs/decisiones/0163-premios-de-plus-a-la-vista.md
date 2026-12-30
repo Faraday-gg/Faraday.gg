@@ -41,6 +41,6 @@ Cada cofre pasa a ser una pieza fija de la tienda, la de hombre y la de mujer. L
 
 ## Consecuencias
 
-- Por temporada, los niveles Plus dan 1.510 faradios y 14 piezas: 12.020 ≈ de valor, frente a 12.150. Los hitos Plus se quedan en 2.865. Lo saca `scripts/simular-economia.mjs`.
+- Por temporada, los niveles Plus dan 1.510 faradios y 14 piezas: 12.020 ≈ de valor, frente a 12.150. Los hitos Plus se quedan en 2.865. Lo saca `scripts/simular-economia.mjs`. **Ya no es así:** la [0167](0167-temporada-2-y-plus-sin-faradios.md) quita los faradios de Plus.
 - Quien ya compró la pieza de su cuerpo recibe la del otro, que puede reciclar por ese mismo 20 %.
 - Cada temporada nueva necesita sus piezas elegidas a mano.

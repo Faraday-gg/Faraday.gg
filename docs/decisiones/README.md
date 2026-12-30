@@ -167,6 +167,7 @@ Registro de decisiones tomadas. Cada una en un archivo numerado `NNNN-titulo-bre
 | [0161](0161-avisos.md) | Los avisos: pocos, elegidos y que se apagan solos | Implementada; los de amigos y duelos, apagados hasta poner las claves | 2026-12-29 |
 | [0162](0162-plus-en-el-iphone.md) | Plus en el iPhone con la compra de Apple | Implementada y apagada (`APPLE_IAP`) | 2026-12-30 |
 | [0163](0163-premios-de-plus-a-la-vista.md) | Los premios de la pista Plus, a la vista y sin cofres al azar | Implementada | 2026-12-30 |
+| [0167](0167-temporada-2-y-plus-sin-faradios.md) | Temporada 2 del pase, «La feria del buen ojo», con seis piezas que no vuelven; la pista Plus deja de dar faradios | Implementada, sin publicar | 2026-12-30 |
 
 ## Plantilla
 

@@ -26,7 +26,7 @@ Luis quiere que la pestaña «Misiones» sea más progresiva, como los pases de 
 
 ### Premios de la temporada 1
 
-Los de la pista Plus, según la [decisión 0163](0163-premios-de-plus-a-la-vista.md), que cambió sus diez cofres por piezas fijas.
+Los de la pista Plus, según la [decisión 0163](0163-premios-de-plus-a-la-vista.md), que cambió sus diez cofres por piezas fijas. Desde la [0167](0167-temporada-2-y-plus-sin-faradios.md) la pista Plus ya no da faradios: sus 1.510 son ahora piezas.
 
 | | Pista gratuita | Pista Plus |
 |---|---|---|
