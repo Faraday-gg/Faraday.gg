@@ -52,7 +52,7 @@ try{
   assert.equal((await call('estado',{date:'2026-11-20'})).status,409);
   assert.equal((await call('practica')).status,409,'No ensaya antes de terminar la diaria');
   const started=await Promise.all([call('empezar',{round:0}),call('empezar',{round:0})]);
-  assert.equal(started[0].body.deadline,clock+45000);assert.equal(started[1].body.deadline,started[0].body.deadline);
+  assert.equal(started[0].body.opensAt,clock+3000,'Tres segundos para leer');assert.equal(started[0].body.deadline,clock+48000);assert.equal(started[1].body.deadline,started[0].body.deadline);
   assert.equal(started[0].body.current.id,ascensionEdition(date,bank)[0].id);
   assert(!('answers' in started[0].body.current));assert(!('sources' in started[0].body.current));
   clock+=4000;
@@ -102,12 +102,17 @@ try{
   assert(next.every(result=>[200,409].includes(result.status)));
   assert.equal((await call('responder',{round:0,answer:'Quebrantahuesos'})).body.round,1,'Reenviar la anterior no responde la nueva');
   assert.equal((await call('empezar',{round:0})).status,409);
-  const second=await call('empezar',{round:1});clock=second.body.deadline;
+  const second=await call('empezar',{round:1});clock=second.body.deadline+1501;
   const late=await call('responder',{round:1,answer:'Quebrantahuesos'});
-  assert.equal(late.body.results[1].reason,'timeout');assert.equal(late.body.results[1].points,0,'En el límite ya venció el reloj');
+  assert.equal(late.body.results[1].reason,'timeout');assert.equal(late.body.results[1].points,0,'Pasado el margen ya venció el reloj');
   assert.equal(late.body.phase,'result');assert.equal(late.body.score,10);
 
-  // Un proceso nuevo recupera el reloj y la referencia editorial guardados.
+  // Un proceso nuevo recupera el reloj y la referencia editorial guardados. Las filas de antes llevan la copia entera.
+  {
+    const row=await store.get('preview',date,'jugador-a',0);assert.equal(row.state.prompts,undefined);
+    const {ids,...state}=row.state;
+    assert(await store.put({...row,version:row.version+1,state:{...state,v:1,prompts:ascensionEdition(date,bank)}},row.version));
+  }
   const expandedBank={version:'fixture-2',categories:bank.categories.map(category=>({...category,answers:[
     ...category.answers.map(answer=>({...answer,points:100})),{name:'Hallazgo extremo',aliases:[],points:100,million:true}
   ]}))};
@@ -149,7 +154,7 @@ try{
   assert.equal((await call('practica',{game:0},'jugador-a',reloaded)).body.game,1,'Un reintento antiguo no abre la segunda práctica');
   assert.equal((await call('practica',{game:1},'jugador-a',reloaded)).body.game,2,'La práctica terminada permite otra sin límite de anuncios o moneda');
   const activePractice=await call('empezar',{game:2,round:0},'jugador-a',reloaded);
-  clock=activePractice.body.deadline;
+  clock=activePractice.body.deadline+1501;
   const resumedPractice=await call('practica',{game:1},'jugador-a',reloaded);
   assert.equal(resumedPractice.body.game,2);assert.equal(resumedPractice.body.phase,'result');
   assert.equal(resumedPractice.body.results[0].reason,'timeout','Reanudar práctica liquida la ronda vencida con CAS');
@@ -161,10 +166,10 @@ try{
     await firstProcess('resume',{action:'estado'});
     const active=await firstProcess('resume',{action:'empezar',date,game:0,round:0});
     const secondProcess=createAscension({store:fileAscension(savedFile),bank,now:()=>localClock});
-    localClock+=44000;
+    localClock+=47000;
     const afterReload=await secondProcess('resume',{action:'estado'});
     assert.equal(afterReload.body.phase,'question');assert.equal(afterReload.body.deadline,active.body.deadline);
-    localClock+=1000;
+    localClock+=2501;
     const expired=await secondProcess('resume',{action:'estado'});
     assert.equal(expired.body.phase,'result');assert.equal(expired.body.results[0].reason,'timeout');
     assert.equal(expired.body.results[0].acceptedAt,active.body.deadline);

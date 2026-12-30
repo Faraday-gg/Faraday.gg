@@ -1,12 +1,11 @@
-// Pantallas propias de la aplicación de iOS: la recarga (seguir jugando sin anuncios), el recordatorio diario, los avisos
+// Pantallas propias de la aplicación de iOS: la recarga (seguir jugando sin anuncios), los avisos
 // de conexión y la vibración. Solo lo carga la copia de index.html que se empaqueta en la app
 // (scripts/ios/preparar-web.mjs) y es su último script: la web no lo pide nunca.
-// Lo que hace el teléfono (vibrar, programar avisos, saber si hay red) está en app-ios.js; aquí, lo que se ve.
+// Lo que hace el teléfono (vibrar, saber si hay red) está en app-ios.js; aquí, lo que se ve. Los avisos que se
+// programan son de avisos.js.
 (()=>{
   const App=window.FaradayApp;if(!App)return;
   const caja=(etiqueta,clase,html)=>{const uno=document.createElement(etiqueta);uno.className=clase;uno.innerHTML=html;return uno};
-  const RAYO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 2 4.8 13.4h5.9L9.4 22l9.2-12h-6.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
-  const CAMPANA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V10.5a6 6 0 0 1 12 0V16l1.6 2H4.4z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg>';
 
   // 1 · La recarga. Ocupa en la app el sitio de los anuncios de la web, con el contrato de ads.js: Ads.rewarded() da una
   // promesa que vale true si se espera entera y false si se cierra antes. Los segundos los manda el servidor (15 la
@@ -140,66 +139,7 @@
   document.addEventListener('faraday:cuenta',({detail})=>{if(detail.available)conJugador=true;else if(!detail.account)apuntar([])});
   if(App.conectada===false)conexión(false);else enviar();
 
-  // 4 · Recordatorio diario. El permiso solo se pide al tocar «Avísame» o el interruptor del menú. La invitación sale al
-  // terminar el reto de hoy; quien dice que no, no la vuelve a ver (le queda el interruptor).
-  const aviso=App.recordatorio,VISTO='faraday:app:recordatorio';
-  const enHora=({hora,minuto})=>`${hora}:${String(minuto).padStart(2,'0')}`,recuerda=()=>{try{return localStorage.getItem(VISTO)}catch{return 'no'}},olvida=()=>{try{localStorage.setItem(VISTO,'no')}catch{}};
-  const SIN_PERMISO='Faraday no puede avisarte. Activa sus avisos en Ajustes › Notificaciones › Faraday.';
-  // Un reto aún sin jugar es lo único que se recuerda: app-ios.js se salta el aviso del día ya jugado.
-  const PROMESA=puesto=>`Te avisaré a las ${enHora(puesto)} si aún no has jugado el reto.`;
-  async function invitar(){
-    if(!aviso||recuerda()==='no')return;
-    const estado=await aviso.estado(),extra=document.getElementById('summary-extra');
-    if(estado.puesto||estado.permiso==='denied'||!extra||extra.querySelector('.app-aviso')||activeDay?.id!==todayKey)return;
-    const tarjeta=caja('section','sum-card app-aviso',`<span class="app-aviso-icono">${CAMPANA}</span><div class="app-aviso-texto"><h3>¿Te aviso mañana cuando haya reto nuevo?</h3><p role="status">Un aviso al día, a las ${enHora(estado)}, y solo si aún no has jugado.</p></div>
-<div class="app-aviso-botones"><button type="button" class="sum-dark" data-aviso="si">Avísame</button><button type="button" class="sum-link" data-aviso="no">Ahora no</button></div>`);
-    tarjeta.addEventListener('click',async({target})=>{
-      const elige=target.closest('[data-aviso]')?.dataset.aviso;if(!elige)return;
-      olvida();if(elige==='no'){tarjeta.remove();return}
-      const botones=tarjeta.querySelector('.app-aviso-botones');botones.inert=true;
-      const puesto=await aviso.poner({hora:estado.hora,minuto:estado.minuto});botones.remove();
-      tarjeta.querySelector('h3').textContent=puesto?'Hecho':'Las notificaciones están apagadas';
-      tarjeta.querySelector('p').textContent=puesto?`${PROMESA(estado)} La hora se cambia en el menú.`:SIN_PERMISO;
-      if(puesto)App.vibrar?.('suave');pintarMenú();
-    });
-    extra.prepend(tarjeta);
-  }
-  document.addEventListener('faraday:view',({detail})=>{if(detail.view==='summary'&&detail.mode!=='archive'&&!activeDay?.practice)invitar().catch(()=>{})});
-
-  let fila=null;
-  async function pintarMenú(nota){
-    if(!fila)return;
-    const estado=await aviso.estado(),interruptor=fila.querySelector('[role=switch]'),hora=fila.querySelector('input');
-    interruptor.setAttribute('aria-checked',estado.puesto);fila.querySelector('.app-hora').hidden=!estado.puesto;
-    if(document.activeElement!==hora)hora.value=enHora(estado).padStart(5,'0');
-    fila.querySelector('[role=status]').textContent=nota??(estado.puesto?PROMESA(estado):'');
-  }
-  const listaTú=aviso&&[...document.querySelectorAll('#menu-drawer .menu-list')].at(-1);
-  if(listaTú){
-    fila=caja('li','app-recordatorio',`<button type="button" class="menu-link" role="switch" aria-checked="false" data-tone="coral"><span class="menu-ico" aria-hidden="true">${CAMPANA}</span><span class="menu-text"><b>Recordatorio diario</b><small>Te avisa si te falta el reto</small></span><span class="app-interruptor" aria-hidden="true"><i>${RAYO}</i></span></button>
-<label class="app-hora" hidden><span>Hora del aviso</span><input type="time" required></label><p class="app-nota" role="status"></p>`);
-    listaTú.append(fila);
-    const interruptor=fila.querySelector('[role=switch]'),hora=fila.querySelector('input');let calma=0;
-    interruptor.addEventListener('click',async()=>{
-      if(fila.inert)return;fila.inert=true;
-      try{
-        const estado=await aviso.estado();olvida();
-        if(estado.puesto){await aviso.quitar();await pintarMenú('Recordatorio quitado.')}
-        else if(await aviso.poner({hora:estado.hora,minuto:estado.minuto})){App.vibrar?.('suave');await pintarMenú()}
-        else await pintarMenú(SIN_PERMISO);
-      }finally{fila.inert=false;interruptor.focus({preventScroll:true})}
-    });
-    // La rueda de la hora avisa en cada parada: se espera a que se quede quieta.
-    hora.addEventListener('input',()=>{clearTimeout(calma);calma=setTimeout(async()=>{
-      const [h,m]=hora.value.split(':').map(Number);if(!Number.isInteger(h)||!Number.isInteger(m))return;
-      await pintarMenú(await aviso.poner({hora:h,minuto:m})?undefined:SIN_PERMISO);
-    },600)});
-    hora.addEventListener('blur',()=>{if(!hora.value)pintarMenú()});
-    pintarMenú();
-    document.addEventListener('faraday:app',({detail})=>{if(detail.activa)pintarMenú()}); // Puede venir de Ajustes.
-  }
-
-  // 5 · Vibración, solo donde dice algo. Al mandar una respuesta, un toque; el acierto y el desmayo ya los ponen
+  // 4 · Vibración, solo donde dice algo. Al mandar una respuesta, un toque; el acierto y el desmayo ya los ponen
   // reactions.js, y los cofres, chest-open.js (navigator.vibrate, que app-ios.js hace con el motor del iPhone).
   document.addEventListener('submit',({target})=>{if(target.matches?.('#guess-form,#duel-form,#ascension-form,.av-year-form'))App.vibrar?.('suave')},true);
   document.addEventListener('click',({target})=>{if(target.closest?.('#trends-dialog [data-trends-reveal]'))App.vibrar?.('suave')},true);
@@ -210,7 +150,7 @@
   });
   document.addEventListener('faraday:nivel',()=>setTimeout(()=>App.vibrar?.('bien'),500));
 
-  // 6 · Estilos de todo lo anterior.
+  // 5 · Estilos de todo lo anterior.
   document.head.append(Object.assign(document.createElement('style'),{textContent:`
 .recarga{width:min(330px,calc(100% - 32px));padding:26px 22px 22px;border-radius:30px;background:var(--ink);color:var(--paper);box-shadow:0 0 0 1px #ffffff1c,0 30px 70px -20px #000b}
 .recarga-cerrar{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#fffdf7b0}
@@ -228,24 +168,7 @@
 .recarga .ad-done,.recarga .ad-done:hover{width:100%;min-height:52px;margin:0;border-color:var(--yellow);background:var(--yellow);color:var(--ink)}
 .recarga.is-lista .recarga-pila{animation:recarga-lista .5s cubic-bezier(.2,1.6,.4,1)}
 @keyframes recarga-lista{40%{transform:scale(1.09)}}
-.app-aviso{display:grid;grid-template-columns:44px 1fr;gap:12px 14px;align-items:center;text-align:left}
-.app-aviso-icono{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--yellow)}
-.app-aviso-icono svg{width:24px;height:24px}
-.app-aviso h3{margin:0;font:700 17px/1.25 var(--display);letter-spacing:-.02em;text-wrap:balance}
-.app-aviso p{margin:4px 0 0;font-size:13px;line-height:1.45;color:var(--muted)}
-.app-aviso-botones{grid-column:1/-1;display:flex;align-items:center;gap:8px}
-.app-aviso-botones .sum-dark{flex:1}
-.app-aviso-botones .sum-link{min-height:46px;padding:0 16px}
-.app-interruptor{flex:none;width:52px;height:32px;margin-left:auto;padding:3px;border-radius:99px;background:#20263029;transition:background .2s}
-.app-interruptor i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--paper);color:#20263066;box-shadow:0 1px 3px #20263040;transition:transform .2s,color .2s}
-.app-interruptor svg{width:15px;height:15px}
-[aria-checked=true]>.app-interruptor{background:var(--ink)}
-[aria-checked=true]>.app-interruptor i{transform:translateX(20px);background:var(--yellow);color:var(--ink)}
-.app-hora{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 10px 6px 60px;font-size:14px;font-weight:600}
-.app-hora[hidden],.app-nota:empty{display:none}
-.app-hora input{flex:none;width:104px;min-width:0;height:44px;margin:0;padding:0 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--cream);color:var(--ink);font:700 16px var(--font);text-align:center}
-.app-nota{margin:0;padding:0 10px 10px 60px;font-size:12.5px;line-height:1.45;color:var(--muted)}
-@media(prefers-reduced-motion:reduce){.recarga[open],.recarga.is-lista .recarga-pila{animation:none}.recarga-rayo i,.recarga-pila::before,.app-interruptor,.app-interruptor i{transition:none}}
+@media(prefers-reduced-motion:reduce){.recarga[open],.recarga.is-lista .recarga-pila{animation:none}.recarga-rayo i,.recarga-pila::before{transition:none}}
 @media(max-height:600px){.recarga-rayo{height:112px}.recarga-pila{margin-bottom:10px}}
 `}));
 

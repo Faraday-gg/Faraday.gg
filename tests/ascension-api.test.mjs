@@ -11,7 +11,7 @@ import {createApi,PLAYER_COOKIE} from '../lib/api.mjs';
 import {fileStore} from '../lib/stores.mjs';
 import {supabaseAscension} from '../lib/ascension-store.mjs';
 
-const fixture={version:'http-test',categories:Array.from({length:14},(_,index)=>({
+const fixture={version:'http-test',protectedWords:['respuesta comuna'],categories:Array.from({length:14},(_,index)=>({
   id:`prueba-http-${index}`,theme:`tema-${index%7}`,title:`Nombra una respuesta válida de prueba ${index}`,
   description:'Banco cerrado para las comprobaciones de HTTP.',sources:[{title:'Catálogo de prueba',url:'https://example.org/catalogo'}],
   answers:[{name:'Respuesta corriente',aliases:['respuesta común'],points:10},
@@ -71,7 +71,7 @@ try{
     post({action:'empezar',date:day,game:0,round:0,deadline:clock+1e9},{cookie:guestCookie}),
     post({action:'empezar',date:day,game:0,round:0},{cookie:guestCookie})
   ]);
-  assert.equal(left.status,200);assert.equal(right.status,200);assert.equal(left.body.deadline,clock+45000);assert.equal(right.body.deadline,left.body.deadline);
+  assert.equal(left.status,200);assert.equal(right.status,200);assert.equal(left.body.deadline,clock+48000);assert.equal(right.body.deadline,left.body.deadline);
   assert(!('answers' in left.body.current));assert(!('sources' in left.body.current));assert(!JSON.stringify(left.body).includes('Respuesta de cumbre'));
   const invalid=await post({action:'responder',date:day,game:0,round:0,answer:'Texto personal que no pertenece al banco'},{cookie:guestCookie});
   assert.equal(invalid.status,422);assert.equal(invalid.body.deadline,left.body.deadline);assert.equal(invalid.body.results.length,0);
@@ -89,7 +89,7 @@ try{
   const recovered=await post({action:'estado'},{cookie:guestCookie});
   assert.equal(recovered.body.phase,'question');assert.equal(recovered.body.round,1);assert.equal(recovered.body.deadline,active.body.deadline);assert.equal(recovered.body.score,10);
   assert.equal(recovered.cookies.length,0,'La cookie existente se reutiliza al reiniciar');
-  clock=active.body.deadline;
+  clock=active.body.deadline+1501;
   const timeout=await post({action:'responder',date:day,game:0,round:1,answer:'hallazgo secreto'},{cookie:guestCookie});
   assert.equal(timeout.body.results[1].reason,'timeout');assert.equal(timeout.body.results[1].points,0);
 
@@ -203,6 +203,17 @@ try{
       assert.equal(query.get('select'),'game');assert.equal(query.get('order'),'game.desc');assert.equal(query.get('limit'),'1');assert.equal(query.get('player_hash'),`eq.${player}`);
       return Response.json(empty?[]:[{game:3}]);
     }
+    if(operation==='days'){
+      assert.equal(query.get('player_hash'),`eq.${player}`);assert.equal(query.get('select'),'day');assert.equal(query.get('game'),'eq.0');assert.equal(query.get('finished_at'),'not.is.null');
+      const all=['2026-11-17','2026-11-18','2026-11-19'],offset=Number(query.get('offset'));return Response.json(all.slice(offset,offset+2).map(day=>({day})));
+    }
+    if(operation==='answers'){
+      assert.equal(query.get('select'),['player_hash',...Array.from({length:7},(_,i)=>[`c${i}:state->results->${i}->>category`,`a${i}:state->results->${i}->>answer`]).flat()].join(','));
+      assert.equal(query.get('order'),'player_hash');assert.equal(query.get('limit'),'2');
+      assert.equal(query.get('edition'),`eq.${edition}`);assert.equal(query.get('day'),`eq.${day}`);assert.equal(query.get('game'),'eq.0');assert.equal(query.get('finished_at'),'not.is.null');
+      const rows=[{player_hash:player,c0:'frutas',a0:'Pera'},{player_hash:'b'},{player_hash:'c',c6:'aves',a6:'Águila'}];
+      const from=Number(query.get('offset'));return Response.json(rows.slice(from,from+2));
+    }
     assert.equal(operation,'scores');assert.equal(query.get('select'),'score');assert.equal(query.get('edition'),`eq.${edition}`);assert.equal(query.get('day'),`eq.${day}`);
     assert.equal(query.get('game'),'eq.0');assert.equal(query.get('finished_at'),'not.is.null');assert.equal(query.get('order'),'player_hash');assert.equal(query.get('limit'),'2');
     assert.equal(query.has('player_hash'),false,'Consulta toda la edición y no solo al jugador actual');
@@ -215,6 +226,10 @@ try{
   operation='latest';assert.equal(await remote.latest('preview',day,player),3);empty=true;assert.equal(await remote.latest('preview',day,player),-1);empty=false;
   operation='scores';const before=calls.length;assert.deepEqual(await remote.scores('preview',day,edition),[10,30,60,85,100]);
   assert.deepEqual(calls.slice(before).map(entry=>entry.url.searchParams.get('offset')),['0','2','4'],'Pagina hasta completar la clasificación');
+  operation='days';assert.deepEqual(await remote.days('preview',player),['2026-11-17','2026-11-18','2026-11-19']);
+  operation='answers';const [one,,third]=await remote.answers('preview',day,edition);
+  assert.deepEqual(third.answers[6],{category:'aves',answer:'Águila'});
+  assert.equal(one.player,player);assert.deepEqual(one.answers[0],{category:'frutas',answer:'Pera'});assert.equal(one.answers.length,7);assert.deepEqual(one.answers[6],{category:null,answer:null});
 }
 
 // La pantalla (dist/ascension.js) contra el servidor de verdad, con cortes: ya puntuada no promete enviar nada, y si se
@@ -223,7 +238,7 @@ try{
   await stop();await start('pantalla');
   const made=new Map(),events={},net={mode:'on'};let cookie='';
   const wait=()=>new Promise(resolve=>setTimeout(resolve,60));
-  const node=id=>made.get(id)||made.set(id,{id,innerHTML:'',textContent:'',value:'',dataset:{},style:{setProperty(){}},classList:{toggle(){},add(){},remove(){}},
+  const node=id=>made.get(id)||made.set(id,{id,innerHTML:'',textContent:'',value:'',dataset:{},parentNode:{style:{setProperty(){}}},style:{setProperty(){},removeProperty(){}},classList:{toggle(){},add(){},remove(){}},
     addEventListener:(name,run)=>{events[id+':'+name]=run},setAttribute(){},after(){},append(){},focus(){},blur(){},scrollIntoView(){},showModal(){this.open=true},close(){this.open=false},
     querySelector(selector){if(id==='ascension-dialog')return node(selector);const html=node('ascension-content').innerHTML,mark=selector.match(/[a-z0-9-]+(?=(="?[a-z-]+"?)?\]?$)/i)[0];return html.includes(mark)?node(selector):null},
     querySelectorAll:()=>[]}).get(id);
@@ -242,8 +257,8 @@ try{
   const content=node('ascension-content'),alert=node('ascension-alert');
   const click=async action=>{events['ascension-dialog:click']({target:{closest:()=>({hasAttribute:()=>false,dataset:{ascension:action}})}});await wait()};
   events['abrir:click']();await wait();
-  await click('start');assert.match(content.innerHTML,/ascension-form/);
-  node('#ascension-answer').value='respuesta común';
+  await click('start');assert.match(content.innerHTML,/ascension-ask/);
+  node('ascension-answer').value='respuesta común';
   net.mode='off';events['ascension-dialog:submit']({target:{id:'ascension-form'},preventDefault:nothing});await wait();
   assert.match(alert.textContent,/se envía sola al volver/);
   net.mode='on';events['window:online']();await wait();
@@ -252,7 +267,7 @@ try{
   assert.equal(alert.textContent,'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.');
   net.mode='lost';await click('next');
   net.mode='on';await click('next');
-  assert.equal(alert.textContent,'');assert.match(content.innerHTML,/ascension-form/);assert.match(node('ascension-mode').innerHTML,/Pregunta 2\/7/);
+  assert.equal(alert.textContent,'');assert.match(content.innerHTML,/ascension-ask/);assert.match(node('ascension-mode').innerHTML,/2 de 7/);
 }
 
 // La respuesta confirmada sin red se apunta en el teléfono: si iOS cierra la app, al volver a la misma ronda se envía sola,
@@ -264,11 +279,12 @@ try{
   // Una carga de la app: memoria nueva; el teléfono (storage) y la cookie siguen. El reloj de la página es el del servidor.
   async function open(player='jugador-1'){
     const made=new Map(),events={},nothing=()=>{};
-    const node=id=>made.get(id)||made.set(id,{id,innerHTML:'',textContent:'',value:'',dataset:{},style:{setProperty(){}},classList:{toggle(){},add(){},remove(){}},
+    const node=id=>made.get(id)||made.set(id,{id,innerHTML:'',textContent:'',value:'',dataset:{},parentNode:{style:{setProperty(){}}},style:{setProperty(){},removeProperty(){}},classList:{toggle(){},add(){},remove(){}},
       addEventListener:(name,run)=>{events[id+':'+name]=run},setAttribute(){},after(){},append(){},focus(){},blur(){},scrollIntoView(){},showModal(){this.open=true},close(){this.open=false},
       querySelector(selector){if(id==='ascension-dialog')return node(selector);const html=node('ascension-content').innerHTML,mark=selector.match(/[a-z0-9-]+(?=(="?[a-z-]+"?)?\]?$)/i)[0];return html.includes(mark)?node(selector):null},
       querySelectorAll:()=>[]}).get(id);
-    const page={matchMedia:()=>({matches:true}),addEventListener:(name,run)=>{events['window:'+name]=run},setInterval:()=>0,clearInterval:nothing,setTimeout,clearTimeout,AbortController,URL,URLSearchParams,Intl,Event,
+    const page={matchMedia:()=>({matches:true}),addEventListener:(name,run)=>{events['window:'+name]=run},setInterval:run=>{events.tick=run;return 1},clearInterval:nothing,setTimeout,clearTimeout,AbortController,URL,URLSearchParams,Intl,Event,
+      performance:{now:()=>clock},
       location:{search:''},escapeHtml:String,playerReady:Promise.resolve(),afterPaint:()=>Promise.resolve(),Sound:{on:false},Progress:{look:()=>({}),reaction:()=>({}),tally:nothing},
       AscensionFlight:{mount:()=>({setState:nothing,setHeight:nothing,refreshLook:nothing,destroy:nothing})},
       document:{getElementById:node,querySelectorAll:()=>[node('abrir')],addEventListener:(name,run)=>{events['document:'+name]=run},dispatchEvent:nothing,activeElement:null,body:null},
@@ -285,8 +301,8 @@ try{
     vm.runInContext(fs.readFileSync(new URL('../dist/ascension.js',import.meta.url),'utf8'),page);
     const app={content:node('ascension-content'),events,page,
       async click(action){events['ascension-dialog:click']({target:{closest:()=>({hasAttribute:()=>false,dataset:{ascension:action}})}});await wait()},
-      async confirm(text){node('#ascension-answer').value=text;events['ascension-dialog:submit']({target:{id:'ascension-form'},preventDefault:nothing});await wait()},
-      type(){events['ascension-dialog:input']()}};
+      async confirm(text){node('ascension-answer').value=text;events['ascension-dialog:submit']({target:{id:'ascension-form'},preventDefault:nothing});await wait()},
+      type(){events['ascension-dialog:input']({target:node('ascension-answer')})}};
     events['abrir:click']();await wait();await wait();
     return app;
   }
@@ -296,7 +312,7 @@ try{
     net.mode='on';const app=await open();
     if(/data-ascension="next"/.test(app.content.innerHTML))await app.click('next');
     else if(/data-ascension="start"/.test(app.content.innerHTML))await app.click('start');
-    assert.match(app.content.innerHTML,/ascension-form/);net.sent.length=0;net.mode='off';await app.confirm(text);
+    assert.match(app.content.innerHTML,/ascension-ask/);net.sent.length=0;net.mode='off';await app.confirm(text);
     assert.equal(held()?.answer,text,'Queda en el teléfono');return app;
   }
   await lose();clock+=5000;net.mode='on';let app=await open();
@@ -308,7 +324,7 @@ try{
   net.mode='on';app=await open();assert.equal(net.sent.length,1);assert.match(app.content.innerHTML,/ascension-result/);assert.equal(held(),null);
 
   // Lo apuntado de una ronda no vale para la siguiente.
-  await lose();const old=storage.get(HELD);net.mode='on';app=await open();await app.click('next');assert.match(app.content.innerHTML,/ascension-form/);
+  await lose();const old=storage.get(HELD);net.mode='on';app=await open();await app.click('next');assert.match(app.content.innerHTML,/ascension-ask/);
   storage.set(HELD,old);net.sent.length=0;app=await open();assert.equal(net.sent.length,0,'Otra ronda: no se envía');assert.equal(held(),null);
 
   // Fuera de plazo: no se envía, se dice que no llegó y se borra.
@@ -324,6 +340,20 @@ try{
   await lose();net.mode='on';net.sent.length=0;await open('jugador-2');assert.equal(net.sent.length,0,'De otro jugador: no se envía');assert.equal(held(),null);
   app=await lose();vm.runInContext("anonymousPlayer='jugador-3'",app.page);app.events['document:faraday:cuenta']({detail:{account:null}});await wait();
   assert.equal(held(),null,'Al salir de la cuenta se borra');
+  await stop();await start('reloj');cookie='';net.mode='on';net.sent.length=0;
+  app=await open();await app.click('start');
+  await app.confirm('respuesta comuna');
+  const input=app.page.document.getElementById('ascension-answer');
+  assert.equal(input.value,'respuesta común','El servidor ofrece una propuesta');
+  vm.runInContext('Date.now=()=>clock()+3600000',app.page);app.events.tick();await wait();
+  assert.equal(net.sent.length,1,'Adelantar el móvil una hora no cierra la ronda');
+  clock+=48000;app.events.tick();await wait();
+  assert.equal(net.sent[1].final,true);assert.equal(net.sent[1].answer,'respuesta comuna','La sugerencia requiere confirmación');
+  assert.match(app.content.innerHTML,/No puntuó/);
+  await app.click('next');input.value='respuesta común';clock+=50000;
+  app.events['document:visibilitychange']();await wait();
+  assert.equal(net.sent.at(-1).answer,'respuesta común','Al volver del segundo plano se envía antes de consultar el estado');
+  assert.match(app.content.innerHTML,/No puntuó/,'El servidor conserva el texto, pero ya se agotó el margen');
   await stop();fs.rmSync(directory,{recursive:true,force:true});
 }
 

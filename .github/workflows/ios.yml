@@ -56,6 +56,7 @@ jobs:
         run: |
           node tests/app-ios.test.mjs
           node tests/app-pantallas.test.mjs
+          node tests/avisos.test.mjs
 
       - name: Preparar la web y el proyecto
         working-directory: ios-app
@@ -176,11 +177,7 @@ jobs:
       - name: Pruebas de interfaz
         timeout-minutes: 30
         run: |
-          # Con «set -m», el proceso de fondo sí recibe la señal que cierra bien el vídeo.
-          set -m
-          xcrun simctl io "$UDID" recordVideo --codec=h264 --force "$RUNNER_TEMP/salida/recorrido.mp4" > "$RUNNER_TEMP/salida/video.log" 2>&1 &
-          VIDEO=$!
-          set +e
+          # Sin grabar aparte: Xcode ya guarda el vídeo de cada prueba que falla, y dos grabaciones a la vez frenan el iPhone.
           xcodebuild test-without-building \
             -xctestrun "$(ls "$RUNNER_TEMP"/Products/*.xctestrun)" \
             -destination "platform=iOS Simulator,id=$UDID" -destination-timeout 180 \
@@ -189,11 +186,6 @@ jobs:
             -test-timeouts-enabled YES -default-test-execution-time-allowance 480 \
             -retry-tests-on-failure -test-iterations 2 \
             2>&1 | tee "$RUNNER_TEMP/salida/pruebas.log" | xcbeautify --renderer github-actions
-          CODIGO=${PIPESTATUS[0]}
-          kill -INT "$VIDEO"
-          for _ in $(seq 20); do kill -0 "$VIDEO" 2>/dev/null || break; sleep 1; done
-          kill -9 "$VIDEO" 2>/dev/null
-          exit "$CODIGO"
 
       - name: La respuesta ha llegado al servidor
         run: jq -e '[.. | numbers] | length > 0' "$RUNNER_TEMP/respuestas.json"
@@ -205,6 +197,7 @@ jobs:
           set +e
           xcrun xcresulttool export attachments --path "$RUNNER_TEMP/Pruebas.xcresult" --output-path "$RUNNER_TEMP/salida/capturas/pruebas"
           xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/Pruebas.xcresult" | jq -r '"Pruebas: \(.passedTests) bien, \(.failedTests) mal"' >> "$GITHUB_STEP_SUMMARY"
+          xcrun xcresulttool get test-results tests --path "$RUNNER_TEMP/Pruebas.xcresult" > "$RUNNER_TEMP/salida/pruebas.json"
           xcrun simctl spawn "$UDID" log show --last 20m --style compact --predicate 'process == "App" OR process BEGINSWITH "com.apple.WebKit"' > "$RUNNER_TEMP/salida/iphone.log"
           cp ~/Library/Logs/DiagnosticReports/App-*.ips "$RUNNER_TEMP/salida/" 2>/dev/null
           exit 0
@@ -213,14 +206,6 @@ jobs:
         if: always()
         timeout-minutes: 5
         with:
-          name: capturas-registro-y-video
+          name: capturas-y-registro
           path: ${{ runner.temp }}/salida
           retention-days: 7
-      - uses: actions/upload-artifact@v7
-        if: failure()
-        timeout-minutes: 5
-        with:
-          name: resultado-de-xcode
-          path: ${{ runner.temp }}/Pruebas.xcresult
-          retention-days: 3
-          if-no-files-found: ignore

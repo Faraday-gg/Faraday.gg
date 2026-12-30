@@ -65,13 +65,11 @@ listeners.get('click')({target:{closest:()=>({dataset:{openPlus:'daily'}})}});as
   const focus={focus(){page.document.activeElement=this}},input={...focus,value:'',blur(){page.document.activeElement=null}},submit={},seconds={};
   const next={...focus},controls={},status={},skip={...focus},replay={...focus};
   const clock={classList:{toggle(){}},style:{setProperty(){}}};
+  // El campo y el reloj viven fuera del contenido: no se quitan de la página entre preguntas.
+  const clockSlot={innerHTML:'',querySelector:selector=>({'.ascension-clock':clock,'#ascension-seconds':seconds})[selector]||null};
   const content={matches:()=>false,querySelectorAll:slotsFor,
     get innerHTML(){return html},set innerHTML(value){html=value;activeSlot=value.includes('data-plus-slot="ascension"')?slotOf():null},
     querySelector(selector){
-      if(html.includes('id="ascension-answer"')){
-        const question={input,'#ascension-answer':input,'#ascension-submit':submit,'.ascension-clock':clock,'#ascension-seconds':seconds};
-        if(question[selector])return question[selector];
-      }
       if(html.includes('id="ascension-flight-status"')){
         const result={'#ascension-next':next,'.ascension-flight-controls':controls,'#ascension-flight-status':status,
           '[data-ascension="skip-flight"]':skip,'[data-ascension="replay-flight"]':replay};
@@ -85,7 +83,8 @@ listeners.get('click')({target:{closest:()=>({dataset:{openPlus:'daily'}})}});as
   const dialog={open:false,dataset:{},querySelector:()=>({setAttribute(){}}),
     addEventListener(name,fn){dialogHandlers.set(name,fn)},showModal(){this.open=true},
     close(){if(!this.open)return;this.open=false;dialogHandlers.get('close')?.()}};
-  const elements={'ascension-dialog':dialog,'ascension-content':content,'ascension-scene':{},'ascension-alert':{},'ascension-steps':{},'ascension-mode':{}};
+  const elements={'ascension-dialog':dialog,'ascension-content':content,'ascension-scene':{},'ascension-alert':{parentNode:{append(){}}},'ascension-steps':{},'ascension-mode':{},
+    'ascension-dock':{},'ascension-answer':input,'ascension-submit':submit,'ascension-clock-slot':clockSlot,'ascension-metres':{},'ascension-zone':{}};
   let endClimb,reducedMotion=true;
   const climbs=[];
   const animate=options=>{climbs.push(options);return new Promise(resolve=>{endClimb=resolve})};
