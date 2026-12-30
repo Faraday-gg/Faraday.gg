@@ -70,7 +70,7 @@
       [1200,['gira-mundial','Estrella de estadio',{set:{outfit:'trajes/concierto-h',wear:['#d9c8f0','#1d1b2b','#ff3fa4']}}],['diva-neon','Diva de neón',{set:{outfit:'trajes/concierto-m',wear:['#2a1f52','#2a1f52','#ff4fa8']}}]],
       [1500,['levita-bobinas','Levita de bobinas',{set:{outfit:'trajes/levita-h',wear:['#1f3f63','#1f3f63','#2b2430']}}],['dama-relampago','Dama del relámpago',{set:{outfit:'trajes/levita-m',wear:['#5a2b78','#5a2b78','#2b2430']}}]],
       [2000,['jaula-faraday','Jaula de Faraday',{capped:true,set:{outfit:'trajes/jaula-h',wear:['#d98a55','#1c2440','#d98a55']}}],['jaula-aurora','Jaula de la aurora',{capped:true,set:{outfit:'trajes/jaula-m',wear:['#e3a08c','#33204f','#e3a08c']}}]],
-      [pase('t2',2000,{soloPlus:true}),['pregonero','Pregonero de la feria',{capped:true,set:{outfit:'trajes/pregonero',wear:['#e5383b','#16213f','#16213f']}}],['pregonera','Pregonera de la feria',{capped:true,set:{outfit:'trajes/pregonera',wear:['#e5383b','#fff3d9','#16213f']}}]],
+      [pase('t2',2000,{soloPlus:true}),['pregonero','Pregonero de la feria',{capped:true,set:{outfit:'trajes/pregonero',wear:['#e5383b','#16213f','#16213f']}}],['pregonera','Pregonera de la feria',{capped:true,set:{outfit:'trajes/pregonera',wear:['#e5383b','#fff3d9','#22b8a8']}}]],
     ],
     // ==== fin: trajes ====
     // ==== inicio: skins ====
