@@ -39,8 +39,11 @@ assert.equal(solo.push,false);assert.equal(solo.encender,undefined,'En la web no
     const uno=plan(ahora);for(const {cuando} of uno)assert.equal(hora(cuando,MADRID),'20:00');
     for(const {dia,cuando} of uno)assert.equal(hora(cuando,'UTC'),dia<cambio?antes:después,dia);
   }
-  // La hora que no existe (2:30 del 28 de marzo) no rompe nada ni se va a otro día.
-  const raro=plan('2027-03-27T10:00:00+01:00',{min:2*H+30,manual:true}).find(uno=>uno.dia==='2027-03-28');assert.match(hora(raro.cuando,MADRID),/^0?[13]:30$/);
+  // Al adelantar el reloj falta una hora. El calendario nativo debe recibir la hora que sí existe.
+  const raro=plan('2027-03-27T10:00:00+01:00',{min:2*H+30,manual:true}).find(uno=>uno.dia==='2027-03-28');
+  assert.equal(hora(raro.cuando,MADRID),'03:30');assert.equal(raro.min,210);
+  const doble=plan('2027-10-31T02:45:00+02:00',{min:150,manual:true});
+  assert.equal(doble[0].dia,'2027-11-01','La primera de las dos 2:30 ya pasó');
 }
 {
   // Racha: desde 3 días, en el hueco del reto y solo el día que la puede salvar.
@@ -191,5 +194,49 @@ function abrir({ahora='2027-01-13T10:00:00+01:00',permiso='prompt',concede=true,
   // Tocar un aviso abre su sitio.
   const p=abrir({search:'?aviso=liga&x=1'});await vuelta();assert.deepEqual(p.direcciones,['/?x=1']);assert.equal(p.botones['[data-open-league]'].clics,1);
   p.Avisos.ir('ascension');assert.equal(p.botones['[data-open-ascension]'].clics,1);p.Avisos.ir('premio');assert.equal(p.direcciones.at(-1),'cofres');
+}
+{
+  // Si no se pueden cancelar los avisos del iPhone, no se confirma el apagado al jugador.
+  const p=abrir({permiso:'granted'});await p.Avisos.encender(['reto']);await p.Avisos.abrir();
+  const dialog=p.documento.body.puestos[0];p.ctx.Capacitor.Plugins.LocalNotifications.cancel=async()=>{throw Error('sin respuesta')};
+  await dialog.emite('click',clic('[data-todos]'));assert(p.avisos.length);
+  assert.doesNotMatch(dialog.querySelector('[role=status]').textContent,/están apagados/);assert.equal(dialog.querySelector('.avisos-todos').hidden,false);
+  const lleno=abrir({permiso:'granted'});await lleno.Avisos.encender(['reto']);await lleno.Avisos.abrir();
+  lleno.ctx.localStorage.setItem=()=>{throw Error('sin espacio')};
+  const pantalla=lleno.documento.body.puestos[0];await pantalla.emite('click',clic('[data-todos]'));
+  assert.equal(lleno.avisos.length,0,'Aunque no quepa el ajuste, el teléfono cancela lo pendiente');
+  await lleno.emite('app',{activa:true});assert.equal(lleno.avisos.length,0,'Al volver no se recupera el plan cancelado');
+  assert.doesNotMatch(pantalla.querySelector('[role=status]').textContent,/están apagados/);
+}
+{
+  // Otro dispositivo tiene avisos. En este navegador no hay suscripción y no se pide permiso para apagarlos.
+  const document=nodo(),menu=nodo(),storage=new Map([['casi-casi:anonymous-player','ana']]),calls=[],sw=nodo();
+  Object.assign(document,{body:nodo(),createElement:nodo,querySelectorAll:()=>[menu],querySelector:()=>null});
+  let expired=false,enabled=true,web='clave',registered=false;
+  const ctx={document,URLSearchParams,location:{search:''},navigator:{serviceWorker:sw},PushManager:{},Notification:{permission:'default'},AbortSignal,
+    localStorage:{getItem:key=>storage.get(key),removeItem:key=>storage.delete(key)},fetch:async(url,opts)=>{
+      if(!opts.body)return Response.json({web});
+      const data=JSON.parse(opts.body);calls.push(data);
+      if(expired)return Response.json({error:'Entra de nuevo'},{status:401});
+      if(data.action==='tipos')enabled=false;
+      if(data.action==='baja')registered=false;
+      return Response.json({aparato:registered,tipos:{duelo:enabled}});
+    }};
+  ctx.window=ctx;vm.runInNewContext(código,ctx);
+  const login=async()=>{await document.emite('faraday:cuenta',{detail:{account:{}}});await vuelta()};
+  await login();await ctx.Avisos.abrir();
+  const d=document.body.puestos[0];assert.equal(d.querySelector('.avisos-todos').hidden,false);
+  await d.emite('click',clic('[data-todos]'));assert.equal(enabled,false);assert.equal(calls.at(-1).player,'ana');
+  assert.deepEqual(calls.at(-1).tipos,{duelo:false,amistad:false,superado:false});
+  // Puede quedar la cookie del aparato aunque el navegador haya limpiado el almacenamiento local.
+  registered=true;enabled=true;ctx.Notification.permission='denied';await ctx.Avisos.abrir();
+  assert.equal(registered,false,'Permiso revocado');assert.equal(d.querySelector('.avisos-todos').hidden,false);ctx.Notification.permission='default';
+  // El diálogo del sistema puede seguir abierto mientras se cambia de cuenta.
+  let aceptar;ctx.Notification.requestPermission=()=>new Promise(resolve=>{aceptar=resolve});
+  sw.register=async()=>({pushManager:{getSubscription:async()=>({toJSON:()=>({endpoint:'url',keys:{}})})}});ctx.atob=()=>'';ctx.Uint8Array=Uint8Array;
+  const alta=d.emite('click',clic('[data-tipo]',{tipo:'duelo'}));
+  storage.set('casi-casi:anonymous-player','beto');await login();aceptar('granted');await alta;
+  assert(!calls.some(row=>row.action==='alta'),'El permiso anterior no autoriza la cuenta nueva');
+  expired=true;await login();assert.equal(ctx.Avisos.push,false);assert.equal(d.open,false);
 }
 console.log('avisos: plan, horas, frases, viaje, cuentas, permiso, recordatorio antiguo, invitación y pantalla correctos');

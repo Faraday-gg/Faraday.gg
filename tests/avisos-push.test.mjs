@@ -12,7 +12,7 @@ import {createApi} from '../lib/api.mjs';
 import {fileStore,supabaseStore} from '../lib/stores.mjs';
 import {newProfile} from '../lib/social.mjs';
 import {createPush,deviceId,encrypt,pushEndpoint,pushFromEnv,readDevice} from '../lib/push.mjs';
-import {PHRASES,RULES,localTime} from '../lib/avisos.mjs';
+import {createAvisos,PHRASES,RULES,localTime} from '../lib/avisos.mjs';
 
 const SITE='https://faraday.test',b64=data=>Buffer.from(data).toString('base64url'),raw=text=>Buffer.from(text,'base64url'),hash=text=>createHash('sha256').update(text).digest('hex');
 const root=fs.mkdtempSync(path.join(os.tmpdir(),'faraday-push-')),wait=ms=>new Promise(done=>setTimeout(done,ms)),MIN=60000,HOUR=60*MIN,DAY=24*HOUR;
@@ -36,6 +36,7 @@ function decrypt(body,{own,auth}){
 for(const good of ['https://fcm.googleapis.com/fcm/send/abc','https://updates.push.services.mozilla.com/wpush/v2/x','https://web.push.apple.com/Q','https://wns2-par02p.notify.windows.com/w/?token=x'])assert.equal(pushEndpoint(good),good);
 for(const bad of ['http://fcm.googleapis.com/a','https://fcm.googleapis.com.malo.test/a','https://malo.test/fcm.googleapis.com','https://fcm.googleapis.com:8443/a','https://yo:x@fcm.googleapis.com/a','https://notify.windows.com.malo.test/','https://malonotify.windows.com/','https://127.0.0.1/','https://fcm.googleapis.com/'+'a'.repeat(1100),7,null])assert.equal(pushEndpoint(bad),null,String(bad).slice(0,60));
 let serial=0;
+for(const invalid of ['https://api.push.apple.com/','https://api.sandbox.push.apple.com/','https://[::1]/','https://fcm.googleapis.com:444/','https://otro.push.services.mozilla.com/'])assert.equal(pushEndpoint(invalid),null);
 function browser(name='ok'){
   const own=createECDH('prime256v1');own.generateKeys();const auth=randomBytes(16);
   return {own,auth,tipo:'web',destino:`https://fcm.googleapis.com/fcm/send/${name}-${++serial}`,p256dh:b64(own.getPublicKey()),auth64:b64(auth),data(){return {tipo:'web',destino:this.destino,p256dh:this.p256dh,auth:this.auth64}}};
@@ -117,6 +118,35 @@ async function world({push=newPush(),later,friends=[['ana','beto']],patch={}}={}
 async function arrived(){for(let last=-1,quiet=0;quiet<3;){await wait(12);if(inbox.length===last)quiet++;else{quiet=0;last=inbox.length}}return inbox.splice(0)}
 
 try{
+  {
+    const browser1=browser(),calls=[];
+    const push=createPush({vapid,now:()=>now,log:silent,fetch:async(url,init)=>{
+      calls.push(init.redirect);return new Response(null,{status:307,headers:{Location:'https://otro.test/'}});
+    }});
+    assert.deepEqual(await push.send([browser1.data()],{tipo:'amistad',caduca:()=>now+MIN}),['fallo']);
+    assert.deepEqual(calls,['manual']);
+  }
+  {
+    let attempts=0;
+    const w=await world(),store=w.base.avisos,api=createAvisos({store,scope:'publico',now:()=>now,log:silent,
+      push:{ios:true,send:async()=>{attempts++;return ['fallo']}},social:{requests:async()=>{throw Error('sin red')}}});
+    await w.on(w.client('ana'),['duelo','amistad'],phone());
+    for(let i=0;i<10;i++)await api.challenge({from:h('beto'),to:h('ana'),code:'ABC234',name:'Beto'});
+    assert.equal(attempts,3);now+=DAY;
+    await api.challenge({from:h('beto'),to:h('ana'),code:'ABC234',name:'Beto'});assert.equal(attempts,4);now-=DAY;
+    await api.request({to:h('ana')});const queue=[];for await(const page of store.waiting('publico'))queue.push(...page);
+    assert.deepEqual(queue,[h('ana')]);
+  }
+  // Una sesión que caduca en la propia pantalla y una pestaña que conserva la cuenta anterior.
+  {
+    const w=await world(),ana=w.client('ana');await w.on(ana,['duelo']);
+    delete ana.jar.quien;
+    assert.equal((await ana.post('/api/avisos',{action:'estado'})).status,401);
+    assert.equal((await w.base.avisos.devices('publico',h('ana'))).length,0);assert(!ana.jar.faraday_aparato);
+    const beto=w.client('beto');await w.on(beto,['duelo']);
+    assert.equal((await beto.post('/api/avisos',{action:'tipos',player:players.ana,tipos:{duelo:false}})).status,409);
+    assert.equal((await beto.post('/api/avisos',{action:'estado'})).data.tipos.duelo,true);
+  }
   // 1. Un reto llega cifrado y firmado, con el nombre del amigo y nada más.
   {
     const w=await world(),ana=w.client('ana'),beto=w.client('beto');
@@ -128,7 +158,8 @@ try{
     for(const bad of [{aparato:{...browser().data(),destino:'https://malo.test/'},zona:'Europe/Madrid'},{aparato:browser().data(),zona:'Marte/Olimpo'}])assert.equal((await ana.post('/api/avisos',{action:'alta',tipos:['duelo'],...bad})).status,400);
     assert.deepEqual(await w.on(ana,[]),{tipos:{duelo:false,amistad:false,superado:false},aparato:false},'Sin ningún aviso encendido no se guarda el aparato');
     const device=browser();assert.deepEqual(await w.on(ana,['duelo'],device),{tipos:{duelo:true,amistad:false,superado:false},aparato:true});
-    assert.equal(ana.jar.faraday_aparato,deviceId(device));
+    assert.notEqual(ana.jar.faraday_aparato,deviceId(device));
+    assert.equal(hash(ana.jar.faraday_aparato),(await w.base.avisos.devices('publico',h('ana')))[0].vinculo);
     const code=await w.challenge(beto,w.links.anabeto),[got,...more]=await arrived();assert.equal(more.length,0);
     assert.deepEqual(Object.keys(got.body).sort(),['caduca','texto','tipo','titulo','url']);
     assert.equal(got.body.tipo,'duelo');assert.equal(got.body.url,'/?duelo='+code);assert.equal(got.body.caduca,now+5*MIN);
@@ -252,8 +283,11 @@ try{
     ana=w.client('ana');assert.equal((await ana.post('/api/avisos',{action:'estado'})).data.tipos.duelo,true,'Al volver, sus preferencias siguen');
     await w.on(ana,[]);assert.equal(await count('ana'),1);ana.jar.quien='beto';await ana.post('/api/jugador',{});assert.equal(await count('ana'),0,'Ha entrado otra cuenta');
     ana=w.client('ana');await w.on(ana,[]);delete ana.jar.quien;await ana.post('/api/jugador',{});assert.equal(await count('ana'),0,'La sesión se ha acabado');
-    // El mismo navegador apuntado por dos cuentas es solo de la última.
-    const shared=browser();await w.on(w.client('ana'),['duelo'],shared);await w.on(w.client('beto'),['duelo'],shared);assert.deepEqual([await count('ana'),await count('beto')],[0,1]);
+    // Otra instalación no puede reasignarse una suscripción activa. El mismo navegador sí puede salir y volver a entrar.
+    const shared=browser(),one=w.client('ana'),other=w.client('beto');await w.on(one,['duelo'],shared);
+    assert.equal((await other.post('/api/avisos',{action:'alta',aparato:shared.data(),zona:'UTC',tipos:['duelo']})).status,409);
+    assert.deepEqual([await count('ana'),await count('beto')],[1,0]);await one.post('/api/auth/salir');
+    await w.on(other,['duelo'],shared);assert.deepEqual([await count('ana'),await count('beto')],[0,1]);
     for(let i=0;i<RULES.devices+2;i++){now+=1000;await w.on(w.client('ana'),[])}assert.equal(await count('ana'),RULES.devices);
     ana=w.client('ana',{quien:'ana',faraday_jugador:players.ana});await w.on(ana,['duelo']);
     const done=await ana.post('/api/auth/borrar',{confirm:'BORRAR'});assert.equal(done.status,200,JSON.stringify(done.data)+w.logs.join());assert.equal(await count('ana'),0);assert(!ana.jar.faraday_aparato);
@@ -285,13 +319,45 @@ try{
   // 12. Lo que se pide a Supabase.
   {
     const calls=[],answer=[];const {avisos}=supabaseStore({url:'https://base.test',key:'k',fetch:async(url,options={})=>{calls.push([options.method||'GET',decodeURIComponent(String(url)).replace(/^.*\/v1\//,''),options.body&&JSON.parse(options.body)]);return Response.json(answer.shift()??[])}});
-    await avisos.register('publico','p',{id:'i',tipo:'ios',destino:'d',p256dh:null,auth:null,zona:'Europe/Madrid',visto:now},5);
-    assert.equal(calls[0][1],'avisos_aparatos?on_conflict=id');assert.deepEqual(calls[0][2],{id:'i',tipo:'ios',destino:'d',p256dh:null,auth:null,zona:'Europe/Madrid',scope:'publico',player_hash:'p',visto:new Date(now).toISOString()});assert.match(calls[1][1],/offset=5/);
+    const device={id:'i',vinculo:'v',tipo:'ios',destino:'d',p256dh:null,auth:null,zona:'Europe/Madrid',visto:now};
+    answer.push([{id:'i'}]);assert(await avisos.register('publico','p',device,5));
+    assert.equal(calls[0][1],'avisos_aparatos?on_conflict=id&select=id');assert.deepEqual(calls[0][2],{...device,scope:'publico',player_hash:'p',visto:new Date(now).toISOString()});assert.match(calls[1][1],/offset=5/);
+    assert.equal(await avisos.register('publico','q',device,5),false);assert.match(calls.at(-1)[1],/player_hash=eq.q&id=eq.i/);
     answer.push(41);assert.equal(await avisos.reserve({scope:'publico',player:'p',tipo:'duelo',ref:'C',dia:'2026-12-16'},{day:2,week:7,typeDay:1,typeWeek:3}),41);
     const sql=fs.readFileSync(new URL('../supabase/migrations/20261230130000_avisos.sql',import.meta.url),'utf8'),names=[...sql.match(/function public\.aviso_reservar\(([^)]+)\)/)[1].matchAll(/(p_\w+)/g)].map(([one])=>one);
     assert.deepEqual(Object.keys(calls.at(-1)[2]),names,'Los mismos parámetros que la función');
   }
 
+  {
+    const w=await world(),ana=w.client('ana'),store=w.base.avisos;await w.on(ana,['duelo','amistad']);
+    const options={scope:'publico',store,push:newPush(),now:()=>now},event={from:h('beto'),to:h('ana'),code:'ABC234',name:'Beto'};
+    const delayed=createAvisos({...options,store:{...store,async reserve(...args){
+      const id=await store.reserve(...args);await ana.post('/api/avisos',{action:'tipos',tipos:{duelo:false}});return id;
+    }}});
+    assert.equal(await delayed.challenge(event),'no');
+    await ana.post('/api/avisos',{action:'tipos',tipos:{duelo:true}});
+    now+=91*DAY;assert.notEqual(await createAvisos(options).challenge(event),'enviado');now-=91*DAY;
+    assert.equal((await arrived()).length,0);
+    const broken=await world({patch:{avisos:{ready:async()=>{throw Error('detalle privado')}}}});
+    await broken.client('ana').post('/api/avisos',{action:'estado'});assert.doesNotMatch(broken.logs.join(),/detalle privado/);
+  }
+  {
+    // La cola cambia al enviarse: 1.205 filas sin saltos y ninguna lectura de colas fuera de plazo.
+    const ids=Array.from({length:1205},(_,i)=>String(i+1).padStart(64,'0')),calls=[];
+    const {avisos}=supabaseStore({url:'https://base.test',key:'k',fetch:async(url,init)=>{
+      const {pathname,searchParams:q}=new URL(url);
+      if(init.method==='DELETE'||q.get('select')==='scope')return Response.json([]);
+      calls.push(pathname);
+      const after=q.get('player_hash')?.slice(3)||'',rows=ids.filter(id=>id>after).slice(0,+q.get('limit'));
+      return Response.json(rows.map(player_hash=>({player_hash,zona:'Europe/Madrid'})));
+    }});
+    await createAvisos({scope:'publico',store:avisos,push:newPush(),now:()=>now}).tick({budgetMs:0});
+    assert.equal(calls.length,0);
+    for(const type of ['waiting','overtaken']){
+      const all=[];for await(const batch of avisos[type]('publico')){assert(batch.length<=500);all.push(...batch.map(row=>row.player??row))}
+      assert.deepEqual(all,ids);
+    }
+  }
   // 13. Las frases: siete por tipo, sin huecos y sin prometer ni presionar.
   for(const [tipo,all] of Object.entries(PHRASES)){
     assert.equal(all.length,7);assert.equal(new Set(all.map(String)).size,7);

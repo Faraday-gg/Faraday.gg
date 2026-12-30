@@ -23,6 +23,7 @@ create index avisos_preferencias_espera_idx on public.avisos_preferencias (scope
 
 create table public.avisos_aparatos (
   id text primary key check (id ~ '^[a-f0-9]{64}$'),
+  vinculo text unique not null check (vinculo ~ '^[a-f0-9]{64}$'),
   scope text not null,
   player_hash text not null,
   tipo text not null check (tipo in ('web', 'ios')),
@@ -45,12 +46,14 @@ create table public.avisos_enviados (
   player_hash text not null check (player_hash ~ '^[a-f0-9]{64}$'),
   tipo text not null check (tipo in ('duelo', 'amistad', 'superado')),
   ref text check (char_length(ref) <= 40),
+  fallido boolean not null default false,
   dia date not null,
   created_at timestamptz not null default now()
 );
 comment on table public.avisos_enviados is 'Avisos push mandados en los últimos 30 días, para los topes. dia = la fecha en el aparato; ref evita mandar dos veces lo mismo.';
 create index avisos_enviados_jugador_idx on public.avisos_enviados (scope, player_hash, dia);
 create index avisos_enviados_dia_idx on public.avisos_enviados (dia);
+create index avisos_enviados_creacion_idx on public.avisos_enviados (created_at);
 
 -- Apunta un aviso si cabe en los topes y devuelve su número; si no cabe o ya se mandó (p_ref), null. Con cerrojo por jugador: dos
 -- avisos a la vez no se saltan los topes. La semana son los últimos siete días.
@@ -65,10 +68,13 @@ declare
   v_repetido boolean;
 begin
   perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended('avisos:' || p_scope || ':' || p_player, 0));
+  -- Un proveedor caído no gasta cupo de entregas, pero tampoco se reintenta sin límite.
+  if (select count(*) from public.avisos_enviados where scope = p_scope and player_hash = p_player
+       and dia = p_dia and tipo = p_tipo and fallido) >= 3 then return null; end if;
   select count(*) filter (where dia = p_dia), count(*), count(*) filter (where dia = p_dia and tipo = p_tipo),
          count(*) filter (where tipo = p_tipo), coalesce(bool_or(tipo = p_tipo and ref = p_ref), false)
     into v_dia, v_semana, v_tipo_dia, v_tipo_semana, v_repetido
-    from public.avisos_enviados where scope = p_scope and player_hash = p_player and dia > p_dia - 7;
+    from public.avisos_enviados where scope = p_scope and player_hash = p_player and dia > p_dia - 7 and not fallido;
   if v_repetido or v_dia >= p_max_dia or v_semana >= p_max_semana or v_tipo_dia >= p_tipo_dia or v_tipo_semana >= p_tipo_semana then return null; end if;
   insert into public.avisos_enviados (scope, player_hash, tipo, ref, dia) values (p_scope, p_player, p_tipo, p_ref, p_dia) returning id into v_id;
   return v_id;
@@ -78,9 +84,11 @@ alter table public.avisos_preferencias enable row level security;
 alter table public.avisos_aparatos enable row level security;
 alter table public.avisos_enviados enable row level security;
 revoke all on table public.avisos_preferencias, public.avisos_aparatos, public.avisos_enviados from public, anon, authenticated;
+revoke all on sequence public.avisos_enviados_id_seq from public, anon, authenticated;
 grant select, insert, update, delete on table public.avisos_preferencias to service_role;
 grant select, insert, update, delete on table public.avisos_aparatos to service_role;
 grant select, insert, delete on table public.avisos_enviados to service_role;
+grant update (fallido, ref) on table public.avisos_enviados to service_role;
 revoke execute on function public.aviso_reservar(text, text, text, text, date, integer, integer, integer, integer) from public, anon, authenticated;
 grant execute on function public.aviso_reservar(text, text, text, text, date, integer, integer, integer, integer) to service_role;
 
@@ -256,15 +264,20 @@ select cron.schedule(
   'enviar-avisos',
   '*/15 * * * *',
   $$
+  -- La conservación no depende de las claves de envío ni de que quede algún aparato.
+  delete from public.avisos_enviados where created_at < now() - interval '30 days';
+  delete from public.avisos_aparatos where visto < now() - interval '90 days';
   select net.http_post(
     url := 'https://faraday-gg-two.vercel.app/api/avisos-enviar',
     headers := jsonb_build_object(
       'Content-Type', 'application/json',
-      'Authorization', 'Bearer ' || coalesce((select decrypted_secret from vault.decrypted_secrets where name = 'cron_secret'), '')
+      'Authorization', 'Bearer ' || decrypted_secret
     ),
     body := '{}'::jsonb,
     timeout_milliseconds := 150000
   )
-  where exists (select 1 from public.avisos_aparatos where scope = 'publico');
+  from vault.decrypted_secrets
+  where name = 'cron_secret' and nullif(trim(decrypted_secret), '') is not null
+    and exists (select 1 from public.avisos_aparatos where scope = 'publico');
   $$
 );

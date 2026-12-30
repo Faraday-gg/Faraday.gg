@@ -69,7 +69,11 @@
   const entre=(a,b)=>Math.round((utc(b)-utc(a))/864e5);
   function instante(dia,min,zona){
     const quiero=utc(dia,min),desfase=ms=>{const {dia:d,min:m}=partes(ms,zona);return utc(d,m)-Math.floor(ms/6e4)*6e4};
-    return quiero-desfase(quiero-desfase(quiero)); // Dos veces: el primer desfase puede ser el de antes del cambio de hora.
+    // Si se repite una hora, cuenta la primera. Si se salta, se retrasa el aviso lo que dure el salto.
+    const antes=quiero-desfase(quiero-864e5),después=quiero-desfase(quiero+864e5);
+    if(antes===después)return antes;
+    for(const ms of [antes,después])if(ms+desfase(ms)===quiero)return ms;
+    return Math.max(antes,después);
   }
   const reloj=min=>`${Math.floor(min/H)}:${String(min%H).padStart(2,'0')}`,aLas=min=>(Math.floor(min/H)===1?'a la ':'a las ')+reloj(min);
   // Una hora que nadie ha elegido a mano no suena de noche. Quien juega de madrugada es de los tardíos, no de los madrugadores.
@@ -127,7 +131,8 @@
         const fin=tipo==='liga'?partes(cierreLiga(dia),zona):null,día=uno=>['domingo','lunes','martes','miércoles','jueves','viernes','sábado'][semana(uno)];
         const cierre=fin&&(fin.min?`el ${día(fin.dia)} ${aLas(fin.min)}`:`el ${día(sumar(fin.dia,-1))} a medianoche`);
         const [titulo,texto]=FRASES[tipo][cuál].map(una=>una.replace('{n}',racha?.count).replace('{cierre}',cierre));
-        plan.push({id:100+i,tipo,dia,min:suyo,cuando,frase:cuál,titulo,texto});break;
+        const real=partes(cuando,zona);if(real.dia!==dia)continue;
+        plan.push({id:100+i,tipo,dia,min:real.min,cuando,frase:cuál,titulo,texto});break;
       }
     }
     return plan;
@@ -224,7 +229,22 @@
       cambiar(suyo=>{for(const uno of tipos)suyo.tipos[uno]=true;suyo.min=min??horaDe(suyo);suyo.invita.fin=true});await aplicar();return true;
     });
   }
-  const apagar=tipos=>{cambiar(suyo=>{for(const uno of tipos)delete suyo.tipos[uno];suyo.invita.fin=true});return repasar()};
+  async function apagar(tipos){
+    const previos=prefs().tipos;
+    const nuevo=cambiar(suyo=>{for(const uno of tipos)delete suyo.tipos[uno];suyo.invita.fin=true});
+    const leídos=prefs().tipos;
+    if(tipos.some(tipo=>leídos[tipo])){
+      // Al apagar todo con el almacenamiento lleno, retirar también el plan que se leería al volver.
+      if(!encendidos(nuevo)){
+        clearTimeout(espera);
+        await enOrden(async()=>{await quitar((await puestos()).map(({id})=>id));tirar(TELÉFONO);guardar(TELÉFONO,{...nuevo,plan:[]})});
+      }
+      throw Error('No se ha podido guardar el cambio. Libera espacio y vuelve a intentarlo.');
+    }
+    if(await repasar())return true;
+    cambiar(suyo=>{for(const uno of tipos)if(previos[uno])suyo.tipos[uno]=true});
+    throw Error('El iPhone no ha confirmado el cambio. Inténtalo de nuevo.');
+  }
   const ponerHora=min=>{cambiar(suyo=>{suyo.min=min;suyo.manual=true});return repasar()};
   // Al borrar la cuenta (auth.js, por FaradayApp.recordatorio): ni un aviso ni un dato.
   const olvidar=()=>{clearTimeout(espera);soltar();return enOrden(async()=>{tirar(TELÉFONO);tirar(CUENTA);await quitar((await puestos()).map(({id})=>id));return true})};
@@ -234,10 +254,14 @@
   // Qué tipos quiere lo guarda el servidor, para todos los aparatos de la cuenta. Aquí, en «faraday:avisos:push», solo que este está
   // apuntado, de quién, a dónde llegan y en qué zona: si algo cambia, se vuelve a apuntar.
   const AMIGAS=['duelo','amistad','superado'],PUSH='faraday:avisos:push';
-  let amigas={},servidor=null,turno=0;
+  let amigas={},otros=false,servidor=null,turno=0,cuentaActiva=null;
   const quién=()=>{try{return localStorage.getItem('casi-casi:anonymous-player')}catch{return null}};
   async function pedir(action,resto={}){
-    const r=await fetch('/api/avisos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...resto}),signal:AbortSignal.timeout(8000)}),dicho=await r.json().catch(()=>({}));
+    const player=cuentaActiva;
+    if(!player||player!==quién())throw Error('La cuenta ha cambiado. Vuelve a abrir el juego.');
+    const r=await fetch('/api/avisos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,player,...resto}),signal:AbortSignal.timeout(8000)}),dicho=await r.json().catch(()=>({}));
+    if(player!==cuentaActiva||player!==quién())throw Error('La cuenta ha cambiado. Vuelve a abrir el juego.');
+    if(r.status===401){await mirar(false);if(Web)pantalla?.close()}
     if(!r.ok)throw Error(dicho.error||'No se ha podido guardar. Inténtalo de nuevo.');return dicho;
   }
   const suscripción=async()=>(await navigator.serviceWorker.getRegistration('/'))?.pushManager.getSubscription();
@@ -259,10 +283,14 @@
       Promise.resolve(Remoto.register()).catch(error=>fin(mal,error));
     });
   }
-  async function alta(tipos){
-    const aparato=await apuntar(),dicho=await pedir('alta',{aparato,zona:zona(),...(tipos&&{tipos})});
-    amigas=dicho.aparato?dicho.tipos:{};
+  async function alta(tipos,cuenta=cuentaActiva){
+    if(!cuenta||cuenta!==cuentaActiva)return false;
+    const aparato=await apuntar();
+    if(cuenta!==cuentaActiva)return false;
+    const dicho=await pedir('alta',{aparato,zona:zona(),...(tipos&&{tipos})});
+    otros=false;amigas=dicho.aparato?dicho.tipos:{};
     if(dicho.aparato)guardar(PUSH,{de:quién(),destino:aparato.destino,zona:zona(),dia:partes(Date.now(),zona()).dia});else await soltar();
+    return dicho.aparato;
   }
   // Este aparato deja de recibirlos: al salir, al borrar la cuenta, si entra otra o con todo apagado. En el servidor ya se ha borrado
   // con la cookie del aparato; aquí se corta también en el navegador.
@@ -272,32 +300,46 @@
   }
   // El permiso se pide en el mismo toque, antes de esperar a nada: Safari no lo admite después.
   function encenderAmigas(tipos){
+    const cuenta=cuentaActiva;turno++;
     const dado=Web?Notification.requestPermission():Promise.resolve(Remoto.requestPermissions()).then(({receive})=>receive);
-    return Promise.resolve(dado).then(async puede=>{if(puede!=='granted')return false;await alta(tipos);return true});
+    return Promise.resolve(dado).then(puede=>puede==='granted'&&alta(tipos,cuenta));
   }
   async function apagarAmigas(tipos){
-    if(!tipos.some(tipo=>amigas[tipo]))return;
+    if(!Avisos.push||!tipos.some(tipo=>amigas[tipo])&&tipos!==AMIGAS)return;
+    turno++;
     const dicho=await pedir('tipos',{tipos:Object.fromEntries(tipos.map(tipo=>[tipo,false]))});
+    otros=!dicho.aparato&&Object.values(dicho.tipos).some(Boolean);
     if(dicho.aparato)amigas=dicho.tipos;else await soltar();
   }
   // Al saber quién juega: si aquí puede haber avisos de amigos y si este aparato está apuntado a su nombre.
   async function mirar(conCuenta){
     const mío=++turno,suyo=leer(PUSH);if(!Web&&!Remoto)return;
-    if(suyo&&(!conCuenta||suyo.de!==quién()))await soltar();
+    cuentaActiva=conCuenta?quién():null;otros=false;
+    if(!conCuenta||suyo&&suyo.de!==cuentaActiva){amigas={};if(suyo)await soltar()}
     if(conCuenta&&!servidor)try{const r=await fetch('/api/avisos',{signal:AbortSignal.timeout(8000)});if(r.ok)servidor=await r.json()}catch{}
     if(mío!==turno)return;
     Avisos.push=!!conCuenta&&!!(Web?servidor?.web:servidor?.ios);enMenú();
     const apuntado=leer(PUSH);
-    if(Avisos.push&&apuntado)try{
-      if(await permiso()!=='granted'){await pedir('baja');await soltar()}
-      else{
-        const vale=apuntado.zona===zona()&&entre(apuntado.dia,partes(Date.now(),zona()).dia)<7&&(!Web||(await suscripción())?.endpoint===apuntado.destino);
-        if(vale){const dicho=await pedir('estado');if(mío!==turno)return;if(dicho.aparato)amigas=dicho.tipos;else await soltar()}else await alta();
-      }
+    if(Avisos.push&&(apuntado||pantalla?.open))try{
+      await actualizar(mío,apuntado);
     }catch{} // Sin red: se mira en la próxima visita.
     if(pantalla?.open)pintar();
   }
-  document.addEventListener('faraday:cuenta',({detail})=>{mirar(!!detail.account).catch(()=>{})});
+  async function actualizar(mío,apuntado){
+    const permitido=await permiso()==='granted';if(mío!==turno)return;
+    let dicho=await pedir(apuntado&&!permitido?'baja':'estado');if(mío!==turno)return;
+    if(!permitido&&dicho.aparato){dicho=await pedir('baja');if(mío!==turno)return}
+    otros=!dicho.aparato&&Object.values(dicho.tipos).some(Boolean);
+    if(!dicho.aparato){if(apuntado)await soltar();else amigas={};return}
+    amigas=dicho.tipos;
+    if(!permitido||!apuntado)return;
+    const sub=Web&&await suscripción(),clave=sub?.options?.applicationServerKey;
+    const vale=apuntado.zona===zona()&&entre(apuntado.dia,partes(Date.now(),zona()).dia)<7&&(!Web||sub?.endpoint===apuntado.destino&&(!clave||String(new Uint8Array(clave))===String(enBytes(servidor.web))));
+    if(!vale&&mío===turno)await alta();
+  }
+  // community.js guarda el nuevo jugador justo después de emitir el evento.
+  document.addEventListener('faraday:cuenta',({detail})=>{Promise.resolve().then(()=>mirar(!!detail.account)).catch(()=>{})});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cuentaActiva&&cuentaActiva===quién())mirar(true).catch(()=>{})});
   // community.js puede haberlo sabido antes de cargarse esto. Con syncTries no ha contestado aún: no se toca nada.
   if(typeof playerReady!=='undefined')playerReady.then(()=>{if(!turno&&!syncTries)return mirar(!!currentAccount)}).catch(()=>{});
   if(!Web){enOrden(migrar);repasar()}
@@ -339,7 +381,12 @@ ${Web?'':míos}<div class="avisos-amigos" hidden><h3>Amigos y duelos</h3><div cl
       if(target===pantalla||target.closest('[data-cerrar]'))return pantalla.close();
       if(target.closest('[data-ajustes]'))return App.abrirWeb('app-settings:');
       if(target.closest('[data-todos]')){
-        try{if(!Web)await apagar(MÍOS.map(([tipo])=>tipo));await apagarAmigas(AMIGAS)}catch(error){await pintar();avisar(error);return}
+        if(pantalla.inert)return;
+        pantalla.inert=true;
+        const resultados=await Promise.allSettled([Web||apagar(MÍOS.map(([tipo])=>tipo)),apagarAmigas(AMIGAS)]);
+        pantalla.inert=false;
+        const fallo=resultados.find(uno=>uno.status==='rejected');
+        if(fallo){await pintar();avisar(fallo.reason);return}
         await pintar();decir('Todos los avisos están apagados.');pantalla.querySelector('h2').focus({preventScroll:true});return;
       }
       const tipo=target.closest('[data-tipo]')?.dataset.tipo;if(!tipo||pantalla.inert)return;
@@ -368,15 +415,19 @@ ${Web?'':míos}<div class="avisos-amigos" hidden><h3>Amigos y duelos</h3><div cl
   }
   async function pintar(){
     const puede=await permiso(),suyo=prefs(),ver=busca=>pantalla.querySelector(busca),mío=encendidos(suyo),alguna=puede==='granted'&&AMIGAS.some(tipo=>amigas[tipo]),alguno=mío||alguna;
-    ver('.avisos-negado').hidden=puede!=='denied';ver('.avisos-amigos').hidden=Avisos.push===false;ver('.avisos-todos').hidden=!alguno;
+    ver('.avisos-negado').hidden=puede!=='denied';ver('.avisos-amigos').hidden=Avisos.push===false;ver('.avisos-todos').hidden=!alguno&&!otros;
     for(const uno of pantalla.querySelectorAll('[data-tipo]'))uno.setAttribute('aria-checked',AMIGAS.includes(uno.dataset.tipo)?alguna&&!!amigas[uno.dataset.tipo]:!!suyo.tipos[uno.dataset.tipo]);
     ver('.avisos-proximo').textContent=puede==='denied'?'Ahora no puede sonar ninguno.':!alguno?'Todos apagados. Enciende solo los que quieras.':!mío?'Encendidos. Suenan cuando pasa algo.':suyo.plan.length?`El próximo, ${cuándo(suyo.plan[0])}, si no has jugado.`:'Encendidos. Ahora no hay ninguno pendiente.';
+    if(otros)ver('.avisos-proximo').textContent=(mío?ver('.avisos-proximo').textContent+' ':'')+'Hay avisos de amigos activos en tu cuenta. «Apagar todos» los quita en todos los aparatos.';
     if(Web)return;
     const min=horaDe(suyo),hora=ver('input'),conHora=suyo.tipos.reto||suyo.tipos.racha;
     ver('.avisos-hora').hidden=!conHora;ver('.avisos-hora small').textContent=suyo.manual?'La has elegido tú':cuenta().horas.length>2?'Cuando sueles jugar':'Cámbiala cuando quieras';
     if(document.activeElement!==hora)hora.value=reloj(min).padStart(5,'0');
   }
-  async function abrir(){montar();await pintar().catch(()=>{});if(!pantalla.open)pantalla.showModal();pantalla.scrollTop=0}
+  async function abrir(){
+    montar();await pintar().catch(()=>{});if(!pantalla.open)pantalla.showModal();pantalla.scrollTop=0;
+    if(Avisos.push&&cuentaActiva)try{await actualizar(++turno,leer(PUSH));await pintar()}catch(error){if(pantalla.open)pantalla.querySelector('.avisos-proximo').textContent=error.message}
+  }
   // En la web, la puerta está solo mientras pueda haber avisos de amigos.
   let puerta=null;
   function enMenú(){

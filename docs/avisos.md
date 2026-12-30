@@ -2,7 +2,7 @@
 
 Tres avisos que provoca otra persona: **te retan a un duelo**, **te piden amistad** y **un amigo te ha superado**. Los del propio jugador (reto del día, racha, liga…) no pasan por aquí: los programa el iPhone (`dist/avisos.js`).
 
-**Hoy están apagados.** Faltan las claves, la migración y cargar `avisos.js` en la web. Mientras falte algo, el juego funciona igual y nadie ve la opción.
+**Hoy están apagados.** La web ya carga `avisos.js`. Faltan las claves y la migración. Mientras falte algo, el juego funciona igual y nadie ve la opción de amigos y duelos.
 
 ## Cómo funcionan
 
@@ -17,7 +17,8 @@ Tres avisos que provoca otra persona: **te retan a un duelo**, **te piden amista
 - Todo viene apagado y hace falta cuenta. Los tipos se guardan por cuenta y los aparatos (cinco como mucho), uno a uno.
 - No hay avisos entre jugadores bloqueados ni para o por quien está sancionado. Quien esconde su actividad no sale en el resumen.
 - En el aviso solo va el nombre público de un amigo. En las solicitudes, ni eso. Nunca mensajes, edad ni pagos.
-- Un aparato se borra al apagarlo todo, salir, cambiar de cuenta, borrar la cuenta, si su servicio dice que ya no existe (404 o 410) o tras 90 días sin abrir el juego. Los apuntes de los envíos (tipo y día, sin texto) duran 30 días.
+- Un aparato se borra al apagarlo todo, salir, cambiar de cuenta, borrar la cuenta, si su servicio dice que ya no existe (404 o 410) o tras 90 días sin renovar el registro. Al volver al juego se renueva si han pasado siete días o ha cambiado la zona o la suscripción.
+- La cookie aleatoria identifica la instalación. Para cambiar de titular se da de baja antes el aparato. Los apuntes de los intentos duran 30 días. Tras tres fallos del proveedor para un tipo y jugador en el mismo día, se deja de intentar ese día.
 - Los retos del lobby no mandan aviso: el rival está delante.
 
 | Archivo | Qué hace |
@@ -32,7 +33,7 @@ El servidor responde antes de que acabe el envío. En Vercel lo mantiene vivo `w
 
 ## Encender los de la web
 
-1. **Aplicar la migración** `20261230130000_avisos` en el editor SQL de Supabase. No borra nada. Necesita el secreto `cron_secret` en Vault, igual al `CRON_SECRET` de Vercel; si no está: `select vault.create_secret('<valor>', 'cron_secret');`.
+1. **Aplicar la migración** `20261230130000_avisos` en el editor SQL de Supabase. No borra nada al aplicarla. La migración funciona sin secreto. Para que el reloj llame a Vercel, guardar en Vault el mismo `CRON_SECRET` de Vercel con `select vault.create_secret('<valor>', 'cron_secret');` si aún no existe.
 2. **Crear las claves** en tu ordenador, una sola vez. Salen por pantalla y van directas a Vercel, nunca al repositorio ni a un chat:
 
    ```bash
@@ -48,8 +49,7 @@ El servidor responde antes de que acabe el envío. En Vercel lo mantiene vivo `w
    | `PUSH_VAPID_SUBJECT` | `mailto:` con un correo de contacto del proyecto. Lo ven Google, Mozilla, Microsoft y Apple si hay un problema |
    | `CRON_SECRET` | El que ya usa la generación diaria |
 
-4. **Cargar la pantalla** en `dist/index.html`: `<link rel="stylesheet" href="avisos.css">` con las demás hojas y `<script src="avisos.js" defer></script>` al final, después de `community.js`.
-5. **Volver a desplegar** y comprobar que `GET /api/avisos` devuelve la clave pública en `web`.
+4. **Volver a desplegar** y comprobar que `GET /api/avisos` devuelve la clave pública en `web`.
 
 Si se cambian las claves, cada navegador se vuelve a apuntar solo la próxima vez que abra el juego. Hasta entonces no recibe nada.
 
@@ -96,4 +96,4 @@ Hace falta la cuenta de Apple Developer.
 - El reloj: `select * from cron.job_run_details order by start_time desc limit 10;` y `select * from net._http_response order by created desc limit 10;`.
 - Los fallos salen en los registros de Vercel con el servicio y su código, nunca con la dirección del aparato. `400 BadDeviceToken` de Apple casi siempre es `APNS_SANDBOX` mal puesta, y un `403`, la clave o sus identificadores.
 
-Para apagarlos del todo: quitar las variables, volver a desplegar y `select cron.unschedule('enviar-avisos');`.
+Para apagarlos, quitar las variables de push y volver a desplegar. Mantener la tarea del reloj para que se sigan borrando los datos caducados aunque falten las claves.
