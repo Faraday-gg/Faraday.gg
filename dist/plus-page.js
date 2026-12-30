@@ -60,7 +60,7 @@
     const items=[
       ['duels','Duelos sin tope',`Gratis tienes ${duels} al día. Con Plus, todos los que quieras, también clasificatorias.`],
       ['ads','Sin anuncios','Partidas extra en retos, Traza, Ascensión y Archivo Vivo al momento.'],
-      ['pass','Pista Plus del pase','Piezas y faradios extra cada temporada. Abajo ves cuáles son.'],
+      ['pass','Pista Plus del pase','Más piezas para tu avatar cada temporada. Abajo ves cuáles son.'],
       ['star','Piezas y misiones Plus','La sudadera de suscriptor para tu avatar, más misiones e hitos.']
     ];
     return `<ul class="plus-page-benefits" aria-label="Qué incluye Plus">${items.map(([name,title,text])=>

@@ -46,7 +46,7 @@ En este orden:
 7. **Aviso de renovación del plan anual**, en Stripe › Settings › Billing › Automatic: poner «Upcoming renewal events» en **30 días** antes de la primera venta (un cambio posterior vale desde el siguiente periodo) y dejar apagado «Send emails about upcoming renewals». El correo lo mandamos nosotros, porque la documentación de Stripe no dice que el suyo explique qué pasa si no se cancela.
 8. Comprobar y hacer una compra de verdad: ver Plus en el juego, recibir el correo de confirmación, darse de baja y devolverla desde Stripe.
 
-**Falta antes de cobrar:** decidir qué se hace con los faradios de Plus. **El código no lo comprueba: no pongas las variables hasta tenerlo.**
+**Antes de cobrar:** tiene que estar publicado el cambio que quita los faradios de la pista Plus (decidido el 30-12-2026; va con la temporada 2), porque los términos ya lo dicen. **El código no lo comprueba: no pongas las variables hasta entonces.**
 
 ## Desistir y devolver
 

@@ -52,7 +52,7 @@ En la app no se nombra Stripe ni se dice cómo pagar en la web. `scripts/ios/tex
 | 70 (app) | «La aplicación es gratuita y no incluye compras.» | «Jugar es gratis. Faraday Plus es una suscripción opcional, mensual o anual, que quita las esperas y el tope diario de duelos. Antes de pagar verás el precio y cada cuánto se cobra. El pago lo cobra Apple en tu cuenta de Apple al confirmar la compra. Se renueva sola por el mismo periodo, salvo que la canceles al menos 24 horas antes de que acabe, en los ajustes de tu iPhone (tu nombre › Suscripciones). Si la cancelas, conservas Plus hasta el final del periodo pagado. Las devoluciones las tramita Apple en reportaproblem.apple.com. Borrar tu cuenta de Faraday no cancela la suscripción: cancélala antes en tu iPhone.» |
 | 73 (web) | «Si borras tu cuenta, se cancela en ese momento. Plus no se vende en la aplicación para iPhone.» | «Si borras tu cuenta, se cancela en ese momento. Si contrataste Plus en la aplicación para iPhone, lo cobra Apple: se cancela en los ajustes del iPhone, y borrar tu cuenta no la cancela.» |
 
-La línea 65 («No se compran con dinero», sobre faradios y objetos) sigue valiendo: no se venden sueltos, y la pista Plus da premios fijos que se ven antes de pagar ([decisión 0163](decisiones/0163-premios-de-plus-a-la-vista.md)).
+La línea 65 («No se compran con dinero», sobre faradios y objetos) sigue valiendo: la pista Plus da piezas y puntos del pase, no faradios, y son premios fijos que se ven antes de pagar ([decisión 0163](decisiones/0163-premios-de-plus-a-la-vista.md)).
 
 **`privacidad.html`**
 
