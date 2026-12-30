@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {CLIENTE,MAXIMO,ejecutar,leerP8} from '../scripts/apple/clave-web.mjs';
+import {CLIENTE,MAXIMO,ejecutar,leerP8,portapapelesDelSistema} from '../scripts/apple/clave-web.mjs';
 
 const carpeta=fs.mkdtempSync(path.join(os.tmpdir(),'faraday-clave-apple-')),AHORA=Date.UTC(2030,0,10,12),DIA=86400000;
 const raiz=path.join(carpeta,'proyecto'),fuera=path.join(carpeta,'documentos'),descargas=path.join(carpeta,'descargas');
@@ -52,6 +52,11 @@ try{
   r=await correr([p8],['EQUIPO0001','',Error('Ctrl+C')]);assert(r.error);assert.equal(r.papel.texto,'','También se vacía si se cancela');
   r=await correr([p8],['EQUIPO0001','',''],{papel:{vaciar(){}}});assert.match(r.salida,/No he podido vaciar/);secretos(r.salida,r.copias[0]);
   r=await correr([p8],['EQUIPO0001',''],{papel:{copiar(t){throw Error('fallo con '+t)}}});assert.match(r.error.message,/No he podido copiar/);assert(!r.salida.includes('eyJ'),'El fallo tampoco la enseña');
+
+  // En Windows la clave entra por la entrada estándar, nunca como argumento, y va marcada fuera del historial y de la nube.
+  const órdenes=[],windows=portapapelesDelSistema('win32',(orden,args,entrada)=>{órdenes.push({orden,args,entrada});return ''});windows.copiar(jwt);windows.leer();windows.vaciar();
+  assert.equal(órdenes.length,3);assert.equal(órdenes[0].entrada,jwt);assert(!JSON.stringify(órdenes.map(o=>[o.orden,o.args])).includes(jwt));
+  for(const marca of ['ExcludeClipboardContentFromMonitorProcessing','CanIncludeInClipboardHistory','CanUploadToCloudClipboard'])assert(órdenes[0].args.at(-1).includes(`'${marca}'`),marca);
 
   // ---------- Los identificadores
   r=await correr([guardar(fuera,'AuthKey_CLAVE00002 (1).p8')],['EQUIPO0001','','']);assert.match(r.salida,/CLAVE00002/);

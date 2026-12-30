@@ -13,10 +13,23 @@ import {opciones} from './preparar-web.mjs';
 
 const HUECO=/<span class="legal-pending">\[[^\]<]*\]<\/span>/g,leer=archivo=>fs.readFileSync(archivo,'utf8').replace(/\r\n/g,'\n');
 const páginas=carpeta=>fs.readdirSync(carpeta).filter(uno=>uno.endsWith('.html')).sort();
-// ¿Es «publicada» la página «nuestra» con sus huecos rellenos (o sin rellenar todavía)? Un dato no puede llevar etiquetas.
+// ¿Es «publicada» la página «nuestra» con sus huecos rellenos (o sin rellenar todavía)? Un dato no puede llevar etiquetas ni pasar de
+// 200 caracteres. Sin expresión regular: con varios huecos seguidos, un texto hecho a propósito la dejaría pensando sin fin. Aquí se
+// lleva la lista de sitios donde puede acabar cada trozo y cada letra se mira una vez por hueco.
+const LARGO=200;
 export function coincide(nuestra,publicada){
-  const fijos=nuestra.split(HUECO),huecos=nuestra.match(HUECO)||[],literal=texto=>texto.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-  return new RegExp('^'+fijos.map((fijo,i)=>literal(fijo)+(i<huecos.length?`(?:${literal(huecos[i])}|[^<>]+)`:'')).join('')+'$').test(publicada);
+  const fijos=nuestra.split(HUECO),huecos=nuestra.match(HUECO)||[];let sitios=publicada.startsWith(fijos[0])?[fijos[0].length]:[];
+  huecos.forEach((hueco,i)=>{
+    const fines=new Set();let puesto=0,etiqueta=-1;
+    for(const p of sitios){
+      if(publicada.startsWith(hueco,p))fines.add(p+hueco.length);
+      if(etiqueta<p)for(etiqueta=p;etiqueta<publicada.length&&!'<>'.includes(publicada[etiqueta]);)etiqueta++;
+      const tope=Math.min(p+LARGO,etiqueta);for(let fin=Math.max(p,puesto)+1;fin<=tope;fin++)fines.add(fin);
+      puesto=Math.max(puesto,tope);
+    }
+    sitios=[...fines].filter(fin=>publicada.startsWith(fijos[i+1],fin)).map(fin=>fin+fijos[i+1].length).sort((a,b)=>a-b);
+  });
+  return sitios.includes(publicada.length);
 }
 // Mira todas antes de copiar ninguna. Devuelve las copiadas.
 export function traer({publicadas,legal}){

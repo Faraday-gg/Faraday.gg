@@ -92,6 +92,13 @@ try{
     for(const uno of nombresLegales)assert.equal(fs.readFileSync(path.join(nuestras,uno),'utf8'),origen('legal/'+uno),'Si una no vale, no se copia ninguna');
   }
   fs.rmSync(path.join(publicadas,'ayuda.html'));assert.throws(()=>traer({publicadas,legal:nuestras}),/ayuda\.html/);assert.ok(coincide('a.b','a.b')&&!coincide('a.b','axb'));
+  // Un dato: entre 1 y 200 caracteres y sin etiquetas. Ni una página enorme ni muchos huecos seguidos lo dejan colgado.
+  const dato=(texto,página=`<p>${DATO}</p>`)=>coincide(página,página.replace(DATO,()=>texto));
+  assert.ok(dato('a')&&dato('a'.repeat(200))&&dato(DATO));for(const mal of ['','a'.repeat(201),'a<b','a>b',DATO+'a'])assert.ok(!dato(mal),mal.slice(0,20));
+  assert.ok(coincide(DATO+', '+DATO+'.','Calle, 1, Ciudad.')&&!coincide(DATO+', '+DATO+'.','Calle 1.'));assert.ok(coincide(DATO+DATO,'ab')&&coincide(DATO+DATO,'a'+DATO)&&!coincide(DATO+DATO,'a'));
+  const inicio=Date.now(),seguidos=Array(20).fill(DATO).join(' ');
+  assert.ok(!coincide(seguidos+'.','a '.repeat(500000)));assert.ok(!coincide(seguidos+'.','a '.repeat(1000)+'<'));assert.ok(!coincide(origen('legal/privacidad.html'),origen('legal/privacidad.html').replace(RELLENO,'a '.repeat(50000))));
+  assert.ok(Date.now()-inicio<10000,'Un texto adverso no cuelga la comprobación');
 
   // ---------- FARADAY_API ----------
   const local=await hacer('local',{api:servidorDeLaApi('http://localhost:4173/')}),suyos=todos(local.destino);assert.deepEqual(suyos,viajan);

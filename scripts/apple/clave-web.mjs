@@ -60,13 +60,18 @@ export function recordatorio(caduca,ahora=Date.now()){
 }
 
 // ---------- El portapapeles del sistema. La clave entra por la entrada estándar: como argumento la vería cualquier programa.
-export function portapapelesDelSistema(){
-  const lanza=(orden,args,input='',salida='pipe')=>{const r=spawnSync(orden,args,{input,encoding:'utf8',windowsHide:true,timeout:15000,stdio:['pipe',salida,'ignore']});if(r.error||r.status!==0)throw Error('portapapeles');return r.stdout||''};
-  if(process.platform==='win32'){
-    const sistema=path.join(process.env.SystemRoot||'C:\\Windows','System32'),ps=orden=>lanza(path.join(sistema,'WindowsPowerShell','v1.0','powershell.exe'),['-NoProfile','-NonInteractive','-STA','-Command','Add-Type -AssemblyName System.Windows.Forms;'+orden]);
-    return{copiar:texto=>lanza(path.join(sistema,'clip.exe'),[],texto),leer:()=>ps('[Console]::Out.Write([Windows.Forms.Clipboard]::GetText())'),vaciar:()=>ps('[Windows.Forms.Clipboard]::Clear()')};
+// En Windows va marcada para que no entre en el historial (Windows + V) ni se mande a otros aparatos:
+// https://learn.microsoft.com/windows/win32/dataxchg/clipboard-formats#cloud-clipboard-and-clipboard-history-formats
+const COPIAR=`$d=New-Object Windows.Forms.DataObject;$d.SetText([Console]::In.ReadToEnd());
+foreach($f in 'ExcludeClipboardContentFromMonitorProcessing','CanIncludeInClipboardHistory','CanUploadToCloudClipboard'){$d.SetData($f,(New-Object IO.MemoryStream(,[byte[]](0,0,0,0))))}
+[Windows.Forms.Clipboard]::SetDataObject($d,$true,10,100)`;
+const lanzar=(orden,args,input='',salida='pipe')=>{const r=spawnSync(orden,args,{input,encoding:'utf8',windowsHide:true,timeout:15000,stdio:['pipe',salida,'ignore']});if(r.error||r.status!==0)throw Error('portapapeles');return r.stdout||''};
+export function portapapelesDelSistema(plataforma=process.platform,lanza=lanzar){
+  if(plataforma==='win32'){
+    const ps=(orden,texto)=>lanza(path.join(process.env.SystemRoot||'C:\\Windows','System32','WindowsPowerShell','v1.0','powershell.exe'),['-NoProfile','-NonInteractive','-STA','-Command',"$ErrorActionPreference='Stop';Add-Type -AssemblyName System.Windows.Forms;"+orden],texto);
+    return{copiar:texto=>ps(COPIAR,texto),leer:()=>ps('[Console]::Out.Write([Windows.Forms.Clipboard]::GetText())'),vaciar:()=>ps('[Windows.Forms.Clipboard]::Clear()')};
   }
-  if(process.platform==='darwin')return{copiar:texto=>lanza('pbcopy',[],texto),leer:()=>lanza('pbpaste',[]),vaciar:()=>lanza('pbcopy',[])};
+  if(plataforma==='darwin')return{copiar:texto=>lanza('pbcopy',[],texto),leer:()=>lanza('pbpaste',[]),vaciar:()=>lanza('pbcopy',[])};
   // xclip se queda vivo guardando el texto: si heredara la salida, no terminaríamos nunca.
   const xclip=texto=>lanza('xclip',['-selection','clipboard','-in'],texto,'ignore');
   return{copiar:xclip,leer:()=>lanza('xclip',['-selection','clipboard','-out']),vaciar:()=>xclip('')};
@@ -97,7 +102,7 @@ export async function ejecutar(args,{preguntar,escribir=console.log,portapapeles
   const {jwt,caduca}=firmar({clave,kid,equipo,ahora:ahora()});
 
   escribir('\nLa clave está lista. Usa la .p8 de «Iniciar sesión con Apple»: la de App Store Connect se llama igual, pero aquí no sirve.');
-  if(process.platform==='win32')escribir('\nAntes de copiarla: Windows puede guardar lo que copias en su historial (teclas Windows + V).\nPara evitarlo, apágalo ahora en Configuración > Sistema > Portapapeles > Historial del portapapeles.\nSi prefieres no tocarlo, al terminar pulsa Windows + V y borra esa entrada.');
+  if(process.platform==='win32')escribir('\nAl copiarla le pido a Windows que no la guarde en el historial (teclas Windows + V) ni la mande a tus otros aparatos.\nSi usas otro programa que guarda lo que copias, ciérralo antes.');
   await preguntar('\nPulsa Intro para copiar la clave. ');
   try{portapapeles.copiar(jwt)}catch{parar('No he podido copiar la clave al portapapeles. No se ha guardado en ningún sitio.'+(process.platform==='linux'?' Instala xclip y repite.':' Vuelve a intentarlo.'))}
   let limpio=false;
@@ -113,7 +118,7 @@ export async function ejecutar(args,{preguntar,escribir=console.log,portapapeles
     try{if(portapapeles.leer().trim()===jwt){portapapeles.vaciar();limpio=portapapeles.leer().trim()!==jwt;if(limpio)escribir('\nPortapapeles vacío.')}else{limpio=true;escribir('\nEn el portapapeles ya había otra cosa y no lo he tocado.')}}catch{}
     if(!limpio)escribir('\nNo he podido vaciar el portapapeles: copia cualquier otra cosa para que la clave desaparezca.');
   }
-  if(process.platform==='win32')escribir('Si tienes encendido el historial, pulsa Windows + V y borra la entrada.');
+  if(process.platform==='win32')escribir('Por si acaso, pulsa Windows + V: si la clave aparece en el historial, bórrala de ahí.');
 }
 
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
