@@ -186,6 +186,7 @@
     document.dispatchEvent(new Event('faraday:played'));
     if(token!==view)return;
     held=false;notice();edition=result;countStats();
+    if(!result.current)fresh=finalId(); // Acaba de cerrarse la partida: su resumen será el final (momentos.js).
     renderResult(result.results.findLastIndex(item=>item.id===asked.id),{animate:true});
     const saved=result.results.findLast(item=>item.id===asked.id),near=.5*10**-(asked.precision??4)+1e-9;
     if(!saved.blank&&(blank||saved.guess.some((value,i)=>Math.abs(value-draft[i])>near)))
@@ -289,6 +290,8 @@
 
   // Estadísticas del perfil (stats.js): las partidas de un día comparten lista, así que la clave es la fecha.
   function countStats(){if(Array.isArray(edition?.results))window.Progress?.tally?.('traza',String(edition.date),edition.results.map(result=>result.score),edition.rounds)}
+  let fresh='';
+  const finalId=()=>`${edition.date}:${edition.game}`;
   function summary(){
     countStats();
     const daily=edition.results.slice(0,edition.rounds),extra=edition.results.slice(edition.rounds);
@@ -319,6 +322,11 @@
       <div class="trends-actions"><button class="game-secondary" data-close-trends type="button">Cerrar partida</button></div>
     </section>`);
     if(reward&&window.Progress?.linked?.()&&!lost())collectPrize();
+    // El final, una vez por partida: al pintar el resumen recién acabada, no al reabrirlo ni al volver de repasar un trazo.
+    if(fresh===finalId()){
+      fresh='';const puntos=extra.length?extraTotal:total;
+      document.dispatchEvent(new CustomEvent('faraday:final',{detail:{modo:'trends',id:finalId(),puntos,bueno:puntos>=800*edition.rounds}}));
+    }
   }
 
   async function collectPrize(){

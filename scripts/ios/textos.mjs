@@ -72,9 +72,12 @@ const CÓDIGO=/adsbygoogle|googlesyndication|doubleclick\.net|js\.stripe\.com|ch
 
 // Excepciones, con su porqué: [archivo, texto que las reconoce, motivo, lo que tiene que seguir en ese archivo]. Lo último es la
 // guarda que impide que se vea en la app: si alguien la quita, la excepción deja de valer y la preparación se para.
+// El interruptor de Plus en la app: sin esa línea, app-ios-plus.js pintaría sin que el servidor lo haya encendido.
+const ENCENDIDO='if(!oferta?.enabled)return apagar();';
 const SIN_BETS="if(!window.Bets)return '';",TARJETA="function planCard(){\n    if(window.FaradayApp?.plus===false)return '';";
 export const PERMITIDAS=[
   ['legal/privacidad.html',/^(?:Vercel|Supabase) Inc\./,'la política de privacidad tiene que decir quién guarda los datos'],
+  ['app-ios-plus.js',/[\s\S]/,'Plus con la compra de Apple: solo se pinta si el servidor lo enciende (docs/plus-iphone.md)',ENCENDIDO],
   ['avatar.js',/^Sudadera de suscriptor$/,'nombre de la web: en la app se llama de otra manera',"'plus-rayo':'Sudadera del rayo'"],
   ['duel.js',/no hay apuestas ni faradios en juego|^… Apuestas en el nivel/,'nota de las apuestas de los duelos: bets.js no viaja, así que no hay window.Bets',SIN_BETS],
   ['pase.js',/Pase Plus activo|Desbloquear el Pase Plus|El Pase Plus va con|misiones Plus al día/,'cabecera del pase: en la app se queda en la rama gratuita',"else if(gratis())cta='';"],

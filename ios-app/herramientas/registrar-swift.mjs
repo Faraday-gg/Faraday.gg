@@ -10,6 +10,8 @@ const NUEVOS = [
   { archivo: 'AvisoInicial.swift', como: 'SceneDelegate.swift' },
   { archivo: 'DialogosEnEspanol.swift', como: 'SceneDelegate.swift' },
   { archivo: 'PrivacyInfo.xcprivacy', como: 'config.xml' },
+  { archivo: 'ValorarPlugin.swift', como: 'SceneDelegate.swift' },
+  { archivo: 'ComprasPlugin.swift', como: 'SceneDelegate.swift' }, // Los nuevos, al final: el puesto da el identificador.
 ];
 const MODELOS = {
   'SceneDelegate.swift': ['9575E848302683D5004C1ED7', '9575E849302683D7004C1ED7'],

@@ -18,6 +18,8 @@
 		9575E845302683A8004C1ED7 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9575E844302683A6004C1ED7 /* App.swift */; };
 		9575E847302683C1004C1ED7 /* CapacitorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9575E846302683BC004C1ED7 /* CapacitorView.swift */; };
 		9575E849302683D7004C1ED7 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9575E848302683D5004C1ED7 /* SceneDelegate.swift */; };
+		FA0B00000000000000000050 /* ComprasPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0A00000000000000000050 /* ComprasPlugin.swift */; };
+		FA0B00000000000000000040 /* ValorarPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0A00000000000000000040 /* ValorarPlugin.swift */; };
 		FA0B00000000000000000020 /* DialogosEnEspanol.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0A00000000000000000020 /* DialogosEnEspanol.swift */; };
 		FA0B00000000000000000010 /* AvisoInicial.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0A00000000000000000010 /* AvisoInicial.swift */; };
 		FA2ADA700000000000000002 /* RecorridoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA2ADA700000000000000001 /* RecorridoTests.swift */; };
@@ -46,6 +48,8 @@
 		9575E844302683A6004C1ED7 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
 		9575E846302683BC004C1ED7 /* CapacitorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CapacitorView.swift; sourceTree = "<group>"; };
 		9575E848302683D5004C1ED7 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		FA0A00000000000000000050 /* ComprasPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComprasPlugin.swift; sourceTree = "<group>"; };
+		FA0A00000000000000000040 /* ValorarPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ValorarPlugin.swift; sourceTree = "<group>"; };
 		FA0A00000000000000000020 /* DialogosEnEspanol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DialogosEnEspanol.swift; sourceTree = "<group>"; };
 		FA0A00000000000000000010 /* AvisoInicial.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvisoInicial.swift; sourceTree = "<group>"; };
 		FA2ADA700000000000000001 /* RecorridoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecorridoTests.swift; sourceTree = "<group>"; };
@@ -97,6 +101,8 @@
 				50379B222058CBB4000EE86E /* capacitor.config.json */,
 				504EC3071FED79650016851F /* AppDelegate.swift */,
 				9575E848302683D5004C1ED7 /* SceneDelegate.swift */,
+				FA0A00000000000000000050 /* ComprasPlugin.swift */,
+				FA0A00000000000000000040 /* ValorarPlugin.swift */,
 				FA0A00000000000000000020 /* DialogosEnEspanol.swift */,
 				FA0A00000000000000000010 /* AvisoInicial.swift */,
 				504EC30E1FED79650016851F /* Assets.xcassets */,
@@ -233,6 +239,8 @@
 				504EC3081FED79650016851F /* AppDelegate.swift in Sources */,
 				9575E847302683C1004C1ED7 /* CapacitorView.swift in Sources */,
 				9575E849302683D7004C1ED7 /* SceneDelegate.swift in Sources */,
+				FA0B00000000000000000050 /* ComprasPlugin.swift in Sources */,
+				FA0B00000000000000000040 /* ValorarPlugin.swift in Sources */,
 				FA0B00000000000000000020 /* DialogosEnEspanol.swift in Sources */,
 				FA0B00000000000000000010 /* AvisoInicial.swift in Sources */,
 			);

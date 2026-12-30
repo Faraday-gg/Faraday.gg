@@ -163,7 +163,10 @@ Registro de decisiones tomadas. Cada una en un archivo numerado `NNNN-titulo-bre
 | [0157](0157-freno-a-las-cuentas-en-serie.md) | Freno a las cuentas en serie: la batería la cargan 5 amigos con cuenta al día, nivel 10 y 7 días de cuenta para vender, comprar e intercambiar con otros jugadores, el Circuito solo conecta a invitados con cuenta, y en los duelos vale el nivel del servidor | Aplicada en el código; pendiente de confirmar | 2026-12-29 |
 | [0158](0158-repetir-no-cobra-dos-veces.md) | Repetir una operación que no tuvo respuesta no la cobra dos veces, y la bienvenida de una cuenta nueva la da el servidor | Aplicada en el código; pendiente de confirmar | 2026-12-29 |
 | [0159](0159-ascension-ritmo-y-listas-abiertas.md) | Ascensión: tres segundos para leer, el premio al llegar, 33 listas abiertas y racha con acompañantes | Implementada | 2026-12-30 |
+| [0160](0160-plus-y-valorar-en-su-momento.md) | Plus y la valoración salen en su momento, y nunca dos ventanas a la vez | Implementada; la ventana de Plus espera a que se pueda contratar | 2026-12-30 |
 | [0161](0161-avisos.md) | Los avisos: pocos, elegidos y que se apagan solos | Implementada; los de amigos y duelos, apagados hasta poner las claves | 2026-12-29 |
+| [0162](0162-plus-en-el-iphone.md) | Plus en el iPhone con la compra de Apple | Implementada y apagada (`APPLE_IAP`) | 2026-12-30 |
+| [0163](0163-premios-de-plus-a-la-vista.md) | Los premios de la pista Plus, a la vista y sin cofres al azar | Implementada | 2026-12-30 |
 
 ## Plantilla
 

@@ -88,6 +88,9 @@ Reglas para agentes:
   node tests/publicidad.test.mjs
   node tests/continuaciones.test.mjs
   node tests/plus-offers.test.mjs
+  node tests/momentos.test.mjs
+  node tests/valorar.test.mjs
+  node tests/apple-compras.test.mjs
   node tests/side-ads.test.mjs
   node tests/cofres.test.mjs
   node tests/casi.test.mjs

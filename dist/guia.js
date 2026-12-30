@@ -596,5 +596,7 @@
   const begun=typeof playerReady!=='undefined'?playerReady:Promise.resolve();
   Promise.resolve(begun).catch(()=>{}).then(()=>{known=true;refresh();keep()});
   // knows: si ha terminado ese capítulo. Lo saltado no cuenta.
-  Object.assign(window.Guia,{open:safe(openPanel),start:safe(begin),knows:id=>paid().includes(id)||read().due.includes(id)});
+  // pantalla: con qué vara mide la guía si puede salir algo, para que momentos.js use la misma y no otra parecida.
+  Object.assign(window.Guia,{open:safe(openPanel),start:safe(begin),knows:id=>paid().includes(id)||read().due.includes(id),
+    pantalla:()=>({ronda:clockRunning(),encima:!!document.querySelector(OVER),escribe:typing(),quieta:Date.now()-quietFrom,ocupada:!!run||opening||!!flight||!!panel?.open||till.busy()})});
 })();

@@ -34,6 +34,13 @@ Los contextos existentes son `daily`, `trends`, `duel`, `duel3`, `ranked`, `prac
 
 La acción común abre `Progress.openPlan({mode})`, que muestra la página de Plus a pantalla completa con el titular de esa modalidad y los dos planes, mensual y anual ([decisión 0139](decisiones/0139-plus-mensual-y-anual.md)). Antes emite `faraday:before-plan`, cancelable: el juego puede cerrar o suspender su contenedor, o impedir la apertura si hay una ronda en marcha. Traza cierra su diálogo y los duelos cierran únicamente portal o resumen. Ascensión solo permite abrir el plan desde el resumen terminado: cierra su diálogo antes de mostrar el perfil y bloquea la navegación durante las demás fases o peticiones. La navegación nunca debe abandonar una partida al pulsar una oferta.
 
+## La media pantalla y el aviso de final
+
+Además de la tarjeta, Plus sale solo en dos momentos, que reparte `dist/momentos.js` ([decisión 0160](decisiones/0160-plus-y-valorar-en-su-momento.md)): al tocar «seguir» en un límite (lo hace `dist/continuations.js`) y al acabar una partida quien ya ha esperado varios anuncios. Una modalidad nueva solo tiene que:
+
+- **Avisar de su final,** una vez por partida y al pintar el resumen, nunca al reabrirlo: `document.dispatchEvent(new CustomEvent('faraday:final',{detail:{modo,id,puntos,bueno}}))`. `bueno` es verdadero si el resultado alegra. De ahí salen también la valoración y la invitación a los avisos.
+- **Poner su frase** en `SHEETS`, en `dist/plus-offers.js` (y en `TITULOS`, en `dist/app-ios-plus.js`): solo lo que ya hace el servidor.
+
 ## Continuación con anuncios
 
 Los modos con cupo montan también el componente común, junto a Plus, cuando pueden ofrecer otra partida:
