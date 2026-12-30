@@ -94,15 +94,16 @@ assert.deepEqual(PÁGINAS.map(uno=>leer(LEGAL,uno)),antes);
     for(const [env,dice,faltan] of [[{},/no se vende/,5],[{LEGAL_CORREO:ENV.LEGAL_CORREO},/no se vende/,4],[{...ENV,...PLUS},/venta cerrada/,0],[{...ENV,...PLUS,PLUS_VENTA:'abierta'},/se vende/,0],[{...sin('LEGAL_NIF'),...PLUS,PLUS_VENTA:'abierta'},/no se vende/,1]]){
       const r=despliega(env);assert.equal(r.status,0,r.stderr);assert.match(r.stdout,dice);assert.equal((r.stderr.match(/LEGAL_\w+/g)||[]).length,faltan);assert.doesNotMatch(r.stdout+r.stderr,/Inventada|@|mentira/i);
     }
+    assert.match(despliega({...ENV,...PLUS,PLUS_VENTA:'abierta',VERCEL_ENV:'preview'}).stdout,/venta cerrada/,'Una Preview no vende');despliega({...sin('LEGAL_NIF'),...PLUS,PLUS_VENTA:'abierta'});
     assert.deepEqual([leer(copia+'/dist/legal','terminos.html').includes('Formulario de desistimiento'),leer(copia+'/dist/legal','terminos.html').includes('Ningún Sitio')],[false,true]);
   }finally{fs.rmSync(copia,{recursive:true,force:true})}
 }
 
-// La función de Vercel, sin ninguna variable y con las once pero sin el interruptor: precios de referencia, sin vendedor, alta ni llamadas a Stripe.
+// La función de Vercel, sin ninguna variable y con las once pero sin el interruptor, y con él en una Preview: precios de referencia, sin vendedor, alta ni llamadas a Stripe.
 {
   const código=`const fuera=[];globalThis.fetch=async url=>{fuera.push(String(url));return Response.json([])};const {default:api}=await import('./api/index.mjs');const pide=async action=>{const r=await api.fetch(new Request('https://juego.example.test/api/progreso',{method:'POST',headers:{'Content-Type':'application/json',host:'juego.example.test'},body:JSON.stringify({action,plan:'year',acepto:true})}));return [r.status,await r.text()]};console.log('SALE'+JSON.stringify([await pide('plan-precios'),await pide('suscribirse'),fuera.filter(uno=>uno.includes('stripe'))]))`;
   const once={...ENV,STRIPE_SECRET_KEY:'sk_live_mentira',STRIPE_WEBHOOK_SECRET:'whsec_mentira',STRIPE_PRICE_ID:'a',STRIPE_PRICE_ID_YEAR:'b',BREVO_API_KEY:'mentira',CORREO_REMITENTE:'no-responder@example.test',SUPABASE_URL:'https://base.example.test',SUPABASE_SECRET_KEY:'mentira'};
-  for(const env of [{},once]){
+  for(const env of [{},once,{...once,PLUS_VENTA:'abierta',VERCEL_ENV:'preview'}]){
     const r=spawnSync(process.execPath,['--input-type=module','-e',código],{encoding:'utf8',env:{...limpio,...env}}),[precios,alta,stripe]=JSON.parse(/SALE(.*)/.exec(r.stdout)?.[1]??assert.fail(r.stderr));
     assert.deepEqual([precios,stripe],[[200,JSON.stringify({enabled:false,prices:{...PLUS_PRICES}})],[]]);assert.ok(alta[0]>=400);assert.doesNotMatch(alta[1],/Mentira|prices|enabled|url/);assert.doesNotMatch(r.stderr,/no se puede contratar/);
   }

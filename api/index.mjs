@@ -69,8 +69,9 @@ function later(promise){
   const context=globalThis[Symbol.for('@vercel/request-context')]?.get?.();if(typeof context?.waitUntil!=='function')return false;
   context.waitUntil(promise);return true;
 }
-const correo=correoFromEnv(process.env);
-const api=createApi({push:pushFromEnv(process.env),pushSecret:process.env.CRON_SECRET,cronSecret:process.env.CRON_SECRET,later,persistDays:false,store,generator,auth,moderate,stripe,titular:titularFromEnv(process.env),correo,venta:process.env.PLUS_VENTA,apple:appleFromEnv(),ads,adsText,notify:webhookNotice(process.env.MODERATION_WEBHOOK_URL),mail:mailNotice({correo,to:process.env.MODERATION_EMAILS,store:store.moderation,supabase:process.env.SUPABASE_URL}),trendScope:process.env.VERCEL_ENV==='production'?'publico':'preview'});
+// La venta solo se abre en producción: las Preview comparten su base de datos.
+const correo=correoFromEnv(process.env),venta=process.env.VERCEL_ENV==='production'?process.env.PLUS_VENTA:'';
+const api=createApi({push:pushFromEnv(process.env),pushSecret:process.env.CRON_SECRET,cronSecret:process.env.CRON_SECRET,later,persistDays:false,store,generator,auth,moderate,stripe,titular:titularFromEnv(process.env),correo,venta,apple:appleFromEnv(),ads,adsText,notify:webhookNotice(process.env.MODERATION_WEBHOOK_URL),mail:mailNotice({correo,to:process.env.MODERATION_EMAILS,store:store.moderation,supabase:process.env.SUPABASE_URL}),trendScope:process.env.VERCEL_ENV==='production'?'publico':'preview'});
 
 export default {
   async fetch(request){return await api.handle(request)??json(404,{error:'Ruta no disponible'})}

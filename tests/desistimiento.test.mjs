@@ -204,6 +204,12 @@ for(const [existe,viva,devuelto,repite] of [[async()=>false,0,199,false],[async(
   if(!viva){assert.match(uno.registro.join(),/su cuenta ya no existe/);assert.equal(uno.filas.size,0,'No vuelve la fila de una cuenta borrada')}
   if(repite){uno.billing=uno.montar({},{exists:async()=>true});uno.falso.adelantar(3600000);await entrega(uno);assert.deepEqual([vivas(uno),uno.falso.pendientes.length,uno.devuelto()],[[subscription],0,0])}
 }
+// Pagó, borró la cuenta y el aviso no llegó nunca: lo encuentra el repaso diario, también a los 40 días. Con la duda no toca nada.
+for(const [existe,viva,devuelto,estado] of [[async()=>false,0,999,200],[async()=>true,1,0,200],[async()=>null,1,0,200],[async()=>{throw Error('base caída')},1,0,502]]){
+  const uno=await mundo();uno.entregar=async()=>{};uno.billing=uno.montar({},{exists:existe});await uno.comprar('year');uno.falso.adelantar(40*86400000);
+  const hecho=await uno.billing.review();assert.deepEqual([hecho.status,hecho.body.sinCuenta,vivas(uno).length,uno.devuelto()],[estado,viva?undefined:1,viva,devuelto],String(existe));
+  if(!viva){uno.falso.adelantar(120000);assert.equal((await uno.billing.review()).body.sinCuenta,undefined);assert.equal(uno.devuelto(),999)}
+}
 // «No existe» solo lo dice la función de borrar en modo ensayo. Una cuenta sin progreso es con-cuenta; lo demás es no saber.
 {
   const di=(cuerpo,status=200)=>supabaseStore({url:'https://ejemplo.supabase.co',key:'k',fetch:async(url,init)=>{assert.match(String(url),/rpc\/account_erase$/);assert.deepEqual([JSON.parse(init.body).p_dry,JSON.parse(init.body).p_guest],[true,true],'Solo mira');return Response.json(cuerpo,{status})}}).owned(PLAYER);
