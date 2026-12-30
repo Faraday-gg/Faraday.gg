@@ -163,8 +163,8 @@ try{
       await pulse(who,'Señor Grave');const seen='faraday_jugador='+randomUUID(),other=(await post(seen,'lobby',{action:'pulso',name:'Testigo'})).data,target=other.players.find(one=>one.name==='Señor Grave').id;
       await post(seen,'moderacion',{action:'denunciar',kind:'lobby',to:target,reason:'insultos'});const report=(await list0(w)).open.at(-1);
       assert.equal((await w.solve(ana,report.id,'retirada')).status,200);assert.equal((await store.lobby.presence('publico',hash(id))).name,'Jugador');
-      for(const again of ['Señor Grave','SEÑOR  grave','  senor grave ','ＳＥÑＯＲ ＧＲＡＶＥ','señorgrave']){const r=await pulse(who,again);assert.equal(r.saved,'Jugador',again);assert.equal(decodeURIComponent(r.name),again.trim().replace(/\s+/g,' '))}
-      for(const fine of ['Grave','Señor Graves','Señora Grave','Jugador']){const r=await pulse(who,fine);assert.deepEqual([r.saved,r.name],[fine,null])}
+      for(const again of ['Señor Grave','SEÑOR  grave','  señor gravé ','ＳＥÑＯＲ ＧＲＡＶＥ','señorgrave']){const r=await pulse(who,again);assert.equal(r.saved,'Jugador',again);assert.equal(decodeURIComponent(r.name),again)}
+      for(const fine of ['Grave','Senor Grave','Señor Graves','Señora Grave','Jugador']){const r=await pulse(who,fine);assert.deepEqual([r.saved,r.name],[fine,null])}
       // El mismo denunciante puede denunciar el apodo siguiente, y sale en su propia tarjeta.
       await pulse(who,'Otro Peor');await post(seen,'moderacion',{action:'denunciar',kind:'lobby',to:target,reason:'insultos'});assert.deepEqual((await list0(w)).open.at(-1).texts,['Otro Peor']);await w.solve(ana,(await list0(w)).open.at(-1).id,'descartada');
       assert.equal((await pulse(who,'Otro Peor')).saved,'Otro Peor','Si no pasa nada, el apodo se queda');
@@ -178,6 +178,19 @@ try{
     assert.equal((await post(as.cuenta+'; faraday_jugador='+randomUUID(),'lobby',{action:'pulso',name:'Señor Grave',player:randomUUID()})).name,encodeURIComponent('Señor Grave'));
     // A otra persona con ese apodo no le afecta.
     assert.equal((await post('faraday_jugador='+randomUUID(),'lobby',{action:'pulso',name:'Señor Grave'})).name,null);
+    // Un `token` de más no lo salta, y la cabecera lleva el apodo tal como lo tiene el navegador, sin tapar.
+    assert.equal((await post('cuenta','lobby',{action:'pulso',name:'Señor Grave',token:'x'})).name,encodeURIComponent('Señor Grave'));
+    // Lo que se retiró y ha vuelto se puede denunciar otra vez; lo descartado, no.
+    const again={reporter:hash('r'),target:hash('t'),kind:'apodo',ref:'apodo:t:1',reason:'otro',name:'Vuelve',body:'Vuelve',note:'',account:true},put=()=>store.moderation.report(again,{max:10,targetMax:20,at:clock});
+    const first=await put();assert((await put()).repeated);await store.moderation.resolve({id:first.id,action:'retirada',at:clock},store);const second=await put();assert(second.id>first.id);assert((await put()).repeated);
+    await store.moderation.resolve({id:second.id,action:'descartada',at:clock});assert((await put()).repeated);assert.deepEqual(await store.moderation.retiredNames(hash('t')),['Vuelve']);
+    // Un duelo empezado antes y una solicitud de amistad anterior tampoco lo devuelven.
+    {
+      const one=randomUUID(),two=randomUUID(),as=id=>'faraday_jugador='+id,made=await post(as(one),'duelo',{action:'crear',player:one,name:'Mi ano'}),joined=await post(as(two),'duelo',{action:'unirse',player:two,code:made.data.code,name:'Rival'});assert.equal(joined.status,200,JSON.stringify(joined.data));
+      const seen=async()=>JSON.stringify((await post(as(two),'duelo',{action:'estado',player:two,id:made.data.id})).data.players);assert((await seen()).includes('Mi ano'));
+      const row=await store.moderation.report({...again,target:hash(one),ref:'apodo:x',name:'Mi ano'},{max:99,targetMax:99,at:clock});await w.solve(ana,row.id,'retirada');assert(!(await seen()).includes('Mi ano'));assert((await seen()).includes('"Jugador"'));
+      assert.equal((await post(as(one),'lobby',{action:'pulso',name:'Mi año'})).name,null,'La eñe es otra letra');
+    }
     // Una lectura cada 30 s, no una por latido; y si falla, se juega.
     clock+=60000;await post('cuenta','lobby',{action:'pulso',name:'Grave'});const before=reads;for(let i=0;i<20;i++){clock+=500;await post('cuenta','lobby',{action:'pulso',name:'Grave'})}assert.equal(reads,before);
     broken=true;clock+=60000;assert.equal((await post('faraday_jugador='+randomUUID(),'lobby',{action:'pulso',name:'Libre'})).status,200);

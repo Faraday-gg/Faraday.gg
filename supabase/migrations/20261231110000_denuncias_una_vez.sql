@@ -92,13 +92,16 @@ grant execute on function public.report_resolve(bigint, text, integer, text, big
 
 -- Los mismos parámetros, respuestas y permisos que antes. Lo que cambia: con p_target_max denuncias en 24 horas contra alguien, {full:true}
 -- solo sale si ese contenido ya tiene una abierta. Antes bastaba con denunciarse uno mismo muchas veces para que las demás se perdieran.
+-- Y si lo que alguien denunció se retiró y ha vuelto, puede denunciarlo otra vez: a la anterior se le añade su número en ref.
 create or replace function public.report_add(p_reporter text, p_target text, p_kind text, p_ref text, p_reason text, p_name text, p_body text, p_note text, p_account boolean, p_max integer, p_target_max integer)
 returns jsonb language plpgsql set search_path = '' as $$
 declare
   v_id bigint;
+  v_before public.reports;
 begin
   perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended('reports:' || p_reporter, 0));
-  if exists (select 1 from public.reports where reporter_hash = p_reporter and kind = p_kind and ref = p_ref) then
+  select * into v_before from public.reports where reporter_hash = p_reporter and kind = p_kind and ref = p_ref;
+  if v_before.id is not null and v_before.status not in ('retirada', 'sancionada') then
     return jsonb_build_object('ok', true, 'repeated', true);
   end if;
   if (select count(*) from public.reports where reporter_hash = p_reporter and created_at > now() - interval '24 hours') >= p_max then
@@ -108,6 +111,7 @@ begin
      and exists (select 1 from public.reports where status = 'abierta' and target_hash = p_target and kind = p_kind and ref = p_ref) then
     return jsonb_build_object('ok', true, 'full', true);
   end if;
+  update public.reports set ref = left(ref, 99) || '#' || id where id = v_before.id;
   insert into public.reports (reporter_hash, target_hash, kind, ref, reason, name, body, note, account)
   values (p_reporter, p_target, p_kind, p_ref, p_reason, left(p_name, 40), left(p_body, 600), left(p_note, 300), p_account)
   returning id into v_id;
