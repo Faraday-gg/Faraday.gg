@@ -11,7 +11,7 @@
   // Las tres ventajas que caben en el titular, con un check: título corto y beneficio claro.
   const TOP=['Duelos sin tope','Sin anuncios','Pista Plus del pase'];
   // Precios vistos sin cuenta (acción «plan-precios»): {enabled, prices}. null = todavía no se sabe.
-  let publicOffer=null,asking=null,root=null,mode='general',chosen='year',back=null,busy=false;
+  let publicOffer=null,asking=null,root=null,mode='general',chosen='year',wanted=null,back=null,busy=false;
 
   function offer(){
     const own=window.Progress?.planOffer?.()||{};
@@ -27,6 +27,14 @@
       .catch(()=>{publicOffer={enabled:false,prices:{},failed:true}}).finally(()=>{asking=null;draw()});
   }
 
+  // Lo que la media pantalla de Plus (plus-offers.js) necesita para enseñar el precio: lo mismo que pinta esta página,
+  // con lo que se cobra de cada plan ya escrito y el ahorro del anual, siempre hacia abajo.
+  async function precios(){
+    if(!Object.keys(offer().prices||{}).length){if(publicOffer?.failed)publicOffer=null;await askPrices()}
+    const data=offer(),{month,year}=data.prices||{},same=month&&year&&month.currency===year.currency&&month.amount>0;
+    return {...data,saving:same?Math.floor((1-year.amount/(month.amount*12))*100):0,
+      labels:{...(year?{year:`${money(year.amount,year.currency)} al año`}:{}),...(month?{month:`${money(month.amount,month.currency)} al mes`}:{})}};
+  }
   // El avatar del jugador con la pieza de suscriptor de su cuerpo: se ve a sí mismo ya con Plus.
   function avatar(){
     const Avatar=window.Avatar,look=window.Progress?.look?.();if(!Avatar||!look)return '';
@@ -188,7 +196,7 @@
   }
 
   function open({mode:from='general'}={}){
-    build();mode=typeof from==='string'?from:'general';chosen='year';
+    build();mode=typeof from==='string'?from:'general';chosen=wanted==='month'?'month':'year';
     if(publicOffer?.failed)publicOffer=null; // Si la última vez no se pudo, se vuelve a preguntar.
     back=document.activeElement instanceof HTMLElement?document.activeElement:null;
     root.hidden=false;document.documentElement.classList.add('plus-page-open');root.scrollTop=0;
@@ -208,5 +216,6 @@
     if(event.key!=='Escape'||!root||root.hidden||document.querySelector('dialog[open]'))return;
     event.preventDefault();event.stopImmediatePropagation();close();
   },true);
-  window.PlusPage={open,close,isOpen:()=>!!root&&!root.hidden};
+  // prefer(plan): el plan que ya se ha elegido fuera (la media pantalla) y con el que debe abrirse; prefer() lo olvida.
+  window.PlusPage={open,close,isOpen:()=>!!root&&!root.hidden,precios,avatar,prefer:plan=>{wanted=plan||null}};
 })();

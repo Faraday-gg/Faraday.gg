@@ -94,7 +94,7 @@ function renderGame(){
   $('.game-card')?.classList.remove('explaining','is-casi','casi-fresh');
   if(view!=='summary'){$('#summary-extra')?.remove()}
   const detail={view,index:activeIndex,mode:activeDay.practice||activeDay.id===todayKey?'daily':'archive'};
-  if(view==='summary'){renderSummary();detail.average=activeDay.questions.reduce((sum,q,i)=>sum+score(guesses[i],q.answer),0)/3}
+  if(view==='summary'){renderSummary();detail.average=activeDay.questions.reduce((sum,q,i)=>sum+score(guesses[i],q.answer),0)/3;announceFinal(guesses,detail.average)}
   else if(view==='result')Object.assign(detail,renderResult(guesses));else renderQuestion();
   // El reloj es el de la pregunta abierta del día: se ve en ella y, mientras corre, también al repasar una anterior.
   shownCount=guesses.length;if($('#question-timer'))startClock();else stopClock();
@@ -478,14 +478,22 @@ addEventListener('resize',()=>document.querySelectorAll('#guess-input,#duel-gues
 // lanza faraday:day, igual que el servidor, que solo cuenta para la racha, las ligas y el premio un día con sus tres cifras.
 // Vale para la pregunta abierta del día aunque en pantalla haya otra (repaso): day e index dicen cuál es. quiet: el
 // reto no está delante, así que el resultado se pinta (y el progreso se cuenta) cuando vuelva a estarlo.
-let sendingGuess=false;
+let sendingGuess=false,finishedNow=null;
+// El final del reto de hoy o de un reto extra, una vez por partida: al pintar el total recién contestada la tercera, no al
+// reabrirlo, al repasar una pregunta ni si la cerró otra pestaña. De él depende qué ventanas salen después (momentos.js).
+function announceFinal(guesses,average){
+  if(finishedNow!==activeDay)return;finishedNow=null;
+  const day=activeDay;if(!day.practice&&day.id!==todayKey&&!day.eraHoy)return;
+  const near=day.questions.every((q,i)=>score(guesses[i],q.answer)<2);
+  document.dispatchEvent(new CustomEvent('faraday:final',{detail:{modo:'daily',id:day.id,puntos:Number.isFinite(average)?average:null,bueno:near,practica:!!day.practice}}));
+}
 async function commitGuess(guess,{day=activeDay,index=activeIndex,quiet=false}={}){
   // Se relee lo guardado: si otra pestaña ya ha respondido esta pregunta, no se pisa.
   const guesses=getGuesses(day),key=clockKey(day,index);if(guesses.length!==index){if(day===activeDay)syncGame();return}
   if(day.practice){
     // El reto extra vive en el servidor (continuations.js): hasta que responde no se pasa a la tarjeta de resultado.
     if(sendingGuess)return;sendingGuess=true;const button=$('#guess-form button[type=submit]');if(button)button.disabled=true;
-    try{const result=await window.Continuations.answer(day.extraId,index,guess);if(activeDay!==day)return;day.guesses=result.guesses;window.RoundTimer?.clear(key);setDraft(key,'');showClosed(index,{quiet})}
+    try{const result=await window.Continuations.answer(day.extraId,index,guess);if(activeDay!==day)return;day.guesses=result.guesses;if(result.guesses.length===3)finishedNow=day;window.RoundTimer?.clear(key);setDraft(key,'');showClosed(index,{quiet})}
     catch(error){
       if(activeDay!==day)return;
       const help=$('#guess-help');if(help&&activeIndex===index)help.textContent=error.message;if(button?.isConnected)button.disabled=false;
@@ -493,7 +501,7 @@ async function commitGuess(guess,{day=activeDay,index=activeIndex,quiet=false}={
       if(window.RoundTimer?.peek(key,PAUSE_SECONDS)?.expired)setTimeout(()=>timeUp(day,index),3000);
     }finally{sendingGuess=false}
     return}
-  guesses.push(guess);saveGuesses(day,guesses);setDraft(key,'');
+  guesses.push(guess);saveGuesses(day,guesses);setDraft(key,'');if(guesses.length===3)finishedNow=day;
   // La fecha vencida de una pregunta sin respuesta se conserva: si el progreso se restaura desde la cuenta, sigue cerrada.
   if(!unanswered(guess))window.RoundTimer?.clear(key);
   showClosed(index,{quiet,after:()=>{if(quiet)showToast(timeUpNote(index,guess));if(!unanswered(guess))notifyProgress(guess,guesses,day,index)}})}

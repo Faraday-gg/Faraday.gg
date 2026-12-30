@@ -701,6 +701,8 @@ ${window.Bets&&duel.stakes!==false&&!rival().bot?Bets.picker({compact:true}):''}
     decir($('#duel-layout'),`${content.querySelector('#duel-title').textContent}. ${content.querySelector('.duel-note').textContent}`.replace('!.','!'));
     (won?sfx.win:draw?sfx.even:sfx.lose)();if(result?.levelUp)sfx.level();
     window.Ranked?.animate();updateRematch();refreshQuota();
+    // El final, una vez por duelo (result solo llega la primera vez que se cuenta): de él depende qué ventanas salen (momentos.js).
+    if(result)document.dispatchEvent(new CustomEvent('faraday:final',{detail:{modo:'duel',id:duel.id,puntos:me().hp,bueno:won,resultado:won?'win':draw?'draw':'loss',variante:offerMode()}}));
   }
   function updateRematch(){
     const button=$('#duel-rematch');if(!button)return;
@@ -853,7 +855,8 @@ ${window.Bets&&duel.stakes!==false&&!rival().bot?Bets.picker({compact:true}):''}
         inviteCode='';const card=content.querySelector('.duel-invite');
         if(card){card.innerHTML=`<p role="alert"><strong>Esta invitación ya no vale.</strong> ${escapeHtml(response.data.error)}.</p>`;$('#duel-error').textContent=''}
       }
-      if(response.data.code==='limite'){closeFriends();quotaRequest++;quotaState=response.data;paintQuota(quotaState,mode,true)}
+      // Quería otro duelo y no queda cupo: además de enseñarlo, una vez al día sale la media pantalla de Plus (momentos.js).
+      if(response.data.code==='limite'){closeFriends();quotaRequest++;quotaState=response.data;paintQuota(quotaState,mode,true);window.Continuations?.wanted?.(mode)}
     }
     return response;
   }
