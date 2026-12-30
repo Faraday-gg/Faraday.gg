@@ -1,0 +1,185 @@
+{
+  "id": "2027-03-08",
+  "name": "Lunes",
+  "theme": "Medallas, galaxias y goles",
+  "questions": [
+    {
+      "id": "jornada-2027-03-08-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "historia",
+      "ambito": "mundial",
+      "tag": "Falta sitio en la foto",
+      "title": "¿Cuántos hombres han ganado un Nobel por cada mujer que lo tiene?",
+      "detail": "Contamos personas distintas, de 1901 a 2026, sin organizaciones. Marie Curie ganó dos, en dos ciencias diferentes, y aquí solo cuenta una vez. Seguro que lo entendería.",
+      "unit": "hombres",
+      "answer": 13.492753623188406,
+      "math": "1.000 personas premiadas − 69 mujeres = 931 hombres. 931 ÷ 69 = 13,5.",
+      "referenceExpression": "(1000 − 69) ÷ 69",
+      "assumptions": "Datos de la web oficial del premio tras los anuncios de 2026, con el de Economía incluido. Las 28 organizaciones premiadas no cuentan.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Nobel Prize · Nobel Prize facts",
+          "url": "https://www.nobelprize.org/prizes/facts/nobel-prize-facts/",
+          "fact": "Entre 1901 y 2026 han recibido el Nobel 1.000 personas y 28 organizaciones distintas."
+        },
+        {
+          "title": "Nobel Prize · Nobel Prize awarded women",
+          "url": "https://www.nobelprize.org/prizes/facts/nobel-prize-awarded-women/",
+          "fact": "Entre 1901 y 2026 lo han ganado 69 mujeres. Marie Curie es la única con dos."
+        }
+      ],
+      "reasoning": {
+        "heading": "La mesa está coja",
+        "steps": [
+          "Desde 1901 el Nobel ha premiado a unas mil personas.",
+          "Si piensas en unas 70 mujeres, quedan 930 hombres: unos 13 por cada una.",
+          "Con las cifras exactas son 13,5. A Marie Curie habría que ponerle dos sillas."
+        ]
+      },
+      "calc": {
+        "intro": "Restamos las mujeres y dividimos.",
+        "rows": [
+          {
+            "label": "Personas premiadas",
+            "value": "1.000",
+            "source": 1
+          },
+          {
+            "label": "Mujeres premiadas",
+            "value": "− 69",
+            "source": 2
+          },
+          {
+            "label": "Hombres premiados",
+            "value": "= 931"
+          },
+          {
+            "label": "Mujeres premiadas",
+            "value": "÷ 69",
+            "source": 2
+          }
+        ],
+        "result": "Hombres por cada mujer"
+      }
+    },
+    {
+      "id": "jornada-2027-03-08-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "espacio",
+      "ambito": "latam",
+      "tag": "Sonría, universo",
+      "title": "¿Cuántas fotos de tu teléfono caben en una sola foto de la cámara del Observatorio Vera Rubin, en Chile?",
+      "detail": "Tu teléfono hace fotos de 12 megapíxeles. Esta cámara es del tamaño de un auto pequeño y no sirve para selfis. Lleva el nombre de la astrónoma que nos convenció de que existe la materia oscura.",
+      "unit": "fotos",
+      "answer": 266.6666666666667,
+      "math": "3.200 megapíxeles ÷ 12 megapíxeles = 266,7 fotos.",
+      "referenceExpression": "3200 ÷ 12",
+      "assumptions": "Comparamos solo el número de píxeles. Los 12 megapíxeles del teléfono son un supuesto: es un tamaño de foto muy corriente, aunque algunos hacen fotos más grandes.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Observatorio Rubin · Cámara LSST",
+          "url": "https://rubinobservatory.org/explore/how-rubin-works/technology/camera",
+          "fact": "El sensor tiene 3.200 megapíxeles y la cámara es del tamaño de un auto pequeño."
+        },
+        {
+          "title": "Observatorio Rubin · ¿Quién era Vera Rubin?",
+          "url": "https://rubinobservatory.org/es/about/vera-rubin",
+          "fact": "Astrónoma estadounidense cuyo trabajo aportó pruebas convincentes de la materia oscura."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-03-08-2.jpg",
+        "alt": "La cámara del Observatorio Vera Rubin vista de frente, con su enorme lente redonda, en el laboratorio donde se construyó",
+        "credit": "Jacqueline Ramseyer Orrell/SLAC National Accelerator Laboratory",
+        "url": "https://commons.wikimedia.org/wiki/File:LSST_camera_and_SLAC_camera_team_(rubin-LSST-Camera-and-SLAC-Camera-Team-2-CC).jpg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "reasoning": {
+        "heading": "Un álbum en cada disparo",
+        "steps": [
+          "Es la cámara más grande hecha para la astronomía: piensa en miles de megapíxeles.",
+          "Con 1.200 megapíxeles ya cabrían 100 fotos de teléfono. Tiene 3.200.",
+          "Salen 266,7. Vera Rubin vio que las estrellas del borde de las galaxias iban demasiado rápido: algo invisible las sujetaba."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos unos píxeles entre otros.",
+        "rows": [
+          {
+            "label": "Cámara del observatorio",
+            "value": "3.200 megapíxeles",
+            "source": 1
+          },
+          {
+            "label": "Foto de teléfono",
+            "value": "÷ 12 megapíxeles",
+            "assumed": true
+          }
+        ],
+        "result": "Fotos de teléfono"
+      }
+    },
+    {
+      "id": "jornada-2027-03-08-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "deportes",
+      "ambito": "latam",
+      "tag": "La reina del gol",
+      "title": "Si Marta jugara una liga de 38 partidos al ritmo que lleva en los Mundiales, ¿cuántos goles marcaría?",
+      "detail": "La brasileña es la máxima goleadora de los Mundiales femeninos: nadie ha marcado más. Contamos todos los partidos que ha jugado en ellos hasta el de 2023. A las porteras no les hemos preguntado.",
+      "unit": "goles",
+      "answer": 28.08695652173913,
+      "math": "17 goles ÷ 23 partidos × 38 partidos = 28,1 goles.",
+      "referenceExpression": "17 ÷ 23 × 38",
+      "assumptions": "Datos hasta el Mundial de 2023, el último disputado. Cuentan igual los partidos completos y los que jugó solo un rato. La liga de 38 partidos es un supuesto.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "FOX Sports · Marta's World Cup career by the numbers",
+          "url": "https://foxsports.com/stories/soccer/martas-legendary-womens-world-cup-career-by-the-numbers",
+          "fact": "Marta ha jugado 23 partidos y ha marcado 17 goles en los Mundiales."
+        },
+        {
+          "title": "Guinness World Records · Most goals scored in FIFA World Cup Finals",
+          "url": "https://www.guinnessworldrecords.com/world-records/651454-most-goals-scored-in-fifa-world-cup-finals-by-an-individual-overall",
+          "fact": "Marta marcó 17 goles en los Mundiales entre 2003 y 2019."
+        }
+      ],
+      "reasoning": {
+        "heading": "Goleadora con corona",
+        "steps": [
+          "Una delantera muy buena marca un gol cada dos partidos: en 38 serían 19.",
+          "Marta va mejor: 17 goles en 23 partidos, casi tres cada cuatro.",
+          "En una liga entera serían 28,1 goles. Y eso contra las mejores selecciones del mundo."
+        ]
+      },
+      "calc": {
+        "intro": "Sacamos su ritmo de gol y lo alargamos a una liga.",
+        "rows": [
+          {
+            "label": "Goles en Mundiales",
+            "value": "17",
+            "source": 2
+          },
+          {
+            "label": "Partidos en Mundiales",
+            "value": "÷ 23",
+            "source": 1
+          },
+          {
+            "label": "Partidos de una liga",
+            "value": "× 38",
+            "assumed": true
+          }
+        ],
+        "result": "Goles en la liga"
+      }
+    }
+  ]
+}

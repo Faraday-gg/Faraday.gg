@@ -1,0 +1,188 @@
+{
+  "id": "2027-03-26",
+  "name": "Viernes",
+  "theme": "Bellotas, fichas y peregrinos",
+  "questions": [
+    {
+      "id": "jornada-2027-03-26-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "naturaleza",
+      "ambito": "espana",
+      "tag": "Bufé libre bajo la encina",
+      "title": "¿Cuántas bellotas se come en un día un cerdo ibérico suelto en la dehesa?",
+      "detail": "Es la montanera: los meses de otoño e invierno en que engorda entre encinas, a base de bellota y hierba. Pela cada una con la boca y escupe la cáscara. Modales, los justos.",
+      "unit": "bellotas",
+      "answer": 1359.6491228070174,
+      "math": "De media, 7,75 kg de bellotas al día. A 5,7 g cada una: unas 1.360.",
+      "referenceExpression": "(8,37 + 7,13) ÷ 2 × 1000 ÷ 5,7",
+      "assumptions": "Es la media de dos temporadas, 2003-2004 y 2004-2005, en una dehesa de encinas de Córdoba. En la primera comieron 8,37 kg al día y en la segunda, 7,13. El tamaño de la bellota cambia mucho de una encina a otra.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Universidad de Córdoba, en la revista Ganadería · Recursos alimenticios consumidos por el cerdo ibérico durante la montanera",
+          "url": "https://www.mapa.gob.es/ministerio/pags/Biblioteca/Revistas/pdf%5FGanad%2FGanad%5F2007%5F51%5F18%5F21%2Epdf",
+          "fact": "Los cerdos comieron 8,37 kg diarios de bellotas enteras en una montanera y 7,13 en la otra. Las bellotas pesaban de media 5,7 g. Contadas una a una, salieron 1.469 y 1.251 al día."
+        }
+      ],
+      "reasoning": {
+        "heading": "Una detrás de otra",
+        "steps": [
+          "Un cerdo de más de cien kilos come mucho: pon entre 7 y 8 kilos de bellotas al día.",
+          "Una bellota pesa unos 5 o 6 gramos, así que en un kilo caben unas 175.",
+          "Salen unas 1.360 al día. Lo sabemos porque unos investigadores los siguieron por el campo contando bocados. Hay trabajos y trabajos."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos los kilos de bellota a gramos y dividimos entre lo que pesa una.",
+        "rows": [
+          {
+            "label": "Kilos al día, primera temporada",
+            "value": "8,37 kg",
+            "source": 1
+          },
+          {
+            "label": "Kilos al día, segunda temporada",
+            "value": "+ 7,13 kg",
+            "source": 1
+          },
+          {
+            "label": "Media de las dos",
+            "value": "÷ 2"
+          },
+          {
+            "label": "Gramos por kilo",
+            "value": "× 1.000"
+          },
+          {
+            "label": "Peso de una bellota",
+            "value": "÷ 5,7 g",
+            "source": 1
+          }
+        ],
+        "result": "Bellotas al día"
+      }
+    },
+    {
+      "id": "jornada-2027-03-26-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "hogar",
+      "ambito": "latam",
+      "tag": "El doble nueve",
+      "title": "El dominó cubano llega hasta el doble nueve. ¿Cuántos puntos suman todas sus fichas juntas?",
+      "detail": "Hay una ficha por cada pareja de números, del doble blanco al doble nueve, sin repetir ninguna. En la partida siempre quedan algunas durmiendo. Aquí las despertamos a todas.",
+      "unit": "puntos",
+      "answer": 495,
+      "math": "55 fichas × 9 puntos de media = 495.",
+      "referenceExpression": "55 × 9",
+      "assumptions": "Contamos los puntos pintados en las dos mitades de cada ficha. En Cuba también se juega con el doble seis, sobre todo en el oriente de la isla. Alguna web dice que suman 459: si las cuentas una a una, salen 495.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Pagat · Cuban Dominoes",
+          "url": "https://www.pagat.com/tile/wdom/cuban.html",
+          "fact": "En Cuba se juega al dominó con gran entusiasmo, casi siempre con el juego de doble nueve, de 55 fichas."
+        },
+        {
+          "title": "EcuRed · Dominó",
+          "url": "https://www.ecured.cu/Dominó",
+          "fact": "El dominó en Cuba consta de 55 fichas, del 0 al 9; juegan 40 y duermen 15."
+        }
+      ],
+      "reasoning": {
+        "heading": "El truco de las parejas",
+        "steps": [
+          "El blanco sale en diez fichas. El uno aparece en nueve nuevas, el dos en ocho, y así hasta el doble nueve: 55 fichas.",
+          "La más floja suma 0 y la más cargada, 18. Cada ficha tiene su contraria, y la media es 9.",
+          "Son 55 × 9 = 495 puntos. Ya puedes golpear la mesa."
+        ]
+      },
+      "calc": {
+        "intro": "Contamos las fichas y las multiplicamos por su media.",
+        "rows": [
+          {
+            "label": "Fichas del doble nueve",
+            "value": "55",
+            "source": 1
+          },
+          {
+            "label": "Puntos de media por ficha",
+            "value": "× 9"
+          }
+        ],
+        "result": "Puntos en total"
+      }
+    },
+    {
+      "id": "jornada-2027-03-26-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "lugares",
+      "ambito": "espana",
+      "tag": "Peregrino por el aire",
+      "title": "¿Cuántas pasadas tendría que dar el botafumeiro para recorrer los 100 km que se piden a un peregrino a pie?",
+      "detail": "Es el gran incensario de la catedral de Santiago. Cuelga de unos 20 metros de altura y, a pleno vuelo, sube casi hasta quedar horizontal a cada lado. Una pasada es ir de una punta a la otra, sin ampollas.",
+      "unit": "pasadas",
+      "answer": 1746.8240216096883,
+      "math": "Una pasada es un arco de 20 metros de radio y 164 grados: 57,2 metros. 100.000 ÷ 57,2 = unas 1.747 pasadas.",
+      "referenceExpression": "100 × 1000 ÷ (20 × 2 × 3,14159 × 164 ÷ 360)",
+      "assumptions": "Contamos 20 metros de cuerda y 82 grados a cada lado, lo máximo que alcanza, en todas las pasadas. Muchas guías hablan de un arco de 65 metros, que no cuadra con esas medidas: serían 1.538 pasadas. Los 100 km son el mínimo para pedir la Compostela a pie.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Catedral de Santiago · Botafumeiro",
+          "url": "https://catedraldesantiago.es/liturgia/",
+          "fact": "Pesa 53 kg, mide 1,50 metros, está suspendido a una altura de 20 metros y puede alcanzar los 68 km/h."
+        },
+        {
+          "title": "Oficina del Peregrino · La Compostela",
+          "url": "https://oficinadelperegrino.com/peregrinacion/la-compostela/",
+          "fact": "Para recibir la Compostela a pie hay que recorrer 100 km continuos en dirección a Santiago."
+        },
+        {
+          "title": "Turismo de Santiago · Guía de la ciudad",
+          "url": "https://www.santiagoturismo.com/files/2019/08/esp.pdf",
+          "fact": "El botafumeiro llega a formar un ángulo de 82 grados con la vertical."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un camino de ida y vuelta",
+        "steps": [
+          "Imagina una cuerda de 20 metros. Media circunferencia con ese radio mide unos 63 metros.",
+          "El botafumeiro casi la completa: se queda a 8 grados de la horizontal por cada lado. Son unos 57 metros por pasada.",
+          "Harían falta unas 1.747 pasadas. Con sus 53 kilos, y sin mochila, también sería todo un Camino."
+        ]
+      },
+      "calc": {
+        "intro": "Calculamos lo que avanza en una pasada y repartimos el camino.",
+        "rows": [
+          {
+            "label": "Camino mínimo a pie",
+            "value": "100 km",
+            "source": 2
+          },
+          {
+            "label": "Metros por kilómetro",
+            "value": "× 1.000"
+          },
+          {
+            "label": "Largo de la cuerda",
+            "value": "÷ 20 m",
+            "source": 1
+          },
+          {
+            "label": "Dos veces pi, para la vuelta entera",
+            "value": "÷ 6,2832"
+          },
+          {
+            "label": "Parte de la vuelta: 164 de 360 grados",
+            "value": "÷ 0,45556",
+            "source": 3
+          }
+        ],
+        "result": "Pasadas del botafumeiro"
+      }
+    }
+  ]
+}

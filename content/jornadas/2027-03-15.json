@@ -1,0 +1,175 @@
+{
+  "id": "2027-03-15",
+  "name": "Lunes",
+  "theme": "Juguetes, sal y gigantes",
+  "questions": [
+    {
+      "id": "jornada-2027-03-15-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "tecnologia",
+      "ambito": "mundial",
+      "tag": "Hasta el infinito",
+      "title": "Si Pixar hubiera tenido una sola máquina para generar las imágenes de «Toy Story», ¿cuántos años habría tardado?",
+      "detail": "Contamos las horas de máquina que costó el montaje final de 1995. Trabaja día y noche, sin vacaciones y sin pararse a instalar actualizaciones.",
+      "unit": "años",
+      "answer": 91.32420091324201,
+      "math": "800.000 horas ÷ (24 × 365) horas al año = 91,3 años.",
+      "referenceExpression": "800000 ÷ (24 × 365)",
+      "assumptions": "Son las horas de máquina que publicó la prensa de la época, sumando las de todos los equipos. Hablamos de una máquina como las de 1995: una de hoy iría mucho más rápido.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Wired · The Toy Story Story (1995)",
+          "url": "https://www.wired.com/1995/12/toy-story/",
+          "fact": "Hicieron falta 800.000 horas de máquina para el montaje final, con 117 equipos."
+        },
+        {
+          "title": "Tech Monitor · Toy Story: Pixar’s computer animation (1996)",
+          "url": "https://www.techmonitor.ai/?p=141073",
+          "fact": "Hicieron falta 800.000 horas de máquina para el montaje final, con 117 equipos."
+        }
+      ],
+      "reasoning": {
+        "heading": "…y más allá del plazo",
+        "steps": [
+          "Dura unos 80 minutos, a 24 imágenes por segundo: unas 115.000 imágenes.",
+          "Con unas siete horas por imagen, salen cerca de 800.000 horas. Un año tiene 8.760.",
+          "Son 91,3 años: si la máquina hubiera empezado en 1995, acabaría hacia 2086. Pixar puso 117 a la vez."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos las horas de máquina a años sin descanso.",
+        "rows": [
+          {
+            "label": "Horas de máquina",
+            "value": "800.000 horas",
+            "source": 1
+          },
+          {
+            "label": "Horas de un día",
+            "value": "÷ 24"
+          },
+          {
+            "label": "Días de un año",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Años de trabajo"
+      }
+    },
+    {
+      "id": "jornada-2027-03-15-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "lugares",
+      "ambito": "mundial",
+      "tag": "Baño muy salado",
+      "title": "¿Cuántos kilos de sal hay en una bañera llena con agua del mar Muerto?",
+      "detail": "Es una bañera de 150 litros. Contamos todas las sales disueltas, no solo la de cocina. Flotar es facilísimo; aclararse el pelo, ya no tanto.",
+      "unit": "kilos",
+      "answer": 51.3,
+      "math": "150 litros × 342 gramos por litro = 51.300 gramos: 51,3 kg.",
+      "referenceExpression": "150 × 342 ÷ 1000",
+      "assumptions": "La salinidad cambia algo con la profundidad y el año: los estudios dan entre 337 y 350 gramos por litro. La bañera de 150 litros es un supuesto.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Water (MDPI) · Groundwater Flow Regime at the Dead Sea Coastal Aquifer",
+          "url": "https://www.mdpi.com/2073-4441/13/4/498",
+          "fact": "El mar Muerto tiene unos 342 gramos de sales disueltas por litro."
+        },
+        {
+          "title": "NOAA · Why is the ocean salty?",
+          "url": "https://oceanservice.noaa.gov/facts/whysalty.html",
+          "fact": "El agua del océano tiene de media un 3,5 % de su peso en sales."
+        }
+      ],
+      "reasoning": {
+        "heading": "Más que sopa, salmuera",
+        "steps": [
+          "El agua de mar normal lleva unos 35 gramos de sal por litro: en la bañera serían unos 5 kilos.",
+          "La del mar Muerto lleva casi diez veces más.",
+          "Con 342 gramos por litro salen 51,3 kilos. Es como bañarse con una persona pequeña hecha de sal."
+        ]
+      },
+      "calc": {
+        "intro": "Multiplicamos los litros por la sal de cada uno.",
+        "rows": [
+          {
+            "label": "Agua de la bañera",
+            "value": "150 litros",
+            "assumed": true
+          },
+          {
+            "label": "Sales por litro",
+            "value": "× 342 gramos",
+            "source": 1
+          },
+          {
+            "label": "Gramos por kilo",
+            "value": "÷ 1.000"
+          }
+        ],
+        "result": "Kilos de sal"
+      }
+    },
+    {
+      "id": "jornada-2027-03-15-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "cuerpo",
+      "ambito": "mundial",
+      "tag": "Cuidado con el marco",
+      "title": "Robert Wadlow es la persona más alta de la que hay pruebas. ¿Cuántos centímetros tenía que agacharse para pasar por una puerta de 2 metros?",
+      "detail": "Contamos lo que medía en 1940, la última vez que lo midieron, con 22 años. De adolescente fue boy scout, con uniforme, tienda y saco de dormir hechos a medida.",
+      "unit": "centímetros",
+      "answer": 72,
+      "math": "272 cm − 200 cm = 72 cm.",
+      "referenceExpression": "272 − 200",
+      "assumptions": "Puerta de 2 metros de alto, el mínimo que pide hoy la norma española de edificios. Las hay algo más altas y más bajas. Contamos lo justo para no tocar el marco, sin zapatos.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Guinness World Records · Tallest man ever",
+          "url": "https://www.guinnessworldrecords.com/world-records/tallest-man-ever",
+          "fact": "Robert Wadlow medía 2,72 metros el 27 de junio de 1940."
+        },
+        {
+          "title": "Código Técnico de la Edificación · Seguridad de utilización",
+          "url": "https://www.codigotecnico.org/pdf/Documentos/SUA/DBSUA.pdf",
+          "fact": "La altura libre en las puertas es de 2 metros como mínimo."
+        },
+        {
+          "title": "Guinness World Records · Robert Wadlow",
+          "url": "https://www.guinnessworldrecords.com/records/hall-of-fame/robert-wadlow-tallest-man-ever",
+          "fact": "Fue boy scout desde los 13 años, con uniforme, tienda y saco de dormir a medida."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un mundo hecho en pequeño",
+        "steps": [
+          "Un jugador de baloncesto muy alto mide 2,20: tendría que agacharse 20 centímetros.",
+          "Robert le sacaba más de medio metro a ese jugador: medía 2,72.",
+          "Son 72 centímetros en cada puerta. El mundo no estaba hecho a su medida, y aún hoy se le recuerda como el gigante amable."
+        ]
+      },
+      "calc": {
+        "intro": "Restamos la altura de la puerta a la suya.",
+        "rows": [
+          {
+            "label": "Altura de Robert",
+            "value": "272 cm",
+            "source": 1
+          },
+          {
+            "label": "Altura de la puerta",
+            "value": "− 200 cm",
+            "source": 2
+          }
+        ],
+        "result": "Centímetros de más"
+      }
+    }
+  ]
+}

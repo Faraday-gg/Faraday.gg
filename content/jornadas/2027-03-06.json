@@ -1,0 +1,161 @@
+{
+  "id": "2027-03-06",
+  "name": "Sábado",
+  "theme": "Esperas, relojes y prisas",
+  "questions": [
+    {
+      "id": "jornada-2027-03-06-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "naturaleza",
+      "ambito": "mundial",
+      "tag": "Dulce y larga espera",
+      "title": "Mientras una elefanta asiática espera a su cría, ¿cuántos embarazos seguidos completaría una hámster dorada?",
+      "detail": "Es un juego: la hámster empieza un embarazo justo al acabar el anterior, sin descanso. No se lo propongas a ninguna.",
+      "unit": "embarazos",
+      "answer": 41.1875,
+      "math": "659 días ÷ 16 días = 41,2 embarazos.",
+      "referenceExpression": "659 ÷ 16",
+      "assumptions": "Usamos la media que da el zoo nacional de Estados Unidos; el embarazo de la elefanta asiática dura de 18 a 22 meses. En la vida real la hámster necesita tiempo para criar a cada camada.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Smithsonian's National Zoo · Elephant FAQs",
+          "url": "https://nationalzoo.si.edu/animals/asian-elephant-faqs",
+          "fact": "El embarazo de la elefanta asiática dura unos 659 días de media."
+        },
+        {
+          "title": "Animal Diversity Web, Universidad de Míchigan · Mesocricetus auratus",
+          "url": "https://animaldiversity.org/accounts/Mesocricetus_auratus/",
+          "fact": "La gestación del hámster dorado dura 16 días y suelen nacer de 8 a 12 crías."
+        }
+      ],
+      "reasoning": {
+        "heading": "Una cría contra una multitud",
+        "steps": [
+          "La elefanta tarda casi dos años: unos 660 días.",
+          "La hámster despacha el asunto en poco más de dos semanas. En un mes caben casi dos embarazos.",
+          "Caben 41 y pico. A 8 crías por camada, más de 300 hámsters frente a un solo elefante."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos una espera entre la otra.",
+        "rows": [
+          {
+            "label": "Embarazo de elefanta",
+            "value": "659 días",
+            "source": 1
+          },
+          {
+            "label": "Embarazo de hámster",
+            "value": "÷ 16 días",
+            "source": 2
+          }
+        ],
+        "result": "Embarazos de hámster"
+      }
+    },
+    {
+      "id": "jornada-2027-03-06-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "historia",
+      "ambito": "mundial",
+      "tag": "El reloj revolucionario",
+      "title": "La Revolución Francesa partió el día en 10 horas en vez de 24. ¿Cuántos minutos de los nuestros duraba cada una?",
+      "detail": "El día seguía siendo igual de largo; solo cambió el reloj. Ellos decían que cada hora tenía 100 minutos, pero eran minutos suyos. Imagina quedar a comer.",
+      "unit": "minutos",
+      "answer": 144,
+      "math": "Un día tiene 24 × 60 = 1.440 minutos. Entre 10 horas: 144 minutos.",
+      "referenceExpression": "24 × 60 ÷ 10",
+      "assumptions": "Hablamos de la hora decimal que decretó la Convención el 24 de noviembre de 1793. Su uso obligatorio se suspendió el 7 de abril de 1795.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Fondation Napoléon · Revolutionary period skeleton clock",
+          "url": "https://www.napoleon.org/en/history-of-the-two-empires/objects/revolutionary-period-skeleton-clock",
+          "fact": "El decreto del 24 de noviembre de 1793 dividió el día en diez horas de 100 minutos. La medida se suspendió el 7 de abril de 1795."
+        }
+      ],
+      "reasoning": {
+        "heading": "La reunión de una hora",
+        "steps": [
+          "Si repartes 24 horas entre 10, cada trozo dura algo más de dos.",
+          "Son 2,4 horas de las nuestras: dos horas y 24 minutos.",
+          "En total, 144 minutos. Una reunión de una hora era ya motivo para otra revolución."
+        ]
+      },
+      "calc": {
+        "intro": "Repartimos los minutos de un día entre diez.",
+        "rows": [
+          {
+            "label": "Horas de un día",
+            "value": "24"
+          },
+          {
+            "label": "Minutos por hora",
+            "value": "× 60"
+          },
+          {
+            "label": "Horas revolucionarias",
+            "value": "÷ 10",
+            "source": 1
+          }
+        ],
+        "result": "Minutos por hora"
+      }
+    },
+    {
+      "id": "jornada-2027-03-06-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "transporte",
+      "ambito": "mundial",
+      "tag": "A toda máquina",
+      "title": "En 1896, el inglés Walter Arnold se llevó la primera multa por exceso de velocidad. ¿Por cuánto multiplicaba el límite permitido?",
+      "detail": "Cruzaba el pueblo de Paddock Wood en un auto Benz. Según Guinness, lo persiguió y lo atrapó un policía en bicicleta. Ese dato te puede ayudar.",
+      "unit": "veces el límite",
+      "answer": 4,
+      "math": "8 millas por hora ÷ 2 millas por hora = 4 veces.",
+      "referenceExpression": "8 ÷ 2",
+      "assumptions": "Es la primera según Guinness World Records. La velocidad es la que dan Guinness y la prensa de Kent; una revisión de Snopes no logró confirmarla en documentos de la época. El límite de 2 millas por hora era el de pueblos y ciudades.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Guinness World Records · Bizarre story of the horseless carriage charged with first speeding offence",
+          "url": "https://guinnessworldrecords.com/news/2024/1/bizarre-story-of-the-horseless-carriage-charged-with-first-speeding-offence-763941",
+          "fact": "Arnold iba a 8 millas por hora, unos 13 km/h, en una zona de 2, unos 3 km/h."
+        },
+        {
+          "title": "Kent Online · The story behind the UK's first speeding fine",
+          "url": "https://www.kentonline.co.uk/kent/news/the-story-of-the-uks-first-speeding-ticket-241472/",
+          "fact": "Iba a 8 millas por hora, cuatro veces el límite, y un policía lo persiguió en bicicleta."
+        }
+      ],
+      "reasoning": {
+        "heading": "Fugitivo a 13 por hora",
+        "steps": [
+          "El límite en los pueblos era de 2 millas por hora: unos 3 km/h, más lento que un paseo.",
+          "Una bicicleta lo alcanzó, así que tampoco volaba. Iba a 8 millas por hora, unos 13 km/h.",
+          "Multiplicaba por 4 el límite. Hoy lo adelantaría cualquiera que llegue tarde al autobús."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos su velocidad entre la permitida.",
+        "rows": [
+          {
+            "label": "Velocidad de Arnold",
+            "value": "8 millas/h",
+            "source": 1
+          },
+          {
+            "label": "Límite en el pueblo",
+            "value": "÷ 2 millas/h",
+            "source": 1
+          }
+        ],
+        "result": "Veces el límite"
+      }
+    }
+  ]
+}

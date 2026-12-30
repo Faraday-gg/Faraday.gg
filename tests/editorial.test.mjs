@@ -19,11 +19,11 @@ for(let i=0;i<total;i++){
  assert.deepEqual(day,getDay(date,{persist:false}),'La edición de una fecha es estable');
  for(const q of day.questions){assert(!ids.has(q.id));assert(!titles.has(q.title));assert(q.sources.length&&q.reasoning.steps.length&&Number.isFinite(q.answer)&&q.answer>0);assert(q.calc?.intro&&q.calc.result&&q.calc.rows.length>=2&&q.calc.rows.every(r=>r.label&&r.value),'Cuenta por pasos del banco');ids.add(q.id);titles.add(q.title)}
 }
-assert.equal(LAST_DAY,'2027-03-01');
+assert.equal(LAST_DAY,'2027-03-28');
 assert.equal(calendar('2026-12-15',{persist:false}).availableThrough,LAST_DAY,'El calendario llega hasta la última jornada escrita, aunque el banco de plantillas acabe antes');
 assert.equal(calendar('2026-12-15',{persist:false}).exhausted,false);
 assert(calendar('2026-12-15',{persist:false}).days.every(d=>d.id<='2026-12-15'),'El calendario no enseña jornadas futuras');
-assert.equal(getDay('2027-03-02',{persist:false}),null,'No repetir contenido al agotarse las jornadas');
+assert.equal(getDay('2027-03-29',{persist:false}),null,'No repetir contenido al agotarse las jornadas');
 assert.equal(getDay('2026-99-99',{persist:false}),null);
 assert.equal(madridDate(new Date('2026-11-09T23:00:00Z')),'2026-11-10');
 console.log(`OK: 21 fotos y razonamientos; ${total} ediciones nuevas (${writtenIds.size} escritas a mano), ${total*3} preguntas distintas; estabilidad y medianoche de Madrid.`);

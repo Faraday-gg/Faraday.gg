@@ -5,11 +5,11 @@
 - **Responsable:** Luis (`borgesinmas`); el paso 5, quien administre el proyecto de Vercel en uso (desde el 21 de diciembre de 2026, Luis en `Avora`)
 - **Contexto:** [decisión 0017](../decisiones/0017-jornada-diaria-generada-con-openai.md) y PR #27, ya fusionada en `preprod`
 
-El código que crea cada noche, a las 00:01 de Madrid, la jornada de mañana con 3 preguntas nuevas escritas por OpenAI ya está en el repositorio, pero **no funciona hasta completar estos pasos**. Mientras falte alguno no se rompe nada: la web sigue con las jornadas escritas a mano, que se acaban el **1 de marzo de 2027** ([decisión 0145](../decisiones/0145-jornadas-a-mano-hasta-marzo.md)). El 2 de marzo no habrá reto si para entonces no está activada o no se han escrito más.
+El código que crea cada noche, a las 00:01 de Madrid, la jornada de mañana con 3 preguntas nuevas escritas por OpenAI ya está en el repositorio, pero **no funciona hasta completar estos pasos**. Mientras falte alguno no se rompe nada: la web sigue con las jornadas escritas a mano, que se acaban el **28 de marzo de 2027** ([decisión 0145](../decisiones/0145-jornadas-a-mano-hasta-marzo.md)). El 29 de marzo no habrá reto si para entonces no está activada o no se han escrito más.
 
 Ya pasó una vez: las jornadas a mano acababan el 14 de diciembre de 2026, esta lista seguía pendiente y la web se quedó sin reto nuevo desde el 15.
 
-Las fechas con jornada escrita a mano no se generan. Por eso, aunque se active antes de marzo, no creará jornadas ni «lunes de la comunidad» hasta el 2 de marzo.
+Las fechas con jornada escrita a mano no se generan. Por eso, aunque se active antes, no creará jornadas ni «lunes de la comunidad» hasta el 29 de marzo.
 
 Nunca se escriben en el repositorio, en la bitácora ni en el chat de un agente la clave de OpenAI ni el secreto del cron.
 

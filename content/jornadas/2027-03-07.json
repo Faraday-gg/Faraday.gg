@@ -1,0 +1,186 @@
+{
+  "id": "2027-03-07",
+  "name": "Domingo",
+  "theme": "Votos, direcciones y aceitunas",
+  "questions": [
+    {
+      "id": "jornada-2027-03-07-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "cultura",
+      "ambito": "espana",
+      "tag": "La, la, la",
+      "title": "Massiel ganó Eurovisión 1968 con «La, la, la». De cada 100 votos que se repartieron, ¿cuántos fueron para ella?",
+      "detail": "Votaron 17 países, con 10 votos cada uno. Quedó por delante del británico Cliff Richard por un solo voto. La letra del estribillo ya te la sabes.",
+      "unit": "votos de cada 100",
+      "answer": 17.058823529411764,
+      "math": "17 países × 10 votos = 170. Massiel se llevó 29: 29 ÷ 170 × 100 = 17,1.",
+      "referenceExpression": "29 ÷ (17 × 10) × 100",
+      "assumptions": "Cada país tenía un jurado de diez personas, con un voto por persona, y no podía votar por su propia canción.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Eurovision Song Contest · London 1968, Final",
+          "url": "https://www.eurovision.com/eurovision-song-contest/london-1968/london-1968-final/",
+          "fact": "España ganó con 29 puntos y el Reino Unido quedó segundo con 28. El marcador recoge 17 países y suma 170 puntos."
+        },
+        {
+          "title": "Eurovisionworld · Eurovision 1968 Results",
+          "url": "https://eurovisionworld.com/eurovision/1968",
+          "fact": "Cada país tenía 10 jurados y cada jurado daba un punto a una canción."
+        }
+      ],
+      "reasoning": {
+        "heading": "Ganar con muy poquito",
+        "steps": [
+          "Diecisiete países a 10 votos son 170 votos en total.",
+          "Con 17 canciones, el reparto justo sería de 10 votos para cada una. Para ganar hacía falta bastante más, pero no la mitad.",
+          "Massiel sumó 29: solo 17 de cada 100. Con eso, y con muchos «la», le bastó."
+        ]
+      },
+      "calc": {
+        "intro": "Comparamos sus votos con todos los repartidos.",
+        "rows": [
+          {
+            "label": "Votos de Massiel",
+            "value": "29",
+            "source": 1
+          },
+          {
+            "label": "Países con jurado",
+            "value": "÷ 17",
+            "source": 1
+          },
+          {
+            "label": "Votos por país",
+            "value": "÷ 10",
+            "source": 2
+          },
+          {
+            "label": "Por cada 100",
+            "value": "× 100"
+          }
+        ],
+        "result": "Votos de cada 100"
+      }
+    },
+    {
+      "id": "jornada-2027-03-07-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "tecnologia",
+      "ambito": "mundial",
+      "tag": "No hay para todos",
+      "title": "Si repartieras las direcciones de internet clásicas, una por persona, ¿cuántas de cada 100 personas se quedarían sin ninguna?",
+      "detail": "Son las direcciones IPv4, esas de cuatro números con puntos, como 192.0.2.53. Cuentan todas las posibles, aunque algunas estén reservadas. Se diseñaron cuando internet cabía en una agenda.",
+      "unit": "personas de cada 100",
+      "answer": 48.25763520642247,
+      "math": "Hay 4.295 millones de direcciones para 8.301 millones de personas. Faltan 4.006 millones: 48,3 de cada 100.",
+      "referenceExpression": "(8300678396 − 4294967296) ÷ 8300678396 × 100",
+      "assumptions": "La población es la que calcula la ONU para 2026. Si quitamos las direcciones reservadas, se quedaría sin ella aún más gente. Las IPv6, más nuevas, no entran en la cuenta.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "ARIN · IPv4, Not Enough Addresses",
+          "url": "https://www.arin.net/vault/blog/2012/03/09/ipv4-not-enough-addresses/",
+          "fact": "Existen 4.294.967.296 direcciones IPv4."
+        },
+        {
+          "title": "Worldometer · World Population by Year (datos de la ONU)",
+          "url": "https://www.worldometers.info/world-population/world-population-by-year/",
+          "fact": "La población mundial en 2026 es de 8.300.678.396 personas."
+        }
+      ],
+      "reasoning": {
+        "heading": "Media humanidad sin conexión",
+        "steps": [
+          "Cada dirección usa 32 ceros y unos: da para unos 4.300 millones de combinaciones.",
+          "Somos unos 8.300 millones. Alcanza para poco más de la mitad.",
+          "Se quedarían sin dirección 48 de cada 100. Por eso los aparatos de una casa suelen compartir una y existe IPv6."
+        ]
+      },
+      "calc": {
+        "intro": "Contamos a quienes no les toca y los comparamos con el total.",
+        "rows": [
+          {
+            "label": "Personas",
+            "value": "8.300.678.396",
+            "source": 2
+          },
+          {
+            "label": "Direcciones IPv4",
+            "value": "− 4.294.967.296",
+            "source": 1
+          },
+          {
+            "label": "Entre todas las personas",
+            "value": "÷ 8.300.678.396",
+            "source": 2
+          },
+          {
+            "label": "Por cada 100",
+            "value": "× 100"
+          }
+        ],
+        "result": "Personas de cada 100"
+      }
+    },
+    {
+      "id": "jornada-2027-03-07-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "comida",
+      "ambito": "espana",
+      "tag": "Exprimidas a conciencia",
+      "title": "¿Cuántas aceitunas hacen falta para llenar una botella de un litro de aceite de oliva?",
+      "detail": "Son de la variedad picual, de olivos de Córdoba sin riego. Se aprovecha todo su aceite. Las del aperitivo no cuentan.",
+      "unit": "aceitunas",
+      "answer": 2019.22229080328,
+      "math": "Un litro pesa 916 g. Con un 20,62 % de aceite hacen falta 4.442 g de aceituna. A 2,2 g cada una: 2.019.",
+      "referenceExpression": "916 ÷ 0,2062 ÷ 2,2",
+      "assumptions": "Peso y aceite son los de un ensayo oficial en Espejo (Córdoba), de 2006 a 2017. Cambian con la variedad, el riego y el año: en el mismo ensayo, los olivos regados dieron aceitunas de hasta 2,86 g. En la almazara siempre se pierde algo de aceite. Un litro de aceite pesa entre 910 y 916 g; tomamos 916.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "IFAPA, Junta de Andalucía · Comunicación al XXXIX Congreso Nacional de Riegos",
+          "url": "https://rujapre.ujaen.es/bitstreams/6e8edc66-51a2-49b1-8519-f6f73bfd8909/download",
+          "fact": "En olivos picual de secano de Espejo (Córdoba), cada aceituna pesó 2,20 g de media y rindió un 20,62 % de aceite."
+        },
+        {
+          "title": "FAO y OMS, Codex Alimentarius · Normas para grasas y aceites vegetales",
+          "url": "https://www.fao.org/4/y2774e/y2774e04.htm",
+          "fact": "El aceite de oliva virgen pesa entre 0,910 y 0,916 veces lo que el agua, a 20 °C."
+        }
+      ],
+      "reasoning": {
+        "heading": "Dos mil para una ensalada",
+        "steps": [
+          "Solo una quinta parte de la aceituna es aceite. Para un litro hacen falta unos 4 kilos y medio.",
+          "Cada aceituna pesa poco más de 2 gramos: en un kilo entran unas 450.",
+          "Salen unas 2.000 aceitunas por botella. Trata con respeto la última gota."
+        ]
+      },
+      "calc": {
+        "intro": "Del peso del aceite pasamos al de las aceitunas.",
+        "rows": [
+          {
+            "label": "Peso de un litro",
+            "value": "916 g",
+            "source": 2
+          },
+          {
+            "label": "Parte que es aceite",
+            "value": "÷ 0,2062",
+            "source": 1
+          },
+          {
+            "label": "Peso de una aceituna",
+            "value": "÷ 2,2 g",
+            "source": 1
+          }
+        ],
+        "result": "Aceitunas por litro"
+      }
+    }
+  ]
+}

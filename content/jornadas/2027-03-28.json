@@ -1,0 +1,180 @@
+{
+  "id": "2027-03-28",
+  "name": "Domingo",
+  "theme": "Pascua, siestas y dinero",
+  "questions": [
+    {
+      "id": "jornada-2027-03-28-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "cultura",
+      "ambito": "mundial",
+      "tag": "Fiesta sin fecha fija",
+      "title": "El Domingo de Pascua cambia de fecha cada año. ¿En cuántos días distintos del calendario puede caer?",
+      "detail": "Este año toca hoy, 28 de marzo. La regla: es el domingo siguiente a la primera luna llena desde el 21 de marzo, cuando la Iglesia da por empezada la primavera del norte. Contamos la Pascua de católicos y protestantes.",
+      "unit": "fechas",
+      "answer": 35,
+      "math": "Del 22 al 31 de marzo van 10 fechas. Del 1 al 25 de abril, 25. En total, 35.",
+      "referenceExpression": "(31 − 22 + 1) + 25",
+      "assumptions": "La luna llena es la de las tablas de la Iglesia, que puede no coincidir con la del cielo. Muchas Iglesias ortodoxas usan otro calendario y suelen celebrarla otro día.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Observatorio Naval de Estados Unidos · The Date of Easter",
+          "url": "https://aa.usno.navy.mil/faq/easter",
+          "fact": "La Pascua nunca puede caer antes del 22 de marzo ni después del 25 de abril."
+        },
+        {
+          "title": "EarthSky · Easter is April 5 and Orthodox Easter is April 12",
+          "url": "https://earthsky.org/astronomy-essentials/easter-full-moon-vernal-equinox/",
+          "fact": "Hay 35 fechas en las que puede caer la Pascua. El 22 de marzo cayó por última vez en 1818 y volverá en 2285."
+        }
+      ],
+      "reasoning": {
+        "heading": "La Luna manda",
+        "steps": [
+          "Lo más pronto: luna llena el 21 de marzo, en sábado. La Pascua sería al día siguiente, el 22.",
+          "Lo más tarde: la luna llena se retrasa cuatro semanas, hasta el 18 de abril, y encima cae en domingo. Hay que esperar al 25.",
+          "Del 22 de marzo al 25 de abril hay 35 fechas. La primera es rarísima: no toca desde 1818 y no volverá hasta 2285."
+        ]
+      },
+      "calc": {
+        "intro": "Contamos las fechas posibles, mes a mes.",
+        "rows": [
+          {
+            "label": "Fechas de marzo, del 22 al 31",
+            "value": "10",
+            "source": 1
+          },
+          {
+            "label": "Fechas de abril, del 1 al 25",
+            "value": "+ 25",
+            "source": 1
+          }
+        ],
+        "result": "Fechas posibles"
+      }
+    },
+    {
+      "id": "jornada-2027-03-28-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "naturaleza",
+      "ambito": "mundial",
+      "tag": "La revancha de Esopo",
+      "title": "Una liebre y una tortuga gigante corren un kilómetro. ¿Cuántos minutos puede dormir la liebre para llegar justo a la vez?",
+      "detail": "En la fábula de Esopo se durmió demasiado. Esta vez pone el despertador. La tortuga es de las Galápagos y no para ni a saludar; la liebre corre siempre a tope.",
+      "unit": "minutos",
+      "answer": 103.33333333333334,
+      "math": "La tortuga tarda 104,2 minutos. La liebre, 0,8. La diferencia es la siesta: 103,3 minutos.",
+      "referenceExpression": "1000 ÷ 0,16 ÷ 60 − 1 ÷ 72 × 60",
+      "assumptions": "La tortuga va a 0,16 metros por segundo, la media medida en cinco adultas de las Galápagos. La liebre va a 72 km/h, la velocidad máxima que se le suele atribuir, sin una medición oficial; suponemos que aguanta así todo el kilómetro.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Journal of Experimental Biology, en Europe PMC · Giant Galapagos tortoises walk without inverted pendulum mechanical-energy exchange",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1242/jeb.01554&format=json&resultType=core",
+          "fact": "Cinco tortugas gigantes adultas caminaron a una media de 0,16 metros por segundo."
+        },
+        {
+          "title": "BBC Countryfile · Hare guide",
+          "url": "https://www.countryfile.com/mammals/hare-guide",
+          "fact": "Se han visto liebres correr a 72 km/h para escapar de un peligro."
+        },
+        {
+          "title": "Project Gutenberg · Aesop’s Fables",
+          "url": "https://www.gutenberg.org/cache/epub/11339/pg11339.txt",
+          "fact": "En la fábula, la liebre se tumba a dormir y la tortuga gana la carrera."
+        }
+      ],
+      "reasoning": {
+        "heading": "Siesta con despertador",
+        "steps": [
+          "Una tortuga gigante avanza unos 10 metros por minuto. Para un kilómetro necesita más de hora y media.",
+          "La liebre, a 72 km/h, lo hace en 50 segundos.",
+          "Le sobran 103,3 minutos: una siesta de hora y tres cuartos. Esopo tenía razón: el problema fue no despertarse."
+        ]
+      },
+      "calc": {
+        "intro": "Al tiempo de la tortuga le restamos el de la liebre.",
+        "rows": [
+          {
+            "label": "Carrera",
+            "value": "1.000 m",
+            "assumed": true
+          },
+          {
+            "label": "Paso de la tortuga",
+            "value": "÷ 0,16 m/s",
+            "source": 1
+          },
+          {
+            "label": "Segundos por minuto",
+            "value": "÷ 60"
+          },
+          {
+            "label": "Lo que tarda la liebre",
+            "value": "− 0,83 min",
+            "source": 2
+          }
+        ],
+        "result": "Minutos de siesta"
+      }
+    },
+    {
+      "id": "jornada-2027-03-28-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "dinero",
+      "ambito": "mundial",
+      "tag": "Se dice pronto",
+      "title": "¿Cuántos dólares produce la economía mundial mientras dices «dinero»?",
+      "detail": "Decirlo te lleva un segundo. Contamos todo lo que producen todos los países en 2026, repartido por igual entre día y noche, laborables y domingos. Dilo despacio y sale más.",
+      "unit": "dólares",
+      "answer": 4058973.110096398,
+      "math": "128 billones de dólares al año ÷ 31.536.000 segundos = unos 4,06 millones.",
+      "referenceExpression": "128003776000000 ÷ (365 × 24 × 3600) × 1",
+      "assumptions": "Es el PIB mundial de 2026 a precios corrientes que calcula el Fondo Monetario Internacional en su informe de octubre de 2026. Es una previsión y puede cambiar un poco. Un billón es un millón de millones.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Fondo Monetario Internacional · GDP, current prices (World Economic Outlook, octubre de 2026)",
+          "url": "https://www.imf.org/external/datamapper/NGDPD@WEO/WEOWORLD",
+          "fact": "El PIB mundial de 2026 se calcula en 128.003,776 miles de millones de dólares."
+        }
+      ],
+      "reasoning": {
+        "heading": "La palabra más cara",
+        "steps": [
+          "La economía del mundo produce unos 128 billones de dólares al año: un 128 con doce ceros.",
+          "Un año tiene unos 31 millones y medio de segundos.",
+          "Tocan a unos 4,06 millones de dólares por segundo. Decir «supercalifragilisticoespialidoso» ya sería una fortuna."
+        ]
+      },
+      "calc": {
+        "intro": "Repartimos lo que produce el mundo en un año entre sus segundos.",
+        "rows": [
+          {
+            "label": "PIB mundial de 2026",
+            "value": "128.003.776 millones de $",
+            "source": 1
+          },
+          {
+            "label": "Días del año",
+            "value": "÷ 365"
+          },
+          {
+            "label": "Segundos de un día",
+            "value": "÷ 86.400"
+          },
+          {
+            "label": "Lo que tardas en decirlo",
+            "value": "× 1 s",
+            "assumed": true
+          }
+        ],
+        "result": "Dólares por palabra"
+      }
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "id": "2027-03-14",
+  "name": "Domingo",
+  "theme": "Pi, piñas y murallas",
+  "questions": [
+    {
+      "id": "jornada-2027-03-14-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "lugares",
+      "ambito": "latam",
+      "tag": "Día de pi",
+      "title": "En la Mitad del Mundo, en Ecuador, rodeas la Tierra con una cuerda bien ajustada y luego la alargas un metro. ¿Cuántos centímetros se separa del suelo?",
+      "detail": "El hueco se reparte por igual en toda la vuelta y la Tierra es una bola lisa, sin montañas ni mares que estorben. Hoy es 14 de marzo, 3/14: el día de pi. No es casualidad.",
+      "unit": "centímetros",
+      "answer": 15.915494309189533,
+      "math": "100 cm ÷ (2 × π) = 15,9 cm.",
+      "referenceExpression": "100 ÷ (2 × π)",
+      "assumptions": "Suponemos una Tierra perfectamente redonda y una cuerda que no se estira. El tamaño del planeta no cambia el resultado: se cancela en la cuenta.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "The Worlds of David Darling · Rope around the Earth puzzle",
+          "url": "https://www.daviddarling.info/encyclopedia/R/rope-around-the-Earth_puzzle.html",
+          "fact": "Es un acertijo clásico: con un metro más de cuerda, queda a unos 16 cm del suelo en toda la vuelta."
+        },
+        {
+          "title": "Exploratorium · Pi Day",
+          "url": "https://www.exploratorium.edu/pi",
+          "fact": "El día de pi se celebra el 14 de marzo (3/14) desde 1988."
+        }
+      ],
+      "reasoning": {
+        "heading": "El metro que levanta el mundo",
+        "steps": [
+          "Lo normal es pensar que un metro repartido en 40.000 kilómetros no se nota.",
+          "Pero una vuelta mide unas 6,28 veces su radio. Si la vuelta crece 100 centímetros, el radio crece 100 entre 6,28.",
+          "Son 15,9 centímetros, y saldrían los mismos con una pelota de tenis. Por ese hueco se cuela un gato, en todo el planeta a la vez."
+        ]
+      },
+      "calc": {
+        "intro": "Lo que crece la vuelta, dividido entre dos veces pi.",
+        "rows": [
+          {
+            "label": "Cuerda de más",
+            "value": "100 cm",
+            "assumed": true
+          },
+          {
+            "label": "Dos veces pi",
+            "value": "÷ 6,2832"
+          }
+        ],
+        "result": "Centímetros de hueco"
+      }
+    },
+    {
+      "id": "jornada-2027-03-14-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "comida",
+      "ambito": "latam",
+      "tag": "Lluvia de piñas",
+      "title": "Costa Rica es el país que más piña fresca exporta. ¿Cuántas piñas salen al extranjero cada segundo?",
+      "detail": "Contamos piñas de 1,6 kg, con su corona, y repartimos lo de 2025 entre todos los segundos del año, también de noche. Sobre la pizza no nos pronunciamos.",
+      "unit": "piñas",
+      "answer": 45.582825976661596,
+      "math": "2,3 millones de toneladas ÷ 1,6 kg ÷ 31.536.000 segundos = 45,6 piñas.",
+      "referenceExpression": "2300000 × 1000 ÷ 1,6 ÷ 31536000",
+      "assumptions": "Exportaciones de 2025, dato provisional publicado por la FAO en octubre de 2026. El peso es un supuesto: 1,6 kg con corona es uno de los tamaños oficiales de la norma internacional, y las hay más grandes y más pequeñas.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "FAO · Major Tropical Fruits Market Review 2025",
+          "url": "https://openknowledge.fao.org/server/api/core/bitstreams/1be8ad06-74cf-4cde-9fe0-027215556c64/content",
+          "fact": "Costa Rica, el mayor exportador del mundo, vendió al exterior unos 2,3 millones de toneladas de piña en 2025."
+        },
+        {
+          "title": "Codex Alimentarius · Norma para la piña",
+          "url": "https://www.fao.org/input/download/standards/313/CXS_182e.pdf",
+          "fact": "El tamaño D corresponde a un peso medio de 1.600 gramos con corona."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un grifo de piñas",
+        "steps": [
+          "Si un país pequeño exportara un millón de toneladas al año, serían unos 32 kilos por segundo.",
+          "Costa Rica exporta 2,3 millones: unos 73 kilos por segundo.",
+          "A 1,6 kilos cada una son 45,6 piñas. En lo que has leído esto, han salido varios cientos."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos las toneladas a piñas y las repartimos por los segundos del año.",
+        "rows": [
+          {
+            "label": "Piña exportada en 2025",
+            "value": "2.300.000 toneladas",
+            "source": 1
+          },
+          {
+            "label": "Kilos por tonelada",
+            "value": "× 1.000"
+          },
+          {
+            "label": "Peso de una piña",
+            "value": "÷ 1,6 kg",
+            "assumed": true
+          },
+          {
+            "label": "Segundos de un año",
+            "value": "÷ 31.536.000"
+          }
+        ],
+        "result": "Piñas por segundo"
+      }
+    },
+    {
+      "id": "jornada-2027-03-14-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "arquitectura",
+      "ambito": "espana",
+      "tag": "Maratón romano",
+      "title": "Si corres un maratón por encima de la muralla romana de Lugo, ¿cuántas vueltas a la ciudad vieja tienes que dar?",
+      "detail": "Rodea entero el casco antiguo y se puede pasear por arriba, así que ni un semáforo. El maratón es el oficial, de 42,195 km. Los romanos la hicieron para cansar al enemigo, no a ti.",
+      "unit": "vueltas",
+      "answer": 19.931506849315067,
+      "math": "42.195 metros ÷ 2.117 metros = 19,9 vueltas.",
+      "referenceExpression": "42195 ÷ 2117",
+      "assumptions": "Usamos la longitud que da la UNESCO. Turismo de España da unos 2.120 metros, casi lo mismo, y alguna prensa publica 2.266, con los que saldrían 18,6 vueltas.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "UNESCO · Roman Walls of Lugo",
+          "url": "https://whc.unesco.org/en/list/987",
+          "fact": "La muralla mide 2.117 metros en total y conserva intactos el perímetro y el paseo superior."
+        },
+        {
+          "title": "World Athletics · Marathon",
+          "url": "https://worldathletics.org/disciplines/road-running/marathon",
+          "fact": "Un maratón mide 42,195 km."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-03-14-3.jpg",
+        "alt": "La muralla romana de Lugo vista desde arriba, con uno de sus torreones redondos y el paseo superior, junto a una calle con casas",
+        "credit": "Simon Burchell",
+        "url": "https://commons.wikimedia.org/wiki/File:Muralla_romana_de_Lugo_21.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "reasoning": {
+        "heading": "Correr en círculos, con vistas",
+        "steps": [
+          "Un casco antiguo se cruza andando en unos diez minutos. Rodearlo entero son unos dos kilómetros.",
+          "Con dos kilómetros justos por vuelta, el maratón serían 21 vueltas.",
+          "La muralla mide 2.117 metros: salen 19,9. Casi veinte veces por el mismo sitio, pero con mejores vistas que la cinta del gimnasio."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos el maratón entre lo que mide una vuelta.",
+        "rows": [
+          {
+            "label": "Un maratón",
+            "value": "42.195 metros",
+            "source": 2
+          },
+          {
+            "label": "Vuelta a la muralla",
+            "value": "÷ 2.117 metros",
+            "source": 1
+          }
+        ],
+        "result": "Vueltas a la muralla"
+      }
+    }
+  ]
+}
