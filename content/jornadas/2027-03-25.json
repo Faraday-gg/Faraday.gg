@@ -1,0 +1,163 @@
+{
+  "id": "2027-03-25",
+  "name": "Jueves",
+  "theme": "Puentes, puntos y pasos",
+  "questions": [
+    {
+      "id": "jornada-2027-03-25-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "arquitectura",
+      "ambito": "mundial",
+      "tag": "Se vende puente",
+      "title": "En 1968, Londres vendió su puente a un empresario, que lo montó en Arizona. ¿A cuántos dólares salió cada bloque de granito?",
+      "detail": "Repartimos el precio del puente entre los 10.276 bloques de su exterior, que viajaron numerados. Son dólares de 1968 y sin contar el envío, que fue bastante más caro.",
+      "unit": "dólares",
+      "answer": 239.39275982872712,
+      "math": "2.460.000 dólares ÷ 10.276 bloques = 239 dólares por bloque.",
+      "referenceExpression": "2460000 ÷ 10276",
+      "assumptions": "Es el precio de compra. El traslado, el montaje y el canal que pasa por debajo costaron unos 7 millones más. Es el Puente de Londres, no el de las dos torres: la oficina de turismo de Lake Havasu niega que el comprador los confundiera.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "History · How London Bridge Ended Up In Arizona",
+          "url": "https://www.history.com/articles/how-london-bridge-ended-up-in-arizona",
+          "fact": "En abril de 1968, Robert McCulloch compró el puente por 2.460.000 dólares."
+        },
+        {
+          "title": "Go Lake Havasu · London Bridge",
+          "url": "https://www.golakehavasu.com/london-bridge",
+          "fact": "Los 10.276 bloques exteriores de granito se numeraron y se enviaron a Lake Havasu City. El envío y el montaje costaron 7 millones."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un puente por piezas",
+        "steps": [
+          "Si hubiera costado un millón, cada bloque saldría a unos 100 dólares.",
+          "Costó casi dos millones y medio, así que tocan a algo menos de 250.",
+          "Son 239 dólares por piedra. El precio incluía 60.000 dólares de propina: mil por cada año que cumpliría el comprador al reabrirlo."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos el precio entre los bloques.",
+        "rows": [
+          {
+            "label": "Precio del puente",
+            "value": "2.460.000 $",
+            "source": 1
+          },
+          {
+            "label": "Bloques de granito",
+            "value": "÷ 10.276",
+            "source": 2
+          }
+        ],
+        "result": "Dólares por bloque"
+      }
+    },
+    {
+      "id": "jornada-2027-03-25-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "tecnologia",
+      "ambito": "mundial",
+      "tag": "Leer con los dedos",
+      "title": "El braille se escribe con seis puntos, y cada uno puede estar en relieve o no. ¿Cuántos signos distintos se pueden formar?",
+      "detail": "Tiene que haber al menos un punto en relieve: la casilla vacía no cuenta, porque se usa como espacio. Los puntos no cambian de sitio. Puedes contar con los dedos, que es muy apropiado.",
+      "unit": "signos",
+      "answer": 63,
+      "math": "2 × 2 × 2 × 2 × 2 × 2 = 64 combinaciones. Menos la vacía: 63.",
+      "referenceExpression": "2 × 2 × 2 × 2 × 2 × 2 − 1",
+      "assumptions": "Es el braille clásico de seis puntos. La ONCE cuenta 64 combinaciones, incluida la casilla vacía. Existe otro de ocho puntos, con más signos.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "ONCE · Braille",
+          "url": "https://www.once.es/servicios-sociales/braille",
+          "fact": "Los seis puntos permiten 64 combinaciones, incluida la que no tiene ningún punto, que sirve de espacio en blanco."
+        },
+        {
+          "title": "ONCE · El braille cumple 200 años de evolución",
+          "url": "https://www.once.es/noticias/el-braille-cumple-200-anos-de-evolucion-del-punzon-a-la-tecnologia",
+          "fact": "Louis Braille, nacido en 1809, propuso el sistema en 1825."
+        }
+      ],
+      "reasoning": {
+        "heading": "Seis puntos y un mundo entero",
+        "steps": [
+          "Con un punto hay dos opciones: relieve o nada. Con dos puntos, ya son cuatro.",
+          "Cada punto nuevo dobla la cuenta: 8, 16, 32 y 64.",
+          "Quitando la casilla vacía quedan 63 signos. Louis Braille ideó el sistema hacia 1825, cuando aún era un adolescente."
+        ]
+      },
+      "calc": {
+        "intro": "Dos opciones por punto, seis veces, menos la casilla vacía.",
+        "rows": [
+          {
+            "label": "Combinaciones de seis puntos",
+            "value": "64",
+            "source": 1
+          },
+          {
+            "label": "Casilla vacía",
+            "value": "− 1",
+            "source": 1
+          }
+        ],
+        "result": "Signos distintos"
+      }
+    },
+    {
+      "id": "jornada-2027-03-25-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "cultura",
+      "ambito": "espana",
+      "tag": "Jueves Santo en Sevilla",
+      "title": "El paso de la Exaltación es uno de los más pesados de la Semana Santa de Sevilla. ¿Cuántos kilos le tocan a cada costalero?",
+      "detail": "Un paso es la plataforma que lleva las imágenes por la calle. Debajo van 54 costaleros, que lo cargan sobre la nuca y casi a ciegas. Repartimos el peso a partes iguales.",
+      "unit": "kg",
+      "answer": 66.66666666666667,
+      "math": "3.600 kg ÷ 54 costaleros = 67 kg cada uno.",
+      "referenceExpression": "3600 ÷ 54",
+      "assumptions": "El peso es aproximado, según la prensa de 2026. En la calle la carga no se reparte por igual ni es constante. El número de costaleros puede variar: una guía de 2023 contaba 45.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "El Debate · ¿Cuáles son los pasos más grandes de la Semana Santa de Sevilla?",
+          "url": "https://www.eldebate.com/espana/andalucia/sevilla/20260328/cuales-pasos-grandes-semana-santa-sevilla_398752.html",
+          "fact": "El misterio de la Exaltación ronda los 3.600 kilos, repartidos entre 54 costaleros."
+        },
+        {
+          "title": "Visitar Sevilla · Iglesia de Santa Catalina",
+          "url": "https://www.visitarsevilla.com/iglesia-de-santa-catalina/",
+          "fact": "Da el mismo peso y los mismos 54 costaleros. La hermandad sale el Jueves Santo."
+        }
+      ],
+      "reasoning": {
+        "heading": "El peso de la devoción",
+        "steps": [
+          "Si el paso pesara 2.700 kilos, tocarían a 50 cada uno.",
+          "La Exaltación lleva una escena entera, con dos caballos incluidos, y ronda los 3.600.",
+          "Son 67 kilos por persona: como llevar a otra encima durante horas, y además al compás."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos el peso del paso entre quienes lo llevan.",
+        "rows": [
+          {
+            "label": "Peso del paso",
+            "value": "3.600 kg",
+            "source": 1
+          },
+          {
+            "label": "Costaleros",
+            "value": "÷ 54",
+            "source": 1
+          }
+        ],
+        "result": "Kilos por costalero"
+      }
+    }
+  ]
+}

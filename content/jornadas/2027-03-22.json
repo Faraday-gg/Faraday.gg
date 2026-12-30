@@ -1,0 +1,178 @@
+{
+  "id": "2027-03-22",
+  "name": "Lunes",
+  "theme": "Termitas, perritos y ajedrez",
+  "questions": [
+    {
+      "id": "jornada-2027-03-22-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "naturaleza",
+      "ambito": "mundial",
+      "tag": "Rascacielos de barro",
+      "title": "Si una termita catedral de 4 milímetros midiera 1,70 metros, ¿cuántos metros de alto tendrían sus termiteros más grandes?",
+      "detail": "Viven en Australia y levantan torres como la de la foto con tierra, saliva y excrementos. Arquitectos no tienen, pero tampoco vecinos que protesten.",
+      "unit": "metros",
+      "answer": 3400,
+      "math": "8 metros ÷ 4 milímetros = 2.000 veces su tamaño. Por 1,70 metros: 3.400 metros.",
+      "referenceExpression": "8 ÷ 0,004 × 1,7",
+      "assumptions": "Los 4 milímetros son un supuesto nuestro, parecido al que sale de la comparación que hace Guinness. Una descripción de 1898 le da unos 6: entonces serían unos 2.100 metros. Hay termiteros más altos de otras especies.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Guinness World Records · Tallest termite mound",
+          "url": "https://www.guinnessworldrecords.com/world-records/106950-tallest-termite-mound",
+          "fact": "Los termiteros de la termita catedral llegan a 8 metros. A escala humana equivalen a unas cuatro torres Burj Khalifa, de 829,8 metros, una encima de otra."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-03-22-1.jpg",
+        "alt": "Un termitero de barro rojizo, alto y acabado en punta, entre árboles del norte de Australia",
+        "credit": "J Brew",
+        "url": "https://commons.wikimedia.org/wiki/File:Cathedral_Termite_Mound_-_brewbooks.jpg",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      "reasoning": {
+        "heading": "Cuatro rascacielos, uno encima de otro",
+        "steps": [
+          "Los más grandes llegan a 8 metros: la altura de una casa de dos o tres pisos.",
+          "Para un bicho de 4 milímetros, eso es 2.000 veces su propio tamaño.",
+          "Con 1,70 de estatura serían 3.400 metros, unas cuatro veces el edificio más alto del mundo. Y sin ascensor."
+        ]
+      },
+      "calc": {
+        "intro": "Vemos cuántas termitas mide la torre y las cambiamos por personas.",
+        "rows": [
+          {
+            "label": "Termitero de los más altos",
+            "value": "8 m",
+            "source": 1
+          },
+          {
+            "label": "Largo de una termita",
+            "value": "÷ 0,004 m",
+            "assumed": true
+          },
+          {
+            "label": "Estatura de una persona",
+            "value": "× 1,70 m",
+            "assumed": true
+          }
+        ],
+        "result": "Metros a escala humana"
+      }
+    },
+    {
+      "id": "jornada-2027-03-22-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "comida",
+      "ambito": "mundial",
+      "tag": "Diez minutos de gloria",
+      "title": "Cuando Joey Chestnut batió el récord mundial de comer perritos calientes, ¿cuántos segundos tardaba en cada uno?",
+      "detail": "Fue en Las Vegas, en 2024: diez minutos de reloj y con el pan incluido. No consta que diera tiempo a pedir mostaza.",
+      "unit": "segundos",
+      "answer": 7.228915662650603,
+      "math": "Diez minutos son 600 segundos. Entre 83 perritos: 7,2 segundos.",
+      "referenceExpression": "10 × 60 ÷ 83",
+      "assumptions": "Es la media de los diez minutos. El récord es del 2 de septiembre de 2024 y no hemos encontrado otro mayor hasta diciembre de 2026. En el concurso de Nathan's, el más famoso, la mejor marca también es suya: 76, en 2021.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "NPR · Top dog Joey Chestnut beats his archrival and his own hot dog-eating world record",
+          "url": "https://www.npr.org/2024/09/03/nx-s1-5098967/joey-chestnut-hot-dog-eating-world-record",
+          "fact": "Chestnut comió 83 perritos calientes con pan en 10 minutos y superó su propio récord mundial, de 76."
+        },
+        {
+          "title": "ABC13 · Joey Chestnut and Miki Sudo repeat in Fourth of July contest",
+          "url": "https://abc13.com/amp/post/nathans-famous-hot-dog-eating-champs-joey-chestnut-miki-sudo-seek-repeat-fourth-july-contest/19447027/",
+          "fact": "En 2026 ganó el concurso de Nathan's con 66. El récord de ese concurso son los 76 que comió en 2021."
+        }
+      ],
+      "reasoning": {
+        "heading": "Ni tiempo de abrir la servilleta",
+        "steps": [
+          "Uno cada diez segundos ya parece imposible, y en diez minutos serían 60.",
+          "Él llegó a 83, más de ocho por minuto.",
+          "Salen 7,2 segundos por perrito. Tú tardas más en decidir si lo quieres con cebolla."
+        ]
+      },
+      "calc": {
+        "intro": "Repartimos el tiempo del concurso.",
+        "rows": [
+          {
+            "label": "Duración",
+            "value": "10 minutos",
+            "source": 1
+          },
+          {
+            "label": "Segundos por minuto",
+            "value": "× 60"
+          },
+          {
+            "label": "Perritos comidos",
+            "value": "÷ 83",
+            "source": 1
+          }
+        ],
+        "result": "Segundos por perrito"
+      }
+    },
+    {
+      "id": "jornada-2027-03-22-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "tecnologia",
+      "ambito": "mundial",
+      "tag": "Jaque al humano",
+      "title": "Deep Blue, la máquina que venció a Kaspárov, miraba 200 millones de posiciones de ajedrez por segundo. A una por segundo, ¿cuántos años tardarías tú en mirarlas?",
+      "detail": "Fue en Nueva York, en 1997. Tú miras una posición por segundo, sin dormir, sin comer y sin preguntar cómo se movía el caballo.",
+      "unit": "años",
+      "answer": 6.341958396752918,
+      "math": "200 millones de segundos ÷ 31.536.000 segundos que tiene un año = 6,3 años.",
+      "referenceExpression": "200000000 ÷ (60 × 60 × 24 × 365)",
+      "assumptions": "La velocidad es la que da IBM, que construyó la máquina. Mirar una posición por segundo es un supuesto, y muy generoso. Años de 365 días.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "IBM · Deep Blue",
+          "url": "https://www.ibm.com/history/deep-blue",
+          "fact": "Deep Blue podía evaluar 200 millones de posiciones de ajedrez por segundo. Ganó a Kaspárov en la revancha de 1997, en Nueva York."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un segundo muy largo",
+        "steps": [
+          "Un día tiene 86.400 segundos. A una posición por segundo, en un año entero miras unos 31,5 millones.",
+          "Para llegar a 200 millones necesitas algo más de seis años así.",
+          "Son 6,3 años para igualar un solo segundo de la máquina. Y luego te tocaría mover."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos 200 millones de segundos a años.",
+        "rows": [
+          {
+            "label": "Posiciones de un segundo",
+            "value": "200.000.000",
+            "source": 1
+          },
+          {
+            "label": "Posiciones que miras por segundo",
+            "value": "÷ 1",
+            "assumed": true
+          },
+          {
+            "label": "Segundos de un día",
+            "value": "÷ 86.400"
+          },
+          {
+            "label": "Días de un año",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Años mirando el tablero"
+      }
+    }
+  ]
+}

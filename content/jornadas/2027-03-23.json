@@ -1,0 +1,160 @@
+{
+  "id": "2027-03-23",
+  "name": "Martes",
+  "theme": "Vuelo, desvelo y sal",
+  "questions": [
+    {
+      "id": "jornada-2027-03-23-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "transporte",
+      "ambito": "mundial",
+      "tag": "De Nueva York a París",
+      "title": "En 1927, Charles Lindbergh cruzó el Atlántico solo y sin escalas. ¿A cuántos km/h fue de media?",
+      "detail": "Despegó junto a Nueva York y aterrizó en París 33 horas y media después. Sin copiloto, sin escalas y sin nadie que le pasara la merienda.",
+      "unit": "km/h",
+      "answer": 173.43283582089552,
+      "math": "5.810 km ÷ 33,5 horas = 173 km/h.",
+      "referenceExpression": "5810 ÷ 33,5",
+      "assumptions": "Distancia y tiempo son los que da el Smithsonian, que conserva el avión. Es la media de todo el viaje: en cada tramo pudo ir más rápido o más despacio.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Smithsonian National Air and Space Museum · Ryan NYP Spirit of St. Louis",
+          "url": "https://airandspace.si.edu/multimedia-gallery/2008-10049hjpg",
+          "fact": "Lindbergh voló 5.810 km entre Roosevelt Field (Nueva York) y París en 33 horas y 30 minutos."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-03-23-1.jpg",
+        "alt": "El avión Spirit of St. Louis en un campo de aviación en 1927, rodeado de hombres con sombrero",
+        "credit": "Agence Meurisse",
+        "url": "https://commons.wikimedia.org/wiki/File:L%27avion_de_Lindbergh_(le_Spirit_of_Saint-Louis)_sur_le_terrain,_1927_-_btv1b53241614t.jpg",
+        "license": "Public domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:L%27avion_de_Lindbergh_(le_Spirit_of_Saint-Louis)_sur_le_terrain,_1927_-_btv1b53241614t.jpg"
+      },
+      "reasoning": {
+        "heading": "Despacio, pero sin parar",
+        "steps": [
+          "De Nueva York a París hay casi 6.000 km.",
+          "En 30 horas justas saldrían a 200 km/h. Tardó un poco más, así que fue algo más lento.",
+          "5.810 entre 33,5 dan 173 km/h. Hoy lo adelantaría un tren rápido, pero ninguno cruza el Atlántico."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos la distancia entre las horas de vuelo.",
+        "rows": [
+          {
+            "label": "Nueva York a París",
+            "value": "5.810 km",
+            "source": 1
+          },
+          {
+            "label": "Tiempo de vuelo",
+            "value": "÷ 33,5 h",
+            "source": 1
+          }
+        ],
+        "result": "Velocidad media en km/h"
+      }
+    },
+    {
+      "id": "jornada-2027-03-23-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "cuerpo",
+      "ambito": "mundial",
+      "tag": "La noche más larga",
+      "title": "Para un trabajo de ciencias, Randy Gardner batió en 1964 el récord de tiempo sin dormir. ¿Cuántos partidos de fútbol seguidos habría podido ver?",
+      "detail": "Tenía 17 años. Los partidos son de 90 minutos, uno detrás de otro, sin descanso ni prórroga. No lo imites: es peligroso, y Guinness ya no admite este récord.",
+      "unit": "partidos",
+      "answer": 176,
+      "math": "264 horas × 60 ÷ 90 minutos = 176 partidos.",
+      "referenceExpression": "264 × 60 ÷ 90",
+      "assumptions": "Contamos las 264 horas que recoge la radio pública de Estados Unidos; otras fuentes añaden 25 minutos, que no dan para otro partido. Su marca se superó después.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "NPR · Lessons from sleeplessness: The 60th anniversary of Randy Gardner's world record",
+          "url": "https://www.npr.org/2024/01/28/1227217274/sleep-deprivation-record",
+          "fact": "El 8 de enero de 1964 llevaba 11 días seguidos despierto, 264 horas, un nuevo récord. Guinness dejó de seguir esta marca por sus efectos dañinos."
+        }
+      ],
+      "reasoning": {
+        "heading": "Once días de fútbol",
+        "steps": [
+          "Un partido dura hora y media, así que en un día entero caben 16.",
+          "Aguantó 11 días: 11 por 16 son 176 partidos.",
+          "Ganó el primer premio de la feria de ciencias y luego durmió 14 horas. Lo segundo sí se puede imitar."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos las horas a minutos y los repartimos en partidos.",
+        "rows": [
+          {
+            "label": "Tiempo despierto",
+            "value": "264 h",
+            "source": 1
+          },
+          {
+            "label": "Minutos por hora",
+            "value": "× 60"
+          },
+          {
+            "label": "Duración de un partido",
+            "value": "÷ 90 min",
+            "assumed": true
+          }
+        ],
+        "result": "Partidos seguidos"
+      }
+    },
+    {
+      "id": "jornada-2027-03-23-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "arquitectura",
+      "ambito": "latam",
+      "tag": "Bajar a rezar",
+      "title": "La Catedral de Sal de Zipaquirá, en Colombia, está dentro de una mina. Si fuera un edificio hacia abajo, ¿en qué piso subterráneo estaría?",
+      "detail": "Es un templo excavado en la sal, con su cruz y su viacrucis. Contamos pisos de 3 metros. Busca bien el botón en el ascensor.",
+      "unit": "pisos",
+      "answer": 60,
+      "math": "180 metros ÷ 3 metros por piso = 60 pisos.",
+      "referenceExpression": "180 ÷ 3",
+      "assumptions": "La profundidad es la que anuncia la propia catedral, redondeada. Otras fuentes hablan de unos 200 metros. Los 3 metros por piso los ponemos nosotros.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Catedral de Sal de Zipaquirá · Web oficial",
+          "url": "https://www.catedraldesal.gov.co",
+          "fact": "La catedral está a 180 metros bajo tierra."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un rascacielos del revés",
+        "steps": [
+          "Un edificio de 10 pisos mide unos 30 metros.",
+          "La catedral está a 180 metros bajo tierra: seis edificios de esos, uno debajo de otro.",
+          "Son 60 pisos hacia abajo. Pocas catedrales tienen el cielo tan lejos y, aun así, tan cerca."
+        ]
+      },
+      "calc": {
+        "intro": "Repartimos la profundidad en pisos.",
+        "rows": [
+          {
+            "label": "Profundidad",
+            "value": "180 m",
+            "source": 1
+          },
+          {
+            "label": "Altura de un piso",
+            "value": "÷ 3 m",
+            "assumed": true
+          }
+        ],
+        "result": "Pisos bajo tierra"
+      }
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "id": "2027-03-27",
+  "name": "Sábado",
+  "theme": "Barquilla, amaneceres y huevos",
+  "questions": [
+    {
+      "id": "jornada-2027-03-27-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "transporte",
+      "ambito": "espana",
+      "tag": "Viajera sin salir de casa",
+      "title": "La barquilla del Puente de Vizcaya solo cruza la ría, de orilla a orilla. ¿Cuántos años tarda en sumar una vuelta a la Tierra?",
+      "detail": "Cuelga del puente y lleva gente y autos entre Portugalete y Getxo, de día y de noche. Cada viaje son unos 150 metros. Contamos el ritmo de principios de 2026.",
+      "unit": "años",
+      "answer": 2.487492706665177,
+      "math": "26.851 viajes en tres meses son 107.404 al año. A 150 metros: 16.111 km. Y 40.075 ÷ 16.111 = 2,5 años.",
+      "referenceExpression": "40075 ÷ (26851 × 4 × 0,15)",
+      "assumptions": "Suponemos que todo el año va al ritmo del primer trimestre de 2026. En 2025 dio algunos viajes menos, porque a final de año se cambiaron los cables. La vuelta a la Tierra es por el ecuador.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Puente Bizkaia · Newsletter Primer Trimestre 2026",
+          "url": "https://puente-colgante.com/newsletters/newsletter-primer-trimestre-2026/",
+          "fact": "La barquilla realizó 26.851 viajes en el trimestre, más de 4.000 km."
+        },
+        {
+          "title": "Puente Bizkaia · Newsletter Primer Trimestre 2025",
+          "url": "https://puente-colgante.com/?p=59174",
+          "fact": "La barquilla realizó 26.290 viajes y recorrió 3.943,5 km: 150 metros por viaje."
+        },
+        {
+          "title": "NASA · Earth Fact Sheet",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+          "fact": "El radio de la Tierra en el ecuador es de 6.378,137 km, que dan una vuelta de 40.075 km."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-03-27-1.jpg",
+        "alt": "El Puente de Vizcaya, de hierro rojo, cruza la ría sobre un barco y su remolcador, con edificios en las dos orillas",
+        "credit": "Ebaki",
+        "url": "https://commons.wikimedia.org/wiki/File:Bizkaia_zubia_-_Puente_Bizkaia.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "reasoning": {
+        "heading": "Pasito a pasito",
+        "steps": [
+          "Un viaje cada cinco minutos, de día y de noche, son unos 300 al día.",
+          "A 150 metros por viaje, hace unos 45 kilómetros diarios: más que un maratón.",
+          "La vuelta a la Tierra son 40.075 kilómetros: unos 2,5 años. Y sin ver nada más que la orilla de enfrente."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos la vuelta a la Tierra entre lo que recorre en un año.",
+        "rows": [
+          {
+            "label": "Vuelta a la Tierra",
+            "value": "40.075 km",
+            "source": 3
+          },
+          {
+            "label": "Viajes en un año, a ese ritmo",
+            "value": "÷ 107.404",
+            "source": 1
+          },
+          {
+            "label": "Distancia de un viaje",
+            "value": "÷ 0,15 km",
+            "source": 2
+          }
+        ],
+        "result": "Años por vuelta"
+      }
+    },
+    {
+      "id": "jornada-2027-03-27-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "espacio",
+      "ambito": "mundial",
+      "tag": "Buenos días, otra vez",
+      "title": "El cosmonauta Valeri Poliakov pasó 437 días seguidos en el espacio. ¿Cuántas veces vio salir el sol?",
+      "detail": "Fue en la estación Mir, entre 1994 y 1995, y nadie ha hecho un viaje más largo. Contamos un amanecer por cada vuelta a la Tierra, aunque alguno le pillara dormido.",
+      "unit": "amaneceres",
+      "answer": 6822.077922077921,
+      "math": "437 días y 18 horas son 630.360 minutos. A una vuelta cada 92,4 minutos: unos 6.822 amaneceres.",
+      "referenceExpression": "(437 × 24 + 18) × 60 ÷ 92,4",
+      "assumptions": "Es una estimación con el tiempo que tardaba la Mir en dar una vuelta, que cambiaba un poco con la altura. Las vueltas publicadas no coinciden: unas fuentes dan 6.927 y otras, 7.075. No hemos encontrado un viaje más largo hasta diciembre de 2026.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Guinness World Records · Longest spaceflight",
+          "url": "https://www.guinnessworldrecords.com/world-records/66119-longest-manned-spaceflight",
+          "fact": "El vuelo de Valeri Poliakov duró 437 días, 17 horas, 58 minutos y 31 segundos, y terminó el 22 de marzo de 1995."
+        },
+        {
+          "title": "Encyclopedia Astronautica · Mir",
+          "url": "https://www.astronautix.com/m/mir.html",
+          "fact": "La Mir volaba a entre 387 y 395 km de altura y daba una vuelta cada 92,4 minutos."
+        },
+        {
+          "title": "Astronomy · Valeri Polyakov, record-breaking cosmonaut, dies at age 80",
+          "url": "https://www.astronomy.com/space-exploration/valeri-polyakov-record-breaking-cosmonaut-dies-at-age-80/",
+          "fact": "Dio 6.927 vueltas al planeta en 437 días, 17 horas y 58 minutos."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un amanecer cada hora y media",
+        "steps": [
+          "Una estación espacial da una vuelta a la Tierra en una hora y media, más o menos.",
+          "Eso son entre 15 y 16 amaneceres al día, y otros tantos atardeceres.",
+          "En 437 días y 18 horas salen unos 6.822. En casa tardarías casi 19 años en ver tantos, y madrugando."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos el viaje a minutos y lo dividimos entre lo que dura una vuelta.",
+        "rows": [
+          {
+            "label": "Duración del viaje",
+            "value": "10.506 horas",
+            "source": 1
+          },
+          {
+            "label": "Minutos por hora",
+            "value": "× 60"
+          },
+          {
+            "label": "Una vuelta a la Tierra",
+            "value": "÷ 92,4 min",
+            "source": 2
+          }
+        ],
+        "result": "Amaneceres"
+      }
+    },
+    {
+      "id": "jornada-2027-03-27-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "comida",
+      "ambito": "mundial",
+      "tag": "No paran ni para cacarear",
+      "title": "¿Cuántos huevos ponen las gallinas de todo el mundo cada segundo?",
+      "detail": "Solo de gallina: ni pato, ni codorniz, ni chocolate. Contamos los de 2024, el último año con datos de la FAO, la agencia de la ONU para la alimentación. Si tardas en contestar, se te acumulan.",
+      "unit": "huevos",
+      "answer": 56142.04377276867,
+      "math": "1,775 billones de huevos al año ÷ 31.622.400 segundos = unos 56.142.",
+      "referenceExpression": "1775346165000 ÷ (366 × 24 × 3600)",
+      "assumptions": "Es una estimación de la FAO e incluye los huevos que se guardan para criar pollitos. El año 2024 fue bisiesto, de 366 días. Un billón es un millón de millones.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "DataHub, con datos de FAOSTAT (FAO) · Egg Production by Country",
+          "url": "https://datahub.io/core/egg-production",
+          "fact": "Las gallinas del mundo pusieron unos 1,8 billones de huevos en 2024. El archivo de datos de la página da la cifra exacta: 1.775.346.165 miles."
+        },
+        {
+          "title": "FAO · Agricultural production statistics 2010-2024",
+          "url": "https://www.fao.org/statistics/highlights-archive/highlights-detail/agricultural-production-statistics-2010-2024/en",
+          "fact": "En 2024 se produjeron en el mundo 100 millones de toneladas de huevos, el 94 % de gallina."
+        }
+      ],
+      "reasoning": {
+        "heading": "Una tortilla sin fin",
+        "steps": [
+          "En el mundo hay unos 8.600 millones de gallinas ponedoras.",
+          "Cada una pone unos 205 huevos al año: algo más de uno cada dos días. Son casi 1,8 billones en total.",
+          "Un año tiene unos 31 millones y medio de segundos. Salen unos 56.142 huevos por segundo. Ve calentando la sartén."
+        ]
+      },
+      "calc": {
+        "intro": "Repartimos los huevos de un año entre todos sus segundos.",
+        "rows": [
+          {
+            "label": "Huevos de gallina en 2024",
+            "value": "1.775.346 millones",
+            "source": 1
+          },
+          {
+            "label": "Días de 2024",
+            "value": "÷ 366"
+          },
+          {
+            "label": "Segundos de un día",
+            "value": "÷ 86.400"
+          }
+        ],
+        "result": "Huevos por segundo"
+      }
+    }
+  ]
+}
