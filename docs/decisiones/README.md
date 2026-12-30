@@ -167,6 +167,7 @@ Registro de decisiones tomadas. Cada una en un archivo numerado `NNNN-titulo-bre
 | [0161](0161-avisos.md) | Los avisos: pocos, elegidos y que se apagan solos | Implementada; los de amigos y duelos, apagados hasta poner las claves | 2026-12-29 |
 | [0162](0162-plus-en-el-iphone.md) | Plus en el iPhone con la compra de Apple | Implementada y apagada (`APPLE_IAP`) | 2026-12-30 |
 | [0163](0163-premios-de-plus-a-la-vista.md) | Los premios de la pista Plus, a la vista y sin cofres al azar | Implementada | 2026-12-30 |
+| [0164](0164-desistimiento-y-titular.md) | Desistir de Plus en 14 días y contratar con todo claro | Implementada; el cobro sigue apagado | 2026-12-30 |
 
 ## Plantilla
 

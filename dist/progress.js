@@ -864,13 +864,16 @@ ${chosen?medalDetail(chosen,stats):''}
   // planOffer = lo que necesitan las ofertas y la página de Plus (dist/plus-page.js, decisión 0139): prices = el mensual
   // y el anual (de Stripe o, sin Stripe, los de referencia), managed = ya es cliente.
   const planOffer=()=>({plus,pending:!planKnown&&!!link.owner,linked,enabled:!!billing?.enabled,price:planPrice(),
-    prices:billing?.prices||(billing?.price?{month:billing.price}:{}),managed:!!billing?.managed,until:plusUntil});
+    prices:billing?.prices||(billing?.price?{month:billing.price}:{}),managed:!!billing?.managed,until:plusUntil,
+    // vende = quién vende; desistir = {hasta} mientras se puede desistir; apple = contratado en la app de iPhone (decisión 0164).
+    vende:billing?.vende,desistir:billing?.desistir,apple:!!billing?.apple});
   function planCard(){
     if(window.FaradayApp?.plus===false)return '';
     const price=planPrice();
     const until=plus&&plusUntil?`<small>Activo hasta el ${dateText(madrid(new Date(plusUntil)))}</small>`:'';
-    const action=!linked?'<button type="button" class="game-primary" data-plan-login>Entrar y descubrir Plus →</button>':billing?.managed?'<button type="button" class="game-primary" data-manage-plan>Gestionar mi suscripción</button>':!plus&&billing?.enabled?`<button type="button" class="game-primary" data-subscribe>Activar Plus${price?` · ${escapeHtml(price)}`:''} →</button>`:'';
-    const note=plus?'Tus ventajas ya están activas.':!linked?'Entra con tu cuenta para consultar el precio y la disponibilidad.':billing?.enabled?'Suscripción con renovación automática. Cancela cuando quieras desde tu perfil.':'Todavía no se puede contratar. Aquí verás el precio y podrás activarlo cuando esté disponible.';
+    const action=!linked?'<button type="button" class="game-primary" data-plan-login>Entrar y descubrir Plus →</button>':plus&&billing?.apple?'':billing?.managed?'<button type="button" class="game-primary" data-manage-plan>Gestionar mi suscripción</button>':!plus&&billing?.enabled?`<button type="button" class="game-primary" data-subscribe>Activar Plus${price?` · ${escapeHtml(price)}`:''} →</button>`:'';
+    const undo=plus&&billing?.desistir?`<p class="profile-plan-note"><a href="legal/desistir.html">Desistir del contrato aquí</a> · ${billing.desistir.hasta?`hasta el ${dateText(madrid(new Date(billing.desistir.hasta)))}`:'en los primeros 14 días'}</p>`:'';
+    const note=plus&&billing?.apple?'Lo contrataste en la app de iPhone: se gestiona en los ajustes del iPhone y las devoluciones se piden a Apple, en reportaproblem.apple.com.':plus?'Tus ventajas ya están activas.':!linked?'Entra con tu cuenta para consultar el precio y la disponibilidad.':billing?.enabled?'Suscripción con renovación automática. Cancela cuando quieras desde tu perfil.':'Todavía no se puede contratar. Aquí verás el precio y podrás activarlo cuando esté disponible.';
     return `<section class="profile-plan${plus?' is-plus':''}" aria-label="Faraday Plus">
       <p><b>FARADAY PLUS</b><span>${plus?'Activo':'Tu siguiente nivel'}</span></p>
       <h3>${plus?'Todo listo. Sigue jugando.':'Más juego. Menos pausas.'}</h3>
@@ -879,7 +882,7 @@ ${chosen?medalDetail(chosen,stats):''}
       <li><b>Duelos ilimitados</b><span>Que las ganas de revancha pongan el límite.</span></li>
       <li><b>Pase Plus</b><span>La pista Plus del pase de temporada, con misiones e hitos propios.</span></li>
       <li><b>Hazlo más tuyo</b><span>Piezas de suscriptor y ventas sin tope en el mercado.</span></li></ul>
-      ${action}${plus?'':'<button type="button" class="profile-plan-more" data-open-plus="perfil">Ver planes: mensual o anual</button>'}<p class="profile-plan-note">${note}</p>${until}
+      ${action}${plus?'':'<button type="button" class="profile-plan-more" data-open-plus="perfil">Ver planes: mensual o anual</button>'}<p class="profile-plan-note">${note}</p>${undo}${until}
       <p class="profile-plan-fair">Los premios se ganan jugando. El mismo mérito y las mismas recompensas para todos.</p>
     </section>`;
   }
@@ -1268,13 +1271,15 @@ ${tryBox()}
       return;
     }
     // Proteger la racha (decisión 0069): ayer cuenta como jugado y la racha sigue. Con cuenta lo cobra el servidor.
-    // Suscripción (decisión 0077): el servidor da la dirección de la página de pago de Stripe, o la de su portal, y se va a ella.
+    // Suscripción (decisión 0077): el servidor da la dirección del portal de Stripe y se va a ella.
     if('planLogin' in target.dataset){window.Auth?.open();return}
     if('authBorrar' in target.dataset){window.Auth?.erase();return}
     if('authLogout' in target.dataset){if(!target.disabled){target.disabled=true;window.Auth?.logout().finally(()=>{target.disabled=false})}return}
-    if('subscribe' in target.dataset||'managePlan' in target.dataset){
+    // Contratar pasa siempre por la página de Plus, que es la que lleva las condiciones y la casilla (decisión 0164).
+    if('subscribe' in target.dataset){openPlan({mode:'perfil'});return}
+    if('managePlan' in target.dataset){
       if(target.disabled)return;target.disabled=true;
-      serverAsk('subscribe' in target.dataset?'suscribirse':'gestionar-suscripcion',{},'No se pudo abrir la página de pago. Inténtalo otra vez.','Ya tienes la suscripción activa.').then(data=>{if(data?.url)location.href=data.url;else target.disabled=false});
+      serverAsk('gestionar-suscripcion',{},'No se pudo abrir la página de gestión. Inténtalo otra vez.').then(data=>{if(data?.url)location.href=data.url;else target.disabled=false});
       return;
     }
     if('shield' in target.dataset){

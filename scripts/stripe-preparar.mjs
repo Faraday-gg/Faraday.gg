@@ -16,7 +16,7 @@ export const LOOKUP=Object.freeze({month:'faraday_plus_month',year:'faraday_plus
 const PORTAL={customer_update:{enabled:false},invoice_history:{enabled:true},payment_method_update:{enabled:true},subscription_cancel:{enabled:true,mode:'at_period_end',proration_behavior:'none'},subscription_update:{enabled:false}};
 export const PERMISOS=`Permisos mínimos de una clave restringida (rk_…):
   Para este guion:  Products, Prices, Customer portal y Webhook Endpoints, con escritura. Para --comprobar basta con lectura.
-  Para el servidor: Checkout Sessions, Customer portal y Subscriptions, con escritura; Prices, con lectura.`;
+  Para el servidor: Checkout Sessions, Customer portal, Subscriptions y Refunds, con escritura; Prices, Customers, Invoices, PaymentIntents y Charges, con lectura.`;
 
 export class Aviso extends Error{}
 const mine=item=>item.metadata?.[STRIPE_MARK.key]===STRIPE_MARK.value;

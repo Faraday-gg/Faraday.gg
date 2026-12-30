@@ -12,13 +12,15 @@
   const TOP=['Duelos sin tope','Sin anuncios','Pista Plus del pase'];
   // Precios vistos sin cuenta (acción «plan-precios»): {enabled, prices}. null = todavía no se sabe.
   let publicOffer=null,asking=null,root=null,mode='general',chosen='year',wanted=null,back=null,busy=false;
+  // agreed = ha marcado la casilla de antes de pagar; nagged = ha pulsado el botón sin marcarla.
+  let agreed=false,nagged=false;
 
   function offer(){
     const own=window.Progress?.planOffer?.()||{};
     // Con cuenta y Stripe manda lo que dice el estado; si no, lo público (que sin Stripe trae los precios de referencia).
     if(own.linked&&own.enabled)return own;
     const prices=Object.keys(own.prices||{}).length?own.prices:publicOffer?.prices||{};
-    return {...own,enabled:!!(own.enabled||publicOffer?.enabled),prices};
+    return {...own,enabled:!!(own.enabled||publicOffer?.enabled),prices,vende:own.vende||publicOffer?.vende};
   }
   function askPrices(){
     if(asking||publicOffer)return asking;
@@ -102,21 +104,31 @@
     </fieldset>`;
   }
 
-  const dayText=date=>new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'long',timeZone:'Europe/Madrid'}).format(date);
+  // Con el año si no es este: el anual acaba en el que viene.
+  const yearOf=date=>new Intl.DateTimeFormat('es-ES',{year:'numeric',timeZone:'Europe/Madrid'}).format(date);
+  const dayText=date=>new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'long',...(yearOf(date)===yearOf(new Date())?{}:{year:'numeric'}),timeZone:'Europe/Madrid'}).format(date);
   // El botón y la letra pequeña. Va en el panel de compra y, en el móvil, en la barra fija de abajo.
   function checkout(data,where){
-    if(data.plus)return data.managed?`<button type="button" class="game-primary plus-page-cta" data-plus-manage>Gestionar mi suscripción</button>`:'';
+    if(data.plus){
+      if(data.apple)return '<p class="plus-page-legal">Contrataste Plus en la app de iPhone. Se gestiona y se cancela en los ajustes del iPhone, en tu nombre › Suscripciones. Las devoluciones se piden a Apple, en <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener">reportaproblem.apple.com</a>.</p>';
+      return (data.managed?`<button type="button" class="game-primary plus-page-cta" data-plus-manage>Gestionar mi suscripción</button>`:'')+
+        (data.desistir?`<p class="plus-page-legal"><a class="plus-page-withdraw" href="legal/desistir.html">Desistir del contrato aquí</a>${data.desistir.hasta?`Tienes hasta el ${dayText(data.desistir.hasta)}, incluido. `:'En los primeros 14 días. '}Te devolvemos todo.</p>`:'');
+    }
     const info=data.prices?.[chosen];
     if(!info)return '';
     const period=chosen==='year'?'al año':'al mes';
     // El botón solo lleva a la página de pago de Stripe; el que obliga a pagar es el de Stripe (decisión 0139).
     const label=!data.enabled?'Disponible muy pronto':!data.linked?'Entrar y activar Plus':'Continuar al pago';
-    return `<div class="plus-page-checkout is-${where}">
+    const every=chosen==='year'?'cada año':'cada mes',who=data.vende,terms='<a href="legal/terminos.html" target="_blank" rel="noopener">términos</a>';
+    // Lo que hay que saber antes de pagar y la casilla van en el panel, junto al precio; el servidor también la exige.
+    const before=where!=='panel'?'':`<p class="plus-page-legal">${data.enabled
+        ?`Hoy pagas ${esc(money(info.amount,info.currency))}, IVA incluido. Se renueva ${every} por el mismo precio hasta que canceles, cuando quieras, en «Gestionar mi suscripción». <strong>Tienes 14 días para arrepentirte y te devolvemos todo.</strong>${who?` Vende: ${esc([who.nombre,'NIF '+who.nif,who.domicilio,who.telefono,who.correo].join(', '))}.`:''} <a href="legal/terminos.html" target="_blank" rel="noopener">Términos</a> · <a href="legal/terminos.html#desistir" target="_blank" rel="noopener">Formulario de desistimiento</a>`
+        :'Todavía no se puede contratar. Estos son los precios con IVA incluido que tendrá cuando abra.'}</p>${data.enabled&&data.linked?`
+      <div class="plus-page-agree${nagged&&!agreed?' is-missing':''}"><input type="checkbox" id="plus-agree"${agreed?' checked':''} aria-describedby="plus-agree-note"><label for="plus-agree">Quiero que Plus empiece hoy, sin esperar a que pasen los 14 días para desistir. Sé que perdería ese derecho si el servicio ya se hubiera prestado por completo. Soy mayor de edad o tengo permiso de mi madre, padre o tutor. Acepto los ${terms}.</label>
+        <p id="plus-agree-note" role="alert">${nagged&&!agreed?'Marca la casilla para continuar.':''}</p></div>`:''}`;
+    return `<div class="plus-page-checkout is-${where}">${before}
       <button type="button" class="game-primary plus-page-cta" data-plus-buy${data.enabled?'':' disabled'}><span>${esc(label)}</span><span class="plus-page-cta-price">${esc(money(info.amount,info.currency))} ${period}</span></button>
       <p class="plus-page-trust"><span>${lock}Pago seguro con Stripe</span><span>Cancela cuando quieras</span></p>
-      ${where==='panel'?`<p class="plus-page-legal">${data.enabled
-        ?`Hoy pagas ${esc(money(info.amount,info.currency))}, IVA incluido. Se renueva automáticamente ${chosen==='year'?'cada año':'cada mes'} por el mismo importe hasta que canceles en tu perfil («Gestionar mi suscripción»). Sin permanencia: mantienes Plus hasta el final del periodo pagado.`
-        :'Todavía no se puede contratar. Estos son los precios con IVA incluido que tendrá cuando abra.'}</p>`:''}
     </div>`;
   }
   const lock='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
@@ -125,7 +137,7 @@
     ['¿Puedo cancelar cuando quiera?','Sí. En tu perfil, «Gestionar mi suscripción» abre el portal de pago, donde se cancela. Mantienes Plus hasta el final del periodo que ya has pagado y no se vuelve a cobrar.'],
     ['¿Plus da ventaja al jugar?','No. Las preguntas, los rangos, las clasificaciones y los faradios por jugar son los mismos para todos. Plus quita esperas y anuncios.'],
     ['¿Qué pasa con lo que consiga si cancelo?','Lo recogido del pase es tuyo para siempre. Las piezas de suscriptor solo se llevan mientras tengas Plus.'],
-    ['Soy menor de edad','Pide a una persona adulta que lo contrate o te acompañe. En Faraday no se compran monedas ni cofres sueltos.']
+    ['Soy menor de edad','Para contratar Plus tienes que ser mayor de edad o tener permiso de tu madre, padre o tutor. En Faraday no se compran monedas ni cofres sueltos.']
   ];
 
   function view(){
@@ -167,7 +179,10 @@
     root=document.createElement('div');root.className='plus-page';root.hidden=true;
     root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-labelledby','plus-page-title');
     document.body.append(root);
-    root.addEventListener('change',event=>{if(event.target.name==='plus-plan'){chosen=event.target.value;draw()}});
+    root.addEventListener('change',event=>{
+      if(event.target.name==='plus-plan'){chosen=event.target.value;draw()}
+      else if(event.target.id==='plus-agree'){agreed=event.target.checked;nagged=false;draw()}
+    });
     root.addEventListener('click',event=>{
       const target=event.target.closest('button');if(!target)return;
       if('plusClose' in target.dataset){close();return}
@@ -177,7 +192,7 @@
     root.addEventListener('keydown',event=>{
       // El foco no sale de la página mientras está abierta.
       if(event.key!=='Tab')return;
-      const items=[...root.querySelectorAll('button,input,summary,[tabindex]:not([tabindex="-1"])')].filter(node=>!node.disabled&&node.getClientRects().length);
+      const items=[...root.querySelectorAll('button,input,summary,a[href],[tabindex]:not([tabindex="-1"])')].filter(node=>!node.disabled&&node.getClientRects().length);
       if(!items.length)return;
       const first=items[0],last=items.at(-1);
       if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
@@ -189,8 +204,10 @@
     const data=offer();
     if(!data.enabled)return;
     if(!data.linked){close();window.Auth?.open?.();return}
+    // Sin la casilla, el botón lleva a ella: en el móvil está más arriba que el botón fijo.
+    if(!agreed){nagged=true;draw();const box=document.getElementById('plus-agree');box?.scrollIntoView({block:'center'});box?.focus({preventScroll:true});return}
     if(busy||!window.Progress?.ask)return;busy=true;button.disabled=true;
-    Progress.ask('suscribirse',{plan:chosen},'No se pudo abrir la página de pago. Inténtalo otra vez.','Ya tienes la suscripción activa.')
+    Progress.ask('suscribirse',{plan:chosen,acepto:true},'No se pudo abrir la página de pago. Inténtalo otra vez.','Ya tienes la suscripción activa.')
       .then(result=>{if(result?.url){location.href=result.url;return}busy=false;button.disabled=false});
   }
   function manage(button){
@@ -200,7 +217,7 @@
   }
 
   function open({mode:from='general'}={}){
-    build();mode=typeof from==='string'?from:'general';chosen=wanted==='month'?'month':'year';
+    build();mode=typeof from==='string'?from:'general';chosen=wanted==='month'?'month':'year';agreed=nagged=false;
     if(publicOffer?.failed)publicOffer=null; // Si la última vez no se pudo, se vuelve a preguntar.
     back=document.activeElement instanceof HTMLElement?document.activeElement:null;
     root.hidden=false;document.documentElement.classList.add('plus-page-open');root.scrollTop=0;
@@ -213,7 +230,7 @@
     if(back?.isConnected)back.focus();back=null;
   }
   // Al cambiar la cuenta, el plan o el pase, se vuelve a pintar con lo nuevo.
-  for(const name of ['faraday:plan','faraday:cuenta'])document.addEventListener(name,()=>{if(name==='faraday:cuenta')publicOffer=null;draw();if(name==='faraday:cuenta'&&root&&!root.hidden)askPrices()});
+  for(const name of ['faraday:plan','faraday:cuenta'])document.addEventListener(name,()=>{if(name==='faraday:cuenta'){publicOffer=null;agreed=nagged=false}draw();if(name==='faraday:cuenta'&&root&&!root.hidden)askPrices()});
   document.addEventListener('faraday:pase',draw);
   // En window y en captura: tras tocar un texto el foco no está en la página y Escape no le llegaba. Y no cierra lo de debajo.
   window.addEventListener?.('keydown',event=>{

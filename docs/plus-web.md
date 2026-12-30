@@ -22,7 +22,8 @@ La ventana dice la dirección, el correo, el código, las tarjetas y qué debe v
 - Rechaza las claves reales y no usa ninguna variable de Supabase.
 - Con Stripe hace falta una clave `sk_test_…`. Los avisos no llegan al ordenador: el guion los lee cada tres segundos y los entrega firmados. Así se prueba lo que hace el juego con ellos, no el destino de avisos.
 - Al adelantar el tiempo solo cambia el reloj del servidor: mira Plus, no el reto del día.
-- Hoy, devolver el dinero no quita Plus: hay que dar también de baja.
+- Devolver el último cobro quita Plus y cancela la suscripción, igual que en Stripe de verdad.
+- Para desistir: «Desistir del contrato aquí», en la página de Plus o en el perfil, o el enlace del correo de alta que se ve en `/prueba`.
 
 ## Activar
 
@@ -44,7 +45,17 @@ En este orden:
 7. **Aviso de renovación del plan anual**, en Stripe › Settings › Billing › Automatic: poner «Upcoming renewal events» en **30 días** antes de la primera venta (un cambio posterior vale desde el siguiente periodo) y dejar apagado «Send emails about upcoming renewals». El correo lo mandamos nosotros, porque la documentación de Stripe no dice que el suyo explique qué pasa si no se cancela.
 8. Comprobar y hacer una compra de verdad: ver Plus en el juego, recibir el correo de confirmación, darse de baja y devolverla desde Stripe.
 
-**Falta antes de cobrar:** el botón para arrepentirse en 14 días, la casilla y los datos de quien vende antes de pagar, los términos nuevos y decidir qué se hace con los faradios de Plus. **El código no lo comprueba: no pongas las variables hasta tenerlo.**
+**Falta antes de cobrar:** decidir qué se hace con los faradios de Plus. **El código no lo comprueba: no pongas las variables hasta tenerlo.**
+
+## Desistir y devolver
+
+En los primeros 14 días el cliente lo hace solo ([decisión 0164](decisiones/0164-desistimiento-y-titular.md)): se le devuelve todo, Plus acaba y recibe el acuse. Si algo falla a medias, los avisos de Stripe lo repiten unos tres días; el registro de Vercel dice «desistimiento sin terminar».
+
+- **Si lo pide por correo o con el formulario:** devuelve el cobro entero en Stripe y contéstale con la fecha y la hora en que lo recibiste. La suscripción se cancela sola y Plus acaba. El plazo cuenta desde que lo envía.
+- **Devolver a mano el último cobro, entero,** cancela la suscripción y quita Plus. Una devolución parcial o de un cobro anterior no cambia nada: si toca, cancela tú en Stripe.
+- **Disputa** del último cobro: igual, en cuanto el banco retira el dinero. Ganarla no devuelve Plus. La de un cobro anterior solo deja una nota en el registro.
+- **Si cambias la clave secreta de Stripe,** los enlaces para desistir de los correos ya enviados dejan de valer. Desde la cuenta y por correo sigue funcionando.
+- **Si el destino de avisos se creó antes de la 0164,** repite `stripe-preparar.mjs`: le añade los avisos de devolución y de disputa. Una clave restringida necesita además los permisos que dice `--ayuda`.
 
 ## Comprobar
 

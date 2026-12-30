@@ -48,7 +48,7 @@ const post=async(falso,path,params,method='POST')=>{const response=await falso.f
   // Los campos de esta versión: el final del periodo va en el artículo, y la suscripción de la factura, en `parent`.
   const sub=falso.ver('subscription',paid.subscription);assert.equal(sub.current_period_end,undefined);
   assert.deepEqual(await server.subscription(paid.subscription),{id:sub.id,player,customer:paid.customer,status:'active',periodEnd:Date.parse('2027-12-30T10:00:00Z'),
-    plan:'year',amount:999,currency:'eur',start:falso.ahora(),ending:false,sent:{alta:null,renovacion:null}});
+    plan:'year',amount:999,currency:'eur',start:falso.ahora(),ending:false,asked:true,invoice:falso.ver('subscription')[0].latest_invoice,withdrawn:null,sent:{alta:null,renovacion:null,desistimiento:null}});
   assert.equal(falso.ver('invoice',paid.invoice).subscription,undefined);
   const sent=[];await falso.entregar(async(url,{raw,headers})=>{const event=server.verify(raw,headers['Stripe-Signature']);assert.ok(event,'Firma buena');sent.push([url,event.type]);return {status:200}});
   assert.deepEqual(sent,[[HOOK,'customer.subscription.created'],[HOOK,'invoice.paid'],[HOOK,'checkout.session.completed']]);

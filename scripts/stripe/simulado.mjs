@@ -14,7 +14,7 @@ import {createHmac,randomBytes} from 'node:crypto';
 import {STRIPE_VERSION} from '../../lib/stripe.mjs';
 
 const DAY=86400,RETRIES=[3*DAY,2*DAY,2*DAY];
-const EVENTS=new Set(['*','charge.dispute.created','charge.refunded','charge.succeeded','checkout.session.completed','checkout.session.expired','customer.created','customer.deleted','customer.updated','customer.subscription.created','customer.subscription.deleted','customer.subscription.updated','invoice.created','invoice.finalized','invoice.paid','invoice.payment_action_required','invoice.payment_failed','invoice.payment_succeeded','invoice.upcoming','invoice.updated','invoice.voided','payment_intent.payment_failed','payment_intent.succeeded','price.created','price.updated','product.created','product.updated','refund.created','refund.updated']);
+const EVENTS=new Set(['*','charge.dispute.created','charge.dispute.funds_withdrawn','charge.refunded','charge.succeeded','checkout.session.completed','checkout.session.expired','customer.created','customer.deleted','customer.updated','customer.subscription.created','customer.subscription.deleted','customer.subscription.updated','invoice.created','invoice.finalized','invoice.paid','invoice.payment_action_required','invoice.payment_failed','invoice.payment_succeeded','invoice.upcoming','invoice.updated','invoice.voided','payment_intent.payment_failed','payment_intent.succeeded','price.created','price.updated','product.created','product.updated','refund.created','refund.updated']);
 
 class Fallo extends Error{
   constructor(status,message,{code,param,type='invalid_request_error'}={}){super(message);this.status=status;this.body={error:{type,message,...(code?{code}:{}),...(param?{param}:{})}}}
@@ -198,7 +198,7 @@ export function createSimulado({clave='sk_test_simulada',now=Date.now,cuenta={},
   function disputar(key){
     const paid=need('charge',all.get(intentOf(bill(key))).latest_charge);paid.disputed=true;
     const dispute=save({id:id('du'),object:'dispute',created:seconds(),livemode,amount:paid.amount,currency:paid.currency,charge:paid.id,payment_intent:paid.payment_intent,reason:'fraudulent',status:'needs_response',metadata:{}});
-    emit('charge.dispute.created',dispute);return structuredClone(dispute);
+    emit('charge.dispute.created',dispute);emit('charge.dispute.funds_withdrawn',dispute);return structuredClone(dispute);
   }
   // Lo siguiente que tiene que pasar: {at, run} o null.
   function nextStep(){

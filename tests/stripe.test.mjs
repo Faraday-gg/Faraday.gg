@@ -7,7 +7,7 @@ import path from 'node:path';
 import {randomUUID,createHash,createHmac} from 'node:crypto';
 import {createApi} from '../lib/api.mjs';
 import {fileStore} from '../lib/stores.mjs';
-import {createStripe,BILLING,PLUS_PRICES} from '../lib/stripe.mjs';
+import {createStripe,BILLING,PLUS_PRICES,TERMS} from '../lib/stripe.mjs';
 import {titularFromEnv} from '../lib/titular.mjs';
 import {createCorreo} from '../lib/correo.mjs';
 
@@ -16,6 +16,7 @@ let clock=Date.parse('2026-11-20T09:00:00Z');
 // Lo demás que hace falta para vender: titular y correo de mentira.
 const venta={titular:titularFromEnv({LEGAL_NOMBRE:'Nombre de Mentira',LEGAL_NIF:'00000000-FALSO',LEGAL_DOMICILIO:'Calle Inventada 0',LEGAL_CORREO:'contacto@example.test',LEGAL_TELEFONO:'000 000 000'}),
   correo:createCorreo({clave:'de-mentira',remitente:'no-responder@example.test',fetch:async()=>Response.json({},{status:201})})};
+const {missing:_,publicable:__,...vende}=venta.titular;
 const hashOf=player=>createHash('sha256').update(player).digest('hex');
 // La firma que pondría Stripe en un aviso.
 const sign=(raw,secret=WHSEC,at=clock)=>{const t=Math.floor(at/1000);return `t=${t},v1=${createHmac('sha256',secret).update(`${t}.${raw}`).digest('hex')}`};
@@ -57,9 +58,10 @@ const stripe=createStripe({secret:SECRET,webhookSecret:WHSEC,price:PRICE,priceYe
   const player='a'.repeat(64);
   assert.equal(await stripe.checkout({player,email:'luis@example.test',customer:null,origin:'https://faraday.test'}),'https://checkout.stripe.test/pagar');
   assert.deepEqual([sent().method,sent().path,sent().auth,sent().type],['POST','/v1/checkout/sessions','Bearer '+SECRET,'application/x-www-form-urlencoded']);
-  assert.deepEqual(sent().form,{mode:'subscription','line_items[0][price]':PRICE,'line_items[0][quantity]':'1',
-    'custom_text[submit][message]':'Faraday Plus se renueva automáticamente cada mes por el mismo importe hasta que lo canceles desde tu perfil. Sin permanencia.',success_url:'https://faraday.test/?suscripcion=ok',cancel_url:'https://faraday.test/?suscripcion=cancelada',
-    client_reference_id:player,customer_email:'luis@example.test','metadata[player]':player,'subscription_data[metadata][player]':player});
+  assert.deepEqual(sent().form,{mode:'subscription',submit_type:'pay','line_items[0][price]':PRICE,'line_items[0][quantity]':'1',
+    'custom_text[submit][message]':'Faraday Plus se renueva automáticamente cada mes por el mismo importe hasta que lo canceles desde tu perfil. Tienes 14 días para arrepentirte y te devolvemos todo.',success_url:'https://faraday.test/?suscripcion=ok',cancel_url:'https://faraday.test/?suscripcion=cancelada',
+    client_reference_id:player,customer_email:'luis@example.test','metadata[player]':player,'subscription_data[metadata][player]':player,
+    'subscription_data[metadata][empezar_hoy]':'2026-11-20T09:00:00.000Z','subscription_data[metadata][plan]':'month','subscription_data[metadata][terminos]':TERMS});
   await stripe.checkout({player,email:'luis@example.test',customer:'cus_9',origin:'https://faraday.test'});
   assert.equal(sent().form.customer,'cus_9');assert.equal(sent().form.customer_email,undefined,'Quien ya es cliente no crea otro');
   assert.equal(await stripe.portal({customer:'cus_9',origin:'https://faraday.test'}),'https://billing.stripe.test/portal');
@@ -68,7 +70,7 @@ const stripe=createStripe({secret:SECRET,webhookSecret:WHSEC,price:PRICE,priceYe
   // El final del periodo va en los artículos de la suscripción; en versiones antiguas de la API, en la suscripción.
   subs.set('sub_nueva',{id:'sub_nueva',status:'active',customer:'cus_1',metadata:{player},items:{data:[{current_period_end:1800000000},{current_period_end:1800000500}]}});
   subs.set('sub_vieja',{id:'sub_vieja',status:'trialing',customer:{id:'cus_2'},metadata:{},current_period_end:1790000000});
-  assert.deepEqual(await stripe.subscription('sub_nueva'),{id:'sub_nueva',player,customer:'cus_1',status:'active',periodEnd:1800000500000,plan:'month',amount:null,currency:'eur',start:0,ending:false,sent:{alta:null,renovacion:null}});
+  assert.deepEqual(await stripe.subscription('sub_nueva'),{id:'sub_nueva',player,customer:'cus_1',status:'active',periodEnd:1800000500000,plan:'month',amount:null,currency:'eur',start:0,ending:false,asked:false,invoice:null,withdrawn:null,sent:{alta:null,renovacion:null,desistimiento:null}});
   const vieja=await stripe.subscription('sub_vieja');assert.deepEqual([vieja.player,vieja.customer,vieja.status,vieja.periodEnd],[null,'cus_2','trialing',1790000000000]);
   await assert.rejects(stripe.subscription('sub_no_existe'),/Stripe respondió 404/);
 }
@@ -106,11 +108,13 @@ try{
 
   // Con Stripe: el estado trae el precio. Suscribirse pide cuenta con correo y devuelve la página de pago, que vuelve a esta dirección.
   const month={amount:499,currency:'eur',interval:'month'},year={amount:1499,currency:'eur',interval:'year'};
-  let s=await state(luis);assert.deepEqual([s.plus,s.billing],[false,{enabled:true,price:month,prices:{month,year},managed:false}]);
+  let s=await state(luis);assert.deepEqual([s.plus,s.billing],[false,{enabled:true,price:month,prices:{month,year},managed:false,vende}]);
   // Los precios se ven sin cuenta (decisión 0139). Con Stripe mandan los de Stripe.
-  assert.deepEqual((await post({action:'plan-precios'},null)).data,{enabled:true,prices:{month,year}});
+  assert.deepEqual((await post({action:'plan-precios'},null)).data,{enabled:true,prices:{month,year},vende});
   assert.equal((await post({action:'suscribirse'},null)).status,401);assert.equal((await post({action:'suscribirse'},'sin-correo:'+luis)).data.code,'cuenta');
-  let r=await post({action:'suscribirse'},luis);assert.deepEqual(r.data,{url:'https://checkout.stripe.test/pagar'});
+  // Sin la casilla no hay página de pago, y a Stripe ni se le pregunta.
+  {const antes=calls.length;for(const acepto of [undefined,false,'true',1])assert.deepEqual([(await post({action:'suscribirse',acepto},luis)).data.code,calls.length],['casilla',antes])}
+  let r=await post({action:'suscribirse',acepto:true},luis);assert.deepEqual(r.data,{url:'https://checkout.stripe.test/pagar'});
   assert.deepEqual([sent().form['line_items[0][price]'],sent().form['subscription_data[trial_period_days]']],[PRICE,undefined],'El mensual, sin días gratis');
   assert.match(sent().form['custom_text[submit][message]'],/cada mes por el mismo importe/);
   assert.deepEqual([sent().form.client_reference_id,sent().form.customer_email,sent().form.success_url],[hash,luis.slice(0,8)+'@example.test','http://juego.faraday.test/?suscripcion=ok']);
@@ -150,7 +154,7 @@ try{
   // La baja: deja de valer en el momento. Puede volver a suscribirse, ya como cliente.
   subs.get('sub_luis').status='canceled';r=await hook({type:'customer.subscription.deleted',data:{object:{id:'sub_luis'}}});assert.equal(r.status,200);
   s=await state(luis);assert.deepEqual([s.plus,s.plusUntil,s.billing.managed],[false,null,true]);
-  r=await post({action:'suscribirse'},luis);assert.equal(r.status,200);assert.deepEqual([sent().form.customer,sent().form.customer_email],['cus_luis',undefined]);
+  r=await post({action:'suscribirse',acepto:true},luis);assert.equal(r.status,200);assert.deepEqual([sent().form.customer,sent().form.customer_email],['cus_luis',undefined]);
 
   // Se suscribe otra vez. Lo que llegue tarde de la vieja, un cobro fallido o su baja, no le quita la nueva.
   subs.set('sub_nueva',{...subs.get('sub_luis'),id:'sub_nueva',status:'active'});await hook({type:'customer.subscription.created',data:{object:{id:'sub_nueva'}}});
@@ -165,7 +169,7 @@ try{
   for(const event of [{type:'charge.succeeded',data:{object:{id:'ch_1'}}},{type:'checkout.session.completed',data:{object:{id:'cs_2',subscription:null}}},{type:'customer.subscription.updated',data:{object:{id:'sub_ajena'}}},{type:'invoice.paid',data:{object:{id:'in_9'}}}])
     assert.deepEqual((await hook(event)).data,{received:true,ignored:true},event.type);
   // Si Stripe no responde, el aviso falla para que lo reintente; la página de pago dice que no está disponible.
-  down=true;assert.equal((await hook(paid)).status,500);assert.equal((await post({action:'suscribirse'},ana)).data.code,'cobro');down=false;
+  down=true;assert.equal((await hook(paid)).status,500);assert.equal((await post({action:'suscribirse',acepto:true},ana)).data.code,'cobro');down=false;
   subs.get('sub_luis').status='active';assert.equal((await hook(paid)).status,200);assert.equal((await state(luis)).plus,true);
 
   // Plan anual (decisión 0139): con los dos precios se ofrecen los dos. No hay prueba gratis, ni aunque se pida.
@@ -174,13 +178,13 @@ try{
     const both=createStripe({secret:SECRET,webhookSecret:WHSEC,price:PRICE,priceYear:'price_anual',trialDays:'7',fetch:fake,now:()=>clock});
     assert.deepEqual(both.plans(),['month','year']);
     const full=createApi({playedDays:async()=>200,store,persistDays:false,now:()=>clock,auth,stripe:both,...venta,log:()=>{}});
-    assert.deepEqual((await post({action:'plan-precios'},null,full)).data,{enabled:true,prices:{month,year}});
+    assert.deepEqual((await post({action:'plan-precios'},null,full)).data,{enabled:true,prices:{month,year},vende});
     const nueva=randomUUID();await post({action:'guardar',state:{v:1,xp:0},delta:0},nueva,full);
-    assert.deepEqual((await post({action:'estado'},nueva,full)).data.billing,{enabled:true,price:month,prices:{month,year},managed:false});
-    await post({action:'suscribirse',plan:'year'},nueva,full);
+    assert.deepEqual((await post({action:'estado'},nueva,full)).data.billing,{enabled:true,price:month,prices:{month,year},managed:false,vende});
+    await post({action:'suscribirse',acepto:true,plan:'year'},nueva,full);
     assert.deepEqual([sent().form['line_items[0][price]'],sent().form['subscription_data[trial_period_days]']],['price_anual',undefined]);
     assert.match(sent().form['custom_text[submit][message]'],/cada año por el mismo importe/,'Junto al botón de Stripe se explica la renovación anual');
-    await post({action:'suscribirse',plan:'semana'},nueva,full);assert.equal(sent().form['line_items[0][price]'],PRICE,'Un plan desconocido es el mensual');
+    await post({action:'suscribirse',acepto:true,plan:'semana'},nueva,full);assert.equal(sent().form['line_items[0][price]'],PRICE,'Un plan desconocido es el mensual');
   }
 
   console.log('stripe: OK');

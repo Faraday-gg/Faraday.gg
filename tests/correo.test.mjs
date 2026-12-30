@@ -65,7 +65,7 @@ async function mundo({cambia={},t=titular,c}={}){
   const yo={falso,registro,filas,post,montar,billing:montar(cambia),pasa:ms=>{extra+=ms},plus:()=>filas.get(PLAYER)?.until>falso.ahora(),
     entregar:()=>falso.entregar((url,{raw,headers})=>yo.billing.webhook(raw,headers['Stripe-Signature'],WEB)),
     aviso:(evento)=>{const {raw,headers}=falso.firmar(evento,secreto);return yo.billing.webhook(raw,headers['Stripe-Signature'],WEB)},
-    pedir:(action,más={})=>yo.billing.action({action,...más},{player:PLAYER,account:{email:YO},origin:WEB}),
+    pedir:(action,más={})=>yo.billing.action({action,acepto:true,...más},{player:PLAYER,account:{email:YO},origin:WEB}),
     async comprar(plan='year'){const {status}=await yo.pedir('suscribirse',{plan});assert.equal(status,200);const hecho=falso.pagar(falso.ver('checkout.session')[0].id);await yo.entregar();return hecho}};
   return yo;
 }
@@ -93,7 +93,7 @@ async function mundo({cambia={},t=titular,c}={}){
 // La confirmación: una por contrato, aunque los avisos se repitan, lleguen a la vez o pasen más de 30 minutos.
 {
   const uno=await mundo(),{subscription}=await uno.comprar(),{enviados}=uno.post;
-  assert.ok(uno.plus());assert.equal(enviados.length,1);assert.equal(enviados[0].to[0].email,YO);assert.equal(enviados[0].replyTo.email,titular.correo);assert.match(llano(enviados[0].textContent),/anual, 9,99 € al año/);
+  assert.ok(uno.plus());assert.equal(enviados.length,1);assert.equal(enviados[0].to[0].email,YO);assert.equal(enviados[0].replyTo.email,titular.correo);assert.match(enviados[0].textContent,/Nos pediste empezar hoy/);assert.match(enviados[0].textContent,/https:\/\/juego\.example\.test\/legal\/desistir\.html#t=sub_\w+\.[\w-]{43}/);assert.match(llano(enviados[0].textContent),/anual, 9,99 € al año/);
   assert.equal(uno.falso.ver('subscription',subscription).metadata.correo_alta,'si');assert.equal(uno.falso.ver('subscription',subscription).metadata.player,PLAYER,'No se pierde el jugador');
   const pagado=uno.falso.ver('event').find(evento=>evento.type==='invoice.paid');
   assert.equal((await uno.aviso(pagado)).status,200);uno.falso.adelantar(3*DAY);assert.equal((await uno.aviso(pagado)).status,200);assert.equal(uno.post.peticiones.length,1,'Ni se vuelve a pedir');

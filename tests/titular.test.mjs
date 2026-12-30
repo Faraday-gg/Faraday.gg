@@ -16,14 +16,14 @@ const sin=(...quita)=>Object.fromEntries(Object.entries(ENV).filter(([uno])=>!qu
 assert.deepEqual([titularFromEnv(ENV).missing,titularFromEnv(ENV).publicable],[[],true]);assert.equal(titularFromEnv({}).missing.length,5);
 for(const una of Object.keys(ENV)){
   for(const env of [sin(una),{...ENV,[una]:'  '}]){const t=titularFromEnv(env);assert.deepEqual([t.missing,t.publicable],[[una],una==='LEGAL_TELEFONO'],una)}
-  for(const página of PÁGINAS){const antes=leer(LEGAL,página),después=rellenarLegales(antes,titularFromEnv(sin(una)));if(una==='LEGAL_TELEFONO')assert.ok(!/legal-pending/.test(después));else assert.equal(después,antes)}
+  for(const página of PÁGINAS){const antes=leer(LEGAL,página),después=rellenarLegales(antes,titularFromEnv(sin(una)));if(una==='LEGAL_TELEFONO')assert.deepEqual([...new Set(después.match(/<span class="legal-pending">[^<]*<\/span>/g))],página==='terminos.html'?['<span class="legal-pending">[teléfono]</span>']:[]);else assert.equal(después,antes)}
 }
 assert.deepEqual(titularFromEnv({...ENV,LEGAL_CORREO:'sin arroba',LEGAL_TELEFONO:'luego'}).missing,['LEGAL_CORREO','LEGAL_TELEFONO'],'Lo que no vale, como si faltara');
 
 // Escapado, tal cual (los «$&» no son nada especial) y sin huecos.
 const hecho=rellenarLegales(leer(LEGAL,'terminos.html'),titularFromEnv(ENV));
 assert.ok(hecho.includes('Nombre &#60;b&#62;de&#60;/b&#62; &#34;Mentira&#34; &#38; Cía $&#38; $1'));assert.ok(hecho.includes('Calle D&#39;Inventada 0, 00000 Ningún Sitio'));assert.ok(!/legal-pending/.test(hecho));
-assert.ok(!hecho.includes('000 000 000')&&!rellenarLegales(leer(LEGAL,'privacidad.html'),titularFromEnv(ENV)).includes('000 000 000'),'El teléfono solo sale donde hay hueco para él');
+assert.ok(hecho.includes('000 000 000')&&!rellenarLegales(leer(LEGAL,'privacidad.html'),titularFromEnv(ENV)).includes('000 000 000'),'El teléfono solo sale donde hay hueco para él');
 const hueco='<span class="legal-pending">[teléfono]</span>';
 assert.equal(rellenarLegales(hueco,titularFromEnv(ENV)),'000 000 000');assert.equal(rellenarLegales(hueco,titularFromEnv(sin('LEGAL_TELEFONO'))),hueco);
 assert.throws(()=>rellenarLegales('<span class="legal-pending">[otra cosa]</span>',titularFromEnv(ENV)),/otra cosa/);

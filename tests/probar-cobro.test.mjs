@@ -44,7 +44,7 @@ function navegador(origen){
 let trampa=0;const cepo=http.createServer((req,res)=>{trampa++;res.end('{}')});await new Promise(listo=>cepo.listen(0,'127.0.0.1',listo));
 const ponerVariables=()=>Object.assign(process.env,{SUPABASE_URL:`http://127.0.0.1:${cepo.address().port}`,SUPABASE_SECRET_KEY:'mentira',STRIPE_SECRET_KEY:LIVE,STRIPE_PRICE_ID:'price_de_produccion',LEGAL_NOMBRE:'De producción',BREVO_API_KEY:'de-produccion'});
 
-// Con el Stripe de mentira: alta anual, ya soy Plus, renovar, cobro fallido, arreglarlo, devolver, baja y final.
+// Con el Stripe de mentira: alta anual, ya soy Plus, renovar, cobro fallido, arreglarlo, baja y final, devolver y desistir.
 {
   ponerVariables();
   const prueba=await arrancar({puerto:0,decir(){}}),yo=navegador(prueba.origen),{falso}=prueba;
@@ -54,14 +54,14 @@ const ponerVariables=()=>Object.assign(process.env,{SUPABASE_URL:`http://127.0.0
   assert.match(await panel(),/DE MENTIRA[\s\S]*Todavía no hay suscripción/);assert.match(await pulsar('baja'),/No hay ninguna suscripción en marcha/);assert.match(await pulsar('devolver'),/ningún cobro/);
 
   await yo.entrar();const antes=await yo.plus();assert.deepEqual([antes.plus,antes.billing.enabled,antes.billing.managed,antes.billing.prices.year.amount],[false,true,false,999]);
-  const abierta=await yo.progreso('suscribirse',{plan:'year'}),pago=abierta.dato.url;assert.ok(pago.startsWith(prueba.origen+'/simulado/pago/'),pago);
+  const abierta=await yo.progreso('suscribirse',{plan:'year',acepto:true}),pago=abierta.dato.url;assert.ok(pago.startsWith(prueba.origen+'/simulado/pago/'),pago);
   assert.match((await yo.ir(pago)).texto,/DE MENTIRA[\s\S]*9,99 €[\s\S]*cada año/);
   // Rechazada y confirmación sin aceptar: no se cobra y la página sigue abierta.
   const no=await yo.ir(pago+'/rechazada',{form:true});assert.match((await yo.ir(no.a)).texto,/Pago rechazado/);assert.equal((await yo.plus()).plus,false);
   const banco=await yo.ir(pago+'/autenticar',{form:true});assert.match((await yo.ir(banco.a)).texto,/confirmar el pago/);assert.equal((await yo.plus()).plus,false);
   const sí=await yo.ir(pago+'/buena',{form:true});assert.deepEqual([sí.status,sí.a],[303,prueba.origen+'/?suscripcion=ok']);
   const alta=await yo.plus();assert.deepEqual([alta.plus,alta.billing.managed],[true,true]);assert.ok(alta.plusUntil>falso.ahora()+365*DAY);
-  assert.match((await yo.ir(pago)).texto,/ya está cerrada/);assert.equal((await yo.progreso('suscribirse',{plan:'year'})).status,409);
+  assert.match((await yo.ir(pago)).texto,/ya está cerrada/);assert.equal((await yo.progreso('suscribirse',{plan:'year',acepto:true})).status,409);
   assert.match(await panel(),/activa, 9,99 € al año[\s\S]*tiene Plus hasta/);
   // El correo de confirmación se ve en el panel, con el titular de mentira, que sale también en los términos. No se manda.
   assert.deepEqual(prueba.correos.map(uno=>[uno.to[0].email,uno.subject]),[[CORREO,'Ya tienes Faraday Plus']]);assert.ok(prueba.correos[0].textContent.includes(prueba.origen+'/')&&prueba.correos[0].textContent.includes(TITULAR.domicilio));
@@ -69,7 +69,6 @@ const ponerVariables=()=>Object.assign(process.env,{SUPABASE_URL:`http://127.0.0
 
   assert.match(await pulsar('periodo'),/ha tocado renovar/);const renovada=await yo.plus();assert.ok(renovada.plus&&renovada.plusUntil>alta.plusUntil+360*DAY);
   assert.match(prueba.correos.at(-1).subject,/^Tu Plus anual se renueva el/);assert.equal(prueba.correos.length,2);
-  assert.match(await pulsar('devolver'),/Devueltos 9,99 €/);assert.equal((await yo.plus()).plus,true,'Hoy, devolver no quita Plus');assert.equal(falso.ver('refund').length,1);
 
   // Cobro fallido: tres días de margen, y al pagar vuelve el periodo entero.
   assert.match(await pulsar('fallo'),/ha fallado/);const margen=await yo.plus();assert.ok(margen.plus&&margen.plusUntil<=falso.ahora()+3*DAY);
@@ -84,8 +83,16 @@ const ponerVariables=()=>Object.assign(process.env,{SUPABASE_URL:`http://127.0.0
   assert.match(await pulsar('periodo'),/ya no debe tener Plus[\s\S]*no tiene Plus/);assert.equal((await yo.plus()).plus,false);
 
   // Quien vuelve paga con el mismo cliente. Si nadie arregla la tarjeta, tras los reintentos se queda sin Plus.
-  const otra=(await yo.progreso('suscribirse',{plan:'month'})).dato.url;await yo.ir(otra+'/buena',{form:true});assert.equal(falso.ver('customer').length,1);assert.equal((await yo.plus()).plus,true);
+  const otra=(await yo.progreso('suscribirse',{plan:'month',acepto:true})).dato.url;await yo.ir(otra+'/buena',{form:true});assert.equal(falso.ver('customer').length,1);assert.equal((await yo.plus()).plus,true);
   await pulsar('fallo');await pulsar('dias3');assert.match(await pulsar('mes'),/no tiene Plus/);assert.equal((await yo.plus()).plus,false);
+
+  // Devolver el cobro en Stripe quita Plus y cancela. Desistir, con la cuenta o con el enlace del correo, también.
+  const contratar=async()=>{const {url}=(await yo.progreso('suscribirse',{plan:'year',acepto:true})).dato;await yo.ir(url+'/buena',{form:true});assert.equal((await yo.plus()).plus,true)};
+  await contratar();assert.match(await pulsar('devolver'),/Devueltos 9,99 €[\s\S]*terminada[\s\S]*no tiene Plus/);assert.equal((await yo.plus()).plus,false);assert.equal(falso.ver('refund').length,1);
+  await contratar();assert.ok((await yo.plus()).billing.desistir.hasta>falso.ahora());const enlace=/#t=(\S+)/.exec(prueba.correos.at(-1).textContent)[1];
+  assert.equal((await yo.progreso('desistir-ver')).dato.estado,'abierto');const hecho=await yo.progreso('desistir',{enlace,nombre:'Nombre de Mentira',correo:CORREO});
+  assert.deepEqual([hecho.dato.estado,hecho.dato.terminado,hecho.dato.enviado],['hecho',true,true]);assert.equal((await yo.plus()).plus,false);await prueba.leer();
+  assert.equal(falso.ver('refund').length,2);assert.equal(prueba.correos.filter(uno=>/desistimiento/.test(uno.subject)).length,1);assert.equal((await yo.ir('/legal/desistir.html')).status,200);
 
   // Los botones solo valen desde estas páginas; un aviso sin firma no entra.
   assert.equal((await fetch(prueba.origen+'/prueba/ya',{method:'POST',headers:{Origin:'https://otra.example.test'}})).status,403);
@@ -101,7 +108,7 @@ const ponerVariables=()=>Object.assign(process.env,{SUPABASE_URL:`http://127.0.0
   const prueba=await arrancar({clave:TEST,puerto:0,cada:20,decir:línea=>dicho.push(línea),fetch:async(url,init)=>{assert.equal(new URL(url).hostname,'api.stripe.com');if(caído)throw Error('sin red con '+TEST);return stripe.fetch(url,init)}}),yo=navegador(prueba.origen);
   const esperar=async mira=>{for(let i=0;i<150;i++){if(await mira())return;await new Promise(listo=>setTimeout(listo,20))}assert.fail('No ha llegado')};
   assert.equal(stripe.ver('price').length,2);assert.equal(stripe.ver('webhook_endpoint').length,0);
-  await yo.entrar();const {url}=(await yo.progreso('suscribirse',{plan:'year'})).dato;assert.match(url,/^https:\/\/checkout\.stripe\.test\//);
+  await yo.entrar();const {url}=(await yo.progreso('suscribirse',{plan:'year',acepto:true})).dato;assert.match(url,/^https:\/\/checkout\.stripe\.test\//);
   const {subscription}=stripe.pagar(url.split('/').pop());await esperar(async()=>(await yo.plus()).plus);
   assert.ok(stripe.llamadas.some(una=>una.method==='GET'&&una.path==='/events'));
   await esperar(()=>dicho.some(línea=>/checkout\.session\.completed/.test(línea)));
@@ -111,7 +118,7 @@ const ponerVariables=()=>Object.assign(process.env,{SUPABASE_URL:`http://127.0.0
   caído=true;await esperar(()=>dicho.some(línea=>/se sigue intentando/.test(línea)));await new Promise(listo=>setTimeout(listo,100));caído=false;
   assert.equal(dicho.filter(línea=>/se sigue intentando/.test(línea)).length,1);
   await yo.ir('/prueba/devolver',{form:true});assert.equal(stripe.ver('refund').length,1);
-  await yo.ir('/prueba/ya',{form:true});assert.equal(stripe.ver('subscription',subscription).status,'canceled');await esperar(async()=>!(await yo.plus()).plus);
+  await esperar(()=>stripe.ver('subscription',subscription).status==='canceled');await esperar(async()=>!(await yo.plus()).plus);
   assert.equal(dicho.filter(línea=>/checkout\.session\.completed/.test(línea)).length,1);assert.ok(!dicho.join('\n').includes(TEST));
   await prueba.cerrar();
 }

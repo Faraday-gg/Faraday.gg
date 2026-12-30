@@ -88,11 +88,11 @@ export async function arrancar({clave='',puerto=4450,fetch:pedir=globalThis.fetc
   const ACCIONES={
     baja:['Baja al final del periodo','Sigue con Plus hasta la fecha pagada.',async()=>{const sub=await viva();await stripe.call('POST','/subscriptions/'+sub.id,{cancel_at_period_end:true});return `Dada de baja. Debe seguir con Plus hasta el ${fecha(final(sub))}.`}],
     ya:['Baja inmediata','Pierde Plus ahora. No devuelve el dinero.',async()=>{await stripe.call('DELETE','/subscriptions/'+(await viva()).id);return 'Cancelada: ya no debe tener Plus.'}],
-    devolver:['Devolver el último cobro','No da de baja: hoy, devolver el dinero no quita Plus.',async()=>{
+    devolver:['Devolver el último cobro','Quita Plus y cancela la suscripción: no se vuelve a cobrar.',async()=>{
       if(!suscripción)throw new Aviso('Todavía no hay ningún cobro que devolver.');
       const factura=(await stripe.all('/invoices',{subscription:suscripción,status:'paid'}))[0],pago=factura&&(await stripe.all('/invoice_payments',{invoice:factura.id,status:'paid'}))[0]?.payment.payment_intent;
       if(!pago)throw new Aviso('No hay ningún cobro que devolver.');
-      await stripe.call('POST','/refunds',{payment_intent:pago});return `Devueltos ${euros(factura.amount_paid)}. Plus sigue como estaba.`}],
+      await stripe.call('POST','/refunds',{payment_intent:pago});return `Devueltos ${euros(factura.amount_paid)}. Ya no debe tener Plus y la suscripción se cancela.`}],
     ...(falso?TIEMPO:{})
   };
 
@@ -184,13 +184,14 @@ ${mentira?'STRIPE DE MENTIRA: no hay cuenta, ni internet, ni dinero.':'TU STRIPE
 
 1. Abre una ventana de incógnito del navegador en  ${origen}
 2. Entra con el correo  ${CORREO}  y el código  ${CÓDIGO}  (no llega ningún correo)
-3. Abre Faraday Plus, elige el plan anual y pulsa el botón de contratar.
+3. Abre Faraday Plus, elige el plan anual, marca la casilla y pulsa el botón de contratar.
 4. Paga ${mentira?'con los botones de la página de pago:':'con una de estas tarjetas (caducidad futura; CVC y nombre, los que quieras):'}
      ${mentira?'Tarjeta buena           ':'4242 4242 4242 4242     '}  vuelves al juego y en unos segundos ya eres Plus
      ${mentira?'Tarjeta rechazada       ':'4000 0000 0000 0002     '}  sale el rechazo, no se cobra y puedes probar otra
      ${mentira?'La que pide confirmación':'4000 0027 6000 3184     '}  pregunta antes: si confirmas, Plus; si no, nada
 5. En tu perfil, «Gestionar mi suscripción» y cancela: debes seguir con Plus hasta la fecha pagada.
-6. ${mentira?'Renovar, cobro fallido, devolución y adelantar el tiempo':'Baja y devolución'}, y los correos:  ${origen}/prueba
+6. Para desistir en los primeros 14 días: «Desistir del contrato aquí», en la página de Plus o en tu perfil. Plus acaba al momento.
+7. ${mentira?'Renovar, cobro fallido, devolución y adelantar el tiempo':'Baja y devolución'}, y los correos:  ${origen}/prueba
 
 Para acabar, pulsa Ctrl+C. Se borra todo lo de la prueba en este ordenador.${mentira?'':'\nEn Stripe, en pruebas, se quedan el producto, los precios y los clientes de mentira.'}
 `;

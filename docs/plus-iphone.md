@@ -48,10 +48,9 @@ En la app no se nombra Stripe ni se dice cómo pagar en la web. `scripts/ios/tex
 | --- | --- | --- |
 | 33 (web) | «No incluye el Salón, las apuestas, la voz, los anuncios ni la suscripción Plus.» | «No incluye el Salón, las apuestas, la voz ni los anuncios. La suscripción Plus se puede contratar también en ella, con la compra de Apple.» |
 | 34 (app) | «La aplicación para iPhone es gratuita y, si entras con tu cuenta, sigues la misma partida que en la web.» | «La aplicación para iPhone se descarga y se juega gratis. Incluye una suscripción opcional, Faraday Plus. Si entras con tu cuenta, sigues la misma partida que en la web.» |
-| 40 | «, y para suscribirte,» solo se lee en la web | Quitar `data-solo-web` de ese trozo |
 | 69 (app) | «7. Precio» | «7. Suscripción Plus» |
 | 70 (app) | «La aplicación es gratuita y no incluye compras.» | «Jugar es gratis. Faraday Plus es una suscripción opcional, mensual o anual, que quita las esperas y el tope diario de duelos. Antes de pagar verás el precio y cada cuánto se cobra. El pago lo cobra Apple en tu cuenta de Apple al confirmar la compra. Se renueva sola por el mismo periodo, salvo que la canceles al menos 24 horas antes de que acabe, en los ajustes de tu iPhone (tu nombre › Suscripciones). Si la cancelas, conservas Plus hasta el final del periodo pagado. Las devoluciones las tramita Apple en reportaproblem.apple.com. Borrar tu cuenta de Faraday no cancela la suscripción: cancélala antes en tu iPhone.» |
-| 72 (web) | «Si borras tu cuenta, se cancela en ese momento. Plus no se vende en la aplicación para iPhone.» | «Si borras tu cuenta, se cancela en ese momento. Si contrataste Plus en la aplicación para iPhone, lo cobra Apple: se cancela en los ajustes del iPhone, y borrar tu cuenta no la cancela.» |
+| 73 (web) | «Si borras tu cuenta, se cancela en ese momento. Plus no se vende en la aplicación para iPhone.» | «Si borras tu cuenta, se cancela en ese momento. Si contrataste Plus en la aplicación para iPhone, lo cobra Apple: se cancela en los ajustes del iPhone, y borrar tu cuenta no la cancela.» |
 
 La línea 65 («No se compran con dinero», sobre faradios y objetos) sigue valiendo: no se venden sueltos, y la pista Plus da premios fijos que se ven antes de pagar ([decisión 0163](decisiones/0163-premios-de-plus-a-la-vista.md)).
 
@@ -94,4 +93,4 @@ Para apagarlo, quitar `APPLE_IAP` y volver a desplegar: la app deja de enseñar 
 - A la fecha de fin se le suman 24 horas mientras la suscripción se renueva sola, para que no se corte mientras llega el aviso de la renovación.
 - No se consulta a Apple si un certificado ha sido revocado, ni se le pregunta por el estado de una compra: basta con lo que firma.
 - La página de la app anuncia solo «Sin esperas» y «Duelos sin tope». La pista Plus del pase no se menciona. Ya no reparte cofres al azar, sino premios fijos ([decisión 0163](decisiones/0163-premios-de-plus-a-la-vista.md)), así que la norma 3.1.1 de Apple sobre probabilidades no le afecta.
-- En la web, quien tiene Plus de Apple todavía no lee que se gestiona en el iPhone.
+- En la web, quien tiene Plus de Apple lee que se gestiona en el iPhone y que las devoluciones se piden a Apple ([decisión 0164](decisiones/0164-desistimiento-y-titular.md)).

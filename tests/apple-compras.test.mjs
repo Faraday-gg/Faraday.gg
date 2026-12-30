@@ -341,7 +341,7 @@ try{
     for(let vez=0;vez<2;vez++)assert.equal((await post({action:'plan-precios',prepararApple:cuenta(uno)},uno,otraApi)).status,200);
     assert.deepEqual([...new Set(expiradas)],['/v1/checkout/sessions/cs_test/expire']);
     // Volver atrás en la página de Stripe y elegir otro plan enseguida también se puede.
-    for(let vez=0;vez<2;vez++)assert.equal((await post({action:'suscribirse'},uno,otraApi)).status,200);
+    for(let vez=0;vez<2;vez++)assert.equal((await post({action:'suscribirse',acepto:true},uno,otraApi)).status,200);
     const caída=createStripe({secret:SECRET,price:'price_prueba',fetch:async url=>url.includes('/prices/')?Response.json({unit_amount:199,currency:'eur'}):Response.json({},{status:500})});
     assert.equal((await post({action:'plan-precios',prepararApple:cuenta(uno)},uno,createApi({store,auth,now:ahora,stripe:caída,apple,log(){}}))).status,503,'Sin poder cerrarlas, la app no cobra');
   });
@@ -429,7 +429,7 @@ try{
   }});
   const uno=randomUUID(),yo=hashOf(uno),hoy=createApi({store:supabaseStore({url:'https://ejemplo.supabase.co',key:'k',fetch:base}),persistDays:false,playedDays:async()=>0,now:ahora,auth:{...auth,async remove(){}},stripe:web,...venta,apple:appleFromEnv({}),log(){}});
   const avisa=async(status,fin)=>{pasarela.set('sub_hoy',{id:'sub_hoy',status,customer:'cus_hoy',metadata:{player:yo},items:{data:[{current_period_end:Math.floor(fin/1000)}]}});assert.equal(await stripeHook({type:'customer.subscription.updated',data:{object:{id:'sub_hoy'}}},hoy),200)};
-  const pide=async action=>{const r=await post({action},uno,hoy);return [r.status,r.data.url||r.data.code]},hasta=()=>Date.parse(filas.get(yo).until);
+  const pide=async action=>{const r=await post({action,acepto:true},uno,hoy);return [r.status,r.data.url||r.data.code]},hasta=()=>Date.parse(filas.get(yo).until);
   assert.deepEqual(await pide('gestionar-suscripcion'),[409,'sin-suscripcion']);
   for(let vez=0;vez<2;vez++)assert.deepEqual(await pide('suscribirse'),[200,'https://stripe.test/pagar'],'Se puede abrir la página de pago las veces que haga falta');
   const segundo=ms=>Math.floor(ms/1000)*1000;
