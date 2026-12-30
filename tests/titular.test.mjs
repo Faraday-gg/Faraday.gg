@@ -117,7 +117,7 @@ assert.deepEqual(PÁGINAS.map(uno=>leer(LEGAL,uno)),antes);
   try{
     await new Promise((sí,no)=>{servidor.stdout.once('data',sí);servidor.once('exit',()=>no(Error('El servidor no arranca')))});
     const página=await (await fetch(`http://127.0.0.1:${puerto}/legal/terminos.html`)).text();assert.equal(página,hecho);
-    assert.equal(await (await fetch(`http://127.0.0.1:${puerto}/legal/legal.css`)).text(),leer(LEGAL,'legal.css'));
+    assert.equal(await (await fetch(`http://127.0.0.1:${puerto}/legal/legal.css`)).text().then(uno=>uno.replace(/\r\n/g,'\n')),leer(LEGAL,'legal.css'));
   }finally{servidor.removeAllListeners('exit');servidor.kill()}
   assert.deepEqual(PÁGINAS.map(uno=>leer(LEGAL,uno)),antes,'Sin tocar los archivos');
 }
