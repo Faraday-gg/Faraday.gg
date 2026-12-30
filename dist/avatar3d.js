@@ -1,12 +1,12 @@
 // Avatar en 3D (decisión 0025). Personaje propio, de estética de calle: cabeza de cubo redondeado, mirada con párpado
 // caído, ropa ancha y contorno de tinta. Hay dos cuerpos, hombre y mujer (decisión 0028). Todo se construye con formas de Three.js y texturas pintadas en un lienzo
 // (chaquetas, estampados, puños): no hay modelos descargados ni logotipos o diseños de terceros. Las piezas de marca
-// (decisión 0026) son la excepción: llevan el logotipo real (avatar-logos.js, o dibujado aquí en DRAWN).
+// llevan una de las seis firmas de la casa (decisión 0165), dibujadas en avatar-logos.js.
 // avatar.js escribe en la página huecos <span class="avatar-view"> con el look ya traducido; este archivo los rellena.
 // Hay un solo contexto 3D para toda la página: cada avatar se dibuja en él y se copia a su propio lienzo.
 // PENDIENTE: Three.js se carga desde una CDN; hay que traer la librería al repositorio (docs/mejoras).
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
-import {LOGOS} from './avatar-logos.js';
+import {simbolo,estampar,telaLeyden,onda} from './avatar-logos.js';
 import {createSkins} from './avatar-skins.js';
 
 const INK='#1b1f27',PAPER='#fffdf7',GOLD='#ffc93c';
@@ -243,10 +243,12 @@ const SHIELD='M24 3l20 7v17c0 13-9 22-20 27C13 49 4 40 4 27V10z';
 function torsoTexture(type,main,trim,print,{stretch=2.6,k=1}={}){
   const rank=print[0]==='%'&&RANK_PRINTS[print.slice(1)]?print.slice(1):'',emblem=print[0]==='&'&&MEDAL_PRINTS[print.slice(1)]?print.slice(1):'';
   if(rank)trim=RANK_PRINTS[rank][1];
-  const texture=paint((c,S)=>{
+  // brand = marca de la casa ('@inercia', '@porpoco/diana'): estampa la prenda entera y sustituye a FRDY y al sello ≈.
+  const [brand,variant]=print[0]==='@'?print.slice(1).split('/'):[''],R=brand?2:1; // Las de marca, con el doble de detalle.
+  const texture=paint((c,W)=>{
+    const S=W/R;c.scale(R,R);
     const F=s=>(.75+s*.25)*S,B=s=>(.25+s*.25)*S,Y=v=>(1-v)*S,dark=shade(main,.78),on=light(main)?INK:PAPER,onTrim=light(trim)?INK:PAPER;
-    // brand = logotipo de una marca real ('@nike'): sustituye a FRDY y al sello ≈ de la prenda.
-    const brand=print[0]==='@'?print.slice(1):'',tag=brand||(rank?RANK_PRINTS[rank][0]:'FRDY');
+    const tag=rank?RANK_PRINTS[rank][0]:'FRDY';
     // flag = bandera de una camiseta de selección ('#es'): delante, la bandera; a la espalda, las siglas del país.
     const flag=print[0]==='#'&&FLAGS[print.slice(1)]?print.slice(1):'';
     // Dibuja con proporción real: en el lienzo, lo vertical está más estirado que lo horizontal (2,6 veces en el torso de hombre).
@@ -254,10 +256,8 @@ function torsoTexture(type,main,trim,print,{stretch=2.6,k=1}={}){
     const badge=(x,y,r,bg,fg)=>brand||at(x,y,()=>{c.fillStyle=bg;c.beginPath();c.arc(0,0,r,0,7);c.fill();c.lineWidth=r*.14;c.strokeStyle=fg;c.stroke();wave(c,0,0,r*1.15,fg,r*.2)});
     const word=(text,x,y,size,fill,stroke,italic=true,max=200)=>at(x,y,()=>{c.font=`${italic?'italic ':''}900 ${size}px "Arial Black",Arial,sans-serif`;c.textAlign='center';c.textBaseline='middle';const fit=Math.min(1,max/c.measureText(text).width);c.scale(fit,fit);if(stroke){c.lineWidth=size*.22;c.lineJoin='round';c.strokeStyle=stroke;c.strokeText(text,0,0)}c.fillStyle=fill;c.fillText(text,0,0)});
     const bands=(v0,v1,colors)=>colors.forEach((color,i)=>{c.fillStyle=color;c.fillRect(0,Y(v1)+(Y(v0)-Y(v1))*i/colors.length,S,(Y(v0)-Y(v1))/colors.length+1)});
-    const mark=(x,y,w,h,color=trim)=>at(x,y,()=>fitLogo(c,brand,color,w,h));
+    const stamp=()=>{if(brand){c.save();c.scale(1,stretch);const H=S/stretch;estampar(c,brand,variant,{S,H,F,B,Y:v=>(1-v)*H,tipo:type,k,main,trim:finish&&brand!=='pararrayos'?INK:trim,on,tinta:finish?INK:'',numero:(text,size)=>{c.font=`900 ${size}px "Arial Black",Arial,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.lineWidth=size*.2;c.lineJoin='round';c.strokeStyle=finish?PAPER:onTrim;c.strokeText(text,0,0);c.fillStyle=finish?INK:trim;c.fillText(text,0,0)}});c.restore()}};
     const graphic=(x,v,scale)=>{
-      if(brand)mark(x,Y(v),88*scale,40*scale);
-      if(brand==='gucci')at(x,Y(v-.07*scale),()=>['#1f6b45','#c8102e','#1f6b45'].forEach((color,i)=>{c.fillStyle=color;c.fillRect(-44*scale,(i-1.5)*4*scale,88*scale,4*scale+.5)}));
       if(flag)at(x,Y(v),()=>drawFlag(c,flag,68*scale,46*scale));
       if(print==='logo')badge(x,Y(v),30*scale,trim,onTrim);
       if(emblem)at(x,Y(v),()=>{
@@ -287,44 +287,54 @@ function torsoTexture(type,main,trim,print,{stretch=2.6,k=1}={}){
       word(tag,B(0),Y(.72),52,PAPER,trim);badge(B(0),Y(.42),40,trim,onTrim);
     }
     if(type==='sudadera'){
-      bands(0,.09,[dark]);c.fillStyle=dark;c.beginPath();c.roundRect(F(-.5),Y(.36),F(.5)-F(-.5),Y(.12)-Y(.36),18);c.fill();c.strokeStyle=shade(main,.6);c.lineWidth=3;c.stroke();
-      graphic(F(0),brand?.47:.62,(brand?1.05:1.25)*k);if(brand)mark(B(0),Y(.62),84,40,on);else if(print==='casi')word('CASI CASI',B(0),Y(.7),30,trim,null);else if(emblem)word(MEDAL_PRINTS[emblem][0],B(0),Y(.7),30,trim,null);else if(print==='rayo')word('CIRCUITO',B(0),Y(.7),30,trim,null);else if(flag)word(FLAGS[flag][0],B(0),Y(.7),34,trim,INK,false);else word('FRDY',B(0),Y(.7),30,on,null);
+      stamp();bands(0,.09,[dark]);c.fillStyle=dark;c.beginPath();c.roundRect(F(-.5),Y(.36),F(.5)-F(-.5),Y(.12)-Y(.36),18);c.fill();c.strokeStyle=shade(main,.6);c.lineWidth=3;c.stroke();
+      graphic(F(0),.62,1.25*k);if(brand)/* ya va estampada */;else if(print==='casi')word('CASI CASI',B(0),Y(.7),30,trim,null);else if(emblem)word(MEDAL_PRINTS[emblem][0],B(0),Y(.7),30,trim,null);else if(print==='rayo')word('CIRCUITO',B(0),Y(.7),30,trim,null);else if(flag)word(FLAGS[flag][0],B(0),Y(.7),34,trim,INK,false);else word('FRDY',B(0),Y(.7),30,on,null);
     }
-    if(type==='camiseta'){bands(.93,1,[dark]);graphic(F(0),.6,1.5*k);if(flag){at(B(0),Y(.8),()=>drawFlag(c,flag,30,20));word(FLAGS[flag][0],B(0),Y(.56),64,trim,INK,false)}else badge(B(0),Y(.8),14,on,main)}
+    if(type==='camiseta'){stamp();bands(.93,1,[dark]);graphic(F(0),.6,1.5*k);if(flag){at(B(0),Y(.8),()=>drawFlag(c,flag,30,20));word(FLAGS[flag][0],B(0),Y(.56),64,trim,INK,false)}else badge(B(0),Y(.8),14,on,main)}
     if(type==='chandal'){
-      if(!brand){c.fillStyle=trim;c.fillRect(0,0,S,Y(.62));c.fillStyle=PAPER;c.fillRect(0,Y(.62)-5,S,10)}bands(0,.08,[dark]);bands(.92,1,[shade(trim,.8)]);
+      if(!brand){c.fillStyle=trim;c.fillRect(0,0,S,Y(.62));c.fillStyle=PAPER;c.fillRect(0,Y(.62)-5,S,10)}stamp();bands(0,.08,[dark]);bands(.92,1,[shade(trim,.8)]);
       c.fillStyle=PAPER;c.fillRect(F(0)-3,Y(.92),6,Y(.08)-Y(.92));c.fillStyle=INK;c.fillRect(F(0)-5,Y(.86),10,26);
-      badge(F(.44),Y(.5),15,PAPER,main);if(brand){mark(F(.46),Y(.62),46,22);mark(B(0),Y(.56),96,44)}else word('FRDY',B(0),Y(.46),38,PAPER,null);
+      badge(F(.44),Y(.5),15,PAPER,main);if(!brand)word('FRDY',B(0),Y(.46),38,PAPER,null);
     }
     if(type==='baloncesto'){
-      bands(0,.06,[trim]);bands(.93,1,[trim]);for(const s of [-1,1]){c.fillStyle=trim;c.fillRect(F(s)-9,Y(.93),18,Y(.5)-Y(.93));c.fillRect(B(s)-9,Y(.93),18,Y(.5)-Y(.93))}
-      const number=brand?'23':'12';if(brand)mark(F(0),Y(.69),46,26);else word('FRDY',F(0),Y(.74),26,trim,onTrim);word(number,F(0),Y(brand?.4:.46),brand?58:74,trim,onTrim,false);word(number,B(0),Y(.5),84,trim,onTrim,false);
+      stamp();bands(0,.06,[trim]);bands(.93,1,[trim]);if(!brand)for(const s of [-1,1]){c.fillStyle=trim;c.fillRect(F(s)-9,Y(.93),18,Y(.5)-Y(.93));c.fillRect(B(s)-9,Y(.93),18,Y(.5)-Y(.93))}
+      if(!brand){word('FRDY',F(0),Y(.74),26,trim,onTrim);word('12',F(0),Y(.46),74,trim,onTrim,false);word('12',B(0),Y(.5),84,trim,onTrim,false)}
     }
-  });
+  },512*R);
   texture.offset.set(.75,0);return texture;
 }
 const stripes=colors=>paint((c,S)=>colors.forEach((color,i)=>{c.fillStyle=color;c.fillRect(0,i*S/colors.length,S,S/colors.length+1)}),64);
-// Manga de chándal: dos franjas finas por fuera (no las tres bandas de nadie).
-const sleeveTexture=(main,line,three=false)=>paint((c,S)=>{c.fillStyle=main;c.fillRect(0,0,S,S);c.fillStyle=line;for(const u of [.25,.75])for(const d of three?[-.055,0,.055]:[-.035,.035])c.fillRect((u+d)*S-S/(three?44:32),0,S/(three?22:16),S)},128);
+// Manga de chándal: una franja por fuera.
+const sleeveTexture=(main,line)=>paint((c,S)=>{c.fillStyle=main;c.fillRect(0,0,S,S);c.fillStyle=line;for(const u of [.25,.75])c.fillRect(u*S-S*.05,0,S*.1,S)},128);
+// Telas de marca para mangas y perneras: la onda de Calambre baja por fuera, la estela de Inercia es una sola, solo por fuera y se
+// afina hacia arriba, y las ramas de Casa Leyden suben. Las demás van lisas. at = en qué punto de la vuelta va el dibujo a cada
+// lado (0 = delante, ,25 = fuera); side = de qué lado es la pieza.
+const brandCloth=(brand,main,line,at=.25,jumps=4,side=1)=>brand==='leyden'?paint((c,S)=>telaLeyden(c,S,main,4,branch()),256):paint((c,S)=>{
+  c.fillStyle=main;c.fillRect(0,0,S,S);
+  for(const u of [at,1-at]){
+    if(brand==='calambre'){c.save();c.translate(u*S,0);c.rotate(Math.PI/2);onda(c,-S*.05,S*1.05,0,S*.09,jumps,line,S*.036);c.restore()}
+    if(brand==='inercia'&&(u<.5)===(side>0)){c.fillStyle=line;c.beginPath();c.moveTo((u-.01)*S,0);c.lineTo((u+.01)*S,0);c.lineTo((u+.1)*S,S);c.lineTo((u-.1)*S,S);c.fill()}
+  }
+},256);
+// Con acabado, las ramas de Casa Leyden van en gris: el dorado no se ve sobre el metal.
+const branch=()=>finish?'#9a9a9a':undefined;
+// Reparte la textura de una cápsula por altura: tal como sale, casi toda se va en los extremos redondos.
+const byHeight=geometry=>{const p=geometry.attributes.position,uv=geometry.attributes.uv;geometry.computeBoundingBox();const {min,max}=geometry.boundingBox;for(let i=0;i<p.count;i++)uv.setY(i,(p.getY(i)-min.y)/(max.y-min.y));return geometry};
+// Costura en rayo alrededor de una pieza redonda de radios rx y rz, de un lado a otro por delante.
+function zigzag(parent,material,{rx,rz,y,high=.05,n=9,arc=1.35,tube=.014,z=0,turn=0}){
+  const path=new THREE.CurvePath(),at=i=>{const a=turn-arc+2*arc*i/n;return new THREE.Vector3(Math.sin(a)*rx,y+(i%2?high:-high),z+Math.cos(a)*rz)};
+  for(let i=0;i<n;i++)path.add(new THREE.LineCurve3(at(i),at(i+1)));
+  return add(parent,new THREE.TubeGeometry(path,n*8,tube,6),material);
+}
+// Hilo de cobre enrollado: «n» vueltas juntas desde la altura y.
+const coil=(parent,{r,y,n=4,tube=.013,sx=1,sz=1,x=0,z=0})=>{for(let i=0;i<n;i++)add(parent,ring(r,tube),copper(),[x,y+i*tube*1.85,z],[sx,sz,1],[Math.PI/2,0,0])};
+const copper=()=>new THREE.MeshStandardMaterial({color:'#d98a4c',roughness:.32,metalness:.6,emissive:'#5a2a0c',emissiveIntensity:.5});
 const capLogo=(bg,fg)=>paint((c,S)=>{c.clearRect(0,0,S,S);c.fillStyle=bg;c.beginPath();c.roundRect(S*.08,S*.2,S*.84,S*.6,S*.12);c.fill();c.strokeStyle=fg;c.lineWidth=S*.04;c.stroke();wave(c,S/2,S/2,S*.5,fg,S*.07)},128);
-// Logotipos de marcas reales (decisión 0026). Los de avatar-logos.js son trazados exactos; los de DRAWN se dibujan aquí,
-// en el mismo cuadro de 24 × 24, porque no están en esa colección.
-const DRAWN={
-  onda(c,color){wave(c,12,12,20,color,3)}, // El sello ≈ de Faraday: sustituye a las marcas en la app.
-  supreme(c){c.fillStyle='#e4002b';c.fillRect(1,8,22,7.4);c.fillStyle='#fff';c.font='italic 900 4.6px "Arial Black",Arial,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('Suprimo',11.8,11.9)},
-  gucci(c,color){c.strokeStyle=color;c.lineWidth=1.5;for(const s of [1,-1]){c.save();c.translate(12,12);c.scale(s,1);c.beginPath();c.arc(-2.6,0,4.6,0,Math.PI*2-.85);c.stroke();c.beginPath();c.moveTo(2.75,0);c.lineTo(-2.2,0);c.stroke();c.restore()}},
-  gucciweb(c){['#1f6b45','#c8102e','#1f6b45'].forEach((color,i)=>{c.fillStyle=color;c.fillRect(8+i*2.7,3,2.75,18)})},
-  balenciaga(c,color){c.fillStyle=color;c.font='700 3.6px Arial,Helvetica,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('BALENCIAGA',12,12)},
-  adidas3(c,color){c.fillStyle=color;for(let i=0;i<3;i++){c.beginPath();c.moveTo(4+i*5.2,18);c.lineTo(8.5+i*5.2,6);c.lineTo(11.3+i*5.2,6);c.lineTo(6.8+i*5.2,18);c.fill()}},
-  vans(c,color){c.strokeStyle=color;c.lineWidth=2;c.lineCap='round';c.beginPath();c.moveTo(2,15);c.bezierCurveTo(7,15.5,8,8.5,12.5,9.5);c.bezierCurveTo(16,10.3,18.5,12.5,22,8.5);c.stroke()},
-  converse(c,color){c.fillStyle=PAPER;c.beginPath();c.arc(12,12,10.5,0,7);c.fill();c.strokeStyle=color;c.lineWidth=1.2;c.beginPath();c.arc(12,12,9.2,0,7);c.stroke();c.fillStyle=color;c.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?2.6:6.4;c.lineTo(12+Math.cos(a)*r,12+Math.sin(a)*r)}c.fill()}
-};
-const rawLogo=(c,name,color)=>{if(LOGOS[name]){c.fillStyle=color;c.fill(new Path2D(LOGOS[name]))}else if(DRAWN[name])DRAWN[name](c,color)};
 // Hueco que ocupa cada logotipo dentro de su cuadro: se mide una vez, pintándolo en pequeño.
 const logoBoxes=new Map();
 function logoBox(name){
   if(!logoBoxes.has(name)){
-    const n=96,canvas=document.createElement('canvas');canvas.width=canvas.height=n;const c=canvas.getContext('2d',{willReadFrequently:true});c.scale(n/24,n/24);rawLogo(c,name,'#000');
+    const n=96,canvas=document.createElement('canvas');canvas.width=canvas.height=n;const c=canvas.getContext('2d',{willReadFrequently:true});c.scale(n/24,n/24);simbolo(c,name,'#000');
     const data=c.getImageData(0,0,n,n).data;let x0=n,y0=n,x1=0,y1=0;
     for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(data[(y*n+x)*4+3]>40){x0=Math.min(x0,x);x1=Math.max(x1,x+1);y0=Math.min(y0,y);y1=Math.max(y1,y+1)}
     logoBoxes.set(name,x1>x0?[x0,y0,x1,y1].map(v=>v*24/n):[0,0,24,24]);
@@ -332,7 +342,7 @@ function logoBox(name){
   return logoBoxes.get(name);
 }
 // Dibuja el logotipo centrado en el origen, tan grande como quepa en w × h.
-function fitLogo(c,name,color,w,h){const [x0,y0,x1,y1]=logoBox(name),k=Math.min(w/(x1-x0),h/(y1-y0));c.save();c.scale(k,k);c.translate(-(x0+x1)/2,-(y0+y1)/2);rawLogo(c,name,color);c.restore()}
+function fitLogo(c,name,color,w,h){const [x0,y0,x1,y1]=logoBox(name),k=Math.min(w/(x1-x0),h/(y1-y0));c.save();c.scale(k,k);c.translate(-(x0+x1)/2,-(y0+y1)/2);simbolo(c,name,color);c.restore()}
 const logoTexture=(name,color)=>paint((c,S)=>{c.clearRect(0,0,S,S);c.translate(S/2,S/2);fitLogo(c,name,color,S*.94,S*.94)},256);
 // Logotipo pegado sobre una pieza (gorros, plumas, pantalones, zapatillas). flip = -1 lo pone en espejo.
 const decal=(parent,name,color,position,size,rotation=[],flip=1)=>{add(parent,new THREE.PlaneGeometry(size,size),new THREE.MeshBasicMaterial({map:logoTexture(name,color),transparent:true,alphaTest:.05,side:THREE.DoubleSide}),position,[flip,1,1],rotation).castShadow=false};
@@ -443,7 +453,7 @@ function buildModel(look,{immersive=false}={}){
   const main=tint(CLOTH[look.topColor]||PAPER,'topFinish'),trim=tint(CLOTH[look.trimColor]||INK,'topFinish',.6),pantsC=tint(DENIM[look.bottomColor]||DENIM.lavado,'bottomFinish'),pants=mat(pantsC),pantsDark=mat(shade(pantsC,.78));
   finish='';
   const ink=flat(INK),white=mat(PAPER),gold=new THREE.MeshStandardMaterial({color:GOLD,roughness:.28,metalness:.75});
-  const type=outfit?'':look.top,sleeved=!outfit&&!['camiseta','baloncesto'].includes(type),bare=outfit?!!outfit.bare:type==='baloncesto',O=.03,brandKey=look.print&&look.print[0]==='@'?look.print.slice(1):'';
+  const type=outfit?'':look.top,sleeved=!outfit&&!['camiseta','baloncesto'].includes(type),bare=outfit?!!outfit.bare:type==='baloncesto',O=.03,brandKey=look.print&&look.print[0]==='@'?look.print.slice(1).split('/')[0]:'';
   const body=new THREE.Group(),upper=new THREE.Group(),up=new THREE.Group(),neck=new THREE.Group(),head=new THREE.Group();
   model.add(body);upper.position.y=WAIST;up.position.y=-WAIST;upper.add(up);body.add(upper);neck.position.y=NECK;up.add(neck);head.position.y=1.8-NECK;neck.add(head);
   // Lo que reciben las piezas de la ampliación: el esqueleto, los materiales y lo que se va construyendo. back = lo que se lleva a
@@ -459,44 +469,56 @@ function buildModel(look,{immersive=false}={}){
   else if(skirt){
     add(body,lathe([[0,-.215],[.4,-.215],[.42,-.2],[.36,-.05],[.3,.1],[.285,.15],[.25,.17],[0,.17]]),mat(pantsC,pleats(pantsC)),[0,.62,0],[1.02,1,.84],[],O);
     add(body,ring(.285,.03),pantsDark,[0,.765,0],[1.02,.84,1],[Math.PI/2,0,0]);
-    if(look.bottomLogo==='levis')add(body,new THREE.BoxGeometry(.03,.05,.014),flat('#c8102e'),[.2,.69,.268]);
+    if(look.bottomLogo==='hilo'){for(const [r,y] of [[.42,.415],[.414,.433],[.407,.451],[.4,.469],[.393,.487]])add(body,ring(r,.0095),copper(),[0,y,0],[1.02,.84,1],[Math.PI/2,0,0]);decal(body,'hilo',finish?INK:'#c26a2c',[.17,.63,.29],.13,[-.3,.5,0])}
   }else if(fem&&(look.top==='camiseta'||!['camiseta','baloncesto'].includes(look.top))){
     // Con top corto o prenda corta, la cintura se ve: es una pieza que envuelve la tripa (antes era una esfera aplastada que
     // sobresalía como un flotador y la atravesaba) y acaba en una cinturilla más oscura.
     add(body,lathe([[0,.46],[.26,.46],[.3,.52],[.315,.6],[.31,.67],[.3,.72],[.28,.735],[0,.735]]),pants,[0,0,0],[1.04,1,.78],[],O);
     add(body,ring(.3,.02),pantsDark,[0,.712,0],[1.04,.78,1],[Math.PI/2,0,0]);
-  }else add(body,sphere(),pants,[0,.64,0],fem?[.325,.15,.26]:[.35,.17,.27],[],O);
+  }else add(body,sphere(),pants,[0,.64,0],fem?[.3,.13,.225]:[.35,.17,.27],[],O);
   for(const side of [-1,1]){
     finish=look.bottomFinish||'';
+    const legTrim=!finish&&CLOTH[look.bottomTrim]||(light(pantsC)?INK:PAPER),legCloth=['calambre','inercia'].includes(look.bottomLogo)?mat(null,brandCloth(look.bottomLogo,pantsC,legTrim,look.bottomLogo==='inercia'?.22:.17,short?3:5,side)):pants;
     const leg=new THREE.Group();leg.position.set(side*gap,.64,0);body.add(leg);legs.push(leg);
     if(outfit){foot(side);continue}
     if(skirt){add(leg,capsule(.092,.3),skin,[0,-.3,0],[],[],O);add(leg,new THREE.CylinderGeometry(.1,.1,.13,20),sock,[0,-.47,0],[],[],O)}
-    else if(tights)add(leg,capsule(.125,.3),pants,[0,-.28,0],[1,1,.95],[],O);
-    else if(short){add(leg,capsule(.1*K,.2),skin,[0,-.4,0],[],[],O);add(leg,capsule(.185*K,fem?.1:.16),pants,[0,fem?-.13:-.17,0],[1,1,.95],[],O);add(leg,new THREE.CylinderGeometry(.108*K,.108*K,.16,20),sock,[0,-.46,0],[],[],O)}
-    else{add(leg,capsule(.178*K,.22),pants,[0,-.26,0],[1,1,.95],[],O);for(const [y,r] of [[-.39,.176],[-.465,.188]])add(leg,ring(r*K,.05),pants,[0,y,0],[1,1,1],[Math.PI/2,0,0],O)}
+    else if(tights)add(leg,byHeight(capsule(.125,.3)),legCloth,[0,-.28,0],[1,1,.95],[],O);
+    else if(short){add(leg,capsule(.1*K,.2),skin,[0,-.4,0],[],[],O);add(leg,byHeight(capsule(.185*K,fem?.1:.16)),legCloth,[0,fem?-.13:-.17,0],[1,1,.95],[],O);add(leg,new THREE.CylinderGeometry(.108*K,.108*K,.16,20),sock,[0,-.46,0],[],[],O)}
+    else{add(leg,byHeight(capsule(.178*K,.22)),legCloth,[0,-.26,0],[1,1,.95],[],O);for(const [y,r] of [[-.39,.176],[-.465,.188]])add(leg,ring(r*K,.05),pants,[0,y,0],[1,1,1],[Math.PI/2,0,0],O)}
     if(look.bottom==='cargo')add(leg,box(5),pantsDark,[side*.17*K,-.24,0],[.05,.1,.11],[],O);
-    const bands=look.bottomLogo==='adidas'?[-.05,0,.05]:look.bottomLogo?[]:[-.035,.035];
-    if(look.bottom==='chandal')for(const d of bands)add(leg,new THREE.BoxGeometry(.012,short?.3:.5,.03),flat(PAPER),[side*.181*K,short?-.17:-.26,d]);
-    if(tights&&look.bottomLogo==='adidas')for(const d of bands)add(leg,new THREE.BoxGeometry(.012,.46,.024),flat(PAPER),[side*.127,-.28,d*.8]);
-    if(look.bottomLogo==='levis'){if(!skirt)add(leg,new THREE.BoxGeometry(.014,.05,.028),flat('#c8102e'),[side*.192*K,-.1,-.05])}
-    else if(look.bottomLogo&&side===1&&!(tights&&look.bottomLogo==='adidas'))decal(leg,look.bottomLogo,light(pantsC)?INK:PAPER,[0,short?(fem?-.13:-.17):-.2,tights?.128:(short?.184:.178)*K],tights?.1:.12);
+    if(look.bottom==='chandal'&&!look.bottomLogo)add(leg,new THREE.BoxGeometry(.012,short?.3:.5,.055),flat(PAPER),[side*.181*K,short?-.17:-.26,0]);
+    if(look.bottomLogo==='hilo'&&!skirt){coil(leg,{r:.187*K,y:fem?-.21:-.28,n:5,tube:.0095,sz:.95});if(side===1)decal(leg,'hilo',finish?INK:'#c26a2c',[-.02,fem?-.08:-.1,.186*K],.13)}
+    if(look.bottomLogo==='inercia'&&side===1&&!tights)decal(leg,'inercia',legTrim,[-.03,short?(fem?-.14:-.2):-.29,.19*K],.13,[0,-.18,0]);
     // Con pantalón largo, lo que queda dentro del bajo (lengüeta, caña de las altas y de las botas) no se dibuja: asomaba por la tela.
     const tucked=!skirt&&!tights&&!short;
     const shoe=foot(side);
     finish=look.shoesFinish||'';
-    const shoeC=tint(CLOTH[look.shoesColor]||PAPER,'shoesFinish'),trimC=CLOTH[look.shoesTrim]&&tint(CLOTH[look.shoesTrim],'shoesFinish',.6),upperM=mat(shoeC),sole=mat(boots?'#2e2823':look.shoesSole==='goma'?'#b98a4f':light(shoeC)?'#e6e0d0':PAPER),accent=trimC?mat(trimC):null;
+    const brand=look.shoesLogo,odd=brand==='porpoco'&&side===1; // Por Poco: el par casi es igual, con los colores cambiados en un pie.
+    const [colorName,trimName]=odd?[look.shoesTrim,look.shoesColor]:[look.shoesColor,look.shoesTrim];
+    const shoeC=tint(CLOTH[colorName]||PAPER,'shoesFinish'),trimC=CLOTH[trimName]&&tint(CLOTH[trimName],'shoesFinish',.6),upperM=brand==='leyden'?mat(null,paint((c,S)=>telaLeyden(c,S,shoeC,3,branch()),256)):mat(shoeC),sole=mat(CLOTH[look.shoesSole]?tint(CLOTH[look.shoesSole],'shoesFinish',.8):boots?'#2e2823':light(shoeC)?'#e6e0d0':PAPER),accent=trimC?mat(trimC):null;
     if(shoeArt){attempt(shoeArt,{...ctx,shoe,leg,side,lift,tucked,skirt,tights,short,color:shoeC,trim:trimC,material:upperM,accent,sole});continue}
     add(shoe,box(),upperM,[0,.15+lift,.02],[.17,.115,.265],[],O);
     add(shoe,box(),sole,[0,.055+lift/2,.02],[.185,.06+lift/2,.285],[],O);
     add(shoe,box(),sole,[0,.12+lift,.215],[.15,.07,.08]);
     if(!tucked)add(shoe,box(),accent||mat(shade(shoeC,light(shoeC)?.86:1.5)),[0,.27+lift,.06],[.095,.09,.05],[-.45,0,0],O);
-    if(look.shoes==='altas'&&!tucked)add(shoe,capsule(.14,.05),look.shoesLogo==='converse'?upperM:accent||upperM,[0,.3,-.07],[1,1,1.05],[],O);
-    if(look.shoesLogo){const ankle=look.shoesLogo==='converse'&&!tucked;decal(shoe,look.shoesLogo,CLOTH[look.shoesLogoColor]||trimC||INK,ankle?[side*.153,.31,-.07]:[side*.18,.17+lift,.02],ankle?.14:.26,[0,side*Math.PI/2,0],side)}
+    if(look.shoes==='altas'&&!tucked)add(shoe,capsule(.14,.05),accent||upperM,[0,.3,-.07],[1,1,1.05],[],O);
+    if(brand){
+      const markC=finish?INK:CLOTH[!odd&&look.shoesLogoColor]||(trimC||(light(shoeC)?INK:PAPER));
+      decal(shoe,brand,markC,[side*.18,(boots?.2:.175)+lift,brand==='leyden'?-.03:.01],{calambre:.27,inercia:.27,leyden:.17}[brand]||.21,[0,side*Math.PI/2,0],side);
+      // Calambre y Casa Leyden llevan un filo encendido entre la piel y la suela.
+      if(brand==='calambre')add(shoe,box(),flat(markC),[0,.112+lift,.02],[.19,.016,.29]);
+      if(brand==='leyden')add(shoe,box(),finish?ink:gold,[0,.112+lift,.02],[.19,.014,.29]);
+      // Las de correr de Inercia pisan sobre bolas, como un péndulo de Newton; la última va suelta.
+      if(brand==='inercia'&&look.shoes==='runner')for(const [i,z] of [-.17,-.06,.05,.16].entries())add(shoe,sphere(.05,16,12),mat(i?markC:CLOTH.coral),[side*.165,.06+lift*.6,z],[.8,1,1],[],.05);
+      // Con el corto de hombre, menos vueltas, más bajas y más anchas: el bajo llega hasta ahí y las atravesaba.
+      if(brand==='hilo'&&!tucked)coil(shoe,short&&!fem?{r:.176,y:.262,n:4,tube:.011,sz:1.05,z:-.06}:{r:.156,y:.3,n:5,tube:.014,sz:1.05,z:-.06});
+    }
     else add(shoe,new THREE.BoxGeometry(.012,trimC?.075:.05,trimC?.21:.16),flat(trimC||(light(shoeC)?INK:PAPER)),[side*.172,.17+lift,.03]);
     // Dos colores: lengüeta, franja y talón en el segundo color. Las botas lo llevan solo en el pespunte de la suela.
     if(accent&&!boots){add(shoe,box(),accent,[0,.175+lift,-.2],[.15,.1,.075],[],O);add(shoe,box(),accent,[0,.222+lift,.15],[.125,.045,.085],[-.25,0,0],O)}
-    if(look.shoes==='runner'){add(shoe,box(),sole,[0,.1+lift,-.11],[.193,.09,.17],[],O);add(shoe,box(3),accent||mat(shade(shoeC,.8)),[0,.085+lift,-.13],[.199,.032,.1])}
-    if(boots){if(!tucked){add(shoe,capsule(.15,.12),upperM,[0,.34,-.06],[1,1,1.05],[],O);add(shoe,ring(.135,.035),mat(shade(shoeC,light(shoeC)?.7:1.6)),[0,.47,-.06],[1,1.05,1],[Math.PI/2,0,0],O)}add(shoe,box(),accent||sole,[0,.122+lift,.02],[.192,.014,.292])}
+    if(look.shoes==='runner'&&brand!=='inercia'){add(shoe,box(),sole,[0,.1+lift,-.11],[.193,.09,.17],[],O);add(shoe,box(3),accent||mat(shade(shoeC,.8)),[0,.085+lift,-.13],[.199,.032,.1])}
+    // Con pantalón corto, el borde de la caña queda dentro de la pernera y asomaba por la tela.
+    if(boots){if(!tucked){add(shoe,capsule(.15,.12),upperM,[0,.34,-.06],[1,1,1.05],[],O);if(!short)add(shoe,ring(.135,.035),mat(shade(shoeC,light(shoeC)?.7:1.6)),[0,.47,-.06],[1,1.05,1],[Math.PI/2,0,0],O)}add(shoe,box(),brand==='hilo'?copper():accent||sole,[0,.122+lift,.02],[.192,.014,.292])}
   }
 
   finish=look.topFinish||'';
@@ -510,20 +532,25 @@ function buildModel(look,{immersive=false}={}){
   if(crop)add(up,lathe([[0,-.4],[.25,-.4],[.29,-.3],[.275,-.15],[.27,-.05],[.28,.04],[0,.04]]),skin,[0,.94,0],tscale,[],O);
   const torso=outfit?null:add(up,lathe(profile),type==='plumas'?mat(main):mat(main,torsoTexture(type,main,trim,look.print,fem?{stretch:crop?3.8:cut?3.1:2.4,k:crop?.72:.9}:{})),[0,.94,0],tscale,[],O);
   if(type==='plumas'){
-    for(const y of fem?[.8,.94,1.07,1.2]:[.68,.84,1,1.16])add(up,ring(fem?.335:.37,fem?.058:.062),mat(brandKey&&y>1.1?trim:main),[0,y,0],[1.1,.82,1],[Math.PI/2,0,0],O);
+    for(const y of fem?[.8,.94,1.07,1.2]:[.68,.84,1,1.16])add(up,ring(fem?.335:.37,fem?.058:.062),mat(brandKey&&y<(fem?.9:.8)?trim:main),[0,y,0],[1.1,.82,1],[Math.PI/2,0,0],O);
     add(up,new THREE.BoxGeometry(.02,fem?.46:.6,.02),flat(INK),[0,fem?1:.92,fem?.318:.35]);
-    if(brandKey)decal(up,brandKey,light(trim)?INK:PAPER,fem?[.17,1.17,.335]:[.2,1.15,.365],fem?.15:.17,[0,.5,0]);
+    // Pararrayos: el bajo en otro color y una costura en rayo que cruza el pecho.
+    if(brandKey){
+      const bolt=flat(light(main)?CLOTH.noche:CLOTH.amarillo);for(const turn of [0,Math.PI])zigzag(up,bolt,{rx:fem?.432:.474,rz:fem?.322:.354,y:fem?1.005:.92,high:fem?.045:.055,n:11,arc:Math.PI/2,tube:.017,turn});
+      decal(up,brandKey,light(main)?CLOTH.noche:CLOTH.amarillo,fem?[.17,1.17,.36]:[.2,1.14,.395],fem?.15:.18,[-.1,.42,0]);
+    }
   }
   for(const side of [-1,1]){
     const arm=new THREE.Group(),fore=new THREE.Group();arm.position.set(side*(bare?(fem?.335:.385):fem?.355:.41),SHOULDER,0);arm.rotation.z=side*.34;fore.position.y=-ELBOW;fore.rotation.set(-.28,0,side*-.08);arm.add(fore);up.add(arm);
-    const sleeveC=type==='universitaria'?trim:main,sleeve=type==='chandal'&&(!brandKey||brandKey==='adidas')?mat(main,sleeveTexture(main,brandKey?trim:PAPER,!!brandKey)):mat(sleeveC);
+    const sleeveC=type==='universitaria'?trim:main,sleeve=type==='chandal'&&!brandKey?mat(main,sleeveTexture(main,PAPER)):sleeved&&['calambre','inercia','leyden'].includes(brandKey)&&(type==='chandal'||brandKey==='leyden')?mat(null,brandCloth(brandKey,main,finish?INK:trim,.25,3,side)):mat(sleeveC);
     const thick=bare?1.1:1,wrist=immersive?.058:.078;
     add(arm,limb(.1*K*thick,.09*K*thick,ELBOW),skin,[],[],[],O);add(fore,limb(.09*K*thick,wrist*K*thick,.2),skin,[],[],[],O);
     if(sleeved){
-      add(arm,capsule(.145*K,.12),sleeve,[0,-.13,0],[],[],O);add(fore,capsule(.138*K,.02),sleeve,[0,-.03,0],[],[],O);
+      add(arm,byHeight(capsule(.145*K,.12)),sleeve,[0,-.13,0],[],[],O);add(fore,capsule(.138*K,.02),sleeve,[0,-.03,0],[],[],O);
       const cuff=type==='universitaria'?mat(null,stripes([trim,PAPER,trim,PAPER,trim])):mat(shade(sleeveC,.78));
+      if(brandKey==='hilo')coil(arm,{r:.148*K,y:-.2,n:4});
       if(type!=='plumas')add(fore,new THREE.CylinderGeometry(.125*K,.118*K,.085,24),cuff,[0,-.12,0],[],[],O);
-      else for(const [part,y] of [[arm,-.1],[arm,-.24],[fore,-.08]])add(part,ring(.135*K,.05),brandKey&&part===arm&&y>-.2?mat(trim):sleeve,[0,y,0],[1,1,1],[Math.PI/2,0,0],O);
+      else for(const [part,y] of [[arm,-.1],[arm,-.24],[fore,-.08]])add(part,ring(.135*K,.05),brandKey&&part===fore?mat(trim):sleeve,[0,y,0],[1,1,1],[Math.PI/2,0,0],O);
     }else if(!bare&&!outfit)add(arm,capsule(crop?.132:.165,crop?.07:.1),mat(main),[0,crop?-.07:-.09,0],[],[],O);
     const hand=new THREE.Group();hand.position.y=-.2;hand.rotation.y=side*-.7;hand.scale.setScalar(K*1.15);fore.add(hand);
     drawHand(hand,side,skin,{immersive,bare:true});
@@ -535,7 +562,8 @@ function buildModel(look,{immersive=false}={}){
       const r=fem?.24:.27,tube=fem?.11:.125,fold=mat(shade(type==='plumas'&&brandKey?trim:main,.85)),z=fem?-.15:-.17;
       add(up,ring(r,tube),fold,[0,1.27,z],[1.2,1,1],[Math.PI/2+.5,0,0],O);add(up,sphere(),fold,[0,1.27,z],[r*1.2,r,tube*.85],[Math.PI/2+.5,0,0]);
     }
-    if(type==='sudadera')for(const x of [-.075,.075])add(up,new THREE.CylinderGeometry(.014,.014,fem?.16:.2),white,[x,fem?1.1:1.08,fem?.295:.33]);
+    const cord=brandKey?brandKey==='hilo'?copper():brandKey==='leyden'?gold:mat(light(trim)===light(main)?PAPER:trim):white;
+    if(type==='sudadera')for(const x of [-.075,.075])add(up,new THREE.CylinderGeometry(.014,.014,(fem?.16:.2)*(brandKey?.6:1)),cord,[x,(fem?1.1:1.08)+(brandKey?.045:0),fem?.295:.33]);
   }
   finish='';
   // Punto de la superficie del torso a la altura y, girando a desde el pecho (0 = delante, π = espalda). out = cuánto se separa.
@@ -576,13 +604,15 @@ function buildModel(look,{immersive=false}={}){
   const tooth=faceArt?ctx.tooth:face!=='serio'&&[mouth[0]+.03,mouth[1]-.045,mouth[2]+.004];
   if(has('oro')&&tooth)add(head,new THREE.BoxGeometry(.035,.04,.02),gold,tooth,[],[.38,0,0]);
   if(has('visor')||has('visor2')){
-    const frame=flat(INK),[lens,band]=has('visor')?['#ff6548','#ffc93c']:['#ff9dbd','#cdbcff'];add(head,new THREE.BoxGeometry(.6,.03,.035),frame,[0,.035,.6]);add(head,new THREE.BoxGeometry(.58,.14,.02),flat(lens),[0,-.045,.6]);add(head,new THREE.BoxGeometry(.5,.035,.012),flat(band),[0,-.005,.612]);
+    // Pararrayos: pantalla de tormenta con un rayo de sien a sien.
+    const frame=flat(INK),[lens,band]=has('visor')?['#2f55e6','#ffc93c']:['#a98bf5','#cdf23a'];add(head,new THREE.BoxGeometry(.6,.03,.035),frame,[0,.035,.6]);add(head,new THREE.BoxGeometry(.58,.14,.02),flat(lens),[0,-.045,.6]);zigzag(head,flat(band),{rx:.62,rz:0,z:.614,y:-.04,high:.03,n:7,arc:.4,tube:.011});
     add(head,new THREE.BoxGeometry(.07,.05,.03),frame,[0,-.115,.6]);for(const side of [-1,1])add(head,new THREE.BoxGeometry(.035,.05,.5),frame,[side*.31,-.01,.36],[],[0,side*-.3,0]);
   }
   if(has('aviador')||has('redondas')){
-    const tall=has('aviador')?1.12:1;
-    for(const side of [-1,1]){add(head,new THREE.CircleGeometry(.125,28),flat('#2f3a4a',.72),[side*.2,-.05,.647],[1,tall,1]).castShadow=false;add(head,ring(.125,.012),gold,[side*.2,-.05,.649],[1,tall,1]);add(head,new THREE.BoxGeometry(.016,.016,.46),gold,[side*.37,-.01,.421],[],[0,side*-.28,0])}
-    if(has('aviador')){add(head,new THREE.BoxGeometry(.16,.014,.014),gold,[0,.02,.649]);add(head,new THREE.BoxGeometry(.16,.014,.014),gold,[0,-.03,.649])}else add(head,new THREE.BoxGeometry(.16,.014,.014),gold,[0,-.02,.649]);
+    // Casa Leyden: cristal de color y, por puente, la chispa que salta de una lente a la otra.
+    const tall=has('aviador')?1.12:1,glass=has('aviador')?'#3a2f86':'#c23a7d';
+    for(const side of [-1,1]){add(head,new THREE.CircleGeometry(.125,has('aviador')?6:28),flat(glass,.82),[side*.2,-.05,.647],[1,tall,1]).castShadow=false;add(head,has('aviador')?new THREE.TorusGeometry(.125,.014,8,6):ring(.125,.014),gold,[side*.2,-.05,.649],[1,tall,1]);add(head,new THREE.PlaneGeometry(.03,.12),flat('#ffffff',.5),[side*.2-.04,-.03,.651],[],[0,0,-.5]).castShadow=false;add(head,new THREE.BoxGeometry(.016,.016,.46),gold,[side*.37,-.01,.421],[],[0,side*-.28,0])}
+    zigzag(head,gold,{rx:.075,rz:0,z:.652,y:-.02,high:.022,n:3,arc:Math.PI/2,tube:.01});
   }
   if(has('sol')){
     const frame=flat(INK);add(head,new THREE.BoxGeometry(.56,.105,.03),frame,[0,-.03,.595]);
@@ -692,11 +722,17 @@ function buildModel(look,{immersive=false}={}){
       add(cap,shell(3.2,Math.PI/2-.62-lado,1.24,.12,Math.PI/2-.12),mat(hatTrim),[0,.14,0],[.7,.608,.67],[0,lado,0]);
       add(cap,new THREE.CylinderGeometry(.5,.5,.045,36,1,false,-Math.PI/2,Math.PI),dark,[0,.16,.5+fuera],[1.02,1,.86],[.06,0,0],.03);
       add(cap,sphere(.05),dark,[0,.745,0]);
-      add(cap,new THREE.PlaneGeometry(.3,.3),new THREE.MeshBasicMaterial({map:look.hatBrand?logoTexture(look.hatBrand,light(hatTrim)?INK:PAPER):capLogo(PAPER,INK),transparent:true}),[0,.42,.665+fuera],[look.hatBrand?1.15:1,look.hatBrand?1.15:1,1],[-.2,0,0]).castShadow=false;
+      add(cap,new THREE.PlaneGeometry(.3,.3),new THREE.MeshBasicMaterial({map:look.hatBrand?logoTexture(look.hatBrand,finish?INK:CLOTH[look.hatLogoColor]||(light(hatTrim)?INK:PAPER)):capLogo(PAPER,INK),transparent:true}),[0,.42,.665+fuera],[look.hatBrand?1.15:1,look.hatBrand?1.15:1,1],[-.2,0,0]).castShadow=false;
       add(cap,new THREE.CircleGeometry(.07,20),flat(GOLD),[.24,.188,.75+fuera],[],[-Math.PI/2+.06,0,0]).castShadow=false;
+      // El dardo de Por Poco, clavado al lado de la diana.
+      if(look.hatBrand==='porpoco'){
+        const dart=new THREE.Group();dart.position.set(.27,.44,.6);dart.rotation.set(-.3,1.05,0);dart.scale.setScalar(1.35);cap.add(dart);
+        add(dart,new THREE.CylinderGeometry(.03,.012,.17,10),gold,[0,0,.08],[],[Math.PI/2,0,0],.12);add(dart,new THREE.CylinderGeometry(.013,.013,.13,8),flat(INK),[0,0,.22],[],[Math.PI/2,0,0]);
+        for(const turn of [0,Math.PI/2])add(dart,new THREE.BoxGeometry(.15,.012,.12),mat(CLOTH[look.hatLogoColor]||CLOTH.coral),[0,0,.33],[],[0,0,turn+.5],.08);
+      }
     }
-    if(hat==='gorro'){cap.rotation.x=-.3;add(cap,shell(3,0,Math.PI*2,0,Math.PI*.5),color,[0,.12,0],[.685,.66,.655],[],.025);add(cap,ring(.63,.085),dark,[0,.16,0],[1.07,1.02,1],[Math.PI/2,0,0],.03);add(cap,sphere(),color,[0,.66,-.2],[.26,.18,.26],[.5,0,0],O);if(look.hatBrand)decal(cap,look.hatBrand,light(shade(hatC,.72))?INK:PAPER,[0,.16,.75],.2)}
-    if(hat==='pescador'){cap.rotation.x=-.16;add(cap,shell(3.4,0,Math.PI*2,0,Math.PI*.5),color,[0,.2,0],[.67,.5,.64],[],.025);add(cap,new THREE.CylinderGeometry(.66,.95,.2,40,1,true),color,[0,.2,0]).material.side=THREE.DoubleSide;add(cap,ring(.675,.03),mat(hatTrim),[0,.3,0],[1,.97,1],[Math.PI/2,0,0]);if(look.hatBrand)decal(cap,look.hatBrand,light(hatC)?INK:PAPER,[0,.45,.66],.2,[-.12,0,0])}
+    if(hat==='gorro'){cap.rotation.x=-.3;add(cap,shell(3,0,Math.PI*2,0,Math.PI*.5),color,[0,.12,0],[.685,.66,.655],[],.025);add(cap,ring(.63,.085),dark,[0,.16,0],[1.07,1.02,1],[Math.PI/2,0,0],.03);add(cap,sphere(),color,[0,.66,-.2],[.26,.18,.26],[.5,0,0],O);if(look.hatBrand){zigzag(cap,mat(hatTrim),{rx:.765,rz:.735,y:.16,high:.05,n:26,arc:Math.PI,tube:.02});decal(cap,look.hatBrand,light(hatC)?INK:PAPER,[0,.46,.64],.24,[-.2,0,0])}}
+    if(hat==='pescador'){cap.rotation.x=-.16;const leyden=look.hatBrand==='leyden';add(cap,shell(3.4,0,Math.PI*2,0,Math.PI*.5),leyden?mat(null,paint((c,S)=>telaLeyden(c,S,hatC,5,branch()),512)):color,[0,.2,0],[.67,.5,.64],[],.025);add(cap,new THREE.CylinderGeometry(.66,.95,.2,40,1,true),color,[0,.2,0]).material.side=THREE.DoubleSide;add(cap,ring(.675,.03),leyden?gold:mat(hatTrim),[0,.3,0],[1,.97,1],[Math.PI/2,0,0]);if(leyden){add(cap,ring(.95,.016),gold,[0,.1,0],[1,1,1],[Math.PI/2,0,0]);add(cap,sphere(.13,20,14),mat(hatC),[0,.47,.6],[1,1,.35],[-.12,0,0],.06);decal(cap,look.hatBrand,finish?INK:CLOTH.dorado,[0,.47,.655],.19,[-.12,0,0])}}
     if(hat==='boina'){cap.rotation.set(-.12,0,.16);add(cap,sphere(1,32,20),color,[.05,.52,-.03],[.76,.25,.74],[],.025);add(cap,ring(.66,.045),dark,[0,.37,0],[1.06,1,1],[Math.PI/2,0,0],.03);add(cap,capsule(.022,.05),color,[.05,.79,-.03])}
   }
   if(hat==='aureola')add(head,ring(.36,.045),gold,[0,.86,-.04],[1,1,1],[Math.PI/2-.14,0,0]);

@@ -91,13 +91,6 @@ export function cabecera(html,donde,base){
   html=cambiar(html,'content="width=device-width, initial-scale=1"','content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"',donde);
   return cambiar(html,'</head>',`  <link rel="stylesheet" href="${base}app-ios.css">\n</head>`,donde);
 }
-// Los logotipos y los personajes ajenos ni viajan. avatar.js ya no los pide cuando corre en la app: usa dibujos propios.
-export function sinDibujosAjenos(texto,nombre){
-  if(nombre==='avatar-logos.js'){quitar(texto,/^export const LOGOS=\{$/gm,nombre);return 'export const LOGOS={};\n'}
-  if(nombre==='avatar-skins.js')return quitar(quitar(texto,/^(?:\/\/[^\n]*\n)+(?=export function skinTools\()/g,nombre),/^export function createSkins\(kit\)\{[\s\S]*$/gm,nombre,'export const createSkins=()=>({});\n');
-  if(nombre==='avatar3d.js')return quitar(texto,/^ {2}supreme\(c\)\{[\s\S]*?\n\};/gm,nombre,'};');
-  return texto;
-}
 // Plus no existe en la app. Queda la forma del módulo, para quien lo llama, sin ninguno de sus textos.
 function sinOfertas(texto){
   cambiar(texto,'window.PlusOffers={register,render,refresh,copy};','','plus-offers.js');
@@ -110,7 +103,7 @@ export function transformarJs(texto,nombre,api=WEB){
   if(PROPIOS.includes(nombre))return texto;
   if(nombre==='plus-offers.js')return sinOfertas(texto);
   // Todos los «location.origin» de la web son enlaces para compartir: en la app llevan a la web pública.
-  texto=sinDibujosAjenos(texto,nombre).replaceAll('location.origin','FaradayApp.web').replaceAll(CDN,'./'+VENDOR);
+  texto=texto.replaceAll('location.origin','FaradayApp.web').replaceAll(CDN,'./'+VENDOR);
   if(/cdn\.jsdelivr\.net/.test(texto))parar(nombre+': queda una dirección de jsDelivr sin cambiar');
   return texto;
 }

@@ -50,8 +50,8 @@ try{
   const vivos=viajan.filter(uno=>/\.js$/.test(uno)&&!uno.startsWith('vendor/')&&!PROPIOS.includes(uno));
   for(const uno of vivos){const texto=leer(uno);assert.ok(!texto.includes('location.origin'),`${uno}: los enlaces que se comparten llevan a la web`);assert.ok(!texto.includes('cdn.jsdelivr.net'),`${uno}: nada se baja de fuera`)}
   assert.ok(vivos.some(uno=>leer(uno).includes('FaradayApp.web')));assert.match(leer('avatar3d.js'),/\.\/vendor\/three\.module\.min\.js/);
-  assert.match(leer('avatar-logos.js'),/^export const LOGOS=\{\};\s*$/,'Los logotipos ajenos no van dentro');assert.match(leer('avatar-skins.js'),/createSkins=\(\)=>\(\{\}\)/);
-  assert.match(leer('avatar-skins.js'),/export function skinTools/);assert.doesNotMatch(leer('avatar3d.js'),/^ {2}supreme\(c\)/m);
+  // El armario viaja tal cual: es el mismo que el de la web (decisión 0165).
+  for(const uno of ['avatar-logos.js','avatar-skins.js'])assert.equal(leer(uno),fs.readFileSync(new URL('../dist/'+uno,import.meta.url),'utf8').replace(/\r\n/g,'\n'));
 
   // ---------- FARADAY_API ----------
   const local=await hacer('local',{api:servidorDeLaApi('http://localhost:4173/')}),suyos=todos(local.destino);assert.deepEqual(suyos,viajan);
@@ -64,7 +64,7 @@ try{
   // ---------- Si algo no está como se espera, se para ----------
   await assert.rejects(hacer('sin-three',{three:path.join(carpeta,'no.js')}),/falta three\.js/);await assert.rejects(preparar({raiz,destino:path.join(carpeta,'otra'),three,sinRed:true}),/www/);
   assert.throws(()=>transformarIndex(web.replace('<meta charset="utf-8">','')),/preparar-web/);assert.throws(()=>transformarIndex(web.replace('</head>','<script src="app-ios.js"></script></head>')),/solo de la app/);
-  assert.throws(()=>transformarJs('sin la dirección','app-ios.js'),/preparar-web/);assert.throws(()=>transformarJs('otra cosa','avatar-logos.js'),/preparar-web/);
+  assert.throws(()=>transformarJs('sin la dirección','app-ios.js'),/preparar-web/);
   assert.equal(sinSoloWeb('<p>uno <span data-solo-web>dos <span>tres</span></span>cuatro</p>\n  <li data-solo-web>x</li>\nfin','prueba'),'<p>uno cuatro</p>\nfin');assert.throws(()=>sinSoloWeb('<p data-solo-web>x','prueba'),/no se cierra/);
   assert.equal(sinSoloWeb('<h2 data-solo-app>Uno</h2><p class="a" data-solo-app id="b">Dos</p>','prueba'),'<h2>Uno</h2><p class="a" id="b">Dos</p>');for(const uno of viajan.filter(uno=>uno.endsWith('.html')))assert.doesNotMatch(leer(uno),/data-solo-(web|app)/,uno);
 

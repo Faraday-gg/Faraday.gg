@@ -129,6 +129,7 @@ Reglas para agentes:
   node tests/sumideros.test.mjs
   node tests/fundicion.test.mjs
   node tests/acabados.test.mjs
+  node tests/armario-propio.test.mjs
   node tests/mercado.test.mjs
   node tests/intercambios.test.mjs
   node tests/confirmar.test.mjs

@@ -115,8 +115,8 @@ try{
   s=await state(avaro);assert.equal(Object.values(s.chests).reduce((a,b)=>a+b,0),0,'Un cofre Faraday pide un mes de retos');
   assert.ok((await progress('inventario',avaro)).data.items.every(one=>one.source==='invitado'));
   assert.equal((await store.community.stats(hash(avaro))).stats.pity,1);
-  // Una pieza que no sale en ningún cofre y no cabe por precio no se acepta.
-  const [ajena]=NOT_DRAWN,copia=randomUUID();r=await progress('guardar',copia,{state:{v:1,owned:[ajena]},delta:0});assert.deepEqual(r.data.saved,{coins:0,level:1,pieces:0,out:{pieces:1}});assert.deepEqual(await items(copia),[]);
+  // Una pieza que no sale en ningún cofre y no cabe por precio no se acepta. Hoy no hay ninguna: se aparta una para probarlo.
+  const ajena='costume:ironman',copia=randomUUID();NOT_DRAWN.add(ajena);r=await progress('guardar',copia,{state:{v:1,owned:[ajena]},delta:0});assert.deepEqual(r.data.saved,{coins:0,level:1,pieces:0,out:{pieces:1}});assert.deepEqual(await items(copia),[]);NOT_DRAWN.delete(ajena);
   // Cinco piezas fijas de la misma rareza tampoco se funden.
   const cinco=randomUUID();for(const date of ['2026-11-17','2026-11-18'])await play(cinco,date);
   await progress('guardar',cinco,{state:{v:1,owned:claves('epica',700,9999).slice(0,7)},delta:0});
