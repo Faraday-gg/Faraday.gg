@@ -33,22 +33,10 @@ Para rellenar App Store Connect de arriba abajo, copiando cada bloque entero. Ve
 Faraday.gg
 ```
 
-**Subtítulo recomendado** (30/30 caracteres). Dice qué se hace y con quién.
-
-```text
-Adivina cifras y reta a amigos
-```
-
-Otra opción (26/30), el lema del juego:
+**Subtítulo** (26/30 caracteres). Es el lema del juego; lo eligió Luis el 30-12-2026.
 
 ```text
 Ponle cifra a tu intuición
-```
-
-Otra opción (26/30):
-
-```text
-El juego de calcular a ojo
 ```
 
 **Categoría principal:** Juegos (*Games*). Subcategorías: **Trivial** y **Puzles**. Nunca Casino. **Categoría secundaria:** Entretenimiento. [S]
@@ -116,7 +104,7 @@ No marques «Nombre»: no se pide el real. Entrar con Apple no añade nada. Si u
 - **Precio:** 0,00 € (gratis).
 - **Países:** solo **España**. Evita por ahora la verificación de edad de Brasil y de varios estados de EE. UU., y las licencias de juego de China y Vietnam.
 - **Mac con Apple Silicon y Apple Vision Pro:** desmarca los dos. No se ha probado ahí. [S]
-- **Comerciante en la UE** (Ley de Servicios Digitales, *DSA*): recomendamos **«No soy comerciante»**, porque la app es gratis, sin anuncios ni ventas. [S] Es una declaración legal tuya: confírmala con el gestor, y más si la web ya cobra o lleva anuncios reales. Ser comerciante publica tu dirección, teléfono y correo. [Criterios de Apple](https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements/).
+- **Comerciante en la UE** (Ley de Servicios Digitales, *DSA*): marca **«No soy comerciante»** mientras la app sea gratis y sin anuncios ni ventas (decisión de Luis, 30-12-2026). Es una declaración legal tuya: **confírmala con tu asesor antes de declararlo**, y más si la web ya cobra o lleva anuncios reales. **Cámbiala al empezar a cobrar.** Ser comerciante publica tu dirección, teléfono y correo. [Criterios de Apple](https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements/).
 
 ## 5. La página de la versión, «1.0.0 Preparar para el envío»
 
@@ -164,10 +152,10 @@ Puedes jugar sin crear una cuenta. Si la creas, tu progreso se guarda y te esper
 Faraday lleva el nombre de Michael Faraday, que sabía pocas matemáticas y aun así cambió la electricidad. Lo suyo era imaginarse la respuesta y luego comprobarla. Aquí se juega a eso.
 ```
 
-**Palabras clave** (100/100 bytes). Sin tildes, porque gastan el doble, y sin repetir las del nombre ni el subtítulo recomendado. Si eliges otro subtítulo, quita las que coincidan.
+**Palabras clave** (100/100 bytes). Sin tildes, porque gastan el doble, y sin repetir las del nombre ni el subtítulo. «Adivina» y «amigos» van aquí porque el subtítulo no las dice; «cifra» ya está en él.
 
 ```text
-preguntas,quiz,trivia,duelo,estimar,calcular,numeros,curiosidades,cultura,general,reto,diario,mental
+adivina,preguntas,quiz,trivia,duelo,amigos,calcular,numeros,curiosidades,cultura,general,reto,diario
 ```
 
 **URL de asistencia** (*Support URL*):

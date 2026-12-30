@@ -30,6 +30,8 @@ Paga cuando todo esté marcado.
 - [ ] La web abre en el dominio nuevo y el código por correo llega a cualquiera.
 - [ ] En Vercel, solo en Production: `LEGAL_NOMBRE`, `LEGAL_NIF`, `LEGAL_DOMICILIO` y `LEGAL_CORREO`. Al volver a desplegar, los textos legales y la ayuda no enseñan ningún corchete.
 - [ ] Una denuncia de prueba llega por correo a los dos responsables.
+- [ ] La página privada para resolver denuncias está publicada, y esa denuncia de prueba se ha resuelto desde el móvil.
+- [ ] Tu asesor ha confirmado que puedes declararte **«No comerciante»** (4.3).
 - [ ] La versión que se va a publicar está en `main` y Vercel la enseña.
 - [ ] El ensayo sale en verde: **GitHub › Actions › TestFlight › Run workflow**, con las dos casillas apagadas. No usa la cuenta de Apple.
 - [ ] Alguien ha mirado que el plan de Vercel aguanta: si la web se cae durante la revisión, Apple rechaza la app.
@@ -71,9 +73,11 @@ En [Identifiers](https://developer.apple.com/account/resources/identifiers/list)
 **La clave de Supabase caduca a los seis meses.** Si no se repite el paso 3, deja de funcionar el botón de la web. El de la app no la usa.
 
 ### 4.3. La ficha
-En [App Store Connect](https://appstoreconnect.apple.com/) › **Apps › + › New App**: iOS, nombre `Faraday.gg`, idioma español (España), *Bundle ID* `gg.faraday.app`, SKU `faraday-gg-ios`. Rellena lo demás con [ficha-app-store.md](ficha-app-store.md).
+En [App Store Connect](https://appstoreconnect.apple.com/) › **Apps › + › New App**: iOS, nombre `Faraday.gg`, subtítulo «Ponle cifra a tu intuición» (se pone después, en *App Information*), idioma español (España), *Bundle ID* `gg.faraday.app`, SKU `faraday-gg-ios`. Rellena lo demás con [ficha-app-store.md](ficha-app-store.md).
 
 **No contestes el cuestionario de bienes digitales de la UE sin leer antes la ficha:** la respuesta queda [fijada 12 meses](https://developer.apple.com/help/app-store-connect/manage-app-information/complete-the-digital-goods-and-services-questionnaire/).
+
+**Comerciante en la UE:** marca «No soy comerciante» mientras la app sea gratis y sin anuncios ni ventas. Es una declaración legal: confírmala con tu asesor antes de hacerla. **Al empezar a cobrar hay que cambiarla**, y entonces tu dirección, teléfono y correo se ven en la tienda.
 
 Álvaro: **Users and Access › +**, papel *App Manager*.
 
@@ -120,4 +124,4 @@ En **App Store Connect › TestFlight**, crea un grupo interno con Luis y Álvar
 | Cada año | La cuota de Apple: sin ella la app desaparece de la tienda. También el dominio |
 | 90 días | Cada versión de TestFlight |
 | Desde abril de 2027 | Apple pedirá capturas del iPhone Duo al enviar una versión |
-| Antes de vender Plus en la app | [plus-iphone.md](plus-iphone.md), los textos legales que dicen que no hay compras y la declaración de comerciante |
+| Antes de vender Plus en la app | [plus-iphone.md](plus-iphone.md), los textos legales que dicen que no hay compras y la declaración de comerciante, que pasa a «Sí» (4.3) |
