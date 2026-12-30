@@ -11,7 +11,8 @@
 //   STRIPE_PRICE_ID_YEAR el precio anual (price_...): el mismo plan, cobrado una vez al año (decisión 0139)
 //   LEGAL_NOMBRE, LEGAL_NIF, LEGAL_DOMICILIO, LEGAL_CORREO y LEGAL_TELEFONO datos públicos del titular (lib/titular.mjs)
 //   BREVO_API_KEY y CORREO_REMITENTE clave y dirección del correo propio de Plus (lib/correo.mjs; solo Production)
-//   Plus solo se puede contratar con todas las de Stripe, las del titular y las del correo. Con STRIPE_SECRET_KEY y
+//   PLUS_VENTA           «abierta» abre la venta de Plus en la web. Sin ella, o con otro valor, no se puede contratar (solo Production)
+//   Plus solo se puede contratar con PLUS_VENTA, todas las de Stripe, las del titular y las del correo. Con STRIPE_SECRET_KEY y
 //   STRIPE_WEBHOOK_SECRET se sigue atendiendo a quien ya paga (docs/plus-web.md)
 //   APPLE_IAP            1 enciende Plus con la compra de Apple en la app de iPhone (docs/plus-iphone.md). Sin ella, la app no lo enseña
 //   APPLE_IAP_ENTORNOS   opcional; entornos de Apple que se aceptan: Production (por defecto) o Production,Sandbox mientras Apple revisa
@@ -69,7 +70,7 @@ function later(promise){
   context.waitUntil(promise);return true;
 }
 const correo=correoFromEnv(process.env);
-const api=createApi({push:pushFromEnv(process.env),pushSecret:process.env.CRON_SECRET,cronSecret:process.env.CRON_SECRET,later,persistDays:false,store,generator,auth,moderate,stripe,titular:titularFromEnv(process.env),correo,apple:appleFromEnv(),ads,adsText,notify:webhookNotice(process.env.MODERATION_WEBHOOK_URL),mail:mailNotice({correo,to:process.env.MODERATION_EMAILS,store:store.moderation,supabase:process.env.SUPABASE_URL}),trendScope:process.env.VERCEL_ENV==='production'?'publico':'preview'});
+const api=createApi({push:pushFromEnv(process.env),pushSecret:process.env.CRON_SECRET,cronSecret:process.env.CRON_SECRET,later,persistDays:false,store,generator,auth,moderate,stripe,titular:titularFromEnv(process.env),correo,venta:process.env.PLUS_VENTA,apple:appleFromEnv(),ads,adsText,notify:webhookNotice(process.env.MODERATION_WEBHOOK_URL),mail:mailNotice({correo,to:process.env.MODERATION_EMAILS,store:store.moderation,supabase:process.env.SUPABASE_URL}),trendScope:process.env.VERCEL_ENV==='production'?'publico':'preview'});
 
 export default {
   async fetch(request){return await api.handle(request)??json(404,{error:'Ruta no disponible'})}

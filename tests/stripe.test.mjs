@@ -15,8 +15,8 @@ const SECRET='sk_test_prueba',WHSEC='whsec_prueba',PRICE='price_prueba',DAY=8640
 let clock=Date.parse('2026-11-20T09:00:00Z');
 // Lo demás que hace falta para vender: titular y correo de mentira.
 const venta={titular:titularFromEnv({LEGAL_NOMBRE:'Nombre de Mentira',LEGAL_NIF:'00000000-FALSO',LEGAL_DOMICILIO:'Calle Inventada 0',LEGAL_CORREO:'contacto@example.test',LEGAL_TELEFONO:'000 000 000'}),
-  correo:createCorreo({clave:'de-mentira',remitente:'no-responder@example.test',fetch:async()=>Response.json({},{status:201})})};
-const {missing:_,publicable:__,...vende}=venta.titular;
+  correo:createCorreo({clave:'de-mentira',remitente:'no-responder@example.test',fetch:async()=>Response.json({},{status:201})}),venta:'abierta'};
+const {missing:_,...vende}=venta.titular;
 const hashOf=player=>createHash('sha256').update(player).digest('hex');
 // La firma que pondría Stripe en un aviso.
 const sign=(raw,secret=WHSEC,at=clock)=>{const t=Math.floor(at/1000);return `t=${t},v1=${createHmac('sha256',secret).update(`${t}.${raw}`).digest('hex')}`};
@@ -100,17 +100,23 @@ try{
   const luis=randomUUID(),ana=randomUUID(),hash=hashOf(luis),end=clock+30*DAY,seconds=ms=>Math.floor(ms/1000);
   for(const player of [luis,ana])await post({action:'guardar',state:{v:1,xp:0},delta:0},player);
 
-  // Sin Stripe configurado: el estado lo dice y no se puede contratar. La página de Plus enseña los precios de referencia
-  // (decisión 0139): el mensual y el anual, mucho más barato.
+  // Sin nada configurado no se puede contratar, y no se enseña ni precio ni vendedor. Los precios decididos (decisión 0139): el
+  // mensual y el anual, mucho más barato.
   assert.deepEqual([PLUS_PRICES.month.amount,PLUS_PRICES.year.amount],[199,999]);
   assert.ok(PLUS_PRICES.year.amount<=PLUS_PRICES.month.amount*6,'El anual cuesta como mucho medio año del mensual');
   await post({action:'guardar',state:{v:1,xp:0},delta:0},luis,plain);
-  const reference={month:{...PLUS_PRICES.month},year:{...PLUS_PRICES.year}};
-  assert.deepEqual((await post({action:'estado'},luis,plain)).data.billing,{enabled:false,price:null,prices:reference,managed:false});
-  assert.deepEqual((await post({action:'plan-precios'},null,plain)).data,{enabled:false,prices:reference},'Sin Stripe, la página de Plus lo sabe sin cuenta');
+  assert.deepEqual((await post({action:'estado'},luis,plain)).data.billing,{managed:false});
+  assert.deepEqual((await post({action:'plan-precios'},null,plain)).data,{},'Sin cuenta, tampoco');
   assert.deepEqual((await post({action:'suscribirse'},luis,plain)).data.code,'cobro');assert.equal((await hook({type:'x'},{on:plain})).status,503);
 
-  // Con Stripe: el estado trae el precio. Suscribirse pide cuenta con correo y devuelve la página de pago, que vuelve a esta dirección.
+  // Con las once variables pero sin el interruptor, o con otro valor, igual: ni precios, ni vendedor, ni llamadas a Stripe.
+  for(const interruptor of [undefined,'','no','true','Abierta','cerrada']){
+    const cerrada=createApi({playedDays:async()=>200,store,persistDays:false,now:()=>clock,auth,stripe,...venta,venta:interruptor,log:()=>{}}),antes=calls.length;
+    for(const plan of ['month','year']){const r=await post({action:'suscribirse',acepto:true,plan},luis,cerrada);assert.deepEqual([r.status,r.data.code,Object.keys(r.data)],[503,'cobro',['error','code']],String(interruptor))}
+    assert.deepEqual([(await post({action:'estado'},luis,cerrada)).data.billing,(await post({action:'plan-precios'},null,cerrada)).data,calls.length],[{managed:false},{},antes],String(interruptor));
+  }
+
+  // Con todo: el estado trae el precio. Suscribirse pide cuenta con correo y devuelve la página de pago, que vuelve a esta dirección.
   const month={amount:499,currency:'eur',interval:'month'},year={amount:1499,currency:'eur',interval:'year'};
   let s=await state(luis);assert.deepEqual([s.plus,s.billing],[false,{enabled:true,price:month,prices:{month,year},managed:false,vende}]);
   // Los precios se ven sin cuenta (decisión 0139). Con Stripe mandan los de Stripe.
@@ -175,6 +181,12 @@ try{
   // Si Stripe no responde, el aviso falla para que lo reintente; la página de pago dice que no está disponible.
   down=true;assert.equal((await hook(paid)).status,500);assert.equal((await post({action:'suscribirse',acepto:true},ana)).data.code,'cobro');down=false;
   subs.get('sub_luis').status='active';assert.equal((await hook(paid)).status,200);assert.equal((await state(luis)).plus,true);
+  // Cerrar las altas no le quita nada a quien ya paga: Plus, el portal y los avisos siguen.
+  {
+    const cerrada=createApi({playedDays:async()=>200,store,persistDays:false,now:()=>clock,auth,stripe,...venta,venta:'',log:()=>{}});
+    const s=(await post({action:'estado'},luis,cerrada)).data;assert.deepEqual([s.plus,s.billing.managed,s.billing.enabled,s.billing.prices],[true,true,undefined,undefined]);
+    assert.equal((await post({action:'gestionar-suscripcion'},luis,cerrada)).status,200);assert.deepEqual((await hook(paid,{on:cerrada})).data,{received:true});
+  }
 
   // Plan anual (decisión 0139): con los dos precios se ofrecen los dos. No hay prueba gratis, ni aunque se pida.
   {

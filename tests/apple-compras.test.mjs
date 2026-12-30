@@ -63,7 +63,7 @@ const auth={async current(request,read){const id=read(request,'faraday_sesion');
 const store=fileStore(path.join(directory,'answers.json'));
 // Lo demás que hace falta para vender en la web: titular y correo de mentira.
 const venta={titular:titularFromEnv({LEGAL_NOMBRE:'Nombre de Mentira',LEGAL_NIF:'00000000-FALSO',LEGAL_DOMICILIO:'Calle Inventada 0',LEGAL_CORREO:'contacto@example.test',LEGAL_TELEFONO:'000 000 000'}),
-  correo:createCorreo({clave:'de-mentira',remitente:'no-responder@example.test',fetch:async()=>Response.json({},{status:201})})};
+  correo:createCorreo({clave:'de-mentira',remitente:'no-responder@example.test',fetch:async()=>Response.json({},{status:201})}),venta:'abierta'};
 // Stripe de mentira, para ver que una suscripción de la web y una compra de Apple no se pisan.
 const SECRET='sk_test_prueba',WHSEC='whsec_prueba',subs=new Map();
 const stripe=createStripe({secret:SECRET,webhookSecret:WHSEC,price:'price_prueba',priceYear:'price_anual',now:ahora,fetch:async url=>{

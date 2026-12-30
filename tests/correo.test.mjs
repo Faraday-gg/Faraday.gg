@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import {createCorreo,correoFromEnv,correoAlta,correoDesistimiento,correoRenovacion,fecha,últimoDía,uuidDe} from '../lib/correo.mjs';
 import {titularFromEnv} from '../lib/titular.mjs';
-import {createBilling,createStripe,BILLING,PLUS_PRICES} from '../lib/stripe.mjs';
+import {createBilling,createStripe,BILLING} from '../lib/stripe.mjs';
 import {preparar} from '../scripts/stripe-preparar.mjs';
 import {createSimulado} from '../scripts/stripe/simulado.mjs';
 
@@ -61,7 +61,7 @@ async function mundo({cambia={},t=titular,c}={}){
   const {precios,secreto}=await preparar({clave:falso.clave,web:WEB,fetch:falso.fetch,fetchWeb:async()=>new Response('',{status:405}),decir(){}});
   const community={subscriptionOf:async uno=>filas.get(uno)||null,subscriptionRef:async uno=>filas.get(uno)?.ref,setSubscription:async(uno,until,source,ref,customer)=>{filas.set(uno,{until,source,ref,customer})}};
   const correo=c||createCorreo({clave:CLAVE,remitente:'no-responder@example.test',fetch:post.fetch});
-  const montar=(más={},otros={})=>createBilling({stripe:createStripe({secret:falso.clave,webhookSecret:secreto,price:precios.month,priceYear:precios.year,fetch:falso.fetch,now:falso.ahora,...más}),community,titular:t,correo,now:falso.ahora,log:(...uno)=>registro.push(uno.join(' ')),...otros});
+  const montar=(más={},otros={})=>createBilling({stripe:createStripe({secret:falso.clave,webhookSecret:secreto,price:precios.month,priceYear:precios.year,fetch:falso.fetch,now:falso.ahora,...más}),community,titular:t,correo,venta:'abierta',now:falso.ahora,log:(...uno)=>registro.push(uno.join(' ')),...otros});
   const yo={falso,registro,filas,post,montar,billing:montar(cambia),pasa:ms=>{extra+=ms},plus:()=>filas.get(PLAYER)?.until>falso.ahora(),
     entregar:()=>falso.entregar((url,{raw,headers})=>yo.billing.webhook(raw,headers['Stripe-Signature'],WEB)),
     aviso:(evento)=>{const {raw,headers}=falso.firmar(evento,secreto);return yo.billing.webhook(raw,headers['Stripe-Signature'],WEB)},
@@ -79,11 +79,14 @@ async function mundo({cambia={},t=titular,c}={}){
   assert.equal(casos.length,11);
   for(const [nombre,opciones] of casos){
     const uno=await mundo(opciones),llamadas=uno.falso.llamadas.length;assert.deepEqual([uno.billing.selling,uno.billing.missing],[false,[nombre]],nombre);
-    assert.deepEqual(await uno.billing.offer(),{enabled:false,prices:{...PLUS_PRICES}});assert.deepEqual(await uno.billing.info(PLAYER),{enabled:false,price:null,prices:{...PLUS_PRICES},managed:false});
+    assert.deepEqual([await uno.billing.offer(),await uno.billing.info(PLAYER)],[{},{managed:false}]);
     assert.deepEqual([(await uno.pedir('suscribirse',{plan:'year'})).body.code,uno.falso.llamadas.length],['cobro',llamadas],'Ni se llama a Stripe');
     assert.equal(uno.registro.length,1);assert.ok(uno.registro[0].endsWith('Falta: '+nombre));assert.ok(!/sk_|whsec|price_|xkeysib|Inventada|@/.test(uno.registro[0]));
   }
-  const nada=[];createBilling({stripe:createStripe(),community:{},log:una=>nada.push(una)});assert.deepEqual(nada,[],'Sin nada de Stripe no se queja');
+  const nada=[];createBilling({stripe:createStripe(),community:{},log:una=>nada.push(una)});todo.montar({},{venta:'',log:una=>nada.push(una)});assert.deepEqual(nada,[],'Sin el interruptor está apagado a propósito: no se queja');
+  // Con el interruptor puesto y nada más, o con otro valor, lo dice sin repetirlo.
+  createBilling({stripe:createStripe(),community:{},titular:titularFromEnv({}),correo:createCorreo({}),venta:'abierta',log:una=>nada.push(una)});assert.equal(nada[0].match(/STRIPE_\w+|LEGAL_\w+|BREVO_API_KEY|CORREO_REMITENTE/g).length,11);
+  assert.equal(todo.montar({},{venta:'si-1234',log:una=>nada.push(una)}).selling,false);assert.match(nada[1],/«abierta»/);assert.ok(!nada[1].includes('1234'));
   // En Vercel, una clave de pruebas es como no tener clave: ni vende ni atiende avisos.
   const pruebas=await mundo({cambia:{deVerdad:true}});assert.equal(pruebas.billing.selling,false);assert.match(pruebas.registro[0],/STRIPE_SECRET_KEY \(la que hay no es una clave real\)/);
   assert.equal((await pruebas.aviso({type:'invoice.paid',data:{object:{}}})).status,503);
@@ -131,7 +134,7 @@ async function mundo({cambia={},t=titular,c}={}){
 // Dejar de vender es quitar una sola cosa, y quien ya paga no lo nota: portal, renovación, avisos, baja y borrar la cuenta.
 for(const [quita,más,otros] of [['STRIPE_PRICE_ID',{price:''},{}],['STRIPE_PRICE_ID_YEAR',{priceYear:''},{}],['LEGAL_TELEFONO',{},{titular:titularFromEnv({...LEGAL,LEGAL_TELEFONO:''})}],['BREVO_API_KEY',{},{correo:createCorreo()}]]){
   const uno=await mundo(),{subscription,customer}=await uno.comprar('month');uno.billing=uno.montar(más,otros);assert.deepEqual(uno.billing.missing.slice(0,1),[quita]);
-  assert.equal((await uno.billing.info(PLAYER)).managed,true);assert.equal((await uno.billing.info(PLAYER)).enabled,false);
+  assert.equal((await uno.billing.info(PLAYER)).managed,true);assert.equal((await uno.billing.info(PLAYER)).enabled,undefined);
   assert.equal((await uno.pedir('gestionar-suscripcion')).status,200);assert.equal((await uno.pedir('suscribirse')).body.code,'cobro');
   const antes=uno.filas.get(PLAYER).until;uno.falso.adelantar(32*DAY);await uno.entregar();assert.ok(uno.plus()&&uno.filas.get(PLAYER).until>antes,'La renovación se apunta');assert.equal(uno.falso.pendientes.length,0);
   uno.falso.cancelar(subscription);await uno.entregar();assert.ok(uno.plus());uno.falso.adelantar(32*DAY);await uno.entregar();assert.ok(!uno.plus());

@@ -8,6 +8,7 @@ import path from 'node:path';
 import {createApi} from '../lib/api.mjs';
 import {fileStore,supabaseStore} from '../lib/stores.mjs';
 import {createAuth,plainEmail} from '../lib/auth.mjs';
+import {createErasure} from '../lib/borrado.mjs';
 import {createStripe} from '../lib/stripe.mjs';
 
 const SITE='https://faraday.test',hash=player=>createHash('sha256').update(player).digest('hex');
@@ -109,12 +110,25 @@ try{
   // 3. Suscripción comprada en la aplicación: no se puede cancelar desde aquí, se avisa con el enlace de Apple.
   {
     const store=fileStore(path.join(root,'apple','answers.json')),users={ana:randomUUID()},auth=fakeAuth(users),
-      // Si Stripe no contesta no se sabe si también paga allí: no se borra nada hasta que conteste.
       red={cae:true},stripe=createStripe({secret:'sk',price:'p',fetch:async()=>{if(red.cae)throw Error('sin red');return Response.json({data:[]})}}),api=createApi({store,auth,stripe,log:()=>{}}),ana=client(api,{quien:'ana'});
+    // Con Stripe caído y una suscripción de la web en vigor, no se borra nada.
+    await store.community.setSubscription(hash(users.ana),Date.now()+9e8,'stripe','sub_1','cus_1');
+    assert.equal((await ana.post('/api/auth/borrar',{confirm:'BORRAR'})).data.code,'cobro');assert.deepEqual(auth.removed,[]);assert.ok(await store.community.subscriptionOf(hash(users.ana)));red.cae=false;
     await store.community.setSubscription(hash(users.ana),Date.now()+9e8,'apple','200000','');
     assert.equal((await ana.post('/api/auth/borrar',{preview:true})).data.subscription.manage,'https://apps.apple.com/account/subscriptions');
-    assert.equal((await ana.post('/api/auth/borrar',{confirm:'BORRAR'})).data.code,'cobro');assert.deepEqual(auth.removed,[]);assert.ok(await store.community.subscriptionOf(hash(users.ana)));red.cae=false;
     const done=await ana.post('/api/auth/borrar',{confirm:'BORRAR'});assert.equal(done.status,200);assert.equal(done.data.manage,'https://apps.apple.com/account/subscriptions');
+  }
+  // Con Stripe caído, quien no tiene nada de la web en vigor se borra igual, y queda en el registro (sin su correo).
+  for(const [caso,fila,dice] of [['nunca',null,/se borra sin poder mirarlo:/],['acabada',['stripe','sub_1','cus_1',-1],/Comprueba en Stripe el cliente cus_1/],['apple',['apple','200000','',9e8],/se borra sin poder mirarlo:/]]){
+    const store=fileStore(path.join(root,'caido-'+caso,'answers.json')),users={ana:randomUUID()},auth=fakeAuth(users),logs=[],A=hash(users.ana);
+    const api=createApi({store,auth,stripe:createStripe({secret:'sk',price:'p',fetch:async()=>{throw Error('sin red')}}),log:(...a)=>logs.push(a.join(' '))}),ana=client(api,{quien:'ana'});
+    await store.community.credit(A,100,'premio','alta');if(fila)await store.community.setSubscription(A,Date.now()+fila[3],...fila.slice(0,3));
+    const done=await ana.post('/api/auth/borrar',{confirm:'BORRAR'});assert.equal(done.status,200,caso);assert.deepEqual(auth.removed,['ana'],caso);assert.match(logs.join('\n'),dice,caso);assert.doesNotMatch(logs.join(),/@/);
+  }
+  // Quien paga en Apple y en la web: manda la fecha de la de la web.
+  for(const [web,status] of [[Date.now()+9e8,502],[Date.now()-1,200]]){
+    const plan={source:'apple',until:new Date(Date.now()+9e8).toISOString(),customer:'cus_1',web:new Date(web).toISOString()},erasure=createErasure({hash,erase:async(_,{dry})=>dry?{coins:0,units:0,listings:0,leagues:0,friends:0,subscription:plan}:{erased:true},leave:async()=>{},cancel:async()=>{throw Error('caído')},remove:async()=>{},log(){}});
+    assert.equal((await erasure({player:randomUUID(),account:{id:'x',email:'x@example.test'}},{confirm:'BORRAR'})).status,status);
   }
   // 4. Supabase: la llamada, la migración sin aplicar, el invitado con cuenta y Auth caído.
   {

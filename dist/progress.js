@@ -862,18 +862,19 @@ ${chosen?medalDetail(chosen,stats):''}
   const planPrice=()=>billing?.price&&Number.isFinite(billing.price.amount)
     ?`${new Intl.NumberFormat('es-ES',{style:'currency',currency:(billing.price.currency||'eur').toUpperCase()}).format(billing.price.amount/100)}${{month:' al mes',year:' al año',week:' a la semana',day:' al día'}[billing.price.interval]||''}`:'';
   // planOffer = lo que necesitan las ofertas y la página de Plus (dist/plus-page.js, decisión 0139): prices = el mensual
-  // y el anual (de Stripe o, sin Stripe, los de referencia), managed = ya es cliente.
+  // y el anual (solo si se vende), managed = ya es cliente.
   const planOffer=()=>({plus,pending:!planKnown&&!!link.owner,linked,enabled:!!billing?.enabled,price:planPrice(),
     prices:billing?.prices||(billing?.price?{month:billing.price}:{}),managed:!!billing?.managed,until:plusUntil,
-    // vende = quién vende; desistir = {hasta} mientras se puede desistir; apple = contratado en la app de iPhone (decisión 0164).
-    vende:billing?.vende,desistir:billing?.desistir,apple:!!billing?.apple});
+    // vende = quién vende; desistir = {hasta} mientras se puede desistir; apple = contratado en la app de iPhone; espera = {pedido, desde} si desistió hace
+    // menos de un año (decisión 0164).
+    vende:billing?.vende,espera:billing?.espera,desistir:billing?.desistir,apple:!!billing?.apple});
   function planCard(){
     if(window.FaradayApp?.plus===false)return '';
     const price=planPrice();
     const until=plus&&plusUntil?`<small>Activo hasta el ${dateText(madrid(new Date(plusUntil)))}</small>`:'';
-    const action=!linked?'<button type="button" class="game-primary" data-plan-login>Entrar y descubrir Plus →</button>':plus&&billing?.apple&&!billing.managed?'':billing?.managed?`<button type="button" class="game-primary" data-manage-plan>${plus&&billing?.apple?'Gestionar mi suscripción de la web':'Gestionar mi suscripción'}</button>`:!plus&&billing?.enabled?`<button type="button" class="game-primary" data-subscribe>Activar Plus${price?` · ${escapeHtml(price)}`:''} →</button>`:'';
+    const action=!linked?'':plus&&billing?.apple&&!billing.managed?'':billing?.managed?`<button type="button" class="game-primary" data-manage-plan>${plus&&billing?.apple?'Gestionar mi suscripción de la web':'Gestionar mi suscripción'}</button>`:!plus&&billing?.enabled&&!billing.espera?`<button type="button" class="game-primary" data-subscribe>Activar Plus${price?` · ${escapeHtml(price)}`:''} →</button>`:'';
     const undo=plus&&billing?.desistir?`<p class="profile-plan-note"><a href="legal/desistir.html">Desistir del contrato aquí</a> · ${billing.desistir.hasta?`hasta el ${dateText(madrid(new Date(billing.desistir.hasta)))}`:'en los primeros 14 días'}</p>`:'';
-    const note=plus&&billing?.apple?'Lo contrataste en la app de iPhone: se gestiona en los ajustes del iPhone y las devoluciones se piden a Apple, en reportaproblem.apple.com.':plus?'Tus ventajas ya están activas.':!linked?'Entra con tu cuenta para consultar el precio y la disponibilidad.':billing?.enabled?'Suscripción con renovación automática. Cancela cuando quieras desde tu perfil.':'Todavía no se puede contratar. Aquí verás el precio y podrás activarlo cuando esté disponible.';
+    const note=plus&&billing?.apple?'Lo contrataste en la app de iPhone: se gestiona en los ajustes del iPhone y las devoluciones se piden a Apple, en reportaproblem.apple.com.':plus?'Tus ventajas ya están activas.':!linked?'Es opcional: se puede jugar gratis.':billing?.espera?`Pediste la devolución el ${dateText(madrid(new Date(billing.espera.pedido)))}. Podrás volver a contratarlo a partir del ${dateText(madrid(new Date(billing.espera.desde)))}.`:billing?.enabled?'Suscripción con renovación automática. Cancela cuando quieras desde tu perfil.':'Todavía no se puede contratar.';
     return `<section class="profile-plan${plus?' is-plus':''}" aria-label="Faraday Plus">
       <p><b>FARADAY PLUS</b><span>${plus?'Activo':'Tu siguiente nivel'}</span></p>
       <h3>${plus?'Todo listo. Sigue jugando.':'Más juego. Menos pausas.'}</h3>
@@ -882,7 +883,7 @@ ${chosen?medalDetail(chosen,stats):''}
       <li><b>Duelos ilimitados</b><span>Que las ganas de revancha pongan el límite.</span></li>
       <li><b>Pase Plus</b><span>La pista Plus del pase de temporada, con misiones e hitos propios.</span></li>
       <li><b>Hazlo más tuyo</b><span>Piezas de suscriptor y ventas sin tope en el mercado.</span></li></ul>
-      ${action}${plus?'':'<button type="button" class="profile-plan-more" data-open-plus="perfil">Ver planes: mensual o anual</button>'}<p class="profile-plan-note">${note}</p>${undo}${until}
+      ${action}${plus?'':'<button type="button" class="profile-plan-more" data-open-plus="perfil">'+(billing?.enabled&&!billing.espera?'Ver planes: mensual o anual':'Ver qué incluye')+'</button>'}<p class="profile-plan-note">${note}</p>${undo}${until}
       <p class="profile-plan-fair">Los premios se ganan jugando. El mismo mérito y las mismas recompensas para todos.</p>
     </section>`;
   }
@@ -1707,7 +1708,7 @@ ${tryBox()}
       // Un 402 es que el saldo de aquí se ha quedado viejo (gastado en otro dispositivo): se pone al día.
       if(error.status===401)tellExpired(true);else if(error.status===402)await balance();
       else if(error.status===409){const late=syncItems().then(balance);if(other){await late;const found=await other(repetida);if(found)return found}}
-      showToast(error.status===401?LOST:error.status===402?'No te llegan los faradios.':error.status===409?notYet:['nivel','dias','cuenta'].includes(error.code)&&error.data?.error?error.data.error:error.status||error instanceof SyntaxError?failed:'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.');return null
+      showToast(error.status===401?LOST:error.status===402?'No te llegan los faradios.':error.status===409&&!['espera','pendiente'].includes(error.code)?notYet:['nivel','dias','cuenta','espera','pendiente'].includes(error.code)&&error.data?.error?error.data.error:error.status||error instanceof SyntaxError?failed:'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.');return null
     }
     finally{collecting=false;if(again)schedule()}
   }

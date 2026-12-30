@@ -1,6 +1,6 @@
 # Faraday Plus en la web
 
-**Estado (30-12-2026): apagado.** El código está hecho, pero no hay cuenta de Stripe y nada se ha probado contra Stripe de verdad. **No se abre el cobro** hasta tener el dominio y lo que falta abajo. Decisiones: [0077](decisiones/0077-cobro-con-stripe.md) y [0139](decisiones/0139-plus-mensual-y-anual.md). La app de iPhone cobra por Apple: [plus-iphone.md](plus-iphone.md).
+**Estado (30-12-2026): apagado.** El código está hecho, pero no hay cuenta de Stripe y nada se ha probado contra Stripe de verdad. **No se abre el cobro** hasta tener jugadores (decisión de Luis), el dominio y lo que falta abajo. Lo abre `PLUS_VENTA=abierta`; sin ella no se vende aunque esté todo lo demás, y la web no enseña precios, casilla ni formulario. Decisiones: [0077](decisiones/0077-cobro-con-stripe.md) y [0139](decisiones/0139-plus-mensual-y-anual.md). La app de iPhone cobra por Apple: [plus-iphone.md](plus-iphone.md).
 
 ## Probar en el ordenador
 
@@ -9,6 +9,7 @@ Producción y las Preview comparten base de datos: con claves de prueba en Verce
 ```bash
 node scripts/probar-cobro.mjs            # Stripe de mentira: sin cuenta ni internet
 node scripts/probar-cobro.mjs --stripe   # tu Stripe en modo de pruebas; pide la clave sin enseñarla
+node scripts/probar-cobro.mjs --cerrada  # con la venta cerrada
 ```
 
 La ventana dice la dirección, el correo, el código, las tarjetas y qué debe verse. Usa una ventana de incógnito. Ctrl+C lo cierra y borra los datos. El titular es de mentira y los correos no se mandan: se ven en `/prueba`.
@@ -32,7 +33,7 @@ En este orden:
 1. Crear la cuenta de Stripe, en pruebas, y hacer el recorrido de arriba.
 2. Comprar el dominio y conectarlo: ver «Cambiar de dominio».
 3. Resolver lo que falta (abajo), el alta en Hacienda y Vercel Pro, porque el plan gratuito no deja cobrar.
-   - **Titular**, en Vercel y solo en Production: `LEGAL_NOMBRE`, `LEGAL_NIF`, `LEGAL_DOMICILIO` y `LEGAL_CORREO`. No esperes al cobro: la página de privacidad ya los necesita. `LEGAL_TELEFONO` solo hace falta para vender.
+   - **Titular**, en Vercel y solo en Production: `LEGAL_NOMBRE`, `LEGAL_NIF`, `LEGAL_DOMICILIO`, `LEGAL_CORREO` y `LEGAL_TELEFONO`. No esperes al cobro: cada dato sale en las páginas legales en cuanto está, y sin él la frase se escribe sin hueco. Se puede empezar solo con `LEGAL_CORREO`. El teléfono solo sale al vender. El registro del despliegue dice cuáles faltan.
    - **Correo**, con Brevo y el dominio verificado: `BREVO_API_KEY` (la de la API, no la de SMTP) y `CORREO_REMITENTE`.
 4. Activar la cuenta real en Stripe. La revisión puede tardar varios días.
 5. Preparar Stripe con la clave real. Pide confirmarlo antes de cambiar nada:
@@ -41,12 +42,15 @@ En este orden:
    node scripts/stripe-preparar.mjs --web https://<dominio>
    ```
 
-6. En Vercel, **solo en Production**, poner `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_ID` y `STRIPE_PRICE_ID_YEAR`, y volver a desplegar. **Desde ese momento se puede contratar, si están también el titular con teléfono y el correo.** Si falta algo, la página sigue en «Disponible muy pronto» y el registro de Vercel dice qué variable falta. Una clave de pruebas no enciende nada.
+6. En Vercel, **solo en Production**, poner `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_ID` y `STRIPE_PRICE_ID_YEAR`, y volver a desplegar. Todavía no se vende. Una clave de pruebas no enciende nada.
    Comprueba también que **`CRON_SECRET`** está puesto en Production: es el mismo de las jornadas. Sin él no hay repaso diario de devoluciones (la ruta responde 503).
 7. **Aviso de renovación del plan anual**, en Stripe › Settings › Billing › Automatic: poner «Upcoming renewal events» en **30 días** antes de la primera venta (un cambio posterior vale desde el siguiente periodo) y dejar apagado «Send emails about upcoming renewals». El correo lo mandamos nosotros, porque la documentación de Stripe no dice que el suyo explique qué pasa si no se cancela.
-8. Comprobar y hacer una compra de verdad: ver Plus en el juego, recibir el correo de confirmación, darse de baja y devolverla desde Stripe.
+8. En Stripe › Settings › Billing › Subscriptions and emails, si fallan todos los reintentos de un cobro: **«Cancel the subscription»**. Con otra opción, quien no paga se queda con una suscripción a medias.
+9. Comprobar que está aplicada la migración `20261230110000_borrar_cuenta`: sin ella, nadie puede borrar su cuenta ni se reconoce lo que paga una cuenta borrada. Según [base-de-datos.md](base-de-datos.md), se aplicó el 29-12-2026.
+10. **Abrir la venta:** `PLUS_VENTA` con el valor `abierta`, solo en Production, y volver a desplegar. Si falta algo, no se abre y el registro de Vercel dice qué variable.
+11. Comprobar y hacer una compra de verdad: ver Plus en el juego, recibir el correo de confirmación, darse de baja y devolverla desde Stripe.
 
-**Antes de cobrar:** tiene que estar publicado el cambio que quita los faradios de la pista Plus (decidido el 30-12-2026; va con la temporada 2), porque los términos ya lo dicen. **El código no lo comprueba: no pongas las variables hasta entonces.**
+**Antes de cobrar:** tiene que estar publicado el cambio que quita los faradios de la pista Plus (decidido el 30-12-2026; va con la temporada 2), porque los términos ya lo dicen. **El código no lo comprueba: no abras la venta hasta entonces.**
 
 ## Correo de las denuncias
 
@@ -63,7 +67,7 @@ El plan gratuito de Brevo da 300 correos al día, y cada destinatario cuenta: so
 
 ## Desistir y devolver
 
-En los primeros 14 días el cliente lo hace solo ([decisión 0164](decisiones/0164-desistimiento-y-titular.md)): se le devuelve todo, Plus acaba y recibe el acuse. Si algo falla a medias, los avisos de Stripe lo repiten unos tres días y, después, un repaso diario (`/api/repasar-devoluciones`, a las 7:15 UTC) lo intenta hasta que sale. Mientras quede alguna, el registro de Vercel dice «devolución sin terminar» y cuántos días lleva: hay 14 para devolver.
+En los primeros 14 días el cliente lo hace solo ([decisión 0164](decisiones/0164-desistimiento-y-titular.md)): se le devuelve todo, Plus acaba y recibe el acuse. **No puede volver a contratar hasta pasado un año**, y se le dice antes de confirmar; no cuenta una devolución a mano, la de una compra duplicada ni darse de baja. Con otra cuenta sí podría. Si algo falla a medias, los avisos de Stripe lo repiten unos tres días y, después, un repaso diario (`/api/repasar-devoluciones`, a las 7:15 UTC) lo intenta hasta que sale. Mientras quede alguna, el registro de Vercel dice «devolución sin terminar» y cuántos días lleva: hay 14 para devolver. Si el dinero ya está devuelto y solo falta el correo, dice «no sale el acuse».
 
 - **Si lo pide por correo o con el formulario:** devuelve el cobro entero en Stripe y contéstale con la fecha y la hora en que lo recibiste. La suscripción se cancela sola y Plus acaba. El plazo cuenta desde que lo envía.
 - **Devolver a mano el último cobro, entero,** cancela la suscripción y quita Plus. Una devolución parcial o de un cobro anterior no cambia nada: si toca, cancela tú en Stripe.
@@ -79,7 +83,8 @@ En los primeros 14 días el cliente lo hace solo ([decisión 0164](decisiones/01
 - **Si aun así paga dos** (dos pestañas a la vez), se queda la primera; la segunda se devuelve entera y se cancela sola. No recibe un correo nuestro: lo dice el registro.
 - **Si la anterior tenía el cobro fallido** y paga otra, se queda la nueva y la vieja se cancela sin devolver nada. En el camino normal no llega a pasar: se le pide que arregle la tarjeta.
 - **Si paga alguien que ya ha borrado su cuenta,** se devuelve y se cancela. Si no es seguro que la cuenta no exista, no se toca.
-- **Borrar la cuenta** cancela antes en Stripe. Si Stripe no contesta, no se borra y se pide probar más tarde.
+- **Borrar la cuenta** cancela antes en Stripe. Si Stripe no contesta y tiene una suscripción de la web en vigor, no se borra y se pide probar más tarde. Si no la tiene, se borra igual y queda en el registro; si dice «Comprueba en Stripe el cliente …», míralo.
+- **Con el cobro fallido, Plus puede durar más de tres días:** cada reintento de Stripe da otros tres, sin pasar del periodo. Se acepta.
 - **Red extra, opcional:** Stripe puede limitar a una suscripción por cliente (Settings › Checkout). Exige activar el enlace de acceso al portal y no cuenta los pagos sin confirmar. El juego no depende de ello.
 
 ## Comprobar
@@ -92,8 +97,8 @@ Solo mira. Dice lo que está bien, lo que impide cobrar y lo que hay que mirar a
 
 ## Apagar
 
-- **Dejar de vender:** quitar `STRIPE_PRICE_ID` en Vercel y volver a desplegar. Solo cierra las altas: quien ya paga conserva Plus, se le renueva y puede gestionar, cancelar o borrar su cuenta. Una página de pago ya abierta se puede pagar hasta que caduca (un día).
-- **Mientras haya clientes no quites** `STRIPE_SECRET_KEY` ni `STRIPE_WEBHOOK_SECRET`: seguirían pagando sin poder darse de baja desde el juego. Tampoco las del titular ni las del correo, que necesita el aviso de renovación.
+- **Dejar de vender:** quitar `PLUS_VENTA` en Vercel y volver a desplegar. Solo cierra las altas: quien ya paga conserva Plus, se le renueva y puede gestionar, desistir, cancelar o borrar su cuenta. Los términos siguen enseñando cómo desistir y reclamar. Una página de pago ya abierta se puede pagar hasta que caduca (un día).
+- **Mientras haya clientes no quites** ninguna de las de Stripe, sobre todo `STRIPE_SECRET_KEY` y `STRIPE_WEBHOOK_SECRET`: seguirían pagando sin poder darse de baja desde el juego. Tampoco las del titular ni las del correo, que necesita el aviso de renovación.
 - **Cerrar del todo:** antes, cancelar en Stripe las suscripciones, avisar y devolver lo que toque. El Plus ya apuntado dura hasta su fecha.
 - No se borran la cuenta, los precios ni el destino de avisos.
 

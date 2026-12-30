@@ -26,7 +26,6 @@ html:has(.legal-page) { overflow: auto; }
 .legal-table th { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .legal-table code { font-size: 13px; white-space: nowrap; }
 /* Datos del titular que faltan por completar antes de pasar a producción. */
-.legal-pending { background: #fff1ba; border-radius: 4px; padding: 0 4px; font-weight: 700; }
 .legal-footer { border-top: 1px solid var(--line); }
 .legal-footer nav { width: min(820px, calc(100% - 32px)); margin: 0 auto; padding: 18px 0 28px; display: flex; flex-wrap: wrap; gap: 6px 16px; font: 700 13px var(--font); color: var(--muted); }
 .legal-footer a:hover, .legal-footer a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }

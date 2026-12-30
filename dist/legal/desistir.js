@@ -13,7 +13,8 @@
     ...(dato.antes?[`${dato.devuelto?'Además, ya':'Ya'} te habíamos devuelto ${esc(dinero(dato,dato.antes))}.`]:[]),
     ...(dato.disputa?[`Reclamaste ${esc(dinero(dato,dato.disputa))} a tu banco: ese dinero te lo devuelve el banco, no nosotros.`]:[])].join(' ');
   const compra=dato=>`Faraday Plus ${dato.plan==='year'?'anual':'mensual'}, ${dinero(dato)}, del ${día(dato.comprado)}`;
-  const FORMULARIO='<a href="terminos.html#desistir">formulario de los términos</a>';
+  // El formulario solo está en los términos si se puede atender a clientes (lib/titular.mjs, bloque «clientes»).
+  const FORMULARIO=document.getElementById('hay-formulario')?'usa el <a href="terminos.html#desistir">formulario de los términos</a>':'escríbenos';
   let datos=null,ocupada=false;
 
   async function pedir(action,más={}){
@@ -46,6 +47,7 @@
     pinta(`<h2>Paso 2 de 2: confirma</h2>
       <p>Desistes de este contrato:</p>
       <p class="desistir-compra"><span>Compra</span><strong>${esc(compra(datos))}</strong><span>Nombre</span><strong>${esc(datos.nombre)}</strong><span>Confirmación a</span><strong>${esc(datos.correo)}</strong></p>
+      <p>Podrás volver a contratar Plus a partir del ${día(datos.vuelve)}.</p>
       <p class="desistir-aviso" role="alert">${esc(aviso)}</p>
       <div class="desistir-botones"><button type="button" class="game-primary" data-confirmar>Confirmar desistimiento</button><button type="button" class="desistir-atras" data-atras>Volver</button></div>`);
     caja.querySelector('[data-atras]').addEventListener('click',()=>{if(!ocupada)paso1()});
@@ -65,7 +67,7 @@
       const a=dato.correo?'a '+esc(dato.correo):'por correo';
       pinta(`<h2>Hemos recibido tu desistimiento</h2>
         <p class="desistir-compra"><span>Recibido</span><strong>${día(dato.recibido)}, a las ${hora(dato.recibido)} (hora de Madrid)</strong><span>Compra</span><strong>${esc(compra(dato))}</strong>${dato.nombre?`<span>Nombre</span><strong>${esc(dato.nombre)}</strong>`:''}</p>
-        <p>${vuelta(dato)} ${dato.terminado?'Plus ya no está activo y no habrá más cobros.':'Estamos terminando la devolución y la baja: no tienes que hacer nada más.'}</p>
+        <p>${vuelta(dato)} ${dato.terminado?'Plus ya no está activo y no habrá más cobros.':'Estamos terminando la devolución y la baja: no tienes que hacer nada más.'} Podrás volver a contratarlo a partir del ${día(dato.vuelve)}.</p>
         <p>${dato.enviado?`Te hemos mandado la confirmación ${a}.`:`Te mandaremos la confirmación ${a}. Guarda o imprime esta página por si tarda.`}</p>`);
       return;
     }
@@ -76,10 +78,11 @@
     const {code}=error;
     if(code==='cuenta'||code==='nada')pinta(`<h2>${code==='cuenta'?'¿Qué compra es?':'No vemos ninguna compra aquí'}</h2>
       <p>Puedes hacerlo de tres maneras:</p><ul><li><a href="/">Entra en el juego</a> con la cuenta de la compra y vuelve a esta página.</li>
-      <li>Abre el enlace para desistir del correo «Ya tienes Faraday Plus». Sirve aunque hayas borrado tu cuenta.</li><li>Usa el ${FORMULARIO}.</li></ul>`);
+      <li>Abre el enlace para desistir del correo «Ya tienes Faraday Plus». Sirve aunque hayas borrado tu cuenta.</li><li>O ${FORMULARIO}.</li></ul>`);
+    else if(code==='sin-venta')pinta('<h2>Plus aún no se vende</h2><p>No hay ninguna compra que devolver.</p><p><a href="/">Volver al juego</a></p>');
     else if(code==='apple')pinta('<h2>Tu Plus es de la app de iPhone</h2><p>Lo cobró Apple y la devolución se le pide a Apple, en <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener">reportaproblem.apple.com</a>. Se cancela en los ajustes del iPhone, en tu nombre › Suscripciones.</p>');
-    else if(code==='enlace')pinta(`<h2>Este enlace no vale</h2><p>Ábrelo otra vez desde el correo, entero, o usa el ${FORMULARIO}.</p>`);
-    else{pinta(`<h2>No hemos podido cargar tu compra</h2><p>Inténtalo de nuevo en un momento o usa el ${FORMULARIO}: el plazo cuenta desde que nos lo dices.</p><button type="button" class="game-primary">Reintentar</button>`);caja.querySelector('button').addEventListener('click',mira)}
+    else if(code==='enlace')pinta(`<h2>Este enlace no vale</h2><p>Ábrelo otra vez desde el correo, entero, o ${FORMULARIO}.</p>`);
+    else{pinta(`<h2>No hemos podido cargar tu compra</h2><p>Inténtalo de nuevo en un momento o ${FORMULARIO}: el plazo cuenta desde que nos lo dices.</p><button type="button" class="game-primary">Reintentar</button>`);caja.querySelector('button').addEventListener('click',mira)}
   }
   async function mira(){try{enseña(await pedir('desistir-ver'))}catch(error){fallo(error)}}
   mira();

@@ -36,7 +36,7 @@ function navegador(origen){
   assert.equal(orden.status,1);assert.match(orden.stderr,/REAL/);assert.ok(!(orden.stdout+orden.stderr).includes(LIVE));
   assert.throws(()=>opciones([TEST]),error=>/historial/.test(error.message)&&!error.message.includes(TEST));
   assert.throws(()=>opciones(['--puerto','x']),/puerto/);assert.throws(()=>opciones(['--otra']),/opciones/);
-  assert.deepEqual(opciones(['--stripe','--puerto','4451']),{stripe:true,puerto:4451,ayuda:false});
+  assert.deepEqual(opciones(['--stripe','--puerto','4451']),{stripe:true,puerto:4451,ayuda:false,venta:'abierta'});assert.equal(opciones(['--cerrada']).venta,'');
   assert.match(instrucciones('http://127.0.0.1:4450',false),/4242 4242 4242 4242[\s\S]*4000 0000 0000 0002[\s\S]*4000 0027 6000 3184/);assert.match(instrucciones('http://127.0.0.1:4450',true),/000000/);
 }
 
@@ -121,6 +121,13 @@ const ponerVariables=()=>Object.assign(process.env,{SUPABASE_URL:`http://127.0.0
   await esperar(()=>stripe.ver('subscription',subscription).status==='canceled');await esperar(async()=>!(await yo.plus()).plus);
   assert.equal(dicho.filter(línea=>/checkout\.session\.completed/.test(línea)).length,1);assert.ok(!dicho.join('\n').includes(TEST));
   await prueba.cerrar();
+}
+
+// Con la venta cerrada (--cerrada): ni precios ni alta, pero los términos siguen con el formulario para quien ya compró.
+{
+  const prueba=await arrancar({puerto:0,venta:'',decir(){}}),yo=navegador(prueba.origen);await yo.entrar();
+  assert.deepEqual([(await yo.progreso('plan-precios')).dato,(await yo.plus()).billing],[{},{managed:false}]);const r=await yo.progreso('suscribirse',{plan:'year',acepto:true});assert.deepEqual([r.status,r.dato.code],[503,'cobro']);
+  const términos=(await yo.ir('/legal/terminos.html')).texto;assert.match(términos,/Ahora mismo Plus no se vende/);assert.match(términos,/Formulario de desistimiento/);await prueba.cerrar();
 }
 
 // El puerto ocupado se dice claro.

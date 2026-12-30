@@ -2,7 +2,7 @@
 // PlusOffers. Pantalla completa encima del juego con un solo producto en dos planes: mensual o anual, mucho más barato,
 // con el anual elegido de entrada. Arriba, sin bajar: el titular, los dos planes y el botón. Debajo, cuatro ventajas
 // y los premios de la pista Plus del pase, uno a uno. En el móvil el botón queda fijo abajo.
-// Los precios los dice el servidor: los de Stripe o, sin Stripe, los de referencia (lib/stripe.mjs, PLUS_PRICES).
+// Los precios los dice el servidor. Con la venta cerrada (PLUS_VENTA) no los manda, y aquí no hay planes, casilla ni botón.
 (()=>{
   const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const int=n=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:0,useGrouping:'always'}).format(n);
@@ -10,14 +10,14 @@
   const HEADLINE='Juega sin pausas.';
   // Las tres ventajas que caben en el titular, con un check: título corto y beneficio claro.
   const TOP=['Duelos sin tope','Sin anuncios','Pista Plus del pase'];
-  // Precios vistos sin cuenta (acción «plan-precios»): {enabled, prices}. null = todavía no se sabe.
+  // Precios vistos sin cuenta (acción «plan-precios»): {enabled, prices}, o {} si no se vende. null = todavía no se sabe.
   let publicOffer=null,asking=null,root=null,mode='general',chosen='year',wanted=null,back=null,busy=false;
   // agreed = ha marcado la casilla de antes de pagar; nagged = ha pulsado el botón sin marcarla.
   let agreed=false,nagged=false;
 
   function offer(){
     const own=window.Progress?.planOffer?.()||{};
-    // Con cuenta y Stripe manda lo que dice el estado; si no, lo público (que sin Stripe trae los precios de referencia).
+    // Con cuenta manda lo que dice el estado; si no, lo público.
     if(own.linked&&own.enabled)return own;
     const prices=Object.keys(own.prices||{}).length?own.prices:publicOffer?.prices||{};
     return {...own,enabled:!!(own.enabled||publicOffer?.enabled),prices,vende:own.vende||publicOffer?.vende};
@@ -25,8 +25,8 @@
   function askPrices(){
     if(asking||publicOffer)return asking;
     return asking=fetch('/api/progreso',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({action:'plan-precios'}),signal:AbortSignal.timeout(10000)})
-      .then(response=>response.ok?response.json():null).then(data=>{publicOffer=data&&typeof data==='object'?data:{enabled:false,prices:{},failed:true}})
-      .catch(()=>{publicOffer={enabled:false,prices:{},failed:true}}).finally(()=>{asking=null;draw()});
+      .then(response=>response.ok?response.json():null).then(data=>{publicOffer=data&&typeof data==='object'?data:{failed:true}})
+      .catch(()=>{publicOffer={failed:true}}).finally(()=>{asking=null;draw()});
   }
 
   // Lo que la media pantalla de Plus (plus-offers.js) necesita para enseñar el precio: lo mismo que pinta esta página,
@@ -84,6 +84,12 @@
       <p>Son piezas para tu avatar y se quedan contigo. Si ya tienes una, recibes en su lugar los faradios (≈) que pone debajo.</p></section>`;
   }
 
+  // Por qué no se puede contratar, o '' si se puede o aún no se sabe: la venta está cerrada, o desistió hace menos de un año.
+  function shut(data){
+    if(data.plus)return '';
+    if(data.espera)return `Pediste la devolución de Plus el ${dayText(new Date(data.espera.pedido))}. Podrás volver a contratarlo a partir del ${dayText(new Date(data.espera.desde))}.`;
+    return !data.enabled&&publicOffer&&!publicOffer.failed?'Plus todavía no se puede contratar.':'';
+  }
   // Los dos planes. El anual va primero y elegido, con su precio al mes y lo que se ahorra frente a pagar mes a mes.
   function plans(data){
     const {month,year}=data.prices||{};
@@ -117,19 +123,17 @@
         (data.desistir?`<p class="plus-page-legal"><a class="plus-page-withdraw" href="legal/desistir.html">Desistir del contrato aquí</a>${data.desistir.hasta?`Tienes hasta el ${dayText(data.desistir.hasta)}, incluido. `:'En los primeros 14 días. '}Te devolvemos todo.</p>`:'');
     }
     const info=data.prices?.[chosen];
-    if(!info)return '';
+    if(!info||!data.enabled||shut(data))return '';
     const period=chosen==='year'?'al año':'al mes';
     // El botón solo lleva a la página de pago de Stripe; el que obliga a pagar es el de Stripe (decisión 0139).
-    const label=!data.enabled?'Disponible muy pronto':!data.linked?'Entrar y activar Plus':'Continuar al pago';
+    const label=!data.linked?'Entrar y activar Plus':'Continuar al pago';
     const every=chosen==='year'?'cada año':'cada mes',who=data.vende,terms='<a href="legal/terminos.html" target="_blank" rel="noopener">términos</a>';
     // Lo que hay que saber antes de pagar y la casilla van en el panel, junto al precio; el servidor también la exige.
-    const before=where!=='panel'?'':`<p class="plus-page-legal">${data.enabled
-        ?`Hoy pagas ${esc(money(info.amount,info.currency))}, IVA incluido. Se renueva ${every} por el mismo precio hasta que canceles, cuando quieras, en «Gestionar mi suscripción». <strong>Tienes 14 días para arrepentirte y te devolvemos todo.</strong>${who?` Vende: ${esc([who.nombre,'NIF '+who.nif,who.domicilio,who.telefono,who.correo].join(', '))}.`:''} <a href="legal/terminos.html" target="_blank" rel="noopener">Términos</a> · <a href="legal/terminos.html#desistir" target="_blank" rel="noopener">Formulario de desistimiento</a>`
-        :'Todavía no se puede contratar. Estos son los precios con IVA incluido que tendrá cuando abra.'}</p>${data.enabled&&data.linked?`
+    const before=where!=='panel'?'':`<p class="plus-page-legal">Hoy pagas ${esc(money(info.amount,info.currency))}, IVA incluido. Se renueva ${every} por el mismo precio hasta que canceles, cuando quieras, en «Gestionar mi suscripción». <strong>Tienes 14 días para arrepentirte y te devolvemos todo.</strong>${who?` Vende: ${esc([who.nombre,'NIF '+who.nif,who.domicilio,who.telefono,who.correo].join(', '))}.`:''} <a href="legal/terminos.html" target="_blank" rel="noopener">Términos</a> · <a href="legal/terminos.html#desistir" target="_blank" rel="noopener">Formulario de desistimiento</a></p>${data.linked?`
       <div class="plus-page-agree${nagged&&!agreed?' is-missing':''}"><input type="checkbox" id="plus-agree"${agreed?' checked':''} aria-describedby="plus-agree-note"><label for="plus-agree">Quiero que Plus empiece hoy, sin esperar a que pasen los 14 días para desistir. Sé que perdería ese derecho si el servicio ya se hubiera prestado por completo. Soy mayor de edad o tengo permiso de mi madre, padre o tutor. Acepto los ${terms}.</label>
         <p id="plus-agree-note" role="alert">${nagged&&!agreed?'Marca la casilla para continuar.':''}</p></div>`:''}`;
     return `<div class="plus-page-checkout is-${where}">${before}
-      <button type="button" class="game-primary plus-page-cta" data-plus-buy${data.enabled?'':' disabled'}><span>${esc(label)}</span><span class="plus-page-cta-price">${esc(money(info.amount,info.currency))} ${period}</span></button>
+      <button type="button" class="game-primary plus-page-cta" data-plus-buy><span>${esc(label)}</span><span class="plus-page-cta-price">${esc(money(info.amount,info.currency))} ${period}</span></button>
       <p class="plus-page-trust"><span>${lock}Pago seguro con Stripe</span><span>Cancela cuando quieras</span></p>
     </div>`;
   }
@@ -143,7 +147,7 @@
   ];
 
   function view(){
-    const data=offer();
+    const data=offer(),closed=shut(data);
     const title=data.plus?'Ya eres Plus.':mode==='general'||mode==='perfil'?HEADLINE:window.PlusOffers?.copy?.(mode)?.title||HEADLINE;
     const until=data.plus&&data.until?`Tus ventajas están activas hasta el ${dayText(new Date(data.until))}.`:'Tus ventajas ya están en marcha.';
     return `<div class="plus-page-shell${data.plus?' is-plus':''}">
@@ -153,8 +157,8 @@
           `<ul class="plus-page-top">${TOP.map(item=>`<li>${check}${esc(item)}</li>`).join('')}</ul>`}</div>
         ${avatar()}
       </section>
-      <aside class="plus-page-panel" aria-label="${data.plus?'Tu suscripción':'Comprar Plus'}">
-        ${data.plus?'':plans(data)}
+      <aside class="plus-page-panel" aria-label="${data.plus?'Tu suscripción':closed?'Faraday Plus':'Comprar Plus'}">
+        ${data.plus?'':closed?`<p class="plus-page-shut">${esc(closed)}</p>`:plans(data)}
         ${checkout(data,'panel')}
         ${data.plus?'':'<button type="button" class="plus-page-free" data-plus-close>Seguir gratis</button>'}
       </aside>
@@ -204,7 +208,7 @@
   }
   function buy(button){
     const data=offer();
-    if(!data.enabled)return;
+    if(!data.enabled||shut(data))return;
     if(!data.linked){close();window.Auth?.open?.();return}
     // Sin la casilla, el botón lleva a ella: en el móvil está más arriba que el botón fijo.
     if(!agreed){nagged=true;draw();const box=document.getElementById('plus-agree');box?.scrollIntoView({block:'center'});box?.focus({preventScroll:true});return}

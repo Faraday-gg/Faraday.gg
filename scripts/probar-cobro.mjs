@@ -2,6 +2,7 @@
 // de mentira y los datos en una carpeta temporal que se borra al cerrar.
 //   node scripts/probar-cobro.mjs                 con un Stripe de mentira: no hace falta cuenta ni internet
 //   node scripts/probar-cobro.mjs --stripe        con tu Stripe en modo de pruebas: pide la clave, oculta
+//   node scripts/probar-cobro.mjs --cerrada       con la venta cerrada: lo que se ve sin PLUS_VENTA=abierta
 //   Con STRIPE_SECRET_KEY puesta usa Stripe sin preguntar. --puerto 4451 si el 4450 está ocupado.
 // El correo no sale a ningún sitio: se ve en /prueba. Los datos del titular también son de mentira.
 // Una clave real se rechaza antes de hacer nada. De Supabase no usa ninguna variable.
@@ -26,11 +27,11 @@ const euros=céntimos=>(céntimos/100).toFixed(2).replace('.',',')+' €';
 const fecha=ms=>new Date(ms).toLocaleString('es-ES',{timeZone:'Europe/Madrid',dateStyle:'long',timeStyle:'short'});
 const ESTADOS={active:'activa',past_due:'cobro fallido, reintentando',canceled:'terminada',unpaid:'sin pagar',incomplete:'primer pago sin terminar',incomplete_expired:'primer pago caducado',trialing:'de prueba',paused:'en pausa'};
 
-// clave vacía = Stripe de mentira. fetch: solo para las pruebas. cada = cada cuánto se miran los avisos de Stripe.
-export async function arrancar({clave='',puerto=4450,fetch:pedir=globalThis.fetch,cada=3000,decir=console.log}={}){
+// clave vacía = Stripe de mentira. venta = PLUS_VENTA. fetch: solo para las pruebas. cada = cada cuánto se miran los avisos de Stripe.
+export async function arrancar({clave='',puerto=4450,venta='abierta',fetch:pedir=globalThis.fetch,cada=3000,decir=console.log}={}){
   if(clave&&modeOf(clave)==='real')throw new Aviso('Esa clave es REAL: mueve dinero de verdad. Aquí solo valen las de pruebas, que empiezan por sk_test_. No se ha hecho nada.');
   // Aunque haya variables de producción puestas, aquí no se usan.
-  for(const una of Object.keys(process.env))if(/^(SUPABASE|STRIPE|APPLE|OPENAI|ADSENSE|ADS|REVIEW|CRON|MODERATION|VERCEL|LEGAL|BREVO|CORREO)(_|$)/.test(una))delete process.env[una];
+  for(const una of Object.keys(process.env))if(/^(SUPABASE|STRIPE|APPLE|OPENAI|ADSENSE|ADS|REVIEW|CRON|MODERATION|VERCEL|LEGAL|BREVO|CORREO|PLUS)(_|$)/.test(una))delete process.env[una];
   const falso=clave?null:createSimulado(),llave=clave||falso.clave,red=falso?falso.fetch:pedir,ahora=falso?falso.ahora:Date.now,stripe=cliente(llave,red);
   const secreto='whsec_'+randomBytes(24).toString('hex'),desde=Math.floor(ahora()/1000)-300;
   const {precios}=await preparar({clave:llave,web:`http://127.0.0.1:${puerto}`,fetch:red,decir:línea=>{if(!falso&&/^(Hecho|OJO: El precio)/.test(línea))decir(línea)}});
@@ -160,7 +161,7 @@ iframe{width:100%;height:320px;border:1px solid #d5d8de;border-radius:10px;backg
   const datos=fs.mkdtempSync(path.join(os.tmpdir(),'faraday-cobro-')),borrar=()=>fs.rmSync(datos,{recursive:true,force:true,maxRetries:3});
   process.env.DAYS_DIRECTORY=path.join(datos,'days');
   let servidor;
-  try{servidor=await servirCuentas({raiz:RAÍZ,datos,puerto,ahora,extra,titular:TITULAR,correo,stripe:createStripe({secret:llave,webhookSecret:secreto,price:precios.month,priceYear:precios.year,fetch:puente,now:ahora})})}
+  try{servidor=await servirCuentas({raiz:RAÍZ,datos,puerto,ahora,extra,titular:TITULAR,correo,venta,stripe:createStripe({secret:llave,webhookSecret:secreto,price:precios.month,priceYear:precios.year,fetch:puente,now:ahora})})}
   catch(error){borrar();if(error?.code==='EADDRINUSE')throw new Aviso(`El puerto ${puerto} está ocupado. Cierra la otra prueba o añade --puerto ${puerto+1}.`);throw error}
   origen=`http://127.0.0.1:${servidor.address().port}`;
   // El Stripe de mentira avisa al momento; al de verdad hay que preguntarle.
@@ -169,10 +170,10 @@ iframe{width:100%;height:320px;border:1px solid #d5d8de;border-radius:10px;backg
 }
 
 export function opciones(args){
-  const out={stripe:false,puerto:4450,ayuda:false};
+  const out={stripe:false,puerto:4450,venta:'abierta',ayuda:false};
   if(args.some(uno=>/(sk|rk|pk|whsec)_/.test(uno)))throw new Aviso('No escribas la clave en la orden: queda guardada en el historial. Usa --stripe y pégala cuando la pida.');
   for(let i=0;i<args.length;i++){
-    if(args[i]==='--stripe')out.stripe=true;else if(args[i]==='--ayuda'||args[i]==='--help')out.ayuda=true;
+    if(args[i]==='--stripe')out.stripe=true;else if(args[i]==='--cerrada')out.venta='';else if(args[i]==='--ayuda'||args[i]==='--help')out.ayuda=true;
     else if(args[i]==='--puerto'){out.puerto=Number(args[++i]);if(!Number.isInteger(out.puerto)||out.puerto<1024||out.puerto>65535)throw new Aviso('El puerto es un número entre 1024 y 65535, por ejemplo: --puerto 4451')}
     else throw new Aviso('No entiendo una de las opciones. Mira --ayuda.');
   }
@@ -199,11 +200,11 @@ Para acabar, pulsa Ctrl+C. Se borra todo lo de la prueba en este ordenador.${men
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   try{
     const elegido=opciones(process.argv.slice(2));
-    if(elegido.ayuda)console.log('node scripts/probar-cobro.mjs [--stripe] [--puerto 4450]\n\nSin nada, con un Stripe de mentira. Con --stripe, pide tu clave de pruebas (sk_test_…).');
+    if(elegido.ayuda)console.log('node scripts/probar-cobro.mjs [--stripe] [--cerrada] [--puerto 4450]\n\nSin nada, con un Stripe de mentira. Con --stripe, pide tu clave de pruebas (sk_test_…). Con --cerrada, sin poder contratar.');
     else{
       const clave=(process.env.STRIPE_SECRET_KEY||'').trim()||(elegido.stripe?await askHidden('Pega la clave de PRUEBAS de Stripe, sk_test_… (no se verá) y pulsa Intro: '):'');
       if(elegido.stripe&&!clave)throw new Aviso('Falta la clave de pruebas.');
-      const prueba=await arrancar({clave,puerto:elegido.puerto});console.log(instrucciones(prueba.origen,!clave));
+      const prueba=await arrancar({clave,puerto:elegido.puerto,venta:elegido.venta});console.log((elegido.venta?'':'\nVENTA CERRADA: no se puede contratar (pasos 3 y 4). Es lo que se ve sin PLUS_VENTA=abierta.\n')+instrucciones(prueba.origen,!clave));
       let saliendo=false;const salir=async()=>{if(saliendo)return;saliendo=true;try{await prueba.cerrar();console.log('Cerrado y borrado.')}catch{console.log(`Cerrado. Puedes borrar a mano ${prueba.datos}`)}process.exit(0)};
       for(const señal of ['SIGINT','SIGTERM','SIGHUP'])process.on(señal,salir);
     }
