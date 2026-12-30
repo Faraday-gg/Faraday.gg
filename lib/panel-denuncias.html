@@ -4,14 +4,406 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Denuncias</title>
-<style nonce="__NONCE__">body{margin:20px;font:16px/1.5 sans-serif}</style>
+<meta name="theme-color" content="#f7f3e9">
+<!-- Sin esto, el iPhone convierte en enlaces los teléfonos, fechas y direcciones que escriban los jugadores. -->
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<title>Denuncias · Faraday.gg</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style nonce="__NONCE__">
+/* Página privada de las denuncias (lib/panel-denuncias.mjs). Colores, letras y diálogo, como en dist/styles.css. */
+@font-face{font-family:'DM Sans';font-weight:400 800;font-display:swap;src:url(/fonts/dmsans-v17-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'DM Sans';font-weight:400 800;font-display:swap;src:url(/fonts/dmsans-v17-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Space Grotesk';font-weight:400 700;font-display:swap;src:url(/fonts/spacegrotesk-v22-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Space Grotesk';font-weight:400 700;font-display:swap;src:url(/fonts/spacegrotesk-v22-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:light;--cream:#f7f3e9;--paper:#fffdf7;--ink:#202630;--muted:#5f6366;--coral:#ff6548;--yellow:#ffdb70;--line:#d8d2c6;--red:#b8321a;--font:'DM Sans',Arial,sans-serif;--display:'Space Grotesk',Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-padding:16px 0 120px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.45 var(--font);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+button,summary,label,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+h1,h2,p,ul,fieldset{margin:0;padding:0}
+ul{list-style:none}
+[hidden]{display:none!important}
+:is(button,a,summary):focus-visible,label:has(:focus-visible){outline:3px solid #5586a5;outline-offset:3px}
+/* Los títulos reciben el foco para que el lector siga leyendo, pero no son botones. */
+[tabindex="-1"]:focus{outline:none}
+
+/* Lo escrito por jugadores: cada texto en su propia dirección, y se parte por donde haga falta. */
+.suyo{unicode-bidi:isolate;overflow-wrap:anywhere;min-width:0}
+bdi.suyo{display:inline-block;max-width:100%;overflow:hidden;vertical-align:bottom;font-weight:700}
+
+.page{width:min(1080px,100% - 32px);margin-inline:auto;padding:calc(14px + env(safe-area-inset-top)) 0 calc(110px + env(safe-area-inset-bottom))}
+.brand{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:inherit;text-decoration:none;font:700 20px var(--display);letter-spacing:-.06em}
+.brand i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--coral);font:500 22px/1 var(--font);letter-spacing:0}
+.brand b{color:var(--coral)}
+.head{margin:14px 0 20px}
+h1{font:700 38px/1.05 var(--display);letter-spacing:-.05em}
+.left{margin-top:6px;font-size:17px;font-weight:600}
+.about{margin-top:4px;color:var(--muted);font-size:15px}
+.again{min-height:44px;margin:4px 0 0;padding:0;border:0;background:none;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+.cards{display:grid;gap:14px}
+.card{display:grid;gap:14px;min-width:0;padding:16px;border-radius:24px;background:var(--paper);box-shadow:0 1px 2px #20263012,0 14px 30px -22px #20263066}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+.top h2{font:700 17px/1.25 var(--display);letter-spacing:-.02em}
+.time{flex:none;padding:5px 11px;border-radius:50px;background:var(--cream);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.time.soon{background:var(--yellow)}
+.time.late{background:var(--coral)}
+/* overflow: las letras con muchos acentos apilados se salen de su línea y podrían tapar los botones. */
+.what{overflow:hidden;padding:16px;border-radius:16px;background:var(--cream);font-size:16px;font-weight:500;line-height:1.45}
+.what.mid{font-size:19px;line-height:1.4}
+.what.big{font-size:23px;font-weight:700;line-height:1.3}
+.by{margin-top:-4px;font-size:15px}
+.facts{display:flex;flex-wrap:wrap;gap:6px}
+.facts li{padding:5px 11px;border-radius:50px;background:#e6eef0;font-size:14px;font-weight:600}
+.facts .count{background:var(--ink);color:var(--paper)}
+.notes{display:grid;gap:8px;font-size:15px}
+.notes h3{margin:0;font-size:13px;font-weight:700;color:var(--muted)}
+.notes .suyo{overflow:hidden}
+.notes details ul,.notes>ul{display:grid;gap:8px}
+.notes summary{display:flex;align-items:center;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;list-style:none}
+.notes summary::-webkit-details-marker{display:none}
+
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+/* Los tres en una fila a 375 px. */
+.card .acts{gap:6px}
+.card .acts .btn{padding-inline:8px}
+.btn{position:relative;flex:1 1 auto;min-height:50px;padding:10px 12px;border:1.5px solid transparent;border-radius:50px;background:var(--ink);color:var(--paper);font-size:15px;font-weight:800;line-height:1.2;transition:scale .1s,opacity .15s}
+.btn:active:not(:disabled){scale:.97}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.quiet{border-color:#a9a499;background:transparent;color:var(--ink)}
+.btn.hard{background:#ffd9d0;color:#7c1f0e}
+.btn.red{background:var(--red);color:#fff}
+.btn.going{opacity:1;color:transparent;background:var(--ink)}
+.btn.going::after{content:'';position:absolute;inset:0;width:20px;height:20px;margin:auto;border:2.5px solid #fffdf755;border-top-color:var(--paper);border-radius:50%;animation:turn .8s linear infinite}
+@keyframes turn{to{transform:rotate(1turn)}}
+.unsure{display:grid;gap:10px}
+.unsure p{font-weight:700}
+
+.calm{padding:44px 20px;border-radius:24px;background:var(--paper);text-align:center}
+.calm i{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 16px;border-radius:50%;background:var(--yellow)}
+.calm h2{font:700 23px/1.2 var(--display);letter-spacing:-.03em;text-wrap:balance}
+.calm p{margin-top:6px;color:var(--muted)}
+.calm .btn{display:inline-flex;align-items:center;margin-top:18px;padding-inline:26px;text-decoration:none}
+
+.done{margin-top:22px}
+.done>summary{display:flex;align-items:center;gap:10px;min-height:48px;font:700 18px var(--display);letter-spacing:-.02em;cursor:pointer;list-style:none}
+.done>summary::-webkit-details-marker{display:none}
+.done>summary::after{content:'';width:8px;height:8px;margin-top:-4px;border:solid var(--ink);border-width:0 2.2px 2.2px 0;transform:rotate(45deg);transition:transform .15s}
+.done[open]>summary::after{margin-top:4px;transform:rotate(-135deg)}
+.done ul{display:grid;gap:8px;margin-top:6px}
+.done li{display:grid;gap:3px;min-width:0;padding:13px 16px;border-radius:18px;background:var(--paper);font-size:14px;color:var(--muted)}
+.done strong{color:var(--ink);font-size:15px}
+.done .was{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:3;color:var(--ink);font-size:15px}
+
+dialog{width:min(440px,100% - 32px);max-height:calc(100% - 32px);padding:0;border:0;border-radius:24px;background:var(--cream);color:var(--ink);box-shadow:0 30px 70px -20px #20263099;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#20263073}
+dialog[open]{animation:in .25s cubic-bezier(.22,1,.36,1)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.ask{display:grid;gap:16px;padding:22px 18px 18px}
+.ask h2{font:700 25px/1.12 var(--display);letter-spacing:-.04em;overflow-wrap:anywhere;overflow:hidden;padding-bottom:3px}
+.ask h2 bdi{display:inline;font-weight:inherit}
+.ask .what{display:-webkit-box;padding:0;border-radius:0;background:none;-webkit-box-orient:vertical;-webkit-line-clamp:4;font-size:16px;font-weight:600}
+.ask .quote{padding:12px 14px;border-radius:14px;background:var(--paper)}
+.ask ul{display:grid;gap:8px;font-size:15px}
+.ask li{position:relative;padding-left:18px}
+.ask li::before{content:'';position:absolute;left:2px;top:.52em;width:7px;height:7px;border-radius:50%;background:var(--coral)}
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;min-width:0;border:0}
+.days legend{margin-bottom:8px;padding:0;font-size:15px;font-weight:700}
+.days label{position:relative;display:grid;place-items:center;min-height:48px;border:1.5px solid #a9a499;border-radius:14px;background:var(--paper);font-weight:700;cursor:pointer}
+.days label:has(:checked){border-color:var(--ink);background:var(--yellow);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.days input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+
+.note{position:fixed;inset:auto 12px calc(12px + env(safe-area-inset-bottom));z-index:5;display:flex;align-items:center;gap:6px;width:fit-content;max-width:min(560px,100% - 24px);margin-inline:auto;padding:6px 6px 6px 18px;border-radius:24px;background:var(--ink);color:var(--paper);font-size:15px;font-weight:600;box-shadow:0 0 0 1px #ffffff2e,0 8px 24px #0005}
+/* Vacío no se ve, pero sigue ahí: un lector de pantalla solo lee los cambios de lo que ya estaba en la página. */
+.note:has(p:empty){background:none;box-shadow:none;pointer-events:none}
+.note:has(p:empty) button{visibility:hidden}
+.note p{padding:7px 0}
+.note button{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none}
+.note button:focus-visible{outline-color:var(--yellow);outline-offset:-4px}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+@media(min-width:900px){
+  .page{padding-top:28px}
+  .cols{display:grid;grid-template-columns:270px minmax(0,1fr);gap:48px;align-items:start}
+  .head{position:sticky;top:28px;margin:18px 0 0}
+  h1{font-size:46px}
+  .card{padding:22px;gap:16px}
+  .card .acts{gap:8px}
+  .card .acts .btn,.card .btn{flex:0 1 auto;padding-inline:24px}
+  .what{padding:20px}
+  .calm{padding:72px 20px}
+  .ask{padding:26px 26px 22px}
+}
+@media(hover:hover){.btn:hover:not(:disabled){box-shadow:0 0 0 3px #2026301f}}
+@media(prefers-reduced-motion:reduce){*,*::after,dialog[open]{animation:none!important;transition:none!important}.btn.going::after{border-color:var(--paper)}}
+</style>
 </head>
 <body>
-<h1>Denuncias</h1>
-<p id="estado">Cargando…</p>
+<div class="page">
+  <a class="brand" href="/" aria-label="Faraday.gg, inicio"><i aria-hidden="true">≈</i><span aria-hidden="true">Faraday<b>.</b>gg</span></a>
+  <div class="cols">
+    <header class="head">
+      <h1 tabindex="-1">Denuncias</h1>
+      <p class="left" id="left">Cargando…</p>
+      <p class="about" id="about" hidden></p>
+      <button class="again" id="again" type="button" hidden>Volver a mirar</button>
+    </header>
+    <main>
+      <noscript><p>Esta página necesita JavaScript.</p></noscript>
+      <div class="cards" id="cards"></div>
+      <div class="calm" id="calm" hidden></div>
+      <details class="done" id="done" hidden><summary>Últimas resueltas</summary><ul></ul></details>
+    </main>
+  </div>
+</div>
+<div class="note" id="note"><p role="status"></p><button type="button" aria-label="Cerrar el aviso"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<dialog id="ask" aria-labelledby="ask-title" aria-describedby="ask-what"><div class="ask">
+  <h2 id="ask-title" tabindex="-1" autofocus></h2>
+  <div class="quote"><p class="what suyo" id="ask-text" dir="auto"></p></div>
+  <fieldset class="days" id="ask-days"><legend>¿Cuántos días?</legend></fieldset>
+  <ul id="ask-what"></ul>
+  <div class="acts"><button class="btn quiet" id="ask-no" type="button">Cancelar</button><button class="btn" id="ask-yes" type="button"></button></div>
+</div></dialog>
 <script nonce="__NONCE__">
-fetch('/api/denuncias',{method:'POST',headers:{'Content-Type':'application/json'},body:'{"action":"lista"}'}).then(r=>r.json()).then(d=>{document.querySelector('#estado').textContent=d.total?'Pendientes: '+d.total:'No hay denuncias pendientes'}).catch(()=>{document.querySelector('#estado').textContent='No se ha podido cargar'});
+'use strict';
+// Todo lo que escribe un jugador entra con textContent (el() y theirs()). Nada se guarda en el navegador.
+const $=id=>document.getElementById(id),HOUR=3600000,ZONE='Europe/Madrid';
+const REASONS={insultos:'Insultos u odio',acoso:'Acoso o amenazas',sexual:'Contenido sexual',spam:'Spam',datos:'Comparte datos personales',otro:'Otra cosa'};
+// what = qué es; one = en las preguntas; gone = qué pasa al retirarlo, según report_resolve; did = lo que se dice después.
+const chat=(what,where)=>({what,one:'este mensaje',gone:`Se borra este mensaje ${where}. No se puede deshacer.`,did:'Mensaje borrado.'});
+const KINDS={
+  lobby:chat('Mensaje en el lobby','del lobby'),duelo:chat('Mensaje en un duelo','del duelo'),amigo:chat('Mensaje a un amigo','de la conversación'),salon:chat('Mensaje en el Salón','del Salón'),
+  apodo:{what:'Apodo',one:'este apodo',gone:'Su apodo pasa a ser «Jugador» en todo el juego. Puede ponerse otro cuando quiera.',did:'Su apodo ya es «Jugador».'},
+  liga:{what:'Nombre de una liga',one:'este nombre de liga',gone:'La liga pasa a llamarse «Liga».',did:'La liga ya se llama «Liga».'},
+  pregunta:{what:'Pregunta de la comunidad',one:'esta pregunta',gone:'La pregunta se retira de la comunidad. Si ya se cerró la votación, no cambia.',did:'Pregunta retirada, si seguía en votación.'}
+};
+const kindOf=kind=>Object.hasOwn(KINDS,kind)?KINDS[kind]:{what:'Otro contenido',one:'este contenido',gone:'Se retira este contenido.',did:'Retirado.'};
+const WORDS={descartada:'no pasa nada',retirada:'retirada',sancionada:'sancionada'};
+
+function el(tag,props={},...children){
+  const node=document.createElement(tag);
+  for(const [key,value] of Object.entries(props))key in node?node[key]=value:node.setAttribute(key,value);
+  node.append(...children);return node;
+}
+// Si solo lleva espacios o letras invisibles, se dice: una tarjeta vacía parecería un fallo.
+const shown=text=>/[\p{L}\p{N}\p{P}\p{S}]/u.test(text||'')?text:'(sin texto visible)';
+const theirs=(tag,text,className='')=>el(tag,{className:('suyo '+className).trim(),dir:'auto',textContent:shown(text)});
+const days=n=>n===1?'1 día':n+' días',many=n=>n===1?'1 denuncia':n+' denuncias';
+
+// --- La hora: la del servidor más lo que ha pasado desde entonces. La del móvil puede estar mal.
+let base={now:0,at:0};
+const clock=()=>base.now+performance.now()-base.at;
+const part=(time,options)=>new Intl.DateTimeFormat('es-ES',{timeZone:ZONE,...options}).format(time);
+const day=time=>part(time,{day:'numeric',month:'numeric',year:'numeric'});
+function when(time,plain){
+  const now=clock(),hour=part(time,{hour:'numeric',minute:'2-digit',hourCycle:'h23'}).replace(/^0(?=\d:)/,'');
+  const date=!plain&&day(time)===day(now)?'hoy':!plain&&day(time)===day(now-24*HOUR)?'ayer':'el '+part(time,{day:'numeric',month:'long',...(part(time,{year:'numeric'})===part(now,{year:'numeric'})?{}:{year:'numeric'})});
+  return `${date} a la${hour.startsWith('1:')?'':'s'} ${hour}`;
+}
+function remaining(due){
+  const left=due-clock(),away=Math.abs(left),minutes=Math.floor(away/60000),hours=Math.floor(away/HOUR);
+  if(left>0)return {text:minutes<1?'Queda menos de 1 min':minutes<60?`Queda${minutes===1?'':'n'} ${minutes} min`:`Queda${hours===1?'':'n'} ${hours} h`,state:left<6*HOUR?'soon':''};
+  return {text:'Pasada de plazo hace '+(minutes<1?'un momento':minutes<60?minutes+' min':hours<48?hours+' h':Math.floor(hours/24)+' días'),state:'late'};
+}
+function tick(){for(const node of document.querySelectorAll('.time')){const {text,state}=remaining(Number(node.dataset.due));if(node.textContent!==text)node.textContent=text;node.className='time '+state}}
+setInterval(tick,20000);
+
+// Cómo quedó: «retirada, hoy a las 18:42. La resolvió la otra persona.»
+const outcome=({action,at,until,by})=>(action==='cerrada'?'se cerró sola, porque esa persona borró su cuenta':WORDS[action]||'resuelta')+(action==='sancionada'&&until?' hasta '+when(until,true):'')+(at?', '+when(at):'')+'.'+who(by);
+const who=by=>by==='yo'?' La resolviste tú.':by==='otra'?' La resolvió la otra persona.':'';
+
+// --- Avisos, abajo. Con un diálogo abierto un lector de pantalla no los oiría: esperan a que se cierre.
+let waiting='',noteTimer=0;
+function say(text,brief){
+  if(ask.open&&text){waiting=waiting?waiting+' '+text:text;return}
+  clearTimeout(noteTimer);const node=$('note').firstChild;
+  // Vaciarlo antes hace que se lea otra vez aunque el texto sea el mismo.
+  node.textContent='';if(text)setTimeout(()=>{node.textContent=text},30);
+  if(brief)noteTimer=setTimeout(()=>say(''),9000);
+}
+$('note').querySelector('button').onclick=()=>say('');
+
+// --- Peticiones. status 0 = no se sabe qué ha pasado: se ha cortado, ha tardado demasiado o el servidor ha fallado.
+async function send(body){
+  try{
+    const response=await fetch('/api/denuncias',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store',referrerPolicy:'same-origin',signal:AbortSignal.timeout(20000)});
+    if(response.status===404)return {status:404};
+    if(response.status<500)return {status:response.status,data:await response.json()};
+  }catch{}
+  return {status:0};
+}
+
+const cards=$('cards'),ask=$('ask'),
+  nodes=new Map(),   // número de la denuncia -> {item, json, node}
+  gone=new Set(),    // ya resueltas: una lista pedida antes no las trae de vuelta
+  busy=new Set(),    // enviándose
+  unsure=new Set();  // enviadas sin saber si se guardaron
+let last=null,ended=false,later=false,asked=0,moved=-1e9;
+// Al moverse las tarjetas o abrirse un diálogo, el segundo toque de un doble toque caería en otro botón: se espera un poco.
+const settling=()=>performance.now()-moved<450;
+
+function draw(item){
+  const kind=kindOf(item.kind),title=el('h2',{id:'t'+item.id,tabIndex:-1,textContent:kind.what}),[text,...before]=item.texts,length=[...(text||'')].length;
+  const button=(decision,label,look)=>el('button',{type:'button',className:'btn '+look,textContent:label,onclick:event=>{
+    if(settling()||busy.has(item.id)||ask.open)return;
+    if(decision==='descartada')resolve(item,decision,undefined,event.currentTarget);else confirm(item,decision,event.currentTarget);
+  }});
+  const node=el('article',{className:'card'},
+    el('div',{className:'top'},title,el('span',{className:'time','data-due':item.due})),
+    theirs('p',text,'what '+(length<=60?'big':length<=200?'mid':'')));
+  node.setAttribute('aria-labelledby',title.id);
+  if(item.kind==='apodo'||item.kind==='liga'){
+    if(before.length)node.append(el('p',{className:'by'},'También denunciado como ',...before.flatMap((one,i)=>[i?', ':'',theirs('bdi',one)])));
+    if(item.kind==='liga')node.append(el('p',{className:'by'},'Quien lleva más tiempo en la liga: ',theirs('bdi',item.name)));
+  }else{
+    for(const one of before)node.append(theirs('p',one,'what'));
+    node.append(el('p',{className:'by'},item.kind==='pregunta'?'La propuso ':'Lo escribió ',theirs('bdi',item.name)));
+  }
+  node.append(el('ul',{className:'facts'},el('li',{className:'count',textContent:many(item.count)}),...item.reasons.map(({reason,count})=>el('li',{textContent:(Object.hasOwn(REASONS,reason)?REASONS[reason]:'Otra cosa')+(count>1&&item.reasons.length>1?' × '+count:'')}))));
+  if(item.notes.length){
+    // Muchas notas no deben esconder los botones: las dos primeras se ven y el resto se despliega.
+    const list=notes=>el('ul',{},...notes.map(one=>theirs('li',one))),rest=item.notes.slice(2);
+    node.append(el('div',{className:'notes'},el('h3',{textContent:item.notes.length>1?'Notas de quienes denuncian':'Nota de quien denuncia'}),list(item.notes.slice(0,2)),...(rest.length?[el('details',{},el('summary',{textContent:rest.length===1?'Ver 1 nota más':`Ver ${rest.length} notas más`}),list(rest))]:[])));
+  }
+  const acts=el('div',{className:'acts',role:'group'},button('descartada','No pasa nada','quiet'),button('retirada','Retirar',''),button('sancionada','Sancionar','hard'));
+  acts.setAttribute('aria-labelledby',title.id);node.append(acts);return node;
+}
+const buttons=(id,off)=>{for(const one of nodes.get(id)?.node.querySelectorAll('.acts button')||[]){one.disabled=off;if(!off)one.classList.remove('going')}};
+
+// Quita la tarjeta. Si el foco estaba en ella, o se acaba de pulsar en ella, pasa a la siguiente.
+function drop(id,move){
+  const card=nodes.get(id);if(!card)return;
+  const next=card.node.nextElementSibling||card.node.previousElementSibling,had=move||card.node.contains(document.activeElement);
+  card.node.remove();nodes.delete(id);moved=performance.now();
+  if(had&&!ask.open)(next?.querySelector('h2')||document.querySelector('h1')).focus();
+}
+
+function count(){
+  const total=Math.max(nodes.size,last.total-last.open.filter(one=>gone.has(one.id)).length),calm=$('calm');
+  $('left').textContent=total?`Queda${total===1?'':'n'} ${total}`:'';
+  $('about').hidden=!total;$('about').textContent=total>nodes.size?`Aquí salen las ${nodes.size} más antiguas. Al resolverlas llegan las demás.`:'Hay 24 horas para cada una. La más antigua va primero.';
+  document.title=(total?`(${total}) `:'')+'Denuncias · Faraday.gg';
+  calm.hidden=!!nodes.size;
+  if(!nodes.size)rest(total?'Cargando las siguientes…':'No hay denuncias pendientes',total?'':'Cuando llegue otra, saldrá aquí.');
+}
+function rest(title,text,link){
+  const icon=el('i');icon.setAttribute('aria-hidden','true');
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),path=document.createElementNS('http://www.w3.org/2000/svg','path');
+  for(const [key,value] of [['width','30'],['height','30'],['viewBox','0 0 24 24']])svg.setAttribute(key,value);path.setAttribute('d',link?'M12 7v6M12 17v.01':'M5 12.5l4.5 4.5L19 7.5');svg.append(path);icon.append(svg);
+  $('calm').replaceChildren(icon,el('h2',{tabIndex:-1,textContent:title}),...(text?[el('p',{textContent:text})]:[]),...(link?[link]:[]));
+}
+
+function paint(data){
+  last=data;ended=false;$('again').hidden=false;
+  const open=data.open.filter(one=>!gone.has(one.id)),ids=new Set(open.map(one=>one.id));
+  for(const id of [...nodes.keys()])if(!ids.has(id))drop(id);
+  // Solo se rehace la que cambia: así no se pierden el foco ni las notas desplegadas.
+  open.forEach((item,index)=>{
+    const json=JSON.stringify(item),old=nodes.get(item.id);
+    if(old?.json!==json||old.node.querySelector('.unsure')){
+      const node=draw(item),had=old?.node.contains(document.activeElement);
+      if(old){old.node.replaceWith(node);moved=performance.now();if(had)node.querySelector('h2').focus()}
+      nodes.set(item.id,{item,json,node});
+    }
+    const {node}=nodes.get(item.id);if(cards.children[index]!==node){cards.insertBefore(node,cards.children[index]||null);moved=performance.now()}
+  });
+  tick();count();
+  $('done').hidden=!data.done.length;
+  $('done').querySelector('ul').replaceChildren(...data.done.map(one=>{
+    const line=el('p',{},kindOf(one.kind).what);if(one.name&&one.kind!=='apodo')line.append(' · ',theirs('bdi',one.name));
+    const verdict=one.action==='descartada'?'No pasa nada':one.action==='retirada'?'Retirada':'Sancionada'+(one.until?' hasta '+when(one.until,true):'');
+    return el('li',{},line,theirs('p',one.texts[0],'was'),el('strong',{textContent:verdict}),el('p',{textContent:(one.at?when(one.at).replace(/^./,letter=>letter.toUpperCase())+'.':'')+who(one.by)}));
+  }));
+}
+function finish(){
+  ended=true;later=false;nodes.clear();unsure.clear();cards.replaceChildren();if(ask.open)ask.close();
+  $('done').hidden=$('about').hidden=$('again').hidden=true;$('done').querySelector('ul').replaceChildren();$('left').textContent='';document.title='Denuncias · Faraday.gg';say('');
+  rest('Tu sesión ha acabado','Entra en Faraday y vuelve a abrir esta página.',el('a',{className:'btn',href:'/',textContent:'Ir a Faraday'}));$('calm').hidden=false;$('calm').querySelector('h2').focus();
+}
+
+// Pide la lista. mode: 'mano' = la ha pedido la persona, y se le contesta; 'callada' = de fondo, y si falla no se dice nada.
+async function refresh(mode){
+  // Con un diálogo abierto o algo enviándose, la lista no se toca: se pide al acabar.
+  if(ask.open||busy.size){later=true;return}
+  later=false;const turn=++asked,{status,data}=await send({action:'lista'});
+  if(turn!==asked)return;
+  if(status===404)return finish();
+  if(ask.open||busy.size){later=true;return}
+  if(status!==200){
+    if(unsure.size){for(const id of unsure)doubt(id);say('No sabemos si se ha guardado.');return}
+    if(!last){$('left').textContent='No se ha podido cargar la lista';$('again').hidden=false}
+    if(last&&mode!=='callada')say('No se ha podido cargar la lista. Comprueba la conexión y vuelve a mirar.');
+    return;
+  }
+  base={now:data.now,at:performance.now()};
+  // Lo que se quedó a medias: ahora se sabe cómo está.
+  const said=[...unsure].map(id=>{
+    const done=data.done.find(one=>one.id===id),open=data.open.some(one=>one.id===id);
+    if(open)buttons(id,false);else gone.add(id);
+    return done?(done.by==='otra'?'Ya estaba resuelta: ':'Está guardado: ')+outcome(done):open?'Se ha cortado y sigue pendiente. Puedes volver a intentarlo.':'Esa denuncia ya no está pendiente.';
+  });
+  const last1=[...unsure].at(-1),focus=unsure.size&&nodes.get(last1)?.node.contains(document.activeElement);
+  if(focus&&gone.has(last1))drop(last1,true);
+  unsure.clear();paint(data);
+  if(said.length)say([...new Set(said)].join(' '));else if(mode==='mano')say(data.total?'Lista al día.':'No hay denuncias pendientes.',true);
+}
+const settle=()=>{if(later&&!ask.open&&!busy.size)refresh('callada')};
+
+// En la propia tarjeta, en lugar de los botones, hasta que se sepa.
+function doubt(id){
+  const node=nodes.get(id)?.node,acts=node?.querySelector('.acts');if(!acts)return;
+  const again=el('button',{type:'button',className:'btn',textContent:'Volver a mirar',onclick:async()=>{if(again.disabled)return;again.classList.add('going');node.querySelector('h2').focus({preventScroll:true});again.disabled=true;await refresh('mano');again.disabled=false;again.classList.remove('going')}});
+  acts.replaceWith(el('div',{className:'unsure'},el('p',{textContent:'No sabemos si se ha guardado'}),again));
+}
+
+async function resolve(item,decision,length,button){
+  const {id}=item;if(busy.has(id)||gone.has(id))return;
+  busy.add(id);say('');const {node}=nodes.get(id);
+  // El foco va al título antes de apagar los botones, para que no se pierda.
+  node.setAttribute('aria-busy','true');node.querySelector('h2').focus({preventScroll:true});button?.classList.add('going');buttons(id,true);
+  const {status,data}=await send({action:'resolver',id,decision,...(decision==='sancionada'?{days:length}:{})});
+  busy.delete(id);node.removeAttribute('aria-busy');
+  if(status===404)return finish();
+  if(ended)return;
+  if(status===200||status===409||status===410){
+    gone.add(id);drop(id,true);count();
+    if(status===200)say([decision==='descartada'?'Resuelta: no pasa nada.':kindOf(item.kind).did,decision==='sancionada'?data.until?`Sanción hasta ${when(data.until,true)}.`:'Sanción puesta.':'',data.count>1?`Se han resuelto las ${data.count} a la vez.`:''].filter(Boolean).join(' '),true);
+    else say(status===409?'Ya estaba resuelta: '+outcome(data):'Esa denuncia ya no existe.');
+    later=true;
+  }else if(status===0){unsure.add(id);later=true}
+  else{buttons(id,false);say('No se ha guardado. Recarga la página y vuelve a intentarlo.')}
+  settle();
+}
+
+// --- Confirmar «Retirar» y «Sancionar».
+let current=null;
+$('ask-days').append(...[1,7,30].map(n=>el('label',{},el('input',{type:'radio',name:'dias',value:String(n),onchange:()=>explain()}),days(n))));
+const chosen=()=>Number(document.querySelector('input[name=dias]:checked').value);
+function explain(){
+  const {item,decision}=current,punish=decision==='sancionada',kind=kindOf(item.kind);
+  $('ask-what').replaceChildren(...[kind.gone,
+    punish&&`Además, no podrá escribir en ningún chat ni proponer preguntas durante ${days(chosen())}. Si ya tenía una sanción más larga, sigue la larga.`,
+    punish&&item.kind==='liga'&&'La sanción es para quien lleva más tiempo en la liga.',
+    item.count>1&&`Se resuelven las ${item.count} a la vez.`].filter(Boolean).map(text=>el('li',{textContent:text})));
+  $('ask-yes').textContent=punish?'Sancionar '+days(chosen()):'Retirar';
+}
+function confirm(item,decision,button){
+  current={item,decision,button};const punish=decision==='sancionada';
+  $('ask-title').replaceChildren(...(punish?['¿Sancionar a ',theirs('bdi',item.name),'?']:[`¿Retirar ${kindOf(item.kind).one}?`]));
+  $('ask-text').textContent=shown(item.texts[0]);$('ask-days').hidden=!punish;document.querySelector('input[name=dias][value="7"]').checked=true;$('ask-yes').className='btn '+(punish?'red':'');
+  explain();ask.showModal();ask.scrollTop=0;moved=performance.now();
+}
+$('ask-no').onclick=()=>ask.close();
+$('ask-yes').onclick=()=>{if(settling()||!current)return;const {item,decision,button}=current,length=chosen();current=null;ask.close();resolve(item,decision,length,button)};
+ask.addEventListener('click',event=>{if(event.target===ask&&!settling())ask.close()});
+ask.addEventListener('close',()=>{current=null;if(waiting){const text=waiting;waiting='';say(text)}settle()});
+
+$('again').onclick=()=>refresh('mano');
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refresh('callada')});
+addEventListener('pageshow',event=>{if(event.persisted)refresh('callada')});
+addEventListener('online',()=>{if(unsure.size||!last)refresh('callada')});
+refresh('primera');
 </script>
 </body>
 </html>
