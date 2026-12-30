@@ -196,6 +196,17 @@ const PANTALLAS='dist/app-ios-pantallas.js';
     const cerrada=(await pase(null,{enabled:false,price:'1,99 €/mes'},{plus:false,season})).header(),abierta=(await pase(null,{enabled:true,price:'1,99 €/mes'},{plus:false,season})).header();
     assert.match(cerrada,/estará disponible muy pronto/);assert.doesNotMatch(cerrada,/€|data-subscribe|Desbloquear/);assert.match(abierta,/data-subscribe.*1,99 €/s);
   }
+  // Lo ganado en temporadas acabadas: un aviso arriba con su botón, haya temporada o no. En la app cuenta solo lo gratis y no nombra Plus.
+  const previous={names:['Pioneros'],pending:9,free:4},dos={...previous,names:['Pioneros','La feria']};
+  for(const cambios of [{previous},{season:null,previous,todo:0,ready:0}]){
+    const app=await pase(APP,{},cambios),pc=await pase(null,{},cambios);
+    assert.match(app.header(),/«Pioneros» ha terminado\. Te quedan <b>4<\/b> premios por recoger.*Recoger todo/s);assert.doesNotMatch(app.header(),/Plus/);assert.match(pc.header(),/<b>9<\/b> premios/);
+    assert.equal(pc.header().split('data-pase-old').length,2);assert.equal(app.todo(),(cambios.season===null?0:2)+4);
+    assert.doesNotMatch((await pase(APP,{},{...cambios,previous:{...previous,free:0}})).header(),/data-pase-old/,'Si solo queda lo de Plus, en la app no sale');
+  }
+  assert.match((await pase(null,{},{previous:dos})).header(),/De las temporadas anteriores te quedan/);
+  assert.match((await pase(null,{},{previous:{...previous,pending:1}})).header(),/Te queda <b>1<\/b> premio por recoger/);
+  assert.doesNotMatch(web.header()+movil.header(),/data-pase-old/);assert.equal((await pase(null,{},{season:null})).header(),'');
   const sinRed=pagina({app:{...APP,conectada:false}}).carga('dist/pase.js').ctx.Pase;assert.match(sinRed.header(),/Sin conexión\. Tu pase vuelve/);
 }
 

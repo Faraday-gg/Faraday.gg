@@ -12,7 +12,7 @@ import {fileStore} from '../lib/stores.mjs';
 import {memoryDuels} from '../lib/duelos.mjs';
 import {roll,addAnswer,addDay,addDuel,dailyIds} from '../lib/misiones.mjs';
 import {PASS,PP,PLUS_MISSIONS,CHAINS,CHAIN_REWARDS,SEASONS,seasonAt,stepOf,chainsOf,passLevel,rewardOf,stepReward,plusDailyIds,plusWeeklyIds,passBox,passBump,passGain,
-  claimPlusMission,claimChain,claimable,claimables,passClaim,passView,settle} from '../lib/pase.mjs';
+  claimPlusMission,claimChain,claimable,claimables,passClaim,passView,settle,oldPass,oldClaimables,claimAny} from '../lib/pase.mjs';
 import {Chests} from '../lib/cofres.mjs';
 import {PIECES,PASS_PIECES,giftOf,NOT_DRAWN,EDITIONS,recycleValue} from '../lib/catalogo.mjs';
 import {getDay} from '../content-engine.mjs';
@@ -125,7 +125,7 @@ assert.ok(CHAIN_REWARDS.plus.every((step,index)=>step.pp>CHAIN_REWARDS.free[inde
   roll(s,'2026-12-02');assert.deepEqual(s.pass.d.c,{});assert.equal(s.pass.w.c.answers,3);assert.equal(s.pass.c.answers,3);
   roll(s,'2026-12-07');assert.deepEqual(s.pass.w.c,{});assert.equal(s.pass.c.answers,3);
   // Fuera de temporada no se cuenta nada y no se pierde lo que había.
-  assert.equal(passBox(s,'2027-03-29'),null);assert.equal(s.pass.c.answers,3);assert.equal(passGain(s,50,'2027-03-29'),0);assert.equal(s.pass.pp,0);
+  assert.equal(passBox(s,'2027-03-29'),null);assert.equal(s.pass,null);assert.equal(passGain(s,50,'2027-03-29'),0);assert.equal(s.pass,null);
   assert.equal(passGain(s,50,'2026-12-07'),50);assert.equal(s.pass.pp,50);assert.equal(passGain(s,0,'2026-12-07'),0);
 
   // Misiones Plus: salen de la fecha, son dos al día y dos a la semana, y solo se recogen con Plus.
@@ -207,15 +207,32 @@ assert.ok(CHAIN_REWARDS.plus.every((step,index)=>step.pp>CHAIN_REWARDS.free[inde
     roll(s,'2027-01-31');assert.equal(s.pass.s,'t1');assert.equal(passView(s,{today:'2027-01-31'}).season.days,0);
     roll(s,'2027-02-01');
     assert.deepEqual([s.pass.s,s.pass.pp,Object.keys(s.pass.chains)],['t2',0,second.chains.map(chain=>chain.id)]);
-    assert.deepEqual([s.passOld.s,s.passOld.pp,s.passOld.chains.francotirador],['t1',pp,1],'El anterior conserva sus hitos');
+    const old=oldPass(s,'t1');assert.deepEqual([s.passOld.length,old.pp,old.chains.francotirador],[1,pp,1],'El anterior conserva sus hitos');
     let view=passView(s,{today:'2027-02-01'});assert.equal(view.previous.pending,4,'Con 120 por nivel sigue en el 5: niveles 1, 2, 3 y 5');assert.equal(passView(s,{today:'2027-02-01',plus:true}).previous.pending,9);
-    assert.equal(claimable(s.passOld,6,'plus',true),false,'Con los 100 de la 2 parecería alcanzado');
-    assert.equal(claimChain(s,'francotirador',{today:'2027-02-01',plus:true}),null,'Los hitos de la 1 ya no se recogen');
+    assert.equal(claimable(old,6,'plus',true),false,'Con los 100 de la 2 parecería alcanzado');
+    assert.equal(claimChain(s,'francotirador',{today:'2027-02-01',plus:true}),null,'pase-hito es solo de la temporada en curso');
     s.pass.pp=250;view=passView(s,{today:'2027-02-01'});assert.deepEqual([view.step,view.level,view.into,view.chains.length],[100,3,50,7]);
     passBump(s,'answers',15);assert.equal(claimChain(s,'buen-ojo',{today:'2027-02-01',plus:false}).ref,'t2:buen-ojo:1');
-    // Al acabar la 2 se queda como estaba y no suma.
-    roll(s,'2027-03-29');assert.equal(s.pass.s,'t2');assert.equal(passGain(s,50,'2027-03-29'),0);assert.deepEqual(passView(s,{today:'2027-03-29'}),{season:null});
+    // Al acabar la 2, sin otra empezada, no suma ni cuenta, y lo ganado en las dos sigue ahí: primero lo más antiguo.
+    roll(s,'2027-03-29');assert.equal(s.pass,null);const t2=structuredClone(oldPass(s,'t2'));assert.deepEqual(s.passOld.map(one=>one.s),['t1','t2']);
+    assert.equal(passGain(s,50,'2027-03-29'),0);addAnswer(s,{question:'tarde',factor:1});addDay(s,'reto','2027-03-28');addDay(s,'archivo');addDuel(s,{id:'tarde',result:'win',bot:true,rounds:3});
+    assert.deepEqual(oldPass(s,'t2'),t2,'Jugar después no cumple hitos');
+    assert.deepEqual(passView(s,{today:'2027-03-29'}),{season:null,account:true,previous:{names:[season.name,second.name],pending:4+3,free:4+3}});
   }finally{second.step=step}
+}
+
+// Lo ganado y sin recoger de una temporada acabada: niveles e hitos cumplidos a tiempo. Los puntos de esos hitos ya no suben el nivel.
+{
+  const s=roll(null,'2027-01-31');s.pass.pp=PASS.step-1;passBump(s,'near125',CHAINS[1].goals[4]);passBump(s,'answers',CHAINS[0].goals[0]-1);passBump(s,'wins',CHAINS[4].goals[4]);
+  roll(s,'2027-02-01');const old=oldPass(s,'t1');
+  assert.deepEqual([oldClaimables(old,false).length,oldClaimables(old,true).length],[1+5,1+5+1+1],'Nivel 1, los cinco pasos y, con Plus, su nivel 1 y la pieza del hito');
+  const got=oldClaimables(old,true).map(one=>claimAny(old,one,{plus:true}));
+  assert.deepEqual(got.filter(one=>one.chain==='francotirador').map(one=>[one.ref,one.kind,one.amount||one.type]),[1,2,3,4,5].map(step=>['t1:francotirador:'+step,...(step<5?['coins',CHAIN_REWARDS.free[step-1].coins]:['chest','rayo'])]));
+  assert.deepEqual(got.at(-1),{chain:'campeon',name:'Campeón',step:5,track:'plus',ref:'t1:campeon:5',...CHAINS[4].last});
+  assert.equal(old.pp,PASS.step-1);assert.equal(oldClaimables(old,true).length,0);assert.equal(claimAny(old,{chain:'estimador'},{plus:true}),null,'Le faltaba una respuesta');
+  // Sin nada por recoger, el pase acabado no se guarda.
+  const idle=roll(null,'2027-01-31');roll(idle,'2027-02-01');assert.ok(!idle.passOld,'Quien no jugó no tiene nada, tampoco el nivel 1');
+  const none=roll(null,'2027-01-31');none.pass.pp=10;for(const one of claimables(none.pass,true))passClaim(none.pass,one.level,one.track,{plus:true});roll(none,'2027-02-01');assert.ok(!none.passOld);
 }
 
 // 3. Por la API.
@@ -363,17 +380,46 @@ try{
     }
   }
 
-  // Fuera de temporada: se ve que no hay y no se recoge nada. La temporada vuelve a verse al día siguiente.
+  // Cualquier temporada acabada, sin otra empezada y con la siguiente ya en marcha: niveles e hitos se recogen, una sola vez.
+  for(const [ended,after,running] of [[season,'2027-02-01','t2'],[second,'2027-03-29',null],[season,'2027-03-29',null]])for(const plus of [false,true]){
+    clock=at(ended.to);const player=await newcomer(1),hash=hashOf(player),row=await store.community.stats(hash),free=ended.chains?.[1]||CHAINS[1],paid=(ended.chains||CHAINS).at(-1);
+    Object.assign(row.stats.pass,{pp:stepOf(ended)*4,c:{[free.count]:free.goals[4],[paid.count]:paid.goals[4]}});assert.ok(await store.community.saveStats(hash,row.xp,row.stats,row.version));
+    clock=at(after);await store.community.setSubscription(hash,plus?clock+90*86400000:clock-1,'manual');
+    const levels=ended.rewards.slice(0,5).flatMap(pair=>[pair[0],plus&&pair[1]]).filter(Boolean).length,total=levels+5+(plus?1:0);
+    r=await progress('pase',player);assert.deepEqual([r.data.season?.id??null,r.data.previous],[running,{names:[ended.name],pending:total,free:levels-(plus?5:0)+5}]);
+    // Jugar cuando ya ha acabado no añade nada a lo ganado.
+    await play(player,'2026-12-01',1,3);assert.equal((await progress('pase',player)).data.previous.pending,total);
+    if(!running)for(const action of ['pase-hito','pase-mision'])assert.equal((await progress(action,player,{id:free.id})).data.code,'sin-temporada');
+    const from=await coinsOf(player),answers=await Promise.all([1,2].map(()=>progress('pase-recoger',player,{all:true,season:'anteriores'})));
+    assert.deepEqual(answers.map(one=>one.status).sort(),[200,409]);const {data}=answers.find(one=>one.status===200);
+    assert.deepEqual([data.rewards.length,data.rewards.filter(one=>one.chain).length,data.pass.previous],[total,plus?6:5,undefined]);
+    assert.equal(await coinsOf(player),from+data.rewards.reduce((sum,one)=>sum+(one.kind==='coins'?one.amount:0),0));assert.ok(data.chests.rayo>=1,'El cofre del último paso');
+    const mine=await itemsOf(player);for(const reward of data.rewards)for(const key of reward.keys||[])assert.ok(mine.includes(key),'Falta '+key);assert.equal(paid.last.keys.every(key=>mine.includes(key)),plus);
+    if(running)assert.equal(data.pass.pp,0,'La temporada en marcha no recibe nada');
+    assert.equal((await progress('pase-recoger',player,{all:true,season:'anteriores'})).status,409);
+  }
+  // Las dos acabadas se recogen de una vez. Con track 'free' (la app de iPhone), solo lo gratis: lo de Plus sigue esperando.
+  {
+    clock=at('2027-01-31');const player=await newcomer(5);clock=at('2027-03-28');await progress('pase',player);await play(player,'2026-12-01',1,1);await setPoints(player,stepOf(second)*4);
+    clock=at('2027-03-29');await store.community.setSubscription(hashOf(player),clock+90*86400000,'manual');
+    r=await progress('pase',player);const {pending,free,names}=r.data.previous;assert.deepEqual(names,[season.name,second.name]);assert.ok(free>0&&pending>free);
+    r=await progress('pase-recoger',player,{all:true,season:'anteriores',track:'free'});assert.equal(r.data.rewards.length,free);assert.ok(r.data.rewards.every(one=>one.track==='free'));assert.deepEqual([r.data.pass.previous.pending,r.data.pass.previous.free],[pending-free,0]);
+    r=await progress('pase-recoger',player,{all:true,season:'anteriores'});assert.equal(r.data.rewards.length,pending-free);assert.ok(!r.data.pass.previous);
+    // Quien entró pero no jugó la anterior no ve el aviso; una cuenta nueva, tampoco.
+    for(const [from,to] of [['2027-01-31','2027-02-01'],['2027-03-28','2027-03-29'],['2027-03-29','2027-03-29']]){clock=at(from);const idle=randomUUID();await progress('guardar',idle,{state:{v:1,xp:0},delta:0});await progress('pase',idle);clock=at(to);assert.ok(!(await progress('pase',idle)).data.previous)}
+  }
+
+  // Fuera de temporada y sin nada pendiente: se ve que no hay y no se recoge nada. La temporada vuelve a verse al día siguiente.
   clock=at('2027-03-29');
-  assert.equal((await progress('pase',luis)).data.season,null);assert.equal((await progress('pase-recoger',luis,{all:true})).data.code,'sin-temporada');
+  const fresh=randomUUID();await progress('guardar',fresh,{state:{v:1,xp:0},delta:0});assert.deepEqual((await progress('pase',fresh)).data,{season:null});assert.equal((await progress('pase',luis)).data.season,null);assert.equal((await progress('pase-recoger',fresh,{all:true})).data.code,'sin-temporada');
   clock=at('2027-01-15');assert.equal((await progress('pase',luis)).data.season.id,'t1');assert.equal((await progress('pase',luis)).data.season.days,16);
 
   // La temporada 2 con premios de la 1 por recoger: se recogen con la 2 en marcha, una vez, y cada pase da lo suyo.
   {
     const late=await newcomer(5);clock=at('2027-02-01');await store.community.setSubscription(hashOf(late),clock+90*86400000,'manual');
-    r=await progress('pase',late);assert.deepEqual([r.data.season.id,r.data.level,r.data.previous],['t2',1,{id:'t1',name:'Pioneros de la ciencia',pending:9}]);
-    r=await progress('pase-recoger',late,{all:true,season:'t1'});assert.equal(r.status,200);assert.equal(r.data.rewards.length,9);assert.equal(r.data.pass.previous,undefined);
-    assert.ok((await itemsOf(late)).includes('outfit:lab-probetas'));assert.equal((await progress('pase-recoger',late,{all:true,season:'t1'})).status,409);
+    r=await progress('pase',late);assert.deepEqual([r.data.season.id,r.data.level,r.data.previous],['t2',1,{names:['Pioneros de la ciencia'],pending:9,free:4}]);
+    r=await progress('pase-recoger',late,{all:true,season:'anteriores'});assert.equal(r.status,200);assert.equal(r.data.rewards.length,9);assert.equal(r.data.pass.previous,undefined);
+    assert.ok((await itemsOf(late)).includes('outfit:lab-probetas'));assert.equal((await progress('pase-recoger',late,{all:true,season:'anteriores'})).status,409);
     // Los 30 niveles de la 2: llegan las piezas nuevas y las que valen para los dos cuerpos.
     await setPoints(late,stepOf(second)*29);const from=await coinsOf(late);
     r=await progress('pase-recoger',late,{all:true});assert.equal(r.data.rewards.length,60);assert.equal(await coinsOf(late),from+590,'De Plus, ni un faradio');

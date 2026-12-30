@@ -19,7 +19,9 @@
   // recoge allí esa pista, que sigue avanzando con lo que juegue aquí.
   const gratis=()=>window.FaradayApp?.plus===false;
   function sinPlus(next){
-    if(!gratis()||!next.season)return next;
+    if(!gratis())return next;
+    next={...next,previous:next.previous?.free?{...next.previous,pending:next.previous.free}:null};
+    if(!next.season)return next;
     const chains=next.chains.filter(one=>one.track!=='plus'),track=next.track.map(row=>({...row,plus:null}));
     return {...next,plus:false,missions:[],chains,track,todo:chains.filter(one=>one.done&&!one.locked).length,ready:track.filter(row=>row.free?.state==='ready').length};
   }
@@ -66,13 +68,15 @@
   const offer=()=>window.Progress?.planOffer?.()||{};
   const days=n=>n<=0?'Termina hoy':n===1?'Termina mañana':`Termina en ${n} días`;
 
+  // Lo ganado en temporadas acabadas, que no caduca: un solo aviso arriba, en todas las vistas, y también cuando no hay temporada.
+  const oldBox=()=>view?.previous?`<div class="pase-old"><p>${view.previous.names.length>1?'De las temporadas anteriores te':`«${view.previous.names[0]}» ha terminado. Te`} ${view.previous.pending===1?'queda':'quedan'} <b>${view.previous.pending}</b> ${view.previous.pending===1?'premio':'premios'} por recoger.</p><button type="button" class="game-secondary" data-pase-old>${view.previous.pending===1?'Recoger':'Recoger todo'}</button></div>`:'';
   // La cabecera: la temporada, el nivel, los puntos y cómo se desbloquea Plus.
   function header(){
     const plusSide=(view?.track||[]).map(row=>row.plus).filter(Boolean);
     ensure();
     if(!view&&window.FaradayApp?.conectada===false)return '<section class="pase-hero is-loading"><p class="pase-kicker">Pase de batalla</p><p class="pase-load">Sin conexión. Tu pase vuelve en cuanto haya corriente.</p></section>';
     if(!view)return '<section class="pase-hero is-loading" aria-busy="true"><p class="pase-kicker">Pase de batalla</p><p class="pase-load">Cargando el pase…</p></section>';
-    if(!view.season)return '';
+    if(!view.season)return oldBox();
     const top=view.level>=view.levels,next=view.track[Math.min(view.level,view.levels)-1],reward=view.level>=view.levels?null:view.track[view.level];
     const preview=reward?(reward.free||reward.plus):null,look=preview?show(preview):null,unclaimed=view.ready;
     const o=offer();
@@ -92,7 +96,7 @@ ${o.enabled?`<button type="button" class="pase-gold" data-subscribe>👑 Desbloq
 <p>${top?'¡Pase completado!':`<b>${int(view.into)} / ${int(view.step)} PP</b> · ${view.step-view.into===1?'falta':'faltan'} ${int(view.step-view.into)} para el nivel ${view.level+1}`}</p></div>
 ${look?`<div class="pase-next" aria-label="Próximo premio: ${look.text}"><span class="pase-next-art">${look.art}</span><small>Nivel ${view.level+1}</small></div>`:''}</div>
 ${view.account&&unclaimed?`<button type="button" class="pase-gold" data-pase-all>Recoger ${unclaimed} ${unclaimed===1?'premio':'premios'} del pase</button>`:''}
-${cta}</section>`;
+${cta}</section>${oldBox()}`;
   }
   // Los puntos del pase que da una misión de siempre, para ponerlos en su fila.
   function pp(scope){return view?.season&&view.account?`<span class="pase-pp">+${view.earn[scope]} PP</span>`:''}
@@ -151,8 +155,7 @@ ${view.account?'':'<p class="mission-chest">Entra con tu cuenta para que tus res
   }
   function track(){
     const cols=view.track.map(row=>`<li class="pase-tier${row.level<view.level?' is-past':row.level===view.level?' is-now':''}" data-tier="${row.level}">${cell(row,'free')}<span class="pase-node"><b>${row.level}</b></span>${gratis()?'':cell(row,'plus')}</li>`).join('');
-    const old=view.previous?`<div class="pase-old"><p>Te quedan <b>${view.previous.pending}</b> ${view.previous.pending===1?'premio':'premios'} sin recoger de «${view.previous.name}».</p><button type="button" class="game-secondary" data-pase-old="${view.previous.id}">Recoger</button></div>`:'';
-    return `${old}<h3 class="mission-title">Premios${gratis()?'':' <small>los de Plus se recogen de golpe al desbloquearlo</small>'}</h3>
+    return `<h3 class="mission-title">Premios${gratis()?'':' <small>los de Plus se recogen de golpe al desbloquearlo</small>'}</h3>
 <div class="pase-rail${gratis()?' is-gratis':''}"><div class="pase-legend" aria-hidden="true"><span>Gratis</span><span></span>${gratis()?'':'<span class="is-plus">👑 Plus</span>'}</div><ol class="pase-track" tabindex="0" aria-label="Premios de la temporada, nivel a nivel">${cols}</ol></div>
 ${only()}<p class="mission-chest">Subes de nivel con los puntos del pase (PP): ${view.earn.day} por cada misión del día y ${view.earn.daySet} más al recoger las tres, ${view.earn.week} por cada una de la semana y ${view.earn.weekSet} más por las tres, y los de los hitos${gratis()?'':' y de las misiones Plus'}. No se compran niveles. Las piezas son para siempre y, si ya tienes una, recibes el 20&nbsp;% de su precio en faradios. Toca un premio bloqueado para ver su nombre completo.</p>`;
   }
@@ -179,7 +182,7 @@ ${only()}<p class="mission-chest">Subes de nivel con los puntos del pase (PP): $
     document.querySelector('.pase-reveal')?.remove();
     const box=document.createElement('div');box.className='pase-reveal';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-labelledby','pase-reveal-title');
     box.innerHTML=`<div class="pase-reveal-box"><p class="pase-kicker">Pase de batalla</p><h2 id="pase-reveal-title">${rewards.length===1?'¡Premio recogido!':`¡${rewards.length} premios recogidos!`}</h2>
-<ul class="pase-reveal-list">${rewards.map((reward,index)=>{const look=show(given(reward));return `<li style="--i:${Math.min(index,12)}" data-kind="${given(reward).kind}"><span class="pase-cell-art">${look.art}</span><b>${look.text}</b>${reward.repeated?`<small>Ya tenías: ${show(reward).name}</small>`:''}<small>${gratis()?'Nivel':reward.track==='plus'?'👑 Plus · nivel':'Gratis · nivel'} ${reward.level}</small></li>`}).join('')}</ul>
+<ul class="pase-reveal-list">${rewards.map((reward,index)=>{const look=show(given(reward));return `<li style="--i:${Math.min(index,12)}" data-kind="${given(reward).kind}"><span class="pase-cell-art">${look.art}</span><b>${look.text}</b>${reward.repeated?`<small>Ya tenías: ${show(reward).name}</small>`:''}<small>${gratis()?'':reward.track==='plus'?'👑 Plus · ':'Gratis · '}${reward.chain?`hito «${reward.name}»`:`nivel ${reward.level}`}</small></li>`}).join('')}</ul>
 <p class="pase-reveal-note">${[rewards.some(r=>given(r).kind==='item')?'Las piezas ya están en tu armario.':'',rewards.some(r=>r.kind==='chest')?'Los cofres te esperan en la pestaña Cofres.':''].filter(Boolean).join(' ')}</p>
 <button type="button" class="game-primary">Seguir</button></div>`;
     const close=()=>{document.removeEventListener('keydown',onKey,true);box.remove();focusPass(body)};
@@ -190,10 +193,10 @@ ${only()}<p class="mission-chest">Subes de nivel con los puntos del pase (PP): $
   }
 
   function collected(action,body){
+    if(body.season)return !!view&&!view.previous;
     if(!view?.season)return false;
     if(action==='pase-mision')return !!view.missions.find(one=>one.id===body.id)?.claimed;
     if(action==='pase-hito'){const chain=view.chains.find(one=>one.id===body.id);return !!chain&&(chain.complete||!chain.done)}
-    if(body.season)return view.previous?.id!==body.season;
     return body.all?!view.ready:view.track[body.level-1]?.[body.track]?.state==='claimed';
   }
   // La petición puede haber llegado y haberse perdido solo la respuesta (decisión 0158). Se apunta qué se va a recoger y,
@@ -226,7 +229,7 @@ ${only()}<p class="mission-chest">Subes de nivel con los puntos del pase (PP): $
     if(data.chests||data.reward?.kind==='item'||data.rewards?.some(reward=>reward.kind==='item'))Progress.syncItems?.();
     // Recogido con la respuesta perdida no trae el pase: ya se ha leído.
     if(data.pass)apply(data.pass);else redraw();
-    // De la temporada anterior solo se sabe cuántos quedaban, no cuáles eran: sin ventana.
+    // De una temporada acabada solo se sabe cuántos quedaban: si se perdió la respuesta, sin ventana.
     if(data.rewards&&!data.rewards.length){focusPass(body);toast('Premios recogidos.')}
     else if(data.rewards)reveal(data.rewards,body);
     else{focusPass(body);const gained=data.reward;toast([gained.repeated?`Ya tenías ${show(gained).name}: +${int(gained.repeated)} ≈`:gained.kind==='item'?show(gained).name:gained.chest?`Cofre ${window.Chests?.CHESTS?.[gained.chest]?.name||''}`:gained.coins?`+${int(gained.coins)} ≈`:'',`+${gained.pp} PP`].filter(Boolean).join(' · '))}
@@ -238,7 +241,7 @@ ${only()}<p class="mission-chest">Subes de nivel con los puntos del pase (PP): $
     if(target.dataset.paseMision){collect('pase-mision',{id:target.dataset.paseMision},{fail:'No se pudo recoger la misión. Inténtalo otra vez.',notYet:'Esa misión todavía no está completa.'});return}
     if(target.dataset.paseHito){collect('pase-hito',{id:target.dataset.paseHito},{fail:'No se pudo recoger el hito. Inténtalo otra vez.',notYet:'Ese hito todavía no está completo.'});return}
     if('paseAll' in target.dataset){collect('pase-recoger',{all:true},{fail:'No se pudo recoger el premio. Inténtalo otra vez.',notYet:'Ese premio ya no se puede recoger.'});return}
-    if(target.dataset.paseOld){collect('pase-recoger',{all:true,season:target.dataset.paseOld},{fail:'No se pudo recoger el premio. Inténtalo otra vez.',notYet:'Ese premio ya no se puede recoger.'});return}
+    if('paseOld' in target.dataset){collect('pase-recoger',{all:true,season:'anteriores',...(gratis()?{track:'free'}:{})},{fail:'No se pudo recoger el premio. Inténtalo otra vez.',notYet:'Ese premio ya no se puede recoger.'});return}
     if(target.dataset.paseLevel){
       const level=Number(target.dataset.paseLevel),track=target.dataset.track,reward=view?.track[level-1]?.[track];if(!reward)return;
       if(reward.state==='ready'){collect('pase-recoger',{level,track},{fail:'No se pudo recoger el premio. Inténtalo otra vez.',notYet:'Ese premio ya no se puede recoger.'});return}
@@ -265,7 +268,7 @@ ${only()}<p class="mission-chest">Subes de nivel con los puntos del pase (PP): $
       hitos:view.chains.filter(chain=>chain.last).map(chain=>card(chain.last,{from:chain.name}))};
   }
   window.Pase={header,tabs,plusMissions,body,pp,centre,load,sub:()=>sub,showing:()=>!!view?.season,
-    // Lo que queda por recoger del pase (misiones Plus, hitos y premios de nivel), para el punto de la pestaña.
-    todo:()=>view?.season&&view.account?(view.todo||0)+(view.ready||0):0,
+    // Lo que queda por recoger del pase (misiones Plus, hitos, premios de nivel y lo de temporadas acabadas), para el punto de la pestaña.
+    todo:()=>view?.account?(view.todo||0)+(view.ready||0)+(view.previous?.pending||0):0,
     plusTrack};
 })();
