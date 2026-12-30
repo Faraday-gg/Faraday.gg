@@ -7,8 +7,9 @@ import os from 'node:os';
 import path from 'node:path';
 import {createApi} from '../lib/api.mjs';
 import {fileStore} from '../lib/stores.mjs';
-import {MODERATION,createModeration,missing,webhookNotice} from '../lib/moderacion.mjs';
-import {supabaseModeration} from '../lib/moderacion-store.mjs';
+import {MODERATION,createModeration,mailNotice,missing,readEmails,webhookNotice} from '../lib/moderacion.mjs';
+import {createCorreo,uuidDe} from '../lib/correo.mjs';
+import {fileModeration,supabaseModeration} from '../lib/moderacion-store.mjs';
 import {filterWords,filterName} from '../lib/palabras.mjs';
 import {communityDay} from '../lib/comunidad.mjs';
 import {memoryRanks,fresh as freshRank,RULES} from '../lib/rangos.mjs';
@@ -272,6 +273,83 @@ try{
     const done=await good('Ana','moderacion',{...body,player:uuids.Clara,blocker:hash(uuids.Clara)});assert.deepEqual(done,{blocked:true,name:'Beto'});assert.equal((await store.moderation.blocks(hash(uuids.Clara))).length,0);
     assert.deepEqual((await good('Beto','moderacion',{action:'bloqueados'})).blocked,[],'Al bloqueado no se le dice nada');
     for(const data of [{},{action:'denunciar',kind:'__proto__',reason:'otro'},{action:'bloquear',kind:'liga',code:{}},{action:'bloquear',kind:'duelo',id:['x']},{action:'desbloquear',id:null}])assert([400,404].includes((await call('Ana','moderacion',data)).status),JSON.stringify(data));
+  }
+  // --- Aviso por correo (MODERATION_EMAILS), con un Brevo de mentira que guarda los programados y los suelta a su hora.
+  {
+    const HOUR=3600000,TO='persona@example.com, otra@example.com\n';
+    const brevo=()=>{
+      const yo={sent:[],queue:new Map(),calls:0,down:false,seen:new Set()};
+      yo.fetch=async(url,init)=>{
+        yo.calls++;if(yo.down==='cuelga')return new Promise(()=>{});if(yo.down)throw Error('no llega a persona@example.com con clave-de-mentira');
+        if(init.method==='DELETE')return new Response(null,{status:yo.queue.delete(url.split('/').at(-1))?204:404});
+        const mail=JSON.parse(init.body),key=mail.headers.idempotencyKey;if(yo.seen.has(key))return Response.json({code:'duplicate_parameter'},{status:400});yo.seen.add(key);
+        if(!mail.scheduledAt){yo.sent.push(mail);return Response.json({},{status:201})}
+        assert(Date.parse(mail.scheduledAt)>clock,'Se programa para después');yo.queue.set(mail.batchId,mail);return Response.json({},{status:202});
+      };
+      yo.pass=()=>{for(const [id,mail] of yo.queue)if(Date.parse(mail.scheduledAt)<=clock){yo.queue.delete(id);yo.sent.push(mail)}};
+      return yo;
+    };
+    const make=(post,store,extra={})=>{const logs=[];return {logs,...mailNotice({correo:createCorreo({clave:'clave-de-mentira',remitente:'avisos@example.com',fetch:post.fetch}),to:TO,store,supabase:'https://abc123.supabase.co',now:()=>clock,log:(...a)=>logs.push(a.join(' ')),pause:async()=>{},...extra})}};
+    let who=0;const add=async store=>(await store.report({reporter:hash('r'+ ++who),target:hash('t'+who),kind:'lobby',ref:'lobby:'+who,reason:'acoso',name:'ApodoSecreto',body:'texto denunciado',note:'nota privada',account:true},{max:9,targetMax:99,at:clock})).id;
+    const tell=async(mail,store)=>mail.notify({id:await add(store),kind:'lobby',reason:'acoso'});
+    clock=Date.parse('2026-12-30T10:05:00Z');
+    // Una: sale enseguida, a los dos, con la hora de Madrid y dónde se mira.
+    {
+      const post=brevo(),store=fileModeration(),mail=make(post,store);await tell(mail,store);
+      const [one]=post.sent;assert.equal(post.sent.length,1);assert.deepEqual(one.to,[{email:'persona@example.com'},{email:'otra@example.com'}]);
+      assert.match(one.textContent,/mensaje del lobby, por acoso o amenazas/);assert.match(one.textContent,/11:05:00 \(hora de Madrid\)/);assert.match(one.textContent,/supabase\.com\/dashboard\/project\/abc123\/sql\/new/);assert.match(one.textContent,/report_resolve/);
+      // Dos instancias, una detrás de otra: un solo correo más, al acabar la hora, con todas.
+      const other=make(post,store);for(let i=0;i<3;i++){wait(60000);await tell(i%2?mail:other,store)}
+      assert.equal(post.sent.length,1);assert.equal(post.queue.size,1);clock=Date.parse('2026-12-30T11:02:00Z');post.pass();
+      assert.equal(post.sent.length,2);assert.match(post.sent[1].subject,/^4 denuncias/);assert.match(post.sent[1].textContent,/La última: .*11:08:00/);
+      // A la hora siguiente vuelve a salir enseguida.
+      await tell(other,store);assert.equal(post.sent.length,3);assert.equal(post.sent[2].subject,'Denuncia nueva en Faraday.gg');
+      for(const letter of post.sent)assert.doesNotMatch(JSON.stringify(letter),/ApodoSecreto|texto denunciado|nota privada|[a-f0-9]{64}/);
+      // Avalancha: no se programa uno por denuncia y solo queda uno en camino.
+      const calls=post.calls;for(let i=0;i<120;i++)await tell(i%2?mail:other,store);
+      assert.equal(post.queue.size,1);assert(post.calls-calls<40,'Pocas llamadas: '+(post.calls-calls));assert.match([...post.queue.values()][0].subject,/^Al menos 100 denuncias/);
+      assert.deepEqual([...mail.logs,...other.logs],[]);
+    }
+    // Dos instancias a la vez: puede sobrar un correo, pero ninguna denuncia se queda sin aviso.
+    {
+      const post=brevo(),store=fileModeration(),[a,b]=[make(post,store),make(post,store)],ids=[await add(store),await add(store),await add(store)];
+      await Promise.all(ids.map((id,i)=>(i%2?a:b).notify({id,kind:'lobby',reason:'acoso'})));wait(HOUR+120000);post.pass();
+      assert(post.sent.length>=2&&post.sent.length<=3);assert(post.sent.some(one=>/^3 denuncias/.test(one.subject)));
+    }
+    // Si no se puede contar, se avisa igual. Si falla cancelar o programar, el que ya estaba en camino se queda.
+    {
+      const post=brevo(),store=fileModeration(),blind=make(post,{...store,recent:async()=>{throw Error('sin tabla')}});await tell(blind,store);assert.equal(post.sent.length,1);
+      const mail=make(post,store);await tell(mail,store);assert.equal(post.queue.size,1);post.down=true;await assert.rejects(tell(mail,store));assert.equal(post.queue.size,1);
+      // El repaso diario recoge lo perdido y no se repite si no queda nada.
+      assert.equal(await mail.remind(),'pendiente');assert.doesNotMatch(mail.logs.join(),/example\.com|clave-de-mentira/);post.down=false;assert.equal(await mail.remind(),'avisado');assert.match(post.sent.at(-1).subject,/^3 denuncias sin revisar/);
+      assert.equal(await make(post,fileModeration()).remind(),'nada');assert.equal(await make(post,{open:async()=>{throw Error('42P01')}}).remind(),'nada');
+    }
+    // Con el correo caído o colgado, la denuncia se guarda y se contesta; nada de direcciones ni claves en el registro.
+    for(const down of [true,'cuelga']){
+      const post=brevo(),store=fileStore(path.join(root,'correo-'+down,'answers.json')),logs=[],hooks=[];post.down=down;
+      const api=createApi({store,auth,now:()=>clock,later:()=>true,cronSecret:'s',log:(...a)=>logs.push(a.join(' ')),notify:report=>{hooks.push(report)},mail:make(post,store.moderation)});
+      const call=async(name,route,body)=>(await api.handle(new Request(SITE+'/api/'+route,{method:'POST',headers:{host:'faraday.test',cookie:'quien='+name},body:JSON.stringify(body)}))).json();
+      const to=(await call('Beto','lobby',{action:'pulso',name:'Beto'})).you.id;await call('Ana','lobby',{action:'pulso',name:'Ana'});
+      assert.deepEqual(await call('Ana','moderacion',{action:'denunciar',kind:'lobby',to,reason:'otro'}),{sent:true});await new Promise(done=>setTimeout(done,20));
+      assert.equal((await store.moderation.list()).length,1);assert.equal(hooks.length,1,'El webhook avisa aunque falle el correo');
+      if(down===true){
+        assert.match(logs.join(),/Moderación, aviso: No se pudo hablar con Brevo/);assert.doesNotMatch(logs.join(),/example\.com|clave-de-mentira/);
+        // El repaso va en el cron que ya existe, con Plus apagado.
+        const review=()=>api.handle(new Request(SITE+'/api/repasar-devoluciones',{headers:{Authorization:'Bearer s'}}));
+        assert.equal((await review()).status,502);post.down=false;const done=await review();assert.deepEqual([done.status,await done.json()],[200,{status:'apagado',denuncias:'avisado'}]);assert.equal(post.sent.length,1);
+      }
+    }
+    // Sin variable, sin Brevo o con direcciones mal escritas. El registro no las enseña.
+    const post=brevo(),logs=[],log=(...a)=>logs.push(a.join(' ')),correo=createCorreo({clave:'c',remitente:'avisos@example.com',fetch:post.fetch});
+    assert.equal(mailNotice({correo,to:'',log}),null);assert.equal(mailNotice({correo,to:undefined,log}),null);assert.deepEqual(logs,[]);
+    assert.equal(mailNotice({correo:createCorreo(),to:TO,log}),null);assert.match(logs[0],/falta BREVO_API_KEY y CORREO_REMITENTE/);
+    assert.equal(mailNotice({correo,to:'persona@@example, nadie',log}),null);assert.match(logs[1],/2 trozos/);assert.doesNotMatch(logs.join(),/persona|nadie/);
+    assert.deepEqual(readEmails(' persona@example.com ,\r\n Persona@example.com;mal@ '),{emails:['persona@example.com'],wrong:1});
+    // Supabase: qué se le pide y cómo vuelve. Nunca el texto, los apodos ni los jugadores.
+    const asked=[],remote=supabaseModeration({endpoint:table=>'https://x.test/'+table,call:async url=>{asked.push(new URL(url));return Response.json([{id:4,kind:'liga',reason:'spam',created_at:'2026-12-30T10:00:00+00:00'}])}});
+    assert.deepEqual(await remote.recent({from:Date.parse('2026-12-30T10:00:00Z'),before:9}),[{id:4,kind:'liga',reason:'spam',at:Date.parse('2026-12-30T10:00:00Z')}]);await remote.open();
+    assert.deepEqual(['created_at','id','select'].map(key=>asked[0].searchParams.get(key)),['gte.2026-12-30T10:00:00.000Z','lt.9','id,kind,reason,created_at']);assert.equal(asked[1].searchParams.get('status'),'eq.abierta');
+    assert.match(uuidDe('denuncias-lote:1'),/^[\da-f-]{36}$/);
   }
   console.log('OK: denuncias, bloqueos, sanciones y preguntas ocultas en el lobby, los duelos, los amigos, las ligas, el Salón y la comunidad; topes, invitados, aplicación de iOS y migración sin aplicar.');
 }finally{fs.rmSync(root,{recursive:true,force:true})}

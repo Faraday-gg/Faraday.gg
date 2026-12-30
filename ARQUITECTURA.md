@@ -335,6 +335,7 @@ Variables opcionales en Vercel, solo en Production:
 | `REVIEW_EMAIL`, `REVIEW_CODE`, `REVIEW_PASSWORD` | Cuenta con la que Apple revisa la app: entra con un código fijo, sin recibir correo. Se ponen al enviar la app y se quitan después. Si falta una, está apagada. |
 | `APPLE_IAP`, `APPLE_IAP_ENTORNOS`, `APPLE_APP_ID` | Plus en la app de iPhone con la compra de Apple. **Apagado** mientras falte `APPLE_IAP=1`. Pasos y valores en [docs/plus-iphone.md](docs/plus-iphone.md). |
 | `MODERATION_WEBHOOK_URL` | Aviso de cada denuncia nueva en un canal de Discord o Slack, sin el texto ni los nombres. |
+| `MODERATION_EMAILS` | Correo a los responsables por cada denuncia nueva, sin el texto ni los nombres. Necesita `BREVO_API_KEY` y `CORREO_REMITENTE` ([guía](docs/plus-web.md#correo-de-las-denuncias)). |
 
 ## Desarrollo y verificación
 

@@ -48,6 +48,19 @@ En este orden:
 
 **Antes de cobrar:** tiene que estar publicado el cambio que quita los faradios de la pista Plus (decidido el 30-12-2026; va con la temporada 2), porque los términos ya lo dicen. **El código no lo comprueba: no pongas las variables hasta entonces.**
 
+## Correo de las denuncias
+
+**Funciona sin haber abierto el cobro:** no necesita Stripe ni los datos del titular. Hace falta, en Vercel y solo en Production:
+
+1. `BREVO_API_KEY` y `CORREO_REMITENTE`: una cuenta de Brevo y un remitente verificado. Lo mejor es el dominio propio; sin él, Brevo puede cambiar el remitente o el correo acabar en spam. Las dos solas no abren el cobro.
+2. `MODERATION_EMAILS`: quién lo recibe, separado por comas. Por ejemplo, `persona@example.com, otra@example.com`. Van en el mismo correo y se ven entre sí.
+3. `CRON_SECRET`, que ya se usa para las jornadas: sin él no hay repaso diario.
+4. Volver a desplegar.
+
+La primera denuncia de cada hora de reloj avisa enseguida. Si llegan más en esa hora, van juntas en otro correo unos minutos después de que acabe: como mucho, dos correos por hora y persona. Además, el repaso diario (7:15 UTC) manda uno si queda alguna sin revisar, y así recoge lo que haya fallado. Dicen el tipo, el motivo y la hora, nunca el texto ni quién es. Se revisan en el editor SQL de Supabase; el correo trae el enlace y lo que hay que pegar.
+
+El plan gratuito de Brevo da 300 correos al día, y cada destinatario cuenta: son los mismos que usa el cobro. Para apagarlo, quita `MODERATION_EMAILS`. Si no llega nada, el registro de Vercel dice «Moderación, aviso» y el motivo.
+
 ## Desistir y devolver
 
 En los primeros 14 días el cliente lo hace solo ([decisión 0164](decisiones/0164-desistimiento-y-titular.md)): se le devuelve todo, Plus acaba y recibe el acuse. Si algo falla a medias, los avisos de Stripe lo repiten unos tres días y, después, un repaso diario (`/api/repasar-devoluciones`, a las 7:15 UTC) lo intenta hasta que sale. Mientras quede alguna, el registro de Vercel dice «devolución sin terminar» y cuántos días lleva: hay 14 para devolver.

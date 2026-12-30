@@ -17,6 +17,8 @@
 //   APPLE_IAP_ENTORNOS   opcional; entornos de Apple que se aceptan: Production (por defecto) o Production,Sandbox mientras Apple revisa
 //   APPLE_APP_ID         opcional; el número de la app en la tienda: los avisos de Apple de producción tienen que traerlo
 //   MODERATION_WEBHOOK_URL opcional; webhook (Discord o Slack) que avisa de cada denuncia nueva, sin datos de jugadores
+//   MODERATION_EMAILS    opcional; direcciones separadas por comas que reciben un correo por las denuncias nuevas, sin datos de
+//                        jugadores. Necesita BREVO_API_KEY y CORREO_REMITENTE, nada más (docs/plus-web.md; solo Production)
 //   REVIEW_EMAIL, REVIEW_CODE y REVIEW_PASSWORD opcionales; cuenta de revisión de App Store: ese correo entra con un código fijo
 //                        de 8 a 10 cifras, sin enviar ningún mensaje. Si falta alguna, está apagada. Solo mientras Apple revisa
 //   CRON_SECRET          secreto compartido con pg_cron y el cron de Vercel para llamar a /api/generar-dia y /api/repasar-devoluciones
@@ -37,7 +39,7 @@ import {titularFromEnv} from '../lib/titular.mjs';
 import {correoFromEnv} from '../lib/correo.mjs';
 import {appleFromEnv} from '../lib/apple-compras.mjs';
 import {adsConfig,adsTxt} from '../lib/publicidad.mjs';
-import {MODERATION,webhookNotice} from '../lib/moderacion.mjs';
+import {MODERATION,mailNotice,webhookNotice} from '../lib/moderacion.mjs';
 import {pushFromEnv} from '../lib/push.mjs';
 
 const store=supabaseStore({url:process.env.SUPABASE_URL,key:process.env.SUPABASE_SECRET_KEY});
@@ -66,7 +68,8 @@ function later(promise){
   const context=globalThis[Symbol.for('@vercel/request-context')]?.get?.();if(typeof context?.waitUntil!=='function')return false;
   context.waitUntil(promise);return true;
 }
-const api=createApi({push:pushFromEnv(process.env),pushSecret:process.env.CRON_SECRET,cronSecret:process.env.CRON_SECRET,later,persistDays:false,store,generator,auth,moderate,stripe,titular:titularFromEnv(process.env),correo:correoFromEnv(process.env),apple:appleFromEnv(),ads,adsText,notify:webhookNotice(process.env.MODERATION_WEBHOOK_URL),trendScope:process.env.VERCEL_ENV==='production'?'publico':'preview'});
+const correo=correoFromEnv(process.env);
+const api=createApi({push:pushFromEnv(process.env),pushSecret:process.env.CRON_SECRET,cronSecret:process.env.CRON_SECRET,later,persistDays:false,store,generator,auth,moderate,stripe,titular:titularFromEnv(process.env),correo,apple:appleFromEnv(),ads,adsText,notify:webhookNotice(process.env.MODERATION_WEBHOOK_URL),mail:mailNotice({correo,to:process.env.MODERATION_EMAILS,store:store.moderation,supabase:process.env.SUPABASE_URL}),trendScope:process.env.VERCEL_ENV==='production'?'publico':'preview'});
 
 export default {
   async fetch(request){return await api.handle(request)??json(404,{error:'Ruta no disponible'})}
