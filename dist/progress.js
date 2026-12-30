@@ -782,7 +782,7 @@ ${tools}
   // Pestaña Cofres: la batería, los cofres (abrir o comprar) y las probabilidades, siempre a la vista.
   function chestTab(){
     // Un cofre con premio seguro no se vende si ya se tienen todas las piezas de las rarezas que garantiza: daría faradios en su lugar.
-    const body=look().body,lacks=rarity=>Avatar.CATALOG.some(item=>item.price>0&&!item.level&&!owns(item)&&(!item.for||item.for===body)&&Avatar.rarity(item)===rarity);
+    const body=look().body,lacks=rarity=>Avatar.CATALOG.some(item=>item.price>0&&!item.level&&!owns(item)&&(!item.for||item.for===body)&&Avatar.rarity(item)===rarity&&!Chests.CHARACTERS.includes(keyOf(item)));
     const left=Math.max(0,Chests.BUY_CAP-bought()),percent=chance=>(chance*100).toLocaleString('es-ES',{maximumFractionDigits:1})+' %',lower=kind=>Chests.LABEL[kind].toLowerCase();
     const card=type=>{
       const chest=Chests.CHESTS[type],have=state.chests[type],sureKinds=Object.keys(chest.sure||{}),complete=sureKinds.length>0&&!sureKinds.some(lacks);
@@ -791,11 +791,14 @@ ${tools}
     // Las probabilidades van en dos tablas de tres cofres, como las filas de arriba: así caben también en el móvil.
     const odds=types=>`<table><thead><tr><th scope="col">Cada premio</th>${types.map(type=>`<th scope="col">${Chests.CHESTS[type].name}</th>`).join('')}</tr></thead><tbody>${['faradios',...Chests.RARITIES].map(kind=>`<tr data-glow="${kind}"><td><i class="odds-dot" aria-hidden="true"></i>${Chests.LABEL[kind]}</td>${types.map(type=>`<td>${percent(Chests.CHESTS[type].odds[kind])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
     const sure=Chests.TYPES.filter(type=>Chests.CHESTS[type].sure).map(type=>`${Chests.CHESTS[type].name} trae además un premio seguro: ${Object.entries(Chests.CHESTS[type].sure).map(([kind,chance])=>`${lower(kind)} ${percent(chance)}`).join(', ')}.`).join(' ');
+    // Los personajes que faltan, con su probabilidad (decisión 0165). Quien los tiene todos no ve la frase.
+    const characters=Avatar.CATALOG.filter(item=>Chests.CHARACTERS.includes(keyOf(item))&&!owns(item)).map(item=>item.name);
+    const rare=characters.length?`<p>1 de cada ${int(1/Chests.CHARACTER_ODDS)} premios legendarios es un personaje que te falta: ${new Intl.ListFormat('es',{type:'disjunction'}).format(characters)}.</p>`:'';
     return `<div class="battery"><p><b>Batería</b><span>${Math.floor(state.charge)} / ${REWARD.charge.full}</span></p><div class="battery-bar" role="img" aria-label="Batería al ${Math.floor(state.charge)} por ciento"><i style="--m:${state.charge/REWARD.charge.full}"></i></div><small>Se carga jugando: reto de hoy +${REWARD.charge.today}, reto del archivo +${REWARD.charge.archive}, duelo +20. Llena, da un cofre Chispa.</small></div>
 <ul class="chest-shelf">${Chests.TYPES.map(card).join('')}</ul>
 <p class="chest-note">Los cofres se ganan jugando: Chispa al llenar la batería y al subir de nivel; Imán a los 3 días de racha; Rayo con las tres misiones de la semana y cada 5 niveles; Dinamo cada 10 niveles; Tormenta con las rachas de 7, 14, 30 y 50 días; Faraday a los 100 días de racha y cada 100 después. También se compran con faradios: ${left?`hoy puedes comprar ${left} más`:'hoy ya has comprado todos los que se puede'} (máximo ${Chests.BUY_CAP} al día).</p>
 <details class="chest-odds"><summary>Probabilidades</summary>${[Chests.TYPES.slice(0,3),Chests.TYPES.slice(3)].map(odds).join('')}
-<p>${sure} Imán nunca trae lotes de faradios. Cada pieza de ropa, pantalón, zapatillas o cabeza que sale puede traer además su versión con acabado: ${Object.entries(Chests.FINISH_ODDS).map(([finish,chance])=>`${Avatar.FINISHES[finish].label.toLowerCase()} ${percent(chance)}`).join(', ')}. Nunca sale una pieza que ya tengas: si no quedan de esa rareza, recibes faradios. Si abres ${Chests.PITY} cofres seguidos sin una épica o legendaria, el siguiente la trae seguro (llevas ${Math.min(state.pity,Chests.PITY)}).</p></details>`;
+${rare}<p>${sure} Imán nunca trae lotes de faradios. Cada pieza de ropa, pantalón, zapatillas o cabeza que sale puede traer además su versión con acabado: ${Object.entries(Chests.FINISH_ODDS).map(([finish,chance])=>`${Avatar.FINISHES[finish].label.toLowerCase()} ${percent(chance)}`).join(', ')}. Nunca sale una pieza que ya tengas: si no quedan de esa rareza, recibes faradios. Si abres ${Chests.PITY} cofres seguidos sin una épica o legendaria, el siguiente la trae seguro (llevas ${Math.min(state.pity,Chests.PITY)}).</p></details>`;
   }
   // Fundición (decisión 0071), dentro de la pestaña Cofres. foundry = está abierta; melt = las piezas elegidas;
   // melting = lo que se está a punto de hacer con ellas ('reciclar' o 'fundir'), que pide confirmar.
@@ -815,7 +818,7 @@ ${tools}
   function smeltInto(chosen){
     const grades=[...new Set(chosen.map(item=>Avatar.rarity(item)))],next=grades.length===1?Chests.RARITIES[Chests.rank(grades[0])+1]:null,body=look().body;
     if(chosen.length!==REWARD.foundry.need||!next)return null;
-    const pool=Avatar.CATALOG.filter(item=>sold(item)&&!owns(item)&&(!item.for||item.for===body)&&Avatar.rarity(item)===next);
+    const pool=Avatar.CATALOG.filter(item=>sold(item)&&!owns(item)&&(!item.for||item.for===body)&&Avatar.rarity(item)===next&&!Chests.CHARACTERS.includes(keyOf(item)));
     return {next,pool};
   }
   // Las ganadas en la pista Plus se ven apagadas, con el motivo. En la app de iOS, sin nombrar Plus.
@@ -866,15 +869,19 @@ ${chosen?medalDetail(chosen,stats):''}
   const planPrice=()=>billing?.price&&Number.isFinite(billing.price.amount)
     ?`${new Intl.NumberFormat('es-ES',{style:'currency',currency:(billing.price.currency||'eur').toUpperCase()}).format(billing.price.amount/100)}${{month:' al mes',year:' al año',week:' a la semana',day:' al día'}[billing.price.interval]||''}`:'';
   // planOffer = lo que necesitan las ofertas y la página de Plus (dist/plus-page.js, decisión 0139): prices = el mensual
-  // y el anual (de Stripe o, sin Stripe, los de referencia), managed = ya es cliente.
+  // y el anual (con la venta cerrada, los de referencia), managed = ya es cliente.
   const planOffer=()=>({plus,pending:!planKnown&&!!link.owner,linked,enabled:!!billing?.enabled,price:planPrice(),
-    prices:billing?.prices||(billing?.price?{month:billing.price}:{}),managed:!!billing?.managed,until:plusUntil});
+    prices:billing?.prices||(billing?.price?{month:billing.price}:{}),managed:!!billing?.managed,until:plusUntil,
+    // vende = quién vende; desistir = {hasta} mientras se puede desistir; apple = contratado en la app de iPhone; espera = {pedido, desde} si desistió hace
+    // menos de un año (decisión 0164).
+    vende:billing?.vende,espera:billing?.espera,desistir:billing?.desistir,apple:!!billing?.apple});
   function planCard(){
     if(window.FaradayApp?.plus===false)return '';
     const price=planPrice();
     const until=plus&&plusUntil?`<small>Activo hasta el ${dateText(madrid(new Date(plusUntil)))}</small>`:'';
-    const action=!linked?'<button type="button" class="game-primary" data-plan-login>Entrar y descubrir Plus →</button>':billing?.managed?'<button type="button" class="game-primary" data-manage-plan>Gestionar mi suscripción</button>':!plus&&billing?.enabled?`<button type="button" class="game-primary" data-subscribe>Activar Plus${price?` · ${escapeHtml(price)}`:''} →</button>`:'';
-    const note=plus?'Tus ventajas ya están activas.':!linked?'Entra con tu cuenta para consultar el precio y la disponibilidad.':billing?.enabled?'Suscripción con renovación automática. Cancela cuando quieras desde tu perfil.':'Todavía no se puede contratar. Aquí verás el precio y podrás activarlo cuando esté disponible.';
+    const action=!linked?'<button type="button" class="game-primary" data-plan-login>Entrar y descubrir Plus →</button>':plus&&billing?.apple&&!billing.managed?'':billing?.managed?`<button type="button" class="game-primary" data-manage-plan>${plus&&billing?.apple?'Gestionar mi suscripción de la web':'Gestionar mi suscripción'}</button>`:!plus&&billing?.enabled&&!billing.espera?`<button type="button" class="game-primary" data-subscribe>Activar Plus${price?` · ${escapeHtml(price)}`:''} →</button>`:'';
+    const undo=plus&&billing?.desistir?`<p class="profile-plan-note"><a href="legal/desistir.html">Desistir del contrato aquí</a> · ${billing.desistir.hasta?`hasta el ${dateText(madrid(new Date(billing.desistir.hasta)))}`:'en los primeros 14 días'}</p>`:'';
+    const note=plus&&billing?.apple?'Lo contrataste en la app de iPhone: se gestiona en los ajustes del iPhone y las devoluciones se piden a Apple, en reportaproblem.apple.com.':plus?'Tus ventajas ya están activas.':!linked?'Entra con tu cuenta para consultar el precio y la disponibilidad.':billing?.espera?`Pediste la devolución el ${dateText(madrid(new Date(billing.espera.pedido)))}. Podrás volver a contratarlo a partir del ${dateText(madrid(new Date(billing.espera.desde)))}.`:billing?.enabled?'Suscripción con renovación automática. Cancela cuando quieras desde tu perfil.':'Todavía no se puede contratar. Aquí verás el precio y podrás activarlo cuando esté disponible.';
     return `<section class="profile-plan${plus?' is-plus':''}" aria-label="Faraday Plus">
       <p><b>FARADAY PLUS</b><span>${plus?'Activo':'Tu siguiente nivel'}</span></p>
       <h3>${plus?'Todo listo. Sigue jugando.':'Más juego. Menos pausas.'}</h3>
@@ -883,7 +890,7 @@ ${chosen?medalDetail(chosen,stats):''}
       <li><b>Duelos ilimitados</b><span>Que las ganas de revancha pongan el límite.</span></li>
       <li><b>Pase Plus</b><span>La pista Plus del pase de temporada, con misiones e hitos propios.</span></li>
       <li><b>Hazlo más tuyo</b><span>Piezas de suscriptor y ventas sin tope en el mercado.</span></li></ul>
-      ${action}${plus?'':'<button type="button" class="profile-plan-more" data-open-plus="perfil">Ver planes: mensual o anual</button>'}<p class="profile-plan-note">${note}</p>${until}
+      ${action}${plus?'':'<button type="button" class="profile-plan-more" data-open-plus="perfil">'+(billing?.espera?'Ver qué incluye':'Ver planes: mensual o anual')+'</button>'}<p class="profile-plan-note">${note}</p>${undo}${until}
       <p class="profile-plan-fair">Los premios se ganan jugando. El mismo mérito y las mismas recompensas para todos.</p>
     </section>`;
   }
@@ -1272,13 +1279,16 @@ ${tryBox()}
       return;
     }
     // Proteger la racha (decisión 0069): ayer cuenta como jugado y la racha sigue. Con cuenta lo cobra el servidor.
-    // Suscripción (decisión 0077): el servidor da la dirección de la página de pago de Stripe, o la de su portal, y se va a ella.
+    // Suscripción (decisión 0077): el servidor da la dirección del portal de Stripe y se va a ella.
     if('planLogin' in target.dataset){window.Auth?.open();return}
     if('authBorrar' in target.dataset){window.Auth?.erase();return}
     if('authLogout' in target.dataset){if(!target.disabled){target.disabled=true;window.Auth?.logout().finally(()=>{target.disabled=false})}return}
-    if('subscribe' in target.dataset||'managePlan' in target.dataset){
+    // Contratar pasa siempre por la página de Plus, que es la que lleva las condiciones y la casilla (decisión 0164).
+    // El botón enseña el precio mensual: la página se abre con ese plan elegido.
+    if('subscribe' in target.dataset){window.PlusPage?.prefer?.('month');openPlan({mode:'perfil'});window.PlusPage?.prefer?.();return}
+    if('managePlan' in target.dataset){
       if(target.disabled)return;target.disabled=true;
-      serverAsk('subscribe' in target.dataset?'suscribirse':'gestionar-suscripcion',{},'No se pudo abrir la página de pago. Inténtalo otra vez.','Ya tienes la suscripción activa.').then(data=>{if(data?.url)location.href=data.url;else target.disabled=false});
+      serverAsk('gestionar-suscripcion',{},'No se pudo abrir la página de gestión. Inténtalo otra vez.').then(data=>{if(data?.url)location.href=data.url;else target.disabled=false});
       return;
     }
     if('shield' in target.dataset){
@@ -1705,7 +1715,7 @@ ${tryBox()}
       // Un 402 es que el saldo de aquí se ha quedado viejo (gastado en otro dispositivo): se pone al día.
       if(error.status===401)tellExpired(true);else if(error.status===402)await balance();
       else if(error.status===409){const late=syncItems().then(balance);if(other){await late;const found=await other(repetida);if(found)return found}}
-      showToast(error.status===401?LOST:error.status===402?'No te llegan los faradios.':error.status===409?notYet:['nivel','dias','cuenta'].includes(error.code)&&error.data?.error?error.data.error:error.status||error instanceof SyntaxError?failed:'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.');return null
+      showToast(error.status===401?LOST:error.status===402?'No te llegan los faradios.':error.status===409&&!['espera','pendiente'].includes(error.code)?notYet:['nivel','dias','cuenta','espera','pendiente'].includes(error.code)&&error.data?.error?error.data.error:error.status||error instanceof SyntaxError?failed:'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.');return null
     }
     finally{collecting=false;if(again)schedule()}
   }

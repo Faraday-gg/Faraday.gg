@@ -28,7 +28,7 @@ Registro de decisiones tomadas. Cada una en un archivo numerado `NNNN-titulo-bre
 | [0023](0023-duelos-1vs1.md) | Duelos 1 vs 1 con vida, al estilo GeoGuessr | Propuesta (migración aplicada) | 2026-11-11 |
 | [0024](0024-avatar-faradios-y-misiones.md) | Avatar personalizable, faradios y misiones | Propuesta | 2026-11-11 |
 | [0025](0025-avatar-3d.md) | Avatar en 3D con estética de calle | Propuesta | 2026-11-11 |
-| [0026](0026-marcas-reales-en-la-tienda.md) | Piezas de marcas reales en la tienda, con su logotipo | Propuesta | 2026-11-11 |
+| [0026](0026-marcas-reales-en-la-tienda.md) | Piezas de marcas reales en la tienda, con su logotipo | Sustituida por la [0165](0165-armario-sin-marcas.md) | 2026-11-11 |
 | [0027](0027-cofres.md) | Cofres con premio al azar, ganados jugando o comprados con faradios | Propuesta | 2026-11-12 |
 | [0028](0028-avatar-de-mujer-y-animaciones.md) | Avatar de hombre o de mujer, con su colección, y animaciones más naturales | Propuesta | 2026-11-12 |
 | [0029](0029-calculo-por-pasos.md) | «Cómo se calcula» como una cuenta por pasos, con el resultado resaltado | Propuesta | 2026-11-12 |
@@ -115,7 +115,7 @@ Registro de decisiones tomadas. Cada una en un archivo numerado `NNNN-titulo-bre
 | [0106](0106-escalada-con-agarres.md) | Escalada con apoyos visibles, dos vías y llegada a repisa con el avatar del armario | Implementada | 2026-11-20 |
 | [0107](0107-lema-de-portada.md) | Lema de portada «Ponle cifra a tu intuición.» | Implementada | 2026-11-20 |
 | [0110](0110-pie-y-paginas-legales.md) | Pie de página con privacidad, términos y cookies en `dist/legal/` | Aceptada; faltan los datos del titular; detalles revisados en [0148](0148-pulido-general-y-tema-electrico.md) | 2026-11-21 |
-| [0112](0112-skins-de-personajes.md) | Skins completas de personajes (Sulley, Stitch, Spider-Man, Iron Man) en un hueco nuevo del avatar | Propuesta; riesgo legal por confirmar; veinte skins propias en [0146](0146-armario-ampliado-y-trajes.md) | 2026-11-21 |
+| [0112](0112-skins-de-personajes.md) | Skins completas de personajes (Sulley, Stitch, Spider-Man, Iron Man) en un hueco nuevo del avatar | Propuesta; los cuatro personajes los cambia la [0165](0165-armario-sin-marcas.md); veinte skins propias en [0146](0146-armario-ampliado-y-trajes.md) | 2026-11-21 |
 | [0113](0113-estadisticas-en-el-perfil.md) | Pestaña «Stats» del perfil: partidas, victorias, «Casi casi» y metros de Ascensión por juego, con comparaciones | Implementada | 2026-11-21 |
 | [0114](0114-golpes-con-gracia-del-avatar.md) | Golpes con gracia: quince reacciones más del avatar al tocarlo (voltereta, culetazo, calambre…), cada una con su sonido | Aceptada | 2026-11-21 |
 | [0115](0115-archivo-vivo-postura-y-apoyo.md) | Postura, escala, apoyo y referencias de las recreaciones de Archivo Vivo | Implementada | 2026-11-21 |
@@ -167,6 +167,8 @@ Registro de decisiones tomadas. Cada una en un archivo numerado `NNNN-titulo-bre
 | [0161](0161-avisos.md) | Los avisos: pocos, elegidos y que se apagan solos | Implementada; los de amigos y duelos, apagados hasta poner las claves | 2026-12-29 |
 | [0162](0162-plus-en-el-iphone.md) | Plus en el iPhone con la compra de Apple | Implementada y apagada (`APPLE_IAP`) | 2026-12-30 |
 | [0163](0163-premios-de-plus-a-la-vista.md) | Los premios de la pista Plus, a la vista y sin cofres al azar | Implementada | 2026-12-30 |
+| [0164](0164-desistimiento-y-titular.md) | Desistir de Plus en 14 días y contratar con todo claro | Implementada; el cobro sigue apagado | 2026-12-30 |
+| [0165](0165-armario-sin-marcas.md) | El armario, con marcas de la casa y sin personajes ajenos | Aceptada | 2026-12-30 |
 | [0167](0167-temporada-2-y-plus-sin-faradios.md) | Temporada 2 del pase, «La feria del buen ojo», con seis piezas que no vuelven; la pista Plus deja de dar faradios | Implementada, sin publicar | 2026-12-30 |
 
 ## Plantilla

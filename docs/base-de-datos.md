@@ -666,7 +666,7 @@ Las usa `lib/stores.mjs`. Se configuran en el proyecto `faraday-gg` de Vercel, e
 | `SUPABASE_SECRET_KEY` | Clave secreta del servidor (panel → Project Settings → API Keys). Solo en el servidor. |
 | `OPENAI_API_KEY`, `OPENAI_MODEL`, `CRON_SECRET` | Generación diaria con OpenAI, solo en Production (ver arriba). |
 | `PUSH_VAPID_*`, `APNS_*` | Avisos push, solo en Production. Sin ellas están apagados (ver [avisos.md](avisos.md)). |
-| `REVIEW_EMAIL`, `REVIEW_CODE`, `REVIEW_PASSWORD`, `MODERATION_WEBHOOK_URL` | Opcionales, de la app de iPhone y las denuncias (ver [ARQUITECTURA.md](../ARQUITECTURA.md#aplicación-de-iphone)). |
+| `REVIEW_EMAIL`, `REVIEW_CODE`, `REVIEW_PASSWORD`, `MODERATION_WEBHOOK_URL`, `MODERATION_EMAILS` | Opcionales, de la app de iPhone y las denuncias (ver [ARQUITECTURA.md](../ARQUITECTURA.md#aplicación-de-iphone)). |
 
 ## Cómo se cambia el esquema
 

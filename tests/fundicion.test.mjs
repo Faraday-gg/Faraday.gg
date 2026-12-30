@@ -4,10 +4,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {randomUUID} from 'node:crypto';
+import {createHash,randomUUID} from 'node:crypto';
 import {createApi} from '../lib/api.mjs';
 import {fileStore,supabaseStore} from '../lib/stores.mjs';
-import {PIECES,FOUNDRY,RARITY_ORDER,recycleValue} from '../lib/catalogo.mjs';
+import {PIECES,NOT_DRAWN,FOUNDRY,RARITY_ORDER,recycleValue} from '../lib/catalogo.mjs';
 import {Chests} from '../lib/cofres.mjs';
 import {PLUS_WON} from '../lib/comunidad.mjs';
 
@@ -25,7 +25,8 @@ assert.ok(commons.length>=8&&specials.length>=2&&rares.length>=1);
 
 const directory=fs.mkdtempSync(path.join(os.tmpdir(),'casi-fundicion-'));
 const auth={async current(request,read){const player=read(request,'faraday_sesion');return player?{account:{id:'u-'+player,email:'x@y.z',player},cookies:[]}:null}};
-const api=createApi({playedDays:async()=>200,store:fileStore(path.join(directory,'answers.json')),persistDays:false,now:()=>Date.parse('2026-11-16T09:00:00Z'),random:()=>0,auth,log:()=>{}});
+const store=fileStore(path.join(directory,'answers.json')),hashOf=player=>createHash('sha256').update(player).digest('hex');
+const api=createApi({playedDays:async()=>200,store,persistDays:false,now:()=>Date.parse('2026-11-16T09:00:00Z'),random:()=>0,auth,log:()=>{}});
 async function post(body,player){
   const headers={'Content-Type':'application/json'};if(player)headers.cookie='faraday_sesion='+player;
   const response=await api.handle(new Request('http://casi.test/api/progreso',{method:'POST',headers,body:JSON.stringify(body)}));
@@ -74,6 +75,12 @@ try{
   assert.equal((await smelt(null,commons.slice(0,5))).status,401);
   assert.equal((await smelt(luis,commons.slice(0,4))).data.code,'rareza');
   assert.equal((await smelt(luis,commons.slice(0,6))).data.code,'rareza');
+  // Los personajes (decisión 0165) no salen de la Fundición, aunque sean las únicas legendarias que faltan.
+  {
+    const nora=randomUUID(),epics=of('epica').slice(0,5),others=legendary.filter(key=>!NOT_DRAWN.has(key));assert.equal(legendary.length-others.length,4);
+    await post({action:'guardar',state:{v:1,look:{body:'hombre'}},delta:0},nora);await store.community.addItems(hashOf(nora),[...epics,...others],'prueba');
+    assert.equal((await smelt(nora,epics)).data.code,'completa');
+  }
   if(legendary.length>=5)assert.equal((await smelt(luis,legendary.slice(0,5))).data.code,'rareza','La legendaria no se funde');
   assert.equal((await smelt(luis,[...commons.slice(0,4),commons[7]])).data.code,'sin-pieza');
   assert.equal((await keysOf(luis)).length,6);

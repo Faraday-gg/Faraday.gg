@@ -87,7 +87,7 @@
     else{
       const extra=view.missions.length+view.chains.filter(one=>one.track==='plus').length;
       cta=`<div class="pase-cta"><ul class="pase-perks"><li>${LOCK}<span><b>${view.missions.filter(one=>one.scope==='day').length} misiones Plus</b> al día y ${view.missions.filter(one=>one.scope!=='day').length} a la semana</span></li><li>${LOCK}<span><b>${view.chains.filter(one=>one.track==='plus').length} hitos</b> exclusivos y más puntos por paso</span></li><li>${LOCK}<span><b>Pista Plus</b> con ${plusSide.filter(one=>one.kind==='item').length} piezas, a la vista en «Premios»${view.waiting?`: <b>${view.waiting} ${view.waiting===1?'premio te espera':'premios te esperan'} ya</b>`:''}</span></li></ul>
-${o.enabled?`<button type="button" class="pase-gold" data-subscribe>👑 Desbloquear el Pase Plus${o.price?` · ${o.price}`:''}</button><small>Va con Plus: un solo pago. Lo que ya has ganado se recoge de golpe.</small>`:'<small>El Pase Plus va con la suscripción Plus, que estará disponible muy pronto.</small>'}</div>`;
+${o.enabled?`<button type="button" class="pase-gold" data-subscribe>👑 Desbloquear el Pase Plus${o.price?` · ${o.price}`:''}</button><small>Va con la suscripción Plus. Lo que ya has ganado se recoge de golpe.</small>`:'<small>El Pase Plus va con la suscripción Plus, que todavía no se puede contratar.</small>'}</div>`;
     }
     return `<section class="pase-hero" aria-label="Pase de batalla, temporada ${view.season.n}">
 <div class="pase-top"><p class="pase-kicker">Pase de batalla · Temporada ${view.season.n}</p><span class="pase-days">⏳ ${days(view.season.days)}</span></div>

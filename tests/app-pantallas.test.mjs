@@ -194,7 +194,7 @@ const PANTALLAS='dist/app-ios-pantallas.js';
     const fin=(await pase(null,{},{season,step,into:step})).header();
     assert.match(fin,/¡Pase completado!/);assert.doesNotMatch(fin,/falta|para el nivel/);
     const cerrada=(await pase(null,{enabled:false,price:'1,99 €/mes'},{plus:false,season})).header(),abierta=(await pase(null,{enabled:true,price:'1,99 €/mes'},{plus:false,season})).header();
-    assert.match(cerrada,/estará disponible muy pronto/);assert.doesNotMatch(cerrada,/€|data-subscribe|Desbloquear/);assert.match(abierta,/data-subscribe.*1,99 €/s);
+    assert.match(cerrada,/todavía no se puede contratar/);assert.doesNotMatch(cerrada,/€|data-subscribe|Desbloquear/);assert.match(abierta,/data-subscribe.*1,99 €/s);
   }
   // Lo ganado en temporadas acabadas: un aviso arriba con su botón, haya temporada o no. En la app cuenta solo lo gratis y no nombra Plus.
   const previous={names:['Pioneros'],pending:9,free:4},dos={...previous,names:['Pioneros','La feria']};

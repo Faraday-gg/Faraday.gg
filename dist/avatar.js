@@ -3,8 +3,8 @@
 // ({hueco: identificador}) a lo que hay que dibujar. Un precio se paga con faradios (progress.js); level = la pieza se
 // desbloquea gratis al llegar a ese nivel; casi = al sumar ese número de «Casi casi» (decisión 0030); circuito = por el Circuito de amigos (decisión 0038):
 // 'bienvenida' para quien entra invitado o el número de amigos conectados; rango = al llegar a ese rango en las clasificatorias y
-// medalla = al conseguir esa medalla o insignia (decisión 0080). Además de las marcas propias (≈, FRDY) hay piezas de marcas reales
-// (decisión 0026), con su logotipo y los colores de sus modelos. Los logotipos están en avatar-logos.js y avatar3d.js.
+// medalla = al conseguir esa medalla o insignia (decisión 0080). Además de ≈ y FRDY hay seis marcas de la casa, inventadas
+// (decisión 0165), con sus logotipos y estampados en avatar-logos.js. Algunas piezas conservan el identificador que tenían antes.
 // Hay dos cuerpos, hombre y mujer (decisión 0028), cada uno con su colección: las mismas piezas por hueco y a los mismos
 // precios. for = cuerpo al que pertenece la pieza; sin for vale para los dos (color de pelo, piel, skins completas, gestos y «Nada»).
 (()=>{
@@ -12,19 +12,21 @@
   const PALETTE={
     SKIN:{clara:'#ffd9b8',miel:'#f2bd8c',tostada:'#d99c6c',canela:'#b5744a',cacao:'#8a5637',ebano:'#5e3a26',robot:'#c9ccd3'},
     HAIR:{castano:'#6b4a34',negro:'#24242b',rubio:'#f0c75e',pelirrojo:'#d9683c',gris:'#b9b6ae',platino:'#f2efe6',azul:'#3fa9f5',rosa:'#ff7aa8',verde:'#2fd67b',violeta:'#9a7df0',naranja:'#ff8a2a',turquesa:'#22c7c0'},
-    CLOTH:{negro:'#262b35',blanco:PAPER,crema:'#efe7d4',gris:'#9aa0ab',marino:'#23395b',burdeos:'#7d1f2e',rojo:'#e5383b',coral:'#ff6548',amarillo:'#ffc93c',verde:'#2f7d55',menta:'#b9ecd6',azul:'#3fa9f5',morado:'#5b3fa0',lila:'#cdbcff',rosa:'#ff9dbd',oliva:'#6b7a4c',marron:'#8a5a33',trigo:'#d9a441'},
-    DENIM:{lavado:'#a9c3e3',vaquero:'#5b7fb5',indigo:'#2f4674',negro:'#262b35',gris:'#9aa0ab',crema:'#efe7d4',arena:'#d9b98a',oliva:'#6b7a4c',burdeos:'#7d1f2e',morado:'#5b3fa0',rojo:'#e5383b',rosa:'#ff9dbd',lila:'#cdbcff'}
+    CLOTH:{negro:'#262b35',blanco:PAPER,crema:'#efe7d4',gris:'#9aa0ab',marino:'#23395b',burdeos:'#7d1f2e',rojo:'#e5383b',coral:'#ff6548',amarillo:'#ffc93c',verde:'#2f7d55',menta:'#b9ecd6',azul:'#3fa9f5',morado:'#5b3fa0',lila:'#cdbcff',rosa:'#ff9dbd',oliva:'#6b7a4c',marron:'#8a5a33',trigo:'#d9a441',
+      cobalto:'#2f55e6',lima:'#cdf23a',petroleo:'#12626a',mandarina:'#ff8430',noche:'#1b2149',cobre:'#cf7a3d',grafito:'#444d60',hielo:'#cfe8f3',ciruela:'#4b1f4a',fucsia:'#e6398f',dorado:'#e0a93a'},
+    DENIM:{lavado:'#a9c3e3',vaquero:'#5b7fb5',indigo:'#2f4674',negro:'#262b35',gris:'#9aa0ab',crema:'#efe7d4',arena:'#d9b98a',oliva:'#6b7a4c',burdeos:'#7d1f2e',morado:'#5b3fa0',rojo:'#e5383b',rosa:'#ff9dbd',lila:'#cdbcff',cobalto:'#2f55e6',petroleo:'#12626a',fucsia:'#e6398f',grafito:'#444d60'}
   };
   const SLOTS=[['costume','Skins'],['outfit','Trajes'],['top','Ropa'],['bottom','Pantalón'],['shoes','Zapatillas'],['hat','Cabeza'],['hair','Peinado'],['hairColor','Color de pelo'],['glasses','Gafas'],['neck','Cuello'],['extra','Extras'],['face','Cara'],['skin','Piel']];
   // set = lo que la pieza cambia en el dibujo; extras = accesorios que se suman.
   const item=(slot,id,name,price=0,more={})=>({slot,id,name,price,...more});
   const top=(id,name,price,type,color,trim,print='',more={})=>item('top',id,name,price,{set:{top:type,topColor:color,trimColor:trim,print},...more});
-  const bottom=(id,name,price,type,color,logo='')=>item('bottom',id,name,price,{set:{bottom:type,bottomColor:color,bottomLogo:logo}});
+  // trim = color del dibujo de la marca en la pernera.
+  const bottom=(id,name,price,type,color,logo='',trim='')=>item('bottom',id,name,price,{set:{bottom:type,bottomColor:color,bottomLogo:logo,bottomTrim:trim}});
   // trim = segundo color de la zapatilla (lengüeta, empeine y talón); logo = logotipo del lateral.
   const shoes=(id,name,price,type,color,trim='',logo='',more={})=>item('shoes',id,name,price,{set:{shoes:type,shoesColor:color,shoesTrim:trim,shoesLogo:logo,shoesLogoColor:'',shoesSole:'',...more}});
   const hat=(id,name,price,type,color='negro',trim='blanco',more={})=>item('hat',id,name,price,{set:{hat:type,hatColor:color,hatTrim:trim},...more});
-  // Piezas de marca: el estampado '@marca' pone su logotipo en la prenda; en gorros, pantalones y zapatillas va aparte.
-  const brandHat=(id,name,price,type,color,trim,brand)=>hat(id,name,price,type,color,trim,{set:{hat:type,hatColor:color,hatTrim:trim,hatBrand:brand}});
+  // Piezas de marca de la casa: el estampado '@marca' viste la prenda; en gorros, pantalones y zapatillas va aparte.
+  const brandHat=(id,name,price,type,color,trim,brand,logoColor='')=>hat(id,name,price,type,color,trim,{set:{hat:type,hatColor:color,hatTrim:trim,hatBrand:brand,hatLogoColor:logoColor}});
   const BODIES=[['hombre','Hombre'],['mujer','Mujer']];
   // ---------- Ampliación del armario (decisión 0146): veinte piezas nuevas por apartado. Sus dibujos no están en avatar3d.js
   // sino en dist/armario/<apartado>.js, que se carga cuando hace falta; en el dibujo se nombran «apartado/pieza».
@@ -440,18 +442,18 @@
     // Exclusivas del Circuito de amigos (decisión 0038): la gorra, para quien entra invitado; el resto, por conexiones.
     hat('enchufe','Gorra Enchufe',0,'plana','azul','amarillo',{circuito:'bienvenida'}),
     top('cam-cable','Camiseta Cable pelado',0,'camiseta','negro','amarillo','rayo',{circuito:1}),
-    top('sud-tesla','Sudadera Bobina de Tesla',0,'sudadera','morado','amarillo','rayo',{circuito:5}),
+    top('sud-tesla','Sudadera Alta tensión',0,'sudadera','morado','amarillo','rayo',{circuito:5}),
     top('uni-faraday','Universitaria Jaula de Faraday',0,'universitaria','azul','amarillo','rayo',{circuito:10}),
-    top('cam-puma-roja','Camiseta Puma roja',240,'camiseta','rojo','blanco','@puma'),top('cam-nike-blanca','Camiseta Nike blanca',260,'camiseta','blanco','negro','@nike'),
-    top('cam-nike-negra','Camiseta Nike negra',260,'camiseta','negro','blanco','@nike'),top('cam-adidas-blanca','Camiseta Adidas blanca',260,'camiseta','blanco','negro','@adidas'),
-    top('cam-fila-marina','Camiseta Fila marina',300,'camiseta','marino','blanco','@fila'),top('cam-supreme','Camiseta Suprimo',700,'camiseta','blanco','rojo','@supreme'),
-    top('cam-gucci','Camiseta Gucci crema',1500,'camiseta','crema','negro','@gucci'),top('cam-balenciaga','Camiseta Balenciaga negra',1600,'camiseta','negro','blanco','@balenciaga'),
-    top('sud-reebok-marina','Sudadera Reebok marina',380,'sudadera','marino','blanco','@reebok'),top('sud-nike-gris','Sudadera Nike gris',420,'sudadera','gris','negro','@nike'),
-    top('sud-adidas-negra','Sudadera Adidas negra',420,'sudadera','negro','blanco','@adidas'),top('sud-ua-azul','Sudadera Under Armour azul',450,'sudadera','azul','blanco','@underarmour'),
-    top('sud-tnf-oliva','Sudadera The North Face oliva',520,'sudadera','oliva','blanco','@tnf'),top('sud-gucci-negra','Sudadera Gucci negra',1800,'sudadera','negro','amarillo','@gucci'),
-    top('cha-adidas-negro','Chándal Adidas negro',620,'chandal','negro','blanco','@adidas'),top('cha-nike-rojo','Chándal Nike rojo',640,'chandal','rojo','blanco','@nike'),
-    top('bal-jordan-roja','Baloncesto Jordan roja',800,'baloncesto','rojo','negro','@jordan'),
-    top('plu-tnf-negro','Plumas The North Face negro',1100,'plumas','negro','negro','@tnf'),top('plu-tnf-amarillo','Plumas The North Face amarillo',1600,'plumas','amarillo','negro','@tnf'),
+    top('cam-puma-roja','Camiseta Por Poco coral',240,'camiseta','coral','noche','@porpoco'),top('cam-nike-blanca','Camiseta Inercia blanca',260,'camiseta','blanco','cobalto','@inercia'),
+    top('cam-nike-negra','Camiseta Inercia cobalto',260,'camiseta','cobalto','lima','@inercia'),top('cam-adidas-blanca','Camiseta Calambre hielo',260,'camiseta','hielo','petroleo','@calambre'),
+    top('cam-fila-marina','Camiseta Por Poco marina',300,'camiseta','marino','amarillo','@porpoco'),top('cam-supreme','Camiseta Por Poco diana',700,'camiseta','cobalto','amarillo','@porpoco/diana'),
+    top('cam-gucci','Camiseta Casa Leyden marfil',1500,'camiseta','crema','noche','@leyden'),top('cam-balenciaga','Camiseta Casa Leyden noche',1600,'camiseta','noche','crema','@leyden'),
+    top('sud-reebok-marina','Sudadera Hilo de Cobre marina',380,'sudadera','marino','cobre','@hilo'),top('sud-nike-gris','Sudadera Inercia gris',420,'sudadera','gris','cobalto','@inercia'),
+    top('sud-adidas-negra','Sudadera Calambre negra',420,'sudadera','negro','lima','@calambre'),top('sud-ua-azul','Sudadera Calambre petróleo',450,'sudadera','petroleo','mandarina','@calambre'),
+    top('sud-tnf-oliva','Sudadera Pararrayos oliva',520,'sudadera','oliva','mandarina','@pararrayos'),top('sud-gucci-negra','Sudadera Casa Leyden noche',1800,'sudadera','noche','dorado','@leyden'),
+    top('cha-adidas-negro','Chándal Calambre petróleo',620,'chandal','petroleo','lima','@calambre'),top('cha-nike-rojo','Chándal Inercia cobalto',640,'chandal','cobalto','mandarina','@inercia'),
+    top('bal-jordan-roja','Baloncesto Calambre 50 Hz',800,'baloncesto','petroleo','lima','@calambre'),
+    top('plu-tnf-negro','Plumas Pararrayos tormenta',1100,'plumas','grafito','noche','@pararrayos'),top('plu-tnf-amarillo','Plumas Pararrayos mandarina',1600,'plumas','mandarina','petroleo','@pararrayos'),
     ...flagTops('Camiseta'),
 
     bottom('ancho-lavado','Ancho lavado',0,'ancho','lavado'),basic(bottom('ancho-vaquero','Ancho vaquero',50,'ancho','vaquero')),basic(bottom('corto-negro','Corto negro',50,'corto','negro')),
@@ -459,8 +461,8 @@
     bottom('ancho-indigo','Ancho índigo',100,'ancho','indigo'),bottom('ancho-gris','Ancho gris',100,'ancho','gris'),bottom('cha-negro','Chándal negro',100,'chandal','negro'),bottom('cha-gris','Chándal gris',100,'chandal','gris'),
     bottom('corto-burdeos','Corto burdeos',120,'corto','burdeos'),bottom('corto-morado','Corto morado',120,'corto','morado'),bottom('cha-burdeos','Chándal burdeos',160,'chandal','burdeos'),bottom('cha-morado','Chándal morado',160,'chandal','morado'),
     bottom('cargo-oliva','Cargo oliva',200,'cargo','oliva'),bottom('cargo-arena','Cargo arena',200,'cargo','arena'),bottom('cargo-negro','Cargo negro',220,'cargo','negro'),bottom('cargo-gris','Cargo gris',220,'cargo','gris'),
-    bottom('corto-levis','Corto Levi\'s lavado',300,'corto','lavado','levis'),bottom('corto-nike','Corto Nike negro',300,'corto','negro','nike'),bottom('cha-adidas','Chándal Adidas negro',320,'chandal','negro','adidas'),
-    bottom('cha-nike-gris','Chándal Nike gris',320,'chandal','gris','nike'),bottom('corto-jordan','Corto Jordan rojo',400,'corto','rojo','jordan'),
+    bottom('corto-levis','Corto Hilo de Cobre lavado',300,'corto','lavado','hilo'),bottom('corto-nike','Corto Inercia cobalto',300,'corto','cobalto','inercia','lima'),bottom('cha-adidas','Chándal Calambre petróleo',320,'chandal','petroleo','calambre','lima'),
+    bottom('cha-nike-gris','Chándal Inercia grafito',320,'chandal','grafito','inercia','mandarina'),bottom('corto-jordan','Corto Calambre 50 Hz',400,'corto','petroleo','calambre','lima'),
 
     shoes('skate-blanco','Skate blancas',0,'skate','blanco'),basic(shoes('skate-negro','Skate negras',80,'skate','negro')),shoes('skate-crema','Skate crema',100,'skate','crema'),
     shoes('skate-rojo','Skate rojas',120,'skate','rojo'),shoes('skate-azul','Skate azules',120,'skate','azul'),shoes('skate-verde','Skate verdes',120,'skate','verde'),
@@ -468,11 +470,11 @@
     shoes('altas-morado','Caña alta moradas',260,'altas','morado'),shoes('altas-amarillo','Caña alta amarillas',300,'altas','amarillo'),
     shoes('plat-blanco','Plataforma blancas',350,'plataforma','blanco'),shoes('plat-negro','Plataforma negras',400,'plataforma','negro'),shoes('plat-coral','Plataforma coral',500,'plataforma','coral'),
     shoes('plat-menta','Plataforma menta',500,'plataforma','menta'),shoes('plat-rosa','Plataforma rosas',550,'plataforma','rosa'),shoes('plat-lila','Plataforma lila',600,'plataforma','lila'),
-    shoes('vans-old','Vans Old Skool',350,'skate','negro','','vans',{shoesLogoColor:'blanco'}),shoes('converse-chuck','Converse Chuck Taylor',400,'altas','negro','blanco','converse',{shoesLogoColor:'marino'}),
-    shoes('adidas-samba','Adidas Samba',500,'skate','blanco','','adidas3',{shoesLogoColor:'negro',shoesSole:'goma'}),shoes('adidas-superstar','Adidas Superstar',550,'plataforma','blanco','','adidas3',{shoesLogoColor:'negro'}),
-    shoes('nb-574','New Balance 574',600,'runner','gris','marino','newbalance'),shoes('nike-dunk','Nike Dunk Panda',650,'skate','blanco','negro','nike'),
-    shoes('nike-airmax','Nike Air Max 90',700,'runner','blanco','rojo','nike'),shoes('martens','Dr. Martens 1460',800,'botas','negro','amarillo'),shoes('timberland','Timberland 6 Inch',900,'botas','trigo','marron'),
-    shoes('jordan-1','Air Jordan 1 Chicago',1200,'altas','blanco','rojo','nike',{shoesLogoColor:'negro'}),shoes('gucci-ace','Gucci Ace',1700,'skate','blanco','','gucciweb'),
+    shoes('vans-old','Por Poco Patín',350,'skate','amarillo','cobalto','porpoco'),shoes('converse-chuck','Por Poco Botín',400,'altas','mandarina','noche','porpoco'),
+    shoes('adidas-samba','Calambre Pista',500,'skate','petroleo','crema','calambre',{shoesLogoColor:'lima'}),shoes('adidas-superstar','Calambre Tarima',550,'plataforma','negro','petroleo','calambre',{shoesLogoColor:'lima',shoesSole:'hielo'}),
+    shoes('nb-574','Inercia Fondo',600,'runner','hielo','cobalto','inercia'),shoes('nike-dunk','Inercia Barrio',650,'skate','crema','petroleo','inercia',{shoesLogoColor:'mandarina'}),
+    shoes('nike-airmax','Inercia Péndulo',700,'runner','cobalto','noche','inercia',{shoesLogoColor:'lima'}),shoes('martens','Botas Hilo de Cobre',800,'botas','marino','cobre','hilo',{shoesLogoColor:'cobre'}),shoes('timberland','Botas Pararrayos',900,'botas','grafito','mandarina','pararrayos',{shoesSole:'noche'}),
+    shoes('jordan-1','Calambre Alto Voltaje',1200,'altas','noche','morado','calambre',{shoesLogoColor:'lima',shoesSole:'lima'}),shoes('gucci-ace','Casa Leyden Descarga',1700,'skate','noche','','leyden',{shoesLogoColor:'crema',shoesSole:'crema'}),
 
     hat('gorro-negro','Gorro negro',80,'gorro','negro'),hat('gorro-oliva','Gorro oliva',100,'gorro','oliva'),hat('gorro-burdeos','Gorro burdeos',100,'gorro','burdeos'),
     hat('gorro-crema','Gorro crema',100,'gorro','crema'),hat('gorro-coral','Gorro coral',120,'gorro','coral'),hat('capucha','Capucha puesta',150,'capucha'),
@@ -482,16 +484,16 @@
     hat('plana-negra','Gorra plana negra',240,'plana','negro','blanco'),hat('plana-roja','Gorra plana roja',260,'plana','rojo','negro'),hat('plana-burdeos','Gorra plana burdeos',260,'plana','burdeos','crema'),
     hat('lado-amarilla','Gorra ladeada amarilla',260,'ladeada','amarillo','negro'),hat('plana-morada','Gorra plana morada',280,'plana','morado','lila'),hat('plana-verde','Gorra plana verde',280,'plana','verde','menta'),
     hat('plana-crema','Gorra plana crema',300,'plana','crema','verde'),
-    brandHat('gorro-tnf','Gorro The North Face gris',360,'gorro','gris','gris','tnf'),brandHat('plana-nike','Gorra Nike blanca',380,'plana','blanco','blanco','nike'),
-    brandHat('plana-jordan','Gorra Jordan negra',420,'plana','negro','negro','jordan'),brandHat('plana-supreme','Gorra Suprimo negra',750,'plana','negro','negro','supreme'),
-    brandHat('pesca-gucci','Pescador Gucci',1500,'pescador','crema','verde','gucci'),
+    brandHat('gorro-tnf','Gorro Pararrayos grafito',360,'gorro','grafito','mandarina','pararrayos'),brandHat('plana-nike','Gorra Inercia cobalto',380,'plana','cobalto','blanco','inercia','cobalto'),
+    brandHat('plana-jordan','Gorra Calambre negra',420,'plana','negro','petroleo','calambre','lima'),brandHat('plana-supreme','Gorra Por Poco con dardo',750,'plana','amarillo','cobalto','porpoco','amarillo'),
+    brandHat('pesca-gucci','Pescador Casa Leyden noche',1500,'pescador','noche','dorado','leyden'),
     hat('gorra-oro','Gorra dorada',0,'plana','amarillo','negro',{level:5}),hat('aureola','Aureola',0,'aureola','amarillo','amarillo',{level:10}),hat('corona','Corona',0,'corona','amarillo','rojo',{level:15}),
 
     item('hair','puntas','Flequillo de puntas'),basic(item('hair','cortina','Cortina',60)),item('hair','rizos','Rizos'),basic(item('hair','rapado','Rapado',50)),item('hair','calvo','Sin pelo'),
     item('hair','degradado','Degradado',120),item('hair','mono','Moño alto',150),item('hair','trenzas','Trenzas',220),item('hair','mullet','Mullet',250),item('hair','rastas','Rastas',350),item('hair','afro','Afro',400),
     item('hair','tupe','Tupé',180),item('hair','coleta','Coleta',200),item('hair','melena','Melena corta',260),item('hair','cresta','Cresta',280),item('hair','monos','Dos moños',300),item('hair','largo','Pelo largo',320),
 
-    item('glasses','gafas','Gafas',60,{extras:['gafas']}),item('glasses','sol','Gafas de sol',150,{extras:['sol']}),item('glasses','aviador','Ray-Ban Aviator',450,{extras:['aviador']}),item('glasses','visor','Oakley deportivas',500,{extras:['visor']}),
+    item('glasses','gafas','Gafas',60,{extras:['gafas']}),item('glasses','sol','Gafas de sol',150,{extras:['sol']}),item('glasses','aviador','Hexagonales Casa Leyden',450,{extras:['aviador']}),item('glasses','visor','Visor Pararrayos',500,{extras:['visor']}),
     item('neck','cadena','Cadenón',200,{extras:['cadena']}),item('neck','panuelo','Pañuelo',220,{extras:['panuelo']}),
     item('extra','aros','Aros',80,{extras:['aros']}),item('extra','cascos','Cascos',200,{extras:['cascos']}),item('extra','aros-cascos','Aros y cascos',320,{extras:['aros','cascos']}),
     item('extra','oro','Diente de oro',0,{extras:['oro'],level:8}),
@@ -530,18 +532,18 @@
     ...rankPieces(),...medalPieces('corta '),
     hat('enchufe','Gorro Enchufe',0,'gorro','azul','amarillo',{circuito:'bienvenida'}),
     top('cam-cable','Top Cable pelado',0,'camiseta','negro','amarillo','rayo',{circuito:1}),
-    top('sud-tesla','Sudadera corta Bobina de Tesla',0,'sudadera','morado','amarillo','rayo',{circuito:5}),
+    top('sud-tesla','Sudadera corta Alta tensión',0,'sudadera','morado','amarillo','rayo',{circuito:5}),
     top('uni-faraday','Universitaria Jaula de Faraday',0,'universitaria','azul','amarillo','rayo',{circuito:10}),
-    top('top-puma','Top Puma rosa',240,'camiseta','rosa','blanco','@puma'),top('top-nike-blanco','Top Nike blanco',260,'camiseta','blanco','negro','@nike'),
-    top('top-nike-negro','Top Nike negro',260,'camiseta','negro','blanco','@nike'),top('top-adidas','Top Adidas negro',260,'camiseta','negro','blanco','@adidas'),
-    top('top-fila','Top Fila blanco',300,'camiseta','blanco','marino','@fila'),top('top-supreme','Top Suprimo',700,'camiseta','blanco','rojo','@supreme'),
-    top('top-gucci','Top Gucci crema',1500,'camiseta','crema','negro','@gucci'),top('top-balenciaga','Top Balenciaga negro',1600,'camiseta','negro','blanco','@balenciaga'),
-    top('sud-reebok','Sudadera Reebok crema',380,'sudadera','crema','marino','@reebok'),top('sud-nike','Sudadera Nike rosa',420,'sudadera','rosa','blanco','@nike'),
-    top('sud-adidas','Sudadera Adidas lila',420,'sudadera','lila','morado','@adidas'),top('sud-ua','Sudadera Under Armour negra',450,'sudadera','negro','blanco','@underarmour'),
-    top('sud-tnf','Sudadera The North Face burdeos',520,'sudadera','burdeos','blanco','@tnf'),top('sud-gucci','Sudadera Gucci crema',1800,'sudadera','crema','negro','@gucci'),
-    top('cha-adidas','Chándal Adidas rosa',620,'chandal','rosa','blanco','@adidas'),top('cha-nike','Chándal Nike negro',640,'chandal','negro','blanco','@nike'),
-    top('bal-jordan','Baloncesto Jordan negra',800,'baloncesto','negro','rojo','@jordan'),
-    top('plu-tnf-negro','Plumas The North Face negro',1100,'plumas','negro','negro','@tnf'),top('plu-tnf-rosa','Plumas The North Face rosa',1600,'plumas','rosa','negro','@tnf'),
+    top('top-puma','Top Por Poco rosa',240,'camiseta','rosa','burdeos','@porpoco'),top('top-nike-blanco','Top Inercia blanco',260,'camiseta','blanco','fucsia','@inercia'),
+    top('top-nike-negro','Top Inercia lila',260,'camiseta','lila','cobalto','@inercia'),top('top-adidas','Top Calambre negro',260,'camiseta','negro','lima','@calambre'),
+    top('top-fila','Top Por Poco menta',300,'camiseta','menta','cobalto','@porpoco'),top('top-supreme','Top Por Poco diana',700,'camiseta','fucsia','amarillo','@porpoco/diana'),
+    top('top-gucci','Top Casa Leyden marfil',1500,'camiseta','crema','ciruela','@leyden'),top('top-balenciaga','Top Casa Leyden noche',1600,'camiseta','noche','crema','@leyden'),
+    top('sud-reebok','Sudadera Hilo de Cobre crema',380,'sudadera','crema','cobre','@hilo'),top('sud-nike','Sudadera Inercia rosa',420,'sudadera','rosa','cobalto','@inercia'),
+    top('sud-adidas','Sudadera Calambre lila',420,'sudadera','lila','morado','@calambre'),top('sud-ua','Sudadera Calambre petróleo',450,'sudadera','petroleo','rosa','@calambre'),
+    top('sud-tnf','Sudadera Pararrayos hielo',520,'sudadera','hielo','petroleo','@pararrayos'),top('sud-gucci','Sudadera Casa Leyden ciruela',1800,'sudadera','ciruela','dorado','@leyden'),
+    top('cha-adidas','Chándal Calambre fucsia',620,'chandal','fucsia','lima','@calambre'),top('cha-nike','Chándal Inercia noche',640,'chandal','noche','lila','@inercia'),
+    top('bal-jordan','Baloncesto Calambre 50 Hz',800,'baloncesto','fucsia','lima','@calambre'),
+    top('plu-tnf-negro','Plumas Pararrayos tormenta',1100,'plumas','grafito','noche','@pararrayos'),top('plu-tnf-rosa','Plumas Pararrayos aurora',1600,'plumas','lila','fucsia','@pararrayos'),
     ...flagTops('Top'),
 
     bottom('ancho-lavado','Vaquero ancho lavado',0,'ancho','lavado'),basic(bottom('falda-vaquera','Falda vaquera',50,'falda','vaquero')),basic(bottom('mallas-negras','Mallas negras',50,'mallas','negro')),
@@ -549,8 +551,8 @@
     bottom('ancho-indigo','Vaquero ancho índigo',100,'ancho','indigo'),bottom('falda-rosa','Falda rosa',100,'falda','rosa'),bottom('mallas-grises','Mallas grises',100,'mallas','gris'),bottom('cha-gris','Chándal gris',100,'chandal','gris'),
     bottom('corto-rosa','Corto rosa',120,'corto','rosa'),bottom('falda-lila','Falda lila',120,'falda','lila'),bottom('mallas-burdeos','Mallas burdeos',160,'mallas','burdeos'),bottom('mallas-moradas','Mallas moradas',160,'mallas','morado'),
     bottom('cargo-oliva','Cargo oliva',200,'cargo','oliva'),bottom('cargo-arena','Cargo arena',200,'cargo','arena'),bottom('cargo-negro','Cargo negro',220,'cargo','negro'),bottom('cargo-rosa','Cargo rosa',220,'cargo','rosa'),
-    bottom('falda-levis','Falda Levi\'s vaquera',300,'falda','lavado','levis'),bottom('mallas-nike','Mallas Nike negras',300,'mallas','negro','nike'),bottom('mallas-adidas','Mallas Adidas negras',320,'mallas','negro','adidas'),
-    bottom('corto-nike','Corto Nike gris',320,'corto','gris','nike'),bottom('corto-jordan','Corto Jordan rojo',400,'corto','rojo','jordan'),
+    bottom('falda-levis','Falda Hilo de Cobre lavada',300,'falda','lavado','hilo'),bottom('mallas-nike','Mallas Inercia cobalto',300,'mallas','cobalto','inercia','lima'),bottom('mallas-adidas','Mallas Calambre negras',320,'mallas','negro','calambre','lima'),
+    bottom('corto-nike','Corto Inercia grafito',320,'corto','grafito','inercia','rosa'),bottom('corto-jordan','Corto Calambre 50 Hz',400,'corto','fucsia','calambre','lima'),
 
     shoes('skate-blanco','Skate blancas',0,'skate','blanco'),basic(shoes('skate-negro','Skate negras',80,'skate','negro')),shoes('skate-rosa','Skate rosas',100,'skate','rosa'),
     shoes('skate-lila','Skate lila',120,'skate','lila'),shoes('skate-menta','Skate menta',120,'skate','menta'),shoes('skate-coral','Skate coral',120,'skate','coral'),
@@ -558,11 +560,11 @@
     shoes('altas-lila','Caña alta lila',260,'altas','lila'),shoes('altas-menta','Caña alta menta',300,'altas','menta'),
     shoes('plat-blanco','Plataforma blancas',350,'plataforma','blanco'),shoes('plat-negro','Plataforma negras',400,'plataforma','negro'),shoes('plat-rosa','Plataforma rosas',500,'plataforma','rosa'),
     shoes('plat-lila','Plataforma lila',500,'plataforma','lila'),shoes('plat-coral','Plataforma coral',550,'plataforma','coral'),shoes('plat-menta','Plataforma menta',600,'plataforma','menta'),
-    shoes('vans-old','Vans Old Skool rosas',350,'skate','rosa','','vans',{shoesLogoColor:'blanco'}),shoes('converse-chuck','Converse Chuck Taylor blancas',400,'altas','blanco','blanco','converse',{shoesLogoColor:'marino'}),
-    shoes('adidas-gazelle','Adidas Gazelle rosas',500,'skate','rosa','','adidas3',{shoesLogoColor:'blanco',shoesSole:'goma'}),shoes('adidas-superstar','Adidas Superstar rosa',550,'plataforma','blanco','','adidas3',{shoesLogoColor:'rosa'}),
-    shoes('nb-530','New Balance 530',600,'runner','blanco','gris','newbalance'),shoes('nike-dunk','Nike Dunk rosa',650,'skate','blanco','rosa','nike'),
-    shoes('nike-airmax','Nike Air Max 90 lila',700,'runner','blanco','lila','nike'),shoes('martens','Dr. Martens 1460 burdeos',800,'botas','burdeos','amarillo'),shoes('timberland','Timberland 6 Inch rosa',900,'botas','rosa','marron'),
-    shoes('jordan-1','Air Jordan 1 azul',1200,'altas','blanco','azul','nike',{shoesLogoColor:'negro'}),shoes('gucci-ace','Gucci Ace crema',1700,'skate','crema','','gucciweb'),
+    shoes('vans-old','Por Poco Patín rosa',350,'skate','rosa','menta','porpoco'),shoes('converse-chuck','Por Poco Botín lila',400,'altas','lila','amarillo','porpoco'),
+    shoes('adidas-gazelle','Calambre Pista fucsia',500,'skate','fucsia','crema','calambre',{shoesLogoColor:'lima'}),shoes('adidas-superstar','Calambre Tarima lila',550,'plataforma','lila','morado','calambre',{shoesLogoColor:'morado',shoesSole:'crema'}),
+    shoes('nb-530','Inercia Fondo menta',600,'runner','menta','petroleo','inercia'),shoes('nike-dunk','Inercia Barrio coral',650,'skate','crema','coral','inercia',{shoesLogoColor:'cobalto'}),
+    shoes('nike-airmax','Inercia Péndulo lila',700,'runner','lila','cobalto','inercia',{shoesLogoColor:'fucsia'}),shoes('martens','Botas Hilo de Cobre crema',800,'botas','crema','cobre','hilo',{shoesLogoColor:'cobre'}),shoes('timberland','Botas Pararrayos hielo',900,'botas','hielo','petroleo','pararrayos',{shoesSole:'noche'}),
+    shoes('jordan-1','Calambre Alto Voltaje fucsia',1200,'altas','noche','fucsia','calambre',{shoesLogoColor:'lima',shoesSole:'fucsia'}),shoes('gucci-ace','Casa Leyden Descarga ciruela',1700,'skate','ciruela','','leyden',{shoesLogoColor:'crema',shoesSole:'crema'}),
 
     hat('gorro-negro','Gorro negro',80,'gorro','negro'),hat('gorro-rosa','Gorro rosa',100,'gorro','rosa'),hat('gorro-lila','Gorro lila',100,'gorro','lila'),
     hat('gorro-crema','Gorro crema',100,'gorro','crema'),hat('gorro-menta','Gorro menta',120,'gorro','menta'),hat('capucha','Capucha puesta',150,'capucha'),
@@ -572,16 +574,16 @@
     hat('plana-negra','Gorra plana negra',240,'plana','negro','rosa'),hat('diadema-negra','Diadema negra',260,'diadema','negro'),hat('diadema-rosa','Diadema rosa',260,'diadema','rosa'),
     hat('lazo-rosa','Lazo rosa',260,'lazo','rosa'),hat('plana-lila','Gorra plana lila',280,'plana','lila','morado'),hat('diadema-blanca','Diadema blanca',280,'diadema','blanco'),
     hat('plana-crema','Gorra plana crema',300,'plana','crema','coral'),
-    brandHat('gorro-tnf','Gorro The North Face negro',360,'gorro','negro','negro','tnf'),brandHat('plana-nike','Gorra Nike rosa',380,'plana','rosa','rosa','nike'),
-    brandHat('plana-jordan','Gorra Jordan blanca',420,'plana','blanco','blanco','jordan'),brandHat('plana-supreme','Gorra Suprimo blanca',750,'plana','blanco','blanco','supreme'),
-    brandHat('pesca-gucci','Pescador Gucci negro',1500,'pescador','negro','verde','gucci'),
+    brandHat('gorro-tnf','Gorro Pararrayos lila',360,'gorro','lila','petroleo','pararrayos'),brandHat('plana-nike','Gorra Inercia rosa',380,'plana','rosa','blanco','inercia','cobalto'),
+    brandHat('plana-jordan','Gorra Calambre fucsia',420,'plana','fucsia','noche','calambre','lima'),brandHat('plana-supreme','Gorra Por Poco con dardo',750,'plana','menta','morado','porpoco','amarillo'),
+    brandHat('pesca-gucci','Pescador Casa Leyden ciruela',1500,'pescador','ciruela','dorado','leyden'),
     hat('diadema-oro','Diadema dorada',0,'diadema','oro','oro',{level:5}),hat('aureola','Aureola',0,'aureola','amarillo','amarillo',{level:10}),hat('tiara','Tiara',0,'tiara','amarillo','rosa',{level:15}),
 
     hairF('liso','Melena lisa'),basic(hairF('bob','Bob con flequillo',60)),hairF('ondas','Rizos largos'),basic(hairF('pixie','Pixie',50)),hairF('calva','Sin pelo'),
     hairF('media','Media melena',120),hairF('mono-alto','Moño alto',150),hairF('dos-trenzas','Dos trenzas',220),hairF('coletas','Dos coletas',250),hairF('box','Trenzas africanas',350),hairF('afro','Afro',400),
     hairF('flequillo','Largo con flequillo',180),hairF('coleta-alta','Coleta alta',200),hairF('trenza','Trenza lateral',260),hairF('semi','Semirrecogido',280),hairF('monos','Dos moños y melena',300),hairF('extra','Pelo extralargo',320),
 
-    item('glasses','gato','Gafas ojo de gato',60,{extras:['gato']}),item('glasses','corazon','Gafas de sol de corazón',150,{extras:['corazon']}),item('glasses','redondas','Ray-Ban Round',450,{extras:['redondas']}),item('glasses','visor','Oakley deportivas rosas',500,{extras:['visor2']}),
+    item('glasses','gato','Gafas ojo de gato',60,{extras:['gato']}),item('glasses','corazon','Gafas de sol de corazón',150,{extras:['corazon']}),item('glasses','redondas','Redondas Casa Leyden',450,{extras:['redondas']}),item('glasses','visor','Visor Pararrayos lila',500,{extras:['visor2']}),
     item('neck','colgante','Colgante',200,{extras:['colgante']}),item('neck','perlas','Collar de perlas',220,{extras:['perlas']}),
     item('extra','aros','Aros grandes',80,{extras:['arosg']}),item('extra','cascos','Cascos lila',200,{extras:['cascos2']}),item('extra','aros-cascos','Aros grandes y cascos',320,{extras:['arosg','cascos2']}),
     item('extra','diamantes','Pendientes de diamante',0,{extras:['diamantes'],level:8}),
@@ -589,12 +591,12 @@
     item('face','chula','Chula',0,{set:{face:'chulo'}}),basic(item('face','seria','Seria',50,{set:{face:'serio'}})),item('face','feliz','Feliz',0,{set:{face:'feliz'}})
   ];
   const SHARED=[
-    // Skins completas (decisión 0112): un personaje entero que sustituye al muñeco (cuerpo, cabeza y cara) mientras se
+    // Skins completas (decisión 0112): un personaje propio, entero, que sustituye al muñeco (cuerpo, cabeza y cara) mientras se
     // lleva puesto; lo dibuja avatar-skins.js. Valen para los dos cuerpos. tones = colores de la silueta de reserva
     // (cabeza, cuerpo, piernas y pies).
     item('costume','','Ninguna'),
-    ...[['sulley','Sulley',2500,['#2bb6c9','#2bb6c9','#2bb6c9','#2bb6c9']],['stitch','Stitch',2500,['#4a8be0','#a9d6f6','#4a8be0','#4a8be0']],
-      ['spiderman','Spider-Man',3000,['#d8212c','#d8212c','#2557c9','#d8212c']],['ironman','Iron Man',3500,['#c2161f','#c2161f','#f2b632','#c2161f']]
+    ...[['sulley','Limaduro',2500,['#3f7fd6','#28324f','#28324f','#e5463f']],['stitch','Lucerna',2500,['#33295c','#ffd84a','#33295c','#ff7f5c']],
+      ['spiderman','Osciloco',3000,['#e9dfc6','#e9dfc6','#5b6472','#ff8430']],['ironman','Plasmarina',3500,['#a04bf0','#1b2149','#1b2149','#e0a93a']]
     ].map(([id,name,price,tones])=>item('costume',id,name,price,{set:{costume:id,tones}})),
     item('outfit','','Ninguno'),item('hat','','Nada'),item('glasses','','Nada'),item('neck','','Nada'),item('extra','','Nada'),
     ...[['negro','Negro'],['castano','Castaño'],['rubio','Rubio'],['pelirrojo','Pelirrojo'],['gris','Gris'],['azul','Azul',60],['rosa','Rosa',60],['verde','Verde',60],['violeta','Violeta',60],['platino','Platino',80],['naranja','Naranja',80],['turquesa','Turquesa',80]].map(([id,name,price])=>item('hairColor',id,name,price,{color:PALETTE.HAIR[id]})),
@@ -603,23 +605,8 @@
   ];
   // Las piezas de mujer llevan el prefijo «mj-» en el identificador, para que no choquen con las de hombre.
   const CATALOG=[...SHARED,...[...MEN,...morePieces(1)].map(entry=>({...entry,for:'hombre'})),...[...WOMEN,...morePieces(2)].map(entry=>({...entry,id:'mj-'+entry.id,for:'mujer'}))];
-  // Sin marcas ni personajes ajenos (App Store 5.2.1): mismo identificador, precio, rareza y color; cambian el nombre y el
-  // dibujo. Así no se rompen el armario guardado, los cofres, el Pase ni la fundición, que comparten claves con la web.
-  const PROPIAS={'vans-old':'Onda Skate','converse-chuck':'Onda Altas','adidas-samba':'Onda Goma','adidas-superstar':'Onda Plataforma','nb-574':'Onda Runner gris','nike-dunk':'Onda Panda','nike-airmax':'Onda Runner roja',martens:'Botas de cordones',timberland:'Botas de monte','jordan-1':'Onda Altas rojas','gucci-ace':'Onda Raya',
-    'mj-vans-old':'Onda Skate rosas','mj-converse-chuck':'Onda Altas blancas','mj-adidas-gazelle':'Onda Goma rosas','mj-adidas-superstar':'Onda Plataforma rosa','mj-nb-530':'Onda Runner blancas','mj-nike-dunk':'Onda Panda rosa','mj-nike-airmax':'Onda Runner lila','mj-martens':'Botas de cordones burdeos','mj-timberland':'Botas de monte rosas','mj-jordan-1':'Onda Altas azules','mj-gucci-ace':'Onda Raya crema',
-    'plus-rayo':'Sudadera del rayo','mj-plus-rayo':'Sudadera del rayo',aviador:'Gafas de aviador',visor:'Gafas deportivas','mj-redondas':'Gafas redondas doradas','mj-visor':'Gafas deportivas rosas'};
-  const PERSONAJES={sulley:'musgon',stitch:'burbujo',spiderman:'bigotes',ironman:'geodora'};
-  const MARCAS={'The North Face':'Cumbre','Under Armour':'Coraza',Balenciaga:'Voltaje',Suprimo:'Casi',Reebok:'Pista',Adidas:'Trazo',Jordan:'Salto',"Levi's":'Costura',Gucci:'Dinamo',Puma:'Brinco',Fila:'Franja',Nike:'Onda'};
-  if(globalThis.FaradayApp?.ios)for(const entry of CATALOG){
-    if(entry.slot==='costume'&&PERSONAJES[entry.id]){const own=CATALOG.find(one=>one.slot==='costume'&&one.id===PERSONAJES[entry.id]);entry.name=own.name;entry.set=own.set;entry.hidden=true;continue}
-    const set=entry.set&&{...entry.set};
-    if(set){
-      if(set.print?.[0]==='@')set.print=set.top==='baloncesto'?'':'@onda';
-      for(const key of ['hatBrand','bottomLogo','shoesLogo'])if(set[key])set[key]='onda';
-      entry.set=set;
-    }
-    entry.name=PROPIAS[entry.id]||entry.name.replace(new RegExp('\\b('+Object.keys(MARCAS).join('|')+')\\b'),name=>MARCAS[name]);
-  }
+  // La app de iPhone no vende la suscripción (decisión 0162): su sudadera se llama allí de otra manera.
+  if(globalThis.FaradayApp?.ios)for(const entry of CATALOG)if(entry.plus)entry.name='Sudadera del rayo';
   const DEFAULT={costume:'',outfit:'',top:'cam-blanca',bottom:'ancho-lavado',shoes:'skate-blanco',hat:'',hair:'puntas',hairColor:'negro',glasses:'',neck:'',extra:'',face:'chulo',skin:'miel'};
   const DEFAULTS={hombre:DEFAULT,mujer:{costume:'',outfit:'',top:'mj-top-blanco',bottom:'mj-ancho-lavado',shoes:'mj-skate-blanco',hat:'',hair:'mj-liso',hairColor:'castano',glasses:'',neck:'',extra:'',face:'mj-chula',skin:'miel'}};
   const bodyOf=look=>look&&look.body==='mujer'?'mujer':'hombre',defaults=body=>DEFAULTS[body]||DEFAULT;
@@ -660,7 +647,7 @@
   // Piezas de un hueco que puede llevar un cuerpo: las suyas y las compartidas.
   // Las ediciones y las piezas del pase que aún no han salido no se enseñan.
   const madridDay=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}),madridToday=()=>madridDay.format(new Date());
-  const pieces=(slot,body)=>{const today=madridToday();return CATALOG.filter(entry=>entry.slot===slot&&(!entry.for||entry.for===body)&&!entry.hidden&&!((entry.edition||PASES[entry.pase])?.from>today))};
+  const pieces=(slot,body)=>{const today=madridToday();return CATALOG.filter(entry=>entry.slot===slot&&(!entry.for||entry.for===body)&&!((entry.edition||PASES[entry.pase])?.from>today))};
   // La temporada de esa pieza del pase ya acabó: no se puede conseguir. La carta la enseña solo a quien la tiene (progress.js).
   const over=entry=>!!entry?.pase&&PASES[entry.pase].to<madridToday();
   // Un look siempre completo: las piezas desconocidas (de una versión anterior o más nueva) o del otro cuerpo pasan a las de

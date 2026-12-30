@@ -17,7 +17,7 @@
   // Denunciar y bloquear a quien sale con nombre en el Circuito (dist/moderacion.js).
   const safety=one=>one.id&&!one.blocked&&window.Moderation?Moderation.tools({kind:'circuito',id:one.id},one.name):'';
   // Escalones del Circuito: lo que se gana al llegar a cada número de amigos conectados (además del cofre por amigo).
-  const TIERS=[[1,'Camiseta Cable pelado'],[3,'Cofre Tormenta'],[5,'Bobina de Tesla'],[10,'Jaula de Faraday']],SOCKETS=10;
+  const TIERS=[[1,'Camiseta Cable pelado'],[3,'Cofre Tormenta'],[5,'Alta tensión'],[10,'Jaula de Faraday']],SOCKETS=10;
   let state=null,busy=false,seq=0;
 
   // ?de=CÓDIGO: se guarda hasta que el servidor lo apunte y se quita de la dirección (sin tocar ?liga= ni ?duelo=).
@@ -119,7 +119,7 @@ ${current}
 <li>Solo cuentan amigos <b>nuevos</b>: quien ya jugaba no puede entrar por tu enlace.</li>
 <li>Un amigo se conecta al jugar el reto del día, ese mismo día, en <b>3 días distintos</b> dentro de sus primeros 14, y tener cuenta (si la crea después, esos días le valen). El archivo no cuenta.</li>
 <li>Las ${state.rules.chests} primeras conexiones dan un <b>cofre Rayo</b> cada una; desde la 11.ª, 50\u00a0<span aria-hidden="true">≈</span><span class="sr-only"> faradios</span> (hasta 20 al mes).</li>
-<li>Escalones: camiseta exclusiva con 1 amigo, cofre Tormenta con 3, sudadera Bobina de Tesla con 5 y universitaria Jaula de Faraday con 10.</li>
+<li>Escalones: camiseta exclusiva con 1 amigo, cofre Tormenta con 3, sudadera Alta tensión con 5 y universitaria Jaula de Faraday con 10.</li>
 <li>Durante ${state.rules.current} días, cada día que jugáis los dos el reto, <b>+${state.rules.currentCharge} de batería</b> para cada uno. Cuentan los amigos con cuenta, hasta ${state.rules.currentFriends||5} al día.</li></ul></details>`;
   }
   async function share(){

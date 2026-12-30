@@ -118,9 +118,9 @@ export default kit=>{
     }},
     chancla:{lift:.02,barefoot:true,draw(c){
       suela(c,c.sole,.055);suela(c,c.material,.085,{k:.95,l:.305,t:-.265,y:.022});pie(c,.088);
-      // Pala ancha con dos franjas.
+      // Pala ancha con una sola franja en el centro.
       const arco=(m,w,z,x,line)=>add(c.shoe,new THREE.CylinderGeometry(x,x,w,24,1,false,-PI/2,PI),m,[0,.075,z],[1,1,.83],[PI/2,PI,0],line);
-      arco(c.material,.165,.105,.168,O);for(const z of [.069,.141])arco(c.accent,.036,z,.177,0);
+      arco(c.material,.165,.105,.168,O);arco(c.accent,.07,.105,.177,0);
     }},
     'chancla-flor':{lift:.02,barefoot:true,draw(c){
       suela(c,c.sole,.05);suela(c,c.material,.085,{k:.95,l:.305,t:-.265,y:.022});pie(c,.088,{unas:c.material});

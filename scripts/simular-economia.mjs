@@ -117,7 +117,8 @@ export function simulate({rules=HOY,profile=PERFILES.diario,days=180,seed=1,body
     // Quien quiere la edición ahorra para ella antes de gastar en lo demás.
     if(s.edition)return;
     if(profile.policy==='cofres'){
-      const prices={};for(const rarity of Chests.RARITIES){const left=[...missing.values()].filter(item=>item.rarity===rarity);prices[rarity]=left.length?left.reduce((sum,item)=>sum+item.price,0)/left.length:Chests.FALLBACK[rarity]*rules.fallback}
+      // Los personajes no cuentan para el precio medio: casi nunca salen (decisión 0165).
+      const prices={};for(const rarity of Chests.RARITIES){const left=[...missing.values()].filter(item=>item.rarity===rarity&&!Chests.CHARACTERS.includes(item.key));prices[rarity]=left.length?left.reduce((sum,item)=>sum+item.price,0)/left.length:Chests.FALLBACK[rarity]*rules.fallback}
       for(let bought=0;bought<rules.buyCap;bought++){
         const best=Chests.TYPES.filter(type=>Chests.CHESTS[type].price<=s.coins).map(type=>[Chests.value(type,prices)/Chests.CHESTS[type].price,type]).sort((a,b)=>b[0]-a[0])[0];
         // Solo compra si de media sale a cuenta.
