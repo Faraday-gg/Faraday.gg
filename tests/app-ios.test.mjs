@@ -13,6 +13,8 @@ import {fileURLToPath} from 'node:url';
 import {COMPARTIDOS,FUERA,PROPIOS,WEB,preparar,servidorDeLaApi,sinSoloWeb,transformarIndex,transformarJs} from '../scripts/ios/preparar-web.mjs';
 import {PERMITIDAS,cadenas,revisarArmario,revisarArchivo,revisarTextos,visibleDe} from '../scripts/ios/textos.mjs';
 import {crearTelefono,leerCookie,próxima} from '../scripts/ios/simulador/telefono.mjs';
+import {appleFalso,CORREO,OCULTO} from '../scripts/ios/simulador/apple.mjs';
+import {servirCuentas} from '../scripts/ios/simulador/cuentas.mjs';
 import {conDedo,conZonas} from '../scripts/ios/simulador.mjs';
 
 const raiz=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),dist=path.join(raiz,'dist'),carpeta=fs.mkdtempSync(path.join(os.tmpdir(),'faraday-ios-'));
@@ -45,6 +47,13 @@ try{
   for(const uno of PROPIOS)if(!COMPARTIDOS.includes(uno))assert.ok(!web.includes(uno),`La web no carga ${uno}`);
   assert.deepEqual(orden.filter(uno=>!PROPIOS.includes(uno)),guiones(web).filter(uno=>!FUERA.includes(uno)&&!PROPIOS.includes(uno)),'Los demás guiones, en el orden de la web');
   for(const uno of viajan.filter(uno=>/^legal\/.*\.html$/.test(uno)))assert.match(leer(uno),/href="\.\.\/app-ios\.css"/);
+
+  // De los botones de otras cuentas solo viaja el de Apple, y ya no es un enlace. Con el servidor apagado no se ve nada nuevo.
+  assert.deepEqual([...portada.matchAll(/data-provider="(\w+)"/g)].map(([,uno])=>uno),['apple']);assert.match(portada,/<button type="button" class="auth-provider auth-apple" id="auth-apple" data-provider="apple" hidden><svg[\s\S]*?<span>Continuar con Apple<\/span><\/button>/);
+  assert.match(portada,/id="auth-providers" hidden>/);assert.match(portada,/id="auth-apple-note" hidden>/);assert.match(portada,/id="auth-step-borrada" hidden>/);assert.doesNotMatch(portada,/\/api\/auth\//);
+  assert.match(web,/<a class="auth-provider auth-apple" id="auth-apple" data-provider="apple" href="\/api\/auth\/apple" hidden>/,'En la web sigue siendo un enlace');
+  assert.throws(()=>transformarIndex(web.replace('data-provider="google"','data-provider="otro"')),/preparar-web/);assert.throws(()=>transformarIndex(web.replace('<a class="auth-provider" id="auth-google"','<a class="auth-provider" data-provider="nuevo" href="#">Nuevo</a>\n<a class="auth-provider" id="auth-google"')),/nuevo/);
+  assert.throws(()=>transformarIndex(web.replace('<p class="auth-apple-note"','<a href="/api/auth/apple">x</a><p class="auth-apple-note"')),/api\/auth\/apple/);
 
   // ---------- Los programas ----------
   const vivos=viajan.filter(uno=>/\.js$/.test(uno)&&!uno.startsWith('vendor/')&&!PROPIOS.includes(uno));
@@ -101,7 +110,7 @@ try{
   // ---------- El adaptador, con un Capacitor de mentira ----------
   // responder(petición) hace de servidor: lo que devuelve es lo que da CapacitorHttp, o un Error si no hay red.
   // hay = lo que se ve en la página ({trozo de selector: elemento}). cambia() avisa de que algo se ha abierto o cerrado.
-  function abrir({guion=leer('app-ios.js'),responder=()=>({status:200,data:{}}),nativa=true,permiso='granted',almacén={},hay={},botones=[],letra={px:17}}={}){
+  function abrir({guion=leer('app-ios.js'),responder=()=>({status:200,data:{}}),nativa=true,permiso='granted',almacén={},hay={},botones=[],letra={px:17},entrar=null}={}){
     const estilo={};letra.puesto=estilo;
     let cambia=()=>{};const dichos=[],oyentes={},documento={},visitas=[],pedido=[],fuera=[],avisos=[],llamadas=[];
     const complemento=(nombre,métodos)=>({addListener(evento,hacer){(oyentes[nombre+'.'+evento]??=[]).push(hacer);return {remove(){}}},...Object.fromEntries(Object.entries(métodos).map(([uno,hacer])=>[uno,async opciones=>{llamadas.push([nombre+'.'+uno,opciones]);return hacer(opciones)}]))});
@@ -110,6 +119,7 @@ try{
       SplashScreen:complemento('SplashScreen',{hide(){}}),Filesystem:complemento('Filesystem',{writeFile:()=>({uri:'file:///x.png'})}),Share:complemento('Share',{share(uno){if(uno.text==='cerrar')throw Error('Share canceled');return {}}}),
       LocalNotifications:complemento('LocalNotifications',{checkPermissions:()=>({display:permiso}),requestPermissions:()=>({display:permiso}),getPending:()=>({notifications:avisos}),removeAllDeliveredNotifications(){},
         schedule({notifications}){avisos.splice(0,avisos.length,...notifications);return {notifications}},cancel({notifications}){for(const {id} of notifications){const i=avisos.findIndex(uno=>uno.id===id);if(i>=0)avisos.splice(i,1)}}})};
+    if(entrar)Plugins.AccesoApple=complemento('AccesoApple',{entrar});
     const lugar={href:'capacitor://localhost/',protocol:'capacitor:',host:'localhost',origin:'null',search:'',hash:'',replace(url){visitas.push(url)}};
     const página={Capacitor:nativa?{isNativePlatform:()=>true,Plugins}:undefined,location:lugar,navigator:{onLine:true},localStorage:{getItem:uno=>almacén[uno]??null,setItem(uno,valor){almacén[uno]=valor}},
       document:{documentElement:{classList:{add(){}},append(){},style:{getPropertyValue:uno=>estilo[uno]??'',setProperty(uno,valor){estilo[uno]=String(valor)}}},createElement:()=>({setAttribute(){},remove(){}}),addEventListener(evento,hacer){(documento[evento]??=[]).push(hacer)},dispatchEvent(evento){for(const uno of documento[evento.type]||[])uno(evento)},querySelector:uno=>Object.entries(hay).find(([trozo])=>uno.includes(trozo))?.[1]??null,querySelectorAll:uno=>uno==='[data-reintentar]'?botones:[],body:{}},showToast(uno){dichos.push(uno)},
@@ -128,7 +138,7 @@ try{
   // El contrato que miran las pantallas.
   const uno=abrir({responder:({url})=>url.endsWith('/api/mal')?{status:400,data:{error:'No puedes'}}:url.endsWith('/api/nada')?{status:204}:url.endsWith('/api/texto')?{status:200,data:'hola',headers:{'content-type':'text/plain'}}:url.endsWith('/api/roto')?{status:200,data:'The data couldn’t be read'}
     :url.endsWith('/api/auth/estado')?{status:200,data:{providers:{email:true,google:true}}}:{status:200,data:{url,foto:'assets/reto.jpg',escena:'assets/archivo-vivo/uno.jpg'}}});
-  assert.deepEqual({...uno.app,entrar:[...uno.app.entrar],vibrar:0,compartir:0,recordatorio:0,abrirWeb:0},{ios:true,web:WEB,anuncios:false,plus:false,salon:false,apuestas:false,voz:false,textoLibre:false,entrar:['email'],conectada:true,vibrar:0,compartir:0,recordatorio:0,abrirWeb:0});
+  assert.deepEqual({...uno.app,entrar:[...uno.app.entrar],vibrar:0,compartir:0,recordatorio:0,abrirWeb:0,apple:0},{ios:true,web:WEB,anuncios:false,plus:false,salon:false,apuestas:false,voz:false,textoLibre:false,entrar:['email'],conectada:true,vibrar:0,compartir:0,recordatorio:0,abrirWeb:0,apple:0});
   assert.throws(()=>{'use strict';uno.app.plus=true});
 
   // Todo lo que va a la API sale por el teléfono, con su cabecera; lo demás, como siempre.
@@ -140,6 +150,11 @@ try{
   const mal=await fetch('/api/mal');assert.equal(mal.ok,false);assert.equal(mal.status,400);assert.deepEqual(await mal.json(),{error:'No puedes'});
   assert.equal((await fetch('/api/nada')).status,204);assert.equal(await (await fetch('/api/texto')).text(),'hola');await assert.rejects((await fetch('/api/roto')).json(),SyntaxError);
   assert.deepEqual((await (await fetch('/api/auth/estado')).json()).providers,{email:true},'En la app solo se entra con el correo');
+  // Apple: hace falta que el servidor lo encienda (apple_app, que no es lo mismo que tenerlo en la web) y que esta app sepa hacerlo.
+  for(const [datos,entrar,sale] of [[{apple_app:true},()=>({}),['email','apple']],[{apple_app:true},null,['email']],[{},()=>({}),['email']]]){
+    const otra=abrir({entrar,responder:()=>({status:200,data:{providers:{email:true,google:true,apple:true},...datos}})}),{providers}=await (await otra.página.fetch('/api/auth/estado')).json();
+    assert.deepEqual(Object.keys(providers),sale);assert.deepEqual([...otra.app.entrar],sale);
+  }
   const cuántos=uno.pedido.length;await fetch('home.css');await fetch('https://otra.example/api/x');assert.deepEqual(uno.fuera,['home.css','https://otra.example/api/x']);assert.equal(uno.pedido.length,cuántos);
   const otra=abrir({guion:allí.join('\n')});await otra.página.fetch('/api/duelo');assert.equal(otra.pedido.at(-1).url,'http://localhost:4173/api/duelo');assert.equal(otra.app.web,WEB);
 
@@ -207,5 +222,29 @@ try{
     teléfono.conectar(false);assert.equal((await pedir({url:WEB+'/api/x'})).error.code,'NSURLErrorDomain');
     assert.deepEqual(teléfono.llamadas.map(una=>una.complemento+(una.error?' mal':'')),['CapacitorHttp','CapacitorHttp','CapacitorHttp mal','CapacitorHttp mal','Sistema','CapacitorHttp mal']);
   }finally{servidor.closeAllConnections();servidor.close()}
+
+  // «Iniciar sesión con Apple» de punta a punta: el adaptador, el teléfono de mentira y la API de verdad con Apple y Supabase falsos (--apple).
+  const registro=console.error,dichos=[];console.error=(...todo)=>dichos.push(todo.join(' ')); // Antes de crear la API, que se lo queda.
+  const apple=appleFalso(),api=await servirCuentas({raiz,datos:path.join(carpeta,'cuentas'),puerto:0,acceso:apple.acceso});
+  try{
+    const teléfono=crearTelefono({datos:path.join(carpeta,'con-apple'),web:WEB,destino:`http://127.0.0.1:${api.address().port}`,apple}),nativo=(complemento,metodo)=>async opciones=>{const {ok,error}=await teléfono.llamar({complemento,metodo,opciones:{...opciones,headers:{...opciones.headers}}});if(error)throw Object.assign(Error(error.message),{code:error.code});return ok};
+    const {página,app}=abrir({responder:nativo('CapacitorHttp','request'),entrar:nativo('AccesoApple','entrar')});
+    const pide=async(ruta,cuerpo={})=>{const dicho=await página.fetch('/api/auth/'+ruta,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cuerpo)});return {status:dicho.status,...await dicho.json()}};
+    const valor=async()=>(await pide('apple-inicio')).nonce,entra=({token,codigo})=>pide('apple-app',{token,code:codigo,player:'11111111-1111-4111-8111-111111111111'});
+    assert.deepEqual((await pide('estado')).providers,{email:true,apple:true});
+    const hoja=await app.apple(await valor());assert.equal(hoja.estado,'dentro');assert.equal((await entra(hoja)).account.email,CORREO);assert.ok(teléfono.cookies.some(({nombre})=>nombre==='faraday_sesion'));
+    assert.equal((await entra(hoja)).status,400,'El valor sirve una vez');
+    // Compartiendo el correo se llega a la cuenta que ya había con él; ocultándolo, a otra.
+    teléfono.ajustes.apple='oculto';assert.equal((await entra(await app.apple(await valor()))).account.email,OCULTO);
+    teléfono.ajustes.apple='no';assert.deepEqual({...await app.apple(await valor())},{estado:'cancelada'});
+    teléfono.ajustes.apple='error';await assert.rejects(app.apple(await valor()),{code:'APPLE_1000'});await assert.rejects(app.apple(''),{code:'DATOS'});
+    // Al borrar la cuenta se retira el permiso; si Apple no contesta, se borra igual y se avisa.
+    teléfono.ajustes.apple='si';for(const vale of [true,false]){
+      apple.revoca=vale;apple.revocadas.length=0;await entra(await app.apple(await valor()));const borrada=await pide('borrar',{confirm:'BORRAR'});
+      assert.equal(borrada.erased,true);assert.equal(borrada.apple,vale?undefined:true);assert.equal(apple.revocadas.length,vale?1:0);
+    }
+  }finally{console.error=registro;api.closeAllConnections();api.close()}
+  assert.ok(dichos.length&&dichos.every(uno=>!/codigo-|ficha-/.test(uno)),'En el registro no sale ningún código ni ninguna ficha');
+  const sinHoja=crearTelefono({datos:path.join(carpeta,'sin-apple'),web:WEB,destino:'http://127.0.0.1:1'});assert.equal((await sinHoja.llamar({complemento:'AccesoApple',metodo:'entrar',opciones:{nonce:'x'}})).error.code,'APPLE_1000','Sin --apple, el teléfono no tiene hoja');
 }finally{fs.rmSync(carpeta,{recursive:true,force:true})}
 console.log('app-ios: lo que viaja en la app, FARADAY_API, los textos, el adaptador y el simulador correctos');

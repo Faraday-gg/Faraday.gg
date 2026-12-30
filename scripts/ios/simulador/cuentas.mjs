@@ -12,9 +12,10 @@ import {fileStore} from '../../../lib/stores.mjs';
 export const CÓDIGO='000000';
 const TIPOS={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png','.woff2':'font/woff2'};
 // Los topes de tamaño son los de preview-server.mjs.
-const TOPES={'/api/progreso':65536,'/api/duelo':16384,'/api/lobby':4096,'/api/apple':65536};
+const TOPES={'/api/progreso':65536,'/api/duelo':16384,'/api/lobby':4096,'/api/apple':65536,'/api/auth/apple-app':8192};
 
-export function supabaseFalso(archivo){
+// conApple: tiene encendido el acceso con Apple. La identidad la da apple.mjs y aquí solo se mira su valor de un solo uso.
+export function supabaseFalso(archivo,conApple=false){
   let guardado={};try{guardado=JSON.parse(fs.readFileSync(archivo,'utf8'))}catch{}
   const usuarios=new Map(guardado.usuarios),fichas=new Map(guardado.fichas);
   const guardar=()=>{fs.mkdirSync(path.dirname(archivo),{recursive:true});fs.writeFileSync(archivo,JSON.stringify({usuarios:[...usuarios],fichas:[...fichas]},null,1))};
@@ -23,11 +24,15 @@ export function supabaseFalso(archivo){
   async function pedir(url,{method='GET',headers={},body}={}){
     const {pathname,searchParams}=new URL(url),ruta=pathname.replace('/auth/v1',''),dato=body?JSON.parse(body):{},ficha=String(headers.Authorization||'').slice(7);
     const decir=(status,cuerpo={})=>{if(method!=='GET')guardar();return new Response(JSON.stringify(cuerpo),{status})};
-    if(ruta==='/settings')return decir(200,{external:{email:true}});
+    if(ruta==='/settings')return decir(200,{external:{email:true,...(conApple&&{apple:true})}});
     if(ruta==='/otp'){if(!con(dato.email))crear(dato.email);return decir(200)}
     if(ruta==='/verify'){const uno=con(dato.email);return uno&&dato.token===CÓDIGO?decir(200,sesión(uno)):decir(401)}
     if(ruta==='/user'){const uno=usuarios.get(fichas.get(ficha));return uno?decir(200,uno):decir(401)}
     if(ruta==='/token'&&searchParams.get('grant_type')==='refresh_token'){const uno=usuarios.get(fichas.get(String(dato.refresh_token).slice(2)));return uno?decir(200,sesión(uno)):decir(401)}
+    if(conApple&&ruta==='/token'&&searchParams.get('grant_type')==='id_token'){
+      const {nonce,email}=JSON.parse(Buffer.from(dato.id_token.split('.')[1],'base64url'));if(nonce!==createHash('sha256').update(dato.nonce).digest('hex'))return decir(400,{error_code:'bad_jwt'});
+      const uno=con(email)||crear(email);uno.app_metadata.providers=[...new Set([...uno.app_metadata.providers||[],'apple'])];return decir(200,sesión(uno));
+    }
     if(ruta==='/logout'){fichas.delete(ficha);return decir(200)}
     if(ruta==='/rest/v1/rpc/player_taken')return decir(200,[...usuarios.values()].some(uno=>uno.id!==dato.p_except&&uno.app_metadata.jugador===String(dato.p_player).toLowerCase()));
     const id=/^\/admin\/users\/(.+)$/.exec(ruta)?.[1],suyo=id&&usuarios.get(decodeURIComponent(id));
@@ -40,10 +45,11 @@ export function supabaseFalso(archivo){
 }
 
 // apple: la compra de Apple de mentira del simulador (--plus). Sin ella, Plus está apagado, como en la app publicada.
-export async function servirCuentas({raiz,datos,puerto,servidor='127.0.0.1',díasReales=false,apple=null}){
-  const dist=path.join(raiz,'dist'),supabase=supabaseFalso(path.join(datos,'cuentas.json')),almacén=fileStore(path.join(datos,'respuestas.json'));
+// acceso: lo mismo para «Iniciar sesión con Apple» (--apple).
+export async function servirCuentas({raiz,datos,puerto,servidor='127.0.0.1',díasReales=false,apple=null,acceso=null}){
+  const dist=path.join(raiz,'dist'),supabase=supabaseFalso(path.join(datos,'cuentas.json'),!!acceso),almacén=fileStore(path.join(datos,'respuestas.json'));
   // playedDays: como quien lleva meses jugando, para no toparse con lo que pide días de juego. Con díasReales, los de verdad.
-  const api=createApi({store:almacén,apple,trendScope:'preview',playedDays:díasReales?null:async()=>200,auth:createAuth({url:'http://supabase.falso',key:'falsa',fetch:supabase.pedir})});
+  const api=createApi({store:almacén,apple,trendScope:'preview',playedDays:díasReales?null:async()=>200,auth:createAuth({url:'http://supabase.falso',key:'falsa',fetch:supabase.pedir,apple:acceso})});
   // Nivel 12 y 9.000 faradios para la cuenta de esa cookie, sin esperar a los topes diarios: para probar tienda, mercado y cofres.
   async function rico(galletas){
     const jugador=supabase.jugadorDe(/faraday_sesion=([^;]+)/.exec(galletas||'')?.[1]);if(!jugador)return [401,{error:'Entra antes con tu cuenta'}];

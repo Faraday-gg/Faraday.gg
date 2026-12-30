@@ -74,8 +74,12 @@ export function transformarIndex(html){
   html=quitar(html,/ *<a href="https:\/\/github\.com\/[^>]*>(?:(?!<\/a>)[\s\S])*<\/a>\n/g,'index.html');
   html=quitar(html,/ *<a [^>]*data-privacy-choices[^>]*>[^<]*<\/a>\n/g,'index.html');
   html=cambiar(html,'Se guarda en este navegador.','Se guarda en este iPhone.','index.html');
-  // Se entra solo con el correo: los botones de otras cuentas no viajan (auth.js solo esconde los que encuentra).
-  html=quitar(html,/(<div class="auth-providers"[^>]*>)[\s\S]*?(<\/div>)/g,'index.html','<div class="auth-providers" id="auth-providers" hidden></div>');
+  // Se entra con el correo o con Apple. Los botones de otras cuentas no viajan, y el de Apple deja de ser un enlace a la web: abre
+  // la hoja del iPhone. Va escondido hasta que el servidor lo enciende (app-ios.js y auth.js).
+  for(const uno of ['google','discord','twitch'])html=quitar(html,new RegExp(` *<a class="auth-provider"[^>]* data-provider="${uno}"[^>]*>(?:(?!</a>)[\\s\\S])*</a>\\n`,'g'),'index.html');
+  const apple=/<a (class="auth-provider auth-apple" id="auth-apple" data-provider="apple") href="\/api\/auth\/apple" hidden>((?:(?!<\/a>)[\s\S])*)<\/a>/.exec(html);if(!apple)parar('index.html: no encuentro el botón de Apple');
+  html=cambiar(html,apple[0],`<button type="button" ${apple[1]} hidden>${apple[2]}</button>`,'index.html');
+  const otra=/data-provider="(?!apple")[^"]*"/.exec(html);if(otra)parar(`index.html: queda un botón con «${otra[0]}», que en la app no existe`);
   // Que no quede ninguna otra puerta a lo que no viaja (un botón nuevo en el menú, por ejemplo).
   const puerta=/data-open-(?:casino|plus)|id="casino|github\.com|\/api\/auth\/(?:google|apple|discord|twitch)/.exec(html);if(puerta)parar(`index.html: queda «${puerta[0]}», que en la app no existe. Márcalo con data-solo-web`);
   // app-ios.js va el primero, antes que cualquier otro script, y sin «defer»: envuelve fetch antes de que nadie lo use.

@@ -9,6 +9,7 @@
   const say=(text='',calm=false)=>{message.textContent=text;message.classList.toggle('is-calm',calm)};
   // El código pedido hace poco: si se cierra el diálogo, o iOS cierra la app mientras se mira el correo, «Entrar» vuelve a la
   // pantalla del código. Se guardan el correo, la hora y cuántas cifras tiene, nunca el código; al entrar o salir se borra.
+  const NO_APPLE='No se ha podido entrar con Apple. Prueba con tu correo.';
   const SENT='faraday:codigo-pedido',SENT_MS=15*60_000;
   const forget=()=>{try{localStorage.removeItem(SENT)}catch{}};
   function waiting(){
@@ -16,7 +17,7 @@
     forget();return null;
   }
   // El diálogo se llama como el título que se ve: cada paso tiene el suyo.
-  const TITLES={start:'auth-title',code:'auth-code-title',account:'auth-account-title',borrar:'auth-erase-title'};
+  const TITLES={start:'auth-title',code:'auth-code-title',account:'auth-account-title',borrar:'auth-erase-title',borrada:'auth-erased-title'};
   // Sesión caducada (la avisa progress.js): aunque aún se recuerde la cuenta, se enseña como sin entrar y se pide entrar.
   const lost=()=>!!window.Progress?.expired?.(),lead=dialog.querySelector('#auth-step-start .auth-lead'),usual=lead?.textContent;
   function step(name){for(const id in TITLES)$id('auth-step-'+id).hidden=id!==name;dialog.setAttribute('aria-labelledby',TITLES[name]);say()}
@@ -50,6 +51,7 @@
     const p=await loadProviders();
     let any=false;
     document.querySelectorAll('.auth-provider').forEach(link=>{link.hidden=!p[link.dataset.provider]||window.FaradayApp?.entrar?.includes(link.dataset.provider)===false;any||=!link.hidden});
+    $id('auth-apple-note').hidden=$id('auth-apple').hidden;
     $id('auth-providers').hidden=!any;$id('auth-or').hidden=!any;
     if(p.off){say('El inicio de sesión aún no está disponible en este servidor.');$id('auth-email-form').querySelector('button').disabled=true}
     else $id('auth-email').focus();
@@ -67,6 +69,26 @@
       codeStep(sent);if(again)say('Te hemos enviado otro código. El anterior ya no vale.',true);
     }catch{say('Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.')}finally{busy=false}
   }
+  async function entered(data){
+    forget();await syncPlayer();account=currentAccount||data.account;render();dialog.close();
+    showToast('Sesión iniciada.'); // Lo que se ha guardado o recuperado lo dice progress.js.
+  }
+  // Solo en la app: allí el botón de Apple no es un enlace y abre la hoja del iPhone (app-ios.js). El valor de apple-inicio sirve
+  // una vez: cada intento pide otro. Cerrar la hoja no es un error.
+  async function withApple(){
+    if(busy)return;busy=true;say('Abriendo Apple…',true);
+    try{
+      let r=await post('apple-inicio'),data=await r.json().catch(()=>({}));
+      if(!r.ok){say(data.error||NO_APPLE);return}
+      const sheet=await window.FaradayApp.apple(data.nonce).catch(()=>null);
+      if(!sheet){say(NO_APPLE);return}
+      if(sheet.estado!=='dentro'){say();return}
+      say('Comprobando…',true);
+      r=await post('apple-app',{token:sheet.token,code:sheet.codigo,player:playerId()});data=await r.json().catch(()=>({}));
+      if(!r.ok){say(data.error||NO_APPLE);return}
+      await entered(data);
+    }catch{say('Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.')}finally{busy=false}
+  }
   async function verify(){
     if(busy)return;const input=$id('auth-code'),code=input.value.replace(/\D/g,'');
     if(code.length<digits){say(`El código tiene ${digits===6?'al menos 6':digits} cifras.`);input.focus();return}
@@ -78,8 +100,7 @@
         if(input.value!==code){say();return}
         say(data.error||'El código no es correcto.');input.select();return;
       }
-      forget();await syncPlayer();account=currentAccount||data.account;render();dialog.close();
-      showToast('Sesión iniciada.'); // Lo que se ha guardado o recuperado lo dice progress.js.
+      await entered(data);
     }catch{say('Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.')}finally{busy=false}
   }
   async function logout(){
@@ -123,7 +144,7 @@
       if(!r.ok){say(data.error||'No se ha podido borrar.');now.disabled=false;return}
       // Fuera también el recordatorio de la app y lo que guarda el navegador (wipeDevice, community.js).
       await Promise.race([Promise.resolve(window.FaradayApp?.recordatorio?.quitar?.()).catch(()=>{}),new Promise(done=>setTimeout(done,1500))]);
-      wipeDevice(data.player);
+      wipeDevice(data.player,data.apple?'apple':'ok'); // apple = queda retirar el permiso a mano: se explica al volver a cargar.
     }catch{say('Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.');now.disabled=false}finally{busy=false}
   }
   document.querySelectorAll('[data-auth-erase]').forEach(button=>button.addEventListener('click',askErase));
@@ -139,6 +160,8 @@
   $id('auth-back').addEventListener('click',()=>{forget();start()});
   $id('auth-resend').addEventListener('click',()=>{$id('auth-email').value=email;sendCode()});
   $id('auth-logout').addEventListener('click',logout);
+  if(window.FaradayApp)$id('auth-apple')?.addEventListener('click',withApple);
+  $id('auth-erased-ok').addEventListener('click',()=>dialog.close());
   document.addEventListener('faraday:cuenta',event=>{account=event.detail.account;if(account)forget();render()});
   // Vuelta desde Google, Apple, Discord o Twitch: /api/auth/callback redirige a /?sesion=ok o /?sesion=error.
   const params=new URLSearchParams(location.search),result=params.get('sesion');
@@ -149,7 +172,8 @@
   const erased=params.get('borrada');
   if(erased){
     params.delete('borrada');history.replaceState(null,'',location.pathname+(params.size?'?'+params:'')+location.hash);
-    playerReady.then(()=>showToast(erased==='otro'?'Esta cuenta se borró desde otro dispositivo. Puedes seguir jugando desde cero.':'Hemos borrado tus datos. Puedes seguir jugando desde cero.',5000));
+    if(erased==='apple')playerReady.then(()=>{step('borrada');if(!dialog.open)dialog.showModal();$id('auth-erased-ok').focus()});
+    else playerReady.then(()=>showToast(erased==='otro'?'Esta cuenta se borró desde otro dispositivo. Puedes seguir jugando desde cero.':'Hemos borrado tus datos. Puedes seguir jugando desde cero.',5000));
   }
   // El panel del personaje (progress.js) abre la cuenta y cierra la sesión desde su pestaña «Perfil».
   // erase = directo a «Borrar tu cuenta».
