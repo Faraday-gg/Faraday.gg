@@ -74,7 +74,7 @@
 }
 .ascension-hud{
   grid-column:1;grid-row:1;align-self:start;
-  display:flex;align-items:center;justify-content:space-between;gap:10px 18px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;
   pointer-events:none;
 }
 .ascension-expedition{
@@ -115,7 +115,7 @@
 .ascension-dialog[data-phase=finished] .ascension-play{align-self:start}
 .ascension-dialog[data-phase=loading] .ascension-roundline{visibility:hidden}
 /* Progreso: un cuadrado por pregunta, del color del nivel conseguido (--tier, de ascension-final.css). */
-.ascension-roundline{display:grid;justify-items:end;gap:5px;min-width:0;padding:6px 9px 7px;border:1px solid #e2eaff38;border-radius:10px;background:#101a2bc7}
+.ascension-roundline{display:grid;justify-items:end;gap:5px;min-width:0;margin-left:auto;padding:6px 9px 7px;border:1px solid #e2eaff38;border-radius:10px;background:#101a2bc7}
 .ascension-mode-line{
   display:flex;gap:8px;
   margin:0;color:var(--as-soft);
@@ -196,6 +196,9 @@
 
 /* Leer y escribir. La pregunta, arriba y sola; el campo, abajo. */
 .ascension-ask{position:relative;flex:1;min-height:0}
+.ascension-dialog[data-stage=answer] .ascension-ask{display:flex;flex-direction:column}
+.ascension-dialog[data-stage=answer] .ascension-ask-top{display:flex;flex-direction:column;min-height:0;flex:1}
+.ascension-dialog[data-stage=answer] .ascension-ask-row{flex:1}
 .ascension-ask-top{position:relative;padding-top:clamp(8px,2.2vh,26px)}
 .ascension-card .ascension-question{
   margin:0;text-wrap:balance;
@@ -228,9 +231,10 @@
 .ascension-hint summary::-webkit-details-marker{display:none}
 .ascension-hint summary::before{content:'';border:5px solid transparent;border-left:7px solid currentColor;border-right:0;transition:transform .15s}
 .ascension-hint[open] summary::before{transform:rotate(90deg)}
-/* La explicación se abre encima de lo demás: nada cambia de sitio. */
+/* La explicación puede desplazarse en el hueco que deja el teclado sin tapar el campo. */
 .ascension-card .ascension-hint[open]>p{
   position:absolute;z-index:2;inset:46px 0 auto;
+  max-height:calc(100% - 46px);overflow:auto;overscroll-behavior:contain;
   padding:11px 13px;border:1px solid var(--as-line);border-radius:12px;
   background:#101b2cf5;color:var(--as-soft);font-size:14px;line-height:1.45;
 }
@@ -240,7 +244,8 @@
   opacity:0;pointer-events:none;transform:translateY(14px);
   transition:opacity .2s,transform .2s;
 }
-.ascension-dialog[data-stage=answer] .ascension-dock{opacity:1;pointer-events:auto;transform:none}
+.ascension-dialog[data-stage=answer] .ascension-dock{position:relative;flex:none;opacity:1;pointer-events:auto;transform:none}
+.ascension-dialog:has(.ascension-hint[open]) .ascension-flight__pilot{visibility:hidden}
 /* Hueco reservado del aviso: una línea. Si el texto es más largo, crece hacia arriba. */
 .ascension-alert-slot{position:relative;height:30px}
 .ascension-alert-slot .ascension-alert{
@@ -273,7 +278,7 @@
 .ascension-dialog[data-stage=fly] .ascension-result h3::after{content:'»'}
 .ascension-result .ascension-eyebrow{margin:0 0 5px;color:var(--tier,var(--as-accent));font:780 clamp(21px,6vw,28px)/1.05 var(--display,sans-serif);letter-spacing:.05em}
 .ascension-result[data-tier=miss] h3{color:var(--as-soft)}
-.ascension-result .ascension-corrected{margin:5px 0 0;color:var(--as-muted);font-size:12px;line-height:1.4}
+.ascension-result .ascension-corrected{margin:5px 0 0;color:var(--as-muted);font-size:12px;line-height:1.4;overflow-wrap:anywhere}
 .ascension-outcome{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:2px 12px;margin:10px 0 0}
 .ascension-outcome strong{
   color:var(--tier,var(--as-accent));font:750 clamp(26px,7.4vw,34px)/1 var(--num,var(--display,sans-serif));letter-spacing:-.04em;
@@ -310,7 +315,7 @@
 .ascension-chart-key::before{content:'';display:inline-block;vertical-align:middle;width:15px;border-top:2px solid #b2c9e8;margin-right:5px}
 
 @media(max-width:760px){
-  .ascension-dialog{--as-head:58px}
+  .ascension-dialog{--as-head:calc(58px + var(--sat,0px))}
   .ascension-header{padding:7px 14px}
   .ascension-header h2{font-size:18px}
   .ascension-body{display:flex;flex-direction:column;gap:8px;min-height:0;padding:0 12px max(18px,env(safe-area-inset-bottom))}
@@ -327,6 +332,7 @@
   .ascension-dialog:is([data-phase=question],[data-phase=result]) .ascension-body{padding:0 12px}
   .ascension-dialog:is([data-phase=question],[data-phase=result]) .ascension-play{max-width:none}
   .ascension-entry .ascension-input{font-size:18px}
+  .ascension-entry .ascension-input::placeholder{font-size:min(1em,4.6vw)}
   .ascension-chart-label,.ascension-chart-own{font-size:16px}
 }
 /* Con poca altura (teclado abierto) todo se aprieta para que quepan la pregunta, el avatar y el campo. */

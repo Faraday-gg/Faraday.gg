@@ -2,6 +2,13 @@
   "version": "2026-12-29-1",
   "date": "2026-12-27",
   "rarity": "editorial",
+  "protectedWords": [
+    "África","América","ártico","país","plaza","playa","camino","casa","cine","hospital","salón","campo","bosque","puerto","baño","tierra","lugar",
+    "arquitectura","ingeniería","economía","enfermería","carpintería","periodismo","psicología","geografía","medicina","pintura","arte",
+    "verde","negro","roja","color","óvalo","madera","seda","cielo","gotas","fuego","viento","calor","frío","cálido","mañana","sueño","amor","madre","hermano","familia",
+    "cantar","beber","comer","salir","estar","tener","mirar","correrá","saber","poder","jugar","adiós","hola","nada","nadie","nuevo","último","pequeño","cerca","raro",
+    "cosas","lista","juegos","nombre","sabor","letra","serie","película","clase","parte","cuesta","libre","chiste","caro","tonta","mala","malo","buena","abejorra","macaw"
+  ],
   "rarityNote": "Puntos y niveles editoriales de familiaridad estimada. «1 de un millón» identifica un hallazgo extremo con impulso adicional. La etiqueta no representa una frecuencia medida.",
   "attribution": "Contiene datos adaptados de Unicode CLDR 46 y 49.1 y de Unicode Emoji 18.0 (© Unicode, Inc.; Unicode-3.0), datos abiertos de Nobel Prize API (CC0), ciudades de GeoNames (CC BY 4.0), y listas de hechos de fuentes oficiales y enciclopédicas. Fuentes, criterios, hashes y licencias en research/ascension-fuentes.md.",
   "categories": [
@@ -33612,7 +33619,7 @@
         {"name":"Coca-Cola","aliases":["Coca Cola Light","Diet Coke","Coca Cola Zero","cocacola","coca","cola","refresco de cola","Coca-Colas","cocas","colas","refrescos de cola","coca light","coca zero","coca cola sin azúcar"],"points":10},
         {"name":"Cerveza","aliases":["birra","caña","chela","Cervezas","birras","cañas","chelas","cerveza rubia","cerveza tostada","cerveza artesanal","quinto","tercio","doble","zurito","litrona"],"points":10},
         {"name":"Vino","aliases":["vino tinto","tinto","Vinos","vinos tintos","tintos"],"points":10},
-        {"name":"Leche","aliases":["leche de vaca","Leches","leches de vaca","leche entera","leche desnatada","leche semidesnatada","leche con miel","vaso de leche"],"points":10},
+        {"name":"Leche","aliases":["leche de vaca","Leches","leches de vaca","leche entera","leche desnatada","leche semidesnatada","leche con miel","vaso de leche","leche en polvo","leches en polvo"],"points":10},
         {"name":"Café","aliases":["café solo","café negro","café americano","americano","Cafés","cafés solos","cafés negros","cafés americanos","americanos","café tinto","nescafé","café instantáneo","café soluble","café de puchero","café filtrado"],"points":10},
         {"name":"Zumo de naranja","aliases":["jugo de naranja","zumo","jugo","Zumos de naranja","jugos de naranja","zumos","jugos"],"points":10},
         {"name":"Té","aliases":["té negro","Tés","tés negros"],"points":10},
@@ -34109,7 +34116,7 @@
         {"name":"Café con mantequilla","aliases":["café bulletproof","Cafés con mantequilla","cafés bulletproof"],"points":85},
         {"name":"Zumo de pepinillos","aliases":["jugo de pepinillos","Zumos de pepinillos","jugos de pepinillos"],"points":100},
         {"name":"Agua de lluvia","aliases":["Aguas de lluvia"],"points":100},
-        {"name":"Leche de fórmula","aliases":["leche infantil","leche en polvo","Leches de fórmula","leches infantiles","leches en polvo"],"points":60},
+        {"name":"Leche de fórmula","aliases":["leche infantil","Leches de fórmula","leches infantiles"],"points":60},
         {"name":"Leche materna","aliases":["Leches maternas"],"points":100},
         {"name":"Gazpacho","aliases":["gazpacho de brik","Gazpachos","gazpachos de brik"],"points":60},
         {"name":"Kopi luwak","aliases":["café de civeta","Kopis luwak","cafés de civeta"],"points":100,"million":true},
@@ -39963,7 +39970,7 @@
       ],
       "answers": [
         {"name":"Televisor","aliases":["televisión","tele","TV","smart tv","Televisores","televisiones","teles"],"points":10},
-        {"name":"Nevera","aliases":["frigorífico","refrigerador","heladera","refri","Neveras","frigoríficos","refrigeradores","heladeras","refris","frigo","frigos"],"points":10},
+        {"name":"Nevera","aliases":["frigorífico","refrigerador","heladera","refri","Neveras","frigoríficos","refrigeradores","heladeras","refris","frigo","frigos","refrigeradora","refrigeradoras"],"points":10},
         {"name":"Lavadora","aliases":["lavarropas","Lavadoras"],"points":10},
         {"name":"Móvil","aliases":["teléfono móvil","celular","smartphone","iPhone","Móviles","teléfonos móviles","celulares","smartphones","iPhones","cel","samsung","teléfono móvil android","celes","teléfonos moviles androides"],"points":10},
         {"name":"Ordenador","aliases":["computadora","computador","PC","ordenador de sobremesa","Ordenadores","computadoras","computadores","ordenadores de sobremesa","compu","imac","ordenador de mesa","torre de ordenador","cpu","mac","mac mini","all in one","compus","ordenadores de mesa","torres de ordenador","cpus","mac minis","alles ines ones"],"points":10},
@@ -40882,6 +40889,10 @@
       "open": true,
       "sources": [
         {
+          "title": "Academia Peruana de la Lengua: fulbito",
+          "url": "https://diperu.apl.org.pe/buscar?entrada=3308"
+        },
+        {
           "title": "Consejo Superior de Deportes: Federaciones Deportivas Españolas",
           "url": "https://www.csd.gob.es/es/federaciones-y-asociaciones/federaciones-deportivas-espanolas"
         },
@@ -40966,6 +40977,7 @@
         {"name":"Salto con pértiga","aliases":["salto con garrocha","pértiga","Saltos con pértiga","saltos con garrocha","pértigas","garrocha","garrochas"],"points":30},
         {"name":"Lanzamiento de jabalina","aliases":["jabalina","Lanzamientos de jabalina","jabalinas"],"points":30},
         {"name":"Caminar","aliases":["andar","caminata","Caminares","andares","caminatas"],"points":30},
+        {"name":"Fulbito","aliases":[],"points":30},
         {"name":"Fútbol 7","aliases":["Fútboles 7","futbol siete","futboles sietes"],"points":60},
         {"name":"Fútbol femenino","aliases":["Fútboles femeninos"],"points":60},
         {"name":"Softbol","aliases":["sóftbol","softball","Softboles","softballes"],"points":60},
@@ -44789,6 +44801,10 @@
       "open": true,
       "sources": [
         {
+          "title": "Tennis Colombia",
+          "url": "https://www.tennis.com.co/"
+        },
+        {
           "title": "Wikipedia: Inditex",
           "url": "https://es.wikipedia.org/wiki/Inditex"
         },
@@ -44798,6 +44814,7 @@
         }
       ],
       "answers": [
+        {"name":"Tennis","aliases":[],"points":60},
         {"name":"Nike","aliases":["Nike SB"],"points":10},
         {"name":"Adidas","aliases":["Adidas Originals"],"points":10},
         {"name":"Zara","aliases":[],"points":10},
@@ -54779,7 +54796,7 @@
         {"name":"Abrigo","aliases":["sobretodo","tapado","Abrigos","sobretodos","tapados"],"points":10},
         {"name":"Jersey","aliases":["suéter","pulóver","buzo de lana","chomba","suéteres","pulóveres","buzos de lana","chombas","sweater","chaleca","sweateres","chalecas"],"points":10},
         {"name":"Gorra","aliases":["cachucha","jockey","gorra de béisbol","Gorras","cachuchas","gorras de béisbol"],"points":10},
-        {"name":"Zapatilla","aliases":["zapatilla de deporte","tenis","championes","deportiva","zapatilla deportiva","Zapatillas","zapatillas de deporte","deportivas","zapatillas deportivas","sneakers","bambas","converse","vans","adidas","zapatilla de tenis","converses","zapatillas de tenis"],"points":10},
+        {"name":"Zapatilla","aliases":["zapatilla de deporte","tenis","championes","deportiva","zapatilla deportiva","Zapatillas","zapatillas de deporte","deportivas","zapatillas deportivas","sneakers","bambas","zapatilla de tenis","zapatillas de tenis"],"points":10},
         {"name":"Bufanda","aliases":["Bufandas","chalina","chalinas"],"points":10},
         {"name":"Calzoncillo","aliases":["calzoncillos","bóxer","slip","bóxeres","bóxers","slips"],"points":10},
         {"name":"Corbata","aliases":["Corbatas"],"points":15},
@@ -54799,7 +54816,7 @@
         {"name":"Pantalón corto","aliases":["short","bermudas","pantaloneta","shorts","Pantalones cortos","pantalonetas","bermuda"],"points":30},
         {"name":"Bota","aliases":["botas"],"points":30},
         {"name":"Sandalia","aliases":["sandalias"],"points":30},
-        {"name":"Chancla","aliases":["chanclas","chancleta","ojotas","hawaiana","chinela","chancletas","hawaianas","chinelas","cholas","flip flops","havaianas"],"points":30},
+        {"name":"Chancla","aliases":["chanclas","chancleta","ojotas","hawaiana","chinela","chancletas","hawaianas","chinelas","cholas","flip flops"],"points":30},
         {"name":"Zapatos de tacón","aliases":["tacones","tacón","zapatos de taco","tacos","zapatos de salón","botas de tacón"],"points":30},
         {"name":"Zapatilla de casa","aliases":["pantuflas","pantufla","zapatillas de casa"],"points":30},
         {"name":"Pendiente","aliases":["aretes","aros","zarcillo","arete","caravana","Pendientes","zarcillos","caravanas"],"points":30},
@@ -54882,7 +54899,7 @@
         {"name":"Bota de agua","aliases":["katiuskas","botas de agua","botas de lluvia"],"points":60},
         {"name":"Bota de montaña","aliases":["botas de montaña"],"points":60},
         {"name":"Bota vaquera","aliases":["botas vaqueras","botas camperas","bota tejana","botas tejanas"],"points":60},
-        {"name":"Zueco","aliases":["zuecos","crocs"],"points":60},
+        {"name":"Zueco","aliases":["zuecos"],"points":60},
         {"name":"Cuña","aliases":["cuñas"],"points":60},
         {"name":"Plataforma","aliases":["plataformas","zapatos de plataforma"],"points":60},
         {"name":"Zapato de charol","aliases":["merceditas","Zapatos de charol"],"points":60},
@@ -55097,7 +55114,7 @@
         {"name":"Sahariana","aliases":["Saharianas"],"points":85},
         {"name":"Trenca","aliases":["montgomery","Trencas"],"points":85},
         {"name":"Chaquetón marinero","aliases":["chaquetón","Chaquetones marineros","chaquetones"],"points":85},
-        {"name":"Barbour","aliases":["chaqueta encerada","Barboures","chaquetas enceradas"],"points":85},
+        {"name":"Chaqueta encerada","aliases":["chaquetas enceradas"],"points":85},
         {"name":"Abrigo de piel","aliases":["abrigo de visón","visón","Abrigos de piel","abrigos de visón","visones"],"points":85},
         {"name":"Abrigo de camello","aliases":["Abrigos de camello"],"points":85},
         {"name":"Cortavientos","aliases":["rompevientos"],"points":85},
@@ -55108,7 +55125,7 @@
         {"name":"Twinset","aliases":[],"points":85},
         {"name":"Salopette","aliases":["Salopettes"],"points":85},
         {"name":"Mono corto","aliases":["playsuit","romper","Monos cortos","romperes"],"points":85},
-        {"name":"Sujetador push-up","aliases":["wonderbra","Sujetadores push-up","wonderbras"],"points":85},
+        {"name":"Sujetador push-up","aliases":["Sujetadores push-up"],"points":85},
         {"name":"Bralette","aliases":["Bralettes"],"points":85},
         {"name":"Pezonera","aliases":["pezoneras"],"points":85},
         {"name":"Hombreras","aliases":[],"points":85},
@@ -55132,10 +55149,9 @@
         {"name":"Salones","aliases":[],"points":85},
         {"name":"Sandalias romanas","aliases":["sandalias de gladiador","gladiadoras"],"points":85},
         {"name":"Sandalias cangrejeras","aliases":["cangrejeras"],"points":85},
-        {"name":"Birkenstock","aliases":[],"points":85},
         {"name":"Botas mosqueteras","aliases":["botas altas"],"points":85},
         {"name":"Botas militares","aliases":["borceguíes","borceguí"],"points":85},
-        {"name":"Botas UGG","aliases":["ugg"],"points":85},
+        {"name":"Botas UGG","aliases":[],"points":85},
         {"name":"Botas Chelsea","aliases":["botas chelsea","Botas Chelseas"],"points":85},
         {"name":"Botas de après-ski","aliases":["descansos","descanso"],"points":85},
         {"name":"Botas de esquí","aliases":[],"points":85},
@@ -58227,7 +58243,9 @@
         {"name":"Nibbles","aliases":[],"points":100},
         {"name":"Gorillas","aliases":["Gorillas.bas"],"points":100},
         {"name":"Tamagotchi","aliases":[],"points":60},
-        {"name":"Parchís Star","aliases":["Parchís","Parchis","Ludo King"],"points":60},
+        {"name":"Parchís Star","aliases":[],"points":60},
+        {"name":"Parchís","aliases":[],"points":60},
+        {"name":"Ludo King","aliases":[],"points":60},
         {"name":"The Last of Us Parte II","aliases":["The Last of Us 2","The Last of Us Part II","The Last of Us dos"],"points":60},
         {"name":"Resident Evil 2","aliases":["Resident Evil dos"],"points":60},
         {"name":"Resident Evil 7","aliases":["Resident Evil siete"],"points":60},

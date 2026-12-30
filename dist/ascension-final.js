@@ -113,9 +113,11 @@
     return `<div class="ascension-card ascension-final">
       <section class="asf-first">
         <p class="ascension-eyebrow">${run.game?`Práctica ${run.game} completada`:`Tu Ascensión de hoy · ${shortDate(run.date)}`}</p>
-        <div class="asf-score" id="asf-score"><b>${fmt(run.score)}</b><small>de ${fmt(run.maxScore||700)}<br>puntos</small></div>
-        <h3 tabindex="-1" aria-describedby="asf-score asf-line">${own.name}</h3>
-        <p class="asf-line" id="asf-line">${own.line}</p>
+        <div class="asf-grade">
+          <div class="asf-score" id="asf-score"><b>${fmt(run.score)}</b><small>de ${fmt(run.maxScore||700)}<br>puntos</small></div>
+          <div class="asf-rank"><h3 tabindex="-1" aria-describedby="asf-score asf-line">${own.name}</h3>
+            <p class="asf-line" id="asf-line">${own.line}</p></div>
+        </div>
         ${part('standing',piece.standing,'div')}
         ${climbs(run)}
         <button class="game-primary asf-share" type="button" data-final="share">Compartir</button>
@@ -137,7 +139,7 @@
       rarer?`Entre ${fmt(data.answers.length)} respuestas, había ${rarer===1?'una más rara':`${fmt(rarer)} más raras`} que la tuya.`:`Entre ${fmt(data.answers.length)} respuestas, ninguna más rara que la tuya.`;
     const groups=Object.keys(TIERS).reverse().map(id=>[id,data.answers.filter(one=>tierId(one)===id).sort((a,b)=>a.name.localeCompare(b.name,'es'))]).filter(([,some])=>some.length);
     return listFrame({title:data.title||result.title},round,`${data.description?`<p class="asf-hint">${esc(data.description)}</p>`:''}<p class="asf-list-line">${line}</p>
-      ${data.answers.length>100?'<label class="asf-search"><span class="ascension-sr">Buscar en la lista</span><input type="search" class="ascension-input" placeholder="Buscar una respuesta" autocomplete="off" spellcheck="false" enterkeyhint="search"></label><p class="asf-hint asf-found" role="status"></p>':''}
+      ${data.answers.length>100?'<label class="asf-search"><span class="ascension-sr">Buscar en la lista</span><input type="search" class="ascension-input" placeholder="Buscar" autocomplete="off" spellcheck="false" enterkeyhint="search"></label><p class="asf-hint asf-found" role="status"></p>':''}
       ${groups.map(([id,some])=>`<section class="asf-group" data-tier="${id}"><h4>${pixel(id)}<span>${TIERS[id].name}</span><small>${points(TIERS[id].points)} · ${plural(some.length,'respuesta','respuestas')}</small></h4><ul>${some.map(one=>
         `<li${one===mine?' class="is-own"':''}>${esc(one.name)}${one===mine?'<span> · la tuya</span>':''}</li>`).join('')}</ul></section>`).join('')}
       ${data.sources?.length?`<footer><h4>Fuentes</h4><ul>${data.sources.map(source=>`<li><a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.title)}</a></li>`).join('')}</ul></footer>`:''}`);
@@ -147,7 +149,15 @@
     const put=html=>{sheet.innerHTML=html;sheet.scrollTop=0;sheet.querySelector('h3').focus({preventScroll:true})};
     sheet.dataset.round=round;
     if(!view.lists.has(round))put(listFrame(result,round,'<p class="asf-hint" role="status">Buscando todas las respuestas…</p>'));
-    if(!sheet.open)sheet.showModal();
+    if(!sheet.open){
+      sheet.showModal();
+      if(window.history?.state?.ascension==='game'){
+        history.pushState({ascension:'list'},'');
+        sheet.addEventListener('close',()=>{
+          if(sheet.closest('dialog.ascension-dialog[open]')&&history.state?.ascension==='list')history.back();
+        },{once:true});
+      }
+    }
     try{
       if(!view.lists.has(round))view.lists.set(round,await view.request('lista',{date:view.run.date,game:view.run.game,round}));
       if(sheet.open&&sheet.dataset.round===String(round))put(listMarkup(view.lists.get(round),result,round));

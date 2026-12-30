@@ -11,7 +11,7 @@ import {createApi,PLAYER_COOKIE} from '../lib/api.mjs';
 import {fileStore} from '../lib/stores.mjs';
 import {supabaseAscension} from '../lib/ascension-store.mjs';
 
-const fixture={version:'http-test',categories:Array.from({length:14},(_,index)=>({
+const fixture={version:'http-test',protectedWords:['respuesta comuna'],categories:Array.from({length:14},(_,index)=>({
   id:`prueba-http-${index}`,theme:`tema-${index%7}`,title:`Nombra una respuesta válida de prueba ${index}`,
   description:'Banco cerrado para las comprobaciones de HTTP.',sources:[{title:'Catálogo de prueba',url:'https://example.org/catalogo'}],
   answers:[{name:'Respuesta corriente',aliases:['respuesta común'],points:10},
@@ -208,9 +208,11 @@ try{
       const all=['2026-11-17','2026-11-18','2026-11-19'],offset=Number(query.get('offset'));return Response.json(all.slice(offset,offset+2).map(day=>({day})));
     }
     if(operation==='answers'){
-      assert.match(query.get('select'),/^player_hash,c0:state->results->0->>category,a0:state->results->0->>answer,.*a6:state->results->6->>answer$/);
+      assert.equal(query.get('select'),['player_hash',...Array.from({length:7},(_,i)=>[`c${i}:state->results->${i}->>category`,`a${i}:state->results->${i}->>answer`]).flat()].join(','));
+      assert.equal(query.get('order'),'player_hash');assert.equal(query.get('limit'),'2');
       assert.equal(query.get('edition'),`eq.${edition}`);assert.equal(query.get('day'),`eq.${day}`);assert.equal(query.get('game'),'eq.0');assert.equal(query.get('finished_at'),'not.is.null');
-      return Response.json(query.get('offset')==='0'?[{player_hash:player,c0:'frutas',a0:'Pera'}]:[]);
+      const rows=[{player_hash:player,c0:'frutas',a0:'Pera'},{player_hash:'b'},{player_hash:'c',c6:'aves',a6:'Águila'}];
+      const from=Number(query.get('offset'));return Response.json(rows.slice(from,from+2));
     }
     assert.equal(operation,'scores');assert.equal(query.get('select'),'score');assert.equal(query.get('edition'),`eq.${edition}`);assert.equal(query.get('day'),`eq.${day}`);
     assert.equal(query.get('game'),'eq.0');assert.equal(query.get('finished_at'),'not.is.null');assert.equal(query.get('order'),'player_hash');assert.equal(query.get('limit'),'2');
@@ -225,7 +227,8 @@ try{
   operation='scores';const before=calls.length;assert.deepEqual(await remote.scores('preview',day,edition),[10,30,60,85,100]);
   assert.deepEqual(calls.slice(before).map(entry=>entry.url.searchParams.get('offset')),['0','2','4'],'Pagina hasta completar la clasificación');
   operation='days';assert.deepEqual(await remote.days('preview',player),['2026-11-17','2026-11-18','2026-11-19']);
-  operation='answers';const [one]=await remote.answers('preview',day,edition);
+  operation='answers';const [one,,third]=await remote.answers('preview',day,edition);
+  assert.deepEqual(third.answers[6],{category:'aves',answer:'Águila'});
   assert.equal(one.player,player);assert.deepEqual(one.answers[0],{category:'frutas',answer:'Pera'});assert.equal(one.answers.length,7);assert.deepEqual(one.answers[6],{category:null,answer:null});
 }
 
@@ -280,7 +283,8 @@ try{
       addEventListener:(name,run)=>{events[id+':'+name]=run},setAttribute(){},after(){},append(){},focus(){},blur(){},scrollIntoView(){},showModal(){this.open=true},close(){this.open=false},
       querySelector(selector){if(id==='ascension-dialog')return node(selector);const html=node('ascension-content').innerHTML,mark=selector.match(/[a-z0-9-]+(?=(="?[a-z-]+"?)?\]?$)/i)[0];return html.includes(mark)?node(selector):null},
       querySelectorAll:()=>[]}).get(id);
-    const page={matchMedia:()=>({matches:true}),addEventListener:(name,run)=>{events['window:'+name]=run},setInterval:()=>0,clearInterval:nothing,setTimeout,clearTimeout,AbortController,URL,URLSearchParams,Intl,Event,
+    const page={matchMedia:()=>({matches:true}),addEventListener:(name,run)=>{events['window:'+name]=run},setInterval:run=>{events.tick=run;return 1},clearInterval:nothing,setTimeout,clearTimeout,AbortController,URL,URLSearchParams,Intl,Event,
+      performance:{now:()=>clock},
       location:{search:''},escapeHtml:String,playerReady:Promise.resolve(),afterPaint:()=>Promise.resolve(),Sound:{on:false},Progress:{look:()=>({}),reaction:()=>({}),tally:nothing},
       AscensionFlight:{mount:()=>({setState:nothing,setHeight:nothing,refreshLook:nothing,destroy:nothing})},
       document:{getElementById:node,querySelectorAll:()=>[node('abrir')],addEventListener:(name,run)=>{events['document:'+name]=run},dispatchEvent:nothing,activeElement:null,body:null},
@@ -336,6 +340,20 @@ try{
   await lose();net.mode='on';net.sent.length=0;await open('jugador-2');assert.equal(net.sent.length,0,'De otro jugador: no se envía');assert.equal(held(),null);
   app=await lose();vm.runInContext("anonymousPlayer='jugador-3'",app.page);app.events['document:faraday:cuenta']({detail:{account:null}});await wait();
   assert.equal(held(),null,'Al salir de la cuenta se borra');
+  await stop();await start('reloj');cookie='';net.mode='on';net.sent.length=0;
+  app=await open();await app.click('start');
+  await app.confirm('respuesta comuna');
+  const input=app.page.document.getElementById('ascension-answer');
+  assert.equal(input.value,'respuesta común','El servidor ofrece una propuesta');
+  vm.runInContext('Date.now=()=>clock()+3600000',app.page);app.events.tick();await wait();
+  assert.equal(net.sent.length,1,'Adelantar el móvil una hora no cierra la ronda');
+  clock+=48000;app.events.tick();await wait();
+  assert.equal(net.sent[1].final,true);assert.equal(net.sent[1].answer,'respuesta comuna','La sugerencia requiere confirmación');
+  assert.match(app.content.innerHTML,/No puntuó/);
+  await app.click('next');input.value='respuesta común';clock+=50000;
+  app.events['document:visibilitychange']();await wait();
+  assert.equal(net.sent.at(-1).answer,'respuesta común','Al volver del segundo plano se envía antes de consultar el estado');
+  assert.match(app.content.innerHTML,/No puntuó/,'El servidor conserva el texto, pero ya se agotó el margen');
   await stop();fs.rmSync(directory,{recursive:true,force:true});
 }
 

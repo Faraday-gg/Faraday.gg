@@ -23,7 +23,9 @@
   const READ=3000,MATE='faraday:ascension:acompanante';
   let run=null,scene=null,opener=null,token=0,controller=null,pending=false,ticker=0,offset=0,timeoutSent=false,flying=false;
   let replayKey='',syncAfterFlight=false,lastCue=0,warn=null; // warn: avisos hablados del reloj (round-timer.js)
-  let closedKey='',askedKey='',paintedKey='',landedAt=0,counter=0;
+  let askedKey='',paintedKey='',landedAt=0,counter=0,proposal=null;
+  // Solo el servidor fija la hora. Cambiar la hora del teléfono durante una pregunta no adelanta el envío.
+  const elapsed=()=>window.performance?.now?.()??Date.now(),serverNow=()=>elapsed()+offset;
   const audio=window.AscensionAudio;
   const refs=()=>({date:run.date,game:run.game,round:run.round});
   const viewKey=value=>value?`${value.date}:${value.game}:${value.round}:${value.phase}`:'';
@@ -56,9 +58,9 @@
     if(same?run.phase!=='question':!mine||!saved.key?.startsWith(run.date+':')||saved.key.startsWith(`${run.date}:${run.game}:`))drop();
   }
   const owed=()=>run?.phase==='question'?lostAnswer():''; // Ya puntuada, no queda nada por enviar: no se promete.
-  const cutNote=()=>'Se ha ido la corriente. '+(!owed()?'Revisa tu conexión e inténtalo de nuevo.':run.deadline-offset>Date.now()?'Tu respuesta se envía sola al volver, si queda tiempo.':'Se acabó el tiempo antes de poder enviar tu respuesta.');
+  const cutNote=()=>'Se ha ido la corriente. '+(!owed()?'Revisa tu conexión e inténtalo de nuevo.':run.deadline>serverNow()?'Tu respuesta se envía sola al volver, si queda tiempo.':'Se acabó el tiempo antes de poder enviar tu respuesta.');
   function resend(){
-    if(!dialog.open||pending||run?.phase!=='question'||run.deadline<=Date.now()+offset||!lostAnswer())return;
+    if(!dialog.open||pending||run?.phase!=='question'||run.deadline<=serverNow()||!lostAnswer())return;
     input.value=lostAnswer();
     submit(lostAnswer());
   }
@@ -79,12 +81,16 @@
     const box=selector=>dialog.querySelector(selector)?.getBoundingClientRect(),now=dialog.dataset.stage;
     let top=box('.ascension-hud')?.bottom??view.top,bottom=view.bottom,x=.5;
     if(now==='read'||now==='answer'){
-      top=box('.ascension-ask-top')?.bottom??top;
+      top=box(now==='answer'?'.ascension-skip':'.ascension-ask-top')?.bottom??top;
       if(now==='answer')bottom=dock.getBoundingClientRect().top;
     }else if(now==='fly'||now==='land')bottom=box('.ascension-ficha')?.top??bottom;
     else{
       const gap=box('.ascension-expedition');
-      if(gap?.height){top=Math.max(top,gap.top);bottom=Math.min(view.bottom,gap.bottom);x=(gap.left+gap.width/2-view.left)/view.width}
+      if(gap?.height){
+        const wardrobe=box('.ascension-wardrobe');
+        top=Math.max(top,gap.top);bottom=Math.min(view.bottom,wardrobe?.height?wardrobe.top-16:gap.bottom);
+        x=(gap.left+gap.width/2-view.left)/view.width;
+      }
     }
     const head=box('.ascension-hud')?.bottom??view.top;
     scene.frame({x,y:((top+bottom)/2-view.top)/view.height,room:bottom-top,top:(head-view.top)/view.height},instant);
@@ -115,7 +121,7 @@
       const data=await response.json();if(!response.ok)throw Object.assign(new Error(data.error||'No se pudo completar la acción.'),{status:response.status,data});return data;
     }finally{clearTimeout(timer);if(controller===activeController)controller=null}
   }
-  function adopt(data){run=data;recall();if(Array.isArray(data?.results))window.Progress?.tally?.('ascension',`${data.date}:${data.game}`,data.results.map(one=>one.height),data.rounds,data.results.map(one=>one.points===100));offset=data.now-Date.now();timeoutSent=false;paintTop()}
+  function adopt(data){run=data;recall();if(Array.isArray(data?.results))window.Progress?.tally?.('ascension',`${data.date}:${data.game}`,data.results.map(one=>one.height),data.rounds,data.results.map(one=>one.points===100));offset=data.now-elapsed();timeoutSent=false;paintTop()}
   // hold: la última respuesta aún está volando y su casilla no se pinta.
   function paintTop(hold=false){
     dialog.dataset.phase=run.phase;
@@ -129,8 +135,8 @@
   function button(label,action,primary=true,extra=''){return `<button class="game-${primary?'primary':'secondary'}" type="button" data-ascension="${action}" ${extra}>${label}</button>`}
   // El campo no se quita nunca de la página; fuera de la pregunta no se ve ni se alcanza con el tabulador.
   function dockOff(){
-    dock.setAttribute?.('aria-hidden','true');input.tabIndex=-1;send.disabled=true;clockSlot.innerHTML='';
     if(document.activeElement===input)input.blur();
+    dock.setAttribute?.('aria-hidden','true');input.tabIndex=-1;send.disabled=true;clockSlot.innerHTML='';
   }
   function render({animate=false}={}){
     if(run.phase!=='question')dockOff();
@@ -158,10 +164,10 @@
     content.querySelector('h3').focus({preventScroll:true});
   }
   function question(){
-    const now=Date.now()+offset;
+    const now=serverNow();
     lastCue=0;warn=window.RoundTimer?.avisos(run.seconds,Math.ceil((run.deadline-Math.max(now,run.opensAt||0))/1000));
     scene.setState('thinking',{height:run.height,round:run.round+1});
-    if(askedKey!==roundKey()){askedKey=roundKey();input.value=lostAnswer()}
+    if(askedKey!==roundKey()){askedKey=roundKey();proposal=null;input.value=lostAnswer()}
     content.innerHTML=`<section class="ascension-card ascension-ask">
       <div class="ascension-ask-top">
         <h3 class="ascension-question" id="ascension-question" tabindex="-1">${esc(run.current.title)}</h3>
@@ -180,7 +186,7 @@
   }
   function tick(){
     if(!run||run.phase!=='question'||!dialog.open)return;
-    const now=Date.now()+offset,wait=(run.opensAt||0)-now;
+    const now=serverNow(),wait=(run.opensAt||0)-now;
     if(wait>0){
       if(dialog.dataset.stage!=='read'){
         setStage('read');
@@ -204,13 +210,11 @@
     if(!pending&&lastCue!==seconds&&[5,3,2,1].includes(seconds)){lastCue=seconds;audio?.play('clock')}
     if(seconds===0&&!pending&&!timeoutSent)closeRound();
   }
-  // Al llegar a cero se envía lo que haya escrito, y el servidor cierra la ronda valga o no. Si aun así sigue abierta
-  // (un servidor anterior), a la segunda va vacío.
+  // Una sugerencia aún no confirmada no sustituye lo que escribió el jugador al llegar a cero.
   function closeRound(){
     timeoutSent=true;
-    const first=closedKey!==roundKey(),answer=first?input.value.trim():'';
-    closedKey=roundKey();
-    mutate('responder',first?{answer,final:true}:{answer});
+    const answer=proposal?.suggest===input.value?proposal.original:input.value.trim();
+    mutate('responder',{answer,final:true});
   }
   function flightSound(event,last,replay=false){
     if(event==='launch')audio?.launch();
@@ -247,7 +251,7 @@
     gild();setStage('land');paintTop();
     content.querySelector('h3')?.setAttribute?.('aria-describedby','ascension-outcome');
     if(!fresh)return;
-    landedAt=Date.now();
+    landedAt=elapsed();
     const total=content.querySelector('#ascension-points');
     if(total&&!reduced())countUp(total,last.points,last.bonusHeight?1100:700);
     if(replayed)return;
@@ -334,7 +338,7 @@
   function summary(){
     scene.setState('overview',{height:run.height,round:run.rounds,reaction:Progress.reaction('ascension',cue(run.score/run.rounds),{animate:false})});
     setStage('final');
-    if(window.AscensionFinal){window.AscensionFinal.render(content,run,{request,refresh:()=>{run=null;load()}});return}
+    if(window.AscensionFinal){window.AscensionFinal.render(content,run,{request,refresh:()=>{run=null;load()}});place(true);return}
     content.innerHTML=`<section class="ascension-card"><p class="ascension-eyebrow">${run.game?'Práctica completada':'Tu ascensión de hoy'}</p>
       <h3 tabindex="-1">${fmt(run.score)} de ${fmt(run.maxScore||700)} puntos</h3><p class="ascension-lead">${fmt(run.height)} metros.</p>
       <div data-continue-slot="ascension"></div><div data-plus-slot="ascension"></div></section>`;
@@ -375,7 +379,7 @@
     // Confirmada: queda apuntada antes de salir, por si la app se cierra con la petición en camino. Aceptada o rechazada, fuera.
     // La del cierre por tiempo no se apunta: o llega ahora o ya no hay ronda a la que mandarla.
     const sent=action==='responder'&&!extra.final&&extra.answer;
-    if(sent)keep(sent);
+    if(sent){proposal=null;keep(sent)}
     try{
       // Si la contestación de «siguiente» se perdió, al repetirlo la ronda ya es otra: es la que se quería, sin aviso.
       let data=await request(action,{...refs(),...extra}).catch(error=>{if(action==='siguiente'&&error.data?.code==='round'&&error.data.phase)return error.data;if(sent&&error.status)forget();throw error});
@@ -389,13 +393,15 @@
       if(action==='siguiente'&&run.phase==='finished')audio?.play('summary');
     }catch(error){
       if(stamp!==token)return;
-      // Sin tiempo se manda una respuesta vacía para cerrar la ronda: la que se confirmó antes sigue siendo la que no llegó.
-      if(error.data?.phase){const wasQuestion=run.phase==='question';adopt(error.data);if(!wasQuestion||run.phase!=='question')render()}
+      // Si otra pestaña avanzó, también hay que repintar cuando ambas están en fase de pregunta.
+      if(error.data?.phase){const same=run.phase==='question'&&viewKey(run)===viewKey(error.data);adopt(error.data);if(!same)render()}
       const unknown=action==='responder'&&run.phase==='question'&&error.status===422;
-      // Sin red al cerrar la ronda: al volver se intenta otra vez con lo escrito.
-      if(extra.final&&!error.status)closedKey='';
       // El servidor propone la que se parece: queda escrita para confirmarla con otro toque, o para seguir escribiendo.
-      if(unknown&&error.data?.code==='suggest'&&error.data.suggest){input.value=error.data.suggest;notice(error.message)}
+      if(unknown&&error.data?.code==='suggest'&&error.data.suggest){
+        if(input.value.trim()===extra.answer){
+          proposal={original:extra.answer,suggest:error.data.suggest};input.value=proposal.suggest;notice(error.message);
+        }
+      }
       else if(unknown&&!extra.final)reject(error.data?.code==='unknown'?'No la encuentro. Prueba otra.':error.message);
       else notice(error.status?error.message:error instanceof SyntaxError?'No hemos podido confirmar la respuesta. Reintenta o vuelve a cargar la partida.':cutNote(),!error.status);
       if(['date','edition'].includes(error.data?.code)){run=null;pending=false;load();return}
@@ -419,7 +425,7 @@
   // En un iPhone el teclado solo sale si el foco se pide dentro del toque: se pide ya, antes de que llegue la pregunta.
   function prime(){
     if(pending||flying)return;
-    input.value='';input.focus({preventScroll:true});
+    dock.removeAttribute?.('aria-hidden');input.value='';input.focus({preventScroll:true});
   }
 
   window.Continuations?.register('ascension',async offer=>{
@@ -440,6 +446,7 @@
     if(document.activeElement!==back)document.getElementById('home-menu-toggle').focus({preventScroll:true});
   }
   function open(){dialog.querySelector('[data-ascension=sound]').setAttribute('aria-pressed',String(Sound.on));const from=document.activeElement;opener=from===document.body?null:from;notice();if(typeof menuOpen==='function'&&menuOpen())toggleMenu(false);token++;run=null;pending=false;flying=false;paintedKey='';dialog.showModal();fit();load();
+    if(window.history&&!history.state?.ascension)history.pushState({ascension:'game'},'');
     // La escena tarda en construirse: se monta con el marco ya pintado. Si la partida llega antes, la monta render().
     const stamp=token;afterPaint().then(()=>{if(stamp===token&&dialog.open){mount();place(true)}});
   }
@@ -453,7 +460,7 @@
     if(action==='start'){prime();mutate('empezar')}else if(action==='pass'){forget();submit('')}else if(action==='refresh')load();
     else if(action==='next'){
       // El botón aparece donde quizá se acaba de tocar para saltar: un instante de margen para no pasar de pregunta sin querer.
-      if(Date.now()-landedAt<350)return;
+      if(landedAt&&elapsed()-landedAt<350)return;
       if(run?.phase==='result'&&run.results.length<run.rounds)prime();
       next();
     }
@@ -468,7 +475,7 @@
   // Tocar «Confirmar», «Pasar» o la ayuda no le quita el foco al campo: el teclado no baja y sube.
   dialog.addEventListener('mousedown',event=>{if(document.activeElement===input&&event.target.closest?.('.ascension-play :is(button,summary)'))event.preventDefault()});
   dialog.addEventListener('scroll',()=>dialog.classList.toggle('is-scrolled',dialog.scrollTop>4),{passive:true});
-  dialog.addEventListener('input',event=>{if(event.target===input)forget()}); // Si cambia la respuesta, ya no se manda sola.
+  dialog.addEventListener('input',event=>{if(event.target===input){proposal=null;forget()}}); // Si cambia la respuesta, ya no se manda sola.
   dialog.addEventListener('submit',event=>{
     if(event.target.id!=='ascension-form')return;
     event.preventDefault();
@@ -487,13 +494,29 @@
     dockOff();
     scene?.destroy();scene=null;
   }
-  dialog.addEventListener('close',()=>{clearScene();restoreFocus()});
+  // Atrás cierra primero la hoja de respuestas y después la partida, sin abandonar la portada.
+  window.addEventListener('popstate',()=>{
+    if(!dialog.open)return;
+    if(!history.state?.ascension)dialog.close();
+    else if(history.state.ascension==='game')content.querySelector('.asf-list[open]')?.close();
+  });
+  dialog.addEventListener('close',()=>{
+    clearScene();restoreFocus();
+    if(window.history?.state?.ascension)history.go(history.state.ascension==='list'?-2:-1);
+  });
   motion.addEventListener?.('change',flightControls);
   viewport?.addEventListener('resize',fit);viewport?.addEventListener('scroll',fit);
   window.addEventListener('resize',fit);
-  document.addEventListener('visibilitychange',()=>{if(dialog.open&&!document.hidden)load({silent:true})});
-  window.addEventListener('online',()=>{if(dialog.open)load({silent:true})});
-  document.addEventListener('faraday:red',({detail})=>{if(detail.conectada&&dialog.open)load({silent:true})}); // Lo mismo, en la app de iOS.
+  // Al volver del segundo plano, «estado» podría cerrar la ronda vencida sin el texto. Se envía primero,
+  // incluso si llegó tarde: el servidor decide si todavía puntúa.
+  function resume(){
+    if(!dialog.open||pending)return;
+    if(run?.phase==='question'&&serverNow()>=run.deadline)closeRound();
+    else load({silent:true});
+  }
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)resume()});
+  window.addEventListener('online',resume);
+  document.addEventListener('faraday:red',({detail})=>{if(detail.conectada)resume()});
   document.addEventListener('faraday:before-plan',event=>{
     if(!dialog.open)return;
     if(run?.phase!=='finished'||pending||flying){event.preventDefault();return}

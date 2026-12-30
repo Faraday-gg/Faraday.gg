@@ -132,6 +132,9 @@ function setup({store=fileAscension(),using=bank,at=noon,plus=true}={}){
   assert.deepEqual((await box.call('estado',{},'eva')).body.popular,{total:20,rounds:[19,0,0,0,0,0,0]});assert.equal(reads,2);
   store.answers=async()=>{throw Error('caída')};box.clock+=60000;
   const down=await box.call('estado',{},'eva');assert.equal(down.status,200);assert.equal(down.body.popular,null,'Si falla, el final se ve igual');
+  store.days=async()=>{throw Error('racha sin conexión')};
+  const noDays=await box.call('estado',{},'eva');
+  assert.equal(noDays.status,200);assert.equal(noDays.body.streak,null);assert.deepEqual(noDays.body.ranking,down.body.ranking);
 }
 
 // Lista completa de una categoría, solo al acabar.
@@ -140,11 +143,26 @@ function setup({store=fileAscension(),using=bank,at=noon,plus=true}={}){
   assert.equal((await box.call('lista',{round:0})).body.code,'daily');await box.call('estado');
   const closed=await box.call('lista',{round:0});assert.equal(closed.status,409);assert(!JSON.stringify(closed.body).includes('Pera'));
   const end=await box.play('ana'),list=await box.call('lista',{round:2});
+  assert.equal((await box.call('lista',{round:2,player:'ana'},'otra')).status,409);
   assert.deepEqual(Object.keys(list.body),['round','title','description','sources','answers']);assert.equal(list.body.round,2);assert.equal(list.body.title,end.results[2].title);
   assert.deepEqual(list.body.answers.map(one=>one.name),['Yangmei','Pitahaya','Rambután','Lichi','Kiwi','Mango','Pera']);
   assert.deepEqual(list.body.answers[0],{name:'Yangmei',points:100,million:true});assert.deepEqual(list.body.answers[6],{name:'Pera',points:10});
   assert.equal((await box.call('lista',{round:7})).status,400);assert.equal((await box.call('lista',{round:0,date:'2026-12-09'})).status,409);
   await box.call('practica');assert.equal((await box.call('lista',{round:0,game:1})).status,409,'La práctica sin acabar no enseña sus listas');
+}
+
+// La sugerencia no puntúa, ni aunque se acabe el tiempo. Tampoco incluye el objeto privado de la respuesta.
+{
+  const using={...bank,categories:bank.categories.map((c,i)=>({...c,answers:[...answers,{name:i?'Anguila':'Águila',points:85}]}))};
+  const box=setup({using}),open=await box.call('empezar',{round:0});
+  const answer=open.body.current.id==='cat-0'?'Anguila':'Águila';
+  const retry=await box.call('responder',{round:0,answer,doubt:true,suggest:true});
+  assert.equal(retry.status,422);assert.equal(retry.body.code,'suggest');assert.equal(typeof retry.body.suggest,'string');
+  assert.equal(retry.body.deadline,open.body.deadline);assert.deepEqual(retry.body.results,[]);
+  assert(!/"(?:tier|points|doubt|aliases|sources|ids)":/.test(JSON.stringify(retry.body)));
+  const final=await box.call('responder',{round:0,answer,final:true});
+  assert.equal(final.body.results[0].guess,answer);assert.equal(final.body.results[0].points,0);
+  assert.equal((await box.call('responder',{round:0,answer:retry.body.suggest})).body.score,0);
 }
 
 // Preguntas abiertas: con pocas todo sigue igual; con bastantes manda la rotación, por antigüedad.
@@ -199,5 +217,14 @@ function setup({store=fileAscension(),using=bank,at=noon,plus=true}={}){
   assert.equal(GAME_RULES.ascension.roundMs,45000);assert.equal(duel.score(item,'Mango'),750);assert.equal(duel.metres(item,'Mango'),150);
   const {marks,reveal}=duel.solved(item,['Mango',null]);assert.deepEqual(marks[0],{raw:15,tier:'seen',label:'Muy vista'});
   assert.deepEqual(reveal.examples.map(one=>one.raw),[10,30,60,85,100]);
+  const many=category('grande',{answers:[...answers,...Array.from({length:3500},(_,i)=>({name:'Nombre '+i,points:30}))]});
+  const large=createDuelGames({ascensionBank:{...bank,categories:[many,...bank.categories]}}).ascension,question=large.item(many.id);
+  assert.deepEqual(Object.keys(large.question(question)),['id','title','description','theme','count']);
+  assert.equal(large.accept(question,'nombre 3499').guess,'Nombre 3499');
+  const first=large.solved(question,[]).reveal.examples;
+  assert.equal(first.length,6);
+  const second=large.solved(question,first.slice(0,2).map(one=>one.name)).reveal.examples;
+  assert(!second.some(one=>first.slice(0,2).some(before=>before.name===one.name)),'Los ejemplos memorizados excluyen las respuestas del duelo actual');
+  assert.deepEqual(large.solved(question,[]).reveal.examples,first);
 }
 console.log('Ascensión v2 servidor: lectura, margen, cierre, filas ligeras y antiguas, banco cambiado, abiertas, racha, repetidas y listas: OK');

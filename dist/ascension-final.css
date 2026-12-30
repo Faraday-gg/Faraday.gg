@@ -14,24 +14,24 @@
 .ascension-final :is(ol,ul){list-style:none}
 .asf-pixel{display:block;flex:none}
 
-.asf-first{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px;align-items:center}
-.asf-first>*{grid-column:1/-1}
+.asf-grade{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px}
+.asf-rank{flex:1 1 120px}
 .asf-first .ascension-eyebrow{margin-bottom:10px}
-.asf-first>.asf-score{grid-column:1;grid-row:2/4;display:flex;align-items:flex-end;gap:7px}
+.asf-score{display:flex;align-items:flex-end;gap:7px}
 .asf-score b{font:750 clamp(54px,15.5vw,68px)/.82 var(--num,var(--display,sans-serif));letter-spacing:-.065em;font-variant-numeric:tabular-nums}
 .asf-score small{color:var(--as-muted);font-size:11px;line-height:1.25}
-.ascension-final .asf-first h3{grid-column:2;margin:0;color:var(--as-accent);font-size:clamp(20px,5.8vw,25px);line-height:1.08;text-wrap:balance}
-.ascension-final .asf-line{grid-column:2;margin-top:4px;color:var(--as-soft);font-size:13px;line-height:1.35;text-wrap:pretty}
+.ascension-final .asf-first h3{margin:0;color:var(--as-accent);font-size:clamp(20px,5.8vw,25px);line-height:1.08;text-wrap:balance}
+.ascension-final .asf-line{margin-top:4px;color:var(--as-soft);font-size:13px;line-height:1.35;text-wrap:pretty}
 
 .asf-part.is-standing{margin-top:14px}
 div.asf-standing strong{font-size:16px}
 div.asf-standing p{margin-top:2px;color:var(--as-muted);font-size:12px;line-height:1.4}
-.ascension-final .asf-standing summary{display:flex;align-items:center;gap:2px 10px;min-height:44px;padding:4px 0;list-style:none}
+.ascension-final .asf-standing summary{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;min-height:44px;padding:4px 18px 4px 0;list-style:none}
 .asf-standing summary::-webkit-details-marker{display:none}
-.asf-standing summary strong{font-size:17px;white-space:nowrap;color:var(--as-ink)}
+.asf-standing summary strong{font-size:17px;color:var(--as-ink)}
 .asf-standing summary span{margin-left:auto;color:var(--as-muted);font-size:12px;font-weight:600;text-align:right}
 .asf-standing summary::after,.asf-go{flex:none;width:16px;height:16px;fill:none;stroke:var(--as-muted);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.asf-standing summary::after{content:'';width:7px;height:7px;margin:-3px 3px 0 4px;border:solid var(--as-muted);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.asf-standing summary::after{content:'';position:absolute;right:0;width:7px;height:7px;margin:-3px 3px 0 4px;border:solid var(--as-muted);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .asf-standing[open] summary::after{margin-top:4px;transform:rotate(225deg)}
 .asf-standing .ascension-distribution{margin:4px 0 12px}
 .asf-standing .ascension-chart-note{margin-top:6px;color:var(--as-muted);font-size:11px;line-height:1.45}
@@ -77,7 +77,7 @@ div.asf-standing p{margin-top:2px;color:var(--as-muted);font-size:12px;line-heig
 .asf-what b::first-letter,.asf-group li::first-letter{text-transform:uppercase}
 .asf-answer[data-tier=miss] b{color:var(--as-muted);font-weight:600}
 .asf-what small{display:flex;flex-wrap:wrap;gap:0 8px;color:var(--as-muted);font-size:12px;line-height:1.35}
-.asf-what em{color:var(--tier);font-style:normal;font-weight:700}
+.asf-what em{color:var(--tier);font-style:normal;font-weight:700;overflow-wrap:anywhere}
 .asf-answer[data-tier=miss] em{color:var(--as-muted)}
 .asf-answer>strong{color:var(--tier);font:750 19px/1 var(--num,var(--display,sans-serif));font-variant-numeric:tabular-nums}
 .asf-go{margin-left:-6px}
@@ -88,7 +88,7 @@ div.asf-standing p{margin-top:2px;color:var(--as-muted);font-size:12px;line-heig
 .asf-streak small{margin-left:auto;color:var(--as-muted);font-size:12px}
 .asf-progress{height:8px;margin:6px 0 8px;border-radius:8px;overflow:hidden;background:#d4e6ff1f}
 .asf-progress i{display:block;height:100%;border-radius:8px;background:var(--as-accent)}
-.ascension-final .asf-crew{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0 9px}
+.ascension-final .asf-crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(4.6em,1fr));font-size:11px;gap:6px;margin:12px 0 9px}
 .asf-crew li{display:grid}
 .asf-crew button,.asf-crew .is-locked{
   display:grid;justify-items:center;align-content:start;gap:5px;width:100%;min-height:92px;padding:9px 2px 8px;
@@ -143,7 +143,7 @@ div.asf-standing p{margin-top:2px;color:var(--as-muted);font-size:12px;line-heig
 @media(max-width:340px){
   /* Altura y «Personalizar» en una línea: en dos, la altura tapaba al avatar. */
   .ascension-dialog:has(.ascension-final) .ascension-altitude span{display:none}
-  .asf-first{column-gap:10px}
+  .asf-grade{column-gap:10px}
   .asf-crew{gap:4px!important}
   .asf-crew b{font-size:11px;letter-spacing:-.02em}
   .asf-climbs{padding-inline:2px}

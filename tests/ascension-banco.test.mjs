@@ -200,6 +200,17 @@ console.log(`Ascensión banco: OK (${bank.categories.length} categorías, ${tota
 
 // Una palabra que ya existe en el banco no es una errata de otra, y lo que solo se parece se propone sin darlo por bueno.
 const words=ascensionWords(bank),aves=category('aves-con-emoji');
+for(const [id,values] of Object.entries({
+  profesiones:['arquitectura','psicología','ingeniería','periodismo','enfermería'],
+  'ciudades-mundo':['África','país'], 'cosas-redondas':['óvalo'], platos:['casa'],
+  'ropa-accesorios':['Adidas','Vans','Converse','Crocs','Birkenstock','Havaianas','Barbour','UGG','Wonderbra']
+}))for(const value of values)assert.equal(ascensionAnswer(category(id),value,words).answer,null,`${id}: «${value}» no debe puntuar`);
+accepted('deportes','fulbito','Fulbito');accepted('marcas-ropa','Tennis','Tennis');
+accepted('bebidas','leche en polvo','Leche');accepted('bebidas','leche infantil','Leche de fórmula');
+for(const name of ['Parchís','Parchís Star','Ludo King'])accepted('videojuegos',name,name);
+assert.equal(ascensionAnswer(category('cosas-enchufe'),'refrigeradora',words).answer.name,'Nevera');
+assert.equal(ascensionAnswer(category('cosas-enchufe'),'refrigeradora',words).corrected,undefined);
+assert.equal(ascensionAnswer(category('ciudades-mundo'),'África',words).suggest,'Arica');
 {
   // Cada lista se prueba con unas sesenta respuestas de todo el banco, distintas en cada una: con todas tarda más de un minuto.
   const pool=bank.categories.flatMap(one=>one.answers.map(answer=>answer.name)),salto=Math.ceil(pool.length/60);
