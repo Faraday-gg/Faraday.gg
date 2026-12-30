@@ -224,7 +224,7 @@ export async function comprobar({clave,web,fetch:request,fetchWeb=globalThis.fet
 }
 
 // Lee la clave sin enseñarla.
-function askHidden(question){
+export function askHidden(question){
   const {stdin,stdout}=process;if(!stdin.isTTY)throw new Aviso('Falta la clave. Ejecuta esto en una ventana de terminal o pon la clave en STRIPE_SECRET_KEY.');
   return new Promise((done,fail)=>{
     let value='';stdout.write(question);stdin.setRawMode(true);stdin.setEncoding('utf8');stdin.resume();
