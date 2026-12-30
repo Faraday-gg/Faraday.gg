@@ -536,14 +536,14 @@ Para denunciar y bloquear ([decisión 0153](decisiones/0153-denunciar-bloquear-y
 
 | Tabla | Clave | Qué guarda |
 | --- | --- | --- |
-| `reports` | `id`; única por `reporter_hash`, `kind` y `ref` | Quién denuncia a quién, qué (`kind`: `lobby`, `duelo`, `amigo`, `salon`, `apodo`, `liga` o `pregunta`; `ref` dice cuál), el motivo, una nota y una copia del apodo (`name`) y del texto (`body`) que hace el propio servidor. `account` marca las denuncias de jugadores con cuenta. `status` empieza en `abierta`. |
+| `reports` | `id`; única por `reporter_hash`, `kind` y `ref` | Quién denuncia a quién, qué (`kind`: `lobby`, `duelo`, `amigo`, `salon`, `apodo`, `liga` o `pregunta`; `ref` dice cuál), el motivo, una nota y una copia del apodo (`name`) y del texto (`body`) que hace el propio servidor. `account` marca las denuncias de jugadores con cuenta. `status` empieza en `abierta`. `resolved_by` (migración `20261231110000`) es la huella de la cuenta que la resolvió desde la página de denuncias: SHA-256 de `moderador:` y su identificador, distinta de la del jugador. Nula si se resolvió desde el editor SQL o antes de esa migración. |
 | `player_blocks` | `blocker`, `blocked` | A quién ha bloqueado cada jugador. `id` es lo único que ve el navegador, para poder desbloquear. |
 | `sanctions` | `player_hash` | Quién no puede escribir en ningún chat ni proponer preguntas, y hasta cuándo (`until`). |
 | `sanction_marks` | `mark` | Huella del correo de una cuenta que se borró estando sancionada, hasta que acaba la sanción (`until`). Es un HMAC con una clave derivada de `SUPABASE_SECRET_KEY`: ni el correo ni el jugador. |
 
 Al borrar la cuenta, `sanction_mark_keep` guarda la huella del correo y, si entraba con Apple, otra de su identificador (`apple:<sub>`); al crear otra con uno de los dos, `sanction_mark_apply` sanciona al jugador nuevo hasta la misma fecha. Las dos borran las caducadas. Como la huella no lleva al jugador, no hace falta en `account_erase`. Si se cambia `SUPABASE_SECRET_KEY`, las huellas guardadas dejan de valer.
 
-**Revisar las denuncias**, desde el editor SQL de Supabase:
+**Revisar las denuncias:** en la página privada `/api/denuncias` o, si no se puede, desde el editor SQL de Supabase:
 
 ```sql
 select id, created_at, kind, reason, name, body, note from public.reports where status = 'abierta' order by created_at;
@@ -598,9 +598,9 @@ El disparador `apple_purchases_apply` escribe `subscriptions` en la misma operac
 
 ## Funciones
 
-### `public.report_add(...)` y `public.report_resolve(p_report, p_action, p_days)`
+### `public.report_add(...)` y `public.report_resolve(p_report, p_action, p_days, p_by)`
 
-Migración `20261230100000_moderacion`. `report_add` apunta una denuncia en una sola transacción, con sus topes: 10 al día por jugador y 20 guardadas al día contra el mismo jugador (las de invitados y las de cuentas se cuentan aparte). `report_resolve` es para el responsable: resuelve una denuncia y las demás del mismo contenido. Solo las ejecuta `service_role`, además del dueño de la base de datos en el editor SQL.
+Migración `20261230100000_moderacion`. `report_add` apunta una denuncia en una sola transacción, con sus topes: 10 al día por jugador y 20 guardadas al día contra el mismo jugador (las de invitados y las de cuentas se cuentan aparte). `report_resolve` es para el responsable: resuelve una denuncia y las demás del mismo contenido. Desde la migración `20261231110000_denuncias_una_vez`, si ya estaba resuelta no toca nada y devuelve `{error:'resuelta', status, at, by}`, aunque lleguen dos a la vez; `p_by` es opcional. Solo las ejecuta `service_role`, además del dueño de la base de datos en el editor SQL.
 
 ### `public.account_erase(p_player, p_guest, p_fee_percent, p_dry)`
 
@@ -715,6 +715,7 @@ Las usa `lib/stores.mjs`. Se configuran en el proyecto `faraday-gg` de Vercel, e
 | `20261230120000` | [guardado_con_version](../supabase/migrations/20261230120000_guardado_con_version.sql) | Vuelve a crear `progress_save` (siete parámetros) para que no pise un progreso guardado con otra versión. No toca datos. | 2026-12-29, por Luis desde el editor SQL |
 | `20261230130000` | [avisos](../supabase/migrations/20261230130000_avisos.sql) | Crea `avisos_preferencias`, `avisos_aparatos`, `avisos_enviados` y `aviso_reservar`, vuelve a crear `account_erase` para que los borre y programa la tarea `enviar-avisos`. No borra nada al aplicarla. | 2026-12-30, por Luis desde el editor SQL |
 | `20261231100000` | [compras_de_apple](../supabase/migrations/20261231100000_compras_de_apple.sql) | Crea `apple_purchases` (las compras de la app de iPhone) y el disparador que las deja sin dueño al borrar la cuenta, con RLS y sin permisos públicos. No toca datos. | 2026-12-30, por Luis desde el editor SQL |
+| `20261231110000` | [denuncias_una_vez](../supabase/migrations/20261231110000_denuncias_una_vez.sql) | Añade `reports.resolved_by` y vuelve a crear `report_resolve` (cuatro parámetros, los dos últimos opcionales) para que una denuncia se resuelva una sola vez. Se puede repetir y no toca datos. | **Pendiente**: la pega Luis en el editor SQL. Hasta entonces la página funciona sin decir quién resolvió |
 
 ## Pendiente
 
