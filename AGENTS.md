@@ -152,6 +152,7 @@ Reglas para agentes:
   node tests/vitrina.test.mjs
   node tests/tarjetas.test.mjs
   node tests/moderacion.test.mjs
+  node tests/panel-denuncias.test.mjs
   node tests/nombres.test.mjs
   node tests/borrar-cuenta.test.mjs
   node tests/app-ios.test.mjs

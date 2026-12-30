@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Denuncias</title>
+<style nonce="__NONCE__">body{margin:20px;font:16px/1.5 sans-serif}</style>
+</head>
+<body>
+<h1>Denuncias</h1>
+<p id="estado">Cargando…</p>
+<script nonce="__NONCE__">
+fetch('/api/denuncias',{method:'POST',headers:{'Content-Type':'application/json'},body:'{"action":"lista"}'}).then(r=>r.json()).then(d=>{document.querySelector('#estado').textContent=d.total?'Pendientes: '+d.total:'No hay denuncias pendientes'}).catch(()=>{document.querySelector('#estado').textContent='No se ha podido cargar'});
+</script>
+</body>
+</html>
