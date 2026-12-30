@@ -135,6 +135,7 @@ Reglas para agentes:
   node tests/suscripcion.test.mjs
   node tests/ganadas.test.mjs
   node tests/stripe.test.mjs
+  node tests/stripe-preparar.test.mjs
   node tests/ordenes.test.mjs
   node tests/vitrina.test.mjs
   node tests/tarjetas.test.mjs
