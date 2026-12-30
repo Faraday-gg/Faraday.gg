@@ -1,0 +1,193 @@
+{
+  "id": "2027-03-12",
+  "name": "Viernes",
+  "theme": "Olimpia, Bogotá y Marte",
+  "questions": [
+    {
+      "id": "jornada-2027-03-12-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "deportes",
+      "ambito": "mundial",
+      "tag": "Olimpia no descansa",
+      "title": "Los Juegos Olímpicos antiguos se celebraron cada cuatro años, del 776 a. C. al 393 d. C. ¿Cuántas ediciones hubo?",
+      "detail": "Cuentan la primera y la última, sin saltarse ninguna. Ojo con el calendario: no existió el año cero. Las medallas tampoco: al ganador le daban una corona de olivo.",
+      "unit": "ediciones",
+      "answer": 293,
+      "math": "Del 776 a. C. al 393 d. C. pasan 1.168 años. Entre 4 son 292, más la primera: 293.",
+      "referenceExpression": "(776 + 393 − 1) ÷ 4 + 1",
+      "assumptions": "Son las fechas tradicionales. La del final se discute: hay historiadores que creen que los Juegos siguieron ya entrado el siglo V. Suponemos que se celebraron todas las ediciones.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Guinness World Records · Last original Olympics",
+          "url": "https://www.guinnessworldrecords.com/world-records/91115-last-original-olympics",
+          "fact": "Los Juegos originales, celebrados por primera vez hacia el 776 a. C., tuvieron su última edición en el 393 d. C."
+        },
+        {
+          "title": "EBSCO · Olympic Games in the Ancient World",
+          "url": "https://www.ebsco.com/research-starters/history/olympic-games-ancient-world",
+          "fact": "Se celebraban una vez cada cuatro años."
+        },
+        {
+          "title": "Greek Reporter · The Last Ever Ancient Olympic Games",
+          "url": "https://greekreporter.com/2024/08/04/last-ancient-olympic-games/",
+          "fact": "El 393 es la fecha más aceptada para el final, pero varios historiadores la discuten."
+        }
+      ],
+      "reasoning": {
+        "heading": "Más de once siglos compitiendo",
+        "steps": [
+          "Suma los años de antes y de después de Cristo: 776 más 393 son 1.169. Quita uno, porque no hubo año cero.",
+          "En 1.168 años caben 292 periodos de cuatro.",
+          "Falta sumar la edición que abrió la cuenta: 293. Y sin relevo de la antorcha, que es un invento del siglo XX."
+        ]
+      },
+      "calc": {
+        "intro": "Contamos los años y los repartimos de cuatro en cuatro.",
+        "rows": [
+          {
+            "label": "Años antes de Cristo",
+            "value": "776",
+            "source": 1
+          },
+          {
+            "label": "Años después de Cristo",
+            "value": "+ 393",
+            "source": 1
+          },
+          {
+            "label": "El año cero, que no existió",
+            "value": "− 1"
+          },
+          {
+            "label": "Años entre ediciones",
+            "value": "÷ 4",
+            "source": 2
+          },
+          {
+            "label": "La primera edición",
+            "value": "+ 1"
+          }
+        ],
+        "result": "Ediciones antiguas"
+      }
+    },
+    {
+      "id": "jornada-2027-03-12-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "lugares",
+      "ambito": "latam",
+      "tag": "Vecina de las estrellas",
+      "title": "Bogotá presume de estar «2.600 metros más cerca de las estrellas». ¿Cuántos nanosegundos antes que a la playa le llega su luz?",
+      "detail": "Un segundo tiene mil millones de nanosegundos. Piensa en una estrella que esté justo encima, y en una noche sin nubes, que en Bogotá ya es mucho pedir.",
+      "unit": "nanosegundos",
+      "answer": 8672.666475151955,
+      "math": "2.600 m ÷ 299.792.458 m/s = 8.673 nanosegundos.",
+      "referenceExpression": "2600 ÷ 299792458 × 1000000000",
+      "assumptions": "Usamos los 2.600 metros del lema, que es una cifra redonda: la altura cambia según el barrio. La playa está al nivel del mar. Tomamos la velocidad de la luz en el vacío; en el aire es casi igual.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Alcaldía de Bogotá · Concejo aprueba marca de ciudad para Bogotá",
+          "url": "https://bogota.gov.co/mi-ciudad/administracion-distrital/concejo-aprueba-marca-de-ciudad-para-bogota",
+          "fact": "La marca de la ciudad es «Bogotá, 2.600 metros más cerca de las estrellas»."
+        },
+        {
+          "title": "NIST · CODATA Value: speed of light in vacuum",
+          "url": "https://physics.nist.gov/cgi-bin/cuu/Value?c",
+          "fact": "La luz viaja en el vacío a 299.792.458 metros por segundo."
+        }
+      ],
+      "reasoning": {
+        "heading": "Una ventaja muy justa",
+        "steps": [
+          "La luz recorre unos 300.000 km por segundo. En un nanosegundo avanza solo 30 centímetros.",
+          "Mira cuántos tramos de 30 centímetros caben en 2.600 metros: casi 8.700.",
+          "Son 8.673 nanosegundos, menos de una cienmilésima de segundo. El lema es verdad, pero no da tiempo ni de pedir un deseo."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos la altura entre la velocidad de la luz.",
+        "rows": [
+          {
+            "label": "Altura del lema",
+            "value": "2.600 m",
+            "source": 1
+          },
+          {
+            "label": "Velocidad de la luz",
+            "value": "÷ 299.792.458 m/s",
+            "source": 2
+          },
+          {
+            "label": "Nanosegundos por segundo",
+            "value": "× 1.000.000.000"
+          }
+        ],
+        "result": "Nanosegundos de ventaja"
+      }
+    },
+    {
+      "id": "jornada-2027-03-12-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "espacio",
+      "ambito": "mundial",
+      "tag": "Un cañón de otro mundo",
+      "title": "¿Cuántos Grandes Cañones del Colorado, uno detrás de otro, igualarían el largo de Valles Marineris, el gran cañón de Marte?",
+      "detail": "Es la cicatriz que cruza el planeta en la foto, el mayor cañón del sistema solar. El de Arizona lo medimos siguiendo el río. El mirador de Marte aún no tiene tienda de recuerdos.",
+      "unit": "Grandes Cañones",
+      "answer": 8.67713004484305,
+      "math": "3.870 km ÷ 446 km = 8,7 Grandes Cañones.",
+      "referenceExpression": "3870 ÷ 446",
+      "assumptions": "El largo de Valles Marineris depende de dónde se ponga el final: otras páginas de la NASA y de la ESA dan de 3.000 a más de 4.000 km. El del Gran Cañón es por el curso del río Colorado.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "NASA · Mars: Facts",
+          "url": "https://science.nasa.gov/mars/facts/",
+          "fact": "Valles Marineris mide unos 3.870 km de largo y es el mayor cañón del sistema solar."
+        },
+        {
+          "title": "Servicio de Parques Nacionales de Estados Unidos · Grand Canyon, Frequently Asked Questions",
+          "url": "https://www.nps.gov/grca/faqs.htm",
+          "fact": "Siguiendo el río, el Gran Cañón mide 446 km."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-03-12-3.jpg",
+        "alt": "El planeta Marte visto desde el espacio, con el cañón Valles Marineris cruzándolo de lado a lado",
+        "credit": "NASA / USGS (see PIA04304 catalog page)",
+        "url": "https://commons.wikimedia.org/wiki/File:Mars_Valles_Marineris.jpeg",
+        "license": "Public domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Mars_Valles_Marineris.jpeg"
+      },
+      "reasoning": {
+        "heading": "Una grieta como un país",
+        "steps": [
+          "El cañón de Marte es tan largo que iría de California a Nueva York: casi 4.000 km.",
+          "El del Colorado ronda los 450 km siguiendo las curvas del río.",
+          "Caben 8,7, uno detrás de otro. Marte es más pequeño que la Tierra, pero con los cañones no se midió."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos un cañón entre el otro.",
+        "rows": [
+          {
+            "label": "Valles Marineris",
+            "value": "3.870 km",
+            "source": 1
+          },
+          {
+            "label": "Gran Cañón",
+            "value": "÷ 446 km",
+            "source": 2
+          }
+        ],
+        "result": "Grandes Cañones"
+      }
+    }
+  ]
+}

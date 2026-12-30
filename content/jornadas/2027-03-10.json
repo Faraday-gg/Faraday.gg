@@ -1,0 +1,180 @@
+{
+  "id": "2027-03-10",
+  "name": "Miércoles",
+  "theme": "Monedas, castillos y riñones",
+  "questions": [
+    {
+      "id": "jornada-2027-03-10-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "dinero",
+      "ambito": "espana",
+      "tag": "Una, dos, tres…",
+      "title": "¿Cuántos días tardarías en contar las monedas del tesoro de la fragata Mercedes, a una por segundo y sin dormir?",
+      "detail": "El barco español se hundió en 1804. Una empresa cazatesoros sacó sus monedas del mar y la justicia de Estados Unidos obligó a devolverlas. Si pierdes la cuenta, vuelves a empezar.",
+      "unit": "días",
+      "answer": 6.649918981481481,
+      "math": "574.553 monedas a una por segundo son 574.553 segundos. Entre 86.400 segundos al día: 6,6 días.",
+      "referenceExpression": "574553 ÷ 86400",
+      "assumptions": "Es el inventario hecho en España tras la devolución de 2012. Casi la mitad de las monedas siguen pegadas en bloques. Algunos medios hablan de unas 595.000, que serían 6,9 días.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Hoyesarte · El ARQUA albergará el tesoro de la «Mercedes»",
+          "url": "https://www.hoyesarte.com/sin-categoria/el-museo-arqua-de-cartagena-albergara-el-tesoro-de-la-fragata-no-sra-de-las-mercedes_102423/",
+          "fact": "El inventario contó 574.553 monedas: 212 de oro y el resto de plata."
+        },
+        {
+          "title": "elDiario.es · El tesoro de la Mercedes",
+          "url": "https://www.eldiario.es/cultura/tesoro-mercedes-sigue-restaurar-sumergido-cubos-plastico-2012_1_8212608.html",
+          "fact": "El barco fue hundido en 1804 por los ingleses y el total es de 574.553 monedas."
+        }
+      ],
+      "reasoning": {
+        "heading": "Una semana de monedas",
+        "steps": [
+          "Un día tiene 86.400 segundos: contarías 86.400 monedas.",
+          "El tesoro supera el medio millón. Con 600.000 serían unos 7 días.",
+          "Con las 574.553 del inventario salen 6,6. Una semana sin dormir, y casi todas son de plata."
+        ]
+      },
+      "calc": {
+        "intro": "Un segundo por moneda, repartidos en días.",
+        "rows": [
+          {
+            "label": "Monedas del tesoro",
+            "value": "574.553",
+            "source": 1
+          },
+          {
+            "label": "Segundos por moneda",
+            "value": "× 1",
+            "assumed": true
+          },
+          {
+            "label": "Segundos de un día",
+            "value": "÷ 86.400"
+          }
+        ],
+        "result": "Días contando"
+      }
+    },
+    {
+      "id": "jornada-2027-03-10-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "arquitectura",
+      "ambito": "mundial",
+      "tag": "Un rey muy tímido",
+      "title": "Luis II de Baviera construyó el castillo de Neuschwanstein para apartarse del mundo. ¿Cuántas personas lo visitan hoy al día?",
+      "detail": "Es la media de 2025, contando solo los días que abre: cierra cuatro al año. Siete semanas después de morir el rey, ya entraba el público. Menos mal que no lo vio.",
+      "unit": "personas",
+      "answer": 3009.506925207756,
+      "math": "1.086.432 visitas ÷ 361 días abiertos = 3.010 personas al día.",
+      "referenceExpression": "1086432 ÷ (365 − 4)",
+      "assumptions": "Son las visitas que contó en 2025 la administración de los palacios de Baviera. En verano van más y en invierno menos.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Administración bávara de palacios · Balance de visitantes de 2025",
+          "url": "https://www.schloesser.bayern.de/deutsch/presse/archiv26/allgemein/Bilanz11-02-2026.pdf",
+          "fact": "Neuschwanstein recibió 1.086.432 visitas en 2025."
+        },
+        {
+          "title": "Administración bávara de palacios · Opening hours",
+          "url": "https://www.neuschwanstein.de/englisch/tourist/opening.htm",
+          "fact": "Abre todos los días salvo el 1 de enero y el 24, 25 y 31 de diciembre."
+        },
+        {
+          "title": "Administración bávara de palacios · Neuschwanstein today",
+          "url": "https://www.neuschwanstein.de/englisch/palace/index.htm",
+          "fact": "El rey lo construyó para retirarse de la vida pública y se abrió siete semanas después de su muerte."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-03-10-2.jpg",
+        "alt": "El castillo de Neuschwanstein, blanco y con torres, sobre una colina con bosque y lagos al fondo",
+        "credit": "Thomas Wolf, www.foto-tw.de",
+        "url": "https://commons.wikimedia.org/wiki/File:Schloss_Neuschwanstein_2013.jpg",
+        "license": "CC BY-SA 3.0 de",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+      },
+      "reasoning": {
+        "heading": "Adiós, soledad",
+        "steps": [
+          "Es uno de los castillos más visitados de Europa: piensa en un millón de personas al año.",
+          "Un millón entre 365 días son unas 2.700 al día.",
+          "Con 1,09 millones y cuatro días de cierre salen 3.010. Para un rey que quería estar solo, es mucha visita."
+        ]
+      },
+      "calc": {
+        "intro": "Repartimos los visitantes entre los días que abre.",
+        "rows": [
+          {
+            "label": "Visitantes de 2025",
+            "value": "1.086.432",
+            "source": 1
+          },
+          {
+            "label": "Días abiertos",
+            "value": "÷ 361",
+            "source": 2
+          }
+        ],
+        "result": "Visitantes al día"
+      }
+    },
+    {
+      "id": "jornada-2027-03-10-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "cuerpo",
+      "ambito": "mundial",
+      "tag": "Turno de 24 horas",
+      "title": "¿Cuántas veces al día filtran tus riñones todo el plasma de tu cuerpo?",
+      "detail": "El plasma es la parte líquida de la sangre, sin los glóbulos: ahí se equivoca casi todo el mundo. Tienes unos 3 litros. Tus riñones trabajan sin vacaciones y nadie les da las gracias.",
+      "unit": "veces",
+      "answer": 60,
+      "math": "180 litros filtrados al día ÷ 3 litros de plasma = 60 veces.",
+      "referenceExpression": "180 ÷ 3",
+      "assumptions": "Valores típicos de una persona adulta y sana. Cambian con el tamaño, la edad y el sexo: el instituto de salud de Estados Unidos habla de unos 142 litros al día, que serían 47 veces.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Universidad de California en Berkeley · Processes of the Kidneys",
+          "url": "https://mcb.berkeley.edu/courses/mcb135e/kidneyprocess.html",
+          "fact": "Los riñones filtran unos 180 litros al día: los 3 litros de plasma pasan 60 veces."
+        },
+        {
+          "title": "NIDDK · Your Kidneys & How They Work",
+          "url": "https://niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work",
+          "fact": "Los riñones filtran unos 150 cuartos de galón al día y solo 1 o 2 acaban en orina."
+        }
+      ],
+      "reasoning": {
+        "heading": "El filtro que no se cambia",
+        "steps": [
+          "Entre los dos riñones filtran más o menos una taza cada dos minutos.",
+          "Son 7 u 8 litros por hora: en un día, unos 180.",
+          "Con 3 litros de plasma, el mismo líquido pasa 60 veces. Casi todo vuelve a la sangre; si no, vivirías en el baño."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos lo que filtran entre lo que hay.",
+        "rows": [
+          {
+            "label": "Filtrado en un día",
+            "value": "180 litros",
+            "source": 1
+          },
+          {
+            "label": "Plasma del cuerpo",
+            "value": "÷ 3 litros",
+            "source": 1
+          }
+        ],
+        "result": "Veces al día"
+      }
+    }
+  ]
+}

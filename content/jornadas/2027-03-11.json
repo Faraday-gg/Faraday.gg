@@ -1,0 +1,156 @@
+{
+  "id": "2027-03-11",
+  "name": "Jueves",
+  "theme": "Motores, volcanes y corbatas",
+  "questions": [
+    {
+      "id": "jornada-2027-03-11-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "transporte",
+      "ambito": "mundial",
+      "tag": "La primera escapada",
+      "title": "En 1888, Bertha Benz hizo el primer viaje largo en auto de la historia. ¿A cuántos km/h fue de media?",
+      "detail": "Se llevó a sus dos hijos y el invento de su marido, sin decírselo antes. Fueron unos 100 km por caminos de tierra, de Mannheim a Pforzheim. Cuentan las paradas, incluida la de comprar gasolina en una farmacia.",
+      "unit": "km/h",
+      "answer": 8.333333333333334,
+      "math": "100 km ÷ 12 horas = 8,3 km/h.",
+      "referenceExpression": "100 ÷ 12",
+      "assumptions": "Mercedes-Benz habla de «más de 100 km» y «más de doce horas»; usamos las cifras redondas. Otras fuentes dan 104 o 106 km, y la media apenas cambia. Contamos solo la ida, en agosto de 1888.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Mercedes-Benz Group · Bertha Benz",
+          "url": "https://group.mercedes-benz.com/unternehmen/tradition/gruender-wegbereiter/bertha-benz.html",
+          "fact": "El viaje de Mannheim a Pforzheim duró más de doce horas y pasó de los 100 km, casi todos sin pavimentar."
+        }
+      ],
+      "reasoning": {
+        "heading": "Más rápido que andando",
+        "steps": [
+          "Salieron temprano y llegaron al final del día: unas doce horas de viaje.",
+          "Son 100 km entre 12 horas. Andando a 5 km/h habrían tardado 20.",
+          "Sale una media de 8,3 km/h, como quien trota sin prisa. Y sin nadie detrás tocando la bocina, porque no había más autos."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos la distancia entre las horas de viaje.",
+        "rows": [
+          {
+            "label": "Distancia de la ida",
+            "value": "100 km",
+            "source": 1
+          },
+          {
+            "label": "Duración del viaje",
+            "value": "÷ 12 h",
+            "source": 1
+          }
+        ],
+        "result": "Velocidad media"
+      }
+    },
+    {
+      "id": "jornada-2027-03-11-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "naturaleza",
+      "ambito": "mundial",
+      "tag": "El sonido más lejano",
+      "title": "En 1883, la erupción del Krakatoa se oyó a 4.777 km, en la isla Rodrigues. ¿Cuántas horas tardó en llegar el sonido?",
+      "detail": "Fue una tragedia, con decenas de miles de víctimas en Indonesia. En esa isla del océano Índico, el jefe de policía anotó un ruido como de cañones lejanos. Supón que el aire está a 20 °C.",
+      "unit": "horas",
+      "answer": 3.8686426951733073,
+      "math": "4.777 km a 343 metros por segundo son 13.927 segundos: 3,9 horas.",
+      "referenceExpression": "4777000 ÷ 343 ÷ 3600",
+      "assumptions": "La distancia es la de la tabla del informe de la Royal Society de 1888: 2.968 millas. Otra página del mismo informe da 3.080. El viento y la temperatura del aire pueden cambiar el tiempo real.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Royal Society · The Eruption of Krakatoa (1888)",
+          "url": "https://archive.org/stream/eruptionofkrakat00roya/eruptionofkrakat00roya_djvu.txt",
+          "fact": "La tabla de lugares donde se oyó pone Rodrigues a 2.968 millas, unos 4.777 km. El jefe de policía lo comparó con cañones lejanos."
+        },
+        {
+          "title": "OpenStax · University Physics, Speed of Sound",
+          "url": "https://openstax.org/books/university-physics-volume-1/pages/17-2-speed-of-sound",
+          "fact": "A 20 °C, el sonido viaja por el aire a 343 metros por segundo."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un ruido con retraso",
+        "steps": [
+          "Con una tormenta, cada 3 segundos entre el relámpago y el trueno son cerca de un kilómetro.",
+          "A ese ritmo, el sonido recorre algo más de 1.200 km en una hora.",
+          "Hasta Rodrigues tardó unas 3,9 horas. Cuando allí lo oyeron, la explosión había ocurrido esa misma mañana, al otro lado del océano."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos la distancia entre la velocidad del sonido.",
+        "rows": [
+          {
+            "label": "Distancia en metros",
+            "value": "4.777.000 m",
+            "source": 1
+          },
+          {
+            "label": "Velocidad del sonido",
+            "value": "÷ 343 m/s",
+            "source": 2
+          },
+          {
+            "label": "Segundos por hora",
+            "value": "÷ 3.600"
+          }
+        ],
+        "result": "Horas de viaje"
+      }
+    },
+    {
+      "id": "jornada-2027-03-11-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "hogar",
+      "ambito": "mundial",
+      "tag": "Un nudo al día",
+      "title": "Si estrenaras un nudo de corbata distinto cada día, ¿cuántos años tardarías en hacerlos todos?",
+      "detail": "Hablamos de todos los que se pueden hacer con una corbata normal, según los matemáticos que los contaron en 2015. Tu tío lleva toda la vida con el mismo.",
+      "unit": "años",
+      "answer": 730.6356164383561,
+      "math": "266.682 nudos ÷ 365 días = 731 años.",
+      "referenceExpression": "266682 ÷ 365",
+      "assumptions": "Es el recuento de Hirsch y sus colegas, con límites de largo para que el nudo quepa en una corbata normal. Un estudio anterior contaba 85, porque solo admitía nudos con el frente liso.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "arXiv · More ties than we thought (artículo publicado en PeerJ Computer Science)",
+          "url": "https://arxiv.org/abs/1401.8242",
+          "fact": "Los autores cuentan 266.682 nudos distintos que parecen posibles con una corbata normal."
+        }
+      ],
+      "reasoning": {
+        "heading": "Siete siglos frente al espejo",
+        "steps": [
+          "Con los 85 nudos del primer recuento acabarías en menos de tres meses.",
+          "Pero cada vuelta se puede cruzar o remeter de varias formas, y las combinaciones se multiplican hasta pasar de 266.000.",
+          "A uno por día son 731 años. Para terminar hoy, tendrías que haber empezado en la Edad Media, cuando no había corbatas."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos los nudos posibles entre los días del año.",
+        "rows": [
+          {
+            "label": "Nudos distintos",
+            "value": "266.682",
+            "source": 1
+          },
+          {
+            "label": "Días del año",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Años de nudos"
+      }
+    }
+  ]
+}

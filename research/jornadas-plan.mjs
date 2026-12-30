@@ -169,7 +169,7 @@ const marzo={
     ['hogar','Nudos de corbata: años para estrenar todos los posibles, uno por día',0]],
   '2027-03-12':[
     ['deportes','Juegos Olímpicos antiguos: ediciones que hubo entre el 776 a. C. y el 393 d. C.',0],
-    ['lugares','Bogotá, «2.600 metros más cerca de las estrellas»: microsegundos antes que le llega su luz',0],
+    ['lugares','Bogotá, «2.600 metros más cerca de las estrellas»: nanosegundos antes que le llega su luz',0],
     ['espacio','Valles Marineris de Marte: cuántas veces más largo es que el Gran Cañón',1]],
   '2027-03-13':[
     ['naturaleza','Ojos del Salado (Chile y Argentina), el volcán más alto del mundo: cuántos Vesubios apilados mide',1],
