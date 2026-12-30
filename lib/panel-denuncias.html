@@ -50,9 +50,12 @@ h1{font:700 38px/1.05 var(--display);letter-spacing:-.05em}
 .time.soon{background:var(--yellow)}
 .time.late{background:var(--coral)}
 /* overflow: las letras con muchos acentos apilados se salen de su línea y podrían tapar los botones. */
-.what{overflow:hidden;padding:16px;border-radius:16px;background:var(--cream);font-size:16px;font-weight:500;line-height:1.45}
+.what{overflow:hidden auto;max-height:55vh;padding:16px;border-radius:16px;background:var(--cream);font-size:16px;font-weight:500;line-height:1.45}
 .what.mid{font-size:19px;line-height:1.4}
 .what.big{font-size:23px;font-weight:700;line-height:1.3}
+/* Varios apodos o nombres: todos igual de grandes, para que uno inocente no tape el que se denunció. */
+.what li+li{margin-top:8px}
+.what p{font-size:14px;font-weight:600;color:var(--muted)}
 .by{margin-top:-4px;font-size:15px}
 .facts{display:flex;flex-wrap:wrap;gap:6px}
 .facts li{padding:5px 11px;border-radius:50px;background:#e6eef0;font-size:14px;font-weight:600}
@@ -103,11 +106,13 @@ dialog[open]{animation:in .25s cubic-bezier(.22,1,.36,1)}
 .ask{display:grid;gap:16px;padding:22px 18px 18px}
 .ask h2{font:700 25px/1.12 var(--display);letter-spacing:-.04em;overflow-wrap:anywhere;overflow:hidden;padding-bottom:3px}
 .ask h2 bdi{display:inline;font-weight:inherit}
-.ask .what{display:-webkit-box;padding:0;border-radius:0;background:none;-webkit-box-orient:vertical;-webkit-line-clamp:4;font-size:16px;font-weight:600}
+.ask .what{max-height:30vh;padding:0;border-radius:0;background:none;font-size:16px;font-weight:600}
 .ask .quote{padding:12px 14px;border-radius:14px;background:var(--paper)}
 .ask ul{display:grid;gap:8px;font-size:15px}
 .ask li{position:relative;padding-left:18px}
 .ask li::before{content:'';position:absolute;left:2px;top:.52em;width:7px;height:7px;border-radius:50%;background:var(--coral)}
+.ask .what li{padding-left:0}
+.ask .what li::before{content:none}
 .days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;min-width:0;border:0}
 .days legend{margin-bottom:8px;padding:0;font-size:15px;font-weight:700}
 .days label{position:relative;display:grid;place-items:center;min-height:48px;border:1.5px solid #a9a499;border-radius:14px;background:var(--paper);font-weight:700;cursor:pointer}
@@ -160,7 +165,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:
 <div class="note" id="note"><p role="status"></p><button type="button" aria-label="Cerrar el aviso"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <dialog id="ask" aria-labelledby="ask-title" aria-describedby="ask-what"><div class="ask">
   <h2 id="ask-title" tabindex="-1" autofocus></h2>
-  <div class="quote"><p class="what suyo" id="ask-text" dir="auto"></p></div>
+  <div class="quote"><div class="what" id="ask-text"></div></div>
   <fieldset class="days" id="ask-days"><legend>¿Cuántos días?</legend></fieldset>
   <ul id="ask-what"></ul>
   <div class="acts"><button class="btn quiet" id="ask-no" type="button">Cancelar</button><button class="btn" id="ask-yes" type="button"></button></div>
@@ -174,7 +179,7 @@ const REASONS={insultos:'Insultos u odio',acoso:'Acoso o amenazas',sexual:'Conte
 const chat=(what,where)=>({what,one:'este mensaje',gone:`Se borra este mensaje ${where}. No se puede deshacer.`,did:'Mensaje borrado.'});
 const KINDS={
   lobby:chat('Mensaje en el lobby','del lobby'),duelo:chat('Mensaje en un duelo','del duelo'),amigo:chat('Mensaje a un amigo','de la conversación'),salon:chat('Mensaje en el Salón','del Salón'),
-  apodo:{what:'Apodo',one:'este apodo',gone:'Su apodo pasa a ser «Jugador» en todo el juego. Puede ponerse otro cuando quiera.',did:'Su apodo ya es «Jugador».'},
+  apodo:{what:'Apodo',one:'este apodo',gone:'Su apodo pasa a ser «Jugador» en todo el juego. No podrá volver a ponerse ese, pero sí otro.',did:'Su apodo ya es «Jugador».'},
   liga:{what:'Nombre de una liga',one:'este nombre de liga',gone:'La liga pasa a llamarse «Liga».',did:'La liga ya se llama «Liga».'},
   pregunta:{what:'Pregunta de la comunidad',one:'esta pregunta',gone:'La pregunta se retira de la comunidad. Si ya se cerró la votación, no cambia.',did:'Pregunta retirada, si seguía en votación.'}
 };
@@ -187,8 +192,10 @@ function el(tag,props={},...children){
   node.append(...children);return node;
 }
 // Si solo lleva espacios o letras invisibles, se dice: una tarjeta vacía parecería un fallo.
-const shown=text=>/[\p{L}\p{N}\p{P}\p{S}]/u.test(text||'')?text:'(sin texto visible)';
+const shown=text=>/[\p{L}\p{N}\p{P}\p{S}]/u.test((text||'').replace(/[\u115F\u1160\u2800\u3164\uFFA0]/g,''))?text:'(sin texto visible)';
 const theirs=(tag,text,className='')=>el(tag,{className:('suyo '+className).trim(),dir:'auto',textContent:shown(text)});
+// Lo denunciado: un texto o, si el apodo o el nombre ha cambiado entre denuncias, todos.
+const reported=(item,look='')=>item.texts.length>1?el('div',{className:'what '+look},el('ul',{},...item.texts.map(one=>theirs('li',one))),...(item.moreTexts?[el('p',{textContent:`Y ${item.moreTexts} más`})]:[])):theirs('p',item.texts[0],'what '+look);
 const days=n=>n===1?'1 día':n+' días',many=n=>n===1?'1 denuncia':n+' denuncias';
 
 // --- La hora: la del servidor más lo que ha pasado desde entonces. La del móvil puede estar mal.
@@ -244,27 +251,26 @@ let last=null,ended=false,later=false,asked=0,moved=-1e9;
 const settling=()=>performance.now()-moved<450;
 
 function draw(item){
-  const kind=kindOf(item.kind),title=el('h2',{id:'t'+item.id,tabIndex:-1,textContent:kind.what}),[text,...before]=item.texts,length=[...(text||'')].length;
+  const kind=kindOf(item.kind),title=el('h2',{id:'t'+item.id,tabIndex:-1,textContent:kind.what}),length=[...(item.texts[0]||'')].length,several=item.texts.length>1;
   const button=(decision,label,look)=>el('button',{type:'button',className:'btn '+look,textContent:label,onclick:event=>{
     if(settling()||busy.has(item.id)||ask.open)return;
     if(decision==='descartada')resolve(item,decision,undefined,event.currentTarget);else confirm(item,decision,event.currentTarget);
   }});
   const node=el('article',{className:'card'},
     el('div',{className:'top'},title,el('span',{className:'time','data-due':item.due})),
-    theirs('p',text,'what '+(length<=60?'big':length<=200?'mid':'')));
+    reported(item,several?'mid':length<=60?'big':length<=200?'mid':''));
   node.setAttribute('aria-labelledby',title.id);
   if(item.kind==='apodo'||item.kind==='liga'){
-    if(before.length)node.append(el('p',{className:'by'},'También denunciado como ',...before.flatMap((one,i)=>[i?', ':'',theirs('bdi',one)])));
+    if(several)node.append(el('p',{className:'by',textContent:'Ha cambiado entre denuncias: salen todos.'}));
     if(item.kind==='liga')node.append(el('p',{className:'by'},'Quien lleva más tiempo en la liga: ',theirs('bdi',item.name)));
   }else{
-    for(const one of before)node.append(theirs('p',one,'what'));
     node.append(el('p',{className:'by'},item.kind==='pregunta'?'La propuso ':'Lo escribió ',theirs('bdi',item.name)));
   }
   node.append(el('ul',{className:'facts'},el('li',{className:'count',textContent:many(item.count)}),...item.reasons.map(({reason,count})=>el('li',{textContent:(Object.hasOwn(REASONS,reason)?REASONS[reason]:'Otra cosa')+(count>1&&item.reasons.length>1?' × '+count:'')}))));
   if(item.notes.length){
     // Muchas notas no deben esconder los botones: las dos primeras se ven y el resto se despliega.
-    const list=notes=>el('ul',{},...notes.map(one=>theirs('li',one))),rest=item.notes.slice(2);
-    node.append(el('div',{className:'notes'},el('h3',{textContent:item.notes.length>1?'Notas de quienes denuncian':'Nota de quien denuncia'}),list(item.notes.slice(0,2)),...(rest.length?[el('details',{},el('summary',{textContent:rest.length===1?'Ver 1 nota más':`Ver ${rest.length} notas más`}),list(rest))]:[])));
+    const hidden=item.moreNotes?[el('p',{textContent:item.moreNotes===1?'Hay 1 nota más que no cabe aquí.':`Hay ${item.moreNotes} notas más que no caben aquí.`})]:[],list=notes=>el('ul',{},...notes.map(one=>theirs('li',one))),rest=item.notes.slice(2);
+    node.append(el('div',{className:'notes'},el('h3',{textContent:item.notes.length>1?'Notas de quienes denuncian':'Nota de quien denuncia'}),list(item.notes.slice(0,2)),...(rest.length?[el('details',{},el('summary',{textContent:rest.length===1?'Ver 1 nota más':`Ver ${rest.length} notas más`}),list(rest),...hidden)]:[])));
   }
   const acts=el('div',{className:'acts',role:'group'},button('descartada','No pasa nada','quiet'),button('retirada','Retirar',''),button('sancionada','Sancionar','hard'));
   acts.setAttribute('aria-labelledby',title.id);node.append(acts);return node;
@@ -281,8 +287,8 @@ function drop(id,move){
 
 function count(){
   const total=Math.max(nodes.size,last.total-last.open.filter(one=>gone.has(one.id)).length),calm=$('calm');
-  $('left').textContent=total?`Queda${total===1?'':'n'} ${total}`:'';
-  $('about').hidden=!total;$('about').textContent=total>nodes.size?`Aquí salen las ${nodes.size} más antiguas. Al resolverlas llegan las demás.`:'Hay 24 horas para cada una. La más antigua va primero.';
+  $('left').textContent=total?last.more?`Quedan más de ${total}`:`Queda${total===1?'':'n'} ${total}`:'';
+  $('about').hidden=!total;$('about').textContent=total>nodes.size?`Aquí salen ${nodes.size}. Al resolverlas llegan las demás.`:'Hay 24 horas para cada una. La más antigua va primero.';
   document.title=(total?`(${total}) `:'')+'Denuncias · Faraday.gg';
   calm.hidden=!!nodes.size;
   if(!nodes.size)rest(total?'Cargando las siguientes…':'No hay denuncias pendientes',total?'':'Cuando llegue otra, saldrá aquí.');
@@ -313,7 +319,7 @@ function paint(data){
   $('done').querySelector('ul').replaceChildren(...data.done.map(one=>{
     const line=el('p',{},kindOf(one.kind).what);if(one.name&&one.kind!=='apodo')line.append(' · ',theirs('bdi',one.name));
     const verdict=one.action==='descartada'?'No pasa nada':one.action==='retirada'?'Retirada':'Sancionada'+(one.until?' hasta '+when(one.until,true):'');
-    return el('li',{},line,theirs('p',one.texts[0],'was'),el('strong',{textContent:verdict}),el('p',{textContent:(one.at?when(one.at).replace(/^./,letter=>letter.toUpperCase())+'.':'')+who(one.by)}));
+    return el('li',{},line,...one.texts.slice(0,3).map(text=>theirs('p',text,'was')),...(one.texts.length>3?[el('p',{textContent:`Y ${one.texts.length-3} más`})]:[]),el('strong',{textContent:verdict}),el('p',{textContent:(one.at?when(one.at).replace(/^./,letter=>letter.toUpperCase())+'.':'')+who(one.by)}));
   }));
 }
 function finish(){
@@ -362,7 +368,7 @@ async function resolve(item,decision,length,button){
   busy.add(id);say('');const {node}=nodes.get(id);
   // El foco va al título antes de apagar los botones, para que no se pierda.
   node.setAttribute('aria-busy','true');node.querySelector('h2').focus({preventScroll:true});button?.classList.add('going');buttons(id,true);
-  const {status,data}=await send({action:'resolver',id,decision,...(decision==='sancionada'?{days:length}:{})});
+  const {status,data}=await send({action:'resolver',id,seen:item.seen,decision,...(decision==='sancionada'?{days:length}:{})});
   busy.delete(id);node.removeAttribute('aria-busy');
   if(status===404)return finish();
   if(ended)return;
@@ -384,14 +390,14 @@ function explain(){
   const {item,decision}=current,punish=decision==='sancionada',kind=kindOf(item.kind);
   $('ask-what').replaceChildren(...[kind.gone,
     punish&&`Además, no podrá escribir en ningún chat ni proponer preguntas durante ${days(chosen())}. Si ya tenía una sanción más larga, sigue la larga.`,
-    punish&&item.kind==='liga'&&'La sanción es para quien lleva más tiempo en la liga.',
+    punish&&item.kind==='liga'&&'La sanción es para quien lleva más tiempo en la liga, que puede no ser quien le puso el nombre.',
     item.count>1&&`Se resuelven las ${item.count} a la vez.`].filter(Boolean).map(text=>el('li',{textContent:text})));
   $('ask-yes').textContent=punish?'Sancionar '+days(chosen()):'Retirar';
 }
 function confirm(item,decision,button){
   current={item,decision,button};const punish=decision==='sancionada';
   $('ask-title').replaceChildren(...(punish?['¿Sancionar a ',theirs('bdi',item.name),'?']:[`¿Retirar ${kindOf(item.kind).one}?`]));
-  $('ask-text').textContent=shown(item.texts[0]);$('ask-days').hidden=!punish;document.querySelector('input[name=dias][value="7"]').checked=true;$('ask-yes').className='btn '+(punish?'red':'');
+  const quote=reported(item);quote.id='ask-text';$('ask-text').replaceWith(quote);$('ask-days').hidden=!punish;document.querySelector('input[name=dias][value="7"]').checked=true;$('ask-yes').className='btn '+(punish?'red':'');
   explain();ask.showModal();ask.scrollTop=0;moved=performance.now();
 }
 $('ask-no').onclick=()=>ask.close();

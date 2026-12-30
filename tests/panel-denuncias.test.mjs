@@ -39,10 +39,11 @@ function world(store,options={}){
   const [ana,beto]=[supabase.user('persona@example.com'),supabase.user('otra@example.com')];
   const ask=async(user,body)=>{const response=await raw(login(user),{body}),text=await response.text();assert.doesNotMatch(text,/[a-f0-9]{64}|@|"ref"|reporter|target|account/,'Nada de huellas, correos ni ref');return {status:response.status,data:JSON.parse(text)}};
   const list=async(user=ana)=>{const r=await ask(user,{action:'lista'});assert.equal(r.status,200,JSON.stringify(r.data));return r.data};
-  const solve=(user,id,decision,days)=>ask(user,{action:'resolver',id,decision,...(days===undefined?{}:{days})});
+  const solve=(user,id,decision,days)=>ask(user,{action:'resolver',id,seen:9999,decision,...(days===undefined?{}:{days})});
   return {supabase,logs,api,raw,login,ana,beto,ask,list,solve};
 }
 let seq=0;
+const list0=w=>w.list(w.ana);
 const report=async(store,row)=>(await store.moderation.report({reporter:hash('quien'+ ++seq),target:hash('t'),kind:'lobby',ref:'lobby:1',reason:'acoso',name:'Malo',body:'texto feo',note:'',account:true,...row},{max:99,targetMax:999,at:clock})).id;
 const full=async response=>({status:response.status,body:await response.text(),headers:[...response.headers]});
 
@@ -102,7 +103,7 @@ try{
     for(const body of [{},{action:'otra'},{action:'__proto__'},[]])assert.equal((await ask(ana,body)).status,400);
     for(const bad of [0,-1,1.5,'1',null,[1],{},1e300])assert.equal((await solve(ana,bad,'retirada')).status,400);
     for(const decision of ['cerrada','abierta','constructor',null,['retirada']])assert.equal((await solve(ana,id,decision)).status,400);
-    for(const days of [undefined,0,2,31,365,-7,'7',7.5,null,[7]])assert.equal((await ask(ana,{action:'resolver',id,decision:'sancionada',days})).status,400,'días '+days);
+    for(const days of [undefined,0,2,31,365,-7,'7',7.5,null,[7]])assert.equal((await ask(ana,{action:'resolver',id,seen:id,decision:'sancionada',days})).status,400,'días '+days);
     assert.deepEqual([(await solve(ana,99,'retirada')).status,(await solve(ana,99,'retirada')).data.code],[410,'no-existe']);assert.equal((await store.moderation.list())[0].status,'abierta');
     // En la función de Vercel la página viaja, y nunca en dist/, que es lo público y lo que lleva la app.
     assert.match(fs.readFileSync('vercel.json','utf8'),/includeFiles": "\{[^}]*lib\/panel-denuncias\.html/);assert(!fs.readdirSync('dist').some(name=>/panel-denuncias/.test(name)));assert.doesNotMatch(fs.readFileSync('preview-server.mjs','utf8'),/panel/);
@@ -110,13 +111,13 @@ try{
   // --- La lista: agrupada, de la más antigua a la más nueva, y las resueltas con quién lo hizo.
   {
     const store=fileStore(path.join(root,'lista','answers.json')),{ana,beto,list,solve}=world(store),start=clock,player=hash('apodo');
-    assert.deepEqual(await list(),{now:clock,total:0,open:[],done:[]});
+    assert.deepEqual(await list(),{now:clock,total:0,more:false,open:[],done:[]});
     const apodo={kind:'apodo',ref:'apodo:'+player,target:player},first=await report(store,{...apodo,name:'Viejo',body:'Viejo',note:'nota uno'});clock+=1000;
     const other=await report(store,{note:''});clock+=1000;await report(store,{...apodo,name:'Nuevo',body:'Nuevo',reason:'spam',note:'nota dos'});await report(store,{...apodo,name:'Nuevo',body:'Nuevo',reason:'spam'});
     // La misma referencia contra otra persona es otro contenido.
     const third=await report(store,{target:hash('otro')});
     let view=await list();assert.equal(view.total,3);assert.deepEqual(view.open.map(one=>one.id),[first,other,third]);
-    assert.deepEqual(view.open[0],{id:first,kind:'apodo',at:start,due:start+DAY,count:3,reasons:[{reason:'spam',count:2},{reason:'acoso',count:1}],name:'Nuevo',texts:['Nuevo','Viejo'],notes:['nota dos','nota uno']});
+    assert.deepEqual(view.open[0],{id:first,seen:4,kind:'apodo',at:start,due:start+DAY,count:3,reasons:[{reason:'spam',count:2},{reason:'acoso',count:1}],name:'Nuevo',texts:['Nuevo','Viejo'],moreTexts:0,notes:['nota dos','nota uno'],moreNotes:0});
     clock+=1000;const done=await solve(ana,first,'sancionada',30);assert.deepEqual(done,{status:200,data:{resolved:true,action:'sancionada',count:3,until:clock+30*DAY}});const at=clock;
     clock+=1000;await solve(beto,other,'descartada');
     view=await list();assert.deepEqual(view.done.map(one=>[one.id,one.by,one.action,one.until]),[[other,'otra','descartada',null],[first,'yo','sancionada',at+30*DAY]]);
@@ -125,7 +126,7 @@ try{
     await store.moderation.erase(hash('otro'),hash('alias'));view=await list();assert.deepEqual([view.total,view.done.length],[0,2]);const late=await solve(ana,third,'retirada');assert.deepEqual([late.status,late.data.action,late.data.by],[409,'cerrada',null]);
     // Topes: 50 grupos, 10 notas y 20 resueltas.
     for(let i=0;i<60;i++)await report(store,{ref:'lobby:'+(100+i),target:hash('p'+i)});for(let i=0;i<12;i++)await report(store,{ref:'lobby:100',target:hash('p0'),note:'n'+i});
-    view=await list();assert.deepEqual([view.total,view.open.length,view.open[0].count,view.open[0].notes.length],[60,50,13,10]);
+    view=await list();assert.deepEqual([view.total,view.open.length,view.open[0].count,view.open[0].notes.length,view.open[0].moreNotes],[60,50,13,10,2]);assert(view.open[0].notes.includes('n0')&&view.open[0].notes.includes('n11'),'La primera nota y la última');
     for(const one of view.open.slice(0,25)){clock+=10;await solve(ana,one.id,'descartada')}assert.equal((await list()).done.length,20);
   }
   // --- Dos a la vez con botones distintos, repetir y resolver otra denuncia del mismo grupo: un solo efecto.
@@ -140,6 +141,46 @@ try{
     assert.equal(await store.moderation.sanction(target),until,'Repetir no suma');
     // Una sanción nunca acorta otra mayor.
     await store.moderation.setSanction(target,clock+90*DAY);const e=await report(store,{ref:'lobby:3'});assert.equal((await solve(ana,e,'sancionada',1)).data.until,clock+90*DAY);
+  }
+  // --- Lo que llega después de cargar la lista sigue abierto, y las inventadas por invitados no esconden las demás.
+  {
+    const store=fileStore(path.join(root,'vistas','answers.json')),{ana,ask,list}=world(store);
+    const a=await report(store,{note:'una'}),[card]=(await list()).open;await report(store,{note:'¡amenaza!'});
+    assert.deepEqual((await ask(ana,{action:'resolver',id:a,seen:card.seen,decision:'descartada'})).data.count,1);assert.deepEqual((await list()).open.map(one=>[one.count,one.notes]),[[1,['¡amenaza!']]]);
+    for(const seen of [undefined,0,'9',a-1])assert.equal((await ask(ana,{action:'resolver',id:a,seen,decision:'descartada'})).status,400);
+    for(let i=0;i<1100;i++)await store.moderation.report({reporter:hash('falso'+i),target:hash('f'+i),kind:'liga',ref:'liga:'+i,reason:'spam',name:'x',body:'x',note:'',account:false},{max:9,targetMax:9,at:clock});
+    clock+=1000;const real=await report(store,{ref:'lobby:real'}),view=await list();assert(view.open.some(one=>one.id===real),'La de una cuenta sale aunque haya mil de invitados delante');assert.deepEqual([view.open.length,view.more],[50,true]);
+    assert.deepEqual(view.open.map(one=>one.at),view.open.map(one=>one.at).sort((x,y)=>x-y));assert(!JSON.stringify(view).includes('account'));
+  }
+  // --- Un apodo retirado no vuelve por ninguna ruta, con y sin cuenta; cualquier otro sí. Otro apodo de la misma persona se denuncia aparte.
+  {
+    const files=fileStore(path.join(root,'apodos','answers.json'));let reads=0,broken=false;
+    const store={...files,moderation:{...files.moderation,retiredNames:async player=>{reads++;if(broken)throw Error('caído');return files.moderation.retiredNames(player)}}},w=world(store),{supabase,raw,login,ana}=w;
+    const bad=supabase.user('jugador@example.com'),uuid=bad.app_metadata.jugador,guest=randomUUID(),as={cuenta:login(bad),invitado:'faraday_jugador='+guest};
+    const post=async(who,route,body)=>{const r=await raw(as[who]??who,{route,body});return {status:r.status,name:r.headers.get('x-faraday-apodo'),data:await r.json()}};
+    const pulse=async(who,name)=>{clock+=5000;const r=await post(who,'lobby',{action:'pulso',name});assert.equal(r.status,200);return {...r,saved:(await store.lobby.presence('publico',hash(who==='cuenta'?uuid:guest))).name}};
+    for(const [who,id] of [['cuenta',uuid],['invitado',guest]]){
+      await pulse(who,'Señor Grave');const seen='faraday_jugador='+randomUUID(),other=(await post(seen,'lobby',{action:'pulso',name:'Testigo'})).data,target=other.players.find(one=>one.name==='Señor Grave').id;
+      await post(seen,'moderacion',{action:'denunciar',kind:'lobby',to:target,reason:'insultos'});const report=(await list0(w)).open.at(-1);
+      assert.equal((await w.solve(ana,report.id,'retirada')).status,200);assert.equal((await store.lobby.presence('publico',hash(id))).name,'Jugador');
+      for(const again of ['Señor Grave','SEÑOR  grave','  senor grave ','ＳＥÑＯＲ ＧＲＡＶＥ','señorgrave']){const r=await pulse(who,again);assert.equal(r.saved,'Jugador',again);assert.equal(decodeURIComponent(r.name),again.trim().replace(/\s+/g,' '))}
+      for(const fine of ['Grave','Señor Graves','Señora Grave','Jugador']){const r=await pulse(who,fine);assert.deepEqual([r.saved,r.name],[fine,null])}
+      // El mismo denunciante puede denunciar el apodo siguiente, y sale en su propia tarjeta.
+      await pulse(who,'Otro Peor');await post(seen,'moderacion',{action:'denunciar',kind:'lobby',to:target,reason:'insultos'});assert.deepEqual((await list0(w)).open.at(-1).texts,['Otro Peor']);await w.solve(ana,(await list0(w)).open.at(-1).id,'descartada');
+      assert.equal((await pulse(who,'Otro Peor')).saved,'Otro Peor','Si no pasa nada, el apodo se queda');
+    }
+    // Las demás rutas que guardan el apodo.
+    const league=await post('cuenta','liga',{action:'crear',player:uuid,name:'Señor Grave',leagueName:'Amigos'});assert.equal(league.status,200,JSON.stringify(league.data));assert.equal((await store.leagues.byCode(league.data.code)).members[0].name,'Jugador');assert(league.name);
+    assert.equal((await post('cuenta','referido',{action:'estado',player:uuid,name:'Señor Grave'})).name,encodeURIComponent('Señor Grave'));assert.equal((await post('cuenta','duelo',{action:'crear',player:uuid,name:'Señor Grave'})).name,encodeURIComponent('Señor Grave'));
+    await post('cuenta','social',{action:'activar',name:'Señor Grave'});assert.equal((await store.social.profile('publico',hash(uuid))).name,'Jugador');
+    const saved=await post('cuenta','progreso',{action:'guardar',state:{coins:0,nick:'señor grave'},delta:0});assert.equal(decodeURIComponent(saved.name),'señor grave');
+    // Con sesión manda la cuenta: decir otro jugador en el cuerpo o en la cookie no lo salta.
+    assert.equal((await post(as.cuenta+'; faraday_jugador='+randomUUID(),'lobby',{action:'pulso',name:'Señor Grave',player:randomUUID()})).name,encodeURIComponent('Señor Grave'));
+    // A otra persona con ese apodo no le afecta.
+    assert.equal((await post('faraday_jugador='+randomUUID(),'lobby',{action:'pulso',name:'Señor Grave'})).name,null);
+    // Una lectura cada 30 s, no una por latido; y si falla, se juega.
+    clock+=60000;await post('cuenta','lobby',{action:'pulso',name:'Grave'});const before=reads;for(let i=0;i<20;i++){clock+=500;await post('cuenta','lobby',{action:'pulso',name:'Grave'})}assert.equal(reads,before);
+    broken=true;clock+=60000;assert.equal((await post('faraday_jugador='+randomUUID(),'lobby',{action:'pulso',name:'Libre'})).status,200);
   }
   // --- «Retirada» en cada tipo de contenido, y «descartada» no toca nada.
   {
@@ -194,7 +235,7 @@ try{
       if(db.fail?.(route,body))return reply({code:'XX000',message:'fallo con '+target},503);
       if(route==='reports'){
         const columns=query.get('select').split(',');if(columns.includes('resolved_by')&&!db.migrated)return reply({code:'42703',details:null,hint:null,message:'column reports.resolved_by does not exist'},400);
-        const wanted=query.get('status'),id=query.get('id'),rows=db.rows.filter(row=>(!id||'eq.'+row.id===id)&&(!wanted||wanted==='eq.abierta'&&row.status==='abierta'||wanted.startsWith('in.')&&wanted.slice(4,-1).split(',').includes(row.status)));
+        const wanted=query.get('status'),id=query.get('id'),rows=db.rows.filter(row=>(!id||'eq.'+row.id===id)&&(!wanted||wanted==='eq.abierta'&&row.status==='abierta'||wanted.startsWith('in.')&&wanted.slice(4,-1).split(',').includes(row.status))&&(!query.get('account')||query.get('account')==='is.'+row.account));
         if(wanted?.startsWith('in.'))rows.sort((a,b)=>Date.parse(b.resolved_at)-Date.parse(a.resolved_at)||b.id-a.id);
         return reply(rows.map(row=>Object.fromEntries(columns.map(key=>[key,row[key]]))));
       }
@@ -211,13 +252,13 @@ try{
       return reply({},404);
     };
     const w=world(supabaseStore({url:BASE,key:'clave',fetch})),{ana,beto,list,solve,logs}=w,rpc=()=>db.asked.filter(one=>one[1]==='rpc/report_resolve').map(one=>one[2]),clear=()=>{db.asked=[]};
-    const OPEN={select:'id,target_hash,kind,ref,reason,name,body,note,created_at',status:'eq.abierta',order:'created_at.asc,id.asc',limit:'1000'},PAST='id,target_hash,kind,ref,name,body,status,resolved_at',DONE={status:'in.(descartada,retirada,sancionada)',order:'resolved_at.desc,id.desc',limit:'500'};
+    const OPEN={select:'id,target_hash,kind,ref,reason,name,body,note,account,created_at',status:'eq.abierta',account:'is.true',order:'created_at.asc,id.asc',limit:'1000'},PAST='id,target_hash,kind,ref,name,body,status,resolved_at',DONE={status:'in.(descartada,retirada,sancionada)',order:'resolved_at.desc,id.desc',limit:'500'};
     for(let id=1;id<=9;id++)add(id,{ref:'lobby:'+Math.ceil(id/2)});
     // Antes.
     assert.equal((await list()).total,5);const pide=(...wanted)=>assert.deepEqual(db.asked.map(one=>one[2]).map(one=>JSON.stringify(one)).sort(),wanted.map(one=>JSON.stringify(one)).sort());
-    assert.deepEqual(db.asked.map(one=>one.slice(0,2)),[['GET','reports'],['GET','reports'],['GET','reports']]);pide(OPEN,{select:PAST+',resolved_by',...DONE},{select:PAST,...DONE});assert(!JSON.stringify(db.asked).includes('reporter'));
+    assert.deepEqual(db.asked.map(one=>one.slice(0,2)),[['GET','reports'],['GET','reports'],['GET','reports'],['GET','reports']]);pide(OPEN,{...OPEN,account:'is.false'},{select:PAST+',resolved_by',...DONE},{select:PAST,...DONE});assert(!JSON.stringify(db.asked).includes('reporter'));
     clear();const first=await solve(ana,1,'sancionada',7);assert.deepEqual(first,{status:200,data:{resolved:true,action:'sancionada',count:2,until:clock+7*DAY}});
-    assert.deepEqual(rpc(),[{p_report:1,p_action:'sancionada',p_days:7,p_by:me(ana.id)},{p_report:1,p_action:'sancionada',p_days:7}]);assert.deepEqual(db.asked.at(-1),['GET','sanctions',{select:'until,reason',reason:'in.("denuncia 1")'}]);
+    assert.deepEqual(rpc(),[{p_report:1,p_action:'sancionada',p_days:7,p_by:me(ana.id),p_seen:9999},{p_report:1,p_action:'sancionada',p_days:7}]);assert.deepEqual(db.asked.at(-1),['GET','sanctions',{select:'until,reason',reason:'in.("denuncia 1")'}]);
     // Ya resuelta, también desde otra denuncia del grupo: no se llama a la función.
     clear();for(const id of [1,2]){const again=await solve(beto,id,'retirada');assert.deepEqual([again.status,again.data.action,again.data.at,again.data.until,again.data.by],[409,'sancionada',clock,clock+7*DAY,null])}assert.deepEqual(rpc(),[]);assert.equal(db.effects,1);
     assert.deepEqual((await list()).done.map(one=>[one.id,one.by,one.until]),[[1,null,clock+7*DAY]]);
@@ -228,7 +269,7 @@ try{
     db.race=true;const raced=await solve(ana,5,'retirada');db.rows.find(one=>one.id===6).status='descartada';assert.deepEqual([raced.status,raced.data.action],[200,'retirada'],'Quedaba otra abierta del grupo');
     db.race=true;const lost=await solve(ana,9,'retirada');assert.deepEqual([lost.status,lost.data.action,lost.data.by],[409,'descartada',null]);
     // Se pega la migración: la misma instancia empieza a guardar y a enseñar quién, sin volver a desplegar.
-    db.migrated=true;clock+=1000;clear();const effects=db.effects;assert.deepEqual((await solve(ana,7,'descartada')).data,{resolved:true,action:'descartada',count:2,until:null});assert.deepEqual(rpc(),[{p_report:7,p_action:'descartada',p_by:me(ana.id)}]);
+    db.migrated=true;clock+=1000;clear();const effects=db.effects;assert.deepEqual((await solve(ana,7,'descartada')).data,{resolved:true,action:'descartada',count:2,until:null});assert.deepEqual(rpc(),[{p_report:7,p_action:'descartada',p_by:me(ana.id),p_seen:9999}]);
     assert.deepEqual([(await list(ana)).done[0].by,(await list(beto)).done[0].by,(await list(ana)).done.at(-1).by],['yo','otra',null]);
     clear();assert.deepEqual((await solve(beto,8,'retirada')).data,{code:'resuelta',error:'Esa denuncia ya estaba resuelta.',action:'descartada',at:clock,until:null,by:'otra'});assert.deepEqual(rpc(),[]);assert.equal(db.effects,effects+1);
     // Se adelantan entre la lectura y la función: contesta «resuelta» y no hay efecto.

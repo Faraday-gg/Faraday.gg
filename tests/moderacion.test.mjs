@@ -96,8 +96,11 @@ try{
     for(const n of sent.slice(0,MODERATION.day))await good('Ana','moderacion',{action:'denunciar',kind:'lobby',to:beto,n,reason:'spam'});
     assert.equal((await call('Ana','moderacion',{action:'denunciar',kind:'lobby',to:beto,n:sent.at(-1),reason:'spam'})).status,429);
     const row=(reporter,ref)=>({reporter,target:hash(uuids.Beto),kind:'lobby',ref,reason:'spam',name:'',body:'',note:'',account:true});
-    for(let i=0;i<MODERATION.target;i++)await store.moderation.report(row(hash('r'+i),'x'+i),{max:10,targetMax:MODERATION.target,at:clock});
-    assert.equal((await store.moderation.list()).length,MODERATION.target,'Una campaña contra alguien no llena la tabla');
+    for(let i=0;i<MODERATION.target;i++)await store.moderation.report(row(hash('r'+i),'lobby:igual'),{max:10,targetMax:MODERATION.target,at:clock});
+    assert.equal((await store.moderation.list()).length,MODERATION.target,'Muchas denuncias del mismo mensaje no llenan la tabla');
+    // Pasado el tope, la primera de otro contenido se guarda; la segunda, mientras esa siga abierta, no.
+    const past=(who,ref)=>store.moderation.report(row(hash(who),ref),{max:10,targetMax:MODERATION.target,at:clock});
+    assert((await past('z1','lobby:grave')).id,'Nadie tapa una denuncia denunciándose antes');assert.deepEqual(await past('z2','lobby:grave'),{ok:true,full:true});
     // Quien llena su cupo denunciándose con invitados de usar y tirar no tapa las denuncias de las cuentas.
     const self=(who,account)=>({...row(hash(who),'apodo:x'+who),target:hash(uuids.Clara),account});
     for(let i=0;i<=MODERATION.target;i++)await store.moderation.report(self('falso'+i,false),{max:10,targetMax:MODERATION.target,at:clock});

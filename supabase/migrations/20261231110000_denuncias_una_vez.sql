@@ -1,4 +1,5 @@
--- Una denuncia se resuelve una sola vez y queda guardado quién lo hizo (página de denuncias, lib/panel-denuncias.mjs).
+-- 1. Una denuncia se resuelve una sola vez y queda guardado quién lo hizo (página de denuncias, lib/panel-denuncias.mjs).
+-- 2. Ninguna denuncia se pierde: la primera de cada contenido se guarda siempre, aunque ya haya muchas contra esa persona.
 -- Se puede pegar más de una vez: no borra ni cambia ningún dato. Documentación: docs/base-de-datos.md
 
 begin;
@@ -8,16 +9,18 @@ begin;
 alter table public.reports add column if not exists resolved_by text check (resolved_by ~ '^[a-f0-9]{64}$');
 comment on column public.reports.resolved_by is 'Huella de la cuenta que la resolvió desde la página de denuncias. Nula si no se sabe.';
 
--- La de tres valores se quita antes de crear la de cuatro: con las dos, una llamada con dos o tres valores sería ambigua.
+-- Las de antes se quitan primero: con dos funciones del mismo nombre, una llamada con dos o tres valores sería ambigua.
 -- Todo va en la misma transacción, así que nadie llega a ver que falta.
 drop function if exists public.report_resolve(bigint, text, integer);
+drop function if exists public.report_resolve(bigint, text, integer, text);
 
 -- Resuelve una denuncia y las demás abiertas del mismo contenido. Desde el editor SQL, como siempre:
 --   select public.report_resolve(12, 'descartada');           no pasa nada
 --   select public.report_resolve(12, 'retirada');             borra el mensaje o la pregunta, o cambia el apodo o la liga
 --   select public.report_resolve(12, 'sancionada', 7);        además, 7 días sin escribir
+-- p_seen = la denuncia más nueva que había en la pantalla: las que hayan llegado después siguen abiertas, porque nadie las ha leído.
 -- Devuelve {ok, target, reports}, {error:'no-existe'} o, si ya estaba resuelta, {error:'resuelta', status, at, by} sin tocar nada.
-create or replace function public.report_resolve(p_report bigint, p_action text, p_days integer default 7, p_by text default null)
+create or replace function public.report_resolve(p_report bigint, p_action text, p_days integer default 7, p_by text default null, p_seen bigint default null)
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare
   v_report public.reports;
@@ -78,13 +81,40 @@ begin
     on conflict (player_hash) do update set until = greatest(public.sanctions.until, excluded.until), reason = excluded.reason;
   end if;
   update public.reports set status = p_action, resolved_at = now(), resolved_by = p_by
-   where status = 'abierta' and target_hash = v_report.target_hash and kind = v_report.kind and ref = v_report.ref;
+   where status = 'abierta' and target_hash = v_report.target_hash and kind = v_report.kind and ref = v_report.ref
+     and (p_seen is null or id <= greatest(p_seen, p_report));
   get diagnostics v_count = row_count;
   return jsonb_build_object('ok', true, 'target', v_report.target_hash, 'reports', v_count);
 end $$;
 
-revoke execute on function public.report_resolve(bigint, text, integer, text) from public, anon, authenticated;
-grant execute on function public.report_resolve(bigint, text, integer, text) to service_role;
+revoke execute on function public.report_resolve(bigint, text, integer, text, bigint) from public, anon, authenticated;
+grant execute on function public.report_resolve(bigint, text, integer, text, bigint) to service_role;
+
+-- Los mismos parámetros, respuestas y permisos que antes. Lo que cambia: con p_target_max denuncias en 24 horas contra alguien, {full:true}
+-- solo sale si ese contenido ya tiene una abierta. Antes bastaba con denunciarse uno mismo muchas veces para que las demás se perdieran.
+create or replace function public.report_add(p_reporter text, p_target text, p_kind text, p_ref text, p_reason text, p_name text, p_body text, p_note text, p_account boolean, p_max integer, p_target_max integer)
+returns jsonb language plpgsql set search_path = '' as $$
+declare
+  v_id bigint;
+begin
+  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended('reports:' || p_reporter, 0));
+  if exists (select 1 from public.reports where reporter_hash = p_reporter and kind = p_kind and ref = p_ref) then
+    return jsonb_build_object('ok', true, 'repeated', true);
+  end if;
+  if (select count(*) from public.reports where reporter_hash = p_reporter and created_at > now() - interval '24 hours') >= p_max then
+    return jsonb_build_object('error', 'tope');
+  end if;
+  if (select count(*) from public.reports where target_hash = p_target and account = p_account and created_at > now() - interval '24 hours') >= p_target_max
+     and exists (select 1 from public.reports where status = 'abierta' and target_hash = p_target and kind = p_kind and ref = p_ref) then
+    return jsonb_build_object('ok', true, 'full', true);
+  end if;
+  insert into public.reports (reporter_hash, target_hash, kind, ref, reason, name, body, note, account)
+  values (p_reporter, p_target, p_kind, p_ref, p_reason, left(p_name, 40), left(p_body, 600), left(p_note, 300), p_account)
+  returning id into v_id;
+  return jsonb_build_object('ok', true, 'id', v_id);
+end $$;
+revoke execute on function public.report_add(text, text, text, text, text, text, text, text, boolean, integer, integer) from public, anon, authenticated;
+grant execute on function public.report_add(text, text, text, text, text, text, text, text, boolean, integer, integer) to service_role;
 
 -- Que la API de Supabase vea el cambio enseguida, sin volver a desplegar.
 notify pgrst, 'reload schema';
