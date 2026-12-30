@@ -14,12 +14,13 @@ const store=process.env.SUPABASE_URL&&process.env.SUPABASE_SECRET_KEY
 // El inicio de sesión solo funciona con Supabase configurado (crea usuarios reales: solo hay producción).
 // El cobro de la suscripción con Stripe (decisión 0077): solo si están sus variables en .env (claves de prueba).
 const {createStripe}=await import('./lib/stripe.mjs');
+const {titularFromEnv,rellenarLegales}=await import('./lib/titular.mjs'),{correoFromEnv}=await import('./lib/correo.mjs'),titular=titularFromEnv(process.env);
 const stripe=createStripe({secret:process.env.STRIPE_SECRET_KEY,webhookSecret:process.env.STRIPE_WEBHOOK_SECRET,price:process.env.STRIPE_PRICE_ID,priceYear:process.env.STRIPE_PRICE_ID_YEAR});
 // Anuncios laterales (lib/publicidad.mjs): en local, simulados. Con ADS_FORCE_PRODUCTION=1 en .env se prueba el modo AdSense
 // (si además están ADSENSE_CLIENT, ADSENSE_SLOT_LEFT y ADSENSE_SLOT_RIGHT); solo para probar, nunca en Vercel.
 const adsEnv={...process.env,production:process.env.ADS_FORCE_PRODUCTION==='1'},ads=adsConfig(adsEnv),adsText=adsTxt(adsEnv);
 const {appleFromEnv}=await import('./lib/apple-compras.mjs');
-const api=createApi({push:pushFromEnv(process.env),pushSecret:process.env.CRON_SECRET,store,stripe,apple:appleFromEnv(),ads,adsText,trendScope:'preview',auth:createAuth({url:process.env.SUPABASE_URL,key:process.env.SUPABASE_SECRET_KEY})});
+const api=createApi({push:pushFromEnv(process.env),pushSecret:process.env.CRON_SECRET,store,stripe,titular,correo:correoFromEnv(process.env),apple:appleFromEnv(),ads,adsText,trendScope:'preview',auth:createAuth({url:process.env.SUPABASE_URL,key:process.env.SUPABASE_SECRET_KEY})});
 const root=path.resolve('dist');
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.jpg':'image/jpeg','.woff2':'font/woff2'};
 const server=http.createServer(async(req,res)=>{
@@ -46,7 +47,8 @@ const server=http.createServer(async(req,res)=>{
     const file=target===root?path.join(root,'index.html'):target;
     if(!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);res.end('No encontrado');return}
     res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff'});
-    if(req.method==='HEAD')res.end();else fs.createReadStream(file).pipe(res);
+    // Los datos del titular se ponen al vuelo: los archivos del repositorio no se tocan.
+    if(req.method==='HEAD')res.end();else if(/[\\/]legal[\\/][^\\/]+\.html$/.test(file))res.end(rellenarLegales(fs.readFileSync(file,'utf8'),titular));else fs.createReadStream(file).pipe(res);
   }catch{if(!res.headersSent){res.writeHead(500,{'Content-Type':'application/json; charset=utf-8'});res.end(JSON.stringify({error:'No se pudo procesar la solicitud'}))}}
 });
 const port=Number(process.env.PORT||4173),host=process.env.HOST||'127.0.0.1';

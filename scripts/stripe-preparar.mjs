@@ -215,8 +215,8 @@ export async function comprobar({clave,web,fetch:request,fetchWeb=globalThis.fet
     if(extra.length)say('mal',`Hay ${extra.length} destinos de avisos de más`,false);
     const seen=await probe(site?.hook||hook.url,fetchWeb);say(seen.kind==='bien'?'bien':seen.kind==='duda'?'no se sabe':'mal',seen.text);
   });
-  for(const text of ['Que los cuatro valores de Vercel (Production) sean los de esta cuenta y que se haya vuelto a desplegar',
-    'Aviso de renovación: «Send emails about upcoming renewals», con 15 días o más, en https://dashboard.stripe.com/settings/billing/automatic',
+  for(const text of ['Que los cuatro valores de Vercel (Production) sean los de esta cuenta, que estén también los del titular (LEGAL_…) y los del correo (BREVO_API_KEY y CORREO_REMITENTE), y que se haya vuelto a desplegar',
+    'Aviso de renovación del plan anual: «Upcoming renewal events» en 30 días (nunca menos de 15) y «Send emails about upcoming renewals» apagado, porque el correo lo manda la web, en https://dashboard.stripe.com/settings/billing/automatic',
     'Recibos: correos al cliente por pagos y devoluciones, en https://dashboard.stripe.com/settings/emails','Datos públicos del negocio y texto que sale en el extracto del banco'])say('no se sabe',text+' (se mira a mano)');
   const icon={bien:'BIEN       ',mal:'MAL        ','no se sabe':'NO SE SABE '};for(const item of out)decir(icon[item.estado]+item.texto);
   decir(out.some(item=>item.impide)?'\nAsí no se puede cobrar. Repite sin --comprobar para arreglar lo que se pueda.':'\nNada de lo que se ha podido mirar impide cobrar. Revisa a mano lo que pone NO SE SABE.');

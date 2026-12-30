@@ -9,6 +9,10 @@
 //   STRIPE_WEBHOOK_SECRET secreto del aviso de pago de Stripe (whsec_...), para comprobar su firma
 //   STRIPE_PRICE_ID      el precio de la suscripción en Stripe (price_...)
 //   STRIPE_PRICE_ID_YEAR el precio anual (price_...): el mismo plan, cobrado una vez al año (decisión 0139)
+//   LEGAL_NOMBRE, LEGAL_NIF, LEGAL_DOMICILIO, LEGAL_CORREO y LEGAL_TELEFONO datos públicos del titular (lib/titular.mjs)
+//   BREVO_API_KEY y CORREO_REMITENTE clave y dirección del correo propio de Plus (lib/correo.mjs; solo Production)
+//   Plus solo se puede contratar con todas las de Stripe, las del titular y las del correo. Con STRIPE_SECRET_KEY y
+//   STRIPE_WEBHOOK_SECRET se sigue atendiendo a quien ya paga (docs/plus-web.md)
 //   APPLE_IAP            1 enciende Plus con la compra de Apple en la app de iPhone (docs/plus-iphone.md). Sin ella, la app no lo enseña
 //   APPLE_IAP_ENTORNOS   opcional; entornos de Apple que se aceptan: Production (por defecto) o Production,Sandbox mientras Apple revisa
 //   APPLE_APP_ID         opcional; el número de la app en la tienda: los avisos de Apple de producción tienen que traerlo
@@ -29,6 +33,8 @@ import {generateDay} from '../lib/generar.mjs';
 import {createAuth} from '../lib/auth.mjs';
 import {communityDay,openaiModerator} from '../lib/comunidad.mjs';
 import {createStripe} from '../lib/stripe.mjs';
+import {titularFromEnv} from '../lib/titular.mjs';
+import {correoFromEnv} from '../lib/correo.mjs';
 import {appleFromEnv} from '../lib/apple-compras.mjs';
 import {adsConfig,adsTxt} from '../lib/publicidad.mjs';
 import {MODERATION,webhookNotice} from '../lib/moderacion.mjs';
@@ -50,8 +56,8 @@ const auth=createAuth({url:process.env.SUPABASE_URL,key:process.env.SUPABASE_SEC
   review:{email:process.env.REVIEW_EMAIL,code:process.env.REVIEW_CODE,password:process.env.REVIEW_PASSWORD}});
 // Filtro de las preguntas que proponen los jugadores. Sin OPENAI_API_KEY (Preview) solo hay comprobaciones básicas.
 const moderate=openaiModerator({apiKey:process.env.OPENAI_API_KEY});
-// El cobro de la suscripción (decisión 0077). Sin las variables de Stripe no se puede contratar; lo demás funciona.
-const stripe=createStripe({secret:process.env.STRIPE_SECRET_KEY,webhookSecret:process.env.STRIPE_WEBHOOK_SECRET,price:process.env.STRIPE_PRICE_ID,priceYear:process.env.STRIPE_PRICE_ID_YEAR});
+// El cobro de la suscripción (decisión 0077). Si falta algo no se puede contratar; lo demás funciona. En Vercel, solo claves reales.
+const stripe=createStripe({secret:process.env.STRIPE_SECRET_KEY,webhookSecret:process.env.STRIPE_WEBHOOK_SECRET,price:process.env.STRIPE_PRICE_ID,priceYear:process.env.STRIPE_PRICE_ID_YEAR,deVerdad:true});
 // Anuncios laterales (lib/publicidad.mjs): AdSense real solo en producción y con sus variables; si no, simulados.
 const adsEnv={...process.env,production:process.env.VERCEL_ENV==='production'},ads=adsConfig(adsEnv),adsText=adsTxt(adsEnv);
 // waitUntil sin el paquete @vercel/functions: lee el contexto de la petición del mismo sitio que él. Mantiene viva la función hasta que
@@ -60,7 +66,7 @@ function later(promise){
   const context=globalThis[Symbol.for('@vercel/request-context')]?.get?.();if(typeof context?.waitUntil!=='function')return false;
   context.waitUntil(promise);return true;
 }
-const api=createApi({push:pushFromEnv(process.env),pushSecret:process.env.CRON_SECRET,later,persistDays:false,store,generator,auth,moderate,stripe,apple:appleFromEnv(),ads,adsText,notify:webhookNotice(process.env.MODERATION_WEBHOOK_URL),trendScope:process.env.VERCEL_ENV==='production'?'publico':'preview'});
+const api=createApi({push:pushFromEnv(process.env),pushSecret:process.env.CRON_SECRET,later,persistDays:false,store,generator,auth,moderate,stripe,titular:titularFromEnv(process.env),correo:correoFromEnv(process.env),apple:appleFromEnv(),ads,adsText,notify:webhookNotice(process.env.MODERATION_WEBHOOK_URL),trendScope:process.env.VERCEL_ENV==='production'?'publico':'preview'});
 
 export default {
   async fetch(request){return await api.handle(request)??json(404,{error:'Ruta no disponible'})}

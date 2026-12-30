@@ -3,6 +3,7 @@
 //   node scripts/probar-cobro.mjs                 con un Stripe de mentira: no hace falta cuenta ni internet
 //   node scripts/probar-cobro.mjs --stripe        con tu Stripe en modo de pruebas: pide la clave, oculta
 //   Con STRIPE_SECRET_KEY puesta usa Stripe sin preguntar. --puerto 4451 si el 4450 está ocupado.
+// El correo no sale a ningún sitio: se ve en /prueba. Los datos del titular también son de mentira.
 // Una clave real se rechaza antes de hacer nada. De Supabase no usa ninguna variable.
 // Los avisos de Stripe no llegan a este ordenador: se leen con GET /v1/events y se entregan firmados al servidor local.
 import fs from 'node:fs';
@@ -11,11 +12,14 @@ import path from 'node:path';
 import {createHmac,randomBytes} from 'node:crypto';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {createStripe,STRIPE_EVENTS} from '../lib/stripe.mjs';
+import {createCorreo} from '../lib/correo.mjs';
+import {titularFromEnv} from '../lib/titular.mjs';
 import {servirCuentas,CÓDIGO} from './ios/simulador/cuentas.mjs';
 import {createSimulado} from './stripe/simulado.mjs';
 import {Aviso,askHidden,cliente,modeOf,preparar} from './stripe-preparar.mjs';
 
 export const CORREO='prueba@example.com';
+export const TITULAR=titularFromEnv({LEGAL_NOMBRE:'Nombre de Mentira',LEGAL_NIF:'00000000-FALSO',LEGAL_DOMICILIO:'Calle Inventada 0, 00000 Ningún Sitio',LEGAL_CORREO:'contacto@example.com',LEGAL_TELEFONO:'000 000 000'});
 const RAÍZ=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),DÍA=86400000,INTENTOS=5;
 const esc=texto=>String(texto??'').replace(/[&<>"']/g,uno=>`&#${uno.charCodeAt(0)};`);
 const euros=céntimos=>(céntimos/100).toFixed(2).replace('.',',')+' €';
@@ -26,11 +30,16 @@ const ESTADOS={active:'activa',past_due:'cobro fallido, reintentando',canceled:'
 export async function arrancar({clave='',puerto=4450,fetch:pedir=globalThis.fetch,cada=3000,decir=console.log}={}){
   if(clave&&modeOf(clave)==='real')throw new Aviso('Esa clave es REAL: mueve dinero de verdad. Aquí solo valen las de pruebas, que empiezan por sk_test_. No se ha hecho nada.');
   // Aunque haya variables de producción puestas, aquí no se usan.
-  for(const una of Object.keys(process.env))if(/^(SUPABASE|STRIPE|APPLE|OPENAI|ADSENSE|ADS|REVIEW|CRON|MODERATION|VERCEL)(_|$)/.test(una))delete process.env[una];
+  for(const una of Object.keys(process.env))if(/^(SUPABASE|STRIPE|APPLE|OPENAI|ADSENSE|ADS|REVIEW|CRON|MODERATION|VERCEL|LEGAL|BREVO|CORREO)(_|$)/.test(una))delete process.env[una];
   const falso=clave?null:createSimulado(),llave=clave||falso.clave,red=falso?falso.fetch:pedir,ahora=falso?falso.ahora:Date.now,stripe=cliente(llave,red);
   const secreto='whsec_'+randomBytes(24).toString('hex'),desde=Math.floor(ahora()/1000)-300;
   const {precios}=await preparar({clave:llave,web:`http://127.0.0.1:${puerto}`,fetch:red,decir:línea=>{if(!falso&&/^(Hecho|OJO: El precio)/.test(línea))decir(línea)}});
   let origen='',suscripción=null,últimoMensaje='',quejado=false,cerrado=false,reloj;
+  // Brevo de mentira: guarda los correos, sin mandarlos, y no repite uno con la misma clave.
+  const correos=[],correo=createCorreo({clave:'de-mentira',remitente:'no-responder@example.com',fetch:async(url,{body})=>{
+    const dato=JSON.parse(body);if(correos.some(uno=>uno.headers.idempotencyKey===dato.headers.idempotencyKey))return Response.json({code:'duplicate_parameter'},{status:400});
+    correos.push({...dato,cuándo:ahora()});return Response.json({messageId:'<de-mentira>'},{status:201});
+  }});
   const sesiones=new Set(),entregados=new Set(),fallos=new Map();
 
   // Lo que pide el servidor a Stripe. Se apuntan las páginas de pago de esta prueba, y las de mentira se abren aquí.
@@ -68,10 +77,12 @@ export async function arrancar({clave='',puerto=4450,fetch:pedir=globalThis.fetc
     return sub;
   }
   const final=sub=>Math.max(...sub.items.data.map(uno=>uno.current_period_end))*1000;
+  // Antes del final se para 20 días antes, para que llegue el correo de renovación con su fecha.
+  const acercar=async sub=>{const falta=final(sub)-20*DÍA-ahora();if(falta>0){falso.adelantar(falta);await leer()}};
   const pasar=días=>()=>{falso.adelantar(días*DÍA);return `Han pasado ${días} días.`};
   const TIEMPO={
-    periodo:['Adelantar al final del periodo','Se renueva o, si estaba de baja, termina.',async()=>{const sub=await viva();falso.adelantar(Math.max(0,final(sub)-ahora()));return sub.cancel_at_period_end?'Ha terminado el periodo pagado: ya no debe tener Plus.':'Ha terminado el periodo y ha tocado renovar.'}],
-    fallo:['Adelantar y que falle el cobro','El juego deja Plus tres días más mientras Stripe reintenta.',async()=>{const sub=await viva();if(sub.cancel_at_period_end)throw new Aviso('Está de baja: ya no hay cobro que pueda fallar.');falso.fallarCobro(sub.id);return 'El cobro de la renovación ha fallado. Sigue con Plus unos días. Se arregla en «Gestionar mi suscripción».'}],
+    periodo:['Adelantar al final del periodo','Se renueva o, si estaba de baja, termina.',async()=>{const sub=await viva();await acercar(sub);falso.adelantar(Math.max(0,final(sub)-ahora()));return sub.cancel_at_period_end?'Ha terminado el periodo pagado: ya no debe tener Plus.':'Ha terminado el periodo y ha tocado renovar.'}],
+    fallo:['Adelantar y que falle el cobro','El juego deja Plus tres días más mientras Stripe reintenta.',async()=>{const sub=await viva();if(sub.cancel_at_period_end)throw new Aviso('Está de baja: ya no hay cobro que pueda fallar.');await acercar(sub);falso.fallarCobro(sub.id);return 'El cobro de la renovación ha fallado. Sigue con Plus unos días. Se arregla en «Gestionar mi suscripción».'}],
     dias3:['Pasan 3 días','',pasar(3)],mes:['Pasan 30 días','',pasar(30)]
   };
   const ACCIONES={
@@ -89,7 +100,7 @@ export async function arrancar({clave='',puerto=4450,fetch:pedir=globalThis.fetc
   const página=(título,cuerpo)=>`<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(título)}</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f3f4f6;color:#16181d;font:16px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}.cinta{background:#ffd43b;padding:12px 16px;text-align:center;font-weight:700}
 main{max-width:520px;margin:0 auto;padding:20px 16px}h1{font-size:24px;line-height:1.2}form{margin:0 0 12px}button{width:100%;min-height:48px;border:0;border-radius:10px;background:#1f3fd1;color:#fff;font:inherit;font-weight:600;padding:10px}
-small{display:block;color:#555b66;margin-top:4px}.nota{background:#fff;border-radius:10px;padding:12px 16px;margin-bottom:20px}.nota p{margin:4px 0}a{color:#1f3fd1}</style>
+iframe{width:100%;height:320px;border:1px solid #d5d8de;border-radius:10px;background:#fff}small{display:block;color:#555b66;margin-top:4px}.nota{background:#fff;border-radius:10px;padding:12px 16px;margin-bottom:20px}.nota p{margin:4px 0}a{color:#1f3fd1}</style>
 <div class="cinta">${falso?'DE MENTIRA · Esto no es Stripe y nadie cobra nada':'PRUEBAS · Dinero de mentira'}</div><main><h1>${esc(título)}</h1>${cuerpo}</main></html>`;
   const botón=(ruta,texto,nota='')=>`<form method="post" action="${esc(ruta)}"><button>${esc(texto)}</button>${nota?`<small>${esc(nota)}</small>`:''}</form>`;
   const cuadro=(...líneas)=>`<div class="nota">${líneas.filter(Boolean).map(una=>`<p>${esc(una)}</p>`).join('')}</div>`;
@@ -100,6 +111,7 @@ small{display:block;color:#555b66;margin-top:4px}.nota{background:#fff;border-ra
       sub?.cancel_at_period_end&&sub.status!=='canceled'&&'De baja: no se vuelve a cobrar',
       sub&&(fila?.until>ahora()?`En el juego: tiene Plus hasta el ${fecha(fila.until)}`:'En el juego: no tiene Plus'))+
       Object.entries(ACCIONES).map(([nombre,[texto,nota]])=>botón('/prueba/'+nombre,texto,nota)).join('')+
+      `<h2>Correos</h2>${correos.length?correos.map(uno=>cuadro(`${fecha(uno.cuándo)} · Para ${uno.to[0].email}`,uno.subject)+`<iframe sandbox title="${esc(uno.subject)}" srcdoc="${esc(uno.htmlContent)}"></iframe>`).reverse().join(''):cuadro('Todavía no se ha mandado ninguno.')}`+
       `<p>Después de cada botón, vuelve al juego y recarga la página.${falso?'':' Los avisos tardan unos segundos. Renovar, fallar un cobro y adelantar el tiempo solo se puede con el Stripe de mentira.'}</p><p><a href="/">Volver al juego</a></p>`);
   }
   function pago(id,paso){
@@ -148,12 +160,12 @@ small{display:block;color:#555b66;margin-top:4px}.nota{background:#fff;border-ra
   const datos=fs.mkdtempSync(path.join(os.tmpdir(),'faraday-cobro-')),borrar=()=>fs.rmSync(datos,{recursive:true,force:true,maxRetries:3});
   process.env.DAYS_DIRECTORY=path.join(datos,'days');
   let servidor;
-  try{servidor=await servirCuentas({raiz:RAÍZ,datos,puerto,ahora,extra,stripe:createStripe({secret:llave,webhookSecret:secreto,price:precios.month,priceYear:precios.year,fetch:puente,now:ahora})})}
+  try{servidor=await servirCuentas({raiz:RAÍZ,datos,puerto,ahora,extra,titular:TITULAR,correo,stripe:createStripe({secret:llave,webhookSecret:secreto,price:precios.month,priceYear:precios.year,fetch:puente,now:ahora})})}
   catch(error){borrar();if(error?.code==='EADDRINUSE')throw new Aviso(`El puerto ${puerto} está ocupado. Cierra la otra prueba o añade --puerto ${puerto+1}.`);throw error}
   origen=`http://127.0.0.1:${servidor.address().port}`;
   // El Stripe de mentira avisa al momento; al de verdad hay que preguntarle.
   if(falso)await leer();else vigilar();
-  return {origen,datos,falso,leer,async cerrar(){cerrado=true;clearTimeout(reloj);await cola;servidor.closeAllConnections();await new Promise(listo=>servidor.close(listo));borrar()}};
+  return {origen,datos,falso,correos,leer,async cerrar(){cerrado=true;clearTimeout(reloj);await cola;servidor.closeAllConnections();await new Promise(listo=>servidor.close(listo));borrar()}};
 }
 
 export function opciones(args){
@@ -178,7 +190,7 @@ ${mentira?'STRIPE DE MENTIRA: no hay cuenta, ni internet, ni dinero.':'TU STRIPE
      ${mentira?'Tarjeta rechazada       ':'4000 0000 0000 0002     '}  sale el rechazo, no se cobra y puedes probar otra
      ${mentira?'La que pide confirmación':'4000 0027 6000 3184     '}  pregunta antes: si confirmas, Plus; si no, nada
 5. En tu perfil, «Gestionar mi suscripción» y cancela: debes seguir con Plus hasta la fecha pagada.
-6. ${mentira?'Renovar, cobro fallido, devolución y adelantar el tiempo':'Baja y devolución'}:  ${origen}/prueba
+6. ${mentira?'Renovar, cobro fallido, devolución y adelantar el tiempo':'Baja y devolución'}, y los correos:  ${origen}/prueba
 
 Para acabar, pulsa Ctrl+C. Se borra todo lo de la prueba en este ordenador.${mentira?'':'\nEn Stripe, en pruebas, se quedan el producto, los precios y los clientes de mentira.'}
 `;

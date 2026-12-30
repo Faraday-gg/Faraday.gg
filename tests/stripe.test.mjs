@@ -8,9 +8,14 @@ import {randomUUID,createHash,createHmac} from 'node:crypto';
 import {createApi} from '../lib/api.mjs';
 import {fileStore} from '../lib/stores.mjs';
 import {createStripe,BILLING,PLUS_PRICES} from '../lib/stripe.mjs';
+import {titularFromEnv} from '../lib/titular.mjs';
+import {createCorreo} from '../lib/correo.mjs';
 
 const SECRET='sk_test_prueba',WHSEC='whsec_prueba',PRICE='price_prueba',DAY=86400000;
 let clock=Date.parse('2026-11-20T09:00:00Z');
+// Lo demás que hace falta para vender: titular y correo de mentira.
+const venta={titular:titularFromEnv({LEGAL_NOMBRE:'Nombre de Mentira',LEGAL_NIF:'00000000-FALSO',LEGAL_DOMICILIO:'Calle Inventada 0',LEGAL_CORREO:'contacto@example.test',LEGAL_TELEFONO:'000 000 000'}),
+  correo:createCorreo({clave:'de-mentira',remitente:'no-responder@example.test',fetch:async()=>Response.json({},{status:201})})};
 const hashOf=player=>createHash('sha256').update(player).digest('hex');
 // La firma que pondría Stripe en un aviso.
 const sign=(raw,secret=WHSEC,at=clock)=>{const t=Math.floor(at/1000);return `t=${t},v1=${createHmac('sha256',secret).update(`${t}.${raw}`).digest('hex')}`};
@@ -30,9 +35,9 @@ async function fake(url,init={}){
 }
 const sent=()=>calls.at(-1);
 
-// Sin claves, la suscripción no se puede contratar.
-assert.equal(createStripe().enabled,false);assert.equal(createStripe({secret:SECRET}).enabled,false);assert.equal(await createStripe().priceInfo(),null);
-const stripe=createStripe({secret:SECRET,webhookSecret:WHSEC,price:PRICE,fetch:fake,now:()=>clock});assert.equal(stripe.enabled,true);
+// Con la clave se atiende; para vender hace falta lo demás (tests/correo.test.mjs).
+assert.equal(createStripe().enabled,false);assert.equal(createStripe({secret:SECRET}).enabled,true);assert.equal(await createStripe().priceInfo(),null);
+const stripe=createStripe({secret:SECRET,webhookSecret:WHSEC,price:PRICE,priceYear:'price_anual',fetch:fake,now:()=>clock});assert.equal(stripe.enabled,true);
 
 // La firma de los avisos: HMAC-SHA256 de «hora.cuerpo» con el secreto, en la cabecera Stripe-Signature.
 {
@@ -63,15 +68,15 @@ const stripe=createStripe({secret:SECRET,webhookSecret:WHSEC,price:PRICE,fetch:f
   // El final del periodo va en los artículos de la suscripción; en versiones antiguas de la API, en la suscripción.
   subs.set('sub_nueva',{id:'sub_nueva',status:'active',customer:'cus_1',metadata:{player},items:{data:[{current_period_end:1800000000},{current_period_end:1800000500}]}});
   subs.set('sub_vieja',{id:'sub_vieja',status:'trialing',customer:{id:'cus_2'},metadata:{},current_period_end:1790000000});
-  assert.deepEqual(await stripe.subscription('sub_nueva'),{id:'sub_nueva',player,customer:'cus_1',status:'active',periodEnd:1800000500000});
-  assert.deepEqual(await stripe.subscription('sub_vieja'),{id:'sub_vieja',player:null,customer:'cus_2',status:'trialing',periodEnd:1790000000000});
+  assert.deepEqual(await stripe.subscription('sub_nueva'),{id:'sub_nueva',player,customer:'cus_1',status:'active',periodEnd:1800000500000,plan:'month',amount:null,currency:'eur',start:0,ending:false,sent:{alta:null,renovacion:null}});
+  const vieja=await stripe.subscription('sub_vieja');assert.deepEqual([vieja.player,vieja.customer,vieja.status,vieja.periodEnd],[null,'cus_2','trialing',1790000000000]);
   await assert.rejects(stripe.subscription('sub_no_existe'),/Stripe respondió 404/);
 }
 
 const directory=fs.mkdtempSync(path.join(os.tmpdir(),'casi-stripe-'));
 const auth={async current(request,read){const value=read(request,'faraday_sesion');if(!value)return null;const [flag,id]=value.includes(':')?value.split(':'):['',value];return {account:{id:'u-'+id,email:flag?'':id.slice(0,8)+'@example.test',player:id},cookies:[]}}};
 const store=fileStore(path.join(directory,'answers.json'));
-const api=createApi({playedDays:async()=>200,store,persistDays:false,now:()=>clock,auth,stripe,log:()=>{}});
+const api=createApi({playedDays:async()=>200,store,persistDays:false,now:()=>clock,auth,stripe,...venta,log:()=>{}});
 const plain=createApi({playedDays:async()=>200,store:fileStore(path.join(directory,'otro','answers.json')),persistDays:false,now:()=>clock,auth,log:()=>{}});
 async function post(body,session,on=api,host='juego.faraday.test'){
   const headers={'Content-Type':'application/json',host};if(session)headers.cookie='faraday_sesion='+session;
@@ -100,15 +105,14 @@ try{
   assert.deepEqual((await post({action:'suscribirse'},luis,plain)).data.code,'cobro');assert.equal((await hook({type:'x'},{on:plain})).status,503);
 
   // Con Stripe: el estado trae el precio. Suscribirse pide cuenta con correo y devuelve la página de pago, que vuelve a esta dirección.
-  const month={amount:499,currency:'eur',interval:'month'};
-  let s=await state(luis);assert.deepEqual([s.plus,s.billing],[false,{enabled:true,price:month,prices:{month},managed:false}]);
+  const month={amount:499,currency:'eur',interval:'month'},year={amount:1499,currency:'eur',interval:'year'};
+  let s=await state(luis);assert.deepEqual([s.plus,s.billing],[false,{enabled:true,price:month,prices:{month,year},managed:false}]);
   // Los precios se ven sin cuenta (decisión 0139). Con Stripe mandan los de Stripe.
-  assert.deepEqual((await post({action:'plan-precios'},null)).data,{enabled:true,prices:{month}});
+  assert.deepEqual((await post({action:'plan-precios'},null)).data,{enabled:true,prices:{month,year}});
   assert.equal((await post({action:'suscribirse'},null)).status,401);assert.equal((await post({action:'suscribirse'},'sin-correo:'+luis)).data.code,'cuenta');
   let r=await post({action:'suscribirse'},luis);assert.deepEqual(r.data,{url:'https://checkout.stripe.test/pagar'});
   assert.deepEqual([sent().form['line_items[0][price]'],sent().form['subscription_data[trial_period_days]']],[PRICE,undefined],'El mensual, sin días gratis');
   assert.match(sent().form['custom_text[submit][message]'],/cada mes por el mismo importe/);
-  await post({action:'suscribirse',plan:'year'},luis);assert.equal(sent().form['line_items[0][price]'],PRICE,'Sin precio anual se pide el mensual');
   assert.deepEqual([sent().form.client_reference_id,sent().form.customer_email,sent().form.success_url],[hash,luis.slice(0,8)+'@example.test','http://juego.faraday.test/?suscripcion=ok']);
   assert.equal((await post({action:'gestionar-suscripcion'},luis)).data.code,'sin-suscripcion');
   assert.equal((await state(luis)).plus,false,'Abrir la página de pago no da la suscripción');
@@ -169,8 +173,7 @@ try{
     assert.deepEqual(createStripe({secret:SECRET,price:PRICE}).plans(),['month']);assert.deepEqual(createStripe({priceYear:'price_anual'}).plans(),[]);
     const both=createStripe({secret:SECRET,webhookSecret:WHSEC,price:PRICE,priceYear:'price_anual',trialDays:'7',fetch:fake,now:()=>clock});
     assert.deepEqual(both.plans(),['month','year']);
-    const full=createApi({playedDays:async()=>200,store,persistDays:false,now:()=>clock,auth,stripe:both,log:()=>{}});
-    const year={amount:1499,currency:'eur',interval:'year'};
+    const full=createApi({playedDays:async()=>200,store,persistDays:false,now:()=>clock,auth,stripe:both,...venta,log:()=>{}});
     assert.deepEqual((await post({action:'plan-precios'},null,full)).data,{enabled:true,prices:{month,year}});
     const nueva=randomUUID();await post({action:'guardar',state:{v:1,xp:0},delta:0},nueva,full);
     assert.deepEqual((await post({action:'estado'},nueva,full)).data.billing,{enabled:true,price:month,prices:{month,year},managed:false});

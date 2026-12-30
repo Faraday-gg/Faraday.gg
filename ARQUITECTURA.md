@@ -35,11 +35,13 @@ Datos de referencia para todo el equipo (Luis y Álvaro). Aquí solo van identif
 | Storage | Almacén público `imagenes` con las 21 fotografías (migración `20261109222550_almacen_imagenes`). |
 | Acceso | Solo desde el servidor con la clave secreta; la clave pública no da acceso a nada ([decisión 0002](docs/decisiones/0002-acceso-a-supabase-solo-desde-el-servidor.md)) |
 | Conector MCP para agentes | `supabase-casi-casi` (apunta a este proyecto) |
-| Proyecto de Vercel | `faraday-gg`, en la cuenta Hobby de Álvaro (`sistemavivacegroup`, ámbito `faraday-game`). Solo él accede al panel. Conectado a `Faraday-gg/Faraday.gg` con la app de Vercel instalada en la organización ([decisión 0006](docs/decisiones/0006-vercel-hobby-en-la-cuenta-de-alvaro.md)). |
-| Producción (Vercel) | Rama `main` → <https://faraday-gg.vercel.app> |
+| Proyecto de Vercel | `faraday-gg`, en la cuenta Hobby de Luis (equipo `Avora`, usuario `avorarpp`) desde el 21-12-2026 ([bitácora](docs/bitacora/2026-12.md)). Conectado a `Faraday-gg/Faraday.gg`. La cuenta anterior, la de Álvaro ([decisión 0006](docs/decisiones/0006-vercel-hobby-en-la-cuenta-de-alvaro.md)), está bloqueada. |
+| Producción (Vercel) | Rama `main` → <https://faraday-gg-two.vercel.app>. La antigua, `faraday-gg.vercel.app`, ya no responde. |
 | Preview de `preprod` | <https://faraday-gg-git-preprod-faraday-game.vercel.app>, que se actualiza con cada merge en `preprod`. Abierta sin iniciar sesión, como el resto de despliegues ([decisión 0007](docs/decisiones/0007-preview-de-vercel-sin-login.md)). |
 | Funciones y variables | Región `fra1` (Frankfurt), según `vercel.json`. Variables en Production y Preview: `SUPABASE_URL` y `SUPABASE_SECRET_KEY` (tipo *Secret*: su valor no se puede volver a leer en el panel). Ver [Despliegue](#despliegue-vercel-y-supabase). |
-| Stripe (cobro de la suscripción) | **Sin cuenta todavía.** El código está en `lib/stripe.mjs` ([decisión 0077](docs/decisiones/0077-cobro-con-stripe.md)). Necesita, solo en Production, las variables `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` y `STRIPE_PRICE_ID` y `STRIPE_PRICE_ID_YEAR` para el plan anual ([decisión 0139](docs/decisiones/0139-plus-mensual-y-anual.md); sin ella solo se contrata el mensual), y un destino de avisos en Stripe que apunte a `/api/stripe`. Sin ellas la suscripción no se puede contratar y todo lo demás funciona. No se ponen en Preview: comparte la base de datos con producción. |
+| Stripe (cobro de la suscripción) | **Sin cuenta todavía.** El código está en `lib/stripe.mjs` ([decisión 0077](docs/decisiones/0077-cobro-con-stripe.md)). Solo se vende con **todo** esto en Production: `STRIPE_SECRET_KEY` (real), `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_ID` y `STRIPE_PRICE_ID_YEAR` ([decisión 0139](docs/decisiones/0139-plus-mensual-y-anual.md)), los cinco datos del titular y el correo. Si falta algo, el registro dice qué. Con la clave y el secreto de los avisos se sigue atendiendo a quien ya paga. No se ponen en Preview: comparte la base de datos con producción. Pasos: [docs/plus-web.md](docs/plus-web.md). |
+| Titular (datos legales) | **Sin poner todavía.** `LEGAL_NOMBRE`, `LEGAL_NIF`, `LEGAL_DOMICILIO`, `LEGAL_CORREO` y `LEGAL_TELEFONO`, solo en Production y nunca en el repositorio. `scripts/escribir-titular.mjs` los escribe en `dist/legal/` al desplegar, con los cuatro primeros; el teléfono solo hace falta para vender. |
+| Brevo (correo de Plus) | **Sin cuenta todavía.** `lib/correo.mjs` manda la confirmación y el aviso de renovación del plan anual. Necesita `BREVO_API_KEY` y `CORREO_REMITENTE`, solo en Production. |
 | Google AdSense (anuncios laterales) | **Sin cuenta todavía**, y sin dominio propio aprobado. El código está en `lib/publicidad.mjs` y `dist/side-ads.js` ([decisión 0143](docs/decisiones/0143-anuncios-laterales.md)); hoy las columnas son simuladas. Necesita, **solo en Production**, `ADSENSE_CLIENT` (`ca-pub-` y 16 cifras), `ADSENSE_SLOT_LEFT` y `ADSENSE_SLOT_RIGHT`. Con `ADSENSE_CLIENT`, `/ads.txt` sirve la línea de Google; sin ella da 404. `ADS_DISABLED` (`1` o `true`) quita las columnas. No se ponen en Preview: comparte la base de datos con producción y no es el dominio aprobado. Pasos para activarlo: [docs/anuncios-activacion.md](docs/anuncios-activacion.md). |
 
 ### Un solo entorno de Supabase
@@ -124,6 +126,8 @@ lib/ascension-store.mjs  Persistencia local y Supabase con versión optimista
 content/ascension.json   Banco privado de 99 categorías (33 abiertas) y unas 29.000 respuestas, fuentes y rareza editorial
 lib/continuaciones.mjs   Recibos, contadores por modalidad/día y retos extra de práctica (POST /api/continuacion)
 lib/publicidad.mjs       Anuncios laterales: proveedor según entorno y variables (GET /api/publicidad) y contenido de /ads.txt (decisión 0143)
+lib/titular.mjs          Datos del titular desde las variables de entorno y su sitio en las páginas legales
+lib/correo.mjs           Correo propio de Plus con Brevo: confirmación, desistimiento y renovación
 lib/tendencias.mjs       Edición diaria y puntuación de Traza la tendencia
 content/tendencias*.json Banco vigente de 108 gráficas y bancos anteriores para partidas iniciadas
 lib/api.mjs              Lógica de la API (Request → Response), compartida
@@ -160,6 +164,7 @@ lib/publicar.mjs         Publicación incremental de jornadas, preguntas e imág
 lib/generar.mjs          Generación de la jornada de mañana con la API de OpenAI (decisión 0017)
 lib/auth.mjs             Inicio de sesión con Supabase Auth desde el servidor (decisión 0022)
 scripts/generar-jornada.mjs  La ejecuta a mano (--prueba para verla sin guardar)
+scripts/escribir-titular.mjs  Escribe los datos del titular en dist/legal/ (build de Vercel, antes de publicar)
 scripts/publicar-contenido.mjs  La ejecuta (build de producción de Vercel o a mano)
 research/                Fuentes, análisis y scripts de preparación editorial
 tests/                   Integración del servidor local, contenido editorial, función de Vercel, publicación y generación
@@ -309,7 +314,7 @@ Variables de entorno de la función, iguales en Production y Preview (solo por n
 
 La rama de producción de Vercel es `main`, aunque la rama por defecto del repositorio sea `preprod`. Producción se actualiza cada vez que `preprod` pasa a `main`. Una variable de entorno nueva solo llega a los despliegues posteriores: tras añadirla hay que volver a desplegar. Las jornadas futuras del banco se calculan al vuelo, sin estado: un cambio en el banco editorial cambia también las fechas aún no jugadas.
 
-El repositorio es público y está en la organización `Faraday-gg`. Por eso, en el plan Hobby se despliegan los commits de cualquiera de los dos, aunque el proyecto sea de Álvaro. Ver [decisión 0006](docs/decisiones/0006-vercel-hobby-en-la-cuenta-de-alvaro.md).
+El repositorio es público y está en la organización `Faraday-gg`. Por eso, en el plan Hobby se despliegan los commits de cualquiera de los dos, aunque el proyecto sea de uno solo.
 
 Pendiente: copias de seguridad y retención de datos, y observabilidad más allá de los registros de Vercel.
 

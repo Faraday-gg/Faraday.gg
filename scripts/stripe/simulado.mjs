@@ -6,6 +6,7 @@
 //   falso.adelantar(ms): mueve el reloj y hace lo que tocara en ese tiempo (renovar, reintentar, dar de baja, caducar).
 //   falso.entregar(enviar): entrega los avisos pendientes, firmados, a cada destino. falso.firmar(aviso, secreto): uno suelto.
 //   falso.servidor(puerto): lo mismo por HTTP.
+// invoice.upcoming sale 30 días antes de renovar, si caben en el periodo, y no si está de baja: lo segundo es una suposición.
 // Diferencias a propósito: la factura de una renovación se cobra al momento (Stripe espera cerca de una hora) y los
 // reintentos de un cobro fallido son fijos, a los 3, 5 y 7 días; al último fallo, la suscripción se cancela.
 import http from 'node:http';
@@ -167,6 +168,12 @@ export function createSimulado({clave='sk_test_simulada',now=Date.now,cuenta={},
     item.current_period_start=item.current_period_end;item.current_period_end=periodEnd(sub.billing_cycle_anchor,item.price.recurring,++sub.cycles);
     emit('customer.subscription.updated',sub,previous);charge(invoiceFor(sub,'subscription_cycle'));return sub;
   }
+  // El aviso de que se acerca una renovación. Su factura todavía no existe: no lleva identificador.
+  function upcoming(sub){
+    const item=sub.items.data[0],total=item.price.unit_amount*item.quantity;sub.warned=item.current_period_end;
+    emit('invoice.upcoming',{object:'invoice',livemode,customer:sub.customer,customer_email:all.get(sub.customer)?.email??null,currency:sub.currency,status:'draft',billing_reason:'upcoming',amount_due:total,total,next_payment_attempt:item.current_period_end,
+      parent:{type:'subscription_details',quote_details:null,subscription_details:{subscription:sub.id,metadata:{...sub.metadata}}}});
+  }
   const live=key=>{const sub=need('subscription',key);if(!['active','past_due','trialing'].includes(sub.status))bad(`This subscription cannot be updated because it is ${sub.status}.`);return sub};
   // La factura por su identificador, o la última de una suscripción.
   const bill=key=>all.get(key)?.object==='subscription'?need('invoice',all.get(key).latest_invoice):need('invoice',key);
@@ -181,7 +188,7 @@ export function createSimulado({clave='sk_test_simulada',now=Date.now,cuenta={},
     const {items,data}=session.hidden,price=all.get(items[0].price),start=seconds(),subId=id('sub');
     const sub=save({id:subId,object:'subscription',created:start,start_date:start,livemode,customer:owner.id,currency:price.currency,status:'active',collection_method:'charge_automatically',billing_cycle_anchor:start,billing_mode:{type:'flexible'},cancel_at:null,cancel_at_period_end:false,canceled_at:null,ended_at:null,cancellation_details:{comment:null,feedback:null,reason:null},description:data?.description??null,latest_invoice:null,metadata:merge({},data?.metadata),trial_start:null,trial_end:null,
       items:{object:'list',has_more:false,url:'/v1/subscription_items?subscription='+subId,data:[{id:id('si'),object:'subscription_item',created:start,metadata:{},quantity:items[0].quantity,subscription:subId,price:structuredClone(price),current_period_start:start,current_period_end:periodEnd(start,price.recurring,1)}]}});
-    Object.defineProperty(sub,'cycles',{value:1,writable:true});
+    Object.defineProperty(sub,'cycles',{value:1,writable:true});Object.defineProperty(sub,'warned',{value:0,writable:true});
     emit('customer.subscription.created',sub);const invoice=invoiceFor(sub,'subscription_create');charge(invoice);
     Object.assign(session,{status:'complete',payment_status:'paid',customer:owner.id,customer_details:{...session.customer_details,email:owner.email},subscription:sub.id,invoice:invoice.id,url:null});
     emit('checkout.session.completed',session);
@@ -199,6 +206,7 @@ export function createSimulado({clave='sk_test_simulada',now=Date.now,cuenta={},
     for(const session of of('checkout.session'))if(session.status==='open')steps.push({at:session.expires_at,run:()=>expire(session)});
     for(const sub of of('subscription'))if(['active','past_due','trialing'].includes(sub.status)){
       const end=sub.items.data[0].current_period_end;steps.push({at:sub.cancel_at?Math.min(sub.cancel_at,end):end,run:()=>sub.cancel_at_period_end||sub.cancel_at&&sub.cancel_at<=seconds()?finish(sub):renew(sub)});
+      const notice=end-30*DAY;if(notice>sub.items.data[0].current_period_start&&sub.warned!==end&&!sub.cancel_at)steps.push({at:notice,run:()=>upcoming(sub)});
       const open=of('invoice').find(invoice=>invoice.id===sub.latest_invoice&&invoice.status==='open'&&invoice.next_payment_attempt);if(open)steps.push({at:open.next_payment_attempt,run:()=>charge(open)});
     }
     return steps.sort((a,b)=>a.at-b.at)[0]||null;

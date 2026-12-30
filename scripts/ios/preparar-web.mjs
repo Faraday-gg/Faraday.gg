@@ -7,10 +7,12 @@
 // --solo-avisar: si queda algún texto que en la app no puede salir (textos.mjs), lo dice pero no se para. Solo para probar.
 // FARADAY_API (variable de entorno): a qué servidor llama la app, por ejemplo http://localhost:4173 en las pruebas de
 //   GitHub. Solo cambia esa dirección en la copia: los enlaces que se comparten llevan siempre a la web publicada.
+// LEGAL_NOMBRE y las demás (lib/titular.mjs): los datos del titular en los textos legales. Sin ellas quedan los huecos.
 // --ayuda: enseña esto y no toca nada.
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {rellenarLegales,titularFromEnv} from '../../lib/titular.mjs';
 import {cadenas,revisarTextos} from './textos.mjs';
 
 export const WEB='https://faraday-gg-two.vercel.app';
@@ -146,7 +148,7 @@ function pedidos(destino,archivos){
   return vistos;
 }
 
-export async function preparar({raiz,destino,three,sinRed=false,web=WEB,api=servidorDeLaApi(process.env.FARADAY_API),calendarioDe=calendario}){
+export async function preparar({raiz,destino,three,sinRed=false,web=WEB,api=servidorDeLaApi(process.env.FARADAY_API),calendarioDe=calendario,titular=titularFromEnv()}){
   const origen=path.join(raiz,'dist');
   if(path.basename(destino)!=='www')parar('la carpeta de destino tiene que llamarse «www» (se borra entera)');
   if(!fs.existsSync(three))parar('falta three.js en '+three+' (npm ci en ios-app/)');
@@ -160,7 +162,7 @@ export async function preparar({raiz,destino,three,sinRed=false,web=WEB,api=serv
   const nombres=carpeta=>fs.readdirSync(path.join(destino,carpeta)).map(uno=>carpeta?carpeta+'/'+uno:uno);
 
   guardar('index.html',transformarIndex(leer('index.html')));
-  for(const nombre of nombres('legal').filter(uno=>uno.endsWith('.html')))guardar(nombre,cabecera(sinSoloWeb(leer(nombre).replace(/\r\n/g,'\n'),nombre),nombre,'../'));
+  for(const nombre of nombres('legal').filter(uno=>uno.endsWith('.html')))guardar(nombre,cabecera(sinSoloWeb(rellenarLegales(leer(nombre).replace(/\r\n/g,'\n'),titular),nombre),nombre,'../'));
 
   // Los que nadie pide tampoco viajan: hoy, el lobby en 3D (la portada no lo carga) y questions.json (es del servidor).
   const código=[...nombres(''),...nombres('legal'),...nombres('armario')].filter(uno=>/\.(js|css|json|html)$/.test(uno)),quedan=pedidos(destino,código),sobran=código.filter(uno=>!quedan.has(uno));

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import fs from 'node:fs';
 import http from 'node:http';
-import {arrancar,instrucciones,opciones,CORREO} from '../scripts/probar-cobro.mjs';
+import {arrancar,instrucciones,opciones,CORREO,TITULAR} from '../scripts/probar-cobro.mjs';
 import {createSimulado} from '../scripts/stripe/simulado.mjs';
 
 const DAY=86400000,LIVE='sk_live_ClaveDeMentira456',TEST='sk_test_ClaveDePrueba123',GUION='scripts/probar-cobro.mjs';
@@ -42,13 +42,13 @@ function navegador(origen){
 
 // Las variables de Supabase apuntan a un servidor trampa: nadie lo llama en todo el recorrido.
 let trampa=0;const cepo=http.createServer((req,res)=>{trampa++;res.end('{}')});await new Promise(listo=>cepo.listen(0,'127.0.0.1',listo));
-const ponerVariables=()=>Object.assign(process.env,{SUPABASE_URL:`http://127.0.0.1:${cepo.address().port}`,SUPABASE_SECRET_KEY:'mentira',STRIPE_SECRET_KEY:LIVE,STRIPE_PRICE_ID:'price_de_produccion'});
+const ponerVariables=()=>Object.assign(process.env,{SUPABASE_URL:`http://127.0.0.1:${cepo.address().port}`,SUPABASE_SECRET_KEY:'mentira',STRIPE_SECRET_KEY:LIVE,STRIPE_PRICE_ID:'price_de_produccion',LEGAL_NOMBRE:'De producción',BREVO_API_KEY:'de-produccion'});
 
 // Con el Stripe de mentira: alta anual, ya soy Plus, renovar, cobro fallido, arreglarlo, devolver, baja y final.
 {
   ponerVariables();
   const prueba=await arrancar({puerto:0,decir(){}}),yo=navegador(prueba.origen),{falso}=prueba;
-  assert.ok(fs.existsSync(prueba.datos));for(const una of ['SUPABASE_URL','SUPABASE_SECRET_KEY','STRIPE_SECRET_KEY'])assert.equal(process.env[una],undefined);
+  assert.ok(fs.existsSync(prueba.datos));for(const una of ['SUPABASE_URL','SUPABASE_SECRET_KEY','STRIPE_SECRET_KEY','LEGAL_NOMBRE','BREVO_API_KEY'])assert.equal(process.env[una],undefined);
   assert.equal((await yo.ir('/')).status,200);
   const panel=async()=>(await yo.ir('/prueba')).texto,pulsar=async nombre=>{const r=await yo.ir('/prueba/'+nombre,{form:true});assert.deepEqual([r.status,r.a],[303,'/prueba']);return await panel()};
   assert.match(await panel(),/DE MENTIRA[\s\S]*Todavía no hay suscripción/);assert.match(await pulsar('baja'),/No hay ninguna suscripción en marcha/);assert.match(await pulsar('devolver'),/ningún cobro/);
@@ -63,8 +63,12 @@ const ponerVariables=()=>Object.assign(process.env,{SUPABASE_URL:`http://127.0.0
   const alta=await yo.plus();assert.deepEqual([alta.plus,alta.billing.managed],[true,true]);assert.ok(alta.plusUntil>falso.ahora()+365*DAY);
   assert.match((await yo.ir(pago)).texto,/ya está cerrada/);assert.equal((await yo.progreso('suscribirse',{plan:'year'})).status,409);
   assert.match(await panel(),/activa, 9,99 € al año[\s\S]*tiene Plus hasta/);
+  // El correo de confirmación se ve en el panel, con el titular de mentira, que sale también en los términos. No se manda.
+  assert.deepEqual(prueba.correos.map(uno=>[uno.to[0].email,uno.subject]),[[CORREO,'Ya tienes Faraday Plus']]);assert.ok(prueba.correos[0].textContent.includes(prueba.origen+'/')&&prueba.correos[0].textContent.includes(TITULAR.domicilio));
+  assert.match(await panel(),/<iframe sandbox title="Ya tienes Faraday Plus"/);assert.ok((await yo.ir('/legal/terminos.html')).texto.includes(TITULAR.nombre));
 
   assert.match(await pulsar('periodo'),/ha tocado renovar/);const renovada=await yo.plus();assert.ok(renovada.plus&&renovada.plusUntil>alta.plusUntil+360*DAY);
+  assert.match(prueba.correos.at(-1).subject,/^Tu Plus anual se renueva el/);assert.equal(prueba.correos.length,2);
   assert.match(await pulsar('devolver'),/Devueltos 9,99 €/);assert.equal((await yo.plus()).plus,true,'Hoy, devolver no quita Plus');assert.equal(falso.ver('refund').length,1);
 
   // Cobro fallido: tres días de margen, y al pagar vuelve el periodo entero.
