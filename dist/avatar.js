@@ -32,14 +32,14 @@
   // lo que fue gratis hasta la decisión 0149.
   // En las que tienen colección por cuerpo, la fila lleva la pieza de hombre y la de mujer: misma casilla, mismo precio.
   const at=level=>({level});
-  // pase(temporada, valor) = exclusiva del pase de batalla de esa temporada (lib/pase.mjs): price 0, porque no se vende, ni sale en
-  // cofres, ni se funde; worth = lo que vale, para lo que se da si ya se tiene. soloPlus = va en la pista Plus: en la app de iOS,
-  // que no la tiene, solo se ve si ya se tiene. Al acabar la temporada pasa a la tienda cambiando en su fila pase('t2',900)
-  // por 900: desde ahí se compra, sale en cofres y se funde como las demás, y quien ya la tuviera la conserva. Hay que añadir
-  // entonces esos precios a la rejilla (GRID) de tests/tienda.test.mjs; la tabla del pase no se toca.
+  // pase(temporada, valor) = exclusiva del pase de batalla de esa temporada (lib/pase.mjs). No vuelve nunca: ni se vende, ni sale en
+  // cofres, ni se funde, tampoco cuando acaba la temporada; por eso price es 0 y tests/ganadas.test.mjs no deja que tenga otro.
+  // worth = lo que vale, para lo que se da si ya se tiene. soloPlus = va en la pista Plus: en la app de iOS, que no la tiene,
+  // solo se ve si ya se tiene.
   const pase=(season,worth,more={})=>({pase:season,worth,...more});
-  // El número y el primer día de esas temporadas: hasta ese día (hora de Madrid) el armario no enseña sus piezas.
-  const PASES={t2:{n:2,from:'2027-02-15'}};
+  // El número y las fechas de esas temporadas (hora de Madrid, las dos incluidas): antes, el armario no enseña sus piezas;
+  // después, solo a quien las tiene (over, más abajo).
+  const PASES={t2:{n:2,from:'2027-02-01',to:'2027-03-28'}};
   // Lo que fue gratis y ahora se paga lleva freeUntil = la decisión que le puso precio: quien ya jugaba lo conserva si lo usaba
   // (conserved, más abajo). basic = lo básico del armario (decisión 0149): en las filas, el precio; suelta, la pieza.
   // earlier = los siete gestos que ya costaban desde la 0147.
@@ -661,6 +661,8 @@
   // Las ediciones y las piezas del pase que aún no han salido no se enseñan.
   const madridDay=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}),madridToday=()=>madridDay.format(new Date());
   const pieces=(slot,body)=>{const today=madridToday();return CATALOG.filter(entry=>entry.slot===slot&&(!entry.for||entry.for===body)&&!entry.hidden&&!((entry.edition||PASES[entry.pase])?.from>today))};
+  // La temporada de esa pieza del pase ya acabó: no se puede conseguir. La carta la enseña solo a quien la tiene (progress.js).
+  const over=entry=>!!entry?.pase&&PASES[entry.pase].to<madridToday();
   // Un look siempre completo: las piezas desconocidas (de una versión anterior o más nueva) o del otro cuerpo pasan a las de
   // por defecto. Un look sin cuerpo (anterior a la decisión 0028) es de hombre.
   function normalize(look){
@@ -710,5 +712,5 @@
   }
   // Ya no hay fondos: el avatar se enseña sobre un foco claro.
   const background=()=>'radial-gradient(circle at 50% 36%,#fffdf7 0,#efe7d4 62%,#e4d9bf 100%)';
-  window.Avatar={SLOTS,BODIES,CATALOG,RANKS,earned,PASES,EDITIONS,FINISHES,FINISH_SLOTS,finishable,conserved,DEFAULT,PALETTE,defaults,pieces,find,normalize,resolve,preview,framing,wear,render,background,rarity};
+  window.Avatar={SLOTS,BODIES,CATALOG,RANKS,earned,PASES,over,EDITIONS,FINISHES,FINISH_SLOTS,finishable,conserved,DEFAULT,PALETTE,defaults,pieces,find,normalize,resolve,preview,framing,wear,render,background,rarity};
 })();

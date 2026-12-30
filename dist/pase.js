@@ -143,12 +143,17 @@ ${view.account?'':'<p class="mission-chest">Entra con tu cuenta para que tus res
     const label=`Nivel ${row.level}, ${track==='plus'?'Plus':'gratis'}: ${look.text}. ${state==='claimed'?'Recogido':state==='ready'?'Listo para recoger':state==='waiting'?'Te espera con Plus':'Por conseguir'}`;
     return `<button type="button" class="pase-cell" data-state="${state}" data-kind="${reward.kind}" data-track="${track}" data-pase-level="${row.level}" aria-label="${label}"><span class="pase-cell-art">${look.art}</span><span class="pase-cell-name">${look.name}</span><small>${isGesture(reward)?'Gesto':KIND[reward.kind]}</small>${badge}</button>`;
   }
+  // Las piezas nuevas de la temporada, que no vuelven: se dice aquí una vez, y en su ficha del armario.
+  function only(){
+    const names=view.track.flatMap(row=>[row.free,gratis()?null:row.plus]).filter(one=>one?.kind==='item'&&piece(one)?.pase).map(one=>`«${show(one).name}»`);
+    return names.length?`<p class="mission-chest"><b>Solo en esta temporada:</b> ${new Intl.ListFormat('es').format(names)}.</p>`:'';
+  }
   function track(){
     const cols=view.track.map(row=>`<li class="pase-tier${row.level<view.level?' is-past':row.level===view.level?' is-now':''}" data-tier="${row.level}">${cell(row,'free')}<span class="pase-node"><b>${row.level}</b></span>${gratis()?'':cell(row,'plus')}</li>`).join('');
     const old=view.previous?`<div class="pase-old"><p>Te quedan <b>${view.previous.pending}</b> ${view.previous.pending===1?'premio':'premios'} sin recoger de «${view.previous.name}».</p><button type="button" class="game-secondary" data-pase-old="${view.previous.id}">Recoger</button></div>`:'';
     return `${old}<h3 class="mission-title">Premios${gratis()?'':' <small>los de Plus se recogen de golpe al desbloquearlo</small>'}</h3>
 <div class="pase-rail${gratis()?' is-gratis':''}"><div class="pase-legend" aria-hidden="true"><span>Gratis</span><span></span>${gratis()?'':'<span class="is-plus">👑 Plus</span>'}</div><ol class="pase-track" tabindex="0" aria-label="Premios de la temporada, nivel a nivel">${cols}</ol></div>
-<p class="mission-chest">Subes de nivel con los puntos del pase (PP): ${view.earn.day} por cada misión del día y ${view.earn.daySet} más al recoger las tres, ${view.earn.week} por cada una de la semana y ${view.earn.weekSet} más por las tres, y los de los hitos${gratis()?'':' y de las misiones Plus'}. No se compran niveles. Las piezas son para siempre y, si ya tienes una, recibes el 20&nbsp;% de su precio en faradios. Toca un premio bloqueado para ver su nombre completo.</p>`;
+${only()}<p class="mission-chest">Subes de nivel con los puntos del pase (PP): ${view.earn.day} por cada misión del día y ${view.earn.daySet} más al recoger las tres, ${view.earn.week} por cada una de la semana y ${view.earn.weekSet} más por las tres, y los de los hitos${gratis()?'':' y de las misiones Plus'}. No se compran niveles. Las piezas son para siempre y, si ya tienes una, recibes el 20&nbsp;% de su precio en faradios. Toca un premio bloqueado para ver su nombre completo.</p>`;
   }
   // Lo que pinta debajo de las pestañas cuando no se están viendo las misiones de siempre.
   function body(){

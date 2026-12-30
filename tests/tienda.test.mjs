@@ -43,7 +43,7 @@ assert.equal(catalogProblem,null);
   // Los dibujos, sin 3D: cada archivo recibe unas herramientas de mentira y solo se mira qué piezas trae.
   const fake=()=>new Proxy(function(){},{get:(_,key)=>key===Symbol.toPrimitive?()=>1:key===Symbol.iterator?function*(){}:fake(),apply:()=>fake(),construct:()=>fake(),set:()=>true}),made={};
   for(const [pack] of GRID)made[pack]=(await import('../dist/armario/'+pack+'.js')).default(fake());
-  // Las del pase de batalla van fuera de la rejilla hasta que pasen a la tienda (pase(), en dist/avatar.js).
+  // Las del pase de batalla van fuera de la rejilla: no pasan nunca a la tienda (pase(), en dist/avatar.js).
   const sorted=list=>[...list].sort((a,b)=>a-b).join(),grid=wide.filter(item=>!item.pase);let count=0;
   for(const [pack,slot,bodies,free,levels,prices] of GRID)for(const body of bodies){
     const list=grid.filter(item=>item.slot===slot&&(!body||item.for===body)&&(slot!=='emote'||Object.hasOwn(made[pack].clips,item.id))),where=pack+(body?' de '+body:'');count+=list.length;
