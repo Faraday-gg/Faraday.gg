@@ -118,7 +118,7 @@ iframe{width:100%;height:320px;border:1px solid #d5d8de;border-radius:10px;backg
     const sesión=falso.ver('checkout.session',id),ruta='/simulado/pago/'+id;
     if(sesión.status!=='open')return página('Página de pago',cuadro('Esta página de pago ya está cerrada.')+'<p><a href="/">Volver al juego</a></p>');
     if(paso==='autenticar')return página('Tu banco pregunta si eres tú',botón(ruta+'/buena','Sí, confirmar el pago')+botón(ruta+'/rechazada','No confirmar'));
-    return página('Página de pago',(paso==='rechazada'?cuadro('Pago rechazado. No se ha cobrado nada: puedes probar otra tarjeta.'):'')+cuadro('Faraday Plus: '+euros(sesión.amount_total),'Correo: '+(sesión.customer_details?.email||''),sesión.custom_text?.submit?.message)+
+    return página('Página de pago',(paso==='rechazada'?cuadro('Pago rechazado. No se ha cobrado nada: puedes probar otra tarjeta.'):'')+cuadro('Faraday Plus: '+euros(sesión.amount_total),'Correo: '+(sesión.customer_email||falso.ver('customer').find(uno=>uno.id===sesión.customer)?.email||''),sesión.custom_text?.submit?.message)+
       botón(ruta+'/buena','Pagar con una tarjeta buena')+botón(ruta+'/rechazada','Pagar con una tarjeta rechazada')+botón(ruta+'/autenticar','Pagar con una que pide confirmación')+`<p><a href="${esc(sesión.cancel_url)}">Volver sin pagar</a></p>`);
   }
   // La última suscripción del cliente que ha abierto el portal.

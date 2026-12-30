@@ -42,6 +42,7 @@ En este orden:
    ```
 
 6. En Vercel, **solo en Production**, poner `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_ID` y `STRIPE_PRICE_ID_YEAR`, y volver a desplegar. **Desde ese momento se puede contratar, si están también el titular con teléfono y el correo.** Si falta algo, la página sigue en «Disponible muy pronto» y el registro de Vercel dice qué variable falta. Una clave de pruebas no enciende nada.
+   Comprueba también que **`CRON_SECRET`** está puesto en Production: es el mismo de las jornadas. Sin él no hay repaso diario de devoluciones (la ruta responde 503).
 7. **Aviso de renovación del plan anual**, en Stripe › Settings › Billing › Automatic: poner «Upcoming renewal events» en **30 días** antes de la primera venta (un cambio posterior vale desde el siguiente periodo) y dejar apagado «Send emails about upcoming renewals». El correo lo mandamos nosotros, porque la documentación de Stripe no dice que el suyo explique qué pasa si no se cancela.
 8. Comprobar y hacer una compra de verdad: ver Plus en el juego, recibir el correo de confirmación, darse de baja y devolverla desde Stripe.
 
@@ -49,13 +50,24 @@ En este orden:
 
 ## Desistir y devolver
 
-En los primeros 14 días el cliente lo hace solo ([decisión 0164](decisiones/0164-desistimiento-y-titular.md)): se le devuelve todo, Plus acaba y recibe el acuse. Si algo falla a medias, los avisos de Stripe lo repiten unos tres días; el registro de Vercel dice «desistimiento sin terminar».
+En los primeros 14 días el cliente lo hace solo ([decisión 0164](decisiones/0164-desistimiento-y-titular.md)): se le devuelve todo, Plus acaba y recibe el acuse. Si algo falla a medias, los avisos de Stripe lo repiten unos tres días y, después, un repaso diario (`/api/repasar-devoluciones`, a las 7:15 UTC) lo intenta hasta que sale. Mientras quede alguna, el registro de Vercel dice «devolución sin terminar» y cuántos días lleva: hay 14 para devolver.
 
 - **Si lo pide por correo o con el formulario:** devuelve el cobro entero en Stripe y contéstale con la fecha y la hora en que lo recibiste. La suscripción se cancela sola y Plus acaba. El plazo cuenta desde que lo envía.
 - **Devolver a mano el último cobro, entero,** cancela la suscripción y quita Plus. Una devolución parcial o de un cobro anterior no cambia nada: si toca, cancela tú en Stripe.
+- **Si falla una devolución:** el registro dice «LA DEVOLUCIÓN … HA FALLADO», a veces días después. El dinero vuelve a tu saldo de Stripe y Stripe no lo reintenta: el cliente se ha quedado sin él. Búscala en Stripe por su número, mira el motivo y págale de otra forma, por ejemplo por transferencia, dentro de los 14 días. Apúntalo en la nota del cliente en Stripe. No hay que tocar nada más: Plus ya está quitado y el servidor no la repite.
+- **Si el repaso no consigue terminar una:** haz la devolución y la cancelación en Stripe. El repaso siguiente ve que ya están hechas, manda el acuse y la da por cerrada.
 - **Disputa** del último cobro: igual, en cuanto el banco retira el dinero. Ganarla no devuelve Plus. La de un cobro anterior solo deja una nota en el registro.
 - **Si cambias la clave secreta de Stripe,** los enlaces para desistir de los correos ya enviados dejan de valer. Desde la cuenta y por correo sigue funcionando.
-- **Si el destino de avisos se creó antes de la 0164,** repite `stripe-preparar.mjs`: le añade los avisos de devolución y de disputa. Una clave restringida necesita además los permisos que dice `--ayuda`.
+- **Si el destino de avisos se creó antes del 31-12-2026,** repite `stripe-preparar.mjs`: le añade los avisos de devolución, de devolución fallida y de disputa. Una clave restringida necesita además los permisos que dice `--ayuda`.
+
+## Una sola suscripción por jugador
+
+- **Al contratar** se cierran las páginas de pago abiertas y se mira en Stripe lo que ya tiene. Si no se puede mirar, no se vende.
+- **Si aun así paga dos** (dos pestañas a la vez), se queda la primera; la segunda se devuelve entera y se cancela sola. No recibe un correo nuestro: lo dice el registro.
+- **Si la anterior tenía el cobro fallido** y paga otra, se queda la nueva y la vieja se cancela sin devolver nada. En el camino normal no llega a pasar: se le pide que arregle la tarjeta.
+- **Si paga alguien que ya ha borrado su cuenta,** se devuelve y se cancela. Si no es seguro que la cuenta no exista, no se toca.
+- **Borrar la cuenta** cancela antes en Stripe. Si Stripe no contesta, no se borra y se pide probar más tarde.
+- **Red extra, opcional:** Stripe puede limitar a una suscripción por cliente (Settings › Checkout). Exige activar el enlace de acceso al portal y no cuenta los pagos sin confirmar. El juego no depende de ello.
 
 ## Comprobar
 
@@ -63,7 +75,7 @@ En los primeros 14 días el cliente lo hace solo ([decisión 0164](decisiones/01
 node scripts/stripe-preparar.mjs --web https://<dominio> --comprobar
 ```
 
-Solo mira. Dice lo que está bien, lo que impide cobrar y lo que hay que mirar a mano en Stripe. Si alguien paga y no recibe Plus, mira en Stripe los avisos fallidos del destino y reenvíalos. Si no recibe el correo, el registro de Vercel dice por qué: Stripe repite el aviso unos tres días y no se manda dos veces. Si faltaba una variable no se repite solo: ponla y reenvía el `invoice.paid` desde Stripe. Si se perdió el secreto de los avisos, repite el guion con `--rehacer-avisos` y cambia `STRIPE_WEBHOOK_SECRET`.
+Solo mira. Dice lo que está bien, lo que impide cobrar y lo que hay que mirar a mano en Stripe. Si alguien paga y no recibe Plus, mira en Stripe los avisos fallidos del destino y reenvíalos. Si el registro dice «firma no válida», `STRIPE_WEBHOOK_SECRET` no es el de ese destino. Un espacio o un salto de línea al pegar las variables no importa. Si no recibe el correo, el registro de Vercel dice por qué: Stripe repite el aviso unos tres días y no se manda dos veces. Si faltaba una variable no se repite solo: ponla y reenvía el `invoice.paid` desde Stripe. Si se perdió el secreto de los avisos, repite el guion con `--rehacer-avisos` y cambia `STRIPE_WEBHOOK_SECRET`.
 
 ## Apagar
 

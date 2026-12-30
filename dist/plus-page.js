@@ -110,7 +110,9 @@
   // El botón y la letra pequeña. Va en el panel de compra y, en el móvil, en la barra fija de abajo.
   function checkout(data,where){
     if(data.plus){
-      if(data.apple)return '<p class="plus-page-legal">Contrataste Plus en la app de iPhone. Se gestiona y se cancela en los ajustes del iPhone, en tu nombre › Suscripciones. Las devoluciones se piden a Apple, en <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener">reportaproblem.apple.com</a>.</p>';
+      // Con Apple puede quedar además una suscripción de la web, por ejemplo con el cobro fallido: también se tiene que poder cancelar.
+      if(data.apple)return '<p class="plus-page-legal">Contrataste Plus en la app de iPhone. Se gestiona y se cancela en los ajustes del iPhone, en tu nombre › Suscripciones. Las devoluciones se piden a Apple, en <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener">reportaproblem.apple.com</a>.</p>'+
+        (data.managed?'<p class="plus-page-legal">También contrataste Plus en la web. Mira aquí si sigue en marcha y cancélala si no la quieres.</p><button type="button" class="game-primary plus-page-cta" data-plus-manage>Gestionar mi suscripción de la web</button>':'');
       return (data.managed?`<button type="button" class="game-primary plus-page-cta" data-plus-manage>Gestionar mi suscripción</button>`:'')+
         (data.desistir?`<p class="plus-page-legal"><a class="plus-page-withdraw" href="legal/desistir.html">Desistir del contrato aquí</a>${data.desistir.hasta?`Tienes hasta el ${dayText(data.desistir.hasta)}, incluido. `:'En los primeros 14 días. '}Te devolvemos todo.</p>`:'');
     }

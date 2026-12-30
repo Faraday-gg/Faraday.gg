@@ -49,9 +49,9 @@ function brevo(ahora=Date.now){
   assert.ok(correoAlta({...datos,pidióEmpezar:true,desistir:WEB+'/?desistir=x'}).texto.includes('Nos pediste empezar hoy'));
   const mes=llano(correoAlta({...datos,plan:'month',importe:199}).texto);assert.ok(mes.includes('1,99 € al mes')&&mes.includes('No tiene plazo fijo')&&!mes.includes('15 días antes'));
   assert.equal(fecha(últimoDía(Date.parse('2026-10-10T22:15:00Z'))),'25 de octubre de 2026','El cambio de hora no quita un día');
-  const acuse=llano(correoDesistimiento({titular,nombre:'<i>Yo</i>',plan:'year',importe:999,comprado:datos.empieza,recibido:Date.parse('2026-10-25T10:05:09Z')}).texto);
+  const acuse=llano(correoDesistimiento({titular,nombre:'<i>Yo</i>',plan:'year',devuelto:999,comprado:datos.empieza,recibido:Date.parse('2026-10-25T10:05:09Z')}).texto);
   assert.match(acuse,/plan anual, compra del 21 de octubre de 2026\) el 25 de octubre de 2026 a las 11:05:09 \(hora de Madrid\)/);assert.ok(acuse.includes('Te devolvemos 9,99 €'));
-  assert.ok(!correoDesistimiento({titular,nombre:'<i>Yo</i>',plan:'year',importe:999,comprado:0,recibido:0}).html.includes('<i>'));
+  assert.ok(!correoDesistimiento({titular,nombre:'<i>Yo</i>',plan:'year',devuelto:999,comprado:0,recibido:0}).html.includes('<i>'));
   assert.match(llano(correoRenovacion({titular,importe:999,renueva:datos.renueva,web:WEB}).texto),/se renueva el 21 de octubre de 2027 por 9,99 €[\s\S]*Si no haces nada, se cobrará y tendrás Plus un año más/);
 }
 

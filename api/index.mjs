@@ -19,7 +19,7 @@
 //   MODERATION_WEBHOOK_URL opcional; webhook (Discord o Slack) que avisa de cada denuncia nueva, sin datos de jugadores
 //   REVIEW_EMAIL, REVIEW_CODE y REVIEW_PASSWORD opcionales; cuenta de revisión de App Store: ese correo entra con un código fijo
 //                        de 8 a 10 cifras, sin enviar ningún mensaje. Si falta alguna, está apagada. Solo mientras Apple revisa
-//   CRON_SECRET          secreto compartido con pg_cron y el cron de Vercel para llamar a /api/generar-dia
+//   CRON_SECRET          secreto compartido con pg_cron y el cron de Vercel para llamar a /api/generar-dia y /api/repasar-devoluciones
 //   PUSH_VAPID_PUBLIC_KEY, PUSH_VAPID_PRIVATE_KEY y PUSH_VAPID_SUBJECT opcionales; avisos push de la web (docs/avisos.md)
 //   APNS_KEY, APNS_KEY_ID y APNS_TEAM_ID opcionales; avisos push de la app de iPhone. Sin unas ni otras, están apagados
 //   ADSENSE_CLIENT       opcional; editor de Google AdSense (ca-pub- y 16 cifras) para los anuncios laterales (solo Production)
@@ -66,7 +66,7 @@ function later(promise){
   const context=globalThis[Symbol.for('@vercel/request-context')]?.get?.();if(typeof context?.waitUntil!=='function')return false;
   context.waitUntil(promise);return true;
 }
-const api=createApi({push:pushFromEnv(process.env),pushSecret:process.env.CRON_SECRET,later,persistDays:false,store,generator,auth,moderate,stripe,titular:titularFromEnv(process.env),correo:correoFromEnv(process.env),apple:appleFromEnv(),ads,adsText,notify:webhookNotice(process.env.MODERATION_WEBHOOK_URL),trendScope:process.env.VERCEL_ENV==='production'?'publico':'preview'});
+const api=createApi({push:pushFromEnv(process.env),pushSecret:process.env.CRON_SECRET,cronSecret:process.env.CRON_SECRET,later,persistDays:false,store,generator,auth,moderate,stripe,titular:titularFromEnv(process.env),correo:correoFromEnv(process.env),apple:appleFromEnv(),ads,adsText,notify:webhookNotice(process.env.MODERATION_WEBHOOK_URL),trendScope:process.env.VERCEL_ENV==='production'?'publico':'preview'});
 
 export default {
   async fetch(request){return await api.handle(request)??json(404,{error:'Ruta no disponible'})}

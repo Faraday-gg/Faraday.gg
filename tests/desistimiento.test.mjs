@@ -8,7 +8,7 @@ import {createCorreo,condiciones,enPlazo,últimoDía} from '../lib/correo.mjs';
 import {titularFromEnv,rellenarLegales} from '../lib/titular.mjs';
 import {createBilling,createStripe,TERMS} from '../lib/stripe.mjs';
 import {createApi} from '../lib/api.mjs';
-import {fileStore} from '../lib/stores.mjs';
+import {fileStore,supabaseStore} from '../lib/stores.mjs';
 import {preparar} from '../scripts/stripe-preparar.mjs';
 import {createSimulado} from '../scripts/stripe/simulado.mjs';
 
@@ -20,7 +20,7 @@ const llano=texto=>texto.replace(/\u00a0/g,' ');
 async function mundo({desde='2027-03-20T22:30:00Z'}={}){
   let extra=0;const falso=createSimulado({now:()=>Date.parse(desde)+extra}),filas=new Map(),enviados=[],registro=[],vistos=new Set();
   const {precios,secreto}=await preparar({clave:falso.clave,web:WEB,fetch:falso.fetch,fetchWeb:async()=>new Response('',{status:405}),decir(){}});
-  const yo={falso,filas,enviados,registro,corta:()=>null,cae:false};
+  const yo={falso,filas,enviados,registro,corta:()=>null,cae:false,precios,secreto,clave:falso.clave};
   const red=async(url,init={})=>{
     const cuándo=yo.corta(init.method,new URL(url).pathname.replace('/v1',''));if(cuándo==='antes')return Response.json({error:{message:'caído'}},{status:500});
     const respuesta=await falso.fetch(url,init);if(cuándo==='después')throw Error('se perdió la respuesta');return respuesta;
@@ -31,7 +31,7 @@ async function mundo({desde='2027-03-20T22:30:00Z'}={}){
     const dato=JSON.parse(body),clave=dato.headers.idempotencyKey;if(vistos.has(clave))return Response.json({code:'duplicate_parameter'},{status:400});vistos.add(clave);enviados.push(dato);return Response.json({},{status:201});
   }});
   const montar=(más={},otros={})=>createBilling({stripe:createStripe({secret:falso.clave,webhookSecret:secreto,price:precios.month,priceYear:precios.year,fetch:red,now:falso.ahora,...más}),community,titular,correo,now:falso.ahora,log:(...uno)=>registro.push(uno.join(' ')),...otros});
-  return Object.assign(yo,{montar,billing:montar(),plus:()=>filas.get(PLAYER)?.until>falso.ahora(),
+  return Object.assign(yo,{montar,stripe:createStripe({secret:falso.clave,price:precios.month,priceYear:precios.year,fetch:falso.fetch,now:falso.ahora}),billing:montar(),plus:()=>filas.get(PLAYER)?.until>falso.ahora(),
     entregar:()=>falso.entregar((url,{raw,headers})=>yo.billing.webhook(raw,headers['Stripe-Signature'],WEB)),
     ver:(más={},player=PLAYER)=>yo.billing.withdraw({action:'desistir-ver',...más},{player}),desistir:(más={},player=PLAYER)=>yo.billing.withdraw({action:'desistir',...QUIEN,...más},{player}),
     async comprar(plan='year'){
@@ -160,6 +160,149 @@ for(const [nombre,método,ruta] of [['devolver','POST',/^\/refunds$/],['cancelar
   assert.ok(html.includes('href="desistir.html"'));assert.doesNotMatch(html.slice(html.indexOf('7. Suscripción Plus')),/faradio|retirar los premios/i);
 }
 
+// ---------- Que nadie pague dos veces, ni sin cuenta, ni sin Plus (encargo del repaso del cobro) ----------
+// Entrega también los avisos que provocan los propios avisos.
+const entrega=async uno=>{for(let vez=0;vez<8&&uno.falso.pendientes.length;vez++)await uno.entregar()};
+const paga=(uno,plan='month',billing=uno.billing)=>billing.action({action:'suscribirse',plan,acepto:true},{player:PLAYER,account:{email:YO},origin:WEB});
+const vivas=uno=>uno.falso.ver('subscription').filter(sub=>sub.status!=='canceled').map(sub=>sub.id),sesión=(uno,url)=>uno.falso.ver('checkout.session').find(una=>una.url===url).id;
+
+// Dos páginas a la vez y las dos pagadas: se queda una, la otra se devuelve entera y se cancela, aunque los avisos se repitan.
+for(const cuándo of [null,'antes','después']){
+  const uno=await mundo(),[a,b]=await Promise.all([paga(uno,'month'),paga(uno,'year')]);assert.deepEqual([a.status,b.status],[200,200]);
+  const primera=uno.falso.pagar(sesión(uno,a.body.url));uno.falso.adelantar(5000);const segunda=uno.falso.pagar(sesión(uno,b.body.url));
+  if(cuándo){uno.corta=(m,r)=>r==='/refunds'&&m==='POST'?cuándo:null;await entrega(uno);uno.corta=()=>null;uno.falso.adelantar(3600000)}
+  await entrega(uno);for(const {event} of uno.falso.ver('event').map(event=>({event}))){const {raw,headers}=uno.falso.firmar(event,uno.secreto);await uno.billing.webhook(raw,headers['Stripe-Signature'],WEB)}
+  assert.deepEqual([vivas(uno),uno.devuelto(),uno.falso.ver('refund').length,uno.plus(),uno.filas.get(PLAYER).ref],[[primera.subscription],999,1,true,primera.subscription],String(cuándo));
+  assert.equal(uno.falso.pendientes.length,0);assert.match(uno.registro.join(),new RegExp(segunda.subscription+'.*segunda del mismo jugador'));assert.ok(!uno.registro.join().includes(YO));
+  // Desistir de la que queda y el repaso no vuelven a tocar la otra.
+  assert.equal((await uno.desistir()).body.terminado,true);assert.equal(uno.devuelto(),999+199);
+}
+// Pedir otra página cierra la anterior. Con una pagada sin avisar, sin confirmar o con el cobro fallido, no se vende otra; si no se puede mirar, tampoco.
+{
+  const uno=await mundo(),a=await paga(uno),b=await paga(uno);assert.equal(uno.falso.ver('checkout.session').find(una=>una.url===b.body.url).status,'open');assert.equal(uno.falso.ver('checkout.session').filter(una=>una.status==='open').length,1);assert.notEqual(a.body.url,b.body.url);
+  for(const ruta of [/^\/checkout\/sessions$/,/^\/subscriptions$/,/^\/subscriptions\/search$/]){uno.corta=(m,r)=>m==='GET'&&ruta.test(r)?'antes':null;assert.equal((await paga(uno)).status,503,String(ruta))}uno.corta=()=>null;
+  const c=await paga(uno),{subscription}=uno.falso.pagar(sesión(uno,c.body.url)),{status,body}=await paga(uno);assert.deepEqual([status,body.code],[409,'activa']);assert.ok(uno.plus(),'Y queda apuntado sin esperar al aviso');
+  await entrega(uno);uno.falso.fallarCobro(subscription);await entrega(uno);uno.filas.get(PLAYER).until=0; // Se le ha acabado el margen.
+  assert.deepEqual([(await paga(uno)).status,(await paga(uno)).body.code],[409,'pendiente']);
+}
+// El cobro fallido no cuenta como pagada: si a la vez se paga otra, la vieja se cancela sin devolver nada y Stripe deja de cobrarla.
+{
+  const uno=await mundo(),vieja=await uno.comprar('month');uno.falso.fallarCobro(vieja.subscription);await entrega(uno);
+  const página=await uno.stripe.checkout({player:PLAYER,email:YO,customer:vieja.customer,origin:WEB,plan:'year'}),nueva=uno.falso.pagar(sesión(uno,página));await entrega(uno);
+  assert.deepEqual([vivas(uno),uno.devuelto(),uno.plus(),uno.filas.get(PLAYER).ref],[[nueva.subscription],0,true,nueva.subscription]);
+}
+
+// Pagada por una cuenta que ya no existe: se devuelve y se cancela. Solo si es seguro: si no se sabe, no; si falla la base, Stripe lo repite.
+for(const [existe,viva,devuelto,repite] of [[async()=>false,0,199,false],[async()=>true,1,0,false],[async()=>null,1,0,false],[async()=>{throw Error('base caída')},1,0,true]]){
+  const uno=await mundo();uno.billing=uno.montar({},{exists:existe});const {subscription}=await uno.comprar('month');await entrega(uno);
+  assert.deepEqual([vivas(uno).length,uno.devuelto(),uno.falso.pendientes.length>0,uno.plus()],[viva,devuelto,repite,!!viva],String(existe));
+  if(!viva){assert.match(uno.registro.join(),/su cuenta ya no existe/);assert.equal(uno.filas.size,0,'No vuelve la fila de una cuenta borrada')}
+  if(repite){uno.billing=uno.montar({},{exists:async()=>true});uno.falso.adelantar(3600000);await entrega(uno);assert.deepEqual([vivas(uno),uno.falso.pendientes.length,uno.devuelto()],[[subscription],0,0])}
+}
+// «No existe» solo lo dice la función de borrar en modo ensayo. Una cuenta sin progreso es con-cuenta; lo demás es no saber.
+{
+  const di=(cuerpo,status=200)=>supabaseStore({url:'https://ejemplo.supabase.co',key:'k',fetch:async(url,init)=>{assert.match(String(url),/rpc\/account_erase$/);assert.deepEqual([JSON.parse(init.body).p_dry,JSON.parse(init.body).p_guest],[true,true],'Solo mira');return Response.json(cuerpo,{status})}}).owned(PLAYER);
+  assert.equal(await di({error:'con-cuenta'}),true);assert.equal(await di({coins:0}),false);for(const raro of [{},null,{error:'otra'}])await assert.rejects(di(raro));await assert.rejects(di({message:'no existe la función'},404));
+}
+
+// Borrar la cuenta con el pago hecho y el aviso sin llegar: se cancela en Stripe y no se vuelve a cobrar.
+{
+  const uno=await mundo(),{body}=await paga(uno),{subscription}=uno.falso.pagar(sesión(uno,body.url));
+  for(const ruta of [/^\/subscriptions$/,/^\/subscriptions\/search$/,/^\/checkout\/sessions$/]){uno.corta=(m,r)=>m==='GET'&&ruta.test(r)?'antes':null;await assert.rejects(uno.billing.cancel({player:PLAYER}),String(ruta))}
+  // Si falla la cancelación, la suscripción sigue siendo de su jugador y se puede repetir.
+  uno.corta=m=>m==='DELETE'?'antes':null;await assert.rejects(uno.billing.cancel({player:PLAYER}));assert.equal(uno.falso.ver('subscription',subscription).metadata.player,PLAYER);
+  // Cancelada pero sin quitar el jugador: repetir lo termina.
+  uno.corta=(m,r)=>m==='POST'&&/^\/subscriptions\//.test(r)?'antes':null;await assert.rejects(uno.billing.cancel({player:PLAYER}));assert.equal(uno.falso.ver('subscription',subscription).status,'canceled');
+  uno.corta=()=>null;await uno.billing.cancel({player:PLAYER});assert.ok(!uno.falso.ver('subscription',subscription).metadata.player);
+  await entrega(uno);uno.falso.adelantar(65*DAY);await entrega(uno);assert.deepEqual([uno.filas.size,uno.falso.ver('invoice').length,uno.falso.pendientes.length],[0,1,0]);
+  // Pasada la hora de las listas, la encuentra la búsqueda.
+  const dos=await mundo(),vieja=await dos.comprar();dos.filas.clear();dos.falso.adelantar(5*DAY);await dos.billing.cancel({player:PLAYER});assert.equal(dos.falso.ver('subscription',vieja.subscription).status,'canceled');
+}
+
+// Stripe colgado: la primera visita espera unos dos segundos y las demás, durante un minuto, nada.
+{
+  const uno=await mundo();await uno.comprar();let llamadas=0,extra=0;
+  uno.billing=uno.montar({now:()=>uno.falso.ahora()+extra,fetch:(url,{signal})=>{llamadas++;return new Promise((_,mal)=>signal.addEventListener('abort',()=>mal(signal.reason)))}},{now:()=>uno.falso.ahora()+extra});
+  const viva=setInterval(()=>{},1000);
+  let antes=Date.now();const {desistir,prices,managed}=await uno.billing.info(PLAYER);assert.ok(Date.now()-antes<3000,`${Date.now()-antes} ms`);assert.deepEqual([desistir,prices,managed],[{hasta:null},{},true]);assert.equal(llamadas,3);
+  antes=Date.now();extra=59000;await uno.billing.info(PLAYER);await uno.billing.offer();assert.ok(Date.now()-antes<500);assert.equal(llamadas,3);
+  extra=61000;await uno.billing.info(PLAYER);assert.equal(llamadas,6,'Al minuto se vuelve a preguntar');clearInterval(viva);
+}
+
+// Una devolución pendiente vale como hecha; si falla después, el registro lo grita y no se repite sola.
+{
+  const uno=await mundo();await uno.comprar();uno.falso.devoluciones='pending';const {body}=await uno.desistir();assert.deepEqual([body.terminado,body.devuelto,uno.plus()],[true,999,false]);await entrega(uno);
+  uno.falso.fallarDevolucion(uno.falso.ver('refund')[0].id);await entrega(uno);assert.equal(uno.registro.filter(una=>/LA DEVOLUCIÓN re_\w+ HA FALLADO.*docs\/plus-web\.md/.test(una)).length,1);assert.ok(!uno.registro.join().includes(YO));
+  await uno.desistir();await entrega(uno);assert.equal(uno.falso.ver('refund').length,1);assert.ok(fs.readFileSync('docs/plus-web.md','utf8').includes('Si falla una devolución'));
+  // Si falla al momento, no se cancela ni se da por hecha.
+  const dos=await mundo();await dos.comprar();dos.falso.devoluciones='failed';assert.equal((await dos.desistir()).body.terminado,false);assert.ok(dos.plus());
+}
+
+// Un salto de línea o un espacio en cualquiera de las cuatro variables no rompe nada. Una firma que no vale se dice, una vez por minuto.
+{
+  const uno=await mundo(),{precios,clave}=uno;uno.billing=uno.montar({secret:clave.slice(0,9)+'\n'+clave.slice(9)+'\r\n',webhookSecret:` ${uno.secreto}\n`,price:precios.month+'\n',priceYear:'\t'+precios.year});
+  assert.deepEqual(Object.keys((await uno.billing.offer()).prices),['month','year']);await uno.comprar();assert.ok(uno.plus());
+  uno.billing=uno.montar({webhookSecret:'whsec_otro'});const {raw,headers}=uno.falso.firmar(uno.falso.ver('event')[0],uno.secreto);
+  for(let vez=0;vez<3;vez++)assert.equal((await uno.billing.webhook(raw,headers['Stripe-Signature'],WEB)).status,400);assert.equal(uno.registro.filter(una=>/firma no válida/.test(una)).length,1);assert.ok(!/whsec_/.test(uno.registro.join()));
+}
+// En el registro no salen claves ni correos, diga lo que diga la red o Stripe.
+for(const fetch of [async()=>{throw TypeError('Bearer sk_live_secreta no vale en una cabecera')},async()=>Response.json({error:{message:`Invalid API Key: sk_live_***eta de ${YO}, whsec_abc`}},{status:401})]){
+  const uno=await mundo();uno.filas.set(PLAYER,{until:0,source:'stripe',ref:'sub_1',customer:'cus_1'});uno.billing=uno.montar({fetch});await paga(uno);await uno.billing.action({action:'gestionar-suscripcion'},{player:PLAYER,origin:WEB});await uno.billing.review();
+  assert.ok(uno.registro.length>=3);assert.doesNotMatch(uno.registro.join(),/sk_live|whsec|@|Bearer/);
+}
+
+// El repaso diario termina lo que Stripe ya no repite, también lo que solo sobraba, y manda el acuse una vez.
+{
+  const uno=await mundo();await uno.comprar();uno.corta=(m,r)=>r==='/refunds'?'antes':null;await uno.desistir();uno.falso.pendientes.length=0;uno.falso.adelantar(4*DAY);
+  assert.deepEqual(await uno.billing.review(),{status:502,body:{status:'pendiente',terminadas:0,pendientes:1}});assert.match(uno.registro.at(-1),/pedida hace 4 días \(hay 14\)/);assert.ok(!uno.registro.join().includes(YO));
+  uno.corta=()=>null;uno.cae=true;assert.equal((await uno.billing.review()).status,502,'Falta el acuse');uno.cae=false;
+  uno.falso.adelantar(120000);assert.deepEqual(await uno.billing.review(),{status:200,body:{status:'ok',terminadas:1,pendientes:0}});uno.falso.adelantar(120000);assert.equal((await uno.billing.review()).body.terminadas,0);assert.deepEqual([uno.devuelto(),uno.acuses().length,uno.plus()],[999,1,false]);
+  uno.corta=()=>'antes';assert.equal((await uno.billing.review()).status,502);assert.deepEqual(await uno.montar({secret:''}).review(),{status:200,body:{status:'apagado'}});
+  // La ruta: apagada sin secreto, cerrada sin él, y solo lectura por fuera.
+  const carpeta=fs.mkdtempSync('.desistir-'),llama=(api,cabeceras={},method='GET')=>api.handle(new Request('https://juego.example.test/api/repasar-devoluciones',{method,headers:cabeceras})),base={store:fileStore(carpeta+'/a.json'),persistDays:false,log(){}};
+  try{
+    assert.equal((await llama(createApi(base))).status,503);const api=createApi({...base,cronSecret:'s'}),bien={Authorization:'Bearer s'};
+    assert.deepEqual([(await llama(api)).status,(await llama(api,{Authorization:'Bearer otro'})).status,(await llama(api,bien,'DELETE')).status],[401,401,405]);
+    const apagado=await llama(api,bien);assert.deepEqual([apagado.status,await apagado.json()],[200,{status:'apagado'}]);
+  }finally{fs.rmSync(carpeta,{recursive:true,force:true})}
+  assert.ok(JSON.parse(fs.readFileSync('vercel.json','utf8')).crons.some(uno=>uno.path==='/api/repasar-devoluciones'));
+}
+
+// El acuse dice lo que se devuelve de verdad: lo que falte si ya había una parte devuelta, y nada si lo tiene el banco.
+{
+  const uno=await mundo(),{subscription}=await uno.comprar();uno.falso.devolver(subscription,400);await entrega(uno);const {body}=await uno.desistir();assert.deepEqual([body.devuelto,body.antes,body.disputa],[599,400,0]);
+  assert.match(llano(uno.acuses()[0].textContent),/5,99 €/);assert.doesNotMatch(llano(uno.acuses()[0].textContent),/Te devolvemos 9,99/);assert.deepEqual((await uno.desistir()).body,body);
+  const dos=await mundo(),otra=await dos.comprar();dos.falso.disputar(otra.subscription);await entrega(dos);const banco=(await dos.desistir()).body;assert.deepEqual([banco.devuelto,banco.disputa],[0,999]);assert.match(dos.acuses()[0].textContent,/banco/);
+}
+
+// El enlace: a tiempo, el correo tapado; ya desistido, ni nombre ni correo. El acuse va también a la dirección de la compra, aparte.
+{
+  const uno=await mundo();await uno.comprar();const enlace=uno.enlace(),abierto=(await uno.ver({enlace},null)).body;assert.deepEqual([abierto.nombre,abierto.correo,abierto.pista],['','','j•••@e•••.test']);assert.ok(!JSON.stringify(abierto).includes(YO));
+  const tercero='tercera@example.test';assert.equal((await uno.desistir({enlace,nombre:'Tercera Persona',correo:tercero},null)).body.enviado,true);
+  assert.deepEqual(uno.acuses().map(uno=>uno.to.map(({email})=>email)),[[YO],[tercero]]);
+  uno.falso.adelantar(900*DAY);const luego=(await uno.ver({enlace},null)).body;assert.equal(luego.estado,'hecho');assert.doesNotMatch(JSON.stringify(luego),/@|Tercera|•/);
+  // Si el segundo envío falla, al repetir no se manda otra vez el primero.
+  const dos=await mundo();await dos.comprar();const envía=dos.enviados.push.bind(dos.enviados);dos.enviados.push=uno=>{const cuántos=envía(uno);if(/desistimiento/.test(uno.subject))dos.cae=true;return cuántos};
+  assert.equal((await dos.desistir({correo:tercero})).body.enviado,false);dos.cae=false;await entrega(dos);dos.cae=false;await entrega(dos);assert.equal(dos.acuses().length,2);
+}
+
+// Un aviso que leyó la suscripción antes de desistir y la apunta después no devuelve Plus.
+{
+  const uno=await mundo(),{subscription}=await uno.comprar(),vieja=uno.falso.ver('subscription',subscription),{raw,headers}=uno.falso.firmar(uno.falso.ver('event').find(una=>una.type==='customer.subscription.created'),uno.secreto);await uno.desistir();await entrega(uno);assert.ok(!uno.plus());
+  let primera=true;uno.billing=uno.montar({fetch:async(url,init)=>primera&&url.includes('/subscriptions/'+subscription)?(primera=false,Response.json(vieja)):uno.falso.fetch(url,init)});
+  assert.equal((await uno.billing.webhook(raw,headers['Stripe-Signature'],WEB)).status,200);assert.equal(primera,false);assert.ok(!uno.plus());
+}
+
+// Con Plus de Apple y una suscripción de la web, las dos pantallas dejan gestionarla. El botón del perfil abre el plan que anuncia.
+{
+  const lee=nombre=>fs.readFileSync('dist/'+nombre,'utf8'),página=lee('plus-page.js'),perfil=lee('progress.js');
+  const texto=página.slice(página.indexOf('  function checkout(data,where){')).split(/\r?\n  }\r?\n/)[0]+'\n}',con=vm.runInNewContext('('+texto.trim()+')',{});
+  assert.match(con({plus:true,apple:true,managed:true}),/data-plus-manage/);assert.doesNotMatch(con({plus:true,apple:true}),/data-plus-manage/);
+  const botón=vm.runInNewContext('(linked,plus,billing,price)=>{const escapeHtml=x=>x;'+/^ *const action=.*$/m.exec(perfil)[0]+'return action}');
+  assert.match(botón(true,true,{apple:true,managed:true}),/data-manage-plan>Gestionar mi suscripción de la web/);assert.equal(botón(true,true,{apple:true}),'');assert.match(botón(true,true,{managed:true}),/Gestionar mi suscripción/);
+  assert.match(perfil,/PlusPage\?\.prefer\?\.\('month'\);openPlan\(\{mode:'perfil'\}\)/);
+}
+
 // La página: enseña lo que dice el servidor, pide confirmar en un segundo paso y escapa lo que escribe la gente.
 {
   const pedidos=[],caja={innerHTML:'',querySelector:uno=>uno==='h2'?{focus(){}}:{addEventListener:(cuándo,hace)=>{toca[uno]=hace}}},toca={};
@@ -171,5 +314,11 @@ for(const [nombre,método,ruta] of [['devolver','POST',/^\/refunds$/],['cancelar
   toca.form({preventDefault(){},target:{elements:{nombre:{value:'Yo'},correo:{value:YO,validity:{valid:true}}}}});assert.match(caja.innerHTML,/>Confirmar desistimiento</);assert.equal(pedidos.length,1,'Hasta confirmar no se manda nada');
   contesta={...dato,estado:'hecho',recibido:Date.parse('2027-03-23T10:05:09Z'),terminado:true,enviado:true};const botón={disabled:false};toca['[data-confirmar]']({target:botón});toca['[data-confirmar]']({target:botón});await tic();
   assert.deepEqual(pedidos.slice(1),[{action:'desistir',enlace:'sub_1.firma',nombre:'Yo',correo:YO}]);assert.match(caja.innerHTML,/23 de marzo de 2027, a las 11:05:09 \(hora de Madrid\)/);assert.match(llano(caja.innerHTML),/Te devolvemos <strong>9,99 €/);
+  // Con el enlace: el correo tapado, a dónde va el acuse, y lo ya devuelto. Quien ya desistió no sale.
+  const abre=async cuerpo=>{contesta=cuerpo;vm.runInContext(fs.readFileSync('dist/legal/desistir.js','utf8'),ctx);await tic();return llano(caja.innerHTML)};
+  assert.match(await abre({...dato,nombre:'',correo:'',pista:'j•••@e•••.test'}),/También la mandaremos al correo de la compra, j•••@e•••\.test/);
+  const hecho={...dato,nombre:undefined,correo:undefined,estado:'hecho',recibido:dato.comprado,terminado:true,enviado:true},parte=await abre({...hecho,devuelto:599,antes:400,disputa:0});
+  assert.match(parte,/<strong>5,99 €<\/strong>.*Además, ya te habíamos devuelto 4,00 €/);assert.match(parte,/la confirmación por correo/);assert.doesNotMatch(parte,/undefined|Nombre/);
+  const banco=await abre({...hecho,devuelto:0,antes:0,disputa:999});assert.match(banco,/te lo devuelve el banco/);assert.doesNotMatch(banco,/Te devolvemos/);
 }
 console.log('desistimiento: OK');

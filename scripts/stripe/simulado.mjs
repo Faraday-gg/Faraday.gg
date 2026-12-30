@@ -5,8 +5,11 @@
 //   falso.pagar(sesion) · renovar(sub) · fallarCobro(sub) · cancelar(sub,{alFinal}) · devolver(factura) · disputar(factura)
 //   falso.adelantar(ms): mueve el reloj y hace lo que tocara en ese tiempo (renovar, reintentar, dar de baja, caducar).
 //   falso.entregar(enviar): entrega los avisos pendientes, firmados, a cada destino. falso.firmar(aviso, secreto): uno suelto.
+//   falso.devoluciones='pending'|'failed': cómo acaban las devoluciones (al momento, si no se dice nada). falso.fallarDevolucion(id): una pendiente falla.
 //   falso.servidor(puerto): lo mismo por HTTP.
 // invoice.upcoming sale 30 días antes de renovar, si caben en el periodo, y no si está de baja: lo segundo es una suposición.
+// Como en Stripe, la suscripción nace «incomplete» y pasa a activa al pagarse, la página abierta no dice el correo en customer_details y
+// la búsqueda tarda un minuto en ver los cambios. Que un fallo deje el cobro como no devuelto es una suposición.
 // Diferencias a propósito: la factura de una renovación se cobra al momento (Stripe espera cerca de una hora) y los
 // reintentos de un cobro fallido son fijos, a los 3, 5 y 7 días; al último fallo, la suscripción se cancela.
 import http from 'node:http';
@@ -14,7 +17,7 @@ import {createHmac,randomBytes} from 'node:crypto';
 import {STRIPE_VERSION} from '../../lib/stripe.mjs';
 
 const DAY=86400,RETRIES=[3*DAY,2*DAY,2*DAY];
-const EVENTS=new Set(['*','charge.dispute.created','charge.dispute.funds_withdrawn','charge.refunded','charge.succeeded','checkout.session.completed','checkout.session.expired','customer.created','customer.deleted','customer.updated','customer.subscription.created','customer.subscription.deleted','customer.subscription.updated','invoice.created','invoice.finalized','invoice.paid','invoice.payment_action_required','invoice.payment_failed','invoice.payment_succeeded','invoice.upcoming','invoice.updated','invoice.voided','payment_intent.payment_failed','payment_intent.succeeded','price.created','price.updated','product.created','product.updated','refund.created','refund.updated']);
+const EVENTS=new Set(['*','charge.dispute.created','charge.dispute.funds_withdrawn','charge.refunded','charge.succeeded','checkout.session.completed','checkout.session.expired','customer.created','customer.deleted','customer.updated','customer.subscription.created','customer.subscription.deleted','customer.subscription.updated','invoice.created','invoice.finalized','invoice.paid','invoice.payment_action_required','invoice.payment_failed','invoice.payment_succeeded','invoice.upcoming','invoice.updated','invoice.voided','payment_intent.payment_failed','payment_intent.succeeded','price.created','price.updated','product.created','product.updated','refund.created','refund.failed','refund.updated']);
 
 class Fallo extends Error{
   constructor(status,message,{code,param,type='invalid_request_error'}={}){super(message);this.status=status;this.body={error:{type,message,...(code?{code}:{}),...(param?{param}:{})}}}
@@ -81,7 +84,7 @@ function nest(search){
 // negar: rutas sin permiso para una clave restringida, como 'GET /account'. portal: con la configuración predeterminada ya guardada.
 export function createSimulado({clave='sk_test_simulada',now=Date.now,cuenta={},negar=[],portal=true}={}){
   const livemode=/^(sk|rk)_live_/.test(clave),all=new Map(),calls=[],replies=new Map(),pending=[],secrets=new Map(),declined=new Set();
-  let shift=0,sequence=0,step=null;
+  let shift=0,sequence=0,step=null,devoluciones='succeeded';const history=new Map(); // history: cómo estaba cada suscripción en cada momento.
   const ahora=()=>step??now()+shift,seconds=()=>Math.floor(ahora()/1000);
   const id=prefix=>`${prefix}_sim${String(++sequence).padStart(6,'0')}`;
   const of=type=>[...all.values()].filter(item=>item.object===type).reverse();
@@ -97,6 +100,7 @@ export function createSimulado({clave='sk_test_simulada',now=Date.now,cuenta={},
 
   // --- Avisos ---
   function emit(type,object,previous){
+    if(type.startsWith('customer.subscription.'))history.set(object.id,[...history.get(object.id)||[],{at:ahora(),sub:structuredClone(object)}]);
     const event=save({id:id('evt'),object:'event',api_version:STRIPE_VERSION,created:seconds(),livemode,pending_webhooks:0,request:{id:null,idempotency_key:null},type,data:{object:structuredClone(object),...(previous?{previous_attributes:previous}:{})}});
     for(const hook of of('webhook_endpoint'))if(hook.status==='enabled'&&(hook.enabled_events.includes('*')||hook.enabled_events.includes(type))){pending.push({hook:hook.id,event});event.pending_webhooks++}
     return event;
@@ -149,7 +153,7 @@ export function createSimulado({clave='sk_test_simulada',now=Date.now,cuenta={},
       Object.assign(intent,{status:'succeeded',amount_received:invoice.total});Object.assign(of('invoice_payment').find(link=>link.invoice===invoice.id),{status:'paid',amount_paid:invoice.total,status_transitions:{paid_at:seconds(),canceled_at:null}});
       Object.assign(invoice,{status:'paid',amount_paid:invoice.total,amount_remaining:0,next_payment_attempt:null});invoice.status_transitions.paid_at=seconds();
       emit('charge.succeeded',paid);emit('payment_intent.succeeded',intent);emit('invoice.paid',invoice);emit('invoice.payment_succeeded',invoice);
-      if(sub.status==='past_due'){sub.status='active';emit('customer.subscription.updated',sub,{status:'past_due'})}
+      if(sub.status==='past_due'||sub.status==='incomplete'){const before=sub.status;sub.status='active';emit('customer.subscription.updated',sub,{status:before})}
     }else{
       const wait=RETRIES[invoice.attempt_count-1];invoice.next_payment_attempt=wait?seconds()+wait:null;
       emit('payment_intent.payment_failed',intent);emit('invoice.payment_failed',invoice);
@@ -186,7 +190,7 @@ export function createSimulado({clave='sk_test_simulada',now=Date.now,cuenta={},
     if(tarjeta!=='buena')return {pagada:false,session:structuredClone(session)};
     const owner=session.customer?all.get(session.customer):customer({email:session.customer_email??email??'cliente@example.test'});declined.delete(owner.id);
     const {items,data}=session.hidden,price=all.get(items[0].price),start=seconds(),subId=id('sub');
-    const sub=save({id:subId,object:'subscription',created:start,start_date:start,livemode,customer:owner.id,currency:price.currency,status:'active',collection_method:'charge_automatically',billing_cycle_anchor:start,billing_mode:{type:'flexible'},cancel_at:null,cancel_at_period_end:false,canceled_at:null,ended_at:null,cancellation_details:{comment:null,feedback:null,reason:null},description:data?.description??null,latest_invoice:null,metadata:merge({},data?.metadata),trial_start:null,trial_end:null,
+    const sub=save({id:subId,object:'subscription',created:start,start_date:start,livemode,customer:owner.id,currency:price.currency,status:'incomplete',collection_method:'charge_automatically',billing_cycle_anchor:start,billing_mode:{type:'flexible'},cancel_at:null,cancel_at_period_end:false,canceled_at:null,ended_at:null,cancellation_details:{comment:null,feedback:null,reason:null},description:data?.description??null,latest_invoice:null,metadata:merge({},data?.metadata),trial_start:null,trial_end:null,
       items:{object:'list',has_more:false,url:'/v1/subscription_items?subscription='+subId,data:[{id:id('si'),object:'subscription_item',created:start,metadata:{},quantity:items[0].quantity,subscription:subId,price:structuredClone(price),current_period_start:start,current_period_end:periodEnd(start,price.recurring,1)}]}});
     Object.defineProperty(sub,'cycles',{value:1,writable:true});Object.defineProperty(sub,'warned',{value:0,writable:true});
     emit('customer.subscription.created',sub);const invoice=invoiceFor(sub,'subscription_create');charge(invoice);
@@ -295,6 +299,11 @@ export function createSimulado({clave='sk_test_simulada',now=Date.now,cuenta={},
       if(get)return [OBJ(X),()=>need('customer',a)];if(post)return patch('customer',CUSTOMER,a,undefined,'customer.updated');
       if(method==='DELETE')return [OBJ({}),()=>{const item=need('customer',a);for(const sub of of('subscription'))if(sub.customer===a&&!['canceled','incomplete_expired'].includes(sub.status))finish(sub);emit('customer.deleted',item);all.delete(a);return {id:a,object:'customer',deleted:true}}];
     }
+    if(root==='subscriptions'&&a==='search'&&!b&&get)return [OBJ({query:S,limit:I,page:S,expand:E},['query']),({query,limit=10,page='0'})=>{
+      const [,key,value]=/^metadata\['(\w+)'\]:'([^']*)'$/.exec(query)||bad('El Stripe simulado solo busca por un dato de metadata.',{param:'query'});
+      const seen=[...history.values()].map(all=>all.filter(({at})=>at<=ahora()-60000).at(-1)?.sub).filter(sub=>sub?.metadata[key]===value).reverse(),from=Number(page);
+      return {object:'search_result',url:'/v1/subscriptions/search',has_more:seen.length>from+limit,next_page:seen.length>from+limit?String(from+limit):null,data:seen.slice(from,from+limit)};
+    }];
     if(root==='subscriptions'){
       if(!a&&get)return [OBJ({...LISTED,customer:S,price:S,status:ONE(...STATUS)}),query=>list(of('subscription').filter(item=>same(query,'customer')(item)&&(!query.price||item.items.data[0].price.id===query.price)&&(query.status==='all'||(query.status==='ended'?['canceled','incomplete_expired'].includes(item.status):query.status?item.status===query.status:item.status!=='canceled'))),query,'/v1/subscriptions')];
       if(a&&get)return [OBJ(X),()=>need('subscription',a)];
@@ -326,9 +335,14 @@ export function createSimulado({clave='sk_test_simulada',now=Date.now,cuenta={},
     if(!paid.captured)bad('This charge has not been captured.');if(paid.refunded)bad(`Charge ${paid.id} has already been refunded.`,{code:'charge_already_refunded'});if(paid.disputed)bad(`Charge ${paid.id} has been charged back; cannot issue a refund.`,{code:'charge_disputed'});
     const left=paid.amount-paid.amount_refunded,amount=data.amount??left;if(amount<1)bad('Invalid positive integer',{param:'amount'});if(amount>left)bad(`Refund amount (${amount}) is greater than unrefunded amount on charge (${left})`,{param:'amount'});
     paid.amount_refunded+=amount;paid.refunded=paid.amount_refunded===paid.amount;
-    const item=save({id:id('re'),object:'refund',created:seconds(),amount,currency:paid.currency,charge:paid.id,payment_intent:paid.payment_intent,reason:data.reason??null,status:'succeeded',metadata:merge({},data.metadata)});
+    const item=save({id:id('re'),object:'refund',created:seconds(),amount,currency:paid.currency,charge:paid.id,payment_intent:paid.payment_intent,reason:data.reason??null,status:devoluciones,metadata:merge({},data.metadata)});
     // Devolver no cancela la suscripción: eso se pide aparte.
-    emit('refund.created',item);emit('charge.refunded',paid);return item;
+    emit('refund.created',item);if(item.status==='failed')undo(item);else emit('charge.refunded',paid);return item;
+  }
+  // El dinero vuelve al saldo de la cuenta: el cliente se queda sin él.
+  function undo(item){
+    const paid=all.get(item.charge);paid.amount_refunded-=item.amount;paid.refunded=false;Object.assign(item,{status:'failed',failure_reason:'insufficient_funds'});
+    emit('refund.updated',item);emit('refund.failed',item);return structuredClone(item);
   }
   function checkout(method,key,action){
     if(!key&&method==='GET')return [OBJ({...LISTED,customer:S,customer_details:OBJ({email:S},['email']),payment_intent:S,subscription:S,status:ONE('complete','expired','open')}),query=>list(of('checkout.session').filter(item=>same(query,'customer','subscription','status')(item)&&(!query.customer_details||item.customer_details?.email===query.customer_details.email)),query,'/v1/checkout/sessions')];
@@ -341,8 +355,8 @@ export function createSimulado({clave='sk_test_simulada',now=Date.now,cuenta={},
       if(price.type!=='recurring')bad('You must provide at least one recurring price in `subscription` mode when using prices.',{param:'line_items'});if(!(line.quantity>=1))bad('Quantity is required. Add `quantity` to `line_items[0]`',{param:'line_items[0][quantity]'});
       if(data.subscription_data?.trial_period_days!==undefined)bad('El Stripe simulado no hace pruebas gratis.',{param:'subscription_data[trial_period_days]'});
       const expires=data.expires_at??seconds()+DAY;if(expires<seconds()+1800-5||expires>seconds()+DAY+5)bad('The `expires_at` timestamp must be between 30 minutes and 24 hours from Checkout Session creation.',{param:'expires_at'});
-      const {line_items,subscription_data,expand,...rest}=data,email=data.customer?all.get(data.customer).email:data.customer_email??null;
-      const session=save({id:id('cs_'+(livemode?'live':'test')),object:'checkout.session',created:seconds(),livemode,client_reference_id:null,customer:null,customer_email:null,cancel_url:null,submit_type:null,locale:null,consent:null,...rest,metadata:merge({},data.metadata),expires_at:expires,customer_details:email?{email}:null,currency:price.currency,amount_subtotal:price.unit_amount*line.quantity,amount_total:price.unit_amount*line.quantity,status:'open',payment_status:'unpaid',payment_method_types:['card'],subscription:null,invoice:null,payment_intent:null,ui_mode:'hosted_page'});
+      const {line_items,subscription_data,expand,...rest}=data;
+      const session=save({id:id('cs_'+(livemode?'live':'test')),object:'checkout.session',created:seconds(),livemode,client_reference_id:null,customer:null,customer_email:null,cancel_url:null,submit_type:null,locale:null,consent:null,...rest,metadata:merge({},data.metadata),expires_at:expires,customer_details:null,currency:price.currency,amount_subtotal:price.unit_amount*line.quantity,amount_total:price.unit_amount*line.quantity,status:'open',payment_status:'unpaid',payment_method_types:['card'],subscription:null,invoice:null,payment_intent:null,ui_mode:'hosted_page'});
       Object.defineProperty(session,'hidden',{value:{items:line_items,data:subscription_data}});session.url='https://checkout.stripe.test/'+session.id;return session;
     }];
     if(key&&!action&&method==='GET')return [OBJ(X),()=>need('checkout.session',key)];
@@ -388,6 +402,7 @@ export function createSimulado({clave='sk_test_simulada',now=Date.now,cuenta={},
     // Copias de lo guardado: ver('subscription') o ver('subscription','sub_…').
     ver:(type,key)=>structuredClone(key?need(type,key):of(type)),
     secreto:key=>secrets.get(key),
+    set devoluciones(cómo){devoluciones=cómo},fallarDevolucion:key=>undo(need('refund',key)),
     pagar,devolver,disputar,adelantar,entregar,firmar,
     // De aquí en adelante, la tarjeta de ese cliente falla o vuelve a valer.
     tarjeta(key,vale){need('customer',key);if(vale)declined.delete(key);else declined.add(key)},

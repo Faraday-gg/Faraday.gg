@@ -871,7 +871,7 @@ ${chosen?medalDetail(chosen,stats):''}
     if(window.FaradayApp?.plus===false)return '';
     const price=planPrice();
     const until=plus&&plusUntil?`<small>Activo hasta el ${dateText(madrid(new Date(plusUntil)))}</small>`:'';
-    const action=!linked?'<button type="button" class="game-primary" data-plan-login>Entrar y descubrir Plus →</button>':plus&&billing?.apple?'':billing?.managed?'<button type="button" class="game-primary" data-manage-plan>Gestionar mi suscripción</button>':!plus&&billing?.enabled?`<button type="button" class="game-primary" data-subscribe>Activar Plus${price?` · ${escapeHtml(price)}`:''} →</button>`:'';
+    const action=!linked?'<button type="button" class="game-primary" data-plan-login>Entrar y descubrir Plus →</button>':plus&&billing?.apple&&!billing.managed?'':billing?.managed?`<button type="button" class="game-primary" data-manage-plan>${plus&&billing?.apple?'Gestionar mi suscripción de la web':'Gestionar mi suscripción'}</button>`:!plus&&billing?.enabled?`<button type="button" class="game-primary" data-subscribe>Activar Plus${price?` · ${escapeHtml(price)}`:''} →</button>`:'';
     const undo=plus&&billing?.desistir?`<p class="profile-plan-note"><a href="legal/desistir.html">Desistir del contrato aquí</a> · ${billing.desistir.hasta?`hasta el ${dateText(madrid(new Date(billing.desistir.hasta)))}`:'en los primeros 14 días'}</p>`:'';
     const note=plus&&billing?.apple?'Lo contrataste en la app de iPhone: se gestiona en los ajustes del iPhone y las devoluciones se piden a Apple, en reportaproblem.apple.com.':plus?'Tus ventajas ya están activas.':!linked?'Entra con tu cuenta para consultar el precio y la disponibilidad.':billing?.enabled?'Suscripción con renovación automática. Cancela cuando quieras desde tu perfil.':'Todavía no se puede contratar. Aquí verás el precio y podrás activarlo cuando esté disponible.';
     return `<section class="profile-plan${plus?' is-plus':''}" aria-label="Faraday Plus">
@@ -1276,7 +1276,8 @@ ${tryBox()}
     if('authBorrar' in target.dataset){window.Auth?.erase();return}
     if('authLogout' in target.dataset){if(!target.disabled){target.disabled=true;window.Auth?.logout().finally(()=>{target.disabled=false})}return}
     // Contratar pasa siempre por la página de Plus, que es la que lleva las condiciones y la casilla (decisión 0164).
-    if('subscribe' in target.dataset){openPlan({mode:'perfil'});return}
+    // El botón enseña el precio mensual: la página se abre con ese plan elegido.
+    if('subscribe' in target.dataset){window.PlusPage?.prefer?.('month');openPlan({mode:'perfil'});window.PlusPage?.prefer?.();return}
     if('managePlan' in target.dataset){
       if(target.disabled)return;target.disabled=true;
       serverAsk('gestionar-suscripcion',{},'No se pudo abrir la página de gestión. Inténtalo otra vez.').then(data=>{if(data?.url)location.href=data.url;else target.disabled=false});

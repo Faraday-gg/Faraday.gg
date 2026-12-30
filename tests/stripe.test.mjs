@@ -27,6 +27,10 @@ async function fake(url,init={}){
   const target=new URL(url),form=init.body?Object.fromEntries(new URLSearchParams(init.body)):null;
   calls.push({method:init.method,path:target.pathname,auth:init.headers?.Authorization,type:init.headers?.['Content-Type'],form});
   if(down)return Response.json({error:{message:'caído'}},{status:500});
+  if(target.pathname==='/v1/checkout/sessions'&&init.method==='GET')return Response.json({data:[]});
+  // Las listas: por cliente, o la búsqueda por jugador. Lo recién creado no hace falta aquí.
+  if(target.pathname==='/v1/subscriptions'){const who=target.searchParams.get('customer');return Response.json({data:who?[...subs.values()].filter(sub=>sub.customer===who):[]})}
+  if(target.pathname==='/v1/subscriptions/search'){const who=/^metadata\['player'\]:'(.+)'$/.exec(target.searchParams.get('query'))[1];return Response.json({data:[...subs.values()].filter(sub=>sub.metadata.player===who)})}
   if(target.pathname==='/v1/checkout/sessions')return Response.json({id:'cs_1',url:'https://checkout.stripe.test/pagar'});
   if(target.pathname==='/v1/billing_portal/sessions')return Response.json({url:'https://billing.stripe.test/portal'});
   if(target.pathname==='/v1/prices/'+PRICE)return Response.json({unit_amount:499,currency:'eur',recurring:{interval:'month'}});
@@ -70,7 +74,7 @@ const stripe=createStripe({secret:SECRET,webhookSecret:WHSEC,price:PRICE,priceYe
   // El final del periodo va en los artículos de la suscripción; en versiones antiguas de la API, en la suscripción.
   subs.set('sub_nueva',{id:'sub_nueva',status:'active',customer:'cus_1',metadata:{player},items:{data:[{current_period_end:1800000000},{current_period_end:1800000500}]}});
   subs.set('sub_vieja',{id:'sub_vieja',status:'trialing',customer:{id:'cus_2'},metadata:{},current_period_end:1790000000});
-  assert.deepEqual(await stripe.subscription('sub_nueva'),{id:'sub_nueva',player,customer:'cus_1',status:'active',periodEnd:1800000500000,plan:'month',amount:null,currency:'eur',start:0,ending:false,asked:false,invoice:null,withdrawn:null,sent:{alta:null,renovacion:null,desistimiento:null}});
+  assert.deepEqual(await stripe.subscription('sub_nueva'),{id:'sub_nueva',player,customer:'cus_1',status:'active',periodEnd:1800000500000,plan:'month',amount:null,currency:'eur',start:0,ending:false,asked:false,invoice:null,withdrawn:null,pending:false,returned:null,sent:{alta:null,renovacion:null,desistimiento:null}});
   const vieja=await stripe.subscription('sub_vieja');assert.deepEqual([vieja.player,vieja.customer,vieja.status,vieja.periodEnd],[null,'cus_2','trialing',1790000000000]);
   await assert.rejects(stripe.subscription('sub_no_existe'),/Stripe respondió 404/);
 }

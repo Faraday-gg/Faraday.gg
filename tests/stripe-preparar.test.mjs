@@ -48,10 +48,10 @@ const post=async(falso,path,params,method='POST')=>{const response=await falso.f
   // Los campos de esta versión: el final del periodo va en el artículo, y la suscripción de la factura, en `parent`.
   const sub=falso.ver('subscription',paid.subscription);assert.equal(sub.current_period_end,undefined);
   assert.deepEqual(await server.subscription(paid.subscription),{id:sub.id,player,customer:paid.customer,status:'active',periodEnd:Date.parse('2027-12-30T10:00:00Z'),
-    plan:'year',amount:999,currency:'eur',start:falso.ahora(),ending:false,asked:true,invoice:falso.ver('subscription')[0].latest_invoice,withdrawn:null,sent:{alta:null,renovacion:null,desistimiento:null}});
+    plan:'year',amount:999,currency:'eur',start:falso.ahora(),ending:false,asked:true,invoice:falso.ver('subscription')[0].latest_invoice,withdrawn:null,pending:false,returned:null,sent:{alta:null,renovacion:null,desistimiento:null}});
   assert.equal(falso.ver('invoice',paid.invoice).subscription,undefined);
   const sent=[];await falso.entregar(async(url,{raw,headers})=>{const event=server.verify(raw,headers['Stripe-Signature']);assert.ok(event,'Firma buena');sent.push([url,event.type]);return {status:200}});
-  assert.deepEqual(sent,[[HOOK,'customer.subscription.created'],[HOOK,'invoice.paid'],[HOOK,'checkout.session.completed']]);
+  assert.deepEqual(sent,[[HOOK,'customer.subscription.created'],[HOOK,'invoice.paid'],[HOOK,'customer.subscription.updated'],[HOOK,'checkout.session.completed']]);
 
   // Cambio de dominio: se edita el mismo destino y conserva el secreto.
   const moved=await run({web:'https://nuevo.example.test'}),hooks=falso.ver('webhook_endpoint');
@@ -180,7 +180,7 @@ for(const [name,text,blocks,rompe] of CASES){
   assert.equal(falso.cancelar(three.subscription,{alFinal:false}).status,'canceled');
   // Lo que ya usaba el servidor al borrar una cuenta.
   const server=createStripe({secret:TEST,price:precios.month,fetch:falso.fetch}),four=await buy();await post(falso,'/checkout/sessions',{...good,client_reference_id:'jugador'});
-  assert.equal(await server.closeCheckouts({player:'jugador',email:'jugador@example.test'}),1);assert.equal(await server.cancelAll(four.customer),1);
+  assert.equal(await server.closeCheckouts({player:'jugador',email:'jugador@example.test'}),1);assert.equal(await server.cancelAll({customer:four.customer}),1);
   // Un aviso que falla o redirige se queda pendiente. Por HTTP responde lo mismo.
   const waiting=falso.pendientes.length;await falso.entregar(async()=>({status:308}));assert.equal(falso.pendientes.length,waiting);await falso.entregar(async()=>({status:200}));assert.equal(falso.pendientes.length,0);
   const http=await falso.servidor();try{assert.equal((await (await fetch(http.url+'/prices?limit=1',{headers:{Authorization:'Bearer '+TEST}})).json()).data.length,1)}finally{await http.cerrar()}

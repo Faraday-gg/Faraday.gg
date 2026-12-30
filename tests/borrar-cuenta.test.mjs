@@ -54,14 +54,14 @@ try{
     const dir=path.join(root,'cuenta'),store=fileStore(path.join(dir,'answers.json')),users={ana:randomUUID(),beto:randomUUID(),clara:randomUUID()},auth=fakeAuth(users,{fails:1});
     const calls=[],subs={sub_1:{id:'sub_1',status:'active',customer:'cus_1',metadata:{player:hash(users.ana)},current_period_end:Date.now()/1000+9e5},sub_0:{id:'sub_0',status:'canceled',customer:'cus_1',metadata:{player:hash(users.ana)},current_period_end:1}};
     // Ana tiene dos páginas de pago abiertas: una como clienta y otra de antes de serlo. La tercera es de otra persona.
-    const pages={cs_1:{id:'cs_1',by:'customer',client_reference_id:hash(users.ana)},cs_2:{id:'cs_2',by:'customer_details[email]',client_reference_id:hash(users.ana)},cs_3:{id:'cs_3',by:'customer_details[email]',client_reference_id:hash(users.beto)}},expired=[];
+    const pages={cs_1:{id:'cs_1',client_reference_id:hash(users.ana)},cs_2:{id:'cs_2',client_reference_id:hash(users.ana)},cs_3:{id:'cs_3',client_reference_id:hash(users.beto)}},expired=[];
     let broken=true;
     const stripe=createStripe({secret:'sk',price:'price_1',webhookSecret:'whsec',fetch:async(url,init)=>{
       const route=new URL(url),id=route.pathname.split('/').at(-1);calls.push(init.method+' '+route.pathname.slice(3));
       if(broken)return Response.json({error:{message:'caído'}},{status:500});
-      if(route.pathname.endsWith('/checkout/sessions')){assert.equal(route.searchParams.get('status'),'open');return Response.json({data:Object.values(pages).filter(page=>route.searchParams.has(page.by))})}
+      if(route.pathname.endsWith('/checkout/sessions')){assert.equal(route.searchParams.get('status'),'open');return Response.json({data:Object.values(pages)})}
       if(route.pathname.endsWith('/expire')){expired.push(route.pathname.split('/').at(-2));return Response.json({})}
-      if(route.pathname.endsWith('/subscriptions'))return Response.json({data:Object.values(subs)});
+      if(route.pathname.endsWith('/subscriptions')||route.pathname.endsWith('/search'))return Response.json({data:Object.values(subs)});
       if(init.method==='POST'){assert.equal(init.body,'metadata%5Bplayer%5D=');subs[id].metadata={}}
       if(init.method==='DELETE')subs[id].status='canceled';
       return Response.json(subs[id]);
@@ -91,7 +91,7 @@ try{
     // Auth falla al final: los datos ya no están, la sesión sigue y al repetir se termina.
     r=await ana.post('/api/auth/borrar',{confirm:'BORRAR'});assert.equal(r.status,502);assert.equal(r.data.code,'cuenta');assert.equal(ana.jar.quien,'ana');
     assert.deepEqual(expired,['cs_1','cs_2'],'Cierra sus páginas de pago abiertas y ninguna de otra persona');
-    assert.deepEqual(calls.filter(call=>!call.includes('/checkout/')),['GET /subscriptions','POST /subscriptions/sub_1','DELETE /subscriptions/sub_1','POST /subscriptions/sub_0'],'Primero se quita el jugador y después se cancela');
+    assert.deepEqual(calls.filter(call=>!call.includes('/checkout/')),['GET /subscriptions','GET /subscriptions','GET /subscriptions/search','DELETE /subscriptions/sub_1','POST /subscriptions/sub_1','POST /subscriptions/sub_0'],'Primero se cancela y después se quita el jugador');
     r=await ana.post('/api/auth/borrar',{confirm:'BORRAR'});assert.equal(r.status,200);assert.deepEqual(auth.removed,['ana']);
     const left=saved(dir);assert(!left.includes(A));for(const text of ['"Ana"','mensaje privado de Ana','gatos caben'])assert(!left.includes(text),text);
     // El rival gana el duelo y conserva lo suyo; del que se ha ido no queda nada.
@@ -109,10 +109,11 @@ try{
   // 3. Suscripción comprada en la aplicación: no se puede cancelar desde aquí, se avisa con el enlace de Apple.
   {
     const store=fileStore(path.join(root,'apple','answers.json')),users={ana:randomUUID()},auth=fakeAuth(users),
-      // Aunque Stripe no conteste, quien no paga por Stripe puede borrar su cuenta.
-      stripe=createStripe({secret:'sk',price:'p',fetch:async()=>{throw Error('sin red')}}),api=createApi({store,auth,stripe,log:()=>{}}),ana=client(api,{quien:'ana'});
+      // Si Stripe no contesta no se sabe si también paga allí: no se borra nada hasta que conteste.
+      red={cae:true},stripe=createStripe({secret:'sk',price:'p',fetch:async()=>{if(red.cae)throw Error('sin red');return Response.json({data:[]})}}),api=createApi({store,auth,stripe,log:()=>{}}),ana=client(api,{quien:'ana'});
     await store.community.setSubscription(hash(users.ana),Date.now()+9e8,'apple','200000','');
     assert.equal((await ana.post('/api/auth/borrar',{preview:true})).data.subscription.manage,'https://apps.apple.com/account/subscriptions');
+    assert.equal((await ana.post('/api/auth/borrar',{confirm:'BORRAR'})).data.code,'cobro');assert.deepEqual(auth.removed,[]);assert.ok(await store.community.subscriptionOf(hash(users.ana)));red.cae=false;
     const done=await ana.post('/api/auth/borrar',{confirm:'BORRAR'});assert.equal(done.status,200);assert.equal(done.data.manage,'https://apps.apple.com/account/subscriptions');
   }
   // 4. Supabase: la llamada, la migración sin aplicar, el invitado con cuenta y Auth caído.

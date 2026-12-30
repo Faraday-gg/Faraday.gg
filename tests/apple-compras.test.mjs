@@ -69,6 +69,7 @@ const SECRET='sk_test_prueba',WHSEC='whsec_prueba',subs=new Map();
 const stripe=createStripe({secret:SECRET,webhookSecret:WHSEC,price:'price_prueba',priceYear:'price_anual',now:ahora,fetch:async url=>{
   const target=new URL(url);if(target.pathname.startsWith('/v1/prices/'))return Response.json({unit_amount:199,currency:'eur',recurring:{interval:'month'}});
   if(target.pathname==='/v1/checkout/sessions')return Response.json({url:'https://checkout.stripe.test/pagar'});
+  if(['/v1/subscriptions','/v1/subscriptions/search'].includes(target.pathname))return Response.json({data:[]});
   const sub=subs.get(target.pathname.split('/').pop());return sub?Response.json(sub):Response.json({error:{message:'No existe'}},{status:404});
 }});
 const apple=createApple({enabled:true,roots:[tienda.raíz],now:ahora,appId:'6700000001'});
@@ -333,7 +334,7 @@ try{
       const ruta=new URL(url).pathname;
       if(ruta==='/v1/checkout/sessions'&&init.method==='GET')return Response.json({data:[{id:'cs_test',client_reference_id:hashOf(uno)},{id:'cs_ajena',client_reference_id:hashOf(ana)}]});
       if(ruta.endsWith('/expire'))expiradas.push(ruta);
-      return Response.json({});
+      return Response.json(init.method==='GET'?{data:[]}:{url:'https://checkout.stripe.test/pagar'});
     }});
     const otraApi=createApi({store,auth,now:ahora,stripe:pasarela,...venta,apple});
     // Preguntar los precios no cierra nada. Preparar la compra cierra solo las páginas de pago de esa cuenta, y se puede repetir.
@@ -422,7 +423,7 @@ try{
     const ruta=new URL(url).pathname,id=ruta.split('/').pop();
     if(ruta.includes('/prices/'))return Response.json({unit_amount:199,currency:'eur',recurring:{interval:'month'}});
     if(ruta.endsWith('/sessions')&&init.method==='POST')return Response.json({url:'https://stripe.test/'+(ruta.includes('portal')?'portal':'pagar')});
-    if(ruta.endsWith('/v1/subscriptions'))return Response.json({data:[...pasarela.values()]});
+    if(['/v1/subscriptions','/v1/subscriptions/search'].includes(ruta))return Response.json({data:[...pasarela.values()]});
     if(!pasarela.has(id))return Response.json({data:[]});
     if(init.method==='DELETE'){pasarela.get(id).status='canceled';quitadas.push(id)}
     return Response.json(pasarela.get(id));

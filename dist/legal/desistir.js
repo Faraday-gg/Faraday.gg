@@ -7,7 +7,11 @@
   if(enlace)history.replaceState(history.state,'',location.pathname);
   const día=ms=>new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',day:'numeric',month:'long',year:'numeric'}).format(ms);
   const hora=ms=>new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(ms);
-  const dinero=dato=>new Intl.NumberFormat('es-ES',{style:'currency',currency:dato.moneda.toUpperCase()}).format(dato.importe/100);
+  const dinero=(dato,importe=dato.importe)=>new Intl.NumberFormat('es-ES',{style:'currency',currency:dato.moneda.toUpperCase()}).format(importe/100);
+  // Lo mismo que dice el acuse (lib/correo.mjs, devolución).
+  const vuelta=dato=>[...(dato.devuelto||!dato.antes&&!dato.disputa?[`Te devolvemos <strong>${esc(dinero(dato,dato.devuelto))}</strong> al mismo medio de pago, en 14 días como máximo.`]:[]),
+    ...(dato.antes?[`${dato.devuelto?'Además, ya':'Ya'} te habíamos devuelto ${esc(dinero(dato,dato.antes))}.`]:[]),
+    ...(dato.disputa?[`Reclamaste ${esc(dinero(dato,dato.disputa))} a tu banco: ese dinero te lo devuelve el banco, no nosotros.`]:[])].join(' ');
   const compra=dato=>`Faraday Plus ${dato.plan==='year'?'anual':'mensual'}, ${dinero(dato)}, del ${día(dato.comprado)}`;
   const FORMULARIO='<a href="terminos.html#desistir">formulario de los términos</a>';
   let datos=null,ocupada=false;
@@ -26,7 +30,8 @@
       <form novalidate>
         <p class="desistir-compra"><span>Compra</span><strong>${esc(compra(datos))}</strong></p>
         <label>Nombre<input name="nombre" autocomplete="name" maxlength="100" required value="${esc(datos.nombre)}"></label>
-        <label>Correo para la confirmación<input name="correo" type="email" autocomplete="email" maxlength="200" required value="${esc(datos.correo)}"></label>
+        <label>Correo para la confirmación<input name="correo" type="email" autocomplete="email" maxlength="200" required value="${esc(datos.correo)}"></label>${datos.pista?`
+        <p>También la mandaremos al correo de la compra, ${esc(datos.pista)}.</p>`:''}
         <p class="desistir-aviso" role="alert">${esc(aviso)}</p>
         <button class="game-primary">Continuar</button>
       </form>`);
@@ -57,10 +62,11 @@
   function enseña(dato){
     if(dato.estado==='abierto'){datos=dato;paso1();return}
     if(dato.estado==='hecho'){
+      const a=dato.correo?'a '+esc(dato.correo):'por correo';
       pinta(`<h2>Hemos recibido tu desistimiento</h2>
-        <p class="desistir-compra"><span>Recibido</span><strong>${día(dato.recibido)}, a las ${hora(dato.recibido)} (hora de Madrid)</strong><span>Compra</span><strong>${esc(compra(dato))}</strong><span>Nombre</span><strong>${esc(dato.nombre)}</strong></p>
-        <p>Te devolvemos <strong>${esc(dinero(dato))}</strong> al mismo medio de pago, en 14 días como máximo. ${dato.terminado?'Plus ya no está activo y no habrá más cobros.':'Estamos terminando la devolución y la baja: no tienes que hacer nada más.'}</p>
-        <p>${dato.enviado?`Te hemos mandado la confirmación a ${esc(dato.correo)}.`:`Te mandaremos la confirmación a ${esc(dato.correo)}. Guarda o imprime esta página por si tarda.`}</p>`);
+        <p class="desistir-compra"><span>Recibido</span><strong>${día(dato.recibido)}, a las ${hora(dato.recibido)} (hora de Madrid)</strong><span>Compra</span><strong>${esc(compra(dato))}</strong>${dato.nombre?`<span>Nombre</span><strong>${esc(dato.nombre)}</strong>`:''}</p>
+        <p>${vuelta(dato)} ${dato.terminado?'Plus ya no está activo y no habrá más cobros.':'Estamos terminando la devolución y la baja: no tienes que hacer nada más.'}</p>
+        <p>${dato.enviado?`Te hemos mandado la confirmación ${a}.`:`Te mandaremos la confirmación ${a}. Guarda o imprime esta página por si tarda.`}</p>`);
       return;
     }
     if(dato.estado==='devuelta'){pinta(`<h2>Esta compra ya está devuelta</h2><p>${esc(compra(dato))}. Plus ya no está activo y no habrá más cobros.</p>`);return}

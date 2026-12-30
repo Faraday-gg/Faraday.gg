@@ -16,8 +16,10 @@ Quien contrata por internet tiene 14 días para arrepentirse. Desde el 25-1-2027
 - **Se devuelve todo** y Plus acaba al momento. Cobrar los días usados daría céntimos y habría que calcularlos y explicarlos. Los premios recogidos se quedan.
 - **Plazo:** hasta que acaba el día 14 después del alta, hora de Madrid, según la fecha de Stripe. Una renovación no abre otro; un contrato nuevo, sí.
 - **Sin cuenta:** el correo de confirmación lleva un enlace firmado que abre los mismos pasos. También valen el formulario y un correo.
-- **Un fallo a medias** no deja a nadie sin dinero y sin Plus: primero se apunta la petición en Stripe, después se devuelve y al final se cancela. Los avisos de Stripe terminan lo que falte. Stripe no devuelve dos veces el mismo cobro.
+- **Un fallo a medias** no deja a nadie sin dinero y sin Plus: primero se apunta la petición en Stripe, después se devuelve y al final se cancela. Los avisos de Stripe terminan lo que falte y, si se agotan, un repaso diario. Stripe no devuelve dos veces el mismo cobro.
 - **Devolver a mano o perder el dinero por una disputa** del último cobro cancela la suscripción y quita Plus. Antes seguía activo.
+- **Quien tenga el enlace** no ve de quién es: el correo sale tapado y, ya desistido, no sale. El acuse va también a la dirección de la compra, en un envío aparte.
+- **Una sola suscripción por jugador.** La segunda pagada, o la de una cuenta borrada, se devuelve y se cancela. Con la duda no se cancela nada; si no se puede mirar en Stripe, no se vende ni se borra la cuenta.
 - **Titular:** sus datos solo existen en variables de entorno. Sin ellos no se vende.
 
 ## Lo que la 0139 decía mal
