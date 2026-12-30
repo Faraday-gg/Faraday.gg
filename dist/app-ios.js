@@ -16,9 +16,9 @@
   const madrid=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}),díaDe=(fecha=new Date())=>madrid.format(fecha);
 
   // 1 · Lo que la app ofrece y lo que no. Las pantallas lo miran con window.FaradayApp?.plus===false y parecidos.
-  let conectada=navigator.onLine!==false;
+  let conectada=navigator.onLine!==false,conApple=false; // conApple: el servidor lo tiene encendido y esta versión de la app sabe hacerlo.
   window.FaradayApp=Object.freeze({ios:true,web:WEB,anuncios:false,plus:false,salon:false,apuestas:false,voz:false,textoLibre:false,
-    entrar:Object.freeze(['email']),get conectada(){return conectada},vibrar,compartir:datos=>hoja(datos).catch(()=>false),
+    get entrar(){return conApple?['email','apple']:['email']},apple:nonce=>P.AccesoApple.entrar({nonce}),get conectada(){return conectada},vibrar,compartir:datos=>hoja(datos).catch(()=>false),
     recordatorio:Object.freeze({quitar:()=>Promise.resolve(window.Avisos?.olvidar?.())}),abrirWeb});
   // «sin-teclado»: sin el recuadro del foco desde el principio, porque un enlace abre un diálogo antes del primer toque.
   // Con un teclado de verdad, app.js lo devuelve a la primera tecla.
@@ -45,6 +45,7 @@
     return (url.host===location.host||url.origin===WEB)&&url.pathname.startsWith('/api/')?url.pathname+url.search:null;
   }
   function traducir(ruta,datos){
+    if(ruta==='/api/auth/estado')conApple=datos?.apple_app===true&&!!P.AccesoApple;
     if(ruta==='/api/auth/estado'&&datos?.providers)datos.providers=Object.fromEntries(Object.entries(datos.providers).filter(([uno])=>window.FaradayApp.entrar.includes(uno)));
     if(ruta==='/api/calendar'&&datos?.days?.length){
       try{localStorage.setItem(CALENDARIO,JSON.stringify(datos))}catch{}

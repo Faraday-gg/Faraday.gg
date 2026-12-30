@@ -11,7 +11,7 @@ import {correoFromEnv} from '../lib/correo.mjs';
 // Primero prepara todas las páginas y solo entonces escribe. Devuelve las que han cambiado.
 export function escribirTitular({carpeta,titular,...plus}){
   const páginas=fs.readdirSync(carpeta).filter(uno=>uno.endsWith('.html')).map(uno=>{
-    const archivo=path.join(carpeta,uno),antes=fs.readFileSync(archivo,'utf8');return {uno,archivo,antes,después:rellenarLegales(antes,titular,plus)};
+    const archivo=path.join(carpeta,uno),antes=fs.readFileSync(archivo,'utf8').replace(/\r\n/g,'\n');return {uno,archivo,antes,después:rellenarLegales(antes,titular,plus)};
   }).filter(({antes,después})=>antes!==después);
   if(!páginas.length)throw Error('no hay ninguna marca que rellenar en '+path.basename(carpeta)+'/: ¿han cambiado los textos o ya se ha ejecutado?');
   for(const {archivo,después} of páginas)fs.writeFileSync(archivo,después);

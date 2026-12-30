@@ -44,12 +44,13 @@
   // En el 1 vs 1, un bloqueo cierra el chat a los dos (el servidor manda `closed` sin decir quién ha bloqueado a quién).
   const shut=()=>last?.size!==3&&(mine()||!!last?.closed);
   // A quién se puede denunciar o bloquear, con su último mensaje escrito si lo hay. En los duelos de tres son dos: se elige.
+  // En la app, el texto de un desconocido tampoco se cita al denunciarlo (norma 1.2 de Apple): lo copia el servidor.
   function suspects(){
     const three=last?.size===3;
     return (last?.players||[]).flatMap((one,seat)=>{
       if(seat===last.you)return [];
       const text=(last.chat||[]).findLast(m=>m.from==='rival'&&m.kind==='text'&&(!three||m.seat===seat)),name=one.name||'tu rival';
-      return [{label:name,name,target:{kind:'duelo',id:duelId,...(three?{seat}:{})},n:text?.n,text:text?.value||'',block:free(seat)}];
+      return [{label:name,name,target:{kind:'duelo',id:duelId,...(three?{seat}:{})},n:text?.n,text:text&&soloFrases?'Mensaje escrito (en la app no se ve)':text?.value||'',block:free(seat)}];
     });
   }
 

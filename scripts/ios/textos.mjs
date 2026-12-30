@@ -133,6 +133,6 @@ export function revisarTextos(destino){
     if(huecos)avisos.push(`${nombre}: quedan datos sin rellenar: ${[...new Set(huecos)].join(', ')}`);
     if(nombre==='avatar.js')quejas.push(...revisarArmario(contenido));
   }
-  for(const una of PERMITIDAS)if(!usadas.has(una))avisos.push(`textos.mjs: ya no hace falta la excepción de ${una[0]} ${una[1]}`);
+  for(const una of PERMITIDAS)if(!usadas.has(una)&&fs.existsSync(path.join(destino,una[0])))avisos.push(`textos.mjs: ya no hace falta la excepción de ${una[0]} ${una[1]}`);
   return {quejas,avisos};
 }

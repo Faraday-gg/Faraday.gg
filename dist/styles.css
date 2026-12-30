@@ -1225,7 +1225,14 @@ body:has(#game-shell:not([hidden])) .home-account{display:none}
 .auth-provider{display:flex;align-items:center;justify-content:center;gap:12px;border:1.5px solid var(--line);border-radius:50px;background:var(--paper);color:var(--ink);padding:14px 18px;font-weight:800;font-size:15px;text-decoration:none;transition:border-color .15s}
 .auth-provider:hover{border-color:var(--ink)}
 .auth-provider svg{width:20px;height:20px}
-.auth-providers[hidden],.auth-provider[hidden],.auth-or[hidden]{display:none}
+/* El de Apple, según sus normas: negro con letra y logotipo blancos, la letra del sistema al 43 % del alto y el logotipo de
+   Apple, que trae sus márgenes, tan alto como el botón. Todo sale de --alto; --letra es el tamaño de letra del iPhone. */
+.auth-apple{--alto:52px;box-sizing:border-box;gap:0;width:100%;min-height:var(--alto);padding:0 8% 0 0;border:0;background:#000;color:#fff;font:600 calc(var(--alto)*.43/var(--letra,1))/1.1 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;white-space:nowrap}
+.auth-apple svg{flex:none;width:auto;height:var(--alto)}
+/* En una pantalla de 320 px la letra baja un poco para que quepa con su margen; el alto no, que es el de los demás. */
+@media(max-width:350px){.auth-apple{font-size:calc(19px/var(--letra,1))}}
+.auth-apple-note{margin:0 4px;color:var(--muted);font-size:13px;line-height:1.4}
+.auth-providers[hidden],.auth-provider[hidden],.auth-apple-note[hidden],.auth-or[hidden]{display:none}
 .auth-or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;font-weight:700;margin:18px 0}
 .auth-or:before,.auth-or:after{content:'';flex:1;height:1.5px;background:var(--line)}
 .auth-form{display:grid;gap:8px}

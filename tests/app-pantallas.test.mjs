@@ -237,6 +237,52 @@ const PANTALLAS='dist/app-ios-pantallas.js';
   }
 }
 
-// 8. La hoja de estilos respeta «reducir movimiento».
+// 7 quater. «Recoger todo» en la app pide solo la pista gratis, también en la temporada en marcha; en la web, las dos.
+for(const [app,pista] of [[APP,'free'],[null,undefined]]){
+  let pedido;const ahora={season:{id:'t1',n:1,name:'t1',days:0},account:true,plus:true,level:1,levels:1,into:0,step:85,earn:{},waiting:0,todo:0,ready:2,missions:[],chains:[],track:[{level:1,free:{kind:'coins',amount:30,state:'ready'},plus:{kind:'coins',amount:30,state:'ready'}}]};
+  const p=pagina({app:app&&{...app,plus:false},Progress:{cloud:async()=>structuredClone(ahora),redraw(){},look:()=>({body:'hombre'}),planOffer:()=>({}),ask:async(_,body)=>{pedido=body;return null}}}).carga('dist/pase.js');p.porId['profile-main']={contains:()=>true};
+  await p.ctx.Pase.load(true);await p.documento.emite('click',{target:{closest:()=>({dataset:{paseAll:''}})}});await vuelta();
+  assert.deepEqual([pedido.all,pedido.season,pedido.track],[true,'t1',pista]);
+}
+
+// 8. «Continuar con Apple» (dist/auth.js): en la app abre la hoja del iPhone; en la web, el botón sigue siendo un enlace.
+{
+  const FALLO='No se ha podido entrar con Apple. Prueba con tu correo.';
+  function cuenta({app=true,encendido=true,hoja=async()=>({estado:'dentro',token:'t',codigo:'c'}),servidor={},search=''}={}){
+    const pedidos=[],hojas=[],irse=[],enlace=nodo(),conApple=encendido;Object.assign(enlace,{dataset:{provider:'apple'}});let hechas=0;
+    const p=pagina({app:app&&{...APP,entrar:conApple?['email','apple']:['email'],apple:valor=>{hojas.push(valor);return hoja()}},currentAccount:null,playerId:()=>'yo',syncPlayer:async()=>{hechas++},leaveAccount(){},wipeDevice:(...datos)=>irse.push(datos),
+      location:{search,pathname:'/',hash:''},history:{replaceState(){}},URLSearchParams,setTimeout:(hacer,ms)=>setTimeout(hacer,Math.min(ms,5)),
+      respuesta:async(ruta,{body})=>{const cual=ruta.split('/').at(-1);pedidos.push([cual,JSON.parse(body)]);const dicho=servidor[cual];if(dicho instanceof Error)throw dicho;
+        return Response.json(...(dicho||[cual==='estado'?{providers:{email:true,...(conApple&&{apple:true})}}:cual==='apple-inicio'?{nonce:'v'+pedidos.length}:{account:{email:'ana@correo.test'}}]))}});
+    for(const uno of ['auth-dialog','auth-message','home-account','menu-account-label','menu-account-hint','auth-title','auth-email','auth-email-form','auth-code','auth-code-form','auth-providers','auth-or','auth-apple-note','auth-back','auth-resend','auth-logout','auth-close','auth-erase-now','auth-erase-back','auth-erased-ok',
+      'auth-erase-list','auth-erase-plan','auth-erase-what','auth-erase-retry','auth-erase-title','auth-erase-kept',...['start','code','account','borrar','borrada'].map(uno=>'auth-step-'+uno)])p.porId[uno]=nodo();
+    for(const uno of Object.values(p.porId)){uno.classList.toggle=()=>{};uno.replaceChildren=()=>{}}
+    p.porId['auth-apple']=enlace;p.documento.querySelectorAll=busca=>busca==='.auth-provider'?[enlace]:[];p.carga('dist/auth.js');
+    const id=uno=>p.porId[uno];return Object.assign(p,{pedidos,hojas,irse,id,enlace,hechas:()=>hechas,dice:()=>id('auth-message').textContent,async abre(){p.ctx.Auth.open();await vuelta()},toca:()=>enlace.emite('click',{})});
+  }
+  const intentos=p=>p.pedidos.map(([cual])=>cual).filter(cual=>cual!=='estado');
+  // Apagado: ni botón, ni nota, ni «o con tu correo».
+  let p=cuenta({encendido:false});await p.abre();assert.deepEqual(['auth-providers','auth-or','auth-apple-note'].map(uno=>p.id(uno).hidden),[true,true,true]);assert.equal(p.enlace.hidden,true);
+  // Encendido: entra con lo que da la hoja, como con un código correcto.
+  p=cuenta();await p.abre();assert.deepEqual(['auth-providers','auth-or','auth-apple-note'].map(uno=>p.id(uno).hidden),[false,false,false]);
+  await p.toca();assert.deepEqual(p.hojas,['v2']);assert.deepEqual(JSON.parse(JSON.stringify(p.pedidos.at(-1))),['apple-app',{token:'t',code:'c',player:'yo'}]);assert.equal(p.hechas(),1);assert.equal(p.id('auth-dialog').open,false);assert.deepEqual(p.avisos,['Sesión iniciada.']);
+  // Dos toques seguidos: una sola hoja.
+  let cierra;p=cuenta({hoja:()=>new Promise(listo=>{cierra=listo})});await p.abre();const primero=p.toca();await vuelta();await p.toca();assert.equal(p.hojas.length,1);
+  // Cancelar no enseña nada, y el siguiente intento pide otro valor.
+  cierra({estado:'cancelada'});await primero;assert.equal(p.dice(),'');assert.deepEqual(intentos(p),['apple-inicio']);assert.equal(p.id('auth-dialog').open,true);
+  const segundo=p.toca();await vuelta();cierra({estado:'cancelada'});await segundo;assert.equal(new Set(p.hojas).size,2);
+  // Lo que falla se dice, y se puede volver a intentar.
+  p=cuenta({hoja:async()=>{throw Error('APPLE_1000')}});await p.abre();await p.toca();assert.equal(p.dice(),FALLO);await p.toca();assert.equal(p.hojas.length,2);
+  p=cuenta({servidor:{'apple-app':[{error:'No hemos podido entrar con Apple. Vuelve a intentarlo.'},{status:401}]}});await p.abre();await p.toca();assert.match(p.dice(),/Vuelve a intentarlo/);assert.equal(p.hechas(),0);assert.equal(p.id('auth-dialog').open,true);
+  p=cuenta({servidor:{'apple-inicio':[{},{status:503}]}});await p.abre();await p.toca();assert.equal(p.dice(),FALLO);assert.equal(p.hojas.length,0);
+  p=cuenta({servidor:{'apple-app':new TypeError('Load failed')}});await p.abre();await p.toca();assert.match(p.dice(),/corriente/);
+  // En la web, tocarlo no lo atiende nadie: es un enlace.
+  p=cuenta({app:false});await p.abre();assert.equal(p.id('auth-apple-note').hidden,false);await p.toca();assert.deepEqual(intentos(p),[]);
+  // Cuenta borrada sin poder retirar el permiso: se explica en pantalla y no en un aviso que se va.
+  for(const [dicho,motivo] of [[{player:'n',apple:true},'apple'],[{player:'n'},'ok']]){p=cuenta({servidor:{borrar:[dicho]}});await p.id('auth-erase-now').emite('click',{});assert.deepEqual(p.irse,[['n',motivo]])}
+  p=cuenta({search:'?borrada=apple'});await vuelta();assert.equal(p.id('auth-step-borrada').hidden,false);assert.equal(p.id('auth-dialog').open,true);assert.deepEqual(p.avisos,[]);await p.id('auth-erased-ok').emite('click',{});assert.equal(p.id('auth-dialog').open,false);
+}
+
+// 9. La hoja de estilos respeta «reducir movimiento».
 assert.match(leer(PANTALLAS),/@media\(prefers-reduced-motion:reduce\)\{\.recarga/);
 console.log('pantallas de la app: recarga 15/60 s, avisos sin anuncios, respuestas sin conexión y pase sin Plus correctos');

@@ -170,6 +170,8 @@ Registro de decisiones tomadas. Cada una en un archivo numerado `NNNN-titulo-bre
 | [0164](0164-desistimiento-y-titular.md) | Desistir de Plus en 14 días y contratar con todo claro | Implementada; el cobro sigue apagado | 2026-12-30 |
 | [0165](0165-armario-sin-marcas.md) | El armario, con marcas de la casa y sin personajes ajenos | Aceptada | 2026-12-30 |
 | [0167](0167-temporada-2-y-plus-sin-faradios.md) | Temporada 2 del pase, «La feria del buen ojo», con seis piezas que no vuelven; la pista Plus deja de dar faradios | Implementada, sin publicar | 2026-12-30 |
+| [0169](0169-acceso-con-apple-en-la-app.md) | «Continuar con Apple» en la app, con la hoja del sistema | Programada y apagada hasta tener la cuenta de Apple | 2026-12-30 |
+| [0170](0170-publicar-la-app-sin-mac.md) | La app se firma y se sube desde GitHub, sin Mac | Programada; falta la cuenta de Apple | 2026-12-30 |
 
 ## Plantilla
 
