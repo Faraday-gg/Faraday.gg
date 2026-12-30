@@ -12,6 +12,10 @@
 //   APPLE_IAP            1 enciende Plus con la compra de Apple en la app de iPhone (docs/plus-iphone.md). Sin ella, la app no lo enseña
 //   APPLE_IAP_ENTORNOS   opcional; entornos de Apple que se aceptan: Production (por defecto) o Production,Sandbox mientras Apple revisa
 //   APPLE_APP_ID         opcional; el número de la app en la tienda: los avisos de Apple de producción tienen que traerlo
+//   APPLE_SIGNIN_KEY, APPLE_SIGNIN_KEY_ID y APPLE_SIGNIN_TEAM_ID opcionales; «Iniciar sesión con Apple» en la app de iPhone y retirar
+//                        el permiso al borrar la cuenta (lib/apple-acceso.mjs): el texto del .p8, su identificador y el del equipo.
+//                        Sin las tres, o sin Apple activado en Supabase, la app no lo enseña
+//   APPLE_SIGNIN_APP y APPLE_SIGNIN_WEB opcionales; identificadores en Apple de la app (gg.faraday.app) y de la web (gg.faraday.web)
 //   MODERATION_WEBHOOK_URL opcional; webhook (Discord o Slack) que avisa de cada denuncia nueva, sin datos de jugadores
 //   REVIEW_EMAIL, REVIEW_CODE y REVIEW_PASSWORD opcionales; cuenta de revisión de App Store: ese correo entra con un código fijo
 //                        de 8 a 10 cifras, sin enviar ningún mensaje. Si falta alguna, está apagada. Solo mientras Apple revisa
@@ -30,6 +34,7 @@ import {createAuth} from '../lib/auth.mjs';
 import {communityDay,openaiModerator} from '../lib/comunidad.mjs';
 import {createStripe} from '../lib/stripe.mjs';
 import {appleFromEnv} from '../lib/apple-compras.mjs';
+import {appleAccessFromEnv} from '../lib/apple-acceso.mjs';
 import {adsConfig,adsTxt} from '../lib/publicidad.mjs';
 import {MODERATION,webhookNotice} from '../lib/moderacion.mjs';
 import {pushFromEnv} from '../lib/push.mjs';
@@ -46,7 +51,7 @@ const generator=process.env.VERCEL_ENV==='production'&&process.env.CRON_SECRET&&
   }}
   :undefined;
 // Inicio de sesión (decisión 0018): usa la misma URL y clave secreta; los proveedores se activan en Supabase.
-const auth=createAuth({url:process.env.SUPABASE_URL,key:process.env.SUPABASE_SECRET_KEY,
+const auth=createAuth({url:process.env.SUPABASE_URL,key:process.env.SUPABASE_SECRET_KEY,apple:appleAccessFromEnv(),
   review:{email:process.env.REVIEW_EMAIL,code:process.env.REVIEW_CODE,password:process.env.REVIEW_PASSWORD}});
 // Filtro de las preguntas que proponen los jugadores. Sin OPENAI_API_KEY (Preview) solo hay comprobaciones básicas.
 const moderate=openaiModerator({apiKey:process.env.OPENAI_API_KEY});
