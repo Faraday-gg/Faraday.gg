@@ -100,6 +100,7 @@ dist/                    Web pública: HTML, CSS, JavaScript, JSON e imágenes
   casi.css               Estilos del momento «¡Casi casi!» (sello, destello e indicador del duelo)
   reactions.js           Reto diario: el avatar junto a la tarjeta, sus gestos según el resultado, sonido y celebración al acertar (decisión 0033)
   continuations.js, continuations.css  Continuación común con anuncios de prueba y acceso directo Plus
+  momentos.js            Turno de las ventanas que salen solas al acabar una partida: avisos, valorar y Plus (decisión 0160)
   plus-offers.js, plus-offers.css  Oferta común de Plus por modalidad y registro para futuros juegos
   home.css               Portada con tarjetas de juego, escenario del avatar y panel social
   home-cover.js          Avisa de si otra pantalla tapa la portada, para parar su avatar y sus brillos (decisión 0148)
@@ -302,7 +303,7 @@ Cada pregunta incluye una categoría (`category`, ver `dist/categories.js` y [de
 - Una respuesta repetida se ignora en la base de datos (única por `question_id` y `player_hash`). Si la cifra cambia, la API responde 409, como en local.
 - Preprod y producción comparten base de datos ([decisión 0001](docs/decisiones/0001-supabase-un-solo-entorno.md)). Las respuestas enviadas desde un despliegue Preview de Vercel se mezclan con las reales.
 
-Variables de entorno de la función, iguales en Production y Preview (solo por nombre; los valores, en el panel de Vercel): `SUPABASE_URL` y `SUPABASE_SECRET_KEY`. Solo en Production, para la generación diaria: `OPENAI_API_KEY`, `CRON_SECRET` y, opcional, `OPENAI_MODEL`. La misma `OPENAI_API_KEY` filtra las preguntas de la comunidad; opcional, `OPENAI_MODERATION_MODEL` (por defecto `gpt-5-mini`).
+Variables de entorno de la función, iguales en Production y Preview (solo por nombre; los valores, en el panel de Vercel): `SUPABASE_URL` y `SUPABASE_SECRET_KEY`. Solo en Production, para la generación diaria: `OPENAI_API_KEY`, `CRON_SECRET` y, opcional, `OPENAI_MODEL`. Para los [avisos](docs/avisos.md), desde el 30-12-2026: `PUSH_VAPID_PRIVATE_KEY` y `CRON_SECRET` en Production, y `PUSH_VAPID_PUBLIC_KEY` y `PUSH_VAPID_SUBJECT` en Production y Preview. La misma `OPENAI_API_KEY` filtra las preguntas de la comunidad; opcional, `OPENAI_MODERATION_MODEL` (por defecto `gpt-5-mini`).
 
 **Generación diaria** ([decisión 0017](docs/decisiones/0017-jornada-diaria-generada-con-openai.md)): a las 00:01 de Madrid, `pg_cron` de Supabase (migración `20261110120000_jornadas_generadas`) llama con `pg_net` a `/api/generar-dia`, y el cron de Vercel (`vercel.json`, 23:30 UTC) hace de respaldo. La ruta exige `Authorization: Bearer CRON_SECRET` y crea la jornada de mañana con `lib/generar.mjs`: 3 preguntas escritas por OpenAI con búsqueda web (un día de cada dos, una de actualidad), validadas y guardadas en Supabase con `source = 'ia'`. Si la jornada ya existe, no hace nada. Solo sustituye jornadas del banco sin respuestas y `lib/publicar.mjs` no toca las generadas. `maxDuration` de la función: 300 s.
 
@@ -317,7 +318,7 @@ Pendiente: copias de seguridad y retención de datos, y observabilidad más all�
 Ver la [decisión 0152](docs/decisiones/0152-aplicacion-de-iphone.md) y [cómo verla en Windows](README.md#ver-la-app-de-iphone-en-windows).
 
 - `scripts/ios/preparar-web.mjs` copia `dist/` a `ios-app/www` (no se sube a Git): quita lo marcado con `data-solo-web`, los archivos que la app no usa y las fotos de las preguntas, que se piden a la web; guarda el calendario del día y se para si queda un texto prohibido.
-- Cinco archivos de `dist/` son para la app: `app-ios.js` (crea `window.FaradayApp`, manda la API por HTTP nativo y habla con el teléfono), `app-ios-pantallas.js` (recarga y avisos de red), `app-ios.css` (la isla y los bordes de la pantalla) y `avisos.js` con `avisos.css` (qué notificaciones locales tocan, su pantalla y la invitación). Los dos últimos sirven también en la web para los avisos push de amigos y duelos, hoy apagados ([docs/avisos.md](docs/avisos.md)).
+- Siete archivos de `dist/` son para la app: `app-ios.js` (crea `window.FaradayApp`, manda la API por HTTP nativo y habla con el teléfono), `app-ios-pantallas.js` (recarga y avisos de red), `app-ios-valorar.js` (cuándo se pide la valoración de la App Store; la pide `ValorarPlugin.swift`), `app-ios-plus.js` (Plus con la compra de Apple, apagado hasta que el servidor lo enciende; compra `ComprasPlugin.swift`), `app-ios.css` (la isla y los bordes de la pantalla) y `avisos.js` con `avisos.css` (qué notificaciones locales tocan, su pantalla y la invitación). Los dos últimos sirven también en la web para los avisos push de amigos y duelos, hoy apagados ([docs/avisos.md](docs/avisos.md)).
 - Un enlace que llega con una partida en marcha espera a que se cierre esa pantalla, y vale el último (`app-ios.js`). Los textos legales se abren en una capa encima del juego. Toda pantalla que no se pueda cargar sin red enseña un botón «Reintentar» con el atributo `data-reintentar`: al volver la red, la app lo pulsa sola.
 - La app llama a `https://faraday-gg-two.vercel.app` con la cabecera `X-Faraday-App: ios`. `FARADAY_API` cambia el servidor al prepararla.
 - `.github/workflows/ios.yml` pasa las pruebas, compila la app en un Mac de GitHub y la recorre en un iPhone simulado. Firmarla y subirla a TestFlight está pendiente: hace falta la cuenta de Apple Developer.
@@ -327,6 +328,7 @@ Variables opcionales en Vercel, solo en Production:
 | Variable | Para qué |
 | --- | --- |
 | `REVIEW_EMAIL`, `REVIEW_CODE`, `REVIEW_PASSWORD` | Cuenta con la que Apple revisa la app: entra con un código fijo, sin recibir correo. Se ponen al enviar la app y se quitan después. Si falta una, está apagada. |
+| `APPLE_IAP`, `APPLE_IAP_ENTORNOS`, `APPLE_APP_ID` | Plus en la app de iPhone con la compra de Apple. **Apagado** mientras falte `APPLE_IAP=1`. Pasos y valores en [docs/plus-iphone.md](docs/plus-iphone.md). |
 | `MODERATION_WEBHOOK_URL` | Aviso de cada denuncia nueva en un canal de Discord o Slack, sin el texto ni los nombres. |
 
 ## Desarrollo y verificación

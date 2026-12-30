@@ -70,12 +70,13 @@
         if(!ADS)keep(mode,receipt);
         const watched=await window.Ads.rewarded({kind:'continuation',seconds,doneLabel:'Continuar jugando →'});
         clearTimeout(noted);
-        if(watched||Date.now()>=receipt.until)keep(mode,receipt); // Cerrar con la X cuando ya está completa no la tira.
+        // Cerrar con la X cuando ya está completa no la tira. Y solo entonces cuenta como esperada (momentos.js).
+        if(watched||Date.now()>=receipt.until){keep(mode,receipt);window.Momentos?.anuncio?.(seconds)}
         else{keep(mode);await request('cancelar',mode,{date,ticket}).catch(()=>{})}
         if(!watched)return false;
         await charge(mode,receipt);granted=true;
       }
-      if(origin&&(!origin.isConnected||origin.closest('[hidden]')||origin.closest('dialog')&&!origin.closest('dialog').open))return false;
+      if(origin&&gone(origin))return false;
       await handler.play(offer);return true;
     }catch(error){
       // Las modalidades con su propia petición dejan pasar los fallos del navegador, en inglés: la red caída y la respuesta
@@ -86,15 +87,41 @@
       return false;
     }finally{busy=false;states.delete(mode);for(const slot of document.querySelectorAll('[data-continue-slot]'))delete slot.dataset.continueKey;refresh()}
   }
+  // Tocar «seguir» en un límite: una vez al día sale antes la media pantalla (momentos.js) con las dos salidas, y la gratis
+  // hace exactamente lo de siempre. A quien ya tiene algo suyo esperando (la partida gratis del día, una a medias o ya
+  // desbloqueada, una espera empezada o cumplida) no se le enseña. quiet: no lo ha pedido tocando este botón (duelos, al
+  // quedarse sin cupo), así que si no toca hoja no se sigue solo.
+  let asking=false;
+  const gone=slot=>!slot.isConnected||!!slot.closest('[hidden]')||!!slot.closest('dialog')&&!slot.closest('dialog').open;
+  async function follow(button,quiet=false){
+    let slot=button.closest('[data-continue-slot]');const mode=button.dataset.watchContinue,state=states.get(mode);
+    if(asking)return;
+    const limit=!busy&&state?.day===todayKey&&!(state.unavailable||state.plus||state.free||state.id||state.ready||state.waiting)&&!kept(mode);
+    if(limit&&window.Momentos?.limite){
+      // Mientras llega el precio o se decide, el resumen puede volver a pintarse (otro hueco igual) o cerrarse: sin él delante
+      // no sale la hoja ni empieza un anuncio. Lo que no se ha tocado, además, espera a que no haya nada más encima.
+      const here=()=>{if(gone(slot))slot=document.querySelector(`[data-continue-slot="${mode}"]`)||slot;return !gone(slot)};
+      const vale=()=>here()&&(!quiet||window.Momentos.libre?.()!==false);
+      asking=true;let said=quiet?'cerrar':'gratis';
+      try{said=await window.Momentos.limite({modo:mode,gratis:{texto:String(button.textContent||'').trim()},vale,...(quiet?{sinHoja:'cerrar'}:{})})}catch{}finally{asking=false}
+      if(said!=='gratis'||!here())return;
+    }else if(quiet)return;
+    play(mode,slot);
+  }
+  async function wanted(mode){
+    for(let tries=0;states.get(mode)?.day!==todayKey&&tries<40;tries++)await new Promise(done=>setTimeout(done,50));
+    refresh(); // El hueco puede ser nuevo y estar aún sin pintar.
+    const button=document.querySelector(`[data-continue-slot="${mode}"] [data-watch-continue]`);if(button)follow(button,true);
+  }
   function register(mode,play,prepare){handlers.set(mode,{play,prepare})}
   register('daily',async offer=>{
     const day=await request('reto-extra','daily',{date:offer.date,ticket:offer.ticket,id:offer.id});
     openDay({...day,id:'extra-'+day.id,extraId:day.id});
   });
-  window.Continuations={register,play,refresh,answer:(id,index,guess)=>request('responder-extra','daily',{id,index,guess})};
+  window.Continuations={register,play,refresh,wanted,answer:(id,index,guess)=>request('responder-extra','daily',{id,index,guess})};
   document.addEventListener('click',event=>{
     const retry=event.target.closest('[data-retry-continue]');if(retry){states.delete(retry.dataset.retryContinue);refresh();return}
-    const button=event.target.closest('[data-watch-continue]');if(button)play(button.dataset.watchContinue,button.closest('[data-continue-slot]'));
+    const button=event.target.closest('[data-watch-continue]');if(button)follow(button);
   });
   for(const name of ['faraday:cuenta','faraday:plan'])document.addEventListener(name,()=>{states.clear();refresh()});
   // Al volver la red (la app avisa con faraday:red), lo que no se pudo consultar se consulta otra vez.

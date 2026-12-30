@@ -82,10 +82,118 @@
   const copy=mode=>{const value=modes.get(mode)||generic;return {title:value.title,description:value.description}};
   window.PlusOffers={register,render,refresh,copy};
   if(typeof document==='undefined')return;
+  // Lo que el jugador toca pasa por el gestor (momentos.js), que apunta que lo ha pedido y no le hace esperar turno.
+  const go=(mode,why)=>{if(!window.Momentos?.pedido?.('plus',{modo:mode,motivo:why}))window.Progress?.openPlan?.({mode})};
   document.addEventListener('click',event=>{
     const button=event.target.closest?.('[data-open-plus]');if(!button)return;
-    window.Progress?.openPlan?.({mode:button.dataset.openPlus});
+    go(button.dataset.openPlus,'tarjeta');
   });
+
+  // ---------- La media pantalla: hoja pegada abajo en el móvil y ventana pequeña en ordenador. Sale sola en dos sitios, y
+  // nunca más de lo que deja el gestor: al tocar «seguir» en un límite, con las dos salidas juntas y del mismo tamaño (una al
+  // día), y al acabar una partida a quien lleva tres esperas o más en siete días, con su dato (una cada siete días; tras dos
+  // «no» seguidos, treinta de descanso). Nunca a quien ya tiene Plus, mientras no se sabe si lo tiene, el primer día, el día
+  // que se rompe la racha o el de la valoración, ni tras perder un duelo.
+  const WEEK=7*86400000,REST=30*86400000,WAITS=3,DAYS=3,PRICE_WAIT=1500,GHOST=400;
+  // Mientras Plus no se pueda contratar, la hoja no sale en la web publicada: solo en local, para verla, y lo dice. El día que
+  // Stripe funcione sale sola.
+  const beforeLaunch=()=>/^(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+)$/.test(window.location?.hostname||'');
+  // Qué cambia Plus en cada juego: solo lo que ya hace el servidor (decisiones 0076 y 0099).
+  const SHEETS={
+    daily:['Reto diario','Tres preguntas más, del tirón.',()=>'Cada reto extra empieza con un anuncio. Con Plus entras directo, las veces que quieras.'],
+    trends:['Traza','La siguiente curva, sin pausa.',()=>'Cada tanda extra de tres gráficas empieza con un anuncio. Con Plus, una curva detrás de otra.'],
+    ascension:['Ascensión','Otra subida, sin cuenta atrás.',()=>'Cada práctica empieza con un anuncio. Con Plus despegas al momento.'],
+    'archivo-vivo':['Archivo Vivo','Otras tres fotos, ahora mismo.',()=>'Cada partida extra empieza con un anuncio. Con Plus sigues mirando sin parar.'],
+    duel:['Duelos','La revancha, sin hacer cola.',()=>`Gratis tienes ${window.Progress?.REWARD?.freeDuels??5} duelos al día y, después, un anuncio por cada uno. Con Plus no hay tope.`]
+  };
+  const sheetOf=mode=>SHEETS[duelModes.has(mode)?'duel':mode]||['Faraday','Otra partida, sin esperar.',()=>'Cada partida extra empieza con un anuncio. Con Plus empieza al momento.'];
+  const span=seconds=>{const minutes=Math.floor(seconds/60),rest=seconds%60;return [minutes?`${minutes}\u00a0min`:'',rest||!minutes?`${rest}\u00a0s`:''].filter(Boolean).join(' ')};
+  // ¿Se le puede enseñar hoy? Lo que depende de la persona; el turno y las 24 h los lleva el gestor.
+  function fit(){
+    const M=window.Momentos,own=window.Progress?.planOffer?.();
+    if(!M||!own||own.plus||own.pending||window.FaradayApp?.plus===false)return false;
+    const state=M.estado(),rated=state.ultimos.valorar?.ultimo;
+    return !state.primerDia&&!state.rachaRotaHoy&&!(rated&&M.dia(rated)===state.hoy);
+  }
+  // El precio lo da el servidor. Si no llega enseguida no hay hoja: nadie espera para ver una oferta.
+  async function priced(){
+    if(!fit())return null;
+    const data=await Promise.race([Promise.resolve(window.PlusPage?.precios?.()).catch(()=>null),new Promise(done=>setTimeout(done,PRICE_WAIT))]);
+    return data&&(data.enabled||beforeLaunch())&&Object.keys(data.labels||{}).length&&fit()?data:null;
+  }
+  let sheet=null,answer=null,chosen='year',shown=0,below=null; // below = la entrada del historial del juego que tiene debajo.
+  const note=data=>data.enabled?`${data.labels[chosen]}, IVA incluido. Se renueva sola y se cancela cuando quieras.`:'Todavía no se puede contratar: estos serán sus precios, con IVA incluido.';
+  function close(value){const done=answer;answer=null;if(sheet?.open)sheet.close();done?.(value)}
+  // Devuelve 'plus', 'gratis', 'cerrar' (la X, Escape o el fondo), 'fuera' (se cerró sola) o 'nada' (no llegó a abrirse).
+  function open(view){
+    if(answer||typeof document.createElement!=='function')return Promise.resolve('nada');
+    if(!sheet){
+      sheet=document.createElement('dialog');sheet.className='plus-hoja';sheet.setAttribute('aria-labelledby','plus-hoja-titulo');sheet.setAttribute('aria-describedby','plus-hoja-texto');
+      sheet.addEventListener('click',event=>{
+        if(event.detail>0&&Date.now()-shown<GHOST)return; // El segundo toque de uno doble era para lo de debajo. El teclado trae detail 0.
+        if(event.target===sheet){close('cerrar');return} // El fondo oscuro.
+        const button=event.target.closest?.('[data-hoja]');if(button)close(button.dataset.hoja);
+      });
+      sheet.addEventListener('cancel',event=>{event.preventDefault();close('cerrar')});
+      sheet.addEventListener('close',()=>close('cerrar')); // El «atrás» de Android puede cerrarla sin pasar por cancel.
+      sheet.addEventListener('change',event=>{if(event.target.name==='plus-hoja-plan'){chosen=event.target.value;sheet.querySelector('[data-hoja-nota]').textContent=note(sheet.view.data)}});
+      // Escape cierra solo la hoja: el juego de debajo, que también lo escucha, se queda como está.
+      sheet.addEventListener('keydown',event=>{if(event.key==='Escape')event.stopPropagation()});
+      document.body.append(sheet);
+    }
+    const {labels,saving}=view.data,ids=Object.keys(labels);chosen=ids.includes('year')?'year':ids[0];sheet.view=view;
+    sheet.innerHTML=`<div class="plus-hoja-caja">
+      <div class="plus-hoja-cara">${window.PlusPage?.avatar?.()||''}<p><span class="plus-offer-badge">FARADAY PLUS</span><b>${escape(view.game)}</b></p>
+        <button type="button" class="plus-hoja-cerrar" data-hoja="cerrar" aria-label="Cerrar"><i class="icon-x" aria-hidden="true"></i></button></div>
+      <h2 id="plus-hoja-titulo" tabindex="-1">${escape(view.title)}</h2>
+      <p id="plus-hoja-texto">${escape(view.text)}</p>
+      ${ids.length>1?`<fieldset class="plus-hoja-planes"><legend class="sr-only">Elige tu plan</legend>${ids.map(id=>`<label class="plus-hoja-plan"><input type="radio" name="plus-hoja-plan" value="${id}"${id===chosen?' checked':''}>
+        <span><small>${id==='year'?'Anual':'Mensual'}${id==='year'&&saving>0?` · ahorra ${saving}\u00a0%`:''}</small><b>${escape(labels[id])}</b></span></label>`).join('')}</fieldset>`:''}
+      <div class="plus-hoja-salidas"><button type="button" class="game-primary" data-hoja="plus">${escape(view.data.enabled?view.yes:'Ver Plus')}</button>
+        <button type="button" class="game-secondary" data-hoja="gratis">${escape(view.free)}</button></div>
+      <small class="plus-hoja-nota" data-hoja-nota>${escape(note(view.data))}</small></div>`;
+    try{sheet.showModal()}catch{return Promise.resolve('nada')}
+    shown=Date.now();below=window.history?.state||null;
+    sheet.querySelector('h2')?.focus({preventScroll:true});
+    return new Promise(done=>{answer=done});
+  }
+  // Con el plan elegido en la hoja, a la página de Plus que ya existe.
+  function buy(mode){window.PlusPage?.prefer?.(chosen);go(mode,'hoja');window.PlusPage?.prefer?.()}
+  // Si mientras está abierta resulta que ya tiene Plus (lo ha activado en otra pestaña) o cambia la cuenta, se quita sola.
+  for(const name of ['faraday:plan','faraday:cuenta'])document.addEventListener(name,()=>{if(answer&&!fit())close('fuera')});
+  // «Atrás» cierra solo la hoja. El reto y Ascensión también lo escuchan para cerrarse: aquí se les para y se les devuelve su entrada.
+  window.addEventListener?.('popstate',event=>{
+    if(!answer)return;
+    if(below){event.stopImmediatePropagation();history.pushState(below,'')}
+    close('cerrar');
+  },true);
+  function join(){
+    window.Momentos?.registrar?.('plus',{orden:3,familia:'plus',
+      puede(ctx){
+        if(!fit()||ctx.modo==='duel'&&ctx.resultado==='loss')return false;
+        const state=window.Momentos.estado(),last=state.ultimos.plus;
+        return state.anuncios7.veces>=WAITS&&state.diasJugados>=DAYS&&!(last?.ultimo&&Date.now()-last.ultimo<(last.noSeguidos>=2?REST:WEEK));
+      },
+      async mostrar(ctx){
+        const data=await priced(),waited=window.Momentos.estado().anuncios7;
+        if(!data||waited.veces<WAITS||!window.Momentos.libre(ctx.modo))return 'nada';
+        const said=await open({game:sheetOf(ctx.variante||ctx.modo)[0],title:`Esta semana has esperado ${span(waited.segundos)} de anuncios.`,text:'Con Plus, nada: cada partida extra empieza al momento.',yes:'Ver Plus',free:'Seguir gratis',data});
+        if(said==='plus')buy(ctx.variante||ctx.modo);
+        return said==='plus'?'si':said==='nada'?'nada':said==='fuera'?'visto':'no';
+      },
+      async limite({modo,gratis,vale}){
+        const data=await priced();if(!data||vale&&!vale())return 'nada';
+        const [game,title,text]=sheetOf(modo),said=await open({game,title,text:text(),yes:'Seguir sin esperas con Plus',free:gratis?.texto||'Seguir gratis',data});
+        if(said==='plus')buy(modo);
+        return said==='fuera'?'cerrar':said;
+      },
+      pedido:({modo})=>window.Progress?.openPlan?.({mode:typeof modo==='string'?modo:'general'})
+    });
+  }
+  // momentos.js va antes; si un día se carga después, avisa con este evento.
+  if(window.Momentos)join();else document.addEventListener('faraday:momentos',join,{once:true});
+  // Al acabar una partida el límite queda a un toque: el precio se pide ya, para que la hoja no tenga que esperarlo.
+  document.addEventListener('faraday:final',()=>{if(fit())Promise.resolve(window.PlusPage?.precios?.()).catch(()=>{})});
   function changed(){
     // Una cuota es una instantánea; al cambiar de cuenta o plan manda el estado nuevo.
     for(const node of document.querySelectorAll('[data-plus-snapshot-plus]'))node.removeAttribute('data-plus-snapshot-plus');

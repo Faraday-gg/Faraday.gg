@@ -242,6 +242,11 @@ async function playAction(action, button, extra) {
     if (visit !== viewVersion || !dialog.open) return null;
     adopt(data);
     render(true);
+    // El final, una vez por partida: solo al pasar de la última foto al resumen, no al reabrirlo (momentos.js).
+    if (action === 'archivo-siguiente' && run.index === run.scenes.length) {
+      const puntos = run.guesses.reduce((sum, year, index) => sum + pointsOf(year, byId.get(run.scenes[index])), 0);
+      document.dispatchEvent(new CustomEvent('faraday:final', { detail: { modo: mode, id: `${run.date}:${run.id}`, puntos, bueno: puntos >= run.scenes.length * MAX_POINTS * 0.8 } }));
+    }
     return null;
   } catch (error) {
     if (visit === viewVersion && dialog.open) {

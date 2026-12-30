@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import {pathToFileURL} from 'node:url';
 import {trendPrize} from '../lib/premios.mjs';
+import {SEASONS,TRACKS,CHAINS,CHAIN_REWARDS} from '../lib/pase.mjs';
 
 const page={};page.window=page;vm.createContext(page);
 for(const file of ['dist/avatar.js','dist/chests.js'])vm.runInContext(fs.readFileSync(new URL('../'+file,import.meta.url),'utf8'),page,{filename:file});
@@ -205,8 +206,27 @@ export function average({rules,profile,days=180,players=200}){
     moved:mean(run=>run.moved)};
 }
 
+// Lo que da una temporada del pase en cada pista, niveles e hitos aparte (decisiones 0133 y 0163): faradios, piezas y
+// cofres, y su valor con los precios de la tienda. La pieza de hombre y la de mujer cuentan como una.
+export function passValue(season=SEASONS.at(-1)){
+  const price=key=>{const cut=key.indexOf(':');return Avatar.find(key.slice(0,cut),key.slice(cut+1)).price},out={};
+  const add=(name,reward)=>{
+    const row=out[name]??={faradios:0,piezas:0,cofres:0,valor:0,'si ya se tienen':0};if(!reward)return;
+    const coins=reward.kind==='coins'?reward.amount:reward.coins||0,type=reward.kind==='chest'?reward.type:reward.chest;
+    row.faradios+=coins;row.valor+=coins;
+    if(type){row.cofres++;row.valor+=Chests.CHESTS[type].price}
+    if(reward.kind==='item'){row.piezas++;row.valor+=price(reward.id);row['si ya se tienen']+=reward.repeat}
+  };
+  for(const [slot,track] of TRACKS.entries()){
+    for(const row of season.rewards)add(track+' · niveles',row[slot]);
+    for(const chain of CHAINS.filter(one=>one.track===track)){for(const step of CHAIN_REWARDS[track])add(track+' · hitos',step);add(track+' · hitos',chain.last)}
+  }
+  return out;
+}
+
 if(import.meta.url===pathToFileURL(process.argv[1]||'').href){
   const days=Number(process.argv[2])||180,players=Number(process.argv[3])||200,int=n=>Math.round(n).toLocaleString('es-ES'),pct=n=>Math.round(n*100)+' %';
+  console.log('== Pase de batalla: lo que da una temporada (no entra en la simulación) ==');console.table(passValue());
   for(const rules of [HOY,PROPUESTA]){
     console.log(`\n== ${rules.name}: ${days} días, ${players} jugadores por perfil ==`);
     console.table(Object.fromEntries(Object.values(PERFILES).map(profile=>{

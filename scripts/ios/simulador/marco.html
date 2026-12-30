@@ -112,6 +112,8 @@ li.mal small{color:#b3331b}
     <button type="button" id="red" aria-pressed="true">Con conexión</button><button type="button" id="fondo">Salir a inicio</button>
     <button type="button" id="cerrar">Cerrar y abrir</button><button type="button" id="borrar">Borrar la app</button>
     <button type="button" id="avisar" title="El primer aviso programado salta ahora, sin esperar a su hora">Que salte el aviso</button><button type="button" id="rico" title="Nivel 12 y 9.000 faradios para la cuenta que ha entrado">9.000 faradios</button>
+    <button type="button" id="devolver" hidden title="Apple devuelve el dinero de la compra: avisa al servidor y a la app">Devolver la compra</button>
+    <button type="button" id="valorar" title="Pide ya la ventana de valorar, sin esperar a que se cumplan las condiciones">Pedir valoración</button>
   </div>
   <form class="enlace"><input id="url" aria-label="Enlace que abre la app" placeholder="Pega un enlace de duelo, liga o amistad" autocomplete="off" spellcheck="false"><button>Abrir</button></form>
   <label class="casilla"><input type="checkbox" id="cerrada"> como si la app estuviera cerrada</label>
@@ -169,7 +171,14 @@ teclado.addEventListener('click',({target})=>{
 function nodo(html){const uno=document.createElement('div');uno.innerHTML=html;return uno.firstElementChild}
 const limpio=texto=>String(texto).replace(/[&<>"]/g,uno=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[uno]));
 function preguntar({id,qué,contenido}){
-  const velo=nodo(qué==='permiso'
+  const fecha=ms=>new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'long',year:'numeric'}).format(new Date(ms));
+  const velo=nodo(qué==='comprar'
+    ?`<div class="velo"><div class="hoja" role="dialog" tabindex="-1" aria-label="Compra de Apple"><div class="hoja-que"><img src="/__simulador/icono.svg" alt=""><p><b>${limpio(contenido.nombre)}</b>\nFaraday · Suscripción\n${limpio(contenido.precio)} al ${contenido.unidad==='anio'?'año':'mes'}</p></div><p style="margin:0;color:#6b6b70;font-size:13px">Aquí saldría la hoja de compra de Apple, con Face ID. En el simulador no se cobra nada.</p>
+<button type="button" data-vale="si">Suscribirse</button><button type="button" data-vale="no">Cancelar</button></div></div>`
+    :qué==='gestionar'
+    ?`<div class="velo"><div class="hoja" role="dialog" tabindex="-1" aria-label="Suscripciones"><div class="hoja-que"><img src="/__simulador/icono.svg" alt=""><p><b>${limpio(contenido.nombre)}</b>\n${contenido.renueva?'Se renueva el':'Caduca el'} ${fecha(contenido.caduca)}</p></div><p style="margin:0;color:#6b6b70;font-size:13px">Aquí saldría la hoja de suscripciones de Apple.</p>
+<button type="button" data-vale="si">${contenido.renueva?'Cancelar la suscripción':'Volver a suscribirse'}</button><button type="button" data-vale="no">Aceptar</button></div></div>`
+    :qué==='permiso'
     ?'<div class="velo centro"><div class="permiso" role="dialog" tabindex="-1" aria-label="Permiso"><p><b>«Faraday» quiere enviarte notificaciones</b>Pueden incluir alertas, sonidos y globos en los iconos.</p><div><button type="button" data-vale="no">No permitir</button><button type="button" data-vale="si">Permitir</button></div></div></div>'
     :`<div class="velo"><div class="hoja" role="dialog" tabindex="-1" aria-label="Compartir"><div class="hoja-que">${contenido.imágenes.map(uno=>`<img src="/__simulador/cache/${encodeURIComponent(uno)}?${id}" alt="Imagen que se comparte">`).join('')}<p>${limpio([contenido.title,contenido.text,contenido.url].filter(Boolean).join('\n'))}</p></div>
 <button type="button" data-vale="si" data-hace="copiar">Copiar</button>${/^https?:/.test(contenido.url||contenido.text?.match(/https?:\S+/)?.[0]||'')?'<button type="button" data-vale="si" data-hace="jugador">Abrir como segundo jugador</button>':''}<button type="button" data-vale="no">Cerrar</button></div></div>`);
@@ -183,6 +192,11 @@ function preguntar({id,qué,contenido}){
   });
   encima.append(velo);velo.querySelector('[role=dialog]').focus();
 }
+function valorar(){
+  encima.querySelector('.valorar')?.remove();
+  const velo=nodo('<div class="velo centro valorar"><div class="permiso" role="dialog" tabindex="-1" aria-label="Valorar"><p><b>Aquí saldría la ventana de Apple</b>En el iPhone se eligen las estrellas sin salir de Faraday. Apple puede no enseñarla.</p><div style="grid-template-columns:1fr"><button type="button">Ahora no</button></div></div></div>');
+  velo.querySelector('button').addEventListener('click',()=>velo.remove());encima.append(velo);velo.querySelector('[role=dialog]').focus();
+}
 function avisar({id,title,body}){
   encima.querySelector('.aviso')?.remove();
   const uno=nodo(`<button type="button" class="aviso"><img src="/__simulador/icono.svg" alt=""><span><b>${limpio(title)}</b>${limpio(body)}</span></button>`);
@@ -194,13 +208,14 @@ function pintar(nuevo){
   const cambia=nuevo.iphone!==modelo;estado=nuevo;modelo=nuevo.iphone;
   $('#red').setAttribute('aria-pressed',nuevo.red);$('#red').textContent=nuevo.red?'Con conexión':'Sin conexión';$('#wifi').style.display=nuevo.red?'':'none';
   $('.inicio').hidden=nuevo.activa;$('#fondo').textContent=nuevo.activa?'Salir a inicio':'Volver a la app';$('#avisar').disabled=!nuevo.pendientes;
+  $('#devolver').hidden=!nuevo.tienda;$('#devolver').disabled=!nuevo.comprado;
   $('#plan').innerHTML=nuevo.plan.map(uno=>`<li><time>${new Date(uno.toca).toLocaleString('es-ES',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</time><span>${limpio(uno.tipo||'')} · ${limpio(uno.title)} <small>${limpio(uno.body)}</small></span></li>`).join('')||'<li>Ninguno.</li>';
   $('.estado').classList.toggle('clara',nuevo.barra==='DARK'||!nuevo.activa);
   for(const uno of $('#modelos').children)uno.setAttribute('aria-pressed',uno.dataset.iphone===modelo);
   medir();return cambia;
 }
 const NOMBRES={'Haptics.impact':'Vibra','Haptics.notification':'Vibra (aviso)','Share.share':'Comparte','LocalNotifications.schedule':'Programa avisos','LocalNotifications.cancel':'Quita avisos','LocalNotifications.requestPermissions':'Pide permiso para avisar','LocalNotifications.checkPermissions':'Mira el permiso','LocalNotifications.getPending':'Mira los avisos puestos','LocalNotifications.removeAllDeliveredNotifications':'Retira los avisos ya vistos',
-  'SplashScreen.hide':'Quita la imagen de arranque','SystemBars.setStyle':'Cambia la barra de arriba','Filesystem.writeFile':'Guarda un archivo','Browser.open':'Abre Safari','Network.getStatus':'Mira la conexión','Keyboard.setAccessoryBarVisible':'Pone la barra del teclado'};
+  'SplashScreen.hide':'Quita la imagen de arranque','SystemBars.setStyle':'Cambia la barra de arriba','Filesystem.writeFile':'Guarda un archivo','Browser.open':'Abre Safari','Valorar.pedir':'Pide la ventana de valorar','Compras.productos':'Lee los precios de la tienda','Compras.comprar':'Abre la compra de Apple','Compras.vigentes':'Mira lo ya comprado','Compras.restaurar':'Restaura las compras','Compras.terminar':'Da la compra por entregada','Compras.gestionar':'Abre las suscripciones de Apple','Network.getStatus':'Mira la conexión','Keyboard.setAccessoryBarVisible':'Pone la barra del teclado'};
 function detalle({complemento,opciones:o,resultado,error}){
   if(complemento==='CapacitorHttp')return `${o.method} ${o.url.replace(AJUSTES.web,'')} · ${error||resultado.status}`;
   const texto=error||(o.style||o.type||o.url||o.path||(o.notifications?o.notifications.length===1?JSON.stringify(o.notifications[0].schedule||''):`${o.notifications.length} avisos`:'')||o.text||o.title||(Object.keys(o).length?JSON.stringify(o):''));return String(texto).slice(0,160);
@@ -219,6 +234,7 @@ function apuntar(una){
     if(uno.tipo==='llamada')apuntar(uno.llamada);
     if(uno.tipo==='pregunta')preguntar(uno);
     if(uno.tipo==='aviso')avisar(uno.aviso);
+    if(uno.tipo==='valorar')valorar();
     if(uno.tipo==='arranque')$('.arranque').classList.toggle('fuera',!uno.puesto);
   };
   canal.onopen=()=>decir('');canal.onclose=()=>{decir('El simulador está parado: vuelve a arrancarlo.');setTimeout(escuchar,1500)};
@@ -231,6 +247,8 @@ $('#fondo').addEventListener('click',()=>orden('evento',{tipo:estado.activa?'fon
 $('#cerrar').addEventListener('click',async()=>{await cerrar();abrir()});
 $('#avisar').addEventListener('click',()=>orden('evento',{tipo:'entregar'}).then(({error,resultado})=>decir(error||(estado.activa?`Con la app delante, iOS no lo enseña: sal a inicio y vuelve a pulsar.`:''))));
 $('#rico').addEventListener('click',()=>orden('rico').then(({error})=>{decir(error||'');if(!error)abrir()}));
+$('#devolver').addEventListener('click',()=>orden('evento',{tipo:'devolucion'}).then(({error})=>decir(error||'')));
+$('#valorar').addEventListener('click',()=>app.contentWindow?.Capacitor?.Plugins?.Valorar?.pedir().then(({pedida})=>decir(pedida?'':'Con la app en segundo plano no se puede pedir.')));
 $('#borrar').addEventListener('click',async()=>{
   if(!confirm('¿Borrar la app del iPhone simulado? Se va lo guardado en ella: la partida, la sesión y los avisos. Las cuentas siguen.'))return;
   await cerrar();localStorage.clear();sessionStorage.clear();await orden('borrar');abrir();

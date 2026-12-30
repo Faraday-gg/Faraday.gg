@@ -56,6 +56,8 @@ jobs:
         run: |
           node tests/app-ios.test.mjs
           node tests/app-pantallas.test.mjs
+          node tests/valorar.test.mjs
+          node tests/apple-compras.test.mjs
           node tests/avisos.test.mjs
 
       - name: Preparar la web y el proyecto
@@ -124,7 +126,7 @@ jobs:
     name: Probar en el iPhone simulado
     needs: compilar
     runs-on: xcode-27
-    timeout-minutes: 60
+    timeout-minutes: 90
     env:
       IPHONE: ${{ inputs.dispositivo || 'iPhone 17' }}
       # iOS 27.0 se cuelga en esta imagen (actions/runner-images#15374) y 27.1 solo existe para el iPhone Duo (#15000).
@@ -146,7 +148,7 @@ jobs:
           curl -fsS --retry 20 --retry-delay 1 --retry-all-errors -o /dev/null "$FARADAY_API/api/calendar"
 
       - name: Arrancar el iPhone
-        timeout-minutes: 20
+        timeout-minutes: 30
         run: |
           UDID=$(xcrun simctl list devices available --json | jq -r --arg ios "$IOS" --arg nombre "$IPHONE" '[.devices[$ios][]? | select(.name == $nombre)][0].udid // empty')
           if [ -z "$UDID" ]; then echo "::error::La imagen $ImageVersion no trae $IPHONE con $IOS"; xcrun simctl list devices available; exit 1; fi
@@ -156,16 +158,17 @@ jobs:
           xcrun simctl bootstatus "$UDID" -b
           # En modo oscuro a propósito: la app es siempre clara, y así se ve si la hora queda blanca sobre crema.
           xcrun simctl ui "$UDID" appearance dark
-          # El primer arranque deja el Mac muy cargado: se le dan hasta 5 minutos para calmarse.
-          for _ in $(seq 20); do
+          # El primer arranque deja el Mac muy cargado: se le dan hasta 12 minutos para calmarse. Con 211 las pruebas pasan;
+          # con 550, instalar la app ya no cabe en su tiempo.
+          for _ in $(seq 48); do
             CARGA=$(sysctl -n vm.loadavg | awk '{print int($2)}'); echo "Carga $CARGA"
-            if [ "$CARGA" -lt 25 ]; then break; fi
+            if [ "$CARGA" -lt 150 ]; then break; fi
             sleep 15
           done
           echo "Imagen $ImageVersion · $IPHONE · carga $CARGA" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Instalar y abrir la app
-        timeout-minutes: 8
+        timeout-minutes: 15
         run: |
           xcrun simctl install "$UDID" "$RUNNER_TEMP/Products/Debug-iphonesimulator/App.app"
           xcrun simctl launch --stdout="$RUNNER_TEMP/salida/app.log" --stderr="$RUNNER_TEMP/salida/app-errores.log" "$UDID" "$APP_ID"
@@ -192,7 +195,7 @@ jobs:
 
       - name: Recoger capturas y registro
         if: always() && env.UDID != ''
-        timeout-minutes: 6
+        timeout-minutes: 10
         run: |
           set +e
           xcrun xcresulttool export attachments --path "$RUNNER_TEMP/Pruebas.xcresult" --output-path "$RUNNER_TEMP/salida/capturas/pruebas"

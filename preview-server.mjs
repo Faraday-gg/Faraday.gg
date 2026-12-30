@@ -18,7 +18,8 @@ const stripe=createStripe({secret:process.env.STRIPE_SECRET_KEY,webhookSecret:pr
 // Anuncios laterales (lib/publicidad.mjs): en local, simulados. Con ADS_FORCE_PRODUCTION=1 en .env se prueba el modo AdSense
 // (si además están ADSENSE_CLIENT, ADSENSE_SLOT_LEFT y ADSENSE_SLOT_RIGHT); solo para probar, nunca en Vercel.
 const adsEnv={...process.env,production:process.env.ADS_FORCE_PRODUCTION==='1'},ads=adsConfig(adsEnv),adsText=adsTxt(adsEnv);
-const api=createApi({push:pushFromEnv(process.env),pushSecret:process.env.CRON_SECRET,store,stripe,ads,adsText,trendScope:'preview',auth:createAuth({url:process.env.SUPABASE_URL,key:process.env.SUPABASE_SECRET_KEY})});
+const {appleFromEnv}=await import('./lib/apple-compras.mjs');
+const api=createApi({push:pushFromEnv(process.env),pushSecret:process.env.CRON_SECRET,store,stripe,apple:appleFromEnv(),ads,adsText,trendScope:'preview',auth:createAuth({url:process.env.SUPABASE_URL,key:process.env.SUPABASE_SECRET_KEY})});
 const root=path.resolve('dist');
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.jpg':'image/jpeg','.woff2':'font/woff2'};
 const server=http.createServer(async(req,res)=>{
@@ -30,7 +31,7 @@ const server=http.createServer(async(req,res)=>{
       if(req.method!=='GET'&&req.method!=='HEAD'){
         // /api/progreso guarda el progreso entero del jugador con cuenta (decisión 0052): admite más tamaño.
         // /api/duelo lleva la voz (hasta 16 KB) y /api/lobby el aspecto del avatar (4 KB): los mismos topes que lib/api.mjs.
-        const chunks=[],max={'/api/progreso':65536,'/api/duelo':16384,'/api/lobby':4096}[url.pathname]||2048;let size=0;
+        const chunks=[],max={'/api/progreso':65536,'/api/duelo':16384,'/api/lobby':4096,'/api/apple':65536}[url.pathname]||2048;let size=0;
         for await(const chunk of req){size+=chunk.length;if(size>max){res.writeHead(413,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify({error:'Solicitud demasiado grande'}));return}chunks.push(chunk)}
         body=Buffer.concat(chunks);
       }

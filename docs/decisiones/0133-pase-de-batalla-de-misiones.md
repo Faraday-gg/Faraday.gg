@@ -26,11 +26,13 @@ Luis quiere que la pestaña «Misiones» sea más progresiva, como los pases de 
 
 ### Premios de la temporada 1
 
+Los de la pista Plus, según la [decisión 0163](0163-premios-de-plus-a-la-vista.md), que cambió sus diez cofres por piezas fijas.
+
 | | Pista gratuita | Pista Plus |
 |---|---|---|
 | Faradios | 590 | 1.510 |
-| Cofres | 10 (Chispa, Imán, Rayo, Dinamo) | 10 (Imán, Rayo, Dinamo, Tormenta) |
-| Piezas del catálogo | 2 (New Balance y Martens, hombre y mujer) | 4 (Plumas menta, Air Max, Jordan 1 y Universitaria dorada) |
+| Cofres | 10 (Chispa, Imán, Rayo, Dinamo) | Ninguno |
+| Piezas del catálogo | 2 (New Balance y Martens, hombre y mujer) | 14, y una más al acabar cada uno de los tres hitos Plus |
 
 Las piezas son las del catálogo de la tienda: no hay arte nuevo. Se dan la de hombre y la de mujer y no caducan con la suscripción.
 
@@ -55,7 +57,7 @@ Juegan menores (decisión 0035), así que: **no se compran niveles**, ni con din
 
 ## Consecuencias
 
-- **Entra economía nueva:** 590 faradios y 10 cofres gratis, y 1.510 faradios más con Plus, por temporada, además de piezas de 600 a 2.000 ≈ de valor. Conviene revisarlo con el simulador de economía (0056) antes de pasar a producción.
+- **Entra economía nueva:** 590 faradios y 10 cofres gratis, y 1.510 faradios más con Plus, por temporada, además de piezas de 320 a 2.000 ≈ de valor. Conviene revisarlo con el simulador de economía (0056) antes de pasar a producción.
 - **Sin Stripe, el botón de Plus no se puede probar** desde el pase: dice que todavía no se puede contratar.
 - **Cada temporada necesita su tabla de premios.** La segunda tiene que estar lista antes del 1 de febrero de 2027, o el pase desaparece de la pestaña ese día.
 - **El aviso de premios pendientes de la temporada anterior** está hecho, pero no se ha visto en el navegador porque solo hay una temporada.

@@ -148,6 +148,14 @@ try{
   s=await state(luis);assert.deepEqual([s.plus,s.plusUntil,s.billing.managed],[false,null,true]);
   r=await post({action:'suscribirse'},luis);assert.equal(r.status,200);assert.deepEqual([sent().form.customer,sent().form.customer_email],['cus_luis',undefined]);
 
+  // Se suscribe otra vez. Lo que llegue tarde de la vieja, un cobro fallido o su baja, no le quita la nueva.
+  subs.set('sub_nueva',{...subs.get('sub_luis'),id:'sub_nueva',status:'active'});await hook({type:'customer.subscription.created',data:{object:{id:'sub_nueva'}}});
+  const nueva=(await state(luis)).plusUntil;assert.equal(nueva,seconds(next)*1000+BILLING.grace);
+  subs.get('sub_luis').status='past_due';await hook({type:'invoice.payment_failed',data:{object:{subscription:'sub_luis'}}});assert.equal((await state(luis)).plusUntil,nueva);
+  subs.get('sub_luis').status='canceled';await hook({type:'customer.subscription.deleted',data:{object:{id:'sub_luis'}}});assert.equal((await state(luis)).plusUntil,nueva);
+  // La baja de la nueva sí cuenta.
+  subs.get('sub_nueva').status='canceled';await hook({type:'customer.subscription.deleted',data:{object:{id:'sub_nueva'}}});assert.equal((await state(luis)).plus,false);
+
   // Lo que no interesa se da por recibido sin tocar nada: otros avisos, pagos sueltos y suscripciones sin jugador.
   subs.set('sub_ajena',{id:'sub_ajena',status:'active',customer:'cus_x',metadata:{player:'no-es-un-jugador'},items:{data:[{current_period_end:seconds(end)}]}});
   for(const event of [{type:'charge.succeeded',data:{object:{id:'ch_1'}}},{type:'checkout.session.completed',data:{object:{id:'cs_2',subscription:null}}},{type:'customer.subscription.updated',data:{object:{id:'sub_ajena'}}},{type:'invoice.paid',data:{object:{id:'in_9'}}}])

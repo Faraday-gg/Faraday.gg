@@ -1,7 +1,7 @@
 # Base de datos (Supabase)
 
 - **Estado:** **todo el contenido está en Supabase** (36 jornadas, 108 preguntas y 21 imágenes) y la API lo lee de ahí, siempre en Vercel y en local si se configuran las variables de entorno (ver [Uso desde la app](#uso-desde-la-app))
-- **Última actualización:** 2026-11-27. La migración del Lobby público, todavía sin aplicar, gana la columna `slot` y el índice único `lobby_events_slot_idx` de `lobby_events`, que hacen cumplir los límites de envío del chat y de las invitaciones aunque las peticiones lleguen en paralelo (ver [Lobby público](#lobby-público-migración-20261126120000_lobby-pendiente-de-aplicar)). Antes: 2026-11-26. Se escriben las migraciones del Lobby público (`20261126120000_lobby`) y del avatar de los amigos (`20261126120100_amigos_aspecto`), **pendientes de aplicar**: el servidor funciona sin ellas (`/api/lobby` responde 503 y la lista de amigos sale sin aspecto). Antes: 2026-11-19. Álvaro autoriza expresamente aplicar las cinco migraciones de Traza y anuncios: **aplicadas** en el proyecto compartido. Catálogo, RLS, permisos y API de preprod comprobados. Archivos renombrados con las versiones registradas por Supabase; correspondencias en el historial.
+- **Última actualización:** 2026-12-30: **aplicadas** `20261126120100_amigos_aspecto`, `20261230130000_avisos` y `20261231100000_compras_de_apple`, y creado el secreto `cron_secret` en Vault. Antes: 2026-11-27. La migración del Lobby público, todavía sin aplicar, gana la columna `slot` y el índice único `lobby_events_slot_idx` de `lobby_events`, que hacen cumplir los límites de envío del chat y de las invitaciones aunque las peticiones lleguen en paralelo (ver [Lobby público](#lobby-público-migración-20261126120000_lobby-pendiente-de-aplicar)). Antes: 2026-11-26. Se escriben las migraciones del Lobby público (`20261126120000_lobby`) y del avatar de los amigos (`20261126120100_amigos_aspecto`), **pendientes de aplicar**: el servidor funciona sin ellas (`/api/lobby` responde 503 y la lista de amigos sale sin aspecto). Antes: 2026-11-19. Álvaro autoriza expresamente aplicar las cinco migraciones de Traza y anuncios: **aplicadas** en el proyecto compartido. Catálogo, RLS, permisos y API de preprod comprobados. Archivos renombrados con las versiones registradas por Supabase; correspondencias en el historial.
 - **Última actualización histórica:** 2026-11-19, migración de Ascensión **aplicada** con autorización expresa de Álvaro como `20261119055720_ascension`. Se verifican RLS y permisos exclusivos de servidor. Antes: 2026-11-17, se preparan las migraciones de Traza la tendencia, pendientes de aplicar. Ese mismo día Luis pidió aplicar la migración de las clasificatorias: **aplicada** como `20261116231953_rangos` (el archivo se llamaba `20261112200000_rangos`). Antes: 2026-11-15, Luis pidió aplicar la migración de las ediciones de colección: **aplicada** como `20261115171046_ediciones` (el archivo se llamaba `20261115171046_ediciones`). Antes: 2026-11-15, Luis pidió aplicar las cuatro migraciones de la economía en el servidor: **aplicadas** como `20261115162316_preguntas_comunidad`, `20261115162701_libro_contable`, `20261115162719_experiencia_y_misiones` y `20261115162737_inventario` (los archivos se llamaban `20261115162316`, `20261115162701`, `20261115162719` y `20261115162737`, y se renombraron con la versión que registró Supabase). Antes: 2026-11-12, Luis pidió aplicar la migración del Circuito de amigos: **aplicada** como `20261112140721_referidos` (el archivo se llamaba `20261112180000_referidos` y se renombró con la versión que registró Supabase). Antes: 2026-11-12, Luis pidió aplicar las migraciones de los duelos (`20261112005952_duelos`) y de las ligas de amigos (`20261112010003_ligas`, rama `feat/ligas-amigos`): **aplicadas**. Sus archivos se renombraron con la versión que registró Supabase (antes `20261111120000_duelos` y `20261112120000_ligas`). Antes: 2026-11-11, duelos 1 vs 1 (rama `feat/duelos-1vs1`). Antes: 2026-11-10, generación diaria con OpenAI (PR #27, rama `feat/jornada-diaria-ia`): migración `20261110120000_jornadas_generadas` escrita y **sin aplicar** (ver [pasos para activarla](mejoras/activar-jornada-diaria.md)). Supabase tiene además aplicada `20261111125432_nombres_de_usuario` (tabla `usernames`), cuyo archivo no está en esta rama: viene de otra rama aún sin fusionar
 - **Proyecto:** `Faraday Game` (`umiqvlccxxafvafroxii`), un solo entorno `main` (ver [decisión 0001](decisiones/0001-supabase-un-solo-entorno.md))
 
@@ -25,7 +25,7 @@ days (1) ──< questions (3 por día) ──< answers (1 por pregunta y jugado
 | `public.referral_codes`, `public.referrals` | `runtime/referidos.json` del servidor local | Circuito de amigos (referidos): el código de cada jugador y quién invitó a quién, con los premios ya cobrados. |
 | `public.ranks` | `runtime/rangos.json` del servidor local | Clasificatorias de los duelos: valoración, partidas y colchón de cada jugador. |
 | `public.reports`, `public.player_blocks`, `public.sanctions`, `public.sanction_marks` | `runtime/moderacion.json` del servidor local | Denuncias, bloqueos entre jugadores, quién no puede escribir y huellas de cuentas sancionadas que se borraron. |
-| `public.avisos_preferencias`, `public.avisos_aparatos`, `public.avisos_enviados` | `runtime/avisos.json` del servidor local | Avisos push: qué ha encendido cada jugador, en qué aparatos y cuántos ha recibido. Migración **pendiente de aplicar**. |
+| `public.avisos_preferencias`, `public.avisos_aparatos`, `public.avisos_enviados` | `runtime/avisos.json` del servidor local | Avisos push: qué ha encendido cada jugador, en qué aparatos y cuántos ha recibido. |
 
 ### Qué está en Supabase y qué no
 
@@ -403,7 +403,7 @@ RLS activado sin políticas y sin permisos para `anon` ni `authenticated`, como 
 | --- | --- | --- | --- |
 | `player_hash` | `text` | clave primaria, 64 caracteres hexadecimales | El jugador de la cuenta. |
 | `until` | `timestamptz` | obligatorio | Hasta cuándo vale. Está en vigor mientras sea posterior a ahora; al caducar no se borra. |
-| `source` | `text` | por defecto `manual` | De dónde viene: `manual` (escrita a mano) o `stripe` (la escribe el aviso de pago). |
+| `source` | `text` | por defecto `manual` | De dónde viene: `manual` (escrita a mano), `stripe` (la escribe el aviso de pago) o `apple` (la compra de la app de iPhone; `ref` es entonces su fila de `apple_purchases`). |
 | `ref` | `text` | opcional | La suscripción en Stripe (`sub_…`). |
 | `customer` | `text` | opcional | El cliente en Stripe (`cus_…`), para abrirle el portal ([decisión 0077](decisiones/0077-cobro-con-stripe.md)). |
 | `created_at`, `updated_at` | `timestamptz` | | |
@@ -508,7 +508,7 @@ Qué se conserva: las presencias sin señal desde hace 10 minutos y los eventos 
 
 RLS: `enable row level security` en las dos tablas, sin políticas; `revoke all ... from public, anon, authenticated`; `grant select, insert, update, delete on lobby_presence to service_role` y `grant select, insert, delete on lobby_events to service_role` (son las primeras tablas en las que el servidor borra filas por REST). Solo accede el servidor con la clave secreta.
 
-### Avatar de los amigos (migración `20261126120100_amigos_aspecto`, pendiente de aplicar)
+### Avatar de los amigos (migración `20261126120100_amigos_aspecto`)
 
 Añade una columna a `public.social_profiles` (migración `20261119111924_amigos_y_chat`), sin tocar datos ni permisos.
 
@@ -556,7 +556,7 @@ Para levantar una sanción antes de tiempo hay que borrar la fila de `sanctions`
 
 Sin la migración, denunciar y bloquear responden 503, nadie aparece bloqueado y el servidor vuelve a probar a los 5 minutos.
 
-### Avisos push (migración `20261230130000_avisos`, pendiente de aplicar)
+### Avisos push (migración `20261230130000_avisos`)
 
 Los tres avisos de amigos y duelos ([docs/avisos.md](avisos.md)). Con RLS y sin permisos públicos, como las demás.
 
@@ -571,6 +571,30 @@ Los tres avisos de amigos y duelos ([docs/avisos.md](avisos.md)). Con RLS y sin 
 - La migración vuelve a crear `account_erase` con el borrado de estas tablas.
 
 Sin la migración no hay avisos, el juego sigue igual y el servidor vuelve a mirar a los 5 minutos.
+
+### Compras de Apple (migración `20261231100000_compras_de_apple`)
+
+[docs/plus-iphone.md](plus-iphone.md), `lib/apple-compras.mjs`. Solo se usa con `APPLE_IAP=1`.
+
+**`public.apple_purchases`**: una fila por suscripción comprada en la app de iPhone. Quién tiene Plus sigue estando en `subscriptions` (`source = 'apple'`, `ref` = `original_id`).
+
+| Columna | Tipo | Reglas | Notas |
+| --- | --- | --- | --- |
+| `original_id` | `text` | clave primaria, solo cifras | La primera transacción de la suscripción en Apple: no cambia al renovar ni al cambiar de plan. Al ser la clave, una compra no da Plus a dos cuentas. |
+| `player_hash` | `text` | opcional, 64 caracteres hexadecimales | La cuenta que la usa. Vacío si esa cuenta se borró: la compra queda libre para la cuenta nueva. |
+| `product` | `text` | obligatorio | `gg.faraday.app.plus.mensual` o `gg.faraday.app.plus.anual`. |
+| `environment` | `text` | `Production` o `Sandbox` | El entorno de Apple. |
+| `until` | `timestamptz` | obligatorio | Hasta cuándo da Plus. |
+| `signed_at` | `timestamptz` | obligatorio | Cuándo firmó Apple lo último que se aplicó: un aviso más viejo no se aplica. |
+| `state` | `text` | `activa`, `gracia`, `caducada` o `devuelta` | |
+| `renews` | `boolean` | por defecto `true` | Si se renueva sola. |
+| `purchased_at`, `expires_at` | `timestamptz` | obligatorio | El periodo pagado, sin el margen que lleva `until`. |
+| `notified` | `boolean` | por defecto `false` | Si lo último lo dijo un aviso de Apple y no el teléfono. |
+| `version` | `integer` | por defecto 1 | Sube con cada cambio: dos escrituras a la vez no se pisan. |
+| `released` | `boolean` | por defecto `false` | La cuenta que la usaba se borró y la puede usar otra. |
+| `created_at`, `updated_at` | `timestamptz` | | |
+
+El disparador `apple_purchases_apply` escribe `subscriptions` en la misma operación que la compra, sin tocar una fila de la web o un regalo en vigor. `subscriptions_release_apple` deja `player_hash` vacío cuando se borra la fila de `subscriptions` de esa cuenta (al borrar la cuenta). Al insertar o cambiar `subscriptions`, que es lo que hace Stripe, no se ejecuta ninguno. RLS activado sin políticas; solo `service_role` lee, inserta y actualiza. Sin la migración, apuntar una compra responde 503.
 
 ## Funciones
 
@@ -658,7 +682,7 @@ Las usa `lib/stores.mjs`. Se configuran en el proyecto `faraday-gg` de Vercel, e
 | --- | --- | --- | --- |
 | `20261109213854` | [esquema_inicial](../supabase/migrations/20261109213854_esquema_inicial.sql) | Crea `days`, `questions`, `answers`, `daily_scores`, RLS y permisos. | 2026-11-09, por Luis con Claude Code |
 | `20261109222550` | [almacen_imagenes](../supabase/migrations/20261109222550_almacen_imagenes.sql) | Crea el almacén público `imagenes` de Storage (máx. 5 MB por archivo; JPEG, PNG, WebP y SVG). | 2026-11-09, por Luis con Claude Code |
-| `20261110120000` | [jornadas_generadas](../supabase/migrations/20261110120000_jornadas_generadas.sql) | `days.source` admite `ia`; activa `pg_cron` y `pg_net` y programa la tarea `generar-jornada` (00:01 de Madrid). | **Pendiente**: aplicar tras crear el secreto `cron_secret` en Vault |
+| `20261110120000` | [jornadas_generadas](../supabase/migrations/20261110120000_jornadas_generadas.sql) | `days.source` admite `ia`; activa `pg_cron` y `pg_net` y programa la tarea `generar-jornada` (00:01 de Madrid). | **Pendiente**: no hace falta hasta marzo de 2027 y necesita una clave de OpenAI. El secreto `cron_secret` ya está en Vault |
 | `20261111125432` | nombres_de_usuario (archivo en otra rama) | Crea `usernames`. | Aplicada en Supabase; el archivo no está en esta rama |
 | `20261112005952` | [duelos](../supabase/migrations/20261112005952_duelos.sql) | Crea la tabla `duels` (duelos 1 vs 1) con RLS y sin permisos públicos. | 2026-11-12, por Luis con Claude Code |
 | `20261112010003` | [ligas](../supabase/migrations/20261112010003_ligas.sql) | Crea `leagues`, `league_members` (con el disparador del límite de 15) y `daily_results`, con RLS y sin permisos públicos. | 2026-11-12, por Luis con Claude Code |
@@ -684,12 +708,13 @@ Las usa `lib/stores.mjs`. Se configuran en el proyecto `faraday-gg` de Vercel, e
 | `20261119111924` | [amigos_y_chat](../supabase/migrations/20261119111924_amigos_y_chat.sql) | Crea `social_profiles` y `social_contacts` (panel de amigos), con RLS y sin permisos públicos. | 2026-11-21, por Luis desde el editor SQL (ver [Panel de amigos](#panel-de-amigos)) |
 | `20261121120000` | [salon_multijugador](../supabase/migrations/20261121120000_salon_multijugador.sql) | Crea `casino_rooms` (Salón multijugador), con RLS y sin permisos públicos. | 2026-11-21, por Luis desde el editor SQL (ver [Salón multijugador](#salón-multijugador)) |
 | `20261126120000` | [lobby](../supabase/migrations/20261126120000_lobby.sql) | Crea `lobby_presence` (sin registro en el WAL) y `lobby_events` (Lobby público, con el índice único de turnos `lobby_events_slot_idx`), con RLS y sin permisos públicos. | **Pendiente**: aplicar con confirmación del responsable. Hasta entonces `/api/lobby` responde 503 |
-| `20261126120100` | [amigos_aspecto](../supabase/migrations/20261126120100_amigos_aspecto.sql) | Añade `social_profiles.look` (avatar en la lista de amigos). | **Pendiente**: aplicar con confirmación del responsable. Hasta entonces los amigos salen sin aspecto |
+| `20261126120100` | [amigos_aspecto](../supabase/migrations/20261126120100_amigos_aspecto.sql) | Añade `social_profiles.look` (avatar en la lista de amigos). | 2026-12-30, por Luis desde el editor SQL |
 | `20261201120000` | [amigos_solicitudes](../supabase/migrations/20261201120000_amigos_solicitudes.sql) | Añade `social_contacts.requested_by` (solicitudes por nombre de usuario) y el permiso de borrado para `service_role`. | 2026-12-01, por Luis desde el editor SQL |
 | `20261230100000` | [moderacion](../supabase/migrations/20261230100000_moderacion.sql) | Crea `reports`, `player_blocks`, `sanctions` y `sanction_marks` y las funciones `report_add`, `report_resolve`, `sanction_mark_keep` y `sanction_mark_apply`, con RLS y sin permisos públicos. | 2026-12-29, por Luis desde el editor SQL |
 | `20261230110000` | [borrar_cuenta](../supabase/migrations/20261230110000_borrar_cuenta.sql) | Crea `account_erase`, que borra los datos de un jugador, y `player_taken`, que dice si un jugador ya tiene cuenta. No borra nada al aplicarla. | 2026-12-29, por Luis desde el editor SQL |
 | `20261230120000` | [guardado_con_version](../supabase/migrations/20261230120000_guardado_con_version.sql) | Vuelve a crear `progress_save` (siete parámetros) para que no pise un progreso guardado con otra versión. No toca datos. | 2026-12-29, por Luis desde el editor SQL |
-| `20261230130000` | [avisos](../supabase/migrations/20261230130000_avisos.sql) | Crea `avisos_preferencias`, `avisos_aparatos`, `avisos_enviados` y `aviso_reservar`, vuelve a crear `account_erase` para que los borre y programa la tarea `enviar-avisos`. No borra nada al aplicarla. | **Pendiente**: aplicar con confirmación del responsable. Hasta entonces no hay avisos push |
+| `20261230130000` | [avisos](../supabase/migrations/20261230130000_avisos.sql) | Crea `avisos_preferencias`, `avisos_aparatos`, `avisos_enviados` y `aviso_reservar`, vuelve a crear `account_erase` para que los borre y programa la tarea `enviar-avisos`. No borra nada al aplicarla. | 2026-12-30, por Luis desde el editor SQL |
+| `20261231100000` | [compras_de_apple](../supabase/migrations/20261231100000_compras_de_apple.sql) | Crea `apple_purchases` (las compras de la app de iPhone) y el disparador que las deja sin dueño al borrar la cuenta, con RLS y sin permisos públicos. No toca datos. | 2026-12-30, por Luis desde el editor SQL |
 
 ## Pendiente
 

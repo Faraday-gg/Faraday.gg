@@ -33,6 +33,8 @@ El servidor responde antes de que acabe el envío. En Vercel lo mantiene vivo `w
 
 ## Encender los de la web
 
+**Hecho el 30-12-2026.** Estos pasos quedan por si hay que repetirlos.
+
 1. **Aplicar la migración** `20261230130000_avisos` en el editor SQL de Supabase. No borra nada al aplicarla. La migración funciona sin secreto. Para que el reloj llame a Vercel, guardar en Vault el mismo `CRON_SECRET` de Vercel con `select vault.create_secret('<valor>', 'cron_secret');` si aún no existe.
 2. **Crear las claves** en tu ordenador, una sola vez. Salen por pantalla y van directas a Vercel, nunca al repositorio ni a un chat:
 

@@ -12,7 +12,7 @@ import {fileStore} from '../../../lib/stores.mjs';
 export const CÓDIGO='000000';
 const TIPOS={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png','.woff2':'font/woff2'};
 // Los topes de tamaño son los de preview-server.mjs.
-const TOPES={'/api/progreso':65536,'/api/duelo':16384,'/api/lobby':4096};
+const TOPES={'/api/progreso':65536,'/api/duelo':16384,'/api/lobby':4096,'/api/apple':65536};
 
 export function supabaseFalso(archivo){
   let guardado={};try{guardado=JSON.parse(fs.readFileSync(archivo,'utf8'))}catch{}
@@ -39,10 +39,11 @@ export function supabaseFalso(archivo){
   return {pedir,jugadorDe:ficha=>usuarios.get(fichas.get(ficha))?.app_metadata.jugador||null};
 }
 
-export async function servirCuentas({raiz,datos,puerto,servidor='127.0.0.1',díasReales=false}){
+// apple: la compra de Apple de mentira del simulador (--plus). Sin ella, Plus está apagado, como en la app publicada.
+export async function servirCuentas({raiz,datos,puerto,servidor='127.0.0.1',díasReales=false,apple=null}){
   const dist=path.join(raiz,'dist'),supabase=supabaseFalso(path.join(datos,'cuentas.json')),almacén=fileStore(path.join(datos,'respuestas.json'));
   // playedDays: como quien lleva meses jugando, para no toparse con lo que pide días de juego. Con díasReales, los de verdad.
-  const api=createApi({store:almacén,trendScope:'preview',playedDays:díasReales?null:async()=>200,auth:createAuth({url:'http://supabase.falso',key:'falsa',fetch:supabase.pedir})});
+  const api=createApi({store:almacén,apple,trendScope:'preview',playedDays:díasReales?null:async()=>200,auth:createAuth({url:'http://supabase.falso',key:'falsa',fetch:supabase.pedir})});
   // Nivel 12 y 9.000 faradios para la cuenta de esa cookie, sin esperar a los topes diarios: para probar tienda, mercado y cofres.
   async function rico(galletas){
     const jugador=supabase.jugadorDe(/faraday_sesion=([^;]+)/.exec(galletas||'')?.[1]);if(!jugador)return [401,{error:'Entra antes con tu cuenta'}];

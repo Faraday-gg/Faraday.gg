@@ -9,6 +9,9 @@
 //   STRIPE_WEBHOOK_SECRET secreto del aviso de pago de Stripe (whsec_...), para comprobar su firma
 //   STRIPE_PRICE_ID      el precio de la suscripción en Stripe (price_...)
 //   STRIPE_PRICE_ID_YEAR el precio anual (price_...): el mismo plan, cobrado una vez al año (decisión 0139)
+//   APPLE_IAP            1 enciende Plus con la compra de Apple en la app de iPhone (docs/plus-iphone.md). Sin ella, la app no lo enseña
+//   APPLE_IAP_ENTORNOS   opcional; entornos de Apple que se aceptan: Production (por defecto) o Production,Sandbox mientras Apple revisa
+//   APPLE_APP_ID         opcional; el número de la app en la tienda: los avisos de Apple de producción tienen que traerlo
 //   MODERATION_WEBHOOK_URL opcional; webhook (Discord o Slack) que avisa de cada denuncia nueva, sin datos de jugadores
 //   REVIEW_EMAIL, REVIEW_CODE y REVIEW_PASSWORD opcionales; cuenta de revisión de App Store: ese correo entra con un código fijo
 //                        de 8 a 10 cifras, sin enviar ningún mensaje. Si falta alguna, está apagada. Solo mientras Apple revisa
@@ -26,6 +29,7 @@ import {generateDay} from '../lib/generar.mjs';
 import {createAuth} from '../lib/auth.mjs';
 import {communityDay,openaiModerator} from '../lib/comunidad.mjs';
 import {createStripe} from '../lib/stripe.mjs';
+import {appleFromEnv} from '../lib/apple-compras.mjs';
 import {adsConfig,adsTxt} from '../lib/publicidad.mjs';
 import {MODERATION,webhookNotice} from '../lib/moderacion.mjs';
 import {pushFromEnv} from '../lib/push.mjs';
@@ -56,7 +60,7 @@ function later(promise){
   const context=globalThis[Symbol.for('@vercel/request-context')]?.get?.();if(typeof context?.waitUntil!=='function')return false;
   context.waitUntil(promise);return true;
 }
-const api=createApi({push:pushFromEnv(process.env),pushSecret:process.env.CRON_SECRET,later,persistDays:false,store,generator,auth,moderate,stripe,ads,adsText,notify:webhookNotice(process.env.MODERATION_WEBHOOK_URL),trendScope:process.env.VERCEL_ENV==='production'?'publico':'preview'});
+const api=createApi({push:pushFromEnv(process.env),pushSecret:process.env.CRON_SECRET,later,persistDays:false,store,generator,auth,moderate,stripe,apple:appleFromEnv(),ads,adsText,notify:webhookNotice(process.env.MODERATION_WEBHOOK_URL),trendScope:process.env.VERCEL_ENV==='production'?'publico':'preview'});
 
 export default {
   async fetch(request){return await api.handle(request)??json(404,{error:'Ruta no disponible'})}
