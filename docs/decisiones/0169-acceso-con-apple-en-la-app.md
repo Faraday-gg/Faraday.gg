@@ -24,4 +24,5 @@ La app solo dejaba entrar con un código por correo. Apple exige, además, retir
 
 - La ficha se cifra con una clave derivada de `SUPABASE_SECRET_KEY`: si se cambia esa clave, quien ya entró tendrá que retirar el permiso a mano al borrar su cuenta.
 - El botón de la web sí usa una clave que caduca a los seis meses (`scripts/apple/clave-web.mjs`).
+- Una sanción sigue también al identificador de Apple: borrar la cuenta y volver ocultando el correo no la quita.
 - No se une a una cuenta ya abierta con otro correo: quien oculte el suyo empieza otra partida, y la pantalla lo avisa.

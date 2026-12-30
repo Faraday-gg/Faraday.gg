@@ -541,7 +541,7 @@ Para denunciar y bloquear ([decisión 0153](decisiones/0153-denunciar-bloquear-y
 | `sanctions` | `player_hash` | Quién no puede escribir en ningún chat ni proponer preguntas, y hasta cuándo (`until`). |
 | `sanction_marks` | `mark` | Huella del correo de una cuenta que se borró estando sancionada, hasta que acaba la sanción (`until`). Es un HMAC con una clave derivada de `SUPABASE_SECRET_KEY`: ni el correo ni el jugador. |
 
-Al borrar la cuenta, `sanction_mark_keep` guarda la huella; al crear otra con ese correo, `sanction_mark_apply` sanciona al jugador nuevo hasta la misma fecha. Las dos borran las caducadas. Como la huella no lleva al jugador, no hace falta en `account_erase`. Si se cambia `SUPABASE_SECRET_KEY`, las huellas guardadas dejan de valer.
+Al borrar la cuenta, `sanction_mark_keep` guarda la huella del correo y, si entraba con Apple, otra de su identificador (`apple:<sub>`); al crear otra con uno de los dos, `sanction_mark_apply` sanciona al jugador nuevo hasta la misma fecha. Las dos borran las caducadas. Como la huella no lleva al jugador, no hace falta en `account_erase`. Si se cambia `SUPABASE_SECRET_KEY`, las huellas guardadas dejan de valer.
 
 **Revisar las denuncias**, desde el editor SQL de Supabase:
 

@@ -30,7 +30,7 @@ function fakeApple(){
       assert.equal(form.get('grant_type'),'authorization_code');assert.equal(form.has('redirect_uri'),false,'La hoja nativa no lleva redirect_uri');
       if(state.token-->0)throw Error('sin red con '+form.get('code'));
       if(!codes.has(form.get('code')))return Response.json({error:'invalid_grant'},{status:400});
-      const ficha=codes.get(form.get('code'));codes.delete(form.get('code'));live.set(ficha,form.get('client_id'));return Response.json({access_token:'a',refresh_token:ficha,id_token:'i'});
+      const ficha=codes.get(form.get('code'));codes.delete(form.get('code'));live.set(ficha.ficha,form.get('client_id'));return Response.json({access_token:'a',refresh_token:ficha.ficha,id_token:`${part({alg:'RS256'})}.${part({sub:ficha.sub})}.x`});
     }
     assert.equal(route,'/auth/revoke');assert.equal(form.get('token_type_hint'),'refresh_token');
     if(state.revoke-->0)return Response.json({error:'server_error'},{status:500});
@@ -43,7 +43,7 @@ function fakeApple(){
 function fakeSupabase({apple=true}={}){
   const users=new Map(),tokens=new Map(),pkce=new Map(),state={users,down:0,put:0,calls:[]};
   const session=user=>{const access='acc-'+randomUUID();tokens.set(access,user.id);return {access_token:access,refresh_token:'ref-'+randomUUID(),expires_in:3600,user:structuredClone(user)}};
-  const find=(email,provider)=>{let user=[...users.values()].find(one=>one.email===email);if(!user){user={id:randomUUID(),email,app_metadata:{provider,providers:[]},user_metadata:{}};users.set(user.id,user)}if(!user.app_metadata.providers.includes(provider))user.app_metadata.providers.push(provider);return user};
+  const find=(email,provider,sub='sub-'+email)=>{let user=[...users.values()].find(one=>one.email===email);if(!user){user={id:randomUUID(),email,app_metadata:{provider,providers:[]},user_metadata:{}};users.set(user.id,user)}if(!user.app_metadata.providers.includes(provider)){user.app_metadata.providers.push(provider);(user.identities??=[]).push({identity_id:randomUUID(),id:provider==='apple'?sub:randomUUID(),provider})}return user};
   state.fetch=async(url,init={})=>{
     const target=new URL(url),route=target.pathname.replace('/auth/v1',''),grant=target.searchParams.get('grant_type'),body=init.body?JSON.parse(init.body):{};state.calls.push({route:route+target.search,body});
     const bearer=(init.headers.Authorization||'').replace('Bearer ','');
@@ -55,9 +55,9 @@ function fakeSupabase({apple=true}={}){
     if(grant==='id_token'){
       if(state.down-->0)return Response.json({},{status:503});
       const claims=JSON.parse(Buffer.from(body.id_token.split('.')[1],'base64url'));assert.equal(body.provider,'apple');
-      return claims.nonce===sha(body.nonce)?Response.json(session(find(claims.email,'apple'))):Response.json({error_code:'bad_jwt',msg:'Nonces mismatch '+body.nonce},{status:400});
+      return claims.nonce===sha(body.nonce)?Response.json(session(find(claims.email,'apple',claims.sub))):Response.json({error_code:'bad_jwt',msg:'Nonces mismatch '+body.nonce},{status:400});
     }
-    if(grant==='pkce'){const one=pkce.get(body.auth_code);if(!one||createHash('sha256').update(body.code_verifier).digest('base64url')!==one.challenge)return Response.json({},{status:400});return Response.json({...session(find(one.email,one.provider)),...one.extra})}
+    if(grant==='pkce'){const one=pkce.get(body.auth_code);if(!one||createHash('sha256').update(body.code_verifier).digest('base64url')!==one.challenge)return Response.json({},{status:400});return Response.json({...session(find(one.email,one.provider,one.sub)),...one.extra})}
     if(route.startsWith('/admin/users/')){
       assert.equal(bearer,SECRET);const user=users.get(route.slice(13));
       if(init.method==='DELETE'){users.delete(route.slice(13));return Response.json({})}
@@ -68,36 +68,39 @@ function fakeSupabase({apple=true}={}){
     return Response.json({},{status:404});
   };
   // La vuelta de una entrada por la web.
-  state.back=(location,email,extra)=>{const params=new URL(location).searchParams,code='vuelta-'+randomUUID();pkce.set(code,{challenge:params.get('code_challenge'),provider:params.get('provider'),email,extra});return '/api/auth/callback?code='+code};
+  state.back=(location,email,extra,sub)=>{const params=new URL(location).searchParams,code='vuelta-'+randomUUID();pkce.set(code,{challenge:params.get('code_challenge'),provider:params.get('provider'),email,extra,sub});return '/api/auth/callback?code='+code};
   state.user=email=>[...users.values()].find(one=>one.email===email);
   return state;
 }
 let folder=0;
 function world({on=true,active=true,later}={}){
+  // El canje sigue después de responder: cada petición de la prueba espera a que acabe, salvo si se pasa otro later.
+  const works=[];later??=work=>{works.push(work);return true};
+  const time={at:Date.now()},now=()=>time.at,store=fileStore(path.join(root,String(folder++),'answers.json'));
   const apple=fakeApple(),supabase=fakeSupabase({apple:active}),logs=[],seen=[],log=(...all)=>logs.push(all.map(String).join(' '));
   const access=on?appleAccessFromEnv(env,{fetch:apple.fetch,log}):null;
-  const auth=createAuth({url:SUPABASE,key:SECRET,fetch:supabase.fetch,log,apple:access});
-  const api=createApi({store:fileStore(path.join(root,String(folder++),'answers.json')),auth,log,later});
+  const auth=createAuth({url:SUPABASE,key:SECRET,fetch:supabase.fetch,log,now,apple:access});
+  const api=createApi({store,auth,log,later,now});
   function device(app=true){
     const jar=new Map();
     async function call(route,body={},{method='POST',headers={}}={}){
       const response=await api.handle(new Request(SITE+route,{method,body:method==='GET'?undefined:typeof body==='string'?body:JSON.stringify(body),
         headers:{host:'faraday.test','x-forwarded-proto':'https',...(app?{'x-faraday-app':'ios'}:{}),...(jar.size?{cookie:[...jar].map(one=>one.join('=')).join('; ')}:{}),...headers}}));
-      const cookies=response.headers.getSetCookie();
+      await Promise.all(works.splice(0));const cookies=response.headers.getSetCookie();
       for(const line of cookies){const [pair]=line.split('; '),at=pair.indexOf('=');if(/Max-Age=0/.test(line))jar.delete(pair.slice(0,at));else jar.set(pair.slice(0,at),pair.slice(at+1))}
       const text=await response.text();seen.push(text);let data=null;try{data=JSON.parse(text)}catch{}
       return {status:response.status,data,text,cookies,location:response.headers.get('location')};
     }
     // Lo que hace la app: pide el valor, se lo pasa a Apple y manda lo que Apple devuelve.
-    async function enter(email,{aud=APP,code='codigo-'+randomUUID(),ficha='ficha.'+randomUUID(),...extra}={}){
-      const {nonce}=(await call('/api/auth/apple-inicio')).data;if(ficha)apple.codes.set(code,ficha);
-      const token=identity({email,aud,nonce});return {token,code,ficha,...await call('/api/auth/apple-app',{token,code,player:randomUUID(),...extra})};
+    async function enter(email,{aud=APP,sub='sub-'+email,by=sub,code='codigo-'+randomUUID(),ficha='ficha.'+randomUUID(),...extra}={}){
+      const {nonce}=(await call('/api/auth/apple-inicio')).data;if(ficha)apple.codes.set(code,{ficha,sub:by});
+      const token=identity({email,aud,nonce,sub});return {token,code,ficha,...await call('/api/auth/apple-app',{token,code,player:randomUUID(),...extra})};
     }
     return {jar,call,enter};
   }
-  return {apple,supabase,access,auth,logs,seen,device};
+  return {apple,supabase,access,auth,logs,seen,device,store,time};
 }
-const identity=({email,aud=APP,nonce})=>`${part({alg:'RS256',kid:'x'})}.${part({iss:'https://appleid.apple.com',aud,sub:'001',email,nonce})}.firma`;
+const identity=({email,aud=APP,nonce,sub})=>`${part({alg:'RS256',kid:'x'})}.${part({iss:'https://appleid.apple.com',aud,sub,email,nonce})}.firma`;
 const cleared=answer=>answer.cookies.some(line=>/^faraday_apple=;.*Max-Age=0/.test(line));
 
 try{
@@ -144,7 +147,7 @@ try{
       assert.equal((await a.call('/api/auth/'+route,{},{method:'GET'})).status,405);
     }
     let r=await a.call('/api/auth/apple-inicio');assert.equal(r.status,200);assert.deepEqual(Object.keys(r.data),['nonce']);assert.equal(r.data.nonce,sha(a.jar.get('faraday_apple')));
-    assert.match(r.cookies[0],/^faraday_apple=[\w-]{43}; Path=\/; Max-Age=600; HttpOnly; SameSite=Lax; Secure$/);
+    assert.match(r.cookies[0],/^faraday_apple=[\w-]{43}\.[a-z0-9]{6}\.[\w-]{43}; Path=\/; Max-Age=600; HttpOnly; SameSite=Lax; Secure$/);
     const player=randomUUID();r=await a.enter('ana@prueba.test',{player});
     assert.equal(r.status,200);assert.deepEqual(r.data,{account:{email:'ana@prueba.test',name:null,provider:'apple'}});assert(cleared(r)&&a.jar.has('faraday_sesion')&&a.jar.has('faraday_refresco'));
     const ana=supabase.user('ana@prueba.test'),meta=ana.app_metadata;assert.equal(meta.jugador,player);assert.deepEqual(Object.keys(meta.apple),['app']);
@@ -172,15 +175,15 @@ try{
     meta.sancion_sin_mirar=true;await a.call('/api/jugador',{player});assert.equal(meta.sancion_sin_mirar,undefined);assert(meta.apple.app,'Enlazar no pierde la ficha');
     delete meta.jugador;await a.call('/api/jugador',{player});assert.equal(meta.jugador,player);assert(meta.apple.app);
     const out=w.seen.join('\n')+w.logs.join('\n');
-    for(const secret of [SECRET,PEM.split('\n')[1],'CLAVE00001','ficha.','codigo-','acc-','ref-',meta.apple.app,'Nonces'])assert(!out.includes(secret),'Se escapa '+secret.slice(0,8));
+    for(const secret of [SECRET,PEM.split('\n')[1],'CLAVE00001','ficha.','codigo-','sub-','acc-','ref-',meta.apple.app,'Nonces'])assert(!out.includes(secret),'Se escapa '+secret.slice(0,8));
     assert(!w.logs.join('\n').includes('ana@prueba.test')&&!w.logs.join('\n').includes(ana.id));
   }
   // 5. Por la web: solo se guarda si esa entrada ha sido con Apple, aunque la cuenta tenga más proveedores.
   {
     const w=world(),{supabase}=w,b=w.device(false),email='bea@prueba.test',token=extra=>({provider_token:'p',...extra});
     const go=async(provider,extra)=>{const r=await b.call('/api/auth/'+provider,{},{method:'GET'});return await b.call(supabase.back(r.location,email,extra),{},{method:'GET'})};
-    assert.equal((await go('apple')).location,'/?sesion=ok');const bea=supabase.user(email);assert(bea.app_metadata.jugador);assert.equal(bea.app_metadata.apple,undefined,'Sin ficha se entra igual');
-    assert.equal((await go('google',token({provider_refresh_token:'de-google'}))).location,'/?sesion=ok');assert.equal(bea.app_metadata.apple,undefined,'La ficha de Google no se guarda');
+    assert.equal((await go('apple')).location,'/?sesion=ok');const bea=supabase.user(email);assert(bea.app_metadata.jugador);assert.equal(bea.app_metadata.apple?.web,false,'Sin ficha se entra igual y se apunta');
+    assert.equal((await go('google',token({provider_refresh_token:'de-google'}))).location,'/?sesion=ok');assert.deepEqual(bea.app_metadata.apple,{web:false},'La ficha de Google no se guarda');
     assert.equal((await go('apple',token({provider_refresh_token:'ficha-web'}))).location,'/?sesion=ok');assert.deepEqual(w.access.leer(bea.app_metadata.apple.web,bea.id),{ficha:'ficha-web',cliente:WEB});assert.equal(b.jar.has('faraday_pkce'),false);
     await w.device().enter(email);assert.deepEqual(Object.keys(bea.app_metadata.apple).sort(),['app','web'],'La de la app y la de la web conviven');
   }
@@ -206,6 +209,56 @@ try{
       w=world({on});d=w.device(false);await d.call('/api/auth/verificar',{email:'gil@prueba.test',code:'123456',player:randomUUID()});assert.deepEqual(Object.keys(await erase(w,d)).sort(),['erased','manage','player']);
       await d.call('/api/jugador');assert.deepEqual(Object.keys(await erase(w,d)).sort(),['erased','manage','player']);
     }
+  }
+  // 6 bis. El valor de un solo uso lleva la hora firmada: caduca a los 10 minutos aunque se conserve la cookie, y no se puede alterar.
+  {
+    const w=world(),d=w.device(),email='iris@prueba.test',start=async()=>{const {nonce}=(await d.call('/api/auth/apple-inicio')).data;return {cookie:d.jar.get('faraday_apple'),token:identity({email,nonce,sub:'i'})}};
+    const send=async({cookie,token})=>{d.jar.set('faraday_apple',cookie);return (await d.call('/api/auth/apple-app',{token,code:null})).status};
+    let one=await start();w.time.at+=599000;assert.equal(await send(one),200);
+    one=await start();w.time.at+=601000;assert.equal(await send(one),400,'Caducado');
+    one=await start();const [random,at,sign]=one.cookie.split('.'),forged=(cookie)=>({cookie,token:identity({email,nonce:sha(cookie),sub:'i'})});
+    for(const cookie of [random,random+'.'+at,[random,(parseInt(at,36)+99999).toString(36),sign].join('.'),[random,at,'A'.repeat(43)].join('.'),one.cookie+'.x','undefined.undefined'])assert.equal(await send(forged(cookie)),400,cookie);
+    assert.equal(await send(one),200);
+  }
+  // 6 ter. El código de otra persona no se guarda: su permiso no se puede retirar borrando esta cuenta.
+  {
+    const w=world(),d=w.device(),{ficha}=await d.enter('javi@prueba.test',{by:'sub-victima'}),user=w.supabase.user('javi@prueba.test');
+    assert.deepEqual(user.app_metadata.apple,{app:false});assert(w.logs.some(line=>line.includes('el código es de otra persona')));assert(!w.logs.join().includes('sub-'));
+    const r=await d.call('/api/auth/borrar',{confirm:'BORRAR'});assert.equal(r.data.apple,true);assert(w.apple.live.has(ficha),'El de la otra persona sigue');
+    assert.equal((await d.enter('javi@prueba.test',{by:null})).status,200);assert.deepEqual(w.supabase.user('javi@prueba.test').app_metadata.apple,{app:false},'Sin saber de quién es, tampoco');
+  }
+  // 6 quater. Falla el canje de un lado y el otro tiene ficha: al borrar se avisa. Si después va bien, ya no.
+  {
+    const email='kai@prueba.test',erase=async d=>(await d.call('/api/auth/borrar',{confirm:'BORRAR'})).data,web=async(w,d,extra)=>{const r=await d.call('/api/auth/apple',{},{method:'GET'});await d.call(w.supabase.back(r.location,email,extra),{},{method:'GET'})};
+    const both=async(steps)=>{const w=world(),d=w.device();for(const step of steps)await step(w,d);const meta={...w.supabase.user(email).app_metadata.apple};return {meta,data:await erase(d),live:w.apple.live.size}};
+    const appOk=(w,d)=>d.enter(email),appBad=(w,d)=>d.enter(email,{ficha:null}),appNone=(w,d)=>d.enter(email,{code:null,ficha:null}),webOk=(w,d)=>web(w,d,{provider_refresh_token:'f'}),webBad=(w,d)=>web(w,d,{}),putBad=(w,d)=>{w.supabase.put=1;return d.enter(email)};
+    for(const [steps,side] of [[[webOk,appBad],'app'],[[webOk,appNone],'app'],[[webOk,putBad],'app'],[[appOk,webBad],'web']]){const r=await both(steps);assert.equal(r.meta[side],false);assert.equal(typeof r.meta[side==='app'?'web':'app'],'string');assert.equal(r.data.apple,true);assert.equal(r.live,steps[1]===putBad?1:0)}
+    for(const steps of [[webOk,appBad,appOk],[appOk,webBad,webOk],[webOk,appOk,appBad,webBad]]){const r=await both(steps);assert.deepEqual(Object.values(r.meta).map(one=>typeof one),['string','string'],'Una ficha buena no se pierde');assert.equal('apple' in r.data,false)}
+  }
+  // 6 quinquies. Una sanción sigue a la cuenta de Apple aunque vuelva con el correo oculto, por la app o por la web.
+  {
+    const DAY=86400000,digest=player=>sha(player),sub='001234.fija';
+    const run=async({on=true,back,first='lia@prueba.test',fails=false})=>{
+      const w=world({on}),d=w.device(),until=w.time.at+7*DAY,web=async(email,id)=>{const b=w.device(false),r=await b.call('/api/auth/apple',{},{method:'GET'});await b.call(w.supabase.back(r.location,email,{provider_refresh_token:'f'},id),{},{method:'GET'});return b};
+      const come=async(way,email,id)=>{if(way==='web')return await web(email,id);const b=w.device();assert.equal((await b.enter(email,{sub:id})).status,200);return b};
+      const one=await come(on?'app':'web',first,sub);await w.store.moderation.setSanction(digest(w.supabase.user(first).app_metadata.jugador),until);
+      assert.equal((await one.call('/api/auth/borrar',{preview:true})).data.sanction,new Date(until).toISOString());
+      // Si no se puede guardar alguna huella, no se borra nada.
+      if(fails){const keep=w.store.moderation.keepMark;let n=0;w.store.moderation.keepMark=async(...all)=>{if(++n===2)throw Error('500');return await keep(...all)};assert.equal((await one.call('/api/auth/borrar',{confirm:'BORRAR'})).status,503);assert.equal(w.supabase.users.size,1);w.store.moderation.keepMark=keep}
+      assert.equal((await one.call('/api/auth/borrar',{confirm:'BORRAR'})).status,200);assert.equal(w.supabase.users.size,0);
+      const apply=w.store.moderation.applyMark;let n=0;if(fails)w.store.moderation.applyMark=async(...all)=>{if(++n===2)throw Error('500');return await apply(...all)};
+      const again=await come(...back);w.store.moderation.applyMark=apply;const user=w.supabase.user(back[1]);
+      if(fails){assert.equal(user.app_metadata.sancion_sin_mirar,true);await again.call('/api/jugador',{player:user.app_metadata.jugador});assert.equal(user.app_metadata.sancion_sin_mirar,undefined)}
+      assert(!/001234|lia@|[a-f0-9]{64}/.test(w.logs.join('\n')));
+      return await w.store.moderation.sanction(digest(user.app_metadata.jugador))===until;
+    };
+    const hidden='oculto@privaterelay.appleid.com';
+    assert.equal(await run({back:['app',hidden,sub]}),true);assert.equal(await run({back:['web',hidden,sub]}),true);assert.equal(await run({back:['app',hidden,sub],fails:true}),true);
+    assert.equal(await run({back:['app','lia@prueba.test','otra-cuenta-de-apple']}),true,'La del correo sigue valiendo');
+    assert.equal(await run({back:['app',hidden,'otra-persona']}),false,'Otra persona entra libre');
+    assert.equal(await run({on:false,back:['web',hidden,sub]}),false,'Sin las variables, como hoy: solo el correo');
+    // Una cuenta sin Apple deja una sola huella, la del correo.
+    const {auth}=world(),mail=auth.account({id:'x',email:'a@b.es',identities:[{provider:'google',id:'g'}]});assert.deepEqual(auth.marks(mail),[auth.mark('a@b.es')]);
   }
   // 7. En Vercel el canje sigue después de responder: no retrasa la entrada.
   {

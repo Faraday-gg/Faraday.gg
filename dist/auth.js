@@ -125,7 +125,7 @@
     const kept=$id('auth-erase-kept');kept.hidden=!!data.shared;sanctionNote?.remove();sanctionNote=null;
     if(data.sanction){
       sanctionNote=document.createElement('p');sanctionNote.className='auth-lead';kept.after(sanctionNote);
-      sanctionNote.textContent=`No puedes escribir hasta el ${new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Madrid'}).format(new Date(data.sanction))}, y borrar la cuenta no lo cambia. Hasta ese día guardamos una huella de tu correo, que no deja leerlo, por si vuelves a entrar con él.`;
+      sanctionNote.textContent=`No puedes escribir hasta el ${new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Madrid'}).format(new Date(data.sanction))}, y borrar la cuenta no lo cambia. Hasta ese día guardamos una huella de tu correo (y de tu cuenta de Apple, si entras con ella), que no deja leerlos, por si vuelves.`;
     }
     const lines=data.shared?['Tu cuenta y tu correo.','El progreso no: también es de otra cuenta que entró en este dispositivo, y se queda en ella.']:[data.account?'Tu cuenta, tu correo, tu nombre y tu avatar.':'Tu nombre, tu avatar y tu progreso en este dispositivo.',
       [data.coins?many(data.coins,'faradio','faradios'):'',data.units?many(data.units,'pieza de colección','piezas de colección'):'','tu nivel, tus cofres y tus medallas'].filter(Boolean).join(', ')+'.',

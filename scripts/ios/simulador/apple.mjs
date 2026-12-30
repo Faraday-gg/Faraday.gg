@@ -12,7 +12,7 @@ export function appleFalso(){
   const códigos=new Set(),uno={revoca:true,revocadas:[]};
   async function pedir(url,{body}){
     const ruta=new URL(url).pathname,datos=new URLSearchParams(body);
-    if(ruta==='/auth/token')return códigos.delete(datos.get('code'))?Response.json({refresh_token:'ficha-'+randomUUID()}):Response.json({error:'invalid_grant'},{status:400});
+    if(ruta==='/auth/token')return códigos.delete(datos.get('code'))?Response.json({refresh_token:'ficha-'+randomUUID(),id_token:['',parte({sub:'000000.simulador'}),''].join('.')}):Response.json({error:'invalid_grant'},{status:400});
     if(ruta!=='/auth/revoke'||!uno.revoca)return Response.json({error:'server_error'},{status:500});
     uno.revocadas.push(datos.get('token'));return new Response(null,{status:200});
   }
