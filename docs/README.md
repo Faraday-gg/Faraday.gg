@@ -13,6 +13,8 @@ Guía de desarrollo: [Modalidades y Plus](modalidades-y-plus.md), integración o
 
 Documento vivo de la base de datos: [base-de-datos.md](base-de-datos.md). Describe las tablas, funciones, seguridad y migraciones de Supabase tal y como están ahora; se actualiza con cada migración.
 
+Publicar la app de iPhone: [publicar-app-iphone.md](publicar-app-iphone.md), del dominio a la tienda, sin Mac. Los textos de la tienda, en [ficha-app-store.md](ficha-app-store.md).
+
 Avisos push de amigos y duelos: [avisos.md](avisos.md). Qué claves hacen falta y cómo se encienden.
 
 Documentos generales que siguen en la raíz del repositorio:

@@ -328,6 +328,7 @@ Variables opcionales en Vercel, solo en Production:
 | Variable | Para qué |
 | --- | --- |
 | `REVIEW_EMAIL`, `REVIEW_CODE`, `REVIEW_PASSWORD` | Cuenta con la que Apple revisa la app: entra con un código fijo, sin recibir correo. Se ponen al enviar la app y se quitan después. Si falta una, está apagada. |
+| `APPLE_SIGNIN_KEY`, `APPLE_SIGNIN_KEY_ID`, `APPLE_SIGNIN_TEAM_ID` | «Continuar con Apple» en la app y retirar el permiso al borrar la cuenta ([decisión 0169](docs/decisiones/0169-acceso-con-apple-en-la-app.md)). **Sin poner todavía.** Pasos en [docs/publicar-app-iphone.md](docs/publicar-app-iphone.md). |
 | `APPLE_IAP`, `APPLE_IAP_ENTORNOS`, `APPLE_APP_ID` | Plus en la app de iPhone con la compra de Apple. **Apagado** mientras falte `APPLE_IAP=1`. Pasos y valores en [docs/plus-iphone.md](docs/plus-iphone.md). |
 | `MODERATION_WEBHOOK_URL` | Aviso de cada denuncia nueva en un canal de Discord o Slack, sin el texto ni los nombres. |
 

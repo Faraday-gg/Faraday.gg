@@ -167,6 +167,8 @@ Registro de decisiones tomadas. Cada una en un archivo numerado `NNNN-titulo-bre
 | [0161](0161-avisos.md) | Los avisos: pocos, elegidos y que se apagan solos | Implementada; los de amigos y duelos, apagados hasta poner las claves | 2026-12-29 |
 | [0162](0162-plus-en-el-iphone.md) | Plus en el iPhone con la compra de Apple | Implementada y apagada (`APPLE_IAP`) | 2026-12-30 |
 | [0163](0163-premios-de-plus-a-la-vista.md) | Los premios de la pista Plus, a la vista y sin cofres al azar | Implementada | 2026-12-30 |
+| [0169](0169-acceso-con-apple-en-la-app.md) | «Continuar con Apple» en la app, con la hoja del sistema | Programada y apagada hasta tener la cuenta de Apple | 2026-12-30 |
+| [0170](0170-publicar-la-app-sin-mac.md) | La app se firma y se sube desde GitHub, sin Mac | Programada; falta la cuenta de Apple | 2026-12-30 |
 
 ## Plantilla
 
