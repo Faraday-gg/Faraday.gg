@@ -58,7 +58,7 @@ const start=async(player,delta=5000,extra={})=>assert.equal((await progress('gua
 
 // El navegador.
 const engine=['avatar.js','casi.js','chests.js','celebrations.js','medals.js','stats.js','progress.js'].map(read),hook='window.Progress={';
-engine[engine.length-1]=engine.at(-1).replace(hook,()=>'window.Probe={attach,state:()=>state,link:()=>link};'+hook);
+engine[engine.length-1]=engine.at(-1).replace(hook,()=>'window.Probe={openChest,chestTab,attach,state:()=>state,link:()=>link};'+hook);
 const node=()=>{const own=new Map();return new Proxy(function(){},{get:(_,key)=>key===Symbol.toPrimitive?()=>'':key===Symbol.iterator?function*(){}:key==='then'?undefined:key==='length'?0:own.has(key)?own.get(key):own.set(key,node()).get(key),set:(_,key,value)=>{own.set(key,value);return true},apply:()=>node()})};
 const idle=async()=>{for(let i=0;i<60;i++)await new Promise(setImmediate)};
 async function open(storage,first){
@@ -98,6 +98,18 @@ const buy=app=>app.Progress.ask('comprar-cofre',{type:'chispa'},'mal');
   assert.deepEqual(Object.keys(app.link().ops),[]);assert.equal(app.state().coins,before-price,'El saldo que se ve es el real');
   assert(app.told.some(text=>/sí llegó/.test(text)));
   clock+=864e5;assert(await buy(app));assert.equal(await coinsOf(player),before-2*price,'Con otro día (hay tope de compras), otra compra');
+}
+// Cofre sin cuenta: ni con el azar a favor sale un personaje, que se perdería al registrarse, ni se anuncia (decisión 0165).
+{
+  const guest=await open(new Map(),null),{context}=guest,ids=Array.from(Chests.CHARACTERS);let won=null;
+  context.ChestOpen={open:false,art:()=>'',play:(type,rewards)=>{won=rewards}};context.crypto=undefined;context.luck=()=>0;vm.runInContext('Math.random=()=>luck()',context);
+  // Con el azar siempre a 0, la legendaria segura del Faraday sería un personaje.
+  guest.state().chests.faraday=1;assert(ids.includes(context.Chests.roll('faraday',{items:[...PIECES].map(([key,{rarity}])=>({key,rarity})),random:()=>0}).rewards.at(-1).key));
+  context.Probe.openChest('faraday');assert.equal(guest.state().chests.faraday,0);assert.equal(won.at(-1).rarity,'legendaria');
+  assert(!won.some(one=>ids.includes(one.key))&&!guest.state().owned.some(key=>ids.includes(key)));
+  assert(!/un personaje que te falta/.test(context.Probe.chestTab()));
+  const player=randomUUID();await start(player);const app=await open(new Map(),player);app.context.ChestOpen={open:false,art:()=>''};
+  assert.match(app.context.Probe.chestTab(),/1 de cada 1\.000 premios legendarios es un personaje que te falta: Limaduro, Lucerna/);
 }
 // Comprar una pieza y perder la respuesta: el 409 que trae el reintento automático es la compra hecha, no «ya era tuya».
 {

@@ -43,7 +43,7 @@ En este orden:
    ```
 
 6. En Vercel, **solo en Production**, poner `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_ID` y `STRIPE_PRICE_ID_YEAR`, y volver a desplegar. Todavía no se vende. Una clave de pruebas no enciende nada.
-   Comprueba también que **`CRON_SECRET`** está puesto en Production: es el mismo de las jornadas. Sin él no hay repaso diario de devoluciones (la ruta responde 503).
+   Comprueba también que **`CRON_SECRET`** está puesto en Production: es el mismo de las jornadas. Sin él no hay repaso diario de devoluciones (la ruta responde 503). El 30-12-2026 se comprobó que está: la ruta de avisos contesta 401 y no 503.
 7. **Aviso de renovación del plan anual**, en Stripe › Settings › Billing › Automatic: poner «Upcoming renewal events» en **30 días** antes de la primera venta (un cambio posterior vale desde el siguiente periodo) y dejar apagado «Send emails about upcoming renewals». El correo lo mandamos nosotros, porque la documentación de Stripe no dice que el suyo explique qué pasa si no se cancela.
 8. En Stripe › Settings › Billing › Subscriptions and emails, si fallan todos los reintentos de un cobro: **«Cancel the subscription»**. Con otra opción, quien no paga se queda con una suscripción a medias.
 9. Comprobar que está aplicada la migración `20261230110000_borrar_cuenta`: sin ella, nadie puede borrar su cuenta ni se reconoce lo que paga una cuenta borrada. Según [base-de-datos.md](base-de-datos.md), se aplicó el 29-12-2026.

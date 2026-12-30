@@ -210,6 +210,22 @@ for(const [existe,viva,devuelto,estado] of [[async()=>false,0,999,200],[async()=
   const hecho=await uno.billing.review();assert.deepEqual([hecho.status,hecho.body.sinCuenta,vivas(uno).length,uno.devuelto()],[estado,viva?undefined:1,viva,devuelto],String(existe));
   if(!viva){uno.falso.adelantar(120000);assert.equal((await uno.billing.review()).body.sinCuenta,undefined);assert.equal(uno.devuelto(),999)}
 }
+// Dos pagadas de cuentas borradas: que falle una no deja a la otra para otro día, y los fallos no descuadran el recuento.
+for(const todas of [false,true]){
+  const uno=await mundo();uno.entregar=async()=>{};const compras=[];
+  for(const player of [PLAYER,OTRO]){const pagada=uno.falso.pagar(sesión(uno,await uno.stripe.checkout({player,email:YO,origin:WEB,plan:'year'})));compras.push(pagada.subscription)}
+  uno.billing=uno.montar({},{exists:async()=>false});uno.falso.adelantar(DAY);let cortes=0;uno.corta=(m,r)=>r==='/refunds'&&m==='POST'&&(todas||!cortes++)?'antes':null;
+  assert.deepEqual(await uno.billing.review(),{status:502,body:{status:'pendiente',terminadas:0,pendientes:todas?2:1,...(todas?{}:{sinCuenta:1})}});
+  assert.deepEqual([vivas(uno).length,uno.devuelto()],todas?[2,0]:[1,999]);
+  uno.corta=()=>null;uno.falso.adelantar(120000);assert.deepEqual(await uno.billing.review(),{status:200,body:{status:'ok',terminadas:todas?2:1,pendientes:0}});
+  assert.deepEqual([vivas(uno).length,uno.devuelto()],[0,1998],'Cada una, una sola vez');
+}
+// Las devoluciones pendientes van antes que mirar las cuentas, que es lo lento.
+{
+  const uno=await mundo();await uno.comprar('year');uno.corta=(m,r)=>r==='/refunds'?'antes':null;await uno.desistir();uno.corta=()=>null;uno.falso.pendientes.length=0;
+  uno.falso.pagar(sesión(uno,await uno.stripe.checkout({player:OTRO,email:YO,origin:WEB,plan:'year'})));uno.falso.adelantar(DAY);
+  let antes=null;uno.billing=uno.montar({},{exists:async()=>{antes??=uno.devuelto();return true}});await uno.billing.review();assert.equal(antes,999);
+}
 // «No existe» solo lo dice la función de borrar en modo ensayo. Una cuenta sin progreso es con-cuenta; lo demás es no saber.
 {
   const di=(cuerpo,status=200)=>supabaseStore({url:'https://ejemplo.supabase.co',key:'k',fetch:async(url,init)=>{assert.match(String(url),/rpc\/account_erase$/);assert.deepEqual([JSON.parse(init.body).p_dry,JSON.parse(init.body).p_guest],[true,true],'Solo mira');return Response.json(cuerpo,{status})}}).owned(PLAYER);
