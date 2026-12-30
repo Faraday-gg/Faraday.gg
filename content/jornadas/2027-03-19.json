@@ -1,0 +1,166 @@
+{
+  "id": "2027-03-19",
+  "name": "Viernes",
+  "theme": "Saltos, abrazos y sucres",
+  "questions": [
+    {
+      "id": "jornada-2027-03-19-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "cultura",
+      "ambito": "latam",
+      "tag": "Saltar está permitido",
+      "title": "«Rayuela», de Julio Cortázar, tiene 155 capítulos. ¿Cuántos te puedes saltar con permiso del autor?",
+      "detail": "La novela empieza con unas instrucciones para leerla, y una de las opciones es parar mucho antes del final. En el colegio esto no funciona con ningún otro libro.",
+      "unit": "capítulos",
+      "answer": 99,
+      "math": "155 capítulos − los 56 de la primera lectura = 99.",
+      "referenceExpression": "155 − 56",
+      "assumptions": "Contamos la primera de las dos lecturas que propone Cortázar, del capítulo 1 al 56 en orden. La segunda empieza por el 73 y va dando saltos.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Biografías y Vidas · Rayuela, de Julio Cortázar",
+          "url": "https://www.biografiasyvidas.com/obra/rayuela.htm",
+          "fact": "La tercera parte, «Capítulos prescindibles», va del capítulo 57 al 155."
+        },
+        {
+          "title": "La Colmena, Universidad Autónoma del Estado de México · Artículo sobre Rayuela",
+          "url": "https://lacolmena.uaemex.mx/article/download/6934/5537/",
+          "fact": "La lectura lineal termina en el capítulo 56, y después «el lector prescindirá sin remordimientos de lo que sigue»."
+        }
+      ],
+      "reasoning": {
+        "heading": "El sueño de cualquier estudiante",
+        "steps": [
+          "El libro se publicó en 1963 con un «Tablero de dirección» que propone dos maneras de leerlo.",
+          "La primera termina en el capítulo 56. Del resto, dice Cortázar, se puede prescindir «sin remordimientos».",
+          "Son 99 capítulos, casi dos de cada tres. Eso sí: muchos son muy cortos, y saltárselos es perderse el juego."
+        ]
+      },
+      "calc": {
+        "intro": "Restamos los capítulos de la primera lectura.",
+        "rows": [
+          {
+            "label": "Capítulos de la novela",
+            "value": "155",
+            "source": 1
+          },
+          {
+            "label": "Capítulos de la primera lectura",
+            "value": "− 56",
+            "source": 2
+          }
+        ],
+        "result": "Capítulos prescindibles"
+      }
+    },
+    {
+      "id": "jornada-2027-03-19-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "naturaleza",
+      "ambito": "latam",
+      "tag": "Abrazo en equipo",
+      "title": "¿Cuántas personas tomadas de la mano hacen falta para rodear el tronco del Árbol del Tule, en Oaxaca?",
+      "detail": "Es el árbol vivo con el tronco más ancho del mundo, según Guinness, entre los de un solo tronco. Cada persona cubre 1,65 metros con los brazos abiertos. El árbol no devuelve el abrazo.",
+      "unit": "personas",
+      "answer": 21.92727272727273,
+      "math": "36,18 metros de contorno ÷ 1,65 metros por persona = 21,9.",
+      "referenceExpression": "36,18 ÷ 1,65",
+      "assumptions": "Es la medida de 2005 con una cinta tensa a 1,3 metros del suelo. La placa del pueblo da 58 metros de grosor: con esa cifra serían unas 35 personas. Los 1,65 metros son un supuesto para adultos.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Guinness World Records · Greatest circumference trunk on a living tree",
+          "url": "https://guinnessworldrecords.com/world-records/living-tree-with-greatest-girth",
+          "fact": "En 2005, una cinta tensada alrededor del tronco a 1,3 metros de altura marcó 36,18 metros."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-03-19-2.jpg",
+        "alt": "El enorme Árbol del Tule junto a la iglesia blanca de Santa María del Tule, en Oaxaca",
+        "credit": "Thelmadatter",
+        "url": "https://commons.wikimedia.org/wiki/File:TuleTreeFromJr.JPG",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "reasoning": {
+        "heading": "Dos equipos de fútbol y un árbol",
+        "steps": [
+          "El tronco ronda los 10 metros de lado a lado: no cabe en casi ningún salón.",
+          "El contorno es algo más del triple: 30 y pico metros. Con la cinta alrededor salieron 36.",
+          "A 1,65 metros por persona salen 21,9. Con los 22 jugadores de un partido, abrazo completo."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos el contorno entre los brazos abiertos de una persona.",
+        "rows": [
+          {
+            "label": "Contorno del tronco",
+            "value": "36,18 m",
+            "source": 1
+          },
+          {
+            "label": "Brazos abiertos",
+            "value": "÷ 1,65 m",
+            "assumed": true
+          }
+        ],
+        "result": "Personas en el abrazo"
+      }
+    },
+    {
+      "id": "jornada-2027-03-19-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "dinero",
+      "ambito": "latam",
+      "tag": "Millonarios de bolsillo",
+      "title": "Cuando Ecuador cambió el sucre por el dólar, en el año 2000, ¿cuántos dólares te daban por un millón de sucres?",
+      "detail": "La ley fijó un cambio único para todo el país. Una pista: el año anterior ya había billetes de 50.000 sucres, y no daban para mucho.",
+      "unit": "dólares",
+      "answer": 40,
+      "math": "1.000.000 de sucres ÷ 25.000 sucres por dólar = 40 dólares.",
+      "referenceExpression": "1000000 ÷ 25000",
+      "assumptions": "Usamos el cambio fijo de la ley de marzo de 2000. Son dólares de entonces, sin ajustar a los precios de hoy.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Ministerio de Finanzas del Ecuador · Ley para la Transformación Económica del Ecuador",
+          "url": "https://www.finanzas.gob.ec/wp-content/uploads/downloads/2012/08/trole.pdf",
+          "fact": "El Banco Central canjeará los sucres a una relación fija e inalterable de 25.000 por cada dólar."
+        },
+        {
+          "title": "Primicias · La dolarización cumple un cuarto de siglo en Ecuador",
+          "url": "https://primicias.ec/economia/dolarizacion-economia-ecuador-25anos-87060",
+          "fact": "Ecuador llegó a emitir un billete de 50.000 sucres; a finales de 1999, un pan baguette llegó a costar 5.000."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un millón que cabía en la cartera",
+        "steps": [
+          "A finales de 1999 un pan llegó a costar 5.000 sucres. Si eran unos 20 centavos de dólar, cada dólar valía 25.000.",
+          "El billete de 50.000 se quedaba en dos dólares, y para juntar un millón bastaban 20.",
+          "El millón entero eran 40 dólares. Detrás hubo una crisis muy dura, en la que muchas familias vieron encogerse los ahorros de toda una vida."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos el millón entre los sucres que valía un dólar.",
+        "rows": [
+          {
+            "label": "Sucres para cambiar",
+            "value": "1.000.000",
+            "assumed": true
+          },
+          {
+            "label": "Sucres por dólar",
+            "value": "÷ 25.000",
+            "source": 1
+          }
+        ],
+        "result": "Dólares"
+      }
+    }
+  ]
+}

@@ -10,16 +10,22 @@ import {conLetra} from '../scripts/ios/simulador/letra.mjs';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
-import {COMPARTIDOS,FUERA,PROPIOS,WEB,preparar,servidorDeLaApi,sinSoloWeb,transformarIndex,transformarJs} from '../scripts/ios/preparar-web.mjs';
+import {COMPARTIDOS,FUERA,PLUS,PROPIOS,WEB,conPlus,niegaCompras,preparar,servidorDeLaApi,sinSoloWeb,transformarIndex,transformarJs} from '../scripts/ios/preparar-web.mjs';
 import {PERMITIDAS,cadenas,revisarArmario,revisarArchivo,revisarTextos,visibleDe} from '../scripts/ios/textos.mjs';
+import {datosDe,faltan,huellas,traer} from '../scripts/ios/legales.mjs';
+import {rellenarLegales} from '../lib/titular.mjs';
+import {passBox,passView} from '../lib/pase.mjs';
 import {crearTelefono,leerCookie,próxima} from '../scripts/ios/simulador/telefono.mjs';
+import {appleFalso,CORREO,OCULTO} from '../scripts/ios/simulador/apple.mjs';
+import {servirCuentas} from '../scripts/ios/simulador/cuentas.mjs';
 import {conDedo,conZonas} from '../scripts/ios/simulador.mjs';
 
 const raiz=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),dist=path.join(raiz,'dist'),carpeta=fs.mkdtempSync(path.join(os.tmpdir(),'faraday-ios-'));
 const todos=donde=>fs.readdirSync(donde,{recursive:true,withFileTypes:true}).filter(uno=>uno.isFile()).map(uno=>path.relative(donde,path.join(uno.parentPath,uno.name)).replaceAll('\\','/')).sort();
 const huella=()=>{const uno=createHash('sha256');for(const nombre of todos(dist))uno.update(nombre+'\0').update(fs.readFileSync(path.join(dist,nombre)));return uno.digest('hex')};
 const three=path.join(carpeta,'three.js');fs.writeFileSync(three,'export const REVISION="de mentira";\n');
-const hacer=(nombre,más={})=>preparar({raiz,destino:path.join(carpeta,nombre,'www'),three,sinRed:true,api:WEB,...más});
+const hacer=(nombre,más={})=>preparar({raiz,destino:path.join(carpeta,nombre,'www'),three,sinRed:true,api:WEB,plus:false,...más}),VAN=PROPIOS.filter(uno=>uno!==PLUS);
+const vivosDe=lista=>lista.filter(uno=>/^[\w-]+\.js$/.test(uno)&&uno!=='questions.js'&&uno!=='daily-content.js');
 const guiones=html=>[...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map(uno=>uno[1]);
 
 try{
@@ -27,12 +33,29 @@ try{
   const antes=huella(),hecho=await hacer('app'),leer=nombre=>fs.readFileSync(path.join(hecho.destino,nombre),'utf8'),viajan=todos(hecho.destino);
   assert.equal(huella(),antes,'Preparar la app no toca dist/');
   for(const uno of FUERA){assert.ok(!viajan.includes(uno),`${uno} no viaja`);assert.ok(!leer('index.html').includes(`"${uno}"`),`la portada de la app no pide ${uno}`)}
-  for(const uno of ['voice.js','voice.css','bets.js','casino.js','ads.js','side-ads.js','plus-page.js'])assert.ok(FUERA.includes(uno),`${uno} está en la lista de lo que no va en la app`);
-  for(const uno of [...PROPIOS,'app.js','avatar.js','moderacion.js','moderacion.css','legal/privacidad.html','legal/terminos.html','vendor/three.module.min.js'])assert.ok(viajan.includes(uno),`${uno} tiene que viajar`);
+  for(const uno of ['voice.js','voice.css','bets.js','casino.js','ads.js','side-ads.js','plus-page.js','chat-dock.js','chat-dock.css'])assert.ok(FUERA.includes(uno),`${uno} está en la lista de lo que no va en la app`);
+  for(const uno of [...VAN,'app.js','avatar.js','moderacion.js','moderacion.css','duel-chat.js','duel-chat.css','legal/ayuda.html','legal/privacidad.html','legal/terminos.html','legal/cookies.html','vendor/three.module.min.js'])assert.ok(viajan.includes(uno),`${uno} tiene que viajar`);
   assert.ok(!viajan.some(uno=>uno.startsWith('.well-known')),'Lo que demuestra que la web es nuestra no va en la app');
   assert.ok(viajan.some(uno=>uno.startsWith('assets/archivo-vivo/')));assert.ok(!viajan.some(uno=>uno.startsWith('assets/')&&!uno.startsWith('assets/archivo-vivo')),'Las fotos de las preguntas las da la API');
   assert.equal(leer('vendor/three.module.min.js'),fs.readFileSync(three,'utf8'));
   assert.ok(!viajan.some(uno=>/^lobby/.test(uno)),'Lo que la portada no pide tampoco viaja');
+  for(const uno of vivosDe(viajan))assert.doesNotMatch(leer(uno),/\bLobby\.(?:say|join)|id="lobby-chat-slot"/,`${uno}: sin la plaza, su chat no hace falta`);
+
+  // Plus solo viaja si se pide (norma 2.5.19: nada dormido que se encienda desde el servidor). Lo demás no cambia.
+  assert.ok(!viajan.includes(PLUS));assert.equal(hecho.plus,false);assert.doesNotMatch(leer('index.html'),/app-ios-plus/);
+  for(const uno of vivosDe(viajan))assert.doesNotMatch(leer(uno),/apple-compra|Plugins\??\.Compras|\bPlusApp\b/,`${uno}: sin ${PLUS}, nadie habla con la tienda`);
+  const conÉl=await hacer('plus',{plus:true,probar:true}),suyo=nombre=>fs.readFileSync(path.join(conÉl.destino,nombre),'utf8');
+  assert.deepEqual(todos(conÉl.destino).filter(uno=>!viajan.includes(uno)),[PLUS]);assert.deepEqual(conÉl.textos,[]);assert.deepEqual(guiones(suyo('index.html')).slice(-2),[PLUS,'app-ios-pantallas.js']);
+  assert.deepEqual(viajan.filter(uno=>!fs.readFileSync(path.join(conÉl.destino,uno)).equals(fs.readFileSync(path.join(hecho.destino,uno)))),['index.html']);
+  for(const uno of [hecho,conÉl])assert.ok(!uno.avisos.some(aviso=>aviso.includes(PLUS)),'La excepción de sus textos no sobra porque no viaje');
+  assert.deepEqual([undefined,'','0','1'].map(conPlus),[false,false,false,true]);for(const uno of ['true','si','2'])assert.throws(()=>conPlus(uno),/FARADAY_PLUS/);
+
+  // Con Plus dentro, los textos legales no pueden decir que no hay compras: se para y dice qué cambiar. Con ellos cambiados, sigue.
+  await assert.rejects(hacer('niega',{plus:true}),/legal\/privacidad\.html y legal\/terminos\.html dicen que la app no incluye compras.*docs\/plus-iphone\.md/);
+  assert.deepEqual(['No incluye <b>compras</b>.','no hay\n compras','No tiene ninguna compra'].map(niegaCompras),[true,true,true]);assert.ok(!niegaCompras('Incluye compras. No incluye anuncios.'));
+  const copia=path.join(carpeta,'copia');fs.cpSync(dist,path.join(copia,'dist'),{recursive:true,filter:uno=>!/^assets/.test(path.relative(dist,uno))});
+  for(const uno of ['privacidad','terminos']){const archivo=path.join(copia,'dist/legal',uno+'.html');fs.writeFileSync(archivo,fs.readFileSync(archivo,'utf8').replace('no incluye compras','incluye una suscripción opcional'))}
+  assert.equal((await hacer('admite',{raiz:copia,plus:true})).plus,true);
 
   // ---------- La portada ----------
   const portada=leer('index.html'),orden=guiones(portada),web=fs.readFileSync(path.join(dist,'index.html'),'utf8');
@@ -46,12 +69,68 @@ try{
   assert.deepEqual(orden.filter(uno=>!PROPIOS.includes(uno)),guiones(web).filter(uno=>!FUERA.includes(uno)&&!PROPIOS.includes(uno)),'Los demás guiones, en el orden de la web');
   for(const uno of viajan.filter(uno=>/^legal\/.*\.html$/.test(uno)))assert.match(leer(uno),/href="\.\.\/app-ios\.css"/);
 
+  // De los botones de otras cuentas solo viaja el de Apple, y ya no es un enlace. Con el servidor apagado no se ve nada nuevo.
+  assert.deepEqual([...portada.matchAll(/data-provider="(\w+)"/g)].map(([,uno])=>uno),['apple']);assert.match(portada,/<button type="button" class="auth-provider auth-apple" id="auth-apple" data-provider="apple" hidden><svg[\s\S]*?<span>Continuar con Apple<\/span><\/button>/);
+  assert.match(portada,/id="auth-providers" hidden>/);assert.match(portada,/id="auth-apple-note" hidden>/);assert.match(portada,/id="auth-step-borrada" hidden>/);assert.doesNotMatch(portada,/\/api\/auth\//);
+  assert.match(web,/<a class="auth-provider auth-apple" id="auth-apple" data-provider="apple" href="\/api\/auth\/apple" hidden>/,'En la web sigue siendo un enlace');
+  assert.throws(()=>transformarIndex(web.replace('data-provider="google"','data-provider="otro"')),/preparar-web/);assert.throws(()=>transformarIndex(web.replace('<a class="auth-provider" id="auth-google"','<a class="auth-provider" data-provider="nuevo" href="#">Nuevo</a>\n<a class="auth-provider" id="auth-google"')),/nuevo/);
+  assert.throws(()=>transformarIndex(web.replace('<p class="auth-apple-note"','<a href="/api/auth/apple">x</a><p class="auth-apple-note"')),/api\/auth\/apple/);
+
   // ---------- Los programas ----------
   const vivos=viajan.filter(uno=>/\.js$/.test(uno)&&!uno.startsWith('vendor/')&&!PROPIOS.includes(uno));
   for(const uno of vivos){const texto=leer(uno);assert.ok(!texto.includes('location.origin'),`${uno}: los enlaces que se comparten llevan a la web`);assert.ok(!texto.includes('cdn.jsdelivr.net'),`${uno}: nada se baja de fuera`)}
   assert.ok(vivos.some(uno=>leer(uno).includes('FaradayApp.web')));assert.match(leer('avatar3d.js'),/\.\/vendor\/three\.module\.min\.js/);
-  assert.match(leer('avatar-logos.js'),/^export const LOGOS=\{\};\s*$/,'Los logotipos ajenos no van dentro');assert.match(leer('avatar-skins.js'),/createSkins=\(\)=>\(\{\}\)/);
-  assert.match(leer('avatar-skins.js'),/export function skinTools/);assert.doesNotMatch(leer('avatar3d.js'),/^ {2}supreme\(c\)/m);
+  // El armario viaja tal cual: es el mismo que el de la web (decisión 0165).
+  for(const uno of ['avatar-logos.js','avatar-skins.js'])assert.equal(leer(uno),fs.readFileSync(new URL('../dist/'+uno,import.meta.url),'utf8').replace(/\r\n/g,'\n'));
+
+  // ---------- Los textos legales ----------
+  const páginas=viajan.filter(uno=>/^legal\/.*\.html$/.test(uno)),origen=nombre=>fs.readFileSync(path.join(dist,nombre),'utf8').replace(/\r\n/g,'\n');
+  assert.match(leer('legal/ayuda.html'),/Aquí tienes cómo resolver lo más habitual/);assert.doesNotMatch(leer('legal/ayuda.html'),/Escríbenos a/,'Sin correo todavía, la ayuda no promete ninguno');
+  assert.match(origen('legal/desistir.html'),/<a href="ayuda\.html">Ayuda<\/a>/);
+  for(const uno of ['index.html','legal/ayuda.html','legal/privacidad.html','legal/terminos.html','legal/cookies.html'])for(const [dónde,texto] of [['web',origen(uno)],['app',leer(uno)]])assert.match(texto,/<a href="(?:legal\/)?ayuda\.html"[^>]*>Ayuda<\/a>/,`${uno} (${dónde}): enlace a la ayuda`);
+  assert.match(portada,/Enviarme un código<\/button>\s*<p class="auth-fine">Para crear una cuenta necesitas 14 años o el permiso de tu madre, padre o tutor\.<\/p>/);
+  assert.match(leer('legal/cookies.html'),/faraday_apple/);assert.doesNotMatch(leer('legal/cookies.html'),/faraday_pkce/);assert.match(origen('legal/cookies.html'),/<tr data-solo-web><td><code>faraday_pkce/);
+  // Al subir, los datos del titular vienen de la web publicada, y solo de una página que diga lo mismo que la del repositorio.
+  const nuestras=path.join(carpeta,'nuestras'),publicadas=path.join(carpeta,'publicadas'),nombresLegales=páginas.map(uno=>uno.slice(6));
+  const poner=(donde,cambiar=uno=>uno)=>{fs.rmSync(donde,{recursive:true,force:true});fs.mkdirSync(donde);for(const uno of nombresLegales)fs.writeFileSync(path.join(donde,uno),cambiar(origen('legal/'+uno),uno))};
+  const DATOS={nombre:'Nombre <de> "Mentira" & Cía. $&',nif:'00000000-FALSO',domicilio:'Calle Inventada, 0, 1.º, Ningún Sitio',correo:'contacto@example.test',telefono:'000 000 000'},VARIABLES=['LEGAL_NOMBRE','LEGAL_NIF','LEGAL_DOMICILIO','LEGAL_CORREO'];
+  const publica=(datos=DATOS,plus={},estropear=texto=>texto)=>{poner(nuestras);poner(publicadas,(texto,uno)=>estropear(rellenarLegales(texto,datos,plus),uno))},copiada=uno=>fs.readFileSync(path.join(nuestras,uno),'utf8');
+  // Con cualquier combinación de datos y de Plus, lo publicado se reconoce, se copia tal cual y se dice qué falta.
+  for(const plus of [{},{clientes:true},{clientes:true,venta:true}])for(let bits=0;bits<16;bits++){
+    const datos={...DATOS};['nombre','nif','domicilio','correo'].forEach((uno,i)=>{if(bits&1<<i)datos[uno]=''});publica(datos,plus);
+    assert.deepEqual(traer({publicadas,legal:nuestras}),nombresLegales);assert.deepEqual(faltan(nuestras),VARIABLES.filter((_,i)=>bits&1<<i));
+    for(const uno of nombresLegales)assert.equal(copiada(uno),fs.readFileSync(path.join(publicadas,uno),'utf8'));
+  }
+  publica();traer({publicadas,legal:nuestras});assert.match(copiada('ayuda.html'),/Escríbenos a contacto@example\.test\. Respondemos en 15 días como máximo/);
+  // Con esos textos se prepara la app de la tienda: salen los datos y nada de Plus, aunque la web lo venda.
+  publica(DATOS,{clientes:true,venta:true});traer({publicadas,legal:nuestras});for(const uno of nombresLegales){const texto=sinSoloWeb(rellenarLegales(copiada(uno)),uno);assert.doesNotMatch(texto,/Plus|desist/i,uno);assert.doesNotMatch(texto,/<!--/)}
+  for(const estropear of [texto=>texto.replace('30 de diciembre','29 de diciembre'),(texto,uno)=>uno==='ayuda.html'?'No encontrado':texto,texto=>texto.replace('00000000-FALSO','<script>x</script>'),texto=>texto+'<p>más</p>',(texto,uno)=>uno==='ayuda.html'?texto.replace('contacto@','otro@'):texto,texto=>texto.replaceAll('00000000-FALSO','a'.repeat(301))]){
+    publica(DATOS,{},estropear);assert.throws(()=>traer({publicadas,legal:nuestras}),/no tiene los mismos textos/);
+    for(const uno of nombresLegales)assert.equal(copiada(uno),origen('legal/'+uno),'Si una no vale, no se copia ninguna');
+  }
+  fs.rmSync(path.join(publicadas,'ayuda.html'));assert.throws(()=>traer({publicadas,legal:nuestras}),/ayuda\.html/);
+  const inicio=Date.now();datosDe({privacidad:'El responsable del tratamiento es '+', con NIF '.repeat(200000),terminos:', llama al '.repeat(200000)});assert.ok(Date.now()-inicio<5000,'Un texto adverso no cuelga la comprobación');
+
+  // Justo antes de firmar, el flujo compara las cuatro páginas del archivo con las publicadas, ya preparadas para la app. Se ejecuta
+  // el mismo guion de Python que va en testflight.yml.
+  publica(DATOS,{clientes:true,venta:true},texto=>texto.replace(/\n/g,'\r\n'));traer({publicadas,legal:nuestras});const esperadas=huellas(nuestras,null);assert.deepEqual(Object.keys(esperadas),nombresLegales);
+  const flujo=fs.readFileSync(path.join(raiz,'.github/workflows/testflight.yml'),'utf8').replace(/\r\n/g,'\n'),recibido=path.join(carpeta,'recibido.py');
+  fs.writeFileSync(recibido,/recibido\.py" <<'PY'\n([^]*?)\n {10}PY\n/.exec(flujo)[1].replace(/^ {10}/gm,''));
+  const python=['python3','python'].find(uno=>spawnSync(uno,['-c','print(1)'],{encoding:'utf8'}).stdout?.trim()==='1');
+  if(!python)console.log('app-ios: sin Python, no se ha probado la comprobación de antes de firmar');
+  else{
+    fs.cpSync(dist,path.join(copia,'dist'),{recursive:true,force:true,filter:uno=>!/^assets/.test(path.relative(dist,uno))});for(const uno of nombresLegales)fs.copyFileSync(path.join(nuestras,uno),path.join(copia,'dist/legal',uno));
+    const productos=path.join(carpeta,'Products'),app=path.join(productos,'Applications/App.app'),legal=path.join(app,'public/legal'),plist=dentro=>`<?xml version="1.0"?><plist version="1.0"><dict>${dentro}</dict></plist>`,permisos=path.join(carpeta,'permisos.plist');
+    await hacer('firma',{raiz:copia,titular:null});fs.cpSync(path.join(carpeta,'firma/www'),path.join(app,'public'),{recursive:true});
+    fs.writeFileSync(path.join(app,'capacitor.config.json'),'{}');fs.writeFileSync(path.join(app,'Info.plist'),plist(''));fs.writeFileSync(permisos,plist('<key>com.apple.developer.applesignin</key><array><string>Default</string></array>'));
+    const mira=(LEGALES=JSON.stringify(esperadas))=>{const r=spawnSync(python,['-I','-X','utf8',recibido,productos,permisos],{encoding:'utf8',env:{...process.env,WEB_PUBLICADA:WEB,CON_PLUS:'false',LEGALES}});return [r.status,r.stdout]};
+    const bien=mira();assert.equal(bien[0],0,bien[1]);
+    for(const uno of nombresLegales){
+      const archivo=path.join(legal,uno),texto=fs.readFileSync(archivo);
+      for(const estropea of [()=>fs.appendFileSync(archivo,' '),()=>fs.writeFileSync(archivo,''),()=>fs.rmSync(archivo)]){estropea();const [estado,dice]=mira();assert.equal(estado,1);assert.ok(dice.includes('no son las de la web publicada: '+uno+'.'),dice);fs.writeFileSync(archivo,texto)}
+    }
+    for(const nada of ['','{}'])assert.equal(mira(nada)[0],1,'Sin saber cómo tienen que ser, tampoco se firma');assert.equal(mira()[0],0);
+  }
 
   // ---------- FARADAY_API ----------
   const local=await hacer('local',{api:servidorDeLaApi('http://localhost:4173/')}),suyos=todos(local.destino);assert.deepEqual(suyos,viajan);
@@ -64,7 +143,7 @@ try{
   // ---------- Si algo no está como se espera, se para ----------
   await assert.rejects(hacer('sin-three',{three:path.join(carpeta,'no.js')}),/falta three\.js/);await assert.rejects(preparar({raiz,destino:path.join(carpeta,'otra'),three,sinRed:true}),/www/);
   assert.throws(()=>transformarIndex(web.replace('<meta charset="utf-8">','')),/preparar-web/);assert.throws(()=>transformarIndex(web.replace('</head>','<script src="app-ios.js"></script></head>')),/solo de la app/);
-  assert.throws(()=>transformarJs('sin la dirección','app-ios.js'),/preparar-web/);assert.throws(()=>transformarJs('otra cosa','avatar-logos.js'),/preparar-web/);
+  assert.throws(()=>transformarJs('sin la dirección','app-ios.js'),/preparar-web/);
   assert.equal(sinSoloWeb('<p>uno <span data-solo-web>dos <span>tres</span></span>cuatro</p>\n  <li data-solo-web>x</li>\nfin','prueba'),'<p>uno cuatro</p>\nfin');assert.throws(()=>sinSoloWeb('<p data-solo-web>x','prueba'),/no se cierra/);
   assert.equal(sinSoloWeb('<h2 data-solo-app>Uno</h2><p class="a" data-solo-app id="b">Dos</p>','prueba'),'<h2>Uno</h2><p class="a" id="b">Dos</p>');for(const uno of viajan.filter(uno=>uno.endsWith('.html')))assert.doesNotMatch(leer(uno),/data-solo-(web|app)/,uno);
 
@@ -92,16 +171,50 @@ try{
   assert.equal(quejas("const gratis=()=>window.FaradayApp?.plus===false;\nx=gratis()?'':'Pase Plus'"),0);assert.equal(quejas('window.adsbygoogle'),1);assert.equal(quejas('<p>Anuncio simulado</p>','prueba.html'),1);
   assert.deepEqual(cadenas('a="uno";b=`dos ${c("tres")} cuatro`;// "no"\n/"no"/.test(d)/2;e=\'cinco\'').map(uno=>uno.texto),['uno','tres','dos … cuatro','cinco']);
   assert.deepEqual(visibleDe('<b class="anuncio" aria-label="Hola">Adiós</b>'),['Adiós','Hola']);
-  for(const [archivo,señal,motivo] of PERMITIDAS)assert.ok(viajan.includes(archivo)&&señal instanceof RegExp&&motivo.length>20,`Excepción sin explicar: ${archivo} ${señal}`);
+  for(const [archivo,señal,motivo] of PERMITIDAS)assert.ok((viajan.includes(archivo)||archivo===PLUS)&&señal instanceof RegExp&&motivo.length>20,`Excepción sin explicar: ${archivo} ${señal}`);
   // Una excepción vale mientras siga la guarda que esconde el texto en la app.
-  const [archivo,,,guarda]=PERMITIDAS.find(una=>una[3]);assert.deepEqual(revisarArchivo(archivo,leer(archivo)),[]);assert.ok(revisarArchivo(archivo,leer(archivo).replaceAll(guarda,'')).length>0);
+  const [archivo,,,guarda]=PERMITIDAS.find(una=>una[3]);assert.deepEqual(revisarArchivo(archivo,suyo(archivo)),[]);assert.ok(revisarArchivo(archivo,suyo(archivo).replaceAll(guarda,'')).length>0);
   assert.deepEqual(revisarArmario(leer('avatar.js')),[],'Ninguna pieza lleva el nombre de una marca o de un personaje ajeno');
   fs.appendFileSync(path.join(local.destino,'app.js'),"\nshowToast('Próximamente: el Salón');\n".replace('P','p'));assert.equal(revisarTextos(local.destino).quejas.length,2);
+
+  // ---------- La temporada 2, sin Plus ----------
+  // La copia de la app con lo que manda el servidor de verdad (lib/pase.mjs), en cada momento: nada que se lea nombra Plus.
+  {
+    const visto=html=>visibleDe(html).join(' '),NADA=/\bplus\b|suscri|👑|undefined|NaN/i;
+    const cargar=app=>{const página={FaradayApp:app&&{ios:true,plus:false,conectada:true},localStorage:{getItem:()=>null,setItem(){}},document:{addEventListener(tipo,hacer){(página.oyentes[tipo]??=[]).push(hacer)},getElementById:id=>id==='profile-main'?{contains:()=>true}:null,querySelector:()=>null},oyentes:{},Intl,Date,setTimeout,showToast(texto){página.dichos.push(texto)},dichos:[]};
+      página.window=página;vm.createContext(página);vm.runInContext(leer('avatar.js'),página);return página};
+    const ver=(stats,today,plus)=>{const suyo=structuredClone(stats);passBox(suyo,today);return passView(suyo,{today,plus})}; // Como el servidor: al cambiar de día se cierra la temporada acabada.
+    const pase=async(app,stats,today,plus)=>{
+      const página=cargar(app);página.Progress={cloud:async()=>({account:true,...ver(stats,today,plus)}),redraw(){},look:()=>({body:'mujer'}),planOffer:()=>({enabled:true,price:'1,99 €/mes'})};
+      vm.runInContext(leer('pase.js'),página);await página.Pase.load(true);const tocar=dataset=>{for(const hacer of página.oyentes.click||[])hacer({target:{closest:()=>({dataset})}})};
+      let texto=página.Pase.header()+página.Pase.tabs()+página.Pase.plusMissions();for(const paseSub of ['misiones','hitos','premios']){tocar({paseSub});texto+=página.Pase.body()}
+      for(const {level:paseLevel,...pistas} of ver(stats,today,plus).track||[])for(const track of ['free','plus'])if(pistas[track]?.state!=='ready')tocar({paseLevel:String(paseLevel),track});
+      return {html:texto,lee:visto(texto),dichos:página.dichos.join(' ')};
+    };
+    const nada={},todo={};passBox(nada,'2027-02-10');passBox(todo,'2027-02-10');Object.assign(todo.pass,{pp:85*30});for(const cuenta of ['answers','near125','today','duels','wins','archive','near2'])todo.pass.c[cuenta]=500;
+    for(const stats of [nada,todo])for(const plus of [false,true])for(const today of ['2027-02-10','2027-03-29']){
+      const {html,lee,dichos}=await pase(true,stats,today,plus);assert.doesNotMatch(lee,NADA,today);assert.doesNotMatch(dichos,NADA);assert.doesNotMatch(lee,/pregoner|caramelos|Globo de la feria/i,'Lo que solo da Plus no se anuncia');
+      if(today==='2027-02-10')assert.match(lee,/La feria del buen ojo[^]*Doble noria/);else assert.equal(/data-pase-old/.test(html),stats===todo,'Los premios pendientes se avisan aunque no haya temporada');
+    }
+    const [deApp,deWeb]=[await pase(true,todo,'2027-03-29',true),await pase(false,todo,'2027-03-29',true)].map(({lee})=>Number(/quedan\s*(\d+)/.exec(lee)?.[1]));assert.ok(deApp>0&&deWeb>deApp,'La app cuenta solo lo gratis');
+    assert.match((await pase(false,todo,'2027-02-10',false)).lee,/Pregonera de la feria/,'En la web sí se enseña');
+
+    // La Fundición y el armario, con las líneas de progress.js que viajan.
+    const progreso=leer('progress.js'),línea=busca=>progreso.split('\n').find(una=>una.includes(busca))??assert.fail('progress.js ya no lleva «'+busca+'»');
+    for(const [app,dice] of [[true,'Premio de temporada: es para siempre'],[false,'Ganada con Plus: es para siempre']]){
+      const página=cargar(app),{Avatar}=página,piezas=[...Avatar.CATALOG].filter(una=>una.pase==='t2');assert.equal(piezas.length,6);
+      const carta=vm.runInContext('(look=>{'+línea('const keptTile=')+';return keptTile})(()=>({body:"hombre"}))',página);
+      for(const una of piezas){const texto=visto(carta(una));assert.ok(texto.includes(una.name)&&texto.includes(dice));if(app)assert.doesNotMatch(texto,NADA)}
+      const hueco=(una,tiene)=>vm.runInContext('((owns,extra,part,body)=>{'+línea('Avatar.pieces(part,body).filter(').trim()+'})',página)(()=>tiene,[],una.slot,una.for);
+      Avatar.PASES.t2.from='2000-01-01';Avatar.PASES.t2.to='2999-01-01'; // Con la temporada en marcha, sea el día que sea.
+      for(const una of piezas)assert.deepEqual([false,true].map(tiene=>hueco(una,tiene).includes(una)),[!(app&&una.soloPlus),true],una.id);
+    }
+  }
 
   // ---------- El adaptador, con un Capacitor de mentira ----------
   // responder(petición) hace de servidor: lo que devuelve es lo que da CapacitorHttp, o un Error si no hay red.
   // hay = lo que se ve en la página ({trozo de selector: elemento}). cambia() avisa de que algo se ha abierto o cerrado.
-  function abrir({guion=leer('app-ios.js'),responder=()=>({status:200,data:{}}),nativa=true,permiso='granted',almacén={},hay={},botones=[],letra={px:17}}={}){
+  function abrir({guion=leer('app-ios.js'),responder=()=>({status:200,data:{}}),nativa=true,permiso='granted',almacén={},hay={},botones=[],letra={px:17},entrar=null}={}){
     const estilo={};letra.puesto=estilo;
     let cambia=()=>{};const dichos=[],oyentes={},documento={},visitas=[],pedido=[],fuera=[],avisos=[],llamadas=[];
     const complemento=(nombre,métodos)=>({addListener(evento,hacer){(oyentes[nombre+'.'+evento]??=[]).push(hacer);return {remove(){}}},...Object.fromEntries(Object.entries(métodos).map(([uno,hacer])=>[uno,async opciones=>{llamadas.push([nombre+'.'+uno,opciones]);return hacer(opciones)}]))});
@@ -110,6 +223,7 @@ try{
       SplashScreen:complemento('SplashScreen',{hide(){}}),Filesystem:complemento('Filesystem',{writeFile:()=>({uri:'file:///x.png'})}),Share:complemento('Share',{share(uno){if(uno.text==='cerrar')throw Error('Share canceled');return {}}}),
       LocalNotifications:complemento('LocalNotifications',{checkPermissions:()=>({display:permiso}),requestPermissions:()=>({display:permiso}),getPending:()=>({notifications:avisos}),removeAllDeliveredNotifications(){},
         schedule({notifications}){avisos.splice(0,avisos.length,...notifications);return {notifications}},cancel({notifications}){for(const {id} of notifications){const i=avisos.findIndex(uno=>uno.id===id);if(i>=0)avisos.splice(i,1)}}})};
+    if(entrar)Plugins.AccesoApple=complemento('AccesoApple',{entrar});
     const lugar={href:'capacitor://localhost/',protocol:'capacitor:',host:'localhost',origin:'null',search:'',hash:'',replace(url){visitas.push(url)}};
     const página={Capacitor:nativa?{isNativePlatform:()=>true,Plugins}:undefined,location:lugar,navigator:{onLine:true},localStorage:{getItem:uno=>almacén[uno]??null,setItem(uno,valor){almacén[uno]=valor}},
       document:{documentElement:{classList:{add(){}},append(){},style:{getPropertyValue:uno=>estilo[uno]??'',setProperty(uno,valor){estilo[uno]=String(valor)}}},createElement:()=>({setAttribute(){},remove(){}}),addEventListener(evento,hacer){(documento[evento]??=[]).push(hacer)},dispatchEvent(evento){for(const uno of documento[evento.type]||[])uno(evento)},querySelector:uno=>Object.entries(hay).find(([trozo])=>uno.includes(trozo))?.[1]??null,querySelectorAll:uno=>uno==='[data-reintentar]'?botones:[],body:{}},showToast(uno){dichos.push(uno)},
@@ -128,7 +242,7 @@ try{
   // El contrato que miran las pantallas.
   const uno=abrir({responder:({url})=>url.endsWith('/api/mal')?{status:400,data:{error:'No puedes'}}:url.endsWith('/api/nada')?{status:204}:url.endsWith('/api/texto')?{status:200,data:'hola',headers:{'content-type':'text/plain'}}:url.endsWith('/api/roto')?{status:200,data:'The data couldn’t be read'}
     :url.endsWith('/api/auth/estado')?{status:200,data:{providers:{email:true,google:true}}}:{status:200,data:{url,foto:'assets/reto.jpg',escena:'assets/archivo-vivo/uno.jpg'}}});
-  assert.deepEqual({...uno.app,entrar:[...uno.app.entrar],vibrar:0,compartir:0,recordatorio:0,abrirWeb:0},{ios:true,web:WEB,anuncios:false,plus:false,salon:false,apuestas:false,voz:false,textoLibre:false,entrar:['email'],conectada:true,vibrar:0,compartir:0,recordatorio:0,abrirWeb:0});
+  assert.deepEqual({...uno.app,entrar:[...uno.app.entrar],vibrar:0,compartir:0,recordatorio:0,abrirWeb:0,apple:0},{ios:true,web:WEB,anuncios:false,plus:false,salon:false,apuestas:false,voz:false,textoLibre:false,entrar:['email'],conectada:true,vibrar:0,compartir:0,recordatorio:0,abrirWeb:0,apple:0});
   assert.throws(()=>{'use strict';uno.app.plus=true});
 
   // Todo lo que va a la API sale por el teléfono, con su cabecera; lo demás, como siempre.
@@ -140,6 +254,11 @@ try{
   const mal=await fetch('/api/mal');assert.equal(mal.ok,false);assert.equal(mal.status,400);assert.deepEqual(await mal.json(),{error:'No puedes'});
   assert.equal((await fetch('/api/nada')).status,204);assert.equal(await (await fetch('/api/texto')).text(),'hola');await assert.rejects((await fetch('/api/roto')).json(),SyntaxError);
   assert.deepEqual((await (await fetch('/api/auth/estado')).json()).providers,{email:true},'En la app solo se entra con el correo');
+  // Apple: hace falta que el servidor lo encienda (apple_app, que no es lo mismo que tenerlo en la web) y que esta app sepa hacerlo.
+  for(const [datos,entrar,sale] of [[{apple_app:true},()=>({}),['email','apple']],[{apple_app:true},null,['email']],[{},()=>({}),['email']]]){
+    const otra=abrir({entrar,responder:()=>({status:200,data:{providers:{email:true,google:true,apple:true},...datos}})}),{providers}=await (await otra.página.fetch('/api/auth/estado')).json();
+    assert.deepEqual(Object.keys(providers),sale);assert.deepEqual([...otra.app.entrar],sale);
+  }
   const cuántos=uno.pedido.length;await fetch('home.css');await fetch('https://otra.example/api/x');assert.deepEqual(uno.fuera,['home.css','https://otra.example/api/x']);assert.equal(uno.pedido.length,cuántos);
   const otra=abrir({guion:allí.join('\n')});await otra.página.fetch('/api/duelo');assert.equal(otra.pedido.at(-1).url,'http://localhost:4173/api/duelo');assert.equal(otra.app.web,WEB);
 
@@ -207,5 +326,36 @@ try{
     teléfono.conectar(false);assert.equal((await pedir({url:WEB+'/api/x'})).error.code,'NSURLErrorDomain');
     assert.deepEqual(teléfono.llamadas.map(una=>una.complemento+(una.error?' mal':'')),['CapacitorHttp','CapacitorHttp','CapacitorHttp mal','CapacitorHttp mal','Sistema','CapacitorHttp mal']);
   }finally{servidor.closeAllConnections();servidor.close()}
+
+  // El texto libre de un rival de la web no se lee en la app ni al denunciarlo; la denuncia sigue llevando el número del mensaje.
+  const trozo=/function suspects\(\)\{[\s\S]*?\n  \}/.exec(fs.readFileSync(path.join(dist,'duel-chat.js'),'utf8'))[0];
+  const denunciado=(soloFrases,size)=>new Function('last','soloFrases','duelId','free',trozo+';return suspects()')({you:0,size,players:[{name:'Ana'},{name:'Beto'}],chat:[{n:7,from:'rival',seat:1,kind:'text',value:'texto del rival'}]},soloFrases,'d1',()=>true)[0];
+  for(const size of [undefined,3]){
+    const enApp=denunciado(true,size),enWeb=denunciado(false,size);
+    assert.equal(enApp.n,7);assert.ok(enApp.text&&!enApp.text.includes('texto del rival'));assert.equal(enWeb.n,7);assert.equal(enWeb.text,'texto del rival');
+  }
+  // «Iniciar sesión con Apple» de punta a punta: el adaptador, el teléfono de mentira y la API de verdad con Apple y Supabase falsos (--apple).
+  const registro=console.error,dichos=[];console.error=(...todo)=>dichos.push(todo.join(' ')); // Antes de crear la API, que se lo queda.
+  const apple=appleFalso(),api=await servirCuentas({raiz,datos:path.join(carpeta,'cuentas'),puerto:0,acceso:apple.acceso});
+  try{
+    const teléfono=crearTelefono({datos:path.join(carpeta,'con-apple'),web:WEB,destino:`http://127.0.0.1:${api.address().port}`,apple}),nativo=(complemento,metodo)=>async opciones=>{const {ok,error}=await teléfono.llamar({complemento,metodo,opciones:{...opciones,headers:{...opciones.headers}}});if(error)throw Object.assign(Error(error.message),{code:error.code});return ok};
+    const {página,app}=abrir({responder:nativo('CapacitorHttp','request'),entrar:nativo('AccesoApple','entrar')});
+    const pide=async(ruta,cuerpo={})=>{const dicho=await página.fetch('/api/auth/'+ruta,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cuerpo)});return {status:dicho.status,...await dicho.json()}};
+    const valor=async()=>(await pide('apple-inicio')).nonce,entra=({token,codigo})=>pide('apple-app',{token,code:codigo,player:'11111111-1111-4111-8111-111111111111'});
+    assert.deepEqual((await pide('estado')).providers,{email:true,apple:true});
+    const hoja=await app.apple(await valor());assert.equal(hoja.estado,'dentro');assert.equal((await entra(hoja)).account.email,CORREO);assert.ok(teléfono.cookies.some(({nombre})=>nombre==='faraday_sesion'));
+    assert.equal((await entra(hoja)).status,400,'El valor sirve una vez');
+    // Compartiendo el correo se llega a la cuenta que ya había con él; ocultándolo, a otra.
+    teléfono.ajustes.apple='oculto';assert.equal((await entra(await app.apple(await valor()))).account.email,OCULTO);
+    teléfono.ajustes.apple='no';assert.deepEqual({...await app.apple(await valor())},{estado:'cancelada'});
+    teléfono.ajustes.apple='error';await assert.rejects(app.apple(await valor()),{code:'APPLE_1000'});await assert.rejects(app.apple(''),{code:'DATOS'});
+    // Al borrar la cuenta se retira el permiso; si Apple no contesta, se borra igual y se avisa.
+    teléfono.ajustes.apple='si';for(const vale of [true,false]){
+      apple.revoca=vale;apple.revocadas.length=0;await entra(await app.apple(await valor()));const borrada=await pide('borrar',{confirm:'BORRAR'});
+      assert.equal(borrada.erased,true);assert.equal(borrada.apple,vale?undefined:true);assert.equal(apple.revocadas.length,vale?1:0);
+    }
+  }finally{console.error=registro;api.closeAllConnections();api.close()}
+  assert.ok(dichos.length&&dichos.every(uno=>!/codigo-|ficha-/.test(uno)),'En el registro no sale ningún código ni ninguna ficha');
+  const sinHoja=crearTelefono({datos:path.join(carpeta,'sin-apple'),web:WEB,destino:'http://127.0.0.1:1'});assert.equal((await sinHoja.llamar({complemento:'AccesoApple',metodo:'entrar',opciones:{nonce:'x'}})).error.code,'APPLE_1000','Sin --apple, el teléfono no tiene hoja');
 }finally{fs.rmSync(carpeta,{recursive:true,force:true})}
 console.log('app-ios: lo que viaja en la app, FARADAY_API, los textos, el adaptador y el simulador correctos');

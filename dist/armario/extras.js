@@ -322,6 +322,48 @@ export default kit=>{
       for(const [x,y] of [[.95,.86],[1.0,.5],[.6,.76]])t(soga([[s*.08,.06,0],[s*x*.5,y*.52+.03,0],[s*x,y,0]],u=>[.014-.005*u,.036],{seg:8,sides:6,fuera:()=>V(0,0,1)}),'or#f6f6f6',[],[],[],true);for(const [x,y] of [[.68,-.3],[.5,-.58]])t(soga([[s*.08,0,.03],[s*x*.55,y*.5,.03],[s*x,y,.03]],u=>[.013-.004*u,.036],{seg:8,sides:6,fuera:()=>V(0,0,1)}),'or#f6f6f6',[],[],[],true);
       for(const [x,y,r,dz] of [[.93,.68,.05,0],[.74,.58,.034,0],[.62,-.45,.044,.03]])for(const k of [-1,1])t(ball(1,10,8),'fl#ffffff',[s*x,y,dz+k*.032],[r,r,.01],[],true)});
     const t=taller(ctx.back);t(soga([[0,1.2,z-.01],[0,1,z-.03],[0,.78,z-.01]],u=>.035+.03*Math.sin(PI*u),{seg:12,sides:10}),'or#f6f6f6');correas(t,ctx,'#cdbcff',{z,w:.03,hebilla:'or#f6f6f6'});t.fin()}};
+  // ---------- La feria del buen ojo (temporada 2 del pase)
+  const FERIA={rojo:'#e5383b',noche:'#16213f',luz:'#ffc93c',crema:'#fff3d9',agua:'#22b8a8'};
+  // Torneado ligero: con menos vueltas que el de siempre, que aquí se juntan muchas piezas.
+  const torno=(perfil,n)=>new THREE.LatheGeometry(new THREE.SplineCurve(perfil.map(([x,y])=>new THREE.Vector2(x,y))).getPoints(perfil.length+2).map(p=>p.setX(Math.max(0,p.x))),n);
+  // Un «?» pintado: primero la tinta y encima el color.
+  const pregunta=(c,S)=>{for(const [color,w] of [[INK,.2],[FERIA.rojo,.125]]){c.strokeStyle=c.fillStyle=color;c.lineWidth=S*w;c.lineCap=c.lineJoin='round';c.beginPath();c.arc(S*.5,S*.35,S*.16,PI*.98,PI*2.3);c.quadraticCurveTo(S*.5,S*.52,S*.5,S*.62);c.stroke();c.beginPath();c.arc(S*.5,S*.82,S*w*.62,0,7);c.fill()}};
+  P['tarro-caramelos']={draw(ctx){const {rojo,noche,luz,crema,agua}=FERIA,z=-.71+detras(ctx),cuero='#7a4a28',taco=n=>blob(ball(1,12,8),n),giro=-.58,s=taller(ctx.back,.011);correas(s,ctx,cuero,{z:-.36+detras(ctx),hebilla:'or#f6f6f6'});s(taco(5),cuero,[0,.96,-.35+detras(ctx)],[.275,.225,.035]);s(taco(4),shade(cuero,.8),[.16,1.02,z+.33],[.13,.13,.06]);s.fin();
+    const g=new THREE.Group();g.position.set(.45,1.13,z);g.rotation.set(-.08,0,giro);g.scale.setScalar(1.02);ctx.back.add(g);const t=taller(g,.009),r=rand(2027),grano=(q,w,h=4)=>new THREE.SphereGeometry(q,w,h,0,PI*2,0,PI*.56),tonos=[rojo,luz,agua,'#ff7ab0','#fffdf7','#9a7df0','#ff8a2a','#4aa8ff'];
+    // Caramelos por capas, pegados al cristal; por dentro, un relleno oscuro. Los hay lisos, a rayas y envueltos. Solo media bola, la que mira hacia fuera; donde los tapa la espalda no se ponen.
+    t(tubo(.2,.2,.62,14),'#7d1f2e',[0,-.08,0],[],[],true);let k=0;
+    for(const [y,q,n] of [[-.335,.262,12],[-.222,.27,12],[-.109,.27,12],[.004,.27,12],[.117,.262,12],[.218,.2,9],[.285,.1,5]])for(let i=0;i<n;i++,k++){const a=(i+(k%2?.08:-.08)+(Math.round(y*9)%2)*.5)/n*PI*2;if(y<.2&&Math.sin(a)<-.25&&Math.cos(a)>.35)continue;const fuera=[PI/2,0,-a],p=[Math.sin(a)*q,y+(r()-.5)*.03,Math.cos(a)*q],c=tonos[Math.floor(r()*8)],tipo=Math.floor(r()*4);
+      if(tipo===1)t(grano(.066,14),v=>Math.sin(Math.atan2(v.y-p[1],(v.x-p[0])*Math.cos(a)-(v.z-p[2])*Math.sin(a))*4)>0?c:c==='#fffdf7'?rojo:'#fffdf7',p,[],fuera);
+      else if(tipo===2){const b=r()*3;t(grano(.052,8),c,p,[],fuera);for(const m of [-1,1])t(cono(.036,.05,6),c,[p[0]+m*Math.cos(b)*Math.cos(a)*.062,p[1]+m*Math.sin(b)*.062,p[2]-m*Math.cos(b)*Math.sin(a)*.062],[],[0,a,b+m*PI/2])}
+      else t(grano(.066,9),c,p,[],fuera)}
+    // Arneses de cuero, culo grueso del tarro, boca y pomo de la tapa.
+    for(const y of [-.27,.13])t(new THREE.CylinderGeometry(.371,.371,.052,30,1,true),cuero,[0,y,0]);for(const y of [-.27,.13])t(taco(5),'or#f6f6f6',[-.2,y,-.31],[.045,.04,.014],[0,.57,0]);
+    t(torno([[0,-.435],[.27,-.435],[.325,-.415],[.345,-.385],[.32,-.385],[0,-.39]],28),'#bfe6f5');t(new THREE.TorusGeometry(.262,.022,6,28),'#d5f1fb',[0,.335,0],[],[PI/2,0,0]);t(ball(.06,10,7),'or#f6f6f6',[0,.565,0]);
+    for(const [a,y,l] of [[PI-.95,-.07,.13],[PI-.8,-.03,.06],[1.25,-.05,.12]])t(soga([-1,0,1].map(m=>[Math.sin(a)*.358,y+m*l,Math.cos(a)*.358]),[.013,.006],{seg:4,sides:6,fuera:c=>V(c.x,0,c.z)}),'fl#ffffff',[],[],[],true);
+    // La etiqueta sigue la curva del cristal y queda casi derecha aunque el tarro vaya ladeado.
+    const etiqueta=tela((u,v)=>{const X=u*.175*(1-.1*Math.abs(2*v-1)**6),Y=.175-.35*v,f=-.44,a=PI+(X*Math.cos(f)-Y*Math.sin(f))/.366;return [Math.sin(a)*.366,-.07+X*Math.sin(f)+Y*Math.cos(f),Math.cos(a)*.366]},14,8,.012);add(g,etiqueta.clone(),mat(null,kit.paint((c,S)=>{c.fillStyle=crema;c.fillRect(0,0,S,S);c.strokeStyle=agua;c.lineWidth=S*.05;c.strokeRect(S*.07,S*.07,S*.86,S*.86);pregunta(c,S)},128)));t(etiqueta,'no'+INK);t.fin();
+    const vidrio=add(g,torno([[0,-.44],[.29,-.44],[.342,-.41],[.356,-.35],[.356,.15],[.335,.225],[.265,.3],[.255,.35]],28),flat('#c8ecfa',.2),[],[],[],.013);vidrio.castShadow=false;vidrio.material.depthWrite=false;
+    add(g,torno([[.27,.335],[.3,.34],[.305,.36],[.305,.43],[.29,.46],[.2,.505],[.06,.525],[0,.525]],40),mat(null,kit.paint((c,S)=>{for(let i=0;i<20;i++){c.fillStyle=i%2?crema:rojo;c.fillRect(i*S/20,0,S/20+1,S)}},256)),[],[],[],.014);
+    // Una cartulina con su «?» cuelga de la boca: es lo que se lee de frente.
+    const h=new THREE.Group();h.position.set(.91,1.09,z+.13);h.rotation.set(0,.1,-.1);ctx.back.add(h);const u=taller(h,.01);u(soga([[-.13,.2,-.06],[-.05,.17,0],[0,.085,0]],.008,{seg:8,sides:5}),noche);u(chapa(suave([[-.08,-.1],[0,-.105],[.08,-.1],[.085,0],[.08,.075],[.04,.11],[-.04,.11],[-.08,.075],[-.085,0]]),.012,.006,3),crema);
+    for(const m of [1,-1]){u(new THREE.TorusGeometry(.032,.0125,5,9,PI*1.3),'fl'+rojo,[0,.032,m*.014],[m,1,1],[0,0,-PI*.32*m],true);u(ball(.0135,7,5),'fl'+rojo,[m*.004,-.018,m*.014],[],[],true);u(ball(.016,8,6),'fl'+rojo,[m*.004,-.062,m*.014],[],[],true)}u.fin()}};
+  P['globo-cesta']={draw(ctx){const {rojo,noche,crema,agua}=FERIA,mimbre='#c98a4b',g=new THREE.Group(),N=12;
+    // Flota a la izquierda de la pantalla. Si el pelo o el gorro llegan hasta ahí, se adelanta hasta el primer sitio libre.
+    const X=-.69,Y=2.26,puntos=[],v=V(),inv=new THREE.Matrix4();ctx.up.updateWorldMatrix(true,true);inv.copy(ctx.up.matrixWorld).invert();ctx.head.traverse(m=>{const p=m.geometry?.attributes.position;if(p)for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(m.matrixWorld).applyMatrix4(inv);if(v.y>Y-.12&&v.x<-.3)puntos.push([v.x,v.y,v.z])}});
+    const Z=[.08,.25,.42,.6,.78,.95].find(z=>!puntos.some(([x,y,q])=>Math.hypot(x-X,q-z)<(y<Y+.24?.15:.25)))??.95;g.position.set(X,Y,Z);g.rotation.set(.05,.2,.03);g.scale.setScalar(.83);ctx.up.add(g);
+    const t=taller(g,.011),perfil=new THREE.SplineCurve([[.065,.28],[.115,.37],[.205,.5],[.25,.64],[.232,.76],[.165,.85],[.075,.895],[.001,.903]].map(p=>new THREE.Vector2(...p))).getPoints(15),radio=y=>{const i=Math.max(1,perfil.findIndex(p=>p.y>=y)),a=perfil[i-1],b=perfil[i];return a.x+(b.x-a.x)*(y-a.y)/(b.y-a.y)},gajo=a=>.95+.05*Math.abs(Math.sin(a*N/2))**.6;
+    // La vela, a gajos abombados.
+    const vela=new THREE.LatheGeometry(perfil,N*4),q=vela.attributes.position;for(let i=0;i<q.count;i++){const k=gajo(Math.atan2(q.getX(i),q.getZ(i)));q.setX(i,q.getX(i)*k);q.setZ(i,q.getZ(i)*k)}vela.computeVertexNormals();
+    add(g,vela,mat(null,kit.paint((c,S)=>{for(let i=0;i<N;i++){c.fillStyle=[rojo,crema,agua,crema][i%4];c.fillRect(i*S/N,0,S/N+1,S)}},256)),[],[],[],.014);t(aro(.066,.013,PI*2,20),'or#f6f6f6',[0,.28,0],[],[PI/2,0,0]);t(ball(.026,10,8),'or#f6f6f6',[0,.915,0]);
+    // Bombillas en guirnalda: el cable cuelga entre gajo y gajo.
+    const cable=(a,sale=.012)=>{const y=.6-.055*Math.abs(Math.sin(a*3)),r=radio(y)*gajo(a)+sale;return [Math.sin(a)*r,y,Math.cos(a)*r]};t(soga(Array.from({length:49},(_,i)=>cable(i/48*PI*2)),.008,{seg:72,sides:5}),noche,[],[],[],true);
+    for(let i=0;i<18;i++){const a=(i+.5)/18*PI*2,p=cable(a,.03);t(ball(.025,8,5),'fl#ffd23f',p);t(ball(.011,5,4),'fl#fffbe0',cable(a,.05),[],[],true)}
+    // Cesta de mimbre con borde de cuero, cuerdas, quemador y saquitos.
+    add(g,blob(ball(1,16,8),4),mat(null,kit.paint((c,S)=>{c.fillStyle='#8a5a33';c.fillRect(0,0,S,S);const n=12,w=S/n;for(let j=0;j<n;j++)for(let i=0;i<n*2;i++){c.fillStyle=(i+j)%2?mimbre:'#e3ad68';c.beginPath();c.roundRect(i*w/2+1,j*w+1.5,w/2-1,w-3,3);c.fill()}},256)),[0,0,0],[.112,.082,.096],[],.012);
+    t(tubo(.09,.09,.03,4),'#4a2a18',[0,.073,0],[1.45,1,1.2],[0,PI/4,0],true);const borde=a=>{const c=Math.cos(a),s=Math.sin(a),k=(Math.abs(c)**4+Math.abs(s)**4)**-.25;return [c*k*.106,.076,s*k*.09]};t(soga(Array.from({length:25},(_,i)=>borde(i/24*PI*2)),.0155,{seg:28,sides:6}),'#7a4a28');
+    for(const s of [-1,1])for(const d of [-1,1])t(tubo(.006,.006,.215,5),'#5c3018',[s*.071,.18,d*.062],[],[d*-.105,0,s*.17]);t(tubo(.022,.03,.04,10),'cr#cfd6de',[0,.155,0]);t(ball(1,10,8),'fl#ff8a2a',[0,.215,0],[.026,.05,.026]);t(ball(1,8,6),'fl#ffe680',[0,.205,.012],[.015,.032,.016],[],true);
+    for(const [a,c] of [[.95,'#e9c98f'],[2.2,'#d9b27a'],[3.95,'#e9c98f'],[5.35,'#d9b27a']]){const [x,,z]=borde(a),k=1.17;t(tubo(.005,.005,.07,5),'#5c3018',[x*k,.045,z*k],[],[],true);t(ball(1,8,6),c,[x*k,-.02,z*k],[.031,.038,.031]);t(cono(.02,.03,6),c,[x*k,.02,z*k],[],[PI,0,0]);t(aro(.0135,.006,PI*2,10),rojo,[x*k,.012,z*k],[],[PI/2,0,0],true)}
+    t.fin()}};
   // En primera persona solo se dibuja lo que va en los brazos: lo demás taparía la vista.
   const BRAZOS=['munequera','cuentas','reloj-buzo','reloj-girasol','guantes-boxeo','manoplas-nieve'];
   for(const id in P)if(!BRAZOS.includes(id)){const {draw}=P[id];P[id].draw=ctx=>ctx.immersive||draw(ctx)}

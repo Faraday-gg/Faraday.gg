@@ -1,0 +1,495 @@
+# Prepara la app de iPhone para la App Store y, si se pide, la sube a TestFlight. Solo a mano: Actions › TestFlight › Run workflow.
+# Con «subir» apagado es un ensayo: no usa ningún secreto ni necesita cuenta de Apple, y vale desde cualquier rama.
+# El código de fuera (npm, paquetes de Swift) solo se ejecuta en «archivar», que no ve la clave de Apple. «subir» la usa, pero no
+# descarga el repositorio ni ejecuta nada que venga en el archivo.
+# ANTES DE SUBIR hay que proteger el entorno «testflight» en GitHub: con revisor, solo para main y sin que los administradores se lo
+# salten. Si no, cualquiera con permiso para escribir aquí podría sacar la clave de Apple desde otra rama. El primer paso lo mira y se
+# para si falta algo, pero protege de un olvido, no de un atacante: quien pueda cambiar este fichero puede quitar esa comprobación.
+# No cambies el nombre de este fichero: GitHub volvería a contar desde 1 y Apple rechaza un número de compilación repetido.
+name: TestFlight
+
+on:
+  workflow_dispatch:
+    inputs:
+      subir:
+        description: Subir a TestFlight (solo desde main; apagado, es un ensayo)
+        type: boolean
+        default: false
+      con_plus:
+        description: Incluir Plus con la compra de Apple (apagado, no va dentro; antes, docs/plus-iphone.md)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  # La misma imagen y el mismo Xcode que ios.yml.
+  DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+  APP_ID: gg.faraday.app
+  WEB_PUBLICADA: https://faraday-gg-two.vercel.app
+
+jobs:
+  archivar:
+    name: Archivar (sin secretos)
+    runs-on: xcode-27
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      actions: read # Solo para mirar cómo está protegido el entorno «testflight».
+    outputs:
+      version: ${{ steps.datos.outputs.version }}
+      numero: ${{ steps.datos.outputs.numero }}
+      artefacto: ${{ steps.artefacto.outputs.artifact-id }}
+      legales: ${{ steps.legales.outputs.huellas }}
+    env:
+      CAP_TELEMETRY_DISABLED: '1'
+      # Crece siempre, también con «Re-run all jobs»: 12.1, 12.2, 13.1…
+      NUMERO: ${{ github.run_number }}.${{ github.run_attempt }}
+    steps:
+      - name: Solo se sube desde main
+        if: inputs.subir && (github.ref != 'refs/heads/main' || github.repository != 'Faraday-gg/Faraday.gg')
+        run: |
+          echo "::error::A TestFlight solo se sube desde la rama main de Faraday-gg/Faraday.gg. Vuelve a lanzarlo eligiendo «main» en «Use workflow from», o con «subir» apagado para ensayar."
+          exit 1
+
+      - name: ¿Está protegido el entorno testflight?
+        if: inputs.subir
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DONDE="GitHub › Settings › Environments › testflight"
+          FALLOS=0
+          mal() { echo "::error::$1"; FALLOS=1; }
+          parar() { echo "::error::$1 No se ha subido nada."; exit 1; }
+          pide() {
+            curl --silent --show-error --proto '=https' --retry 3 --max-time 30 -o "$RUNNER_TEMP/$2" -w '%{http_code}' \
+              -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' -H 'X-GitHub-Api-Version: 2022-11-28' \
+              "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/environments/testflight$1" || true
+          }
+          mira() { jq -e "$1" "$RUNNER_TEMP/$2" > /dev/null 2>&1; }
+          ESTADO=$(pide '' entorno.json)
+          if [ "$ESTADO" = 404 ]; then parar "Falta crear el entorno «testflight», que guarda la clave de Apple. En GitHub › Settings › Environments pulsa «New environment», llámalo testflight y protégelo como dice docs/publicar-app-iphone.md."; fi
+          if [ "$ESTADO" != 200 ] || ! mira '.name == "testflight"' entorno.json; then parar "No he podido comprobar si el entorno «testflight» está protegido (respuesta $ESTADO de GitHub). Vuelve a lanzarlo dentro de un rato."; fi
+          mira '[.protection_rules[]? | select(.type == "required_reviewers") | .reviewers[]?] | length > 0' entorno.json \
+            || mal "Nadie tiene que aprobar la subida. En $DONDE marca «Required reviewers», añade a una persona y pulsa «Save protection rules»."
+          mira '.can_admins_bypass == false' entorno.json \
+            || mal "Los administradores pueden saltarse la aprobación. En $DONDE desmarca «Allow administrators to bypass configured protection rules» y pulsa «Save protection rules»."
+          RAMAS="Se puede usar desde otras ramas. En $DONDE, en «Deployment branches and tags», elige «Selected branches and tags» y deja una sola regla: de tipo «Branch» y con el nombre main."
+          if ! mira '.deployment_branch_policy.custom_branch_policies == true' entorno.json; then mal "$RAMAS"
+          else
+            ESTADO=$(pide /deployment-branch-policies ramas.json)
+            if [ "$ESTADO" != 200 ]; then parar "No he podido comprobar desde qué ramas se puede usar «testflight» (respuesta $ESTADO de GitHub). Vuelve a lanzarlo dentro de un rato."; fi
+            mira '.total_count == 1 and (.branch_policies | length == 1 and .[0].name == "main" and .[0].type == "branch")' ramas.json || mal "$RAMAS"
+          fi
+          exit "$FALLOS"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Sin caché de npm: lo que se va a publicar se descarga siempre de nuevo.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Versiones
+        run: |
+          echo "Imagen $ImageOS $ImageVersion · $(xcodebuild -version | tr '\n' ' ')· Node $(node --version)" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Claves de ExportOptions que admite este Xcode
+        run: |
+          xcodebuild -help > "$RUNNER_TEMP/ayuda.txt" 2>&1
+          sed -n '/Available keys for -exportOptionsPlist/,$p' "$RUNNER_TEMP/ayuda.txt"
+          # Las que usa el trabajo «subir». Solo avisa: Apple puede cambiar el texto de la ayuda.
+          for CLAVE in method destination signingStyle teamID testFlightInternalTestingOnly manageAppVersionAndBuildNumber uploadSymbols app-store-connect; do
+            grep -qw -- "$CLAVE" "$RUNNER_TEMP/ayuda.txt" || echo "::warning::La ayuda de xcodebuild no nombra «$CLAVE»: revisa ExportOptions.plist antes de subir"
+          done
+
+      - name: Pruebas de la parte web de la app
+        run: |
+          node tests/app-ios.test.mjs
+          node tests/app-pantallas.test.mjs
+          node tests/valorar.test.mjs
+          node tests/apple-compras.test.mjs
+          node tests/avisos.test.mjs
+
+      # El repositorio no lleva los datos del titular: los pone el despliegue de la web. Solo se aceptan páginas que digan lo
+      # mismo que las de esta versión: si la web va por detrás de main, se para en vez de mezclar textos.
+      - name: Traer los textos legales de la web publicada
+        id: legales
+        if: inputs.subir
+        run: |
+          mal() { echo "::error::$1 Espera a que Vercel termine de publicar main (Deployments › Production, en «Ready»), comprueba que main no ha cambiado después y vuelve a lanzar el flujo."; exit 1; }
+          mkdir "$RUNNER_TEMP/legales"
+          for PAGINA in dist/legal/*.html; do
+            NOMBRE=$(basename "$PAGINA")
+            curl --fail --silent --show-error --proto '=https' --retry 3 --max-time 30 --max-filesize 1000000 \
+              -o "$RUNNER_TEMP/legales/$NOMBRE" "$WEB_PUBLICADA/legal/$NOMBRE" || mal "La web publicada no da $NOMBRE."
+          done
+          node scripts/ios/legales.mjs --publicadas "$RUNNER_TEMP/legales" || mal "Los textos legales de la web publicada no son los de esta versión."
+          # Cómo tiene que ir cada página en la app. Se apunta ahora, antes de ejecutar código de fuera, y «subir» lo compara justo antes de firmar.
+          HUELLAS=$(node scripts/ios/legales.mjs --huellas dist/legal)
+          echo "huellas=$HUELLAS" >> "$GITHUB_OUTPUT"
+
+      - name: Preparar la web y el proyecto
+        working-directory: ios-app
+        env:
+          FARADAY_PLUS: ${{ inputs.con_plus && '1' || '0' }}
+          SUBIR: ${{ inputs.subir }}
+        run: |
+          unset FARADAY_API # Sin ella, la app habla con la web publicada.
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run web
+          FALTAN=$(node ../scripts/ios/legales.mjs --faltan www/legal)
+          if [ -n "$FALTAN" ]; then
+            if [ "$SUBIR" = true ]; then
+              echo "::error::En los textos legales falta: $FALTAN. Apple rechaza la app así. Pon esos datos del titular en Vercel (Settings › Environment Variables, en Production), vuelve a desplegar y, cuando se vean en $WEB_PUBLICADA/legal/privacidad.html, lanza el flujo de nuevo."
+              exit 1
+            fi
+            echo "::warning::En los textos legales falta: $FALTAN. En un ensayo es normal; al subir se toman de la web publicada."
+          fi
+          npx cap sync ios
+          node herramientas/comprobar-ios.mjs
+          plutil -lint ios/App/App.xcodeproj/project.pbxproj ios/App/App/Info.plist ios/App/App/App.entitlements
+
+      - name: Archivar en Release, sin firmar
+        working-directory: ios-app
+        run: |
+          # CODE_SIGN_IDENTITY=- no sirve aquí: Xcode pediría un perfil de Apple. Se firma en el paso siguiente.
+          xcodebuild archive \
+            -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/dd" \
+            -archivePath "$RUNNER_TEMP/Faraday.xcarchive" \
+            COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION="$NUMERO" \
+            2>&1 | tee "$RUNNER_TEMP/archivar.log" | xcbeautify --renderer github-actions
+
+      - name: Firmar en local con sus permisos
+        run: |
+          APP="$RUNNER_TEMP/Faraday.xcarchive/Products/Applications/App.app"
+          test -d "$APP" || { echo "::error::El archivo no contiene App.app"; exit 1; }
+          # Al exportar, Xcode solo conserva los permisos que ya lleve la firma: sin esto, «Iniciar sesión con Apple» se perdería sin avisar.
+          # Lo de dentro va primero, porque la firma de la app incluye la suya.
+          if [ -d "$APP/Frameworks" ]; then
+            find "$APP/Frameworks" -depth \( -name '*.framework' -o -name '*.dylib' \) -print0 > "$RUNNER_TEMP/dentro"
+            while IFS= read -r -d '' PIEZA; do codesign --force --sign - "$PIEZA"; done < "$RUNNER_TEMP/dentro"
+          fi
+          # Una extensión necesita sus propios permisos: hoy no hay, y si algún día la hay, hay que firmarla aquí.
+          if [ -d "$APP/PlugIns" ] || [ -d "$APP/Extensions" ]; then echo "::error::La app lleva una extensión y este flujo no sabe firmarla"; exit 1; fi
+          codesign --force --sign - --entitlements ios-app/ios/App/App/App.entitlements "$APP"
+          codesign --verify --deep --strict "$APP"
+
+      - name: Comprobar lo archivado
+        id: datos
+        env:
+          CON_PLUS: ${{ inputs.con_plus }}
+        run: |
+          APP="$RUNNER_TEMP/Faraday.xcarchive/Products/Applications/App.app"
+          mal() { echo "::error::$1"; exit 1; }
+          lee() { /usr/libexec/PlistBuddy -c "Print :$1" "$2"; }
+          grep -qF "const API='$WEB_PUBLICADA'" "$APP/public/app-ios.js" || mal "app-ios.js no apunta a la web publicada"
+          if [ "$CON_PLUS" = true ]; then test -f "$APP/public/app-ios-plus.js" || mal "Se ha pedido con Plus y no va dentro"
+          elif [ -e "$APP/public/app-ios-plus.js" ]; then mal "Plus va dentro de la app y no se ha pedido"; fi
+          if lee NSAppTransportSecurity "$APP/Info.plist" > /dev/null 2>&1; then mal "Info.plist lleva un permiso de red que solo es para las pruebas"; fi
+          [ "$(lee CFBundleIdentifier "$APP/Info.plist")" = "$APP_ID" ] || mal "El identificador no es $APP_ID"
+          [ "$(lee CFBundleVersion "$APP/Info.plist")" = "$NUMERO" ] || mal "El número de compilación no es $NUMERO"
+          VERSION=$(lee CFBundleShortVersionString "$APP/Info.plist")
+          codesign -d --entitlements - --xml "$APP" > "$RUNNER_TEMP/permisos.plist" 2> /dev/null
+          [ "$(lee com.apple.developer.applesignin:0 "$RUNNER_TEMP/permisos.plist")" = Default ] || mal "La firma no lleva el permiso de «Iniciar sesión con Apple»"
+          # Capacitor solo escribe en el registro del iPhone (loggingBehavior: debug) si se compila con DEBUG.
+          grep -E 'module-name Capacitor( |$)' "$RUNNER_TEMP/archivar.log" > "$RUNNER_TEMP/capacitor.log" || true
+          if [ ! -s "$RUNNER_TEMP/capacitor.log" ]; then echo "::warning::No encuentro cómo se ha compilado Capacitor: no puedo confirmar que vaya sin DEBUG"
+          elif grep -qE -- '-D ?DEBUG( |=|$)' "$RUNNER_TEMP/capacitor.log"; then mal "Capacitor se ha compilado con DEBUG: escribiría en el registro del iPhone"
+          else echo "Capacitor va sin DEBUG: la app no escribe en el registro"; fi
+          # SwiftUICore nació en iOS 18: enlazada como obligatoria, la app se cierra al abrirla en un iPhone anterior (ionic-team/capacitor#8844).
+          find "$APP" -type f \( -name App -o -name '*.dylib' \) > "$RUNNER_TEMP/binarios.txt"
+          while read -r BINARIO; do
+            if otool -l "$BINARIO" | awk '$1 == "cmd" { fija = ($2 == "LC_LOAD_DYLIB") } fija && $1 == "name" && /SwiftUICore/ { mal = 1 } END { exit !mal }'; then
+              echo "::warning::${BINARIO##*/} exige SwiftUICore: prueba la app en un iPhone con iOS 16 o 17 antes de publicarla"
+            fi
+          done < "$RUNNER_TEMP/binarios.txt"
+          { echo "version=$VERSION"; echo "numero=$NUMERO"; } >> "$GITHUB_OUTPUT"
+          # En un tar: los artefactos sueltos pierden los permisos de ejecución y los enlaces.
+          COPYFILE_DISABLE=1 tar -C "$RUNNER_TEMP" -cf "$RUNNER_TEMP/faraday.tar" Faraday.xcarchive
+
+      # El repositorio es público y cualquiera puede descargarlo. No lleva secretos ni firma de Apple: es lo mismo que sale de compilar
+      # este repositorio, con los textos legales que ya enseña la web. Caduca en un día, así que la subida hay que aprobarla antes.
+      - name: Guardar el archivo sin firma de Apple
+        id: artefacto
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: archivo-sin-firmar
+          path: ${{ runner.temp }}/faraday.tar
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+
+      - name: Resumen
+        env:
+          VERSION: ${{ steps.datos.outputs.version }}
+          SUBIR: ${{ inputs.subir }}
+          PLUS: ${{ inputs.con_plus && 'incluido' || 'no va dentro' }}
+        run: |
+          {
+            echo "## La app se ha preparado bien"
+            echo
+            echo "- Versión: **$VERSION**"
+            echo "- Número de compilación: **$NUMERO**"
+            echo "- Habla con: $WEB_PUBLICADA"
+            echo "- Plus: $PLUS"
+            echo
+            if [ "$SUBIR" = true ]; then echo "Falta subirla. Si GitHub pide permiso, pulsa **Review deployments**, marca **testflight** y pulsa **Approve and deploy** (hoy: el archivo caduca en un día)."
+            else echo "Era un **ensayo**: no se ha subido nada a Apple. Para subirla, lanza el flujo desde **main** con «Subir a TestFlight» marcado."; fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  subir:
+    name: Firmar y subir a TestFlight
+    needs: archivar
+    if: inputs.subir && github.ref == 'refs/heads/main' && github.repository == 'Faraday-gg/Faraday.gg'
+    runs-on: xcode-27
+    timeout-minutes: 40
+    # Los secretos viven en este entorno y no se entregan hasta que alguien aprueba la subida.
+    environment: testflight
+    # Una subida a la vez, y nunca se corta a medias.
+    concurrency:
+      group: testflight-subir
+      cancel-in-progress: false
+    env:
+      APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+      VERSION: ${{ needs.archivar.outputs.version }}
+      NUMERO: ${{ needs.archivar.outputs.numero }}
+      CON_PLUS: ${{ inputs.con_plus }}
+    steps:
+      - name: ¿Está todo lo que hace falta?
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          DONDE="GitHub › Settings › Environments › testflight"
+          FALLOS=0
+          mal() { echo "::error::$1"; FALLOS=1; }
+          if [ -z "$ASC_KEY_P8" ]; then mal "Falta el secreto ASC_KEY_P8 (el texto completo del archivo .p8 de App Store Connect). Se pone en $DONDE."
+          elif [[ "$ASC_KEY_P8" != *"-----BEGIN PRIVATE KEY-----"*"-----END PRIVATE KEY-----"* ]]; then mal "ASC_KEY_P8 no está completo: abre el archivo .p8 con el Bloc de notas y copia todo, también las líneas BEGIN y END."; fi
+          if [ -z "$ASC_KEY_ID" ]; then mal "Falta el secreto ASC_KEY_ID (el «Key ID» de esa clave, 10 caracteres). Se pone en $DONDE."
+          elif [[ ! "$ASC_KEY_ID" =~ ^[A-Z0-9]{10}$ ]]; then mal "ASC_KEY_ID no vale: son 10 letras mayúsculas y números, sin espacios."; fi
+          if [ -z "$ASC_ISSUER_ID" ]; then mal "Falta el secreto ASC_ISSUER_ID (el «Issuer ID» que sale encima de la lista de claves de equipo). Se pone en $DONDE."
+          elif [[ ! "$ASC_ISSUER_ID" =~ ^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$ ]]; then mal "ASC_ISSUER_ID no vale: es un código largo con cuatro guiones, sin espacios."; fi
+          if [ -z "$APPLE_TEAM_ID" ]; then mal "Falta la variable APPLE_TEAM_ID (el «Team ID» de la cuenta de Apple, 10 caracteres). Se pone en $DONDE, en Environment variables."
+          elif [[ ! "$APPLE_TEAM_ID" =~ ^[A-Z0-9]{10}$ ]]; then mal "APPLE_TEAM_ID no vale: son 10 letras mayúsculas y números, sin espacios."; fi
+          exit "$FALLOS"
+
+      - name: Traer el archivo de esta misma ejecución
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.archivar.outputs.artefacto }}
+          path: ${{ runner.temp }}/entrada
+
+      - name: Preparar la exportación
+        run: |
+          mkdir "$RUNNER_TEMP/archivo"
+          tar -C "$RUNNER_TEMP/archivo" -xf "$(find "$RUNNER_TEMP/entrada" -name faraday.tar -type f)"
+          # testFlightInternalTestingOnly en «false»: la versión que se prueba es la misma que podrá ir a la tienda.
+          # manageAppVersionAndBuildNumber en «false»: el número lo pone este flujo, no Xcode.
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>export</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>teamID</key><string>$APPLE_TEAM_ID</string>
+            <key>testFlightInternalTestingOnly</key><false/>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+            <key>uploadSymbols</key><true/>
+          </dict>
+          </plist>
+          PLIST
+          plutil -lint "$RUNNER_TEMP/ExportOptions.plist"
+
+      # En «archivar» ha corrido código de fuera después de sus comprobaciones: aquí se repite lo importante, y antes de usar la clave,
+      # porque al firmar Xcode puede activar en la cuenta de Apple los permisos que pida la app.
+      - name: Comprobar lo recibido antes de usar la clave
+        env:
+          LEGALES: ${{ needs.archivar.outputs.legales }}
+        run: |
+          # Lo que se mira va en Python, el de Apple que trae Xcode: compara los datos enteros, no trozos de texto.
+          cat > "$RUNNER_TEMP/recibido.py" <<'PY'
+          import hashlib, json, os, plistlib, re, sys
+          productos, permisos = sys.argv[1:]
+          app = os.path.join(productos, 'Applications', 'App.app')
+          def mal(texto):
+              print('::error::' + texto + '. No se ha subido nada.')
+              sys.exit(1)
+          def lee(nombre):
+              with open(os.path.join(app, 'public', nombre), encoding='utf-8') as f:
+                  return f.read()
+          if os.listdir(productos) != ['Applications'] or os.listdir(os.path.dirname(app)) != ['App.app']:
+              mal('El archivo lleva algo más que la app')
+          for carpeta in ('PlugIns', 'Extensions', 'Watch', 'AppClips'):
+              if os.path.exists(os.path.join(app, carpeta)):
+                  mal('La app lleva una extensión que no se esperaba')
+          if re.findall(r'const API=[^;]*', lee('app-ios.js')) != ["const API='" + os.environ['WEB_PUBLICADA'] + "'"]:
+              mal('La app no habla con la web publicada')
+          with open(os.path.join(app, 'capacitor.config.json'), encoding='utf-8') as f:
+              if 'url' in json.load(f).get('server', {}):
+                  mal('La app cargaría la web desde fuera')
+          plus = [os.path.exists(os.path.join(app, 'public', 'app-ios-plus.js')), 'app-ios-plus' in lee('index.html')]
+          if plus != [os.environ['CON_PLUS'] == 'true'] * 2:
+              mal('Plus no va como se ha pedido al lanzar el flujo')
+          # Las páginas legales, enteras: las cuatro de la web publicada, ya preparadas para la app.
+          esperadas = json.loads(os.environ['LEGALES'] or '{}')
+          if sorted(esperadas) != ['ayuda.html', 'cookies.html', 'privacidad.html', 'terminos.html']:
+              mal('No sé cómo tienen que ser las cuatro páginas legales')
+          legal = os.path.join(app, 'public', 'legal')
+          dentro = {}
+          for nombre in os.listdir(legal) if os.path.isdir(legal) else []:
+              if nombre.endswith('.html'):
+                  with open(os.path.join(legal, nombre), 'rb') as f:
+                      dentro[nombre] = hashlib.sha256(f.read()).hexdigest()
+          distintas = [uno for uno in sorted({*esperadas, *dentro}) if dentro.get(uno) != esperadas.get(uno)]
+          if distintas:
+              mal('Estas páginas legales faltan, sobran o no son las de la web publicada: ' + ', '.join(distintas))
+          with open(os.path.join(app, 'Info.plist'), 'rb') as f:
+              if 'NSAppTransportSecurity' in plistlib.load(f):
+                  mal('La app lleva un permiso de red que solo es para las pruebas')
+          with open(permisos, 'rb') as f:
+              pide = plistlib.load(f)
+          if pide != {'com.apple.developer.applesignin': ['Default']}:
+              mal('La app no pide justo los permisos esperados, solo «Iniciar sesión con Apple». Pide: ' + (', '.join(sorted(pide)) or 'ninguno'))
+          print('Web, Plus, textos legales, red y permisos correctos')
+          PY
+          PRODUCTOS="$RUNNER_TEMP/archivo/Faraday.xcarchive/Products"
+          codesign -d --entitlements - --xml "$PRODUCTOS/Applications/App.app" > "$RUNNER_TEMP/pedidos.plist" 2> /dev/null
+          /usr/bin/python3 -I -X utf8 "$RUNNER_TEMP/recibido.py" "$PRODUCTOS" "$RUNNER_TEMP/pedidos.plist"
+
+          # Los errores de Xcode salen en un registro público: este filtro tapa nombres, equipos y correos. Prefiere tapar de más.
+          cat > "$RUNNER_TEMP/ocultar.pl" <<'PERL'
+          s/::/: /g;
+          s/UserInfo=.*//s;
+          s/\\"[^"\\]*\\"/(oculto)/g;
+          s/(Code=-?\d+ )"([^"]*)"/$1$2/g;
+          s/"[^"]*"?/(oculto)/g;
+          s/\xE2\x80\x9C.*?(?:\xE2\x80\x9D|$)/(oculto)/g;
+          s/(^|[^A-Za-z])'(?!(?:gg\.faraday|com\.apple)\.[\w.-]+')[^']*'/$1(oculto)/g;
+          s/\b((?:Apple|iPhone|iOS|Mac)\s+(?:Distribution|Development|Developer)|Developer ID[^:]*)\s*:.*/$1: (oculto)/i;
+          s/[^\s\@]+\@[^\s\@]+/(oculto)/g;
+          s/\xE2\x80\x98.*?(?:\xE2\x80\x99|$)/(oculto)/g;
+          s/\bteam(?:\s*name|\s*id)?\s*[:=].*/team: (oculto)/i;
+          s/\b(team|provider|account)\s+(?!\(oculto\)|(?:has|have|does|do|is|was|cannot|can|could|must|with|for|and|or|in|on|not|to|holder|id)\b).*?(?=\s(?:has|have|does|do|is|was|cannot|can|could|must)\b|$)/$1 (oculto)/ig;
+          s/\bteam\s+[^(]*\(\s*[A-Z0-9]{10}\s*\)/team (oculto)/ig;
+          s/(?:[^\s:(]+\s+){0,6}\(\s*[A-Z0-9]{10}\s*\)/(oculto)/g;
+          s/\b[A-Z0-9]{10}\b/(oculto)/g;
+          s/\s*$/\n/;
+          PERL
+
+      - name: Guardar la clave en un archivo temporal
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          umask 077
+          mkdir "$RUNNER_TEMP/clave"
+          printf '%s\n' "$ASC_KEY_P8" | tr -d '\r' > "$RUNNER_TEMP/clave/asc.p8"
+          chmod 600 "$RUNNER_TEMP/clave/asc.p8"
+
+      - name: Firmar con Apple, sin subir todavía
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          # El registro completo se queda en este Mac, que se borra al acabar: aquí solo salen los errores.
+          if ! xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/archivo/Faraday.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/firmada" \
+            -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/clave/asc.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            > "$RUNNER_TEMP/firmar.log" 2>&1; then
+            grep -iE 'error' "$RUNNER_TEMP/firmar.log" | grep -vi authenticationKey | tail -n 20 | perl -p "$RUNNER_TEMP/ocultar.pl" || true
+            echo "::error::Apple no ha dejado firmar la app y no se ha subido nada. Lo más habitual: la clave no es «de equipo» con papel Admin, falta aceptar un contrato en App Store Connect o el identificador $APP_ID no tiene activado «Sign in with Apple»."
+            exit 1
+          fi
+
+      - name: Comprobar lo firmado antes de subir
+        run: |
+          mal() { echo "::error::$1. No se ha subido nada."; exit 1; }
+          lee() { /usr/libexec/PlistBuddy -c "Print :$1" "$2" 2> /dev/null || true; }
+          IPA=$(find "$RUNNER_TEMP/firmada" -name '*.ipa' -type f)
+          [ -f "$IPA" ] || mal "Xcode no ha dejado una única app firmada"
+          mkdir "$RUNNER_TEMP/dentro"
+          ditto -x -k "$IPA" "$RUNNER_TEMP/dentro"
+          APP="$RUNNER_TEMP/dentro/Payload/App.app"
+          codesign --verify --deep --strict "$APP" || mal "La firma no es válida"
+          codesign -dvv "$APP" 2> "$RUNNER_TEMP/firma.txt"
+          codesign -d --entitlements - --xml "$APP" > "$RUNNER_TEMP/permisos.plist" 2> /dev/null
+          [ "$(lee CFBundleIdentifier "$APP/Info.plist")" = "$APP_ID" ] || mal "El identificador no es $APP_ID"
+          [ "$(lee CFBundleShortVersionString "$APP/Info.plist")" = "$VERSION" ] || mal "La versión no es $VERSION"
+          [ "$(lee CFBundleVersion "$APP/Info.plist")" = "$NUMERO" ] || mal "El número de compilación no es $NUMERO"
+          grep -qx "TeamIdentifier=$APPLE_TEAM_ID" "$RUNNER_TEMP/firma.txt" || mal "No la ha firmado el equipo de APPLE_TEAM_ID"
+          grep -qE '^Authority=(Apple|iPhone) Distribution' "$RUNNER_TEMP/firma.txt" || mal "No lleva la firma de distribución de Apple"
+          # Con la firma de la tienda, Xcode añade cuatro permisos suyos a los que pide la app. Cualquier otro para la subida.
+          cat > "$RUNNER_TEMP/firmados.py" <<'PY'
+          import os, plistlib, sys
+          equipo, app = os.environ['APPLE_TEAM_ID'], os.environ['APP_ID']
+          obligados = {
+              'application-identifier': equipo + '.' + app,
+              'com.apple.developer.team-identifier': equipo,
+              'com.apple.developer.applesignin': ['Default'],
+          }
+          posibles = {'beta-reports-active': True, 'get-task-allow': False}
+          with open(sys.argv[1], 'rb') as f:
+              lleva = plistlib.load(f)
+          faltan = [k for k in obligados if k not in lleva]
+          sobran = [k for k in lleva if k not in obligados and k not in posibles]
+          distintos = [k for k, v in {**obligados, **posibles}.items() if k in lleva and (type(lleva[k]), lleva[k]) != (type(v), v)]
+          for texto, cuales in (('Faltan permisos', faltan), ('Hay permisos que no se esperaban', sobran), ('Hay permisos con otro valor', distintos)):
+              if cuales:
+                  print('::error::' + texto + ' en la app firmada: ' + ', '.join(sorted(cuales)) + '.')
+          if 'com.apple.developer.applesignin' in faltan:
+              print('::error::Activa «Sign in with Apple» en el identificador ' + app + ' del portal de Apple.')
+          sys.exit(1 if faltan or sobran or distintos else 0)
+          PY
+          /usr/bin/python3 -I -X utf8 "$RUNNER_TEMP/firmados.py" "$RUNNER_TEMP/permisos.plist" || mal "Los permisos de la app firmada no son los esperados"
+          echo "Identificador, versión, equipo y permisos correctos"
+
+      - name: Subir a App Store Connect
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          # El mismo archivo con las mismas opciones: solo cambia el destino.
+          plutil -replace destination -string upload "$RUNNER_TEMP/ExportOptions.plist"
+          if ! xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/archivo/Faraday.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/subida" \
+            -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/clave/asc.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            > "$RUNNER_TEMP/subir.log" 2>&1; then
+            grep -iE 'error' "$RUNNER_TEMP/subir.log" | grep -vi authenticationKey | tail -n 20 | perl -p "$RUNNER_TEMP/ocultar.pl" || true
+            echo "::error::La app se ha firmado bien, pero Apple no ha aceptado la subida. Comprueba que existe la ficha de $APP_ID en App Store Connect › Apps y mira en TestFlight si ha llegado la $VERSION ($NUMERO) antes de repetir. Para repetir, lanza el flujo de nuevo: así lleva otro número."
+            exit 1
+          fi
+
+      - name: Borrar la clave
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/clave"
+
+      - name: Resumen
+        run: |
+          {
+            echo "## La app está en App Store Connect"
+            echo
+            echo "- Versión: **$VERSION**"
+            echo "- Número de compilación: **$NUMERO**"
+            echo
+            echo "Qué hacer ahora:"
+            echo
+            echo "1. Entra en [App Store Connect](https://appstoreconnect.apple.com/apps) › Faraday › **TestFlight**."
+            echo "2. Espera a que la $VERSION ($NUMERO) deje de estar en «Procesando». Apple avisa por correo si encuentra algún problema."
+            echo "3. Añádela a tu grupo de **pruebas internas**, si no entra sola."
+            echo "4. En el iPhone, instala la app **TestFlight** y ábrela con la cuenta de Apple a la que llegó la invitación."
+            echo
+            echo "Cada versión se puede probar durante 90 días."
+          } >> "$GITHUB_STEP_SUMMARY"

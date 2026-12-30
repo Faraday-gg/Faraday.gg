@@ -452,6 +452,117 @@ export default kit=>{
     add(head,cil(.09,.16,.1,20),oro,[0,.92,0],[],[],.05);add(head,sphere(.1,18,12),l,[0,1.04,0],[],[],.08);for(const s of LADOS)add(head,rayo3(.24,.14),l,[s*.2,1.07,0],[],[0,0,s*-.9]);if(falda)add(head,ring(.17,.02),oro,[0,1.04,0],[1,1,1],[PI/2-.3,.25,0]);else add(head,rayo3(.18,.14),l,[-.02,1.16,0]);
   }});
 
+  // ---------- La feria del buen ojo (temporada 2 del pase): casaca de colas y bocina al hombro para él; torera y falda de carpa para ella.
+  // Superficie abierta f(u,v): u da la vuelta desde el frente (0) hacia la derecha y v sube.
+  const lona=(f,nu=36,nv=10)=>{const pos=[],uv=[],idx=[];for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){pos.push(...f(i/nu,j/nv));uv.push(i/nu,j/nv);if(i<nu&&j<nv){const a=j*(nu+1)+i,b=a+nu+1;idx.push(a,a+1,b,a+1,b+1,b)}}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g};
+  const mezcla=(a,b,k)=>a+(b-a)*k,tramo=(x,a,b)=>{const k=Math.min(1,Math.max(0,(x-a)/(b-a)));return k*k*(3-2*k)},serie=(n,f)=>Array.from({length:n},(_,i)=>f(i,n>1?i/(n-1):0));
+  // Bombillas encendidas: [x,y,z] y hacia dónde miran. Globo, casquillo, brillo y un halo suave.
+  function bombillas(g,puntos,r=.045){
+    const bolas=(q,sale)=>junta(puntos.map(([p,d])=>sphere(r*q,q===1||q===1.2?10:7,q===1||q===1.2?7:5).translate(...p.map((x,i)=>x+d[i]*r*sale)))),oro=metal('#f6f6f6','or');
+    add(g,bolas(.8,-.2),oro);add(g,bolas(1,.75),flat('#ffd23f'));add(g,bolas(1.2,.75),TRAZO());add(g,bolas(.55,1.28),flat('#fffbe0'));
+    const halo=flat('#ffd95e',.24);halo.depthWrite=false;add(g,bolas(1.7,.9),halo).castShadow=false;
+  }
+  // Diana de tres aros con su dardo, mirando hacia +z.
+  function diana(g,r,dardo=true){
+    [['#e5383b',1,.03],['#fff3d9',.74,.04],['#e5383b',.47,.05],['#ffc93c',.22,.06]].forEach(([c,k,h],i)=>add(g,cil(r*k,r*k,h,i?20:26),mat(c),[0,0,h/2],[],TUMBADO,i?0:.09));
+    if(dardo){const d=new THREE.Group();d.position.set(.01,.01,.06);d.rotation.set(-.55,.5,0);g.add(d);add(d,cil(.011,.011,.07,8),mat('#16213f'),[0,0,.035],[],TUMBADO,.25);for(const a of [0,PI/2])add(d,cubo(5),mat('#22b8a8'),[0,0,.08],[.034,.006,.03],[0,0,a],.12)}
+  }
+  // Alamar: cordón doble que sale del canto y acaba en un botón.
+  const alamares=(ctx,m,filas,{desde,largo,fuera=1.1,r=.013})=>{for(const s of LADOS)for(const y of filas){const a0=desde(y)+.05,P=(a,dy)=>ctx.onTorso(s*a,y+dy,fuera);tubo(ctx.up,[P(a0,.004),P(a0+largo*.5,.03),P(a0+largo,.016),P(a0+largo+.05,0),P(a0+largo,-.016),P(a0+largo*.5,-.03),P(a0,-.004)],r,m,.006,14);for(const [a,q] of [[a0+largo+.03,.027],[a0,.024]])add(ctx.up,sphere(q,8,6),m,P(a,0),[],[],.12)}};
+  // Prenda abierta por delante sobre el torso: abre(y) = medio hueco en radianes. Devuelve el punto de su superficie.
+  const chaqueta=(ctx,m,{bajo,alto,abre,fuera=1.075})=>{const S=(a,y,k=0)=>ctx.onTorso(a,y,fuera+k),g=lona((u,v)=>{const y=mezcla(bajo,alto,v),o=abre(y),p=S(mezcla(o,PI*2-o,u),y);p[1]-=.94;return p},40,10);add(ctx.up,g,dos(m),[0,.94,0],[],[],.016);return S};
+  const rayasTorso=(c,{S,H},a,b,n)=>{c.fillStyle=a;c.fillRect(0,0,S,H);c.fillStyle=b;for(let i=0;i<n;i++)c.fillRect((i+.25)*S/n,0,S/n*.5,H)};
+  // Donde acaba el chaleco se ve ya el pantalón, con un pico en el centro.
+  const faldilla=(c,{F,Y})=>poli(c,FERIA.tela,[F(-1),Y(0)],[F(1),Y(0)],[F(1),Y(.12)],[F(.14),Y(.12)],[F(0),Y(.03)],[F(-.14),Y(.12)],[F(-1),Y(.12)]);
+  const FERIA={rojo:'#e5383b',noche:'#16213f',tela:'#24335e',luz:'#ffc93c',crema:'#fff3d9',agua:'#22b8a8'};
+  const pregonero={hat:'cubre',neck:true,draw(ctx){
+    const {up,back,body,arms,legs,K}=ctx,{rojo,noche,luz,crema,agua}=FERIA,oro=metal('#f6f6f6','or'),ro=mat(rojo),no=mat(FERIA.tela),cr=mat(crema);
+    // Pantalón de noche con franja dorada y botines con polaina de botones.
+    pantalon(ctx,FERIA.tela,{r:.158,franja:luz});zapato(ctx,noche,TINTA,{puntera:rojo});
+    legs.forEach((leg,i)=>{const s=i?1:-1;add(leg,cil(.17*K,.18*K,.17,24),cr,[0,-.44,.004],[1,1,1.06],[],O);add(leg,ring(.17*K,.018),oro,[0,-.353,.004],[1,1.06,1],TUMBADO);add(leg,junta(serie(3,k=>bola(.018).translate(s*(.142+k*.003),-.395-k*.045,.115+k*.003))),oro)});
+    pies(ctx,shoe=>add(shoe,box(),cr,[0,.165,-.055],[.168,.108,.2],[],O));
+    // Chaleco a rayas con botones, y la casaca por encima, abierta en curva.
+    torso(ctx,(c,t)=>{const {F,Y}=t;rayasTorso(c,t,crema,'#f0a73a',26);pico(c,t,PAPEL,.36,.62);for(const s of LADOS)linea(c,noche,7,[F(s*.37),Y(1)],[F(0),Y(.62)]);linea(c,TINTA+'66',3,[F(0),Y(.62)],[F(0),Y(0)]);faldilla(c,t)});
+    botones(ctx,oro,[[0,1.0],[0,.9],[0,.8],[0,.7]],.027);
+    const abre=y=>.46+.42*tramo(-y,-.86,-.62),S=chaqueta(ctx,mat(null,paint((c,W)=>{c.fillStyle=rojo;c.fillRect(0,0,W,W);c.strokeStyle='#ffc93c';c.lineWidth=5;for(const s of LADOS){c.beginPath();c.moveTo(W*(.5+s*.17),0);c.quadraticCurveTo(W*(.5+s*.05),W*.45,W*(.5+s*.055),W);c.stroke()}c.strokeStyle=shade(rojo,.7);c.lineWidth=4;c.beginPath();c.moveTo(W/2,0);c.lineTo(W/2,W);c.stroke()},512)),{bajo:.62,alto:1.3,abre});
+    // Solapas de raso de la noche con ribete dorado.
+    for(const s of LADOS){const ancho=y=>.02+.42*tramo(y,.92,1.12)*(1-.5*tramo(y,1.14,1.28)),g=lona((u,v)=>{const y=mezcla(.93,1.29,v),q=abre(y)-.05+u*ancho(y);return S(s*q,y,.035)},8,16);add(up,g,dos(no),[],[],[],0);
+      tubo(up,serie(12,(_,v)=>{const y=mezcla(.93,1.27,v);return S(s*(abre(y)-.05+ancho(y)),y,.045)}),.015,oro,.006,24);tubo(up,serie(9,(_,v)=>{const y=mezcla(.62,1.28,v);return S(s*(abre(y)-.03),y,.03)}),.017,oro,.006,26)}
+    alamares(ctx,oro,[.9,.8,.7],{desde:abre,largo:.3});
+    cuello(ctx,rojo,{t:.066,y:1.27});add(up,ring(.185,.018),oro,[0,1.325,-.01],[1.15,1,1],TUMBADO);pajarita(ctx,agua,1.45);
+    const [px,py,pz]=S(.74,1.1,.1),p=new THREE.Group();p.position.set(px,py,pz);p.rotation.y=.74;up.add(p);diana(p,.088);
+    // Vuelta de la cadera y colas: una por pierna, cortas delante y largas detrás, con forro turquesa.
+    add(body,lona((u,v)=>{const a=mezcla(1.25,PI*2-1.25,u),b=mezcla(-1.1,1.2,v);return [Math.sin(a)*Math.cos(b)*.415,Math.sin(b)*.2,Math.cos(a)*Math.cos(b)*.325]},36,10),dos(ro),[0,.64,0],[],[],.016);
+    legs.forEach((leg,i)=>{const s=i?1:-1,cola=(sep,ang=0)=>(u,v)=>{const a=mezcla(.95,4.1,u),l=mezcla(.1,.52,tramo(a,.9,2.6))*(1-.55*tramo(a,2.75,4.1)),y=-.02-l*(1-v),q=.2*K-sep+.1*(1-v)*Math.min(1,l/.35);return [s*(Math.sin(a)*q+.012),y,Math.cos(a)*q*1.12-.012]};
+      const rev=f=>s>0?f:(u,v)=>f(1-u,v);add(leg,lona(rev(cola(0)),30,8),dos(mat(rojo)),[],[],[],.014);add(leg,lona(rev(cola(.014)),20,5),dos(mat(agua)));
+      const f=cola(-.004);tubo(leg,[...serie(6,(_,v)=>f(0,1-v)),...serie(18,(_,u)=>f(u,0)).slice(1),...serie(6,(_,v)=>f(1,v)).slice(1)],.017,oro,.006,36);});
+    botones(ctx,oro,[[PI-.32,.72],[PI+.32,.72]],.036);
+    // Mangas con vuelta ancha y charreteras de flecos.
+    mangas(ctx,'',{m:ro,r:.146});guantes(ctx,'',{m:mat(PAPEL),grande:.9});
+    for(const {arm,fore,side} of arms){add(fore,cil(.152*K,.132*K,.085,24),no,[0,-.115,0],[],[],O);add(fore,ring(.153*K,.016),oro,[0,-.074,0],[1,1,1],TUMBADO,.03);add(fore,junta([-.045,.045].map(z=>bola(.02).translate(side*.142,-.115,z))),oro);
+      add(arm,sphere(1,20,12),oro,[side*.02,.075,0],[.17,.06,.155],[0,0,side*-.12],.05);add(arm,junta(serie(13,i=>{const a=(i-6)*.27;return capsule(.017,.07,2,6).translate(side*(.02+Math.cos(a)*.16),.01,Math.sin(a)*.15)})),mat(luz),[],[],[],0)}
+    // Bocina de latón a la espalda, con una diana en la boca. Si ya se lleva algo detrás (tarro, mochila, alas, capa, cola…), no se dibuja.
+    if((ctx.look.extras||[]).some(id=>/^extras\/(tarro|mochila|alas|capa|cola|guitarra|ukelele|monopatin|tabla|globo)/.test(id)))return;
+    const b=new THREE.Group();b.position.set(.27,1.09,-.47);b.rotation.set(.16,0,-.86);back.add(b);
+    add(b,lathe([[0,-.36],[.05,-.36],[.055,-.33],[.045,-.28],[.055,0],[.085,.25],[.12,.37]],30),oro,[],[],[],.03);add(b,lathe([[.112,.35],[.15,.42],[.248,.532]],30),dos(mat(null,stripes([rojo,crema,rojo]))),[],[],[],.02);add(b,lathe([[.06,.3],[.13,.42],[.228,.532]],30),dos(mat(rojo)));[[crema,.17],[rojo,.115],[luz,.06]].forEach(([q,r],i)=>add(b,cil(r,r,.012,24),mat(q),[0,.468+i*.008,0]));add(b,ring(.24,.022),mat(rojo),[0,.53,0],[1,1,1],TUMBADO,.02);
+    for(const y of [-.18,.1])add(b,ring(.075+(y>0?.015:0),.022),mat(agua),[0,y,0],[1,1,1],TUMBADO,.03);
+  },drawHat({head}){
+    const {rojo,luz,crema,agua}=FERIA,oro=metal('#f6f6f6','or'),no=mat(FERIA.tela),g=new THREE.Group();g.position.set(0,.02,-.02);g.rotation.x=-.07;head.add(g);
+    // Copa baja que se abre hacia arriba y ala levantada por los lados.
+    const alza=x=>.09*Math.min(1,Math.abs(x)/.9)**3,ala=lathe([[.62,.0],[.76,-.012],[.86,.0],[.895,.03],[.86,.055],[.76,.04],[.62,.05]],44),q=ala.attributes.position;for(let i=0;i<q.count;i++)q.setY(i,q.getY(i)+alza(q.getX(i)));ala.computeVertexNormals();
+    add(g,ala,no,[0,.27,0],[1,1,.97],[],.016);tubo(g,serie(40,i=>{const a=i*PI/20,x=Math.sin(a)*.885;return [x,.3+alza(x),Math.cos(a)*.86]}),.02,oro,.006,48,true);
+    add(g,lathe([[0,.3],[.675,.3],[.665,.42],[.675,.55],[.71,.7],[.715,.735],[.68,.755],[.4,.75],[0,.745]],40),no,[0,0,0],[1,1,.97],[],.018);
+    add(g,cil(.69,.69,.18,40,true),mat(rojo),[0,.43,0],[1.012,1,.985]);for(const y of [.35,.525])add(g,ring(.7,.019),oro,[0,y,0],[1.012,.985,1],TUMBADO);
+    bombillas(g,serie(14,i=>{const a=i*PI/7,n=[Math.sin(a),0,Math.cos(a)];return [[n[0]*.7,.437,n[2]*.68],n]}),.054);
+    // Una entrada metida en la cinta.
+    const e=new THREE.Group();e.position.set(.42,.6,.54);e.rotation.set(-.05,.66,-.2);g.add(e);add(e,cubo(7),mat(crema),[],[.085,.14,.012],[],.08);add(e,cubo(7),mat(agua),[0,.02,.006],[.055,.06,.01]);add(e,estrella3(5,.45,.2),mat(luz),[0,.02,.014],[.036,.036,.036]);
+  }};
+  // Dónde apoyar un sombrerito: se mira la altura del pelo desde fuera, para que quede encima de cualquier peinado.
+  function sobrePelo({head,hair},d,radio=.17){
+    head.updateWorldMatrix(true,true);const pelo=[],rayo=new THREE.Raycaster(),eje=new THREE.Vector3(...d).normalize(),lado=new THREE.Vector3(0,0,1).cross(eje).normalize(),otro=eje.clone().cross(lado),c=new THREE.Vector3(0,.1,0);
+    head.traverse(n=>{if(n.isMesh&&(n.material===hair||n.material.name==='pelo'||n.material.name==='piel'))pelo.push(n)});
+    const altos=[[0,0],...vuelta(6,a=>[Math.cos(a)*radio,Math.sin(a)*radio])].map(([x,y])=>{const p=c.clone().addScaledVector(lado,x).addScaledVector(otro,y);rayo.set(head.localToWorld(p.clone().addScaledVector(eje,3)),eje.clone().negate());const [t]=rayo.intersectObjects(pelo,false);return t?3-t.distance:0}).sort((a,b)=>b-a);
+    return {alto:altos[1],punto:c.addScaledVector(eje,altos[1])};
+  }
+  const pregonera={hat:'encima',neck:true,draw(ctx){
+    const {up,body,arms,legs,K}=ctx,{rojo,noche,luz,crema,agua}=FERIA,oro=metal('#f6f6f6','or'),ro=mat(rojo),ag=mat(agua),carpa=n=>mat(null,paint((c,S)=>{c.fillStyle=crema;c.fillRect(0,0,S,S);c.fillStyle=rojo;for(let i=0;i<n;i++)c.fillRect((i*2+.5)*S/(n*2),0,S/(n*2),S)},512));
+    // Pantalón pitillo de noche y botas turquesa de cordones.
+    pantalon(ctx,FERIA.tela,{r:.142,franja:luz});
+    bota(ctx,agua,{suela:noche,vuelta:luz,alto:.2,r:.15});pies(ctx,shoe=>{for(const [y,z] of [[.265,.09],[.235,.145]])add(shoe,cubo(5),mat(crema),[0,y,z],[.075,.014,.018],[.35,0,0])});legs.forEach(leg=>{for(const y of [-.38,-.44])add(leg,cubo(5),mat(crema),[0,y,.155*K],[.06,.013,.015],[],.1)});
+    // Chaleco con pico y botones, y torera corta de cantos redondos.
+    torso(ctx,(c,t)=>{const {F,Y}=t;rayasTorso(c,t,crema,'#8fdcd0',26);pico(c,t,PAPEL,.4,.66);for(const s of LADOS)linea(c,agua,7,[F(s*.4),Y(1)],[F(0),Y(.66)]);linea(c,TINTA+'66',3,[F(0),Y(.66)],[F(0),Y(0)]);faldilla(c,t)});
+    botones(ctx,oro,[[0,1.03],[0,.94],[0,.85]],.025);
+    const abre=y=>.42+.75*tramo(-y,-1.0,-.86)**1.5+.08*tramo(-y,-1.2,-1),S=chaqueta(ctx,mat(null,paint((c,W)=>{c.fillStyle=rojo;c.fillRect(0,0,W,W);[[crema,66],[rojo,50],[crema,34],[luz,17]].forEach(([q,r])=>{c.fillStyle=q;c.beginPath();c.ellipse(W/2,W*.5,r*.56,r*2.1,0,0,7);c.fill()})},512)),{bajo:.86,alto:1.3,abre,fuera:1.085});
+    tubo(up,[...serie(14,(_,v)=>{const y=mezcla(1.28,.86,v);return S(abre(y)-.02,y,.02)}),...serie(24,(_,u)=>S(mezcla(abre(.86),PI*2-abre(.86),u),.858,.02)).slice(1),...serie(14,(_,v)=>{const y=mezcla(.86,1.28,v);return S(-abre(y)+.02,y,.02)}).slice(1)],.019,oro,.006,64);
+    alamares(ctx,oro,[1.1,1.0],{desde:abre,largo:.3,fuera:1.12,r:.012});
+    // Lazo grande al cuello, con caídas.
+    cuello(ctx,crema,{t:.056});pajarita(ctx,agua,1.6);{const [,y,z]=ctx.onTorso(0,1.12,1.02);for(const s of LADOS)add(up,cubo(4),ag,[s*.065,y-.05,z+.028],[.042,.105,.018],[-.05,0,s*.38],.07);add(up,bola(.036),oro,[0,y+.04,z+.085],[],[],.12)}
+    // Falda de carpa: abierta por delante, a gajos, con el bajo en ondas y una luz en cada pico.
+    const n=11,A=.6,gajo=u=>u*n,cae=(sep=0)=>(u,v)=>{const a=mezcla(A,PI*2-A,u),onda=Math.abs(Math.sin(gajo(u)*PI)),q=1-v,y=mezcla(.335-.05*onda,.785,v),r=.318+.25*q**.85+.012*onda*q-sep;return [Math.sin(a)*r*1.04,y-.64,Math.cos(a)*(r*.8+.03*q)]};
+    add(body,lona(cae(),n*8,6),dos(mat(null,paint((c,W)=>{for(let i=0;i<n;i++){c.fillStyle=i%2?crema:rojo;c.fillRect(i*W/n,0,W/n+1,W)}},1024))),[0,.64,0],[],[],.012);add(body,lona(cae(.014),n*4,4),dos(mat(agua)),[0,.64,0]);
+    const f=cae(-.003);tubo(body,serie(n*8+1,(_,u)=>{const p=f(u,0);p[1]+=.64;return p}),.014,oro,.006,n*8);for(const u of [0,1])tubo(body,serie(8,(_,v)=>{const p=f(u,v);p[1]+=.64;return p}),.013,oro,.006,16);
+    // Sobrefalda corta: el faldón rojo de la carpa.
+    const g=(u,v)=>{const a=mezcla(A+.02,PI*2-A-.02,u),onda=Math.abs(Math.sin(gajo(u)*PI)),y=mezcla(.625-.045*onda,.79,v),q=(1-v)*.36,r=.33+.25*q**.85+.01;return [Math.sin(a)*r*1.04,y-.64,Math.cos(a)*(r*.8+.03*q)]};add(body,lona(g,n*8,3),dos(mat(agua)),[0,.64,0],[],[],.012);tubo(body,serie(n*8+1,(_,u)=>{const p=g(u,0);p[1]+=.64;return p}),.012,oro,.005,n*8);
+    bombillas(body,serie(n+1,i=>{const p=f(i/n,0),a=mezcla(A,PI*2-A,i/n);p[1]+=.62;return [p,[Math.sin(a)*.5,-.6,Math.cos(a)*.5]]}),.034);
+    // Cinta métrica de cinturón, con el cabo colgando, y la diana de hebilla.
+    const metro=largo=>mat(null,paint((c,W)=>{c.fillStyle=luz;c.fillRect(0,0,W,W);c.fillStyle=TINTA;for(let i=0;i<largo;i++){const x=(i+.5)*W/largo;c.fillRect(x-W/largo*.14,0,W/largo*.28,W*(i%5?.34:.62))}},512));
+    {const yy=.785,[X]=ctx.onTorso(PI/2,yy,1),[,,Z]=ctx.onTorso(0,yy,1);add(up,cil(1,1,.08,44,true),dos(metro(40)),[0,yy,0],[X+.04,1,Z+.04]);for(const d of [-.042,.042])add(up,ring(1,.02),mat(TINTA),[0,yy+d,0],[X+.03,Z+.03,.3],TUMBADO);
+      const h=new THREE.Group();h.position.set(0,yy,Z+.03);up.add(h);diana(h,.082);const cabo=new THREE.Group();cabo.position.set(.1,yy-.03,Z+.035);cabo.rotation.set(-.12,.1,.22);up.add(cabo);add(cabo,new THREE.BoxGeometry(.24,.052,.012),metro(12),[0,-.12,0],[],[0,0,PI/2],.05);add(cabo,cubo(6),oro,[0,-.24,0],[.032,.014,.012],[],.1)}
+    // Manga de farol a rayas y vuelta con luz.
+    mangas(ctx,'',{m:ro,r:.13});for(const {arm,fore,side} of arms){add(arm,sphere(1,24,14),carpa(6),[side*.012,-.03,0],[.185,.165,.185],[],.04);add(arm,ring(.135*K,.024),oro,[side*.005,-.175,0],[1,1,1],TUMBADO,.03);add(fore,cil(.138*K,.118*K,.07,22),ag,[0,-.12,0],[],[],O);add(fore,ring(.14*K,.014),oro,[0,-.085,0],[1,1,1],TUMBADO)}
+  },drawHat(ctx){
+    const {head}=ctx,{rojo,luz,crema,agua}=FERIA,oro=metal('#f6f6f6','or'),ro=mat(rojo),g=new THREE.Group();
+    // Ladeado sobre el pelo; con un moño a ese lado, se va al centro; si el pelo es muy alto, baja por el costado.
+    let lado=sobrePelo(ctx,[.42,1,.16]);const centro=sobrePelo(ctx,[0,1,.12]),alMedio=lado.alto>centro.alto+.2,alto=!alMedio&&lado.alto>.9;if(alto)lado=sobrePelo(ctx,[.95,1,.45]);const eje=new THREE.Vector3(alMedio?.1:alto?.6:.3,1,alto?.25:.1).normalize();
+    g.position.copy((alMedio?centro:lado).punto).addScaledVector(eje,-.05);g.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),eje);head.add(g);
+    add(g,lathe([[0,-.015],[.36,-.015],[.405,.0],[.41,.025],[.38,.035],[.25,.03],[0,.03]],36),ro,[],[],[],.025);add(g,ring(.41,.018),oro,[0,.014,0],[1,1,1],TUMBADO);
+    add(g,lathe([[0,.02],[.245,.02],[.24,.12],[.265,.28],[.262,.305],[.2,.312],[0,.312]],32),mat(null,paint((c,S)=>{for(let i=0;i<16;i++){c.fillStyle=i%2?crema:rojo;c.fillRect(i*S/16,0,S/16+1,S)}},256)),[],[],[],.03);add(g,cil(.262,.262,.02,30),ro,[0,.306,0],[],[],.02);
+    add(g,cil(.25,.25,.085,32,true),mat(FERIA.tela),[0,.085,0]);bombillas(g,serie(9,i=>{const a=i*PI*2/9+.2,d=[Math.sin(a),0,Math.cos(a)];return [[d[0]*.252,.085,d[2]*.252],d]}),.036);
+    // Molinillo de feria.
+    const m=new THREE.Group();m.position.set(-.2,.2,.19);m.rotation.set(-.1,-.7,.25);g.add(m);add(m,cil(.012,.012,.26,8),mat(crema),[0,-.06,-.02],[],[],.2);
+    [agua,luz,agua,luz].forEach((q,i)=>{const f=new THREE.Shape();f.moveTo(-.04,-.09);f.lineTo(-.04,.07);f.lineTo(.08,.035);f.closePath();const w=new THREE.Group();w.position.set(0,.08,.012);w.rotation.z=i*PI/2;m.add(w);add(w,new THREE.ExtrudeGeometry(f,{depth:.014,bevelEnabled:false}),mat(q),[.04,.09,0],[1.1,1.1,1],[],.16)});add(m,bola(.026),oro,[0,.08,.035],[],[],.12);
+  }};
+
   const TRAJES={
     // ---------- Gratis y de nivel
     'pijama-h':pijama({color:'#7fb6e8',uno:oveja,vivo:'#fff6e0',boton:'#3b5b8c',pinta:(shoe,s)=>{const l=mat(PAPEL),g=mat('#3b3f4d');add(shoe,sphere(1,20,14),l,[0,.14,-.02],[.19,.145,.27],[],O);for(const [x,y,z] of [[-.09,.24,.02],[.09,.24,.02],[0,.265,-.06]])add(shoe,bola(.09),l,[x,y,z],[],[],.06);add(shoe,sphere(.105,16,12),g,[0,.17,.24],[1,.95,.9],[],.06);for(const q of LADOS){add(shoe,bola(.045),g,[q*.115,.2,.2],[1.3,.6,.7],[0,0,q*-.4],.1);add(shoe,bola(.022),flat(PAPEL),[q*.042,.2,.325])}}}),
@@ -512,6 +623,8 @@ export default kit=>{
     'levita-m':levita({pano:'#5a2b78',forro:'#2b2440',chaleco:'#1f7a78',cobre:'#ffc8d2',luz:'#ffe86a',camisa:'#fff6ea',falda:true}),
     'jaula-h':jaula({cobre:'#ffb09a',luz:'#5ff0ff',tela:'#1c2440'}),
     'jaula-m':jaula({aurora:true,luz:'#ff8af0',tela:'#33204f',falda:true}),
+    // ---------- Del pase
+    pregonero,pregonera,
     // ---------- Concierto: brillo holográfico y plataformas
     'concierto-h':{lift:.08,draw(ctx){
       const {up,arms,legs}=ctx,ho=metal('#f6f6f6','ho'),N='#1d1b2b',l=flat('#ffe14d'),R=mat('#ff3fa4');

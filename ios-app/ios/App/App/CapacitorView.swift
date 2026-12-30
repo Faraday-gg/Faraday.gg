@@ -21,6 +21,7 @@ final class FaradayViewController: CAPBridgeViewController {
         super.capacitorDidLoad()
         bridge?.registerPluginInstance(ValorarPlugin())
         bridge?.registerPluginInstance(ComprasPlugin())
+        bridge?.registerPluginInstance(AccesoApplePlugin())
         dialogos.capacitor = webView?.uiDelegate
         dialogos.pantalla = self
         webView?.uiDelegate = dialogos

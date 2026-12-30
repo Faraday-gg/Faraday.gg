@@ -1,6 +1,8 @@
 # Plus en el iPhone, con la compra de Apple
 
-Está hecho y **apagado**. Lo enciende una sola variable del servidor, `APPLE_IAP=1`. Mientras falte, la app no enseña nada de Plus y queda como hoy ([decisión 0152](decisiones/0152-aplicacion-de-iphone.md)). No hace falta ninguna clave secreta: el servidor comprueba las compras con el certificado raíz público de Apple, que va en el código.
+Está hecho y **no va en la primera versión de la app** (lo decidió Luis el 30-12-2026): Apple no admite funciones dormidas que se enciendan desde el servidor ([norma 2.5.19](https://developer.apple.com/app-store/review/guidelines/#software-requirements)). Para incluirlo hay que subir otra versión con la casilla «Incluir Plus» del flujo TestFlight (o `FARADAY_PLUS=1` al preparar la web).
+
+Con Plus dentro, lo enciende una variable del servidor, `APPLE_IAP=1`. Tiene que estar puesta cuando Apple revise esa versión. Mientras falte, la app no enseña nada de Plus y queda como hoy ([decisión 0152](decisiones/0152-aplicacion-de-iphone.md)). No hace falta ninguna clave secreta: el servidor comprueba las compras con el certificado raíz público de Apple, que va en el código.
 
 ## Qué hay
 
@@ -31,7 +33,7 @@ Quien paga en la web tiene Plus también en la app, y allí lee que se gestiona 
    Son los precios de la [decisión 0139](decisiones/0139-plus-mensual-y-anual.md). En cada una: texto en español de España («Faraday Plus anual» o «Faraday Plus mensual»; descripción «Juega sin esperas y con duelos sin tope.»), **«En familia» desactivado** (el servidor rechaza las compras heredadas), sin prueba gratis ni oferta de entrada (la app no las anuncia), y la captura de la página de Plus para la revisión.
 5. **La app › Información de la app › Notificaciones del servidor de App Store:** versión 2, y la misma dirección en producción y en pruebas: `https://faraday-gg-two.vercel.app/api/apple` (la dirección a la que llama la app; si cambia, cambia también aquí).
 6. **Supabase (hecho el 30-12-2026):** aplicar la migración `supabase/migrations/20261231100000_compras_de_apple.sql`. **Antes** de encender: sin la tabla, Apple cobra y el servidor no puede apuntar la compra (la app la vuelve a traer en cada arranque hasta que se pueda).
-7. **Textos legales:** cambiar las líneas de [Textos legales antes de encender](#textos-legales-antes-de-encender) y publicarlas a la vez que el interruptor. Antes no: mientras está apagado, lo que dicen es verdad.
+7. **Textos legales:** cambiar las líneas de [Textos legales antes de encender](#textos-legales-antes-de-encender) y publicarlas a la vez que el interruptor. Antes no: mientras está apagado, lo que dicen es verdad. Si se pide incluir Plus y todavía dicen que la app no incluye compras, la preparación se para (el simulador, con `--plus`, sí deja probarlo).
 8. **Vercel, en Production:** las variables de abajo, y volver a desplegar.
 9. **Probar** con una cuenta de pruebas de Apple (Usuarios y acceso › Sandbox): comprar, cerrar y abrir, restaurar tras reinstalar, cancelar desde «Gestionar la suscripción», entrar con otra cuenta de Faraday en el mismo iPhone (debe decir que la compra es de otra cuenta) y pedir una devolución.
 10. **Enviar a revisión:** la primera vez las dos suscripciones se envían junto con una versión de la app (en la página de la versión, «Compras dentro de la app y suscripciones»). El interruptor tiene que estar **encendido** antes de enviarla: Apple no admite funciones escondidas (norma 2.3.1) y quien revisa compra en el entorno de pruebas contra el servidor de producción. En las notas, decir que está en el menú, «Faraday Plus», y dar la cuenta de revisión (`REVIEW_*`). En la ficha hacen falta el enlace a las condiciones de uso y a la política de privacidad, y declarar «Compras» en la privacidad de la app.
@@ -48,12 +50,11 @@ En la app no se nombra Stripe ni se dice cómo pagar en la web. `scripts/ios/tex
 | --- | --- | --- |
 | 33 (web) | «No incluye el Salón, las apuestas, la voz, los anuncios ni la suscripción Plus.» | «No incluye el Salón, las apuestas, la voz ni los anuncios. La suscripción Plus se puede contratar también en ella, con la compra de Apple.» |
 | 34 (app) | «La aplicación para iPhone es gratuita y, si entras con tu cuenta, sigues la misma partida que en la web.» | «La aplicación para iPhone se descarga y se juega gratis. Incluye una suscripción opcional, Faraday Plus. Si entras con tu cuenta, sigues la misma partida que en la web.» |
-| 40 | «, y para suscribirte,» solo se lee en la web | Quitar `data-solo-web` de ese trozo |
 | 69 (app) | «7. Precio» | «7. Suscripción Plus» |
 | 70 (app) | «La aplicación es gratuita y no incluye compras.» | «Jugar es gratis. Faraday Plus es una suscripción opcional, mensual o anual, que quita las esperas y el tope diario de duelos. Antes de pagar verás el precio y cada cuánto se cobra. El pago lo cobra Apple en tu cuenta de Apple al confirmar la compra. Se renueva sola por el mismo periodo, salvo que la canceles al menos 24 horas antes de que acabe, en los ajustes de tu iPhone (tu nombre › Suscripciones). Si la cancelas, conservas Plus hasta el final del periodo pagado. Las devoluciones las tramita Apple en reportaproblem.apple.com. Borrar tu cuenta de Faraday no cancela la suscripción: cancélala antes en tu iPhone.» |
-| 72 (web) | «Si borras tu cuenta, se cancela en ese momento. Plus no se vende en la aplicación para iPhone.» | «Si borras tu cuenta, se cancela en ese momento. Si contrataste Plus en la aplicación para iPhone, lo cobra Apple: se cancela en los ajustes del iPhone, y borrar tu cuenta no la cancela.» |
+| 73 (web) | «Si borras tu cuenta, se cancela en ese momento. Plus no se vende en la aplicación para iPhone.» | «Si borras tu cuenta, se cancela en ese momento. Si contrataste Plus en la aplicación para iPhone, lo cobra Apple: se cancela en los ajustes del iPhone, y borrar tu cuenta no la cancela.» |
 
-La línea 65 («No se compran con dinero», sobre faradios y objetos) sigue valiendo: no se venden sueltos, y la pista Plus da premios fijos que se ven antes de pagar ([decisión 0163](decisiones/0163-premios-de-plus-a-la-vista.md)).
+La línea 65 («No se compran con dinero», sobre faradios y objetos) sigue valiendo: la pista Plus da piezas y puntos del pase, no faradios, y son premios fijos que se ven antes de pagar ([decisión 0163](decisiones/0163-premios-de-plus-a-la-vista.md)).
 
 **`privacidad.html`**
 
@@ -94,4 +95,4 @@ Para apagarlo, quitar `APPLE_IAP` y volver a desplegar: la app deja de enseñar 
 - A la fecha de fin se le suman 24 horas mientras la suscripción se renueva sola, para que no se corte mientras llega el aviso de la renovación.
 - No se consulta a Apple si un certificado ha sido revocado, ni se le pregunta por el estado de una compra: basta con lo que firma.
 - La página de la app anuncia solo «Sin esperas» y «Duelos sin tope». La pista Plus del pase no se menciona. Ya no reparte cofres al azar, sino premios fijos ([decisión 0163](decisiones/0163-premios-de-plus-a-la-vista.md)), así que la norma 3.1.1 de Apple sobre probabilidades no le afecta.
-- En la web, quien tiene Plus de Apple todavía no lee que se gestiona en el iPhone.
+- En la web, quien tiene Plus de Apple lee que se gestiona en el iPhone y que las devoluciones se piden a Apple ([decisión 0164](decisiones/0164-desistimiento-y-titular.md)).

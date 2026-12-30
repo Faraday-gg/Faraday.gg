@@ -2,8 +2,7 @@
 // vestirlo. Se montan sobre el mismo esqueleto que el avatar normal (avatar3d.js, buildModel) y devuelven las mismas
 // partes, así que valen todos los gestos, los bailes, la escalada y la vista en primera persona. El estilo es el del
 // avatar: cabeza de cubo redondeado, contorno de tinta, sombreado por tonos y detalles pintados en un lienzo.
-// Son dibujos propios, hechos con formas básicas: no hay modelos, imágenes ni trazados copiados de nadie. Los personajes
-// sí son de terceros (ver los riesgos en la decisión 0112).
+// Son personajes propios, inventados para este juego (decisión 0165) y hechos con formas básicas.
 // createSkins recibe de avatar3d.js sus utilidades de dibujo y devuelve {identificador: () => personaje}.
 // skinTools son las ayudas para montar un personaje; las usan también las skins de la ampliación (armario/skins.js).
 export function skinTools(kit){
@@ -94,210 +93,149 @@ export function skinTools(kit){
 }
 export function createSkins(kit){
   const {THREE,add,mat,flat,metal,shade,sphere,capsule,ring,limb,box,lathe,paint,drawHand,onHead,INK,PAPER,ELBOW}=kit;
-  const {cone,quiet,tall,puppet,paw,wrapTex,HEAD_W,HEAD_H,headTex,skull,furTex,eyeball,smile}=skinTools(kit),O=.03,PI=Math.PI;
+  const {rand,cone,quiet,puppet,wrapTex,HEAD_W,headTex,skull,eyeball,smile}=skinTools(kit),O=.03,PI=Math.PI;
+  const RECTO=[[0,-.4],[.31,-.4],[.36,-.36],[.37,-.2],[.37,.02],[.38,.17],[.35,.28],[.25,.36],[.12,.4],[0,.4]];
+  const botas=(P,m,suela,caña=m)=>P.feet.forEach(f=>{add(f,box(3),m,[0,.15,.02],[.18,.12,.265],[],O);add(f,box(4),suela,[0,.045,.02],[.19,.048,.28],[],O);add(f,capsule(.145,.08),caña,[0,.29,-.06],[],[],O)});
+  const brazos=(P,manga,mano,immersive,r=[.13,.115,.1])=>{for(const {arm,fore,hand,side} of P.arms){add(arm,limb(r[0],r[1],ELBOW),manga,[],[],[],O);add(fore,limb(r[1],r[2],.2),manga,[],[],[],O);drawHand(hand,side,mano,{immersive})}};
+  // Ojo de luz: parpadea como los demás.
+  const luz=(P,side,x,y,z,r,color,alto=1.35)=>{const eye=new THREE.Group(),inner=new THREE.Group();eye.position.set(side*x,y,z);eye.scale.set(1,1.55,1);eye.userData.x=side*x;eye.userData.y=y;inner.scale.y=1/1.55;eye.add(inner);P.head.add(eye);P.eyes.push(eye);quiet(add(inner,sphere(r,20,14),flat(color),[],[1,alto,.35]));quiet(add(inner,sphere(r*.3,12,8),flat('#ffffff'),[-r*.3,r*.5,r*.3],[1,1,.4]))};
+  // Hilo que tiembla de un punto a otro: rayos, trazas y filamentos.
+  const chispa=(padre,m,desde,hasta,{n=6,salto=.05,tubo=.012,semilla=5}={})=>{const azar=rand(semilla),a=new THREE.Vector3(...desde),b=new THREE.Vector3(...hasta),p=[];for(let i=0;i<=n;i++){const v=a.clone().lerp(b,i/n);if(i&&i<n)v.add(new THREE.Vector3(azar()-.5,azar()-.5,azar()-.5).multiplyScalar(salto*2));p.push(v)}return quiet(add(padre,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p,false,'catmullrom',.15),n*5,tubo,6),m))};
+  const trazo=(c,color,w,puntos)=>{c.strokeStyle=color;c.lineWidth=w;c.lineCap=c.lineJoin='round';c.beginPath();puntos.forEach(([x,y])=>c.lineTo(x,y));c.stroke()};
 
-  // ---------- Sulley: monstruo peludo turquesa con manchas moradas, cuernos, cola y garras.
-  function sulley(immersive){
-    const FUR='#2bb6c9',SPOT='#8d5fc7',P=puppet({gap:.2,shoulder:.44,handSize:1.25});
-    const fur=mat(FUR),claw=mat('#eef1f3'),horn=mat('#efe5cb');
-    const spotted=(seed,stretch=2)=>mat(null,furTex(FUR,{spot:SPOT,spots:8,size:[20,32],seed,stretch,ticks:36}));
-    const limbs=spotted(11),thigh=spotted(31),tailFur=spotted(17,2);
-    add(P.body,sphere(),fur,[0,.64,0],[.42,.21,.33],[],O);
-    P.legs.forEach((leg,i)=>{const side=i?1:-1;add(leg,tall(capsule(.2,.18)),thigh,[0,-.25,0],[1,1,.98],[],O);add(leg,cone(.06,.16),fur,[side*.19,-.2,-.02],[1,1,.7],[0,0,-side*2.3],.08)});
-    P.feet.forEach(shoe=>paw(shoe,fur,claw));
-    // Torso de barril: manchas por la espalda y los costados, la barriga limpia.
-    const back=u=>{const d=Math.abs(u-.25),turn=Math.min(d,1-d);return 1.05-turn*2.5};
-    P.torso=add(P.up,lathe([[0,-.4],[.34,-.4],[.42,-.36],[.46,-.2],[.47,0],[.45,.16],[.4,.28],[.28,.36],[.12,.4],[0,.4]]),mat(null,(()=>{
-      const texture=furTex(FUR,{spot:SPOT,spots:34,size:[7,13],where:back,seed:5,S:512,ticks:90,stretch:2.6});texture.offset.set(.75,0);return texture})()),[0,.94,0],[1.06,1,.86],[],O);
-    for(const {arm,fore,hand:group,side} of P.arms){
-      add(arm,tall(limb(.155,.135,ELBOW)),limbs,[],[],[],O);add(fore,tall(limb(.135,.115,.2)),limbs,[],[],[],O);
-      for(const [y,turn,size] of [[.1,1,1.15],[.02,1.45,1]])add(arm,cone(.06*size,.17*size),fur,[side*.11,y,0],[1,1,.7],[0,0,-side*turn],.08);
-      for(const [z,turn] of [[-.1,.75],[-.05,1.2]])add(fore,cone(.055,.16),fur,[0,-.02,z],[.7,1,1],[PI+turn,0,0],.08);
-      drawHand(group,side,fur,{immersive,claw});
-    }
-    // Cola gruesa que cae y se levanta en la punta; se balancea con retardo, como las coletas.
-    const root=new THREE.Group(),tail=new THREE.Group();root.position.set(0,.62,-.26);root.add(tail);P.body.add(root);P.sway.push(tail);
-    for(let i=0;i<8;i++){const t=i/7;add(tail,sphere(.155-t*.095,18,14),tailFur,[0,-.3*Math.sin(t*PI*.78),-.04-i*.095],[],[],.05)}
-    // Cabeza: manchas por la nuca y la coronilla.
-    skull(P.head,furTex(FUR,{spot:SPOT,spots:70,size:[6,10],where:(u,v)=>v>.8?.9:Math.abs(u-.75)<.2?1:Math.abs(u-.25)<.17?0:.35,seed:23,S:512,ticks:150,stretch:HEAD_W/HEAD_H}));
+  // ---------- Limaduro: herrero con un imán de herradura por cornamenta y barba de limaduras que se le pegan solas.
+  function limaduro(immersive){
+    const PIEL='#f2a93b',ROJO='#e5463f',HIERRO='#3a4256',P=puppet({gap:.19,shoulder:.43,handSize:1.25});
+    const piel=mat(PIEL),rojo=mat(ROJO),plata=mat('#e6ebf2'),hierro=mat(HIERRO),peto=mat('#28324f'),cobre=mat('#d98a4c');
+    add(P.body,sphere(),peto,[0,.64,0],[.38,.19,.31],[],O);P.legs.forEach(l=>add(l,capsule(.165,.2),peto,[0,-.26,0],[],[],O));botas(P,rojo,plata,rojo);
+    // Pechera de cuero con una U de imán cosida, y dos mitades: norte y sur.
+    P.torso=add(P.up,lathe(RECTO),mat(null,wrapTex((c,{S,H,F,B,Y})=>{
+      c.fillStyle=PIEL;c.fillRect(0,0,S,H);c.fillStyle='#28324f';c.fillRect(F(-.62),Y(.72),F(.62)-F(-.62),H);c.fillRect(0,Y(.3),S,H);
+      for(const s of [-1,1]){trazo(c,'#28324f',13,[[F(s*.5),Y(.74)],[F(s*.56),Y(1)]]);trazo(c,'#28324f',13,[[B(s*.4),Y(.3)],[B(-s*.3),Y(1)]]);c.fillStyle='#ffc93c';c.beginPath();c.arc(F(s*.5),Y(.7),6,0,7);c.fill()}
+      c.lineWidth=15;c.lineCap='butt';c.strokeStyle=ROJO;c.beginPath();c.moveTo(F(-.19),Y(.6));c.lineTo(F(-.19),Y(.45));c.arc(F(0),Y(.45),F(.19)-F(0),PI,0,true);c.lineTo(F(.19),Y(.6));c.stroke();
+      c.strokeStyle='#e6ebf2';for(const s of [-1,1]){c.beginPath();c.moveTo(F(s*.19),Y(.6));c.lineTo(F(s*.19),Y(.67));c.stroke()}
+    })),[0,.94,0],[1.08,1,.86],[],O);
+    brazos(P,piel,hierro,immersive,[.15,.135,.12]);for(const {fore} of P.arms)add(fore,ring(.125,.035),cobre,[0,-.12,0],[],[PI/2,0,0],O);
+    skull(P.head,headTex(c=>{c.fillStyle=PIEL;c.fillRect(-2,-1,7,2);c.fillStyle=shade(PIEL,1.22);c.beginPath();c.ellipse(0,-.12,.36,.2,0,0,7);c.fill()}));
+    // Cornamenta: una herradura con las puntas de acero hacia arriba y una chispa entre los polos.
+    const iman=new THREE.Group();iman.position.set(0,.55,-.05);iman.scale.setScalar(.68);iman.rotation.x=-.08;P.head.add(iman);
+    add(iman,new THREE.TorusGeometry(.36,.115,14,30,PI),rojo,[0,.3,0],[1,.82,1],[0,0,PI],.05);
+    for(const side of [-1,1]){add(iman,new THREE.CylinderGeometry(.115,.115,.16,20),rojo,[side*.36,.37,0],[],[],.05);add(iman,new THREE.CylinderGeometry(.118,.118,.15,20),plata,[side*.36,.52,0],[],[],.05)}
+    chispa(iman,flat('#ffd84a'),[-.25,.54,0],[.25,.54,0],{n:7,salto:.05,tubo:.018,semilla:9});
+    const azar=rand(77);
+    // Limaduras: púas finas en la barba, en las cejas y alrededor de los polos.
+    for(let i=0;i<54;i++){const a=(azar()-.5)*2.5,v=azar(),x=Math.sin(a)*.5,y=-.3-v*.24,[px,py,pz]=onHead(x,Math.max(-.54,y),1);add(P.head,cone(.022,.13+azar()*.1,5),hierro,[px,py-.02,pz],[],[1.75+v*.9+azar()*.3,0,-x*1.7+(azar()-.5)*.5])}
     for(const side of [-1,1]){
-      const base=new THREE.Group();base.position.set(side*.4,.5,-.02);base.rotation.z=-side*.55;P.head.add(base);
-      add(base,new THREE.CylinderGeometry(.1,.145,.17,16),horn,[0,.06,0],[],[],.06);add(base,cone(.103,.22,16),horn,[side*-.04,.23,0],[],[0,0,side*.42],.06);
-      eyeball(P,side,{x:.2,y:.02,r:.1,tall:1.2,iris:'#6fb9ea'});
-      quiet(add(P.head,capsule(.03,.14),flat('#156a82'),onHead(side*.2,.21,1.03),[1,1,.6],[0,0,PI/2-side*.2]));
-      for(let i=0;i<3;i++)add(P.head,cone(.06,.17-i*.02),fur,[side*.62,-.2-i*.12,.04-i*.02],[1,1,.7],[0,0,-side*(1.9+i*.25)],.08);
+      eyeball(P,side,{x:.21,y:.03,r:.1,tall:1.15,iris:'#2f7bd9'});
+      for(let i=0;i<6;i++)quiet(add(P.head,cone(.02,.12,5),hierro,onHead(side*(.1+i*.045),.225+i*(5-i)*.006,1.03),[],[.6,0,side*(-1.1+i*.1)]));
+      for(let i=0;i<9;i++){const a=azar()*PI*2,r=.13+azar()*.05;quiet(add(iman,cone(.014,.075,5),hierro,[side*.36+Math.cos(a)*r,.6+azar()*.05,Math.sin(a)*r],[],[Math.sin(a)*.8,0,-Math.cos(a)*.8]))}
     }
-    for(const [x,turn] of [[-.1,.35],[0,0],[.1,-.35]])add(P.head,cone(.055,.16),fur,[x,.6-Math.abs(x)*.25,.14],[1,1,.7],[.35,0,turn],.08);
-    add(P.head,sphere(),mat('#1e5a78'),onHead(0,-.115,1),[.105,.068,.06],[],.05);
-    quiet(add(P.head,sphere(.02),flat('#9fd3e6'),onHead(-.035,-.09,1.09),[1.4,.8,.5]));
-    smile(P,-.2,.2,PI*.72,.02);
+    add(P.head,sphere(),mat(shade(PIEL,.82)),onHead(0,-.09,1.02),[.1,.075,.08],[],.05);smile(P,-.12,.2,PI*.5,.02);
     return P.done();
   }
 
-  // ---------- Stitch: criatura azul de orejas enormes con muesca, barriga y contorno de ojos claros, y nariz grande.
-  function stitch(immersive){
-    const BLUE='#4a8be0',LIGHT='#a9d6f6',DARK='#27408f',NOSE='#1c2b68',PINK='#dd8fc4',P=puppet({gap:.19,shoulder:.42,handSize:1.3});
-    const blue=mat(BLUE),claw=mat(DARK);
-    add(P.body,sphere(),blue,[0,.64,0],[.4,.2,.33],[],O);
-    add(P.body,sphere(.085),blue,[0,.6,-.33],[],[],.06);
-    P.legs.forEach(leg=>add(leg,capsule(.17,.18),blue,[0,-.25,0],[1,1,.98],[],O));
-    P.feet.forEach(shoe=>paw(shoe,blue,claw,.18,.07));
-    // Torso de pera: barriga clara delante y una marca oscura en la espalda.
-    P.torso=add(P.up,lathe([[0,-.4],[.33,-.4],[.42,-.34],[.45,-.18],[.43,.02],[.37,.2],[.28,.32],[.14,.39],[0,.4]]),mat(null,wrapTex((c,{S,H,F,B,Y})=>{
-      c.fillStyle=BLUE;c.fillRect(0,0,S,H);
-      c.fillStyle=LIGHT;c.beginPath();c.ellipse(F(0),Y(.4),66,74,0,0,7);c.fill();
-      c.fillStyle=DARK;c.beginPath();c.ellipse(B(0),Y(.66),46,30,0,0,7);c.fill();c.beginPath();c.ellipse(B(0),Y(.36),28,20,0,0,7);c.fill();
-    })),[0,.94,0],[1.05,1,.9],[],O);
-    for(const {arm,fore,hand:group,side} of P.arms){add(arm,limb(.13,.115,ELBOW),blue,[],[],[],O);add(fore,limb(.115,.1,.2),blue,[],[],[],O);drawHand(group,side,blue,{immersive,claw})}
-    // Cabeza: antifaz claro alrededor de los ojos, barbilla clara y una marca oscura en la nuca.
-    skull(P.head,headTex(c=>{
-      c.fillStyle=BLUE;c.fillRect(-2,-1,7,2);
-      c.fillStyle=LIGHT;c.beginPath();c.ellipse(0,-.5,.47,.36,0,0,7);c.fill();
-      for(const side of [-1,1]){c.beginPath();c.ellipse(side*.26,.05,.24,.19,side*.5,0,7);c.fill()}
-      c.fillStyle=DARK;c.beginPath();c.moveTo(HEAD_W/2,.5);c.bezierCurveTo(HEAD_W/2+.5,.3,HEAD_W/2+.28,-.1,HEAD_W/2,-.28);c.bezierCurveTo(HEAD_W/2-.28,-.1,HEAD_W/2-.5,.3,HEAD_W/2,.5);c.fill();
-    }));
-    // Orejas: una hoja larga con una muesca en el borde de abajo y el interior rosa. Cuelgan y se balancean con retardo.
-    const leaf=new THREE.Shape();leaf.moveTo(-.1,0);leaf.bezierCurveTo(-.26,.25,-.2,.62,.02,.82);leaf.bezierCurveTo(.12,.7,.2,.5,.2,.38);leaf.lineTo(.12,.34);leaf.lineTo(.19,.27);leaf.bezierCurveTo(.18,.14,.14,.05,.1,0);leaf.closePath();
-    for(const side of [-1,1]){
-      const ear=new THREE.Group(),hold=new THREE.Group();ear.position.set(side*.52,.16,-.06);hold.rotation.set(0,side*-.22,-side*.85);hold.scale.set(side*.88,.88,.88);ear.add(hold);P.head.add(ear);P.sway.push(ear);
-      const outer=new THREE.ExtrudeGeometry(leaf,{depth:.05,bevelEnabled:true,bevelThickness:.015,bevelSize:.015,bevelSegments:2,curveSegments:12});outer.computeBoundingBox();
-      const mid=outer.boundingBox.getCenter(new THREE.Vector3());outer.translate(-mid.x,-mid.y,-mid.z);
-      add(hold,outer,blue,[mid.x,mid.y,0],[],[],.07);
-      const inside=new THREE.ShapeGeometry(leaf,12);inside.translate(-mid.x,-mid.y,0);
-      quiet(add(hold,inside,mat(PINK),[mid.x+.01,mid.y-.02,.044],[.66,.7,1]));
-      // Ojos negros, grandes y rasgados hacia fuera.
-      const eye=new THREE.Group(),inner=new THREE.Group(),slant=new THREE.Group(),[px,py,pz]=onHead(side*.26,.05,1.004);
-      eye.position.set(px,py,pz);eye.scale.set(1,1.55,1);eye.userData.x=px;eye.userData.y=py;inner.scale.y=1/1.55;slant.rotation.z=side*.55;inner.add(slant);eye.add(inner);P.head.add(eye);P.eyes.push(eye);
-      quiet(add(slant,sphere(.12),flat(INK),[],[1.3,1,.3]));
-      quiet(add(slant,sphere(.03),flat(PAPER),[side*-.05,.04,.035],[1.2,1,.3]));quiet(add(slant,sphere(.014),flat(PAPER),[side*.03,-.04,.035],[1,1,.3]));
+  // ---------- Lucerna: luciérnaga nocturna. El farol va detrás y las alas dejan pasar la luz.
+  function lucerna(immersive){
+    const NOCHE='#33295c',LUZ='#ffd84a',CORAL='#ff7f5c',P=puppet({gap:.17,shoulder:.39,handSize:1.1});
+    const noche=mat(NOCHE),coral=mat(CORAL),brillo=flat(LUZ),crema=mat('#fff0c2');
+    add(P.body,sphere(),noche,[0,.64,0],[.33,.17,.27],[],O);P.legs.forEach(l=>add(l,capsule(.125,.26),noche,[0,-.26,0],[],[],O));botas(P,coral,crema,coral);
+    // Farol: tres anillos encendidos que cuelgan de la espalda.
+    const cola=new THREE.Group(),farol=new THREE.Group();cola.position.set(0,.78,-.24);farol.rotation.x=.5;cola.add(farol);P.body.add(cola);P.sway.push(cola);
+    for(const [z,r,color] of [[0,.2,NOCHE],[-.17,.27,LUZ],[-.36,.24,'#ffe98a'],[-.52,.15,LUZ]])add(farol,sphere(r,22,16),color===NOCHE?noche:flat(color),[0,0,z],[1,.95,.8],[],.045);
+    P.torso=add(P.up,lathe([[0,-.4],[.27,-.4],[.31,-.36],[.3,-.2],[.31,0],[.35,.16],[.33,.27],[.24,.36],[.12,.4],[0,.4]]),mat(null,wrapTex((c,{S,H,F,B,Y})=>{
+      c.fillStyle=NOCHE;c.fillRect(0,0,S,H);for(const [v,w] of [[.14,62],[.3,68],[.46,62]]){c.fillStyle=v===.3?'#ffe98a':LUZ;c.beginPath();c.roundRect(F(0)-w,Y(v)-10,w*2,20,10);c.fill()}
+      for(const [s,v] of [[-.7,.7],[.74,.62],[-.9,.36],[.92,.3]]){c.fillStyle=shade(NOCHE,1.7);c.beginPath();c.arc(F(s),Y(v),6,0,7);c.fill()}
+    })),[0,.94,0],[1.04,1,.86],[],O);
+    // Bufanda de aviadora.
+    add(P.up,ring(.24,.085),coral,[0,1.27,-.02],[1.15,1,1],[PI/2+.12,0,0],O);
+    const punta=new THREE.Group();punta.position.set(.22,1.24,-.2);P.up.add(punta);P.sway.push(punta);add(punta,box(4),coral,[.08,-.17,-.05],[.09,.2,.03],[.25,0,.35],O);
+    brazos(P,noche,coral,immersive,[.115,.1,.09]);
+    // Alas de cristal con sus nervios de luz.
+    const hoja=new THREE.Shape();hoja.moveTo(0,0);hoja.bezierCurveTo(.12,.34,.5,.62,.86,.46);hoja.bezierCurveTo(.98,.2,.6,-.12,0,0);
+    for(const side of [-1,1])for(const [k,giro] of [[1,.28],[.68,-.42]]){
+      const ala=new THREE.Group(),pala=new THREE.Group();ala.position.set(side*.1,1.12,-.3);pala.scale.set(side*k,k,1);pala.rotation.set(0,side*.35,side*giro);ala.add(pala);P.up.add(ala);P.sway.push(ala);
+      quiet(add(pala,new THREE.ShapeGeometry(hoja,16),new THREE.MeshBasicMaterial({color:'#bfeaff',transparent:true,opacity:.6,side:THREE.DoubleSide})));
+      const borde=hoja.getPoints(18).map(p=>new THREE.Vector3(p.x,p.y,0));quiet(add(pala,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(borde,true),50,.013,6),flat(INK)));
+      for(const [x,y] of [[.72,.42],[.72,.2],[.4,.36]])chispa(pala,flat('#fff3b0'),[.04,.03,.006],[x,y,.006],{n:4,salto:.018,tubo:.008,semilla:Math.round(x*90+y*40)});
     }
-    for(const [x,turn,size] of [[-.07,.4,.9],[0,0,1.15],[.07,-.4,.9]])add(P.head,cone(.045*size,.15*size),mat(shade(BLUE,.86)),[x,.61-Math.abs(x)*.3,.06],[1,1,.7],[.2,0,turn],.08);
-    add(P.head,sphere(),mat(NOSE),onHead(0,-.1,1),[.155,.105,.09],[],.05);
-    quiet(add(P.head,sphere(.026),flat('#8fa6e8'),onHead(-.05,-.06,1.13),[1.5,.8,.5]));
-    smile(P,-.13,.26,PI*.62);
+    skull(P.head,headTex(c=>{c.fillStyle=NOCHE;c.fillRect(-2,-1,7,2);c.fillStyle='#ffe3b8';c.beginPath();c.moveTo(0,.2);c.bezierCurveTo(.2,.44,.56,.34,.54,0);c.bezierCurveTo(.52,-.34,.26,-.5,0,-.5);c.bezierCurveTo(-.26,-.5,-.52,-.34,-.54,0);c.bezierCurveTo(-.56,.34,-.2,.44,0,.2);c.fill();c.lineWidth=.022;c.strokeStyle=INK;c.stroke();
+      for(const [x,y,r] of [[1.2,.3,.05],[1.6,-.1,.04],[2.1,.35,.06],[2.5,0,.045],[2.9,.3,.05]]){c.fillStyle=LUZ;c.beginPath();c.arc(x,y,r,0,7);c.fill()}}));
+    for(const side of [-1,1]){
+      eyeball(P,side,{x:.22,y:.01,r:.115,tall:1.3,iris:'#7a4fe0'});
+      for(const [dx,dy,rz] of [[.09,.14,.7],[.125,.09,1.1]])quiet(add(P.head,capsule(.011,.05),flat(INK),onHead(side*(.22+dx),.01+dy,1.02),[1,1,.6],[0,0,-side*rz]));
+      quiet(add(P.head,sphere(.06,14,10),flat('#ff9f8a'),onHead(side*.38,-.17,1.005),[1.2,.75,.16],[0,side*.4,0]));
+      // Antenas con una bombilla en la punta.
+      const antena=new THREE.Group();antena.position.set(side*.2,.54,.08);P.head.add(antena);P.sway.push(antena);
+      add(antena,new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0,0,0],[side*.05,.2,.02],[side*.2,.36,.06]].map(p=>new THREE.Vector3(...p))),14,.022,8),noche,[],[],[],.3);
+      add(antena,sphere(.075,18,14),brillo,[side*.22,.4,.07],[],[],.14);
+    }
+    smile(P,-.12,.2,PI*.55,.019);return P.done();
+  }
+
+  // ---------- Osciloco: un osciloscopio con piernas. La cara es la pantalla y la sonrisa, la señal.
+  function osciloco(immersive){
+    const CAJA='#e9dfc6',GRIS='#5b6472',NARANJA='#ff8430',VERDE='#7dffb0',P=puppet({gap:.19,shoulder:.44,handSize:1.2});
+    const caja=mat(CAJA),gris=mat(GRIS),naranja=mat(NARANJA),verde=flat(VERDE),negro=mat('#2b303b');
+    add(P.body,box(4),gris,[0,.63,0],[.33,.14,.25],[],O);P.legs.forEach(l=>{add(l,capsule(.1,.26),negro,[0,-.26,0],[],[],O);for(const y of [-.12,-.22,-.32])add(l,ring(.1,.035),gris,[0,y,0],[],[PI/2,0,0],O)});botas(P,naranja,caja,naranja);
+    // Armario de mandos: dos ruedas, tres luces y la rejilla del altavoz.
+    P.torso=add(P.up,box(5),mat(null,paint((c,S)=>{c.fillStyle=CAJA;c.fillRect(0,0,S,S)},64)),[0,.95,0],[.37,.36,.29],[],O);
+    for(const [x,y,r,color] of [[-.17,1.08,.075,naranja],[.03,1.08,.075,gris]]){add(P.up,new THREE.CylinderGeometry(r,r*1.1,.07,22),color,[x,y,.3],[],[PI/2,0,0],.08);quiet(add(P.up,new THREE.BoxGeometry(.014,r*.9,.01),flat(PAPER),[x+.012,y+.02,.34],[],[0,0,-.4]))}
+    ['#e5463f','#ffd84a',VERDE].forEach((color,i)=>add(P.up,sphere(.027,14,10),flat(color),[.2,1.14-i*.075,.29],[],[],.2));
+    for(let i=0;i<4;i++)quiet(add(P.up,new THREE.BoxGeometry(.4,.018,.012),flat(INK),[0,.9-i*.048,.292]));
+    brazos(P,negro,naranja,immersive,[.105,.095,.09]);for(const {arm,fore} of P.arms){add(arm,sphere(.15,18,14),caja,[0,.01,0],[],[],.05);for(const y of [-.14,-.22])add(arm,ring(.095,.032),gris,[0,y,0],[],[PI/2,0,0],O);add(fore,ring(.1,.036),naranja,[0,-.13,0],[],[PI/2,0,0],O)}
+    // Cola: el cable, con su enchufe.
+    const cable=new THREE.Group();cable.position.set(0,.68,-.24);P.body.add(cable);P.sway.push(cable);
+    add(cable,new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0,0,0],[.14,-.12,-.24],[.42,.0,-.34],[.5,.3,-.26]].map(p=>new THREE.Vector3(...p))),30,.034,10),negro,[],[],[],0);
+    const clavija=new THREE.Group();clavija.position.set(.5,.36,-.25);clavija.rotation.z=.12;cable.add(clavija);add(clavija,box(4),naranja,[],[.1,.09,.07],[],.05);for(const x of [-.04,.04])add(clavija,new THREE.CylinderGeometry(.017,.017,.12,10),mat('#e6ebf2'),[x,.13,0],[],[],.1);
+    // Cabeza: caja de baquelita con la pantalla hundida, cuadrícula y asa.
+    add(P.head,box(6),caja,[0,.03,-.04],[.7,.56,.55],[],.022);const placa=(w,h,r)=>{const s=new THREE.Shape();s.moveTo(-w+r,-h);s.lineTo(w-r,-h);s.quadraticCurveTo(w,-h,w,-h+r);s.lineTo(w,h-r);s.quadraticCurveTo(w,h,w-r,h);s.lineTo(-w+r,h);s.quadraticCurveTo(-w,h,-w,h-r);s.lineTo(-w,-h+r);s.quadraticCurveTo(-w,-h,-w+r,-h);return s};
+    quiet(add(P.head,new THREE.ExtrudeGeometry(placa(.55,.41,.16),{depth:.2,bevelSize:.015,bevelThickness:.015,bevelSegments:2,curveSegments:8}),negro,[0,.05,.325],[],[],.012));
+    const pantalla=paint((c,S)=>{const g=c.createRadialGradient(S/2,S/2,0,S/2,S/2,S*.7);g.addColorStop(0,'#17694c');g.addColorStop(1,'#07281f');c.fillStyle=g;c.fillRect(0,0,S,S);c.strokeStyle='#3fae7d66';c.lineWidth=2;for(let i=1;i<8;i++){c.beginPath();c.moveTo(i*S/8,0);c.lineTo(i*S/8,S);c.moveTo(0,i*S/8);c.lineTo(S,i*S/8);c.stroke()}},256);
+    const w=.5,h=.36,g=new THREE.ShapeGeometry(placa(w,h,.13),8),uv=g.attributes.uv,p=g.attributes.position;for(let i=0;i<p.count;i++)uv.setXY(i,(p.getX(i)+w)/(2*w),(p.getY(i)+h)/(2*h));
+    quiet(add(P.head,g,new THREE.MeshBasicMaterial({map:pantalla}),[0,.05,.542]));quiet(add(P.head,new THREE.PlaneGeometry(.07,.3),flat('#ffffff',.22),[-.37,.17,.548],[],[0,0,-.5]));
+    for(const side of [-1,1]){luz(P,side,.2,.14,.55,.075,VERDE);add(P.head,new THREE.CylinderGeometry(.075,.085,.09,20),naranja,[side*.73,-.02,-.02],[],[0,0,PI/2],.07)}
+    // La boca es la onda: sube en pico por el centro.
+    const señal=[[-.36,-.12],[-.2,-.12],[-.13,-.2],[-.05,-.02],[.05,-.27],[.12,-.07],[.19,-.12],[.36,-.12]].map(([x,y])=>new THREE.Vector3(x,y,0)),traza=new THREE.CurvePath();for(let i=1;i<señal.length;i++)traza.add(new THREE.LineCurve3(señal[i-1],señal[i]));
+    const boca=quiet(add(P.head,new THREE.TubeGeometry(traza,70,.015,6).translate(0,.13,0),verde,[0,-.13,.552]));boca.userData={y:-.13,rz:0,frown:PI};P.lips=boca;
+    add(P.head,ring(.2,.035,PI),gris,[0,.56,-.05],[1.2,.8,1],[],O);
+    const antena=new THREE.Group();antena.position.set(.42,.54,-.12);antena.rotation.z=-.3;P.head.add(antena);P.sway.push(antena);add(antena,new THREE.CylinderGeometry(.013,.02,.36,8),gris,[0,.18,0],[],[],.4);add(antena,sphere(.05,16,12),flat('#e5463f'),[0,.38,0],[],[],.16);
     return P.done();
   }
 
-  // ---------- Iron Man: armadura roja y dorada de metal pulido, con el reactor del pecho y los ojos encendidos.
-  function ironman(immersive){
-    const RED='#c2161f',GOLD='#f2b632',GLOW='#e4fbff',P=puppet({gap:.18,shoulder:.44});
-    const red=metal(RED),gold=metal('#f6f6f6','or'),glow=flat(GLOW),dark=mat('#2b2f3a'),seam=shade(RED,.5);
-    add(P.body,sphere(),red,[0,.64,0],[.34,.17,.27],[],O);
-    P.legs.forEach(leg=>{add(leg,capsule(.155,.2),gold,[0,-.24,0],[1,1,.95],[],O);add(leg,sphere(.12,18,14),red,[0,-.37,.07],[1,.85,.7],[],.05)});
-    P.feet.forEach(shoe=>{
-      add(shoe,box(),red,[0,.15,.02],[.18,.12,.27],[],O);add(shoe,box(),dark,[0,.05,.02],[.19,.052,.285],[],O);
-      add(shoe,capsule(.16,.1),red,[0,.33,-.06],[1,1,1.05],[],O);add(shoe,ring(.15,.032),gold,[0,.45,-.06],[1,1.05,1],[PI/2,0,0],O);
-      add(shoe,box(),gold,[0,.2,.17],[.13,.05,.1],[-.3,0,0],O);
-    });
-    P.torso=add(P.up,lathe([[0,-.4],[.29,-.4],[.34,-.37],[.35,-.22],[.37,-.02],[.42,.14],[.4,.27],[.28,.36],[.12,.4],[0,.4]]),metal(null,'cr',wrapTex((c,{S,H,F,B,Y})=>{
-      const line=(points,width=2.4,color=seam)=>{c.beginPath();points.forEach(([x,y])=>c.lineTo(x,y));c.lineWidth=width;c.lineJoin=c.lineCap='round';c.strokeStyle=color;c.stroke()};
-      const plate=(points,color)=>{c.beginPath();points.forEach(([x,y])=>c.lineTo(x,y));c.closePath();c.fillStyle=color;c.fill();c.lineWidth=2.6;c.lineJoin='round';c.strokeStyle=INK;c.stroke()};
-      c.fillStyle=RED;c.fillRect(0,0,S,H);
-      c.fillStyle=GOLD;c.fillRect(0,0,S,Y(.9));c.fillStyle=INK;c.fillRect(0,Y(.9)-1.3,S,2.6);
-      c.fillStyle=shade(RED,.62);c.fillRect(0,Y(.08),S,H);
-      // Placas doradas del abdomen (a los lados) y de la columna.
-      for(const s of [-1,1])plate([[F(s*.36),Y(.45)],[F(s*.98),Y(.52)],[F(s*.98),Y(.13)],[F(s*.46),Y(.11)],[F(s*.3),Y(.28)]],GOLD);
-      plate([[B(-.13),Y(.84)],[B(.13),Y(.84)],[B(.09),Y(.14)],[B(-.09),Y(.14)]],GOLD);
-      for(const v of [.68,.52,.36])line([[B(-.11),Y(v)],[B(.11),Y(v)]],2,INK);
-      for(const s of [-1,1])plate([[B(s*.3),Y(.74)],[B(s*.66),Y(.7)],[B(s*.6),Y(.5)],[B(s*.32),Y(.54)]],shade(RED,.78));
-      // Pectorales y abdominales.
-      line([[F(-.86),Y(.8)],[F(-.16),Y(.84)],[F(0),Y(.77)],[F(.16),Y(.84)],[F(.86),Y(.8)]]);
-      line([[F(-.86),Y(.53)],[F(-.22),Y(.47)],[F(0),Y(.51)],[F(.22),Y(.47)],[F(.86),Y(.53)]]);
-      for(const v of [.36,.23])line([[F(-.3),Y(v)],[F(.3),Y(v)]],2);
-      line([[F(0),Y(.45)],[F(0),Y(.1)]],2);
-      c.fillStyle=INK;c.beginPath();c.arc(F(0),Y(.655),25,0,7);c.fill();
-    })),[0,.94,0],[1.06,1,.8],[],O);
-    // Reactor: un disco encendido con su aro dorado, sobre el pecho.
-    quiet(add(P.torso,new THREE.CircleGeometry(.076,28),glow,[0,.215,.42],[1/1.06,1,1],[-.16,0,0]));
-    quiet(add(P.torso,ring(.082,.017),gold,[0,.215,.418],[1/1.06,1,1],[-.16,0,0]));
-    quiet(add(P.torso,new THREE.CircleGeometry(.034,20),flat('#ffffff'),[0,.215,.425],[1/1.06,1,1],[-.16,0,0]));
-    for(const {arm,fore,hand:group,side} of P.arms){
-      add(arm,limb(.118,.105,ELBOW),gold,[],[],[],O);add(arm,sphere(),red,[side*.02,.01,0],[.17,.15,.17],[],O);
-      add(fore,sphere(.118,18,14),red,[],[],[],.05);add(fore,limb(.13,.115,.2),red,[],[],[],O);add(fore,ring(.118,.022),gold,[0,-.17,0],[],[PI/2,0,0],O);
-      drawHand(group,side,red,{immersive});quiet(add(group,new THREE.CircleGeometry(.03,16),glow,[side*-.061,-.045,0],[],[0,-side*PI/2,0]));
-    }
-    // Casco: la careta dorada, las ranuras de los ojos y las juntas van pintadas; los ojos llevan encima una pieza de luz.
-    skull(P.head,null,metal(null,'cr',headTex(c=>{
-      const line=(points,width=.02)=>{c.beginPath();points.forEach(([x,y])=>c.lineTo(x,y));c.lineWidth=width;c.lineJoin=c.lineCap='round';c.strokeStyle=INK;c.stroke()};
-      c.fillStyle=RED;c.fillRect(-2,-1,7,2);
-      for(const dx of [0,-HEAD_W])line([[.42+dx,-.1],[1.2+dx,-.16],[2.01+dx,-.1],[2.82+dx,-.16],[3.6+dx,-.1]]);
-      line([[2.01,.9],[2.01,-.1]]);
-      c.beginPath();for(const [x,y] of [[-.41,.3],[-.13,.335],[0,.27],[.13,.335],[.41,.3],[.43,-.08],[.28,-.37],[.15,-.48],[-.15,-.48],[-.28,-.37],[-.43,-.08]])c.lineTo(x,y);c.closePath();
-      c.fillStyle=GOLD;c.fill();c.lineWidth=.03;c.lineJoin='round';c.strokeStyle=INK;c.stroke();
-      for(const s of [-1,1]){
-        c.beginPath();for(const [x,y] of [[.065,.045],[.31,.105],[.325,.025],[.075,-.04]])c.lineTo(s*x,y);c.closePath();c.fillStyle=GLOW;c.fill();c.lineWidth=.02;c.strokeStyle=INK;c.stroke();
-        line([[s*.43,-.08],[s*.3,-.06],[s*.23,-.22]],.016);line([[s*.14,-.31],[s*.21,-.42]],.016);line([[s*.13,.335],[s*.1,.46]],.016);
-      }
-      line([[-.14,-.31],[.14,-.31]],.024);
-    })));
-    const slit=new THREE.Shape();slit.moveTo(0,.04);slit.lineTo(.235,.095);slit.lineTo(.25,.02);slit.lineTo(.01,-.042);slit.closePath();
+  // ---------- Plasmarina: la reina de las lámparas de plasma. Dentro del cristal de la cabeza saltan rayos de verdad.
+  function plasmarina(immersive){
+    const NOCHE='#1b2149',ROSA='#ff8df0',CIAN='#9fe6ff',LILA='#a04bf0',R=.66,P=puppet({gap:.17,shoulder:.4,handSize:1.12});
+    const laca=metal('#3a4190'),oro=metal('#f6f6f6','or'),rosa=flat(ROSA),cian=flat(CIAN),blanco=flat('#ffffff');
+    add(P.body,sphere(),laca,[0,.64,0],[.33,.17,.27],[],O);P.legs.forEach(l=>{add(l,capsule(.135,.24),laca,[0,-.26,0],[],[],O);add(l,ring(.14,.024),oro,[0,-.3,0],[],[PI/2,0,0],O)});botas(P,laca,oro,laca);P.feet.forEach(f=>add(f,ring(.145,.03),oro,[0,.38,-.06],[],[PI/2,0,0],O));
+    P.torso=add(P.up,lathe([[0,-.4],[.26,-.4],[.3,-.36],[.27,-.2],[.27,-.05],[.33,.12],[.35,.24],[.25,.35],[.12,.4],[0,.4]]),metal(null,'cr',wrapTex((c,{S,H,F,B,Y})=>{
+      c.fillStyle='#3a4190';c.fillRect(0,0,S,H);
+      // Una descarga dorada baja del corazón a la cintura y da la vuelta.
+      for(const at of [F,B])for(const s of [-1,1]){trazo(c,'#ffce54',4,[[at(0),Y(.62)],[at(s*.22),Y(.52)],[at(s*.16),Y(.42)],[at(s*.42),Y(.33)],[at(s*.34),Y(.2)],[at(s*.62),Y(.08)]]);trazo(c,'#ffce54',2.4,[[at(s*.16),Y(.42)],[at(s*.02),Y(.3)],[at(s*.1),Y(.14)]]);trazo(c,'#ffce54',2.4,[[at(s*.42),Y(.33)],[at(s*.72),Y(.4)],[at(s*.9),Y(.3)]])}
+      c.fillStyle='#ffce54';c.fillRect(0,Y(.08),S,H);
+    })),[0,.94,0],[1.06,1,.84],[],O);
+    add(P.up,sphere(.075,20,14),rosa,[0,1.1,.28],[1,1,.5],[],.16);add(P.up,ring(.092,.02),oro,[0,1.1,.285]);
+    // Peana de la lámpara: hace de cuello y de gola.
+    add(P.up,lathe([[0,-.09],[.34,-.09],[.37,-.05],[.3,.02],[.24,.07],[.22,.1],[0,.1]]),oro,[0,1.32,0],[1.05,1,.95],[],O);
+    brazos(P,laca,mat('#c9a4ff'),immersive,[.115,.1,.09]);for(const {arm,fore} of P.arms){add(arm,sphere(.155,20,14),oro,[0,.02,0],[1,.8,1],[],.05);add(fore,ring(.105,.028),oro,[0,-.13,0],[],[PI/2,0,0],O)}
+    // Cristal: fondo oscuro por dentro, brillo por fuera y, en medio, el núcleo con sus rayos.
+    const fondo=paint((c,S)=>{const g=c.createLinearGradient(0,0,0,S);g.addColorStop(0,'#5a24a8');g.addColorStop(.55,'#2a1260');g.addColorStop(1,'#7a2bb0');c.fillStyle=g;c.fillRect(0,0,S,S)},128);
+    quiet(add(P.head,sphere(R,36,26),new THREE.MeshBasicMaterial({map:fondo,side:THREE.BackSide}),[],[],[],0));
+    const borde=quiet(add(P.head,sphere(R,36,26),new THREE.MeshBasicMaterial({color:INK,side:THREE.BackSide}),[],[1.03,1.03,1.03]));borde.renderOrder=-1;
+    quiet(add(P.head,sphere(.15,20,14),flat('#ffd6fb'),[0,.26,-.2]));quiet(add(P.head,sphere(.2,20,14),flat(ROSA,.35),[0,.26,-.2]));
+    const azar=rand(41);
+    for(let i=0;i<15;i++){const a=i*2.4,y=1-2*(i+.5)/15,l=Math.sqrt(1-y*y),fin=[Math.cos(a)*l*R*.95,y*R*.95,Math.sin(a)*l*R*.95];if(fin[2]>-.3&&fin[1]<.3)continue;chispa(P.head,i%3?rosa:cian,[0,.26,-.2],fin,{n:7,salto:.055,tubo:.013,semilla:101+i*13});quiet(add(P.head,sphere(.035,12,8),i%3?rosa:cian,fin))}
+    quiet(add(P.head,sphere(R*1.005,36,26),new THREE.MeshBasicMaterial({color:LILA,transparent:true,opacity:.16,depthWrite:false})));
+    const reflejo=quiet(add(P.head,capsule(.05,.2),flat('#ffffff',.75),[-.36,.36,.44],[1,1,.3],[-.5,-.6,-.75]));reflejo.renderOrder=3;quiet(add(P.head,sphere(.04,12,8),flat('#ffffff',.75),[-.49,.16,.44],[1,1,.4]));
     for(const side of [-1,1]){
-      const hold=new THREE.Group(),[x,y,z]=onHead(side*.068,.004,1.012);hold.position.set(x,y,z);hold.rotation.y=side*.24;hold.scale.x=side;P.head.add(hold);
-      quiet(add(hold,new THREE.ShapeGeometry(slit),new THREE.MeshBasicMaterial({color:GLOW,side:THREE.DoubleSide})));
-      add(P.head,new THREE.CylinderGeometry(.11,.11,.05,22),red,[side*.635,-.03,-.02],[],[0,0,PI/2],.06);add(P.head,new THREE.CylinderGeometry(.058,.058,.064,18),gold,[side*.635,-.03,-.02],[],[0,0,PI/2]);
+      luz(P,side,.21,.02,.615,.085,CIAN,1.4);quiet(add(P.head,capsule(.015,.12),blanco,[side*.22,.2,.61],[1,1,.5],[0,0,PI/2+side*.2]));
+      for(const [dx,dy,rz] of [[.085,.1,.7],[.11,.05,1.15]])quiet(add(P.head,capsule(.01,.045),blanco,[side*(.21+dx),.03+dy,.585],[1,1,.5],[0,0,-side*rz]));
     }
+    const labios=quiet(add(P.head,ring(.1,.018,PI*.8),blanco,[0,-.2,.63],[],[.2,0,PI*1.1]));labios.userData={y:-.2,rz:labios.rotation.z,frown:.3};P.lips=labios;
+    // Corona de rayos.
+    for(let i=0;i<7;i++){const a=-1.05+i*.35,k=i%2?.2:.32;add(P.head,cone(.05,k,4),oro,[Math.sin(a)*R*1.02,Math.cos(a)*R*1.02+k*.3*Math.cos(a),-.06],[1,1,.6],[0,0,-a],.08)}
+    add(P.head,new THREE.TorusGeometry(R*1.01,.035,10,40,2.3),oro,[0,0,-.06],[],[0,0,PI/2-1.15],.02);
     return P.done();
   }
-
-  // ---------- Spider-Man: traje rojo y azul con la telaraña, la araña del pecho y los ojos blancos de la máscara.
-  function spiderman(immersive){
-    const RED='#d8212c',BLUE='#2557c9',P=puppet({gap:.17,shoulder:.4});
-    const red=mat(RED),blue=mat(BLUE);
-    // Telaraña sobre una zona: hilos rectos y, entre ellos, tramos que cuelgan.
-    const net=(c,x0,y0,x1,y1,step,row,width)=>{
-      c.lineWidth=width;c.lineCap='round';c.strokeStyle=INK;c.beginPath();
-      for(let x=x0;x<=x1+.001;x+=step){c.moveTo(x,y0);c.lineTo(x,y1)}
-      for(let y=y0+row;y<y1+row;y+=row)for(let x=x0;x<x1-.001;x+=step){c.moveTo(x,y-row*.3);c.quadraticCurveTo(x+step/2,y+row*.12,x+step,y-row*.3)}
-      c.stroke();
-    };
-    const web=()=>mat(null,paint((c,S)=>{c.fillStyle=RED;c.fillRect(0,0,S,S);net(c,0,0,S,S,S/6,S/4,S/44)},128));
-    // Araña: cuerpo en dos piezas y cuatro patas a cada lado, las de arriba hacia arriba y las de abajo hacia abajo.
-    const spider=(c,x,y,k,fat=1)=>{
-      c.save();c.translate(x,y);c.scale(k,k);c.fillStyle=c.strokeStyle=INK;c.lineWidth=.085;c.lineJoin='miter';c.lineCap='round';
-      c.beginPath();c.ellipse(0,.3,.17*fat,.33,0,0,7);c.fill();c.beginPath();c.arc(0,-.13,.14*fat,0,7);c.fill();
-      for(const s of [-1,1])for(const leg of [[[.1,-.16],[.5,-.38],[.58,-.8]],[[.1,-.08],[.64,-.12],[.82,-.52]],[[.1,.04],[.64,.2],[.82,.66]],[[.08,.14],[.42,.46],[.5,.98]]]){c.beginPath();for(const [px,py] of leg)c.lineTo(s*px,py);c.stroke()}
-      c.restore();
-    };
-    add(P.body,sphere(),blue,[0,.64,0],[.33,.16,.26],[],O);
-    P.legs.forEach(leg=>add(leg,capsule(.13,.3),blue,[0,-.28,0],[1,1,.95],[],O));
-    const boots=web(),soles=mat(shade(RED,.62));
-    P.feet.forEach(shoe=>{add(shoe,box(),red,[0,.14,.02],[.16,.11,.26],[],O);add(shoe,box(),soles,[0,.042,.02],[.168,.04,.272],[],O);add(shoe,tall(capsule(.15,.07)),boots,[0,.29,-.07],[],[],O)});
-    P.torso=add(P.up,lathe([[0,-.4],[.27,-.4],[.31,-.36],[.32,-.2],[.34,0],[.385,.15],[.365,.27],[.26,.36],[.12,.4],[0,.4]]),mat(null,wrapTex((c,{S,H,F,B,Y})=>{
-      c.fillStyle=BLUE;c.fillRect(0,0,S,H);
-      // Rojo: hombros, una banda que baja por el centro del pecho y de la espalda, y el cinturón.
-      const zone=new Path2D(),edge=new Path2D();zone.rect(0,0,S,Y(.74));zone.rect(0,Y(.075),S,H);
-      for(const [at,wide,narrow] of [[F,.44,.34],[B,.5,.4]]){
-        zone.moveTo(at(-1),Y(.74));zone.lineTo(at(-wide),Y(.5));zone.lineTo(at(-narrow),Y(.075));zone.lineTo(at(narrow),Y(.075));zone.lineTo(at(wide),Y(.5));zone.lineTo(at(1),Y(.74));zone.closePath();
-        for(const s of [-1,1]){edge.moveTo(at(s),Y(.74));edge.lineTo(at(s*wide),Y(.5));edge.lineTo(at(s*narrow),Y(.075));edge.lineTo(at(s),Y(.075))}
-      }
-      c.fillStyle=RED;c.fill(zone);c.save();c.clip(zone);net(c,0,0,S,H,16,15,1.7);c.restore();
-      c.lineWidth=2.6;c.lineJoin='round';c.strokeStyle=INK;c.stroke(edge);
-      spider(c,F(0),Y(.6),36);spider(c,B(0),Y(.5),46,1.5);
-    })),[0,.94,0],[1.06,1,.78],[],O);
-    const sleeves=web();
-    for(const {arm,fore,hand:group,side} of P.arms){add(arm,tall(limb(.115,.1,ELBOW)),sleeves,[],[],[],O);add(arm,sphere(.125,18,14),sleeves,[0,.005,0],[],[],.05);add(fore,tall(limb(.1,.086,.2)),sleeves,[],[],[],O);drawHand(group,side,red,{immersive})}
-    // Máscara: la telaraña nace entre los ojos y da la vuelta a la cabeza.
-    skull(P.head,headTex(c=>{
-      c.fillStyle=RED;c.fillRect(-2,-1,7,2);c.lineWidth=.017;c.lineCap='round';c.strokeStyle=INK;
-      const N=20,rings=[.13,.27,.43,.62,.84,1.08,1.34,1.62,1.92,2.24,2.58];
-      for(const dx of [-HEAD_W,0,HEAD_W]){
-        c.beginPath();
-        for(let i=0;i<N;i++){
-          const a=(i+.5)/N*PI*2,b=(i+1.5)/N*PI*2,m=(a+b)/2;c.moveTo(dx,.03);c.lineTo(dx+Math.cos(a)*2.9,.03+Math.sin(a)*2.9);
-          for(const r of rings){c.moveTo(dx+Math.cos(a)*r,.03+Math.sin(a)*r);c.quadraticCurveTo(dx+Math.cos(m)*r*.84,.03+Math.sin(m)*r*.84,dx+Math.cos(b)*r,.03+Math.sin(b)*r)}
-        }
-        c.stroke();
-      }
-    }));
-    // Ojos: lágrima blanca con un borde negro ancho. Se entornan al parpadear, como en las películas.
-    const lens=new THREE.Shape();lens.moveTo(-.15,-.085);lens.bezierCurveTo(-.11,.06,.02,.175,.17,.155);lens.bezierCurveTo(.2,.02,.11,-.1,-.02,-.125);lens.bezierCurveTo(-.07,-.13,-.115,-.115,-.15,-.085);
-    for(const side of [-1,1]){
-      const eye=new THREE.Group(),inner=new THREE.Group(),[px,py,pz]=onHead(side*.25,.01,1.02);
-      eye.position.set(px,py,pz);eye.scale.set(1,1.55,1);eye.userData.x=px;eye.userData.y=py;inner.scale.set(side,1/1.55,1);inner.rotation.y=side*.3;eye.add(inner);P.head.add(eye);P.eyes.push(eye);
-      quiet(add(inner,new THREE.ShapeGeometry(lens,16),new THREE.MeshBasicMaterial({color:INK,side:THREE.DoubleSide}),[],[1.12,1.12,1]));
-      quiet(add(inner,new THREE.ShapeGeometry(lens,16),new THREE.MeshBasicMaterial({color:PAPER,side:THREE.DoubleSide}),[.008,.006,.006],[.76,.74,1]));
-    }
-    return P.done();
-  }
-  return {sulley,stitch,ironman,spiderman};
+  // Conservan el identificador con el que se compraron las skins que había antes en esas casillas.
+  return {sulley:limaduro,stitch:lucerna,spiderman:osciloco,ironman:plasmarina};
 }

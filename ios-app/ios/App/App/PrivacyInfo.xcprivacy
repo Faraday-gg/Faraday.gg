@@ -73,7 +73,7 @@
 				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
 			</array>
 		</dict>
-		<!-- Lo que se escribe en la plaza, las preguntas que se proponen y las denuncias. -->
+		<!-- Las preguntas que se proponen, los nombres de liga y lo que se escribe al denunciar. -->
 		<dict>
 			<key>NSPrivacyCollectedDataType</key>
 			<string>NSPrivacyCollectedDataTypeOtherUserContent</string>

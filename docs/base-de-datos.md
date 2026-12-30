@@ -269,7 +269,7 @@ RLS activado sin políticas y sin permisos para `anon` ni `authenticated`, como 
 
 Desde la [decisión 0095](decisiones/0095-plus-y-premios-de-traza.md), `stats.traza` conserva `{day, score, chest}` de la última diaria premiada y `stats.trazaChestWeek`, el lunes de la semana del último cofre de precisión. `ledger` registra el motivo `traza` con referencia igual a la fecha de Madrid. Los premios comparten el tope diario existente; no cambia el esquema.
 
-Desde la [decisión 0133](decisiones/0133-pase-de-batalla-de-misiones.md), `stats.pass` guarda el pase de batalla de la temporada en curso: `{s, pp, free, plus, d, w, c, chains}` (temporada, puntos, niveles recogidos en cada pista, contadores del día y de la semana con sus misiones Plus recogidas, contadores de la temporada y pasos recogidos de cada hito) y `stats.passOld` el de la anterior. El servidor apunta en `ledger` el motivo `pase` (referencia `<temporada>:<pista>:<nivel>`, `<temporada>:<hito>:<paso>` o `<día o lunes>:<misión>`). No cambia el esquema.
+Desde la [decisión 0133](decisiones/0133-pase-de-batalla-de-misiones.md), `stats.pass` guarda el pase de batalla de la temporada en curso: `{s, pp, free, plus, d, w, c, chains}` (temporada, puntos, niveles recogidos en cada pista, contadores del día y de la semana con sus misiones Plus recogidas, contadores de la temporada y pasos recogidos de cada hito) y `stats.passOld` la lista de los de temporadas acabadas con premios por recoger (sin `d` ni `w`, [decisión 0167](decisiones/0167-temporada-2-y-plus-sin-faradios.md)). El servidor apunta en `ledger` el motivo `pase` (referencia `<temporada>:<pista>:<nivel>`, `<temporada>:<hito>:<paso>` o `<día o lunes>:<misión>`). No cambia el esquema.
 
 Desde la [decisión 0150](decisiones/0150-guia-con-recompensas.md), `stats.guia` guarda la guía de la web: `{paid, before, chest}` (capítulos cobrados, los que ya había cobrado sin cuenta antes de la primera subida y si ya tiene el cofre final). El servidor apunta en `ledger` el motivo `guia`, con el capítulo como referencia y fuera del tope diario. No cambia el esquema.
 
@@ -291,7 +291,7 @@ Desde esta decisión el servidor apunta también en `ledger` los motivos `mision
 | --- | --- | --- | --- |
 | `player_hash` | `text` | 64 caracteres hexadecimales | |
 | `item` | `text` | `hueco:id` | La clave de la pieza en `dist/avatar.js` (`top:cam-crema-logo`). |
-| `source` | `text` | | Una pieza con acabado ([decisión 0072](decisiones/0072-acabados.md)) es una fila más, con el acabado detrás de dos guiones en `item` (`top:sud-gris--or`). De dónde salió: `tienda`, `cofre`, `fundicion` (la que da fundir cinco piezas, [decisión 0071](decisiones/0071-fundicion.md)), `devuelta` (una fundición que no se completó), `inicial` (las que el jugador ya tenía al empezar el servidor a llevar sus cofres, decisión 0063) o `invitado` (las que ganó sin cuenta y no cabían por precio: no se reciclan ni se funden, [decisión 0154](decisiones/0154-que-se-guarda-al-crear-la-cuenta.md)). |
+| `source` | `text` | | Una pieza con acabado ([decisión 0072](decisiones/0072-acabados.md)) es una fila más, con el acabado detrás de dos guiones en `item` (`top:sud-gris--or`). De dónde salió: `tienda`, `cofre`, `fundicion` (la que da fundir cinco piezas, [decisión 0071](decisiones/0071-fundicion.md)), `devuelta` (una fundición que no se completó), `inicial` (las que el jugador ya tenía al empezar el servidor a llevar sus cofres, decisión 0063) o `invitado` (las que ganó sin cuenta y no cabían por precio: no se reciclan ni se funden, [decisión 0154](decisiones/0154-que-se-guarda-al-crear-la-cuenta.md)), `pase` (la pista gratis del pase) o `pase-plus` (la pista Plus: tampoco se reciclan ni se funden, [decisión 0167](decisiones/0167-temporada-2-y-plus-sin-faradios.md)). |
 | `created_at` | `timestamptz` | por defecto `now()` | |
 
 Clave primaria `(player_hash, item)`. Desde la [decisión 0071](decisiones/0071-fundicion.md) el servidor también **borra** filas: reciclar o fundir una pieza la quita de aquí; el reciclaje se paga con `wallet_move` (motivo `reciclaje`, con una referencia al azar). La compra cobra con `wallet_move` (motivo `tienda`, referencia = la pieza, o `pieza#N` si ya se ha destruido N veces) y después inserta aquí; las pistas se cobran con motivo `pistas` y la pregunta como referencia. RLS activado sin políticas y sin permisos para `anon` ni `authenticated`, como el resto.
@@ -541,7 +541,7 @@ Para denunciar y bloquear ([decisión 0153](decisiones/0153-denunciar-bloquear-y
 | `sanctions` | `player_hash` | Quién no puede escribir en ningún chat ni proponer preguntas, y hasta cuándo (`until`). |
 | `sanction_marks` | `mark` | Huella del correo de una cuenta que se borró estando sancionada, hasta que acaba la sanción (`until`). Es un HMAC con una clave derivada de `SUPABASE_SECRET_KEY`: ni el correo ni el jugador. |
 
-Al borrar la cuenta, `sanction_mark_keep` guarda la huella; al crear otra con ese correo, `sanction_mark_apply` sanciona al jugador nuevo hasta la misma fecha. Las dos borran las caducadas. Como la huella no lleva al jugador, no hace falta en `account_erase`. Si se cambia `SUPABASE_SECRET_KEY`, las huellas guardadas dejan de valer.
+Al borrar la cuenta, `sanction_mark_keep` guarda la huella del correo y, si entraba con Apple, otra de su identificador (`apple:<sub>`); al crear otra con uno de los dos, `sanction_mark_apply` sanciona al jugador nuevo hasta la misma fecha. Las dos borran las caducadas. Como la huella no lleva al jugador, no hace falta en `account_erase`. Si se cambia `SUPABASE_SECRET_KEY`, las huellas guardadas dejan de valer.
 
 **Revisar las denuncias**, desde el editor SQL de Supabase:
 
@@ -666,7 +666,7 @@ Las usa `lib/stores.mjs`. Se configuran en el proyecto `faraday-gg` de Vercel, e
 | `SUPABASE_SECRET_KEY` | Clave secreta del servidor (panel → Project Settings → API Keys). Solo en el servidor. |
 | `OPENAI_API_KEY`, `OPENAI_MODEL`, `CRON_SECRET` | Generación diaria con OpenAI, solo en Production (ver arriba). |
 | `PUSH_VAPID_*`, `APNS_*` | Avisos push, solo en Production. Sin ellas están apagados (ver [avisos.md](avisos.md)). |
-| `REVIEW_EMAIL`, `REVIEW_CODE`, `REVIEW_PASSWORD`, `MODERATION_WEBHOOK_URL` | Opcionales, de la app de iPhone y las denuncias (ver [ARQUITECTURA.md](../ARQUITECTURA.md#aplicación-de-iphone)). |
+| `REVIEW_EMAIL`, `REVIEW_CODE`, `REVIEW_PASSWORD`, `MODERATION_WEBHOOK_URL`, `MODERATION_EMAILS` | Opcionales, de la app de iPhone y las denuncias (ver [ARQUITECTURA.md](../ARQUITECTURA.md#aplicación-de-iphone)). |
 
 ## Cómo se cambia el esquema
 
@@ -718,7 +718,7 @@ Las usa `lib/stores.mjs`. Se configuran en el proyecto `faraday-gg` de Vercel, e
 
 ## Pendiente
 
-- **Más contenido**: las jornadas escritas a mano terminan el 1 de marzo de 2027 ([decisión 0145](decisiones/0145-jornadas-a-mano-hasta-marzo.md)). Con la generación diaria (decisión 0017) cada fecha posterior tendrá su jornada `ia` desde la noche anterior; falta configurarla (migración, Vault y variables de Vercel).
+- **Más contenido**: las jornadas escritas a mano terminan el 28 de marzo de 2027 ([decisión 0145](decisiones/0145-jornadas-a-mano-hasta-marzo.md)). Con la generación diaria (decisión 0017) cada fecha posterior tendrá su jornada `ia` desde la noche anterior; falta configurarla (migración, Vault y variables de Vercel).
 - No se migran las respuestas de `runtime/answers.json`: son pruebas locales.
 
 ## Traza la tendencia

@@ -1,0 +1,190 @@
+{
+  "id": "2027-03-04",
+  "name": "Jueves",
+  "theme": "Correr, bucear y gotear",
+  "questions": [
+    {
+      "id": "jornada-2027-03-04-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "deportes",
+      "ambito": "mundial",
+      "tag": "Sin prisa, pero sin pausa",
+      "title": "Un corredor japonés empezó el maratón olímpico en 1912 y cruzó la meta en 1967. ¿Cuántos metros avanzó al día, de media?",
+      "detail": "Shizo Kanaguri abandonó por el calor y se marchó sin avisar. Cuentan que en Suecia lo dieron por desaparecido. Aquel maratón de Estocolmo medía algo menos que los de hoy.",
+      "unit": "metros al día",
+      "answer": 2.0128179451231722,
+      "math": "40.200 metros ÷ 19.972 días = 2 metros al día.",
+      "referenceExpression": "40200 ÷ 19972",
+      "assumptions": "Repartimos el recorrido entre los días que van del 14 de julio de 1912 al 20 de marzo de 1967. En realidad corrió un tramo en 1912 y el final en 1967. Su apellido también se escribe Kanakuri.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Museo Olímpico (COI) · Exactly 42.195 kilometres?",
+          "url": "https://artsandculture.google.com/story/exactly-42-195-kilometres-the-olympic-museum/UQUxmUDpLTLLUA",
+          "fact": "En los Juegos de 1912 el maratón fue de 40,2 kilómetros."
+        },
+        {
+          "title": "Guinness World Records · Longest marathon in history",
+          "url": "https://www.guinnessworldrecords.com/news/2019/8/longest-marathon-in-history-the-athlete-that-took-more-than-half-a-century",
+          "fact": "Lo terminó el 20 de marzo de 1967. Según Guinness, en Suecia figuraba como desaparecido."
+        },
+        {
+          "title": "Olympedia · Marathon, Men (1912)",
+          "url": "https://www.olympedia.org/results/56648",
+          "fact": "La carrera salió el 14 de julio de 1912 y medía 40.200 metros."
+        }
+      ],
+      "reasoning": {
+        "heading": "A paso de caracol jubilado",
+        "steps": [
+          "Son casi 55 años. A 365 días cada uno, unos 20.000 días.",
+          "El recorrido era de unos 40 km: 40.000 metros. Entre 20.000 días, tocan a dos.",
+          "Con las cifras exactas también salen 2 metros al día. Al llegar dijo que había sido un viaje largo, y que por el camino se había casado y había tenido seis hijos."
+        ]
+      },
+      "calc": {
+        "intro": "Repartimos el recorrido entre los días que tardó.",
+        "rows": [
+          {
+            "label": "Maratón de 1912",
+            "value": "40.200 metros",
+            "source": 1
+          },
+          {
+            "label": "Días hasta la meta",
+            "value": "÷ 19.972 días",
+            "source": 2
+          }
+        ],
+        "result": "Metros al día"
+      }
+    },
+    {
+      "id": "jornada-2027-03-04-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "lugares",
+      "ambito": "mundial",
+      "tag": "Nessie, haz sitio",
+      "title": "Si vaciáramos el lago Ness y lo llenáramos de gente, ¿cuántas veces cabría la humanidad entera?",
+      "detail": "Contamos 60 litros por persona y nada de huecos entre medias. Es la única forma segura de comprobar si Nessie está ahí abajo.",
+      "unit": "humanidades",
+      "answer": 14.962632459034978,
+      "math": "7.452 millones de m³ ÷ (8.301 millones de personas × 0,06 m³) = 15.",
+      "referenceExpression": "7452000000 ÷ (8300678396 × 0,06)",
+      "assumptions": "Los 60 litros son un supuesto: el cuerpo pesa casi lo mismo que el agua, así que equivalen a una persona de unos 60 kg. La población es la de 2026.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "NatureScot · Freshwater lochs",
+          "url": "https://www.nature.scot/node/4027480",
+          "fact": "El lago Ness contiene 7.452 millones de metros cúbicos, más agua que todos los lagos de Inglaterra y Gales juntos."
+        },
+        {
+          "title": "Worldometer · World Population by Year (datos de la ONU)",
+          "url": "https://www.worldometers.info/world-population/world-population-by-year/",
+          "fact": "En 2026 hay en el mundo 8.300.678.396 personas."
+        },
+        {
+          "title": "ILEC, World Lake Database · Loch Ness",
+          "url": "https://wldb.ilec.or.jp/Display/html/3470",
+          "fact": "Mide unos 39 km de largo y 1,5 de ancho, con 132 metros de profundidad media y 7,45 km³ de agua."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-03-04-2.jpg",
+        "alt": "El lago Ness, en Escocia, con dos barcos diminutos y las colinas al fondo",
+        "credit": "Balon Greyjoy",
+        "url": "https://commons.wikimedia.org/wiki/File:20210818_Loch_Ness-9546.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "reasoning": {
+        "heading": "Estrecho, pero muy hondo",
+        "steps": [
+          "El lago mide unos 39 km de largo, 1,5 de ancho y 132 metros de hondo de media: más de 7 km³ de agua.",
+          "8.300 millones de personas de 60 litros ocupan solo medio kilómetro cúbico.",
+          "Cabemos todos 15 veces. Si aun así Nessie no aparece, habrá que ir pensando en pedir perdón a los turistas."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos el volumen del lago entre el de toda la humanidad.",
+        "rows": [
+          {
+            "label": "Volumen del lago",
+            "value": "7.452.000.000 m³",
+            "source": 1
+          },
+          {
+            "label": "Habitantes",
+            "value": "÷ 8.300.678.396",
+            "source": 2
+          },
+          {
+            "label": "Volumen de una persona",
+            "value": "÷ 0,06 m³",
+            "assumed": true
+          }
+        ],
+        "result": "Humanidades"
+      }
+    },
+    {
+      "id": "jornada-2027-03-04-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "hogar",
+      "ambito": "mundial",
+      "tag": "Ploc, ploc, ploc",
+      "title": "Un grifo gotea una vez por segundo. ¿Cuántas bañeras llenas pierde en un año?",
+      "detail": "Contamos bañeras de 150 litros. De día no se oye; a las tres de la mañana suena como un tambor.",
+      "unit": "bañeras",
+      "answer": 75.70823568,
+      "math": "3.000 galones × 3,785 litros = 11.356 litros. Entre 150: 76 bañeras.",
+      "referenceExpression": "3000 × 3,785411784 ÷ 150",
+      "assumptions": "La agencia ambiental de Estados Unidos dice «más de 3.000 galones»; tomamos 3.000. Depende del tamaño de la gota: con las de un cuarto de mililitro que usa su servicio geológico, saldrían unas 53 bañeras.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "EPA · Fix a Leak Week",
+          "url": "https://www.epa.gov/watersense/fix-leak-week",
+          "fact": "Un grifo que pierde una gota por segundo puede gastar más de 3.000 galones al año."
+        },
+        {
+          "title": "USGS · Drip calculator",
+          "url": "https://water.usgs.gov/edu/activity-drip.html",
+          "fact": "El servicio geológico de Estados Unidos calcula con gotas de un cuarto de mililitro: 4.000 por litro."
+        }
+      ],
+      "reasoning": {
+        "heading": "Gota a gota, una piscina",
+        "steps": [
+          "Un año tiene unos 31,5 millones de segundos: otras tantas gotas.",
+          "Con unas tres gotas por mililitro, son unos 10.500 litros. El dato oficial sube un poco más: unos 11.400.",
+          "Son 76 bañeras. Arreglarlo suele costar una goma diminuta y una tarde buscando la llave inglesa."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos la fuga a litros y la repartimos en bañeras.",
+        "rows": [
+          {
+            "label": "Agua perdida al año",
+            "value": "3.000 galones",
+            "source": 1
+          },
+          {
+            "label": "Litros por galón",
+            "value": "× 3,785411784"
+          },
+          {
+            "label": "Una bañera",
+            "value": "÷ 150 litros",
+            "assumed": true
+          }
+        ],
+        "result": "Bañeras al año"
+      }
+    }
+  ]
+}

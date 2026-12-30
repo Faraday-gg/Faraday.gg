@@ -7,19 +7,27 @@
 // --solo-avisar: si queda algún texto que en la app no puede salir (textos.mjs), lo dice pero no se para. Solo para probar.
 // FARADAY_API (variable de entorno): a qué servidor llama la app, por ejemplo http://localhost:4173 en las pruebas de
 //   GitHub. Solo cambia esa dirección en la copia: los enlaces que se comparten llevan siempre a la web publicada.
+// FARADAY_PLUS=1 (variable de entorno): mete Plus con la compra de Apple (app-ios-plus.js). Sin ella no viaja, y el servidor no
+//   puede encenderlo: Apple no admite nada dormido dentro de la app (norma 2.5.19). Si los textos legales dicen que la app no
+//   incluye compras, se para.
+// LEGAL_NOMBRE y las demás (lib/titular.mjs): los datos del titular en los textos legales. Sin ellas, los textos salen sin nombrarlo.
 // --ayuda: enseña esto y no toca nada.
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {rellenarLegales,titularFromEnv} from '../../lib/titular.mjs';
 import {cadenas,revisarTextos} from './textos.mjs';
 
 export const WEB='https://faraday-gg-two.vercel.app';
 const CDN='https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js',VENDOR='vendor/three.module.min.js';
 // Lo que en la app no existe no viaja dentro de ella (Apple no admite funciones ocultas, directriz 2.3.1).
 export const FUERA=['ads.js','side-ads.js','side-ads.css','plus-page.js','plus-page.css','plus-offers.css','bets.js','bets-rules.js','bets.css','voice.js','voice.css','casino.css',
-  'casino.js','casino-rules.js','casino-chat.js','casino-friends.js','casino-slots.js','casino-sound.js','casino-tables.js','casino-world.js','sw.js'];
+  'casino.js','casino-rules.js','casino-chat.js','casino-friends.js','casino-slots.js','casino-sound.js','casino-tables.js','casino-world.js','sw.js','legal/desistir.html','legal/desistir.js',
+  'chat-dock.js','chat-dock.css']; // El chat de la plaza, que ya no se carga: sin ella no tiene con quién hablar.
 // Solo existen en la app: la web no los pide nunca y aquí tienen un sitio fijo. Los de COMPARTIDOS puede pedirlos también la web.
 export const PROPIOS=['app-ios.js','app-ios-valorar.js','app-ios-plus.js','app-ios-pantallas.js','app-ios.css','avisos.js','avisos.css'],COMPARTIDOS=['avisos.js','avisos.css'];
+// De los propios, el único que solo va si se pide.
+export const PLUS='app-ios-plus.js';
 // De assets/ solo viajan las fotos y escenas de Archivo Vivo (10 MB). Las de las preguntas las da la API (app-ios.js).
 const IMAGENES=/^assets\/archivo-vivo(\/|$)/;
 
@@ -62,7 +70,7 @@ export function sinSoloWeb(html,donde){
   }
   return html.replace(/(<[a-z][^<>]*?)\sdata-solo-app(?=[\s>])/g,'$1');
 }
-export function transformarIndex(html){
+export function transformarIndex(html,{plus=false}={}){
   html=sinSoloWeb(html.replace(/\r\n/g,'\n'),'index.html');
   html=html.replace(new RegExp(`^ *<(?:script|link)[^\\n]*"(?:${COMPARTIDOS.map(escapar).join('|')})"[^\\n]*\\n`,'gm'),'');
   for(const uno of PROPIOS)if(html.includes(`"${uno}"`))parar(`index.html: la web no debe cargar ${uno}, que es solo de la app`);
@@ -74,27 +82,25 @@ export function transformarIndex(html){
   html=quitar(html,/ *<a href="https:\/\/github\.com\/[^>]*>(?:(?!<\/a>)[\s\S])*<\/a>\n/g,'index.html');
   html=quitar(html,/ *<a [^>]*data-privacy-choices[^>]*>[^<]*<\/a>\n/g,'index.html');
   html=cambiar(html,'Se guarda en este navegador.','Se guarda en este iPhone.','index.html');
-  // Se entra solo con el correo: los botones de otras cuentas no viajan (auth.js solo esconde los que encuentra).
-  html=quitar(html,/(<div class="auth-providers"[^>]*>)[\s\S]*?(<\/div>)/g,'index.html','<div class="auth-providers" id="auth-providers" hidden></div>');
+  // Se entra con el correo o con Apple. Los botones de otras cuentas no viajan, y el de Apple deja de ser un enlace a la web: abre
+  // la hoja del iPhone. Va escondido hasta que el servidor lo enciende (app-ios.js y auth.js).
+  for(const uno of ['google','discord','twitch'])html=quitar(html,new RegExp(` *<a class="auth-provider"[^>]* data-provider="${uno}"[^>]*>(?:(?!</a>)[\\s\\S])*</a>\\n`,'g'),'index.html');
+  const apple=/<a (class="auth-provider auth-apple" id="auth-apple" data-provider="apple") href="\/api\/auth\/apple" hidden>((?:(?!<\/a>)[\s\S])*)<\/a>/.exec(html);if(!apple)parar('index.html: no encuentro el botón de Apple');
+  html=cambiar(html,apple[0],`<button type="button" ${apple[1]} hidden>${apple[2]}</button>`,'index.html');
+  const otra=/data-provider="(?!apple")[^"]*"/.exec(html);if(otra)parar(`index.html: queda un botón con «${otra[0]}», que en la app no existe`);
   // Que no quede ninguna otra puerta a lo que no viaja (un botón nuevo en el menú, por ejemplo).
   const puerta=/data-open-(?:casino|plus)|id="casino|github\.com|\/api\/auth\/(?:google|apple|discord|twitch)/.exec(html);if(puerta)parar(`index.html: queda «${puerta[0]}», que en la app no existe. Márcalo con data-solo-web`);
   // app-ios.js va el primero, antes que cualquier otro script, y sin «defer»: envuelve fetch antes de que nadie lo use.
   html=cambiar(html,'<meta charset="utf-8">','<meta charset="utf-8">\n  <script src="app-ios.js"></script>','index.html');
   // app-ios-pantallas.js va el último: con «defer», corre cuando ya lo han hecho todos los demás.
   html=cambiar(html,'</head>','  <link rel="stylesheet" href="avisos.css">\n  <script src="avisos.js" defer></script>\n  <script src="app-ios-valorar.js" defer></script>\n  <script src="app-ios-plus.js" defer></script>\n  <script src="app-ios-pantallas.js" defer></script>\n</head>','index.html');
+  if(!plus)html=cambiar(html,`  <script src="${PLUS}" defer></script>\n`,'','index.html');
   return cabecera(html,'index.html','');
 }
 // La pantalla llega hasta los bordes (viewport-fit=cover) y no se amplía sola al tocar un campo de letra pequeña.
 export function cabecera(html,donde,base){
   html=cambiar(html,'content="width=device-width, initial-scale=1"','content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"',donde);
   return cambiar(html,'</head>',`  <link rel="stylesheet" href="${base}app-ios.css">\n</head>`,donde);
-}
-// Los logotipos y los personajes ajenos ni viajan. avatar.js ya no los pide cuando corre en la app: usa dibujos propios.
-export function sinDibujosAjenos(texto,nombre){
-  if(nombre==='avatar-logos.js'){quitar(texto,/^export const LOGOS=\{$/gm,nombre);return 'export const LOGOS={};\n'}
-  if(nombre==='avatar-skins.js')return quitar(quitar(texto,/^(?:\/\/[^\n]*\n)+(?=export function skinTools\()/g,nombre),/^export function createSkins\(kit\)\{[\s\S]*$/gm,nombre,'export const createSkins=()=>({});\n');
-  if(nombre==='avatar3d.js')return quitar(texto,/^ {2}supreme\(c\)\{[\s\S]*?\n\};/gm,nombre,'};');
-  return texto;
 }
 // Plus no existe en la app. Queda la forma del módulo, para quien lo llama, sin ninguno de sus textos.
 function sinOfertas(texto){
@@ -108,7 +114,7 @@ export function transformarJs(texto,nombre,api=WEB){
   if(PROPIOS.includes(nombre))return texto;
   if(nombre==='plus-offers.js')return sinOfertas(texto);
   // Todos los «location.origin» de la web son enlaces para compartir: en la app llevan a la web pública.
-  texto=sinDibujosAjenos(texto,nombre).replaceAll('location.origin','FaradayApp.web').replaceAll(CDN,'./'+VENDOR);
+  texto=texto.replaceAll('location.origin','FaradayApp.web').replaceAll(CDN,'./'+VENDOR);
   if(/cdn\.jsdelivr\.net/.test(texto))parar(nombre+': queda una dirección de jsDelivr sin cambiar');
   return texto;
 }
@@ -119,6 +125,11 @@ export function servidorDeLaApi(valor){
   if(url.origin!==valor.replace(/\/$/,''))parar(`FARADAY_API lleva solo protocolo, servidor y puerto (por ejemplo http://localhost:4173), y es «${valor}»`);
   if(url.protocol!=='https:'&&!(url.protocol==='http:'&&/^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|[\w-]+\.local$)/.test(url.hostname)))parar('FARADAY_API sin https solo puede ser un servidor local, y es '+valor);
   return url.origin;
+}
+// Plus solo viaja si se pide con un 1. Otro valor es una errata, y callarla subiría una app distinta de la que se quería.
+export function conPlus(valor){
+  if(valor&&!['0','1'].includes(valor))parar(`FARADAY_PLUS solo puede ser 1 (con Plus) o 0 (sin él), y es «${valor}»`);
+  return valor==='1';
 }
 // JSON dentro de un script: sin «<» y sin los dos saltos de línea raros de Unicode.
 const enScript=dato=>JSON.stringify(dato).replace(/[<\u2028\u2029]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
@@ -146,7 +157,13 @@ function pedidos(destino,archivos){
   return vistos;
 }
 
-export async function preparar({raiz,destino,three,sinRed=false,web=WEB,api=servidorDeLaApi(process.env.FARADAY_API),calendarioDe=calendario}){
+// Una página de dist/legal/ tal como viaja en la app. legales.mjs la usa también para saber qué tiene que llevar el archivo antes de firmarlo.
+export const páginaLegal=(html,nombre,titular)=>cabecera(sinSoloWeb(rellenarLegales(html,titular),nombre),nombre,'../');
+// ¿Dice esa página que en la app no se compra nada? Con Plus dentro sería mentira.
+export const niegaCompras=html=>/\bno\s+(?:incluye|tiene|lleva|hay)\s+(?:ninguna\s+)?compras?\b/i.test(html.replace(/<[^>]*>/g,''));
+
+// probar: deja preparar Plus aunque los textos legales digan que no hay compras. Solo para el simulador y las pruebas.
+export async function preparar({raiz,destino,three,sinRed=false,web=WEB,api=servidorDeLaApi(process.env.FARADAY_API),calendarioDe=calendario,plus=conPlus(process.env.FARADAY_PLUS),titular=titularFromEnv(),probar=false}){
   const origen=path.join(raiz,'dist');
   if(path.basename(destino)!=='www')parar('la carpeta de destino tiene que llamarse «www» (se borra entera)');
   if(!fs.existsSync(three))parar('falta three.js en '+three+' (npm ci en ios-app/)');
@@ -154,13 +171,15 @@ export async function preparar({raiz,destino,three,sinRed=false,web=WEB,api=serv
   fs.rmSync(destino,{recursive:true,force:true});
   fs.cpSync(origen,destino,{recursive:true,filter:archivo=>{
     const ruta=path.relative(origen,archivo).replaceAll('\\','/');
-    return !(FUERA.includes(ruta)||ruta.startsWith('.well-known')||ruta.startsWith('assets/')&&!IMAGENES.test(ruta));
+    return !(FUERA.includes(ruta)||!plus&&ruta===PLUS||ruta.startsWith('.well-known')||ruta.startsWith('assets/')&&!IMAGENES.test(ruta));
   }});
   const leer=nombre=>fs.readFileSync(path.join(destino,nombre),'utf8'),guardar=(nombre,texto)=>fs.writeFileSync(path.join(destino,nombre),texto);
   const nombres=carpeta=>fs.readdirSync(path.join(destino,carpeta)).map(uno=>carpeta?carpeta+'/'+uno:uno);
 
-  guardar('index.html',transformarIndex(leer('index.html')));
-  for(const nombre of nombres('legal').filter(uno=>uno.endsWith('.html')))guardar(nombre,cabecera(sinSoloWeb(leer(nombre).replace(/\r\n/g,'\n'),nombre),nombre,'../'));
+  guardar('index.html',transformarIndex(leer('index.html'),{plus}));
+  for(const nombre of nombres('legal').filter(uno=>uno.endsWith('.html')))guardar(nombre,páginaLegal(leer(nombre),nombre,titular));
+  const niegan=plus&&!probar?nombres('legal').filter(uno=>uno.endsWith('.html')&&niegaCompras(leer(uno))):[];
+  if(niegan.length)parar(`se ha pedido incluir Plus, pero ${niegan.join(' y ')} dice${niegan.length>1?'n':''} que la app no incluye compras. Cambia antes los textos como explica docs/plus-iphone.md («Textos legales antes de encender») o prepara la app sin Plus`);
 
   // Los que nadie pide tampoco viajan: hoy, el lobby en 3D (la portada no lo carga) y questions.json (es del servidor).
   const código=[...nombres(''),...nombres('legal'),...nombres('armario')].filter(uno=>/\.(js|css|json|html)$/.test(uno)),quedan=pedidos(destino,código),sobran=código.filter(uno=>!quedan.has(uno));
@@ -194,7 +213,7 @@ export async function preparar({raiz,destino,three,sinRed=false,web=WEB,api=serv
   const {quejas:textos,avisos}=revisarTextos(destino);
   const archivos=fs.readdirSync(destino,{recursive:true,withFileTypes:true}).filter(uno=>uno.isFile());
   const pesa=archivos.reduce((suma,uno)=>suma+fs.statSync(path.join(uno.parentPath,uno.name)).size,0);
-  return {destino,archivos:archivos.length,megas:+(pesa/1048576).toFixed(1),enlaces,calendario:datos?.date||null,api,sobran,textos,avisos};
+  return {destino,archivos:archivos.length,megas:+(pesa/1048576).toFixed(1),enlaces,calendario:datos?.date||null,api,plus,sobran,textos,avisos};
 }
 
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
@@ -207,6 +226,6 @@ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.ur
     if(!dichas['solo-avisar']){fs.rmSync(hecho.destino,{recursive:true,force:true});console.error('No se empaqueta nada.');process.exit(1)}
   }
   for(const uno of hecho.avisos)console.log('Aviso: '+uno);
-  console.log(`Web lista para la app: ${hecho.archivos} archivos, ${hecho.megas} MB, ${hecho.enlaces} enlaces a la web pública, calendario ${hecho.calendario||'sin incluir'}. Llama a ${hecho.api}.`);
+  console.log(`Web lista para la app: ${hecho.archivos} archivos, ${hecho.megas} MB, ${hecho.enlaces} enlaces a la web pública, calendario ${hecho.calendario||'sin incluir'}, ${hecho.plus?'CON':'sin'} Plus. Llama a ${hecho.api}.`);
   if(hecho.api!==WEB)console.log('OJO: esta copia es solo para probar. No habla con la web publicada.');
 }

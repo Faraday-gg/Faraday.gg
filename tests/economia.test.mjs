@@ -4,10 +4,12 @@
 // 3. el diagnóstico de la economía de hoy, y
 // 4. que las cifras de la economía propuesta cumplen sus objetivos. Si alguien cambia un premio o un precio y la
 //    economía deja de cumplirlos, esta prueba avisa.
+// 5. que la temporada 2 del pase se completa a tiempo y sin rival, solo con Faraday-bot.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import {HOY,PROPUESTA,PERFILES,MISSIONS,Chests,simulate,average,catalog,levelOf} from '../scripts/simular-economia.mjs';
+import {HOY,PROPUESTA,PERFILES,MISSIONS,Chests,simulate,average,catalog,levelOf,RITMOS,botDuels,averagePass} from '../scripts/simular-economia.mjs';
+import {seasonOf} from '../lib/pase.mjs';
 import {RULES as COMUNIDAD} from '../lib/comunidad.mjs';
 
 const read=file=>fs.readFileSync(new URL('../'+file,import.meta.url),'utf8');
@@ -65,5 +67,15 @@ assert.ok(nueva.intenso.perDay>nueva.diario.perDay&&nueva.intenso.perDay<2*nueva
 assert.ok(nueva.ocasional.perDay>=50&&nueva.ocasional.owned<1);
 // Las apuestas en bote no crean faradios.
 assert.equal(nueva.intenso.emitted.apuestas,undefined);assert.ok(hoy.intenso.emitted.apuestas>0);
+
+// 5. El ritmo del pase en la temporada 2. Si cambian los puntos, las metas, la regla del bot o las misiones, avisa.
+{
+  const season=seasonOf('t2'),duelos=await botDuels({count:300}),run=(id,plus=false)=>averagePass({season,ritmo:RITMOS[id],plus,players:40,duelos});
+  const wins=duelos.filter(one=>one.result==='win').length/duelos.length;assert.ok(wins>.2&&wins<.45,`Gana al bot el ${wins}`);
+  const diario=run('diario'),plus=run('diario',true),tres=run('tres-dias'),tresPlus=run('tres-dias',true);
+  assert.ok(diario.dia>=36&&diario.peor10<=48,`Gratis y a diario llega al 30 el día ${diario.dia} (el peor 10 %, el ${diario.peor10})`);
+  for(const [id,hito] of Object.entries({...diario.hitos,...plus.hitos}))assert.ok(hito.acaban>=.9,`El hito ${id} solo lo acaba el ${hito.acaban}`);
+  assert.ok(tres.nivel>=21,`Tres días por semana, gratis: nivel ${tres.nivel}`);assert.ok(tresPlus.llegan>=.9,`Tres días por semana con Plus: llega el ${tresPlus.llegan}`);
+}
 
 console.log('economia.test.mjs: OK');

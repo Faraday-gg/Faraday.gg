@@ -74,14 +74,8 @@ El código está en la rama `feat/inicio-sesion-apple-discord-twitch` ([decisió
 3. **Create** → **Manage** → copia el **Client ID** y pulsa **New Secret** para el **Client Secret**.
 4. Supabase → **Authentication → Sign In / Providers → Twitch**: actívalo, pega el ID y el secreto → **Save**.
 
-### Apple (de pago, unos 20 minutos más la espera del alta)
-1. Hace falta el [Apple Developer Program](https://developer.apple.com/programs/) (99 USD al año). El alta puede tardar uno o dos días.
-2. [Certificates, Identifiers & Profiles](https://developer.apple.com/account/resources/identifiers/list) → **Identifiers**:
-   - **+** → **App IDs** → App → descripción «Faraday.gg», Bundle ID `gg.faraday.app` y marca **Sign in with Apple** → **Register**.
-   - **+** → **Services IDs** → descripción «Faraday.gg web», identificador `gg.faraday.web` → **Register**. Ábrelo, marca **Sign in with Apple** → **Configure**: App ID principal el de antes, **Domains** `umiqvlccxxafvafroxii.supabase.co` y **Return URLs** la URL de Supabase de arriba → **Save**.
-3. **Keys** → **+** → nombre «Faraday.gg Sign in with Apple», marca **Sign in with Apple** → **Configure** → el App ID → **Register** → **Download** el archivo `.p8` (solo se puede descargar una vez; guárdalo fuera del repositorio). Apunta el **Key ID** y tu **Team ID** (arriba a la derecha de la cuenta).
-4. Supabase → **Authentication → Sign In / Providers → Apple**: actívalo. En **Client IDs** pon `gg.faraday.web`. En **Secret Key (for OAuth)** va un JWT generado con el `.p8`, el Key ID, el Team ID y el Services ID: Supabase enlaza desde ese mismo panel a su herramienta para generarlo → **Save**.
-5. **El JWT caduca a los 6 meses como mucho.** Apunta la fecha en la bitácora y regenéralo antes, o el botón de Apple dejará de funcionar.
+### Apple (de pago)
+Los pasos, para la web y para la app a la vez, están en [publicar-app-iphone.md](../publicar-app-iphone.md#42-la-clave-de-continuar-con-apple). La clave de la web caduca a los seis meses.
 
 ## Pendiente después de activarlo
 - Política de privacidad y una forma de borrar la cuenta (guardamos correos y, con Google, el nombre).

@@ -35,11 +35,13 @@ Datos de referencia para todo el equipo (Luis y Álvaro). Aquí solo van identif
 | Storage | Almacén público `imagenes` con las 21 fotografías (migración `20261109222550_almacen_imagenes`). |
 | Acceso | Solo desde el servidor con la clave secreta; la clave pública no da acceso a nada ([decisión 0002](docs/decisiones/0002-acceso-a-supabase-solo-desde-el-servidor.md)) |
 | Conector MCP para agentes | `supabase-casi-casi` (apunta a este proyecto) |
-| Proyecto de Vercel | `faraday-gg`, en la cuenta Hobby de Álvaro (`sistemavivacegroup`, ámbito `faraday-game`). Solo él accede al panel. Conectado a `Faraday-gg/Faraday.gg` con la app de Vercel instalada en la organización ([decisión 0006](docs/decisiones/0006-vercel-hobby-en-la-cuenta-de-alvaro.md)). |
-| Producción (Vercel) | Rama `main` → <https://faraday-gg.vercel.app> |
+| Proyecto de Vercel | `faraday-gg`, en la cuenta Hobby de Luis (equipo `Avora`, usuario `avorarpp`) desde el 21-12-2026 ([bitácora](docs/bitacora/2026-12.md)). Conectado a `Faraday-gg/Faraday.gg`. La cuenta anterior, la de Álvaro ([decisión 0006](docs/decisiones/0006-vercel-hobby-en-la-cuenta-de-alvaro.md)), está bloqueada. |
+| Producción (Vercel) | Rama `main` → <https://faraday-gg-two.vercel.app>. La antigua, `faraday-gg.vercel.app`, ya no responde. |
 | Preview de `preprod` | <https://faraday-gg-git-preprod-faraday-game.vercel.app>, que se actualiza con cada merge en `preprod`. Abierta sin iniciar sesión, como el resto de despliegues ([decisión 0007](docs/decisiones/0007-preview-de-vercel-sin-login.md)). |
 | Funciones y variables | Región `fra1` (Frankfurt), según `vercel.json`. Variables en Production y Preview: `SUPABASE_URL` y `SUPABASE_SECRET_KEY` (tipo *Secret*: su valor no se puede volver a leer en el panel). Ver [Despliegue](#despliegue-vercel-y-supabase). |
-| Stripe (cobro de la suscripción) | **Sin cuenta todavía.** El código está en `lib/stripe.mjs` ([decisión 0077](docs/decisiones/0077-cobro-con-stripe.md)). Necesita, solo en Production, las variables `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` y `STRIPE_PRICE_ID` y `STRIPE_PRICE_ID_YEAR` para el plan anual ([decisión 0139](docs/decisiones/0139-plus-mensual-y-anual.md); sin ella solo se contrata el mensual), y un destino de avisos en Stripe que apunte a `/api/stripe`. Sin ellas la suscripción no se puede contratar y todo lo demás funciona. No se ponen en Preview: comparte la base de datos con producción. |
+| Stripe (cobro de la suscripción) | **Sin cuenta todavía.** El código está en `lib/stripe.mjs` ([decisión 0077](docs/decisiones/0077-cobro-con-stripe.md)). Solo se vende con **todo** esto en Production: `PLUS_VENTA=abierta` (el interruptor), `STRIPE_SECRET_KEY` (real), `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_ID` y `STRIPE_PRICE_ID_YEAR` ([decisión 0139](docs/decisiones/0139-plus-mensual-y-anual.md)), los cinco datos del titular y el correo. Si falta algo, el registro dice qué. Con la clave y el secreto de los avisos se sigue atendiendo a quien ya paga. No se ponen en Preview: comparte la base de datos con producción. Pasos: [docs/plus-web.md](docs/plus-web.md). |
+| Titular (datos legales) | **Sin poner todavía.** `LEGAL_NOMBRE`, `LEGAL_NIF`, `LEGAL_DOMICILIO`, `LEGAL_CORREO` y `LEGAL_TELEFONO`, solo en Production y nunca en el repositorio. `scripts/escribir-titular.mjs` los escribe en `dist/legal/` al desplegar, con los cuatro primeros; el teléfono solo hace falta para vender. |
+| Brevo (correo de Plus) | **Sin cuenta todavía.** `lib/correo.mjs` manda la confirmación y el aviso de renovación del plan anual. Necesita `BREVO_API_KEY` y `CORREO_REMITENTE`, solo en Production. |
 | Google AdSense (anuncios laterales) | **Sin cuenta todavía**, y sin dominio propio aprobado. El código está en `lib/publicidad.mjs` y `dist/side-ads.js` ([decisión 0143](docs/decisiones/0143-anuncios-laterales.md)); hoy las columnas son simuladas. Necesita, **solo en Production**, `ADSENSE_CLIENT` (`ca-pub-` y 16 cifras), `ADSENSE_SLOT_LEFT` y `ADSENSE_SLOT_RIGHT`. Con `ADSENSE_CLIENT`, `/ads.txt` sirve la línea de Google; sin ella da 404. `ADS_DISABLED` (`1` o `true`) quita las columnas. No se ponen en Preview: comparte la base de datos con producción y no es el dominio aprobado. Pasos para activarlo: [docs/anuncios-activacion.md](docs/anuncios-activacion.md). |
 
 ### Un solo entorno de Supabase
@@ -72,7 +74,7 @@ dist/                    Web pública: HTML, CSS, JavaScript, JSON e imágenes
   avatar3d.js            Avatar en 3D: construye el personaje con Three.js, lo anima y lo pinta en todos los huecos de la página (decisiones 0025, 0028 y 0033)
   armario/               Dibujos de la ampliación del armario, un archivo por apartado (trajes, skins, peinados…); avatar3d.js los pide cuando hacen falta (decisión 0146)
   avatar-skins.js        Skins de personajes y skinTools, las ayudas para montar un personaje que usan también armario/skins.js y armario/trajes.js (decisiones 0112 y 0146)
-  avatar-logos.js        Trazados de los logotipos de las marcas reales de la tienda, copiados de Simple Icons (decisión 0026)
+  avatar-logos.js        Logotipos y estampados de las seis marcas de la casa que hay en la tienda (decisión 0165)
   avatar.css             Estilos del avatar 3D, la tienda con rarezas y las animaciones nuevas del duelo
   armario.css            Armario y tienda del avatar: probador con el avatar siempre a la vista (fijo arriba en el móvil), pestañas con icono, filtro y cartas por rareza (decisión 0047)
   celebrations.js       Momentos, tramos de resultado, herencia y selección por modalidad de los gestos del catálogo, y rueda de emotes (decisiones 0096, 0147 y 0149)
@@ -124,6 +126,8 @@ lib/ascension-store.mjs  Persistencia local y Supabase con versión optimista
 content/ascension.json   Banco privado de 99 categorías (33 abiertas) y unas 29.000 respuestas, fuentes y rareza editorial
 lib/continuaciones.mjs   Recibos, contadores por modalidad/día y retos extra de práctica (POST /api/continuacion)
 lib/publicidad.mjs       Anuncios laterales: proveedor según entorno y variables (GET /api/publicidad) y contenido de /ads.txt (decisión 0143)
+lib/titular.mjs          Datos del titular desde las variables de entorno y su sitio en las páginas legales
+lib/correo.mjs           Correo propio de Plus con Brevo: confirmación, desistimiento y renovación
 lib/tendencias.mjs       Edición diaria y puntuación de Traza la tendencia
 content/tendencias*.json Banco vigente de 108 gráficas y bancos anteriores para partidas iniciadas
 lib/api.mjs              Lógica de la API (Request → Response), compartida
@@ -160,6 +164,7 @@ lib/publicar.mjs         Publicación incremental de jornadas, preguntas e imág
 lib/generar.mjs          Generación de la jornada de mañana con la API de OpenAI (decisión 0017)
 lib/auth.mjs             Inicio de sesión con Supabase Auth desde el servidor (decisión 0022)
 scripts/generar-jornada.mjs  La ejecuta a mano (--prueba para verla sin guardar)
+scripts/escribir-titular.mjs  Escribe los datos del titular en dist/legal/ (build de Vercel, antes de publicar)
 scripts/publicar-contenido.mjs  La ejecuta (build de producción de Vercel o a mano)
 research/                Fuentes, análisis y scripts de preparación editorial
 tests/                   Integración del servidor local, contenido editorial, función de Vercel, publicación y generación
@@ -266,7 +271,7 @@ Desde la [PR #142](https://github.com/Faraday-gg/Faraday.gg/pull/142), integrada
 
 Los 63 gestos son piezas del catálogo: 3 gratis, 54 de pago y 6 por nivel (decisiones [0147](docs/decisiones/0147-gestos-de-pago-y-celebraciones-en-dos-pasos.md) y [0149](docs/decisiones/0149-armario-casi-todo-de-pago.md)). El gesto original de cada momento se ve igual para todos, se tenga o no. El servidor comprueba precio, nivel e inventario al comprarlos, sortearlos, reciclarlos y fundirlos; enseñarlos en el Salón o en un duelo no se comprueba, como la ropa. Ascensión incorpora seis niveles de celebración y una secuencia propia de escalada y llegada, descrita en la [decisión 0098](docs/decisiones/0098-ascension-respuestas-raras.md).
 
-Cada jugador tiene un avatar en 3D de estética de calle (`dist/avatar3d.js`, con Three.js cargado desde una CDN; catálogo en `dist/avatar.js`: skins, trajes, ropa, pantalón, zapatillas, cabeza, peinado y su color, gafas, cuello, extras, cara, piel y gestos; [decisión 0025](docs/decisiones/0025-avatar-3d.md)). El avatar puede ser de hombre o de mujer, cada uno con su catálogo de piezas, y se anima con una postura base y un repertorio de gestos ([decisión 0028](docs/decisiones/0028-avatar-de-mujer-y-animaciones.md)). Parte de la ropa y las zapatillas son de marcas reales, con su logotipo (`dist/avatar-logos.js`), sin licencia de las marcas ([decisión 0026](docs/decisiones/0026-marcas-reales-en-la-tienda.md)). Cada jugador tiene también un progreso (`dist/progress.js`): nivel y experiencia, faradios (≈, la moneda del juego), racha diaria y misiones diarias y semanales ([decisión 0024](docs/decisiones/0024-avatar-faradios-y-misiones.md)). Los faradios se ganan jugando y se emplean en cosméticos y las funciones de la economía documentadas en `docs/decisiones/`.
+Cada jugador tiene un avatar en 3D de estética de calle (`dist/avatar3d.js`, con Three.js cargado desde una CDN; catálogo en `dist/avatar.js`: skins, trajes, ropa, pantalón, zapatillas, cabeza, peinado y su color, gafas, cuello, extras, cara, piel y gestos; [decisión 0025](docs/decisiones/0025-avatar-3d.md)). El avatar puede ser de hombre o de mujer, cada uno con su catálogo de piezas, y se anima con una postura base y un repertorio de gestos ([decisión 0028](docs/decisiones/0028-avatar-de-mujer-y-animaciones.md)). Parte de la ropa y las zapatillas son de seis marcas inventadas, con su logotipo (`dist/avatar-logos.js`; [decisión 0165](docs/decisiones/0165-armario-sin-marcas.md)). Cada jugador tiene también un progreso (`dist/progress.js`): nivel y experiencia, faradios (≈, la moneda del juego), racha diaria y misiones diarias y semanales ([decisión 0024](docs/decisiones/0024-avatar-faradios-y-misiones.md)). Los faradios se ganan jugando y se emplean en cosméticos y las funciones de la economía documentadas en `docs/decisiones/`.
 
 - `app.js` y `duel.js` avisan con eventos del documento (`faraday:answer`, `faraday:day`, `faraday:duel`) y `progress.js` reparte la experiencia, los faradios y el avance de las misiones.
 - Los seis cofres ([decisión 0027](docs/decisiones/0027-cofres.md), ampliada por la [0036](docs/decisiones/0036-seis-cofres.md)) se ganan jugando o se compran con faradios. `chests.js` tiene las reglas y el sorteo, `progress.js` los guarda y reparte los premios, y `chest-open.js` enseña la apertura. Con cuenta, el servidor cobra la compra, sortea y concede los premios; sin cuenta se resuelve en el navegador ([decisión 0063](docs/decisiones/0063-cofres-en-el-servidor.md)).
@@ -309,7 +314,7 @@ Variables de entorno de la función, iguales en Production y Preview (solo por n
 
 La rama de producción de Vercel es `main`, aunque la rama por defecto del repositorio sea `preprod`. Producción se actualiza cada vez que `preprod` pasa a `main`. Una variable de entorno nueva solo llega a los despliegues posteriores: tras añadirla hay que volver a desplegar. Las jornadas futuras del banco se calculan al vuelo, sin estado: un cambio en el banco editorial cambia también las fechas aún no jugadas.
 
-El repositorio es público y está en la organización `Faraday-gg`. Por eso, en el plan Hobby se despliegan los commits de cualquiera de los dos, aunque el proyecto sea de Álvaro. Ver [decisión 0006](docs/decisiones/0006-vercel-hobby-en-la-cuenta-de-alvaro.md).
+El repositorio es público y está en la organización `Faraday-gg`. Por eso, en el plan Hobby se despliegan los commits de cualquiera de los dos, aunque el proyecto sea de uno solo.
 
 Pendiente: copias de seguridad y retención de datos, y observabilidad más allá de los registros de Vercel.
 
@@ -318,18 +323,20 @@ Pendiente: copias de seguridad y retención de datos, y observabilidad más all�
 Ver la [decisión 0152](docs/decisiones/0152-aplicacion-de-iphone.md) y [cómo verla en Windows](README.md#ver-la-app-de-iphone-en-windows).
 
 - `scripts/ios/preparar-web.mjs` copia `dist/` a `ios-app/www` (no se sube a Git): quita lo marcado con `data-solo-web`, los archivos que la app no usa y las fotos de las preguntas, que se piden a la web; guarda el calendario del día y se para si queda un texto prohibido.
-- Siete archivos de `dist/` son para la app: `app-ios.js` (crea `window.FaradayApp`, manda la API por HTTP nativo y habla con el teléfono), `app-ios-pantallas.js` (recarga y avisos de red), `app-ios-valorar.js` (cuándo se pide la valoración de la App Store; la pide `ValorarPlugin.swift`), `app-ios-plus.js` (Plus con la compra de Apple, apagado hasta que el servidor lo enciende; compra `ComprasPlugin.swift`), `app-ios.css` (la isla y los bordes de la pantalla) y `avisos.js` con `avisos.css` (qué notificaciones locales tocan, su pantalla y la invitación). Los dos últimos sirven también en la web para los avisos push de amigos y duelos, hoy apagados ([docs/avisos.md](docs/avisos.md)).
+- Siete archivos de `dist/` son para la app: `app-ios.js` (crea `window.FaradayApp`, manda la API por HTTP nativo y habla con el teléfono), `app-ios-pantallas.js` (recarga y avisos de red), `app-ios-valorar.js` (cuándo se pide la valoración de la App Store; la pide `ValorarPlugin.swift`), `app-ios-plus.js` (Plus con la compra de Apple; compra `ComprasPlugin.swift`; solo viaja si se prepara con `FARADAY_PLUS=1` y, aun así, está apagado hasta que el servidor lo enciende), `app-ios.css` (la isla y los bordes de la pantalla) y `avisos.js` con `avisos.css` (qué notificaciones locales tocan, su pantalla y la invitación). Los dos últimos sirven también en la web para los avisos push de amigos y duelos, hoy apagados ([docs/avisos.md](docs/avisos.md)).
 - Un enlace que llega con una partida en marcha espera a que se cierre esa pantalla, y vale el último (`app-ios.js`). Los textos legales se abren en una capa encima del juego. Toda pantalla que no se pueda cargar sin red enseña un botón «Reintentar» con el atributo `data-reintentar`: al volver la red, la app lo pulsa sola.
 - La app llama a `https://faraday-gg-two.vercel.app` con la cabecera `X-Faraday-App: ios`. `FARADAY_API` cambia el servidor al prepararla.
-- `.github/workflows/ios.yml` pasa las pruebas, compila la app en un Mac de GitHub y la recorre en un iPhone simulado. Firmarla y subirla a TestFlight está pendiente: hace falta la cuenta de Apple Developer.
+- `.github/workflows/ios.yml` pasa las pruebas, compila la app en un Mac de GitHub y la recorre en un iPhone simulado. Firmarla y subirla a TestFlight lo hace a mano `testflight.yml`, cuando haya cuenta de Apple Developer: toma los datos del titular de los textos legales de la web publicada (`scripts/ios/legales.mjs`) y se para si falta alguno.
 
 Variables opcionales en Vercel, solo en Production:
 
 | Variable | Para qué |
 | --- | --- |
 | `REVIEW_EMAIL`, `REVIEW_CODE`, `REVIEW_PASSWORD` | Cuenta con la que Apple revisa la app: entra con un código fijo, sin recibir correo. Se ponen al enviar la app y se quitan después. Si falta una, está apagada. |
+| `APPLE_SIGNIN_KEY`, `APPLE_SIGNIN_KEY_ID`, `APPLE_SIGNIN_TEAM_ID` | «Continuar con Apple» en la app y retirar el permiso al borrar la cuenta ([decisión 0169](docs/decisiones/0169-acceso-con-apple-en-la-app.md)). **Sin poner todavía.** Pasos en [docs/publicar-app-iphone.md](docs/publicar-app-iphone.md). |
 | `APPLE_IAP`, `APPLE_IAP_ENTORNOS`, `APPLE_APP_ID` | Plus en la app de iPhone con la compra de Apple. **Apagado** mientras falte `APPLE_IAP=1`. Pasos y valores en [docs/plus-iphone.md](docs/plus-iphone.md). |
 | `MODERATION_WEBHOOK_URL` | Aviso de cada denuncia nueva en un canal de Discord o Slack, sin el texto ni los nombres. |
+| `MODERATION_EMAILS` | Correo a los responsables por cada denuncia nueva, sin el texto ni los nombres. Necesita `BREVO_API_KEY` y `CORREO_REMITENTE` ([guía](docs/plus-web.md#correo-de-las-denuncias)). |
 
 ## Desarrollo y verificación
 

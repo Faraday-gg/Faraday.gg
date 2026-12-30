@@ -61,13 +61,14 @@ export function próxima(horario,desde=new Date()){
 
 // web y api: la dirección a la que llama la app y el servidor local que contesta por ella. avisar(mensaje): a las páginas abiertas.
 // tienda y productos: la tienda de mentira (tienda.mjs) y lo que vende. Sin ella, el teléfono no tiene nada que comprar.
-export function crearTelefono({datos,web,destino,config={},iphone='15',red=true,avisar=()=>{},hayMarco=()=>false,hayApp=()=>false,tienda=null,productos=[]}){
+// apple: la hoja de «Iniciar sesión con Apple» de mentira (apple.mjs). Sin ella, el teléfono no tiene cuenta de Apple.
+export function crearTelefono({datos,web,destino,config={},iphone='15',red=true,avisar=()=>{},hayMarco=()=>false,hayApp=()=>false,tienda=null,productos=[],apple=null}){
   const archivo=path.join(datos,'nativo.json'),caché=path.join(datos,'cache');
   let guardado={};try{guardado=JSON.parse(fs.readFileSync(archivo,'utf8'))}catch{}
-  const t={iphone,red,activa:true,barra:config.plugins?.SystemBars?.style||'DEFAULT',ajustes:{compartir:'preguntar',permiso:'preguntar',comprar:'preguntar'},
+  const t={iphone,red,activa:true,barra:config.plugins?.SystemBars?.style||'DEFAULT',ajustes:{compartir:'preguntar',permiso:'preguntar',comprar:'preguntar',apple:'preguntar'},
     permiso:guardado.permiso||'prompt',cookies:guardado.cookies||[],compras:guardado.compras||[],entregados:[],llamadas:[],
     pendientes:(guardado.pendientes||[]).map(uno=>({...uno,...(uno.schedule?.at&&{schedule:{...uno.schedule,at:new Date(uno.schedule.at)}}),toca:uno.toca&&new Date(uno.toca)}))};
-  const retenidos=[],enCurso=new Set(),preguntas=new Map();let número=0,compartiendo=false;
+  const retenidos=[],enCurso=new Set(),preguntas=new Map();let número=0,compartiendo=false,entrando=false;
   const guardar=()=>{fs.mkdirSync(datos,{recursive:true});fs.writeFileSync(archivo,JSON.stringify({permiso:t.permiso,cookies:t.cookies.filter(uno=>uno.caduca),pendientes:t.pendientes,compras:t.compras},null,1))};
   const estado=()=>({iphone:t.iphone,...IPHONES[t.iphone],red:t.red,activa:t.activa,barra:t.barra,permiso:t.permiso,ajustes:t.ajustes,pendientes:t.pendientes.length,tienda:!!tienda,comprado:!!comprada(),
     plan:t.pendientes.filter(uno=>uno.toca).sort((a,b)=>a.toca-b.toca).map(({id,title,body,extra,toca})=>({id,tipo:extra?.tipo,title,body,toca}))});
@@ -80,7 +81,7 @@ export function crearTelefono({datos,web,destino,config={},iphone='15',red=true,
   }
   // Quien pregunta es el teléfono (compartir, permiso): contesta el marco o, si no hay nadie mirando, se dice que sí.
   function preguntar(qué,contenido){
-    if(t.ajustes[qué]!=='preguntar'||!hayMarco())return Promise.resolve(t.ajustes[qué]!=='no');
+    if(t.ajustes[qué]!=='preguntar'||!hayMarco())return Promise.resolve({no:false,oculto:'oculto'}[t.ajustes[qué]]??true);
     const id=++número;avisar({tipo:'pregunta',id,qué,contenido});
     return new Promise(resolver=>preguntas.set(id,{resolver,qué,contenido}));
   }
@@ -218,6 +219,16 @@ export function crearTelefono({datos,web,destino,config={},iphone='15',red=true,
         const id=++número;avisar({tipo:'pregunta',id,qué:'gestionar',contenido:{nombre:productos.find(uno=>uno.id===una.producto)?.nombre,caduca:una.caduca,renueva:una.renueva}});
         if(await new Promise(resolver=>preguntas.set(id,{resolver}))){una.renueva=!una.renueva;guardar();await alServidor('DID_CHANGE_RENEWAL_STATUS',una,{autoRenewStatus:una.renueva?1:0},una.renueva?'AUTO_RENEW_ENABLED':'AUTO_RENEW_DISABLED')}
         return {ok:{}};
+      },
+    },
+    // La hoja de «Iniciar sesión con Apple» (AccesoApplePlugin.swift): el marco la dibuja. Con el ajuste «error» falla como un
+    // iPhone sin cuenta de Apple.
+    AccesoApple:{
+      async entrar({nonce}){
+        if(!nonce)return fallo('Falta el valor de un solo uso','DATOS');
+        if(entrando)return fallo('La hoja de Apple ya está abierta','ABIERTA');
+        if(!apple||t.ajustes.apple==='error')return fallo('No se ha podido entrar con Apple','APPLE_1000');
+        entrando=true;try{const vale=await preguntar('apple',{app:config.appName});return {ok:vale?{estado:'dentro',...apple.entrar(nonce,vale==='oculto')}:{estado:'cancelada'}}}finally{entrando=false}
       },
     },
     Console:{log:()=>({ok:{}})},

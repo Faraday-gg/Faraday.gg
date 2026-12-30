@@ -2,7 +2,7 @@
 
 Tres avisos que provoca otra persona: **te retan a un duelo**, **te piden amistad** y **un amigo te ha superado**. Los del propio jugador (reto del día, racha, liga…) no pasan por aquí: los programa el iPhone (`dist/avisos.js`).
 
-**Hoy están apagados.** La web ya carga `avisos.js`. Faltan las claves y la migración. Mientras falte algo, el juego funciona igual y nadie ve la opción de amigos y duelos.
+**En la web están encendidos desde el 30-12-2026.** En la app de iPhone faltan la cuenta de Apple y sus claves: mientras tanto, el juego funciona igual y allí nadie ve la opción de amigos y duelos.
 
 ## Cómo funcionan
 

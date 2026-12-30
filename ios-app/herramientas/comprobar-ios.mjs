@@ -79,6 +79,12 @@ if(mira(info,'Falta App/Info.plist')){for(const k of ['CFBundleDisplayName','CFB
   mira(info.NSPhotoLibraryAddUsageDescription,'Info.plist: sin NSPhotoLibraryAddUsageDescription, «Guardar imagen» cierra la app');
   for(const k of ['NSMicrophoneUsageDescription','NSCameraUsageDescription','NSUserTrackingUsageDescription'])mira(!info[k],`Info.plist: ${k} pide un permiso que la app no usa`);
   mira(archivos.some(f=>f.replaceAll('\\','/').endsWith(`/${info.UILaunchStoryboardName}.storyboard`)),`Info.plist: no existe ${info.UILaunchStoryboardName}.storyboard`)}
+// Sin este archivo, o sin enlazarlo, la hoja de «Iniciar sesión con Apple» falla y al compilar no avisa nadie.
+const permisos=plists['App/App.entitlements'];
+if(mira(permisos,'Falta App/App.entitlements')){mira(String(permisos['com.apple.developer.applesignin'])==='Default','App.entitlements: falta com.apple.developer.applesignin = Default');
+  mira(!/\$[({]/.test(JSON.stringify(permisos)),'App.entitlements: codesign no sustituye variables de Xcode, los valores van ya resueltos')}
+for(const [,b] of de('XCBuildConfiguration')){const a=b.buildSettings,suyo=a.PRODUCT_BUNDLE_IDENTIFIER==='gg.faraday.app'?'App/App.entitlements':undefined;
+  mira(a['CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]']===suyo&&!a.CODE_SIGN_ENTITLEMENTS,`${a.PRODUCT_BUNDLE_IDENTIFIER||'proyecto'} (${b.name}): CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*] tiene que ser ${suyo}, y sin él para el simulador (node herramientas/registrar-swift.mjs)`)}
 const privacidad=plists['App/PrivacyInfo.xcprivacy'];
 if(mira(privacidad,'Falta App/PrivacyInfo.xcprivacy')){mira(privacidad.NSPrivacyTracking===false&&!privacidad.NSPrivacyTrackingDomains?.length,'PrivacyInfo: la app no rastrea a nadie');
   for(const d of privacidad.NSPrivacyCollectedDataTypes||[])mira(/^NSPrivacyCollectedDataType[A-Z]/.test(d.NSPrivacyCollectedDataType)&&typeof d.NSPrivacyCollectedDataTypeLinked==='boolean'&&d.NSPrivacyCollectedDataTypeTracking===false&&d.NSPrivacyCollectedDataTypePurposes?.length,`PrivacyInfo: dato mal declarado ${d.NSPrivacyCollectedDataType}`);

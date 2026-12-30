@@ -91,6 +91,8 @@ Reglas para agentes:
   node tests/momentos.test.mjs
   node tests/valorar.test.mjs
   node tests/apple-compras.test.mjs
+  node tests/apple-acceso.test.mjs
+  node tests/clave-apple.test.mjs
   node tests/side-ads.test.mjs
   node tests/cofres.test.mjs
   node tests/casi.test.mjs
@@ -124,17 +126,28 @@ Reglas para agentes:
   node tests/cuenta-nueva.test.mjs
   node tests/tope-diario.test.mjs
   node tests/trampas.test.mjs
+  node tests/archivo-vivo.test.mjs
+  node tests/archivo-vivo-anuncios.test.mjs
+  node tests/casino.test.mjs
+  node tests/casino-multiplayer.test.mjs
+  node tests/tendencias.test.mjs
   node tests/nivel-servidor.test.mjs
   node tests/ediciones.test.mjs
   node tests/sumideros.test.mjs
   node tests/fundicion.test.mjs
   node tests/acabados.test.mjs
+  node tests/armario-propio.test.mjs
   node tests/mercado.test.mjs
   node tests/intercambios.test.mjs
   node tests/confirmar.test.mjs
   node tests/suscripcion.test.mjs
   node tests/ganadas.test.mjs
   node tests/stripe.test.mjs
+  node tests/stripe-preparar.test.mjs
+  node tests/probar-cobro.test.mjs
+  node tests/titular.test.mjs
+  node tests/correo.test.mjs
+  node tests/desistimiento.test.mjs
   node tests/ordenes.test.mjs
   node tests/vitrina.test.mjs
   node tests/tarjetas.test.mjs
@@ -156,6 +169,7 @@ Reglas para agentes:
 - Cambios de interfaz: `node preview-server.mjs`, abre la app en el navegador y revisa lo que has cambiado, también en ancho de móvil.
 - Lo que cambies en `dist/` llega también a la app de iPhone ([decisión 0152](docs/decisiones/0152-aplicacion-de-iphone.md)): `tests/app-ios.test.mjs` avisa si un texto habla de anuncios, Plus o el Salón. Míralo en la app con `cd ios-app && npm ci && npm run simulador`.
 - Si tocas `ios-app/`: `npm run comprobar` allí dentro. Tras crear un archivo `.swift`, `node ios-app/herramientas/registrar-swift.mjs`; tras cambiar un complemento, `npm run sincronizar`.
+- Ningún agente aprueba el entorno `testflight` de GitHub ni sube la app: lo hace en persona Luis o Álvaro ([guía](docs/publicar-app-iphone.md)).
 - Si una comprobación falla, no abras la PR como lista: arréglalo o explícalo en la PR.
 
 ## Revisión local y PR hacia `preprod`

@@ -95,6 +95,32 @@ for(const type of TYPES){
   assert.ok(ratio>1.15&&ratio<2,`${type}: valor medio ${Math.round(Chests.value(type,prices))} ≈ por ${CHESTS[type].price} ≈ (×${ratio.toFixed(2)})`);
 }
 
+// Personajes (decisión 0165): 1 de cada 1.000 premios legendarios, con probabilidad fija.
+{
+  const {CHARACTERS,CHARACTER_ODDS}=Chests,isCharacter=reward=>CHARACTERS.includes(reward.key);
+  assert.equal(CHARACTER_ODDS,.001);assert.deepEqual(Array.from(CHARACTERS,key=>Avatar.find(...key.split(':')).name),['Limaduro','Lucerna','Osciloco','Plasmarina']);
+  const legendary=pieces.filter(item=>item.rarity==='legendaria'),four=legendary.filter(isCharacter),normal=legendary.filter(item=>!isCharacter(item));
+  assert.equal(four.length,4);assert.ok(normal.length);
+  // Azar fijado: los números de `list` por orden y después, siempre .5.
+  const fixed=(...list)=>()=>list.length?list.shift():.5;
+  // Faraday: cuatro premios que caen en faradios (dos tiradas cada uno) y la legendaria segura: rareza, personaje y cuál.
+  const last=(chance,which=0,items=legendary)=>Chests.roll('faraday',{items,random:fixed(0,0,0,0,0,0,0,0,0,chance,which)}).rewards.at(-1);
+  for(const [index,item] of four.entries())assert.equal(last(.000999999,(index+.5)/4).key,item.key,'Los cuatro salen por igual');
+  assert.ok(normal.some(item=>item.key===last(.001).key),'En 0,001 justo sale una legendaria normal');
+  // La garantía del décimo cofre sigue la misma regla.
+  const tenth=chance=>Chests.roll('chispa',{items:legendary,pity:PITY,random:fixed(.99,chance,0,0,0)}).rewards[0];
+  assert.ok(isCharacter(tenth(.000999999)));assert.ok(!isCharacter(tenth(.001)));
+  // 100.000 legendarias: unos 100 personajes, también cuando ya se tienen todas las demás. Si no toca, el lote de siempre.
+  const count=items=>{let hits=0;for(let i=0;i<100000;i++){const reward=Chests.roll('faraday',{items,random}).rewards.at(-1);if(isCharacter(reward))hits++;else if(items===four)assert.deepEqual({...reward},{kind:'coins',amount:FALLBACK.legendaria,instead:'legendaria'})}return hits};
+  near(count(four),100,40,'Personajes sin más legendarias por conseguir');near(count(legendary),100,40,'Personajes con todo por conseguir');
+  // Con los cuatro ya conseguidos no se repite ninguno, ni siquiera con el azar a favor; y en un mismo cofre tampoco.
+  assert.ok(!isCharacter(last(0,0,normal)));assert.equal(last(0,0,[]).instead,'legendaria');assert.equal(count(normal),0);
+  const all=Chests.roll('faraday',{items:four,random:fixed(.999,0,0,.999,0,0,.999,0,0,.999,0,0,0,0,0)}).rewards;
+  assert.equal(new Set(all.slice(0,4).map(reward=>reward.key)).size,4);assert.equal(all.at(-1).amount,FALLBACK.legendaria);
+  // El Chispa no da legendarias: sin la garantía, tampoco personajes.
+  for(let i=0;i<50000;i++)assert.ok(!Chests.roll('chispa',{items:four,random}).rewards.some(isCharacter));
+}
+
 // Hitos de racha y cofre de cada nivel.
 assert.deepEqual([2,3,4,6,7,8,14,30,50,99,100,125,150,200,250,300].map(days=>Chests.streakChest(days)),
   [null,'iman',null,null,'tormenta',null,'tormenta','tormenta','tormenta',null,'faraday',null,'tormenta','faraday','tormenta','faraday']);
