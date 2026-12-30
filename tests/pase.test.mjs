@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import vm from 'node:vm';
 import {randomUUID,createHash} from 'node:crypto';
 import {createApi} from '../lib/api.mjs';
 import {fileStore} from '../lib/stores.mjs';
@@ -47,6 +48,12 @@ assert.deepEqual([0,119,120,239,120*29,120*29+5000].map(passLevel),[1,1,2,2,30,3
     assert.deepEqual(reward.keys.map(key=>PIECES.get(key).body).sort(),['hombre','mujer']);
     assert.equal(PIECES.get(reward.keys[0]).price,PIECES.get(reward.keys[1]).price);assert.equal(reward.repeat,recycleValue(PIECES.get(reward.id).price));assert.ok(reward.repeat>0);
   }
+  // Ni marcas ni logotipos ajenos en lo que da el pase (decisiones 0026 y 0163), en ninguna temporada.
+  const page={};page.window=page;vm.runInNewContext(fs.readFileSync(new URL('../dist/avatar.js',import.meta.url),'utf8'),page);
+  const BRANDS=/\b(Nike|Adidas|Puma|Reebok|Fila|Jordan|Gucci|Balenciaga|Supreme|Suprimo|Under Armour|The North Face|Levi['’]s|Vans|Converse|New Balance|Timberland|Martens|Ray-?Ban|Oakley)\b/i;
+  const branded=key=>{const [slot,id]=key.split(':'),{name,set={}}=page.Avatar.find(slot,id);return BRANDS.test(name)||set.print?.[0]==='@'||!!(set.hatBrand||set.bottomLogo||set.shoesLogo)};
+  assert.ok(['hat:plana-jordan','bottom:cha-adidas','shoes:nb-574','top:plu-tnf-negro','glasses:aviador'].every(branded),'La comprobación reconoce las marcas');
+  for(const key of [...SEASONS.flatMap(one=>one.rewards.flat()),...CHAINS.map(chain=>chain.last)].flatMap(reward=>reward?.keys||[]))assert.ok(!branded(key),'Premio del pase con marca: '+key);
   const plusPieces=season.rewards.map(row=>row[1]).filter(reward=>reward.kind==='item');
   assert.ok(plusPieces.slice(0,-1).every(reward=>PIECES.get(reward.id).price<PIECES.get(plusPieces.at(-1).id).price),'La del nivel 30 es la mejor');
   assert.ok(season.rewards[0][0]&&season.rewards[0][1],'El nivel 1 da premio en las dos pistas');
