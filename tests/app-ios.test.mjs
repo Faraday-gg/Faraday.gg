@@ -223,6 +223,13 @@ try{
     assert.deepEqual(teléfono.llamadas.map(una=>una.complemento+(una.error?' mal':'')),['CapacitorHttp','CapacitorHttp','CapacitorHttp mal','CapacitorHttp mal','Sistema','CapacitorHttp mal']);
   }finally{servidor.closeAllConnections();servidor.close()}
 
+  // El texto libre de un rival de la web no se lee en la app ni al denunciarlo; la denuncia sigue llevando el número del mensaje.
+  const trozo=/function suspects\(\)\{[\s\S]*?\n  \}/.exec(fs.readFileSync(path.join(dist,'duel-chat.js'),'utf8'))[0];
+  const denunciado=(soloFrases,size)=>new Function('last','soloFrases','duelId','free',trozo+';return suspects()')({you:0,size,players:[{name:'Ana'},{name:'Beto'}],chat:[{n:7,from:'rival',seat:1,kind:'text',value:'texto del rival'}]},soloFrases,'d1',()=>true)[0];
+  for(const size of [undefined,3]){
+    const enApp=denunciado(true,size),enWeb=denunciado(false,size);
+    assert.equal(enApp.n,7);assert.ok(enApp.text&&!enApp.text.includes('texto del rival'));assert.equal(enWeb.n,7);assert.equal(enWeb.text,'texto del rival');
+  }
   // «Iniciar sesión con Apple» de punta a punta: el adaptador, el teléfono de mentira y la API de verdad con Apple y Supabase falsos (--apple).
   const registro=console.error,dichos=[];console.error=(...todo)=>dichos.push(todo.join(' ')); // Antes de crear la API, que se lo queda.
   const apple=appleFalso(),api=await servirCuentas({raiz,datos:path.join(carpeta,'cuentas'),puerto:0,acceso:apple.acceso});
