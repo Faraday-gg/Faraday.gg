@@ -1,6 +1,6 @@
 # 0165. El armario, con marcas de la casa
 
-- **Estado:** propuesta (Luis la ve antes de publicarla)
+- **Estado:** aceptada (Luis la vio el 2026-12-30)
 - **Fecha:** 2026-12-30
 - **Quién:** decide Luis; lo hace Claude Code
 - **Sustituye a:** la [0026](0026-marcas-reales-en-la-tienda.md) y los cuatro personajes ajenos de la [0112](0112-skins-de-personajes.md)
@@ -26,11 +26,15 @@ La tienda tenía 84 prendas con nombres y logotipos de marcas reales y cuatro pe
 - **Cuatro personajes propios** en el sitio de los ajenos: Limaduro (herrero con un imán por cornamenta), Lucerna (luciérnaga), Osciloco (osciloscopio con piernas) y Plasmarina (reina de las lámparas de plasma).
 - **Los identificadores no cambian** (`nike-dunk`, `costume:stitch`…). De ellos dependen los inventarios, los looks guardados, los cofres y el mercado. No se enseñan en ninguna pantalla.
 - **Un solo armario para la web y la app.** Se quita la sustitución de `avatar.js` y la de `scripts/ios/preparar-web.mjs`.
-- **Los cuatro personajes entran en los cofres y la fundición** como cualquier otra pieza: `NOT_DRAWN` queda vacío, porque solo existía por ser ajenos.
+- **Los cuatro personajes pueden salir en un cofre, pero casi nunca:** cuando un premio sale legendario, 1 de cada 1.000 veces es uno de los que faltan, elegido por igual (`CHARACTERS` y `CHARACTER_ODDS` en `dist/chests.js`). Lo pidió Luis: que salgan, con una probabilidad exageradamente baja.
+  - Es una probabilidad fija, no un peso entre las legendarias que quedan: a quien ya tiene las demás no le sube. Si no le toca personaje, recibe el lote de faradios de siempre.
+  - Vale para todos los cofres que dan legendarias y para la garantía del décimo. La pestaña Cofres lo dice en «Probabilidades».
+  - Siguen en `NOT_DRAWN`: no salen de la Fundición ni se aceptan como sacados de un cofre jugando sin cuenta. En la tienda se compran como siempre.
 - `tests/armario-propio.test.mjs` falla si vuelve una marca o un personaje de la lista a los nombres, los logotipos o el código que los dibuja.
 
 ## Alternativas descartadas
 
+- **Sortear los personajes como otra legendaria cualquiera.** Fue lo primero que se hizo; salían demasiado, y más cuantas menos legendarias faltaban.
 - **Borrar las piezas.** Quien las tiene las perdería.
 - **Cambiar solo el nombre.** El dibujo seguiría siendo de otros.
 - **Cambiar los identificadores.** Obliga a migrar datos de producción sin que nadie vea la diferencia.
