@@ -1,0 +1,178 @@
+{
+  "id": "2027-03-16",
+  "name": "Martes",
+  "theme": "Túneles, gigantes y canastas",
+  "questions": [
+    {
+      "id": "jornada-2027-03-16-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "transporte",
+      "ambito": "latam",
+      "tag": "Luces y sombras",
+      "title": "El tren Chepe cruza la sierra del norte de México, entre Chihuahua y Los Mochis. De media, ¿cada cuántos kilómetros hay un túnel?",
+      "detail": "Contamos la línea completa, de 653 km. En la sierra van mucho más seguidos que en el llano, así que repartimos por igual. Para la foto de la barranca, ten el dedo preparado.",
+      "unit": "kilómetros",
+      "answer": 7.593023255813954,
+      "math": "653 km ÷ 86 túneles = 7,6 km.",
+      "referenceExpression": "653 ÷ 86",
+      "assumptions": "Es la línea entera entre Chihuahua y Los Mochis; el tren turístico Chepe Express hace solo una parte. Alguna fuente da 673 km, con los que saldrían 7,8.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Chepe (Ferromex) · The story of the Chepe, copia de archivo de 2020",
+          "url": "https://web.archive.org/web/2020/https://chepe.mx/en/the-story-of-the-chepe/",
+          "fact": "La línea principal mide 653 km y se construyeron 86 túneles, que suman 18 km."
+        },
+        {
+          "title": "Vocero de Chihuahua · Historia del Chihuahua al Pacífico",
+          "url": "https://www.vocero.com.mx/?p=258382",
+          "fact": "Hubo que construir 86 túneles, que suman 18 kilómetros. El tramo de la sierra se inauguró el 24 de noviembre de 1961."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-03-16-1.jpg",
+        "alt": "La locomotora negra del Chepe Express, con las luces encendidas, parada junto al andén de una estación",
+        "credit": "David Stanley",
+        "url": "https://commons.wikimedia.org/wiki/File:Chihuahua_al_Pacific_Railway_(55282629714).jpg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "reasoning": {
+        "heading": "Ahora lo ves, ahora no",
+        "steps": [
+          "Un túnel cada diez kilómetros serían 65 en toda la línea, y ya parecen muchos.",
+          "Tiene más: 86.",
+          "Sale uno cada 7,6 kilómetros. Todos juntos suman 18 kilómetros a oscuras: tiempo de sobra para una siesta corta."
+        ]
+      },
+      "calc": {
+        "intro": "Repartimos los kilómetros de la línea entre sus túneles.",
+        "rows": [
+          {
+            "label": "Línea completa",
+            "value": "653 km",
+            "source": 1
+          },
+          {
+            "label": "Túneles",
+            "value": "÷ 86",
+            "source": 1
+          }
+        ],
+        "result": "Kilómetros por túnel"
+      }
+    },
+    {
+      "id": "jornada-2027-03-16-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "cultura",
+      "ambito": "mundial",
+      "tag": "Menú de gigante",
+      "title": "Gulliver es doce veces más alto que los habitantes de Liliput. ¿Cuántas raciones de liliputiense necesita para comer?",
+      "detail": "Tiene las mismas proporciones que ellos, pero doce veces más grandes, y come según lo que abulta. La novela de Jonathan Swift también hace la cuenta, y en muchas ediciones está mal por muy poco. A ver si tú afinas más.",
+      "unit": "raciones",
+      "answer": 1728,
+      "math": "12 × 12 × 12 = 1.728 raciones.",
+      "referenceExpression": "12 × 12 × 12",
+      "assumptions": "La comida crece con el volumen del cuerpo, como razonan los matemáticos de la novela. En 1726 se imprimieron libros con 1.724 y otros con 1.728, y muchos de hoy siguen copiando el 1.724. En la vida real, los animales grandes comen menos de lo que les tocaría por tamaño.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Project Gutenberg · Gulliver’s Travels, de Jonathan Swift",
+          "url": "https://www.gutenberg.org/cache/epub/829/pg829.txt",
+          "fact": "Los matemáticos de Liliput ven que Gulliver es doce veces más alto y le asignan comida para 1.724 liliputienses."
+        },
+        {
+          "title": "Internet Archive · Travels into Several Remote Nations of the World (1726)",
+          "url": "https://archive.org/stream/bim_eighteenth-century_travels-into-several-rem_swift-jonathan_1726_1/bim_eighteenth-century_travels-into-several-rem_swift-jonathan_1726_1_djvu.txt",
+          "fact": "En este ejemplar de 1726, la comida alcanza para 1.728 liliputienses."
+        }
+      ],
+      "reasoning": {
+        "heading": "Una errata con hambre",
+        "steps": [
+          "Doce veces más alto no es doce veces más comida: también es doce veces más ancho y doce veces más grueso.",
+          "Son 12 × 12 = 144, y otra vez por 12.",
+          "Salen 1.728. En muchas ediciones pone 1.724: a Gulliver le faltaban cuatro raciones cada día."
+        ]
+      },
+      "calc": {
+        "intro": "Multiplicamos por doce en alto, en ancho y en grueso.",
+        "rows": [
+          {
+            "label": "Veces más alto",
+            "value": "12",
+            "source": 1
+          },
+          {
+            "label": "Veces más ancho",
+            "value": "× 12"
+          },
+          {
+            "label": "Veces más grueso",
+            "value": "× 12"
+          }
+        ],
+        "result": "Raciones de liliputiense"
+      }
+    },
+    {
+      "id": "jornada-2027-03-16-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "deportes",
+      "ambito": "mundial",
+      "tag": "Cien él solito",
+      "title": "Wilt Chamberlain metió 100 puntos él solo en un partido de la NBA. ¿Cada cuántos segundos de juego sumaba uno?",
+      "detail": "Fue el 2 de marzo de 1962. Jugó los 48 minutos enteros, sin sentarse ni un momento. Contamos solo sus puntos, no los de su equipo, que bastante tenía con pasarle el balón.",
+      "unit": "segundos",
+      "answer": 28.8,
+      "math": "48 minutos × 60 = 2.880 segundos. Entre 100 puntos: 28,8 segundos.",
+      "referenceExpression": "48 × 60 ÷ 100",
+      "assumptions": "Es una media con el reloj de juego, sin contar las pausas. En realidad las canastas valían dos puntos y los tiros libres, uno.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "NBA · Wilt Chamberlain scores 100",
+          "url": "https://www.nba.com/news/history-top-moments-wilt-chamberlain-scores-100",
+          "fact": "El 2 de marzo de 1962, Wilt Chamberlain metió 100 puntos en la victoria de los Warriors sobre los Knicks por 169 a 147."
+        },
+        {
+          "title": "Basketball Reference · Warriors vs Knicks, March 2, 1962",
+          "url": "https://www.basketball-reference.com/boxscores/196203020NYK.html",
+          "fact": "Chamberlain jugó 48 minutos y metió 36 canastas y 28 tiros libres."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un reloj de meter puntos",
+        "steps": [
+          "Un partido de 48 minutos son 2.880 segundos.",
+          "Si metiera un punto por minuto acabaría con 48, y eso ya es una noche enorme. Él hizo más del doble.",
+          "Sale un punto cada 28,8 segundos. Fueron 36 canastas y 28 tiros libres, y nadie en la NBA lo ha igualado."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos el partido a segundos y lo repartimos entre sus puntos.",
+        "rows": [
+          {
+            "label": "Minutos que jugó",
+            "value": "48",
+            "source": 2
+          },
+          {
+            "label": "Segundos por minuto",
+            "value": "× 60"
+          },
+          {
+            "label": "Puntos que metió",
+            "value": "÷ 100",
+            "source": 1
+          }
+        ],
+        "result": "Segundos por punto"
+      }
+    }
+  ]
+}

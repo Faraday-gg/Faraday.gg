@@ -1,0 +1,177 @@
+{
+  "id": "2027-03-21",
+  "name": "Domingo",
+  "theme": "Mayas, abismos y átomos",
+  "questions": [
+    {
+      "id": "jornada-2027-03-21-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "historia",
+      "ambito": "latam",
+      "tag": "Dos agendas a la vez",
+      "title": "Los mayas llevaban dos calendarios a la vez, uno de 260 días y otro de 365. ¿Cada cuántos años vuelven a coincidir?",
+      "detail": "Los dos arrancan juntos el mismo día y ninguno se detiene. Contamos años de 365 días. Imagina felicitar los cumpleaños con dos agendas.",
+      "unit": "años",
+      "answer": 52,
+      "math": "El primer número que es múltiplo de 260 y de 365 es 18.980 días. Entre 365: 52 años.",
+      "referenceExpression": "260 × 365 ÷ 5 ÷ 365",
+      "assumptions": "Son años de 365 días justos, sin bisiestos, como los del calendario maya haab. El de 260 se llama tzolkin.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Museo Nacional del Indígena Americano, Smithsonian · The Maya Calendar System",
+          "url": "https://maya.nmai.si.edu/sites/default/files/resources/The%20Maya%20Calendar%20System.pdf",
+          "fact": "Una combinación de los calendarios de 260 y 365 días no se repite hasta pasados 18.980 días, que son 52 años de 365."
+        }
+      ],
+      "reasoning": {
+        "heading": "Dos ruedas que giran juntas",
+        "steps": [
+          "Imagina dos engranajes, de 260 y de 365 dientes. Si no tuvieran nada en común, tardarían 260 años en volver al punto de partida.",
+          "Pero los dos números se dividen entre 5, y eso acorta la espera cinco veces: 260 ÷ 5.",
+          "Son 52 años. Según la tradición maya, a esa edad se alcanza la sabiduría de los mayores. Aún hay esperanza."
+        ]
+      },
+      "calc": {
+        "intro": "Buscamos el primer día en que terminan a la vez y lo pasamos a años.",
+        "rows": [
+          {
+            "label": "Calendario ritual",
+            "value": "260 días",
+            "source": 1
+          },
+          {
+            "label": "Calendario solar",
+            "value": "× 365 días",
+            "source": 1
+          },
+          {
+            "label": "Divisor común",
+            "value": "÷ 5",
+            "source": 1
+          },
+          {
+            "label": "Días de cada año",
+            "value": "÷ 365",
+            "source": 1
+          }
+        ],
+        "result": "Años hasta coincidir"
+      }
+    },
+    {
+      "id": "jornada-2027-03-21-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "lugares",
+      "ambito": "mundial",
+      "tag": "El Everest, a remojo",
+      "title": "Si metieras el Everest en lo más hondo de la fosa de las Marianas, ¿cuántos metros de agua quedarían por encima de la cima?",
+      "detail": "Lo apoyamos en el fondo del mar con toda su altura oficial. Es el único plan para subirlo que exige bañador.",
+      "unit": "metros",
+      "answer": 2086.1399999999994,
+      "math": "10.935 metros de fosa − 8.848,86 metros de montaña = 2.086 metros.",
+      "referenceExpression": "10935 − 8848,86",
+      "assumptions": "La profundidad es la publicada en 2021 a partir de inmersiones en submarino, con un margen de 6 metros. Las medidas hechas con sonido van de unos 10.920 a 10.984 metros. La altura del Everest es la oficial, sobre el nivel del mar.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "NOAA, Deep-Sea Research · Revised depth of the Challenger Deep",
+          "url": "https://repository.library.noaa.gov/view/noaa/33477",
+          "fact": "El punto más hondo observado en el abismo Challenger está a 10.935 metros, con un margen de 6 metros."
+        },
+        {
+          "title": "The Kathmandu Post · 8,848.86 metres. That's the height of Mt Everest now",
+          "url": "https://www.kathmandupost.com/national/2020/12/08/it-s-official-mount-everest-is-8-848-86-metres-tall",
+          "fact": "La altura oficial del Everest, anunciada por Nepal y China en 2020, es de 8.848,86 metros."
+        }
+      ],
+      "reasoning": {
+        "heading": "Una montaña que no hace pie",
+        "steps": [
+          "El Everest ronda los 8.800 metros: es la montaña más alta sobre el nivel del mar.",
+          "La fosa es todavía más profunda: casi 11 kilómetros de agua en vertical.",
+          "Sobran 2.086 metros. La cima quedaría a más de dos kilómetros de la superficie, y por fin sin colas."
+        ]
+      },
+      "calc": {
+        "intro": "Restamos la montaña a la profundidad.",
+        "rows": [
+          {
+            "label": "Profundidad de la fosa",
+            "value": "10.935 m",
+            "source": 1
+          },
+          {
+            "label": "Altura del Everest",
+            "value": "− 8.848,86 m",
+            "source": 2
+          }
+        ],
+        "result": "Metros de agua encima"
+      }
+    },
+    {
+      "id": "jornada-2027-03-21-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "arquitectura",
+      "ambito": "mundial",
+      "tag": "Un zoom exagerado",
+      "title": "El Atomium de Bruselas es un cristal de hierro ampliado 165.000 millones de veces. A esa escala, ¿cuántos kilómetros mediría un glóbulo rojo?",
+      "detail": "Es ese edificio de nueve bolas brillantes unidas por tubos, de 102 metros de alto. Medimos el glóbulo rojo de lado a lado. Aviso: no iba a caber en Bruselas.",
+      "unit": "km",
+      "answer": 1237.5,
+      "math": "7,5 milésimas de milímetro × 165.000 millones = 1.237,5 km.",
+      "referenceExpression": "0,0000075 × 165000000000 ÷ 1000",
+      "assumptions": "Tomamos un glóbulo rojo humano de 7,5 milésimas de milímetro de diámetro. Lo normal es que midan entre 7 y 8, así que saldrían entre 1.155 y 1.320 km.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Atomium · History (copia de archivo de la web oficial)",
+          "url": "https://web.archive.org/web/2015/http://atomium.be/History.aspx",
+          "fact": "El Atomium mide 102 metros y representa un cristal elemental de hierro ampliado 165.000 millones de veces."
+        },
+        {
+          "title": "Lecturio · Erythrocytes: Histology",
+          "url": "https://www.lecturio.com/concepts/erythrocytes/",
+          "fact": "Un glóbulo rojo tiene 7,5 micras de diámetro."
+        },
+        {
+          "title": "HORIBA · Erythrocyte (typical shape)",
+          "url": "https://www.horiba.com/deu/healthcare/hematovision/red-blood-cells/normal-mature-rbc/erythrocyte-typical-shape",
+          "fact": "El tamaño típico de un glóbulo rojo es de 7 a 8 micras."
+        }
+      ],
+      "reasoning": {
+        "heading": "Pequeño, pero no tanto",
+        "steps": [
+          "Un milímetro ampliado así mediría 165.000 kilómetros, casi media distancia a la Luna.",
+          "En un milímetro caben unos 133 glóbulos rojos puestos en fila.",
+          "Cada uno mediría 1.237,5 kilómetros. Comparada con un átomo, tu sangre es enorme."
+        ]
+      },
+      "calc": {
+        "intro": "Ampliamos el glóbulo rojo tanto como el cristal.",
+        "rows": [
+          {
+            "label": "Glóbulo rojo",
+            "value": "7,5 micras",
+            "source": 2
+          },
+          {
+            "label": "Ampliación del Atomium",
+            "value": "× 165.000.000.000",
+            "source": 1
+          },
+          {
+            "label": "Micras por kilómetro",
+            "value": "÷ 1.000.000.000"
+          }
+        ],
+        "result": "Kilómetros de glóbulo rojo"
+      }
+    }
+  ]
+}

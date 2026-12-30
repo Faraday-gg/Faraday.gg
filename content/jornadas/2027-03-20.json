@@ -1,0 +1,162 @@
+{
+  "id": "2027-03-20",
+  "name": "Sábado",
+  "theme": "Equinoccio, piezas y balanzas",
+  "questions": [
+    {
+      "id": "jornada-2027-03-20-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "espacio",
+      "ambito": "mundial",
+      "tag": "Un año descompensado",
+      "title": "Del equinoccio de marzo al de septiembre pasan más días que en el camino de vuelta. ¿Cuántos más?",
+      "detail": "Hoy toca equinoccio: el día y la noche duran casi lo mismo. Parten el año en dos mitades, pero quien cortó la tarta no tenía buen pulso.",
+      "unit": "días",
+      "answer": 7.5569444444444445,
+      "math": "186,40 días a la ida − 178,84 días a la vuelta = 7,6 días.",
+      "referenceExpression": "(268417 − 257535) ÷ 1440",
+      "assumptions": "Usamos la hora exacta de los equinoccios de marzo y septiembre de 2027 y de marzo de 2028. De un año a otro cambia muy poco.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Observatorio Naval de Estados Unidos · Estaciones de la Tierra, 2027",
+          "url": "https://aa.usno.navy.mil/api/seasons?year=2027",
+          "fact": "Equinoccios de 2027, en hora universal: 20 de marzo a las 20:25 y 23 de septiembre a las 06:02. La Tierra está más lejos del Sol el 5 de julio."
+        },
+        {
+          "title": "Observatorio Naval de Estados Unidos · Estaciones de la Tierra, 2028",
+          "url": "https://aa.usno.navy.mil/api/seasons?year=2028",
+          "fact": "Equinoccio de marzo de 2028: el día 20 a las 02:17, hora universal."
+        }
+      ],
+      "reasoning": {
+        "heading": "La Tierra también se relaja en julio",
+        "steps": [
+          "La órbita no es un círculo perfecto: a principios de julio estamos en el punto más lejano del Sol, y ahí la Tierra va más despacio.",
+          "Cuenta con el calendario: del 20 de marzo al 23 de septiembre van unos 186 días. Hasta completar el año quedan unos 179.",
+          "Con las horas exactas, la diferencia es de 7,6 días. La primavera y el verano juntos duran una semana larga más en el norte que en el sur."
+        ]
+      },
+      "calc": {
+        "intro": "Restamos una mitad del año de la otra.",
+        "rows": [
+          {
+            "label": "De marzo a septiembre",
+            "value": "186,4007 días",
+            "source": 1
+          },
+          {
+            "label": "De septiembre a marzo",
+            "value": "− 178,8438 días",
+            "source": 2
+          }
+        ],
+        "result": "Días de diferencia"
+      }
+    },
+    {
+      "id": "jornada-2027-03-20-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "hogar",
+      "ambito": "mundial",
+      "tag": "Primero, los bordes",
+      "title": "En un rompecabezas de 1.000 piezas, ¿cuántas son del borde?",
+      "detail": "Uno rectangular, de 40 piezas de largo por 25 de alto. Las esquinas también cuentan, y la que falta siempre está debajo del sofá.",
+      "unit": "piezas",
+      "answer": 126,
+      "math": "Dos lados de 40 y dos de 25 son 130. Quitamos las 4 esquinas contadas dos veces: 126.",
+      "referenceExpression": "2 × 40 + 2 × 25 − 4",
+      "assumptions": "Es el corte de 40 × 25. No todas las marcas lo usan: Ravensburger hace los suyos de 36 × 28, que son 1.008 piezas en total y 124 de borde.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Robotime · Cómo calcular las piezas del borde en un rompecabezas de 1000 piezas",
+          "url": "https://www.robotimeonline.com/blogs/all-blogs/how-to-calculate-the-edge-pieces-in-a-1000-piece-jigsaw-puzzle",
+          "fact": "Un rompecabezas rectangular de 1.000 piezas, de 40 × 25, suele tener 126 piezas de borde."
+        },
+        {
+          "title": "Ravensburger · Puzzle FAQ",
+          "url": "https://ravensburger-en.mindtouch.us/Product_Information/Ravensburger/Puzzles/Puzzle_FAQ",
+          "fact": "Sus rompecabezas de 1.000 piezas llevan 36 en el lado largo y 28 en el corto: 1.008 en total."
+        }
+      ],
+      "reasoning": {
+        "heading": "La trampa está en las esquinas",
+        "steps": [
+          "Suma los cuatro lados: 40 + 40 + 25 + 25 = 130.",
+          "Cada esquina pertenece a dos lados, así que la has contado dos veces. Sobran 4.",
+          "Quedan 126, más o menos una de cada ocho. Las otras 874 son cielo azul, todas iguales."
+        ]
+      },
+      "calc": {
+        "intro": "Sumamos los cuatro lados y descontamos las esquinas repetidas.",
+        "rows": [
+          {
+            "label": "Los dos lados largos",
+            "value": "80 piezas",
+            "source": 1
+          },
+          {
+            "label": "Los dos lados cortos",
+            "value": "+ 50 piezas",
+            "source": 1
+          },
+          {
+            "label": "Esquinas repetidas",
+            "value": "− 4"
+          }
+        ],
+        "result": "Piezas del borde"
+      }
+    },
+    {
+      "id": "jornada-2027-03-20-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "naturaleza",
+      "ambito": "mundial",
+      "tag": "Ganamos por goleada",
+      "title": "En una balanza, ¿cuántas veces pesa más la humanidad que todos los mamíferos salvajes de tierra firme juntos?",
+      "detail": "En un plato, todas las personas. En el otro, elefantes, ciervos, jabalíes, ratones de campo y demás. Las ballenas se quedan en el agua, y las vacas y los perros no cuentan como salvajes.",
+      "unit": "veces",
+      "answer": 21,
+      "math": "420 millones de toneladas de personas ÷ 20 millones de mamíferos salvajes de tierra = 21.",
+      "referenceExpression": "420 ÷ 20",
+      "assumptions": "Son estimaciones redondeadas de un estudio de 2025, con la población de 2020. La de los animales salvajes es la menos segura, porque muchas especies apenas se han contado.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Nature Communications · The global biomass of mammals since 1850",
+          "url": "https://www.nature.com/articles/s41467-025-63888-z",
+          "fact": "La humanidad pesa unos 420 millones de toneladas y los mamíferos salvajes terrestres, unos 20 millones."
+        }
+      ],
+      "reasoning": {
+        "heading": "El plato se cae de nuestro lado",
+        "steps": [
+          "Unos 8.000 millones de personas, a algo más de 50 kilos de media contando a los niños, son 420 millones de toneladas.",
+          "Los elefantes impresionan, pero quedan pocos. Todos los mamíferos salvajes de tierra suman unos 20 millones: 2,5 kilos por persona.",
+          "Pesamos 21 veces más. Y eso sin haber subido las vacas a la balanza."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos un plato de la balanza entre el otro.",
+        "rows": [
+          {
+            "label": "Peso de la humanidad",
+            "value": "420 millones de t",
+            "source": 1
+          },
+          {
+            "label": "Mamíferos salvajes de tierra",
+            "value": "÷ 20 millones de t",
+            "source": 1
+          }
+        ],
+        "result": "Veces más pesada"
+      }
+    }
+  ]
+}
