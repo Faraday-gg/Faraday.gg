@@ -47,7 +47,7 @@ Nunca se escriben en el repositorio, en la bitácora ni en el chat de un agente 
     ```
 
 - [ ] **7. Aplicar la migración `20261110120000_jornadas_generadas`** (Luis, o un agente con su confirmación expresa)
-  - **Antes hay que corregirla:** la tarea programada llama a `https://faraday-gg.vercel.app`, que responde 402 desde que Vercel pausó esa cuenta. Tiene que llamar a la dirección de producción que esté en uso.
+  - La tarea llama a `https://faraday-gg-two.vercel.app`. Si para entonces la web tiene dominio propio, cambia antes esa dirección en la migración.
   - Admite `source = 'ia'` en `days`, activa `pg_cron` y `pg_net` y programa la tarea `generar-jornada` a las 00:01 de Madrid. Ver [base-de-datos.md](../base-de-datos.md).
   - Apuntarlo en la [bitácora](../bitacora/) y marcar la migración como aplicada en `base-de-datos.md`.
 

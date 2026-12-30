@@ -50,11 +50,11 @@ final class RecorridoTests: XCTestCase {
     @MainActor
     func test4SeRespondeUnaPregunta() throws {
         let app = abrir()
-        portada(app).tap()
+        let reto = portada(app)
         let campo = app.webViews.textFields.matching(
             NSPredicate(format: "label BEGINSWITH %@ OR placeholderValue BEGINSWITH %@", "Tu estimación", "Tu estimación")
         ).firstMatch
-        XCTAssertTrue(campo.waitForExistence(timeout: espera), "El reto no empieza")
+        XCTAssertTrue(entrar(reto, hasta: campo, app), "El reto no empieza")
         foto("3-pregunta")
         campo.tap()
         campo.typeText("1500")
@@ -76,9 +76,8 @@ final class RecorridoTests: XCTestCase {
     @MainActor
     func test5LosDialogosVanEnEspanol() throws {
         let app = abrir()
-        portada(app).tap()
         let bloc = boton("Abrir calculadora y notas", app)
-        XCTAssertTrue(bloc.waitForExistence(timeout: espera), "No se abre ninguna pregunta")
+        XCTAssertTrue(entrar(portada(app), hasta: bloc, app), "No se abre ninguna pregunta")
         bloc.tap()
         for nombre in ["7", "Multiplicar", "8", "Calcular resultado"] {
             let tecla = app.webViews.buttons.matching(NSPredicate(format: "label == %@", nombre)).firstMatch
@@ -107,8 +106,7 @@ final class RecorridoTests: XCTestCase {
     func test6SeAbreAscension() throws {
         let app = abrir()
         _ = portada(app)
-        boton("Ascensión", app).tap()
-        XCTAssertTrue(boton("Despegar", app).waitForExistence(timeout: espera), "Ascensión no se abre")
+        XCTAssertTrue(entrar(boton("Ascensión", app), hasta: boton("Despegar", app), app), "Ascensión no se abre")
         sinProhibidas("Ascensión", app)
         foto("7-ascension")
     }
@@ -117,12 +115,16 @@ final class RecorridoTests: XCTestCase {
     func test7VuelveDeSegundoPlano() throws {
         let app = abrir()
         _ = portada(app)
+        // Se mira la pantalla de inicio y no «app.state»: con el Mac cargado, sigue diciendo que la app está delante.
+        let icono = XCUIApplication(bundleIdentifier: "com.apple.springboard").icons["Faraday"].firstMatch
+        XCTAssertFalse(icono.exists && icono.isHittable, "Con la app delante, su icono no debería poder tocarse")
         XCUIDevice.shared.press(.home)
+        XCTAssertTrue(seCumple { icono.exists && icono.isHittable }, "La app no ha pasado a segundo plano")
+        // Un rato fuera, para que iOS llegue a pausar la web.
         Thread.sleep(forTimeInterval: 8)
-        XCTAssertNotEqual(app.state, .runningForeground, "La app no ha pasado a segundo plano")
-        app.activate()
-        XCTAssertTrue(app.wait(for: .runningForeground, timeout: espera), "La app no vuelve")
-        XCTAssertTrue(portada(app).isHittable, "Al volver, la portada no responde")
+        icono.tap()
+        let reto = portada(app)
+        XCTAssertTrue(seCumple { reto.isHittable }, "Al volver, la portada no responde")
         foto("8-vuelta")
     }
 
@@ -131,10 +133,39 @@ final class RecorridoTests: XCTestCase {
     @MainActor
     private func abrir() -> XCUIApplication {
         let app = XCUIApplication()
+        cerrar(app)
         app.launchArguments += ["-AppleLanguages", "(es-ES)", "-AppleLocale", "es_ES"]
         app.launch()
         XCTAssertTrue(app.webViews.firstMatch.waitForExistence(timeout: espera), "La app se abre sin la web")
         return app
+    }
+
+    /// launch() cierra antes la app que quedó abierta y, con el Mac cargado, da la prueba por mala si tarda, aunque se cierre
+    /// un poco después. Aquí se cierra aparte: ese aviso no cuenta, pero la app tiene que acabar cerrada.
+    @MainActor
+    private func cerrar(_ app: XCUIApplication) {
+        let abierta: [XCUIApplication.State] = [.runningForeground, .runningBackground, .runningBackgroundSuspended]
+        guard abierta.contains(app.state) else { return }
+        let opciones = XCTExpectedFailure.Options()
+        opciones.isStrict = false
+        opciones.issueMatcher = { $0.compactDescription.contains("Failed to terminate") }
+        continueAfterFailure = true
+        XCTExpectFailure("El simulador tarda en cerrar la app", options: opciones) { app.terminate() }
+        continueAfterFailure = false
+        XCTAssertTrue(seCumple { !abierta.contains(app.state) }, "La app de la prueba anterior no se cierra")
+    }
+
+    /// Toca un juego y espera a que se abra. La primera vez, la app enseña antes su capítulo de la guía (dist/guia.js):
+    /// «Saltar» lo cierra y abre el juego sin volver a tocarlo.
+    @MainActor
+    private func entrar(_ juego: XCUIElement, hasta dentro: XCUIElement, _ app: XCUIApplication) -> Bool {
+        let saltar = boton("Saltar", app)
+        juego.tap()
+        return seCumple {
+            if dentro.exists { return true }
+            if saltar.exists { saltar.tap() }
+            return false
+        }
     }
 
     @MainActor
@@ -190,8 +221,13 @@ final class RecorridoTests: XCTestCase {
 
     @MainActor
     private func seVa(_ elemento: XCUIElement) -> Bool {
+        seCumple { !elemento.exists }
+    }
+
+    @MainActor
+    private func seCumple(_ condicion: () -> Bool) -> Bool {
         let limite = Date().addingTimeInterval(espera)
-        while elemento.exists {
+        while !condicion() {
             if Date() > limite { return false }
             RunLoop.current.run(until: Date().addingTimeInterval(0.5))
         }

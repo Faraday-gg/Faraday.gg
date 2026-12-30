@@ -26,5 +26,12 @@
     // Por detrás del primero, el redondeo no puede decir que superas a todos.
     return `Superas al ${position>1?Math.min(99,percentile):percentile}\u00a0% de las otras ascensiones completadas de esta edición.`;
   }
-  window.AscensionChart={render,standing};
+  // Lo mismo en dos golpes de vista, para la primera pantalla del final. Sin nadie más con quien comparar, null.
+  function brief({position,percentile,others,total,tied}){
+    if(!(others>0))return null;
+    const n=value=>new Intl.NumberFormat('es-ES',{useGrouping:'always'}).format(value),place=`Puesto ${n(position)} de ${n(total)}`;
+    if(position===1)return {title:tied>1?'Compartes el primer puesto':'Vas en cabeza',detail:place};
+    return percentile>0?{title:`Mejor que el ${Math.min(99,percentile)}\u00a0%`,detail:place}:{title:place,detail:'Mañana, otra oportunidad'};
+  }
+  window.AscensionChart={render,standing,brief};
 })();

@@ -1,6 +1,6 @@
 -- Jornadas generadas cada noche con la API de OpenAI (lib/generar.mjs, decisión 0017).
 -- 1. days.source admite 'ia'.
--- 2. pg_cron llama a las 00:01 de Madrid a https://faraday-gg.vercel.app/api/generar-dia con pg_net.
+-- 2. pg_cron llama a las 00:01 de Madrid a https://faraday-gg-two.vercel.app/api/generar-dia con pg_net.
 --    pg_cron trabaja en UTC: se programa a las 22:01 y a las 23:01 UTC, que son las 00:01 de Madrid
 --    en horario de verano y de invierno. La otra llamada es un reintento inofensivo: si la jornada ya
 --    existe, la API no hace nada.
@@ -20,7 +20,7 @@ select cron.schedule(
   '1 22,23 * * *',
   $$
   select net.http_post(
-    url := 'https://faraday-gg.vercel.app/api/generar-dia',
+    url := 'https://faraday-gg-two.vercel.app/api/generar-dia',
     headers := jsonb_build_object(
       'Content-Type', 'application/json',
       'Authorization', 'Bearer ' || coalesce((select decrypted_secret from vault.decrypted_secrets where name = 'cron_secret'), '')
