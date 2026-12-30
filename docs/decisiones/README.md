@@ -169,6 +169,7 @@ Registro de decisiones tomadas. Cada una en un archivo numerado `NNNN-titulo-bre
 | [0163](0163-premios-de-plus-a-la-vista.md) | Los premios de la pista Plus, a la vista y sin cofres al azar | Implementada | 2026-12-30 |
 | [0164](0164-desistimiento-y-titular.md) | Desistir de Plus en 14 días y contratar con todo claro | Implementada; el cobro sigue apagado | 2026-12-30 |
 | [0165](0165-armario-sin-marcas.md) | El armario, con marcas de la casa y sin personajes ajenos | Aceptada | 2026-12-30 |
+| [0167](0167-temporada-2-y-plus-sin-faradios.md) | Temporada 2 del pase, «La feria del buen ojo», con seis piezas que no vuelven; la pista Plus deja de dar faradios | Implementada, sin publicar | 2026-12-30 |
 
 ## Plantilla
 

@@ -443,6 +443,33 @@ export default kit=>{
       // Cuerpo y antenas: hacen de puente.
       pinta(head,mat('#5b2bb8'),[pon(new THREE.CapsuleGeometry(.036,.16,5,12),[0,EY,.685])]);
       pinta(head,oro,[puente(EY-.01,.16,.016,.045),LADOS.flatMap(s=>[tubo([[s*.012,EY+.09,.69],[s*.035,EY+.15,.7],[s*.085,EY+.185,.7]],.011,10,6),bola(.024,[s*.092,EY+.19,.7])])],.007);
+    },true),
+    // ===== La feria del buen ojo (temporada 2 del pase) =====
+    'doble-diana':pieza(ctx=>{
+      const {head}=ctx,rojo=mat('#e5383b'),crema=mat('#fff3d9'),oro=metal('#f6f6f6','or');
+      pinta(head,rojo,[marcos(ovalo(.202),ovalo(.14),{z1:.08,canto:.016}),patilla(.39,{y:.0,h:.026})]);
+      pinta(head,crema,[marcos(ovalo(.146),ovalo(.076),{z0:.02,z1:.078,canto:.008}),puente(EY+.02,.02,.024,.05)],.007);
+      pinta(head,rojo,[cristales(ovalo(.079),{z:.07,domo:.016})],.007);
+      // El dardo, clavado en el centro de una. Con casco cerrado no cabe.
+      if(casco(ctx))return;
+      const d=new THREE.Group(),aleta=new THREE.Shape([[.008,0],[.07,.035],[.07,.12],[.008,.085]].map(p=>new THREE.Vector2(...p)));d.position.set(EX,EY,zc(EX)+.08);d.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(.5,.42,.76).normalize());head.add(d);
+      pinta(d,oro,[pon(new THREE.CylinderGeometry(.021,.012,.085,12),[0,.075,0]),pon(new THREE.CylinderGeometry(.006,.006,.05,6),[0,.02,0])],.008);
+      pinta(d,mat('#16213f'),[pon(new THREE.CylinderGeometry(.011,.011,.11,8),[0,.165,0])],.006);
+      pinta(d,mat('#22b8a8'),[0,1,2,3].map(i=>pon(new THREE.ExtrudeGeometry(aleta,{depth:.012,bevelEnabled:false}).translate(0,0,-.006),[0,.145,0],[0,i*PI/2+.5,0])),.009);
+    },true),
+    'doble-noria':pieza(({head})=>{
+      const oro=metal('#f6f6f6','or'),R=.158,bolita=(r,p)=>pon(new THREE.SphereGeometry(r,8,5),p),gira=(n,f,giro=0)=>LADOS.flatMap(s=>Array.from({length:n},(_,i)=>{const a=giro+i/n*PI*2;return f(s,a,i,s*EX+cos(a)*R,EY+sin(a)*R)}));
+      // Cielo de noche con estrellas; delante, la rueda: aro rojo, radios y eje.
+      pinta(head,luz(paint((c,S)=>{const g=c.createRadialGradient(S/2,S*.62,4,S/2,S/2,S*.55);g.addColorStop(0,'#3d5fb0');g.addColorStop(1,'#16213f');c.fillStyle=g;c.fillRect(0,0,S,S);const r=rand(21);c.fillStyle='#fff3d9';for(let i=0;i<22;i++){c.beginPath();c.arc(r()*S,r()*S,1+r()*1.8,0,7);c.fill()}},128)),[cristales(ovalo(.156),{z:.03})],0);
+      pinta(head,mat('#22b8a8'),[LADOS.flatMap(s=>[-1,1].map(d=>pon(new THREE.CapsuleGeometry(.011,.21,3,8),[s*EX+d*.052,EY-.107,zc(EX)+.05],[0,0,d*.45]))),LADOS.map(s=>pon(box(5),[s*EX,EY-.222,zc(EX)+.05],[],[.125,.016,.03]))],.008);
+      pinta(head,mat('#fff3d9'),gira(4,(s,a)=>pon(new THREE.CapsuleGeometry(.0065,R*2-.03,1,5),[s*EX,EY,zc(EX)+.066],[0,s*.12,a-PI/2]),PI/8),.005);
+      pinta(head,mat('#e5383b'),[marcos(ovalo(R+.018),ovalo(R-.012),{z1:.072,canto:.008}),puente(EY+.02,.02,.02,.045),patilla(.36,{y:.0,h:.024})]);
+      pinta(head,oro,[par(s=>arandela(s,.085,.007,.068)),LADOS.map(s=>bola(.028,[s*EX,EY,zc(EX)+.08],[1,1,.8]))],.007);
+      // Cabinas: cuelgan derechas del aro, cada una con su techo.
+      const cabina=(x,y)=>pon(blob(new THREE.SphereGeometry(1,8,6),4),[x,y-.014,zc(x)+.088],[],[.031,.026,.024]),techo=(x,y)=>pon(new THREE.CylinderGeometry(.008,.036,.022,8),[x,y+.021,zc(x)+.088]);
+      ['#e5383b','#ffc93c','#22b8a8','#ff8a2a'].forEach((color,k)=>pinta(head,mat(color),gira(8,(s,a,i,x,y)=>i%4===k&&cabina(x,y),PI/8),.008));pinta(head,mat('#fff3d9'),gira(8,(s,a,i,x,y)=>techo(x,y),PI/8),.007);
+      // Bombillas encendidas entre cabina y cabina.
+      const foco=(r,z)=>gira(8,(s,a,i,x,y)=>bolita(r,[x,y,zc(x)+z]));pinta(head,flat('#ffd23f'),foco(.02,.08),.007);pinta(head,flat('#fffbe0'),foco(.01,.095),0);vidrio(head,'#ffd95e',.28,foco(.036,.08));
     },true)
   };
 

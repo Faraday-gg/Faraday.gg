@@ -4,6 +4,8 @@
 //
 //   node scripts/simular-economia.mjs            tabla de los tres perfiles con las reglas de hoy y las propuestas
 //   node scripts/simular-economia.mjs 365 400    días simulados y jugadores por perfil
+//   node scripts/simular-economia.mjs pase t2    cuánto se tarda en subir el pase de esa temporada, por perfil
+//   node scripts/simular-economia.mjs pase t2 diario plus 200    un solo perfil, en JSON
 //
 // Los cofres y el catálogo son los de verdad (dist/chests.js y dist/avatar.js). Los premios de dist/progress.js y
 // dist/duel.js están copiados en HOY porque esos archivos necesitan la página; tests/economia.test.mjs avisa si cambian.
@@ -11,7 +13,8 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import {pathToFileURL} from 'node:url';
 import {trendPrize} from '../lib/premios.mjs';
-import {SEASONS,TRACKS,CHAINS,CHAIN_REWARDS} from '../lib/pase.mjs';
+import {PASS,PP,SEASONS,TRACKS,chainsOf,stepReward,seasonOf,passLevel,passGain,passClaim,claimables,claimPlusMission,claimChain,plusDailyIds,plusWeeklyIds,PLUS_MISSIONS} from '../lib/pase.mjs';
+import {MISSIONS as REAL,roll,addAnswer,addDay,addDuel,missions,claim} from '../lib/misiones.mjs';
 
 const page={};page.window=page;vm.createContext(page);
 for(const file of ['dist/avatar.js','dist/chests.js'])vm.runInContext(fs.readFileSync(new URL('../'+file,import.meta.url),'utf8'),page,{filename:file});
@@ -85,7 +88,7 @@ export function catalog(body='hombre',{wide=true}={}){
 // que completó el catálogo (o null) y una foto diaria del saldo.
 export function simulate({rules=HOY,profile=PERFILES.diario,days=180,seed=1,body='hombre'}={}){
   const random=seeded(seed*7919+17),missing=new Map(catalog(body,rules).map(item=>[item.key,item]));
-  const total=missing.size,emitted={},spent={},s={coins:0,xp:0,streak:0,charge:0,pity:0,chests:0,itemValue:0,target:null,complete:null,earnedToday:0,week:null,moved:0,daily:[],flow:[]};
+  const total=missing.size,enTienda=new Set(missing.keys()),emitted={},spent={},s={coins:0,xp:0,streak:0,charge:0,pity:0,chests:0,itemValue:0,target:null,complete:null,earnedToday:0,week:null,moved:0,daily:[],flow:[]};
   const add=(bag,key,amount)=>{bag[key]=(bag[key]||0)+amount},sum=bag=>Object.values(bag).reduce((a,b)=>a+b,0);
   // Lo que se gana pasa por el tope diario, si lo hay. Lo que sale de un cofre o de vender no cuenta para el tope.
   function earn(source,amount,capped=true){
@@ -176,6 +179,15 @@ export function simulate({rules=HOY,profile=PERFILES.diario,days=180,seed=1,body
     if(done<3&&rules.reroll&&profile.rerolls&&random()<profile.rerolls/7)pay('repetir misión',rules.reroll.price);
     if(done===3)set(rules.dailySet);
     for(const id of week.ids)if(!week.done.has(id)&&MISSIONS[id].test(week)){week.done.add(id);earn('misiones',MISSIONS[id].coins);gain(rules.missionXp);if(week.done.size===3)set(rules.weeklySet)}
+    // Escenario opcional: los premios de un pase de batalla, día a día (el diario de simulatePass), temporada tras temporada.
+    for(const prize of rules.pass?.[(day-1)%rules.pass.length]||[]){
+      if(prize.coins)earn('pase',prize.coins,false);
+      if(prize.chest)open(prize.chest);
+      if(!prize.keys)continue;
+      // La pieza que ve este cuerpo; las exclusivas del pase no están en la tienda y ni se quitan de ella ni se repiten.
+      const key=prize.keys.find(one=>enTienda.has(one));if(!key)continue;
+      if(missing.has(key))missing.delete(key);else earn('pase (pieza repetida)',prize.repeat,false);
+    }
     // Gastos pequeños: pistas, votos, propuestas y comisión del mercado.
     if(d.today&&random()<profile.hints)pay('pistas',rules.hint);
     if(day%7===0){
@@ -208,9 +220,9 @@ export function average({rules,profile,days=180,players=200}){
 }
 
 // Lo que da una temporada del pase en cada pista, niveles e hitos aparte (decisiones 0133 y 0163): faradios, piezas y
-// cofres, y su valor con los precios de la tienda. La pieza de hombre y la de mujer cuentan como una.
+// cofres, y su valor con los precios de la tienda (worth en las exclusivas del pase). La pieza de hombre y la de mujer cuentan como una.
 export function passValue(season=SEASONS.at(-1)){
-  const price=key=>{const cut=key.indexOf(':');return Avatar.find(key.slice(0,cut),key.slice(cut+1)).price},out={};
+  const price=key=>{const cut=key.indexOf(':');const item=Avatar.find(key.slice(0,cut),key.slice(cut+1));return item.worth||item.price},out={};
   const add=(name,reward)=>{
     const row=out[name]??={faradios:0,piezas:0,cofres:0,valor:0,'si ya se tienen':0};if(!reward)return;
     const coins=reward.kind==='coins'?reward.amount:reward.coins||0,type=reward.kind==='chest'?reward.type:reward.chest;
@@ -220,14 +232,116 @@ export function passValue(season=SEASONS.at(-1)){
   };
   for(const [slot,track] of TRACKS.entries()){
     for(const row of season.rewards)add(track+' · niveles',row[slot]);
-    for(const chain of CHAINS.filter(one=>one.track===track)){for(const step of CHAIN_REWARDS[track])add(track+' · hitos',step);add(track+' · hitos',chain.last)}
+    for(const chain of chainsOf(season).filter(one=>one.track===track))for(const index of chain.goals.keys())add(track+' · hitos',stepReward(chain,index));
   }
   return out;
 }
 
-if(import.meta.url===pathToFileURL(process.argv[1]||'').href){
+// --- Cuánto se tarda en subir el pase ---
+// Juega la temporada día a día, con sus fechas y las reglas de verdad (lib/misiones.mjs y lib/pase.mjs). Lo único supuesto son
+// las costumbres: la puntería y las partidas al día son las del jugador diario de PERFILES. chase = con qué probabilidad juega,
+// un día que entra, un reto del archivo o un duelo de más porque se lo pide una misión del día; tope = lo más que juega en un día.
+export const COSTUMBRES={sigma:PERFILES.diario.sigma,enters:PERFILES.diario.playToday,archive:PERFILES.diario.archive,duels:PERFILES.diario.duels,chase:.5,tope:{archive:2,duels:3}};
+export const RITMOS={
+  diario:{name:'Entra a diario'},
+  'tres-dias':{name:'Tres días por semana',week:3},
+  'sin-duelos':{name:'A diario, sin duelos',duels:0},
+  // Quien llega con la temporada 2 empezada, el 22-2-2027: el día 22. En la 1, el mismo día de temporada.
+  tarde:{name:'A diario desde el día 22',from:22}
+};
+const datesOf=season=>{const list=[];for(let at=Date.parse(season.from+'T12:00:00Z'),to=Date.parse(season.to+'T12:00:00Z');at<=to;at+=86400000)list.push(new Date(at).toISOString().slice(0,10));return list};
+
+// Duelos enteros contra Faraday-bot con el motor del juego (lib/duelos.mjs) y un reloj simulado: [{result, rounds}].
+// Quien juega estima con la misma dispersión que en el reto (sigma, en logaritmo natural).
+export async function botDuels({sigma=COSTUMBRES.sigma,count=2000,seed=1}={}){
+  const {createDuels,memoryDuels}=await import('../lib/duelos.mjs');
+  const random=seeded(seed*7919+17),player='00000000-0000-4000-8000-000000000001',list=[];let clock=Date.parse('2027-02-01T12:00:00Z');
+  const questions=new Map(Array.from({length:60},(_,n)=>['q'+n,{id:'q'+n,title:'',unit:'',category:'',answer:Number((10**(random()*8)).toPrecision(3))}]));
+  while(list.length<count){
+    const store=memoryDuels(),duels=createDuels({duels:store,questions,pool:()=>[...questions.keys()],now:()=>clock,random,voice:null});
+    const {id}=(await duels.handle({action:'crear',player})).body;await duels.handle({action:'bot',player,id});clock+=6000;
+    for(;;){
+      const {state}=await store.get(id),{answer}=questions.get(state.questions[state.rounds.length-1]);
+      if(state.status==='finished'){list.push({result:state.winner==='draw'?'draw':state.winner===0?'win':'loss',rounds:state.rounds.length});break}
+      const guess=answer*Math.exp(sigma*Math.sqrt(-2*Math.log(1-random()))*Math.cos(2*Math.PI*random()));
+      // En 50 segundos ha respondido el bot, ha pasado el resultado y corre la ronda siguiente.
+      await duels.handle({action:'responder',player,id,guess});clock+=50000;await duels.handle({action:'estado',player,id});
+    }
+  }
+  return list;
+}
+
+// Una temporada de un jugador. duelos = los de botDuels, de donde se sortea cada resultado. Devuelve el día en que llega al último
+// nivel (o null), el nivel final, los puntos por origen, el día en que acaba cada hito y los premios recogidos cada día.
+export function simulatePass({season=SEASONS.at(-1),ritmo=RITMOS.diario,plus=false,seed=1,duelos}){
+  const me={...COSTUMBRES,...ritmo},random=seeded(seed*7919+17),dates=datesOf(season),points={},chains={},prizes=dates.map(()=>[]),played={days:0,answers:0,archive:0,duels:0,wins:0},plusDone={day:0,week:0};
+  let stats=null,top=null,level=1,asked=0,week=[];
+  const add=(name,pp)=>{points[name]=(points[name]||0)+pp};
+  dates.forEach((today,index)=>{
+    const weekday=(new Date(today+'T12:00:00Z').getUTCDay()+6)%7;
+    if(!weekday||!index)week=sample([0,1,2,3,4,5,6].filter(day=>index||day>=weekday),me.week||0,random);
+    const enters=me.week?week.includes(weekday):random()<me.enters;
+    if(index+1<(me.from||1)||!enters)return;
+    stats=roll(stats,today);played.days++;
+    const day={archive:0,duels:0};
+    const jornada=kind=>{for(let n=0;n<3;n++){played.answers++;addAnswer(stats,{question:'q'+asked++,factor:Math.exp(Math.abs(me.sigma*Math.sqrt(-2*Math.log(1-random()))*Math.cos(2*Math.PI*random())))})}addDay(stats,kind,today)};
+    const archive=()=>{day.archive++;played.archive++;jornada('archivo')};
+    const duel=()=>{const {result,rounds}=duelos[Math.floor(random()*duelos.length)];day.duels++;played.duels++;if(result==='win')played.wins++;addDuel(stats,{id:'d'+seed+'x'+played.duels,result,abandoned:false,bot:true,rounds,day:today})};
+    jornada('reto');
+    for(let n=Math.min(me.tope.archive,times(me.archive,random));n>0;n--)archive();
+    for(let n=me.duels?Math.min(me.tope.duels,times(me.duels,random)):0;n>0;n--)duel();
+    // Las misiones del día que le quedan y puede recoger, si están a su alcance con lo que juega como mucho en un día.
+    if(random()<me.chase){
+      const left=(counts,room)=>[...missions(stats,today).filter(one=>one.scope==='day').map(one=>REAL[one.id]),...(plus?plusDailyIds(today).map(id=>PLUS_MISSIONS[id]):[])]
+        .some(one=>counts[one.count]&&one.goal>(stats.day.c[one.count]||0)&&one.goal-(stats.day.c[one.count]||0)<=counts[one.count]*room);
+      while(left({archive:1,answers:3},me.tope.archive-day.archive))archive();
+      while(me.duels&&left({duels:1,wins:1},me.tope.duels-day.duels))duel();
+    }
+    // Recoge todo lo que ha completado, como lib/comunidad.mjs: cada misión da sus puntos y el conjunto entero, algo más.
+    for(const [scope,name,one,set] of [['day','misiones del día',PP.day,PP.daySet],['week','misiones de la semana',PP.week,PP.weekSet]]){
+      let got=0;for(const mission of missions(stats,today))if(mission.scope===scope&&claim(stats,mission.id,today)){got++;add(name,passGain(stats,one,today))}
+      if(got&&missions(stats,today).filter(mission=>mission.scope===scope).every(mission=>mission.claimed))add(name,passGain(stats,set,today));
+    }
+    if(plus)for(const [scope,ids] of [['day',plusDailyIds(today)],['week',plusWeeklyIds(today)]])for(const id of ids){
+      const got=claimPlusMission(stats,id,{today,plus});if(got){plusDone[scope]++;add('misiones Plus',got.pp)}
+    }
+    const keep=reward=>prizes[index].push({coins:reward.kind==='coins'?reward.amount:reward.coins,chest:reward.kind==='chest'?reward.type:reward.chest,...(reward.kind==='item'?{keys:reward.keys,repeat:reward.repeat}:{})});
+    for(const chain of chainsOf(season))for(let got;(got=claimChain(stats,chain.id,{today,plus}));){
+      add('hitos '+(chain.track==='plus'?'Plus':'gratis'),got.pp);keep(got);if(got.step===chain.goals.length)chains[chain.id]=index+1;
+    }
+    for(const one of claimables(stats.pass,plus))keep(passClaim(stats.pass,one.level,one.track,{plus}));
+    level=passLevel(stats.pass.pp,season);if(level>=PASS.levels)top??=index+1;
+  });
+  return {top,level,pp:stats?.pass?.pp||0,points,chains,prizes,played,plusDone};
+}
+
+// Muchos jugadores del mismo ritmo. Los días son días de la temporada (el 1 es el primero); null = no llega.
+export function averagePass({season,ritmo,plus,players=200,duelos}){
+  const runs=Array.from({length:players},(_,seed)=>simulatePass({season,ritmo,plus,seed:seed+1,duelos})),days=datesOf(season).length;
+  const at=(list,q)=>{const value=[...list].sort((a,b)=>a-b)[Math.min(list.length-1,Math.ceil(q*list.length)-1)];return Number.isFinite(value)?value:null},mean=pick=>runs.reduce((sum,run)=>sum+pick(run),0)/players;
+  const tops=runs.map(run=>run.top??Infinity),pp=mean(run=>run.pp),coins=run=>run.prizes.flat().reduce((sum,prize)=>sum+(prize.coins||0),0);
+  return {dias:days,jugadores:players,llegan:tops.filter(Number.isFinite).length/players,dia:at(tops,.5),peor10:at(tops,.9),nivel:at(runs.map(run=>run.level),.5),nivelPeor10:at(runs.map(run=>run.level),.1),puntos:Math.round(pp),
+    origen:Object.fromEntries([...new Set(runs.flatMap(run=>Object.keys(run.points)))].map(name=>[name,mean(run=>run.points[name]||0)/pp])),
+    hitos:Object.fromEntries(chainsOf(season).filter(chain=>chain.track==='free'||plus).map(chain=>{const ends=runs.map(run=>run.chains[chain.id]??Infinity);return [chain.id,{acaban:ends.filter(Number.isFinite).length/players,dia:at(ends,.5),peor10:at(ends,.9)}]})),
+    jugado:Object.fromEntries(Object.keys(runs[0].played).map(name=>[name,mean(run=>run.played[name])])),faradiosDirectos:mean(coins),
+    misionesPlus:{day:mean(run=>run.plusDone.day),week:mean(run=>run.plusDone.week)}};
+}
+
+async function mainPass([id='t2',ritmo,plan,players=200]){
+  const season=seasonOf(id),duelos=await botDuels();
+  if(ritmo){console.log(JSON.stringify(averagePass({season,ritmo:RITMOS[ritmo],plus:plan==='plus',players:Number(players),duelos}),null,1));return}
+  const pct=n=>Math.round(n*100)+' %';
+  console.log(`Temporada ${season.n}, contra Faraday-bot: gana ${pct(duelos.filter(one=>one.result==='win').length/duelos.length)} de ${duelos.length} duelos`);
+  console.table(Object.fromEntries(Object.values(RITMOS).flatMap(one=>[false,true].map(plus=>{
+    const r=averagePass({season,ritmo:one,plus,players:Number(players),duelos});
+    return [one.name+(plus?' (Plus)':''),{'llega al 30':r.dia?'día '+r.dia:'no','peor 10 %':r.peor10?'día '+r.peor10:'no',llegan:pct(r.llegan),nivel:r.nivel,'nivel, peor 10 %':r.nivelPeor10,...Object.fromEntries(Object.entries(r.origen).map(([name,share])=>[name,pct(share)])),'hitos que acaba (la mitad o más)':Object.entries(r.hitos).filter(([,hito])=>hito.dia).map(([name,hito])=>`${name} (${hito.dia})`).join(', ')}];
+  }))));
+}
+
+if(import.meta.url===pathToFileURL(process.argv[1]||'').href&&process.argv[2]==='pase')await mainPass(process.argv.slice(3));
+else if(import.meta.url===pathToFileURL(process.argv[1]||'').href){
   const days=Number(process.argv[2])||180,players=Number(process.argv[3])||200,int=n=>Math.round(n).toLocaleString('es-ES'),pct=n=>Math.round(n*100)+' %';
-  console.log('== Pase de batalla: lo que da una temporada (no entra en la simulación) ==');console.table(passValue());
+  for(const season of SEASONS){console.log(`== Pase de batalla, temporada ${season.n}: lo que da (no entra en la simulación) ==`);console.table(passValue(season))}
   for(const rules of [HOY,PROPUESTA]){
     console.log(`\n== ${rules.name}: ${days} días, ${players} jugadores por perfil ==`);
     console.table(Object.fromEntries(Object.values(PERFILES).map(profile=>{

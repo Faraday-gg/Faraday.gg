@@ -613,8 +613,9 @@
   // Las piezas de un hueco: las del catálogo y, detrás, las versiones con acabado que se tengan (decisión 0072).
   function piecesOf(part,body){
     const extra=state.owned.map(key=>{const [itemSlot,id]=String(key).split(':');return itemSlot===part&&id&&id.includes('--')?Avatar.find(itemSlot,id):null}).filter(item=>item&&(!item.for||item.for===body));
-    // En la app de iOS no se puede contratar la suscripción: sus piezas solo se ven si ya se tienen.
-    return [...Avatar.pieces(part,body).filter(item=>!item.plus||window.FaradayApp?.plus!==false||owns(item)),...extra];
+    // En la app de iOS no se puede contratar la suscripción: sus piezas y las de la pista Plus del pase solo se ven si ya se tienen.
+    // Las de un pase que ya acabó, tampoco: no se pueden conseguir.
+    return [...Avatar.pieces(part,body).filter(item=>owns(item)||!((item.plus||item.soloPlus)&&window.FaradayApp?.plus===false||Avatar.over(item))),...extra];
   }
   // worn = se marca como puesta; badge = lo que dice abajo en vez de «Tuya». Los gestos los hace el avatar del jugador, con su ropa.
   const {wear}=Avatar;
@@ -622,7 +623,7 @@
   const isWorn=(item,current)=>current[item.slot]===item.id&&(item.slot==='costume'||!current.costume)&&!(current.outfit&&['top','bottom','shoes'].includes(item.slot));
   function tile(item,current,{worn=isWorn(item,current),badge=''}={}){
     const own=owns(item),rarity=Avatar.rarity(item);
-    const gate=own||item.edition?'':item.plus?window.FaradayApp?.plus===false?'':'Suscripción':item.level?`Nivel ${item.level}`:item.casi?`${item.casi} «Casi casi»`:item.rango?`Rango ${rankName(item.rango)}`:item.medalla?Medals.label(item.medalla):item.circuito?(item.circuito==='bienvenida'?'Invitados':item.circuito===1?'1 amigo':item.circuito+' amigos'):'';
+    const gate=own||item.edition?'':item.plus?window.FaradayApp?.plus===false?'':'Suscripción':item.level?`Nivel ${item.level}`:item.casi?`${item.casi} «Casi casi»`:item.rango?`Rango ${rankName(item.rango)}`:item.medalla?Medals.label(item.medalla):item.circuito?(item.circuito==='bienvenida'?'Invitados':item.circuito===1?'1 amigo':item.circuito+' amigos'):item.pase?`Pase · Temporada ${Avatar.PASES[item.pase].n}`:'';
     const status=worn||badge?`<span class="tile-state on">${badge||'Puesto'}</span>`:own?`<span class="tile-state">${item.edition?`N.º ${serialOf(item)} de ${item.edition.total}`:item.slot==='emote'?'Tuyo':'Tuya'}</span>`:item.edition?`<span class="tile-state price">${coins(item.edition.price)}</span>`:gate?`<span class="tile-state lock">${LOCK}${gate}</span>`:`<span class="tile-state price">${coins(item.price)}</span>`;
     return `<button type="button" class="profile-tile${worn?' is-on':''}${trying===item?' is-trying':''}${own?'':' is-locked'}${gate?' is-gated':''}" data-item="${item.slot}:${item.id}" data-rarity="${rarity}"${item.finish?` data-finish="${item.finish}"`:''} aria-pressed="${worn}"><span class="tile-art">${Avatar.render(item.slot==='emote'?current:Avatar.preview(item,current.body),Avatar.framing(item))}</span>${item.finish?`<span class="tile-rarity">${Avatar.FINISHES[item.finish].label}</span>`:RARITY[rarity]?`<span class="tile-rarity">${item.edition?'De colección':RARITY[rarity]}</span>`:''}${worn?'<span class="tile-badge" aria-hidden="true">✓</span>':''}<span class="tile-name">${item.name}</span>${status}</button>`;
   }
@@ -812,7 +813,7 @@ ${rare}<p>${sure} Imán nunca trae lotes de faradios. Cada pieza de ropa, pantal
     const worn=new Set(),now=look();
     for(const one of [now,...Object.entries(state.closet||{}).filter(([body])=>body!==now.body).map(([,one])=>one)])for(const [part,id] of Object.entries(one||{}))if(id)worn.add(part+':'+id);
     for(const id of [...Object.keys(Celebrations.used(mine())),...state.emotes])worn.add('emote:'+id);
-    return byGrade(Avatar.CATALOG.filter(item=>sold(item)&&state.owned.includes(keyOf(item))&&!worn.has(keyOf(item))&&!fixed.includes(keyOf(item))));
+    return byGrade(Avatar.CATALOG.filter(item=>sold(item)&&state.owned.includes(keyOf(item))&&!worn.has(keyOf(item))&&!fixed.includes(keyOf(item))&&!prized.includes(keyOf(item))));
   }
   // La rareza que saldría de fundir las elegidas, si son las justas, de la misma rareza y queda alguna pieza por conseguir.
   function smeltInto(chosen){
@@ -821,21 +822,24 @@ ${rare}<p>${sure} Imán nunca trae lotes de faradios. Cada pieza de ropa, pantal
     const pool=Avatar.CATALOG.filter(item=>sold(item)&&!owns(item)&&(!item.for||item.for===body)&&Avatar.rarity(item)===next&&!Chests.CHARACTERS.includes(keyOf(item)));
     return {next,pool};
   }
+  // Las ganadas en la pista Plus se ven apagadas, con el motivo. En la app de iOS, sin nombrar Plus.
+  const keptTile=item=>`<div class="profile-tile is-gated" data-rarity="${Avatar.rarity(item)}"><span class="tile-art">${Avatar.render(item.slot==='emote'?look():Avatar.preview(item,item.for||look().body),Avatar.framing(item))}</span><span class="tile-name">${item.name}</span><span class="tile-state lock">${window.FaradayApp?.plus===false?'Premio de temporada':'Ganada con Plus'}: es para siempre</span></div>`;
   const foundryDoor=()=>`<div class="foundry-door"><p><b>Fundición</b><small>Recicla las piezas que no uses por faradios, o funde ${REWARD.foundry.need} de la misma rareza para conseguir una de la siguiente.</small></p><button type="button" class="game-secondary" data-foundry>Abrir</button></div>`;
   function foundryTab(){
-    const list=meltable(),body=look().body;melt=melt.filter(key=>list.some(item=>keyOf(item)===key));
+    const list=meltable(),kept=byGrade(Avatar.CATALOG.filter(item=>prized.includes(keyOf(item))&&state.owned.includes(keyOf(item)))),body=look().body;melt=melt.filter(key=>list.some(item=>keyOf(item)===key));
     const chosen=list.filter(item=>melt.includes(keyOf(item))),back=chosen.reduce((sum,item)=>sum+recycleValue(item),0),into=smeltInto(chosen);
     const card=item=>{const on=melt.includes(keyOf(item)),rarity=Avatar.rarity(item);
       return `<button type="button" class="profile-tile${on?' is-trying':''}" data-melt="${keyOf(item)}" data-rarity="${rarity}" aria-pressed="${on}"><span class="tile-art">${Avatar.render(item.slot==='emote'?look():Avatar.preview(item,item.for||body),Avatar.framing(item))}</span>${RARITY[rarity]?`<span class="tile-rarity">${RARITY[rarity]}</span>`:''}${on?'<span class="tile-badge" aria-hidden="true">✓</span>':''}<span class="tile-name">${item.name}</span><span class="tile-state price">+${coins(recycleValue(item))}</span></button>`};
     const smeltLabel=melting==='fundir'?`Confirmar: fundir ${REWARD.foundry.need}`:into?(into.pool.length?`Fundir ${REWARD.foundry.need} → 1 ${GRADE_NAME[into.next].toLowerCase()}`:`Ya tienes todas las de rareza ${GRADE_NAME[into.next].toLowerCase()}`):`Fundir: elige ${REWARD.foundry.need} de la misma rareza`;
     return `<div class="foundry-head"><button type="button" class="duel-link" data-foundry>← Volver a los cofres</button><h3 class="mission-title">Fundición <small>${chosen.length} ${chosen.length===1?'elegida':'elegidas'}</small></h3>
 <p class="foundry-note">Elige piezas que no lleves puestas y gestos que no uses. <b>Reciclar</b> devuelve el ${Math.round(REWARD.foundry.back*100)}\u00a0% de su precio. <b>Fundir</b> ${REWARD.foundry.need} de la misma rareza da una pieza al azar de la rareza siguiente que no tengas. Las piezas elegidas se pierden; pueden volver a salir en cofres.${fixed.length?` ${fixed.length===1?'Hay una pieza que trajiste':`Hay ${fixed.length} piezas que trajiste`} de jugar sin cuenta: ${fixed.length===1?'se queda contigo y no se funde':'se quedan contigo y no se funden'}.`:''}</p></div>
-<div class="profile-items">${list.length?list.map(card).join(''):'<p class="wardrobe-empty">No tienes piezas para fundir: valen las compradas o de cofre que no lleves puestas y los gestos que no uses.</p>'}</div>
+<div class="profile-items">${list.length?'':'<p class="wardrobe-empty">No tienes piezas para fundir: valen las compradas o de cofre que no lleves puestas y los gestos que no uses.</p>'}${list.map(card).join('')}${kept.map(keptTile).join('')}</div>
 <div class="foundry-bar"><button type="button" class="game-secondary" data-recycle${chosen.length?'':' disabled'}>${melting==='reciclar'?`Confirmar: reciclar ${chosen.length}`:chosen.length?`Reciclar · +${int(back)} ${COIN}`:'Reciclar'}</button><button type="button" class="game-primary" data-smelt${into&&into.pool.length?'':' disabled'}>${smeltLabel}</button></div>`;
   }
   // Quita del armario las piezas fundidas.
   // fixed = las que trajo de jugar sin cuenta y no cabían por precio (decisión 0154): son suyas, pero no se funden.
-  let fixed=[];
+  // prized = las ganadas en la pista Plus del pase (decisión 0167): tampoco. Lo dice el servidor con el origen de cada pieza.
+  let fixed=[],prized=[];
   function lose(keys){state.owned=state.owned.filter(key=>!keys.includes(key));melt=[]}
   // La entrada al mercado desde el armario (decisiones 0073 y 0074; la pantalla está en dist/market.js).
   const marketDoor=()=>'<div class="foundry-door market-door"><p><b>Mercado</b><small>Compra, vende e intercambia las piezas «De colección».</small></p><button type="button" class="game-secondary" data-open-market><span class="door-wide">Abrir</span><span class="door-low">Mercado</span></button></div>';
@@ -974,7 +978,7 @@ ${expired?`<p class="profile-account-note"><b>Tu sesión ha caducado.</b> Entra 
     if(using){const on=wheelIds().includes(using.id);return `<div class="profile-try is-mine"><p><b>${using.name}</b> es tuyo${on?' y está en tu rueda.':'. ¿Dónde lo usas?'}</p><button type="button" class="game-primary" data-place>En una celebración</button><button type="button" class="game-secondary" data-emote-fav="${using.id}">${on?'Quitar de la rueda':'En mi rueda'}</button><button type="button" class="duel-link" data-cancel>Cerrar</button></div>`}
     if(!trying)return '';
     const missing=(trying.edition?trying.edition.price:trying.price)-state.coins;
-    return `<div class="profile-try"><p><span class="try-word">Probando </span><b>${trying.name}</b></p>${trying.slot==='emote'&&!GESTURES.includes(slot)?`<p class="profile-try-note">Vale para ${sinRueda?'tus celebraciones':'Celebraciones y para tu rueda'}.</p>`:trying.slot==='outfit'?`<p class="profile-try-note">Va en lugar de la ropa, el pantalón y las zapatillas.</p>`:''}${trying.plus?'<p class="profile-try-note">Pieza de suscriptor: se puede llevar mientras la suscripción esté activa.'+(window.FaradayApp?.plus===false?'':' Todavía no se puede contratar.')+'</p>':trying.level?`<p class="profile-try-note">Se desbloquea gratis al llegar al nivel ${trying.level}.</p>`:trying.casi?`<p class="profile-try-note">Exclusiva: se desbloquea gratis al conseguir ${trying.casi} «Casi casi» (respuestas a menos de 1,1×). Llevas ${int(state.casi.n)}.</p>`:trying.rango?`<p class="profile-try-note">Exclusiva de las clasificatorias: se desbloquea al llegar al rango ${rankName(trying.rango)}. Ni se compra ni sale en cofres, y no se pierde si luego bajas de rango.</p>`:trying.medalla?`<p class="profile-try-note">Exclusiva: se desbloquea con «${Medals.label(trying.medalla)}». ${medalText(trying.medalla)} Ni se compra ni sale en cofres.</p>`:trying.circuito?`<p class="profile-try-note">Exclusiva del Circuito de amigos: ${trying.circuito==='bienvenida'?'si un amigo te invita y juegas tu primer reto.':`se desbloquea cuando ${trying.circuito===1?'un amigo que invites juegue':trying.circuito+' amigos que invites jueguen'} 3 retos del día. Llevas ${int(state.circuito.n)}.`}</p><button type="button" class="game-secondary" data-open-circuit>Invitar amigos</button>`:trying.edition?editionTry(trying,missing):`<button type="button" class="game-primary" data-buy${missing>0||buying===keyOf(trying)?' disabled':''}>${buying===keyOf(trying)?'Comprando…':missing>0?`Te faltan ${int(missing)} ${COIN}`:`Comprar · ${int(trying.price)} ${COIN}`}</button>`}<button type="button" class="duel-link" data-cancel>Quitar</button></div>`;
+    return `<div class="profile-try"><p><span class="try-word">Probando </span><b>${trying.name}</b></p>${trying.slot==='emote'&&!GESTURES.includes(slot)?`<p class="profile-try-note">Vale para ${sinRueda?'tus celebraciones':'Celebraciones y para tu rueda'}.</p>`:trying.slot==='outfit'?`<p class="profile-try-note">Va en lugar de la ropa, el pantalón y las zapatillas.</p>`:''}${trying.plus?'<p class="profile-try-note">Pieza de suscriptor: se puede llevar mientras la suscripción esté activa.'+(window.FaradayApp?.plus===false?'':' Todavía no se puede contratar.')+'</p>':trying.level?`<p class="profile-try-note">Se desbloquea gratis al llegar al nivel ${trying.level}.</p>`:trying.casi?`<p class="profile-try-note">Exclusiva: se desbloquea gratis al conseguir ${trying.casi} «Casi casi» (respuestas a menos de 1,1×). Llevas ${int(state.casi.n)}.</p>`:trying.rango?`<p class="profile-try-note">Exclusiva de las clasificatorias: se desbloquea al llegar al rango ${rankName(trying.rango)}. Ni se compra ni sale en cofres, y no se pierde si luego bajas de rango.</p>`:trying.medalla?`<p class="profile-try-note">Exclusiva: se desbloquea con «${Medals.label(trying.medalla)}». ${medalText(trying.medalla)} Ni se compra ni sale en cofres.</p>`:trying.circuito?`<p class="profile-try-note">Exclusiva del Circuito de amigos: ${trying.circuito==='bienvenida'?'si un amigo te invita y juegas tu primer reto.':`se desbloquea cuando ${trying.circuito===1?'un amigo que invites juegue':trying.circuito+' amigos que invites jueguen'} 3 retos del día. Llevas ${int(state.circuito.n)}.`}</p><button type="button" class="game-secondary" data-open-circuit>Invitar amigos</button>`:trying.pase?`<p class="profile-try-note">${Avatar.over(trying)?`Fue del pase de batalla de la temporada ${Avatar.PASES[trying.pase].n}.`:`<b>Solo en esta temporada.</b> Se consigue subiendo de nivel en ${trying.soloPlus?'la pista Plus d':''}el pase de batalla. Ni se compra ni sale en cofres.`}</p>`:trying.edition?editionTry(trying,missing):`<button type="button" class="game-primary" data-buy${missing>0||buying===keyOf(trying)?' disabled':''}>${buying===keyOf(trying)?'Comprando…':missing>0?`Te faltan ${int(missing)} ${COIN}`:`Comprar · ${int(trying.price)} ${COIN}`}</button>`}<button type="button" class="duel-link" data-cancel>Quitar</button></div>`;
   }
   function paintTry(){
     const card=main.querySelector('.profile-card');card.querySelector('.profile-try')?.remove();
@@ -1675,7 +1679,7 @@ ${tryBox()}
     if(!await syncServer())return;
     try{
       const {items,collectibles}=await fresco('inventario');
-      if(Array.isArray(items)){state.owned=items.map(one=>one.item).filter(key=>typeof key==='string');fixed=items.filter(one=>one.source==='invitado').map(one=>one.item)}
+      if(Array.isArray(items)){state.owned=items.map(one=>one.item).filter(key=>typeof key==='string');const from=source=>items.filter(one=>one.source===source).map(one=>one.item);fixed=from('invitado');prized=from('pase-plus')}
       // Las unidades de colección: de cada edición se enseña el número de serie más bajo que se tenga.
       if(Array.isArray(collectibles)){state.editions={};for(const one of collectibles)if(!state.editions[one.edition]||one.serial<state.editions[one.edition])state.editions[one.edition]=one.serial}
       store();refresh(true);
@@ -1806,7 +1810,7 @@ ${tryBox()}
     revive();
     empty();store();refresh();wheelChanged();
   }
-  function empty(){link={};cobrados.clear();keepBases({});unsure=false;guideKnown=false;fixed=[];try{localStorage.removeItem(LINK);localStorage.removeItem(BASES)}catch{}duelRecord(null);hydrate(null,true);state.welcome=state.cofres='cuenta'} // 'cuenta' = la bienvenida la dará el servidor a una cuenta nueva.
+  function empty(){link={};cobrados.clear();keepBases({});unsure=false;guideKnown=false;fixed=[];prized=[];try{localStorage.removeItem(LINK);localStorage.removeItem(BASES)}catch{}duelRecord(null);hydrate(null,true);state.welcome=state.cofres='cuenta'} // 'cuenta' = la bienvenida la dará el servidor a una cuenta nueva.
   // Al volver de la página de pago de Stripe (decisión 0077): el aviso de pago puede tardar unos segundos, así que se
   // pregunta al servidor varias veces hasta que la suscripción aparece.
   const paid=new URLSearchParams(location.search).get('suscripcion');

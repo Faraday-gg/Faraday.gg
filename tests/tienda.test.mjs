@@ -18,7 +18,7 @@ assert.equal(catalogProblem,null);
   const paid=page.Avatar.CATALOG.filter(item=>item.price>0&&!item.level&&!item.casi&&!item.circuito);
   assert.equal(PIECES.size,paid.length);assert.ok(PIECES.size>300);
   for(const item of paid)assert.equal(PIECES.get(item.slot+':'+item.id).price,item.price);
-  for(const item of page.Avatar.CATALOG.filter(item=>item.level||item.casi||item.circuito||!item.price))assert.equal(PIECES.has(item.slot+':'+item.id),false,'Lo que se gana o es gratis no se vende');
+  for(const item of page.Avatar.CATALOG.filter(item=>item.level||item.casi||item.circuito||item.pase||!item.price))assert.equal(PIECES.has(item.slot+':'+item.id),false,'Lo que se gana o es gratis no se vende');
 }
 // La ampliación del armario (decisión 0146): avisa si alguien añade mal una pieza. GRID = la rejilla acordada por apartado, con la
 // que está medida la economía: cuántas gratis, a qué niveles y a qué precios. pack = archivo de dist/armario con los dibujos.
@@ -43,14 +43,15 @@ assert.equal(catalogProblem,null);
   // Los dibujos, sin 3D: cada archivo recibe unas herramientas de mentira y solo se mira qué piezas trae.
   const fake=()=>new Proxy(function(){},{get:(_,key)=>key===Symbol.toPrimitive?()=>1:key===Symbol.iterator?function*(){}:fake(),apply:()=>fake(),construct:()=>fake(),set:()=>true}),made={};
   for(const [pack] of GRID)made[pack]=(await import('../dist/armario/'+pack+'.js')).default(fake());
-  const sorted=list=>[...list].sort((a,b)=>a-b).join();let count=0;
+  // Las del pase de batalla van fuera de la rejilla: no pasan nunca a la tienda (pase(), en dist/avatar.js).
+  const sorted=list=>[...list].sort((a,b)=>a-b).join(),grid=wide.filter(item=>!item.pase);let count=0;
   for(const [pack,slot,bodies,free,levels,prices] of GRID)for(const body of bodies){
-    const list=wide.filter(item=>item.slot===slot&&(!body||item.for===body)&&(slot!=='emote'||Object.hasOwn(made[pack].clips,item.id))),where=pack+(body?' de '+body:'');count+=list.length;
+    const list=grid.filter(item=>item.slot===slot&&(!body||item.for===body)&&(slot!=='emote'||Object.hasOwn(made[pack].clips,item.id))),where=pack+(body?' de '+body:'');count+=list.length;
     assert.equal(sorted(list.filter(item=>item.price).map(item=>item.price)),sorted(prices),'Precios fuera de la rejilla en '+where);
     assert.equal(sorted(list.filter(item=>item.level).map(item=>item.level)),sorted(levels),'Niveles fuera de la rejilla en '+where);
     assert.equal(list.filter(item=>!item.price&&!item.level).length,free,'Piezas gratis de más o de menos en '+where);
   }
-  assert.equal(count,wide.length,'Hay una pieza de la ampliación en un hueco que no está en la rejilla o un gesto sin dibujo');
+  assert.equal(count,grid.length,'Hay una pieza de la ampliación en un hueco que no está en la rejilla o un gesto sin dibujo');
   const ids=new Set(),names=new Map();
   for(const item of all){
     const key=item.slot+':'+item.id,name=item.name.toLowerCase();

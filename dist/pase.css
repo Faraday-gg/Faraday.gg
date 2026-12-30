@@ -68,25 +68,25 @@
 .pase-chain-body .mission-prize{max-width:112px;white-space:normal;text-align:right;text-wrap:balance}
 
 .pase-rail{position:relative;display:grid;grid-template-columns:auto 1fr;gap:0;margin:0 0 12px;background:var(--cream);border-radius:18px;padding:10px 0 10px 8px}
-.pase-legend{display:grid;grid-template-rows:96px 30px 96px;align-items:center;padding-right:8px;font:700 11px var(--display);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:center;width:46px}
+.pase-legend{display:grid;grid-template-rows:116px 30px 116px;align-items:center;padding-right:8px;font:700 11px var(--display);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:center;width:46px}
 .pase-legend .is-plus{color:#8a6a10}
 .pase-track{list-style:none;margin:0;padding:0 8px 6px 0;display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin}
-.pase-tier{flex:none;width:92px;display:grid;grid-template-rows:96px 30px 96px;justify-items:center;scroll-snap-align:center}
-.pase-rail.is-gratis :is(.pase-legend,.pase-tier){grid-template-rows:96px 30px}
+.pase-tier{flex:none;width:92px;display:grid;grid-template-rows:116px 30px 116px;justify-items:center;scroll-snap-align:center}
+.pase-rail.is-gratis :is(.pase-legend,.pase-tier){grid-template-rows:116px 30px}
 .pase-node{position:relative;display:grid;place-items:center;width:100%}
 .pase-node::before{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:#20263026}
 .pase-tier.is-past .pase-node::before,.pase-tier.is-now .pase-node::before{background:#2fd67b}
 .pase-node b{position:relative;display:grid;place-items:center;min-width:26px;height:26px;border-radius:13px;background:var(--paper);border:2px solid #20263033;font:700 12px var(--display);color:var(--muted)}
 .pase-tier.is-past .pase-node b{background:#2fd67b;border-color:#2fd67b;color:var(--ink)}
 .pase-tier.is-now .pase-node b{background:var(--coral);border-color:var(--coral);color:var(--ink);box-shadow:0 0 0 4px #ff654833}
-.pase-cell{position:relative;display:grid;grid-template-rows:1fr auto auto;justify-items:center;align-content:center;gap:1px;width:86px;height:90px;margin:3px 0;border:2px solid transparent;border-radius:14px;background:var(--paper);padding:5px 4px 4px;font:inherit;color:var(--ink);box-shadow:0 1px 2px #2026301f;overflow:hidden}
+.pase-cell{position:relative;display:grid;grid-template-rows:1fr auto auto;justify-items:center;align-content:center;gap:1px;width:86px;height:110px;margin:3px 0;border:2px solid transparent;border-radius:14px;background:var(--paper);padding:5px 4px 4px;font:inherit;color:var(--ink);box-shadow:0 1px 2px #2026301f;overflow:hidden}
 .pase-cell[data-track=plus]{background:linear-gradient(180deg,#fff6d6,var(--paper))}
 .pase-cell.is-empty{background:transparent;box-shadow:none;border:2px dashed #20263014}
 .pase-cell-art{display:grid;place-items:center;width:100%;height:42px}
 .pase-cell-art svg{max-width:100%;max-height:42px;width:auto;height:42px}
 .pase-cell-art .chest-art{height:44px}
 .pase-cell-art .avatar-view{width:42px}
-.pase-cell-name{max-width:100%;font:700 11px/1.1 var(--display);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pase-cell-name{max-width:100%;font:700 11px/1.1 var(--display);text-align:center;overflow-wrap:anywhere;text-wrap:balance}
 .pase-cell small{font-size:11px;color:var(--muted);text-transform:uppercase}
 .pase-coin{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--coral);font:500 26px/1 var(--display);color:var(--ink)}
 /* Lo que falta o ya está cogido atenúa solo el dibujo: su texto se sigue leyendo. */
@@ -108,6 +108,7 @@
 
 .pase-old{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:10px 14px;border-radius:14px;background:var(--yellow);font-size:13px}
 .pase-old p{margin:0}
+.pase-old .game-secondary{flex:none;min-height:44px;padding:10px 16px;font-size:14px;white-space:nowrap}
 
 .pase-reveal{position:fixed;inset:0;z-index:130;display:grid;place-items:center;padding:16px;background:#202630b8}
 .pase-reveal-box{width:min(420px,100%);max-height:calc(100dvh - 32px);overflow:auto;display:grid;gap:12px;justify-items:center;text-align:center;padding:22px 18px;border-radius:24px;background:var(--paper);box-shadow:0 24px 60px -20px #000a}
