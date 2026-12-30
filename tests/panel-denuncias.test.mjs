@@ -142,6 +142,11 @@ try{
     // Una sanción nunca acorta otra mayor.
     await store.moderation.setSanction(target,clock+90*DAY);const e=await report(store,{ref:'lobby:3'});assert.equal((await solve(ana,e,'sancionada',1)).data.until,clock+90*DAY);
   }
+  // report_add no es security definer: todo lo que cambia tiene que poder cambiarlo service_role, o no se guarda ninguna denuncia.
+  {
+    const sql=fs.readFileSync(new URL('../supabase/migrations/20261231110000_denuncias_una_vez.sql',import.meta.url),'utf8').replaceAll('\r\n','\n'),add=sql.slice(sql.indexOf('function public.report_add('));
+    assert.match(add.slice(0,add.indexOf('as $$')),/language plpgsql set search_path/);assert.deepEqual([...add.matchAll(/update public\.reports set (\w+)/g)].map(one=>one[1]),['ref']);assert.match(sql,/^grant update \(ref\) on table public\.reports to service_role;$/m);
+  }
   // --- Lo que llega después de cargar la lista sigue abierto, y las inventadas por invitados no esconden las demás.
   {
     const store=fileStore(path.join(root,'vistas','answers.json')),{ana,ask,list}=world(store);
