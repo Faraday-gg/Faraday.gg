@@ -52,11 +52,14 @@
     if(reward.kind==='coins')return {art:'<span class="pase-coin" aria-hidden="true">≈</span>',name:`+${int(reward.amount)}`,text:`${int(reward.amount)} faradios`};
     if(reward.kind==='chest'){const chest=window.Chests?.CHESTS?.[reward.type];return {art:window.ChestOpen?.art?.(reward.type)||'',name:`Cofre ${chest?.name||''}`,text:`Cofre ${chest?.name||''}`}}
     const item=piece(reward);
-    return {art:item?Avatar.render(Avatar.preview(item,bodyOf()),Avatar.framing(item)):'',name:item?.name||'Pieza',text:item?.name||'Pieza nueva'};
+    // Un gesto lo hace el avatar del jugador, con su ropa, como en el armario.
+    const worn=item?.slot==='emote'&&window.Progress?.look?.();
+    return {art:item?Avatar.render(worn||Avatar.preview(item,bodyOf()),Avatar.framing(item)):'',name:item?.name||'Pieza',text:item?.name||'Pieza nueva'};
   }
   // Lo que se recibe de verdad: una pieza que ya se tenía llega en faradios (decisión 0163).
   const given=reward=>reward.repeated?{kind:'coins',amount:reward.repeated}:reward;
-  const ifOwned=reward=>reward.kind==='item'&&reward.repeat?` Si ya la tienes, +${int(reward.repeat)} faradios.`:'';
+  const isGesture=reward=>reward.kind==='item'&&reward.id.startsWith('emote:'),pron=reward=>isGesture(reward)?'lo':'la';
+  const ifOwned=reward=>reward.kind==='item'&&reward.repeat?` Si ya ${pron(reward)} tienes, +${int(reward.repeat)} faradios.`:'';
   const KIND={coins:'Faradios',chest:'Cofre',item:'Pieza'};
   const plusOn=()=>!!view?.plus;
   const offer=()=>window.Progress?.planOffer?.()||{};
@@ -138,7 +141,7 @@ ${view.account?'':'<p class="mission-chest">Entra con tu cuenta para que tus res
     const state=reward.state,look=show(reward);
     const badge=state==='claimed'?'<i class="pase-mark is-done" aria-hidden="true">✓</i>':state==='ready'?'<i class="pase-mark is-ready">Recoger</i>':state==='waiting'||(track==='plus'&&!view.plus)?`<i class="pase-mark is-lock" aria-hidden="true">${LOCK}</i>`:'';
     const label=`Nivel ${row.level}, ${track==='plus'?'Plus':'gratis'}: ${look.text}. ${state==='claimed'?'Recogido':state==='ready'?'Listo para recoger':state==='waiting'?'Te espera con Plus':'Por conseguir'}`;
-    return `<button type="button" class="pase-cell" data-state="${state}" data-kind="${reward.kind}" data-track="${track}" data-pase-level="${row.level}" aria-label="${label}"><span class="pase-cell-art">${look.art}</span><span class="pase-cell-name">${look.name}</span><small>${KIND[reward.kind]}</small>${badge}</button>`;
+    return `<button type="button" class="pase-cell" data-state="${state}" data-kind="${reward.kind}" data-track="${track}" data-pase-level="${row.level}" aria-label="${label}"><span class="pase-cell-art">${look.art}</span><span class="pase-cell-name">${look.name}</span><small>${isGesture(reward)?'Gesto':KIND[reward.kind]}</small>${badge}</button>`;
   }
   function track(){
     const cols=view.track.map(row=>`<li class="pase-tier${row.level<view.level?' is-past':row.level===view.level?' is-now':''}" data-tier="${row.level}">${cell(row,'free')}<span class="pase-node"><b>${row.level}</b></span>${gratis()?'':cell(row,'plus')}</li>`).join('');
@@ -234,7 +237,7 @@ ${view.account?'':'<p class="mission-chest">Entra con tu cuenta para que tus res
       const level=Number(target.dataset.paseLevel),track=target.dataset.track,reward=view?.track[level-1]?.[track];if(!reward)return;
       if(reward.state==='ready'){collect('pase-recoger',{level,track},{fail:'No se pudo recoger el premio. Inténtalo otra vez.',notYet:'Ese premio ya no se puede recoger.'});return}
       const look=show(reward),own=ifOwned(reward);
-      toast(reward.state==='claimed'?reward.repeated?`${look.text}: ya la tenías y recibiste ${int(reward.repeated)} faradios.`:`${look.text}: ya lo recogiste.`:(!view.account?`${look.text}. Entra con tu cuenta para empezar el pase.`:reward.state==='waiting'?`${look.text}: te espera en cuanto desbloquees el Pase Plus.`:`${look.text}: llega al nivel ${level}${track==='plus'&&!view.plus?' y desbloquea el Pase Plus':''} para recogerlo.`)+own);
+      toast(reward.state==='claimed'?reward.repeated?`${look.text}: ya ${pron(reward)} tenías y recibiste ${int(reward.repeated)} faradios.`:`${look.text}: ya lo recogiste.`:(!view.account?`${look.text}. Entra con tu cuenta para empezar el pase.`:reward.state==='waiting'?`${look.text}: te espera en cuanto desbloquees el Pase Plus.`:`${look.text}: llega al nivel ${level}${track==='plus'&&!view.plus?' y desbloquea el Pase Plus':''} para recogerlo.`)+own);
     }
   });
   // El servidor es quien cuenta: se vuelve a preguntar cuando se juega, se entra o sale de la cuenta o se vuelve a la pestaña.

@@ -185,6 +185,21 @@ const PANTALLAS='dist/app-ios-pantallas.js';
   const sinRed=pagina({app:{...APP,conectada:false}}).carga('dist/pase.js').ctx.Pase;assert.match(sinRed.header(),/Sin conexión\. Tu pase vuelve/);
 }
 
+// 7 bis. Un gesto del pase vale para los dos cuerpos: se ve al jugador haciéndolo, en la celda y en la ventana de recogida.
+{
+  const gesto={kind:'item',id:'emote:cocos',keys:['emote:cocos'],repeat:140,state:'ready'},figura=/gesture%22%3A%22cocos/;
+  for(const body of ['hombre','mujer']){
+    const vista={season:{id:'t2',n:2,name:'Feria',days:9},account:true,plus:false,level:1,levels:1,into:0,step:120,earn:{},waiting:0,todo:0,ready:1,missions:[],chains:[],track:[{level:1,free:gesto,plus:null}]};
+    const p=pagina({app:null,Progress:{cloud:async()=>structuredClone(vista),redraw(){},look:()=>({body}),planOffer:()=>({}),serverCoins(){},syncItems(){},
+      ask:async()=>({coins:0,rewards:[{...gesto,level:1,track:'free'}],pass:vista})}}).carga('dist/avatar.js','dist/pase.js');p.porId['profile-main']={contains:()=>true};
+    const pulsa=dataset=>p.documento.emite('click',{target:{closest:()=>({dataset})}});
+    await p.ctx.Pase.load(true);await pulsa({paseSub:'premios'});const celda=p.ctx.Pase.body();
+    assert.match(celda,figura);assert.match(celda,/<small>Gesto<\/small>/);assert.match(celda,new RegExp('body%22%3A%22'+body));
+    await pulsa({paseLevel:'1',track:'free'});await vuelta();
+    const ventana=p.creados.find(uno=>uno.className==='pase-reveal');assert.match(ventana.innerHTML,figura);assert.match(ventana.innerHTML,/Ritmo de coco/);
+  }
+}
+
 // 8. La hoja de estilos respeta «reducir movimiento».
 assert.match(leer(PANTALLAS),/@media\(prefers-reduced-motion:reduce\)\{\.recarga/);
 console.log('pantallas de la app: recarga 15/60 s, avisos sin anuncios, respuestas sin conexión y pase sin Plus correctos');

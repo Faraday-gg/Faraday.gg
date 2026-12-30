@@ -32,6 +32,14 @@
   // lo que fue gratis hasta la decisión 0149.
   // En las que tienen colección por cuerpo, la fila lleva la pieza de hombre y la de mujer: misma casilla, mismo precio.
   const at=level=>({level});
+  // pase(temporada, valor) = exclusiva del pase de batalla de esa temporada (lib/pase.mjs): price 0, porque no se vende, ni sale en
+  // cofres, ni se funde; worth = lo que vale, para lo que se da si ya se tiene. soloPlus = va en la pista Plus: en la app de iOS,
+  // que no la tiene, solo se ve si ya se tiene. Al acabar la temporada pasa a la tienda cambiando en su fila pase('t2',900)
+  // por 900: desde ahí se compra, sale en cofres y se funde como las demás, y quien ya la tuviera la conserva. Hay que añadir
+  // entonces esos precios a la rejilla (GRID) de tests/tienda.test.mjs; la tabla del pase no se toca.
+  const pase=(season,worth,more={})=>({pase:season,worth,...more});
+  // El número y el primer día de esas temporadas: hasta ese día (hora de Madrid) el armario no enseña sus piezas.
+  const PASES={t2:{n:2,from:'2027-02-15'}};
   // Lo que fue gratis y ahora se paga lleva freeUntil = la decisión que le puso precio: quien ya jugaba lo conserva si lo usaba
   // (conserved, más abajo). basic = lo básico del armario (decisión 0149): en las filas, el precio; suelta, la pieza.
   // earlier = los siete gestos que ya costaban desde la 0147.
@@ -62,6 +70,7 @@
       [1200,['gira-mundial','Estrella de estadio',{set:{outfit:'trajes/concierto-h',wear:['#d9c8f0','#1d1b2b','#ff3fa4']}}],['diva-neon','Diva de neón',{set:{outfit:'trajes/concierto-m',wear:['#2a1f52','#2a1f52','#ff4fa8']}}]],
       [1500,['levita-bobinas','Levita de bobinas',{set:{outfit:'trajes/levita-h',wear:['#1f3f63','#1f3f63','#2b2430']}}],['dama-relampago','Dama del relámpago',{set:{outfit:'trajes/levita-m',wear:['#5a2b78','#5a2b78','#2b2430']}}]],
       [2000,['jaula-faraday','Jaula de Faraday',{capped:true,set:{outfit:'trajes/jaula-h',wear:['#d98a55','#1c2440','#d98a55']}}],['jaula-aurora','Jaula de la aurora',{capped:true,set:{outfit:'trajes/jaula-m',wear:['#e3a08c','#33204f','#e3a08c']}}]],
+      [pase('t2',2000,{soloPlus:true}),['pregonero','Pregonero de la feria',{capped:true,set:{outfit:'trajes/pregonero',wear:['#e5383b','#16213f','#16213f']}}],['pregonera','Pregonera de la feria',{capped:true,set:{outfit:'trajes/pregonera',wear:['#e5383b','#fff3d9','#16213f']}}]],
     ],
     // ==== fin: trajes ====
     // ==== inicio: skins ====
@@ -187,6 +196,7 @@
       [400,['inventor','Anteojos de inventor',{extras:['gafas/inventor']}],['plumas','Antifaz de plumas',{extras:['gafas/plumas']}]],
       [550,['grafica','Gráfica en vivo',{extras:['gafas/grafica']}],['constelacion','Constelación',{extras:['gafas/constelacion']}]],
       [800,['glaciar','Glaciar',{extras:['gafas/glaciar']}],['aurora','Alas de aurora',{extras:['gafas/aurora']}]],
+      [pase('t2',550),['doble-diana','Doble diana',{extras:['gafas/doble-diana']}],['doble-noria','Doble noria',{extras:['gafas/doble-noria']}]],
     ],
     // ==== fin: gafas ====
     // ==== inicio: cuello ====
@@ -237,6 +247,7 @@
       [at(13),['banda-campeon','Banda de campeón',{extras:['extras/banda-campeon'],zoom:'torso'}],['banda-gala','Banda de gala',{extras:['extras/banda-gala'],zoom:'torso'}]],
       [at(30),['dron','Dron de compañía',{extras:['extras/dron']}],['planeta-bolsillo','Planeta de bolsillo',{extras:['extras/planeta-bolsillo']}]],
       [at(50),['mochila-bobina','Mochila de la bobina',{extras:['extras/mochila-bobina'],zoom:'back'}],['mochila-plasma','Mochila de plasma',{extras:['extras/mochila-plasma'],zoom:'back'}]],
+      [pase('t2',900,{soloPlus:true}),['tarro-caramelos','¿Cuántos caramelos hay?',{extras:['extras/tarro-caramelos'],zoom:'stage'}],['globo-cesta','Globo de la feria',{extras:['extras/globo-cesta'],zoom:'stage'}]],
     ],
     // ==== fin: extras ====
     // ==== inicio: caras ====
@@ -616,8 +627,8 @@
   // zapatillas y cabeza. No están en el catálogo: salen de la pieza normal, con el acabado detrás de «--» en el
   // identificador («sud-gris--or»). Solo se consiguen en cofres (dist/chests.js, FINISH_ODDS).
   const FINISHES={cr:{label:'Cromado'},ho:{label:'Holográfico'},or:{label:'Dorado'}},FINISH_SLOTS=['top','bottom','shoes','hat'],finished=new Map();
-  // earned = la pieza se gana jugando (por nivel, «Casi casi», Circuito, rango o medalla): no pasa por la tienda.
-  const earned=entry=>!!entry&&!!(entry.level||entry.casi||entry.circuito||entry.rango||entry.medalla);
+  // earned = la pieza se gana jugando (por nivel, «Casi casi», Circuito, rango, medalla o en el pase): no pasa por la tienda.
+  const earned=entry=>!!entry&&!!(entry.level||entry.casi||entry.circuito||entry.rango||entry.medalla||entry.pase);
   const finishable=entry=>!!entry&&FINISH_SLOTS.includes(entry.slot)&&entry.price>0&&!earned(entry)&&!entry.edition;
   // Índice por hueco e identificador: cada carta traduce un look entero, y recorrer el catálogo cada vez frenaba el armario.
   const byKey=new Map();for(const entry of CATALOG){const key=entry.slot+':'+entry.id;if(!byKey.has(key))byKey.set(key,entry)}
@@ -647,9 +658,9 @@
     finished.set(key,made);return made;
   }
   // Piezas de un hueco que puede llevar un cuerpo: las suyas y las compartidas.
-  // Las ediciones que aún no han salido no se enseñan.
+  // Las ediciones y las piezas del pase que aún no han salido no se enseñan.
   const madridDay=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}),madridToday=()=>madridDay.format(new Date());
-  const pieces=(slot,body)=>{const today=madridToday();return CATALOG.filter(entry=>entry.slot===slot&&(!entry.for||entry.for===body)&&!entry.hidden&&!(entry.edition&&entry.edition.from>today))};
+  const pieces=(slot,body)=>{const today=madridToday();return CATALOG.filter(entry=>entry.slot===slot&&(!entry.for||entry.for===body)&&!entry.hidden&&!((entry.edition||PASES[entry.pase])?.from>today))};
   // Un look siempre completo: las piezas desconocidas (de una versión anterior o más nueva) o del otro cuerpo pasan a las de
   // por defecto. Un look sin cuerpo (anterior a la decisión 0028) es de hombre.
   function normalize(look){
@@ -699,5 +710,5 @@
   }
   // Ya no hay fondos: el avatar se enseña sobre un foco claro.
   const background=()=>'radial-gradient(circle at 50% 36%,#fffdf7 0,#efe7d4 62%,#e4d9bf 100%)';
-  window.Avatar={SLOTS,BODIES,CATALOG,RANKS,earned,EDITIONS,FINISHES,FINISH_SLOTS,finishable,conserved,DEFAULT,PALETTE,defaults,pieces,find,normalize,resolve,preview,framing,wear,render,background,rarity};
+  window.Avatar={SLOTS,BODIES,CATALOG,RANKS,earned,PASES,EDITIONS,FINISHES,FINISH_SLOTS,finishable,conserved,DEFAULT,PALETTE,defaults,pieces,find,normalize,resolve,preview,framing,wear,render,background,rarity};
 })();
