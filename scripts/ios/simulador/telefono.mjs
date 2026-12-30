@@ -39,15 +39,17 @@ const sinOrden=dato=>Array.isArray(dato)?dato.map(sinOrden):dato&&typeof dato===
 const fallo=(message,code)=>({error:{message,...(code&&{code})}}),SIN_RED='The Internet connection appears to be offline.',NS='NSURLErrorDomain';
 
 // ---------- Avisos ----------
-// Cuándo toca un aviso: {at} una vez, {on:{weekday,hour,minute}} cada vez que coincide (1 = domingo), sin nada, ya.
+// Cuándo toca un aviso: {at} una vez, {on:{year,month,day,hour,minute}} ese día por el reloj del teléfono, {on:{weekday,hour,minute}}
+// cada vez que coincide (1 = domingo), sin nada, ya.
 export function próxima(horario,desde=new Date()){
   if(horario?.at instanceof Date)return horario.at<desde?desde:horario.at;
   const on=horario?.on;if(!on)return horario?.every?null:desde; // «every» no lo usa el juego y no se imita.
+  if(on.year!==undefined){const uno=new Date(on.year,on.month-1,on.day,on.hour??0,on.minute??0);return uno>desde?uno:null}
   for(let día=0;día<=8;día++){
     const uno=new Date(desde);uno.setDate(uno.getDate()+día);uno.setHours(on.hour??0,on.minute??0,on.second??0,0);
     if(uno>desde&&(on.weekday===undefined||uno.getDay()+1===on.weekday))return uno;
   }
-  return null; // Mes, día del mes, año…: el juego no los usa.
+  return null; // Un mes o un día del mes sin año: el juego no los usa.
 }
 
 // web y api: la dirección a la que llama la app y el servidor local que contesta por ella. avisar(mensaje): a las páginas abiertas.
@@ -59,7 +61,8 @@ export function crearTelefono({datos,web,destino,config={},iphone='15',red=true,
     pendientes:(guardado.pendientes||[]).map(uno=>({...uno,...(uno.schedule?.at&&{schedule:{...uno.schedule,at:new Date(uno.schedule.at)}}),toca:uno.toca&&new Date(uno.toca)}))};
   const retenidos=[],enCurso=new Set(),preguntas=new Map();let número=0,compartiendo=false;
   const guardar=()=>{fs.mkdirSync(datos,{recursive:true});fs.writeFileSync(archivo,JSON.stringify({permiso:t.permiso,cookies:t.cookies.filter(uno=>uno.caduca),pendientes:t.pendientes},null,1))};
-  const estado=()=>({iphone:t.iphone,...IPHONES[t.iphone],red:t.red,activa:t.activa,barra:t.barra,permiso:t.permiso,ajustes:t.ajustes,pendientes:t.pendientes.length});
+  const estado=()=>({iphone:t.iphone,...IPHONES[t.iphone],red:t.red,activa:t.activa,barra:t.barra,permiso:t.permiso,ajustes:t.ajustes,pendientes:t.pendientes.length,
+    plan:t.pendientes.filter(uno=>uno.toca).sort((a,b)=>a.toca-b.toca).map(({id,title,body,extra,toca})=>({id,tipo:extra?.tipo,title,body,toca}))});
   const contar=()=>avisar({tipo:'estado',estado:estado()});
 
   // Un evento nativo. Los que Capacitor guarda (retainUntilConsumed) esperan a que haya una página escuchando.
@@ -198,7 +201,7 @@ export function crearTelefono({datos,web,destino,config={},iphone='15',red=true,
     apuntar('enlace',{url:uno.href});emitir('App','appUrlOpen',{url:uno.href,iosSourceApplication:'',iosOpenInPlace:false},true);activar(true);return uno.href;
   }
   function entregar(uno){
-    if(!uno.schedule?.on)t.pendientes=t.pendientes.filter(otro=>otro!==uno);else uno.toca=próxima(uno.schedule);
+    uno.toca=uno.schedule?.on?próxima(uno.schedule):null;if(!uno.toca)t.pendientes=t.pendientes.filter(otro=>otro!==uno);
     guardar();contar();if(t.permiso!=='granted')return;
     apuntar('aviso',{id:uno.id,title:uno.title,seVe:!(t.activa&&uno.foreground===false)});
     if(t.activa){emitir('LocalNotifications','localNotificationReceived',entero(uno));if(uno.foreground===false)return} // Con la app delante, el juego pide que no moleste.

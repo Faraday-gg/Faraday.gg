@@ -1,6 +1,6 @@
 // Prueba las pantallas propias de la app de iOS (dist/app-ios-pantallas.js) y lo que cambian en la app los archivos que
 // comparte con la web: la recarga con los tiempos del servidor, los avisos sin «anuncio», las respuestas dadas sin conexión,
-// el recordatorio diario y el pase sin Plus. Sin FaradayApp, todo dice lo de siempre. Página de mentira; sin red.
+// y el pase sin Plus. Los avisos programados, en avisos.test.mjs. Sin FaradayApp, todo dice lo de siempre. Página de mentira; sin red.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -138,31 +138,7 @@ const PANTALLAS='dist/app-ios-pantallas.js';
   p.respuesta=async()=>new Response('{}',{status:409});await p.ctx.fetch('/api/answers',{method:'POST',body:'{"question":"a"}'});assert.equal(p.storage['faraday:app:por-enviar'],undefined);
 }
 
-// 6. El recordatorio: el permiso solo se pide si se toca.
-{
-  function monta({concede=true,estado={},dia='2026-12-29',storage={}}={}){
-    const llamadas=[],ahora={puesto:false,hora:20,minuto:0,permiso:'prompt',...estado},extra=nodo();
-    extra.querySelector=busca=>extra.puestos.find(uno=>uno.className.includes(busca.slice(1))&&!uno.quitado)||null;
-    const recordatorio={estado:async()=>({...ahora}),poner:async hora=>{llamadas.push(['poner',{...hora}]);if(!concede){ahora.permiso='denied';return false}Object.assign(ahora,hora,{puesto:true,permiso:'granted'});return true},quitar:async()=>{llamadas.push(['quitar']);ahora.puesto=false}};
-    const p=pagina({app:{...APP,recordatorio},lista:true,storage,activeDay:{id:dia}});p.porId['summary-extra']=extra;p.carga(PANTALLAS);
-    return Object.assign(p,{llamadas,extra,resumen:async detail=>{p.documento.emite('faraday:view',{detail:{view:'summary',mode:'daily',...detail}});await vuelta();return extra.puestos.filter(uno=>!uno.quitado).length}});
-  }
-  let p=monta();assert.equal(await p.resumen({mode:'archive'}),0);assert.equal(await p.resumen(),1);assert.equal(await p.resumen(),1,'La invitación no se repite');
-  assert.deepEqual(p.llamadas,[],'Enseñarla no pide permiso');
-  await p.extra.puestos[0].emite('click',clic('[data-aviso]',{aviso:'si'}));assert.deepEqual(p.llamadas,[['poner',{hora:20,minuto:0}]]);
-  assert.match(p.extra.puestos[0].querySelector('p').textContent,/20:00/);
-  p=monta();await p.resumen();await p.extra.puestos[0].emite('click',clic('[data-aviso]',{aviso:'no'}));assert.deepEqual(p.llamadas,[]);assert.equal(await p.resumen(),0,'«Ahora no» es que no');
-  p=monta({concede:false});await p.resumen();await p.extra.puestos[0].emite('click',clic('[data-aviso]',{aviso:'si'}));assert.match(p.extra.puestos[0].querySelector('p').textContent,/Ajustes › Notificaciones › Faraday/);
-  assert.equal(await monta({estado:{puesto:true}}).resumen(),0);assert.equal(await monta({estado:{permiso:'denied'}}).resumen(),0);assert.equal(await monta({dia:'2026-12-20'}).resumen(),0);
-  // El interruptor del menú, que está siempre.
-  p=monta();const fila=p.menu.puestos[0],interruptor=fila.querySelector('[role=switch]');await vuelta();
-  assert.equal(interruptor.atributos['aria-checked'],'false');await interruptor.emite('click',{});assert.equal(interruptor.atributos['aria-checked'],'true');
-  assert.equal(fila.querySelector('.app-hora').hidden,false);assert.equal(fila.querySelector('input').value,'20:00');
-  await interruptor.emite('click',{});assert.equal(p.llamadas.at(-1)[0],'quitar');assert.equal(interruptor.atributos['aria-checked'],'false');
-  p=monta({concede:false});await p.menu.puestos[0].querySelector('[role=switch]').emite('click',{});assert.match(p.menu.puestos[0].querySelector('[role=status]').textContent,/Ajustes/);
-}
-
-// 7. La oferta de seguir jugando y la de la pista: anuncio en la web, recarga en la app.
+// 6. La oferta de seguir jugando y la de la pista: anuncio en la web, recarga en la app.
 {
   const oferta=async(app,estado)=>{
     const slot={dataset:{continueSlot:'trends'},innerHTML:''},p=pagina({app,respuesta:()=>{if(!estado)throw new TypeError('Load failed');return Response.json(estado)}});
@@ -186,7 +162,7 @@ const PANTALLAS='dist/app-ios-pantallas.js';
   p.creados[0].emite('click',clic('[data-hint-ad]'));await vuelta();assert.deepEqual(p.avisos,['Sin recarga completa no hay pista.']);
 }
 
-// 8. El pase: en la app solo está la pista gratuita, también para quien tenga Plus en la web.
+// 7. El pase: en la app solo está la pista gratuita, también para quien tenga Plus en la web.
 {
   const hito=(id,track)=>({id,track,name:id,step:0,steps:5,goal:5,progress:5,done:true,locked:false,complete:false,text:'Juega 5 retos',reward:{coins:10,pp:20}});
   const premio=(state,amount)=>({kind:'coins',amount,state});
@@ -209,6 +185,6 @@ const PANTALLAS='dist/app-ios-pantallas.js';
   const sinRed=pagina({app:{...APP,conectada:false}}).carga('dist/pase.js').ctx.Pase;assert.match(sinRed.header(),/Sin conexión\. Tu pase vuelve/);
 }
 
-// 9. La hoja de estilos respeta «reducir movimiento».
+// 8. La hoja de estilos respeta «reducir movimiento».
 assert.match(leer(PANTALLAS),/@media\(prefers-reduced-motion:reduce\)\{\.recarga/);
-console.log('pantallas de la app: recarga 15/60 s, avisos sin anuncios, respuestas sin conexión, recordatorio y pase sin Plus correctos');
+console.log('pantallas de la app: recarga 15/60 s, avisos sin anuncios, respuestas sin conexión y pase sin Plus correctos');

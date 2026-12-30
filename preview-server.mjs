@@ -5,6 +5,7 @@ import {createApi} from './lib/api.mjs';
 import {fileStore,supabaseStore} from './lib/stores.mjs';
 import {createAuth} from './lib/auth.mjs';
 import {adsConfig,adsTxt} from './lib/publicidad.mjs';
+import {pushFromEnv} from './lib/push.mjs';
 
 // Con SUPABASE_URL y SUPABASE_SECRET_KEY usa Supabase; si no, el archivo local de siempre.
 const store=process.env.SUPABASE_URL&&process.env.SUPABASE_SECRET_KEY
@@ -17,7 +18,7 @@ const stripe=createStripe({secret:process.env.STRIPE_SECRET_KEY,webhookSecret:pr
 // Anuncios laterales (lib/publicidad.mjs): en local, simulados. Con ADS_FORCE_PRODUCTION=1 en .env se prueba el modo AdSense
 // (si además están ADSENSE_CLIENT, ADSENSE_SLOT_LEFT y ADSENSE_SLOT_RIGHT); solo para probar, nunca en Vercel.
 const adsEnv={...process.env,production:process.env.ADS_FORCE_PRODUCTION==='1'},ads=adsConfig(adsEnv),adsText=adsTxt(adsEnv);
-const api=createApi({store,stripe,ads,adsText,trendScope:'preview',auth:createAuth({url:process.env.SUPABASE_URL,key:process.env.SUPABASE_SECRET_KEY})});
+const api=createApi({push:pushFromEnv(process.env),pushSecret:process.env.CRON_SECRET,store,stripe,ads,adsText,trendScope:'preview',auth:createAuth({url:process.env.SUPABASE_URL,key:process.env.SUPABASE_SECRET_KEY})});
 const root=path.resolve('dist');
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.jpg':'image/jpeg','.woff2':'font/woff2'};
 const server=http.createServer(async(req,res)=>{

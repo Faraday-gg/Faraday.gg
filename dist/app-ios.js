@@ -1,7 +1,7 @@
 // Adaptador de la aplicación de iOS. Solo lo carga la copia de index.html que se empaqueta en la app
 // (scripts/ios/preparar-web.mjs), y es su primer script: la web no lo pide nunca.
 // Crea window.FaradayApp, manda la API al servidor por HTTP nativo, abre los enlaces que llegan y presta a la página lo
-// que un iPhone no da a una web (vibración, hoja de compartir, recordatorio, estado de la red). Sin empaquetador: los
+// que un iPhone no da a una web (vibración, hoja de compartir, estado de la red). Sin empaquetador: los
 // complementos de Capacitor están en Capacitor.Plugins antes de que se ejecute nada.
 (()=>{
   const cap=window.Capacitor;if(!cap?.isNativePlatform?.())return;
@@ -19,7 +19,7 @@
   let conectada=navigator.onLine!==false;
   window.FaradayApp=Object.freeze({ios:true,web:WEB,anuncios:false,plus:false,salon:false,apuestas:false,voz:false,textoLibre:false,
     entrar:Object.freeze(['email']),get conectada(){return conectada},vibrar,compartir:datos=>hoja(datos).catch(()=>false),
-    recordatorio:Object.freeze({estado,poner,quitar}),abrirWeb});
+    recordatorio:Object.freeze({quitar:()=>Promise.resolve(window.Avisos?.olvidar?.())}),abrirWeb});
   // «sin-teclado»: sin el recuadro del foco desde el principio, porque un enlace abre un diálogo antes del primer toque.
   // Con un teclado de verdad, app.js lo devuelve a la primera tecla.
   document.documentElement.classList.add('app-ios','sin-teclado');
@@ -112,7 +112,6 @@
       requestAnimationFrame(()=>requestAnimationFrame(()=>callar(P.SplashScreen?.hide?.()))));
     callar(P.Keyboard?.setAccessoryBarVisible?.({isVisible:true})); // El teclado de cifras no tiene «OK»: sin esa barra no se cierra.
     barra();new MutationObserver(()=>{barra();if(pendiente&&!veo(PANTALLA))abrir(pendiente)}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','open','class']});
-    repasar();
   });
   // Con el teclado abierto la página se encoge y «Confirmar» quedaba tapado: se sube si cabe junto al campo.
   oír('Keyboard','keyboardDidShow',()=>{
@@ -141,7 +140,7 @@
     const código=destino.searchParams.get('duelo')?.toUpperCase();
     if(!código||document.querySelector('#duel-shell:not([hidden])')?.dataset.code!==código)abrir('/'+destino.search+destino.hash);
   });
-  oír('App','appStateChange',({isActive})=>{avisar('app',{activa:isActive});repasar();if(isActive){letra();setTimeout(letra,600)}});
+  oír('App','appStateChange',({isActive})=>{avisar('app',{activa:isActive});if(isActive){letra();setTimeout(letra,600)}});
   // Lo de fuera se abre en una hoja de Safari dentro de la app; lo que no es una página (mailto:, app-settings:), en su sitio.
   function abrirWeb(url){
     let destino;try{destino=new URL(url,WEB).href}catch{return}
@@ -192,46 +191,23 @@
     poder('share',async({title,text,url,files}={})=>{if(!await hoja({titulo:title,texto:text,url,imagen:files?.[0]}))throw new DOMException('Share canceled','AbortError')});
   }
 
-  // 7 · Recordatorio del reto: uno al día a la hora elegida. Son siete avisos semanales, uno por día de la semana, para
-  // poder saltarse uno solo: si el reto del próximo ya está jugado, ese no suena hasta la semana que viene. El permiso
-  // solo se pide al ponerlo. Lo que vale es lo que tiene programado el teléfono; aquí solo se guarda la última hora elegida,
-  // para que siga ahí si se quita y se vuelve a poner.
-  const DÍAS=[1,2,3,4,5,6,7],HORA='faraday:app:hora',cadaUno=()=>({notifications:DÍAS.map(id=>({id}))});
-  let cola=Promise.resolve();const enOrden=hacer=>cola=cola.then(hacer).catch(()=>false); // Que un repaso no reponga lo que se está quitando.
-  const jugado=fecha=>{try{return getGuesses({id:díaDe(fecha)}).length===3}catch{return false}}; // app.js
-  const elegida=()=>{let suya;try{suya=JSON.parse(localStorage.getItem(HORA))}catch{}return {hora:20,minuto:0,...suya}};
-  function programar(hora,minuto){
-    const próximo=new Date();próximo.setHours(hora,minuto,0,0);if(próximo<=new Date())próximo.setDate(próximo.getDate()+1);
-    const saltar=jugado(próximo)?próximo.getDay()+1:0;próximo.setDate(próximo.getDate()+7);
-    return P.LocalNotifications.schedule({notifications:DÍAS.map(id=>({id,title:'El reto de hoy te espera',body:'Tres preguntas nuevas. ¿Cuánto te acercas?',sound:'default',
-      foreground:false,extra:{hora,minuto},schedule:id===saltar?{at:próximo}:{on:{weekday:id,hour:hora,minute:minuto}}}))});
-  }
-  // permiso: 'granted', 'denied' (solo se cambia en Ajustes) o 'prompt' (aún no se ha pedido).
-  async function estado(){
-    try{
-      const [{display},{notifications}]=await Promise.all([P.LocalNotifications.checkPermissions(),P.LocalNotifications.getPending()]);
-      const uno=notifications.find(({id})=>DÍAS.includes(id))?.extra;
-      return {puesto:!!uno&&display==='granted',...elegida(),...uno,permiso:display};
-    }catch{return {puesto:false,...elegida(),permiso:'denied'}}
-  }
-  function poner({hora,minuto=0}=elegida()){
-    return enOrden(async()=>{
-      if(!(Number.isInteger(hora)&&hora>=0&&hora<24&&Number.isInteger(minuto)&&minuto>=0&&minuto<60))return false;
-      if((await P.LocalNotifications.requestPermissions()).display!=='granted')return false;
-      await programar(hora,minuto);try{localStorage.setItem(HORA,JSON.stringify({hora,minuto}))}catch{}return true;
-    });
-  }
-  function quitar(){return enOrden(async()=>{await P.LocalNotifications.cancel(cadaUno());return true})}
-  // Al abrir la app, al dejarla y al volver: se rehace la semana y se retiran los avisos ya leídos. Sin recordatorio, nada.
-  function repasar(){
-    if(P.LocalNotifications)enOrden(async()=>{const {puesto,hora,minuto}=await estado();if(!puesto)return;await programar(hora,minuto);await P.LocalNotifications.removeAllDeliveredNotifications()});
-  }
-  // Tocarlo lleva a la portada, menos con una partida en marcha. Con la app cerrada ya se abre en ella. La invitación de
-  // amistad que estuviera a la vista (social.js) no vuelve a salir encima.
-  oír('LocalNotifications','localNotificationActionPerformed',()=>{
-    if(!veo('body.modal-open,dialog[open]')||enPartida())return;
+  // 7 · Avisos. Cuáles y cuándo lo decide avisos.js; aquí se atiende al que se toca, porque puede ser lo que abre la app y llega
+  // antes que los demás scripts: entonces se deja en la dirección. Con otra pantalla delante se vuelve a cargar, y con una partida
+  // en marcha espera a que acabe, como los enlaces. La invitación de amistad que estuviera a la vista (social.js) no sale encima.
+  oír('LocalNotifications','localNotificationActionPerformed',({notification}={})=>{
+    const {tipo}=notification?.extra||{},reto=!tipo||tipo==='reto'||tipo==='racha';
+    if(!window.Avisos){if(tipo)history.replaceState(null,'','/?aviso='+encodeURIComponent(tipo));return}
+    if(!veo('body.modal-open,dialog[open]')){window.Avisos.ir(tipo);return}
+    if(reto&&enPartida())return;
     try{sessionStorage.removeItem('faraday:amigo')}catch{}
-    location.replace('/');
+    abrir(tipo?'/?aviso='+encodeURIComponent(tipo):'/');
+  });
+  // Los que manda el servidor (amigos y duelos; @capacitor/push-notifications, cuando esté instalado). Un reto abre su duelo.
+  oír('PushNotifications','pushNotificationActionPerformed',({notification}={})=>{
+    const {tipo,url}=notification?.data||{},duelo=/^\/\?duelo=[A-Z2-9]{6}$/.test(url||'');
+    if(!duelo&&!['duelo','amistad','superado'].includes(tipo))return;
+    try{sessionStorage.removeItem('faraday:amigo')}catch{}
+    abrir(duelo?url:'/?aviso='+tipo);
   });
 
   // 8 · Hora y batería en claro sobre las pantallas oscuras y las que oscurecen mucho lo de detrás. Una pantalla nueva

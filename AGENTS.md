@@ -140,6 +140,8 @@ Reglas para agentes:
   node tests/borrar-cuenta.test.mjs
   node tests/app-ios.test.mjs
   node tests/app-pantallas.test.mjs
+  node tests/avisos.test.mjs
+  node tests/avisos-push.test.mjs
   node tests/toques.test.mjs
   node tests/aparatos.test.mjs
   node tests/sesion.test.mjs
