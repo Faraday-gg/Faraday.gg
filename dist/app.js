@@ -86,7 +86,8 @@ function restoreFocus(){
   if(document.activeElement!==back)$('#home-menu-toggle').focus({preventScroll:true});
 }
 function closeGame(){if(history.state?.faradayGame)history.back();else hideGame()}
-window.addEventListener('popstate',()=>{if(!$('#game-shell').hidden)hideGame()});
+// Ascensión se abre también encima del reto: al volver de ella, el reto sigue como estaba.
+window.addEventListener('popstate',()=>{if(!$('#game-shell').hidden&&!history.state?.faradayGame&&!history.state?.ascension)hideGame()});
 function renderGame(){
   const guesses=getGuesses(activeDay);activeIndex=Math.max(0,Math.min(activeIndex,guesses.length===3?3:guesses.length));switchWorkspace();
   const view=activeIndex===3?'summary':activeIndex<guesses.length?'result':'question';

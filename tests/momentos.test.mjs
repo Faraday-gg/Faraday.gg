@@ -360,6 +360,10 @@ const cerrada=()=>{let suelta;const espera=new Promise(hecho=>{suelta=hecho});re
   q.hoja().toca('plus',2);assert.ok(q.hoja(),'El segundo toque de uno doble no elige nada');await m2.pasa(400);q.hoja().toca('gratis',1);assert.equal(await dicho,'gratis');
   await m2.salta(DIA);dicho=q.M.limite({modo:'daily'});await m2.pasa(100);q.hoja().toca('cerrar',0);assert.equal(await dicho,'cerrar','Con el teclado no se espera');
   await m2.salta(DIA);dicho=q.M.limite({modo:'daily'});await m2.pasa(100);q.lanza('popstate');assert.equal(await dicho,'cerrar');assert.equal(q.hoja(),null);
+  // «Atrás» con un juego debajo que también lo escucha: se cierra solo la hoja y el juego recupera su entrada del historial.
+  let parado=0;q.ctx.history={state:{ascension:'game'},pushState(estado){this.state=estado}};
+  await m2.salta(DIA);dicho=q.M.limite({modo:'ascension'});await m2.pasa(100);q.ctx.history.state=null;for(const hacer of q.oyentes.popstate)hacer({stopImmediatePropagation(){parado++}});
+  assert.equal(await dicho,'cerrar');assert.deepEqual([parado,q.ctx.history.state,q.hoja()],[1,{ascension:'game'},null]);q.ctx.history=undefined;
   // Cerrada por el navegador sin avisar antes (atrás de Android): es un «no», como la X.
   for(let i=0;i<3;i++)q.M.anuncio(60);await m2.salta(2*DIA);q.final('daily','9');await m2.pasa(3*S);q.hoja().close();await m2.pasa(100);assert.equal(q.M.estado().ultimos.plus.noSeguidos,1);
   // Mientras llegaba el precio se ha cerrado el resumen: no sale ni gasta la del día.

@@ -121,7 +121,7 @@
     const data=await Promise.race([Promise.resolve(window.PlusPage?.precios?.()).catch(()=>null),new Promise(done=>setTimeout(done,PRICE_WAIT))]);
     return data&&(data.enabled||beforeLaunch())&&Object.keys(data.labels||{}).length&&fit()?data:null;
   }
-  let sheet=null,answer=null,chosen='year',shown=0;
+  let sheet=null,answer=null,chosen='year',shown=0,below=null; // below = la entrada del historial del juego que tiene debajo.
   const note=data=>data.enabled?`${data.labels[chosen]}, IVA incluido. Se renueva sola y se cancela cuando quieras.`:'Todavía no se puede contratar: estos serán sus precios, con IVA incluido.';
   function close(value){const done=answer;answer=null;if(sheet?.open)sheet.close();done?.(value)}
   // Devuelve 'plus', 'gratis', 'cerrar' (la X, Escape o el fondo), 'fuera' (se cerró sola) o 'nada' (no llegó a abrirse).
@@ -153,7 +153,7 @@
         <button type="button" class="game-secondary" data-hoja="gratis">${escape(view.free)}</button></div>
       <small class="plus-hoja-nota" data-hoja-nota>${escape(note(view.data))}</small></div>`;
     try{sheet.showModal()}catch{return Promise.resolve('nada')}
-    shown=Date.now();
+    shown=Date.now();below=window.history?.state||null;
     sheet.querySelector('h2')?.focus({preventScroll:true});
     return new Promise(done=>{answer=done});
   }
@@ -161,8 +161,12 @@
   function buy(mode){window.PlusPage?.prefer?.(chosen);go(mode,'hoja');window.PlusPage?.prefer?.()}
   // Si mientras está abierta resulta que ya tiene Plus (lo ha activado en otra pestaña) o cambia la cuenta, se quita sola.
   for(const name of ['faraday:plan','faraday:cuenta'])document.addEventListener(name,()=>{if(answer&&!fit())close('fuera')});
-  // «Atrás» cierra el juego de debajo (app.js): la hoja no se queda sola encima de la portada.
-  window.addEventListener?.('popstate',()=>{if(answer)close('cerrar')});
+  // «Atrás» cierra solo la hoja. El reto y Ascensión también lo escuchan para cerrarse: aquí se les para y se les devuelve su entrada.
+  window.addEventListener?.('popstate',event=>{
+    if(!answer)return;
+    if(below){event.stopImmediatePropagation();history.pushState(below,'')}
+    close('cerrar');
+  },true);
   function join(){
     window.Momentos?.registrar?.('plus',{orden:3,familia:'plus',
       puede(ctx){
