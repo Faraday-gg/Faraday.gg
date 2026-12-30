@@ -11,7 +11,7 @@ import {sinSoloWeb} from '../scripts/ios/preparar-web.mjs';
 import {escribirTitular} from '../scripts/escribir-titular.mjs';
 
 const ENV={LEGAL_NOMBRE:'Nombre <b>de</b> "Mentira" & Cía $& $1',LEGAL_NIF:'00000000-FALSO',LEGAL_DOMICILIO:"Calle D'Inventada 0,\n 00000 Ningún Sitio",LEGAL_CORREO:'contacto@example.test',LEGAL_TELEFONO:'000 000 000'};
-const LEGAL='dist/legal',PÁGINAS=fs.readdirSync(LEGAL).filter(uno=>uno.endsWith('.html')),leer=(carpeta,uno)=>fs.readFileSync(path.join(carpeta,uno),'utf8');
+const LEGAL='dist/legal',PÁGINAS=fs.readdirSync(LEGAL).filter(uno=>uno.endsWith('.html')),leer=(carpeta,uno)=>fs.readFileSync(path.join(carpeta,uno),'utf8').replace(/\r\n/g,'\n');
 const sin=(...quita)=>Object.fromEntries(Object.entries(ENV).filter(([uno])=>!quita.includes(uno)));
 
 const TODO={clientes:true,venta:true},CERRADA={clientes:true},llano=html=>html.replace(/<[^>]+>/g,'').replace(/\s+/g,' ');
@@ -61,11 +61,13 @@ assert.ok(hecho.includes('Nombre &#60;b&#62;de&#60;/b&#62; &#34;Mentira&#34; &#3
   assert.deepEqual([mira({}),mira({venta:''}),mira({venta:undefined}),mira({venta:'sí'}),mira({correo:{missing:['BREVO_API_KEY']}}),mira({stripe:stripe({price:''})})],[[true,true],...Array(5).fill([true,false])]);
   assert.deepEqual([mira({stripe:stripe({secret:''})}),mira({titular:titularFromEnv(sin('LEGAL_TELEFONO'))}),mira({titular:null}),mira({stripe:null})],Array(4).fill([false,false]));
 }
+// Un archivo con finales de línea de Windows da la misma página, letra a letra, con cualquier estado de Plus.
+for(const página of PÁGINAS)for(const más of [{},{clientes:true},{clientes:true,venta:true}]){const crudo=leer(LEGAL,página);assert.equal(rellenarLegales(crudo.replace(/\n/g,'\r\n'),titularFromEnv(ENV),más),rellenarLegales(crudo,titularFromEnv(ENV),más),página)}
 // Una marca desconocida o sin cerrar es un error, no una página rota.
 for(const mala of ['<!--titular:otra-->x<!--/titular-->','<!--no:otra-->x<!--/no-->','<!--si:otra x-->','<!--si:venta {otro}-->','<!--titular:aviso-->x','<!-- suelto -->'])assert.throws(()=>rellenarLegales(mala,titularFromEnv(ENV),TODO),undefined,mala);
 // La copia de la app no lleva nada de Plus ni huecos, haya los datos que haya.
 for(const env of [{},{LEGAL_CORREO:ENV.LEGAL_CORREO},ENV])for(const página of ['terminos.html','privacidad.html','cookies.html','ayuda.html']){
-  const app=limpia(sinSoloWeb(rellenarLegales(leer(LEGAL,página).replace(/\r\n/g,'\n'),titularFromEnv(env)),página),'app, '+página);assert.doesNotMatch(app,/Plus|desist/i,página);
+  const app=limpia(sinSoloWeb(rellenarLegales(leer(LEGAL,página),titularFromEnv(env)),página),'app, '+página);assert.doesNotMatch(app,/Plus|desist/i,página);
 }
 
 const carpeta=fs.mkdtempSync(path.join(os.tmpdir(),'faraday-titular-'));

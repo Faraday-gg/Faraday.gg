@@ -8,7 +8,8 @@
 // FARADAY_API (variable de entorno): a qué servidor llama la app, por ejemplo http://localhost:4173 en las pruebas de
 //   GitHub. Solo cambia esa dirección en la copia: los enlaces que se comparten llevan siempre a la web publicada.
 // FARADAY_PLUS=1 (variable de entorno): mete Plus con la compra de Apple (app-ios-plus.js). Sin ella no viaja, y el servidor no
-//   puede encenderlo: Apple no admite nada dormido dentro de la app (norma 2.5.19).
+//   puede encenderlo: Apple no admite nada dormido dentro de la app (norma 2.5.19). Si los textos legales dicen que la app no
+//   incluye compras, se para.
 // LEGAL_NOMBRE y las demás (lib/titular.mjs): los datos del titular en los textos legales. Sin ellas, los textos salen sin nombrarlo.
 // --ayuda: enseña esto y no toca nada.
 import fs from 'node:fs';
@@ -156,7 +157,13 @@ function pedidos(destino,archivos){
   return vistos;
 }
 
-export async function preparar({raiz,destino,three,sinRed=false,web=WEB,api=servidorDeLaApi(process.env.FARADAY_API),calendarioDe=calendario,plus=conPlus(process.env.FARADAY_PLUS),titular=titularFromEnv()}){
+// Una página de dist/legal/ tal como viaja en la app. legales.mjs la usa también para saber qué tiene que llevar el archivo antes de firmarlo.
+export const páginaLegal=(html,nombre,titular)=>cabecera(sinSoloWeb(rellenarLegales(html,titular),nombre),nombre,'../');
+// ¿Dice esa página que en la app no se compra nada? Con Plus dentro sería mentira.
+export const niegaCompras=html=>/\bno\s+(?:incluye|tiene|lleva|hay)\s+(?:ninguna\s+)?compras?\b/i.test(html.replace(/<[^>]*>/g,''));
+
+// probar: deja preparar Plus aunque los textos legales digan que no hay compras. Solo para el simulador y las pruebas.
+export async function preparar({raiz,destino,three,sinRed=false,web=WEB,api=servidorDeLaApi(process.env.FARADAY_API),calendarioDe=calendario,plus=conPlus(process.env.FARADAY_PLUS),titular=titularFromEnv(),probar=false}){
   const origen=path.join(raiz,'dist');
   if(path.basename(destino)!=='www')parar('la carpeta de destino tiene que llamarse «www» (se borra entera)');
   if(!fs.existsSync(three))parar('falta three.js en '+three+' (npm ci en ios-app/)');
@@ -170,7 +177,9 @@ export async function preparar({raiz,destino,three,sinRed=false,web=WEB,api=serv
   const nombres=carpeta=>fs.readdirSync(path.join(destino,carpeta)).map(uno=>carpeta?carpeta+'/'+uno:uno);
 
   guardar('index.html',transformarIndex(leer('index.html'),{plus}));
-  for(const nombre of nombres('legal').filter(uno=>uno.endsWith('.html')))guardar(nombre,cabecera(sinSoloWeb(rellenarLegales(leer(nombre).replace(/\r\n/g,'\n'),titular),nombre),nombre,'../'));
+  for(const nombre of nombres('legal').filter(uno=>uno.endsWith('.html')))guardar(nombre,páginaLegal(leer(nombre),nombre,titular));
+  const niegan=plus&&!probar?nombres('legal').filter(uno=>uno.endsWith('.html')&&niegaCompras(leer(uno))):[];
+  if(niegan.length)parar(`se ha pedido incluir Plus, pero ${niegan.join(' y ')} dice${niegan.length>1?'n':''} que la app no incluye compras. Cambia antes los textos como explica docs/plus-iphone.md («Textos legales antes de encender») o prepara la app sin Plus`);
 
   // Los que nadie pide tampoco viajan: hoy, el lobby en 3D (la portada no lo carga) y questions.json (es del servidor).
   const código=[...nombres(''),...nombres('legal'),...nombres('armario')].filter(uno=>/\.(js|css|json|html)$/.test(uno)),quedan=pedidos(destino,código),sobran=código.filter(uno=>!quedan.has(uno));

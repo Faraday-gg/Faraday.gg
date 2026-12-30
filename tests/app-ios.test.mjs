@@ -10,9 +10,9 @@ import {conLetra} from '../scripts/ios/simulador/letra.mjs';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
-import {COMPARTIDOS,FUERA,PLUS,PROPIOS,WEB,conPlus,preparar,servidorDeLaApi,sinSoloWeb,transformarIndex,transformarJs} from '../scripts/ios/preparar-web.mjs';
+import {COMPARTIDOS,FUERA,PLUS,PROPIOS,WEB,conPlus,niegaCompras,preparar,servidorDeLaApi,sinSoloWeb,transformarIndex,transformarJs} from '../scripts/ios/preparar-web.mjs';
 import {PERMITIDAS,cadenas,revisarArmario,revisarArchivo,revisarTextos,visibleDe} from '../scripts/ios/textos.mjs';
-import {datosDe,faltan,traer} from '../scripts/ios/legales.mjs';
+import {datosDe,faltan,huellas,traer} from '../scripts/ios/legales.mjs';
 import {rellenarLegales} from '../lib/titular.mjs';
 import {passBox,passView} from '../lib/pase.mjs';
 import {crearTelefono,leerCookie,próxima} from '../scripts/ios/simulador/telefono.mjs';
@@ -44,11 +44,18 @@ try{
   // Plus solo viaja si se pide (norma 2.5.19: nada dormido que se encienda desde el servidor). Lo demás no cambia.
   assert.ok(!viajan.includes(PLUS));assert.equal(hecho.plus,false);assert.doesNotMatch(leer('index.html'),/app-ios-plus/);
   for(const uno of vivosDe(viajan))assert.doesNotMatch(leer(uno),/apple-compra|Plugins\??\.Compras|\bPlusApp\b/,`${uno}: sin ${PLUS}, nadie habla con la tienda`);
-  const conÉl=await hacer('plus',{plus:true}),suyo=nombre=>fs.readFileSync(path.join(conÉl.destino,nombre),'utf8');
+  const conÉl=await hacer('plus',{plus:true,probar:true}),suyo=nombre=>fs.readFileSync(path.join(conÉl.destino,nombre),'utf8');
   assert.deepEqual(todos(conÉl.destino).filter(uno=>!viajan.includes(uno)),[PLUS]);assert.deepEqual(conÉl.textos,[]);assert.deepEqual(guiones(suyo('index.html')).slice(-2),[PLUS,'app-ios-pantallas.js']);
   assert.deepEqual(viajan.filter(uno=>!fs.readFileSync(path.join(conÉl.destino,uno)).equals(fs.readFileSync(path.join(hecho.destino,uno)))),['index.html']);
   for(const uno of [hecho,conÉl])assert.ok(!uno.avisos.some(aviso=>aviso.includes(PLUS)),'La excepción de sus textos no sobra porque no viaje');
   assert.deepEqual([undefined,'','0','1'].map(conPlus),[false,false,false,true]);for(const uno of ['true','si','2'])assert.throws(()=>conPlus(uno),/FARADAY_PLUS/);
+
+  // Con Plus dentro, los textos legales no pueden decir que no hay compras: se para y dice qué cambiar. Con ellos cambiados, sigue.
+  await assert.rejects(hacer('niega',{plus:true}),/legal\/privacidad\.html y legal\/terminos\.html dicen que la app no incluye compras.*docs\/plus-iphone\.md/);
+  assert.deepEqual(['No incluye <b>compras</b>.','no hay\n compras','No tiene ninguna compra'].map(niegaCompras),[true,true,true]);assert.ok(!niegaCompras('Incluye compras. No incluye anuncios.'));
+  const copia=path.join(carpeta,'copia');fs.cpSync(dist,path.join(copia,'dist'),{recursive:true,filter:uno=>!/^assets/.test(path.relative(dist,uno))});
+  for(const uno of ['privacidad','terminos']){const archivo=path.join(copia,'dist/legal',uno+'.html');fs.writeFileSync(archivo,fs.readFileSync(archivo,'utf8').replace('no incluye compras','incluye una suscripción opcional'))}
+  assert.equal((await hacer('admite',{raiz:copia,plus:true})).plus,true);
 
   // ---------- La portada ----------
   const portada=leer('index.html'),orden=guiones(portada),web=fs.readFileSync(path.join(dist,'index.html'),'utf8');
@@ -103,6 +110,27 @@ try{
   }
   fs.rmSync(path.join(publicadas,'ayuda.html'));assert.throws(()=>traer({publicadas,legal:nuestras}),/ayuda\.html/);
   const inicio=Date.now();datosDe({privacidad:'El responsable del tratamiento es '+', con NIF '.repeat(200000),terminos:', llama al '.repeat(200000)});assert.ok(Date.now()-inicio<5000,'Un texto adverso no cuelga la comprobación');
+
+  // Justo antes de firmar, el flujo compara las cuatro páginas del archivo con las publicadas, ya preparadas para la app. Se ejecuta
+  // el mismo guion de Python que va en testflight.yml.
+  publica(DATOS,{clientes:true,venta:true},texto=>texto.replace(/\n/g,'\r\n'));traer({publicadas,legal:nuestras});const esperadas=huellas(nuestras,null);assert.deepEqual(Object.keys(esperadas),nombresLegales);
+  const flujo=fs.readFileSync(path.join(raiz,'.github/workflows/testflight.yml'),'utf8').replace(/\r\n/g,'\n'),recibido=path.join(carpeta,'recibido.py');
+  fs.writeFileSync(recibido,/recibido\.py" <<'PY'\n([^]*?)\n {10}PY\n/.exec(flujo)[1].replace(/^ {10}/gm,''));
+  const python=['python3','python'].find(uno=>spawnSync(uno,['-c','print(1)'],{encoding:'utf8'}).stdout?.trim()==='1');
+  if(!python)console.log('app-ios: sin Python, no se ha probado la comprobación de antes de firmar');
+  else{
+    fs.cpSync(dist,path.join(copia,'dist'),{recursive:true,force:true,filter:uno=>!/^assets/.test(path.relative(dist,uno))});for(const uno of nombresLegales)fs.copyFileSync(path.join(nuestras,uno),path.join(copia,'dist/legal',uno));
+    const productos=path.join(carpeta,'Products'),app=path.join(productos,'Applications/App.app'),legal=path.join(app,'public/legal'),plist=dentro=>`<?xml version="1.0"?><plist version="1.0"><dict>${dentro}</dict></plist>`,permisos=path.join(carpeta,'permisos.plist');
+    await hacer('firma',{raiz:copia,titular:null});fs.cpSync(path.join(carpeta,'firma/www'),path.join(app,'public'),{recursive:true});
+    fs.writeFileSync(path.join(app,'capacitor.config.json'),'{}');fs.writeFileSync(path.join(app,'Info.plist'),plist(''));fs.writeFileSync(permisos,plist('<key>com.apple.developer.applesignin</key><array><string>Default</string></array>'));
+    const mira=(LEGALES=JSON.stringify(esperadas))=>{const r=spawnSync(python,['-I','-X','utf8',recibido,productos,permisos],{encoding:'utf8',env:{...process.env,WEB_PUBLICADA:WEB,CON_PLUS:'false',LEGALES}});return [r.status,r.stdout]};
+    const bien=mira();assert.equal(bien[0],0,bien[1]);
+    for(const uno of nombresLegales){
+      const archivo=path.join(legal,uno),texto=fs.readFileSync(archivo);
+      for(const estropea of [()=>fs.appendFileSync(archivo,' '),()=>fs.writeFileSync(archivo,''),()=>fs.rmSync(archivo)]){estropea();const [estado,dice]=mira();assert.equal(estado,1);assert.ok(dice.includes('no son las de la web publicada: '+uno+'.'),dice);fs.writeFileSync(archivo,texto)}
+    }
+    for(const nada of ['','{}'])assert.equal(mira(nada)[0],1,'Sin saber cómo tienen que ser, tampoco se firma');assert.equal(mira()[0],0);
+  }
 
   // ---------- FARADAY_API ----------
   const local=await hacer('local',{api:servidorDeLaApi('http://localhost:4173/')}),suyos=todos(local.destino);assert.deepEqual(suyos,viajan);

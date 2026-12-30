@@ -193,7 +193,7 @@ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.ur
       fs.rmSync(datos,{recursive:true,force:true});
     }
     if(tiene('preparar')||!fs.existsSync(path.join(www,'index.html'))||tiene('plus')&&!fs.existsSync(path.join(www,PLUS))){
-      const cosas={raiz,destino:www,three:path.join(IOS,'node_modules/three/build/three.module.min.js'),...(tiene('plus')&&{plus:true})};
+      const cosas={raiz,destino:www,three:path.join(IOS,'node_modules/three/build/three.module.min.js'),...(tiene('plus')&&{plus:true,probar:true})};
       const hecho=await preparar(cosas).catch(error=>{if(/^preparar-web/.test(error.message))throw error;console.log('Sin internet: la copia va sin el calendario del día.');return preparar({...cosas,sinRed:true})});
       if(hecho.textos.length)console.log(`Aviso: ${hecho.textos.length} textos no podrían salir en la app. Míralos con «node scripts/ios/preparar-web.mjs».`);
       console.log(`Copia de la web preparada en ${www}`);

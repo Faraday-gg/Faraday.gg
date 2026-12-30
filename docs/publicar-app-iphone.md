@@ -86,7 +86,7 @@ Si se sube sin crear antes el entorno, GitHub lo crea solo y **sin aprobación**
 
 1. **App Store Connect › Users and Access › Integrations › App Store Connect API › Team Keys › +**, acceso **Admin**. Descarga el `.p8` (una sola vez) y apunta el *Key ID* y el *Issuer ID*. Es otra clave distinta de la anterior y muy potente: puede gestionar toda la cuenta.
 2. **GitHub › Faraday-gg/Faraday.gg › Settings › Environments › New environment**, nombre `testflight`:
-   - **Required reviewers:** `borgesinmas` y `sistemavivacegroup`. Basta con que apruebe uno.
+   - **Required reviewers:** `borgesinmas` (Luis) y `sistemavivacegroup` (Álvaro), **y nadie más**. Basta con que apruebe uno. Compruébalo a mano: el flujo solo mira que haya algún revisor, no quién es.
    - **Prevent self-review:** sin marcar.
    - **Allow administrators to bypass…:** desmarcado. **Save protection rules**.
    - **Deployment branches and tags › Selected branches and tags:** solo `main`.

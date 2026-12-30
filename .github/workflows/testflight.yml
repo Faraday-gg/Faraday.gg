@@ -45,6 +45,7 @@ jobs:
       version: ${{ steps.datos.outputs.version }}
       numero: ${{ steps.datos.outputs.numero }}
       artefacto: ${{ steps.artefacto.outputs.artifact-id }}
+      legales: ${{ steps.legales.outputs.huellas }}
     env:
       CAP_TELEMETRY_DISABLED: '1'
       # Crece siempre, también con «Re-run all jobs»: 12.1, 12.2, 13.1…
@@ -120,6 +121,7 @@ jobs:
       # El repositorio no lleva los datos del titular: los pone el despliegue de la web. Solo se aceptan páginas que digan lo
       # mismo que las de esta versión: si la web va por detrás de main, se para en vez de mezclar textos.
       - name: Traer los textos legales de la web publicada
+        id: legales
         if: inputs.subir
         run: |
           mal() { echo "::error::$1 Espera a que Vercel termine de publicar main (Deployments › Production, en «Ready»), comprueba que main no ha cambiado después y vuelve a lanzar el flujo."; exit 1; }
@@ -130,6 +132,9 @@ jobs:
               -o "$RUNNER_TEMP/legales/$NOMBRE" "$WEB_PUBLICADA/legal/$NOMBRE" || mal "La web publicada no da $NOMBRE."
           done
           node scripts/ios/legales.mjs --publicadas "$RUNNER_TEMP/legales" || mal "Los textos legales de la web publicada no son los de esta versión."
+          # Cómo tiene que ir cada página en la app. Se apunta ahora, antes de ejecutar código de fuera, y «subir» lo compara justo antes de firmar.
+          HUELLAS=$(node scripts/ios/legales.mjs --huellas dist/legal)
+          echo "huellas=$HUELLAS" >> "$GITHUB_OUTPUT"
 
       - name: Preparar la web y el proyecto
         working-directory: ios-app
@@ -310,10 +315,12 @@ jobs:
       # En «archivar» ha corrido código de fuera después de sus comprobaciones: aquí se repite lo importante, y antes de usar la clave,
       # porque al firmar Xcode puede activar en la cuenta de Apple los permisos que pida la app.
       - name: Comprobar lo recibido antes de usar la clave
+        env:
+          LEGALES: ${{ needs.archivar.outputs.legales }}
         run: |
           # Lo que se mira va en Python, el de Apple que trae Xcode: compara los datos enteros, no trozos de texto.
           cat > "$RUNNER_TEMP/recibido.py" <<'PY'
-          import json, os, plistlib, re, sys
+          import hashlib, json, os, plistlib, re, sys
           productos, permisos = sys.argv[1:]
           app = os.path.join(productos, 'Applications', 'App.app')
           def mal(texto):
@@ -335,6 +342,19 @@ jobs:
           plus = [os.path.exists(os.path.join(app, 'public', 'app-ios-plus.js')), 'app-ios-plus' in lee('index.html')]
           if plus != [os.environ['CON_PLUS'] == 'true'] * 2:
               mal('Plus no va como se ha pedido al lanzar el flujo')
+          # Las páginas legales, enteras: las cuatro de la web publicada, ya preparadas para la app.
+          esperadas = json.loads(os.environ['LEGALES'] or '{}')
+          if sorted(esperadas) != ['ayuda.html', 'cookies.html', 'privacidad.html', 'terminos.html']:
+              mal('No sé cómo tienen que ser las cuatro páginas legales')
+          legal = os.path.join(app, 'public', 'legal')
+          dentro = {}
+          for nombre in os.listdir(legal) if os.path.isdir(legal) else []:
+              if nombre.endswith('.html'):
+                  with open(os.path.join(legal, nombre), 'rb') as f:
+                      dentro[nombre] = hashlib.sha256(f.read()).hexdigest()
+          distintas = [uno for uno in sorted({*esperadas, *dentro}) if dentro.get(uno) != esperadas.get(uno)]
+          if distintas:
+              mal('Estas páginas legales faltan, sobran o no son las de la web publicada: ' + ', '.join(distintas))
           with open(os.path.join(app, 'Info.plist'), 'rb') as f:
               if 'NSAppTransportSecurity' in plistlib.load(f):
                   mal('La app lleva un permiso de red que solo es para las pruebas')
@@ -342,7 +362,7 @@ jobs:
               pide = plistlib.load(f)
           if pide != {'com.apple.developer.applesignin': ['Default']}:
               mal('La app no pide justo los permisos esperados, solo «Iniciar sesión con Apple». Pide: ' + (', '.join(sorted(pide)) or 'ninguno'))
-          print('Web, Plus, red y permisos correctos')
+          print('Web, Plus, textos legales, red y permisos correctos')
           PY
           PRODUCTOS="$RUNNER_TEMP/archivo/Faraday.xcarchive/Products"
           codesign -d --entitlements - --xml "$PRODUCTOS/Applications/App.app" > "$RUNNER_TEMP/pedidos.plist" 2> /dev/null

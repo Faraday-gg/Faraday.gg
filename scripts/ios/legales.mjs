@@ -4,13 +4,16 @@
 //   node scripts/ios/legales.mjs --publicadas <carpeta> [--legal dist/legal]   copia a dist/legal las páginas bajadas de la web
 //   node scripts/ios/legales.mjs --faltan <carpeta>                             escribe qué variables faltan en esas páginas; nada, si no falta ninguna
 //
+//   node scripts/ios/legales.mjs --huellas <carpeta>                            escribe, en JSON, la huella (SHA-256) de cada página tal como tiene que ir en la app
+//
 // Una página bajada solo vale si es, letra a letra, la del repositorio preparada con los datos que ella misma enseña. Si dice otra cosa
 // (la web publicada va por detrás o por delante de esta versión), se para y no copia ninguna. No escribe ningún dato en el registro.
 import fs from 'node:fs';
 import path from 'node:path';
+import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
-import {rellenarLegales} from '../../lib/titular.mjs';
-import {FUERA,opciones} from './preparar-web.mjs';
+import {rellenarLegales,titularFromEnv} from '../../lib/titular.mjs';
+import {FUERA,opciones,páginaLegal} from './preparar-web.mjs';
 
 const leer=archivo=>fs.readFileSync(archivo,'utf8').replace(/\r\n/g,'\n');
 // Las de Plus que no viajan en la app no se miran.
@@ -50,12 +53,17 @@ export function traer({publicadas,legal}){
 export function faltan(carpeta){
   const datos=datosEn(carpeta);return ['nombre','nif','domicilio','correo'].filter(uno=>!datos[uno]).map(uno=>'LEGAL_'+uno.toUpperCase());
 }
+// Lo que tiene que llevar el archivo que se firma. Se calcula antes de ejecutar código de fuera y se compara justo antes de firmar.
+export function huellas(carpeta,titular=titularFromEnv()){
+  return Object.fromEntries(páginas(carpeta).map(uno=>[uno,createHash('sha256').update(páginaLegal(leer(path.join(carpeta,uno)),'legal/'+uno,titular)).digest('hex')]));
+}
 
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   try{
-    const dichas=opciones(fileURLToPath(import.meta.url),['publicadas','legal','faltan'],[]);
-    if(!!dichas.publicadas===!!dichas.faltan)throw Error('hace falta --publicadas o --faltan. Con --ayuda salen las opciones.');
+    const dichas=opciones(fileURLToPath(import.meta.url),['publicadas','legal','faltan','huellas'],[]);
+    if([dichas.publicadas,dichas.faltan,dichas.huellas].filter(Boolean).length!==1)throw Error('hace falta --publicadas, --faltan o --huellas, y solo una. Con --ayuda salen las opciones.');
     if(dichas.faltan)process.stdout.write(faltan(dichas.faltan).join(', '));
+    else if(dichas.huellas)process.stdout.write(JSON.stringify(huellas(dichas.huellas)));
     else console.log('Textos legales de la web publicada: '+traer({publicadas:dichas.publicadas,legal:dichas.legal||path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../dist/legal')}).join(', '));
   }catch(error){console.error('legales: '+error.message);process.exit(1)}
 }
