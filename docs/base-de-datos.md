@@ -718,7 +718,7 @@ Las usa `lib/stores.mjs`. Se configuran en el proyecto `faraday-gg` de Vercel, e
 
 ## Pendiente
 
-- **Más contenido**: las jornadas escritas a mano terminan el 1 de marzo de 2027 ([decisión 0145](decisiones/0145-jornadas-a-mano-hasta-marzo.md)). Con la generación diaria (decisión 0017) cada fecha posterior tendrá su jornada `ia` desde la noche anterior; falta configurarla (migración, Vault y variables de Vercel).
+- **Más contenido**: las jornadas escritas a mano terminan el 28 de marzo de 2027 ([decisión 0145](decisiones/0145-jornadas-a-mano-hasta-marzo.md)). Con la generación diaria (decisión 0017) cada fecha posterior tendrá su jornada `ia` desde la noche anterior; falta configurarla (migración, Vault y variables de Vercel).
 - No se migran las respuestas de `runtime/answers.json`: son pruebas locales.
 
 ## Traza la tendencia
