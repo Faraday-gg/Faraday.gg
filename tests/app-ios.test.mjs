@@ -10,8 +10,9 @@ import {conLetra} from '../scripts/ios/simulador/letra.mjs';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
-import {COMPARTIDOS,FUERA,PROPIOS,WEB,preparar,servidorDeLaApi,sinSoloWeb,transformarIndex,transformarJs} from '../scripts/ios/preparar-web.mjs';
+import {COMPARTIDOS,FUERA,PLUS,PROPIOS,WEB,conPlus,preparar,servidorDeLaApi,sinSoloWeb,transformarIndex,transformarJs} from '../scripts/ios/preparar-web.mjs';
 import {PERMITIDAS,cadenas,revisarArmario,revisarArchivo,revisarTextos,visibleDe} from '../scripts/ios/textos.mjs';
+import {coincide,faltan,traer} from '../scripts/ios/legales.mjs';
 import {crearTelefono,leerCookie,próxima} from '../scripts/ios/simulador/telefono.mjs';
 import {appleFalso,CORREO,OCULTO} from '../scripts/ios/simulador/apple.mjs';
 import {servirCuentas} from '../scripts/ios/simulador/cuentas.mjs';
@@ -21,7 +22,8 @@ const raiz=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),dist=
 const todos=donde=>fs.readdirSync(donde,{recursive:true,withFileTypes:true}).filter(uno=>uno.isFile()).map(uno=>path.relative(donde,path.join(uno.parentPath,uno.name)).replaceAll('\\','/')).sort();
 const huella=()=>{const uno=createHash('sha256');for(const nombre of todos(dist))uno.update(nombre+'\0').update(fs.readFileSync(path.join(dist,nombre)));return uno.digest('hex')};
 const three=path.join(carpeta,'three.js');fs.writeFileSync(three,'export const REVISION="de mentira";\n');
-const hacer=(nombre,más={})=>preparar({raiz,destino:path.join(carpeta,nombre,'www'),three,sinRed:true,api:WEB,...más});
+const hacer=(nombre,más={})=>preparar({raiz,destino:path.join(carpeta,nombre,'www'),three,sinRed:true,api:WEB,plus:false,...más}),VAN=PROPIOS.filter(uno=>uno!==PLUS);
+const vivosDe=lista=>lista.filter(uno=>/^[\w-]+\.js$/.test(uno)&&uno!=='questions.js'&&uno!=='daily-content.js');
 const guiones=html=>[...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map(uno=>uno[1]);
 
 try{
@@ -29,12 +31,22 @@ try{
   const antes=huella(),hecho=await hacer('app'),leer=nombre=>fs.readFileSync(path.join(hecho.destino,nombre),'utf8'),viajan=todos(hecho.destino);
   assert.equal(huella(),antes,'Preparar la app no toca dist/');
   for(const uno of FUERA){assert.ok(!viajan.includes(uno),`${uno} no viaja`);assert.ok(!leer('index.html').includes(`"${uno}"`),`la portada de la app no pide ${uno}`)}
-  for(const uno of ['voice.js','voice.css','bets.js','casino.js','ads.js','side-ads.js','plus-page.js'])assert.ok(FUERA.includes(uno),`${uno} está en la lista de lo que no va en la app`);
-  for(const uno of [...PROPIOS,'app.js','avatar.js','moderacion.js','moderacion.css','legal/privacidad.html','legal/terminos.html','vendor/three.module.min.js'])assert.ok(viajan.includes(uno),`${uno} tiene que viajar`);
+  for(const uno of ['voice.js','voice.css','bets.js','casino.js','ads.js','side-ads.js','plus-page.js','chat-dock.js','chat-dock.css'])assert.ok(FUERA.includes(uno),`${uno} está en la lista de lo que no va en la app`);
+  for(const uno of [...VAN,'app.js','avatar.js','moderacion.js','moderacion.css','duel-chat.js','duel-chat.css','legal/ayuda.html','legal/privacidad.html','legal/terminos.html','legal/cookies.html','vendor/three.module.min.js'])assert.ok(viajan.includes(uno),`${uno} tiene que viajar`);
   assert.ok(!viajan.some(uno=>uno.startsWith('.well-known')),'Lo que demuestra que la web es nuestra no va en la app');
   assert.ok(viajan.some(uno=>uno.startsWith('assets/archivo-vivo/')));assert.ok(!viajan.some(uno=>uno.startsWith('assets/')&&!uno.startsWith('assets/archivo-vivo')),'Las fotos de las preguntas las da la API');
   assert.equal(leer('vendor/three.module.min.js'),fs.readFileSync(three,'utf8'));
   assert.ok(!viajan.some(uno=>/^lobby/.test(uno)),'Lo que la portada no pide tampoco viaja');
+  for(const uno of vivosDe(viajan))assert.doesNotMatch(leer(uno),/\bLobby\.(?:say|join)|id="lobby-chat-slot"/,`${uno}: sin la plaza, su chat no hace falta`);
+
+  // Plus solo viaja si se pide (norma 2.5.19: nada dormido que se encienda desde el servidor). Lo demás no cambia.
+  assert.ok(!viajan.includes(PLUS));assert.equal(hecho.plus,false);assert.doesNotMatch(leer('index.html'),/app-ios-plus/);
+  for(const uno of vivosDe(viajan))assert.doesNotMatch(leer(uno),/apple-compra|Plugins\??\.Compras|\bPlusApp\b/,`${uno}: sin ${PLUS}, nadie habla con la tienda`);
+  const conÉl=await hacer('plus',{plus:true}),suyo=nombre=>fs.readFileSync(path.join(conÉl.destino,nombre),'utf8');
+  assert.deepEqual(todos(conÉl.destino).filter(uno=>!viajan.includes(uno)),[PLUS]);assert.deepEqual(conÉl.textos,[]);assert.deepEqual(guiones(suyo('index.html')).slice(-2),[PLUS,'app-ios-pantallas.js']);
+  assert.deepEqual(viajan.filter(uno=>!fs.readFileSync(path.join(conÉl.destino,uno)).equals(fs.readFileSync(path.join(hecho.destino,uno)))),['index.html']);
+  for(const uno of [hecho,conÉl])assert.ok(!uno.avisos.some(aviso=>aviso.includes(PLUS)),'La excepción de sus textos no sobra porque no viaje');
+  assert.deepEqual([undefined,'','0','1'].map(conPlus),[false,false,false,true]);for(const uno of ['true','si','2'])assert.throws(()=>conPlus(uno),/FARADAY_PLUS/);
 
   // ---------- La portada ----------
   const portada=leer('index.html'),orden=guiones(portada),web=fs.readFileSync(path.join(dist,'index.html'),'utf8');
@@ -61,6 +73,25 @@ try{
   assert.ok(vivos.some(uno=>leer(uno).includes('FaradayApp.web')));assert.match(leer('avatar3d.js'),/\.\/vendor\/three\.module\.min\.js/);
   assert.match(leer('avatar-logos.js'),/^export const LOGOS=\{\};\s*$/,'Los logotipos ajenos no van dentro');assert.match(leer('avatar-skins.js'),/createSkins=\(\)=>\(\{\}\)/);
   assert.match(leer('avatar-skins.js'),/export function skinTools/);assert.doesNotMatch(leer('avatar3d.js'),/^ {2}supreme\(c\)/m);
+
+  // ---------- Los textos legales ----------
+  const DATO='<span class="legal-pending">[correo de contacto]</span>',páginas=viajan.filter(uno=>/^legal\/.*\.html$/.test(uno)),origen=nombre=>fs.readFileSync(path.join(dist,nombre),'utf8').replace(/\r\n/g,'\n');
+  assert.equal(origen('legal/ayuda.html').split(DATO).length,2,'El correo de la ayuda va en el mismo hueco que en las demás');assert.match(origen('legal/ayuda.html'),/<p class="con-correo">[^\n]*legal-pending[^\n]*<\/p>\n\s*<p class="sin-correo">/,'Sin correo todavía, la ayuda enseña otra frase y no el hueco');
+  for(const uno of ['index.html','legal/ayuda.html','legal/privacidad.html','legal/terminos.html','legal/cookies.html'])for(const [dónde,texto] of [['web',origen(uno)],['app',leer(uno)]])assert.match(texto,/<a href="(?:legal\/)?ayuda\.html"[^>]*>Ayuda<\/a>/,`${uno} (${dónde}): enlace a la ayuda`);
+  assert.match(portada,/Enviarme un código<\/button>\s*<p class="auth-fine">Para crear una cuenta necesitas 14 años o el permiso de tu madre, padre o tutor\.<\/p>/);
+  assert.match(leer('legal/cookies.html'),/faraday_apple/);assert.doesNotMatch(leer('legal/cookies.html'),/faraday_pkce/);assert.match(origen('legal/cookies.html'),/<tr data-solo-web><td><code>faraday_pkce/);
+  // Al subir, los datos del titular vienen de la web publicada, y solo de una página que diga lo mismo que la del repositorio.
+  const nuestras=path.join(carpeta,'nuestras'),publicadas=path.join(carpeta,'publicadas'),nombresLegales=páginas.map(uno=>uno.slice(6));
+  const poner=(donde,cambiar=uno=>uno)=>{fs.rmSync(donde,{recursive:true,force:true});fs.mkdirSync(donde);for(const uno of nombresLegales)fs.writeFileSync(path.join(donde,uno),cambiar(origen('legal/'+uno),uno))};
+  const RELLENO=/<span class="legal-pending">\[[^\]]*\]<\/span>/g,lleno=texto=>texto.replace(RELLENO,'Dato &#38; inventado');
+  poner(nuestras);poner(publicadas,lleno);assert.ok(faltan(nuestras).includes('correo de contacto'));
+  assert.deepEqual(traer({publicadas,legal:nuestras}),nombresLegales);assert.deepEqual(faltan(nuestras),[]);assert.match(fs.readFileSync(path.join(nuestras,'ayuda.html'),'utf8'),/Dato &#38; inventado/);
+  poner(nuestras);poner(publicadas);traer({publicadas,legal:nuestras});assert.ok(faltan(nuestras).includes('NIF'),'Una web sin los datos puestos se copia, y se dice qué falta');
+  for(const estropear of [texto=>lleno(texto).replace('30 de diciembre','29 de diciembre'),(texto,uno)=>uno==='ayuda.html'?'No encontrado':lleno(texto),texto=>texto.replace(RELLENO,'<script>x</script>'),texto=>lleno(texto)+'<p>más</p>']){
+    poner(nuestras);poner(publicadas,estropear);assert.throws(()=>traer({publicadas,legal:nuestras}),/no tiene los mismos textos/);
+    for(const uno of nombresLegales)assert.equal(fs.readFileSync(path.join(nuestras,uno),'utf8'),origen('legal/'+uno),'Si una no vale, no se copia ninguna');
+  }
+  fs.rmSync(path.join(publicadas,'ayuda.html'));assert.throws(()=>traer({publicadas,legal:nuestras}),/ayuda\.html/);assert.ok(coincide('a.b','a.b')&&!coincide('a.b','axb'));
 
   // ---------- FARADAY_API ----------
   const local=await hacer('local',{api:servidorDeLaApi('http://localhost:4173/')}),suyos=todos(local.destino);assert.deepEqual(suyos,viajan);
@@ -101,9 +132,9 @@ try{
   assert.equal(quejas("const gratis=()=>window.FaradayApp?.plus===false;\nx=gratis()?'':'Pase Plus'"),0);assert.equal(quejas('window.adsbygoogle'),1);assert.equal(quejas('<p>Anuncio simulado</p>','prueba.html'),1);
   assert.deepEqual(cadenas('a="uno";b=`dos ${c("tres")} cuatro`;// "no"\n/"no"/.test(d)/2;e=\'cinco\'').map(uno=>uno.texto),['uno','tres','dos … cuatro','cinco']);
   assert.deepEqual(visibleDe('<b class="anuncio" aria-label="Hola">Adiós</b>'),['Adiós','Hola']);
-  for(const [archivo,señal,motivo] of PERMITIDAS)assert.ok(viajan.includes(archivo)&&señal instanceof RegExp&&motivo.length>20,`Excepción sin explicar: ${archivo} ${señal}`);
+  for(const [archivo,señal,motivo] of PERMITIDAS)assert.ok((viajan.includes(archivo)||archivo===PLUS)&&señal instanceof RegExp&&motivo.length>20,`Excepción sin explicar: ${archivo} ${señal}`);
   // Una excepción vale mientras siga la guarda que esconde el texto en la app.
-  const [archivo,,,guarda]=PERMITIDAS.find(una=>una[3]);assert.deepEqual(revisarArchivo(archivo,leer(archivo)),[]);assert.ok(revisarArchivo(archivo,leer(archivo).replaceAll(guarda,'')).length>0);
+  const [archivo,,,guarda]=PERMITIDAS.find(una=>una[3]);assert.deepEqual(revisarArchivo(archivo,suyo(archivo)),[]);assert.ok(revisarArchivo(archivo,suyo(archivo).replaceAll(guarda,'')).length>0);
   assert.deepEqual(revisarArmario(leer('avatar.js')),[],'Ninguna pieza lleva el nombre de una marca o de un personaje ajeno');
   fs.appendFileSync(path.join(local.destino,'app.js'),"\nshowToast('Próximamente: el Salón');\n".replace('P','p'));assert.equal(revisarTextos(local.destino).quejas.length,2);
 

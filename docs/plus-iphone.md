@@ -1,6 +1,8 @@
 # Plus en el iPhone, con la compra de Apple
 
-Está hecho y **apagado**. Lo enciende una sola variable del servidor, `APPLE_IAP=1`. Mientras falte, la app no enseña nada de Plus y queda como hoy ([decisión 0152](decisiones/0152-aplicacion-de-iphone.md)). No hace falta ninguna clave secreta: el servidor comprueba las compras con el certificado raíz público de Apple, que va en el código.
+Está hecho y **no va en la primera versión de la app** (lo decidió Luis el 30-12-2026): Apple no admite funciones dormidas que se enciendan desde el servidor ([norma 2.5.19](https://developer.apple.com/app-store/review/guidelines/#software-requirements)). Para incluirlo hay que subir otra versión con la casilla «Incluir Plus» del flujo TestFlight (o `FARADAY_PLUS=1` al preparar la web).
+
+Con Plus dentro, lo enciende una variable del servidor, `APPLE_IAP=1`. Tiene que estar puesta cuando Apple revise esa versión. Mientras falte, la app no enseña nada de Plus y queda como hoy ([decisión 0152](decisiones/0152-aplicacion-de-iphone.md)). No hace falta ninguna clave secreta: el servidor comprueba las compras con el certificado raíz público de Apple, que va en el código.
 
 ## Qué hay
 

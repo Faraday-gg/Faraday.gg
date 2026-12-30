@@ -10,7 +10,7 @@ html:has(.legal-page) { overflow: auto; }
 .legal-main h2 { font: 700 21px/1.25 var(--display); letter-spacing: -.02em; margin: 34px 0 8px; }
 .legal-main h3 { font-size: 16px; margin: 20px 0 4px; }
 .legal-main p, .legal-main li { color: #33393f; }
-.legal-main ul { padding-left: 20px; }
+.legal-main ul, .legal-main ol { padding-left: 20px; }
 .legal-main li + li { margin-top: 4px; }
 .legal-main a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 /* Lo que solo vale en la aplicación para iPhone (data-solo-app) no se ve en la web. Al revés, lo de data-solo-web no va en
@@ -27,6 +27,8 @@ html:has(.legal-page) { overflow: auto; }
 .legal-table code { font-size: 13px; white-space: nowrap; }
 /* Datos del titular que faltan por completar antes de pasar a producción. */
 .legal-pending { background: #fff1ba; border-radius: 4px; padding: 0 4px; font-weight: 700; }
+/* La ayuda no enseña el hueco: mientras no hay correo de contacto, sale la otra frase. */
+.con-correo:has(.legal-pending), .con-correo:not(:has(.legal-pending)) + .sin-correo { display: none; }
 .legal-footer { border-top: 1px solid var(--line); }
 .legal-footer nav { width: min(820px, calc(100% - 32px)); margin: 0 auto; padding: 18px 0 28px; display: flex; flex-wrap: wrap; gap: 6px 16px; font: 700 13px var(--font); color: var(--muted); }
 .legal-footer a:hover, .legal-footer a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }

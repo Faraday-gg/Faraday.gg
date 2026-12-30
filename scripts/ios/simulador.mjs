@@ -10,6 +10,7 @@
 //   --cuentas          inicio de sesión de mentira: cualquier correo y el código 000000. Sin esto no se puede entrar.
 //   --dias-reales      con --cuentas: cuentan los días jugados de verdad (sin esto, 200). Para probar lo que guarda una cuenta nueva.
 //   --plus             con --cuentas: enciende Plus con la compra de Apple, con una tienda de mentira. Sin esto, la app va como hoy.
+//                      La copia tiene que llevar Plus: si no lo lleva, se rehace.
 //   --apple            con --cuentas: enciende «Continuar con Apple», con la hoja y el servidor de Apple de mentira. Sin esto, solo el correo.
 //   --sin-red          empieza sin conexión. Con Alt+Mayús+S se corta y se devuelve.
 //   --datos <carpeta>  respuestas, cuentas y memoria del teléfono (runtime/ios-simulador, que Git ignora). --limpio la vacía antes.
@@ -38,7 +39,7 @@ import path from 'node:path';
 import {spawn} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
-import {opciones,preparar,WEB} from './preparar-web.mjs';
+import {opciones,PLUS,preparar,WEB} from './preparar-web.mjs';
 import {IPHONES,crearTelefono,leerComplementos,leerTienda} from './simulador/telefono.mjs';
 import {BASE,conLetra} from './simulador/letra.mjs';
 
@@ -60,6 +61,7 @@ export async function arrancar({puerto=4420,iphone='15',letra=0,marco=false,cuen
   if(!web)throw Error(`no encuentro a qué API llama ${path.join(www,'app-ios.js')}. Rehaz la copia con --preparar`);
   const local=otra||`http://127.0.0.1:${puerto+1}`,apagar=[];
   if(plus&&(!cuentas||otra))throw Error('--plus necesita --cuentas (para comprar hay que entrar) y no vale con --api');
+  if(plus&&!fs.existsSync(path.join(www,PLUS)))throw Error(`la copia de ${www} va sin Plus. Rehazla con --preparar --plus`);
   // La tienda de mentira firma las compras y la API local se fía de su raíz. Fuera de aquí no vale nada.
   let tienda=null,apple=null;
   if(plus){
@@ -190,8 +192,8 @@ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.ur
       if(fs.existsSync(datos)&&fs.readdirSync(datos).length&&!fs.existsSync(path.join(datos,MARCA)))throw Error(`--limpio no borra ${datos}: no parece una carpeta del simulador`);
       fs.rmSync(datos,{recursive:true,force:true});
     }
-    if(tiene('preparar')||!fs.existsSync(path.join(www,'index.html'))){
-      const cosas={raiz,destino:www,three:path.join(IOS,'node_modules/three/build/three.module.min.js')};
+    if(tiene('preparar')||!fs.existsSync(path.join(www,'index.html'))||tiene('plus')&&!fs.existsSync(path.join(www,PLUS))){
+      const cosas={raiz,destino:www,three:path.join(IOS,'node_modules/three/build/three.module.min.js'),...(tiene('plus')&&{plus:true})};
       const hecho=await preparar(cosas).catch(error=>{if(/^preparar-web/.test(error.message))throw error;console.log('Sin internet: la copia va sin el calendario del día.');return preparar({...cosas,sinRed:true})});
       if(hecho.textos.length)console.log(`Aviso: ${hecho.textos.length} textos no podrían salir en la app. Míralos con «node scripts/ios/preparar-web.mjs».`);
       console.log(`Copia de la web preparada en ${www}`);

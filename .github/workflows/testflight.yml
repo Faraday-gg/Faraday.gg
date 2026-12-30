@@ -12,6 +12,10 @@ on:
         description: Subir a TestFlight (solo desde main; apagado, es un ensayo)
         type: boolean
         default: false
+      con_plus:
+        description: Incluir Plus con la compra de Apple (apagado, no va dentro; antes, docs/plus-iphone.md)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -76,12 +80,37 @@ jobs:
           node tests/apple-compras.test.mjs
           node tests/avisos.test.mjs
 
+      # El repositorio lleva los datos del titular en blanco y los rellena el despliegue de la web. Solo se aceptan páginas que digan lo
+      # mismo que las de esta versión: si la web va por detrás de main, se para en vez de mezclar textos.
+      - name: Traer los textos legales de la web publicada
+        if: inputs.subir
+        run: |
+          mal() { echo "::error::$1 Espera a que Vercel termine de publicar main (Deployments › Production, en «Ready»), comprueba que main no ha cambiado después y vuelve a lanzar el flujo."; exit 1; }
+          mkdir "$RUNNER_TEMP/legales"
+          for PAGINA in dist/legal/*.html; do
+            NOMBRE=$(basename "$PAGINA")
+            curl --fail --silent --show-error --proto '=https' --retry 3 --max-time 30 --max-filesize 1000000 \
+              -o "$RUNNER_TEMP/legales/$NOMBRE" "$WEB_PUBLICADA/legal/$NOMBRE" || mal "La web publicada no da $NOMBRE."
+          done
+          node scripts/ios/legales.mjs --publicadas "$RUNNER_TEMP/legales" || mal "Los textos legales de la web publicada no son los de esta versión."
+
       - name: Preparar la web y el proyecto
         working-directory: ios-app
+        env:
+          FARADAY_PLUS: ${{ inputs.con_plus && '1' || '0' }}
+          SUBIR: ${{ inputs.subir }}
         run: |
           unset FARADAY_API # Sin ella, la app habla con la web publicada.
           npm ci --ignore-scripts --no-audit --no-fund
           npm run web
+          FALTAN=$(node ../scripts/ios/legales.mjs --faltan www/legal)
+          if [ -n "$FALTAN" ]; then
+            if [ "$SUBIR" = true ]; then
+              echo "::error::En los textos legales falta: $FALTAN. Apple rechaza la app así. Pon esos datos del titular en Vercel (Settings › Environment Variables, en Production), vuelve a desplegar y, cuando se vean en $WEB_PUBLICADA/legal/privacidad.html, lanza el flujo de nuevo."
+              exit 1
+            fi
+            echo "::warning::En los textos legales falta: $FALTAN. En un ensayo es normal; al subir se toman de la web publicada."
+          fi
           npx cap sync ios
           node herramientas/comprobar-ios.mjs
           plutil -lint ios/App/App.xcodeproj/project.pbxproj ios/App/App/Info.plist ios/App/App/App.entitlements
@@ -114,11 +143,15 @@ jobs:
 
       - name: Comprobar lo archivado
         id: datos
+        env:
+          CON_PLUS: ${{ inputs.con_plus }}
         run: |
           APP="$RUNNER_TEMP/Faraday.xcarchive/Products/Applications/App.app"
           mal() { echo "::error::$1"; exit 1; }
           lee() { /usr/libexec/PlistBuddy -c "Print :$1" "$2"; }
           grep -qF "const API='$WEB_PUBLICADA'" "$APP/public/app-ios.js" || mal "app-ios.js no apunta a la web publicada"
+          if [ "$CON_PLUS" = true ]; then test -f "$APP/public/app-ios-plus.js" || mal "Se ha pedido con Plus y no va dentro"
+          elif [ -e "$APP/public/app-ios-plus.js" ]; then mal "Plus va dentro de la app y no se ha pedido"; fi
           if lee NSAppTransportSecurity "$APP/Info.plist" > /dev/null 2>&1; then mal "Info.plist lleva un permiso de red que solo es para las pruebas"; fi
           [ "$(lee CFBundleIdentifier "$APP/Info.plist")" = "$APP_ID" ] || mal "El identificador no es $APP_ID"
           [ "$(lee CFBundleVersion "$APP/Info.plist")" = "$NUMERO" ] || mal "El número de compilación no es $NUMERO"
@@ -142,7 +175,7 @@ jobs:
           COPYFILE_DISABLE=1 tar -C "$RUNNER_TEMP" -cf "$RUNNER_TEMP/faraday.tar" Faraday.xcarchive
 
       # El repositorio es público y cualquiera puede descargarlo. No lleva secretos ni firma de Apple: es lo mismo que sale de compilar
-      # este repositorio. Caduca en un día, así que la subida hay que aprobarla antes.
+      # este repositorio, con los textos legales que ya enseña la web. Caduca en un día, así que la subida hay que aprobarla antes.
       - name: Guardar el archivo sin firma de Apple
         id: artefacto
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -157,6 +190,7 @@ jobs:
         env:
           VERSION: ${{ steps.datos.outputs.version }}
           SUBIR: ${{ inputs.subir }}
+          PLUS: ${{ inputs.con_plus && 'incluido' || 'no va dentro' }}
         run: |
           {
             echo "## La app se ha preparado bien"
@@ -164,6 +198,7 @@ jobs:
             echo "- Versión: **$VERSION**"
             echo "- Número de compilación: **$NUMERO**"
             echo "- Habla con: $WEB_PUBLICADA"
+            echo "- Plus: $PLUS"
             echo
             if [ "$SUBIR" = true ]; then echo "Falta subirla. Si GitHub pide permiso, pulsa **Review deployments**, marca **testflight** y pulsa **Approve and deploy** (hoy: el archivo caduca en un día)."
             else echo "Era un **ensayo**: no se ha subido nada a Apple. Para subirla, lanza el flujo desde **main** con «Subir a TestFlight» marcado."; fi
