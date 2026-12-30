@@ -157,7 +157,9 @@ for(const [nombre,método,ruta] of [['devolver','POST',/^\/refunds$/],['cancelar
   const web=llano(rellenarLegales(html,titular).replace(/<[^>]+>/g,'')).toLowerCase();
   for(const plan of ['month','year'])for(const una of condiciones({titular,plan,importe:plan==='year'?999:199,moneda:'eur'}))for(const frase of (typeof una==='string'?una:Array.isArray(una)?una[1]:una.título==='Condiciones de Faraday Plus'?'':una.título).split(/(?<=\p{L}\.) /u))
     assert.ok(web.includes(llano(frase).toLowerCase().replace(/, iva incluido\.$/,'')),'Falta en los términos: '+frase);
-  assert.ok(html.includes('href="desistir.html"'));assert.doesNotMatch(html.slice(html.indexOf('7. Suscripción Plus')),/faradio|retirar los premios/i);
+  assert.ok(html.includes('href="desistir.html"'));const plus=html.slice(html.indexOf('7. Suscripción Plus'));assert.doesNotMatch(plus,/retirar los premios/i);
+  // Pagar no da faradios, y se dice (decisión de Luis del 30-12-2026).
+  assert.equal(plus.match(/faradio/gi).length,1);assert.match(plus,/puntos del pase, no faradios/);
 }
 
 // ---------- Que nadie pague dos veces, ni sin cuenta, ni sin Plus (encargo del repaso del cobro) ----------
