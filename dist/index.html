@@ -33,6 +33,7 @@
   <link rel="stylesheet" href="celebrations.css">
   <link rel="stylesheet" href="ascension-flight.css">
   <link rel="stylesheet" href="ascension.css">
+  <link rel="stylesheet" href="ascension-final.css">
   <link rel="stylesheet" href="market.css">
   <link rel="stylesheet" href="tendencias.css">
   <link rel="stylesheet" href="plus-offers.css">
@@ -50,6 +51,7 @@
   <link rel="stylesheet" href="faraday.css">
   <link rel="stylesheet" href="guia.css">
   <link rel="stylesheet" href="moderacion.css">
+  <link rel="stylesheet" href="avisos.css">
   <script src="round-timer.js" defer></script>
   <script src="categories.js" defer></script>
   <script src="questions.js" defer></script>
@@ -98,6 +100,7 @@
   <script src="ascension-flight.js" defer></script>
   <script src="ascension-audio.js" defer></script>
   <script src="ascension-chart.js" defer></script>
+  <script src="ascension-final.js" defer></script>
   <script src="ascension.js" defer></script>
   <script src="social.js" defer></script>
   <script src="chat-dock.js" defer></script>
@@ -105,6 +108,7 @@
   <script type="module" src="avatar3d.js"></script>
   <script type="module" src="archivo-vivo.js"></script>
   <script src="casino-rules.js" defer></script>
+  <script src="avisos.js" defer></script>
   <script type="module" src="casino.js"></script>
 </head>
 <body>
@@ -529,13 +533,26 @@
       <button class="ascension-icon-button" type="button" data-ascension="sound" aria-label="Activar o silenciar el sonido" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></svg></button>
     </header>
     <div class="ascension-body">
-      <aside class="ascension-expedition">
+      <div class="ascension-hud">
         <div class="ascension-altitude" aria-label="Distancia recorrida"><span id="ascension-zone">Plataforma</span><p><b id="ascension-metres">0</b> <small>m</small></p></div>
+        <div class="ascension-roundline"><p class="ascension-mode-line" id="ascension-mode"></p><ol class="ascension-steps" id="ascension-steps" aria-label="Progreso de la ascensión"></ol></div>
+      </div>
+      <aside class="ascension-expedition">
         <button class="ascension-wardrobe" type="button" data-ascension="wardrobe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m8 4-5 3 3 5 2-1v9h8v-9l2 1 3-5-5-3c0 4-8 4-8 0z"/></svg>Personalizar</button>
       </aside>
       <div class="ascension-play">
-        <div class="ascension-roundline"><p class="ascension-mode-line" id="ascension-mode"></p><ol class="ascension-steps" id="ascension-steps" aria-label="Progreso de la ascensión"></ol></div>
-        <div id="ascension-content"></div><div class="ascension-alert" id="ascension-alert" role="alert"></div>
+        <div id="ascension-content"></div>
+        <!-- El campo está siempre en la página, aunque no se vea: en un iPhone el teclado solo sale si el foco se pide en el
+             mismo toque de «Siguiente», antes de que llegue la pregunta. -->
+        <div class="ascension-dock" id="ascension-dock" aria-hidden="true">
+          <div class="ascension-alert-slot"><div class="ascension-alert" id="ascension-alert" role="alert"></div></div>
+          <form class="ascension-entry" id="ascension-form">
+            <div class="ascension-clock-slot" id="ascension-clock-slot"></div>
+            <label class="ascension-sr" for="ascension-answer">Tu respuesta</label>
+            <input class="ascension-input" id="ascension-answer" aria-describedby="ascension-question" type="text" autocomplete="off" autocapitalize="sentences" autocorrect="off" enterkeyhint="go" spellcheck="false" maxlength="120" placeholder="Tu respuesta" tabindex="-1">
+            <button class="game-primary" type="submit" id="ascension-submit" disabled>Confirmar</button>
+          </form>
+        </div>
       </div>
     </div>
   </dialog>

@@ -1,7 +1,7 @@
 # Banco editorial de Ascensión: fuentes, cobertura y licencia
 
-- **Estado:** banco ampliado y validable, versión `2026-12-01-1`, con los datos puestos al día el 27 de diciembre de 2026.
-- **Última revisión editorial:** 27 de diciembre de 2026 ([qué cambió](#revisión-del-27-de-diciembre-de-2026)).
+- **Estado:** banco de 99 categorías, versión `2026-12-29-1`.
+- **Última revisión editorial:** 30 de diciembre de 2026 ([33 listas abiertas](#listas-abiertas-diciembre-de-2026)). Lo que sigue describe las 66 cerradas.
 - **Autoría editorial:** Álvaro, con Codex. Preguntas, selección de aliases y puntos propios de Faraday.
 
 ## Qué contiene
@@ -136,3 +136,13 @@ Auditoría de las 66 listas, cada una por dos agentes que no veían el trabajo d
 - **Parecidos que no son lo mismo.** `excludedGuesses` impide que una errata convierta una respuesta en otra: Malvinas y Maldivas, Palencia y Valencia, o Washington D. C. y el estado de Washington.
 - **La versión no cambia** (`2026-12-01-1`): de ella depende qué listas tocan cada día. Las partidas empezadas conservan su copia. El día en que se publique, quien empiece después compite en una clasificación aparte, porque la selección se identifica también por su contenido.
 - **`preparar-ascension.py` y los demás preparadores se quedan atrás:** si se vuelven a ejecutar, devuelven el banco anterior. Hasta ponerlos al día, `content/ascension.json` se corrige directamente.
+
+## Listas abiertas, diciembre de 2026
+
+33 categorías con `open: true` y unas 25.000 respuestas ([decisión 0159](../docs/decisiones/0159-ascension-ritmo-y-listas-abiertas.md)). Son conjuntos sin final: frutas, platos, oficios, series, videojuegos, ciudades, cosas que se enchufan…
+
+- **Cómo se hicieron.** Las escribió un agente por lote, con nombres de España y de América, y las revisó otro que puntuó a ciegas las respuestas reconocibles. Las raras y las que añadió la revisión no tienen segunda nota.
+- **Fuentes.** Sirven para respaldar el conjunto, no para copiar textos: sobre todo artículos y listas de Wikipedia, además de organismos (Ministerio de Agricultura, CSD, INE, OIT, FCI, Bandera Azul) y [GeoNames](https://www.geonames.org/) (CC BY 4.0) para ciudades. Cada categoría lleva las suyas.
+- **Puntos.** 10 lo que dice casi todo el mundo, 15 la «original» que dicen muchos, 30 hay que pensarla, 60 poca gente, 85 quien entiende y 100 la joya. Como mucho una por lista es «1 de un millón».
+- **Fuera a propósito:** drogas ilegales, armas, partes íntimas y personas privadas. Papá Noel, los Reyes Magos y el Ratoncito Pérez no cuentan como personajes de ficción: aquí juegan menores.
+- **Si falta algo,** se añade a mano en `content/ascension.json`, una respuesta por línea. No hace falta que esté todo, pero rechazar una respuesta buena es lo que más enfada.

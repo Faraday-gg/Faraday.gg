@@ -25,6 +25,7 @@ days (1) ──< questions (3 por día) ──< answers (1 por pregunta y jugado
 | `public.referral_codes`, `public.referrals` | `runtime/referidos.json` del servidor local | Circuito de amigos (referidos): el código de cada jugador y quién invitó a quién, con los premios ya cobrados. |
 | `public.ranks` | `runtime/rangos.json` del servidor local | Clasificatorias de los duelos: valoración, partidas y colchón de cada jugador. |
 | `public.reports`, `public.player_blocks`, `public.sanctions`, `public.sanction_marks` | `runtime/moderacion.json` del servidor local | Denuncias, bloqueos entre jugadores, quién no puede escribir y huellas de cuentas sancionadas que se borraron. |
+| `public.avisos_preferencias`, `public.avisos_aparatos`, `public.avisos_enviados` | `runtime/avisos.json` del servidor local | Avisos push: qué ha encendido cada jugador, en qué aparatos y cuántos ha recibido. Migración **pendiente de aplicar**. |
 
 ### Qué está en Supabase y qué no
 
@@ -555,6 +556,22 @@ Para levantar una sanción antes de tiempo hay que borrar la fila de `sanctions`
 
 Sin la migración, denunciar y bloquear responden 503, nadie aparece bloqueado y el servidor vuelve a probar a los 5 minutos.
 
+### Avisos push (migración `20261230130000_avisos`, pendiente de aplicar)
+
+Los tres avisos de amigos y duelos ([docs/avisos.md](avisos.md)). Con RLS y sin permisos públicos, como las demás.
+
+| Tabla | Clave | Qué guarda |
+| --- | --- | --- |
+| `avisos_preferencias` | `scope`, `player_hash` | `duelo`, `amistad` y `superado`: la fecha en que se encendió cada uno, o nulo. `texto`: versión de lo que leyó. `amistad_espera`: tiene solicitudes por avisar. |
+| `avisos_aparatos` | `id` (SHA-256 del destino) | A dónde se manda (`tipo`, `destino`, `p256dh`, `auth`), su `zona` horaria y cuándo se renovó (`visto`). `vinculo` es el SHA-256 de la cookie aleatoria de esta instalación. Un aparato activo es de un solo jugador. Se borra con sus preferencias (cascade) o a los 90 días sin renovar. |
+| `avisos_enviados` | `id` | Tipo, día, fecha de creación, referencia del duelo o jornada para evitar duplicados y si el intento fue `fallido`. Sin texto ni nombres. Se conserva 30 días. |
+
+- `aviso_reservar(...)` apunta un aviso si cabe en los topes y no se ha mandado ya, con un cerrojo por jugador. Devuelve su número o nulo.
+- Cada 15 minutos, `enviar-avisos` de `pg_cron` borra los registros caducados. Solo llama a `/api/avisos-enviar` si hay algún aparato apuntado y existe `cron_secret` en Vault.
+- La migración vuelve a crear `account_erase` con el borrado de estas tablas.
+
+Sin la migración no hay avisos, el juego sigue igual y el servidor vuelve a mirar a los 5 minutos.
+
 ### Compras de Apple (migración `20261231100000_compras_de_apple`, pendiente de aplicar)
 
 [docs/plus-iphone.md](plus-iphone.md), `lib/apple-compras.mjs`. Solo se usa con `APPLE_IAP=1`.
@@ -629,7 +646,7 @@ Comprobada el 9 de noviembre de 2026 con datos de prueba: un jugador con 200 fre
 - **`POST /api/liga`** (`lib/ligas.mjs`): crea ligas e inserta miembros, y para la clasificación lee `daily_results` de los miembros entre el lunes y el domingo. `POST /api/answers` (al responder la última pregunta del reto de hoy) y `POST /api/daily-scores` insertan en `daily_results`, ignorando duplicados; si falla, la respuesta se guarda igual. Si las tablas no existen o Supabase falla, `/api/liga` responde 503 sin afectar al resto de la API.
 - **`POST /api/referido`** (`lib/referidos.mjs`): `codigo` crea o actualiza tu fila de `referral_codes`. `abrir` inserta en `referrals` (ignorando duplicados) si el jugador no tiene respuestas en `answers`. `estado` y `reclamar` leen `daily_results` de los invitados para marcar `connected_at` y cobran los premios con el `PATCH` condicionado. Si las tablas no existen o Supabase falla, responde 503 sin afectar al resto de la API.
 - **Generación diaria** (`lib/generar.mjs`, [decisión 0017](decisiones/0017-jornada-diaria-generada-con-openai.md)): `/api/generar-dia` crea la jornada de mañana con OpenAI. Consulta la fecha (`days` con sus preguntas y si alguna tiene respuestas); si es del banco y nadie la ha jugado, inserta o actualiza `days` con `source = 'ia'`, borra las preguntas antiguas de esa fecha y sube las nuevas (`ia-<fecha>-<posición>`). Si la fecha ya es `ia` o `piloto`, o tiene respuestas, no hace nada. La publicación de cada despliegue no toca las jornadas `ia`.
-- **Tarea programada** (migración `20261110120000_jornadas_generadas`, **sin aplicar**): `pg_cron` ejecuta la tarea `generar-jornada` a las 22:01 y 23:01 UTC (las 00:01 de Madrid en verano y en invierno; la otra llamada no hace nada) y llama con `pg_net` a `https://faraday-gg.vercel.app/api/generar-dia` con el secreto `cron_secret` de Vault. El secreto se crea a mano en el editor SQL del panel, con el mismo valor que `CRON_SECRET` de Vercel, y nunca va al repositorio: `select vault.create_secret('<valor>', 'cron_secret');`. Para ver las ejecuciones: `select * from cron.job_run_details order by start_time desc limit 10;` y `select * from net._http_response order by created desc limit 10;`.
+- **Tarea programada** (migración `20261110120000_jornadas_generadas`, **sin aplicar**): `pg_cron` ejecuta la tarea `generar-jornada` a las 22:01 y 23:01 UTC (las 00:01 de Madrid en verano y en invierno; la otra llamada no hace nada) y llama con `pg_net` a `https://faraday-gg-two.vercel.app/api/generar-dia` con el secreto `cron_secret` de Vault. El secreto se crea a mano en el editor SQL del panel, con el mismo valor que `CRON_SECRET` de Vercel, y nunca va al repositorio: `select vault.create_secret('<valor>', 'cron_secret');`. Para ver las ejecuciones: `select * from cron.job_run_details order by start_time desc limit 10;` y `select * from net._http_response order by created desc limit 10;`.
 
 ## Seguridad y acceso
 
@@ -648,6 +665,7 @@ Las usa `lib/stores.mjs`. Se configuran en el proyecto `faraday-gg` de Vercel, e
 | `SUPABASE_URL` | `https://umiqvlccxxafvafroxii.supabase.co` |
 | `SUPABASE_SECRET_KEY` | Clave secreta del servidor (panel → Project Settings → API Keys). Solo en el servidor. |
 | `OPENAI_API_KEY`, `OPENAI_MODEL`, `CRON_SECRET` | Generación diaria con OpenAI, solo en Production (ver arriba). |
+| `PUSH_VAPID_*`, `APNS_*` | Avisos push, solo en Production. Sin ellas están apagados (ver [avisos.md](avisos.md)). |
 | `REVIEW_EMAIL`, `REVIEW_CODE`, `REVIEW_PASSWORD`, `MODERATION_WEBHOOK_URL` | Opcionales, de la app de iPhone y las denuncias (ver [ARQUITECTURA.md](../ARQUITECTURA.md#aplicación-de-iphone)). |
 
 ## Cómo se cambia el esquema
@@ -695,6 +713,7 @@ Las usa `lib/stores.mjs`. Se configuran en el proyecto `faraday-gg` de Vercel, e
 | `20261230100000` | [moderacion](../supabase/migrations/20261230100000_moderacion.sql) | Crea `reports`, `player_blocks`, `sanctions` y `sanction_marks` y las funciones `report_add`, `report_resolve`, `sanction_mark_keep` y `sanction_mark_apply`, con RLS y sin permisos públicos. | 2026-12-29, por Luis desde el editor SQL |
 | `20261230110000` | [borrar_cuenta](../supabase/migrations/20261230110000_borrar_cuenta.sql) | Crea `account_erase`, que borra los datos de un jugador, y `player_taken`, que dice si un jugador ya tiene cuenta. No borra nada al aplicarla. | 2026-12-29, por Luis desde el editor SQL |
 | `20261230120000` | [guardado_con_version](../supabase/migrations/20261230120000_guardado_con_version.sql) | Vuelve a crear `progress_save` (siete parámetros) para que no pise un progreso guardado con otra versión. No toca datos. | 2026-12-29, por Luis desde el editor SQL |
+| `20261230130000` | [avisos](../supabase/migrations/20261230130000_avisos.sql) | Crea `avisos_preferencias`, `avisos_aparatos`, `avisos_enviados` y `aviso_reservar`, vuelve a crear `account_erase` para que los borre y programa la tarea `enviar-avisos`. No borra nada al aplicarla. | **Pendiente**: aplicar con confirmación del responsable. Hasta entonces no hay avisos push |
 | `20261231100000` | [compras_de_apple](../supabase/migrations/20261231100000_compras_de_apple.sql) | Crea `apple_purchases` (las compras de la app de iPhone) y el disparador que las deja sin dueño al borrar la cuenta, con RLS y sin permisos públicos. No toca datos. | Pendiente: antes de poner `APPLE_IAP=1` |
 
 ## Pendiente
@@ -728,13 +747,13 @@ La migración `20261119055720_ascension` está aplicada en el único proyecto co
 | `edition` | `text` | Huella de la versión y de las siete categorías de la partida. |
 | `score` | `integer` | Puntuación acumulada entre 0 y 700, calculada por el servidor. |
 | `finished_at` | `timestamptz` | Se completa al resolver la séptima respuesta. |
-| `state` | `jsonb` | Estado privado: categorías con sus respuestas, fase, plazos y resultados. |
+| `state` | `jsonb` | Estado privado: identificadores de las siete categorías (`v:2`; las filas antiguas llevan la copia entera), fase, plazos y resultados. |
 
 La clave primaria es `(scope, day, player_hash, game)`. `ascension_daily_scores` indexa `(scope, day, edition, score DESC, player_hash)` solo para `game=0` y `finished_at IS NOT NULL`. Las inserciones ignoran conflictos sin sobreescribir y las actualizaciones filtran la versión anterior; el servidor reintenta tras un conflicto.
 
 RLS está activado; `public`, `anon` y `authenticated` no tienen permisos. Solo `service_role` tiene SELECT, INSERT y UPDATE. No hay políticas públicas: el aviso informativo «RLS enabled, no policy» es deliberado para esta tabla privada, igual que las demás tablas de servidor. La revisión posterior confirmó `anon_select=false`, `authenticated_select=false` y permisos de escritura del servidor. No se permite consultar el JSON desde el navegador; `/api/ascension` devuelve una vista limitada sin respuestas futuras ni identidades de rivales.
 
-No se guardan los textos rechazados. Los resultados admitidos conservan el nombre canónico, puntos y fuentes. La clasificación devuelve puntuaciones agregadas de diarias de la misma edición y excluye prácticas. El almacén local es `ascension.json`, al lado del archivo de respuestas configurado. Las pruebas usan datos temporales y Supabase simulado; no insertan jugadores de prueba en la base compartida.
+De los textos rechazados solo se guarda el último de una ronda perdida por tiempo (`guess`), para enseñárselo a quien lo escribió; se borra con la cuenta. Los resultados admitidos conservan el nombre canónico, puntos y fuentes. La clasificación devuelve puntuaciones agregadas de diarias de la misma edición y excluye prácticas. El almacén local es `ascension.json`, al lado del archivo de respuestas configurado. Las pruebas usan datos temporales y Supabase simulado; no insertan jugadores de prueba en la base compartida.
 
 ## Continuación con anuncios
 

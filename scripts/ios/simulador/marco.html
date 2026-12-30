@@ -84,6 +84,7 @@ button[aria-pressed=true]{background:var(--tinta)!important;border-color:var(--t
 .lista-cabeza{display:flex;align-items:baseline;justify-content:space-between;border-top:1.5px solid var(--borde);padding-top:12px}
 h2{margin:0;font:700 14px 'Space Grotesk',sans-serif}.lista-cabeza label{color:var(--gris);font-size:13px;display:flex;gap:6px;align-items:center}
 ol{flex:1;min-height:120px;margin:8px 0 0;padding:0;overflow:auto;list-style:none;font-size:13px;scrollbar-width:thin}
+#plan{flex:none;min-height:0;max-height:190px}#plan li{grid-template-columns:132px 1fr}#plan small{display:block}
 li{display:grid;grid-template-columns:58px 1fr;gap:8px;padding:4px 0;overflow-wrap:anywhere}li time{color:var(--gris);font-variant-numeric:tabular-nums}li small{color:var(--gris);font-size:12px}
 li.mal small{color:#b3331b}
 @media(max-width:760px){body{display:block;overflow:auto;padding:12px}.hueco{margin:0 auto 20px}.mandos{width:auto;height:auto}}
@@ -117,6 +118,8 @@ li.mal small{color:#b3331b}
   <form class="enlace"><input id="url" aria-label="Enlace que abre la app" placeholder="Pega un enlace de duelo, liga o amistad" autocomplete="off" spellcheck="false"><button>Abrir</button></form>
   <label class="casilla"><input type="checkbox" id="cerrada"> como si la app estuviera cerrada</label>
   <p class="dicho" role="status" id="dicho"></p>
+  <div class="lista-cabeza"><h2>Avisos programados</h2></div>
+  <ol id="plan"></ol>
   <div class="lista-cabeza"><h2>Lo que la app pide al teléfono</h2><label title="También lo que pide por la red y lo que solo consulta"><input type="checkbox" id="todo"> todo</label></div>
   <ol id="lista"></ol>
 </section>
@@ -206,6 +209,7 @@ function pintar(nuevo){
   $('#red').setAttribute('aria-pressed',nuevo.red);$('#red').textContent=nuevo.red?'Con conexión':'Sin conexión';$('#wifi').style.display=nuevo.red?'':'none';
   $('.inicio').hidden=nuevo.activa;$('#fondo').textContent=nuevo.activa?'Salir a inicio':'Volver a la app';$('#avisar').disabled=!nuevo.pendientes;
   $('#devolver').hidden=!nuevo.tienda;$('#devolver').disabled=!nuevo.comprado;
+  $('#plan').innerHTML=nuevo.plan.map(uno=>`<li><time>${new Date(uno.toca).toLocaleString('es-ES',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</time><span>${limpio(uno.tipo||'')} · ${limpio(uno.title)} <small>${limpio(uno.body)}</small></span></li>`).join('')||'<li>Ninguno.</li>';
   $('.estado').classList.toggle('clara',nuevo.barra==='DARK'||!nuevo.activa);
   for(const uno of $('#modelos').children)uno.setAttribute('aria-pressed',uno.dataset.iphone===modelo);
   medir();return cambia;

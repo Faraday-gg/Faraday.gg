@@ -29,7 +29,7 @@
 //        ajustes?letra=1.2           solo si se arrancó con --letra: cambia el tamaño de letra (se nota al volver a la app o al recargar)
 //   POST cerrar                      la app se cierra del todo (se van las cookies sin fecha) · borrar: como recién instalada
 //        El teléfono es uno solo aunque se abra desde varios navegadores: una prueba que empieza de cero pide antes «borrar».
-//   GET  estado
+//   GET  estado                      con «plan»: los avisos programados, qué dicen y cuándo tocan (el marco los enseña en una lista)
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';

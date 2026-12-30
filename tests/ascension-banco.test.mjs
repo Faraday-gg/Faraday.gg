@@ -1,13 +1,15 @@
 // Comprueba el banco real, no un catálogo mínimo de prueba. No usa red ni datos de jugadores.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {validateAscensionBank,ascensionAnswer,ascensionNormalize,ascensionEdition,ASCENSION_ROUNDS} from '../lib/ascension.mjs';
+import {validateAscensionBank,ascensionAnswer,ascensionNormalize,ascensionWords,ascensionEdition,ASCENSION_ROUNDS} from '../lib/ascension.mjs';
 
 const raw=JSON.parse(fs.readFileSync(new URL('../content/ascension.json',import.meta.url),'utf8'));
 const bank=validateAscensionBank(raw);
-assert.equal(bank.categories.length,66,'El banco editorial actual reúne 66 categorías');
+const abiertas=bank.categories.filter(entry=>entry.open);
+assert.equal(bank.categories.length,99,'El banco reúne 66 listas cerradas y 33 abiertas');
+assert.equal(abiertas.length,33);
 const total=bank.categories.reduce((sum,category)=>sum+category.answers.length,0);
-assert.ok(total>=3711,`Hay ${total} respuestas canónicas, sin contar aliases`);
+assert.ok(total>=29000,`Hay ${total} respuestas canónicas, sin contar aliases`);
 assert.equal(raw.rarity,'editorial','No se presenta la clasificación como probabilidad real');
 const category=id=>{const one=bank.categories.find(c=>c.id===id);assert.ok(one,`Existe ${id}`);return one};
 const match=(id,value)=>ascensionAnswer(category(id),value).answer;
@@ -21,7 +23,7 @@ for(const c of bank.categories){
   assert.ok(c.answers.length>=10,`${c.id}: alternativas suficientes`);
   const aliases=new Map();
   for(const answer of c.answers){
-    assert.ok([10,30,60,85,100].includes(answer.points),`${c.id}: puntos editoriales admitidos`);
+    assert.ok([10,15,30,60,85,100].includes(answer.points),`${c.id}: puntos editoriales admitidos`);
     for(const value of [answer.name,...answer.aliases]){
       const key=ascensionNormalize(value);assert.ok(key,`${c.id}: nombre o alias alfanumérico`);
       assert.ok(!aliases.has(key)||aliases.get(key)===answer.name,`${c.id}: el alias «${value}» no pertenece a dos respuestas`);
@@ -144,11 +146,24 @@ assert.equal(match('nobel-literatura-espanol','Saramago'),null,'Fue laureado y e
 assert.equal(accepted('emoji-musica','arpa').points,30);
 assert.equal(accepted('emoji-musica','tamboril').points,100);
 
-const extremes=bank.categories.flatMap(c=>c.answers.filter(answer=>answer.million));
-assert.equal(extremes.length,11,'El banco contiene once hallazgos de rareza extrema');
+const extremes=bank.categories.filter(c=>!c.open).flatMap(c=>c.answers.filter(answer=>answer.million));
+assert.equal(extremes.length,11,'Las listas cerradas contienen once hallazgos de rareza extrema');
 assert.equal(accepted('disney-animacion','Make Mine Music','Música maestro').million,true);
 assert.equal(accepted('constelaciones','Reticulum','Retículo').million,true);
 assert.equal(accepted('constelaciones','Mensa','Mesa').million,undefined);
+
+// Las abiertas: lo que diría cualquiera entra y vale poco; lo que no pega, no entra.
+for(const [id,dichas] of Object.entries({frutas:'manzana,sandía,plátano,banana,aguacate,palta',platos:'paella,tortilla de patatas,tacos,lomo saltado,hamburguesa',
+  profesiones:'médico,fontanero,plomero,youtuber',series:'friends,el chavo del ocho,la casa de papel,el mandaloriano',videojuegos:'mario kart,lol,gta 5','marcas-coche':'seat,mercedes,tesla',
+  'cosas-enchufe':'tele,nevera,ordenador,computadora','personajes-ficcion':'batman,don quijote,mafalda','razas-perro':'labrador,caniche,braco'}))
+  for(const dicha of dichas.split(','))assert.ok(match(id,dicha)?.points<=60,`${id}: «${dicha}» entra y no pasa de 60`);
+for(const [id,dicha] of [['frutas','zanahoria'],['marcas-coche','ibiza'],['personajes-ficcion','papá noel'],['ciudades-mundo','francia'],['mamiferos','cocodrilo'],['deportes','sofá']])
+  assert.equal(match(id,dicha),null,`${id}: «${dicha}» no entra`);
+for(const entry of abiertas){
+  assert.ok(entry.answers.length>=200,`${entry.id}: lista completa`);
+  assert.ok(entry.answers.filter(answer=>answer.points<=15).length>=10,`${entry.id}: diez respuestas de las que se le ocurren a todos`);
+  assert.ok(entry.answers.some(answer=>answer.points===100),`${entry.id}: hay joyas`);
+}
 
 const twins={id:'ambiguas',answers:[{name:'Martes',aliases:[],points:10},{name:'Martas',aliases:[],points:100}]};
 assert.equal(ascensionAnswer(twins,'Martis').answer,null,'Una errata equidistante se rechaza, también con puntuaciones distintas');
@@ -158,22 +173,47 @@ for(const entry of bank.categories){
   assert.ok(entry.audience);
   if(entry.audience==='familiar')assert.ok(entry.answers.filter(answer=>answer.points<=30).length>=5,entry.id);
 }
-const seen=new Set();
+// Cada partida lleva cinco listas abiertas y dos cerradas, de siete temas. Una abierta tarda seis días en volver y una
+// cerrada, un mes; en un mes se ha visto el banco entero.
+const seen=new Set(),last=new Map();
 for(let day=0;day<120;day++){
-  const date=new Date(Date.UTC(2026,10,19+day)).toISOString().slice(0,10);
+  const date=new Date(Date.UTC(2026,11,30+day)).toISOString().slice(0,10);
   const edition=ascensionEdition(date,bank),practice=ascensionEdition(date,bank,1);
   if(day===0)assert.deepEqual(edition,ascensionEdition(date,bank),'La edición es reproducible');
   for(const rounds of [edition,practice]){
     assert.equal(rounds.length,ASCENSION_ROUNDS);
-    assert.equal(new Set(rounds.map(entry=>entry.theme)).size,7,'Siete temas diferentes');
+    assert.equal(rounds.filter(entry=>entry.open).length,5,`${date}: cinco abiertas`);
+    assert.ok(rounds[0].open&&rounds[1].open,`${date}: empieza con abiertas`);
     assert.ok(rounds.filter(entry=>['ciencia','cuerpo','espacio','naturaleza'].includes(entry.theme)).length<=2,'Se limita la concentración de preguntas de ciencia');
-    assert.deepEqual(rounds.map(entry=>entry.audience),['familiar','familiar','discovery','familiar','discovery','challenge','familiar']);
-    assert.ok(rounds.some(entry=>entry.connection),'Cada partida cruza al menos dos ideas en uno de los descubrimientos');
     assert.ok(rounds.some(entry=>entry.answers.some(answer=>answer.million)),'Cada edición diaria y práctica ofrece un hallazgo extremo');
-    for(const entry of rounds)seen.add(entry.id);
   }
+  assert.equal(new Set(edition.map(entry=>entry.theme)).size,7,'Siete temas diferentes');
   assert.ok(!practice.some(entry=>edition.some(other=>entry.id===other.id)),'La primera práctica no repite la diaria');
+  for(const entry of edition){
+    if(last.has(entry.id))assert.ok(day-last.get(entry.id)>=(entry.open?6:28),`${entry.id} vuelve a los ${day-last.get(entry.id)} días`);
+    last.set(entry.id,day);if(day<40)seen.add(entry.id);
+  }
 }
-assert.equal(seen.size,bank.categories.length,'Se aprovecha todo el banco a lo largo de la rotación');
+assert.equal(seen.size,bank.categories.length,'En cuarenta días sale todo el banco');
 assert.ok(fs.readFileSync(new URL('../research/licenses/unicode-license.txt',import.meta.url),'utf8').includes('UNICODE LICENSE V3'),'La atribución de datos tiene su licencia completa');
 console.log(`Ascensión banco: OK (${bank.categories.length} categorías, ${total} respuestas; fuentes, aliases, cobertura y cima)`);
+
+// Una palabra que ya existe en el banco no es una errata de otra, y lo que solo se parece se propone sin darlo por bueno.
+const words=ascensionWords(bank),aves=category('aves-con-emoji');
+for(const [id,values] of Object.entries({
+  profesiones:['arquitectura','psicología','ingeniería','periodismo','enfermería'],
+  'ciudades-mundo':['África','país'], 'cosas-redondas':['óvalo'], platos:['casa'],
+  'ropa-accesorios':['Adidas','Vans','Converse','Crocs','Birkenstock','Havaianas','Barbour','UGG','Wonderbra']
+}))for(const value of values)assert.equal(ascensionAnswer(category(id),value,words).answer,null,`${id}: «${value}» no debe puntuar`);
+accepted('deportes','fulbito','Fulbito');accepted('marcas-ropa','Tennis','Tennis');
+accepted('bebidas','leche en polvo','Leche');accepted('bebidas','leche infantil','Leche de fórmula');
+for(const name of ['Parchís','Parchís Star','Ludo King'])accepted('videojuegos',name,name);
+assert.equal(ascensionAnswer(category('cosas-enchufe'),'refrigeradora',words).answer.name,'Nevera');
+assert.equal(ascensionAnswer(category('cosas-enchufe'),'refrigeradora',words).corrected,undefined);
+assert.equal(ascensionAnswer(category('ciudades-mundo'),'África',words).suggest,'Arica');
+{
+  // Cada lista se prueba con unas sesenta respuestas de todo el banco, distintas en cada una: con todas tarda más de un minuto.
+  const pool=bank.categories.flatMap(one=>one.answers.map(answer=>answer.name)),salto=Math.ceil(pool.length/60);
+  for(const [n,one] of bank.categories.entries())for(const name of pool.filter((_,i)=>i%salto===n*5%salto))assert.ok(!ascensionAnswer(one,name,words).corrected,`${one.id}: «${name}» no se convierte en otra respuesta`);
+  const near=ascensionAnswer(aves,'pinguinno',words);assert.equal(near.corrected,true,'Una errata clara se sigue aceptando');
+}

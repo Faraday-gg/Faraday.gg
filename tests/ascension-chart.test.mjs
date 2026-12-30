@@ -26,4 +26,10 @@ assert.equal(standing({position:2,percentile:0}),'Mañana tienes otra oportunida
 assert.match(standing({position:1,percentile:100}),/^Superas al 100\u00a0% de las otras/);
 assert.match(standing({position:2,percentile:100}),/^Superas al 99\u00a0%/,'Quien no es primero no supera a todos');
 assert.match(standing({position:1,percentile:75}),/^Superas al 75\u00a0%/);
+const brief=rank=>{const one=page.window.AscensionChart.brief({others:57,total:58,tied:1,...rank});return one&&{...one}};
+assert.equal(brief({others:0,total:1,position:1,percentile:null}),null,'Sin nadie más no se compara');
+assert.deepEqual(brief({position:16,percentile:72}),{title:'Mejor que el 72\u00a0%',detail:'Puesto 16 de 58'});
+assert.equal(brief({position:2,percentile:100}).title,'Mejor que el 99\u00a0%');
+assert.equal(brief({position:1,percentile:100}).title,'Vas en cabeza');assert.equal(brief({position:1,tied:3,percentile:0}).title,'Compartes el primer puesto');
+assert.equal(brief({position:58,percentile:0}).title,'Puesto 58 de 58','Nunca «mejor que el 0 %»');
 console.log('Ascensión: barras reales, curva normal, marca propia y casos límite: OK');

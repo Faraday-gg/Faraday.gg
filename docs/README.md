@@ -13,6 +13,8 @@ Guía de desarrollo: [Modalidades y Plus](modalidades-y-plus.md), integración o
 
 Documento vivo de la base de datos: [base-de-datos.md](base-de-datos.md). Describe las tablas, funciones, seguridad y migraciones de Supabase tal y como están ahora; se actualiza con cada migración.
 
+Avisos push de amigos y duelos: [avisos.md](avisos.md). Qué claves hacen falta y cómo se encienden.
+
 Documentos generales que siguen en la raíz del repositorio:
 
 - [ARQUITECTURA.md](../ARQUITECTURA.md): stack, entornos, URLs y servicios.
