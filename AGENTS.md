@@ -92,6 +92,7 @@ Reglas para agentes:
   node tests/valorar.test.mjs
   node tests/apple-compras.test.mjs
   node tests/apple-acceso.test.mjs
+  node tests/clave-apple.test.mjs
   node tests/side-ads.test.mjs
   node tests/cofres.test.mjs
   node tests/casi.test.mjs

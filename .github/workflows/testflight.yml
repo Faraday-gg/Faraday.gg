@@ -1,0 +1,321 @@
+# Prepara la app de iPhone para la App Store y, si se pide, la sube a TestFlight. Solo a mano: Actions › TestFlight › Run workflow.
+# Con «subir» apagado es un ensayo: no usa ningún secreto ni necesita cuenta de Apple, y vale desde cualquier rama.
+# El código de fuera (npm, paquetes de Swift) solo se ejecuta en «archivar», que no ve la clave de Apple. «subir» la usa, pero no
+# descarga el repositorio ni ejecuta nada que venga en el archivo.
+# No cambies el nombre de este fichero: GitHub volvería a contar desde 1 y Apple rechaza un número de compilación repetido.
+name: TestFlight
+
+on:
+  workflow_dispatch:
+    inputs:
+      subir:
+        description: Subir a TestFlight (solo desde main; apagado, es un ensayo)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  # La misma imagen y el mismo Xcode que ios.yml.
+  DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+  APP_ID: gg.faraday.app
+
+jobs:
+  archivar:
+    name: Archivar (sin secretos)
+    runs-on: xcode-27
+    timeout-minutes: 40
+    outputs:
+      version: ${{ steps.datos.outputs.version }}
+      numero: ${{ steps.datos.outputs.numero }}
+      artefacto: ${{ steps.artefacto.outputs.artifact-id }}
+    env:
+      CAP_TELEMETRY_DISABLED: '1'
+      WEB_PUBLICADA: https://faraday-gg-two.vercel.app
+      # Crece siempre, también con «Re-run all jobs»: 12.1, 12.2, 13.1…
+      NUMERO: ${{ github.run_number }}.${{ github.run_attempt }}
+    steps:
+      - name: Solo se sube desde main
+        if: inputs.subir && (github.ref != 'refs/heads/main' || github.repository != 'Faraday-gg/Faraday.gg')
+        run: |
+          echo "::error::A TestFlight solo se sube desde la rama main de Faraday-gg/Faraday.gg. Vuelve a lanzarlo eligiendo «main» en «Use workflow from», o con «subir» apagado para ensayar."
+          exit 1
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Sin caché de npm: lo que se va a publicar se descarga siempre de nuevo.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Versiones
+        run: |
+          echo "Imagen $ImageOS $ImageVersion · $(xcodebuild -version | tr '\n' ' ')· Node $(node --version)" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Claves de ExportOptions que admite este Xcode
+        run: |
+          xcodebuild -help > "$RUNNER_TEMP/ayuda.txt" 2>&1
+          sed -n '/Available keys for -exportOptionsPlist/,$p' "$RUNNER_TEMP/ayuda.txt"
+          # Las que usa el trabajo «subir». Solo avisa: Apple puede cambiar el texto de la ayuda.
+          for CLAVE in method destination signingStyle teamID testFlightInternalTestingOnly manageAppVersionAndBuildNumber uploadSymbols app-store-connect; do
+            grep -qw -- "$CLAVE" "$RUNNER_TEMP/ayuda.txt" || echo "::warning::La ayuda de xcodebuild no nombra «$CLAVE»: revisa ExportOptions.plist antes de subir"
+          done
+
+      - name: Pruebas de la parte web de la app
+        run: |
+          node tests/app-ios.test.mjs
+          node tests/app-pantallas.test.mjs
+          node tests/valorar.test.mjs
+          node tests/apple-compras.test.mjs
+          node tests/avisos.test.mjs
+
+      - name: Preparar la web y el proyecto
+        working-directory: ios-app
+        run: |
+          unset FARADAY_API # Sin ella, la app habla con la web publicada.
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run web
+          npx cap sync ios
+          node herramientas/comprobar-ios.mjs
+          plutil -lint ios/App/App.xcodeproj/project.pbxproj ios/App/App/Info.plist ios/App/App/App.entitlements
+
+      - name: Archivar en Release, sin firmar
+        working-directory: ios-app
+        run: |
+          # CODE_SIGN_IDENTITY=- no sirve aquí: Xcode pediría un perfil de Apple. Se firma en el paso siguiente.
+          xcodebuild archive \
+            -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/dd" \
+            -archivePath "$RUNNER_TEMP/Faraday.xcarchive" \
+            COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION="$NUMERO" \
+            2>&1 | tee "$RUNNER_TEMP/archivar.log" | xcbeautify --renderer github-actions
+
+      - name: Firmar en local con sus permisos
+        run: |
+          APP="$RUNNER_TEMP/Faraday.xcarchive/Products/Applications/App.app"
+          test -d "$APP" || { echo "::error::El archivo no contiene App.app"; exit 1; }
+          # Al exportar, Xcode solo conserva los permisos que ya lleve la firma: sin esto, «Iniciar sesión con Apple» se perdería sin avisar.
+          # Lo de dentro va primero, porque la firma de la app incluye la suya.
+          if [ -d "$APP/Frameworks" ]; then
+            find "$APP/Frameworks" -depth \( -name '*.framework' -o -name '*.dylib' \) -print0 > "$RUNNER_TEMP/dentro"
+            while IFS= read -r -d '' PIEZA; do codesign --force --sign - "$PIEZA"; done < "$RUNNER_TEMP/dentro"
+          fi
+          # Una extensión necesita sus propios permisos: hoy no hay, y si algún día la hay, hay que firmarla aquí.
+          if [ -d "$APP/PlugIns" ] || [ -d "$APP/Extensions" ]; then echo "::error::La app lleva una extensión y este flujo no sabe firmarla"; exit 1; fi
+          codesign --force --sign - --entitlements ios-app/ios/App/App/App.entitlements "$APP"
+          codesign --verify --deep --strict "$APP"
+
+      - name: Comprobar lo archivado
+        id: datos
+        run: |
+          APP="$RUNNER_TEMP/Faraday.xcarchive/Products/Applications/App.app"
+          mal() { echo "::error::$1"; exit 1; }
+          lee() { /usr/libexec/PlistBuddy -c "Print :$1" "$2"; }
+          grep -qF "const API='$WEB_PUBLICADA'" "$APP/public/app-ios.js" || mal "app-ios.js no apunta a la web publicada"
+          if lee NSAppTransportSecurity "$APP/Info.plist" > /dev/null 2>&1; then mal "Info.plist lleva un permiso de red que solo es para las pruebas"; fi
+          [ "$(lee CFBundleIdentifier "$APP/Info.plist")" = "$APP_ID" ] || mal "El identificador no es $APP_ID"
+          [ "$(lee CFBundleVersion "$APP/Info.plist")" = "$NUMERO" ] || mal "El número de compilación no es $NUMERO"
+          VERSION=$(lee CFBundleShortVersionString "$APP/Info.plist")
+          codesign -d --entitlements - --xml "$APP" > "$RUNNER_TEMP/permisos.plist" 2> /dev/null
+          [ "$(lee com.apple.developer.applesignin:0 "$RUNNER_TEMP/permisos.plist")" = Default ] || mal "La firma no lleva el permiso de «Iniciar sesión con Apple»"
+          # Capacitor solo escribe en el registro del iPhone (loggingBehavior: debug) si se compila con DEBUG.
+          grep -E 'module-name Capacitor( |$)' "$RUNNER_TEMP/archivar.log" > "$RUNNER_TEMP/capacitor.log" || true
+          if [ ! -s "$RUNNER_TEMP/capacitor.log" ]; then echo "::warning::No encuentro cómo se ha compilado Capacitor: no puedo confirmar que vaya sin DEBUG"
+          elif grep -qE -- '-D ?DEBUG( |=|$)' "$RUNNER_TEMP/capacitor.log"; then mal "Capacitor se ha compilado con DEBUG: escribiría en el registro del iPhone"
+          else echo "Capacitor va sin DEBUG: la app no escribe en el registro"; fi
+          # SwiftUICore nació en iOS 18: enlazada como obligatoria, la app se cierra al abrirla en un iPhone anterior (ionic-team/capacitor#8844).
+          find "$APP" -type f \( -name App -o -name '*.dylib' \) > "$RUNNER_TEMP/binarios.txt"
+          while read -r BINARIO; do
+            if otool -l "$BINARIO" | awk '$1 == "cmd" { fija = ($2 == "LC_LOAD_DYLIB") } fija && $1 == "name" && /SwiftUICore/ { mal = 1 } END { exit !mal }'; then
+              echo "::warning::${BINARIO##*/} exige SwiftUICore: prueba la app en un iPhone con iOS 16 o 17 antes de publicarla"
+            fi
+          done < "$RUNNER_TEMP/binarios.txt"
+          { echo "version=$VERSION"; echo "numero=$NUMERO"; } >> "$GITHUB_OUTPUT"
+          # En un tar: los artefactos sueltos pierden los permisos de ejecución y los enlaces.
+          COPYFILE_DISABLE=1 tar -C "$RUNNER_TEMP" -cf "$RUNNER_TEMP/faraday.tar" Faraday.xcarchive
+
+      # El repositorio es público y cualquiera puede descargarlo. No lleva secretos ni firma de Apple: es lo mismo que sale de compilar
+      # este repositorio. Caduca en un día, así que la subida hay que aprobarla antes.
+      - name: Guardar el archivo sin firma de Apple
+        id: artefacto
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: archivo-sin-firmar
+          path: ${{ runner.temp }}/faraday.tar
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+
+      - name: Resumen
+        env:
+          VERSION: ${{ steps.datos.outputs.version }}
+          SUBIR: ${{ inputs.subir }}
+        run: |
+          {
+            echo "## La app se ha preparado bien"
+            echo
+            echo "- Versión: **$VERSION**"
+            echo "- Número de compilación: **$NUMERO**"
+            echo "- Habla con: $WEB_PUBLICADA"
+            echo
+            if [ "$SUBIR" = true ]; then echo "Falta subirla. Si GitHub pide permiso, pulsa **Review deployments**, marca **testflight** y pulsa **Approve and deploy** (hoy: el archivo caduca en un día)."
+            else echo "Era un **ensayo**: no se ha subido nada a Apple. Para subirla, lanza el flujo desde **main** con «Subir a TestFlight» marcado."; fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  subir:
+    name: Firmar y subir a TestFlight
+    needs: archivar
+    if: inputs.subir && github.ref == 'refs/heads/main' && github.repository == 'Faraday-gg/Faraday.gg'
+    runs-on: xcode-27
+    timeout-minutes: 40
+    # Los secretos viven en este entorno y no se entregan hasta que alguien aprueba la subida.
+    environment: testflight
+    # Una subida a la vez, y nunca se corta a medias.
+    concurrency:
+      group: testflight-subir
+      cancel-in-progress: false
+    env:
+      APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+      VERSION: ${{ needs.archivar.outputs.version }}
+      NUMERO: ${{ needs.archivar.outputs.numero }}
+    steps:
+      - name: ¿Está todo lo que hace falta?
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          DONDE="GitHub › Settings › Environments › testflight"
+          FALLOS=0
+          mal() { echo "::error::$1"; FALLOS=1; }
+          if [ -z "$ASC_KEY_P8" ]; then mal "Falta el secreto ASC_KEY_P8 (el texto completo del archivo .p8 de App Store Connect). Se pone en $DONDE."
+          elif [[ "$ASC_KEY_P8" != *"-----BEGIN PRIVATE KEY-----"*"-----END PRIVATE KEY-----"* ]]; then mal "ASC_KEY_P8 no está completo: abre el archivo .p8 con el Bloc de notas y copia todo, también las líneas BEGIN y END."; fi
+          if [ -z "$ASC_KEY_ID" ]; then mal "Falta el secreto ASC_KEY_ID (el «Key ID» de esa clave, 10 caracteres). Se pone en $DONDE."
+          elif [[ ! "$ASC_KEY_ID" =~ ^[A-Z0-9]{10}$ ]]; then mal "ASC_KEY_ID no vale: son 10 letras mayúsculas y números, sin espacios."; fi
+          if [ -z "$ASC_ISSUER_ID" ]; then mal "Falta el secreto ASC_ISSUER_ID (el «Issuer ID» que sale encima de la lista de claves de equipo). Se pone en $DONDE."
+          elif [[ ! "$ASC_ISSUER_ID" =~ ^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$ ]]; then mal "ASC_ISSUER_ID no vale: es un código largo con cuatro guiones, sin espacios."; fi
+          if [ -z "$APPLE_TEAM_ID" ]; then mal "Falta la variable APPLE_TEAM_ID (el «Team ID» de la cuenta de Apple, 10 caracteres). Se pone en $DONDE, en Environment variables."
+          elif [[ ! "$APPLE_TEAM_ID" =~ ^[A-Z0-9]{10}$ ]]; then mal "APPLE_TEAM_ID no vale: son 10 letras mayúsculas y números, sin espacios."; fi
+          exit "$FALLOS"
+
+      - name: Traer el archivo de esta misma ejecución
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.archivar.outputs.artefacto }}
+          path: ${{ runner.temp }}/entrada
+
+      - name: Preparar la exportación
+        run: |
+          mkdir "$RUNNER_TEMP/archivo"
+          tar -C "$RUNNER_TEMP/archivo" -xf "$(find "$RUNNER_TEMP/entrada" -name faraday.tar -type f)"
+          # testFlightInternalTestingOnly en «false»: la versión que se prueba es la misma que podrá ir a la tienda.
+          # manageAppVersionAndBuildNumber en «false»: el número lo pone este flujo, no Xcode.
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>export</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>teamID</key><string>$APPLE_TEAM_ID</string>
+            <key>testFlightInternalTestingOnly</key><false/>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+            <key>uploadSymbols</key><true/>
+          </dict>
+          </plist>
+          PLIST
+          plutil -lint "$RUNNER_TEMP/ExportOptions.plist"
+
+      - name: Guardar la clave en un archivo temporal
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          umask 077
+          mkdir "$RUNNER_TEMP/clave"
+          printf '%s\n' "$ASC_KEY_P8" | tr -d '\r' > "$RUNNER_TEMP/clave/asc.p8"
+          chmod 600 "$RUNNER_TEMP/clave/asc.p8"
+
+      - name: Firmar con Apple, sin subir todavía
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          # El registro completo se queda en este Mac, que se borra al acabar: aquí solo salen los errores.
+          if ! xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/archivo/Faraday.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/firmada" \
+            -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/clave/asc.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            > "$RUNNER_TEMP/firmar.log" 2>&1; then
+            grep -iE 'error' "$RUNNER_TEMP/firmar.log" | grep -vi authenticationKey | tail -n 20 || true
+            echo "::error::Apple no ha dejado firmar la app y no se ha subido nada. Lo más habitual: la clave no es «de equipo» con papel Admin, falta aceptar un contrato en App Store Connect o el identificador $APP_ID no tiene activado «Sign in with Apple»."
+            exit 1
+          fi
+
+      - name: Comprobar lo firmado antes de subir
+        run: |
+          mal() { echo "::error::$1. No se ha subido nada."; exit 1; }
+          lee() { /usr/libexec/PlistBuddy -c "Print :$1" "$2" 2> /dev/null || true; }
+          IPA=$(find "$RUNNER_TEMP/firmada" -name '*.ipa' -type f)
+          [ -f "$IPA" ] || mal "Xcode no ha dejado una única app firmada"
+          mkdir "$RUNNER_TEMP/dentro"
+          ditto -x -k "$IPA" "$RUNNER_TEMP/dentro"
+          APP="$RUNNER_TEMP/dentro/Payload/App.app"
+          codesign --verify --deep --strict "$APP" || mal "La firma no es válida"
+          codesign -dvv "$APP" 2> "$RUNNER_TEMP/firma.txt"
+          codesign -d --entitlements - --xml "$APP" > "$RUNNER_TEMP/permisos.plist" 2> /dev/null
+          [ "$(lee CFBundleIdentifier "$APP/Info.plist")" = "$APP_ID" ] || mal "El identificador no es $APP_ID"
+          [ "$(lee CFBundleShortVersionString "$APP/Info.plist")" = "$VERSION" ] || mal "La versión no es $VERSION"
+          [ "$(lee CFBundleVersion "$APP/Info.plist")" = "$NUMERO" ] || mal "El número de compilación no es $NUMERO"
+          grep -qx "TeamIdentifier=$APPLE_TEAM_ID" "$RUNNER_TEMP/firma.txt" || mal "No la ha firmado el equipo de APPLE_TEAM_ID"
+          grep -qE '^Authority=(Apple|iPhone) Distribution' "$RUNNER_TEMP/firma.txt" || mal "No lleva la firma de distribución de Apple"
+          [ "$(lee application-identifier "$RUNNER_TEMP/permisos.plist")" = "$APPLE_TEAM_ID.$APP_ID" ] || mal "El permiso de identidad no es el de $APP_ID"
+          [ "$(lee get-task-allow "$RUNNER_TEMP/permisos.plist")" != true ] || mal "Es una versión de desarrollo"
+          [ "$(lee com.apple.developer.applesignin:0 "$RUNNER_TEMP/permisos.plist")" = Default ] || mal "Se ha perdido el permiso de «Iniciar sesión con Apple»: actívalo en el identificador $APP_ID del portal de Apple"
+          echo "Identificador, versión, equipo y permisos correctos"
+
+      - name: Subir a App Store Connect
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          # El mismo archivo con las mismas opciones: solo cambia el destino.
+          plutil -replace destination -string upload "$RUNNER_TEMP/ExportOptions.plist"
+          if ! xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/archivo/Faraday.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/subida" \
+            -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/clave/asc.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            > "$RUNNER_TEMP/subir.log" 2>&1; then
+            grep -iE 'error' "$RUNNER_TEMP/subir.log" | grep -vi authenticationKey | tail -n 20 || true
+            echo "::error::La app se ha firmado bien, pero Apple no ha aceptado la subida. Comprueba que existe la ficha de $APP_ID en App Store Connect › Apps y mira en TestFlight si ha llegado la $VERSION ($NUMERO) antes de repetir. Para repetir, lanza el flujo de nuevo: así lleva otro número."
+            exit 1
+          fi
+
+      - name: Borrar la clave
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/clave"
+
+      - name: Resumen
+        run: |
+          {
+            echo "## La app está en App Store Connect"
+            echo
+            echo "- Versión: **$VERSION**"
+            echo "- Número de compilación: **$NUMERO**"
+            echo
+            echo "Qué hacer ahora:"
+            echo
+            echo "1. Entra en [App Store Connect](https://appstoreconnect.apple.com/apps) › Faraday › **TestFlight**."
+            echo "2. Espera a que la $VERSION ($NUMERO) deje de estar en «Procesando». Apple avisa por correo si encuentra algún problema."
+            echo "3. Añádela a tu grupo de **pruebas internas**, si no entra sola."
+            echo "4. En el iPhone, instala la app **TestFlight** y ábrela con la cuenta de Apple a la que llegó la invitación."
+            echo
+            echo "Cada versión se puede probar durante 90 días."
+          } >> "$GITHUB_STEP_SUMMARY"
