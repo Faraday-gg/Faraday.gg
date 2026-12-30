@@ -237,6 +237,14 @@ const PANTALLAS='dist/app-ios-pantallas.js';
   }
 }
 
+// 7 quater. «Recoger todo» en la app pide solo la pista gratis, también en la temporada en marcha; en la web, las dos.
+for(const [app,pista] of [[APP,'free'],[null,undefined]]){
+  let pedido;const ahora={season:{id:'t1',n:1,name:'t1',days:0},account:true,plus:true,level:1,levels:1,into:0,step:85,earn:{},waiting:0,todo:0,ready:2,missions:[],chains:[],track:[{level:1,free:{kind:'coins',amount:30,state:'ready'},plus:{kind:'coins',amount:30,state:'ready'}}]};
+  const p=pagina({app:app&&{...app,plus:false},Progress:{cloud:async()=>structuredClone(ahora),redraw(){},look:()=>({body:'hombre'}),planOffer:()=>({}),ask:async(_,body)=>{pedido=body;return null}}}).carga('dist/pase.js');p.porId['profile-main']={contains:()=>true};
+  await p.ctx.Pase.load(true);await p.documento.emite('click',{target:{closest:()=>({dataset:{paseAll:''}})}});await vuelta();
+  assert.deepEqual([pedido.all,pedido.season,pedido.track],[true,'t1',pista]);
+}
+
 // 8. «Continuar con Apple» (dist/auth.js): en la app abre la hoja del iPhone; en la web, el botón sigue siendo un enlace.
 {
   const FALLO='No se ha podido entrar con Apple. Prueba con tu correo.';

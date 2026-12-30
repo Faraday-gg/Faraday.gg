@@ -18,6 +18,8 @@
   // En la app de iOS no hay Plus: se enseña solo el pase gratuito y se cuenta solo lo suyo. Quien tenga Plus en la web
   // recoge allí esa pista, que sigue avanzando con lo que juegue aquí.
   const gratis=()=>window.FaradayApp?.plus===false;
+  // Al recoger todo, el servidor tampoco toca la pista Plus: aquí no se ha enseñado.
+  const soloGratis=()=>gratis()?{track:'free'}:{};
   function sinPlus(next){
     if(!gratis())return next;
     next={...next,previous:next.previous?.free?{...next.previous,pending:next.previous.free}:null};
@@ -244,8 +246,8 @@ ${only()}<p class="mission-chest">Subes de nivel con los puntos del pase (PP): $
     if(target.dataset.paseSub){sub=target.dataset.paseSub;redraw();return}
     if(target.dataset.paseMision){collect('pase-mision',{id:target.dataset.paseMision},{fail:'No se pudo recoger la misión. Inténtalo otra vez.',notYet:'Esa misión todavía no está completa.'});return}
     if(target.dataset.paseHito){collect('pase-hito',{id:target.dataset.paseHito},{fail:'No se pudo recoger el hito. Inténtalo otra vez.',notYet:'Ese hito todavía no está completo.'});return}
-    if('paseAll' in target.dataset){collect('pase-recoger',{all:true,season:view?.season?.id},{fail:'No se pudo recoger el premio. Inténtalo otra vez.',notYet:'Ese premio ya no se puede recoger.'});return}
-    if('paseOld' in target.dataset){collect('pase-recoger',{all:true,season:'anteriores',...(gratis()?{track:'free'}:{})},{fail:'No se pudo recoger el premio. Inténtalo otra vez.',notYet:'Ese premio ya no se puede recoger.'});return}
+    if('paseAll' in target.dataset){collect('pase-recoger',{all:true,season:view?.season?.id,...soloGratis()},{fail:'No se pudo recoger el premio. Inténtalo otra vez.',notYet:'Ese premio ya no se puede recoger.'});return}
+    if('paseOld' in target.dataset){collect('pase-recoger',{all:true,season:'anteriores',...soloGratis()},{fail:'No se pudo recoger el premio. Inténtalo otra vez.',notYet:'Ese premio ya no se puede recoger.'});return}
     if(target.dataset.paseLevel){
       const level=Number(target.dataset.paseLevel),track=target.dataset.track,reward=view?.track[level-1]?.[track];if(!reward)return;
       if(reward.state==='ready'){collect('pase-recoger',{level,track,season:view.season.id},{fail:'No se pudo recoger el premio. Inténtalo otra vez.',notYet:'Ese premio ya no se puede recoger.'});return}

@@ -18,7 +18,7 @@ La temporada 1 acaba el 31 de enero de 2027 y no había otra preparada: sin temp
 - **Seis piezas nuevas que no vuelven:** los trajes de pregonero y pregonera, el tarro de caramelos, el globo y las gafas doble diana y doble noria. Ni tienda, ni cofres, ni mercado de la casa. Se dice «Solo en esta temporada», una vez y sin cuentas atrás, porque juegan menores.
 - **Lo ganado no caduca:** acabada una temporada, haya otra o no, se recogen los premios de los niveles alcanzados y de los hitos cumplidos a tiempo, en todas las temporadas. Un aviso arriba del pase lo recoge todo. Desde el día siguiente no suma puntos ni cumple hitos: un hito cumplido y recogido tarde da sus faradios, su cofre o su pieza, pero no sus puntos. Lo de Plus sigue pidiendo tener Plus al recogerlo. Quien no jugó no ve el aviso.
 - **Un premio publicado no se cambia por otra pieza.** La tabla de la temporada 1 es la publicada, con piezas donde Plus daba faradios.
-- **Al recoger se manda la temporada que se está viendo.** Si ya es otra, el servidor no cobra nada (`otra-temporada`) y la pantalla se pone al día.
+- **Al recoger se manda la temporada que se está viendo.** Si ya es otra, el servidor no cobra nada (`otra-temporada`) y la pantalla se pone al día. Desde el 1 de febrero, a una pestaña antigua que no la manda se le pide recargar, sin cobrar nada.
 - **Ningún premio puede ser algo que la cuenta ya tenga de serie.** Lo vigila `tests/pase.test.mjs`.
 
 El ritmo sale de `node scripts/simular-economia.mjs pase t2`, jugando solo contra Faraday-bot y con costumbres supuestas: gratis y a diario, nivel 30 hacia el día 38; tres días por semana, nivel 22 gratis y los 30 con Plus.
