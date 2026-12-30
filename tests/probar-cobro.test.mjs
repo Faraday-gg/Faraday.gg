@@ -1,6 +1,7 @@
 // Prueba scripts/probar-cobro.mjs por HTTP, sin navegador: el recorrido entero con el Stripe de mentira y con una clave de
 // pruebas, que rechaza las claves reales, que ignora las variables de producción y que no sale a la red.
 import assert from 'node:assert/strict';
+import {PLUS_PRICES} from '../lib/stripe.mjs';
 import {spawnSync} from 'node:child_process';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -123,10 +124,10 @@ const ponerVariables=()=>Object.assign(process.env,{SUPABASE_URL:`http://127.0.0
   await prueba.cerrar();
 }
 
-// Con la venta cerrada (--cerrada): ni precios ni alta, pero los términos siguen con el formulario para quien ya compró.
+// Con la venta cerrada (--cerrada): precios de referencia y sin alta, pero los términos siguen con el formulario para quien ya compró.
 {
   const prueba=await arrancar({puerto:0,venta:'',decir(){}}),yo=navegador(prueba.origen);await yo.entrar();
-  assert.deepEqual([(await yo.progreso('plan-precios')).dato,(await yo.plus()).billing],[{},{managed:false}]);const r=await yo.progreso('suscribirse',{plan:'year',acepto:true});assert.deepEqual([r.status,r.dato.code],[503,'cobro']);
+  assert.deepEqual([(await yo.progreso('plan-precios')).dato,(await yo.plus()).billing],[{enabled:false,prices:{...PLUS_PRICES}},{enabled:false,price:null,prices:{...PLUS_PRICES},managed:false}]);const r=await yo.progreso('suscribirse',{plan:'year',acepto:true});assert.deepEqual([r.status,r.dato.code],[503,'cobro']);
   const términos=(await yo.ir('/legal/terminos.html')).texto;assert.match(términos,/Ahora mismo Plus no se vende/);assert.match(términos,/Formulario de desistimiento/);await prueba.cerrar();
 }
 

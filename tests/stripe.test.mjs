@@ -100,20 +100,20 @@ try{
   const luis=randomUUID(),ana=randomUUID(),hash=hashOf(luis),end=clock+30*DAY,seconds=ms=>Math.floor(ms/1000);
   for(const player of [luis,ana])await post({action:'guardar',state:{v:1,xp:0},delta:0},player);
 
-  // Sin nada configurado no se puede contratar, y no se enseña ni precio ni vendedor. Los precios decididos (decisión 0139): el
+  // Sin nada configurado no se puede contratar: salen los precios de referencia, sin vendedor (decisión 0139): el
   // mensual y el anual, mucho más barato.
   assert.deepEqual([PLUS_PRICES.month.amount,PLUS_PRICES.year.amount],[199,999]);
   assert.ok(PLUS_PRICES.year.amount<=PLUS_PRICES.month.amount*6,'El anual cuesta como mucho medio año del mensual');
   await post({action:'guardar',state:{v:1,xp:0},delta:0},luis,plain);
-  assert.deepEqual((await post({action:'estado'},luis,plain)).data.billing,{managed:false});
-  assert.deepEqual((await post({action:'plan-precios'},null,plain)).data,{},'Sin cuenta, tampoco');
+  assert.deepEqual((await post({action:'estado'},luis,plain)).data.billing,{enabled:false,price:null,prices:{...PLUS_PRICES},managed:false});
+  assert.deepEqual((await post({action:'plan-precios'},null,plain)).data,{enabled:false,prices:{...PLUS_PRICES}},'Sin cuenta, lo mismo');
   assert.deepEqual((await post({action:'suscribirse'},luis,plain)).data.code,'cobro');assert.equal((await hook({type:'x'},{on:plain})).status,503);
 
-  // Con las once variables pero sin el interruptor, o con otro valor, igual: ni precios, ni vendedor, ni llamadas a Stripe.
+  // Con las once variables pero sin el interruptor, o con otro valor, igual: precios de referencia, sin vendedor ni llamadas a Stripe.
   for(const interruptor of [undefined,'','no','true','Abierta','cerrada']){
     const cerrada=createApi({playedDays:async()=>200,store,persistDays:false,now:()=>clock,auth,stripe,...venta,venta:interruptor,log:()=>{}}),antes=calls.length;
     for(const plan of ['month','year']){const r=await post({action:'suscribirse',acepto:true,plan},luis,cerrada);assert.deepEqual([r.status,r.data.code,Object.keys(r.data)],[503,'cobro',['error','code']],String(interruptor))}
-    assert.deepEqual([(await post({action:'estado'},luis,cerrada)).data.billing,(await post({action:'plan-precios'},null,cerrada)).data,calls.length],[{managed:false},{},antes],String(interruptor));
+    assert.deepEqual([(await post({action:'estado'},luis,cerrada)).data.billing,(await post({action:'plan-precios'},null,cerrada)).data,calls.length],[{enabled:false,price:null,prices:{...PLUS_PRICES},managed:false},{enabled:false,prices:{...PLUS_PRICES}},antes],String(interruptor));
   }
 
   // Con todo: el estado trae el precio. Suscribirse pide cuenta con correo y devuelve la página de pago, que vuelve a esta dirección.
@@ -184,7 +184,7 @@ try{
   // Cerrar las altas no le quita nada a quien ya paga: Plus, el portal y los avisos siguen.
   {
     const cerrada=createApi({playedDays:async()=>200,store,persistDays:false,now:()=>clock,auth,stripe,...venta,venta:'',log:()=>{}});
-    const s=(await post({action:'estado'},luis,cerrada)).data;assert.deepEqual([s.plus,s.billing.managed,s.billing.enabled,s.billing.prices],[true,true,undefined,undefined]);
+    const s=(await post({action:'estado'},luis,cerrada)).data;assert.deepEqual([s.plus,s.billing.managed,s.billing.enabled,s.billing.prices,s.billing.vende],[true,true,false,{...PLUS_PRICES},undefined]);
     assert.equal((await post({action:'gestionar-suscripcion'},luis,cerrada)).status,200);assert.deepEqual((await hook(paid,{on:cerrada})).data,{received:true});
   }
 

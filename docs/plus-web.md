@@ -1,6 +1,6 @@
 # Faraday Plus en la web
 
-**Estado (30-12-2026): apagado.** El código está hecho, pero no hay cuenta de Stripe y nada se ha probado contra Stripe de verdad. **No se abre el cobro** hasta tener jugadores (decisión de Luis), el dominio y lo que falta abajo. Lo abre `PLUS_VENTA=abierta`; sin ella no se vende aunque esté todo lo demás, y la web no enseña precios, casilla ni formulario. Decisiones: [0077](decisiones/0077-cobro-con-stripe.md) y [0139](decisiones/0139-plus-mensual-y-anual.md). La app de iPhone cobra por Apple: [plus-iphone.md](plus-iphone.md).
+**Estado (30-12-2026): apagado.** El código está hecho, pero no hay cuenta de Stripe y nada se ha probado contra Stripe de verdad. **No se abre el cobro** hasta tener jugadores (decisión de Luis), el dominio y lo que falta abajo. Lo abre `PLUS_VENTA=abierta`; sin ella no se vende aunque esté todo lo demás. La página de Plus enseña los dos planes con los precios de referencia y el botón apagado, «Disponible muy pronto»; no hay casilla ni formulario de desistimiento. Decisiones: [0077](decisiones/0077-cobro-con-stripe.md) y [0139](decisiones/0139-plus-mensual-y-anual.md). La app de iPhone cobra por Apple: [plus-iphone.md](plus-iphone.md).
 
 ## Probar en el ordenador
 
@@ -59,11 +59,20 @@ En este orden:
 1. `BREVO_API_KEY` y `CORREO_REMITENTE`: una cuenta de Brevo y un remitente verificado. Lo mejor es el dominio propio; sin él, Brevo puede cambiar el remitente o el correo acabar en spam. Las dos solas no abren el cobro.
 2. `MODERATION_EMAILS`: quién lo recibe, separado por comas. Por ejemplo, `persona@example.com, otra@example.com`. Van en el mismo correo y se ven entre sí.
 3. `CRON_SECRET`, que ya se usa para las jornadas: sin él no hay repaso diario.
-4. Volver a desplegar.
+4. Que cada persona de la lista tenga **acceso al proyecto de Supabase** y pueda ejecutar consultas. Sin él, el correo le avisa pero no puede ver ni resolver nada.
+5. Volver a desplegar.
 
-La primera denuncia de cada hora de reloj avisa enseguida. Si llegan más en esa hora, van juntas en otro correo unos minutos después de que acabe: como mucho, dos correos por hora y persona. Además, el repaso diario (7:15 UTC) manda uno si queda alguna sin revisar, y así recoge lo que haya fallado. Dicen el tipo, el motivo y la hora, nunca el texto ni quién es. Se revisan en el editor SQL de Supabase; el correo trae el enlace y lo que hay que pegar.
+La primera denuncia de cada hora de reloj avisa enseguida. Si llegan más en esa hora, sale otro correo unos minutos después de que acabe: «hay más denuncias en esta hora», sin decir cuántas. Pueden ser dos si llegan en las dos medias horas: como mucho, tres por hora y persona. Además, el repaso diario (7:15 UTC) manda uno si queda alguna sin revisar, y así recoge lo que haya fallado. Nunca dicen el texto ni quién es. Se revisan en el editor SQL de Supabase; el correo trae el enlace y lo que hay que pegar.
 
-El plan gratuito de Brevo da 300 correos al día, y cada destinatario cuenta: son los mismos que usa el cobro. Para apagarlo, quita `MODERATION_EMAILS`. Si no llega nada, el registro de Vercel dice «Moderación, aviso» y el motivo.
+**Antes de fiarte, pruébalo con Brevo de verdad:**
+
+- Pon una denuncia: llega enseguida. Pon otras dos en la misma hora: llega un solo correo más, al acabar.
+- Mira en Brevo que la petición repetida la rechaza (`duplicate_parameter`) y no manda otro.
+- Mira el cupo antes y después: si cada destinatario gasta uno y si las repetidas no gastan.
+
+Si Brevo falla después de apuntar la clave de un correo, da por mandado uno que no salió. No lo podemos distinguir: esas denuncias salen en el repaso diario, hasta 24 horas después.
+
+El plan gratuito de Brevo da 300 correos al día, y contamos uno por destinatario: son los mismos que usa el cobro. Para apagarlo, quita `MODERATION_EMAILS`. Si no llega nada, el registro de Vercel dice «Moderación, aviso» y el motivo.
 
 ## Desistir y devolver
 

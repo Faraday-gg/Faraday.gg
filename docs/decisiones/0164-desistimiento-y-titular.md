@@ -21,7 +21,7 @@ Quien contrata por internet tiene 14 días para arrepentirse. Desde el 25-1-2027
 - **Quien tenga el enlace** no ve de quién es: el correo sale tapado y, ya desistido, no sale. El acuse va también a la dirección de la compra, en un envío aparte.
 - **Una sola suscripción por jugador.** La segunda pagada, o la de una cuenta borrada, se devuelve y se cancela. Con la duda no se cancela nada; si no se puede mirar en Stripe, no se vende.
 - **Titular:** sus datos solo existen en variables de entorno. Sin ellos no se vende.
-- **La venta está apagada mientras `PLUS_VENTA` no valga `abierta`** (Luis, 30-12-2026: el cobro espera a tener jugadores). Cerrarla no quita nada a quien ya compró.
+- **La venta está apagada mientras `PLUS_VENTA` no valga `abierta`** (Luis, 30-12-2026: el cobro espera a tener jugadores). Mientras, la página de Plus sigue como en la 0139: los dos planes con los precios de referencia y «Disponible muy pronto» sin poder pulsarse. Cerrarla no quita nada a quien ya compró.
 - **Quien desiste no puede volver a contratar durante un año** (Luis, 30-12-2026), y se le avisa antes de confirmar.
 
 ## Lo que la 0139 decía mal

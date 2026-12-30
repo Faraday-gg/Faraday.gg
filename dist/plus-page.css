@@ -65,7 +65,7 @@ html.plus-page-open,html.plus-page-open body{overflow:hidden}
 .plus-page-legal{margin:0;font:400 12px/1.5 var(--font);color:var(--muted);text-align:center}
 .plus-page-legal a,.plus-page-agree a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
 .plus-page-legal strong{color:var(--ink)}
-.plus-page-shut{margin:0;font:700 16px/1.45 var(--font);color:var(--ink);text-align:center}
+.plus-page-wait{margin:0;font:700 16px/1.45 var(--font);color:var(--ink);text-align:center}
 .plus-page-withdraw{display:block;padding:10px;font:700 14px var(--font)}
 .plus-page-agree{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 10px;align-items:start;padding:12px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper)}
 .plus-page-agree.is-missing{border-color:var(--coral);box-shadow:0 0 0 2px var(--coral)}

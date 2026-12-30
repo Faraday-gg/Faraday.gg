@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {titularFromEnv,rellenarLegales,escapar} from '../lib/titular.mjs';
-import {bloques,createStripe} from '../lib/stripe.mjs';
+import {bloques,createStripe,PLUS_PRICES} from '../lib/stripe.mjs';
 import {sinSoloWeb} from '../scripts/ios/preparar-web.mjs';
 import {escribirTitular} from '../scripts/escribir-titular.mjs';
 
@@ -98,13 +98,13 @@ assert.deepEqual(PÁGINAS.map(uno=>leer(LEGAL,uno)),antes);
   }finally{fs.rmSync(copia,{recursive:true,force:true})}
 }
 
-// La función de Vercel, sin ninguna variable y con las once pero sin el interruptor: ni precios, ni vendedor, ni alta, ni llamadas a Stripe.
+// La función de Vercel, sin ninguna variable y con las once pero sin el interruptor: precios de referencia, sin vendedor, alta ni llamadas a Stripe.
 {
   const código=`const fuera=[];globalThis.fetch=async url=>{fuera.push(String(url));return Response.json([])};const {default:api}=await import('./api/index.mjs');const pide=async action=>{const r=await api.fetch(new Request('https://juego.example.test/api/progreso',{method:'POST',headers:{'Content-Type':'application/json',host:'juego.example.test'},body:JSON.stringify({action,plan:'year',acepto:true})}));return [r.status,await r.text()]};console.log('SALE'+JSON.stringify([await pide('plan-precios'),await pide('suscribirse'),fuera.filter(uno=>uno.includes('stripe'))]))`;
   const once={...ENV,STRIPE_SECRET_KEY:'sk_live_mentira',STRIPE_WEBHOOK_SECRET:'whsec_mentira',STRIPE_PRICE_ID:'a',STRIPE_PRICE_ID_YEAR:'b',BREVO_API_KEY:'mentira',CORREO_REMITENTE:'no-responder@example.test',SUPABASE_URL:'https://base.example.test',SUPABASE_SECRET_KEY:'mentira'};
   for(const env of [{},once]){
     const r=spawnSync(process.execPath,['--input-type=module','-e',código],{encoding:'utf8',env:{...limpio,...env}}),[precios,alta,stripe]=JSON.parse(/SALE(.*)/.exec(r.stdout)?.[1]??assert.fail(r.stderr));
-    assert.deepEqual([precios,stripe],[[200,'{}'],[]]);assert.ok(alta[0]>=400);assert.doesNotMatch(alta[1],/Mentira|prices|enabled|url/);assert.doesNotMatch(r.stderr,/no se puede contratar/);
+    assert.deepEqual([precios,stripe],[[200,JSON.stringify({enabled:false,prices:{...PLUS_PRICES}})],[]]);assert.ok(alta[0]>=400);assert.doesNotMatch(alta[1],/Mentira|prices|enabled|url/);assert.doesNotMatch(r.stderr,/no se puede contratar/);
   }
 }
 

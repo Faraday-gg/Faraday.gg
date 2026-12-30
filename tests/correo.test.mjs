@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import {createCorreo,correoFromEnv,correoAlta,correoDesistimiento,correoRenovacion,fecha,últimoDía,uuidDe} from '../lib/correo.mjs';
 import {titularFromEnv} from '../lib/titular.mjs';
-import {createBilling,createStripe,BILLING} from '../lib/stripe.mjs';
+import {createBilling,createStripe,BILLING,PLUS_PRICES} from '../lib/stripe.mjs';
 import {preparar} from '../scripts/stripe-preparar.mjs';
 import {createSimulado} from '../scripts/stripe/simulado.mjs';
 
@@ -79,7 +79,7 @@ async function mundo({cambia={},t=titular,c}={}){
   assert.equal(casos.length,11);
   for(const [nombre,opciones] of casos){
     const uno=await mundo(opciones),llamadas=uno.falso.llamadas.length;assert.deepEqual([uno.billing.selling,uno.billing.missing],[false,[nombre]],nombre);
-    assert.deepEqual([await uno.billing.offer(),await uno.billing.info(PLAYER)],[{},{managed:false}]);
+    assert.deepEqual([await uno.billing.offer(),await uno.billing.info(PLAYER)],[{enabled:false,prices:{...PLUS_PRICES}},{enabled:false,price:null,prices:{...PLUS_PRICES},managed:false}]);
     assert.deepEqual([(await uno.pedir('suscribirse',{plan:'year'})).body.code,uno.falso.llamadas.length],['cobro',llamadas],'Ni se llama a Stripe');
     assert.equal(uno.registro.length,1);assert.ok(uno.registro[0].endsWith('Falta: '+nombre));assert.ok(!/sk_|whsec|price_|xkeysib|Inventada|@/.test(uno.registro[0]));
   }
@@ -134,7 +134,7 @@ async function mundo({cambia={},t=titular,c}={}){
 // Dejar de vender es quitar una sola cosa, y quien ya paga no lo nota: portal, renovación, avisos, baja y borrar la cuenta.
 for(const [quita,más,otros] of [['STRIPE_PRICE_ID',{price:''},{}],['STRIPE_PRICE_ID_YEAR',{priceYear:''},{}],['LEGAL_TELEFONO',{},{titular:titularFromEnv({...LEGAL,LEGAL_TELEFONO:''})}],['BREVO_API_KEY',{},{correo:createCorreo()}]]){
   const uno=await mundo(),{subscription,customer}=await uno.comprar('month');uno.billing=uno.montar(más,otros);assert.deepEqual(uno.billing.missing.slice(0,1),[quita]);
-  assert.equal((await uno.billing.info(PLAYER)).managed,true);assert.equal((await uno.billing.info(PLAYER)).enabled,undefined);
+  assert.equal((await uno.billing.info(PLAYER)).managed,true);assert.equal((await uno.billing.info(PLAYER)).enabled,false);
   assert.equal((await uno.pedir('gestionar-suscripcion')).status,200);assert.equal((await uno.pedir('suscribirse')).body.code,'cobro');
   const antes=uno.filas.get(PLAYER).until;uno.falso.adelantar(32*DAY);await uno.entregar();assert.ok(uno.plus()&&uno.filas.get(PLAYER).until>antes,'La renovación se apunta');assert.equal(uno.falso.pendientes.length,0);
   uno.falso.cancelar(subscription);await uno.entregar();assert.ok(uno.plus());uno.falso.adelantar(32*DAY);await uno.entregar();assert.ok(!uno.plus());
