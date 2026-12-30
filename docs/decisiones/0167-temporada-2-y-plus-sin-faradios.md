@@ -1,6 +1,6 @@
 # 0167. Temporada 2 del pase, «La feria del buen ojo», y pista Plus sin faradios
 
-- **Estado:** implementada, sin publicar
+- **Estado:** aprobada por Luis e implementada, sin publicar
 - **Fecha:** 2026-12-30
 - **Quién:** decide Luis; lo hace Claude Code
 - **Cambia:** los premios de Plus de la [0133](0133-pase-de-batalla-de-misiones.md) y la [0163](0163-premios-de-plus-a-la-vista.md)
@@ -13,6 +13,7 @@ La temporada 1 acaba el 31 de enero de 2027 y no había otra preparada: sin temp
 
 - **Fechas:** del lunes 1 de febrero al domingo 28 de marzo de 2027 (56 días), haya aplicación o no. Empieza sola.
 - **Plus no da faradios en ninguna temporada:** ni en niveles, ni en misiones, ni en hitos. Da piezas, gestos, colores de pelo y puntos de pase. La pieza repetida sigue devolviendo el 20 %. La pista gratis sí puede dar faradios. Quien ya recogió un premio anterior lo sigue viendo como era (`was`).
+- **Lo ganado en la pista Plus no se recicla ni se funde:** niveles e hitos, en cualquier temporada, desde que se publique. El servidor lo guarda con la pieza (`items.source` = `pase-plus`, sin migración) y la Fundición la enseña apagada: «Ganada con Plus: es para siempre». Lo que ya se tenía antes y lo de la pista gratis se recicla como siempre.
 - **Cada temporada lleva lo suyo:** puntos por nivel (`step`), hitos (`chains`) y premios (`rewards`) en `lib/pase.mjs`. La 2 pide 85 puntos por nivel; la 1 sigue en 120.
 - **Seis piezas nuevas que no vuelven:** los trajes de pregonero y pregonera, el tarro de caramelos, el globo y las gafas doble diana y doble noria. Ni tienda, ni cofres, ni mercado de la casa. Se dice «Solo en esta temporada», una vez y sin cuentas atrás, porque juegan menores.
 - **Lo ganado no caduca:** acabada una temporada, haya otra o no, se recogen los premios de los niveles alcanzados y de los hitos cumplidos a tiempo, en todas las temporadas. Un aviso arriba del pase lo recoge todo. Desde el día siguiente no suma puntos ni cumple hitos: un hito cumplido y recogido tarde da sus faradios, su cofre o su pieza, pero no sus puntos. Lo de Plus sigue pidiendo tener Plus al recogerlo. Quien no jugó no ve el aviso.

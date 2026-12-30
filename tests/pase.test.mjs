@@ -398,6 +398,30 @@ try{
     if(running)assert.equal(data.pass.pp,0,'La temporada en marcha no recibe nada');
     assert.equal((await progress('pase-recoger',player,{all:true,season:'anteriores'})).status,409);
   }
+  // Lo ganado en la pista Plus, en niveles o en hitos, no se recicla ni se funde, también si se recoge con la temporada acabada. Lo de la
+  // pista gratis y lo que ya era suyo, igual que siempre.
+  for(const ended of [false,true]){
+    clock=at('2027-01-31');const player=await newcomer(30),hash=hashOf(player),champion=CHAINS.find(one=>one.id==='campeon');
+    const [mine,given]=plusLevel(7).keys,twice=plusLevel(10),free=rewardOf(season,10,'free');await store.community.addItems(hash,[mine,...twice.keys],'tienda');
+    let row=await store.community.stats(hash);row.stats.pass.c.wins=champion.goals[4];row.stats.pass.chains.campeon=4;assert.ok(await store.community.saveStats(hash,row.xp,row.stats,row.version));
+    if(ended){clock=at('2027-02-01');await progress('pase-recoger',player,{all:true,season:'anteriores'})}else{await progress('pase-recoger',player,{all:true});await progress('pase-hito',player,{id:'campeon'})}
+    const source=Object.fromEntries((await store.community.items(hash)).map(one=>[one.item,one.source]));
+    for(const reward of [...season.rewards.map(row=>row[1]),champion.last])for(const key of reward.keys)assert.equal(source[key],[mine,...twice.keys].includes(key)?'tienda':'pase-plus',key);
+    for(const key of free.keys)assert.equal(source[key],'pase');
+    const money=await coinsOf(player),count=(await itemsOf(player)).length,won=Object.keys(source).filter(key=>source[key]==='pase-plus');
+    for(const key of won){r=await progress('reciclar',player,{items:[key]});assert.ok(r.status>=400);if(PIECES.has(key))assert.equal(r.data.code,'premio')}
+    assert.equal((await progress('reciclar',player,{items:[mine,given]})).data.code,'premio','Una sola en el lote lo para entero');
+    // Fundir: cinco de la misma rareza con una de Plus entre ellas.
+    const rarity=PIECES.get(champion.last.keys[0]).rarity,four=[...PIECES].filter(([key,piece])=>piece.rarity===rarity&&!source[key]).slice(0,4).map(([key])=>key);await store.community.addItems(hash,four,'tienda');
+    if(rarity!=='legendaria'){r=await progress('fundir',player,{items:[...four,champion.last.keys[0]]});assert.equal(r.data.code,'premio')}
+    else{const other=won.find(key=>PIECES.has(key)&&PIECES.get(key).rarity==='comun'),commons=[...PIECES].filter(([key,piece])=>piece.rarity==='comun'&&!source[key]).slice(0,4).map(([key])=>key);await store.community.addItems(hash,commons,'tienda');r=await progress('fundir',player,{items:[...commons,other]});assert.equal(r.data.code,'premio');await store.community.removeItems(hash,commons)}
+    await store.community.removeItems(hash,four);
+    // Ni el mercado ni los intercambios admiten piezas del armario: solo ediciones numeradas.
+    for(const [action,extra] of [['vender',{edition:given,serial:1,buyNow:100}],['vender-ya',{edition:given,serial:1}]])assert.ok((await progress(action,player,extra)).status>=400,action);
+    assert.equal(await coinsOf(player),money);assert.equal((await itemsOf(player)).length,count,'No se pierde ninguna');
+    // La suya de antes y la de la pista gratis se reciclan, por el 20 %.
+    for(const key of [mine,twice.keys[0],free.keys[0]]){const before=await coinsOf(player);r=await progress('reciclar',player,{items:[key]});assert.equal(r.status,200,key);assert.equal(await coinsOf(player),before+recycleValue(PIECES.get(key).price))}
+  }
   // Las dos acabadas se recogen de una vez. Con track 'free' (la app de iPhone), solo lo gratis: lo de Plus sigue esperando.
   {
     clock=at('2027-01-31');const player=await newcomer(5);clock=at('2027-03-28');await progress('pase',player);await play(player,'2026-12-01',1,1);await setPoints(player,stepOf(second)*4);
