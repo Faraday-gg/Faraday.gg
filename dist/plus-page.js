@@ -69,16 +69,15 @@
   // antes lo que recibe (decisión 0163).
   function passBlock(){
     const track=window.Pase?.plusTrack?.();if(!track)return '';
-    const waiting=track.account&&(track.waiting.coins||track.waiting.items.length),part=waiting?track.waiting:track.total;
-    const chips=[part.items.length?[int(part.items.length),part.items.length===1?'pieza':'piezas']:null,
-      part.coins?[int(part.coins),'faradios']:null].filter(Boolean);
+    const waiting=track.account&&track.waiting.items.length,part=waiting?track.waiting:track.total;
+    const chips=[part.items.length?[int(part.items.length),part.items.length===1?'pieza':'piezas']:null].filter(Boolean);
     if(!chips.length)return '';
     return `<section class="plus-page-pass${waiting?' is-waiting':''}" aria-label="Pista Plus del pase">
       <p class="plus-page-kicker">${waiting?'Ya te esperan en la pista Plus':`Pista Plus · ${esc(track.season)}`}</p>
       <ul class="plus-page-chips">${chips.map(([n,what])=>`<li><b>${esc(n)}</b> ${esc(what)}</li>`).join('')}</ul>
       <p>${waiting?'Los has ganado jugando. Se recogen en cuanto actives Plus.':'Lo que alcances jugando se recoge al activar Plus.'}</p>
       <p class="plus-page-kicker">Todas las piezas de la temporada</p>
-      <ul class="plus-page-pieces" aria-label="Piezas de la pista Plus">${[...track.total.items,...track.hitos].map(one=>`<li><span class="plus-page-piece-art" aria-hidden="true">${one.art}</span><b>${esc(one.name)}</b><small>${one.level?`Nivel ${one.level}`:`Hito ${esc(one.from)}`}</small><small>o +${int(one.repeat)} ≈</small></li>`).join('')}</ul>
+      <ul class="plus-page-pieces" aria-label="Piezas de la pista Plus">${[...track.total.items,...track.hitos].map(one=>`<li><span class="plus-page-piece-art" aria-hidden="true">${one.art}</span><b>${esc(one.name)}</b><small>${one.type?`${esc(one.type)} · `:''}${one.level?`Nivel ${one.level}`:`Hito ${esc(one.from)}`}</small><small>o +${int(one.repeat)} ≈</small></li>`).join('')}</ul>
       <p>Son piezas para tu avatar y se quedan contigo. Si ya tienes una, recibes en su lugar los faradios (≈) que pone debajo.</p></section>`;
   }
 

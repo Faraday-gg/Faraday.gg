@@ -167,10 +167,10 @@ const PANTALLAS='dist/app-ios-pantallas.js';
   const hito=(id,track)=>({id,track,name:id,step:0,steps:5,goal:5,progress:5,done:true,locked:false,complete:false,text:'Juega 5 retos',reward:{coins:10,pp:20}});
   const premio=(state,amount)=>({kind:'coins',amount,state});
   const vista={season:{id:'t1',n:1,name:'Pioneros',days:33},account:true,plus:true,level:2,levels:2,into:0,step:120,earn:{day:30,daySet:10,week:90,weekSet:30},waiting:0,todo:3,ready:3,previous:null,
-    missions:[{id:'m1',scope:'day',text:'Misión extra',goal:1,progress:1,done:true,claimed:false,locked:false,coins:20,pp:30}],chains:[hito('constante','free'),hito('leyenda','plus')],
+    missions:[{id:'m1',scope:'day',text:'Misión extra',goal:1,progress:1,done:true,claimed:false,locked:false,pp:30}],chains:[hito('constante','free'),{...hito('leyenda','plus'),reward:{pp:30}},{...hito('leyenda-dos','plus'),done:false,reward:{pp:30}}],
     track:[{level:1,free:premio('ready',20),plus:premio('ready',50)},{level:2,free:null,plus:premio('ready',80)}]};
-  const pase=async app=>{
-    const p=pagina({app,Progress:{cloud:async()=>structuredClone(vista),redraw(){},look:()=>({body:'hombre'}),planOffer:()=>({})}}).carga('dist/pase.js');p.porId['profile-main']={contains:()=>true};
+  const pase=async(app,offer={},cambios={})=>{
+    const p=pagina({app,Progress:{cloud:async()=>({...structuredClone(vista),...cambios}),redraw(){},look:()=>({body:'hombre'}),planOffer:()=>offer}}).carga('dist/pase.js');p.porId['profile-main']={contains:()=>true};
     await p.ctx.Pase.load(true);
     // Las tres vistas del pase, como si se tocaran sus pestañas.
     const ver=paseSub=>{p.documento.emite('click',{target:{closest:()=>({dataset:{paseSub}})}});return p.ctx.Pase.body()};
@@ -179,9 +179,17 @@ const PANTALLAS='dist/app-ios-pantallas.js';
   const movil=await pase(APP),web=await pase(null);
   assert.equal(movil.todo(),2,'Un hito y un premio: lo de Plus no se cuenta');assert.equal(web.todo(),6);
   assert.equal(movil.plusMissions(),'');assert.match(web.plusMissions(),/Misiones Plus/);
+  // Plus da puntos, no faradios: ni «+0 ≈» ni huecos raros en sus misiones y sus hitos.
+  assert.match(web.plusMissions(),/Recoger \+30 PP/);assert.doesNotMatch(web.plusMissions(),/≈|faradios|NaN|undefined/);
+  assert.match(web.hitos,/mission-prize">\+30&nbsp;PP</);assert.doesNotMatch(web.hitos,/≈|NaN|undefined/);
   assert.doesNotMatch(movil.header()+movil.tabs()+movil.hitos+movil.premios,/Plus|suscripción|leyenda|undefined/);assert.match(web.header(),/Pase Plus activo/);
   assert.match(movil.header(),/Recoger 1 premio del pase/);assert.match(movil.hitos,/constante/);assert.match(movil.premios,/Nivel 1, gratis: 20 faradios\. Listo para recoger/);
   assert.match(web.hitos,/leyenda/);assert.match(web.premios,/Nivel 2, Plus: 80 faradios/);assert.match(web.premios,/👑 Plus/);
+  // Sin Plus y con la venta cerrada: ni precio (aunque se sepa) ni botón de compra. Con la venta abierta, los dos. En las dos temporadas.
+  for(const season of [vista.season,{id:'t2',n:2,name:'La feria del buen ojo',days:33}]){
+    const cerrada=(await pase(null,{enabled:false,price:'1,99 €/mes'},{plus:false,season})).header(),abierta=(await pase(null,{enabled:true,price:'1,99 €/mes'},{plus:false,season})).header();
+    assert.match(cerrada,/estará disponible muy pronto/);assert.doesNotMatch(cerrada,/€|data-subscribe|Desbloquear/);assert.match(abierta,/data-subscribe.*1,99 €/s);
+  }
   const sinRed=pagina({app:{...APP,conectada:false}}).carga('dist/pase.js').ctx.Pase;assert.match(sinRed.header(),/Sin conexión\. Tu pase vuelve/);
 }
 

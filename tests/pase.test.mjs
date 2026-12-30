@@ -5,47 +5,49 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import vm from 'node:vm';
 import {randomUUID,createHash} from 'node:crypto';
 import {createApi} from '../lib/api.mjs';
 import {fileStore} from '../lib/stores.mjs';
 import {memoryDuels} from '../lib/duelos.mjs';
 import {roll,addAnswer,addDay,addDuel,dailyIds} from '../lib/misiones.mjs';
-import {PASS,PP,PLUS_MISSIONS,CHAINS,CHAIN_REWARDS,SEASONS,seasonAt,stepOf,chainsOf,passLevel,rewardOf,plusDailyIds,plusWeeklyIds,passBox,passBump,passGain,
+import {PASS,PP,PLUS_MISSIONS,CHAINS,CHAIN_REWARDS,SEASONS,seasonAt,stepOf,chainsOf,passLevel,rewardOf,stepReward,plusDailyIds,plusWeeklyIds,passBox,passBump,passGain,
   claimPlusMission,claimChain,claimable,claimables,passClaim,passView,settle} from '../lib/pase.mjs';
 import {Chests} from '../lib/cofres.mjs';
 import {PIECES,PASS_PIECES,giftOf,NOT_DRAWN,EDITIONS,recycleValue} from '../lib/catalogo.mjs';
 import {getDay} from '../content-engine.mjs';
 
-// 1. La temporada y su tabla de premios.
+// 1. La temporada y su tabla de premios. Una pieza va en pareja, una por cuerpo; los gestos, los colores de pelo y las skins valen para los dos.
+const bodies=reward=>/^(emote|costume|hairColor):/.test(reward.id)?[null]:['hombre','mujer'];
 const [season,second]=SEASONS;
 assert.equal(season.rewards.length,PASS.levels);
-assert.equal(seasonAt('2026-11-30'),null);assert.equal(seasonAt('2026-12-01').id,'t1');assert.equal(seasonAt('2027-01-31').id,'t1');assert.equal(seasonAt('2027-02-01'),null);
+assert.equal(seasonAt('2026-11-30'),null);assert.equal(seasonAt('2026-12-01').id,'t1');assert.equal(seasonAt('2027-01-31').id,'t1');
 assert.deepEqual([0,119,120,239,120*29,120*29+5000].map(passLevel),[1,1,2,2,30,30]);
 {
   const totals={free:{coins:0,chests:0,items:0},plus:{coins:0,chests:0,items:0}};
   for(const [index,row] of season.rewards.entries())for(const [slot,track] of ['free','plus'].entries()){
     const reward=row[slot];if(!reward)continue;
     assert.equal(rewardOf(season,index+1,track),reward);
-    if(reward.kind==='coins'){assert.ok(Number.isInteger(reward.amount)&&reward.amount>0);totals[track].coins+=reward.amount}
+    if(reward.kind==='coins'){assert.equal(track,'free','Plus no da faradios');assert.ok(Number.isInteger(reward.amount)&&reward.amount>0);totals[track].coins+=reward.amount}
     else if(reward.kind==='chest'){assert.ok(Chests&&Object.hasOwn(Chests.CHESTS,reward.type),'Cofre desconocido: '+reward.type);totals[track].chests++}
     else if(reward.kind==='item'){
-      assert.equal(reward.keys.length,2,'Una pieza para cada cuerpo');
       for(const key of reward.keys)assert.ok(PIECES.has(key),'La pieza no está en el catálogo: '+key);
-      assert.deepEqual(reward.keys.map(key=>PIECES.get(key).body).sort(),['hombre','mujer']);totals[track].items++;
+      assert.deepEqual(reward.keys.map(key=>PIECES.get(key).body),bodies(reward));totals[track].items++;
     }else assert.fail('Premio desconocido '+reward.kind);
   }
   // La pista prémium da más que la gratuita, pero la gratuita da de verdad.
   assert.ok(totals.free.coins>=400&&totals.free.chests>=6&&totals.free.items>=2,JSON.stringify(totals));
-  assert.ok(totals.plus.coins>totals.free.coins&&totals.plus.chests===0&&totals.plus.items>totals.free.items,JSON.stringify(totals));
-  // Quien paga ve lo que recibe (decisión 0163): en la pista Plus, ni un cofre; piezas de la tienda, sin repetir.
-  assert.deepEqual([totals.plus.coins,totals.plus.items],[1510,14],'Los totales de las decisiones 0133 y 0163');
+  assert.ok(totals.plus.coins===0&&totals.plus.chests===0&&totals.plus.items>totals.free.items,JSON.stringify(totals));
+  // Quien paga ve lo que recibe (decisión 0163): en la pista Plus, una pieza de la tienda en cada nivel, sin repetir.
+  assert.equal(totals.plus.items,30);
+  // Los 16 niveles que daban faradios lo recuerdan (was), con lo que daban.
+  assert.deepEqual(season.rewards.flatMap(([,plus],index)=>typeof plus.was==='number'?[[index+1,plus.was]]:[]),[[1,50],[2,40],[4,60],[5,80],[8,70],[9,80],[11,90],[12,70],[16,100],[17,80],[19,100],[21,120],[23,100],[25,150],[27,120],[28,200]]);
   const pieces=[...season.rewards.flat(),...CHAINS.map(chain=>chain.last)].filter(reward=>reward?.kind==='item'),keys=pieces.flatMap(reward=>reward.keys);
   assert.equal(new Set(keys).size,keys.length,'Ninguna pieza se repite en el pase');
   const collection=new Set([...EDITIONS.values()].flatMap(edition=>edition.keys));
   for(const reward of pieces){
     assert.ok(reward.keys.every(key=>PIECES.has(key)&&!NOT_DRAWN.has(key)&&!collection.has(key)),'Pieza que no se puede dar: '+reward.id);
-    assert.deepEqual(reward.keys.map(key=>PIECES.get(key).body).sort(),['hombre','mujer']);
-    assert.equal(PIECES.get(reward.keys[0]).price,PIECES.get(reward.keys[1]).price);assert.equal(reward.repeat,recycleValue(PIECES.get(reward.id).price));assert.ok(reward.repeat>0);
+    assert.deepEqual(reward.keys.map(key=>PIECES.get(key).body),bodies(reward));assert.equal(new Set(reward.keys.map(key=>PIECES.get(key).price)).size,1);assert.equal(reward.repeat,recycleValue(PIECES.get(reward.id).price));assert.ok(reward.repeat>0);
   }
   const plusPieces=season.rewards.map(row=>row[1]).filter(reward=>reward.kind==='item');
   assert.ok(plusPieces.slice(0,-1).every(reward=>PIECES.get(reward.id).price<PIECES.get(plusPieces.at(-1).id).price),'La del nivel 30 es la mejor');
@@ -58,13 +60,13 @@ assert.deepEqual([0,119,120,239,120*29,120*29+5000].map(passLevel),[1,1,2,2,30,3
 }
 // La temporada 2: ocho semanas justas, de lunes a domingo, con su tabla y sus hitos.
 {
-  assert.deepEqual([second.id,second.n,second.name,second.from,second.to],['t2',2,'La feria del buen ojo','2027-02-15','2027-04-11']);
+  assert.deepEqual([second.id,second.n,second.name,second.from,second.to],['t2',2,'La feria del buen ojo','2027-02-01','2027-03-28']);
   assert.equal((Date.parse(second.to)-Date.parse(second.from))/86400000+1,56);assert.equal(new Date(second.from).getUTCDay(),1);
-  for(const day of ['2027-02-01','2027-02-14','2027-04-12'])assert.equal(seasonAt(day),null,'Sin temporada el '+day);
-  assert.equal(seasonAt(second.from).id,'t2');assert.equal(seasonAt(second.to).id,'t2');
+  // Cambio seguido, sin hueco: el 31-1 es la 1 y el 1-2 la 2. El 29-3 ya no hay ninguna.
+  assert.deepEqual(['2027-01-31','2027-02-01','2027-03-28','2027-03-29'].map(day=>seasonAt(day)?.id??null),['t1','t2','t2',null]);
   assert.equal(second.rewards.length,PASS.levels);
   const sum=track=>second.rewards.map(row=>row[track]).reduce((all,one)=>({coins:all.coins+(one.amount||0),chests:all.chests+(one.kind==='chest'),items:all.items+(one.kind==='item'),worth:all.worth+(one.kind==='item'?giftOf(one.id).price:0)}),{coins:0,chests:0,items:0,worth:0});
-  assert.deepEqual(sum(0),{coins:590,chests:9,items:4,worth:60+150+700+550});assert.deepEqual(sum(1),{coins:1510,chests:0,items:14,worth:10480});
+  assert.deepEqual(sum(0),{coins:590,chests:9,items:4,worth:60+150+700+550});assert.deepEqual(sum(1),{coins:0,chests:0,items:30,worth:12770});
   assert.ok(second.rewards.every(row=>row.length===2&&row.every(Boolean)),'Todos los niveles dan algo en las dos pistas');
   for(const [free] of second.rewards)if(free.kind==='chest')assert.ok(Object.hasOwn(Chests.CHESTS,free.type));
   // Cada pieza existe, no se repite en el pase, y las de una misma casilla valen lo mismo: una por cuerpo o una para los dos.
@@ -72,7 +74,7 @@ assert.deepEqual([0,119,120,239,120*29,120*29+5000].map(passLevel),[1,1,2,2,30,3
   assert.equal(new Set(keys).size,keys.length,'Ninguna pieza se repite');
   for(const reward of pieces){
     for(const key of reward.keys)assert.ok(giftOf(key)&&!NOT_DRAWN.has(key)&&!collection.has(key),'Pieza que no se puede dar: '+key);
-    const shared=/^(emote|costume):/.test(reward.id);assert.deepEqual(reward.keys.map(key=>giftOf(key).body),shared?[null]:['hombre','mujer']);
+    assert.deepEqual(reward.keys.map(key=>giftOf(key).body),bodies(reward));
     assert.equal(new Set(reward.keys.map(key=>giftOf(key).price)).size,1,'Misma casilla, mismo valor: '+reward.id);assert.equal(reward.repeat,recycleValue(giftOf(reward.id).price));assert.ok(reward.repeat>0);
   }
   // No repite ninguna de la temporada 1, y las seis nuevas están todas.
@@ -81,13 +83,31 @@ assert.deepEqual([0,119,120,239,120*29,120*29+5000].map(passLevel),[1,1,2,2,30,3
   const plus=second.rewards.map(row=>row[1]).filter(one=>one.kind==='item').map(one=>giftOf(one.id).price);assert.ok(plus.slice(0,-1).every(price=>price<plus.at(-1)),'La del nivel 30 es la mejor');
   assert.ok(chainsOf(second).filter(chain=>['duels','wins'].includes(chain.count)).every(chain=>/Faraday-bot/.test(chain.text(2))),'Los de duelos dicen que el bot vale');
 }
+// Nada de Plus da faradios ni cofres, en ninguna temporada: ni los niveles, ni las misiones, ni los hitos. En su lugar, puntos y piezas.
+for(const one of SEASONS){
+  assert.ok(one.rewards.every(row=>row[1].kind==='item'),one.id);
+  for(const chain of chainsOf(one))for(const index of chain.goals.keys()){const step=stepReward(chain,index),plus=chain.track==='plus';assert.ok(step.pp>0);assert.equal(!('coins' in step)&&!('chest' in step),plus,chain.id+' '+index);assert.equal(step.kind,plus&&index===4?'item':undefined)}
+  const view=passView({},{today:one.from,plus:true});assert.ok(view.missions.length===4&&view.track.every(row=>row.plus.kind==='item'));
+}
+for(const [id,mission] of Object.entries(PLUS_MISSIONS))assert.ok(mission.pp>0&&!('coins' in mission)&&!('chest' in mission),id);
+// Un premio no puede ser algo que la cuenta ya tenga de serie: ni gratis, ni que lo fuera (freeUntil), ni del aspecto de salida. Y la
+// pista Plus de una temporada no repite nada de la otra.
+{
+  const page={};page.window=page;vm.runInNewContext(fs.readFileSync(new URL('../dist/avatar.js',import.meta.url),'utf8'),page);const {Avatar}=page;
+  const start=new Set(['hombre','mujer'].flatMap(body=>Object.entries(Avatar.defaults(body)).map(([slot,id])=>slot+':'+id))),plus=[];
+  for(const one of SEASONS){
+    const last=chainsOf(one).map(chain=>chain.last);plus.push([...one.rewards.map(row=>row[1]),...last].flatMap(reward=>reward?.keys||[]));
+    for(const key of [...one.rewards.flat(),...last].flatMap(reward=>reward?.keys||[])){const entry=Avatar.find(...key.split(':'));assert.ok((entry.price||entry.worth)>0&&!entry.freeUntil&&!start.has(key),one.id+': se puede tener ya sin que conste, '+key)}
+  }
+  assert.equal(new Set(plus.flat()).size,plus.flat().length,'La pista Plus de una temporada repite piezas de otra');
+}
 // Los hitos tienen cinco pasos crecientes y una recompensa por paso; los de Plus dan más.
 for(const chain of SEASONS.flatMap(chainsOf)){
   assert.equal(chain.goals.length,5);assert.deepEqual(chain.goals,[...chain.goals].sort((a,b)=>a-b));assert.equal(new Set(chain.goals).size,5);
   assert.match(chain.text(chain.goals[0]),/\d/);
 }
 for(const chain of SEASONS.flatMap(chainsOf))assert.equal(chain.last?.kind,chain.track==='plus'?'item':undefined,'Cada hito Plus acaba en una pieza');
-for(const track of ['free','plus'])for(const [index,step] of CHAIN_REWARDS[track].entries()){assert.ok(step.pp>0&&(step.coins>0||step.chest||(track==='plus'&&index===4)));if(track==='plus')assert.ok(!step.chest,'Ni un cofre en Plus');if(step.chest)assert.ok(Object.hasOwn(Chests.CHESTS,step.chest))}
+for(const track of ['free','plus'])for(const [index,step] of CHAIN_REWARDS[track].entries()){assert.ok(step.pp>0&&(step.coins>0||step.chest||track==='plus'));if(track==='plus')assert.ok(!step.chest,'Ni un cofre en Plus');if(step.chest)assert.ok(Object.hasOwn(Chests.CHESTS,step.chest))}
 assert.ok(CHAIN_REWARDS.plus.every((step,index)=>step.pp>CHAIN_REWARDS.free[index].pp));
 // Las misiones Plus usan contadores que existen en lib/misiones.mjs.
 {
@@ -105,7 +125,7 @@ assert.ok(CHAIN_REWARDS.plus.every((step,index)=>step.pp>CHAIN_REWARDS.free[inde
   roll(s,'2026-12-02');assert.deepEqual(s.pass.d.c,{});assert.equal(s.pass.w.c.answers,3);assert.equal(s.pass.c.answers,3);
   roll(s,'2026-12-07');assert.deepEqual(s.pass.w.c,{});assert.equal(s.pass.c.answers,3);
   // Fuera de temporada no se cuenta nada y no se pierde lo que había.
-  assert.equal(passBox(s,'2027-02-01'),null);assert.equal(s.pass.c.answers,3);assert.equal(passGain(s,50,'2027-02-01'),0);assert.equal(s.pass.pp,0);
+  assert.equal(passBox(s,'2027-03-29'),null);assert.equal(s.pass.c.answers,3);assert.equal(passGain(s,50,'2027-03-29'),0);assert.equal(s.pass.pp,0);
   assert.equal(passGain(s,50,'2026-12-07'),50);assert.equal(s.pass.pp,50);assert.equal(passGain(s,0,'2026-12-07'),0);
 
   // Misiones Plus: salen de la fecha, son dos al día y dos a la semana, y solo se recogen con Plus.
@@ -118,7 +138,7 @@ assert.ok(CHAIN_REWARDS.plus.every((step,index)=>step.pp>CHAIN_REWARDS.free[inde
   passBump(t,need.count,need.goal);
   assert.equal(claimPlusMission(t,first,{today:day,plus:false}),null,'Sin Plus no se recoge');
   const got=claimPlusMission(t,first,{today:day,plus:true});
-  assert.deepEqual(got,{pp:need.pp,coins:need.coins,ref:day+':'+first});assert.equal(t.pass.pp,need.pp);
+  assert.deepEqual(got,{pp:need.pp,ref:day+':'+first});assert.equal(t.pass.pp,need.pp);
   assert.equal(claimPlusMission(t,first,{today:day,plus:true}),null,'Una vez');
   assert.equal(claimPlusMission(t,'p-no-existe',{today:day,plus:true}),null);assert.equal(claimPlusMission(t,'reto-hoy',{today:day,plus:true}),null);
   const [week]=weekly;passBump(t,PLUS_MISSIONS[week].count,PLUS_MISSIONS[week].goal);
@@ -167,6 +187,9 @@ assert.ok(CHAIN_REWARDS.plus.every((step,index)=>step.pp>CHAIN_REWARDS.free[inde
   const s=roll(null,'2026-12-01');s.pass.pp=PASS.step*4;s.pass.plus=[3];
   const old=passView(s,{today:'2026-12-01',plus:true}).track;
   assert.deepEqual(old[2].plus,{kind:'chest',type:'iman',state:'claimed'});assert.equal(old[6].plus.kind,'item');assert.ok(!('was' in old[6].plus));
+  // Lo mismo con los faradios que daba el nivel 1: se ven como faradios, no como pieza, y no se vuelve a recoger.
+  s.pass.plus=[1];const paid=passView(s,{today:'2026-12-01',plus:true}).track;assert.deepEqual(paid[0].plus,{kind:'coins',amount:50,state:'claimed'});assert.equal(passClaim(s.pass,1,'plus',{plus:true}),null);
+  assert.deepEqual([paid[1].plus.kind,paid[1].plus.state,'was' in paid[1].plus],['item','ready',false]);s.pass.plus=[3];
   // Lo decidido la primera vez manda, aunque la pieza ya esté en el armario; y sobrevive a guardar y leer.
   const reward={...rewardOf(season,7,'plus'),ref:'t1:plus:7'},[his,hers]=reward.keys;
   assert.equal(settle(s.pass,reward,new Set([his])).repeated,undefined,'Con una de las dos, llega la que falta');
@@ -180,15 +203,18 @@ assert.ok(CHAIN_REWARDS.plus.every((step,index)=>step.pp>CHAIN_REWARDS.free[inde
   try{
     assert.deepEqual([passLevel(480),passLevel(480,season),passLevel(480,second)],[5,5,5]);assert.deepEqual([passLevel(500,season),passLevel(500,second)],[5,6]);
     const s=roll(null,'2027-01-30');s.pass.pp=500;passBump(s,'near125',3);assert.equal(claimChain(s,'francotirador',{today:'2027-01-30',plus:false}).step,1);const pp=s.pass.pp;
-    roll(s,'2027-02-10');assert.equal(s.pass.s,'t1','En el hueco se queda como estaba');assert.equal(passGain(s,50,'2027-02-10'),0);assert.deepEqual(passView(s,{today:'2027-02-10'}),{season:null});
-    roll(s,'2027-02-15');
+    // El 31 de enero sigue en la 1; al día siguiente ya es la 2, sin hueco.
+    roll(s,'2027-01-31');assert.equal(s.pass.s,'t1');assert.equal(passView(s,{today:'2027-01-31'}).season.days,0);
+    roll(s,'2027-02-01');
     assert.deepEqual([s.pass.s,s.pass.pp,Object.keys(s.pass.chains)],['t2',0,second.chains.map(chain=>chain.id)]);
     assert.deepEqual([s.passOld.s,s.passOld.pp,s.passOld.chains.francotirador],['t1',pp,1],'El anterior conserva sus hitos');
-    let view=passView(s,{today:'2027-02-15'});assert.equal(view.previous.pending,4,'Con 120 por nivel sigue en el 5: niveles 1, 2, 3 y 5');assert.equal(passView(s,{today:'2027-02-15',plus:true}).previous.pending,9);
+    let view=passView(s,{today:'2027-02-01'});assert.equal(view.previous.pending,4,'Con 120 por nivel sigue en el 5: niveles 1, 2, 3 y 5');assert.equal(passView(s,{today:'2027-02-01',plus:true}).previous.pending,9);
     assert.equal(claimable(s.passOld,6,'plus',true),false,'Con los 100 de la 2 parecería alcanzado');
-    assert.equal(claimChain(s,'francotirador',{today:'2027-02-15',plus:true}),null,'Los hitos de la 1 ya no se recogen');
-    s.pass.pp=250;view=passView(s,{today:'2027-02-15'});assert.deepEqual([view.step,view.level,view.into,view.chains.length],[100,3,50,7]);
-    passBump(s,'answers',15);assert.equal(claimChain(s,'buen-ojo',{today:'2027-02-15',plus:false}).ref,'t2:buen-ojo:1');
+    assert.equal(claimChain(s,'francotirador',{today:'2027-02-01',plus:true}),null,'Los hitos de la 1 ya no se recogen');
+    s.pass.pp=250;view=passView(s,{today:'2027-02-01'});assert.deepEqual([view.step,view.level,view.into,view.chains.length],[100,3,50,7]);
+    passBump(s,'answers',15);assert.equal(claimChain(s,'buen-ojo',{today:'2027-02-01',plus:false}).ref,'t2:buen-ojo:1');
+    // Al acabar la 2 se queda como estaba y no suma.
+    roll(s,'2027-03-29');assert.equal(s.pass.s,'t2');assert.equal(passGain(s,50,'2027-03-29'),0);assert.deepEqual(passView(s,{today:'2027-03-29'}),{season:null});
   }finally{second.step=step}
 }
 
@@ -275,7 +301,7 @@ try{
   r=await progress('pase-recoger',ana,{all:true});assert.equal(r.status,200);
   const total={free:0,plus:0};for(const one of r.data.rewards)if(one.kind==='coins')total[one.track]+=one.amount;
   assert.equal(r.data.rewards.length,season.rewards.flat().filter(Boolean).length,'Los 30 niveles de las dos pistas');
-  assert.ok(total.plus>total.free);assert.equal(await coinsOf(ana),startCoins+total.free+total.plus);
+  assert.ok(total.plus===0&&total.free>0);assert.equal(await coinsOf(ana),startCoins+total.free+total.plus);
   const have=await owned();
   for(const reward of season.rewards.flat().filter(one=>one?.kind==='item'))for(const key of reward.keys)assert.ok(have.has(key),'Falta la pieza '+key);
   assert.equal((await progress('pase',ana)).data.ready,0);
@@ -298,6 +324,19 @@ try{
     // Con una sola de las dos llega la que falta, sin faradios.
     const half=plusLevel(7);await store.community.addItems(hashOf(eva),[half.keys[0]],'compra');
     r=await progress('pase-recoger',eva,{level:7,track:'plus'});assert.equal(r.data.rewards[0].repeated,undefined);assert.equal(await coinsOf(eva),from+reward.repeat);assert.ok((await itemsOf(eva)).includes(half.keys[1]));
+  }
+  {
+    // Quien recogió los faradios de un nivel Plus cuando los daba se queda con ellos y no recibe la pieza; los demás niveles, sí. Y las
+    // misiones y los hitos de la 1 tampoco apuntan nada en el libro.
+    const old=await newcomer(5),hash=hashOf(old);await store.community.move(hash,50,'pase','t1:plus:1','2026-12-01');
+    let row=await store.community.stats(hash);row.stats.pass.plus=[1];assert.ok(await store.community.saveStats(hash,row.xp,row.stats,row.version));
+    const from=await coinsOf(old);assert.equal((await progress('pase-recoger',old,{level:1,track:'plus'})).status,409);
+    r=await progress('pase-recoger',old,{all:true});assert.ok(!r.data.rewards.some(one=>one.track==='plus'&&one.level===1));assert.deepEqual(r.data.pass.track[0].plus,{kind:'coins',amount:50,state:'claimed'});
+    const mine=await itemsOf(old);assert.ok(!mine.includes(plusLevel(1).id)&&mine.includes(plusLevel(2).id));
+    assert.deepEqual(r.data.pass.track[1].plus,{kind:'item',id:plusLevel(2).id,keys:plusLevel(2).keys,repeat:plusLevel(2).repeat,state:'claimed'},'La nueva sí se ve como pieza');
+    assert.equal(await coinsOf(old),from+r.data.rewards.reduce((sum,one)=>sum+(one.track==='free'&&one.amount||0),0));
+    row=await store.community.stats(hash);row.stats.pass.c.wins=1;assert.ok(await store.community.saveStats(hash,row.xp,row.stats,row.version));
+    const moves=(await passMoves(old)).length;r=await progress('pase-hito',old,{id:'campeon'});assert.deepEqual(r.data.reward,{pp:30,step:1});assert.equal((await passMoves(old)).length,moves);
   }
   {
     // El servidor se cae justo después de entregar la pieza: al repetirlo no cuenta como «ya la tenías».
@@ -325,20 +364,35 @@ try{
   }
 
   // Fuera de temporada: se ve que no hay y no se recoge nada. La temporada vuelve a verse al día siguiente.
-  clock=at('2027-02-02');
+  clock=at('2027-03-29');
   assert.equal((await progress('pase',luis)).data.season,null);assert.equal((await progress('pase-recoger',luis,{all:true})).data.code,'sin-temporada');
   clock=at('2027-01-15');assert.equal((await progress('pase',luis)).data.season.id,'t1');assert.equal((await progress('pase',luis)).data.season.days,16);
 
   // La temporada 2 con premios de la 1 por recoger: se recogen con la 2 en marcha, una vez, y cada pase da lo suyo.
   {
-    const late=await newcomer(5);clock=at('2027-02-15');await store.community.setSubscription(hashOf(late),clock+90*86400000,'manual');
+    const late=await newcomer(5);clock=at('2027-02-01');await store.community.setSubscription(hashOf(late),clock+90*86400000,'manual');
     r=await progress('pase',late);assert.deepEqual([r.data.season.id,r.data.level,r.data.previous],['t2',1,{id:'t1',name:'Pioneros de la ciencia',pending:9}]);
     r=await progress('pase-recoger',late,{all:true,season:'t1'});assert.equal(r.status,200);assert.equal(r.data.rewards.length,9);assert.equal(r.data.pass.previous,undefined);
     assert.ok((await itemsOf(late)).includes('outfit:lab-probetas'));assert.equal((await progress('pase-recoger',late,{all:true,season:'t1'})).status,409);
     // Los 30 niveles de la 2: llegan las piezas nuevas y las que valen para los dos cuerpos.
     await setPoints(late,stepOf(second)*29);const from=await coinsOf(late);
-    r=await progress('pase-recoger',late,{all:true});assert.equal(r.data.rewards.length,60);assert.equal(await coinsOf(late),from+590+1510);
+    r=await progress('pase-recoger',late,{all:true});assert.equal(r.data.rewards.length,60);assert.equal(await coinsOf(late),from+590,'De Plus, ni un faradio');
+    assert.ok((await passMoves(late)).every(move=>move.amount>0&&!move.ref.startsWith('t2:plus')));
+    assert.equal((await progress('pase-recoger',late,{all:true})).status,409);assert.equal(await coinsOf(late),from+590);
     const mine=await itemsOf(late);for(const key of second.rewards.flat().flatMap(reward=>reward.keys||[]))assert.ok(mine.includes(key),'Falta '+key);
+    // Un color de pelo del pase se guarda puesto, en los dos cuerpos.
+    for(const body of ['hombre','mujer']){await progress('guardar',late,{state:{v:1,look:{body,hairColor:'oro-liquido'}},delta:0});assert.equal((await progress('leer',late)).data.state.look.hairColor,'oro-liquido')}
+    // Una misión y los cinco pasos de cada hito Plus: solo puntos, una vez, y ningún movimiento en el libro.
+    {
+      const hash=hashOf(late),row=await store.community.stats(hash),pass=row.stats.pass,mission=plusDailyIds('2027-02-01')[0],plusChains=second.chains.filter(chain=>chain.track==='plus');
+      pass.d.c[PLUS_MISSIONS[mission].count]=PLUS_MISSIONS[mission].goal;for(const chain of plusChains)pass.c[chain.count]=chain.goals[4];assert.ok(await store.community.saveStats(hash,row.xp,row.stats,row.version));
+      const before=await coinsOf(late),moves=(await passMoves(late)).length;let pp=(await progress('pase',late)).data.pp;
+      r=await progress('pase-mision',late,{id:mission});assert.deepEqual(r.data.reward,{pp:PLUS_MISSIONS[mission].pp});assert.equal(r.data.pass.pp,pp+=PLUS_MISSIONS[mission].pp);assert.equal(r.data.coins,before);
+      assert.equal((await progress('pase-mision',late,{id:mission})).status,409);
+      for(const chain of plusChains){for(const [index,step] of CHAIN_REWARDS.plus.entries()){r=await progress('pase-hito',late,{id:chain.id});assert.deepEqual(r.data.reward,{pp:step.pp,...(index===4?chain.last:{}),step:index+1});assert.equal(r.data.pass.pp,pp+=step.pp)}
+        assert.equal((await progress('pase-hito',late,{id:chain.id})).status,409);const now=await itemsOf(late);assert.ok(chain.last.keys.every(key=>now.includes(key)));mine.push(...chain.last.keys)}
+      assert.equal(await coinsOf(late),before);assert.equal((await passMoves(late)).length,moves);
+    }
     // Se llevan puestas y se guardan, pero ni se venden, ni se reciclan, ni se funden.
     const look={body:'mujer',outfit:'mj-pregonera',extra:'mj-globo-cesta',glasses:'mj-doble-noria'},saved=await progress('guardar',late,{state:{v:1,look},delta:0});assert.equal(saved.status,200);
     assert.equal((await progress('leer',late)).data.state.look.outfit,'mj-pregonera');
@@ -346,7 +400,7 @@ try{
     assert.ok((await progress('fundir',late,{items:[...PASS_PIECES.keys()].slice(0,5)})).status>=400);assert.equal((await itemsOf(late)).length,mine.length);
     // Una pieza para los dos cuerpos o una nueva que ya se tenía llega en faradios, una sola vez.
     const rich=await newcomer(30);await store.community.setSubscription(hashOf(rich),clock+90*86400000,'manual');
-    for(const level of [5,24,30]){
+    for(const level of [2,5,24,30]){
       const reward=rewardOf(second,level,'plus');await store.community.addItems(hashOf(rich),reward.keys,'prueba');const before=await coinsOf(rich);
       const answers=await Promise.all([1,2].map(()=>progress('pase-recoger',rich,{level,track:'plus'})));assert.equal(answers.filter(one=>one.status===200).length,1);
       assert.equal(answers.find(one=>one.status===200).data.rewards[0].repeated,reward.repeat);assert.equal(await coinsOf(rich),before+reward.repeat);
@@ -356,7 +410,11 @@ try{
     // El último paso de un hito Plus de la 2 da un gesto, que es una sola pieza.
     const hash=hashOf(rich),row=await store.community.stats(hash),last=second.chains.at(-1);row.stats.pass.c.near2=last.goals[4];row.stats.pass.chains[last.id]=4;assert.ok(await store.community.saveStats(hash,row.xp,row.stats,row.version));
     r=await progress('pase-hito',rich,{id:last.id});assert.equal(r.status,200);assert.equal(r.data.reward.id,'emote:fuegos');assert.ok((await itemsOf(rich)).includes('emote:fuegos'));
-    clock=at('2027-04-12');assert.equal((await progress('pase',rich)).data.season,null,'Al acabar la 2 no hay otra');
+    // Al acabar no hay otra. Las piezas se conservan y se siguen llevando, y siguen sin venderse, reciclarse ni fundirse.
+    clock=at('2027-03-29');assert.equal((await progress('pase',rich)).data.season,null,'Al acabar la 2 no hay otra');
+    assert.ok([...PASS_PIECES.keys()].every(key=>mine.includes(key)));assert.equal((await itemsOf(late)).length,mine.length);
+    await progress('guardar',late,{state:{v:1,look},delta:0});assert.equal((await progress('leer',late)).data.state.look.outfit,'mj-pregonera');
+    for(const key of PASS_PIECES.keys()){assert.ok((await progress('comprar',rich,{item:key})).status>=400);assert.equal((await progress('reciclar',late,{items:[key]})).status,400)}
   }
 
   console.log('pase: OK');

@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import {pathToFileURL} from 'node:url';
 import {trendPrize} from '../lib/premios.mjs';
-import {SEASONS,TRACKS,chainsOf,CHAIN_REWARDS} from '../lib/pase.mjs';
+import {SEASONS,TRACKS,chainsOf,stepReward} from '../lib/pase.mjs';
 
 const page={};page.window=page;vm.createContext(page);
 for(const file of ['dist/avatar.js','dist/chests.js'])vm.runInContext(fs.readFileSync(new URL('../'+file,import.meta.url),'utf8'),page,{filename:file});
@@ -219,7 +219,7 @@ export function passValue(season=SEASONS.at(-1)){
   };
   for(const [slot,track] of TRACKS.entries()){
     for(const row of season.rewards)add(track+' · niveles',row[slot]);
-    for(const chain of chainsOf(season).filter(one=>one.track===track)){for(const step of CHAIN_REWARDS[track])add(track+' · hitos',step);add(track+' · hitos',chain.last)}
+    for(const chain of chainsOf(season).filter(one=>one.track===track))for(const index of chain.goals.keys())add(track+' · hitos',stepReward(chain,index));
   }
   return out;
 }
