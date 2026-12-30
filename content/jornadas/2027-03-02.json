@@ -1,0 +1,170 @@
+{
+  "id": "2027-03-02",
+  "name": "Martes",
+  "theme": "Píxeles, mazorcas y canguros",
+  "questions": [
+    {
+      "id": "jornada-2027-03-02-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "tecnologia",
+      "ambito": "mundial",
+      "tag": "La abuela de tu cámara",
+      "title": "¿Cuántas fotos de la primera cámara digital caben en una sola de un teléfono de 12 megapíxeles?",
+      "detail": "La construyó un ingeniero de Kodak en 1975. Hacía fotos cuadradas en blanco y negro y tardaba 23 segundos en grabar cada una en una cinta de casete. Comparamos solo los píxeles.",
+      "unit": "fotos",
+      "answer": 1200,
+      "math": "12 millones de píxeles ÷ (100 × 100) = 1.200.",
+      "referenceExpression": "12000000 ÷ (100 × 100)",
+      "assumptions": "Es la primera cámara digital que se podía llevar encima; antes hubo otros aparatos que captaban imágenes digitales. Contamos 12 megapíxeles como 12 millones de píxeles justos.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "IEEE Spectrum · The First Digital Camera Was the Size of a Toaster",
+          "url": "https://spectrum.ieee.org/first-digital-camera-history",
+          "fact": "El sensor daba una imagen cuadrada de 100 por 100 píxeles. Tardaba 23 segundos en grabarla en la cinta. La primera foto es de diciembre de 1975."
+        },
+        {
+          "title": "PetaPixel · How Steve Sasson Invented the Digital Camera",
+          "url": "https://petapixel.com/how-steve-sasson-invented-the-digital-camera/",
+          "fact": "Su inventor confirma que las primeras imágenes tenían 10.000 píxeles: 100 líneas de 100 píxeles."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un sello en un mural",
+        "steps": [
+          "Un megapíxel es un millón de píxeles, así que tu foto tiene 12 millones.",
+          "La cámara de 1975 hacía cuadraditos de 100 píxeles de lado: 10.000 en total.",
+          "Caben 1.200. Grabarlas todas en la cinta llevaría casi ocho horas, y a ver quién aguanta la sonrisa."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos los píxeles de una foto entre los de la otra.",
+        "rows": [
+          {
+            "label": "Foto del teléfono",
+            "value": "12.000.000 píxeles"
+          },
+          {
+            "label": "Foto de 1975",
+            "value": "÷ 10.000 píxeles",
+            "source": 1
+          }
+        ],
+        "result": "Fotos de 1975"
+      }
+    },
+    {
+      "id": "jornada-2027-03-02-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "comida",
+      "ambito": "latam",
+      "tag": "El abuelo del maíz",
+      "title": "El maíz desciende del teocintle, una hierba silvestre de México. ¿Cuántas veces más granos tiene una mazorca de hoy?",
+      "detail": "Contamos una mazorca de hoy de 500 granos. La del teocintle es tan poca cosa que los botánicos del siglo XIX no vieron el parecido de familia.",
+      "unit": "veces más granos",
+      "answer": 50,
+      "math": "500 granos ÷ 10 granos = 50.",
+      "referenceExpression": "500 ÷ 10",
+      "assumptions": "Una espiga de teocintle tiene entre 5 y 12 granos, según el estudio que se mire; tomamos 10. Una mazorca de maíz puede pasar de 500; tomamos 500.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "John Doebley, Annual Review of Genetics · The Genetics of Maize Evolution",
+          "url": "https://zenodo.org/record/895359/files/article.pdf",
+          "fact": "La espiga del teocintle tiene solo de 5 a 12 granos; la mazorca de maíz puede llevar 500 o más."
+        },
+        {
+          "title": "Universidad de Wisconsin-Madison · UW study shows how a kernel got naked and corn became king",
+          "url": "https://news.wisc.edu/uw-study-shows-how-a-kernel-got-naked-and-corn-became-king/",
+          "fact": "Las espigas del teocintle tienen de 10 a 12 granos y las mazorcas de maíz, cientos."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-03-02-2.jpg",
+        "alt": "Tres espigas sobre fondo rojo: arriba, la pequeña del teocintle; en medio, la de un cruce de los dos; abajo, una mazorca de maíz",
+        "credit": "John Doebley",
+        "url": "https://commons.wikimedia.org/wiki/File:Maize-teosinte.jpg",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+      },
+      "reasoning": {
+        "heading": "De aperitivo a banquete",
+        "steps": [
+          "La espiga del teocintle lleva dos hileras cortas de granos con cáscara dura: una decena en total.",
+          "Una mazorca de hoy junta unas 16 hileras de algo más de 30 granos: unos 500.",
+          "Son 50 veces más, y todo a base de guardar las mejores semillas durante miles de años. Con teocintle, las palomitas del cine cabrían en una cuchara."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos los granos de una mazorca entre los de la otra.",
+        "rows": [
+          {
+            "label": "Mazorca de hoy",
+            "value": "500 granos",
+            "source": 1
+          },
+          {
+            "label": "Espiga de teocintle",
+            "value": "÷ 10 granos",
+            "source": 2
+          }
+        ],
+        "result": "Veces más granos"
+      }
+    },
+    {
+      "id": "jornada-2027-03-02-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "espacio",
+      "ambito": "mundial",
+      "tag": "La Luna y los canguros",
+      "title": "¿Cuántos kilómetros más ancha es Australia que la Luna?",
+      "detail": "Australia, de la costa oeste a la costa este. La Luna, de lado a lado, pasando por el centro. Ella mueve las mareas, pero no tiene canguros.",
+      "unit": "km",
+      "answer": 525.2,
+      "math": "4.000 km − 2 × 1.737,4 km = 525 km.",
+      "referenceExpression": "4000 − 2 × 1737,4",
+      "assumptions": "El organismo geográfico australiano dice que el país mide casi 4.000 km de oeste a este; lo redondeamos a 4.000. Esa distancia sigue la curva de la Tierra. La de la Luna es su diámetro medio.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Geoscience Australia · Most extreme points of Australia",
+          "url": "https://www.ga.gov.au/scientific-topics/national-location-information/dimensions/continental-extremities",
+          "fact": "Australia mide casi 4.000 kilómetros de ancho, de este a oeste."
+        },
+        {
+          "title": "NASA · Moon Fact Sheet",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+          "fact": "El radio medio de la Luna es de 1.737,4 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "Una luna que cabe en un país",
+        "steps": [
+          "La Tierra mide unos 12.700 km de lado a lado y la Luna, algo más de la cuarta parte: cerca de 3.500 km.",
+          "Australia ocupa unos 40 grados de longitud. A esa altura del mapa, cada grado son unos 100 km: 4.000 km.",
+          "Australia gana por 525 km. Si la Luna se posara encima, taparía el desierto y aún quedaría playa a los dos lados."
+        ]
+      },
+      "calc": {
+        "intro": "Restamos el ancho de la Luna al de Australia.",
+        "rows": [
+          {
+            "label": "Ancho de Australia",
+            "value": "4.000 km",
+            "source": 1
+          },
+          {
+            "label": "Diámetro de la Luna",
+            "value": "− 3.474,8 km",
+            "source": 2
+          }
+        ],
+        "result": "Kilómetros de más"
+      }
+    }
+  ]
+}

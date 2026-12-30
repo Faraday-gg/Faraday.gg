@@ -1,7 +1,7 @@
-# 0145. Jornadas escritas a mano hasta el 1 de marzo de 2027
+# 0145. Jornadas escritas a mano hasta el 28 de marzo de 2027
 
 - **Estado:** Aceptada
-- **Fecha:** 2026-12-25
+- **Fecha:** 2026-12-25; ampliada el 2026-12-30
 - **Quién:** Luis, con Claude Code
 - **Relacionada con:** [0013](0013-preguntas-de-cultura-general.md), [0017](0017-jornada-diaria-generada-con-openai.md), [0046](0046-preguntas-de-latinoamerica.md) y [0052](0052-preguntas-de-la-comunidad.md)
 
@@ -12,6 +12,7 @@ Las jornadas escritas a mano acababan el 14 de diciembre de 2026. Desde el 15 te
 ## Decisión
 
 - **77 jornadas más, del 15 de diciembre de 2026 al 1 de marzo de 2027:** 231 preguntas en `content/jornadas/` (138 mundiales, 47 de España y 46 de Latinoamérica), con las reglas de `research/jornadas-instrucciones.md`. 42 llevan foto (el 18 %), todas de Wikimedia Commons con su licencia.
+- **27 jornadas más, del 2 al 28 de marzo de 2027** (ampliación del 30 de diciembre): 81 preguntas con las mismas reglas, 15 de ellas con foto. Cada dato pasa por tres manos: quien escribe la pregunta, quien busca los datos sin ver la respuesta y quien compara las dos versiones y corrige.
 - **Navidad, a ratos:** en diciembre y hasta Reyes hay preguntas navideñas algunos días, no todos.
 - **El último día sale de los archivos:** `LAST_DAY` (`content-engine.mjs`) es la fecha del último archivo de `content/jornadas/`. Para alargar el calendario basta con añadir archivos.
 - **La función de Vercel lleva `content/jornadas/*.json`** (`includeFiles` de `vercel.json`).
@@ -24,7 +25,7 @@ Las jornadas escritas a mano acababan el 14 de diciembre de 2026. Desde el 15 te
 
 ## Consecuencias
 
-- El 2 de marzo de 2027 vuelve a no haber reto si no se escriben más jornadas o se activa la generación.
+- El 29 de marzo de 2027 vuelve a no haber reto si no se escriben más jornadas o se activa la generación.
 - Hasta entonces no hay «lunes de la comunidad» ni preguntas de actualidad.
 - Las respuestas de los próximos meses están en un repositorio público, aunque `/api/day` ya no las sirve antes de su día.
 - Algunos datos cambian con el tiempo (récords, población, precios). Cada pregunta dice de cuándo es el dato en `assumptions` o en su fuente.

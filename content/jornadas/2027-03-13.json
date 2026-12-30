@@ -1,0 +1,186 @@
+{
+  "id": "2027-03-13",
+  "name": "Sábado",
+  "theme": "Volcanes, estatuillas y centavos",
+  "questions": [
+    {
+      "id": "jornada-2027-03-13-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "naturaleza",
+      "ambito": "latam",
+      "tag": "Torre de volcanes",
+      "title": "¿Cuántos Vesubios apilados harían falta para igualar la altura del Ojos del Salado, el volcán más alto del mundo?",
+      "detail": "Está en la frontera entre Chile y Argentina, en plenos Andes, y es el de la foto. Medimos los dos desde el nivel del mar. No lo intentes en casa, y menos en Nápoles.",
+      "unit": "Vesubios",
+      "answer": 5.379391100702576,
+      "math": "6.891 m ÷ 1.281 m = 5,4 Vesubios.",
+      "referenceExpression": "6891 ÷ 1281",
+      "assumptions": "Usamos la altura del Ojos del Salado que validó el Instituto Geográfico Militar de Chile en 2007. Otras mediciones dan entre 6.864 y 6.893 metros, y el resultado no cambia. Es el más alto sobre el nivel del mar, no desde su base.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Emol · Estudio confirma que el Aconcagua es la cumbre más alta de América",
+          "url": "https://www.emol.com/noticias/nacional/2007/05/17/256250/estudio-confirma-que-el-aconcagua-es-la-cumbre-mas-alta-de-america.html",
+          "fact": "El Ojos del Salado mide 6.891 metros, según una medición validada por el Instituto Geográfico Militar de Chile, y es el volcán más elevado del planeta."
+        },
+        {
+          "title": "INGV · Vesuvius",
+          "url": "https://www.ingv.it/en/Vesuvius-sum",
+          "fact": "El Vesubio mide 1.281 metros sobre el nivel del mar."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-03-13-1.jpg",
+        "alt": "El volcán Ojos del Salado, con manchas de nieve en la cima, sobre una llanura desértica de los Andes",
+        "credit": "sergejf",
+        "url": "https://commons.wikimedia.org/wiki/File:Majestic_Ojos_del_Salado_volcano_(4320230217).jpg",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      "reasoning": {
+        "heading": "El famoso es el pequeño",
+        "steps": [
+          "El Ojos del Salado es la segunda cumbre de América, solo por detrás del Aconcagua: casi 7.000 metros.",
+          "El Vesubio es famosísimo, pero no llega a 1.300 metros.",
+          "Harían falta 5,4. La fama de un volcán no va por metros: el Vesubio tenía Pompeya al lado."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos una altura entre la otra.",
+        "rows": [
+          {
+            "label": "Altura del Ojos del Salado",
+            "value": "6.891 m",
+            "source": 1
+          },
+          {
+            "label": "Altura del Vesubio",
+            "value": "÷ 1.281 m",
+            "source": 2
+          }
+        ],
+        "result": "Vesubios apilados"
+      }
+    },
+    {
+      "id": "jornada-2027-03-13-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "cultura",
+      "ambito": "mundial",
+      "tag": "Estantería reforzada",
+      "title": "¿Cuántos kilos pesan juntas las estatuillas del Óscar de Walt Disney, la persona que más ha ganado?",
+      "detail": "Se llevó 26 premios, pero dos no eran la estatuilla: uno fue un diploma y otro, un busto de bronce. Por estas fechas se reparten los de 2027, por si alguien quiere ir alcanzándolo.",
+      "unit": "kg",
+      "answer": 92.53284348000001,
+      "math": "26 premios − 2 = 24 estatuillas. A 3,86 kg cada una: 92,5 kg.",
+      "referenceExpression": "(26 − 2) × 8,5 × 0,45359237",
+      "assumptions": "Contamos todas con el peso actual, 8,5 libras; hasta 1945 el tamaño de la base variaba. El premio de Blancanieves traía además siete estatuillas en miniatura, que no pesamos. Las webs de Disney hablan de 32 premios porque suman otros de su estudio.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Guinness World Records · Most Oscars won, lifetime",
+          "url": "https://www.guinnessworldrecords.com/world-records/69841-most-oscars-won-lifetime",
+          "fact": "Walt Disney ganó 26 premios entre 1932 y 1969, más que nadie. El de «Fantasía» fue un certificado."
+        },
+        {
+          "title": "Academia de Hollywood · Oscar Statuette",
+          "url": "https://www.oscars.org/oscars/statuette",
+          "fact": "La estatuilla pesa 8,5 libras, unos 3,86 kg."
+        },
+        {
+          "title": "Museo de la Familia Walt Disney · Walt’s Honorary Oscars",
+          "url": "https://www.waltdisney.org/blog/look-closer-recap-walts-honorary-oscars",
+          "fact": "Entre sus premios de la Academia está el Irving G. Thalberg, que es un busto de bronce."
+        }
+      ],
+      "reasoning": {
+        "heading": "Pesan como una persona",
+        "steps": [
+          "Quita el diploma y el busto: quedan 24 estatuillas.",
+          "Cada una pesa casi 4 kilos, como un gato. Por eso a más de uno le tiembla el brazo en el discurso.",
+          "En total, 92,5 kilos. Y faltan por pesar los siete enanitos."
+        ]
+      },
+      "calc": {
+        "intro": "Contamos las estatuillas y las ponemos en la balanza.",
+        "rows": [
+          {
+            "label": "Premios de Walt Disney",
+            "value": "26",
+            "source": 1
+          },
+          {
+            "label": "Un diploma y un busto",
+            "value": "− 2",
+            "source": 3
+          },
+          {
+            "label": "Peso de una estatuilla",
+            "value": "× 3,8555 kg",
+            "source": 2
+          }
+        ],
+        "result": "Kilos de Óscar"
+      }
+    },
+    {
+      "id": "jornada-2027-03-13-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "dinero",
+      "ambito": "mundial",
+      "tag": "Un centavo caro",
+      "title": "Estados Unidos dejó de fabricar en 2025 sus monedas de un centavo para circular. ¿Cuántos centavos costaba hacer cada una?",
+      "detail": "Cuentan el metal, la fabricación, los gastos de la casa de la moneda y el reparto. Hasta para hacer dinero hace falta dinero.",
+      "unit": "centavos",
+      "answer": 3.02,
+      "math": "2,32 de fabricación + 0,67 de gastos generales + 0,03 de reparto = 3,02 centavos.",
+      "referenceExpression": "2,32 + 0,67 + 0,03",
+      "assumptions": "Es el coste del año fiscal 2025, de octubre de 2024 a septiembre de 2025, el último informe anual publicado a finales de 2026. Un año antes eran 3,69 centavos.",
+      "confidence": "Dato documentado",
+      "sources": [
+        {
+          "title": "Tesoro de Estados Unidos · Audit of the United States Mint’s Financial Statements for Fiscal Year 2025",
+          "url": "https://oig.treasury.gov/system/files/2026-03/OIG-26-021-%28secured%29.pdf",
+          "fact": "En el año fiscal 2025, cada centavo costó 3,02 centavos: 2,32 de fabricación, 0,67 de gastos generales y 0,03 de reparto."
+        },
+        {
+          "title": "Banco de la Reserva Federal de San Luis · When a Penny Costs More Than a Penny",
+          "url": "https://www.stlouisfed.org/publications/page-one-economics/2026/may/penny-costs-more-than-penny-economics-behind-ending-the-cent",
+          "fact": "El último centavo para circulación se acuñó en Filadelfia el 12 de noviembre de 2025."
+        }
+      ],
+      "reasoning": {
+        "heading": "El peor negocio del mundo",
+        "steps": [
+          "Si costara menos de un centavo, la seguirían haciendo. La pista es que la jubilaron.",
+          "Aunque es casi toda de cinc, hay que cortarla, acuñarla y repartirla: solo fabricarla ya pasa de dos centavos.",
+          "Con los demás gastos sale a 3,02 centavos. Por cada moneda nueva se perdían dos, y se hacían por miles de millones."
+        ]
+      },
+      "calc": {
+        "intro": "Sumamos lo que costaba hacerla y repartirla.",
+        "rows": [
+          {
+            "label": "Fabricación",
+            "value": "2,32 centavos",
+            "source": 1
+          },
+          {
+            "label": "Gastos generales",
+            "value": "+ 0,67 centavos",
+            "source": 1
+          },
+          {
+            "label": "Reparto",
+            "value": "+ 0,03 centavos",
+            "source": 1
+          }
+        ],
+        "result": "Centavos por moneda"
+      }
+    }
+  ]
+}

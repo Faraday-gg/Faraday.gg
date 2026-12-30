@@ -1,0 +1,170 @@
+{
+  "id": "2027-03-09",
+  "name": "Martes",
+  "theme": "Mulas, seda y pelotazos",
+  "questions": [
+    {
+      "id": "jornada-2027-03-09-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "historia",
+      "ambito": "latam",
+      "tag": "Las otras heroínas",
+      "title": "San Martín cruzó los Andes en 1817 con miles de hombres. ¿Cuántas mulas reunió por cada uno?",
+      "detail": "Contamos a todos los hombres: los que combatían y los que llevaban la carga. También había caballos, pero no cuentan. Las mulas no firmaron ningún parte de guerra.",
+      "unit": "mulas",
+      "answer": 1.9706265105038112,
+      "math": "3.987 combatientes + 1.392 auxiliares = 5.379 hombres. 10.600 mulas ÷ 5.379 = 2,0.",
+      "referenceExpression": "10600 ÷ (3987 + 1392)",
+      "assumptions": "Son las mulas reunidas para la campaña. Otras fuentes cuentan 9.281 al salir, que darían 1,7 por hombre.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Academia Nacional de la Historia (Argentina) · La organización del Ejército de los Andes",
+          "url": "https://portal.amelica.org/ameli/jatsRepo/237/2371031005/html/index.html",
+          "fact": "El ejército tenía 3.987 combatientes y 1.392 hombres de servicios, y reunió 10.600 mulas, 2.000 de ellas de carga."
+        }
+      ],
+      "reasoning": {
+        "heading": "Un ejército de orejas largas",
+        "steps": [
+          "Todos cruzaban montados en mula, así que hace falta al menos una por hombre.",
+          "Suma las de carga y las de repuesto: en la montaña no hay dónde cambiar de mula.",
+          "Salen casi dos por cabeza. En los Andes mandaba San Martín, pero la mayoría era de ellas."
+        ]
+      },
+      "calc": {
+        "intro": "Repartimos las mulas entre todos los hombres.",
+        "rows": [
+          {
+            "label": "Mulas reunidas",
+            "value": "10.600",
+            "source": 1
+          },
+          {
+            "label": "Combatientes y auxiliares",
+            "value": "÷ 5.379",
+            "source": 1
+          }
+        ],
+        "result": "Mulas por hombre"
+      }
+    },
+    {
+      "id": "jornada-2027-03-09-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "naturaleza",
+      "ambito": "mundial",
+      "tag": "Pendiente de un hilo",
+      "title": "¿Cuántos capullos de gusano de seda harían falta para que su hilo, estirado, llegara del nivel del mar a la cima del Everest?",
+      "detail": "Cada capullo es un solo hilo enrollado, y tomamos uno de largo medio. Atamos cada hilo al siguiente y tiramos hacia arriba. Escalar por él no está recomendado.",
+      "unit": "capullos",
+      "answer": 8.427485714285714,
+      "math": "(600 + 1.500) ÷ 2 = 1.050 metros por capullo. 8.848,86 ÷ 1.050 = 8,4 capullos.",
+      "referenceExpression": "8848,86 ÷ ((600 + 1500) ÷ 2)",
+      "assumptions": "El hilo de un capullo mide de 600 a 1.500 metros, según la raza del gusano. Tomamos el punto medio. En la industria se aprovecha alrededor del 80 %; aquí lo contamos entero.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "FAO · Silk reeling and testing manual",
+          "url": "https://www.fao.org/4/x2099e/x2099e03.htm",
+          "fact": "El hilo de un capullo mide en total entre 600 y 1.500 metros."
+        },
+        {
+          "title": "Nepali Times · Mt Everest grows by 86cm",
+          "url": "https://nepalitimes.com/mt-everest-grows-by-86cm",
+          "fact": "Nepal y China anunciaron en 2020 una altura de 8.848,86 metros."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-03-09-2.jpg",
+        "alt": "Un gran montón de capullos amarillos de gusano de seda sobre una tela, con un cuenco de metal encima",
+        "credit": "Moheen Reeyad",
+        "url": "https://commons.wikimedia.org/wiki/File:Silk_cocoon,_Sopura_Silk_Mills_Ltd_(04).jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "reasoning": {
+        "heading": "Un puñado para el Everest",
+        "steps": [
+          "Un capullo cabe entre dos dedos, pero su hilo es finísimo y muy largo: ronda el kilómetro.",
+          "El Everest mide casi 9 kilómetros de alto, así que harán falta unos 9 capullos.",
+          "Con 1.050 metros por capullo salen 8,4. La montaña más alta del mundo cabe en un bolsillo."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos la altura entre el hilo de un capullo.",
+        "rows": [
+          {
+            "label": "Altura del Everest",
+            "value": "8.848,86 m",
+            "source": 2
+          },
+          {
+            "label": "Hilo de un capullo medio",
+            "value": "÷ 1.050 m",
+            "source": 1
+          }
+        ],
+        "result": "Capullos"
+      }
+    },
+    {
+      "id": "jornada-2027-03-09-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "deportes",
+      "ambito": "espana",
+      "tag": "No pestañees",
+      "title": "¿Cuántos segundos tardaría la pelota más rápida de la cesta punta en cruzar una cancha de fútbol de punta a punta?",
+      "detail": "La cesta punta es la pelota vasca que se lanza con una cesta curva. El récord es de un español, Ibon Aldazabal. La cancha mide 105 metros y suponemos que la pelota no frena. Usa decimales.",
+      "unit": "segundos",
+      "answer": 1.2362233050986036,
+      "math": "305,77 km/h ÷ 3,6 = 84,9 metros por segundo. 105 ÷ 84,9 = 1,24 segundos.",
+      "referenceExpression": "105 ÷ (305,77 ÷ 3,6)",
+      "assumptions": "Récord Guinness de 2017, el vigente al revisar la pregunta. En la realidad el aire iría frenando la pelota y tardaría algo más.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Guinness World Records · Fastest Jai-Alai (Pelota) throw",
+          "url": "https://www.guinnessworldrecords.com/world-records/111467-fastest-jai-alai-pelota-throw",
+          "fact": "Ibon Aldazabal lanzó la pelota a 305,77 km/h el 24 de noviembre de 2017."
+        },
+        {
+          "title": "FIFA · Pitch dimensions and surrounding areas",
+          "url": "https://publications.fifa.com/es/football-stadiums-guidelines/technical-guideline/stadium-guidelines/pitch-dimensions-and-surrounding-areas",
+          "fact": "La FIFA recomienda un terreno de juego de 105 × 68 metros."
+        }
+      ],
+      "reasoning": {
+        "heading": "Ni para el portero",
+        "steps": [
+          "Un auto en autopista, a 108 km/h, recorre 30 metros por segundo.",
+          "La pelota va casi al triple: unos 85 metros en cada segundo.",
+          "Cruza los 105 metros en 1,24 segundos. El portero todavía estaría colocando la barrera."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos la velocidad a metros por segundo y dividimos.",
+        "rows": [
+          {
+            "label": "Largo de la cancha",
+            "value": "105 m",
+            "source": 2
+          },
+          {
+            "label": "Velocidad récord",
+            "value": "÷ 305,77 km/h",
+            "source": 1
+          },
+          {
+            "label": "De m/s a km/h",
+            "value": "× 3,6"
+          }
+        ],
+        "result": "Segundos"
+      }
+    }
+  ]
+}

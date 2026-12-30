@@ -1,0 +1,178 @@
+{
+  "id": "2027-03-18",
+  "name": "Jueves",
+  "theme": "Viñetas, cristales y prisas",
+  "questions": [
+    {
+      "id": "jornada-2027-03-18-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "historia",
+      "ambito": "mundial",
+      "tag": "Un cómic del siglo XI",
+      "title": "El Tapiz de Bayeux cuenta una guerra dibujo a dibujo, como un cómic. ¿Cuántas páginas de cómic en fila igualarían su largo?",
+      "detail": "Narra la conquista de Inglaterra en 1066, con caballos, barcos y letreros. Cada página mide 17 cm de ancho. Grapas no incluidas.",
+      "unit": "páginas",
+      "answer": 403.4117647058824,
+      "math": "68,58 metros son 6.858 cm. ÷ 17 cm por página = 403.",
+      "referenceExpression": "6858 ÷ 17",
+      "assumptions": "Es el largo que da el museo en 2025; otras fuentes dicen 68,38 metros, una página menos. Los 17 cm son el ancho habitual de una revista de cómic. Falta el final del tapiz, así que fue más largo.",
+      "confidence": "Dato documentado + modelo",
+      "sources": [
+        {
+          "title": "Museo del Tapiz de Bayeux · Dossier de prensa 2025",
+          "url": "https://bayeuxmuseum.com/wp-content/uploads/2025/02/Dossier-de-presse-Tapisserie-de-Bayeux-2025-Fr-zip.pdf",
+          "fact": "Nueve piezas de lino unidas a lo largo de 68,58 metros, con 58 escenas y 626 personajes."
+        }
+      ],
+      "image": {
+        "src": "assets/jornada-2027-03-18-1.jpg",
+        "alt": "Escena bordada del Tapiz de Bayeux: caballeros normandos a caballo y arqueros en la batalla de Hastings",
+        "credit": "Myrabella",
+        "url": "https://commons.wikimedia.org/wiki/File:Bayeux_Tapestry_scene51_Battle_of_Hastings_Norman_knights_and_archers.jpg",
+        "license": "Public domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Bayeux_Tapestry_scene51_Battle_of_Hastings_Norman_knights_and_archers.jpg"
+      },
+      "reasoning": {
+        "heading": "Continuará, con aguja e hilo",
+        "steps": [
+          "Son 58 escenas, y cada una ocupa algo más de un metro: casi 70 metros bordados.",
+          "En un metro caben unas seis páginas de cómic, una al lado de otra.",
+          "Serían 403 páginas, un tomo bien gordo. Y sin poder borrar: aquí cada error se descosía."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos el largo del tapiz entre el ancho de una página.",
+        "rows": [
+          {
+            "label": "Largo del tapiz",
+            "value": "6.858 cm",
+            "source": 1
+          },
+          {
+            "label": "Ancho de una página",
+            "value": "÷ 17 cm",
+            "assumed": true
+          }
+        ],
+        "result": "Páginas de cómic"
+      }
+    },
+    {
+      "id": "jornada-2027-03-18-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "naturaleza",
+      "ambito": "latam",
+      "tag": "Paciencia de piedra",
+      "title": "Al ritmo más lento medido en los cristales gigantes de Naica, en México, ¿cuántos años tardan en engordar un centímetro?",
+      "detail": "Son vigas de yeso tan gruesas como un árbol, nacidas en una cueva inundada de agua caliente. Cuenta lo que crece una sola cara, a 55 °C.",
+      "unit": "años",
+      "answer": 22634.348438592107,
+      "math": "Un centímetro son 10 millones de nanómetros. A 0,000014 nanómetros por segundo: unos 22.600 años.",
+      "referenceExpression": "10000000 ÷ (0,000014 × 31557600)",
+      "assumptions": "Es la velocidad medida en laboratorio con agua de la mina a 55 °C, con un margen del 14 %. Un grado más caliente, crecen cerca del doble de rápido. Otros estudios, que fechan los cristales de la cueva, calculan un ritmo unas tres veces mayor. Un año son 31.557.600 segundos.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "PNAS · Ultraslow growth rates of giant gypsum crystals (2011)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3179101",
+          "fact": "A 55 °C la cara del cristal crece 1,4 ± 0,2 × 10⁻⁵ nanómetros por segundo, la velocidad más lenta medida directamente en un cristal. Una viga de un metro de grosor necesitaría cerca de un millón de años."
+        },
+        {
+          "title": "New Mexico Mineral Symposium · Resumen sobre los cristales de Naica",
+          "url": "https://geoinfo.nmt.edu/museum/nmms/abstracts/view.cfm?aid=372",
+          "fact": "Otro estudio, de 2008, calcula un crecimiento de 1,45 milímetros cada mil años."
+        }
+      ],
+      "reasoning": {
+        "heading": "Más lento que un lunes",
+        "steps": [
+          "A ese ritmo, una viga de un metro de grosor necesitaría cerca de un millón de años.",
+          "Crece por los dos lados, así que cada cara avanza unos 50 centímetros en ese millón: 20.000 años por centímetro.",
+          "Con la velocidad medida salen unos 22.600 años. Si hubiera empezado en plena Edad de Hielo, estaría acabando ahora."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos un centímetro entre lo que crece la cara cada año.",
+        "rows": [
+          {
+            "label": "Un centímetro",
+            "value": "10.000.000 nm"
+          },
+          {
+            "label": "Crecimiento por segundo",
+            "value": "÷ 0,000014 nm",
+            "source": 1
+          },
+          {
+            "label": "Segundos por año",
+            "value": "÷ 31.557.600"
+          }
+        ],
+        "result": "Años por centímetro"
+      }
+    },
+    {
+      "id": "jornada-2027-03-18-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "espacio",
+      "ambito": "mundial",
+      "tag": "Sin escalas",
+      "title": "A la velocidad máxima de la sonda Parker, el objeto más rápido jamás construido, ¿cuántos segundos hay de Nueva York a Londres?",
+      "detail": "Es la nave de la NASA que pasa rozando el Sol. En línea recta sobre el mapa, sin aduanas y sin tiempo ni para elegir película.",
+      "unit": "segundos",
+      "answer": 29.18777292576419,
+      "math": "687.000 km por hora son 191 km por segundo. 5.570 km ÷ 191 = 29 segundos.",
+      "referenceExpression": "5570 ÷ (687000 ÷ 3600)",
+      "assumptions": "Es su velocidad respecto al Sol cuando pasa más cerca de él: récord de diciembre de 2024, igualado por última vez en septiembre de 2026, según la NASA. La distancia va de centro a centro de las ciudades.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "NASA · Parker Solar Probe Makes 27th Swing Around the Sun",
+          "url": "https://science.nasa.gov/blogs/parker-solar-probe/2026/03/16/nasas-parker-solar-probe-makes-27th-swing-around-the-sun",
+          "fact": "La sonda alcanza unos 687.000 km/h, el récord que marcó en diciembre de 2024."
+        },
+        {
+          "title": "DistanceFYI · London to New York City",
+          "url": "https://distancefyi.com/distance/london-gb-to-new-york-city/",
+          "fact": "Entre Londres y Nueva York hay 5.570 km en línea recta sobre la superficie."
+        },
+        {
+          "title": "NASA · After Latest Swing Past Sun, Parker Solar Probe Checks In",
+          "url": "https://science.nasa.gov/blogs/parker-solar-probe/2026/09/10/after-latest-swing-past-sun-nasas-parker-solar-probe-checks-in/",
+          "fact": "El récord se ha igualado en siete pasos, el último el 4 de septiembre de 2026."
+        }
+      ],
+      "reasoning": {
+        "heading": "Abróchate, que ya llegamos",
+        "steps": [
+          "Un avión a 900 km por hora necesita más de seis horas para cruzar el Atlántico.",
+          "La sonda va más de 750 veces más rápido: 191 kilómetros cada segundo.",
+          "Tardaría 29 segundos. Lo malo es que la maleta seguiría llegando al día siguiente."
+        ]
+      },
+      "calc": {
+        "intro": "Pasamos la velocidad a kilómetros por segundo y dividimos.",
+        "rows": [
+          {
+            "label": "De Nueva York a Londres",
+            "value": "5.570 km",
+            "source": 2
+          },
+          {
+            "label": "Velocidad de la sonda",
+            "value": "÷ 687.000 km/h",
+            "source": 1
+          },
+          {
+            "label": "Segundos por hora",
+            "value": "× 3.600"
+          }
+        ],
+        "result": "Segundos de viaje"
+      }
+    }
+  ]
+}

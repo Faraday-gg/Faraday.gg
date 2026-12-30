@@ -1,0 +1,172 @@
+{
+  "id": "2027-03-03",
+  "name": "Miércoles",
+  "theme": "Sopa, dientes y vikingos",
+  "questions": [
+    {
+      "id": "jornada-2027-03-03-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "cultura",
+      "ambito": "latam",
+      "tag": "La niña que no crece",
+      "title": "Por cada año que salió Mafalda en la prensa, ¿cuántos lleva ya sin salir tiras nuevas?",
+      "detail": "Quino la estrenó en Argentina en septiembre de 1964 y la despidió en junio de 1973. Contamos desde esa última tira hasta hoy, 3 de marzo de 2027.",
+      "unit": "años",
+      "answer": 6.14509558132247,
+      "math": "19.609 días sin tiras nuevas ÷ 3.191 días de publicación = 6,1 años por cada uno.",
+      "referenceExpression": "19609 ÷ 3191",
+      "assumptions": "Contamos los días entre las dos fechas, aunque hubo una pausa entre medias. Quino volvió a dibujarla en campañas, pero ya no en tiras.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Argentina.gob.ar · Quino: creador único de nuestra cultura popular",
+          "url": "https://www.argentina.gob.ar/node/326557",
+          "fact": "La primera tira se publicó el 29 de septiembre de 1964 en Primera Plana. El 25 de junio de 1973 Quino decidió no dibujar más tiras."
+        },
+        {
+          "title": "La Tercera · Quino y la historia de la creación de Mafalda",
+          "url": "https://www.latercera.com/culto/2020/09/30/una-nina-diferente-quino-y-la-historia-de-la-creacion-de-mafalda/",
+          "fact": "Mafalda llegó a los quioscos el 29 de septiembre de 1964 y su último día fue el 25 de junio de 1973."
+        }
+      ],
+      "reasoning": {
+        "heading": "Poco tiempo, mucha guerra",
+        "steps": [
+          "De septiembre de 1964 a junio de 1973 no llega a nueve años: 8,7.",
+          "De 1973 a 2027 van casi 54 años. Entre 9 saldrían 6.",
+          "Con los días exactos son 6,1 años de silencio por cada año de tiras. Y seguimos dándole la razón, también en lo de la sopa."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos el tiempo sin tiras entre el tiempo con tiras.",
+        "rows": [
+          {
+            "label": "Días sin tiras nuevas",
+            "value": "19.609 días",
+            "source": 1
+          },
+          {
+            "label": "Días que se publicó",
+            "value": "÷ 3.191 días",
+            "source": 1
+          }
+        ],
+        "result": "Años sin Mafalda por cada año con ella"
+      }
+    },
+    {
+      "id": "jornada-2027-03-03-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "cuerpo",
+      "ambito": "mundial",
+      "tag": "Once contra once, a bocados",
+      "title": "¿Cuántos dientes les salen en toda la vida a los 22 jugadores de un partido de fútbol?",
+      "detail": "Cuenta los de leche y las muelas del juicio, y suponemos que a todos les salieron todos. Los perdidos en un córner no se descuentan.",
+      "unit": "dientes",
+      "answer": 1144,
+      "math": "20 de leche + 32 definitivos = 52. Por 22 jugadores: 1.144.",
+      "referenceExpression": "22 × (20 + 32)",
+      "assumptions": "Son los números de una dentadura completa, con las cuatro muelas del juicio. A mucha gente le falta alguna.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "KidsHealth, en Children's Wisconsin · Boca y dientes",
+          "url": "https://kidshealth.org/CHW/es/kids/teeth.html",
+          "fact": "El primer juego tiene 20 dientes de leche y el segundo, 32 permanentes, con las muelas del juicio."
+        },
+        {
+          "title": "MedlinePlus · Teething",
+          "url": "https://medlineplus.gov/ency/article/002045.htm",
+          "fact": "Los dientes de leche son 20."
+        }
+      ],
+      "reasoning": {
+        "heading": "Dos dentaduras por cabeza",
+        "steps": [
+          "De niño tienes 10 dientes arriba y 10 abajo: 20 de leche.",
+          "De adulto, 16 arriba y 16 abajo si salen las muelas del juicio: 32 más. Ya van 52.",
+          "Por 22 jugadores son 1.144 dientes. Y el Ratoncito Pérez solo paga los 440 primeros."
+        ]
+      },
+      "calc": {
+        "intro": "Sumamos las dos dentaduras y multiplicamos por los jugadores.",
+        "rows": [
+          {
+            "label": "Dientes de leche",
+            "value": "20",
+            "source": 1
+          },
+          {
+            "label": "Dientes definitivos",
+            "value": "+ 32",
+            "source": 1
+          },
+          {
+            "label": "Jugadores",
+            "value": "× 22"
+          }
+        ],
+        "result": "Dientes en total"
+      }
+    },
+    {
+      "id": "jornada-2027-03-03-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "historia",
+      "ambito": "espana",
+      "tag": "La guerra que nadie recordaba",
+      "title": "En 1809, Huéscar, un pueblo de Granada, declaró la guerra a Dinamarca y se olvidó de hacer las paces. ¿Cuántos años duró?",
+      "detail": "No hubo ni un combate. Un día alguien encontró el papel en el archivo y, a la firma de la paz, llegaron 300 daneses en autobús, algunos vestidos de vikingos.",
+      "unit": "años",
+      "answer": 172,
+      "math": "De noviembre de 1809 a noviembre de 1981: 172 años justos.",
+      "referenceExpression": "1981 − 1809",
+      "assumptions": "Contamos desde el acuerdo municipal del 11 de noviembre de 1809 hasta la firma de la paz, el 11 de noviembre de 1981. Fue una paz simbólica: España y Dinamarca llevaban mucho tiempo sin estar en guerra.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Ministerio de Asuntos Exteriores de Dinamarca · Kolding og Huéscar",
+          "url": "https://um.dk/spanien/kultur/venskabsbyer/kolding-og-huescar/",
+          "fact": "Huéscar declaró la guerra el 11 de noviembre de 1809 y la paz se firmó allí el 11 de noviembre de 1981, 172 años después."
+        },
+        {
+          "title": "El Debate · La guerra más larga de la historia de España",
+          "url": "https://www.eldebate.com/historia/20251127/guerra-larga-historia-espana-enfrento-pueblo-granada-contra-dinamarca-durante-172-anos_359328.html",
+          "fact": "A la firma llegaron seis autobuses con 300 daneses, algunos vestidos de vikingos."
+        },
+        {
+          "title": "Vozpópuli · Estrenan un documental sobre la guerra más larga de España",
+          "url": "https://www.vozpopuli.com/espana/documental-guerra-dinamarca-granada.html",
+          "fact": "Nunca se llegó a combatir."
+        }
+      ],
+      "reasoning": {
+        "heading": "La pista está en el autobús",
+        "steps": [
+          "Dinamarca era aliada de Napoleón, y Huéscar se tomó muy en serio la orden de romper con ella.",
+          "Si a la paz se llegó en autobús, ya era pleno siglo XX: al menos 100 años después. Y para disfrazarse por una guerra hace falta que quede muy lejos.",
+          "Se firmó en 1981, justo 172 años después. Bajas: ninguna. Resacas: no consta."
+        ]
+      },
+      "calc": {
+        "intro": "Restamos el año de la declaración al de la paz.",
+        "rows": [
+          {
+            "label": "Firma de la paz",
+            "value": "1981",
+            "source": 1
+          },
+          {
+            "label": "Declaración de guerra",
+            "value": "− 1809",
+            "source": 1
+          }
+        ],
+        "result": "Años de guerra"
+      }
+    }
+  ]
+}

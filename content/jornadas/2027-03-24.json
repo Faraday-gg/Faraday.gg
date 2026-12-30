@@ -1,0 +1,166 @@
+{
+  "id": "2027-03-24",
+  "name": "Miércoles",
+  "theme": "Piedras, balones e islas",
+  "questions": [
+    {
+      "id": "jornada-2027-03-24-1",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "dinero",
+      "ambito": "mundial",
+      "tag": "Dinero de peso",
+      "title": "En la isla de Yap usan como dinero grandes ruedas de piedra. ¿Cuántas monedas de un euro pesan lo mismo que una de las mayores?",
+      "detail": "Yap está en Micronesia, en pleno Pacífico. Las piedras más grandes no se mueven al pagar: cambian de dueño y se quedan donde están. Prueba a hacer eso con las monedas.",
+      "unit": "monedas",
+      "answer": 800000,
+      "math": "6 toneladas son 6.000.000 de gramos. Entre 7,5 gramos por moneda: 800.000 monedas.",
+      "referenceExpression": "6 × 1000000 ÷ 7,5",
+      "assumptions": "Tomamos 6 toneladas, el máximo que dan los museos del Banco Nacional de Bélgica y Citéco, en París. Otras fuentes dan 4 toneladas a la mayor que se conserva: serían unas 533.000 monedas.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Museo del Banco Nacional de Bélgica · The stone of Yap",
+          "url": "https://museum.nbb.be/en/node/140",
+          "fact": "Las piedras más grandes miden 4 metros de diámetro y pueden pesar hasta 6 toneladas. Cambian de dueño sin moverse de sitio."
+        },
+        {
+          "title": "Banco Central Europeo · Common sides",
+          "url": "https://www.ecb.europa.eu/euro/coins/common/html/index.en.html",
+          "fact": "La moneda de 1 euro pesa 7,50 gramos."
+        }
+      ],
+      "reasoning": {
+        "heading": "Una fortuna que no cabe en el bolsillo",
+        "steps": [
+          "Una moneda de un euro pesa 7,5 gramos: un millón pesaría 7,5 toneladas.",
+          "Las piedras mayores llegan a 6 toneladas, algo menos que ese millón de monedas.",
+          "Salen 800.000. En Yap lo resolvieron con elegancia: basta con que todos sepan de quién es la piedra."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos el peso de la piedra entre el de una moneda.",
+        "rows": [
+          {
+            "label": "Piedra de las mayores",
+            "value": "6 toneladas",
+            "source": 1
+          },
+          {
+            "label": "Gramos por tonelada",
+            "value": "× 1.000.000"
+          },
+          {
+            "label": "Moneda de un euro",
+            "value": "÷ 7,5 g",
+            "source": 2
+          }
+        ],
+        "result": "Monedas de un euro"
+      }
+    },
+    {
+      "id": "jornada-2027-03-24-2",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "deportes",
+      "ambito": "mundial",
+      "tag": "El portero ideal",
+      "title": "¿Cuántos balones de fútbol hacen falta para tapar una portería entera, colocados en filas y columnas?",
+      "detail": "Una sola capa de balones reglamentarios de 22 cm de diámetro, pegados y sin aplastar ni partir ninguno. Quedan huequitos, pero por ahí no pasa otro balón.",
+      "unit": "balones",
+      "answer": 363,
+      "math": "A lo ancho caben 33 balones y a lo alto, 11. 33 × 11 = 363.",
+      "referenceExpression": "33 × 11",
+      "assumptions": "La portería mide por dentro 7,32 × 2,44 metros. El reglamento pide balones de 68 a 70 cm de contorno, unos 22 cm de diámetro. Contamos solo balones enteros: sobran 6 cm a lo ancho y 2 a lo alto.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "IFAB · Regla 1, el terreno de juego",
+          "url": "https://www.theifab.com/laws/latest/the-field-of-play/",
+          "fact": "Entre los postes hay 7,32 m y del larguero al suelo, 2,44 m."
+        },
+        {
+          "title": "IFAB · Regla 2, el balón",
+          "url": "https://www.theifab.com/laws/latest/the-ball/",
+          "fact": "El balón debe tener entre 68 y 70 cm de circunferencia."
+        }
+      ],
+      "reasoning": {
+        "heading": "Una pared de cuero",
+        "steps": [
+          "En un metro caben entre 4 y 5 balones puestos en fila.",
+          "La portería pasa de 7 metros de ancho y tiene casi dos y medio de alto: 33 columnas y 11 filas.",
+          "Son 363 balones. Ningún portero cubre tanto, y estos además no protestan al árbitro."
+        ]
+      },
+      "calc": {
+        "intro": "Contamos columnas y filas de balones enteros.",
+        "rows": [
+          {
+            "label": "Balones a lo ancho",
+            "value": "33",
+            "source": 1
+          },
+          {
+            "label": "Balones a lo alto",
+            "value": "× 11",
+            "source": 1
+          }
+        ],
+        "result": "Balones en la portería"
+      }
+    },
+    {
+      "id": "jornada-2027-03-24-3",
+      "revision": 1,
+      "verifiedAt": "2026-12-30",
+      "category": "lugares",
+      "ambito": "mundial",
+      "tag": "De isla en isla",
+      "title": "Visitando una isla distinta cada día, ¿cuántos años tardarías en pisar todas las de Indonesia?",
+      "detail": "Valen todas las que tienen nombre oficial, de Java y Bali al último islote. Sin días libres y sin repetir playa, por bonita que sea.",
+      "unit": "años",
+      "answer": 47.61643835616438,
+      "math": "17.380 islas ÷ 365 días = 47,6 años.",
+      "referenceExpression": "17380 ÷ 365",
+      "assumptions": "Son las islas con nombre y coordenadas que reconoce la agencia geográfica de Indonesia, en su catálogo de 2025. La cifra cambia un poco según el año y quién cuente. Años de 365 días.",
+      "confidence": "Dato documentado + cálculo",
+      "sources": [
+        {
+          "title": "Badan Informasi Geospasial (Indonesia) · Gazeter Republik Indonesia 2025",
+          "url": "https://sinar.big.go.id/assets/document/gazeter/gazeter_1768185311.pdf",
+          "fact": "El catálogo de islas de 2025 recoge 17.380 nombres oficiales."
+        },
+        {
+          "title": "Badan Informasi Geospasial (Indonesia) · Comunicado sobre el número de islas",
+          "url": "https://www.big.go.id/uploads/downloads/Dokumen/Rilis_Jumlah_Pulau.pdf",
+          "fact": "Indonesia tenía 17.380 islas con nombre y coordenadas en 2024."
+        }
+      ],
+      "reasoning": {
+        "heading": "Unas vacaciones de media vida",
+        "steps": [
+          "Con una isla al día, en diez años verías 3.650.",
+          "Indonesia tiene más de 17.000: casi cinco veces esa cantidad.",
+          "Son 47,6 años. Si empiezas a los 20, acabas a los 67, con mucho sol y muchísima arena en la maleta."
+        ]
+      },
+      "calc": {
+        "intro": "Dividimos las islas entre los días del año.",
+        "rows": [
+          {
+            "label": "Islas de Indonesia",
+            "value": "17.380",
+            "source": 1
+          },
+          {
+            "label": "Días del año",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Años de isla en isla"
+      }
+    }
+  ]
+}
