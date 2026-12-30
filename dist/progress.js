@@ -721,7 +721,8 @@ ${tools}
       return;
     }
     // Solo tocan piezas del cuerpo que se lleva puesto (y las comunes): así el premio siempre se puede estrenar (decisión 0028).
-    const current=look(),missing=Avatar.CATALOG.filter(item=>item.price>0&&!item.level&&!owns(item)&&(!item.for||item.for===current.body)).map(item=>({key:item.slot+':'+item.id,rarity:Avatar.rarity(item)}));
+    // Los personajes, solo con cuenta: al registrarse, el servidor no los acepta como sacados de un cofre (decisión 0165).
+    const current=look(),missing=Avatar.CATALOG.filter(item=>item.price>0&&!item.level&&!owns(item)&&(!item.for||item.for===current.body)&&!Chests.CHARACTERS.includes(keyOf(item))).map(item=>({key:keyOf(item),rarity:Avatar.rarity(item)}));
     const result=Chests.roll(type,{items:missing,pity:state.pity,random:dice});
     state.chests[type]--;state.pity=result.pity;state.stats.chests++;
     showChest(type,result.rewards,true);
@@ -791,9 +792,9 @@ ${tools}
     // Las probabilidades van en dos tablas de tres cofres, como las filas de arriba: así caben también en el móvil.
     const odds=types=>`<table><thead><tr><th scope="col">Cada premio</th>${types.map(type=>`<th scope="col">${Chests.CHESTS[type].name}</th>`).join('')}</tr></thead><tbody>${['faradios',...Chests.RARITIES].map(kind=>`<tr data-glow="${kind}"><td><i class="odds-dot" aria-hidden="true"></i>${Chests.LABEL[kind]}</td>${types.map(type=>`<td>${percent(Chests.CHESTS[type].odds[kind])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
     const sure=Chests.TYPES.filter(type=>Chests.CHESTS[type].sure).map(type=>`${Chests.CHESTS[type].name} trae además un premio seguro: ${Object.entries(Chests.CHESTS[type].sure).map(([kind,chance])=>`${lower(kind)} ${percent(chance)}`).join(', ')}.`).join(' ');
-    // Los personajes que faltan, con su probabilidad (decisión 0165). Quien los tiene todos no ve la frase.
+    // Los personajes que faltan, con su probabilidad (decisión 0165). Sin cuenta no salen, y quien los tiene todos no ve la frase.
     const characters=Avatar.CATALOG.filter(item=>Chests.CHARACTERS.includes(keyOf(item))&&!owns(item)).map(item=>item.name);
-    const rare=characters.length?`<p>1 de cada ${int(1/Chests.CHARACTER_ODDS)} premios legendarios es un personaje que te falta: ${new Intl.ListFormat('es',{type:'disjunction'}).format(characters)}.</p>`:'';
+    const rare=linked&&characters.length?`<p>1 de cada ${int(1/Chests.CHARACTER_ODDS)} premios legendarios es un personaje que te falta: ${new Intl.ListFormat('es',{type:'disjunction'}).format(characters)}.</p>`:'';
     return `<div class="battery"><p><b>Batería</b><span>${Math.floor(state.charge)} / ${REWARD.charge.full}</span></p><div class="battery-bar" role="img" aria-label="Batería al ${Math.floor(state.charge)} por ciento"><i style="--m:${state.charge/REWARD.charge.full}"></i></div><small>Se carga jugando: reto de hoy +${REWARD.charge.today}, reto del archivo +${REWARD.charge.archive}, duelo +20. Llena, da un cofre Chispa.</small></div>
 <ul class="chest-shelf">${Chests.TYPES.map(card).join('')}</ul>
 <p class="chest-note">Los cofres se ganan jugando: Chispa al llenar la batería y al subir de nivel; Imán a los 3 días de racha; Rayo con las tres misiones de la semana y cada 5 niveles; Dinamo cada 10 niveles; Tormenta con las rachas de 7, 14, 30 y 50 días; Faraday a los 100 días de racha y cada 100 después. También se compran con faradios: ${left?`hoy puedes comprar ${left} más`:'hoy ya has comprado todos los que se puede'} (máximo ${Chests.BUY_CAP} al día).</p>

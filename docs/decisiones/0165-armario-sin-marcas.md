@@ -29,6 +29,7 @@ La tienda tenía 84 prendas con nombres y logotipos de marcas reales y cuatro pe
 - **Los cuatro personajes pueden salir en un cofre, pero casi nunca:** cuando un premio sale legendario, 1 de cada 1.000 veces es uno de los que faltan, elegido por igual (`CHARACTERS` y `CHARACTER_ODDS` en `dist/chests.js`). Lo pidió Luis: que salgan, con una probabilidad exageradamente baja.
   - Es una probabilidad fija, no un peso entre las legendarias que quedan: a quien ya tiene las demás no le sube. Si no le toca personaje, recibe el lote de faradios de siempre.
   - Vale para todos los cofres que dan legendarias y para la garantía del décimo. La pestaña Cofres lo dice en «Probabilidades».
+  - Solo con cuenta: jugando sin ella no salen ni se anuncian, porque al registrarse se perderían.
   - Siguen en `NOT_DRAWN`: no salen de la Fundición ni se aceptan como sacados de un cofre jugando sin cuenta. En la tienda se compran como siempre.
 - `tests/armario-propio.test.mjs` falla si vuelve una marca o un personaje de la lista a los nombres, los logotipos o el código que los dibuja.
 
