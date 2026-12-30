@@ -8,7 +8,7 @@ import path from 'node:path';
 import {createApi} from '../lib/api.mjs';
 import {fileStore} from '../lib/stores.mjs';
 import {MODERATION,createModeration,mailNotice,missing,readEmails,webhookNotice} from '../lib/moderacion.mjs';
-import {createCorreo,uuidDe} from '../lib/correo.mjs';
+import {createCorreo} from '../lib/correo.mjs';
 import {fileModeration,supabaseModeration} from '../lib/moderacion-store.mjs';
 import {filterWords,filterName} from '../lib/palabras.mjs';
 import {communityDay} from '../lib/comunidad.mjs';
@@ -278,13 +278,12 @@ try{
   {
     const HOUR=3600000,TO='persona@example.com, otra@example.com\n';
     const brevo=()=>{
-      const yo={sent:[],queue:new Map(),calls:0,down:false,seen:new Set()};
+      const yo={sent:[],queue:new Map(),calls:0,down:false,seen:new Map()};
       yo.fetch=async(url,init)=>{
         yo.calls++;if(yo.down==='cuelga')return new Promise(()=>{});if(yo.down)throw Error('no llega a persona@example.com con clave-de-mentira');
-        if(init.method==='DELETE')return new Response(null,{status:yo.queue.delete(url.split('/').at(-1))?204:404});
-        const mail=JSON.parse(init.body),key=mail.headers.idempotencyKey;if(yo.seen.has(key))return Response.json({code:'duplicate_parameter'},{status:400});yo.seen.add(key);
+        const mail=JSON.parse(init.body),key=mail.headers.idempotencyKey;if(clock-(yo.seen.get(key)??-Infinity)<1800000)return Response.json({code:'duplicate_parameter'},{status:400});yo.seen.set(key,clock);
         if(!mail.scheduledAt){yo.sent.push(mail);return Response.json({},{status:201})}
-        assert(Date.parse(mail.scheduledAt)>clock,'Se programa para después');yo.queue.set(mail.batchId,mail);return Response.json({},{status:202});
+        assert(Date.parse(mail.scheduledAt)>clock,'Se programa para después');yo.queue.set(key,mail);return Response.json({},{status:202});
       };
       yo.pass=()=>{for(const [id,mail] of yo.queue)if(Date.parse(mail.scheduledAt)<=clock){yo.queue.delete(id);yo.sent.push(mail)}};
       return yo;
@@ -297,31 +296,35 @@ try{
     {
       const post=brevo(),store=fileModeration(),mail=make(post,store);await tell(mail,store);
       const [one]=post.sent;assert.equal(post.sent.length,1);assert.deepEqual(one.to,[{email:'persona@example.com'},{email:'otra@example.com'}]);
-      assert.match(one.textContent,/mensaje del lobby, por acoso o amenazas/);assert.match(one.textContent,/11:05:00 \(hora de Madrid\)/);assert.match(one.textContent,/supabase\.com\/dashboard\/project\/abc123\/sql\/new/);assert.match(one.textContent,/report_resolve/);
+      assert.match(one.textContent,/mensaje del lobby, por acoso o amenazas/);assert.match(one.textContent,/11:05:00 \(hora de Madrid\)/);assert.match(one.textContent,/supabase\.com\/dashboard\/project\/abc123\/sql\/new/);assert.equal(one.textContent.match(/report_resolve\(1, /g).length,3,'Las tres órdenes llevan su número');assert.match(one.textContent,/copia solo una/);
       // Dos instancias, una detrás de otra: un solo correo más, al acabar la hora, con todas.
       const other=make(post,store);for(let i=0;i<3;i++){wait(60000);await tell(i%2?mail:other,store)}
       assert.equal(post.sent.length,1);assert.equal(post.queue.size,1);clock=Date.parse('2026-12-30T11:02:00Z');post.pass();
-      assert.equal(post.sent.length,2);assert.match(post.sent[1].subject,/^4 denuncias/);assert.match(post.sent[1].textContent,/La última: .*11:08:00/);
+      assert.equal(post.sent.length,2);assert.equal(post.sent[1].subject,'Hay más denuncias en Faraday.gg');assert.match(post.sent[1].textContent,/Hay más denuncias en esta hora: .*entre las 11:00 y las 12:00/);assert.match(post.sent[1].textContent,/report_resolve\(NÚMERO, /);assert.doesNotMatch(post.sent[1].textContent,/report_resolve\(\d/);
       // A la hora siguiente vuelve a salir enseguida.
       await tell(other,store);assert.equal(post.sent.length,3);assert.equal(post.sent[2].subject,'Denuncia nueva en Faraday.gg');
       for(const letter of post.sent)assert.doesNotMatch(JSON.stringify(letter),/ApodoSecreto|texto denunciado|nota privada|[a-f0-9]{64}/);
-      // Avalancha: no se programa uno por denuncia y solo queda uno en camino.
-      const calls=post.calls;for(let i=0;i<120;i++)await tell(i%2?mail:other,store);
-      assert.equal(post.queue.size,1);assert(post.calls-calls<40,'Pocas llamadas: '+(post.calls-calls));assert.match([...post.queue.values()][0].subject,/^Al menos 100 denuncias/);
+      // Avalancha en las dos medias horas: dos correos en camino, no uno por denuncia. El siguiente es de otra hora.
+      for(let i=0;i<120;i++){wait(28000);await tell(i%2?mail:other,store)}
+      assert.equal(post.sent.length,3);assert.equal(post.queue.size,2);
       assert.deepEqual([...mail.logs,...other.logs],[]);
     }
-    // Dos instancias a la vez: puede sobrar un correo, pero ninguna denuncia se queda sin aviso.
+    // Dos instancias a la vez: ninguna denuncia se queda sin aviso.
     {
       const post=brevo(),store=fileModeration(),[a,b]=[make(post,store),make(post,store)],ids=[await add(store),await add(store),await add(store)];
       await Promise.all(ids.map((id,i)=>(i%2?a:b).notify({id,kind:'lobby',reason:'acoso'})));wait(HOUR+120000);post.pass();
-      assert(post.sent.length>=2&&post.sent.length<=3);assert(post.sent.some(one=>/^3 denuncias/.test(one.subject)));
+      assert.equal(post.sent.length,2);
     }
-    // Si no se puede contar, se avisa igual. Si falla cancelar o programar, el que ya estaba en camino se queda.
+    // Brevo caído en las primeras y bien después: la siguiente lo repara.
     {
-      const post=brevo(),store=fileModeration(),blind=make(post,{...store,recent:async()=>{throw Error('sin tabla')}});await tell(blind,store);assert.equal(post.sent.length,1);
+      const post=brevo(),store=fileModeration(),mail=make(post,store);post.down=true;for(let i=0;i<5;i++)await assert.rejects(tell(mail,store));post.down=false;await tell(mail,store);assert.equal(post.queue.size,1);
+    }
+    // Si no se puede mirar si es la primera, un correo por media hora como mucho. Un fallo no quita el que ya estaba en camino.
+    {
+      const post=brevo(),store=fileModeration(),blind=make(post,{...store,recent:async()=>{throw Error('sin tabla')}});clock=Date.parse('2026-12-30T15:05:00Z');for(let i=0;i<50;i++)await tell(blind,store);assert.deepEqual([post.sent.length,post.queue.size],[0,1]);post.queue.clear();wait(1800000);
       const mail=make(post,store);await tell(mail,store);assert.equal(post.queue.size,1);post.down=true;await assert.rejects(tell(mail,store));assert.equal(post.queue.size,1);
       // El repaso diario recoge lo perdido y no se repite si no queda nada.
-      assert.equal(await mail.remind(),'pendiente');assert.doesNotMatch(mail.logs.join(),/example\.com|clave-de-mentira/);post.down=false;assert.equal(await mail.remind(),'avisado');assert.match(post.sent.at(-1).subject,/^3 denuncias sin revisar/);
+      assert.equal(await mail.remind(),'pendiente');assert.doesNotMatch(mail.logs.join(),/example\.com|clave-de-mentira/);post.down=false;assert.equal(await mail.remind(),'avisado');assert.match(post.sent.at(-1).subject,/^52 denuncias sin revisar/);assert.match(post.sent.at(-1).textContent,/report_resolve\(NÚMERO, /);
       assert.equal(await make(post,fileModeration()).remind(),'nada');assert.equal(await make(post,{open:async()=>{throw Error('42P01')}}).remind(),'nada');
     }
     // Con el correo caído o colgado, la denuncia se guarda y se contesta; nada de direcciones ni claves en el registro.
@@ -349,7 +352,6 @@ try{
     const asked=[],remote=supabaseModeration({endpoint:table=>'https://x.test/'+table,call:async url=>{asked.push(new URL(url));return Response.json([{id:4,kind:'liga',reason:'spam',created_at:'2026-12-30T10:00:00+00:00'}])}});
     assert.deepEqual(await remote.recent({from:Date.parse('2026-12-30T10:00:00Z'),before:9}),[{id:4,kind:'liga',reason:'spam',at:Date.parse('2026-12-30T10:00:00Z')}]);await remote.open();
     assert.deepEqual(['created_at','id','select'].map(key=>asked[0].searchParams.get(key)),['gte.2026-12-30T10:00:00.000Z','lt.9','id,kind,reason,created_at']);assert.equal(asked[1].searchParams.get('status'),'eq.abierta');
-    assert.match(uuidDe('denuncias-lote:1'),/^[\da-f-]{36}$/);
   }
   console.log('OK: denuncias, bloqueos, sanciones y preguntas ocultas en el lobby, los duelos, los amigos, las ligas, el Salón y la comunidad; topes, invitados, aplicación de iOS y migración sin aplicar.');
 }finally{fs.rmSync(root,{recursive:true,force:true})}
