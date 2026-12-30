@@ -42,6 +42,8 @@ node tests/ascension.test.mjs
 node tests/ascension-api.test.mjs
 node tests/ascension-banco.test.mjs
 node tests/ascension-anuncios.test.mjs
+node tests/ascension-servidor.test.mjs
+node tests/ascension-final.test.mjs
 node tests/ascension-chart.test.mjs
 node tests/ascension-flight.test.mjs
 node tests/aparatos.test.mjs
@@ -87,13 +89,13 @@ Las reglas y los premios están en la [decisión 0150](docs/decisiones/0150-guia
 
 ## Probar Ascensión
 
-Con `node preview-server.mjs`, abre «Ascensión» en la portada o en «Juega» del menú. Son siete categorías y 45 segundos por respuesta. La rareza editorial suma 10, 30, 60, 85 o 100 puntos y el propulsor recorre diez metros por punto. Un hallazgo «1 de un millón» vale 100 puntos y da 1.500 m de vuelo, incluidos 500 de impulso extra. Cada partida combina cuatro categorías familiares, dos de descubrimiento y una difícil, de siete temas distintos. Al menos un turno de descubrimiento cruza dos condiciones verificables. Las erratas claras se aceptan en el primer envío. Si hay varias coincidencias igual de cercanas, puedes reintentar mientras quede tiempo. Después de cada respuesta puedes descubrir ejemplos de otros niveles y consultar las fuentes.
+Con `node preview-server.mjs`, abre «Ascensión» en la portada o en «Juega» del menú. Son siete categorías, con tres segundos para leer y 45 para responder. La rareza editorial suma 10, 15, 30, 60, 85 o 100 puntos y el propulsor recorre diez metros por punto. Un hallazgo «1 de un millón» vale 100 puntos y da 1.500 m de vuelo, incluidos 500 de impulso extra. Cada partida combina cinco listas abiertas de la vida diaria y dos cerradas, de siete temas distintos. Las erratas claras se corrigen solas; si algo solo se parece, te pregunta «¿Querías decir…?». Al llegar el tiempo a cero se envía lo que hayas escrito. Las listas completas y las fuentes están al final.
 
 El vuelo llena la ventana desde la plataforma hasta el espacio. El avatar lleva un propulsor y la tarjeta permanece legible a su lado en escritorio y debajo en móvil. El sonido distingue la fuerza del vuelo y las rarezas. Puedes seguir a la pregunta siguiente durante el vuelo, saltarlo o repetirlo. Con movimiento reducido, ves directamente la posición alcanzada.
 
 La edición diaria cambia a medianoche de Madrid: termina antes. La clasificación usa solo primeras partidas diarias terminadas de la misma edición y entorno; las prácticas quedan fuera y se desbloquean al terminar: una por anuncio de prueba (primero de 15 segundos, siguientes de 60), sin límite diario, o sin anuncios con Plus. Retomar una práctica abierta no exige otro anuncio. El gráfico incluye barras reales, curva normal ajustada desde dos resultados ajenos distintos y marca de tu puntuación. Cerrar o recargar conserva el progreso en el servidor y el tiempo sigue corriendo. «Personalizar» abre el armario en Ascensión para elegir un gesto por nivel de puntuación. La ropa y los emotes no cambian los puntos.
 
-El banco propio contiene 3.570 respuestas en 57 categorías. Se distribuye únicamente en la función del servidor, fuera de `dist/`. Fuentes, licencias y reproducción editorial en [research/ascension-fuentes.md](research/ascension-fuentes.md). Las pruebas `ascension`, `ascension-api`, `ascension-banco`, `ascension-anuncios` y `ascension-chart` cubren reglas, reloj, concurrencia, HTTP, persistencia, catálogo, desbloqueo con anuncios y curva. En local se guarda en `ascension.json` junto a `ANSWERS_FILE`; Vercel usa la tabla privada `ascension_runs`, cuya [migración](docs/base-de-datos.md#ascension) ya está aplicada con autorización de Álvaro. No requiere nuevas variables ni dependencias.
+El banco propio contiene unas 29.000 respuestas en 99 categorías. Se distribuye únicamente en la función del servidor, fuera de `dist/`. Fuentes, licencias y reproducción editorial en [research/ascension-fuentes.md](research/ascension-fuentes.md). Las pruebas `ascension`, `ascension-api`, `ascension-banco`, `ascension-anuncios`, `ascension-servidor`, `ascension-final` y `ascension-chart` cubren reglas, reloj, concurrencia, HTTP, persistencia, catálogo, desbloqueo con anuncios y curva. En local se guarda en `ascension.json` junto a `ANSWERS_FILE`; Vercel usa la tabla privada `ascension_runs`, cuya [migración](docs/base-de-datos.md#ascension) ya está aplicada con autorización de Álvaro. No requiere nuevas variables ni dependencias.
 
 ## Probar las ofertas de Plus
 

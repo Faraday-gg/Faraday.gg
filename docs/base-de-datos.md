@@ -703,13 +703,13 @@ La migración `20261119055720_ascension` está aplicada en el único proyecto co
 | `edition` | `text` | Huella de la versión y de las siete categorías de la partida. |
 | `score` | `integer` | Puntuación acumulada entre 0 y 700, calculada por el servidor. |
 | `finished_at` | `timestamptz` | Se completa al resolver la séptima respuesta. |
-| `state` | `jsonb` | Estado privado: categorías con sus respuestas, fase, plazos y resultados. |
+| `state` | `jsonb` | Estado privado: identificadores de las siete categorías (`v:2`; las filas antiguas llevan la copia entera), fase, plazos y resultados. |
 
 La clave primaria es `(scope, day, player_hash, game)`. `ascension_daily_scores` indexa `(scope, day, edition, score DESC, player_hash)` solo para `game=0` y `finished_at IS NOT NULL`. Las inserciones ignoran conflictos sin sobreescribir y las actualizaciones filtran la versión anterior; el servidor reintenta tras un conflicto.
 
 RLS está activado; `public`, `anon` y `authenticated` no tienen permisos. Solo `service_role` tiene SELECT, INSERT y UPDATE. No hay políticas públicas: el aviso informativo «RLS enabled, no policy» es deliberado para esta tabla privada, igual que las demás tablas de servidor. La revisión posterior confirmó `anon_select=false`, `authenticated_select=false` y permisos de escritura del servidor. No se permite consultar el JSON desde el navegador; `/api/ascension` devuelve una vista limitada sin respuestas futuras ni identidades de rivales.
 
-No se guardan los textos rechazados. Los resultados admitidos conservan el nombre canónico, puntos y fuentes. La clasificación devuelve puntuaciones agregadas de diarias de la misma edición y excluye prácticas. El almacén local es `ascension.json`, al lado del archivo de respuestas configurado. Las pruebas usan datos temporales y Supabase simulado; no insertan jugadores de prueba en la base compartida.
+De los textos rechazados solo se guarda el último de una ronda perdida por tiempo (`guess`), para enseñárselo a quien lo escribió; se borra con la cuenta. Los resultados admitidos conservan el nombre canónico, puntos y fuentes. La clasificación devuelve puntuaciones agregadas de diarias de la misma edición y excluye prácticas. El almacén local es `ascension.json`, al lado del archivo de respuestas configurado. Las pruebas usan datos temporales y Supabase simulado; no insertan jugadores de prueba en la base compartida.
 
 ## Continuación con anuncios
 

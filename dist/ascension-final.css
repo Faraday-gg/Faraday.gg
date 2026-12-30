@@ -1,0 +1,151 @@
+/* El final de Ascensión (ascension-final.js). El armazón, los botones y los colores base son de ascension.css. */
+.ascension-dialog{--tier:#7f8da3}
+.ascension-dialog [data-tier=common]{--tier:#b9c6d6}
+.ascension-dialog [data-tier=seen]{--tier:#f0986f}
+.ascension-dialog [data-tier=familiar]{--tier:#8fdcae}
+.ascension-dialog [data-tier=rare]{--tier:#7cc6ff}
+.ascension-dialog [data-tier=deep]{--tier:#c5a9ff}
+.ascension-dialog [data-tier=summit]{--tier:#ffd257}
+.ascension-dialog [data-tier=million]{--tier:#fff0b8}
+
+/* La nota ya está en grande: arriba no hace falta repetirla ni el progreso de las rondas. */
+.ascension-dialog:has(.ascension-final) .ascension-roundline{display:none}
+.ascension-final :is(p,ol,ul){margin:0;padding:0}
+.ascension-final :is(ol,ul){list-style:none}
+.asf-pixel{display:block;flex:none}
+
+.asf-first{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px;align-items:center}
+.asf-first>*{grid-column:1/-1}
+.asf-first .ascension-eyebrow{margin-bottom:10px}
+.asf-first>.asf-score{grid-column:1;grid-row:2/4;display:flex;align-items:flex-end;gap:7px}
+.asf-score b{font:750 clamp(54px,15.5vw,68px)/.82 var(--num,var(--display,sans-serif));letter-spacing:-.065em;font-variant-numeric:tabular-nums}
+.asf-score small{color:var(--as-muted);font-size:11px;line-height:1.25}
+.ascension-final .asf-first h3{grid-column:2;margin:0;color:var(--as-accent);font-size:clamp(20px,5.8vw,25px);line-height:1.08;text-wrap:balance}
+.ascension-final .asf-line{grid-column:2;margin-top:4px;color:var(--as-soft);font-size:13px;line-height:1.35;text-wrap:pretty}
+
+.asf-part.is-standing{margin-top:14px}
+div.asf-standing strong{font-size:16px}
+div.asf-standing p{margin-top:2px;color:var(--as-muted);font-size:12px;line-height:1.4}
+.ascension-final .asf-standing summary{display:flex;align-items:center;gap:2px 10px;min-height:44px;padding:4px 0;list-style:none}
+.asf-standing summary::-webkit-details-marker{display:none}
+.asf-standing summary strong{font-size:17px;white-space:nowrap;color:var(--as-ink)}
+.asf-standing summary span{margin-left:auto;color:var(--as-muted);font-size:12px;font-weight:600;text-align:right}
+.asf-standing summary::after,.asf-go{flex:none;width:16px;height:16px;fill:none;stroke:var(--as-muted);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.asf-standing summary::after{content:'';width:7px;height:7px;margin:-3px 3px 0 4px;border:solid var(--as-muted);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.asf-standing[open] summary::after{margin-top:4px;transform:rotate(225deg)}
+.asf-standing .ascension-distribution{margin:4px 0 12px}
+.asf-standing .ascension-chart-note{margin-top:6px;color:var(--as-muted);font-size:11px;line-height:1.45}
+
+/* Las siete subidas. El hueco de arriba es para el dibujo y la cifra de quien llega al techo. */
+.asf-climbs{
+  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
+  height:clamp(136px,23svh,196px);margin-top:12px;padding:46px 6px 0;
+  border-radius:16px;overflow:hidden;
+  background:linear-gradient(#0a1130,#14305c 58%,#2f6190);
+}
+.asf-climb{position:relative;min-width:0}
+.asf-climb i{
+  position:absolute;left:50%;bottom:0;width:min(26px,70%);height:calc(var(--rise)*1%);min-height:3px;
+  border-radius:13px 13px 0 0;background:linear-gradient(var(--tier),color-mix(in srgb,var(--tier) 22%,transparent));
+  transform:translateX(-50%);transform-origin:bottom;
+}
+.asf-climb>span{position:absolute;left:0;right:0;bottom:calc(var(--rise)*1% + 5px);display:grid;justify-items:center;gap:3px}
+.asf-climb b{order:-1;color:var(--as-ink);font:750 12px/1 var(--num,var(--font));font-variant-numeric:tabular-nums}
+.asf-climb[data-tier=million] .asf-pixel{filter:drop-shadow(0 0 5px #ffdc6d)}
+@keyframes asf-climb{from{transform:translateX(-50%) scaleY(0)}}
+@keyframes asf-arrive{from{opacity:0;translate:0 26px}}
+.asf-climb i{animation:asf-climb .5s calc(var(--turn)*70ms) cubic-bezier(.2,.8,.3,1) backwards}
+.asf-climb>span{animation:asf-arrive .5s calc(var(--turn)*70ms) cubic-bezier(.2,.8,.3,1) backwards}
+
+.ascension-play .asf-share{width:100%;min-height:50px;margin-top:14px;font-size:16px}
+.ascension-final .asf-status{color:var(--as-soft);font-size:12px;text-align:center}
+.asf-status:not(:empty){margin-top:8px!important}
+
+.asf-part{margin-top:24px}
+.asf-part:empty{display:none}
+.ascension-final .asf-part h4{margin:0 0 3px}
+.ascension-final .asf-hint{color:var(--as-muted);font-size:13px;line-height:1.45}
+.asf-hint strong{color:var(--as-accent)}
+.ascension-final .asf-answers{display:grid;gap:7px;margin-top:11px}
+.asf-answer{
+  display:flex;align-items:center;gap:11px;width:100%;min-height:58px;padding:8px 9px 8px 8px;
+  border:0;border-radius:14px;background:#d4e6ff12;color:var(--as-ink);font-family:var(--font);text-align:left;cursor:pointer;
+}
+.asf-badge{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:color-mix(in srgb,var(--tier) 24%,#0c1629)}
+.asf-what{flex:1;min-width:0;display:grid;gap:2px}
+.asf-what b{font-size:16px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.asf-what b::first-letter,.asf-group li::first-letter{text-transform:uppercase}
+.asf-answer[data-tier=miss] b{color:var(--as-muted);font-weight:600}
+.asf-what small{display:flex;flex-wrap:wrap;gap:0 8px;color:var(--as-muted);font-size:12px;line-height:1.35}
+.asf-what em{color:var(--tier);font-style:normal;font-weight:700}
+.asf-answer[data-tier=miss] em{color:var(--as-muted)}
+.asf-answer>strong{color:var(--tier);font:750 19px/1 var(--num,var(--display,sans-serif));font-variant-numeric:tabular-nums}
+.asf-go{margin-left:-6px}
+@media(hover:hover){.asf-answer:hover{background:#d4e6ff20}}
+
+.ascension-final .asf-streak{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 7px;font-size:16px}
+.asf-streak b{color:var(--as-accent);font:750 34px/1.1 var(--num,var(--display,sans-serif));letter-spacing:-.04em}
+.asf-streak small{margin-left:auto;color:var(--as-muted);font-size:12px}
+.asf-progress{height:8px;margin:6px 0 8px;border-radius:8px;overflow:hidden;background:#d4e6ff1f}
+.asf-progress i{display:block;height:100%;border-radius:8px;background:var(--as-accent)}
+.ascension-final .asf-crew{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0 9px}
+.asf-crew li{display:grid}
+.asf-crew button,.asf-crew .is-locked{
+  display:grid;justify-items:center;align-content:start;gap:5px;width:100%;min-height:92px;padding:9px 2px 8px;
+  border:2px solid transparent;border-radius:14px;background:#d4e6ff12;color:var(--as-ink);font-family:var(--font);text-align:center;
+}
+.asf-crew button{cursor:pointer}
+.asf-crew button[aria-pressed=true]{border-color:var(--as-accent);background:#ffd48c1f}
+.asf-crew canvas{width:44px;height:44px;object-fit:contain;image-rendering:pixelated}
+.asf-crew b{font-size:11px;font-weight:650;line-height:1.15}
+.asf-crew small{color:var(--as-muted);font-size:11px}
+.asf-crew .is-locked{background:#d4e6ff0a}
+.asf-crew .is-locked canvas{filter:brightness(0) invert(.62);opacity:.5}
+.asf-crew .is-locked b{color:var(--as-muted)}
+
+.asf-part.is-countdown:not(:empty){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;padding:14px 15px;border-radius:14px;background:#d4e6ff12;font-size:14px}
+.is-countdown strong{color:var(--as-accent);font-variant-numeric:tabular-nums}
+.is-countdown small{color:var(--as-muted);font-size:12px}
+
+/* La lista completa: hoja desde abajo en el móvil, ventana centrada en ordenador. */
+.asf-list{
+  width:100%;max-width:600px;height:90dvh;max-height:none;margin:auto auto 0;padding:0;overflow:auto;overscroll-behavior:contain;
+  border:0;border-radius:22px 22px 0 0;background:#101b2c;color:var(--as-ink);
+}
+.asf-list::backdrop{background:#060b16b8}
+.asf-list header{position:sticky;top:0;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:2px 12px;padding:15px 12px 12px 18px;background:#101b2c}
+.asf-list header .ascension-eyebrow{margin:0}
+.ascension-dialog .asf-list .ascension-icon-button{grid-column:2;grid-row:1/3}
+.ascension-final .asf-list h3{margin:0;font-size:20px;line-height:1.2;letter-spacing:-.025em}
+.asf-list-body{padding:0 18px calc(24px + env(safe-area-inset-bottom))}
+.ascension-final .asf-list-line{margin-top:10px;font-size:15px;font-weight:650;line-height:1.4}
+.asf-list-body>.game-primary{margin-top:14px}
+.asf-group h4 .asf-pixel{width:24px}
+.asf-search{display:block;margin-top:12px}
+.asf-found:not(:empty){margin-top:8px!important}
+.asf-group{margin-top:20px}
+.ascension-final .asf-group h4{display:flex;align-items:center;gap:9px;margin:0 0 9px;color:var(--tier);font-size:17px}
+.asf-group h4 small{margin-left:auto;color:var(--as-muted);font:600 12px/1 var(--font)}
+.asf-group ul{display:flex;flex-wrap:wrap;gap:6px}
+.asf-group li{display:inline-block;max-width:100%;padding:7px 11px;border-radius:10px;background:color-mix(in srgb,var(--tier) 13%,#101b2c);font-size:14px;line-height:1.25;overflow-wrap:anywhere}
+.asf-group li.is-own{background:var(--tier);color:#111b2d;font-weight:750}
+.asf-list [hidden]{display:none}
+.asf-list footer{margin-top:26px}
+.ascension-final .asf-list footer h4{margin:0 0 4px;font-size:15px}
+.asf-list footer a{display:inline-block;padding-block:7px;color:var(--as-accent);font-size:13px;line-height:1.35;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}
+
+@media(min-width:761px){
+  .asf-list{height:auto;max-height:min(760px,88dvh);margin:auto;border-radius:22px}
+  .asf-score b{font-size:76px}
+  .ascension-final .asf-first h3{font-size:29px}
+  .ascension-final .asf-line{font-size:14px}
+}
+@media(max-width:340px){
+  /* Altura y «Personalizar» en una línea: en dos, la altura tapaba al avatar. */
+  .ascension-dialog:has(.ascension-final) .ascension-altitude span{display:none}
+  .asf-first{column-gap:10px}
+  .asf-crew{gap:4px!important}
+  .asf-crew b{font-size:11px;letter-spacing:-.02em}
+  .asf-climbs{padding-inline:2px}
+}
+@media(prefers-reduced-motion:reduce){.asf-climb i,.asf-climb>span{animation:none}}

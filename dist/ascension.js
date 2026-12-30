@@ -1,35 +1,39 @@
 // El servidor guarda respuestas, reloj y puntos. El navegador muestra el vuelo.
+// Cada pregunta pasa por cuatro momentos (data-stage): leer (read), escribir (answer), volar (fly) y llegar (land).
+// El premio no se enseña hasta que el avatar llega.
 (()=>{
   const dialog=document.getElementById('ascension-dialog'),content=document.getElementById('ascension-content'),stage=document.getElementById('ascension-scene');
   if(!dialog||!window.AscensionFlight)return;
   const alert=document.getElementById('ascension-alert'),steps=document.getElementById('ascension-steps'),modeLine=document.getElementById('ascension-mode');
+  const dock=document.getElementById('ascension-dock'),input=document.getElementById('ascension-answer'),send=document.getElementById('ascension-submit');
+  const clockSlot=document.getElementById('ascension-clock-slot'),alertSlot=alert.parentNode;
   const fmt=new Intl.NumberFormat('es-ES',{maximumFractionDigits:0,useGrouping:'always'}).format,esc=value=>escapeHtml(String(value??''));
-  const points=n=>`${n} ${n===1?'punto':'puntos'}`;
+  const points=n=>`${fmt(n)} ${n===1?'punto':'puntos'}`;
   const metres=document.getElementById('ascension-metres'),zone=document.getElementById('ascension-zone');
-  const canAutoFocus=matchMedia('(pointer: fine)');
   function paintFlight({height,zone:label}){
     const value=fmt(Math.floor(height));
     if(metres.textContent!==value)metres.textContent=value;
     if(zone.textContent!==label)zone.textContent=label;
-  }
-  function focusAnswer(){
-    if(canAutoFocus.matches)content.querySelector('#ascension-answer')?.focus({preventScroll:true});
   }
   const motion=matchMedia('(prefers-reduced-motion: reduce)'),reduced=()=>motion.matches;
   window.PlusOffers?.register('ascension',{
     title:'Tu próxima aventura empieza en Faraday.',
     description:window.FaradayApp?.plus===false?'':'Sigue ascendiendo sin anuncios con Faraday Plus. También puedes continuar gratis viendo un anuncio de prueba.'
   });
+  const READ=3000,MATE='faraday:ascension:acompanante';
   let run=null,scene=null,opener=null,token=0,controller=null,pending=false,ticker=0,offset=0,timeoutSent=false,flying=false;
-  let replayKey='',syncAfterFlight=false,clockCue=false,warn=null; // warn: avisos hablados del reloj (round-timer.js)
+  let replayKey='',syncAfterFlight=false,lastCue=0,warn=null; // warn: avisos hablados del reloj (round-timer.js)
+  let closedKey='',askedKey='',paintedKey='',landedAt=0,counter=0;
   const audio=window.AscensionAudio;
   const refs=()=>({date:run.date,game:run.game,round:run.round});
   const viewKey=value=>value?`${value.date}:${value.game}:${value.round}:${value.phase}`:'';
+  const tierOf=one=>one.bonusHeight?'million':one.tier?.id||'miss';
   let offline=false; // el aviso a la vista es el de sin conexión: se quita solo en cuanto el servidor vuelve a responder
-  // El aviso va pegado al campo y a la vista: con el teclado abierto, debajo de la tarjeta no se leía.
-  const show=()=>{if(alert.textContent)alert.scrollIntoView?.({block:'nearest'})};
+  // Al escribir, el aviso va en su hueco, justo encima del campo, para que nada se mueva. En el resto, bajo la tarjeta.
+  const show=()=>{if(alert.textContent&&run?.phase!=='question')alert.scrollIntoView?.({block:'nearest'})};
   function notice(message,lost=false){
-    const form=content.querySelector('#ascension-form');if(form)form.after(alert);else content.parentNode?.append(alert);
+    if(run?.phase==='question'){if(alert.parentNode!==alertSlot)alertSlot.append(alert)}
+    else if(alert.previousElementSibling!==content)content.after?.(alert);
     alert.textContent=message||'';offline=lost;show();
   }
   // La respuesta confirmada que no llegó por la red: se manda sola al volver, si queda tiempo. El reloj es del servidor.
@@ -55,13 +59,51 @@
   const cutNote=()=>'Se ha ido la corriente. '+(!owed()?'Revisa tu conexión e inténtalo de nuevo.':run.deadline-offset>Date.now()?'Tu respuesta se envía sola al volver, si queda tiempo.':'Se acabó el tiempo antes de poder enviar tu respuesta.');
   function resend(){
     if(!dialog.open||pending||run?.phase!=='question'||run.deadline<=Date.now()+offset||!lostAnswer())return;
-    const input=content.querySelector('#ascension-answer');if(input)input.value=lostAnswer();
+    input.value=lostAnswer();
     submit(lostAnswer());
   }
   function stopClock(){clearInterval(ticker);ticker=0}
-  function mount(){if(!scene)scene=AscensionFlight.mount(stage,Progress.look(),{onProgress:paintFlight});else scene.refreshLook(Progress.look())}
+  const mate=()=>{try{return localStorage.getItem(MATE)||''}catch{return ''}};
+  // El propulsor queda dorado tras «1 de un millón». Mientras vuela la última respuesta, aún no cuenta: lo delataría.
+  const gild=(hold=false)=>scene?.gild?.(Boolean(run?.results?.slice(0,hold?-1:undefined).some(one=>one.bonusHeight)));
+  function mount(){
+    if(scene){scene.refreshLook(Progress.look());return}
+    scene=AscensionFlight.mount(stage,Progress.look(),{onProgress:paintFlight});
+    scene?.companion?.(mate());fit();
+  }
+  // Dónde cabe el avatar en cada momento: entre la pregunta y el campo, sobre la ficha del resultado o en el hueco que
+  // deja la tarjeta. La escena lo lleva hasta allí con suavidad.
+  function place(instant=false){
+    const view=scene?.frame&&dialog.open&&dialog.getBoundingClientRect?.();
+    if(!view?.height)return;
+    const box=selector=>dialog.querySelector(selector)?.getBoundingClientRect(),now=dialog.dataset.stage;
+    let top=box('.ascension-hud')?.bottom??view.top,bottom=view.bottom,x=.5;
+    if(now==='read'||now==='answer'){
+      top=box('.ascension-ask-top')?.bottom??top;
+      if(now==='answer')bottom=dock.getBoundingClientRect().top;
+    }else if(now==='fly'||now==='land')bottom=box('.ascension-ficha')?.top??bottom;
+    else{
+      const gap=box('.ascension-expedition');
+      if(gap?.height){top=Math.max(top,gap.top);bottom=Math.min(view.bottom,gap.bottom);x=(gap.left+gap.width/2-view.left)/view.width}
+    }
+    const head=box('.ascension-hud')?.bottom??view.top;
+    scene.frame({x,y:((top+bottom)/2-view.top)/view.height,room:bottom-top,top:(head-view.top)/view.height},instant);
+  }
+  function setStage(name){
+    if(dialog.dataset.stage!==name)dialog.dataset.stage=name;
+    place();
+  }
+  // Con el teclado abierto, la pantalla es lo que queda a la vista: el campo va pegado encima del teclado.
+  const viewport=window.visualViewport;
+  function fit(){
+    if(!dialog.open||!dialog.style?.setProperty)return;
+    const whole=!viewport||viewport.scale>1.01;
+    for(const [name,value] of [['--as-view',viewport?.height],['--as-top',viewport?.offsetTop]]){
+      if(whole)dialog.style.removeProperty(name);else dialog.style.setProperty(name,`${value}px`);
+    }
+    place();
+  }
   const cue=points=>points>=100?'clavada':points>=85?'acierto':points>=60?'cerca':points>=30?'lejos':points>0?'fallo':'ko';
-  const sources=result=>(result.sources||[]).map(source=>`<li><a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.title)}</a></li>`).join('');
   async function request(action,extra={}){
     const stamp=token;
     await playerReady;
@@ -74,15 +116,29 @@
     }finally{clearTimeout(timer);if(controller===activeController)controller=null}
   }
   function adopt(data){run=data;recall();if(Array.isArray(data?.results))window.Progress?.tally?.('ascension',`${data.date}:${data.game}`,data.results.map(one=>one.height),data.rounds,data.results.map(one=>one.points===100));offset=data.now-Date.now();timeoutSent=false;paintTop()}
-  function paintTop(){
+  // hold: la última respuesta aún está volando y su casilla no se pinta.
+  function paintTop(hold=false){
     dialog.dataset.phase=run.phase;
-    modeLine.innerHTML=`<strong>${run.game?`Práctica ${run.game}`:'Edición diaria'}</strong><span>${run.phase==='finished'?`${fmt(run.score)} puntos`:`Pregunta ${Math.min(run.round+1,run.rounds)}/${run.rounds}`}</span>`;
-    steps.innerHTML=Array.from({length:run.rounds},(_,i)=>`<li class="${i<run.results.length?'done':i===run.round?'active':''}" aria-label="Pregunta ${i+1}${i<run.results.length?`, ${run.results[i].points} puntos`:''}"></li>`).join('');
+    const done=run.results.length-(hold?1:0);
+    modeLine.innerHTML=`<strong>${run.game?`Práctica ${run.game}`:'Diaria'}</strong><span>${run.phase==='finished'?`${fmt(run.score)} puntos`:`${Math.min(run.round+1,run.rounds)} de ${run.rounds}`}</span>`;
+    steps.innerHTML=Array.from({length:run.rounds},(_,i)=>{
+      const one=i<done?run.results[i]:null;
+      return `<li class="${one?'done':i===run.round?'active':''}"${one?` data-tier="${esc(tierOf(one))}"`:''} aria-label="Pregunta ${i+1}${one?`, ${one.points} puntos`:''}"></li>`;
+    }).join('');
   }
   function button(label,action,primary=true,extra=''){return `<button class="game-${primary?'primary':'secondary'}" type="button" data-ascension="${action}" ${extra}>${label}</button>`}
+  // El campo no se quita nunca de la página; fuera de la pregunta no se ve ni se alcanza con el tabulador.
+  function dockOff(){
+    dock.setAttribute?.('aria-hidden','true');input.tabIndex=-1;send.disabled=true;clockSlot.innerHTML='';
+    if(document.activeElement===input)input.blur();
+  }
   function render({animate=false}={}){
-    if(run.phase==='result')content.querySelector('#ascension-answer')?.blur?.();
-    stopClock();paintTop();mount();dialog.scrollTop=0;
+    if(run.phase!=='question')dockOff();
+    window.cancelAnimationFrame?.(counter);
+    stopClock();paintTop();mount();
+    // Refrescar la misma pantalla (el final, al volver a la pestaña) no la sube arriba.
+    if(paintedKey!==viewKey(run)){paintedKey=viewKey(run);dialog.scrollTop=0}
+    gild(run.phase==='result'&&animate);
     if(run.phase==='ready')ready();else if(run.phase==='question')question();else if(run.phase==='result')result(animate);else summary();
     notice();
   }
@@ -94,39 +150,71 @@
       <p class="ascension-lead">Encuentra una respuesta válida. Cuanto más rara sea, más lejos volará tu avatar.</p>
       <div class="ascension-actions">${button(first?'Despegar ↑':`Continuar · pregunta ${run.round+1}`,'start')}</div>
       <details class="ascension-fine"><summary>Cómo se juega</summary>
-        <p>${run.rounds} preguntas y ${run.seconds} segundos para cada una. Puedes pasar o reintentar una respuesta desconocida mientras quede tiempo.</p>
-        <p>Ganas de 10 a 100 puntos por respuesta y 10 m por punto. «1 de un millón» es un nivel editorial de rareza extrema que añade 500 m de impulso.</p>
+        <p>${run.rounds} preguntas. Tienes ${READ/1000} segundos para leer cada una y ${run.seconds} para responder; al acabar el tiempo se envía lo que hayas escrito. Puedes pasar o probar otra respuesta mientras quede tiempo.</p>
+        <p>Ganas de 10 a 100 puntos por respuesta y 10 m por punto. Lo raro vuela más tiempo y el premio se ve al llegar; un toque salta el vuelo. «1 de un millón» es un nivel editorial de rareza extrema que añade 500 m de impulso.</p>
         ${run.game?'<p>Las prácticas quedan fuera de la clasificación diaria.</p>':`<p>La edición cambia a ${window.cambioDeDia?.().hora??'medianoche de Madrid'}. Al terminar puedes abrir prácticas con ${window.FaradayApp?.anuncios===false?'una recarga':'un anuncio de prueba o con Plus'}.</p>`}
       </details></section>`;
+    setStage('ready');
     content.querySelector('h3').focus({preventScroll:true});
   }
   function question(){
-    clockCue=false;warn=window.RoundTimer?.avisos(run.seconds,Math.ceil((run.deadline-(Date.now()+offset))/1000));
+    const now=Date.now()+offset;
+    lastCue=0;warn=window.RoundTimer?.avisos(run.seconds,Math.ceil((run.deadline-Math.max(now,run.opensAt||0))/1000));
     scene.setState('thinking',{height:run.height,round:run.round+1});
-    content.innerHTML=`<section class="ascension-card">
-      <div class="ascension-clock" aria-label="Tiempo disponible"><div class="ascension-clock-track" aria-hidden="true"><i></i></div><strong id="ascension-seconds">${run.seconds} s</strong></div>
-      <h3 class="ascension-question" id="ascension-question" tabindex="-1">${esc(run.current.title)}</h3><p class="ascension-lead">${esc(run.current.description)}</p>
-      <form class="ascension-entry" id="ascension-form">
-        <label class="ascension-sr" for="ascension-answer">Tu respuesta</label>
-        <input class="ascension-input" id="ascension-answer" aria-describedby="ascension-question" type="text" autocomplete="off" autocapitalize="sentences" enterkeyhint="go" spellcheck="false" maxlength="120" placeholder="Tu respuesta" required>
-        <button class="game-primary" type="submit" id="ascension-submit">Confirmar</button>
-      </form>
-      <div class="ascension-question-footer"><button type="button" class="ascension-skip" data-ascension="pass">Pasar pregunta</button><p>${fmt(run.current.count||0)} respuestas válidas</p></div>
+    if(askedKey!==roundKey()){askedKey=roundKey();input.value=lostAnswer()}
+    content.innerHTML=`<section class="ascension-card ascension-ask">
+      <div class="ascension-ask-top">
+        <h3 class="ascension-question" id="ascension-question" tabindex="-1">${esc(run.current.title)}</h3>
+        <p class="ascension-countdown" aria-hidden="true">El reloj arranca en <span class="ascension-dial"><b id="ascension-count">${READ/1000}</b></span></p>
+        <div class="ascension-ask-row">
+          <details class="ascension-hint"><summary>Qué vale</summary><p>${esc(run.current.description)} Hay ${fmt(run.current.count||0)} respuestas válidas.</p></details>
+          <button type="button" class="ascension-skip" data-ascension="pass">Pasar pregunta</button>
+        </div>
+      </div>
     </section>`;
-    if(!canAutoFocus.matches)content.querySelector('h3').focus({preventScroll:true});
-    tick();ticker=setInterval(tick,150);
-    if(!pending)focusAnswer();
+    clockSlot.innerHTML=`<div class="ascension-clock ascension-dial" role="timer" aria-label="Tiempo disponible"><strong id="ascension-seconds">${run.seconds}</strong></div>`;
+    dock.removeAttribute?.('aria-hidden');input.tabIndex=0;send.disabled=pending;
+    // Con el foco ya en el campo (se pidió en el toque), el lector de pantalla no pasa por el título: se le dice.
+    if(document.activeElement===input)window.decir?.(dialog,run.current.title);
+    dialog.dataset.stage='';tick();ticker=setInterval(tick,100);
   }
   function tick(){
     if(!run||run.phase!=='question'||!dialog.open)return;
-    const seconds=Math.max(0,Math.ceil((run.deadline-(Date.now()+offset))/1000)),clock=content.querySelector('.ascension-clock');
-    if(clock){clock.classList.toggle('is-urgent',seconds<=7);clock.style.setProperty('--remaining',String(Math.max(0,(run.deadline-Date.now()-offset)/(run.seconds*1000))));content.querySelector('#ascension-seconds').textContent=`${seconds} s`}
+    const now=Date.now()+offset,wait=(run.opensAt||0)-now;
+    if(wait>0){
+      if(dialog.dataset.stage!=='read'){
+        setStage('read');
+        if(document.activeElement!==input)content.querySelector('h3')?.focus({preventScroll:true});
+      }
+      const count=content.querySelector('#ascension-count'),value=String(Math.ceil(wait/1000));
+      if(count&&count.textContent!==value)count.textContent=value;
+      count?.parentNode.style?.setProperty('--remaining',String(Math.min(1,wait/READ)));
+      return;
+    }
+    if(dialog.dataset.stage!=='answer'){
+      setStage('answer');
+      if(!pending){audio?.play('open');input.focus({preventScroll:true})}
+    }
+    const seconds=Math.max(0,Math.ceil((run.deadline-now)/1000)),clock=clockSlot.querySelector('.ascension-clock');
+    if(clock){
+      clock.classList.toggle('is-urgent',seconds<=7);clock.style.setProperty('--remaining',String(Math.max(0,(run.deadline-now)/(run.seconds*1000))));
+      const label=clockSlot.querySelector('#ascension-seconds');if(label.textContent!==String(seconds))label.textContent=String(seconds);
+    }
     const spoken=!pending&&warn?.(seconds);if(spoken)window.decir?.(dialog,spoken);
-    if(seconds>0&&seconds<=5&&!clockCue){clockCue=true;if(!pending)audio?.play('clock')}
-    if(seconds===0&&!pending&&!timeoutSent){timeoutSent=true;submit('')}
+    if(!pending&&lastCue!==seconds&&[5,3,2,1].includes(seconds)){lastCue=seconds;audio?.play('clock')}
+    if(seconds===0&&!pending&&!timeoutSent)closeRound();
+  }
+  // Al llegar a cero se envía lo que haya escrito, y el servidor cierra la ronda valga o no. Si aun así sigue abierta
+  // (un servidor anterior), a la segunda va vacío.
+  function closeRound(){
+    timeoutSent=true;
+    const first=closedKey!==roundKey(),answer=first?input.value.trim():'';
+    closedKey=roundKey();
+    mutate('responder',first?{answer,final:true}:{answer});
   }
   function flightSound(event,last,replay=false){
-    if(event==='launch')audio?.launch(last.points,Boolean(last.bonusHeight));
+    if(event==='launch')audio?.launch();
+    if(event==='gold'&&!replay)window.FaradayApp?.vibrar?.('medio');
     if(event==='land'){
       if(replay)audio?.play('settled');
       else audio?.response(last.points,{bonus:Boolean(last.bonusHeight),reason:last.reason});
@@ -145,10 +233,34 @@
     if(skip)skip.hidden=!flying||typeof scene?.finish!=='function';
     if(replay)replay.hidden=!canReplay;
   }
-  async function playFlight(play,{replaying=false}={}){
+  function countUp(node,to,ms){
+    const start=performance.now();
+    const step=now=>{
+      const k=Math.min(1,(now-start)/ms);
+      node.textContent=fmt(Math.round(to*(1-(1-k)**3)));
+      if(k<1)counter=requestAnimationFrame(step);else node.closest('.ascension-outcome')?.classList.add('is-done');
+    };
+    node.textContent='0';counter=requestAnimationFrame(step);
+  }
+  // Llegada: ahora sí se ven nivel, puntos y metros. fresh: acaba de aterrizar (si no, se está repasando).
+  function land(last,{fresh=false,replayed=false}={}){
+    gild();setStage('land');paintTop();
+    content.querySelector('h3')?.setAttribute?.('aria-describedby','ascension-outcome');
+    if(!fresh)return;
+    landedAt=Date.now();
+    const total=content.querySelector('#ascension-points');
+    if(total&&!reduced())countUp(total,last.points,last.bonusHeight?1100:700);
+    if(replayed)return;
+    window.decir?.(dialog,`${last.tier?.name||''}. ${last.answer}. ${points(last.points)}, ${fmt(last.height)} metros.`);
+    // Solo vibra lo extraordinario, y solo en la app.
+    if(last.points>=100)window.FaradayApp?.vibrar?.(last.bonusHeight?'bien':'fuerte');
+  }
+  async function playFlight(play,last,{replaying=false}={}){
     const stamp=token,key=viewKey(run);
     const moveFocus=replaying&&document.activeElement===content.querySelector('[data-ascension="replay-flight"]');
     flying=true;
+    window.cancelAnimationFrame?.(counter);
+    gild(true);setStage('fly');paintTop(true);
     flightControls();
     if(replaying)dialog.scrollTop=0;
     if(moveFocus)content.querySelector('[data-ascension="skip-flight"]:not([hidden])')?.focus({preventScroll:true});
@@ -157,6 +269,7 @@
       const skip=content.querySelector('[data-ascension="skip-flight"]');
       const focusNext=skip&&document.activeElement===skip;
       flying=false;
+      land(last,{fresh:true,replayed:replaying});
       flightControls();
       if(focusNext)content.querySelector('#ascension-next')?.focus({preventScroll:true});
       if(syncAfterFlight&&!document.hidden){
@@ -175,51 +288,56 @@
   function result(animate){
     const last=run.results.at(-1),tier=last.tier||{id:'miss',name:'Sin impulso'};
     const reaction=Progress.reaction('ascension',cue(last.points),{animate});
-    const bonus=Boolean(last.bonusHeight),distance=fmt(last.height);
+    const bonus=Boolean(last.bonusHeight);
     const answer=last.points?last.answer:last.reason==='timeout'?'Se acabó el tiempo':'Pregunta pasada';
+    const late=last.reason==='timeout'&&lostAnswer();
+    const note=last.corrected?'Ortografía corregida':late?`Tu respuesta, «${esc(late)}», no llegó a tiempo por la conexión.`:last.guess&&!last.points?`Escribiste «${esc(last.guess)}». No puntuó.`:'';
     const flightOptions={animate,points:last.points,bonus,reaction,round:run.round+1};
-    content.innerHTML=`<section class="ascension-card ascension-result" data-tier="${esc(tier.id)}">
-      ${last.points?`<p class="ascension-eyebrow">${esc(tier.name)}</p>`:''}
-      <h3 tabindex="-1" aria-describedby="ascension-outcome">${esc(answer)}</h3>
-      ${last.corrected?'<p class="ascension-corrected">Ortografía corregida</p>':''}
-      ${last.reason==='timeout'&&lostAnswer()?`<p class="ascension-corrected">Tu respuesta, «${esc(lostAnswer())}», no llegó a tiempo por la conexión.</p>`:''}
-      <div class="ascension-outcome" id="ascension-outcome">
-        <p><strong>${last.height?'+':''}${distance} m</strong><small>${last.points?'+':''}${fmt(last.points)} puntos</small></p>
-        ${bonus?`<p class="ascension-bonus">Incluye +${fmt(last.bonusHeight)} m de impulso extra</p>`:''}
+    const fly=animate&&last.points>0&&!reduced(),asked=fly&&content.querySelector('.ascension-ask');
+    // Durante el vuelo solo se ve la ficha con la respuesta; lo marcado con data-reveal sale al llegar.
+    content.innerHTML=`<section class="ascension-card ascension-result" data-tier="${esc(tierOf(last))}">
+      <div class="ascension-ficha">
+        ${last.points?`<p class="ascension-eyebrow" data-reveal>${esc(tier.name)}</p>`:''}
+        <h3 tabindex="-1">${esc(answer)}</h3>
+        ${note?`<p class="ascension-corrected" data-reveal>${note}</p>`:''}
+        <p class="ascension-outcome" id="ascension-outcome" data-reveal><strong>${last.points?'+':''}<b id="ascension-points">${fmt(last.points)}</b> ${last.points===1?'punto':'puntos'}</strong><span>${last.height?'+':''}${fmt(last.height)} m</span></p>
+        ${bonus?`<p class="ascension-bonus" data-reveal>Con +${fmt(last.bonusHeight)} m de impulso extra</p>`:''}
       </div>
-      <div class="ascension-actions">
+      <div class="ascension-actions" data-reveal>
         ${button(run.results.length===run.rounds?'Ver mi ascensión':'Siguiente pregunta','next',true,'id="ascension-next"')}
-        ${last.points>0?`<div class="ascension-flight-controls" hidden>
-          <span id="ascension-flight-status" class="ascension-sr" role="status"></span>
-          <button class="ascension-flight-action" type="button" data-ascension="skip-flight" hidden>Saltar vuelo</button>
-          <button class="ascension-flight-action" type="button" data-ascension="replay-flight" hidden>Repetir vuelo</button>
-        </div>`:''}
       </div>
-      <div class="ascension-result-details">
-        ${last.discoveries?.length?`<details><summary>Otras respuestas</summary><ul>${last.discoveries.map(one=>`<li>${esc(one.name)} · ${points(one.points)}</li>`).join('')}</ul></details>`:''}
-        <details><summary>Ver pregunta y fuentes</summary><p>${esc(last.title)}</p><ul>${sources(last)}</ul></details>
-      </div>
+      ${last.points>0?`<div class="ascension-flight-controls" hidden>
+        <span id="ascension-flight-status" class="ascension-sr" role="status"></span>
+        <button class="ascension-flight-action" type="button" data-ascension="skip-flight" hidden>Toca para saltar</button>
+        <button class="ascension-flight-action" type="button" data-ascension="replay-flight" hidden>Repetir vuelo</button>
+      </div>`:''}
     </section>`;
-    if(animate&&last.points>0&&!reduced()){
+    if(fly){
+      // La pregunta se va en 0,3 s: queda un instante su copia, que baja y se apaga.
+      if(asked?.classList){
+        asked.classList.add('is-leaving');asked.setAttribute('aria-hidden','true');asked.querySelectorAll('[id]').forEach(node=>node.removeAttribute('id'));
+        content.prepend(asked);setTimeout(()=>asked.remove(),320);
+      }
       replayKey=viewKey(run);
-      playFlight(()=>scene.setHeight(run.height,{...flightOptions,onCue:event=>flightSound(event,last)}));
+      playFlight(()=>scene.setHeight(run.height,{...flightOptions,onCue:event=>flightSound(event,last)}),last);
     }else{
       scene.setHeight(run.height,flightOptions);
       if(animate)audio?.response(last.points,{bonus,reason:last.reason});
+      land(last);
       flightControls();
     }
-    content.querySelector('h3').focus({preventScroll:true});
+    // En vuelo el título aún no se ve: el foco va a «saltar» y, al llegar, pasa solo a «Siguiente».
+    const skip=flying&&content.querySelector('[data-ascension="skip-flight"]:not([hidden])');
+    (skip||content.querySelector('h3')).focus({preventScroll:true});
   }
+  // El final lo pinta ascension-final.js dentro de la tarjeta, con sus propios toques.
   function summary(){
-    const rank=run.ranking,total=run.score,maxScore=run.maxScore||700;
-    scene.setState('overview',{height:run.height,round:run.rounds,reaction:Progress.reaction('ascension',cue(total/run.rounds),{animate:false})});
-    const histogram=window.AscensionChart?.render(rank,total)||'';
-    const ranked=run.game?'<div class="ascension-rank"><strong>Un camino para practicar</strong><p>Esta ascensión no modifica tu resultado diario ni la clasificación.</p></div>':rank?`<div class="ascension-rank"><strong>${rank.others?`Puesto ${fmt(rank.position)} de ${fmt(rank.total)}${rank.tied>1?' · compartido':''}`:'Has abierto camino'}</strong><p>${rank.others?window.AscensionChart?.standing(rank):'Todavía no hay otras partidas terminadas para comparar. Vuelve más tarde para ver cómo quedas.'}</p>${histogram}</div>`:'';
-    content.innerHTML=`<section class="ascension-card"><p class="ascension-eyebrow">${run.game?'Práctica completada':'Tu ascensión de hoy'}</p><h3 tabindex="-1">Has llegado <em>hasta aquí.</em></h3>
-      <div class="ascension-total"><b>${fmt(total)}</b><span>de ${fmt(maxScore)} puntos<br>${fmt(run.height)} metros</span></div>${ranked}
-      <div class="ascension-actions">${button('Compartir mi ascensión','share',false)}${button('Refrescar clasificación','refresh',false,!run.game?'':'hidden')}</div><p class="ascension-share-status" role="status"></p>
-      <details class="ascension-log"><summary>Ver las ${run.rounds} respuestas</summary><ol>${run.results.map(one=>`<li><span>${esc(one.answer||(one.reason==='timeout'?'Sin tiempo':'Sin respuesta'))}</span> · <b>+${fmt(one.height)} m</b><p>${esc(one.title)}<br>${esc(one.tier?.name||'')} · ${points(one.points)}<br>${(one.sources||[]).map(source=>`<a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.title)}</a>`).join(' · ')}</p></li>`).join('')}</ol></details>
-      <h4>Sigue practicando</h4><div data-continue-slot="ascension"></div><div data-plus-slot="ascension"></div></section>`;
+    scene.setState('overview',{height:run.height,round:run.rounds,reaction:Progress.reaction('ascension',cue(run.score/run.rounds),{animate:false})});
+    setStage('final');
+    if(window.AscensionFinal){window.AscensionFinal.render(content,run,{request,refresh:()=>{run=null;load()}});return}
+    content.innerHTML=`<section class="ascension-card"><p class="ascension-eyebrow">${run.game?'Práctica completada':'Tu ascensión de hoy'}</p>
+      <h3 tabindex="-1">${fmt(run.score)} de ${fmt(run.maxScore||700)} puntos</h3><p class="ascension-lead">${fmt(run.height)} metros.</p>
+      <div data-continue-slot="ascension"></div><div data-plus-slot="ascension"></div></section>`;
     window.PlusOffers?.refresh(content);window.Continuations?.refresh();
     content.querySelector('h3').focus({preventScroll:true});
   }
@@ -228,12 +346,12 @@
     if(pending)return;
     syncAfterFlight=false;
     const stamp=token,key=viewKey(run);
-    pending=true;if(!silent){dialog.dataset.phase='loading';content.innerHTML='<p class="ascension-loading">Preparando el vuelo…</p>'}
+    pending=true;if(!silent){dockOff();dialog.dataset.phase='loading';dialog.dataset.stage='loading';content.innerHTML='<p class="ascension-loading">Preparando el vuelo…</p>';place()}
     try{
       const data=await request('estado',run?{date:run.date,game:run.game}:{});if(stamp!==token)return;
       adopt(data);pending=false;if(!silent||offline)notice();
       if(owed())setTimeout(resend); // Cuando «pending» ya esté suelto.
-      if(silent&&key===viewKey(run)&&run.phase!=='finished'){tick();return}
+      if(silent&&key===viewKey(run)&&run.phase!=='finished'){send.disabled=run.phase!=='question';tick();return}
       render();
     }catch(error){
       if(stamp!==token)return;
@@ -243,12 +361,20 @@
       notice(silent?why:'',silent&&!error.status);
     }finally{if(stamp===token)pending=false}
   }
+  // Respuesta que no vale: una línea en su hueco y una sacudida corta. El texto y el foco se quedan donde estaban.
+  function reject(message){
+    audio?.play('retry');
+    dock.classList?.remove('is-shaking');void dock.offsetWidth;dock.classList?.add('is-shaking');
+    notice(message);
+  }
   async function mutate(action,extra={}){
     if(pending||flying||!run)return;
     pending=true;notice();const stamp=token;
-    for(const b of content.querySelectorAll('button'))b.disabled=true;
+    const buttons=()=>[...content.querySelectorAll('button'),send];
+    for(const b of buttons())b.disabled=true;
     // Confirmada: queda apuntada antes de salir, por si la app se cierra con la petición en camino. Aceptada o rechazada, fuera.
-    const sent=action==='responder'&&extra.answer;
+    // La del cierre por tiempo no se apunta: o llega ahora o ya no hay ronda a la que mandarla.
+    const sent=action==='responder'&&!extra.final&&extra.answer;
     if(sent)keep(sent);
     try{
       // Si la contestación de «siguiente» se perdió, al repetirlo la ronda ya es otra: es la que se quería, sin aviso.
@@ -265,16 +391,35 @@
       if(stamp!==token)return;
       // Sin tiempo se manda una respuesta vacía para cerrar la ronda: la que se confirmó antes sigue siendo la que no llegó.
       if(error.data?.phase){const wasQuestion=run.phase==='question';adopt(error.data);if(!wasQuestion||run.phase!=='question')render()}
-      if(action==='responder'&&run.phase==='question'&&error.status===422)audio?.play('retry');
-      notice(error.status?error.message:error instanceof SyntaxError?'No hemos podido confirmar la respuesta. Reintenta o vuelve a cargar la partida.':cutNote(),!error.status);
+      const unknown=action==='responder'&&run.phase==='question'&&error.status===422;
+      // Sin red al cerrar la ronda: al volver se intenta otra vez con lo escrito.
+      if(extra.final&&!error.status)closedKey='';
+      // El servidor propone la que se parece: queda escrita para confirmarla con otro toque, o para seguir escribiendo.
+      if(unknown&&error.data?.code==='suggest'&&error.data.suggest){input.value=error.data.suggest;notice(error.message)}
+      else if(unknown&&!extra.final)reject(error.data?.code==='unknown'?'No la encuentro. Prueba otra.':error.message);
+      else notice(error.status?error.message:error instanceof SyntaxError?'No hemos podido confirmar la respuesta. Reintenta o vuelve a cargar la partida.':cutNote(),!error.status);
       if(['date','edition'].includes(error.data?.code)){run=null;pending=false;load();return}
       if(!error.status){alert.innerHTML=`${esc(alert.textContent)} <button type="button" class="duel-link" data-ascension="refresh">Reconectar</button>`;show()}
-    }finally{if(stamp===token){pending=false;for(const b of content.querySelectorAll('button'))b.disabled=false;flightControls();focusAnswer();tick()}}
+    }finally{
+      if(stamp===token){
+        pending=false;for(const b of buttons())b.disabled=false;
+        send.disabled=run?.phase!=='question';
+        if(run?.phase!=='question'&&document.activeElement===input)input.blur();
+        flightControls();
+        if(run?.phase==='question'&&dialog.dataset.stage==='answer')input.focus({preventScroll:true});
+        tick();
+      }
+    }
   }
   const submit=answer=>mutate('responder',{answer});
   function next(){
-    if(flying){scene?.finish({cue:false});flying=false}
+    if(flying){scene?.finish();return}
     mutate('siguiente');
+  }
+  // En un iPhone el teclado solo sale si el foco se pide dentro del toque: se pide ya, antes de que llegue la pregunta.
+  function prime(){
+    if(pending||flying)return;
+    input.value='';input.focus({preventScroll:true});
   }
 
   window.Continuations?.register('ascension',async offer=>{
@@ -287,12 +432,6 @@
     if(pending||flying||run?.phase!=='finished')throw Error('Termina la partida antes de continuar.');
     return request('preparar-practica',{...refs(),game:run.continuation?.fromGame??run.game});
   });
-  async function share(){
-    const text=`Mi Ascensión en Faraday: ${fmt(run.score)}/${fmt(run.maxScore||700)} puntos · ${fmt(run.height)} m\n${run.results.map(one=>one.bonusHeight?'✦':one.points>=85?'🟪':one.points>=60?'🟦':one.points>=30?'🟨':one.points?'⬜':'⬛').join('')}${run.game?'\nPartida de práctica':''}`;
-    const url=new URL(location.pathname,location.origin);url.searchParams.set('ascension','1');
-    const status=content.querySelector('.ascension-share-status');
-    try{if(navigator.share)await navigator.share({title:'Mi Ascensión — Faraday.gg',text,url:url.href});else{await navigator.clipboard.writeText(text+'\n'+url.href);status.textContent='Resultado copiado. ¡Compártelo con tu gente!'}}catch(error){if(error.name!=='AbortError')status.textContent=window.FaradayApp?'No se pudo compartir ahora mismo.':'No se pudo compartir desde este navegador.'}
-  }
   // Sin nada guardado (en un iPhone un toque no enfoca) no se pone el foco en ningún sitio. Si quien abrió ya no se ve
   // (era del menú), al botón del menú.
   function restoreFocus(){
@@ -300,40 +439,58 @@
     back.focus({preventScroll:true});
     if(document.activeElement!==back)document.getElementById('home-menu-toggle').focus({preventScroll:true});
   }
-  function open(){dialog.querySelector('[data-ascension=sound]').setAttribute('aria-pressed',String(Sound.on));const from=document.activeElement;opener=from===document.body?null:from;notice();if(typeof menuOpen==='function'&&menuOpen())toggleMenu(false);token++;run=null;pending=false;flying=false;dialog.showModal();load();
+  function open(){dialog.querySelector('[data-ascension=sound]').setAttribute('aria-pressed',String(Sound.on));const from=document.activeElement;opener=from===document.body?null:from;notice();if(typeof menuOpen==='function'&&menuOpen())toggleMenu(false);token++;run=null;pending=false;flying=false;paintedKey='';dialog.showModal();fit();load();
     // La escena tarda en construirse: se monta con el marco ya pintado. Si la partida llega antes, la monta render().
-    const stamp=token;afterPaint().then(()=>{if(stamp===token&&dialog.open)mount()});
+    const stamp=token;afterPaint().then(()=>{if(stamp===token&&dialog.open){mount();place(true)}});
   }
   document.querySelectorAll('[data-open-ascension]').forEach(button=>button.addEventListener('click',open));
   dialog.addEventListener('click',event=>{
+    // En vuelo, un toque en cualquier sitio lo termina al instante.
+    if(flying&&!event.target.closest?.('.ascension-header')){scene?.finish?.();return}
     const button=event.target.closest('button');if(!button)return;
     if(button.hasAttribute('data-close-ascension')){dialog.close();return}
     const action=button.dataset.ascension;
-    if(action==='start')mutate('empezar');else if(action==='pass'){forget();submit('')}else if(action==='next')next();else if(action==='refresh')load();else if(action==='share')share();
+    if(action==='start'){prime();mutate('empezar')}else if(action==='pass'){forget();submit('')}else if(action==='refresh')load();
+    else if(action==='next'){
+      // El botón aparece donde quizá se acaba de tocar para saltar: un instante de margen para no pasar de pregunta sin querer.
+      if(Date.now()-landedAt<350)return;
+      if(run?.phase==='result'&&run.results.length<run.rounds)prime();
+      next();
+    }
     else if(action==='skip-flight'&&flying)scene?.finish?.();
     else if(action==='replay-flight'&&!pending&&!flying&&!reduced()&&run?.phase==='result'&&replayKey===viewKey(run)&&typeof scene?.replay==='function'){
       const last=run.results.at(-1);
-      playFlight(()=>scene.replay({onCue:event=>flightSound(event,last,true)}),{replaying:true});
+      playFlight(()=>scene.replay({onCue:event=>flightSound(event,last,true)}),last,{replaying:true});
     }
     else if(action==='wardrobe'){dialog.close();restoreFocus();Progress.open('celebraciones');const select=document.querySelector('[data-celebration-mode]');if(select){select.value='ascension';select.dispatchEvent(new Event('change',{bubbles:true}))}}
     else if(action==='sound'){Sound.toggle();button.setAttribute('aria-pressed',String(Sound.on))}
   });
+  // Tocar «Confirmar», «Pasar» o la ayuda no le quita el foco al campo: el teclado no baja y sube.
+  dialog.addEventListener('mousedown',event=>{if(document.activeElement===input&&event.target.closest?.('.ascension-play :is(button,summary)'))event.preventDefault()});
   dialog.addEventListener('scroll',()=>dialog.classList.toggle('is-scrolled',dialog.scrollTop>4),{passive:true});
-  dialog.addEventListener('input',forget); // Si cambia la respuesta, ya no se manda sola.
-  dialog.addEventListener('submit',event=>{if(event.target.id!=='ascension-form')return;event.preventDefault();const input=content.querySelector('#ascension-answer');if(input?.value.trim())submit(input.value.trim())});
+  dialog.addEventListener('input',event=>{if(event.target===input)forget()}); // Si cambia la respuesta, ya no se manda sola.
+  dialog.addEventListener('submit',event=>{
+    if(event.target.id!=='ascension-form')return;
+    event.preventDefault();
+    if(run?.phase==='question'&&!pending&&input.value.trim()){audio?.play('send');submit(input.value.trim())}
+  });
   dialog.addEventListener('keydown',event=>{
     if(event.key==='Escape'){event.stopPropagation();event.preventDefault();dialog.close()}
+    else if(flying&&(event.key==='Enter'||event.key===' ')&&!event.target.closest?.('.ascension-header')){event.preventDefault();scene?.finish?.()}
     else if(event.key==='Enter'&&run?.phase==='result'&&!pending&&event.target===content.querySelector('h3')){
       event.preventDefault();next();
     }
   });
   function clearScene(){
-    token++;controller?.abort();controller=null;stopClock();
+    token++;controller?.abort();controller=null;stopClock();window.cancelAnimationFrame?.(counter);
     pending=false;flying=false;replayKey='';syncAfterFlight=false;
+    dockOff();
     scene?.destroy();scene=null;
   }
   dialog.addEventListener('close',()=>{clearScene();restoreFocus()});
   motion.addEventListener?.('change',flightControls);
+  viewport?.addEventListener('resize',fit);viewport?.addEventListener('scroll',fit);
+  window.addEventListener('resize',fit);
   document.addEventListener('visibilitychange',()=>{if(dialog.open&&!document.hidden)load({silent:true})});
   window.addEventListener('online',()=>{if(dialog.open)load({silent:true})});
   document.addEventListener('faraday:red',({detail})=>{if(detail.conectada&&dialog.open)load({silent:true})}); // Lo mismo, en la app de iOS.
@@ -344,6 +501,7 @@
     dialog.close();restoreFocus();
   });
   document.addEventListener('faraday:sonido',()=>dialog.querySelector('[data-ascension=sound]').setAttribute('aria-pressed',String(Sound.on)));
+  document.addEventListener('faraday:acompanante',()=>scene?.companion?.(mate())); // Lo elige el final, en su vitrina.
   for(const name of ['faraday:look','faraday:progreso'])document.addEventListener(name,()=>{if(dialog.open)scene?.refreshLook(Progress.look())});
   document.addEventListener('faraday:cuenta',()=>{unsent=null;setTimeout(()=>{const saved=held();if(saved&&saved.player!==player())drop()}); // Otro jugador: fuera. Al entrar, community.js lo cambia justo después.
     if(dialog.open){clearScene();run=null;mount();load()}});

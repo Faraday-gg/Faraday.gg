@@ -79,6 +79,8 @@ Reglas para agentes:
   node tests/ascension-api.test.mjs
   node tests/ascension-banco.test.mjs
   node tests/ascension-anuncios.test.mjs
+  node tests/ascension-servidor.test.mjs
+  node tests/ascension-final.test.mjs
   node tests/ascension-chart.test.mjs
   node tests/ascension-flight.test.mjs
 

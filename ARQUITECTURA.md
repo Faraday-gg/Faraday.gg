@@ -110,6 +110,7 @@ dist/                    Web pública: HTML, CSS, JavaScript, JSON e imágenes
   tendencias-tablero.js  Tablero de Traza (gráfica, trazo, editor por periodo y gráfica del resultado) que comparten la partida individual y el duelo (decisión 0137)
   ascension.js, ascension.css  Respuestas raras: partida, reloj, resultados, clasificación y prácticas
   ascension-flight.js, ascension-flight.css y ascension-audio.js  Paisaje en pixel art por capas, propulsor y sonido de Ascensión (decisión 0136)
+  ascension-final.js, ascension-final.css  Final de Ascensión: rango, tarjeta para compartir, respuestas, racha y acompañantes (decisión 0159)
   ascension-chart.js     Histograma, curva normal ajustada y marca del resultado propio
   archivo-vivo.js, archivo-vivo-rondas.js y archivo-vivo-visor.js  Fotografías históricas, puntuación local y visor 360° con el avatar en primera persona (decisiones 0108, 0109 y 0111); `window.ArchivoVivo` presta el visor al duelo (decisión 0137)
   categories.js          Categorías de pregunta (deportes, comida…) con su icono
@@ -119,7 +120,7 @@ dist/                    Web pública: HTML, CSS, JavaScript, JSON e imágenes
 lib/ascension.mjs        Edición diaria, validación, reloj y clasificación de Ascensión
 lib/archivo-vivo.mjs     Partida fotográfica, rotación, continuación y reanudación en el almacén privado de anuncios
 lib/ascension-store.mjs  Persistencia local y Supabase con versión optimista
-content/ascension.json   Banco privado de 66 categorías y 3.898 respuestas, fuentes y rareza editorial
+content/ascension.json   Banco privado de 99 categorías (33 abiertas) y unas 29.000 respuestas, fuentes y rareza editorial
 lib/continuaciones.mjs   Recibos, contadores por modalidad/día y retos extra de práctica (POST /api/continuacion)
 lib/publicidad.mjs       Anuncios laterales: proveedor según entorno y variables (GET /api/publicidad) y contenido de /ads.txt (decisión 0143)
 lib/tendencias.mjs       Edición diaria y puntuación de Traza la tendencia
@@ -349,11 +350,11 @@ El servidor escucha en `127.0.0.1:4173` por defecto. `HOST`, `PORT` y `ANSWERS_F
 
 ## Ascensión
 
-`POST /api/ascension` obtiene la identidad desde la cuenta o la cookie HttpOnly existente, calcula su hash y ejecuta `lib/ascension.mjs`. El servidor determina categorías, plazos y puntos; ignora identidad y puntuación enviadas por el navegador. Una edición combina cuatro categorías familiares, dos de descubrimiento y una difícil, con siete temas distintos y al menos un cruce de criterios entre los dos turnos de descubrimiento. Se priorizan preguntas que no salieron recientemente y las prácticas evitan las de ese día cuando hay alternativas. La API acepta automáticamente una errata si hay una única respuesta más cercana y dentro de la tolerancia. Cada partida guarda una copia privada de sus categorías y una huella de edición: una actualización editorial conserva los intentos abiertos y separa su clasificación.
+`POST /api/ascension` obtiene la identidad desde la cuenta o la cookie HttpOnly existente, calcula su hash y ejecuta `lib/ascension.mjs`. El servidor determina categorías, plazos y puntos; ignora identidad y puntuación enviadas por el navegador. Una edición lleva cinco categorías abiertas (`open`) y dos cerradas, de siete temas distintos, y siempre salen las que más tiempo llevan sin salir: la cola se reconstruye desde una fecha fija, así que coincide en todas las instancias. Las prácticas gastan el resto del banco antes de repetir. La API corrige una errata clara; si solo se parece, responde `code:'suggest'` con la propuesta. Hay tres segundos de lectura antes de los 45 y un margen de 1,5 segundos para el envío automático. Cada partida guarda los identificadores de sus categorías y una huella de edición; las de formato antiguo, con copia entera, se terminan con su copia ([decisión 0159](docs/decisiones/0159-ascension-ritmo-y-listas-abiertas.md)).
 
 `lib/ascension-store.mjs` persiste en archivo local y en `public.ascension_runs` en Vercel. La clave `(scope, day, player_hash, game)` identifica la diaria (`game=0`) y prácticas sucesivas. Inserción única y actualización condicionada a `version` impiden que dos pestañas puntúen o avancen dos veces. Los plazos vencidos se resuelven en la siguiente petición, sin depender de memoria de una instancia. La fecha utiliza Madrid; una partida del día anterior da paso a la edición nueva. `scope=preview` separa los resultados de pruebas de `publico` dentro del único Supabase compartido.
 
-El banco se incluye expresamente en la función de `vercel.json`, fuera de los archivos públicos. No hay consultas a fuentes externas ni generación de respuestas durante el juego. La API revela solo la categoría activa, resultados resueltos y hasta cinco ejemplos posteriores. La clasificación compara únicamente diarias completadas de la misma fecha, edición y entorno; muestra empates, percentil y distribución de otros jugadores. Sin otros resultados, lo dice expresamente.
+El banco se incluye expresamente en la función de `vercel.json`, fuera de los archivos públicos. No hay consultas a fuentes externas ni generación de respuestas durante el juego. La API revela solo la categoría activa, resultados resueltos y hasta seis ejemplos posteriores; la lista completa de una ronda, solo con las siete terminadas. La clasificación compara únicamente diarias completadas de la misma fecha, edición y entorno; muestra empates, percentil y distribución de otros jugadores. Sin otros resultados, lo dice expresamente.
 
 La interfaz reutiliza el avatar, la ropa y las celebraciones del armario. `ascension-flight.js` proyecta la distancia del servidor en una trayectoria ficticia sobre un lienzo a pantalla completa. `ascension-audio.js` sintetiza el sonido de motor y los motivos por rareza a través del mezclador compartido. Las respuestas «1 de un millón» añaden 500 m al tramo de 1.000 m. Los metros del vuelo se suman desde los resultados de cada ronda y los puntos siguen entre 0 y 700. El salto, la repetición y el movimiento reducido se resuelven en el navegador. [Decisión 0123](docs/decisiones/0123-vuelo-y-sonido-de-ascension.md).
 

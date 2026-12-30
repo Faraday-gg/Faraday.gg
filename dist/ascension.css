@@ -1,6 +1,7 @@
 .home-ascension{background:#f8df80!important;color:#242c38!important;border-color:#e7ca69!important}
 .home-ascension svg{width:23px;height:23px}
 
+/* Con el teclado abierto, --as-view y --as-top (ascension.js) son lo que queda a la vista: el campo va justo encima. */
 .ascension-dialog{
   --as-ink:#f5f3ec;
   --as-muted:#bcc8d5;
@@ -8,12 +9,13 @@
   --as-accent:#ffd48c;
   --as-line:#d4e6ff29;
   --as-panel:#101b2cf5;
+  --as-head:68px;
   position:fixed;
-  inset:0;
+  inset:var(--as-top,0) 0 auto;
   z-index:1;
   isolation:isolate;
   width:100%;
-  height:100dvh;
+  height:var(--as-view,100dvh);
   max-width:none;
   max-height:none;
   margin:0;
@@ -27,12 +29,18 @@
 }
 .ascension-dialog::backdrop{background:#0e1725}
 .ascension-dialog *{box-sizing:border-box}
-#ascension-scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#ascension-scene{position:fixed;inset:var(--as-top,0) 0 auto;height:var(--as-view,100%);z-index:0;pointer-events:none;overflow:hidden}
+/* Al leer y al escribir, la parte alta del cielo se oscurece para que la pregunta se lea sobre cualquier hora del día. */
+#ascension-scene::after{
+  content:'';position:absolute;inset:0;opacity:0;transition:opacity .3s;
+  background:linear-gradient(#0a1426d9,#0a14269e 24%,#0a142600 52%);
+}
+.ascension-dialog:is([data-stage=read],[data-stage=answer]) #ascension-scene::after{opacity:1}
 .ascension-header,.ascension-body{position:relative;z-index:1}
 .ascension-header{
   position:sticky;top:0;z-index:3;
   display:flex;align-items:center;gap:12px;
-  min-height:68px;
+  height:var(--as-head);
   padding:10px max(28px,calc((100vw - 1240px)/2));
   background:linear-gradient(#0d1a2fc9,#0d1a2f00);
 }
@@ -55,31 +63,37 @@
   outline:2px solid var(--as-accent);outline-offset:4px;
 }
 
+/* Portada y final: el cielo a un lado y la tarjeta al otro. */
 .ascension-body{
   width:min(100%,1240px);
-  min-height:calc(100svh - 68px);
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,480px);
-  gap:clamp(20px,5vw,95px);
-  margin:auto;padding:18px 28px 52px;
+  min-height:calc(100% - var(--as-head));
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,480px);grid-template-rows:auto 1fr;
+  column-gap:clamp(20px,5vw,95px);
+  margin:auto;padding:10px 28px 52px;
   align-items:center;
 }
+.ascension-hud{
+  grid-column:1;grid-row:1;align-self:start;
+  display:flex;align-items:center;justify-content:space-between;gap:10px 18px;
+  pointer-events:none;
+}
 .ascension-expedition{
-  position:sticky;top:80px;align-self:start;
-  display:flex;align-items:flex-end;flex-wrap:wrap;gap:16px 30px;
-  min-height:clamp(300px,calc(100svh - 165px),720px);
+  grid-column:1;grid-row:2;align-self:stretch;
+  display:flex;align-items:flex-end;
+  min-height:clamp(280px,calc(100svh - 230px),700px);
   pointer-events:none;
 }
 .ascension-altitude{
-  display:grid;gap:3px;
-  width:max-content;
-  padding:10px 15px 11px;
-  border:1px solid #e2eaff38;border-radius:14px;
-  background:#101a2bb5;
+  display:flex;align-items:baseline;gap:5px 10px;
+  width:max-content;max-width:100%;
+  padding:8px 12px 9px;
+  border:1px solid #e2eaff38;border-radius:12px;
+  background:#101a2bc7;
   color:#f9efe0;
 }
-.ascension-altitude span{font-size:11px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:#ebd5b0}
-.ascension-altitude p{margin:0;font:750 clamp(27px,4.65vw,59px)/.96 var(--num,var(--display,sans-serif));letter-spacing:-.055em;font-variant-numeric:tabular-nums}
-.ascension-altitude small{font-size:max(11px,.42em);letter-spacing:0;font-weight:650}
+.ascension-altitude span{font-size:11px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:#ebd5b0;white-space:nowrap}
+.ascension-altitude p{margin:0;font:750 28px/.96 var(--num,var(--display,sans-serif));letter-spacing:-.055em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ascension-altitude small{font-size:max(11px,.46em);letter-spacing:0;font-weight:650}
 .ascension-wardrobe{
   display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 10px;
   border:0;border-radius:8px;background:#111f34c2;
@@ -90,6 +104,8 @@
 .ascension-dialog:not(:is([data-phase=ready],[data-phase=finished])) .ascension-wardrobe{display:none}
 
 .ascension-play{
+  grid-column:2;grid-row:1/3;
+  position:relative;
   width:100%;min-width:0;
   padding:28px 30px;
   border:1px solid #d6deff30;border-radius:25px;
@@ -97,18 +113,20 @@
   box-shadow:0 24px 65px #07122048;
 }
 .ascension-dialog[data-phase=finished] .ascension-play{align-self:start}
-.ascension-dialog[data-phase=loading] .ascension-roundline{display:none}
-.ascension-roundline{display:grid;gap:8px;margin-bottom:23px}
+.ascension-dialog[data-phase=loading] .ascension-roundline{visibility:hidden}
+/* Progreso: un cuadrado por pregunta, del color del nivel conseguido (--tier, de ascension-final.css). */
+.ascension-roundline{display:grid;justify-items:end;gap:5px;min-width:0;padding:6px 9px 7px;border:1px solid #e2eaff38;border-radius:10px;background:#101a2bc7}
 .ascension-mode-line{
-  display:flex;justify-content:space-between;gap:12px;
-  margin:0;color:var(--as-muted);
-  font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  display:flex;gap:8px;
+  margin:0;color:var(--as-soft);
+  font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;
 }
-.ascension-mode-line strong{color:var(--as-soft)}
-.ascension-steps{display:flex;gap:5px;margin:0;padding:0;list-style:none}
-.ascension-steps li{height:3px;flex:1;border-radius:9px;background:#8c9aab38}
-.ascension-steps li.done{background:#ffd48c}
-.ascension-steps li.active{background:#c1cfe4}
+.ascension-mode-line strong{color:var(--as-ink)}
+.ascension-mode-line strong::after{content:' ·';font-weight:400}
+.ascension-steps{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.ascension-steps li{flex:none;width:12px;height:12px;border-radius:2px;background:#0b152880;box-shadow:inset 0 0 0 1px #c9d6e84d}
+.ascension-steps li.done{background:var(--tier,#ffd48c);box-shadow:none}
+.ascension-steps li.active{background:#f5f3ec;box-shadow:0 0 0 2px #f5f3ec47}
 .ascension-card h3{
   margin:0 0 13px;color:var(--as-ink);outline:none;
   font:720 clamp(25px,3vw,41px)/1.12 var(--display,sans-serif);
@@ -125,7 +143,6 @@
 .ascension-card summary{cursor:pointer;font-weight:650;line-height:1.45}
 /* Desplegables de 44 px: el aire de alrededor pasa a ser zona de toque. */
 .ascension-card details{margin-block:0}
-.ascension-card .ascension-log{margin-block:4px 6px}
 .ascension-card summary{padding-block:14px}
 .ascension-card details p{margin:8px 0 0}
 .ascension-card details>p{margin:0}
@@ -145,21 +162,6 @@
 .ascension-play :is(.game-primary,.game-secondary)[hidden]{display:none}
 .ascension-play button:disabled{opacity:.58;cursor:wait}
 .ascension-actions .game-primary{flex:1}
-
-.ascension-clock{
-  display:flex;align-items:center;gap:10px;
-  margin:0 0 14px;color:var(--as-muted);
-}
-.ascension-clock strong{
-  min-width:34px;white-space:nowrap;text-align:right;
-  font:700 13px/1.1 var(--num,var(--font));font-variant-numeric:tabular-nums;
-}
-.ascension-clock-track{flex:1;height:2px;overflow:hidden;border-radius:4px;background:#b1c3d738}
-.ascension-clock-track i{display:block;height:100%;background:#c6d9ed;transform:scaleX(var(--remaining,1));transform-origin:left;transition:transform .16s linear}
-.ascension-clock.is-urgent{color:#ffc2a8}
-.ascension-clock.is-urgent i{background:#ffad89}
-.ascension-question{font-size:clamp(23px,2.5vw,34px)!important}
-.ascension-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 .ascension-input{
   width:100%;min-width:0;min-height:46px;padding:10px 18px;border:1px solid #bdc9da65;border-radius:50px;
   background:#090f1ce0;color:var(--as-ink);font:600 17px/1.2 var(--font);
@@ -167,12 +169,9 @@
 .ascension-input:focus{outline:2px solid var(--as-accent);outline-offset:2px}
 .ascension-input::placeholder{color:#a5b3c7;font-weight:500}
 .ascension-skip,.ascension-flight-action,.ascension-alert button{
-  padding:0;border:0;background:none;color:var(--as-soft);font:650 12px/1.4 var(--font);
+  padding:0;border:0;background:none;color:var(--as-soft);font:650 13px/1.4 var(--font);
   cursor:pointer;text-decoration:underline;text-underline-offset:3px;
 }
-.ascension-skip{min-height:44px}
-.ascension-question-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px}
-.ascension-question-footer p{margin:0;color:var(--as-muted);font-size:11px}
 .ascension-alert{color:#ffceb8;font-size:13px;line-height:1.45;margin-top:12px;scroll-margin-bottom:10px}
 .ascension-alert:empty,.ascension-flight-controls[hidden],.ascension-flight-action[hidden]{display:none}
 .ascension-loading{padding:24px 0;color:var(--as-soft)}
@@ -181,46 +180,121 @@
   white-space:nowrap;overflow:hidden;border:0;
 }
 
-.ascension-outcome{border-top:1px solid var(--as-line);padding-top:14px;margin-top:17px}
-.ascension-outcome p{margin:0}
+/* ── Jugando: una sola columna, sin tarjeta. El cielo queda libre y cada cosa va pegada a su borde ─────────────────── */
+.ascension-dialog:is([data-phase=question],[data-phase=result]){overflow:hidden}
+.ascension-dialog:is([data-phase=question],[data-phase=result]) .ascension-body{
+  display:flex;flex-direction:column;gap:0;
+  width:min(100%,640px);height:calc(100% - var(--as-head));min-height:0;
+  padding:2px 20px 0;
+}
+.ascension-dialog:is([data-phase=question],[data-phase=result]) .ascension-expedition{display:none}
+.ascension-dialog:is([data-phase=question],[data-phase=result]) .ascension-play{
+  flex:1;display:flex;flex-direction:column;min-height:0;
+  padding:0;border:0;border-radius:0;background:none;box-shadow:none;
+}
+.ascension-dialog:is([data-phase=question],[data-phase=result]) #ascension-content{flex:1;display:flex;flex-direction:column;min-height:0}
+
+/* Leer y escribir. La pregunta, arriba y sola; el campo, abajo. */
+.ascension-ask{position:relative;flex:1;min-height:0}
+.ascension-ask-top{position:relative;padding-top:clamp(8px,2.2vh,26px)}
+.ascension-card .ascension-question{
+  margin:0;text-wrap:balance;
+  font-size:clamp(21px,5.9vw,32px);line-height:1.14;
+  text-shadow:0 2px 0 #0a142699,0 0 22px #0a1426;
+}
+.ascension-dialog[data-stage=read] .ascension-question{font-size:clamp(25px,7.3vw,42px)}
+.ascension-countdown{
+  display:flex;align-items:center;gap:10px;height:44px;margin:8px 0 0;
+  color:var(--as-soft);font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  text-shadow:0 1px 3px #0a1426;
+}
+.ascension-dialog:not([data-stage=read]) .ascension-countdown,.ascension-dialog:not([data-stage=answer]) .ascension-ask-row{display:none}
+/* Esfera del reloj: se vacía con --remaining. La misma, en pequeño, cuenta los tres segundos de lectura. */
+.ascension-dial{
+  --remaining:1;--dial:#c6d9ed;
+  position:relative;flex:none;display:grid;place-items:center;
+  width:52px;height:52px;border-radius:50%;
+  background:conic-gradient(var(--dial) calc(var(--remaining)*1turn),#b1c3d738 0);
+  color:var(--as-ink);
+}
+.ascension-dial::before{content:'';position:absolute;inset:4px;border-radius:50%;background:#0a1424}
+.ascension-dial>*{position:relative;font:750 20px/1 var(--num,var(--font));font-variant-numeric:tabular-nums;letter-spacing:-.02em;text-shadow:none}
+.ascension-countdown .ascension-dial{width:38px;height:38px;--dial:var(--as-accent)}
+.ascension-countdown .ascension-dial>*{font-size:17px}
+.ascension-clock.is-urgent{--dial:#ffad89;color:#ffc2a8}
+.ascension-ask-row{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-top:8px}
+.ascension-ask-row :is(summary,.ascension-skip){display:inline-flex;align-items:center;min-height:44px;padding:0;color:var(--as-soft);text-shadow:0 1px 3px #0a1426}
+.ascension-hint summary{gap:7px;font-size:13px;list-style:none}
+.ascension-hint summary::-webkit-details-marker{display:none}
+.ascension-hint summary::before{content:'';border:5px solid transparent;border-left:7px solid currentColor;border-right:0;transition:transform .15s}
+.ascension-hint[open] summary::before{transform:rotate(90deg)}
+/* La explicación se abre encima de lo demás: nada cambia de sitio. */
+.ascension-card .ascension-hint[open]>p{
+  position:absolute;z-index:2;inset:46px 0 auto;
+  padding:11px 13px;border:1px solid var(--as-line);border-radius:12px;
+  background:#101b2cf5;color:var(--as-soft);font-size:14px;line-height:1.45;
+}
+.ascension-dock{
+  position:absolute;inset:auto 0 0;
+  padding-bottom:max(10px,env(safe-area-inset-bottom));
+  opacity:0;pointer-events:none;transform:translateY(14px);
+  transition:opacity .2s,transform .2s;
+}
+.ascension-dialog[data-stage=answer] .ascension-dock{opacity:1;pointer-events:auto;transform:none}
+/* Hueco reservado del aviso: una línea. Si el texto es más largo, crece hacia arriba. */
+.ascension-alert-slot{position:relative;height:30px}
+.ascension-alert-slot .ascension-alert{
+  position:absolute;inset:auto auto 6px 0;max-width:100%;margin:0;
+  padding:3px 10px;border-radius:9px;background:#2a1620f0;
+}
+.ascension-entry{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px}
+.ascension-entry .ascension-input{min-height:52px;font-size:19px;padding-inline:17px}
+.ascension-entry .game-primary{min-height:52px;font-size:15px}
+.ascension-dock.is-shaking .ascension-entry{animation:ascension-shake .4s}
+@keyframes ascension-shake{15%,55%{transform:translateX(-7px)}35%,75%{transform:translateX(7px)}}
+
+/* Volar y llegar. En vuelo solo se ve la ficha con la respuesta; el resto ([data-reveal]) entra al aterrizar. */
+.ascension-result{
+  flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;
+  padding-bottom:max(14px,env(safe-area-inset-bottom));text-align:center;
+}
+.ascension-dialog[data-stage=fly] .ascension-result{padding-bottom:clamp(64px,19vh,190px)}
+.ascension-dialog[data-stage=fly] [data-reveal]{display:none}
+.ascension-ficha{
+  max-width:min(100%,430px);padding:9px 18px 10px;
+  border:1px solid #d6deff42;border-radius:16px;
+  background:#101b2cf0;box-shadow:0 10px 30px #07122066;
+}
+.ascension-dialog[data-stage=fly] .ascension-ficha{animation:ascension-rise .3s cubic-bezier(.2,.8,.3,1)}
+.ascension-dialog[data-stage=land] .ascension-ficha{min-width:min(100%,250px);padding:16px 22px 17px;animation:ascension-pop .32s cubic-bezier(.2,1.4,.4,1)}
+.ascension-dialog[data-stage=land] .ascension-actions{animation:ascension-rise .3s .08s both}
+.ascension-card.ascension-result h3{margin:0;font-size:clamp(19px,5.3vw,25px);letter-spacing:-.03em}
+.ascension-dialog[data-stage=fly] .ascension-result h3::before{content:'«'}
+.ascension-dialog[data-stage=fly] .ascension-result h3::after{content:'»'}
+.ascension-result .ascension-eyebrow{margin:0 0 5px;color:var(--tier,var(--as-accent));font:780 clamp(21px,6vw,28px)/1.05 var(--display,sans-serif);letter-spacing:.05em}
+.ascension-result[data-tier=miss] h3{color:var(--as-soft)}
+.ascension-result .ascension-corrected{margin:5px 0 0;color:var(--as-muted);font-size:12px;line-height:1.4}
+.ascension-outcome{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:2px 12px;margin:10px 0 0}
 .ascension-outcome strong{
-  color:var(--as-accent);font:750 clamp(31px,4.6vw,58px)/1 var(--num,var(--display,sans-serif));letter-spacing:-.055em;
+  color:var(--tier,var(--as-accent));font:750 clamp(26px,7.4vw,34px)/1 var(--num,var(--display,sans-serif));letter-spacing:-.04em;
   font-variant-numeric:tabular-nums;
 }
-.ascension-outcome small{margin-left:7px;font-size:13px;color:var(--as-soft)}
-.ascension-outcome .ascension-bonus{margin-top:6px;color:#ffd48c;font-size:12px;font-weight:730}
-.ascension-result[data-tier=deep] .ascension-eyebrow{color:#d6c5ff}
-.ascension-result[data-tier=rare] .ascension-eyebrow{color:#a9d9ff}
-.ascension-result[data-tier=miss] .ascension-eyebrow{color:var(--as-muted)}
-.ascension-result[data-tier=million] .ascension-eyebrow{color:#ffcb7b}
-.ascension-result .ascension-corrected{margin:5px 0;color:var(--as-muted);font-size:12px}
-.ascension-flight-action{min-height:44px;text-align:right}
-.ascension-result-details{
-  margin-top:14px;border-top:1px solid var(--as-line);
-  color:var(--as-muted);font-size:12px;
-}
+.ascension-outcome span{color:var(--as-soft);font:650 15px/1 var(--num,var(--font));font-variant-numeric:tabular-nums}
+.ascension-outcome.is-done strong{animation:ascension-bump .3s}
+.ascension-result[data-tier=miss] .ascension-outcome strong{color:var(--as-muted);font-size:19px}
+.ascension-result .ascension-bonus{margin:7px 0 0;color:#ffd48c;font-size:12px;font-weight:730}
+.ascension-result .ascension-actions{width:min(100%,430px);margin:0}
+.ascension-result .ascension-actions .game-primary{min-height:54px;font-size:16px}
+.ascension-flight-controls{display:grid;justify-items:center;min-height:44px}
+.ascension-flight-action{min-height:44px;text-shadow:0 1px 3px #0a1426}
 /* Los nombres del banco van en minúscula («occitano»): aquí encabezan línea. */
-.ascension-result>h3::first-letter,.ascension-result-details li::first-letter,.ascension-log li>span::first-letter{text-transform:uppercase}
-.ascension-log li>span{display:inline-block}
-.ascension-result-details ul{margin:7px 0 0;padding-left:17px}
-.ascension-result-details a,.ascension-log a{color:var(--as-accent)}
-
-.ascension-total{display:flex;gap:12px;align-items:end;margin:14px 0 19px}
-.ascension-total b{font:750 clamp(51px,6vw,76px)/.86 var(--num,var(--display,sans-serif));letter-spacing:-.065em}
-.ascension-total span{color:var(--as-soft);font-size:13px;line-height:1.4}
-.ascension-rank{
-  margin:14px 0;padding:13px 15px;
-  border:1px solid var(--as-line);border-radius:12px;background:#d4e6ff0b;
-}
-.ascension-rank strong{font-size:15px}
-.ascension-rank p{margin:4px 0 0;color:var(--as-muted);font-size:12px;line-height:1.45}
-.ascension-share-status{margin:6px 0;font-size:12px;color:var(--as-soft)}
-.ascension-share-status:empty{display:none}
-.ascension-log{margin:17px 0 20px;color:var(--as-soft);font-size:12px}
-.ascension-log ol{padding:0 0 0 19px}
-.ascension-log ol li+li{margin-top:11px}
-.ascension-log b{color:var(--as-accent)}
-.ascension-log li p{color:var(--as-muted);line-height:1.45}
+.ascension-dialog[data-stage=land] .ascension-result h3::first-letter{text-transform:uppercase}
+/* La pregunta se va en 0,3 s al confirmar. */
+.ascension-ask.is-leaving{position:absolute;inset:0;pointer-events:none;animation:ascension-leave .3s forwards}
+@keyframes ascension-leave{to{opacity:0;transform:translateY(34px)}}
+@keyframes ascension-rise{from{opacity:0;transform:translateY(26px)}}
+@keyframes ascension-pop{from{opacity:.4;transform:scale(.86)}}
+@keyframes ascension-bump{40%{transform:scale(1.16)}}
 
 .ascension-distribution{margin:12px 0 0}
 .ascension-distribution-svg{display:block;width:100%;height:auto;overflow:visible}
@@ -234,30 +308,44 @@
 .ascension-chart-own{fill:#ffb78f;font-weight:700}
 .ascension-distribution figcaption{display:flex;gap:4px 16px;flex-wrap:wrap;margin-top:4px;color:var(--as-muted);font-size:11px}
 .ascension-chart-key::before{content:'';display:inline-block;vertical-align:middle;width:15px;border-top:2px solid #b2c9e8;margin-right:5px}
-.ascension-rank .ascension-chart-note{font-size:11px;margin-top:7px}
 
 @media(max-width:760px){
-  .ascension-header{min-height:58px;padding:7px 14px}
+  .ascension-dialog{--as-head:58px}
+  .ascension-header{padding:7px 14px}
   .ascension-header h2{font-size:18px}
   .ascension-body{display:flex;flex-direction:column;gap:8px;min-height:0;padding:0 12px max(18px,env(safe-area-inset-bottom))}
-  .ascension-expedition{position:relative;top:0;width:100%;min-height:clamp(142px,25svh,233px);justify-content:space-between;gap:8px}
-  .ascension-altitude{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 10px;padding:7px 9px;border-radius:10px}
-  .ascension-altitude p{font-size:24px}
-  .ascension-altitude span{font-size:11px}
+  .ascension-hud{width:100%}
+  .ascension-expedition{position:relative;width:100%;min-height:clamp(150px,27svh,240px);justify-content:flex-end}
+  .ascension-altitude{padding:6px 9px 7px;border-radius:10px}
+  .ascension-altitude p{font-size:22px}
   .ascension-wardrobe{position:relative;min-height:36px}
   .ascension-wardrobe::after{content:'';position:absolute;inset:-4px 0}
-  .ascension-play{max-width:500px;margin:auto;padding:18px 16px;border-radius:19px}
-  .ascension-roundline{gap:6px;margin-bottom:14px}
-  .ascension-mode-line{font-size:11px}
+  .ascension-play{max-width:500px;margin:0 auto;padding:18px 16px;border-radius:19px}
   .ascension-card h3{margin-bottom:10px}
   .ascension-lead{margin-bottom:13px;font-size:14px}
-  .ascension-clock{margin-bottom:9px}
-  .ascension-input{font-size:16px}
   .ascension-play :is(.game-primary,.game-secondary){padding-inline:12px}
+  .ascension-dialog:is([data-phase=question],[data-phase=result]) .ascension-body{padding:0 12px}
+  .ascension-dialog:is([data-phase=question],[data-phase=result]) .ascension-play{max-width:none}
+  .ascension-entry .ascension-input{font-size:18px}
   .ascension-chart-label,.ascension-chart-own{font-size:16px}
 }
-@media(max-width:370px){
-  .ascension-play{padding-inline:12px}
-  .ascension-input{padding-inline:14px}
+/* Con poca altura (teclado abierto) todo se aprieta para que quepan la pregunta, el avatar y el campo. */
+@media(max-height:520px){
+  .ascension-ask-top{padding-top:4px}
+  .ascension-dialog[data-stage=read] .ascension-question{font-size:clamp(23px,6.4vw,34px)}
+  .ascension-countdown,.ascension-ask-row{margin-top:2px}
+  .ascension-alert-slot{height:26px}
+  .ascension-dock{padding-bottom:8px}
 }
-@media(prefers-reduced-motion:reduce){.ascension-clock-track i{transition:none}}
+@media(max-width:350px){
+  .ascension-play{padding-inline:12px}
+  .ascension-dialog:is([data-phase=question],[data-phase=result]) .ascension-altitude span{display:none}
+  .ascension-entry{gap:6px}
+  .ascension-entry .ascension-input{padding-inline:13px}
+  .ascension-entry .ascension-dial{width:46px;height:46px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ascension-dock,#ascension-scene::after{transition:none}
+  .ascension-dock.is-shaking .ascension-entry,.ascension-ficha,.ascension-actions,.ascension-outcome strong,.ascension-ask.is-leaving{animation:none!important}
+  .ascension-ask.is-leaving{display:none}
+}

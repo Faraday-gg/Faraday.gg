@@ -13,35 +13,6 @@
   image-rendering:crisp-edges;
 }
 .ascension-flight__fore{z-index:2}
-.ascension-flight__marks{
-  position:absolute;
-  inset:0;
-  overflow:hidden;
-}
-.ascension-flight__mark{
-  position:absolute;
-  top:0;
-  left:max(12px,3vw);
-  display:flex;
-  align-items:center;
-  gap:6px;
-  max-width:min(44vw,320px);
-  margin-top:-.6em;
-  color:#f6f3eadd;
-  font:600 11px/1.2 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  text-shadow:0 1px 0 #0b1227,0 0 6px #0b122799;
-  white-space:nowrap;
-  will-change:transform;
-}
-.ascension-flight__mark::before{
-  content:"";
-  width:22px;
-  border-top:1px dashed currentColor;
-  opacity:.8;
-}
-.ascension-flight__mark[hidden]{display:none}
 .ascension-flight{
   isolation:isolate;
   overflow:hidden;
@@ -75,6 +46,8 @@
   image-rendering:pixelated;
   image-rendering:crisp-edges;
 }
+/* «1 de un millón»: el avatar se vuelve dorado desde que rompe la última baliza hasta la siguiente pregunta. */
+.ascension-flight[data-bonus=true] .ascension-flight__avatar{filter:sepia(1) saturate(2.6) hue-rotate(-14deg) brightness(1.12)}
 @media(prefers-reduced-motion:reduce){
   .ascension-flight__pilot{will-change:auto}
 }

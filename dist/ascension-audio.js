@@ -3,15 +3,18 @@
   const root=293.66; // Re
   const cues={
     start:[[0,0,.12],[7,.09,.19]],
+    open:[[12,0,.1]],
+    send:[[19,0,.07]],
     clock:[[7,0,.12]],
-    retry:[[0,0,.09]],
     pass:[[0,0,.12]],
     timeout:[[7,0,.11],[0,.09,.15]],
     settled:[[0,0,.16]],
     summary:[[0,0,.24],[7,.12,.25],[12,.25,.37]]
   };
+  const quietCues=new Set(['clock','open','send']);
   const responses={
     10:[[0,0,.18]],
+    15:[[0,0,.14],[2,.10,.18]],
     30:[[0,0,.14],[7,.10,.20]],
     60:[[0,0,.14],[4,.09,.14],[12,.18,.24]],
     85:[[0,0,.14],[7,.09,.16],[16,.19,.29]],
@@ -31,17 +34,50 @@
 
   function play(event){
     const sound=output(),notes=cues[event];
-    if(sound&&notes)motif(sound,notes,(event==='clock'||event==='retry') ? .022 : .033);
+    if(!sound)return;
+    // Respuesta que no vale: un golpe grave y apagado, no una nota.
+    if(event==='retry'){
+      sound.tone(118,0,.16,{to:62,gain:.05});
+      sound.noise?.(0,.07,{gain:.014,from:300,filter:'lowpass',attack:.004});
+    }else if(notes)motif(sound,notes,quietCues.has(event)?.022:.033);
   }
 
-  // Encendido y empuje del propulsor: un soplido que dura casi todo el vuelo y un zumbido grave que sube.
-  function launch(points,bonus=false){
+  // Encendido del propulsor: suena igual para todas las respuestas, para no adelantar el premio.
+  function launch(){
     const sound=output();
     if(!sound)return;
-    const strength=bonus?1:Math.max(0,Math.min(1,points/118));
     sound.tone(70,0,.05,{type:'square',gain:.012});
-    sound.noise?.(0,.7+.6*strength,{gain:.03,from:210,to:450+450*strength,q:.85,attack:.04});
-    sound.tone(62,.02,.6+.5*strength,{type:'sawtooth',to:96+70*strength,gain:.008});
+    sound.noise?.(0,.5,{gain:.026,from:210,to:420,q:.85,attack:.04});
+    sound.tone(62,.02,.5,{type:'sawtooth',to:92,gain:.008});
+  }
+  // El empuje se pide a trozos mientras dura el vuelo: si se salta, se calla enseguida. Sube con la velocidad.
+  function thrust(power=0,golden=false){
+    const sound=output();
+    if(!sound)return;
+    const level=Math.max(0,Math.min(1,power));
+    sound.noise?.(0,.46,{gain:.012+.016*level,from:260+500*level,to:320+700*level,q:.85,attack:.08});
+    if(golden)sound.tone(root*4,0,.3,{type:'triangle',to:root*4.5,gain:.006});
+  }
+  // Cada baliza que se cruza suena un poco más aguda que la anterior.
+  const scale=[0,2,4,7,9,12];
+  function gate(index){
+    const sound=output();
+    if(!sound)return;
+    const pitch=2**(scale[Math.max(0,Math.min(scale.length-1,index))]/12);
+    sound.tone(root*2*pitch,0,.16,{type:'triangle',gain:.02});
+    sound.tone(root*4*pitch,.03,.2,{type:'triangle',gain:.009});
+  }
+  // «1 de un millón»: el segundo empujón, pasada la última baliza, y los golpes del contador al llegar.
+  function gold(){
+    const sound=output();
+    if(!sound)return;
+    sound.noise?.(0,.5,{gain:.03,from:500,to:2600,q:.9,attack:.03});
+    [12,16,19,24].forEach((step,index)=>sound.tone(root*2*2**(step/12),index*.06,.22,{type:'triangle',gain:.017}));
+  }
+  function beat(index,total=8){
+    const sound=output();
+    if(!sound)return;
+    sound.tone(root*2*2**((index*2-2)/12),0,index===total?.3:.07,{type:'square',gain:index===total?.012:.008});
   }
 
   // Lo que se cruza durante el vuelo. Son sonidos breves y bajos para que no tapen la respuesta.
@@ -78,9 +114,10 @@
     const sound=output();
     if(!sound)return;
     if(!points){play(reason==='timeout'?'timeout':'pass');return}
-    motif(sound,responses[bonus?'million':points]||responses[10],.034,'triangle');
+    const level=Object.keys(responses).map(Number).filter(value=>value<=points).at(-1)||10;
+    motif(sound,responses[bonus?'million':level],.034,'triangle');
     if(bonus)sound.tone(root*2,.40,.37,{gain:.016});
   }
 
-  window.AscensionAudio={play,launch,response,element,milestone};
+  window.AscensionAudio={play,launch,thrust,gate,gold,beat,response,element,milestone};
 })();
