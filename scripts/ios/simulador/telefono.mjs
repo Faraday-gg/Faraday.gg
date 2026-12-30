@@ -10,12 +10,12 @@ export const IPHONES={
   se:{nombre:'iPhone SE',ancho:375,alto:667,arriba:20,abajo:0,teclado:260},
 };
 // ---------- Qué complementos hay ----------
-// Se leen del Swift que se instala en ios-app/node_modules: así el simulador nunca ofrece un método que la app no tiene.
+// Se leen del Swift que se instala en ios-app/node_modules y del propio de la app: así el simulador nunca ofrece un método que la app no tiene.
 export function leerComplementos(ios){
   const {dependencies}=JSON.parse(fs.readFileSync(path.join(ios,'package.json'),'utf8')),config=JSON.parse(fs.readFileSync(path.join(ios,'capacitor.config.json'),'utf8')),salida={};
-  for(const paquete of Object.keys(dependencies).filter(uno=>uno.startsWith('@capacitor/'))){
-    const carpeta=path.join(ios,'node_modules',paquete,'ios/Sources'),otra=path.join(ios,'node_modules',paquete,'Sources');
-    const fuente=[carpeta,otra].find(uno=>fs.existsSync(uno));if(!fuente)continue; // @capacitor/core no tiene parte nativa.
+  const paquetes=Object.keys(dependencies).filter(uno=>uno.startsWith('@capacitor/')).map(uno=>['ios/Sources','Sources'].map(otra=>path.join(ios,'node_modules',uno,otra)));
+  for(const carpetas of [...paquetes,[path.join(ios,'ios/App/App')]]){
+    const fuente=carpetas.find(uno=>fs.existsSync(uno));if(!fuente)continue; // @capacitor/core no tiene parte nativa.
     for(const archivo of fs.readdirSync(fuente,{recursive:true,withFileTypes:true}).filter(uno=>uno.isFile()&&/\.(swift|m)$/.test(uno.name))){
       const texto=fs.readFileSync(path.join(archivo.parentPath,archivo.name),'utf8'),nombre=(/let jsName = "(\w+)"/.exec(texto)||/^CAP_PLUGIN\(\w+, "(\w+)"/m.exec(texto))?.[1];
       if(!nombre||nombre.startsWith('__')||config.plugins?.[nombre]?.disabled)continue;
@@ -25,6 +25,13 @@ export function leerComplementos(ios){
   }
   for(const nombre of ['CapacitorHttp','App','Share'])if(!salida[nombre])throw Error(`no encuentro el complemento ${nombre} en ios-app/node_modules (npm ci en ios-app/)`);
   return {complementos:salida,config};
+}
+
+// Los productos de la tienda, del archivo de StoreKit con el que se prueba en Xcode: los mismos nombres y precios.
+export function leerTienda(ios){
+  const dato=JSON.parse(fs.readFileSync(path.join(ios,'ios/App/Faraday.storekit'),'utf8')),euros=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'});
+  return dato.subscriptionGroups.flatMap(grupo=>grupo.subscriptions).map(uno=>({id:uno.productID,nombre:uno.localizations[0]?.displayName||uno.referenceName,precio:euros.format(Number(uno.displayPrice)),
+    importe:Number(uno.displayPrice),moneda:'EUR',cada:1,unidad:uno.recurringSubscriptionPeriod==='P1Y'?'anio':'mes'}));
 }
 
 // ---------- Cookies ----------
@@ -51,15 +58,16 @@ export function próxima(horario,desde=new Date()){
 }
 
 // web y api: la dirección a la que llama la app y el servidor local que contesta por ella. avisar(mensaje): a las páginas abiertas.
-export function crearTelefono({datos,web,destino,config={},iphone='15',red=true,avisar=()=>{},hayMarco=()=>false,hayApp=()=>false}){
+// tienda y productos: la tienda de mentira (tienda.mjs) y lo que vende. Sin ella, el teléfono no tiene nada que comprar.
+export function crearTelefono({datos,web,destino,config={},iphone='15',red=true,avisar=()=>{},hayMarco=()=>false,hayApp=()=>false,tienda=null,productos=[]}){
   const archivo=path.join(datos,'nativo.json'),caché=path.join(datos,'cache');
   let guardado={};try{guardado=JSON.parse(fs.readFileSync(archivo,'utf8'))}catch{}
-  const t={iphone,red,activa:true,barra:config.plugins?.SystemBars?.style||'DEFAULT',ajustes:{compartir:'preguntar',permiso:'preguntar'},
-    permiso:guardado.permiso||'prompt',cookies:guardado.cookies||[],entregados:[],llamadas:[],
+  const t={iphone,red,activa:true,barra:config.plugins?.SystemBars?.style||'DEFAULT',ajustes:{compartir:'preguntar',permiso:'preguntar',comprar:'preguntar'},
+    permiso:guardado.permiso||'prompt',cookies:guardado.cookies||[],compras:guardado.compras||[],entregados:[],llamadas:[],
     pendientes:(guardado.pendientes||[]).map(uno=>({...uno,...(uno.schedule?.at&&{schedule:{...uno.schedule,at:new Date(uno.schedule.at)}}),toca:uno.toca&&new Date(uno.toca)}))};
   const retenidos=[],enCurso=new Set(),preguntas=new Map();let número=0,compartiendo=false;
-  const guardar=()=>{fs.mkdirSync(datos,{recursive:true});fs.writeFileSync(archivo,JSON.stringify({permiso:t.permiso,cookies:t.cookies.filter(uno=>uno.caduca),pendientes:t.pendientes},null,1))};
-  const estado=()=>({iphone:t.iphone,...IPHONES[t.iphone],red:t.red,activa:t.activa,barra:t.barra,permiso:t.permiso,ajustes:t.ajustes,pendientes:t.pendientes.length});
+  const guardar=()=>{fs.mkdirSync(datos,{recursive:true});fs.writeFileSync(archivo,JSON.stringify({permiso:t.permiso,cookies:t.cookies.filter(uno=>uno.caduca),pendientes:t.pendientes,compras:t.compras},null,1))};
+  const estado=()=>({iphone:t.iphone,...IPHONES[t.iphone],red:t.red,activa:t.activa,barra:t.barra,permiso:t.permiso,ajustes:t.ajustes,pendientes:t.pendientes.length,tienda:!!tienda,comprado:!!comprada()});
   const contar=()=>avisar({tipo:'estado',estado:estado()});
 
   // Un evento nativo. Los que Capacitor guarda (retainUntilConsumed) esperan a que haya una página escuchando.
@@ -112,6 +120,24 @@ export function crearTelefono({datos,web,destino,config={},iphone='15',red=true,
       });
       petición.end(cuerpo||undefined);
     });
+  }
+
+  // ---------- La tienda (Compras) ----------
+  // Lo comprado se guarda sin firmar y se firma cada vez que se entrega, como hace StoreKit: {original, producto, cuenta, compra, caduca, renueva, devuelta}.
+  const comprada=()=>t.compras.find(una=>una.caduca>Date.now()&&!una.devuelta);
+  function firmada(una){
+    const tx=tienda.transacción({producto:una.producto,cuenta:una.cuenta,original:una.original,compra:una.compra,caduca:una.caduca,...(una.devuelta&&{revocationDate:una.devuelta,revocationReason:0})});
+    una.original??=tx.originalTransactionId;
+    return {tx,dato:{id:tx.transactionId,original:tx.originalTransactionId,producto:tx.productId,caduca:tx.expiresDate,...(una.devuelta&&{devuelta:true}),jws:tienda.firmar(tx)}};
+  }
+  const tengo=()=>({ok:{transacciones:tienda?t.compras.filter(una=>una.caduca>Date.now()&&!una.devuelta).map(una=>firmada(una).dato):[]}});
+  // El aviso que el servidor de Apple mandaría al de Faraday.
+  const alServidor=(tipo,una,renovación,subtipo)=>fetch(destino+'/api/apple',{method:'POST',headers:{'content-type':'application/json'},body:tienda.aviso({tipo,subtipo,transacción:firmada(una).tx,renovación})}).catch(()=>{});
+  // Apple devuelve el dinero: avisa al servidor y, a la app, con la transacción ya anulada.
+  async function devolver(){
+    const una=tienda&&comprada();if(!una)return null;
+    una.devuelta=Date.now();guardar();apuntar('devolución',{producto:una.producto});await alServidor('REFUND',una);
+    emitir('Compras','cambio',firmada(una).dato,true);contar();return {producto:una.producto};
   }
 
   // ---------- Los demás complementos ----------
@@ -168,6 +194,29 @@ export function crearTelefono({datos,web,destino,config={},iphone='15',red=true,
       getPending:()=>({ok:{notifications:t.pendientes.map(aviso)}}),
       getDeliveredNotifications:()=>({ok:{notifications:t.entregados.map(aviso)}}),removeAllDeliveredNotifications(){t.entregados=[];return {ok:{}}},
     },
+    // La ventana de Apple: el marco la dibuja. Como en el iPhone, contesta al pedirla, sin saber qué hace la persona.
+    Valorar:{pedir(){if(t.activa)avisar({tipo:'valorar'});return {ok:{pedida:t.activa}}}},
+    // La compra de Apple: el marco dibuja su hoja. Los productos salen del archivo .storekit y la firma, de la tienda de mentira.
+    Compras:{
+      productos:({ids=[]})=>({ok:{productos:tienda?productos.filter(uno=>ids.includes(uno.id)):[]}}),
+      async comprar({id,cuenta}){
+        const uno=productos.find(otro=>otro.id===id);if(!tienda||!uno)return fallo('Ese producto no está en la tienda','PRODUCTO');
+        if(!/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(cuenta||''))return fallo('Falta el producto o la cuenta','DATOS');
+        if(!await preguntar('comprar',uno))return {ok:{estado:'cancelada'}};
+        // Con una suscripción en marcha es un cambio de plan: la misma suscripción, con otro producto.
+        const ahora=Date.now(),antes=comprada(),una={original:antes?.original||null,producto:id,cuenta:cuenta.toLowerCase(),compra:ahora,caduca:ahora+(uno.unidad==='anio'?365:30)*86400000,renueva:true};
+        const {dato}=firmada(una);t.compras=[...t.compras.filter(otra=>otra!==antes),una];guardar();contar();
+        return {ok:{estado:'comprada',transaccion:dato}};
+      },
+      vigentes:tengo,restaurar:tengo,terminar:()=>({ok:{}}),
+      // La hoja de Apple para cancelar o volver a activar la renovación. Sin nadie mirando, se cierra sin tocar nada.
+      async gestionar(){
+        const una=tienda&&comprada();if(!una||!hayMarco())return {ok:{}};
+        const id=++número;avisar({tipo:'pregunta',id,qué:'gestionar',contenido:{nombre:productos.find(uno=>uno.id===una.producto)?.nombre,caduca:una.caduca,renueva:una.renueva}});
+        if(await new Promise(resolver=>preguntas.set(id,{resolver}))){una.renueva=!una.renueva;guardar();await alServidor('DID_CHANGE_RENEWAL_STATUS',una,{autoRenewStatus:una.renueva?1:0},una.renueva?'AUTO_RENEW_ENABLED':'AUTO_RENEW_DISABLED')}
+        return {ok:{}};
+      },
+    },
     Console:{log:()=>({ok:{}})},
   };
   const corto=dato=>JSON.parse(JSON.stringify(dato??null,(_,valor)=>typeof valor==='string'&&valor.length>2000?valor.slice(0,200)+`… (${valor.length} letras)`:valor));
@@ -215,7 +264,7 @@ export function crearTelefono({datos,web,destino,config={},iphone='15',red=true,
   function cerrarApp(){t.cookies=t.cookies.filter(uno=>uno.caduca);t.barra=config.plugins?.SystemBars?.style||'DEFAULT';t.activa=true;for(const {resolver} of preguntas.values())resolver(false);preguntas.clear();contar()}
   function borrarApp(){t.permiso='prompt';t.cookies=[];t.pendientes=[];t.entregados=[];retenidos.length=0;fs.rmSync(caché,{recursive:true,force:true});cerrarApp();guardar();apuntar('borrar la app',{})}
 
-  return Object.assign(t,{caché,estado,contar,llamar,apuntar,emitir,responder,conectar,activar,enlace,tocarAviso,
+  return Object.assign(t,{caché,estado,contar,llamar,apuntar,emitir,responder,conectar,activar,enlace,tocarAviso,devolver,
     entregarYa(id){const uno=t.pendientes.find(otro=>!id||otro.id===Number(id));if(uno)entregar(uno);return uno?aviso(uno):null},
     cerrarApp,borrarApp,sacarRetenidos:()=>retenidos.splice(0),cookie:()=>t.cookies.map(uno=>uno.nombre+'='+uno.valor).join('; ')});
 }

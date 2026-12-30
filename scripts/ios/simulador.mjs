@@ -9,6 +9,7 @@
 //   --marco            al abrir la dirección sale el iPhone dibujado. Sin esto sale la app sola, como la quieren las pruebas.
 //   --cuentas          inicio de sesión de mentira: cualquier correo y el código 000000. Sin esto no se puede entrar.
 //   --dias-reales      con --cuentas: cuentan los días jugados de verdad (sin esto, 200). Para probar lo que guarda una cuenta nueva.
+//   --plus             con --cuentas: enciende Plus con la compra de Apple, con una tienda de mentira. Sin esto, la app va como hoy.
 //   --sin-red          empieza sin conexión. Con Alt+Mayús+S se corta y se devuelve.
 //   --datos <carpeta>  respuestas, cuentas y memoria del teléfono (runtime/ios-simulador, que Git ignora). --limpio la vacía antes.
 //   --preparar         rehace antes la copia de la web (ios-app/www), aunque ya esté. --www <carpeta> usa otra copia.
@@ -24,6 +25,7 @@
 //   POST evento?tipo=enlace&url=…    llega un enlace · tipo=fondo y tipo=vuelta: segundo plano · tipo=aviso[&id=]: se toca un aviso
 //        evento?tipo=entregar[&id=]  salta ya un aviso programado · tipo=teclado[&alto=] y tipo=teclado-fuera
 //   POST ajustes?compartir=si|no&permiso=si|no&iphone=15|se    qué contesta la persona a la hoja de compartir y al permiso
+//        ajustes?comprar=si|no       qué contesta la persona a la hoja de compra de Apple (con --plus) · evento?tipo=devolucion: Apple devuelve la compra
 //        ajustes?letra=1.2           solo si se arrancó con --letra: cambia el tamaño de letra (se nota al volver a la app o al recargar)
 //   POST cerrar                      la app se cierra del todo (se van las cookies sin fecha) · borrar: como recién instalada
 //        El teléfono es uno solo aunque se abra desde varios navegadores: una prueba que empieza de cero pide antes «borrar».
@@ -35,7 +37,7 @@ import {spawn} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {opciones,preparar,WEB} from './preparar-web.mjs';
-import {IPHONES,crearTelefono,leerComplementos} from './simulador/telefono.mjs';
+import {IPHONES,crearTelefono,leerComplementos,leerTienda} from './simulador/telefono.mjs';
 import {BASE,conLetra} from './simulador/letra.mjs';
 
 const aquí=path.dirname(fileURLToPath(import.meta.url)),raiz=path.resolve(aquí,'../..'),PIEZAS=path.join(aquí,'simulador'),IOS=path.join(raiz,'ios-app');
@@ -48,22 +50,29 @@ const DEDO=['hover:hover','any-hover:hover','pointer:fine','any-pointer:fine'].m
 export const conZonas=texto=>texto.replace(/env\(\s*safe-area-inset-(top|right|bottom|left)\s*(?:,[^()]*)?\)/g,'var(--simulador-$1,0px)');
 export const conDedo=texto=>texto.replace(/@media[^{]+/g,consulta=>DEDO.reduce((una,[busca,pone])=>una.replaceAll(busca,pone),consulta.replace(/\(\s*([\w-]+)\s*:\s*/g,'($1:')));
 
-export async function arrancar({puerto=4420,iphone='15',letra=0,marco=false,cuentas=false,díasReales=false,red=true,datos=path.join(raiz,'runtime/ios-simulador'),www=path.join(IOS,'www'),api:otra=null,decir=console.log}={}){
+export async function arrancar({puerto=4420,iphone='15',letra=0,marco=false,cuentas=false,díasReales=false,plus=false,red=true,datos=path.join(raiz,'runtime/ios-simulador'),www=path.join(IOS,'www'),api:otra=null,decir=console.log}={}){
   if(!IPHONES[iphone])throw Error(`--iphone solo puede ser ${Object.keys(IPHONES).join(' o ')}`);
   if(letra&&!(letra>=.8&&letra<=3))throw Error('--letra tiene que ser un número entre 0.8 y 3, como 1.2');
   const hoja=letra?texto=>conLetra(conDedo(conZonas(texto))):texto=>conDedo(conZonas(texto));
   const {complementos,config}=leerComplementos(IOS),guion=fs.readFileSync(path.join(www,'app-ios.js'),'utf8'),web=/const API='([^']+)'/.exec(guion)?.[1];
   if(!web)throw Error(`no encuentro a qué API llama ${path.join(www,'app-ios.js')}. Rehaz la copia con --preparar`);
   const local=otra||`http://127.0.0.1:${puerto+1}`,apagar=[];
+  if(plus&&(!cuentas||otra))throw Error('--plus necesita --cuentas (para comprar hay que entrar) y no vale con --api');
+  // La tienda de mentira firma las compras y la API local se fía de su raíz. Fuera de aquí no vale nada.
+  let tienda=null,apple=null;
+  if(plus){
+    const [{tiendaFalsa},{createApple}]=await Promise.all([import('./simulador/tienda.mjs'),import('../../lib/apple-compras.mjs')]);
+    tienda=tiendaFalsa({entorno:'Sandbox'});apple=createApple({enabled:true,roots:[tienda.raíz],environments:['Sandbox']});
+  }
   if(!/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(local))throw Error('--api solo puede ser un servidor de este ordenador, como http://localhost:4421');
   for(const uno of otra?[puerto]:[puerto,puerto+1])if(!await libre(uno))throw Error(`el puerto ${uno} está ocupado: cierra lo que haya abierto en él o elige otro con --puerto`);
   fs.mkdirSync(datos,{recursive:true});fs.writeFileSync(path.join(datos,MARCA),'Datos de scripts/ios/simulador.mjs. Se pueden borrar: --limpio lo hace.\n');
-  if(!otra)apagar.push(await arrancarApi({puerto:puerto+1,datos,cuentas,díasReales}));
+  if(!otra)apagar.push(await arrancarApi({puerto:puerto+1,datos,cuentas,díasReales,apple}));
   // Con --api, si se puede entrar o no lo decide el otro servidor: /prueba/rico solo existe con --cuentas.
   else cuentas=await fetch(local+'/prueba/rico').then(dicho=>dicho.status!==404,()=>{throw Error(`en ${local} no responde nadie: arranca antes el otro simulador`)});
 
   const canales=new Set(),mandar=(canal,mensaje)=>canal.socket.write(trama(JSON.stringify(mensaje))),hay=quien=>[...canales].some(uno=>uno.quien===quien);
-  const teléfono=crearTelefono({datos,web,destino:local,config,iphone,red,hayMarco:()=>hay('marco'),hayApp:()=>hay('app'),avisar:mensaje=>{for(const uno of canales)mandar(uno,mensaje)}});
+  const teléfono=crearTelefono({datos,web,destino:local,config,iphone,red,tienda,productos:plus?leerTienda(IOS):[],hayMarco:()=>hay('marco'),hayApp:()=>hay('app'),avisar:mensaje=>{for(const uno of canales)mandar(uno,mensaje)}});
   // El puente: lo que mete Capacitor al principio de cada página, en el mismo orden (JSExport.swift).
   const PUENTE=fs.readFileSync(path.join(IOS,'node_modules/@capacitor/ios/Sources/Capacitor/assets/native-bridge.js'),'utf8'),EXPORTA=Object.entries(complementos).map(([nombre,métodos])=>
     `(w=>{const t=w.Capacitor.Plugins.${nombre}={};t.addListener=(e,c)=>w.Capacitor.addListener('${nombre}',e,c);t.removeAllListeners=()=>w.Capacitor.nativePromise('${nombre}','removeAllListeners');`
@@ -98,7 +107,7 @@ export async function arrancar({puerto=4420,iphone='15',letra=0,marco=false,cuen
       if(cuál==='red'){teléfono.conectar(valor('estado')==='cambiar'?!teléfono.red:valor('estado')!=='no');json(teléfono.estado());return}
       if(cuál==='respuesta'){json({ok:teléfono.responder(valor('id'),valor('vale')==='si')});return}
       if(cuál==='ajustes'){
-        for(const uno of ['compartir','permiso'])if(/^(si|no|preguntar)$/.test(valor(uno)||''))teléfono.ajustes[uno]=valor(uno);
+        for(const uno of ['compartir','permiso','comprar'])if(/^(si|no|preguntar)$/.test(valor(uno)||''))teléfono.ajustes[uno]=valor(uno);
         if(letra&&valor('letra')>=.8&&valor('letra')<=3){letra=Number(valor('letra'));for(const uno of canales)mandar(uno,{tipo:'letra',letra})}
         if(IPHONES[valor('iphone')])teléfono.iphone=valor('iphone');teléfono.contar();json(teléfono.estado());return;
       }
@@ -107,6 +116,7 @@ export async function arrancar({puerto=4420,iphone='15',letra=0,marco=false,cuen
       if(cuál==='rico'){const dicho=await fetch(local+'/prueba/rico',{headers:{cookie:teléfono.cookie()}});json(dicho.ok?await dicho.json():{error:dicho.status===401?'Entra antes con una cuenta en la app':'Solo con --cuentas'},dicho.ok?200:409);return}
       if(cuál==='evento'){
         const teclado=puesto=>{for(const uno of canales)mandar(uno,{tipo:'teclado',puesto,alto:Number(valor('alto'))||undefined})};
+        if(valor('tipo')==='devolucion'){const hecha=await teléfono.devolver();json(hecha?{ok:true,resultado:hecha}:{error:'no hay ninguna compra en marcha'},hecha?200:409);return}
         const hacer={enlace:()=>teléfono.enlace(valor('url')||'/',local),fondo:()=>teléfono.activar(false),vuelta:()=>teléfono.activar(true),aviso:()=>teléfono.tocarAviso(valor('id')),entregar:()=>teléfono.entregarYa(valor('id')),
           teclado:()=>teclado(true),'teclado-fuera':()=>teclado(false)}[valor('tipo')];
         if(!hacer){json({error:'tipo tiene que ser enlace, fondo, vuelta, aviso, entregar, teclado o teclado-fuera'},400);return}
@@ -151,11 +161,11 @@ const deCasa=req=>/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(req.headers.host||'')
 const libre=puerto=>new Promise(resolver=>{const uno=http.createServer();uno.once('error',()=>resolver(false));uno.listen(puerto,'127.0.0.1',()=>uno.close(()=>resolver(true)))});
 
 // La API local. Sin cuentas es preview-server.mjs tal cual; con ellas, el mismo código con un Supabase de mentira.
-async function arrancarApi({puerto,datos,cuentas,díasReales}){
+async function arrancarApi({puerto,datos,cuentas,díasReales,apple=null}){
   // Aunque el .env de quien lo arranca tenga claves de verdad, aquí no se usan: ni base de datos, ni pagos, ni avisos.
-  for(const uno of Object.keys(process.env))if(/^(SUPABASE|STRIPE|OPENAI|ADSENSE|ADS|REVIEW|CRON|MODERATION|VERCEL)(_|$)/.test(uno))delete process.env[uno];
+  for(const uno of Object.keys(process.env))if(/^(SUPABASE|STRIPE|APPLE|OPENAI|ADSENSE|ADS|REVIEW|CRON|MODERATION|VERCEL)(_|$)/.test(uno))delete process.env[uno];
   Object.assign(process.env,{DAYS_DIRECTORY:path.join(datos,'days'),ANSWERS_FILE:path.join(datos,'respuestas.json'),PORT:String(puerto),HOST:'127.0.0.1'});
-  if(cuentas){const {servirCuentas}=await import('./simulador/cuentas.mjs'),uno=await servirCuentas({raiz,datos,puerto,díasReales});return ()=>{uno.closeAllConnections();return new Promise(listo=>uno.close(listo))}}
+  if(cuentas){const {servirCuentas}=await import('./simulador/cuentas.mjs'),uno=await servirCuentas({raiz,datos,puerto,díasReales,apple});return ()=>{uno.closeAllConnections();return new Promise(listo=>uno.close(listo))}}
   // preview-server.mjs busca dist/ desde la carpeta en la que se está, y se apaga con el proceso.
   process.chdir(raiz);await import('../../preview-server.mjs');
   for(let i=0;i<100;i++){try{await fetch(`http://127.0.0.1:${puerto}/api/calendar`);return ()=>{}}catch{await new Promise(listo=>setTimeout(listo,100))}}
@@ -167,7 +177,7 @@ const reciente=carpeta=>Math.max(...fs.readdirSync(carpeta,{withFileTypes:true})
 
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   try{
-    const dichas=opciones(fileURLToPath(import.meta.url),['puerto','iphone','letra','datos','www','api'],['marco','cuentas','dias-reales','sin-red','limpio','preparar','abrir']),tiene=nombre=>!!dichas[nombre],opción=(nombre,otra)=>dichas[nombre]??otra;
+    const dichas=opciones(fileURLToPath(import.meta.url),['puerto','iphone','letra','datos','www','api'],['marco','cuentas','dias-reales','plus','sin-red','limpio','preparar','abrir']),tiene=nombre=>!!dichas[nombre],opción=(nombre,otra)=>dichas[nombre]??otra;
     const puerto=Number(opción('puerto',4420)),datos=path.resolve(opción('datos',path.join(raiz,'runtime/ios-simulador'))),www=path.resolve(opción('www',path.join(IOS,'www')));
     if(!Number.isInteger(puerto)||puerto<1024||puerto>65534)throw Error('--puerto tiene que ser un número entre 1024 y 65534');
     if(tiene('limpio')){
@@ -180,7 +190,7 @@ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.ur
       if(hecho.textos.length)console.log(`Aviso: ${hecho.textos.length} textos no podrían salir en la app. Míralos con «node scripts/ios/preparar-web.mjs».`);
       console.log(`Copia de la web preparada en ${www}`);
     }else if(reciente(path.join(raiz,'dist'))>fs.statSync(path.join(www,'index.html')).mtimeMs)console.log('Aviso: dist/ ha cambiado después de preparar la copia. Con --preparar se rehace.');
-    const uno=await arrancar({puerto,iphone:opción('iphone','15'),letra:Number(opción('letra',0)),marco:tiene('marco'),cuentas:tiene('cuentas'),díasReales:tiene('dias-reales'),red:!tiene('sin-red'),datos,www,api:opción('api')?.replace(/\/$/,'')});
+    const uno=await arrancar({puerto,iphone:opción('iphone','15'),letra:Number(opción('letra',0)),marco:tiene('marco'),cuentas:tiene('cuentas'),díasReales:tiene('dias-reales'),plus:tiene('plus'),red:!tiene('sin-red'),datos,www,api:opción('api')?.replace(/\/$/,'')});
     console.log(`\nLa app de iOS: ${tiene('marco')?uno.marco:uno.url}${tiene('marco')?'':`\n  dentro de un iPhone dibujado: ${uno.marco}`}\n  segundo jugador, con la web normal: ${uno.local.replace('127.0.0.1','localhost')}/${uno.cuentas?'\n  para entrar vale cualquier correo, con el código 000000':'\n  sin inicio de sesión (con --cuentas se puede entrar)'}\n  datos en ${datos}\nCtrl+C para cerrar.`);
     if(tiene('abrir')){const [orden,...resto]=process.platform==='win32'?['cmd','/c','start','""']:[process.platform==='darwin'?'open':'xdg-open'];spawn(orden,[...resto,uno.marco],{detached:true,stdio:'ignore',windowsVerbatimArguments:true}).on('error',()=>{}).unref()}
   }catch(error){console.error('simulador: '+error.message);process.exit(1)}

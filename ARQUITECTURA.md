@@ -100,6 +100,7 @@ dist/                    Web pública: HTML, CSS, JavaScript, JSON e imágenes
   casi.css               Estilos del momento «¡Casi casi!» (sello, destello e indicador del duelo)
   reactions.js           Reto diario: el avatar junto a la tarjeta, sus gestos según el resultado, sonido y celebración al acertar (decisión 0033)
   continuations.js, continuations.css  Continuación común con anuncios de prueba y acceso directo Plus
+  momentos.js            Turno de las ventanas que salen solas al acabar una partida: avisos, valorar y Plus (decisión 0160)
   plus-offers.js, plus-offers.css  Oferta común de Plus por modalidad y registro para futuros juegos
   home.css               Portada con tarjetas de juego, escenario del avatar y panel social
   home-cover.js          Avisa de si otra pantalla tapa la portada, para parar su avatar y sus brillos (decisión 0148)
@@ -316,7 +317,7 @@ Pendiente: copias de seguridad y retención de datos, y observabilidad más all�
 Ver la [decisión 0152](docs/decisiones/0152-aplicacion-de-iphone.md) y [cómo verla en Windows](README.md#ver-la-app-de-iphone-en-windows).
 
 - `scripts/ios/preparar-web.mjs` copia `dist/` a `ios-app/www` (no se sube a Git): quita lo marcado con `data-solo-web`, los archivos que la app no usa y las fotos de las preguntas, que se piden a la web; guarda el calendario del día y se para si queda un texto prohibido.
-- Tres archivos de `dist/` solo los carga la app: `app-ios.js` (crea `window.FaradayApp`, manda la API por HTTP nativo y habla con el teléfono), `app-ios-pantallas.js` (recarga, recordatorio y avisos de red) y `app-ios.css` (la isla y los bordes de la pantalla).
+- Cinco archivos de `dist/` solo los carga la app: `app-ios.js` (crea `window.FaradayApp`, manda la API por HTTP nativo y habla con el teléfono), `app-ios-pantallas.js` (recarga, recordatorio y avisos de red), `app-ios-valorar.js` (cuándo se pide la valoración de la App Store; la pide `ValorarPlugin.swift`), `app-ios-plus.js` (Plus con la compra de Apple, apagado hasta que el servidor lo enciende; compra `ComprasPlugin.swift`) y `app-ios.css` (la isla y los bordes de la pantalla).
 - Un enlace que llega con una partida en marcha espera a que se cierre esa pantalla, y vale el último (`app-ios.js`). Los textos legales se abren en una capa encima del juego. Toda pantalla que no se pueda cargar sin red enseña un botón «Reintentar» con el atributo `data-reintentar`: al volver la red, la app lo pulsa sola.
 - La app llama a `https://faraday-gg-two.vercel.app` con la cabecera `X-Faraday-App: ios`. `FARADAY_API` cambia el servidor al prepararla.
 - `.github/workflows/ios.yml` pasa las pruebas, compila la app en un Mac de GitHub y la recorre en un iPhone simulado. Firmarla y subirla a TestFlight está pendiente: hace falta la cuenta de Apple Developer.
@@ -326,6 +327,7 @@ Variables opcionales en Vercel, solo en Production:
 | Variable | Para qué |
 | --- | --- |
 | `REVIEW_EMAIL`, `REVIEW_CODE`, `REVIEW_PASSWORD` | Cuenta con la que Apple revisa la app: entra con un código fijo, sin recibir correo. Se ponen al enviar la app y se quitan después. Si falta una, está apagada. |
+| `APPLE_IAP`, `APPLE_IAP_ENTORNOS`, `APPLE_APP_ID` | Plus en la app de iPhone con la compra de Apple. **Apagado** mientras falte `APPLE_IAP=1`. Pasos y valores en [docs/plus-iphone.md](docs/plus-iphone.md). |
 | `MODERATION_WEBHOOK_URL` | Aviso de cada denuncia nueva en un canal de Discord o Slack, sin el texto ni los nombres. |
 
 ## Desarrollo y verificación

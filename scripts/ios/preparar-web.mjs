@@ -19,7 +19,7 @@ const CDN='https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js',VEN
 export const FUERA=['ads.js','side-ads.js','side-ads.css','plus-page.js','plus-page.css','plus-offers.css','bets.js','bets-rules.js','bets.css','voice.js','voice.css','casino.css',
   'casino.js','casino-rules.js','casino-chat.js','casino-friends.js','casino-slots.js','casino-sound.js','casino-tables.js','casino-world.js'];
 // Solo existen en la app: la web no los pide nunca y aquí tienen un sitio fijo.
-export const PROPIOS=['app-ios.js','app-ios-pantallas.js','app-ios.css'];
+export const PROPIOS=['app-ios.js','app-ios-valorar.js','app-ios-plus.js','app-ios-pantallas.js','app-ios.css'];
 // De assets/ solo viajan las fotos y escenas de Archivo Vivo (10 MB). Las de las preguntas las da la API (app-ios.js).
 const IMAGENES=/^assets\/archivo-vivo(\/|$)/;
 
@@ -80,7 +80,7 @@ export function transformarIndex(html){
   // app-ios.js va el primero, antes que cualquier otro script, y sin «defer»: envuelve fetch antes de que nadie lo use.
   html=cambiar(html,'<meta charset="utf-8">','<meta charset="utf-8">\n  <script src="app-ios.js"></script>','index.html');
   // app-ios-pantallas.js va el último: con «defer», corre cuando ya lo han hecho todos los demás.
-  html=cambiar(html,'</head>','  <script src="app-ios-pantallas.js" defer></script>\n</head>','index.html');
+  html=cambiar(html,'</head>','  <script src="app-ios-valorar.js" defer></script>\n  <script src="app-ios-plus.js" defer></script>\n  <script src="app-ios-pantallas.js" defer></script>\n</head>','index.html');
   return cabecera(html,'index.html','');
 }
 // La pantalla llega hasta los bordes (viewport-fit=cover) y no se amplía sola al tocar un campo de letra pequeña.
@@ -104,7 +104,7 @@ export function transformarJs(texto,nombre,api=WEB){
   texto=texto.replace(/\r\n/g,'\n');
   // La API de las pruebas. Es la única dirección que cambia: los enlaces (WEB) siguen siendo los de verdad.
   if(nombre==='app-ios.js')return cambiar(texto,`const API='${WEB}';`,`const API='${api}';`,nombre);
-  if(nombre==='app-ios-pantallas.js')return texto;
+  if(PROPIOS.includes(nombre))return texto;
   if(nombre==='plus-offers.js')return sinOfertas(texto);
   // Todos los «location.origin» de la web son enlaces para compartir: en la app llevan a la web pública.
   texto=sinDibujosAjenos(texto,nombre).replaceAll('location.origin','FaradayApp.web').replaceAll(CDN,'./'+VENDOR);

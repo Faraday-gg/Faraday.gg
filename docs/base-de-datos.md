@@ -402,7 +402,7 @@ RLS activado sin políticas y sin permisos para `anon` ni `authenticated`, como 
 | --- | --- | --- | --- |
 | `player_hash` | `text` | clave primaria, 64 caracteres hexadecimales | El jugador de la cuenta. |
 | `until` | `timestamptz` | obligatorio | Hasta cuándo vale. Está en vigor mientras sea posterior a ahora; al caducar no se borra. |
-| `source` | `text` | por defecto `manual` | De dónde viene: `manual` (escrita a mano) o `stripe` (la escribe el aviso de pago). |
+| `source` | `text` | por defecto `manual` | De dónde viene: `manual` (escrita a mano), `stripe` (la escribe el aviso de pago) o `apple` (la compra de la app de iPhone; `ref` es entonces su fila de `apple_purchases`). |
 | `ref` | `text` | opcional | La suscripción en Stripe (`sub_…`). |
 | `customer` | `text` | opcional | El cliente en Stripe (`cus_…`), para abrirle el portal ([decisión 0077](decisiones/0077-cobro-con-stripe.md)). |
 | `created_at`, `updated_at` | `timestamptz` | | |
@@ -555,6 +555,30 @@ Para levantar una sanción antes de tiempo hay que borrar la fila de `sanctions`
 
 Sin la migración, denunciar y bloquear responden 503, nadie aparece bloqueado y el servidor vuelve a probar a los 5 minutos.
 
+### Compras de Apple (migración `20261231100000_compras_de_apple`, pendiente de aplicar)
+
+[docs/plus-iphone.md](plus-iphone.md), `lib/apple-compras.mjs`. Solo se usa con `APPLE_IAP=1`.
+
+**`public.apple_purchases`**: una fila por suscripción comprada en la app de iPhone. Quién tiene Plus sigue estando en `subscriptions` (`source = 'apple'`, `ref` = `original_id`).
+
+| Columna | Tipo | Reglas | Notas |
+| --- | --- | --- | --- |
+| `original_id` | `text` | clave primaria, solo cifras | La primera transacción de la suscripción en Apple: no cambia al renovar ni al cambiar de plan. Al ser la clave, una compra no da Plus a dos cuentas. |
+| `player_hash` | `text` | opcional, 64 caracteres hexadecimales | La cuenta que la usa. Vacío si esa cuenta se borró: la compra queda libre para la cuenta nueva. |
+| `product` | `text` | obligatorio | `gg.faraday.app.plus.mensual` o `gg.faraday.app.plus.anual`. |
+| `environment` | `text` | `Production` o `Sandbox` | El entorno de Apple. |
+| `until` | `timestamptz` | obligatorio | Hasta cuándo da Plus. |
+| `signed_at` | `timestamptz` | obligatorio | Cuándo firmó Apple lo último que se aplicó: un aviso más viejo no se aplica. |
+| `state` | `text` | `activa`, `gracia`, `caducada` o `devuelta` | |
+| `renews` | `boolean` | por defecto `true` | Si se renueva sola. |
+| `purchased_at`, `expires_at` | `timestamptz` | obligatorio | El periodo pagado, sin el margen que lleva `until`. |
+| `notified` | `boolean` | por defecto `false` | Si lo último lo dijo un aviso de Apple y no el teléfono. |
+| `version` | `integer` | por defecto 1 | Sube con cada cambio: dos escrituras a la vez no se pisan. |
+| `released` | `boolean` | por defecto `false` | La cuenta que la usaba se borró y la puede usar otra. |
+| `created_at`, `updated_at` | `timestamptz` | | |
+
+El disparador `apple_purchases_apply` escribe `subscriptions` en la misma operación que la compra, sin tocar una fila de la web o un regalo en vigor. `subscriptions_release_apple` deja `player_hash` vacío cuando se borra la fila de `subscriptions` de esa cuenta (al borrar la cuenta). Al insertar o cambiar `subscriptions`, que es lo que hace Stripe, no se ejecuta ninguno. RLS activado sin políticas; solo `service_role` lee, inserta y actualiza. Sin la migración, apuntar una compra responde 503.
+
 ## Funciones
 
 ### `public.report_add(...)` y `public.report_resolve(p_report, p_action, p_days)`
@@ -671,6 +695,7 @@ Las usa `lib/stores.mjs`. Se configuran en el proyecto `faraday-gg` de Vercel, e
 | `20261230100000` | [moderacion](../supabase/migrations/20261230100000_moderacion.sql) | Crea `reports`, `player_blocks`, `sanctions` y `sanction_marks` y las funciones `report_add`, `report_resolve`, `sanction_mark_keep` y `sanction_mark_apply`, con RLS y sin permisos públicos. | 2026-12-29, por Luis desde el editor SQL |
 | `20261230110000` | [borrar_cuenta](../supabase/migrations/20261230110000_borrar_cuenta.sql) | Crea `account_erase`, que borra los datos de un jugador, y `player_taken`, que dice si un jugador ya tiene cuenta. No borra nada al aplicarla. | 2026-12-29, por Luis desde el editor SQL |
 | `20261230120000` | [guardado_con_version](../supabase/migrations/20261230120000_guardado_con_version.sql) | Vuelve a crear `progress_save` (siete parámetros) para que no pise un progreso guardado con otra versión. No toca datos. | 2026-12-29, por Luis desde el editor SQL |
+| `20261231100000` | [compras_de_apple](../supabase/migrations/20261231100000_compras_de_apple.sql) | Crea `apple_purchases` (las compras de la app de iPhone) y el disparador que las deja sin dueño al borrar la cuenta, con RLS y sin permisos públicos. No toca datos. | Pendiente: antes de poner `APPLE_IAP=1` |
 
 ## Pendiente
 

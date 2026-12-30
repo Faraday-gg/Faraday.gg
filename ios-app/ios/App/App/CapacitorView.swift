@@ -19,6 +19,8 @@ final class FaradayViewController: CAPBridgeViewController {
     // Se llama con los complementos ya creados y antes de cargar la página.
     override func capacitorDidLoad() {
         super.capacitorDidLoad()
+        bridge?.registerPluginInstance(ValorarPlugin())
+        bridge?.registerPluginInstance(ComprasPlugin())
         dialogos.capacitor = webView?.uiDelegate
         dialogos.pantalla = self
         webView?.uiDelegate = dialogos
