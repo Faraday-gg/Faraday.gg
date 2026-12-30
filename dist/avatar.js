@@ -247,7 +247,7 @@
       [at(13),['banda-campeon','Banda de campeón',{extras:['extras/banda-campeon'],zoom:'torso'}],['banda-gala','Banda de gala',{extras:['extras/banda-gala'],zoom:'torso'}]],
       [at(30),['dron','Dron de compañía',{extras:['extras/dron']}],['planeta-bolsillo','Planeta de bolsillo',{extras:['extras/planeta-bolsillo']}]],
       [at(50),['mochila-bobina','Mochila de la bobina',{extras:['extras/mochila-bobina'],zoom:'back'}],['mochila-plasma','Mochila de plasma',{extras:['extras/mochila-plasma'],zoom:'back'}]],
-      [pase('t2',900,{soloPlus:true}),['tarro-caramelos','¿Cuántos caramelos hay?',{extras:['extras/tarro-caramelos'],zoom:'stage'}],['globo-cesta','Globo de la feria',{extras:['extras/globo-cesta'],zoom:'stage'}]],
+      [pase('t2',900,{soloPlus:true}),['tarro-caramelos','¿Cuántos caramelos hay?',{extras:['extras/tarro-caramelos'],zoom:'back'}],['globo-cesta','Globo de la feria',{extras:['extras/globo-cesta'],zoom:'stage'}]],
     ],
     // ==== fin: extras ====
     // ==== inicio: caras ====

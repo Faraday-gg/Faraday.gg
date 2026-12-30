@@ -501,7 +501,8 @@ export default kit=>{
     mangas(ctx,'',{m:ro,r:.146});guantes(ctx,'',{m:mat(PAPEL),grande:.9});
     for(const {arm,fore,side} of arms){add(fore,cil(.152*K,.132*K,.085,24),no,[0,-.115,0],[],[],O);add(fore,ring(.153*K,.016),oro,[0,-.074,0],[1,1,1],TUMBADO,.03);add(fore,junta([-.045,.045].map(z=>bola(.02).translate(side*.142,-.115,z))),oro);
       add(arm,sphere(1,20,12),oro,[side*.02,.075,0],[.17,.06,.155],[0,0,side*-.12],.05);add(arm,junta(serie(13,i=>{const a=(i-6)*.27;return capsule(.017,.07,2,6).translate(side*(.02+Math.cos(a)*.16),.01,Math.sin(a)*.15)})),mat(luz),[],[],[],0)}
-    // Bocina de latón a la espalda, con una diana en la boca.
+    // Bocina de latón a la espalda, con una diana en la boca. Si ya se lleva algo detrás (tarro, mochila, alas, capa, cola…), no se dibuja.
+    if((ctx.look.extras||[]).some(id=>/^extras\/(tarro|mochila|alas|capa|cola|guitarra|ukelele|monopatin|tabla|globo)/.test(id)))return;
     const b=new THREE.Group();b.position.set(.27,1.09,-.47);b.rotation.set(.16,0,-.86);back.add(b);
     add(b,lathe([[0,-.36],[.05,-.36],[.055,-.33],[.045,-.28],[.055,0],[.085,.25],[.12,.37]],30),oro,[],[],[],.03);add(b,lathe([[.112,.35],[.15,.42],[.248,.532]],30),dos(mat(null,stripes([rojo,crema,rojo]))),[],[],[],.02);add(b,lathe([[.06,.3],[.13,.42],[.228,.532]],30),dos(mat(rojo)));[[crema,.17],[rojo,.115],[luz,.06]].forEach(([q,r],i)=>add(b,cil(r,r,.012,24),mat(q),[0,.468+i*.008,0]));add(b,ring(.24,.022),mat(rojo),[0,.53,0],[1,1,1],TUMBADO,.02);
     for(const y of [-.18,.1])add(b,ring(.075+(y>0?.015:0),.022),mat(agua),[0,y,0],[1,1,1],TUMBADO,.03);
