@@ -193,20 +193,23 @@ ${only()}<p class="mission-chest">Subes de nivel con los puntos del pase (PP): $
   }
 
   function collected(action,body){
-    if(body.season)return !!view&&!view.previous;
+    if(body.season==='anteriores')return !!view&&!view.previous;
     if(!view?.season)return false;
     if(action==='pase-mision')return !!view.missions.find(one=>one.id===body.id)?.claimed;
     if(action==='pase-hito'){const chain=view.chains.find(one=>one.id===body.id);return !!chain&&(chain.complete||!chain.done)}
     return body.all?!view.ready:view.track[body.level-1]?.[body.track]?.state==='claimed';
   }
+  // Se iba a recoger algo de una temporada que ya no es la que hay: lo que diga el pase nuevo no es de esos premios.
+  const moved=body=>!!view&&!!body.season&&body.season!=='anteriores'&&view.season?.id!==body.season;
   // La petición puede haber llegado y haberse perdido solo la respuesta (decisión 0158). Se apunta qué se va a recoger y,
   // tras el corte, se vuelve a leer el pase: si ya consta, devuelve ese premio; si no (o no hay red), null.
   function landed(action,body){
     const chain=action==='pase-hito'?view?.chains?.find(one=>one.id===body.id):null,step=chain?.step;
     const gift=action==='pase-hito'?chain?.reward:action==='pase-mision'?view?.missions?.find(one=>one.id===body.id):null;
-    const rewards=action!=='pase-recoger'||body.season?[]:(view?.track||[]).flatMap(row=>['free','plus'].filter(track=>row[track]?.state==='ready'&&(body.all||row.level===body.level&&track===body.track)).map(track=>({...row[track],level:row.level,track})));
+    const rewards=action!=='pase-recoger'||body.season==='anteriores'?[]:(view?.track||[]).flatMap(row=>['free','plus'].filter(track=>row[track]?.state==='ready'&&(body.all||row.level===body.level&&track===body.track)).map(track=>({...row[track],level:row.level,track})));
     return async()=>{
       const old=view;await loading;await load(true);
+      if(view!==old&&moved(body))return {moved:true};
       // Un hito recogido puede dejar el paso siguiente ya listo: se mira que haya avanzado.
       const done=view!==old&&(action==='pase-hito'?view.chains?.find(one=>one.id===body.id)?.step>step:collected(action,body));
       // Si una pieza llegó en faradios porque ya se tenía, lo dice el pase recién leído.
@@ -220,9 +223,10 @@ ${only()}<p class="mission-chest">Subes de nivel con los puntos del pase (PP): $
   async function collect(action,body,{fail,notYet}){
     if(busy)return;busy=true;redraw();
     // Un 409 también puede ser «ya está recogido» (en otro dispositivo): lo dice el pase.
-    const data=await Progress.ask(action,body,fail,notYet,async()=>{await load(true);return collected(action,body)?{already:true}:null},landed(action,body));
+    const data=await Progress.ask(action,body,fail,notYet,async()=>{await load(true);return moved(body)?{moved:true}:collected(action,body)?{already:true}:null},landed(action,body));
     busy=false;
     if(!data){load(true);return}
+    if(data.moved){redraw();focusPass(body);toast(`La temporada ha cambiado.${view.previous?' Lo que te quedaba por recoger está arriba.':''}`);return}
     if(data.already){redraw();focusPass(body);toast('Ya estaba recogido: tu pase está al día.');return}
     Progress.serverCoins(data.coins);
     // Los cofres y las piezas nuevas están en el servidor: se traen al perfil.
@@ -240,11 +244,11 @@ ${only()}<p class="mission-chest">Subes de nivel con los puntos del pase (PP): $
     if(target.dataset.paseSub){sub=target.dataset.paseSub;redraw();return}
     if(target.dataset.paseMision){collect('pase-mision',{id:target.dataset.paseMision},{fail:'No se pudo recoger la misión. Inténtalo otra vez.',notYet:'Esa misión todavía no está completa.'});return}
     if(target.dataset.paseHito){collect('pase-hito',{id:target.dataset.paseHito},{fail:'No se pudo recoger el hito. Inténtalo otra vez.',notYet:'Ese hito todavía no está completo.'});return}
-    if('paseAll' in target.dataset){collect('pase-recoger',{all:true},{fail:'No se pudo recoger el premio. Inténtalo otra vez.',notYet:'Ese premio ya no se puede recoger.'});return}
+    if('paseAll' in target.dataset){collect('pase-recoger',{all:true,season:view?.season?.id},{fail:'No se pudo recoger el premio. Inténtalo otra vez.',notYet:'Ese premio ya no se puede recoger.'});return}
     if('paseOld' in target.dataset){collect('pase-recoger',{all:true,season:'anteriores',...(gratis()?{track:'free'}:{})},{fail:'No se pudo recoger el premio. Inténtalo otra vez.',notYet:'Ese premio ya no se puede recoger.'});return}
     if(target.dataset.paseLevel){
       const level=Number(target.dataset.paseLevel),track=target.dataset.track,reward=view?.track[level-1]?.[track];if(!reward)return;
-      if(reward.state==='ready'){collect('pase-recoger',{level,track},{fail:'No se pudo recoger el premio. Inténtalo otra vez.',notYet:'Ese premio ya no se puede recoger.'});return}
+      if(reward.state==='ready'){collect('pase-recoger',{level,track,season:view.season.id},{fail:'No se pudo recoger el premio. Inténtalo otra vez.',notYet:'Ese premio ya no se puede recoger.'});return}
       const look=show(reward),own=ifOwned(reward);
       toast(reward.state==='claimed'?reward.repeated?`${look.text}: ya ${pron(reward)} tenías y recibiste ${int(reward.repeated)} faradios.`:`${look.text}: ya lo recogiste.`:(!view.account?`${look.text}. Entra con tu cuenta para empezar el pase.`:reward.state==='waiting'?`${look.text}: te espera en cuanto desbloquees el Pase Plus.`:`${look.text}: llega al nivel ${level}${track==='plus'&&!view.plus?' y desbloquea el Pase Plus':''} para recogerlo.`)+own);
     }

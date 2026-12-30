@@ -67,6 +67,57 @@ assert.deepEqual([0,119,120,239,120*29,120*29+5000].map(passLevel),[1,1,2,2,30,3
   assert.deepEqual([season.id,season.from,season.to,stepOf(season),chainsOf(season)===CHAINS],['t1','2026-12-01','2027-01-31',120,true]);
   assert.deepEqual(CHAINS.map(chain=>[chain.id,...chain.goals]),[['estimador',20,60,150,300,600],['francotirador',3,10,25,50,100],['constante',3,7,14,28,45],['duelista',2,6,12,25,40],['campeon',1,4,10,20,35],['archivista',3,8,15,25,40],['afinado',10,30,80,160,300]]);
 }
+// La tabla con la que se publicó la temporada 1. Lo que ya se recogió con ella se ve igual, casilla a casilla, y ninguna pieza se cambia por otra.
+const PUBLISHED=(()=>{
+  const coins=amount=>({kind:'coins',amount}),chest=type=>({kind:'chest',type}),item=(...keys)=>({kind:'item',id:keys[0],keys}),was=(_,reward)=>reward;
+  return [
+      [coins(30),coins(50)],
+      [chest('chispa'),coins(40)],
+      [coins(30),was('iman',item('outfit:lab-probetas','outfit:mj-lab-matraz'))],
+      [null,coins(60)],
+      [chest('iman'),coins(80)],
+      [coins(40),item('top:plu-menta','top:mj-plu-menta')],
+      [null,was('rayo',item('hat:plana-jordan','hat:mj-plana-jordan'))],
+      [chest('chispa'),coins(70)],
+      [coins(40),coins(80)],
+      [item('shoes:nb-574','shoes:mj-nb-530'),was('iman',item('bottom:cha-adidas','bottom:mj-mallas-adidas'))],
+      [null,coins(90)],
+      [chest('rayo'),coins(70)],
+      [coins(50),was('rayo',item('glasses:aviador','glasses:mj-redondas'))],
+      [null,item('shoes:nike-airmax','shoes:mj-nike-airmax')],
+      [chest('iman'),was('dinamo',item('outfit:paseo-espacial','outfit:mj-comandante-luna'))],
+      [coins(50),coins(100)],
+      [null,coins(80)],
+      [chest('chispa'),was('rayo',item('shoes:patines-linea','shoes:mj-patines-hielo'))],
+      [coins(60),coins(100)],
+      [chest('rayo'),item('shoes:jordan-1','shoes:mj-jordan-1')],
+      [coins(60),coins(120)],
+      [item('shoes:martens','shoes:mj-martens'),was('dinamo',item('neck:pectoral','neck:mj-zafiros'))],
+      [null,coins(100)],
+      [coins(70),was('tormenta',item('extra:capa-tormenta','extra:mj-capa-estrellas'))],
+      [chest('rayo'),coins(150)],
+      [coins(80),was('rayo',item('top:sud-tnf-oliva','top:mj-sud-tnf'))],
+      [null,coins(120)],
+      [chest('dinamo'),coins(200)],
+      [coins(80),was('tormenta',item('top:plu-tnf-negro','top:mj-plu-tnf-negro'))],
+      [chest('dinamo'),item('top:uni-oro','top:mj-uni-oro')]
+  ];
+})();
+{
+  for(const [index,row] of PUBLISHED.entries())for(const [slot,old] of row.entries()){
+    const now=season.rewards[index][slot],place=`nivel ${index+1}, pista ${slot}`;
+    if(!old)assert.equal(now,null,place);else if(old.kind==='item')assert.deepEqual(now.keys,old.keys,place);else if(slot)assert.equal(now.was,old.amount,place);else assert.deepEqual(now,old,place);
+  }
+  // Una cuenta que recogió los 53 premios: con cada pieza apuntada (gave) y los faradios sin apuntar, como lo dejaba el servidor de entonces.
+  const s=roll(null,'2026-12-30'),all=PUBLISHED.flatMap((row,index)=>row.map((reward,slot)=>reward&&{reward,level:index+1,track:['free','plus'][slot]}).filter(Boolean));assert.equal(all.length,53);
+  s.pass.pp=PASS.step*29;for(const {reward,level,track} of all){s.pass[track].push(level);if(reward.kind==='item')s.pass.gave[`t1:${track}:${level}`]=0}
+  for(const plus of [true,false]){
+    const view=passView(s,{today:'2026-12-30',plus});
+    for(const {reward,level,track} of all){const {repeat,...cell}=view.track[level-1][track];assert.deepEqual(cell,{...reward,state:'claimed'},`${track} ${level}`)}
+    assert.deepEqual([view.ready,view.waiting],[0,0]);
+  }
+  assert.equal(claimables(s.pass,true).length,0);
+}
 // La temporada 2: ocho semanas justas, de lunes a domingo, con su tabla y sus hitos.
 {
   assert.deepEqual([second.id,second.n,second.name,second.from,second.to],['t2',2,'La feria del buen ojo','2027-02-01','2027-03-28']);
@@ -244,6 +295,14 @@ assert.ok(CHAIN_REWARDS.plus.every((step,index)=>step.pp>CHAIN_REWARDS.free[inde
   const none=roll(null,'2027-01-31');none.pass.pp=10;for(const one of claimables(none.pass,true))passClaim(none.pass,one.level,one.track,{plus:true});roll(none,'2027-02-01');assert.ok(!none.passOld);
 }
 
+// stats.passOld con la forma de antes, un objeto y no una lista: vale como lista de uno.
+for(const today of ['2027-02-01','2027-03-29']){
+  const s=roll(null,'2027-01-31');s.pass.pp=PASS.step*4;s.passOld={...s.pass};s.pass=null;
+  assert.equal(passView(s,{today}).previous.pending,4,'También sin pasar por roll');assert.equal(oldPass(s,'t1').pp,PASS.step*4);
+  roll(s,today);assert.ok(Array.isArray(s.passOld));assert.equal(passView(s,{today}).previous.pending,4);
+  for(const one of oldClaimables(oldPass(s,'t1'),false))assert.ok(claimAny(oldPass(s,'t1'),one,{plus:false}));assert.equal(passView(s,{today}).previous,undefined);
+}
+
 // 3. Por la API.
 const directory=fs.mkdtempSync(path.join(os.tmpdir(),'casi-pase-'));
 const at=date=>Date.parse(date+'T09:00:00Z');
@@ -387,6 +446,22 @@ try{
       assert.ok(champion.last.keys.every(key=>PIECES.has(key)));const mine=await itemsOf(player);assert.ok(champion.last.keys.every(key=>mine.includes(key)));
       assert.equal((await progress('pase-hito',player,{id:'campeon'})).status,409);assert.equal(await coinsOf(player),from+(has?champion.last.repeat:0));
     }
+  }
+
+  // El nivel 10 gratuito que entregó la versión publicada y se cortó antes de apuntarlo: al reintentarlo con esta, ni otra pieza ni faradios.
+  {
+    clock=at('2026-12-30');const player=await newcomer(10),hash=hashOf(player),keys=PUBLISHED[9][0].keys;await store.community.addItems(hash,keys,'pase');
+    const row=await store.community.stats(hash);row.stats.pass.gave['t1:free:10']=0;assert.ok(await store.community.saveStats(hash,row.xp,row.stats,row.version));
+    const from=await coinsOf(player);r=await progress('pase-recoger',player,{level:10,track:'free',season:'t1'});assert.equal(r.status,200);assert.deepEqual(r.data.rewards[0].keys,keys);
+    assert.deepEqual((await itemsOf(player)).sort(),[...keys].sort());assert.equal(await coinsOf(player),from);assert.equal((await progress('pase-recoger',player,{level:10,track:'free',season:'t1'})).status,409);
+  }
+  // Un nivel pedido el 31 de enero que llega el 1 de febrero: no se cobra el de la temporada nueva, y el suyo sigue pendiente.
+  for(const [last,after] of [['2027-01-31','2027-02-01'],['2027-03-28','2027-03-29']]){
+    clock=at(last);const player=await newcomer(1),hash=hashOf(player);await play(player,'2026-12-01',1,1);const {id}=(await progress('pase',player)).data.season;
+    const ask={level:1,track:'free',season:id};clock=at(after);const from=await coinsOf(player);
+    for(const body of [ask,{all:true,season:id}]){r=await progress('pase-recoger',player,body);assert.deepEqual([r.status,r.data.code],[409,'otra-temporada'])}
+    assert.equal(await coinsOf(player),from);assert.deepEqual(await itemsOf(player),[]);const view=(await progress('pase',player)).data;assert.equal(view.previous.pending,2,'El nivel 1 de las dos pistas');
+    if(view.season){assert.equal(view.track[0].free.state,'ready');r=await progress('pase-recoger',player,{...ask,season:view.season.id});assert.equal(r.status,200);assert.equal(r.data.rewards[0].id,view.track[0].free.id)}
   }
 
   // Cualquier temporada acabada, sin otra empezada y con la siguiente ya en marcha: niveles e hitos se recogen, una sola vez.
