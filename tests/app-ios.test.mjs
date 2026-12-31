@@ -63,7 +63,7 @@ try{
   const inglés=diccionarioDe(leer('i18n/en.js'));
   for(const uno of ['app','index','progress','duel','app-ios-pantallas'])assert.ok(Object.keys(inglés[uno]||{}).length,uno+': su inglés viaja');
   for(const uno of ['ads','side-ads','bets','bets-rules','casino','chat-dock','voice','plus-page','plus-offers','app-ios-plus'])assert.ok(!inglés[uno],uno+': su inglés no viaja');
-  assert.ok(diccionarioDe(suyo('i18n/en.js'))['app-ios-plus']);assert.match(leer('i18n.js'),/soloEspañol=false;/);
+  assert.ok(diccionarioDe(suyo('i18n/en.js'))['app-ios-plus']);assert.equal(leer('i18n.js'),fs.readFileSync(path.join(dist,'i18n.js'),'utf8').replace(/\r\n/g,'\n'),'El idioma se decide igual que en la web');
   assert.match(leer('index.html'),/data-idioma="en"/,'El selector de idioma está en la app');
   for(const uno of ['ayuda','privacidad','terminos','cookies'])assert.ok(viajan.includes('legal/en/'+uno+'.html'));assert.ok(!viajan.includes('legal/en/desistir.html'));
   // La lista de palabras vale también para la traducción; la excepción del texto español cubre la suya.

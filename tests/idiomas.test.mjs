@@ -56,9 +56,9 @@ function abrir({url='https://faraday.test/',local={},cookie='',sesión={},app=fa
   assert.equal(abrir({url:'https://faraday.test/?idioma=es',cookie:'faraday_idioma=en'}).recargas,1,'también al volver al español');
   assert.equal(abrir({url:'https://faraday.test/?idioma=en',conCookies:false}).recargas,0,'sin cookies no hay bucle');
   assert.equal(abrir({url:'https://faraday.test/?idioma=en',app:true}).recargas,0,'la app no usa la cookie');
-  const app=abrir({url:'https://faraday.test/?idioma=en',app:true,local:{'faraday-idioma':'en'},cookie:'faraday_idioma=en'});
-  assert.equal(app.I18n.idioma,'es','La app no incluye el diccionario ni las páginas legales en inglés');
-  assert.equal(app.escrito,'');app.I18n.cambiar('en');assert.equal(app.recargas,0);
+  // En la app también se elige, y se recuerda aunque allí no se guarden cookies.
+  const app=abrir({app:true,conCookies:false});assert.equal(app.I18n.idioma,'es');app.I18n.cambiar('en');assert.equal(app.recargas,1);assert.equal(app.local['faraday-idioma'],'en');
+  const vuelve=abrir({app:true,conCookies:false,local:app.local});assert.equal(vuelve.I18n.idioma,'en');assert.match(vuelve.escrito,/i18n\/en\.js/);assert.equal(vuelve.recargas,0);
   assert.equal(abrir({conCookies:'denegadas'}).I18n.idioma,'es');
   assert.equal(abrir({cookie:'otra=x;faraday_idioma=en'}).I18n.idioma,'en');
   for(const valor of ['../x','constructor','__proto__','en%0d%0a','%22%3E'])assert.equal(abrir({url:'https://faraday.test/?idioma='+valor}).escrito,'');

@@ -10,7 +10,7 @@ El juego se escribe en español y se traduce al inglés. El español es el texto
 - Si falta lo guardado en `localStorage`, vale la cookie: borrar la cuenta vacía el almacenamiento y el idioma no se pierde.
 - Si al cargar la cookie no coincide con el idioma, la página se recarga una vez: `daily-content.js` ha podido pedirse ya en el otro.
 - Cambiar de idioma recarga la página: el idioma no cambia con la página abierta.
-- Un botón con `data-idioma="en"` cambia el idioma sin más código. La app de iPhone lleva el mismo selector. Al prepararla, `scripts/ios/preparar-web.mjs` quita de `i18n/en.js` los textos de las pantallas que no viajan y pone `soloEspañol=false` en su copia de `i18n.js`; `scripts/ios/textos.mjs` busca en el inglés palabras que allí no pueden salir ([app de iPhone](app-iphone.md)).
+- Un botón con `data-idioma="en"` cambia el idioma sin más código. La app de iPhone lleva el mismo selector. Al prepararla, `scripts/ios/preparar-web.mjs` quita de `i18n/en.js` los textos de las pantallas que no viajan; `scripts/ios/textos.mjs` busca en el inglés palabras que allí no pueden salir ([app de iPhone](app-iphone.md)).
 - El servidor decide el idioma de cada petición así: `?idioma=` de la dirección, la cabecera `X-Faraday-Idioma` (la manda la app de iPhone) y la cookie `faraday_idioma`. Si no hay nada, español.
 
 ## Cómo se marca un texto en la web (`dist/`)

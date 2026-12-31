@@ -11,7 +11,7 @@
   const DETECTAR=false; // Con true, la primera visita sigue el idioma del navegador. Hoy todo el mundo empieza en español.
   const CLAVE='faraday-idioma',COOKIE='faraday_idioma',RECARGA='faraday-idioma:recarga',ESPERA='i18n-espera';
   const LOCALES={es:'es-ES',en:'en-US'},vale=uno=>Object.hasOwn(LOCALES,uno||'')?uno:null;
-  const página=document.documentElement,soloEspañol=!!window.FaradayApp;
+  const página=document.documentElement;
   function enCookie(){try{return vale(new RegExp(`(?:^|;)\\s*${COOKIE}=([^;]*)`).exec(document.cookie)?.[1].trim())}catch{return null}}
   const guardado=()=>{try{return vale(localStorage.getItem(CLAVE))}catch{return null}};
   function guardar(uno){
@@ -24,11 +24,9 @@
   if(pedido!==null){url.searchParams.delete('idioma');try{history.replaceState(history.state,'',url.pathname+url.search+url.hash)}catch{}}
   const delNavegador=()=>DETECTAR?(/^es\b/i.test(navigator.language||'es')?'es':'en'):'es';
   // La cookie también cuenta: al borrar la cuenta se vacía localStorage y el idioma no tiene por qué perderse.
-  const idioma=soloEspañol?'es':vale(pedido)||guardado()||antes||delNavegador();
-  if(!soloEspañol){
-    if(vale(pedido))guardar(idioma);
-    else try{document.cookie=`${COOKIE}=${idioma}; path=/; max-age=31536000; SameSite=Lax`}catch{}
-  }
+  const idioma=vale(pedido)||guardado()||antes||delNavegador();
+  if(vale(pedido))guardar(idioma);
+  else try{document.cookie=`${COOKIE}=${idioma}; path=/; max-age=31536000; SameSite=Lax`}catch{}
   página.lang=idioma;
 
   // ---------- Textos ----------
@@ -72,7 +70,7 @@
     const texto=descripción&&buscar(espacio,limpia(descripción.content));if(texto)descripción.content=texto;
     mostrar();
   }
-  function cambiar(uno){if(soloEspañol||!vale(uno)||uno===idioma)return;guardar(uno);location.reload()}
+  function cambiar(uno){if(!vale(uno)||uno===idioma)return;guardar(uno);location.reload()}
 
   window.I18n={idioma,locale:LOCALES[idioma],idiomas:[{codigo:'es',nombre:'Español'},{codigo:'en',nombre:'English'}],de,cargar,pagina,cambiar,faltan,legal};
 

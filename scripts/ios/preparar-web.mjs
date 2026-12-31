@@ -114,8 +114,6 @@ export function transformarJs(texto,nombre,api=WEB){
   if(nombre==='app-ios.js')return cambiar(texto,`const API='${WEB}';`,`const API='${api}';`,nombre);
   if(PROPIOS.includes(nombre))return texto;
   if(nombre==='plus-offers.js')return sinOfertas(texto);
-  // i18n.js nació cuando la app iba solo en español, y dentro de ella no dejaba cambiar de idioma.
-  if(nombre==='i18n.js')return cambiar(texto,'soloEspañol=!!window.FaradayApp;','soloEspañol=false;',nombre);
   // Todos los «location.origin» de la web son enlaces para compartir: en la app llevan a la web pública.
   texto=texto.replaceAll('location.origin','FaradayApp.web').replaceAll(CDN,'./'+VENDOR);
   if(/cdn\.jsdelivr\.net/.test(texto))parar(nombre+': queda una dirección de jsDelivr sin cambiar');
