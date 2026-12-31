@@ -48,11 +48,16 @@ Quien invita y quien es invitado ganan. Todos los enlaces que se comparten lleva
 
 ## Preguntas de la comunidad
 
-Con cuenta, se proponen preguntas (50 ≈, tres por ronda) y se votan las de los demás (10 ≈ por voto). Las tres más votadas formarían el reto del lunes, con el nombre y el avatar de su autor, que gana 200 ≈.
+Con cuenta, se proponen preguntas (50 ≈, tres por ronda) y se votan las de los demás (10 ≈ por voto). Las tres más votadas forman el reto del lunes ([0172](../decisiones/0172-lunes-de-la-comunidad-de-verdad.md)), con el nombre y el avatar de su autor, que gana 200 ≈.
 
-- La ronda de un lunes se propone y vota del domingo de ocho días antes al sábado de dos días antes. El domingo, víspera del lunes, a las 00:01, `communityDay` mira hasta seis de las más votadas (con un voto al menos y sin denuncias por revisar) y toma las tres primeras válidas. Si solo hay una o dos, completa con el banco; si no hay ninguna, sale la generación de siempre.
-- **Depende de la [generación diaria](contenido.md#generación-diaria) y nunca pisa una jornada escrita a mano.** Mientras las haya, no sale ningún lunes de la comunidad.
-- Al proponer, OpenAI filtra la pregunta, solo con el permiso de la persona. Sin `OPENAI_API_KEY` hay solo comprobaciones básicas.
+- La ronda de un lunes se propone y vota del domingo de ocho días antes al sábado de dos días antes.
+- El domingo, víspera del lunes, `communityDay` mira las seis más votadas de la ronda (con un voto al menos; las que tienen denuncias por revisar no salen) y toma las tres primeras válidas. **Sustituyen al reto escrito a mano si nadie lo ha respondido.** Con una o dos, se completa con ese reto o, si no lo hay, con la jornada generada; sin ninguna, el lunes se queda como estaba.
+- Solo se descarta la que no tiene una cifra fiable, y sin una búsqueda terminada no hay cifra. Si falla OpenAI o una fuente, la propuesta sigue abierta y se reintenta ese domingo; desde las 16:00 de Madrid se guarda lo que haya.
+- `save_generated_day` guarda, marca y paga de una vez; si una elegida cambia mientras tanto, se vuelve a elegir. Un apodo retirado después cambia también en el reto, y una cuenta borrada pierde la autoría.
+- Si un lunes pasa sin jornada de la comunidad, sus propuestas con votos pasan a la ronda abierta (`community_carry`).
+- Cada ronda admite 300 preguntas. Mandar dos veces la misma cobra una.
+- **En pausa si no puede salir.** Sin `OPENAI_API_KEY`, `CRON_SECRET` o la función `save_generated_day`, `ronda` responde `open: false`, y proponer y votar, 503 sin cobrar. El servidor lo vuelve a mirar cada cinco minutos, y siempre antes de cobrar una propuesta o un voto.
+- Al proponer, OpenAI filtra la pregunta. Sin el permiso de la persona (`openai: true`), el servidor responde 400 y no envía nada.
 - Las propuestas que no salen no devuelven los faradios, a propósito.
 - Lo escrito en una propuesta se guarda como borrador en el navegador y se borra al enviarla.
 
@@ -86,8 +91,8 @@ Vale para la web y la app. Apple lo exige.
 
 ## Cómo se prueba
 
-`social`, `ligas`, `referidos`, `circuito-servidor`, `comunidad`, `lobby`, `chat-dock`, `moderacion`, `panel-denuncias`, `nombres`, `borrar-cuenta`, `avisos` y `avisos-push` (`node tests/<nombre>.test.mjs`).
+`social`, `ligas`, `referidos`, `circuito-servidor`, `comunidad`, `lunes-comunidad`, `lobby`, `chat-dock`, `moderacion`, `panel-denuncias`, `nombres`, `borrar-cuenta`, `avisos` y `avisos-push` (`node tests/<nombre>.test.mjs`).
 
-En local no hay cuentas sin Supabase: amigos y comunidad se prueban con sus pruebas. Las ligas funcionan sin cuenta: crea una y ábrela en otro navegador.
+En local no hay cuentas sin Supabase: amigos se prueba con sus pruebas y la comunidad, además, con `node scripts/comunidad-demo.mjs`: en marcha en el puerto 4650, en pausa en el 4651, y en los dos el reto de hoy con preguntas de la comunidad. Las ligas funcionan sin cuenta: crea una y ábrela en otro navegador.
 
 Por qué es así: [decisiones](../decisiones/README.md), temas `social` y `cuentas` (denuncias y borrado).

@@ -154,7 +154,7 @@ Además: `dist/assets/` (fotos), `dist/fonts/` (tipografías con su licencia) y 
 - `lib/palabras.mjs`: filtro de palabras y limpieza de textos
 
 **Economía**
-- `lib/comunidad.mjs`: progreso, saldo y libro contable, y las preguntas de la comunidad
+- `lib/comunidad.mjs`: progreso, saldo y libro contable, y las preguntas de la comunidad, con el generador del lunes
 - `lib/premios.mjs`: faradios del reto, los duelos y Traza
 - `lib/misiones.mjs`: experiencia, nivel, misiones y tope diario · `lib/cofres.mjs`: cofres de la cuenta
 - `lib/catalogo.mjs`: catálogo y precios, leídos de `dist/avatar.js`
@@ -174,7 +174,7 @@ Además: `dist/assets/` (fotos), `dist/fonts/` (tipografías con su licencia) y 
 
 - `scripts/publicar-contenido.mjs`: publica el contenido; lo ejecuta Vercel
 - `scripts/escribir-titular.mjs`: pone el titular en las páginas legales al desplegar · `scripts/generar-jornada.mjs`: genera una jornada a mano
-- `scripts/comprobar-fotos.mjs`: fotos que no cargan en un despliegue · `scripts/mercado-demo.mjs`: mercado de demostración
+- `scripts/comprobar-fotos.mjs`: fotos que no cargan en un despliegue · `scripts/mercado-demo.mjs`: mercado de demostración · `scripts/comunidad-demo.mjs`: comunidad en marcha y en pausa, y un reto con sus preguntas
 - `scripts/simular-economia.mjs`, `scripts/simular-traza.mjs`: efecto de las cifras en la economía
 - `scripts/probar-cobro.mjs`: prueba el cobro de Plus en local
 - `scripts/stripe-preparar.mjs`: prepara la cuenta de Stripe · `scripts/stripe/simulado.mjs`: un Stripe de mentira para las pruebas

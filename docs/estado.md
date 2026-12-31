@@ -24,7 +24,8 @@ Esta página se **cambia**, no crece: se borra lo que deja de ser verdad. Cómo 
 | Datos del titular en los textos legales | Sin poner | Las variables `LEGAL_…` |
 | Página para resolver denuncias (`/api/denuncias`) | Apagada; responde 404 | `MODERATION_EMAILS`: [guía](plus-web.md#correo-de-las-denuncias) |
 | Entrar con Apple, y avisos de amigos y duelos en el iPhone | Apagados. Los recordatorios del propio teléfono no dependen de esto | Cuenta de Apple y sus claves: [guía](publicar-app-iphone.md) |
-| Retos escritos por OpenAI | Hechos y sin activar. El reloj de Vercel ya llama, pero no puede guardar nada | Clave de OpenAI y una migración: [guía](mejoras/activar-jornada-diaria.md) |
+| Preguntas de la comunidad | En pausa: ni se propone, ni se vota, ni se cobra. Al encenderlo, cada lunes es suyo | Una migración y la clave de OpenAI: [guía](mejoras/activar-jornada-diaria.md) |
+| Retos escritos por OpenAI | Hechos y sin activar. Harán falta desde el 29-3-2027 | Lo mismo que la fila de arriba |
 | Lobby 3D de la portada | Retirado; el código sigue en el repositorio | Nada: no se va a encender |
 
 ## Qué viene, por orden

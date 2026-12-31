@@ -20,7 +20,7 @@ Las jornadas, las preguntas y sus fotos. Se escriben en el repositorio y la web 
 
 ## Cómo se sirve
 
-La API lee de Supabase. Si una fecha no está publicada o Supabase falla, usa `content-engine.mjs`: archivo, piloto, jornadas a mano y, si falta alguna, un banco finito de plantillas. La misma fecha da siempre lo mismo. Todas las fechas son de Madrid.
+La API lee de Supabase. Si una fecha no está publicada o Supabase falla, usa `content-engine.mjs`: archivo, piloto, jornadas a mano y, si falta alguna, un banco finito de plantillas. La misma fecha da siempre lo mismo. **Excepción:** desde el 4-1-2027, un lunes que no se puede leer no sale del repositorio, porque puede estar sustituido: se sirve la última lectura de la instancia o, si no la hay, el navegador lo vuelve a pedir. Una pista solo se cobra de una pregunta que esté en su día o en una práctica de hoy. Todas las fechas son de Madrid.
 
 Una pregunta lleva categoría, cifra de referencia, unidad, cálculo por pasos, supuestos y fuentes. Foto, solo si ayuda a imaginar la escala. `ambito` dice si es mundial, de España o de Latinoamérica.
 
@@ -61,10 +61,10 @@ Sin `--prueba` escribe en producción: hace falta permiso del responsable. `node
 
 El código crea cada noche, a las 00:01 de Madrid, la jornada del día siguiente con OpenAI y búsqueda web. La llaman `pg_cron` de Supabase y, de respaldo, el cron de Vercel, en `/api/generar-dia` con `CRON_SECRET`. **Necesita unos pasos de activación:** [activar la jornada diaria](../mejoras/activar-jornada-diaria.md). Si está encendida o no lo dice [estado](../estado.md).
 
-- **Lo escrito a mano manda.** Tampoco toca una jornada con respuestas ni una generada completa. Sí sustituye una del banco automático que nadie haya jugado.
-- Los domingos usa las [preguntas de la comunidad](social.md#preguntas-de-la-comunidad).
-- Las jornadas generadas (`source = 'ia'`) no las toca el publicador.
-- Una jornada generada no puede sustituir preguntas que ya tienen respuestas: la base de datos no deja borrarlas y el guardado falla.
+- **Lo escrito a mano manda, salvo los lunes con preguntas de la comunidad.** No toca una jornada con respuestas ni una generada completa. Sí sustituye una del banco automático que nadie haya jugado.
+- El domingo prepara el lunes con las [preguntas de la comunidad](social.md#preguntas-de-la-comunidad), con varios intentos. Si aún no ha podido, responde 502 y `pendiente`.
+- Las jornadas generadas (`source = 'ia'`) no las toca el publicador; desde el sábado, tampoco el lunes siguiente.
+- La guarda `save_generated_day` de una vez: o cambian la jornada y sus tres preguntas, o nada. Si alguien ya ha respondido, no la toca.
 - Para ver una sin guardarla: `node --env-file=.env scripts/generar-jornada.mjs AAAA-MM-DD --prueba`, con una fecha sin jornada a mano (sin fecha usa mañana, y la omite si ya está escrita). Usa la clave de OpenAI, que es de pago aunque no se guarde.
 
 ## Qué no se puede romper
@@ -80,6 +80,6 @@ El código crea cada noche, a las 00:01 de Madrid, la jornada del día siguiente
 
 ## Cómo se prueba
 
-`editorial`, `publicar`, `generar`, `comunidad` y `community` (`node tests/<nombre>.test.mjs`). El criterio para contrastar fuentes está en la [auditoría editorial](../mejoras/auditoria-preguntas.md).
+`editorial`, `publicar`, `generar`, `comunidad`, `lunes-comunidad`, `reto-sustituido` y `community` (`node tests/<nombre>.test.mjs`). El criterio para contrastar fuentes está en la [auditoría editorial](../mejoras/auditoria-preguntas.md).
 
 Por qué es así: [decisiones](../decisiones/README.md), tema `contenido`.

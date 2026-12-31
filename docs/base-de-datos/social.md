@@ -75,7 +75,7 @@ El bloqueo general entre jugadores está en [`player_blocks`](cuentas-y-moderaci
 
 | Columna | Reglas | Qué es |
 | --- | --- | --- |
-| `round` | fecha | El lunes en que se publican las ganadoras. |
+| `round` | fecha | El lunes en que se publican las ganadoras. Cambia si ese lunes falla: pasa a la ronda abierta. |
 | `player_hash` | | Autor. **No se enseña nunca.** |
 | `name`, `avatar` | apodo de 1 a 16 | Con lo que sale la pregunta. |
 | `title`, `unit`, `note` | 10 a 160, 1 a 24 y hasta 280 | La pregunta, su unidad y una aclaración opcional. |
@@ -85,12 +85,15 @@ El bloqueo general entre jugadores está en [`player_blocks`](cuentas-y-moderaci
 
 **`community_votes`**: clave primaria `(proposal_id, player_hash)`, un voto por jugador y propuesta. Se borra en cascada con la propuesta.
 
-- `community_propose(...)`: comprueba el tope por ronda, cobra e inserta. Errores: `limite` o `saldo`.
+- `community_propose(...)`: cobra e inserta. La misma pregunta y unidad del mismo jugador en la ronda no se cobra otra vez. Errores: `limite` (tres por jugador), `lleno` (300 en la ronda) o `saldo`.
 - `community_vote(...)`: errores `no-existe`, `cerrada`, `propia`, `repetido` o `saldo`.
 
 Las dos cobran y apuntan en [`ledger`](economia.md#ledger) en la misma operación. **Cobrar aparte dejaría gastar el mismo saldo dos veces.**
 
-Que una pregunta gane no la publica sola: la resuelve la generación diaria, que hoy está sin encender (ver [Jornadas generadas](../base-de-datos.md#tareas-programadas)).
+- `community_carry(p_today, p_round)`: pasa a la ronda abierta las `abierta` con votos de un lunes pasado que no publicó ninguna.
+- Disparador `community_author_follows`: un cambio de `name` o `avatar` en una publicada llega al autor de su pregunta.
+
+Que una pregunta gane no la publica sola: la resuelve la generación diaria con [`save_generated_day`](contenido.md#days), que hoy está sin encender (ver [Jornadas generadas](../base-de-datos.md#tareas-programadas)).
 
 ## Lobby
 

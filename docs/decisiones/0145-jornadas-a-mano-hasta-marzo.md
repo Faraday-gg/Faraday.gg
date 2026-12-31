@@ -1,9 +1,10 @@
 # 0145. Jornadas escritas a mano hasta el 28 de marzo de 2027
 
-- **Estado:** vigente
+- **Estado:** vigente en parte
 - **Fecha:** 2026-12-25
 - **Quién:** Luis, con Claude Code
 - **Tema:** contenido
+- **Cambiada por:** [0172](0172-lunes-de-la-comunidad-de-verdad.md)
 - **Nota:** Ampliada el 2026-12-30.
 - **Relacionada con:** [0013](0013-preguntas-de-cultura-general.md), [0017](0017-jornada-diaria-generada-con-openai.md), [0046](0046-preguntas-de-latinoamerica.md) y [0052](0052-preguntas-de-la-comunidad.md)
 

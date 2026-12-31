@@ -68,7 +68,7 @@ Tres reglas que se repiten en todo el código:
 - **Lo que mueve faradios va en una función de la base de datos**, no en varias llamadas.
 - **PostgREST corta en 1000 filas** aunque se pidan más. Lo que pueda crecer y tenga que leerse entero se lee por páginas.
 
-Si una tabla falta o Supabase falla, el resto del juego sigue, pero **cada parte reacciona a su manera: mira la ruta concreta.** Lo normal es un 503. Las preguntas salen del respaldo local, el cupo de duelos deja jugar y el plan pasa a gratuito. Avisos y moderación vuelven a probar a los 5 minutos, así que al aplicar su migración no hace falta volver a desplegar.
+Si una tabla falta o Supabase falla, el resto del juego sigue, pero **cada parte reacciona a su manera: mira la ruta concreta.** Lo normal es un 503. Las preguntas salen del respaldo local (salvo un lunes desde el 4-1-2027, [0172](decisiones/0172-lunes-de-la-comunidad-de-verdad.md)), el cupo de duelos deja jugar y el plan pasa a gratuito. Avisos y moderación vuelven a probar a los 5 minutos, así que al aplicar su migración no hace falta volver a desplegar.
 
 ## Seguridad y acceso
 
@@ -95,8 +95,9 @@ Avisos del panel de Supabase que son normales:
 | --- | --- | --- | --- |
 | `enviar-avisos` | Cada 15 minutos | Borra los apuntes de más de 30 días y los aparatos sin renovar en 90. Si queda algún aparato de la web publicada y existe el secreto, llama a `/api/avisos-enviar` | Funcionando |
 | `generar-jornada` | 22:01 y 23:01 UTC | Llama a `/api/generar-dia`, que crea la jornada siguiente con OpenAI. Vercel también la llama a diario como respaldo (`crons` de `vercel.json`) | Sin aplicar ([pasos](mejoras/activar-jornada-diaria.md)) |
+| `reintentar-lunes` | Domingos, 6:11, 10:11, 15:11, 18:11 y 20:11 UTC | Llama a lo mismo, por si el lunes de la comunidad aún no ha salido. Si ya está, no hace nada | Sin aplicar, en la misma migración |
 
-La dirección `https://faraday-gg-two.vercel.app` está escrita dentro de las dos tareas. **Si la web deja de responder ahí, hay que volver a programarlas**: cambiar el dominio en Vercel no las cambia.
+La dirección `https://faraday-gg-two.vercel.app` está escrita dentro de las tres tareas. **Si la web deja de responder ahí, hay que volver a programarlas**: cambiar el dominio en Vercel no las cambia.
 
 Para ver qué ha pasado:
 
@@ -128,7 +129,6 @@ Para probar una función sin dejar rastro, escribe un bloque `do $$ … $$` que 
 | --- | --- | --- | --- |
 | `20261109213854` | [esquema_inicial](../supabase/migrations/20261109213854_esquema_inicial.sql) | Jornadas, preguntas, respuestas y `daily_scores` | aplicada el 2026-11-09 |
 | `20261109222550` | [almacen_imagenes](../supabase/migrations/20261109222550_almacen_imagenes.sql) | Almacén público de fotos | aplicada el 2026-11-09 |
-| `20261110120000` | [jornadas_generadas](../supabase/migrations/20261110120000_jornadas_generadas.sql) | Admite `source = 'ia'` y programa `generar-jornada`. Hace falta cuando se acaben las jornadas escritas a mano, y pide antes una clave de OpenAI | sin aplicar |
 | `20261112005952` | [duelos](../supabase/migrations/20261112005952_duelos.sql) | `duels` | aplicada el 2026-11-12 |
 | `20261112010003` | [ligas](../supabase/migrations/20261112010003_ligas.sql) | Ligas, miembros con su tope de 15 y `daily_results` | aplicada el 2026-11-12 |
 | `20261112140721` | [referidos](../supabase/migrations/20261112140721_referidos.sql) | Circuito de amigos | aplicada el 2026-11-12 |
@@ -160,5 +160,6 @@ Para probar una función sin dejar rastro, escribe un bloque `do $$ … $$` que 
 | `20261230130000` | [avisos](../supabase/migrations/20261230130000_avisos.sql) | Tablas de los avisos, `aviso_reservar`, `enviar-avisos` y `account_erase` con el borrado de los avisos | aplicada el 2026-12-30 |
 | `20261231100000` | [compras_de_apple](../supabase/migrations/20261231100000_compras_de_apple.sql) | `apple_purchases` y sus dos disparadores | aplicada el 2026-12-30 |
 | `20261231110000` | [denuncias_una_vez](../supabase/migrations/20261231110000_denuncias_una_vez.sql) | `reports.resolved_by`; `report_resolve` y `report_add` nuevas | aplicada el 2026-12-30 |
+| `20261231120000` | [jornadas_de_la_comunidad](../supabase/migrations/20261231120000_jornadas_de_la_comunidad.sql) | Admite `source = 'ia'`, crea `save_generated_day`, `community_carry` y el disparador de la autoría, cambia `community_propose` y programa `generar-jornada` y `reintentar-lunes` ([pasos](mejoras/activar-jornada-diaria.md)) | sin aplicar |
 
 Supabase tiene además aplicada `20261111125432_nombres_de_usuario`, que creó `usernames`. Su archivo no está en el repositorio.
