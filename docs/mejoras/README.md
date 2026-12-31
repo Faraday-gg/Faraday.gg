@@ -40,6 +40,8 @@ Guías que aún hacen falta: [encender los lunes de la comunidad y los retos de 
 | Fijar por contenido el paquete de Swift de archivos | `@capacitor/filesystem` baja `ion-ios-filesystem` por etiqueta, y una etiqueta se puede mover. Hay que guardar `Package.resolved` y archivar con `-onlyUsePackageVersionsFromResolvedFile`. | Un Mac, por ejemplo el del ensayo de TestFlight |
 | Los enlaces no abren la app | Un enlace de duelo, liga o amistad se abre en Safari aunque la app esté instalada. Faltan `applinks:` en `App.entitlements` y el archivo `apple-app-site-association` en la web. La app ya sabe qué hacer con el enlace. | Cuenta de Apple y dominio |
 | Dos detalles de las capturas | El título de Ascensión queda sobre las nubes, y varias medallas seguidas tapan el perfil. | Un cambio pequeño |
+| El inglés de la app, sin compilar | El paso del idioma a la parte nativa y sus diálogos en inglés se escribieron en Swift desde Windows, sin compilar ni probar. El permiso de fotos de `Info.plist` sigue solo en español ([idiomas](../modulos/idiomas.md)). | Un Mac: el ensayo de TestFlight |
+| Ficha y capturas en inglés | El texto está en la [ficha](../ficha-app-store.md). Las capturas en inglés no están hechas y el idioma se añade a mano en App Store Connect. | Cuenta de Apple |
 
 ## Pruebas con cuentas, teléfonos y personas de verdad
 
@@ -53,6 +55,7 @@ Guías que aún hacen falta: [encender los lunes de la comunidad y los retos de 
 | Sonidos (Luis) | Se hicieron sin poder oírlos: reto, medallas, duelos, cofres, «¡Casi casi!», «¡Ay!» y reacciones del avatar, monedas, ruleta del archivo y tragaperras. También la barra de volumen en un móvil |
 | Gestos del avatar (Luis) | Verlos a velocidad real: se revisaron fotograma a fotograma |
 | Fotos de la web | En noviembre había 13 rotas en cinco jornadas. Pasar `node scripts/comprobar-fotos.mjs` por la web publicada |
+| El inglés | Lo han traducido y revisado modelos. Falta que alguien de habla inglesa juegue un rato y lo lea, y ver llegar en inglés un aviso del navegador y un correo de Plus de verdad |
 
 ## Cuando haya jugadores
 
@@ -116,6 +119,19 @@ Guías que aún hacen falta: [encender los lunes de la comunidad y los retos de 
 | Puntos del Nobel en Ascensión | Casi todas las respuestas de seis categorías valen 85: un nombre famoso y uno desconocido puntúan igual |
 | Preparadores de `research/` atrasados | Los de Ascensión y Traza generan los datos de antes de la auditoría. **Si se ejecutan tal cual, devuelven los valores viejos** |
 | `dist/questions.js` y `dist/questions.json` | Son dos copias que se mantienen a mano. La primera debería generarse |
+
+### Inglés
+
+| Qué | Por qué importa |
+| --- | --- |
+| Retos de OpenAI y lunes de la comunidad | `lib/generar.mjs` solo escribe en español: quien juegue en inglés verá esas preguntas en español. Hará falta desde el 29-3-2027 y cada lunes cuando se encienda |
+| «¿» en las preguntas de la comunidad | `polish` (`dist/comunidad.js`) y `checkProposal` (`lib/comunidad.mjs`) ponen «¿» delante también a quien propone en inglés |
+| Correos para entrar con código | La plantilla está en el panel de Supabase y solo en español |
+| Buscadores | El inglés no tiene dirección propia ni `hreflang`: Google solo ve la web en español |
+| Ocho frases legales en inglés | Son decisiones legales, no de traducción: «fingerprint» (la huella del correo), «legal guarantee of conformity», «from the day you subscribe», «of legal age», «Spanish version prevails», «Complaints», «Tax ID (NIF)» y «willful misconduct or gross negligence» (`dist/legal/en/`, `idiomas/en/srv-correo.json`) |
+| Respuestas que escribiría un estadounidense | Faltan en Ascensión, también en español: Santa Claus, Tooth Fairy, Saturday Night Live, Arrested Development, baseball player, St. Paul, Brooklyn (`content/ascension.json`) |
+| Fallos del banco de Ascensión vistos al traducir | Epi y Blas tienen cruzados los alias «Beto» y «Enrique»; «Dos sabuesos: Música maestro» no parece un título real; la serie de Buzz Lightyear y los sobrinos de Donald salen dos veces; Tuyuyú y Jabirú son la misma ave |
+| Dudas del español vistas al traducir las preguntas | Están en [datos de las preguntas](auditoria-preguntas.md#dudas-vistas-al-traducir). El inglés traduce lo que dice el español |
 
 ### Código y servicios
 
