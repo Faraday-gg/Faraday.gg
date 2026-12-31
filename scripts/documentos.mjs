@@ -139,7 +139,9 @@ export function revisar(root){
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){
   const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-  fs.writeFileSync(path.join(root,'docs/decisiones/README.md'),indice(root));
+  // Solo si cambia: en Windows, reescribirlo igual lo deja como «modificado» en Git por los finales de línea.
+  const donde=path.join(root,'docs/decisiones/README.md'),nuevo=indice(root),antes=fs.existsSync(donde)?fs.readFileSync(donde,'utf8').replaceAll('\r\n','\n'):'';
+  if(antes!==nuevo)fs.writeFileSync(donde,nuevo);
   const fallos=revisar(root);
   console.log(fallos.length?`${fallos.length} cosas por arreglar:\n- ${fallos.join('\n- ')}`:'Documentos al día.');
   process.exitCode=fallos.length?1:0;
