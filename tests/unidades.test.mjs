@@ -1,4 +1,4 @@
-// Prueba la unidad elegida al responder (dist/unidades.js) y cómo la usa el reto (dist/app.js): qué sale marcado, qué se
+// Prueba la unidad elegida al responder (dist/unidades.js) y cómo la usan el reto (dist/app.js) y los duelos (dist/duel.js): qué sale marcado, qué se
 // recuerda, qué cifra se envía con el botón y al acabarse el tiempo, y en qué unidad se enseña el resultado. Sin navegador.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -94,6 +94,29 @@ const metros={id:'m',unit:'metros',answer:452},km={id:'k',unit:'km',answer:66},t
   assert.equal(hint(metros,'m'),'La respuesta está <b>entre 100 y 1.000</b> metros.');assert.equal(hint(metros,'pie'),'La respuesta está <b>entre 328 y 3.280</b> pies.');
   assert.equal(hint(toallas,'miles'),'La respuesta está <b>entre 10.000 y 100.000</b> toallas.','Las escalas dejan la pista como estaba');
   assert.equal(hint({...km,answer:4e6},'milla'),'La respuesta está <b>entre 621.000 y 6,21 millones</b> de millas.');
+}
+{ // En los duelos: lo que se envía, lo que queda a medias y las cifras de cada uno en tu unidad.
+  const duelo=read('duel.js'),trozo=(from,to)=>{const a=duelo.indexOf(from),b=duelo.indexOf(to,a);assert.ok(a>=0&&b>a,`dist/duel.js ya no tiene «${from}» donde se esperaba`);return duelo.slice(a,b)};
+  const mesa=(q,{storage={},pestana={}}={})=>{
+    const p=page({storage}),{ctx}=p;ctx.sessionStorage={getItem:key=>pestana[key]??null,setItem(key,value){pestana[key]=value}};
+    ctx.casilla=ctx.field;ctx.caja=ctx.form;ctx.q=q;
+    vm.runInContext(`{const $=s=>s==='#duel-guess'?casilla:s==='#duel-form'?caja:s==='#duel-help'?help:null,KEY='casi-casi:duelo:',enviado=[];
+      const escapeHtml=String,rounded=n=>new Intl.NumberFormat('es-ES',{maximumSignificantDigits:3,useGrouping:'always'}).format(n),format=(n,digits=2)=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:digits,useGrouping:'always'}).format(n);
+      let duel={id:'d',you:1,phase:'question',round:{number:2,question:q}},busy=false;const playsGame=()=>false,call=async(action,{guess})=>{enviado.push(guess);return {ok:false,status:0,data:{}}},tell=()=>{},UNSENT='';
+      ${trozo('  const claveUnidad=','  function renderAnswerBox(')}${trozo('  const typed=','  async function poll')}${trozo('  async function submit(','  // Chat de la partida')}
+      globalThis.D={enviado,typed,submit,apuntaBorrador,leeBorrador,ronda(n){duel.round.number=n},ver:(guess,seat,mia)=>{const suya=enTuUnidad(2,q,q.answer,mia);return {...cifraDe(guess,seat,q,suya),real:suya.real.unidad}}}}`,ctx,{filename:'dist/duel.js'});
+    return {...p,D:ctx.D,pestana,pon(texto,opcion){ctx.field.value=texto;ctx.form.opcion=opcion}};
+  };
+  const m=mesa(metros);m.pon('5','pie');await m.D.submit();assert.deepEqual(plano(m.D.enviado),[1.524]);
+  assert.deepEqual(plano(m.D.ver(1.524,1,1.524)),{texto:'5',unidad:'pies',original:'<small class="en-original">1,524 metros</small>',real:'pies'},'La tuya, como la escribiste, aunque se perdiera la respuesta del servidor');
+  assert.deepEqual(plano(m.D.ver(500,0,1.524)),{texto:'1.640',unidad:'pies',original:'<small class="en-original">500 metros</small>',real:'pies'},'La del rival, en tu unidad');
+  assert.deepEqual(plano(m.D.ver(64.37376,0,null)),{texto:'64,37',unidad:'metros',original:'',real:'metros'},'Sin respuesta tuya, en la de la pregunta');
+  const k=mesa(km);k.pon('40','milla');const fin=k.D.typed();assert.equal(fin.guess,64.37376);await k.D.submit(null,fin.guess,fin);assert.deepEqual(plano(k.D.enviado),[64.37376],'Al acabarse el tiempo');assert.equal(k.D.ver(64.37376,1,64.37376).texto,'40');
+  const g=mesa(grados);g.pon('20','f');assert.equal(g.D.typed(),null);await g.D.submit();assert.equal(g.D.enviado.length,0);assert.match(g.help.textContent,/no pasa de cero/);
+  const b=mesa(metros);b.pon('5','pie');b.D.apuntaBorrador();const otra=mesa(metros,{pestana:b.pestana});assert.equal(otra.U.abrir(metros,otra.D.leeBorrador()),'pie');assert.equal(otra.D.leeBorrador().texto,'5','Al recargar sigue la cifra con su unidad');
+  otra.D.ronda(3);assert.equal(otra.D.leeBorrador(),null,'Otra ronda empieza vacía');
+  const lleno=page();for(let i=0;i<900;i++)lleno.U.apuntar(i<5?'duelo:d:'+i:'r'+i,metros,'pie',5,1.524);lleno.U.apuntar('duelo:e:1',metros,'pie',5,1.524);const quedan=Object.keys(JSON.parse(lleno.storage['casi-casi:respondido-en']));
+  assert.equal(quedan.length,900);assert.ok(!quedan.includes('duelo:d:0')&&quedan.includes('duelo:e:1')&&quedan.includes('r5'),'Sobran antes las rondas viejas de duelos que las del reto');
 }
 assert.match(read('community.js'),/LEAVING=.*respondido-en\$/,'Al salir de la cuenta no queda en qué unidad respondió');
 console.log('Unidades al responder correctas.');

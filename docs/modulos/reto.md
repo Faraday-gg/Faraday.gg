@@ -13,7 +13,7 @@ Tres preguntas al día sobre cifras reales. Se responde con una estimación y se
 | `dist/reactions.js`, `dist/casi.js` | Gestos del avatar y momento «¡Casi casi!» |
 | `dist/pistas.js` | Pistas |
 | `dist/medidas.js` | En qué unidades se puede responder a cada pregunta y cómo se convierten. Sin pantalla |
-| `dist/unidades.js` | El selector de unidad de la casilla, lo que recuerda el navegador y las cifras del resultado en la unidad elegida. Sirve para cualquier casilla con unidad |
+| `dist/unidades.js` | El selector de unidad de la casilla, lo que recuerda el navegador y las cifras del resultado en la unidad elegida. Lo usan también los [duelos](duelos.md) |
 | `dist/share-card.js` | Imagen vertical para compartir |
 | `lib/api.mjs` | `/api/calendar`, `/api/day`, `/api/jugador`, `/api/answers`, `/api/daily-scores` |
 

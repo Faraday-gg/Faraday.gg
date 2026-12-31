@@ -61,7 +61,8 @@
   function apuntar(clave,q,opcion,cifra,guess){
     const todas=leer(RESPUESTAS);delete todas[clave];
     if(guess!=null&&valida(q,opcion)&&opcion!==original(q))todas[clave]=[opcion,cifra,guess];
-    const claves=Object.keys(todas);for(const vieja of claves.slice(0,Math.max(0,claves.length-TOPE)))delete todas[vieja];
+    // Si no caben, sobran antes las rondas de duelos: solo se miran al acabar el duelo.
+    const claves=Object.keys(todas).filter(una=>una!==clave).sort((a,b)=>b.startsWith('duelo:')-a.startsWith('duelo:'));for(const vieja of claves.slice(0,Math.max(0,Object.keys(todas).length-TOPE)))delete todas[vieja];
     guardar(RESPUESTAS,todas);
   }
   function resultado(clave,q,guess){
@@ -130,7 +131,7 @@
       else if(key==='Enter'||key===' ')marcar(abierta,partes(abierta).opciones[activa].dataset.opcion);
       else if(key==='Escape')cerrar();
       else{if(key==='Tab')cerrar();return}
-      event.preventDefault();event.stopPropagation();
+      event.preventDefault();event.stopImmediatePropagation(); // Inmediata: el Escape del duelo escucha en este mismo sitio.
     },true);
   }
 

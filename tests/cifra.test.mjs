@@ -104,7 +104,7 @@ for(const shown of ['1.500','1.500,5','0,5','400,','253.995.433.789.954']){const
 // Lo que se envía: la coma final sobra, y sin una cifra mayor que cero no hay respuesta.
 for(const [text,number] of [['400,',400],['12,',12],['1.500,5',1500.5],['739.9',739.9],['0,5',.5],['',null],[',',null],['0',null],['0,00',null],['   ',null]])assert.equal(spain.parse(text),number,`«${text}»`);
 // El duelo usa la misma casilla y la misma cuenta.
-assert.match(duel,/formatEstimateInput\(event\.target\)/);assert.match(duel,/parseGuess\(\$\('#duel-guess'\)\.value\)/);
+assert.match(duel,/formatEstimateInput\(event\.target\)/);assert.match(duel,/parseGuess\(\$\('#duel-guess'\)\?\.value/);
 
 // Lo que oye quien usa lector de pantalla: la moneda por su nombre y una frase para cuando se queda corto y otra para cuando se pasa.
 {
