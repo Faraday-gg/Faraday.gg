@@ -60,6 +60,7 @@ return {error:t`Te faltan ${n} faradios`};
 - `t` traduce en el momento en que se llama, con el idioma de quien hace la petición. `lib/api.mjs` atiende cada petición dentro de `conIdioma(idiomaDe(request), …)`; fuera de una petición, español.
 - Una tabla que se crea al cargar el módulo no puede usar `t`: todavía no hay petición. Sus textos se marcan con `marca('srv-pase')`, que los deja en español, y se traducen al responder con `traducir('srv-pase',texto)`. Vale también con huecos (`` m`Máximo ${RULES.max}` ``). El espacio se escribe ahí mismo, no en una constante. Una respuesta fija guardada en una constante (`const failed={…}`) pasa a ser una función.
 - **Lo que se guarda va en español.** Un texto que acaba en la base de datos se marca con `marca`, no con `t`, y se traduce al enseñarlo. Lo mismo lo que se compara.
+- El apodo automático («Jugador 746») se guarda y se envía en español. Al enseñarlo pasa por `apodoVisible(nombre)` en el servidor y por `I18n.apodo(nombre)` en la pantalla.
 - Los números y las fechas que van dentro de un texto usan `localeActual()`. `log(…)` no se marca.
 - Un aviso o un correo va en el idioma de quien lo recibe, no de quien lo provoca: `conIdioma(await idiomaDeJugador(jugador),()=>…)`. `lib/avisos.mjs` y `lib/stripe.mjs` ya lo hacen, así que ahí basta con marcar.
 - `idiomaDeJugador` (`lib/comunidad.mjs`) lee `stats.idioma` de `player_progress`. Lo apunta la acción `estado` de `/api/progreso` cuando cambia: es el último idioma en que ha jugado con su cuenta. Sin cuenta, español.

@@ -23,7 +23,7 @@
   "Vida de {0}: {1} de {2}": "Health for {0}: {1} of {2}",
   "Ronda {0}": "Round {0}",
   "Daño": "Damage",
-  "Daño {0}": "Damage {0}",
+  "Daño {0}": "Dmg {0}",
   "Tu daño sube a <b>{0}</b> en la siguiente ronda.": "Your damage goes up to <b>{0}</b> next round.",
   "{0} sube a <b>{1}</b> en la siguiente ronda.": "{0} deals <b>{1}</b> damage next round.",
   "Atención: en la siguiente ronda el daño sube a {0}.": "Heads up! Damage goes up to {0} next round.",

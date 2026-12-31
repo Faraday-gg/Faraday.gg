@@ -70,9 +70,11 @@
     const texto=descripción&&buscar(espacio,limpia(descripción.content));if(texto)descripción.content=texto;
     mostrar();
   }
+  // El apodo automático se guarda y se envía en español («Jugador 746»); aquí solo se enseña en inglés.
+  const apodo=name=>idioma==='en'&&/^Jugador( \d+)?$/.test(name)?name.replace('Jugador','Player'):name;
   function cambiar(uno){if(!vale(uno)||uno===idioma)return;guardar(uno);location.reload()}
 
-  window.I18n={idioma,locale:LOCALES[idioma],idiomas:[{codigo:'es',nombre:'Español'},{codigo:'en',nombre:'English'}],de,cargar,pagina,cambiar,faltan,legal};
+  window.I18n={idioma,locale:LOCALES[idioma],idiomas:[{codigo:'es',nombre:'Español'},{codigo:'en',nombre:'English'}],de,cargar,pagina,cambiar,faltan,legal,apodo};
 
   // ---------- Selector: cualquier botón con data-idioma="es" o "en" ----------
   document.addEventListener('click',event=>{const botón=event.target.closest?.('[data-idioma]');if(botón)cambiar(botón.dataset.idioma)});

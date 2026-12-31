@@ -930,7 +930,7 @@ ${chosen?medalDetail(chosen,stats):''}
   function profileTab(){
     const account=typeof currentAccount!=='undefined'?currentAccount:null;
     return `<div class="profile-account"><h3 class="mission-title">${t('Tu perfil')}</h3>
-<label class="duel-name-field profile-name-field"><span>${t('Tu apodo')}</span><input id="profile-name" type="text" maxlength="16" autocomplete="nickname" placeholder="${t('Cómo te verán los demás')}" value="${escapeHtml(nickname())}"></label>
+<label class="duel-name-field profile-name-field"><span>${t('Tu apodo')}</span><input id="profile-name" type="text" maxlength="16" autocomplete="nickname" placeholder="${t('Cómo te verán los demás')}" value="${escapeHtml(window.I18n?.apodo?.(nickname())??nickname())}"></label>
 <p class="profile-account-note">${t('Es el nombre con el que sales en los duelos, las ligas y las preguntas de la comunidad.')}</p>
 <h3 class="mission-title">${t('Tu cuenta')}</h3>
 ${expired?`<p class="profile-account-note">${window.FaradayApp?t('<b>Tu sesión ha caducado.</b> Entra otra vez para guardar y cobrar lo que juegues. Si sales, este iPhone empieza de cero.'):t('<b>Tu sesión ha caducado.</b> Entra otra vez para guardar y cobrar lo que juegues. Si sales, este navegador empieza de cero.')}</p><button type="button" class="game-primary" data-plan-login>${t('Entrar otra vez')}</button><button type="button" class="duel-link profile-erase" data-auth-logout>${t('Salir de la cuenta')}</button>`
@@ -947,7 +947,7 @@ ${expired?`<p class="profile-account-note">${window.FaradayApp?t('<b>Tu sesión 
   function saveNickname(value){
     const name=value.replace(/\s+/g,' ').trim().slice(0,16);if(!name)return;
     let profile={};try{profile=JSON.parse(localStorage.getItem(NICK))||{}}catch{}
-    if(profile.name===name)return;
+    if(profile.name===name||window.I18n?.apodo?.(profile.name)===name)return;
     try{localStorage.setItem(NICK,JSON.stringify({...profile,name}))}catch{}
     document.dispatchEvent(new CustomEvent('faraday:apodo',{detail:{name}}));showToast(t('Apodo guardado.'));
   }

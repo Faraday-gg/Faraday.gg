@@ -29,7 +29,7 @@
   const esc=text=>String(text??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const plural=(n,one,many)=>n===1?one:many;
   // Quien no tiene apodo se guarda como «Jugador», en español: se traduce solo al enseñarlo.
-  const called=name=>!name||name==='Jugador'?t('Jugador'):name;
+  const called=name=>!name||name==='Jugador'?t('Jugador'):window.I18n?.apodo?.(name)??name;
   const ANUNCIO=window.FaradayApp?t('lote'):t('anuncio'); // En la app, «anuncio» suena a publicidad, que no hay.
   const stored=name=>{try{return localStorage.getItem(name)}catch{return null}},store=(name,value)=>{try{localStorage.setItem(name,value)}catch{}};
   const kept=(name,empty)=>{try{return JSON.parse(stored(name))??empty}catch{return empty}};

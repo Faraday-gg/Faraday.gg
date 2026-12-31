@@ -4,10 +4,10 @@
   "Has llegado al máximo de jugadores bloqueados. Desbloquea a alguno.": "You've reached the limit of blocked players. Unblock someone.",
   "Acción no válida.": "Invalid action.",
   "Entra con tu cuenta para denunciar una pregunta.": "Sign in to report a question.",
-  "Elige un motivo.": "Choose a reason.",
+  "Elige un motivo.": "Pick a reason.",
   "Esta liga es tuya: si no te gusta su nombre, puedes salir y crear otra.": "This league is yours: if you don't like its name, you can leave and create another.",
   "En esta liga hay varias personas con ese apodo y ese aspecto, y no se puede saber a cuál denuncias. Denúnciala desde el lobby o desde un duelo con esa persona.": "Several people in this league have that nickname and look, so we can't tell which one you're reporting. Report them from the lobby or from a duel with them.",
   "Has enviado muchas denuncias hoy. Mañana podrás enviar más.": "You've sent a lot of reports today. You can send more tomorrow.",
   "Las denuncias y los bloqueos no están disponibles todavía. Inténtalo más tarde.": "Reports and blocks aren't available yet. Try again later.",
-  "No puedes escribir hasta el {0} por incumplir las normas.": "You can't write until {0} for breaking the rules."
+  "No puedes escribir hasta el {0} por incumplir las normas.": "You broke the rules, so you can't write until {0}."
 }

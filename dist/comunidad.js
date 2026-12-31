@@ -10,6 +10,7 @@
   const PROFILE='casi-casi:duelo:perfil',DRAFT='casi-casi:comunidad:borrador';
   const WINNERS=3;   // las que salen el lunes (lib/comunidad.mjs): la línea de corte de la clasificación
   const readName=()=>{try{const value=JSON.parse(localStorage.getItem(PROFILE));if(typeof value?.name==='string'&&value.name.trim())return value.name}catch{}return ''};
+  const visible=name=>window.I18n?.apodo?.(name)??name; // «Jugador 746» se guarda en español
   const writeName=value=>{let profile={};try{profile=JSON.parse(localStorage.getItem(PROFILE))||{}}catch{}try{localStorage.setItem(PROFILE,JSON.stringify({...profile,name:value}))}catch{}if(profile.name!==value)document.dispatchEvent(new CustomEvent('faraday:apodo',{detail:{name:value}}))};
   const readDraft=()=>{try{const value=JSON.parse(localStorage.getItem(DRAFT));if(value&&typeof value==='object')return value}catch{}return {}};
   const writeDraft=value=>{try{if(value)localStorage.setItem(DRAFT,JSON.stringify(value));else localStorage.removeItem(DRAFT)}catch{}};
@@ -105,7 +106,7 @@ ${items?`<ol class="community-list">${items}</ol>`:`<p class="duel-note">${filte
 <div class="community-ideas"><span>${t('¿Sin ideas? Prueba con:')}</span>${IDEAS.map((idea,index)=>`<button type="button" class="community-idea" data-community-idea="${index}">${escapeHtml(idea.title)}</button>`).join('')}</div>
 <label class="duel-name-field"><span>${t('Tu pregunta')} <small class="community-count" id="community-count">${(draft.title||'').length}/160</small></span><textarea id="community-title" maxlength="160" rows="2" required placeholder="${t('¿Cuántos plátanos mide la Torre Eiffel?')}">${escapeHtml(draft.title||'')}</textarea></label>
 <div class="community-row"><label class="duel-name-field"><span>${t('Se responde en…')}</span><input id="community-unit" type="text" maxlength="24" required placeholder="${t('plátanos, km, personas…')}" value="${escapeHtml(draft.unit||'')}"></label>
-<label class="duel-name-field"><span>${t('Sale con tu nombre')}</span><input id="community-name" type="text" maxlength="16" required autocomplete="nickname" value="${escapeHtml(readName())}" placeholder="${t('Tu apodo')}"></label></div>
+<label class="duel-name-field"><span>${t('Sale con tu nombre')}</span><input id="community-name" type="text" maxlength="16" required autocomplete="nickname" value="${escapeHtml(visible(readName()))}" placeholder="${t('Tu apodo')}"></label></div>
 <label class="duel-name-field"><span>${t('Aclaración (opcional)')}</span><input id="community-note" type="text" maxlength="280" placeholder="${t('Plátanos puestos de punta')}" value="${escapeHtml(draft.note||'')}"></label>
 <div class="community-preview" id="community-preview">${preview(draft)}</div>
 <label class="community-consent"><input type="checkbox" id="community-ai" aria-required="true"><span>${t('Acepto que <b>OpenAI</b>, una empresa externa, revise mi pregunta y busque su respuesta. No recibe mi nombre ni mi correo.')} <a href="${window.I18n?.legal('legal/privacidad.html')??'legal/privacidad.html'}"${window.FaradayApp?'':' target="_blank"'}>${t('Más información')}</a></span></label>
@@ -236,7 +237,7 @@ ${form()}
     if(event.target.id!=='community-form')return;event.preventDefault();
     if(!$('#community-ai').checked){say(t('Marca la casilla de OpenAI para proponer tu pregunta.'));return}
     if(window.Moderation&&!await Moderation.agree())return;
-    const name=$('#community-name').value.replace(/\s+/g,' ').trim().slice(0,16);if(name)writeName(name);
+    let name=$('#community-name').value.replace(/\s+/g,' ').trim().slice(0,16);if(name===visible(readName()))name=readName();if(name)writeName(name);
     const look=window.Progress?{...Progress.look(),badge:Progress.badge()}:{};
     const done=await act('proponer',{...formValues(),name,avatar:look,openai:true});
     if(done){writeDraft(null);filter='todas';showToast(t('¡Pregunta enviada! Que empiecen los votos.'));load()}

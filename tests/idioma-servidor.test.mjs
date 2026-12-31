@@ -147,7 +147,7 @@ try{
   {
     const quién=randomUUID(),error=async(ruta,body,cookie='')=>(await manda(ruta,body,cookie)).data.error;
     const inglésYEspañol=async(ruta,body,es,suyo,cookie='')=>{assert.equal(await error(ruta,body,cookie),es);assert.equal(await error(ruta,body,cookie+'; '+EN),suyo)};
-    await inglésYEspañol('/api/duelo',{action:'unirse',player:quién,code:'?'},'El código tiene 6 letras o números','The code has 6 letters or numbers');
+    await inglésYEspañol('/api/duelo',{action:'unirse',player:quién,code:'?'},'El código tiene 6 letras o números','The code is 6 letters or numbers');
     await inglésYEspañol('/api/comunidad',{action:'otra'},'Acción no válida','Invalid action');
     await inglésYEspañol('/api/progreso',{action:'comprar-edicion',edition:'x'},'Esa edición no existe.',"That edition doesn't exist.",'quien=ana');
     await inglésYEspañol('/api/no-existe',{},'Ruta no disponible','Route not available');
@@ -188,7 +188,7 @@ try{
     for(const [es,suya] of Object.entries(suyas))assert.deepEqual((suya.match(/\{\w+\}/g)||[]).sort(),(es.match(/\{\w+\}/g)||[]).sort(),es);
     // Una sanción lleva la fecha en su idioma, y a quien juega en inglés le vale el nombre que ha visto.
     const moderación=createModeration({store:{sanction:async()=>Date.parse('2027-01-05T12:00:00Z'),blocks:async()=>[{blocker:'a',blocked:'b',id:'1',name:'Jugador'}]},now:()=>Date.parse('2027-01-01T12:00:00Z')});
-    assert.equal((await moderación.silenced('a')).body.error,'No puedes escribir hasta el 5 de enero de 2027 por incumplir las normas.');assert.equal((await en(()=>moderación.silenced('a'))).body.error,"You can't write until January 5, 2027 for breaking the rules.");
+    assert.equal((await moderación.silenced('a')).body.error,'No puedes escribir hasta el 5 de enero de 2027 por incumplir las normas.');assert.equal((await en(()=>moderación.silenced('a'))).body.error,"You broke the rules, so you can't write until January 5, 2027.");
     const lista=()=>moderación.handle({player:'a'},{action:'bloqueados'});assert.equal((await lista()).body.blocked[0].name,'Jugador');assert.equal((await en(lista)).body.blocked[0].name,'Player');
     // Bloquear desde el Circuito a quien no tiene código ni apodo guarda «Jugador» y devuelve el nombre en el idioma del jugador.
     const link={invitee:'a',inviter:'b',linkedAt:0},guardado=[];
@@ -221,6 +221,9 @@ try{
     const liga=await almacén.byCode(creada.code);assert.deepEqual([liga.name,liga.members[0].name],['Liga','Jugador']);
     await dos(async()=>{const vista=(await ligas.handle({action:'ver',player,code:creada.code})).body;return [vista.name,vista.rows[0].name]},['Liga','Jugador'],['League','Player']);
     await dos(async()=>(await ligas.handle({action:'crear',player})).body.error,'Ponle un nombre a la liga','Give the league a name');
+    // El apodo automático lleva número: se guarda en español y cada uno lo lee en su idioma.
+    const número=(await ligas.handle({action:'crear',player:randomUUID(),name:'Jugador 746',leagueName:'Voltios'})).body.code;assert.equal((await almacén.byCode(número)).members[0].name,'Jugador 746');
+    await dos(async()=>(await ligas.handle({action:'crear',player:randomUUID(),name:'Jugador 746',leagueName:'Voltios'})).body.rows[0].name,'Jugador 746','Player 746');
     // La pantalla del Salón reconoce este error por su código, no por su texto.
     const salón=createCasino({store:{},social:{profile:async()=>null},scope:'publico'}),{status,body}=await salón('a',{action:'pulse'});assert.deepEqual([status,body.error.startsWith('Activa'),body.code],[409,true,'perfil-amigos']);
     await dos(async()=>(await salón('a',{action:'pulse'})).body,body,{error:'Turn on your friends profile to enter the shared Lounge.',code:'perfil-amigos'});

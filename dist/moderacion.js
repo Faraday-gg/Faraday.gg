@@ -16,7 +16,7 @@
 // Al bloquear o desbloquear se avisa con «faraday:bloqueo» ({target,on}) para que cada pantalla se refresque.
 (()=>{
   const t=window.I18n?.de('moderacion')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
-  const apodo=name=>name==='Jugador'?t('Jugador'):name;
+  const apodo=name=>name==='Jugador'?t('Jugador'):window.I18n?.apodo?.(name)??name;
   const REASONS={insultos:t('Insultos u odio'),acoso:t('Acoso o amenazas'),sexual:t('Contenido sexual'),spam:t('Spam'),datos:t('Comparte datos personales'),otro:t('Otra cosa')};
   const el=(tag,props={},...children)=>{const node=document.createElement(tag);for(const [key,value] of Object.entries(props)){if(key==='text')node.textContent=value;else if(value!==false&&value!=null)node.setAttribute(key,value===true?'':value)}node.append(...children.filter(child=>child!=null));return node};
   const toast=text=>{if(typeof showToast==='function')showToast(text)};

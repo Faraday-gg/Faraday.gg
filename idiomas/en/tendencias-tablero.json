@@ -42,7 +42,7 @@
   "Editar valores por {0}": "Edit values by {0}",
   "Tu estimación": "Your estimate",
   "Guardar punto": "Save point",
-  "Último dato conocido: {0} · {1} {2}.": "Last known figure: {0} · {1} {2}.",
+  "Último dato conocido: {0} · {1}.": "Last known figure: {0} · {1}.",
   "{0} de {1} {2}": "{0} of {1} {2}",
   "{0}: sigue desde el punto amarillo": "{0}: continue from the yellow dot",
   "Usa un valor dentro de la escala.": "Use a value within the scale.",

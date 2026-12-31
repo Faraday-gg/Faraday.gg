@@ -35,7 +35,7 @@
 
   function saveName(){
     const input=$('#league-name');if(!input)return;
-    const value=input.value.replace(/\s+/g,' ').trim().slice(0,16);if(!value)return;nickname=value;
+    let value=input.value.replace(/\s+/g,' ').trim().slice(0,16);if(!value)return;if(value===visible(nickname))value=nickname;nickname=value;
     let profile={};try{profile=JSON.parse(localStorage.getItem(PROFILE))||{}}catch{}
     try{localStorage.setItem(PROFILE,JSON.stringify({...profile,name:value}))}catch{}
     if(profile.name!==value)document.dispatchEvent(new CustomEvent('faraday:apodo',{detail:{name:value}}));
@@ -48,7 +48,8 @@
     const response=await call('perfil',identity());if(response.ok)saved.set('perfil',sent);
   }
 
-  const nameField=()=>`<label class="duel-name-field league-name-field"><span>${t('Tu apodo en las ligas')}</span><input id="league-name" type="text" maxlength="16" autocomplete="nickname" placeholder="${t('Cómo te verán tus amigos')}" value="${escapeHtml(nickname)}"></label>`;
+  const visible=name=>window.I18n?.apodo?.(name)??name; // «Jugador 746» se guarda en español
+  const nameField=()=>`<label class="duel-name-field league-name-field"><span>${t('Tu apodo en las ligas')}</span><input id="league-name" type="text" maxlength="16" autocomplete="nickname" placeholder="${t('Cómo te verán tus amigos')}" value="${escapeHtml(visible(nickname))}"></label>`;
   const rules=`<details class="league-rules"><summary>${t('Cómo se puntúa')}</summary><ul>
 <li>${t('La clasificación va de <b>lunes a domingo</b> (hora de Madrid) y empieza de cero cada semana.')}</li>
 <li>${t('Cuenta tu <b>distancia media del reto de cada día</b>, jugado ese mismo día. Lo que juegas desde el archivo no cuenta.')}</li>

@@ -36,6 +36,8 @@
     const date=new Date(Date.UTC(Math.floor(period/12),period%12,1));
     return (short?shortDate:longDate).format(date);
   }
+  // «67,08 % de la población» en español; en inglés, el % va pegado a la cifra.
+  const conUnidad=(value,unit)=>window.I18n?.idioma==='en'&&unit.startsWith('%')?value+unit:`${value} ${unit}`;
   const unitOfTime=q=>({month:t('mes'),season:t('mes'),edition:t('edición'),biennium:t('bienio')})[q.period]||t('año');
   const timeLabel=q=>({month:t('Mes'),season:t('Mes'),edition:t('Edición'),biennium:t('Bienio')})[q.period]||t('Año');
   const missing=(q,count)=>{
@@ -211,7 +213,7 @@
             <label>${t('Tu estimación')}<input data-trends-value type="number" min="${q.min}" max="${q.max}" step="any"></label>
             <button class="game-secondary" type="button" data-trends-set>${t('Guardar punto')}</button>
           </div>
-          <p class="trends-caption">${t`Último dato conocido: ${text(dateLabel(q,cut))} · ${fmtValue(q,q.history.at(-1))} ${text(q.unit)}.`}</p>
+          <p class="trends-caption">${t`Último dato conocido: ${text(dateLabel(q,cut))} · ${conUnidad(fmtValue(q,q.history.at(-1)),text(q.unit))}.`}</p>
         </details>
         ${note?`<p class="trends-caption">${note}</p>`:''}`;
     }
@@ -537,5 +539,5 @@
       complete:()=>!!draft&&draft.every(value=>value!==null)};
   }
 
-  window.TrendsBoard={create,dateLabel,unitOfTime,timeLabel,times,fmt,fmtValue,samplesPerPeriod};
+  window.TrendsBoard={conUnidad,create,dateLabel,unitOfTime,timeLabel,times,fmt,fmtValue,samplesPerPeriod};
 })();
