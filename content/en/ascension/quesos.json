@@ -320,7 +320,7 @@
     "Burgo de Arias": {"name": "Burgo de Arias", "aliases": ["Burgo de Arias cheese"]},
     "Queso en barra": {"name": "Block cheese", "aliases": ["cheese block", "loaf cheese"]},
     "Queso criollo": {"name": "Criollo cheese", "aliases": ["criollo", "queso criollo", "queso criollo cheese"]},
-    "Queso duro centroamericano": {"name": "Salvadoran hard cheese", "aliases": ["morolique", "morolique cheese"]},
+    "Queso duro centroamericano": {"name": "Queso duro", "aliases": ["Salvadoran hard cheese", "morolique", "morolique cheese"]},
     "Queso de campo": {"name": "Country cheese", "aliases": ["queso de campo", "queso de campo cheese"]},
     "Queso paria": {"name": "Paria cheese", "aliases": ["paria"]},
     "Queso serrano": {"name": "Queso serrano", "aliases": ["serrano", "highland cheese", "Queso serrano cheese", "serrano cheese"]},

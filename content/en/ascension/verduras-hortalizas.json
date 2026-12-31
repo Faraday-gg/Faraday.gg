@@ -281,7 +281,7 @@
     "Mibuna": "Mibuna",
     "Luche": {"name": "Luche", "aliases": ["red laver"]},
     "Naba": {"name": "Galician turnip", "aliases": ["rape turnip", "naba"]},
-    "Pepino dulce": "Pepino melon",
+    "Pepino dulce": {"name": "Pepino melon", "aliases": ["pepino"]},
     "Chinchayote": {"name": "Chayote root", "aliases": ["chayote tuber"]},
     "Paico": {"name": "Paico", "aliases": ["Andean epazote"]},
     "Manzanilla": {"name": "Chamomile", "aliases": ["camomile"]},

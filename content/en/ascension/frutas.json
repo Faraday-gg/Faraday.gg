@@ -118,7 +118,7 @@
     "Lima kaffir": {"name": "Makrut lime", "aliases": ["kaffir lime"]},
     "Lima dedo": {"name": "Finger lime", "aliases": ["caviar lime", "citrus caviar"]},
     "Calamansí": {"name": "Calamansi", "aliases": ["calamondin"]},
-    "Pomelo chino": {"name": "Pummelo", "aliases": ["shaddock", "Chinese grapefruit"]},
+    "Pomelo chino": {"name": "Pomelo", "aliases": ["Pummelo", "shaddock", "Chinese grapefruit"]},
     "Salak": {"name": "Salak", "aliases": ["snake fruit"]},
     "Langsat": {"name": "Langsat", "aliases": ["lanzones", "duku"]},
     "Jaboticaba": {"name": "Jabuticaba", "aliases": ["jaboticaba", "Brazilian grape tree", "Brazilian grape"]},

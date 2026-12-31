@@ -242,7 +242,7 @@
     "Huevos rancheros": {"name": "Huevos rancheros", "aliases": ["ranchero eggs", "ranch-style eggs"]},
     "Sopa de tortilla": {"name": "Tortilla soup", "aliases": ["chicken tortilla soup", "Aztec soup"]},
     "Birria": {"name": "Birria", "aliases": ["birria tacos", "quesabirria"]},
-    "Flautas": {"name": "Flautas", "aliases": ["taquito", "rolled tacos"]},
+    "Flautas": {"name": "Flautas", "aliases": ["taquito", "rolled tacos", "taquitos"]},
     "Pabellón criollo": "Pabellón criollo",
     "Cachapa": "Cachapa",
     "Hallaca": {"name": "Hallaca", "aliases": ["Venezuelan tamale"]},

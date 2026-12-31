@@ -22,7 +22,7 @@
     "Sprite": "Sprite",
     "7Up": {"name": "7UP", "aliases": ["Seven Up"]},
     "Tónica": {"name": "Tonic water", "aliases": ["tonic"]},
-    "Refresco": {"name": "Soft drink", "aliases": ["pop", "soda pop", "fizzy drink"]},
+    "Refresco": {"name": "Soda", "aliases": ["Soft drink", "pop", "soda pop", "fizzy drink"]},
     "Nestea": {"name": "Iced tea", "aliases": ["ice tea", "Nestea", "Lipton", "sweet tea", "Snapple", "AriZona iced tea", "peach iced tea"]},
     "Red Bull": {"name": "Red Bull", "aliases": ["energy drink"]},
     "Monster": {"name": "Monster", "aliases": ["Monster Energy"]},
