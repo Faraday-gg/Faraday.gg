@@ -146,15 +146,15 @@ try{
   assert.equal((await buy(eva,'emote:robot')).data.code,'tienes');assert.equal((await buy(eva,'emote:dab')).data.code,'saldo');
 
   // Pista: 100 ≈, una vez por pregunta.
-  assert.equal((await post({action:'pista',question:'piloto-v2-1'},null)).status,401);
+  assert.equal((await post({action:'pista',question:'piloto-v2-2'},null)).status,401);
   assert.equal((await post({action:'pista',question:'no vale'},luis)).status,400);
-  r=await post({action:'pista',question:'piloto-v2-1'},luis);assert.deepEqual(r.data,{coins:10});
-  assert.deepEqual((await post({action:'pista',question:'piloto-v2-1'},luis)).data,{coins:10},'La misma pista no se cobra dos veces');
-  assert.equal((await post({action:'pista',question:'piloto-v2-2'},luis)).data.code,'saldo');
+  r=await post({action:'pista',question:'piloto-v2-2'},luis);assert.deepEqual(r.data,{coins:10});
+  assert.deepEqual((await post({action:'pista',question:'piloto-v2-2'},luis)).data,{coins:10},'La misma pista no se cobra dos veces');
+  assert.equal((await post({action:'pista',question:'piloto-v2-5'},luis)).data.code,'saldo');
 
   // El libro lo cuenta todo y suma el saldo.
   const moves=(await post({action:'movimientos'},luis)).data.moves;
-  assert.deepEqual(moves.slice(0,2).map(move=>[move.reason,move.amount,move.source,move.ref]),[['pistas',-HINT_COST,'servidor','piloto-v2-1'],['tienda',-price,'servidor',cheap]]);
+  assert.deepEqual(moves.slice(0,2).map(move=>[move.reason,move.amount,move.source,move.ref]),[['pistas',-HINT_COST,'servidor','piloto-v2-2'],['tienda',-price,'servidor',cheap]]);
   assert.equal(moves.reduce((sum,move)=>sum+move.amount,0),10);
 
   console.log('tienda: OK');

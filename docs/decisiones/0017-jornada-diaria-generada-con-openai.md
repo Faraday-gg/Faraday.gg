@@ -4,8 +4,8 @@
 - **Fecha:** 2026-11-10
 - **Quién:** Luis, con Claude Code
 - **Tema:** contenido
-- **Cambiada por:** [0046](0046-preguntas-de-latinoamerica.md), [0145](0145-jornadas-a-mano-hasta-marzo.md)
-- **Nota:** Falta `OPENAI_API_KEY` en Vercel. Además, no genera nada en las fechas que ya tienen jornada escrita a mano.
+- **Cambiada por:** [0046](0046-preguntas-de-latinoamerica.md), [0145](0145-jornadas-a-mano-hasta-marzo.md), [0172](0172-lunes-de-la-comunidad-de-verdad.md)
+- **Nota:** Faltan `OPENAI_API_KEY` en Vercel y la migración `20261231120000_jornadas_de_la_comunidad`, que sustituye a la que nombra el texto.
 - **Modifica:** la [decisión 0013](0013-preguntas-de-cultura-general.md) en lo del banco automático congelado, y la [decisión 0005](0005-contenido-servido-desde-supabase.md) en que el repositorio es el único origen del contenido
 
 ## Contexto

@@ -32,7 +32,7 @@ async function askPlayer(turn){
     let restored=0;
     for(const [date,guesses] of Object.entries(data.progress||{})){
       if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Array.isArray(guesses)||!guesses.length||!guesses.every(n=>Number.isFinite(n)&&n>0))continue;
-      try{const local=localStorage.getItem(`casi-casi:v2:${date}`);if(local&&(!fromAccount||local===JSON.stringify(guesses.slice(0,3))))continue;localStorage.setItem(`casi-casi:v2:${date}`,JSON.stringify(guesses.slice(0,3)));sessionGuesses.delete(date);restored++}catch{}
+      try{const local=localStorage.getItem(`casi-casi:v2:${date}`);if(local&&(!fromAccount||local===JSON.stringify(guesses.slice(0,3))))continue;localStorage.setItem(`casi-casi:v2:${date}`,JSON.stringify(guesses.slice(0,3)));sessionGuesses.delete(date);if(typeof trustGuesses==='function')trustGuesses(date,guesses.length);restored++}catch{}
     }
     if(fromAccount&&!foreign)await uploadLocalDays(data.progress||{});
     // Con cuenta, lo recuperado lo cuenta progress.js.
@@ -62,6 +62,7 @@ function adoptDays(progress){
     try{
       const key=`casi-casi:v2:${date}`,saved=JSON.parse(localStorage.getItem(key)||'[]'),local=Array.isArray(saved)?saved:[];
       const next=JSON.stringify([...guesses,...local.slice(guesses.length)].slice(0,3));
+      if(typeof trustGuesses==='function'&&trustGuesses(date,guesses.length))changed=true;
       if(next===JSON.stringify(local))continue;
       localStorage.setItem(key,next);sessionGuesses.delete(date);changed=true;
     }catch{}
@@ -93,7 +94,8 @@ function answersOf(id){try{const list=sessionGuesses.get(id)||JSON.parse(localSt
 // Manda al servidor lo respondido en una jornada (repetirlo no cuenta dos veces). Devuelve cuántas respuestas han entrado;
 // null si alguna se ha quedado por el camino (sin red o servidor caído) y hay que volver a intentarlo.
 async function sendDay(day,player){
-  const guesses=answersOf(day.id);let sent=0;
+  // Las que eran de otras preguntas de ese día no se mandan (ownGuesses, app.js).
+  const saved=answersOf(day.id),guesses=typeof ownGuesses==='function'?ownGuesses(day,saved):saved;let sent=0;
   for(const [i,guess] of guesses.slice(0,day.questions.length).entries()){
     if(!Number.isFinite(guess)||guess<=0)continue;
     try{
@@ -133,7 +135,7 @@ async function uploadLocalDays(progress){
 // Con él se van sus ligas (daban la insignia «En equipo» a quien quedaba), su borrador de pregunta y qué mensajes ha
 // leído. También el reloj, las notas y la cifra a medias de cada pregunta: quien entre después empieza el reto con los suyos, y las
 // pistas que desbloqueó. El apodo vuelve a ser uno de los que se ponen solos.
-const LEAVING=/^(casi-casi:(v2:|workspace:|ligas:|circuito:perfil$|comunidad:borrador$|borradores$|pistas$)|faraday:(amigos-leido|relojes)$)/;
+const LEAVING=/^(casi-casi:(v2:|preguntas:|workspace:|ligas:|circuito:perfil$|comunidad:borrador$|borradores$|pistas$)|faraday:(amigos-leido|relojes)$)/;
 function leaveAccount(player){
   syncTurn++;lastSync=null; // Lo que se hubiera preguntado antes de salir ya no vale.
   currentAccount=null;anonymousPlayer=validPlayer(player)?player:crypto.randomUUID();
@@ -254,14 +256,40 @@ function pasarDeDia(){
   document.dispatchEvent(new CustomEvent('faraday:dia',{detail:{antes,día:hoy}}));return true;
 }
 const sinRed=()=>window.navigator?.onLine===false||window.FaradayApp?.conectada===false;
+const preguntasDe=day=>(day?.questions||[]).map(q=>q.id).join();
+// Un lunes que el servidor no ha podido leer no viene en el calendario y sale en `unread`: se vuelve a pedir enseguida,
+// cada vez más despacio (además del minuto de siempre), sin recargar.
+let unreadTries=0,unreadTimer=0;
+function retryUnread(unread){
+  if(unreadTimer){clearTimeout(unreadTimer);unreadTimer=0}
+  if(!unread?.length){unreadTries=0;return}
+  unreadTimer=setTimeout(()=>{unreadTimer=0;refreshDailyCalendar()},Math.min(60000,3000*2**unreadTries++));
+}
+if(window.DAILY_CALENDAR?.unread?.length)retryUnread(window.DAILY_CALENDAR.unread);
 // quiet = la app acaba de abrirse y se pone al día: que ya esté el reto de hoy no es noticia, y taparía otro aviso.
 async function refreshDailyCalendar({quiet=false}={}){
   if(sinRed())pasarDeDia();
   const vista=diaDeMadrid(); // La de cuando se pregunta: la respuesta puede llegar ya pasada la medianoche.
   try{const response=await fetch('/api/calendar',{cache:'no-store',signal:AbortSignal.timeout(6000)});if(!response.ok){pasarDeDia();return}const data=await response.json();
     fechaVista=vista;const pendiente=diaSinConfirmar;diaSinConfirmar=false;
-    if(data.date===todayKey&&(currentDay||!data.days.some(d=>d.id===data.date))){if(pendiente)renderWeek();return}
-    const antes=todayKey;DAYS=data.days;todayKey=data.date;currentDay=DAYS.find(day=>day.id===todayKey)||null;if(window.DAILY_CALENDAR&&data.archive)window.DAILY_CALENDAR.archive=data.archive;renderWeek();if(!quiet&&data.date>=antes)showToast(currentDay?'Ya está el reto de hoy.':'La próxima edición está en preparación.');
+    // Lo que no se ha podido leer, y el de hoy si no viene, se queda como estaba aquí.
+    const unread=data.unread||[],days=[...data.days,...DAYS.filter(d=>(unread.includes(d.id)||d.id===data.date)&&!data.days.some(one=>one.id===d.id))].sort((a,b)=>a.id<b.id?-1:1);
+    if(window.DAILY_CALENDAR)window.DAILY_CALENDAR.unread=unread;retryUnread(unread);
+    // Hay algo que cambiar si es otra fecha, si llega un día que faltaba o si uno trae otras preguntas (las de la comunidad).
+    const mine=new Map(DAYS.map(d=>[d.id,preguntasDe(d)]));
+    // El archivo y quién firma una pregunta pueden cambiar sin que cambien las preguntas (un apodo retirado, una cuenta borrada).
+    if(window.DAILY_CALENDAR&&data.archive)window.DAILY_CALENDAR.archive=data.archive;
+    const nuevas=new Map(days.flatMap(d=>d.questions||[]).map(q=>[q.id,q]));
+    for(const q of DAYS.flatMap(d=>d.questions||[]))if(q.community&&nuevas.has(q.id))q.author=nuevas.get(q.id).author;
+    if(data.date===todayKey&&days.every(d=>mine.get(d.id)===preguntasDe(d))){if(pendiente||unread.length)renderWeek();return}
+    // Con una pregunta delante no se le quita: activeDay sigue siendo el de antes hasta que sale o la termina.
+    const antes=todayKey,tenía=currentDay?preguntasDe(currentDay):null;DAYS=days;todayKey=data.date;currentDay=DAYS.find(day=>day.id===todayKey)||null;
+    if(typeof loadedDays!=='undefined')for(const d of days)loadedDays.delete(d.id);
+    renderWeek();
+    if(!quiet&&data.date>=antes){
+      if(antes!==todayKey||tenía===null&&currentDay){if(currentDay||!unread.includes(todayKey))showToast(currentDay?'Ya está el reto de hoy.':'La próxima edición está en preparación.')}
+      else if(currentDay&&preguntasDe(currentDay)!==tenía)showToast(typeof activeDay!=='undefined'&&activeDay?.id===todayKey&&document.getElementById('game-shell')?.hidden===false?'El reto de hoy ha cambiado: el nuevo estará al salir.':'El reto de hoy ha cambiado.');
+    }
     // Día nuevo con la app viva: la racha, las misiones, las ligas y el archivo se ponen al día. Va detrás del aviso de arriba para que el de la racha en peligro lo tape.
     // repetido = el día ya se había pasado aquí sin red: se vuelve a avisar, ahora que hay servidor, sin repetir ofertas.
     if(antes!==todayKey||pendiente)document.dispatchEvent(new CustomEvent('faraday:dia',{detail:{antes,día:todayKey,...(antes===todayKey&&{repetido:true})}}))}catch{pasarDeDia()}

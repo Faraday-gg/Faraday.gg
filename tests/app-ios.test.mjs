@@ -283,6 +283,10 @@ try{
   const nuevo=abrir({responder:()=>({status:200,data:{date:'2026-12-29',days:[{id:'d'}]}})});await (await nuevo.página.fetch('/api/calendar')).json();
   assert.equal(nuevo.pedido.filter(una=>una.url.endsWith('/api/calendar')).length,1,'El calendario se adelanta y no se pide dos veces');assert.match(nuevo.almacén['faraday:app:calendario'],/"id":"d"/);
 
+  // Un día que el servidor no ha podido leer no borra del teléfono el que ya se tenía; los anteriores al primero que viene, sí.
+  const sinLeer=abrir({almacén:{'faraday:app:calendario':JSON.stringify({date:'2027-01-04',days:[{id:'2027-01-02'},{id:'2027-01-03'},{id:'2027-01-04'}]})},responder:()=>({status:200,data:{date:'2027-01-04',days:[{id:'2027-01-03'}],unread:['2027-01-04']}})});
+  await (await sinLeer.página.fetch('/api/calendar')).json();
+  assert.deepEqual(JSON.parse(sinLeer.almacén['faraday:app:calendario']).days,[{id:'2027-01-03'},{id:'2027-01-04'}]);
   // Enlaces que abren la app: solo los de la portada de la web.
   const enlaces=abrir();for(const url of ['https://otra.example/?duelo=ABC','http://faraday-gg-two.vercel.app/?duelo=ABC',WEB+'/legal/privacidad.html?x=1','nada'])enlaces.emitir('App.appUrlOpen',{url});assert.deepEqual(enlaces.visitas,[]);
   enlaces.emitir('App.appUrlOpen',{url:WEB+'/?duelo=ABC123'});assert.deepEqual(enlaces.visitas,['/?duelo=ABC123']);enlaces.emitir('App.appUrlOpen',{url:WEB+'/#amigos'});assert.equal(enlaces.visitas.at(-1),'/#amigos');

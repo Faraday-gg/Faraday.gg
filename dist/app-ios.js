@@ -48,7 +48,11 @@
     if(ruta==='/api/auth/estado')conApple=datos?.apple_app===true&&!!P.AccesoApple;
     if(ruta==='/api/auth/estado'&&datos?.providers)datos.providers=Object.fromEntries(Object.entries(datos.providers).filter(([uno])=>window.FaradayApp.entrar.includes(uno)));
     if(ruta==='/api/calendar'&&datos?.days?.length){
-      try{localStorage.setItem(CALENDARIO,JSON.stringify(datos))}catch{}
+      // Un día que el servidor no ha podido leer no viene, y no borra el que ya estaba guardado en el teléfono.
+      try{
+        const antes=JSON.parse(localStorage.getItem(CALENDARIO)||'null')?.days||[],vienen=new Set(datos.days.map(d=>d.id)),desde=datos.days[0].id;
+        localStorage.setItem(CALENDARIO,JSON.stringify({...datos,days:[...datos.days,...antes.filter(d=>d.id>=desde&&!vienen.has(d.id))].sort((a,b)=>a.id<b.id?-1:1)}));
+      }catch{}
       if(window.DAILY_CALENDAR)window.DAILY_CALENDAR.archive=datos.archive; // archive.js lo lee de ahí y la web no lo renueva.
     }
     return datos;

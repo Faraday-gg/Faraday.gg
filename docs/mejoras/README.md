@@ -2,7 +2,7 @@
 
 Lo que hoy sigue sin arreglar en lo que ya existe, por orden. Una fila por problema. **Al resolverlo, se borra la fila.** Las propuestas nuevas van en [ideas](../ideas/README.md).
 
-Guías que aún hacen falta: [encender los retos escritos por OpenAI](activar-jornada-diaria.md) y [datos de las preguntas por vigilar](auditoria-preguntas.md).
+Guías que aún hacen falta: [encender los lunes de la comunidad y los retos de OpenAI](activar-jornada-diaria.md) y [datos de las preguntas por vigilar](auditoria-preguntas.md).
 
 ## Con fecha
 
@@ -21,6 +21,8 @@ Guías que aún hacen falta: [encender los retos escritos por OpenAI](activar-jo
 | Probar el cobro contra Stripe de verdad | Solo se ha probado con un Stripe de mentira. Faltan un alta, una renovación, un cobro fallido y una baja con sus tarjetas de prueba ([guía](../plus-web.md)). | La cuenta de Stripe |
 | IVA y facturas de la suscripción | Los precios se crean con los impuestos incluidos, pero falta decidir cómo se declara el IVA y cómo se dan las facturas. | Luis, con su asesor |
 | Revisar los cofres que se compran con faradios | El premio es al azar y juegan menores. **No vendas nunca faradios por dinero mientras existan** ([0027](../decisiones/0027-cofres.md), [0055](../decisiones/0055-tokenomics-suscripcion-y-mercado.md)): los convertiría en juego con dinero. Vigilar la ley española de menores en entornos digitales y la *Digital Fairness Act*. | Luis y Álvaro |
+| Borrar la cuenta justo cuando se publica su pregunta | Si `account_erase` coincide con `save_generated_day`, sus votantes pueden recuperar lo pagado aunque la pregunta salga, o una de las dos se cancela y hay que repetirla. Nada queda a medias. | Que `account_erase` bloquee las propuestas antes de devolver votos: una migración |
+| Retirar del todo una pregunta ya publicada | Una denuncia o un borrado de cuenta después de publicarse quita o cambia al autor, pero la pregunta sigue en el reto y en el archivo. | Decidir cómo se oculta sin cambiar notas ni clasificaciones |
 | Edición numerada cobrada y no entregada | Si la base de datos cae justo entre cobrar y apuntar la unidad, el jugador paga y no la recibe (`comprar-edicion`, en `lib/comunidad.mjs`). Hace falta una función que haga las dos cosas a la vez. | Una migración |
 | Una misión se da por recogida antes de pagarla | `mision`, en `lib/comunidad.mjs`, la apunta y paga después: si el servidor cae entre medias, se pierden sus faradios. El pase ya paga primero ([0158](../decisiones/0158-repetir-no-cobra-dos-veces.md)). | Hacer lo mismo aquí |
 | Quien paga Plus podría ver columnas de anuncios | Si el servidor falla al mirar el plan, contesta «gratuito» (`lib/suscripcion.mjs`), y a los ocho segundos sin respuesta la web deja de esperar (`dist/progress.js`). | Distinguir «no tiene» de «no se sabe», antes de encender los anuncios |
@@ -33,8 +35,6 @@ Guías que aún hacen falta: [encender los retos escritos por OpenAI](activar-jo
 | Entrar con Google puede volver a la dirección antigua | No consta que se cambiara `Site URL` en Supabase. Si sigue la vieja, quien entra acaba en una web que no responde. También hay que ver que la app de Google no siga «En pruebas»: así solo entran las personas apuntadas a mano ([estado](../estado.md), [servicios](../servicios.md#supabase)). | Luis: entrar y mirarlo |
 | El código por correo no llega a cualquiera | Supabase solo escribe a las direcciones del equipo. Faltan un correo propio y la plantilla con el código ([pasos](../publicar-app-iphone.md#1-dominio-y-correo)). | Dominio y Brevo |
 | Datos del titular en los textos legales | Sin las variables `LEGAL_…`, las páginas no dicen quién está detrás. Lo piden la ley y Apple ([0164](../decisiones/0164-desistimiento-y-titular.md)). | Luis, en Vercel |
-| **Las preguntas de la comunidad se pagan y nunca salen** | Proponer cuesta 50 ≈ y votar, 10 (`lib/comunidad.mjs`), y la pantalla promete que las tres más votadas salen el lunes. No salen: un reto escrito a mano va siempre antes (`lib/generar.mjs`) y los hay hasta el 28 de marzo. Además, los retos de OpenAI están sin activar. | Decide Luis: dejar los lunes libres y encender OpenAI, no cobrar o esconderlo |
-| Exigir en el servidor el permiso para usar OpenAI | La casilla solo la comprueba la pantalla (`dist/comunidad.js`). Hay que hacerlo antes de poner la clave. | Un cambio pequeño |
 | Probar la app en un iPhone de verdad | Se ha visto en simuladores. Faltan el teclado, la vibración, el aviso diario, compartir, abrir un enlace, la isla y la fluidez del avatar. | Cuenta de Apple y TestFlight ([guía](../publicar-app-iphone.md)) |
 | Memoria de la app en una sesión larga | En las pruebas con WebKit la página llegó a 1,1 GB y se cerró sola tres veces, sin causa conocida. Cuarenta duelos, Ascensiones y armarios seguidos no la hacen crecer. | Medirla con Xcode en un iPhone |
 | Fijar por contenido el paquete de Swift de archivos | `@capacitor/filesystem` baja `ion-ios-filesystem` por etiqueta, y una etiqueta se puede mover. Hay que guardar `Package.resolved` y archivar con `-onlyUsePackageVersionsFromResolvedFile`. | Un Mac, por ejemplo el del ensayo de TestFlight |
@@ -123,7 +123,7 @@ Guías que aún hacen falta: [encender los retos escritos por OpenAI](activar-jo
 | --- | --- | --- |
 | Three.js viene de una web ajena | Lo piden a jsDelivr `dist/avatar3d.js`, `dist/casino.js` y `dist/lobby.js`: si falla, no hay avatar 3D ni Salón, y recibe la IP de cada visita. La app ya lleva su copia. | Permiso de Luis para traerlo al repositorio |
 | Tabla `usernames` sin dueño | Está en la base de datos (migración `20261111125432`) y nada del repositorio la usa. Si tiene filas, no se borran al borrar la cuenta. | Luis: contarlas y decidir |
-| Funciones de la economía en Supabase | A `progress_save`, `progress_credit`, `wallet_move`, `community_propose` y `community_vote` les falta `set search_path = ''`. Riesgo bajo: solo las llama el servidor. `progress_credit` y la `progress_save` de seis parámetros no se usan y se pueden borrar. | Una migración, con permiso de Luis |
+| Funciones de la economía en Supabase | A `progress_save`, `progress_credit`, `wallet_move` y `community_vote` les falta `set search_path = ''`. Riesgo bajo: solo las llama el servidor. `progress_credit` y la `progress_save` de seis parámetros no se usan y se pueden borrar. | Una migración, con permiso de Luis |
 | Proteger `main` y `preprod` en GitHub | Un push directo solo lo impide la norma de [AGENTS.md](../../AGENTS.md). | Luis o Álvaro |
 | Juntar las hojas de estilo | La portada pide decenas de archivos CSS antes de pintar. Unirlos obliga a añadir un paso al publicar. | Luis y Álvaro |
 | Margen de la prueba de la economía | `tests/economia.test.mjs` exige que el jugador diario gaste como mucho el 95 % de lo que gana, y está cerca del límite: una pieza de pago nueva puede hacerla fallar. | Revisar el objetivo |
