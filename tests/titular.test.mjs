@@ -57,7 +57,8 @@ for(let bits=0;bits<32;bits++){
     for(const patrón of [/<(h[1-6])\b/g,/\sid="([^"]+)"/g,/<(p|li|tr|t[dh]|ul|ol|table|section|strong)\b/g,/(data-solo-(?:web|app))/g,/(<!--\/?[a-z]+:?[a-z]*)/g,/<code>([^<]*)/g,/\{([a-z]+)\}/g,/<h[23][^>]*>(\d+)\./g])assert.deepEqual(saca(cuerpo,patrón),saca(es,patrón),página+' '+patrón);
     // Los enlaces, los mismos: los de Google piden la página en inglés, y el de idioma va a la otra.
     const enlaces=html=>saca(html.replace(/ *<a class="legal-back legal-idioma".*\n/,''),/<a\b[^>]*\shref="([^"]+)"/g);assert.deepEqual(enlaces(cuerpo),enlaces(es).map(uno=>uno.replace('?hl=es','?hl=en')),página);
-    assert.ok(es.includes(`<a class="legal-back legal-idioma" href="en/${página}" hreflang="en" lang="en" data-solo-web>English</a>`)&&en.includes(`<a class="legal-back legal-idioma" href="../${página}" hreflang="es" lang="es" data-solo-web>Español</a>`),página);
+    const soloWeb=página==='desistir.html'?' data-solo-web':''; // Las demás también viajan en la app, en los dos idiomas.
+    assert.ok(es.includes(`<a class="legal-back legal-idioma" href="en/${página}" hreflang="en" lang="en"${soloWeb}>English</a>`)&&en.includes(`<a class="legal-back legal-idioma" href="../${página}" hreflang="es" lang="es"${soloWeb}>Español</a>`),página);
     for(const [html,carpeta] of [[es,LEGAL],[en,LEGAL+'/en']])for(const url of saca(html,/(?:src|href)="([^"]+)"/g))if(!/^(?:https:|\/$)/.test(url))assert.ok(fs.existsSync(path.join(carpeta,url.split('#')[0])),`${página}: ${url}`);
   }
   // La fecha, la misma en las dos.

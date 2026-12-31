@@ -67,6 +67,17 @@ export const PROHIBIDAS=[
   ['marcas ajenas',palabra("Nike|Adidas|Puma|Reebok|Fila|Jordan|Gucci|Balenciaga|Supreme|Suprimo|Under Armour|The North Face|Levi['’]s|Vans|Converse|New Balance|Timberland|Dr\\.? Martens|Ray-?Ban|Oakley|Gazelle|Samba|Superstar|Air Max|Dunk|Air Force")],
   ['personajes ajenos',palabra('Sulley|Stitch|Spider-?[Mm]an|Iron ?[Mm]an|Pok[eé]mon|Pikachu|Mario|Batman|Minion')],
 ];
+// Lo mismo, en inglés: se mira en el diccionario que viaja (i18n/en.js) y en las páginas de legal/en/. Los nombres propios son los de
+// arriba. «listing» (lo que alguien vende en el mercado) no es publicidad y vale.
+const PROPIOS_IGUAL=['Plus','otras cuentas y servicios','marcas ajenas','personajes ajenos'];
+export const PROHIBIDAS_EN=[
+  ['publicidad',palabra('ads?|adverts?|advertis\\w*|sponsored|AdSense','iu')],
+  ['pagos',palabra('Stripe|(?:un)?subscri\\w*|checkout|credit cards?|billing|billed','iu')],
+  ['Salón y apuestas',palabra('lounge|roulette|slots|slot machines?|poker|casinos?|bets?|betting|bettors?|gambl\\w+|wager\\w*|jackpots?|blackjack|crash(?! (?:statistics|reports?|data))|practice farads','iu')],
+  ['texto provisional',palabra('(?:simulated|test|sample|placeholder) ads?|(?:for|in) testing|coming (?:very )?soon|very soon|lorem ipsum|to-?do:|beta','iu')],
+  ['voz',palabra('microphones?|mics?|voice chats?','iu')],
+  ...PROHIBIDAS.filter(([grupo])=>PROPIOS_IGUAL.includes(grupo)),
+];
 // Restos de código que no deben viajar ni siquiera sin verse. Se miran en el archivo entero.
 const CÓDIGO=/adsbygoogle|googlesyndication|doubleclick\.net|js\.stripe\.com|checkout\.stripe\.com|cdn\.jsdelivr\.net/i;
 
@@ -77,6 +88,7 @@ const ENCENDIDO='if(!oferta?.enabled)return apagar();';
 const SIN_BETS="if(!window.Bets)return '';",TARJETA="function planCard(){\n    if(window.FaradayApp?.plus===false)return '';";
 export const PERMITIDAS=[
   ['legal/privacidad.html',/^(?:Vercel|Supabase) Inc\./,'la política de privacidad tiene que decir quién guarda los datos'],
+  ['legal/en/privacidad.html',/^(?:Vercel|Supabase) Inc\./,'la política de privacidad, en inglés'],
   ['app-ios-plus.js',/[\s\S]/,'Plus con la compra de Apple: solo se pinta si el servidor lo enciende (docs/plus-iphone.md)',ENCENDIDO],
   ['avatar.js',/^Sudadera de suscriptor$/,'nombre de la web: en la app se llama de otra manera',"entry.name=t('Sudadera del rayo')"],
   ['duel.js',/no hay apuestas ni faradios en juego|^… Apuestas en el nivel/,'nota de las apuestas de los duelos: bets.js no viaja, así que no hay window.Bets',SIN_BETS],
@@ -84,7 +96,9 @@ export const PERMITIDAS=[
   ['pase.js',/^Misiones Plus|^Las misiones Plus/,'lista de misiones Plus: en la app no se pinta',"if(!view?.season||gratis())return '';"],
   ['pase.js',/^…? ?Plus$|^…? ?Plus … \/|^Te espera con Plus$|Pase Plus/,'etiquetas de lo que es de Plus: la app lo quita de lo que manda el servidor','view=sinPlus(next)'],
   ['progress.js',/^FARADAY PLUS|^Faraday Plus$|^Entrar y descubrir Plus|^Activar Plus|Gestionar mi suscripción|^Suscripción con renovación|^Traza y Ascensión sin anuncios$|^Una partida tras otra, sin anuncios de continuación\.$|^Retos extra sin anuncios$|^Pase Plus$|^La pista Plus del pase de temporada, con misiones e hitos propios\.$|^Piezas de suscriptor y ventas sin tope en el mercado\.$/,'tarjeta de Plus del perfil: en la app no se pinta',TARJETA],
-  ['progress.js',/^Ya tienes la suscripción activa/,'respuesta a los botones de esa misma tarjeta',TARJETA],
+  // Estas cuatro no llevan ninguna palabra prohibida en español, pero su traducción sí («subscribe»).
+  ['progress.js',/^Lo contrataste en la app de iPhone|^Pediste la devolución el …|^Todavía no se puede contratar\. Aquí verás el precio|^No se pudo abrir la página de gestión/,'notas de esa misma tarjeta y de su botón',TARJETA],
+  ['app.js',/^Próximamente$/,'el botón de la portada un día sin reto: habla del reto que viene, no de algo a medio hacer'],
   ['progress.js',/^¡Suscripción activa!|^El pago está hecho; la suscripción|activando tu suscripción/,'vuelta de la página de pago, que la app no abre nunca',"get('suscripcion')"],
 ];
 // Un texto que comparte línea con su guarda («FaradayApp?.anuncios===false?…:…») es la mitad que se ve en la web. Cada guarda
@@ -100,7 +114,7 @@ function guardado(grupo,línea,contenido){
 export function revisarArchivo(nombre,contenido,usadas=new Set()){
   const quejas=[],líneas=contenido.split('\n');
   const mirar=(texto,línea,cómo)=>{
-    for(const [grupo,patrón] of PROHIBIDAS){
+    for(const [grupo,patrón] of nombre.startsWith('legal/en/')?PROHIBIDAS_EN:PROHIBIDAS){
       const uno=patrón.exec(texto);if(!uno)continue;
       if(cómo==='código'&&(guardado(grupo,líneas[línea-1],contenido)||/^[a-z0-9-]+$/.test(texto)))continue; // Una sola palabra en minúsculas es un identificador.
       const vale=PERMITIDAS.find(([archivo,señal,,guarda])=>archivo===nombre&&señal.test(texto)&&(!guarda||contenido.includes(guarda)));
@@ -114,6 +128,35 @@ export function revisarArchivo(nombre,contenido,usadas=new Set()){
   else if(nombre.endsWith('.js'))for(const {texto,línea} of cadenas(contenido))for(const uno of visibleDe(texto))mirar(uno,línea,'código');
   return quejas;
 }
+
+// ---------- El diccionario inglés ----------
+// {espacio: {frase en español: inglés}} de un i18n/en.js.
+export function diccionarioDe(contenido){
+  const dice={};vm.runInNewContext(contenido,{I18n:{cargar:(_,suyo)=>Object.assign(dice,JSON.parse(JSON.stringify(suyo))),pagina(){}}},{timeout:5000});return dice;
+}
+// Los espacios que pide un archivo: I18n.de('pase').
+export const espaciosDe=contenido=>[...contenido.matchAll(/\bI18n\??\.de\(['"]([\w-]+)['"]\)/g)].map(([,uno])=>uno);
+// Cada frase inglesa. Una prohibida solo vale si la española de la que sale no se ve en la app: en todos los sitios donde está
+// escrita lleva su guarda en la línea, o es una de las PERMITIDAS. Así una excepción cubre las dos lenguas y ninguna otra frase.
+// archivos: los programas que viajan, {nombre: contenido}.
+export function revisarDiccionario(contenido,archivos,usadas=new Set()){
+  const quejas=[],leídos=new Map(),igual=texto=>texto.replace(/\{\d+\}/g,'…').replace(/\s+/g,' ').trim();
+  const frases=nombre=>{if(!leídos.has(nombre))leídos.set(nombre,cadenas(archivos[nombre]));return leídos.get(nombre)};
+  for(const [espacio,suyo] of Object.entries(diccionarioDe(contenido))){
+    const dónde=Object.keys(archivos).filter(uno=>espaciosDe(archivos[uno]).includes(espacio));
+    for(const [clave,inglés] of Object.entries(suyo))for(const [grupo,patrón] of PROHIBIDAS_EN){
+      const uno=visibleDe(inglés).map(texto=>patrón.exec(texto)).find(Boolean);if(!uno)continue;
+      const sitios=dónde.flatMap(nombre=>frases(nombre).filter(({texto})=>igual(texto)===igual(clave)).map(({línea})=>[nombre,línea]));
+      const escondida=([nombre,línea])=>{
+        if(guardado(grupo,archivos[nombre].split('\n')[línea-1],archivos[nombre]))return true;
+        const vale=PERMITIDAS.find(([archivo,señal,,guarda])=>archivo===nombre&&visibleDe(igual(clave)).some(texto=>señal.test(texto))&&(!guarda||archivos[nombre].includes(guarda)));
+        if(vale)usadas.add(vale);return !!vale;
+      };
+      if(!sitios.length||!sitios.every(escondida))quejas.push(`i18n/en.js, ${espacio} (${grupo}) «${inglés.slice(0,110)}» ← «${clave.slice(0,80)}»`);
+    }
+  }
+  return quejas;
+}
 // El armario es el mismo en la web y en la app: avatar.js se ejecuta como allí y se miran los nombres de las piezas.
 export function revisarArmario(contenido){
   const página={FaradayApp:{ios:true,plus:false},localStorage:{getItem:()=>null,setItem(){}},document:{addEventListener(){}},Intl};página.window=página;
@@ -124,15 +167,17 @@ export function revisarArmario(contenido){
 // Repasa la carpeta preparada. quejas: lo que no puede salir. avisos: lo que hay que saber y no para nada, como los datos del
 // titular que faltan en los textos legales. vendor/ es three.js; questions.js y daily-content.js son contenido editorial.
 export function revisarTextos(destino){
-  const EDITORIAL=new Set(['questions.js','daily-content.js']),quejas=[],avisos=[],usadas=new Set();
+  const EDITORIAL=new Set(['questions.js','daily-content.js']),quejas=[],avisos=[],usadas=new Set(),programas={};
   for(const uno of fs.readdirSync(destino,{recursive:true,withFileTypes:true})){
     const nombre=path.relative(destino,path.join(uno.parentPath,uno.name)).replaceAll('\\','/');
-    if(!uno.isFile()||!/\.(js|css|html)$/.test(nombre)||nombre.startsWith('vendor/')||EDITORIAL.has(nombre))continue;
-    const contenido=fs.readFileSync(path.join(destino,nombre),'utf8');quejas.push(...revisarArchivo(nombre,contenido,usadas));
+    if(!uno.isFile()||!/\.(js|css|html)$/.test(nombre)||nombre.startsWith('vendor/')||EDITORIAL.has(nombre)||nombre==='i18n/en.js')continue;
+    const contenido=fs.readFileSync(path.join(destino,nombre),'utf8');if(nombre.endsWith('.js'))programas[nombre]=contenido;
+    quejas.push(...revisarArchivo(nombre,contenido,usadas));
     const huecos=/^legal\/.*\.html$/.test(nombre)&&visibleDe(contenido).join(' ').match(/\[[^\]]{2,60}\]/g);
     if(huecos)avisos.push(`${nombre}: quedan datos sin rellenar: ${[...new Set(huecos)].join(', ')}`);
     if(nombre==='avatar.js')quejas.push(...revisarArmario(contenido));
   }
+  const inglés=path.join(destino,'i18n/en.js');if(fs.existsSync(inglés))quejas.push(...revisarDiccionario(fs.readFileSync(inglés,'utf8'),programas,usadas));
   for(const una of PERMITIDAS)if(!usadas.has(una)&&fs.existsSync(path.join(destino,una[0])))avisos.push(`textos.mjs: ya no hace falta la excepción de ${una[0]} ${una[1]}`);
   return {quejas,avisos};
 }

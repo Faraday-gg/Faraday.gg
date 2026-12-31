@@ -3,6 +3,7 @@
 // y la pantalla libre); aquí van las condiciones propias y la entrada del menú.
 (()=>{
   const App=window.FaradayApp;if(!App?.ios)return;
+  const t=window.I18n?.de('app-ios-valorar')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
   // El número de la app en la tienda (App Store Connect › Información de la app › Apple ID). Solo se pone aquí: vacío, el menú no la enseña.
   const TIENDA='';
   const DÍAS_JUGADOS=5,DESDE_EL_PRIMERO=7,ENTRE_DOS=120,AL_AÑO=3,RACHA=7,CLAVE='faraday:valorar';
@@ -60,7 +61,7 @@
   function menú(){
     const lista=[...document.querySelectorAll('#menu-drawer .menu-list')].at(-1);if(!/^\d+$/.test(TIENDA)||!lista)return;
     const fila=document.createElement('li');
-    fila.innerHTML=`<a class="menu-link" data-tone="yellow" style="text-decoration:none" href="https://apps.apple.com/app/id${TIENDA}?action=write-review"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3.3 2.7 5.5 6 .9-4.35 4.25 1.05 6L12 17.1l-5.4 2.85 1.05-6L3.3 9.7l6-.9z"/></svg></span><span class="menu-text"><b>Valorar Faraday</b><small>Tu opinión, en la App Store</small></span><svg class="menu-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>`;
+    fila.innerHTML=`<a class="menu-link" data-tone="yellow" style="text-decoration:none" href="https://apps.apple.com/app/id${TIENDA}?action=write-review"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3.3 2.7 5.5 6 .9-4.35 4.25 1.05 6L12 17.1l-5.4 2.85 1.05-6L3.3 9.7l6-.9z"/></svg></span><span class="menu-text"><b>${t('Valorar Faraday')}</b><small>${t('Tu opinión, en la App Store')}</small></span><svg class="menu-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>`;
     lista.append(fila);
   }
   // Después del recordatorio, que lo pone app-ios-pantallas.js, el último guion.

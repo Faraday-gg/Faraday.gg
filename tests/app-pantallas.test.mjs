@@ -101,6 +101,15 @@ const PANTALLAS='dist/app-ios-pantallas.js';
       vistos++;assert.doesNotMatch(sinAnuncios(texto,/^(mercado|intercambios)/.test(archivo)),/anunci|\b(un|el|ese|otro|los) recarga/i,archivo+': '+texto);
     }
   assert.ok(vistos>=15,'Se han leído los avisos de lib/');
+  // En inglés, lo mismo; en el mercado un anuncio ya se llama «listing».
+  const inglés=pagina({I18n:{idioma:'en',de:()=>(s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v)}}).carga(PANTALLAS).ctx.FaradayPantallas.sinAnuncios;
+  assert.equal(inglés('Watch an ad to play another game.'),'Watch a recharge to play another game.');assert.equal(inglés('You already have 6 active listings.',true),'You already have 6 active listings.');
+  let leídos=0;
+  for(const archivo of fs.readdirSync(new URL('../idiomas/en',import.meta.url)).filter(uno=>/^srv-/.test(uno)&&uno!=='srv-stripe.json'))
+    for(const texto of Object.values(JSON.parse(leer('idiomas/en/'+archivo))).flatMap(uno=>typeof uno==='string'?[uno]:Object.values(uno))){
+      const queda=inglés(texto,/^srv-(mercado|intercambios)/.test(archivo));if(queda!==texto)leídos++;assert.doesNotMatch(queda,/\bads?\b|\ban recharge/i,archivo+': '+texto);
+    }
+  assert.ok(leídos>=5,'Se han leído los avisos en inglés');
 }
 
 // 4. Solo se tocan los fallos de /api/, y la respuesta conserva su código.

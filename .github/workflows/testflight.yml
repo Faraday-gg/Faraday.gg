@@ -125,9 +125,9 @@ jobs:
         if: inputs.subir
         run: |
           mal() { echo "::error::$1 Espera a que Vercel termine de publicar main (Deployments › Production, en «Ready»), comprueba que main no ha cambiado después y vuelve a lanzar el flujo."; exit 1; }
-          mkdir "$RUNNER_TEMP/legales"
-          for PAGINA in dist/legal/*.html; do
-            NOMBRE=$(basename "$PAGINA")
+          mkdir -p "$RUNNER_TEMP/legales/en"
+          for PAGINA in dist/legal/*.html dist/legal/en/*.html; do
+            NOMBRE=${PAGINA#dist/legal/} # ayuda.html o en/ayuda.html
             curl --fail --silent --show-error --proto '=https' --retry 3 --max-time 30 --max-filesize 1000000 \
               -o "$RUNNER_TEMP/legales/$NOMBRE" "$WEB_PUBLICADA/legal/$NOMBRE" || mal "La web publicada no da $NOMBRE."
           done
@@ -342,16 +342,19 @@ jobs:
           plus = [os.path.exists(os.path.join(app, 'public', 'app-ios-plus.js')), 'app-ios-plus' in lee('index.html')]
           if plus != [os.environ['CON_PLUS'] == 'true'] * 2:
               mal('Plus no va como se ha pedido al lanzar el flujo')
-          # Las páginas legales, enteras: las cuatro de la web publicada, ya preparadas para la app.
+          # Las páginas legales, enteras: las cuatro de la web publicada y su inglés, ya preparadas para la app.
           esperadas = json.loads(os.environ['LEGALES'] or '{}')
-          if sorted(esperadas) != ['ayuda.html', 'cookies.html', 'privacidad.html', 'terminos.html']:
-              mal('No sé cómo tienen que ser las cuatro páginas legales')
+          cuatro = ['ayuda.html', 'cookies.html', 'privacidad.html', 'terminos.html']
+          if sorted(esperadas) != sorted(cuatro + ['en/' + uno for uno in cuatro]):
+              mal('No sé cómo tienen que ser las páginas legales, cuatro en español y cuatro en inglés')
           legal = os.path.join(app, 'public', 'legal')
           dentro = {}
-          for nombre in os.listdir(legal) if os.path.isdir(legal) else []:
-              if nombre.endswith('.html'):
-                  with open(os.path.join(legal, nombre), 'rb') as f:
-                      dentro[nombre] = hashlib.sha256(f.read()).hexdigest()
+          for carpeta, _, archivos in os.walk(legal):
+              for archivo in archivos:
+                  if archivo.endswith('.html'):
+                      ruta = os.path.join(carpeta, archivo)
+                      with open(ruta, 'rb') as f:
+                          dentro[os.path.relpath(ruta, legal).replace(os.sep, '/')] = hashlib.sha256(f.read()).hexdigest()
           distintas = [uno for uno in sorted({*esperadas, *dentro}) if dentro.get(uno) != esperadas.get(uno)]
           if distintas:
               mal('Estas páginas legales faltan, sobran o no son las de la web publicada: ' + ', '.join(distintas))

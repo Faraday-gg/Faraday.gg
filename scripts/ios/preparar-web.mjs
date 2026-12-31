@@ -16,15 +16,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {rellenarLegales,titularFromEnv} from '../../lib/titular.mjs';
-import {cadenas,revisarTextos} from './textos.mjs';
+import {analizarHtml,paqueteWeb} from '../idiomas.mjs';
+import {cadenas,diccionarioDe,espaciosDe,revisarTextos} from './textos.mjs';
 
 export const WEB='https://faraday-gg-two.vercel.app';
 const CDN='https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js',VENDOR='vendor/three.module.min.js';
 // Lo que en la app no existe no viaja dentro de ella (Apple no admite funciones ocultas, directriz 2.3.1).
 export const FUERA=['ads.js','side-ads.js','side-ads.css','plus-page.js','plus-page.css','plus-offers.css','bets.js','bets-rules.js','bets.css','voice.js','voice.css','casino.css',
-  'casino.js','casino-rules.js','casino-chat.js','casino-friends.js','casino-slots.js','casino-sound.js','casino-tables.js','casino-world.js','sw.js','legal/desistir.html','legal/desistir.js',
-  'chat-dock.js','chat-dock.css', // El chat de la plaza, que ya no se carga: sin ella no tiene con quién hablar.
-  'i18n/en.js']; // La app va todavía solo en español: ni diccionario, ni selector (data-solo-web), ni páginas legales en inglés (legal/en/, abajo).
+  'casino.js','casino-rules.js','casino-chat.js','casino-friends.js','casino-slots.js','casino-sound.js','casino-tables.js','casino-world.js','sw.js','legal/desistir.html','legal/en/desistir.html','legal/desistir.js',
+  'chat-dock.js','chat-dock.css']; // El chat de la plaza, que ya no se carga: sin ella no tiene con quién hablar.
 // Solo existen en la app: la web no los pide nunca y aquí tienen un sitio fijo. Los de COMPARTIDOS puede pedirlos también la web.
 export const PROPIOS=['app-ios.js','app-ios-valorar.js','app-ios-plus.js','app-ios-pantallas.js','app-ios.css','avisos.js','avisos.css'],COMPARTIDOS=['avisos.js','avisos.css'];
 // De los propios, el único que solo va si se pide.
@@ -114,6 +114,8 @@ export function transformarJs(texto,nombre,api=WEB){
   if(nombre==='app-ios.js')return cambiar(texto,`const API='${WEB}';`,`const API='${api}';`,nombre);
   if(PROPIOS.includes(nombre))return texto;
   if(nombre==='plus-offers.js')return sinOfertas(texto);
+  // i18n.js nació cuando la app iba solo en español, y dentro de ella no dejaba cambiar de idioma.
+  if(nombre==='i18n.js')return cambiar(texto,'soloEspañol=!!window.FaradayApp;','soloEspañol=false;',nombre);
   // Todos los «location.origin» de la web son enlaces para compartir: en la app llevan a la web pública.
   texto=texto.replaceAll('location.origin','FaradayApp.web').replaceAll(CDN,'./'+VENDOR);
   if(/cdn\.jsdelivr\.net/.test(texto))parar(nombre+': queda una dirección de jsDelivr sin cambiar');
@@ -158,10 +160,21 @@ function pedidos(destino,archivos){
   return vistos;
 }
 
-// Una página de dist/legal/ tal como viaja en la app. legales.mjs la usa también para saber qué tiene que llevar el archivo antes de firmarlo.
-export const páginaLegal=(html,nombre,titular)=>cabecera(sinSoloWeb(rellenarLegales(html,titular),nombre),nombre,'../');
-// ¿Dice esa página que en la app no se compra nada? Con Plus dentro sería mentira.
-export const niegaCompras=html=>/\bno\s+(?:incluye|tiene|lleva|hay)\s+(?:ninguna\s+)?compras?\b/i.test(html.replace(/<[^>]*>/g,''));
+// El diccionario inglés de la app: solo los espacios que pide algún archivo de los que viajan (así, lo de FUERA se queda sin el suyo)
+// y, de la portada, solo las frases que quedan en ella. Si a una de esas le falta el inglés, se para: se habría cambiado aquí
+// una frase («…iPhone.») sin escribir su traducción en idiomas/en/index.json.
+export function diccionarioDeLaApp({raiz,portada,programas}){
+  const pide=new Set(['index',...programas.flatMap(espaciosDe)]),sin=Object.keys(diccionarioDe(paqueteWeb({raíz:raiz}))).filter(uno=>!pide.has(uno));
+  const dice=diccionarioDe(paqueteWeb({raíz:raiz,sin})),claves=[...new Set(analizarHtml(portada).claves.map(una=>una.clave))],faltan=claves.filter(una=>!dice.index?.[una]);
+  if(faltan.length)parar('index.html: en idiomas/en/index.json falta el inglés de «'+faltan.join('», «')+'»');
+  dice.index=Object.fromEntries(claves.map(una=>[una,dice.index[una]]));
+  return `I18n.cargar('en',${enScript(dice)});\nI18n.pagina();\n`;
+}
+
+// Una página de dist/legal/ o dist/legal/en/ tal como viaja en la app. legales.mjs la usa también para saber qué tiene que llevar el archivo antes de firmarlo.
+export const páginaLegal=(html,nombre,titular)=>cabecera(sinSoloWeb(rellenarLegales(html,titular),nombre),nombre,'../'.repeat(nombre.split('/').length-1));
+// ¿Dice esa página, en español o en inglés, que en la app no se compra nada? Con Plus dentro sería mentira.
+export const niegaCompras=html=>/\bno\s+(?:incluye|tiene|lleva|hay)\s+(?:ninguna\s+)?compras?\b|(?:n['’]t|\bnot)\s+(?:include|have|offer|contain)\s+(?:any\s+)?(?:in-app\s+)?purchases?\b|\bno\s+(?:in-app\s+)?purchases?\b/i.test(html.replace(/<[^>]*>/g,''));
 
 // probar: deja preparar Plus aunque los textos legales digan que no hay compras. Solo para el simulador y las pruebas.
 export async function preparar({raiz,destino,three,sinRed=false,web=WEB,api=servidorDeLaApi(process.env.FARADAY_API),calendarioDe=calendario,plus=conPlus(process.env.FARADAY_PLUS),titular=titularFromEnv(),probar=false}){
@@ -172,18 +185,18 @@ export async function preparar({raiz,destino,three,sinRed=false,web=WEB,api=serv
   fs.rmSync(destino,{recursive:true,force:true});
   fs.cpSync(origen,destino,{recursive:true,filter:archivo=>{
     const ruta=path.relative(origen,archivo).replaceAll('\\','/');
-    return !(FUERA.includes(ruta)||!plus&&ruta===PLUS||ruta.startsWith('.well-known')||ruta.startsWith('legal/en')||ruta.startsWith('assets/')&&!IMAGENES.test(ruta));
+    return !(FUERA.includes(ruta)||ruta==='i18n/en.js'||!plus&&ruta===PLUS||ruta.startsWith('.well-known')||ruta.startsWith('assets/')&&!IMAGENES.test(ruta));
   }});
   const leer=nombre=>fs.readFileSync(path.join(destino,nombre),'utf8'),guardar=(nombre,texto)=>fs.writeFileSync(path.join(destino,nombre),texto);
-  const nombres=carpeta=>fs.readdirSync(path.join(destino,carpeta)).map(uno=>carpeta?carpeta+'/'+uno:uno);
+  const nombres=carpeta=>fs.readdirSync(path.join(destino,carpeta)).map(uno=>carpeta?carpeta+'/'+uno:uno),legales=()=>[...nombres('legal'),...nombres('legal/en')].filter(uno=>uno.endsWith('.html'));
 
   guardar('index.html',transformarIndex(leer('index.html'),{plus}));
-  for(const nombre of nombres('legal').filter(uno=>uno.endsWith('.html')))guardar(nombre,páginaLegal(leer(nombre),nombre,titular));
-  const niegan=plus&&!probar?nombres('legal').filter(uno=>uno.endsWith('.html')&&niegaCompras(leer(uno))):[];
+  for(const nombre of legales())guardar(nombre,páginaLegal(leer(nombre),nombre,titular));
+  const niegan=plus&&!probar?legales().filter(uno=>niegaCompras(leer(uno))):[];
   if(niegan.length)parar(`se ha pedido incluir Plus, pero ${niegan.join(' y ')} dice${niegan.length>1?'n':''} que la app no incluye compras. Cambia antes los textos como explica docs/plus-iphone.md («Textos legales antes de encender») o prepara la app sin Plus`);
 
   // Los que nadie pide tampoco viajan: hoy, el lobby en 3D (la portada no lo carga) y questions.json (es del servidor).
-  const código=[...nombres(''),...nombres('legal'),...nombres('armario')].filter(uno=>/\.(js|css|json|html)$/.test(uno)),quedan=pedidos(destino,código),sobran=código.filter(uno=>!quedan.has(uno));
+  const código=[...nombres(''),...nombres('legal'),...nombres('legal/en'),...nombres('armario')].filter(uno=>/\.(js|css|json|html)$/.test(uno)),quedan=pedidos(destino,código),sobran=código.filter(uno=>!quedan.has(uno));
   for(const uno of sobran)fs.rmSync(path.join(destino,uno));
 
   let enlaces=0,motores=0;
@@ -194,6 +207,7 @@ export async function preparar({raiz,destino,three,sinRed=false,web=WEB,api=serv
   }
   if(!enlaces)parar('no hay ningún «location.origin»: ¿ha cambiado la forma de compartir enlaces?');
   if(!motores)parar('nadie carga three.js: ¿ha cambiado la dirección en avatar3d.js?');
+  guardar('i18n/en.js',diccionarioDeLaApp({raiz,portada:leer('index.html'),programas:[...nombres(''),...nombres('armario')].filter(uno=>uno.endsWith('.js')).map(leer)}));
   fs.mkdirSync(path.join(destino,'vendor'));
   fs.copyFileSync(three,path.join(destino,VENDOR));
 
@@ -205,7 +219,7 @@ export async function preparar({raiz,destino,three,sinRed=false,web=WEB,api=serv
   // Últimas comprobaciones. 1: todo lo que piden la portada y las páginas legales está en la carpeta, nada se carga de fuera y los dos guiones de
   // la app van en su sitio.
   const guiones=[...leer('index.html').matchAll(/<script[^>]+src="([^"]+)"/g)].map(uno=>uno[1]);
-  for(const nombre of ['index.html',...nombres('legal').filter(uno=>uno.endsWith('.html'))])for(const [,url] of leer(nombre).matchAll(/<(?:script|link)[^>]+(?:src|href)="([^"]+)"/g)){
+  for(const nombre of ['index.html',...legales()])for(const [,url] of leer(nombre).matchAll(/<(?:script|link)[^>]+(?:src|href)="([^"]+)"/g)){
     if(/^https?:/.test(url))parar(nombre+' carga algo de fuera: '+url);
     if(!fs.existsSync(path.join(destino,desde(nombre,url))))parar(`${nombre} pide un archivo que no está: ${url}`);
   }

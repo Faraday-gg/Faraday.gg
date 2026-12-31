@@ -1,6 +1,6 @@
 // Adaptador de la aplicación de iOS. Solo lo carga la copia de index.html que se empaqueta en la app
 // (scripts/ios/preparar-web.mjs), y es su primer script: la web no lo pide nunca.
-// Crea window.FaradayApp, manda la API al servidor por HTTP nativo, abre los enlaces que llegan y presta a la página lo
+// Crea window.FaradayApp, manda la API al servidor por HTTP nativo (con el idioma de la pantalla en una cabecera), abre los enlaces que llegan y presta a la página lo
 // que un iPhone no da a una web (vibración, hoja de compartir, estado de la red). Sin empaquetador: los
 // complementos de Capacitor están en Capacitor.Plugins antes de que se ejecute nada.
 (()=>{
@@ -14,6 +14,19 @@
   const oír=(complemento,evento,hacer)=>P[complemento]?.addListener?.(evento,hacer);
   const avisar=(nombre,detail)=>document.dispatchEvent(new CustomEvent('faraday:'+nombre,{detail}));
   const madrid=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}),díaDe=(fecha=new Date())=>madrid.format(fecha);
+
+  // El idioma. Quien lo decide es i18n.js, que se carga detrás de este guion: hasta entonces se mira lo mismo que él, la dirección y
+  // lo guardado. El servidor lo recibe en cada petición (aquí no hay cookie de idioma) y el Swift, para los botones de alert() y
+  // confirm() (DialogosEnEspanol.swift).
+  const IDIOMA='faraday-idioma',vale=uno=>['es','en'].includes(uno)?uno:null;
+  const guardado=()=>{try{return vale(localStorage.getItem(IDIOMA))}catch{return null}};
+  let alEmpezar=null;try{alEmpezar=vale(new URL(location.href).searchParams.get('idioma'))}catch{}
+  alEmpezar??=guardado()||'es';
+  const idioma=()=>window.I18n?.idioma||alEmpezar;
+  try{window.webkit?.messageHandlers?.idioma?.postMessage(alEmpezar)}catch{}
+  // Borrar la cuenta vacía lo guardado en el teléfono, y el idioma no tiene por qué perderse. Al cambiarlo ya está guardado el nuevo.
+  const recordar=()=>{if(idioma()!=='es'&&!guardado())try{localStorage.setItem(IDIOMA,idioma())}catch{}};
+  addEventListener('pagehide',recordar);document.addEventListener('DOMContentLoaded',recordar); // La página de después también barre (community.js).
 
   // 1 · Lo que la app ofrece y lo que no. Las pantallas lo miran con window.FaradayApp?.plus===false y parecidos.
   let conectada=navigator.onLine!==false,conApple=false; // conApple: el servidor lo tiene encendido y esta versión de la app sabe hacerlo.
@@ -38,7 +51,7 @@
 
   // 2 · Red. Todas las peticiones del juego son fetch('/api/…'): se cambia ese único punto. Van por URLSession, que
   // guarda las cookies HttpOnly y no manda Origin (lib/api.mjs rechaza los orígenes ajenos). El resto, como siempre.
-  const deLaWeb=window.fetch.bind(window),CALENDARIO='faraday:app:calendario';
+  const deLaWeb=window.fetch.bind(window),CALENDARIO='faraday:app:calendario'+(alEmpezar==='es'?'':':'+alEmpezar); // Uno por idioma: trae los textos de las preguntas.
   const TRADUCE=new Set(['/api/auth/estado','/api/calendar']),SOBRAN=/^(set-cookie|content-length|content-encoding|transfer-encoding|connection)$/i;
   function rutaApi(recurso){
     let url;try{url=new URL(recurso,location.href)}catch{return null}
@@ -54,8 +67,21 @@
         localStorage.setItem(CALENDARIO,JSON.stringify({...datos,days:[...datos.days,...antes.filter(d=>d.id>=desde&&!vienen.has(d.id))].sort((a,b)=>a.id<b.id?-1:1)}));
       }catch{}
       if(window.DAILY_CALENDAR)window.DAILY_CALENDAR.archive=datos.archive; // archive.js lo lee de ahí y la web no lo renueva.
+      if(enEspañol)alInglés(datos.days);
     }
     return datos;
+  }
+  // El calendario que viaja en la app está en español. Si en inglés se ha empezado con él, al llegar el bueno se cambian sus textos:
+  // las preguntas son las mismas, y por eso community.js no las daría por nuevas.
+  let enEspañol=false;
+  function alInglés(días){
+    enEspañol=false;const nuevos=new Map(días.map(día=>[día.id,día]));
+    for(const día of window.DAILY_CALENDAR?.days||[]){
+      const nuevo=nuevos.get(día.id);if(!nuevo)continue;
+      const {questions,...resto}=nuevo,preguntas=new Map((questions||[]).map(una=>[una.id,una]));Object.assign(día,resto);
+      for(const una of día.questions||[])if(preguntas.has(una.id))Object.assign(una,preguntas.get(una.id));
+    }
+    window.renderWeek?.();
   }
   function responder(ruta,{status,data,headers={}}){
     const cabeceras=new Headers();
@@ -73,7 +99,7 @@
       if(signal?.aborted)return no(signal.reason);
       // El complemento no sabe cancelar: se deja de esperar, que es lo que hace falta para AbortSignal.timeout().
       const cortar=()=>no(signal.reason);signal?.addEventListener('abort',cortar,{once:true});
-      const cabeceras=Object.fromEntries(new Headers(headers));cabeceras['x-faraday-app']='ios';
+      const cabeceras=Object.fromEntries(new Headers(headers));cabeceras['x-faraday-app']='ios';cabeceras['x-faraday-idioma']=idioma();
       if(body!=null)cabeceras['content-type']??='text/plain;charset=UTF-8'; // Sin tipo, el complemento tira el cuerpo.
       // 65 s: la petición más larga del juego espera 60 (comunidad.js, «proponer»). Las demás se cortan con su señal.
       P.CapacitorHttp.request({url:API+ruta,method:method.toUpperCase(),headers:cabeceras,connectTimeout:65000,readTimeout:65000,...(body==null?{}:{data:String(body)})})
@@ -106,7 +132,8 @@
   // 3 · Calendario. daily-content.js llama aquí con el que se empaquetó; vale el último recibido y se renueva al cargar.
   window.FaradayCalendario=empaquetado=>{
     let datos=null;try{datos=JSON.parse(localStorage.getItem(CALENDARIO)||'null')}catch{}
-    if(!datos?.days?.length||empaquetado&&empaquetado.date>datos.date)datos=empaquetado;
+    const vale=datos?.days?.length&&(!(empaquetado?.date>datos.date)||alEmpezar!=='es'&&datos.days.some(día=>día.id===díaDe()));
+    if(!vale){datos=empaquetado;enEspañol=alEmpezar!=='es'}
     return datos&&{...datos,date:díaDe()};
   };
   document.addEventListener('DOMContentLoaded',()=>{
@@ -135,7 +162,8 @@
   const veo=cuál=>!!document.querySelector(cuál),enPartida=()=>veo(PANTALLA)&&veo(PARTIDA);
   let pendiente='';
   function abrir(destino){
-    if(enPartida()){pendiente=destino;window.showToast?.('Enlace guardado: se abrirá cuando termines.',4000);return}
+    const t=window.I18n?.de('app-ios')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
+    if(enPartida()){pendiente=destino;window.showToast?.(t('Enlace guardado: se abrirá cuando termines.'),4000);return}
     pendiente='';document.querySelector('.capa-legal')?.close();location.replace(destino);
   }
   oír('App','appUrlOpen',({url})=>{
@@ -159,14 +187,14 @@
       const estilo=Object.assign(document.createElement('link'),{rel:'stylesheet',href:'legal/legal.css',onload:listo,onerror:listo});document.head.append(estilo)});
     let capa=document.querySelector('.capa-legal');
     if(!capa){capa=document.createElement('dialog');capa.className='capa-legal';capa.tabIndex=-1;capa.addEventListener('close',()=>capa.remove());document.body.append(capa)}
-    capa.setAttribute('aria-label',texto.title);capa.replaceChildren(...texto.body.children);
+    capa.setAttribute('aria-label',texto.title);capa.lang=texto.documentElement.lang;capa.replaceChildren(...texto.body.children);
     for(const uno of capa.querySelectorAll('a'))uno.href=new URL(uno.getAttribute('href'),new URL(página,AQUI)).href;
     if(!capa.open)capa.showModal();capa.focus();capa.scrollTop=0;
   }
   addEventListener('click',suceso=>{
     const enlace=suceso.target.closest?.('a[href]');if(!enlace||suceso.defaultPrevented||!enlace.href.startsWith(AQUI+'/'))return;
     const {pathname}=new URL(enlace.href),capa=enlace.closest('.capa-legal');
-    if(/^\/legal\/\w+\.html$/.test(pathname)){suceso.preventDefault();legal(pathname).catch(()=>{location.href=enlace.href})}
+    if(/^\/legal\/(?:en\/)?\w+\.html$/.test(pathname)){suceso.preventDefault();legal(pathname).catch(()=>{location.href=enlace.href})}
     else if(capa){suceso.preventDefault();capa.close()}
   });
 

@@ -40,7 +40,7 @@ Quien paga en la web tiene Plus también en la app, y allí lee que se gestiona 
 
 ## Textos legales antes de encender
 
-Las páginas son `dist/legal/terminos.html` y `dist/legal/privacidad.html`. Lo marcado con `data-solo-app` se lee solo en la app y lo marcado con `data-solo-web`, solo en la web. Hay que cambiar también la fecha de «Última actualización» de las dos. Son propuestas: conviene que las lea quien revise lo legal.
+Las páginas son `dist/legal/terminos.html` y `dist/legal/privacidad.html`. Lo marcado con `data-solo-app` se lee solo en la app y lo marcado con `data-solo-web`, solo en la web. Hay que cambiar también la fecha de «Última actualización» de las dos. Son propuestas: conviene que las lea quien revise lo legal. **Lo mismo, en inglés, en `dist/legal/en/`:** si una de las cuatro páginas sigue diciendo que no hay compras, la preparación se para.
 
 En la app no se nombra Stripe ni se dice cómo pagar en la web. `scripts/ios/textos.mjs` avisará de las palabras «Plus» y «suscripción» en estas páginas: hay que añadir allí las dos como excepción, igual que ya está `app-ios-plus.js`.
 
