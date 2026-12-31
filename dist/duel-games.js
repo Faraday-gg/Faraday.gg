@@ -10,31 +10,33 @@
 //   Archivo Vivo → la foto, el visor 360° y el selector de año de archivo-vivo.js (window.ArchivoVivo).
 // Lo propio del duelo (el marcador, la vida, el reloj y quién pierde vida) lo sigue poniendo duel.js.
 (()=>{
+  const t=window.I18n?.de('duel-games')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
+  const tDuelo=window.I18n?.de('duel')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v)); // El aviso que escribe duel.js.
   const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const link=url=>/^https?:\/\//.test(url||'')?esc(url):'#';
-  const number=new Intl.NumberFormat('es-ES',{maximumFractionDigits:4,useGrouping:'always'}),fmt=value=>number.format(value);
+  const number=new Intl.NumberFormat(window.I18n?.locale||'es-ES',{maximumFractionDigits:4,useGrouping:'always'}),fmt=value=>number.format(value);
   // Para el error medio de un trazo bastan tres cifras.
-  const whole=new Intl.NumberFormat('es-ES',{maximumFractionDigits:0,useGrouping:'always'}),int=value=>whole.format(value);
+  const whole=new Intl.NumberFormat(window.I18n?.locale||'es-ES',{maximumFractionDigits:0,useGrouping:'always'}),int=value=>whole.format(value);
   const icon=body=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
   // name = el nombre completo; short = el que cabe en el selector; unit = a qué se refiere el tiempo de cada ronda;
   // pitch = la frase del botón de partida rápida; how = los dos primeros pasos de «¿Cómo se juega?».
   const GAMES=[
-    {id:'estimacion',name:'Estimación',short:'Estimación',tone:'coral',unit:'por pregunta',icon:icon('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/>'),
-      pitch:'Misma pregunta para los dos. Quien más se aleja, pierde vida.',
-      how:['Los dos recibís la misma pregunta con una cifra por respuesta.','Quien más se aleja de la cifra real pierde vida.']},
-    {id:'ascension',name:'Ascensión',short:'Ascensión',tone:'mostaza',unit:'por categoría',icon:icon('<path d="m2 20 7-12 4 6 3-10 6 16z"/>'),
-      pitch:'Misma categoría para los dos. La respuesta más rara quita vida.',
-      how:['Los dos recibís la misma categoría y escribís una respuesta que encaje.','Cuanto más rara es la respuesta, más puntos y más alto vuela tu avatar. Si no está en la lista, puedes probar otra mientras quede tiempo.']},
-    {id:'traza',name:'Traza la tendencia',short:'Traza',tone:'cian',unit:'por gráfica',icon:icon('<path d="M3 20h18M4 15l4-5 4 3 3-5"/><path d="m15 8 5-4" stroke-dasharray="2 2.6"/>'),
-      pitch:'Misma gráfica para los dos. Quien peor la continúa, pierde vida.',
-      how:['Los dos veis el principio de la misma gráfica y dibujáis cómo siguió.','Quien más se separa de los datos reales pierde vida.']},
-    {id:'archivo',name:'Archivo Vivo',short:'Archivo Vivo',tone:'violeta',unit:'por foto',icon:icon('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="15.5" cy="9.5" r="1.5"/><path d="m3 17 6-6 7 8"/>'),
-      pitch:'Misma foto para los dos. Quien más se aleja del año, pierde vida.',
-      how:['Los dos veis la misma fotografía histórica, podéis entrar en ella en 360° y decís de qué año es.','Quien más se aleja del año real pierde vida.']}
+    {id:'estimacion',name:t('Estimación'),short:t('Estimación'),tone:'coral',unit:t('por pregunta'),icon:icon('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/>'),
+      pitch:t('Misma pregunta para los dos. Quien más se aleja, pierde vida.'),
+      how:[t('Los dos recibís la misma pregunta con una cifra por respuesta.'),t('Quien más se aleja de la cifra real pierde vida.')]},
+    {id:'ascension',name:t('Ascensión'),short:t('Ascensión'),tone:'mostaza',unit:t('por categoría'),icon:icon('<path d="m2 20 7-12 4 6 3-10 6 16z"/>'),
+      pitch:t('Misma categoría para los dos. La respuesta más rara quita vida.'),
+      how:[t('Los dos recibís la misma categoría y escribís una respuesta que encaje.'),t('Cuanto más rara es la respuesta, más puntos y más alto vuela tu avatar. Si no está en la lista, puedes probar otra mientras quede tiempo.')]},
+    {id:'traza',name:t('Traza la tendencia'),short:t('Traza'),tone:'cian',unit:t('por gráfica'),icon:icon('<path d="M3 20h18M4 15l4-5 4 3 3-5"/><path d="m15 8 5-4" stroke-dasharray="2 2.6"/>'),
+      pitch:t('Misma gráfica para los dos. Quien peor la continúa, pierde vida.'),
+      how:[t('Los dos veis el principio de la misma gráfica y dibujáis cómo siguió.'),t('Quien más se separa de los datos reales pierde vida.')]},
+    {id:'archivo',name:t('Archivo Vivo'),short:t('Archivo Vivo'),tone:'violeta',unit:t('por foto'),icon:icon('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="15.5" cy="9.5" r="1.5"/><path d="m3 17 6-6 7 8"/>'),
+      pitch:t('Misma foto para los dos. Quien más se aleja del año, pierde vida.'),
+      how:[t('Los dos veis la misma fotografía histórica, podéis entrar en ella en 360° y decís de qué año es.'),t('Quien más se aleja del año real pierde vida.')]}
   ];
   const get=id=>GAMES.find(game=>game.id===id)||GAMES[0],valid=id=>GAMES.some(game=>game.id===id);
   // Selector de juego del portal: cuatro botones; el elegido lleva aria-pressed.
-  const picker=selected=>`<div class="duel-games" role="group" aria-label="Juego del duelo">${GAMES.map(game=>`<button type="button" class="duel-game" data-duel-game="${game.id}" data-tone="${game.tone}" aria-pressed="${game.id===selected}" title="${esc(game.name)}"><span class="duel-game-art" aria-hidden="true">${game.icon}</span><b>${esc(game.short)}</b><span class="sr-only"> · duelo de ${esc(game.name)}</span></button>`).join('')}</div>`;
+  const picker=selected=>`<div class="duel-games" role="group" aria-label="${t('Juego del duelo')}">${GAMES.map(game=>`<button type="button" class="duel-game" data-duel-game="${game.id}" data-tone="${game.tone}" aria-pressed="${game.id===selected}" title="${esc(game.name)}"><span class="duel-game-art" aria-hidden="true">${game.icon}</span><b>${esc(game.short)}</b><span class="sr-only">${t` · duelo de ${esc(game.name)}`}</span></button>`).join('')}</div>`;
   // Puntos (0–5000) → gesto del avatar, con los mismos tramos de nombre que la estimación (celebrations.js).
   const cue=(points,answered=true)=>!answered?'ko':points>=4750?'clavada':points>=4000?'acierto':points>=2750?'cerca':points>=1500?'lejos':points>=500?'fallo':points>0?'desastre':'ko';
   const rivalSlot='<p class="duel-rival-state" id="duel-rival-state"></p>';
@@ -106,11 +108,11 @@
   function ascensionLayout(view,card){
     const n=view.round.number,max=view.maxRounds||view.rules?.maxRounds||7,done=view.phase==='reveal'?n:n-1;
     // La altura de antes de esta ronda: el vuelo (after) la sube hasta la nueva, como en la partida individual.
-    const height=heightBefore(view,n),zone=window.AscensionFlight?.zoneFor?.(height)||'Plataforma';
+    const height=heightBefore(view,n),zone=window.AscensionFlight?.zoneFor?.(height)||t('Plataforma');
     return `<div class="dg-asc">
 <div data-dg-scene></div>
-<aside class="ascension-expedition dg-asc-expedition"><div class="ascension-altitude" aria-label="Distancia recorrida"><span data-dg-zone>${esc(zone)}</span><p><b data-dg-metres>${int(height)}</b> <small>m</small></p></div></aside>
-<div class="ascension-play"><div class="ascension-roundline"><p class="ascension-mode-line"><strong>Duelo</strong><span>Pregunta ${n}/${max}</span></p><ol class="ascension-steps" aria-label="Progreso de la ascensión">${Array.from({length:max},(_,i)=>`<li class="${i<done?'done':i===n-1?'active':''}"></li>`).join('')}</ol></div>
+<aside class="ascension-expedition dg-asc-expedition"><div class="ascension-altitude" aria-label="${t('Distancia recorrida')}"><span data-dg-zone>${esc(zone)}</span><p><b data-dg-metres>${int(height)}</b> <small>m</small></p></div></aside>
+<div class="ascension-play"><div class="ascension-roundline"><p class="ascension-mode-line"><strong>${t('Duelo')}</strong><span>${t`Pregunta ${n}/${max}`}</span></p><ol class="ascension-steps" aria-label="${t('Progreso de la ascensión')}">${Array.from({length:max},(_,i)=>`<li class="${i<done?'done':i===n-1?'active':''}"></li>`).join('')}</ol></div>
 ${card}</div></div>`;
   }
 
@@ -120,7 +122,7 @@ ${card}</div></div>`;
   // La foto como en el modo: con recreación 360° es un botón para entrar en el año; si no, la foto de archivo plana.
   function archivePhoto(q,answered){
     const scene=sceneOf(q);if(scene)return Archive().photo(scene,answered);
-    return `<div class="av-photo"><img src="${esc(q.photo)}" alt="${esc(q.alt)}"></div><div class="av-photo-caption"><p>Fotografía de archivo</p></div>`;
+    return `<div class="av-photo"><img src="${esc(q.photo)}" alt="${esc(q.alt)}"></div><div class="av-photo-caption"><p>${t('Fotografía de archivo')}</p></div>`;
   }
   // El año marcado de cada ronda: sobrevive a los repintados y es el que cuenta si se acaba el tiempo.
   let year={key:'',value:''};
@@ -132,7 +134,7 @@ ${card}</div></div>`;
     leaveYear();
     root.classList.add('dg-av-immersive');
     const back=document.createElement('button');back.type='button';back.className='dg-av-back';back.dataset.dg='av-back';
-    back.textContent=root.querySelector('#duel-form')?'Volver a responder':'Volver al resultado';
+    back.textContent=root.querySelector('#duel-form')?t('Volver a responder'):t('Volver al resultado');
     // Arriba, junto a «Volver», el reloj del duelo: dentro del año también corre el tiempo.
     const bar=document.createElement('div');bar.className='dg-av-bar';
     const clock=document.createElement('span');clock.className='dg-av-clock';clock.setAttribute('aria-hidden','true');
@@ -161,23 +163,23 @@ ${card}</div></div>`;
       return `<section class="trends-card dg-trends">${trendHeading(q)}${own.board.chartMarkup(q)}<div id="duel-answer"></div></section>`;
     }
     return `<div class="av-round dg-av"><div class="av-stage">${archivePhoto(q)}</div>
-<section class="av-panel"><h3 id="duel-title" tabindex="-1">¿De qué año es esta foto?</h3><div id="duel-answer"></div>
-<p class="av-time-note">Tienes ${seconds(view)} segundos por foto. Si se acaban, cuenta el año que hayas marcado.</p>
-${q.detail?`<details class="av-clue"><summary>Pista de la foto original</summary><p>${esc(q.detail)}</p></details>`:''}</section></div>`;
+<section class="av-panel"><h3 id="duel-title" tabindex="-1">${t('¿De qué año es esta foto?')}</h3><div id="duel-answer"></div>
+<p class="av-time-note">${t`Tienes ${seconds(view)} segundos por foto. Si se acaban, cuenta el año que hayas marcado.`}</p>
+${q.detail?`<details class="av-clue"><summary>${t('Pista de la foto original')}</summary><p>${esc(q.detail)}</p></details>`:''}</section></div>`;
   }
   function form(view){
     const q=view.round.question;
-    if(view.game==='ascension')return `<form class="ascension-entry" id="duel-form"><label class="ascension-sr" for="dg-text">Tu respuesta</label>
-<input class="ascension-input" id="dg-text" data-dg-focus type="text" autocomplete="off" autocapitalize="sentences" enterkeyhint="go" spellcheck="false" maxlength="120" placeholder="Tu respuesta" aria-describedby="duel-help" required>
-<button class="game-primary" type="submit">Confirmar</button></form>
+    if(view.game==='ascension')return `<form class="ascension-entry" id="duel-form"><label class="ascension-sr" for="dg-text">${t('Tu respuesta')}</label>
+<input class="ascension-input" id="dg-text" data-dg-focus type="text" autocomplete="off" autocapitalize="sentences" enterkeyhint="go" spellcheck="false" maxlength="120" placeholder="${t('Tu respuesta')}" aria-describedby="duel-help" required>
+<button class="game-primary" type="submit">${t('Confirmar')}</button></form>
 <div class="form-error dg-asc-help" id="duel-help" role="alert"></div>
-<div class="ascension-question-footer"><button type="button" class="ascension-skip" data-dg="pass">Pasar pregunta</button><p>${fmt(q.count||0)} respuestas válidas</p></div>${rivalSlot}`;
-    if(view.game==='traza')return `<form id="duel-form" class="trends-question-controls" novalidate>${trendFor(view).board.controlsInner(q,{seconds:seconds(view),closing:'al agotarse cuenta el trazo que lleves si sigues en el duelo o si sales de la app con conexión',reveal:'<button class="game-primary" type="submit" data-trends-reveal disabled>Revelar</button><div class="form-error" id="duel-help" role="alert"></div>'})}
+<div class="ascension-question-footer"><button type="button" class="ascension-skip" data-dg="pass">${t('Pasar pregunta')}</button><p>${t`${fmt(q.count||0)} respuestas válidas`}</p></div>${rivalSlot}`;
+    if(view.game==='traza')return `<form id="duel-form" class="trends-question-controls" novalidate>${trendFor(view).board.controlsInner(q,{seconds:seconds(view),closing:t('al agotarse cuenta el trazo que lleves si sigues en el duelo o si sales de la app con conexión'),reveal:`<button class="game-primary" type="submit" data-trends-reveal disabled>${t('Revelar')}</button><div class="form-error" id="duel-help" role="alert"></div>`})}
 ${rivalSlot}</form>`;
-    return `<form id="duel-form" class="av-year-form" novalidate><label for="av-year">Año de la foto</label>
-<div class="av-year-controls"><button type="button" data-av="year-down" aria-label="Restar un año">−</button><input id="av-year" name="year" type="number" inputmode="numeric" step="1" min="${q.minYear}" max="${q.maxYear}" placeholder="${q.minYear}–${q.maxYear}" value="${esc(yearOf(view))}" aria-describedby="duel-help" required><button type="button" data-av="year-up" aria-label="Sumar un año">+</button></div>
+    return `<form id="duel-form" class="av-year-form" novalidate><label for="av-year">${t('Año de la foto')}</label>
+<div class="av-year-controls"><button type="button" data-av="year-down" aria-label="${t('Restar un año')}">−</button><input id="av-year" name="year" type="number" inputmode="numeric" step="1" min="${q.minYear}" max="${q.maxYear}" placeholder="${q.minYear}–${q.maxYear}" value="${esc(yearOf(view))}" aria-describedby="duel-help" required><button type="button" data-av="year-up" aria-label="${t('Sumar un año')}">+</button></div>
 <p class="av-year-feedback" id="duel-help" role="alert"></p>
-<button type="submit" class="av-primary">Confirmar año</button></form>${rivalSlot}`;
+<button type="submit" class="av-primary">${t('Confirmar año')}</button></form>${rivalSlot}`;
   }
   // Tras pintar la caja: engancha el trazo de la gráfica.
   function mount(view,root){
@@ -190,11 +192,11 @@ ${rivalSlot}</form>`;
   function read(view,root){
     if(view.game==='ascension'){
       if(passing){passing=false;return {guess:PASS}}
-      const text=(root.querySelector('#dg-text')?.value||'').replace(/\s+/g,' ').trim();return text?{guess:text}:{error:'Escribe una respuesta.'};
+      const text=(root.querySelector('#dg-text')?.value||'').replace(/\s+/g,' ').trim();return text?{guess:text}:{error:t('Escribe una respuesta.')};
     }
-    if(view.game==='traza'){const own=trend?.key===roundKey(view)?trend:null;return own?.board.complete()?{guess:[...own.board.draft]}:{error:'Completa el trazo hasta el final de la gráfica.'}}
+    if(view.game==='traza'){const own=trend?.key===roundKey(view)?trend:null;return own?.board.complete()?{guess:[...own.board.draft]}:{error:t('Completa el trazo hasta el final de la gráfica.')}}
     const q=view.round.question,value=root.querySelector('#av-year')?.valueAsNumber;
-    return Number.isInteger(value)&&value>=q.minYear&&value<=q.maxYear?{guess:value}:{error:`Escribe un año entre ${q.minYear} y ${q.maxYear}.`};
+    return Number.isInteger(value)&&value>=q.minYear&&value<=q.maxYear?{guess:value}:{error:t`Escribe un año entre ${q.minYear} y ${q.maxYear}.`};
   }
   // Se acaba el tiempo sin respuesta: lo mismo que en la partida individual. Traza revela el trazo que haya (completado
   // en horizontal); Archivo Vivo responde con el año marcado; Ascensión se queda sin respuesta.
@@ -226,10 +228,10 @@ ${rivalSlot}</form>`;
       const own=trend?.key===roundKey(view)?trend:null;
       if(own){own.sent=true;if(root)own.root=root;own.board.update()}
       root?.querySelector('.trends-plot')?.classList.remove('is-drawing');
-      return '<div class="duel-sent"><small>Tu trazo</small><strong class="dg-sent">Enviado</strong><span>Se compara con los datos reales al acabar la ronda</span></div>'+rivalSlot;
+      return `<div class="duel-sent"><small>${t('Tu trazo')}</small><strong class="dg-sent">${t('Enviado')}</strong><span>${t('Se compara con los datos reales al acabar la ronda')}</span></div>`+rivalSlot;
     }
-    if(view.game==='archivo')return `<div class="duel-sent"><small>Tu año</small><strong class="dg-sent">${esc(mine)}</strong></div>`+rivalSlot;
-    return `<div class="duel-sent"><small>Tu respuesta</small><strong class="dg-sent">${mine===PASS?'Pregunta pasada':esc(mine)}</strong></div>`+rivalSlot;
+    if(view.game==='archivo')return `<div class="duel-sent"><small>${t('Tu año')}</small><strong class="dg-sent">${esc(mine)}</strong></div>`+rivalSlot;
+    return `<div class="duel-sent"><small>${t('Tu respuesta')}</small><strong class="dg-sent">${mine===PASS?t('Pregunta pasada'):esc(mine)}</strong></div>`+rivalSlot;
   }
 
   // ── Resultado de la ronda ─────────────────────────────────────────────────────────────────────────────────
@@ -238,13 +240,13 @@ ${rivalSlot}</form>`;
   // individual (0–1000 en Traza y Archivo Vivo, 10–100 en Ascensión).
   function column(view,ui,seat,guess,note){
     const gone=ui.out(seat);
-    return `<div class="duel-col${ui.best(seat)?' is-best':''}${gone?' is-out':''}">${ui.figure(seat)}<span class="duel-col-name">${ui.label(seat)}</span><strong class="duel-col-guess dg-col-guess">${gone?'Fuera':guess}</strong><span class="duel-col-x">${gone?'—':note}</span><b class="duel-col-points" data-points="${view.round.points[seat]}">0</b><small>puntos de duelo</small>${ui.hit(seat)}</div>`;
+    return `<div class="duel-col${ui.best(seat)?' is-best':''}${gone?' is-out':''}">${ui.figure(seat)}<span class="duel-col-name">${ui.label(seat)}</span><strong class="duel-col-guess dg-col-guess">${gone?t('Fuera'):guess}</strong><span class="duel-col-x">${gone?'—':note}</span><b class="duel-col-points" data-points="${view.round.points[seat]}">0</b><small>${t('puntos de duelo')}</small>${ui.hit(seat)}</div>`;
   }
   const columns=(ui,inner)=>`<div class="duel-cols${ui.seats.length>2?' is-three':''}">${inner}</div>`;
-  const years=count=>count===1?'1 año':`${count} años`;
-  const answerText=guess=>guess==null?'Sin respuesta':guess===PASS?'Pregunta pasada':esc(guess);
+  const years=count=>count===1?t('1 año'):t`${count} años`;
+  const answerText=guess=>guess==null?t('Sin respuesta'):guess===PASS?t('Pregunta pasada'):esc(guess);
   const sourceLine=source=>source?`<a href="${link(source.url)}" target="_blank" rel="noopener">${esc(source.title)} ↗</a>${source.license?` · ${source.licenseUrl?`<a href="${link(source.licenseUrl)}" target="_blank" rel="noopener">${esc(source.license)}</a>`:esc(source.license)}`:''}${source.attribution?` · ${esc(source.attribution)}`:''}`:'';
-  const creditLine=reveal=>`${esc(reveal.credit)} · ${esc(reveal.rights)}. <a href="${link(reveal.source)}" target="_blank" rel="noopener">Ver ficha de archivo ↗</a>${reveal.reference?` · <a href="${link(reveal.reference)}" target="_blank" rel="noopener">Referencia de la recreación ↗</a>`:''}`;
+  const creditLine=reveal=>`${esc(reveal.credit)} · ${esc(reveal.rights)}. <a href="${link(reveal.source)}" target="_blank" rel="noopener">${t('Ver ficha de archivo ↗')}</a>${reveal.reference?` · <a href="${link(reveal.reference)}" target="_blank" rel="noopener">${t('Referencia de la recreación ↗')}</a>`:''}`;
   // Devuelve {head, extra}: lo que va antes de la frase de quién pierde vida y lo que va después.
   function reveal(view,ui){
     current=view;const round=view.round,q=round.question,info=round.reveal||{},marks=round.marks||[],you=view.you,mine=round.guesses[you];
@@ -252,14 +254,14 @@ ${rivalSlot}</form>`;
     if(view.game==='ascension'){
       const mark=marks[you],raw=mark?.raw||0,metres=metresOf(mark),bonus=mark?.tier==='million';
       remember(view,round.number,metres);
-      const answer=gone?'Estás fuera':mine==null?'Se acabó el tiempo':mine===PASS?'Pregunta pasada':esc(mine);
+      const answer=gone?t('Estás fuera'):mine==null?t('Se acabó el tiempo'):mine===PASS?t('Pregunta pasada'):esc(mine);
       const card=`<section class="ascension-card ascension-result" data-tier="${esc(mark?.tier||'miss')}">
 ${raw?`<p class="ascension-eyebrow">${esc(mark.label)}</p>`:''}<h3 id="duel-title" tabindex="-1">${answer}</h3>
-${gone?'':`<div class="ascension-outcome"><p><strong>${metres?'+':''}${int(metres)} m</strong><small>${raw?'+':''}${int(raw)} puntos</small></p>${bonus?`<p class="ascension-bonus">Incluye +${int(BONUS_METRES)} m de impulso extra</p>`:''}</div>`}
+${gone?'':`<div class="ascension-outcome"><p><strong>${metres?'+':''}${int(metres)} m</strong><small>${t`${raw?'+':''}${int(raw)} puntos`}</small></p>${bonus?`<p class="ascension-bonus">${t`Incluye +${int(BONUS_METRES)} m de impulso extra`}</p>`:''}</div>`}
 ${columns(ui,ui.seats.map(seat=>column(view,ui,seat,answerText(round.guesses[seat]),marks[seat]?esc(marks[seat].label):'—')).join(''))}
 </section>`;
-      const extra=`<div class="ascension-result-details dg-asc-details">${(info.examples||[]).length?`<details><summary>Otras respuestas <small>· ${fmt(info.count||0)} en total</small></summary><ul>${info.examples.map(one=>`<li>${esc(one.name)} · ${int(one.raw)} ${one.raw===1?'punto':'puntos'} · ${esc(one.label)}</li>`).join('')}</ul></details>`:''}
-<details><summary>Ver pregunta y fuentes</summary><p>${esc(q.title)}</p><ul>${(info.sources||[]).map(source=>`<li>${sourceLine(source)}</li>`).join('')}</ul></details></div>`;
+      const extra=`<div class="ascension-result-details dg-asc-details">${(info.examples||[]).length?`<details><summary>${t('Otras respuestas')} <small>${t`· ${fmt(info.count||0)} en total`}</small></summary><ul>${info.examples.map(one=>`<li>${esc(one.name)} · ${one.raw===1?t`${int(one.raw)} punto`:t`${int(one.raw)} puntos`} · ${esc(one.label)}</li>`).join('')}</ul></details>`:''}
+<details><summary>${t('Ver pregunta y fuentes')}</summary><p>${esc(q.title)}</p><ul>${(info.sources||[]).map(source=>`<li>${sourceLine(source)}</li>`).join('')}</ul></details></div>`;
       return {head:ascensionLayout(view,card),extra};
     }
     if(view.game==='traza'){
@@ -267,38 +269,38 @@ ${columns(ui,ui.seats.map(seat=>column(view,ui,seat,answerText(round.guesses[sea
       const result={...q,actual,guess:mine??[],blank:mine==null};
       const drawn=mine!=null&&own.sent&&board.complete()?board.trace:null;
       const peers=ui.seats.filter(seat=>seat!==you&&!ui.out(seat)&&round.guesses[seat]!=null).map(seat=>round.guesses[seat]);
-      const changeUnit=q.unit.startsWith('%')?'puntos porcentuales':q.unit;
+      const changeUnit=q.unit.startsWith('%')?t('puntos porcentuales'):q.unit;
       const shown=value=>window.TrendsBoard.fmtValue(result,value);
       const head=`<section class="trends-card dg-trends">${trendHeading(q)}${board.plot(q,result,drawn,peers)}
-<div class="trends-points">${gone?'<strong>Estás fuera</strong>':`<strong>${fmt(mark?.score||0)} ${mark?.score===1?'punto':'puntos'}</strong><span>${mine==null?'Sin trazo: se acabó el tiempo':`Error medio: ${shown(mark?.error??0)} ${esc(changeUnit)}`}</span>`}</div></section>
-${columns(ui,ui.seats.map(seat=>column(view,ui,seat,marks[seat]?`±${esc(shown(marks[seat].error))}`:'Sin trazo',marks[seat]?'de error medio':'—')).join(''))}`;
+<div class="trends-points">${gone?`<strong>${t('Estás fuera')}</strong>`:`<strong>${mark?.score===1?t`${fmt(mark.score)} punto`:t`${fmt(mark?.score||0)} puntos`}</strong><span>${mine==null?t('Sin trazo: se acabó el tiempo'):t`Error medio: ${shown(mark?.error??0)} ${esc(changeUnit)}`}</span>`}</div></section>
+${columns(ui,ui.seats.map(seat=>column(view,ui,seat,marks[seat]?`±${esc(shown(marks[seat].error))}`:t('Sin trazo'),marks[seat]?t('de error medio'):'—')).join(''))}`;
       // «Qué pasó», como en la partida individual: el contexto, los datos del tramo oculto, la fuente y la tabla.
       const {dateLabel,unitOfTime,timeLabel}=window.TrendsBoard,cut=q.start+q.cut,from=q.history.at(-1),last=actual.at(-1);
       let facts='';
       if(actual.length){
         const low=Math.min(...actual),high=Math.max(...actual);
-        const extreme=low===high?'El dato se mantuvo constante en el tramo oculto.':
-          `En el tramo oculto, el mínimo fue ${shown(low)} en ${esc(dateLabel(q,cut+actual.indexOf(low)+1))} y el máximo fue ${shown(high)} en ${esc(dateLabel(q,cut+actual.indexOf(high)+1))}.`;
-        facts=(from===last?`Acabó en el mismo nivel que en ${esc(dateLabel(q,cut))} (${shown(from)}).`:
-          `De ${shown(from)} en ${esc(dateLabel(q,cut))} a ${shown(last)} en ${esc(dateLabel(q,q.end))}, un cambio de ${shown(Math.abs(last-from))} ${esc(changeUnit)}.`)+' '+extreme;
+        const extreme=low===high?t('El dato se mantuvo constante en el tramo oculto.'):
+          t`En el tramo oculto, el mínimo fue ${shown(low)} en ${esc(dateLabel(q,cut+actual.indexOf(low)+1))} y el máximo fue ${shown(high)} en ${esc(dateLabel(q,cut+actual.indexOf(high)+1))}.`;
+        facts=(from===last?t`Acabó en el mismo nivel que en ${esc(dateLabel(q,cut))} (${shown(from)}).`:
+          t`De ${shown(from)} en ${esc(dateLabel(q,cut))} a ${shown(last)} en ${esc(dateLabel(q,q.end))}, un cambio de ${shown(Math.abs(last-from))} ${esc(changeUnit)}.`)+' '+extreme;
       }
-      const heads=ui.seats.map(seat=>`<th scope="col">${seat===you?'Tu trazo':ui.label(seat)}</th>`).join('');
+      const heads=ui.seats.map(seat=>`<th scope="col">${seat===you?t('Tu trazo'):ui.label(seat)}</th>`).join('');
       const rows=actual.map((value,i)=>`<tr><th scope="row">${esc(dateLabel(q,cut+i+1))}</th>${ui.seats.map(seat=>`<td>${round.guesses[seat]==null||ui.out(seat)?'—':shown(round.guesses[seat][i])}</td>`).join('')}<td>${shown(value)}</td></tr>`).join('');
       const story=info.context?.story;
-      const extra=`<details class="trends-source dg-trends-source"><summary>Qué pasó</summary>
-${story?`<p>${esc(story)}${info.context.url?` <a href="${link(info.context.url)}" target="_blank" rel="noopener">Ver fuente del contexto ↗</a>`:''}</p>`:''}
-${facts?`<p>${facts}</p>`:''}<p>${esc(q.detail)}</p><p class="dg-credit">Fuente: ${sourceLine(info.source)}</p>
-<details><summary>Proveedor y datos por ${unitOfTime(q)}</summary>${info.source?.provider?`<p>${esc(info.source.provider)}</p>`:''}
-<table class="trends-data"><thead><tr><th scope="col">${timeLabel(q)}</th>${heads}<th scope="col">Real</th></tr></thead><tbody>${rows}</tbody></table></details></details>`;
+      const extra=`<details class="trends-source dg-trends-source"><summary>${t('Qué pasó')}</summary>
+${story?`<p>${esc(story)}${info.context.url?` <a href="${link(info.context.url)}" target="_blank" rel="noopener">${t('Ver fuente del contexto ↗')}</a>`:''}</p>`:''}
+${facts?`<p>${facts}</p>`:''}<p>${esc(q.detail)}</p><p class="dg-credit">${t`Fuente: ${sourceLine(info.source)}`}</p>
+<details><summary>${t`Proveedor y datos por ${unitOfTime(q)}`}</summary>${info.source?.provider?`<p>${esc(info.source.provider)}</p>`:''}
+<table class="trends-data"><thead><tr><th scope="col">${timeLabel(q)}</th>${heads}<th scope="col">${t('Real')}</th></tr></thead><tbody>${rows}</tbody></table></details></details>`;
       return {head,extra};
     }
     const mark=marks[you],solo=Math.round((round.points[you]||0)*(Archive()?.MAX_POINTS||1000)/5000);
-    const said=gone?'Estás fuera.':mine==null?'Sin respuesta: se acabó el tiempo.':mark&&!mark.off?'¡Año exacto!':`Tu respuesta: ${esc(mine)} · Diferencia: ${years(mark?.off||0)}`;
+    const said=gone?t('Estás fuera.'):mine==null?t('Sin respuesta: se acabó el tiempo.'):mark&&!mark.off?t('¡Año exacto!'):t`Tu respuesta: ${esc(mine)} · Diferencia: ${years(mark?.off||0)}`;
     const head=`<div class="av-round dg-av"><div class="av-stage">${archivePhoto(q,true)}</div>
-<section class="av-panel">${gone?'':`<p class="av-score">${int(solo)} de ${int(Archive()?.MAX_POINTS||1000)} puntos</p>`}<h3 id="duel-title" tabindex="-1">${esc(info.year)}</h3>
+<section class="av-panel">${gone?'':`<p class="av-score">${t`${int(solo)} de ${int(Archive()?.MAX_POINTS||1000)} puntos`}</p>`}<h3 id="duel-title" tabindex="-1">${esc(info.year)}</h3>
 <p>${said}</p><p><strong>${esc(info.title)}</strong><br>${esc(info.place)}</p><p>${esc(info.story)}</p>
 <p class="av-credit">${creditLine(info)}</p></section></div>
-${columns(ui,ui.seats.map(seat=>column(view,ui,seat,answerText(round.guesses[seat]),marks[seat]?(marks[seat].off?`a ${years(marks[seat].off)}`:'¡Año exacto!'):'—')).join(''))}`;
+${columns(ui,ui.seats.map(seat=>column(view,ui,seat,answerText(round.guesses[seat]),marks[seat]?(marks[seat].off?t`a ${years(marks[seat].off)}`:t('¡Año exacto!')):'—')).join(''))}`;
     return {head,extra:''};
   }
 
@@ -326,7 +328,7 @@ ${columns(ui,ui.seats.map(seat=>column(view,ui,seat,answerText(round.guesses[sea
       const round=view.round,mine=round.guesses[view.you],seats=[view.you,...round.guesses.map((_,seat)=>seat).filter(seat=>seat!==view.you)];
       const peers=seats.filter(seat=>seat!==view.you&&round.guesses[seat]!=null&&!(view.size===3&&!round.alive?.includes(seat))).map(seat=>round.guesses[seat]);
       const result={...round.question,actual:round.reveal?.actual||[],guess:mine??[],blank:mine==null};
-      const name=peers.length===1?'Rival':'Rivales'; // Un apodo largo se sale de la gráfica; entero sale debajo.
+      const name=peers.length===1?t('Rival'):t('Rivales'); // Un apodo largo se sale de la gráfica; entero sale debajo.
       const community=peers.length?{traces:peers,name}:null;
       const key=`${roundKey(view)}:reveal`,first=own.revealed!==key;own.revealed=key;
       const motion=first&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -340,13 +342,13 @@ ${columns(ui,ui.seats.map(seat=>column(view,ui,seat,answerText(round.guesses[sea
   // Repaso del final del duelo: cada ronda con lo que respondió cada uno y su fuente o atribución.
   function review(view,ui){
     const rounds=(view.rounds||[]).filter(round=>round.question);if(!rounds.length)return '';
-    const rows=(round,text)=>`<dl class="duel-review-guesses">${ui.seats.map(seat=>`<div><dt>${ui.label(seat)}</dt><dd>${text(seat)}<small>${esc(fmt(round.points?.[seat]||0))} ${round.points?.[seat]===1?'punto':'puntos'}</small></dd></div>`).join('')}</dl>`;
-    return `<section class="duel-review" aria-labelledby="duel-review-title"><h3 id="duel-review-title">Repasa las rondas</h3>${rounds.map((round,index)=>{
+    const rows=(round,text)=>`<dl class="duel-review-guesses">${ui.seats.map(seat=>`<div><dt>${ui.label(seat)}</dt><dd>${text(seat)}<small>${round.points?.[seat]===1?t`${esc(fmt(round.points[seat]))} punto`:t`${esc(fmt(round.points?.[seat]||0))} puntos`}</small></dd></div>`).join('')}</dl>`;
+    return `<section class="duel-review" aria-labelledby="duel-review-title"><h3 id="duel-review-title">${t('Repasa las rondas')}</h3>${rounds.map((round,index)=>{
       const marks=round.marks||[],info=round.reveal||{},q=round.question;let title,body;
-      if(view.game==='ascension'){title=esc(q.title);body=rows(round,seat=>round.guesses?.[seat]==null||round.guesses[seat]===PASS?answerText(round.guesses?.[seat]):`${esc(round.guesses[seat])} · ${esc(marks[seat]?.label||'')}`)+`<p class="dg-credit">Fuentes: ${(info.sources||[]).map(sourceLine).join(' · ')}</p>`}
-      else if(view.game==='traza'){title=esc(q.title);body=rows(round,seat=>marks[seat]?`±${esc(window.TrendsBoard.fmtValue(q,marks[seat].error))} ${esc(q.unit)} de error medio`:'Sin trazo')+`<p class="dg-credit">Fuente: ${sourceLine(info.source)}</p>`}
-      else{title=`${esc(info.title)} · ${esc(info.year)}`;body=`<div class="dg-review-photo"><img src="${esc(q.photo)}" alt="${esc(q.alt)}" loading="lazy"><p>${esc(info.place)}. ${esc(info.story)}</p></div>`+rows(round,seat=>round.guesses?.[seat]==null?'Sin respuesta':`${esc(round.guesses[seat])}${marks[seat]?.off?` · a ${years(marks[seat].off)}`:' · exacto'}`)+`<p class="dg-credit">Foto: ${creditLine(info)}</p>`}
-      return `<details class="duel-review-item"><summary><span>R${index+1}</span>${title}</summary><div class="dg-review">${body}</div></details>`}).join('')}</section>`;
+      if(view.game==='ascension'){title=esc(q.title);body=rows(round,seat=>round.guesses?.[seat]==null||round.guesses[seat]===PASS?answerText(round.guesses?.[seat]):`${esc(round.guesses[seat])} · ${esc(marks[seat]?.label||'')}`)+`<p class="dg-credit">${t`Fuentes: ${(info.sources||[]).map(sourceLine).join(' · ')}`}</p>`}
+      else if(view.game==='traza'){title=esc(q.title);body=rows(round,seat=>marks[seat]?t`±${esc(window.TrendsBoard.fmtValue(q,marks[seat].error))} ${esc(q.unit)} de error medio`:t('Sin trazo'))+`<p class="dg-credit">${t`Fuente: ${sourceLine(info.source)}`}</p>`}
+      else{title=`${esc(info.title)} · ${esc(info.year)}`;body=`<div class="dg-review-photo"><img src="${esc(q.photo)}" alt="${esc(q.alt)}" loading="lazy"><p>${esc(info.place)}. ${esc(info.story)}</p></div>`+rows(round,seat=>round.guesses?.[seat]==null?t('Sin respuesta'):`${esc(round.guesses[seat])}${marks[seat]?.off?t` · a ${years(marks[seat].off)}`:t(' · exacto')}`)+`<p class="dg-credit">${t`Foto: ${creditLine(info)}`}</p>`}
+      return `<details class="duel-review-item"><summary><span>${t`R${index+1}`}</span>${title}</summary><div class="dg-review">${body}</div></details>`}).join('')}</section>`;
   }
 
   // Botones y teclas de las pantallas de juego. Se escuchan una vez en el documento: el contenido del duelo se repinta entero.
@@ -375,7 +377,7 @@ ${columns(ui,ui.seats.map(seat=>column(view,ui,seat,answerText(round.guesses[sea
     if(event.target?.id!=='av-year'||!inDuel(event.target))return;
     if(current?.round)year={key:roundKey(current),value:/^\d{0,4}$/.test(event.target.value)?event.target.value:''};
     clearTimeout(marking);marking=setTimeout(sendMark,700);
-    const help=inDuel(event.target).querySelector('#duel-help');if(help&&!help.textContent.startsWith('Tu respuesta no se ha enviado'))help.textContent='';
+    const help=inDuel(event.target).querySelector('#duel-help');if(help&&help.textContent!==tDuelo('Tu respuesta no se ha enviado. Vuelve a confirmarla.'))help.textContent='';
   });
   // El año o el trazo marcados se apuntan en el servidor (al dejar de escribir o levantar el dedo, y al pasar a segundo
   // plano): si el plazo vence con la app parada, cuenta eso, como dice la pantalla. Sin red no llega.

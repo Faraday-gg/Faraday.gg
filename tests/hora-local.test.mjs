@@ -35,7 +35,7 @@ const HORAS=corta(read('community.js'),'const diaDeMadrid','// quiet = la app');
   }
 
   // 2 · La votación de la comunidad se cierra al acabar el sábado en Madrid: se dice con el día y la hora de aquí.
-  const código=read('comunidad.js');Object.assign(context,{daysBetween:(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/86400000)});
+  const código=read('comunidad.js');Object.assign(context,{t:tCommunity,daysBetween:(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/86400000)});
   vm.runInContext(corta(código,'  function countdown(r)','  function card('),context);
   const cierra=(zona,ahora)=>{process.env.TZ=zona;clock=Date.parse(ahora);return context.countdown({today:new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date(ahora)),closes:'2027-01-16'}).replace(/<\/?b>/g,'')};
   assert.equal(cierra('Europe/Madrid','2027-01-15T10:00:00Z'),'Se cierra mañana a medianoche');
