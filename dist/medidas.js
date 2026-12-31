@@ -33,21 +33,21 @@
     onza:['peso','imperial',.028349523125,'onzas','onzas','onza|oz'],
     libra:['peso','imperial',.45359237,'libras','libras','libra|lb|lbs'],
     tcorta:['peso','imperial',907.18474,'toneladas EE. UU.','toneladas de EE. UU.','toneladas cortas'],
-    ml:['volumen','metrico',.001,'ml','mililitros','mililitro'],
+    ml:['volumen','metrico',.001,'ml','mililitros','mililitro|cm³|cm3|centímetro cúbico|centímetros cúbicos'],
     l:['volumen','metrico',1,'litros','litros','l|litro'],
-    m3:['volumen','metrico',1000,'m³','metros cúbicos','m3|metro cúbico'],
+    m3:['volumen','metrico',1000,'m³','metros cúbicos','m3|metro cúbico|m cúbicos'],
     onzal:['volumen','imperial',.0295735295625,'onzas líquidas','onzas líquidas de EE. UU.','onzas líquidas|fl oz'],
     galon:['volumen','imperial',3.785411784,'galones','galones de EE. UU.','galón|gal'],
     mps:['velocidad','metrico',3.6,'m/s','metros por segundo',''],
     kmh:['velocidad','metrico',1,'km/h','kilómetros por hora','kph|km por hora'],
     kms:['velocidad','metrico',3600,'km/s','kilómetros por segundo','km por segundo'],
     mph:['velocidad','imperial',1.609344,'mph','millas por hora','mi/h|millas/h'],
-    cm2:['superficie','metrico',.0001,'cm²','centímetros cuadrados','cm2'],
-    m2:['superficie','metrico',1,'m²','metros cuadrados','m2|metro cuadrado'],
+    cm2:['superficie','metrico',.0001,'cm²','centímetros cuadrados','cm2|centímetro cuadrado|cm cuadrados'],
+    m2:['superficie','metrico',1,'m²','metros cuadrados','m2|metro cuadrado|m cuadrados'],
     ha:['superficie','metrico',10000,'hectáreas','hectáreas','ha|hectárea'],
-    km2:['superficie','metrico',1000000,'km²','kilómetros cuadrados','km2|kilómetro cuadrado'],
+    km2:['superficie','metrico',1000000,'km²','kilómetros cuadrados','km2|kilómetro cuadrado|km cuadrados'],
     pulgada2:['superficie','imperial',.00064516,'pulgadas²','pulgadas cuadradas','pulgadas2'],
-    pie2:['superficie','imperial',.09290304,'pies²','pies cuadrados','pies2|ft²|ft2'],
+    pie2:['superficie','imperial',.09290304,'pies²','pies cuadrados','pies2|ft²|ft2|pie cuadrado'],
     acre:['superficie','imperial',4046.8564224,'acres','acres','acre'],
     milla2:['superficie','imperial',2589988.110336,'millas²','millas cuadradas','millas2|mi²|mi2'],
     ns:['tiempo',null,1e-9,'nanosegundos','nanosegundos','ns|nanosegundo'],
@@ -168,6 +168,11 @@
     'jornada-2027-03-06-2'     // La Revolución Francesa cambió la hora
   ]);
 
+  // Unidades de la comunidad que no admiten otra escala encima (ya son billones o mil millones, o solo una escala) y
+  // superficies o volúmenes, que si no están en la tabla tampoco son cosas que se cuentan: quedan fijas.
+  const SIN_ESCALA=/^(miles de )?(billón|billones|trillón|trillones|mil millones)( |$)|^(mil|miles|millón|millones|miles de millones)$/;
+  const CUADRADAS=/[²³]|(^|\s)(cuadrad|cúbic)[oa]s?(\s|$)|(^|\s)(mm|cm|dm|m|km)[23](\s|$)/;
+
   const ALIAS=new Map();
   for(const [id,[,,,nombre,largo,otros]] of Object.entries(MEDIDAS))
     for(const texto of [nombre,largo,...otros.split('|')])if(texto&&!ALIAS.has(limpia(texto)))ALIAS.set(limpia(texto),id);
@@ -193,6 +198,7 @@
     const crudo=String(texto??'').normalize('NFC').trim().replace(/\s+/g,' '),clave=limpia(crudo);
     if(!clave||FIJAS.has(clave))return {...fija(crudo),conocida:!!clave};
     if(ALIAS.has(clave)&&OFRECE[ALIAS.get(clave)]){const id=ALIAS.get(clave);return {...conMedidas(OFRECE[id].split(' '),id,PAREJA[id]),conocida:true}}
+    if(SIN_ESCALA.test(clave))return {...fija(crudo),conocida:false};
     // Lo puesto a propósito como cosa o dinero manda sobre lo que parezca por cómo está escrito («viajes a la Luna»).
     const puesta=CUENTAS.has(clave)||DOCENAS.has(clave)||DINERO.has(clave),conocida=puesta||RITMOS.has(clave);
     // «galletas/s», «pisos por minuto», «metros al día»
@@ -204,16 +210,17 @@
     // Proporciones: «%», «veces…», «de cada…» y cualquier otro «por habitante», «/km²»…
     if(!puesta&&(/%|(^|\s)veces(\s|$)|(^|\s)de cada\s/.test(clave)||partes))return {...fija(crudo),conocida};
     // «millones de dólares», «miles de millones de km»
-    const grande=/^(miles de millones|miles|millones) de (.+)$/i.exec(crudo);
+    const grande=/^(miles de millones|miles|millones) de (.+)$/i.exec(crudo),cosa=grande?limpia(grande[2]):clave;
+    if(CUADRADAS.test(cosa)&&!ALIAS.has(cosa.split(' de ')[0]))return {...fija(crudo),conocida};
     if(grande){
-      const escala=ESCALAS.find(e=>e[2]===grande[1].toLowerCase())[0],cosa=limpia(grande[2]),id=ALIAS.get(cosa);
+      const escala=ESCALAS.find(e=>e[2]===grande[1].toLowerCase())[0],id=ALIAS.get(cosa);
       if(!id||!OFRECE[id]||MEDIDAS[id][0]==='temperatura')return {...contar(grande[2],DINERO.has(cosa)?'dinero':'cuenta',escala),conocida:conocida||DINERO.has(cosa)};
       const propia=`${escala}:${id}`,par=PAREJA[id],ids=OFRECE[propia]?.split(' ')||[id,propia,...(par?[par,`${escala}:${par}`]:[])];
       return {...conMedidas(ids,propia,par&&`${escala}:${par}`),conocida:true};
     }
     if(DINERO.has(clave))return {...contar(crudo,'dinero'),conocida};
-    // «litros de agua»: una medida con apellido, si no está ya entre las cosas que se cuentan.
-    const primera=!conocida&&/^(\S+) de /.exec(clave),id=primera&&ALIAS.get(primera[1]);
+    // «litros de agua», «metros cúbicos de agua»: una medida con apellido, si no está ya entre las cosas que se cuentan.
+    const primera=!conocida&&/^(.+?) de /.exec(clave),id=primera&&ALIAS.get(primera[1]);
     if(id&&OFRECE[id])return {...conMedidas(OFRECE[id].split(' '),id,PAREJA[id]),conocida:false};
     return {...contar(crudo,'cuenta','unidad',DOCENAS.has(clave)),conocida};
   }

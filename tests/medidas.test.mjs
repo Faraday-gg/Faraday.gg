@@ -158,6 +158,17 @@ for(const [unidad,familia] of [['ascensores','cuenta'],['tazas de té','cuenta']
   ['constructor','cuenta'],['','fija'],[null,'fija'],[undefined,'fija'],[7,'cuenta']])assert.equal(M.describir(unidad).familia,familia,String(unidad));
 assert.equal(M.describir('ascensores').conocida,false);
 
+// Unidades raras de la comunidad: ya son billones, mil millones o solo una escala, o son superficies y volúmenes sin tabla.
+for(const unidad of ['billones de dólares','billón de litros','miles de billones de euros','mil millones de euros','millones','miles','miles de millones','billones',
+  'pies cúbicos','millones de pies cúbicos','yardas cuadradas','mm²','dm³','km3','euros por metro cuadrado','kilómetros cúbicos'])
+  assert.equal(M.describir(unidad).familia,'fija',unidad);
+for(const [unidad,familia,original] of [['cm³','volumen','ml'],['centímetros cúbicos','volumen','ml'],['m³','volumen','m3'],['metros cúbicos de agua','volumen','m3'],
+  ['km cuadrados','superficie','km2'],['metros cuadrados','superficie','m2'],['millas cuadradas','superficie','milla2'],['pies cuadrados de moqueta','superficie','pie2'],
+  ['millones de km cuadrados','superficie','millones:km2'],['millones de metros cúbicos','volumen','millones:m3'],['m³/s','ritmo','s']]){
+  const d=M.describir(unidad);assert.equal(d.familia,familia,unidad);assert.equal(d.opciones.find(o=>o.original).id,original,unidad);
+}
+assert.equal(M.describir('miles de millones de dólares').familia,'dinero','las escalas del dinero siguen igual');
+
 // Las opciones no pueden depender de la respuesta: ninguna función que las da la recibe.
 assert(!/answer/.test(codigo.replace(/^\s*\/\/.*$/gm,'')),'dist/medidas.js no mira la respuesta');
 console.log(`Medidas: ${preguntas.length} preguntas, ${new Set(preguntas.map(q=>q.unit)).size} unidades clasificadas y conversiones exactas.`);
