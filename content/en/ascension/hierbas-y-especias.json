@@ -1,0 +1,258 @@
+{
+  "es": "Abre el especiero: ¿qué hierba o especia sacarías?",
+  "title": "Open the spice rack: which herb or spice would you take out?",
+  "description": "Find a single aromatic seasoning, like the ones you cook with. Regional names count. Salt and blends, like curry powder, don't.",
+  "answers": {
+    "Ajo en polvo": {
+      "name": "Garlic powder",
+      "aliases": [
+        "garlic"
+      ]
+    },
+    "Albahaca": "Basil",
+    "Canela": {
+      "name": "Cinnamon",
+      "aliases": [
+        "cassia",
+        "cinnamon stick"
+      ]
+    },
+    "Clavo de olor": {
+      "name": "Cloves",
+      "aliases": [
+        "clove"
+      ]
+    },
+    "Comino": "Cumin",
+    "Orégano": "Oregano",
+    "Perejil": "Parsley",
+    "Pimentón": {
+      "name": "Paprika",
+      "aliases": [
+        "smoked paprika"
+      ]
+    },
+    "Pimienta negra": {
+      "name": "Black pepper",
+      "aliases": [
+        "pepper",
+        "peppercorn"
+      ]
+    },
+    "Romero": "Rosemary",
+    "Azafrán": "Saffron",
+    "Cayena": {
+      "name": "Cayenne pepper",
+      "aliases": [
+        "cayenne"
+      ]
+    },
+    "Cilantro": {
+      "name": "Cilantro",
+      "aliases": [
+        "coriander",
+        "coriander seed"
+      ]
+    },
+    "Cúrcuma": "Turmeric",
+    "Jengibre": "Ginger",
+    "Laurel": {
+      "name": "Bay leaf",
+      "aliases": [
+        "bay laurel",
+        "bay"
+      ]
+    },
+    "Menta": {
+      "name": "Mint",
+      "aliases": [
+        "spearmint",
+        "peppermint"
+      ]
+    },
+    "Mostaza": {
+      "name": "Mustard",
+      "aliases": [
+        "mustard seed"
+      ]
+    },
+    "Nuez moscada": "Nutmeg",
+    "Pimienta blanca": "White pepper",
+    "Tomillo": "Thyme",
+    "Vainilla": {
+      "name": "Vanilla",
+      "aliases": [
+        "vanilla bean"
+      ]
+    },
+    "Ajedrea": {
+      "name": "Savory",
+      "aliases": [
+        "summer savory",
+        "winter savory"
+      ]
+    },
+    "Anís": {
+      "name": "Anise",
+      "aliases": [
+        "aniseed"
+      ]
+    },
+    "Anís estrellado": "Star anise",
+    "Cardamomo": "Cardamom",
+    "Cebolla en polvo": {
+      "name": "Onion powder",
+      "aliases": [
+        "onion",
+        "dried onion"
+      ]
+    },
+    "Cebollino": "Chives",
+    "Eneldo": {
+      "name": "Dill",
+      "aliases": [
+        "dill weed"
+      ]
+    },
+    "Estragón": "Tarragon",
+    "Hinojo": {
+      "name": "Fennel",
+      "aliases": [
+        "fennel seed"
+      ]
+    },
+    "Mejorana": "Marjoram",
+    "Pimienta de Jamaica": {
+      "name": "Allspice",
+      "aliases": [
+        "Jamaica pepper",
+        "pimento"
+      ]
+    },
+    "Salvia": "Sage",
+    "Semilla de apio": {
+      "name": "Celery seed",
+      "aliases": [
+        "celery"
+      ]
+    },
+    "Achiote": {
+      "name": "Annatto",
+      "aliases": [
+        "achiote"
+      ]
+    },
+    "Alcaravea": {
+      "name": "Caraway",
+      "aliases": [
+        "caraway seed"
+      ]
+    },
+    "Macis": "Mace",
+    "Perifollo": "Chervil",
+    "Semillas de amapola": {
+      "name": "Poppy seeds",
+      "aliases": [
+        "poppy seed"
+      ]
+    },
+    "Sumac": "Sumac",
+    "Asafétida": {
+      "name": "Asafoetida",
+      "aliases": [
+        "hing",
+        "asafetida"
+      ]
+    },
+    "Guindilla": {
+      "name": "Chili pepper",
+      "aliases": [
+        "chili",
+        "chili powder",
+        "chili flakes",
+        "red pepper flakes",
+        "crushed red pepper",
+        "chile pepper",
+        "hot pepper"
+      ]
+    },
+    "Sésamo": {
+      "name": "Sesame",
+      "aliases": [
+        "sesame seed"
+      ]
+    },
+    "Fenogreco": "Fenugreek",
+    "Rábano picante": "Horseradish",
+    "Enebro": {
+      "name": "Juniper",
+      "aliases": [
+        "juniper berry"
+      ]
+    },
+    "Pimienta rosa": {
+      "name": "Pink peppercorn",
+      "aliases": [
+        "pink pepper"
+      ]
+    },
+    "Lavanda": "Lavender",
+    "Alcaparra": {
+      "name": "Capers",
+      "aliases": [
+        "caper"
+      ]
+    },
+    "Neguilla": {
+      "name": "Nigella",
+      "aliases": [
+        "nigella seed",
+        "black cumin",
+        "kalonji",
+        "black seed"
+      ]
+    },
+    "Galanga": "Galangal",
+    "Poleo": "Pennyroyal",
+    "Artemisa": "Mugwort",
+    "Cálamo": {
+      "name": "Calamus",
+      "aliases": [
+        "sweet flag"
+      ]
+    },
+    "Melisa": "Lemon balm",
+    "Hisopo": "Hyssop",
+    "Hierba limón": "Lemongrass",
+    "Epazote": "Epazote",
+    "Pimienta de Sichuan": {
+      "name": "Sichuan pepper",
+      "aliases": [
+        "Szechuan pepper",
+        "Sichuan peppercorn",
+        "Szechuan peppercorn"
+      ]
+    },
+    "Regaliz": {
+      "name": "Licorice",
+      "aliases": [
+        "liquorice",
+        "licorice root"
+      ]
+    },
+    "Wasabi": "Wasabi",
+    "Hierbaluisa": {
+      "name": "Lemon verbena",
+      "aliases": [
+        "verbena"
+      ]
+    },
+    "Tamarindo": "Tamarind"
+  },
+  "excludedGuesses": [
+    "Bell pepper",
+    "Curry",
+    "Curry powder",
+    "Salt"
+  ]
+}

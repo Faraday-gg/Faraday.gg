@@ -1,0 +1,651 @@
+{
+  "es": "Nombra un alimento o bebida con emoji oficial",
+  "title": "Name a food or drink that has an official emoji",
+  "description": "Any food, dish or drink with an emoji counts. So does seafood, but not other animals.",
+  "answers": {
+    "café": {
+      "name": "coffee",
+      "aliases": [
+        "hot beverage",
+        "cup of coffee"
+      ]
+    },
+    "cerveza": {
+      "name": "beer",
+      "aliases": [
+        "beer mug"
+      ]
+    },
+    "chocolate": {
+      "name": "chocolate",
+      "aliases": [
+        "chocolate bar"
+      ]
+    },
+    "hamburguesa": {
+      "name": "hamburger",
+      "aliases": [
+        "burger",
+        "cheeseburger"
+      ]
+    },
+    "helado": {
+      "name": "ice cream",
+      "aliases": [
+        "ice cream cone",
+        "soft serve",
+        "gelato"
+      ]
+    },
+    "huevo": "egg",
+    "leche": {
+      "name": "milk",
+      "aliases": [
+        "glass of milk"
+      ]
+    },
+    "manzana": {
+      "name": "apple",
+      "aliases": [
+        "red apple",
+        "green apple"
+      ]
+    },
+    "pan de molde": {
+      "name": "bread",
+      "aliases": [
+        "toast",
+        "loaf of bread",
+        "sliced bread"
+      ]
+    },
+    "pizza": {
+      "name": "pizza",
+      "aliases": [
+        "slice of pizza"
+      ]
+    },
+    "plátano": "banana",
+    "vino": {
+      "name": "wine",
+      "aliases": [
+        "red wine",
+        "glass of wine"
+      ]
+    },
+    "aguacate": "avocado",
+    "ajo": "garlic",
+    "arroz cocido": {
+      "name": "rice",
+      "aliases": [
+        "cooked rice",
+        "white rice",
+        "steamed rice"
+      ]
+    },
+    "brócoli": "broccoli",
+    "burrito": "burrito",
+    "caramelo": {
+      "name": "candy",
+      "aliases": [
+        "sweet",
+        "hard candy"
+      ]
+    },
+    "carne": {
+      "name": "steak",
+      "aliases": [
+        "meat",
+        "cut of meat",
+        "beef"
+      ]
+    },
+    "cebolla": "onion",
+    "ensalada": {
+      "name": "salad",
+      "aliases": [
+        "green salad"
+      ]
+    },
+    "galleta": {
+      "name": "cookie",
+      "aliases": [
+        "biscuit",
+        "chocolate chip cookie"
+      ]
+    },
+    "limón": "lemon",
+    "mango": "mango",
+    "mate": {
+      "name": "mate",
+      "aliases": [
+        "yerba mate"
+      ]
+    },
+    "melón": {
+      "name": "melon",
+      "aliases": [
+        "cantaloupe",
+        "honeydew"
+      ]
+    },
+    "miel": {
+      "name": "honey",
+      "aliases": [
+        "honey pot"
+      ]
+    },
+    "paella": {
+      "name": "paella",
+      "aliases": [
+        "shallow pan of food"
+      ]
+    },
+    "palomitas": "popcorn",
+    "patata": {
+      "name": "potato",
+      "aliases": [
+        "spud"
+      ]
+    },
+    "pepino": "cucumber",
+    "pera": "pear",
+    "piña": "pineapple",
+    "pollo": {
+      "name": "chicken",
+      "aliases": [
+        "chicken leg",
+        "drumstick",
+        "poultry leg",
+        "fried chicken"
+      ]
+    },
+    "queso": {
+      "name": "cheese",
+      "aliases": [
+        "cheese wedge"
+      ]
+    },
+    "sandía": "watermelon",
+    "sushi": "sushi",
+    "taco": "taco",
+    "tarta": {
+      "name": "cake",
+      "aliases": [
+        "birthday cake",
+        "shortcake",
+        "slice of cake",
+        "strawberry shortcake"
+      ]
+    },
+    "té": {
+      "name": "tea",
+      "aliases": [
+        "green tea",
+        "cup of tea"
+      ]
+    },
+    "tomate": "tomato",
+    "zanahoria": "carrot",
+    "aceituna": "olive",
+    "alubias": {
+      "name": "beans",
+      "aliases": [
+        "kidney bean"
+      ]
+    },
+    "arándanos": {
+      "name": "blueberries",
+      "aliases": [
+        "blueberry"
+      ]
+    },
+    "arroz con curry": {
+      "name": "curry rice",
+      "aliases": [
+        "curry",
+        "curry and rice"
+      ]
+    },
+    "bagel": "bagel",
+    "baguete": {
+      "name": "baguette",
+      "aliases": [
+        "French bread"
+      ]
+    },
+    "batata": {
+      "name": "sweet potato",
+      "aliases": [
+        "roasted sweet potato",
+        "yam"
+      ]
+    },
+    "bebida tropical": {
+      "name": "tropical drink",
+      "aliases": [
+        "tropical cocktail",
+        "piña colada"
+      ]
+    },
+    "beicon": "bacon",
+    "berenjena": {
+      "name": "eggplant",
+      "aliases": [
+        "aubergine"
+      ]
+    },
+    "bola de arroz": {
+      "name": "rice ball",
+      "aliases": [
+        "onigiri"
+      ]
+    },
+    "botella descorchada": {
+      "name": "champagne",
+      "aliases": [
+        "bottle with popping cork",
+        "sparkling wine",
+        "bottle of champagne"
+      ]
+    },
+    "bretzel": "pretzel",
+    "brocheta": {
+      "name": "oden",
+      "aliases": [
+        "skewer"
+      ]
+    },
+    "cacahuetes": {
+      "name": "peanuts",
+      "aliases": [
+        "peanut"
+      ]
+    },
+    "caja de bento": {
+      "name": "bento box",
+      "aliases": [
+        "bento"
+      ]
+    },
+    "caja para llevar": {
+      "name": "takeout box",
+      "aliases": [
+        "takeout",
+        "Chinese takeout",
+        "takeaway",
+        "takeaway box"
+      ]
+    },
+    "carne con hueso": {
+      "name": "meat on the bone",
+      "aliases": [
+        "meat on bone"
+      ]
+    },
+    "castaña": "chestnut",
+    "cereales": {
+      "name": "cereal",
+      "aliases": [
+        "bowl with spoon"
+      ]
+    },
+    "cerezas": {
+      "name": "cherries",
+      "aliases": [
+        "cherry"
+      ]
+    },
+    "chile picante": {
+      "name": "chili pepper",
+      "aliases": [
+        "hot pepper",
+        "chili",
+        "red chili",
+        "jalapeño"
+      ]
+    },
+    "coco": "coconut",
+    "comida enlatada": {
+      "name": "canned food",
+      "aliases": [
+        "tinned food",
+        "tin can"
+      ]
+    },
+    "copa de cóctel": {
+      "name": "cocktail",
+      "aliases": [
+        "cocktail glass",
+        "martini"
+      ]
+    },
+    "cruasán": "croissant",
+    "cubito de hielo": {
+      "name": "ice cube",
+      "aliases": [
+        "ice"
+      ]
+    },
+    "dónut": {
+      "name": "doughnut",
+      "aliases": [
+        "donut"
+      ]
+    },
+    "dumpling": {
+      "name": "dumpling",
+      "aliases": [
+        "potsticker",
+        "gyoza",
+        "empanada"
+      ]
+    },
+    "espaguetis": {
+      "name": "spaghetti",
+      "aliases": [
+        "pasta"
+      ]
+    },
+    "falafel": "falafel",
+    "flan": {
+      "name": "custard",
+      "aliases": [
+        "pudding",
+        "flan"
+      ]
+    },
+    "fondue": "fondue",
+    "fresa": "strawberry",
+    "galleta de arroz": {
+      "name": "rice cracker",
+      "aliases": [
+        "senbei"
+      ]
+    },
+    "gamba frita": {
+      "name": "fried shrimp",
+      "aliases": [
+        "shrimp tempura",
+        "tempura",
+        "fried prawn"
+      ]
+    },
+    "gofre": "waffle",
+    "granizado hawaiano": {
+      "name": "shaved ice",
+      "aliases": [
+        "snow cone",
+        "kakigori"
+      ]
+    },
+    "huevo frito": {
+      "name": "fried egg",
+      "aliases": [
+        "sunny-side up egg"
+      ]
+    },
+    "jengibre": {
+      "name": "ginger",
+      "aliases": [
+        "ginger root"
+      ]
+    },
+    "kiwi": {
+      "name": "kiwi",
+      "aliases": [
+        "kiwi fruit",
+        "kiwifruit"
+      ]
+    },
+    "magdalena": {
+      "name": "cupcake",
+      "aliases": [
+        "muffin",
+        "fairy cake"
+      ]
+    },
+    "maíz": {
+      "name": "corn",
+      "aliases": [
+        "ear of corn",
+        "sweet corn",
+        "corn on the cob",
+        "maize"
+      ]
+    },
+    "mandarina": {
+      "name": "orange",
+      "aliases": [
+        "tangerine",
+        "mandarin",
+        "mandarin orange",
+        "clementine"
+      ]
+    },
+    "mantequilla": "butter",
+    "melocotón": "peach",
+    "olla de comida": {
+      "name": "stew",
+      "aliases": [
+        "pot of food",
+        "soup",
+        "casserole",
+        "hot pot"
+      ]
+    },
+    "pan relleno": {
+      "name": "stuffed flatbread",
+      "aliases": [
+        "pita",
+        "gyro",
+        "kebab",
+        "pita bread"
+      ]
+    },
+    "pan sin levadura": {
+      "name": "flatbread",
+      "aliases": [
+        "naan",
+        "arepa"
+      ]
+    },
+    "pastel": {
+      "name": "pie",
+      "aliases": [
+        "apple pie",
+        "pumpkin pie"
+      ]
+    },
+    "pastel de luna": {
+      "name": "moon cake",
+      "aliases": [
+        "mooncake"
+      ]
+    },
+    "patatas fritas": {
+      "name": "French fries",
+      "aliases": [
+        "fries",
+        "chips"
+      ]
+    },
+    "perrito caliente": {
+      "name": "hot dog",
+      "aliases": [
+        "sausage",
+        "frankfurter"
+      ]
+    },
+    "pimiento": {
+      "name": "bell pepper",
+      "aliases": [
+        "pepper",
+        "green pepper",
+        "capsicum",
+        "sweet pepper"
+      ]
+    },
+    "piruleta": {
+      "name": "lollipop",
+      "aliases": [
+        "sucker"
+      ]
+    },
+    "sake": "sake",
+    "sal": {
+      "name": "salt",
+      "aliases": [
+        "salt shaker"
+      ]
+    },
+    "sándwich": "sandwich",
+    "tamal": "tamale",
+    "tazón de fideos": {
+      "name": "ramen",
+      "aliases": [
+        "noodles",
+        "steaming bowl",
+        "noodle soup",
+        "bowl of noodles"
+      ]
+    },
+    "té de burbujas": {
+      "name": "bubble tea",
+      "aliases": [
+        "boba",
+        "boba tea"
+      ]
+    },
+    "tetrabrik": {
+      "name": "juice box",
+      "aliases": [
+        "juice",
+        "beverage box",
+        "carton of juice"
+      ]
+    },
+    "tortitas": {
+      "name": "pancakes",
+      "aliases": [
+        "pancake",
+        "flapjack"
+      ]
+    },
+    "uvas": {
+      "name": "grapes",
+      "aliases": [
+        "grape"
+      ]
+    },
+    "vaina": {
+      "name": "pea pod",
+      "aliases": [
+        "pea",
+        "edamame"
+      ]
+    },
+    "vaso con pajita": {
+      "name": "soda",
+      "aliases": [
+        "cup with straw",
+        "soft drink",
+        "pop",
+        "fizzy drink"
+      ]
+    },
+    "vaso de whisky": {
+      "name": "whiskey",
+      "aliases": [
+        "tumbler glass",
+        "scotch",
+        "bourbon"
+      ]
+    },
+    "galleta de la fortuna": "fortune cookie",
+    "pastel de pescado japonés": {
+      "name": "fish cake",
+      "aliases": [
+        "narutomaki",
+        "fish cake with swirl",
+        "kamaboko"
+      ]
+    },
+    "verdura de hoja verde": {
+      "name": "leafy green",
+      "aliases": [
+        "lettuce",
+        "kale",
+        "cabbage",
+        "bok choy",
+        "spinach"
+      ]
+    },
+    "dango": "dango",
+    "tubérculo comestible": {
+      "name": "root vegetable",
+      "aliases": [
+        "beet",
+        "turnip",
+        "radish",
+        "parsnip",
+        "beetroot"
+      ]
+    },
+    "lima": "lime",
+    "champiñón": {
+      "name": "mushroom",
+      "aliases": [
+        "brown mushroom",
+        "button mushroom"
+      ]
+    },
+    "copas brindando": {
+      "name": "clinking glasses",
+      "aliases": [
+        "champagne glasses",
+        "champagne flute"
+      ]
+    },
+    "cangrejo": "crab",
+    "bogavante": "lobster",
+    "gamba": {
+      "name": "shrimp",
+      "aliases": [
+        "prawn"
+      ]
+    },
+    "calamar": {
+      "name": "squid",
+      "aliases": [
+        "calamari"
+      ]
+    },
+    "ostra": "oyster",
+    "pepinillo": {
+      "name": "pickle",
+      "aliases": [
+        "gherkin",
+        "dill pickle"
+      ]
+    },
+    "agua potable": {
+      "name": "water",
+      "aliases": [
+        "drinking water",
+        "tap water"
+      ]
+    },
+    "calabaza": {
+      "name": "pumpkin",
+      "aliases": [
+        "jack-o'-lantern",
+        "squash"
+      ]
+    }
+  },
+  "excludedGuesses": [
+    "chewing gum",
+    "bubble gum"
+  ]
+}

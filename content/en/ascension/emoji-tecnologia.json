@@ -1,0 +1,237 @@
+{
+  "es": "Nombra un aparato u objeto de tecnología con emoji oficial",
+  "title": "Name a gadget or tech item that has an official emoji",
+  "description": "Any gadget or piece of technology with an emoji counts.",
+  "answers": {
+    "cámara de fotos": {
+      "name": "camera",
+      "aliases": [
+        "camera with flash"
+      ]
+    },
+    "ordenador portátil": {
+      "name": "laptop",
+      "aliases": [
+        "notebook computer"
+      ]
+    },
+    "teléfono móvil": {
+      "name": "cell phone",
+      "aliases": [
+        "mobile phone",
+        "smartphone",
+        "cellphone",
+        "mobile",
+        "iPhone"
+      ]
+    },
+    "televisión": {
+      "name": "television",
+      "aliases": [
+        "TV",
+        "telly"
+      ]
+    },
+    "bombilla": {
+      "name": "light bulb",
+      "aliases": [
+        "bulb"
+      ]
+    },
+    "impresora": "printer",
+    "linterna": {
+      "name": "flashlight",
+      "aliases": [
+        "torch"
+      ]
+    },
+    "ordenador de sobremesa": {
+      "name": "desktop computer",
+      "aliases": [
+        "computer",
+        "desktop",
+        "monitor",
+        "screen"
+      ]
+    },
+    "pila": {
+      "name": "battery",
+      "aliases": [
+        "low battery"
+      ]
+    },
+    "ratón de ordenador": {
+      "name": "computer mouse",
+      "aliases": [
+        "mouse"
+      ]
+    },
+    "teclado": "keyboard",
+    "ábaco": "abacus",
+    "busca": {
+      "name": "pager",
+      "aliases": [
+        "beeper"
+      ]
+    },
+    "cámara de cine": {
+      "name": "movie camera",
+      "aliases": [
+        "film camera"
+      ]
+    },
+    "cinta de vídeo": {
+      "name": "videocassette",
+      "aliases": [
+        "videotape",
+        "VHS tape",
+        "VHS"
+      ]
+    },
+    "disco DVD": "DVD",
+    "disco óptico": {
+      "name": "optical disk",
+      "aliases": [
+        "CD",
+        "compact disc",
+        "disc"
+      ]
+    },
+    "disquete": {
+      "name": "floppy disk",
+      "aliases": [
+        "floppy",
+        "diskette"
+      ]
+    },
+    "enchufe eléctrico": {
+      "name": "electric plug",
+      "aliases": [
+        "plug",
+        "cable"
+      ]
+    },
+    "máquina de fax": {
+      "name": "fax machine",
+      "aliases": [
+        "fax"
+      ]
+    },
+    "móvil con una flecha": "mobile phone with arrow",
+    "proyector de cine": {
+      "name": "film projector",
+      "aliases": [
+        "movie projector",
+        "projector"
+      ]
+    },
+    "teléfono": {
+      "name": "telephone",
+      "aliases": [
+        "phone",
+        "landline"
+      ]
+    },
+    "videocámara": {
+      "name": "video camera",
+      "aliases": [
+        "camcorder"
+      ]
+    },
+    "auricular de teléfono": {
+      "name": "telephone receiver",
+      "aliases": [
+        "handset",
+        "phone receiver"
+      ]
+    },
+    "bola de desplazamiento": "trackball",
+    "minidisc": {
+      "name": "MiniDisc",
+      "aliases": [
+        "computer disk"
+      ]
+    },
+    "radio": "radio",
+    "auriculares": {
+      "name": "headphones",
+      "aliases": [
+        "headset",
+        "earphones"
+      ]
+    },
+    "altavoz": {
+      "name": "speaker",
+      "aliases": [
+        "loudspeaker"
+      ]
+    },
+    "micrófono": {
+      "name": "microphone",
+      "aliases": [
+        "mic",
+        "studio microphone"
+      ]
+    },
+    "mando de videoconsola": {
+      "name": "video game controller",
+      "aliases": [
+        "game controller",
+        "controller",
+        "gamepad",
+        "game console",
+        "video game"
+      ]
+    },
+    "joystick": "joystick",
+    "reloj": {
+      "name": "watch",
+      "aliases": [
+        "smartwatch",
+        "wristwatch"
+      ]
+    },
+    "robot": "robot",
+    "satélite": "satellite",
+    "antena de satélite": {
+      "name": "satellite antenna",
+      "aliases": [
+        "satellite dish",
+        "antenna"
+      ]
+    },
+    "megáfono": {
+      "name": "megaphone",
+      "aliases": [
+        "bullhorn"
+      ]
+    },
+    "microscopio": "microscope",
+    "telescopio": "telescope",
+    "cronómetro": "stopwatch",
+    "despertador": "alarm clock",
+    "brazo mecánico": {
+      "name": "mechanical arm",
+      "aliases": [
+        "robotic arm",
+        "bionic arm",
+        "prosthetic arm"
+      ]
+    },
+    "control de volumen": {
+      "name": "control knobs",
+      "aliases": [
+        "level slider",
+        "mixer",
+        "knobs"
+      ]
+    },
+    "cajero automático": {
+      "name": "ATM",
+      "aliases": [
+        "cash machine",
+        "cashpoint"
+      ]
+    }
+  }
+}

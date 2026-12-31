@@ -1,0 +1,242 @@
+{
+  "es": "Nombra un instrumento que suene en una orquesta sinfónica",
+  "title": "Name an instrument heard in a symphony orchestra",
+  "description": "String, wind, percussion and keyboard instruments from the orchestra's catalog count, along with their usual variants.",
+  "answers": {
+    "Arpa": "Harp",
+    "Flauta travesera": {
+      "name": "Flute",
+      "aliases": [
+        "concert flute",
+        "transverse flute"
+      ]
+    },
+    "Piano": {
+      "name": "Piano",
+      "aliases": [
+        "grand piano"
+      ]
+    },
+    "Trompeta": "Trumpet",
+    "Violín": {
+      "name": "Violin",
+      "aliases": [
+        "fiddle"
+      ]
+    },
+    "Clarinete": "Clarinet",
+    "Contrabajo": {
+      "name": "Double bass",
+      "aliases": [
+        "bass",
+        "string bass",
+        "upright bass",
+        "contrabass"
+      ]
+    },
+    "Saxofón": {
+      "name": "Saxophone",
+      "aliases": [
+        "sax",
+        "alto saxophone",
+        "tenor saxophone",
+        "soprano saxophone",
+        "baritone saxophone",
+        "alto sax",
+        "tenor sax"
+      ]
+    },
+    "Trombón": {
+      "name": "Trombone",
+      "aliases": [
+        "tenor trombone"
+      ]
+    },
+    "Tuba": {
+      "name": "Tuba",
+      "aliases": [
+        "bass tuba",
+        "contrabass tuba"
+      ]
+    },
+    "Viola": "Viola",
+    "Violonchelo": {
+      "name": "Cello",
+      "aliases": [
+        "violoncello"
+      ]
+    },
+    "Bombo": "Bass drum",
+    "Fagot": "Bassoon",
+    "Flautín": "Piccolo",
+    "Gong": {
+      "name": "Gong",
+      "aliases": [
+        "tam-tam"
+      ]
+    },
+    "Oboe": "Oboe",
+    "Pandereta": "Tambourine",
+    "Platillos": "Cymbals",
+    "Tambor de caja": {
+      "name": "Snare drum",
+      "aliases": [
+        "side drum",
+        "snare",
+        "drum"
+      ]
+    },
+    "Timbales orquestales": {
+      "name": "Timpani",
+      "aliases": [
+        "kettledrums",
+        "kettledrum"
+      ]
+    },
+    "Triángulo": "Triangle",
+    "Trompa": {
+      "name": "French horn",
+      "aliases": [
+        "horn"
+      ]
+    },
+    "Xilófono": "Xylophone",
+    "Campanas tubulares": {
+      "name": "Tubular bells",
+      "aliases": [
+        "chimes",
+        "orchestral chimes",
+        "bells"
+      ]
+    },
+    "Carillón orquestal": {
+      "name": "Glockenspiel",
+      "aliases": [
+        "orchestra bells"
+      ]
+    },
+    "Castañuelas": "Castanets",
+    "Clarinete bajo": "Bass clarinet",
+    "Clarinete contrabajo": "Contrabass clarinet",
+    "Clarinete en mi bemol": {
+      "name": "E-flat clarinet",
+      "aliases": [
+        "piccolo clarinet"
+      ]
+    },
+    "Clave": "Harpsichord",
+    "Contrafagot": {
+      "name": "Contrabassoon",
+      "aliases": [
+        "double bassoon"
+      ]
+    },
+    "Corno inglés": {
+      "name": "English horn",
+      "aliases": [
+        "cor anglais"
+      ]
+    },
+    "Marimba": "Marimba",
+    "Órgano": {
+      "name": "Organ",
+      "aliases": [
+        "pipe organ"
+      ]
+    },
+    "Trombón bajo": "Bass trombone",
+    "Vibráfono": {
+      "name": "Vibraphone",
+      "aliases": [
+        "vibes"
+      ]
+    },
+    "Celesta": {
+      "name": "Celesta",
+      "aliases": [
+        "celeste"
+      ]
+    },
+    "Crótalos": {
+      "name": "Crotales",
+      "aliases": [
+        "antique cymbals",
+        "finger cymbals"
+      ]
+    },
+    "Tambor tenor": "Tenor drum",
+    "Flauta alto": "Alto flute",
+    "Flauta baja": "Bass flute",
+    "Fliscorno": "Flugelhorn",
+    "Corneta": "Cornet",
+    "Bombardino": {
+      "name": "Euphonium",
+      "aliases": [
+        "baritone horn"
+      ]
+    },
+    "Oboe de amor": "Oboe d'amore",
+    "Heckelfón": "Heckelphone",
+    "Tuba wagneriana": "Wagner tuba",
+    "Trombón alto": "Alto trombone",
+    "Sintetizador": {
+      "name": "Synthesizer",
+      "aliases": [
+        "synth"
+      ]
+    },
+    "Corno di bassetto": "Basset horn",
+    "Acordeón": "Accordion",
+    "Maracas": "Maracas",
+    "Bongos": {
+      "name": "Bongos",
+      "aliases": [
+        "bongo drums"
+      ]
+    },
+    "Congas": "Congas",
+    "Güiro": "Güiro",
+    "Claves": "Claves",
+    "Caja china": {
+      "name": "Woodblock",
+      "aliases": [
+        "temple block"
+      ]
+    },
+    "Látigo": {
+      "name": "Whip",
+      "aliases": [
+        "slapstick"
+      ]
+    },
+    "Cencerro": "Cowbell",
+    "Cascabeles": {
+      "name": "Sleigh bells",
+      "aliases": [
+        "jingle bells"
+      ]
+    },
+    "Batería": {
+      "name": "Drum kit",
+      "aliases": [
+        "drum set",
+        "drums"
+      ]
+    },
+    "Guitarra": {
+      "name": "Guitar",
+      "aliases": [
+        "classical guitar",
+        "acoustic guitar"
+      ]
+    },
+    "Trompeta piccolo": "Piccolo trumpet",
+    "Trombón contrabajo": "Contrabass trombone",
+    "Armonio": {
+      "name": "Harmonium",
+      "aliases": [
+        "reed organ"
+      ]
+    }
+  }
+}

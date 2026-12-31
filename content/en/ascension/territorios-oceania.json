@@ -1,0 +1,91 @@
+{
+  "es": "Nombra un país o territorio de Oceanía",
+  "title": "Name a country or territory in Oceania",
+  "description": "Countries count, and so do territories with a name of their own, even the small Pacific islands. Hawaii and Easter Island don't count: they are part of the United States and Chile.",
+  "answers": {
+    "Australia": "Australia",
+    "Nueva Zelanda": {
+      "name": "New Zealand",
+      "aliases": [
+        "Aotearoa"
+      ]
+    },
+    "Fiyi": "Fiji",
+    "Isla de Navidad": "Christmas Island",
+    "Micronesia": {
+      "name": "Micronesia",
+      "aliases": [
+        "Federated States of Micronesia"
+      ]
+    },
+    "Papúa Nueva Guinea": "Papua New Guinea",
+    "Samoa": "Samoa",
+    "Samoa Americana": "American Samoa",
+    "Vanuatu": "Vanuatu",
+    "Guam": "Guam",
+    "Isla Clipperton": "Clipperton Island",
+    "Isla Norfolk": "Norfolk Island",
+    "Islas Cocos": {
+      "name": "Cocos Islands",
+      "aliases": [
+        "Cocos (Keeling) Islands",
+        "Keeling Islands"
+      ]
+    },
+    "Islas Cook": "Cook Islands",
+    "Islas Heard y McDonald": {
+      "name": "Heard and McDonald Islands",
+      "aliases": [
+        "Heard Island and McDonald Islands",
+        "Heard Island",
+        "Heard & McDonald Islands"
+      ]
+    },
+    "Islas Marianas del Norte": {
+      "name": "Northern Mariana Islands",
+      "aliases": [
+        "Northern Marianas"
+      ]
+    },
+    "Islas Marshall": "Marshall Islands",
+    "Islas menores alejadas de EE. UU.": {
+      "name": "U.S. Outlying Islands",
+      "aliases": [
+        "United States Minor Outlying Islands",
+        "U.S. Minor Outlying Islands"
+      ]
+    },
+    "Islas Pitcairn": {
+      "name": "Pitcairn Islands",
+      "aliases": [
+        "Pitcairn Island"
+      ]
+    },
+    "Islas Salomón": {
+      "name": "Solomon Islands",
+      "aliases": [
+        "Solomons"
+      ]
+    },
+    "Kiribati": "Kiribati",
+    "Nauru": "Nauru",
+    "Niue": "Niue",
+    "Nueva Caledonia": "New Caledonia",
+    "Palaos": "Palau",
+    "Polinesia Francesa": {
+      "name": "French Polynesia",
+      "aliases": [
+        "Tahiti"
+      ]
+    },
+    "Tonga": "Tonga",
+    "Tuvalu": "Tuvalu",
+    "Wallis y Futuna": {
+      "name": "Wallis and Futuna",
+      "aliases": [
+        "Wallis & Futuna"
+      ]
+    },
+    "Tokelau": "Tokelau"
+  }
+}

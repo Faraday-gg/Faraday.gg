@@ -1,0 +1,63 @@
+{
+  "es": "¿Qué selección jugó el Mundial masculino de Catar 2022?",
+  "title": "Which team played in the 2022 men's World Cup in Qatar?",
+  "description": "Any of the 32 teams in the men's final tournament counts. Type the country or the team's usual name.",
+  "answers": {
+    "Alemania": "Germany",
+    "Argentina": "Argentina",
+    "Brasil": "Brazil",
+    "España": "Spain",
+    "Francia": "France",
+    "Inglaterra": "England",
+    "México": "Mexico",
+    "Portugal": "Portugal",
+    "Bélgica": "Belgium",
+    "Catar": "Qatar",
+    "Croacia": "Croatia",
+    "Estados Unidos": {
+      "name": "United States",
+      "aliases": [
+        "USA",
+        "US",
+        "America",
+        "United States of America",
+        "the States"
+      ]
+    },
+    "Japón": "Japan",
+    "Marruecos": "Morocco",
+    "Países Bajos": {
+      "name": "Netherlands",
+      "aliases": [
+        "Holland",
+        "The Netherlands"
+      ]
+    },
+    "Uruguay": "Uruguay",
+    "Arabia Saudí": "Saudi Arabia",
+    "Australia": "Australia",
+    "Canadá": "Canada",
+    "Corea del Sur": {
+      "name": "South Korea",
+      "aliases": [
+        "Republic of Korea",
+        "Korea"
+      ]
+    },
+    "Dinamarca": "Denmark",
+    "Ecuador": "Ecuador",
+    "Irán": "Iran",
+    "Polonia": "Poland",
+    "Senegal": "Senegal",
+    "Suiza": "Switzerland",
+    "Camerún": "Cameroon",
+    "Costa Rica": "Costa Rica",
+    "Gales": "Wales",
+    "Ghana": "Ghana",
+    "Serbia": "Serbia",
+    "Túnez": "Tunisia"
+  },
+  "excludedGuesses": [
+    "North Korea"
+  ]
+}

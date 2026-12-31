@@ -1,0 +1,73 @@
+{
+  "es": "¿Qué película ganó el Óscar a mejor largometraje animado?",
+  "title": "Which movie won the Oscar for Best Animated Feature?",
+  "description": "Find winners of the animated feature award at the ceremonies from 2002 to 2026. Original and translated titles count.",
+  "answers": {
+    "Buscando a Nemo": {
+      "name": "Finding Nemo",
+      "aliases": [
+        "Nemo"
+      ]
+    },
+    "Coco": "Coco",
+    "Frozen": "Frozen",
+    "Ratatouille": "Ratatouille",
+    "Shrek": "Shrek",
+    "Del revés": "Inside Out",
+    "El viaje de Chihiro": "Spirited Away",
+    "Los Increíbles": {
+      "name": "The Incredibles",
+      "aliases": [
+        "Incredibles"
+      ]
+    },
+    "Toy Story 3": "Toy Story 3",
+    "Toy Story 4": "Toy Story 4",
+    "Up": "Up",
+    "WALL·E": "WALL-E",
+    "Zootrópolis": {
+      "name": "Zootopia",
+      "aliases": [
+        "Zootropolis"
+      ]
+    },
+    "Big Hero 6": "Big Hero 6",
+    "Brave": "Brave",
+    "Encanto": "Encanto",
+    "Happy Feet": "Happy Feet",
+    "Pinocho de Guillermo del Toro": {
+      "name": "Guillermo del Toro's Pinocchio",
+      "aliases": [
+        "Pinocchio"
+      ]
+    },
+    "Soul": "Soul",
+    "Spider-Man Un nuevo universo": {
+      "name": "Spider-Man: Into the Spider-Verse",
+      "aliases": [
+        "Into the Spider-Verse",
+        "Spider-Verse"
+      ]
+    },
+    "El niño y la garza": {
+      "name": "The Boy and the Heron",
+      "aliases": [
+        "How Do You Live?",
+        "Boy and the Heron",
+        "Boy & the Heron"
+      ]
+    },
+    "Rango": "Rango",
+    "Wallace y Gromit La maldición de las verduras": {
+      "name": "Wallace & Gromit: The Curse of the Were-Rabbit",
+      "aliases": [
+        "The Curse of the Were-Rabbit",
+        "Wallace & Gromit",
+        "Curse of the Were-Rabbit",
+        "Wallace and Gromit: The Curse of the Were-Rabbit"
+      ]
+    },
+    "Flow": "Flow",
+    "Las guerreras k-pop": "KPop Demon Hunters"
+  }
+}

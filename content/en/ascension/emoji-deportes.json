@@ -1,0 +1,298 @@
+{
+  "es": "Nombra un deporte o material deportivo con emoji oficial",
+  "title": "Name a sport or piece of sports gear that has an official emoji",
+  "description": "Any sport or sports gear with an emoji counts. So do the ones shown with a person, like swimming, or with their vehicle, like sailing.",
+  "answers": {
+    "baloncesto": "basketball",
+    "fútbol": {
+      "name": "soccer",
+      "aliases": [
+        "soccer ball",
+        "association football"
+      ]
+    },
+    "tenis": {
+      "name": "tennis",
+      "aliases": [
+        "tennis ball",
+        "tennis racket"
+      ]
+    },
+    "béisbol": "baseball",
+    "boxeo": {
+      "name": "boxing",
+      "aliases": [
+        "boxing glove"
+      ]
+    },
+    "golf": {
+      "name": "golf",
+      "aliases": [
+        "flag in hole"
+      ]
+    },
+    "rugby": {
+      "name": "rugby",
+      "aliases": [
+        "rugby football",
+        "rugby ball"
+      ]
+    },
+    "tenis de mesa": {
+      "name": "table tennis",
+      "aliases": [
+        "ping-pong"
+      ]
+    },
+    "voleibol": "volleyball",
+    "artes marciales": {
+      "name": "martial arts",
+      "aliases": [
+        "karate",
+        "judo",
+        "taekwondo",
+        "jiu-jitsu"
+      ]
+    },
+    "bádminton": "badminton",
+    "bolos": "bowling",
+    "buceo": {
+      "name": "diving",
+      "aliases": [
+        "diving mask",
+        "scuba diving",
+        "snorkeling",
+        "snorkel"
+      ]
+    },
+    "camiseta sin mangas": {
+      "name": "running shirt",
+      "aliases": [
+        "tank top",
+        "singlet"
+      ]
+    },
+    "críquet": "cricket",
+    "curling": {
+      "name": "curling",
+      "aliases": [
+        "curling stone"
+      ]
+    },
+    "disco volador": {
+      "name": "frisbee",
+      "aliases": [
+        "flying disc"
+      ]
+    },
+    "esquí": {
+      "name": "skiing",
+      "aliases": [
+        "skis",
+        "ski"
+      ]
+    },
+    "fútbol americano": {
+      "name": "American football",
+      "aliases": [
+        "football",
+        "gridiron"
+      ]
+    },
+    "hockey sobre hielo": {
+      "name": "ice hockey",
+      "aliases": [
+        "hockey"
+      ]
+    },
+    "hockey sobre hierba": "field hockey",
+    "patinaje sobre hielo": {
+      "name": "ice skating",
+      "aliases": [
+        "ice skate",
+        "figure skating"
+      ]
+    },
+    "pesca": {
+      "name": "fishing",
+      "aliases": [
+        "fishing pole",
+        "fishing rod"
+      ]
+    },
+    "portería": {
+      "name": "goal net",
+      "aliases": [
+        "goal",
+        "soccer goal",
+        "net"
+      ]
+    },
+    "sóftbol": "softball",
+    "trineo": {
+      "name": "sled",
+      "aliases": [
+        "sledding",
+        "sleigh",
+        "tobogganing",
+        "luge"
+      ]
+    },
+    "lacrosse": "lacrosse",
+    "natación": "swimming",
+    "ciclismo": {
+      "name": "cycling",
+      "aliases": [
+        "biking",
+        "bicycle",
+        "mountain biking",
+        "bike"
+      ]
+    },
+    "atletismo": {
+      "name": "running",
+      "aliases": [
+        "track and field",
+        "athletics",
+        "marathon",
+        "jogging",
+        "race"
+      ]
+    },
+    "surf": {
+      "name": "surfing",
+      "aliases": [
+        "surfboard"
+      ]
+    },
+    "balonmano": "handball",
+    "waterpolo": "water polo",
+    "esgrima": "fencing",
+    "carrera de caballos": {
+      "name": "horse racing",
+      "aliases": [
+        "horseback riding",
+        "horse riding",
+        "equestrian"
+      ]
+    },
+    "snowboard": {
+      "name": "snowboarding",
+      "aliases": [
+        "snowboard"
+      ]
+    },
+    "remo": "rowing",
+    "escalada": {
+      "name": "climbing",
+      "aliases": [
+        "rock climbing"
+      ]
+    },
+    "halterofilia": {
+      "name": "weightlifting",
+      "aliases": [
+        "lifting weights",
+        "powerlifting"
+      ]
+    },
+    "gimnasia": {
+      "name": "gymnastics",
+      "aliases": [
+        "cartwheel"
+      ]
+    },
+    "lucha": "wrestling",
+    "tiro con arco": {
+      "name": "archery",
+      "aliases": [
+        "bow and arrow"
+      ]
+    },
+    "billar": {
+      "name": "pool",
+      "aliases": [
+        "billiards",
+        "snooker",
+        "8-ball",
+        "pool 8 ball"
+      ]
+    },
+    "dardos": {
+      "name": "darts",
+      "aliases": [
+        "dartboard"
+      ]
+    },
+    "ajedrez": {
+      "name": "chess",
+      "aliases": [
+        "chess pawn"
+      ]
+    },
+    "monopatín": {
+      "name": "skateboarding",
+      "aliases": [
+        "skateboard"
+      ]
+    },
+    "patinaje sobre ruedas": {
+      "name": "roller skating",
+      "aliases": [
+        "roller skate",
+        "rollerblading",
+        "inline skating"
+      ]
+    },
+    "yoga": "yoga",
+    "paracaidismo": {
+      "name": "skydiving",
+      "aliases": [
+        "parachute",
+        "parachuting"
+      ]
+    },
+    "piragüismo": {
+      "name": "canoeing",
+      "aliases": [
+        "kayaking",
+        "canoe",
+        "kayak"
+      ]
+    },
+    "vela": {
+      "name": "sailing",
+      "aliases": [
+        "sailboat"
+      ]
+    },
+    "automovilismo": {
+      "name": "auto racing",
+      "aliases": [
+        "motor racing",
+        "car racing",
+        "Formula 1",
+        "race car"
+      ]
+    },
+    "motociclismo": {
+      "name": "motorcycle racing",
+      "aliases": [
+        "motorcycling",
+        "MotoGP",
+        "motorcycle"
+      ]
+    },
+    "senderismo": {
+      "name": "hiking",
+      "aliases": [
+        "hiking boot",
+        "trekking"
+      ]
+    }
+  },
+  "excludedGuesses": [
+    "polo",
+    "kick scooter"
+  ]
+}

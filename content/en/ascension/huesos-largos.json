@@ -1,0 +1,64 @@
+{
+  "es": "Nombra un hueso largo del cuerpo humano",
+  "title": "Name a long bone in the human body",
+  "description": "Find the long bones of the adult skeleton. Fingers, toes and numbered long bones count by type.",
+  "answers": {
+    "Fémur": {
+      "name": "Femur",
+      "aliases": [
+        "thighbone",
+        "thigh bone"
+      ]
+    },
+    "Húmero": {
+      "name": "Humerus",
+      "aliases": [
+        "upper arm bone"
+      ]
+    },
+    "Tibia": {
+      "name": "Tibia",
+      "aliases": [
+        "shinbone",
+        "shin bone"
+      ]
+    },
+    "Clavícula": {
+      "name": "Clavicle",
+      "aliases": [
+        "collarbone",
+        "collar bone"
+      ]
+    },
+    "Cúbito": "Ulna",
+    "Peroné": {
+      "name": "Fibula",
+      "aliases": [
+        "calf bone"
+      ]
+    },
+    "Radio": "Radius",
+    "Falange": {
+      "name": "Phalanx",
+      "aliases": [
+        "phalanges",
+        "finger bone",
+        "toe bone"
+      ]
+    },
+    "Metacarpiano": {
+      "name": "Metacarpal",
+      "aliases": [
+        "metacarpus",
+        "metacarpal bone"
+      ]
+    },
+    "Metatarsiano": {
+      "name": "Metatarsal",
+      "aliases": [
+        "metatarsus",
+        "metatarsal bone"
+      ]
+    }
+  }
+}

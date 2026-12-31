@@ -1,0 +1,88 @@
+{
+  "es": "¿Qué equipo juega en Primera División esta temporada?",
+  "title": "Which team plays in La Liga, Spain's top division, this season?",
+  "description": "The 20 clubs of LaLiga EA Sports in the 2026–27 season count, including the promoted Racing Santander, Deportivo and Málaga. The club's usual name is enough.",
+  "answers": {
+    "Real Madrid": "Real Madrid",
+    "FC Barcelona": {
+      "name": "Barcelona",
+      "aliases": [
+        "FC Barcelona",
+        "Barça"
+      ]
+    },
+    "Atlético de Madrid": {
+      "name": "Atlético Madrid",
+      "aliases": [
+        "Atlético"
+      ]
+    },
+    "Sevilla": {
+      "name": "Sevilla",
+      "aliases": [
+        "Seville"
+      ]
+    },
+    "Real Betis": "Real Betis",
+    "Valencia": "Valencia",
+    "Athletic Club": {
+      "name": "Athletic Bilbao",
+      "aliases": [
+        "Athletic Club"
+      ]
+    },
+    "Real Sociedad": "Real Sociedad",
+    "Villarreal": "Villarreal",
+    "Celta": {
+      "name": "Celta Vigo",
+      "aliases": [
+        "Celta"
+      ]
+    },
+    "Osasuna": "Osasuna",
+    "Getafe": "Getafe",
+    "Espanyol": "Espanyol",
+    "Rayo Vallecano": "Rayo Vallecano",
+    "Deportivo de La Coruña": {
+      "name": "Deportivo La Coruña",
+      "aliases": [
+        "Deportivo",
+        "Depor"
+      ]
+    },
+    "Málaga": "Málaga",
+    "Deportivo Alavés": {
+      "name": "Alavés",
+      "aliases": [
+        "Deportivo Alavés"
+      ]
+    },
+    "Levante": "Levante",
+    "Racing de Santander": {
+      "name": "Racing Santander",
+      "aliases": [
+        "Racing"
+      ]
+    },
+    "Elche": "Elche"
+  },
+  "excludedGuesses": [
+    "Girona",
+    "Mallorca",
+    "Real Oviedo",
+    "Oviedo",
+    "Valladolid",
+    "Real Valladolid",
+    "Las Palmas",
+    "Leganés",
+    "Zaragoza",
+    "Real Zaragoza",
+    "Granada",
+    "Cádiz",
+    "Almería",
+    "Sporting",
+    "Sporting Gijón",
+    "Ceuta",
+    "Palencia"
+  ]
+}

@@ -1,0 +1,607 @@
+{
+  "es": "Nombra una de las 88 constelaciones oficiales",
+  "title": "Name one of the 88 official constellations",
+  "description": "The Latin name or its English meaning counts. The Big Dipper and the Summer Triangle don't: they are patterns made with stars from official constellations.",
+  "answers": {
+    "Orión": {
+      "name": "Orion",
+      "aliases": [
+        "The Hunter",
+        "Hunter"
+      ]
+    },
+    "Osa Mayor": {
+      "name": "Ursa Major",
+      "aliases": [
+        "Great Bear"
+      ]
+    },
+    "Osa Menor": {
+      "name": "Ursa Minor",
+      "aliases": [
+        "Little Bear"
+      ]
+    },
+    "Acuario": {
+      "name": "Aquarius",
+      "aliases": [
+        "Water Bearer"
+      ]
+    },
+    "Andrómeda": "Andromeda",
+    "Aries": {
+      "name": "Aries",
+      "aliases": [
+        "The Ram",
+        "Ram"
+      ]
+    },
+    "Cáncer": {
+      "name": "Cancer",
+      "aliases": [
+        "The Crab",
+        "Crab"
+      ]
+    },
+    "Capricornio": {
+      "name": "Capricornus",
+      "aliases": [
+        "Capricorn",
+        "Sea Goat"
+      ]
+    },
+    "Casiopea": "Cassiopeia",
+    "Cruz del Sur": {
+      "name": "Crux",
+      "aliases": [
+        "Southern Cross"
+      ]
+    },
+    "Escorpio": {
+      "name": "Scorpius",
+      "aliases": [
+        "Scorpio",
+        "The Scorpion",
+        "Scorpion"
+      ]
+    },
+    "Géminis": {
+      "name": "Gemini",
+      "aliases": [
+        "The Twins",
+        "Twins"
+      ]
+    },
+    "Leo": {
+      "name": "Leo",
+      "aliases": [
+        "The Lion",
+        "Lion"
+      ]
+    },
+    "Libra": {
+      "name": "Libra",
+      "aliases": [
+        "The Scales",
+        "Scales"
+      ]
+    },
+    "Piscis": {
+      "name": "Pisces",
+      "aliases": [
+        "The Fishes",
+        "Fishes"
+      ]
+    },
+    "Sagitario": {
+      "name": "Sagittarius",
+      "aliases": [
+        "The Archer",
+        "Archer"
+      ]
+    },
+    "Tauro": {
+      "name": "Taurus",
+      "aliases": [
+        "The Bull",
+        "Bull"
+      ]
+    },
+    "Virgo": {
+      "name": "Virgo",
+      "aliases": [
+        "The Virgin",
+        "The Maiden",
+        "Virgin",
+        "Maiden"
+      ]
+    },
+    "Águila": {
+      "name": "Aquila",
+      "aliases": [
+        "The Eagle",
+        "Eagle"
+      ]
+    },
+    "Altar": {
+      "name": "Ara",
+      "aliases": [
+        "The Altar"
+      ]
+    },
+    "Auriga": {
+      "name": "Auriga",
+      "aliases": [
+        "The Charioteer",
+        "Charioteer"
+      ]
+    },
+    "Ballena": {
+      "name": "Cetus",
+      "aliases": [
+        "The Whale",
+        "Sea Monster",
+        "Whale"
+      ]
+    },
+    "Boyero": {
+      "name": "Boötes",
+      "aliases": [
+        "The Herdsman",
+        "Herdsman"
+      ]
+    },
+    "Caballito": {
+      "name": "Equuleus",
+      "aliases": [
+        "Little Horse",
+        "The Foal",
+        "Foal"
+      ]
+    },
+    "Cabellera de Berenice": {
+      "name": "Coma Berenices",
+      "aliases": [
+        "Berenice's Hair"
+      ]
+    },
+    "Camaleón": {
+      "name": "Chamaeleon",
+      "aliases": [
+        "The Chameleon",
+        "Chameleon"
+      ]
+    },
+    "Can Mayor": {
+      "name": "Canis Major",
+      "aliases": [
+        "Great Dog",
+        "Greater Dog",
+        "Big Dog"
+      ]
+    },
+    "Can Menor": {
+      "name": "Canis Minor",
+      "aliases": [
+        "Little Dog",
+        "Lesser Dog"
+      ]
+    },
+    "Carina": {
+      "name": "Carina",
+      "aliases": [
+        "The Keel",
+        "Keel"
+      ]
+    },
+    "Cefeo": "Cepheus",
+    "Centauro": {
+      "name": "Centaurus",
+      "aliases": [
+        "The Centaur",
+        "Centaur"
+      ]
+    },
+    "Cisne": {
+      "name": "Cygnus",
+      "aliases": [
+        "The Swan",
+        "Swan"
+      ]
+    },
+    "Copa": {
+      "name": "Crater",
+      "aliases": [
+        "The Cup",
+        "Cup"
+      ]
+    },
+    "Corona Austral": {
+      "name": "Corona Australis",
+      "aliases": [
+        "Southern Crown"
+      ]
+    },
+    "Corona Boreal": {
+      "name": "Corona Borealis",
+      "aliases": [
+        "Northern Crown"
+      ]
+    },
+    "Cuervo": {
+      "name": "Corvus",
+      "aliases": [
+        "The Crow",
+        "The Raven",
+        "Crow",
+        "Raven"
+      ]
+    },
+    "Delfín": {
+      "name": "Delphinus",
+      "aliases": [
+        "The Dolphin",
+        "Dolphin"
+      ]
+    },
+    "Dorada": {
+      "name": "Dorado",
+      "aliases": [
+        "The Swordfish",
+        "Dolphinfish",
+        "Swordfish"
+      ]
+    },
+    "Dragón": {
+      "name": "Draco",
+      "aliases": [
+        "The Dragon"
+      ]
+    },
+    "Erídano": {
+      "name": "Eridanus",
+      "aliases": [
+        "The River",
+        "River"
+      ]
+    },
+    "Escudo": {
+      "name": "Scutum",
+      "aliases": [
+        "The Shield",
+        "Shield"
+      ]
+    },
+    "Escultor": {
+      "name": "Sculptor",
+      "aliases": [
+        "The Sculptor"
+      ]
+    },
+    "Fénix": {
+      "name": "Phoenix",
+      "aliases": [
+        "The Phoenix"
+      ]
+    },
+    "Flecha": {
+      "name": "Sagitta",
+      "aliases": [
+        "The Arrow",
+        "Arrow"
+      ]
+    },
+    "Grulla": {
+      "name": "Grus",
+      "aliases": [
+        "The Crane",
+        "Crane"
+      ]
+    },
+    "Hércules": "Hercules",
+    "Hidra": {
+      "name": "Hydra",
+      "aliases": [
+        "Water Snake",
+        "Sea Serpent"
+      ]
+    },
+    "Hidra Macho": {
+      "name": "Hydrus",
+      "aliases": [
+        "Southern Water Snake",
+        "Little Water Snake"
+      ]
+    },
+    "Jirafa": {
+      "name": "Camelopardalis",
+      "aliases": [
+        "The Giraffe",
+        "Camelopardus",
+        "Giraffe"
+      ]
+    },
+    "Lagarto": {
+      "name": "Lacerta",
+      "aliases": [
+        "The Lizard",
+        "Lizard"
+      ]
+    },
+    "León Menor": {
+      "name": "Leo Minor",
+      "aliases": [
+        "Little Lion",
+        "Lesser Lion"
+      ]
+    },
+    "Liebre": {
+      "name": "Lepus",
+      "aliases": [
+        "The Hare",
+        "Hare"
+      ]
+    },
+    "Lince": {
+      "name": "Lynx",
+      "aliases": [
+        "The Lynx"
+      ]
+    },
+    "Lira": {
+      "name": "Lyra",
+      "aliases": [
+        "The Lyre",
+        "The Harp",
+        "Lyre",
+        "Harp"
+      ]
+    },
+    "Lobo": {
+      "name": "Lupus",
+      "aliases": [
+        "The Wolf",
+        "Wolf"
+      ]
+    },
+    "Microscopio": {
+      "name": "Microscopium",
+      "aliases": [
+        "The Microscope",
+        "Microscope"
+      ]
+    },
+    "Mosca": {
+      "name": "Musca",
+      "aliases": [
+        "The Fly",
+        "Fly"
+      ]
+    },
+    "Ofiuco": {
+      "name": "Ophiuchus",
+      "aliases": [
+        "Serpent Bearer"
+      ]
+    },
+    "Paloma": {
+      "name": "Columba",
+      "aliases": [
+        "The Dove",
+        "Dove"
+      ]
+    },
+    "Pavo Real": {
+      "name": "Pavo",
+      "aliases": [
+        "The Peacock",
+        "Peacock"
+      ]
+    },
+    "Pegaso": {
+      "name": "Pegasus",
+      "aliases": [
+        "Winged Horse"
+      ]
+    },
+    "Perros de Caza": {
+      "name": "Canes Venatici",
+      "aliases": [
+        "Hunting Dogs"
+      ]
+    },
+    "Perseo": "Perseus",
+    "Pez Austral": {
+      "name": "Piscis Austrinus",
+      "aliases": [
+        "Southern Fish",
+        "Piscis Australis"
+      ]
+    },
+    "Pez Volador": {
+      "name": "Volans",
+      "aliases": [
+        "Flying Fish"
+      ]
+    },
+    "Popa": {
+      "name": "Puppis",
+      "aliases": [
+        "The Stern",
+        "Poop Deck",
+        "Stern"
+      ]
+    },
+    "Reloj": {
+      "name": "Horologium",
+      "aliases": [
+        "The Clock",
+        "Clock"
+      ]
+    },
+    "Serpiente": {
+      "name": "Serpens",
+      "aliases": [
+        "The Serpent",
+        "The Snake",
+        "Serpent",
+        "Snake"
+      ]
+    },
+    "Telescopio": {
+      "name": "Telescopium",
+      "aliases": [
+        "The Telescope",
+        "Telescope"
+      ]
+    },
+    "Triángulo": {
+      "name": "Triangulum",
+      "aliases": [
+        "The Triangle",
+        "Triangle"
+      ]
+    },
+    "Triángulo Austral": {
+      "name": "Triangulum Australe",
+      "aliases": [
+        "Southern Triangle"
+      ]
+    },
+    "Tucán": {
+      "name": "Tucana",
+      "aliases": [
+        "The Toucan",
+        "Toucan"
+      ]
+    },
+    "Unicornio": {
+      "name": "Monoceros",
+      "aliases": [
+        "The Unicorn",
+        "Unicorn"
+      ]
+    },
+    "Velas": {
+      "name": "Vela",
+      "aliases": [
+        "The Sails",
+        "Sails"
+      ]
+    },
+    "Zorra": {
+      "name": "Vulpecula",
+      "aliases": [
+        "The Fox",
+        "Little Fox",
+        "Fox"
+      ]
+    },
+    "Ave del Paraíso": {
+      "name": "Apus",
+      "aliases": [
+        "Bird of Paradise"
+      ]
+    },
+    "Brújula": {
+      "name": "Pyxis",
+      "aliases": [
+        "The Compass",
+        "Mariner's Compass",
+        "Compass"
+      ]
+    },
+    "Cincel": {
+      "name": "Caelum",
+      "aliases": [
+        "The Chisel",
+        "Chisel"
+      ]
+    },
+    "Compás": {
+      "name": "Circinus",
+      "aliases": [
+        "Drawing Compass",
+        "The Compasses",
+        "Compasses"
+      ]
+    },
+    "Escuadra": {
+      "name": "Norma",
+      "aliases": [
+        "The Set Square",
+        "Carpenter's Square",
+        "The Level",
+        "Set Square",
+        "Level"
+      ]
+    },
+    "Horno": {
+      "name": "Fornax",
+      "aliases": [
+        "The Furnace",
+        "Furnace"
+      ]
+    },
+    "Indio": {
+      "name": "Indus",
+      "aliases": [
+        "The Indian",
+        "Indian"
+      ]
+    },
+    "Máquina Neumática": {
+      "name": "Antlia",
+      "aliases": [
+        "Air Pump"
+      ]
+    },
+    "Octante": {
+      "name": "Octans",
+      "aliases": [
+        "The Octant",
+        "Octant"
+      ]
+    },
+    "Pintor": {
+      "name": "Pictor",
+      "aliases": [
+        "The Painter",
+        "The Easel",
+        "Painter",
+        "Easel"
+      ]
+    },
+    "Retículo": {
+      "name": "Reticulum",
+      "aliases": [
+        "The Reticle",
+        "The Net",
+        "Reticle",
+        "Net"
+      ]
+    },
+    "Sextante": {
+      "name": "Sextans",
+      "aliases": [
+        "The Sextant",
+        "Sextant"
+      ]
+    },
+    "Mesa": {
+      "name": "Mensa",
+      "aliases": [
+        "Table Mountain",
+        "The Table",
+        "Table"
+      ]
+    }
+  },
+  "excludedGuesses": [
+    "Big Dipper",
+    "Little Dipper",
+    "Summer Triangle",
+    "Pleiades",
+    "The Plough"
+  ]
+}

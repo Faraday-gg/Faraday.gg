@@ -1,0 +1,49 @@
+{
+  "es": "¿Qué selección masculina ha ganado un Mundial o una Eurocopa?",
+  "title": "Which men's national team has won a World Cup or a Euro?",
+  "description": "Winners of the men's World Cup through 2026 and of the European Championship through 2024 count. Germany includes West Germany's titles. The USSR and Czechoslovakia count under their historical names.",
+  "answers": {
+    "Brasil": "Brazil",
+    "Argentina": "Argentina",
+    "España": "Spain",
+    "Alemania": {
+      "name": "Germany",
+      "aliases": [
+        "West Germany"
+      ]
+    },
+    "Francia": "France",
+    "Italia": "Italy",
+    "Portugal": "Portugal",
+    "Uruguay": "Uruguay",
+    "Inglaterra": "England",
+    "Grecia": "Greece",
+    "Países Bajos": {
+      "name": "Netherlands",
+      "aliases": [
+        "Holland",
+        "The Netherlands"
+      ]
+    },
+    "Dinamarca": "Denmark",
+    "Unión Soviética": {
+      "name": "Soviet Union",
+      "aliases": [
+        "USSR"
+      ]
+    },
+    "Checoslovaquia": "Czechoslovakia"
+  },
+  "excludedGuesses": [
+    "Croatia",
+    "Mexico",
+    "Russia",
+    "Belgium",
+    "Hungary",
+    "Sweden",
+    "Czech Republic",
+    "Czechia",
+    "Slovakia",
+    "Scotland"
+  ]
+}

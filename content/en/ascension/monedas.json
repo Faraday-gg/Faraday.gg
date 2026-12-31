@@ -1,0 +1,740 @@
+{
+  "es": "Nombra la moneda oficial de algún país",
+  "title": "Name the official currency of a country",
+  "description": "Any currency that is legal tender at the end of 2026 counts. If several countries use the same name, say which one: “peso,” “dollar,” “krone,” “ruble” or “CFA franc” alone isn't enough. Cryptocurrencies and retired currencies, like the peseta, don't count.",
+  "answers": {
+    "dólar estadounidense": {
+      "name": "US dollar",
+      "aliases": [
+        "American dollar",
+        "United States dollar"
+      ]
+    },
+    "euro": "euro",
+    "libra esterlina": {
+      "name": "British pound",
+      "aliases": [
+        "pound sterling",
+        "sterling",
+        "UK pound"
+      ]
+    },
+    "peso argentino": {
+      "name": "Argentine peso",
+      "aliases": [
+        "Argentinian peso"
+      ]
+    },
+    "peso chileno": "Chilean peso",
+    "peso colombiano": "Colombian peso",
+    "peso mexicano": "Mexican peso",
+    "yen japonés": {
+      "name": "Japanese yen",
+      "aliases": [
+        "yen"
+      ]
+    },
+    "bolívar venezolano": {
+      "name": "Venezuelan bolívar",
+      "aliases": [
+        "bolívar"
+      ]
+    },
+    "boliviano": {
+      "name": "Bolivian boliviano",
+      "aliases": [
+        "boliviano"
+      ]
+    },
+    "colón costarricense": {
+      "name": "Costa Rican colón",
+      "aliases": [
+        "colón"
+      ]
+    },
+    "córdoba oro": {
+      "name": "Nicaraguan córdoba",
+      "aliases": [
+        "córdoba"
+      ]
+    },
+    "dólar australiano": "Australian dollar",
+    "dólar canadiense": "Canadian dollar",
+    "franco suizo": "Swiss franc",
+    "guaraní paraguayo": {
+      "name": "Paraguayan guaraní",
+      "aliases": [
+        "guaraní"
+      ]
+    },
+    "lempira hondureño": {
+      "name": "Honduran lempira",
+      "aliases": [
+        "lempira"
+      ]
+    },
+    "peso cubano": "Cuban peso",
+    "peso dominicano": "Dominican peso",
+    "peso uruguayo": "Uruguayan peso",
+    "quetzal guatemalteco": {
+      "name": "Guatemalan quetzal",
+      "aliases": [
+        "quetzal"
+      ]
+    },
+    "real brasileño": {
+      "name": "Brazilian real",
+      "aliases": [
+        "real"
+      ]
+    },
+    "rublo ruso": {
+      "name": "Russian ruble",
+      "aliases": [
+        "Russian rouble"
+      ]
+    },
+    "rupia india": "Indian rupee",
+    "sol peruano": {
+      "name": "Peruvian sol",
+      "aliases": [
+        "sol"
+      ]
+    },
+    "won surcoreano": {
+      "name": "South Korean won",
+      "aliases": [
+        "Korean won"
+      ]
+    },
+    "yuan renminbi": {
+      "name": "Chinese yuan",
+      "aliases": [
+        "yuan",
+        "renminbi",
+        "RMB"
+      ]
+    },
+    "afgani afgano": {
+      "name": "Afghan afghani",
+      "aliases": [
+        "afghani"
+      ]
+    },
+    "balboa panameño": {
+      "name": "Panamanian balboa",
+      "aliases": [
+        "balboa"
+      ]
+    },
+    "bat tailandés": {
+      "name": "Thai baht",
+      "aliases": [
+        "baht"
+      ]
+    },
+    "bir etíope": {
+      "name": "Ethiopian birr",
+      "aliases": [
+        "birr"
+      ]
+    },
+    "cedi ghanés": {
+      "name": "Ghanaian cedi",
+      "aliases": [
+        "cedi",
+        "Ghana cedi"
+      ]
+    },
+    "chelín keniano": "Kenyan shilling",
+    "chelín somalí": "Somali shilling",
+    "chelín tanzano": "Tanzanian shilling",
+    "chelín ugandés": "Ugandan shilling",
+    "corona checa": {
+      "name": "Czech koruna",
+      "aliases": [
+        "Czech crown",
+        "koruna"
+      ]
+    },
+    "corona danesa": "Danish krone",
+    "corona islandesa": "Icelandic króna",
+    "corona noruega": "Norwegian krone",
+    "corona sueca": "Swedish krona",
+    "dinar argelino": "Algerian dinar",
+    "dinar bareiní": "Bahraini dinar",
+    "dinar iraquí": "Iraqi dinar",
+    "dinar jordano": "Jordanian dinar",
+    "dinar kuwaití": "Kuwaiti dinar",
+    "dinar libio": "Libyan dinar",
+    "dinar macedonio": {
+      "name": "Macedonian denar",
+      "aliases": [
+        "denar"
+      ]
+    },
+    "dinar serbio": "Serbian dinar",
+    "dinar tunecino": "Tunisian dinar",
+    "dírham de los Emiratos Árabes Unidos": {
+      "name": "UAE dirham",
+      "aliases": [
+        "Emirati dirham",
+        "United Arab Emirates dirham"
+      ]
+    },
+    "dírham marroquí": "Moroccan dirham",
+    "dólar bahameño": {
+      "name": "Bahamian dollar",
+      "aliases": [
+        "Bahamas dollar"
+      ]
+    },
+    "dólar barbadense": {
+      "name": "Barbadian dollar",
+      "aliases": [
+        "Barbados dollar"
+      ]
+    },
+    "dólar beliceño": {
+      "name": "Belize dollar",
+      "aliases": [
+        "Belizean dollar"
+      ]
+    },
+    "dólar bermudeño": {
+      "name": "Bermudian dollar",
+      "aliases": [
+        "Bermuda dollar"
+      ]
+    },
+    "dólar bruneano": {
+      "name": "Brunei dollar",
+      "aliases": [
+        "Bruneian dollar"
+      ]
+    },
+    "dólar de las Islas Caimán": {
+      "name": "Cayman Islands dollar",
+      "aliases": [
+        "Cayman dollar",
+        "Caymanian dollar"
+      ]
+    },
+    "dólar del Caribe Oriental": {
+      "name": "Eastern Caribbean dollar",
+      "aliases": [
+        "East Caribbean dollar"
+      ]
+    },
+    "dólar de Trinidad y Tobago": {
+      "name": "Trinidad and Tobago dollar",
+      "aliases": [
+        "Trinidadian dollar",
+        "Trinidad & Tobago dollar"
+      ]
+    },
+    "dólar guyanés": {
+      "name": "Guyanese dollar",
+      "aliases": [
+        "Guyana dollar"
+      ]
+    },
+    "dólar hongkonés": "Hong Kong dollar",
+    "dólar jamaicano": "Jamaican dollar",
+    "dólar liberiano": "Liberian dollar",
+    "dólar neozelandés": {
+      "name": "New Zealand dollar",
+      "aliases": [
+        "Kiwi dollar"
+      ]
+    },
+    "dólar singapurense": {
+      "name": "Singapore dollar",
+      "aliases": [
+        "Singaporean dollar"
+      ]
+    },
+    "dong vietnamita": {
+      "name": "Vietnamese dong",
+      "aliases": [
+        "dong"
+      ]
+    },
+    "dram armenio": {
+      "name": "Armenian dram",
+      "aliases": [
+        "dram"
+      ]
+    },
+    "esloti polaco": {
+      "name": "Polish zloty",
+      "aliases": [
+        "złoty"
+      ]
+    },
+    "florín arubeño": {
+      "name": "Aruban florin",
+      "aliases": [
+        "Aruban guilder"
+      ]
+    },
+    "forinto húngaro": {
+      "name": "Hungarian forint",
+      "aliases": [
+        "forint"
+      ]
+    },
+    "franco CFA de África Central": {
+      "name": "Central African CFA franc",
+      "aliases": [
+        "Central African franc"
+      ]
+    },
+    "franco CFA de África Occidental": {
+      "name": "West African CFA franc",
+      "aliases": [
+        "West African franc"
+      ]
+    },
+    "franco congoleño": "Congolese franc",
+    "grivna ucraniana": {
+      "name": "Ukrainian hryvnia",
+      "aliases": [
+        "hryvnia"
+      ]
+    },
+    "gurde haitiano": {
+      "name": "Haitian gourde",
+      "aliases": [
+        "gourde"
+      ]
+    },
+    "kiat de Myanmar": {
+      "name": "Myanmar kyat",
+      "aliases": [
+        "Burmese kyat",
+        "kyat"
+      ]
+    },
+    "kip laosiano": {
+      "name": "Lao kip",
+      "aliases": [
+        "kip",
+        "Laotian kip"
+      ]
+    },
+    "kuacha malauí": {
+      "name": "Malawian kwacha",
+      "aliases": [
+        "Malawi kwacha"
+      ]
+    },
+    "kuacha zambiano": "Zambian kwacha",
+    "kuanza angoleño": {
+      "name": "Angolan kwanza",
+      "aliases": [
+        "kwanza"
+      ]
+    },
+    "lari georgiano": {
+      "name": "Georgian lari",
+      "aliases": [
+        "lari"
+      ]
+    },
+    "lek albanés": {
+      "name": "Albanian lek",
+      "aliases": [
+        "lek"
+      ]
+    },
+    "leu moldavo": "Moldovan leu",
+    "leu rumano": "Romanian leu",
+    "libra egipcia": "Egyptian pound",
+    "libra gibraltareña": "Gibraltar pound",
+    "libra libanesa": {
+      "name": "Lebanese pound",
+      "aliases": [
+        "Lebanese lira"
+      ]
+    },
+    "libra siria": {
+      "name": "Syrian pound",
+      "aliases": [
+        "Syrian lira"
+      ]
+    },
+    "libra sudanesa": "Sudanese pound",
+    "libra sursudanesa": "South Sudanese pound",
+    "lira turca": {
+      "name": "Turkish lira",
+      "aliases": [
+        "lira"
+      ]
+    },
+    "manat azerbaiyano": {
+      "name": "Azerbaijani manat",
+      "aliases": [
+        "Azeri manat"
+      ]
+    },
+    "manat turcomano": {
+      "name": "Turkmenistani manat",
+      "aliases": [
+        "Turkmen manat",
+        "Turkmenistan manat"
+      ]
+    },
+    "marco convertible de Bosnia y Herzegovina": {
+      "name": "Bosnian convertible mark",
+      "aliases": [
+        "Bosnian mark",
+        "convertible mark",
+        "Bosnia and Herzegovina convertible mark"
+      ]
+    },
+    "metical mozambiqueño": {
+      "name": "Mozambican metical",
+      "aliases": [
+        "metical"
+      ]
+    },
+    "naira nigeriano": {
+      "name": "Nigerian naira",
+      "aliases": [
+        "naira"
+      ]
+    },
+    "nuevo dólar taiwanés": {
+      "name": "New Taiwan dollar",
+      "aliases": [
+        "Taiwan dollar",
+        "Taiwanese dollar"
+      ]
+    },
+    "nuevo séquel israelí": {
+      "name": "Israeli new shekel",
+      "aliases": [
+        "shekel",
+        "Israeli shekel",
+        "new shekel"
+      ]
+    },
+    "peso filipino": {
+      "name": "Philippine peso",
+      "aliases": [
+        "Filipino peso"
+      ]
+    },
+    "rand sudafricano": {
+      "name": "South African rand",
+      "aliases": [
+        "rand"
+      ]
+    },
+    "rial catarí": {
+      "name": "Qatari riyal",
+      "aliases": [
+        "Qatari rial"
+      ]
+    },
+    "rial iraní": "Iranian rial",
+    "rial omaní": "Omani rial",
+    "rial saudí": {
+      "name": "Saudi riyal",
+      "aliases": [
+        "Saudi Arabian riyal"
+      ]
+    },
+    "rial yemení": "Yemeni rial",
+    "riel camboyano": {
+      "name": "Cambodian riel",
+      "aliases": [
+        "riel"
+      ]
+    },
+    "ringit malasio": {
+      "name": "Malaysian ringgit",
+      "aliases": [
+        "ringgit"
+      ]
+    },
+    "rublo bielorruso": {
+      "name": "Belarusian ruble",
+      "aliases": [
+        "Belarusian rouble"
+      ]
+    },
+    "rupia esrilanquesa": "Sri Lankan rupee",
+    "rupia indonesia": {
+      "name": "Indonesian rupiah",
+      "aliases": [
+        "rupiah"
+      ]
+    },
+    "rupia mauriciana": {
+      "name": "Mauritian rupee",
+      "aliases": [
+        "Mauritius rupee"
+      ]
+    },
+    "rupia nepalí": {
+      "name": "Nepalese rupee",
+      "aliases": [
+        "Nepali rupee"
+      ]
+    },
+    "rupia pakistaní": "Pakistani rupee",
+    "som kirguís": {
+      "name": "Kyrgyz som",
+      "aliases": [
+        "som",
+        "Kyrgyzstani som"
+      ]
+    },
+    "somoni tayiko": {
+      "name": "Tajikistani somoni",
+      "aliases": [
+        "somoni",
+        "Tajik somoni"
+      ]
+    },
+    "sum uzbeko": {
+      "name": "Uzbek sum",
+      "aliases": [
+        "Uzbekistani sum",
+        "Uzbek som",
+        "sum"
+      ]
+    },
+    "taka bangladesí": {
+      "name": "Bangladeshi taka",
+      "aliases": [
+        "taka"
+      ]
+    },
+    "tengue kazajo": {
+      "name": "Kazakhstani tenge",
+      "aliases": [
+        "tenge",
+        "Kazakh tenge"
+      ]
+    },
+    "tugrik mongol": {
+      "name": "Mongolian tugrik",
+      "aliases": [
+        "tugrik",
+        "tögrög",
+        "Mongolian tögrög"
+      ]
+    },
+    "won norcoreano": "North Korean won",
+    "ariari malgache": {
+      "name": "Malagasy ariary",
+      "aliases": [
+        "ariary"
+      ]
+    },
+    "dalasi gambiano": {
+      "name": "Gambian dalasi",
+      "aliases": [
+        "dalasi"
+      ]
+    },
+    "dobra santotomense": {
+      "name": "São Tomé and Príncipe dobra",
+      "aliases": [
+        "dobra",
+        "São Tomé dobra",
+        "São Tomé & Príncipe dobra"
+      ]
+    },
+    "dólar fiyiano": {
+      "name": "Fijian dollar",
+      "aliases": [
+        "Fiji dollar"
+      ]
+    },
+    "dólar namibio": {
+      "name": "Namibian dollar",
+      "aliases": [
+        "Namibia dollar"
+      ]
+    },
+    "dólar salomonense": {
+      "name": "Solomon Islands dollar",
+      "aliases": [
+        "Solomon dollar"
+      ]
+    },
+    "dólar surinamés": {
+      "name": "Surinamese dollar",
+      "aliases": [
+        "Suriname dollar"
+      ]
+    },
+    "escudo de Cabo Verde": {
+      "name": "Cape Verdean escudo",
+      "aliases": [
+        "escudo",
+        "Cape Verde escudo",
+        "Cabo Verdean escudo"
+      ]
+    },
+    "franco burundés": {
+      "name": "Burundian franc",
+      "aliases": [
+        "Burundi franc"
+      ]
+    },
+    "franco CFP": {
+      "name": "CFP franc",
+      "aliases": [
+        "Pacific franc"
+      ]
+    },
+    "franco comorense": {
+      "name": "Comorian franc",
+      "aliases": [
+        "Comoros franc"
+      ]
+    },
+    "franco guineano": {
+      "name": "Guinean franc",
+      "aliases": [
+        "Guinea franc"
+      ]
+    },
+    "franco ruandés": {
+      "name": "Rwandan franc",
+      "aliases": [
+        "Rwanda franc"
+      ]
+    },
+    "franco yibutiano": {
+      "name": "Djiboutian franc",
+      "aliases": [
+        "Djibouti franc"
+      ]
+    },
+    "kina papú": {
+      "name": "Papua New Guinean kina",
+      "aliases": [
+        "kina"
+      ]
+    },
+    "leona sierraleonesa": {
+      "name": "Sierra Leonean leone",
+      "aliases": [
+        "leone"
+      ]
+    },
+    "libra de Santa Elena": {
+      "name": "Saint Helena pound",
+      "aliases": [
+        "St. Helena pound"
+      ]
+    },
+    "libra malvinense": {
+      "name": "Falkland Islands pound",
+      "aliases": [
+        "Falklands pound"
+      ]
+    },
+    "lilangeni esuatiní": {
+      "name": "Swazi lilangeni",
+      "aliases": [
+        "lilangeni",
+        "emalangeni",
+        "Eswatini lilangeni"
+      ]
+    },
+    "loti lesotense": {
+      "name": "Lesotho loti",
+      "aliases": [
+        "loti",
+        "maloti"
+      ]
+    },
+    "nakfa eritreo": {
+      "name": "Eritrean nakfa",
+      "aliases": [
+        "nakfa"
+      ]
+    },
+    "paanga tongano": {
+      "name": "Tongan paʻanga",
+      "aliases": [
+        "paanga",
+        "pa'anga"
+      ]
+    },
+    "pataca macaense": {
+      "name": "Macanese pataca",
+      "aliases": [
+        "pataca",
+        "Macau pataca"
+      ]
+    },
+    "pula botsuano": {
+      "name": "Botswana pula",
+      "aliases": [
+        "pula"
+      ]
+    },
+    "rufiya maldiva": {
+      "name": "Maldivian rufiyaa",
+      "aliases": [
+        "rufiyaa"
+      ]
+    },
+    "rupia seychellense": {
+      "name": "Seychellois rupee",
+      "aliases": [
+        "Seychelles rupee"
+      ]
+    },
+    "tala samoano": {
+      "name": "Samoan tala",
+      "aliases": [
+        "tala",
+        "Samoan dollar"
+      ]
+    },
+    "uguiya mauritano": {
+      "name": "Mauritanian ouguiya",
+      "aliases": [
+        "ouguiya"
+      ]
+    },
+    "vatu vanuatense": {
+      "name": "Vanuatu vatu",
+      "aliases": [
+        "vatu"
+      ]
+    },
+    "gultrum butanés": {
+      "name": "Bhutanese ngultrum",
+      "aliases": [
+        "ngultrum"
+      ]
+    },
+    "florín caribeño": {
+      "name": "Caribbean guilder",
+      "aliases": [
+        "Curaçao guilder",
+        "Caribbean florin"
+      ]
+    },
+    "oro zimbabuense": {
+      "name": "Zimbabwe Gold",
+      "aliases": [
+        "ZiG",
+        "Zimbabwean ZiG"
+      ]
+    }
+  },
+  "excludedGuesses": [
+    "CFA franc"
+  ]
+}

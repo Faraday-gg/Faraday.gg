@@ -1,0 +1,49 @@
+{
+  "es": "Nombra una entidad federativa de México",
+  "title": "Name a state of Mexico",
+  "description": "The 31 states and Mexico City count, with their full or usual names. Cities like Cancún or Guadalajara don't count as states.",
+  "answers": {
+    "Ciudad de México": "Mexico City",
+    "Estado de México": {
+      "name": "State of Mexico",
+      "aliases": [
+        "Mexico State"
+      ]
+    },
+    "Jalisco": "Jalisco",
+    "Nuevo León": "Nuevo León",
+    "Baja California": {
+      "name": "Baja California",
+      "aliases": [
+        "Baja"
+      ]
+    },
+    "Chiapas": "Chiapas",
+    "Chihuahua": "Chihuahua",
+    "Oaxaca": "Oaxaca",
+    "Puebla": "Puebla",
+    "Quintana Roo": "Quintana Roo",
+    "Sinaloa": "Sinaloa",
+    "Sonora": "Sonora",
+    "Veracruz de Ignacio de la Llave": "Veracruz",
+    "Yucatán": "Yucatán",
+    "Aguascalientes": "Aguascalientes",
+    "Baja California Sur": "Baja California Sur",
+    "Coahuila de Zaragoza": "Coahuila",
+    "Durango": "Durango",
+    "Guanajuato": "Guanajuato",
+    "Guerrero": "Guerrero",
+    "Hidalgo": "Hidalgo",
+    "Michoacán de Ocampo": "Michoacán",
+    "Morelos": "Morelos",
+    "Querétaro": "Querétaro",
+    "San Luis Potosí": "San Luis Potosí",
+    "Tabasco": "Tabasco",
+    "Tamaulipas": "Tamaulipas",
+    "Zacatecas": "Zacatecas",
+    "Campeche": "Campeche",
+    "Colima": "Colima",
+    "Nayarit": "Nayarit",
+    "Tlaxcala": "Tlaxcala"
+  }
+}

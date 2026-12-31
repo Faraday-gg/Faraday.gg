@@ -1,0 +1,73 @@
+{
+  "es": "¿Qué estado de Estados Unidos visitarías?",
+  "title": "Which U.S. state would you visit?",
+  "description": "Any of the 50 states counts. Type the state's name.",
+  "answers": {
+    "Alaska": "Alaska",
+    "California": "California",
+    "Florida": "Florida",
+    "Hawái": "Hawaii",
+    "Nueva York": {
+      "name": "New York",
+      "aliases": [
+        "New York State"
+      ]
+    },
+    "Texas": "Texas",
+    "Arizona": "Arizona",
+    "Colorado": "Colorado",
+    "Illinois": "Illinois",
+    "Luisiana": "Louisiana",
+    "Massachusetts": "Massachusetts",
+    "Nevada": "Nevada",
+    "Nueva Jersey": "New Jersey",
+    "Oregón": "Oregon",
+    "Pensilvania": "Pennsylvania",
+    "Washington": {
+      "name": "Washington",
+      "aliases": [
+        "Washington State"
+      ]
+    },
+    "Alabama": "Alabama",
+    "Arkansas": "Arkansas",
+    "Carolina del Norte": "North Carolina",
+    "Carolina del Sur": "South Carolina",
+    "Connecticut": "Connecticut",
+    "Georgia": "Georgia",
+    "Idaho": "Idaho",
+    "Indiana": "Indiana",
+    "Iowa": "Iowa",
+    "Kansas": "Kansas",
+    "Kentucky": "Kentucky",
+    "Maine": "Maine",
+    "Maryland": "Maryland",
+    "Míchigan": "Michigan",
+    "Minnesota": "Minnesota",
+    "Misisipi": "Mississippi",
+    "Misuri": "Missouri",
+    "Montana": "Montana",
+    "Nuevo México": "New Mexico",
+    "Ohio": "Ohio",
+    "Oklahoma": "Oklahoma",
+    "Tennessee": "Tennessee",
+    "Utah": "Utah",
+    "Virginia": "Virginia",
+    "Wisconsin": "Wisconsin",
+    "Wyoming": "Wyoming",
+    "Dakota del Norte": "North Dakota",
+    "Dakota del Sur": "South Dakota",
+    "Delaware": "Delaware",
+    "Nebraska": "Nebraska",
+    "Nuevo Hampshire": "New Hampshire",
+    "Vermont": "Vermont",
+    "Rhode Island": "Rhode Island",
+    "Virginia Occidental": "West Virginia"
+  },
+  "excludedGuesses": [
+    "Washington DC",
+    "Washington D.C.",
+    "District of Columbia",
+    "Puerto Rico"
+  ]
+}

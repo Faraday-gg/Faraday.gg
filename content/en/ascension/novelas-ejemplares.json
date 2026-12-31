@@ -1,0 +1,123 @@
+{
+  "es": "Nombra una de las Novelas ejemplares de Cervantes",
+  "title": "Name one of Cervantes's Exemplary Novels",
+  "description": "The twelve novellas in the 1613 collection count. “The Deceitful Marriage” and “The Dialogue of the Dogs” are published together, but each one counts separately. Don Quixote is not one of them.",
+  "answers": {
+    "Rinconete y Cortadillo": {
+      "name": "Rinconete and Cortadillo",
+      "aliases": [
+        "Rinconete & Cortadillo"
+      ]
+    },
+    "El coloquio de los perros": {
+      "name": "The Dialogue of the Dogs",
+      "aliases": [
+        "The Colloquy of the Dogs",
+        "The Dogs' Colloquy",
+        "The Conversation of the Dogs",
+        "Colloquy of the Dogs",
+        "Dogs' Colloquy",
+        "Conversation of the Dogs",
+        "Dialogue of the Dogs"
+      ]
+    },
+    "El licenciado Vidriera": {
+      "name": "The Glass Graduate",
+      "aliases": [
+        "The Lawyer of Glass",
+        "The Licentiate Vidriera",
+        "Doctor Glass-Case",
+        "Lawyer of Glass",
+        "Licentiate Vidriera",
+        "Glass Graduate"
+      ]
+    },
+    "La gitanilla": {
+      "name": "The Little Gypsy Girl",
+      "aliases": [
+        "The Gypsy Girl",
+        "The Little Gypsy",
+        "Gypsy Girl",
+        "Little Gypsy",
+        "Little Gypsy Girl"
+      ]
+    },
+    "El celoso extremeño": {
+      "name": "The Jealous Extremaduran",
+      "aliases": [
+        "The Jealous Old Man from Extremadura",
+        "The Jealous Estremaduran",
+        "Jealous Old Man from Extremadura",
+        "Jealous Estremaduran",
+        "Jealous Extremaduran"
+      ]
+    },
+    "La ilustre fregona": {
+      "name": "The Illustrious Kitchen Maid",
+      "aliases": [
+        "The Illustrious Scullery-Maid",
+        "Illustrious Scullery-Maid",
+        "Illustrious Kitchen Maid"
+      ]
+    },
+    "El casamiento engañoso": {
+      "name": "The Deceitful Marriage",
+      "aliases": [
+        "The Deceptive Marriage",
+        "Deceptive Marriage",
+        "Deceitful Marriage"
+      ]
+    },
+    "La española inglesa": {
+      "name": "The Spanish-English Lady",
+      "aliases": [
+        "The English Spanish Girl",
+        "The Spanish English Girl",
+        "The English Spanish Lady",
+        "English Spanish Girl",
+        "Spanish English Girl",
+        "English Spanish Lady",
+        "Spanish-English Lady"
+      ]
+    },
+    "El amante liberal": {
+      "name": "The Generous Lover",
+      "aliases": [
+        "The Liberal Lover",
+        "Liberal Lover",
+        "Generous Lover"
+      ]
+    },
+    "La fuerza de la sangre": {
+      "name": "The Power of Blood",
+      "aliases": [
+        "The Force of Blood",
+        "Force of Blood",
+        "Power of Blood"
+      ]
+    },
+    "La señora Cornelia": {
+      "name": "Lady Cornelia",
+      "aliases": [
+        "The Lady Cornelia"
+      ]
+    },
+    "Las dos doncellas": {
+      "name": "The Two Damsels",
+      "aliases": [
+        "The Two Maidens",
+        "Two Maidens",
+        "Two Damsels"
+      ]
+    }
+  },
+  "excludedGuesses": [
+    "Don Quixote",
+    "Quixote",
+    "La Galatea",
+    "Persiles",
+    "The Trials of Persiles and Sigismunda",
+    "The Pretended Aunt",
+    "Lazarillo de Tormes"
+  ]
+}

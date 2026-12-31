@@ -1,0 +1,30 @@
+{
+  "es": "Nombra un mineral de la escala de dureza de Mohs",
+  "title": "Name a mineral on the Mohs hardness scale",
+  "description": "Find one of the ten reference minerals, from the softest to the hardest.",
+  "answers": {
+    "Cuarzo": "Quartz",
+    "Diamante": "Diamond",
+    "Talco": "Talc",
+    "Yeso": "Gypsum",
+    "Calcita": "Calcite",
+    "Topacio": "Topaz",
+    "Corindón": "Corundum",
+    "Fluorita": {
+      "name": "Fluorite",
+      "aliases": [
+        "fluorspar"
+      ]
+    },
+    "Ortoclasa": {
+      "name": "Orthoclase",
+      "aliases": [
+        "feldspar",
+        "orthoclase feldspar",
+        "potassium feldspar",
+        "orthose"
+      ]
+    },
+    "Apatito": "Apatite"
+  }
+}

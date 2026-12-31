@@ -1,0 +1,18 @@
+{
+  "es": "¿Qué Nobel de Literatura escribió su obra en español?",
+  "title": "Which Nobel Prize in Literature winner wrote in Spanish?",
+  "description": "Any Spanish-language author who has won the Nobel Prize in Literature through 2026 counts.",
+  "answers": {
+    "Gabriel García Márquez": "Gabriel García Márquez",
+    "Mario Vargas Llosa": "Mario Vargas Llosa",
+    "Pablo Neruda": "Pablo Neruda",
+    "Camilo José Cela": "Camilo José Cela",
+    "Gabriela Mistral": "Gabriela Mistral",
+    "Octavio Paz": "Octavio Paz",
+    "Juan Ramón Jiménez": "Juan Ramón Jiménez",
+    "Vicente Aleixandre": "Vicente Aleixandre",
+    "Jacinto Benavente": "Jacinto Benavente",
+    "Miguel Ángel Asturias": "Miguel Ángel Asturias",
+    "José Echegaray": "José Echegaray"
+  }
+}

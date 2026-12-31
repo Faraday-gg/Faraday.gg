@@ -72,6 +72,8 @@ export function revisarPregunta(es,en,donde){
 // ---------- Traza y Ascensión ----------
 const TRAZA=/^content\/en\/(tendencias[\w-]*\.json)$/,CATEGORÍA=/^content\/en\/ascension\/([\w-]+)\.json$/;
 let banco;const ascensión=()=>banco??=leer('content/ascension.json');
+// Como las compara el juego, a grandes rasgos: sin tildes, sin mayúsculas y sin signos.
+const llana=texto=>String(texto).normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 function revisarTraza(relativa,en){
   const errores=[],avisos=[],es=leer('content/'+TRAZA.exec(relativa)[1]);
   for(const id of Object.keys(en))if(!es.some(una=>una.id===id))errores.push(`${relativa}: la gráfica ${id} no existe en español`);
@@ -104,13 +106,19 @@ function revisarCategoría(relativa,en){
   const suyas=en.answers&&typeof en.answers==='object'&&!Array.isArray(en.answers)?en.answers:{},nombres=new Set(es.answers.map(una=>una.name));
   if(suyas!==en.answers)mal('answers tiene que ser un objeto con el nombre en español de cada respuesta');
   let faltan=0,sobran=0,iguales=0;const vistos=new Map();
+  // En inglés se sigue aceptando el español: una forma inglesa tampoco puede ser el nombre o un alias en español de otra respuesta.
+  for(const una of es.answers)for(const forma of [una.name,...una.aliases||[]])if(!vistos.has(llana(forma)))vistos.set(llana(forma),una.name);
   for(const [nombre,valor] of Object.entries(suyas)){
     if(!nombres.has(nombre)){if(sobran++<5)mal(`la respuesta «${nombre}» no existe en español`);continue}
     const inglés=typeof valor==='string'?valor:valor?.name;
     if(typeof inglés!=='string'||!inglés.trim()){mal(`«${nombre}» no tiene nombre en inglés`);continue}
     if(typeof valor!=='string'&&(Object.keys(valor).some(clave=>!['name','aliases'].includes(clave))||(valor.aliases&&(!Array.isArray(valor.aliases)||valor.aliases.some(uno=>typeof uno!=='string'||!uno.trim())))))mal(`«${nombre}»: solo valen name y aliases, y aliases es una lista de textos`);
     if(inglés===nombre)iguales++;
-    const clave=inglés.toLowerCase();if(vistos.has(clave))mal(`«${nombre}» y «${vistos.get(clave)}» tienen el mismo nombre en inglés: «${inglés}»`);else vistos.set(clave,nombre);
+    // Ni el nombre ni un alias pueden servir para dos respuestas: el juego no sabría cuál es y no carga la categoría.
+    for(const forma of [inglés,...(typeof valor==='string'?[]:valor.aliases||[])]){
+      const clave=llana(forma),otra=vistos.get(clave);
+      if(otra&&otra!==nombre)mal(`«${forma}» vale para «${nombre}» y para «${otra}»`);else vistos.set(clave,nombre);
+    }
   }
   for(const nombre of nombres)if(!(nombre in suyas)&&faltan++<5)mal(`falta la respuesta «${nombre}»`);
   if(faltan>5)mal(`…y faltan ${faltan-5} respuestas más`);if(sobran>5)mal(`…y sobran ${sobran-5} más`);

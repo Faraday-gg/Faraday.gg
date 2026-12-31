@@ -1,0 +1,279 @@
+{
+  "es": "Nombra un objeto doméstico con emoji oficial",
+  "title": "Name a household item that has an official emoji",
+  "description": "Any common household item with an emoji counts: furniture, bathroom, cleaning, kitchen, lights and appliances. Clothes, food, toys and stationery don't.",
+  "answers": {
+    "cama": "bed",
+    "ducha": "shower",
+    "inodoro": {
+      "name": "toilet",
+      "aliases": [
+        "loo",
+        "WC"
+      ]
+    },
+    "puerta": "door",
+    "silla": "chair",
+    "bañera": {
+      "name": "bathtub",
+      "aliases": [
+        "bath",
+        "tub"
+      ]
+    },
+    "carrito de la compra": {
+      "name": "shopping cart",
+      "aliases": [
+        "shopping trolley",
+        "cart"
+      ]
+    },
+    "cubo": {
+      "name": "bucket",
+      "aliases": [
+        "pail"
+      ]
+    },
+    "escoba": "broom",
+    "espejo": "mirror",
+    "esponja": "sponge",
+    "extintor": {
+      "name": "fire extinguisher",
+      "aliases": [
+        "extinguisher"
+      ]
+    },
+    "jabón": {
+      "name": "soap",
+      "aliases": [
+        "bar of soap"
+      ]
+    },
+    "sofá y lámpara": {
+      "name": "couch and lamp",
+      "aliases": [
+        "couch",
+        "sofa",
+        "lamp",
+        "settee",
+        "couch & lamp"
+      ]
+    },
+    "ventana": "window",
+    "ascensor": {
+      "name": "elevator",
+      "aliases": [
+        "lift"
+      ]
+    },
+    "bote de crema": {
+      "name": "lotion bottle",
+      "aliases": [
+        "lotion",
+        "shampoo",
+        "cream"
+      ]
+    },
+    "burbujas": "bubbles",
+    "cepillo de dientes": "toothbrush",
+    "cesta": {
+      "name": "basket",
+      "aliases": [
+        "laundry basket"
+      ]
+    },
+    "cuchilla de afeitar": {
+      "name": "razor",
+      "aliases": [
+        "shaver"
+      ]
+    },
+    "desatascador": "plunger",
+    "imperdible": "safety pin",
+    "rollo de papel": {
+      "name": "roll of paper",
+      "aliases": [
+        "toilet paper",
+        "paper towel",
+        "toilet roll"
+      ]
+    },
+    "trampa de ratones": "mousetrap",
+    "televisión": {
+      "name": "television",
+      "aliases": [
+        "TV",
+        "telly"
+      ]
+    },
+    "cuchara": "spoon",
+    "tenedor": {
+      "name": "fork",
+      "aliases": [
+        "fork and knife",
+        "cutlery",
+        "silverware"
+      ]
+    },
+    "cuchillo de cocina": {
+      "name": "kitchen knife",
+      "aliases": [
+        "knife"
+      ]
+    },
+    "plato": {
+      "name": "plate",
+      "aliases": [
+        "fork and knife with plate",
+        "dish"
+      ]
+    },
+    "sartén": {
+      "name": "frying pan",
+      "aliases": [
+        "skillet",
+        "cooking pan"
+      ]
+    },
+    "tetera": "teapot",
+    "palillos": "chopsticks",
+    "vela": "candle",
+    "lámpara de aceite": {
+      "name": "oil lamp",
+      "aliases": [
+        "diya lamp",
+        "diya"
+      ]
+    },
+    "bombilla": {
+      "name": "light bulb",
+      "aliases": [
+        "bulb"
+      ]
+    },
+    "reloj despertador": {
+      "name": "alarm clock",
+      "aliases": [
+        "clock"
+      ]
+    },
+    "reloj de sobremesa": {
+      "name": "mantelpiece clock",
+      "aliases": [
+        "mantel clock"
+      ]
+    },
+    "llave": "key",
+    "papelera": {
+      "name": "wastebasket",
+      "aliases": [
+        "trash can",
+        "trash",
+        "garbage can",
+        "waste bin",
+        "bin"
+      ]
+    },
+    "planta de maceta": {
+      "name": "potted plant",
+      "aliases": [
+        "houseplant",
+        "plant"
+      ]
+    },
+    "ánfora": {
+      "name": "amphora",
+      "aliases": [
+        "vase",
+        "jug",
+        "urn"
+      ]
+    },
+    "cuadro enmarcado": {
+      "name": "framed picture",
+      "aliases": [
+        "picture frame",
+        "painting",
+        "frame"
+      ]
+    },
+    "teléfono": {
+      "name": "telephone",
+      "aliases": [
+        "phone",
+        "landline"
+      ]
+    },
+    "tarro": "jar",
+    "vaso": {
+      "name": "glass",
+      "aliases": [
+        "drinking glass",
+        "glass of milk"
+      ]
+    },
+    "taza": {
+      "name": "cup",
+      "aliases": [
+        "mug",
+        "teacup",
+        "coffee cup"
+      ]
+    },
+    "copa": {
+      "name": "wine glass",
+      "aliases": [
+        "goblet"
+      ]
+    },
+    "olla": {
+      "name": "pot",
+      "aliases": [
+        "cooking pot",
+        "saucepan"
+      ]
+    },
+    "cuenco": "bowl",
+    "biberón": "baby bottle",
+    "candado": {
+      "name": "padlock",
+      "aliases": [
+        "lock"
+      ]
+    },
+    "escalera": {
+      "name": "ladder",
+      "aliases": [
+        "stepladder"
+      ]
+    },
+    "enchufe": {
+      "name": "electric plug",
+      "aliases": [
+        "plug"
+      ]
+    },
+    "tijeras": "scissors",
+    "radio": "radio",
+    "ordenador": {
+      "name": "computer",
+      "aliases": [
+        "laptop",
+        "PC"
+      ]
+    },
+    "peine": {
+      "name": "comb",
+      "aliases": [
+        "hair pick"
+      ]
+    },
+    "linterna": {
+      "name": "flashlight",
+      "aliases": [
+        "torch"
+      ]
+    },
+    "caja de herramientas": "toolbox"
+  }
+}

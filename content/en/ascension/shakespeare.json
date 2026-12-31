@@ -1,0 +1,220 @@
+{
+  "es": "Si vas al teatro a ver a Shakespeare, ¿qué obra eliges?",
+  "title": "If you go to the theater to see Shakespeare, which play do you choose?",
+  "description": "The plays in the Folger catalog count. You can use the full title or one of its usual short forms.",
+  "answers": {
+    "Hamlet": "Hamlet",
+    "Macbeth": {
+      "name": "Macbeth",
+      "aliases": [
+        "The Scottish Play",
+        "Scottish Play"
+      ]
+    },
+    "Otelo": "Othello",
+    "Romeo y Julieta": {
+      "name": "Romeo and Juliet",
+      "aliases": [
+        "Romeo & Juliet"
+      ]
+    },
+    "El mercader de Venecia": {
+      "name": "The Merchant of Venice",
+      "aliases": [
+        "Merchant of Venice"
+      ]
+    },
+    "El rey Lear": {
+      "name": "King Lear",
+      "aliases": [
+        "Lear"
+      ]
+    },
+    "Julio César": "Julius Caesar",
+    "La tempestad": {
+      "name": "The Tempest",
+      "aliases": [
+        "Tempest"
+      ]
+    },
+    "Sueño de una noche de verano": {
+      "name": "A Midsummer Night's Dream",
+      "aliases": [
+        "Midsummer Night's Dream"
+      ]
+    },
+    "Antonio y Cleopatra": {
+      "name": "Antony and Cleopatra",
+      "aliases": [
+        "Antony & Cleopatra"
+      ]
+    },
+    "Como gustéis": "As You Like It",
+    "Enrique V": {
+      "name": "Henry V",
+      "aliases": [
+        "Henry 5"
+      ]
+    },
+    "Enrique VIII": {
+      "name": "Henry VIII",
+      "aliases": [
+        "Henry 8"
+      ]
+    },
+    "La fierecilla domada": {
+      "name": "The Taming of the Shrew",
+      "aliases": [
+        "Taming of the Shrew"
+      ]
+    },
+    "Las alegres comadres de Windsor": {
+      "name": "The Merry Wives of Windsor",
+      "aliases": [
+        "Merry Wives of Windsor"
+      ]
+    },
+    "Mucho ruido y pocas nueces": {
+      "name": "Much Ado About Nothing",
+      "aliases": [
+        "Much Ado"
+      ]
+    },
+    "Noche de reyes": {
+      "name": "Twelfth Night",
+      "aliases": [
+        "What You Will",
+        "Twelfth Night, or What You Will"
+      ]
+    },
+    "Ricardo III": {
+      "name": "Richard III",
+      "aliases": [
+        "Richard 3"
+      ]
+    },
+    "Bien está lo que bien acaba": {
+      "name": "All's Well That Ends Well",
+      "aliases": [
+        "All's Well"
+      ]
+    },
+    "Cimbelino": "Cymbeline",
+    "Coriolano": "Coriolanus",
+    "Cuento de invierno": {
+      "name": "The Winter's Tale",
+      "aliases": [
+        "Winter's Tale"
+      ]
+    },
+    "El rey Juan": "King John",
+    "Enrique IV parte 1": {
+      "name": "Henry IV, Part 1",
+      "aliases": [
+        "Henry IV",
+        "Henry IV Part I",
+        "Henry IV Part One",
+        "1 Henry IV",
+        "Henry 4"
+      ]
+    },
+    "Enrique IV parte 2": {
+      "name": "Henry IV, Part 2",
+      "aliases": [
+        "Henry IV Part II",
+        "Henry IV Part Two",
+        "2 Henry IV"
+      ]
+    },
+    "Enrique VI parte 1": {
+      "name": "Henry VI, Part 1",
+      "aliases": [
+        "Henry VI",
+        "Henry VI Part I",
+        "Henry VI Part One",
+        "1 Henry VI",
+        "Henry 6"
+      ]
+    },
+    "Enrique VI parte 2": {
+      "name": "Henry VI, Part 2",
+      "aliases": [
+        "Henry VI Part II",
+        "Henry VI Part Two",
+        "2 Henry VI"
+      ]
+    },
+    "Enrique VI parte 3": {
+      "name": "Henry VI, Part 3",
+      "aliases": [
+        "Henry VI Part III",
+        "Henry VI Part Three",
+        "3 Henry VI"
+      ]
+    },
+    "La comedia de las equivocaciones": {
+      "name": "The Comedy of Errors",
+      "aliases": [
+        "Comedy of Errors"
+      ]
+    },
+    "Los dos hidalgos de Verona": {
+      "name": "The Two Gentlemen of Verona",
+      "aliases": [
+        "Two Gentlemen of Verona"
+      ]
+    },
+    "Medida por medida": "Measure for Measure",
+    "Pericles": {
+      "name": "Pericles",
+      "aliases": [
+        "Pericles, Prince of Tyre"
+      ]
+    },
+    "Ricardo II": {
+      "name": "Richard II",
+      "aliases": [
+        "Richard 2"
+      ]
+    },
+    "Timón de Atenas": "Timon of Athens",
+    "Tito Andrónico": {
+      "name": "Titus Andronicus",
+      "aliases": [
+        "Titus"
+      ]
+    },
+    "Trabajos de amor perdidos": {
+      "name": "Love's Labor's Lost",
+      "aliases": [
+        "Love's Labour's Lost"
+      ]
+    },
+    "Troilo y Crésida": {
+      "name": "Troilus and Cressida",
+      "aliases": [
+        "Troilus & Cressida"
+      ]
+    },
+    "Los dos nobles caballeros": {
+      "name": "The Two Noble Kinsmen",
+      "aliases": [
+        "Two Noble Kinsmen"
+      ]
+    }
+  },
+  "excludedGuesses": [
+    "Henry",
+    "Richard",
+    "Henry IV Part 3",
+    "Henry VII",
+    "Henry III",
+    "Henry II",
+    "Henry I",
+    "Henry IX",
+    "Richard I",
+    "Richard IV",
+    "Richard V",
+    "Richard VI"
+  ]
+}

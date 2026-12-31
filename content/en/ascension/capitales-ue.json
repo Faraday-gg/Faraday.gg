@@ -1,0 +1,39 @@
+{
+  "es": "¿Qué ciudad es capital de un país de la Unión Europea?",
+  "title": "Which city is the capital of a European Union country?",
+  "description": "Name the capital of one of the 27 EU countries. Its usual name in English or in the local language counts.",
+  "answers": {
+    "Berlín": "Berlin",
+    "Lisboa": "Lisbon",
+    "Madrid": "Madrid",
+    "París": "Paris",
+    "Roma": "Rome",
+    "Ámsterdam": "Amsterdam",
+    "Atenas": "Athens",
+    "Bruselas": "Brussels",
+    "Dublín": "Dublin",
+    "Estocolmo": "Stockholm",
+    "Praga": "Prague",
+    "Viena": "Vienna",
+    "Bucarest": "Bucharest",
+    "Budapest": "Budapest",
+    "Copenhague": "Copenhagen",
+    "Helsinki": "Helsinki",
+    "Sofía": "Sofia",
+    "Varsovia": "Warsaw",
+    "Bratislava": "Bratislava",
+    "Luxemburgo": {
+      "name": "Luxembourg",
+      "aliases": [
+        "Luxembourg City"
+      ]
+    },
+    "Riga": "Riga",
+    "Tallin": "Tallinn",
+    "Vilna": "Vilnius",
+    "Zagreb": "Zagreb",
+    "La Valeta": "Valletta",
+    "Liubliana": "Ljubljana",
+    "Nicosia": "Nicosia"
+  }
+}

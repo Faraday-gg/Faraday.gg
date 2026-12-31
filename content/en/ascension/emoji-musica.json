@@ -1,0 +1,82 @@
+{
+  "es": "Nombra un instrumento musical con emoji oficial",
+  "title": "Name a musical instrument that has an official emoji",
+  "description": "Any musical instrument with an emoji counts.",
+  "answers": {
+    "guitarra": {
+      "name": "guitar",
+      "aliases": [
+        "electric guitar",
+        "acoustic guitar",
+        "Spanish guitar"
+      ]
+    },
+    "teclado musical": {
+      "name": "piano",
+      "aliases": [
+        "keyboard",
+        "musical keyboard",
+        "synthesizer",
+        "grand piano"
+      ]
+    },
+    "arpa": "harp",
+    "flauta": {
+      "name": "flute",
+      "aliases": [
+        "recorder"
+      ]
+    },
+    "saxofón": {
+      "name": "saxophone",
+      "aliases": [
+        "sax"
+      ]
+    },
+    "tambor": {
+      "name": "drum",
+      "aliases": [
+        "drums",
+        "snare drum",
+        "drum kit",
+        "drum set"
+      ]
+    },
+    "trompeta": "trumpet",
+    "violín": {
+      "name": "violin",
+      "aliases": [
+        "fiddle"
+      ]
+    },
+    "acordeón": "accordion",
+    "maracas": "maracas",
+    "banjo": "banjo",
+    "tamboril": {
+      "name": "long drum",
+      "aliases": [
+        "conga",
+        "djembe"
+      ]
+    },
+    "trombón": "trombone",
+    "corneta de posta": {
+      "name": "postal horn",
+      "aliases": [
+        "horn",
+        "bugle",
+        "post horn"
+      ]
+    },
+    "campana": {
+      "name": "bell",
+      "aliases": [
+        "handbell"
+      ]
+    }
+  },
+  "excludedGuesses": [
+    "bass",
+    "bass guitar"
+  ]
+}

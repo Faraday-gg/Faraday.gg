@@ -1,0 +1,44 @@
+{
+  "es": "¿En qué país o territorio es oficial el español?",
+  "title": "Name a country or territory where Spanish is an official language",
+  "description": "The 20 countries with Spanish as an official language count, plus Puerto Rico. Countries where it is widely spoken but not official, like the United States or Andorra, don't count.",
+  "answers": {
+    "España": "Spain",
+    "México": "Mexico",
+    "Argentina": "Argentina",
+    "Colombia": "Colombia",
+    "Chile": "Chile",
+    "Perú": "Peru",
+    "Venezuela": "Venezuela",
+    "Cuba": "Cuba",
+    "Uruguay": "Uruguay",
+    "Ecuador": "Ecuador",
+    "Bolivia": "Bolivia",
+    "Paraguay": "Paraguay",
+    "Costa Rica": "Costa Rica",
+    "Panamá": "Panama",
+    "República Dominicana": {
+      "name": "Dominican Republic",
+      "aliases": [
+        "The Dominican Republic"
+      ]
+    },
+    "Guatemala": "Guatemala",
+    "Honduras": "Honduras",
+    "El Salvador": "El Salvador",
+    "Nicaragua": "Nicaragua",
+    "Puerto Rico": "Puerto Rico",
+    "Guinea Ecuatorial": "Equatorial Guinea"
+  },
+  "excludedGuesses": [
+    "United States",
+    "USA",
+    "Brazil",
+    "Philippines",
+    "Andorra",
+    "Belize",
+    "Gibraltar",
+    "Western Sahara",
+    "Dominica"
+  ]
+}

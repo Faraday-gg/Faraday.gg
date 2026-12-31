@@ -1,0 +1,116 @@
+{
+  "es": "Nombra un país o territorio de Asia",
+  "title": "Name a country or territory in Asia",
+  "description": "Countries count, and so do territories with a name of their own, Palestine included. Russia counts in Europe, and Egypt in Africa.",
+  "answers": {
+    "China": "China",
+    "India": "India",
+    "Japón": "Japan",
+    "Afganistán": "Afghanistan",
+    "Arabia Saudí": "Saudi Arabia",
+    "Bangladés": "Bangladesh",
+    "Catar": "Qatar",
+    "Corea del Norte": {
+      "name": "North Korea",
+      "aliases": [
+        "DPRK"
+      ]
+    },
+    "Corea del Sur": {
+      "name": "South Korea",
+      "aliases": [
+        "Republic of Korea",
+        "Korea"
+      ]
+    },
+    "Emiratos Árabes Unidos": {
+      "name": "United Arab Emirates",
+      "aliases": [
+        "UAE",
+        "Emirates"
+      ]
+    },
+    "Filipinas": {
+      "name": "Philippines",
+      "aliases": [
+        "The Philippines"
+      ]
+    },
+    "Indonesia": "Indonesia",
+    "Irak": "Iraq",
+    "Irán": "Iran",
+    "Israel": "Israel",
+    "Jordania": "Jordan",
+    "Kuwait": "Kuwait",
+    "Líbano": "Lebanon",
+    "Malasia": "Malaysia",
+    "Pakistán": "Pakistan",
+    "Singapur": "Singapore",
+    "Siria": "Syria",
+    "Tailandia": "Thailand",
+    "Turquía": {
+      "name": "Turkey",
+      "aliases": [
+        "Türkiye"
+      ]
+    },
+    "Vietnam": "Vietnam",
+    "Armenia": "Armenia",
+    "Azerbaiyán": "Azerbaijan",
+    "Baréin": "Bahrain",
+    "Brunéi": "Brunei",
+    "Camboya": "Cambodia",
+    "Chipre": "Cyprus",
+    "Georgia": "Georgia",
+    "Kazajistán": "Kazakhstan",
+    "Kirguistán": "Kyrgyzstan",
+    "Laos": "Laos",
+    "Maldivas": {
+      "name": "Maldives",
+      "aliases": [
+        "The Maldives"
+      ]
+    },
+    "Mongolia": "Mongolia",
+    "Myanmar (Birmania)": {
+      "name": "Myanmar",
+      "aliases": [
+        "Burma"
+      ]
+    },
+    "Nepal": "Nepal",
+    "Omán": "Oman",
+    "RAE de Hong Kong (China)": "Hong Kong",
+    "RAE de Macao (China)": {
+      "name": "Macau",
+      "aliases": [
+        "Macao"
+      ]
+    },
+    "Sri Lanka": "Sri Lanka",
+    "Taiwán": "Taiwan",
+    "Tayikistán": "Tajikistan",
+    "Territorios Palestinos": {
+      "name": "Palestine",
+      "aliases": [
+        "Palestinian Territories",
+        "State of Palestine"
+      ]
+    },
+    "Turkmenistán": "Turkmenistan",
+    "Uzbekistán": "Uzbekistan",
+    "Yemen": "Yemen",
+    "Timor-Leste": {
+      "name": "East Timor",
+      "aliases": [
+        "Timor-Leste"
+      ]
+    },
+    "Bután": "Bhutan"
+  },
+  "excludedGuesses": [
+    "Falkland Islands",
+    "Falklands",
+    "Malvinas"
+  ]
+}

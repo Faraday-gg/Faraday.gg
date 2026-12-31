@@ -1,0 +1,73 @@
+{
+  "es": "¿Qué deporte se disputó en los Juegos de Invierno de 2026?",
+  "title": "Which sport was contested at the 2026 Winter Olympics?",
+  "description": "The sports and disciplines on the Milano Cortina program count.",
+  "answers": {
+    "Esquí alpino": {
+      "name": "Alpine skiing",
+      "aliases": [
+        "skiing",
+        "downhill",
+        "downhill skiing",
+        "giant slalom",
+        "super-G"
+      ]
+    },
+    "Hockey sobre hielo": "Ice hockey",
+    "Patinaje artístico": {
+      "name": "Figure skating",
+      "aliases": [
+        "ice dancing",
+        "ice dance",
+        "ice skating",
+        "pairs skating"
+      ]
+    },
+    "Snowboard": {
+      "name": "Snowboarding",
+      "aliases": [
+        "halfpipe",
+        "big air"
+      ]
+    },
+    "Curling": "Curling",
+    "Esquí de fondo": "Cross-country skiing",
+    "Patinaje de velocidad": {
+      "name": "Speed skating",
+      "aliases": [
+        "long track speed skating"
+      ]
+    },
+    "Saltos de esquí": "Ski jumping",
+    "Biatlón": "Biathlon",
+    "Bobsleigh": {
+      "name": "Bobsled",
+      "aliases": [
+        "bobsleigh"
+      ]
+    },
+    "Esquí acrobático": {
+      "name": "Freestyle skiing",
+      "aliases": [
+        "ski cross",
+        "moguls",
+        "aerials"
+      ]
+    },
+    "Luge": "Luge",
+    "Patinaje de velocidad en pista corta": {
+      "name": "Short track speed skating",
+      "aliases": [
+        "short track"
+      ]
+    },
+    "Skeleton": "Skeleton",
+    "Combinada nórdica": "Nordic combined",
+    "Esquí de montaña": {
+      "name": "Ski mountaineering",
+      "aliases": [
+        "skimo"
+      ]
+    }
+  }
+}

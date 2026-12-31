@@ -1,0 +1,31 @@
+{
+  "es": "¿Qué elemento químico tiene un símbolo de una sola letra?",
+  "title": "Which chemical element has a one-letter symbol?",
+  "description": "You can type the element's name or its current symbol in the periodic table.",
+  "answers": {
+    "Azufre": {
+      "name": "Sulfur",
+      "aliases": [
+        "Sulphur"
+      ]
+    },
+    "Carbono": "Carbon",
+    "Hidrógeno": "Hydrogen",
+    "Nitrógeno": "Nitrogen",
+    "Oxígeno": "Oxygen",
+    "Flúor": "Fluorine",
+    "Fósforo": "Phosphorus",
+    "Potasio": "Potassium",
+    "Uranio": "Uranium",
+    "Yodo": "Iodine",
+    "Boro": "Boron",
+    "Wolframio": {
+      "name": "Tungsten",
+      "aliases": [
+        "Wolfram"
+      ]
+    },
+    "Vanadio": "Vanadium",
+    "Itrio": "Yttrium"
+  }
+}

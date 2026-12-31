@@ -1,0 +1,219 @@
+{
+  "es": "¿Qué película estrenó Walt Disney Animation Studios?",
+  "title": "Which movie did Walt Disney Animation Studios release?",
+  "description": "That studio's feature films through Hexed (2026) count. The title from your country counts too.",
+  "answers": {
+    "Aladdín": "Aladdin",
+    "Blancanieves y los siete enanitos": {
+      "name": "Snow White and the Seven Dwarfs",
+      "aliases": [
+        "Snow White",
+        "Snow White & the Seven Dwarfs"
+      ]
+    },
+    "Cenicienta": "Cinderella",
+    "El rey león": {
+      "name": "The Lion King",
+      "aliases": [
+        "Lion King"
+      ]
+    },
+    "Encanto": "Encanto",
+    "Frozen": "Frozen",
+    "La bella y la bestia": {
+      "name": "Beauty and the Beast",
+      "aliases": [
+        "Beauty & the Beast"
+      ]
+    },
+    "La sirenita": {
+      "name": "The Little Mermaid",
+      "aliases": [
+        "Little Mermaid"
+      ]
+    },
+    "Mulán": "Mulan",
+    "Vaiana": "Moana",
+    "101 dálmatas": {
+      "name": "One Hundred and One Dalmatians",
+      "aliases": [
+        "101 Dalmatians",
+        "One Hundred & One Dalmatians"
+      ]
+    },
+    "Alicia en el país de las maravillas": "Alice in Wonderland",
+    "Bambi": "Bambi",
+    "Dumbo": "Dumbo",
+    "El libro de la selva": {
+      "name": "The Jungle Book",
+      "aliases": [
+        "Jungle Book"
+      ]
+    },
+    "Enredados": "Tangled",
+    "Hércules": "Hercules",
+    "La bella durmiente": "Sleeping Beauty",
+    "Lilo y Stitch": "Lilo & Stitch",
+    "Peter Pan": "Peter Pan",
+    "Pinocho": "Pinocchio",
+    "Pocahontas": "Pocahontas",
+    "Tarzán": "Tarzan",
+    "Zootrópolis": {
+      "name": "Zootopia",
+      "aliases": [
+        "Zootropolis"
+      ]
+    },
+    "Big Hero 6": "Big Hero 6",
+    "Bolt": "Bolt",
+    "El jorobado de Notre Dame": {
+      "name": "The Hunchback of Notre Dame",
+      "aliases": [
+        "Hunchback of Notre Dame"
+      ]
+    },
+    "Frozen 2": {
+      "name": "Frozen 2",
+      "aliases": [
+        "Frozen II"
+      ]
+    },
+    "La dama y el vagabundo": {
+      "name": "Lady and the Tramp",
+      "aliases": [
+        "Lady & the Tramp"
+      ]
+    },
+    "La espada en la piedra": {
+      "name": "The Sword in the Stone",
+      "aliases": [
+        "Sword in the Stone"
+      ]
+    },
+    "Los aristogatos": {
+      "name": "The Aristocats",
+      "aliases": [
+        "Aristocats"
+      ]
+    },
+    "Ralph rompe Internet": {
+      "name": "Ralph Breaks the Internet",
+      "aliases": [
+        "Wreck-It Ralph 2"
+      ]
+    },
+    "Raya y el último dragón": {
+      "name": "Raya and the Last Dragon",
+      "aliases": [
+        "Raya & the Last Dragon"
+      ]
+    },
+    "Robin Hood": "Robin Hood",
+    "¡Rompe Ralph!": "Wreck-It Ralph",
+    "Tiana y el sapo": {
+      "name": "The Princess and the Frog",
+      "aliases": [
+        "Princess and the Frog",
+        "Princess & the Frog"
+      ]
+    },
+    "Tod y Toby": {
+      "name": "The Fox and the Hound",
+      "aliases": [
+        "Fox and the Hound",
+        "Fox & the Hound"
+      ]
+    },
+    "Vaiana 2": "Moana 2",
+    "Atlantis El imperio perdido": {
+      "name": "Atlantis: The Lost Empire",
+      "aliases": [
+        "Atlantis"
+      ]
+    },
+    "Basil el ratón superdetective": {
+      "name": "The Great Mouse Detective",
+      "aliases": [
+        "Basil the Great Mouse Detective",
+        "Great Mouse Detective"
+      ]
+    },
+    "Bernardo y Bianca": {
+      "name": "The Rescuers",
+      "aliases": [
+        "Rescuers"
+      ]
+    },
+    "Bernardo y Bianca en Cangurolandia": {
+      "name": "The Rescuers Down Under",
+      "aliases": [
+        "Rescuers Down Under"
+      ]
+    },
+    "Chicken Little": "Chicken Little",
+    "Descubriendo a los Robinson": "Meet the Robinsons",
+    "Dinosaurio": "Dinosaur",
+    "El emperador y sus locuras": {
+      "name": "The Emperor's New Groove",
+      "aliases": [
+        "Emperor's New Groove"
+      ]
+    },
+    "El planeta del tesoro": "Treasure Planet",
+    "Fantasía": "Fantasia",
+    "Fantasía 2000": "Fantasia 2000",
+    "Hermano oso": "Brother Bear",
+    "Mundo extraño": "Strange World",
+    "Oliver y su pandilla": {
+      "name": "Oliver & Company",
+      "aliases": [
+        "Oliver and Company"
+      ]
+    },
+    "Vacas vaqueras": "Home on the Range",
+    "Winnie the Pooh": "Winnie the Pooh",
+    "Wish": "Wish",
+    "Las aventuras de Bongo Mickey y las judías mágicas": {
+      "name": "Fun and Fancy Free",
+      "aliases": [
+        "Fun & Fancy Free"
+      ]
+    },
+    "Las aventuras de Ichabod y el señor Sapo": {
+      "name": "The Adventures of Ichabod and Mr. Toad",
+      "aliases": [
+        "Ichabod and Mr. Toad",
+        "Adventures of Ichabod and Mr. Toad",
+        "Adventures of Ichabod & Mr. Toad"
+      ]
+    },
+    "Lo mejor de Winnie the Pooh": {
+      "name": "The Many Adventures of Winnie the Pooh",
+      "aliases": [
+        "Many Adventures of Winnie the Pooh"
+      ]
+    },
+    "Los tres caballeros": {
+      "name": "The Three Caballeros",
+      "aliases": [
+        "Three Caballeros"
+      ]
+    },
+    "Música maestro": "Make Mine Music",
+    "Saludos amigos": "Saludos Amigos",
+    "Taron y el caldero mágico": {
+      "name": "The Black Cauldron",
+      "aliases": [
+        "Black Cauldron"
+      ]
+    },
+    "Tiempo de melodía": "Melody Time",
+    "Zootrópolis 2": {
+      "name": "Zootopia 2",
+      "aliases": [
+        "Zootropolis 2"
+      ]
+    },
+    "Hechizo: Bienvenidos a Hexe": "Hexed"
+  }
+}

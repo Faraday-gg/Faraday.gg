@@ -1,0 +1,295 @@
+{
+  "es": "Nombra un vehículo o medio de transporte con emoji oficial",
+  "title": "Name a vehicle or means of transport that has an official emoji",
+  "description": "Any vehicle or means of transport with an emoji counts.",
+  "answers": {
+    "autobús": {
+      "name": "bus",
+      "aliases": [
+        "oncoming bus",
+        "coach"
+      ]
+    },
+    "avión": {
+      "name": "airplane",
+      "aliases": [
+        "plane",
+        "aeroplane",
+        "jet"
+      ]
+    },
+    "barco": {
+      "name": "ship",
+      "aliases": [
+        "boat"
+      ]
+    },
+    "bicicleta": {
+      "name": "bicycle",
+      "aliases": [
+        "bike"
+      ]
+    },
+    "coche": {
+      "name": "car",
+      "aliases": [
+        "automobile",
+        "auto"
+      ]
+    },
+    "moto": {
+      "name": "motorcycle",
+      "aliases": [
+        "motorbike"
+      ]
+    },
+    "taxi": {
+      "name": "taxi",
+      "aliases": [
+        "cab",
+        "taxicab"
+      ]
+    },
+    "tren": "train",
+    "ambulancia": "ambulance",
+    "avioneta": {
+      "name": "small airplane",
+      "aliases": [
+        "small plane",
+        "light aircraft",
+        "propeller plane"
+      ]
+    },
+    "barco de pasajeros": {
+      "name": "passenger ship",
+      "aliases": [
+        "cruise ship",
+        "ocean liner"
+      ]
+    },
+    "camión articulado": {
+      "name": "semi truck",
+      "aliases": [
+        "articulated lorry",
+        "truck",
+        "tractor-trailer",
+        "18-wheeler",
+        "big rig",
+        "lorry"
+      ]
+    },
+    "camión de reparto": {
+      "name": "delivery truck",
+      "aliases": [
+        "moving truck",
+        "delivery van",
+        "box truck"
+      ]
+    },
+    "camioneta": {
+      "name": "pickup truck",
+      "aliases": [
+        "pickup"
+      ]
+    },
+    "coche de bomberos": {
+      "name": "fire engine",
+      "aliases": [
+        "fire truck"
+      ]
+    },
+    "coche de policía": {
+      "name": "police car",
+      "aliases": [
+        "patrol car",
+        "cop car",
+        "squad car"
+      ]
+    },
+    "cohete": {
+      "name": "rocket",
+      "aliases": [
+        "spaceship",
+        "space rocket"
+      ]
+    },
+    "ferri": {
+      "name": "ferry",
+      "aliases": [
+        "ferry boat"
+      ]
+    },
+    "helicóptero": {
+      "name": "helicopter",
+      "aliases": [
+        "chopper"
+      ]
+    },
+    "lancha motora": {
+      "name": "motorboat",
+      "aliases": [
+        "speedboat",
+        "yacht",
+        "powerboat"
+      ]
+    },
+    "metro": {
+      "name": "subway",
+      "aliases": [
+        "metro",
+        "underground",
+        "the tube"
+      ]
+    },
+    "minibús": {
+      "name": "minibus",
+      "aliases": [
+        "van",
+        "minivan"
+      ]
+    },
+    "monopatín": "skateboard",
+    "patines": {
+      "name": "roller skates",
+      "aliases": [
+        "roller skate"
+      ]
+    },
+    "patinete": {
+      "name": "kick scooter",
+      "aliases": [
+        "electric scooter",
+        "e-scooter"
+      ]
+    },
+    "tractor": "tractor",
+    "tranvía": {
+      "name": "tram",
+      "aliases": [
+        "streetcar",
+        "trolley"
+      ]
+    },
+    "tren de alta velocidad": {
+      "name": "high-speed train",
+      "aliases": [
+        "bullet train"
+      ]
+    },
+    "velero": {
+      "name": "sailboat",
+      "aliases": [
+        "sailing boat"
+      ]
+    },
+    "canoa": {
+      "name": "canoe",
+      "aliases": [
+        "kayak"
+      ]
+    },
+    "coche de carreras": {
+      "name": "race car",
+      "aliases": [
+        "racing car",
+        "Formula 1 car"
+      ]
+    },
+    "locomotora de vapor": {
+      "name": "steam locomotive",
+      "aliases": [
+        "locomotive",
+        "steam train",
+        "steam engine"
+      ]
+    },
+    "mototaxi": {
+      "name": "auto rickshaw",
+      "aliases": [
+        "tuk-tuk",
+        "rickshaw"
+      ]
+    },
+    "paracaídas": "parachute",
+    "platillo volante": {
+      "name": "flying saucer",
+      "aliases": [
+        "UFO"
+      ]
+    },
+    "satélite": "satellite",
+    "scooter": {
+      "name": "motor scooter",
+      "aliases": [
+        "moped",
+        "scooter"
+      ]
+    },
+    "teleférico": {
+      "name": "aerial tramway",
+      "aliases": [
+        "cable car",
+        "gondola"
+      ]
+    },
+    "tren ligero": {
+      "name": "light rail",
+      "aliases": [
+        "light rail train"
+      ]
+    },
+    "trolebús": {
+      "name": "trolleybus",
+      "aliases": [
+        "trolley bus"
+      ]
+    },
+    "vagón": {
+      "name": "railway car",
+      "aliases": [
+        "railroad car",
+        "train car",
+        "rail car"
+      ]
+    },
+    "vagón de tranvía": "tram car",
+    "ferrocarril de montaña": "mountain railway",
+    "ferrocarril de suspensión": "suspension railway",
+    "silla de ruedas eléctrica": {
+      "name": "motorized wheelchair",
+      "aliases": [
+        "electric wheelchair",
+        "power wheelchair"
+      ]
+    },
+    "silla de ruedas manual": {
+      "name": "manual wheelchair",
+      "aliases": [
+        "wheelchair"
+      ]
+    },
+    "teleférico de montaña": {
+      "name": "mountain cableway",
+      "aliases": [
+        "mountain cable car"
+      ]
+    },
+    "vehículo deportivo utilitario": {
+      "name": "SUV",
+      "aliases": [
+        "sport utility vehicle",
+        "jeep",
+        "off-roader"
+      ]
+    },
+    "monorraíl": "monorail",
+    "trineo": {
+      "name": "sled",
+      "aliases": [
+        "sleigh",
+        "sledge",
+        "toboggan"
+      ]
+    }
+  }
+}
