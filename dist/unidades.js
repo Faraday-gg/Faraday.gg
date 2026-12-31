@@ -84,7 +84,7 @@
   const dicha=(q,opcion)=>{const o=describir(q).opciones.find(o=>o.id===opcion);return !o||o.original?q.unit:o.largo};
   const elegida=caja=>caja?.querySelector?.('[data-unidad]')?.dataset.unidad;
 
-  let abierta=null,activa=0;
+  let abierta=null,activa=0,espacio=false;
   const partes=caja=>({boton:caja.querySelector('.unidad-boton'),lista:caja.querySelector('.unidad-lista'),opciones:[...caja.querySelectorAll('.unidad-opcion')]});
   function activar(i){
     const {boton,opciones}=partes(abierta);activa=(i+opciones.length)%opciones.length;
@@ -128,10 +128,15 @@
       if(!abierta){if(boton&&(key==='ArrowDown'||key==='ArrowUp')){event.preventDefault();desplegar(boton.closest('.unidad'))}return}
       const total=partes(abierta).opciones.length,ir={ArrowDown:activa+1,ArrowUp:activa-1,Home:0,End:total-1}[key];
       if(ir!==undefined)activar(ir);
-      else if(key==='Enter'||key===' ')marcar(abierta,partes(abierta).opciones[activa].dataset.opcion);
+      else if(key==='Enter'||key===' '){espacio=key===' ';marcar(abierta,partes(abierta).opciones[activa].dataset.opcion)}
       else if(key==='Escape')cerrar();
       else{if(key==='Tab')cerrar();return}
       event.preventDefault();event.stopImmediatePropagation(); // Inmediata: el Escape del duelo escucha en este mismo sitio.
+    },true);
+    // Firefox hace el clic del botón al soltar el espacio aunque se anulara al pulsarlo: recién elegida, reabriría la lista.
+    documento.addEventListener('keyup',event=>{
+      if(!espacio||event.key!==' ')return;espacio=false;
+      if(event.target.closest?.('.unidad-boton'))event.preventDefault();
     },true);
   }
 
