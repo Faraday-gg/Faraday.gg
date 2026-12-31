@@ -138,11 +138,35 @@
     'jornada-2027-02-12-1',    // De cada 10 días de Darwin
     'jornada-2027-02-13-2-v2', // De cada 100 fiestas
     'jornada-2027-02-22-1',    // De cada 100 minutos de «Parque Jurásico»
-    'jornada-2027-03-23-3'     // ¿En qué piso subterráneo estaría?
+    'jornada-2027-03-23-3',    // ¿En qué piso subterráneo estaría?
+    'jornada-2027-01-27-1',    // Días de Júpiter en una semana terrestre
+    'archivo-2026-10-21-2'     // Páginas al día de un taller con 300 jornadas al año
   ]);
 
-  // Ritmos «de trabajo», «de apertura», «de servicio»… : su día no tiene 24 horas, así que no se ofrece «al día».
-  const SIN_DIA=new Set(['archivo-2026-08-29-2','archivo-2026-09-23-1','archivo-2026-10-15-1','archivo-2026-11-02-2','piloto-v3-2026-11-15-2']);
+  // Preguntas cuyo día o cuya hora no son los de siempre: esa opción no se ofrece (la original no se quita nunca).
+  // Se decide leyendo el enunciado, jamás la respuesta. Una pregunta nueva que lo parezca la para tests/medidas.test.mjs.
+  const SIN_DIA=new Set([
+    'archivo-2026-08-29-2',    // Bloques por hora de trabajo
+    'archivo-2026-09-23-1',    // Viajeros por segundo de servicio
+    'archivo-2026-10-15-1',    // Jarras por minuto, 12 horas de servicio al día
+    'archivo-2026-11-02-2',    // Visitantes por minuto de apertura
+    'piloto-v3-2026-11-15-2',  // Dólares por minuto de concierto
+    'archivo-2026-09-22-1',    // Años de 300 días de trabajo: en días no son 365
+    'jornada-2026-12-24-2',    // La noche de Papá Noel dura 31 horas
+    'jornada-2027-01-25-1',    // Cada cuántos minutos de juego, no de calendario
+    'jornada-2027-02-21-1'     // Minutos al día de lectura: «días al día» no dice nada
+  ]);
+  const SIN_HORAS=new Set([
+    'archivo-2026-08-17-3',    // Días andando 25 km al día
+    'archivo-2026-08-28-3',    // Días cruzando tres puentes al día
+    'archivo-2026-09-26-2',    // Jornadas de caravana de 30 km
+    'archivo-2026-10-20-3',    // Días conduciendo 8 horas
+    'archivo-2026-10-22-1',    // Días caminando 25 km al día
+    'archivo-2026-10-31-3',    // Días caminando 30 km al día
+    'archivo-2026-11-06-2',    // Jornadas de marcha de una legión
+    'jornada-2026-12-20-2',    // Días de ocho horas de marcha
+    'jornada-2027-03-06-2'     // La Revolución Francesa cambió la hora
+  ]);
 
   const ALIAS=new Map();
   for(const [id,[,,,nombre,largo,otros]] of Object.entries(MEDIDAS))
@@ -194,8 +218,8 @@
   }
   function de(unidad,pregunta){
     if(FIJAS_POR_ID.has(pregunta))return {...fija(String(unidad??'').trim()),conocida:true};
-    const todo=resolver(unidad);
-    return SIN_DIA.has(pregunta)?{...todo,lista:todo.lista.filter(o=>o.id!=='dia'||o.original)}:todo;
+    const todo=resolver(unidad),quita=[SIN_DIA.has(pregunta)&&'dia',SIN_HORAS.has(pregunta)&&'h'];
+    return quita.some(Boolean)?{...todo,lista:todo.lista.filter(o=>o.original||!quita.includes(o.id))}:todo;
   }
 
   // `conocida`: la unidad está clasificada a propósito, no por la regla de reserva.

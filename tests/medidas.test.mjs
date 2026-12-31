@@ -47,16 +47,46 @@ for(const unit of plantillas)assert(M.describir(unit).conocida,`plantilla sin cl
 
 // Las excepciones apuntan a preguntas que existen.
 const codigo=fs.readFileSync(new URL('../dist/medidas.js',import.meta.url),'utf8');
-for(const [,id] of codigo.matchAll(/^ {4}'((?:jornada|archivo|piloto)-[^']+)'/gm)){
-  assert(preguntas.some(q=>q.id===id),`${id} no existe`);
-  assert.equal(M.describir('cosas',id).familia,'fija');
-}
+const excepciones=nombre=>[...codigo.match(new RegExp(`const ${nombre}=new Set\\(\\[([^\\]]*)\\]\\)`))[1].matchAll(/'((?:jornada|archivo|piloto)-[^']+)'/g)].map(m=>m[1]);
+const fijas=excepciones('FIJAS_POR_ID'),sinDia=excepciones('SIN_DIA'),sinHoras=excepciones('SIN_HORAS');
+for(const id of [...fijas,...sinDia,...sinHoras])assert(preguntas.some(q=>q.id===id),`${id} no existe`);
+for(const id of fijas)assert.equal(M.describir('cosas',id).familia,'fija');
 assert.equal(M.describir('cuadros','jornada-2027-02-03-1').familia,'cuenta','la excepción es de la pregunta, no de la unidad');
+for(const [ids_,opcion,unidad] of [[sinDia,'dia','minutos'],[sinHoras,'h','días']])for(const id of ids_){
+  const q=preguntas.find(q=>q.id===id),d=M.describir(q.unit,id);
+  assert(!d.opciones.some(o=>o.id===opcion&&!o.original),`${id}: no se ofrece «${opcion}»`);
+  assert(M.describir(unidad).opciones.some(o=>o.id===opcion),`«${unidad}» sin la excepción sí la ofrece`);
+}
+
+// Un día, una hora o un año que no son los de siempre (jornadas, «8 horas al día», «25 km al día», otro planeta, una
+// noche de 31 horas, minutos de juego): convertir cambiaría lo que se pregunta. Cada pregunta de tiempo o de ritmo que
+// lo parezca se lee y se decide, por su enunciado y nunca por la respuesta: excepción en dist/medidas.js o, si la
+// conversión vale, a la lista de revisadas de aquí.
+const RAROS=[
+  /(?<!\p{L})(km|kilómetros|millas|horas|puentes|objetos)( \p{L}+){0,2} (al día|diari[oa]s|por día|por jornada)(?!\p{L})/iu,
+  /(?<!\p{L})(jornadas?|laborables?|lectivos?|días al año|de (trabajo|clase|apertura|servicio|concierto|juego|marcha)|minutos al día|una sola noche|cada cuántos (minutos|segundos))(?!\p{L})/iu,
+  /(?<!\p{L})(días?|horas?|años?)( \p{L}+)? (en|de) (Mercurio|Venus|Marte|Júpiter|Saturno|Urano|Neptuno|Plutón|la Luna|perro)(?!\p{L})|día sideral|pasan en (Mercurio|Venus|Marte|Júpiter|Saturno|Urano|Neptuno|Plutón)|en 10 horas/iu
+];
+const REVISADAS=new Set([
+  'archivo-2026-08-14-1',     // Nadando 24 horas al día
+  'archivo-2026-08-18-1',     // Día sideral de Venus, preguntado en horas: en días terrestres es como se suele contar
+  'archivo-2026-08-29-1',     // Segundos de mirada: no se ofrecen días
+  'archivo-2026-09-25-2',     // Trabajando 24 horas al día
+  'archivo-2026-09-27-1',     // Años que suma durmiendo, con días de 24 horas
+  'archivo-2026-10-20-2',     // Años andando cada día: son años de calendario y no se ofrecen horas
+  'jornada-2027-01-18-1',     // Lo mismo, con 30 km al día
+  'jornada-2027-02-10-1',     // Segundos de partido: no se ofrecen días
+  'jornada-2027-03-16-3',     // Lo mismo
+  'piloto-v3-2026-11-11-1'    // «Cuarto de servicio» es una habitación
+]);
+const decididas=new Set([...fijas,...sinDia,...sinHoras,...REVISADAS]);
+const porDecidir=preguntas.filter(q=>['tiempo','ritmo'].includes(M.describir(q.unit).familia)&&!decididas.has(q.id)&&RAROS.some(r=>r.test(`${q.title} ${q.detail||''}`)));
+assert.deepEqual([...new Set(porDecidir.map(q=>q.id))],[],'¿su día o su hora son los de siempre? Excepción en dist/medidas.js o a REVISADAS');
+for(const id of REVISADAS)assert(preguntas.some(q=>q.id===id),`${id} no existe`);
 
 // Un ritmo «de apertura» o «de trabajo» no se pasa a «al día»: ese día no tiene 24 horas.
 for(const q of preguntas)if(M.describir(q.unit,q.id).familia==='ritmo'&&/\bde (trabajo|apertura|servicio|concierto)\b/i.test(q.title))
   assert(!ids(q.unit,q.id).split(' ').includes('dia'),`${q.id}: añádela a SIN_DIA`);
-for(const [,id] of codigo.match(/SIN_DIA=new Set\((.*)\)/)[1].matchAll(/'([^']+)'/g))assert(preguntas.some(q=>q.id===id),`${id} no existe`);
 
 // Opciones de cada familia.
 assert.equal(ids('cm'),'mm cm m pulgada pie');
