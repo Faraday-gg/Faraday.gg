@@ -19,7 +19,7 @@ Dos o tres personas responden a la vez a lo mismo. Quien queda peor pierde vida.
 ## Cómo funciona
 
 - **El servidor manda.** Guarda el duelo y lo pone al día con el reloj en cada petición. El navegador pregunta cada segundo durante el juego (cada 1,5 s buscando rival, cada 3 al terminar) y pinta. La única conexión abierta es la de la voz. La cifra real y la respuesta del rival llegan al acabar la ronda.
-- **Unidad.** En estimación se elige al lado de la casilla, con las reglas del [reto](reto.md). El navegador la convierte antes de enviar, también al acabarse el tiempo: el servidor recibe la de la pregunta. «Tu respuesta», el resultado y el repaso enseñan todas las cifras en la unidad en la que respondiste, con la original al lado. El rival ve la ronda en la suya.
+- **Unidad.** En estimación se elige al lado de la casilla, con las reglas del [reto](reto.md). El navegador la convierte antes de enviar, también al acabarse el tiempo: el servidor recibe la de la pregunta. «Tu respuesta», el resultado y el repaso enseñan todas las cifras en la unidad en la que respondiste (sin respuesta, en la que te habría salido marcada), con la original al lado. El rival ve la ronda en la suya.
 - **Vida y puntos.** 6000 de vida. Una respuesta vale de 0 a 5000 en todos los juegos. Quien queda por debajo del primero pierde la diferencia por el multiplicador del que gana.
 - **Multiplicador.** Cada uno empieza en ×1 y suma 0,5 al ganar una ronda en solitario, desde la siguiente. Con empate arriba se usa el mayor de los empatados. Contra el bot hay uno común que sube con las rondas.
 - **Tiempos.**
