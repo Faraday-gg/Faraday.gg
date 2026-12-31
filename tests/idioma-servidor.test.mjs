@@ -9,11 +9,16 @@ import {pathToFileURL} from 'node:url';
 import {createApi} from '../lib/api.mjs';
 import {PHRASES,createAvisos} from '../lib/avisos.mjs';
 import {createContinuations,fileContinuations} from '../lib/continuaciones.mjs';
-import {cifrasEnInglés,crearContenido} from '../lib/contenido-idioma.mjs';
+import {cifrasEnInglés,crearContenido,traducirDía} from '../lib/contenido-idioma.mjs';
 import {RULES,memoryDuels} from '../lib/duelos.mjs';
 import {I18nServidor,conIdioma,de,idiomaActual,idiomaDe,localeActual,marca,traducir} from '../lib/idioma.mjs';
 import inglés from '../lib/idiomas-en.mjs';
+import {createCasino} from '../lib/casino.mjs';
+import {createLeagues,memoryLeagues} from '../lib/ligas.mjs';
+import {createMarket} from '../lib/mercado.mjs';
 import {createModeration} from '../lib/moderacion.mjs';
+import {passBox,passView} from '../lib/pase.mjs';
+import {RANKS,TOP,createRanked,fresh,memoryRanks,rangoVisto,rankOf} from '../lib/rangos.mjs';
 import {createSocial} from '../lib/social.mjs';
 import {fileSocial} from '../lib/social-store.mjs';
 import {fileStore} from '../lib/stores.mjs';
@@ -183,6 +188,39 @@ try{
     const moderación=createModeration({store:{sanction:async()=>Date.parse('2027-01-05T12:00:00Z'),blocks:async()=>[{blocker:'a',blocked:'b',id:'1',name:'Jugador'}]},now:()=>Date.parse('2027-01-01T12:00:00Z')});
     assert.equal((await moderación.silenced('a')).body.error,'No puedes escribir hasta el 5 de enero de 2027 por incumplir las normas.');assert.equal((await en(()=>moderación.silenced('a'))).body.error,"You can't write until January 5, 2027 for breaking the rules.");
     const lista=()=>moderación.handle({player:'a'},{action:'bloqueados'});assert.equal((await lista()).body.blocked[0].name,'Jugador');assert.equal((await en(lista)).body.blocked[0].name,'Player');
+  }
+  // ---------- La economía, los rangos, las ligas y el Salón ----------
+  {
+    const dos=async(pide,es,suyo)=>{assert.deepEqual(await conIdioma('es',pide),es);assert.deepEqual(await en(pide),suyo)};
+    const {market}=createMarket({community:{},now:()=>ahora,today:()=>'2027-01-10',standingOf:async uno=>uno==='nueva'?{level:20,wait:3}:{level:20,wait:0}}),yo={player:'a',account:{email:'a@b.es'}};
+    const falla=async(data,quién=yo)=>(await market(data,quién)).body.error;
+    await dos(()=>falla({action:'retirar'}),'Anuncio no válido','Invalid listing');
+    await dos(()=>falla({action:'comprar-anuncio',listing:1},{...yo,player:'nueva'}),'Se puede comprar a otros jugadores con 7 días de cuenta: faltan 3 días.','You can buy from other players once your account is 7 days old: 3 days to go.');
+    // El pase: un error de siempre, los nombres y los hitos en cada idioma, y lo guardado, igual en los dos.
+    const premio=async cookie=>(await manda('/api/progreso',{action:'pase-recoger',level:30,track:'free',season:'t1'},cookie)).data.error,pedido=[await premio('quien=ana'),await premio('quien=ana; '+EN)];
+    assert.equal(typeof pedido[0],'string');assert.equal(pedido[1],inglés['srv-comunidad'][pedido[0]]);
+    const pase=()=>{const stats={};passBox(stats,'2027-02-10');stats.pass.c.wins=1;const vista=passView(stats,{today:'2027-02-10',plus:true}),hito=vista.chains.find(uno=>uno.id==='numero-estrella');return [vista.season.name,hito.name,hito.text,JSON.stringify(stats)]};
+    const guardadoAsí=pase()[3];
+    await dos(async()=>pase(),['La feria del buen ojo','Número estrella','Gana 1 duelo. Faraday-bot también vale',guardadoAsí],['The Keen Eye Fair','Star act','Win 1 duel. Faraday-bot counts too',guardadoAsí]);
+    // Los rangos, con los nombres del glosario. Dentro del duelo se guardan en español.
+    assert.deepEqual(await en(async()=>RANKS.map((_,i)=>rangoVisto(rankOf(i*300)).name)),['Bronze','Silver','Gold','Number Cruncher','Estimator','PhD Candidate','Eminence','Scientist']);
+    const ranks=memoryRanks(),clasificatorias=createRanked({ranks});await ranks.settle('a','d',()=>({record:{...fresh(),rating:TOP+5,games:9},outcome:{}}),{name:'Jugador',avatar:{}});await ranks.settle('b','d',()=>({record:{...fresh(),rating:450,games:9},outcome:{}}),{name:'Bea',avatar:{}});
+    const suRango=async uno=>{const {rank,top}=(await clasificatorias.mine(uno)).body;return [rank.label,top[0].name]};
+    await dos(()=>suRango('a'),['Científico','Jugador'],['Scientist','Player']);await dos(()=>suRango('b'),['Plata II','Jugador'],['Silver II','Player']);await dos(()=>suRango('c'),['Sin clasificar','Jugador'],['Unranked','Player']);
+    await dos(async()=>(await clasificatorias.snapshot('b')).label,'Plata II','Plata II');
+    // Una liga guarda «Jugador» y «Liga» (retirada por una denuncia) y cada uno los lee en su idioma.
+    const almacén=memoryLeagues(),ligas=createLeagues({leagues:almacén,now:()=>ahora}),player=randomUUID(),creada=(await en(()=>ligas.handle({action:'crear',player,leagueName:'Los Rayo'}))).body;
+    assert.deepEqual([creada.name,creada.rows[0].name],['Los Rayo','Player']);await almacén.retitle(creada.code,'Liga');
+    const liga=await almacén.byCode(creada.code);assert.deepEqual([liga.name,liga.members[0].name],['Liga','Jugador']);
+    await dos(async()=>{const vista=(await ligas.handle({action:'ver',player,code:creada.code})).body;return [vista.name,vista.rows[0].name]},['Liga','Jugador'],['League','Player']);
+    await dos(async()=>(await ligas.handle({action:'crear',player})).body.error,'Ponle un nombre a la liga','Give the league a name');
+    // La pantalla del Salón reconoce este error por su código, no por su texto.
+    const salón=createCasino({store:{},social:{profile:async()=>null},scope:'publico'}),{status,body}=await salón('a',{action:'pulse'});assert.deepEqual([status,body.error.startsWith('Activa'),body.code],[409,true,'perfil-amigos']);
+    await dos(async()=>(await salón('a',{action:'pulse'})).body,body,{error:'Turn on your friends profile to enter the shared Lounge.',code:'perfil-amigos'});
+    // El lunes de la comunidad: el tema y el autor sin apodo, traducidos; el que tiene apodo y la pregunta, como están.
+    const autores=['Jugador','Cuenta borrada','Ana'],lunes={id:'2027-01-04',name:'lunes',theme:'Preguntas de la comunidad',questions:autores.map((name,i)=>({id:'comunidad-'+i,title:'¿Cuántos?',author:{name,avatar:{}}}))},copia=structuredClone(lunes);
+    const lee=async()=>{const día=traducirDía(lunes);return [día.theme,...día.questions.map(q=>q.author.name),día.questions[0].title]};
+    await dos(lee,['Preguntas de la comunidad',...autores,'¿Cuántos?'],['Community questions','Player','Deleted account','Ana','¿Cuántos?']);assert.deepEqual(lunes,copia);
   }
   // Lo que se lee en marcha viaja con la función de Vercel, y el campo no pasa de lo que admite.
   const {includeFiles}=JSON.parse(fs.readFileSync(new URL('../vercel.json',import.meta.url),'utf8')).functions['api/index.mjs'];

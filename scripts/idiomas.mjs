@@ -18,7 +18,7 @@ export const COMPARTIDOS=['avatar','chests','categories','casino-rules','bets-ru
 const NO_SE_MIRAN={
   'dist/i18n.js':'es quien traduce','dist/questions.js':'copia de respaldo','dist/lobby.js':'no se carga','dist/lobby-world.js':'no se carga',
   'lib/idioma.mjs':'es quien traduce','lib/idiomas-en.mjs':'generado','lib/panel-denuncias.mjs':'página privada de denuncias',
-  'lib/palabras.mjs':'listas del filtro de palabras','lib/generar.mjs':'instrucciones para OpenAI: esos retos salen en español','lib/publicar.mjs':'guion de despliegue','lib/fotos.mjs':'guion de despliegue',
+  'lib/palabras.mjs':'listas del filtro de palabras','lib/generar.mjs':'instrucciones para OpenAI: esos retos salen en español','lib/publicar.mjs':'guion de despliegue','lib/lobby.mjs':'la plaza no se carga','lib/fotos.mjs':'guion de despliegue',
 };
 
 // ---------- Qué es un texto para el jugador ----------
