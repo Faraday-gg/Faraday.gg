@@ -65,9 +65,10 @@
     const claves=Object.keys(todas).filter(una=>una!==clave).sort((a,b)=>b.startsWith('duelo:')-a.startsWith('duelo:'));for(const vieja of claves.slice(0,Math.max(0,Object.keys(todas).length-TOPE)))delete todas[vieja];
     guardar(RESPUESTAS,todas);
   }
+  // Sin respuesta, en la que le habría salido marcada.
   function resultado(clave,q,guess){
-    const [opcion,cifra,suya]=[].concat(leer(RESPUESTAS)[clave]??[]);
-    const vale=guess!=null&&Number.isFinite(cifra)&&Math.abs(suya-guess)<=Math.abs(guess)*1e-9&&valida(q,opcion)&&opcion!==original(q);
+    const sin=guess==null,[opcion,cifra,suya]=sin?[root.Medidas.inicial(q.unit,{sistema:sistema()},q.id)]:[].concat(leer(RESPUESTAS)[clave]??[]);
+    const vale=(sin||Number.isFinite(cifra)&&Math.abs(suya-guess)<=Math.abs(guess)*1e-9&&valida(q,opcion))&&opcion!==original(q);
     const convertir=n=>vale?root.Medidas.desdeOriginal(n,opcion,q.unit,q.id):n,unidad=vale?nombre(q,opcion):q.unit;
     return {opcion:vale?opcion:original(q),tu:{cifra:vale?cifra:guess,unidad},real:{cifra:convertir(q.answer),unidad},original:vale?{cifra:q.answer,unidad:q.unit}:null,convertir};
   }

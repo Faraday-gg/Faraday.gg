@@ -288,8 +288,9 @@ const byThousands=text=>text.replace(/\./g,'.<wbr>');
 // Tarjeta de una pregunta sin respuesta: la cifra real y su explicación, sin multiplicador ni comparación con los demás
 // (no hay cifra tuya que situar en la distribución). El avatar reacciona con el tramo «ko», el de «sin respuesta».
 function renderUnanswered(q){
+  const {real,original}=enSuUnidad(q,null);
   $('#game-content').innerHTML=`${awayClock(getGuesses(activeDay))}<h2 id="game-title" class="sr-only">Resultado de la pregunta ${activeIndex+1}: ${escapeHtml(q.title)}</h2>
-${authorLine(q)}<dl class="ledger"><div><dt>Tú</dt><dd>—</dd></div><div class="ledger-real"><dt>Real</dt><dd>≈ ${byThousands(rounded(q.answer))}</dd><p class="ledger-unit">${escapeHtml(q.unit)}</p><p class="ledger-source">${sourceLine(q)}</p></div></dl>
+${authorLine(q)}<dl class="ledger${rounded(real.cifra).length>=9?' is-long':''}"><div><dt>Tú</dt><dd>—</dd></div><div class="ledger-real"><dt>Real</dt><dd>≈ ${byThousands(rounded(real.cifra))}</dd><p class="ledger-unit">${escapeHtml(real.unidad)}</p>${original?`<p class="ledger-original">${rounded(original.cifra)} ${escapeHtml(original.unidad)}</p>`:''}<p class="ledger-source">${sourceLine(q)}</p></div></dl>
 <div class="verdict verdict-timeout is-long"><strong class="verdict-x">Sin respuesta</strong><span class="verdict-chip">Se acabó el tiempo</span></div>
 <p class="timeout-note">${activeDay.practice?'En la práctica no pasa nada: mira cómo se calcula y sigue con la siguiente.':'Esta pregunta no entra en las estadísticas y el día se queda sin distancia media: no cuenta para la racha, las ligas ni el premio del reto.'}</p>
 <div class="card-actions">${CARD_TOOLS}<button class="game-primary" id="next-question" type="button">${activeIndex===2?'Ver total':'Siguiente'} <span aria-hidden="true">→</span></button></div>
