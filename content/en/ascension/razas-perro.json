@@ -471,5 +471,10 @@
     "Springador": {"name": "Springador", "aliases": ["Labradinger"]},
     "Pitsky": {"name": "Pitsky", "aliases": ["Pit Bull Husky"]},
     "Braco": "Braque"
-  }
+  },
+  "sources": [
+    "Fédération Cynologique Internationale: breed nomenclature",
+    "Spanish Wikipedia: List of dog breeds",
+    "Wikipedia: List of dog crossbreeds"
+  ]
 }

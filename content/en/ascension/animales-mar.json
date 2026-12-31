@@ -501,5 +501,9 @@
     "Gambón": {"name": "Argentine red shrimp", "aliases": ["red shrimp"]},
     "Arenícola": "Lugworm",
     "Gusano flecha": {"name": "Arrow worm", "aliases": ["chaetognath"]}
-  }
+  },
+  "sources": [
+    "Spanish Wikipedia: Marine life",
+    "Spanish Wikipedia: Fish"
+  ]
 }

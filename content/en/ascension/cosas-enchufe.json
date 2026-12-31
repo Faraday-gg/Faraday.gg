@@ -384,5 +384,9 @@
     "Oxímetro": {"name": "Pulse oximeter", "aliases": ["oximeter"]},
     "Máquina de diálisis": "Dialysis machine",
     "Máquina de rayos X": {"name": "X-ray machine", "aliases": ["MRI machine", "CT scanner", "MRI scanner", "X-ray", "medical scanner"]}
-  }
+  },
+  "sources": [
+    "Spanish Wikipedia: Home appliance",
+    "Spanish Wikipedia: Electrical device"
+  ]
 }

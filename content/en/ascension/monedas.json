@@ -737,5 +737,10 @@
   "excludedGuesses": [
     "CFA franc",
     "dinar"
+  ],
+  "sources": [
+    "Unicode CLDR 49.1: currencies by territory, with history",
+    "Unicode CLDR 49.1: Spanish currency names",
+    "ISO 4217: official list of current currencies"
   ]
 }

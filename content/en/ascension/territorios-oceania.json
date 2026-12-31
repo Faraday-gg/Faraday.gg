@@ -87,5 +87,10 @@
       ]
     },
     "Tokelau": "Tokelau"
-  }
+  },
+  "sources": [
+    "Unicode CLDR 46: territory names and groupings",
+    "CLDR 46: continental grouping",
+    "United Nations: M49 geographic classification"
+  ]
 }

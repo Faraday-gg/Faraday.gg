@@ -833,5 +833,9 @@
     "Ensalada de arroz": {"name": "Rice salad", "aliases": ["cold rice salad"]},
     "Puntillitas": {"name": "Fried baby squid", "aliases": ["puntillitas", "chopitos", "baby octopus", "crispy baby squid"]},
     "Mejillones a la marinera": {"name": "Mussels in marinara sauce", "aliases": ["mejillones a la marinera", "sailor's mussels", "Spanish-style mussels"]}
-  }
+  },
+  "sources": [
+    "Spanish Wikipedia: National dish",
+    "Wikipedia: National dish"
+  ]
 }

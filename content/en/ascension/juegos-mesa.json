@@ -479,5 +479,10 @@
     "Tozudo": "Tozudo",
     "Pente": "Pente",
     "El tiburón glotón": {"name": "Shark Bite", "aliases": ["Greedy Shark", "hungry shark game"]}
-  }
+  },
+  "sources": [
+    "Spanish Wikipedia: Board game",
+    "Spanish Wikipedia: Card game",
+    "Spanish Wikipedia: Children's game"
+  ]
 }

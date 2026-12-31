@@ -394,5 +394,10 @@
     "Microscopio": {"name": "Microscope", "aliases": ["pocket microscope"]},
     "Cordones": {"name": "Shoelaces", "aliases": ["laces", "shoelace"]},
     "Plantillas": {"name": "Insoles", "aliases": ["shoe inserts", "orthotics", "shoe insoles"]}
-  }
+  },
+  "sources": [
+    "Spanish Wikipedia: Backpack",
+    "Spanish Wikipedia: Handbag",
+    "Wikipedia: Everyday carry"
+  ]
 }

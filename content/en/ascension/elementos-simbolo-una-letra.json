@@ -27,5 +27,9 @@
     },
     "Vanadio": "Vanadium",
     "Itrio": "Yttrium"
-  }
+  },
+  "sources": [
+    "IUPAC: periodic table of the elements",
+    "Spanish Royal Society of Chemistry: names in Spanish"
+  ]
 }

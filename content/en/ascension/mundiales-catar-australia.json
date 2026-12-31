@@ -44,5 +44,9 @@
   },
   "excludedGuesses": [
     "North Korea"
+  ],
+  "sources": [
+    "FIFA: teams and groups at Qatar 2022",
+    "FIFA: teams qualified for the 2023 Women's World Cup"
   ]
 }

@@ -589,5 +589,9 @@
     "Estatua viviente": {"name": "Living statue", "aliases": ["human statue"]},
     "Probador de toboganes": {"name": "Water slide tester", "aliases": ["slide tester"]},
     "Catador de comida para perros": {"name": "Dog food taster", "aliases": ["pet food taster"]}
-  }
+  },
+  "sources": [
+    "INE (Spain's statistics institute): National Classification of Occupations 2011",
+    "ILO: International Standard Classification of Occupations"
+  ]
 }

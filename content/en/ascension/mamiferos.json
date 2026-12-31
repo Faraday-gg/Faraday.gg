@@ -439,5 +439,9 @@
     "Venado bura": {"name": "Mule deer", "aliases": ["black-tailed deer"]},
     "Kiang": {"name": "Kiang", "aliases": ["Tibetan wild ass"]},
     "Cebra de montaña": "Mountain zebra"
-  }
+  },
+  "sources": [
+    "Wikipedia: Mammalia",
+    "Wikipedia: List of mammals"
+  ]
 }

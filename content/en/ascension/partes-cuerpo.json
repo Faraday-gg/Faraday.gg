@@ -505,5 +505,10 @@
     "Nervio radial": "Radial nerve",
     "Nervio femoral": "Femoral nerve",
     "Nervio auditivo": {"name": "Auditory nerve", "aliases": ["vestibulocochlear nerve", "cochlear nerve"]}
-  }
+  },
+  "sources": [
+    "Spanish Wikipedia: Human skeleton",
+    "Wikipedia: List of skeletal muscles of the human body",
+    "Spanish Wikipedia: Human anatomy"
+  ]
 }

@@ -647,5 +647,9 @@
   "excludedGuesses": [
     "chewing gum",
     "bubble gum"
+  ],
+  "sources": [
+    "Unicode Emoji 18.0: official emoji list",
+    "CLDR 49.1: Spanish emoji names"
   ]
 }

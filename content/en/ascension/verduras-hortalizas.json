@@ -286,5 +286,9 @@
     "Paico": {"name": "Paico", "aliases": ["Andean epazote"]},
     "Manzanilla": {"name": "Chamomile", "aliases": ["camomile"]},
     "Xoconostle": {"name": "Xoconostle", "aliases": ["sour prickly pear", "sour cactus fruit"]}
-  }
+  },
+  "sources": [
+    "Spanish Wikipedia: Vegetable",
+    "Wikipedia: List of vegetables"
+  ]
 }

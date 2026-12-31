@@ -112,5 +112,9 @@
     "Falkland Islands",
     "Falklands",
     "Malvinas"
+  ],
+  "sources": [
+    "Unicode CLDR 46: territory names and groupings",
+    "CLDR 46: continental grouping"
   ]
 }

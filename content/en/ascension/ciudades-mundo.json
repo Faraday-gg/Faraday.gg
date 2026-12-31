@@ -2779,5 +2779,8 @@
     "Béjar": "Béjar",
     "Campo de Criptana": "Campo de Criptana",
     "Gaza": {"name": "Gaza City", "aliases": ["Gaza"]}
-  }
+  },
+  "sources": [
+    "GeoNames: cities with more than 15,000 inhabitants"
+  ]
 }

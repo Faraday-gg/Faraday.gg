@@ -511,5 +511,9 @@
     "Logo de Audi": {"name": "Audi logo", "aliases": ["Audi", "Audi rings"]},
     "Coliflor": {"name": "Cauliflower", "aliases": ["broccoli"]},
     "Satélite": {"name": "Satellite", "aliases": ["Sputnik", "Sputnik 1"]}
-  }
+  },
+  "sources": [
+    "Spanish Wikipedia: Circle",
+    "Spanish Wikipedia: Sphere"
+  ]
 }

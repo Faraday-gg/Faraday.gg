@@ -539,5 +539,9 @@
     "Galletas danesas": {"name": "Danish butter cookies", "aliases": ["Royal Dansk", "Danish cookies"]},
     "Galletas digestive": {"name": "Digestive biscuits", "aliases": ["digestive", "digestives", "graham cracker", "Hobnob", "McVitie's Digestive", "chocolate digestive", "graham crackers", "animal crackers", "animal cracker", "rich tea biscuit"]},
     "Crema de cacahuete": {"name": "Peanut butter", "aliases": ["peanut butter cookie", "peanut butter pie", "peanut butter fudge", "buckeye candy", "almond butter", "peanut butter cookies", "peanut butter bar"]}
-  }
+  },
+  "sources": [
+    "Spanish Wikipedia: Dessert",
+    "Wikipedia: List of desserts"
+  ]
 }

@@ -631,5 +631,10 @@
     "Té de manzana": {"name": "Apple tea", "aliases": ["Turkish apple tea"]},
     "Cerveza de mantequilla": "Butterbeer",
     "Leche de tigre": {"name": "Leche de tigre", "aliases": ["tiger's milk"]}
-  }
+  },
+  "sources": [
+    "Spanish Wikipedia: Drink",
+    "International Bartenders Association: official cocktails",
+    "Wikipedia: List of cocktails"
+  ]
 }

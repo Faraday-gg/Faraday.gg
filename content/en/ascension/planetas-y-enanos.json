@@ -21,5 +21,8 @@
     "Eris": "Eris",
     "Haumea": "Haumea",
     "Makemake": "Makemake"
-  }
+  },
+  "sources": [
+    "NASA: planets of the solar system"
+  ]
 }

@@ -455,5 +455,8 @@
     "Cordones": {"name": "Shoelaces", "aliases": ["laces", "shoelace", "shoestrings"]},
     "Tapones para los oídos": {"name": "Earplugs", "aliases": ["earplug"]},
     "Liquiliqui": "Liqui-liqui"
-  }
+  },
+  "sources": [
+    "Spanish Wikipedia: Clothing"
+  ]
 }

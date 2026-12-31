@@ -31,5 +31,8 @@
   "excludedGuesses": [
     "Koppa",
     "Qoppa"
+  ],
+  "sources": [
+    "Unicode: Greek letter repertoire"
   ]
 }

@@ -151,5 +151,9 @@
     "Torio": "Thorium",
     "Tulio": "Thulium",
     "Protactinio": "Protactinium"
-  }
+  },
+  "sources": [
+    "IUPAC: periodic table of the elements",
+    "Spanish Royal Society of Chemistry: names in Spanish"
+  ]
 }

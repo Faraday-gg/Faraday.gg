@@ -373,5 +373,10 @@
     "Queso con ajo": "Garlic cheese",
     "Queso de los Pirineos": {"name": "Pyrenees cheese", "aliases": ["Pyrenees", "Tomme des Pyrenees", "Tomme des Pyrenees cheese"]},
     "Queso vegano": {"name": "Vegan cheese", "aliases": ["plant-based cheese", "cashew cheese", "dairy-free cheese", "vegan"]}
-  }
+  },
+  "sources": [
+    "Spanish Wikipedia: List of cheeses",
+    "Wikipedia: List of cheeses",
+    "Spain's Ministry of Agriculture: PDO and PGI products"
+  ]
 }

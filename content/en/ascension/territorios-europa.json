@@ -119,5 +119,10 @@
       ]
     },
     "Chipre": "Cyprus"
-  }
+  },
+  "sources": [
+    "Unicode CLDR 46: territory names and groupings",
+    "CLDR 46: continental grouping",
+    "European Union: member countries (Cyprus)"
+  ]
 }

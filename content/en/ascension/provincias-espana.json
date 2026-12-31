@@ -76,5 +76,8 @@
     "Palma de Mallorca",
     "Majorca",
     "Ibiza"
+  ],
+  "sources": [
+    "INE (Spain's statistics institute): provinces by autonomous community"
   ]
 }

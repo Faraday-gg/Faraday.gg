@@ -350,5 +350,9 @@
     "Lego Technic": {"name": "Lego Technic", "aliases": ["Lego", "Lego car"]},
     "Catapulta": {"name": "Catapult", "aliases": ["trebuchet"]},
     "Trineo con ruedas": {"name": "Sled with wheels", "aliases": ["wheeled sled", "roller sled", "dryland sled", "sled on wheels"]}
-  }
+  },
+  "sources": [
+    "Spanish Wikipedia: Wheel",
+    "Spanish Wikipedia: Vehicle"
+  ]
 }

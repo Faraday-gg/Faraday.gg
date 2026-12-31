@@ -48,5 +48,10 @@
         "The Seychelles"
       ]
     }
-  }
+  },
+  "sources": [
+    "Unicode CLDR 46: territory names and groupings",
+    "CLDR 46: regular region codes",
+    "FundéuRAE: “Arabia Saudí” and “Arabia Saudita”"
+  ]
 }

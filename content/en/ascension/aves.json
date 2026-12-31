@@ -468,5 +468,9 @@
     "Picaflor de Juan Fernández": {"name": "Juan Fernández firecrown", "aliases": ["firecrown"]},
     "Carpintero campestre": {"name": "Campo flicker", "aliases": ["flicker", "northern flicker"]},
     "Urraca de manto": {"name": "Plush-crested jay", "aliases": ["green jay"]}
-  }
+  },
+  "sources": [
+    "Spanish Wikipedia: List of birds of Spain",
+    "Wikipedia: List of birds by common name"
+  ]
 }

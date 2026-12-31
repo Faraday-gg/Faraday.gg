@@ -553,5 +553,9 @@
     "Cala Romántica": "Cala Romántica",
     "Popcorn Beach": {"name": "Popcorn Beach", "aliases": ["Las Palomitas Beach"]},
     "Playa de Cofete": {"name": "Cofete Beach", "aliases": ["Playa de Cofete"]}
-  }
+  },
+  "sources": [
+    "Blue Flag: award-winning beaches in Spain",
+    "Blue Flag 2026: list of beaches by municipality (PDF)"
+  ]
 }

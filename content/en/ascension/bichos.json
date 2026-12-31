@@ -365,5 +365,9 @@
     "Hidra": {"name": "Hydra", "aliases": ["freshwater hydra", "freshwater polyp"]},
     "Esponja de río": "Freshwater sponge",
     "Medusa de agua dulce": {"name": "Freshwater jellyfish", "aliases": ["peach blossom jellyfish"]}
-  }
+  },
+  "sources": [
+    "Wikipedia: Insecta",
+    "Wikipedia: Arthropoda"
+  ]
 }

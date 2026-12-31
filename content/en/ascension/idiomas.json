@@ -487,5 +487,9 @@
     },
     "zhuang": "Zhuang",
     "hiri motu": "Hiri Motu"
-  }
+  },
+  "sources": [
+    "Library of Congress: ISO 639-1 and 639-2 codes",
+    "Unicode CLDR 46: Spanish language names"
+  ]
 }

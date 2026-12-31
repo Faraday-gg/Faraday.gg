@@ -695,5 +695,9 @@
     "Cordia": {"name": "Cordia", "aliases": ["geiger tree"]},
     "Bálsamo": {"name": "Balsam", "aliases": ["balsam of Peru", "balsam tree"]},
     "Lavandín": {"name": "Lavandin", "aliases": ["hybrid lavender"]}
-  }
+  },
+  "sources": [
+    "Wikipedia: List of plants by common name",
+    "Spanish Wikipedia: Ornamental plant"
+  ]
 }

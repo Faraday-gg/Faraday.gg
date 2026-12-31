@@ -357,5 +357,10 @@
     "Pilas": {"name": "Batteries", "aliases": ["battery", "used batteries", "dead batteries"]},
     "Horno de leña": {"name": "Wood-fired oven", "aliases": ["wood oven", "wood-burning oven", "pizza oven", "wood stove", "wood-burning stove"]},
     "Chimenea": {"name": "Fireplace", "aliases": ["chimney"]}
-  }
+  },
+  "sources": [
+    "Spanish Wikipedia: Kitchen utensil",
+    "Spanish Wikipedia: Kitchen",
+    "Wikipedia: List of food preparation utensils"
+  ]
 }

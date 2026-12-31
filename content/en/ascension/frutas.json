@@ -238,5 +238,9 @@
     "Gayuba": {"name": "Bearberry", "aliases": ["kinnikinnick"]},
     "Goumi": {"name": "Goumi", "aliases": ["goumi berry", "cherry silverberry"]},
     "Limón dulce": {"name": "Sweet lemon", "aliases": ["sweet lime"]}
-  }
+  },
+  "sources": [
+    "Spanish Wikipedia: Fruit",
+    "Wikipedia: List of culinary fruits"
+  ]
 }

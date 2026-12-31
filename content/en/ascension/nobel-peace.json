@@ -289,5 +289,8 @@
     "Yitzhak Rabin": "Yitzhak Rabin",
     "Fredrik Bajer": "Fredrik Bajer",
     "Navi Pillay": "Navi Pillay"
-  }
+  },
+  "sources": [
+    "Nobel Prize API: laureates and categories, as of 2026"
+  ]
 }
