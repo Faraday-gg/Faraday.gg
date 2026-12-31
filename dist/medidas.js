@@ -193,15 +193,16 @@
     const crudo=String(texto??'').normalize('NFC').trim().replace(/\s+/g,' '),clave=limpia(crudo);
     if(!clave||FIJAS.has(clave))return {...fija(crudo),conocida:!!clave};
     if(ALIAS.has(clave)&&OFRECE[ALIAS.get(clave)]){const id=ALIAS.get(clave);return {...conMedidas(OFRECE[id].split(' '),id,PAREJA[id]),conocida:true}}
-    const conocida=CUENTAS.has(clave)||DOCENAS.has(clave)||DINERO.has(clave)||RITMOS.has(clave);
+    // Lo puesto a propósito como cosa o dinero manda sobre lo que parezca por cómo está escrito («viajes a la Luna»).
+    const puesta=CUENTAS.has(clave)||DOCENAS.has(clave)||DINERO.has(clave),conocida=puesta||RITMOS.has(clave);
     // «galletas/s», «pisos por minuto», «metros al día»
-    const partes=/^(.+?)(?: ?\/ ?| por | al | a la | cada )(\S+)$/.exec(crudo),cada=partes&&ALIAS.get(limpia(partes[2]));
+    const partes=!puesta&&/^(.+?)(?: ?\/ ?| por | al | a la | cada )(\S+)$/.exec(crudo),cada=partes&&ALIAS.get(limpia(partes[2]));
     if(cada&&CADA[cada]){
       const propia=ALIAS.get(limpia(partes[1]))+'/'+cada;
       return {...(OFRECE[propia]?conMedidas(OFRECE[propia].split(' '),propia,PAREJA[propia]):ritmo(partes[1],cada)),conocida};
     }
     // Proporciones: «%», «veces…», «de cada…» y cualquier otro «por habitante», «/km²»…
-    if(/%|(^|\s)veces(\s|$)|(^|\s)de cada\s/.test(clave)||partes)return {...fija(crudo),conocida};
+    if(!puesta&&(/%|(^|\s)veces(\s|$)|(^|\s)de cada\s/.test(clave)||partes))return {...fija(crudo),conocida};
     // «millones de dólares», «miles de millones de km»
     const grande=/^(miles de millones|miles|millones) de (.+)$/i.exec(crudo);
     if(grande){

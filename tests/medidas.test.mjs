@@ -106,6 +106,14 @@ assert.equal(M.describir('toallas').opciones[2].largo,'millones de toallas');
 const contables=new Set(preguntas.map(q=>[q,M.describir(q.unit,q.id)]).filter(([,d])=>d.familia==='cuenta').map(([,d])=>d.opciones.slice(1).map(o=>o.nombre).filter(n=>n!=='docenas').join()));
 assert.equal(contables.size,1,'todas las cosas que se cuentan llevan la misma escala');
 
+// Lo puesto a propósito en las listas sale como tal, aunque por cómo está escrito parezca una proporción.
+for(const [nombre,familia] of [['CUENTAS','cuenta'],['DOCENAS','cuenta'],['DINERO','dinero']]){
+  const [,,crudo]=codigo.match(new RegExp(`const ${nombre}=lista\\((['\u0060])([\\s\\S]*?)\\1[).]`)),puestas=crudo.replace(/\r?\n\s*/g,'').split('|');
+  assert(puestas.length>5,`se lee ${nombre}`);
+  for(const unidad of puestas){const d=M.describir(unidad);assert.equal(d.familia,familia,`${nombre}: «${unidad}»`);assert.equal(d.conocida,true,unidad)}
+  if(nombre==='DOCENAS')for(const unidad of puestas)assert(ids(unidad).split(' ').includes('docenas'),unidad);
+}
+
 // Factores exactos.
 for(const [n,opcion,unidad,real] of [[1,'pulgada','cm',2.54],[5,'pie','metros',1.524],[1,'milla','km',1.609344],[1,'libra','kg',.45359237],[16,'onza','gramos',453.59237],
   [1,'tcorta','toneladas',.90718474],[1,'galon','litros',3.785411784],[128,'onzal','ml',3785.411784],[60,'mph','km/h',96.56064],[1,'mps','km/h',3.6],[1,'pie2','m²',.09290304],
