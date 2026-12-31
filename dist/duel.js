@@ -468,8 +468,9 @@ ${asked}${asked.includes('id="duel-answer"')?'':'<div id="duel-answer"></div>'}`
   const claveUnidad=number=>`duelo:${duel.id}:${number}`;
   // Las cifras de una ronda en la unidad en la que respondiste; sin respuesta tuya, en la de la pregunta.
   const enTuUnidad=(number,question,answer,mine)=>Unidades.resultado(claveUnidad(number),{...question,answer},mine);
-  // Una cifra que puede venir de una conversión (64,37376): sin la cola de decimales.
-  const corta=n=>format(n>=1000?Math.round(n):Number(n.toPrecision(4)),6);
+  // Una cifra que puede venir de una conversión (64,37376): sin la cola de decimales. Una diminuta (400 dólares en miles de
+  // millones) no se queda en «0».
+  const corta=n=>n<.001?rounded(n):format(n>=1000?Math.round(n):Number(n.toPrecision(4)),6);
   // Una respuesta como texto y, si no se escribió en la unidad de la pregunta, cuánto es en ella. La del rival, convertida, va redondeada.
   function cifraDe(guess,seat,question,{tu,original,convertir}){
     const mia=seat===duel.you;
