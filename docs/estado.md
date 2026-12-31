@@ -1,12 +1,12 @@
 # Cómo está todo hoy
 
-**Repasado:** 2026-12-30
+**Repasado:** 2026-12-31
 
 Esta página se **cambia**, no crece: se borra lo que deja de ser verdad. Cómo se llegó aquí está en el [historial](historial.md) y el porqué, en las [decisiones](decisiones/README.md).
 
 ## Dónde estamos
 
-- La web está publicada en <https://faraday-gg-two.vercel.app>, todavía sin dominio propio. `main` y `preprod` llevan lo mismo.
+- La web está publicada en <https://faraday-gg-two.vercel.app>, todavía sin dominio propio. `main` y `preprod` llevan el mismo juego; lo que haya de más en `preprod` se ve con `git log origin/main..origin/preprod`.
 - Es la fase de antes del lanzamiento: juegan Luis, Álvaro y gente conocida. Los fallos se corrigen y se publican pronto, con el sí de siempre.
 - La app de iPhone está hecha, y pasa la compilación y el recorrido en un iPhone simulado de GitHub. No se ha enviado a Apple ni se ha probado en un iPhone de verdad.
 
