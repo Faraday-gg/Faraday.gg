@@ -23,7 +23,8 @@ const CDN='https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js',VEN
 // Lo que en la app no existe no viaja dentro de ella (Apple no admite funciones ocultas, directriz 2.3.1).
 export const FUERA=['ads.js','side-ads.js','side-ads.css','plus-page.js','plus-page.css','plus-offers.css','bets.js','bets-rules.js','bets.css','voice.js','voice.css','casino.css',
   'casino.js','casino-rules.js','casino-chat.js','casino-friends.js','casino-slots.js','casino-sound.js','casino-tables.js','casino-world.js','sw.js','legal/desistir.html','legal/desistir.js',
-  'chat-dock.js','chat-dock.css']; // El chat de la plaza, que ya no se carga: sin ella no tiene con quién hablar.
+  'chat-dock.js','chat-dock.css', // El chat de la plaza, que ya no se carga: sin ella no tiene con quién hablar.
+  'i18n/en.js']; // La app va todavía solo en español: ni diccionario ni selector (data-solo-web).
 // Solo existen en la app: la web no los pide nunca y aquí tienen un sitio fijo. Los de COMPARTIDOS puede pedirlos también la web.
 export const PROPIOS=['app-ios.js','app-ios-valorar.js','app-ios-plus.js','app-ios-pantallas.js','app-ios.css','avisos.js','avisos.css'],COMPARTIDOS=['avisos.js','avisos.css'];
 // De los propios, el único que solo va si se pide.

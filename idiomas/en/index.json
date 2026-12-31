@@ -1,0 +1,12 @@
+{
+  "Ponle cifra a tu intuición. Estima cifras, dibuja tendencias y compite con tus amigos en Faraday.gg.": "Put a number on your intuition. Estimate figures, trace trends, and compete with your friends on Faraday.gg.",
+  "Faraday.gg — Ponle cifra a tu intuición": "Faraday.gg — Put a number on your intuition",
+  "Idioma": "Language",
+  "Cerrar": "Close",
+  "EL NOMBRE": "THE NAME",
+  "¿Por qué Faraday?": "Why Faraday?",
+  "Por <strong>Michael Faraday</strong>. Aprendió ciencia leyendo los libros que encuadernaba, sabía muy pocas matemáticas y aun así cambió la electricidad. Lo suyo era imaginarse la respuesta y luego comprobarla.": "After <strong>Michael Faraday</strong>. He learned science by reading the books he bound for a living, knew very little math, and still changed electricity forever. His thing was picturing the answer first and checking it later.",
+  "Aquí se juega a eso.": "That's the game here.",
+  "<span aria-hidden=\"true\">≈ </span>FARADIOS": "<span aria-hidden=\"true\">≈ </span>FARADS",
+  "El faradio existe: mide cuánta carga eléctrica guarda algo por cada voltio. Uno ya es una barbaridad. Tú llevas <strong id=\"faraday-amount\"></strong>. Ni se te ocurra juntarlos.": "The farad is real: it measures how much electric charge something stores per volt. Even one is a ridiculous amount. You have <strong id=\"faraday-amount\"></strong>. Don't even think about putting them together."
+}

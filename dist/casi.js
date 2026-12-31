@@ -5,6 +5,7 @@
 // la tarjeta. progress.js guarda el contador y desbloquea la pieza exclusiva del avatar; duel.js solo enseña un indicador.
 // Sin presión ni castigos (juegan menores): no hay cuenta atrás ni se pierde nada por no clavarla.
 (()=>{
+  const t=window.I18n?.de('casi')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
   const LIMIT=1.1,GOAL=10,KEEP=300;
   // Cuenta como «Casi casi» un multiplicador por debajo de 1,1× (1× es exacto).
   const is=factor=>Number.isFinite(factor)&&factor>=1&&factor<LIMIT;
@@ -22,12 +23,14 @@
   }
   // Dato social con la distribución real. Con la muestra simulada (decisión 0014) no se inventa ningún porcentaje.
   // data = respuesta de /api/answers ({count, near}) o null si la tarjeta está usando la simulación.
-  const percent=value=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:0}).format(value)+' %';
+  const percent=value=>new Intl.NumberFormat(window.I18n?.locale||'es-ES',{maximumFractionDigits:0}).format(value);
   function social(data,{today=true}={}){
-    const when=today?' hoy':'';
-    if(!data||!Number.isInteger(data.near)||!Number.isInteger(data.count)||data.count<1)return {real:false,text:'¡Lo has clavado! Aún hay pocas respuestas para saber cuántos más lo han hecho.'};
+    if(!data||!Number.isInteger(data.near)||!Number.isInteger(data.count)||data.count<1)return {real:false,text:t('¡Lo has clavado! Aún hay pocas respuestas para saber cuántos más lo han hecho.')};
     const share=data.near/data.count*100;
-    const text=!data.near?`Nadie más lo ha clavado${when}.`:share<1?`Menos del 1 % lo ha clavado${when}.`:share<=50?`Solo el ${percent(share)} lo ha clavado${when}.`:`El ${percent(share)} lo ha clavado${when}.`;
+    const text=!data.near?(today?t('Nadie más lo ha clavado hoy.'):t('Nadie más lo ha clavado.'))
+      :share<1?(today?t('Menos del 1 % lo ha clavado hoy.'):t('Menos del 1 % lo ha clavado.'))
+      :share<=50?(today?t`Solo el ${percent(share)} % lo ha clavado hoy.`:t`Solo el ${percent(share)} % lo ha clavado.`)
+      :today?t`El ${percent(share)} % lo ha clavado hoy.`:t`El ${percent(share)} % lo ha clavado.`;
     return {real:true,text};
   }
   window.CasiCasi={LIMIT,GOAL,is,normalize,record,social};
@@ -50,7 +53,7 @@
     const verdict=document.querySelector('#game-content .verdict'),box=verdict?.closest('.game-card'),justNow=fresh===q.id;fresh=null;
     if(!verdict||!box||!is(factor))return;
     const count=justNow&&window.Progress?.casi?window.Progress.casi():0;
-    verdict.insertAdjacentHTML('afterend',`<div class="casi-moment" role="status"><strong class="casi-stamp">¡CASI CASI!</strong>${count?`<small class="casi-count">Tu n.º ${count}</small>`:''}<p class="casi-social" data-casi-social="${q.id}" data-today="${today}"></p></div>`);
+    verdict.insertAdjacentHTML('afterend',`<div class="casi-moment" role="status"><strong class="casi-stamp">${t('¡CASI CASI!')}</strong>${count?`<small class="casi-count">${t`Tu n.º ${count}`}</small>`:''}<p class="casi-social" data-casi-social="${q.id}" data-today="${today}"></p></div>`);
     box.classList.add('is-casi');
     if(justNow){box.classList.remove('casi-fresh');void box.offsetWidth;box.classList.add('casi-fresh');arc(box);window.Sound?.resume?.();window.Sound?.casi?.(calm()?.05:.75)}
   }

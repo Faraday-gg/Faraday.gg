@@ -103,6 +103,29 @@ Lo usa quien traduzca o revise. Si un término no está, se decide una vez, se a
 | guía · capítulo | guide · chapter | |
 | Se ha ido la corriente | The power's out | Sin conexión |
 
+## Términos que se repiten en las preguntas
+
+| Español | Inglés |
+| --- | --- |
+| fútbol · balón · cancha · partido | soccer · soccer ball · soccer field · match |
+| fútbol americano · partido (NBA, béisbol) | football · game |
+| Mundial · Copa de Europa | World Cup · European Cup |
+| prórroga · descuento | extra time · stoppage time |
+| tonelada | metric ton (`t` en los cálculos) |
+| auto, coche | car |
+| piso de un edificio · de N pisos | floor · N-story |
+| vueltas (a la Tierra) | laps |
+| cuatrillón (10²⁴) | septillion |
+| a. C. · d. C. | BC · AD (*2560 BC*, *AD 393*) |
+| supuesto · dato provisional | assumption · provisional figure |
+| de cada 100 | out of every 100 |
+| Reyes Magos · roscón de Reyes | Three Kings · Three Kings cake |
+| Papá Noel · amigo invisible · el Gordo | Santa Claus · Secret Santa · El Gordo |
+| tortilla española · tortilla de maíz | Spanish omelette · corn tortilla |
+| copia de archivo · Web oficial · datos de la ONU | archived copy · Official website · UN data |
+
+Lo que no tiene nombre en inglés (castell, alfajor, falla, polvorones, cenote) se deja como está, con una aclaración corta la primera vez.
+
 ## Confianza de una pregunta
 
 El campo `confidence` usa siempre estas piezas:

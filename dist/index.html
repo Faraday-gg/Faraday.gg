@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-i18n-ns="index">
 <head>
   <meta charset="utf-8">
+  <script src="i18n.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f3e9">
   <meta name="description" content="Ponle cifra a tu intuición. Estima cifras, dibuja tendencias y compite con tus amigos en Faraday.gg.">
@@ -230,6 +231,7 @@
         <footer class="portal-links" aria-label="Enlaces de Faraday">
           <a href="https://github.com/Faraday-gg/Faraday.gg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.5 21.65c.55.1.76-.24.76-.53l-.01-2.07c-3.1.68-3.76-1.32-3.76-1.32-.5-1.29-1.23-1.63-1.23-1.63-1-.69.08-.67.08-.67 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.2 3.23.92.1-.72.39-1.2.7-1.48-2.47-.28-5.08-1.24-5.08-5.5 0-1.22.44-2.22 1.15-3-.11-.28-.5-1.42.11-2.94 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.56 0c2.12-1.45 3.05-1.15 3.05-1.15.61 1.52.22 2.66.11 2.94.72.78 1.15 1.78 1.15 3 0 4.27-2.6 5.22-5.09 5.5.4.35.76 1.03.76 2.07l-.01 3.03c0 .29.2.64.77.53A11.1 11.1 0 0 0 12 .9Z"/></svg>GitHub</a>
           <a href="legal/ayuda.html">Ayuda</a>
+          <span class="idiomas" role="group" aria-label="Idioma" data-i18n-attrs="aria-label" data-solo-web><button type="button" data-idioma="es" lang="es" aria-pressed="true">Español</button><button type="button" data-idioma="en" lang="en" aria-pressed="false">English</button></span>
           <small class="portal-copy">© Faraday.gg</small>
           <nav class="portal-legal" aria-label="Información legal">
             <button type="button" id="faraday-why" aria-haspopup="dialog">¿Por qué Faraday?</button>
@@ -483,18 +485,19 @@
     </section>
     <p class="auth-message" id="auth-message" role="alert"></p>
     <p class="auth-fine">Solo usamos tu correo para identificar tu cuenta. Nada de correos comerciales.</p>
+    <span class="idiomas" role="group" aria-label="Idioma" data-i18n-attrs="aria-label" data-solo-web><button type="button" data-idioma="es" lang="es" aria-pressed="true">Español</button><button type="button" data-idioma="en" lang="en" aria-pressed="false">English</button></span>
   </dialog>
   <dialog class="auth-dialog faraday-dialog" id="faraday-dialog" aria-labelledby="faraday-nombre-title">
-    <button class="game-back auth-close" type="button" id="faraday-close" aria-label="Cerrar"><i class="icon-x" aria-hidden="true"></i></button>
+    <button class="game-back auth-close" type="button" id="faraday-close" aria-label="Cerrar" data-i18n-attrs="aria-label"><i class="icon-x" aria-hidden="true"></i></button>
     <section class="auth-step" id="faraday-nombre">
-      <p class="section-kicker">EL NOMBRE</p>
-      <h2 id="faraday-nombre-title">¿Por qué Faraday?</h2>
-      <p class="auth-lead">Por <strong>Michael Faraday</strong>. Aprendió ciencia leyendo los libros que encuadernaba, sabía muy pocas matemáticas y aun así cambió la electricidad. Lo suyo era imaginarse la respuesta y luego comprobarla.</p>
-      <p class="auth-lead">Aquí se juega a eso.</p>
+      <p class="section-kicker" data-i18n>EL NOMBRE</p>
+      <h2 id="faraday-nombre-title" data-i18n>¿Por qué Faraday?</h2>
+      <p class="auth-lead" data-i18n>Por <strong>Michael Faraday</strong>. Aprendió ciencia leyendo los libros que encuadernaba, sabía muy pocas matemáticas y aun así cambió la electricidad. Lo suyo era imaginarse la respuesta y luego comprobarla.</p>
+      <p class="auth-lead" data-i18n>Aquí se juega a eso.</p>
     </section>
     <section class="auth-step" id="faraday-faradios" hidden>
-      <p class="section-kicker" id="faraday-faradios-title"><span aria-hidden="true">≈ </span>FARADIOS</p>
-      <p class="auth-lead">El faradio existe: mide cuánta carga eléctrica guarda algo por cada voltio. Uno ya es una barbaridad. Tú llevas <strong id="faraday-amount"></strong>. Ni se te ocurra juntarlos.</p>
+      <p class="section-kicker" id="faraday-faradios-title" data-i18n><span aria-hidden="true">≈ </span>FARADIOS</p>
+      <p class="auth-lead" data-i18n>El faradio existe: mide cuánta carga eléctrica guarda algo por cada voltio. Uno ya es una barbaridad. Tú llevas <strong id="faraday-amount"></strong>. Ni se te ocurra juntarlos.</p>
     </section>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite" popover="manual"></div>

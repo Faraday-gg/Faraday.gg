@@ -46,6 +46,7 @@ Una ruta con más de un nivel tiene que estar en `rewrites` de `vercel.json`, y 
 Cada `.js` puede tener al lado un `.css` con su mismo nombre. `dist/index.html` es la página del juego y carga los archivos en orden: unos usan variables globales de otros. Las legales están aparte, en `dist/legal/`.
 
 **Base y pantallas comunes**
+- `dist/i18n.js`: idioma de la web; va el primero. `dist/i18n/en.js`: el inglés, generado ([idiomas](docs/modulos/idiomas.md))
 - `dist/app.js`: el reto, el bloc, la navegación y la protección contra dobles toques
 - `dist/community.js`: cliente de la API, jugador, gráficos y resultados
 - `dist/auth.js`: inicio de sesión y «Tu cuenta»
@@ -128,6 +129,7 @@ Además: `dist/assets/` (fotos), `dist/fonts/` (tipografías con su licencia) y 
 ## Mapa: el servidor (`lib/`)
 
 **Base**
+- `lib/idiomas-en.mjs`: el inglés del servidor, generado
 - `lib/api.mjs`: todas las rutas
 - `lib/stores.mjs`: almacén local y de Supabase
 - `lib/auth.mjs`: sesión con Supabase Auth
@@ -182,6 +184,7 @@ Además: `dist/assets/` (fotos), `dist/fonts/` (tipografías con su licencia) y 
 - `scripts/ios/preparar-web.mjs`, `scripts/ios/textos.mjs`: copia de la web para la app y textos que no pueden ir
 - `scripts/ios/simulador.mjs`, `scripts/ios/capturas.mjs`: iPhone simulado y capturas de la tienda
 - `scripts/ios/simulador/apple.mjs`, `scripts/ios/simulador/cuentas.mjs`, `scripts/ios/simulador/letra.mjs`, `scripts/ios/simulador/telefono.mjs`, `scripts/ios/simulador/tienda.mjs`: piezas de ese simulador
+- `scripts/idiomas.mjs`: textos sin marcar o sin traducir y diccionarios del inglés (`idiomas/en/`); `scripts/idiomas-lector.mjs`: su lector de JavaScript y HTML
 - `scripts/idiomas-contenido.mjs`: comprueba las preguntas traducidas al inglés (`content/en/`): forma, revisión y cifras
 - `scripts/documentos.mjs`: genera el índice de decisiones
 - `scripts/ios/legales.mjs`: titular en los textos legales de la app

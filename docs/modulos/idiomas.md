@@ -6,8 +6,11 @@ El juego se escribe en español y se traduce al inglés. El español es el texto
 
 - Hay dos: `es` y `en` (inglés de Estados Unidos, `en-US`).
 - Por defecto, español. No se mira el idioma del navegador: `DETECTAR` en `dist/i18n.js` está en `false`.
-- Se elige en el selector de idioma o abriendo la web con `?idioma=en` (o `?idioma=es`). Se guarda en `localStorage` (`faraday-idioma`) y en la cookie `faraday_idioma`, que es la que lee el servidor.
+- Se elige en el selector (pie de la portada y «Tu cuenta») o abriendo la web con `?idioma=en` (o `?idioma=es`). Se guarda en `localStorage` (`faraday-idioma`) y en la cookie `faraday_idioma`, que es la que lee el servidor.
+- Si falta lo guardado en `localStorage`, vale la cookie: borrar la cuenta vacía el almacenamiento y el idioma no se pierde.
+- Si al cargar la cookie no coincide con el idioma, la página se recarga una vez: `daily-content.js` ha podido pedirse ya en el otro.
 - Cambiar de idioma recarga la página: el idioma no cambia con la página abierta.
+- Un botón con `data-idioma="en"` cambia el idioma sin más código. La app de iPhone va todavía solo en español: el selector lleva `data-solo-web` y `scripts/ios/preparar-web.mjs` deja fuera `i18n/en.js`.
 - El servidor decide el idioma de cada petición así: `?idioma=` de la dirección, la cabecera `X-Faraday-Idioma` (la manda la app de iPhone) y la cookie `faraday_idioma`. Si no hay nada, español.
 
 ## Cómo se marca un texto en la web (`dist/`)
@@ -15,29 +18,32 @@ El juego se escribe en español y se traduce al inglés. El español es el texto
 `dist/i18n.js` se carga el primero y crea `window.I18n`. Cada archivo pide su etiqueta con su **espacio**, que es el nombre del archivo sin extensión (`dist/pase.js` → `pase`, `dist/armario/caras.js` → `armario-caras`, `dist/index.html` → `index`):
 
 ```js
-const t=I18n.de('pase');
+const t=window.I18n?.de('pase')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
 t`Termina en ${n} días`      // plantilla con huecos
 t('Cofre')                    // cadena suelta
 ```
 
+- **Todos los archivos usan ese trozo entero**, no solo los del servidor: casi todos se cargan también en alguna prueba que no tiene `I18n`, y ahí la reserva devuelve el español. Va dentro de la función que envuelve el archivo.
 - En español, `t` devuelve exactamente el mismo texto que había. En inglés busca la clave en el diccionario del espacio; si falta, devuelve el español y la apunta en `I18n.faltan`.
 - La clave es el texto en español con los huecos numerados: `Termina en {0} días`.
 - `t` solo vale con textos escritos ahí mismo. `t(variable)` no se puede: la herramienta no sabría qué clave es.
-- En un archivo que no va dentro de una función o un módulo, `const t` chocaría con el de otro archivo: ahí la etiqueta lleva un nombre propio (`const tApp=I18n.de('app')`).
+- En un archivo que no va dentro de una función o un módulo, `const t` chocaría con el de otro archivo: ahí la etiqueta lleva un nombre propio (`const tApp=window.I18n?.de('app')??…`).
+- Si una función tiene un parámetro o una variable `t` (el tiempo, por ejemplo), tapa la etiqueta: se cambia el nombre de uno de los dos. `comprobar` avisa.
 - Si en un mismo archivo un texto en español necesita dos traducciones distintas, se pide una segunda etiqueta con otro espacio (`I18n.de('pase-botones')`).
-- Los archivos que también carga el servidor o una prueba sin `I18n` (`dist/avatar.js`, `dist/chests.js`, `dist/categories.js`, `dist/casino-rules.js`, `dist/bets-rules.js`, `dist/archivo-vivo-rondas.js`) piden la etiqueta con `I18n.de` solo si existe; si no, usan una que devuelve el español. El trozo exacto está al principio de `dist/i18n.js`.
+- El inglés de los archivos que también carga el servidor (`dist/avatar.js`, `dist/chests.js`, `dist/categories.js`, `dist/casino-rules.js`, `dist/bets-rules.js`, `dist/archivo-vivo-rondas.js`) va además en `lib/idiomas-en.mjs`.
 
 El HTML fijo (`dist/index.html`) se marca con atributos y se traduce antes de que arranque el resto:
 
-- `data-i18n` en un elemento: la clave es su contenido en español. Solo en elementos sin hijos con comportamiento (se sustituye todo su interior).
+- `data-i18n` en un elemento: la clave es su contenido en español, con sus etiquetas. Se sustituye todo su interior antes de que corra ningún otro guion. No se marca un elemento dentro de otro ya marcado.
 - `data-i18n-attrs="aria-label title"`: traduce esos atributos; la clave es el valor de cada uno.
+- El `<title>`, la descripción y los enlaces a `legal/` se traducen solos. Lo que lleva su propio `lang` no se traduce.
 
 ### Normas al marcar
 
 1. Todo lo que un jugador puede leer u oír pasa por `t`: textos, `aria-label`, `title`, `alt`, `placeholder`, lo que se pinta en un lienzo, avisos, `alert` y `confirm`.
 2. **Una frase, una clave.** No se montan frases con trozos (`'queda'`/`'quedan'` + número + `'premio'`/`'premios'`): en inglés el orden cambia. Se escribe la frase entera en cada rama: ``n===1?t`Te queda 1 premio`:t`Te quedan ${n} premios` ``.
 3. El español tiene que salir igual que antes, letra por letra. Las pruebas lo vigilan.
-4. Los números y las fechas que se enseñan usan `I18n.locale` en lugar de `'es-ES'`. Los que se usan para calcular (`en-CA` para sacar la fecha de Madrid) no se tocan.
+4. Los números y las fechas que se enseñan usan `window.I18n?.locale||'es-ES'` en lugar de `'es-ES'`. Los que se usan para calcular (`en-CA` para sacar la fecha de Madrid) no se tocan.
 5. No se marca lo que no se lee: clases, identificadores, nombres de acciones, claves de almacenamiento, valores que se comparan, direcciones y mensajes de `console`.
 6. Lo que llega del servidor ya viene en el idioma del jugador: no se vuelve a traducir en la pantalla.
 
@@ -99,7 +105,8 @@ Mismo nombre de archivo que el día en español. Solo lleva lo que se lee; nunca
 ### Traza y Ascensión en inglés
 
 - Traza: `{"<id>": {"es": "<título en español>", "title", "detail", "unit", "labels", "source": {"title", "provider", "license"}, "context": {"story"}}}`. Solo los campos que la gráfica tenga. `es` sirve para avisar si el español cambia.
-- Ascensión, por categoría: `{"es": "<título en español>", "title": "…", "description": "…", "answers": {"<nombre en español>": "English name"}}`. Están **todas** las respuestas, también las que se escriben igual. Si hacen falta más formas de escribirla: `{"name": "…", "aliases": ["…"]}`. En inglés se siguen aceptando los nombres y alias en español.
+- Ascensión, por categoría: `{"es": "<título en español>", "title": "…", "description": "…", "answers": {"<nombre en español>": "English name"}}`. Están **todas** las respuestas, también las que se escriben igual. Si hacen falta más formas de escribirla: `{"name": "…", "aliases": ["…"]}`. En inglés se siguen aceptando los nombres y alias en español. Puede llevar además `excludedGuesses` (lo que en inglés tampoco vale) y `sources` (los títulos de las fuentes, en el mismo orden).
+- `content/en/ascension.json` lleva lo general: `{"rarityNote": "…", "attribution": "…"}`.
 
 ## Comprobar
 
@@ -107,13 +114,15 @@ Mismo nombre de archivo que el día en español. Solo lleva lo que se lee; nunca
 node scripts/idiomas.mjs comprobar dist/pase.js     # claves sin traducir, sobrantes, huecos que no cuadran y textos sin marcar
 node scripts/idiomas.mjs extraer dist/pase.js       # crea o completa idiomas/en/pase.json con las claves que faltan
 node scripts/idiomas.mjs pares pase                 # español e inglés lado a lado, para revisar
-node scripts/idiomas.mjs juntar                     # rehace dist/i18n/en.js y lib/idiomas-en.mjs
+node scripts/idiomas.mjs ignorar dist/pase.js "Texto" # apunta un falso aviso en idiomas/ignorar.json
+node scripts/idiomas.mjs juntar                     # rehace dist/i18n/en.js y lib/idiomas-en.mjs; con --comprobar solo mira si están al día
 node scripts/idiomas-contenido.mjs content/en/jornadas/2027-01-01.json   # forma, revisión y cifras de un día
 ```
 
-- Un texto sin marcar que no es para el jugador (un falso aviso) se apunta en `idiomas/ignorar.json`.
+- Un texto sin marcar que no es para el jugador (un falso aviso) se apunta con `ignorar`, no a mano: varios pueden escribir a la vez en `idiomas/ignorar.json`.
 - En el navegador: `http://127.0.0.1:4173/?idioma=en`. `I18n.faltan` dice qué claves se han pedido y no estaban.
-- `tests/idiomas.test.mjs` pasa todo lo anterior con cada archivo y falla si los archivos generados no están al día.
+- Lo que `comprobar` no mira nunca, con su porqué, está en `NO_SE_MIRAN` (`scripts/idiomas.mjs`).
+- `tests/idiomas.test.mjs` prueba las herramientas y falla si los archivos generados no están al día. `tests/idiomas-completo.test.mjs` pasa `comprobar` a todo el juego y mira que cada pregunta tenga su inglés.
 
 ## Qué no se traduce
 
