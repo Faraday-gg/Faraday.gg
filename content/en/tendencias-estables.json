@@ -1,0 +1,2257 @@
+{
+  "estable-clima-madrid": {
+    "es": "¿Qué temperaturas hacen por la tarde en el Retiro de Madrid a lo largo del año?",
+    "title": "How warm are afternoons in Madrid’s Retiro Park over the year?",
+    "detail": "Monthly average of the daily high. AEMET, Spain’s weather agency, 1991–2020.",
+    "unit": "°C",
+    "labels": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "source": {
+      "title": "© AEMET · Madrid, Retiro",
+      "provider": "Information produced by AEMET, Spain’s State Meteorological Agency, and published by the World Meteorological Organization. 1991–2020 normals.",
+      "license": "AEMET reuse terms"
+    },
+    "context": {
+      "story": "The weather station is in Retiro Park, at an altitude of 667 meters. Compare typical summer afternoons with those at the end of the year."
+    }
+  },
+  "estable-libros-cassette": {
+    "es": "¿Con qué frecuencia aparecía «cassette» en los libros?",
+    "title": "How often did “cassette” appear in books?",
+    "detail": "English-language books. Each point averages two years and is labeled with the second.",
+    "unit": "appearances per million words",
+    "labels": [
+      1981,
+      1983,
+      1985,
+      1987,
+      1989,
+      1991,
+      1993,
+      1995,
+      1997,
+      1999,
+      2001,
+      2003,
+      2005,
+      2007,
+      2009,
+      2011,
+      2013,
+      2015,
+      2017,
+      2019
+    ],
+    "source": {
+      "title": "Google Books Ngram Viewer · English (2022 edition)",
+      "provider": "Google Books, English corpus, 2022 edition.",
+      "license": "CC BY 3.0"
+    },
+    "context": {
+      "story": "The word covers cassette tapes as well as other cartridges. You’re drawing the path of the word, which can live on after the music format changes."
+    }
+  },
+  "estable-comida-aguacates": {
+    "es": "¿Cuánto aguacate había para cada persona en Estados Unidos?",
+    "title": "How much avocado was there for each person in the United States?",
+    "detail": "USDA divides the annual food supply by the population.",
+    "unit": "kg per person per year",
+    "source": {
+      "title": "USDA ERS · Food Availability",
+      "provider": "United States Department of Agriculture, Economic Research Service.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "In 2006, the supply was enough for a kilo and a half per person. In 2020, it came close to four kilos. The jump is measured across the national market, without showing how it was split among households."
+    }
+  },
+  "estable-libros-disco-music": {
+    "es": "¿Con qué frecuencia aparecía «disco music» en los libros?",
+    "title": "How often did “disco music” appear in books?",
+    "detail": "English-language books. Each point averages two years and is labeled with the second.",
+    "unit": "appearances per million words",
+    "labels": [
+      1971,
+      1973,
+      1975,
+      1977,
+      1979,
+      1981,
+      1983,
+      1985,
+      1987,
+      1989,
+      1991,
+      1993,
+      1995,
+      1997,
+      1999,
+      2001,
+      2003,
+      2005,
+      2007,
+      2009
+    ],
+    "source": {
+      "title": "Google Books Ngram Viewer · English (2022 edition)",
+      "provider": "Google Books, English corpus, 2022 edition.",
+      "license": "CC BY 3.0"
+    },
+    "context": {
+      "story": "The search is for the two-word label. A book about disco music still counts even if it came out long after the era it describes."
+    }
+  },
+  "estable-nombres-camila": {
+    "es": "¿Cuántos registros hubo de niñas llamadas Camila?",
+    "title": "How many baby girls were registered with the name Camila?",
+    "detail": "Social Security applications in the United States, by year of birth.",
+    "unit": "registrations per year",
+    "source": {
+      "title": "Social Security Administration · National Baby Names",
+      "provider": "Social Security Administration. National file with data through 2025.",
+      "license": "CC0 1.0"
+    },
+    "context": {
+      "story": "The difference between Camila and Camilla matters: Social Security publishes frequencies by spelling."
+    }
+  },
+  "estable-tecnologia-movil-es": {
+    "es": "¿Cuántas líneas móviles había por cada cien personas en España?",
+    "title": "How many cell phone lines were there for every hundred people in Spain?",
+    "detail": "Cell phone subscriptions, including active prepaid ones.",
+    "unit": "lines per 100 people",
+    "source": {
+      "title": "World Bank · IT.CEL.SETS.P2 · Spain",
+      "provider": "International Telecommunication Union (ITU) · World Development Indicators",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "The ratio can top one hundred. Someone might switch between two SIM cards or have a work line as well as a personal one."
+    }
+  },
+  "estable-nombres-dylan": {
+    "es": "¿Cuántos registros hubo de niños llamados Dylan?",
+    "title": "How many baby boys were registered with the name Dylan?",
+    "detail": "Social Security applications in the United States, by year of birth.",
+    "unit": "registrations per year",
+    "source": {
+      "title": "Social Security Administration · National Baby Names",
+      "provider": "Social Security Administration. National file with data through 2025.",
+      "license": "CC0 1.0"
+    },
+    "context": {
+      "story": "The record brings together every Dylan in the boys’ series, whatever the name’s family origin."
+    }
+  },
+  "estable-libros-videogame": {
+    "es": "¿Con qué frecuencia aparecía «videogame» en los libros?",
+    "title": "How often did “videogame” appear in books?",
+    "detail": "Spelled as one word. English-language books. Each point averages two years and is labeled with the second.",
+    "unit": "appearances per million words",
+    "labels": [
+      1981,
+      1983,
+      1985,
+      1987,
+      1989,
+      1991,
+      1993,
+      1995,
+      1997,
+      1999,
+      2001,
+      2003,
+      2005,
+      2007,
+      2009,
+      2011,
+      2013,
+      2015,
+      2017,
+      2019
+    ],
+    "source": {
+      "title": "Google Books Ngram Viewer · English (2022 edition)",
+      "provider": "Google Books, English corpus, 2022 edition.",
+      "license": "CC BY 3.0"
+    },
+    "context": {
+      "story": "The search measures “videogame” as a single word. The two-word variant, “video game,” has its own series."
+    }
+  },
+  "estable-tecnologia-red-cl": {
+    "es": "¿Qué parte de la población usaba internet en Chile?",
+    "title": "What share of the population used the internet in Chile?",
+    "detail": "People who had used the internet from anywhere in the previous three months.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · IT.NET.USER.ZS · Chile",
+      "provider": "International Telecommunication Union (ITU) · World Development Indicators",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "The indicator can count a connection at home, on a phone, at work, or in a public place. It measures people, even if they go online from several devices."
+    }
+  },
+  "estable-libros-typewriter": {
+    "es": "¿Con qué frecuencia aparecía «typewriter» en los libros?",
+    "title": "How often did “typewriter” appear in books?",
+    "detail": "English-language books. Each point averages two years and is labeled with the second.",
+    "unit": "appearances per million words",
+    "labels": [
+      1981,
+      1983,
+      1985,
+      1987,
+      1989,
+      1991,
+      1993,
+      1995,
+      1997,
+      1999,
+      2001,
+      2003,
+      2005,
+      2007,
+      2009,
+      2011,
+      2013,
+      2015,
+      2017,
+      2019
+    ],
+    "source": {
+      "title": "Google Books Ngram Viewer · English (2022 edition)",
+      "provider": "Google Books, English corpus, 2022 edition.",
+      "license": "CC BY 3.0"
+    },
+    "context": {
+      "story": "A machine can keep turning up in novels and memoirs after offices stop using it. That trace is part of the curve too."
+    }
+  },
+  "estable-nombres-santiago": {
+    "es": "¿Cuántos registros hubo de niños llamados Santiago?",
+    "title": "How many baby boys were registered with the name Santiago?",
+    "detail": "Social Security applications in the United States, by year of birth.",
+    "unit": "registrations per year",
+    "source": {
+      "title": "Social Security Administration · National Baby Names",
+      "provider": "Social Security Administration. National file with data through 2025.",
+      "license": "CC0 1.0"
+    },
+    "context": {
+      "story": "The curve follows Santiago in the United States. A change here may differ from what you’d see in Spain or in Latin American countries."
+    }
+  },
+  "estable-clima-igeldo": {
+    "es": "¿Qué temperaturas hacen por la noche en el monte Igeldo a lo largo del año?",
+    "title": "How cool are nights on Mount Igeldo, in San Sebastián, over the year?",
+    "detail": "Monthly average of the daily low. AEMET, Spain’s weather agency, 1991–2020.",
+    "unit": "°C",
+    "labels": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "source": {
+      "title": "© AEMET · Donostia, Igeldo",
+      "provider": "Information produced by AEMET, Spain’s State Meteorological Agency, and published by the World Meteorological Organization. 1991–2020 normals.",
+      "license": "AEMET reuse terms"
+    },
+    "context": {
+      "story": "The station sits above the San Sebastián coast, at 250 meters. The graph follows the average daily low, the coolest point of each day."
+    }
+  },
+  "estable-ciudades-urbano-kr": {
+    "es": "¿Qué parte de la población vivía en zonas urbanas en Corea del Sur?",
+    "title": "What share of the population lived in urban areas in South Korea?",
+    "detail": "Urban population by the national definition, divided by total population.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · SP.URB.TOTL.IN.ZS · South Korea",
+      "provider": "United Nations Population Division · World Urbanization Prospects",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "A town that grows and gets reclassified as urban can also push the share up. The indicator measures where people live and depends on each country’s definition."
+    }
+  },
+  "estable-libros-telegraph": {
+    "es": "¿Con qué frecuencia aparecía «telegraph» en los libros?",
+    "title": "How often did “telegraph” appear in books?",
+    "detail": "English-language books. Each point averages two years and is labeled with the second.",
+    "unit": "appearances per million words",
+    "labels": [
+      1971,
+      1973,
+      1975,
+      1977,
+      1979,
+      1981,
+      1983,
+      1985,
+      1987,
+      1989,
+      1991,
+      1993,
+      1995,
+      1997,
+      1999,
+      2001,
+      2003,
+      2005,
+      2007,
+      2009
+    ],
+    "source": {
+      "title": "Google Books Ngram Viewer · English (2022 edition)",
+      "provider": "Google Books, English corpus, 2022 edition.",
+      "license": "CC BY 3.0"
+    },
+    "context": {
+      "story": "The count is case-sensitive. It can also include contexts where “telegraph” is used as a verb."
+    }
+  },
+  "estable-comida-arandanos": {
+    "es": "¿Qué cantidad de arándanos azules frescos había disponible por persona en Estados Unidos?",
+    "title": "How many kilos of fresh blueberries were available per person in the United States?",
+    "detail": "USDA divides the annual food supply by the population.",
+    "unit": "kg per person per year",
+    "source": {
+      "title": "USDA ERS · Food Availability",
+      "provider": "United States Department of Agriculture, Economic Research Service.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "The berries on this graph are the blue ones. USDA keeps a separate count for cranberries."
+    }
+  },
+  "estable-comida-pomelos": {
+    "es": "¿Qué cantidad de pomelo fresco había disponible por persona en Estados Unidos?",
+    "title": "How much fresh grapefruit was available per person in the United States?",
+    "detail": "USDA divides the annual food supply by the population.",
+    "unit": "kg per person per year",
+    "source": {
+      "title": "USDA ERS · Food Availability",
+      "provider": "United States Department of Agriculture, Economic Research Service.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "Whole fruit and juice are counted in separate series. The kilos on this graph are fresh fruit."
+    }
+  },
+  "estable-libros-roller-skating": {
+    "es": "¿Con qué frecuencia aparecía «roller skating» en los libros?",
+    "title": "How often did “roller skating” appear in books?",
+    "detail": "English-language books. Each point averages two years and is labeled with the second.",
+    "unit": "appearances per million words",
+    "labels": [
+      1981,
+      1983,
+      1985,
+      1987,
+      1989,
+      1991,
+      1993,
+      1995,
+      1997,
+      1999,
+      2001,
+      2003,
+      2005,
+      2007,
+      2009,
+      2011,
+      2013,
+      2015,
+      2017,
+      2019
+    ],
+    "source": {
+      "title": "Google Books Ngram Viewer · English (2022 edition)",
+      "provider": "Google Books, English corpus, 2022 edition.",
+      "license": "CC BY 3.0"
+    },
+    "context": {
+      "story": "The series follows “roller skating.” Terms for specific disciplines, such as inline skating, may appear in separate series."
+    }
+  },
+  "estable-tecnologia-movil-in": {
+    "es": "¿Cuántas líneas móviles había por cada cien personas en India?",
+    "title": "How many cell phone lines were there for every hundred people in India?",
+    "detail": "Cell phone subscriptions, including active prepaid ones.",
+    "unit": "lines per 100 people",
+    "source": {
+      "title": "World Bank · IT.CEL.SETS.P2 · India",
+      "provider": "International Telecommunication Union (ITU) · World Development Indicators",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "The ratio can top one hundred. Someone might switch between two SIM cards or have a work line as well as a personal one."
+    }
+  },
+  "estable-tecnologia-movil-co": {
+    "es": "¿Cuántas líneas móviles había por cada cien personas en Colombia?",
+    "title": "How many cell phone lines were there for every hundred people in Colombia?",
+    "detail": "Cell phone subscriptions, including active prepaid ones.",
+    "unit": "lines per 100 people",
+    "source": {
+      "title": "World Bank · IT.CEL.SETS.P2 · Colombia",
+      "provider": "International Telecommunication Union (ITU) · World Development Indicators",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "The ratio can top one hundred. Someone might switch between two SIM cards or have a work line as well as a personal one."
+    }
+  },
+  "estable-libros-telephone": {
+    "es": "¿Con qué frecuencia aparecía «telephone» en los libros?",
+    "title": "How often did “telephone” appear in books?",
+    "detail": "English-language books. Each point averages two years and is labeled with the second.",
+    "unit": "appearances per million words",
+    "labels": [
+      1981,
+      1983,
+      1985,
+      1987,
+      1989,
+      1991,
+      1993,
+      1995,
+      1997,
+      1999,
+      2001,
+      2003,
+      2005,
+      2007,
+      2009,
+      2011,
+      2013,
+      2015,
+      2017,
+      2019
+    ],
+    "source": {
+      "title": "Google Books Ngram Viewer · English (2022 edition)",
+      "provider": "Google Books, English corpus, 2022 edition.",
+      "license": "CC BY 3.0"
+    },
+    "context": {
+      "story": "The frequency measures the word “telephone” against all the words in the corpus. It’s separate from “phone,” the other common English form."
+    }
+  },
+  "estable-nombres-mateo": {
+    "es": "¿Cuántos registros hubo de niños llamados Mateo?",
+    "title": "How many baby boys were registered with the name Mateo?",
+    "detail": "Social Security applications in the United States, by year of birth.",
+    "unit": "registrations per year",
+    "source": {
+      "title": "Social Security Administration · National Baby Names",
+      "provider": "Social Security Administration. National file with data through 2025.",
+      "license": "CC0 1.0"
+    },
+    "context": {
+      "story": "Mateo, Matheo, and Matthew have separate lines in this database. Each year counts only the exact spelling Mateo."
+    }
+  },
+  "estable-tecnologia-red-mx": {
+    "es": "¿Qué parte de la población usaba internet en México?",
+    "title": "What share of the population used the internet in Mexico?",
+    "detail": "People who had used the internet from anywhere in the previous three months.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · IT.NET.USER.ZS · Mexico",
+      "provider": "International Telecommunication Union (ITU) · World Development Indicators",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "The indicator can count a connection at home, on a phone, at work, or in a public place. It measures people, even if they go online from several devices."
+    }
+  },
+  "estable-ciudades-urbano-co": {
+    "es": "¿Qué parte de la población vivía en zonas urbanas en Colombia?",
+    "title": "What share of the population lived in urban areas in Colombia?",
+    "detail": "Urban population by the national definition, divided by total population.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · SP.URB.TOTL.IN.ZS · Colombia",
+      "provider": "United Nations Population Division · World Urbanization Prospects",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "A town that grows and gets reclassified as urban can also push the share up. The indicator measures where people live and depends on each country’s definition."
+    }
+  },
+  "estable-libros-pizza": {
+    "es": "¿Con qué frecuencia aparecía «pizza» en los libros?",
+    "title": "How often did “pizza” appear in books?",
+    "detail": "English-language books. Each point averages two years and is labeled with the second.",
+    "unit": "appearances per million words",
+    "labels": [
+      1971,
+      1973,
+      1975,
+      1977,
+      1979,
+      1981,
+      1983,
+      1985,
+      1987,
+      1989,
+      1991,
+      1993,
+      1995,
+      1997,
+      1999,
+      2001,
+      2003,
+      2005,
+      2007,
+      2009
+    ],
+    "source": {
+      "title": "Google Books Ngram Viewer · English (2022 edition)",
+      "provider": "Google Books, English corpus, 2022 edition.",
+      "license": "CC BY 3.0"
+    },
+    "context": {
+      "story": "The written form “pizza” shows up in recipes as well as other genres. Each million measures words published in the corpus, not slices sold."
+    }
+  },
+  "estable-tecnologia-red-in": {
+    "es": "¿Qué parte de la población usaba internet en India?",
+    "title": "What share of the population used the internet in India?",
+    "detail": "People who had used the internet from anywhere in the previous three months.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · IT.NET.USER.ZS · India",
+      "provider": "International Telecommunication Union (ITU) · World Development Indicators",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "The indicator can count a connection at home, on a phone, at work, or in a public place. It measures people, even if they go online from several devices."
+    }
+  },
+  "estable-libros-skateboard": {
+    "es": "¿Con qué frecuencia aparecía «skateboard» en los libros?",
+    "title": "How often did “skateboard” appear in books?",
+    "detail": "English-language books. Each point averages two years and is labeled with the second.",
+    "unit": "appearances per million words",
+    "labels": [
+      1971,
+      1973,
+      1975,
+      1977,
+      1979,
+      1981,
+      1983,
+      1985,
+      1987,
+      1989,
+      1991,
+      1993,
+      1995,
+      1997,
+      1999,
+      2001,
+      2003,
+      2005,
+      2007,
+      2009
+    ],
+    "source": {
+      "title": "Google Books Ngram Viewer · English (2022 edition)",
+      "provider": "Google Books, English corpus, 2022 edition.",
+      "license": "CC BY 3.0"
+    },
+    "context": {
+      "story": "“Skateboard” measures the name of the object. The forms “skateboarding” and “skateboards” are counted separately."
+    }
+  },
+  "estable-ciudades-luz-pe": {
+    "es": "¿Qué parte de la población tenía acceso a la electricidad en Perú?",
+    "title": "What share of the population had access to electricity in Peru?",
+    "detail": "Share with access to electricity, according to the World Bank.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · EG.ELC.ACCS.ZS · Peru",
+      "provider": "World Bank · Global Electrification Database",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "The figure measures access. Two places with similar levels of access can use very different amounts of energy."
+    }
+  },
+  "estable-libros-steam-engine": {
+    "es": "¿Con qué frecuencia aparecía «steam engine» en los libros?",
+    "title": "How often did “steam engine” appear in books?",
+    "detail": "English-language books. Each point averages two years and is labeled with the second.",
+    "unit": "appearances per million words",
+    "labels": [
+      1961,
+      1963,
+      1965,
+      1967,
+      1969,
+      1971,
+      1973,
+      1975,
+      1977,
+      1979,
+      1981,
+      1983,
+      1985,
+      1987,
+      1989,
+      1991,
+      1993,
+      1995,
+      1997,
+      1999
+    ],
+    "source": {
+      "title": "Google Books Ngram Viewer · English (2022 edition)",
+      "provider": "Google Books, English corpus, 2022 edition.",
+      "license": "CC BY 3.0"
+    },
+    "context": {
+      "story": "The search requires the words “steam engine” back to back. A mention in a manual counts the same as one in a novel."
+    }
+  },
+  "estable-comida-congeladas": {
+    "es": "¿Qué cantidad de productos de papa congelados había disponible por persona en Estados Unidos?",
+    "title": "How much frozen potato product was available per person in the United States?",
+    "detail": "USDA divides the annual food supply by the population.",
+    "unit": "kg per person per year",
+    "source": {
+      "title": "USDA ERS · Food Availability",
+      "provider": "United States Department of Agriculture, Economic Research Service.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "Precooked potatoes for frying fall in the same category as other frozen potato products."
+    }
+  },
+  "estable-clima-barcelona": {
+    "es": "¿Qué temperaturas hacen por la noche junto al aeropuerto de Barcelona a lo largo del año?",
+    "title": "How cool are nights by Barcelona’s airport over the year?",
+    "detail": "Monthly average of the daily low. AEMET, Spain’s weather agency, 1991–2020.",
+    "unit": "°C",
+    "labels": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "source": {
+      "title": "© AEMET · Barcelona Airport",
+      "provider": "Information produced by AEMET, Spain’s State Meteorological Agency, and published by the World Meteorological Organization. 1991–2020 normals.",
+      "license": "AEMET reuse terms"
+    },
+    "context": {
+      "story": "The station is right by the Mediterranean. The monthly average combines the lows of every night observed that month."
+    }
+  },
+  "estable-tecnologia-red-es": {
+    "es": "¿Qué parte de la población usaba internet en España?",
+    "title": "What share of the population used the internet in Spain?",
+    "detail": "People who had used the internet from anywhere in the previous three months.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · IT.NET.USER.ZS · Spain",
+      "provider": "International Telecommunication Union (ITU) · World Development Indicators",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "The indicator can count a connection at home, on a phone, at work, or in a public place. It measures people, even if they go online from several devices."
+    }
+  },
+  "estable-f1-lewis-hamilton-promedio": {
+    "es": "¿Cómo cambió el promedio de podios de Lewis Hamilton en F1?",
+    "title": "How did Lewis Hamilton’s average number of F1 podiums change?",
+    "detail": "Total first, second, and third places in Grands Prix. Each point is the average of the last 5 seasons.",
+    "unit": "podiums per season",
+    "source": {
+      "title": "F1DB · results and calendar",
+      "provider": "F1DB contributors",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "In F1, the podium brings together the top three in the Grand Prix. The average compares multi-season stretches of the same driver’s career."
+    }
+  },
+  "estable-espacio-planetas-acumulados": {
+    "es": "¿A qué ritmo fue creciendo el catálogo de exoplanetas?",
+    "title": "How fast did the catalog of exoplanets grow?",
+    "detail": "Each planet counts in the discovery year listed in the archive. Running total since 2007, starting from the first observation on the graph.",
+    "unit": "cumulative exoplanets",
+    "source": {
+      "title": "NASA Exoplanet Archive · Planetary Systems Composite Data",
+      "provider": "NASA Exoplanet Archive, operated by Caltech for NASA’s Exoplanet Exploration Program.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "Each step adds the planets the archive assigns to a year. The slope shows how fast the catalog expanded."
+    }
+  },
+  "estable-f1-fernando-alonso-promedio": {
+    "es": "¿Cómo cambió el promedio de podios de Fernando Alonso en F1?",
+    "title": "How did Fernando Alonso’s average number of F1 podiums change?",
+    "detail": "Total first, second, and third places in Grands Prix. Each point is the average of the last 5 seasons.",
+    "unit": "podiums per season",
+    "source": {
+      "title": "F1DB · results and calendar",
+      "provider": "F1DB contributors",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "Seasons in the database without podiums add zero to the average, no matter how many races he entered."
+    }
+  },
+  "estable-ciudades-urbano-pt": {
+    "es": "¿Qué parte de la población vivía en zonas urbanas en Portugal?",
+    "title": "What share of the population lived in urban areas in Portugal?",
+    "detail": "Urban population by the national definition, divided by total population.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · SP.URB.TOTL.IN.ZS · Portugal",
+      "provider": "United Nations Population Division · World Urbanization Prospects",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "A town that grows and gets reclassified as urban can also push the share up. The indicator measures where people live and depends on each country’s definition."
+    }
+  },
+  "estable-espacio-tres": {
+    "es": "¿Cuántos planetas nuevos pertenecían a sistemas con al menos tres mundos conocidos?",
+    "title": "How many new planets belonged to systems with at least three known worlds?",
+    "detail": "Three or more planets in the system, according to the table.",
+    "unit": "planets per year",
+    "source": {
+      "title": "NASA Exoplanet Archive · Planetary Systems Composite Data",
+      "provider": "NASA Exoplanet Archive, operated by Caltech for NASA’s Exoplanet Exploration Program.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "The series counts planets, so an announcement of three worlds in a single system adds three."
+    }
+  },
+  "estable-parques-visitas": {
+    "es": "¿Cuánto creció el público de los parques nacionales de Estados Unidos?",
+    "title": "How much did attendance at U.S. national parks grow?",
+    "detail": "Recreation visits across the whole National Park Service system, in millions per year.",
+    "unit": "million visits",
+    "source": {
+      "title": "National Park Service · Recreation Visits by Year",
+      "provider": "National Park Service · Visitor Use Statistics. No claim to original U.S. Government works.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "Visits are counted, not unique people. Someone who comes back several times can show up several times, and the sites included in the system can change over time."
+    }
+  },
+  "estable-huracan-tormentas-promedio": {
+    "es": "¿Cómo cambió el promedio de tormentas tropicales atlánticas?",
+    "title": "How did the average number of Atlantic tropical storms change?",
+    "detail": "Includes those that later became hurricanes. Each point is the average of the last 7 seasons.",
+    "unit": "cyclones per season",
+    "source": {
+      "title": "NOAA · Atlantic HURDAT2",
+      "provider": "NOAA National Hurricane Center, February 2026 edition.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "The series includes cyclones that reached tropical storm strength and those that grew into hurricanes."
+    }
+  },
+  "estable-ciudades-luz-in": {
+    "es": "¿Qué parte de la población tenía acceso a la electricidad en India?",
+    "title": "What share of the population had access to electricity in India?",
+    "detail": "Share with access to electricity, according to the World Bank.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · EG.ELC.ACCS.ZS · India",
+      "provider": "World Bank · Global Electrification Database",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "The figure measures access. Two places with similar levels of access can use very different amounts of energy."
+    }
+  },
+  "estable-f1-calendario-promedio": {
+    "es": "¿Cómo creció el calendario típico de una temporada de Fórmula 1?",
+    "title": "How did the typical Formula 1 season calendar grow?",
+    "detail": "Grands Prix held. Each point is the average of the last 5 seasons.",
+    "unit": "races per season",
+    "source": {
+      "title": "F1DB · results and calendar",
+      "provider": "F1DB contributors",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "Each Grand Prix on the calendar counts once. The average smooths out seasons that were cut short or unusually long."
+    }
+  },
+  "estable-comida-cafe": {
+    "es": "¿Cuánto café había disponible por persona en Estados Unidos?",
+    "title": "How much coffee was available per person in the United States?",
+    "detail": "Retail weight of all the coffee in the table, converted to kilograms.",
+    "unit": "kg per person per year",
+    "source": {
+      "title": "USDA ERS · Food Availability",
+      "provider": "United States Department of Agriculture, Economic Research Service.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "The kilos refer to coffee before it’s brewed. A cup adds water, so the curve doesn’t measure the weight of the drink."
+    }
+  },
+  "estable-libros-solar-energy": {
+    "es": "¿Con qué frecuencia aparecía «solar energy» en los libros?",
+    "title": "How often did “solar energy” appear in books?",
+    "detail": "English-language books. Each point averages two years and is labeled with the second.",
+    "unit": "appearances per million words",
+    "labels": [
+      1961,
+      1963,
+      1965,
+      1967,
+      1969,
+      1971,
+      1973,
+      1975,
+      1977,
+      1979,
+      1981,
+      1983,
+      1985,
+      1987,
+      1989,
+      1991,
+      1993,
+      1995,
+      1997,
+      1999
+    ],
+    "source": {
+      "title": "Google Books Ngram Viewer · English (2022 edition)",
+      "provider": "Google Books, English corpus, 2022 edition.",
+      "license": "CC BY 3.0"
+    },
+    "context": {
+      "story": "The curve includes technical and popular writing. A mention describes the vocabulary of books; it doesn’t count as an installed panel."
+    }
+  },
+  "estable-f1-parrilla-promedio": {
+    "es": "¿Cómo cambió el tamaño de la parrilla habitual de Fórmula 1?",
+    "title": "How did the size of the usual Formula 1 grid change?",
+    "detail": "Average number of drivers who started, including from the pit lane. Each point is the average of the last 5 seasons.",
+    "unit": "drivers per race",
+    "source": {
+      "title": "F1DB · results and calendar",
+      "provider": "F1DB contributors",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "First, the number of drivers who started each race is averaged for each season. Then every season carries the same weight in the moving average."
+    }
+  },
+  "estable-clima-alicante": {
+    "es": "¿Qué temperaturas hacen por la noche en Alicante a lo largo del año?",
+    "title": "How cool are nights in Alicante, Spain, over the year?",
+    "detail": "Monthly average of the daily low. AEMET, Spain’s weather agency, 1991–2020.",
+    "unit": "°C",
+    "labels": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "source": {
+      "title": "© AEMET · Alicante",
+      "provider": "Information produced by AEMET, Spain’s State Meteorological Agency, and published by the World Meteorological Organization. 1991–2020 normals.",
+      "license": "AEMET reuse terms"
+    },
+    "context": {
+      "story": "The station takes its readings near the Mediterranean. The month’s daily lows are averaged, so exceptionally hot days carry little weight."
+    }
+  },
+  "estable-tecnologia-fijo-no": {
+    "es": "¿Qué pasó con el teléfono fijo en Noruega?",
+    "title": "What happened to the landline in Norway?",
+    "detail": "Landline subscriptions per 100 people.",
+    "unit": "lines per 100 people",
+    "source": {
+      "title": "World Bank · IT.MLT.MAIN.P2 · Norway",
+      "provider": "International Telecommunication Union (ITU) · World Development Indicators",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "A single line can serve a whole household. The indicator counts subscriptions, so the number of people using them is different."
+    }
+  },
+  "estable-libros-comic-book": {
+    "es": "¿Con qué frecuencia aparecía «comic book» en los libros?",
+    "title": "How often did “comic book” appear in books?",
+    "detail": "English-language books. Each point averages two years and is labeled with the second.",
+    "unit": "appearances per million words",
+    "labels": [
+      1971,
+      1973,
+      1975,
+      1977,
+      1979,
+      1981,
+      1983,
+      1985,
+      1987,
+      1989,
+      1991,
+      1993,
+      1995,
+      1997,
+      1999,
+      2001,
+      2003,
+      2005,
+      2007,
+      2009
+    ],
+    "source": {
+      "title": "Google Books Ngram Viewer · English (2022 edition)",
+      "provider": "Google Books, English corpus, 2022 edition.",
+      "license": "CC BY 3.0"
+    },
+    "context": {
+      "story": "The search is limited to “comic book.” There may be more mentions if you also include variants such as “comics” or “graphic novel.”"
+    }
+  },
+  "estable-clima-igeldo-sol": {
+    "es": "¿Cómo cambian las horas de sol en San Sebastián a lo largo del año?",
+    "title": "How do hours of sunshine change in San Sebastián, Spain, over the year?",
+    "detail": "The month’s hours of sunshine divided by its days. AEMET, Spain’s weather agency, 1991–2020.",
+    "unit": "hours per day",
+    "labels": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "source": {
+      "title": "© AEMET · Donostia, Igeldo",
+      "provider": "Information produced by AEMET, Spain’s State Meteorological Agency, and published by the World Meteorological Organization. 1991–2020 normals.",
+      "license": "AEMET reuse terms"
+    },
+    "context": {
+      "story": "Long days don’t guarantee just as many hours of direct sunshine. Clouds show up in this measure too."
+    }
+  },
+  "estable-comida-mozzarella": {
+    "es": "¿Qué cantidad de mozzarella había disponible por persona en Estados Unidos?",
+    "title": "How much mozzarella was available per person in the United States?",
+    "detail": "USDA divides the annual food supply by the population.",
+    "unit": "kg per person per year",
+    "source": {
+      "title": "USDA ERS · Food Availability",
+      "provider": "United States Department of Agriculture, Economic Research Service.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "The kilos of mozzarella include what goes on top of a pizza and what’s sold as table cheese."
+    }
+  },
+  "estable-tecnologia-red-kr": {
+    "es": "¿Qué parte de la población usaba internet en Corea del Sur?",
+    "title": "What share of the population used the internet in South Korea?",
+    "detail": "People who had used the internet from anywhere in the previous three months.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · IT.NET.USER.ZS · South Korea",
+      "provider": "International Telecommunication Union (ITU) · World Development Indicators",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "The indicator can count a connection at home, on a phone, at work, or in a public place. It measures people, even if they go online from several devices."
+    }
+  },
+  "estable-comida-yogur": {
+    "es": "¿Qué cantidad de yogur había disponible por persona en Estados Unidos?",
+    "title": "How much yogurt was available per person in the United States?",
+    "detail": "USDA divides the annual food supply by the population.",
+    "unit": "kg per person per year",
+    "source": {
+      "title": "USDA ERS · Food Availability",
+      "provider": "United States Department of Agriculture, Economic Research Service.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "The count is for refrigerated yogurt. A frozen tub goes in the dessert group, even if it has the same word on the label."
+    }
+  },
+  "estable-libros-karaoke": {
+    "es": "¿Con qué frecuencia aparecía «karaoke» en los libros?",
+    "title": "How often did “karaoke” appear in books?",
+    "detail": "English-language books. Each point averages two years and is labeled with the second.",
+    "unit": "appearances per million words",
+    "labels": [
+      1971,
+      1973,
+      1975,
+      1977,
+      1979,
+      1981,
+      1983,
+      1985,
+      1987,
+      1989,
+      1991,
+      1993,
+      1995,
+      1997,
+      1999,
+      2001,
+      2003,
+      2005,
+      2007,
+      2009
+    ],
+    "source": {
+      "title": "Google Books Ngram Viewer · English (2022 edition)",
+      "provider": "Google Books, English corpus, 2022 edition.",
+      "license": "CC BY 3.0"
+    },
+    "context": {
+      "story": "Japanese supplies a word that English spells the same way. The graph shows when it appears in books in the English corpus."
+    }
+  },
+  "estable-clima-sevilla": {
+    "es": "¿Qué temperaturas hacen por la tarde en Sevilla a lo largo del año?",
+    "title": "How warm are afternoons in Seville over the year?",
+    "detail": "Monthly average of the daily high. AEMET, Spain’s weather agency, 1991–2020.",
+    "unit": "°C",
+    "labels": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "source": {
+      "title": "© AEMET · Seville Airport",
+      "provider": "Information produced by AEMET, Spain’s State Meteorological Agency, and published by the World Meteorological Organization. 1991–2020 normals.",
+      "license": "AEMET reuse terms"
+    },
+    "context": {
+      "story": "This graph averages each day’s high. The values describe the usual month for the period, even if a particular day has a different temperature."
+    }
+  },
+  "estable-comida-naranja": {
+    "es": "¿Qué cantidad de jugo de naranja había disponible por persona en Estados Unidos?",
+    "title": "How much orange juice was available per person in the United States?",
+    "detail": "USDA divides the annual food supply by the population.",
+    "unit": "liters per person per year",
+    "source": {
+      "title": "USDA ERS · Food Availability",
+      "provider": "United States Department of Agriculture, Economic Research Service.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "The unit is equivalent to ready-to-drink juice. Concentrate is expressed as its diluted equivalent."
+    }
+  },
+  "estable-nombres-enzo": {
+    "es": "¿Cuántos registros hubo de niños llamados Enzo?",
+    "title": "How many baby boys were registered with the name Enzo?",
+    "detail": "Social Security applications in the United States, by year of birth.",
+    "unit": "registrations per year",
+    "source": {
+      "title": "Social Security Administration · National Baby Names",
+      "provider": "Social Security Administration. National file with data through 2025.",
+      "license": "CC0 1.0"
+    },
+    "context": {
+      "story": "Enzo is counted with exactly that spelling and only in United States records."
+    }
+  },
+  "estable-f1-circuitos-urbanos-promedio": {
+    "es": "¿Qué sitio ganaron los circuitos urbanos en el calendario de F1?",
+    "title": "How much room did street circuits gain on the F1 calendar?",
+    "detail": "Annual calendar, using F1DB’s circuit types. Each point is the average of the last 5 seasons.",
+    "unit": "races per season",
+    "source": {
+      "title": "F1DB · results and calendar",
+      "provider": "F1DB contributors",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "F1DB’s classification for street circuits is applied, and the number of times they were used each season is counted."
+    }
+  },
+  "estable-ciudades-urbano-br": {
+    "es": "¿Qué parte de la población vivía en zonas urbanas en Brasil?",
+    "title": "What share of the population lived in urban areas in Brazil?",
+    "detail": "Urban population by the national definition, divided by total population.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · SP.URB.TOTL.IN.ZS · Brazil",
+      "provider": "United Nations Population Division · World Urbanization Prospects",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "A town that grows and gets reclassified as urban can also push the share up. The indicator measures where people live and depends on each country’s definition."
+    }
+  },
+  "estable-libros-internet": {
+    "es": "¿Con qué frecuencia aparecía «internet» en los libros?",
+    "title": "How often did “internet” appear in books?",
+    "detail": "Lowercase “internet.” English-language books. Each point averages two years and is labeled with the second.",
+    "unit": "appearances per million words",
+    "labels": [
+      1981,
+      1983,
+      1985,
+      1987,
+      1989,
+      1991,
+      1993,
+      1995,
+      1997,
+      1999,
+      2001,
+      2003,
+      2005,
+      2007,
+      2009,
+      2011,
+      2013,
+      2015,
+      2017,
+      2019
+    ],
+    "source": {
+      "title": "Google Books Ngram Viewer · English (2022 edition)",
+      "provider": "Google Books, English corpus, 2022 edition.",
+      "license": "CC BY 3.0"
+    },
+    "context": {
+      "story": "The edition distinguishes “internet” from “Internet.” Some texts may also talk about the network using other words."
+    }
+  },
+  "estable-libros-robot": {
+    "es": "¿Con qué frecuencia aparecía «robot» en los libros?",
+    "title": "How often did “robot” appear in books?",
+    "detail": "English-language books. Each point averages two years and is labeled with the second.",
+    "unit": "appearances per million words",
+    "labels": [
+      1981,
+      1983,
+      1985,
+      1987,
+      1989,
+      1991,
+      1993,
+      1995,
+      1997,
+      1999,
+      2001,
+      2003,
+      2005,
+      2007,
+      2009,
+      2011,
+      2013,
+      2015,
+      2017,
+      2019
+    ],
+    "source": {
+      "title": "Google Books Ngram Viewer · English (2022 edition)",
+      "provider": "Google Books, English corpus, 2022 edition.",
+      "license": "CC BY 3.0"
+    },
+    "context": {
+      "story": "The word can describe a factory machine or a fictional character. The series captures its presence across all the books in the corpus."
+    }
+  },
+  "estable-mundial-media-promedio": {
+    "es": "¿Se marcaban más goles por partido en los Mundiales de los años cincuenta?",
+    "title": "Were more goals scored per match in the World Cups of the 1950s?",
+    "detail": "Average goals per match at each men’s World Cup. Each point is the average of the last 3 tournaments.",
+    "unit": "goals per match",
+    "labels": [
+      1958,
+      1962,
+      1966,
+      1970,
+      1974,
+      1978,
+      1982,
+      1986,
+      1990,
+      1994,
+      1998,
+      2002,
+      2006,
+      2010,
+      2014,
+      2018,
+      2022,
+      2026
+    ],
+    "source": {
+      "title": "OpenFootball · World Cup",
+      "provider": "OpenFootball",
+      "license": "Public domain"
+    },
+    "context": {
+      "story": "Each tournament is divided by its own matches before the three-tournament average is calculated. That way, every tournament counts equally, even if its format changes."
+    }
+  },
+  "estable-comida-mangos": {
+    "es": "¿Qué cantidad de mango fresco había disponible por persona en Estados Unidos?",
+    "title": "How much fresh mango was available per person in the United States?",
+    "detail": "USDA divides the annual food supply by the population.",
+    "unit": "kg per person per year",
+    "source": {
+      "title": "USDA ERS · Food Availability",
+      "provider": "United States Department of Agriculture, Economic Research Service.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "Mango is counted as fresh fruit. Juice or frozen mango belongs to another statistic."
+    }
+  },
+  "estable-ciudades-luz-br": {
+    "es": "¿Qué parte de la población tenía acceso a la electricidad en Brasil?",
+    "title": "What share of the population had access to electricity in Brazil?",
+    "detail": "Share with access to electricity, according to the World Bank.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · EG.ELC.ACCS.ZS · Brazil",
+      "provider": "World Bank · Global Electrification Database",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "The figure measures access. Two places with similar levels of access can use very different amounts of energy."
+    }
+  },
+  "estable-libros-paperback": {
+    "es": "¿Con qué frecuencia aparecía «paperback» en los libros?",
+    "title": "How often did “paperback” appear in books?",
+    "detail": "English-language books. Each point averages two years and is labeled with the second.",
+    "unit": "appearances per million words",
+    "labels": [
+      1971,
+      1973,
+      1975,
+      1977,
+      1979,
+      1981,
+      1983,
+      1985,
+      1987,
+      1989,
+      1991,
+      1993,
+      1995,
+      1997,
+      1999,
+      2001,
+      2003,
+      2005,
+      2007,
+      2009
+    ],
+    "source": {
+      "title": "Google Books Ngram Viewer · English (2022 edition)",
+      "provider": "Google Books, English corpus, 2022 edition.",
+      "license": "CC BY 3.0"
+    },
+    "context": {
+      "story": "“Paperback” describes a softcover edition. The word can appear in catalogs or in books that talk about other editions."
+    }
+  },
+  "estable-nombres-mia": {
+    "es": "¿Cuántos registros hubo de niñas llamadas Mia?",
+    "title": "How many baby girls were registered with the name Mia?",
+    "detail": "Social Security applications in the United States, by year of birth.",
+    "unit": "registrations per year",
+    "source": {
+      "title": "Social Security Administration · National Baby Names",
+      "provider": "Social Security Administration. National file with data through 2025.",
+      "license": "CC0 1.0"
+    },
+    "context": {
+      "story": "The short spelling Mia forms its own series. The changes show up in the number of registrations, not in its place on a list."
+    }
+  },
+  "estable-ciudades-urbano-mx": {
+    "es": "¿Qué parte de la población vivía en zonas urbanas en México?",
+    "title": "What share of the population lived in urban areas in Mexico?",
+    "detail": "Urban population by the national definition, divided by total population.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · SP.URB.TOTL.IN.ZS · Mexico",
+      "provider": "United Nations Population Division · World Urbanization Prospects",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "A town that grows and gets reclassified as urban can also push the share up. The indicator measures where people live and depends on each country’s definition."
+    }
+  },
+  "estable-libros-hip-hop": {
+    "es": "¿Con qué frecuencia aparecía «hip hop» en los libros?",
+    "title": "How often did “hip hop” appear in books?",
+    "detail": "“Hip hop” without a hyphen. English-language books. Each point averages two years and is labeled with the second.",
+    "unit": "appearances per million words",
+    "labels": [
+      1971,
+      1973,
+      1975,
+      1977,
+      1979,
+      1981,
+      1983,
+      1985,
+      1987,
+      1989,
+      1991,
+      1993,
+      1995,
+      1997,
+      1999,
+      2001,
+      2003,
+      2005,
+      2007,
+      2009
+    ],
+    "source": {
+      "title": "Google Books Ngram Viewer · English (2022 edition)",
+      "provider": "Google Books, English corpus, 2022 edition.",
+      "license": "CC BY 3.0"
+    },
+    "context": {
+      "story": "Only “hip” and “hop” back to back, in lowercase, count. Other spellings may grow at a different pace."
+    }
+  },
+  "estable-tecnologia-red-is": {
+    "es": "¿Qué parte de la población usaba internet en Islandia?",
+    "title": "What share of the population used the internet in Iceland?",
+    "detail": "People who had used the internet from anywhere in the previous three months.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · IT.NET.USER.ZS · Iceland",
+      "provider": "International Telecommunication Union (ITU) · World Development Indicators",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "The indicator can count a connection at home, on a phone, at work, or in a public place. It measures people, even if they go online from several devices."
+    }
+  },
+  "estable-nombres-thiago": {
+    "es": "¿Cuántos registros hubo de niños llamados Thiago?",
+    "title": "How many baby boys were registered with the name Thiago?",
+    "detail": "Social Security applications in the United States, by year of birth.",
+    "unit": "registrations per year",
+    "source": {
+      "title": "Social Security Administration · National Baby Names",
+      "provider": "Social Security Administration. National file with data through 2025.",
+      "license": "CC0 1.0"
+    },
+    "context": {
+      "story": "Thiago and Tiago are counted separately. Early years with fewer than five cases are suppressed in the source."
+    }
+  },
+  "estable-ciudades-urbano-cl": {
+    "es": "¿Qué parte de la población vivía en zonas urbanas en Chile?",
+    "title": "What share of the population lived in urban areas in Chile?",
+    "detail": "Urban population by the national definition, divided by total population.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · SP.URB.TOTL.IN.ZS · Chile",
+      "provider": "United Nations Population Division · World Urbanization Prospects",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "A town that grows and gets reclassified as urban can also push the share up. The indicator measures where people live and depends on each country’s definition."
+    }
+  },
+  "estable-espacio-lupa-acumulados": {
+    "es": "¿Cuántos exoplanetas se descubrieron desde 2007 gracias a una lupa gravitatoria?",
+    "title": "How many exoplanets have been discovered since 2007 thanks to a gravitational lens?",
+    "detail": "The archive classifies this method as gravitational microlensing. Running total since 2007, starting from the first observation on the graph.",
+    "unit": "cumulative exoplanets",
+    "source": {
+      "title": "NASA Exoplanet Archive · Planetary Systems Composite Data",
+      "provider": "NASA Exoplanet Archive, operated by Caltech for NASA’s Exoplanet Exploration Program.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "A star can bend the light from a more distant source. When there’s a planet nearby, it leaves a small extra signal in the source’s brightness."
+    }
+  },
+  "estable-huracan-viento-promedio": {
+    "es": "¿Cómo cambió el promedio de los vientos máximos de los huracanes?",
+    "title": "How did the average of hurricanes’ peak winds change?",
+    "detail": "Peak for each season, converted from knots to kilometers per hour. Each point is the average of the last 7 seasons.",
+    "unit": "km/h",
+    "source": {
+      "title": "NOAA · Atlantic HURDAT2",
+      "provider": "NOAA National Hurricane Center, February 2026 edition.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "First, the highest wind observed in an Atlantic season is taken. Each yearly peak counts equally toward the average, however many storms there were."
+    }
+  },
+  "estable-clima-valencia": {
+    "es": "¿Qué temperaturas hacen por la noche en València a lo largo del año?",
+    "title": "How cool are nights in Valencia, Spain, over the year?",
+    "detail": "Monthly average of the daily low. AEMET, Spain’s weather agency, 1991–2020.",
+    "unit": "°C",
+    "labels": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "source": {
+      "title": "© AEMET · Valencia",
+      "provider": "Information produced by AEMET, Spain’s State Meteorological Agency, and published by the World Meteorological Organization. 1991–2020 normals.",
+      "license": "AEMET reuse terms"
+    },
+    "context": {
+      "story": "The average low lets you see when nights turn cold. AEMET brings together 30 years to calculate each month’s value."
+    }
+  },
+  "estable-mundial-media": {
+    "es": "¿Cuántos goles se marcaban en un partido típico de un Mundial?",
+    "title": "How many goals were scored in a typical World Cup match?",
+    "detail": "Average goals per match at each men’s World Cup.",
+    "unit": "goals per match",
+    "labels": [
+      1950,
+      1954,
+      1958,
+      1962,
+      1966,
+      1970,
+      1974,
+      1978,
+      1982,
+      1986,
+      1990,
+      1994,
+      1998,
+      2002,
+      2006,
+      2010,
+      2014,
+      2018,
+      2022,
+      2026
+    ],
+    "source": {
+      "title": "OpenFootball · World Cup",
+      "provider": "OpenFootball",
+      "license": "Public domain"
+    },
+    "context": {
+      "story": "Dividing by the number of matches lets you compare tournaments with different formats. Extra time counts, and penalty shootouts don’t."
+    }
+  },
+  "estable-tecnologia-fijo-es": {
+    "es": "¿Qué pasó con el teléfono fijo en España?",
+    "title": "What happened to the landline in Spain?",
+    "detail": "Landline subscriptions per 100 people.",
+    "unit": "lines per 100 people",
+    "source": {
+      "title": "World Bank · IT.MLT.MAIN.P2 · Spain",
+      "provider": "International Telecommunication Union (ITU) · World Development Indicators",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "A single line can serve a whole household. The indicator counts subscriptions, so the number of people using them is different."
+    }
+  },
+  "estable-clima-zaragoza": {
+    "es": "¿Qué temperaturas hacen por la tarde en Zaragoza a lo largo del año?",
+    "title": "How warm are afternoons in Zaragoza, Spain, over the year?",
+    "detail": "Monthly average of the daily high. AEMET, Spain’s weather agency, 1991–2020.",
+    "unit": "°C",
+    "labels": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "source": {
+      "title": "© AEMET · Zaragoza Airport",
+      "provider": "Information produced by AEMET, Spain’s State Meteorological Agency, and published by the World Meteorological Organization. 1991–2020 normals.",
+      "license": "AEMET reuse terms"
+    },
+    "context": {
+      "story": "The airport station measures the temperature away from the buildings downtown. Each point sums up the daily high for the same month across the period."
+    }
+  },
+  "estable-espacio-foto-acumulados": {
+    "es": "¿Cuántos exoplanetas se fotografiaron a partir de 2007?",
+    "title": "How many exoplanets have been photographed since 2007?",
+    "detail": "Discoveries classified as direct imaging. Running total since 2007, starting from the first observation on the graph.",
+    "unit": "cumulative exoplanets",
+    "source": {
+      "title": "NASA Exoplanet Archive · Planetary Systems Composite Data",
+      "provider": "NASA Exoplanet Archive, operated by Caltech for NASA’s Exoplanet Exploration Program.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "This series adds up the planets whose main discovery method was direct imaging. A follow-up photo of a planet discovered another way doesn’t count."
+    }
+  },
+  "estable-mundial-partidos-promedio": {
+    "es": "¿Cuántos partidos incluía de media un Mundial masculino?",
+    "title": "How many matches did a men’s World Cup have on average?",
+    "detail": "Matches played at the men’s final tournament. Each point is the average of the last 3 tournaments.",
+    "unit": "matches per tournament",
+    "labels": [
+      1958,
+      1962,
+      1966,
+      1970,
+      1974,
+      1978,
+      1982,
+      1986,
+      1990,
+      1994,
+      1998,
+      2002,
+      2006,
+      2010,
+      2014,
+      2018,
+      2022,
+      2026
+    ],
+    "source": {
+      "title": "OpenFootball · World Cup",
+      "provider": "OpenFootball",
+      "license": "Public domain"
+    },
+    "context": {
+      "story": "The number refers to the final tournament’s schedule. Changes in the number of teams and in the format can make it longer."
+    }
+  },
+  "estable-nombres-olivia": {
+    "es": "¿Cuántos registros hubo de niñas llamadas Olivia?",
+    "title": "How many baby girls were registered with the name Olivia?",
+    "detail": "Social Security applications in the United States, by year of birth.",
+    "unit": "registrations per year",
+    "source": {
+      "title": "Social Security Administration · National Baby Names",
+      "provider": "Social Security Administration. National file with data through 2025.",
+      "license": "CC0 1.0"
+    },
+    "context": {
+      "story": "The figure is a number of registrations, unlike the baby name lists that show a name’s position in a ranking."
+    }
+  },
+  "estable-tecnologia-movil-br": {
+    "es": "¿Cuántas líneas móviles había por cada cien personas en Brasil?",
+    "title": "How many cell phone lines were there for every hundred people in Brazil?",
+    "detail": "Cell phone subscriptions, including active prepaid ones.",
+    "unit": "lines per 100 people",
+    "source": {
+      "title": "World Bank · IT.CEL.SETS.P2 · Brazil",
+      "provider": "International Telecommunication Union (ITU) · World Development Indicators",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "The ratio can top one hundred. Someone might switch between two SIM cards or have a work line as well as a personal one."
+    }
+  },
+  "estable-tecnologia-fijo-us": {
+    "es": "¿Qué pasó con el teléfono fijo en Estados Unidos?",
+    "title": "What happened to the landline in the United States?",
+    "detail": "Landline subscriptions per 100 people.",
+    "unit": "lines per 100 people",
+    "source": {
+      "title": "World Bank · IT.MLT.MAIN.P2 · United States",
+      "provider": "International Telecommunication Union (ITU) · World Development Indicators",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "A single line can serve a whole household. The indicator counts subscriptions, so the number of people using them is different."
+    }
+  },
+  "estable-nombres-isabella": {
+    "es": "¿Cuántos registros hubo de niñas llamadas Isabella?",
+    "title": "How many baby girls were registered with the name Isabella?",
+    "detail": "Social Security applications in the United States, by year of birth.",
+    "unit": "registrations per year",
+    "source": {
+      "title": "Social Security Administration · National Baby Names",
+      "provider": "Social Security Administration. National file with data through 2025.",
+      "license": "CC0 1.0"
+    },
+    "context": {
+      "story": "The curve covers Isabella with a double L, as registered. Isabel, Isabela, and Bella keep their own series."
+    }
+  },
+  "estable-libros-recycling": {
+    "es": "¿Con qué frecuencia aparecía «recycling» en los libros?",
+    "title": "How often did “recycling” appear in books?",
+    "detail": "English-language books. Each point averages two years and is labeled with the second.",
+    "unit": "appearances per million words",
+    "labels": [
+      1981,
+      1983,
+      1985,
+      1987,
+      1989,
+      1991,
+      1993,
+      1995,
+      1997,
+      1999,
+      2001,
+      2003,
+      2005,
+      2007,
+      2009,
+      2011,
+      2013,
+      2015,
+      2017,
+      2019
+    ],
+    "source": {
+      "title": "Google Books Ngram Viewer · English (2022 edition)",
+      "provider": "Google Books, English corpus, 2022 edition.",
+      "license": "CC BY 3.0"
+    },
+    "context": {
+      "story": "The word “recycling” can refer to paper, glass, or the reuse of materials in other fields. The total brings all those uses together."
+    }
+  },
+  "estable-ciudades-luz-co": {
+    "es": "¿Qué parte de la población tenía acceso a la electricidad en Colombia?",
+    "title": "What share of the population had access to electricity in Colombia?",
+    "detail": "Share with access to electricity, according to the World Bank.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · EG.ELC.ACCS.ZS · Colombia",
+      "provider": "World Bank · Global Electrification Database",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "The figure measures access. Two places with similar levels of access can use very different amounts of energy."
+    }
+  },
+  "estable-libros-plastic-bag": {
+    "es": "¿Con qué frecuencia aparecía «plastic bag» en los libros?",
+    "title": "How often did “plastic bag” appear in books?",
+    "detail": "English-language books. Each point averages two years and is labeled with the second.",
+    "unit": "appearances per million words",
+    "labels": [
+      1971,
+      1973,
+      1975,
+      1977,
+      1979,
+      1981,
+      1983,
+      1985,
+      1987,
+      1989,
+      1991,
+      1993,
+      1995,
+      1997,
+      1999,
+      2001,
+      2003,
+      2005,
+      2007,
+      2009
+    ],
+    "source": {
+      "title": "Google Books Ngram Viewer · English (2022 edition)",
+      "provider": "Google Books, English corpus, 2022 edition.",
+      "license": "CC BY 3.0"
+    },
+    "context": {
+      "story": "The search is for the singular phrase. Mentions can be about manufacturing, shopping, trash, or other uses."
+    }
+  },
+  "estable-espacio-tierra-acumulados": {
+    "es": "¿Cómo creció la lista de exoplanetas de un tamaño parecido a la Tierra?",
+    "title": "How did the list of roughly Earth-sized exoplanets grow?",
+    "detail": "Published radius between 0.8 and 1.25 Earth radii. Running total since 2007, starting from the first observation on the graph.",
+    "unit": "cumulative exoplanets",
+    "source": {
+      "title": "NASA Exoplanet Archive · Planetary Systems Composite Data",
+      "provider": "NASA Exoplanet Archive, operated by Caltech for NASA’s Exoplanet Exploration Program.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "Size here means the measured radius. Even with a similar radius, two planets can have completely different atmospheres or temperatures."
+    }
+  },
+  "estable-tecnologia-fijo-pt": {
+    "es": "¿Qué pasó con el teléfono fijo en Portugal?",
+    "title": "What happened to the landline in Portugal?",
+    "detail": "Landline subscriptions per 100 people.",
+    "unit": "lines per 100 people",
+    "source": {
+      "title": "World Bank · IT.MLT.MAIN.P2 · Portugal",
+      "provider": "International Telecommunication Union (ITU) · World Development Indicators",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "A single line can serve a whole household. The indicator counts subscriptions, so the number of people using them is different."
+    }
+  },
+  "estable-libros-television": {
+    "es": "¿Con qué frecuencia aparecía «television» en los libros?",
+    "title": "How often did “television” appear in books?",
+    "detail": "English-language books. Each point averages two years and is labeled with the second.",
+    "unit": "appearances per million words",
+    "labels": [
+      1936,
+      1938,
+      1940,
+      1942,
+      1944,
+      1946,
+      1948,
+      1950,
+      1952,
+      1954,
+      1956,
+      1958,
+      1960,
+      1962,
+      1964,
+      1966,
+      1968,
+      1970,
+      1972,
+      1974
+    ],
+    "source": {
+      "title": "Google Books Ngram Viewer · English (2022 edition)",
+      "provider": "Google Books, English corpus, 2022 edition.",
+      "license": "CC BY 3.0"
+    },
+    "context": {
+      "story": "The English term covers the set, the medium, and the industry. The curve measures the vocabulary printed in books, whatever their subject."
+    }
+  },
+  "estable-comida-fresas": {
+    "es": "¿Qué cantidad de fresas frescas había disponible por persona en Estados Unidos?",
+    "title": "How many kilos of fresh strawberries were available per person in the United States?",
+    "detail": "USDA divides the annual food supply by the population.",
+    "unit": "kg per person per year",
+    "source": {
+      "title": "USDA ERS · Food Availability",
+      "provider": "United States Department of Agriculture, Economic Research Service.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "What matters for this curve is the strawberries that reach the market as fresh fruit. The ones frozen for smoothies are counted separately."
+    }
+  },
+  "estable-comida-pinya": {
+    "es": "¿Qué cantidad de piña fresca había disponible por persona en Estados Unidos?",
+    "title": "How much fresh pineapple was available per person in the United States?",
+    "detail": "USDA divides the annual food supply by the population.",
+    "unit": "kg per person per year",
+    "source": {
+      "title": "USDA ERS · Food Availability",
+      "provider": "United States Department of Agriculture, Economic Research Service.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "The series follows fresh pineapple. The canned kind, even if you eat it by the spoonful, has its own table."
+    }
+  },
+  "estable-nombres-liam": {
+    "es": "¿Cuántos registros hubo de niños llamados Liam?",
+    "title": "How many baby boys were registered with the name Liam?",
+    "detail": "Social Security applications in the United States, by year of birth.",
+    "unit": "registrations per year",
+    "source": {
+      "title": "Social Security Administration · National Baby Names",
+      "provider": "Social Security Administration. National file with data through 2025.",
+      "license": "CC0 1.0"
+    },
+    "context": {
+      "story": "Each point counts registrations, so a jump can combine the name’s popularity with changes in total births."
+    }
+  },
+  "estable-tecnologia-red-br": {
+    "es": "¿Qué parte de la población usaba internet en Brasil?",
+    "title": "What share of the population used the internet in Brazil?",
+    "detail": "People who had used the internet from anywhere in the previous three months.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · IT.NET.USER.ZS · Brazil",
+      "provider": "International Telecommunication Union (ITU) · World Development Indicators",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "The indicator can count a connection at home, on a phone, at work, or in a public place. It measures people, even if they go online from several devices."
+    }
+  },
+  "estable-nombres-leonardo": {
+    "es": "¿Cuántos registros hubo de niños llamados Leonardo?",
+    "title": "How many baby boys were registered with the name Leonardo?",
+    "detail": "Social Security applications in the United States, by year of birth.",
+    "unit": "registrations per year",
+    "source": {
+      "title": "Social Security Administration · National Baby Names",
+      "provider": "Social Security Administration. National file with data through 2025.",
+      "license": "CC0 1.0"
+    },
+    "context": {
+      "story": "The curve follows how often the name appears in individual records, and it can jump even if other names’ rankings barely move."
+    }
+  },
+  "estable-atmosfera-mauna-loa": {
+    "es": "¿Cómo cambió el CO₂ medido en el volcán Mauna Loa?",
+    "title": "How did the CO₂ measured at the Mauna Loa volcano change?",
+    "detail": "Average annual concentration at the Hawaii observatory.",
+    "unit": "parts per million",
+    "source": {
+      "title": "NOAA GML · Mauna Loa",
+      "provider": "Xin Lan, NOAA Global Monitoring Laboratory, and Ralph Keeling, Scripps Institution of Oceanography.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "The annual average combines months with different concentrations. To see the swing within each year, you have to check NOAA’s monthly record."
+    }
+  },
+  "estable-mundial-goles-promedio": {
+    "es": "¿Cómo cambió el promedio de goles de un Mundial masculino?",
+    "title": "How did the average number of goals at a men’s World Cup change?",
+    "detail": "Total goals in the tournament, including extra time. Each point is the average of the last 3 tournaments. The series runs through 2022.",
+    "unit": "goals per tournament",
+    "labels": [
+      1958,
+      1962,
+      1966,
+      1970,
+      1974,
+      1978,
+      1982,
+      1986,
+      1990,
+      1994,
+      1998,
+      2002,
+      2006,
+      2010,
+      2014,
+      2018,
+      2022
+    ],
+    "source": {
+      "title": "OpenFootball · World Cup",
+      "provider": "OpenFootball",
+      "license": "Public domain"
+    },
+    "context": {
+      "story": "Each tournament’s total includes extra time. Shootouts are tallied separately. With more matches to play, there are also more chances to score."
+    }
+  },
+  "estable-libros-digital-camera": {
+    "es": "¿Con qué frecuencia aparecía «digital camera» en los libros?",
+    "title": "How often did “digital camera” appear in books?",
+    "detail": "English-language books. Each point averages two years and is labeled with the second.",
+    "unit": "appearances per million words",
+    "labels": [
+      1981,
+      1983,
+      1985,
+      1987,
+      1989,
+      1991,
+      1993,
+      1995,
+      1997,
+      1999,
+      2001,
+      2003,
+      2005,
+      2007,
+      2009,
+      2011,
+      2013,
+      2015,
+      2017,
+      2019
+    ],
+    "source": {
+      "title": "Google Books Ngram Viewer · English (2022 edition)",
+      "provider": "Google Books, English corpus, 2022 edition.",
+      "license": "CC BY 3.0"
+    },
+    "context": {
+      "story": "The phrase can lose ground to plain “camera” as use of the adjective changes. Only the two words together count here."
+    }
+  },
+  "estable-tecnologia-fijo-ar": {
+    "es": "¿Qué pasó con el teléfono fijo en Argentina?",
+    "title": "What happened to the landline in Argentina?",
+    "detail": "Landline subscriptions per 100 people.",
+    "unit": "lines per 100 people",
+    "source": {
+      "title": "World Bank · IT.MLT.MAIN.P2 · Argentina",
+      "provider": "International Telecommunication Union (ITU) · World Development Indicators",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "A single line can serve a whole household. The indicator counts subscriptions, so the number of people using them is different."
+    }
+  },
+  "estable-ciudades-urbano-pe": {
+    "es": "¿Qué parte de la población vivía en zonas urbanas en Perú?",
+    "title": "What share of the population lived in urban areas in Peru?",
+    "detail": "Urban population by the national definition, divided by total population.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · SP.URB.TOTL.IN.ZS · Peru",
+      "provider": "United Nations Population Division · World Urbanization Prospects",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "A town that grows and gets reclassified as urban can also push the share up. The indicator measures where people live and depends on each country’s definition."
+    }
+  },
+  "estable-nombres-valentina": {
+    "es": "¿Cuántos registros hubo de niñas llamadas Valentina?",
+    "title": "How many baby girls were registered with the name Valentina?",
+    "detail": "Social Security applications in the United States, by year of birth.",
+    "unit": "registrations per year",
+    "source": {
+      "title": "Social Security Administration · National Baby Names",
+      "provider": "Social Security Administration. National file with data through 2025.",
+      "license": "CC0 1.0"
+    },
+    "context": {
+      "story": "The same spelling is used in several countries. This series belongs to United States Social Security applications."
+    }
+  },
+  "estable-libros-motorcycle": {
+    "es": "¿Con qué frecuencia aparecía «motorcycle» en los libros?",
+    "title": "How often did “motorcycle” appear in books?",
+    "detail": "English-language books. Each point averages two years and is labeled with the second.",
+    "unit": "appearances per million words",
+    "labels": [
+      1961,
+      1963,
+      1965,
+      1967,
+      1969,
+      1971,
+      1973,
+      1975,
+      1977,
+      1979,
+      1981,
+      1983,
+      1985,
+      1987,
+      1989,
+      1991,
+      1993,
+      1995,
+      1997,
+      1999
+    ],
+    "source": {
+      "title": "Google Books Ngram Viewer · English (2022 edition)",
+      "provider": "Google Books, English corpus, 2022 edition.",
+      "license": "CC BY 3.0"
+    },
+    "context": {
+      "story": "The frequency follows the form “motorcycle” in lowercase. Specialist publications and works of fiction share the same count."
+    }
+  },
+  "estable-tecnologia-fijo-mx": {
+    "es": "¿Qué pasó con el teléfono fijo en México?",
+    "title": "What happened to the landline in Mexico?",
+    "detail": "Landline subscriptions per 100 people.",
+    "unit": "lines per 100 people",
+    "source": {
+      "title": "World Bank · IT.MLT.MAIN.P2 · Mexico",
+      "provider": "International Telecommunication Union (ITU) · World Development Indicators",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "A single line can serve a whole household. The indicator counts subscriptions, so the number of people using them is different."
+    }
+  },
+  "estable-libros-science-fiction": {
+    "es": "¿Con qué frecuencia aparecía «science fiction» en los libros?",
+    "title": "How often did “science fiction” appear in books?",
+    "detail": "English-language books. Each point averages two years and is labeled with the second.",
+    "unit": "appearances per million words",
+    "labels": [
+      1951,
+      1953,
+      1955,
+      1957,
+      1959,
+      1961,
+      1963,
+      1965,
+      1967,
+      1969,
+      1971,
+      1973,
+      1975,
+      1977,
+      1979,
+      1981,
+      1983,
+      1985,
+      1987,
+      1989
+    ],
+    "source": {
+      "title": "Google Books Ngram Viewer · English (2022 edition)",
+      "provider": "Google Books, English corpus, 2022 edition.",
+      "license": "CC BY 3.0"
+    },
+    "context": {
+      "story": "Two back-to-back words identify the term. The frequency is calculated over the whole chosen corpus, so essays about the genre and reviews can count."
+    }
+  },
+  "estable-tecnologia-movil-jp": {
+    "es": "¿Cuántas líneas móviles había por cada cien personas en Japón?",
+    "title": "How many cell phone lines were there for every hundred people in Japan?",
+    "detail": "Cell phone subscriptions, including active prepaid ones.",
+    "unit": "lines per 100 people",
+    "source": {
+      "title": "World Bank · IT.CEL.SETS.P2 · Japan",
+      "provider": "International Telecommunication Union (ITU) · World Development Indicators",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "The ratio can top one hundred. Someone might switch between two SIM cards or have a work line as well as a personal one."
+    }
+  },
+  "estable-nombres-luna": {
+    "es": "¿Cuántos registros hubo de niñas llamadas Luna?",
+    "title": "How many baby girls were registered with the name Luna?",
+    "detail": "Social Security applications in the United States, by year of birth.",
+    "unit": "registrations per year",
+    "source": {
+      "title": "Social Security Administration · National Baby Names",
+      "provider": "Social Security Administration. National file with data through 2025.",
+      "license": "CC0 1.0"
+    },
+    "context": {
+      "story": "The series separates Luna from other variants. A four-letter name can follow a very different path from another that sounds similar."
+    }
+  },
+  "estable-tecnologia-movil-pt": {
+    "es": "¿Cuántas líneas móviles había por cada cien personas en Portugal?",
+    "title": "How many cell phone lines were there for every hundred people in Portugal?",
+    "detail": "Cell phone subscriptions, including active prepaid ones.",
+    "unit": "lines per 100 people",
+    "source": {
+      "title": "World Bank · IT.CEL.SETS.P2 · Portugal",
+      "provider": "International Telecommunication Union (ITU) · World Development Indicators",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "The ratio can top one hundred. Someone might switch between two SIM cards or have a work line as well as a personal one."
+    }
+  },
+  "estable-comida-helado": {
+    "es": "¿Qué cantidad de helado tradicional había disponible por persona en Estados Unidos?",
+    "title": "How much regular ice cream was available per person in the United States?",
+    "detail": "USDA divides the annual food supply by the population.",
+    "unit": "kg per person per year",
+    "source": {
+      "title": "USDA ERS · Food Availability",
+      "provider": "United States Department of Agriculture, Economic Research Service.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "USDA estimates ice cream availability from production. Low-fat ice cream and frozen yogurt have their own rows."
+    }
+  },
+  "estable-libros-hamburger": {
+    "es": "¿Con qué frecuencia aparecía «hamburger» en los libros?",
+    "title": "How often did “hamburger” appear in books?",
+    "detail": "English-language books. Each point averages two years and is labeled with the second.",
+    "unit": "appearances per million words",
+    "labels": [
+      1961,
+      1963,
+      1965,
+      1967,
+      1969,
+      1971,
+      1973,
+      1975,
+      1977,
+      1979,
+      1981,
+      1983,
+      1985,
+      1987,
+      1989,
+      1991,
+      1993,
+      1995,
+      1997,
+      1999
+    ],
+    "source": {
+      "title": "Google Books Ngram Viewer · English (2022 edition)",
+      "provider": "Google Books, English corpus, 2022 edition.",
+      "license": "CC BY 3.0"
+    },
+    "context": {
+      "story": "Lowercase “hamburger” is the form searched for. The figure describes books, including cookbooks and stories, and is divided by the year’s total words."
+    }
+  },
+  "estable-libros-surfboard": {
+    "es": "¿Con qué frecuencia aparecía «surfboard» en los libros?",
+    "title": "How often did “surfboard” appear in books?",
+    "detail": "English-language books. Each point averages two years and is labeled with the second.",
+    "unit": "appearances per million words",
+    "labels": [
+      1971,
+      1973,
+      1975,
+      1977,
+      1979,
+      1981,
+      1983,
+      1985,
+      1987,
+      1989,
+      1991,
+      1993,
+      1995,
+      1997,
+      1999,
+      2001,
+      2003,
+      2005,
+      2007,
+      2009
+    ],
+    "source": {
+      "title": "Google Books Ngram Viewer · English (2022 edition)",
+      "provider": "Google Books, English corpus, 2022 edition.",
+      "license": "CC BY 3.0"
+    },
+    "context": {
+      "story": "The search is limited to “surfboard” in the singular. The frequency can be compared across decades because it uses a common denominator of one million words."
+    }
+  },
+  "estable-nombres-sofia": {
+    "es": "¿Cuántos registros hubo de niñas llamadas Sofia?",
+    "title": "How many baby girls were registered with the name Sofia?",
+    "detail": "Social Security applications in the United States, by year of birth.",
+    "unit": "registrations per year",
+    "source": {
+      "title": "Social Security Administration · National Baby Names",
+      "provider": "Social Security Administration. National file with data through 2025.",
+      "license": "CC0 1.0"
+    },
+    "context": {
+      "story": "The table records Sofia with this spelling. Sophia is a different series and is left out of the graph."
+    }
+  },
+  "estable-tecnologia-movil-pe": {
+    "es": "¿Cuántas líneas móviles había por cada cien personas en Perú?",
+    "title": "How many cell phone lines were there for every hundred people in Peru?",
+    "detail": "Cell phone subscriptions, including active prepaid ones.",
+    "unit": "lines per 100 people",
+    "source": {
+      "title": "World Bank · IT.CEL.SETS.P2 · Peru",
+      "provider": "International Telecommunication Union (ITU) · World Development Indicators",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "The ratio can top one hundred. Someone might switch between two SIM cards or have a work line as well as a personal one."
+    }
+  }
+}
