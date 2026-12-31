@@ -16,7 +16,9 @@ Una fila por jornada publicada.
 | `name`, `theme` | texto | Día de la semana y lema. |
 | `source` | `piloto` o `banco-editorial` | `piloto`: escrita a mano (`content/archivo/`, `dist/questions.json` y `content/jornadas/`). `banco-editorial`: sale de `content-engine.mjs`. |
 
-`source = 'ia'` (jornadas generadas con OpenAI) **todavía no se admite**: lo añade la migración `20261110120000_jornadas_generadas`, sin aplicar. Sin ella, guardar una jornada generada falla.
+`source = 'ia'` (jornadas generadas con OpenAI) **todavía no se admite**: lo añade la migración `20261231120000_jornadas_de_la_comunidad`, sin aplicar.
+
+La misma migración crea `save_generated_day(p_day, p_questions, p_source, p_prize)`, solo para `service_role`: guarda la jornada y sus tres preguntas de una vez y quita las que hubiera. Si son de la comunidad, en la misma transacción comprueba que sus propuestas siguen pudiendo salir, les pone el apodo, el avatar y los votos que tienen, las marca `publicada` y paga `p_prize` a cada autor. Devuelve `{saved: true}`; `{saved: false, reason}` si ya tenía respuestas o ya estaba generada, o `{saved: false, retry: true, reason}` si una elegida ha cambiado. Con `p_day` nulo responde `{ready: true}`, y así sabe el servidor que está puesta.
 
 ## `questions`
 
@@ -74,7 +76,7 @@ RLS activado y sin permisos para `anon` ni `authenticated`. Solo entra el servid
 - Solo sube lo que ha cambiado: compara el MD5 de las fotos y los campos de cada fila. En `content` no mira el orden de las claves, porque `jsonb` no lo conserva.
 - **Desplegar una vista previa no publica**, porque comparte base de datos con producción. Pero al jugar en ella se guardan las respuestas y, si falta la jornada o la pregunta, se crea.
 - Si faltan las variables de Supabase, avisa y sigue. Si Supabase falla, **el despliegue falla**, para no dejar contenido a medias.
-- Nunca borra jornadas ni respuestas. Tampoco toca las jornadas `ia`.
+- Nunca borra jornadas ni respuestas. Tampoco toca las jornadas `ia`, y justo antes de escribir vuelve a mirar cuáles son. Desde el sábado no toca el lunes siguiente si está entero, ni la jornada de mañana si es del banco: el generador puede estar sustituyéndolas ([0172](../decisiones/0172-lunes-de-la-comunidad-de-verdad.md)).
 - Si una posición la ocupa otra pregunta ya jugada, se queda la publicada. También si un `id` vuelve con otra cifra, unidad, revisión o posición ([0088](../decisiones/0088-conservar-referencias-publicadas.md)).
 - Excepción: con la misma unidad y posición y una `revision` mayor, es una corrección a propósito y se escribe la cifra nueva aunque ya se haya jugado ([0151](../decisiones/0151-corregir-la-cifra-de-preguntas-jugadas.md)). La pregunta de hoy espera a la publicación siguiente.
 - Los textos de las preguntas que se conservan se corrigen con `content/correcciones-web.json`.

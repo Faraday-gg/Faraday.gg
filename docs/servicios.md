@@ -46,8 +46,8 @@ Sin las dos de Supabase, la web publicada no puede guardar nada. Si falta otra, 
 | --- | --- | --- | --- |
 | `SUPABASE_URL`, `SUPABASE_SECRET_KEY` | Base de datos | PV | Sí |
 | `CRON_SECRET` | Relojes de Vercel y de Supabase | P | Sí |
-| `OPENAI_API_KEY` | Escribir retos ([0017](decisiones/0017-jornada-diaria-generada-con-openai.md)) y filtrar las preguntas de la comunidad ([0052](decisiones/0052-preguntas-de-la-comunidad.md)) | P | Por comprobar |
-| `OPENAI_MODEL`, `OPENAI_MODERATION_MODEL` | Cambiar el modelo de cada cosa. Opcionales | P | No |
+| `OPENAI_API_KEY` | Escribir retos ([0017](decisiones/0017-jornada-diaria-generada-con-openai.md)) y resolver y filtrar las preguntas de la comunidad ([0172](decisiones/0172-lunes-de-la-comunidad-de-verdad.md)). Sin ella, proponer y votar están en pausa | P | Por comprobar |
+| `OPENAI_MODEL`, `OPENAI_MODERATION_MODEL` | Cambiar el modelo de cada cosa (por defecto, `gpt-6.2-sol` y `gpt-6.1-terra`). Opcionales | P | No |
 | `PUSH_VAPID_PUBLIC_KEY`, `PUSH_VAPID_SUBJECT` | Avisos en la web ([guía](avisos.md)) | PV | Sí |
 | `PUSH_VAPID_PRIVATE_KEY` | Firmar los avisos de la web | P | Sí |
 | `APNS_KEY`, `APNS_KEY_ID`, `APNS_TEAM_ID` | Avisos de amigos y duelos en el iPhone | P | No |

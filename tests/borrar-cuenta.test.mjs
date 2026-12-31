@@ -78,7 +78,7 @@ try{
     const duel=(await ana.post('/api/duelo',{player:users.ana,action:'crear',name:'Ana'})).data;await beto.post('/api/duelo',{player:users.beto,action:'unirse',code:duel.code,name:'Beto'});
     await ana.post('/api/duelo',{player:users.ana,action:'chat',id:duel.id,kind:'text',value:'texto de Ana'});await beto.post('/api/duelo',{player:users.beto,action:'chat',id:duel.id,kind:'reaction',value:'risa'});
     // Una pregunta de Ana votada por Beto y una subasta de Ana con puja de Clara.
-    const asked=await ana.post('/api/comunidad',{action:'proponer',title:'¿Cuántos gatos caben en un autobús?',unit:'gatos',name:'Ana'});assert.equal(asked.status,200,JSON.stringify(asked.data));
+    const asked=await ana.post('/api/comunidad',{action:'proponer',openai:true,title:'¿Cuántos gatos caben en un autobús?',unit:'gatos',name:'Ana'});assert.equal(asked.status,200,JSON.stringify(asked.data));
     const question=(await beto.post('/api/comunidad',{action:'ronda'})).data.proposals[0];await beto.post('/api/comunidad',{action:'votar',id:question.id});
     await store.community.addCollectible('oro',1,A);await store.community.addCollectible('oro',2,A);
     const {id:listing}=await store.community.marketList(A,'oro',1,{startBid:100,hours:24},5);await store.community.marketBid(listing,C,250,{percent:10,step:5,snipe:60000});

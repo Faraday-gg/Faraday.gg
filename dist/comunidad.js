@@ -55,15 +55,15 @@
   }
 
   function card(p,{winner=false,place=0,top=0,cut=0}={}){
-    const r=round,poor=r?.account&&Number.isInteger(r.coins)&&r.coins<r.rules.voteCost;
+    const r=round,canVote=r?.open&&r.account,poor=canVote&&Number.isInteger(r.coins)&&r.coins<r.rules.voteCost;
     const action=winner?'':p.mine?'<span class="community-tag">Tuya</span>'
       :p.voted?'<span class="community-tag is-voted">Votada ✓</span>'
-      :r?.account?`<button class="game-secondary community-vote" type="button" data-community-vote="${p.id}"${poor?' disabled title="No tienes faradios suficientes"':''}>Votar · ${coins(r.rules.voteCost)}</button>`:'';
+      :canVote?`<button class="game-secondary community-vote" type="button" data-community-vote="${p.id}"${poor?' disabled title="No tienes faradios suficientes"':''}>Votar · ${coins(r.rules.voteCost)}</button>`:'';
     // Fuera de las 3 primeras: cuántos votos le faltan para pasar a la tercera (a igualdad, gana la más antigua).
     const inTop=!winner&&place&&place<=WINNERS&&p.votes>0;
     // Sin cuenta no se denuncia una pregunta (el servidor la pide), pero sí se bloquea a quien la firma.
     const reportable=!p.mine&&r?.account&&window.Moderation,blockOnly=!p.mine&&!r?.account&&window.Moderation?Moderation.tools({kind:'pregunta',id:p.id},p.name,{only:'block'}):'';
-    const note=!winner&&place>WINNERS&&cut?`<small class="community-gap">A ${votes(Math.max(1,cut-p.votes+1))} de entrar</small>`
+    const note=!r.open?'':!winner&&place>WINNERS&&cut?`<small class="community-gap">A ${votes(Math.max(1,cut-p.votes+1))} de entrar</small>`
       :inTop?'<small class="community-gap is-in">Saldría el lunes</small>':'';
     const bar=!winner&&top?`<span class="community-bar" aria-hidden="true"><i style="width:${Math.round(100*p.votes/top)}%"></i></span>`:'';
     return `<li class="community-card${p.mine?' is-mine':''}${inTop?' is-top':''}"${winner?'':` data-id="${p.id}"`}>
@@ -78,11 +78,11 @@ ${action||note||reportable||blockOnly?`<div class="community-foot">${action}${no
     if(!all.length)return `<div class="community-empty"><p><b>Aún no hay ninguna propuesta.</b></p><p>La primera que llegue tiene todas las papeletas para salir el lunes.</p></div>`;
     const top=Math.max(1,...all.map(p=>p.votes)),cut=all.length>WINNERS?all[WINNERS-1].votes:0;
     const mine=all.filter(p=>p.mine).length,pending=all.filter(p=>!p.mine&&!p.voted).length;
-    const tabs=r.account?[['todas','Todas',all.length],['pendientes','Sin votar',pending],...(mine?[['mias','Las mías',mine]]:[])]:[];
+    const tabs=r.account&&r.open?[['todas','Todas',all.length],['pendientes','Sin votar',pending],...(mine?[['mias','Las mías',mine]]:[])]:[];
     if(!tabs.some(([id])=>id===filter))filter='todas';
     const list=all.map((p,index)=>({p,place:index+1})).filter(({p})=>filter==='todas'||(filter==='mias'?p.mine:!p.mine&&!p.voted));
     const items=list.map(({p,place})=>card(p,{place,top,cut})
-      +(filter==='todas'&&place===WINNERS&&all.length>WINNERS?'<li class="community-cut" aria-hidden="true"><span>Hasta aquí salen el lunes</span></li>':'')).join('');
+      +(r.open&&filter==='todas'&&place===WINNERS&&all.length>WINNERS?'<li class="community-cut" aria-hidden="true"><span>Hasta aquí salen el lunes</span></li>':'')).join('');
     return `${tabs.length>1?`<div class="community-tabs" role="group" aria-label="Filtrar las propuestas">${tabs.map(([id,label,count])=>`<button type="button" aria-pressed="${id===filter}" data-community-filter="${id}">${label} <span>${count}</span></button>`).join('')}</div>`:''}
 ${items?`<ol class="community-list">${items}</ol>`:`<p class="duel-note">${filter==='pendientes'?'Ya has votado todas las que podías. Vuelve más tarde, que llegarán más.':'No hay ninguna aquí.'}</p>`}`;
   }
@@ -111,13 +111,25 @@ ${items?`<ol class="community-list">${items}</ol>`:`<p class="duel-note">${filte
 <p class="community-small">${short?`Te faltan <b>${rules.proposeCost-r.coins}\u00a0≈</b>. Juega el reto, duelos y misiones para ganar más.`:'La IA la revisa al momento: si no encaja (no tiene una cifra comprobable o no es apropiada), no se cobra.'}</p></div></form></details>`;
   }
 
+  // En pausa no se propone ni se vota (lo dice el servidor): una frase, las propuestas que hay y las últimas que salieron.
+  function renderPaused(previous,message){
+    const r=round;
+    content.innerHTML=`<p class="duel-kicker">Preguntas de la comunidad</p>
+<h2 id="community-title-h">Tú preguntas, todos votan.</h2>
+<p class="community-note"><b>Ahora mismo está en pausa.</b> No se puede proponer ni votar, y no se cobra nada. Lo que ya tenga votos se guarda para cuando vuelva.</p>
+${previous}
+<p class="form-error" id="community-error" role="alert">${escapeHtml(message)}</p>
+${r.proposals.length?`<div class="community-head"><h3 class="league-subtitle">Propuestas</h3><span id="community-totals">${totals(r)}</span></div><div id="community-ranking">${ranking()}</div>`:''}`;
+  }
+
   const totals=r=>r.proposals.length?`${r.proposals.length} ${r.proposals.length===1?'propuesta':'propuestas'} · ${votes(r.proposals.reduce((sum,p)=>sum+p.votes,0))}`:'';
   function render(message=''){
     const r=round,rules=r.rules,sunday=!r.previous.resolved;
     // Sin ninguna propuesta la semana pasada no sale nada el lunes: no se anuncia.
     const previous=sunday
-      ?r.previous.total===0?'':`<div class="community-note">La votación de la semana pasada ya está cerrada: la IA está resolviendo las más votadas y salen <b>mañana, ${longDate(r.previous.round).replace(',','')}</b>, en el reto diario.</div>`
+      ?r.previous.total===0||!r.open?'':`<div class="community-note">La votación de la semana pasada ya está cerrada. La IA busca hoy las cifras de las más votadas, y las que tengan una fiable salen <b>mañana, ${longDate(r.previous.round).replace(',','')}</b>, en el reto diario.</div>`
       :r.previous.winners.length?`<details class="community-past"><summary>Salieron el ${longDate(r.previous.round)}</summary><ul class="community-list">${r.previous.winners.map(p=>card(p,{winner:true})).join('')}</ul></details>`:'';
+    if(!r.open){renderPaused(previous,message);return}
     content.innerHTML=`<p class="duel-kicker">Preguntas de la comunidad</p>
 <h2 id="community-title-h">Tú preguntas, todos votan. <em>El lunes, al reto.</em></h2>
 <p class="community-lead">Las <b>3 más votadas</b> de la semana salen el lunes en el reto de todos, con el nombre y el avatar de quien las propuso. La IA busca la cifra en fuentes fiables y explica cómo se llega a ella.</p>
@@ -130,10 +142,10 @@ ${form()}
 <div class="community-head"><h3 class="league-subtitle">Propuestas para el ${longDate(r.round)}</h3><span id="community-totals">${totals(r)}</span></div>
 <div id="community-ranking">${ranking()}</div>
 <details class="league-rules"><summary>Cómo funciona</summary><ul>
-<li>Proponer cuesta <b>${rules.proposeCost} faradios</b> y votar, <b>${rules.voteCost}</b> por voto. Puedes proponer hasta ${rules.maxProposals} por semana y votar todas las que quieras, una vez cada una, pero no las tuyas.</li>
-<li>La votación va del domingo al sábado (hora de Madrid). El domingo la IA resuelve las más votadas y el lunes salen en el reto.</li>
-<li>A igualdad de votos va delante la que se propuso antes. Si la IA no encuentra una cifra fiable para una pregunta, pasa a la siguiente más votada.</li>
-<li>Las propuestas que no salen no devuelven los faradios.</li>
+<li>Proponer cuesta <b>${rules.proposeCost} faradios</b> y votar, <b>${rules.voteCost}</b> por voto. Puedes proponer hasta ${rules.maxProposals} por semana y votar todas las que quieras, una vez cada una, pero no las tuyas. En cada votación caben ${rules.maxRound} preguntas.</li>
+<li>La votación va del domingo al sábado (hora de Madrid). El domingo la IA busca la cifra de las más votadas y el lunes salen en el reto de todos.</li>
+<li>Hace falta un voto como mínimo. A igualdad de votos va delante la que se propuso antes. La IA mira las seis más votadas y se queda con las tres primeras que tengan una cifra fiable. Si salen menos de tres, las que faltan las pone el juego.</li>
+<li>Las propuestas que no salen no devuelven los faradios. Si un lunes no sale ninguna pregunta de la comunidad, las que tenían votos y no se rechazaron pasan con ellos a la votación siguiente.</li>
 <li>Para proponer y votar hace falta cuenta: así tu saldo de faradios se guarda en el servidor y nadie puede inventarse votos.</li></ul></details>`;
   }
   // Solo la clasificación, el recuento y el saldo: el formulario (y lo que se esté escribiendo) no se toca.
@@ -158,6 +170,7 @@ ${form()}
     if(!response.ok){
       say(response.data.code==='saldo'?`${response.data.error} Juega el reto, duelos y misiones para ganar más.`:response.data.error||'No se ha podido completar.');
       if(response.data.code==='cuenta')load();
+      else if(response.data.code==='pausa')load(response.data.error);
       // El voto puede haber llegado aunque se perdiera la respuesta, o estar ya dado (409): se pide cómo ha quedado.
       else if(action==='votar'&&(!response.status||response.status>=500||response.status===409))await catchUp(extra.id,response.status!==409);
       return null;
@@ -222,7 +235,7 @@ ${form()}
     if(window.Moderation&&!await Moderation.agree())return;
     const name=$('#community-name').value.replace(/\s+/g,' ').trim().slice(0,16);if(name)writeName(name);
     const look=window.Progress?{...Progress.look(),badge:Progress.badge()}:{};
-    const done=await act('proponer',{...formValues(),name,avatar:look});
+    const done=await act('proponer',{...formValues(),name,avatar:look,openai:true});
     if(done){writeDraft(null);filter='todas';showToast('¡Pregunta enviada! Que empiecen los votos.');load()}
   });
   $('#community-close').addEventListener('click',close);

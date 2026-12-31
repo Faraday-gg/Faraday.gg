@@ -22,11 +22,11 @@ function fakeOpenAI(queue){
     if(url!=='https://api.openai.com/v1/responses')return new Response('',{status:/\/rota/.test(url)?404:200});
     assert.equal(new Headers(init.headers).get('authorization'),'Bearer sk-prueba');
     const body=JSON.parse(init.body);requests.push(body);
-    assert.deepEqual(body.tools,[{type:'web_search'}]);assert.equal(body.text.format.type,'json_schema');assert.equal(body.text.format.strict,true);
+    assert.deepEqual(body.tools,[{type:'web_search'}]);assert.equal(body.max_tool_calls,12);assert.equal(body.model,'gpt-6.2-sol');assert.equal(body.store,false);assert.equal(body.text.format.type,'json_schema');assert.equal(body.text.format.strict,true);
     const next=queue.shift();if(!next)throw Error('Sin más respuestas simuladas');
     const asked=[...body.input[1].content.matchAll(/Pregunta (\d): ambito «(\w+)»/g)].map(m=>m[2]);
     next.questions=next.questions.map((q,i)=>({ambito:asked[i],...q}));
-    return Response.json({status:'completed',output:[{type:'web_search_call'},{type:'message',content:[{type:'output_text',text:JSON.stringify(next)}]}]});
+    return Response.json({status:'completed',output:[{type:'web_search_call',status:'completed'},{type:'message',content:[{type:'output_text',text:JSON.stringify(next)}]}]});
   }
   return {fetch,requests};
 }
@@ -124,23 +124,28 @@ async function rest(input,init={}){
   if(table==='days'&&method==='GET'){const row=db.days.get(p.get('id').replace('eq.',''));return Response.json(row?[{id:row.id,source:row.source,questions:[...db.questions.values()].filter(q=>q.day_id===row.id).map(q=>({id:q.id}))}]:[])}
   if(table==='answers')return Response.json(db.answers.filter(a=>ids.includes(a.question_id)).slice(0,1));
   if(table==='questions'&&method==='GET')return Response.json([...db.questions.values()].filter(q=>q.day_id===p.get('day_id').replace('eq.','')).map(q=>({id:q.id})));
-  if(method==='DELETE'){if(db.answers.some(a=>ids.includes(a.question_id)))return new Response('{"code":"23503"}',{status:409});ids.forEach(id=>db.questions.delete(id));return new Response(null,{status:204})}
-  assert.match(new Headers(init.headers).get('prefer'),/merge-duplicates/);
-  for(const row of [].concat(JSON.parse(init.body))){
-    if(table==='days'&&!['piloto','banco-editorial','ia'].includes(row.source))return new Response('{"code":"23514"}',{status:400});
-    if(table==='questions'&&[...db.questions.values()].some(q=>q.id!==row.id&&q.day_id===row.day_id&&q.position===row.position))return new Response('{"code":"23505"}',{status:409});
-    db[table].set(row.id,row);
-  }
-  return new Response(null,{status:201});
+  // Lo mismo que hace la función de la migración jornadas_de_la_comunidad.
+  assert.equal(url.pathname,'/rest/v1/rpc/save_generated_day','Se guarda en una sola llamada');
+  if(!db.ready)return new Response('{"code":"PGRST202"}',{status:404});
+  const {p_day:day,p_questions:questions,p_source:source}=JSON.parse(init.body);if(!day)return Response.json({ready:true});
+  const old=[...db.questions.values()].filter(q=>q.day_id===day.id);
+  if(db.days.get(day.id)?.source==='ia'&&old.length===3)return Response.json({saved:false,reason:'ya estaba generada'});
+  if(db.answers.some(a=>old.some(q=>q.id===a.question_id)))return Response.json({saved:false,reason:'la jornada ya tiene respuestas'});
+  old.forEach(q=>db.questions.delete(q.id));db.days.set(day.id,{...day,source});questions.forEach((q,i)=>db.questions.set(q.id,{id:q.id,day_id:day.id,position:i+1,content:q}));
+  return Response.json({saved:true});
 }
 const sb=supabaseStore({url:'https://proyecto.supabase.co',key:'sb_secret_prueba',fetch:rest});
 assert.deepEqual(await sb.dayInfo('2027-01-05'),{source:'banco-editorial',questions:1,answered:false});
 assert.equal(await sb.dayInfo('2027-01-01'),null);
+assert.equal(await sb.generatedReady(),false,'Sin la migración, la función no está');
+await assert.rejects(generateDay({date:calmDate,store:sb,apiKey:'sk-prueba',fetch:async()=>{throw Error('no debe llamar a OpenAI')},now,log:quiet}),/Falta aplicar en Supabase la migración/);
+db.ready=true;assert.equal(await sb.generatedReady(),true);
 await sb.saveGeneratedDay(day,'ia');
 assert.equal(db.days.get(currentDate).source,'ia');assert.equal(db.questions.size,4);
 const replaceDay={...day,id:'2027-01-05',questions:day.questions.map((q,i)=>({...q,id:`ia-2027-01-05-${i+1}`}))};
 await sb.saveGeneratedDay(replaceDay,'ia');
 assert(!db.questions.has('daily-1'),'La pregunta del banco se retira');assert.equal(db.days.get('2027-01-05').source,'ia');
 db.answers.push({question_id:'ia-2027-01-05-1'});assert.equal((await sb.dayInfo('2027-01-05')).answered,true);
+assert.deepEqual(await sb.saveGeneratedDay(replaceDay,'ia'),{saved:false,reason:'ya estaba generada'},'Otra llamada a la vez no la pisa');
 
 console.log('OK: generación de jornadas con OpenAI (validación, reintento, idempotencia, jornadas protegidas, actualidad), ruta /api/generar-dia y almacén de Supabase.');
