@@ -162,7 +162,7 @@
     "Marco Polo": "Marco Polo",
     "Beyblade": "Beyblade",
     "Tiro al blanco": {"name": "Target shooting", "aliases": ["shooting gallery"]},
-    "Escape room de mesa": {"name": "Exit: The Game", "aliases": ["escape room game", "tabletop escape room"]},
+    "Escape room de mesa": {"name": "Exit: The Game", "aliases": ["escape room game", "tabletop escape room", "escape room"]},
     "Damas inglesas": {"name": "English draughts", "aliases": ["American checkers", "British draughts"]},
     "Pinball": "Pinball",
     "Billar": {"name": "Pool", "aliases": ["billiards", "snooker", "eight-ball"]},

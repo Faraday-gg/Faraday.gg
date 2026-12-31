@@ -47,7 +47,7 @@
     "Bandurria": "Bandurria",
     "Charango": "Charango",
     "Fagot": "Bassoon",
-    "Corneta": {"name": "Army bugle", "aliases": ["military bugle"]},
+    "Corneta": {"name": "Bugle", "aliases": ["Army bugle", "military bugle"]},
     "Zampoña": {"name": "Zampoña", "aliases": ["siku", "Andean panpipes"]},
     "Marimba": "Marimba",
     "Lira": "Lyre",
