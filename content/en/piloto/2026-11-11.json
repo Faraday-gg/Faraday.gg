@@ -1,0 +1,127 @@
+{
+  "id": "2026-11-11",
+  "theme": "Versailles, the Eiffel Tower, and the Sagrada Família",
+  "questions": {
+    "piloto-v3-2026-11-11-1": {
+      "revision": 1,
+      "tag": "Royal hotel",
+      "title": "Sleeping in a different room of the Palace of Versailles every night, how many years would it take before you repeated one?",
+      "detail": "Each night you sleep in a different room of the palace, from the Hall of Mirrors to the last servants’ quarters, with no repeats. Breakfast in the gardens, if they let you.",
+      "unit": "years",
+      "math": "The palace has about 2,300 rooms. One per night: 2,300 ÷ 365 ≈ 6.3 years.",
+      "assumptions": "We count every room, not just bedrooms, and the figure is approximate. 365-day years.",
+      "confidence": "Approximate figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Palace of Versailles",
+          "fact": "The palace has about 2,300 rooms, of which about 1,000 belong to the National Museum of the History of France."
+        }
+      ],
+      "reasoning": {
+        "heading": "Rooms divided by nights in a year",
+        "steps": [
+          "Versailles is gigantic: it doesn’t have hundreds of rooms, but thousands. Let’s say 2,000.",
+          "2,000 ÷ 365 ≈ 5.5 years.",
+          "With the 2,300 rooms it’s said to have, you get 6.3 years. If you slept only in the museum’s 1,000 or so, you’d finish in under three years."
+        ]
+      },
+      "calc": {
+        "intro": "One room a night, 365 nights a year.",
+        "rows": [
+          {
+            "label": "Rooms in the palace",
+            "value": "2,300"
+          },
+          {
+            "label": "Nights in a year",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Years"
+      }
+    },
+    "piloto-v2-8": {
+      "revision": 2,
+      "tag": "Paris in office supplies",
+      "title": "How many paper clips would weigh as much as the metal structure of the Eiffel Tower?",
+      "detail": "All the tower’s iron, expressed in 1-gram paper clips. The stationery store would like to know if you need a bag.",
+      "unit": "paper clips",
+      "math": "The metal structure weighs about 7,300 metric tons. A metric ton is a million grams: 7.3 billion paper clips of 1 g.",
+      "assumptions": "Only the metal structure, not the total weight with its installations. An ideal 1 g paper clip.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Tour Eiffel · The tower in figures",
+          "fact": "The metal structure weighs 7,300 metric tons; the tower as a whole weighs 10,100 metric tons."
+        }
+      ],
+      "reasoning": {
+        "heading": "The structure looks light, but it adds up to thousands of metric tons",
+        "steps": [
+          "The tower is a lattice, so estimating it as a solid block of iron would give a crazy number. Even with all those gaps, thousands of metric tons makes sense.",
+          "If you try 7,000 metric tons, each one equals a million one-gram paper clips. Just add six zeros and we’re already in the billions.",
+          "The official source gives 7,300 metric tons for the metal structure. That equals 7,300,000,000 paper clips of 1 g. Elevators, shops, and other installations are part of the tower’s total weight, which we don’t count here."
+        ]
+      },
+      "calc": {
+        "intro": "A paper clip weighs one gram; the tower, thousands of metric tons.",
+        "rows": [
+          {
+            "label": "Iron in the tower",
+            "value": "7,300 t"
+          },
+          {
+            "label": "Grams in a metric ton",
+            "value": "× 1,000,000"
+          },
+          {
+            "label": "One paper clip",
+            "value": "÷ 1 g"
+          }
+        ],
+        "result": "Paper clips"
+      }
+    },
+    "piloto-v2-9": {
+      "revision": 2,
+      "tag": "Emergency architecture",
+      "title": "How many stacked toilet paper rolls would reach the tip of the Sagrada Família?",
+      "detail": "Standing upright, one on top of another, at 10 cm per roll. It’s the most architectural panic buy in Barcelona.",
+      "unit": "rolls",
+      "math": "The Tower of Jesus Christ reaches 172.5 m. At 0.10 m per roll, you need 1,725 rolls.",
+      "assumptions": "Design height of the main tower, including the cross. Ideal rolls 10 cm wide, with no squashing.",
+      "confidence": "Documented dimension + model",
+      "sources": [
+        {
+          "title": "Sagrada Família · Construction of the Tower of Jesus",
+          "fact": "When the upper arm of the cross was installed, the tower reached its height of 172.5 meters."
+        }
+      ],
+      "reasoning": {
+        "heading": "Think how many rolls make a meter",
+        "steps": [
+          "The basilica’s main tower is on the scale of a building dozens of floors tall: more than a hundred meters, but not a kilometer.",
+          "A standing roll is approximately as tall as a hand is wide. If you take 10 cm of height, you need ten rolls per meter. A first guess of 170 m would give 1,700 rolls.",
+          "The design height, including the cross, is 172.5 m. At 0.10 m per roll, the model gives 1,725. Real rolls vary in width and would also get squashed: both are left out of the ideal stack."
+        ]
+      },
+      "calc": {
+        "intro": "A roll is about 10 cm tall; the tallest tower, 172.5 m.",
+        "rows": [
+          {
+            "label": "Tower of Jesus Christ",
+            "value": "172.5 m"
+          },
+          {
+            "label": "Height of a roll",
+            "value": "÷ 0.1 m"
+          }
+        ],
+        "result": "Rolls"
+      },
+      "image": {
+        "alt": "Reference photo: Sagrada Família"
+      }
+    }
+  }
+}

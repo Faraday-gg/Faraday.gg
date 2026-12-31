@@ -1,0 +1,134 @@
+{
+  "id": "2026-11-02",
+  "theme": "Lake Baikal, the Alhambra, and a heartbeat",
+  "questions": {
+    "archivo-2026-11-02-1": {
+      "revision": 2,
+      "tag": "A Siberian sip",
+      "title": "How many years would it take all of humanity to drink Lake Baikal?",
+      "detail": "All of humanity, 8.3 billion people, drinks only water from Baikal: 2 liters per person per day. Meanwhile, its rivers don’t add a single drop.",
+      "unit": "years",
+      "math": "Baikal holds 23,615.39 km³, that is, 23,615,390,000,000,000 liters. Humanity (about 8.3 billion people in 2026) drinks 8.3 billion × 2 L × 365 ≈ 6.06 trillion liters a year. Divide: about 3,898 years.",
+      "assumptions": "A constant population of 8.3 billion (the UN projection for 2026, rounded) and 2 liters a day per person. Baikal is refilled by its rivers; we ignore that here.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Lake Baikal",
+          "fact": "The lake contains 23,615.39 km³ of water."
+        },
+        {
+          "title": "Worldometer · World Population by Year",
+          "fact": "The 2026 world population is estimated at 8,300,678,396 people."
+        }
+      ],
+      "reasoning": {
+        "heading": "A huge lake against a huge thirst",
+        "steps": [
+          "Baikal is the deepest lake in the world; let’s say it holds about 20,000 km³. Each km³ is a trillion liters.",
+          "About 8 billion people at 2 liters a day drink about 6 trillion liters a year. 20,000 trillion divided by 6 trillion gives about 3,300 years.",
+          "With the measured 23,615 km³ and 8.3 billion people, you get about 3,898 years. To finish today, we’d have had to start in the middle of the Bronze Age."
+        ]
+      },
+      "calc": {
+        "intro": "We turn the lake into liters and divide it by what humanity drinks in a year.",
+        "rows": [
+          {
+            "label": "Water in Lake Baikal",
+            "value": "23,615.39 km³"
+          },
+          {
+            "label": "Liters in a km³",
+            "value": "× 1,000,000,000,000"
+          },
+          {
+            "label": "People in the world",
+            "value": "÷ 8,300,000,000"
+          },
+          {
+            "label": "Liters per person per day",
+            "value": "÷ 2"
+          },
+          {
+            "label": "Days in a year",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Years of drinking"
+      }
+    },
+    "archivo-2026-11-02-2": {
+      "revision": 2,
+      "tag": "The Alhambra’s revolving door",
+      "title": "How many visitors enter the Alhambra for every minute it’s open?",
+      "detail": "Spread all of 2025’s visits to Granada’s Moorish palace evenly: 360 open days, 11 hours a day. The doorman never rests, and tourists arrive like Swiss clockwork, or in this case Nasrid, after the dynasty that built it.",
+      "unit": "visitors/min",
+      "math": "The Alhambra complex received 2,726,861 visitors in 2025. 360 days × 11 h × 60 min = 237,600 minutes. 2,726,861 ÷ 237,600 ≈ 11.5 visitors per minute.",
+      "assumptions": "A uniform 11-hour schedule on 360 days; in reality, hours change between summer and winter and there are night visits. Visitors don’t arrive evenly spread out.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Patronato de la Alhambra y Generalife · 2025 annual report",
+          "fact": "The Patronato, which runs the site, counts 2,726,861 visits to the Alhambra in 2025."
+        }
+      ],
+      "reasoning": {
+        "heading": "Visits per year divided by minutes open",
+        "steps": [
+          "The Alhambra is one of Spain’s most visited monuments: about 2.5-3 million tickets a year.",
+          "A year at 11 hours a day gives about 240,000 minutes. 3 million divided by 240,000 is about 12 visitors per minute.",
+          "With 2025’s 2,726,861 visitors you get 11.5 per minute: one every five seconds. At peak times, the door spins quite a bit faster."
+        ]
+      },
+      "calc": {
+        "intro": "We spread the year’s visits over the minutes the monument is open.",
+        "rows": [
+          {
+            "label": "Visits in 2025",
+            "value": "2,726,861"
+          },
+          {
+            "label": "Days open per year",
+            "value": "÷ 360"
+          },
+          {
+            "label": "Hours open per day",
+            "value": "÷ 11"
+          },
+          {
+            "label": "Minutes per hour",
+            "value": "÷ 60"
+          }
+        ],
+        "result": "Visitors per minute"
+      }
+    },
+    "archivo-2026-11-02-3": {
+      "revision": 1,
+      "tag": "A tireless pump",
+      "title": "How many Olympic pools would the blood your heart pumps over 80 years fill?",
+      "detail": "A resting heart moves about 5 liters a minute. Keep that up for 80 years, with no scares or marathons, and pour it all into pools measuring 50 × 25 × 2 m.",
+      "unit": "pools",
+      "math": "Resting cardiac output: about 5 L/min. In 80 years: 5 × 60 × 24 × 365.25 × 80 = 210,384,000 L, about 210,384 m³. An Olympic pool 2 m deep holds 2,500 m³. 210,384 ÷ 2,500 ≈ 84 pools.",
+      "assumptions": "Constant resting output of a 70 kg adult; with exercise the heart pumps far more, and in childhood less. We count the blood passing through, not new blood: it’s the same 5 liters going around and around.",
+      "confidence": "Physiological figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Cardiac output",
+          "fact": "The resting cardiac output of a healthy 70 kg adult is around 5 L/min."
+        },
+        {
+          "title": "Wikipedia · Olympic-size swimming pool",
+          "fact": "A 50 × 25 m pool; with a nominal depth of 2 m, it holds 2,500 m³."
+        }
+      ],
+      "reasoning": {
+        "heading": "Liters per minute, minutes per lifetime",
+        "steps": [
+          "5 liters a minute doesn’t sound like much, but a year has a little over half a million minutes: about 2.6 million liters a year.",
+          "In 80 years that’s about 200 million liters, 200,000 m³. An Olympic pool is 2,500 m³: about 80 pools.",
+          "The exact calculation gives 84 pools. Add the sprints for the bus and the heartbreak of soccer, and your heart would fill quite a few more."
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "id": "2026-11-24",
+  "theme": "Mozart, ketchup, and YouTube",
+  "questions": {
+    "jornada-2026-11-24-1": {
+      "revision": 1,
+      "tag": "Genius by the minute",
+      "title": "How many minutes of music did Mozart compose for each year he lived?",
+      "detail": "Take the complete edition of his work, remove the duplicate versions, and spread the minutes over his 35 years of life, including the ones he spent learning to walk.",
+      "unit": "minutes per year",
+      "math": "The complete edition Mozart 225 has 200 CDs and 240 hours. Take away the 30 CDs of alternative versions and 170 are left: 240 × 60 × 170 ÷ 200 = 12,240 minutes. Over 35 years: about 350 minutes per year.",
+      "assumptions": "We assume every CD is the same length in order to subtract the 30 with alternative versions. The edition also includes fragments and works completed by others. Mozart lived from 1756 to 1791: 35 years.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "International Mozarteum Foundation, Salzburg · Mozart 225",
+          "fact": "The edition has 200 CDs with all of Mozart’s works and 240 hours of music, including 30 CDs of alternative performances."
+        },
+        {
+          "title": "Wikipedia · Wolfgang Amadeus Mozart",
+          "fact": "He was born on January 27, 1756, in Salzburg and died on December 5, 1791, in Vienna, aged 35."
+        }
+      ],
+      "reasoning": {
+        "heading": "Hours of music divided by years of life",
+        "steps": [
+          "Mozart’s complete works fill about 200 CDs of a little over an hour: about 200 hours.",
+          "200 hours is 12,000 minutes; over 35 years, about 340 minutes per year.",
+          "With 240 hours on 200 CDs, minus 30 duplicate CDs, 12,240 minutes are left: 350 minutes per year, almost six hours of music per birthday."
+        ]
+      },
+      "calc": {
+        "intro": "All his music, with no repeats, spread over the years of his life.",
+        "rows": [
+          {
+            "label": "Complete edition",
+            "value": "14,400 min"
+          },
+          {
+            "label": "Without duplicate versions",
+            "value": "× 170 ÷ 200"
+          },
+          {
+            "label": "His own music",
+            "value": "= 12,240 min"
+          },
+          {
+            "label": "Years of life",
+            "value": "÷ 35"
+          }
+        ],
+        "result": "Minutes per year"
+      }
+    },
+    "jornada-2026-11-24-2": {
+      "revision": 1,
+      "tag": "Raining ketchup",
+      "title": "How many bottles of Heinz ketchup are sold worldwide every second?",
+      "detail": "Spread a year’s sales evenly over all its seconds, day and night. Burgers sold separately.",
+      "unit": "bottles per second",
+      "math": "Heinz sells about 650 million bottles of ketchup a year. A year has 31,536,000 seconds. 650,000,000 ÷ 31,536,000 ≈ 20.6 bottles per second.",
+      "assumptions": "This is the approximate figure the company itself gave in 2019. A 365-day year and sales spread evenly.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Kraft Heinz · HEINZ Relishes 150 Years (2019)",
+          "fact": "Approximately 650 million bottles of Heinz ketchup are sold each year."
+        }
+      ],
+      "reasoning": {
+        "heading": "From the year to the second",
+        "steps": [
+          "A brand found across half the world sells hundreds of millions of bottles a year; let’s say 600 million.",
+          "A year has about 30 million seconds: 600 ÷ 30 = 20 bottles per second.",
+          "With 650 million and 31,536,000 seconds you get 20.6 bottles every second, while you’re still thumping the bottom of yours."
+        ]
+      },
+      "calc": {
+        "intro": "A year’s bottles spread over its seconds.",
+        "rows": [
+          {
+            "label": "Bottles per year",
+            "value": "650,000,000"
+          },
+          {
+            "label": "Seconds in a year",
+            "value": "÷ 31,536,000"
+          }
+        ],
+        "result": "Bottles per second"
+      }
+    },
+    "jornada-2026-11-24-3": {
+      "revision": 1,
+      "tag": "The big screen",
+      "title": "In the time a soccer match lasts, how many hours of YouTube are watched on TVs around the world?",
+      "detail": "Just the 90 minutes of regulation time, with no stoppage time or halftime. Count hours watched on TVs, not on phones or laptops.",
+      "unit": "hours",
+      "math": "More than 1 billion hours of YouTube are watched on TVs every day. A day has 1,440 minutes. In 90 minutes: 1,000,000,000 × 90 ÷ 1,440 = 62.5 million hours.",
+      "assumptions": "This is the daily average YouTube gave in February 2024 (“more than 1 billion”), spread evenly over every minute of the day.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Google · Letter from YouTube’s CEO: 4 big bets for 2024",
+          "fact": "Viewers watch an average of more than 1 billion hours of YouTube a day on their TVs (February 6, 2024)."
+        }
+      ],
+      "reasoning": {
+        "heading": "From the day to the match",
+        "steps": [
+          "In many countries, YouTube is already watched more on TV than on phones: on the order of a billion hours a day.",
+          "A match is a sixteenth of a day (90 of 1,440 minutes): 1 billion ÷ 16 ≈ 60 million hours.",
+          "With the official figure you get 62.5 million hours: more than 7,000 years of video while the 90 minutes tick by."
+        ]
+      },
+      "calc": {
+        "intro": "The hours in a day, trimmed to the 90 minutes of a match.",
+        "rows": [
+          {
+            "label": "Hours per day on TVs",
+            "value": "1,000,000,000 h"
+          },
+          {
+            "label": "Minutes in the match",
+            "value": "× 90"
+          },
+          {
+            "label": "Minutes in a day",
+            "value": "÷ 1,440"
+          }
+        ],
+        "result": "Hours of YouTube"
+      }
+    }
+  }
+}

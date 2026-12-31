@@ -1,0 +1,147 @@
+{
+  "id": "2026-11-19",
+  "theme": "Hazelnuts, alfajores, and marble",
+  "questions": {
+    "jornada-2026-11-19-1": {
+      "revision": 1,
+      "tag": "Counting hazelnuts",
+      "title": "How many hazelnuts are in a 750 g jar of Nutella?",
+      "detail": "The world’s most famous cocoa spread is mostly sugar and oil, but it does contain real hazelnuts. Count the ones in a big 750 g jar. You don’t have to eat the whole thing to check... though it helps.",
+      "unit": "hazelnuts",
+      "math": "Nutella is 13% hazelnuts. In a 750 g jar: 750 × 0.13 = 97.5 g of hazelnuts. At 1 g each: 97.5 ÷ 1 = 97.5 hazelnuts. The brand says about 97.",
+      "assumptions": "The 13% and the “approximately 97 hazelnuts” per 750 g jar are the brand’s figures; that’s where the 1 g hazelnut comes from. The recipe may vary a little by country.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Nutella · Frequently asked questions",
+          "fact": "Nutella is 13% hazelnuts; a 750 g jar contains approximately 97 hazelnuts."
+        }
+      ],
+      "reasoning": {
+        "heading": "First the percentage, then the hazelnut",
+        "steps": [
+          "On the label, the first ingredient is sugar: hazelnuts must be a small part, maybe 10 or 15%.",
+          "13% of 750 g is about 100 g of hazelnuts. A shelled hazelnut weighs about one gram: about 100.",
+          "The brand gives the number: about 97 hazelnuts per 750 g jar. That’s about 13 hazelnuts for every 100 g of spread."
+        ]
+      },
+      "calc": {
+        "intro": "Only a small part of the jar is hazelnut.",
+        "rows": [
+          {
+            "label": "Large jar",
+            "value": "750 g"
+          },
+          {
+            "label": "Hazelnuts in the recipe",
+            "value": "× 0.13"
+          },
+          {
+            "label": "One hazelnut",
+            "value": "÷ 1 g"
+          }
+        ],
+        "result": "Hazelnuts"
+      }
+    },
+    "jornada-2026-11-19-2": {
+      "revision": 1,
+      "tag": "Summit fuel",
+      "title": "How many alfajores’ worth of energy does it take to raise your body from base camp to the summit of Aconcagua?",
+      "detail": "From Plaza de Mulas, the base camp, to the top of Aconcagua is a climb of more than 2,600 m. Work out only the physical energy to lift 80 kg (you plus your backpack) and measure it in 55 g chocolate alfajores (206 kcal), Argentina’s filled sandwich cookies. Your muscles burn quite a bit more, but that’s another question.",
+      "unit": "alfajores",
+      "math": "Elevation gain: 6,960.8 − 4,300 = 2,660.8 m. Energy to lift 80 kg: 80 × 9.81 × 2,660.8 ≈ 2,088,196 J ≈ 499 kcal (1 kcal = 4,184 J). A 55 g alfajor has 206 kcal. 499 ÷ 206 ≈ 2.4 alfajores.",
+      "assumptions": "This is only the potential energy (mass × gravity × height) to raise 80 kg. The human body turns only part of what it eats into movement, and the rest is lost to heat, cold, and breathing: on the actual mountain you burn several times more.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Aconcagua",
+          "fact": "Aconcagua’s official height is 6,960.8 m (UNCuyo and IGN); the Plaza de Mulas base camp is at 4,300 m."
+        },
+        {
+          "title": "Open Food Facts · Havanna classic chocolate alfajores",
+          "fact": "One piece weighs 55 g and the product has 375 kcal per 100 g, about 206 kcal per alfajor."
+        }
+      ],
+      "reasoning": {
+        "heading": "First the physics, then the snack",
+        "steps": [
+          "Climbing a mountain is exhausting, so you’d think of dozens of alfajores. But the pure physics of lifting a body is surprisingly cheap.",
+          "Raising 80 kg about 2,700 m takes about 2 million joules, about 500 kcal: two or three alfajores.",
+          "With 2,660.8 m of elevation gain and 206 kcal alfajores, you get 2.4 alfajores. The rest of what you eat on the expedition goes to heat, cold, and breathing thin air."
+        ]
+      },
+      "calc": {
+        "intro": "The energy to lift 80 kg more than 2,600 meters, measured in alfajores.",
+        "rows": [
+          {
+            "label": "Mass to lift",
+            "value": "80 kg"
+          },
+          {
+            "label": "Gravity",
+            "value": "× 9.81 m/s²"
+          },
+          {
+            "label": "Elevation gain",
+            "value": "× 2,660.8 m"
+          },
+          {
+            "label": "Joules to kilocalories",
+            "value": "÷ 4,184"
+          },
+          {
+            "label": "One alfajor",
+            "value": "÷ 206 kcal"
+          }
+        ],
+        "result": "Alfajores"
+      },
+      "image": {
+        "alt": "Snow-covered Aconcagua under a blue sky, seen from a brown-earth valley in the Andes of Mendoza"
+      }
+    },
+    "jornada-2026-11-19-3": {
+      "revision": 1,
+      "tag": "Imperial tiles",
+      "title": "How many 30 × 30 cm tiles would it take to cover the marble terrace around the Taj Mahal?",
+      "detail": "The Taj Mahal mausoleum (India) stands on a square marble plinth 95.5 m on each side. Cover the open-air part of the plinth, not the building, with 30 × 30 cm tiles, with no gaps or cuts. Take off your shoes or cover them, as visitors to the mausoleum do.",
+      "unit": "tiles",
+      "math": "The plinth measures 95.5 × 95.5 = 9,120.25 m². The building takes up about 57.3 × 57.3 = 3,283.29 m². That leaves a terrace of 5,836.96 m². Each tile takes up 0.3 × 0.3 = 0.09 m². 5,836.96 ÷ 0.09 ≈ 64,855 tiles.",
+      "assumptions": "We treat the mausoleum as a square 57.3 m on each side, although its corners are chamfered; the corner minarets aren’t subtracted. The 30 × 30 cm tiles are a model.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Taj Mahal",
+          "fact": "The mausoleum stands on a square plinth 6 m high and 95.5 m on each side; the base of the building is about 57.3 m per side."
+        }
+      ],
+      "reasoning": {
+        "heading": "First the square, then the hole",
+        "steps": [
+          "The plinth is one big square plaza, a bit larger than a soccer field, and the building takes up roughly a third.",
+          "About 9,000 m² of plinth minus about 3,000 m² of building leaves 6,000 m². A 30 cm tile takes up 0.09 m²: about 11 per square meter, about 66,000.",
+          "With 95.5 m per side and a 57.3 m building, 5,836.96 m² are left: 64,855 tiles of 30 × 30 cm."
+        ]
+      },
+      "calc": {
+        "intro": "A big square minus the square of the building, in small tiles.",
+        "rows": [
+          {
+            "label": "Plinth of 95.5 × 95.5 m",
+            "value": "9,120.25 m²"
+          },
+          {
+            "label": "Building of 57.3 × 57.3 m",
+            "value": "− 3,283.29 m²"
+          },
+          {
+            "label": "One 30 × 30 cm tile",
+            "value": "÷ 0.09 m²"
+          }
+        ],
+        "result": "Tiles"
+      }
+    }
+  }
+}

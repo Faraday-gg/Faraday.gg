@@ -1,0 +1,155 @@
+{
+  "id": "2026-11-29",
+  "theme": "Covers, toothbrushes, and arches",
+  "questions": {
+    "jornada-2026-11-29-1": {
+      "revision": 1,
+      "tag": "Yesterday and forever",
+      "title": "If you listened to every recorded version of the Beatles’ “Yesterday” back to back, how many hours would it take?",
+      "detail": "“Yesterday” is the Beatles’ most covered song: everyone from Frank Sinatra to Marvin Gaye has recorded it. Put on your headphones and listen to one version after another, each as long as the original, with no breaks or ads.",
+      "unit": "hours",
+      "math": "The Beatles’ official website mentions more than 2,200 versions of “Yesterday”; we take 2,200. The original lasts 2:03, that is, 123 seconds. 2,200 × 123 = 270,600 seconds; divided by 3,600, about 75.2 hours.",
+      "assumptions": "Nobody has a definitive count: Guinness cited 1,600 versions in 1986, the Beatles’ website gives more than 2,200, and uDiscover Music estimates more than 3,000. With 3,000 you’d get 102.5 hours. We assume they’re all as long as the original; many are longer.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "The Beatles · Yesterday",
+          "fact": "The song lasts 2:03 and has more than 2,200 versions."
+        },
+        {
+          "title": "uDiscover Music · Is The Beatles’ ‘Yesterday’ The Best Song Ever Written?",
+          "fact": "There are estimated to be more than 3,000 versions of “Yesterday.”"
+        },
+        {
+          "title": "Wikipedia · Yesterday (song)",
+          "fact": "Guinness counted 1,600 versions in January 1986."
+        }
+      ],
+      "reasoning": {
+        "heading": "Versions times length",
+        "steps": [
+          "“Yesterday” lasts about two minutes and is one of the most covered songs in history: thousands of recordings.",
+          "2,000 versions of 2 minutes is 4,000 minutes: about 67 hours, almost three days straight.",
+          "With 2,200 versions of 2:03 you get 75.2 hours: a little over three full days of listening to “Yesterday” without sleep."
+        ]
+      },
+      "calc": {
+        "intro": "Every version at the length of the original, turned into hours.",
+        "rows": [
+          {
+            "label": "Recorded versions",
+            "value": "2,200"
+          },
+          {
+            "label": "Length of the song",
+            "value": "× 123 s"
+          },
+          {
+            "label": "Seconds per hour",
+            "value": "÷ 3,600"
+          }
+        ],
+        "result": "Hours of “Yesterday”"
+      }
+    },
+    "jornada-2026-11-29-2": {
+      "revision": 1,
+      "tag": "Toothbrushes for life",
+      "title": "If you change your toothbrush when dentists say you should, how many do you use in 80 years of life?",
+      "detail": "The American Dental Association recommends changing it every three or four months. Take the midpoint, three and a half months, and count toothbrushes from day one until you turn 80. The one for scrubbing the bathroom grout doesn’t count.",
+      "unit": "toothbrushes",
+      "math": "The ADA recommends changing your toothbrush every 3 or 4 months: we take 3.5. In 80 years there are 80 × 12 = 960 months. 960 ÷ 3.5 ≈ 274 toothbrushes.",
+      "assumptions": "An 80-year life and a toothbrush from birth are the game’s assumptions; in reality the first one arrives with the first teeth. Every 3 months would give 320 toothbrushes, and every 4, 240.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "American Dental Association · Toothbrushes",
+          "fact": "It recommends changing your toothbrush every three or four months, or sooner if the bristles are matted or splayed."
+        }
+      ],
+      "reasoning": {
+        "heading": "Months of life divided by months per toothbrush",
+        "steps": [
+          "If you change your toothbrush about three or four times a year, a long life adds up to hundreds.",
+          "80 years times about 3.5 toothbrushes a year gives about 280: quite a pile of plastic in the bathroom.",
+          "With 960 months and a toothbrush every 3.5 months, you get 274 toothbrushes. About 34 per decade: a whole drawer of retired toothbrushes."
+        ]
+      },
+      "calc": {
+        "intro": "The months in a lifetime divided by the months each toothbrush lasts.",
+        "rows": [
+          {
+            "label": "Years of life",
+            "value": "80 years"
+          },
+          {
+            "label": "Months per year",
+            "value": "× 12"
+          },
+          {
+            "label": "Months of life",
+            "value": "= 960 months"
+          },
+          {
+            "label": "Life of a toothbrush",
+            "value": "÷ 3.5 months"
+          }
+        ],
+        "result": "Toothbrushes"
+      }
+    },
+    "jornada-2026-11-29-3": {
+      "revision": 1,
+      "tag": "Tennis among the columns",
+      "title": "How many tennis courts would fit in the area of the Mosque-Cathedral of Córdoba, Spain?",
+      "detail": "Take the whole site, with its forest of about 850 columns and its courtyard, and cover it with regulation doubles courts right next to each other. No aisles or stands, and no bouncing the ball back off a column.",
+      "unit": "courts",
+      "math": "The site measures about 180 × 130 m: 23,400 m². A doubles tennis court measures 23.77 × 10.97 m: 260.76 m². 23,400 ÷ 260.76 ≈ 89.7 courts.",
+      "assumptions": "We count the monument’s outer rectangle, including the Patio de los Naranjos (its courtyard of orange trees), and only the playing area of each court, without the space left around it. In practice, quite a few fewer would fit.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Mosque–Cathedral of Córdoba",
+          "fact": "The complex covers about 180 × 130 m (590 × 425 feet) and preserves about 850 columns of jasper, onyx, marble, granite, and porphyry."
+        },
+        {
+          "title": "Wikipedia · Tennis court",
+          "fact": "A regulation court is 23.77 m long and 10.97 m wide for doubles."
+        }
+      ],
+      "reasoning": {
+        "heading": "Area divided by area",
+        "steps": [
+          "The Mosque-Cathedral is huge: a forest of columns where it’s easy to get lost, plus the Patio de los Naranjos. It must be around two hectares.",
+          "A doubles court is about 24 × 11 m, about 260 m². 23,000 m² divided by 260 gives a little under 90.",
+          "The exact calculation gives 89.7 courts: almost ninety doubles matches at once, though with a column in the middle of every court."
+        ]
+      },
+      "calc": {
+        "intro": "The area of the site divided by that of a doubles court.",
+        "rows": [
+          {
+            "label": "Length of the site",
+            "value": "180 m"
+          },
+          {
+            "label": "Width of the site",
+            "value": "× 130 m"
+          },
+          {
+            "label": "Total area",
+            "value": "= 23,400 m²"
+          },
+          {
+            "label": "Doubles court",
+            "value": "÷ 260.76 m²"
+          }
+        ],
+        "result": "Tennis courts"
+      },
+      "image": {
+        "alt": "Panoramic view of the interior of the Mosque-Cathedral of Córdoba, with rows of columns and arches of red and white voussoirs"
+      }
+    }
+  }
+}

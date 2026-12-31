@@ -1,0 +1,136 @@
+{
+  "id": "2026-10-28",
+  "theme": "Wimbledon, Salvator Mundi, and the Grand Canyon",
+  "questions": {
+    "archivo-2026-10-28-1": {
+      "revision": 2,
+      "tag": "Strawberries and cream",
+      "title": "How many kilos of strawberries are eaten at Wimbledon for each match in the main singles and doubles draws?",
+      "detail": "We split all the tournament’s strawberries among the matches in the four main draws: men’s and women’s singles and doubles. Mixed doubles, juniors, and qualifying go without dessert.",
+      "unit": "kg",
+      "math": "Wimbledon’s supplier delivers 50 metric tons of strawberries a year: 50,000 kg. The singles draws have 128 players (127 matches each) and the doubles draws have 64 pairs (63 matches): 127 × 2 + 63 × 2 = 380 matches. 50,000 ÷ 380 ≈ 131.6 kg.",
+      "assumptions": "Supplier’s figure from July 2025; we assume they all get eaten. It fits the 2.5 million strawberries the tournament expected in 2026, if each one weighs about 20 g. If we also counted mixed doubles, juniors, wheelchair events, and qualifying, there would be many more matches and fewer kilos for each.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Farmers Guardian · Wimbledon strawberry supplier serves up 30 years of iconic tennis treat",
+          "fact": "Hugh Lowe Farms delivers 50 metric tons of strawberries to Wimbledon every year (July 11, 2025)."
+        },
+        {
+          "title": "Reuters, via Malay Mail · Wimbledon catering spectacle",
+          "fact": "The tournament expected the crowds to eat 2.5 million strawberries over the two weeks of 2026."
+        },
+        {
+          "title": "Wikipedia · 2026 Wimbledon Championships",
+          "fact": "The main draws have 128 players in singles and 64 pairs in doubles."
+        }
+      ],
+      "reasoning": {
+        "heading": "Total strawberries divided by matches",
+        "steps": [
+          "Strawberries and cream are Wimbledon. A bowl per match, or a truckload?",
+          "A 128-player draw takes 127 matches; four main draws come to about 380. If people eat some 40 or 50 metric tons of strawberries, that’s over a hundred kilos per match.",
+          "With 50,000 kg and 380 matches you get 131.6 kg: quite a bit more than a tennis player weighs, racket bag included."
+        ]
+      },
+      "calc": {
+        "intro": "We split the tournament’s strawberries among the matches in the four draws.",
+        "rows": [
+          {
+            "label": "Strawberries delivered each year",
+            "value": "50,000 kg"
+          },
+          {
+            "label": "Matches: 127 × 2 in singles and 63 × 2 in doubles",
+            "value": "÷ 380"
+          }
+        ],
+        "result": "Kilos per match"
+      }
+    },
+    "archivo-2026-10-28-2": {
+      "revision": 2,
+      "tag": "Museum-grade pizza",
+      "title": "For the price of the Salvator Mundi, how many years could you eat a pizza a day?",
+      "detail": "The most expensive painting ever auctioned, swapped for large cheese pizzas, one a day. Use the average price of a large cheese pizza in the United States. Leonardo was from Vinci, not Naples, but he’d surely understand.",
+      "unit": "years",
+      "math": "The Salvator Mundi sold in 2017 for $450,312,500, fees included. A large cheese pizza cost an average of $18.02 in the US in 2025. 450,312,500 ÷ 18.02 ≈ 25 million pizzas. ÷ 365.25 ≈ 68,418 years.",
+      "assumptions": "Average price of a large cheese pizza in the US according to Clever Real Estate’s March 2025 study, with no future inflation or tips. One pizza a day, every day.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Salvator Mundi (Leonardo)",
+          "fact": "Sold at Christie’s in 2017 for 400 million dollars plus 50,312,500 in fees: about 450.3 million."
+        },
+        {
+          "title": "Clever Real Estate · 2025 Data: Best Pizza Cities in the U.S.",
+          "fact": "The average price of a large cheese pizza in the US is $18.02. In New York, the most expensive city, it’s $26."
+        }
+      ],
+      "reasoning": {
+        "heading": "Price of the painting divided by pizzas per year",
+        "steps": [
+          "The painting cost about 450 million dollars. A large pizza runs around $20.",
+          "450 million divided by 20 is 22.5 million pizzas. At 365 a year, that’s about 60,000 years: since before humans reached Europe.",
+          "At $18.02 a pizza, you get 68,418 years. With New York pizzas, the priciest in the country at $26, it would be about 47,400."
+        ]
+      },
+      "calc": {
+        "intro": "From the price of the painting to pizzas, and from pizzas to years.",
+        "rows": [
+          {
+            "label": "Price of the Salvator Mundi",
+            "value": "$450,312,500"
+          },
+          {
+            "label": "Price of a large cheese pizza",
+            "value": "÷ $18.02"
+          },
+          {
+            "label": "Days in a year",
+            "value": "÷ 365.25"
+          }
+        ],
+        "result": "Years of daily pizza"
+      }
+    },
+    "archivo-2026-10-28-3": {
+      "revision": 1,
+      "tag": "An epic descent",
+      "title": "Descending 300 vertical meters an hour, how many hours would it take you to reach the bottom of the Grand Canyon?",
+      "detail": "A steady drop of 300 m per hour from the rim to the river, using the canyon’s average depth. No time off for scenic photos.",
+      "unit": "hours",
+      "math": "The Grand Canyon’s average depth is 1 mile, or 1.6 km (National Park Service). 1,600 ÷ 300 ≈ 5.3 hours.",
+      "assumptions": "Average depth and a steady pace. From the North Rim, about 300 m higher than the South Rim, the drop is bigger, and the trails zigzag.",
+      "confidence": "Documented figure + division",
+      "sources": [
+        {
+          "title": "National Park Service · Grand Canyon park statistics",
+          "fact": "Average depth: 1 mile (1.6 km). The South Rim sits at about 2,100 m above sea level and the North Rim at about 2,400."
+        }
+      ],
+      "reasoning": {
+        "heading": "Total drop divided by drop per hour",
+        "steps": [
+          "The Grand Canyon looks bottomless. Half a day down, or a week?",
+          "If it’s around a kilometer and a half deep, at 300 m per hour that’s 5 hours.",
+          "With 1.6 km you get 5.3 hours. And then you have to climb back up, which is a good deal worse."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the depth by how far you descend each hour.",
+        "rows": [
+          {
+            "label": "Average depth",
+            "value": "1,600 m"
+          },
+          {
+            "label": "Meters you descend per hour",
+            "value": "÷ 300 m"
+          }
+        ],
+        "result": "Hours of descent"
+      }
+    }
+  }
+}

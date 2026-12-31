@@ -1,0 +1,125 @@
+{
+  "id": "2026-10-29",
+  "theme": "The Macarena, the Vespa, and RAMAC",
+  "questions": {
+    "archivo-2026-10-29-1": {
+      "revision": 2,
+      "tag": "Transatlantic dance",
+      "title": "How many times could you dance the Macarena on a flight from Madrid to Buenos Aires?",
+      "detail": "A direct overnight flight, headphones on, and the Bayside Boys version on repeat. Dance from takeoff to landing, with no break for dinner. The passenger next to you has not been consulted.",
+      "unit": "times",
+      "math": "An Iberia flight leaves Madrid at 11:59 PM and lands at Ezeiza at 8:40 AM local time; with a 4-hour difference in winter, that’s 12 h 41 min (761 min). The Bayside Boys’ Macarena lasts 4:12 (4.2 min). 761 ÷ 4.2 ≈ 181 times.",
+      "assumptions": "Duration worked out from Iberia’s December 2026 schedule and the winter time difference (Madrid UTC+1, Buenos Aires UTC−3). Actual flight time varies with the wind. The Bayside Boys remix runs 4:12; the original 1993 version runs 4:09.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "FlightStats · Iberia IB 103 Flight Tracker",
+          "fact": "Flight IB 103 on December 27, 2026, leaves Madrid at 11:59 PM and arrives in Buenos Aires-Ezeiza at 8:40 AM the next day."
+        },
+        {
+          "title": "Wikipedia · Macarena (song)",
+          "fact": "The original 1993 version runs 4:09 and the Bayside Boys Remix, 4:12."
+        }
+      ],
+      "reasoning": {
+        "heading": "Minutes of flight divided by minutes of song",
+        "steps": [
+          "Crossing the Atlantic to Buenos Aires takes about 12 or 13 hours. The Macarena lasts about 4 minutes.",
+          "12 hours is 720 minutes; divided by 4 minutes, that’s about 180 Macarenas. We’re in the hundreds.",
+          "With a 12 h 41 min flight and 4:12 per song, you get about 181 times. With a headwind, maybe a few more."
+        ]
+      },
+      "calc": {
+        "intro": "Minutes of flight divided by the length of the song.",
+        "rows": [
+          {
+            "label": "Flight of 12 h 41 min",
+            "value": "761 min"
+          },
+          {
+            "label": "Song of 4:12",
+            "value": "÷ 4.2 min"
+          }
+        ],
+        "result": "Macarenas"
+      }
+    },
+    "archivo-2026-10-29-2": {
+      "revision": 1,
+      "tag": "Scooter vs. tower",
+      "title": "How many Vespas would weigh as much as the Eiffel Tower?",
+      "detail": "Picture a giant scale: on one side, the Eiffel Tower’s iron structure; on the other, Vespa Primavera 125s ready to ride. Count only the tower’s iron, not the elevators or shops. Parking them all in Paris is another problem.",
+      "unit": "Vespas",
+      "math": "The Eiffel Tower’s iron weighs 7,300 metric tons. A Vespa Primavera 125 has a curb weight of 132 kg (0.132 t). 7,300 ÷ 0.132 ≈ 55,303 Vespas.",
+      "assumptions": "Only the wrought-iron structure; with elevators, shops, and antennas the tower weighs about 10,100 metric tons, and you’d need about 76,500 Vespas. Vespa Primavera 125 from 2025-2026, at 132 kg.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Eiffel Tower",
+          "fact": "The tower’s wrought iron weighs 7,300 metric tons; with elevators, shops, and antennas, about 10,100."
+        },
+        {
+          "title": "1000PS · Vespa Primavera 125 (RED)",
+          "fact": "Curb weight of 132 kg for the 2025 and 2026 models."
+        }
+      ],
+      "reasoning": {
+        "heading": "Metric tons of iron divided by scooter weight",
+        "steps": [
+          "The Eiffel Tower is iron but full of gaps: about 7,000 metric tons. A Vespa weighs a little over 100 kg.",
+          "7,000 metric tons divided by 0.1 t is 70,000 Vespas. We’re in the tens of thousands.",
+          "With 7,300 t and 132 kg per Vespa you get about 55,303. Weigh the whole tower, elevators and shops included, and you’d need about 76,500."
+        ]
+      }
+    },
+    "archivo-2026-10-29-3": {
+      "revision": 1,
+      "tag": "A hard drive the size of a closet",
+      "title": "How many IBM RAMAC 350 hard drives would you need to store 1 terabyte?",
+      "detail": "The first commercial hard drive (1956) weighed almost 800 kilos and held 3.75 MB. Today a terabyte fits in your pocket. Use 1 TB = 10¹² bytes and no magic compression.",
+      "unit": "drives",
+      "math": "The IBM 350 stores 5 million 6-bit characters, equivalent to 3.75 MB. 1,000,000 MB ÷ 3.75 MB ≈ 266,667 RAMAC cabinets.",
+      "assumptions": "We use the 3.75 MB equivalence and decimal units (1 MB = 10⁶ bytes). We count only the disk cabinets, not the IBM 305 computers you’d need to run them. The 785 kg is for the cabinet alone, without the air compressor, which was separate.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · IBM 350",
+          "fact": "The 350 stores 5 million 6-bit characters (3.75 MB)."
+        },
+        {
+          "title": "ASME · IBM 350 RAMAC Disk File",
+          "fact": "The IBM 350 had fifty disks stacked on a rotating shaft and stored 5 million characters."
+        },
+        {
+          "title": "StorageNewsletter · Myths About IBM RAMAC, First HDD",
+          "fact": "The IBM 350 weighed 1,730 pounds (785 kg); the separate air compressor weighed 441 pounds (200 kg)."
+        }
+      ],
+      "reasoning": {
+        "heading": "Turn everything into megabytes",
+        "steps": [
+          "A terabyte is a million megabytes. If the RAMAC holds just a few megs, you’ll need hundreds of thousands of cabinets.",
+          "At 4 MB per drive, a million divided by 4 is 250,000. That’s the order of magnitude.",
+          "With the exact 3.75 MB you get 266,667 RAMACs. At about 785 kg each, your terabyte would weigh some 209,000 metric tons, while your phone laughs from your pocket."
+        ]
+      },
+      "calc": {
+        "intro": "We divide a terabyte by what fits in each cabinet.",
+        "rows": [
+          {
+            "label": "Megabytes in 1 terabyte",
+            "value": "1,000,000 MB"
+          },
+          {
+            "label": "Capacity of each IBM 350",
+            "value": "÷ 3.75 MB"
+          }
+        ],
+        "result": "RAMAC drives"
+      },
+      "image": {
+        "alt": "Disk mechanism of the IBM 350 RAMAC, a stack of large metal platters inside a cabinet"
+      }
+    }
+  }
+}

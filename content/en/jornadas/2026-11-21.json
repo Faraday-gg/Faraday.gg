@@ -1,0 +1,151 @@
+{
+  "id": "2026-11-21",
+  "theme": "A cheetah, a pyramid, and Monopoly",
+  "questions": {
+    "jornada-2026-11-21-1": {
+      "revision": 1,
+      "tag": "An unfair race",
+      "title": "If a cheetah and Usain Bolt race over 100 meters, how many meters will Bolt have left when the cheetah crosses the line?",
+      "detail": "The cheetah runs at top speed the whole way and Bolt at the average speed of his world record. Nobody gets distracted by a gazelle.",
+      "unit": "meters",
+      "math": "At 104 km/h (28.9 m/s), the cheetah covers 100 m in 3.46 s. Bolt ran the 100 m in 9.58 s: 10.44 m/s on average. In 3.46 s he covers 36.1 m, so he has 100 − 36.1 ≈ 63.9 m left.",
+      "assumptions": "The cheetah starts at top speed, with no acceleration; Bolt runs at the average speed of his record. With both starting from a standstill the lead would be smaller: Sarah, a female cheetah, took 5.95 s in 2012 and, at that point in his record, Bolt had about 44 meters left.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Cheetah",
+          "fact": "The highest reliably measured running speed for a cheetah is 104 km/h."
+        },
+        {
+          "title": "Track & Field News · Bolt Berlin WRs",
+          "fact": "In his 9.58 s record, Bolt passed 50 m in 5.47 s and 60 m in 6.29 s, according to laser-measured splits."
+        },
+        {
+          "title": "Guinness World Records · Fastest 100 m by a land mammal",
+          "fact": "Sarah, a female cheetah, ran 100 m from a standstill in 5.95 s on June 20, 2012."
+        }
+      ],
+      "reasoning": {
+        "heading": "Two speeds and a stopwatch",
+        "steps": [
+          "A cheetah does about 100 km/h, almost three times faster than the fastest human, who averages close to 40 km/h.",
+          "If the cheetah is about three times faster, Bolt is a third of the way when it finishes: about 35 m covered and about 65 to go.",
+          "At 104 km/h the cheetah takes 3.46 s; in that time Bolt, at 10.44 m/s, covers 36.1 m. He has 63.9 m left: more than half the track."
+        ]
+      },
+      "calc": {
+        "intro": "The cheetah sets the time; Bolt runs for that long.",
+        "rows": [
+          {
+            "label": "Cheetah’s time (104 km/h)",
+            "value": "3.46 s"
+          },
+          {
+            "label": "Bolt’s average speed",
+            "value": "× 10.44 m/s"
+          },
+          {
+            "label": "Bolt’s meters",
+            "value": "= 36.1 m"
+          },
+          {
+            "label": "100 m track",
+            "value": "− from 100 m"
+          }
+        ],
+        "result": "Meters Bolt has left"
+      }
+    },
+    "jornada-2026-11-21-2": {
+      "revision": 1,
+      "tag": "A pyramid to swim in",
+      "title": "How many Olympic pools could you fill with the earth and stone of the Pyramid of the Sun at Teotihuacan?",
+      "detail": "Take the whole pyramid apart (in your imagination; INAH, Mexico’s heritage institute, wouldn’t allow it) and pour its volume into Olympic pools 2 m deep. Don’t leave any room for a pool float.",
+      "unit": "pools",
+      "math": "The pyramid has a volume of a little over 1,175,000 m³. An Olympic pool of 50 × 25 × 2 m holds 2,500 m³. 1,175,000 ÷ 2,500 = 470 pools.",
+      "assumptions": "We use the solid volume given by INAH, “slightly over” 1,175,000 m³, and a depth of 2 m, the usual one in these comparisons. The Olympic Games and World Championships now require at least 2.5 m; at that depth it would be 376 pools.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "INAH · Revista Arqueología 61 (2020): The “archaeological tunnels” in the Pyramid of the Sun",
+          "fact": "The pyramid today is 66 m tall by 224 m at the base and has a solid volume slightly over 1,175,000 cubic meters."
+        },
+        {
+          "title": "Wikipedia · Olympic-size swimming pool",
+          "fact": "An Olympic pool measures 50 × 25 m. With a nominal depth of 2 m, it holds 2,500 m³."
+        },
+        {
+          "title": "World Aquatics · Event Certification, Swimming",
+          "fact": "At the Olympic Games and World Championships, the 50 m pool must be at least 2.5 m deep."
+        }
+      ],
+      "reasoning": {
+        "heading": "A pyramid is a third of a box",
+        "steps": [
+          "The base is more than 200 m on each side and the height is around 65 m. A pyramid takes up a third of the box around it: 220 × 220 × 65 ÷ 3 ≈ 1 million m³.",
+          "An Olympic pool is 50 × 25 × 2 = 2,500 m³. A million divided by 2,500 gives about 400 pools.",
+          "With the volume given by INAH, 1,175,000 m³, you get 470 Olympic pools full of earth and stone."
+        ]
+      },
+      "calc": {
+        "intro": "The pyramid’s entire volume, split into Olympic pools.",
+        "rows": [
+          {
+            "label": "Volume of the pyramid",
+            "value": "1,175,000 m³"
+          },
+          {
+            "label": "Pool of 50 × 25 × 2 m",
+            "value": "÷ 2,500 m³"
+          }
+        ],
+        "result": "Olympic pools"
+      },
+      "image": {
+        "alt": "The Pyramid of the Sun at Teotihuacan from a distance, with a line of tiny people climbing its stairway to the top"
+      }
+    },
+    "jornada-2026-11-21-3": {
+      "revision": 1,
+      "tag": "Toy bank",
+      "title": "How many Monopoly sets would it take to gather, in play money, all the dollars the Federal Reserve ordered printed for 2026?",
+      "detail": "Each box comes with the full bank of the current US edition. Count the value, not the bills. And no, you can’t pay the rent on Park Place with real money.",
+      "unit": "sets",
+      "math": "The Federal Reserve’s banknote order for 2026 goes up to 139.56 billion dollars. A Monopoly set comes with $20,580 in play money. 139,560,000,000 ÷ 20,580 ≈ 6.78 million sets.",
+      "assumptions": "We take the top of the 2026 order (it ranges from 108.947 to 139.56 billion dollars). The set is the standard US edition since 2008, with 30 bills of each denomination.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Federal Reserve · 2026 Federal Reserve Note Print Order",
+          "fact": "The 2026 order is for 3.776 to 5.12 billion notes, worth 108.947 to 139.56 billion dollars."
+        },
+        {
+          "title": "Wikipedia · Monopoly (game)",
+          "fact": "US editions since September 2008 come with 30 bills of each denomination: $20,580 in total."
+        }
+      ],
+      "reasoning": {
+        "heading": "Fake money versus real money",
+        "steps": [
+          "A Monopoly set comes with about $20,000 in play money. Every year the Federal Reserve orders more than a hundred billion dollars in new bills.",
+          "100 billion ÷ 20,000 = 5 million sets. The order of magnitude is millions.",
+          "With the top of the 2026 order, 139.56 billion, and $20,580 per set, you get about 6.78 million Monopoly sets."
+        ]
+      },
+      "calc": {
+        "intro": "The real dollars printed in a year, in boxes of play money.",
+        "rows": [
+          {
+            "label": "Banknote order for 2026",
+            "value": "$139,560,000,000"
+          },
+          {
+            "label": "Money in one set",
+            "value": "÷ $20,580"
+          }
+        ],
+        "result": "Monopoly sets"
+      }
+    }
+  }
+}

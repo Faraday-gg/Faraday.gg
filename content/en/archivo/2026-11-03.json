@@ -1,0 +1,140 @@
+{
+  "id": "2026-11-03",
+  "theme": "Moai, a Zeppelin, and Parmesan",
+  "questions": {
+    "archivo-2026-11-03-1": {
+      "revision": 2,
+      "tag": "Stone giants",
+      "title": "How many Easter Island moai would weigh as much as the Statue of Liberty with its concrete base?",
+      "detail": "On one side of a giant scale, New York’s statue (copper and framework) with its enormous concrete foundation. On the other, moai of average weight, 9.86 metric tons each. Mind your fingers.",
+      "unit": "moai",
+      "math": "The National Park Service gives 176,000 pounds of copper, 440,000 of framework, and 54 million pounds of concrete foundation: 54,616,000 pounds ≈ 24,773 metric tons. 24,773 ÷ 9.86 ≈ 2,513 moai.",
+      "assumptions": "Average moai of 9.86 t, the revised weight from the team that measured 887 statues; with soaked stone it can weigh up to 10% more. We count the statue and the concrete foundation using National Park Service (NPS) figures, without the stone pedestal.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "National Park Service · Statue Statistics",
+          "fact": "Weight of the copper: 176,000 pounds; weight of the framework: 440,000 pounds; weight of the concrete foundation: 54,000,000 pounds."
+        },
+        {
+          "title": "Easter Island Statue Project · Megaliths and Mariners",
+          "fact": "The revised weight of the average statue is 9.86 metric tons. The earlier estimate of 12.5 was wrong. The team measured 887 statues."
+        },
+        {
+          "title": "Wikipedia · Moai",
+          "fact": "More than 900 moai are known."
+        }
+      ],
+      "reasoning": {
+        "heading": "Almost all the weight is under her feet",
+        "steps": [
+          "The copper statue is hollow and weighs a few hundred metric tons, but its concrete base is a mountain: tens of thousands of metric tons.",
+          "If the whole thing is around 25,000 metric tons and a moai weighs about 10, you get about 2,500 moai.",
+          "With the NPS figures (24,773 t) and 9.86 t per moai you get 2,513: more than twice as many moai as are known on the entire island. The statue alone, without the base, equals barely 28."
+        ]
+      },
+      "calc": {
+        "intro": "We add up the weights of the statue and split them into moai.",
+        "rows": [
+          {
+            "label": "Concrete foundation",
+            "value": "54,000,000 pounds"
+          },
+          {
+            "label": "Framework",
+            "value": "+ 440,000 pounds"
+          },
+          {
+            "label": "Copper",
+            "value": "+ 176,000 pounds"
+          },
+          {
+            "label": "From pounds to metric tons",
+            "value": "× 0.00045359237"
+          },
+          {
+            "label": "An average moai",
+            "value": "÷ 9.86 t"
+          }
+        ],
+        "result": "Moai"
+      },
+      "image": {
+        "alt": "A moai in the foreground and, behind it, the row of fifteen moai of Ahu Tongariki on their stone platform, on Easter Island"
+      }
+    },
+    "archivo-2026-11-03-2": {
+      "revision": 1,
+      "tag": "Around the world by airship",
+      "title": "At what average speed did the Graf Zeppelin circle the world in 1929?",
+      "detail": "Count the entire 1929 trip, start to finish, including the stops to refuel, dine, and wave to the crowds. We want the overall average, not the cruising speed.",
+      "unit": "km/h",
+      "math": "The round-the-world trip covered 33,234 km in 21 days, 5 hours, and 31 minutes, stops included. 21 × 24 + 5 + 31/60 ≈ 509.5 h. 33,234 ÷ 509.5 ≈ 65.2 km/h.",
+      "assumptions": "Average over total time, with stops. The distance depends on the source: 32,790 km at the Zeppelin Museum, 33,234 km on Wikipedia, and almost 35,000 km at the German Historical Museum. If you count only flying time, with the Zeppelin Museum’s 32,790 km and 288 hours and 11 minutes, the average rises to about 114 km/h.",
+      "confidence": "Historical figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · LZ 127 Graf Zeppelin",
+          "fact": "The complete circumnavigation, with stops, took 21 days, 5 hours, and 31 minutes and covered 33,234 km."
+        },
+        {
+          "title": "Zeppelin Museum Friedrichshafen · Menu: LZ 127 “Graf Zeppelin” round-the-world flight",
+          "fact": "The 1929 round-the-world trip took 32,790 km and 288 hours and 11 minutes of flight."
+        },
+        {
+          "title": "Deutsches Historisches Museum · Zeppeline",
+          "fact": "The trip was almost 35,000 km in 21 days, 5 hours, and 31 minutes."
+        }
+      ],
+      "reasoning": {
+        "heading": "Total distance divided by total hours",
+        "steps": [
+          "A trip around the world at northern latitudes is around 30,000-35,000 km. Three weeks is about 500 hours.",
+          "30,000 divided by 500 is 60 km/h; 35,000 divided by 500, 70. The average should be around there, like a car on a back road.",
+          "With 33,234 km and 509.5 hours you get 65.2 km/h. In the air it went much faster, but every stop was a massive party, and the clock kept running."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the distance by all the hours of the trip, stops included.",
+        "rows": [
+          {
+            "label": "Distance covered",
+            "value": "33,234 km"
+          },
+          {
+            "label": "21 days, 5 hours, and 31 minutes",
+            "value": "÷ 509.52 h"
+          }
+        ],
+        "result": "65.2 km/h"
+      },
+      "image": {
+        "alt": "The airship Graf Zeppelin flying over the bay of Rio de Janeiro"
+      }
+    },
+    "archivo-2026-11-03-3": {
+      "revision": 1,
+      "tag": "Milk on a grand scale",
+      "title": "How many glasses of milk does it take to make one wheel of Parmigiano Reggiano?",
+      "detail": "A whole wheel of the real Parmesan, the kind stored in cathedrals of shelving. Use 250 ml glasses, and don’t drink any along the way.",
+      "unit": "glasses",
+      "math": "The Consorzio del Parmigiano Reggiano, the cheese’s official consortium, gives about 520 liters of milk per wheel. 520 ÷ 0.25 = 2,080 glasses.",
+      "assumptions": "We use the Consorzio’s average figure; each wheel varies a little depending on the milk and its final weight. Glasses of exactly 250 ml.",
+      "confidence": "Official figure + calculation",
+      "sources": [
+        {
+          "title": "Consorzio del Parmigiano Reggiano · 2025 guidelines (PDF)",
+          "fact": "More than 4,000,000 wheels a year; about 520 liters of milk to produce one wheel."
+        }
+      ],
+      "reasoning": {
+        "heading": "From liters to glasses",
+        "steps": [
+          "A wheel of Parmesan weighs about 40 kg, and cheese concentrates milk a lot: it probably takes about ten liters per kilo, some 400-500 liters.",
+          "Each liter fills four glasses, so 500 liters is about 2,000 glasses.",
+          "With the Consorzio’s 520 liters you get 2,080 glasses. In other words, almost six years of a daily glass of milk goes into a single wheel."
+        ]
+      }
+    }
+  }
+}

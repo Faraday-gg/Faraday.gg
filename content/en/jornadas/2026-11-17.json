@@ -1,0 +1,142 @@
+{
+  "id": "2026-11-17",
+  "theme": "A hummingbird, a trunk, and a wall",
+  "questions": {
+    "jornada-2026-11-17-1": {
+      "revision": 1,
+      "tag": "An XXL hummingbird",
+      "title": "How many real hummingbirds, lined up beak to tail, would match the length of the Nazca hummingbird?",
+      "detail": "Measure the drawing from beak to tail and line up imaginary 10 cm hummingbirds, one after another. Getting them to stay still is another problem.",
+      "unit": "hummingbirds",
+      "math": "The Peruvian news agency Andina gives the geoglyph a length of 93 m. We use 10 cm birds, that is, 0.10 m. 93 ÷ 0.10 = 930.",
+      "assumptions": "The 10 cm size is set by the game: it isn’t an average of all species. We compare beak to tail, not the length of the continuous line.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Agencia Peruana de Noticias Andina · Nazca Lines gallery",
+          "fact": "The caption on the aerial view of the hummingbird gives the geoglyph a length of 93 meters."
+        }
+      ],
+      "reasoning": {
+        "heading": "Count ten hummingbirds for every meter",
+        "steps": [
+          "Andina’s aerial photo shows the whole figure, and its caption gives a length of 93 m. That figure describes its size, not how far you’d walk tracing the outline.",
+          "Each bird in the game is 10 cm long. Ten fit in 1 m with no gaps, so 93 m holds 93 groups of ten.",
+          "If they were 12 cm instead of 10 cm, 775 would fit. Make each bird longer and you need fewer to reach the drawing’s tail."
+        ]
+      },
+      "calc": {
+        "intro": "We compare the geoglyph’s length from beak to tail with that of a 10 cm bird.",
+        "rows": [
+          {
+            "label": "Length of the geoglyph",
+            "value": "93 m"
+          },
+          {
+            "label": "Length of each hummingbird",
+            "value": "÷ 0.10 m"
+          }
+        ],
+        "result": "Hummingbirds"
+      },
+      "image": {
+        "alt": "The Nazca Lines hummingbird seen from the air: the outline of the bird, with its long beak and open wings, traced on the desert"
+      }
+    },
+    "jornada-2026-11-17-2": {
+      "revision": 1,
+      "tag": "An elephant’s snack",
+      "title": "How many apples weigh as much as what an African elephant eats on a very hungry day?",
+      "detail": "Compare the high end of a range for elephants’ daily food intake with medium apples of 182 g, the reference serving.",
+      "unit": "apples",
+      "math": "The zoo gives a range of 75 to 150 kg a day. We take 150 kg = 150,000 g and divide it by the 182 g the USDA assigns to a medium apple: about 824 servings.",
+      "assumptions": "150 kg is the high end of the cited range, not a biological maximum. We compare masses; the real diet includes grasses, leaves, and bark.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "San Diego Zoo Wildlife Alliance · Elephant",
+          "fact": "The zoo gives an approximate intake of 75 to 150 kg of vegetation a day."
+        },
+        {
+          "title": "USDA · Consumer-Level Food Loss Estimates",
+          "fact": "When converting counts of medium apples 3 inches in diameter, the USDA assumes 182 g per apple."
+        }
+      ],
+      "reasoning": {
+        "heading": "Appetite sets the range",
+        "steps": [
+          "The zoo describes a range for elephants, not a fixed ration. We pick the high end, 150 kg, because the question asks for a very hungry day.",
+          "With 200 g apples you’d need five per kilo, or 750 in total. The USDA’s 182 g serving weighs a little less, which is why the result goes up to about 824.",
+          "If the elephant ate 75 kg, half the mass, you’d also get half the servings: about 412. Appetite matters far more than rounding."
+        ]
+      },
+      "calc": {
+        "intro": "We use the high end of the zoo’s range and express it in apple servings.",
+        "rows": [
+          {
+            "label": "Daily ration at the high end",
+            "value": "150 kg"
+          },
+          {
+            "label": "Grams in a kilo",
+            "value": "× 1,000 g/kg"
+          },
+          {
+            "label": "Serving of one medium apple",
+            "value": "÷ 182 g"
+          }
+        ],
+        "result": "Apples"
+      }
+    },
+    "jornada-2026-11-17-3": {
+      "revision": 2,
+      "tag": "Hugging the city walls",
+      "title": "How many people holding hands would it take to hug the walls of Cartagena, Colombia?",
+      "detail": "Stone walls protect Cartagena’s historic center. Line people up, hand in hand with arms outstretched, along all the wall still standing. Each person spans 1.70 m. Under the Caribbean sun, so bring a hat.",
+      "unit": "people",
+      "math": "The walls of the center add up to about 4,500 m. With arms outstretched, an adult spans roughly their own height: we take 1.70 m per person. 4,500 ÷ 1.70 ≈ 2,647 people.",
+      "assumptions": "We count the 4,500 m of wall in the Centro, San Diego, Getsemaní, and Espinal districts given by a study published in 2023. Some tourism websites mention 11 km without explaining how they measure it. 1.70 m between hands is an assumption. We ignore gaps, tight curves, and areas with no access.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "City, Territory and Architecture · Historical-architectural analysis of Cartagena de Indias heritage",
+          "fact": "The study counts 4,500 linear meters of walls in the Centro, San Diego, Getsemaní, and Espinal districts."
+        },
+        {
+          "title": "Frommer's · Las Murallas",
+          "fact": "The guide gives the walls a similar length: 4 km."
+        },
+        {
+          "title": "Colombia Travel · The walls of Cartagena",
+          "fact": "The tourism board says 11 km of the walled ring survive."
+        }
+      ],
+      "reasoning": {
+        "heading": "One kilometer already takes hundreds of arms",
+        "steps": [
+          "You can cross the historic center on foot in no time: going around it is just a few kilometers. Let’s say 4 km of wall.",
+          "With arms outstretched to 1.70 m from tip to tip, about 588 people cover 1,000 m. Multiply by four and you get about 2,350 people.",
+          "With the 4,500 m counted by a study of the wall, you get 2,647 people. If each one spanned 1.50 m, you’d need 3,000: 20 cm of arm makes a difference when you repeat it thousands of times."
+        ]
+      },
+      "calc": {
+        "intro": "We split the meters of wall by the distance each person covers.",
+        "rows": [
+          {
+            "label": "Walls of the historic center",
+            "value": "4,500 m"
+          },
+          {
+            "label": "Chosen arm span",
+            "value": "÷ 1.70 m"
+          }
+        ],
+        "result": "People"
+      },
+      "image": {
+        "alt": "A stretch of Cartagena’s stone wall by the Caribbean Sea, with a sentry box at the corner and a person walking alongside"
+      }
+    }
+  }
+}

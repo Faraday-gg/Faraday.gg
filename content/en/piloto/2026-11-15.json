@@ -1,0 +1,152 @@
+{
+  "id": "2026-11-15",
+  "theme": "Oceans, Bad Bunny, and espressos",
+  "questions": {
+    "piloto-v2-20": {
+      "revision": 2,
+      "tag": "The tap nobody turned off",
+      "title": "How many years would it take one tap to fill all of Earth’s oceans?",
+      "detail": "A tap running at 10 liters per minute, nonstop and with no evaporation. If you need to run an errand, you’ve got time. 365-day years.",
+      "unit": "years",
+      "math": "NOAA estimates about 1.335 billion km³ of ocean water. Each km³ equals a trillion liters. At 10 L/min, it would take about 254 trillion years.",
+      "assumptions": "Fixed-volume model. The 10 L/min flow is a condition of the challenge; it doesn’t describe how the oceans formed.",
+      "confidence": "Scientific estimate + model",
+      "sources": [
+        {
+          "title": "NOAA · How much water is in the ocean?",
+          "fact": "It estimates that the oceans hold 1,335,000,000 km³ of water."
+        }
+      ],
+      "reasoning": {
+        "heading": "Estimate an ocean from its area and depth",
+        "steps": [
+          "The sea’s surface is measured in hundreds of millions of km² and its average depth in a few kilometers. Multiply the two scales and you get around a billion km³.",
+          "Each km³ holds a trillion liters. A tap at 10 L/min supplies about five million liters a year. The quotient already points to hundreds of trillions of years.",
+          "NOAA estimates 1.335 billion km³ of ocean water. Converted to liters and divided by the yearly flow, that gives about 253.995 trillion years. This only compares volumes; it doesn’t explain where the oceans came from."
+        ]
+      },
+      "calc": {
+        "intro": "The oceans hold more than a billion km³; a tap pours 10 liters per minute.",
+        "rows": [
+          {
+            "label": "Water in the oceans",
+            "value": "1,335,000,000 km³"
+          },
+          {
+            "label": "Liters in a km³",
+            "value": "× 1,000,000,000,000"
+          },
+          {
+            "label": "Liters per minute from the tap",
+            "value": "÷ 10"
+          },
+          {
+            "label": "Minutes in a year",
+            "value": "÷ 525,600"
+          }
+        ],
+        "result": "Years"
+      }
+    },
+    "piloto-v3-2026-11-15-2": {
+      "revision": 1,
+      "tag": "Golden minute",
+      "title": "How many dollars did Bad Bunny gross for every minute on stage on his World’s Hottest Tour?",
+      "detail": "Split the box office of the entire 2022 tour among its 43 shows, and each show into two and a half hours. There’s no surcharge for the perreo minutes.",
+      "unit": "dollars/min",
+      "math": "The tour grossed more than 314 million dollars over 43 shows: about 7.3 million a night. Each show lasted about two and a half hours, 150 minutes. 314,000,000 ÷ 43 ÷ 150 ≈ 48,682 dollars per minute.",
+      "assumptions": "We use Billboard’s 2022 figure and the length of one particular show (Phoenix); others may have been somewhat longer or shorter. Box office only, no merch or sponsorships.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · World's Hottest Tour",
+          "fact": "According to Billboard, it was the third-highest-grossing tour of 2022, with more than 314 million dollars from 43 shows and about 1.9 million tickets."
+        },
+        {
+          "title": "The Arizona Republic (via Yahoo News) · Bad Bunny in Phoenix",
+          "fact": "The World’s Hottest Tour show at Chase Field in Phoenix (September 2022) was a two-and-a-half-hour set."
+        }
+      ],
+      "reasoning": {
+        "heading": "Box office divided by shows, divided by minutes",
+        "steps": [
+          "Stadium tours gross hundreds of millions; let’s say 300 million over about 40 shows: 7.5 million a night.",
+          "A stadium show lasts about two and a half hours, 150 minutes: 7.5 million ÷ 150 = 50,000 dollars per minute.",
+          "With Billboard’s 314 million and 43 shows, you get 48,682 dollars per minute: about 800 dollars per second of song."
+        ]
+      },
+      "calc": {
+        "intro": "The tour’s gross, split by show and by minute.",
+        "rows": [
+          {
+            "label": "Tour gross",
+            "value": "$314,000,000"
+          },
+          {
+            "label": "Shows",
+            "value": "÷ 43"
+          },
+          {
+            "label": "Per show",
+            "value": "= $7,300,000"
+          },
+          {
+            "label": "Minutes per show",
+            "value": "÷ 150"
+          }
+        ],
+        "result": "Dollars per minute"
+      }
+    },
+    "piloto-v3-2026-11-15-3": {
+      "revision": 1,
+      "tag": "Caffeinated pool",
+      "title": "How many espressos would it take to fill an Olympic pool?",
+      "detail": "An Olympic pool of 50 × 25 m and 2 m deep, filled only with 25 ml Italian espressos, crema included. Swimming in it before bed is not recommended.",
+      "unit": "espressos",
+      "math": "An Olympic pool of 50 × 25 × 2 m holds 2,500 m³, or 2,500,000 liters. A certified Italian espresso is 25 ml (0.025 L). 2,500,000 ÷ 0.025 = 100 million espressos.",
+      "assumptions": "A pool 2 m deep, the usual measure for comparing volumes. With the 2.5 m now required at an Olympic Games, you’d need 125 million. The espresso’s volume allows ± 2.5 ml.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Olympic-size swimming pool",
+          "fact": "At 50 × 25 m and 2 m deep, an Olympic pool holds 2,500,000 liters."
+        },
+        {
+          "title": "Wikipedia · Espresso",
+          "fact": "The Istituto Nazionale Espresso Italiano sets a volume in the cup of 25 ± 2.5 ml, crema included."
+        },
+        {
+          "title": "World Aquatics · Event Certification Swimming",
+          "fact": "The 50 m pools at the Olympic Games and World Championships must be at least 2.5 m deep."
+        }
+      ],
+      "reasoning": {
+        "heading": "Liters of pool divided by sips",
+        "steps": [
+          "An Olympic pool measures 50 × 25 m and is about 2 m deep: 2,500 m³, that is, 2.5 million liters.",
+          "An espresso is a sip of about 25 ml: 40 fit in a liter. 2.5 million × 40 = 100 million.",
+          "With the Istituto Nazionale Espresso Italiano’s measurements, you get 100 million espressos: at one a day, it would take you about 274,000 years to empty it."
+        ]
+      },
+      "calc": {
+        "intro": "An Olympic pool holds 2.5 million liters; an espresso, 25 ml.",
+        "rows": [
+          {
+            "label": "Pool of 50 × 25 × 2 m",
+            "value": "2,500 m³"
+          },
+          {
+            "label": "Liters in a m³",
+            "value": "× 1,000"
+          },
+          {
+            "label": "One espresso",
+            "value": "÷ 0.025 L"
+          }
+        ],
+        "result": "Espressos"
+      }
+    }
+  }
+}

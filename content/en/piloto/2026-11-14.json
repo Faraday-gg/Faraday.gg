@@ -1,0 +1,128 @@
+{
+  "id": "2026-11-14",
+  "theme": "Alexandria, a snail, and the Nintendo DS",
+  "questions": {
+    "piloto-v3-2026-11-14-1": {
+      "revision": 1,
+      "tag": "Infinite library",
+      "title": "Reading one scroll a week, how many years would it take you to read the Library of Alexandria that Ptolemy II dreamed of?",
+      "detail": "Take the number of scrolls that, according to tradition, Ptolemy II set out to collect. One scroll a week, 52 a year, with no vacations or repeated scrolls.",
+      "unit": "years",
+      "math": "According to tradition, Ptolemy II set a goal of collecting 500,000 scrolls. At one scroll a week, 52 a year: 500,000 ÷ 52 ≈ 9,615 years.",
+      "assumptions": "Nobody knows how many scrolls it really had: estimates range from 40,000 to 700,000. With 40,000 it would take you about 769 years.",
+      "confidence": "Traditional figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Library of Alexandria",
+          "fact": "Ptolemy II Philadelphus is said to have set a goal of collecting 500,000 scrolls; estimates of what it actually held range from 40,000 to 700,000."
+        }
+      ],
+      "reasoning": {
+        "heading": "Scrolls divided by weeks",
+        "steps": [
+          "Nobody knows how many scrolls the most famous library of antiquity had, but tradition speaks of hundreds of thousands. For a king who dreamed big, let’s say half a million.",
+          "You read about 50 a year: 500,000 ÷ 50 = 10,000 years.",
+          "With 500,000 scrolls and exactly 52 weeks, you get 9,615 years. If you’d started when the library was founded, about 2,300 years ago, you still wouldn’t have read even a quarter of it."
+        ]
+      },
+      "calc": {
+        "intro": "One scroll a week is 52 a year.",
+        "rows": [
+          {
+            "label": "Scrolls he wanted to collect",
+            "value": "500,000"
+          },
+          {
+            "label": "Scrolls per year",
+            "value": "÷ 52"
+          }
+        ],
+        "result": "Years"
+      }
+    },
+    "piloto-v2-17": {
+      "revision": 2,
+      "tag": "A slower kind of traffic jam",
+      "title": "How many years would it take a snail to travel the Suez Canal from end to end?",
+      "detail": "Our snail moves nonstop at 4 meters an hour along a path the same length as the canal. It has right of way over container ships. 365-day years.",
+      "unit": "years",
+      "math": "The Canal Authority publishes a length of 193.30 km. 193,300 m ÷ 4 m/h = 48,325 hours, about 5.52 years.",
+      "assumptions": "The 4 m/h is an ideal condition of the challenge, not a universal speed for snails.",
+      "confidence": "Official length + model",
+      "sources": [
+        {
+          "title": "Suez Canal Authority · canal characteristics",
+          "fact": "Total length: 193.30 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "First turn the canal into a very long road",
+        "steps": [
+          "The canal crosses an entire isthmus. Thinking of about two hundred kilometers is far more reasonable than picturing a short city canal.",
+          "For a snail doing 4 m an hour, covering one kilometer takes 250 hours: more than ten days without stopping. Multiply that by about 200 km and you’re into several years.",
+          "The official length is 193.30 km. That’s 193,300 ÷ 4 = 48,325 hours; divided by 8,760 hours a year, it gives 5.5166 years. The snail’s speed is an ideal condition of the model, not a biological constant."
+        ]
+      },
+      "calc": {
+        "intro": "A snail moves about 4 meters an hour, nonstop.",
+        "rows": [
+          {
+            "label": "Length of the canal",
+            "value": "193,300 m"
+          },
+          {
+            "label": "Speed of the snail",
+            "value": "÷ 4 m/h"
+          },
+          {
+            "label": "Hours on the move",
+            "value": "= 48,325 h"
+          },
+          {
+            "label": "Hours in a year",
+            "value": "÷ 8,760"
+          }
+        ],
+        "result": "Years"
+      }
+    },
+    "piloto-v2-18": {
+      "revision": 2,
+      "tag": "A rather crowded game",
+      "title": "If you switched on every Nintendo DS ever sold, how many people could play at once?",
+      "detail": "One person per console. Include the whole Nintendo DS family and assume they all still work. The Nintendo 3DS belongs to a different family.",
+      "unit": "people",
+      "math": "Nintendo reports 154.02 million DS family consoles sold. One per person: 154,020,000 players.",
+      "assumptions": "These aren’t active users or consoles still in use; it’s a hypothetical situation with cumulative historical sales.",
+      "confidence": "Manufacturer’s historical sales",
+      "sources": [
+        {
+          "title": "Nintendo · hardware units sold",
+          "fact": "Cumulative Nintendo DS sales: 154.02 million units."
+        }
+      ],
+      "reasoning": {
+        "heading": "The useful clue is how many generations got to own one",
+        "steps": [
+          "The DS was a mass-market console and stayed on sale for many years. If you weigh up large markets and years of sales in your head, tens or hundreds of millions is a plausible guess.",
+          "A first pass might be about 15 million units a year for a decade: around 150 million. You don’t need to remember the exact figure to get the scale right.",
+          "Nintendo reports 154.02 million DS family consoles sold. At one person per console, that’s 154,020,000 hypothetical players. We don’t count the 3DS or claim that all those consoles still work."
+        ]
+      },
+      "calc": {
+        "intro": "One console per person.",
+        "rows": [
+          {
+            "label": "DS consoles sold",
+            "value": "154,020,000"
+          },
+          {
+            "label": "Players per console",
+            "value": "× 1"
+          }
+        ],
+        "result": "People"
+      }
+    }
+  }
+}

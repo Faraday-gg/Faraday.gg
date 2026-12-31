@@ -1,0 +1,147 @@
+{
+  "id": "2026-11-27",
+  "theme": "A queen, an infanta, and coins",
+  "questions": {
+    "jornada-2026-11-27-1": {
+      "revision": 1,
+      "tag": "Cleopatra and the iPhone",
+      "title": "How many years closer did Cleopatra live to the first iPhone than to the building of the Great Pyramid?",
+      "detail": "Measure from Cleopatra’s death back to the Great Pyramid of Giza, and forward to the day the first iPhone went on sale. Subtract the two distances. Remember that there’s no year zero, and that Cleopatra had no signal.",
+      "unit": "years",
+      "math": "Construction of the Great Pyramid began around 2600 BC and Cleopatra died in 30 BC: 2,600 − 30 = 2,570 years. From 30 BC to AD 2007 there are 30 + 2,007 − 1 = 2,036 years (there was no year zero). 2,570 − 2,036 = 534 years closer to the iPhone.",
+      "assumptions": "The date of the Great Pyramid is approximate: work began around 2600 BC and lasted a few decades. If you count from the end, the difference shrinks a little. We measure from the year of Cleopatra’s death to the launch of the iPhone in 2007.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Great Pyramid of Giza",
+          "fact": "It was built around 2600 BC over about 26 years."
+        },
+        {
+          "title": "Wikipedia · Cleopatra",
+          "fact": "She reigned from 51 to 30 BC and died on August 10 or 12, 30 BC, in Alexandria."
+        },
+        {
+          "title": "Apple Newsroom · iPhone Premieres This Friday Night at Apple Retail Stores (June 28, 2007)",
+          "fact": "The iPhone went on sale in the United States on June 29, 2007, at 6:00 PM."
+        }
+      ],
+      "reasoning": {
+        "heading": "Two distances and a subtraction",
+        "steps": [
+          "The pyramids seem to belong to Cleopatra’s time, but to her they were already ancient monuments. Looking back, there are more than two and a half millennia.",
+          "Looking forward, from the 1st century BC to 2007 is about 2,000 years. Looking back, about 2,500. The difference is around 500 years.",
+          "The exact count gives 2,570 years to the pyramid and 2,036 to the iPhone: Cleopatra is 534 years closer to the phone than to the pyramid."
+        ]
+      },
+      "calc": {
+        "intro": "We subtract the distance to the iPhone from the distance to the pyramid.",
+        "rows": [
+          {
+            "label": "Pyramid to Cleopatra",
+            "value": "2,570 years"
+          },
+          {
+            "label": "Cleopatra to iPhone",
+            "value": "− 2,036 years"
+          }
+        ],
+        "result": "Years of difference"
+      }
+    },
+    "jornada-2026-11-27-2": {
+      "revision": 2,
+      "tag": "Stacked infantas",
+      "title": "How many five-year-old girls, one standing on another’s head, would it take to reach the top of Las Meninas?",
+      "detail": "The Infanta Margarita was five when Velázquez painted her at the center of the picture. Imagine a tower of girls her age, of average height, stacked feet to head next to the canvas at the Prado. Decimals allowed; the ladies-in-waiting won’t help hold it up.",
+      "unit": "girls",
+      "math": "Las Meninas is 320.5 cm tall. The median height of a five-year-old girl, according to the WHO, is 109.4 cm. 320.5 ÷ 109.4 ≈ 2.93 girls.",
+      "assumptions": "We use the WHO’s current median height, not that of a 17th-century girl, who was probably a bit shorter. Some records give the canvas a height of 318 cm; with that measurement you’d get 2.91 girls.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Las meninas (in Spanish)",
+          "fact": "The canvas measures 320.5 × 281.5 cm and is held at the Prado Museum."
+        },
+        {
+          "title": "Wikipedia · Las Meninas (in English)",
+          "fact": "The Infanta Margarita Teresa, born in 1651, appears aged five. This page gives 318 × 276 cm."
+        },
+        {
+          "title": "WHO · Child growth standards: height-for-age, girls 2 to 5 years (percentiles)",
+          "fact": "At 5 years and 0 months, a girl’s median height (50th percentile) is 109.4 cm."
+        }
+      ],
+      "reasoning": {
+        "heading": "A painting taller than a ceiling",
+        "steps": [
+          "Las Meninas is huge: taller than the ceiling of a house, about 3 meters. A five-year-old girl is a little over a meter tall.",
+          "Three meters divided by one meter is about three girls: the tower wouldn’t be very tall, but it would be pretty wobbly.",
+          "With a 320.5 cm painting and 109.4 cm per girl you get 2.93 girls: the third infanta’s forehead would peek over the top of the canvas."
+        ]
+      },
+      "calc": {
+        "intro": "The height of the canvas divided by the height of a five-year-old girl.",
+        "rows": [
+          {
+            "label": "Height of Las Meninas",
+            "value": "320.5 cm"
+          },
+          {
+            "label": "Five-year-old girl",
+            "value": "÷ 109.4 cm"
+          }
+        ],
+        "result": "Stacked girls"
+      },
+      "image": {
+        "alt": "Las Meninas by Velázquez: the Infanta Margarita in the center, surrounded by her ladies-in-waiting, with the painter at a large canvas on the left"
+      }
+    },
+    "jornada-2026-11-27-3": {
+      "revision": 1,
+      "tag": "Tower of points",
+      "title": "If you stacked a one-dollar coin for every point Pau Gasol scored in the NBA, how many meters tall would the tower be?",
+      "detail": "Count all of the Spanish star’s points in the NBA regular season and put one golden dollar coin on top of another for each. No playoffs, and no knocking over the tower.",
+      "unit": "meters",
+      "math": "Pau Gasol scored 20,894 points in the NBA regular season. Each one-dollar coin is 2.00 mm thick: 20,894 × 2 mm = 41,788 mm ≈ 41.8 meters.",
+      "assumptions": "Regular season only (1,226 games in 18 seasons); with his 2,098 playoff points, the tower would grow about 4 meters more. We use the nominal thickness of the current US one-dollar coin.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Land of Basketball · Pau Gasol",
+          "fact": "In the NBA regular season, Pau Gasol totaled 20,894 points in 1,226 games and 18 seasons (17.0 per game)."
+        },
+        {
+          "title": "Wikipedia · Sacagawea dollar",
+          "fact": "The golden one-dollar coin is 2.00 mm thick."
+        }
+      ],
+      "reasoning": {
+        "heading": "Twenty thousand two-millimeter coins",
+        "steps": [
+          "Pau played almost two decades in the NBA, scoring about 17 points a game: a little over 20,000 points seems reasonable.",
+          "20,000 coins of 2 millimeters is 40,000 mm: about 40 meters, the height of a building of about thirteen floors.",
+          "With the actual 20,894 points you get a 41.8-meter tower of coins: taller than many ten-story buildings."
+        ]
+      },
+      "calc": {
+        "intro": "One coin per point, one on top of another.",
+        "rows": [
+          {
+            "label": "Points in the NBA",
+            "value": "20,894 coins"
+          },
+          {
+            "label": "Thickness of each coin",
+            "value": "× 2 mm"
+          },
+          {
+            "label": "Millimeters to meters",
+            "value": "÷ 1,000"
+          }
+        ],
+        "result": "Height of the tower"
+      }
+    }
+  }
+}

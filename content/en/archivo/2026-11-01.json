@@ -1,0 +1,104 @@
+{
+  "id": "2026-11-01",
+  "theme": "A dog, Despacito, and Phelps",
+  "questions": {
+    "archivo-2026-11-01-1": {
+      "revision": 1,
+      "tag": "A lifetime of walks",
+      "title": "How many kilometers does a dog cover on its walks over its whole life?",
+      "detail": "A medium-sized dog that lives 12 years and goes out twice a day, every day, for a 1.5 km walk. Stopping to sniff every lamppost doesn’t add distance.",
+      "unit": "km",
+      "math": "The American Kennel Club puts the average lifespan of medium-sized dogs between 10 and 13 years; we take 12. 2 walks × 1.5 km × 365 days × 12 years = 13,140 km.",
+      "assumptions": "Two 1.5 km walks a day is an assumption of the model: a big, active dog walks quite a bit more and a small one less. We don’t subtract the puppy months or the shorter walks of old age.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "American Kennel Club · How Long Do Dogs Live?",
+          "fact": "The average lifespan of medium breeds is 10 to 13 years; for small ones it’s 10 to 15, and for large ones, 8 to 12."
+        }
+      ],
+      "reasoning": {
+        "heading": "Kilometers per day times days of life",
+        "steps": [
+          "Two walks a day of a kilometer and a bit add up to about 3 km daily. In a year, 3 × 365 ≈ 1,100 km.",
+          "A medium-sized dog lives a little over ten years: 1,100 × 12 ≈ 13,000 km.",
+          "With exactly 3 km a day and 12 years you get 13,140 km, a third of the way around the Earth (about 40,000 km). And the owner, on the other end of the leash, walks exactly the same."
+        ]
+      }
+    },
+    "archivo-2026-11-01-2": {
+      "revision": 2,
+      "tag": "Endless loop",
+      "title": "How many years of nonstop playback do the YouTube views of the Despacito video add up to?",
+      "detail": "Put the official video on repeat and don’t turn it off until you’ve matched all its views. Every view watches the whole video, start to finish; no skipping the intro.",
+      "unit": "years",
+      "math": "On December 25, 2026, the official video had 9,220,676,988 views, and it lasts 282 seconds (4:42). 9,220,676,988 × 282 s ≈ 2.6 trillion seconds. Divided by 31,557,600 s per year, that’s about 82,396 years.",
+      "assumptions": "Every view watches the full video, which doesn’t happen. The counter keeps climbing every day; we use the figure for December 25, 2026.",
+      "confidence": "Dated figure + model",
+      "sources": [
+        {
+          "title": "Kworb · YouTube Stats of Luis Fonsi - Despacito ft. Daddy Yankee",
+          "fact": "9,220,676,988 total views, with data through December 25, 2026."
+        },
+        {
+          "title": "YouTube · Luis Fonsi - Despacito ft. Daddy Yankee",
+          "fact": "The official video lasts 282 seconds."
+        }
+      ],
+      "reasoning": {
+        "heading": "Views times length, then into years",
+        "steps": [
+          "Despacito has about 9 billion views. If each one lasts about 5 minutes, that’s 45 billion minutes.",
+          "A year has a little over half a million minutes (525,960). 45 billion divided by half a million gives about 90,000 years.",
+          "With 9.221 billion views and exactly 4:42 you get 82,396 years. To reach the end today, someone would have had to press play in the middle of the Ice Age."
+        ]
+      },
+      "calc": {
+        "intro": "The seconds of every view, turned into years.",
+        "rows": [
+          {
+            "label": "Views of the video",
+            "value": "9,220,676,988"
+          },
+          {
+            "label": "Length of the video",
+            "value": "× 282 s"
+          },
+          {
+            "label": "Seconds per day",
+            "value": "÷ 86,400"
+          },
+          {
+            "label": "Days per year",
+            "value": "÷ 365.25"
+          }
+        ],
+        "result": "Years of playback"
+      }
+    },
+    "archivo-2026-11-01-3": {
+      "revision": 1,
+      "tag": "Golden strokes",
+      "title": "How many kilometers did Michael Phelps swim in a year of training?",
+      "detail": "Take the volume of his heavy seasons: 80,000 meters a week for 50 weeks a year. The two missing weeks are for eating pasta and sleeping.",
+      "unit": "km",
+      "math": "His coach, Bob Bowman, described weeks of between 70,000 and 80,000 yards and meters. At 80 km a week for 50 weeks: 80 × 50 = 4,000 km.",
+      "assumptions": "Bowman talks about a mix of yards and meters: if it were all yards, it would be about 73 km a week. The 50 training weeks a year are an assumption of the model.",
+      "confidence": "Approximate figure + model",
+      "sources": [
+        {
+          "title": "Swimming World · Bob Bowman on working with Michael Phelps (2003 archive)",
+          "fact": "Bowman describes Phelps’s fall program as a mix of 70,000 to 80,000 yards and meters a week."
+        }
+      ],
+      "reasoning": {
+        "heading": "Typical week times weeks of work",
+        "steps": [
+          "An elite swimmer trains twice a day, about 10 or 12 km daily. Six or seven days a week gives about 70 or 80 km.",
+          "At 80 km a week and about 50 weeks a year, you get about 4,000 km.",
+          "80 × 50 = 4,000 km, which in an Olympic pool is 80,000 lengths of 50 m every year: more than 200 a day."
+        ]
+      }
+    }
+  }
+}
