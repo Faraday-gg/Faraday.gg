@@ -3,8 +3,10 @@
 //
 //   node scripts/idiomas-contenido.mjs [archivo…] [--todo] [--estricto]
 //
-// Sin archivos mira todos los que haya en content/en/jornadas, content/en/archivo, content/en/piloto y content/en/banco-base.json.
-// --todo: además da por error cada día en español que todavía no tiene su archivo en inglés.
+// Sin archivos mira todos los que haya en content/en/: los días (jornadas, archivo, piloto y banco-base.json), las gráficas de
+// Traza (tendencias*.json) y Ascensión (ascension.json y ascension/<categoría>.json).
+// --todo: además da por error cada día, gráfica o categoría en español que todavía no tiene su archivo en inglés.
+// --nombres <categoría…> [--alias]: no comprueba nada; enseña lo que hay que traducir de esas categorías de Ascensión.
 // --estricto: una cifra que no cuadra entre el español y el inglés cuenta como error. Sin ella solo se avisa.
 // Sale con 1 si hay errores.
 import fs from 'node:fs';
@@ -66,6 +68,55 @@ export function revisarPregunta(es,en,donde){
   return {errores,avisos};
 }
 
+// ---------- Traza y Ascensión ----------
+const TRAZA=/^content\/en\/(tendencias[\w-]*\.json)$/,CATEGORÍA=/^content\/en\/ascension\/([\w-]+)\.json$/;
+let banco;const ascensión=()=>banco??=leer('content/ascension.json');
+function revisarTraza(relativa,en){
+  const errores=[],avisos=[],es=leer('content/'+TRAZA.exec(relativa)[1]);
+  for(const id of Object.keys(en))if(!es.some(una=>una.id===id))errores.push(`${relativa}: la gráfica ${id} no existe en español`);
+  for(const una of es){
+    const suya=en[una.id],donde=`${relativa} · ${una.id}`,mal=texto=>errores.push(`${donde}: ${texto}`);
+    if(!suya||typeof suya!=='object'){mal('falta la gráfica');continue}
+    if(suya.es!==una.title)mal('«es» tiene que ser el título en español, tal cual');
+    for(const clave of Object.keys(suya))if(!['es','title','detail','unit','labels','source','context'].includes(clave))mal(`campo que no puede ir: ${clave}`);
+    const texto=(nombre,a,b,cifrado=true)=>{
+      if(a==null){if(b!=null)mal(`${nombre} no existe en español`);return}
+      if(typeof b!=='string'||!b.trim()){mal(`falta ${nombre}`);return}
+      if(/[¿¡«»]/.test(b))mal(`${nombre} lleva signos del español (¿ ¡ « »)`);
+      const cuenta=cifrado&&distintas(a,b);if(cuenta)avisos.push(`${donde}: cifras de ${nombre} · ${cuenta}`);
+    };
+    texto('title',una.title,suya.title);texto('detail',una.detail,suya.detail);texto('unit',una.unit,suya.unit);
+    texto('source.title',una.source?.title,suya.source?.title,false);texto('source.provider',una.source?.provider,suya.source?.provider,false);texto('source.license',una.source?.license,suya.source?.license,false);
+    texto('context.story',una.context?.story,suya.context?.story);
+    if(una.labels){if(!Array.isArray(suya.labels)||suya.labels.length!==una.labels.length)mal(`labels tiene ${suya.labels?.length??0} y en español son ${una.labels.length}`)}else if(suya.labels)mal('labels no existe en español');
+  }
+  return {errores,avisos};
+}
+function revisarCategoría(relativa,en){
+  const errores=[],avisos=[],es=ascensión().categories.find(una=>una.id===CATEGORÍA.exec(relativa)[1]),mal=texto=>errores.push(`${relativa}: ${texto}`);
+  if(!es)return {errores:[`${relativa}: no hay una categoría de Ascensión con ese nombre`],avisos};
+  if(en.es!==es.title)mal('«es» tiene que ser el título en español, tal cual');
+  for(const clave of Object.keys(en))if(!['es','title','description','answers','excludedGuesses','sources'].includes(clave))mal(`campo que no puede ir: ${clave}`);
+  for(const campo of ['title','description']){if(typeof en[campo]!=='string'||!en[campo].trim())mal(`falta ${campo}`);else if(/[¿¡«»]/.test(en[campo]))mal(`${campo} lleva signos del español (¿ ¡ « »)`)}
+  if(en.excludedGuesses&&(!Array.isArray(en.excludedGuesses)||en.excludedGuesses.some(uno=>typeof uno!=='string'||!uno.trim())))mal('excludedGuesses tiene que ser una lista de textos');
+  if(en.sources&&(!Array.isArray(en.sources)||en.sources.length!==es.sources.length))mal(`sources tiene ${en.sources?.length??0} y en español son ${es.sources.length}`);
+  const suyas=en.answers&&typeof en.answers==='object'&&!Array.isArray(en.answers)?en.answers:{},nombres=new Set(es.answers.map(una=>una.name));
+  if(suyas!==en.answers)mal('answers tiene que ser un objeto con el nombre en español de cada respuesta');
+  let faltan=0,sobran=0,iguales=0;const vistos=new Map();
+  for(const [nombre,valor] of Object.entries(suyas)){
+    if(!nombres.has(nombre)){if(sobran++<5)mal(`la respuesta «${nombre}» no existe en español`);continue}
+    const inglés=typeof valor==='string'?valor:valor?.name;
+    if(typeof inglés!=='string'||!inglés.trim()){mal(`«${nombre}» no tiene nombre en inglés`);continue}
+    if(typeof valor!=='string'&&(Object.keys(valor).some(clave=>!['name','aliases'].includes(clave))||(valor.aliases&&(!Array.isArray(valor.aliases)||valor.aliases.some(uno=>typeof uno!=='string'||!uno.trim())))))mal(`«${nombre}»: solo valen name y aliases, y aliases es una lista de textos`);
+    if(inglés===nombre)iguales++;
+    const clave=inglés.toLowerCase();if(vistos.has(clave))mal(`«${nombre}» y «${vistos.get(clave)}» tienen el mismo nombre en inglés: «${inglés}»`);else vistos.set(clave,nombre);
+  }
+  for(const nombre of nombres)if(!(nombre in suyas)&&faltan++<5)mal(`falta la respuesta «${nombre}»`);
+  if(faltan>5)mal(`…y faltan ${faltan-5} respuestas más`);if(sobran>5)mal(`…y sobran ${sobran-5} más`);
+  avisos.push(`${relativa}: ${nombres.size} respuestas, ${iguales} se escriben igual que en español`);
+  return {errores,avisos};
+}
+
 // ---------- Un archivo ----------
 // El día en español que corresponde a un archivo de content/en/, o las preguntas sueltas del banco base.
 function origenDe(relativa){
@@ -80,8 +131,11 @@ function origenDe(relativa){
 export function revisarArchivo(relativa){
   const errores=[],avisos=[];let en;
   try{en=leer(relativa)}catch(fallo){return {errores:[`${relativa}: no es JSON válido (${fallo.message})`],avisos}}
+  if(TRAZA.test(relativa))return revisarTraza(relativa,en);
+  if(CATEGORÍA.test(relativa))return revisarCategoría(relativa,en);
+  if(relativa==='content/en/ascension.json'){const faltan=['rarityNote','attribution'].filter(campo=>typeof en[campo]!=='string'||!en[campo].trim());return {errores:faltan.map(campo=>`${relativa}: falta ${campo}`),avisos}}
   const origen=origenDe(relativa);
-  if(!origen)return {errores:[`${relativa}: no sé de dónde sale; va en content/en/jornadas, archivo o piloto, o es content/en/banco-base.json`],avisos};
+  if(!origen)return {errores:[`${relativa}: no sé de dónde sale; mira en docs/modulos/idiomas.md dónde va cada archivo`],avisos};
   const preguntas=origen.preguntas||origen.día?.questions;
   if(!preguntas)return {errores:[`${relativa}: no hay un día en español con ese nombre`],avisos};
   if(origen.día){
@@ -103,12 +157,25 @@ export function repaso(){
     const días=carpeta==='piloto'?leer(origen).map(día=>día.id+'.json'):fs.readdirSync(path.join(raíz,origen)).filter(nombre=>nombre.endsWith('.json'));
     for(const nombre of días){const ruta=`content/en/${carpeta}/${nombre}`;(fs.existsSync(path.join(raíz,ruta))?hay:faltan).push(ruta)}
   }
-  (fs.existsSync(path.join(raíz,'content/en/banco-base.json'))?hay:faltan).push('content/en/banco-base.json');
+  const más=['content/en/banco-base.json','content/en/ascension.json',...fs.readdirSync(path.join(raíz,'content')).filter(nombre=>/^tendencias[\w-]*\.json$/.test(nombre)).map(nombre=>'content/en/'+nombre),...ascensión().categories.map(una=>`content/en/ascension/${una.id}.json`)];
+  for(const ruta of más)(fs.existsSync(path.join(raíz,ruta))?hay:faltan).push(ruta);
   return {hay,faltan};
 }
 
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const opciones=process.argv.slice(2).filter(uno=>uno.startsWith('--')),dichos=process.argv.slice(2).filter(uno=>!uno.startsWith('--'));
+  // --nombres <categoría> [--alias]: lo que hay que traducir de una categoría de Ascensión, sin lo demás.
+  if(opciones.includes('--nombres')){
+    for(const id of dichos){
+      const una=ascensión().categories.find(otra=>otra.id===id);
+      if(!una){console.log(`No hay una categoría «${id}».`);process.exitCode=1;continue}
+      console.log(`# ${una.id}\ntitle: ${una.title}\ndescription: ${una.description}`);
+      if(una.excludedGuesses)console.log('excludedGuesses: '+una.excludedGuesses.join(' | '));
+      console.log('sources: '+una.sources.map(fuente=>fuente.title+(fuente.attribution?` (${fuente.attribution})`:'')).join(' | ')+`\nanswers (${una.answers.length}):`);
+      for(const respuesta of una.answers)console.log(respuesta.name+(opciones.includes('--alias')&&respuesta.aliases.length?'  ← '+respuesta.aliases.join(' | '):''));
+    }
+    process.exit();
+  }
   const {hay,faltan}=repaso(),archivos=dichos.length?dichos.map(uno=>path.relative(raíz,path.resolve(uno)).replaceAll('\\','/')):hay;
   let errores=[],avisos=[];
   for(const uno of archivos){const visto=revisarArchivo(uno);errores.push(...visto.errores);avisos.push(...visto.avisos)}
@@ -116,6 +183,6 @@ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.ur
   if(opciones.includes('--estricto')){errores.push(...avisos);avisos=[]}
   for(const uno of avisos)console.log('AVISO  '+uno);
   for(const uno of errores)console.log('ERROR  '+uno);
-  console.log(`\n${archivos.length} archivos mirados · ${errores.length} errores · ${avisos.length} avisos${dichos.length?'':` · ${faltan.length} días sin traducir`}`);
+  console.log(`\n${archivos.length} archivos mirados · ${errores.length} errores · ${avisos.length} avisos${dichos.length?'':` · ${faltan.length} archivos sin traducir`}`);
   process.exitCode=errores.length?1:0;
 }
