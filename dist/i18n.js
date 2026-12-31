@@ -74,7 +74,13 @@
   const apodo=name=>idioma==='en'&&/^Jugador( \d+)?$/.test(name)?name.replace('Jugador','Player'):name;
   function cambiar(uno){if(!vale(uno)||uno===idioma)return;guardar(uno);location.reload()}
 
-  window.I18n={idioma,locale:LOCALES[idioma],idiomas:[{codigo:'es',nombre:'Español'},{codigo:'en',nombre:'English'}],de,cargar,pagina,cambiar,faltan,legal,apodo};
+  // Si no se pudo guardar la cookie o recargar, el calendario inicial puede venir en el otro idioma.
+  // Se pide detrás del primero, también con defer, para que lo sustituya antes de que arranque app.js.
+  function completarCalendario(){
+    if(window.FaradayApp||document.readyState!=='loading')return;
+    if((antes||'es')!==idioma||(enCookie()||'es')!==idioma)document.write(`<script src="daily-content.js?idioma=${idioma}" defer><\/script>`);
+  }
+  window.I18n={idioma,locale:LOCALES[idioma],idiomas:[{codigo:'es',nombre:'Español'},{codigo:'en',nombre:'English'}],de,cargar,pagina,cambiar,faltan,legal,apodo,completarCalendario};
 
   // ---------- Selector: cualquier botón con data-idioma="es" o "en" ----------
   document.addEventListener('click',event=>{const botón=event.target.closest?.('[data-idioma]');if(botón)cambiar(botón.dataset.idioma)});
@@ -91,6 +97,15 @@
   else try{sessionStorage.removeItem(RECARGA)}catch{}
   // <plaintext> convierte en texto lo que queda de página: ningún guion llega a leer la dirección ni a llamar al servidor.
   if(recargar){location.reload();document.write('<plaintext hidden>');return}
+  // La cookie se comparte entre pestañas. Cada partida pide la API en el idioma con el que se abrió, como en la app.
+  if(!window.FaradayApp&&window.fetch){
+    const enviar=window.fetch.bind(window);
+    window.fetch=(ruta,opciones)=>{
+      if(typeof ruta!=='string'||!ruta.startsWith('/api/'))return enviar(ruta,opciones);
+      const headers=new Headers(opciones?.headers);if(!headers.has('X-Faraday-Idioma'))headers.set('X-Faraday-Idioma',idioma);
+      return enviar(ruta,{...opciones,headers});
+    };
+  }
   if(idioma==='es')return;
   página.classList.add(ESPERA);setTimeout(mostrar,4000);
   document.write(`<style>.${ESPERA} body{opacity:0!important}</style><script src="i18n/${idioma}.js" defer><\/script>`);

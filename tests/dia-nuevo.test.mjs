@@ -17,6 +17,14 @@ página.window=página;página.DAILY_CALENDAR={archive:['viejo']};vm.createConte
 vm.runInContext(código.slice(desde,hasta),página);
 respuesta={date:'2027-01-04',days:[{id:'2027-01-04'}],archive:['igual']};await página.refreshDailyCalendar();
 assert.deepEqual(hechos,[],'El mismo día no repinta ni avisa');
+{
+  const antigua={id:fecha,questions:[{id:'p',revision:1,answer:10}]},nueva={id:fecha,questions:[{id:'p',revision:2,answer:17}]};
+  página.I18n={idioma:'en'};página.DAYS=[antigua];página.currentDay=página.activeDay=antigua;
+  respuesta={date:fecha,days:[nueva]};await página.refreshDailyCalendar({quiet:true});
+  assert.equal(página.currentDay,nueva,'La revisión nueva se usará al volver a abrir el reto');
+  assert.equal(página.activeDay,antigua,'La partida en curso conserva su pregunta');
+  delete página.I18n;delete página.activeDay;hechos.length=0;
+}
 fecha='2027-01-05';
 respuesta={date:'2027-01-05',days:[{id:'2027-01-05'}],archive:['2027-01-04']};await página.refreshDailyCalendar();
 assert.deepEqual(hechos,['portada','Ya está el reto de hoy.',['faraday:dia',{antes:'2027-01-04',día:'2027-01-05'}]]);

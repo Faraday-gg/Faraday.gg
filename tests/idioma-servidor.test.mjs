@@ -48,6 +48,9 @@ try{
   // Dos peticiones a la vez no se mezclan.
   const lenta=async veces=>{const dichos=[];for(let i=0;i<veces;i++){await espera(1);dichos.push(t('Hola'))}return dichos.join()};
   assert.deepEqual(await Promise.all([en(()=>lenta(4)),conIdioma('es',()=>lenta(4)),en(()=>lenta(3)),lenta(2)]),['Hi,Hi,Hi,Hi','Hola,Hola,Hola,Hola','Hi,Hi,Hi','Hola,Hola']);
+  let soltar;const común=new Promise(resuelve=>{soltar=resuelve});
+  const simultáneas=['en','es'].map(idioma=>conIdioma(idioma,async()=>{await común;return t('Hola')}));
+  soltar();assert.deepEqual(await Promise.all(simultáneas),['Hi','Hola'],'Promesa compartida resuelta fuera de la petición');
 
   // ---------- Una pregunta y un día ----------
   const pregunta={id:'p-1',revision:2,category:'lugares',tag:'Playa',title:'¿Cuántas toallas?',detail:'',unit:'toallas',answer:12.5,math:'1.200 × 0,5',referenceExpression:'1.234.567,5 × (4/3 × 0,08) ÷ 1000',assumptions:'Uno',confidence:'Dato',
@@ -86,7 +89,7 @@ try{
   const auth={async current(request,read){const player=jugadores[read(request,'quien')];return player?{account:{id:player,player,email:'x@y.z'},cookies:[]}:null}};
   const store={...fileStore(path.join(carpeta,'answers.json')),duels:memoryDuels()},api=createApi({store,persistDays:false,now:()=>ahora,auth,log:()=>{}});
   const trae=async(ruta,cookie='')=>{const r=await api.handle(new Request(SITE+ruta,{headers:{cookie}}));assert.equal(r.status,200);assert.equal(r.headers.get('cache-control'),'no-store');return ruta.startsWith('/api')?r.json():r.text()};
-  const manda=async(ruta,body,cookie='')=>{const r=await api.handle(new Request(SITE+ruta,{method:'POST',headers:{cookie},body:JSON.stringify(body)}));return {status:r.status,data:await r.json()}};
+  const manda=async(ruta,body,cookie='')=>{const r=await api.handle(new Request(SITE+ruta,{method:'POST',headers:{cookie},body:JSON.stringify(body)}));assert.equal(r.headers.get('cache-control'),'no-store');return {status:r.status,data:await r.json()}};
   const EN='faraday_idioma=en',esteDía=await trae('/api/day');
   assert.deepEqual(esteDía,plano(real),'En español, tal cual');
   for(const inglesa of [await trae('/api/day','a=b; '+EN),await trae('/api/day?idioma=en'),await trae('/api?route=day&idioma=en&date='+real.id)]){
@@ -95,7 +98,10 @@ try{
   }
   const deGuion=texto=>new Function('window',texto+';return window.DAILY_CALENDAR')({}),hoy=datos=>datos.days.find(uno=>uno.id===real.id).questions.map(q=>q.title);
   for(const [ruta,cookie,debe] of [['/daily-content.js',EN,titles],['/daily-content.js?idioma=en','',titles],['/daily-content.js','',títulos],['/daily-content.js?idioma=es',EN,títulos]])assert.deepEqual(hoy(deGuion(await trae(ruta,cookie))),debe);
-  assert.deepEqual(hoy(await trae('/api/calendar',EN)),titles);assert((await trae('/api/calendar',EN)).archive.every(uno=>/day$/.test(uno.name)));
+  const calendario=await trae('/api/calendar',EN);assert.deepEqual(hoy(calendario),titles);
+  assert(calendario.archive.length>0&&calendario.archive.every(uno=>/day$/.test(uno.name)));
+  const cabecera=await api.handle(new Request(SITE+'/api/day',{headers:{'X-Faraday-Idioma':'es',cookie:EN}}));
+  assert.deepEqual((await cabecera.json()).questions.map(q=>q.title),títulos,'La cabecera de la pestaña prevalece sobre la cookie compartida');
   assert.deepEqual((await trae('/api/day')).questions.map(q=>q.title),títulos,'Pedirlo en inglés no cambia lo guardado');
   // Las dos a la vez.
   const juntas=await Promise.all([trae('/api/day',EN),trae('/api/day'),trae('/api/calendar',EN),trae('/api/calendar')]);assert.deepEqual([juntas[0].questions[0].title,juntas[1].questions[0].title,hoy(juntas[2])[0],hoy(juntas[3])[0]],[titles[0],títulos[0],titles[0],títulos[0]]);
@@ -114,6 +120,12 @@ try{
     assert.deepEqual([a.round.explain.math,b.round.explain.math],[q.math,suyo.math]);
     await duelo(ana,'salir',{id});assert.deepEqual([(await ve(ana)).rounds[0].question.title,(await ve(beto)).rounds[0].question.title,(await ve(beto)).rounds[0].explain.math],[títulos[0],titles[0],suyo.math],'El repaso, también');
     assert(!JSON.stringify((await store.duels.get(id)).state).includes(titles[0]),'El duelo no guarda nada en inglés');
+    const final=await store.duels.get(id);final.state.mode='ranked';final.state.rankSettled=true;
+    for(const jugador of final.state.players)jugador.rank=rankOf(0);
+    final.state.rankResult=final.state.players.map(()=>({rank:rankOf(300)}));assert(await store.duels.save(final.state,final.version));
+    const finEn=await ve(beto),finEs=await ve(ana);
+    assert.deepEqual([finEn.players[0].rank.name,finEn.rankResult.rank.name,finEs.players[0].rank.name,finEs.rankResult.rank.name],['Bronze','Silver','Bronce','Plata']);
+    assert.equal((await store.duels.get(id)).state.rankResult[1].rank.name,'Plata');
   }
 
   // ---------- El reto extra se guarda en español ----------

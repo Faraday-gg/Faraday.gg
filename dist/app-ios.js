@@ -16,12 +16,14 @@
   const madrid=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}),díaDe=(fecha=new Date())=>madrid.format(fecha);
 
   // El idioma. Quien lo decide es i18n.js, que se carga detrás de este guion: hasta entonces se mira lo mismo que él, la dirección y
-  // lo guardado. El servidor lo recibe en cada petición (aquí no hay cookie de idioma) y el Swift, para los botones de alert() y
+  // lo guardado. El servidor lo recibe en cada petición por cabecera y el Swift, para los botones de alert() y
   // confirm() (DialogosEnEspanol.swift).
   const IDIOMA='faraday-idioma',vale=uno=>['es','en'].includes(uno)?uno:null;
   const guardado=()=>{try{return vale(localStorage.getItem(IDIOMA))}catch{return null}};
   let alEmpezar=null;try{alEmpezar=vale(new URL(location.href).searchParams.get('idioma'))}catch{}
-  alEmpezar??=guardado()||'es';
+  alEmpezar??=guardado();
+  if(!alEmpezar)try{alEmpezar=vale(/(?:^|;)\s*faraday_idioma=([^;]*)/.exec(document.cookie)?.[1].trim())}catch{}
+  alEmpezar??='es';
   const idioma=()=>window.I18n?.idioma||alEmpezar;
   try{window.webkit?.messageHandlers?.idioma?.postMessage(alEmpezar)}catch{}
   // Borrar la cuenta vacía lo guardado en el teléfono, y el idioma no tiene por qué perderse. Al cambiarlo ya está guardado el nuevo.
@@ -67,19 +69,24 @@
         localStorage.setItem(CALENDARIO,JSON.stringify({...datos,days:[...datos.days,...antes.filter(d=>d.id>=desde&&!vienen.has(d.id))].sort((a,b)=>a.id<b.id?-1:1)}));
       }catch{}
       if(window.DAILY_CALENDAR)window.DAILY_CALENDAR.archive=datos.archive; // archive.js lo lee de ahí y la web no lo renueva.
-      if(enEspañol)alInglés(datos.days);
+      if(enEspañol)alInglés(datos.days,datos.unread);
     }
     return datos;
   }
   // El calendario que viaja en la app está en español. Si en inglés se ha empezado con él, al llegar el bueno se cambian sus textos:
   // las preguntas son las mismas, y por eso community.js no las daría por nuevas.
   let enEspañol=false;
-  function alInglés(días){
-    enEspañol=false;const nuevos=new Map(días.map(día=>[día.id,día]));
+  function alInglés(días,pendientes){
+    // Si faltaba algún día, community.js lo volverá a pedir aunque los identificadores no cambien.
+    enEspañol=!!pendientes?.length;const nuevos=new Map(días.map(día=>[día.id,día]));
     for(const día of window.DAILY_CALENDAR?.days||[]){
       const nuevo=nuevos.get(día.id);if(!nuevo)continue;
       const {questions,...resto}=nuevo,preguntas=new Map((questions||[]).map(una=>[una.id,una]));Object.assign(día,resto);
-      for(const una of día.questions||[])if(preguntas.has(una.id))Object.assign(una,preguntas.get(una.id));
+      // Una corrección editorial se estrena al reabrir el día, sin cambiar lo que se está puntuando.
+      for(const una of día.questions||[]){
+        const otra=preguntas.get(una.id);
+        if(otra&&(otra.revision??1)===(una.revision??1)&&otra.answer===una.answer)Object.assign(una,otra);
+      }
     }
     window.renderWeek?.();
   }

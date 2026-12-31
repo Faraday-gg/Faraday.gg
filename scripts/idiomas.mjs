@@ -162,6 +162,11 @@ export function analizarJs(código,archivo=''){
       if(uno==='='||uno==='+='||uno==='??='||uno==='||='){recibe=[v(k-1),v(k-3)==='style'||v(k-1)==='style'];break}
       if(uno===':'&&(lista[k-1].k==='id'||lista[k-1].k==='texto')&&['{',','].includes(v(k-2))&&v(abre)==='{'){recibe=[lista[k-1].v,false];break}
     }
+    // «month» y «year» también llevan los nombres de los planes. Solo se omiten los formatos de Intl y las claves técnicas.
+    if(recibe&&!recibe[1]&&/^(weekday|month|year|day|hour|minute)$/.test(recibe[0])){
+      const valor=crudoDe(i);
+      if(/^\p{Ll}+$/u.test(valor)&&!/^(numeric|short|long|narrow|weekday|month|year|day|hour|minute)$/.test(valor))return 'sí';
+    }
     if(recibe)return deNombre(...recibe);
     if(abre<0||k>abre&&v(k)!==','&&v(abre)!=='(')return 'duda';
     if(v(abre)==='${'){

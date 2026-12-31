@@ -69,6 +69,7 @@ try{
   // La lista de palabras vale también para la traducción; la excepción del texto español cubre la suya.
   const enInglés=(es,en,código)=>revisarDiccionario('I18n.cargar("en",'+JSON.stringify({prueba:{[es]:en}})+');',{'prueba.js':"const t=I18n.de('prueba');"+código}).length;
   assert.equal(enInglés('Sigue jugando','Watch an ad','x=t`Sigue jugando`'),1);assert.equal(enInglés('Sigue jugando','Keep playing','x=t`Sigue jugando`'),0);
+  assert.equal(enInglés('Sigue jugando',"<i title='Watch an ad'>OK</i>","x=t('Sigue jugando')"),1,'También se leen los atributos con comillas simples');
   assert.equal(enInglés('un anuncio','an ad',"x=window.FaradayApp?.anuncios===false?t('una recarga'):t('un anuncio')"),0,'Con su guarda al lado, es el texto de la web');
   assert.equal(enInglés('un anuncio','an ad',"x=window.FaradayApp?.anuncios===false?t('una recarga'):t('un anuncio');\ny=t('un anuncio')"),1,'La guarda tiene que estar en todos sus sitios');
 
@@ -229,7 +230,7 @@ try{
   // ---------- El adaptador, con un Capacitor de mentira ----------
   // responder(petición) hace de servidor: lo que devuelve es lo que da CapacitorHttp, o un Error si no hay red.
   // hay = lo que se ve en la página ({trozo de selector: elemento}). cambia() avisa de que algo se ha abierto o cerrado.
-  function abrir({guion=leer('app-ios.js'),responder=()=>({status:200,data:{}}),nativa=true,permiso='granted',almacén={},hay={},botones=[],letra={px:17},entrar=null,webkit,I18n}={}){
+  function abrir({guion=leer('app-ios.js'),responder=()=>({status:200,data:{}}),nativa=true,permiso='granted',almacén={},hay={},botones=[],letra={px:17},entrar=null,webkit,I18n,cookie=''}={}){
     const estilo={};letra.puesto=estilo;
     let cambia=()=>{};const dichos=[],oyentes={},documento={},visitas=[],pedido=[],fuera=[],avisos=[],llamadas=[];
     const complemento=(nombre,métodos)=>({addListener(evento,hacer){(oyentes[nombre+'.'+evento]??=[]).push(hacer);return {remove(){}}},...Object.fromEntries(Object.entries(métodos).map(([uno,hacer])=>[uno,async opciones=>{llamadas.push([nombre+'.'+uno,opciones]);return hacer(opciones)}]))});
@@ -244,7 +245,7 @@ try{
       document:{documentElement:{classList:{add(){}},append(){},style:{getPropertyValue:uno=>estilo[uno]??'',setProperty(uno,valor){estilo[uno]=String(valor)}}},createElement:()=>({setAttribute(){},remove(){}}),addEventListener(evento,hacer){(documento[evento]??=[]).push(hacer)},dispatchEvent(evento){for(const uno of documento[evento.type]||[])uno(evento)},querySelector:uno=>Object.entries(hay).find(([trozo])=>uno.includes(trozo))?.[1]??null,querySelectorAll:uno=>uno==='[data-reintentar]'?botones:[],body:{}},showToast(uno){dichos.push(uno)},
       getComputedStyle:()=>({fontSize:letra.px+'px'}),dispatchEvent(){},Event,addEventListener(){},fetch:async uno=>{fuera.push(uno);return new Response('de la web')},CustomEvent:class{constructor(type,{detail}={}){Object.assign(this,{type,detail})}},MutationObserver:class{constructor(hacer){cambia=hacer}observe(){}},
       Headers,Response,URL,AbortSignal,AbortController,DOMException,TypeError,Promise,setTimeout,clearTimeout,requestAnimationFrame:setTimeout,console,webkit,I18n};
-    página.window=página;vm.runInNewContext(guion,página);
+    página.document.cookie=cookie;página.window=página;vm.runInNewContext(guion,página);
     return {página,app:página.FaradayApp,cambia:()=>cambia(),dichos,visitas,pedido,fuera,avisos,llamadas,almacén,emitir:(evento,datos)=>{for(const uno of oyentes[evento]||[])uno(datos)},oír:(evento,hacer)=>página.document.addEventListener(evento,hacer)};
   }
   assert.equal(abrir({nativa:false}).app,undefined,'Fuera del teléfono no hace nada');
@@ -303,11 +304,25 @@ try{
     const dichos=[],webkit={messageHandlers:{idioma:{postMessage:uno=>dichos.push(uno)}}},hoyEn={date:hoy,days:[{id:hoy,title:'Today',questions:[{id:'p',text:'How many?'}]}]};
     for(const [almacén,sale] of [[{},'es'],[{'faraday-idioma':'en'},'en'],[{'faraday-idioma':'fr'},'es']]){const suya=abrir({almacén,webkit});await suya.página.fetch('/api/duelo');assert.equal(suya.pedido.at(-1).headers['x-faraday-idioma'],sale);assert.equal(dichos.at(-1),sale)}
     const eligió=abrir({I18n:{idioma:'en',de:()=>s=>s}});await eligió.página.fetch('/api/duelo');assert.equal(eligió.pedido.at(-1).headers['x-faraday-idioma'],'en','Manda el de la pantalla');
+    const sinPreferencia=abrir({cookie:'otra=x; faraday_idioma=en',webkit,responder:()=>({status:200,data:hoyEn})});
+    await sinPreferencia.página.fetch('/api/calendar');
+    assert.deepEqual([sinPreferencia.pedido[0].headers['x-faraday-idioma'],dichos.at(-1)],['en','en'],'Si queda solo la cookie, el adelanto y Swift coinciden con i18n.js');
+    assert.ok(sinPreferencia.almacén['faraday:app:calendario:en']);assert.equal(sinPreferencia.almacén['faraday:app:calendario'],undefined);
     // Con el calendario que viaja, que está en español, los textos se cambian al llegar los ingleses.
     const suya=abrir({almacén:{'faraday-idioma':'en'},responder:()=>({status:200,data:hoyEn})}),viaja={date:hoy,days:[{id:hoy,title:'Hoy',questions:[{id:'p',text:'¿Cuántos?'}]}]};
     suya.página.DAILY_CALENDAR=suya.página.FaradayCalendario(viaja);const pregunta=viaja.days[0].questions[0];await (await suya.página.fetch('/api/calendar')).json();
     assert.equal(pregunta.text,'How many?');assert.equal(viaja.days[0].title,'Today');assert.ok(suya.almacén['faraday:app:calendario:en']);assert.equal(suya.almacén['faraday:app:calendario'],undefined);
     assert.equal(días(abrir({almacén:suya.almacén}).página)({date:'2099-01-01',days:[{id:'c'}]}).days[0].title,'Today','En inglés, el guardado con el día de hoy vale más que el que viaja');
+    const parcial={date:hoy,days:[{id:'2026-01-01'}],unread:[hoy]},respuestas=[parcial,hoyEn];
+    const reintento=abrir({almacén:{'faraday-idioma':'en'},responder:()=>({status:200,data:respuestas.shift()})}).página;
+    const pendiente={id:'p',text:'¿Cuántos?'};
+    reintento.DAILY_CALENDAR=reintento.FaradayCalendario({date:hoy,days:[{id:hoy,questions:[pendiente]}]});
+    await reintento.fetch('/api/calendar');assert.equal(pendiente.text,'¿Cuántos?');
+    await reintento.fetch('/api/calendar');assert.equal(pendiente.text,'How many?','Si el día faltaba en la primera lectura, se traduce al reintentar');
+    const anterior={id:'p',revision:1,answer:10},corregida={...anterior,revision:2,answer:17};
+    const cambio=abrir({almacén:{'faraday-idioma':'en'},responder:()=>({status:200,data:{date:hoy,days:[{id:hoy,questions:[corregida]}]}})}).página;
+    cambio.DAILY_CALENDAR=cambio.FaradayCalendario({date:hoy,days:[{id:hoy,questions:[anterior]}]});
+    await cambio.fetch('/api/calendar');assert.equal(anterior.answer,10,'Una revisión distinta no puede cambiar la respuesta de la pregunta abierta');
   }
 
   // Un día que el servidor no ha podido leer no borra del teléfono el que ya se tenía; los anteriores al primero que viene, sí.

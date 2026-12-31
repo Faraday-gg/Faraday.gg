@@ -5,10 +5,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 
-const VISIBLES=/\s(?:aria-label|aria-description|title|placeholder|alt|label|content)="([^"]*)"/g;
+const VISIBLES=/\s(?:aria-label|aria-description|aria-roledescription|aria-valuetext|title|placeholder|alt|label|content)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/gi;
 // De un trozo de HTML (o de texto suelto) queda lo que se lee: el texto y los atributos que se ven o se dicen en voz alta.
 export function visibleDe(trozo){
-  const atributos=[...trozo.matchAll(VISIBLES)].map(uno=>uno[1]);
+  const atributos=[...trozo.matchAll(VISIBLES)].map(uno=>uno[1]??uno[2]??uno[3]);
   const texto=trozo.replace(/<!--[\s\S]*?-->/g,' ').replace(/<(script|style)\b[\s\S]*?<\/\1>/g,' ').replace(/<\/?[a-z!][^<>]*(>|$)/gi,' ').replace(/^[^<>]*"[^<>]*>/,' ');
   return [texto,...atributos].map(uno=>uno.replace(/&nbsp;|&#160;/g,' ').replace(/\s+/g,' ').trim()).filter(Boolean);
 }

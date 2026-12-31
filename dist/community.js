@@ -265,7 +265,8 @@ function pasarDeDia(){
   document.dispatchEvent(new CustomEvent('faraday:dia',{detail:{antes,día:hoy}}));return true;
 }
 const sinRed=()=>window.navigator?.onLine===false||window.FaradayApp?.conectada===false;
-const preguntasDe=day=>(day?.questions||[]).map(q=>q.id).join();
+// El calendario inglés puede sustituir al de respaldo con los mismos identificadores y otra revisión o traducción.
+const preguntasDe=day=>(day?.questions||[]).map(q=>window.I18n?.idioma==='en'?JSON.stringify([q.id,q.revision??1,q.answer,q.title]):q.id).join();
 // Un lunes que el servidor no ha podido leer no viene en el calendario y sale en `unread`: se vuelve a pedir enseguida,
 // cada vez más despacio (además del minuto de siempre), sin recargar.
 let unreadTries=0,unreadTimer=0;

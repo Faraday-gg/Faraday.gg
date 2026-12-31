@@ -16,9 +16,11 @@ function abrir({url='https://faraday.test/',local={},cookie='',sesión={},app=fa
   const document={title:'Hola',documentElement:{lang:'es',dataset:{i18nNs:'index'},classList:{add:uno=>clases.add(uno),remove:uno=>clases.delete(uno)}},addEventListener(){},write:uno=>escrito.push(uno),
     querySelector:()=>null,querySelectorAll:()=>[],get cookie(){if(conCookies==='denegadas')throw Error('Acceso denegado');return galleta},set cookie(valor){if(conCookies===true)galleta=valor.split(';')[0]}};
   const página={document,URL,localStorage:caja(local),sessionStorage:caja(sesión),navigator:{language:idiomas},history:{state:null,replaceState:(a,b,c)=>{dice.url=c}},location:{href:url,reload:()=>{dice.recargas++}},setTimeout(){}};
+  página.Headers=Headers;página.fetch=async(ruta,opciones)=>({ruta,opciones,cookie:galleta});
   página.window=página;if(app)página.FaradayApp={ios:true};
   vm.runInNewContext(fuente,página);
-  return {...dice,I18n:página.I18n,document,escrito:escrito.join(''),clases,local,sesión,get cookie(){return galleta},get recargas(){return dice.recargas}};
+  document.readyState='loading';if(!dice.recargas)página.I18n.completarCalendario();
+  return {...dice,I18n:página.I18n,fetch:página.fetch,document,escrito:escrito.join(''),clases,local,sesión,get cookie(){return galleta},get recargas(){return dice.recargas}};
 }
 {
   const es=abrir();
@@ -67,6 +69,20 @@ function abrir({url='https://faraday.test/',local={},cookie='',sesión={},app=fa
   const otro=abrir();otro.I18n.cambiar('fr');otro.I18n.cambiar('es');assert.equal(otro.recargas,0);
   otro.I18n.cambiar('en');assert.equal(otro.recargas,1);assert.equal(otro.cookie,'faraday_idioma=en');
 }
+// Otra pestaña puede cambiar la cookie con una partida abierta. El idioma de sus peticiones sigue siendo el de su pantalla.
+{
+  const web=abrir(),opciones={method:'POST',headers:{'Content-Type':'application/json'},body:'{}'};
+  web.document.cookie='faraday_idioma=en';
+  const pedido=await web.fetch('/api/duelo',opciones);
+  assert.equal(pedido.cookie,'faraday_idioma=en');assert.equal(new Headers(pedido.opciones.headers).get('X-Faraday-Idioma'),'es');
+  assert.equal(new Headers(pedido.opciones.headers).get('content-type'),'application/json');assert.equal(pedido.opciones.body,'{}');
+  assert.equal((await web.fetch('https://otro.test/api/duelo',opciones)).opciones,opciones);
+  assert.equal((await abrir({app:true}).fetch('/api/duelo',opciones)).opciones,opciones);
+  const sinCookie=abrir({url:'https://faraday.test/?idioma=en',conCookies:false});
+  assert.equal(new Headers((await sinCookie.fetch('/api/day')).opciones.headers).get('X-Faraday-Idioma'),'en');
+  assert.match(sinCookie.escrito,/daily-content\.js\?idioma=en/,'Sin cookie, el primer calendario también tiene que llegar en inglés');
+  for(const caso of [{cookie:'faraday_idioma=en'},{app:true,url:'https://faraday.test/?idioma=en'}])assert.doesNotMatch(abrir(caso).escrito,/daily-content/);
+}
 // En index.html va el primero y sin defer.
 assert.match(fs.readFileSync(new URL('../dist/index.html',import.meta.url),'utf8'),/<head>\s*<meta charset="utf-8">\s*<script src="i18n\.js"><\/script>/);
 
@@ -97,6 +113,7 @@ for(const [código,...debe] of [
   ["x.setAttribute('aria-label','cerrar')",'cerrar'],["x.textContent='abrir'",'abrir'],["c.fillText('real',1,2)",'real'],["x=`<p ${a?'title=\"Hola\"':'hidden'}>`",'Hola'],
   ["const t=I18n.de('x');t`<b>${n} ${n>1?'puntos':'punto'}</b>`",'puntos','punto'],["x='te quedan de la otra'",'te quedan de la otra'],["throw Error('No se pudo')",'No se pudo'],
   ["const r={month:'Cada mes',year:'Cada año',day:'numeric'}",'Cada mes','Cada año'],
+  ["const planes={month:'mensual',year:'anual'}",'mensual','anual'],
   ["x.append('abrir',icono,'cerrar');x.insertAdjacentText('beforeend','volver')",'abrir','cerrar','volver'],
   ["x.innerHTML='<i title=abrir>Salir</i>'",'abrir','Salir'],
   ["x.innerHTML='<i title=\"'+(ok?'abrir':'cerrar')+'\">Ver</i>'",'abrir','cerrar','Ver'],
