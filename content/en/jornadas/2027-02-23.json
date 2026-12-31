@@ -51,11 +51,11 @@
     "jornada-2027-02-23-2": {
       "revision": 1,
       "tag": "Inca jigsaw",
-      "title": "How many 1.5-ton cars does the biggest stone at Sacsayhuamán, the Inca fortress in Cusco, weigh?",
+      "title": "How many 1.5-metric-ton cars does the biggest stone at Sacsayhuamán, the Inca fortress in Cusco, weigh?",
       "detail": "It fits its neighbors so tightly that not even a sheet of paper gets in. No cement, no cranes and no wheels.",
       "unit": "cars",
       "math": "128 metric tons ÷ 1.5 = 85 cars.",
-      "assumptions": "It's an estimate: the ones we've found range from 125 to almost 200 metric tons. We use 128, one of the more cautious. The 1.5-ton car is an assumption.",
+      "assumptions": "It's an estimate: the ones we've found range from 125 to almost 200 metric tons. We use 128, one of the more cautious. The 1.5-metric-ton car is an assumption.",
       "confidence": "Documented figure + model",
       "sources": [
         {
@@ -71,7 +71,7 @@
         "heading": "Eighty-five cars in a single stone",
         "steps": [
           "One person can drag a few dozen kilos at most. It would take hundreds pulling at once.",
-          "A hundred tons is already 67 cars. This one is well past that.",
+          "A hundred metric tons is already 67 cars. This one is well past that.",
           "It weighs as much as 85 cars. The Incas moved it with ropes, ramps and a great many people who had no choice."
         ]
       },

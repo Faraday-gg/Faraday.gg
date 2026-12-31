@@ -65,8 +65,8 @@
   },
   "estable-comida-aguacates": {
     "es": "¿Cuánto aguacate había para cada persona en Estados Unidos?",
-    "title": "How much avocado was there for each person in the United States?",
-    "detail": "USDA divides the annual food supply by the population.",
+    "title": "How much avocado was there per person in the United States?",
+    "detail": "The USDA divides the annual food supply by the population.",
     "unit": "kg per person per year",
     "source": {
       "title": "USDA ERS · Food Availability",
@@ -336,7 +336,7 @@
   "estable-comida-arandanos": {
     "es": "¿Qué cantidad de arándanos azules frescos había disponible por persona en Estados Unidos?",
     "title": "How many kilos of fresh blueberries were available per person in the United States?",
-    "detail": "USDA divides the annual food supply by the population.",
+    "detail": "The USDA divides the annual food supply by the population.",
     "unit": "kg per person per year",
     "source": {
       "title": "USDA ERS · Food Availability",
@@ -350,7 +350,7 @@
   "estable-comida-pomelos": {
     "es": "¿Qué cantidad de pomelo fresco había disponible por persona en Estados Unidos?",
     "title": "How much fresh grapefruit was available per person in the United States?",
-    "detail": "USDA divides the annual food supply by the population.",
+    "detail": "The USDA divides the annual food supply by the population.",
     "unit": "kg per person per year",
     "source": {
       "title": "USDA ERS · Food Availability",
@@ -641,8 +641,8 @@
   },
   "estable-comida-congeladas": {
     "es": "¿Qué cantidad de productos de papa congelados había disponible por persona en Estados Unidos?",
-    "title": "How much frozen potato product was available per person in the United States?",
-    "detail": "USDA divides the annual food supply by the population.",
+    "title": "How many kilos of frozen potato products were available per person in the United States?",
+    "detail": "The USDA divides the annual food supply by the population.",
     "unit": "kg per person per year",
     "source": {
       "title": "USDA ERS · Food Availability",
@@ -994,7 +994,7 @@
   "estable-comida-mozzarella": {
     "es": "¿Qué cantidad de mozzarella había disponible por persona en Estados Unidos?",
     "title": "How much mozzarella was available per person in the United States?",
-    "detail": "USDA divides the annual food supply by the population.",
+    "detail": "The USDA divides the annual food supply by the population.",
     "unit": "kg per person per year",
     "source": {
       "title": "USDA ERS · Food Availability",
@@ -1022,7 +1022,7 @@
   "estable-comida-yogur": {
     "es": "¿Qué cantidad de yogur había disponible por persona en Estados Unidos?",
     "title": "How much yogurt was available per person in the United States?",
-    "detail": "USDA divides the annual food supply by the population.",
+    "detail": "The USDA divides the annual food supply by the population.",
     "unit": "kg per person per year",
     "source": {
       "title": "USDA ERS · Food Availability",
@@ -1100,7 +1100,7 @@
   "estable-comida-naranja": {
     "es": "¿Qué cantidad de jugo de naranja había disponible por persona en Estados Unidos?",
     "title": "How much orange juice was available per person in the United States?",
-    "detail": "USDA divides the annual food supply by the population.",
+    "detail": "The USDA divides the annual food supply by the population.",
     "unit": "liters per person per year",
     "source": {
       "title": "USDA ERS · Food Availability",
@@ -1262,7 +1262,7 @@
   "estable-comida-mangos": {
     "es": "¿Qué cantidad de mango fresco había disponible por persona en Estados Unidos?",
     "title": "How much fresh mango was available per person in the United States?",
-    "detail": "USDA divides the annual food supply by the population.",
+    "detail": "The USDA divides the annual food supply by the population.",
     "unit": "kg per person per year",
     "source": {
       "title": "USDA ERS · Food Availability",
@@ -1820,7 +1820,7 @@
   "estable-comida-fresas": {
     "es": "¿Qué cantidad de fresas frescas había disponible por persona en Estados Unidos?",
     "title": "How many kilos of fresh strawberries were available per person in the United States?",
-    "detail": "USDA divides the annual food supply by the population.",
+    "detail": "The USDA divides the annual food supply by the population.",
     "unit": "kg per person per year",
     "source": {
       "title": "USDA ERS · Food Availability",
@@ -1834,7 +1834,7 @@
   "estable-comida-pinya": {
     "es": "¿Qué cantidad de piña fresca había disponible por persona en Estados Unidos?",
     "title": "How much fresh pineapple was available per person in the United States?",
-    "detail": "USDA divides the annual food supply by the population.",
+    "detail": "The USDA divides the annual food supply by the population.",
     "unit": "kg per person per year",
     "source": {
       "title": "USDA ERS · Food Availability",
@@ -2143,7 +2143,7 @@
   "estable-comida-helado": {
     "es": "¿Qué cantidad de helado tradicional había disponible por persona en Estados Unidos?",
     "title": "How much regular ice cream was available per person in the United States?",
-    "detail": "USDA divides the annual food supply by the population.",
+    "detail": "The USDA divides the annual food supply by the population.",
     "unit": "kg per person per year",
     "source": {
       "title": "USDA ERS · Food Availability",

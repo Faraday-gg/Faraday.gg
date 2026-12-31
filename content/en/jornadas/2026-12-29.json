@@ -47,7 +47,7 @@
     "jornada-2026-12-29-2": {
       "revision": 1,
       "tag": "The return of the lynx",
-      "title": "In 2002 there were only 94 Iberian lynxes left. How many times larger was the population in 2025?",
+      "title": "In 2002 there were only 94 Iberian lynxes left. By what factor had the population grown by 2025?",
       "detail": "It came close to being the first cat species to go extinct since the saber-toothed cats. This is one of nature's best happy endings.",
       "unit": "times",
       "math": "The 2025 census counted 2,663 lynxes in Spain and Portugal. 2,663 ÷ 94 = 28 times more.",

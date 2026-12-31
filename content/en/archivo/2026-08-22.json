@@ -6,7 +6,7 @@
       "revision": 1,
       "tag": "Red refreshment",
       "title": "How many soda cans would you fill with all the blood in an adult?",
-      "detail": "It’s pure arithmetic, no draining anyone: a 65 kg person and 330 ml cans. Hold the fizz, please.",
+      "detail": "It’s pure arithmetic, no draining anyone: a 65 kg person and 33 cl cans. Hold the fizz, please.",
       "unit": "cans",
       "math": "A 65 kg person has about 5 liters of blood. A standard can in Europe is 330 ml: 5,000 ÷ 330 ≈ 15.2 cans.",
       "assumptions": "We use the 65 kg example; blood is roughly 1/13 of body weight, so it varies from person to person.",
@@ -33,7 +33,7 @@
     "archivo-2026-08-22-2": {
       "revision": 1,
       "tag": "Record leap",
-      "title": "How many large pizzas in a row does the world long jump record measure?",
+      "title": "How many family-size pizzas in a row does the world long jump record measure?",
       "detail": "Mike Powell’s jump in Tokyo in 1991, measured in 40 cm family-size pizzas laid in a row, edge to edge. No eating any before you’ve measured.",
       "unit": "pizzas",
       "math": "The world record is 8.95 m. With 40 cm pizzas (0.40 m): 8.95 ÷ 0.40 ≈ 22.4 pizzas.",
@@ -57,7 +57,7 @@
     "archivo-2026-08-22-3": {
       "revision": 1,
       "tag": "Monumental dusting",
-      "title": "If you cleaned one column every 15 minutes, how many hours would it take to clean all the columns in the Mosque–Cathedral of Córdoba?",
+      "title": "If you cleaned one column every 15 minutes, how many hours would it take to clean all the columns in the Mosque-Cathedral of Córdoba?",
       "detail": "Feather duster, ladder, and no breaks. Only the columns still standing today count.",
       "unit": "hours",
       "math": "The building still has about 850 columns of jasper, onyx, marble, granite, and porphyry. 850 × 15 minutes = 12,750 minutes; divided by 60, 212.5 hours.",
@@ -65,7 +65,7 @@
       "confidence": "Documented figure + model",
       "sources": [
         {
-          "title": "Wikipedia · Mosque–Cathedral of Córdoba",
+          "title": "Wikipedia · Mosque-Cathedral of Córdoba",
           "fact": "The current building has approximately 850 columns of jasper, onyx, marble, granite, and porphyry; the original mosque had about 120."
         }
       ],

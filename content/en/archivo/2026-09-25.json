@@ -81,7 +81,7 @@
       "detail": "Line up the lollipops invented by Enric Bernat. Use the brand’s own production figure. Each Chupa Chups lollipop measures 11 cm, stick included.",
       "unit": "km",
       "math": "Chupa Chups says it set a production record in 2006 with 3,015,585 lollipops in one day. At 11 cm each, 3,015,585 × 0.11 = 331,714 m, about 331.7 km.",
-      "assumptions": "Assume 11 cm per lollipop. The company doesn’t say which factory set the record. Its figure excludes the combined daily output of all factories.",
+      "assumptions": "Assume 11 cm per lollipop. The company doesn’t say which factory set the record. It’s not the daily total for all its factories.",
       "confidence": "Documented figure + model",
       "sources": [
         {

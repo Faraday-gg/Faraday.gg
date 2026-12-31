@@ -65,9 +65,9 @@
       "reasoning": {
         "heading": "Two giants on the same scale",
         "steps": [
-          "A hippo weighs as much as a big car, about a ton and a half. A blue whale is around 100-150 metric tons, so we’re talking about a hundred hippos or so.",
+          "A hippo weighs as much as a big car, about a metric ton and a half. A blue whale is around 100-150 metric tons, so we’re talking about a hundred hippos or so.",
           "150,000 kg divided by 1,500 kg per hippo is exactly 100. The order of magnitude is clear: a three-digit herd.",
-          "With the real figures, 149,685 kg of whale divided by 1,546 kg of hippo gives 96.8. A hippo is a ton-and-a-half beast, and it still takes almost a hundred of them to match the whale."
+          "With the real figures, 149,685 kg of whale divided by 1,546 kg of hippo gives 96.8. A hippo is a beast of a metric ton and a half, and it still takes almost a hundred of them to match the whale."
         ]
       },
       "calc": {

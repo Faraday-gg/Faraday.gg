@@ -141,7 +141,7 @@
     },
     "piloto-v2-6": {
       "revision": 2,
-      "tag": "The pitch, with extra cheese",
+      "tag": "The field, with extra cheese",
       "title": "How many medium pizzas would add up to the same area as the grass at Real Madrid’s Bernabéu stadium?",
       "detail": "Pizzas 32 cm in diameter. Compare areas, as if you could rearrange the dough with no waste. No need to work out how to fit circles together.",
       "unit": "pizzas",
@@ -552,7 +552,7 @@
       "revision": 2,
       "tag": "Pool coffee, hold the chlorine",
       "title": "How many espressos would fill the pool from the Singapore 2025 World Championships?",
-      "detail": "Each espresso adds 30 ml. Just coffee, no cream and no room for the swimmer. It’s the competition pool, not a backyard one.",
+      "detail": "Each espresso adds 30 ml. Just coffee, no crema and no room for the swimmer. It’s the competition pool, not a backyard one.",
       "unit": "espressos",
       "math": "The pool measures 50 × 26 × 3 m: 3,900,000 liters. At 0.03 liters per espresso: 130 million coffees.",
       "assumptions": "An ideal 30 ml espresso. Geometric volume of the pool up to its nominal depth.",

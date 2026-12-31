@@ -74,7 +74,7 @@
       "reasoning": {
         "heading": "Turn the ship into grams",
         "steps": [
-          "An ocean liner weighs tens of thousands of tons and a coin just a few grams, so the answer has to be in the billions.",
+          "An ocean liner weighs tens of thousands of metric tons and a coin just a few grams, so the answer has to be in the billions.",
           "50,000 metric tons is 50 billion grams; at 7.5 g per coin, that’s about 6.7 billion euros in loose change.",
           "The Titanic displaced about 53,149 metric tons, which gives 7.087 billion coins. Almost one for every person on the planet: quite the collection for one ship."
         ]

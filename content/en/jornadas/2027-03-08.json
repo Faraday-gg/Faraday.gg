@@ -100,16 +100,16 @@
     "jornada-2027-03-08-3": {
       "revision": 1,
       "tag": "The queen of goals",
-      "title": "If Marta played a 38-game league season at her World Cup pace, how many goals would she score?",
-      "detail": "The Brazilian is the top scorer in Women's World Cup history: nobody has more. We count every game she's played in them up to 2023. We haven't asked the goalkeepers.",
+      "title": "If Marta played a 38-match league season at her World Cup pace, how many goals would she score?",
+      "detail": "The Brazilian is the top scorer in Women's World Cup history: nobody has more. We count every match she's played in them up to 2023. We haven't asked the goalkeepers.",
       "unit": "goals",
-      "math": "17 goals ÷ 23 games × 38 games = 28.1 goals.",
-      "assumptions": "Data up to the 2023 World Cup, the latest one played. Full games and short appearances count the same. The 38-game league is an assumption.",
+      "math": "17 goals ÷ 23 matches × 38 matches = 28.1 goals.",
+      "assumptions": "Data up to the 2023 World Cup, the latest one played. Full matches and short appearances count the same. The 38-match league is an assumption.",
       "confidence": "Documented figure + calculation",
       "sources": [
         {
           "title": "FOX Sports · Marta's World Cup career by the numbers",
-          "fact": "Marta has played 23 games and scored 17 goals at World Cups."
+          "fact": "Marta has played 23 matches and scored 17 goals at World Cups."
         },
         {
           "title": "Guinness World Records · Most goals scored in FIFA World Cup Finals",
@@ -119,8 +119,8 @@
       "reasoning": {
         "heading": "A scorer with a crown",
         "steps": [
-          "A very good forward scores one goal every two games: over 38, that would be 19.",
-          "Marta does better: 17 goals in 23 games, almost three every four.",
+          "A very good forward scores one goal every two matches: over 38, that would be 19.",
+          "Marta does better: 17 goals in 23 matches, almost three every four.",
           "Over a full season it would be 28.1 goals. And that's against the best national teams in the world."
         ]
       },
@@ -132,11 +132,11 @@
             "value": "17"
           },
           {
-            "label": "World Cup games",
+            "label": "World Cup matches",
             "value": "÷ 23"
           },
           {
-            "label": "Games in a season",
+            "label": "Matches in a season",
             "value": "× 38"
           }
         ],

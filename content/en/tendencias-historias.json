@@ -319,7 +319,7 @@
   },
   "historia-comida-arandanos": {
     "es": "¿Qué cantidad de arándanos azules frescos había disponible por persona en Estados Unidos?",
-    "title": "What amount of fresh blueberries was available per person in the United States?",
+    "title": "How many kilos of fresh blueberries were available per person in the United States?",
     "detail": "The USDA divides the annual food supply by the population.",
     "unit": "kg per person per year",
     "source": {
@@ -637,7 +637,7 @@
   },
   "historia-comida-congeladas": {
     "es": "¿Qué cantidad de productos de papa congelados había disponible por persona en Estados Unidos?",
-    "title": "What amount of frozen potato products was available per person in the United States?",
+    "title": "How many kilos of frozen potato products were available per person in the United States?",
     "detail": "The USDA divides the annual food supply by the population.",
     "unit": "kg per person per year",
     "source": {
@@ -1167,7 +1167,7 @@
   },
   "historia-comida-cerezas": {
     "es": "¿Qué cantidad de cerezas frescas había disponible por persona en Estados Unidos?",
-    "title": "What amount of fresh cherries was available per person in the United States?",
+    "title": "How many kilos of fresh cherries were available per person in the United States?",
     "detail": "The USDA divides the annual food supply by the population.",
     "unit": "kg per person per year",
     "source": {
@@ -1282,7 +1282,7 @@
       "license": "Public data"
     },
     "context": {
-      "story": "The liters include both direct juice and reconstituted juice. Apples sold whole are measured in another series."
+      "story": "The liters include both not-from-concentrate and reconstituted juice. Apples sold whole are measured in another series."
     }
   },
   "historia-f1-ganadores": {
@@ -1379,7 +1379,7 @@
   },
   "historia-comida-chips": {
     "es": "¿Qué cantidad de papas fritas de bolsa había disponible por persona en Estados Unidos?",
-    "title": "What amount of potato chips was available per person in the United States?",
+    "title": "How many kilos of potato chips were available per person in the United States?",
     "detail": "The USDA divides the annual food supply by the population.",
     "unit": "kg per person per year",
     "source": {
@@ -1527,7 +1527,7 @@
   },
   "historia-espacio-lupa": {
     "es": "¿Cuántos planetas se encontraban gracias a una lupa gravitatoria?",
-    "title": "How many planets were found thanks to a gravitational magnifying glass?",
+    "title": "How many planets were found thanks to a gravitational lens?",
     "detail": "The archive classifies this method as gravitational microlensing.",
     "unit": "planets per year",
     "source": {
@@ -1697,7 +1697,7 @@
   },
   "historia-comida-fresas": {
     "es": "¿Qué cantidad de fresas frescas había disponible por persona en Estados Unidos?",
-    "title": "What amount of fresh strawberries was available per person in the United States?",
+    "title": "How many kilos of fresh strawberries were available per person in the United States?",
     "detail": "The USDA divides the annual food supply by the population.",
     "unit": "kg per person per year",
     "source": {

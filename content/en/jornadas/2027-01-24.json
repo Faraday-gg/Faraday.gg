@@ -58,7 +58,7 @@
     "jornada-2027-01-24-2": {
       "revision": 1,
       "tag": "One more coat",
-      "title": "Counting every time the Eiffel Tower has been painted, how many 6-ton elephants does all that paint weigh?",
+      "title": "Counting every time the Eiffel Tower has been painted, how many 6-metric-ton elephants does all that paint weigh?",
       "detail": "It gets repainted about every seven years, by hand, with brushes. It has been red, yellow and brown.",
       "unit": "elephants",
       "math": "It has been painted 20 times with about 60 metric tons each time: 1,200 metric tons, 200 elephants.",

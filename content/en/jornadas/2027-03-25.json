@@ -5,7 +5,7 @@
     "jornada-2027-03-25-1": {
       "revision": 1,
       "tag": "Bridge for sale",
-      "title": "In 1968, London sold its bridge to a businessman, who rebuilt it in Arizona. How many dollars did each block of granite work out at?",
+      "title": "In 1968, London sold its bridge to a businessman, who rebuilt it in Arizona. How many dollars did each block of granite work out to?",
       "detail": "We split the price of the bridge among the 10,276 blocks of its exterior, which were numbered for the trip. These are 1968 dollars and don't include shipping, which cost a good deal more.",
       "unit": "dollars",
       "math": "2,460,000 dollars ÷ 10,276 blocks = 239 dollars per block.",

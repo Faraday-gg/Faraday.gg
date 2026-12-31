@@ -66,7 +66,7 @@
   "nor-eg-use-elec-kh-pc": {
     "es": "¿Cuánta electricidad se consumía por persona en Noruega?",
     "title": "How much electricity was used per person in Norway?",
-    "detail": "Divides the whole country's electricity use by its population. It also counts what businesses and industry use.",
+    "detail": "Divides the whole country's electricity use by its population. It also counts what stores and industry use.",
     "unit": "kWh per person",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -99,7 +99,7 @@
   "esp-eg-use-elec-kh-pc": {
     "es": "¿Cuánta electricidad se consumía por persona en España?",
     "title": "How much electricity was used per person in Spain?",
-    "detail": "Divides the whole country's electricity use by its population. It also counts what businesses and industry use.",
+    "detail": "Divides the whole country's electricity use by its population. It also counts what stores and industry use.",
     "unit": "kWh per person",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -132,7 +132,7 @@
   "fra-st-int-arvl": {
     "es": "¿Cuántas llegadas de turistas internacionales registraba Francia?",
     "title": "How many international tourist arrivals did France record?",
-    "detail": "These are arrivals, not unique people. Depending on the national source, they may be recorded at the border or at accommodations.",
+    "detail": "These are arrivals, not unique people. Depending on the national source, they may be recorded at the border or at lodgings.",
     "unit": "million arrivals",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -164,7 +164,7 @@
   },
   "col-it-cel-sets-p2": {
     "es": "¿Cuántas líneas móviles había por cada 100 personas en Colombia?",
-    "title": "How many mobile lines were there for every 100 people in Colombia?",
+    "title": "How many cell phone lines were there for every 100 people in Colombia?",
     "detail": "One person can have several lines. The value can go above 100.",
     "unit": "lines per 100 people",
     "source": {
@@ -230,7 +230,7 @@
   },
   "chn-it-cel-sets-p2": {
     "es": "¿Cuántas líneas móviles había por cada 100 personas en China?",
-    "title": "How many mobile lines were there for every 100 people in China?",
+    "title": "How many cell phone lines were there for every 100 people in China?",
     "detail": "One person can have several lines. The value can go above 100.",
     "unit": "lines per 100 people",
     "source": {
@@ -263,8 +263,8 @@
   },
   "jpn-is-air-psgr": {
     "es": "¿Cuántos pasajeros transportaban las aerolíneas registradas en Japón?",
-    "title": "How many passengers did airlines registered in Japan carry?",
-    "detail": "Adds up domestic and international trips. One person can count several times.",
+    "title": "How many passengers flew on airlines registered in Japan?",
+    "detail": "Adds up domestic and international trips. The same person can count several times.",
     "unit": "million passengers",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -296,8 +296,8 @@
   },
   "mex-is-air-psgr": {
     "es": "¿Cuántos pasajeros transportaban las aerolíneas registradas en México?",
-    "title": "How many passengers did airlines registered in Mexico carry?",
-    "detail": "Adds up domestic and international trips. One person can count several times.",
+    "title": "How many passengers flew on airlines registered in Mexico?",
+    "detail": "Adds up domestic and international trips. The same person can count several times.",
     "unit": "million passengers",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -395,8 +395,8 @@
   },
   "wld-ag-lnd-frst-zs": {
     "es": "¿Qué parte de la superficie terrestre del mundo era bosque?",
-    "title": "What share of the world's land area was forest?",
-    "detail": "Counts forest area as defined by the FAO. Excludes trees in agricultural use and city parks.",
+    "title": "How much of the world's land area was forest?",
+    "detail": "Counts forest area as defined by the FAO. Excludes trees grown for farming and city parks.",
     "unit": "% of land area",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -428,7 +428,7 @@
   },
   "ken-it-cel-sets-p2": {
     "es": "¿Cuántas líneas móviles había por cada 100 personas en Kenia?",
-    "title": "How many mobile lines were there for every 100 people in Kenya?",
+    "title": "How many cell phone lines were there for every 100 people in Kenya?",
     "detail": "One person can have several lines. The value can go above 100.",
     "unit": "lines per 100 people",
     "source": {
@@ -462,7 +462,7 @@
   "bra-eg-use-elec-kh-pc": {
     "es": "¿Cuánta electricidad se consumía por persona en Brasil?",
     "title": "How much electricity was used per person in Brazil?",
-    "detail": "Divides the whole country's electricity use by its population. It also counts what businesses and industry use.",
+    "detail": "Divides the whole country's electricity use by its population. It also counts what stores and industry use.",
     "unit": "kWh per person",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -494,8 +494,8 @@
   },
   "usa-ag-yld-crel-kg": {
     "es": "¿Cuánto cereal se cosechaba por hectárea en Estados Unidos?",
-    "title": "How much cereal was harvested per hectare in the United States?",
-    "detail": "Groups cereals harvested for dry grain, such as corn, wheat, and rice.",
+    "title": "How much grain was harvested per hectare in the United States?",
+    "detail": "Covers cereals harvested for dry grain, such as corn, wheat, and rice.",
     "unit": "metric tons per hectare",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -561,7 +561,7 @@
   "esp-eg-elc-rnew-zs": {
     "es": "¿Cuánta electricidad se generaba con renovables en España?",
     "title": "How much electricity was generated from renewables in Spain?",
-    "detail": "Includes water, wind, and sun, among other sources. The percentage is of electricity generation.",
+    "detail": "Includes water, wind, and sun, among other sources. The percentage is of all electricity generated.",
     "unit": "% of electricity generated",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -594,7 +594,7 @@
   "dnk-eg-elc-rnew-zs": {
     "es": "¿Cuánta electricidad se generaba con renovables en Dinamarca?",
     "title": "How much electricity was generated from renewables in Denmark?",
-    "detail": "Includes water, wind, and sun, among other sources. The percentage is of electricity generation.",
+    "detail": "Includes water, wind, and sun, among other sources. The percentage is of all electricity generated.",
     "unit": "% of electricity generated",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -627,7 +627,7 @@
   "esp-it-net-user-zs": {
     "es": "¿Cuánta gente usaba Internet en España?",
     "title": "How many people used the internet in Spain?",
-    "detail": "Counts people who went online in the previous three months, from anywhere.",
+    "detail": "Counts people who had gone online in the previous three months, from anywhere.",
     "unit": "% of the population",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -659,8 +659,8 @@
   },
   "esp-ag-yld-crel-kg": {
     "es": "¿Cuánto cereal se cosechaba por hectárea en España?",
-    "title": "How much cereal was harvested per hectare in Spain?",
-    "detail": "Groups cereals harvested for dry grain, such as corn, wheat, and rice.",
+    "title": "How much grain was harvested per hectare in Spain?",
+    "detail": "Covers cereals harvested for dry grain, such as corn, wheat, and rice.",
     "unit": "metric tons per hectare",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -759,7 +759,7 @@
   "mex-it-net-user-zs": {
     "es": "¿Cuánta gente usaba Internet en México?",
     "title": "How many people used the internet in Mexico?",
-    "detail": "Counts people who went online in the previous three months, from anywhere.",
+    "detail": "Counts people who had gone online in the previous three months, from anywhere.",
     "unit": "% of the population",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -791,8 +791,8 @@
   },
   "bra-ag-lnd-frst-zs": {
     "es": "¿Qué parte de la superficie terrestre de Brasil era bosque?",
-    "title": "What share of Brazil's land area was forest?",
-    "detail": "Counts forest area as defined by the FAO. Excludes trees in agricultural use and city parks.",
+    "title": "How much of Brazil's land area was forest?",
+    "detail": "Counts forest area as defined by the FAO. Excludes trees grown for farming and city parks.",
     "unit": "% of land area",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -825,7 +825,7 @@
   "esp-st-int-arvl": {
     "es": "¿Cuántas llegadas de turistas internacionales registraba España?",
     "title": "How many international tourist arrivals did Spain record?",
-    "detail": "These are arrivals, not unique people. Depending on the national source, they may be recorded at the border or at accommodations.",
+    "detail": "These are arrivals, not unique people. Depending on the national source, they may be recorded at the border or at lodgings.",
     "unit": "million arrivals",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -891,7 +891,7 @@
   "ind-it-net-user-zs": {
     "es": "¿Cuánta gente usaba Internet en India?",
     "title": "How many people used the internet in India?",
-    "detail": "Counts people who went online in the previous three months, from anywhere.",
+    "detail": "Counts people who had gone online in the previous three months, from anywhere.",
     "unit": "% of the population",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -924,7 +924,7 @@
   "chl-eg-elc-rnew-zs": {
     "es": "¿Cuánta electricidad se generaba con renovables en Chile?",
     "title": "How much electricity was generated from renewables in Chile?",
-    "detail": "Includes water, wind, and sun, among other sources. The percentage is of electricity generation.",
+    "detail": "Includes water, wind, and sun, among other sources. The percentage is of all electricity generated.",
     "unit": "% of electricity generated",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -956,8 +956,8 @@
   },
   "cri-ag-lnd-frst-zs": {
     "es": "¿Qué parte de la superficie terrestre de Costa Rica era bosque?",
-    "title": "What share of Costa Rica's land area was forest?",
-    "detail": "Counts forest area as defined by the FAO. Excludes trees in agricultural use and city parks.",
+    "title": "How much of Costa Rica's land area was forest?",
+    "detail": "Counts forest area as defined by the FAO. Excludes trees grown for farming and city parks.",
     "unit": "% of land area",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -1055,8 +1055,8 @@
   },
   "esp-is-air-psgr": {
     "es": "¿Cuántos pasajeros transportaban las aerolíneas registradas en España?",
-    "title": "How many passengers did airlines registered in Spain carry?",
-    "detail": "Adds up domestic and international trips. One person can count several times.",
+    "title": "How many passengers flew on airlines registered in Spain?",
+    "detail": "Adds up domestic and international trips. The same person can count several times.",
     "unit": "million passengers",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -1089,7 +1089,7 @@
   "mex-st-int-arvl": {
     "es": "¿Cuántas llegadas de turistas internacionales registraba México?",
     "title": "How many international tourist arrivals did Mexico record?",
-    "detail": "These are arrivals, not unique people. Depending on the national source, they may be recorded at the border or at accommodations.",
+    "detail": "These are arrivals, not unique people. Depending on the national source, they may be recorded at the border or at lodgings.",
     "unit": "million arrivals",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -1121,8 +1121,8 @@
   },
   "mex-ag-yld-crel-kg": {
     "es": "¿Cuánto cereal se cosechaba por hectárea en México?",
-    "title": "How much cereal was harvested per hectare in Mexico?",
-    "detail": "Groups cereals harvested for dry grain, such as corn, wheat, and rice.",
+    "title": "How much grain was harvested per hectare in Mexico?",
+    "detail": "Covers cereals harvested for dry grain, such as corn, wheat, and rice.",
     "unit": "metric tons per hectare",
     "source": {
       "title": "World Bank · World Development Indicators",
