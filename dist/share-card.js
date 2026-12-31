@@ -127,11 +127,16 @@
   }
   const playLink = () => window.Circuito ? `Juega conmigo: ${Circuito.link(location.origin + location.pathname)}` : 'Juega en faraday.gg';
 
+  // «Yo dije…», en la unidad en la que se respondió (unidades.js).
+  function said(q, guess) {
+    const {tu} = window.Unidades.resultado(q.id, q, guess);
+    return {figure: whole(tu.cifra), unit: tu.unidad};
+  }
   async function draw(day, guesses, edition, sum, withPhoto = true) {
     await fonts();
     // Con avatar, las marcas, la media y la llamada se van a la derecha y él queda de pie a la izquierda.
     const me = await avatarShot('full', 640), mid = me ? 700 : W / 2;
-    const q = day.questions[sum.pick], guess = guesses[sum.pick];
+    const q = day.questions[sum.pick], mine = said(q, guesses[sum.pick]);
     const tone = TONES[window.CATEGORIES?.[q.category]?.tone] || TONES.coral;
     const photo = withPhoto ? await loadImage(q.image?.src) : null;
     const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
@@ -202,8 +207,8 @@
     if (!photo && room > 120) drawIcon(ctx, q.category, W / 2, ty + 30 + room / 2, Math.min(room, 300), tone);
     ctx.fillStyle = '#f2ece0'; roundRect(ctx, cx + pad, boxY, half, BOX, 32); ctx.fill();
     ctx.fillStyle = '#4d5359'; ctx.font = `800 24px ${FONT}`; ctx.fillText('YO DIJE', cx + pad + 32, boxY + 54);
-    ctx.fillStyle = INK; fit(ctx, whole(guess), half - 64, 400, 84, NUM, 24); ctx.fillText(whole(guess), cx + pad + 32, boxY + 146);
-    ctx.fillStyle = '#4d5359'; ctx.font = `600 28px ${FONT}`; ctx.fillText(wrap(ctx, q.unit, half - 64, 1)[0], cx + pad + 32, boxY + 196);
+    ctx.fillStyle = INK; fit(ctx, mine.figure, half - 64, 400, 84, NUM, 24); ctx.fillText(mine.figure, cx + pad + 32, boxY + 146);
+    ctx.fillStyle = '#4d5359'; ctx.font = `600 28px ${FONT}`; ctx.fillText(wrap(ctx, mine.unit, half - 64, 1)[0], cx + pad + 32, boxY + 196);
 
     const rx = cx + pad + half + 24;
     ctx.save(); roundRect(ctx, rx, boxY, half, BOX, 32); ctx.clip();
@@ -382,8 +387,8 @@
       const blob = await render(day, guesses, edition, sum);
       if (state !== token) return;
       token.blob = blob; token.url = URL.createObjectURL(blob);
-      const q = day.questions[sum.pick];
-      img.alt = `Tarjeta de Faraday.gg, reto N.º\u00a0${edition}. Pregunta destacada: ${q.title} Yo dije ${whole(guesses[sum.pick])} ${q.unit}; la cifra real va tapada. Marcas: ${sum.marks.map(m => MARK_LABEL[m]).join(', ')}. Distancia media ${times(sum.average)}.${sum.golden ? ' Variante dorada: ¡Casi casi!' : ''}`;
+      const q = day.questions[sum.pick], mine = said(q, guesses[sum.pick]);
+      img.alt = `Tarjeta de Faraday.gg, reto N.º\u00a0${edition}. Pregunta destacada: ${q.title} Yo dije ${mine.figure} ${mine.unit}; la cifra real va tapada. Marcas: ${sum.marks.map(m => MARK_LABEL[m]).join(', ')}. Distancia media ${times(sum.average)}.${sum.golden ? ' Variante dorada: ¡Casi casi!' : ''}`;
       img.src = token.url; img.hidden = false; loading.hidden = true;
     } catch {
       if (state !== token) return;

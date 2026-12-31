@@ -135,7 +135,7 @@ async function uploadLocalDays(progress){
 // Con él se van sus ligas (daban la insignia «En equipo» a quien quedaba), su borrador de pregunta y qué mensajes ha
 // leído. También el reloj, las notas y la cifra a medias de cada pregunta: quien entre después empieza el reto con los suyos, y las
 // pistas que desbloqueó. El apodo vuelve a ser uno de los que se ponen solos.
-const LEAVING=/^(casi-casi:(v2:|preguntas:|workspace:|ligas:|circuito:perfil$|comunidad:borrador$|borradores$|pistas$)|faraday:(amigos-leido|relojes)$)/;
+const LEAVING=/^(casi-casi:(v2:|preguntas:|workspace:|ligas:|circuito:perfil$|comunidad:borrador$|borradores$|pistas$|respondido-en$)|faraday:(amigos-leido|relojes)$)/;
 function leaveAccount(player){
   syncTurn++;lastSync=null; // Lo que se hubiera preguntado antes de salir ya no vale.
   currentAccount=null;anonymousPlayer=validPlayer(player)?player:crypto.randomUUID();
@@ -348,8 +348,10 @@ function distributionSvg(q,guess,{bins,low,high,count,simulated}){
   const outside=ownLog<low?'left':ownLog>high?'right':'',own=outside==='left'?20:outside==='right'?540:position(ownLog),answer=position(0);
   const label=outside==='left'?'‹ Tú':outside==='right'?'Tú ›':'Tú',tagWidth=outside?50:40,tagX=Math.max(20,Math.min(540-tagWidth,own-tagWidth/2)),
     // «Simulación» va a la derecha; si la chapa «Tú» cae ahí, pasa a la izquierda. 125 es su ancho con la letra del móvil y algo de aire.
-    simLeft=tagX+tagWidth>540-125;
-  return `<svg class="distribution-svg" viewBox="0 0 560 214" role="img" aria-label="${simulated?(window.FaradayApp?'Distribución de ejemplo':'Distribución simulada'):count+' respuestas de otros jugadores'}. Tu estimación ${format(guess)}; referencia ${format(q.answer)}. Escala logarítmica."><path class="chart-grid" d="M20 166H540"/><g class="distribution-bars">${bars}</g><path class="reference-line" d="M${answer} 40V172"/><path class="guess-line" d="M${own} 36V172"/><rect class="you-tag" x="${tagX}" y="10" width="${tagWidth}" height="24" rx="12"/><text class="you-tag-text" x="${tagX+tagWidth/2}" y="27" text-anchor="middle">${label}</text><text class="axis-label" x="20" y="192">${compactNumber(q.answer*10**low)}</text><text class="axis-label answer-axis" x="${answer}" y="192" text-anchor="middle">${compactNumber(q.answer)}</text><text class="axis-label" x="540" y="192" text-anchor="end">${compactNumber(q.answer*10**high)}</text><text class="axis-caption" x="${answer}" y="209" text-anchor="middle">real</text>${simulated?`<text class="chart-sim-label" x="${simLeft?20:540}" y="26" text-anchor="${simLeft?'start':'end'}">simulación</text>`:''}</svg>`;
+    simLeft=tagX+tagWidth>540-125,
+    // Las cifras del eje, en la unidad en la que se respondió: son las de «Tú» y «Real» de encima.
+    {convertir,tu}=enSuUnidad(q,guess);
+  return `<svg class="distribution-svg" viewBox="0 0 560 214" role="img" aria-label="${simulated?(window.FaradayApp?'Distribución de ejemplo':'Distribución simulada'):count+' respuestas de otros jugadores'}. Tu estimación ${format(tu.cifra)}; referencia ${format(convertir(q.answer))}. Escala logarítmica."><path class="chart-grid" d="M20 166H540"/><g class="distribution-bars">${bars}</g><path class="reference-line" d="M${answer} 40V172"/><path class="guess-line" d="M${own} 36V172"/><rect class="you-tag" x="${tagX}" y="10" width="${tagWidth}" height="24" rx="12"/><text class="you-tag-text" x="${tagX+tagWidth/2}" y="27" text-anchor="middle">${label}</text><text class="axis-label" x="20" y="192">${compactNumber(convertir(q.answer*10**low))}</text><text class="axis-label answer-axis" x="${answer}" y="192" text-anchor="middle">${compactNumber(convertir(q.answer))}</text><text class="axis-label" x="540" y="192" text-anchor="end">${compactNumber(convertir(q.answer*10**high))}</text><text class="axis-caption" x="${answer}" y="209" text-anchor="middle">real</text>${simulated?`<text class="chart-sim-label" x="${simLeft?20:540}" y="26" text-anchor="${simLeft?'start':'end'}">simulación</text>`:''}</svg>`;
 }
 document.addEventListener('click',event=>{const button=event.target.closest('[data-refresh-distribution]');if(!button)return;const index=activeDay.questions.findIndex(q=>q.id===button.dataset.refreshDistribution);if(index>=0)loadDistribution(activeDay.questions[index],getGuesses(activeDay)[index])});
 
