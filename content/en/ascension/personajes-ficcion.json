@@ -3,7 +3,12 @@
   "title": "Name a fictional character",
   "description": "From a fairy tale, novel, comic, movie, TV show, cartoon or video game. Real people don't count.",
   "answers": {
-    "Mickey Mouse": "Mickey Mouse",
+    "Mickey Mouse": {
+      "name": "Mickey Mouse",
+      "aliases": [
+        "Mickey"
+      ]
+    },
     "Spider-Man": {
       "name": "Spider-Man",
       "aliases": [
@@ -63,13 +68,44 @@
       ]
     },
     "Goofy": "Goofy",
-    "Minnie Mouse": "Minnie Mouse",
+    "Minnie Mouse": {
+      "name": "Minnie Mouse",
+      "aliases": [
+        "Minnie"
+      ]
+    },
     "Pluto": "Pluto",
-    "Winnie the Pooh": "Winnie the Pooh",
-    "Bart Simpson": "Bart Simpson",
-    "Lisa Simpson": "Lisa Simpson",
-    "Marge Simpson": "Marge Simpson",
-    "Iron Man": "Iron Man",
+    "Winnie the Pooh": {
+      "name": "Winnie the Pooh",
+      "aliases": [
+        "Pooh",
+        "Pooh Bear"
+      ]
+    },
+    "Bart Simpson": {
+      "name": "Bart Simpson",
+      "aliases": [
+        "Bart"
+      ]
+    },
+    "Lisa Simpson": {
+      "name": "Lisa Simpson",
+      "aliases": [
+        "Lisa"
+      ]
+    },
+    "Marge Simpson": {
+      "name": "Marge Simpson",
+      "aliases": [
+        "Marge"
+      ]
+    },
+    "Iron Man": {
+      "name": "Iron Man",
+      "aliases": [
+        "Tony Stark"
+      ]
+    },
     "Capitán América": {
       "name": "Captain America",
       "aliases": [
@@ -101,8 +137,18 @@
     "Robin": "Robin",
     "Deadpool": "Deadpool",
     "Thanos": "Thanos",
-    "Hermione Granger": "Hermione Granger",
-    "Ron Weasley": "Ron Weasley",
+    "Hermione Granger": {
+      "name": "Hermione Granger",
+      "aliases": [
+        "Hermione"
+      ]
+    },
+    "Ron Weasley": {
+      "name": "Ron Weasley",
+      "aliases": [
+        "Ron"
+      ]
+    },
     "Voldemort": "Voldemort",
     "Dumbledore": "Dumbledore",
     "Luke Skywalker": "Luke Skywalker",
@@ -234,7 +280,12 @@
         "Sheriff Woody"
       ]
     },
-    "Buzz Lightyear": "Buzz Lightyear",
+    "Buzz Lightyear": {
+      "name": "Buzz Lightyear",
+      "aliases": [
+        "Buzz"
+      ]
+    },
     "Nemo": "Nemo",
     "Dory": "Dory",
     "Rayo McQueen": {
@@ -404,8 +455,19 @@
     },
     "Walter White": "Walter White",
     "Jon Nieve": "Jon Snow",
-    "Daenerys Targaryen": "Daenerys Targaryen",
-    "Sheldon Cooper": "Sheldon Cooper",
+    "Daenerys Targaryen": {
+      "name": "Daenerys Targaryen",
+      "aliases": [
+        "Daenerys",
+        "Khaleesi"
+      ]
+    },
+    "Sheldon Cooper": {
+      "name": "Sheldon Cooper",
+      "aliases": [
+        "Sheldon"
+      ]
+    },
     "El Chavo": {
       "name": "El Chavo",
       "aliases": [
@@ -434,9 +496,20 @@
         "Wednesday"
       ]
     },
-    "Hannibal Lecter": "Hannibal Lecter",
+    "Hannibal Lecter": {
+      "name": "Hannibal Lecter",
+      "aliases": [
+        "Hannibal",
+        "Dr. Lecter"
+      ]
+    },
     "Forrest Gump": "Forrest Gump",
-    "Tyrion Lannister": "Tyrion Lannister",
+    "Tyrion Lannister": {
+      "name": "Tyrion Lannister",
+      "aliases": [
+        "Tyrion"
+      ]
+    },
     "Pocahontas": "Pocahontas",
     "Bella Durmiente": {
       "name": "Sleeping Beauty",
@@ -455,7 +528,12 @@
       ]
     },
     "Pepito Grillo": "Jiminy Cricket",
-    "Maggie Simpson": "Maggie Simpson",
+    "Maggie Simpson": {
+      "name": "Maggie Simpson",
+      "aliases": [
+        "Maggie"
+      ]
+    },
     "Ned Flanders": "Ned Flanders",
     "Señor Burns": {
       "name": "Mr. Burns",
@@ -496,8 +574,18 @@
         "Abraham Simpson"
       ]
     },
-    "Nelson Muntz": "Nelson Muntz",
-    "Ralph Wiggum": "Ralph Wiggum",
+    "Nelson Muntz": {
+      "name": "Nelson Muntz",
+      "aliases": [
+        "Nelson"
+      ]
+    },
+    "Ralph Wiggum": {
+      "name": "Ralph Wiggum",
+      "aliases": [
+        "Ralph"
+      ]
+    },
     "Skinner": {
       "name": "Principal Skinner",
       "aliases": [
@@ -534,8 +622,18 @@
       ]
     },
     "Peter Griffin": "Peter Griffin",
-    "Stewie Griffin": "Stewie Griffin",
-    "Brian Griffin": "Brian Griffin",
+    "Stewie Griffin": {
+      "name": "Stewie Griffin",
+      "aliases": [
+        "Stewie"
+      ]
+    },
+    "Brian Griffin": {
+      "name": "Brian Griffin",
+      "aliases": [
+        "Brian"
+      ]
+    },
     "Lois Griffin": "Lois Griffin",
     "Eric Cartman": {
       "name": "Eric Cartman",
@@ -671,8 +769,18 @@
       ]
     },
     "Jane Porter": "Jane Porter",
-    "Judy Hopps": "Judy Hopps",
-    "Nick Wilde": "Nick Wilde",
+    "Judy Hopps": {
+      "name": "Judy Hopps",
+      "aliases": [
+        "Judy"
+      ]
+    },
+    "Nick Wilde": {
+      "name": "Nick Wilde",
+      "aliases": [
+        "Nick"
+      ]
+    },
     "Ralph el Demoledor": "Wreck-It Ralph",
     "Vanellope": {
       "name": "Vanellope von Schweetz",
@@ -704,7 +812,12 @@
         "James P. Sullivan"
       ]
     },
-    "Mike Wazowski": "Mike Wazowski",
+    "Mike Wazowski": {
+      "name": "Mike Wazowski",
+      "aliases": [
+        "Mike"
+      ]
+    },
     "Boo": "Boo",
     "WALL-E": "WALL-E",
     "EVA": "EVE",
@@ -801,7 +914,12 @@
     "Diego": "Diego",
     "Grinch": "The Grinch",
     "Lorax": "The Lorax",
-    "Jack Skellington": "Jack Skellington",
+    "Jack Skellington": {
+      "name": "Jack Skellington",
+      "aliases": [
+        "Jack the Pumpkin King"
+      ]
+    },
     "Sally": "Sally",
     "Emily": {
       "name": "Emily",
@@ -846,8 +964,18 @@
         "Emmett Brown"
       ]
     },
-    "Freddy Krueger": "Freddy Krueger",
-    "Jason Voorhees": "Jason Voorhees",
+    "Freddy Krueger": {
+      "name": "Freddy Krueger",
+      "aliases": [
+        "Freddy"
+      ]
+    },
+    "Jason Voorhees": {
+      "name": "Jason Voorhees",
+      "aliases": [
+        "Jason"
+      ]
+    },
     "Michael Myers": "Michael Myers",
     "Chucky": "Chucky",
     "Pennywise": "Pennywise",
@@ -948,7 +1076,12 @@
     "Will Turner": "Will Turner",
     "Elizabeth Swann": "Elizabeth Swann",
     "Davy Jones": "Davy Jones",
-    "Katniss Everdeen": "Katniss Everdeen",
+    "Katniss Everdeen": {
+      "name": "Katniss Everdeen",
+      "aliases": [
+        "Katniss"
+      ]
+    },
     "Peeta": {
       "name": "Peeta Mellark",
       "aliases": [
@@ -960,16 +1093,36 @@
     "Jacob Black": "Jacob Black",
     "Christian Grey": "Christian Grey",
     "Anastasia Steele": "Anastasia Steele",
-    "Severus Snape": "Severus Snape",
-    "Sirius Black": "Sirius Black",
+    "Severus Snape": {
+      "name": "Severus Snape",
+      "aliases": [
+        "Snape"
+      ]
+    },
+    "Sirius Black": {
+      "name": "Sirius Black",
+      "aliases": [
+        "Sirius"
+      ]
+    },
     "Hagrid": "Hagrid",
     "Draco Malfoy": "Draco Malfoy",
     "Dobby": "Dobby",
     "Hedwig": "Hedwig",
     "Luna Lovegood": "Luna Lovegood",
-    "Neville Longbottom": "Neville Longbottom",
+    "Neville Longbottom": {
+      "name": "Neville Longbottom",
+      "aliases": [
+        "Neville"
+      ]
+    },
     "Bellatrix Lestrange": "Bellatrix Lestrange",
-    "Ginny Weasley": "Ginny Weasley",
+    "Ginny Weasley": {
+      "name": "Ginny Weasley",
+      "aliases": [
+        "Ginny"
+      ]
+    },
     "Minerva McGonagall": "Minerva McGonagall",
     "Dolores Umbridge": "Dolores Umbridge",
     "Aragorn": "Aragorn",
@@ -994,7 +1147,14 @@
     "Arwen": "Arwen",
     "Galadriel": "Galadriel",
     "Boromir": "Boromir",
-    "Obi-Wan Kenobi": "Obi-Wan Kenobi",
+    "Obi-Wan Kenobi": {
+      "name": "Obi-Wan Kenobi",
+      "aliases": [
+        "Obi-Wan",
+        "Obi Wan",
+        "Ben Kenobi"
+      ]
+    },
     "Padmé Amidala": {
       "name": "Padmé Amidala",
       "aliases": [
@@ -1011,7 +1171,12 @@
     "Darth Maul": "Darth Maul",
     "Boba Fett": "Boba Fett",
     "C-3PO": "C-3PO",
-    "Lando Calrissian": "Lando Calrissian",
+    "Lando Calrissian": {
+      "name": "Lando Calrissian",
+      "aliases": [
+        "Lando"
+      ]
+    },
     "Jabba el Hutt": {
       "name": "Jabba the Hutt",
       "aliases": [
@@ -1031,7 +1196,12 @@
     },
     "Grogu": "Grogu",
     "Jar Jar Binks": "Jar Jar Binks",
-    "Ahsoka Tano": "Ahsoka Tano",
+    "Ahsoka Tano": {
+      "name": "Ahsoka Tano",
+      "aliases": [
+        "Ahsoka"
+      ]
+    },
     "Viuda Negra": {
       "name": "Black Widow",
       "aliases": [
@@ -1051,7 +1221,13 @@
         "T'Challa"
       ]
     },
-    "Doctor Strange": "Doctor Strange",
+    "Doctor Strange": {
+      "name": "Doctor Strange",
+      "aliases": [
+        "Stephen Strange",
+        "Dr. Strange"
+      ]
+    },
     "Capitana Marvel": {
       "name": "Captain Marvel",
       "aliases": [
@@ -1073,7 +1249,12 @@
       ]
     },
     "Groot": "Groot",
-    "Rocket Raccoon": "Rocket Raccoon",
+    "Rocket Raccoon": {
+      "name": "Rocket Raccoon",
+      "aliases": [
+        "Rocket"
+      ]
+    },
     "Star-Lord": {
       "name": "Star-Lord",
       "aliases": [
@@ -1178,7 +1359,12 @@
       ]
     },
     "Lex Luthor": "Lex Luthor",
-    "Lois Lane": "Lois Lane",
+    "Lois Lane": {
+      "name": "Lois Lane",
+      "aliases": [
+        "Lois"
+      ]
+    },
     "Supergirl": "Supergirl",
     "Aquaman": "Aquaman",
     "Linterna Verde": {
@@ -1189,7 +1375,12 @@
     },
     "Cyborg": "Cyborg",
     "Shazam": "Shazam",
-    "Harley Quinn": "Harley Quinn",
+    "Harley Quinn": {
+      "name": "Harley Quinn",
+      "aliases": [
+        "Harley"
+      ]
+    },
     "Pingüino": {
       "name": "The Penguin",
       "aliases": [
@@ -1294,7 +1485,12 @@
     },
     "Speedy Gonzales": "Speedy Gonzales",
     "Marvin el Marciano": "Marvin the Martian",
-    "Lola Bunny": "Lola Bunny",
+    "Lola Bunny": {
+      "name": "Lola Bunny",
+      "aliases": [
+        "Lola"
+      ]
+    },
     "Pepe Le Pew": "Pepé Le Pew",
     "Vilma Picapiedra": {
       "name": "Wilma Flintstone",
@@ -1477,7 +1673,12 @@
     "Nami": "Nami",
     "Sanji": "Sanji",
     "Chopper": "Chopper",
-    "Ash Ketchum": "Ash Ketchum",
+    "Ash Ketchum": {
+      "name": "Ash Ketchum",
+      "aliases": [
+        "Ash"
+      ]
+    },
     "Misty": "Misty",
     "Brock": "Brock",
     "Meowth": "Meowth",
@@ -1529,7 +1730,13 @@
         "Noby"
       ]
     },
-    "Light Yagami": "Light Yagami",
+    "Light Yagami": {
+      "name": "Light Yagami",
+      "aliases": [
+        "Light",
+        "Kira"
+      ]
+    },
     "L": "L",
     "Ryuk": "Ryuk",
     "Eren Jaeger": {
@@ -1587,7 +1794,12 @@
         "Shadow"
       ]
     },
-    "Crash Bandicoot": "Crash Bandicoot",
+    "Crash Bandicoot": {
+      "name": "Crash Bandicoot",
+      "aliases": [
+        "Crash"
+      ]
+    },
     "Spyro": "Spyro",
     "Kratos": "Kratos",
     "Master Chief": "Master Chief",
@@ -1603,7 +1815,12 @@
     "Sub-Zero": "Sub-Zero",
     "Cloud Strife": "Cloud Strife",
     "Sephiroth": "Sephiroth",
-    "Mega Man": "Mega Man",
+    "Mega Man": {
+      "name": "Mega Man",
+      "aliases": [
+        "Megaman"
+      ]
+    },
     "Ezio Auditore": "Ezio Auditore",
     "Altaïr": {
       "name": "Altaïr",
@@ -1630,18 +1847,49 @@
     "Leon S. Kennedy": "Leon S. Kennedy",
     "Jill Valentine": "Jill Valentine",
     "Rayman": "Rayman",
-    "Jesse Pinkman": "Jesse Pinkman",
-    "Saul Goodman": "Saul Goodman",
+    "Jesse Pinkman": {
+      "name": "Jesse Pinkman",
+      "aliases": [
+        "Jesse"
+      ]
+    },
+    "Saul Goodman": {
+      "name": "Saul Goodman",
+      "aliases": [
+        "Saul",
+        "Jimmy McGill"
+      ]
+    },
     "Gus Fring": "Gus Fring",
-    "Cersei Lannister": "Cersei Lannister",
+    "Cersei Lannister": {
+      "name": "Cersei Lannister",
+      "aliases": [
+        "Cersei"
+      ]
+    },
     "Jaime Lannister": "Jaime Lannister",
-    "Arya Stark": "Arya Stark",
-    "Sansa Stark": "Sansa Stark",
+    "Arya Stark": {
+      "name": "Arya Stark",
+      "aliases": [
+        "Arya"
+      ]
+    },
+    "Sansa Stark": {
+      "name": "Sansa Stark",
+      "aliases": [
+        "Sansa"
+      ]
+    },
     "Ned Stark": "Ned Stark",
     "Khal Drogo": "Khal Drogo",
     "Bran Stark": "Bran Stark",
     "Mike Wheeler": "Mike Wheeler",
-    "Dustin Henderson": "Dustin Henderson",
+    "Dustin Henderson": {
+      "name": "Dustin Henderson",
+      "aliases": [
+        "Dustin"
+      ]
+    },
     "Vecna": {
       "name": "Vecna",
       "aliases": [
@@ -1649,7 +1897,12 @@
       ]
     },
     "Demogorgon": "Demogorgon",
-    "Will Byers": "Will Byers",
+    "Will Byers": {
+      "name": "Will Byers",
+      "aliases": [
+        "Will"
+      ]
+    },
     "Jim Hopper": {
       "name": "Jim Hopper",
       "aliases": [
@@ -1657,25 +1910,75 @@
       ]
     },
     "Steve Harrington": "Steve Harrington",
-    "Rachel Green": "Rachel Green",
-    "Ross Geller": "Ross Geller",
-    "Monica Geller": "Monica Geller",
+    "Rachel Green": {
+      "name": "Rachel Green",
+      "aliases": [
+        "Rachel"
+      ]
+    },
+    "Ross Geller": {
+      "name": "Ross Geller",
+      "aliases": [
+        "Ross"
+      ]
+    },
+    "Monica Geller": {
+      "name": "Monica Geller",
+      "aliases": [
+        "Monica"
+      ]
+    },
     "Chandler Bing": {
       "name": "Chandler Bing",
       "aliases": [
         "Chandler"
       ]
     },
-    "Joey Tribbiani": "Joey Tribbiani",
-    "Phoebe Buffay": "Phoebe Buffay",
+    "Joey Tribbiani": {
+      "name": "Joey Tribbiani",
+      "aliases": [
+        "Joey"
+      ]
+    },
+    "Phoebe Buffay": {
+      "name": "Phoebe Buffay",
+      "aliases": [
+        "Phoebe"
+      ]
+    },
     "Barney Stinson": "Barney Stinson",
     "Ted Mosby": "Ted Mosby",
-    "Leonard Hofstadter": "Leonard Hofstadter",
+    "Leonard Hofstadter": {
+      "name": "Leonard Hofstadter",
+      "aliases": [
+        "Leonard"
+      ]
+    },
     "Penny": "Penny",
-    "Howard Wolowitz": "Howard Wolowitz",
-    "Raj Koothrappali": "Raj Koothrappali",
-    "Michael Scott": "Michael Scott",
-    "Dwight Schrute": "Dwight Schrute",
+    "Howard Wolowitz": {
+      "name": "Howard Wolowitz",
+      "aliases": [
+        "Howard"
+      ]
+    },
+    "Raj Koothrappali": {
+      "name": "Raj Koothrappali",
+      "aliases": [
+        "Raj"
+      ]
+    },
+    "Michael Scott": {
+      "name": "Michael Scott",
+      "aliases": [
+        "Michael"
+      ]
+    },
+    "Dwight Schrute": {
+      "name": "Dwight Schrute",
+      "aliases": [
+        "Dwight"
+      ]
+    },
     "Gregory House": {
       "name": "Dr. House",
       "aliases": [
@@ -1694,15 +1997,30 @@
     "Nairobi": "Nairobi",
     "Denver": "Denver",
     "Rick Grimes": "Rick Grimes",
-    "Daryl Dixon": "Daryl Dixon",
+    "Daryl Dixon": {
+      "name": "Daryl Dixon",
+      "aliases": [
+        "Daryl"
+      ]
+    },
     "Negan": "Negan",
     "Thomas Shelby": "Thomas Shelby",
     "Ragnar Lothbrok": "Ragnar Lothbrok",
     "Blair Waldorf": "Blair Waldorf",
     "Serena van der Woodsen": "Serena van der Woodsen",
     "Carrie Bradshaw": "Carrie Bradshaw",
-    "Fox Mulder": "Fox Mulder",
-    "Dana Scully": "Dana Scully",
+    "Fox Mulder": {
+      "name": "Fox Mulder",
+      "aliases": [
+        "Mulder"
+      ]
+    },
+    "Dana Scully": {
+      "name": "Dana Scully",
+      "aliases": [
+        "Scully"
+      ]
+    },
     "MacGyver": "MacGyver",
     "Michael Knight": "Michael Knight",
     "Kitt": "KITT",
@@ -1720,7 +2038,12 @@
       ]
     },
     "Carlton Banks": "Carlton Banks",
-    "Steve Urkel": "Steve Urkel",
+    "Steve Urkel": {
+      "name": "Steve Urkel",
+      "aliases": [
+        "Urkel"
+      ]
+    },
     "Alf": "ALF",
     "Quico": "Quico",
     "La Chilindrina": {
@@ -1892,9 +2215,20 @@
     "Long John Silver": "Long John Silver",
     "Jim Hawkins": "Jim Hawkins",
     "Tom Sawyer": "Tom Sawyer",
-    "Huckleberry Finn": "Huckleberry Finn",
+    "Huckleberry Finn": {
+      "name": "Huckleberry Finn",
+      "aliases": [
+        "Huck Finn",
+        "Huck"
+      ]
+    },
     "Oliver Twist": "Oliver Twist",
-    "Ebenezer Scrooge": "Ebenezer Scrooge",
+    "Ebenezer Scrooge": {
+      "name": "Ebenezer Scrooge",
+      "aliases": [
+        "Scrooge"
+      ]
+    },
     "David Copperfield": "David Copperfield",
     "Dr. Jekyll": {
       "name": "Dr. Jekyll",
@@ -1934,7 +2268,12 @@
         "Gatsby"
       ]
     },
-    "Holden Caulfield": "Holden Caulfield",
+    "Holden Caulfield": {
+      "name": "Holden Caulfield",
+      "aliases": [
+        "Holden"
+      ]
+    },
     "Lolita": "Lolita",
     "El Principito": "The Little Prince",
     "Fantasma de la Ópera": "The Phantom of the Opera",
@@ -1956,7 +2295,13 @@
       ]
     },
     "Gerónimo Stilton": "Geronimo Stilton",
-    "Greg Heffley": "Greg Heffley",
+    "Greg Heffley": {
+      "name": "Greg Heffley",
+      "aliases": [
+        "Greg",
+        "Diary of a Wimpy Kid"
+      ]
+    },
     "Capitán Calzoncillos": "Captain Underpants",
     "Percy Jackson": "Percy Jackson",
     "Lisbeth Salander": "Lisbeth Salander",
@@ -2052,7 +2397,12 @@
     "Nibbler": "Nibbler",
     "Amy Wong": "Amy Wong",
     "Hermes Conrad": "Hermes Conrad",
-    "Glenn Quagmire": "Glenn Quagmire",
+    "Glenn Quagmire": {
+      "name": "Glenn Quagmire",
+      "aliases": [
+        "Quagmire"
+      ]
+    },
     "Butters": {
       "name": "Butters Stotch",
       "aliases": [
@@ -2085,7 +2435,13 @@
       ]
     },
     "Madre Gothel": "Mother Gothel",
-    "Flynn Rider": "Flynn Rider",
+    "Flynn Rider": {
+      "name": "Flynn Rider",
+      "aliases": [
+        "Flynn",
+        "Eugene Fitzherbert"
+      ]
+    },
     "Pascal": "Pascal",
     "Tamatoa": "Tamatoa",
     "Hans": {
@@ -3253,8 +3609,19 @@
     "Lily Aldrin": "Lily Aldrin",
     "Robin Scherbatsky": "Robin Scherbatsky",
     "Amy Farrah Fowler": "Amy Farrah Fowler",
-    "Jim Halpert": "Jim Halpert",
-    "Pam Beesly": "Pam Beesly",
+    "Jim Halpert": {
+      "name": "Jim Halpert",
+      "aliases": [
+        "Jim"
+      ]
+    },
+    "Pam Beesly": {
+      "name": "Pam Beesly",
+      "aliases": [
+        "Pam",
+        "Pam Halpert"
+      ]
+    },
     "Phil Dunphy": "Phil Dunphy",
     "Claire Dunphy": "Claire Dunphy",
     "Haley Dunphy": "Haley Dunphy",
@@ -3272,8 +3639,18 @@
         "Kramer"
       ]
     },
-    "George Costanza": "George Costanza",
-    "Elaine Benes": "Elaine Benes",
+    "George Costanza": {
+      "name": "George Costanza",
+      "aliases": [
+        "Costanza"
+      ]
+    },
+    "Elaine Benes": {
+      "name": "Elaine Benes",
+      "aliases": [
+        "Elaine"
+      ]
+    },
     "Derek Shepherd": {
       "name": "Derek Shepherd",
       "aliases": [
@@ -3312,7 +3689,13 @@
     "Elena Gilbert": "Elena Gilbert",
     "Dean Winchester": "Dean Winchester",
     "Sam Winchester": "Sam Winchester",
-    "Buffy Summers": "Buffy Summers",
+    "Buffy Summers": {
+      "name": "Buffy Summers",
+      "aliases": [
+        "Buffy",
+        "Buffy the Vampire Slayer"
+      ]
+    },
     "Spike": "Spike",
     "Chuck Bass": "Chuck Bass",
     "Nate Archibald": "Nate Archibald",
@@ -3943,7 +4326,12 @@
       ]
     },
     "Big Bird": "Big Bird",
-    "Oscar el Gruñón": "Oscar the Grouch",
+    "Oscar el Gruñón": {
+      "name": "Oscar the Grouch",
+      "aliases": [
+        "Oscar"
+      ]
+    },
     "Conde Draco": {
       "name": "Count von Count",
       "aliases": [
@@ -4171,7 +4559,12 @@
     "Harvey Specter": "Harvey Specter",
     "Mike Ross": "Mike Ross",
     "Jake Peralta": "Jake Peralta",
-    "Ron Swanson": "Ron Swanson",
+    "Ron Swanson": {
+      "name": "Ron Swanson",
+      "aliases": [
+        "Swanson"
+      ]
+    },
     "Angela Channing": "Angela Channing",
     "J.R. Ewing": "J.R. Ewing",
     "Kunta Kinte": "Kunta Kinte",
@@ -6296,7 +6689,12 @@
     "Raymond Holt": "Raymond Holt",
     "Rosa Díaz": "Rosa Diaz",
     "Amy Santiago": "Amy Santiago",
-    "Leslie Knope": "Leslie Knope",
+    "Leslie Knope": {
+      "name": "Leslie Knope",
+      "aliases": [
+        "Leslie"
+      ]
+    },
     "Andy Dwyer": "Andy Dwyer",
     "April Ludgate": "April Ludgate",
     "Stringer Bell": "Stringer Bell",

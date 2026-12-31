@@ -941,7 +941,12 @@
     },
     "Los ilusionautas": "The Illusionauts",
     "Garbancito de la Mancha": "Garbancito de la Mancha",
-    "El mago de los sueños": "The Wizard of Dreams",
+    "El mago de los sueños": {
+      "name": "The Dream Wizard",
+      "aliases": [
+        "The Wizard of Dreams"
+      ]
+    },
     "Peraustrinia 2004": "Peraustrinia 2004",
     "El bosque animado": "The Living Forest",
     "El sueño de una noche de San Juan": "Midsummer Dream",
@@ -1935,21 +1940,23 @@
         "Magos y gigantes"
       ]
     },
-    "Las leyendas: El origen": {
-      "name": "Las leyendas: El origen",
-      "aliases": [
-        "Legend Quest: The Origin"
-      ]
-    },
+    "Las leyendas: El origen": "Legend Quest: The Origin",
     "Héroes verdaderos": "True Heroes",
     "Trapito": "Trapito",
     "Mil intentos y un invento": {
-      "name": "Mil intentos y un invento",
+      "name": "Anteojito and Antifaz: A Thousand Attempts and One Invention",
       "aliases": [
-        "A Thousand Tries and One Invention"
+        "A Thousand Tries and One Invention",
+        "A Thousand Attempts and One Invention",
+        "Anteojito and Antifaz"
       ]
     },
-    "Ico, el caballito valiente": "Ico, the Brave Little Horse",
+    "Ico, el caballito valiente": {
+      "name": "Ico, the Brave Horse",
+      "aliases": [
+        "Ico, the Brave Little Horse"
+      ]
+    },
     "Dibu: La película": "Dibu: The Movie",
     "Cóndor Crux": "Condor Crux",
     "Ánima Buenos Aires": "Anima Buenos Aires",
@@ -1980,19 +1987,21 @@
     "El libro de Lila": "Lila's Book",
     "Elpidio Valdés": "Elpidio Valdés",
     "Meñique": {
-      "name": "Meñique",
+      "name": "Tom Little and the Magic Mirror",
       "aliases": [
-        "Little Thumb"
+        "Little Thumb",
+        "Tom Little",
+        "The Princess and the Magic Mirror"
       ]
     },
-    "El ladrón de sueños": "The Dream Thief",
+    "El ladrón de sueños": {
+      "name": "El ladrón de sueños",
+      "aliases": [
+        "The Dream Thief"
+      ]
+    },
     "Gisaku": "Gisaku",
-    "El armario del tiempo": {
-      "name": "El armario del tiempo",
-      "aliases": [
-        "The Time Closet"
-      ]
-    },
+    "El armario del tiempo": "The Time Closet",
     "Pinocho 3000": "Pinocchio 3000",
     "Deep": "Deep",
     "Bikes": "Bikes",

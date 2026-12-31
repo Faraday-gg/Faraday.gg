@@ -364,7 +364,7 @@
     "Peep toes": {"name": "Peep-toe shoes", "aliases": ["peep toes", "open-toed shoes"]},
     "Kitten heels": {"name": "Kitten heels", "aliases": ["low heels"]},
     "Mary Janes": {"name": "Mary Janes", "aliases": ["Mary Jane shoes"]},
-    "Salones": {"name": "Court shoes", "aliases": ["pump", "court shoe"]},
+    "Salones": {"name": "Classic pumps", "aliases": ["pump", "court shoe", "court shoes"]},
     "Sandalias romanas": {"name": "Gladiator sandals", "aliases": ["Roman sandals"]},
     "Sandalias cangrejeras": {"name": "Jelly shoes", "aliases": ["jelly sandals", "jellies"]},
     "Botas mosqueteras": {"name": "Thigh-high boots", "aliases": ["knee-high boots", "over-the-knee boots", "thigh highs", "thigh boots"]},

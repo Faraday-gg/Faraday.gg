@@ -327,7 +327,12 @@
       ]
     },
     "sundanés": "Sundanese",
-    "tagalo": "Tagalog",
+    "tagalo": {
+      "name": "Tagalog",
+      "aliases": [
+        "Filipino"
+      ]
+    },
     "tailandés": "Thai",
     "tamil": "Tamil",
     "tártaro": "Tatar",

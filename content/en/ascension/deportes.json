@@ -254,7 +254,7 @@
     "Colpbol": "Colpbol",
     "Sepak takraw": {"name": "Sepak takraw", "aliases": ["kick volleyball"]},
     "Snowkite": "Snowkiting",
-    "Salto pasiego": {"name": "Pasiego jump", "aliases": ["Cantabrian pole vaulting", "pole leaping"]},
+    "Salto pasiego": {"name": "Salto pasiego", "aliases": ["Cantabrian pole vaulting", "pole leaping", "Pasiego jump"]},
     "Dodgeball": "Dodgeball",
     "Kickball": "Kickball",
     "Tchoukball": "Tchoukball",

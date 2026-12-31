@@ -578,7 +578,12 @@
         "Thirty Rock"
       ]
     },
-    "Parks and Recreation": "Parks and Recreation",
+    "Parks and Recreation": {
+      "name": "Parks and Recreation",
+      "aliases": [
+        "Parks and Rec"
+      ]
+    },
     "Brooklyn Nine-Nine": {
       "name": "Brooklyn Nine-Nine",
       "aliases": [
@@ -1482,7 +1487,12 @@
     "Damages": "Damages",
     "Bates Motel": "Bates Motel",
     "Hannibal": "Hannibal",
-    "American Horror Story": "American Horror Story",
+    "American Horror Story": {
+      "name": "American Horror Story",
+      "aliases": [
+        "AHS"
+      ]
+    },
     "American Crime Story": "American Crime Story",
     "Penny Dreadful": "Penny Dreadful",
     "Ripper Street": "Ripper Street",
@@ -1933,7 +1943,13 @@
       ]
     },
     "Juana y Sergio": "Attacker You!",
-    "La panda de Julia": "Hai! Step Jun",
+    "La panda de Julia": {
+      "name": "Attack No. 1",
+      "aliases": [
+        "Attack Number One",
+        "Mila Superstar"
+      ]
+    },
     "Lady Oscar": {
       "name": "The Rose of Versailles",
       "aliases": [
@@ -3470,15 +3486,17 @@
       ]
     },
     "La ballena Josefina": {
-      "name": "Josephine the Whale",
+      "name": "Josephina the Whale",
       "aliases": [
-        "Josefina the Whale"
+        "Josefina the Whale",
+        "Josephine the Whale"
       ]
     },
     "El osito Misha": {
-      "name": "Misha the Little Bear Cub",
+      "name": "Misha the Little Bear",
       "aliases": [
-        "Misha the Bear"
+        "Misha the Bear",
+        "Misha the Bearcub"
       ]
     },
     "Jackie Chan Adventures": "Jackie Chan Adventures",

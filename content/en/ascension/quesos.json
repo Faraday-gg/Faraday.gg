@@ -341,7 +341,7 @@
     "Radiquero": {"name": "Radiquero", "aliases": ["Radiquero cheese"]},
     "Tupí": {"name": "Tupí", "aliases": ["Tupí cheese"]},
     "Serrat": {"name": "Serrat", "aliases": ["Serrat cheese"]},
-    "Queso de flor": {"name": "Thistle-rennet cheese", "aliases": ["flower cheese", "queso de flor", "queso de flor cheese"]},
+    "Queso de flor": {"name": "Queso de flor", "aliases": ["flower cheese", "queso de flor", "queso de flor cheese", "thistle-rennet cheese"]},
     "Queso de Málaga": {"name": "Málaga goat cheese", "aliases": ["Malaga", "Malaga cheese"]},
     "Toma piamontesa": {"name": "Toma", "aliases": ["Toma Piemontese", "Toma cheese", "Toma Piemontese cheese"]},
     "Raschera": {"name": "Raschera", "aliases": ["Raschera cheese"]},
@@ -369,7 +369,7 @@
     "Queso Petacones": {"name": "Petacones", "aliases": ["queso Petacones", "Petacones cheese", "queso Petacones cheese"]},
     "Queso Zacatecas": {"name": "Zacatecas cheese", "aliases": ["Zacatecas", "queso añejo cheese"]},
     "Queso Tepehuano": {"name": "Tepehuano", "aliases": ["queso Tepehuano", "Tepehuano cheese", "queso Tepehuano cheese"]},
-    "Queso de nata": {"name": "Triple cream cheese", "aliases": ["triple cream", "triple crème", "cream-enriched cheese", "triple crème cheese"]},
+    "Queso de nata": {"name": "Queso de nata", "aliases": ["triple cream", "triple crème", "cream-enriched cheese", "triple crème cheese", "triple cream cheese"]},
     "Queso con ajo": "Garlic cheese",
     "Queso de los Pirineos": {"name": "Pyrenees cheese", "aliases": ["Pyrenees", "Tomme des Pyrenees", "Tomme des Pyrenees cheese"]},
     "Queso vegano": {"name": "Vegan cheese", "aliases": ["plant-based cheese", "cashew cheese", "dairy-free cheese", "vegan"]}

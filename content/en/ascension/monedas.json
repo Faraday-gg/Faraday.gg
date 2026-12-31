@@ -735,6 +735,7 @@
     }
   },
   "excludedGuesses": [
-    "CFA franc"
+    "CFA franc",
+    "dinar"
   ]
 }

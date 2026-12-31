@@ -633,7 +633,7 @@
     "Guzmania": {"name": "Guzmania", "aliases": ["scarlet star"]},
     "Lavatera": {"name": "Tree mallow", "aliases": ["lavatera"]},
     "Girasol mexicano": {"name": "Mexican sunflower", "aliases": ["tithonia"]},
-    "Botón de plata": {"name": "Silver button", "aliases": ["sneezewort"]},
+    "Botón de plata": {"name": "Sneezewort", "aliases": ["sneezewort", "silver button"]},
     "Ojo de poeta": {"name": "Black-eyed Susan vine", "aliases": ["thunbergia", "clock vine"]},
     "Trompeta trepadora": {"name": "Trumpet vine", "aliases": ["trumpet creeper", "hummingbird vine"]},
     "Oyamel": {"name": "Sacred fir", "aliases": ["oyamel fir", "oyamel"]},

@@ -2,6 +2,7 @@
   "es": "Nombra una profesión u oficio",
   "title": "Name a job or profession",
   "description": "Any job with a name of its own counts, past or present. Fields of study and hobbies don't.",
+  "excludedGuesses": ["baseball player"],
   "answers": {
     "Médico": {"name": "Doctor", "aliases": ["physician", "family doctor", "GP", "general practitioner", "medic", "MD"]},
     "Profesor": {"name": "Teacher", "aliases": ["schoolteacher", "educator", "instructor"]},
@@ -549,7 +550,7 @@
     "Lotero": {"name": "Lottery ticket seller", "aliases": ["lottery vendor"]},
     "Relaciones públicas": {"name": "Publicist", "aliases": ["public relations specialist", "PR manager", "public relations", "press secretary", "spokesperson"]},
     "Gobernador": "Governor",
-    "Rector": {"name": "Dean", "aliases": ["university president", "chancellor", "rector", "provost"]},
+    "Rector": {"name": "University president", "aliases": ["university president", "chancellor", "rector", "provost", "dean"]},
     "Lavacoches": {"name": "Car washer", "aliases": ["car wash attendant"]},
     "Asistente personal": {"name": "Personal assistant", "aliases": ["executive assistant", "assistant", "PA"]},
     "Emperador": {"name": "Emperor", "aliases": ["empress", "prince", "princess", "duke"]},
