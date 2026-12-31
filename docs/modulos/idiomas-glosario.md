@@ -108,6 +108,25 @@ Lo usa quien traduzca o revise. Si un término no está, se decide una vez, se a
 | denunciar · bloquear · sanción | report · block · restriction | |
 | guía · capítulo | guide · chapter | |
 | Se ha ido la corriente | The power's out | Sin conexión |
+| Jugador (sin apodo) · Cuenta borrada · apodo | Player · Deleted account · nickname | Se guardan en español |
+| Estimación (el juego) · premio · recoger | Estimation · prize · collect | |
+| fundición · fundir · reciclar | Foundry · fuse · recycle | |
+| voz del duelo · panel de amigos | voice chat · friends panel | |
+
+### El armario
+
+Los nombres de las piezas están en `idiomas/en/avatar.json`: quien repita uno en otra pantalla lo copia de ahí.
+
+| Español | Inglés |
+| --- | --- |
+| Trajes · Ropa · Pantalón · Zapatillas · Cabeza | Outfits · Tops · Bottoms · Shoes · Hats |
+| camiseta · sudadera · chándal · plumas · universitaria | tee · hoodie · tracksuit · puffer · varsity jacket |
+| Cromado · Holográfico · Dorado (acabados) | Chrome · Holographic · Gold |
+| Voltio · Amperio (ediciones) | Volt · Ampere |
+| Corriente continua · En el clavo · Duelista | Direct current · Spot-on · Duelist |
+| Cable pelado · Alta tensión · Jaula de Faraday | Bare wire · High voltage · Faraday cage |
+
+El orden es color, marca y prenda («Navy Por Poco tee»). Las marcas de la casa no se traducen (Inercia, Calambre, Pararrayos, Hilo de Cobre, Casa Leyden, Por Poco).
 
 ## Términos que se repiten en las preguntas
 
