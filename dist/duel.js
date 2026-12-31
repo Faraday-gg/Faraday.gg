@@ -142,7 +142,8 @@
   // Lo que se oye al resolver (la pantalla pasa sola): la cifra o el año real, cómo has quedado y la vida que se pierde.
   function sayReveal(){
     const round=duel.round,mine=round.guesses[duel.you],game=playsGame(),line=content.querySelector('.duel-outcome').cloneNode(true);line.querySelector('small')?.remove();
-    const real=!game?`La cifra real es ${rounded(round.answer)} ${round.question.unit}.`:round.reveal?.year?`El año real es ${round.reveal.year}.`:'';
+    const suya=game?null:enTuUnidad(round.number,round.question,round.answer,mine);
+    const real=suya?`La cifra real es ${rounded(suya.real.cifra)} ${suya.real.unidad}${suya.original?`, que son ${rounded(suya.original.cifra)} ${suya.original.unidad}`:''}.`:round.reveal?.year?`El año real es ${round.reveal.year}.`:'';
     const yours=mine==null?(isOut(round)?'Estás fuera.':'No has respondido a tiempo.'):game?`Sumas ${int(round.points[duel.you])} puntos.`:distancia(mine,round.answer);
     decir($('#duel-layout'),`${real} ${yours} ${line.textContent}`.trim());
   }
@@ -295,8 +296,6 @@
     bolt:svg('<path d="M13 2.5 4.5 13.5H12l-1 8 8.5-11H12z"/>')
   };
   const BOLT=`<span class="duel-bolt" aria-hidden="true">${LOBBY_ICON.bolt}</span>`;
-  // Una cifra larga solo se parte detrás de un punto de los miles.
-  const figures=n=>format(n,6).replace(/\./g,'.<wbr>');
   // Pantallas
   function renderLobby(message=''){
     if(shown!=='lobby')scroller.scrollTop=0;
@@ -465,6 +464,34 @@ ${asked}${asked.includes('id="duel-answer"')?'':'<div id="duel-answer"></div>'}`
     const done=duel.players.flatMap((player,seat)=>seat!==duel.you&&round.answered[seat]?[player]:[]);
     if(done.length&&round.yourGuess==null)alertBar(`${avatar(done[0],'tiny')}<span>${joinNames(done.map(player=>player.name))} ${done.length>1?'ya han respondido':'ya ha respondido'}</span>`);
   }
+  // ---------- La unidad elegida (unidades.js). Solo la sabe este navegador: el servidor recibe la cifra en la de la pregunta.
+  const claveUnidad=number=>`duelo:${duel.id}:${number}`;
+  // Las cifras de una ronda en la unidad en la que respondiste; sin respuesta tuya, en la de la pregunta.
+  const enTuUnidad=(number,question,answer,mine)=>Unidades.resultado(claveUnidad(number),{...question,answer},mine);
+  // Una cifra que puede venir de una conversión (64,37376): sin la cola de decimales. Una diminuta (400 dólares en miles de
+  // millones) no se queda en «0».
+  const corta=n=>n<.001?rounded(n):format(n>=1000?Math.round(n):Number(n.toPrecision(4)),6);
+  // Una respuesta como texto y, si no se escribió en la unidad de la pregunta, cuánto es en ella. La del rival, convertida, va redondeada.
+  function cifraDe(guess,seat,question,{tu,original,convertir}){
+    const mia=seat===duel.you;
+    return {texto:mia?format(tu.cifra,6):original?rounded(convertir(guess)):corta(guess),unidad:tu.unidad,original:original?`<small class="en-original">${corta(guess)} ${escapeHtml(question.unit)}</small>`:''};
+  }
+  const realMarkup=(round,{real,original})=>`<div class="duel-real"><small>Real</small><strong>≈ ${rounded(real.cifra)}</strong><span>${escapeHtml(real.unidad)}</span>${original?`<span class="en-original">${rounded(original.cifra)} ${escapeHtml(original.unidad)}</span>`:''}${round.source?`<a href="${round.source.url}" target="_blank" rel="noopener">Fuente: ${escapeHtml(round.source.title.length>60?round.source.title.slice(0,58)+'…':round.source.title)}</a>`:''}</div>`;
+  // Lo escrito sin confirmar, con su unidad: si la casilla se vuelve a pintar (también al recargar), sigue ahí.
+  const BORRADOR=KEY+'borrador';let borrador=null;
+  function apuntaBorrador(opcion=Unidades.elegida($('#duel-form'))){
+    borrador={clave:claveUnidad(duel.round.number),texto:$('#duel-guess').value,opcion};
+    try{sessionStorage.setItem(BORRADOR,JSON.stringify(borrador))}catch{}
+  }
+  function leeBorrador(){
+    if(!borrador)try{borrador=JSON.parse(sessionStorage.getItem(BORRADOR))}catch{}
+    return borrador?.clave===claveUnidad(duel.round.number)?borrador:null;
+  }
+  // La casilla, leída: la cifra tal cual, su unidad y lo que se envía (guess, null si no hay o no pasa de cero).
+  function leeCasilla(){
+    const cifra=parseGuess($('#duel-guess')?.value||''),opcion=Unidades.elegida($('#duel-form'));
+    return {cifra,opcion,guess:Unidades.aOriginal(duel.round.question,opcion,cifra)};
+  }
   function renderAnswerBox(focus){
     const round=duel.round,box=$('#duel-answer');if(!box)return;
     if(three()&&!round.alive.includes(duel.you)){
@@ -474,9 +501,12 @@ ${asked}${asked.includes('id="duel-answer"')?'':'<div id="duel-answer"></div>'}`
       if(round.yourGuess!=null)box.innerHTML=Games.sent(duel,content);
       else if(!$('#duel-form')){box.innerHTML=Games.form(duel);Games.mount(duel,content);const first=box.querySelector('[data-dg-focus]');first?.setAttribute('aria-describedby','duel-title duel-help');if(focus)first?.focus({preventScroll:true})}
     }else if(round.yourGuess!=null){
-      box.innerHTML=`<div class="duel-sent"><small>Tu respuesta</small><strong>${format(round.yourGuess,6)}</strong><span>${round.question.unit}</span></div><p class="duel-rival-state" id="duel-rival-state"></p>`;
+      const {tu}=enTuUnidad(round.number,round.question,undefined,round.yourGuess);
+      box.innerHTML=`<div class="duel-sent"><small>Tu respuesta</small><strong>${format(tu.cifra,6)}</strong><span>${escapeHtml(tu.unidad)}</span></div><p class="duel-rival-state" id="duel-rival-state"></p>`;
     }else if(!$('#duel-form')){
-      box.innerHTML=`<form id="duel-form" novalidate><label class="sr-only" for="duel-guess">Tu estimación, en ${round.question.unit}</label><div class="guess-row"><input id="duel-guess" type="text" inputmode="decimal" autocomplete="off" placeholder="Tu estimación" aria-describedby="duel-title duel-help" required><span class="guess-unit">${round.question.unit}</span></div><div class="form-error" id="duel-help" role="alert"></div><div class="game-actions"><button class="workspace-launch" type="button" data-duel="calc" aria-label="${panel.hidden?'Abrir':'Cerrar'} calculadora y notas" aria-expanded="${!panel.hidden}" title="Calculadora y notas">${calcIcon}</button><p class="duel-rival-state" id="duel-rival-state"></p><button class="game-primary" type="submit">Confirmar <span aria-hidden="true">→</span></button></div></form>`;
+      const q=round.question,puesto=leeBorrador(),opcion=Unidades.abrir(q,puesto);
+      box.innerHTML=`<form id="duel-form" novalidate>${Unidades.etiqueta(q,opcion,'duel-guess')}<div class="guess-row"><input id="duel-guess" type="text" inputmode="decimal" autocomplete="off" placeholder="Tu estimación" aria-describedby="duel-title duel-help" required>${Unidades.control(q,opcion,'duel-guess')}</div><div class="form-error" id="duel-help" role="alert"></div><div class="game-actions"><button class="workspace-launch" type="button" data-duel="calc" aria-label="${panel.hidden?'Abrir':'Cerrar'} calculadora y notas" aria-expanded="${!panel.hidden}" title="Calculadora y notas">${calcIcon}</button><p class="duel-rival-state" id="duel-rival-state"></p><button class="game-primary" type="submit">Confirmar <span aria-hidden="true">→</span></button></div></form>`;
+      if(puesto?.texto){$('#duel-guess').value=puesto.texto;formatEstimateInput($('#duel-guess'))}
       window.watchFigure?.($('#duel-guess'));
       if(focus)$('#duel-guess').focus({preventScroll:true}); // La ronda empieza arriba, con el reloj a la vista.
     }
@@ -510,22 +540,22 @@ ${asked}${asked.includes('id="duel-answer"')?'':'<div id="duel-answer"></div>'}`
   function reviewMarkup(){
     if(playsGame())return Games.review(duel,gameUi(null));
     const rounds=(duel.rounds||[]).filter(r=>r.question);if(!rounds.length)return '';
-    const guess=(value,unit)=>value==null?'Sin respuesta':`${format(value,6)} ${unit}`;
-    return `<section class="duel-review" aria-labelledby="duel-review-title"><h3 id="duel-review-title">Repasa las preguntas</h3>${rounds.map((r,i)=>{const q=r.question;
-      return `<details class="duel-review-item"><summary><span>R${i+1}</span>${escapeHtml(q.title)}</summary><dl class="duel-review-guesses"><div><dt>Real</dt><dd>≈ ${rounded(q.answer)} ${q.unit}</dd></div><div><dt>Tú</dt><dd>${guess(r.guesses?.[duel.you],q.unit)}</dd></div>${others().map(one=>`<div><dt>${escapeHtml(one.player.name)}</dt><dd>${guess(r.guesses?.[one.seat],q.unit)}</dd></div>`).join('')}</dl>${explainInner(q,q.answer,r.explain)}</details>`}).join('')}</section>`;
+    return `<section class="duel-review" aria-labelledby="duel-review-title"><h3 id="duel-review-title">Repasa las preguntas</h3>${rounds.map((r,i)=>{const q=r.question,suya=enTuUnidad(i+1,q,q.answer,r.guesses?.[duel.you]);
+      const guess=seat=>{const value=r.guesses?.[seat];if(value==null)return 'Sin respuesta';const {texto,unidad,original}=cifraDe(value,seat,q,suya);return `${texto} ${escapeHtml(unidad)}${original}`};
+      return `<details class="duel-review-item"><summary><span>R${i+1}</span>${escapeHtml(q.title)}</summary><dl class="duel-review-guesses"><div><dt>Real</dt><dd>≈ ${rounded(suya.real.cifra)} ${escapeHtml(suya.real.unidad)}${suya.original?`<small class="en-original">${rounded(q.answer)} ${escapeHtml(q.unit)}</small>`:''}</dd></div><div><dt>Tú</dt><dd>${guess(duel.you)}</dd></div>${others().map(one=>`<div><dt>${escapeHtml(one.player.name)}</dt><dd>${guess(one.seat)}</dd></div>`).join('')}</dl>${explainInner(q,q.answer,r.explain)}</details>`}).join('')}</section>`;
   }
   function renderReveal(final){
     if(hud.dataset.duel!==duel.id||hud.hidden)renderHud();
     if(playsGame())return renderRevealGame(final);
     if(three())return renderRevealThree(final);
-    const round=duel.round,q=round.question,mine=round.guesses[duel.you],theirs=round.guesses[1-duel.you],myPoints=round.points[duel.you],theirPoints=round.points[1-duel.you];
+    const round=duel.round,q=round.question,mine=round.guesses[duel.you],theirs=round.guesses[1-duel.you],myPoints=round.points[duel.you],theirPoints=round.points[1-duel.you],suya=enTuUnidad(round.number,q,round.answer,mine);
     setView('result');setRoundInfo();revealed=duel.id+':'+round.number;
-    const column=(player,guess,pointsWon,who)=>`<div class="duel-col${round.loser&&round.loser!==who?' is-best':''}">${figure(player,'col',answerReaction(player,guess,round.answer))}<span class="duel-col-name">${who==='you'?'Tú':escapeHtml(player.name)}</span><strong class="duel-col-guess">${guess==null?'Sin respuesta':figures(guess)}</strong><span class="duel-col-x">${guess==null?'—':times(Math.max(guess/round.answer,round.answer/guess))}</span>${guess!=null&&window.CasiCasi?.is(Math.max(guess/round.answer,round.answer/guess))?'<em class="duel-casi">¡Casi casi!</em>':''}<b class="duel-col-points" data-points="${pointsWon}">0</b><small>puntos</small></div>`;
+    const column=(player,guess,pointsWon,who)=>{const cifra=guess==null?null:cifraDe(guess,who==='you'?duel.you:1-duel.you,q,suya);return `<div class="duel-col${round.loser&&round.loser!==who?' is-best':''}">${figure(player,'col',answerReaction(player,guess,round.answer))}<span class="duel-col-name">${who==='you'?'Tú':escapeHtml(player.name)}</span><strong class="duel-col-guess">${cifra?byThousands(cifra.texto):'Sin respuesta'}</strong>${cifra?.original||''}<span class="duel-col-x">${guess==null?'—':times(Math.max(guess/round.answer,round.answer/guess))}</span>${guess!=null&&window.CasiCasi?.is(Math.max(guess/round.answer,round.answer/guess))?'<em class="duel-casi">¡Casi casi!</em>':''}<b class="duel-col-points" data-points="${pointsWon}">0</b><small>puntos</small></div>`};
     const outcome=round.loser===null?'Empate en esta ronda: nadie pierde vida.':round.loser==='rival'?`Le quitas <b>${int(round.damage)}</b> de vida a ${escapeHtml(rival().name)}.`:`Pierdes <b>${int(round.damage)}</b> de vida.`;
     const damageDetail=round.multipliers?`${int(Math.abs(myPoints-theirPoints))} ${times(round.multiplier)}`:`Daño ${times(round.multiplier)}`;
     content.innerHTML=`<div class="duel-top"><span class="duel-kicker">Resultado · ronda ${round.number}</span><span class="duel-kicker" id="duel-countdown"></span></div>
 <h2 id="duel-title" class="duel-q-small">${q.title}</h2>
-<div class="duel-real"><small>Real</small><strong>≈ ${rounded(round.answer)}</strong><span>${q.unit}</span>${round.source?`<a href="${round.source.url}" target="_blank" rel="noopener">Fuente: ${escapeHtml(round.source.title.length>60?round.source.title.slice(0,58)+'…':round.source.title)}</a>`:''}</div>
+${realMarkup(round,suya)}
 <div class="duel-cols">${column(me(),mine,myPoints,'you')}${column(rival(),theirs,theirPoints,'rival')}</div>
 <p class="duel-outcome is-${round.loser||'even'}">${outcome}${round.loser?` <small>${damageDetail}</small>`:''}</p>
 ${explainBlock(q,round.answer,round.explain,final?'':' <small>· también al final del duelo</small>')}
@@ -537,17 +567,17 @@ ${final?'':`<p class="duel-note duel-next">${nextRoundNote(round)}</p>`}`;
   }
   // Resultado de una ronda de tres: una columna por jugador, con sus puntos y el daño que recibe.
   function renderRevealThree(final){
-    const round=duel.round,q=round.question;setView('result');setRoundInfo();revealed=duel.id+':'+round.number;
+    const round=duel.round,q=round.question,suya=enTuUnidad(round.number,q,round.answer,round.guesses[duel.you]);setView('result');setRoundInfo();revealed=duel.id+':'+round.number;
     const seats=[duel.you,...others().map(one=>one.seat)];
     const column=seat=>{
-      const player=duel.players[seat],guess=round.guesses[seat],ratio=guess==null?null:Math.max(guess/round.answer,round.answer/guess),hurt=round.damages[seat]>0,out=!round.alive.includes(seat);
-      return `<div class="duel-col${round.best.includes(seat)&&!out?' is-best':''}${out?' is-out':''}">${figure(player,'col',answerReaction(player,out?null:guess,round.answer))}<span class="duel-col-name">${seat===duel.you?'Tú':escapeHtml(player.name)}</span><strong class="duel-col-guess">${out?'Fuera':guess==null?'Sin respuesta':figures(guess)}</strong><span class="duel-col-x">${ratio==null?'—':times(ratio)}</span>${ratio!=null&&window.CasiCasi?.is(ratio)?'<em class="duel-casi">¡Casi casi!</em>':''}<b class="duel-col-points" data-points="${round.points[seat]}">0</b><small>puntos</small>${hurt?`<span class="duel-col-hit">−${int(round.damages[seat])}</span>`:'<span class="duel-col-hit is-safe">sin daño</span>'}</div>`;
+      const player=duel.players[seat],guess=round.guesses[seat],ratio=guess==null?null:Math.max(guess/round.answer,round.answer/guess),hurt=round.damages[seat]>0,out=!round.alive.includes(seat),cifra=out||guess==null?null:cifraDe(guess,seat,q,suya);
+      return `<div class="duel-col${round.best.includes(seat)&&!out?' is-best':''}${out?' is-out':''}">${figure(player,'col',answerReaction(player,out?null:guess,round.answer))}<span class="duel-col-name">${seat===duel.you?'Tú':escapeHtml(player.name)}</span><strong class="duel-col-guess">${out?'Fuera':cifra?byThousands(cifra.texto):'Sin respuesta'}</strong>${cifra?.original||''}<span class="duel-col-x">${ratio==null?'—':times(ratio)}</span>${ratio!=null&&window.CasiCasi?.is(ratio)?'<em class="duel-casi">¡Casi casi!</em>':''}<b class="duel-col-points" data-points="${round.points[seat]}">0</b><small>puntos</small>${hurt?`<span class="duel-col-hit">−${int(round.damages[seat])}</span>`:'<span class="duel-col-hit is-safe">sin daño</span>'}</div>`;
     };
     const hit=seats.filter(seat=>round.damages[seat]>0);
     const outcome=hit.length?hit.map(seat=>seat===duel.you?`Pierdes <b>${int(round.damages[seat])}</b> de vida.`:`${joinNames([duel.players[seat].name])} pierde <b>${int(round.damages[seat])}</b>.`).join(' '):'Empate en esta ronda: nadie pierde vida.';
     content.innerHTML=`<div class="duel-top"><span class="duel-kicker">Resultado · ronda ${round.number}</span><span class="duel-kicker" id="duel-countdown"></span></div>
 <h2 id="duel-title" class="duel-q-small">${q.title}</h2>
-<div class="duel-real"><small>Real</small><strong>≈ ${rounded(round.answer)}</strong><span>${q.unit}</span>${round.source?`<a href="${round.source.url}" target="_blank" rel="noopener">Fuente: ${escapeHtml(round.source.title.length>60?round.source.title.slice(0,58)+'…':round.source.title)}</a>`:''}</div>
+${realMarkup(round,suya)}
 <div class="duel-cols is-three">${seats.map(column).join('')}</div>
 <p class="duel-outcome is-${round.damages[duel.you]>0?'you':hit.length?'rival':'even'}">${outcome}${hit.length?` <small>Daño ${times(round.multiplier)}</small>`:''}</p>
 ${explainBlock(q,round.answer,round.explain,final?'':' <small>· también al final del duelo</small>')}
@@ -781,13 +811,13 @@ ${window.Bets&&duel.stakes!==false&&!rival().bot?Bets.picker({compact:true}):''}
       // Reloj agotado: se envía lo que haya puesto, aunque no lo haya confirmado (como en el reto del día).
       if(round.yourGuess==null&&!isOut(round)&&left<=700&&!held&&expired!==duel.id+':'+round.number&&!busy){
         expired=duel.id+':'+round.number;const taken=playsGame()?Games.expire?.(duel,content):typed();
-        if(taken){submit(null,taken.guess);if(!playsGame())alertBar('<span>Se acabó el tiempo: se envía tu cifra.</span>')}
+        if(taken){submit(null,taken.guess,taken);if(!playsGame())alertBar('<span>Se acabó el tiempo: se envía tu cifra.</span>')}
       }
     }else blocTime('');
     if(duel.phase==='reveal'){const element=$('#duel-countdown');if(element)element.textContent=held?'':`Siguiente en ${Math.max(0,Math.ceil((round.nextAt-now)/1000))} s`}
     paintHead();
   }
-  const typed=()=>{const guess=parseGuess($('#duel-guess')?.value||'');return guess===null?null:{guess}};
+  const typed=()=>{const escrita=leeCasilla();return escrita.guess===null?null:escrita};
   async function poll(){
     clearTimeout(pollTimer);if(!duel||shell.hidden)return;
     const id=duel.id,response=await call('estado',{id});
@@ -862,8 +892,8 @@ ${window.Bets&&duel.stakes!==false&&!rival().bot?Bets.picker({compact:true}):''}
   }
   // Un aviso sobre la respuesta, siempre a la vista: en el iPhone SE, o con el teclado abierto, quedaba fuera de la pantalla.
   function tell(text){const help=$('#duel-help');if(!help)return;help.textContent=text;help.scrollIntoView({block:'nearest'})}
-  // preset: la respuesta que manda el juego al agotarse el tiempo (Games.expire), sin leer la caja.
-  async function submit(event,preset){
+  // preset: la respuesta que manda el juego al agotarse el tiempo, sin leer la caja; unidad ({opcion,cifra}), cómo se escribió.
+  async function submit(event,preset,unidad){
     event?.preventDefault();if(busy||!duel||duel.phase!=='question')return;
     let guess;
     if(preset!==undefined)guess=preset;
@@ -873,10 +903,12 @@ ${window.Bets&&duel.stakes!==false&&!rival().bot?Bets.picker({compact:true}):''}
       if(taken.error){tell(taken.error);return}
       guess=taken.guess;
     }else{
-      guess=parseGuess($('#duel-guess').value);
-      if(guess===null){$('#duel-help').textContent='Escribe un número mayor que cero.';$('#duel-guess').focus();return}
+      unidad=leeCasilla();guess=unidad.guess;
+      if(guess===null){$('#duel-help').textContent=unidad.cifra===null?'Escribe un número mayor que cero.':`Escribe una cifra mayor: esa no pasa de cero ${duel.round.question.unit}.`;$('#duel-guess').focus();return}
     }
     // 409 «El duelo está ocupado» (otra escritura a la vez): hasta dos reintentos con una espera corta antes de avisar.
+    // Se apunta antes de enviar: si se pierde la respuesta del servidor, la cifra ya ha llegado y se enseña bien igual.
+    if(!playsGame())Unidades.apuntar(claveUnidad(duel.round.number),duel.round.question,unidad?.opcion,unidad?.cifra,guess);
     busy=true;const id=duel.id;if($('#duel-help'))$('#duel-help').textContent='';let response=await call('responder',{id,guess});
     for(let again=0;again<2&&response.status===409&&!response.data.code&&/ocupado/i.test(response.data.error||'');again++){
       await new Promise(resolve=>setTimeout(resolve,300+Math.random()*300));
@@ -1034,7 +1066,8 @@ ${window.Bets&&duel.stakes!==false&&!rival().bot?Bets.picker({compact:true}):''}
     if(event.target.id==='duel-form')submit(event);
     if(event.target.id==='duel-join'){event.preventDefault();begin('unirse',{code:$('#duel-code').value})}
   });
-  content.addEventListener('input',event=>{if(event.target.id==='duel-guess'){if($('#duel-help').textContent!==UNSENT)$('#duel-help').textContent='';if(!event.isComposing)formatEstimateInput(event.target)}if(event.target.id==='duel-code')event.target.value=event.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'')});
+  content.addEventListener('input',event=>{if(event.target.id==='duel-guess'){if($('#duel-help').textContent!==UNSENT)$('#duel-help').textContent='';if(!event.isComposing)formatEstimateInput(event.target);apuntaBorrador()}if(event.target.id==='duel-code')event.target.value=event.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'')});
+  content.addEventListener('faraday:unidad',({detail})=>{if($('#duel-help').textContent!==UNSENT)$('#duel-help').textContent='';apuntaBorrador(detail.opcion);window.fitFigure?.($('#duel-guess'))});
   content.addEventListener('change',event=>{if(event.target.id==='duel-name')readProfile()});
   $('#duel-close').addEventListener('click',close);
   // Al volver del armario, el portal del duelo enseña el avatar nuevo.
