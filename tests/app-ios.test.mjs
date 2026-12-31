@@ -333,7 +333,7 @@ try{
 
   // El texto libre de un rival de la web no se lee en la app ni al denunciarlo; la denuncia sigue llevando el número del mensaje.
   const trozo=/function suspects\(\)\{[\s\S]*?\n  \}/.exec(fs.readFileSync(path.join(dist,'duel-chat.js'),'utf8'))[0];
-  const denunciado=(soloFrases,size)=>new Function('last','soloFrases','duelId','free',trozo+';return suspects()')({you:0,size,players:[{name:'Ana'},{name:'Beto'}],chat:[{n:7,from:'rival',seat:1,kind:'text',value:'texto del rival'}]},soloFrases,'d1',()=>true)[0];
+  const denunciado=(soloFrases,size)=>new Function('last','soloFrases','duelId','free','t',trozo+';return suspects()')({you:0,size,players:[{name:'Ana'},{name:'Beto'}],chat:[{n:7,from:'rival',seat:1,kind:'text',value:'texto del rival'}]},soloFrases,'d1',()=>true,s=>s)[0];
   for(const size of [undefined,3]){
     const enApp=denunciado(true,size),enWeb=denunciado(false,size);
     assert.equal(enApp.n,7);assert.ok(enApp.text&&!enApp.text.includes('texto del rival'));assert.equal(enWeb.n,7);assert.equal(enWeb.text,'texto del rival');

@@ -6,13 +6,14 @@
 // Pierde (o abandona): la pierde. Empate: la recupera. La apuesta se cobra al empezar el duelo, así que cerrar la
 // pestaña o abandonar no la salva.
 (root=>{
+  const tApuestas=globalThis.I18n?.de('bets-rules')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
   // Se desbloquean por nivel: la primera en el 10, como pidió Luis, y las más altas cuando ya se tiene más rodaje.
   // Las cantidades salen de la economía actual: un duelo ganado da 15 ≈, un día de juego 100–150 ≈, un cofre Chispa
   // cuesta 120 ≈ y uno Tormenta 1.100 ≈. Lo más que se puede perder en un día es 5 × 150 = 750 ≈.
   const TIERS={
-    chispazo:{name:'Chispazo',amount:25,level:10,hint:'Para calentar'},
-    calambre:{name:'Calambre',amount:60,level:12,hint:'Ya pica'},
-    'alto-voltaje':{name:'Alto voltaje',amount:150,level:15,hint:'Solo para valientes'}
+    chispazo:{name:tApuestas('Chispazo'),amount:25,level:10,hint:tApuestas('Para calentar')},
+    calambre:{name:tApuestas('Calambre'),amount:60,level:12,hint:tApuestas('Ya pica')},
+    'alto-voltaje':{name:tApuestas('Alto voltaje'),amount:150,level:15,hint:tApuestas('Solo para valientes')}
   };
   const IDS=Object.keys(TIERS);
   const UNLOCK=TIERS[IDS[0]].level;

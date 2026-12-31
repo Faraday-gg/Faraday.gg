@@ -2,12 +2,13 @@
 // la portada o se cae la conexión), el servidor sigue teniéndolo en marcha. Al volver, esto le pregunta si tienes uno
 // y actualiza la tarjeta Duelos y el menú. El duelo en sí lo pinta duel.js (DueloReconectar.open).
 (()=>{
+  const t=window.I18n?.de('reconectar')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
   const shell=$('#duel-shell'),COUNTED='casi-casi:duelo:contados';
   const card=$('#home-duel-card'),cardTitle=$('#home-duel-title'),cardDescription=$('#home-duel-description');
   const hasCard=!!(card&&cardTitle&&cardDescription);
   const defaultTitle=cardTitle?.textContent,defaultDescription=cardDescription?.textContent;
   const canReconnect=()=>typeof window.DueloReconectar?.open==='function';
-  const int=n=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:0,useGrouping:'always'}).format(n);
+  const int=n=>new Intl.NumberFormat(window.I18n?.locale||'es-ES',{maximumFractionDigits:0,useGrouping:'always'}).format(n);
   const esc=text=>String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let active=null,checking=false,told=false,settled='';
 
@@ -26,20 +27,21 @@
 
   const counted=()=>{try{return JSON.parse(localStorage.getItem(COUNTED))||[]}catch{return[]}};
   function describe(duel){
-    const rival=duel.size===3&&duel.rivals?.length?duel.rivals.map(esc).join(' y '):duel.rival?.name?esc(duel.rival.name):'';
-    if(duel.status==='finished')return {title:'Ver cómo acabó tu duelo',note:rival?`contra ${rival}`:''};
-    if(duel.status==='waiting')return {title:'Reconectar a la partida',note:duel.size===3?`Esperando a ${duel.waitingFor} más · código ${esc(duel.code)}`:`Esperando rival · código ${esc(duel.code)}`};
-    const round=duel.round?`Ronda ${duel.round} de ${duel.maxRounds} · `:'';
-    return {title:'Reconectar a la partida',note:`${round}${duel.size===3?duel.hp[0]>0?`tu vida: ${int(duel.hp[0])}`:'estás fuera':`${int(duel.hp[0])} – ${int(duel.hp[1])} de vida`}${rival?` · contra ${rival}`:''}`};
+    const name=value=>esc(window.Duel?.displayName?.(value)??value);
+    const rival=duel.size===3&&duel.rivals?.length?duel.rivals.map(name).join(t(' y ')):duel.rival?.name?name(duel.rival.name):'';
+    if(duel.status==='finished')return {title:t('Ver cómo acabó tu duelo'),note:rival?t`contra ${rival}`:''};
+    if(duel.status==='waiting')return {title:t('Reconectar a la partida'),note:duel.size===3?t`Esperando a ${duel.waitingFor} más · código ${esc(duel.code)}`:t`Esperando rival · código ${esc(duel.code)}`};
+    const round=duel.round?t`Ronda ${duel.round} de ${duel.maxRounds}`+' · ':'';
+    return {title:t('Reconectar a la partida'),note:`${round}${duel.size===3?duel.hp[0]>0?t`tu vida: ${int(duel.hp[0])}`:t('estás fuera'):t`${int(duel.hp[0])} – ${int(duel.hp[1])} de vida`}${rival?' · '+t`contra ${rival}`:''}`};
   }
   function render(){
     const show=!!active&&shell.hidden;
     const onCard=show&&hasCard&&canReconnect()&&!card.hidden;
     if(hasCard){
       card.classList.toggle('is-reconnect',onCard);
-      cardTitle.textContent=onCard?(active.status==='finished'?'Ver resultado':'Reanudar duelo'):defaultTitle;
-      cardDescription.textContent=!onCard?defaultDescription:active.status==='finished'?'Duelo terminado':
-        active.status==='waiting'?'Sala en espera':active.round?`Ronda ${active.round} de ${active.maxRounds}`:'Partida en curso';
+      cardTitle.textContent=onCard?(active.status==='finished'?t('Ver resultado'):t('Reanudar duelo')):defaultTitle;
+      cardDescription.textContent=!onCard?defaultDescription:active.status==='finished'?t('Duelo terminado'):
+        active.status==='waiting'?t('Sala en espera'):active.round?t`Ronda ${active.round} de ${active.maxRounds}`:t('Partida en curso');
     }
     pill.hidden=!show||onCard;
     const link=ensureMenuLink();if(link)link.hidden=!show;
@@ -64,7 +66,7 @@
     if(active?.status==='finished'&&active.size===3&&active.hp?.[0]<=0&&settled!==active.id){settled=active.id;window.Progress?.claim('duelo:'+active.id)}
     checking=false;render();
     // Quien llega con un enlace que tapa la portada (una liga, una vitrina…) no ve la tarjeta: se le dice una vez.
-    if(!told&&active?.status==='playing'&&shell.hidden&&document.querySelector('body.modal-open,dialog[open]')&&typeof showToast==='function')showToast('Tu duelo sigue en marcha, en la portada.',5000);
+    if(!told&&active?.status==='playing'&&shell.hidden&&document.querySelector('body.modal-open,dialog[open]')&&typeof showToast==='function')showToast(t('Tu duelo sigue en marcha, en la portada.'),5000);
     told=true;
   }
   function go(){
