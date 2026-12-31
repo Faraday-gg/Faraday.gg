@@ -1716,9 +1716,11 @@ ${tryBox()}
       // Sin respuesta, o con un fallo del servidor, puede que se haya hecho: se guarda la referencia y se pide lo que hay.
       if(error.status<500)answered();else if(!error.status)recover();
       // Un 402 es que el saldo de aquí se ha quedado viejo (gastado en otro dispositivo): se pone al día.
+      // La pregunta ya no es de ese reto (un lunes cambia): se pide el calendario de ahora.
+      if(error.code==='sustituida')window.refreshDailyCalendar?.();
       if(error.status===401)tellExpired(true);else if(error.status===402)await balance();
       else if(error.status===409){const late=syncItems().then(balance);if(other){await late;const found=await other(repetida);if(found)return found}}
-      showToast(error.status===401?LOST:error.status===402?'No te llegan los faradios.':error.status===409&&!['espera','pendiente'].includes(error.code)?notYet:['nivel','dias','cuenta','espera','pendiente'].includes(error.code)&&error.data?.error?error.data.error:error.status||error instanceof SyntaxError?failed:'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.');return null
+      showToast(error.status===401?LOST:error.status===402?'No te llegan los faradios.':error.status===409&&!['espera','pendiente','sustituida'].includes(error.code)?notYet:['nivel','dias','cuenta','espera','pendiente','sustituida'].includes(error.code)&&error.data?.error?error.data.error:error.status||error instanceof SyntaxError?failed:'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.');return null
     }
     finally{collecting=false;if(again)schedule()}
   }

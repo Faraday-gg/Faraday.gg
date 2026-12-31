@@ -99,7 +99,7 @@ function renderPeek(state,id){
   // pointerover salta al pasar por cada elemento de la casilla: solo se redibuja si cambia el día o su estado.
   const key=`${day.id}|${done}|${!!id}`;if(key===state.peekKey)return;state.peekKey=key;
   const kicker=id?(today?'El\u00a0de\u00a0hoy':done?'Ya\u00a0jugado':'Por\u00a0jugar'):'Te\u00a0espera';
-  peek.innerHTML=`<button type="button" class="arc-peek-card" data-date="${day.id}"><span class="arc-peek-kicker">${kicker}\u00a0· N.º\u00a0${editionNumber(day.id)}</span><strong>${titleCase(ARC_WEEKDAY.format(new Date(day.id+'T12:00:00Z')))} ${prettyDate(day.id).replace(/ de \d{4}$/,'')}</strong><span class="arc-peek-theme">${day.theme||''}</span><span class="arc-peek-icons" aria-hidden="true">${icons(day,'cat-icon')}</span><span class="arc-peek-go">${done?`${shortTimes(value)} · Repasar`:'Jugar'} <span aria-hidden="true">→</span></span></button>`;
+  peek.innerHTML=`<button type="button" class="arc-peek-card" data-date="${day.id}"><span class="arc-peek-kicker">${kicker}\u00a0· N.º\u00a0${editionNumber(day.id)}</span><strong>${titleCase(ARC_WEEKDAY.format(new Date(day.id+'T12:00:00Z')))} ${prettyDate(day.id).replace(/ de \d{4}$/,'')}</strong><span class="arc-peek-theme">${escapeHtml(day.theme||'')}</span><span class="arc-peek-icons" aria-hidden="true">${icons(day,'cat-icon')}</span><span class="arc-peek-go">${done?`${shortTimes(value)} · Repasar`:'Jugar'} <span aria-hidden="true">→</span></span></button>`;
 }
 // Sonido de la ruleta (sound.js, mismo silencio y volumen que el resto del juego): un soplo al arrancar, un clic seco en
 // cada salto, que baja un poco de tono según se frena, y una campanilla al caer en el día elegido.

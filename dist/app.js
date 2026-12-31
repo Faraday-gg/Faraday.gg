@@ -23,8 +23,29 @@ let workspaceData = {note:'',history:[]};
 // Las respuestas de un día se leen SIEMPRE de localStorage, que es lo que comparten las pestañas: si otra pestaña ha
 // respondido o terminado el día, aquí se ve. sessionGuesses solo guarda los días que no se han podido escribir (modo
 // privado, cuota llena), para que duren al menos hasta cerrar la pestaña.
-function getGuesses(day){if(day.practice)return day.guesses||[];if(sessionGuesses.has(day.id))return sessionGuesses.get(day.id);try{const saved=JSON.parse(localStorage.getItem(`casi-casi:v2:${day.id}`)||'[]');return Array.isArray(saved)?saved:[]}catch{return []}}
-function saveGuesses(day,guesses){if(day.practice){day.guesses=guesses;return;}try{localStorage.setItem(`casi-casi:v2:${day.id}`,JSON.stringify(guesses));sessionGuesses.delete(day.id)}catch{sessionGuesses.set(day.id,guesses);showToast('Las respuestas durarán solo hasta que cierres.')}}
+function getGuesses(day){if(day.practice||day.guesses)return day.guesses||[];if(sessionGuesses.has(day.id))return ownGuesses(day,sessionGuesses.get(day.id));try{const saved=JSON.parse(localStorage.getItem(`casi-casi:v2:${day.id}`)||'[]');return Array.isArray(saved)?ownGuesses(day,saved):[]}catch{return []}}
+// Si otra pestaña ya ha apuntado otras preguntas en esos sitios, esta es la del reto de antes: sus cifras se quedan aquí, sin pisar.
+function saveGuesses(day,guesses){if(day.practice||day.guesses||savedIds(day.id).some((id,i)=>i<guesses.length&&id&&id!==day.questions?.[i]?.id)){day.guesses=guesses;return;}markIds(day,guesses.length);try{localStorage.setItem(`casi-casi:v2:${day.id}`,JSON.stringify(guesses));sessionGuesses.delete(day.id)}catch{sessionGuesses.set(day.id,guesses);showToast('Las respuestas durarán solo hasta que cierres.')}}
+// De qué preguntas es lo guardado de un día, por posición y en otra clave para no tocar lo que ya había: un lunes puede
+// cambiar de preguntas (las de la comunidad sustituyen a las escritas a mano). Lo que no está apuntado vale.
+const sessionIds=new Map();
+function savedIds(date){if(sessionIds.has(date))return sessionIds.get(date);try{const saved=JSON.parse(localStorage.getItem(`casi-casi:preguntas:${date}`)||'[]');return Array.isArray(saved)?saved:[]}catch{return []}}
+function saveIds(date,ids){try{localStorage.setItem(`casi-casi:preguntas:${date}`,JSON.stringify(ids));sessionIds.delete(date)}catch{sessionIds.set(date,ids)}}
+// Apunta las primeras `count` preguntas; lo de detrás se deja como estaba.
+function markIds(day,count){if(!day.questions)return;const ids=savedIds(day.id);saveIds(day.id,day.questions.map((q,i)=>i<count?q.id:ids[i]??null))}
+// Las cifras que son de las preguntas de ahora: se cortan en la primera que era de otra.
+function ownGuesses(day,guesses){if(!day.questions)return guesses;const ids=savedIds(day.id),cut=guesses.findIndex((_,i)=>ids[i]&&ids[i]!==day.questions[i]?.id);return cut<0?guesses:guesses.slice(0,cut)}
+// Las que manda el servidor son de las preguntas de ahora (community.js): esas posiciones vuelven a valer.
+function trustGuesses(date,count){const ids=savedIds(date);if(!ids.slice(0,count).some(Boolean))return false;saveIds(date,ids.map((id,i)=>i<count?null:id));return true}
+// Al abrir una pregunta se apunta cuál es. Si en ese sitio había otra, su reloj, su borrador y sus cifras no son de esta.
+function claimQuestion(day,guesses){
+  const index=guesses.length,id=day.questions[index]?.id,old=savedIds(day.id)[index];
+  // Una jornada que ya no es la del calendario (ha cambiado con ella delante) no apunta nada. Tampoco la escrita a mano en una
+  // pestaña antigua si ya se ha jugado la de la comunidad, que es siempre la última.
+  if(!id||old===id||(storedDay(day.id)?.questions[index]?.id??id)!==id||old?.startsWith('comunidad-')&&!id.startsWith('comunidad-'))return;
+  if(old){const key=clockKey(day,index);window.RoundTimer?.clear(key);setDraft(key,'');sessionGuesses.delete(day.id);try{localStorage.removeItem(`casi-casi:v2:${day.id}`)}catch{}if(guesses.length)saveGuesses(day,guesses)}
+  markIds(day,index+1);
+}
 // Una pregunta a la que se le agotó el tiempo sin cifra válida queda «sin respuesta»: null en la lista de respuestas.
 // Su distancia es infinita (tramo «ko» de celebrations.js) y el día se queda sin media; nunca se envía al servidor.
 const unanswered=guess=>guess==null;
@@ -45,10 +66,12 @@ function art(kind){
 }
 // Sin reto hoy pero con días en el archivo, los accesos al reto llevan allí en vez de apagarse.
 const archiveInstead=()=>!currentDay&&archiveDays().length>0;
-const noDailyNote=()=>window.FaradayApp?.conectada===false||window.diaSinConfirmar?'Sin conexión: el reto de hoy llegará cuando vuelva':'El reto de hoy se está preparando';
+// El de hoy existe, pero el servidor no lo ha podido leer (un lunes): community.js lo vuelve a pedir solo.
+const dailyUnread=()=>!currentDay&&!!window.DAILY_CALENDAR?.unread?.includes(todayKey);
+const noDailyNote=()=>window.FaradayApp?.conectada===false||window.diaSinConfirmar?'Sin conexión: el reto de hoy llegará cuando vuelva':dailyUnread()?'El reto de hoy no ha cargado. Lo volvemos a intentar en un momento.':'El reto de hoy se está preparando';
 document.addEventListener('faraday:red',()=>{if(!currentDay)renderWeek()}); // App de iOS: la red va y viene.
 function renderWeek(){
-  $('#home-daily-number').textContent=currentDay?'Reto n.º\u00a0'+editionNumber(todayKey):'En preparación';
+  $('#home-daily-number').textContent=currentDay?'Reto n.º\u00a0'+editionNumber(todayKey):dailyUnread()?'Sin cargar':'En preparación';
   const toArchive=archiveInstead(),cta=$('#home-daily-cta');
   document.querySelectorAll('[data-play]').forEach(button=>button.disabled=!currentDay&&!toArchive);
   cta.classList.toggle('is-archive',toArchive);
@@ -58,7 +81,7 @@ function renderWeek(){
   // Un día con alguna pregunta sin respuesta está terminado, pero sin media: no se da por «3 de 3».
   const guesses=currentDay?getGuesses(currentDay):[],played=guesses.length,answered=guesses.filter(guess=>!unanswered(guess)).length,blank=played===3&&answered<3;
   $('#hero-play').classList.toggle('has-progress',played>0);
-  $('#home-daily-action').textContent=!currentDay?'Próximamente':played===3?'Ver resultado':played?'Continuar reto':'Jugar reto';
+  $('#home-daily-action').textContent=!currentDay?(dailyUnread()?'Un momento…':'Próximamente'):played===3?'Ver resultado':played?'Continuar reto':'Jugar reto';
   const dailySteps=$('#home-daily-steps');
   dailySteps.hidden=!currentDay;
   dailySteps.querySelectorAll('i').forEach((step,index)=>step.classList.toggle('is-done',index<played&&!unanswered(guesses[index])));
@@ -90,6 +113,7 @@ function closeGame(){if(history.state?.faradayGame)history.back();else hideGame(
 window.addEventListener('popstate',()=>{if(!$('#game-shell').hidden&&!history.state?.faradayGame&&!history.state?.ascension)hideGame()});
 function renderGame(){
   const guesses=getGuesses(activeDay);activeIndex=Math.max(0,Math.min(activeIndex,guesses.length===3?3:guesses.length));switchWorkspace();
+  if(!activeDay.practice)claimQuestion(activeDay,guesses);
   const view=activeIndex===3?'summary':activeIndex<guesses.length?'result':'question';
   $('#game-content').className='game-content is-'+view;$('#game-shell').dataset.view=view;$('#game-shell').dataset.tone=view==='question'?(window.CATEGORIES?.[activeDay.questions[activeIndex].category]?.tone||'coral'):'';
   $('.game-card')?.classList.remove('explaining','is-casi','casi-fresh');
@@ -237,7 +261,7 @@ function awayClock(guesses){
   if(activeIndex>=open||open>=activeDay.questions.length||!window.RoundTimer?.peek(clockKey(activeDay,open),PAUSE_SECONDS))return '';
   return `<div class="question-away"><span class="question-away-label">Pregunta ${open+1} en curso</span><div class="question-timer" id="question-timer"></div><button type="button" class="question-away-back" data-open-step="${open}">Volver <span aria-hidden="true">→</span></button></div>`;
 }
-function renderQuestion(){const q=activeDay.questions[activeIndex],workspaceOpen=!$('#workspace-panel').hidden;$('#game-content').innerHTML=`<div class="question-timer" id="question-timer"></div>${timerNote()}${q.image?`<div class="hint-photo">${questionMedia(q,{eager:true,links:false})}</div>`:''}${authorLine(q)}<h2 id="game-title">${q.title}</h2>${window.Pistas?.markup(q)||''}<form id="guess-form" novalidate><label class="sr-only" for="guess-input">Tu estimación, en ${q.unit}</label><div class="guess-row"><input id="guess-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Tu estimación" aria-describedby="game-title${window.Pistas?.used(q.id)?' hint-text':''} guess-help timer-note" required><span class="guess-unit">${q.unit}</span></div><div class="form-error" id="guess-help" role="alert"></div><div class="game-actions"><button class="workspace-launch" type="button" id="workspace-toggle" aria-label="${workspaceOpen?'Cerrar':'Abrir'} calculadora y notas" aria-expanded="${workspaceOpen}" aria-controls="workspace-panel" title="Calculadora y notas"><svg aria-hidden="true" viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="1.5" width="25" height="33" rx="3.5"/><rect x="8" y="6" width="16" height="7" rx="1"/><path d="M9 19h3m6 0h3M9 24h3m6 0h3M9 29h3m6 0h3"/></svg></button>${window.Pistas?.button(q)||''}<button class="game-primary" type="submit">Confirmar <span aria-hidden="true">→</span></button></div></form>`;const input=$('#guess-input'),draft=getDraft(clockKey(activeDay,activeIndex));if(draft){input.value=draft;formatEstimateInput(input)}watchFigure(input);dicho='';input.focus()}
+function renderQuestion(){const q=activeDay.questions[activeIndex],workspaceOpen=!$('#workspace-panel').hidden;$('#game-content').innerHTML=`<div class="question-timer" id="question-timer"></div>${timerNote()}${q.image?`<div class="hint-photo">${questionMedia(q,{eager:true,links:false})}</div>`:''}${authorLine(q)}<h2 id="game-title">${escapeHtml(q.title)}</h2>${window.Pistas?.markup(q)||''}<form id="guess-form" novalidate><label class="sr-only" for="guess-input">Tu estimación, en ${escapeHtml(q.unit)}</label><div class="guess-row"><input id="guess-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Tu estimación" aria-describedby="game-title${window.Pistas?.used(q.id)?' hint-text':''} guess-help timer-note" required><span class="guess-unit">${escapeHtml(q.unit)}</span></div><div class="form-error" id="guess-help" role="alert"></div><div class="game-actions"><button class="workspace-launch" type="button" id="workspace-toggle" aria-label="${workspaceOpen?'Cerrar':'Abrir'} calculadora y notas" aria-expanded="${workspaceOpen}" aria-controls="workspace-panel" title="Calculadora y notas"><svg aria-hidden="true" viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="1.5" width="25" height="33" rx="3.5"/><rect x="8" y="6" width="16" height="7" rx="1"/><path d="M9 19h3m6 0h3M9 24h3m6 0h3M9 29h3m6 0h3"/></svg></button>${window.Pistas?.button(q)||''}<button class="game-primary" type="submit">Confirmar <span aria-hidden="true">→</span></button></div></form>`;const input=$('#guess-input'),draft=getDraft(clockKey(activeDay,activeIndex));if(draft){input.value=draft;formatEstimateInput(input)}watchFigure(input);dicho='';input.focus()}
 // Al resolver, el foco va a «Siguiente»: la cifra real y lo cerca que has quedado se dicen aparte, una vez por resultado
 // aunque la tarjeta se vuelva a pintar.
 let dicho='';
@@ -260,8 +284,8 @@ const byThousands=text=>text.replace(/\./g,'.<wbr>');
 // Tarjeta de una pregunta sin respuesta: la cifra real y su explicación, sin multiplicador ni comparación con los demás
 // (no hay cifra tuya que situar en la distribución). El avatar reacciona con el tramo «ko», el de «sin respuesta».
 function renderUnanswered(q){
-  $('#game-content').innerHTML=`${awayClock(getGuesses(activeDay))}<h2 id="game-title" class="sr-only">Resultado de la pregunta ${activeIndex+1}: ${q.title}</h2>
-${authorLine(q)}<dl class="ledger"><div><dt>Tú</dt><dd>—</dd></div><div class="ledger-real"><dt>Real</dt><dd>≈ ${byThousands(rounded(q.answer))}</dd><p class="ledger-unit">${q.unit}</p><p class="ledger-source">${sourceLine(q)}</p></div></dl>
+  $('#game-content').innerHTML=`${awayClock(getGuesses(activeDay))}<h2 id="game-title" class="sr-only">Resultado de la pregunta ${activeIndex+1}: ${escapeHtml(q.title)}</h2>
+${authorLine(q)}<dl class="ledger"><div><dt>Tú</dt><dd>—</dd></div><div class="ledger-real"><dt>Real</dt><dd>≈ ${byThousands(rounded(q.answer))}</dd><p class="ledger-unit">${escapeHtml(q.unit)}</p><p class="ledger-source">${sourceLine(q)}</p></div></dl>
 <div class="verdict verdict-timeout is-long"><strong class="verdict-x">Sin respuesta</strong><span class="verdict-chip">Se acabó el tiempo</span></div>
 <p class="timeout-note">${activeDay.practice?'En la práctica no pasa nada: mira cómo se calcula y sigue con la siguiente.':'Esta pregunta no entra en las estadísticas y el día se queda sin distancia media: no cuenta para la racha, las ligas ni el premio del reto.'}</p>
 <div class="card-actions">${CARD_TOOLS}<button class="game-primary" id="next-question" type="button">${activeIndex===2?'Ver total':'Siguiente'} <span aria-hidden="true">→</span></button></div>
@@ -275,8 +299,8 @@ function renderResult(guesses){
   const q=activeDay.questions[activeIndex],guess=guesses[activeIndex],factor=score(guess,q.answer);
   if(unanswered(guess))return renderUnanswered(q);
   const verdict=spotOn(guess,q.answer)?['exact','✓','Exacto']:guess<q.answer?['low','↓','Corto']:['high','↑','Te pasaste'],mine=format(guess,6);
-  $('#game-content').innerHTML=`${awayClock(guesses)}<h2 id="game-title" class="sr-only">Resultado de la pregunta ${activeIndex+1}: ${q.title}</h2>
-${authorLine(q)}<dl class="ledger${Math.max(mine.length,rounded(q.answer).length)>=9?' is-long':''}"><div><dt>Tú</dt><dd>${byThousands(mine)}</dd><p class="ledger-unit">${q.unit}${window.Pistas?.used(q.id)?' · <span class="hint-used">con pista</span>':''}</p></div><div class="ledger-real"><dt>Real</dt><dd>≈ ${byThousands(rounded(q.answer))}</dd><p class="ledger-unit">${q.unit}</p><p class="ledger-source">${sourceLine(q)}</p></div></dl>
+  $('#game-content').innerHTML=`${awayClock(guesses)}<h2 id="game-title" class="sr-only">Resultado de la pregunta ${activeIndex+1}: ${escapeHtml(q.title)}</h2>
+${authorLine(q)}<dl class="ledger${Math.max(mine.length,rounded(q.answer).length)>=9?' is-long':''}"><div><dt>Tú</dt><dd>${byThousands(mine)}</dd><p class="ledger-unit">${escapeHtml(q.unit)}${window.Pistas?.used(q.id)?' · <span class="hint-used">con pista</span>':''}</p></div><div class="ledger-real"><dt>Real</dt><dd>≈ ${byThousands(rounded(q.answer))}</dd><p class="ledger-unit">${escapeHtml(q.unit)}</p><p class="ledger-source">${sourceLine(q)}</p></div></dl>
 <div class="verdict verdict-${verdict[0]}${times(factor).length>=11?' is-long is-xlong':times(factor).length>=8?' is-long':''}"><strong class="verdict-x">${times(factor)}</strong><span class="verdict-chip"><span aria-hidden="true">${verdict[1]}</span> ${verdict[2]}</span><span class="verdict-rank" id="rank-${q.id}" aria-live="polite"></span></div>
 ${firstTimes(guesses)?'<p class="verdict-help">1× es clavarla. Con 2×, te has ido al doble o a la mitad.</p>':''}
 ${populationMarkup(q)}
@@ -289,7 +313,7 @@ ${populationMarkup(q)}
 }
 // Por debajo de este multiplicador la respuesta cuenta como acierto y se celebra (reactions.js).
 const HIT=1.9;
-function sourceLine(q){const source=q.sources?.[0];if(!source)return '';const title=source.title.length>70?source.title.slice(0,68).trimEnd()+'…':source.title;return `Fuente: <a href="${source.url}" target="_blank" rel="noopener">${escapeHtml(title)}</a>`}
+function sourceLine(q){const source=q.sources?.[0];if(!source)return '';const title=source.title.length>70?source.title.slice(0,68).trimEnd()+'…':source.title;return `Fuente: ${sourceLink({title,url:source.url})}`}
 // El multiplicador sube desde 1× hasta su valor en escala logarítmica, para que 2× y 961.538× tarden lo mismo (decisión 0020):
 // siempre con los decimales de la cifra final y su ancho reservado, para que no baile, y frenando despacio al llegar.
 function animateTimes(element,factor){
@@ -340,7 +364,7 @@ function renderSummary(){const guesses=getGuesses(activeDay),scores=activeDay.qu
   // Con alguna pregunta sin respuesta el día no tiene media: ni comparación, ni tarjeta para compartir, ni reto extra
   // (el servidor solo da por completado un día con sus tres cifras).
   const complete=Number.isFinite(average),official=!activeDay.practice;
-  const rows=activeDay.questions.map((q,i)=>`<button type="button" class="sum-row" data-review-index="${i}" title="${q.title.replace(/"/g,'&quot;')}"><span class="sum-row-title">${q.title}</span><strong>${Number.isFinite(scores[i])?dirArrow(guesses[i],q.answer)+times(scores[i]):'Sin respuesta'}</strong></button>`).join('');
+  const rows=activeDay.questions.map((q,i)=>`<button type="button" class="sum-row" data-review-index="${i}" title="${escapeHtml(q.title)}"><span class="sum-row-title">${escapeHtml(q.title)}</span><strong>${Number.isFinite(scores[i])?dirArrow(guesses[i],q.answer)+times(scores[i]):'Sin respuesta'}</strong></button>`).join('');
   $('#game-content').innerHTML=`<h2 id="game-title" class="sr-only">Tu resultado · ${activeDay.name} · ${prettyDate(activeDay.date||activeDay.id)}</h2>
   <div class="sum-grid">
     <section class="sum-score-col" aria-label="Tu puntuación">
@@ -654,7 +678,7 @@ function renderMenuToday(){
   const toArchive=archiveInstead();
   $('#menu-today').disabled=!currentDay&&!toArchive;$('#menu-today-number').textContent=currentDay?'N.º\u00a0'+editionNumber(todayKey):'';
   $('#menu-today').classList.toggle('is-done',played===3);
-  $('#menu-today-title').textContent=toArchive?'Jugar un reto del archivo':!currentDay?'En preparación':blank?'Reto terminado · sin media':played===3?'Reto completado':played===2?'Te queda 1 pregunta':played?'Te quedan 2 preguntas':'Tres preguntas nuevas';
+  $('#menu-today-title').textContent=toArchive?'Jugar un reto del archivo':!currentDay?(dailyUnread()?'Sin cargar':'En preparación'):blank?'Reto terminado · sin media':played===3?'Reto completado':played===2?'Te queda 1 pregunta':played?'Te quedan 2 preguntas':'Tres preguntas nuevas';
   $('#menu-today-sub').textContent=toArchive?noDailyNote():played===3?'Mira tu resultado':prettyDate(todayKey);
 }
 function menuOpen(){return document.body.classList.contains('menu-open')}
