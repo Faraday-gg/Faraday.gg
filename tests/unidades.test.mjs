@@ -119,4 +119,188 @@ const metros={id:'m',unit:'metros',answer:452},km={id:'k',unit:'km',answer:66},t
   assert.equal(quedan.length,900);assert.ok(!quedan.includes('duelo:d:0')&&quedan.includes('duelo:e:1')&&quedan.includes('r5'),'Sobran antes las rondas viejas de duelos que las del reto');
 }
 assert.match(read('community.js'),/LEAVING=.*respondido-en\$/,'Al salir de la cuenta no queda en qué unidad respondió');
+
+// ---------- Con pantalla: el HTML que se pinta de verdad, clics y teclas sobre él y los escuchadores de app.js y duel.js.
+// Un DOM mínimo, solo con lo que usan esos trozos; no hay navegador.
+function dom(){
+  const VACIOS=new Set(['input','img','br','wbr']),texto=t=>t.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&');
+  const encaja=(el,simple)=>{
+    const trozos=simple.match(/^[a-z0-9]+|[#.][\w-]+|\[[^\]]+\]/gi)||[];
+    return trozos.every(t=>{
+      if(t[0]==='#')return el.attrs.id===t.slice(1);
+      if(t[0]==='.')return el.clases().includes(t.slice(1));
+      if(t[0]!=='[')return el.tag===t;
+      const [,nombre,valor]=/^\[([\w-]+)(?:="?([^"\]]*)"?)?\]$/.exec(t);return nombre in el.attrs&&(valor===undefined||el.attrs[nombre]===valor);
+    });
+  };
+  class El{
+    constructor(tag,attrs={}){Object.assign(this,{tag,attrs,hijos:[],parent:null,style:{},escuchas:{},value:attrs.value||'',selectionStart:null,selectionEnd:null,offsetHeight:0})}
+    clases(){return (this.attrs.class||'').split(/\s+/).filter(Boolean)}
+    get id(){return this.attrs.id}
+    get isConnected(){return this.tag==='body'||!!this.parent?.isConnected}
+    get hidden(){return 'hidden' in this.attrs}
+    set hidden(v){if(v)this.attrs.hidden='';else delete this.attrs.hidden}
+    get classList(){const el=this,pon=(c,si)=>{const set=new Set(el.clases());si?set.add(c):set.delete(c);el.attrs.class=[...set].join(' ')};
+      return {add:c=>pon(c,true),remove:c=>pon(c,false),toggle:(c,si=!el.clases().includes(c))=>pon(c,si),contains:c=>el.clases().includes(c)}}
+    get dataset(){const attrs=this.attrs,clave=p=>'data-'+p.replace(/[A-Z]/g,c=>'-'+c.toLowerCase());return new Proxy({},{get:(_,p)=>attrs[clave(p)],set:(_,p,v)=>(attrs[clave(p)]=String(v),true)})}
+    get textContent(){return this.hijos.map(h=>typeof h==='string'?h:h.textContent).join('')}
+    set textContent(v){this.hijos=[String(v)]}
+    set innerHTML(html){
+      this.hijos=[];let en=this;
+      for(const [,cierra,tag,atributos,solo,suelto] of html.matchAll(/<(\/?)([a-zA-Z0-9]+)((?:\s+[^\s=>/]+(?:="[^"]*")?)*)\s*(\/?)>|([^<]+)/g)){
+        if(suelto!==undefined){en.hijos.push(texto(suelto));continue}
+        if(cierra){if(en.tag===tag)en=en.parent;continue}
+        const el=new El(tag,Object.fromEntries([...atributos.matchAll(/([^\s=]+)(?:="([^"]*)")?/g)].map(m=>[m[1],texto(m[2]??'')])));
+        el.parent=en;en.hijos.push(el);if(!solo&&!VACIOS.has(tag))en=el;
+      }
+    }
+    todos(){return this.hijos.flatMap(h=>typeof h==='string'?[]:[h,...h.todos()])}
+    matches(selector){return selector.split(',').some(uno=>{const partes=uno.trim().split(/\s+/);if(!encaja(this,partes.pop()))return false;let arriba=this.parent;for(const parte of partes.reverse()){while(arriba&&!encaja(arriba,parte))arriba=arriba.parent;if(!arriba)return false;arriba=arriba.parent}return true})}
+    querySelectorAll(selector){return this.todos().filter(el=>el.matches(selector))}
+    querySelector(selector){return this.querySelectorAll(selector)[0]||null}
+    closest(selector){for(let el=this;el;el=el.parent)if(el.matches(selector))return el;return null}
+    setAttribute(n,v){this.attrs[n]=String(v)}removeAttribute(n){delete this.attrs[n]}getAttribute(n){return this.attrs[n]??null}
+    addEventListener(tipo,fn){(this.escuchas[tipo]||=[]).push(fn)}
+    dispatchEvent(e){return lanza(this,e)}
+    focus(){}scrollIntoView(){}setSelectionRange(a,b){this.selectionStart=a;this.selectionEnd=b}getBoundingClientRect(){return {top:0,bottom:0,left:0,right:0,width:0,height:0}}
+  }
+  class Evento{
+    constructor(type,{detail,key}={}){Object.assign(this,{type,detail,key,defaultPrevented:false,parado:false})}
+    preventDefault(){this.defaultPrevented=true}stopImmediatePropagation(){this.parado=true}stopPropagation(){this.parado=true}
+  }
+  const body=new El('body'),captura={},burbuja={};
+  const document={addEventListener(tipo,fn,enCaptura){(((enCaptura?captura:burbuja)[tipo])||=[]).push(fn)},querySelector:s=>body.querySelector(s),querySelectorAll:s=>body.querySelectorAll(s),getElementById:id=>body.querySelector('#'+id)};
+  function lanza(destino,e){
+    e.target=destino;const llama=lista=>{for(const fn of lista||[]){if(e.parado)return;fn(e)}};
+    llama(captura[e.type]);for(let el=destino;el&&!e.parado;el=el.parent)llama(el.escuchas[e.type]);llama(burbuja[e.type]);return !e.defaultPrevented;
+  }
+  return {document,body,Evento,CustomEvent:class extends Evento{},El};
+}
+// Una pantalla con el reto o con un duelo corriendo sobre ese DOM.
+function pantalla({storage={},pestana={},languages=['es-ES'],broken=false}={}){
+  const D=dom(),ctx={Intl,console,navigator:{language:languages[0],languages},document:D.document,CustomEvent:D.CustomEvent,Event:D.Evento,addEventListener(){},
+    localStorage:{getItem:key=>storage[key]??null,setItem(key,value){if(broken)throw Error('lleno');storage[key]=String(value)},removeItem(key){delete storage[key]}},
+    sessionStorage:{getItem:key=>pestana[key]??null,setItem(key,value){pestana[key]=value}}};
+  ctx.window=ctx;vm.createContext(ctx);
+  D.body.innerHTML='<div id="game-shell"><div id="game-content"></div></div><div id="workspace-panel" hidden></div><div id="duel-content"></div>';
+  for(const name of ['medidas.js','unidades.js'])vm.runInContext(read(name),ctx,{filename:'dist/'+name});
+  const $=s=>D.body.querySelector(s),run=code=>vm.runInContext(code,ctx);
+  const clic=s=>{const el=$(s);assert.ok(el,`no se pinta «${s}»`);el.dispatchEvent(new D.Evento('mousedown'));el.dispatchEvent(new D.Evento('click'))};
+  return {D,ctx,storage,pestana,$,run,clic,U:ctx.Unidades,
+    escribe(s,valor){const input=$(s);input.value=valor;input.selectionStart=valor.length;input.dispatchEvent(new D.Evento('input'))},
+    elige(opcion){clic('.unidad-boton');assert.equal($('.unidad-boton').getAttribute('aria-expanded'),'true');clic(`.unidad-opcion[data-opcion="${opcion}"]`)},
+    tecla(tipo,s,key){const e=new D.Evento(tipo,{key});$(s).dispatchEvent(e);return e},
+    unidad:()=>$('[data-unidad]').dataset.unidad,boton:()=>$('.unidad-nombre').textContent};
+}
+const trozoDe=(codigo,de,a)=>{const i=codigo.indexOf(de),j=codigo.indexOf(a,i+de.length);assert.ok(i>=0&&j>i,`ya no está «${de}» donde se esperaba`);return codigo.slice(i,j)};
+const comunidad=read('community.js'),lineaDe=(codigo,de)=>trozoDe(codigo,de,'\n');
+function reto(opciones){
+  const p=pantalla(opciones);p.ctx.enviado=[];
+  p.run(`let activeDay=null,activeIndex=0,justAnswered=false,dicho='',guesses=[],voz='';
+    const $=s=>document.querySelector(s),clockKey=(day,index)=>day.id+':'+index,getGuesses=()=>guesses,saveGuesses=(day,list)=>{guesses=list;enviado.push(list.at(-1))};
+    const syncGame=()=>{},adOpen=()=>false,dailyInFront=()=>true,toggleWorkspace=()=>{},showToast=()=>{},showClosed=()=>{},notifyProgress=()=>{},todayKey='',PAUSE_SECONDS=60,unanswered=guess=>guess==null;
+    const timerNote=()=>'',questionMedia=()=>'',authorLine=()=>'',awayClock=()=>'',explainMarkup=()=>'',populationMarkup=()=>'',archiveDays=()=>[],animateTimes=()=>0,loadDistribution=()=>{},watchFigure=()=>{},fitFigure=()=>{};
+    const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),score=(a,b)=>Math.max(a/b,b/a),decir=(host,text)=>{voz=text},distancia=()=>'';
+    ${lineaDe(app,'const format = ')}
+    ${cut('const DRAFTS=','// Se acabó el tiempo')}
+    ${cut('function timeUp(','const timeUpNote')}const timeUpNote=()=>'';
+    ${cut('const claveUnidad=','// Tarjeta de respuesta')}
+    ${cut('// Tarjeta de respuesta','// El multiplicador sube')}
+    ${cut('// La casilla de la cifra, la misma','// Las cifras escritas (o el ejemplo)')}
+    let sendingGuess=false,finishedNow=null;${cut('async function commitGuess','// Pista de la pregunta')}
+    ${lineaDe(app,'function renderQuestion(){')}
+    ${lineaDe(app,"$('#game-content').addEventListener('submit'")}
+    ${lineaDe(app,"$('#game-content').addEventListener('input',")}
+    ${lineaDe(app,"$('#game-content').addEventListener('faraday:unidad'")}
+    ${trozoDe(comunidad,'// Por debajo de 1','function reasoningMarkup')}
+    ${trozoDe(comunidad,'function distributionSvg(',"document.addEventListener('click',event=>{const button=event.target.closest('[data-refresh-distribution]')")}
+    const abre=(q,extra={})=>{activeDay={id:'dia',questions:[q],...extra};activeIndex=0;guesses=[]};`);
+  const abre=(q,extra)=>{p.ctx.q=q;p.ctx.extra=extra;p.run('abre(q,extra)')};
+  return {...p,abre,
+    pregunta(q,extra){abre(q,extra);p.run('renderQuestion()')},
+    confirma(){p.$('#guess-form').dispatchEvent(new p.D.Evento('submit'))},
+    borrador:()=>plano(p.run("getDraft('dia:0')")),
+    resultado(guess){p.ctx.g=guess;p.run('guesses=[g];renderResult(guesses)')},
+    grafica(q,guess){p.ctx.q=q;p.ctx.g=guess;const caja=p.$('#game-content');caja.innerHTML=p.run('distributionSvg(q,g,{bins:[1,2,3],low:-1,high:1,count:40,simulated:false})');
+      const llano=t=>t.replace(/\s/g,' ');return {eje:caja.querySelectorAll('.axis-label').map(t=>llano(t.textContent)),pie:p.$('.axis-caption').textContent,dicho:p.$('.distribution-svg').getAttribute('aria-label')}}};
+}
+// Lo que dice la tarjeta del resultado, casilla a casilla: cifra y nombre juntos, para que no se cambie uno sin el otro.
+const tarjeta=p=>{const [tu,real]=p.$('.ledger').hijos.filter(h=>typeof h!=='string'),de=(el,s)=>el.querySelector(s)?.textContent.replace(/\s/g,' ')??null;
+  return {tu:[de(tu,'dd'),de(tu,'.ledger-unit')],real:[de(real,'dd'),de(real,'.ledger-unit')],original:de(real,'.ledger-original')}};
+
+{ // Pulsar una opción de verdad: cambia lo que se envía, queda en el borrador y vuelve al repintar.
+  const p=reto();p.pregunta(metros);assert.equal(p.unidad(),'m');assert.equal(p.boton(),'metros');
+  p.escribe('#guess-input','5');assert.deepEqual(p.borrador(),{texto:'5',opcion:'m'});
+  p.elige('pie');assert.equal(p.unidad(),'pie');assert.equal(p.boton(),'pies');assert.equal(p.$('.unidad-lista').hidden,true);
+  assert.equal(p.$('#guess-input').value,'5','La cifra escrita no se toca');assert.deepEqual(p.borrador(),{texto:'5',opcion:'pie'},'La unidad nueva se guarda sin volver a escribir');
+  p.confirma();assert.deepEqual(p.ctx.enviado,[1.524]);
+  const antes=reto();antes.pregunta(metros);antes.elige('milla');antes.escribe('#guess-input','5');
+  const despues=reto({storage:antes.storage});despues.pregunta(metros);assert.equal(despues.unidad(),'milla');assert.equal(despues.boton(),'millas');assert.equal(despues.$('#guess-input').value,'5');
+  despues.confirma();assert.deepEqual(despues.ctx.enviado,[8046.72]);
+}
+{ // El resultado y la gráfica: cada cifra con el nombre de su unidad.
+  const p=reto();p.pregunta(metros);p.elige('pie');p.escribe('#guess-input','5');p.confirma();
+  p.resultado(1.524);assert.deepEqual(tarjeta(p),{tu:['5','pies'],real:['≈ 1.480','pies'],original:'452 metros'});
+  assert.match(p.run('voz'),/La cifra real es 1\.480 pies, que son 452 metros/);
+  const g=p.grafica(metros,1.524);assert.deepEqual(g.eje,['148,3','1,5 mil','14,8 mil']);assert.equal(g.pie,'real');assert.match(g.dicho,/Tu estimación 5; referencia 1\.482,94\./);
+  const en=(q,opcion,cifra)=>{const otra=reto();otra.pregunta(q);otra.elige(opcion);otra.escribe('#guess-input',cifra);otra.confirma();return otra.grafica(q,otra.ctx.enviado[0])};
+  const mil=en(toallas,'miles','30');assert.deepEqual(mil.eje,['3,3','33,3','333,3']);assert.equal(mil.pie,'real');
+  const millon=en(toallas,'millones','1');assert.deepEqual(millon.eje,['0,00333','0,0333','0,333'],'Por debajo de 1, cifras significativas y no «0»');assert.equal(millon.pie,'real');assert.match(millon.dicho,/referencia 0,0333\./);
+  const latidos={id:'l',unit:'latidos',answer:61920},tiny=en(latidos,'milmillones','3');
+  assert.deepEqual(tiny.eje,['6,2 mil','61,9 mil','619,2 mil'],'Una escala que deja la cifra diminuta: el eje en la de la pregunta');assert.equal(tiny.pie,'real · en latidos');assert.match(tiny.dicho,/Tu estimación 3\.000\.000\.000; referencia 61\.920 latidos\./);
+  const corto=en({id:'c',unit:'metros',answer:.4},'km','1');assert.deepEqual(corto.eje,['0,00004','0,0004','0,004'],'Una medida no es una escala: se convierte y no sale «0»');assert.equal(corto.pie,'real');
+}
+{ // Sin respuesta: la cifra real en la unidad que le habría salido marcada, con la original al lado.
+  const us=reto({languages:['en-US']});us.abre(metros);us.resultado(null);
+  assert.deepEqual(tarjeta(us),{tu:['—',null],real:['≈ 1.480','pies'],original:'452 metros'});assert.match(us.run('voz'),/^Sin respuesta\. La cifra real es 1\.480 pies, que son 452 metros/);
+  const es=reto();es.abre(metros);es.resultado(null);assert.deepEqual(tarjeta(es),{tu:['—',null],real:['≈ 452','metros'],original:null});
+  const elegido=reto();elegido.U.elegir(metros,'pie');assert.equal(elegido.U.resultado('m',km,null).real.unidad,'millas','Cuenta el sistema, no la unidad elegida');
+  assert.equal(us.U.resultado('t',toallas,null).original,null);
+}
+{ // La práctica apunta en qué unidad se respondió, y su resultado la enseña.
+  const p=reto();p.ctx.Continuations={answer:async(id,index,guess)=>({guesses:[guess]})};
+  p.pregunta(metros,{practice:true,extraId:'x'});p.elige('pie');p.escribe('#guess-input','5');p.confirma();await new Promise(resolve=>setImmediate(resolve));
+  p.resultado(1.524);assert.deepEqual(tarjeta(p).tu,['5','pies']);assert.deepEqual(Object.keys(JSON.parse(p.storage['casi-casi:respondido-en'])),['extra:m']);
+}
+{ // Con el espacio, Firefox hace el clic del botón al soltarlo: tras elegir, también se anula.
+  const p=reto();p.pregunta(metros);
+  assert.equal(p.tecla('keyup','.unidad-boton',' ').defaultPrevented,false,'Sin haber elegido, el espacio abre la lista como siempre');
+  p.tecla('keydown','.unidad-boton','ArrowDown');p.tecla('keydown','.unidad-boton','ArrowDown');assert.equal(p.tecla('keydown','.unidad-boton',' ').defaultPrevented,true);
+  assert.equal(p.unidad(),'km');assert.equal(p.tecla('keyup','.unidad-boton',' ').defaultPrevented,true);assert.equal(p.tecla('keyup','.unidad-boton',' ').defaultPrevented,false,'Solo ese');
+}
+{ // Al cerrar sesión se olvida también lo que solo estaba en memoria.
+  const p=reto({broken:true});p.pregunta(metros);p.elige('pie');p.escribe('#guess-input','5');p.confirma();assert.equal(p.U.resultado('m',metros,1.524).opcion,'pie');
+  p.ctx.sessionGuesses=new Map();p.run(`${lineaDe(comunidad,'const LEAVING=')}\n${trozoDe(comunidad,'function forgetDays(){','function newNickname')}forgetDays()`);
+  assert.equal(p.U.resultado('m',metros,1.524).original,null);assert.equal(p.U.abrir(metros),'pie','El sistema elegido es del aparato y sigue');
+}
+
+{ // El duelo sobre su casilla de verdad: borrador al escribir y al elegir, fin del tiempo y cifras diminutas.
+  const duelo=read('duel.js');
+  const mesa=(q,opciones)=>{
+    const p=pantalla(opciones);p.ctx.q=q;p.ctx.enviado=[];
+    p.run(`const $=s=>document.querySelector(s),KEY='casi-casi:duelo:',content=$('#duel-content'),panel={hidden:true},calcIcon='',UNSENT='';
+      content.innerHTML='<div id="duel-answer"></div>';
+      let duel={id:'d',you:1,phase:'question',round:{number:2,question:q}},busy=false,expired='';
+      const three=()=>false,playsGame=()=>false,isOut=()=>false,updateRivalState=()=>{},alertBar=()=>{},tell=()=>{},call=async(action,{guess})=>{enviado.push(guess);return {ok:false,status:0,data:{}}};
+      const escapeHtml=String,rounded=n=>new Intl.NumberFormat('es-ES',{maximumSignificantDigits:3,useGrouping:'always'}).format(n),format=(n,digits=2)=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:digits,useGrouping:'always'}).format(n);
+      ${cut('// La casilla de la cifra, la misma','// Las cifras escritas (o el ejemplo)')}
+      ${trozoDe(duelo,'  const claveUnidad=','  function updateRivalState(')}${trozoDe(duelo,'  const typed=','  async function poll')}${trozoDe(duelo,'  async function submit(','  // Chat de la partida')}
+      ${lineaDe(duelo,"  content.addEventListener('input',")}
+      ${lineaDe(duelo,"  content.addEventListener('faraday:unidad'")}
+      function agotado(left){const round=duel.round,held=false;${trozoDe(duelo,'      // Reloj agotado:',"    }else blocTime('');")}}
+      renderAnswerBox();
+      globalThis.ver=(guess,mia)=>{const suya=enTuUnidad(2,q,q.answer,mia);return {...cifraDe(guess,0,q,suya),real:suya.real.unidad}};`);
+    return p;
+  };
+  const a=mesa(metros);a.escribe('#duel-guess','5');
+  const b=mesa(metros,{pestana:a.pestana});assert.equal(b.$('#duel-guess').value,'5','Escribir guarda el borrador');assert.equal(b.unidad(),'m');
+  b.elige('pie');const c=mesa(metros,{pestana:b.pestana});assert.equal(c.unidad(),'pie','Elegir guarda la unidad');assert.equal(c.boton(),'pies');assert.equal(c.$('#duel-guess').value,'5');
+  const fin=mesa(km);fin.elige('milla');fin.escribe('#duel-guess','40');fin.run('agotado(500)');await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(plano(fin.ctx.enviado),[64.37376]);assert.deepEqual(JSON.parse(fin.storage['casi-casi:respondido-en'])['duelo:d:2'],['milla',40,64.37376],'Al acabarse el tiempo también se apunta la unidad');
+  const dolares=mesa({id:'u',unit:'miles de millones de dólares',answer:300});
+  assert.equal(dolares.run('ver(4e-7,null)').texto,'0,0000004');assert.equal(dolares.run('ver(4e-7,null)').original,'');
+  dolares.elige('unidad');dolares.escribe('#duel-guess','400');dolares.run('agotado(500)');await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(dolares.run('ver(4e-7,4e-7)').original,'<small class="en-original">0,0000004 miles de millones de dólares</small>');
+  const us=mesa(metros,{languages:['en-US']});assert.deepEqual(plano(us.run('ver(500,null)')),{texto:'1.640',unidad:'pies',original:'<small class="en-original">500 metros</small>',real:'pies'},'Sin respuesta tuya, en la que te habría salido marcada');
+}
 console.log('Unidades al responder correctas.');
