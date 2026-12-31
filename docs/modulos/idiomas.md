@@ -111,7 +111,8 @@ Mismo nombre de archivo que el día en español. Solo lleva lo que se lee; nunca
 ### Traza y Ascensión en inglés
 
 - Traza: `{"<id>": {"es": "<título en español>", "title", "detail", "unit", "labels", "source": {"title", "provider", "license"}, "context": {"story"}}}`. Solo los campos que la gráfica tenga. `es` sirve para avisar si el español cambia.
-- Ascensión, por categoría: `{"es": "<título en español>", "title": "…", "description": "…", "answers": {"<nombre en español>": "English name"}}`. Están **todas** las respuestas, también las que se escriben igual. Si hacen falta más formas de escribirla: `{"name": "…", "aliases": ["…"]}`. En inglés se siguen aceptando los nombres y alias en español. Puede llevar además `excludedGuesses` (lo que en inglés tampoco vale) y `sources` (los títulos de las fuentes, en el mismo orden).
+- Ascensión, por categoría: `{"es": "<título en español>", "title": "…", "description": "…", "answers": {"<nombre en español>": "English name"}}`. Están **todas** las respuestas, también las que se escriben igual. Si hacen falta más formas de escribirla: `{"name": "…", "aliases": ["…"]}`. Los plurales, los singulares y el artículo los pone el juego: no hacen falta como alias. En inglés se siguen aceptando los nombres y alias en español, pero gana lo inglés: que una forma inglesa sea también un alias español de otra respuesta es solo un aviso; que valga para dos respuestas en inglés es un error. Puede llevar además `excludedGuesses` (lo que en inglés tampoco vale) y `sources` (los títulos de las fuentes, en el mismo orden).
+- Lo hace `lib/juegos-idioma.mjs`, al responder. Si `es` no es el título en español de ahora, sale en español.
 - `content/en/ascension.json` lleva lo general: `{"rarityNote": "…", "attribution": "…"}`.
 
 ## Comprobar

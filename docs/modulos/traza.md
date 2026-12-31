@@ -21,6 +21,7 @@ Se ve el principio de una gráfica y hay que dibujar el tramo que falta. Tres gr
 - **Al revelar** salen la serie real con su fuente y los trazos de los demás. Si no hay ninguno, 200 ejemplos marcados como simulados.
 - **Premio.** Con cuenta, de 10 a 35 ≈ por la partida diaria (menos, o nada, si no queda sitio en el [tope diario](economia.md#cuánto-se-gana)) y, desde 2.700 puntos, un cofre Chispa como mucho por semana. El servidor recalcula los puntos con las respuestas guardadas. Las partidas extra no dan premio.
 - **Extra.** Cada anuncio completado abre otras tres gráficas; con Plus, sin anuncio ([plus](plus.md)).
+- **En inglés.** El servidor pone encima los textos de `content/en/tendencias*.json` (`lib/juegos-idioma.mjs`) en la partida, el resultado y el duelo. Si falta la gráfica, su título en español ha cambiado o las etiquetas no son las mismas, sale en español.
 - **Dónde se guarda.** `runtime/tendencias.json` en local; en Supabase, [sus tablas](../base-de-datos.md).
 
 ## Qué no se puede romper
@@ -34,7 +35,7 @@ Se ve el principio de una gráfica y hay que dibujar el tramo que falta. Tres gr
 
 ## Cómo se prueba
 
-`tendencias`, `premios-traza`, `tiempos` y `duelos-juegos` (`node tests/<nombre>.test.mjs`). `node scripts/simular-traza.mjs` compara el efecto de los premios con casos inventados.
+`tendencias`, `premios-traza`, `tiempos`, `duelos-juegos` y `juegos-idioma` (`node tests/<nombre>.test.mjs`). `node scripts/simular-traza.mjs` compara el efecto de los premios con casos inventados.
 
 En pantalla: abre Traza desde la portada, arrastra el punto amarillo, retoca la línea, revela y acaba las tres. Después, una extra. Para ver el premio hace falta cuenta.
 
