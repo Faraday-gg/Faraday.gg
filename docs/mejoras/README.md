@@ -87,6 +87,7 @@ Guías que aún hacen falta: [encender los lunes de la comunidad y los retos de 
 | Un progreso grande falla solo en local | `preview-server.mjs` corta `/api/progreso` en 65.536 bytes y el servidor admite 120.000 (`stateBytes`, en `lib/comunidad.mjs`) |
 | Tres segundos de lectura en Ascensión | La partida individual los da antes de arrancar el reloj (`lib/ascension.mjs`) y el duelo no (`lib/duelos-juegos.mjs`). La [0137](../decisiones/0137-duelos-iguales-que-la-partida-individual.md) los quiere iguales |
 | Un reto con menos de tres preguntas | `dist/app.js` da por hecho que son tres y enseña una tarjeta vacía. El servidor lo evita si el repositorio tiene la jornada entera |
+| La casilla de la cifra borra las letras | Quien escribe «2 millones» se queda con «2», sin aviso (reto del día) |
 | La racha del perfil puede no ser la del servidor | El perfil pinta la del navegador y solo copia la otra al protegerla (`applyServer`, en `dist/progress.js`) |
 | Fecha del tope de duelos sin cuenta | Usa la del aparato (`dist/duel.js`); las misiones, la de Madrid |
 | Dos pestañas sin conexión | Con la misma cuenta, los aciertos pueden contarse dos veces o perderse |
@@ -108,6 +109,8 @@ Guías que aún hacen falta: [encender los lunes de la comunidad y los retos de 
 | La silueta de reserva no enseña los acabados | Solo se nota antes de cargar el 3D o si el navegador no puede con él ([0072](../decisiones/0072-acabados.md)) |
 | Póker a 375 px | Unas cartas tapan la ficha de otro jugador y la de tu apuesta puede quedar sobre las comunes (`dist/casino.css`) |
 | Duelo a 320 px | Un apodo largo en «está pensando» puede quedar tapado por «Confirmar» |
+| Duelo de Ascensión a 375 px | El panel de la pregunta queda en una columna estrecha encima del dibujo, con el texto partido palabra a palabra, y «Confirmar» se sale. Visto en Chrome a 375 px, en español y en inglés; falta verlo en un móvil (`dist/duel-games.js`, `dist/ascension.css`) |
+| Teclas del Salón a 375 px | La tira de teclas (WASD…) se corta por los lados y en un móvil sobra |
 
 ### Contenido
 
@@ -124,10 +127,11 @@ Guías que aún hacen falta: [encender los lunes de la comunidad y los retos de 
 
 | Qué | Por qué importa |
 | --- | --- |
-| Retos de OpenAI y lunes de la comunidad | `lib/generar.mjs` solo escribe en español: quien juegue en inglés verá esas preguntas en español. Hará falta desde el 29-3-2027 y cada lunes cuando se encienda |
+| Retos de OpenAI y lunes de la comunidad | `lib/generar.mjs` solo escribe en español, y las preguntas de la comunidad salen en el idioma de quien las propone, unidad incluida: quien juegue en inglés las verá en español. Hará falta desde el 29-3-2027 y cada lunes cuando se encienda |
 | «¿» en las preguntas de la comunidad | `polish` (`dist/comunidad.js`) y `checkProposal` (`lib/comunidad.mjs`) ponen «¿» delante también a quien propone en inglés |
 | Correos para entrar con código | La plantilla está en el panel de Supabase y solo en español |
 | Buscadores | El inglés no tiene dirección propia ni `hreflang`: Google solo ve la web en español |
+| Página que no existe | En la web contesta Vercel y no se ha mirado en qué idioma sale |
 | Ocho frases legales en inglés | Son decisiones legales, no de traducción: «fingerprint» (la huella del correo), «legal guarantee of conformity», «from the day you subscribe», «of legal age», «Spanish version prevails», «Complaints», «Tax ID (NIF)» y «willful misconduct or gross negligence» (`dist/legal/en/`, `idiomas/en/srv-correo.json`) |
 | Respuestas que escribiría un estadounidense | Faltan en Ascensión, también en español: Santa Claus, Tooth Fairy, Saturday Night Live, Arrested Development, baseball player, St. Paul, Brooklyn (`content/ascension.json`) |
 | Fallos del banco de Ascensión vistos al traducir | Epi y Blas tienen cruzados los alias «Beto» y «Enrique»; «Dos sabuesos: Música maestro» no parece un título real; la serie de Buzz Lightyear y los sobrinos de Donald salen dos veces; Tuyuyú y Jabirú son la misma ave |
