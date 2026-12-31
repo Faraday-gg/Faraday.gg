@@ -1,0 +1,14 @@
+{
+  "Publicidad": "Advertisement",
+  "Cerrar el anuncio": "Close ad",
+  "Anuncio": "Ad",
+  "Aquí irá el anuncio": "The ad will go here",
+  "Anuncio simulado · aún no hay anuncios reales": "Simulated ad · no real ads yet",
+  "Ver la pista <span aria-hidden=\"true\">→</span>": "See the hint <span aria-hidden=\"true\">→</span>",
+  "Jugar la partida extra →": "Play the extra game →",
+  "Ver la pista →": "See the hint →",
+  "La partida extra se desbloquea en {0} s": "Your extra game unlocks in {0} s",
+  "La pista llega en {0} s · si lo cierras antes, no hay pista": "Your hint arrives in {0} s · close early and you won't get it",
+  "¡Listo! Ya puedes jugar la partida extra.": "All set! You can play your extra game now.",
+  "¡Listo! Ya puedes ver tu pista.": "All set! You can see your hint now."
+}
