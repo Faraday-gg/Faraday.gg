@@ -43,7 +43,7 @@ De dónde salen las preguntas: [contenido](contenido.md).
 
 ## Cómo se prueba
 
-`community`, `vercel`, `casi`, `pistas`, `cifra`, `tiempos`, `sin-red`, `dia-nuevo`, `hora-local`, `repetir`, `toques` y `tarjetas` (`node tests/<nombre>.test.mjs`).
+`community`, `vercel`, `casi`, `pistas`, `medidas`, `cifra`, `tiempos`, `sin-red`, `dia-nuevo`, `hora-local`, `repetir`, `toques` y `tarjetas` (`node tests/<nombre>.test.mjs`).
 
 En pantalla: responde las tres, vuelve a una por los pasos 1, 2, 3 y Total, abre «Cómo se calcula», comparte y entra en un día del archivo. Prueba también a dejar que se acabe el tiempo.
 

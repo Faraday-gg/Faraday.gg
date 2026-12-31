@@ -1,0 +1,237 @@
+// Medidas: en qué unidades se puede responder a cada pregunta, y las cuentas para pasar de una a otra. Sin pantalla.
+// El servidor siempre recibe la cifra en la unidad original de la pregunta: se convierte aquí antes de enviarla.
+//
+//   const {familia,opciones}=Medidas.describir(q.unit,q.id);  // opciones: [{id,nombre,largo,sistema,original}, …]
+//   opciones.length>1                                         // con una sola no hay nada que elegir
+//   Medidas.inicial(q.unit,{sistema,ultima},q.id)             // id de la opción que se marca al entrar
+//   Medidas.aOriginal(5,'pie',q.unit,q.id)                    // 5 pies en una pregunta en metros → 1.524: lo que se envía
+//   Medidas.desdeOriginal(answer,'pie',q.unit,q.id)           // la respuesta, en la opción elegida
+//   Medidas.formatear(cifra)                                  // «1.360», para enseñar una cifra convertida
+//   Medidas.sistemaPorIdioma(navigator.languages)             // 'metrico' o 'imperial', si el jugador no lo ha dicho
+//
+// `nombre` es corto, para el selector («km», «miles»); `largo` se entiende solo («kilómetros», «miles de toallas»).
+// `ultima` es la última opción elegida en esa familia: guárdala por familia y bórrala si cambia de sistema.
+// Con °F, una cifra pequeña da grados negativos en °C: hay que mirar que lo convertido siga siendo mayor que cero.
+//
+// Las opciones salen solo del texto de la unidad y, en las excepciones, del id de la pregunta. NUNCA de la respuesta:
+// si «millones» saliera solo cuando la cifra es grande, la regalaría. Ninguna función que da opciones la recibe.
+// Una pregunta con una unidad nueva: añádela abajo, a la lista que le toque. Lo vigila tests/medidas.test.mjs.
+(root=>{
+  // id: [familia, sistema, cuánto vale en la base de su familia, nombre, largo, otras formas de escribirlo]
+  const MEDIDAS={
+    mm:['longitud','metrico',.001,'mm','milímetros','milímetro'],
+    cm:['longitud','metrico',.01,'cm','centímetros','centímetro'],
+    m:['longitud','metrico',1,'metros','metros','m|metro'],
+    km:['longitud','metrico',1000,'km','kilómetros','kms|kilómetro'],
+    pulgada:['longitud','imperial',.0254,'pulgadas','pulgadas','pulgada|in'],
+    pie:['longitud','imperial',.3048,'pies','pies','pie|ft'],
+    yarda:['longitud','imperial',.9144,'yardas','yardas','yarda|yd'],
+    milla:['longitud','imperial',1609.344,'millas','millas','milla|mi'],
+    mg:['peso','metrico',.000001,'mg','miligramos','miligramo'],
+    g:['peso','metrico',.001,'gramos','gramos','g|gr|gramo'],
+    kg:['peso','metrico',1,'kg','kilos','kilo|kgs|kilogramo|kilogramos'],
+    t:['peso','metrico',1000,'toneladas','toneladas','t|tonelada|toneladas métricas'],
+    onza:['peso','imperial',.028349523125,'onzas','onzas','onza|oz'],
+    libra:['peso','imperial',.45359237,'libras','libras','libra|lb|lbs'],
+    tcorta:['peso','imperial',907.18474,'toneladas EE. UU.','toneladas de EE. UU.','toneladas cortas'],
+    ml:['volumen','metrico',.001,'ml','mililitros','mililitro'],
+    l:['volumen','metrico',1,'litros','litros','l|litro'],
+    m3:['volumen','metrico',1000,'m³','metros cúbicos','m3|metro cúbico'],
+    onzal:['volumen','imperial',.0295735295625,'onzas líquidas','onzas líquidas de EE. UU.','onzas líquidas|fl oz'],
+    galon:['volumen','imperial',3.785411784,'galones','galones de EE. UU.','galón|gal'],
+    mps:['velocidad','metrico',3.6,'m/s','metros por segundo',''],
+    kmh:['velocidad','metrico',1,'km/h','kilómetros por hora','kph|km por hora'],
+    kms:['velocidad','metrico',3600,'km/s','kilómetros por segundo','km por segundo'],
+    mph:['velocidad','imperial',1.609344,'mph','millas por hora','mi/h|millas/h'],
+    cm2:['superficie','metrico',.0001,'cm²','centímetros cuadrados','cm2'],
+    m2:['superficie','metrico',1,'m²','metros cuadrados','m2|metro cuadrado'],
+    ha:['superficie','metrico',10000,'hectáreas','hectáreas','ha|hectárea'],
+    km2:['superficie','metrico',1000000,'km²','kilómetros cuadrados','km2|kilómetro cuadrado'],
+    pulgada2:['superficie','imperial',.00064516,'pulgadas²','pulgadas cuadradas','pulgadas2'],
+    pie2:['superficie','imperial',.09290304,'pies²','pies cuadrados','pies2|ft²|ft2'],
+    acre:['superficie','imperial',4046.8564224,'acres','acres','acre'],
+    milla2:['superficie','imperial',2589988.110336,'millas²','millas cuadradas','millas2|mi²|mi2'],
+    ns:['tiempo',null,1e-9,'nanosegundos','nanosegundos','ns|nanosegundo'],
+    us:['tiempo',null,1e-6,'microsegundos','microsegundos','µs|microsegundo'],
+    ms:['tiempo',null,.001,'milisegundos','milisegundos','ms|milisegundo'],
+    s:['tiempo',null,1,'segundos','segundos','s|seg|segundo'],
+    min:['tiempo',null,60,'minutos','minutos','min|minuto'],
+    h:['tiempo',null,3600,'horas','horas','h|hora'],
+    dia:['tiempo',null,86400,'días','días','día'],
+    semana:['tiempo',null,604800,'semanas','semanas','semana'],
+    mes:['tiempo',null,2629800,'meses','meses','mes'],            // La doceava parte de 365,25 días.
+    ano:['tiempo',null,31557600,'años','años','año'],             // 365,25 días.
+    decada:['tiempo',null,315576000,'décadas','décadas','década'],
+    siglo:['tiempo',null,3155760000,'siglos','siglos','siglo'],
+    c:['temperatura','metrico',null,'°C','grados Celsius','ºC|grados centígrados'],
+    f:['temperatura','imperial',null,'°F','grados Fahrenheit','ºF'],
+    // Ritmos que además son una medida: por eso llevan pareja imperial.
+    'm/h':['ritmo','metrico',24,'metros/h','metros por hora',''],
+    'm/dia':['ritmo','metrico',1,'metros/día','metros al día','m/día'],
+    'm/mes':['ritmo','metrico',1/30.4375,'metros/mes','metros al mes','m/mes'],
+    'km/h':['ritmo','metrico',24000,'km/h','kilómetros por hora',''],
+    'km/dia':['ritmo','metrico',1000,'km/día','kilómetros al día',''],
+    'mph/dia':['ritmo','imperial',1609.344*24,'mph','millas por hora',''],
+    'pie/dia':['ritmo','imperial',.3048,'pies/día','pies al día',''],
+    'milla/dia':['ritmo','imperial',1609.344,'millas/día','millas al día','']
+  };
+  // Lo que se ofrece según la unidad original: sus vecinas de tamaño y lo natural en el otro sistema, de menor a mayor.
+  // «millones:ano» son millones de años.
+  const OFRECE={
+    mm:'mm cm pulgada',cm:'mm cm m pulgada pie',m:'cm m km pie milla',km:'m km milla',
+    pulgada:'cm m pulgada pie',pie:'cm m pulgada pie milla',yarda:'m km pie yarda milla',milla:'m km pie milla',
+    mg:'mg g onza',g:'g kg onza libra',kg:'g kg t libra',t:'kg t millones:t libra tcorta',
+    onza:'g kg onza libra',libra:'g kg onza libra',tcorta:'kg t libra tcorta',
+    ml:'ml l onzal',l:'ml l m3 galon',m3:'l m3 galon',onzal:'ml l onzal galon',galon:'l m3 onzal galon',
+    mps:'mps kmh mph',kmh:'mps kmh mph',kms:'kmh kms mph',mph:'mps kmh mph',
+    cm2:'cm2 m2 pulgada2 pie2',m2:'m2 ha pie2 acre',ha:'m2 ha km2 acre milla2',km2:'ha km2 acre milla2',
+    pulgada2:'cm2 m2 pulgada2 pie2',pie2:'m2 ha pie2 acre',acre:'m2 ha pie2 acre milla2',milla2:'ha km2 acre milla2',
+    ns:'ns us ms',us:'ns us ms s',ms:'us ms s',s:'ms s min h',min:'s min h dia',h:'min h dia semana',
+    dia:'h dia semana mes ano',semana:'dia semana mes ano',mes:'dia semana mes ano',
+    ano:'dia mes ano siglo millones:ano',decada:'ano decada siglo',siglo:'ano decada siglo millones:ano',
+    'millones:ano':'ano siglo millones:ano',
+    c:'c f',f:'c f','m/dia':'m/h m/dia m/mes pie/dia','km/dia':'km/h km/dia mph/dia milla/dia'
+  };
+  // La que se marca a quien prefiere el otro sistema.
+  const PAREJA={mm:'pulgada',cm:'pulgada',m:'pie',km:'milla',pulgada:'cm',pie:'m',yarda:'m',milla:'km',mg:'onza',g:'onza',kg:'libra',t:'tcorta',
+    onza:'g',libra:'kg',tcorta:'t',ml:'onzal',l:'galon',m3:'galon',onzal:'ml',galon:'l',mps:'mph',kmh:'mph',kms:'mph',mph:'kmh',
+    cm2:'pulgada2',m2:'pie2',ha:'acre',km2:'milla2',pulgada2:'cm2',pie2:'m2',acre:'ha',milla2:'km2',c:'f',f:'c','m/dia':'pie/dia','km/dia':'milla/dia'};
+  const ESCALAS=[['miles',1e3,'miles'],['millones',1e6,'millones'],['milmillones',1e9,'miles de millones']];
+  const ESCALA=Object.fromEntries(ESCALAS.map(([id,factor,nombre])=>[id,{factor,nombre}]));
+  // Ritmos: de qué se ofrece cada uno, y cuántos segundos dura.
+  const CADA={s:'s min h dia',min:'s min h dia',h:'min h dia',dia:'dia mes ano',semana:'dia semana mes ano',mes:'dia mes ano',ano:'dia mes ano'};
+  const POR={s:['s','por segundo'],min:['min','por minuto'],h:['h','por hora'],dia:['día','al día'],semana:['semana','por semana'],mes:['mes','al mes'],ano:['año','al año']};
+
+  const limpia=texto=>String(texto??'').normalize('NFC').trim().replace(/\s+/g,' ').toLowerCase();
+  const lista=texto=>new Set(texto.split('|').map(limpia));
+  // Cosas que se cuentan: todas llevan la misma escala (la cosa, miles, millones y miles de millones).
+  const CUENTAS=lista(`personas|vueltas|bañeras|piscinas|autos|tortillas|pizzas|pisos|monedas|botellas|campos|partidos|canchas|elefantes|pasos
+    |viajes a la Luna|autobuses|latidos|balones|maratones|fotos|flores|granos|latas|pelotas|Everest|escalones|torres Eiffel|golpes|globos|vuelos
+    |capítulos|hamburguesas|pistas|estadios|jirafas|jornadas|caballos|viajes|taxis|Tierras|tazas|aviones|mensajes|raciones|corazones|rollos
+    |pirámides|noches|cuadros|jamones|dientes|hipopótamos|glóbulos|pantallas|sombrillas|ositos|temporadas|baguettes|iPhone|procesadores|Parises
+    |equipos|piñatas|cucharillas|fotogramas|jalapeños|hormigas|Torres de Pisa|sábanas|pilas|bombillas|Nocheviejas|aperturas|estatuas|intestinos
+    |ordenadores|colchones|coches|travesías|camiones|paraguas|Vaticanos|osos polares|cruceros|Giocondas|cubitos|disquetes|móviles|árboles|códigos
+    |promociones|erupciones|tacos|lingotes|rayos|Españas|M&M's|generaciones|tiradas|largos|Burj Khalifa|ovejas|lonchas|Vespas|discos|moáis|vasos
+    |nigiris|sellos|hojas|colibríes|manzanas|bicicletas|avellanas|baldosas|cajas|tortugas|mates|niñas|búsquedas|visitas|cepillos|estanterías
+    |narices|siestas|satélites|barcos|tabletas|Bomboneras|Chupa Chups|olivos|góndolas|neumáticos|piscinas olímpicas|pasajeros|luces|calcetines
+    |sorteos|chihuahuas|choques|polvorones|muñecos|uvas|cuyes|caramelos|ceros|vibraciones|llamas|peticiones|relámpagos|silbadores|maletas|gases
+    |muñecas|mosquitos|castells|bacterias|puntitos|albóndigas|millones de pelotas|carreras|ballenas|Mundiales|trenes|rascacielos|nuggets
+    |bailarines|huesos|millones de bananas|billetes|fiestas|filas|Estrellas de la Muerte|gallinas|risas|ranas|balas|casillas|humanidades|capas
+    |embarazos|aceitunas|hombres|goles|mulas|capullos|ediciones|Grandes Cañones|Vesubios|piñas|páginas|piezas|signos|bellotas|puntos|pasadas
+    |amaneceres|fechas|toallas|notas|clips|espressos
+    |folios A4|tarjetas bancarias|servilletas de papel|esterillas de yoga|posavasos|fichas de dominó|manteles de restaurante
+    |portadas de discos de vinilo|maletas de avión|gatos adultos|paquetes de arroz|bicicletas urbanas|sacos de patatas|tabletas de chocolate
+    |bolas de bolera|tapones de corcho|bocadillos|botellas de vino|cajas de zapatos|tazas de café|barajas de cartas|teléfonos móviles
+    |botellas de agua|cañas de cerveza|cubos de fregona|tazas de desayuno|ollas de cocina|regaderas|vasos de chupito|garrafas`.replace(/\n\s*/g,''));
+  // Lo que en la tienda se pide por docenas: la misma escala y, además, docenas.
+  const DOCENAS=lista('huevos|huevos de gallina|churros|empanadas|alfajores|croquetas|tamales|naranjas|lápices|rosas|claveles|medialunas|rosquillas|ostras');
+  // Sin cambio de moneda, que pediría un tipo de cambio con fecha: solo la escala.
+  const DINERO=lista('dólares|euros|pesetas|centavos|céntimos|pesos|soles|reales|yenes|libras esterlinas|bolívares|€|$');
+  const RITMOS=lista(`galletas/s|personas/s|km/día|bloques/h|vueltas/s|tarros/min|personas/min|plátanos/s|viajeros/s|paquetes/s|obras/año|baguettes/s
+    |obras/día|pisos/s|películas/s|jarras/min|páginas/día|visitantes/min|correos/s|minutos por año|botellas por segundo|pisos por minuto|panetones/s
+    |elefantes/s|casas/s|veces/min|metros al día|pasajeros/min|dólares/min`.replace(/\n\s*/g,''));
+  // Proporciones y comparaciones: elegir no tiene sentido.
+  const FIJAS=lista('veces|veces más granos|veces el límite|votos de cada 100|personas de cada 100|décimos por habitante|papas/km²|%|por ciento');
+  // La unidad parece de contar, pero el enunciado pide una proporción («de cada 100…») o un número de orden.
+  const FIJAS_POR_ID=new Set([
+    'jornada-2027-01-26-3-v2', // De cada 100 cuadros de Frida Kahlo
+    'jornada-2027-01-28-1',    // De cada 100 carreras de Fangio
+    'jornada-2027-02-12-1',    // De cada 10 días de Darwin
+    'jornada-2027-02-13-2-v2', // De cada 100 fiestas
+    'jornada-2027-02-22-1',    // De cada 100 minutos de «Parque Jurásico»
+    'jornada-2027-03-23-3'     // ¿En qué piso subterráneo estaría?
+  ]);
+
+  // Ritmos «de trabajo», «de apertura», «de servicio»… : su día no tiene 24 horas, así que no se ofrece «al día».
+  const SIN_DIA=new Set(['archivo-2026-08-29-2','archivo-2026-09-23-1','archivo-2026-10-15-1','archivo-2026-11-02-2','piloto-v3-2026-11-15-2']);
+
+  const ALIAS=new Map();
+  for(const [id,[,,,nombre,largo,otros]] of Object.entries(MEDIDAS))
+    for(const texto of [nombre,largo,...otros.split('|')])if(texto&&!ALIAS.has(limpia(texto)))ALIAS.set(limpia(texto),id);
+
+  const medida=(id,original)=>{
+    const [escala,base]=id.includes(':')?id.split(':'):[null,id],[,sistema,factor,nombre,largo]=MEDIDAS[base];
+    return escala
+      ?{id,nombre:`${ESCALA[escala].nombre} de ${nombre}`,largo:`${ESCALA[escala].nombre} de ${largo}`,sistema,original:id===original,factor:factor*ESCALA[escala].factor,escala:true}
+      :{id,nombre,largo,sistema,original:id===original,factor};
+  };
+  const conMedidas=(ids,original,pareja)=>({familia:MEDIDAS[original.split(':').at(-1)][0],lista:ids.map(id=>medida(id,original)),pareja});
+  const fija=texto=>({familia:'fija',lista:[{id:'unidad',nombre:texto,largo:texto,sistema:null,original:true,factor:1}]});
+  function contar(cosa,familia,original='unidad',docenas=false){
+    const fila=(id,nombre,factor)=>({id,nombre,largo:id==='unidad'?nombre:`${nombre} de ${cosa}`,sistema:null,original:id===original,factor,escala:id!=='unidad'});
+    return {familia,lista:[fila('unidad',cosa,1),...(docenas?[fila('docenas','docenas',12)]:[]),...ESCALAS.map(([id,factor,nombre])=>fila(id,nombre,factor))]};
+  }
+  function ritmo(cosa,cada){
+    return {familia:'ritmo',lista:CADA[cada].split(' ').map(id=>({id,nombre:`${cosa}/${POR[id][0]}`,largo:`${cosa} ${POR[id][1]}`,sistema:null,original:id===cada,factor:1/MEDIDAS[id][2]}))};
+  }
+
+  // Qué es una unidad. Lo primero que encaje, de lo más concreto a lo más general; al final, una cosa que se cuenta.
+  function resolver(texto){
+    const crudo=String(texto??'').normalize('NFC').trim().replace(/\s+/g,' '),clave=limpia(crudo);
+    if(!clave||FIJAS.has(clave))return {...fija(crudo),conocida:!!clave};
+    if(ALIAS.has(clave)&&OFRECE[ALIAS.get(clave)]){const id=ALIAS.get(clave);return {...conMedidas(OFRECE[id].split(' '),id,PAREJA[id]),conocida:true}}
+    const conocida=CUENTAS.has(clave)||DOCENAS.has(clave)||DINERO.has(clave)||RITMOS.has(clave);
+    // «galletas/s», «pisos por minuto», «metros al día»
+    const partes=/^(.+?)(?: ?\/ ?| por | al | a la | cada )(\S+)$/.exec(crudo),cada=partes&&ALIAS.get(limpia(partes[2]));
+    if(cada&&CADA[cada]){
+      const propia=ALIAS.get(limpia(partes[1]))+'/'+cada;
+      return {...(OFRECE[propia]?conMedidas(OFRECE[propia].split(' '),propia,PAREJA[propia]):ritmo(partes[1],cada)),conocida};
+    }
+    // Proporciones: «%», «veces…», «de cada…» y cualquier otro «por habitante», «/km²»…
+    if(/%|(^|\s)veces(\s|$)|(^|\s)de cada\s/.test(clave)||partes)return {...fija(crudo),conocida};
+    // «millones de dólares», «miles de millones de km»
+    const grande=/^(miles de millones|miles|millones) de (.+)$/i.exec(crudo);
+    if(grande){
+      const escala=ESCALAS.find(e=>e[2]===grande[1].toLowerCase())[0],cosa=limpia(grande[2]),id=ALIAS.get(cosa);
+      if(!id||!OFRECE[id]||MEDIDAS[id][0]==='temperatura')return {...contar(grande[2],DINERO.has(cosa)?'dinero':'cuenta',escala),conocida:conocida||DINERO.has(cosa)};
+      const propia=`${escala}:${id}`,par=PAREJA[id],ids=OFRECE[propia]?.split(' ')||[id,propia,...(par?[par,`${escala}:${par}`]:[])];
+      return {...conMedidas(ids,propia,par&&`${escala}:${par}`),conocida:true};
+    }
+    if(DINERO.has(clave))return {...contar(crudo,'dinero'),conocida};
+    // «litros de agua»: una medida con apellido, si no está ya entre las cosas que se cuentan.
+    const primera=!conocida&&/^(\S+) de /.exec(clave),id=primera&&ALIAS.get(primera[1]);
+    if(id&&OFRECE[id])return {...conMedidas(OFRECE[id].split(' '),id,PAREJA[id]),conocida:false};
+    return {...contar(crudo,'cuenta','unidad',DOCENAS.has(clave)),conocida};
+  }
+  function de(unidad,pregunta){
+    if(FIJAS_POR_ID.has(pregunta))return {...fija(String(unidad??'').trim()),conocida:true};
+    const todo=resolver(unidad);
+    return SIN_DIA.has(pregunta)?{...todo,lista:todo.lista.filter(o=>o.id!=='dia'||o.original)}:todo;
+  }
+
+  // `conocida`: la unidad está clasificada a propósito, no por la regla de reserva.
+  function describir(unidad,pregunta){
+    const {familia,lista,conocida}=de(unidad,pregunta);
+    return {familia,conocida,opciones:lista.map(({id,nombre,largo,sistema,original})=>({id,nombre,largo,sistema,original}))};
+  }
+  // Qué se marca al entrar: la última elegida en la familia, si aquí se ofrece; si no, la original o su pareja del sistema
+  // preferido. Las escalas (docenas, miles, millones) no se recuerdan: quien escriba 500 toallas enviaría 500 millones.
+  function inicial(unidad,{sistema,ultima}={},pregunta){
+    const {lista,pareja}=de(unidad,pregunta),original=lista.find(o=>o.original);
+    if(lista.some(o=>o.id===ultima&&!o.escala))return ultima;
+    return sistema&&original.sistema&&original.sistema!==sistema&&lista.some(o=>o.id===pareja)?pareja:original.id;
+  }
+  const exacta=n=>Number.isFinite(n)?Number(n.toPrecision(14)):n; // Quita la cola: 152,40000000000001.
+  const enBase=(n,o)=>o.id==='f'?(n-32)*5/9:o.id==='c'?n:n*o.factor;
+  const desdeBase=(n,o)=>o.id==='f'?n*9/5+32:o.id==='c'?n:n/o.factor;
+  function convertir(cifra,unidad,opcion,pregunta,vuelta){
+    const {lista}=de(unidad,pregunta),original=lista.find(o=>o.original),elegida=lista.find(o=>o.id===opcion);
+    if(!elegida)throw new RangeError(`«${opcion}» no es una opción de «${unidad}»`);
+    const n=Number(cifra);
+    if(elegida===original)return n;
+    return exacta(vuelta?desdeBase(enBase(n,original),elegida):desdeBase(enBase(n,elegida),original));
+  }
+  const aOriginal=(cifra,opcion,unidad,pregunta)=>convertir(cifra,unidad,opcion,pregunta,false);
+  const desdeOriginal=(cifra,opcion,unidad,pregunta)=>convertir(cifra,unidad,opcion,pregunta,true);
+
+  // Solo cuenta el primer idioma: mucha gente de fuera de EE. UU. lleva «en-US» detrás del suyo.
+  function sistemaPorIdioma(idiomas){
+    const primero=String((Array.isArray(idiomas)?idiomas[0]:idiomas)??''),partes=primero.split(/[-_]/).slice(1),corte=partes.findIndex(p=>p.length===1);
+    const region=(corte<0?partes:partes.slice(0,corte)).find(p=>/^[a-z]{2}$/i.test(p));
+    return /^(US|LR|MM)$/i.test(region||'')?'imperial':'metrico';
+  }
+  // Tres cifras significativas: una conversión no es más exacta que la estimación.
+  const formatear=(cifra,idioma='es-ES')=>Number.isFinite(cifra)?new Intl.NumberFormat(idioma,{maximumSignificantDigits:3,useGrouping:'always'}).format(cifra):'';
+
+  root.Medidas={describir,inicial,aOriginal,desdeOriginal,sistemaPorIdioma,formatear};
+})(typeof window!=='undefined'?window:globalThis);
