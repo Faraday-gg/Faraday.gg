@@ -19,6 +19,7 @@ Este índice se genera con `node scripts/documentos.mjs` a partir de la cabecera
 | [0085](0085-fuentes-junto-al-calculo.md) | Explicar de dónde sale cada cifra del cálculo | vigente | 2026-11-17 |
 | [0127](0127-tiempo-limite-en-todos-los-modos.md) | Tiempo límite en todos los modos | vigente en parte · [0131](0131-duelos-2-minutos-y-45-segundos-al-responder.md) | 2026-11-27 |
 | [0132](0132-resumen-del-reto-diario.md) | Nuevo resumen del reto diario | vigente en parte · [0148](0148-pulido-general-y-tema-electrico.md) | 2026-11-29 |
+| [0173](0173-elegir-la-unidad-al-responder.md) | Elegir la unidad al responder | vigente | 2026-12-31 |
 
 ## Traza la tendencia
 
