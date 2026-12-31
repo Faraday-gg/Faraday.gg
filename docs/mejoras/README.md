@@ -8,7 +8,6 @@ Guías que aún hacen falta: [encender los retos escritos por OpenAI](activar-jo
 
 | Qué | Por qué importa | Qué lo desbloquea |
 | --- | --- | --- |
-| Insignia «Pionero», antes del 1-1-2027 | Pide completar un reto en 2026 (`dist/medals.js`, `dist/progress.js`). Desde el 1 de enero nadie más puede ganarla, y la web aún no se ha lanzado. | Decide Luis: alargar la fecha o dejarla solo para quien ya ha probado el juego |
 | Diez unidades de colección de prueba, antes del 1-2-2027 | Los números 1 a 5 de `voltio` y de `amperio` están en la cuenta de Luis y no los compró nadie. Para quitarlos se borran esas filas de `collectibles` y se pone `minted` a 0 en `edition_counters`, **solo si no se ha emitido ninguna más**. | Decide Luis, con la limpieza de datos de prueba |
 | Foto del toro de Osborne, antes del 9-2-2027 | Sale ese día (`content/jornadas/2027-02-09.json`). La licencia cubre la foto, no la figura ni la marca, y Apple lo mira (norma 5.2). | Cambiar la foto |
 | Temporada 3 del pase, antes del 29-3-2027 | La 2 acaba el 28 de marzo (`lib/pase.mjs`). Sin otra tabla, el pase desaparece de Misiones y solo queda el aviso para recoger lo ganado. | Diseñarla |

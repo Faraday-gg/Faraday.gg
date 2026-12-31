@@ -70,7 +70,7 @@ Lo que no hacemos, porque juegan menores: nada caduca ni se pierde, no hay cuent
 
 - **Se puede hacer trampa**, como con los faradios y las piezas: quien edite su `localStorage` se pone las medallas que quiera, y el servidor no comprueba que la destacada sea suya. Vale mientras no haya nada en juego; se revisa cuando el progreso pase al servidor.
 - Las medallas no viajan entre dispositivos ni con la cuenta, igual que el resto del progreso.
-- **Pionero** solo se puede conseguir en 2026. Es la única con fecha: premia a los primeros jugadores, pero quien llegue después no podrá tenerla. Si no convence, se quita del catálogo sin tocar nada más.
+- **Pionero** se puede conseguir hasta el 31 de diciembre de 2027. Es la única con fecha: premia a los primeros jugadores, pero quien llegue después no podrá tenerla. Al principio acababa con 2026; Luis la alargó el 31-12-2026 porque la web aún no se había lanzado.
 - «Campeón de liga» se apunta con el resumen del lunes, que se pide una vez por semana y navegador: si esa semana se abre la app en otro dispositivo, la victoria no se cuenta en el primero.
 - Los umbrales están puestos a ojo. Hay que mirarlos con datos reales, sobre todo los de diamante.
 - `progress.js` y el reparto de `duel.js` siguen sin pruebas automáticas; la regla de las medallas sí la tiene.
