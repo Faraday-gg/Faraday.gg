@@ -9,7 +9,7 @@ const leer=nombre=>fs.readFileSync(new URL('../dist/'+nombre,import.meta.url),'u
 // archivo de la web renovado, que si no pierde el día que sale del calendario.
 const código=leer('community.js'),desde=código.indexOf('// El reto es el de la fecha de Madrid'),hasta=código.indexOf('// Con un 0 %',desde);
 let respuesta,fecha='2027-01-04';const hechos=[];
-const página={diaDeMadrid:()=>fecha,setInterval(){},noDailyNote:()=>'Sin conexión: el reto de hoy llegará cuando vuelva',DAYS:[{id:'2027-01-04'}],todayKey:'2027-01-04',currentDay:{id:'2027-01-04'},AbortSignal,
+const página={tCommunity:(s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v),diaDeMadrid:()=>fecha,setInterval(){},noDailyNote:()=>'Sin conexión: el reto de hoy llegará cuando vuelva',DAYS:[{id:'2027-01-04'}],todayKey:'2027-01-04',currentDay:{id:'2027-01-04'},AbortSignal,
   fetch:async()=>({ok:true,json:async()=>respuesta}),renderWeek:()=>hechos.push('portada'),showToast:texto=>hechos.push(texto),
   CustomEvent:class{constructor(type,{detail}){this.type=type;this.detail=detail}},document:{dispatchEvent:evento=>hechos.push([evento.type,{...evento.detail}]),addEventListener(tipo,hacer){if(tipo==='click')tocar=hacer}}};
 let tocar;

@@ -183,7 +183,7 @@ const before={id:MONDAY,questions:questions('a1','a2','a3')},after={id:MONDAY,qu
 
 // Las cifras guardadas y sus apuntes (dist/app.js).
 function saved(){
-  const kept=new Map(),cleared=[],page={JSON,Array,Map,sessionGuesses:new Map(),calendarDay:null,showToast(){},
+  const kept=new Map(),cleared=[],page={tApp:(s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v),JSON,Array,Map,sessionGuesses:new Map(),calendarDay:null,showToast(){},
     localStorage:{getItem:k=>kept.get(k)??null,setItem:(k,v)=>kept.set(k,String(v)),removeItem:k=>kept.delete(k)},
     storedDay:()=>page.calendarDay,clockKey:(day,i)=>`reto:${day.id}:${i}`,setDraft:(key,value)=>cleared.push(['borrador',key,value])};
   page.window=page;page.RoundTimer={clear:key=>cleared.push(['reloj',key])};vm.createContext(page);
@@ -243,7 +243,7 @@ test('las cifras de otras preguntas no se mandan',async()=>{
 
 test('el calendario se refresca si cambian las preguntas de hoy, y vuelve a pedir lo que no se leyó',async()=>{
   const code=read('community.js'),said=[],waits=[];let response,open=false;
-  const page={diaDeMadrid:()=>MONDAY,setInterval(){},setTimeout:(run,ms)=>{waits.push({run,ms});return waits.length},clearTimeout(){},AbortSignal,
+  const page={tCommunity:(s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v),diaDeMadrid:()=>MONDAY,setInterval(){},setTimeout:(run,ms)=>{waits.push({run,ms});return waits.length},clearTimeout(){},AbortSignal,
     DAYS:[before],todayKey:MONDAY,currentDay:before,activeDay:before,loadedDays:new Map([[MONDAY,before]]),DAILY_CALENDAR:{archive:[]},
     fetch:async()=>({ok:true,json:async()=>response}),renderWeek:()=>said.push('portada'),showToast:text=>said.push(text),
     CustomEvent:class{},document:{dispatchEvent:()=>said.push('faraday:dia'),addEventListener(){},getElementById:()=>({hidden:!open})}};

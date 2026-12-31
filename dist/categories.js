@@ -16,6 +16,13 @@ window.CATEGORIES = {
   dinero:{label:'Dinero',color:'yellow',tone:'mostaza',icon:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5a4 4 0 1 0 0 7M7.5 11h6M7.5 13.5h6"/>'},
   hogar:{label:'Vida cotidiana',color:'paper',tone:'rosa',icon:'<path d="M3 11 12 4l9 7M5.5 9.5V20h13V9.5M10 20v-5h4v5"/>'}
 };
+// Los nombres de la tabla se quedan escritos en español (lib/generar.mjs los lee de este archivo) y se traducen aquí, al cargar.
+const tCategories=globalThis.I18n?.de('categories')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
+for(const [key,label] of Object.entries({
+  deportes:tCategories('Deportes'),comida:tCategories('Comida'),espacio:tCategories('Espacio'),naturaleza:tCategories('Naturaleza'),lugares:tCategories('Lugares'),
+  arquitectura:tCategories('Arquitectura'),cultura:tCategories('Cultura'),historia:tCategories('Historia'),transporte:tCategories('Transporte'),
+  tecnologia:tCategories('Tecnología'),cuerpo:tCategories('Cuerpo humano'),dinero:tCategories('Dinero'),hogar:tCategories('Vida cotidiana')
+}))window.CATEGORIES[key].label=label;
 window.categoryIcon = (key, className='cat-icon') => {
   const category = window.CATEGORIES[key];
   if(!category) return '';

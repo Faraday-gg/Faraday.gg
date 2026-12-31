@@ -15,17 +15,24 @@ const read=name=>fs.readFileSync(new URL('../dist/'+name,import.meta.url),'utf8'
 const corta=(texto,desde,hasta)=>texto.slice(texto.indexOf(desde),texto.indexOf(hasta));
 let clock=Date.parse('2027-01-11T21:00:00Z');
 const reloj=context=>{context.clock=()=>++clock;vm.runInContext('{const Real=Date;Date=class extends Real{constructor(...given){super(...(given.length?given:[clock()]))}static now(){return clock()}}}',context)};
+const tCommunity=(s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v); // La etiqueta de community.js cuando no hay I18n.
 const HORAS=corta(read('community.js'),'const diaDeMadrid','// quiet = la app');
 
 // 1 · La hora local del cambio de día y de semana.
 {
-  const context=vm.createContext({Intl});context.window=context;reloj(context);vm.runInContext(HORAS,context);
+  const context=vm.createContext({Intl,tCommunity});context.window=context;reloj(context);vm.runInContext(HORAS,context);
   const hora=(zona,fecha)=>{process.env.TZ=zona;return context.cambioDeDia(fecha).hora},semana=zona=>{process.env.TZ=zona;return context.cambioDeSemana()};
   for(const [zona,dicho] of [['Europe/Madrid','medianoche'],['Atlantic/Canary','las 23:00'],['America/Argentina/Buenos_Aires','las 20:00'],['America/Mexico_City','las 17:00'],['Asia/Tokyo','las 8:00'],['Asia/Kolkata','las 4:30']])assert.equal(hora(zona,'2027-01-11'),dicho,zona);
   assert.equal(hora('America/Argentina/Buenos_Aires','2027-07-11'),'las 19:00','En verano Madrid va una hora más adelantada');
   assert.equal(hora('Europe/Madrid','2027-03-27'),'medianoche');assert.equal(hora('Europe/Madrid','2027-03-28'),'medianoche','El día del cambio de hora');
   assert.equal(hora('America/Argentina/Buenos_Aires'),'las 20:00','Sin fecha, la de hoy');
   assert.equal(semana('Europe/Madrid'),'el lunes');assert.equal(semana('America/Mexico_City'),'el domingo a las 17:00');assert.equal(semana('Asia/Tokyo'),'el lunes a las 8:00');
+  // En inglés encajan detrás de «resets at», «before» y «resets».
+  {
+    const inglés=JSON.parse(fs.readFileSync(new URL('../idiomas/en/community.json',import.meta.url),'utf8')),en=vm.createContext({Intl,I18n:{idioma:'en',locale:'en-US'},tCommunity:(s,...v)=>typeof s==='string'?inglés[s]:inglés[s.reduce((a,b,i)=>`${a}{${i-1}}${b}`)].replace(/\{(\d)\}/g,(_,n)=>v[n])});
+    en.window=en;reloj(en);vm.runInContext(HORAS,en);const llano=texto=>texto.replace(/\s/g,' ');
+    for(const [zona,día,semanal] of [['Europe/Madrid','midnight','on Monday'],['America/Argentina/Buenos_Aires','8:00 PM','on Sunday at 8:00 PM'],['Asia/Tokyo','8:00 AM','on Monday at 8:00 AM']]){process.env.TZ=zona;assert.equal(llano(en.cambioDeDia('2027-01-11').hora),día);assert.equal(llano(en.cambioDeSemana()),semanal)}
+  }
 
   // 2 · La votación de la comunidad se cierra al acabar el sábado en Madrid: se dice con el día y la hora de aquí.
   const código=read('comunidad.js');Object.assign(context,{daysBetween:(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/86400000)});
@@ -61,7 +68,7 @@ async function open(storage,player,{app,sinCuenta=false}={}){
       const {status,data:answer}=await post(route,data,player);return {ok:status<400,status,json:async()=>answer};
     }};
   if(app)context.FaradayApp=app;
-  context.window=context;context.addEventListener=()=>{};vm.createContext(context);reloj(context);vm.runInContext(HORAS,context);
+  context.window=context;context.tCommunity=tCommunity;context.addEventListener=()=>{};vm.createContext(context);reloj(context);vm.runInContext(HORAS,context);
   for(const source of engine)vm.runInContext(source,context);
   const settle=async()=>{for(let i=0;i<6;i++){const due=timers;timers=[];for(const run of due)run?.();await idle()}};
   if(!sinCuenta){await context.Probe.attach();await idle()}
