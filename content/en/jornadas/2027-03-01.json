@@ -1,0 +1,131 @@
+{
+  "id": "2027-03-01",
+  "theme": "Statues, growth spurts and squares",
+  "questions": {
+    "jornada-2027-03-01-1-v2": {
+      "revision": 1,
+      "tag": "Open-arms showdown",
+      "title": "How many meters taller is the Christ statue in Cochabamba, Bolivia, than the famous one in Rio de Janeiro?",
+      "detail": "Rio's is on every postcard. The Bolivian one, the Cristo de la Concordia, is taller and hardly anyone knows it.",
+      "unit": "meters",
+      "math": "Cochabamba's is 34.2 m tall; Rio's, 30. The difference is 4.2 m.",
+      "assumptions": "We compare only the statues, without the pedestals.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Los Tiempos · Stories the Christ statue keeps",
+          "fact": "The statue was designed at 33.60 meters, grew 60 centimeters when the molds were assembled and ended up at 34.20."
+        },
+        {
+          "title": "Wikipedia · Christ the Redeemer",
+          "fact": "The statue is 30 meters tall, not counting an 8-meter pedestal."
+        }
+      ],
+      "reasoning": {
+        "heading": "The Christ that grew during construction",
+        "steps": [
+          "Both open their arms over their city, and both can be seen from almost any street.",
+          "The Bolivian one was planned at 33 meters and a bit, for the 33 years of Christ's life. When the molds were assembled it grew another 60 centimeters.",
+          "It ended up at 34.2 meters and beats Rio's by 4.2, more than the height of a basketball hoop. Rio replies with better beaches."
+        ]
+      },
+      "calc": {
+        "intro": "We subtract the two heights.",
+        "rows": [
+          {
+            "label": "Cristo de la Concordia",
+            "value": "34.2 m"
+          },
+          {
+            "label": "Christ the Redeemer",
+            "value": "− 30 m"
+          }
+        ],
+        "result": "Meters of difference"
+      },
+      "image": {
+        "alt": "The Cristo de la Concordia, a white statue with open arms, on top of a hill in Cochabamba"
+      }
+    },
+    "jornada-2027-03-01-2": {
+      "revision": 1,
+      "tag": "Messi, size L",
+      "title": "Astronauts grow by up to 3% in space. How many centimeters would Lionel Messi, who is 1.70 m tall, gain?",
+      "detail": "Without gravity pressing down, the spine stretches like a spring. Someone would have to redo his pants.",
+      "unit": "cm",
+      "math": "3% of 170 cm is 5.1 cm.",
+      "assumptions": "That's the most seen on long stays. Back on Earth it's lost within a few months.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Space.com · Astronauts taller in space",
+          "fact": "Astronauts can grow by up to 3% during their stay in space."
+        },
+        {
+          "title": "Wikipedia · Lionel Messi",
+          "fact": "He's 1.70 m tall."
+        }
+      ],
+      "reasoning": {
+        "heading": "A growth spurt at thirty-something",
+        "steps": [
+          "Between your vertebrae there are little cushions that are always squashed on Earth.",
+          "In orbit they swell. 1% would be 1.7 centimeters; 3%, three times that.",
+          "He'd gain 5.1 centimeters. More headers, fewer dribbles: not worth it."
+        ]
+      },
+      "calc": {
+        "intro": "We work out three percent of his height.",
+        "rows": [
+          {
+            "label": "Messi's height",
+            "value": "170 cm"
+          },
+          {
+            "label": "Growth in space",
+            "value": "× 0.03"
+          }
+        ],
+        "result": "Centimeters gained"
+      }
+    },
+    "jornada-2027-03-01-3": {
+      "revision": 1,
+      "tag": "16 won't do",
+      "title": "In a standard 9 × 9 sudoku, what's the most squares you can leave empty and still have only one solution?",
+      "detail": "For years nobody knew the limit. An Irish team settled it with machines that tried millions and millions of sudokus.",
+      "unit": "squares",
+      "math": "You need at least 17 clue numbers. Out of 81 squares, 64 are left empty.",
+      "assumptions": "A proper sudoku has a single solution. With fewer than 17 clues, there's never just one.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Mathematics of Sudoku",
+          "fact": "The proof that a sudoku needs at least 17 clues was published in 2014."
+        }
+      ],
+      "reasoning": {
+        "heading": "The emptiest sudoku in the world",
+        "steps": [
+          "A sudoku has 9 × 9 squares: 81. The ones in the paper usually come with 25 to 35 clues.",
+          "Thousands were known with 17 clues, but none with 16. Proving that none exists took a year of computing.",
+          "At most, 64 empty squares. Good luck, and use a pencil."
+        ]
+      },
+      "calc": {
+        "intro": "We subtract the minimum clues from all the squares.",
+        "rows": [
+          {
+            "label": "Squares in the sudoku",
+            "value": "9 × 9 = 81"
+          },
+          {
+            "label": "Minimum clues",
+            "value": "− 17"
+          }
+        ],
+        "result": "Empty squares"
+      }
+    }
+  }
+}

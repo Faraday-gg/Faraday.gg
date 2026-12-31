@@ -1,0 +1,135 @@
+{
+  "id": "2027-03-02",
+  "theme": "Pixels, corn cobs and kangaroos",
+  "questions": {
+    "jornada-2027-03-02-1": {
+      "revision": 1,
+      "tag": "Your camera's grandmother",
+      "title": "How many photos from the first digital camera fit in a single one from a 12-megapixel phone?",
+      "detail": "A Kodak engineer built it in 1975. It took square black-and-white photos and needed 23 seconds to record each one on a cassette tape. We compare only the pixels.",
+      "unit": "photos",
+      "math": "12 million pixels ÷ (100 × 100) = 1,200.",
+      "assumptions": "It's the first digital camera you could carry around; there were earlier devices that captured digital images. We count 12 megapixels as exactly 12 million pixels.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "IEEE Spectrum · The First Digital Camera Was the Size of a Toaster",
+          "fact": "The sensor gave a square image of 100 by 100 pixels. It took 23 seconds to record it on tape. The first photo is from December 1975."
+        },
+        {
+          "title": "PetaPixel · How Steve Sasson Invented the Digital Camera",
+          "fact": "Its inventor confirms that the first images had 10,000 pixels: 100 lines of 100 pixels."
+        }
+      ],
+      "reasoning": {
+        "heading": "A stamp on a mural",
+        "steps": [
+          "A megapixel is a million pixels, so your photo has 12 million.",
+          "The 1975 camera made little squares 100 pixels on each side: 10,000 in all.",
+          "1,200 fit. Recording them all on tape would take almost eight hours, and good luck holding that smile."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the pixels in one photo by those in the other.",
+        "rows": [
+          {
+            "label": "Phone photo",
+            "value": "12,000,000 pixels"
+          },
+          {
+            "label": "1975 photo",
+            "value": "÷ 10,000 pixels"
+          }
+        ],
+        "result": "1975 photos"
+      }
+    },
+    "jornada-2027-03-02-2": {
+      "revision": 1,
+      "tag": "Corn's grandfather",
+      "title": "Corn descends from teosinte, a wild grass from Mexico. How many times more kernels does a modern ear have?",
+      "detail": "We count a modern ear as 500 kernels. Teosinte's is so puny that nineteenth-century botanists missed the family resemblance.",
+      "unit": "times more kernels",
+      "math": "500 kernels ÷ 10 kernels = 50.",
+      "assumptions": "A teosinte ear has between 5 and 12 kernels, depending on the study; we take 10. An ear of corn can have over 500; we take 500.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "John Doebley, Annual Review of Genetics · The Genetics of Maize Evolution",
+          "fact": "A teosinte ear has only 5 to 12 kernels; an ear of corn can carry 500 or more."
+        },
+        {
+          "title": "University of Wisconsin-Madison · UW study shows how a kernel got naked and corn became king",
+          "fact": "Teosinte ears have 10 to 12 kernels and ears of corn have hundreds."
+        }
+      ],
+      "reasoning": {
+        "heading": "From snack to feast",
+        "steps": [
+          "A teosinte ear has two short rows of kernels in a hard casing: about ten in all.",
+          "A modern ear packs in about 16 rows of a little over 30 kernels: about 500.",
+          "That's 50 times more, all from saving the best seeds for thousands of years. With teosinte, your movie popcorn would fit in a spoon."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the kernels in one ear by those in the other.",
+        "rows": [
+          {
+            "label": "Modern ear",
+            "value": "500 kernels"
+          },
+          {
+            "label": "Teosinte ear",
+            "value": "÷ 10 kernels"
+          }
+        ],
+        "result": "Times more kernels"
+      },
+      "image": {
+        "alt": "Three ears on a red background: at the top, the small teosinte one; in the middle, a cross between the two; at the bottom, an ear of corn"
+      }
+    },
+    "jornada-2027-03-02-3": {
+      "revision": 1,
+      "tag": "The Moon and the kangaroos",
+      "title": "How many kilometers wider is Australia than the Moon?",
+      "detail": "Australia, from the west coast to the east coast. The Moon, from side to side, through the center. It moves the tides, but it has no kangaroos.",
+      "unit": "km",
+      "math": "4,000 km − 2 × 1,737.4 km = 525 km.",
+      "assumptions": "Australia's geography agency says the country is almost 4,000 km from west to east; we round it to 4,000. That distance follows the curve of the Earth. The Moon's is its mean diameter.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Geoscience Australia · Most extreme points of Australia",
+          "fact": "Australia is almost 4,000 kilometers wide, from east to west."
+        },
+        {
+          "title": "NASA · Moon Fact Sheet",
+          "fact": "The Moon's mean radius is 1,737.4 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "A moon that fits in a country",
+        "steps": [
+          "The Earth is about 12,700 km from side to side and the Moon a little over a quarter of that: close to 3,500 km.",
+          "Australia spans about 40 degrees of longitude. At that latitude, each degree is about 100 km: 4,000 km.",
+          "Australia wins by 525 km. If the Moon landed on top of it, it would cover the desert and still leave beach on both sides."
+        ]
+      },
+      "calc": {
+        "intro": "We subtract the Moon's width from Australia's.",
+        "rows": [
+          {
+            "label": "Width of Australia",
+            "value": "4,000 km"
+          },
+          {
+            "label": "Diameter of the Moon",
+            "value": "− 3,474.8 km"
+          }
+        ],
+        "result": "Extra kilometers"
+      }
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "id": "2027-01-23",
+  "theme": "Potatoes, queens and trophies",
+  "questions": {
+    "jornada-2027-01-23-1": {
+      "revision": 1,
+      "tag": "A different potato",
+      "title": "Eating a different variety every day, how many years would it take to try all the potatoes of the Andes?",
+      "detail": "There are purple ones, red ones, twisted ones and one so hard to peel that it's called “the one that makes the daughter-in-law cry.”",
+      "unit": "years",
+      "math": "More than 4,000 native varieties. At one a day: 4,000 ÷ 365 = 11 years.",
+      "assumptions": "The International Potato Center, in Lima, speaks of between 4,000 and 4,500 edible native varieties.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "International Potato Center · Potato",
+          "fact": "There are more than 4,000 edible varieties of potato, most of them from the Andes."
+        }
+      ],
+      "reasoning": {
+        "heading": "Way beyond French fries",
+        "steps": [
+          "At a supermarket you'll find three or four kinds of potato. In the Andes there are thousands.",
+          "At 365 a year, in ten years you'd have tried 3,650.",
+          "You'd need one more year: 11 in all. The daughter-in-law from the legend would still be peeling the first one."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the varieties by the days in a year.",
+        "rows": [
+          {
+            "label": "Potato varieties",
+            "value": "4,000"
+          },
+          {
+            "label": "Days in a year",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Years of potatoes"
+      },
+      "image": {
+        "alt": "Piles of potatoes of different colors and sizes at a market stall in Ayacucho, Peru"
+      }
+    },
+    "jornada-2027-01-23-2": {
+      "revision": 1,
+      "tag": "Full-time job",
+      "title": "How many days in a row was Elizabeth II queen of the United Kingdom?",
+      "detail": "She started in February 1952, at age 25, and carried on until September 2022: 70 years and 214 days. Fifteen prime ministers came through.",
+      "unit": "days",
+      "math": "70 years is 25,550 days, plus 18 for the leap years, plus 214: 25,782 days.",
+      "assumptions": "We count from February 6, 1952 to September 8, 2022. Those 70 years included 18 leap years.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Elizabeth II",
+          "fact": "Her reign lasted 70 years and 214 days, the longest in British history."
+        }
+      ],
+      "reasoning": {
+        "heading": "Seventy years without retiring",
+        "steps": [
+          "Ten years is about 3,650 days. Seventy, about 25,550.",
+          "You still have to add one day for each leap year and the seven months at the end.",
+          "That's 25,782 days. If she'd worn a new hat every morning, she'd have needed an extra palace."
+        ]
+      },
+      "calc": {
+        "intro": "We add up years, leap days and leftover days.",
+        "rows": [
+          {
+            "label": "70 years of 365 days",
+            "value": "25,550 days"
+          },
+          {
+            "label": "Leap days",
+            "value": "+ 18"
+          },
+          {
+            "label": "Final days",
+            "value": "+ 214"
+          }
+        ],
+        "result": "Days of reign"
+      }
+    },
+    "jornada-2027-01-23-3": {
+      "revision": 1,
+      "tag": "Fifteen and counting",
+      "title": "If Real Madrid stacked up all its European Cups, how many meters tall would the tower be?",
+      "detail": "It has won Europe's top club soccer trophy 15 times, more than double the next team. Spaniards call the cup “Big Ears,” and you'll soon see why it's hard to stack.",
+      "unit": "meters",
+      "math": "The trophy is 73.5 cm tall, which we round to 74. 15 cups × 74 cm = 11.1 meters.",
+      "assumptions": "Cups won through the 2025-2026 season, counting those from the old European Cup, now the Champions League. The trophy for the first six, up to 1966, was different: here they're all the height of the current one. Perfect balance, handles included.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "UEFA · Most titles",
+          "fact": "Real Madrid has won 15 titles."
+        },
+        {
+          "title": "UEFA · UEFA Champions League trophy: All you need to know",
+          "fact": "The current trophy is 73.5 cm tall. Real Madrid kept the original after its sixth title, in 1966."
+        }
+      ],
+      "reasoning": {
+        "heading": "A tower of ears",
+        "steps": [
+          "Each cup is about 74 centimeters tall: it comes up to around your hip.",
+          "Ten cups are already 7.4 meters, two floors.",
+          "All 15 make 11.1 meters, a building almost four stories tall. Dusting it, now that would deserve a trophy."
+        ]
+      },
+      "calc": {
+        "intro": "We multiply the cups by the height of one.",
+        "rows": [
+          {
+            "label": "European Cups",
+            "value": "15"
+          },
+          {
+            "label": "Height of each one",
+            "value": "× 0.74 m"
+          }
+        ],
+        "result": "Meters of tower"
+      }
+    }
+  }
+}

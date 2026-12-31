@@ -1,0 +1,143 @@
+{
+  "id": "2027-03-16",
+  "theme": "Tunnels, giants and baskets",
+  "questions": {
+    "jornada-2027-03-16-1": {
+      "revision": 1,
+      "tag": "Light and shadow",
+      "title": "The Chepe train crosses the mountains of northern Mexico, between Chihuahua and Los Mochis. On average, how many kilometers are there between one tunnel and the next?",
+      "detail": "We count the whole line, 653 km. In the mountains they come much closer together than on the plain, so we spread them out evenly. For that photo of the canyon, keep your finger ready.",
+      "unit": "kilometers",
+      "math": "653 km ÷ 86 tunnels = 7.6 km.",
+      "assumptions": "This is the whole line between Chihuahua and Los Mochis; the Chepe Express tourist train covers only part of it. One source gives 673 km, which would make it 7.8.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Chepe (Ferromex) · The story of the Chepe, archived copy from 2020",
+          "fact": "The main line is 653 km long and 86 tunnels were built, adding up to 18 km."
+        },
+        {
+          "title": "Vocero de Chihuahua · History of the Chihuahua-Pacific railway",
+          "fact": "86 tunnels had to be built, adding up to 18 kilometers. The mountain section opened on November 24, 1961."
+        }
+      ],
+      "reasoning": {
+        "heading": "Now you see it, now you don't",
+        "steps": [
+          "A tunnel every ten kilometers would be 65 along the whole line, and that already sounds like a lot.",
+          "It has more: 86.",
+          "That's one every 7.6 kilometers. Together they add up to 18 kilometers in the dark: plenty of time for a short nap."
+        ]
+      },
+      "calc": {
+        "intro": "We spread the kilometers of the line over its tunnels.",
+        "rows": [
+          {
+            "label": "Whole line",
+            "value": "653 km"
+          },
+          {
+            "label": "Tunnels",
+            "value": "÷ 86"
+          }
+        ],
+        "result": "Kilometers per tunnel"
+      },
+      "image": {
+        "alt": "The black locomotive of the Chepe Express, with its lights on, stopped at a station platform"
+      }
+    },
+    "jornada-2027-03-16-2": {
+      "revision": 1,
+      "tag": "A giant's menu",
+      "title": "Gulliver is twelve times taller than the people of Lilliput. How many Lilliputian servings does he need for a meal?",
+      "detail": "He has the same proportions as they do, only twelve times bigger, and he eats according to his bulk. Jonathan Swift's novel does the math too, and in many editions it's off by a tiny bit. Let's see if you get closer.",
+      "unit": "servings",
+      "math": "12 × 12 × 12 = 1,728 servings.",
+      "assumptions": "Food grows with the volume of the body, as the novel's mathematicians reason. In 1726 some copies were printed with 1,724 and others with 1,728, and many of today's still copy the 1,724. In real life, big animals eat less than their size would suggest.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Project Gutenberg · Gulliver's Travels, by Jonathan Swift",
+          "fact": "Lilliput's mathematicians see that Gulliver is twelve times taller and allot him food for 1,724 Lilliputians."
+        },
+        {
+          "title": "Internet Archive · Travels into Several Remote Nations of the World (1726)",
+          "fact": "In this 1726 copy, the food is enough for 1,728 Lilliputians."
+        }
+      ],
+      "reasoning": {
+        "heading": "A hungry typo",
+        "steps": [
+          "Twelve times taller isn't twelve times more food: he's also twelve times wider and twelve times thicker.",
+          "That's 12 × 12 = 144, and then times 12 again.",
+          "It comes to 1,728. Many editions say 1,724: Gulliver was four servings short every day."
+        ]
+      },
+      "calc": {
+        "intro": "We multiply by twelve in height, width and thickness.",
+        "rows": [
+          {
+            "label": "Times taller",
+            "value": "12"
+          },
+          {
+            "label": "Times wider",
+            "value": "× 12"
+          },
+          {
+            "label": "Times thicker",
+            "value": "× 12"
+          }
+        ],
+        "result": "Lilliputian servings"
+      }
+    },
+    "jornada-2027-03-16-3": {
+      "revision": 1,
+      "tag": "A hundred all by himself",
+      "title": "Wilt Chamberlain scored 100 points all by himself in an NBA game. On average, how many seconds of play went by for each point?",
+      "detail": "It was March 2, 1962. He played all 48 minutes, without sitting down once. We only count his points, not his teammates', who had enough to do just passing him the ball.",
+      "unit": "seconds",
+      "math": "48 minutes × 60 = 2,880 seconds. Divided by 100 points: 28.8 seconds.",
+      "assumptions": "It's an average on the game clock, not counting stoppages. In reality, baskets were worth two points and free throws, one.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "NBA · Wilt Chamberlain scores 100",
+          "fact": "On March 2, 1962, Wilt Chamberlain scored 100 points in the Warriors' 169 to 147 win over the Knicks."
+        },
+        {
+          "title": "Basketball Reference · Warriors vs Knicks, March 2, 1962",
+          "fact": "Chamberlain played 48 minutes and made 36 baskets and 28 free throws."
+        }
+      ],
+      "reasoning": {
+        "heading": "A scoring machine",
+        "steps": [
+          "A 48-minute game is 2,880 seconds.",
+          "Scoring one point a minute would give him 48, and that's already a huge night. He got more than double.",
+          "That's a point every 28.8 seconds. It was 36 baskets and 28 free throws, and nobody in the NBA has matched it."
+        ]
+      },
+      "calc": {
+        "intro": "We turn the game into seconds and spread it over his points.",
+        "rows": [
+          {
+            "label": "Minutes he played",
+            "value": "48"
+          },
+          {
+            "label": "Seconds per minute",
+            "value": "× 60"
+          },
+          {
+            "label": "Points he scored",
+            "value": "÷ 100"
+          }
+        ],
+        "result": "Seconds per point"
+      }
+    }
+  }
+}

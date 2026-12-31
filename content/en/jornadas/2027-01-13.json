@@ -1,0 +1,132 @@
+{
+  "id": "2027-01-13",
+  "theme": "Gold, burgers and a very strong beetle",
+  "questions": {
+    "jornada-2027-01-13-1-v2": {
+      "revision": 1,
+      "tag": "Your share of the treasure",
+      "title": "If all the gold held by the Bank of Spain were shared out among the country's residents, how many grams would each one get?",
+      "detail": "Part of it sits in the vault the gang wants to empty in “Money Heist”: in Madrid, more than 30 meters underground.",
+      "unit": "grams",
+      "math": "281.6 metric tons is 281.6 million grams. Split among 49.9 million residents: 5.6 g per person.",
+      "assumptions": "Gold at the end of 2025 and population on October 1, 2026. We share out the entire reserve, although it's stored in roughly equal parts in Madrid, London and New York.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Banco de España · The Bank of Spain's gold and foreign currency reserves",
+          "fact": "Gold reserves stood at 281.6 metric tons at the end of 2025, split in similar proportions between Madrid, London and New York."
+        },
+        {
+          "title": "INE, Spain's statistics office · Continuous Population Statistics, October 1, 2026",
+          "fact": "Spain had 49,935,642 residents on October 1, 2026 (provisional figure)."
+        }
+      ],
+      "reasoning": {
+        "heading": "From the vault to your pocket",
+        "steps": [
+          "More than 280 metric tons sounds outrageous, but gold is so heavy that it would all fit in a bathroom.",
+          "With about 280 million grams and almost 50 million people, everyone gets less than six grams.",
+          "It's 5.6 grams: one thin wedding band each. A lot of heist for very little jewelry."
+        ]
+      },
+      "calc": {
+        "intro": "We convert the gold to grams and share it out.",
+        "rows": [
+          {
+            "label": "Gold reserves",
+            "value": "281,600,000 g"
+          },
+          {
+            "label": "Residents of Spain",
+            "value": "÷ 49,935,642"
+          }
+        ],
+        "result": "Grams per person"
+      }
+    },
+    "jornada-2027-01-13-2-v2": {
+      "revision": 1,
+      "tag": "Just a glass of water, please",
+      "title": "How many 150-liter bathtubs of water does it take to produce a single hamburger?",
+      "detail": "It's not in the bun: it's the water that grew the grass and grain the cow ate during its life.",
+      "unit": "bathtubs",
+      "math": "A 150 g beef burger takes about 2,350 liters of water. 2,350 ÷ 150 = 15.7 bathtubs.",
+      "assumptions": "This is the global average “water footprint,” according to a 2011 study that includes the packaging. Most of it is rain that falls on pastures and crops.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Water Footprint Network · The water footprint of soy milk and soy burger",
+          "fact": "The global average water footprint of a 150-gram beef burger is 2,350 liters, packaging included."
+        },
+        {
+          "title": "World Economic Forum · Which foods need the most water to produce?",
+          "fact": "Producing one kilo of beef takes an average of 15,415 liters of water."
+        }
+      ],
+      "reasoning": {
+        "heading": "The water you don't see",
+        "steps": [
+          "A cow drinks a lot, but what really uses up water is growing everything it eats.",
+          "Each kilo of beef takes a little over 15,000 liters. A burger has 150 grams.",
+          "With the packaging it comes to 2,350 liters: almost 16 full bathtubs. Soda not included."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the water in a burger by one bathtub.",
+        "rows": [
+          {
+            "label": "Water per burger",
+            "value": "2,350 L"
+          },
+          {
+            "label": "One bathtub",
+            "value": "÷ 150 L"
+          }
+        ],
+        "result": "Bathtubs"
+      }
+    },
+    "jornada-2027-01-13-3": {
+      "revision": 1,
+      "tag": "Dung gym",
+      "title": "If a 70 kg person were as strong as a dung beetle, how many 1,500 kg cars could they drag at once?",
+      "detail": "The male of one species of this beetle is the strongest insect in the world. It uses that strength to throw rivals out of the tunnels of love.",
+      "unit": "cars",
+      "math": "It pulls 1,141 times its own weight. 1,141 × 70 kg = 79,870 kg, about 53 cars.",
+      "assumptions": "Strength doesn't grow at the same rate as size: a beetle as big as a person couldn't even stand up.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Queen Mary University of London · Pulling power points the way to the world’s strongest insect",
+          "fact": "The strongest beetle pulled 1,141 times its own weight: as if a 70 kg person lifted 80 metric tons, the weight of six full double-decker buses."
+        }
+      ],
+      "reasoning": {
+        "heading": "Small but mighty",
+        "steps": [
+          "An ant lifts dozens of times its own weight. This beetle pulls more than a thousand.",
+          "70 kilos times a thousand is 70 metric tons: one loaded truck and another half full.",
+          "With 1,141 it's almost 80 metric tons, 53 cars in a row. All that effort to impress a lady beetle."
+        ]
+      },
+      "calc": {
+        "intro": "We multiply its strength by your weight and divide by one car.",
+        "rows": [
+          {
+            "label": "Times its own weight",
+            "value": "1,141"
+          },
+          {
+            "label": "Weight of the person",
+            "value": "× 70 kg"
+          },
+          {
+            "label": "One car",
+            "value": "÷ 1,500 kg"
+          }
+        ],
+        "result": "Cars dragged"
+      }
+    }
+  }
+}

@@ -20,8 +20,9 @@ const SUELTOS=['tag','title','detail','unit','math','assumptions','confidence'];
 const PERMITIDOS=new Set(['revision',...SUELTOS,'sources','reasoning','calc','image']);
 
 // ---------- Cifras ----------
-const ESCALA_ES=[[/^mil millones\b/,1e9],[/^(?:millones|millón)\b/,1e6],[/^(?:billones|billón)\b/,1e12],[/^mil\b/,1e3]];
-const ESCALA_EN=[[/^billion\b/,1e9],[/^million\b/,1e6],[/^trillion\b/,1e12],[/^thousand\b/,1e3]];
+// (?!\p{L}) y no \b: sin él, «mil» también casaría con «milímetros».
+const ESCALA_ES=[[/^mil millones(?!\p{L})/u,1e9],[/^(?:millones|millón)(?!\p{L})/u,1e6],[/^(?:billones|billón)(?!\p{L})/u,1e12],[/^mil(?!\p{L})/u,1e3]];
+const ESCALA_EN=[[/^billion(?!\p{L})/u,1e9],[/^million(?!\p{L})/u,1e6],[/^trillion(?!\p{L})/u,1e12],[/^thousand(?!\p{L})/u,1e3]];
 // Las cifras de un texto, como números y ordenadas. «1.234,5» en español y «1,234.5» en inglés dan lo mismo; «2,5 millones» y «2.5 million», también.
 export function cifras(texto,inglés){
   const salida=[],miles=inglés?/^\d{1,3}(?:,\d{3})+(?:\.\d+)?$/:/^\d{1,3}(?:\.\d{3})+(?:,\d+)?$/;
@@ -31,7 +32,7 @@ export function cifras(texto,inglés){
     else if(!inglés&&/^\d+,\d+$/.test(n))n=n.replace(',','.');
     let valor=Number(n);
     if(Number.isNaN(valor)){salida.push(uno[0]);continue}
-    const sigue=String(texto).slice(uno.index+uno[0].length).replace(/^[\s\u00a0]+/,'').toLowerCase();
+    const sigue=String(texto).slice(uno.index+uno[0].length).replace(inglés?/^[\s\u00a0-]+/:/^[\s\u00a0]+/,'').toLowerCase(); // «100-trillion-dollar»
     for(const [palabra,veces] of inglés?ESCALA_EN:ESCALA_ES)if(palabra.test(sigue)){valor*=veces;break}
     salida.push(Number(valor.toPrecision(12)));
   }

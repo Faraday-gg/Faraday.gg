@@ -1,0 +1,144 @@
+{
+  "id": "2027-02-04",
+  "theme": "A concert, a sweet and a bolt of lightning",
+  "questions": {
+    "jornada-2027-02-04-1-v2": {
+      "revision": 1,
+      "tag": "Azúcar!",
+      "title": "At two people per square meter, how many soccer fields would be filled by the crowd that danced to Celia Cruz in Tenerife?",
+      "detail": "It was at the 1987 Carnival in Santa Cruz, in the Canary Islands: 240,000 people in one square and the streets around it. Nobody asked for a chair.",
+      "unit": "fields",
+      "math": "At two people per m² you need 120,000 m². At 7,140 per field: 16.8 fields.",
+      "assumptions": "Two people per square meter is an assumption, for comfortable dancing: that night they were packed tighter. The crowd figure is the one recorded in the notary's certificate.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Diario de Avisos · The massive dance that made history with Celia Cruz",
+          "fact": "The notary's certificate for the 1987 dance recorded 240,000 people."
+        },
+        {
+          "title": "Wikipedia · Football pitch",
+          "fact": "FIFA recommends a playing field of 105 × 68 m."
+        },
+        {
+          "title": "Diario de Avisos · Echoes of Carnival",
+          "fact": "The 1988 Guinness Book lists it as the Carnival dance with the most people: 240,000 in 60,000 m²."
+        }
+      ],
+      "reasoning": {
+        "heading": "Spain's biggest dance floor for one night",
+        "steps": [
+          "At two per square meter, a whole field holds about 14,000 dancers.",
+          "Ten fields would hold 143,000. That still leaves almost a hundred thousand without a spot.",
+          "You'd need 16.8 fields. It was a Guinness record: the Carnival dance with the biggest crowd."
+        ]
+      },
+      "calc": {
+        "intro": "We go from people to meters and from meters to fields.",
+        "rows": [
+          {
+            "label": "Crowd",
+            "value": "240,000"
+          },
+          {
+            "label": "People per m²",
+            "value": "÷ 2"
+          },
+          {
+            "label": "One field",
+            "value": "÷ 7,140 m²"
+          }
+        ],
+        "result": "Fields of dancing"
+      }
+    },
+    "jornada-2027-02-04-2-v2": {
+      "revision": 1,
+      "tag": "Sweet surrender",
+      "title": "How many alfajores, Argentina's sandwich cookies, could you fill with the dulce de leche an Argentine eats in a year?",
+      "detail": "Some spread this milk caramel on bread, some put it on flan, and some go straight for the jar with a spoon. We don't judge.",
+      "unit": "alfajores",
+      "math": "2.2 kg per person per year. At 25 g of filling per alfajor: 88.",
+      "assumptions": "Average consumption in Argentina, according to the official figure reported in November 2025. The 25 grams of filling is an assumption for a generous alfajor.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Billiken · Dulce de leche: how many kilograms each person eats in Argentina every year",
+          "fact": "According to Argentina's National Dairy Directorate, each person eats an average of 2.2 kg of dulce de leche a year."
+        },
+        {
+          "title": "Forbes Argentina · Who owns dulce de leche",
+          "fact": "Consumption in Argentina is 2.2 kilos of dulce de leche per resident per year."
+        }
+      ],
+      "reasoning": {
+        "heading": "One every four days",
+        "steps": [
+          "2.2 kilos is between five and six regular jars.",
+          "At 25 grams per alfajor, each kilo makes 40.",
+          "That's enough for 88 alfajores: one every four days. It's an average, so somebody is eating yours."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the consumption by the filling in one.",
+        "rows": [
+          {
+            "label": "Dulce de leche per year",
+            "value": "2,200 g"
+          },
+          {
+            "label": "Filling in one alfajor",
+            "value": "÷ 25 g"
+          }
+        ],
+        "result": "Filled alfajores"
+      }
+    },
+    "jornada-2027-02-04-3-v2": {
+      "revision": 1,
+      "tag": "Hotter than the Sun",
+      "title": "How many times hotter than the surface of the Sun is the air a lightning bolt passes through?",
+      "detail": "It's a thread of air no wider than a finger, and it lasts less than the blink of an eye. That's why it doesn't fry us all.",
+      "unit": "times",
+      "math": "Lightning heats the air to about 30,000 °C, which is 30,273 kelvins. The surface of the Sun is at 5,772 kelvins. 30,273 ÷ 5,772 = 5.2.",
+      "assumptions": "Approximate temperature of lightning. We compare in kelvins, the scale that starts at absolute zero. The center of the Sun, on the other hand, reaches 15 million degrees.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Lightning",
+          "fact": "The lightning channel can heat the air to about 30,000 °C."
+        },
+        {
+          "title": "NASA · Sun Fact Sheet",
+          "fact": "The effective temperature of the Sun's surface is 5,772 kelvins."
+        }
+      ],
+      "reasoning": {
+        "heading": "Thunder is an explosion",
+        "steps": [
+          "The surface of the Sun is at about 5,500 °C, enough to vaporize iron.",
+          "Lightning beats it easily: about 30,000 °C, though only for an instant and in a very thin channel.",
+          "In kelvins, which count from absolute cold, it's 5.2 times hotter. The air swells so suddenly that it explodes: that's thunder."
+        ]
+      },
+      "calc": {
+        "intro": "We convert the lightning to kelvins and divide by the temperature of the Sun.",
+        "rows": [
+          {
+            "label": "Air next to the lightning",
+            "value": "30,000 °C"
+          },
+          {
+            "label": "From degrees Celsius to kelvins",
+            "value": "+ 273"
+          },
+          {
+            "label": "Surface of the Sun",
+            "value": "÷ 5,772 K"
+          }
+        ],
+        "result": "Times hotter"
+      }
+    }
+  }
+}

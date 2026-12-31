@@ -1,0 +1,143 @@
+{
+  "id": "2027-03-10",
+  "theme": "Coins, castles and kidneys",
+  "questions": {
+    "jornada-2027-03-10-1": {
+      "revision": 1,
+      "tag": "One, two, three…",
+      "title": "How many days would it take you to count the coins in the treasure of the Mercedes, a sunken Spanish frigate, at one per second and without sleeping?",
+      "detail": "The ship went down in 1804. A treasure-hunting company pulled its coins from the sea and the US courts ordered them returned to Spain. If you lose count, you start over.",
+      "unit": "days",
+      "math": "574,553 coins at one per second is 574,553 seconds. Divided by 86,400 seconds a day: 6.6 days.",
+      "assumptions": "This is the inventory made in Spain after the coins were returned in 2012. Almost half of them are still stuck together in blocks. Some media put it at about 595,000, which would be 6.9 days.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Hoyesarte · The ARQUA museum will house the treasure of the “Mercedes”",
+          "fact": "The inventory counted 574,553 coins: 212 gold and the rest silver."
+        },
+        {
+          "title": "elDiario.es · The treasure of the Mercedes",
+          "fact": "The ship was sunk by the British in 1804 and the total is 574,553 coins."
+        }
+      ],
+      "reasoning": {
+        "heading": "A week of coins",
+        "steps": [
+          "A day has 86,400 seconds: you'd count 86,400 coins.",
+          "The treasure tops half a million. At 600,000 it would be about 7 days.",
+          "With the inventory's 574,553 it comes to 6.6. A week without sleep, and almost all of them are silver."
+        ]
+      },
+      "calc": {
+        "intro": "One second per coin, spread over days.",
+        "rows": [
+          {
+            "label": "Coins in the treasure",
+            "value": "574,553"
+          },
+          {
+            "label": "Seconds per coin",
+            "value": "× 1"
+          },
+          {
+            "label": "Seconds in a day",
+            "value": "÷ 86,400"
+          }
+        ],
+        "result": "Days of counting"
+      }
+    },
+    "jornada-2027-03-10-2": {
+      "revision": 1,
+      "tag": "A very shy king",
+      "title": "A king built a fairy-tale castle to get away from the world. How many people a day now visit Neuschwanstein, in Bavaria?",
+      "detail": "Ludwig II of Bavaria had it built. This is the 2025 average, counting only the days it's open: it closes four a year. Seven weeks after the king died, the public was already coming in. Good thing he didn't see it.",
+      "unit": "people",
+      "math": "1,086,432 visits ÷ 361 days open = 3,010 people a day.",
+      "assumptions": "These are the visits counted in 2025 by Bavaria's palace administration. More people come in summer and fewer in winter.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Bavarian Palace Administration · 2025 visitor figures",
+          "fact": "Neuschwanstein had 1,086,432 visits in 2025."
+        },
+        {
+          "title": "Bavarian Palace Administration · Opening hours",
+          "fact": "It opens every day except January 1 and December 24, 25 and 31."
+        },
+        {
+          "title": "Bavarian Palace Administration · Neuschwanstein today",
+          "fact": "The king built it to withdraw from public life, and it opened seven weeks after his death."
+        }
+      ],
+      "reasoning": {
+        "heading": "Goodbye, solitude",
+        "steps": [
+          "It's one of the most visited castles in Europe: think a million people a year.",
+          "A million over 365 days is about 2,700 a day.",
+          "With 1.09 million and four days closed, it comes to 3,010. For a king who wanted to be alone, that's a lot of company."
+        ]
+      },
+      "calc": {
+        "intro": "We spread the visitors over the days it's open.",
+        "rows": [
+          {
+            "label": "Visitors in 2025",
+            "value": "1,086,432"
+          },
+          {
+            "label": "Days open",
+            "value": "÷ 361"
+          }
+        ],
+        "result": "Visitors a day"
+      },
+      "image": {
+        "alt": "Neuschwanstein Castle, white with towers, on a hill with forest and lakes in the background"
+      }
+    },
+    "jornada-2027-03-10-3": {
+      "revision": 1,
+      "tag": "24-hour shift",
+      "title": "How many times a day do your kidneys filter all the plasma in your body?",
+      "detail": "Plasma is the liquid part of blood, without the cells: that's where almost everyone slips up. You have about 3 liters. Your kidneys never take a vacation and nobody thanks them.",
+      "unit": "times",
+      "math": "180 liters filtered a day ÷ 3 liters of plasma = 60 times.",
+      "assumptions": "Typical values for a healthy adult. They change with size, age and sex: the US health institute puts it at about 142 liters a day, which would be 47 times.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "University of California, Berkeley · Processes of the Kidneys",
+          "fact": "The kidneys filter about 180 liters a day: the 3 liters of plasma go through 60 times."
+        },
+        {
+          "title": "NIDDK · Your Kidneys & How They Work",
+          "fact": "The kidneys filter about 150 quarts a day and only 1 or 2 end up as urine."
+        }
+      ],
+      "reasoning": {
+        "heading": "The filter you never change",
+        "steps": [
+          "Between them, your two kidneys filter roughly a cup every two minutes.",
+          "That's 7 or 8 liters an hour: in a day, about 180.",
+          "With 3 liters of plasma, the same liquid goes through 60 times. Almost all of it returns to the blood; otherwise you'd live in the bathroom."
+        ]
+      },
+      "calc": {
+        "intro": "We divide what they filter by what there is.",
+        "rows": [
+          {
+            "label": "Filtered in a day",
+            "value": "180 liters"
+          },
+          {
+            "label": "Plasma in the body",
+            "value": "÷ 3 liters"
+          }
+        ],
+        "result": "Times a day"
+      }
+    }
+  }
+}

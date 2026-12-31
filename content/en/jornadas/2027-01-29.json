@@ -1,0 +1,143 @@
+{
+  "id": "2027-01-29",
+  "theme": "Strings, islands and a sea of salt",
+  "questions": {
+    "jornada-2027-01-29-1": {
+      "revision": 1,
+      "tag": "You can feel the tension",
+      "title": "How many 1,500 kg cars could hang from the strings of a grand piano?",
+      "detail": "A concert piano has more than 200 strings, and each one is very, very tight. That's why there's a huge piece of iron inside.",
+      "unit": "cars",
+      "math": "The strings add up to a tension of 20,418 kg. At 1,500 kg per car: 13.6 cars.",
+      "assumptions": "We add up the tension of all the strings at once, in a well-tuned Steinway Model D.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Steinway & Sons · Model D",
+          "fact": "The total string tension of the Model D is 20,418 kg."
+        }
+      ],
+      "reasoning": {
+        "heading": "A truly powerful instrument",
+        "steps": [
+          "Each string holds a tension of about 85 kilos: as if a person were hanging from it.",
+          "With more than 200 strings, the total goes over 17,000 kilos.",
+          "It's 20,418: almost 14 cars. No wonder the piano goes out of tune now and then."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the total tension by the weight of one car.",
+        "rows": [
+          {
+            "label": "String tension",
+            "value": "20,418 kg"
+          },
+          {
+            "label": "One car",
+            "value": "÷ 1,500 kg"
+          }
+        ],
+        "result": "Hanging cars"
+      }
+    },
+    "jornada-2027-01-29-2": {
+      "revision": 1,
+      "tag": "Are we there yet?",
+      "title": "How many times does the world's shortest airline flight fit into the one from Singapore to New York?",
+      "detail": "The short one links two Scottish islands, Westray and Papa Westray. No drinks service: there's barely time to buckle up.",
+      "unit": "times",
+      "math": "It's 15,349 km from Singapore to New York. Between the islands, 2.7 km. 15,349 ÷ 2.7 = 5,685 times.",
+      "assumptions": "We compare straight-line distances. The long trip takes more than 18 hours; the short one, a minute and a half.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Longest flights",
+          "fact": "The Singapore Airlines flight between Singapore and New York-JFK covers 15,349 km."
+        },
+        {
+          "title": "Wikipedia · Westray to Papa Westray flight",
+          "fact": "It's the shortest scheduled flight in the world: 2.7 km and a minute and a half."
+        }
+      ],
+      "reasoning": {
+        "heading": "From a hop to a trip of over 18 hours",
+        "steps": [
+          "You could walk 2.7 kilometers in half an hour. The plane does it in one minute with a good wind.",
+          "The long flight covers more than 15,000, over a third of the way around the Earth.",
+          "It fits 5,685 times. Doing the round trip every day, it would take almost eight years to match it."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the long trip by the short one.",
+        "rows": [
+          {
+            "label": "From Singapore to New York",
+            "value": "15,349 km"
+          },
+          {
+            "label": "From Westray to Papa Westray",
+            "value": "÷ 2.7 km"
+          }
+        ],
+        "result": "Times it fits"
+      }
+    },
+    "jornada-2027-01-29-3-v2": {
+      "revision": 1,
+      "tag": "Pass the salt",
+      "title": "How many years would the salt in Bolivia's Uyuni salt flat last if all of humanity used it for food?",
+      "detail": "It sits more than 3,600 meters above sea level and is the largest salt desert in the world. There are even hotels made of salt: no licking the walls.",
+      "unit": "years",
+      "math": "Humanity eats about 11 g of salt per person per day: 33 million metric tons a year. 10 billion ÷ 33.3 million = 300 years.",
+      "assumptions": "11 grams is the global average for adults, more than double what doctors recommend, and we apply it to everyone. Population of 2026.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Guinness World Records · Largest salt flat",
+          "fact": "The Uyuni salt flat is estimated to hold 10 billion metric tons of salt."
+        },
+        {
+          "title": "WHO · Sodium reduction",
+          "fact": "The global average for adults is equivalent to about 11 grams of salt a day; less than 5 is recommended."
+        },
+        {
+          "title": "UN, via Our World in Data · World population with projections",
+          "fact": "The UN projection for 2026 is 8,300,678,396 people in the world."
+        }
+      ],
+      "reasoning": {
+        "heading": "A salt shaker for three centuries",
+        "steps": [
+          "A person eats about 4 kilos of salt a year, much more than they think.",
+          "Multiplied by 8.3 billion people, that's 33 million metric tons a year.",
+          "The salt flat's 10 billion would last 300 years. At the amount doctors advise, more than 600."
+        ]
+      },
+      "calc": {
+        "intro": "We work out one year's salt and see how many years fit.",
+        "rows": [
+          {
+            "label": "Salt in the flat",
+            "value": "10,000,000,000 t"
+          },
+          {
+            "label": "Salt per person per day",
+            "value": "÷ 0.000011 t"
+          },
+          {
+            "label": "People in the world",
+            "value": "÷ 8,300,678,396"
+          },
+          {
+            "label": "Days in a year",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Years of salt"
+      },
+      "image": {
+        "alt": "The Uyuni salt flat: a white plain covered in hexagons of salt all the way to the horizon"
+      }
+    }
+  }
+}

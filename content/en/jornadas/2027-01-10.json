@@ -1,0 +1,132 @@
+{
+  "id": "2027-01-10",
+  "theme": "A snap, an omelette and a song",
+  "questions": {
+    "jornada-2027-01-10-1-v2": {
+      "revision": 1,
+      "tag": "The Thanos snap",
+      "title": "If Thanos snapped his fingers and wiped out half of humanity, how many years back would it set the world's population?",
+      "detail": "In “Avengers: Infinity War” it looked like the end of everything. Compare half of today's population with how many of us there were in the past.",
+      "unit": "years",
+      "math": "Half of 8.301 billion is 4.15 billion, almost the same as in 1976 (4.144 billion). 2026 − 1976 = 50 years.",
+      "assumptions": "We compare the UN's mid-year figures and take the closest year.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "UN, via Our World in Data · World population with projections",
+          "fact": "The UN puts the population at 8.301 billion people in 2026 and 4.144 billion in 1976."
+        }
+      ],
+      "reasoning": {
+        "heading": "Half of today was all of yesterday",
+        "steps": [
+          "Half of humanity is about 4.15 billion people. Sounds like a disaster movie.",
+          "But the population has doubled very fast: in 1960 there were only 3 billion of us.",
+          "We hit 4.15 billion around 1976, when the Rolling Stones and Rocky were already around. Thanos would only gain 50 years."
+        ]
+      },
+      "calc": {
+        "intro": "We find when there were half as many of us and subtract.",
+        "rows": [
+          {
+            "label": "Latest year with data",
+            "value": "2026"
+          },
+          {
+            "label": "Year with half as many people",
+            "value": "− 1976"
+          }
+        ],
+        "result": "Years back in time"
+      }
+    },
+    "jornada-2027-01-10-2": {
+      "revision": 1,
+      "tag": "With or without onion",
+      "title": "How many six-egg Spanish omelettes could you make with the eggs from the giant one cooked in Vitoria, Spain, in 2014?",
+      "detail": "A Spanish omelette is eggs and potatoes; whether onion belongs in it is a national feud. This one was over five meters wide and had 26 kilos of onion, so somebody won that argument.",
+      "unit": "omelettes",
+      "math": "They used 16,000 eggs. 16,000 ÷ 6 = 2,667 omelettes.",
+      "assumptions": "Egg and potato omelette served on August 2, 2014. Guinness denied it the record because it was assembled from portions cooked the day before.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Turespaña · Vitoria-Gasteiz, the biggest Spanish omelette",
+          "fact": "The omelette took 16,000 eggs, 1,600 kg of potatoes, 150 liters of oil and 26 kg of onion."
+        },
+        {
+          "title": "The Irish Times · Five-metre omelette",
+          "fact": "Guinness turned down the five-meter omelette because it was put together like a jigsaw from portions cooked the day before."
+        }
+      ],
+      "reasoning": {
+        "heading": "A five-meter frying pan",
+        "steps": [
+          "A Spanish omelette for four takes about six eggs.",
+          "With 6,000 eggs you'd get a thousand omelettes. Vitoria used more than twice that.",
+          "The 16,000 are enough for 2,667 omelettes, more than 10,000 servings. And nobody had to flip it: it was pieced together like a jigsaw."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the eggs by the number in a normal omelette.",
+        "rows": [
+          {
+            "label": "Eggs in the giant omelette",
+            "value": "16,000"
+          },
+          {
+            "label": "Eggs per omelette",
+            "value": "÷ 6"
+          }
+        ],
+        "result": "Normal omelettes"
+      }
+    },
+    "jornada-2027-01-10-3": {
+      "revision": 1,
+      "tag": "Mamma mia, that's fast",
+      "title": "How many kilometers does the International Space Station travel while Queen's “Bohemian Rhapsody” plays?",
+      "detail": "An astronaut could start the “Mamaaa” over Portugal. The question is where they'd be by the screaming part.",
+      "unit": "km",
+      "math": "The station flies at about 28,000 km/h. The song lasts 5:55, or 355 seconds: 2,761 km.",
+      "assumptions": "Original version, 5 minutes and 55 seconds long. The speed is the average in orbit, rounded.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "NASA · Spot The Station",
+          "fact": "The space station flies at 28,000 km/h."
+        },
+        {
+          "title": "Wikipedia · Bohemian Rhapsody",
+          "fact": "The song lasts 5 minutes and 55 seconds."
+        }
+      ],
+      "reasoning": {
+        "heading": "Opera in orbit",
+        "steps": [
+          "The station covers almost 8 kilometers every second: it crosses an entire city in a couple of seconds.",
+          "In one minute it covers about 470 km. The song lasts almost six minutes.",
+          "That's 2,761 km: start in Lisbon, and by the final guitar it's already over central Europe."
+        ]
+      },
+      "calc": {
+        "intro": "We multiply the speed by the length of the song.",
+        "rows": [
+          {
+            "label": "Speed of the station",
+            "value": "28,000 km/h"
+          },
+          {
+            "label": "Length of the song",
+            "value": "× 355 s"
+          },
+          {
+            "label": "Seconds in an hour",
+            "value": "÷ 3,600"
+          }
+        ],
+        "result": "Kilometers per song"
+      }
+    }
+  }
+}

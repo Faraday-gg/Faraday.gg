@@ -1,0 +1,144 @@
+{
+  "id": "2026-12-11",
+  "theme": "Bananas, commercials and telescopes",
+  "questions": {
+    "jornada-2026-12-11-1": {
+      "revision": 2,
+      "tag": "Yellow belt",
+      "title": "If you lined up all the bananas grown in a year, how many times would they go around the Earth at the equator?",
+      "detail": "The entire world banana harvest for one year, one after another, tip to tip, using medium bananas about 18 cm long. The world's monkeys are following the line with great interest.",
+      "unit": "laps",
+      "math": "In 2024, 139.4 million metric tons of bananas were grown. At 180 g per banana, peel included, that's about 775 billion bananas. At 18 cm each they add up to about 139 million km, which divided by the 40,075 km of the equator gives about 3,479 laps.",
+      "assumptions": "2024 harvest, the latest the FAO had published as of December 2026. We only count dessert bananas, not cooking plantains. The harvest is weighed with the peel on, so we assume 180 g per banana: the 118 g in the USDA table is just the part you eat. A medium banana is 18 to 20 cm long; we use 18 cm from tip to tip.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "FAO, in Our World in Data · Banana production",
+          "fact": "World banana production was 139,413,680 metric tons in 2024."
+        },
+        {
+          "title": "NutritionValue.org · Bananas, raw (USDA data)",
+          "fact": "A medium banana is 7 to 7 7/8 inches long (18 to 20 cm) and has 118 g of edible flesh."
+        },
+        {
+          "title": "NASA · Earth Fact Sheet",
+          "fact": "Earth's equatorial radius: 6,378.137 km (circumference ≈ 40,075 km)."
+        }
+      ],
+      "reasoning": {
+        "heading": "From the fruit stand to around the world",
+        "steps": [
+          "People eat bananas everywhere, at all hours: the yearly harvest is measured in hundreds of millions of metric tons, and each banana weighs almost 200 g with its peel.",
+          "If it's about 100 million metric tons and 200 g per banana, that's half a trillion bananas. At about 20 cm each, 100 million km: thousands of laps of 40,000 km.",
+          "With 139.4 million metric tons, 180 g per banana and 18 cm in length, the line is about 139 million km long: 3,479 times around the equator. More than enough to get to the Moon and back about 180 times."
+        ]
+      },
+      "calc": {
+        "intro": "First we count the bananas, then we line them up.",
+        "rows": [
+          {
+            "label": "World harvest (2024)",
+            "value": "139,413,680 t"
+          },
+          {
+            "label": "Kilos per metric ton",
+            "value": "× 1,000"
+          },
+          {
+            "label": "Weight of each banana, with peel",
+            "value": "÷ 0.18 kg"
+          },
+          {
+            "label": "Length of each banana",
+            "value": "× 0.18 m"
+          },
+          {
+            "label": "Meters per kilometer",
+            "value": "÷ 1,000"
+          },
+          {
+            "label": "Once around the equator",
+            "value": "÷ 40,075 km"
+          }
+        ],
+        "result": "Laps around the Earth"
+      }
+    },
+    "jornada-2026-12-11-2": {
+      "revision": 1,
+      "tag": "Golden seconds",
+      "title": "How many dollars did each second of a commercial cost at the 2026 Super Bowl?",
+      "detail": "Average price of a 30-second ad during NBC's broadcast of Super Bowl LX (February 2026), not counting what it costs to film. If the actor sneezes, you pay for the sneeze too.",
+      "unit": "dollars",
+      "math": "NBC sold 30-second ads at an average of 8 million dollars. 8,000,000 ÷ 30 ≈ 266,667 dollars per second.",
+      "assumptions": "We use the average price reported in the press for Super Bowl LX in 2026; some slots topped 10 million. Only airtime counts, not the cost of making the ad.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "TVLine · How much does a Super Bowl commercial cost in 2026?",
+          "fact": "According to the Financial Times, NBCUniversal sold Super Bowl LX slots at an average of 8 million dollars per 30 seconds."
+        }
+      ],
+      "reasoning": {
+        "heading": "From the whole ad to one second",
+        "steps": [
+          "A Super Bowl commercial is the most expensive thing on U.S. television: we're talking several million dollars for half a minute.",
+          "If it were about 6 million for 30 seconds, each second would cost about 200,000 dollars: the price of a house for every “one Mississippi.”",
+          "With the 2026 average of 8 million dollars, each second costs 266,667 dollars. A blink lasting a third of a second runs almost 90,000."
+        ]
+      },
+      "calc": {
+        "intro": "We split the price of the ad among its seconds.",
+        "rows": [
+          {
+            "label": "30-second ad",
+            "value": "$8,000,000"
+          },
+          {
+            "label": "Seconds it lasts",
+            "value": "÷ 30"
+          }
+        ],
+        "result": "Dollars per second"
+      }
+    },
+    "jornada-2026-12-11-3": {
+      "revision": 1,
+      "tag": "Stellar pizza",
+      "title": "How many medium pizzas would it take to cover the mirror of the Gran Telescopio Canarias, Spain's giant telescope?",
+      "detail": "Cover the entire light-collecting surface of the main mirror of this telescope on the island of La Palma with round 30 cm pizzas, without overlapping them and ignoring the gaps. Astronomers would rather you didn't try: cheese and stars don't mix.",
+      "unit": "pizzas",
+      "math": "The GTC's mirror has a collecting area of 75.7 m². A 30 cm pizza covers π × 0.15² ≈ 0.0707 m². 75.7 ÷ 0.0707 ≈ 1,071 pizzas.",
+      "assumptions": "We compare areas: we don't count the gaps left between circles. The medium pizza, 30 cm in diameter, is an assumption of the model. The mirror is equivalent to a circular one of 10.4 m, made up of 36 hexagonal segments.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Gran Telescopio Canarias · The telescope",
+          "fact": "The primary mirror is about 10.4 m in diameter, is made up of 36 hexagonal segments and has a total collecting area of 75.7 m² (73 m² effective)."
+        }
+      ],
+      "reasoning": {
+        "heading": "From giant mirror to pizza box",
+        "steps": [
+          "A mirror about 10 m wide is like the floor of a big living room: between 70 and 80 m².",
+          "A medium pizza takes up a bit less than a tenth of a square meter, so it would take more than 700 and probably about a thousand.",
+          "With the GTC's 75.7 m² and 30 cm pizzas, you get 1,071 pizzas. With the 73 m² effective area it would be about 1,033: an order for an entire astronomy convention."
+        ]
+      },
+      "calc": {
+        "intro": "The mirror is like a big living room; the pizza, a 30 cm circle.",
+        "rows": [
+          {
+            "label": "Area of the mirror",
+            "value": "75.7 m²"
+          },
+          {
+            "label": "One 30 cm pizza",
+            "value": "÷ 0.0707 m²"
+          }
+        ],
+        "result": "Pizzas"
+      }
+    }
+  }
+}

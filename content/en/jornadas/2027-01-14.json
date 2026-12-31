@@ -1,0 +1,124 @@
+{
+  "id": "2027-01-14",
+  "theme": "Whistles, paper planes and Vikings",
+  "questions": {
+    "jornada-2027-01-14-1": {
+      "revision": 1,
+      "tag": "Whistled WhatsApp",
+      "title": "How many whistlers would you need in a chain to carry a whistled message from La Gomera, in the Canary Islands, to Madrid?",
+      "detail": "Silbo gomero is the island's Spanish turned into whistles. It's whistled from ravine to ravine and is on UNESCO's heritage list. Anyone stationed at sea should bring a life ring.",
+      "unit": "whistlers",
+      "math": "It's about 1,843 km from La Gomera to Madrid. Each whistle carries up to 5 km: 1,843 ÷ 5 = 369.",
+      "assumptions": "Straight-line distance calculated from the coordinates. The 5 km is the maximum range, with a good wind and no traffic.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Universidad de Granada · Observatory of Spanish Historical Heritage",
+          "fact": "Silbo gomero reproduces the Spanish spoken on La Gomera and can be heard up to five kilometers away."
+        },
+        {
+          "title": "Wikipedia · La Gomera",
+          "fact": "Coordinates of La Gomera: 28°07′ N, 17°13′ W."
+        }
+      ],
+      "reasoning": {
+        "heading": "The longest game of telephone",
+        "steps": [
+          "On La Gomera, climbing down one ravine and up the other side can take hours. Whistling takes seconds.",
+          "A whistle carries about five kilometers. For 1,000 km you'd need 200 people.",
+          "All the way to Madrid, 369. At 340 meters per second, the sound alone takes an hour and a half to get there. And that's before counting the time each person needs to repeat the message."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the distance by the range of one whistle.",
+        "rows": [
+          {
+            "label": "From La Gomera to Madrid",
+            "value": "1,843 km"
+          },
+          {
+            "label": "Range of the whistle",
+            "value": "÷ 5 km"
+          }
+        ],
+        "result": "Whistlers"
+      }
+    },
+    "jornada-2027-01-14-2": {
+      "revision": 1,
+      "tag": "Paper marathon",
+      "title": "If every throw went as far as the world record, how many paper airplane flights would it take to complete a marathon?",
+      "detail": "A group of Chinese students broke the record in December 2025: 98.43 meters. Your last one didn't make it past the couch.",
+      "unit": "flights",
+      "math": "A marathon is 42,195 m. At 98.43 m per flight: 429 throws.",
+      "assumptions": "We assume each plane takes off exactly where the last one landed and that you match the record every time.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Guinness World Records · Farthest flight by a paper aircraft",
+          "fact": "The record is 98.43 meters, set in Shanghai on December 28, 2025."
+        }
+      ],
+      "reasoning": {
+        "heading": "A sheet of paper that crosses the field",
+        "steps": [
+          "98 meters is almost the length of a soccer field, with nothing but a folded sheet of paper.",
+          "At 100 meters per flight you'd need 10 throws per kilometer, about 420 in all.",
+          "Since it falls short of 100, it takes 429. A normal paper plane flies about 10 meters: with yours it would be more than 4,000."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the marathon by one record flight.",
+        "rows": [
+          {
+            "label": "One marathon",
+            "value": "42,195 m"
+          },
+          {
+            "label": "Record flight",
+            "value": "÷ 98.43 m"
+          }
+        ],
+        "result": "Flights"
+      }
+    },
+    "jornada-2027-01-14-3": {
+      "revision": 1,
+      "tag": "They got there first",
+      "title": "How many years before Christopher Columbus were Vikings cutting wood in the Americas?",
+      "detail": "The remains of their houses are still there in a village in Newfoundland, Canada. The wood gave away the exact year thanks to a solar storm.",
+      "unit": "years",
+      "math": "The Vikings cut wood at L'Anse aux Meadows in the year 1021. 1492 − 1021 = 471 years.",
+      "assumptions": "1021 is the firm date given by the wood that was studied. They may have arrived a few years earlier, around the year 1000.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · L'Anse aux Meadows",
+          "fact": "Analysis of the wood showed that the Vikings were there in the year 1021."
+        }
+      ],
+      "reasoning": {
+        "heading": "The storm that set the date",
+        "steps": [
+          "In the year 993, a solar storm left a mark in the rings of every tree in the world.",
+          "Scientists counted 28 rings from that mark to the bark: the tree was cut down in 1021.",
+          "Columbus arrived 471 years later. Mind you, the Vikings soon left, and their travel review, the Icelandic sagas, took about two centuries to get written."
+        ]
+      },
+      "calc": {
+        "intro": "We subtract the two dates.",
+        "rows": [
+          {
+            "label": "Columbus arrives",
+            "value": "1492"
+          },
+          {
+            "label": "Wood cut by Vikings",
+            "value": "− 1021"
+          }
+        ],
+        "result": "Years ahead"
+      }
+    }
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "id": "2027-02-12",
+  "theme": "Naturalists, burgers and planets",
+  "questions": {
+    "jornada-2027-02-12-1": {
+      "revision": 1,
+      "tag": "Sailor on dry land",
+      "title": "Out of every 10 days of his famous voyage on the Beagle, how many did Charles Darwin spend on dry land?",
+      "detail": "Today is his birthday. He spent almost five years going around the world, and he got terribly seasick on the ship.",
+      "unit": "days",
+      "math": "He spent 39 months on land and 18 at sea. 39 ÷ 57 = 6.8 out of every 10.",
+      "assumptions": "We count the 57 months that the two parts of the voyage add up to, between 1831 and 1836.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Second voyage of HMS Beagle",
+          "fact": "Darwin spent three years and three months on land and 18 months at sea."
+        }
+      ],
+      "reasoning": {
+        "heading": "The worst sailor in science",
+        "steps": [
+          "Everyone pictures him on deck, gazing at the horizon. The truth is he got off whenever he could.",
+          "Three years and three months is 39 months on foot and on horseback, mostly around South America.",
+          "That's 6.8 days out of every 10. The big ideas came with his feet on the ground and his stomach at peace."
+        ]
+      },
+      "calc": {
+        "intro": "We compare the months on land with the total.",
+        "rows": [
+          {
+            "label": "Months on land",
+            "value": "39"
+          },
+          {
+            "label": "Months of voyage",
+            "value": "÷ (39 + 18)"
+          },
+          {
+            "label": "Out of every 10 days",
+            "value": "× 10"
+          }
+        ],
+        "result": "Days on land"
+      }
+    },
+    "jornada-2027-02-12-2-v2": {
+      "revision": 1,
+      "tag": "The usual, please",
+      "title": "How many metric tons do all the Big Macs eaten by American Don Gorske weigh?",
+      "detail": "He holds the world record: almost 36,000 since 1972, at nearly two a day. He keeps the boxes and says he's healthy.",
+      "unit": "metric tons",
+      "math": "35,746 burgers × 220 g = 7,864 kg: 7.9 metric tons.",
+      "assumptions": "Count published in 2026; he's still adding to it. 220 g is an assumption for the finished burger: McDonald's gives 240 g before cooking.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Demotivateur · He bit into his first Big Mac in 1972",
+          "fact": "In 2026 his count had reached 35,746 Big Macs."
+        },
+        {
+          "title": "The Guardian, via inkl · Record-setting Big Mac eater underwhelmed by McDonald's new Big Arch",
+          "fact": "He holds the world record, with almost 36,000 Big Macs eaten."
+        },
+        {
+          "title": "McDonald's · Weight of a Big Mac",
+          "fact": "A Big Mac weighs 240 g before cooking."
+        }
+      ],
+      "reasoning": {
+        "heading": "More than an elephant's worth of burgers",
+        "steps": [
+          "Five burgers weigh over a kilo. At two a day, that's more than 150 kilos a year.",
+          "A thousand burgers weigh 220 kilos. He's up to almost 36 times a thousand.",
+          "That's 7.9 metric tons, more than an elephant. He says he hardly ever orders the fries: you have to watch what you eat."
+        ]
+      },
+      "calc": {
+        "intro": "We multiply the burgers by their weight.",
+        "rows": [
+          {
+            "label": "Big Macs eaten",
+            "value": "35,746"
+          },
+          {
+            "label": "Weight of each one",
+            "value": "× 0.22 kg"
+          },
+          {
+            "label": "Kilos per metric ton",
+            "value": "÷ 1,000"
+          }
+        ],
+        "result": "Metric tons of Big Mac"
+      }
+    },
+    "jornada-2027-02-12-3-v2": {
+      "revision": 1,
+      "tag": "A tight squeeze",
+      "title": "When the Moon is at its farthest point, all the other planets in the solar system, lined up, fit between it and the Earth. How many kilometers are left over?",
+      "detail": "Yes, even Jupiter and Saturn, if you leave the rings at home. It's every astronomer's favorite party fact.",
+      "unit": "km",
+      "math": "From center to center it's 405,500 km. Without the radii of the Earth and the Moon, 397,392 km are free. The seven diameters add up to 380,015 km: about 17,376 km are left over.",
+      "assumptions": "We use each planet's mean radius and the Moon's average distance at its farthest point, which changes a little every month. At its average distance they wouldn't fit: they'd be about 3,700 km short of space.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "NASA JPL · Planetary physical parameters",
+          "fact": "It gives each planet's mean radius: Jupiter's is 69,911 km and the Earth's, about 6,371 km."
+        },
+        {
+          "title": "NASA · Moon Fact Sheet",
+          "fact": "At its farthest point, the Moon is 0.4055 million km from the Earth. Its mean radius is 1,737.4 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "The biggest gap that looks small",
+        "steps": [
+          "Jupiter and Saturn together already take up more than 256,000 kilometers. It looks like nothing else will fit.",
+          "Uranus and Neptune add another 100,000, and the three small ones, less than 24,000.",
+          "They add up to 380,000 km and the gap is about 397,000. There are 17,376 km left over: you could even fit another Earth, in case this one breaks down."
+        ]
+      },
+      "calc": {
+        "intro": "From the distance we take away the two radii and the seven diameters.",
+        "rows": [
+          {
+            "label": "Center to center, with the Moon at its farthest",
+            "value": "405,500 km"
+          },
+          {
+            "label": "Radius of the Earth",
+            "value": "− 6,371 km"
+          },
+          {
+            "label": "Radius of the Moon",
+            "value": "− 1,737.4 km"
+          },
+          {
+            "label": "The seven planets in a line",
+            "value": "− 380,015.4 km"
+          }
+        ],
+        "result": "Kilometers left over"
+      }
+    }
+  }
+}

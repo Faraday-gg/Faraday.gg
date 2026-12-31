@@ -1,0 +1,140 @@
+{
+  "id": "2027-02-11",
+  "theme": "Notebooks, Vikings and roses",
+  "questions": {
+    "jornada-2027-02-11-1": {
+      "revision": 1,
+      "tag": "Gloves required",
+      "title": "Marie Curie's notebooks are still radioactive. How many years will it take for the radium that stained them to drop to one eighth?",
+      "detail": "They're kept at the National Library of France, in Paris, which lets people consult them only in special cases and under tight control. Radium halves every 1,600 years.",
+      "unit": "years",
+      "math": "A half, a quarter and an eighth are three halvings. 3 × 1,600 = 4,800 years.",
+      "assumptions": "We count from when they were contaminated, around 1900. Today is the International Day of Women and Girls in Science.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "BnF · Are Marie Curie's notebooks held at the BnF radioactive?",
+          "fact": "The notebooks have traces of radioactive contamination and can only be consulted in very particular cases, under a very strict protocol."
+        },
+        {
+          "title": "Wikipedia · Radium",
+          "fact": "Radium-226 halves every 1,600 years."
+        }
+      ],
+      "reasoning": {
+        "heading": "Notes for posterity",
+        "steps": [
+          "In 1,600 years, half of the radium will be left. In another 1,600, half of that half.",
+          "Getting to an eighth means halving three times: a half, a quarter, an eighth.",
+          "That's 4,800 years, more than separate us from the pyramids. She won two Nobel Prizes, and her notes aren't lent to just anyone."
+        ]
+      },
+      "calc": {
+        "intro": "We count how many times you have to halve it.",
+        "rows": [
+          {
+            "label": "Times it's halved",
+            "value": "3"
+          },
+          {
+            "label": "Years each time",
+            "value": "× 1,600"
+          }
+        ],
+        "result": "Years of waiting"
+      }
+    },
+    "jornada-2027-02-11-2": {
+      "revision": 1,
+      "tag": "Wireless Viking",
+      "title": "How many years after the death of the Viking king Harald Bluetooth was the technology named after him unveiled?",
+      "detail": "Yes, Bluetooth is a king's nickname. He united the Danes; the invention unites your headphones with your phone, when it feels like it.",
+      "unit": "years",
+      "math": "The king died around 986; Bluetooth was unveiled in 1998. 1998 − 986 = 1,012 years.",
+      "assumptions": "The date of his death is approximate: around 985 or 986.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Bluetooth",
+          "fact": "It was unveiled on May 20, 1998 and is named after the Danish king Harald Bluetooth."
+        },
+        {
+          "title": "Wikipedia · Harald Bluetooth",
+          "fact": "The king of Denmark and Norway died around the year 985 or 986."
+        }
+      ],
+      "reasoning": {
+        "heading": "Runes on your screen",
+        "steps": [
+          "An engineer suggested the name after a colleague told him about a Viking novel.",
+          "The Bluetooth symbol is the king's initials in runes, the Vikings' letters, one on top of the other.",
+          "It took 1,012 years. The king probably couldn't connect on the first try either."
+        ]
+      },
+      "calc": {
+        "intro": "We subtract the two dates.",
+        "rows": [
+          {
+            "label": "Bluetooth unveiled",
+            "value": "1998"
+          },
+          {
+            "label": "Harald's death",
+            "value": "− 986"
+          }
+        ],
+        "result": "Years apart"
+      }
+    },
+    "jornada-2027-02-11-3": {
+      "revision": 1,
+      "tag": "A bouquet for the planet",
+      "title": "If you lined up the stems of all the flowers Colombia exports for Valentine's Day, how many times would they go around the Earth?",
+      "detail": "It's about 900 million flowers, almost all of them bound for the United States. They travel chilled, on planes that smell wonderful.",
+      "unit": "laps",
+      "math": "900 million stems half a meter long is 450,000 km. Divided by 40,075: 11 laps.",
+      "assumptions": "The half meter per stem is an assumption. The flower figure is an industry estimate.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "RCN Radio · Valentine's Day moves 900 million Colombian flowers",
+          "fact": "Colombia exports close to 900 million stems for Valentine's Day, according to Asocolflores, the growers' association."
+        },
+        {
+          "title": "Wikipedia · Earth",
+          "fact": "The Earth's circumference at the equator is about 40,075 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "Farther than the Moon",
+        "steps": [
+          "Two stems make a meter. With 900 million, 450 million meters.",
+          "The Moon is 384,400 kilometers away: the line of flowers would sail right past it.",
+          "That's 11 laps of the Earth. And even so, someone will only remember on the 14th itself, at eight in the evening."
+        ]
+      },
+      "calc": {
+        "intro": "We measure the line of flowers and divide.",
+        "rows": [
+          {
+            "label": "Flowers exported",
+            "value": "900,000,000"
+          },
+          {
+            "label": "Stem length",
+            "value": "× 0.5 m"
+          },
+          {
+            "label": "Meters per km",
+            "value": "÷ 1,000"
+          },
+          {
+            "label": "One lap of the Earth",
+            "value": "÷ 40,075 km"
+          }
+        ],
+        "result": "Laps of the Earth"
+      }
+    }
+  }
+}

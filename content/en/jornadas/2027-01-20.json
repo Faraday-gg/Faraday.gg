@@ -1,0 +1,132 @@
+{
+  "id": "2027-01-20",
+  "theme": "Centuries, falls and short calls",
+  "questions": {
+    "jornada-2027-01-20-1": {
+      "revision": 1,
+      "tag": "Centuries, all tied up",
+      "title": "Muslim rule on the Iberian Peninsula lasted from 711 to 1492. As of 2027, how many years are left until the same amount of time has passed since it ended?",
+      "detail": "We tend to think of Al-Andalus, as Muslim Iberia was known, as a short chapter. Do the math before you answer.",
+      "unit": "years",
+      "math": "From 711 to 1492 is 781 years. 1492 + 781 = 2273. From 2027, that's 246 years away.",
+      "assumptions": "We count from the arrival of the Muslim armies in 711 to the fall of Granada in 1492.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Reconquista",
+          "fact": "The Muslim conquest began in 711 and the process ended in 1492 with the capture of Granada."
+        }
+      ],
+      "reasoning": {
+        "heading": "A very long chapter",
+        "steps": [
+          "Almost eight centuries passed between 711 and 1492: more time than has gone by since.",
+          "It's been 535 years since 1492. To reach about 780, there are close to 250 to go.",
+          "The tie will come in 2273, 246 years from now. That era left Spanish with thousands of words: almohada (pillow), azúcar (sugar), aceite (oil)…"
+        ]
+      },
+      "calc": {
+        "intro": "We find the year of the tie and subtract the current one.",
+        "rows": [
+          {
+            "label": "End of Al-Andalus",
+            "value": "1492"
+          },
+          {
+            "label": "Years it lasted",
+            "value": "+ 781"
+          },
+          {
+            "label": "Current year",
+            "value": "− 2027"
+          }
+        ],
+        "result": "Years to go"
+      }
+    },
+    "jornada-2027-01-20-2": {
+      "revision": 1,
+      "tag": "What goes up",
+      "title": "Falling from his 6.31-meter record, at how many km/h does pole vaulter Armand Duplantis approach the ground?",
+      "detail": "The Swede flies higher than a giraffe and then has to come down. Luckily, there's a mat.",
+      "unit": "km/h",
+      "math": "√(2 × 9.8 × 6.31) = 11.1 meters per second. Times 3.6, that's 40 km/h.",
+      "assumptions": "Free fall to ground level, ignoring air. The mat catches him a little earlier, about 80 cm up.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Armand Duplantis",
+          "fact": "He holds the pole vault world record: 6.31 m, in Uppsala, in 2026."
+        }
+      ],
+      "reasoning": {
+        "heading": "A two-story drop",
+        "steps": [
+          "6.31 meters is two floors up. The fall takes just over a second.",
+          "Each second of falling adds about 35 km/h of speed.",
+          "He hits 40 km/h, like a car driving through downtown. And he gets up celebrating."
+        ]
+      },
+      "calc": {
+        "intro": "Gravity and height give us the speed of the fall.",
+        "rows": [
+          {
+            "label": "Height of the record",
+            "value": "6.31 m"
+          },
+          {
+            "label": "Square root of 2 × gravity × height",
+            "value": "11.1 m/s"
+          },
+          {
+            "label": "From m/s to km/h",
+            "value": "× 3.6"
+          }
+        ],
+        "result": "Falling speed"
+      }
+    },
+    "jornada-2027-01-20-3": {
+      "revision": 1,
+      "tag": "Gotta go, battery's dying",
+      "title": "With the first handheld cell phone ever sold, from 1983, how many hours of charging did it take to talk through a 90-minute soccer match?",
+      "detail": "The Motorola DynaTAC looked like a shoe: it weighed almost a kilo and cost 4,000 dollars. It was the height of luxury.",
+      "unit": "hours",
+      "math": "Ten hours of charging gave 30 minutes of talk. For 90 minutes, three charges: 30 hours.",
+      "assumptions": "We assume the battery is empty each time. The figures are for the 8000X model.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Motorola DynaTAC",
+          "fact": "A full charge took about 10 hours and provided 30 minutes of talk time."
+        }
+      ],
+      "reasoning": {
+        "heading": "A day and a quarter on the charger",
+        "steps": [
+          "It was every executive's dream: making calls from the street. But only for half an hour.",
+          "90 minutes is three times 30, and every half hour costs ten hours on the charger.",
+          "In all, 30 hours of charging to call one match. Today you complain if it takes an hour."
+        ]
+      },
+      "calc": {
+        "intro": "We count how many charges it takes.",
+        "rows": [
+          {
+            "label": "Minutes in a match",
+            "value": "90"
+          },
+          {
+            "label": "Minutes per charge",
+            "value": "÷ 30"
+          },
+          {
+            "label": "Hours per charge",
+            "value": "× 10"
+          }
+        ],
+        "result": "Hours plugged in"
+      }
+    }
+  }
+}

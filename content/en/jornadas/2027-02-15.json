@@ -1,0 +1,159 @@
+{
+  "id": "2027-02-15",
+  "theme": "Silver, butterflies and caves",
+  "questions": {
+    "jornada-2027-02-15-1": {
+      "revision": 1,
+      "tag": "The silver bridge",
+      "title": "They used to say the silver from Potosí, in Bolivia, could build a bridge all the way to Madrid. If it were 1 meter wide, how many millimeters thick would it be?",
+      "detail": "Cerro Rico, the “rich mountain” of Potosí, was the Spanish Empire's greatest silver mine. Let's see whether the legend can hold your weight.",
+      "unit": "mm",
+      "math": "60,000 metric tons of silver take up 5,720 m³. Spread over 9,249 km by 1 m: 0.6 mm.",
+      "assumptions": "In a straight line and with all the silver mined up to 1996, which is an estimate. Thousands of people died working there.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Potosí",
+          "fact": "Cerro Rico yielded up to 60,000 metric tons of silver through 1996."
+        },
+        {
+          "title": "PeriodicTable.com · Technical data for Silver",
+          "fact": "The density of silver is 10.49 g/cm³, or 10,490 kg per cubic meter."
+        }
+      ],
+      "reasoning": {
+        "heading": "More foil than bridge",
+        "steps": [
+          "60,000 metric tons sounds outrageous, but silver is very heavy and takes up little space: two Olympic swimming pools.",
+          "It's more than 9,000 kilometers from Potosí to Madrid: each meter of bridge gets only 6 and a half kilos.",
+          "It would be 0.6 millimeters thick, thinner than a credit card. The legend is true, but you're better off flying."
+        ]
+      },
+      "calc": {
+        "intro": "We convert the silver to volume and spread it out.",
+        "rows": [
+          {
+            "label": "Silver from Potosí",
+            "value": "60,000,000 kg"
+          },
+          {
+            "label": "Weight of 1 m³ of silver",
+            "value": "÷ 10,490 kg"
+          },
+          {
+            "label": "Distance to Madrid",
+            "value": "÷ 9,249,000 m"
+          },
+          {
+            "label": "Millimeters per meter",
+            "value": "× 1,000"
+          }
+        ],
+        "result": "Millimeters thick"
+      }
+    },
+    "jornada-2027-02-15-2": {
+      "revision": 1,
+      "tag": "If you were a butterfly",
+      "title": "If a 1.70 m person traveled as far, for their size, as a monarch butterfly flying to Mexico, how many times would they go around the Earth?",
+      "detail": "It weighs half a gram and flies 4,830 km from Canada to spend the winter in the forests of Michoacán. It has never been there before, and it doesn't get lost.",
+      "unit": "laps",
+      "math": "The trip is 48.3 million times its 10 cm wingspan. × 1.70 m = 82,110 km: 2 laps.",
+      "assumptions": "We use the longest trip and the wingspan of a large monarch.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Monarch butterfly migration",
+          "fact": "The eastern population travels up to 4,830 km to reach Mexico."
+        },
+        {
+          "title": "Wikipedia · Monarch butterfly",
+          "fact": "It has a wingspan of between 8.9 and 10.2 cm."
+        },
+        {
+          "title": "Wikipedia · Earth",
+          "fact": "The Earth's circumference at the equator is about 40,075 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "Half a gram of pure willpower",
+        "steps": [
+          "From wingtip to wingtip it measures about 10 centimeters. In each kilometer you could fit 10,000 butterflies.",
+          "Its trip is more than 48 million times its own size.",
+          "For a person that would be 82,000 km, two laps of the planet. No map, no suitcase and no complaints about the seat."
+        ]
+      },
+      "calc": {
+        "intro": "We see how many times it covers its own size and apply that to yours.",
+        "rows": [
+          {
+            "label": "The monarch's trip",
+            "value": "4,830,000 m"
+          },
+          {
+            "label": "Wingspan",
+            "value": "÷ 0.1 m"
+          },
+          {
+            "label": "Height of a person",
+            "value": "× 1.7 m"
+          },
+          {
+            "label": "Meters per km",
+            "value": "÷ 1,000"
+          },
+          {
+            "label": "One lap of the Earth",
+            "value": "÷ 40,075 km"
+          }
+        ],
+        "result": "Laps of the Earth"
+      },
+      "image": {
+        "alt": "A monarch butterfly perched on the tip of a branch, with blue sky behind it"
+      }
+    },
+    "jornada-2027-02-15-3-v2": {
+      "revision": 1,
+      "tag": "Diving with no way out",
+      "title": "Diving nonstop at 2 km/h, how many days would it take to cover all the flooded tunnels of Sac Actun, in Mexico?",
+      "detail": "It lies under the jungle near Tulum, links more than 200 cenotes (natural sinkholes) and is one of the longest underwater caves in the world. Bring a flashlight. And a spare.",
+      "unit": "days",
+      "math": "379.57 km at 2 km/h is 190 hours: 7.9 days.",
+      "assumptions": "We count only what's been explored according to the registry's latest measurement, from December 2024, and a bit more is discovered every year. No air tank lasts that long.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Quintana Roo Speleological Survey · Long Underwater Caves",
+          "fact": "Sac Actun is 379,569 meters long, according to the December 2024 figure. It's second on the list of Quintana Roo's underwater caves."
+        }
+      ],
+      "reasoning": {
+        "heading": "A maze beneath the jungle",
+        "steps": [
+          "Cenotes are holes in the ground of the Yucatán. Down below, many of them are connected.",
+          "At 2 km/h, which is brisk for swimming, you'd do 48 kilometers in a full day.",
+          "It would take you 7.9 days. The bones of giant sloths have turned up inside, and not one of them had a flashlight."
+        ]
+      },
+      "calc": {
+        "intro": "We go from kilometers to hours and from hours to days.",
+        "rows": [
+          {
+            "label": "Flooded tunnels",
+            "value": "379.569 km"
+          },
+          {
+            "label": "Diving pace",
+            "value": "÷ 2 km/h"
+          },
+          {
+            "label": "Hours in a day",
+            "value": "÷ 24"
+          }
+        ],
+        "result": "Days of diving"
+      }
+    }
+  }
+}

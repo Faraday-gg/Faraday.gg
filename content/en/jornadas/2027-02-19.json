@@ -1,0 +1,151 @@
+{
+  "id": "2027-02-19",
+  "theme": "Diets, empires and flowers",
+  "questions": {
+    "jornada-2027-02-19-1": {
+      "revision": 1,
+      "tag": "Lose weight by traveling",
+      "title": "How many grams less does the scale show if a 70 kg person travels from the North Pole to the equator?",
+      "detail": "No diet, no gym and no lying. You just have to cross half a hemisphere with the scale in your suitcase.",
+      "unit": "grams",
+      "math": "Gravity drops from 9.832 to 9.780: 0.53% less. And 0.53% of 70 kg is 370 grams.",
+      "assumptions": "A spring or digital scale calibrated at the pole, at sea level both times. Your mass doesn't change: what changes is how hard the Earth pulls on you.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Gravity of Earth",
+          "fact": "Gravity at sea level ranges from about 9.780 m/s² at the equator to 9.832 at the poles."
+        }
+      ],
+      "reasoning": {
+        "heading": "The Earth has a belly too",
+        "steps": [
+          "The planet is slightly squashed: at the equator you're 21 kilometers farther from the center.",
+          "And as it spins, the Earth pushes you outward a tiny bit, like a merry-go-round.",
+          "The scale shows 370 grams less: the weight of a can of soda. Which happens to be what you'll order when you get there."
+        ]
+      },
+      "calc": {
+        "intro": "We see how much gravity drops and apply it to 70 kg.",
+        "rows": [
+          {
+            "label": "One person",
+            "value": "70 kg"
+          },
+          {
+            "label": "Gravity at the equator",
+            "value": "9.780"
+          },
+          {
+            "label": "Gravity at the pole",
+            "value": "÷ 9.832"
+          },
+          {
+            "label": "Grams per kilo",
+            "value": "× 1,000"
+          }
+        ],
+        "result": "Grams lost"
+      }
+    },
+    "jornada-2027-02-19-2": {
+      "revision": 1,
+      "tag": "That's no moon",
+      "title": "How many Death Stars, melted down, would fit inside our Moon?",
+      "detail": "The first one, from “Star Wars,” was 160 km across. Luke took it for a small moon and Obi-Wan had to correct him.",
+      "unit": "Death Stars",
+      "math": "The Moon is 3,474 km across: 21.7 times wider. In volume, 21.7³ = 10,200 times.",
+      "assumptions": "Full volumes, with no gaps. We don't count the little hole where the torpedo goes in.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Death Star",
+          "fact": "The first Death Star is 160 km in diameter."
+        },
+        {
+          "title": "NASA · Moon Fact Sheet",
+          "fact": "The Moon's mean radius is 1,737.4 km."
+        },
+        {
+          "title": "IMSDb · Star Wars: A New Hope script",
+          "fact": "Luke mentions a small moon and Obi-Wan replies that it's no moon, it's a space station."
+        }
+      ],
+      "reasoning": {
+        "heading": "Small, but with a temper",
+        "steps": [
+          "The Moon is about 22 times wider. It's tempting to answer 22.",
+          "But it's also 22 times taller and 22 times deeper: you have to multiply three times.",
+          "More than 10,200 fit. The Empire could have saved a fortune by buying a used moon."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the diameters and repeat that ratio for height and depth.",
+        "rows": [
+          {
+            "label": "Diameter of the Moon",
+            "value": "3,474 km"
+          },
+          {
+            "label": "Diameter of the Death Star",
+            "value": "÷ 160 km"
+          },
+          {
+            "label": "For height",
+            "value": "× 21.7125"
+          },
+          {
+            "label": "For depth",
+            "value": "× 21.7125"
+          }
+        ],
+        "result": "Death Stars"
+      }
+    },
+    "jornada-2027-02-19-3-v2": {
+      "revision": 1,
+      "tag": "Say it with flowers",
+      "title": "Giving away a different species of orchid every day, how many years would it take to get through all the ones that grow in Colombia?",
+      "detail": "It's the country with the most orchids in the world. One of them, the “flor de mayo” (May flower), is the national flower.",
+      "unit": "years",
+      "math": "4,600 species at one a day: 4,600 ÷ 365 = 12.6 years.",
+      "assumptions": "A 2026 study puts it at more than 4,600 species; the Environment Ministry's latest count, from 2019, was 4,270. Many are protected: look, smell and leave them where they are.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Caldasia, Universidad Nacional de Colombia · DNA barcoding of Cattleya quadricolor",
+          "fact": "Colombia has the greatest wealth of orchids, with more than 4,600 species."
+        },
+        {
+          "title": "Ministerio de Ambiente de Colombia · Plant diversity",
+          "fact": "Colombia is the country with the most orchid species in the world. In 2019 it had 4,270 on record."
+        }
+      ],
+      "reasoning": {
+        "heading": "Over twelve years of sweet gestures",
+        "steps": [
+          "At a florist you'll see three or four kinds of orchid. In Colombia there are thousands.",
+          "At one a day, in ten years you'd have given away 3,650.",
+          "You'd still have another two and a half years to go: 12.6 in all. And some are smaller than a fingernail, so do explain the gift."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the species by the days in a year.",
+        "rows": [
+          {
+            "label": "Orchid species",
+            "value": "4,600"
+          },
+          {
+            "label": "Days in a year",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Years of gifts"
+      },
+      "image": {
+        "alt": "Pink flowers of the orchid Cattleya trianae, Colombia's national flower"
+      }
+    }
+  }
+}

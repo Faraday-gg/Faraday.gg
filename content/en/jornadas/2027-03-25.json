@@ -1,0 +1,132 @@
+{
+  "id": "2027-03-25",
+  "theme": "Bridges, dots and floats",
+  "questions": {
+    "jornada-2027-03-25-1": {
+      "revision": 1,
+      "tag": "Bridge for sale",
+      "title": "In 1968, London sold its bridge to a businessman, who rebuilt it in Arizona. How many dollars did each block of granite work out at?",
+      "detail": "We split the price of the bridge among the 10,276 blocks of its exterior, which were numbered for the trip. These are 1968 dollars and don't include shipping, which cost a good deal more.",
+      "unit": "dollars",
+      "math": "2,460,000 dollars ÷ 10,276 blocks = 239 dollars per block.",
+      "assumptions": "This is the purchase price. Moving it, rebuilding it and the channel that runs underneath cost about 7 million more. It's London Bridge, not the one with the two towers: Lake Havasu's tourist office denies that the buyer mixed them up.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "History · How London Bridge Ended Up In Arizona",
+          "fact": "In April 1968, Robert McCulloch bought the bridge for 2,460,000 dollars."
+        },
+        {
+          "title": "Go Lake Havasu · London Bridge",
+          "fact": "The 10,276 exterior granite blocks were numbered and shipped to Lake Havasu City. Shipping and assembly cost 7 million."
+        }
+      ],
+      "reasoning": {
+        "heading": "A bridge in pieces",
+        "steps": [
+          "If it had cost a million, each block would come to about 100 dollars.",
+          "It cost almost two and a half million, so it's a bit under 250 each.",
+          "That's 239 dollars per stone. The price included a 60,000-dollar tip: a thousand for each year of the buyer's age when it reopened."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the price by the blocks.",
+        "rows": [
+          {
+            "label": "Price of the bridge",
+            "value": "$2,460,000"
+          },
+          {
+            "label": "Granite blocks",
+            "value": "÷ 10,276"
+          }
+        ],
+        "result": "Dollars per block"
+      }
+    },
+    "jornada-2027-03-25-2": {
+      "revision": 1,
+      "tag": "Reading with your fingers",
+      "title": "Braille is written with six dots, and each one can be raised or not. How many different signs can you make?",
+      "detail": "At least one dot has to be raised: the empty cell doesn't count, because it's used as a space. The dots don't change places. You can count on your fingers, which is very fitting.",
+      "unit": "signs",
+      "math": "2 × 2 × 2 × 2 × 2 × 2 = 64 combinations. Minus the empty one: 63.",
+      "assumptions": "This is classic six-dot braille. ONCE, Spain's organization for the blind, counts 64 combinations, including the empty cell. There's also an eight-dot version, with more signs.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "ONCE · Braille",
+          "fact": "The six dots allow 64 combinations, including the one with no dots, which serves as a blank space."
+        },
+        {
+          "title": "ONCE · Braille celebrates 200 years of evolution",
+          "fact": "Louis Braille, born in 1809, proposed the system in 1825."
+        }
+      ],
+      "reasoning": {
+        "heading": "Six dots and a whole world",
+        "steps": [
+          "With one dot there are two options: raised or nothing. With two dots, there are already four.",
+          "Each new dot doubles the count: 8, 16, 32 and 64.",
+          "Without the empty cell, that leaves 63 signs. Louis Braille devised the system around 1825, when he was still a teenager."
+        ]
+      },
+      "calc": {
+        "intro": "Two options per dot, six times, minus the empty cell.",
+        "rows": [
+          {
+            "label": "Combinations of six dots",
+            "value": "64"
+          },
+          {
+            "label": "Empty cell",
+            "value": "− 1"
+          }
+        ],
+        "result": "Different signs"
+      }
+    },
+    "jornada-2027-03-25-3": {
+      "revision": 1,
+      "tag": "Holy Thursday in Seville",
+      "title": "The Exaltación float is one of the heaviest in Seville's Holy Week processions. How many kilos does each bearer carry?",
+      "detail": "The float, or paso, is the platform that carries the religious statues through the streets. Underneath are 54 bearers, the costaleros, who carry it on the backs of their necks and almost blind. We split the weight evenly.",
+      "unit": "kg",
+      "math": "3,600 kg ÷ 54 bearers = 67 kg each.",
+      "assumptions": "The weight is approximate, according to 2026 press reports. In the street the load isn't shared evenly and isn't constant. The number of bearers can vary: a 2023 guide counted 45.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "El Debate · Which are the biggest floats in Seville's Holy Week?",
+          "fact": "The Exaltación float weighs around 3,600 kilos, shared among 54 bearers."
+        },
+        {
+          "title": "Visitar Sevilla · Church of Santa Catalina",
+          "fact": "It gives the same weight and the same 54 bearers. The brotherhood goes out on Holy Thursday."
+        }
+      ],
+      "reasoning": {
+        "heading": "The weight of devotion",
+        "steps": [
+          "If the float weighed 2,700 kilos, it would be 50 each.",
+          "The Exaltación carries an entire scene, two horses included, and is around 3,600.",
+          "That's 67 kilos per person: like carrying someone else on top of you for hours, and in step with the music too."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the weight of the float by the people carrying it.",
+        "rows": [
+          {
+            "label": "Weight of the float",
+            "value": "3,600 kg"
+          },
+          {
+            "label": "Bearers",
+            "value": "÷ 54"
+          }
+        ],
+        "result": "Kilos per bearer"
+      }
+    }
+  }
+}

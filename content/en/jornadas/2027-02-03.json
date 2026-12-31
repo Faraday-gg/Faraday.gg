@@ -1,0 +1,140 @@
+{
+  "id": "2027-02-03",
+  "theme": "Paintings, crowds and pigeons",
+  "questions": {
+    "jornada-2027-02-03-1": {
+      "revision": 1,
+      "tag": "Pocket-sized Dalí",
+      "title": "How many paintings the size of Dalí's melting clocks would fit inside Picasso's “Guernica”?",
+      "detail": "Dalí's painting, “The Persistence of Memory,” is hugely famous and about the size of a sheet of paper. It lets a lot of people down at the museum.",
+      "unit": "paintings",
+      "math": "“Guernica” measures 349.3 × 776.5 cm; Dalí's, 24 × 33 cm. Dividing the areas: 342.",
+      "assumptions": "We compare areas without frames.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Guernica (Picasso)",
+          "fact": "The painting measures 349.3 × 776.5 cm."
+        },
+        {
+          "title": "Wikipedia · The Persistence of Memory",
+          "fact": "Salvador Dalí's oil painting, from 1931, measures 24 × 33 cm."
+        }
+      ],
+      "reasoning": {
+        "heading": "Fame isn't about size",
+        "steps": [
+          "“Guernica” takes up a whole wall: it's almost 8 meters long.",
+          "Dalí's would fit in your backpack. It's less than a tenth of a square meter.",
+          "You could fit 342 sets of melting clocks inside. In our memory, though, both take up the same space."
+        ]
+      },
+      "calc": {
+        "intro": "We divide one area by the other.",
+        "rows": [
+          {
+            "label": "Area of Guernica",
+            "value": "271,231 cm²"
+          },
+          {
+            "label": "Area of the Dalí",
+            "value": "÷ 792 cm²"
+          }
+        ],
+        "result": "Dalí paintings"
+      }
+    },
+    "jornada-2027-02-03-2-v2": {
+      "revision": 1,
+      "tag": "Everyone to Monaco",
+      "title": "If all of humanity lived as tightly packed as people in Monaco, how many km² would it take up?",
+      "detail": "It has more people per square meter than any other country in the world. And you still have to leave room for the yachts.",
+      "unit": "km²",
+      "math": "Monaco has 38,857 residents in 2.08 km²: 18,681 per km². At that rate, 8.3 billion people take up about 444,000 km².",
+      "assumptions": "Residents of Monaco at the end of 2025 and current area, including the district reclaimed from the sea in 2024. World population for 2026, according to the UN projection.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "IMSEE · Monaco Statistics",
+          "fact": "Monaco had 38,857 residents in the 2025 census."
+        },
+        {
+          "title": "Monaco Life · Monaco’s building boom explained",
+          "fact": "Monaco measures 2.08 km² and is the most densely populated country in the world."
+        },
+        {
+          "title": "Worldometer · World Population by Year",
+          "fact": "The world population in 2026 is 8,300,678,396 people."
+        }
+      ],
+      "reasoning": {
+        "heading": "We'd all fit in Spain",
+        "steps": [
+          "More than 18,000 people live in one square kilometer of Monaco.",
+          "At that rate, a billion people would need about 54,000 km². There are eight times more of us.",
+          "444,000 km² would be enough: less than Spain. The rest of the planet would be empty, and rent would be sky-high."
+        ]
+      },
+      "calc": {
+        "intro": "We work out Monaco's density and divide the world population by it.",
+        "rows": [
+          {
+            "label": "World population",
+            "value": "8,300,678,396"
+          },
+          {
+            "label": "Residents of Monaco",
+            "value": "÷ 38,857"
+          },
+          {
+            "label": "Area of Monaco",
+            "value": "× 2.08 km²"
+          }
+        ],
+        "result": "Square kilometers"
+      }
+    },
+    "jornada-2027-02-03-3": {
+      "revision": 1,
+      "tag": "Mail with feathers",
+      "title": "Sending 1 terabyte of photos 100 km away, how many times faster is a carrier pigeon than a 100-megabit connection?",
+      "detail": "The pigeon carries a memory card on its leg and flies at 80 km/h. In South Africa in 2009, one named Winston already beat the internet.",
+      "unit": "times",
+      "math": "Online: 8 million megabits at 100 per second, 80,000 s. The pigeon: 1 hour and a quarter, 4,500 s. 17.8 times.",
+      "assumptions": "We don't count the time it takes to copy the card, or any stops the pigeon makes for crumbs.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · IP over Avian Carriers",
+          "fact": "In 2009 Winston the pigeon carried 4 GB over 60 km before the connection got past 4% of the transfer."
+        },
+        {
+          "title": "Wikipedia · Homing pigeon",
+          "fact": "Homing pigeons fly at an average of about 97 km/h over distances of hundreds of kilometers."
+        }
+      ],
+      "reasoning": {
+        "heading": "Slow, but with a big load",
+        "steps": [
+          "A terabyte is eight million megabits. At 100 per second, that's almost a full day of downloading.",
+          "The pigeon takes the same time with one photo or a million: an hour and a quarter.",
+          "It gets there almost 18 times sooner. Then again, if it runs into a hawk, there's no backup."
+        ]
+      },
+      "calc": {
+        "intro": "We compare the two times in seconds.",
+        "rows": [
+          {
+            "label": "Sending it online",
+            "value": "80,000 s"
+          },
+          {
+            "label": "The pigeon's flight",
+            "value": "÷ 4,500 s"
+          }
+        ],
+        "result": "Times faster"
+      }
+    }
+  }
+}

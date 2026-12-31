@@ -1,0 +1,127 @@
+{
+  "id": "2027-03-23",
+  "theme": "Flight, no night and salt",
+  "questions": {
+    "jornada-2027-03-23-1": {
+      "revision": 1,
+      "tag": "From New York to Paris",
+      "title": "In 1927, Charles Lindbergh crossed the Atlantic alone and nonstop. What was his average speed in km/h?",
+      "detail": "He took off near New York and landed in Paris 33 and a half hours later. No copilot, no stops and nobody to pass him a snack.",
+      "unit": "km/h",
+      "math": "5,810 km ÷ 33.5 hours = 173 km/h.",
+      "assumptions": "Distance and time are the ones given by the Smithsonian, which keeps the plane. It's the average for the whole trip: on any stretch he may have gone faster or slower.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Smithsonian National Air and Space Museum · Ryan NYP Spirit of St. Louis",
+          "fact": "Lindbergh flew 5,810 km between Roosevelt Field (New York) and Paris in 33 hours and 30 minutes."
+        }
+      ],
+      "reasoning": {
+        "heading": "Slow, but nonstop",
+        "steps": [
+          "New York to Paris is almost 6,000 km.",
+          "In exactly 30 hours, that would be 200 km/h. He took a little longer, so he was somewhat slower.",
+          "5,810 divided by 33.5 gives 173 km/h. Today a fast train would overtake him, but none of them crosses the Atlantic."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the distance by the hours of flight.",
+        "rows": [
+          {
+            "label": "New York to Paris",
+            "value": "5,810 km"
+          },
+          {
+            "label": "Flight time",
+            "value": "÷ 33.5 h"
+          }
+        ],
+        "result": "Average speed in km/h"
+      },
+      "image": {
+        "alt": "The Spirit of St. Louis on an airfield in 1927, surrounded by men in hats"
+      }
+    },
+    "jornada-2027-03-23-2": {
+      "revision": 1,
+      "tag": "The longest night",
+      "title": "For a science project, Randy Gardner broke the record for going without sleep in 1964. How many soccer matches in a row could he have watched?",
+      "detail": "He was 17. The matches are 90 minutes each, one after another, with no halftime or extra time. Don't copy him: it's dangerous, and Guinness no longer accepts this record.",
+      "unit": "matches",
+      "math": "264 hours × 60 ÷ 90 minutes = 176 matches.",
+      "assumptions": "We count the 264 hours reported by US public radio; other sources add 25 minutes, not enough for another match. His mark was beaten later.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "NPR · Lessons from sleeplessness: The 60th anniversary of Randy Gardner's world record",
+          "fact": "On January 8, 1964 he had been awake for 11 days straight, 264 hours, a new record. Guinness stopped tracking this mark because of its harmful effects."
+        }
+      ],
+      "reasoning": {
+        "heading": "Eleven days of soccer",
+        "steps": [
+          "A match lasts an hour and a half, so a full day fits 16.",
+          "He held out for 11 days: 11 times 16 is 176 matches.",
+          "He won first prize at the science fair and then slept for 14 hours. That second part you can copy."
+        ]
+      },
+      "calc": {
+        "intro": "We turn the hours into minutes and split them into matches.",
+        "rows": [
+          {
+            "label": "Time awake",
+            "value": "264 h"
+          },
+          {
+            "label": "Minutes per hour",
+            "value": "× 60"
+          },
+          {
+            "label": "Length of a match",
+            "value": "÷ 90 min"
+          }
+        ],
+        "result": "Matches in a row"
+      }
+    },
+    "jornada-2027-03-23-3": {
+      "revision": 1,
+      "tag": "Going down to pray",
+      "title": "The Salt Cathedral of Zipaquirá, in Colombia, is inside a mine. If it were an upside-down building, how many floors underground would it be?",
+      "detail": "It's a church carved out of salt, with its own cross and Stations of the Cross. We count floors of 3 meters. Look carefully for the button in the elevator.",
+      "unit": "floors",
+      "math": "180 meters ÷ 3 meters per floor = 60 floors.",
+      "assumptions": "The depth is the one the cathedral itself advertises, rounded. Other sources say about 200 meters. The 3 meters per floor are our own choice.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Catedral de Sal de Zipaquirá · Official website",
+          "fact": "The cathedral is 180 meters underground."
+        }
+      ],
+      "reasoning": {
+        "heading": "A skyscraper in reverse",
+        "steps": [
+          "A 10-story building is about 30 meters tall.",
+          "The cathedral is 180 meters underground: six of those buildings, one below another.",
+          "That's 60 floors down. Few cathedrals have heaven so far away and yet so close."
+        ]
+      },
+      "calc": {
+        "intro": "We split the depth into floors.",
+        "rows": [
+          {
+            "label": "Depth",
+            "value": "180 m"
+          },
+          {
+            "label": "Height of one floor",
+            "value": "÷ 3 m"
+          }
+        ],
+        "result": "Floors underground"
+      }
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "id": "2027-01-22",
+  "theme": "Skinny countries, ghosts and meatballs",
+  "questions": {
+    "jornada-2027-01-22-1": {
+      "revision": 1,
+      "tag": "Spaghetti country",
+      "title": "How many times longer than it is wide is Chile?",
+      "detail": "It runs from one of the driest deserts in the world to the ice of the far south without putting on weight along the way. Use the average width.",
+      "unit": "times",
+      "math": "Chile is 4,270 km long. Its area, 756,102 km², divided by that length gives an average width of 177 km. 4,270 ÷ 177 = 24.",
+      "assumptions": "The real width ranges from 90 to 445 km. The length is that of the mainland strip; the area also includes Easter Island, which barely changes it. We don't count the territory it claims in Antarctica.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Chile",
+          "fact": "The mainland strip is 4,270 km long and between 90 and 445 km wide, and the country covers 756,102 km²."
+        }
+      ],
+      "reasoning": {
+        "heading": "The width hidden in the area",
+        "steps": [
+          "From north to south, Chile is longer than the trip from Lisbon to Moscow.",
+          "Spread its area over that whole length and you get a ribbon about 177 kilometers wide.",
+          "It's 24 times longer than it is wide. Spaghetti is skinnier, but the views aren't as good."
+        ]
+      },
+      "calc": {
+        "intro": "The average width is the area divided by the length. Dividing by it is the same as multiplying by the length and dividing by the area.",
+        "rows": [
+          {
+            "label": "Length of Chile",
+            "value": "4,270 km"
+          },
+          {
+            "label": "The length again",
+            "value": "× 4,270 km"
+          },
+          {
+            "label": "Area",
+            "value": "÷ 756,102 km²"
+          }
+        ],
+        "result": "Times longer"
+      }
+    },
+    "jornada-2027-01-22-2": {
+      "revision": 1,
+      "tag": "A diet of dots",
+      "title": "How many dots does Pac-Man eat in a perfect game, right up until the game breaks?",
+      "detail": "That's 255 complete mazes. On number 256, half the screen fills with garbled letters because nobody thought anyone would get that far.",
+      "unit": "dots",
+      "math": "Each maze has 244 dots. 244 × 255 = 62,220.",
+      "assumptions": "We count the 240 small dots and the 4 big pellets on each level, without fruit or ghosts.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "The Pac-Man Dossier",
+          "fact": "Each maze has 244 dots: 240 small and 4 large; you have to eat them all to move on to the next level."
+        },
+        {
+          "title": "Wikipedia · Pac-Man",
+          "fact": "A programming bug ruins level 256 and makes it impossible to finish."
+        }
+      ],
+      "reasoning": {
+        "heading": "A six-hour binge",
+        "steps": [
+          "The maze is always the same, so every level has the same 244 dots.",
+          "250 levels times 244 dots is already 61,000.",
+          "The 255 that can be finished come to 62,220. The first person to do it, in 1999, took about six hours."
+        ]
+      },
+      "calc": {
+        "intro": "We multiply the dots in one maze by the levels.",
+        "rows": [
+          {
+            "label": "Dots per maze",
+            "value": "244"
+          },
+          {
+            "label": "Complete levels",
+            "value": "× 255"
+          }
+        ],
+        "result": "Dots eaten"
+      }
+    },
+    "jornada-2027-01-22-3-v2": {
+      "revision": 1,
+      "tag": "Shortcut through the meatballs",
+      "title": "In the ten minutes it takes you to find the exit at IKEA, how many meatballs does the company sell worldwide?",
+      "detail": "Nobody goes just to look. And nobody leaves with only what they came to buy.",
+      "unit": "meatballs",
+      "math": "1.4 billion a year is about 2,664 a minute. In ten minutes: about 26,600.",
+      "assumptions": "This is the figure IKEA published in 2025, and it counts all of its balls, including the chicken, fish and veggie ones. We spread sales evenly over every minute of the year.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "IKEA · 40 years of having a ball",
+          "fact": "IKEA sells 1.4 billion balls a year (“1.4 billion”). The range also includes chicken, veggie and fish ones."
+        }
+      ],
+      "reasoning": {
+        "heading": "Almost 4 million little balls a day",
+        "steps": [
+          "At 1.4 billion a year, that's almost 4 million a day.",
+          "Spread over the 1,440 minutes in a day, it's about 2,700 a minute.",
+          "In ten minutes, about 26,600. And you're still in the curtain section, for the third time."
+        ]
+      },
+      "calc": {
+        "intro": "We go from a year to a minute, and from there to ten.",
+        "rows": [
+          {
+            "label": "Meatballs per year",
+            "value": "1,400,000,000"
+          },
+          {
+            "label": "Minutes in a year",
+            "value": "÷ 525,600"
+          },
+          {
+            "label": "Minutes lost",
+            "value": "× 10"
+          }
+        ],
+        "result": "Meatballs sold"
+      }
+    }
+  }
+}

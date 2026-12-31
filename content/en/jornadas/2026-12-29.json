@@ -1,0 +1,143 @@
+{
+  "id": "2026-12-29",
+  "theme": "Billions, lynxes and a smile",
+  "questions": {
+    "jornada-2026-12-29-1": {
+      "revision": 1,
+      "tag": "Splurging slowly",
+      "title": "If you had spent a million dollars every day from the year 1 until today, how many billion dollars would you have spent?",
+      "detail": "You started spending when Emperor Augustus was in charge and haven't taken a single Sunday off.",
+      "unit": "billion dollars",
+      "math": "2,026 years × 365.2425 days is about 740,000 days. At a million a day: 740 billion dollars.",
+      "assumptions": "We use the Gregorian calendar for the whole period and round to full years.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Gregorian calendar",
+          "fact": "The Gregorian year averages 365.2425 days."
+        }
+      ],
+      "reasoning": {
+        "heading": "A million and a billion are nothing alike",
+        "steps": [
+          "A thousand days of spending a million is a billion: you'd get there in under three years.",
+          "In 2,000 years there are about 730,000 days, and every thousand days adds up to a billion.",
+          "You'd be at 740 billion. Even spending like that since the days of Augustus, you wouldn't reach a trillion, which is a million millions."
+        ]
+      },
+      "calc": {
+        "intro": "We count days and turn them into billions.",
+        "rows": [
+          {
+            "label": "Years since the year 1",
+            "value": "2,026"
+          },
+          {
+            "label": "Days per year",
+            "value": "× 365.2425"
+          },
+          {
+            "label": "Millions in a billion",
+            "value": "÷ 1,000"
+          }
+        ],
+        "result": "Billions"
+      }
+    },
+    "jornada-2026-12-29-2": {
+      "revision": 1,
+      "tag": "The return of the lynx",
+      "title": "In 2002 there were only 94 Iberian lynxes left. How many times larger was the population in 2025?",
+      "detail": "It came close to being the first cat species to go extinct since the saber-toothed cats. This is one of nature's best happy endings.",
+      "unit": "times",
+      "math": "The 2025 census counted 2,663 lynxes in Spain and Portugal. 2,663 ÷ 94 = 28 times more.",
+      "assumptions": "The 2002 figure counts the animals in the two populations left in Andalusia, in southern Spain. The 2025 one includes adults and cubs.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "MITECO · The Iberian lynx population reached 2,663 in 2025",
+          "fact": "The 2025 census recorded 2,663 Iberian lynxes."
+        },
+        {
+          "title": "Wikipedia · Iberian lynx",
+          "fact": "In 2002 only 94 animals survived, in two areas of Andalusia."
+        }
+      ],
+      "reasoning": {
+        "heading": "From a movie theater to a small town",
+        "steps": [
+          "In 2002, all the Iberian lynxes in the world would have fit in a small movie theater.",
+          "Two decades of captive breeding, and of rabbits in the wild, have taken them past two thousand.",
+          "2,663 divided by 94 gives 28 times more. If the human population grew that much, there would be more than 200 billion of us."
+        ]
+      },
+      "calc": {
+        "intro": "We compare the latest census with the one from 2002.",
+        "rows": [
+          {
+            "label": "Lynxes in 2025",
+            "value": "2,663"
+          },
+          {
+            "label": "Lynxes in 2002",
+            "value": "÷ 94"
+          }
+        ],
+        "result": "Times more"
+      },
+      "image": {
+        "alt": "An Iberian lynx with a spotted coat and tufted ears, standing in the grass"
+      }
+    },
+    "jornada-2026-12-29-3-v2": {
+      "revision": 1,
+      "tag": "Say “cheese”",
+      "title": "In the two seconds it takes you to say “cheese” for a photo, how many photos are taken around the world?",
+      "detail": "Count selfies, plates of food, cats and that blurry concert picture you'll never look at again.",
+      "unit": "photos",
+      "math": "1.95 trillion photos a year is about 61,800 per second. In 2 seconds: about 124,000.",
+      "assumptions": "Nobody can count them all: this is the 2026 estimate from the consulting firm Rise Above Research. Photutorial's is 13% higher. A trillion is a million millions. The two seconds are an assumption.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Rise Above Research · 2026 Worldwide Image Capture Forecast: 2025 – 2030",
+          "fact": "It estimates that about 1.95 trillion photos will be taken worldwide in 2026."
+        },
+        {
+          "title": "Photutorial · Photo statistics",
+          "fact": "Its own estimate for 2026 is 2.2 trillion photos, and it notes that Rise Above Research's is more conservative."
+        }
+      ],
+      "reasoning": {
+        "heading": "A planet that won't put the camera down",
+        "steps": [
+          "There are more than 8 billion people, and most of them carry a camera in their pocket.",
+          "At two photos per person every three days, that's about 5.5 billion a day. The experts' estimate is about 5.3 billion.",
+          "That gives almost 62,000 per second and about 124,000 in two. Roughly half of them, with someone's eyes closed."
+        ]
+      },
+      "calc": {
+        "intro": "We go from photos per year to photos in two seconds.",
+        "rows": [
+          {
+            "label": "Photos per year",
+            "value": "1,950,000,000,000"
+          },
+          {
+            "label": "Days in a year",
+            "value": "÷ 365"
+          },
+          {
+            "label": "Seconds in a day",
+            "value": "÷ 86,400"
+          },
+          {
+            "label": "Posing time",
+            "value": "× 2 s"
+          }
+        ],
+        "result": "Photos worldwide"
+      }
+    }
+  }
+}

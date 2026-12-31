@@ -1,0 +1,138 @@
+{
+  "id": "2027-02-16",
+  "theme": "Mars, dust and vertigo",
+  "questions": {
+    "jornada-2027-02-16-1": {
+      "revision": 1,
+      "tag": "At a Martian snail's pace",
+      "title": "How many meters a day, on average, did the Opportunity rover travel on Mars?",
+      "detail": "It was sent for 90 days and lasted more than fourteen years. Few have gone so slowly and been so loved.",
+      "unit": "meters",
+      "math": "It covered 45.16 km in 5,250 days: 8.6 meters a day.",
+      "assumptions": "We count from its landing, in January 2004, to its last message, in June 2018. On many days it didn't move.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Opportunity (rover)",
+          "fact": "It had covered 45.16 km by June 10, 2018, its last contact with NASA."
+        }
+      ],
+      "reasoning": {
+        "heading": "A marathon in eleven years",
+        "steps": [
+          "45 kilometers in fourteen years: it took eleven to complete the distance of a marathon.",
+          "At 10 meters a day, in 5,000 days it would have done 50 kilometers. It falls a little short of that.",
+          "8.6 meters a day: from the couch to the kitchen and back. A dust storm covered its solar panels and it fell asleep."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the distance by the days of the mission.",
+        "rows": [
+          {
+            "label": "Distance covered",
+            "value": "45,160 m"
+          },
+          {
+            "label": "Days active",
+            "value": "÷ 5,250"
+          }
+        ],
+        "result": "Meters per day"
+      },
+      "image": {
+        "alt": "Illustration of the six-wheeled rover on the reddish ground of Mars, with its solar panels open"
+      }
+    },
+    "jornada-2027-02-16-2": {
+      "revision": 1,
+      "tag": "The strongest wind in the gym",
+      "title": "How many 6-ton elephants does the dust the wind carries out of the Sahara every minute weigh?",
+      "detail": "Some of it crosses the Atlantic and ends up fertilizing the Amazon rainforest. Some of it ends up on your freshly washed car.",
+      "unit": "elephants",
+      "math": "182 million metric tons a year is 346 a minute. Divided by 6: 58 elephants.",
+      "assumptions": "This is the average of seven years of satellite measurements, only for the dust that heads west.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "NASA · Saharan dust feeds Amazon's plants",
+          "fact": "On average, the wind picks up 182 million metric tons of dust a year and carries it out over the western edge of the Sahara."
+        },
+        {
+          "title": "Wikipedia · African bush elephant",
+          "fact": "An adult male weighs between 5.2 and 6.9 metric tons."
+        }
+      ],
+      "reasoning": {
+        "heading": "An invisible stampede",
+        "steps": [
+          "182 million metric tons a year is half a million a day.",
+          "A year has 525,600 minutes: that's almost 350 metric tons a minute.",
+          "It's 58 elephants, almost one per second, flying over the Atlantic. Dumbo started a trend."
+        ]
+      },
+      "calc": {
+        "intro": "We spread a year's dust over the minutes.",
+        "rows": [
+          {
+            "label": "Dust per year",
+            "value": "182,000,000 t"
+          },
+          {
+            "label": "Minutes per year",
+            "value": "÷ 525,600"
+          },
+          {
+            "label": "One elephant",
+            "value": "÷ 6 t"
+          }
+        ],
+        "result": "Elephants per minute"
+      }
+    },
+    "jornada-2027-02-16-3": {
+      "revision": 1,
+      "tag": "Hold on to your hat",
+      "title": "From 100 meters up on the Caminito del Rey, a cliffside walkway in Málaga, Spain, how many seconds would a stone take to fall to the river?",
+      "detail": "It's a path hanging from the wall of a gorge. Years ago people called it “the most dangerous walkway in the world.” Now it has a railing, and you get a helmet.",
+      "unit": "seconds",
+      "math": "The fall time is √(2 × height ÷ gravity) = √(200 ÷ 9.8) = 4.5 seconds.",
+      "assumptions": "We ignore the air, which would slow the stone down a little. Don't throw stones: there may be people below.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Caminito del Rey",
+          "fact": "The walkway is one meter wide and stands 100 meters above the river."
+        }
+      ],
+      "reasoning": {
+        "heading": "Four and a half very long seconds",
+        "steps": [
+          "In the first second the stone falls only 5 meters. In the next one, 15 more.",
+          "It falls faster every second: after four, it has already dropped almost 80 meters.",
+          "It lands in 4.5 seconds, at 160 km/h. Just long enough to say, “Why did I look down?”"
+        ]
+      },
+      "calc": {
+        "intro": "The height and gravity give us the fall time.",
+        "rows": [
+          {
+            "label": "Height",
+            "value": "100 m"
+          },
+          {
+            "label": "Twice the height divided by gravity",
+            "value": "200 ÷ 9.8 = 20.4"
+          },
+          {
+            "label": "Square root",
+            "value": "√20.4"
+          }
+        ],
+        "result": "Seconds of falling"
+      },
+      "image": {
+        "alt": "The Caminito del Rey walkway, hanging from the wall of a gorge, with the river in the background"
+      }
+    }
+  }
+}

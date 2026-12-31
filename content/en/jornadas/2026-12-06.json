@@ -1,0 +1,144 @@
+{
+  "id": "2026-12-06",
+  "theme": "Skin, bullet train and guacamole",
+  "questions": {
+    "jornada-2026-12-06-1": {
+      "revision": 1,
+      "tag": "Chocolate skin",
+      "title": "How many 100 g chocolate bars would all the dead skin you shed in your lifetime weigh?",
+      "detail": "Your skin is always renewing itself, leaving tiny flakes everywhere: on your clothes, in your bed, in the living room dust. Add it all up over a lifetime and compare it with 100 g chocolate bars. Best not to think about it while eating chocolate.",
+      "unit": "bars",
+      "math": "A 2011 study estimates that we shed between 0.03 and 0.09 g of skin an hour. BBC Science Focus adds it up over a lifetime: about 35 kg. 35,000 g ÷ 100 g = 350 bars.",
+      "assumptions": "We use the figure of about 35 kg over a lifetime given by BBC Science Focus, based on a 2011 study. At that study's rate, 80 years would give between 21 and 63 kg, so it's an estimate with a wide margin. The 100 g bar is an assumption of the model.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "BBC Science Focus · How much skin does a human shed in their life?",
+          "fact": "According to a 2011 study, we shed between 0.03 and 0.09 g of skin every hour; over a lifetime that adds up to about 35 kg."
+        }
+      ],
+      "reasoning": {
+        "heading": "From flakes to kilos",
+        "steps": [
+          "A flake of skin weighs next to nothing, but they fall nonstop, day and night, for eighty years. At a glance it could be a few kilos or a few dozen.",
+          "If you shed about 0.05 g an hour, that would be about 440 g in a year, and in 80 years, about 35 kg: hundreds of bars, not thousands.",
+          "The estimate reported by BBC Science Focus is about 35 kg over a lifetime: 35,000 g ÷ 100 g gives 350 chocolate bars."
+        ]
+      },
+      "calc": {
+        "intro": "About a gram a day over a whole lifetime ends up adding dozens of kilos.",
+        "rows": [
+          {
+            "label": "Dead skin in a lifetime",
+            "value": "35,000 g"
+          },
+          {
+            "label": "One chocolate bar",
+            "value": "÷ 100 g"
+          }
+        ],
+        "result": "Bars"
+      }
+    },
+    "jornada-2026-12-06-2": {
+      "revision": 2,
+      "tag": "Bullet train vs. sneakers",
+      "title": "How many times faster than a person walking is the AVE, Spain's high-speed train, from Madrid to Barcelona?",
+      "detail": "Compare the average speed of the nonstop AVE, station to station, with that of someone walking at a normal pace, without stopping to eat or sleep. The same 621 km of track for both.",
+      "unit": "times",
+      "math": "The line is 621 km long and the fastest nonstop AVE takes 3 h 2 min, or 182 minutes: 621 ÷ 182 × 60 ≈ 204.7 km/h on average. A person walks at about 5 km/h. 204.7 ÷ 5 ≈ 40.9 times.",
+      "assumptions": "Average speed of the fastest train over the line's 621 km, not its top speed. From the December 2026 timetable (3 h 2 min). Pace of 5 km/h, the usual average for an adult.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Railtrack · Madrid–Barcelona trains, with timetables from Renfe",
+          "fact": "In Renfe's timetables for late December 2026, the fastest nonstop AVE from Madrid to Barcelona takes 3 h 02 min."
+        },
+        {
+          "title": "Seat61 · Trains between Barcelona & Madrid",
+          "fact": "The high-speed line between Barcelona and Madrid is 621 km long."
+        },
+        {
+          "title": "Wikipedia · Preferred walking speed",
+          "fact": "The average walking speed usually quoted is 1.4 m/s, about 5 km/h."
+        }
+      ],
+      "reasoning": {
+        "heading": "First, the train's average",
+        "steps": [
+          "The AVE is very fast, but it speeds up, brakes and takes curves: its average is lower than its top speed. We walk at about 5 km/h, so the answer should be between 30 and 60.",
+          "About 600 km in three hours is about 200 km/h. Divided by 5 km/h, that's 40 times.",
+          "With 621 km of track and 3 h 2 min, the average is 204.7 km/h. Divided by 5 km/h: about 40.9 times. On foot it would take you about 124 hours, more than five days nonstop."
+        ]
+      },
+      "calc": {
+        "intro": "The train's average speed divided by that of a brisk walk.",
+        "rows": [
+          {
+            "label": "Length of the line",
+            "value": "621 km"
+          },
+          {
+            "label": "Fastest trip",
+            "value": "÷ 182 minutes"
+          },
+          {
+            "label": "Minutes in an hour",
+            "value": "× 60"
+          },
+          {
+            "label": "A person's pace",
+            "value": "÷ 5 km/h"
+          }
+        ],
+        "result": "Times faster"
+      }
+    },
+    "jornada-2026-12-06-3": {
+      "revision": 1,
+      "tag": "Olympic guacamole",
+      "title": "If the avocados Mexico sent to the U.S. ahead of the 2026 Super Bowl were guacamole, how many Olympic pools would they fill?",
+      "detail": "In the four weeks before the big game, more than 300 million pounds of Mexican avocados crossed the border. Turn them all into guacamole and pour it into 2,500 m³ Olympic pools. Chips not included.",
+      "unit": "pools",
+      "math": "300 million pounds × 0.4536 kg = about 136 million kg. If each kilo makes one liter of guacamole, that's 136 million liters. An Olympic pool holds 2.5 million liters: 136,077,711 ÷ 2,500,000 ≈ 54.4 pools.",
+      "assumptions": "This is what the U.S. imported in the four weeks before Super Bowl LX (February 8, 2026), not exactly what was eaten that day. We assume a kilo of avocado makes a liter of guacamole: what's lost in pits and peel is made up for by the onion, tomato and lime.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Fruitnet · Guac scores biggest Big Game yet",
+          "fact": "According to Avocados From Mexico, the U.S. imported more than 300 million pounds of Mexican avocados in the four weeks before the 60th Super Bowl (February 2026)."
+        },
+        {
+          "title": "Wikipedia · Olympic-size swimming pool",
+          "fact": "An Olympic pool measuring 50 × 25 m, taking a reference depth of 2 m, holds 2,500 m³ (2.5 million liters)."
+        }
+      ],
+      "reasoning": {
+        "heading": "First turn pounds into liters",
+        "steps": [
+          "An Olympic pool is enormous: 2,500 metric tons of water. It takes an awful lot of avocados to fill one, but we're talking about a whole country watching the game.",
+          "A pound is about 0.45 kg, so 300 million pounds is about 135 million kilos. Divided by 2.5 million liters per pool, you get more than 50.",
+          "With the exact conversion, 136,077,711 kg of avocado, about 136 million liters of guacamole: 54.4 Olympic pools."
+        ]
+      },
+      "calc": {
+        "intro": "We turn the pounds into kilos, and each kilo into a liter of guacamole.",
+        "rows": [
+          {
+            "label": "Avocados imported",
+            "value": "300,000,000 lb"
+          },
+          {
+            "label": "Kilos per pound",
+            "value": "× 0.4536"
+          },
+          {
+            "label": "One Olympic pool",
+            "value": "÷ 2,500,000 L"
+          }
+        ],
+        "result": "Olympic pools"
+      }
+    }
+  }
+}

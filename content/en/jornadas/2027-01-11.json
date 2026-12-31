@@ -1,0 +1,139 @@
+{
+  "id": "2027-01-11",
+  "theme": "Elevators, llamas and waiting lists",
+  "questions": {
+    "jornada-2027-01-11-1": {
+      "revision": 1,
+      "tag": "Up and down",
+      "title": "How many times around the Earth would the Eiffel Tower's elevators travel in a year?",
+      "detail": "The tower is 330 meters tall, but its elevators never stop. And there's still always a line.",
+      "unit": "laps",
+      "math": "The elevators travel about 103,000 km a year. 103,000 ÷ 40,075 = 2.6 laps.",
+      "assumptions": "We add up the distance covered by all the tower's cars in a normal year of visits.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Eiffel Tower · The lifts",
+          "fact": "Together, the elevators travel more than 103,000 km a year, two and a half times around the Earth."
+        },
+        {
+          "title": "Wikipedia · Earth",
+          "fact": "The Earth's circumference at the equator is about 40,075 km."
+        },
+        {
+          "title": "Eiffel Tower · An exceptional year for visitor numbers",
+          "fact": "More than 6.75 million people went up the tower in 2025."
+        }
+      ],
+      "reasoning": {
+        "heading": "Short trips, and lots of them",
+        "steps": [
+          "A full ride is less than 300 meters. Hard to see how that gets you very far.",
+          "But the tower had more than 6.7 million visitors in 2025, with the elevators running from morning to night.",
+          "Add up all the rides and you get 103,000 km: 2.6 times around the world without leaving Paris."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the elevators' kilometers by one lap of the Earth.",
+        "rows": [
+          {
+            "label": "Distance per year",
+            "value": "103,000 km"
+          },
+          {
+            "label": "One lap of the Earth",
+            "value": "÷ 40,075 km"
+          }
+        ],
+        "result": "Laps of the planet"
+      }
+    },
+    "jornada-2027-01-11-2": {
+      "revision": 1,
+      "tag": "Moving day in the Andes",
+      "title": "How many llamas would it take to carry a concert grand piano up into the Andes?",
+      "detail": "Each llama carries a quarter of its own weight. Load it with one gram too many and it sits down, spits, and the concert's over.",
+      "unit": "llamas",
+      "math": "A Steinway D weighs 483 kg. A 150 kg llama carries about 37.5 kg. 483 ÷ 37.5 = 12.9: you need 13.",
+      "assumptions": "We assume 150 kg llamas that carry a quarter of their weight, and a piano that can be split into pieces. Putting it back together is another problem.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Steinway & Sons · Model D",
+          "fact": "The Model D concert piano weighs 483 kg."
+        },
+        {
+          "title": "Wikipedia · Llama",
+          "fact": "A llama can carry between 25 and 30% of its weight, which ranges from 130 to 272 kg."
+        }
+      ],
+      "reasoning": {
+        "heading": "The four-legged orchestra",
+        "steps": [
+          "A concert piano weighs almost half a ton, about as much as a cow.",
+          "An adult llama carries between 35 and 40 kilos: the weight of an eleven-year-old child.",
+          "You'd need 12.9: thirteen llamas in a good mood. The Incas moved half an empire this way, though without the Chopin."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the weight of the piano by what one llama carries.",
+        "rows": [
+          {
+            "label": "Concert grand piano",
+            "value": "483 kg"
+          },
+          {
+            "label": "Weight of a llama",
+            "value": "÷ 150 kg"
+          },
+          {
+            "label": "Share it can carry",
+            "value": "÷ 0.25"
+          }
+        ],
+        "result": "Llamas"
+      },
+      "image": {
+        "alt": "A brown llama and her young walk beside a reddish lagoon on the high plateau of Bolivia"
+      }
+    },
+    "jornada-2027-01-11-3": {
+      "revision": 1,
+      "tag": "Table for two, if you're lucky",
+      "title": "At elBulli, Ferran Adrià's restaurant in Spain, how many requests came in for every person who actually got to eat there?",
+      "detail": "It sat in a cove on the Costa Brava, opened only half the year and was named the best restaurant in the world five times. Bookings for the whole year were handed out in a single day.",
+      "unit": "requests",
+      "math": "More than 2 million requests for 8,000 diners a season: 2,000,000 ÷ 8,000 = 250.",
+      "assumptions": "Figures from the final years of the restaurant, which closed in 2011.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · elBulli",
+          "fact": "It served only about 8,000 diners a season and received more than two million requests."
+        }
+      ],
+      "reasoning": {
+        "heading": "Harder than getting into a top university",
+        "steps": [
+          "The restaurant served about 50 people a night, and only for half the year.",
+          "With 8,000 seats and millions of hopefuls, the usual answer was a very polite “no.”",
+          "250 requests per seat: the world's best universities admit one in every 25. Getting into elBulli was ten times harder."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the requests by the seats.",
+        "rows": [
+          {
+            "label": "Requests per season",
+            "value": "2,000,000"
+          },
+          {
+            "label": "Diners per season",
+            "value": "÷ 8,000"
+          }
+        ],
+        "result": "Requests per seat"
+      }
+    }
+  }
+}

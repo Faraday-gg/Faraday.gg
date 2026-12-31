@@ -1,0 +1,136 @@
+{
+  "id": "2026-12-28",
+  "theme": "Grapes, cities and lies",
+  "questions": {
+    "jornada-2026-12-28-1": {
+      "revision": 1,
+      "tag": "Twelve a head",
+      "title": "How many grapes are eaten across Spain on the night of December 31?",
+      "detail": "Spaniards welcome the new year with one grape per chime at midnight, twelve per person, the whole country with its mouth full at once. Count every resident, babies and brothers-in-law included.",
+      "unit": "grapes",
+      "math": "Spain had 49,935,642 residents as of October 1, 2026. At twelve grapes each: 49,935,642 × 12 = 599,227,704 grapes.",
+      "assumptions": "We count twelve grapes for every resident, even though babies don't have them and not everyone finishes theirs. The population is the provisional figure from INE, Spain's statistics office, as of October 1, 2026.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "INE · Continuous Population Statistics (3rd quarter of 2026)",
+          "fact": "Resident population of Spain as of October 1, 2026: 49,935,642 people (provisional figure)."
+        }
+      ],
+      "reasoning": {
+        "heading": "From one plate to a whole country",
+        "steps": [
+          "The tradition does half the math for you: one grape for each of the twelve chimes of midnight. All that's missing is how many people live in Spain.",
+          "If it were about 50 million people, at twelve grapes each you'd get 600 million.",
+          "With the 49,935,642 residents INE counted in October 2026, it's 599 million grapes. If one in four people gave up at the eighth, it would be about 549 million."
+        ]
+      },
+      "calc": {
+        "intro": "Twelve grapes for every person living in Spain.",
+        "rows": [
+          {
+            "label": "Residents of Spain",
+            "value": "49,935,642"
+          },
+          {
+            "label": "Grapes per person",
+            "value": "× 12"
+          }
+        ],
+        "result": "Grapes"
+      }
+    },
+    "jornada-2026-12-28-2": {
+      "revision": 1,
+      "tag": "Europe's grandma",
+      "title": "How many times older than New York is the city of Cádiz, in southern Spain?",
+      "detail": "The Phoenicians founded it, and it's considered the oldest city in Western Europe that people still live in. It doesn't look its age.",
+      "unit": "times",
+      "math": "Cádiz is about 3,125 years old; New York, 402. 3,125 ÷ 402 = 7.8 times.",
+      "assumptions": "The date for Cádiz, around 1100 BC, is the traditional one; the oldest remains found are about three centuries younger. We subtract one because there was no year zero.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Cádiz",
+          "fact": "It was founded around 1100 BC."
+        },
+        {
+          "title": "Wikipedia · New York City",
+          "fact": "Dutch colonists settled there in 1624."
+        },
+        {
+          "title": "Universidad de Murcia · Gadir-Gades-Cádiz",
+          "fact": "Tradition puts its founding around 1100 BC; the oldest materials found are from the late ninth century BC."
+        }
+      ],
+      "reasoning": {
+        "heading": "Three thousand years with a sea view",
+        "steps": [
+          "When the Phoenicians founded Cádiz, pharaohs still ruled Egypt and Rome didn't exist.",
+          "New York has just passed 400. Three thousand divided by four hundred is more than seven.",
+          "It comes out to 7.8 times. If New York were a 10-year-old girl, Cádiz would be her 78-year-old grandma."
+        ]
+      },
+      "calc": {
+        "intro": "We work out both ages and divide.",
+        "rows": [
+          {
+            "label": "Age of Cádiz",
+            "value": "3,125 years"
+          },
+          {
+            "label": "Age of New York",
+            "value": "÷ 402 years"
+          }
+        ],
+        "result": "Times older"
+      }
+    },
+    "jornada-2026-12-28-3": {
+      "revision": 1,
+      "tag": "The longest lie",
+      "title": "Pinocchio's nose is 5 cm long and doubles with every lie. How many kilometers long would it be after 30 lies?",
+      "detail": "Today is Holy Innocents' Day, the Spanish-speaking world's April Fools': a good time to fib a little. But thirty times may be too many.",
+      "unit": "km",
+      "math": "5 cm doubled 30 times is 5 × 1,073,741,824 cm: about 53,687 km.",
+      "assumptions": "The starting 5 cm and the doubling are rules made up for this question. In Collodi's tale the nose grows by two finger-widths with the first lie and keeps getting longer with the next ones, but it never says it doubles.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikisource · Le avventure di Pinocchio, chapter 17",
+          "fact": "With the first lie, Pinocchio's nose suddenly grows by two finger-widths; with the second, it keeps growing."
+        },
+        {
+          "title": "Wikipedia · Earth",
+          "fact": "The Earth's circumference at the equator is about 40,075 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "The danger of doubling",
+        "steps": [
+          "With 10 lies the nose is multiplied by 1,024: it's already 51 meters long. That seems like a lot, but it's only just getting started.",
+          "With 20 lies it passes 52 km. Every ten lies, a thousand times more.",
+          "With 30 it reaches 53,687 km: it would go around the Earth and poke him in the back of the neck."
+        ]
+      },
+      "calc": {
+        "intro": "We double it thirty times and turn it into kilometers.",
+        "rows": [
+          {
+            "label": "Starting nose",
+            "value": "5 cm"
+          },
+          {
+            "label": "Thirty doublings",
+            "value": "× 1,073,741,824"
+          },
+          {
+            "label": "Centimeters per kilometer",
+            "value": "÷ 100,000"
+          }
+        ],
+        "result": "Kilometers of nose"
+      }
+    }
+  }
+}

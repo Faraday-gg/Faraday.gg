@@ -1,0 +1,128 @@
+{
+  "id": "2026-12-15",
+  "theme": "Lights, octopuses and an iceberg",
+  "questions": {
+    "jornada-2026-12-15-1": {
+      "revision": 2,
+      "tag": "City of lights",
+      "title": "How many Christmas lights are there for each resident of Vigo, in northwestern Spain?",
+      "detail": "Every year Vigo claims to have the brightest Christmas on the planet. Share all its LED lights among its residents, babies included.",
+      "unit": "lights",
+      "math": "About 12 million LED lights divided among 295,729 residents gives about 41 lights per person.",
+      "assumptions": "The 12 million is the figure the city announced for the 2026-2027 season; the population is the official one from INE, Spain's statistics office, as of January 1, 2026. We only share out the street lights, not the ones in people's homes.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "ESdiario · Vigo starts setting up its Christmas",
+          "fact": "Vigo's 2026 Christmas has about 12 million LED lights."
+        },
+        {
+          "title": "INE · Pontevedra: population by municipality and sex",
+          "fact": "Vigo had 295,729 inhabitants as of January 1, 2026."
+        }
+      ],
+      "reasoning": {
+        "heading": "From the whole city to your window",
+        "steps": [
+          "Vigo is a medium-sized city: it has under 300,000 residents, but it puts up lights like a world capital.",
+          "If it were 10 million lights and 300,000 residents, it would be about 33 per person.",
+          "With 12 million lights and 295,729 inhabitants you get almost 41: enough for every resident to decorate their own little tree."
+        ]
+      },
+      "calc": {
+        "intro": "We share the city's lights among its residents.",
+        "rows": [
+          {
+            "label": "LED lights",
+            "value": "12,000,000"
+          },
+          {
+            "label": "Residents of Vigo",
+            "value": "÷ 295,729"
+          }
+        ],
+        "result": "Lights per resident"
+      }
+    },
+    "jornada-2026-12-15-2": {
+      "revision": 1,
+      "tag": "A match with tentacles",
+      "title": "If two teams of octopuses played a soccer match, with an octopus as referee, how many hearts would be beating on the field?",
+      "detail": "Eleven octopuses per team and one with a whistle. The goalkeepers, by the way, would have an edge.",
+      "unit": "hearts",
+      "math": "That's 22 players and one referee: 23 octopuses. Each octopus has 3 hearts: 23 × 3 = 69.",
+      "assumptions": "We don't count substitutes or assistant referees. The model assumes octopuses can last 90 minutes out of water, which is quite an assumption.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Natural History Museum · Octopuses keep surprising us",
+          "fact": "Octopuses have three hearts: one pumps blood around the body and two send it to the gills."
+        }
+      ],
+      "reasoning": {
+        "heading": "First the players, then the hearts",
+        "steps": [
+          "A match has 22 players on the field and one referee: 23 octopuses in all.",
+          "The trick is in the anatomy: an octopus doesn't have one heart but three, one for the body and two for the gills.",
+          "23 octopuses times 3 hearts is 69. With human players it would be 23, exactly a third."
+        ]
+      },
+      "calc": {
+        "intro": "We count octopuses and multiply by their hearts.",
+        "rows": [
+          {
+            "label": "Players and referee",
+            "value": "23 octopuses"
+          },
+          {
+            "label": "Hearts per octopus",
+            "value": "× 3"
+          }
+        ],
+        "result": "Hearts"
+      }
+    },
+    "jornada-2026-12-15-3": {
+      "revision": 1,
+      "tag": "Slower than the iceberg",
+      "title": "How many minutes longer is the movie “Titanic” than the actual sinking of the ship?",
+      "detail": "From hitting the iceberg to the moment the ship vanished under the water, compared with James Cameron's movie, credits included.",
+      "unit": "minutes",
+      "math": "The movie runs 195 minutes. The Titanic hit the iceberg at 11:40 PM and sank at 2:20 AM: 160 minutes. 195 − 160 = 35.",
+      "assumptions": "Ship's time on April 14 and 15, 1912. The running time includes the closing credits.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Titanic (1997 film)",
+          "fact": "The movie runs 195 minutes."
+        },
+        {
+          "title": "Wikipedia · Titanic",
+          "fact": "The ship sank at 2:20 AM on April 15, 1912, after hitting the iceberg at 11:40 PM the day before."
+        }
+      ],
+      "reasoning": {
+        "heading": "Two clocks for one ship",
+        "steps": [
+          "The movie is famously long: it runs over three hours. The sinking was slow too, as shipwrecks go.",
+          "Between the collision, shortly before midnight, and the end, after two, there are about two and a half hours: the difference has to be less than an hour.",
+          "160 minutes of sinking against 195 of movie: with the 35 left over, you could fit in another episode of a show."
+        ]
+      },
+      "calc": {
+        "intro": "We subtract the length of the sinking from the length of the movie.",
+        "rows": [
+          {
+            "label": "Length of the movie",
+            "value": "195 min"
+          },
+          {
+            "label": "From 11:40 PM to 2:20 AM",
+            "value": "− 160 min"
+          }
+        ],
+        "result": "Extra minutes"
+      }
+    }
+  }
+}

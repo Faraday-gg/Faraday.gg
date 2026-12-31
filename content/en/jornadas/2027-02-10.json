@@ -1,0 +1,132 @@
+{
+  "id": "2027-02-10",
+  "theme": "A thrashing, a funeral and banknotes",
+  "questions": {
+    "jornada-2027-02-10-1": {
+      "revision": 1,
+      "tag": "The biggest thrashing in history",
+      "title": "In the soccer match that ended 149 to 0, how many seconds went by, on average, between goals?",
+      "detail": "It happened in Madagascar in 2002. One team scored every goal against itself to protest the refereeing in an earlier match.",
+      "unit": "seconds",
+      "math": "90 minutes is 5,400 seconds. Divided by 149 goals: 36 seconds.",
+      "assumptions": "We don't count stoppage time. The opponents didn't even have to touch the ball.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · AS Adema 149-0 SO l'Emyrne",
+          "fact": "SO l'Emyrne's players scored 149 own goals, one every 36 seconds, in protest at the refereeing in an earlier match."
+        }
+      ],
+      "reasoning": {
+        "heading": "Goalkeeper, don't move",
+        "steps": [
+          "A hundred goals in 90 minutes would already be one every 54 seconds.",
+          "With 149, there was barely time to kick off and run back.",
+          "One every 36 seconds. The crowd asked for its money back, though it certainly saw goals."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the length of the match by the goals.",
+        "rows": [
+          {
+            "label": "Seconds in a match",
+            "value": "5,400 s"
+          },
+          {
+            "label": "Goals",
+            "value": "÷ 149"
+          }
+        ],
+        "result": "Seconds per goal"
+      }
+    },
+    "jornada-2027-02-10-2": {
+      "revision": 1,
+      "tag": "Sardine Wednesday",
+      "title": "If the 5-meter sardine burned at the Las Palmas Carnival, in the Canary Islands, were made of flesh and bone, how many kilos would it weigh?",
+      "detail": "Today is Ash Wednesday: many Carnivals in Spain end with a very tearful funeral, for a giant sardine. A real one is 20 cm long and weighs 70 g.",
+      "unit": "kg",
+      "math": "It's 25 times longer, wider and taller: 25³ = 15,625 times heavier. × 70 g = 1,094 kg.",
+      "assumptions": "We assume the same shape, scaled up. The weight of a 20 cm sardine is approximate.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "RTVC · Gran Canaria buries its sardine",
+          "fact": "The 2026 sardine was 5 meters long and made of wood and cork."
+        },
+        {
+          "title": "Wikipedia · European pilchard",
+          "fact": "The European sardine is between 15 and 25 cm long."
+        }
+      ],
+      "reasoning": {
+        "heading": "The catch of growing in three directions",
+        "steps": [
+          "The first temptation is to multiply 70 grams by 25: not even two kilos. But it's also 25 times wider and taller.",
+          "You have to multiply by 25 three times, and that's 15,625 sardines.",
+          "It would weigh 1,094 kilos, like a small car. That would feed the whole Carnival, mourning widows included."
+        ]
+      },
+      "calc": {
+        "intro": "We multiply the size in all three directions.",
+        "rows": [
+          {
+            "label": "Times longer",
+            "value": "5 ÷ 0.2 = 25"
+          },
+          {
+            "label": "Times heavier",
+            "value": "25³ = 15,625"
+          },
+          {
+            "label": "One 20 cm sardine",
+            "value": "× 0.07 kg"
+          }
+        ],
+        "result": "Kilos of sardine"
+      }
+    },
+    "jornada-2027-02-10-3": {
+      "revision": 1,
+      "tag": "Penniless trillionaires",
+      "title": "Zimbabwe once had 100-trillion-dollar bills. At the final 2015 exchange rate, how many did you need for a coffee costing 4 US dollars?",
+      "detail": "A 1 followed by fourteen zeros. Prices rose so fast that it was wise to pay for lunch before eating it.",
+      "unit": "bills",
+      "math": "250 trillion Zimbabwean dollars were exchanged for 1 US dollar. 4 dollars is 1,000 trillion: 10 bills.",
+      "assumptions": "A trillion is a million million. Today collectors pay quite a bit more for each bill.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Banknote News · Zimbabwe dollar to be demonetized",
+          "fact": "The 100 trillion bill was worth 0.40 US dollars in 2015; the exchange rate was 250 trillion to 1."
+        }
+      ],
+      "reasoning": {
+        "heading": "Money worth nothing",
+        "steps": [
+          "With 100 trillion in your hand you could buy… 40 cents' worth of anything.",
+          "One US dollar was 250 trillion: two and a half bills.",
+          "For the 4-dollar coffee, 10 bills. Tip another trillion and you'd still look cheap."
+        ]
+      },
+      "calc": {
+        "intro": "We work out the coffee in trillions and divide.",
+        "rows": [
+          {
+            "label": "Price of the coffee",
+            "value": "$4"
+          },
+          {
+            "label": "Trillions per dollar",
+            "value": "× 250"
+          },
+          {
+            "label": "Value of one bill",
+            "value": "÷ 100 trillion"
+          }
+        ],
+        "result": "Bills"
+      }
+    }
+  }
+}

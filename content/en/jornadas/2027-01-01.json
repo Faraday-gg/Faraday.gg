@@ -1,0 +1,128 @@
+{
+  "id": "2027-01-01",
+  "theme": "Resolutions, bars and trips around the world",
+  "questions": {
+    "jornada-2027-01-01-1-v2": {
+      "revision": 1,
+      "tag": "Endless bar crawl",
+      "title": "Visiting a different bar every day, how many years would it take you to get to every bar in Spain?",
+      "detail": "New year, new resolution. In Spain, even villages with no shops left still have a bar.",
+      "unit": "years",
+      "math": "Spain has 162,023 bars and other drinking spots. At one a day: 162,023 ÷ 365 = 444 years.",
+      "assumptions": "Figure from INE, Spain's statistics office, as of January 1, 2026. It includes bars, cafés and other places that serve drinks. We assume none open or close in the meantime.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "INE · Premises by region, main activity and number of employees",
+          "fact": "As of January 1, 2026, Spain had 162,023 beverage-serving premises (group 563)."
+        },
+        {
+          "title": "INE · Continuous Population Statistics",
+          "fact": "Spain had 49,935,642 inhabitants as of October 1, 2026."
+        }
+      ],
+      "reasoning": {
+        "heading": "One coffee, then on to the next",
+        "steps": [
+          "There's roughly one bar for every 300 people: a town of a thousand gets a little over three.",
+          "At one a day, you'd get through 365 in a year. In ten years, 3,650, and you'd barely have made a dent.",
+          "All 162,023 would take 444 years: if you'd started in 1582, when the Gregorian calendar made its debut, you'd be finishing about now."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the bars by the days in a year.",
+        "rows": [
+          {
+            "label": "Bars in Spain",
+            "value": "162,023"
+          },
+          {
+            "label": "Days in a year",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Years of bar crawling"
+      }
+    },
+    "jornada-2027-01-01-2": {
+      "revision": 1,
+      "tag": "A little every day",
+      "title": "If you got 1% better at something every day in 2027, how many times better would you be on December 31?",
+      "detail": "It's the favorite trick of books about habits: each day you improve on what you'd already improved the day before.",
+      "unit": "times",
+      "math": "1.01 multiplied by itself 365 times gives 37.8.",
+      "assumptions": "It's a math game: in real life nobody improves by exactly 1% every day, least of all on Mondays.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "James Clear · Atomic Habits Summary",
+          "fact": "Getting 1% better every day for a year means ending up about 37 times better."
+        }
+      ],
+      "reasoning": {
+        "heading": "Compound interest for resolutions",
+        "steps": [
+          "If you added a flat 1% every day, you'd end the year about 4.7 times better. But here each improvement builds on the last.",
+          "At that rate you double every 70 days: a year has room for a little over five doublings.",
+          "Two times two, five times over, is 32; with the bit left over, 37.8. And if you get 1% worse every day, you end up at 3%."
+        ]
+      },
+      "calc": {
+        "intro": "We multiply each day's improvement by the next day's.",
+        "rows": [
+          {
+            "label": "One day's improvement",
+            "value": "1.01"
+          },
+          {
+            "label": "Days in 2027",
+            "value": "to the power of 365"
+          }
+        ],
+        "result": "Times better"
+      }
+    },
+    "jornada-2027-01-01-3": {
+      "revision": 1,
+      "tag": "Alonso, the long way around",
+      "title": "With the kilometers Fernando Alonso had raced in Formula 1 by his 400th Grand Prix, how many times would he go around the Earth?",
+      "detail": "The Spanish driver made his debut in 2001. We only count races: no practice, no qualifying.",
+      "unit": "laps",
+      "math": "107,951 km of racing divided by the 40,075 km of the equator: 2.7 laps around the Earth.",
+      "assumptions": "Figures from October 2024, when he reached 400 Grands Prix. If you add testing and practice, the distance tops 360,000 km.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Motorsport · The most curious numbers of Fernando Alonso's career",
+          "fact": "He had covered 107,951 km in races."
+        },
+        {
+          "title": "Wikipedia · Earth",
+          "fact": "The Earth's circumference at the equator is about 40,075 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "Races of 300 kilometers",
+        "steps": [
+          "A Grand Prix is about 300 kilometers long, and Alonso had raced in nearly 400, though he didn't always make it to the finish.",
+          "400 races of 300 km would be 120,000 km. Take away the retirements and it's a little over 100,000.",
+          "Divide by the 40,075 km of the equator and you get 2.7 trips around the world, hardly ever leaving the track."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the kilometers raced by one trip around the Earth.",
+        "rows": [
+          {
+            "label": "Kilometers in races",
+            "value": "107,951 km"
+          },
+          {
+            "label": "Around the Earth",
+            "value": "÷ 40,075 km"
+          }
+        ],
+        "result": "Trips around the planet"
+      }
+    }
+  }
+}

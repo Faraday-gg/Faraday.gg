@@ -1,0 +1,143 @@
+{
+  "id": "2026-12-13",
+  "theme": "A wall, flowers and pyramids",
+  "questions": {
+    "jornada-2026-12-13-1": {
+      "revision": 1,
+      "tag": "Human chain",
+      "title": "How many people holding hands would it take to go all the way around the Berlin Wall?",
+      "detail": "The full perimeter of the border that surrounded West Berlin, with arms outstretched and 1.5 m of space per person. This time nobody shoots: there's only singing.",
+      "unit": "people",
+      "math": "The fortifications around West Berlin were 155 km long, or 155,000 m. At 1.5 m per person: 155,000 ÷ 1.5 ≈ 103,333 people.",
+      "assumptions": "We count the 155 km of border around West Berlin; the stretch dividing the two halves of the city was just 43.1 km (about 28,733 people). The 1.5 m per person with arms outstretched is an assumption of the model.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "German Federal Government · Eine traurige Bilanz (A sad toll)",
+          "fact": "The wall between East and West Berlin was 43.1 km long, and the border fortifications around West Berlin, 155 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "From a divided city to a chain",
+        "steps": [
+          "The wall didn't just cut Berlin in half: it went all the way around the western part, so it was more than a hundred kilometers long.",
+          "If it were about 150 km and each person takes up a meter and a half with open arms, you'd need about 100,000 people.",
+          "With the official 155 km you get 103,333 people: enough to pack a stadium, with people to spare."
+        ]
+      },
+      "calc": {
+        "intro": "We turn the wall into meters and give each person a meter and a half.",
+        "rows": [
+          {
+            "label": "West Berlin border",
+            "value": "155 km"
+          },
+          {
+            "label": "In meters",
+            "value": "× 1,000"
+          },
+          {
+            "label": "Outstretched arms",
+            "value": "÷ 1.5 m"
+          }
+        ],
+        "result": "People"
+      }
+    },
+    "jornada-2026-12-13-2": {
+      "revision": 2,
+      "tag": "Flowers for everyone",
+      "title": "If Mexico's whole harvest of cempasúchil, the Day of the Dead marigold, were shared among its people, how many grams would each one get?",
+      "detail": "The flowers Mexico harvested in 2025 that are measured by the metric ton, not counting potted plants or bunches, split evenly, babies included. For reference, an apple weighs about 150 g.",
+      "unit": "grams",
+      "math": "In 2025 Mexico harvested 14,594 metric tons of cempasúchil: 14.594 billion grams. Among 130.9 million inhabitants, that's about 111 g per person.",
+      "assumptions": "2025 harvest according to Mexico's Agriculture Ministry, as reported in the press. This is the part of the crop measured in metric tons; potted plants and bunches are counted separately. 2025 population according to INEGI, Mexico's statistics office.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Excélsior · Demand for cempasúchil flowers for Day of the Dead altars is covered",
+          "fact": "According to DGSIAP figures, 14,594 metric tons of cempasúchil were harvested in Mexico in 2025."
+        },
+        {
+          "title": "INEGI · 2025 Intercensal Survey",
+          "fact": "In 2025, 130.9 million people lived in Mexico."
+        },
+        {
+          "title": "Por Esto! · Cempasúchil production in Mexico",
+          "fact": "National production is recorded in three different measures: metric tons, plants and bunches."
+        }
+      ],
+      "reasoning": {
+        "heading": "From orange fields to every altar",
+        "steps": [
+          "For the Day of the Dead, altars, cemeteries and markets all over the country fill up with cempasúchil: the harvest is measured in thousands of metric tons.",
+          "If it were about 15,000 metric tons for about 130 million people, you'd get about 115 g a head.",
+          "With 14,594 metric tons and 130.9 million inhabitants, it's 111 g of flowers per person: a bit less than an apple weighs."
+        ]
+      },
+      "calc": {
+        "intro": "We turn the harvest into grams and share it out.",
+        "rows": [
+          {
+            "label": "2025 harvest",
+            "value": "14,594 t"
+          },
+          {
+            "label": "In grams",
+            "value": "× 1,000,000"
+          },
+          {
+            "label": "Inhabitants of Mexico",
+            "value": "÷ 130,900,000"
+          }
+        ],
+        "result": "Grams per person"
+      }
+    },
+    "jornada-2026-12-13-3": {
+      "revision": 1,
+      "tag": "Giraffes in the jungle",
+      "title": "How many stacked giraffes would it take to reach the top of Temple IV at Tikal, in Guatemala?",
+      "detail": "5.5 m male giraffes, one on top of another, from the platform of the tallest Maya temple at Tikal to the tip of its roof comb. The one on top would see the whole jungle… and some very surprised howler monkeys.",
+      "unit": "giraffes",
+      "math": "Temple IV is 64.6 m tall from its platform to the top of the roof comb. A male giraffe is up to 5.5 m tall. 64.6 ÷ 5.5 ≈ 11.7 giraffes.",
+      "assumptions": "We measure from the platform that supports the temple to the roof comb (64.6 m); counting from the plaza floor, the usual figure is about 70 m, and it would take about 12.7 giraffes. Male giraffe of maximum height (5.5 m).",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Tikal Temple IV",
+          "fact": "Temple IV is 64.6 m tall from its platform to the very top of the roof comb."
+        },
+        {
+          "title": "San Diego Zoo · Giraffe",
+          "fact": "Females are up to 4.3 m tall and males up to 5.5 m."
+        }
+      ],
+      "reasoning": {
+        "heading": "From long necks to the roof comb",
+        "steps": [
+          "Tikal's temples rise above the jungle trees, so their tops are very high up: like a building of about 20 floors.",
+          "If the temple is about 60 m tall and a giraffe about 5 m, it would take about 12 giraffes.",
+          "With Temple IV's 64.6 m and 5.5 m male giraffes you get 11.7 giraffes: almost 12, with the last one peeking over the roof comb."
+        ]
+      },
+      "calc": {
+        "intro": "A temple like a 20-story building; a giraffe, like two stories.",
+        "rows": [
+          {
+            "label": "Height of Temple IV",
+            "value": "64.6 m"
+          },
+          {
+            "label": "One male giraffe",
+            "value": "÷ 5.5 m"
+          }
+        ],
+        "result": "Giraffes"
+      },
+      "image": {
+        "alt": "Temple IV at Tikal: the stone roof comb rises above the jungle, over a wide stairway"
+      }
+    }
+  }
+}

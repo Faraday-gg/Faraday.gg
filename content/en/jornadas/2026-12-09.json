@@ -1,0 +1,136 @@
+{
+  "id": "2026-12-09",
+  "theme": "Noodles, olive trees and Kipchoge",
+  "questions": {
+    "jornada-2026-12-09-1": {
+      "revision": 2,
+      "tag": "Noodles for all",
+      "title": "If all the instant noodles eaten in the world in a year were split evenly, how many packs would each person get?",
+      "detail": "Cup ramen, packet ramen, spicy or chicken: count every serving of instant noodles eaten in the world in 2025 and share them out among everyone on the planet, babies included.",
+      "unit": "servings",
+      "math": "In 2025, 123.434 billion servings of instant noodles were eaten, and about 8.232 billion people lived in the world. 123,434 ÷ 8,232 ≈ 15.0 servings per person.",
+      "assumptions": "2025 global demand data from the World Instant Noodles Association (WINA), revised in October 2026; Iran is not included. Estimated world population for 2025. The split is theoretical: in South Korea or Vietnam people eat many more.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "World Instant Noodles Association · Demand Rankings",
+          "fact": "Worldwide consumption of instant noodles was 123.434 billion servings in 2025, according to the table revised on October 7, 2026."
+        },
+        {
+          "title": "Wikipedia · World population",
+          "fact": "The world population in 2025 was about 8.232 billion people."
+        }
+      ],
+      "reasoning": {
+        "heading": "First, the pile of noodles",
+        "steps": [
+          "Instant noodles are eaten everywhere, but above all in Asia. If each person had one a month, that would be about 100 billion a year.",
+          "With more than 120 billion servings and 8 billion people, that's about 15 a head.",
+          "With the 2025 figures: 123.434 billion ÷ 8.232 billion = 15.0 servings per person per year. A little over one a month."
+        ]
+      },
+      "calc": {
+        "intro": "All the year's servings, shared among all of humanity.",
+        "rows": [
+          {
+            "label": "Servings in 2025",
+            "value": "123.434 billion"
+          },
+          {
+            "label": "World population in 2025",
+            "value": "÷ 8.232 billion"
+          }
+        ],
+        "result": "Servings per person"
+      }
+    },
+    "jornada-2026-12-09-2": {
+      "revision": 2,
+      "tag": "An olive tree each",
+      "title": "If we shared out all of Spain's olive trees among its inhabitants, how many would each person get?",
+      "detail": "Spain has the largest olive groves in the world, with the southern province of Jaén a sea of olive trees. Split all the trees evenly among everyone who lives in the country. The harvest is on you.",
+      "unit": "olive trees",
+      "math": "Spain has about 340 million olive trees and 49,935,642 inhabitants. 340,000,000 ÷ 49,935,642 ≈ 6.8 olive trees per person.",
+      "assumptions": "The number of olive trees is a 2024 estimate (there is no official tree census). Resident population as of October 1, 2026, provisional figure from INE, Spain's statistics office.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "El Orden Mundial · The map of olive trees in Spain",
+          "fact": "Spain's olive groves have 340 million olive trees and cover 2.8 million hectares (September 2024)."
+        },
+        {
+          "title": "INE · Continuous Population Statistics",
+          "fact": "Spain had 49,935,642 inhabitants as of October 1, 2026, provisional figure."
+        }
+      ],
+      "reasoning": {
+        "heading": "Hectares and trees",
+        "steps": [
+          "Spain's olive groves cover almost 3 million hectares, more than many provinces combined. At about a hundred trees per hectare, that would be hundreds of millions of olive trees.",
+          "About 300 million olive trees among about 50 million people gives about 6 a head.",
+          "With 340 million olive trees and 49.9 million inhabitants: 6.8 olive trees per person. A family of four would have its own little grove."
+        ]
+      },
+      "calc": {
+        "intro": "All the country's olive trees, shared among its people.",
+        "rows": [
+          {
+            "label": "Olive trees in Spain",
+            "value": "340,000,000"
+          },
+          {
+            "label": "Inhabitants",
+            "value": "÷ 49,935,642"
+          }
+        ],
+        "result": "Olive trees per person"
+      }
+    },
+    "jornada-2026-12-09-3": {
+      "revision": 1,
+      "tag": "Despacito, but fast",
+      "title": "At the pace of Kipchoge's sub-two-hour marathon, how many meters would you cover while “Despacito” plays?",
+      "detail": "In Vienna in 2019, Eliud Kipchoge ran a marathon in under two hours. Put on the original version of “Despacito” and run at his pace from start to finish. The title means “slowly,” so ignore it.",
+      "unit": "meters",
+      "math": "Kipchoge ran 42,195 m in 1 h 59 min 40.2 s = 7,180.2 s: 5.88 m/s. “Despacito” lasts 3 min 47 s = 227 s. 42,195 ÷ 7,180.2 × 227 ≈ 1,334 m.",
+      "assumptions": "Average pace over the whole race. Length of the original version of the song (3:47). The time isn't an official record because he ran with rotating pacemakers.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "INEOS · History made",
+          "fact": "Eliud Kipchoge ran the 42.195 km in 1:59:40.2 on October 12, 2019, in Vienna."
+        },
+        {
+          "title": "Wikipedia · Despacito",
+          "fact": "The original version of “Despacito” lasts three minutes and forty-seven seconds."
+        }
+      ],
+      "reasoning": {
+        "heading": "First, his speed",
+        "steps": [
+          "A two-hour marathon means running at more than 20 km/h for two hours straight, faster than many people ride a bike. A song lasts less than 4 minutes.",
+          "42 km in 120 minutes is about 350 m a minute. In almost 4 minutes of song, about 1,300 m.",
+          "At 5.88 m/s for 227 s: 1,334 m. More than three laps of a running track before the final chorus is over."
+        ]
+      },
+      "calc": {
+        "intro": "His average speed multiplied by the length of the song.",
+        "rows": [
+          {
+            "label": "Marathon distance",
+            "value": "42,195 m"
+          },
+          {
+            "label": "His time",
+            "value": "÷ 7,180.2 s"
+          },
+          {
+            "label": "Length of “Despacito”",
+            "value": "× 227 s"
+          }
+        ],
+        "result": "Meters"
+      }
+    }
+  }
+}

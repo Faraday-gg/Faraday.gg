@@ -1,0 +1,140 @@
+{
+  "id": "2026-12-17",
+  "theme": "Miscounted wars and edible houses",
+  "questions": {
+    "jornada-2026-12-17-1": {
+      "revision": 1,
+      "tag": "Medieval math",
+      "title": "How many years did the Hundred Years' War actually last?",
+      "detail": "France and England fought it out during the late Middle Ages. Whoever named it wasn't great at math.",
+      "unit": "years",
+      "math": "The war began in 1337 and ended in 1453: 1453 − 1337 = 116 years.",
+      "assumptions": "We use the dates historians usually give. There were long truces, so the fighting wasn't nonstop.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Hundred Years' War",
+          "fact": "The war is dated from 1337 to 1453 and is usually considered to have lasted 116 years."
+        },
+        {
+          "title": "HISTORY · How long was the Hundred Years’ War?",
+          "fact": "The conflict wasn't labeled the Hundred Years' War until 1823. From 1337 to 1453, it lasted 116 years."
+        }
+      ],
+      "reasoning": {
+        "heading": "A rounded name",
+        "steps": [
+          "Historians came up with the name in the nineteenth century, and a hundred is just a round number.",
+          "The clue is that “hundred” is approximate: it has to be a bit more, but not double.",
+          "From 1337 to 1453 is 116 years: the grandchildren of those who started it didn't live to see the end."
+        ]
+      },
+      "calc": {
+        "intro": "We subtract the starting year from the final year.",
+        "rows": [
+          {
+            "label": "End of the war",
+            "value": "1453"
+          },
+          {
+            "label": "Start of the war",
+            "value": "− 1337"
+          }
+        ],
+        "result": "Years of war"
+      }
+    },
+    "jornada-2026-12-17-2": {
+      "revision": 1,
+      "tag": "Gingerbread mortgage",
+      "title": "Eating nothing but pieces of the gingerbread house that set the world size record in 2013, how many years could one person live on it?",
+      "detail": "It went up in Texas, with cookie walls and the size of a real house. At 2,000 kilocalories a day and without upsetting your dentist.",
+      "unit": "years",
+      "math": "The house had more than 35.8 million kilocalories. At 2,000 a day they last 17,900 days: about 49 years.",
+      "assumptions": "This isn't nutrition advice. We use 2,000 kcal a day as a reference and assume the gingerbread never goes stale. In December 2025 the size record passed to another house, in Los Angeles.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Guinness World Records · Largest gingerbread house for charity",
+          "fact": "The house in Bryan, Texas, broke the record in 2013 and came to 35,823,400 calories, counting dough and candy."
+        },
+        {
+          "title": "Wikipedia · Gingerbread house",
+          "fact": "The Texas house contained 1,327 kg of brown sugar."
+        },
+        {
+          "title": "Guinness World Records · Largest gingerbread house",
+          "fact": "The current record is a 1,269.67 m³ house built in Los Angeles on December 18, 2025."
+        }
+      ],
+      "reasoning": {
+        "heading": "A whole house in the pantry",
+        "steps": [
+          "The house was as big as a real home and contained more than a metric ton of brown sugar.",
+          "A person eats close to 730,000 kcal a year. With 35 million there would be enough for almost 50 years.",
+          "The math gives 49 years. A family of four would finish it in about 12 years, roof included."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the calories in the house by those you eat each day.",
+        "rows": [
+          {
+            "label": "Calories in the house",
+            "value": "35,800,000 kcal"
+          },
+          {
+            "label": "Daily intake",
+            "value": "÷ 2,000 kcal"
+          },
+          {
+            "label": "Days in a year",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Years of gingerbread"
+      }
+    },
+    "jornada-2026-12-17-3": {
+      "revision": 1,
+      "tag": "Kitchen sprinter",
+      "title": "If a 1.70 m person could run like a cockroach, relative to body size, how many km/h would they go?",
+      "detail": "At top speed, the American cockroach covers about 50 times its own body length every second. That's why it always beats your slipper.",
+      "unit": "km/h",
+      "math": "50 body lengths per second × 1.70 m = 85 m/s. Times 3.6, that's 306 km/h.",
+      "assumptions": "It's a comparison of proportions: a human body couldn't run like that. We use a height of 1.70 m.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · American cockroach",
+          "fact": "It has been clocked at 5.4 km/h, about 50 body lengths per second."
+        }
+      ],
+      "reasoning": {
+        "heading": "Changing size without losing the pace",
+        "steps": [
+          "A cockroach runs at just over 5 km/h, like a person walking briskly, but it's only a few centimeters long.",
+          "Usain Bolt covers about 6 body lengths per second. The cockroach, 50: eight times more.",
+          "At 50 body lengths per second, someone 1.70 m tall would go 306 km/h, the speed of a high-speed train."
+        ]
+      },
+      "calc": {
+        "intro": "We go from body lengths per second to kilometers per hour.",
+        "rows": [
+          {
+            "label": "Body lengths per second",
+            "value": "50"
+          },
+          {
+            "label": "Person's height",
+            "value": "× 1.70 m"
+          },
+          {
+            "label": "From m/s to km/h",
+            "value": "× 3.6"
+          }
+        ],
+        "result": "Human speed"
+      }
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "id": "2027-02-28",
+  "theme": "Odd birthdays, emus and Pluto",
+  "questions": {
+    "jornada-2027-02-28-1": {
+      "revision": 1,
+      "tag": "Forever young",
+      "title": "Someone born on February 29, 2004 turns 100 in 2104. How many times will they have been able to celebrate their birthday on the exact date?",
+      "detail": "February 29 only exists in leap years, one in every four. But watch out: there's a sneaky year along the way.",
+      "unit": "times",
+      "math": "Between 2008 and 2104 there would be 25 leap years, but 2100 isn't one: 24 birthdays.",
+      "assumptions": "We don't count the day they were born.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Leap year",
+          "fact": "Years ending in 00 are only leap years if they can be divided by 400: 2100 isn't."
+        }
+      ],
+      "reasoning": {
+        "heading": "The year that fails",
+        "steps": [
+          "In a hundred years you'd expect 25 leap years, one every four.",
+          "But years ending in 00 aren't leap years unless they divide by 400. 2000 was; 2100 won't be.",
+          "That leaves 24. Between 2096 and 2104 they'll go eight years without a birthday: perfect for dodging a hundred candles at once."
+        ]
+      },
+      "calc": {
+        "intro": "We count the leap years and take out the one that fails.",
+        "rows": [
+          {
+            "label": "Years of life",
+            "value": "100"
+          },
+          {
+            "label": "One leap year every four years",
+            "value": "÷ 4"
+          },
+          {
+            "label": "2100 doesn't count",
+            "value": "− 1"
+          }
+        ],
+        "result": "Real birthdays"
+      }
+    },
+    "jornada-2027-02-28-2": {
+      "revision": 1,
+      "tag": "The war the birds won",
+      "title": "In 1932 Australia's army went out to fight the emus. How many bullets did it use for each one it claimed to have shot?",
+      "detail": "Emus, relatives of the ostrich, were eating the wheat. Soldiers were sent in with machine guns. The birds split into little groups and ran for it.",
+      "unit": "bullets",
+      "math": "9,860 bullets ÷ 986 emus = 10 for each one.",
+      "assumptions": "These are the figures in the commander's report, which come out suspiciously round.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Emu War",
+          "fact": "Major Meredith's report claimed 986 emus killed with 9,860 bullets, exactly ten per bird."
+        }
+      ],
+      "reasoning": {
+        "heading": "Emus 1, army 0",
+        "steps": [
+          "There were about 20,000 emus, and as soon as they heard shots they split into small groups.",
+          "The commander counted 986 kills. At five bullets per bird he'd have used half as many.",
+          "It was exactly 10 bullets per emu. The army withdrew and the emus went on eating wheat."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the bullets by the emus.",
+        "rows": [
+          {
+            "label": "Bullets fired",
+            "value": "9,860"
+          },
+          {
+            "label": "Emus killed",
+            "value": "÷ 986"
+          }
+        ],
+        "result": "Bullets per emu"
+      },
+      "image": {
+        "alt": "A group of dark-feathered, long-necked emus on a plain"
+      }
+    },
+    "jornada-2027-02-28-3": {
+      "revision": 1,
+      "tag": "In defense of Pluto",
+      "title": "Pluto is bigger than Russia, but not by much. By how many km²?",
+      "detail": "In 2006 it stopped being a planet and plenty of people still aren't over it. At least it wins this comparison.",
+      "unit": "km²",
+      "math": "Pluto has 17.74 million km² of surface; Russia, 17.10. The difference: 646,184 km².",
+      "assumptions": "We treat Pluto's surface as a smooth sphere, with a radius of 1,188.3 km, and take Russia's within its internationally recognized borders.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Pluto",
+          "fact": "It has a mean radius of 1,188.3 km and a surface area of 17.7 million km²."
+        },
+        {
+          "title": "Wikipedia · Russia",
+          "fact": "It's the largest country in the world: 17,098,246 km²."
+        }
+      ],
+      "reasoning": {
+        "heading": "By a whisker",
+        "steps": [
+          "Pluto looks huge in books, but it's smaller than our Moon.",
+          "Its whole surface, laid flat, is 17.7 million km². Russia is over 17.",
+          "It wins by 646,184 km²: a bit more than Spain and Portugal together. A narrow victory, but a victory."
+        ]
+      },
+      "calc": {
+        "intro": "We subtract the two areas.",
+        "rows": [
+          {
+            "label": "Surface of Pluto",
+            "value": "17,744,430 km²"
+          },
+          {
+            "label": "Area of Russia",
+            "value": "− 17,098,246 km²"
+          }
+        ],
+        "result": "Square kilometers ahead"
+      },
+      "image": {
+        "alt": "Pluto, with its pale heart-shaped patch, and its moon Charon against a black background"
+      }
+    }
+  }
+}

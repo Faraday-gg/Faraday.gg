@@ -1,0 +1,136 @@
+{
+  "id": "2026-12-10",
+  "theme": "Gondolas, cables and pit stops",
+  "questions": {
+    "jornada-2026-12-10-1": {
+      "revision": 1,
+      "tag": "Gondolas in a row",
+      "title": "How many gondolas, lined up bow to stern, would it take to cover Venice's Grand Canal from end to end?",
+      "detail": "The Grand Canal winds through Venice in a giant S. Fill it with gondolas one behind the other along its route, from one end to the other. Singing gondolier included.",
+      "unit": "gondolas",
+      "math": "The Grand Canal is about 3.8 km long: 3,800 m. A gondola is up to 11 m long. 3,800 ÷ 11 ≈ 345 gondolas.",
+      "assumptions": "11 m gondolas, the maximum length of a modern one, following the canal's route with no gaps.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Grand Canal (Venice)",
+          "fact": "The Grand Canal is 3.8 km long and between 30 and 90 m wide."
+        },
+        {
+          "title": "Wikipedia · Gondola",
+          "fact": "A modern gondola is up to 11 m long and 1.6 m wide."
+        }
+      ],
+      "reasoning": {
+        "heading": "First, the canal",
+        "steps": [
+          "The Grand Canal is Venice's main street: it runs through the whole city, which you can cross on foot in no time, so a few kilometers. A gondola is long, like two cars and change.",
+          "About 4 km divided by about 10 m per gondola gives about 400.",
+          "With 3,800 m and 11 m gondolas: 345 gondolas. A deluxe Venetian traffic jam."
+        ]
+      },
+      "calc": {
+        "intro": "The length of the canal, measured in gondolas.",
+        "rows": [
+          {
+            "label": "Length of the Grand Canal",
+            "value": "3,800 m"
+          },
+          {
+            "label": "One gondola",
+            "value": "÷ 11 m"
+          }
+        ],
+        "result": "Gondolas"
+      }
+    },
+    "jornada-2026-12-10-2": {
+      "revision": 1,
+      "tag": "Internet under the sea",
+      "title": "How many times would all the undersea internet cables, laid end to end, go around the Earth?",
+      "detail": "Almost everything you do online between continents travels through cables lying on the seafloor. Join them all into one and wrap it around the equator. The sharks have been warned.",
+      "unit": "laps",
+      "math": "There are more than 1.5 million km of submarine cables in service. The equator is 40,075 km long. 1,500,000 ÷ 40,075 ≈ 37.4 laps.",
+      "assumptions": "TeleGeography figure from early 2026 (“more than 1.5 million km”), so the result is a minimum. Laps along the equator.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "TeleGeography · Submarine cable FAQs",
+          "fact": "In early 2026 there were more than 1.5 million km of submarine cables in service worldwide."
+        },
+        {
+          "title": "Wikipedia · Earth's circumference",
+          "fact": "The Earth's equatorial circumference is 40,075.017 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "Oceans full of cable",
+        "steps": [
+          "Crossing the Atlantic takes about 6,000 km of cable, and there are hundreds of cables between all the continents. The total should be more than a million kilometers.",
+          "A million and a half kilometers divided by 40,000 km per lap gives about 37 laps.",
+          "With 1,500,000 km and 40,075 km per lap: 37.4 times around the equator. One tightly wound ball of internet."
+        ]
+      },
+      "calc": {
+        "intro": "All the submarine cable, wrapped around the equator.",
+        "rows": [
+          {
+            "label": "Cable in service",
+            "value": "1,500,000 km"
+          },
+          {
+            "label": "Once around the equator",
+            "value": "÷ 40,075 km"
+          }
+        ],
+        "result": "Laps"
+      }
+    },
+    "jornada-2026-12-10-3": {
+      "revision": 1,
+      "tag": "Microwave pit stop",
+      "title": "At the speed of the fastest pit stop in Formula 1, how many tires would you change while a coffee heats up in the microwave?",
+      "detail": "At Qatar 2023, the McLaren team changed all four wheels on a car in the blink of an eye. Set the microwave for one minute and change tires at that pace, nonstop, until it beeps.",
+      "unit": "tires",
+      "math": "The record stop took 1.80 s and changed 4 tires. A minute is 60 s: 60 ÷ 1.8 = 33.3 stops. 33.3 × 4 ≈ 133 tires.",
+      "assumptions": "One minute of microwave is an assumption of the model. Stops one after another, with no time for the car to pull in and out.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Formula 1 · McLaren set new F1 pit stop record",
+          "fact": "McLaren serviced Lando Norris's car in 1.80 s at Qatar 2023, beating the previous record of 1.82 s."
+        },
+        {
+          "title": "Guinness World Records · Fastest Formula One pit stop",
+          "fact": "The fastest pit stop in Formula 1 is 1.80 s, by McLaren, at the Qatar Grand Prix on October 8, 2023."
+        }
+      ],
+      "reasoning": {
+        "heading": "Two seconds per car",
+        "steps": [
+          "A top-notch pit stop takes about two seconds and changes four wheels. A lot of them fit in a minute.",
+          "At about 2 s per stop, 30 stops fit in 60 s: about 120 tires.",
+          "With the 1.80 s record: 33.3 stops in a minute, 133 tires. And your coffee is still lukewarm."
+        ]
+      },
+      "calc": {
+        "intro": "How many record stops fit in a minute, times four wheels.",
+        "rows": [
+          {
+            "label": "One minute of microwave",
+            "value": "60 s"
+          },
+          {
+            "label": "Record stop",
+            "value": "÷ 1.8 s"
+          },
+          {
+            "label": "Wheels per stop",
+            "value": "× 4"
+          }
+        ],
+        "result": "Tires"
+      }
+    }
+  }
+}

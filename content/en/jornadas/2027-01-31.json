@@ -1,0 +1,136 @@
+{
+  "id": "2027-01-31",
+  "theme": "Heartbreak, sharks and stardust",
+  "questions": {
+    "jornada-2027-01-31-1": {
+      "revision": 1,
+      "tag": "Heartbreak by the numbers",
+      "title": "In a song by Spain's Joaquín Sabina, getting over someone took “19 days and 500 nights.” If days and nights last 12 hours each, how many full 24-hour days is that?",
+      "detail": "The singer gets his sums wrong on purpose: at night, it seems, forgetting goes a lot more slowly.",
+      "unit": "days",
+      "math": "19 days and 500 nights is 519 stretches of 12 hours: 6,228 hours. Divided by 24: 259.5 days.",
+      "assumptions": "We assume day and night last 12 hours each. In the song, the nights last quite a bit longer.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · 19 días y 500 noches (19 Days and 500 Nights)",
+          "fact": "It's the Joaquín Sabina album released in 1999 that includes the song of the same name."
+        }
+      ],
+      "reasoning": {
+        "heading": "The math of a broken heart",
+        "steps": [
+          "You'd expect as many days as nights. Here there are 481 nights thrown in for free.",
+          "Each day and each night is half of a full day: 519 halves.",
+          "Half of 519 is 259.5: eight and a half months. For a great love, that's not so bad."
+        ]
+      },
+      "calc": {
+        "intro": "We add up the 12-hour stretches and convert them to full days.",
+        "rows": [
+          {
+            "label": "Days in the song",
+            "value": "19"
+          },
+          {
+            "label": "Nights in the song",
+            "value": "+ 500"
+          },
+          {
+            "label": "Hours in each stretch",
+            "value": "× 12"
+          },
+          {
+            "label": "Hours in a day",
+            "value": "÷ 24"
+          }
+        ],
+        "result": "Full days"
+      }
+    },
+    "jornada-2027-01-31-2": {
+      "revision": 1,
+      "tag": "Lifelong fan",
+      "title": "How many soccer World Cups, one every four years, would fit into the life of the oldest Greenland shark ever studied?",
+      "detail": "It lives in icy water, swims at a grandpa's pace and isn't an adult until age 150. Its teenage years must be endless.",
+      "unit": "World Cups",
+      "math": "It was estimated to be about 392 years old. 392 ÷ 4 = 98 World Cups.",
+      "assumptions": "The age is an estimate, give or take 120 years. Soccer itself has only been around since 1863.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Greenland shark",
+          "fact": "The oldest specimen studied was about 392 years old, give or take 120."
+        }
+      ],
+      "reasoning": {
+        "heading": "A 17th-century shark",
+        "steps": [
+          "If it was born around 1624, “Don Quixote” was a new release and Galileo was still looking at the sky through his telescope.",
+          "Only 23 real World Cups have been played, since 1930.",
+          "Its lifetime would fit 98. And it still wouldn't understand the offside rule."
+        ]
+      },
+      "calc": {
+        "intro": "We divide its age by the years between World Cups.",
+        "rows": [
+          {
+            "label": "Age of the shark",
+            "value": "392 years"
+          },
+          {
+            "label": "Years between World Cups",
+            "value": "÷ 4"
+          }
+        ],
+        "result": "World Cups"
+      }
+    },
+    "jornada-2027-01-31-3": {
+      "revision": 1,
+      "tag": "It's raining iron",
+      "title": "How many 1,500 kg cars does the space material that falls to Earth in a year weigh?",
+      "detail": "Almost all of it is dust so fine you don't even notice. There's probably a little on your roof right now.",
+      "unit": "cars",
+      "math": "About 44,000 kg falls every day. In a year, 16 million kg: about 10,700 cars.",
+      "assumptions": "This is NASA's estimate. There's no agreement: other sources give higher figures, and lower ones too. A study using Antarctic snow calculates that about 5,200 metric tons of dust reach the ground each year, a third of that. The 1,500 kg car is an assumption.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "NASA · Meteors and meteorites",
+          "fact": "An estimated 44,000 kg of meteoritic material falls to Earth every day."
+        },
+        {
+          "title": "Scientific American · Antarctic Study Shows How Much Space Dust Hits Earth Every Year",
+          "fact": "A team that measured snow in Antarctica calculates that about 5,200 metric tons of micrometeorites fall to Earth every year."
+        }
+      ],
+      "reasoning": {
+        "heading": "Actual stardust",
+        "steps": [
+          "44 metric tons a day is about 29 cars falling from the sky daily, only in the form of dust.",
+          "In a month it would be almost 900 cars.",
+          "In a year, about 10,700. Spread over the whole planet, not even your vacuum cleaner notices."
+        ]
+      },
+      "calc": {
+        "intro": "We go from kilos per day to cars per year.",
+        "rows": [
+          {
+            "label": "Material per day",
+            "value": "44,000 kg"
+          },
+          {
+            "label": "Days in a year",
+            "value": "× 365"
+          },
+          {
+            "label": "One car",
+            "value": "÷ 1,500 kg"
+          }
+        ],
+        "result": "Cars per year"
+      }
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "id": "2027-01-19",
+  "theme": "Human towers, heavy stars and spinach",
+  "questions": {
+    "jornada-2027-01-19-1": {
+      "revision": 1,
+      "tag": "Kids go on top",
+      "title": "How many ten-level castells, Catalonia's human towers, would you have to stack to match the tallest tower of the Sagrada Família?",
+      "detail": "People climb onto each other's shoulders, and at the very top goes a kid in a helmet.",
+      "unit": "castells",
+      "math": "Each level adds about 1.3 m: a ten-level castell is about 13 m tall. 172.5 ÷ 13 = 13.3 castells.",
+      "assumptions": "The 1.3 m per level is the approximate height of a person's shoulders. Ten levels is the most ever achieved.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Castell",
+          "fact": "The tallest human towers ever achieved have ten levels."
+        },
+        {
+          "title": "Wikipedia · Sagrada Família",
+          "fact": "Its central tower is 172.5 m tall, making it the tallest church in the world."
+        }
+      ],
+      "reasoning": {
+        "heading": "Shoulder to shoulder",
+        "steps": [
+          "Each person stands on the shoulders of the one below, a little over a meter off the ground.",
+          "Ten levels is about 13 meters: a four-story building made of people.",
+          "You'd need more than 13 castells in a stack. Whoever's at the bottom would soon be asking for a break."
+        ]
+      },
+      "calc": {
+        "intro": "We work out the height of a castell and divide.",
+        "rows": [
+          {
+            "label": "Sagrada Família tower",
+            "value": "172.5 m"
+          },
+          {
+            "label": "Levels in a castell",
+            "value": "÷ 10"
+          },
+          {
+            "label": "Height per level",
+            "value": "÷ 1.3 m"
+          }
+        ],
+        "result": "Stacked castells"
+      },
+      "image": {
+        "alt": "Several human towers rise at once in a packed bullring during a castells competition"
+      }
+    },
+    "jornada-2027-01-19-2": {
+      "revision": 1,
+      "tag": "Just a teaspoon, please",
+      "title": "How many Great Pyramids of Giza does a teaspoon of neutron star weigh?",
+      "detail": "These are dead stars packed so tight they'd fit inside a city. A teaspoon is 5 milliliters. Don't stir it into your coffee.",
+      "unit": "pyramids",
+      "math": "4.8 × 10^17 kg per m³ × 5 ml = 2.4 trillion kg. Divided by 6 billion kg per pyramid: 400.",
+      "assumptions": "We use the middle of the density range. Outside the star, this material would blow up instantly.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Neutron star",
+          "fact": "Its average density is between 3.7 × 10^17 and 5.9 × 10^17 kg per cubic meter."
+        },
+        {
+          "title": "Wikipedia · Great Pyramid of Giza",
+          "fact": "The pyramid weighs about 6 million metric tons."
+        }
+      ],
+      "reasoning": {
+        "heading": "The heaviest thing that fits in a spoon",
+        "steps": [
+          "In a neutron star the atoms are crushed: almost everything that was empty space is gone.",
+          "A teaspoon weighs about 2.4 billion metric tons. The Great Pyramid, six million.",
+          "That's 400 pyramids in one spoon. It would sink to the bottom of the cup, and then to the center of the Earth."
+        ]
+      },
+      "calc": {
+        "intro": "We weigh the teaspoon and divide by one pyramid.",
+        "rows": [
+          {
+            "label": "Density of the star",
+            "value": "4.8 × 10^17 kg/m³"
+          },
+          {
+            "label": "One teaspoon",
+            "value": "× 0.000005 m³"
+          },
+          {
+            "label": "One Great Pyramid",
+            "value": "÷ 6,000,000,000 kg"
+          }
+        ],
+        "result": "Pyramids"
+      }
+    },
+    "jornada-2027-01-19-3": {
+      "revision": 1,
+      "tag": "The Popeye scam",
+      "title": "How many kilos of fresh spinach would Popeye have to eat to swallow as much iron as there is in a 5-gram nail?",
+      "detail": "Spinach has a reputation for being pure iron. It's not that big a deal. Please do not eat the nail.",
+      "unit": "kg",
+      "math": "With 2.71 mg of iron per 100 g of spinach, 5,000 mg takes 184,500 g: 184.5 kg.",
+      "assumptions": "Raw spinach, using the value in the USDA's general table, and a nail of pure iron. Depending on the table and the sample, 100 g has from 1 to 4 mg. On top of that, the body absorbs only a small part.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "USDA FoodData Central · Spinach, raw",
+          "fact": "100 grams of raw spinach has 2.71 mg of iron."
+        },
+        {
+          "title": "USDA FoodData Central · Spinach, mature",
+          "fact": "In eight samples published in 2021, the average was 1.05 mg of iron per 100 grams."
+        },
+        {
+          "title": "Fundación Española de la Nutrición · Spinach",
+          "fact": "100 grams of spinach provides 4 mg of iron."
+        }
+      ],
+      "reasoning": {
+        "heading": "You can't eat a reputation",
+        "steps": [
+          "A 100-gram plate provides about 3 milligrams of iron. A nail has 5,000.",
+          "At 3 milligrams a plate, you'd need more than 1,600 plates.",
+          "With exactly 2.71 milligrams, it's 184.5 kilos of spinach. Popeye would have been better off with lentils."
+        ]
+      },
+      "calc": {
+        "intro": "We work out how many servings it takes and weigh them.",
+        "rows": [
+          {
+            "label": "Iron in a nail",
+            "value": "5,000 mg"
+          },
+          {
+            "label": "Iron in 100 g",
+            "value": "÷ 2.71 mg"
+          },
+          {
+            "label": "Weight of each serving",
+            "value": "× 0.1 kg"
+          }
+        ],
+        "result": "Kilos of spinach"
+      }
+    }
+  }
+}

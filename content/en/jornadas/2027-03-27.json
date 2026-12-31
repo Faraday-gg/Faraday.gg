@@ -1,0 +1,155 @@
+{
+  "id": "2027-03-27",
+  "theme": "Gondola, sunrises and eggs",
+  "questions": {
+    "jornada-2027-03-27-1": {
+      "revision": 1,
+      "tag": "A traveler who never leaves home",
+      "title": "The gondola on Spain's Vizcaya Bridge only crosses the river, from bank to bank. How many years does it take to add up to a trip around the Earth?",
+      "detail": "It hangs from the bridge and carries people and cars between Portugalete and Getxo, near Bilbao, day and night. Each trip is about 150 meters. We count the pace of early 2026.",
+      "unit": "years",
+      "math": "26,851 trips in three months is 107,404 a year. At 150 meters: 16,111 km. And 40,075 ÷ 16,111 = 2.5 years.",
+      "assumptions": "We assume it keeps the pace of the first quarter of 2026 all year. In 2025 it made slightly fewer trips, because the cables were replaced at the end of the year. The trip around the Earth is along the equator.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Puente Bizkaia · Newsletter, first quarter of 2026",
+          "fact": "The gondola made 26,851 trips in the quarter, more than 4,000 km."
+        },
+        {
+          "title": "Puente Bizkaia · Newsletter, first quarter of 2025",
+          "fact": "The gondola made 26,290 trips and covered 3,943.5 km: 150 meters per trip."
+        },
+        {
+          "title": "NASA · Earth Fact Sheet",
+          "fact": "The Earth's radius at the equator is 6,378.137 km, which gives a circumference of 40,075 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "Little by little",
+        "steps": [
+          "One trip every five minutes, day and night, is about 300 a day.",
+          "At 150 meters per trip, it does about 45 kilometers a day: more than a marathon.",
+          "Around the Earth is 40,075 kilometers: about 2.5 years. And without seeing anything but the opposite bank."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the trip around the Earth by what it covers in a year.",
+        "rows": [
+          {
+            "label": "Around the Earth",
+            "value": "40,075 km"
+          },
+          {
+            "label": "Trips in a year, at that pace",
+            "value": "÷ 107,404"
+          },
+          {
+            "label": "Distance of one trip",
+            "value": "÷ 0.15 km"
+          }
+        ],
+        "result": "Years per lap"
+      },
+      "image": {
+        "alt": "The Vizcaya Bridge, made of red iron, crosses the river above a ship and its tugboat, with buildings on both banks"
+      }
+    },
+    "jornada-2027-03-27-2": {
+      "revision": 1,
+      "tag": "Good morning, again",
+      "title": "Cosmonaut Valeri Polyakov spent 437 days in a row in space. How many times did he see the sun rise?",
+      "detail": "It was on the Mir station, between 1994 and 1995, and nobody has made a longer trip. We count one sunrise for each orbit of the Earth, even if he slept through a few.",
+      "unit": "sunrises",
+      "math": "437 days and 18 hours is 630,360 minutes. At one orbit every 92.4 minutes: about 6,822 sunrises.",
+      "assumptions": "It's an estimate based on the time Mir took to complete an orbit, which changed a little with altitude. Published orbit counts don't agree: some sources give 6,927 and others, 7,075. We haven't found a longer trip as of December 2026.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Guinness World Records · Longest spaceflight",
+          "fact": "Valeri Polyakov's flight lasted 437 days, 17 hours, 58 minutes and 31 seconds, and ended on March 22, 1995."
+        },
+        {
+          "title": "Encyclopedia Astronautica · Mir",
+          "fact": "Mir flew at an altitude of between 387 and 395 km and completed an orbit every 92.4 minutes."
+        },
+        {
+          "title": "Astronomy · Valeri Polyakov, record-breaking cosmonaut, dies at age 80",
+          "fact": "He orbited the planet 6,927 times in 437 days, 17 hours and 58 minutes."
+        }
+      ],
+      "reasoning": {
+        "heading": "A sunrise every hour and a half",
+        "steps": [
+          "A space station goes around the Earth in an hour and a half, more or less.",
+          "That's between 15 and 16 sunrises a day, and just as many sunsets.",
+          "In 437 days and 18 hours it comes to about 6,822. At home it would take you almost 19 years to see that many, and you'd have to get up early."
+        ]
+      },
+      "calc": {
+        "intro": "We turn the trip into minutes and divide it by the length of one orbit.",
+        "rows": [
+          {
+            "label": "Length of the trip",
+            "value": "10,506 hours"
+          },
+          {
+            "label": "Minutes per hour",
+            "value": "× 60"
+          },
+          {
+            "label": "One orbit of the Earth",
+            "value": "÷ 92.4 min"
+          }
+        ],
+        "result": "Sunrises"
+      }
+    },
+    "jornada-2027-03-27-3": {
+      "revision": 1,
+      "tag": "No time to cluck",
+      "title": "How many eggs do all the world's hens lay every second?",
+      "detail": "Hen eggs only: no duck, no quail and no chocolate. We count those from 2024, the latest year with data from the FAO, the UN's food agency. If you're slow to answer, they pile up.",
+      "unit": "eggs",
+      "math": "1.775 trillion eggs a year ÷ 31,622,400 seconds = about 56,142.",
+      "assumptions": "It's an FAO estimate and includes eggs kept for hatching chicks. 2024 was a leap year, with 366 days. A trillion is a million million.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "DataHub, with FAOSTAT (FAO) data · Egg Production by Country",
+          "fact": "The world's hens laid about 1.8 trillion eggs in 2024. The page's data file gives the exact figure: 1,775,346,165 thousand."
+        },
+        {
+          "title": "FAO · Agricultural production statistics 2010-2024",
+          "fact": "In 2024 the world produced 100 million metric tons of eggs, 94% of them from hens."
+        }
+      ],
+      "reasoning": {
+        "heading": "An endless omelet",
+        "steps": [
+          "There are about 8.6 billion laying hens in the world.",
+          "Each one lays about 205 eggs a year: a bit more than one every two days. That's almost 1.8 trillion in total.",
+          "A year has about 31.5 million seconds. It comes to about 56,142 eggs per second. Start heating the pan."
+        ]
+      },
+      "calc": {
+        "intro": "We spread a year's eggs over all its seconds.",
+        "rows": [
+          {
+            "label": "Hen eggs in 2024",
+            "value": "1,775,346 million"
+          },
+          {
+            "label": "Days in 2024",
+            "value": "÷ 366"
+          },
+          {
+            "label": "Seconds in a day",
+            "value": "÷ 86,400"
+          }
+        ],
+        "result": "Eggs per second"
+      }
+    }
+  }
+}

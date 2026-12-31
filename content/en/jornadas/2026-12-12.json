@@ -1,0 +1,139 @@
+{
+  "id": "2026-12-12",
+  "theme": "Sand, Shakira and paper",
+  "questions": {
+    "jornada-2026-12-12-1": {
+      "revision": 1,
+      "tag": "Island of sand",
+      "title": "How many Olympic pools could you fill with the sand in Palm Jumeirah, Dubai's palm-shaped island?",
+      "detail": "All the sand taken from the seafloor to build the island, not counting the breakwater rocks, in Olympic pools of 50 × 25 × 2 m. The lifeguards have the day off.",
+      "unit": "Olympic pools",
+      "math": "Building Palm Jumeirah took about 95 million m³ of sand. An Olympic pool holds 2,500 m³. 95,000,000 ÷ 2,500 = 38,000 pools.",
+      "assumptions": "Sources range from 95 to 120 million m³ of sand, or 38,000 to 48,000 pools. We use the 95 million given by Gulf News. We don't count the roughly 7 million metric tons of breakwater rock. Olympic pool with a nominal depth of 2 m.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Gulf News · 20 years since construction began on Palm Jumeirah",
+          "fact": "The island is made of 95 million m³ of sand and about 7 million metric tons of rock from the Hajar Mountains."
+        },
+        {
+          "title": "Wikipedia · Olympic-size swimming pool",
+          "fact": "An Olympic pool with a nominal depth of 2 m holds 2,500 m³ (2.5 million liters)."
+        },
+        {
+          "title": "CNN · Palm Jumeirah, Dubai’s iconic man-made islands, turns 20",
+          "fact": "CNN estimates that about 120 million m³ of sand were dredged from the bottom of the Persian Gulf."
+        }
+      ],
+      "reasoning": {
+        "heading": "From the seafloor to the pool",
+        "steps": [
+          "Palm Jumeirah is an entire island, 5 km long, made by pouring sand into the sea: tens of millions of cubic meters.",
+          "If it were about 100 million m³ and each Olympic pool holds 2,500 m³, you'd get about 40,000 pools.",
+          "With the 95 million m³ reported by the Dubai press, you get 38,000 Olympic pools: a whole city of pools without a single swimmer."
+        ]
+      },
+      "calc": {
+        "intro": "The island is sand poured into the sea; the pool, a box of 50 × 25 × 2 m.",
+        "rows": [
+          {
+            "label": "Sand in the island",
+            "value": "95,000,000 m³"
+          },
+          {
+            "label": "One Olympic pool",
+            "value": "÷ 2,500 m³"
+          }
+        ],
+        "result": "Olympic pools"
+      },
+      "image": {
+        "alt": "Aerial view of Palm Jumeirah under construction in 2007: the trunk of the palm with buildings and the sand fronds spreading into the sea"
+      }
+    },
+    "jornada-2026-12-12-2": {
+      "revision": 2,
+      "tag": "Eternal Waka Waka",
+      "title": "If every view of Shakira's “Waka Waka” video lasted one second, how many years would it play nonstop?",
+      "detail": "Count every view of the official video on YouTube and give each one a single second, one after another, day and night. This time for Africa… and for Barranquilla, Shakira's hometown.",
+      "unit": "years",
+      "math": "The “Waka Waka (This Time for Africa)” video has about 4.86 billion views. A year has 365.25 × 24 × 3,600 = 31,557,600 seconds. 4,860,000,000 ÷ 31,557,600 ≈ 154 years.",
+      "assumptions": "YouTube views of the official English-language video as of December 26, 2026, rounded to the nearest ten million; the figure keeps growing. Average year of 365.25 days.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Kworb · YouTube Stats of Shakira - Waka Waka (This Time for Africa)",
+          "fact": "The video, released on June 4, 2010, has 4,861,738,998 views on YouTube as of December 26, 2026."
+        }
+      ],
+      "reasoning": {
+        "heading": "From views to the calendar",
+        "steps": [
+          "The anthem of the 2010 World Cup in South Africa has been playing at parties around the world for more than fifteen years: its views are counted in the billions.",
+          "A year has about 31.5 million seconds. If it were about 5 billion views, you'd get about 160 years.",
+          "With 4.86 billion views it's 154 years: if it had started playing in 1872, it would still be going today."
+        ]
+      },
+      "calc": {
+        "intro": "Each view, one second; then we turn the seconds into years.",
+        "rows": [
+          {
+            "label": "YouTube views",
+            "value": "4,860,000,000 s"
+          },
+          {
+            "label": "Seconds in a year",
+            "value": "÷ 31,557,600 s"
+          }
+        ],
+        "result": "Years"
+      }
+    },
+    "jornada-2026-12-12-3": {
+      "revision": 1,
+      "tag": "The endless roll",
+      "title": "How many meters of toilet paper does a person in the United States unroll in a year?",
+      "detail": "Every roll used in a year by one person in the U.S., number one in rolls per person according to Statista in 2018, unrolled one after another. Rolls of 200 sheets, each 9.4 cm long. The household cat fully supports this.",
+      "unit": "meters",
+      "math": "In the U.S., people use about 141 rolls per person per year. With 200 sheets of 9.4 cm per roll, each roll is 18.8 m long. 141 × 200 × 0.094 ≈ 2,651 m.",
+      "assumptions": "The 141 rolls are a Statista estimate for 2018. The number of sheets per roll and their length vary by brand: 200 sheets of 9.4 cm is an assumption of the model. Some sheets are a bit longer, and they would give more meters.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Statista · Toilet paper consumption per capita",
+          "fact": "In 2018 each person in the U.S. was estimated to use about 141 rolls of toilet paper a year, about 12.7 kg. It ranks first among the countries compared, ahead of Germany, with 134."
+        },
+        {
+          "title": "Wikipedia · Toilet paper",
+          "fact": "After several cutbacks by manufacturers, it gives the general U.S. sheet size as 3.7 inches (94 mm) long and 4.1 inches (100 mm) wide; larger sizes are still sold."
+        }
+      ],
+      "reasoning": {
+        "heading": "From the bathroom to the street",
+        "steps": [
+          "A roll lasts just a few days in a home, so one person goes through well over a hundred a year.",
+          "If an unrolled roll is about 20 m long and you use about 150 a year, that's about 3,000 m: kilometers of paper.",
+          "With 141 rolls of 200 sheets of 9.4 cm you get 2,651 m: more than two and a half kilometers, over three times the height of the Burj Khalifa."
+        ]
+      },
+      "calc": {
+        "intro": "First we measure one roll, then all the rolls in a year.",
+        "rows": [
+          {
+            "label": "Rolls per year",
+            "value": "141"
+          },
+          {
+            "label": "Sheets per roll",
+            "value": "× 200"
+          },
+          {
+            "label": "Length of each sheet",
+            "value": "× 0.094 m"
+          }
+        ],
+        "result": "Meters of paper"
+      }
+    }
+  }
+}

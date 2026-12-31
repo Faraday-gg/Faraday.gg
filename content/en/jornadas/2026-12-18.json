@@ -1,0 +1,132 @@
+{
+  "id": "2026-12-18",
+  "theme": "Locks, long hair and panettones",
+  "questions": {
+    "jornada-2026-12-18-1": {
+      "revision": 1,
+      "tag": "Stubborn suitcase",
+      "title": "You've forgotten your suitcase's 4-digit code. Trying one every 5 seconds, how many hours would it take you to try them all?",
+      "detail": "You start at 0000 and finish at 9999. The worst part would be if it was the last one.",
+      "unit": "hours",
+      "math": "From 0000 to 9999 there are 10,000 combinations. At 5 seconds each, that's 50,000 seconds: about 13.9 hours.",
+      "assumptions": "We assume four wheels with digits from 0 to 9 and a steady pace, with no breaks for crying.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Personal identification number",
+          "fact": "A four-digit code, from 0000 to 9999, has 10,000 possible combinations."
+        }
+      ],
+      "reasoning": {
+        "heading": "Counting codes without writing them down",
+        "steps": [
+          "Each wheel has 10 digits and there are 4 wheels: 10 × 10 × 10 × 10 = 10,000 codes.",
+          "At 5 seconds per code, you get through 12 in a minute and 720 in an hour.",
+          "10,000 codes divided by 720 an hour is almost 14 hours. On average you'd find it halfway through, in about 7."
+        ]
+      },
+      "calc": {
+        "intro": "We multiply the codes by the time per try.",
+        "rows": [
+          {
+            "label": "4-digit codes",
+            "value": "10,000"
+          },
+          {
+            "label": "Time per try",
+            "value": "× 5 s"
+          },
+          {
+            "label": "Seconds in an hour",
+            "value": "÷ 3,600"
+          }
+        ],
+        "result": "Hours of trying"
+      }
+    },
+    "jornada-2026-12-18-2": {
+      "revision": 1,
+      "tag": "Tower-length hair",
+      "title": "How many years without a haircut would a real person need to grow hair like Rapunzel's?",
+      "detail": "In the movie “Tangled,” Disney gave her 21 meters of hair. And in the story she's only turning 18, so something doesn't add up.",
+      "unit": "years",
+      "math": "70 feet is 21.34 m. Hair grows close to 1 cm a month, 0.12 m a year. 21.34 ÷ 0.12 = 178 years.",
+      "assumptions": "We assume the hair never falls out or breaks. In real life, each hair falls out after a few years and rarely gets past a meter.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Disney Animation · Simulating Rapunzel's Hair",
+          "fact": "The team simulated 70 feet of hair for Rapunzel."
+        },
+        {
+          "title": "Wikipedia · Hair",
+          "fact": "Hair grows about 1 cm a month on average."
+        }
+      ],
+      "reasoning": {
+        "heading": "A centimeter a month, no rush",
+        "steps": [
+          "Hair seems to grow fast when your bangs are in your eyes, but it only gains a centimeter a month.",
+          "That's 12 cm a year: in ten years, a little over a meter. Getting to 20 meters will take more than 150 years.",
+          "With 21.34 m it's 178 years: the prince would have to wait about seven generations at the foot of the tower."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the length of the hair by how much it grows in a year.",
+        "rows": [
+          {
+            "label": "Rapunzel's hair",
+            "value": "21.34 m"
+          },
+          {
+            "label": "Growth per year",
+            "value": "÷ 0.12 m"
+          }
+        ],
+        "result": "Years without scissors"
+      }
+    },
+    "jornada-2026-12-18-3": {
+      "revision": 1,
+      "tag": "Kingdom of panettone",
+      "title": "How many panettones per second are eaten in Peru during the month of December?",
+      "detail": "Peru is one of the countries craziest about this sweet bread with raisins and candied fruit. Served with hot chocolate, even though it's summer there.",
+      "unit": "panettones/s",
+      "math": "About 32 million panettones over the 31 days of December is 1,032,000 a day: 12 per second.",
+      "assumptions": "The industry estimates between 28 and 36 million in December; we use the midpoint and spread consumption evenly over every day.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Andina · Panettone, king of Christmas in Peru",
+          "fact": "Between 28 and 36 million panettones are expected to be eaten in December alone, roughly one per person."
+        }
+      ],
+      "reasoning": {
+        "heading": "One panettone per Peruvian",
+        "steps": [
+          "The industry's rule of thumb is easy to remember: more or less one panettone per inhabitant, and more than 30 million people live in Peru.",
+          "30 million in 30 days is a million a day; divided by 86,400 seconds, about 12 per second.",
+          "With 32 million you get 11.9. In the time it takes you to read this sentence, about sixty have been polished off."
+        ]
+      },
+      "calc": {
+        "intro": "We spread the month's panettones over its seconds.",
+        "rows": [
+          {
+            "label": "Panettones in December",
+            "value": "32,000,000"
+          },
+          {
+            "label": "Days in December",
+            "value": "÷ 31"
+          },
+          {
+            "label": "Seconds in a day",
+            "value": "÷ 86,400"
+          }
+        ],
+        "result": "Panettones per second"
+      }
+    }
+  }
+}

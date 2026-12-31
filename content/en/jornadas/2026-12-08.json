@@ -1,0 +1,140 @@
+{
+  "id": "2026-12-08",
+  "theme": "Fuji, Dalí and tiny cars",
+  "questions": {
+    "jornada-2026-12-08-1": {
+      "revision": 2,
+      "tag": "Stairway to Fuji",
+      "title": "How many steps would a staircase have from sea level to the top of Mount Fuji?",
+      "detail": "Picture a straight staircase that starts at the beach and climbs to the crater of Japan's most famous volcano. Each step is 17.5 cm high, the most that Spain's building code allows for public stairs. Bring water.",
+      "unit": "steps",
+      "math": "The summit of Fuji is at 3,776 m: 377,600 cm. With 17.5 cm steps: 377,600 ÷ 17.5 ≈ 21,577 steps.",
+      "assumptions": "We only count the height; it doesn't matter how long the staircase is. 17.5 cm step, the limit in Spain's Technical Building Code for public stairs. The altitude is the official one, which was kept after the 2024 satellite survey.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Mt. Fuji World Heritage Center · Column No. 47",
+          "fact": "Mount Fuji's altitude is 3,776 m, and it remains the same after the 2024 satellite survey."
+        },
+        {
+          "title": "Normatia · Regulation tread and riser sizes under Spain's building code",
+          "fact": "Risers on general-use stairs range from 13 to 18.5 cm, with a maximum of 17.5 cm in public areas."
+        }
+      ],
+      "reasoning": {
+        "heading": "Floor by floor to the crater",
+        "steps": [
+          "One floor of a building is about 3 m and about 17 steps. Fuji is almost 3,800 m tall: more than a thousand floors.",
+          "About 1,250 floors at 17 steps each gives a little over 20,000 steps.",
+          "With 377,600 cm and 17.5 cm steps you get 21,577 steps. At one a second, six hours nonstop."
+        ]
+      },
+      "calc": {
+        "intro": "The height of the volcano, counted in steps.",
+        "rows": [
+          {
+            "label": "Height of Fuji",
+            "value": "377,600 cm"
+          },
+          {
+            "label": "One step",
+            "value": "÷ 17.5 cm"
+          }
+        ],
+        "result": "Steps"
+      }
+    },
+    "jornada-2026-12-08-2": {
+      "revision": 1,
+      "tag": "Surrealist sweet",
+      "title": "How many Chupa Chups lollipops are sold around the world every second?",
+      "detail": "The lollipop born in Spain in 1958, whose daisy logo was drawn by Salvador Dalí in 1969, is now sold all over the world. Take one day's sales and spread them over its 86,400 seconds.",
+      "unit": "Chupa Chups",
+      "math": "About twelve million Chupa Chups are sold a day. A day has 86,400 seconds. 12,000,000 ÷ 86,400 ≈ 139 per second.",
+      "assumptions": "We use the figure of about twelve million a day published by Acción Cultural Española, Spain's cultural agency; it's approximate and undated. We spread sales evenly over the 24 hours.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Google Arts & Culture (Acción Cultural Española) · Chupa Chups",
+          "fact": "About twelve million Chupa Chups are sold every day around the world."
+        },
+        {
+          "title": "Wikipedia · Chupa Chups",
+          "fact": "The Chupa Chups logo was designed by Salvador Dalí in 1969."
+        }
+      ],
+      "reasoning": {
+        "heading": "From a day to a second",
+        "steps": [
+          "The brand is in more than a hundred countries, so it sells millions a day. Spread over the whole day, that should be dozens or hundreds per second.",
+          "A day has about 86,000 seconds. At about 10 million a day, that would be more than 100 per second.",
+          "At 12 million a day: 12,000,000 ÷ 86,400 = 138.9 Chupa Chups per second. While you read this sentence, about 400 have been sold."
+        ]
+      },
+      "calc": {
+        "intro": "One day's sales, spread out second by second.",
+        "rows": [
+          {
+            "label": "Sales per day",
+            "value": "12,000,000"
+          },
+          {
+            "label": "Seconds in a day",
+            "value": "÷ 86,400"
+          }
+        ],
+        "result": "Chupa Chups per second"
+      }
+    },
+    "jornada-2026-12-08-3": {
+      "revision": 1,
+      "tag": "Little car caravan",
+      "title": "How many kilometers long would a line of every SEAT 600 ever made be?",
+      "detail": "The tiny car that put Spain on wheels was made from 1957 to 1973. Line up every single one, bumper to bumper, with no gaps. The traffic jam of the century, but with plenty of nostalgia.",
+      "unit": "km",
+      "math": "794,406 SEAT 600s were made, and each one is 3.29 m long. 794,406 × 3.29 = 2,613,596 m, about 2,614 km.",
+      "assumptions": "We use the 3.29 m length from the 600 E's spec sheet for every version, since they were almost the same size. Other sources give between 783,745 and 799,419 units: the line would change by about 35 km at most.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Autofácil · Seat 600: the car that put Spain on wheels",
+          "fact": "794,406 vehicles were made, up to August 1973; the 600 E is 3.29 m long, 1.38 m wide and 1.40 m high."
+        },
+        {
+          "title": "Autofácil · The Seat 600 turns 60",
+          "fact": "It gives another production figure: 783,745 units."
+        },
+        {
+          "title": "MAPFRE · SEAT 600: most Spaniards' first car",
+          "fact": "It gives the highest figure: 799,419 units sold up to 1973."
+        }
+      ],
+      "reasoning": {
+        "heading": "A small car, many times over",
+        "steps": [
+          "The 600 is tiny, just over 3 m. But hundreds of thousands were made, almost 800,000.",
+          "800,000 cars at 3 m each gives 2.4 million meters: about 2,400 km.",
+          "With 794,406 units of 3.29 m: 2,613,596 m, about 2,614 km of little SEATs in a row."
+        ]
+      },
+      "calc": {
+        "intro": "Hundreds of thousands of small cars, one behind the other.",
+        "rows": [
+          {
+            "label": "Units made",
+            "value": "794,406"
+          },
+          {
+            "label": "Length of each car",
+            "value": "× 3.29 m"
+          },
+          {
+            "label": "Meters per kilometer",
+            "value": "÷ 1,000"
+          }
+        ],
+        "result": "Kilometers"
+      }
+    }
+  }
+}

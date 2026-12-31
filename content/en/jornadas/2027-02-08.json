@@ -1,0 +1,148 @@
+{
+  "id": "2027-02-08",
+  "theme": "Teeth, bones and traffic lights",
+  "questions": {
+    "jornada-2027-02-08-1-v2": {
+      "revision": 1,
+      "tag": "Night shift",
+      "title": "How many teeth does Ratoncito Pérez, the mouse who does the tooth fairy's job in Spain, collect every night?",
+      "detail": "He works alone, takes no vacation and pays cash. His most famous story was written by a priest, Luis Coloma, for a child king, Alfonso XIII.",
+      "unit": "teeth",
+      "math": "There are 3,097,864 children aged 6 to 12: about 442,600 at each age. At 20 teeth per child, that's 8.9 million a year: 24,200 a night.",
+      "assumptions": "Provisional INE population figures for October 1, 2026. We assume the 20 baby teeth fall out between ages 6 and 12, evenly spread, and that all of them end up under a pillow.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "INE, Spain's statistics office · Resident population by date, sex and age",
+          "fact": "On October 1, 2026, 3,097,864 children aged 6 to 12 live in Spain, adding up all seven ages (provisional figure)."
+        },
+        {
+          "title": "Wikipedia · Deciduous teeth",
+          "fact": "There are twenty baby teeth, and they can fall out over the years from six to twelve."
+        },
+        {
+          "title": "Wikipedia · Ratoncito Pérez",
+          "fact": "Luis Coloma's tale was written for the child king Alfonso XIII."
+        }
+      ],
+      "reasoning": {
+        "heading": "A mouse with serious logistics",
+        "steps": [
+          "Each child means twenty trips: one for every baby tooth.",
+          "Spain has between 380,000 and 490,000 children of each age. With 450,000 you'd get 9 million teeth a year.",
+          "With the exact figure it's 24,200 every night, almost one per second over an eight-hour night. No wonder he sometimes forgets and comes the next day."
+        ]
+      },
+      "calc": {
+        "intro": "We count one year's teeth and spread them over the nights.",
+        "rows": [
+          {
+            "label": "Children aged 6 to 12",
+            "value": "3,097,864"
+          },
+          {
+            "label": "Ages, to get one year's worth of kids",
+            "value": "÷ 7"
+          },
+          {
+            "label": "Baby teeth",
+            "value": "× 20"
+          },
+          {
+            "label": "Nights in a year",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Teeth per night"
+      }
+    },
+    "jornada-2027-02-08-2": {
+      "revision": 1,
+      "tag": "Missing bones",
+      "title": "How many fewer bones does an adult have than a newborn?",
+      "detail": "Don't worry: none of them get lost along the way. A trick question for your pediatrician.",
+      "unit": "bones",
+      "math": "A baby is born with about 270 bones; an adult has 206. The difference is 64.",
+      "assumptions": "The baby's figure is approximate: it depends on how you count the parts that are still cartilage.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Human skeleton",
+          "fact": "At birth there are about 270 bones, which end up as about 206 in adulthood because some of them fuse."
+        }
+      ],
+      "reasoning": {
+        "heading": "They don't leave, they join up",
+        "steps": [
+          "A baby's skull comes in several pieces so that it can get through a very tight spot.",
+          "As you grow, many pieces fuse: the end of the spine, for example, goes from five bones to one.",
+          "From 270 to 206 is 64 fewer bones. It's like furniture that assembles itself over 25 years."
+        ]
+      },
+      "calc": {
+        "intro": "We subtract the adult's bones from the baby's.",
+        "rows": [
+          {
+            "label": "Bones at birth",
+            "value": "270"
+          },
+          {
+            "label": "Bones as an adult",
+            "value": "− 206"
+          }
+        ],
+        "result": "Difference in bones"
+      }
+    },
+    "jornada-2027-02-08-3-v2": {
+      "revision": 1,
+      "tag": "Prove you're human",
+      "title": "Every day, how many years does humanity collectively lose clicking on traffic lights and bicycles to prove it isn't a robot?",
+      "detail": "It takes an average of 32 seconds. And you never quite know whether the traffic light's pole counts too.",
+      "unit": "years",
+      "math": "About 630 million tests a day times 32 seconds: 20.16 billion seconds, 639 years.",
+      "assumptions": "The number of internet users is from 2026. The 32 seconds were measured by Cloudflare in 2021. Like that company, we assume each user runs into a test every ten days.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "ITU · More than three-quarters of the world’s population are online",
+          "fact": "In 2026, 6.3 billion people use the internet, 76% of the world's population."
+        },
+        {
+          "title": "Cloudflare · Humanity wastes about 500 years per day on CAPTCHAs",
+          "fact": "According to its data, each test takes an average of 32 seconds. It assumes each user sees one every ten days."
+        }
+      ],
+      "reasoning": {
+        "heading": "Centuries of traffic lights",
+        "steps": [
+          "32 seconds is nothing. But if each of us gets a test every ten days, 630 million people lose them every day.",
+          "A year has 31.5 million seconds, and together we spend about 20 billion.",
+          "That's 639 years every day. Meanwhile, robots already solve them better than we do."
+        ]
+      },
+      "calc": {
+        "intro": "We add up everyone's time and convert it to years.",
+        "rows": [
+          {
+            "label": "Internet users",
+            "value": "6,300,000,000"
+          },
+          {
+            "label": "Days between tests",
+            "value": "÷ 10"
+          },
+          {
+            "label": "Time per test",
+            "value": "× 32 s"
+          },
+          {
+            "label": "Seconds per year",
+            "value": "÷ 31,536,000"
+          }
+        ],
+        "result": "Years lost per day"
+      }
+    }
+  }
+}

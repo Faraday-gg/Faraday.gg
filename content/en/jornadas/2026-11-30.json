@@ -1,0 +1,148 @@
+{
+  "id": "2026-11-30",
+  "theme": "Gas, bridge and bookcase",
+  "questions": {
+    "jornada-2026-11-30-1": {
+      "revision": 2,
+      "tag": "Fill 'er up on 66",
+      "title": "How many liters of gas would an average new U.S. car burn driving all of Route 66?",
+      "detail": "From Chicago to Santa Monica along historic Route 66, in a car with the average fuel economy of new vehicles sold in the United States. No detours to see the Grand Canyon and no turning back for the suitcase you left at a motel.",
+      "unit": "liters",
+      "math": "Route 66 was 2,448 miles long. New 2024 vehicles averaged 27.2 miles per gallon: 2,448 ÷ 27.2 = 90 gallons. Each U.S. gallon is 3.785 liters: 90 × 3.785 ≈ 341 liters.",
+      "assumptions": "We use the average real-world fuel economy of new model year 2024 vehicles according to the EPA, the latest final figure and the best on record. That average includes electric cars, converted to their gasoline equivalent; without electric cars and plug-in hybrids it would be 1.7 miles per gallon lower. An old car from the fifties would burn quite a bit more. One U.S. gallon equals 3.785 liters.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · U.S. Route 66",
+          "fact": "It ran 2,448 miles (3,940 km) from Chicago, Illinois, to Santa Monica, California."
+        },
+        {
+          "title": "EPA · Highlights of the Automotive Trends Report",
+          "fact": "New model year 2024 vehicles reached a record real-world fuel economy of 27.2 miles per gallon; without electric cars and plug-in hybrids, the average would be 1.7 miles per gallon lower."
+        }
+      ],
+      "reasoning": {
+        "heading": "Miles divided by miles per gallon, then into liters",
+        "steps": [
+          "Route 66 crosses half a continent, almost 4,000 km. A normal car uses between 7 and 10 liters per 100 km: a few hundred liters.",
+          "4,000 km at about 9 liters per 100 km is about 360 liters.",
+          "With 2,448 miles and 27.2 miles per gallon you get 90 gallons: 341 liters of gas to go from Chicago to the Pacific."
+        ]
+      },
+      "calc": {
+        "intro": "The distance divided by the car's fuel economy, then gallons into liters.",
+        "rows": [
+          {
+            "label": "Length of Route 66",
+            "value": "2,448 miles"
+          },
+          {
+            "label": "Average fuel economy",
+            "value": "÷ 27.2 miles/gallon"
+          },
+          {
+            "label": "Gallons burned",
+            "value": "= 90 gallons"
+          },
+          {
+            "label": "Liters per gallon",
+            "value": "× 3.785"
+          }
+        ],
+        "result": "Liters of gas"
+      }
+    },
+    "jornada-2026-11-30-2": {
+      "revision": 1,
+      "tag": "Coffee in Brooklyn",
+      "title": "In the five minutes it takes you to drink a coffee, how many people walk across the Brooklyn Bridge?",
+      "detail": "Spread a normal day's pedestrians evenly over all its minutes, day and night, and count the ones who go by while you spend five minutes on a coffee looking at the bridge. Bikes and cars don't count.",
+      "unit": "people",
+      "math": "According to New York City's Department of Transportation, an average of 28,845 pedestrians a day crossed the Brooklyn Bridge in 2024. A day has 24 × 60 = 1,440 minutes: about 20 pedestrians a minute. In 5 minutes: 28,845 ÷ 1,440 × 5 ≈ 100 people.",
+      "assumptions": "We spread the pedestrians evenly through the day; on a sunny afternoon there are many more, and in the small hours almost nobody. The five-minute coffee is the game's assumption.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "NYC DOT · Brooklyn Bridge",
+          "fact": "In 2024 an average of about 103,051 vehicles, 28,845 pedestrians and 5,504 cyclists crossed the bridge every day; it was completed in 1883."
+        }
+      ],
+      "reasoning": {
+        "heading": "Pedestrians per day divided by minutes in a day",
+        "steps": [
+          "The Brooklyn Bridge walkway is one of the busiest in New York: tens of thousands of people a day.",
+          "About 30,000 a day over 1,440 minutes is about 20 a minute. In five minutes, around 100.",
+          "With the 28,845 daily pedestrians you get 100 people per coffee: a good-sized crowd crossing the East River while you take your last sip."
+        ]
+      },
+      "calc": {
+        "intro": "One day's pedestrians spread over the minutes, times a five-minute coffee.",
+        "rows": [
+          {
+            "label": "Pedestrians per day",
+            "value": "28,845"
+          },
+          {
+            "label": "Minutes in a day",
+            "value": "÷ 1,440 min"
+          },
+          {
+            "label": "Pedestrians per minute",
+            "value": "= 20.0"
+          },
+          {
+            "label": "Length of the coffee",
+            "value": "× 5 min"
+          }
+        ],
+        "result": "Pedestrians per coffee"
+      }
+    },
+    "jornada-2026-11-30-3": {
+      "revision": 1,
+      "tag": "Billy at halftime",
+      "title": "During one soccer match, how many IKEA Billy bookcases are sold around the world?",
+      "detail": "Count the regulation 90 minutes, with no halftime or stoppage time. IKEA estimates that it sells a Billy every few seconds somewhere in the world. Putting them together is another match entirely, with extra time and penalties.",
+      "unit": "bookcases",
+      "math": "IKEA estimates that one Billy bookcase is sold every 5 seconds. 90 minutes is 90 × 60 = 5,400 seconds. 5,400 ÷ 5 = 1,080 bookcases.",
+      "assumptions": "The rate of one Billy every 5 seconds is IKEA's own estimate and a worldwide average; sales aren't the same at every hour.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "IKEA Indonesia · BILLY bookcase",
+          "fact": "It's estimated that a BILLY bookcase is sold every five seconds somewhere in the world."
+        }
+      ],
+      "reasoning": {
+        "heading": "Seconds in a match divided by seconds per Billy",
+        "steps": [
+          "The Billy has been an IKEA classic for decades and sells all over the world: one must go every few seconds.",
+          "A match has 90 minutes, about 5,000 seconds. With one Billy every 5 seconds, that's about 1,000.",
+          "The exact math gives 1,080 bookcases: more than a thousand Billys sold before the final whistle."
+        ]
+      },
+      "calc": {
+        "intro": "The seconds in a match divided by the seconds it takes to sell one Billy.",
+        "rows": [
+          {
+            "label": "Length of the match",
+            "value": "90 min"
+          },
+          {
+            "label": "Seconds per minute",
+            "value": "× 60"
+          },
+          {
+            "label": "Seconds in the match",
+            "value": "= 5,400 s"
+          },
+          {
+            "label": "One Billy every",
+            "value": "÷ 5 s"
+          }
+        ],
+        "result": "Billy bookcases"
+      }
+    }
+  }
+}

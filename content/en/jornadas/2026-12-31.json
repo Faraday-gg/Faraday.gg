@@ -1,0 +1,140 @@
+{
+  "id": "2026-12-31",
+  "theme": "Heartbeats, ages and orbits",
+  "questions": {
+    "jornada-2026-12-31-1-v2": {
+      "revision": 1,
+      "tag": "Heart in power-saving mode",
+      "title": "How many heartbeats a day did Miguel Induráin's heart save at rest, compared with a normal one?",
+      "detail": "The Spanish cyclist won five Tours de France in a row with a pulse that scared doctors. We're comparing one full day on the couch.",
+      "unit": "heartbeats",
+      "math": "An adult man's heart beats 71 times a minute on average at rest; his dropped to 28. The difference, 43, times 1,440 minutes: 61,920.",
+      "assumptions": "71 is the average for adult men measured in the United States. For Induráin we use the 28 his doctor remembers, as if it lasted all day.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "CDC · Resting Pulse Rate Reference Data",
+          "fact": "The average resting pulse of adult men is 71 beats per minute."
+        },
+        {
+          "title": "Trendencias · Miguel Induráin's doctor recalls his extraordinary fitness",
+          "fact": "His doctor says he had a resting pulse of 28 beats per minute."
+        }
+      ],
+      "reasoning": {
+        "heading": "A low-revving engine",
+        "steps": [
+          "A highly trained heart moves more blood with each beat, so it doesn't need to beat as often.",
+          "At about 43 fewer beats a minute, it saves 2,580 beats in an hour.",
+          "Over a day, that's 61,920 fewer beats. Watching a movie with him meant a heartbeat every two seconds."
+        ]
+      },
+      "calc": {
+        "intro": "We subtract one pulse from the other and multiply by the minutes in a day.",
+        "rows": [
+          {
+            "label": "A man's average pulse",
+            "value": "71 per minute"
+          },
+          {
+            "label": "Induráin's pulse",
+            "value": "− 28 per minute"
+          },
+          {
+            "label": "Minutes in a day",
+            "value": "× 1,440"
+          }
+        ],
+        "result": "Heartbeats saved"
+      }
+    },
+    "jornada-2026-12-31-2": {
+      "revision": 1,
+      "tag": "Almost midnight",
+      "title": "If the 850,000 years since Homo antecessor lived at Atapuerca, Spain, were a single day, how many seconds before midnight would Columbus have reached the Americas?",
+      "detail": "Some of the oldest human remains in Europe turned up in these hills near Burgos. The day starts with them, and midnight is striking right now.",
+      "unit": "seconds",
+      "math": "From 1492 to 2026 is 534 years. 534 ÷ 850,000 × 86,400 seconds = 54 seconds.",
+      "assumptions": "We use the round age given by the excavation team in 2026. A directly dated tooth gives between 772,000 and 949,000 years. Atapuerca has even older human remains, from another species.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "IPHES-CERCA · Atapuerca reveals a much more complete Homo antecessor population",
+          "fact": "Homo antecessor lived at Gran Dolina, in Atapuerca, about 850,000 years ago, according to the excavation team in July 2026."
+        },
+        {
+          "title": "CORDIS · A human fossil species in Western Europe could be close to a million years old",
+          "fact": "Homo antecessor probably lived between 772,000 and 949,000 years ago."
+        },
+        {
+          "title": "Junta de Extremadura · Atapuerca rewrites the history of the first Europeans",
+          "fact": "A face found at Sima del Elefante, attributed to Homo affinis erectus, is between 1.1 and 1.4 million years old."
+        }
+      ],
+      "reasoning": {
+        "heading": "All of history in 24 hours",
+        "steps": [
+          "On this clock, each second is worth almost ten years.",
+          "Columbus arrived a little over 500 years ago, so there's about a minute left until twelve.",
+          "It's 54 seconds. The Romans would reach Hispania almost four minutes before midnight, and you'd show up in the last few seconds."
+        ]
+      },
+      "calc": {
+        "intro": "We turn years into seconds of a single day.",
+        "rows": [
+          {
+            "label": "Years since 1492",
+            "value": "534"
+          },
+          {
+            "label": "Years since Homo antecessor",
+            "value": "÷ 850,000"
+          },
+          {
+            "label": "Seconds in a day",
+            "value": "× 86,400"
+          }
+        ],
+        "result": "Seconds to midnight"
+      }
+    },
+    "jornada-2026-12-31-3": {
+      "revision": 1,
+      "tag": "Traveling light",
+      "title": "Without leaving the couch, how many million kilometers did you travel around the Sun during all of 2026?",
+      "detail": "Tonight you complete the full lap. Seat belt fastened, glass raised.",
+      "unit": "million km",
+      "math": "Earth is 149.6 million km from the Sun. The full lap measures 2 × π × 149.6 = 940 million km.",
+      "assumptions": "We treat the orbit as a circle; it's really an almost round ellipse.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "NASA · Earth Fact Sheet",
+          "fact": "The average distance to the Sun is 149.598 million km, and the average orbital speed is 29.78 km/s."
+        }
+      ],
+      "reasoning": {
+        "heading": "A year is one lap",
+        "steps": [
+          "A year is exactly how long Earth takes to go around the Sun, which is about 150 million kilometers away.",
+          "The edge of a circle is a little over six times its radius: 6.28 × 150 is about 940.",
+          "That's 940 million km a year, almost 30 every second. Happy lap number 2027!"
+        ]
+      },
+      "calc": {
+        "intro": "We work out the edge of the circle Earth travels.",
+        "rows": [
+          {
+            "label": "Distance to the Sun",
+            "value": "149.6 million km"
+          },
+          {
+            "label": "From radius to full lap",
+            "value": "× 2 × π"
+          }
+        ],
+        "result": "Million km"
+      }
+    }
+  }
+}

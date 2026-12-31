@@ -1,0 +1,132 @@
+{
+  "id": "2026-12-04",
+  "theme": "Scales, grapes and satellites",
+  "questions": {
+    "jornada-2026-12-04-1": {
+      "revision": 1,
+      "tag": "Planetary scales",
+      "title": "If you put planets on a giant kitchen scale, how many Earths would it take to balance Jupiter?",
+      "detail": "Compare mass, not size: Jupiter on one side and Earths on the other until the needle points to zero. Scale not included.",
+      "unit": "Earths",
+      "math": "NASA gives 1,898.13 × 10²⁴ kg for Jupiter and 5.9722 × 10²⁴ kg for Earth: 1,898.13 ÷ 5.9722 ≈ 318 Earths.",
+      "assumptions": "Mass, not volume: by volume it would hold about 1,321 Earths, but Jupiter is far less dense.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "NASA · Jupiter Fact Sheet",
+          "fact": "Jupiter's mass: 1,898.13 × 10²⁴ kg; 317.83 times Earth's (by volume, 1,321.33)."
+        },
+        {
+          "title": "NASA · Earth Fact Sheet",
+          "fact": "Earth's mass: 5.9722 × 10²⁴ kg."
+        }
+      ],
+      "reasoning": {
+        "heading": "Big isn't the same as heavy",
+        "steps": [
+          "By size, more than a thousand Earths fit inside Jupiter. But it's a ball of gas: it weighs a lot less than its size suggests.",
+          "If Jupiter weighs about 1,900 septillion kilos (× 10²⁴) and Earth about 6, you get 1,900 ÷ 6 ≈ 317 Earths.",
+          "With NASA's figures, 1,898.13 ÷ 5.9722 = 317.83 Earths. It takes four times fewer Earths to match its weight than to fill it."
+        ]
+      },
+      "calc": {
+        "intro": "Jupiter's mass divided by Earth's mass (in septillions of kilos).",
+        "rows": [
+          {
+            "label": "Jupiter's mass",
+            "value": "1,898.13 × 10²⁴ kg"
+          },
+          {
+            "label": "Earth's mass",
+            "value": "÷ 5.9722 × 10²⁴ kg"
+          }
+        ],
+        "result": "Earths"
+      }
+    },
+    "jornada-2026-12-04-2": {
+      "revision": 1,
+      "tag": "Twelve crystals",
+      "title": "If every crystal on the Times Square New Year's Eve ball were a lucky grape, how many people could eat their twelve grapes?",
+      "detail": "In Spain, you eat twelve grapes at midnight on New Year's Eve, one per chime. Use the new ball that debuted to welcome 2026. No seeds and no choking.",
+      "unit": "people",
+      "math": "The new ball, the Constellation, has 5,280 crystals. At twelve per person: 5,280 ÷ 12 = 440 people.",
+      "assumptions": "Crystals on the Constellation ball unveiled in November 2025 (almost twice as many as the previous one). Twelve grapes per person, as Spanish and Latin American tradition demands.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "West Side Spirit · One Times Square rolls out new “Constellation” New Year's Eve ball, December 5, 2025",
+          "fact": "The new ball is 12.5 feet in diameter and has twice as many crystals as the previous one: 5,280."
+        },
+        {
+          "title": "NBC New York · How to get a crystal from Times Square New Year's Eve ball",
+          "fact": "The Constellation ball has 5,280 crystals, almost twice as many as the previous one."
+        }
+      ],
+      "reasoning": {
+        "heading": "Thousands of crystals, twelve a head",
+        "steps": [
+          "The ball is almost four meters across and covered in crystals: it must be thousands, not hundreds.",
+          "If it had about 5,000 crystals, at twelve per person: 5,000 ÷ 12 ≈ 400 people.",
+          "With the new ball's 5,280 crystals: 5,280 ÷ 12 = 440 people. A big party, but just a drop among the million who usually fill the square."
+        ]
+      },
+      "calc": {
+        "intro": "Each crystal, one grape; twelve grapes per person.",
+        "rows": [
+          {
+            "label": "Crystals on the ball",
+            "value": "5,280"
+          },
+          {
+            "label": "Grapes per person",
+            "value": "÷ 12"
+          }
+        ],
+        "result": "People"
+      }
+    },
+    "jornada-2026-12-04-3": {
+      "revision": 1,
+      "tag": "Orbital handout",
+      "title": "If the Starlink satellites in orbit were shared among all the countries in the UN, how many would each one get?",
+      "detail": "Every Starlink still in orbit as of November 9, 2026, split evenly among the 193 member states. Like handing out candy, but 500 km up.",
+      "unit": "satellites",
+      "math": "Jonathan McDowell's catalog counts 11,204 Starlinks in orbit. Divided among 193 countries: about 58 satellites per country.",
+      "assumptions": "Satellites in orbit as of November 9, 2026, working or not (11,190 are working). The figure changes almost every week with new launches.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Jonathan McDowell · Starlink Statistics",
+          "fact": "As of November 9, 2026: 13,096 Starlinks launched, 11,204 in orbit and 11,190 working."
+        },
+        {
+          "title": "United Nations · Member States",
+          "fact": "The list of UN member states includes 193 countries."
+        }
+      ],
+      "reasoning": {
+        "heading": "Thousands of satellites, fewer than two hundred countries",
+        "steps": [
+          "SpaceX launches dozens of satellites every few weeks and already has more than the rest of the world put together: we're talking thousands.",
+          "With about 10,000 satellites among about 200 countries: 10,000 ÷ 200 = 50 per country.",
+          "With the actual figure, 11,204 ÷ 193 = 58.05 satellites per country. The number goes up and down: SpaceX launches new satellites while the old ones fall and burn up in the atmosphere."
+        ]
+      },
+      "calc": {
+        "intro": "The Starlinks in orbit, split evenly.",
+        "rows": [
+          {
+            "label": "Starlinks in orbit",
+            "value": "11,204"
+          },
+          {
+            "label": "UN member states",
+            "value": "÷ 193"
+          }
+        ],
+        "result": "Satellites per country"
+      }
+    }
+  }
+}

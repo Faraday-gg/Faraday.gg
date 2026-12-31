@@ -1,0 +1,135 @@
+{
+  "id": "2027-02-09",
+  "theme": "Luxury bananas, brushes and bulls",
+  "questions": {
+    "jornada-2027-02-09-1": {
+      "revision": 1,
+      "tag": "Fresh art",
+      "title": "For the price of artist Maurizio Cattelan's banana taped to a wall, how many million ordinary 30-cent bananas could you buy?",
+      "detail": "In 2024 a businessman paid 6.2 million dollars for the piece. A few days later he ate it in front of reporters.",
+      "unit": "million bananas",
+      "math": "6.2 million dollars ÷ 0.30 = 20.7 million bananas.",
+      "assumptions": "30 cents is roughly what each banana cost the artist at a store in Miami. Duct tape not included.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Comedian (artwork)",
+          "fact": "In November 2024 it sold for 6.2 million dollars; the artist bought the bananas for about 30 cents each."
+        }
+      ],
+      "reasoning": {
+        "heading": "You're paying for the certificate",
+        "steps": [
+          "What you buy isn't the fruit, but a piece of paper explaining how to tape it up. The banana gets replaced when it turns ugly.",
+          "One dollar buys you three bananas; a million, more than three million.",
+          "With 6.2 million dollars, 20.7 million. Taping them all up would take quite a bit of tape."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the price of the piece by one banana.",
+        "rows": [
+          {
+            "label": "Price of the piece",
+            "value": "$6,200,000"
+          },
+          {
+            "label": "One banana",
+            "value": "÷ $0.30"
+          },
+          {
+            "label": "To see it in millions",
+            "value": "÷ 1,000,000"
+          }
+        ],
+        "result": "Millions of bananas"
+      }
+    },
+    "jornada-2027-02-09-2-v2": {
+      "revision": 1,
+      "tag": "No time to waste",
+      "title": "On average, how many days did it take Vincent van Gogh to finish an oil painting?",
+      "detail": "He started painting late, at almost 30, and died at 37. In that time he made about 1,000 oils and sold hardly any.",
+      "unit": "days",
+      "math": "Ten years is 3,650 days. Divided by 1,000 oils: one every 3.65 days.",
+      "assumptions": "We count his whole decade as an artist and every painting he's estimated to have made, according to a 2026 study. Today 840 survive. Drawings and watercolors aren't included.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "The Art Newspaper · Why did Van Gogh sign his paintings simply as ‘Vincent’?",
+          "fact": "Van Gogh painted about 1,000 pictures, of which 840 survive, according to the study by Julia Engelmayer published by the Van Gogh Museum."
+        },
+        {
+          "title": "Wikipedia · Vincent van Gogh",
+          "fact": "He created all of his work in just over a decade."
+        }
+      ],
+      "reasoning": {
+        "heading": "Almost two a week",
+        "steps": [
+          "1,000 paintings in ten years is 100 a year.",
+          "A year has 52 weeks, so that's almost two a week.",
+          "One every 3.65 days. In his final months he was making almost a painting a day. The oil hadn't even dried."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the days of his career by the paintings.",
+        "rows": [
+          {
+            "label": "Years painting",
+            "value": "10"
+          },
+          {
+            "label": "Days per year",
+            "value": "× 365"
+          },
+          {
+            "label": "Oil paintings",
+            "value": "÷ 1,000"
+          }
+        ],
+        "result": "Days per painting"
+      }
+    },
+    "jornada-2027-02-09-3": {
+      "revision": 1,
+      "tag": "The bull on the hill",
+      "title": "How many times taller than a real bull are the Osborne bulls, the giant black silhouettes along Spain's highways?",
+      "detail": "They were born in 1956 as an ad for a brandy. When someone tried to remove them, people protested, and there they still are, no longer saying what they advertise.",
+      "unit": "times",
+      "math": "The silhouette is 14 m tall; a fighting bull, around 1.5 m to the top of its back. 14 ÷ 1.5 = 9.3 times.",
+      "assumptions": "The height of the real bull is an assumption. There are also some smaller silhouettes, 7 meters tall.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Osborne bull",
+          "fact": "The large silhouettes are 14 meters tall and weigh 4 metric tons; in July 2022 there were 92 left."
+        }
+      ],
+      "reasoning": {
+        "heading": "Four tons of sheet metal",
+        "steps": [
+          "A fighting bull comes up to about your chest. Best not to check.",
+          "The silhouette is as tall as a five-story building.",
+          "It's 9.3 times taller. And it doesn't charge, which is why it's so well loved."
+        ]
+      },
+      "calc": {
+        "intro": "We divide one height by the other.",
+        "rows": [
+          {
+            "label": "Osborne bull",
+            "value": "14 m"
+          },
+          {
+            "label": "A real bull",
+            "value": "÷ 1.5 m"
+          }
+        ],
+        "result": "Times taller"
+      },
+      "image": {
+        "alt": "The black silhouette of the Osborne bull above a freshly harvested grain field"
+      }
+    }
+  }
+}
