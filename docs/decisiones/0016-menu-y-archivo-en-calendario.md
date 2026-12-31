@@ -1,7 +1,11 @@
-# 0016 — Menú hamburguesa en el juego y archivo en calendario
+# 0016. Menú hamburguesa en el juego y archivo en calendario
 
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-10
 - **Quién:** Luis, con Claude Code
+- **Tema:** interfaz
+- **Cambiada por:** [0103](0103-portada-en-una-pantalla.md)
+- **Nota:** El calendario ya solo está en el menú, no en la portada.
 
 ## Contexto
 Dentro del juego solo había una flecha para volver a la portada: para jugar otro día había que salir, bajar hasta el archivo y elegirlo. Y el archivo de la portada ([0015](0015-portada-sencilla.md)) era una lista de texto que a Luis no le gustaba. El de Fermi.gg (una cuadrícula de casillas coloreadas según si se jugó) estaba mejor planteado, pero tampoco le convencía. Pidió un archivo nuevo, divertido, coherente con la web, que invite a hacer clic y con alguna animación suave, en la portada y accesible desde el juego.

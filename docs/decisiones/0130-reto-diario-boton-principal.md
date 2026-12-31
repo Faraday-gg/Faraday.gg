@@ -1,8 +1,10 @@
 # 0130. El reto diario, botón principal de la portada
 
-- **Estado:** implementada
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-29
 - **Quién:** Luis, con Claude
+- **Tema:** interfaz
+- **Cambiada por:** [0148](0148-pulido-general-y-tema-electrico.md)
 
 ## Contexto
 

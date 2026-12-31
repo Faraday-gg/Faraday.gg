@@ -1,13 +1,15 @@
 # 0151. Corregir la cifra de una pregunta ya jugada subiendo su revisión
 
-- **Estado:** vigente. Luis la aceptó el 2026-12-27. Cambia una norma de Álvaro ([0088](0088-conservar-referencias-publicadas.md))
+- **Estado:** vigente
 - **Fecha:** 2026-12-27
 - **Quién:** Luis, con Claude Code
+- **Tema:** contenido
+- **Nota:** Cambia una norma de Álvaro, la [0088](0088-conservar-referencias-publicadas.md).
 - **Relación:** amplía la [0088](0088-conservar-referencias-publicadas.md). Sin migración
 
 ## Contexto
 
-Luis pidió auditar todas las preguntas porque ninguna respuesta puede salir de un dato inventado o antiguo. La auditoría encontró fallos también en las que ya se han jugado ([lista completa](../mejoras/auditoria-2026-12-correcciones.md)). Siguen en el archivo y se pueden jugar cualquier día, pero la 0088 conserva para siempre la cifra con la que se publicaron: corregir el repositorio no servía de nada.
+Luis pidió auditar todas las preguntas porque ninguna respuesta puede salir de un dato inventado o antiguo. La auditoría encontró fallos también en las que ya se han jugado ([lista completa](../../research/auditoria-2026-12.md)). Siguen en el archivo y se pueden jugar cualquier día, pero la 0088 conserva para siempre la cifra con la que se publicaron: corregir el repositorio no servía de nada.
 
 ## Decisión
 

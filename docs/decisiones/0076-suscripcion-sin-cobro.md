@@ -1,8 +1,11 @@
 # 0076. La suscripción, sin el cobro: plan, tope de duelos y ventajas
 
-- **Estado:** propuesta (código en la rama `feat/suscripcion`; la migración `20261116094407_suscripciones` está **aplicada** desde el 2026-11-16, ya con la columna `customer` de la 0077)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-16
 - **Quién:** Luis, con Claude Code
+- **Tema:** plus
+- **Cambiada por:** [0077](0077-cobro-con-stripe.md), [0099](0099-anuncios-para-continuar.md)
+- **Nota:** Los 5 duelos al día valen para todos y se puede seguir con un anuncio de prueba. Plus todavía no se vende.
 - **Sigue en:** la [0077](0077-cobro-con-stripe.md), el cobro con Stripe. La tabla `subscriptions` gana allí la columna `customer`.
 - **Concreta a:** la [0055](0055-tokenomics-suscripcion-y-mercado.md). Es la primera entrega de la fase 5.
 

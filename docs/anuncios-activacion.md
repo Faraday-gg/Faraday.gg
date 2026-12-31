@@ -2,41 +2,41 @@
 
 - **Estado:** pendiente. No hay dominio propio, ni cuenta de AdSense, ni variables en Vercel. Hoy las columnas muestran «Anuncio simulado».
 - **Fecha:** 2026-12-02
-- **Para:** Álvaro, que es quien tiene el panel de Vercel. Las cuentas de Google y AdSense las abre quien sea titular del sitio.
+- **Para:** Luis, que es quien tiene el panel de Vercel. Las cuentas de Google y AdSense las abre quien sea titular del sitio.
 - **Decisión:** [0143](decisiones/0143-anuncios-laterales.md). Código: [`lib/publicidad.mjs`](../lib/publicidad.mjs) (servidor) y [`dist/side-ads.js`](../dist/side-ads.js) (columnas).
 
 El código ya está hecho. Activar los anuncios reales es configurar tres paneles externos (dominio, AdSense y Vercel) y redesplegar producción. No hace falta tocar código.
 
-> **Ningún agente de IA crea cuentas, acepta condiciones ni contratos, ni introduce datos de pago o fiscales en nombre de nadie.** Los pasos marcados con **[panel externo]** los hace una persona con su propia sesión. Un agente puede ayudar a leer esta guía, a comprobar las URL públicas (`/ads.txt` y `/api/publicidad`) y a escribir la bitácora.
+> **Ningún agente de IA crea cuentas, acepta condiciones ni contratos, ni introduce datos de pago o fiscales en nombre de nadie.** Los pasos marcados con **[panel externo]** los hace una persona con su propia sesión. Un agente puede ayudar a leer esta guía, a comprobar las URL públicas (`/ads.txt` y `/api/publicidad`) y a anotar el resultado.
 
 ## Resumen
 
 | Paso | Dónde | Quién |
 | --- | --- | --- |
-| 1. Dominio en Vercel | **[panel externo]** registrador del dominio y Vercel | Álvaro |
+| 1. Dominio en Vercel | **[panel externo]** registrador del dominio y Vercel | Luis |
 | 2. Alta en AdSense y del sitio | **[panel externo]** AdSense | Titular del sitio, mayor de 18 años |
-| 3. Verificar el sitio | **[panel externo]** Vercel y AdSense | Álvaro y titular |
+| 3. Verificar el sitio | **[panel externo]** Vercel y AdSense | Luis y titular |
 | 4. Esperar la aprobación y desactivar los anuncios automáticos | **[panel externo]** AdSense | Titular |
 | 5. Crear los dos bloques de anuncios | **[panel externo]** AdSense | Titular |
 | 6. Mensaje de consentimiento («Privacidad y mensajes») | **[panel externo]** AdSense | Titular |
-| 7. Variables en Vercel, solo en Production | **[panel externo]** Vercel | Álvaro |
-| 8. Redesplegar producción | **[panel externo]** Vercel | Álvaro |
+| 7. Variables en Vercel, solo en Production | **[panel externo]** Vercel | Luis |
+| 8. Redesplegar producción | **[panel externo]** Vercel | Luis |
 | 9. Comprobar `/ads.txt` y `/api/publicidad` | Navegador | Cualquiera |
-| 10. Anotar en la bitácora | Repositorio, por PR | Quien lo haya hecho, o su agente |
+| 10. Anotar en `servicios.md` y `estado.md` | Repositorio, por PR | Quien lo haya hecho, o su agente |
 
 ## 1. Dominio en Vercel **[panel externo]**
 
 1. En Vercel, proyecto `faraday-gg` → **Settings** → **Domains** → **Add**. Escribe el dominio y sigue las instrucciones de DNS que da Vercel en el registrador.
 2. Decide cuál es el dominio principal (con `www` o sin él) y redirige el otro a ese. AdSense revisa el dominio que des de alta en el paso 2, así que tiene que ser el mismo.
 3. Espera a que Vercel marque el dominio como válido y con certificado.
-4. Anota el dominio en la tabla «Entornos y servicios» de [ARQUITECTURA.md](../ARQUITECTURA.md) (por PR).
+4. Anota el dominio en [servicios](servicios.md) (por PR).
 
 El dominio nuevo afecta también a otros servicios (las URL de redirección del inicio de sesión en Supabase y la URL de avisos de Stripe). Eso queda fuera de esta guía.
 
 ## 2. Alta en AdSense y del sitio **[panel externo]**
 
 1. La persona titular entra en <https://adsense.google.com> con su cuenta de Google y se da de alta. AdSense solo acepta a mayores de 18 años ([requisitos para participar](https://support.google.com/adsense/answer/9724?hl=es)). Las condiciones, los datos fiscales y los de pago los acepta y rellena esa persona.
-2. Da de alta el sitio con el dominio del paso 1, sin ruta: `tudominio.ejemplo`, no `faraday-gg.vercel.app`.
+2. Da de alta el sitio con el dominio del paso 1, sin ruta: `tudominio.ejemplo`, no `faraday-gg-two.vercel.app`.
 3. Copia el **ID de editor**, con la forma `ca-pub-` seguida de 16 cifras. No es secreto (aparece en el código de cualquier página con AdSense), pero tampoco hace falta escribirlo en el repositorio.
 
 ## 3. Verificar el sitio **[panel externo]**
@@ -69,7 +69,7 @@ Si `/ads.txt` da 404 con `ADSENSE_CLIENT` puesta, revisa que esté en Production
 En AdSense: **Anuncios** → **Por bloque de anuncios** → **Anuncios de display** ([crear un bloque de anuncios de display](https://support.google.com/adsense/answer/9274025?hl=es)).
 
 1. Crea un bloque llamado `Lateral izquierda`.
-2. En **Tamaño del anuncio**, elige **Adaptable**, que es lo que recomienda Google: los bloques de tamaño fijo tienen menos anuncios disponibles y suelen rendir menos. La columna ya fija el tamaño exacto en el propio bloque (160 × 600 o 300 × 600, según el hueco); Google admite fijar tamaños exactos en un bloque adaptable ([modificar el código de anuncio adaptable](https://support.google.com/adsense/answer/9183363?hl=es)). Si al comprobar (paso 9) los huecos salen vacíos o con otro tamaño, crea bloques de tamaño **Fijo** de 300 × 600, cambia los identificadores en Vercel y anótalo en la bitácora.
+2. En **Tamaño del anuncio**, elige **Adaptable**, que es lo que recomienda Google: los bloques de tamaño fijo tienen menos anuncios disponibles y suelen rendir menos. La columna ya fija el tamaño exacto en el propio bloque (160 × 600 o 300 × 600, según el hueco); Google admite fijar tamaños exactos en un bloque adaptable ([modificar el código de anuncio adaptable](https://support.google.com/adsense/answer/9183363?hl=es)). Si al comprobar (paso 9) los huecos salen vacíos o con otro tamaño, crea bloques de tamaño **Fijo** de 300 × 600, cambia los identificadores en Vercel y anótalo en [servicios](servicios.md#cambios).
 3. Pulsa **Guardar y obtener el código**. **No pegues ese código en la web**: el código ya existe. Solo hace falta el número que aparece en `data-ad-slot="…"`. Ese es el **identificador del bloque**.
 4. Repite con un bloque llamado `Lateral derecha`.
 5. Anota los dos identificadores para el paso 7 (solo cifras).
@@ -119,7 +119,7 @@ Con el navegador o con `curl`:
    - se ven las dos columnas en la portada (a partir de unos 1780 px de ventana; a 1440 px salen en ligas, comunidad, circuito o la sala de duelos, pero no en la portada, que ocupa casi todo el ancho);
    - no aparecen en un duelo en curso ni en el casino, Ascensión, Archivo Vivo o Traza;
    - «Configuración de privacidad y cookies» vuelve a abrir el aviso;
-   - no hay dos enlaces de privacidad: AdSense puede añadir por su cuenta un enlace o botón flotante para revocar el consentimiento ([API de mensajes](https://developers.google.com/funding-choices/fc-api-docs)). Si sale duplicado, se quita el nuestro del pie de `dist/index.html` en una PR y se anota en la bitácora.
+   - no hay dos enlaces de privacidad: AdSense puede añadir por su cuenta un enlace o botón flotante para revocar el consentimiento ([API de mensajes](https://developers.google.com/funding-choices/fc-api-docs)). Si sale duplicado, se quita el nuestro del pie de `dist/index.html` en una PR.
 5. En el móvil no aparecen columnas. Con una cuenta Plus, tampoco.
 6. En las herramientas de desarrollo del navegador, las peticiones de anuncios llevan `npa=1` (anuncios no personalizados; ver [personalización en las etiquetas](https://support.google.com/adsense/answer/7670312?hl=es)).
 
@@ -131,9 +131,9 @@ Los anuncios pueden tardar hasta una hora en salir después de crear los bloques
 - **Volver al simulado:** borra `ADSENSE_SLOT_LEFT` o `ADSENSE_SLOT_RIGHT` y redespliega.
 - **Pausar en Google sin tocar Vercel:** desde el panel de AdSense se pueden pausar o bloquear anuncios. Las columnas quedarían vacías, así que es mejor usar `ADS_DISABLED`.
 
-## Qué anotar en la bitácora
+## Qué anotar
 
-En `docs/bitacora/AAAA-MM.md`, por PR, una entrada por cada sesión en la que se toque un panel, aunque no salga bien. **Sin ID de editor, identificadores de bloque, datos fiscales ni de pago.**
+En la tabla «Cambios» de [servicios](servicios.md#cambios), por PR, una fila cada vez que se toque un panel, aunque no salga bien. **Sin ID de editor, identificadores de bloque, datos fiscales ni de pago.**
 
 - **Quién** y **fecha**.
 - **Dominio:** cuál se conectó en Vercel y cuál es el principal.
@@ -145,7 +145,7 @@ En `docs/bitacora/AAAA-MM.md`, por PR, una entrada por cada sesión en la que se
 - **Comprobaciones:** el resultado del paso 9.
 - **Si se usa `ADS_DISABLED`:** cuándo y por qué.
 
-Después, actualiza la fila de Google AdSense en «Entornos y servicios» de [ARQUITECTURA.md](../ARQUITECTURA.md) y el estado de la [0143](decisiones/0143-anuncios-laterales.md).
+Después, actualiza la fila de anuncios en [estado](estado.md), las variables en [servicios](servicios.md#variables-de-entorno) y el estado de la [0143](decisiones/0143-anuncios-laterales.md).
 
 ## Nota sobre `ads.txt` y las variables
 

@@ -1,8 +1,10 @@
 # 0097. Oferta común de Plus por modalidad
 
-- **Estado:** implementada; integración en `preprod`.
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-19
-- **Quién:** Álvaro, con Codex.
+- **Quién:** Álvaro, con Codex
+- **Tema:** plus
+- **Cambiada por:** [0099](0099-anuncios-para-continuar.md), [0100](0100-ascension-anuncios-y-curva.md), [0139](0139-plus-mensual-y-anual.md), [0160](0160-plus-y-valorar-en-su-momento.md)
 - **Continúa:** [0095](0095-plus-y-premios-de-traza.md), [0076](0076-suscripcion-sin-cobro.md) y [0077](0077-cobro-con-stripe.md).
 
 ## Contexto
@@ -39,6 +41,6 @@ El límite común de 400 faradios, el premio de bot, los rendimientos decrecient
 
 ## Consecuencias
 
-Las futuras modalidades incorporan un contenedor y registran su contexto, en lugar de copiar el diseño. No hay migraciones ni dependencias nuevas. Persisten los pendientes de Stripe y las migraciones históricas de Traza.
+Las futuras modalidades incorporan un contenedor y registran su contexto, en lugar de copiar el diseño. No hay migraciones ni dependencias nuevas. Persisten los pendientes de Stripe.
 
 La auditoría detecta además una discrepancia previa: el contador de duelos cuenta estados distintos de `waiting`, incluidas salas canceladas, aunque la 0076 describe que solo cuenta partidas iniciadas. Esta entrega muestra la cifra del servidor; su corrección se registra como mejora independiente.

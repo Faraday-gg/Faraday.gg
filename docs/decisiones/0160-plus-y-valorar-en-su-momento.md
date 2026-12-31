@@ -1,8 +1,10 @@
 # 0160. Plus y la valoración salen en su momento, y nunca dos ventanas a la vez
 
-- **Estado:** implementada; la ventana de Plus no sale en la web publicada hasta que se pueda contratar
+- **Estado:** sin encender
 - **Fecha:** 2026-12-30
-- **Quién:** Claude Code, por encargo de Luis («que aparezca el pop-up del premium en el momento justo» y «lo de valorar la app en el momento justo»)
+- **Quién:** Luis, con Claude Code
+- **Tema:** plus
+- **Nota:** La ventana de Plus espera a que se pueda contratar, y la de valorar, a que la app esté en la tienda. El gestor `dist/momentos.js` ya reparte la invitación a los avisos.
 
 ## Contexto
 

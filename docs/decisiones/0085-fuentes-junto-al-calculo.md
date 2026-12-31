@@ -1,8 +1,9 @@
 # 0085. Explicar de dónde sale cada cifra del cálculo
 
-- **Estado:** propuesta
+- **Estado:** vigente
 - **Fecha:** 2026-11-17
 - **Quién:** Álvaro, con Codex
+- **Tema:** reto
 - **Amplía:** [0029, cálculo por pasos](0029-calculo-por-pasos.md) y [0048, cálculo en duelos](0048-calculo-y-sin-repetir-en-duelos.md).
 
 ## Contexto

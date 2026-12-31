@@ -1,7 +1,10 @@
-# 0046 — Preguntas para jugadores de España y de Latinoamérica
+# 0046. Preguntas para jugadores de España y de Latinoamérica
 
+- **Estado:** vigente
 - **Fecha:** 2026-11-12
 - **Quién:** Luis, con Claude Code
+- **Tema:** contenido
+- **Nota:** El sorteo del ámbito está en el código, pero la generación diaria no está encendida (0017).
 - **Modifica:** la [decisión 0013](0013-preguntas-de-cultura-general.md) (reparto de referentes y banco congelado) y la [decisión 0017](0017-jornada-diaria-generada-con-openai.md) (prompt del generador)
 
 ## Contexto

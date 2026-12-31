@@ -1,8 +1,10 @@
-# 0110 — Pie de página y páginas legales
+# 0110. Pie de página y páginas legales
 
-- **Estado:** aceptada, pendiente de completar los datos del titular antes de pasar a `main`.
-- **Fecha:** 2026-11-21.
-- **Quién:** Luis, con Claude Code.
+- **Estado:** vigente en parte
+- **Fecha:** 2026-11-21
+- **Quién:** Luis, con Claude Code
+- **Tema:** plataforma
+- **Cambiada por:** [0148](0148-pulido-general-y-tema-electrico.md), [0153](0153-denunciar-bloquear-y-borrar-la-cuenta.md), [0164](0164-desistimiento-y-titular.md)
 
 ## Contexto
 
@@ -25,7 +27,7 @@ La web guarda correos y nombres desde el inicio de sesión ([0022](0022-inicio-d
 
 ## Consecuencias
 
-- Antes de pasar a `main` hay que rellenar los cuatro marcadores `legal-pending` de `privacidad.html` y `terminos.html` (titular, NIF, domicilio, correo).
+- Los datos del titular (nombre, NIF, domicilio y correo) no están en el repositorio: se ponen al desplegar desde variables de entorno ([0164](0164-desistimiento-y-titular.md)).
 - Revisar estas páginas si se añaden anuncios reales, analítica, nuevos proveedores, o se activa el cobro: ahí hacen falta banner de consentimiento, condiciones de desistimiento concretas y la revisión con un abogado que pide la 0055.
 - Google Fonts envía la IP de cada visitante a Google; alojar las fuentes en `dist/` lo evitaría (anotado en mejoras).
 - Las URL públicas son `/legal/privacidad.html` y `/legal/terminos.html`, útiles para la configuración de Google, Apple, Discord, Twitch y Stripe.

@@ -1,7 +1,11 @@
-# 0021 — «Cómo se calcula» dentro de la tarjeta, foto ampliable y «Seguir jugando»
+# 0021. «Cómo se calcula» dentro de la tarjeta, foto ampliable y «Seguir jugando»
 
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-10
 - **Quién:** Luis, con Claude Code
+- **Tema:** interfaz
+- **Cambiada por:** [0132](0132-resumen-del-reto-diario.md), [0148](0148-pulido-general-y-tema-electrico.md)
+- **Nota:** «Seguir jugando» ya no sale en el resumen: lo sustituyen los últimos 7 días.
 - **Sustituye en parte a:** [0012](0012-tarjeta-de-respuesta-clara.md) (la fila de acciones y el panel de «Cómo se calcula»)
 
 ## Contexto

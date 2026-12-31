@@ -1,8 +1,10 @@
 # 0128. Chat público del lobby, también dentro de los juegos
 
-- **Estado:** sin uso desde el 2026-11-29: depende del lobby, retirado de la portada (ver 0124).
+- **Estado:** retirada
 - **Fecha:** 2026-11-27
 - **Quién:** Luis, con Claude
+- **Tema:** social
+- **Nota:** Depende del lobby, retirado de la portada ([0124](0124-lobby-publico-al-entrar.md)). `dist/chat-dock.js` se carga, pero sin el lobby no tiene mensajes que enseñar.
 
 ## Contexto
 

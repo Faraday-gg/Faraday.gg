@@ -1,8 +1,11 @@
 # 0044. Apuestas de faradios en los duelos 1 vs 1
 
-- **Estado:** propuesta (código en la rama `feat/apuestas-duelos`)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-12
 - **Quién:** Luis, con Claude Code
+- **Tema:** duelos
+- **Cambiada por:** [0060](0060-apuestas-en-bote.md), [0157](0157-freno-a-las-cuentas-en-serie.md)
+- **Nota:** Contra la banca solo se apuesta sin cuenta. Con cuenta es un bote.
 - **Relacionada con:** [0023](0023-duelos-1vs1.md) (duelos), [0024](0024-avatar-faradios-y-misiones.md) (faradios), [0027](0027-cofres.md) y [0036](0036-seis-cofres.md) (economía y riesgo con menores).
 
 > **Nota (2026-11-15):** la [0060](0060-apuestas-en-bote.md) cambia la mecánica para quien tiene cuenta: la apuesta pasa a ser un bote entre los dos jugadores, cobrado y pagado por el servidor. Sin cuenta sigue como aquí.

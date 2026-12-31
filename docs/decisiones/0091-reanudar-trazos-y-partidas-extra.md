@@ -1,9 +1,11 @@
 # 0091. Reanudar el dibujo, comparar trazos y seguir jugando
 
-- **Estado** — Implementada.
-- **Fecha** — 2026-11-18.
-- **Quién** — Álvaro, con Codex.
-- **Actualiza** — [Decisión 0087](0087-graficas-y-partida-extra.md) y [decisión 0090](0090-curva-editable-y-banco-de-historias.md).
+- **Estado:** vigente en parte
+- **Fecha:** 2026-11-18
+- **Quién:** Álvaro, con Codex
+- **Tema:** traza
+- **Cambiada por:** [0094](0094-revelacion-y-trazos-individuales.md)
+- **Actualiza:** [Decisión 0087](0087-graficas-y-partida-extra.md) y [decisión 0090](0090-curva-editable-y-banco-de-historias.md).
 
 El punto amarillo muestra hasta dónde llega el tramo continuo. Arrastrarlo extiende el trazo desde ese punto y conserva lo que ya estaba dibujado. Arrastrar el resto de la línea ajusta la curva. El avatar lateral gana tamaño y comunica su reacción con la animación.
 

@@ -1,11 +1,14 @@
-# 0022 — Inicio de sesión opcional con correo o Google, hecho desde el servidor
+# 0022. Inicio de sesión opcional con correo o Google, hecho desde el servidor
 
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-11
 - **Quién:** Luis, con Claude Code
-- **Estado:** aceptada (pendiente de configurar en Supabase y Google: ver [pasos](../mejoras/activar-inicio-de-sesion.md))
+- **Tema:** cuentas
+- **Cambiada por:** [0154](0154-que-se-guarda-al-crear-la-cuenta.md), [0155](0155-varios-dispositivos-se-suman.md)
+- **Nota:** Google funciona para cualquiera. El código por correo solo llega a las direcciones del equipo del proyecto hasta que haya un SMTP propio con dominio.
 
 ## Contexto
-No había forma de entrar en la app. El jugador se reconocía solo por un UUID anónimo en `localStorage` y en la cookie `faraday_jugador` ([decisión 0009](0009-jugador-sin-registro-con-cookie.md)), que no sirve para pasar de un dispositivo a otro. Luis pidió inicio de sesión por correo o con Google. Estaba apuntado como [idea](../ideas/login-con-supabase.md).
+No había forma de entrar en la app. El jugador se reconocía solo por un UUID anónimo en `localStorage` y en la cookie `faraday_jugador` ([decisión 0009](0009-jugador-sin-registro-con-cookie.md)), que no sirve para pasar de un dispositivo a otro. Luis pidió inicio de sesión por correo o con Google. Estaba apuntado como idea.
 
 ## Decisión
 - **Opcional.** Se sigue pudiendo jugar sin cuenta. En la portada hay un botón «Entrar» arriba a la derecha y en el menú, una sección «Tu cuenta».
@@ -27,7 +30,7 @@ No había forma de entrar en la app. El jugador se reconocía solo por un UUID a
 - **Apple:** estaba en la idea, pero necesita una cuenta de Apple Developer de pago. Se deja para más adelante.
 
 ## Consecuencias
-- Hasta que se configure Supabase (plantilla del correo con `{{ .Token }}`, URL de redirección, SMTP propio) y Google Cloud, el botón «Entrar» abre el diálogo, pero el correo no llega con código o Google no aparece. Los pasos están en [mejoras/activar-inicio-de-sesion.md](../mejoras/activar-inicio-de-sesion.md).
+- Hasta que se configure Supabase (plantilla del correo con `{{ .Token }}`, URL de redirección, SMTP propio) y Google Cloud, el botón «Entrar» abre el diálogo, pero el correo no llega con código o Google no aparece. Los pasos están en [la guía para publicar la app](../publicar-app-iphone.md#1-dominio-y-correo).
 - Por primera vez guardamos datos personales (el correo, y el nombre con Google) en `auth.users`. Antes de anunciarlo hace falta una política de privacidad y una forma de borrar la cuenta.
 - Supabase tiene un solo entorno: probar el inicio de sesión en una Preview de Vercel crea usuarios reales en producción.
 - Las Preview de Vercel tienen otra URL: hay que añadir `https://*-faraday-gg.vercel.app/**` (o la que corresponda) a las URL de redirección de Supabase para que Google funcione en ellas.

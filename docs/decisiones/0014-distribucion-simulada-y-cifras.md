@@ -1,7 +1,11 @@
-# 0014 — Distribución simulada, multiplicador animado y cifras más legibles
+# 0014. Distribución simulada, multiplicador animado y cifras más legibles
 
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-10
 - **Quién:** Luis, con Claude Code
+- **Tema:** interfaz
+- **Cambiada por:** [0020](0020-multiplicador-suave-y-cifras-geist.md), [0148](0148-pulido-general-y-tema-electrico.md)
+- **Nota:** Sigue la muestra simulada con menos de 30 respuestas.
 
 ## Contexto
 Con pocos jugadores, el gráfico de cada respuesta salía casi vacío. Luis pidió poblarlo con estimaciones simuladas, animar el multiplicador, mostrar de dónde sale el dato y separar las cifras, que se veían apretadas.

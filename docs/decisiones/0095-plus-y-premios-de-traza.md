@@ -1,8 +1,11 @@
 # 0095. Plus visible y premios de precisión en Traza
 
-- **Estado:** implementada; integración en `preprod`. El cobro real sigue sujeto a la configuración de la 0077.
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-19
-- **Quién:** Álvaro, con Codex.
+- **Quién:** Álvaro, con Codex
+- **Tema:** traza
+- **Cambiada por:** [0097](0097-modulo-plus-por-modalidad.md), [0139](0139-plus-mensual-y-anual.md), [0160](0160-plus-y-valorar-en-su-momento.md)
+- **Nota:** Los premios siguen igual. El cobro de Plus está apagado.
 - **Concreta:** [0055](0055-tokenomics-suscripcion-y-mercado.md), [0066](0066-cifras-de-la-economia-nueva.md), [0077](0077-cobro-con-stripe.md) y [0091](0091-reanudar-trazos-y-partidas-extra.md).
 
 ## Contexto
@@ -59,5 +62,5 @@ El perfil diario aumenta su emisión un 4,6 %. Completa el catálogo hacia el d�
 
 - No hay garantía de que una mayoría pulse Plus. Antes de afirmar una mejora de conversión harán falta impresiones de la oferta, clics, altas completadas, renovaciones y abandono. No se añade un servicio de analítica ni telemetría individual en esta entrega.
 - `ledger_daily`, motivo `traza`, permite auditar emisión real. Revisar los umbrales si el perfil diario supera el objetivo de gasto, aumenta la frecuencia de cofres o se acorta excesivamente la colección. No aumentar premios para corregir falta de clics en Plus.
-- Siguen pendientes la cuenta/configuración de Stripe, una prueba de cobro real y las condiciones de venta de la 0077. Tampoco se aplican las migraciones históricas de Traza en la base compartida: su disponibilidad en Vercel depende de ellas.
+- Siguen pendientes la cuenta/configuración de Stripe, una prueba de cobro real y las condiciones de venta de la 0077.
 - El tope común usa la comprobación y el pago separados que ya existían: dos fuentes distintas cobradas a la vez pueden sobrepasarlo. El premio de Traza y su cofre sí son idempotentes bajo concurrencia. Se registra el cierre atómico del tope como mejora aparte.

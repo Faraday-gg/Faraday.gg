@@ -1,10 +1,10 @@
 # 0081. El avatar en las tarjetas para compartir, y una tarjeta para los duelos
 
-- **Estado:** propuesta (código en la rama `feat/avatar-en-tarjetas`; sin migración)
+- **Estado:** vigente
 - **Fecha:** 2026-11-16
 - **Quién:** Luis, con Claude Code
+- **Tema:** social
 - **Amplía a:** la [0032](0032-tarjeta-para-stories.md) (tarjeta para stories) y la [0023](0023-duelos-1vs1.md) (duelos).
-- **Número:** la 0080 está reservada para las piezas que solo se ganan (rama `feat/piezas-que-se-ganan`, PR 121).
 
 ## Contexto
 
@@ -37,7 +37,7 @@ El texto que la acompaña dice el resultado, el rival, las rondas, el rango y la
 
 ## Alternativas descartadas
 
-- **Un clip de vídeo con el avatar bailando.** Es lo que mejor funcionaría en stories y TikTok, pero grabar el lienzo 3D a vídeo no va igual en todos los móviles (Safari) y los bailes aún no se eligen ([idea](../ideas/bailes-como-cosmeticos.md)). Queda para después.
+- **Un clip de vídeo con el avatar bailando.** Es lo que mejor funcionaría en stories y TikTok, pero grabar el lienzo 3D a vídeo no va igual en todos los móviles (Safari) y los bailes aún no se eligen. Queda para después.
 - **El avatar en la cabecera, pequeño.** Cabe sin mover nada, pero a ese tamaño no se distingue la ropa, que es lo que se quiere enseñar.
 - **El avatar del rival en la tarjeta de duelo.** Daría más contexto, pero enseña el avatar de otra persona en una imagen pública sin que lo haya decidido.
 - **Enseñar la vida restante en vez de las rondas.** Las rondas se entienden sin conocer el juego.

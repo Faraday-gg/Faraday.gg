@@ -1,8 +1,9 @@
 # 0067. Ediciones de colección: piezas numeradas de tirada cerrada
 
-- **Estado:** propuesta (código en la rama `feat/ediciones-de-coleccion`, montada sobre `feat/cifras-economia-nueva`; la migración `20261115171046_ediciones` está **aplicada el 15 de noviembre de 2026**)
+- **Estado:** vigente
 - **Fecha:** 2026-11-15
 - **Quién:** Luis, con Claude Code
+- **Tema:** economia
 - **Concreta a:** la [0055](0055-tokenomics-suscripcion-y-mercado.md). Es la primera entrega de la fase 3 («escasez»).
 
 ## Contexto

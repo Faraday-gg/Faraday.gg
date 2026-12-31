@@ -1,8 +1,9 @@
 # 0114. Golpes con gracia: quince reacciones más del avatar al tocarlo
 
-- **Estado:** aceptada (código en la rama `feat/avatar-golpes-graciosos`)
+- **Estado:** vigente
 - **Fecha:** 2026-11-21
 - **Quién:** Luis, con Claude Code
+- **Tema:** avatar
 
 ## Contexto
 

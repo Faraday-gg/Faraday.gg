@@ -1,8 +1,11 @@
 # 0029. «Cómo se calcula» como una cuenta por pasos
 
-- **Estado:** propuesta (código en la rama `feat/calculo-por-pasos`)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-12
 - **Quién:** Luis, con Claude Code
+- **Tema:** reto
+- **Cambiada por:** [0085](0085-fuentes-junto-al-calculo.md)
+- **Nota:** Las filas ya no se deducen de la cuenta: solo salen si están escritas para esa pregunta.
 
 ## Contexto
 

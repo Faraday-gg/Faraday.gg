@@ -1,8 +1,12 @@
-# 0112. Portal de duelos más visual
+# 0168. Portal de duelos más visual
 
-- **Fecha** · 2026-11-21.
-- **Estado** · Implementada.
-- **Cambia** · la portada de los duelos ([duelos 1 vs 1](0023-duelos-1vs1.md), [duelo de tres](0082-duelos-1vs1vs1.md), [clasificatorias](0043-clasificatorias-y-rangos.md) y [apuestas](0044-apuestas-en-duelos.md)).
+- **Estado:** vigente en parte
+- **Fecha:** 2026-11-21
+- **Quién:** Luis, con Claude Code
+- **Tema:** duelos
+- **Nota:** hasta el 2026-12-30 llevaba el número 0112, que estaba repetido.
+- **Cambiada por:** [0125](0125-duelos-en-todos-los-juegos.md)
+- **Cambia:** la portada de los duelos ([duelos 1 vs 1](0023-duelos-1vs1.md), [duelo de tres](0082-duelos-1vs1vs1.md), [clasificatorias](0043-clasificatorias-y-rangos.md) y [apuestas](0044-apuestas-en-duelos.md)).
 
 ## Problema
 

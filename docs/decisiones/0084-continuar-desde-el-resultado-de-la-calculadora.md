@@ -1,8 +1,9 @@
 # 0084. Continuar desde el resultado de la calculadora
 
-- **Estado** — Aceptada
-- **Fecha** — 2026-11-17
-- **Quién** — Álvaro, con Codex
+- **Estado:** vigente
+- **Fecha:** 2026-11-17
+- **Quién:** Álvaro, con Codex
+- **Tema:** interfaz
 - **Actualiza** el funcionamiento de `=` en la [decisión 0049](0049-calculadora-sencilla.md).
 
 ## Contexto

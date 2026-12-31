@@ -1,8 +1,10 @@
 # 0036. Seis cofres, cada uno con su cualidad y su precio
 
-- **Estado:** propuesta (código en la rama `feat/seis-cofres`)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-12
 - **Quién:** Luis, con Claude Code
+- **Tema:** economia
+- **Cambiada por:** [0063](0063-cofres-en-el-servidor.md), [0066](0066-cifras-de-la-economia-nueva.md), [0156](0156-dos-toques-no-gastan-ni-destruyen.md), [0165](0165-armario-sin-marcas.md)
 - **Amplía a:** la [0027](0027-cofres.md). Sustituye su apartado «Tres cofres» y sus reglas de qué cofre dan los niveles y las rachas. Todo lo demás de la 0027 (protecciones, batería, apertura, sin dinero real) sigue igual.
 
 > **Nota (2026-11-15):** la [0066](0066-cifras-de-la-economia-nueva.md) deja en la cuarta parte el lote por pieza repetida (10, 25, 45, 95 y 200 ≈) y cambia el cofre Chispa de las tres misiones del día por 40 ≈.

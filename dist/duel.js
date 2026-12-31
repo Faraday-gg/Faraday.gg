@@ -305,7 +305,7 @@
     // El juego elegido en el selector decide a qué son la partida rápida, los retos con código y la práctica.
     const estimation=chosenGame==='estimacion',meta=gameMeta(chosenGame);
     lastOfferMode=estimation&&window.Ranked?.mode()==='ranked'?'ranked':'duel';
-    // Portal de duelos (decisión 0112): un botón grande para jugar ya, los demás modos como fichas de color con su
+    // Portal de duelos (decisión 0168): un botón grande para jugar ya, los demás modos como fichas de color con su
     // icono, y los bloqueos con candado y nivel en vez de párrafos. Las reglas van como iconos y el detalle, plegado.
     const ranked=estimation&&window.Ranked?.unlocked()?Ranked.mode()==='ranked':false,rankedLevel=window.Ranked?.MIN_LEVEL||10;
     const record=stats.wins+stats.losses+stats.draws;

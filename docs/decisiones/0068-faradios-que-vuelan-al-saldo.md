@@ -1,8 +1,10 @@
 # 0068. Los faradios recogidos vuelan hasta el saldo, con sonido de cobro
 
-- **Estado:** propuesta (código en la rama `feat/faradios-vuelan-al-total`)
+- **Estado:** vigente
 - **Fecha:** 2026-11-15
 - **Quién:** Luis, con Claude Code
+- **Tema:** economia
+- **Nota:** También lo usa la guía al cobrar sus premios.
 
 ## Contexto
 

@@ -1,8 +1,10 @@
 # 0153. Denunciar, bloquear y borrar la cuenta
 
-- **Estado:** implementada en `borgesinmas/Aplicación-iOS`; pendiente de revisar y de **aplicar sus dos migraciones**
+- **Estado:** vigente
 - **Fecha:** 2026-12-29
 - **Quién:** Luis, con Claude Code
+- **Tema:** cuentas
+- **Nota:** La página de denuncias y el correo a los responsables están hechos y sin encender: falta `MODERATION_EMAILS`.
 - **Relación:** la necesita la [0152](0152-aplicacion-de-iphone.md); responde a la mejora «Moderación del chat público del lobby» de la [0128](0128-chat-del-lobby-en-todos-los-juegos.md)
 
 ## Contexto

@@ -1,7 +1,11 @@
-# 0009 — Jugador sin registro: cookie propia con el identificador anónimo
+# 0009. Jugador sin registro: cookie propia con el identificador anónimo
 
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-10
 - **Quién:** Luis, con Claude Code
+- **Tema:** cuentas
+- **Cambiada por:** [0022](0022-inicio-de-sesion-desde-el-servidor.md)
+- **Nota:** Con la sesión iniciada manda el jugador de la cuenta, no la cookie.
 
 ## Contexto
 Se juega sin registro. Cada navegador tenía un UUID anónimo solo en `localStorage`, igual que el progreso. Si el navegador vacía `localStorage` (Safari lo hace a los 7 días sin visitar la web), el jugador pierde su identificador y su progreso, aunque sus respuestas sigan en Supabase. Luis pidió reconocer al jugador sin que tenga que registrarse.
@@ -15,7 +19,7 @@ Se juega sin registro. Cada navegador tenía un UUID anónimo solo en `localStor
 
 ## Alternativas descartadas
 - **IP y huella del dispositivo (fingerprinting):** la IP y la huella son datos personales según el RGPD, y la huella necesita consentimiento previo, banner y política de privacidad. Además fallan con IP compartidas o cambiantes. Luis eligió no usarlas.
-- **Código o enlace para continuar en otro dispositivo:** útil, pero se deja para más adelante. La cookie no sirve entre dispositivos; para eso está la idea del [inicio de sesión](../ideas/login-con-supabase.md).
+- **Código o enlace para continuar en otro dispositivo:** útil, pero se deja para más adelante. La cookie no sirve entre dispositivos; para eso está el [inicio de sesión](0022-inicio-de-sesion-desde-el-servidor.md).
 - **Cookie escrita desde JavaScript:** Safari también la limita a 7 días. Una cookie `HttpOnly` puesta por el propio servidor no tiene ese límite.
 
 ## Consecuencias

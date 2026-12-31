@@ -1,8 +1,11 @@
 # 0043. Clasificatorias y rangos en los duelos, de Bronce a Científico
 
-- **Estado:** propuesta (código en la rama `feat/clasificatorias-rangos`; migración `20261116231953_rangos`, aplicada el 2026-11-17)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-12
 - **Quién:** Luis, con Claude Code
+- **Tema:** duelos
+- **Cambiada por:** [0157](0157-freno-a-las-cuentas-en-serie.md)
+- **Nota:** El nivel de quien tiene cuenta es el del servidor, no el del navegador.
 - **Amplía:** la [0023](0023-duelos-1vs1.md), que dejaba fuera «divisiones y clasificación por puntos».
 
 ## Contexto
@@ -64,7 +67,7 @@ K = 36   (ganar a un igual: +18; perder: −18)
 
 ## Limitación: el nivel lo declara el navegador
 
-El nivel vive en el navegador (`dist/progress.js`, `levelOf(xp)`) y llega al servidor con el perfil del duelo, como hasta ahora. El servidor **sí** rechaza `buscar` en clasificatoria con nivel menor que `RANKED_MIN_LEVEL = 10` (403), pero no puede comprobar que ese nivel sea verdad: quien edite su `localStorage` puede entrar antes. Se arreglará cuando el progreso viva en el servidor (ver [idea de inicio de sesión](../ideas/login-con-supabase.md)).
+El nivel vive en el navegador (`dist/progress.js`, `levelOf(xp)`) y llega al servidor con el perfil del duelo, como hasta ahora. El servidor **sí** rechaza `buscar` en clasificatoria con nivel menor que `RANKED_MIN_LEVEL = 10` (403), pero no puede comprobar que ese nivel sea verdad: quien edite su `localStorage` puede entrar antes. Se arreglará cuando el progreso viva en el servidor ([0022](0022-inicio-de-sesion-desde-el-servidor.md)).
 
 ## Alternativas descartadas
 
@@ -76,7 +79,6 @@ El nivel vive en el navegador (`dist/progress.js`, `levelOf(xp)`) y llega al ser
 
 ## Consecuencias
 
-- Hasta que se aplique la migración, la clasificatoria no funciona en Vercel (503); en local, sí.
 - Alguien con dos navegadores puede buscar clasificatoria a la vez desde los dos y ganarse a sí mismo. No se intenta impedir por ahora (sin cuentas no hay forma fiable); si pasa, se puede limitar los PR contra el mismo rival en el mismo día.
 - La búsqueda mira solo los 5 duelos en espera más recientes de los dos modos. Si hubiera mucha gente en partida rápida normal, una clasificatoria en espera podría no verse: entonces conviene filtrar por modo en la consulta.
 - No hay temporadas ni reinicio de rangos. Si se añaden, basta con bajar `rating` hacia la media al empezar cada temporada.

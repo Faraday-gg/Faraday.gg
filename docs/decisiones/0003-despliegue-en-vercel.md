@@ -1,8 +1,11 @@
 # 0003. Despliegue en Vercel con una función que usa el esquema de Supabase
 
-- **Estado:** aceptada (PR #7). La [0006](0006-vercel-hobby-en-la-cuenta-de-alvaro.md) la sustituye en parte: propietario del proyecto de Vercel y repositorio.
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-09
-- **Quién:** Álvaro (con Claude); para revisión de Luis
+- **Quién:** Álvaro, con Claude
+- **Tema:** plataforma
+- **Cambiada por:** [0005](0005-contenido-servido-desde-supabase.md), [0006](0006-vercel-hobby-en-la-cuenta-de-alvaro.md)
+- **Nota:** El contenido se lee de Supabase y se publica al desplegar producción, no al llegar la primera respuesta.
 
 ## Contexto
 

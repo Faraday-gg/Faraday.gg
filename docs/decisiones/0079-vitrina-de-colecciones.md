@@ -1,8 +1,10 @@
 # 0079. Vitrina de colecciones
 
-- **Estado:** propuesta (código en la rama `feat/vitrina`; la migración `20261116102311_vitrinas` está **aplicada** desde el 2026-11-16)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-16
 - **Quién:** Luis, con Claude Code
+- **Tema:** economia
+- **Cambiada por:** [0142](0142-mercado-rediseno.md), [0153](0153-denunciar-bloquear-y-borrar-la-cuenta.md)
 - **Concreta a:** la [0055](0055-tokenomics-suscripcion-y-mercado.md). Es la segunda y última entrega de la fase 6, después de las órdenes de compra ([0078](0078-ordenes-de-compra-y-lista-de-deseos.md)).
 
 ## Contexto

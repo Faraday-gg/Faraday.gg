@@ -116,7 +116,7 @@ No marques «Nombre»: no se pide el real. Entrar con Apple no añade nada. Si u
 Tres preguntas nuevas cada día y una sola regla: gana quien más se acerca. Reta a tus amigos, dibuja gráficas reales y viaja a fotos de otra época.
 ```
 
-**Descripción** (1.875/4.000 caracteres).
+**Descripción** (1.805/4.000 caracteres). No dice que las preguntas más votadas salgan en el reto porque hoy no salen ([mejoras](mejoras/README.md#antes-de-publicar-la-app)).
 
 ```text
 ¿Cuántas hormigas pesan lo mismo que tú? ¿Cuánto mide una torre que has visto mil veces? No hace falta saberlo. Hace falta acercarse.
@@ -142,7 +142,7 @@ CON TUS AMIGOS
 Monta una liga con tu grupo: cada semana gana quien más se acerca. Chatea con tus amigos y rétalos cuando quieras.
 
 TUS PREGUNTAS
-Propón una pregunta y vota las de los demás. Las tres más votadas de la semana salen el lunes en el reto de todos.
+Propón una pregunta y vota las de los demás.
 
 TU PERSONAJE
 Juega para subir de nivel, cumplir misiones y conseguir medallas, y viste a tu personaje a tu manera.
@@ -172,7 +172,7 @@ https://[dominio]
 
 **Condiciones de uso:** no tienen casilla. Están en `https://[dominio]/legal/terminos.html` y dentro de la app.
 
-Abre las cuatro direcciones en una ventana privada antes de enviar. La de ayuda ya está hecha, pero **no se verá hasta que esta versión llegue a producción**, y tienen que enseñar tu nombre, tu NIF, tu dirección y el correo. Si falta un dato en Vercel, la página sale sin él y no avisa.
+Abre las cuatro direcciones en una ventana privada antes de enviar. Tienen que enseñar tu nombre, tu NIF, tu dirección y el correo. Si falta un dato en Vercel, la página sale sin él y no avisa.
 
 **Versión:** `1.0.0`. **Copyright** (pon el año en que se publique):
 
@@ -269,6 +269,7 @@ Haptic feedback; an optional daily reminder scheduled on the device (menu > "Avi
 
 - «Continuar con Apple» sale en la app y funciona. Si no, no la envíes: las notas lo mencionan.
 - Un correo ajeno al equipo recibe su código al crear una cuenta.
+- `OPENAI_API_KEY` está puesta en Vercel. Las notas dicen que OpenAI revisa las preguntas propuestas: sin la clave no es verdad, y hay que quitar esa frase.
 - Las denuncias llegan por correo a los responsables: prometemos mirarlas en 24 horas.
 - No queda ningún `[corchete]` en lo que has pegado.
 

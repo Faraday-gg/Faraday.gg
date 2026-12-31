@@ -1,7 +1,9 @@
-# 0048 — «Cómo se calcula» y preguntas sin repetir en los duelos
+# 0048. «Cómo se calcula» y preguntas sin repetir en los duelos
 
+- **Estado:** vigente
 - **Fecha:** 2026-11-14
 - **Quién:** Luis, con Claude Code
+- **Tema:** duelos
 - **Modifica:** los duelos de la [decisión 0023](0023-duelos-1vs1.md) (también las clasificatorias, que son duelos) y reutiliza el panel de la [decisión 0029](0029-calculo-por-pasos.md)
 
 ## Contexto

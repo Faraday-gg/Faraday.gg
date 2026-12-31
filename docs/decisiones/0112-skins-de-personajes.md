@@ -1,8 +1,11 @@
 # 0112. Skins completas de personajes
 
-- **Estado:** propuesta (código en la rama `feat/skins-de-personajes`)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-21
 - **Quién:** Luis, con Claude Code
+- **Tema:** avatar
+- **Cambiada por:** [0146](0146-armario-ampliado-y-trajes.md), [0165](0165-armario-sin-marcas.md)
+- **Nota:** El hueco de skins sigue; los cuatro personajes ajenos ya no están.
 - **Amplía:** el [avatar en 3D](0025-avatar-3d.md) y las [marcas reales en la tienda](0026-marcas-reales-en-la-tienda.md), con el mismo riesgo legal que aquella, aquí más alto.
 
 ## Contexto

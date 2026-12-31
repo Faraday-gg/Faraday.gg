@@ -1,8 +1,9 @@
 # 0140. Ascensión: 45 segundos por respuesta
 
-- **Estado:** aceptada
+- **Estado:** vigente
 - **Fecha:** 2026-12-02
 - **Quién:** Luis, con Claude
+- **Tema:** ascension
 
 ## Contexto
 

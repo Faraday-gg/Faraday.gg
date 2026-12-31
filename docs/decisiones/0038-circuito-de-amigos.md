@@ -1,8 +1,10 @@
 # 0038. Referidos: el «Circuito» de amigos
 
-- **Estado:** aceptada (código fusionado en `preprod` con la PR #59; la migración `20261112140721_referidos` se aplicó el 12 de noviembre de 2026)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-12
 - **Quién:** Luis, con Claude Code
+- **Tema:** social
+- **Cambiada por:** [0064](0064-premios-del-circuito-en-el-servidor.md), [0148](0148-pulido-general-y-tema-electrico.md), [0157](0157-freno-a-las-cuentas-en-serie.md)
 
 > **Nota (2026-11-15):** la [0064](0064-premios-del-circuito-en-el-servidor.md) cambia quién entrega los premios a quien tiene cuenta: los reparte el servidor. Las reglas del Circuito no cambian.
 

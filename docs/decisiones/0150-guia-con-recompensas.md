@@ -1,8 +1,10 @@
 # 0150. Guía de la web con recompensas, por capítulos y sin molestar
 
-- **Estado:** aceptada; en producción desde el 2026-12-26 (PR #217 y #218)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-12-26
 - **Quién:** Luis, con Claude Code
+- **Tema:** interfaz
+- **Cambiada por:** [0157](0157-freno-a-las-cuentas-en-serie.md)
 - **Relación:** paga como la bienvenida y el pase ([0133](0133-pase-de-batalla-de-misiones.md)), con el libro contable de la [0057](0057-libro-contable-de-faradios.md); amplía el tope de la primera subida de la [0065](0065-cierre-de-la-economia-en-el-servidor.md); usa el vuelo de faradios de la [0068](0068-faradios-que-vuelan-al-saldo.md) y el estilo de la [0148](0148-pulido-general-y-tema-electrico.md). Sin migración.
 
 ## Contexto

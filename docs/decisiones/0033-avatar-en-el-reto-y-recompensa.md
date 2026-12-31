@@ -1,8 +1,11 @@
 # 0033. El avatar reacciona en el reto diario y los aciertos se celebran
 
-- **Estado:** propuesta (código en la rama `feat/avatar-reacciones`)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-12
 - **Quién:** Luis, con Claude Code
+- **Tema:** reto
+- **Cambiada por:** [0096](0096-celebraciones-por-resultado.md), [0132](0132-resumen-del-reto-diario.md), [0147](0147-gestos-de-pago-y-celebraciones-en-dos-pasos.md), [0148](0148-pulido-general-y-tema-electrico.md)
+- **Nota:** Los tramos están ahora en `dist/celebrations.js`. En el resumen no se ve el avatar.
 - **Amplía a:** la [0028](0028-avatar-de-mujer-y-animaciones.md) (animación del avatar) y la [0012](0012-tarjeta-de-respuesta-clara.md) (tarjeta de respuesta). Cambia de la 0012 un detalle: entre 1,1× y 1,9×, la etiqueta «Te pasaste» / «Corto» pasa a decir «¡Muy cerca!». Convive con la [0030](0030-momento-casi-casi.md) (momento «¡Casi casi!», menos de 1,1×), que entró en `preprod` mientras se hacía esta: ver «Convivencia con el momento ¡Casi casi!».
 
 ## Contexto

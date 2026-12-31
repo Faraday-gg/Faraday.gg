@@ -1,8 +1,10 @@
-# 0115 — Postura, escala y apoyo en Archivo Vivo
+# 0115. Postura, escala y apoyo en Archivo Vivo
 
-- **Fecha** · 2026-11-21.
-- **Estado** · Aceptada.
-- **Antecedentes** · [Primera persona](0109-archivo-vivo-primera-persona.md) y [ampliación del catálogo](0111-ampliacion-archivo-vivo.md).
+- **Estado:** vigente
+- **Fecha:** 2026-11-21
+- **Quién:** Álvaro, con Codex
+- **Tema:** archivo-vivo
+- **Antecedentes:** [Primera persona](0109-archivo-vivo-primera-persona.md) y [ampliación del catálogo](0111-ampliacion-archivo-vivo.md).
 
 ## Postura y cámara
 

@@ -1,8 +1,10 @@
 # 0117. Mesas del Salón a pantalla completa, tapete de ruleta y Texas Hold'em
 
-- **Estado:** prototipo para revisión
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-21
 - **Quién:** Luis, con Claude
+- **Tema:** salon
+- **Cambiada por:** [0120](0120-salon-mesas-en-la-sala-y-crash.md), [0141](0141-salon-saldo-sonidos-y-reloj.md)
 
 ## Contexto
 

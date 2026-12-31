@@ -1,7 +1,10 @@
-# 0047 — Probador del avatar y cartas de la tienda
+# 0047. Probador del avatar y cartas de la tienda
 
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-12
 - **Quién:** Luis, con Claude Code
+- **Tema:** avatar
+- **Cambiada por:** [0148](0148-pulido-general-y-tema-electrico.md)
 - **Modifica:** la presentación del armario de la [decisión 0025](0025-avatar-3d.md)
 
 ## Contexto

@@ -1,8 +1,10 @@
 # 0135. Amigos: buscar por nombre de usuario, personaje a la vista, chat y retos
 
-- **Estado:** implementada (migración `20261201120000_amigos_solicitudes` aplicada el 2026-12-01)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-12-01
 - **Quién:** Luis, con Claude Code
+- **Tema:** social
+- **Cambiada por:** [0148](0148-pulido-general-y-tema-electrico.md)
 
 ## Contexto
 
@@ -22,7 +24,7 @@ En el cajón «Amigos y ligas» solo se podía hacer amigos con el enlace de ami
 - Cada resultado lleva un **identificador de búsqueda** (`token`, un resumen SHA-256 del jugador y el ámbito): no es su invitación (que haría amigos al instante) ni su hash. Para pedir amistad (`solicitar`) se manda el apodo y ese identificador, y el servidor vuelve a buscar.
 - La amistad pedida así es una **solicitud**: una fila de `social_contacts` con `requested_by` (quien la pidió). No cuenta como amistad (ni chat, ni lista, ni lobby) hasta que el otro la acepta (`aceptar`, que pone `requested_by` a null). `rechazar` borra la fila (sirve también para cancelar la propia). Si los dos se la piden, la segunda acepta la primera; si uno abre el enlace del otro, también.
 - Como mucho 30 solicitudes sin responder por jugador.
-- Migración `20261201120000_amigos_solicitudes`: añade `requested_by` y da permiso de borrado a `service_role`. Mientras no esté aplicada, la lista funciona como antes y `solicitar` responde que aún no está disponible.
+- Migración `20261201120000_amigos_solicitudes`: añade `requested_by` y da permiso de borrado a `service_role`.
 
 ### Personaje, en línea y novedades
 

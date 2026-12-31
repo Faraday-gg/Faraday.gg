@@ -1,8 +1,9 @@
 # 0167. Temporada 2 del pase, «La feria del buen ojo», y pista Plus sin faradios
 
-- **Estado:** aprobada por Luis e implementada, sin publicar
+- **Estado:** vigente
 - **Fecha:** 2026-12-30
-- **Quién:** decide Luis; lo hace Claude Code
+- **Quién:** Luis, con Claude Code
+- **Tema:** economia
 - **Cambia:** los premios de Plus de la [0133](0133-pase-de-batalla-de-misiones.md) y la [0163](0163-premios-de-plus-a-la-vista.md)
 
 ## Contexto
@@ -33,6 +34,6 @@ El ritmo sale de `node scripts/simular-economia.mjs pase t2`, jugando solo contr
 
 - Aceptado: si un nivel Plus que daba faradios se quedó a medias justo antes de publicar, pagado y sin apuntar, al reintentarlo llega además la pieza. Como mucho regala una, y aún no hay jugadores.
 - El 29 de marzo hace falta otra temporada, o no hay pase.
-- Faltan por escribir los retos diarios del 2 al 28 de marzo (27 días, 81 preguntas). Sin ellos no se llega a este ritmo.
+- Este ritmo cuenta con los retos diarios, que están escritos hasta el 28 de marzo de 2027 ([0145](0145-jornadas-a-mano-hasta-marzo.md)).
 - El pase gratuito suma unos 30 faradios al día. A quien complete la tienda, hacia el día 500, le sobrarán: revisarlo antes de un año.
 - Con los primeros jugadores, comprobar cuántos duelos ganan al bot, cuánto juegan al día y en qué nivel van a mitad de temporada.

@@ -1,8 +1,9 @@
 # 0069. Protector de racha, cambio de misión y una sola racha
 
-- **Estado:** propuesta (código en la rama `feat/sumideros-racha-y-misiones`; no necesita migración)
+- **Estado:** vigente
 - **Fecha:** 2026-11-16
 - **Quién:** Luis, con Claude Code
+- **Tema:** economia
 - **Concreta a:** la [0055](0055-tokenomics-suscripcion-y-mercado.md) (fase 2) y aplica las dos cifras de la [0056](0056-cifras-de-la-economia-con-simulador.md) que quedaban pendientes en la [0066](0066-cifras-de-la-economia-nueva.md).
 
 ## Contexto

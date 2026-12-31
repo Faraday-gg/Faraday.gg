@@ -1,8 +1,9 @@
-# 0155 — Lo jugado en varios dispositivos se suma
+# 0155. Lo jugado en varios dispositivos se suma
 
+- **Estado:** vigente
 - **Fecha:** 2026-12-29
 - **Quién:** Luis, con Claude Code
-- **Estado:** implementada. La migración `20261230120000_guardado_con_version` (aplicada el 2026-12-29) cierra el cruce que queda.
+- **Tema:** cuentas
 - **Modifica:** qué progreso manda al entrar, de la [0052](0052-preguntas-de-la-comunidad.md) y la [0154](0154-que-se-guarda-al-crear-la-cuenta.md)
 
 ## Contexto
@@ -24,8 +25,8 @@ Con la misma cuenta en la app y en la web, abrir una con datos viejos subía su 
 
 ## Consecuencias
 - Una pestaña abierta con el código anterior deja de guardar cuando la cuenta ya tiene versión, hasta que se recarga. No pierde lo suyo: al recargar se junta.
-- Si un guardado cambia también el saldo, se escribe en dos pasos y entre ellos cabe otro dispositivo; igual con dos primeros guardados a la vez. Con la migración `20261230120000_guardado_con_version`, el segundo paso no pisa una versión distinta; hasta aplicarla, ese cruce sigue abierto.
+- Si un guardado cambia también el saldo, se escribe en dos pasos y entre ellos cabe otro dispositivo; igual con dos primeros guardados a la vez. Con la migración `20261230120000_guardado_con_version`, el segundo paso no pisa una versión distinta.
 - Cada carga con sesión hace una lectura más de las respuestas del jugador.
 - Si se juega la misma partida en los dos a la vez, puede contarse dos veces en algún contador que solo se enseña. Los premios no: los paga el servidor una vez.
-- Distinguir una sesión caducada de una cuenta borrada en otro aparato necesita la migración `20261230110000_borrar_cuenta`. Mientras no esté aplicada, los dos casos se ven igual: se avisa y se conserva la copia local hasta entrar o salir.
+- Distinguir una sesión caducada de una cuenta borrada en otro aparato usa la migración `20261230110000_borrar_cuenta`.
 - Lo prueban `tests/aparatos.test.mjs` y `tests/sesion.test.mjs`.

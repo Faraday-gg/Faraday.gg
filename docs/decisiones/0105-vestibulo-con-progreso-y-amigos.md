@@ -1,8 +1,10 @@
 # 0105. Vestíbulo con continuidad de juego, progreso y amigos
 
-- **Estado:** implementada.
-- **Fecha:** 2026-11-20.
-- **Quién:** Álvaro, con Codex.
+- **Estado:** vigente en parte
+- **Fecha:** 2026-11-20
+- **Quién:** Álvaro, con Codex
+- **Tema:** interfaz
+- **Cambiada por:** [0130](0130-reto-diario-boton-principal.md), [0135](0135-amigos-buscar-online-chat-y-retos.md), [0148](0148-pulido-general-y-tema-electrico.md)
 - **Amplía:** [Portada en una sola pantalla](0103-portada-en-una-pantalla.md).
 
 ## Referencias

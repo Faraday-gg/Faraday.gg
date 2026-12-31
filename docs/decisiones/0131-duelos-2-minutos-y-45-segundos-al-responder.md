@@ -1,6 +1,9 @@
-# 0131 · Duelos de estimación: 2 minutos y 45 segundos al responder
+# 0131. Duelos de estimación: 2 minutos y 45 segundos al responder
 
-**Fecha:** 2026-11-29
+- **Estado:** vigente
+- **Fecha:** 2026-11-29
+- **Quién:** Luis, con Claude Code
+- **Tema:** duelos
 
 ## Decisión
 

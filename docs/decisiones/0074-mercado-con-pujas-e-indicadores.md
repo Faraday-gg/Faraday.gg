@@ -1,8 +1,10 @@
 # 0074. Mercado con pantalla propia, subastas con pujas e indicadores
 
-- **Estado:** propuesta (código en la rama `feat/mercado`, montada sobre `feat/acabados`; la migración `20261116003548_mercado` está **aplicada** desde el 2026-11-16)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-16
 - **Quién:** Luis, con Claude Code
+- **Tema:** economia
+- **Cambiada por:** [0142](0142-mercado-rediseno.md), [0157](0157-freno-a-las-cuentas-en-serie.md)
 - **Amplía a:** la [0073](0073-mercado-de-ediciones.md), del mismo día y en la misma rama. Lo que no se cambia aquí sigue como en la 0073 (qué se vende, comisión, tope de anuncios, quién puede vender).
 - **Cambia de la [0055](0055-tokenomics-suscripcion-y-mercado.md):** añade subastas (la 0055 solo preveía anuncios a precio fijo y dejaba las órdenes de compra para la fase 6) y enseña el tiempo que le queda a cada subasta (la 0055 pedía no poner relojes en pantalla).
 

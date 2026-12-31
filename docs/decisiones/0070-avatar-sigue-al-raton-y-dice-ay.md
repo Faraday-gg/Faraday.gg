@@ -1,8 +1,11 @@
 # 0070. El avatar sigue al ratón con la mirada y dice «¡Ay!» si lo tocan
 
-- **Estado:** propuesta (código en la rama `feat/avatar-sigue-raton`)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-16
 - **Quién:** Luis, con Claude Code
+- **Tema:** avatar
+- **Cambiada por:** [0114](0114-golpes-con-gracia-del-avatar.md)
+- **Nota:** Al tocarlo salen muchos más gestos que los dos «¡Ay!».
 
 ## Contexto
 

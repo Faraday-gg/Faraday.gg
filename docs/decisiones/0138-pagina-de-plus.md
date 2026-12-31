@@ -1,8 +1,11 @@
 # 0138. Página de Faraday Plus, plan anual y prueba gratis
 
-- **Estado:** sustituida por la [0139](0139-plus-mensual-y-anual.md), que rehace la página y quita la prueba gratis. Se conservan la acción `plan-precios`, el plan anual y la apertura desde `Progress.openPlan`.
+- **Estado:** sustituida
 - **Fecha:** 2026-12-01
 - **Quién:** Luis, con Claude Code
+- **Tema:** plus
+- **Cambiada por:** [0139](0139-plus-mensual-y-anual.md)
+- **Nota:** Se conservan la acción `plan-precios`, el plan anual y la apertura desde `Progress.openPlan`.
 - **Continúa:** [0077](0077-cobro-con-stripe.md) (cobro con Stripe), [0095](0095-plus-y-premios-de-traza.md) y [0097](0097-modulo-plus-por-modalidad.md) (ofertas por modalidad) y [0133](0133-pase-de-batalla-de-misiones.md) (pase con pista Plus).
 
 ## Contexto

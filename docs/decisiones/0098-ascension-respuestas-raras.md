@@ -1,9 +1,11 @@
 # 0098. Ascensión: respuestas raras y una montaña con avatar
 
-- **Estado:** implementada; integración hacia `preprod` en la rama `feat/ascension-respuestas-raras`.
-- **Fecha:** 2026-11-19.
-- **Quién:** Álvaro, con Codex.
-- **Amplía:** [0096](0096-celebraciones-por-resultado.md). Aprueba la [propuesta de Ascensión](../ideas/ascension-respuestas-raras.md).
+- **Estado:** vigente en parte
+- **Fecha:** 2026-11-19
+- **Quién:** Álvaro, con Codex
+- **Tema:** ascension
+- **Cambiada por:** [0100](0100-ascension-anuncios-y-curva.md), [0166](0166-variedad-y-autocorreccion-ascension.md), [0123](0123-vuelo-y-sonido-de-ascension.md), [0136](0136-ascension-pixel-art-y-variedad.md), [0140](0140-ascension-45-segundos.md), [0147](0147-gestos-de-pago-y-celebraciones-en-dos-pasos.md), [0159](0159-ascension-ritmo-y-listas-abiertas.md)
+- **Amplía:** [0096](0096-celebraciones-por-resultado.md). Aprueba la propuesta de Ascensión.
 
 ## Contexto
 

@@ -1,8 +1,10 @@
 # 0073. Mercado: anuncios a precio fijo de ediciones de colección
 
-- **Estado:** propuesta (código en la rama `feat/mercado`, montada sobre `feat/acabados`; la migración `20261116003548_mercado` se aplicó el 2026-11-16 ya con el esquema de la 0074)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-16
 - **Quién:** Luis, con Claude Code
+- **Tema:** economia
+- **Cambiada por:** [0074](0074-mercado-con-pujas-e-indicadores.md), [0142](0142-mercado-rediseno.md), [0157](0157-freno-a-las-cuentas-en-serie.md)
 - **Ampliada por:** la [0074](0074-mercado-con-pujas-e-indicadores.md), el mismo día: pantalla propia, subastas con pujas e indicadores. La pantalla y los datos que se describen aquí son los de la primera versión.
 - **Concreta a:** la [0055](0055-tokenomics-suscripcion-y-mercado.md). Es la primera entrega de la fase 4 («mercado e intercambios»).
 
@@ -63,7 +65,6 @@ Solo las **unidades numeradas de las ediciones de colección**. El catálogo nor
 
 ## Consecuencias
 
-- **Hace falta aplicar la migración** (con la confirmación de Luis). Sin ella, el armario sigue funcionando y el mercado dice que no está disponible.
 - **El mercado permite pasar faradios entre cuentas** (anunciar algo a un precio alto y comprarlo desde otra cuenta), perdiendo el 10 %. Es coherente con la 0055: Luis aceptó las cuentas múltiples. Conviene vigilarlo en `ledger_daily` (`mercado-compra` y `mercado-venta`).
 - **Con dos ediciones de muestra y casi ningún jugador de nivel 10, el mercado empieza vacío.** Necesita ediciones de verdad y jugadores.
 - **El tablón entero viaja en una respuesta** (hasta 1.000 anuncios). Vale para empezar; con muchos anuncios habrá que paginar por edición.

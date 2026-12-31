@@ -1,9 +1,11 @@
 # 0136. Ascensión en pixel art, propulsor nuevo, sonidos de paso y más variedad de preguntas
 
-- **Estado** · Implementada.
-- **Fecha** · 2026-12-01.
-- **Quién** · Luis, con Claude Code.
-- **Antecedentes** · [Vuelo y sonido de Ascensión](0123-vuelo-y-sonido-de-ascension.md). Se mantienen el ritmo del vuelo, las cinco zonas, la tarjeta y los sonidos por rareza. Cambia la forma de pintar el paisaje, el avatar y el propulsor.
+- **Estado:** vigente en parte
+- **Fecha:** 2026-12-01
+- **Quién:** Luis, con Claude Code
+- **Tema:** ascension
+- **Cambiada por:** [0159](0159-ascension-ritmo-y-listas-abiertas.md)
+- **Antecedentes:** [Vuelo y sonido de Ascensión](0123-vuelo-y-sonido-de-ascension.md). Se mantienen el ritmo del vuelo, las cinco zonas, la tarjeta y los sonidos por rareza. Cambia la forma de pintar el paisaje, el avatar y el propulsor.
 
 ## Problema
 

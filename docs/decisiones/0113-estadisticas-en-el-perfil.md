@@ -1,8 +1,10 @@
 # 0113. Estadísticas por juego en el perfil
 
-- **Fecha** · 2026-11-21.
-- **Estado** · Implementada.
-- **Amplía** · el perfil del jugador ([progreso](0024-avatar-faradios-y-misiones.md), [«Casi casi»](0030-momento-casi-casi.md) y [medallas](0035-medallas-e-insignias.md)).
+- **Estado:** vigente
+- **Fecha:** 2026-11-21
+- **Quién:** Luis, con Claude Code
+- **Tema:** interfaz
+- **Amplía:** el perfil del jugador ([progreso](0024-avatar-faradios-y-misiones.md), [«Casi casi»](0030-momento-casi-casi.md) y [medallas](0035-medallas-e-insignias.md)).
 
 ## Problema
 

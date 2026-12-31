@@ -1,7 +1,10 @@
-# 0013 — Preguntas de cultura general, referentes conocidos y foto solo cuando ayuda
+# 0013. Preguntas de cultura general, referentes conocidos y foto solo cuando ayuda
 
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-10
 - **Quién:** Luis, con Claude Code
+- **Tema:** contenido
+- **Cambiada por:** [0046](0046-preguntas-de-latinoamerica.md)
 
 ## Contexto
 Las 297 preguntas escritas a mano (archivo del 9 de agosto al 8 de noviembre y piloto del 9 al 15 de noviembre) tenían todas foto y muchas eran demasiado españolas o locales: sitios poco conocidos fuera de su región o datos que casi nadie puede estimar. Luis quiere que cualquiera las entienda y se divierta.

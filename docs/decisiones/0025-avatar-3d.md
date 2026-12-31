@@ -1,10 +1,12 @@
 # 0025. Avatar en 3D con estética de calle
 
-- **Estado:** propuesta (código en la rama `feat/avatar-tienda-misiones`)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-11
 - **Quién:** Luis, con Claude Code
+- **Tema:** avatar
+- **Cambiada por:** [0028](0028-avatar-de-mujer-y-animaciones.md), [0146](0146-armario-ampliado-y-trajes.md), [0149](0149-armario-casi-todo-de-pago.md), [0165](0165-armario-sin-marcas.md)
+- **Nota:** Three.js se sigue cargando desde jsDelivr.
 - **Sustituye a:** la parte del avatar de la [0024](0024-avatar-faradios-y-misiones.md) (muñeco por capas en SVG). Los faradios, las misiones y los niveles de la 0024 siguen igual.
-- **Cambiada en parte por:** la [0026](0026-marcas-reales-en-la-tienda.md), que añade piezas de marcas reales con su logotipo. Lo que aquí se dice de no reproducir logotipos ya solo vale para las piezas propias (≈ y FRDY).
 - **Ampliada por:** la [0028](0028-avatar-de-mujer-y-animaciones.md), que añade el cuerpo de mujer con su colección y cambia la animación (esqueleto con codos y 20 gestos).
 
 ## Contexto

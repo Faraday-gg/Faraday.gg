@@ -1,8 +1,11 @@
 # 0093. Guía y coordenadas de dibujo
 
-- **Estado** — Implementada; la lectura de coordenadas se actualiza por la [decisión 0104](0104-trazo-suave-y-lectura-cercana.md). El aviso de inicio permanece.
-- **Fecha** — 2026-11-18.
-- **Quién** — Álvaro, con Codex.
+- **Estado:** vigente en parte
+- **Fecha:** 2026-11-18
+- **Quién:** Álvaro, con Codex
+- **Tema:** traza
+- **Cambiada por:** [0104](0104-trazo-suave-y-lectura-cercana.md)
+- **Nota:** El aviso de inicio y el anillo del punto amarillo siguen; cambia la lectura de coordenadas.
 
 El tramo sombreado muestra «Dibuja el resto» y el punto amarillo de inicio tiene un anillo que pulsa si el dispositivo permite animaciones. El aviso desaparece al dibujar la primera muestra o guardar un punto con el editor. Vuelve al borrar el trazo.
 

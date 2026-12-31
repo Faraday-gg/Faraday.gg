@@ -1,6 +1,6 @@
 // Progreso del jugador (decisión 0024): nivel y experiencia, faradios (la moneda del juego), racha diaria,
-// misiones diarias y semanales, y el armario del avatar (3D, decisión 0025; hombre o mujer, decisión 0028) con su tienda. Todo se guarda en este navegador:
-// no hay cuentas ni pagos. Los faradios solo se ganan jugando y solo compran piezas de aspecto y cofres.
+// misiones diarias y semanales, y el armario del avatar (3D, decisión 0025; hombre o mujer, decisión 0028) con su tienda. Sin cuenta, todo se guarda en
+// este navegador; con cuenta, el saldo y los premios los lleva el servidor (lib/comunidad.mjs) y aquí se enseñan. Los faradios solo se ganan jugando y solo compran piezas de aspecto y cofres.
 // Los cofres (decisiones 0027 y 0036) se ganan jugando o se compran con faradios; sus reglas están en chests.js y su apertura
 // en chest-open.js. Aquí se guardan, se conceden y se reparten sus premios.
 // El juego avisa con eventos (faraday:answer, faraday:day, faraday:duel) y este archivo reparte las recompensas.
@@ -67,6 +67,8 @@
   const fresh=()=>({v:1,xp:0,coins:0,owned:[],look:{...Avatar.DEFAULT},closet:{},days:[],streak:{count:0,last:''},missions:{},chests:{},charge:0,pity:0,kept:[],keptBasics:[],bought:{day:'',count:0},casi:{n:0,ids:[]},
     // stats = cifras de las medallas que no salen del resto del progreso; medals = got {id: fecha}, fresh = sin ver, pin = la destacada.
     stats:null,medals:{got:{},fresh:[],pin:''}});
+  // Último día, en Madrid, para ganar la insignia «Pionero» (dist/medals.js lo dice en su texto).
+  const PIONEER_UNTIL='2027-12-31';
   const STATS=['streak','near','round','exact','trio','early','archive','wins','run','duelStreak','flawless','chests','missions','weekSet','leagueWins','league','pioneer'];
   const stored=key=>{try{return JSON.parse(localStorage.getItem(key))}catch{return null}};
   // Prepara el progreso: el de este navegador al cargar o el de la cuenta (decisión 0052) al entrar en otro dispositivo.
@@ -100,7 +102,7 @@
     // emotes = los emotes favoritos, en orden: la rueda de emotes del jugador (como mucho Celebrations.WHEEL_MAX).
     state.emotes=Celebrations.favorites(state.emotes);
     // Cifras de las medallas. Quien ya jugaba conserva lo que se puede saber: su racha y sus duelos ganados.
-    if(!state.stats||typeof state.stats!=='object'){state.stats={streak:state.streak.count,wins:duels.wins,run:duels.streak,duelStreak:duels.best,pioneer:state.days.length&&madrid()<'2027-01-01'?1:0}}
+    if(!state.stats||typeof state.stats!=='object'){state.stats={streak:state.streak.count,wins:duels.wins,run:duels.streak,duelStreak:duels.best,pioneer:state.days.length&&madrid()<=PIONEER_UNTIL?1:0}}
     for(const key of STATS)if(!Number.isInteger(state.stats[key])||state.stats[key]<0)state.stats[key]=0;
     if(!state.medals||typeof state.medals!=='object')state.medals={};
     if(!state.medals.got||typeof state.medals.got!=='object')state.medals.got={};
@@ -291,7 +293,7 @@
     const done=bump('day',{...detail,today:reto&&detail.day===hoy});
     if(state.days.includes(detail.day)){save();refresh();if(done&&!expired)showToast(missionNote(done).slice(3));return}
     state.days.push(detail.day);const s=state.stats;
-    if(detail.average<1.5)s.round++;if(!reto)s.archive++;if(madrid()<'2027-01-01')s.pioneer=1;
+    if(detail.average<1.5)s.round++;if(!reto)s.archive++;if(madrid()<=PIONEER_UNTIL)s.pioneer=1;
     let gained=REWARD.archiveCoins,xp=REWARD.archiveXp,extra='',storm='';
     const carga=charge(reto?REWARD.charge.today:REWARD.charge.archive);
     if(reto){

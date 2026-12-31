@@ -1,8 +1,9 @@
 # 0080. Piezas del avatar que solo se ganan: de rango y de medalla
 
-- **Estado:** propuesta (código en la rama `feat/piezas-que-se-ganan`; sin migración)
+- **Estado:** vigente
 - **Fecha:** 2026-11-16
 - **Quién:** Luis, con Claude Code
+- **Tema:** avatar
 - **Amplía a:** la [0024](0024-avatar-faradios-y-misiones.md) (piezas por nivel), la [0030](0030-momento-casi-casi.md) (pieza por «Casi casi»), la [0035](0035-medallas-e-insignias.md) (medallas) y la [0043](0043-clasificatorias-y-rangos.md) (rangos).
 
 ## Contexto
