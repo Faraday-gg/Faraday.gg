@@ -1,0 +1,17 @@
+{
+  "No participas en este duelo": "You're not in this duel",
+  "Duelo no encontrado": "Duel not found",
+  "La voz se activa cuando empieza el duelo": "Voice chat turns on when the duel starts",
+  "La voz solo está disponible en los duelos de dos personas": "Voice chat is only available in two-player duels",
+  "Operación de voz no válida": "Invalid voice operation",
+  "Vas muy rápido. Espera un momento.": "You're going too fast. Wait a moment.",
+  "Falta indicar si activas o desactivas la voz": "Say whether you're turning voice chat on or off",
+  "La llamada de este duelo ya ha terminado": "This duel's call is over",
+  "Señal de voz no válida": "Invalid voice signal",
+  "La señal de voz es demasiado grande": "The voice signal is too large",
+  "Los dos jugadores tienen que activar la voz": "Both players have to turn on voice chat",
+  "Esa señal es de un intento anterior": "That signal is from an earlier attempt",
+  "A ti te toca ofrecer la conexión": "It's your turn to offer the connection",
+  "A ti te toca responder a la conexión": "It's your turn to answer the connection",
+  "Todavía no hay una oferta a la que responder": "There's no offer to answer yet"
+}

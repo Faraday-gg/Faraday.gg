@@ -2,6 +2,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createApi} from './lib/api.mjs';
+import {conIdioma,de,idiomaDe} from './lib/idioma.mjs';
 import {fileStore,supabaseStore} from './lib/stores.mjs';
 import {createAuth} from './lib/auth.mjs';
 import {adsConfig,adsTxt} from './lib/publicidad.mjs';
@@ -21,6 +22,8 @@ const stripe=createStripe({secret:process.env.STRIPE_SECRET_KEY,webhookSecret:pr
 const adsEnv={...process.env,production:process.env.ADS_FORCE_PRODUCTION==='1'},ads=adsConfig(adsEnv),adsText=adsTxt(adsEnv);
 const {appleFromEnv}=await import('./lib/apple-compras.mjs'),{appleAccessFromEnv}=await import('./lib/apple-acceso.mjs');
 const api=createApi({push:pushFromEnv(process.env),pushSecret:process.env.CRON_SECRET,store,stripe,titular,correo,venta,apple:appleFromEnv(),ads,adsText,trendScope:'preview',auth:createAuth({url:process.env.SUPABASE_URL,key:process.env.SUPABASE_SECRET_KEY,apple:appleAccessFromEnv()})});
+// Los errores que se responden aquí, sin llegar a la API, van también en el idioma de la petición.
+const t=de('srv-api'),enSuIdioma=(req,función)=>conIdioma(idiomaDe({url:'http://localhost'+req.url,headers:new Headers(Object.entries(req.headers).filter(([,value])=>typeof value==='string'))}),función);
 const root=path.resolve('dist');
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.jpg':'image/jpeg','.woff2':'font/woff2'};
 const server=http.createServer(async(req,res)=>{
@@ -33,7 +36,7 @@ const server=http.createServer(async(req,res)=>{
         // /api/progreso guarda el progreso entero del jugador con cuenta (decisión 0052): admite más tamaño.
         // /api/duelo lleva la voz (hasta 16 KB) y /api/lobby el aspecto del avatar (4 KB): los mismos topes que lib/api.mjs.
         const chunks=[],max={'/api/progreso':65536,'/api/duelo':16384,'/api/lobby':4096,'/api/apple':65536,'/api/auth/apple-app':8192}[url.pathname]||2048;let size=0;
-        for await(const chunk of req){size+=chunk.length;if(size>max){res.writeHead(413,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify({error:'Solicitud demasiado grande'}));return}chunks.push(chunk)}
+        for await(const chunk of req){size+=chunk.length;if(size>max){res.writeHead(413,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(enSuIdioma(req,()=>JSON.stringify({error:t('Solicitud demasiado grande')})));return}chunks.push(chunk)}
         body=Buffer.concat(chunks);
       }
       const response=await api.handle(new Request(url,{method:req.method,headers:Object.entries(req.headers).filter(([,value])=>typeof value==='string'),body}));
@@ -49,7 +52,7 @@ const server=http.createServer(async(req,res)=>{
     res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff'});
     // Las páginas legales se preparan al vuelo, como al desplegar: los archivos del repositorio no se tocan.
     if(req.method==='HEAD')res.end();else if(/[\\/]legal[\\/][^\\/]+\.html$/.test(file))res.end(rellenarLegales(fs.readFileSync(file,'utf8'),titular,bloques({venta,stripe,titular,correo})));else fs.createReadStream(file).pipe(res);
-  }catch{if(!res.headersSent){res.writeHead(500,{'Content-Type':'application/json; charset=utf-8'});res.end(JSON.stringify({error:'No se pudo procesar la solicitud'}))}}
+  }catch{if(!res.headersSent){res.writeHead(500,{'Content-Type':'application/json; charset=utf-8'});res.end(enSuIdioma(req,()=>JSON.stringify({error:t('No se pudo procesar la solicitud')})))}}
 });
 const port=Number(process.env.PORT||4173),host=process.env.HOST||'127.0.0.1';
 server.listen(port,host,()=>console.log(`Local: http://${host}:${port} · respuestas en ${store.kind}`));

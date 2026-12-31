@@ -13,6 +13,9 @@ import {cifrasEnInglés,crearContenido} from '../lib/contenido-idioma.mjs';
 import {RULES,memoryDuels} from '../lib/duelos.mjs';
 import {I18nServidor,conIdioma,de,idiomaActual,idiomaDe,localeActual,marca,traducir} from '../lib/idioma.mjs';
 import inglés from '../lib/idiomas-en.mjs';
+import {createModeration} from '../lib/moderacion.mjs';
+import {createSocial} from '../lib/social.mjs';
+import {fileSocial} from '../lib/social-store.mjs';
 import {fileStore} from '../lib/stores.mjs';
 import {editorialDays} from '../content-engine.mjs';
 
@@ -134,6 +137,52 @@ try{
       store:{prefs:async()=>({amistad:'sí'}),devices:async()=>[aparato],wait:async()=>{},reserve:async()=>1,release:async()=>{}}});
     await avisos.request({to:'ana'});await en(()=>avisos.request({to:'beto'}));assert.deepEqual(vistos,['en','es']);
     await progreso('ana','estado','es');assert.equal((await guardado('ana')).stats.idioma,'es');
+  }
+  // ---------- Los textos de juego y social ----------
+  {
+    const quién=randomUUID(),error=async(ruta,body,cookie='')=>(await manda(ruta,body,cookie)).data.error;
+    const inglésYEspañol=async(ruta,body,es,suyo,cookie='')=>{assert.equal(await error(ruta,body,cookie),es);assert.equal(await error(ruta,body,cookie+'; '+EN),suyo)};
+    await inglésYEspañol('/api/duelo',{action:'unirse',player:quién,code:'?'},'El código tiene 6 letras o números','The code has 6 letters or numbers');
+    await inglésYEspañol('/api/comunidad',{action:'otra'},'Acción no válida','Invalid action');
+    await inglésYEspañol('/api/progreso',{action:'comprar-edicion',edition:'x'},'Esa edición no existe.',"That edition doesn't exist.",'quien=ana');
+    await inglésYEspañol('/api/no-existe',{},'Ruta no disponible','Route not available');
+    const juegos=async cookie=>(await manda('/api/duelo',{action:'juegos',player:quién},cookie)).data.games.map(uno=>uno.name);
+    assert.deepEqual(await juegos(''),['Estimación','Ascensión','Traza la tendencia','Archivo Vivo']);assert.deepEqual(await juegos(EN),['Estimation','Ascent','Trace the Trend','Living Archive']);
+    // Sin apodo, el duelo guarda «Jugador» y cada uno lo lee en su idioma. El apodo que escribe un jugador no se toca.
+    const {id,code}=(await manda('/api/duelo',{action:'crear',player:quién},EN)).data,otro=randomUUID();await manda('/api/duelo',{action:'unirse',player:otro,code,name:'Estimación'});
+    assert.deepEqual((await store.duels.get(id)).state.players.map(uno=>uno.name),['Jugador','Estimación']);
+    const nombres=async cookie=>(await manda('/api/duelo',{action:'estado',player:otro,id},cookie)).data.players.map(uno=>uno.name);
+    assert.deepEqual(await nombres(''),['Jugador','Estimación']);assert.deepEqual(await nombres(EN),['Player','Estimación']);
+  }
+  {
+    // Un reto del chat se guarda igual lo mande quien lo mande, y cada amigo lo lee en su idioma.
+    const social=createSocial({store:fileSocial(),scope:'publico',now:()=>ahora}),chats=[];
+    for(const [uno,otro,idioma] of [['a','b','es'],['c','d','en']]){
+      for(const alguien of [uno,otro])await social(alguien,{action:'activar',name:alguien});
+      const {invite}=(await social(otro,{action:'amigos'})).body,{friend}=(await social(uno,{action:'agregar',code:invite})).body;
+      const reto=await conIdioma(idioma,()=>social(uno,{action:'retar',id:friend.id,message:randomUUID(),game:'traza',code:'ABC234'}));assert.equal(reto.status,200);
+      const lee=async suyo=>(await conIdioma(suyo,()=>social(otro,{action:'chat',id:friend.id}))).body.messages[0].text;
+      chats.push([await lee('es'),await lee('en')]);
+    }
+    for(const uno of chats)assert.deepEqual(uno,['Te reto a un duelo de Traza la tendencia.','I challenge you to a Trace the Trend duel.']);
+    // Los avisos enteros: el de un reto y el del resumen, en el idioma de quien los recibe.
+    const vistos=[],aparato={id:'a',vinculo:'v',tipo:'ios',zona:'Europe/Madrid',visto:ahora},perfil=(player_hash,name)=>({player_hash,name,show_activity:true});
+    const avisos=createAvisos({scope:'publico',now:()=>ahora,log:error=>{throw Error(error)},idiomaDeJugador:async uno=>uno==='ana'?'en':'es',push:{ios:true,send:async(todos,{titulo,texto})=>{vistos.push(titulo+' / '+texto);return todos.map(()=>'ok')}},
+      moderation:{silenced:async()=>false,blocked:async()=>new Set()},leagues:{results:async quienes=>Object.fromEntries(quienes.map(uno=>[uno,Object.fromEntries([-1,0].map(n=>[new Date(ahora+n*86400000).toISOString().slice(0,10),['ana','beto'].includes(uno)?2:1]))]))},
+      social:{friends:async()=>['x','y','z'].map(uno=>({first_player:'ana',second_player:uno})),profiles:async()=>[perfil('x','Caro'),perfil('y','Dani'),perfil('z','Eva')]},
+      store:{ready:async()=>{},purge:async()=>{},prefs:async()=>({duelo:'sí',superado:'sí'}),devices:async()=>[aparato],wait:async()=>{},reserve:async()=>1,release:async()=>{},waiting:async function*(){},overtaken:async function*(){yield [{player:'ana',zona:'Europe/Madrid'}]}}});
+    const turno=PHRASES.duelo[Date.parse(real.id)/86400000%7],rellena=(frase,n,j)=>frase.replace('{n}',n).replace('{j}',j);
+    await avisos.challenge({from:'x',to:'ana',name:'',game:'traza',code:'ABC234'});await en(()=>avisos.challenge({from:'x',to:'beto',name:'',game:'traza',code:'ABC234'}));
+    const suyas=inglés['srv-avisos'];
+    assert.deepEqual(vistos.splice(0),[turno.map(una=>rellena(suyas[una],'A friend','Trace the Trend')).join(' / '),turno.map(una=>rellena(una,'Un amigo','Traza la tendencia')).join(' / ')]);
+    const hora=ahora;ahora=[17,18].map(h=>Date.parse(`${real.id}T${h}:10:00Z`)).find(uno=>new Intl.DateTimeFormat('es-ES',{hour:'numeric',timeZone:'Europe/Madrid'}).format(uno)==='19');aparato.visto=ahora;
+    await avisos.tick();ahora=hora;assert.equal(vistos.length,1);assert.match(vistos[0],/Caro and 2 more friends finished ahead/);
+    // La misma cantidad de huecos con nombre en las dos lenguas.
+    for(const [es,suya] of Object.entries(suyas))assert.deepEqual((suya.match(/\{\w+\}/g)||[]).sort(),(es.match(/\{\w+\}/g)||[]).sort(),es);
+    // Una sanción lleva la fecha en su idioma, y a quien juega en inglés le vale el nombre que ha visto.
+    const moderación=createModeration({store:{sanction:async()=>Date.parse('2027-01-05T12:00:00Z'),blocks:async()=>[{blocker:'a',blocked:'b',id:'1',name:'Jugador'}]},now:()=>Date.parse('2027-01-01T12:00:00Z')});
+    assert.equal((await moderación.silenced('a')).body.error,'No puedes escribir hasta el 5 de enero de 2027 por incumplir las normas.');assert.equal((await en(()=>moderación.silenced('a'))).body.error,"You can't write until January 5, 2027 for breaking the rules.");
+    const lista=()=>moderación.handle({player:'a'},{action:'bloqueados'});assert.equal((await lista()).body.blocked[0].name,'Jugador');assert.equal((await en(lista)).body.blocked[0].name,'Player');
   }
   // Lo que se lee en marcha viaja con la función de Vercel, y el campo no pasa de lo que admite.
   const {includeFiles}=JSON.parse(fs.readFileSync(new URL('../vercel.json',import.meta.url),'utf8')).functions['api/index.mjs'];

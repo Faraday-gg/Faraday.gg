@@ -1,0 +1,8 @@
+{
+  "Jugador": "Player",
+  "Jugador bloqueado": "Blocked player",
+  "Jugador no válido": "Invalid player",
+  "El código tiene 6 letras o números": "The code has 6 letters or numbers",
+  "No hay nadie con ese código": "No one has that code",
+  "Acción no válida": "Invalid action"
+}
