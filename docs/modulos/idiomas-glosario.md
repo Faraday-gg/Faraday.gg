@@ -1,0 +1,122 @@
+# Glosario y estilo del inglés
+
+Lo usa quien traduzca o revise. Si un término no está, se decide una vez, se añade aquí y se usa igual en todas partes. Cómo funciona la traducción está en [idiomas](idiomas.md).
+
+## Estilo
+
+- Inglés de Estados Unidos: *color*, *favorite*, *center*.
+- Cercano, breve y con gracia, como el español. Trata de tú: *you*, con contracciones (*you're*, *don't*). Sin jerga que caduque.
+- Títulos y botones en mayúscula solo al principio (*Save your progress*), salvo los nombres propios del juego de la tabla de abajo.
+- Los juegos de palabras eléctricos se conservan si salen naturales (*corriente* → *power*, *chispa* → *spark*). Si no, se busca otro o se dice claro. Los modismos se cambian por uno inglés equivalente, no se traducen palabra por palabra.
+- En botones y etiquetas, el inglés no debe ser más largo que el español: la pantalla de referencia mide 375 px.
+- Las preguntas hablan de España y de otros países desde fuera: se añade una aclaración corta cuando un lector de fuera la necesite (*INE, Spain's statistics office*). No se cambia de qué trata la pregunta.
+
+## Números, fechas y signos
+
+| Español | Inglés |
+| --- | --- |
+| 1.234.567,89 | 1,234,567.89 |
+| 2,5 millones | 2.5 million |
+| mil millones | billion |
+| **billón** (10¹²) | **trillion** |
+| 1 % | 1% |
+| 5 € · 5 céntimos | €5 · 5 cents |
+| 1 de enero de 2027 | January 1, 2027 |
+| 21:00 | 9:00 PM |
+| «comillas» | “quotes” |
+| ¿…? ¡…! | …? …! |
+| n.º 3 · 1.º | No. 3 · 1st |
+| hora peninsular | Madrid time |
+
+- Las unidades no se convierten nunca: metros, kilos, litros, grados Celsius y euros se quedan como están. Cambiar la unidad cambiaría la respuesta.
+- Las cifras son las mismas que en español, solo cambia cómo se escriben. No se redondea ni se corrige nada al traducir.
+- Los símbolos del juego no cambian: `×`, `≈`, `÷`, `…`.
+
+## Nombres propios
+
+- Lugares, con su nombre inglés cuando lo tienen: Sevilla → *Seville*, Cataluña → *Catalonia*, Londres → *London*.
+- Organismos, obras y marcas, con su nombre oficial en inglés si existe; si no, el original, con una aclaración la primera vez.
+- Títulos de las fuentes: el organismo se deja como está y lo que describe se traduce (*INE · Premises by region and main activity*).
+- Licencias (*CC BY-SA 4.0*), autores de las fotos y direcciones no se tocan.
+
+## Términos del juego
+
+| Español | Inglés | Nota |
+| --- | --- | --- |
+| Faraday.gg | Faraday.gg | |
+| Ponle cifra a tu intuición | Put a number on your intuition | Lema |
+| faradio, faradios (≈) | farad, farads (≈) | La moneda. Es la unidad de verdad |
+| Reto diario | Daily Challenge | |
+| reto, jornada | challenge, day | |
+| estimación · cifra | estimate · number | |
+| Real (la respuesta) · Tú | Actual · You | |
+| nota del día | day's score | |
+| ¡Casi casi! · un «Casi casi» | So close! · a “So Close” | |
+| pista | hint | |
+| Bloc · Calculadora · Notas | Scratchpad · Calculator · Notes | |
+| El archivo | The Archive | Calendario de días pasados |
+| reto sorpresa | surprise challenge | |
+| Traza la tendencia · Traza | Trace the Trend · Trace | |
+| Ascensión | Ascent | |
+| Archivo Vivo | Living Archive | |
+| duelo · duelo de tres | duel · three-way duel | |
+| clasificatoria · partida rápida | ranked match · quick match | |
+| rival · vida | opponent · health | |
+| apuesta · bote | bet · pot | |
+| rango · división | rank · division | |
+| Bronce, Plata, Oro | Bronze, Silver, Gold | Rangos |
+| Calculista, Estimador, Doctorando | Number Cruncher, Estimator, PhD Candidate | Rangos |
+| Eminencia, Científico | Eminence, Scientist | Rangos |
+| Sin clasificar | Unranked | |
+| liga | league | |
+| Chispa, Imán, Rayo, Dinamo, Tormenta, Faraday | Spark, Magnet, Lightning, Dynamo, Storm, Faraday | Ligas |
+| Salón | Lounge | |
+| ruleta · tragaperras · póker · crash | roulette · slots · poker · crash | |
+| faradios de prueba | practice farads | |
+| Circuito de amigos | Friend Circuit | |
+| amigos · solicitud · retar | friends · friend request · challenge | |
+| Comunidad · proponer · votar | Community · submit · vote | |
+| Lunes de la comunidad | Community Monday | |
+| pase de batalla | Battle Pass | |
+| temporada · misión · hito | season · mission · milestone | |
+| PP (puntos del pase) | PP (pass points) | |
+| La feria del buen ojo | The Keen Eye Fair | Temporada 2 |
+| Pioneros de la ciencia | Pioneers of Science | Temporada 1 |
+| nivel · experiencia · racha | level · XP · streak | |
+| medalla · estadísticas | medal · stats | |
+| perfil · cuenta · invitado | profile · account · guest | |
+| entrar · salir | sign in · sign out | |
+| armario · probador · tienda | Wardrobe · fitting room · Shop | |
+| pieza · aspecto | item · look | |
+| gesto · celebración | emote · celebration | |
+| peinado · color de pelo · piel | hairstyle · hair color · skin tone | |
+| skin (personaje completo) | skin | |
+| cofre | chest | |
+| Común, Especial, Rara, Épica, Legendaria, Exclusiva | Common, Special, Rare, Epic, Legendary, Exclusive | Rarezas |
+| Mercado · subasta · puja | Market · auction · bid | |
+| orden de compra · intercambio | buy order · trade | |
+| vitrina · artículo de colección · edición | showcase · collectible · edition | |
+| Plus | Plus | |
+| anuncio | ad | |
+| avisos · recordatorio | notifications · reminder | |
+| denunciar · bloquear · sanción | report · block · restriction | |
+| guía · capítulo | guide · chapter | |
+| Se ha ido la corriente | The power's out | Sin conexión |
+
+## Confianza de una pregunta
+
+El campo `confidence` usa siempre estas piezas:
+
+| Español | Inglés |
+| --- | --- |
+| Dato documentado | Documented figure |
+| cálculo | calculation |
+| modelo | model |
+| Modelo aproximado | Rough model |
+| estimación | estimate |
+
+| Dato oficial · Dato científico · Dato histórico | Official figure · Scientific figure · Historical figure |
+| Estimación con supuestos | Estimate with assumptions |
+| división · multiplicación · conversión · geometría · física | division · multiplication · conversion · geometry · physics |
+
+`Dato documentado + cálculo` → `Documented figure + calculation`. Las combinaciones que no estén aquí siguen el mismo patrón.

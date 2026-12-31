@@ -182,6 +182,7 @@ Además: `dist/assets/` (fotos), `dist/fonts/` (tipografías con su licencia) y 
 - `scripts/ios/preparar-web.mjs`, `scripts/ios/textos.mjs`: copia de la web para la app y textos que no pueden ir
 - `scripts/ios/simulador.mjs`, `scripts/ios/capturas.mjs`: iPhone simulado y capturas de la tienda
 - `scripts/ios/simulador/apple.mjs`, `scripts/ios/simulador/cuentas.mjs`, `scripts/ios/simulador/letra.mjs`, `scripts/ios/simulador/telefono.mjs`, `scripts/ios/simulador/tienda.mjs`: piezas de ese simulador
+- `scripts/idiomas-contenido.mjs`: comprueba las preguntas traducidas al inglés (`content/en/`): forma, revisión y cifras
 - `scripts/documentos.mjs`: genera el índice de decisiones
 - `scripts/ios/legales.mjs`: titular en los textos legales de la app
 - `content/`: jornadas y bancos privados · `research/`: fuentes y preparación editorial

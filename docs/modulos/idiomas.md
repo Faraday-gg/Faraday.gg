@@ -1,0 +1,124 @@
+# Idiomas
+
+El juego se escribe en español y se traduce al inglés. El español es el texto de origen y el idioma por defecto; el inglés va en diccionarios aparte. Los términos y el tono del inglés están en el [glosario](idiomas-glosario.md).
+
+## Qué idioma ve cada uno
+
+- Hay dos: `es` y `en` (inglés de Estados Unidos, `en-US`).
+- Por defecto, español. No se mira el idioma del navegador: `DETECTAR` en `dist/i18n.js` está en `false`.
+- Se elige en el selector de idioma o abriendo la web con `?idioma=en` (o `?idioma=es`). Se guarda en `localStorage` (`faraday-idioma`) y en la cookie `faraday_idioma`, que es la que lee el servidor.
+- Cambiar de idioma recarga la página: el idioma no cambia con la página abierta.
+- El servidor decide el idioma de cada petición así: `?idioma=` de la dirección, la cabecera `X-Faraday-Idioma` (la manda la app de iPhone) y la cookie `faraday_idioma`. Si no hay nada, español.
+
+## Cómo se marca un texto en la web (`dist/`)
+
+`dist/i18n.js` se carga el primero y crea `window.I18n`. Cada archivo pide su etiqueta con su **espacio**, que es el nombre del archivo sin extensión (`dist/pase.js` → `pase`, `dist/armario/caras.js` → `armario-caras`, `dist/index.html` → `index`):
+
+```js
+const t=I18n.de('pase');
+t`Termina en ${n} días`      // plantilla con huecos
+t('Cofre')                    // cadena suelta
+```
+
+- En español, `t` devuelve exactamente el mismo texto que había. En inglés busca la clave en el diccionario del espacio; si falta, devuelve el español y la apunta en `I18n.faltan`.
+- La clave es el texto en español con los huecos numerados: `Termina en {0} días`.
+- `t` solo vale con textos escritos ahí mismo. `t(variable)` no se puede: la herramienta no sabría qué clave es.
+- En un archivo que no va dentro de una función o un módulo, `const t` chocaría con el de otro archivo: ahí la etiqueta lleva un nombre propio (`const tApp=I18n.de('app')`).
+- Si en un mismo archivo un texto en español necesita dos traducciones distintas, se pide una segunda etiqueta con otro espacio (`I18n.de('pase-botones')`).
+- Los archivos que también carga el servidor o una prueba sin `I18n` (`dist/avatar.js`, `dist/chests.js`, `dist/categories.js`, `dist/casino-rules.js`, `dist/bets-rules.js`, `dist/archivo-vivo-rondas.js`) piden la etiqueta con `I18n.de` solo si existe; si no, usan una que devuelve el español. El trozo exacto está al principio de `dist/i18n.js`.
+
+El HTML fijo (`dist/index.html`) se marca con atributos y se traduce antes de que arranque el resto:
+
+- `data-i18n` en un elemento: la clave es su contenido en español. Solo en elementos sin hijos con comportamiento (se sustituye todo su interior).
+- `data-i18n-attrs="aria-label title"`: traduce esos atributos; la clave es el valor de cada uno.
+
+### Normas al marcar
+
+1. Todo lo que un jugador puede leer u oír pasa por `t`: textos, `aria-label`, `title`, `alt`, `placeholder`, lo que se pinta en un lienzo, avisos, `alert` y `confirm`.
+2. **Una frase, una clave.** No se montan frases con trozos (`'queda'`/`'quedan'` + número + `'premio'`/`'premios'`): en inglés el orden cambia. Se escribe la frase entera en cada rama: ``n===1?t`Te queda 1 premio`:t`Te quedan ${n} premios` ``.
+3. El español tiene que salir igual que antes, letra por letra. Las pruebas lo vigilan.
+4. Los números y las fechas que se enseñan usan `I18n.locale` en lugar de `'es-ES'`. Los que se usan para calcular (`en-CA` para sacar la fecha de Madrid) no se tocan.
+5. No se marca lo que no se lee: clases, identificadores, nombres de acciones, claves de almacenamiento, valores que se comparan, direcciones y mensajes de `console`.
+6. Lo que llega del servidor ya viene en el idioma del jugador: no se vuelve a traducir en la pantalla.
+
+## Cómo se marca un texto en el servidor (`lib/`)
+
+`lib/idioma.mjs` guarda el idioma de la petición en curso y da las mismas etiquetas. El espacio es `srv-` y el nombre del módulo (`lib/duelos.mjs` → `srv-duelos`).
+
+```js
+import {de,marca,traducir} from './idioma.mjs';
+const t=de('srv-duelos');
+return {error:t`Te faltan ${n} faradios`};
+```
+
+- `t` traduce en el momento en que se llama, con el idioma de quien hace la petición.
+- Una tabla que se crea al cargar el módulo no puede usar `t`: todavía no hay petición. Sus textos se marcan con `marca('srv-pase')`, que los deja en español, y se traducen al responder con `traducir('srv-pase',texto)`.
+- Un aviso o un correo va en el idioma de quien lo recibe, no de quien lo provoca.
+
+## Dónde está el inglés
+
+| Qué | Dónde | Quién lo usa |
+| --- | --- | --- |
+| Textos de pantallas y del servidor | `idiomas/en/<espacio>.json`: `{"clave en español": "English"}` | `scripts/idiomas.mjs juntar` hace con ellos `dist/i18n/en.js` y `lib/idiomas-en.mjs` |
+| Preguntas del reto y del archivo | `content/en/jornadas/`, `content/en/archivo/`, `content/en/piloto/` (un archivo por día) y `content/en/banco-base.json` | El servidor las superpone a la pregunta en español |
+| Traza | `content/en/tendencias*.json`, con el mismo nombre que el archivo en español | Igual |
+| Ascensión | `content/en/ascension.json` (lo general) y `content/en/ascension/<categoría>.json` | Igual |
+| Páginas legales | `dist/legal/en/` | Enlaces del juego cuando está en inglés |
+
+`dist/i18n/en.js` y `lib/idiomas-en.mjs` se generan y se guardan en Git. Nunca se editan a mano: se cambia el `.json` y se vuelve a juntar.
+
+Supabase guarda solo el español. El inglés del contenido no pasa por la base de datos ni por `scripts/publicar-contenido.mjs`: viaja con la función de Vercel.
+
+### Un día de preguntas en inglés
+
+Mismo nombre de archivo que el día en español. Solo lleva lo que se lee; nunca la respuesta, las direcciones ni los identificadores.
+
+```json
+{
+  "id": "2027-01-01",
+  "theme": "…",
+  "questions": {
+    "jornada-2027-01-01-1-v2": {
+      "revision": 1,
+      "tag": "…", "title": "…", "detail": "…", "unit": "…",
+      "math": "…", "assumptions": "…", "confidence": "…",
+      "sources": [{"title": "…", "fact": "…"}],
+      "reasoning": {"heading": "…", "steps": ["…"]},
+      "calc": {"intro": "…", "rows": [{"label": "…", "value": "…"}], "result": "…"},
+      "image": {"alt": "…"}
+    }
+  }
+}
+```
+
+- `revision` es la de la pregunta en español que se tradujo. Si no coincide con la publicada, el jugador ve esa pregunta en español.
+- Las listas (`sources`, `steps`, `rows`) llevan los mismos elementos y en el mismo orden que en español. Un campo que no existe en español no se pone.
+- `content/en/banco-base.json` es `{"questions": {…}}`, con la misma forma.
+- El nombre del día («Lunes») no va: lo pone el servidor.
+
+### Traza y Ascensión en inglés
+
+- Traza: `{"<id>": {"es": "<título en español>", "title", "detail", "unit", "labels", "source": {"title", "provider", "license"}, "context": {"story"}}}`. Solo los campos que la gráfica tenga. `es` sirve para avisar si el español cambia.
+- Ascensión, por categoría: `{"es": "<título en español>", "title": "…", "description": "…", "answers": {"<nombre en español>": "English name"}}`. Están **todas** las respuestas, también las que se escriben igual. Si hacen falta más formas de escribirla: `{"name": "…", "aliases": ["…"]}`. En inglés se siguen aceptando los nombres y alias en español.
+
+## Comprobar
+
+```bash
+node scripts/idiomas.mjs comprobar dist/pase.js     # claves sin traducir, sobrantes, huecos que no cuadran y textos sin marcar
+node scripts/idiomas.mjs extraer dist/pase.js       # crea o completa idiomas/en/pase.json con las claves que faltan
+node scripts/idiomas.mjs pares pase                 # español e inglés lado a lado, para revisar
+node scripts/idiomas.mjs juntar                     # rehace dist/i18n/en.js y lib/idiomas-en.mjs
+node scripts/idiomas-contenido.mjs content/en/jornadas/2027-01-01.json   # forma, revisión y cifras de un día
+```
+
+- Un texto sin marcar que no es para el jugador (un falso aviso) se apunta en `idiomas/ignorar.json`.
+- En el navegador: `http://127.0.0.1:4173/?idioma=en`. `I18n.faltan` dice qué claves se han pedido y no estaban.
+- `tests/idiomas.test.mjs` pasa todo lo anterior con cada archivo y falla si los archivos generados no están al día.
+
+## Qué no se traduce
+
+- Lo que escriben los jugadores: nombres, chat y preguntas de la comunidad.
+- Los retos que escriba OpenAI: salen solo en español hasta que el generador escriba también el inglés.
+- La copia de respaldo `dist/questions.js`, que solo se ve si la API no contesta.
+- La plaza en 3D (`dist/lobby.js`, `dist/lobby-world.js`), que no se carga, y la página privada de denuncias.
+- Los correos que manda Supabase para entrar con código: su plantilla está en el panel de Supabase.
