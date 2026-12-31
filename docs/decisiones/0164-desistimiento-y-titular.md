@@ -1,8 +1,10 @@
 # 0164. Desistir de Plus en 14 días y contratar con todo claro
 
-- **Estado:** implementada; el cobro sigue apagado
+- **Estado:** sin encender
 - **Fecha:** 2026-12-30
-- **Quién:** Claude Code, por encargo de Luis
+- **Quién:** Luis, con Claude Code
+- **Tema:** plus
+- **Nota:** El cobro sigue apagado: faltan Stripe, el correo, los datos del titular y `PLUS_VENTA`.
 - **Corrige:** la [0139](0139-plus-mensual-y-anual.md). **Continúa:** [0077](0077-cobro-con-stripe.md).
 
 ## Contexto

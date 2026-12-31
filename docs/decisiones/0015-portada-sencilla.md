@@ -1,7 +1,10 @@
-# 0015 — Portada sencilla: el reto de hoy y los tres pasos
+# 0015. Portada sencilla: el reto de hoy y los tres pasos
 
+- **Estado:** sustituida
 - **Fecha:** 2026-11-10
 - **Quién:** Luis, con Claude Code
+- **Tema:** interfaz
+- **Cambiada por:** [0102](0102-portada-avatar-y-amigos.md)
 
 ## Contexto
 La portada tenía demasiado ruido: un hero partido con dibujo de interrogaciones y órbitas, una cinta («PIENSA · CALCULA…»), tres tarjetas de reglas, un archivo con pegatina y un cierre en coral con otro botón de jugar. Luis pidió una portada sencilla que enseñe los pasos del juego, inspirada en la de Fermi.gg, con nuestra paleta.

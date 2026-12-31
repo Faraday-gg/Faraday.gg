@@ -1,8 +1,11 @@
 # 0111. Más épocas, dos brazos y continuación en Archivo Vivo
 
-- **Fecha** · 2026-11-21.
-- **Estado** · Implementada.
-- **Amplía** · [Archivo Vivo](0108-archivo-vivo.md), [el avatar en primera persona](0109-archivo-vivo-primera-persona.md) y [los anuncios comunes](0099-anuncios-para-continuar.md).
+- **Estado:** vigente en parte
+- **Fecha:** 2026-11-21
+- **Quién:** Álvaro, con Codex
+- **Tema:** archivo-vivo
+- **Cambiada por:** [0115](0115-archivo-vivo-postura-y-apoyo.md)
+- **Amplía:** [Archivo Vivo](0108-archivo-vivo.md), [el avatar en primera persona](0109-archivo-vivo-primera-persona.md) y [los anuncios comunes](0099-anuncios-para-continuar.md).
 
 ## Partidas
 

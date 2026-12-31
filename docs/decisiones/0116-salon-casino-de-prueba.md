@@ -1,8 +1,10 @@
 # 0116. Salón de juegos con faradios de prueba
 
-- **Estado:** prototipo para revisión
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-21
 - **Quién:** Luis, con Codex
+- **Tema:** salon
+- **Cambiada por:** [0117](0117-salon-mesas-a-pantalla-completa-y-holdem.md), [0120](0120-salon-mesas-en-la-sala-y-crash.md), [0121](0121-tragaperras-tormenta.md)
 
 ## Contexto
 

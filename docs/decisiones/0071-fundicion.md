@@ -1,8 +1,10 @@
 # 0071. Fundición: reciclar piezas y fundir cinco por una mejor
 
-- **Estado:** propuesta (código en la rama `feat/fundicion`; no necesita migración)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-16
 - **Quién:** Luis, con Claude Code
+- **Tema:** economia
+- **Cambiada por:** [0147](0147-gestos-de-pago-y-celebraciones-en-dos-pasos.md), [0149](0149-armario-casi-todo-de-pago.md), [0154](0154-que-se-guarda-al-crear-la-cuenta.md), [0165](0165-armario-sin-marcas.md)
 - **Concreta a:** la [0055](0055-tokenomics-suscripcion-y-mercado.md). Es la segunda entrega de la fase 3 («escasez»), después de las ediciones de colección ([0067](0067-ediciones-de-coleccion.md)).
 
 > **Nota (2026-12-26):** volver a comprar una pieza reciclada o fundida no se cobraba con cuenta, porque el cobro se apuntaba solo con la clave de la pieza. Ahora el servidor cuenta en `stats.gone` cuántas veces se ha destruido cada pieza y lo añade a la referencia del apunte (`top:sud-gris#1`). Lo prueba `tests/fundicion.test.mjs`. No necesita migración.

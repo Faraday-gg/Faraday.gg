@@ -1,9 +1,11 @@
 # 0144. Revisión local y espacios de trabajo en Orca
 
-- **Estado** — Aceptada
-- **Fecha** — 2026-12-23
-- **Quién** — Luis, con Codex
-- **Sustituye a** [0089](0089-merge-automatico-de-pr.md)
+- **Estado:** vigente en parte
+- **Fecha:** 2026-12-23
+- **Quién:** Luis, con Codex
+- **Tema:** plataforma
+- **Cambiada por:** [0171](0171-documentos-cortos-y-vigilados.md)
+- **Sustituye a:** [0089](0089-merge-automatico-de-pr.md)
 
 ## Contexto
 

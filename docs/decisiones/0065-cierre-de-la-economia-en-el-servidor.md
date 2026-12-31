@@ -1,10 +1,12 @@
 # 0065. Cierre de la fase 1: el navegador ya no puede declarar ganancias
 
-- **Estado:** propuesta (código en la rama `feat/cierre-economia-servidor`; sin migración nueva)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-15
-- **Quién:** Luis, con Claude Code. La regla de lo que se acepta la primera vez la propuso Claude Code y **Luis no la ha confirmado**: conviene revisarla al aceptar la PR.
+- **Quién:** Luis, con Claude Code
+- **Tema:** economia
+- **Cambiada por:** [0154](0154-que-se-guarda-al-crear-la-cuenta.md), [0157](0157-freno-a-las-cuentas-en-serie.md), [0158](0158-repetir-no-cobra-dos-veces.md)
+- **Nota:** La regla de lo que se acepta la primera vez la propuso el agente; no consta que Luis la haya confirmado.
 - **Concreta a:** la [0055](0055-tokenomics-suscripcion-y-mercado.md). Es la entrega 5, la última de la fase 1 («economía en el servidor»).
-- **Cambiada por:** la [0154](0154-que-se-guarda-al-crear-la-cuenta.md): además de los días jugados cuenta lo que el servidor puede comprobar, y las piezas que no caben se quedan, pero fijas.
 - **Cambia a:** la [0052](0052-preguntas-de-la-comunidad.md) (tope de 1.500 ≈ al día y de 5.000 ≈ la primera vez), la [0061](0061-experiencia-y-misiones-en-el-servidor.md) (experiencia inicial declarada) y la [0063](0063-cofres-en-el-servidor.md) (cofres y piezas iniciales declarados).
 
 ## Contexto

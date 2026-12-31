@@ -1,9 +1,10 @@
 # 0092. Gráficas con pendientes más estables
 
-- **Estado** — Implementada.
-- **Fecha** — 2026-11-18.
-- **Quién** — Álvaro, con Codex.
-- **Actualiza** — [Decisión 0090](0090-curva-editable-y-banco-de-historias.md).
+- **Estado:** vigente
+- **Fecha:** 2026-11-18
+- **Quién:** Álvaro, con Codex
+- **Tema:** traza
+- **Actualiza:** [Decisión 0090](0090-curva-editable-y-banco-de-historias.md).
 
 ## Criterio de selección
 

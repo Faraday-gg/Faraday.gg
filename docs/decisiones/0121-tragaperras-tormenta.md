@@ -1,8 +1,9 @@
 # 0121. Tragaperras «Tormenta»: rejilla con caídas, esferas y tiradas gratis
 
-- **Estado:** prototipo para revisión
+- **Estado:** vigente
 - **Fecha:** 2026-11-23
 - **Quién:** Luis, con Claude
+- **Tema:** salon
 
 ## Contexto
 

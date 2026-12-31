@@ -1,8 +1,10 @@
 # 0106. Escalada con agarres en Ascensión
 
-- **Estado:** implementada.
-- **Fecha:** 2026-11-20.
-- **Quién:** Álvaro, con Codex.
+- **Estado:** sustituida
+- **Fecha:** 2026-11-20
+- **Quién:** Álvaro, con Codex
+- **Tema:** ascension
+- **Cambiada por:** [0123](0123-vuelo-y-sonido-de-ascension.md)
 
 ## Contexto
 

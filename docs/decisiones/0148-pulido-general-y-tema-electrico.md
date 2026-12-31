@@ -1,8 +1,9 @@
 # 0148. Pulido general de la web y tema eléctrico de Faraday
 
-- **Estado:** implementada; pendiente de revisar en la PR
+- **Estado:** vigente
 - **Fecha:** 2026-12-25
 - **Quién:** Luis, con Claude Code y Codex
+- **Tema:** interfaz
 - **Relación:** revisa detalles de muchas decisiones anteriores; la tabla de abajo dice cuáles. No cambia reglas de juego, puntos ni premios. No necesita migración.
 
 ## Contexto

@@ -1,8 +1,9 @@
 # 0042. Reconectar a la partida
 
-- **Estado:** propuesta (código en la PR de `feat/reconectar-duelo`; no hay migración)
+- **Estado:** vigente
 - **Fecha:** 2026-11-12
 - **Quién:** Luis, con Claude Code
+- **Tema:** duelos
 
 ## Contexto
 

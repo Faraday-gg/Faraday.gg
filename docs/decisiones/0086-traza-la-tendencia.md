@@ -1,8 +1,10 @@
 # 0086. Traza la tendencia
 
-- **Estado:** implementado en la rama `feat/traza-la-tendencia`, pendiente de revisión.
-- **Fecha:** 2026-11-17.
-- **Quién:** Álvaro, con Codex.
+- **Estado:** vigente en parte
+- **Fecha:** 2026-11-17
+- **Quién:** Álvaro, con Codex
+- **Tema:** traza
+- **Cambiada por:** [0087](0087-graficas-y-partida-extra.md), [0090](0090-curva-editable-y-banco-de-historias.md), [0092](0092-graficas-con-pendientes-estables.md), [0094](0094-revelacion-y-trazos-individuales.md)
 - **Actualización:** [decisión 0087](0087-graficas-y-partida-extra.md) para el trazo, el avatar, el banco vigente y la partida extra.
 
 ## Contexto
@@ -28,4 +30,4 @@
 ## Consecuencias
 
 - El banco vive en `content/tendencias.json` y los 34 tríos se repiten en orden. Al ampliar o actualizar el banco, debe mantenerse la selección y escala de las ediciones que se estén jugando.
-- En local, el servidor guarda el progreso en `runtime/tendencias.json` junto al archivo de respuestas. En las Preview y en producción hace falta aplicar la migración `20261117120000_tendencias` autorizada por el responsable. La modalidad se puede probar en local con varios perfiles antes de aplicarla.
+- En local, el servidor guarda el progreso en `runtime/tendencias.json` junto al archivo de respuestas. En las Preview y en producción se guarda en Supabase (migración `20261119111347_tendencias`).

@@ -1,8 +1,10 @@
 # 0143. Anuncios laterales tipo periódico con Google AdSense, no personalizados y solo en escritorio ancho
 
-- **Estado:** implementada en la rama `feat/anuncios-laterales` en modo simulado. Los anuncios reales se activan sin tocar código cuando haya dominio propio, cuenta de AdSense y variables en Vercel (Production). Hoy no hay cuenta de AdSense ni variables puestas.
+- **Estado:** sin encender
 - **Fecha:** 2026-12-02
 - **Quién:** Luis, con Claude Code
+- **Tema:** plus
+- **Nota:** En modo simulado. Faltan el dominio propio, la cuenta de AdSense y sus variables en Vercel.
 - **Relación:** cumple lo que pedía la [0039](0039-pistas.md) para los anuncios reales (proveedor, consentimiento y riesgo con menores, en una decisión nueva). Convive con la [0099](0099-anuncios-para-continuar.md) (anuncios con recompensa para continuar, que siguen simulados y no cambian). Aplica la ventaja «sin publicidad» de Plus de la [0076](0076-suscripcion-sin-cobro.md). Revisa lo que la [0009](0009-jugador-sin-registro-con-cookie.md) y la [0022](0022-inicio-de-sesion-desde-el-servidor.md) dejaron dicho: con publicidad hay que revisar el aviso de cookies. Mantiene la prudencia con menores de la [0027](0027-cofres.md).
 
 ## Contexto
@@ -77,9 +79,9 @@ Limitaciones:
 
 ## Comprobaciones y pendientes
 
-En esta rama:
+Hecho:
 
-- Pruebas automáticas del servidor en `tests/publicidad.test.mjs` (proveedor según entorno y variables, interruptor y `ads.txt`) y del cliente en `tests/side-ads.test.mjs`. Los resultados van en la PR y en la [bitácora](../bitacora/2026-12.md).
+- Pruebas automáticas del servidor en `tests/publicidad.test.mjs` (proveedor según entorno y variables, interruptor y `ads.txt`) y del cliente en `tests/side-ads.test.mjs`.
 - No se ha tocado ningún servicio externo: no hay cuenta de AdSense ni variables en Vercel.
 
 Pendiente:

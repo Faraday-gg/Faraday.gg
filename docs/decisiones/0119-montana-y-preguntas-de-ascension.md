@@ -1,9 +1,11 @@
 # 0119. Una montaña continua y preguntas de descubrimiento en Ascensión
 
-- **Estado** · Implementada.
-- **Fecha** · 2026-11-23.
-- **Quién** · Álvaro, con Codex.
-- **Antecedentes** · [Escalada con agarres](0106-escalada-con-agarres.md) y [variedad y autocorrección](0103-variedad-y-autocorreccion-ascension.md).
+- **Estado:** vigente en parte
+- **Fecha:** 2026-11-23
+- **Quién:** Álvaro, con Codex
+- **Tema:** ascension
+- **Cambiada por:** [0123](0123-vuelo-y-sonido-de-ascension.md), [0159](0159-ascension-ritmo-y-listas-abiertas.md)
+- **Antecedentes:** [Escalada con agarres](0106-escalada-con-agarres.md) y [variedad y autocorrección](0166-variedad-y-autocorreccion-ascension.md).
 
 ## Montaña y ritmo de la partida
 

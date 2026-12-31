@@ -52,7 +52,7 @@ En la app no se nombra Stripe ni se dice cómo pagar en la web. `scripts/ios/tex
 | 34 (app) | «La aplicación para iPhone es gratuita y, si entras con tu cuenta, sigues la misma partida que en la web.» | «La aplicación para iPhone se descarga y se juega gratis. Incluye una suscripción opcional, Faraday Plus. Si entras con tu cuenta, sigues la misma partida que en la web.» |
 | 69 (app) | «7. Precio» | «7. Suscripción Plus» |
 | 70 (app) | «La aplicación es gratuita y no incluye compras.» | «Jugar es gratis. Faraday Plus es una suscripción opcional, mensual o anual, que quita las esperas y el tope diario de duelos. Antes de pagar verás el precio y cada cuánto se cobra. El pago lo cobra Apple en tu cuenta de Apple al confirmar la compra. Se renueva sola por el mismo periodo, salvo que la canceles al menos 24 horas antes de que acabe, en los ajustes de tu iPhone (tu nombre › Suscripciones). Si la cancelas, conservas Plus hasta el final del periodo pagado. Las devoluciones las tramita Apple en reportaproblem.apple.com. Borrar tu cuenta de Faraday no cancela la suscripción: cancélala antes en tu iPhone.» |
-| 73 (web) | «Si borras tu cuenta, se cancela en ese momento. Plus no se vende en la aplicación para iPhone.» | «Si borras tu cuenta, se cancela en ese momento. Si contrataste Plus en la aplicación para iPhone, lo cobra Apple: se cancela en los ajustes del iPhone, y borrar tu cuenta no la cancela.» |
+| 74 (web) | «Si borras tu cuenta, se cancela en ese momento. Plus no se vende en la aplicación para iPhone.» | «Si borras tu cuenta, se cancela en ese momento. Si contrataste Plus en la aplicación para iPhone, lo cobra Apple: se cancela en los ajustes del iPhone, y borrar tu cuenta no la cancela.» |
 
 La línea 65 («No se compran con dinero», sobre faradios y objetos) sigue valiendo: la pista Plus da piezas y puntos del pase, no faradios, y son premios fijos que se ven antes de pagar ([decisión 0163](decisiones/0163-premios-de-plus-a-la-vista.md)).
 
@@ -63,11 +63,11 @@ La línea 65 («No se compran con dinero», sobre faradios y objetos) sigue vali
 | 56 a 59 (web) | «Si te suscribes a Plus», solo Stripe y solo en la web | Dejarlo y añadir debajo, para las dos: «Si te suscribes a Plus en la aplicación para iPhone, el pago lo gestiona Apple. No vemos tu tarjeta ni tu cuenta de Apple. Guardamos el identificador de la compra, el plan, sus fechas, si se renueva y si se ha devuelto, junto a tu identificador de jugador.» |
 | 63 (web) | «No tiene anuncios, compras, suscripción, voz ni Salón» | «No tiene anuncios, voz ni Salón» |
 | 64 (app) | «Es gratuita y no incluye compras.» | «Se juega gratis e incluye una suscripción opcional, Faraday Plus, que cobra Apple.» |
-| 87 | «y, si la contratas, tu suscripción» y «obligaciones legales de facturación» solo se leen en la web | Quitar `data-solo-web` del primero. El segundo se queda en la web: en la app factura Apple |
-| 106 | La fila de Stripe, solo en la web | Dejarla y añadir otra para las dos: «Apple · Cobro de la suscripción Plus contratada en la aplicación para iPhone. Con la compra le enviamos un código que no dice quién eres, para saber a qué cuenta de Faraday corresponde.» |
-| 118 a 126 | No dice cuánto se guarda la compra | Añadir: «El identificador de una compra de Apple se conserva para que no se use en dos cuentas. Si borras la tuya, se queda sin nada que lo una a ti.» |
-| 134 (web) | «Si tienes Plus, la suscripción se cancela en ese momento.» | «Si contrataste Plus en la web, la suscripción se cancela en ese momento.» Y añadir, para las dos: «Si la contrataste en la aplicación para iPhone, tienes que cancelarla tú en los ajustes del iPhone: borrar la cuenta no la cancela.» |
-| 143 | «, y para suscribirse,» solo se lee en la web | Quitar `data-solo-web` de ese trozo |
+| 94 | «y, si la contratas, tu suscripción» y «obligaciones legales de facturación» solo se leen en la web | Quitar `data-solo-web` del primero. El segundo se queda en la web: en la app factura Apple |
+| 114 | La fila de Stripe, solo en la web | Dejarla y añadir otra para las dos: «Apple · Cobro de la suscripción Plus contratada en la aplicación para iPhone. Con la compra le enviamos un código que no dice quién eres, para saber a qué cuenta de Faraday corresponde.» |
+| 127 a 137 | No dice cuánto se guarda la compra | Añadir: «El identificador de una compra de Apple se conserva para que no se use en dos cuentas. Si borras la tuya, se queda sin nada que lo una a ti.» |
+| 145 (web) | «Si tienes Plus, la suscripción se cancela en ese momento.» | «Si contrataste Plus en la web, la suscripción se cancela en ese momento.» Y añadir, para las dos: «Si la contrataste en la aplicación para iPhone, tienes que cancelarla tú en los ajustes del iPhone: borrar la cuenta no la cancela.» |
+| 154 | «, y para suscribirse,» solo se lee en la web | Quitar `data-solo-web` de ese trozo |
 
 ## Variables
 

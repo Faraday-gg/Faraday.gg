@@ -26,7 +26,7 @@ El fichero [ascension-cultura-general.py](ascension-cultura-general.py) recoge l
 
 ## Qué hace jugable una pregunta
 
-- **Krillion** describe una curación que parte de listas legítimas, revisa manualmente las respuestas y valora la familiaridad dentro de cada pregunta. En las rondas observadas, una condición cotidiana daba un primer camino de recuerdo y dejaba espacio para opciones menos obvias. En Ascensión este criterio se traduce en varias respuestas de 10 y 30, una progresión con los cinco niveles y una respuesta de cumbre que se entiende al revelarla. [FAQ de Krillion](https://krillion.io/faq) · [Observaciones previas](../docs/ideas/ascension-respuestas-raras.md)
+- **Krillion** describe una curación que parte de listas legítimas, revisa manualmente las respuestas y valora la familiaridad dentro de cada pregunta. En las rondas observadas, una condición cotidiana daba un primer camino de recuerdo y dejaba espacio para opciones menos obvias. En Ascensión este criterio se traduce en varias respuestas de 10 y 30, una progresión con los cinco niveles y una respuesta de cumbre que se entiende al revelarla. [FAQ de Krillion](https://krillion.io/faq) · [Decisión 0098](../docs/decisiones/0098-ascension-respuestas-raras.md)
 - **Spaceillion** muestra cómo un instrumento muy conocido y uno menos inmediato pueden pertenecer al mismo repertorio. En Ascensión, la rareza depende de cuánto cuesta pensar en la respuesta dentro del enunciado. El arpa queda en 30 al preguntar por instrumentos con emoji, un conjunto menos inmediato que la orquesta, donde vale 10. El tamboril ocupa el nivel de cumbre de los emojis. [FAQ de Spaceillion](https://spaceillion.com/faq)
 - **Immaculate Grid** pide que una respuesta cumpla a la vez las condiciones de una fila y una columna. Esto permite partir de cualquiera de las dos pistas. Ascensión mantiene la respuesta libre y reserva al menos un turno de descubrimiento por partida para combinar criterios comprobables. [Reglas de Sports Reference](https://faq.sports-reference.com/portal/en/kb/articles/rules-for-immaculate-grid)
 
@@ -127,7 +127,7 @@ Cada categoría nueva tiene cinco o más respuestas de 10 o 30 puntos cuando es 
 
 ## Revisión del 27 de diciembre de 2026
 
-Auditoría de las 66 listas, cada una por dos agentes que no veían el trabajo del otro. El banco pasa de 3.711 a 3.898 respuestas y suma más de 2.000 nombres alternativos. La lista completa está en [docs/mejoras/auditoria-2026-12-correcciones.md](../docs/mejoras/auditoria-2026-12-correcciones.md#listas-de-ascensión).
+Auditoría de las 66 listas, cada una por dos agentes que no veían el trabajo del otro. El banco pasa de 3.711 a 3.898 respuestas y suma más de 2.000 nombres alternativos. La lista completa está en [auditoria-2026-12.md](auditoria-2026-12.md#listas-de-ascensión).
 
 - **Datos de 2026.** Premios Nobel, Óscar y Grammy de 2026, los estrenos de Pixar y Disney que faltaban, y el Mundial de 2026.
 - **Monedas.** Curso legal a 26 de diciembre de 2026 según [CLDR 49.1](https://raw.githubusercontent.com/unicode-org/cldr/release-49-1/common/supplemental/supplementalData.xml). Salen la leva búlgara (Bulgaria usa el euro desde enero de 2026), el dólar zimbabuense y el florín antillano; entran el florín caribeño y el oro zimbabuense.

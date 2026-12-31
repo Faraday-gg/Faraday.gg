@@ -1,13 +1,16 @@
 # 0053. Siete bailes del avatar, de pasos de baile social y programados desde cero
 
-- **Estado:** propuesta (código en la rama `feat/bailes-avatar`)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-14
 - **Quién:** Luis, con Claude Code
+- **Tema:** avatar
+- **Cambiada por:** [0096](0096-celebraciones-por-resultado.md), [0147](0147-gestos-de-pago-y-celebraciones-en-dos-pasos.md)
+- **Nota:** Los bailes son ahora piezas de pago, y el jugador elige cuál sale.
 - **Amplía a:** la [0028](0028-avatar-de-mujer-y-animaciones.md) (animaciones del avatar). No la sustituye.
 
 ## Contexto
 
-Luis pidió estudiar Fortnite para inspirarse en sus bailes sin copyright e incorporarlos al avatar, y estudiar también Roblox para entender por qué la gente juega con un avatar y paga por cosméticos. Lo que se averiguó está en la [idea de bailes como cosméticos](../ideas/bailes-como-cosmeticos.md).
+Luis pidió estudiar Fortnite para inspirarse en sus bailes sin copyright e incorporarlos al avatar, y estudiar también Roblox para entender por qué la gente juega con un avatar y paga por cosméticos. Cómo se consiguen está en la [0147](0147-gestos-de-pago-y-celebraciones-en-dos-pasos.md).
 
 Lo que pesa para esta decisión:
 
@@ -30,14 +33,14 @@ Lo que pesa para esta decisión:
   - **Tranquilo** (en la portada y el perfil): de vez en cuando hace el robot, el twist o el balanceo.
 - `Avatar3D.dances` da la lista y `Avatar3D.play('robot')` lanza uno desde la consola.
 - Con «reducir movimiento» activado no se baila, como el resto de los gestos.
-- No se añade ninguna pieza a la tienda ni se cambia la economía. Que los bailes se ganen o se compren queda como [idea](../ideas/bailes-como-cosmeticos.md).
+- No se añade ninguna pieza a la tienda ni se cambia la economía. Que los bailes se ganen o se compren queda como idea.
 
 ## Alternativas descartadas
 
 - **Sacar las animaciones de Fortnite o Roblox** con ingeniería inversa: infringe sus condiciones de uso y sus derechos sobre la animación, aunque el paso de baile sea libre.
 - **Reproducir emotes concretos con su nombre** (los de Fortnite): aunque el paso sea libre, el nombre y la versión concreta remiten al juego y a quien lo popularizó. Además, algunos creadores han ido a juicio por ellos.
 - **Bailes con música:** la canción tiene sus propios derechos, aparte del paso, y el juego no tiene sonido.
-- **Vender los bailes ya:** antes hace falta decidir la tienda de gestos y la economía ([idea](../ideas/bailes-como-cosmeticos.md)).
+- **Vender los bailes ya:** antes hace falta decidir la tienda de gestos y la economía.
 
 ## Consecuencias
 

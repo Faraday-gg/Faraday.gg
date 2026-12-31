@@ -42,7 +42,7 @@ El servidor responde antes de que acabe el envío. En Vercel lo mantiene vivo `w
    node -e "const k=require('crypto').generateKeyPairSync('ec',{namedCurve:'P-256'}).privateKey.export({format:'jwk'}),b=x=>Buffer.from(x,'base64url');console.log('PUSH_VAPID_PUBLIC_KEY='+Buffer.concat([Buffer.from([4]),b(k.x),b(k.y)]).toString('base64url')+'\nPUSH_VAPID_PRIVATE_KEY='+k.d)"
    ```
 
-3. **Ponerlas en Vercel** (Settings → Environment Variables), solo en Production. La privada, como *Sensitive*:
+3. **Ponerlas en Vercel** (Settings → Environment Variables). La pública y el contacto, en Production y Preview; la privada y `CRON_SECRET`, solo en Production. La privada, como *Sensitive*:
 
    | Variable | Valor |
    | --- | --- |
@@ -74,7 +74,7 @@ Hace falta la cuenta de Apple Developer.
    | `APNS_SANDBOX` | `1` solo para probar una app instalada desde Xcode. TestFlight y App Store usan el de verdad, sin esta variable |
 
 4. En `ios-app/`: `npm install @capacitor/push-notifications@<la misma versión mayor que @capacitor/core>` y `npm run sincronizar`.
-5. En Xcode, en el objetivo App → Signing & Capabilities, añadir **Push Notifications**. Crea `App.entitlements` con `aps-environment`. No hace falta Background Modes.
+5. En Xcode, en el objetivo App → Signing & Capabilities, añadir **Push Notifications**. Añade `aps-environment` a `App.entitlements`, que ya existe: **no quites la línea de «Continuar con Apple»**. No hace falta Background Modes.
 6. En `ios-app/ios/App/App/AppDelegate.swift`, dentro de la clase:
 
    ```swift

@@ -1,8 +1,9 @@
 # 0165. El armario, con marcas de la casa
 
-- **Estado:** aceptada (Luis la vio el 2026-12-30)
+- **Estado:** vigente
 - **Fecha:** 2026-12-30
-- **Quién:** decide Luis; lo hace Claude Code
+- **Quién:** Luis, con Claude Code
+- **Tema:** avatar
 - **Sustituye a:** la [0026](0026-marcas-reales-en-la-tienda.md) y los cuatro personajes ajenos de la [0112](0112-skins-de-personajes.md)
 
 ## Contexto

@@ -1,10 +1,13 @@
 # 0024. Avatar personalizable, faradios y misiones
 
-- **Estado:** propuesta (código en la rama `feat/avatar-tienda-misiones`, que parte de `feat/duelos-1vs1`)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-11
 - **Quién:** Luis, con Claude Code
+- **Tema:** economia
+- **Cambiada por:** [0025](0025-avatar-3d.md), [0027](0027-cofres.md), [0061](0061-experiencia-y-misiones-en-el-servidor.md), [0066](0066-cifras-de-la-economia-nueva.md)
+- **Nota:** Siguen las piezas solo de aspecto, las misiones y los premios del reto. El avatar, los cofres, quién lleva la cuenta y el tope diario están en las otras.
 
-> **Nota:** el avatar por capas en SVG, sus piezas, los fondos y la lista de piezas por nivel de esta decisión quedan sustituidos por la [0025](0025-avatar-3d.md) (avatar en 3D). Los faradios, las misiones, los niveles y la racha siguen como aquí se describen.
+> **Nota:** el avatar por capas en SVG, sus piezas, los fondos y la lista de piezas por nivel de esta decisión quedan sustituidos por la [0025](0025-avatar-3d.md) (avatar en 3D).
 >
 > **Nota (2026-11-12):** la [0027](0027-cofres.md) cambia el punto de «no hacemos cajas de premios al azar» (ahora hay cofres) y las cifras del cofre diario, del premio por nivel y de la racha.
 
@@ -67,11 +70,11 @@ Lo que no hacemos: cajas de premios al azar (cambiado por la [0027](0027-cofres.
 
 - **Usar una librería de avatares de GitHub** (DiceBear, Avataaars y similares). Traen estilos ajenos al del juego, licencias distintas por estilo y una dependencia que el proyecto no tiene. Dibujarlo aquí cuesta poco y deja el catálogo en nuestras manos.
 - **Avatar en 3D** como el de la referencia. Pide un motor, modelos y mucho más peso para un juego que es una página ligera.
-- **Guardar faradios y compras en el servidor.** Sin cuentas no hay a quién asociarlos. Queda para cuando haya inicio de sesión ([idea](../ideas/login-con-supabase.md)).
+- **Guardar faradios y compras en el servidor.** Sin cuentas no hay a quién asociarlos. Queda para cuando haya inicio de sesión ([0022](0022-inicio-de-sesion-desde-el-servidor.md)).
 
 ## Consecuencias
 
 - **Se puede hacer trampa**: quien edite su `localStorage` se pone los faradios o las piezas que quiera. Mientras no haya dinero de por medio no importa; antes de vender nada hay que pasar el progreso al servidor con cuentas.
 - El progreso no viaja entre dispositivos y se pierde si se borran los datos del navegador.
 - El nivel y la experiencia de los duelos pasan a `progress.js`; quien ya tenía experiencia de duelos la conserva.
-- Cómo podría dar ingresos sin romper lo anterior está en la idea [monetizacion-cosmeticos.md](../ideas/monetizacion-cosmeticos.md). No hay nada de pago implementado.
+- Cómo podría dar ingresos sin romper lo anterior está en la [0055](0055-tokenomics-suscripcion-y-mercado.md). No hay nada de pago implementado.

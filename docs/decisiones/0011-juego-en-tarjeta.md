@@ -1,7 +1,10 @@
-# 0011 — El juego dentro de una tarjeta
+# 0011. El juego dentro de una tarjeta
 
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-10
 - **Quién:** Luis, con Claude Code
+- **Tema:** interfaz
+- **Cambiada por:** [0012](0012-tarjeta-de-respuesta-clara.md)
 
 ## Contexto
 Con la [decisión 0010](0010-juego-a-pantalla-completa.md), cada paso del juego pintaba la pantalla entera con su color. Luis pidió que todo estuviera dentro de un recuadro, como una carta, para que el juego se perciba como una pieza compacta.

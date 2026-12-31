@@ -1,9 +1,11 @@
 # 0090. Curva editable y preguntas con historia
 
-- **Estado** — Implementada.
-- **Fecha** — 2026-11-18.
-- **Autores** — Álvaro, con Codex.
-- **Actualiza** — [Decisión 0087](0087-graficas-y-partida-extra.md).
+- **Estado:** vigente en parte
+- **Fecha:** 2026-11-18
+- **Quién:** Álvaro, con Codex
+- **Tema:** traza
+- **Cambiada por:** [0092](0092-graficas-con-pendientes-estables.md)
+- **Actualiza:** [Decisión 0087](0087-graficas-y-partida-extra.md).
 
 ## Referencia editorial
 

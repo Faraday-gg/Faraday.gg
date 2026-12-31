@@ -1,8 +1,11 @@
 # 0034. Daño progresivo en los duelos
 
-- **Estado:** propuesta (código en la rama `fix/dano-progresivo-duelos`)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-12
 - **Quién:** Luis, con Claude Code
+- **Tema:** duelos
+- **Cambiada por:** [0083](0083-multiplicadores-personales-en-duelos.md), [0148](0148-pulido-general-y-tema-electrico.md)
+- **Nota:** La tabla solo vale para la práctica con el bot y las partidas empezadas con esa regla.
 - **Cambia:** la tabla de la [0023](0023-duelos-1vs1.md) en la fila del multiplicador de daño.
 
 ## Contexto

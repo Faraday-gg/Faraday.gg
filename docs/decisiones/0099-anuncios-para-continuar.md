@@ -1,8 +1,11 @@
 # 0099. Anuncios ilimitados para continuar por modalidad
 
-- **Estado:** implementada y activada en preprod; migración aplicada con autorización expresa de Álvaro el 19 de noviembre de 2026.
-- **Fecha:** 2026-11-19.
-- **Quién:** Álvaro, con Codex.
+- **Estado:** vigente en parte
+- **Fecha:** 2026-11-19
+- **Quién:** Álvaro, con Codex
+- **Tema:** plus
+- **Cambiada por:** [0100](0100-ascension-anuncios-y-curva.md)
+- **Nota:** Los anuncios son simulados: falta el proveedor real.
 - **Amplía:** [0097](0097-modulo-plus-por-modalidad.md) y [0091](0091-reanudar-trazos-y-partidas-extra.md).
 
 ## Contexto

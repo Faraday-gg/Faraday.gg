@@ -1,8 +1,10 @@
 # 0088. Conservar la referencia con la que se juega una pregunta
 
-- **Estado:** propuesta
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-17
 - **Quién:** Álvaro, con Codex
+- **Tema:** contenido
+- **Cambiada por:** [0151](0151-corregir-la-cifra-de-preguntas-jugadas.md)
 - **Relación:** ampliada por la [0151](0151-corregir-la-cifra-de-preguntas-jugadas.md): una revisión mayor corrige la cifra a propósito
 
 ## Contexto

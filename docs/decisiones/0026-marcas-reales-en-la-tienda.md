@@ -1,8 +1,10 @@
 # 0026. Piezas de marcas reales en la tienda, con su logotipo
 
-- **Estado:** propuesta (código en la rama `feat/tienda-marcas`)
+- **Estado:** sustituida
 - **Fecha:** 2026-11-11
 - **Quién:** Luis, con Claude Code
+- **Tema:** avatar
+- **Cambiada por:** [0165](0165-armario-sin-marcas.md)
 - **Cambia a:** el punto de la [0025](0025-avatar-3d.md) que decía que no se reproducen logotipos ni diseños de marcas reales. El resto de la 0025 sigue igual.
 
 ## Contexto
@@ -29,8 +31,7 @@ La tienda solo tenía ropa de marcas propias (≈ y FRDY). Luis quiere piezas «
 
 ## Consecuencias
 
-- **Riesgo legal claro: los logotipos y los nombres son marcas registradas y no tenemos licencia ni acuerdo con ninguna.** Que los trazados vengan de una colección CC0 no da permiso para usar la marca. El repositorio y la web son públicos. Mientras los faradios solo se ganen jugando es menos probable que una marca reclame, pero **antes de cobrar dinero real por cosméticos** ([idea de monetización](../ideas/monetizacion-cosmeticos.md)), de hacer publicidad con estas piezas o de crecer mucho, hay que retirarlas o conseguir permiso. Para retirar una marca basta con borrar sus piezas del catálogo y su línea de `avatar-logos.js`: los looks guardados vuelven solos a la pieza por defecto.
-- Álvaro no ha participado en esta decisión; conviene que la confirme al revisar la PR.
+- **Riesgo legal claro: los logotipos y los nombres son marcas registradas y no tenemos licencia ni acuerdo con ninguna.** Que los trazados vengan de una colección CC0 no da permiso para usar la marca. El repositorio y la web son públicos. Mientras los faradios solo se ganen jugando es menos probable que una marca reclame, pero **antes de cobrar dinero real por cosméticos** ([0055](0055-tokenomics-suscripcion-y-mercado.md)), de hacer publicidad con estas piezas o de crecer mucho, hay que retirarlas o conseguir permiso. Para retirar una marca basta con borrar sus piezas del catálogo y su línea de `avatar-logos.js`: los looks guardados vuelven solos a la pieza por defecto.
 - La web no pide los logotipos a ningún servicio externo: están copiados en el repositorio.
 - Los peinados de melena y pelo largo atraviesan un poco la capucha, igual que ya pasaba con «Cortina».
 - Sin pruebas automáticas: las piezas se han comprobado a mano en el navegador.

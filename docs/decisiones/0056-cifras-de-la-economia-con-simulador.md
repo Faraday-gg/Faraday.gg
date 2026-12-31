@@ -1,8 +1,11 @@
 # 0056. Cifras de partida de la economía nueva, fijadas con un simulador
 
-- **Estado:** propuesta (código en la rama `feat/simulador-economia`; **no cambia el juego**: solo añade el simulador y su prueba)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-15
 - **Quién:** Luis, con Claude Code
+- **Tema:** economia
+- **Cambiada por:** [0146](0146-armario-ampliado-y-trajes.md), [0149](0149-armario-casi-todo-de-pago.md)
+- **Nota:** Cambia lo que tarda en completarse la colección, porque hay más piezas. Las reglas de la propuesta siguen.
 - **Concreta a:** la [0055](0055-tokenomics-suscripcion-y-mercado.md) (fase 0, «medir y simular»). Sustituye los valores de partida de su tabla «Cambios en la economía» por los de aquí.
 
 > **Nota (2026-11-15):** la [0066](0066-cifras-de-la-economia-nueva.md) aplica en el juego tres de estas cifras (misiones del día, lote por pieza repetida y tope diario). En el simulador, `HOY` son ahora las reglas de antes.

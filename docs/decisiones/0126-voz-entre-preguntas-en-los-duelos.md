@@ -1,8 +1,10 @@
 # 0126. Voz entre preguntas en los duelos de dos
 
-- **Estado:** prototipo para revisión
+- **Estado:** vigente
 - **Fecha:** 2026-11-27
 - **Quién:** Luis, con Claude
+- **Tema:** duelos
+- **Nota:** La app de iPhone no lleva voz ([0152](0152-aplicacion-de-iphone.md)).
 
 ## Contexto
 
@@ -34,5 +36,5 @@ Luis quiere que, al terminar cada pregunta de un duelo, los dos jugadores puedan
 - Los STUN de Google y Cloudflare ven la IP de quien activa la voz.
 - El navegador mantiene encendido el indicador del micrófono durante el duelo aunque solo se transmita en las pausas; «Salir de la llamada» lo apaga.
 - No se graba nada y no hay moderación ni denuncias: la defensa es la adhesión expresa, silenciar y salir.
-- La política de privacidad (`dist/legal/privacidad.html`) no menciona todavía el micrófono ni la conexión directa; hay que actualizarla antes de producción.
+- La política de privacidad (`dist/legal/privacidad.html`) explica la voz y la conexión directa.
 - Probado con micrófono simulado entre dos navegadores; falta probarlo con micrófonos y redes reales, Safari e iOS.

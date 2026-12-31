@@ -1,6 +1,6 @@
 # Instrucciones para reescribir preguntas (revisión de noviembre de 2026)
 
-Carpeta de trabajo: `C:\Users\LuisMartinezBorges\Documents\Fermigg\casi-casi-revision` (git worktree). No uses git, no toques otra carpeta, no publiques nada ni toques Supabase.
+Carpeta de trabajo: la de la tarea (un *worktree* de Git). No uses git, no toques otra carpeta, no publiques nada ni toques Supabase.
 
 ## Reglas editoriales del propietario (Luis)
 

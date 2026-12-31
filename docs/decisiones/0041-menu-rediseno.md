@@ -1,8 +1,10 @@
 # 0041. Menú lateral rediseñado y logo que vuelve al inicio
 
-- **Estado:** propuesta
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-12
 - **Quién:** Luis, con Claude Code
+- **Tema:** interfaz
+- **Cambiada por:** [0135](0135-amigos-buscar-online-chat-y-retos.md), [0148](0148-pulido-general-y-tema-electrico.md)
 
 ## Contexto
 

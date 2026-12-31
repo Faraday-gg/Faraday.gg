@@ -1,8 +1,10 @@
 # 0063. El servidor lleva los cofres: cuándo se ganan, la compra y el sorteo
 
-- **Estado:** propuesta (código en la rama `feat/cofres-servidor`; sin migración nueva)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-15
 - **Quién:** Luis, con Claude Code
+- **Tema:** economia
+- **Cambiada por:** [0064](0064-premios-del-circuito-en-el-servidor.md), [0065](0065-cierre-de-la-economia-en-el-servidor.md), [0066](0066-cifras-de-la-economia-nueva.md), [0154](0154-que-se-guarda-al-crear-la-cuenta.md), [0156](0156-dos-toques-no-gastan-ni-destruyen.md)
 - **Concreta a:** la [0055](0055-tokenomics-suscripcion-y-mercado.md). Es la entrega 4b de la fase 1 ([0062](0062-tienda-y-pistas-en-el-servidor.md)).
 - **Cambia a:** la [0027](0027-cofres.md), que descartaba «sortear en el servidor» porque no había progreso allí. Con cuenta, ahora se sortea en el servidor. Las reglas de los cofres (0027 y [0036](0036-seis-cofres.md)) no cambian.
 

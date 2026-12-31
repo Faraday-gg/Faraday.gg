@@ -1,8 +1,9 @@
 # 0045. Camisetas de selección con las banderas de los países hispanohablantes y de Europa
 
-- **Estado:** propuesta (código en la rama `feat/banderas-cosmeticos`)
+- **Estado:** vigente
 - **Fecha:** 2026-11-12
 - **Quién:** Luis, con Claude Code
+- **Tema:** avatar
 
 ## Contexto
 

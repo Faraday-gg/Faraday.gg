@@ -1,7 +1,11 @@
-# 0020 — Multiplicador suave y cifras en Geist
+# 0020. Multiplicador suave y cifras en Geist
 
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-10
 - **Quién:** Luis, con Claude Code
+- **Tema:** interfaz
+- **Cambiada por:** [0148](0148-pulido-general-y-tema-electrico.md)
+- **Nota:** Geist se sirve desde `dist/fonts/`, no desde Google Fonts.
 - **Sustituye en parte a:** [0014](0014-distribucion-simulada-y-cifras.md) (la fuente de las cifras y el ritmo de la animación)
 
 ## Contexto

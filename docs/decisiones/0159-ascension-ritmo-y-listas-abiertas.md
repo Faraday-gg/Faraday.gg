@@ -1,8 +1,10 @@
 # 0159. Ascensión: tres segundos para leer, el premio al llegar y preguntas de todos los días
 
-- **Estado:** implementada
+- **Estado:** vigente
 - **Fecha:** 2026-12-30
-- **Quién:** Claude Code, por encargo de Luis («mejorar el juego de Ascensión y hacerlo más parecido a krillion.io»)
+- **Quién:** Luis, con Claude Code
+- **Tema:** ascension
+- **Nota:** Encargo de Luis: «mejorar el juego de Ascensión y hacerlo más parecido a krillion.io».
 - **Antecedentes:** [0123](0123-vuelo-y-sonido-de-ascension.md), [0136](0136-ascension-pixel-art-y-variedad.md) y [0140](0140-ascension-45-segundos.md), que siguen valiendo salvo lo de abajo.
 
 ## Contexto

@@ -1,8 +1,10 @@
 # 0169. «Continuar con Apple» en la app, con la hoja del sistema
 
-- **Estado:** programada y apagada hasta tener la cuenta de Apple
+- **Estado:** sin encender
 - **Fecha:** 2026-12-30
-- **Quién:** decide Luis; lo hace Claude Code
+- **Quién:** Luis, con Claude Code
+- **Tema:** cuentas
+- **Nota:** Faltan la cuenta de Apple y las variables `APPLE_SIGNIN_*`.
 - **Amplía:** [0022](0022-inicio-de-sesion-desde-el-servidor.md) y [0054](0054-inicio-de-sesion-con-apple-discord-y-twitch.md)
 
 ## Contexto

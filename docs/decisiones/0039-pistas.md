@@ -1,8 +1,11 @@
 # 0039. Pistas: una por pregunta, con faradios o con un anuncio
 
-- **Estado:** propuesta (código en la PR de `feat/pistas`)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-12
 - **Quién:** Luis, con Claude Code
+- **Tema:** economia
+- **Cambiada por:** [0062](0062-tienda-y-pistas-en-el-servidor.md), [0076](0076-suscripcion-sin-cobro.md), [0152](0152-aplicacion-de-iphone.md)
+- **Nota:** Los anuncios siguen siendo de prueba en la web. Con Plus no hay anuncio y en la app hay una recarga.
 
 ## Contexto
 

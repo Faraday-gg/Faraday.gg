@@ -1,8 +1,10 @@
 # 0124. Lobby público al entrar: salas de 20, ir a por un jugador, retos y amistades
 
-- **Estado:** retirada de la portada (2026-11-29). Retirado de la portada el 2026-11-29 a petición de Luis: en el móvil no se entendía y prefiere la portada anterior, con el avatar en el centro. `dist/lobby.js`, `dist/lobby-world.js` y `dist/lobby.css` siguen en el repositorio pero no se cargan; el servidor (`/api/lobby`) sigue disponible. Sin el lobby desaparecen con él el chat público (0128) y los retos y solicitudes de amistad desde la plaza.
+- **Estado:** retirada
 - **Fecha:** 2026-11-27
 - **Quién:** Luis, con Claude
+- **Tema:** social
+- **Nota:** Luis pidió quitarlo de la portada el 2026-11-29: en el móvil no se entendía y prefiere el avatar en el centro. `dist/lobby.js`, `dist/lobby-world.js` y `dist/lobby.css` siguen en el repositorio, pero no se cargan; el servidor (`/api/lobby`) sigue ahí. Con él se fueron el chat público (0128) y los retos y solicitudes de amistad desde la plaza.
 
 ## Contexto
 
@@ -22,7 +24,7 @@ Luis quiere que el juego sea más social: que nada más entrar se esté con otro
 - **Ritmo del pulso:** 1,5 s con el lobby a la vista y actividad reciente; 6 s en reposo; 8 s dentro de un juego (3 s con el chat desplegado, 2 s mientras hay un reto pendiente); parado con la pestaña oculta. Un fallo de red no vacía la plaza: se reintenta a los 3, 6, 15 y 30 s.
 - **Límites de envío que aguantan peticiones simultáneas.** Cada mensaje y cada invitación ocupa un «turno» (`slot`) protegido por un índice único: de dos peticiones que leyeron lo mismo solo entra una. Un reto por destinatario cada 15 s y 8 invitaciones por minuto.
 - **Rendimiento:** solo los 8 jugadores más cercanos (5 en móvil) llevan modelo 3D completo y el resto se dibuja como una imagen plana que se puede pulsar; con 20 jugadores eso baja de unas 3.000 a unas 1.770 llamadas de dibujo por fotograma en escritorio. Se limita la resolución y las sombras en móvil y el bucle se para cuando la portada no se ve. Con «reducir movimiento», ahorro de datos o sin WebGL se usa la vista plana.
-- **Migraciones `20261126120000_lobby` y `20261126120100_amigos_aspecto`, pendientes de aplicar.** Sin ellas `/api/lobby` responde 503 y la portada enseña el lobby en solitario; el resto del juego no cambia.
+- **Migración `20261126120000_lobby`, sin aplicar** porque el lobby se retiró (`20261126120100_amigos_aspecto` sí está aplicada). Sin ella `/api/lobby` responde 503 y la portada enseña el lobby en solitario; el resto del juego no cambia.
 
 ## Alternativas descartadas
 

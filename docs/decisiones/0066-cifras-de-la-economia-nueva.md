@@ -1,8 +1,11 @@
 # 0066. Primeras cifras de la economía nueva: misiones del día, lote por pieza repetida y tope diario
 
-- **Estado:** propuesta (código en la rama `feat/cifras-economia-nueva`; sin migración)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-15
 - **Quién:** Luis, con Claude Code
+- **Tema:** economia
+- **Cambiada por:** [0095](0095-plus-y-premios-de-traza.md)
+- **Nota:** El premio de Traza también cuenta en el tope de 400 ≈.
 - **Concreta a:** la [0055](0055-tokenomics-suscripcion-y-mercado.md) (fase 2) y aplica tres de las cifras de la [0056](0056-cifras-de-la-economia-con-simulador.md).
 - **Cambia a:** la [0027](0027-cofres.md) y la [0036](0036-seis-cofres.md) (el lote por pieza repetida y el cofre de las misiones del día) y la [0024](0024-avatar-faradios-y-misiones.md) (no había tope diario).
 

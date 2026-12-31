@@ -19,7 +19,16 @@ Ninguna clave, correo ni dato personal va en el repositorio ni en el chat de un 
 2. **Vercel › Settings › Domains › Add** y copia los valores que te dé en la tienda del dominio.
 3. **Supabase › Authentication › URL Configuration:** pon la dirección nueva en *Site URL* y `https://<dominio>/api/auth/callback` en *Redirect URLs*. Deja también la actual.
 4. **Brevo:** crea la cuenta, verifica el dominio y saca una clave SMTP. En **Supabase › Authentication › Emails › SMTP Settings**: `smtp-relay.brevo.com`, puerto `587`, el usuario y la clave de Brevo, y el remitente del dominio.
-5. **Plantillas del correo** *Magic Link* y *Confirm signup*, con `{{ .Token }}`. El texto está en [activar-inicio-de-sesion.md](mejoras/activar-inicio-de-sesion.md), paso 2. Sube también el límite por hora en *Rate Limits*.
+5. **Plantillas del correo** *Magic Link* y *Confirm signup*, con `{{ .Token }}`. Asunto: «Tu código de Faraday.gg». En las dos, este texto:
+
+   ```html
+   <h2>Tu código para entrar en Faraday.gg</h2>
+   <p>Escribe este código en la app:</p>
+   <p style="font-size:28px;font-weight:bold;letter-spacing:6px">{{ .Token }}</p>
+   <p>Caduca en una hora. Si no lo has pedido tú, ignora este correo.</p>
+   ```
+
+   En los ajustes de correo de Supabase, el código tiene que ser de 6 cifras (*OTP Length*). Sube también el límite por hora en *Rate Limits*.
 6. **Prueba que decide:** pide un código desde un correo que no sea del equipo. Tiene que llegar un código, no un enlace.
 7. Pide a un agente que cambie la dirección en el código, incluida `WEB_PUBLICADA` en `.github/workflows/testflight.yml`.
 
@@ -30,7 +39,7 @@ Paga cuando todo esté marcado.
 - [ ] La web abre en el dominio nuevo y el código por correo llega a cualquiera.
 - [ ] En Vercel, solo en Production: `LEGAL_NOMBRE`, `LEGAL_NIF`, `LEGAL_DOMICILIO` y `LEGAL_CORREO`. Al volver a desplegar, se leen los cuatro en Privacidad, y el correo también en Ayuda. Si falta uno, la página sale sin él y sin avisar.
 - [ ] En Vercel, solo en Production: `MODERATION_EMAILS`, `BREVO_API_KEY` y `CORREO_REMITENTE` ([pasos](plus-web.md#correo-de-las-denuncias)). Una denuncia de prueba llega por correo a los dos responsables.
-- [ ] La página privada para resolver denuncias está publicada, y esa denuncia de prueba se ha resuelto desde el móvil.
+- [ ] La página privada para resolver denuncias abre (sale sola al poner `MODERATION_EMAILS`), y esa denuncia de prueba se ha resuelto desde el móvil.
 - [ ] Tu asesor ha confirmado que puedes declararte **«No comerciante»** (4.3).
 - [ ] La versión que se va a publicar está en `main` y Vercel la enseña.
 - [ ] El ensayo sale en verde: **GitHub › Actions › TestFlight › Run workflow**, con las dos casillas apagadas. No usa la cuenta de Apple.

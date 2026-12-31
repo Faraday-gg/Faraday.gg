@@ -1,7 +1,11 @@
-# 0008 — Categorías con icono y archivo desde el 9 de agosto de 2026
+# 0008. Categorías con icono y archivo desde el 9 de agosto de 2026
 
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-10
 - **Quién:** Luis, con Claude Code
+- **Tema:** contenido
+- **Cambiada por:** [0013](0013-preguntas-de-cultura-general.md), [0016](0016-menu-y-archivo-en-calendario.md), [0130](0130-reto-diario-boton-principal.md)
+- **Nota:** Siguen las 13 categorías y el Nº 1 del 9 de agosto. Cambian las fotos, la lista del archivo y los iconos de la portada.
 
 ## Contexto
 La portada no decía de qué iban las preguntas del día y solo había jornadas desde el 9 de noviembre. Luis pidió un icono por tipo de pregunta y preguntas de los tres meses anteriores, día a día.

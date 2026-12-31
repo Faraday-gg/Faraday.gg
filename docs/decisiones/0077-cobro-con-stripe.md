@@ -1,8 +1,11 @@
 # 0077. El cobro de la suscripción, con Stripe
 
-- **Estado:** propuesta (código en la rama `feat/suscripcion-stripe`, montada sobre `feat/suscripcion`; **sin cuenta de Stripe ni claves todavía**, así que no se puede contratar)
+- **Estado:** sin encender
 - **Fecha:** 2026-11-16
 - **Quién:** Luis, con Claude Code
+- **Tema:** plus
+- **Cambiada por:** [0139](0139-plus-mensual-y-anual.md), [0164](0164-desistimiento-y-titular.md)
+- **Nota:** Faltan las claves de Stripe en Vercel. Los planes y precios son los de la 0139.
 - **Concreta a:** la [0076](0076-suscripcion-sin-cobro.md), que dejó hecho todo lo que da la suscripción menos el cobro. Segunda entrega de la fase 5 de la [0055](0055-tokenomics-suscripcion-y-mercado.md).
 
 ## Contexto

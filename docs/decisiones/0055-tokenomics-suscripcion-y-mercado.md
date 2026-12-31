@@ -1,15 +1,18 @@
 # 0055. Economía de faradios, suscripción y mercado de artículos entre jugadores
 
-- **Estado:** aceptada (solo el diseño y el plan por fases; **no hay código, migraciones ni pagos** en esta PR)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-15
-- **Quién:** Luis, con Claude Code. Álvaro no ha participado: conviene que la confirme al revisar la PR.
+- **Quién:** Luis, con Claude Code
+- **Tema:** economia
+- **Cambiada por:** [0056](0056-cifras-de-la-economia-con-simulador.md), [0074](0074-mercado-con-pujas-e-indicadores.md), [0099](0099-anuncios-para-continuar.md), [0157](0157-freno-a-las-cuentas-en-serie.md), [0167](0167-temporada-2-y-plus-sin-faradios.md)
+- **Nota:** Las cifras las fijan las decisiones de cada fase. Siguen los principios: el faradio no se compra ni se retira con dinero.
 - **Cambia a:**
   - la [0024](0024-avatar-faradios-y-misiones.md): habrá ingresos por suscripción y artículos de tirada cerrada con calendario; el progreso y las compras pasan al servidor;
   - la [0027](0027-cofres.md) y la [0036](0036-seis-cofres.md): menos cofres gratis al día y sorteo en el servidor;
   - la [0038](0038-circuito-de-amigos.md): los premios de referidos quedan vinculados a la cuenta;
   - la [0044](0044-apuestas-en-duelos.md): las apuestas dejan de ser contra la banca;
   - la [0052](0052-preguntas-de-la-comunidad.md): el servidor deja de aceptar ganancias declaradas por el navegador.
-- **Recoge** las ideas [ajustes-economia-faradios.md](../ideas/ajustes-economia-faradios.md) y [monetizacion-cosmeticos.md](../ideas/monetizacion-cosmeticos.md), que siguen abiertas para el detalle.
+- **Recoge** la idea [ajustes-economia-faradios.md](../ideas/ajustes-economia-faradios.md), que sigue abierta para el detalle, y la de ingresos con cosméticos.
 
 ## Contexto
 

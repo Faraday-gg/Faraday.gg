@@ -1,8 +1,9 @@
 # 0157. Freno a las cuentas en serie: batería, mercado y nivel en los duelos
 
-- **Estado:** aplicada en el código, confirmada por Luis el 2026-12-29; pendiente de que Álvaro la vea
+- **Estado:** vigente
 - **Fecha:** 2026-12-29
 - **Quién:** Luis, con Claude Code
+- **Tema:** economia
 - **Relación:** cambia la corriente compartida de la [0038](0038-circuito-de-amigos.md) y la [0064](0064-premios-del-circuito-en-el-servidor.md), quién puede comprar en la [0073](0073-mercado-de-ediciones.md) y la [0078](0078-ordenes-de-compra-y-lista-de-deseos.md), quién puede intercambiar en la [0075](0075-intercambios-privados.md) y de dónde sale el nivel de la [0043](0043-clasificatorias-y-rangos.md) y la [0044](0044-apuestas-en-duelos.md). Cierra lo que dejó abierto la [0150](0150-guia-con-recompensas.md). Sin migración.
 
 ## Contexto

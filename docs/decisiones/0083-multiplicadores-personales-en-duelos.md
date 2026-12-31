@@ -1,8 +1,10 @@
 # 0083. Multiplicadores personales en los duelos
 
-- **Estado:** propuesta
+- **Estado:** vigente
 - **Fecha:** 2026-11-17
 - **Quién:** Álvaro, con Codex
+- **Tema:** duelos
+- **Nota:** La práctica con el bot sigue con la tabla de la 0034.
 - **Actualiza** el daño por ronda de las decisiones [0034](0034-dano-progresivo-en-duelos.md) y [0082](0082-duelos-1vs1vs1.md) para los duelos entre jugadores.
 
 ## Contexto

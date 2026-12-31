@@ -1,8 +1,10 @@
 # 0004. Repositorio público en la organización `Faraday-gg`
 
-- **Estado:** aceptada
+- **Estado:** vigente
 - **Fecha:** 2026-11-09
 - **Quién:** Luis y Álvaro
+- **Tema:** plataforma
+- **Nota:** El proyecto de Vercel está ahora en la cuenta de Luis, no en la de Álvaro.
 - **Completa:** la [decisión 0003](0003-despliegue-en-vercel.md), que dejaba abierto quién es propietario del proyecto de Vercel
 
 ## Contexto

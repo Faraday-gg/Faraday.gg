@@ -1,8 +1,10 @@
 # 0059. El servidor calcula y paga los faradios de los duelos
 
-- **Estado:** propuesta (código en la rama `feat/premios-duelos-servidor`; sin migración nueva)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-15
 - **Quién:** Luis, con Claude Code
+- **Tema:** economia
+- **Cambiada por:** [0060](0060-apuestas-en-bote.md), [0061](0061-experiencia-y-misiones-en-el-servidor.md), [0066](0066-cifras-de-la-economia-nueva.md), [0157](0157-freno-a-las-cuentas-en-serie.md)
 - **Concreta a:** la [0055](0055-tokenomics-suscripcion-y-mercado.md) (fase 1). Es la primera parte de la entrega 3 de la [0058](0058-premios-del-reto-en-el-servidor.md), que aquí **se parte en tres**.
 
 ## Contexto
@@ -66,6 +68,5 @@ Al probarlo en el navegador, el saldo local quedó 5 ≈ por encima del del serv
 
 - **Una diferencia con el navegador:** allí, repetir contra el bot gasta uno de los tres premios enteros del día aunque no se cobre. En el servidor solo cuentan los duelos cobrados, así que quien practica con el bot conserva sus tres premios enteros. Es un poco más generoso.
 - **El aviso del final del duelo** («+15 ≈») lo sigue calculando el navegador, con su propia cuenta de duelos del día. Puede no coincidir con lo pagado si se ha jugado desde dos dispositivos.
-- **Sin migración nueva**, pero siguen pendientes las dos de la 0057. Sin ellas nada de esto se activa en producción.
 - El duelo tiene que seguir en la tabla `duels` cuando se pide el premio; hoy no se borran.
 - Las apuestas siguen siendo contra la banca y declaradas por el navegador hasta la entrega 3b.

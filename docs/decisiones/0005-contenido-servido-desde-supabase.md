@@ -1,8 +1,10 @@
 # 0005. El contenido se sirve desde Supabase
 
-- **Estado:** aceptada
+- **Estado:** vigente
 - **Fecha:** 2026-11-09
-- **Quién:** Luis (con Claude Code); para conocimiento de Álvaro
+- **Quién:** Luis, con Claude Code
+- **Tema:** contenido
+- **Nota:** La publicación ya no se hace a mano: la hace el despliegue de producción (`vercel.json`).
 - **Modifica:** la [decisión 0003](0003-despliegue-en-vercel.md), en la que el calendario salía de `content-engine.mjs` y las jornadas se publicaban solo al recibir respuestas
 
 ## Contexto

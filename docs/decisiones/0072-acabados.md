@@ -1,8 +1,9 @@
 # 0072. Acabados: versiones cromada, holográfica y dorada que salen en cofres
 
-- **Estado:** propuesta (código en la rama `feat/acabados`; no necesita migración)
+- **Estado:** vigente
 - **Fecha:** 2026-11-16
 - **Quién:** Luis, con Claude Code
+- **Tema:** economia
 - **Concreta a:** la [0055](0055-tokenomics-suscripcion-y-mercado.md). Es la tercera entrega de la fase 3 («escasez»), después de las ediciones ([0067](0067-ediciones-de-coleccion.md)) y la fundición ([0071](0071-fundicion.md)).
 
 ## Contexto

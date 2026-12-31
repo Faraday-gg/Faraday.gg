@@ -1,8 +1,11 @@
 # 0078. Órdenes de compra, «vender ya» y lista de deseos
 
-- **Estado:** propuesta (código en la rama `feat/ordenes-de-compra`; la migración `20261116101427_ordenes_y_deseos` está **aplicada** desde el 2026-11-16)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-16
 - **Quién:** Luis, con Claude Code
+- **Tema:** economia
+- **Cambiada por:** [0142](0142-mercado-rediseno.md), [0157](0157-freno-a-las-cuentas-en-serie.md)
+- **Nota:** En pantalla se llaman «ofertas».
 - **Concreta a:** la [0055](0055-tokenomics-suscripcion-y-mercado.md). Es la primera entrega de la fase 6 («mercado, segunda versión»), sobre el mercado de las [0073](0073-mercado-de-ediciones.md) y [0074](0074-mercado-con-pujas-e-indicadores.md).
 
 ## Contexto

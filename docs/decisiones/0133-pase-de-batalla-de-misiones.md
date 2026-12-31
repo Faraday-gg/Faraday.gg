@@ -1,9 +1,11 @@
 # 0133. Pase de batalla de misiones: una temporada de 30 niveles movida por misiones, con pista gratuita y pista Plus
 
-- **Estado:** prototipo (sin migración: no cambia el esquema)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-12-01
 - **Quién:** Luis, con Claude Code
-- **Relacionada con:** [0061](0061-experiencia-y-misiones-en-el-servidor.md) (misiones en el servidor), [0069](0069-protector-de-racha-y-cambio-de-mision.md) (cambio de misión), [0076](0076-suscripcion-sin-cobro.md) y [0077](0077-cobro-con-stripe.md) (Plus). **Sustituye en la práctica** a la rama `feat/pase-de-batalla` (su decisión 0079 nunca se fusionó: el número chocaba con otra decisión y la rama iba 195 commits por detrás de `preprod`).
+- **Tema:** economia
+- **Cambiada por:** [0163](0163-premios-de-plus-a-la-vista.md), [0167](0167-temporada-2-y-plus-sin-faradios.md)
+- **Relacionada con:** [0061](0061-experiencia-y-misiones-en-el-servidor.md) (misiones en el servidor), [0069](0069-protector-de-racha-y-cambio-de-mision.md) (cambio de misión), [0076](0076-suscripcion-sin-cobro.md) y [0077](0077-cobro-con-stripe.md) (Plus).
 
 ## Contexto
 
