@@ -1,0 +1,2192 @@
+{
+  "es": "Nombra una película de animación",
+  "title": "Name an animated movie",
+  "description": "Feature films made with hand-drawn, computer or stop-motion animation, from any country. The US title, the British title or the original one all count.",
+  "answers": {
+    "9": {
+      "name": "9",
+      "aliases": [
+        "Nine"
+      ]
+    },
+    "El rey león": "The Lion King",
+    "Toy Story": "Toy Story",
+    "Frozen": "Frozen",
+    "Shrek": "Shrek",
+    "Buscando a Nemo": "Finding Nemo",
+    "Blancanieves": {
+      "name": "Snow White and the Seven Dwarfs",
+      "aliases": [
+        "Snow White"
+      ]
+    },
+    "La sirenita": "The Little Mermaid",
+    "Aladdín": "Aladdin",
+    "Los Increíbles": "The Incredibles",
+    "Coco": "Coco",
+    "Cars": "Cars",
+    "Bambi": "Bambi",
+    "La bella y la bestia": "Beauty and the Beast",
+    "Ice Age": "Ice Age",
+    "Gru, mi villano favorito": {
+      "name": "Despicable Me",
+      "aliases": [
+        "Despicable Me 1"
+      ]
+    },
+    "El viaje de Chihiro": "Spirited Away",
+    "Up": "Up",
+    "Ratatouille": "Ratatouille",
+    "Del revés": "Inside Out",
+    "Cenicienta": "Cinderella",
+    "Pinocho": "Pinocchio",
+    "Dumbo": "Dumbo",
+    "Peter Pan": "Peter Pan",
+    "La bella durmiente": "Sleeping Beauty",
+    "El libro de la selva": "The Jungle Book",
+    "Los aristogatos": "The Aristocats",
+    "101 dálmatas": {
+      "name": "101 Dalmatians",
+      "aliases": [
+        "One Hundred and One Dalmatians"
+      ]
+    },
+    "La dama y el vagabundo": "Lady and the Tramp",
+    "Alicia en el país de las maravillas": "Alice in Wonderland",
+    "Robin Hood": "Robin Hood",
+    "Hércules": "Hercules",
+    "Mulán": "Mulan",
+    "Pocahontas": "Pocahontas",
+    "Tarzán": "Tarzan",
+    "Lilo & Stitch": "Lilo & Stitch",
+    "Vaiana": {
+      "name": "Moana",
+      "aliases": [
+        "Moana 1"
+      ]
+    },
+    "Encanto": "Encanto",
+    "Enredados": {
+      "name": "Tangled",
+      "aliases": [
+        "Rapunzel"
+      ]
+    },
+    "Zootrópolis": "Zootopia",
+    "¡Rompe Ralph!": "Wreck-It Ralph",
+    "Big Hero 6": "Big Hero 6",
+    "Tiana y el sapo": "The Princess and the Frog",
+    "Monstruos, S. A.": "Monsters, Inc.",
+    "WALL-E": "WALL-E",
+    "Bichos": "A Bug's Life",
+    "Brave": "Brave",
+    "Buscando a Dory": "Finding Dory",
+    "Luca": "Luca",
+    "Soul": "Soul",
+    "Red": "Turning Red",
+    "Elemental": "Elemental",
+    "Toy Story 2": "Toy Story 2",
+    "Toy Story 3": "Toy Story 3",
+    "Toy Story 4": "Toy Story 4",
+    "Shrek 2": "Shrek 2",
+    "Madagascar": "Madagascar",
+    "Kung Fu Panda": "Kung Fu Panda",
+    "Cómo entrenar a tu dragón": "How to Train Your Dragon",
+    "Los Minions": "Minions",
+    "Rio": "Rio",
+    "El gato con botas": "Puss in Boots",
+    "Hotel Transilvania": "Hotel Transylvania",
+    "Mascotas": "The Secret Life of Pets",
+    "¡Canta!": "Sing",
+    "Trolls": "Trolls",
+    "El bebé jefazo": "The Boss Baby",
+    "Super Mario Bros.: La película": {
+      "name": "The Super Mario Bros. Movie",
+      "aliases": [
+        "Super Mario Bros",
+        "Mario Movie",
+        "Super Mario Movie"
+      ]
+    },
+    "Spider-Man: Un nuevo universo": {
+      "name": "Spider-Man: Into the Spider-Verse",
+      "aliases": [
+        "Into the Spider-Verse",
+        "Spider-Verse"
+      ]
+    },
+    "Frozen 2": "Frozen 2",
+    "Pesadilla antes de Navidad": {
+      "name": "The Nightmare Before Christmas",
+      "aliases": [
+        "Nightmare Before Christmas"
+      ]
+    },
+    "La novia cadáver": {
+      "name": "Corpse Bride",
+      "aliases": [
+        "Tim Burton's Corpse Bride"
+      ]
+    },
+    "Los Simpson: La película": {
+      "name": "The Simpsons Movie",
+      "aliases": [
+        "The Simpsons"
+      ]
+    },
+    "Mi vecino Totoro": {
+      "name": "My Neighbor Totoro",
+      "aliases": [
+        "My Neighbour Totoro",
+        "Totoro"
+      ]
+    },
+    "Anastasia": "Anastasia",
+    "Chicken Run": "Chicken Run",
+    "Bob Esponja: La película": {
+      "name": "The SpongeBob SquarePants Movie",
+      "aliases": [
+        "SpongeBob",
+        "SpongeBob Movie",
+        "SpongeBob SquarePants"
+      ]
+    },
+    "Los mundos de Coraline": "Coraline",
+    "Lluvia de albóndigas": {
+      "name": "Cloudy with a Chance of Meatballs",
+      "aliases": [
+        "Cloudy"
+      ]
+    },
+    "Merlín el encantador": "The Sword in the Stone",
+    "Akira": "Akira",
+    "Del revés 2": "Inside Out 2",
+    "Los Increíbles 2": {
+      "name": "The Incredibles 2",
+      "aliases": [
+        "Incredibles II"
+      ]
+    },
+    "Cars 2": "Cars 2",
+    "Cars 3": "Cars 3",
+    "Monstruos University": {
+      "name": "Monsters University",
+      "aliases": [
+        "Monsters Inc 2"
+      ]
+    },
+    "Lightyear": "Lightyear",
+    "Onward": "Onward",
+    "Elio": "Elio",
+    "El viaje de Arlo": "The Good Dinosaur",
+    "Zootrópolis 2": "Zootopia 2",
+    "Vaiana 2": "Moana 2",
+    "Ralph rompe Internet": {
+      "name": "Ralph Breaks the Internet",
+      "aliases": [
+        "Wreck-It Ralph 2",
+        "Ralph Breaks the Internet: Wreck-It Ralph 2"
+      ]
+    },
+    "Wish: El poder de los deseos": "Wish",
+    "Raya y el último dragón": "Raya and the Last Dragon",
+    "Mundo extraño": "Strange World",
+    "El jorobado de Notre Dame": {
+      "name": "The Hunchback of Notre Dame",
+      "aliases": [
+        "Hunchback"
+      ]
+    },
+    "Hermano oso": "Brother Bear",
+    "El emperador y sus locuras": "The Emperor's New Groove",
+    "Atlantis: El imperio perdido": {
+      "name": "Atlantis: The Lost Empire",
+      "aliases": [
+        "Atlantis"
+      ]
+    },
+    "El planeta del tesoro": "Treasure Planet",
+    "Chicken Little": "Chicken Little",
+    "Bolt": "Bolt",
+    "Descubriendo a los Robinson": "Meet the Robinsons",
+    "Zafarrancho en el rancho": "Home on the Range",
+    "Dinosaurio": "Dinosaur",
+    "Fantasía": "Fantasia",
+    "Fantasía 2000": "Fantasia 2000",
+    "Los rescatadores": "The Rescuers",
+    "Tod y Toby": "The Fox and the Hound",
+    "Taron y el caldero mágico": "The Black Cauldron",
+    "Basil, el ratón superdetective": {
+      "name": "The Great Mouse Detective",
+      "aliases": [
+        "Basil of Baker Street"
+      ]
+    },
+    "Oliver y su pandilla": "Oliver & Company",
+    "Winnie the Pooh": {
+      "name": "The Many Adventures of Winnie the Pooh",
+      "aliases": [
+        "Winnie the Pooh"
+      ]
+    },
+    "Los tres caballeros": {
+      "name": "The Three Caballeros",
+      "aliases": [
+        "3 Caballeros"
+      ]
+    },
+    "Saludos amigos": "Saludos amigos",
+    "Patoaventuras: La película": {
+      "name": "DuckTales the Movie: Treasure of the Lost Lamp",
+      "aliases": [
+        "DuckTales",
+        "DuckTales the Movie"
+      ]
+    },
+    "Goofy e hijo": "A Goofy Movie",
+    "El rey león 2": {
+      "name": "The Lion King II: Simba's Pride",
+      "aliases": [
+        "The Lion King 2",
+        "Simba's Pride"
+      ]
+    },
+    "El rey león 3": {
+      "name": "The Lion King 1½",
+      "aliases": [
+        "The Lion King 1 1/2",
+        "The Lion King 3"
+      ]
+    },
+    "El regreso de Jafar": {
+      "name": "The Return of Jafar",
+      "aliases": [
+        "Aladdin 2"
+      ]
+    },
+    "Aladdín y el rey de los ladrones": {
+      "name": "Aladdin and the King of Thieves",
+      "aliases": [
+        "Aladdin 3"
+      ]
+    },
+    "Campanilla": {
+      "name": "Tinker Bell",
+      "aliases": [
+        "Tinkerbell"
+      ]
+    },
+    "Aviones": "Planes",
+    "Shrek Tercero": {
+      "name": "Shrek the Third",
+      "aliases": [
+        "Shrek 3"
+      ]
+    },
+    "Shrek: Felices para siempre": {
+      "name": "Shrek Forever After",
+      "aliases": [
+        "Shrek 4"
+      ]
+    },
+    "El gato con botas: El último deseo": {
+      "name": "Puss in Boots: The Last Wish",
+      "aliases": [
+        "The Last Wish",
+        "Puss in Boots 2"
+      ]
+    },
+    "Madagascar 2": {
+      "name": "Madagascar: Escape 2 Africa",
+      "aliases": [
+        "Madagascar 2",
+        "Escape 2 Africa",
+        "Madagascar: Escape to Africa"
+      ]
+    },
+    "Madagascar 3": {
+      "name": "Madagascar 3: Europe's Most Wanted",
+      "aliases": [
+        "Madagascar 3",
+        "Europe's Most Wanted"
+      ]
+    },
+    "Los pingüinos de Madagascar": "Penguins of Madagascar",
+    "Kung Fu Panda 2": "Kung Fu Panda 2",
+    "Kung Fu Panda 3": "Kung Fu Panda 3",
+    "Kung Fu Panda 4": "Kung Fu Panda 4",
+    "Cómo entrenar a tu dragón 2": "How to Train Your Dragon 2",
+    "Cómo entrenar a tu dragón 3": {
+      "name": "How to Train Your Dragon: The Hidden World",
+      "aliases": [
+        "How to Train Your Dragon 3",
+        "The Hidden World"
+      ]
+    },
+    "El espantatiburones": "Shark Tale",
+    "Vecinos invasores": "Over the Hedge",
+    "Antz": "Antz",
+    "El príncipe de Egipto": "The Prince of Egypt",
+    "La ruta hacia El Dorado": {
+      "name": "The Road to El Dorado",
+      "aliases": [
+        "El Dorado"
+      ]
+    },
+    "Spirit": {
+      "name": "Spirit: Stallion of the Cimarron",
+      "aliases": [
+        "Spirit"
+      ]
+    },
+    "Simbad: La leyenda de los siete mares": {
+      "name": "Sinbad: Legend of the Seven Seas",
+      "aliases": [
+        "Sinbad"
+      ]
+    },
+    "Bee Movie": {
+      "name": "Bee Movie",
+      "aliases": [
+        "The Bee Movie"
+      ]
+    },
+    "Monstruos contra alienígenas": {
+      "name": "Monsters vs. Aliens",
+      "aliases": [
+        "Monsters versus Aliens"
+      ]
+    },
+    "Megamind": "Megamind",
+    "El origen de los guardianes": "Rise of the Guardians",
+    "Los Croods": "The Croods",
+    "Turbo": "Turbo",
+    "Home: Hogar dulce hogar": "Home",
+    "Los tipos malos": "The Bad Guys",
+    "Robot salvaje": "The Wild Robot",
+    "Capitán Calzoncillos": {
+      "name": "Captain Underpants: The First Epic Movie",
+      "aliases": [
+        "Captain Underpants"
+      ]
+    },
+    "Orion y la oscuridad": "Orion and the Dark",
+    "Ice Age 2: El deshielo": {
+      "name": "Ice Age: The Meltdown",
+      "aliases": [
+        "Ice Age 2",
+        "The Meltdown"
+      ]
+    },
+    "Ice Age 3": {
+      "name": "Ice Age: Dawn of the Dinosaurs",
+      "aliases": [
+        "Ice Age 3",
+        "Dawn of the Dinosaurs"
+      ]
+    },
+    "Ice Age 4": {
+      "name": "Ice Age: Continental Drift",
+      "aliases": [
+        "Ice Age 4",
+        "Continental Drift"
+      ]
+    },
+    "Robots": "Robots",
+    "Horton": {
+      "name": "Horton Hears a Who!",
+      "aliases": [
+        "Horton"
+      ]
+    },
+    "Rio 2": "Rio 2",
+    "Epic: El mundo secreto": "Epic",
+    "Carlitos y Snoopy": {
+      "name": "The Peanuts Movie",
+      "aliases": [
+        "Peanuts",
+        "Snoopy and Charlie Brown"
+      ]
+    },
+    "Ferdinand": "Ferdinand",
+    "Espías con disfraz": "Spies in Disguise",
+    "Gru 2": "Despicable Me 2",
+    "Gru 3": "Despicable Me 3",
+    "Gru 4": "Despicable Me 4",
+    "Minions: El origen de Gru": {
+      "name": "Minions: The Rise of Gru",
+      "aliases": [
+        "The Rise of Gru",
+        "Minions 2"
+      ]
+    },
+    "Lorax: En busca de la trúfula perdida": {
+      "name": "The Lorax",
+      "aliases": [
+        "Dr. Seuss' The Lorax"
+      ]
+    },
+    "El Grinch": {
+      "name": "The Grinch",
+      "aliases": [
+        "Dr. Seuss' The Grinch"
+      ]
+    },
+    "Mascotas 2": "The Secret Life of Pets 2",
+    "¡Canta 2!": "Sing 2",
+    "Migración: Un viaje patas arriba": "Migration",
+    "Hotel Transilvania 2": "Hotel Transylvania 2",
+    "Hotel Transilvania 3": {
+      "name": "Hotel Transylvania 3: Summer Vacation",
+      "aliases": [
+        "Hotel Transylvania 3"
+      ]
+    },
+    "Los pitufos: La aldea escondida": {
+      "name": "Smurfs: The Lost Village",
+      "aliases": [
+        "The Smurfs"
+      ]
+    },
+    "Emoji: La película": {
+      "name": "The Emoji Movie",
+      "aliases": [
+        "Emoji"
+      ]
+    },
+    "Colegas en el bosque": "Open Season",
+    "Locos por el surf": "Surf's Up",
+    "Arthur Christmas": "Arthur Christmas",
+    "Los Mitchell contra las máquinas": {
+      "name": "The Mitchells vs. the Machines",
+      "aliases": [
+        "The Mitchells versus the Machines"
+      ]
+    },
+    "Spider-Man: Cruzando el multiverso": {
+      "name": "Spider-Man: Across the Spider-Verse",
+      "aliases": [
+        "Across the Spider-Verse",
+        "Spider-Verse 2"
+      ]
+    },
+    "Las guerreras k-pop": {
+      "name": "KPop Demon Hunters",
+      "aliases": [
+        "K-Pop Demon Hunters"
+      ]
+    },
+    "Vivo": "Vivo",
+    "Angry Birds: La película": {
+      "name": "The Angry Birds Movie",
+      "aliases": [
+        "Angry Birds"
+      ]
+    },
+    "La LEGO película": {
+      "name": "The Lego Movie",
+      "aliases": [
+        "Lego Movie"
+      ]
+    },
+    "Batman: La LEGO película": {
+      "name": "The Lego Batman Movie",
+      "aliases": [
+        "Lego Batman"
+      ]
+    },
+    "Happy Feet": "Happy Feet",
+    "Ga'Hoole: La leyenda de los guardianes": {
+      "name": "Legend of the Guardians: The Owls of Ga'Hoole",
+      "aliases": [
+        "Legend of the Guardians"
+      ]
+    },
+    "Polar Express": "The Polar Express",
+    "Beowulf": "Beowulf",
+    "Cuento de Navidad": {
+      "name": "A Christmas Carol",
+      "aliases": [
+        "Disney's A Christmas Carol"
+      ]
+    },
+    "Monster House": "Monster House",
+    "Rango": "Rango",
+    "Las aventuras de Tintín: El secreto del Unicornio": {
+      "name": "The Adventures of Tintin",
+      "aliases": [
+        "The Adventures of Tintin: The Secret of the Unicorn",
+        "Tintin"
+      ]
+    },
+    "Scooby": "Scoob!",
+    "Wallace y Gromit: La maldición de las verduras": {
+      "name": "Wallace & Gromit: The Curse of the Were-Rabbit",
+      "aliases": [
+        "Wallace & Gromit",
+        "The Curse of the Were-Rabbit"
+      ]
+    },
+    "La oveja Shaun: La película": {
+      "name": "Shaun the Sheep Movie",
+      "aliases": [
+        "Shaun the Sheep"
+      ]
+    },
+    "Ratónpolis": "Flushed Away",
+    "¡Piratas!": {
+      "name": "The Pirates! Band of Misfits",
+      "aliases": [
+        "The Pirates! In an Adventure with Scientists!",
+        "The Pirates!"
+      ]
+    },
+    "El alucinante mundo de Norman": "ParaNorman",
+    "Los Boxtrolls": "The Boxtrolls",
+    "Kubo y las dos cuerdas mágicas": {
+      "name": "Kubo and the Two Strings",
+      "aliases": [
+        "Kubo"
+      ]
+    },
+    "Mr. Link: El origen perdido": "Missing Link",
+    "Frankenweenie": "Frankenweenie",
+    "James y el melocotón gigante": "James and the Giant Peach",
+    "Fantástico Sr. Fox": "Fantastic Mr. Fox",
+    "Isla de perros": "Isle of Dogs",
+    "Pinocho de Guillermo del Toro": {
+      "name": "Guillermo del Toro's Pinocchio",
+      "aliases": [
+        "Pinocchio by Guillermo del Toro"
+      ]
+    },
+    "Klaus": "Klaus",
+    "Planet 51": "Planet 51",
+    "Las aventuras de Tadeo Jones": {
+      "name": "Tad, the Lost Explorer",
+      "aliases": [
+        "Tad the Explorer",
+        "Tad Jones",
+        "The Adventures of Tadeo Jones"
+      ]
+    },
+    "Tadeo Jones 2: El secreto del rey Midas": {
+      "name": "Tad the Lost Explorer and the Secret of King Midas",
+      "aliases": [
+        "The Secret of King Midas",
+        "Tad the Lost Explorer 2"
+      ]
+    },
+    "Tadeo Jones 3": {
+      "name": "Tad the Lost Explorer and the Emerald Tablet",
+      "aliases": [
+        "The Emerald Tablet",
+        "Tad the Lost Explorer 3"
+      ]
+    },
+    "Atrapa la bandera": "Capture the Flag",
+    "El Cid: La leyenda": "El Cid: The Legend",
+    "Chico y Rita": "Chico and Rita",
+    "Arrugas": "Wrinkles",
+    "Robot Dreams": "Robot Dreams",
+    "Momias": "Mummies",
+    "Mortadelo y Filemón contra Jimmy el Cachondo": {
+      "name": "Mortadelo and Filemon: Mission Implausible",
+      "aliases": [
+        "Mortadelo and Filemon"
+      ]
+    },
+    "Metegol": {
+      "name": "Underdogs",
+      "aliases": [
+        "The Unbeatables",
+        "Foosball"
+      ]
+    },
+    "Condorito: La película": "Condorito: The Movie",
+    "Una película de huevos": {
+      "name": "Una película de huevos",
+      "aliases": [
+        "A Movie of Eggs"
+      ]
+    },
+    "Otra película de huevos y un pollo": {
+      "name": "Otra película de huevos y un pollo",
+      "aliases": [
+        "Another Movie of Eggs and a Chicken"
+      ]
+    },
+    "Un gallo con muchos huevos": {
+      "name": "Huevos: Little Rooster's Egg-Cellent Adventure",
+      "aliases": [
+        "Little Rooster's Egg-Cellent Adventure"
+      ]
+    },
+    "La leyenda de la Nahuala": {
+      "name": "The Legend of the Nahuala",
+      "aliases": [
+        "Legend Quest: The Legend of La Nahuala"
+      ]
+    },
+    "La leyenda de la Llorona": {
+      "name": "The Legend of La Llorona",
+      "aliases": [
+        "Legend of the Llorona"
+      ]
+    },
+    "El libro de la vida": "The Book of Life",
+    "Persépolis": "Persepolis",
+    "La princesa Mononoke": "Princess Mononoke",
+    "El castillo ambulante": "Howl's Moving Castle",
+    "Ponyo en el acantilado": "Ponyo",
+    "Nicky, la aprendiz de bruja": "Kiki's Delivery Service",
+    "El castillo en el cielo": {
+      "name": "Castle in the Sky",
+      "aliases": [
+        "Laputa: Castle in the Sky"
+      ]
+    },
+    "Nausicaä del Valle del Viento": "Nausicaä of the Valley of the Wind",
+    "Porco Rosso": "Porco Rosso",
+    "El viento se levanta": "The Wind Rises",
+    "La tumba de las luciérnagas": "Grave of the Fireflies",
+    "El chico y la garza": "The Boy and the Heron",
+    "Arrietty y el mundo de los diminutos": {
+      "name": "The Secret World of Arrietty",
+      "aliases": [
+        "Arrietty",
+        "The Borrower Arrietty"
+      ]
+    },
+    "Haru en el reino de los gatos": "The Cat Returns",
+    "Your Name": "Your Name",
+    "Suzume": "Suzume",
+    "El tiempo contigo": "Weathering with You",
+    "Guardianes de la Noche: Tren infinito": {
+      "name": "Demon Slayer: Mugen Train",
+      "aliases": [
+        "Mugen Train",
+        "Demon Slayer: Kimetsu no Yaiba – The Movie: Mugen Train"
+      ]
+    },
+    "Guardianes de la Noche: La fortaleza infinita": {
+      "name": "Demon Slayer: Infinity Castle",
+      "aliases": [
+        "Infinity Castle"
+      ]
+    },
+    "One Piece Film: Red": "One Piece Film: Red",
+    "Dragon Ball Super: Broly": "Dragon Ball Super: Broly",
+    "Dragon Ball Super: Super Hero": "Dragon Ball Super: Super Hero",
+    "Dragon Ball Z: La batalla de los dioses": {
+      "name": "Dragon Ball Z: Battle of Gods",
+      "aliases": [
+        "Battle of Gods"
+      ]
+    },
+    "Dragon Ball Z: La resurrección de F": {
+      "name": "Dragon Ball Z: Resurrection 'F'",
+      "aliases": [
+        "Resurrection F"
+      ]
+    },
+    "Pokémon: La película": {
+      "name": "Pokémon: The First Movie",
+      "aliases": [
+        "Mewtwo Strikes Back",
+        "Pokémon: The Movie"
+      ]
+    },
+    "Jujutsu Kaisen 0": "Jujutsu Kaisen 0",
+    "Ghost in the Shell": "Ghost in the Shell",
+    "Perfect Blue": "Perfect Blue",
+    "Paprika": "Paprika",
+    "En busca del valle encantado": "The Land Before Time",
+    "Fievel y el nuevo mundo": {
+      "name": "An American Tail",
+      "aliases": [
+        "Fievel"
+      ]
+    },
+    "Todos los perros van al cielo": "All Dogs Go to Heaven",
+    "Nimh, el mundo secreto de la señora Brisby": "The Secret of NIMH",
+    "Pulgarcita": "Thumbelina",
+    "Balto": "Balto",
+    "El gigante de hierro": "The Iron Giant",
+    "La princesa cisne": "The Swan Princess",
+    "El submarino amarillo": "Yellow Submarine",
+    "Heavy Metal": "Heavy Metal",
+    "Los Rugrats: La película": {
+      "name": "The Rugrats Movie",
+      "aliases": [
+        "Rugrats"
+      ]
+    },
+    "Las Supernenas: La película": {
+      "name": "The Powerpuff Girls Movie",
+      "aliases": [
+        "The Powerpuff Girls"
+      ]
+    },
+    "South Park: Más grande, más largo y sin cortes": {
+      "name": "South Park: Bigger, Longer & Uncut",
+      "aliases": [
+        "South Park",
+        "South Park Movie"
+      ]
+    },
+    "Rebelión en la granja": "Animal Farm",
+    "El señor de los anillos": {
+      "name": "The Lord of the Rings",
+      "aliases": [
+        "Ralph Bakshi's The Lord of the Rings"
+      ]
+    },
+    "El último unicornio": "The Last Unicorn",
+    "Astérix y Cleopatra": "Asterix and Cleopatra",
+    "Las doce pruebas de Astérix": {
+      "name": "The Twelve Tasks of Asterix",
+      "aliases": [
+        "The 12 Tasks of Asterix"
+      ]
+    },
+    "Astérix: La residencia de los dioses": {
+      "name": "Asterix: The Mansions of the Gods",
+      "aliases": [
+        "The Mansions of the Gods",
+        "Asterix and Obelix: Mansion of the Gods"
+      ]
+    },
+    "Astérix: El secreto de la poción mágica": {
+      "name": "Asterix: The Secret of the Magic Potion",
+      "aliases": [
+        "The Secret of the Magic Potion"
+      ]
+    },
+    "Super Mario Galaxy: La película": {
+      "name": "The Super Mario Galaxy Movie",
+      "aliases": [
+        "Super Mario Galaxy",
+        "Mario Galaxy",
+        "Super Mario Bros Movie 2"
+      ]
+    },
+    "Trolls 2: Gira mundial": {
+      "name": "Trolls World Tour",
+      "aliases": [
+        "Trolls 2"
+      ]
+    },
+    "Trolls 3": {
+      "name": "Trolls Band Together",
+      "aliases": [
+        "Trolls 3"
+      ]
+    },
+    "El bebé jefazo 2": {
+      "name": "The Boss Baby: Family Business",
+      "aliases": [
+        "The Boss Baby 2",
+        "Family Business"
+      ]
+    },
+    "Transformers One": "Transformers One",
+    "La Patrulla Canina: La película": {
+      "name": "PAW Patrol: The Movie",
+      "aliases": [
+        "PAW Patrol"
+      ]
+    },
+    "Garfield: La película": {
+      "name": "The Garfield Movie",
+      "aliases": [
+        "Garfield"
+      ]
+    },
+    "El rey y el pájaro": {
+      "name": "The King and the Mockingbird",
+      "aliases": [
+        "The King and the Bird"
+      ]
+    },
+    "Bienvenidos a Belleville": {
+      "name": "The Triplets of Belleville",
+      "aliases": [
+        "Belleville Rendez-vous"
+      ]
+    },
+    "El ilusionista": "The Illusionist",
+    "El planeta salvaje": "Fantastic Planet",
+    "Kirikú y la bruja": {
+      "name": "Kirikou and the Sorceress",
+      "aliases": [
+        "Kirikou"
+      ]
+    },
+    "Azur y Asmar": {
+      "name": "Azur & Asmar: The Princes' Quest",
+      "aliases": [
+        "Azur & Asmar"
+      ]
+    },
+    "Ernest y Celestine": "Ernest & Celestine",
+    "¿Dónde está mi cuerpo?": "I Lost My Body",
+    "La vida de Calabacín": {
+      "name": "My Life as a Zucchini",
+      "aliases": [
+        "My Life as a Courgette"
+      ]
+    },
+    "Un monstruo en París": "A Monster in Paris",
+    "El principito": "The Little Prince",
+    "Dilili en París": "Dilili in Paris",
+    "Mune, el guardián de la Luna": {
+      "name": "Mune: Guardian of the Moon",
+      "aliases": [
+        "Mune"
+      ]
+    },
+    "La profecía de las ranas": "Raining Cats and Frogs",
+    "El secreto del libro de Kells": "The Secret of Kells",
+    "La canción del mar": "Song of the Sea",
+    "Wolfwalkers": "Wolfwalkers",
+    "El pan de la guerra": "The Breadwinner",
+    "Vals con Bashir": "Waltz with Bashir",
+    "Flee": "Flee",
+    "Flow": "Flow",
+    "Memorias de un caracol": "Memoir of a Snail",
+    "Mary and Max": "Mary and Max",
+    "Anomalisa": "Anomalisa",
+    "Loving Vincent": "Loving Vincent",
+    "Alois Nebel": "Alois Nebel",
+    "Fritz el gato caliente": "Fritz the Cat",
+    "Hechiceros de guerra": "Wizards",
+    "Tygra, hielo y fuego": "Fire and Ice",
+    "Una mirada a la oscuridad": "A Scanner Darkly",
+    "Waking Life": "Waking Life",
+    "La telaraña de Carlota": "Charlotte's Web",
+    "Rock-a-Doodle": "Rock-a-Doodle",
+    "Un troll en Central Park": "A Troll in Central Park",
+    "Titán A.E.": "Titan A.E.",
+    "Bartok el magnífico": "Bartok the Magnificent",
+    "En busca de Camelot": {
+      "name": "Quest for Camelot",
+      "aliases": [
+        "The Magic Sword: Quest for Camelot"
+      ]
+    },
+    "Rover Dangerfield": "Rover Dangerfield",
+    "Patoruzito": "Patoruzito",
+    "Manuelita": {
+      "name": "Manuelita",
+      "aliases": [
+        "Manuelita the Turtle"
+      ]
+    },
+    "Mercano, el marciano": "Mercano the Martian",
+    "Anina": "Anina",
+    "Pequeñas voces": {
+      "name": "Little Voices",
+      "aliases": [
+        "Small Voices"
+      ]
+    },
+    "Pachamama": "Pachamama",
+    "El Arca": {
+      "name": "Noah's Ark",
+      "aliases": [
+        "The Ark"
+      ]
+    },
+    "Ana y Bruno": "Ana and Bruno",
+    "Día de Muertos": {
+      "name": "Dia de Muertos",
+      "aliases": [
+        "Day of the Dead",
+        "Salma's Big Wish"
+      ]
+    },
+    "La leyenda del Chupacabras": {
+      "name": "The Legend of the Chupacabras",
+      "aliases": [
+        "The Legend of Chupacabras"
+      ]
+    },
+    "La leyenda de las momias de Guanajuato": {
+      "name": "The Legend of the Mummies of Guanajuato",
+      "aliases": [
+        "The Mummies of Guanajuato"
+      ]
+    },
+    "Don Gato y su pandilla": {
+      "name": "Top Cat: The Movie",
+      "aliases": [
+        "Top Cat"
+      ]
+    },
+    "Don Gato: El inicio de la pandilla": "Top Cat Begins",
+    "Un rescate de huevitos": {
+      "name": "Little Eggs: An African Rescue",
+      "aliases": [
+        "Little Eggs"
+      ]
+    },
+    "Isla calaca": "Monster Island",
+    "El camino de Xico": "Xico's Journey",
+    "El niño y el mundo": {
+      "name": "Boy and the World",
+      "aliases": [
+        "The Boy and the World"
+      ]
+    },
+    "Los ilusionautas": "The Illusionauts",
+    "Garbancito de la Mancha": "Garbancito de la Mancha",
+    "El mago de los sueños": "The Wizard of Dreams",
+    "Peraustrinia 2004": "Peraustrinia 2004",
+    "El bosque animado": "The Living Forest",
+    "El sueño de una noche de San Juan": "Midsummer Dream",
+    "Nocturna": "Nocturna",
+    "Donkey Xote": "Donkey Xote",
+    "El lince perdido": "The Missing Lynx",
+    "Las tres mellizas y el enigma de Don Quijote": "The Triplets and the Enigma of Don Quixote",
+    "Supertramps": "Supertramps",
+    "Dixie y la rebelión zombi": {
+      "name": "Dixie and the Zombie Rebellion",
+      "aliases": [
+        "Dixie"
+      ]
+    },
+    "O Apóstolo": {
+      "name": "O Apóstolo",
+      "aliases": [
+        "The Apostle"
+      ]
+    },
+    "Psiconautas, los niños olvidados": {
+      "name": "Birdboy: The Forgotten Children",
+      "aliases": [
+        "Psychonauts, the Forgotten Children",
+        "Birdboy"
+      ]
+    },
+    "Unicorn Wars": "Unicorn Wars",
+    "Buñuel en el laberinto de las tortugas": "Buñuel in the Labyrinth of the Turtles",
+    "Black Is Beltza": "Black Is Beltza",
+    "Josep": "Josep",
+    "Memorias de un hombre en pijama": "Memoirs of a Man in Pajamas",
+    "La gallina Turuleca": {
+      "name": "Turu, the Wacky Hen",
+      "aliases": [
+        "The Wacky Hen"
+      ]
+    },
+    "D'Artacán y los tres mosqueperros": {
+      "name": "Dogtanian and the Three Muskehounds",
+      "aliases": [
+        "Dogtanian"
+      ]
+    },
+    "Buffalo Kids": "Buffalo Kids",
+    "Hanna y los monstruos": "Hanna and the Monsters",
+    "Inspector Sun y la maldición de la viuda negra": {
+      "name": "Inspector Sun and the Curse of the Black Widow",
+      "aliases": [
+        "Inspector Sun"
+      ]
+    },
+    "Dispararon al pianista": "They Shot the Piano Player",
+    "El sueño de la sultana": "Sultana's Dream",
+    "Olivia y el terremoto invisible": "Olivia & the Invisible Earthquake",
+    "Rock Bottom": "Rock Bottom",
+    "Norma del Norte": "Norm of the North",
+    "Jungle Bunch": "The Jungle Bunch",
+    "Ballerina": {
+      "name": "Leap!",
+      "aliases": [
+        "Ballerina"
+      ]
+    },
+    "Ozzy": "Ozzy",
+    "La abeja Maya: La película": {
+      "name": "Maya the Bee Movie",
+      "aliases": [
+        "Maya the Bee"
+      ]
+    },
+    "Las aventuras de Peabody y Sherman": "Mr. Peabody & Sherman",
+    "Los pitufos y la flauta mágica": "The Smurfs and the Magic Flute",
+    "Lucky Luke: El intrépido": {
+      "name": "Lucky Luke: Daisy Town",
+      "aliases": [
+        "Daisy Town",
+        "Lucky Luke"
+      ]
+    },
+    "La balada de los Dalton": "The Ballad of the Daltons",
+    "Astérix el galo": {
+      "name": "Asterix the Gaul",
+      "aliases": [
+        "Asterix"
+      ]
+    },
+    "La sorpresa del César": {
+      "name": "Asterix Versus Caesar",
+      "aliases": [
+        "Asterix vs. Caesar"
+      ]
+    },
+    "Astérix en Bretaña": "Asterix in Britain",
+    "El golpe de menhir": "Asterix and the Big Fight",
+    "Astérix en América": {
+      "name": "Asterix Conquers America",
+      "aliases": [
+        "Asterix in America"
+      ]
+    },
+    "Astérix y los vikingos": "Asterix and the Vikings",
+    "Tintín y el templo del sol": {
+      "name": "Tintin and the Temple of the Sun",
+      "aliases": [
+        "Tintin and the Prisoners of the Sun"
+      ]
+    },
+    "Tintín y el lago de los tiburones": "Tintin and the Lake of Sharks",
+    "El cuento de la princesa Kaguya": {
+      "name": "The Tale of the Princess Kaguya",
+      "aliases": [
+        "The Tale of Princess Kaguya",
+        "Princess Kaguya"
+      ]
+    },
+    "Susurros del corazón": "Whisper of the Heart",
+    "El recuerdo de Marnie": "When Marnie Was There",
+    "La colina de las amapolas": "From Up on Poppy Hill",
+    "Cuentos de Terramar": "Tales from Earthsea",
+    "Pompoko": "Pom Poko",
+    "Mis vecinos los Yamada": {
+      "name": "My Neighbors the Yamadas",
+      "aliases": [
+        "My Neighbours the Yamadas"
+      ]
+    },
+    "Recuerdos del ayer": "Only Yesterday",
+    "Puedo escuchar el mar": {
+      "name": "Ocean Waves",
+      "aliases": [
+        "I Can Hear the Sea"
+      ]
+    },
+    "Earwig y la bruja": "Earwig and the Witch",
+    "La tortuga roja": "The Red Turtle",
+    "El castillo de Cagliostro": {
+      "name": "The Castle of Cagliostro",
+      "aliases": [
+        "Lupin the 3rd: The Castle of Cagliostro"
+      ]
+    },
+    "La chica que saltaba a través del tiempo": "The Girl Who Leapt Through Time",
+    "Summer Wars": "Summer Wars",
+    "Los niños lobo": "Wolf Children",
+    "El niño y la bestia": "The Boy and the Beast",
+    "Mirai, mi hermana pequeña": "Mirai",
+    "Belle": "Belle",
+    "Tokyo Godfathers": "Tokyo Godfathers",
+    "Millennium Actress": "Millennium Actress",
+    "Steamboy": "Steamboy",
+    "Memories": "Memories",
+    "Metrópolis": "Metropolis",
+    "Ninja Scroll": "Ninja Scroll",
+    "Vampire Hunter D": "Vampire Hunter D",
+    "Vampire Hunter D: Bloodlust": "Vampire Hunter D: Bloodlust",
+    "Cowboy Bebop: La película": {
+      "name": "Cowboy Bebop: The Movie",
+      "aliases": [
+        "Cowboy Bebop"
+      ]
+    },
+    "The End of Evangelion": "The End of Evangelion",
+    "Evangelion 1.0": {
+      "name": "Evangelion: 1.0 You Are (Not) Alone",
+      "aliases": [
+        "Evangelion 1.0",
+        "You Are Not Alone"
+      ]
+    },
+    "Evangelion 3.0+1.0": {
+      "name": "Evangelion: 3.0+1.0 Thrice Upon a Time",
+      "aliases": [
+        "Evangelion 3.0+1.0",
+        "Thrice Upon a Time"
+      ]
+    },
+    "Innocence": {
+      "name": "Ghost in the Shell 2: Innocence",
+      "aliases": [
+        "Ghost in the Shell 2",
+        "Innocence"
+      ]
+    },
+    "Patlabor": "Patlabor",
+    "Jin-Roh": {
+      "name": "Jin-Roh: The Wolf Brigade",
+      "aliases": [
+        "Jin-Roh"
+      ]
+    },
+    "El puño de la Estrella del Norte": "Fist of the North Star",
+    "Sword of the Stranger": "Sword of the Stranger",
+    "Redline": "Redline",
+    "Promare": "Promare",
+    "5 centímetros por segundo": {
+      "name": "5 Centimeters per Second",
+      "aliases": [
+        "Five Centimeters per Second",
+        "5 Centimetres per Second"
+      ]
+    },
+    "El jardín de las palabras": "The Garden of Words",
+    "Viaje a Agartha": {
+      "name": "Children Who Chase Lost Voices",
+      "aliases": [
+        "Journey to Agartha"
+      ]
+    },
+    "El lugar que nos prometimos": "The Place Promised in Our Early Days",
+    "Una voz silenciosa": "A Silent Voice",
+    "Maquia": {
+      "name": "Maquia: When the Promised Flower Blooms",
+      "aliases": [
+        "Maquia"
+      ]
+    },
+    "Quiero comerme tu páncreas": "I Want to Eat Your Pancreas",
+    "Look Back": "Look Back",
+    "En este rincón del mundo": "In This Corner of the World",
+    "Colorful": "Colorful",
+    "Penguin Highway": "Penguin Highway",
+    "Lu Over the Wall": "Lu Over the Wall",
+    "Mind Game": "Mind Game",
+    "Inu-Oh": "Inu-Oh",
+    "Los niños del mar": "Children of the Sea",
+    "The First Slam Dunk": "The First Slam Dunk",
+    "Haikyu!! La batalla del basurero": {
+      "name": "Haikyu!! The Dumpster Battle",
+      "aliases": [
+        "Haikyu",
+        "The Dumpster Battle"
+      ]
+    },
+    "My Hero Academia: Dos héroes": {
+      "name": "My Hero Academia: Two Heroes",
+      "aliases": [
+        "My Hero Academia"
+      ]
+    },
+    "Chainsaw Man: El arco de Reze": {
+      "name": "Chainsaw Man – The Movie: Reze Arc",
+      "aliases": [
+        "Chainsaw Man",
+        "Reze Arc",
+        "Chainsaw Man: Reze Arc"
+      ]
+    },
+    "Naruto Shippuden: La película": "Naruto Shippuden: The Movie",
+    "The Last: Naruto": {
+      "name": "The Last: Naruto the Movie",
+      "aliases": [
+        "Naruto"
+      ]
+    },
+    "Boruto: Naruto la película": {
+      "name": "Boruto: Naruto the Movie",
+      "aliases": [
+        "Boruto"
+      ]
+    },
+    "One Piece: Stampede": "One Piece: Stampede",
+    "One Piece: Strong World": "One Piece: Strong World",
+    "One Piece Film: Z": "One Piece Film: Z",
+    "One Piece: Gold": {
+      "name": "One Piece Film: Gold",
+      "aliases": [
+        "One Piece: Gold"
+      ]
+    },
+    "Pokémon 2000": {
+      "name": "Pokémon: The Movie 2000",
+      "aliases": [
+        "Pokémon 2000",
+        "The Power of One"
+      ]
+    },
+    "Digimon: La película": {
+      "name": "Digimon: The Movie",
+      "aliases": [
+        "Digimon"
+      ]
+    },
+    "Stand by Me Doraemon": "Stand by Me Doraemon",
+    "Shin Chan: En busca de las bolas perdidas": {
+      "name": "Crayon Shin-chan: Pursuit of the Balls of Darkness",
+      "aliases": [
+        "Crayon Shin-chan",
+        "Shin Chan"
+      ]
+    },
+    "Los caballeros del zodiaco: La leyenda del Santuario": {
+      "name": "Saint Seiya: Legend of Sanctuary",
+      "aliases": [
+        "Legend of Sanctuary",
+        "Knights of the Zodiac: Legend of Sanctuary"
+      ]
+    },
+    "Dragon Ball Z: Estalla el duelo": {
+      "name": "Dragon Ball Z: Broly – The Legendary Super Saiyan",
+      "aliases": [
+        "Broly: The Legendary Super Saiyan",
+        "The Legendary Super Saiyan"
+      ]
+    },
+    "Las aventuras del príncipe Achmed": "The Adventures of Prince Achmed",
+    "Big Fish & Begonia": "Big Fish & Begonia",
+    "El Rey Mono: El regreso del héroe": {
+      "name": "Monkey King: Hero Is Back",
+      "aliases": [
+        "Hero Is Back"
+      ]
+    },
+    "Ne Zha": "Ne Zha",
+    "Ne Zha 2": "Ne Zha 2",
+    "Jiang Ziya": "Jiang Ziya",
+    "Más allá de la Luna": "Over the Moon",
+    "La serpiente blanca": "White Snake",
+    "Wish Dragon": "Wish Dragon",
+    "Abominable": "Abominable",
+    "Smallfoot": "Smallfoot",
+    "Cigüeñas": "Storks",
+    "Ninjago: La película": {
+      "name": "The Lego Ninjago Movie",
+      "aliases": [
+        "Ninjago"
+      ]
+    },
+    "La LEGO película 2": {
+      "name": "The Lego Movie 2: The Second Part",
+      "aliases": [
+        "The Lego Movie 2"
+      ]
+    },
+    "Teen Titans Go! La película": {
+      "name": "Teen Titans Go! To the Movies",
+      "aliases": [
+        "Teen Titans Go"
+      ]
+    },
+    "DC Liga de supermascotas": {
+      "name": "DC League of Super-Pets",
+      "aliases": [
+        "League of Super-Pets",
+        "Super-Pets"
+      ]
+    },
+    "Batman: La máscara del fantasma": {
+      "name": "Batman: Mask of the Phantasm",
+      "aliases": [
+        "Mask of the Phantasm"
+      ]
+    },
+    "Batman: El regreso del Caballero Oscuro": {
+      "name": "Batman: The Dark Knight Returns",
+      "aliases": [
+        "The Dark Knight Returns"
+      ]
+    },
+    "Looney Tunes: El día que la Tierra explotó": {
+      "name": "The Day the Earth Blew Up: A Looney Tunes Movie",
+      "aliases": [
+        "The Day the Earth Blew Up",
+        "Looney Tunes"
+      ]
+    },
+    "Tom y Jerry: La película": {
+      "name": "Tom and Jerry: The Movie",
+      "aliases": [
+        "Tom and Jerry"
+      ]
+    },
+    "Cats Don't Dance": "Cats Don't Dance",
+    "Bob's Burgers: La película": {
+      "name": "The Bob's Burgers Movie",
+      "aliases": [
+        "Bob's Burgers"
+      ]
+    },
+    "Jimmy Neutrón: El niño genio": {
+      "name": "Jimmy Neutron: Boy Genius",
+      "aliases": [
+        "Jimmy Neutron"
+      ]
+    },
+    "Los Thornberrys: La película": {
+      "name": "The Wild Thornberrys Movie",
+      "aliases": [
+        "The Wild Thornberrys"
+      ]
+    },
+    "¡Oye, Arnold! La película": {
+      "name": "Hey Arnold!: The Movie",
+      "aliases": [
+        "Hey Arnold"
+      ]
+    },
+    "Barnyard": {
+      "name": "Barnyard",
+      "aliases": [
+        "Barnyard: The Original Party Animals"
+      ]
+    },
+    "Bob Esponja: Un héroe fuera del agua": {
+      "name": "The SpongeBob Movie: Sponge Out of Water",
+      "aliases": [
+        "Sponge Out of Water",
+        "SpongeBob Movie 2"
+      ]
+    },
+    "Bob Esponja: Un héroe al rescate": {
+      "name": "The SpongeBob Movie: Sponge on the Run",
+      "aliases": [
+        "Sponge on the Run",
+        "SpongeBob Movie 3"
+      ]
+    },
+    "Recreo: La película": {
+      "name": "Recess: School's Out",
+      "aliases": [
+        "Recess"
+      ]
+    },
+    "La película de Tigger": "The Tigger Movie",
+    "La gran película de Piglet": "Piglet's Big Movie",
+    "La película de Heffalump": {
+      "name": "Pooh's Heffalump Movie",
+      "aliases": [
+        "The Heffalump Movie"
+      ]
+    },
+    "Bambi 2": {
+      "name": "Bambi II",
+      "aliases": [
+        "Bambi 2",
+        "Bambi and the Great Prince of the Forest"
+      ]
+    },
+    "La dama y el vagabundo 2": {
+      "name": "Lady and the Tramp II: Scamp's Adventure",
+      "aliases": [
+        "Lady and the Tramp 2",
+        "Scamp's Adventure"
+      ]
+    },
+    "Cenicienta 2": {
+      "name": "Cinderella II: Dreams Come True",
+      "aliases": [
+        "Cinderella 2",
+        "Dreams Come True"
+      ]
+    },
+    "Cenicienta 3": {
+      "name": "Cinderella III: A Twist in Time",
+      "aliases": [
+        "Cinderella 3",
+        "A Twist in Time"
+      ]
+    },
+    "Pocahontas 2": {
+      "name": "Pocahontas II: Journey to a New World",
+      "aliases": [
+        "Pocahontas 2",
+        "Journey to a New World"
+      ]
+    },
+    "Mulán 2": {
+      "name": "Mulan II",
+      "aliases": [
+        "Mulan 2"
+      ]
+    },
+    "La sirenita 2": {
+      "name": "The Little Mermaid II: Return to the Sea",
+      "aliases": [
+        "The Little Mermaid 2",
+        "Return to the Sea"
+      ]
+    },
+    "El jorobado de Notre Dame 2": {
+      "name": "The Hunchback of Notre Dame II",
+      "aliases": [
+        "The Hunchback of Notre Dame 2"
+      ]
+    },
+    "Tarzán 2": {
+      "name": "Tarzan II",
+      "aliases": [
+        "Tarzan 2"
+      ]
+    },
+    "Hermano oso 2": "Brother Bear 2",
+    "El libro de la selva 2": "The Jungle Book 2",
+    "101 dálmatas 2": {
+      "name": "101 Dalmatians II: Patch's London Adventure",
+      "aliases": [
+        "101 Dalmatians 2",
+        "Patch's London Adventure"
+      ]
+    },
+    "Peter Pan 2": {
+      "name": "Return to Never Land",
+      "aliases": [
+        "Peter Pan 2",
+        "Return to Neverland"
+      ]
+    },
+    "Lilo y Stitch 2": {
+      "name": "Lilo & Stitch 2: Stitch Has a Glitch",
+      "aliases": [
+        "Lilo & Stitch 2",
+        "Stitch Has a Glitch"
+      ]
+    },
+    "La bella y la bestia: Una Navidad encantada": {
+      "name": "Beauty and the Beast: The Enchanted Christmas",
+      "aliases": [
+        "The Enchanted Christmas",
+        "Beauty and the Beast 2"
+      ]
+    },
+    "Tod y Toby 2": "The Fox and the Hound 2",
+    "El emperador y sus locuras 2": {
+      "name": "Kronk's New Groove",
+      "aliases": [
+        "The Emperor's New Groove 2"
+      ]
+    },
+    "Dos sabuesos: Música maestro": "Make Mine Music",
+    "Ichabod y el señor Sapo": {
+      "name": "The Adventures of Ichabod and Mr. Toad",
+      "aliases": [
+        "Ichabod and Mr. Toad"
+      ]
+    },
+    "Melody Time": "Melody Time",
+    "Fun and Fancy Free": "Fun and Fancy Free",
+    "Ron da error": "Ron's Gone Wrong",
+    "Nimona": "Nimona",
+    "El monstruo marino": "The Sea Beast",
+    "Leo": "Leo",
+    "Wendell y Wild": "Wendell & Wild",
+    "Apolo 10½": {
+      "name": "Apollo 10½: A Space Age Childhood",
+      "aliases": [
+        "Apollo 10½",
+        "Apollo 10 1/2"
+      ]
+    },
+    "My Father's Dragon": "My Father's Dragon",
+    "Wallace y Gromit: La venganza se sirve con plumas": {
+      "name": "Wallace & Gromit: Vengeance Most Fowl",
+      "aliases": [
+        "Vengeance Most Fowl"
+      ]
+    },
+    "Chicken Run: Amanecer de los nuggets": {
+      "name": "Chicken Run: Dawn of the Nugget",
+      "aliases": [
+        "Dawn of the Nugget",
+        "Chicken Run 2"
+      ]
+    },
+    "Granjaguedón": {
+      "name": "A Shaun the Sheep Movie: Farmageddon",
+      "aliases": [
+        "Farmageddon",
+        "Shaun the Sheep 2"
+      ]
+    },
+    "Cavernícola": "Early Man",
+    "Los tipos malos 2": "The Bad Guys 2",
+    "Dog Man": "Dog Man",
+    "Ruby, aprendiz de Kraken": {
+      "name": "Ruby Gillman, Teenage Kraken",
+      "aliases": [
+        "Teenage Kraken",
+        "Ruby Gillman"
+      ]
+    },
+    "Los Croods 2: Una nueva era": {
+      "name": "The Croods: A New Age",
+      "aliases": [
+        "The Croods 2",
+        "A New Age"
+      ]
+    },
+    "Hotel Transilvania 4": {
+      "name": "Hotel Transylvania: Transformania",
+      "aliases": [
+        "Hotel Transylvania 4",
+        "Transformania"
+      ]
+    },
+    "Igor": "Igor",
+    "El valiente Despereaux": {
+      "name": "The Tale of Despereaux",
+      "aliases": [
+        "Despereaux"
+      ]
+    },
+    "Valiant": "Valiant",
+    "Hoodwinked": "Hoodwinked!",
+    "Happily N'Ever After": "Happily N'Ever After",
+    "La reina de las nieves": "The Snow Queen",
+    "Final Fantasy: La fuerza interior": {
+      "name": "Final Fantasy: The Spirits Within",
+      "aliases": [
+        "The Spirits Within",
+        "Final Fantasy"
+      ]
+    },
+    "Final Fantasy VII: Advent Children": "Final Fantasy VII: Advent Children",
+    "Kaena": {
+      "name": "Kaena: The Prophecy",
+      "aliases": [
+        "Kaena"
+      ]
+    },
+    "Renaissance": "Renaissance",
+    "Marte necesita madres": "Mars Needs Moms",
+    "Gnomeo y Julieta": "Gnomeo & Juliet",
+    "Sherlock Gnomes": "Sherlock Gnomes",
+    "Free Birds": "Free Birds",
+    "Operación Cacahuete": "The Nut Job",
+    "Escape del planeta Tierra": "Escape from Planet Earth",
+    "Astro Boy": "Astro Boy",
+    "Playmobil: La película": {
+      "name": "Playmobil: The Movie",
+      "aliases": [
+        "Playmobil"
+      ]
+    },
+    "Uglydolls": "UglyDolls",
+    "Wonder Park": "Wonder Park",
+    "La familia Addams": "The Addams Family",
+    "La familia Addams 2": "The Addams Family 2",
+    "Marcel, la concha con zapatos": {
+      "name": "Marcel the Shell with Shoes On",
+      "aliases": [
+        "Marcel the Shell"
+      ]
+    },
+    "El Señor de los Anillos: La guerra de los Rohirrim": {
+      "name": "The Lord of the Rings: The War of the Rohirrim",
+      "aliases": [
+        "The War of the Rohirrim"
+      ]
+    },
+    "Sirocco y el reino de los vientos": {
+      "name": "Sirocco and the Kingdom of the Winds",
+      "aliases": [
+        "Sirocco and the Kingdom of Air Streams"
+      ]
+    },
+    "Linda y el pollo": "Chicken for Linda!",
+    "Little Amélie": {
+      "name": "Little Amélie or the Character of Rain",
+      "aliases": [
+        "Little Amélie"
+      ]
+    },
+    "Arco": "Arco",
+    "Mars Express": "Mars Express",
+    "Salchichas": "Sausage Party",
+    "Donde el viento sopla": "When the Wind Blows",
+    "La colina de Watership": "Watership Down",
+    "Belladonna of Sadness": "Belladonna of Sadness",
+    "Interstella 5555": "Interstella 5555",
+    "Un gato en París": "A Cat in Paris",
+    "Ferngully": {
+      "name": "FernGully: The Last Rainforest",
+      "aliases": [
+        "FernGully"
+      ]
+    },
+    "El apóstol": {
+      "name": "El Apóstol",
+      "aliases": [
+        "The Apostle (1917)"
+      ]
+    },
+    "Toy Story 5": "Toy Story 5",
+    "Minions 3": {
+      "name": "Minions & Monsters",
+      "aliases": [
+        "Minions 3"
+      ]
+    },
+    "Hoppers": "Hoppers",
+    "Happy Feet 2": "Happy Feet 2",
+    "Angry Birds 2": {
+      "name": "The Angry Birds Movie 2",
+      "aliases": [
+        "Angry Birds 2"
+      ]
+    },
+    "Barbie en El cascanueces": {
+      "name": "Barbie in the Nutcracker",
+      "aliases": [
+        "Barbie and the Nutcracker",
+        "Barbie"
+      ]
+    },
+    "Barbie: La princesa y la costurera": {
+      "name": "Barbie as the Princess and the Pauper",
+      "aliases": [
+        "The Princess and the Pauper",
+        "Barbie: Princess and the Pauper"
+      ]
+    },
+    "Barbie en El lago de los cisnes": {
+      "name": "Barbie of Swan Lake",
+      "aliases": [
+        "Barbie Swan Lake"
+      ]
+    },
+    "Barbie y las 12 princesas bailarinas": {
+      "name": "Barbie in the 12 Dancing Princesses",
+      "aliases": [
+        "The 12 Dancing Princesses",
+        "Barbie in the Twelve Dancing Princesses"
+      ]
+    },
+    "Barbie Rapunzel": "Barbie as Rapunzel",
+    "Barbie Fairytopia": {
+      "name": "Barbie: Fairytopia",
+      "aliases": [
+        "Fairytopia"
+      ]
+    },
+    "Barbie y el castillo de diamantes": {
+      "name": "Barbie & the Diamond Castle",
+      "aliases": [
+        "The Diamond Castle"
+      ]
+    },
+    "GOAT": "GOAT",
+    "Ant Bully": "The Ant Bully",
+    "Los rescatadores en Cangurolandia": "The Rescuers Down Under",
+    "Ice Age 5": {
+      "name": "Ice Age: Collision Course",
+      "aliases": [
+        "Ice Age 5",
+        "Collision Course"
+      ]
+    },
+    "Los osos amorosos: La película": {
+      "name": "The Care Bears Movie",
+      "aliases": [
+        "Care Bears"
+      ]
+    },
+    "Detective Conan: El submarino negro": {
+      "name": "Detective Conan: Black Iron Submarine",
+      "aliases": [
+        "Case Closed: Black Iron Submarine",
+        "Black Iron Submarine",
+        "Case Closed",
+        "Detective Conan"
+      ]
+    },
+    "¿Quién engañó a Roger Rabbit?": {
+      "name": "Who Framed Roger Rabbit",
+      "aliases": [
+        "Roger Rabbit"
+      ]
+    },
+    "Space Jam": "Space Jam",
+    "Barbie en Fairytopia: Mermaidia": {
+      "name": "Barbie Fairytopia: Mermaidia",
+      "aliases": [
+        "Barbie: Mermaidia",
+        "Mermaidia"
+      ]
+    },
+    "Barbie y la magia de Pegaso": {
+      "name": "Barbie and the Magic of Pegasus",
+      "aliases": [
+        "The Magic of Pegasus"
+      ]
+    },
+    "Barbie Mariposa": {
+      "name": "Barbie: Mariposa",
+      "aliases": [
+        "Barbie Mariposa and Her Butterfly Fairy Friends",
+        "Mariposa"
+      ]
+    },
+    "Barbie en Una aventura de sirenas": {
+      "name": "Barbie in A Mermaid Tale",
+      "aliases": [
+        "A Mermaid Tale"
+      ]
+    },
+    "Barbie y las tres mosqueteras": {
+      "name": "Barbie and the Three Musketeers",
+      "aliases": [
+        "Barbie and the 3 Musketeers"
+      ]
+    },
+    "Barbie en La escuela de princesas": {
+      "name": "Barbie: Princess Charm School",
+      "aliases": [
+        "Princess Charm School"
+      ]
+    },
+    "Barbie: La estrella del pop": {
+      "name": "Barbie: The Princess & the Popstar",
+      "aliases": [
+        "The Princess & the Popstar"
+      ]
+    },
+    "Shin Chan y los adultos contraatacan": {
+      "name": "Crayon Shin-chan: The Adult Empire Strikes Back",
+      "aliases": [
+        "The Adult Empire Strikes Back"
+      ]
+    },
+    "Pokémon 3: El hechizo de los Unown": {
+      "name": "Pokémon 3: The Movie",
+      "aliases": [
+        "Spell of the Unown",
+        "Pokémon 3",
+        "Pokémon 3 the Movie: Spell of the Unown"
+      ]
+    },
+    "Goofy e hijo 2": {
+      "name": "An Extremely Goofy Movie",
+      "aliases": [
+        "A Goofy Movie 2"
+      ]
+    },
+    "Tarzán y Jane": "Tarzan & Jane",
+    "La Sirenita 3: Los comienzos de Ariel": {
+      "name": "The Little Mermaid: Ariel's Beginning",
+      "aliases": [
+        "Ariel's Beginning",
+        "The Little Mermaid 3"
+      ]
+    },
+    "Ainbo: La guerrera del Amazonas": {
+      "name": "Ainbo: Spirit of the Amazon",
+      "aliases": [
+        "Ainbo"
+      ]
+    },
+    "Las Tortugas Ninja: Caos mutante": {
+      "name": "Teenage Mutant Ninja Turtles: Mutant Mayhem",
+      "aliases": [
+        "Mutant Mayhem",
+        "TMNT",
+        "Teenage Mutant Ninja Turtles",
+        "Ninja Turtles"
+      ]
+    },
+    "Scooby-Doo en la isla de los zombis": {
+      "name": "Scooby-Doo on Zombie Island",
+      "aliases": [
+        "Zombie Island",
+        "Scooby-Doo"
+      ]
+    },
+    "Las aventuras de Sammy": {
+      "name": "A Turtle's Tale: Sammy's Adventures",
+      "aliases": [
+        "Sammy's Adventures",
+        "A Turtle's Tale"
+      ]
+    },
+    "Mazinger Z: Infinity": "Mazinger Z: Infinity",
+    "Plankton: La película": "Plankton: The Movie",
+    "Bob Esponja: En busca de los pantalones cuadrados": {
+      "name": "The SpongeBob Movie: Search for SquarePants",
+      "aliases": [
+        "Search for SquarePants",
+        "SpongeBob Movie 4"
+      ]
+    },
+    "Predator: Asesino de asesinos": {
+      "name": "Predator: Killer of Killers",
+      "aliases": [
+        "Killer of Killers"
+      ]
+    },
+    "Stitch! La película": "Stitch! The Movie",
+    "Superman contra la élite": {
+      "name": "Superman vs. The Elite",
+      "aliases": [
+        "Superman versus The Elite"
+      ]
+    },
+    "Batman: La broma asesina": {
+      "name": "Batman: The Killing Joke",
+      "aliases": [
+        "The Killing Joke"
+      ]
+    },
+    "Batman y Mr. Freeze: Bajo cero": {
+      "name": "Batman & Mr. Freeze: SubZero",
+      "aliases": [
+        "SubZero"
+      ]
+    },
+    "Dragon Ball Z: El árbol de la vida": {
+      "name": "Dragon Ball Z: The Tree of Might",
+      "aliases": [
+        "The Tree of Might"
+      ]
+    },
+    "Dragon Ball: La leyenda del dragón Shenron": {
+      "name": "Dragon Ball: Curse of the Blood Rubies",
+      "aliases": [
+        "Curse of the Blood Rubies",
+        "Dragon Ball: The Legend of Shenron"
+      ]
+    },
+    "Dragon Ball Z: El ataque del dragón": {
+      "name": "Dragon Ball Z: Wrath of the Dragon",
+      "aliases": [
+        "Wrath of the Dragon"
+      ]
+    },
+    "Dragon Ball Z: Fusión": {
+      "name": "Dragon Ball Z: Fusion Reborn",
+      "aliases": [
+        "Fusion Reborn"
+      ]
+    },
+    "Teen Titans: Problemas en Tokio": {
+      "name": "Teen Titans: Trouble in Tokyo",
+      "aliases": [
+        "Trouble in Tokyo"
+      ]
+    },
+    "Miraculous: Las aventuras de Ladybug, la película": {
+      "name": "Miraculous: Ladybug & Cat Noir, The Movie",
+      "aliases": [
+        "Miraculous",
+        "Ladybug & Cat Noir"
+      ]
+    },
+    "En tus sueños": "In Your Dreams",
+    "Spy x Family Código: Blanco": {
+      "name": "Spy x Family Code: White",
+      "aliases": [
+        "Spy x Family"
+      ]
+    },
+    "Mi pequeño pony: La película": {
+      "name": "My Little Pony: The Movie",
+      "aliases": [
+        "My Little Pony"
+      ]
+    },
+    "El hijo de Bigfoot": "The Son of Bigfoot",
+    "La casa mágica": {
+      "name": "The House of Magic",
+      "aliases": [
+        "Thunder and the House of Magic"
+      ]
+    },
+    "El reino de Kensuke": "Kensuke's Kingdom",
+    "Digimon Adventure Tri": "Digimon Adventure Tri",
+    "La estrella de Belén": "The Star",
+    "Los Supersónicos: La película": {
+      "name": "Jetsons: The Movie",
+      "aliases": [
+        "The Jetsons"
+      ]
+    },
+    "El superagente Picapiedra": {
+      "name": "The Man Called Flintstone",
+      "aliases": [
+        "A Man Called Flintstone",
+        "The Flintstones"
+      ]
+    },
+    "Trollhunters: El despertar de los titanes": {
+      "name": "Trollhunters: Rise of the Titans",
+      "aliases": [
+        "Rise of the Titans",
+        "Trollhunters"
+      ]
+    },
+    "Marcianos vs. Mexicanos": "Martians vs. Mexicans",
+    "El agente 00-P2": "Agent 00-P2",
+    "Magos y gigantes": {
+      "name": "Wizards and Giants",
+      "aliases": [
+        "Magos y gigantes"
+      ]
+    },
+    "Las leyendas: El origen": {
+      "name": "Las leyendas: El origen",
+      "aliases": [
+        "Legend Quest: The Origin"
+      ]
+    },
+    "Héroes verdaderos": "True Heroes",
+    "Trapito": "Trapito",
+    "Mil intentos y un invento": {
+      "name": "Mil intentos y un invento",
+      "aliases": [
+        "A Thousand Tries and One Invention"
+      ]
+    },
+    "Ico, el caballito valiente": "Ico, the Brave Little Horse",
+    "Dibu: La película": "Dibu: The Movie",
+    "Cóndor Crux": "Condor Crux",
+    "Ánima Buenos Aires": "Anima Buenos Aires",
+    "Dragones: Destino de fuego": "Dragons: Destiny of Fire",
+    "Piratas en el Callao": "Pirates in Callao",
+    "Rodencia y el diente de la princesa": {
+      "name": "A Mouse Tale",
+      "aliases": [
+        "Rodencia and the Princess's Tooth"
+      ]
+    },
+    "El delfín: La historia de un soñador": {
+      "name": "The Dolphin: Story of a Dreamer",
+      "aliases": [
+        "The Dolphin"
+      ]
+    },
+    "Ogú y Mampato en Rapa Nui": "Ogu and Mampato in Rapa Nui",
+    "Papelucho y el marciano": "Papelucho and the Martian",
+    "Nahuel y el libro mágico": "Nahuel and the Magic Book",
+    "La casa lobo": "The Wolf House",
+    "Bolívar, el héroe": {
+      "name": "Bolívar, the Hero",
+      "aliases": [
+        "Bolívar el héroe"
+      ]
+    },
+    "El libro de Lila": "Lila's Book",
+    "Elpidio Valdés": "Elpidio Valdés",
+    "Meñique": {
+      "name": "Meñique",
+      "aliases": [
+        "Little Thumb"
+      ]
+    },
+    "El ladrón de sueños": "The Dream Thief",
+    "Gisaku": "Gisaku",
+    "El armario del tiempo": {
+      "name": "El armario del tiempo",
+      "aliases": [
+        "The Time Closet"
+      ]
+    },
+    "Pinocho 3000": "Pinocchio 3000",
+    "Deep": "Deep",
+    "Bikes": "Bikes",
+    "Elcano y Magallanes: La primera vuelta al mundo": {
+      "name": "Elcano & Magellan: The First Voyage Around the World",
+      "aliases": [
+        "Elcano & Magellan"
+      ]
+    },
+    "Katy, la oruga": {
+      "name": "Katy Caterpillar",
+      "aliases": [
+        "Katy the Caterpillar"
+      ]
+    },
+    "Decorado": "Decorado",
+    "Norbert": "Norbert",
+    "Tekkonkinkreet": "Tekkonkinkreet",
+    "El huevo del ángel": "Angel's Egg",
+    "Hadashi no Gen": "Barefoot Gen",
+    "Blood: El último vampiro": "Blood: The Last Vampire",
+    "Patema Inverted": "Patema Inverted",
+    "Blame!": "Blame!",
+    "El himno del corazón": {
+      "name": "The Anthem of the Heart",
+      "aliases": [
+        "Anthem of the Heart"
+      ]
+    },
+    "Josee, el tigre y los peces": "Josee, the Tiger and the Fish",
+    "Ride Your Wave": "Ride Your Wave",
+    "Hacia el bosque de las luciérnagas": {
+      "name": "Into the Forest of Fireflies' Light",
+      "aliases": [
+        "To the Forest of Firefly Lights"
+      ]
+    },
+    "Violet Evergarden: La película": {
+      "name": "Violet Evergarden: The Movie",
+      "aliases": [
+        "Violet Evergarden"
+      ]
+    },
+    "Sword Art Online: Ordinal Scale": "Sword Art Online: Ordinal Scale",
+    "Fate/stay night: Heaven's Feel": {
+      "name": "Fate/stay night: Heaven's Feel",
+      "aliases": [
+        "Heaven's Feel"
+      ]
+    },
+    "Lupin III: The First": {
+      "name": "Lupin III: The First",
+      "aliases": [
+        "Lupin the 3rd: The First"
+      ]
+    },
+    "Bubble": "Bubble",
+    "Amor de gata": "A Whisker Away",
+    "Black Clover: La espada del rey mago": {
+      "name": "Black Clover: Sword of the Wizard King",
+      "aliases": [
+        "Sword of the Wizard King",
+        "Black Clover"
+      ]
+    },
+    "Blue Lock: Episodio Nagi": {
+      "name": "Blue Lock: Episode Nagi",
+      "aliases": [
+        "Episode Nagi",
+        "Blue Lock"
+      ]
+    },
+    "Fairy Tail: Dragon Cry": "Fairy Tail: Dragon Cry",
+    "Made in Abyss: El amanecer del alma profunda": {
+      "name": "Made in Abyss: Dawn of the Deep Soul",
+      "aliases": [
+        "Dawn of the Deep Soul",
+        "Made in Abyss"
+      ]
+    },
+    "Evangelion 2.0": {
+      "name": "Evangelion: 2.0 You Can (Not) Advance",
+      "aliases": [
+        "Evangelion 2.0",
+        "You Can Not Advance"
+      ]
+    },
+    "Lucario y el misterio de Mew": {
+      "name": "Pokémon: Lucario and the Mystery of Mew",
+      "aliases": [
+        "Lucario and the Mystery of Mew"
+      ]
+    },
+    "Pokémon: ¡Te elijo a ti!": {
+      "name": "Pokémon the Movie: I Choose You!",
+      "aliases": [
+        "I Choose You"
+      ]
+    },
+    "Las aventuras de Horus, príncipe del Sol": {
+      "name": "Horus: Prince of the Sun",
+      "aliases": [
+        "The Little Norse Prince",
+        "The Great Adventure of Horus, Prince of the Sun"
+      ]
+    },
+    "Fehérlófia": "Son of the White Mare",
+    "El caballito jorobado": {
+      "name": "The Humpbacked Horse",
+      "aliases": [
+        "The Little Humpbacked Horse"
+      ]
+    },
+    "Gandahar": {
+      "name": "Gandahar",
+      "aliases": [
+        "Light Years"
+      ]
+    },
+    "Los amos del tiempo": {
+      "name": "Time Masters",
+      "aliases": [
+        "The Masters of Time"
+      ]
+    },
+    "El pequeño vampiro": "The Little Vampire",
+    "El pequeño Nicolás": {
+      "name": "Little Nicholas",
+      "aliases": [
+        "Little Nicholas: Happy as Can Be"
+      ]
+    },
+    "Phantom Boy": "Phantom Boy",
+    "El techo del mundo": "Long Way North",
+    "Calamity": {
+      "name": "Calamity",
+      "aliases": [
+        "Calamity, a Childhood of Martha Jane Cannary"
+      ]
+    },
+    "Un día más con vida": "Another Day of Life",
+    "Funan": "Funan",
+    "Las golondrinas de Kabul": "The Swallows of Kabul",
+    "La travesía": "The Crossing",
+    "Louise en invierno": "Louise by the Shore",
+    "Zarafa": "Zarafa",
+    "Minúsculos": {
+      "name": "Minuscule: Valley of the Lost Ants",
+      "aliases": [
+        "Minuscule"
+      ]
+    },
+    "Ethel y Ernest": "Ethel & Ernest",
+    "Batman Ninja": "Batman Ninja",
+    "Liga de la Justicia: La paradoja del tiempo": {
+      "name": "Justice League: The Flashpoint Paradox",
+      "aliases": [
+        "The Flashpoint Paradox",
+        "Flashpoint Paradox"
+      ]
+    },
+    "Planeta Hulk": "Planet Hulk",
+    "Cool World": "Cool World",
+    "El ladrón y el zapatero": "The Thief and the Cobbler",
+    "American Pop": "American Pop",
+    "Pequeño Nemo: Aventuras en el país de los sueños": {
+      "name": "Little Nemo: Adventures in Slumberland",
+      "aliases": [
+        "Little Nemo"
+      ]
+    },
+    "El cisne trompetista": "The Trumpet of the Swan",
+    "El rey y yo": "The King and I",
+    "Jorge el curioso": "Curious George",
+    "Space Chimps": "Space Chimps",
+    "Arthur y los Minimoys": {
+      "name": "Arthur and the Invisibles",
+      "aliases": [
+        "Arthur and the Minimoys"
+      ]
+    },
+    "Al aire, patos": "Duck Duck Goose",
+    "Entergalactic": "Entergalactic",
+    "Los Cretinos": "The Twits",
+    "Thelma, el unicornio": "Thelma the Unicorn",
+    "El rey de reyes": "The King of Kings",
+    "Neco z Alenky": {
+      "name": "Alice",
+      "aliases": [
+        "Jan Švankmajer's Alice"
+      ]
+    },
+    "La tostadora valiente": "The Brave Little Toaster",
+    "¡Vampiros en La Habana!": "Vampires in Havana",
+    "Hechizados": "Spellbound"
+  }
+}

@@ -1,0 +1,3520 @@
+{
+  "es": "Nombra una serie de televisión",
+  "title": "Name a TV series",
+  "description": "Any scripted show from TV or streaming counts: comedies, dramas, soap operas, cartoons and anime. Game shows and reality shows don't count.",
+  "answers": {
+    "24": {
+      "name": "24",
+      "aliases": [
+        "Twenty-Four"
+      ]
+    },
+    "1883": {
+      "name": "1883",
+      "aliases": [
+        "Eighteen Eighty-Three"
+      ]
+    },
+    "1923": {
+      "name": "1923",
+      "aliases": [
+        "Nineteen Twenty-Three"
+      ]
+    },
+    "Juego de tronos": {
+      "name": "Game of Thrones",
+      "aliases": [
+        "GoT"
+      ]
+    },
+    "Friends": "Friends",
+    "Breaking Bad": "Breaking Bad",
+    "La casa de papel": {
+      "name": "Money Heist",
+      "aliases": [
+        "La Casa de Papel"
+      ]
+    },
+    "Los Simpson": "The Simpsons",
+    "Stranger Things": "Stranger Things",
+    "Aquí no hay quien viva": "Aquí no hay quien viva",
+    "The Big Bang Theory": {
+      "name": "The Big Bang Theory",
+      "aliases": [
+        "TBBT"
+      ]
+    },
+    "Anatomía de Grey": "Grey's Anatomy",
+    "La que se avecina": "La que se avecina",
+    "The Walking Dead": {
+      "name": "The Walking Dead",
+      "aliases": [
+        "TWD"
+      ]
+    },
+    "El chavo del 8": {
+      "name": "El Chavo del Ocho",
+      "aliases": [
+        "El Chavo del 8",
+        "El Chavo"
+      ]
+    },
+    "Perdidos": "Lost",
+    "House": {
+      "name": "House",
+      "aliases": [
+        "House M.D.",
+        "Dr. House"
+      ]
+    },
+    "Betty la fea": {
+      "name": "Yo soy Betty, la fea",
+      "aliases": [
+        "Betty la Fea",
+        "I Am Betty, the Ugly One"
+      ]
+    },
+    "El juego del calamar": {
+      "name": "Squid Game",
+      "aliases": [
+        "Squid Games"
+      ]
+    },
+    "Peaky Blinders": "Peaky Blinders",
+    "Los Serrano": "Los Serrano",
+    "Cómo conocí a vuestra madre": {
+      "name": "How I Met Your Mother",
+      "aliases": [
+        "HIMYM"
+      ]
+    },
+    "Black Mirror": "Black Mirror",
+    "The Office": {
+      "name": "The Office",
+      "aliases": [
+        "The Office US",
+        "The Office UK"
+      ]
+    },
+    "Modern Family": "Modern Family",
+    "Dos hombres y medio": {
+      "name": "Two and a Half Men",
+      "aliases": [
+        "2 and a Half Men"
+      ]
+    },
+    "Los Soprano": "The Sopranos",
+    "Sexo en Nueva York": {
+      "name": "Sex and the City",
+      "aliases": [
+        "SATC"
+      ]
+    },
+    "Mujeres desesperadas": "Desperate Housewives",
+    "Prison Break": "Prison Break",
+    "Dexter": "Dexter",
+    "Vikingos": "Vikings",
+    "Narcos": "Narcos",
+    "The Crown": "The Crown",
+    "Élite": "Elite",
+    "Miércoles": "Wednesday",
+    "Los Bridgerton": "Bridgerton",
+    "Gossip Girl": "Gossip Girl",
+    "Crónicas vampíricas": {
+      "name": "The Vampire Diaries",
+      "aliases": [
+        "TVD"
+      ]
+    },
+    "Pequeñas mentirosas": {
+      "name": "Pretty Little Liars",
+      "aliases": [
+        "PLL"
+      ]
+    },
+    "Riverdale": "Riverdale",
+    "Glee": "Glee",
+    "The Last of Us": {
+      "name": "The Last of Us",
+      "aliases": [
+        "TLOU"
+      ]
+    },
+    "The Mandalorian": {
+      "name": "The Mandalorian",
+      "aliases": [
+        "Mando"
+      ]
+    },
+    "La casa del dragón": {
+      "name": "House of the Dragon",
+      "aliases": [
+        "HOTD"
+      ]
+    },
+    "Better Call Saul": "Better Call Saul",
+    "Sherlock": "Sherlock",
+    "CSI": {
+      "name": "CSI: Crime Scene Investigation",
+      "aliases": [
+        "CSI",
+        "CSI: Las Vegas"
+      ]
+    },
+    "El príncipe de Bel-Air": {
+      "name": "The Fresh Prince of Bel-Air",
+      "aliases": [
+        "Fresh Prince"
+      ]
+    },
+    "Sensación de vivir": {
+      "name": "Beverly Hills, 90210",
+      "aliases": [
+        "90210"
+      ]
+    },
+    "Los vigilantes de la playa": "Baywatch",
+    "El equipo A": "The A-Team",
+    "El coche fantástico": "Knight Rider",
+    "MacGyver": "MacGyver",
+    "Expediente X": "The X-Files",
+    "Padre de familia": "Family Guy",
+    "South Park": "South Park",
+    "Futurama": "Futurama",
+    "Rick y Morty": "Rick and Morty",
+    "Bob Esponja": {
+      "name": "SpongeBob SquarePants",
+      "aliases": [
+        "SpongeBob"
+      ]
+    },
+    "Dragon Ball": {
+      "name": "Dragon Ball Z",
+      "aliases": [
+        "Dragon Ball",
+        "DBZ"
+      ]
+    },
+    "Pokémon": "Pokémon",
+    "Naruto": "Naruto",
+    "One Piece": "One Piece",
+    "Los Picapiedra": "The Flintstones",
+    "Cuéntame cómo pasó": {
+      "name": "Cuéntame cómo pasó",
+      "aliases": [
+        "Remember When",
+        "Tell Me How It Happened"
+      ]
+    },
+    "Médico de familia": "Médico de familia",
+    "Farmacia de guardia": "Farmacia de guardia",
+    "El internado": {
+      "name": "El internado",
+      "aliases": [
+        "The Boarding School",
+        "The Boarding School: Las Cumbres"
+      ]
+    },
+    "Física o química": {
+      "name": "Física o química",
+      "aliases": [
+        "Physics or Chemistry"
+      ]
+    },
+    "Los hombres de Paco": "Los hombres de Paco",
+    "Un paso adelante": {
+      "name": "Un paso adelante",
+      "aliases": [
+        "One Step Forward"
+      ]
+    },
+    "El barco": {
+      "name": "El barco",
+      "aliases": [
+        "The Boat"
+      ]
+    },
+    "Vis a vis": {
+      "name": "Locked Up",
+      "aliases": [
+        "Vis a Vis"
+      ]
+    },
+    "El ministerio del tiempo": "The Ministry of Time",
+    "Águila Roja": {
+      "name": "Águila Roja",
+      "aliases": [
+        "Red Eagle"
+      ]
+    },
+    "Verano azul": {
+      "name": "Verano azul",
+      "aliases": [
+        "Blue Summer"
+      ]
+    },
+    "Siete vidas": {
+      "name": "7 vidas",
+      "aliases": [
+        "Seven Lives"
+      ]
+    },
+    "Aída": "Aída",
+    "Rebelde": "Rebelde",
+    "La reina del sur": {
+      "name": "La Reina del Sur",
+      "aliases": [
+        "Queen of the South"
+      ]
+    },
+    "Pasión de gavilanes": {
+      "name": "Pasión de gavilanes",
+      "aliases": [
+        "Hidden Passion"
+      ]
+    },
+    "Casados con hijos": "Casados con hijos",
+    "Los Simuladores": {
+      "name": "Los Simuladores",
+      "aliases": [
+        "The Pretenders"
+      ]
+    },
+    "El chapulín colorado": {
+      "name": "El Chapulín Colorado",
+      "aliases": [
+        "The Red Grasshopper"
+      ]
+    },
+    "Rubí": "Rubí",
+    "María la del barrio": "María la del barrio",
+    "Club de Cuervos": "Club de Cuervos",
+    "Sin tetas no hay paraíso": {
+      "name": "Sin tetas no hay paraíso",
+      "aliases": [
+        "Without Breasts There Is No Paradise"
+      ]
+    },
+    "Smallville": "Smallville",
+    "Hannah Montana": "Hannah Montana",
+    "El cuento de la criada": {
+      "name": "The Handmaid's Tale",
+      "aliases": [
+        "Handmaid's Tale"
+      ]
+    },
+    "Chernobyl": "Chernobyl",
+    "Homeland": "Homeland",
+    "Outlander": "Outlander",
+    "Lupin": "Lupin",
+    "Dark": "Dark",
+    "Bones": "Bones",
+    "El mentalista": "The Mentalist",
+    "Castle": "Castle",
+    "Arrow": "Arrow",
+    "The Flash": "The Flash",
+    "Emily en París": "Emily in Paris",
+    "You": "You",
+    "Sex Education": "Sex Education",
+    "Doraemon": "Doraemon",
+    "Heidi": {
+      "name": "Heidi, Girl of the Alps",
+      "aliases": [
+        "Heidi"
+      ]
+    },
+    "Marco": {
+      "name": "3000 Leagues in Search of Mother",
+      "aliases": [
+        "Marco",
+        "From the Apennines to the Andes"
+      ]
+    },
+    "Shin Chan": {
+      "name": "Crayon Shin-chan",
+      "aliases": [
+        "Shin Chan"
+      ]
+    },
+    "The Wire": "The Wire",
+    "Mad Men": "Mad Men",
+    "Fargo": "Fargo",
+    "True Detective": "True Detective",
+    "House of Cards": "House of Cards",
+    "Westworld": "Westworld",
+    "Succession": "Succession",
+    "The White Lotus": "The White Lotus",
+    "Ted Lasso": "Ted Lasso",
+    "Severance": "Severance",
+    "The Bear": "The Bear",
+    "Fleabag": "Fleabag",
+    "Gambito de dama": "The Queen's Gambit",
+    "Mindhunter": "Mindhunter",
+    "Ozark": "Ozark",
+    "The Boys": "The Boys",
+    "Invencible": "Invincible",
+    "Los anillos de poder": {
+      "name": "The Lord of the Rings: The Rings of Power",
+      "aliases": [
+        "The Rings of Power",
+        "Rings of Power"
+      ]
+    },
+    "The Witcher": "The Witcher",
+    "Cobra Kai": "Cobra Kai",
+    "La maldición de Hill House": {
+      "name": "The Haunting of Hill House",
+      "aliases": [
+        "Hill House"
+      ]
+    },
+    "Adolescencia": "Adolescence",
+    "Mi reno de peluche": "Baby Reindeer",
+    "Orange Is the New Black": {
+      "name": "Orange Is the New Black",
+      "aliases": [
+        "OITNB"
+      ]
+    },
+    "Por trece razones": {
+      "name": "13 Reasons Why",
+      "aliases": [
+        "Thirteen Reasons Why"
+      ]
+    },
+    "Euphoria": "Euphoria",
+    "Skins": "Skins",
+    "Shameless": "Shameless",
+    "Misfits": "Misfits",
+    "Skam": "Skam",
+    "Heartstopper": "Heartstopper",
+    "Outer Banks": "Outer Banks",
+    "El verano en que me enamoré": {
+      "name": "The Summer I Turned Pretty",
+      "aliases": [
+        "TSITP"
+      ]
+    },
+    "Las chicas Gilmore": "Gilmore Girls",
+    "Dawson crece": "Dawson's Creek",
+    "The O.C.": "The O.C.",
+    "One Tree Hill": "One Tree Hill",
+    "Embrujadas": "Charmed",
+    "Buffy, cazavampiros": {
+      "name": "Buffy the Vampire Slayer",
+      "aliases": [
+        "Buffy"
+      ]
+    },
+    "Ángel": "Angel",
+    "Sobrenatural": "Supernatural",
+    "Teen Wolf": "Teen Wolf",
+    "True Blood": "True Blood",
+    "Los 100": {
+      "name": "The 100",
+      "aliases": [
+        "The Hundred"
+      ]
+    },
+    "Lucifer": "Lucifer",
+    "Gotham": "Gotham",
+    "Agentes de S.H.I.E.L.D.": {
+      "name": "Agents of S.H.I.E.L.D.",
+      "aliases": [
+        "Agents of Shield",
+        "Marvel's Agents of S.H.I.E.L.D."
+      ]
+    },
+    "Daredevil": "Daredevil",
+    "Jessica Jones": "Jessica Jones",
+    "Bruja Escarlata y Visión": "WandaVision",
+    "Loki": "Loki",
+    "Andor": "Andor",
+    "Obi-Wan Kenobi": "Obi-Wan Kenobi",
+    "El libro de Boba Fett": {
+      "name": "The Book of Boba Fett",
+      "aliases": [
+        "Boba Fett"
+      ]
+    },
+    "Ahsoka": "Ahsoka",
+    "Star Trek": {
+      "name": "Star Trek",
+      "aliases": [
+        "Star Trek: The Original Series",
+        "Star Trek: The Next Generation",
+        "Star Trek: Discovery",
+        "Star Trek: Picard",
+        "Star Trek: Deep Space Nine",
+        "Star Trek: Voyager"
+      ]
+    },
+    "Doctor Who": "Doctor Who",
+    "Battlestar Galactica": "Battlestar Galactica",
+    "Stargate SG-1": "Stargate SG-1",
+    "Fringe": "Fringe",
+    "Héroes": "Heroes",
+    "Orphan Black": "Orphan Black",
+    "Sense8": "Sense8",
+    "Altered Carbon": "Altered Carbon",
+    "Foundation": "Foundation",
+    "Silo": "Silo",
+    "Fallout": "Fallout",
+    "El problema de los tres cuerpos": {
+      "name": "3 Body Problem",
+      "aliases": [
+        "The Three-Body Problem",
+        "Three Body Problem",
+        "The 3 Body Problem"
+      ]
+    },
+    "Yellowjackets": "Yellowjackets",
+    "Yellowstone": "Yellowstone",
+    "Sons of Anarchy": "Sons of Anarchy",
+    "The Shield": "The Shield",
+    "Boardwalk Empire": "Boardwalk Empire",
+    "Roma": "Rome",
+    "Spartacus": "Spartacus",
+    "Los Tudor": "The Tudors",
+    "Isabel": "Isabel",
+    "Carlos, rey emperador": {
+      "name": "Carlos, rey emperador",
+      "aliases": [
+        "Charles, King Emperor"
+      ]
+    },
+    "Los Borgia": "The Borgias",
+    "Downton Abbey": "Downton Abbey",
+    "Arriba y abajo": {
+      "name": "Upstairs, Downstairs",
+      "aliases": [
+        "Upstairs Downstairs"
+      ]
+    },
+    "Hermanos de sangre": "Band of Brothers",
+    "The Pacific": "The Pacific",
+    "Urgencias": {
+      "name": "ER",
+      "aliases": [
+        "E.R."
+      ]
+    },
+    "The Good Doctor": "The Good Doctor",
+    "Scrubs": "Scrubs",
+    "Nip/Tuck": "Nip/Tuck",
+    "New Amsterdam": "New Amsterdam",
+    "The Pitt": "The Pitt",
+    "Hospital Central": "Hospital Central",
+    "Ally McBeal": "Ally McBeal",
+    "The Good Wife": "The Good Wife",
+    "Suits": "Suits",
+    "Cómo defender a un asesino": {
+      "name": "How to Get Away with Murder",
+      "aliases": [
+        "HTGAWM"
+      ]
+    },
+    "Scandal": "Scandal",
+    "El ala oeste de la Casa Blanca": "The West Wing",
+    "This Is Us": "This Is Us",
+    "Cinco hermanos": "Brothers & Sisters",
+    "Big Little Lies": "Big Little Lies",
+    "Killing Eve": "Killing Eve",
+    "La asistenta": "Maid",
+    "Mentes criminales": "Criminal Minds",
+    "Ley y orden": "Law & Order",
+    "Navy: Investigación criminal": "NCIS",
+    "Caso abierto": "Cold Case",
+    "Sin rastro": "Without a Trace",
+    "CSI: Miami": "CSI: Miami",
+    "Hawái 5.0": {
+      "name": "Hawaii Five-0",
+      "aliases": [
+        "Hawaii Five-O",
+        "Hawaii 5-0",
+        "Hawaii Five Oh"
+      ]
+    },
+    "Colombo": "Columbo",
+    "Kojak": "Kojak",
+    "Starsky y Hutch": "Starsky & Hutch",
+    "Los ángeles de Charlie": "Charlie's Angels",
+    "Corrupción en Miami": "Miami Vice",
+    "Magnum": {
+      "name": "Magnum, P.I.",
+      "aliases": [
+        "Magnum"
+      ]
+    },
+    "Se ha escrito un crimen": "Murder, She Wrote",
+    "Luz de luna": "Moonlighting",
+    "Remington Steele": "Remington Steele",
+    "Canción triste de Hill Street": "Hill Street Blues",
+    "Twin Peaks": "Twin Peaks",
+    "Doctor en Alaska": "Northern Exposure",
+    "Alf": "ALF",
+    "Cosas de casa": "Family Matters",
+    "Padres forzosos": "Full House",
+    "Los problemas crecen": "Growing Pains",
+    "La hora de Bill Cosby": "The Cosby Show",
+    "Las chicas de oro": "The Golden Girls",
+    "Cheers": "Cheers",
+    "Frasier": "Frasier",
+    "Seinfeld": "Seinfeld",
+    "Matrimonio con hijos": "Married... with Children",
+    "Roseanne": "Roseanne",
+    "Aquellos maravillosos años": "The Wonder Years",
+    "Malcolm": "Malcolm in the Middle",
+    "Aquellos maravillosos 70": {
+      "name": "That '70s Show",
+      "aliases": [
+        "That Seventies Show"
+      ]
+    },
+    "Will y Grace": "Will & Grace",
+    "Rockefeller Plaza": {
+      "name": "30 Rock",
+      "aliases": [
+        "Thirty Rock"
+      ]
+    },
+    "Parks and Recreation": "Parks and Recreation",
+    "Brooklyn Nine-Nine": {
+      "name": "Brooklyn Nine-Nine",
+      "aliases": [
+        "Brooklyn 99",
+        "B99"
+      ]
+    },
+    "Community": "Community",
+    "New Girl": "New Girl",
+    "Dos chicas sin blanca": {
+      "name": "2 Broke Girls",
+      "aliases": [
+        "Two Broke Girls"
+      ]
+    },
+    "Todo el mundo odia a Chris": "Everybody Hates Chris",
+    "Mi nombre es Earl": "My Name Is Earl",
+    "El show de Larry David": {
+      "name": "Curb Your Enthusiasm",
+      "aliases": [
+        "Curb"
+      ]
+    },
+    "Entourage": "Entourage",
+    "Weeds": "Weeds",
+    "Californication": "Californication",
+    "Girls": "Girls",
+    "Abbott Elementary": "Abbott Elementary",
+    "El joven Sheldon": "Young Sheldon",
+    "Superstore": "Superstore",
+    "Mr. Bean": "Mr. Bean",
+    "Los jóvenes": "The Young Ones",
+    "Fawlty Towers": "Fawlty Towers",
+    "Los informáticos": "The IT Crowd",
+    "Little Britain": "Little Britain",
+    "Extras": "Extras",
+    "Solo asesinatos en el edificio": {
+      "name": "Only Murders in the Building",
+      "aliases": [
+        "OMITB"
+      ]
+    },
+    "The Good Place": "The Good Place",
+    "Manifest": "Manifest",
+    "Colony": "Colony",
+    "Revenge": "Revenge",
+    "Once Upon a Time": {
+      "name": "Once Upon a Time",
+      "aliases": [
+        "OUAT"
+      ]
+    },
+    "Reina Carlota": {
+      "name": "Queen Charlotte: A Bridgerton Story",
+      "aliases": [
+        "Queen Charlotte"
+      ]
+    },
+    "Reign": "Reign",
+    "La casa de la pradera": "Little House on the Prairie",
+    "Bonanza": "Bonanza",
+    "Autopista hacia el cielo": "Highway to Heaven",
+    "Dallas": "Dallas",
+    "Dinastía": "Dynasty",
+    "Falcon Crest": "Falcon Crest",
+    "Raíces": "Roots",
+    "V": "V",
+    "Alfred Hitchcock presenta": "Alfred Hitchcock Presents",
+    "La dimensión desconocida": "The Twilight Zone",
+    "Embrujada": "Bewitched",
+    "Mi bella genio": "I Dream of Jeannie",
+    "La familia Addams": "The Addams Family",
+    "La familia Monster": "The Munsters",
+    "Superagente 86": "Get Smart",
+    "Misión imposible": "Mission: Impossible",
+    "Los vengadores": "The Avengers",
+    "Batman": "Batman",
+    "Wonder Woman": "Wonder Woman",
+    "El increíble Hulk": "The Incredible Hulk",
+    "El hombre de los seis millones de dólares": {
+      "name": "The Six Million Dollar Man",
+      "aliases": [
+        "The 6 Million Dollar Man"
+      ]
+    },
+    "La mujer biónica": "The Bionic Woman",
+    "Lassie": "Lassie",
+    "Flipper": "Flipper",
+    "Skippy": {
+      "name": "Skippy the Bush Kangaroo",
+      "aliases": [
+        "Skippy"
+      ]
+    },
+    "Vacaciones en el mar": "The Love Boat",
+    "La isla de la fantasía": "Fantasy Island",
+    "Fama": "Fame",
+    "Xena: La princesa guerrera": {
+      "name": "Xena: Warrior Princess",
+      "aliases": [
+        "Xena"
+      ]
+    },
+    "Hércules": {
+      "name": "Hercules: The Legendary Journeys",
+      "aliases": [
+        "Hercules"
+      ]
+    },
+    "Power Rangers": "Power Rangers",
+    "Lizzie McGuire": "Lizzie McGuire",
+    "Zack y Cody": {
+      "name": "The Suite Life of Zack & Cody",
+      "aliases": [
+        "Suite Life",
+        "Zack & Cody",
+        "The Suite Life on Deck"
+      ]
+    },
+    "Los magos de Waverly Place": "Wizards of Waverly Place",
+    "iCarly": "iCarly",
+    "Drake y Josh": "Drake & Josh",
+    "Victorious": "Victorious",
+    "Sabrina, cosas de brujas": {
+      "name": "Sabrina the Teenage Witch",
+      "aliases": [
+        "Sabrina"
+      ]
+    },
+    "Cosas de hermanas": "Sister, Sister",
+    "Violetta": "Violetta",
+    "Soy Luna": "Soy Luna",
+    "Patito feo": {
+      "name": "Patito Feo",
+      "aliases": [
+        "Ugly Duckling"
+      ]
+    },
+    "Casi ángeles": {
+      "name": "Casi Ángeles",
+      "aliases": [
+        "Teen Angels"
+      ]
+    },
+    "Chiquititas": "Chiquititas",
+    "Floricienta": "Floricienta",
+    "Rebelde Way": {
+      "name": "Rebelde Way",
+      "aliases": [
+        "Rebel's Way"
+      ]
+    },
+    "Los ricos no piden permiso": "Los ricos no piden permiso",
+    "Los Roldán": "Los Roldán",
+    "Okupas": "Okupas",
+    "El marginal": "El marginal",
+    "Poliladron": "Poliladron",
+    "Resistiré": "Resistiré",
+    "El encargado": {
+      "name": "El encargado",
+      "aliases": [
+        "The Boss"
+      ]
+    },
+    "El Eternauta": {
+      "name": "The Eternaut",
+      "aliases": [
+        "El Eternauta"
+      ]
+    },
+    "Vulnerables": "Vulnerables",
+    "Culpables": "Culpables",
+    "En terapia": "En terapia",
+    "Mujeres asesinas": "Mujeres asesinas",
+    "Mujeres de negro": "Mujeres de negro",
+    "Café con aroma de mujer": {
+      "name": "Café con aroma de mujer",
+      "aliases": [
+        "The Scent of Passion",
+        "Coffee with the Scent of a Woman"
+      ]
+    },
+    "Escobar, el patrón del mal": {
+      "name": "Pablo Escobar: El Patrón del Mal",
+      "aliases": [
+        "Pablo Escobar, the Drug Lord",
+        "El Patrón del Mal"
+      ]
+    },
+    "El cartel de los sapos": {
+      "name": "El cartel de los sapos",
+      "aliases": [
+        "The Snitch Cartel"
+      ]
+    },
+    "Rosario Tijeras": "Rosario Tijeras",
+    "El señor de los cielos": {
+      "name": "El Señor de los Cielos",
+      "aliases": [
+        "The Lord of the Skies"
+      ]
+    },
+    "Teresa": "Teresa",
+    "Marimar": "Marimar",
+    "La usurpadora": "La usurpadora",
+    "María Mercedes": "María Mercedes",
+    "Rosa salvaje": "Rosa salvaje",
+    "Los ricos también lloran": {
+      "name": "Los ricos también lloran",
+      "aliases": [
+        "The Rich Also Cry"
+      ]
+    },
+    "Cuna de lobos": "Cuna de lobos",
+    "Amores verdaderos": "Amores verdaderos",
+    "Abismo de pasión": "Abismo de pasión",
+    "La madrastra": {
+      "name": "La madrastra",
+      "aliases": [
+        "The Stepmother"
+      ]
+    },
+    "Destilando amor": "Destilando amor",
+    "Fuego en la sangre": "Fuego en la sangre",
+    "Amor en custodia": "Amor en custodia",
+    "La fea más bella": {
+      "name": "La fea más bella",
+      "aliases": [
+        "The Prettiest Ugly Girl"
+      ]
+    },
+    "Carrusel": "Carrusel",
+    "Corazón salvaje": {
+      "name": "Corazón salvaje",
+      "aliases": [
+        "Wild Heart"
+      ]
+    },
+    "Cristal": "Cristal",
+    "Topacio": "Topacio",
+    "Kassandra": "Kassandra",
+    "El clon": {
+      "name": "The Clone",
+      "aliases": [
+        "O Clone"
+      ]
+    },
+    "La esclava Isaura": {
+      "name": "Isaura the Slave Girl",
+      "aliases": [
+        "Escrava Isaura",
+        "Slave Isaura"
+      ]
+    },
+    "Avenida Brasil": {
+      "name": "Brazil Avenue",
+      "aliases": [
+        "Avenida Brasil"
+      ]
+    },
+    "Xica da Silva": "Xica da Silva",
+    "Terra Nostra": "Terra Nostra",
+    "Señora del destino": {
+      "name": "Senhora do Destino",
+      "aliases": [
+        "Her Own Destiny"
+      ]
+    },
+    "El rey del ganado": {
+      "name": "The Cattle King",
+      "aliases": [
+        "O Rei do Gado"
+      ]
+    },
+    "Vale todo": "Vale todo",
+    "Diablo guardián": {
+      "name": "Diablo Guardián",
+      "aliases": [
+        "Guardian Devil"
+      ]
+    },
+    "La casa de las flores": "The House of Flowers",
+    "Luis Miguel: La serie": {
+      "name": "Luis Miguel: The Series",
+      "aliases": [
+        "Luis Miguel"
+      ]
+    },
+    "Monarca": "Monarca",
+    "Quién mató a Sara": "Who Killed Sara?",
+    "Oscuro deseo": "Dark Desire",
+    "La familia P. Luche": "La familia P. Luche",
+    "Vecinos": "Vecinos",
+    "Una familia de diez": "Una familia de diez",
+    "La rosa de Guadalupe": "La rosa de Guadalupe",
+    "Mujer, casos de la vida real": "Mujer, casos de la vida real",
+    "40 y 20": "40 y 20",
+    "Los héroes del norte": "Los héroes del norte",
+    "Pedro el escamoso": "Pedro el escamoso",
+    "Las Juanas": "Las Juanas",
+    "Los Reyes": "Los Reyes",
+    "Vecinos en guerra": "Vecinos en guerra",
+    "Cien años de soledad": {
+      "name": "One Hundred Years of Solitude",
+      "aliases": [
+        "100 Years of Solitude"
+      ]
+    },
+    "Al fondo hay sitio": "Al fondo hay sitio",
+    "De vuelta al barrio": "De vuelta al barrio",
+    "Mi amor, el wachimán": "Mi amor, el wachimán",
+    "Los 80": "Los 80",
+    "Los archivos del cardenal": "Los archivos del cardenal",
+    "Machos": "Machos",
+    "Sucupira": "Sucupira",
+    "Romané": "Romané",
+    "Isla presidencial": "Isla presidencial",
+    "Amar en tiempos revueltos": "Amar en tiempos revueltos",
+    "Amar es para siempre": "Amar es para siempre",
+    "Acacias 38": "Acacias 38",
+    "El secreto de Puente Viejo": {
+      "name": "The Secret of Puente Viejo",
+      "aliases": [
+        "The Secret of Old Bridge"
+      ]
+    },
+    "La promesa": {
+      "name": "La Promesa",
+      "aliases": [
+        "The Promise"
+      ]
+    },
+    "Velvet": "Velvet",
+    "Gran Hotel": {
+      "name": "Grand Hotel",
+      "aliases": [
+        "Gran Hotel"
+      ]
+    },
+    "Las chicas del cable": "Cable Girls",
+    "Fariña": {
+      "name": "Cocaine Coast",
+      "aliases": [
+        "Fariña"
+      ]
+    },
+    "Patria": {
+      "name": "Patria",
+      "aliases": [
+        "Homeland (Spain)"
+      ]
+    },
+    "Antidisturbios": "Riot Police",
+    "El tiempo entre costuras": "The Time in Between",
+    "Merlí": "Merlí",
+    "Polseres vermelles": {
+      "name": "The Red Band Society",
+      "aliases": [
+        "Polseres vermelles",
+        "Red Bracelets"
+      ]
+    },
+    "Plats bruts": "Plats bruts",
+    "El Príncipe": "El Príncipe",
+    "Mar de plástico": {
+      "name": "Plastic Sea",
+      "aliases": [
+        "Mar de plástico"
+      ]
+    },
+    "Bajo sospecha": {
+      "name": "Bajo sospecha",
+      "aliases": [
+        "Under Suspicion"
+      ]
+    },
+    "Allí abajo": "Allí abajo",
+    "Paquita Salas": "Paquita Salas",
+    "Veneno": "Veneno",
+    "La mesías": {
+      "name": "La Mesías",
+      "aliases": [
+        "The Messiah"
+      ]
+    },
+    "La unidad": {
+      "name": "La Unidad",
+      "aliases": [
+        "The Unit"
+      ]
+    },
+    "Hierro": "Hierro",
+    "Rapa": "Rapa",
+    "30 monedas": {
+      "name": "30 Coins",
+      "aliases": [
+        "Thirty Coins"
+      ]
+    },
+    "Hache": "Hache",
+    "Alta mar": "High Seas",
+    "Toy Boy": "Toy Boy",
+    "Valeria": "Valeria",
+    "Machos alfa": "Alpha Males",
+    "Berlín": "Berlin",
+    "Las chicas de la última fila": "The Girls at the Back",
+    "Entrevías": "Wrong Side of the Tracks",
+    "El inocente": "The Innocent",
+    "La chica de nieve": "The Snow Girl",
+    "El desorden que dejas": "The Mess You Leave Behind",
+    "Hermanos": "Hermanos",
+    "Compañeros": "Compañeros",
+    "Al salir de clase": "Al salir de clase",
+    "Periodistas": "Periodistas",
+    "El comisario": "El comisario",
+    "Policías": "Policías",
+    "Los Protegidos": {
+      "name": "Los protegidos",
+      "aliases": [
+        "The Protected"
+      ]
+    },
+    "Los misterios de Laura": {
+      "name": "Los misterios de Laura",
+      "aliases": [
+        "The Mysteries of Laura"
+      ]
+    },
+    "El síndrome de Ulises": "El síndrome de Ulises",
+    "Doctor Mateo": "Doctor Mateo",
+    "Hispania": "Hispania",
+    "Toledo": "Toledo",
+    "Tierra de lobos": "Tierra de lobos",
+    "Bandolera": "Bandolera",
+    "El cor de la ciutat": "El cor de la ciutat",
+    "Escenas de matrimonio": "Escenas de matrimonio",
+    "Cámera café": "Cámera café",
+    "Manos a la obra": "Manos a la obra",
+    "Ana y los siete": "Ana y los siete",
+    "Lleno, por favor": "Lleno, por favor",
+    "Curro Jiménez": "Curro Jiménez",
+    "Los gozos y las sombras": "Los gozos y las sombras",
+    "Fortunata y Jacinta": "Fortunata y Jacinta",
+    "Anillos de oro": "Anillos de oro",
+    "Turno de oficio": "Turno de oficio",
+    "Brigada Central": "Brigada Central",
+    "La barraca": "La barraca",
+    "Cañas y barro": "Cañas y barro",
+    "Celia": "Celia",
+    "Historias para no dormir": {
+      "name": "Stories to Keep You Awake",
+      "aliases": [
+        "Historias para no dormir"
+      ]
+    },
+    "Crónicas de un pueblo": "Crónicas de un pueblo",
+    "El pueblo": "El pueblo",
+    "Señoras del (h)AMPA": "Señoras del (h)AMPA",
+    "Fugitiva": "Fugitiva",
+    "Servir y proteger": "Servir y proteger",
+    "Olmos y Robles": "Olmos y Robles",
+    "Estoy vivo": "Estoy vivo",
+    "Mujeres": "Mujeres",
+    "Erkenci Kus": {
+      "name": "Daydreamer",
+      "aliases": [
+        "Early Bird",
+        "Erkenci Kuş"
+      ]
+    },
+    "Tierra amarga": {
+      "name": "Bitter Lands",
+      "aliases": [
+        "Bir Zamanlar Çukurova"
+      ]
+    },
+    "Mujer": {
+      "name": "Woman",
+      "aliases": [
+        "Kadın"
+      ]
+    },
+    "Fatmagul": {
+      "name": "What Is Fatmagül's Fault?",
+      "aliases": [
+        "Fatmagül"
+      ]
+    },
+    "Las mil y una noches": {
+      "name": "1001 Nights",
+      "aliases": [
+        "One Thousand and One Nights",
+        "A Thousand and One Nights",
+        "Binbir Gece"
+      ]
+    },
+    "Love Is in the Air": {
+      "name": "Love Is in the Air",
+      "aliases": [
+        "Sen Çal Kapımı",
+        "You Knock on My Door"
+      ]
+    },
+    "Pecado original": {
+      "name": "Forbidden Fruit",
+      "aliases": [
+        "Yasak Elma"
+      ]
+    },
+    "El sultán": {
+      "name": "Magnificent Century",
+      "aliases": [
+        "The Magnificent Century",
+        "Muhteşem Yüzyıl"
+      ]
+    },
+    "Medcezir": {
+      "name": "Medcezir",
+      "aliases": [
+        "The Tide"
+      ]
+    },
+    "Inocentes": {
+      "name": "Innocents",
+      "aliases": [
+        "The Innocents",
+        "Masumlar Apartmanı"
+      ]
+    },
+    "Death Note": "Death Note",
+    "Ataque a los titanes": {
+      "name": "Attack on Titan",
+      "aliases": [
+        "AOT",
+        "Shingeki no Kyojin"
+      ]
+    },
+    "Fullmetal Alchemist": {
+      "name": "Fullmetal Alchemist",
+      "aliases": [
+        "Fullmetal Alchemist: Brotherhood",
+        "FMA"
+      ]
+    },
+    "Guardianes de la Noche": {
+      "name": "Demon Slayer",
+      "aliases": [
+        "Demon Slayer: Kimetsu no Yaiba"
+      ]
+    },
+    "Jujutsu Kaisen": "Jujutsu Kaisen",
+    "My Hero Academia": {
+      "name": "My Hero Academia",
+      "aliases": [
+        "MHA"
+      ]
+    },
+    "Bleach": "Bleach",
+    "Hunter x Hunter": "Hunter x Hunter",
+    "Fairy Tail": "Fairy Tail",
+    "Tokyo Ghoul": "Tokyo Ghoul",
+    "One-Punch Man": "One-Punch Man",
+    "Chainsaw Man": "Chainsaw Man",
+    "Spy x Family": "Spy x Family",
+    "Los caballeros del zodiaco": {
+      "name": "Saint Seiya",
+      "aliases": [
+        "Knights of the Zodiac",
+        "Saint Seiya: Knights of the Zodiac"
+      ]
+    },
+    "Sailor Moon": "Sailor Moon",
+    "Sakura, cazadora de cartas": {
+      "name": "Cardcaptor Sakura",
+      "aliases": [
+        "Cardcaptors"
+      ]
+    },
+    "Digimon": "Digimon",
+    "Yu-Gi-Oh!": "Yu-Gi-Oh!",
+    "Oliver y Benji": "Captain Tsubasa",
+    "Detective Conan": {
+      "name": "Case Closed",
+      "aliases": [
+        "Detective Conan"
+      ]
+    },
+    "Inuyasha": "Inuyasha",
+    "Ranma ½": "Ranma ½",
+    "Neon Genesis Evangelion": {
+      "name": "Neon Genesis Evangelion",
+      "aliases": [
+        "Evangelion",
+        "NGE"
+      ]
+    },
+    "Cowboy Bebop": "Cowboy Bebop",
+    "Mazinger Z": "Mazinger Z",
+    "La abeja Maya": "Maya the Bee",
+    "Vicky el vikingo": {
+      "name": "Vicky the Viking",
+      "aliases": [
+        "Vic the Viking"
+      ]
+    },
+    "D'Artacán y los tres mosqueperros": {
+      "name": "Dogtanian and the Three Muskehounds",
+      "aliases": [
+        "Dogtanian"
+      ]
+    },
+    "La vuelta al mundo de Willy Fog": {
+      "name": "Around the World with Willy Fog",
+      "aliases": [
+        "Willy Fog"
+      ]
+    },
+    "David el gnomo": {
+      "name": "The World of David the Gnome",
+      "aliases": [
+        "David the Gnome"
+      ]
+    },
+    "Érase una vez... la vida": "Once Upon a Time... Life",
+    "Érase una vez... el hombre": "Once Upon a Time... Man",
+    "Los pitufos": "The Smurfs",
+    "Los osos amorosos": {
+      "name": "Care Bears",
+      "aliases": [
+        "The Care Bears"
+      ]
+    },
+    "Los Fruitis": {
+      "name": "The Fruitties",
+      "aliases": [
+        "Los Fruittis"
+      ]
+    },
+    "La Pantera Rosa": {
+      "name": "The Pink Panther Show",
+      "aliases": [
+        "The Pink Panther"
+      ]
+    },
+    "Tom y Jerry": "Tom and Jerry",
+    "Looney Tunes": "Looney Tunes",
+    "Scooby-Doo": {
+      "name": "Scooby-Doo",
+      "aliases": [
+        "Scooby-Doo, Where Are You!"
+      ]
+    },
+    "El oso Yogi": {
+      "name": "The Yogi Bear Show",
+      "aliases": [
+        "Yogi Bear"
+      ]
+    },
+    "Don Gato y su pandilla": "Top Cat",
+    "Los Supersónicos": "The Jetsons",
+    "Los autos locos": "Wacky Races",
+    "Popeye": {
+      "name": "Popeye",
+      "aliases": [
+        "Popeye the Sailor"
+      ]
+    },
+    "El pájaro loco": {
+      "name": "The Woody Woodpecker Show",
+      "aliases": [
+        "Woody Woodpecker"
+      ]
+    },
+    "El inspector Gadget": "Inspector Gadget",
+    "Las Tortugas Ninja": {
+      "name": "Teenage Mutant Ninja Turtles",
+      "aliases": [
+        "TMNT",
+        "Ninja Turtles"
+      ]
+    },
+    "Transformers": {
+      "name": "The Transformers",
+      "aliases": [
+        "Transformers"
+      ]
+    },
+    "He-Man": {
+      "name": "He-Man and the Masters of the Universe",
+      "aliases": [
+        "He-Man",
+        "Masters of the Universe"
+      ]
+    },
+    "She-Ra": {
+      "name": "She-Ra: Princess of Power",
+      "aliases": [
+        "She-Ra",
+        "She-Ra and the Princesses of Power"
+      ]
+    },
+    "ThunderCats": "ThunderCats",
+    "G.I. Joe": "G.I. Joe",
+    "Patoaventuras": "DuckTales",
+    "Chip y Chop": {
+      "name": "Chip 'n Dale: Rescue Rangers",
+      "aliases": [
+        "Chip and Dale",
+        "Rescue Rangers"
+      ]
+    },
+    "Phineas y Ferb": "Phineas and Ferb",
+    "Kim Possible": "Kim Possible",
+    "Lilo y Stitch": {
+      "name": "Lilo & Stitch: The Series",
+      "aliases": [
+        "Lilo & Stitch"
+      ]
+    },
+    "Gravity Falls": "Gravity Falls",
+    "Star contra las fuerzas del mal": {
+      "name": "Star vs. the Forces of Evil",
+      "aliases": [
+        "Star versus the Forces of Evil"
+      ]
+    },
+    "La casa de Mickey Mouse": "Mickey Mouse Clubhouse",
+    "Las Supernenas": "The Powerpuff Girls",
+    "El laboratorio de Dexter": {
+      "name": "Dexter's Laboratory",
+      "aliases": [
+        "Dexter's Lab"
+      ]
+    },
+    "Johnny Bravo": "Johnny Bravo",
+    "Agallas, el perro cobarde": "Courage the Cowardly Dog",
+    "Ed, Edd y Eddy": {
+      "name": "Ed, Edd n Eddy",
+      "aliases": [
+        "Ed, Edd and Eddy"
+      ]
+    },
+    "Vaca y Pollo": "Cow and Chicken",
+    "Hora de aventuras": "Adventure Time",
+    "Historias corrientes": "Regular Show",
+    "El asombroso mundo de Gumball": {
+      "name": "The Amazing World of Gumball",
+      "aliases": [
+        "Gumball"
+      ]
+    },
+    "Steven Universe": "Steven Universe",
+    "Ben 10": {
+      "name": "Ben 10",
+      "aliases": [
+        "Ben Ten"
+      ]
+    },
+    "Teen Titans": "Teen Titans",
+    "Teen Titans Go!": "Teen Titans Go!",
+    "Los padrinos mágicos": {
+      "name": "The Fairly OddParents",
+      "aliases": [
+        "Fairly Odd Parents"
+      ]
+    },
+    "Jimmy Neutrón": {
+      "name": "The Adventures of Jimmy Neutron, Boy Genius",
+      "aliases": [
+        "Jimmy Neutron"
+      ]
+    },
+    "Rugrats": "Rugrats",
+    "¡Oye, Arnold!": "Hey Arnold!",
+    "Los Thornberrys": "The Wild Thornberrys",
+    "Danny Phantom": "Danny Phantom",
+    "Avatar: la leyenda de Aang": {
+      "name": "Avatar: The Last Airbender",
+      "aliases": [
+        "ATLA",
+        "The Last Airbender"
+      ]
+    },
+    "Peppa Pig": "Peppa Pig",
+    "La Patrulla Canina": "PAW Patrol",
+    "Bluey": "Bluey",
+    "Dora la exploradora": "Dora the Explorer",
+    "Pocoyó": "Pocoyo",
+    "Caillou": "Caillou",
+    "Los Teletubbies": "Teletubbies",
+    "Barrio Sésamo": "Sesame Street",
+    "Barney": {
+      "name": "Barney & Friends",
+      "aliases": [
+        "Barney"
+      ]
+    },
+    "Los Lunnis": "Los Lunnis",
+    "Bob el constructor": "Bob the Builder",
+    "Thomas y sus amigos": {
+      "name": "Thomas & Friends",
+      "aliases": [
+        "Thomas the Tank Engine"
+      ]
+    },
+    "Fireman Sam": "Fireman Sam",
+    "Las tres mellizas": {
+      "name": "The Triplets",
+      "aliases": [
+        "Les tres bessones"
+      ]
+    },
+    "Ladybug": {
+      "name": "Miraculous: Tales of Ladybug & Cat Noir",
+      "aliases": [
+        "Miraculous Ladybug",
+        "Ladybug & Cat Noir"
+      ]
+    },
+    "Winx Club": "Winx Club",
+    "My Little Pony": {
+      "name": "My Little Pony",
+      "aliases": [
+        "My Little Pony: Friendship Is Magic"
+      ]
+    },
+    "Bakugan": "Bakugan",
+    "Beyblade": "Beyblade",
+    "Pinky y Cerebro": "Pinky and the Brain",
+    "Animaniacs": "Animaniacs",
+    "Batman: la serie animada": "Batman: The Animated Series",
+    "American Dad": "American Dad!",
+    "Bob's Burgers": "Bob's Burgers",
+    "BoJack Horseman": "BoJack Horseman",
+    "Big Mouth": "Big Mouth",
+    "Arcane": "Arcane",
+    "Daria": "Daria",
+    "Beavis y Butt-Head": {
+      "name": "Beavis and Butt-Head",
+      "aliases": [
+        "Beavis & Butthead"
+      ]
+    },
+    "Historias de la cripta": "Tales from the Crypt",
+    "Pesadillas": "Goosebumps",
+    "El club de la medianoche": {
+      "name": "Are You Afraid of the Dark?",
+      "aliases": [
+        "The Midnight Club"
+      ]
+    },
+    "Fraggle Rock": "Fraggle Rock",
+    "Los Teleñecos": {
+      "name": "The Muppet Show",
+      "aliases": [
+        "The Muppets"
+      ]
+    },
+    "Dinosaurios": "Dinosaurs",
+    "Kung Fu": "Kung Fu",
+    "Walker, Texas Ranger": "Walker, Texas Ranger",
+    "El gran héroe americano": "The Greatest American Hero",
+    "Los Dukes de Hazzard": {
+      "name": "The Dukes of Hazzard",
+      "aliases": [
+        "Dukes of Hazzard"
+      ]
+    },
+    "CHiPs": "CHiPs",
+    "T.J. Hooker": "T.J. Hooker",
+    "Airwolf": "Airwolf",
+    "Lois y Clark: Las nuevas aventuras de Superman": {
+      "name": "Lois & Clark: The New Adventures of Superman",
+      "aliases": [
+        "Lois & Clark"
+      ]
+    },
+    "Parker Lewis nunca pierde": "Parker Lewis Can't Lose",
+    "Salvados por la campana": "Saved by the Bell",
+    "Blossom": "Blossom",
+    "Punky Brewster": "Punky Brewster",
+    "Webster": "Webster",
+    "Arnold": {
+      "name": "Diff'rent Strokes",
+      "aliases": [
+        "Different Strokes"
+      ]
+    },
+    "Melrose Place": "Melrose Place",
+    "Felicity": "Felicity",
+    "Everwood": "Everwood",
+    "Deadwood": "Deadwood",
+    "A dos metros bajo tierra": "Six Feet Under",
+    "Oz": "Oz",
+    "Justified": "Justified",
+    "The Americans": "The Americans",
+    "Treme": "Treme",
+    "The Leftovers": "The Leftovers",
+    "Rectify": "Rectify",
+    "Mr. Robot": "Mr. Robot",
+    "Damages": "Damages",
+    "Bates Motel": "Bates Motel",
+    "Hannibal": "Hannibal",
+    "American Horror Story": "American Horror Story",
+    "American Crime Story": "American Crime Story",
+    "Penny Dreadful": "Penny Dreadful",
+    "Ripper Street": "Ripper Street",
+    "Taboo": "Taboo",
+    "Luther": "Luther",
+    "Broadchurch": "Broadchurch",
+    "Line of Duty": "Line of Duty",
+    "Bodyguard": "Bodyguard",
+    "Happy Valley": "Happy Valley",
+    "The Fall": "The Fall",
+    "Sorjonen": {
+      "name": "Bordertown",
+      "aliases": [
+        "Sorjonen"
+      ]
+    },
+    "Bron": {
+      "name": "The Bridge",
+      "aliases": [
+        "Bron/Broen"
+      ]
+    },
+    "The Killing": "The Killing",
+    "Borgen": "Borgen",
+    "Trapped": "Trapped",
+    "Wallander": "Wallander",
+    "Gomorra": "Gomorrah",
+    "Romanzo Criminale": "Romanzo Criminale",
+    "Suburra": {
+      "name": "Suburra: Blood on Rome",
+      "aliases": [
+        "Suburra"
+      ]
+    },
+    "La amiga estupenda": "My Brilliant Friend",
+    "Babylon Berlin": "Babylon Berlin",
+    "Deutschland 83": "Deutschland 83",
+    "Los pilares de la Tierra": "The Pillars of the Earth",
+    "Les Revenants": {
+      "name": "The Returned",
+      "aliases": [
+        "Les Revenants"
+      ]
+    },
+    "Engrenages": {
+      "name": "Spiral",
+      "aliases": [
+        "Engrenages"
+      ]
+    },
+    "Call My Agent!": "Call My Agent!",
+    "El colapso": "The Collapse",
+    "Fauda": "Fauda",
+    "Shtisel": "Shtisel",
+    "Hatufim": {
+      "name": "Prisoners of War",
+      "aliases": [
+        "Hatufim"
+      ]
+    },
+    "Halt and Catch Fire": "Halt and Catch Fire",
+    "Silicon Valley": "Silicon Valley",
+    "Veep": "Veep",
+    "Barry": "Barry",
+    "Atlanta": "Atlanta",
+    "Insecure": "Insecure",
+    "Master of None": "Master of None",
+    "Louie": "Louie",
+    "Russian Doll": "Russian Doll",
+    "Transparent": "Transparent",
+    "The Marvelous Mrs. Maisel": {
+      "name": "The Marvelous Mrs. Maisel",
+      "aliases": [
+        "Mrs. Maisel"
+      ]
+    },
+    "GLOW": "GLOW",
+    "Crazy Ex-Girlfriend": "Crazy Ex-Girlfriend",
+    "Jane the Virgin": "Jane the Virgin",
+    "Ugly Betty": "Ugly Betty",
+    "Devious Maids": "Devious Maids",
+    "Body of Proof": "Body of Proof",
+    "Rizzoli & Isles": "Rizzoli & Isles",
+    "The Closer": "The Closer",
+    "Monk": "Monk",
+    "Psych": "Psych",
+    "White Collar": "White Collar",
+    "Burn Notice": "Burn Notice",
+    "Elementary": "Elementary",
+    "Person of Interest": "Person of Interest",
+    "The Blacklist": "The Blacklist",
+    "Blindspot": "Blindspot",
+    "Quantico": "Quantico",
+    "Alias": "Alias",
+    "Nikita": "Nikita",
+    "La Femme Nikita": "La Femme Nikita",
+    "Las Vegas": "Las Vegas",
+    "Ghost Whisperer": "Ghost Whisperer",
+    "Medium": "Medium",
+    "Numb3rs": "Numb3rs",
+    "Crossing Jordan": "Crossing Jordan",
+    "Jericho": "Jericho",
+    "FlashForward": "FlashForward",
+    "The Event": "The Event",
+    "Terra Nova": "Terra Nova",
+    "Under the Dome": "Under the Dome",
+    "Falling Skies": "Falling Skies",
+    "Revolution": "Revolution",
+    "Dollhouse": "Dollhouse",
+    "Firefly": "Firefly",
+    "Farscape": "Farscape",
+    "Babylon 5": "Babylon 5",
+    "Andromeda": "Andromeda",
+    "The Expanse": "The Expanse",
+    "For All Mankind": "For All Mankind",
+    "Raised by Wolves": "Raised by Wolves",
+    "Tales from the Loop": "Tales from the Loop",
+    "Devs": "Devs",
+    "Dune: La profecía": "Dune: Prophecy",
+    "Watchmen": "Watchmen",
+    "Peacemaker": "Peacemaker",
+    "El pingüino": "The Penguin",
+    "Titans": "Titans",
+    "Doom Patrol": "Doom Patrol",
+    "Umbrella Academy": "The Umbrella Academy",
+    "Supergirl": "Supergirl",
+    "Legends of Tomorrow": "Legends of Tomorrow",
+    "Black Lightning": "Black Lightning",
+    "El Castigador": "The Punisher",
+    "Luke Cage": "Luke Cage",
+    "Iron Fist": "Iron Fist",
+    "Caballero Luna": "Moon Knight",
+    "Hawkeye": "Hawkeye",
+    "Ms. Marvel": "Ms. Marvel",
+    "She-Hulk": {
+      "name": "She-Hulk: Attorney at Law",
+      "aliases": [
+        "She-Hulk"
+      ]
+    },
+    "Agatha, ¿quién si no?": "Agatha All Along",
+    "What If...?": "What If...?",
+    "Preacher": "Preacher",
+    "Constantine": "Constantine",
+    "Grimm": "Grimm",
+    "The Magicians": "The Magicians",
+    "Merlin": "Merlin",
+    "Legend of the Seeker": "Legend of the Seeker",
+    "Sandman": "The Sandman",
+    "Good Omens": "Good Omens",
+    "American Gods": "American Gods",
+    "La materia oscura": "His Dark Materials",
+    "Sombra y hueso": "Shadow and Bone",
+    "La rueda del tiempo": "The Wheel of Time",
+    "Shogun": "Shōgun",
+    "El último reino": "The Last Kingdom",
+    "Vikingos: Valhalla": "Vikings: Valhalla",
+    "Marco Polo": "Marco Polo",
+    "Medici": {
+      "name": "Medici",
+      "aliases": [
+        "Medici: Masters of Florence"
+      ]
+    },
+    "Wolf Hall": "Wolf Hall",
+    "The White Queen": "The White Queen",
+    "Versailles": "Versailles",
+    "The Great": "The Great",
+    "Yo, Claudio": "I, Claudius",
+    "Poldark": "Poldark",
+    "Orgullo y prejuicio": "Pride and Prejudice",
+    "Retorno a Brideshead": "Brideshead Revisited",
+    "North & South": "North and South",
+    "El pájaro espino": "The Thorn Birds",
+    "Shaka Zulu": "Shaka Zulu",
+    "Hombre rico, hombre pobre": "Rich Man, Poor Man",
+    "Holocausto": "Holocaust",
+    "Sandokán": "Sandokan",
+    "Poirot": {
+      "name": "Agatha Christie's Poirot",
+      "aliases": [
+        "Poirot"
+      ]
+    },
+    "Miss Marple": {
+      "name": "Miss Marple",
+      "aliases": [
+        "Agatha Christie's Marple"
+      ]
+    },
+    "Los asesinatos de Midsomer": "Midsomer Murders",
+    "Inspector Morse": "Inspector Morse",
+    "Endeavour": "Endeavour",
+    "Vera": "Vera",
+    "Padre Brown": "Father Brown",
+    "Crimen en el paraíso": "Death in Paradise",
+    "Inspector Derrick": "Derrick",
+    "Rex, un policía diferente": {
+      "name": "Inspector Rex",
+      "aliases": [
+        "Rex: A Cop's Best Friend"
+      ]
+    },
+    "Alerta Cobra": {
+      "name": "Alarm for Cobra 11",
+      "aliases": [
+        "Cobra 11",
+        "Alarm für Cobra 11"
+      ]
+    },
+    "Tatort": {
+      "name": "Tatort",
+      "aliases": [
+        "Crime Scene"
+      ]
+    },
+    "La clínica de la Selva Negra": "The Black Forest Clinic",
+    "Benny Hill": {
+      "name": "The Benny Hill Show",
+      "aliases": [
+        "Benny Hill"
+      ]
+    },
+    "Monty Python's Flying Circus": {
+      "name": "Monty Python's Flying Circus",
+      "aliases": [
+        "Monty Python"
+      ]
+    },
+    "La víbora negra": "Blackadder",
+    "Allo Allo": "'Allo 'Allo!",
+    "Yes Minister": {
+      "name": "Yes Minister",
+      "aliases": [
+        "Yes, Prime Minister"
+      ]
+    },
+    "Absolutely Fabulous": {
+      "name": "Absolutely Fabulous",
+      "aliases": [
+        "Ab Fab"
+      ]
+    },
+    "Coupling": "Coupling",
+    "Peep Show": "Peep Show",
+    "The Inbetweeners": "The Inbetweeners",
+    "Derry Girls": "Derry Girls",
+    "Black Books": "Black Books",
+    "Father Ted": "Father Ted",
+    "Bárbaros": "Barbarians",
+    "Outnumbered": "Outnumbered",
+    "EastEnders": "EastEnders",
+    "Coronation Street": "Coronation Street",
+    "Neighbours": "Neighbours",
+    "Home and Away": "Home and Away",
+    "Hospital General": "General Hospital",
+    "Belleza y poder": "The Bold and the Beautiful",
+    "The Young and the Restless": "The Young and the Restless",
+    "Days of Our Lives": "Days of Our Lives",
+    "Santa Bárbara": "Santa Barbara",
+    "Los Colby": "The Colbys",
+    "Hotel": "Hotel",
+    "McMillan y esposa": "McMillan & Wife",
+    "Los casos de Rockford": "The Rockford Files",
+    "Cannon": "Cannon",
+    "Baretta": "Baretta",
+    "Ironside": "Ironside",
+    "Mannix": "Mannix",
+    "Perry Mason": "Perry Mason",
+    "Matlock": "Matlock",
+    "Quincy": {
+      "name": "Quincy, M.E.",
+      "aliases": [
+        "Quincy"
+      ]
+    },
+    "Los intocables": "The Untouchables",
+    "El fugitivo": "The Fugitive",
+    "El santo": "The Saint",
+    "El prisionero": "The Prisoner",
+    "Espacio: 1999": "Space: 1999",
+    "Perdidos en el espacio": "Lost in Space",
+    "Viaje al fondo del mar": "Voyage to the Bottom of the Sea",
+    "El túnel del tiempo": "The Time Tunnel",
+    "Tierra de gigantes": "Land of the Giants",
+    "Los invasores": "The Invaders",
+    "El planeta de los simios": "Planet of the Apes",
+    "La fuga de Logan": "Logan's Run",
+    "Buck Rogers": {
+      "name": "Buck Rogers in the 25th Century",
+      "aliases": [
+        "Buck Rogers"
+      ]
+    },
+    "El hombre de la Atlántida": {
+      "name": "Man from Atlantis",
+      "aliases": [
+        "The Man from Atlantis"
+      ]
+    },
+    "Manimal": "Manimal",
+    "Automan": "Automan",
+    "El halcón callejero": "Street Hawk",
+    "Los Waltons": "The Waltons",
+    "Con ocho basta": {
+      "name": "Eight Is Enough",
+      "aliases": [
+        "8 Is Enough"
+      ]
+    },
+    "La tribu de los Brady": "The Brady Bunch",
+    "M*A*S*H": {
+      "name": "M*A*S*H",
+      "aliases": [
+        "MASH"
+      ]
+    },
+    "Taxi": "Taxi",
+    "Días felices": "Happy Days",
+    "Mork y Mindy": "Mork & Mindy",
+    "Laverne y Shirley": "Laverne & Shirley",
+    "I Love Lucy": "I Love Lucy",
+    "El show de Dick Van Dyke": "The Dick Van Dyke Show",
+    "El show de Mary Tyler Moore": {
+      "name": "The Mary Tyler Moore Show",
+      "aliases": [
+        "Mary Tyler Moore"
+      ]
+    },
+    "Todo en familia": "All in the Family",
+    "Los héroes de Hogan": "Hogan's Heroes",
+    "La isla de Gilligan": "Gilligan's Island",
+    "Los Beverly ricos": "The Beverly Hillbillies",
+    "Mr. Ed": {
+      "name": "Mister Ed",
+      "aliases": [
+        "Mr. Ed"
+      ]
+    },
+    "Daniel Boone": "Daniel Boone",
+    "El gran chaparral": "The High Chaparral",
+    "El virginiano": "The Virginian",
+    "La ley del revólver": "Gunsmoke",
+    "Rin Tin Tin": {
+      "name": "The Adventures of Rin Tin Tin",
+      "aliases": [
+        "Rin Tin Tin"
+      ]
+    },
+    "El llanero solitario": "The Lone Ranger",
+    "El Zorro": "Zorro",
+    "Jim West": {
+      "name": "The Wild Wild West",
+      "aliases": [
+        "Wild Wild West"
+      ]
+    },
+    "Rawhide": "Rawhide",
+    "Furia": "Fury",
+    "Mi marciano favorito": {
+      "name": "My Favorite Martian",
+      "aliases": [
+        "My Favourite Martian"
+      ]
+    },
+    "Ultraman": "Ultraman",
+    "Ultraseven": "Ultraseven",
+    "Kamen Rider": "Kamen Rider",
+    "Comando G": {
+      "name": "Science Ninja Team Gatchaman",
+      "aliases": [
+        "Gatchaman",
+        "Battle of the Planets",
+        "G-Force"
+      ]
+    },
+    "El fantasma del espacio": "Space Ghost",
+    "Los herculoides": "The Herculoids",
+    "Jonny Quest": "Jonny Quest",
+    "El escuadrón diabólico": {
+      "name": "Dastardly and Muttley in Their Flying Machines",
+      "aliases": [
+        "Dastardly and Muttley"
+      ]
+    },
+    "Huckleberry Hound": {
+      "name": "The Huckleberry Hound Show",
+      "aliases": [
+        "Huckleberry Hound"
+      ]
+    },
+    "Leoncio el león y Tristón": {
+      "name": "Lippy the Lion & Hardy Har Har",
+      "aliases": [
+        "Lippy the Lion"
+      ]
+    },
+    "Maguila Gorila": {
+      "name": "The Magilla Gorilla Show",
+      "aliases": [
+        "Magilla Gorilla"
+      ]
+    },
+    "Tiro Loco McGraw": {
+      "name": "The Quick Draw McGraw Show",
+      "aliases": [
+        "Quick Draw McGraw"
+      ]
+    },
+    "La hormiga atómica": {
+      "name": "The Atom Ant Show",
+      "aliases": [
+        "Atom Ant"
+      ]
+    },
+    "Candy Candy": "Candy Candy",
+    "El bosque de Tallac": {
+      "name": "Monarch: The Big Bear of Tallac",
+      "aliases": [
+        "Bouba",
+        "Jacky and Nuca"
+      ]
+    },
+    "Ruy, el pequeño Cid": {
+      "name": "Ruy, the Little Cid",
+      "aliases": [
+        "Little El Cid"
+      ]
+    },
+    "Don Quijote de la Mancha": {
+      "name": "Don Quixote of La Mancha",
+      "aliases": [
+        "Don Quixote"
+      ]
+    },
+    "Sherlock Holmes": "Sherlock Holmes",
+    "Delfy y sus amigos": "Delfy and His Friends",
+    "Mofli, el último koala": {
+      "name": "Mofli, the Last Koala",
+      "aliases": [
+        "Mofli"
+      ]
+    },
+    "Chicho Terremoto": {
+      "name": "Dash Kappei",
+      "aliases": [
+        "Gigi la Trottola"
+      ]
+    },
+    "Juana y Sergio": "Attacker You!",
+    "La panda de Julia": "Hai! Step Jun",
+    "Lady Oscar": {
+      "name": "The Rose of Versailles",
+      "aliases": [
+        "Lady Oscar"
+      ]
+    },
+    "Lupin III": {
+      "name": "Lupin the 3rd",
+      "aliases": [
+        "Lupin III",
+        "Lupin the Third"
+      ]
+    },
+    "Bateadores": "Touch",
+    "City Hunter": "City Hunter",
+    "Ruroni Kenshin": {
+      "name": "Rurouni Kenshin",
+      "aliases": [
+        "Samurai X"
+      ]
+    },
+    "Slam Dunk": "Slam Dunk",
+    "Dr. Slump": "Dr. Slump",
+    "Kochikame": "KochiKame",
+    "Ninja Hattori": {
+      "name": "Ninja Hattori-kun",
+      "aliases": [
+        "Ninja Hattori"
+      ]
+    },
+    "Hamtaro": "Hamtaro",
+    "Monster Rancher": "Monster Rancher",
+    "Medabots": "Medabots",
+    "Inazuma Eleven": "Inazuma Eleven",
+    "Shaman King": "Shaman King",
+    "Fruits Basket": "Fruits Basket",
+    "Nana": "Nana",
+    "Ouran High School Host Club": "Ouran High School Host Club",
+    "Haruhi Suzumiya": {
+      "name": "The Melancholy of Haruhi Suzumiya",
+      "aliases": [
+        "Haruhi Suzumiya"
+      ]
+    },
+    "Code Geass": "Code Geass",
+    "Gurren Lagann": "Gurren Lagann",
+    "Kill la Kill": "Kill la Kill",
+    "Trigun": {
+      "name": "Trigun",
+      "aliases": [
+        "Trigun Stampede"
+      ]
+    },
+    "Hellsing": "Hellsing",
+    "Berserk": "Berserk",
+    "Samurai Champloo": "Samurai Champloo",
+    "Monster": "Monster",
+    "Steins Gate": "Steins;Gate",
+    "Madoka Magica": {
+      "name": "Puella Magi Madoka Magica",
+      "aliases": [
+        "Madoka Magica"
+      ]
+    },
+    "Sword Art Online": "Sword Art Online",
+    "Re:Zero": {
+      "name": "Re:Zero",
+      "aliases": [
+        "Re:Zero − Starting Life in Another World"
+      ]
+    },
+    "Konosuba": "Konosuba",
+    "Overlord": "Overlord",
+    "That Time I Got Reincarnated as a Slime": {
+      "name": "That Time I Got Reincarnated as a Slime",
+      "aliases": [
+        "Tensura"
+      ]
+    },
+    "Mob Psycho 100": "Mob Psycho 100",
+    "Vinland Saga": "Vinland Saga",
+    "Dr. Stone": "Dr. Stone",
+    "Haikyuu!!": {
+      "name": "Haikyu!!",
+      "aliases": [
+        "Haikyuu"
+      ]
+    },
+    "Blue Lock": "Blue Lock",
+    "Kuroko no Basket": {
+      "name": "Kuroko's Basketball",
+      "aliases": [
+        "Kuroko no Basket"
+      ]
+    },
+    "Black Clover": "Black Clover",
+    "JoJo's Bizarre Adventure": "JoJo's Bizarre Adventure",
+    "Parasyte": {
+      "name": "Parasyte",
+      "aliases": [
+        "Parasyte: The Maxim"
+      ]
+    },
+    "Soul Eater": "Soul Eater",
+    "Seven Deadly Sins": {
+      "name": "The Seven Deadly Sins",
+      "aliases": [
+        "The 7 Deadly Sins"
+      ]
+    },
+    "Oshi no Ko": "Oshi no Ko",
+    "Frieren": {
+      "name": "Frieren: Beyond Journey's End",
+      "aliases": [
+        "Frieren"
+      ]
+    },
+    "Dandadan": "Dandadan",
+    "Solo Leveling": "Solo Leveling",
+    "Kaguya-sama: Love Is War": "Kaguya-sama: Love Is War",
+    "Assassination Classroom": "Assassination Classroom",
+    "Noragami": "Noragami",
+    "Black Butler": "Black Butler",
+    "Gintama": "Gintama",
+    "Great Teacher Onizuka": {
+      "name": "Great Teacher Onizuka",
+      "aliases": [
+        "GTO"
+      ]
+    },
+    "Naruto Shippuden": "Naruto Shippuden",
+    "Boruto": "Boruto",
+    "Dragon Ball GT": "Dragon Ball GT",
+    "Dragon Ball Super": "Dragon Ball Super",
+    "Dragon Ball Daima": "Dragon Ball Daima",
+    "Samurai Jack": "Samurai Jack",
+    "Mucha Lucha": "¡Mucha Lucha!",
+    "Foster, la casa de los amigos imaginarios": {
+      "name": "Foster's Home for Imaginary Friends",
+      "aliases": [
+        "Foster's Home"
+      ]
+    },
+    "KND: Los chicos del barrio": {
+      "name": "Codename: Kids Next Door",
+      "aliases": [
+        "Kids Next Door",
+        "KND"
+      ]
+    },
+    "Las sombrías aventuras de Billy y Mandy": {
+      "name": "The Grim Adventures of Billy & Mandy",
+      "aliases": [
+        "Billy & Mandy",
+        "Grim & Evil"
+      ]
+    },
+    "Megas XLR": "Megas XLR",
+    "Campamento Lazlo": "Camp Lazlo",
+    "Mi compañero de clase es un mono": "My Gym Partner's a Monkey",
+    "Clarence": "Clarence",
+    "Somos osos": "We Bare Bears",
+    "Over the Garden Wall": "Over the Garden Wall",
+    "Infinity Train": "Infinity Train",
+    "Star Wars: The Clone Wars": {
+      "name": "Star Wars: The Clone Wars",
+      "aliases": [
+        "The Clone Wars",
+        "Clone Wars"
+      ]
+    },
+    "Star Wars Rebels": {
+      "name": "Star Wars Rebels",
+      "aliases": [
+        "Rebels"
+      ]
+    },
+    "Liga de la Justicia": {
+      "name": "Justice League",
+      "aliases": [
+        "Justice League Unlimited"
+      ]
+    },
+    "Batman del futuro": "Batman Beyond",
+    "X-Men": {
+      "name": "X-Men: The Animated Series",
+      "aliases": [
+        "X-Men"
+      ]
+    },
+    "X-Men '97": "X-Men '97",
+    "Spider-Man: La serie animada": {
+      "name": "Spider-Man: The Animated Series",
+      "aliases": [
+        "Spider-Man"
+      ]
+    },
+    "Gárgolas": "Gargoyles",
+    "Pato Darkwing": "Darkwing Duck",
+    "TaleSpin": "TaleSpin",
+    "La tropa Goofy": "Goof Troop",
+    "Los osos Gummi": {
+      "name": "Adventures of the Gummi Bears",
+      "aliases": [
+        "Gummi Bears"
+      ]
+    },
+    "Pepper Ann": "Pepper Ann",
+    "La banda del patio": "Recess",
+    "Kuzco: Un emperador en el cole": "The Emperor's New School",
+    "Brandy y Mr. Whiskers": "Brandy & Mr. Whiskers",
+    "Los Proud": "The Proud Family",
+    "Casa Búho": "The Owl House",
+    "Anfibilandia": "Amphibia",
+    "Los Green en la gran ciudad": "Big City Greens",
+    "Ren y Stimpy": {
+      "name": "The Ren & Stimpy Show",
+      "aliases": [
+        "Ren & Stimpy"
+      ]
+    },
+    "Rocko": "Rocko's Modern Life",
+    "Aaahh!!! Monstruos": {
+      "name": "Aaahh!!! Real Monsters",
+      "aliases": [
+        "Real Monsters"
+      ]
+    },
+    "Los castores cascarrabias": "The Angry Beavers",
+    "CatDog": "CatDog",
+    "KaBlam!": "KaBlam!",
+    "Invasor Zim": "Invader Zim",
+    "El Tigre: Las aventuras de Manny Rivera": {
+      "name": "El Tigre: The Adventures of Manny Rivera",
+      "aliases": [
+        "El Tigre"
+      ]
+    },
+    "La leyenda de Korra": {
+      "name": "The Legend of Korra",
+      "aliases": [
+        "Legend of Korra",
+        "Korra"
+      ]
+    },
+    "Una casa de locos": "The Loud House",
+    "Zoey 101": "Zoey 101",
+    "Kenan & Kel": "Kenan & Kel",
+    "Ned's Declassified": {
+      "name": "Ned's Declassified School Survival Guide",
+      "aliases": [
+        "Ned's Declassified"
+      ]
+    },
+    "Big Time Rush": "Big Time Rush",
+    "Sam & Cat": "Sam & Cat",
+    "Henry Danger": "Henry Danger",
+    "Los Thunderman": "The Thundermans",
+    "Buena suerte, Charlie": "Good Luck Charlie",
+    "Shake It Up": "Shake It Up",
+    "Jessie": "Jessie",
+    "Raven": "That's So Raven",
+    "Phil del futuro": "Phil of the Future",
+    "Liv y Maddie": "Liv and Maddie",
+    "High School Musical: El musical: La serie": {
+      "name": "High School Musical: The Musical: The Series",
+      "aliases": [
+        "HSMTMTS"
+      ]
+    },
+    "Los Backyardigans": "The Backyardigans",
+    "Las pistas de Blue": {
+      "name": "Blue's Clues",
+      "aliases": [
+        "Blue's Clues & You"
+      ]
+    },
+    "Bear en la gran casa azul": "Bear in the Big Blue House",
+    "Little Einsteins": "Little Einsteins",
+    "Doctora Juguetes": "Doc McStuffins",
+    "La princesa Sofía": "Sofia the First",
+    "Jake y los piratas de Nunca Jamás": "Jake and the Never Land Pirates",
+    "Handy Manny": "Handy Manny",
+    "Super Why": "Super Why!",
+    "Lazy Town": "LazyTown",
+    "Hi-5": "Hi-5",
+    "Los Hoobs": "The Hoobs",
+    "Pingu": "Pingu",
+    "Postman Pat": "Postman Pat",
+    "Noddy": "Noddy",
+    "Babar": "Babar",
+    "Paddington": "Paddington",
+    "Franklin": {
+      "name": "Franklin",
+      "aliases": [
+        "Franklin the Turtle"
+      ]
+    },
+    "Arthur": "Arthur",
+    "Madeline": "Madeline",
+    "Little Bear": "Little Bear",
+    "Charlie y Lola": "Charlie and Lola",
+    "La oveja Shaun": "Shaun the Sheep",
+    "Masha y el oso": "Masha and the Bear",
+    "PJ Masks": "PJ Masks",
+    "Blaze y los Monster Machines": "Blaze and the Monster Machines",
+    "Super Wings": "Super Wings",
+    "Robocar Poli": "Robocar Poli",
+    "Ben y Holly": {
+      "name": "Ben & Holly's Little Kingdom",
+      "aliases": [
+        "Ben & Holly"
+      ]
+    },
+    "31 minutos": {
+      "name": "31 minutos",
+      "aliases": [
+        "31 Minutes"
+      ]
+    },
+    "Zamba": "Zamba",
+    "Mafalda": "Mafalda",
+    "Condorito": "Condorito",
+    "El Chapo": "El Chapo",
+    "Griselda": "Griselda",
+    "Narcos: México": "Narcos: México",
+    "El Zorro: La espada y la rosa": "Zorro: The Sword and the Rose",
+    "Pantanal": "Pantanal",
+    "The Kominsky Method": "The Kominsky Method",
+    "Police Squad!": "Police Squad!",
+    "Doogie Howser": {
+      "name": "Doogie Howser, M.D.",
+      "aliases": [
+        "Doogie Howser"
+      ]
+    },
+    "Capitán Planeta": {
+      "name": "Captain Planet and the Planeteers",
+      "aliases": [
+        "Captain Planet"
+      ]
+    },
+    "Freaks and Geeks": "Freaks and Geeks",
+    "Clifford": {
+      "name": "Clifford the Big Red Dog",
+      "aliases": [
+        "Clifford"
+      ]
+    },
+    "ReBoot": "ReBoot",
+    "The OA": "The OA",
+    "Lo que hacemos en las sombras": "What We Do in the Shadows",
+    "The Good Fight": "The Good Fight",
+    "La extraña pareja": "The Odd Couple",
+    "Policías de Nueva York": "NYPD Blue",
+    "Los Jefferson": "The Jeffersons",
+    "El ferrocarril subterráneo": "The Underground Railroad",
+    "The Honeymooners": "The Honeymooners",
+    "Los hombres de Harrelson": "S.W.A.T.",
+    "La niñera": "The Nanny",
+    "Los Goldberg": "The Goldbergs",
+    "Ley y orden: Unidad de víctimas especiales": {
+      "name": "Law & Order: Special Victims Unit",
+      "aliases": [
+        "Law & Order: SVU",
+        "SVU"
+      ]
+    },
+    "Chicago Fire": "Chicago Fire",
+    "Chicago Med": "Chicago Med",
+    "Chicago P.D.": "Chicago P.D.",
+    "Station 19": "Station 19",
+    "9-1-1": {
+      "name": "9-1-1",
+      "aliases": [
+        "911",
+        "Nine-One-One"
+      ]
+    },
+    "FBI": "FBI",
+    "Poker Face": "Poker Face",
+    "Lioness": "Lioness",
+    "Landman": "Landman",
+    "Tulsa King": "Tulsa King",
+    "Reacher": "Reacher",
+    "Jack Ryan": {
+      "name": "Tom Clancy's Jack Ryan",
+      "aliases": [
+        "Jack Ryan"
+      ]
+    },
+    "Slow Horses": "Slow Horses",
+    "The Diplomat": "The Diplomat",
+    "The Night Agent": "The Night Agent",
+    "El abogado del Lincoln": "The Lincoln Lawyer",
+    "Ginny y Georgia": "Ginny & Georgia",
+    "Virgin River": "Virgin River",
+    "Sweet Magnolias": "Sweet Magnolias",
+    "Heated Rivalry": "Heated Rivalry",
+    "Paradise": "Paradise",
+    "Monstruos: La historia de Lyle y Erik Menéndez": {
+      "name": "Monsters: The Lyle and Erik Menendez Story",
+      "aliases": [
+        "Monster: The Jeffrey Dahmer Story",
+        "Dahmer",
+        "Monster: The Ed Gein Story"
+      ]
+    },
+    "Ripley": "Ripley",
+    "El caballero de los Siete Reinos": {
+      "name": "A Knight of the Seven Kingdoms",
+      "aliases": [
+        "A Knight of the 7 Kingdoms"
+      ]
+    },
+    "It: Bienvenidos a Derry": {
+      "name": "It: Welcome to Derry",
+      "aliases": [
+        "Welcome to Derry"
+      ]
+    },
+    "Alien: Planeta Tierra": "Alien: Earth",
+    "Pluribus": "Pluribus",
+    "The Studio": "The Studio",
+    "Hacks": "Hacks",
+    "Nadie quiere esto": "Nobody Wants This",
+    "Un hombre infiltrado": "A Man on the Inside",
+    "Beef": "Beef",
+    "La oficina de infiltrados": {
+      "name": "The Bureau",
+      "aliases": [
+        "Le Bureau des Légendes"
+      ]
+    },
+    "Olympo": "Olympo",
+    "El caso Asunta": "The Asunta Case",
+    "El cuerpo en llamas": "Burning Body",
+    "Bandidos": "Bandidos",
+    "La novia gitana": "The Gypsy Bride",
+    "La red púrpura": "The Purple Network",
+    "Reina Roja": "Red Queen",
+    "Cristóbal Balenciaga": "Cristóbal Balenciaga",
+    "Querer": "Querer",
+    "Celeste": "Celeste",
+    "Los años nuevos": "The New Years",
+    "Superestar": "Superstar",
+    "Poquita fe": "Poquita fe",
+    "Vota Juan": "Vota Juan",
+    "Venga Juan": "Venga Juan",
+    "Vamos Juan": "Vamos Juan",
+    "Camilo Superstar": "Camilo Superstar",
+    "Dos vidas": "Dos vidas",
+    "La Moderna": "La Moderna",
+    "Sueños de libertad": {
+      "name": "Sueños de libertad",
+      "aliases": [
+        "Dreams of Freedom"
+      ]
+    },
+    "Valle Salvaje": {
+      "name": "Valle Salvaje",
+      "aliases": [
+        "Wild Valley"
+      ]
+    },
+    "La favorita 1922": "La favorita 1922",
+    "Seis hermanas": {
+      "name": "Seis hermanas",
+      "aliases": [
+        "Six Sisters"
+      ]
+    },
+    "Mercado central": "Mercado central",
+    "Arrayán": "Arrayán",
+    "Yo soy Bea": "Yo soy Bea",
+    "Cuenta atrás": "Cuenta atrás",
+    "Maitena: Estados alterados": "Maitena: Estados alterados",
+    "A las once en casa": "A las once en casa",
+    "Ellas son así": "Ellas son así",
+    "Más que amigos": "Más que amigos",
+    "Menudo es mi padre": "Menudo es mi padre",
+    "Querido maestro": "Querido maestro",
+    "Todos los hombres sois iguales": "Todos los hombres sois iguales",
+    "Hostal Royal Manzanares": "Hostal Royal Manzanares",
+    "La casa de los líos": "La casa de los líos",
+    "Pepa y Pepe": "Pepa y Pepe",
+    "¡Ay, Señor, Señor!": "¡Ay, Señor, Señor!",
+    "Los ladrones van a la oficina": "Los ladrones van a la oficina",
+    "Makinavaja": "Makinavaja",
+    "Canguros": "Canguros",
+    "Colegio Mayor": "Colegio Mayor",
+    "El súper": "El súper",
+    "Calle nueva": "Calle nueva",
+    "Raquel busca su sitio": "Raquel busca su sitio",
+    "El grupo": "El grupo",
+    "Un chupete para ella": "Un chupete para ella",
+    "Mis adorables vecinos": "Mis adorables vecinos",
+    "Géminis": "Géminis",
+    "Ada Madrina": "Ada Madrina",
+    "Amistades peligrosas": "Amistades peligrosas",
+    "El Pantano": "El Pantano",
+    "La Señora": "La Señora",
+    "La República": "La República",
+    "14 de abril. La República": "14 de abril. La República",
+    "Sin identidad": "Sin identidad",
+    "Víctor Ros": "Víctor Ros",
+    "B&b, de boca en boca": "B&b, de boca en boca",
+    "Vive cantando": "Vive cantando",
+    "Con el culo al aire": "Con el culo al aire",
+    "Gym Tony": "Gym Tony",
+    "La pecera de Eva": "La pecera de Eva",
+    "90-60-90": "90-60-90",
+    "Tierra firme": "Tierra firme",
+    "Sé quién eres": "Sé quién eres",
+    "Pulsaciones": "Pulsaciones",
+    "La zona": "La zona",
+    "La peste": {
+      "name": "La peste",
+      "aliases": [
+        "The Plague"
+      ]
+    },
+    "El embarcadero": "The Pier",
+    "Instinto": "Instinto",
+    "Vergüenza": "Vergüenza",
+    "Arde Madrid": "Arde Madrid",
+    "El fin de la comedia": "El fin de la comedia",
+    "Malaka": "Malaka",
+    "Néboa": "Néboa",
+    "Días de Navidad": "Días de Navidad",
+    "Caronte": "Caronte",
+    "Perdida": "Perdida",
+    "Madres": "Madres",
+    "Desaparecidos": "Desaparecidos",
+    "Alba": "Alba",
+    "Heridas": "Heridas",
+    "Ana Tramel": "Ana Tramel",
+    "Parot": "Parot",
+    "La cocinera de Castamar": "The Cook of Castamar",
+    "Inés del alma mía": {
+      "name": "Inés of My Soul",
+      "aliases": [
+        "Inés del alma mía"
+      ]
+    },
+    "Besos al aire": "Besos al aire",
+    "Dime quién soy": "Dime quién soy",
+    "El Cid": "El Cid",
+    "Los herederos de la tierra": "Heirs to the Land",
+    "La catedral del mar": "Cathedral of the Sea",
+    "Feria": {
+      "name": "Feria: The Darkest Light",
+      "aliases": [
+        "Feria"
+      ]
+    },
+    "Sky Rojo": "Sky Rojo",
+    "White Lines": "White Lines",
+    "Jaguar": "Jaguar",
+    "Memento mori": "Memento mori",
+    "Honor": "Honor",
+    "Eva y Nicole": "Eva y Nicole",
+    "Beguinas": "Beguinas",
+    "El gran salto": "El gran salto",
+    "Citas": "Citas",
+    "Pelotas": "Pelotas",
+    "Impares": "Impares",
+    "Gominolas": "Gominolas",
+    "Maneras de vivir": "Maneras de vivir",
+    "Intimidad": "Intimacy",
+    "Santa Clarita Diet": "Santa Clarita Diet",
+    "Lie to Me": "Lie to Me",
+    "Private Practice": "Private Practice",
+    "The Resident": "The Resident",
+    "Code Black": "Code Black",
+    "Chicago Hope": "Chicago Hope",
+    "La doctora Quinn": {
+      "name": "Dr. Quinn, Medicine Woman",
+      "aliases": [
+        "Dr. Quinn"
+      ]
+    },
+    "Pacific Blue": "Pacific Blue",
+    "Un chapuzas en casa": "Home Improvement",
+    "Cosas de marcianos": {
+      "name": "3rd Rock from the Sun",
+      "aliases": [
+        "Third Rock from the Sun"
+      ]
+    },
+    "Dharma y Greg": "Dharma & Greg",
+    "Joey": "Joey",
+    "Tarzán": "Tarzan",
+    "Paso a paso": "Step by Step",
+    "Juzgado de guardia": "Night Court",
+    "Murphy Brown": "Murphy Brown",
+    "Kyle XY": "Kyle XY",
+    "Roswell": "Roswell",
+    "Joan de Arcadia": "Joan de Arcadia",
+    "La vida secreta de una adolescente": "The Secret Life of the American Teenager",
+    "Greek": "Greek",
+    "Life": "Life",
+    "Terriers": "Terriers",
+    "Rookie Blue": "Rookie Blue",
+    "The Rookie": "The Rookie",
+    "Forever": "Forever",
+    "Limitless": "Limitless",
+    "Legacies": "Legacies",
+    "The Originals": "The Originals",
+    "Shadowhunters": "Shadowhunters",
+    "Beauty and the Beast": "Beauty and the Beast",
+    "The Royals": "The Royals",
+    "Hart of Dixie": "Hart of Dixie",
+    "Chuck": "Chuck",
+    "Leverage": "Leverage",
+    "La Brea": "La Brea",
+    "Emergence": "Emergence",
+    "From": "From",
+    "Servant": "Servant",
+    "See": "See",
+    "The Morning Show": "The Morning Show",
+    "Shrinking": "Shrinking",
+    "Defending Jacob": "Defending Jacob",
+    "Mare of Easttown": "Mare of Easttown",
+    "Sharp Objects": "Sharp Objects",
+    "The Undoing": "The Undoing",
+    "The Night Of": "The Night Of",
+    "The Outsider": "The Outsider",
+    "Lovecraft Country": "Lovecraft Country",
+    "El simpatizante": "The Sympathizer",
+    "Gen V": "Gen V",
+    "The Gilded Age": "The Gilded Age",
+    "Bad Sisters": "Bad Sisters",
+    "Normal People": "Normal People",
+    "Inventing Anna": "Inventing Anna",
+    "Halston": "Halston",
+    "Hollywood": "Hollywood",
+    "Ratched": "Ratched",
+    "Pose": "Pose",
+    "Feud": "Feud",
+    "The Politician": "The Politician",
+    "Atypical": "Atypical",
+    "Glitch": "Glitch",
+    "Locke & Key": "Locke & Key",
+    "Los irregulares": "The Irregulars",
+    "Warrior Nun": "Warrior Nun",
+    "Cursed": "Cursed",
+    "Fate: The Winx Saga": "Fate: The Winx Saga",
+    "Cabinet of Curiosities": {
+      "name": "Guillermo del Toro's Cabinet of Curiosities",
+      "aliases": [
+        "Cabinet of Curiosities"
+      ]
+    },
+    "Midnight Mass": "Midnight Mass",
+    "La caída de la casa Usher": {
+      "name": "The Fall of the House of Usher",
+      "aliases": [
+        "House of Usher"
+      ]
+    },
+    "La maldición de Bly Manor": {
+      "name": "The Haunting of Bly Manor",
+      "aliases": [
+        "Bly Manor"
+      ]
+    },
+    "Unorthodox": "Unorthodox",
+    "Así nos ven": "When They See Us",
+    "Bodies": "Bodies",
+    "Alguien tiene que morir": "Someone Has to Die",
+    "Estamos muertos": "All of Us Are Dead",
+    "Alice in Borderland": "Alice in Borderland",
+    "Kingdom": "Kingdom",
+    "Sweet Home": "Sweet Home",
+    "Aterrizaje de emergencia en tu corazón": {
+      "name": "Crash Landing on You",
+      "aliases": [
+        "CLOY"
+      ]
+    },
+    "Vincenzo": "Vincenzo",
+    "Goblin": {
+      "name": "Goblin",
+      "aliases": [
+        "Guardian: The Lonely and Great God"
+      ]
+    },
+    "La gloria": "The Glory",
+    "Propuesta laboral": {
+      "name": "Business Proposal",
+      "aliases": [
+        "A Business Proposal"
+      ]
+    },
+    "Itaewon Class": "Itaewon Class",
+    "True Beauty": "True Beauty",
+    "Boys Over Flowers": "Boys Over Flowers",
+    "Extraordinary Attorney Woo": "Extraordinary Attorney Woo",
+    "Descendants of the Sun": "Descendants of the Sun",
+    "El hombre en el castillo": "The Man in the High Castle",
+    "Bosch": "Bosch",
+    "Upload": "Upload",
+    "Hunters": "Hunters",
+    "Good Girls": "Good Girls",
+    "Dead to Me": "Dead to Me",
+    "Grace and Frankie": "Grace and Frankie",
+    "Sabrina: Las escalofriantes aventuras de Sabrina": {
+      "name": "Chilling Adventures of Sabrina",
+      "aliases": [
+        "CAOS"
+      ]
+    },
+    "La directora": "The Chair",
+    "Bloodline": "Bloodline",
+    "Sneaky Pete": "Sneaky Pete",
+    "Patrick Melrose": "Patrick Melrose",
+    "Marcella": "Marcella",
+    "Collateral": "Collateral",
+    "Fingersmith": "Fingersmith",
+    "Dirk Gently": {
+      "name": "Dirk Gently's Holistic Detective Agency",
+      "aliases": [
+        "Dirk Gently"
+      ]
+    },
+    "Snowpiercer": "Snowpiercer",
+    "Siren": "Siren",
+    "Another Life": "Another Life",
+    "The 4400": "The 4400",
+    "Dead Like Me": "Dead Like Me",
+    "Tru Calling": "Tru Calling",
+    "Dark Angel": "Dark Angel",
+    "Sliders": "Sliders",
+    "Quantum Leap": "Quantum Leap",
+    "Stargate Atlantis": "Stargate Atlantis",
+    "Star Trek: Strange New Worlds": "Star Trek: Strange New Worlds",
+    "Seaquest": {
+      "name": "seaQuest DSV",
+      "aliases": [
+        "SeaQuest"
+      ]
+    },
+    "Caprica": "Caprica",
+    "Los siete magníficos": {
+      "name": "The Magnificent Seven",
+      "aliases": [
+        "The Magnificent 7"
+      ]
+    },
+    "Hatfields & McCoys": "Hatfields & McCoys",
+    "Hell on Wheels": "Hell on Wheels",
+    "Godless": "Godless",
+    "Longmire": "Longmire",
+    "Hijos de Dune": {
+      "name": "Frank Herbert's Children of Dune",
+      "aliases": [
+        "Children of Dune"
+      ]
+    },
+    "Amor real": {
+      "name": "Amor real",
+      "aliases": [
+        "Real Love"
+      ]
+    },
+    "Amigas y rivales": "Amigas y rivales",
+    "Clase 406": "Clase 406",
+    "Cómplices al rescate": "Cómplices al rescate",
+    "Carita de ángel": "Carita de ángel",
+    "Alegrijes y Rebujos": "Alegrijes y Rebujos",
+    "Amor bravío": "Amor bravío",
+    "La que no podía amar": "La que no podía amar",
+    "Lo que la vida me robó": "Lo que la vida me robó",
+    "Soy tu dueña": "Soy tu dueña",
+    "Triunfo del amor": "Triunfo del amor",
+    "Mañana es para siempre": "Mañana es para siempre",
+    "Cuidado con el ángel": "Cuidado con el ángel",
+    "Querida enemiga": "Querida enemiga",
+    "Mi pecado": "Mi pecado",
+    "Llena de amor": "Llena de amor",
+    "La fuerza del destino": "La fuerza del destino",
+    "Por ella soy Eva": "Por ella soy Eva",
+    "Porque el amor manda": "Porque el amor manda",
+    "Mi marido tiene familia": "Mi marido tiene familia",
+    "El privilegio de amar": "El privilegio de amar",
+    "Esmeralda": "Esmeralda",
+    "La intrusa": "La intrusa",
+    "Luz Clarita": "Luz Clarita",
+    "Gotita de amor": "Gotita de amor",
+    "El premio mayor": "El premio mayor",
+    "Quinceañera": "Quinceañera",
+    "Simplemente María": "Simplemente María",
+    "Rosalinda": "Rosalinda",
+    "Yo compro esa mujer": "Yo compro esa mujer",
+    "La mentira": "La mentira",
+    "Abrázame muy fuerte": "Abrázame muy fuerte",
+    "Las tontas no van al cielo": "Las tontas no van al cielo",
+    "Cuando seas mía": "Cuando seas mía",
+    "Mirada de mujer": "Mirada de mujer",
+    "Lola, érase una vez": "Lola, érase una vez",
+    "Los exitosos Pérez": "Los exitosos Pérez",
+    "Atrévete a soñar": "Atrévete a soñar",
+    "Miss XV": "Miss XV",
+    "Como dice el dicho": "Como dice el dicho",
+    "Renta congelada": "Renta congelada",
+    "La hora pico": "La hora pico",
+    "Dr. Cándido Pérez": "Dr. Cándido Pérez",
+    "¡Ah, qué Kiko!": "¡Ah, qué Kiko!",
+    "Los caquitos": "Los caquitos",
+    "Chespirito": "Chespirito",
+    "El doctor Chapatín": "El doctor Chapatín",
+    "La escuelita": "La escuelita",
+    "Ingobernable": {
+      "name": "Ingobernable",
+      "aliases": [
+        "The Ungovernable"
+      ]
+    },
+    "El dragón": {
+      "name": "El Dragón: Return of a Warrior",
+      "aliases": [
+        "El Dragón"
+      ]
+    },
+    "La piloto": "La piloto",
+    "Señora Acero": "Señora Acero",
+    "El Comandante": {
+      "name": "El Comandante",
+      "aliases": [
+        "Hugo Chávez, El Comandante"
+      ]
+    },
+    "La viuda negra": {
+      "name": "La viuda negra",
+      "aliases": [
+        "The Black Widow"
+      ]
+    },
+    "Sin senos sí hay paraíso": {
+      "name": "Sin senos sí hay paraíso",
+      "aliases": [
+        "There Is a Paradise Without Breasts"
+      ]
+    },
+    "Las muñecas de la mafia": "Las muñecas de la mafia",
+    "El capo": "El capo",
+    "Tres Caínes": "Tres Caínes",
+    "El general Naranjo": "El general Naranjo",
+    "Hasta que la plata nos separe": "Hasta que la plata nos separe",
+    "La hija del mariachi": "La hija del mariachi",
+    "Francisco el matemático": "Francisco el matemático",
+    "Padres e hijos": "Padres e hijos",
+    "Dejémonos de vainas": "Dejémonos de vainas",
+    "Don Chinche": "Don Chinche",
+    "Las Aguas Mansas": "Las Aguas Mansas",
+    "La potra Zaina": "La potra Zaina",
+    "En los tacones de Eva": "En los tacones de Eva",
+    "El último matrimonio feliz": "El último matrimonio feliz",
+    "La ley del corazón": "La ley del corazón",
+    "Las hermanitas Calle": "Las hermanitas Calle",
+    "Diomedes, el cacique de la Junta": "Diomedes, el cacique de la Junta",
+    "Celia, la serie": "Celia, la serie",
+    "Pálpito": "The Marked Heart",
+    "Distrito salvaje": "Wild District",
+    "Frontera verde": "Green Frontier",
+    "Bolívar": "Bolívar",
+    "La niña": "La niña",
+    "Siempre bruja": "Always a Witch",
+    "Chichipatos": "Chichipatos",
+    "Perfil falso": "Fake Profile",
+    "El robo del siglo": "The Great Heist",
+    "Eva Lasting": "Eva Lasting",
+    "La María": "La María",
+    "Nuevo rico, nuevo pobre": "Nuevo rico, nuevo pobre",
+    "A corazón abierto": {
+      "name": "A corazón abierto",
+      "aliases": [
+        "Open Heart"
+      ]
+    },
+    "El inútil": "El inútil",
+    "La mujer en el espejo": "La mujer en el espejo",
+    "Los herederos Del Monte": "Los herederos Del Monte",
+    "El cuerpo del deseo": "El cuerpo del deseo",
+    "Doña Bárbara": "Doña Bárbara",
+    "Doña Flor y sus dos maridos": {
+      "name": "Doña Flor y sus dos maridos",
+      "aliases": [
+        "Dona Flor and Her Two Husbands"
+      ]
+    },
+    "La patrona": "La patrona",
+    "Dama y obrero": "Dama y obrero",
+    "Santa Diabla": "Santa Diabla",
+    "Más sabe el diablo": "Más sabe el diablo",
+    "Pecados capitales": "Pecados capitales",
+    "Por estas calles": "Por estas calles",
+    "La dama de rosa": "La dama de rosa",
+    "Leonela": "Leonela",
+    "Abigail": "Abigail",
+    "Juana la virgen": {
+      "name": "Juana la Virgen",
+      "aliases": [
+        "Juana the Virgin"
+      ]
+    },
+    "Mi gorda bella": "Mi gorda bella",
+    "Ciudad bendita": "Ciudad bendita",
+    "Cosita rica": "Cosita rica",
+    "La mujer de Judas": "La mujer de Judas",
+    "A todo corazón": "A todo corazón",
+    "Guayoyo Express": "Guayoyo Express",
+    "Muñeca brava": {
+      "name": "Muñeca Brava",
+      "aliases": [
+        "Wild Angel"
+      ]
+    },
+    "Los Pells": "Los Pells",
+    "Son amores": "Son amores",
+    "Verano del 98": "Verano del 98",
+    "Cebollitas": "Cebollitas",
+    "Gasoleros": "Gasoleros",
+    "Campeones de la vida": "Campeones de la vida",
+    "Pol-ka presenta": "Pol-ka presenta",
+    "Graduados": "Graduados",
+    "Educando a Nina": "Educando a Nina",
+    "Esperanza mía": "Esperanza mía",
+    "Dulce amor": "Dulce amor",
+    "Sos mi hombre": "Sos mi hombre",
+    "Sos mi vida": "Sos mi vida",
+    "Tumberos": "Tumberos",
+    "Hermanos y detectives": "Hermanos y detectives",
+    "Todos contra Juan": "Todos contra Juan",
+    "Un gallo para Esculapio": "Un gallo para Esculapio",
+    "El jardín de bronce": "The Bronze Garden",
+    "Brigada Cola": "Brigada Cola",
+    "Mi cuñado": "Mi cuñado",
+    "Amigovios": "Amigovios",
+    "Montaña rusa": "Montaña rusa",
+    "¡Grande, pá!": "¡Grande, pá!",
+    "Tiempo final": "Tiempo final",
+    "Aliados": "Aliados",
+    "El hombre de tu vida": "El hombre de tu vida",
+    "Contra las cuerdas": "Contra las cuerdas",
+    "La Leona": "La Leona",
+    "Las Estrellas": "Las Estrellas",
+    "100 días para enamorarse": {
+      "name": "100 días para enamorarse",
+      "aliases": [
+        "100 Days to Fall in Love"
+      ]
+    },
+    "ATAV": {
+      "name": "Argentina, tierra de amor y venganza",
+      "aliases": [
+        "ATAV",
+        "Argentina, Land of Love and Vengeance"
+      ]
+    },
+    "El fin del amor": "The End of Love",
+    "Maradona: Sueño bendito": "Maradona: Blessed Dream",
+    "Envidiosa": "Envious",
+    "Margarita": "Margarita",
+    "Bia": "Bia",
+    "División Palermo": "División Palermo",
+    "Iosi, el espía arrepentido": {
+      "name": "Yosi, the Regretful Spy",
+      "aliases": [
+        "Iosi, the Regretful Spy"
+      ]
+    },
+    "Santa Evita": "Santa Evita",
+    "Coppola, el representante": {
+      "name": "Coppola, the Agent",
+      "aliases": [
+        "Coppola, el representante"
+      ]
+    },
+    "Nafta Súper": "Nafta Súper",
+    "El amor después del amor": {
+      "name": "Fito Páez: Love After Music",
+      "aliases": [
+        "Love After Music"
+      ]
+    },
+    "El Reino": "El Reino",
+    "Papá corazón": "Papá corazón",
+    "Rolando Rivas, taxista": "Rolando Rivas, taxista",
+    "La extraña dama": "La extraña dama",
+    "Padre Coraje": "Padre Coraje",
+    "Hombres de honor": "Hombres de honor",
+    "099 Central": "099 Central",
+    "Lalola": "Lalola",
+    "Botineras": "Botineras",
+    "Los buscas de siempre": "Los buscas de siempre",
+    "Rincón de luz": "Rincón de luz",
+    "Los Venegas": "Los Venegas",
+    "Pituca sin lucas": "Pituca sin lucas",
+    "Soltera otra vez": "Soltera otra vez",
+    "Prófugos": "Prófugos",
+    "El reemplazante": "El reemplazante",
+    "Perdona nuestros pecados": "Perdona nuestros pecados",
+    "Adrenalina": "Adrenalina",
+    "Amores de mercado": "Amores de mercado",
+    "Papi Ricky": "Papi Ricky",
+    "Pampa Ilusión": "Pampa Ilusión",
+    "La fiera": "La fiera",
+    "Aquelarre": "Aquelarre",
+    "Los Pincheira": "Los Pincheira",
+    "Pataclaun": "Pataclaun",
+    "Mil oficios": "Mil oficios",
+    "Así es la vida": "Así es la vida",
+    "Natacha": "Natacha",
+    "Luz María": "Luz María",
+    "La gran sangre": "La gran sangre",
+    "Misterio": "Misterio",
+    "Los Barraza": "Los Barraza",
+    "Torbellino": "Torbellino",
+    "Carmín": "Carmín",
+    "Los de arriba y los de abajo": "Los de arriba y los de abajo",
+    "Eva del Edén": "Eva del Edén",
+    "Ven, baila, quinceañera": "Ven, baila, quinceañera",
+    "Solamente milagros": "Solamente milagros",
+    "Maricucha": "Maricucha",
+    "Yo no me llamo Natacha": "Yo no me llamo Natacha",
+    "Sonic X": "Sonic X",
+    "Sonic Boom": "Sonic Boom",
+    "Ninjago": "Ninjago",
+    "Trollhunters": "Trollhunters",
+    "Dragones: Los jinetes de Mema": {
+      "name": "DreamWorks Dragons",
+      "aliases": [
+        "Dragons: Riders of Berk",
+        "Dragons: Race to the Edge"
+      ]
+    },
+    "El príncipe dragón": "The Dragon Prince",
+    "Carmen Sandiego": {
+      "name": "Carmen Sandiego",
+      "aliases": [
+        "Where on Earth Is Carmen Sandiego?"
+      ]
+    },
+    "Monster High": "Monster High",
+    "Barbie: Dreamhouse Adventures": "Barbie: Dreamhouse Adventures",
+    "Bratz": "Bratz",
+    "Polly Pocket": "Polly Pocket",
+    "Totally Spies": "Totally Spies!",
+    "Martin Mystery": "Martin Mystery",
+    "Código Lyoko": "Code Lyoko",
+    "Wakfu": "Wakfu",
+    "Oggy y las cucarachas": "Oggy and the Cockroaches",
+    "El show de Garfield": {
+      "name": "Garfield and Friends",
+      "aliases": [
+        "The Garfield Show",
+        "Garfield"
+      ]
+    },
+    "Snoopy": {
+      "name": "The Charlie Brown and Snoopy Show",
+      "aliases": [
+        "The Snoopy Show",
+        "Snoopy",
+        "Peanuts"
+      ]
+    },
+    "Los Snorkels": {
+      "name": "Snorks",
+      "aliases": [
+        "The Snorks"
+      ]
+    },
+    "Alvin y las ardillas": "Alvin and the Chipmunks",
+    "Aladdín": "Aladdin",
+    "Timón y Pumba": "Timon & Pumbaa",
+    "Buzz Lightyear, Comando Estelar": "Buzz Lightyear of Star Command",
+    "La leyenda de Tarzán": "The Legend of Tarzan",
+    "House of Mouse": "House of Mouse",
+    "Marsupilami": "Marsupilami",
+    "Quack Pack": "Quack Pack",
+    "Elena de Avalor": "Elena of Avalor",
+    "Mickey Mouse y los superpilotos": {
+      "name": "Mickey and the Roadster Racers",
+      "aliases": [
+        "Mickey Mouse Roadster Racers",
+        "Mickey Mouse Mixed-Up Adventures"
+      ]
+    },
+    "Vampirina": "Vampirina",
+    "T.O.T.S.": "T.O.T.S.",
+    "Miles del futuro": "Miles from Tomorrowland",
+    "La Guardia del León": "The Lion Guard",
+    "Yo Gabba Gabba!": "Yo Gabba Gabba!",
+    "Ni Hao, Kai-lan": "Ni Hao, Kai-lan",
+    "Go, Diego, Go!": "Go, Diego, Go!",
+    "Wonder Pets": "Wonder Pets",
+    "Team Umizoomi": "Team Umizoomi",
+    "Bubble Guppies": "Bubble Guppies",
+    "Yo Kai Watch": "Yo-kai Watch",
+    "Pucca": "Pucca",
+    "Chowder": "Chowder",
+    "Las maravillosas desventuras de Flapjack": {
+      "name": "The Marvelous Misadventures of Flapjack",
+      "aliases": [
+        "Flapjack"
+      ]
+    },
+    "Johnny Test": "Johnny Test",
+    "Juniper Lee": {
+      "name": "The Life and Times of Juniper Lee",
+      "aliases": [
+        "Juniper Lee"
+      ]
+    },
+    "Atomic Betty": "Atomic Betty",
+    "Las aventuras de Tintín": {
+      "name": "The Adventures of Tintin",
+      "aliases": [
+        "Tintin"
+      ]
+    },
+    "Astro Boy": "Astro Boy",
+    "Meteoro": "Speed Racer",
+    "Robotech": "Robotech",
+    "Ulises 31": "Ulysses 31",
+    "Las misteriosas ciudades de oro": "The Mysterious Cities of Gold",
+    "Los Diminutos": "The Littles",
+    "Banner y Flappy": {
+      "name": "Bannertail: The Story of Gray Squirrel",
+      "aliases": [
+        "Bannertail"
+      ]
+    },
+    "Belle y Sebastián": "Belle and Sebastian",
+    "Remi": {
+      "name": "Nobody's Boy: Remi",
+      "aliases": [
+        "Remi"
+      ]
+    },
+    "Ana de las Tejas Verdes": {
+      "name": "Anne of Green Gables",
+      "aliases": [
+        "Anne with an E"
+      ]
+    },
+    "Mujercitas": "Little Women",
+    "Tom Sawyer": {
+      "name": "The Adventures of Tom Sawyer",
+      "aliases": [
+        "Tom Sawyer"
+      ]
+    },
+    "Los Trotamúsicos": {
+      "name": "Los Trotamúsicos",
+      "aliases": [
+        "The Town Musicians of Bremen"
+      ]
+    },
+    "Los Aurones": "Los Aurones",
+    "Érase una vez... el espacio": "Once Upon a Time... Space",
+    "Érase una vez... las Américas": "Once Upon a Time... The Americas",
+    "Érase una vez... los inventores": {
+      "name": "Once Upon a Time... The Discoverers",
+      "aliases": [
+        "Once Upon a Time... The Inventors"
+      ]
+    },
+    "Calimero": "Calimero",
+    "Barbapapá": "Barbapapa",
+    "Topo Gigio": "Topo Gigio",
+    "Denver, el último dinosaurio": "Denver, the Last Dinosaur",
+    "Los cazafantasmas": {
+      "name": "The Real Ghostbusters",
+      "aliases": [
+        "Ghostbusters"
+      ]
+    },
+    "M.A.S.K.": "M.A.S.K.",
+    "BraveStarr": "BraveStarr",
+    "Silverhawks": "Silverhawks",
+    "Jem y los hologramas": {
+      "name": "Jem and the Holograms",
+      "aliases": [
+        "Jem"
+      ]
+    },
+    "El Capitán N": {
+      "name": "Captain N: The Game Master",
+      "aliases": [
+        "Captain N"
+      ]
+    },
+    "Super Mario Bros. Super Show": {
+      "name": "The Super Mario Bros. Super Show!",
+      "aliases": [
+        "Super Mario Bros"
+      ]
+    },
+    "Street Sharks": "Street Sharks",
+    "Biker Mice": "Biker Mice from Mars",
+    "VR Troopers": "VR Troopers",
+    "Big Bad Beetleborgs": "Big Bad Beetleborgs",
+    "Escuela de sirenas": {
+      "name": "Escuela de sirenas",
+      "aliases": [
+        "Mermaid School"
+      ]
+    },
+    "H2O": {
+      "name": "H2O: Just Add Water",
+      "aliases": [
+        "H2O"
+      ]
+    },
+    "Mako Mermaids": "Mako Mermaids",
+    "Austin y Ally": "Austin & Ally",
+    "Jonas": "Jonas",
+    "A.N.T. Farm": "A.N.T. Farm",
+    "K.C. Undercover": "K.C. Undercover",
+    "Sonny entre estrellas": "Sonny with a Chance",
+    "Bunk'd": "Bunk'd",
+    "Par de reyes": "Pair of Kings",
+    "Andi Mack": "Andi Mack",
+    "Cory en la Casa Blanca": "Cory in the House",
+    "Even Stevens": "Even Stevens",
+    "El mundo de Riley": "Girl Meets World",
+    "Game Shakers": "Game Shakers",
+    "Grachi": "Grachi",
+    "Every Witch Way": "Every Witch Way",
+    "Unfabulous": "Unfabulous",
+    "Clarissa lo explica todo": "Clarissa Explains It All",
+    "Las aventuras de Pete y Pete": {
+      "name": "The Adventures of Pete & Pete",
+      "aliases": [
+        "Pete & Pete"
+      ]
+    },
+    "Fuller House": "Fuller House",
+    "100 cosas que hacer antes del instituto": {
+      "name": "100 Things to Do Before High School",
+      "aliases": [
+        "One Hundred Things to Do Before High School"
+      ]
+    },
+    "Kally's Mashup": "Kally's Mashup",
+    "Yo soy Franky": {
+      "name": "Yo soy Franky",
+      "aliases": [
+        "I Am Franky"
+      ]
+    },
+    "Noobees": "Noobees",
+    "Club 57": "Club 57",
+    "Intertwined": "Intertwined",
+    "Karkú": "Karkú",
+    "Hilda": "Hilda",
+    "La sirenita, la serie": "The Little Mermaid",
+    "Voltron": {
+      "name": "Voltron",
+      "aliases": [
+        "Voltron: Legendary Defender",
+        "Voltron: Defender of the Universe"
+      ]
+    },
+    "O11CE": {
+      "name": "O11CE",
+      "aliases": [
+        "Disney Eleven"
+      ]
+    },
+    "Buzz Lightyear de Comando Estelar": "Buzz Lightyear of Star Command (animated series)",
+    "Barbie Dreamtopia": "Barbie Dreamtopia",
+    "Cantinflas y sus amigos": {
+      "name": "Cantinflas Show",
+      "aliases": [
+        "Amigo and Friends"
+      ]
+    },
+    "Mushoku Tensei": "Mushoku Tensei",
+    "Made in Abyss": "Made in Abyss",
+    "Your Lie in April": "Your Lie in April",
+    "Violet Evergarden": "Violet Evergarden",
+    "Toradora": "Toradora",
+    "Clannad": "Clannad",
+    "Angel Beats!": "Angel Beats!",
+    "Another": "Another",
+    "Elfen Lied": "Elfen Lied",
+    "Death Parade": "Death Parade",
+    "Psycho-Pass": "Psycho-Pass",
+    "Fate/Zero": "Fate/Zero",
+    "Fate/stay night": "Fate/stay night",
+    "Erased": "Erased",
+    "The Promised Neverland": "The Promised Neverland",
+    "Fire Force": "Fire Force",
+    "Dorohedoro": "Dorohedoro",
+    "Beastars": "Beastars",
+    "Aggretsuko": "Aggretsuko",
+    "Banana Fish": "Banana Fish",
+    "Given": "Given",
+    "Horimiya": "Horimiya",
+    "Komi-san no puede comunicarse": "Komi Can't Communicate",
+    "Kimi ni Todoke": {
+      "name": "Kimi ni Todoke: From Me to You",
+      "aliases": [
+        "Kimi ni Todoke"
+      ]
+    },
+    "Lovely Complex": "Lovely Complex",
+    "Special A": "Special A",
+    "Maid-sama": "Maid Sama!",
+    "Ao Haru Ride": "Ao Haru Ride",
+    "Food Wars": {
+      "name": "Food Wars!: Shokugeki no Soma",
+      "aliases": [
+        "Food Wars"
+      ]
+    },
+    "Edens Zero": "Edens Zero",
+    "Kaiju No. 8": "Kaiju No. 8",
+    "Sakamoto Days": "Sakamoto Days",
+    "Wind Breaker": "Wind Breaker",
+    "Los diarios de la boticaria": "The Apothecary Diaries",
+    "Hell's Paradise": "Hell's Paradise",
+    "Bocchi the Rock": "Bocchi the Rock!",
+    "Tokyo Revengers": "Tokyo Revengers",
+    "Blue Exorcist": "Blue Exorcist",
+    "D.Gray-man": "D.Gray-man",
+    "Akame ga Kill": "Akame ga Kill",
+    "Log Horizon": "Log Horizon",
+    "No Game No Life": "No Game No Life",
+    "The Rising of the Shield Hero": "The Rising of the Shield Hero",
+    "Bungo Stray Dogs": "Bungo Stray Dogs",
+    "Yuri on Ice": "Yuri!!! on Ice",
+    "Free!": "Free!",
+    "Hajime no Ippo": {
+      "name": "Hajime no Ippo: The Fighting!",
+      "aliases": [
+        "Hajime no Ippo"
+      ]
+    },
+    "Captain Harlock": {
+      "name": "Space Pirate Captain Harlock",
+      "aliases": [
+        "Captain Harlock"
+      ]
+    },
+    "El puño de la Estrella del Norte": {
+      "name": "Fist of the North Star",
+      "aliases": [
+        "Hokuto no Ken"
+      ]
+    },
+    "Kimagure Orange Road": "Kimagure Orange Road",
+    "Maison Ikkoku": "Maison Ikkoku",
+    "Lum, la chica invasora": {
+      "name": "Urusei Yatsura",
+      "aliases": [
+        "Lum the Invader Girl"
+      ]
+    },
+    "Creamy Mami": {
+      "name": "Creamy Mami, the Magic Angel",
+      "aliases": [
+        "Creamy Mami"
+      ]
+    },
+    "Georgie": "Georgie",
+    "Kimba, el león blanco": {
+      "name": "Kimba the White Lion",
+      "aliases": [
+        "Kimba"
+      ]
+    },
+    "Mirmo Zibang": "Mirmo Zibang",
+    "Doremi": {
+      "name": "Ojamajo Doremi",
+      "aliases": [
+        "Magical DoReMi"
+      ]
+    },
+    "Tokyo Mew Mew": "Tokyo Mew Mew",
+    "Las guerreras mágicas": "Magic Knight Rayearth",
+    "Saber Marionette": {
+      "name": "Saber Marionette J",
+      "aliases": [
+        "Saber Marionette"
+      ]
+    },
+    "Slayers": "Slayers",
+    "Escaflowne": {
+      "name": "The Vision of Escaflowne",
+      "aliases": [
+        "Escaflowne"
+      ]
+    },
+    "Gundam": {
+      "name": "Mobile Suit Gundam",
+      "aliases": [
+        "Gundam"
+      ]
+    },
+    "Gundam Wing": {
+      "name": "Mobile Suit Gundam Wing",
+      "aliases": [
+        "Gundam Wing"
+      ]
+    },
+    "Macross": {
+      "name": "Super Dimension Fortress Macross",
+      "aliases": [
+        "Macross"
+      ]
+    },
+    "Serial Experiments Lain": "Serial Experiments Lain",
+    "Paranoia Agent": "Paranoia Agent",
+    "Cobra": "Cobra",
+    "Ghost in the Shell: Stand Alone Complex": "Ghost in the Shell: Stand Alone Complex",
+    "Zatch Bell": "Zatch Bell!",
+    "Saint Seiya: The Lost Canvas": "Saint Seiya: The Lost Canvas",
+    "Super Campeones Road to 2002": {
+      "name": "Captain Tsubasa: Road to 2002",
+      "aliases": [
+        "Road to 2002"
+      ]
+    },
+    "Kiteretsu": "Kiteretsu",
+    "Bobobo": {
+      "name": "Bobobo-bo Bo-bobo",
+      "aliases": [
+        "Bobobo"
+      ]
+    },
+    "Keroro": {
+      "name": "Sgt. Frog",
+      "aliases": [
+        "Keroro Gunso",
+        "Sergeant Frog"
+      ]
+    },
+    "Hetalia": "Hetalia",
+    "Black Lagoon": "Black Lagoon",
+    "Baki": "Baki",
+    "Grand Blue": "Grand Blue",
+    "The Eminence in Shadow": "The Eminence in Shadow",
+    "Classroom of the Elite": "Classroom of the Elite",
+    "Bola de Dragón Kai": {
+      "name": "Dragon Ball Z Kai",
+      "aliases": [
+        "Dragon Ball Kai"
+      ]
+    },
+    "Hazbin Hotel": "Hazbin Hotel",
+    "Helluva Boss": "Helluva Boss",
+    "Castlevania": "Castlevania",
+    "Cyberpunk: Edgerunners": "Cyberpunk: Edgerunners",
+    "El increíble circo digital": {
+      "name": "The Amazing Digital Circus",
+      "aliases": [
+        "TADC"
+      ]
+    },
+    "Smiling Friends": "Smiling Friends",
+    "Robot Chicken": "Robot Chicken",
+    "El show de Cleveland": "The Cleveland Show",
+    "Solar Opposites": "Solar Opposites",
+    "(Des)encanto": "Disenchantment",
+    "Star Trek: Lower Decks": "Star Trek: Lower Decks",
+    "Duncanville": "Duncanville",
+    "Central Park": "Central Park",
+    "F is for Family": "F is for Family",
+    "Paradise PD": "Paradise PD",
+    "Harley Quinn": "Harley Quinn",
+    "Primal": "Primal",
+    "Celebrity Deathmatch": "Celebrity Deathmatch",
+    "La casa de los dibujos": "Drawn Together",
+    "Clone High": "Clone High",
+    "Mike Tyson Mysteries": "Mike Tyson Mysteries",
+    "Bugs Bunny": {
+      "name": "The Bugs Bunny Show",
+      "aliases": [
+        "Bugs Bunny"
+      ]
+    },
+    "El Correcaminos": {
+      "name": "The Road Runner Show",
+      "aliases": [
+        "Road Runner"
+      ]
+    },
+    "Speedy Gonzales": "Speedy Gonzales",
+    "Pepe Pótamo": {
+      "name": "The Peter Potamus Show",
+      "aliases": [
+        "Peter Potamus"
+      ]
+    },
+    "Capitán Cavernícola": {
+      "name": "Captain Caveman and the Teen Angels",
+      "aliases": [
+        "Captain Caveman"
+      ]
+    },
+    "Josie y las melódicas": "Josie and the Pussycats",
+    "Los cuatro fantásticos": {
+      "name": "Fantastic Four",
+      "aliases": [
+        "The Fantastic Four",
+        "The Fantastic 4"
+      ]
+    },
+    "El Hombre Araña y sus increíbles amigos": "Spider-Man and His Amazing Friends",
+    "Super Amigos": "Super Friends",
+    "Static Shock": "Static Shock",
+    "Young Justice": "Young Justice",
+    "Krypto, el superperro": "Krypto the Superdog",
+    "X-Men Evolution": "X-Men: Evolution",
+    "Mi amigo Félix": "Felix the Cat",
+    "Betty Boop": "Betty Boop",
+    "Casper": "Casper",
+    "La pequeña Lulú": {
+      "name": "The Little Lulu Show",
+      "aliases": [
+        "Little Lulu"
+      ]
+    },
+    "Sandy Bell": {
+      "name": "Hello! Sandybell",
+      "aliases": [
+        "Sandybell"
+      ]
+    },
+    "La ballena Josefina": {
+      "name": "Josephine the Whale",
+      "aliases": [
+        "Josefina the Whale"
+      ]
+    },
+    "El osito Misha": {
+      "name": "Misha the Little Bear Cub",
+      "aliases": [
+        "Misha the Bear"
+      ]
+    },
+    "Jackie Chan Adventures": "Jackie Chan Adventures",
+    "As Told by Ginger": "As Told by Ginger",
+    "ChalkZone": "ChalkZone",
+    "Sheep en la gran ciudad": "Sheep in the Big City",
+    "I Am Weasel": "I Am Weasel",
+    "Mike, Lu y Og": "Mike, Lu & Og",
+    "Hi Hi Puffy AmiYumi": "Hi Hi Puffy AmiYumi",
+    "Duck Dodgers": "Duck Dodgers",
+    "Los Tiny Toons": {
+      "name": "Tiny Toon Adventures",
+      "aliases": [
+        "Tiny Toons"
+      ]
+    },
+    "Freakazoid": "Freakazoid!",
+    "El Castillo Rá-Tim-Bum": {
+      "name": "Castelo Rá-Tim-Bum",
+      "aliases": [
+        "Rá-Tim-Bum Castle"
+      ]
+    },
+    "El rey de la colina": "King of the Hill",
+    "Veronica Mars": "Veronica Mars",
+    "Blue Bloods": "Blue Bloods",
+    "Capadocia": "Capadocia",
+    "Hudson y Rex": "Hudson & Rex",
+    "El turista": "The Tourist",
+    "Marianne": "Marianne",
+    "Sirenas": "Sirens",
+    "El Chavo animado": {
+      "name": "El Chavo Animado",
+      "aliases": [
+        "El Chavo: The Animated Series"
+      ]
+    }
+  }
+}

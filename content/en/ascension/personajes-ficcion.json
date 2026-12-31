@@ -1,0 +1,6428 @@
+{
+  "es": "Nombra un personaje de ficción",
+  "title": "Name a fictional character",
+  "description": "From a fairy tale, novel, comic, movie, TV show, cartoon or video game. Real people don't count.",
+  "answers": {
+    "Mickey Mouse": "Mickey Mouse",
+    "Spider-Man": {
+      "name": "Spider-Man",
+      "aliases": [
+        "Peter Parker",
+        "Spidey"
+      ]
+    },
+    "Superman": "Superman",
+    "Batman": "Batman",
+    "Harry Potter": "Harry Potter",
+    "Mario": "Mario",
+    "Homer Simpson": {
+      "name": "Homer Simpson",
+      "aliases": [
+        "Homer"
+      ]
+    },
+    "Bob Esponja": {
+      "name": "SpongeBob SquarePants",
+      "aliases": [
+        "SpongeBob"
+      ]
+    },
+    "Pikachu": "Pikachu",
+    "Goku": "Goku",
+    "Caperucita Roja": {
+      "name": "Little Red Riding Hood",
+      "aliases": [
+        "Red Riding Hood"
+      ]
+    },
+    "Blancanieves": "Snow White",
+    "Darth Vader": "Darth Vader",
+    "Cenicienta": "Cinderella",
+    "Pinocho": "Pinocchio",
+    "Shrek": "Shrek",
+    "Don Quijote": {
+      "name": "Don Quixote",
+      "aliases": [
+        "Alonso Quixano"
+      ]
+    },
+    "Sherlock Holmes": "Sherlock Holmes",
+    "Mafalda": "Mafalda",
+    "Bugs Bunny": "Bugs Bunny",
+    "Joker": {
+      "name": "The Joker",
+      "aliases": [
+        "Joker",
+        "Arthur Fleck"
+      ]
+    },
+    "Pato Donald": {
+      "name": "Donald Duck",
+      "aliases": [
+        "Donald"
+      ]
+    },
+    "Goofy": "Goofy",
+    "Minnie Mouse": "Minnie Mouse",
+    "Pluto": "Pluto",
+    "Winnie the Pooh": "Winnie the Pooh",
+    "Bart Simpson": "Bart Simpson",
+    "Lisa Simpson": "Lisa Simpson",
+    "Marge Simpson": "Marge Simpson",
+    "Iron Man": "Iron Man",
+    "Capitán América": {
+      "name": "Captain America",
+      "aliases": [
+        "Steve Rogers",
+        "Cap"
+      ]
+    },
+    "Hulk": "Hulk",
+    "Thor": "Thor",
+    "Lobezno": {
+      "name": "Wolverine",
+      "aliases": [
+        "Logan"
+      ]
+    },
+    "Wonder Woman": {
+      "name": "Wonder Woman",
+      "aliases": [
+        "Diana Prince"
+      ]
+    },
+    "Flash": {
+      "name": "The Flash",
+      "aliases": [
+        "Barry Allen"
+      ]
+    },
+    "Catwoman": "Catwoman",
+    "Robin": "Robin",
+    "Deadpool": "Deadpool",
+    "Thanos": "Thanos",
+    "Hermione Granger": "Hermione Granger",
+    "Ron Weasley": "Ron Weasley",
+    "Voldemort": "Voldemort",
+    "Dumbledore": "Dumbledore",
+    "Luke Skywalker": "Luke Skywalker",
+    "Yoda": "Yoda",
+    "Princesa Leia": {
+      "name": "Princess Leia",
+      "aliases": [
+        "Leia",
+        "Leia Organa"
+      ]
+    },
+    "Han Solo": "Han Solo",
+    "Chewbacca": "Chewbacca",
+    "R2-D2": "R2-D2",
+    "Frodo": {
+      "name": "Frodo Baggins",
+      "aliases": [
+        "Frodo"
+      ]
+    },
+    "Gandalf": "Gandalf",
+    "Gollum": {
+      "name": "Gollum",
+      "aliases": [
+        "Sméagol"
+      ]
+    },
+    "Indiana Jones": "Indiana Jones",
+    "James Bond": "James Bond",
+    "Rocky": "Rocky",
+    "Terminator": {
+      "name": "The Terminator",
+      "aliases": [
+        "T-800"
+      ]
+    },
+    "E.T.": {
+      "name": "E.T.",
+      "aliases": [
+        "E.T. the Extra-Terrestrial"
+      ]
+    },
+    "King Kong": "King Kong",
+    "Godzilla": "Godzilla",
+    "Drácula": {
+      "name": "Dracula",
+      "aliases": [
+        "Count Dracula"
+      ]
+    },
+    "Frankenstein": {
+      "name": "Frankenstein",
+      "aliases": [
+        "Frankenstein's monster",
+        "Victor Frankenstein",
+        "Dr. Frankenstein"
+      ]
+    },
+    "Tarzán": "Tarzan",
+    "Robin Hood": "Robin Hood",
+    "Peter Pan": "Peter Pan",
+    "Campanilla": {
+      "name": "Tinker Bell",
+      "aliases": [
+        "Tinkerbell",
+        "Tink"
+      ]
+    },
+    "Capitán Garfio": {
+      "name": "Captain Hook",
+      "aliases": [
+        "Hook"
+      ]
+    },
+    "Alicia": {
+      "name": "Alice",
+      "aliases": [
+        "Alice in Wonderland"
+      ]
+    },
+    "Sombrerero Loco": {
+      "name": "Mad Hatter",
+      "aliases": [
+        "The Hatter"
+      ]
+    },
+    "La Sirenita": {
+      "name": "Ariel",
+      "aliases": [
+        "The Little Mermaid"
+      ]
+    },
+    "Bella": "Belle",
+    "Bestia": {
+      "name": "Beast",
+      "aliases": [
+        "The Beast"
+      ]
+    },
+    "Aladdín": "Aladdin",
+    "Genio": {
+      "name": "Genie",
+      "aliases": [
+        "Genie of the Lamp"
+      ]
+    },
+    "Jasmine": "Jasmine",
+    "Simba": "Simba",
+    "Timón": "Timon",
+    "Pumba": "Pumbaa",
+    "Mufasa": "Mufasa",
+    "Scar": "Scar",
+    "Elsa": {
+      "name": "Elsa",
+      "aliases": [
+        "Queen Elsa"
+      ]
+    },
+    "Anna": {
+      "name": "Anna",
+      "aliases": [
+        "Princess Anna"
+      ]
+    },
+    "Olaf": "Olaf",
+    "Woody": {
+      "name": "Woody",
+      "aliases": [
+        "Sheriff Woody"
+      ]
+    },
+    "Buzz Lightyear": "Buzz Lightyear",
+    "Nemo": "Nemo",
+    "Dory": "Dory",
+    "Rayo McQueen": {
+      "name": "Lightning McQueen",
+      "aliases": [
+        "McQueen"
+      ]
+    },
+    "Asno": "Donkey",
+    "Fiona": {
+      "name": "Fiona",
+      "aliases": [
+        "Princess Fiona"
+      ]
+    },
+    "Stitch": "Stitch",
+    "Mulán": {
+      "name": "Mulan",
+      "aliases": [
+        "Fa Mulan"
+      ]
+    },
+    "Rapunzel": "Rapunzel",
+    "Vaiana": "Moana",
+    "Dumbo": "Dumbo",
+    "Bambi": "Bambi",
+    "Sancho Panza": "Sancho Panza",
+    "Romeo": {
+      "name": "Romeo",
+      "aliases": [
+        "Romeo Montague"
+      ]
+    },
+    "Julieta": {
+      "name": "Juliet",
+      "aliases": [
+        "Juliet Capulet"
+      ]
+    },
+    "Tom": {
+      "name": "Tom",
+      "aliases": [
+        "Tom Cat"
+      ]
+    },
+    "Jerry": {
+      "name": "Jerry",
+      "aliases": [
+        "Jerry Mouse"
+      ]
+    },
+    "Piolín": {
+      "name": "Tweety",
+      "aliases": [
+        "Tweety Bird"
+      ]
+    },
+    "Silvestre": {
+      "name": "Sylvester",
+      "aliases": [
+        "Sylvester the Cat"
+      ]
+    },
+    "Scooby-Doo": "Scooby-Doo",
+    "Shaggy": {
+      "name": "Shaggy",
+      "aliases": [
+        "Shaggy Rogers"
+      ]
+    },
+    "Pantera Rosa": "The Pink Panther",
+    "Popeye": {
+      "name": "Popeye",
+      "aliases": [
+        "Popeye the Sailor"
+      ]
+    },
+    "Garfield": "Garfield",
+    "Snoopy": "Snoopy",
+    "Pedro Picapiedra": "Fred Flintstone",
+    "Vegeta": "Vegeta",
+    "Naruto": "Naruto",
+    "Luffy": {
+      "name": "Luffy",
+      "aliases": [
+        "Monkey D. Luffy"
+      ]
+    },
+    "Doraemon": "Doraemon",
+    "Shin Chan": {
+      "name": "Shin-chan",
+      "aliases": [
+        "Crayon Shin-chan",
+        "Shinnosuke Nohara"
+      ]
+    },
+    "Heidi": "Heidi",
+    "Sailor Moon": {
+      "name": "Sailor Moon",
+      "aliases": [
+        "Usagi Tsukino",
+        "Serena"
+      ]
+    },
+    "Luigi": "Luigi",
+    "Princesa Peach": {
+      "name": "Princess Peach",
+      "aliases": [
+        "Peach"
+      ]
+    },
+    "Bowser": "Bowser",
+    "Yoshi": "Yoshi",
+    "Sonic": {
+      "name": "Sonic the Hedgehog",
+      "aliases": [
+        "Sonic"
+      ]
+    },
+    "Link": "Link",
+    "Zelda": {
+      "name": "Zelda",
+      "aliases": [
+        "Princess Zelda"
+      ]
+    },
+    "Donkey Kong": "Donkey Kong",
+    "Lara Croft": "Lara Croft",
+    "Pac-Man": "Pac-Man",
+    "Patricio Estrella": {
+      "name": "Patrick Star",
+      "aliases": [
+        "Patrick"
+      ]
+    },
+    "Calamardo": {
+      "name": "Squidward Tentacles",
+      "aliases": [
+        "Squidward"
+      ]
+    },
+    "Peppa Pig": "Peppa Pig",
+    "Dora la exploradora": {
+      "name": "Dora the Explorer",
+      "aliases": [
+        "Dora"
+      ]
+    },
+    "Tintín": "Tintin",
+    "Astérix": "Asterix",
+    "Obélix": "Obelix",
+    "Papá Pitufo": "Papa Smurf",
+    "Pitufina": "Smurfette",
+    "Lobo Feroz": "Big Bad Wolf",
+    "Gato con Botas": "Puss in Boots",
+    "Jack Sparrow": {
+      "name": "Jack Sparrow",
+      "aliases": [
+        "Captain Jack Sparrow"
+      ]
+    },
+    "Eleven": {
+      "name": "Eleven",
+      "aliases": [
+        "Jane Hopper"
+      ]
+    },
+    "Walter White": "Walter White",
+    "Jon Nieve": "Jon Snow",
+    "Daenerys Targaryen": "Daenerys Targaryen",
+    "Sheldon Cooper": "Sheldon Cooper",
+    "El Chavo": {
+      "name": "El Chavo",
+      "aliases": [
+        "El Chavo del Ocho"
+      ]
+    },
+    "Chapulín Colorado": {
+      "name": "El Chapulín Colorado",
+      "aliases": [
+        "Chapulín Colorado",
+        "The Red Grasshopper"
+      ]
+    },
+    "Zorro": {
+      "name": "Zorro",
+      "aliases": [
+        "Diego de la Vega"
+      ]
+    },
+    "Condorito": "Condorito",
+    "Barbie": "Barbie",
+    "Ken": "Ken",
+    "Miércoles Addams": {
+      "name": "Wednesday Addams",
+      "aliases": [
+        "Wednesday"
+      ]
+    },
+    "Hannibal Lecter": "Hannibal Lecter",
+    "Forrest Gump": "Forrest Gump",
+    "Tyrion Lannister": "Tyrion Lannister",
+    "Pocahontas": "Pocahontas",
+    "Bella Durmiente": {
+      "name": "Sleeping Beauty",
+      "aliases": [
+        "Aurora",
+        "Princess Aurora"
+      ]
+    },
+    "Ricitos de Oro": "Goldilocks",
+    "Mary Poppins": "Mary Poppins",
+    "Willy Wonka": "Willy Wonka",
+    "Matilda": {
+      "name": "Matilda",
+      "aliases": [
+        "Matilda Wormwood"
+      ]
+    },
+    "Pepito Grillo": "Jiminy Cricket",
+    "Maggie Simpson": "Maggie Simpson",
+    "Ned Flanders": "Ned Flanders",
+    "Señor Burns": {
+      "name": "Mr. Burns",
+      "aliases": [
+        "Montgomery Burns"
+      ]
+    },
+    "Moe": {
+      "name": "Moe Szyslak",
+      "aliases": [
+        "Moe"
+      ]
+    },
+    "Krusty": {
+      "name": "Krusty the Clown",
+      "aliases": [
+        "Krusty"
+      ]
+    },
+    "Milhouse": {
+      "name": "Milhouse Van Houten",
+      "aliases": [
+        "Milhouse"
+      ]
+    },
+    "Apu": {
+      "name": "Apu",
+      "aliases": [
+        "Apu Nahasapeemapetilon"
+      ]
+    },
+    "Barney Gumble": "Barney Gumble",
+    "Abraham Simpson": {
+      "name": "Grampa Simpson",
+      "aliases": [
+        "Abe Simpson",
+        "Grandpa Simpson",
+        "Abraham Simpson"
+      ]
+    },
+    "Nelson Muntz": "Nelson Muntz",
+    "Ralph Wiggum": "Ralph Wiggum",
+    "Skinner": {
+      "name": "Principal Skinner",
+      "aliases": [
+        "Seymour Skinner",
+        "Skinner"
+      ]
+    },
+    "Smithers": {
+      "name": "Smithers",
+      "aliases": [
+        "Waylon Smithers"
+      ]
+    },
+    "Bob Patiño": "Sideshow Bob",
+    "Rasca y Pica": {
+      "name": "Itchy and Scratchy",
+      "aliases": [
+        "Itchy",
+        "Scratchy"
+      ]
+    },
+    "Bender": "Bender",
+    "Fry": "Fry",
+    "Leela": {
+      "name": "Leela",
+      "aliases": [
+        "Turanga Leela"
+      ]
+    },
+    "Zoidberg": {
+      "name": "Dr. Zoidberg",
+      "aliases": [
+        "Zoidberg"
+      ]
+    },
+    "Peter Griffin": "Peter Griffin",
+    "Stewie Griffin": "Stewie Griffin",
+    "Brian Griffin": "Brian Griffin",
+    "Lois Griffin": "Lois Griffin",
+    "Eric Cartman": {
+      "name": "Eric Cartman",
+      "aliases": [
+        "Cartman"
+      ]
+    },
+    "Kenny McCormick": "Kenny McCormick",
+    "Kyle Broflovski": {
+      "name": "Kyle Broflovski",
+      "aliases": [
+        "Kyle"
+      ]
+    },
+    "Stan Marsh": {
+      "name": "Stan Marsh",
+      "aliases": [
+        "Stan"
+      ]
+    },
+    "Rick Sánchez": {
+      "name": "Rick Sanchez",
+      "aliases": [
+        "Rick"
+      ]
+    },
+    "Morty": {
+      "name": "Morty Smith",
+      "aliases": [
+        "Morty"
+      ]
+    },
+    "Daisy": {
+      "name": "Daisy",
+      "aliases": [
+        "Daisy Duck",
+        "Princess Daisy"
+      ]
+    },
+    "Tío Gilito": {
+      "name": "Scrooge McDuck",
+      "aliases": [
+        "Uncle Scrooge"
+      ]
+    },
+    "Chip": "Chip",
+    "Chop": "Dale",
+    "Jorgito": "Dewey",
+    "Pete": {
+      "name": "Pete",
+      "aliases": [
+        "Peg-Leg Pete"
+      ]
+    },
+    "Tigger": "Tigger",
+    "Piglet": "Piglet",
+    "Ígor": "Eeyore",
+    "Cruella de Vil": "Cruella de Vil",
+    "Maléfica": "Maleficent",
+    "Úrsula": {
+      "name": "Ursula",
+      "aliases": [
+        "Ursula the Sea Witch"
+      ]
+    },
+    "Jafar": "Jafar",
+    "Hades": "Hades",
+    "Hércules": "Hercules",
+    "Meg": {
+      "name": "Megara",
+      "aliases": [
+        "Meg"
+      ]
+    },
+    "Gastón": "Gaston",
+    "Lumière": "Lumière",
+    "Ding Dong": "Cogsworth",
+    "Sebastián": "Sebastian",
+    "Flounder": "Flounder",
+    "Rafiki": "Rafiki",
+    "Nala": "Nala",
+    "Zazú": "Zazu",
+    "Baloo": "Baloo",
+    "Mowgli": "Mowgli",
+    "Bagheera": "Bagheera",
+    "Shere Khan": "Shere Khan",
+    "Kaa": "Kaa",
+    "Rey Louie": "King Louie",
+    "Reina de Corazones": "Queen of Hearts",
+    "Conejo Blanco": "White Rabbit",
+    "Gato de Cheshire": "Cheshire Cat",
+    "Wendy": "Wendy",
+    "Smee": {
+      "name": "Mr. Smee",
+      "aliases": [
+        "Smee"
+      ]
+    },
+    "Geppetto": "Geppetto",
+    "Reina Malvada": {
+      "name": "Evil Queen",
+      "aliases": [
+        "The Wicked Queen"
+      ]
+    },
+    "Gruñón": "Grumpy",
+    "Mudito": "Dopey",
+    "Dormilón": "Sleepy",
+    "Sabio": "Doc",
+    "Mocoso": "Sneezy",
+    "Tímido": "Bashful",
+    "Feliz": "Happy",
+    "Tiana": "Tiana",
+    "Mérida": "Merida",
+    "Maui": "Maui",
+    "Kristoff": "Kristoff",
+    "Sven": "Sven",
+    "Mushu": "Mushu",
+    "Lilo": "Lilo",
+    "Kuzco": "Kuzco",
+    "Quasimodo": {
+      "name": "Quasimodo",
+      "aliases": [
+        "The Hunchback of Notre Dame"
+      ]
+    },
+    "Esmeralda": "Esmeralda",
+    "Frollo": {
+      "name": "Frollo",
+      "aliases": [
+        "Judge Frollo",
+        "Claude Frollo"
+      ]
+    },
+    "Jane Porter": "Jane Porter",
+    "Judy Hopps": "Judy Hopps",
+    "Nick Wilde": "Nick Wilde",
+    "Ralph el Demoledor": "Wreck-It Ralph",
+    "Vanellope": {
+      "name": "Vanellope von Schweetz",
+      "aliases": [
+        "Vanellope"
+      ]
+    },
+    "Baymax": "Baymax",
+    "Mirabel": {
+      "name": "Mirabel Madrigal",
+      "aliases": [
+        "Mirabel"
+      ]
+    },
+    "Bruno Madrigal": "Bruno Madrigal",
+    "Jessie": "Jessie",
+    "Rex": "Rex",
+    "Mr. Potato": "Mr. Potato Head",
+    "Lotso": {
+      "name": "Lotso",
+      "aliases": [
+        "Lots-o'-Huggin' Bear"
+      ]
+    },
+    "Andy": "Andy",
+    "Sulley": {
+      "name": "Sulley",
+      "aliases": [
+        "James P. Sullivan"
+      ]
+    },
+    "Mike Wazowski": "Mike Wazowski",
+    "Boo": "Boo",
+    "WALL-E": "WALL-E",
+    "EVA": "EVE",
+    "Remy": "Remy",
+    "Carl Fredricksen": "Carl Fredricksen",
+    "Russell": "Russell",
+    "Mr. Increíble": {
+      "name": "Mr. Incredible",
+      "aliases": [
+        "Bob Parr"
+      ]
+    },
+    "Elastigirl": {
+      "name": "Elastigirl",
+      "aliases": [
+        "Helen Parr",
+        "Mrs. Incredible"
+      ]
+    },
+    "Edna Moda": "Edna Mode",
+    "Frozono": {
+      "name": "Frozone",
+      "aliases": [
+        "Lucius Best"
+      ]
+    },
+    "Dash": {
+      "name": "Dash",
+      "aliases": [
+        "Dash Parr"
+      ]
+    },
+    "Violeta Parr": "Violet Parr",
+    "Alegría": "Joy",
+    "Tristeza": "Sadness",
+    "Ira": "Anger",
+    "Ansiedad": "Anxiety",
+    "Asco": "Disgust",
+    "Miguel Rivera": "Miguel Rivera",
+    "Mate": {
+      "name": "Mater",
+      "aliases": [
+        "Tow Mater"
+      ]
+    },
+    "Marlin": "Marlin",
+    "Lord Farquaad": "Lord Farquaad",
+    "Jengi": {
+      "name": "Gingy",
+      "aliases": [
+        "The Gingerbread Man"
+      ]
+    },
+    "Alex el león": {
+      "name": "Alex the Lion",
+      "aliases": [
+        "Alex"
+      ]
+    },
+    "Marty": "Marty",
+    "Gloria": "Gloria",
+    "Melman": "Melman",
+    "Rey Julien": "King Julien",
+    "Po": {
+      "name": "Po",
+      "aliases": [
+        "Kung Fu Panda"
+      ]
+    },
+    "Shifu": {
+      "name": "Master Shifu",
+      "aliases": [
+        "Shifu"
+      ]
+    },
+    "Hipo": {
+      "name": "Hiccup",
+      "aliases": [
+        "Hiccup Haddock"
+      ]
+    },
+    "Desdentao": "Toothless",
+    "Gru": {
+      "name": "Gru",
+      "aliases": [
+        "Felonious Gru"
+      ]
+    },
+    "Vector": "Vector",
+    "Agnes": "Agnes",
+    "Scrat": "Scrat",
+    "Sid": "Sid",
+    "Manny": "Manny",
+    "Diego": "Diego",
+    "Grinch": "The Grinch",
+    "Lorax": "The Lorax",
+    "Jack Skellington": "Jack Skellington",
+    "Sally": "Sally",
+    "Emily": {
+      "name": "Emily",
+      "aliases": [
+        "The Corpse Bride"
+      ]
+    },
+    "Coraline": {
+      "name": "Coraline",
+      "aliases": [
+        "Coraline Jones"
+      ]
+    },
+    "Totoro": "Totoro",
+    "Chihiro": {
+      "name": "Chihiro",
+      "aliases": [
+        "Sen"
+      ]
+    },
+    "No-Face": "No-Face",
+    "Ponyo": "Ponyo",
+    "Vito Corleone": {
+      "name": "Vito Corleone",
+      "aliases": [
+        "Don Corleone",
+        "The Godfather"
+      ]
+    },
+    "Michael Corleone": "Michael Corleone",
+    "Tony Montana": "Tony Montana",
+    "Tony Soprano": "Tony Soprano",
+    "Rambo": "Rambo",
+    "John McClane": "John McClane",
+    "Neo": "Neo",
+    "Morfeo": "Morpheus",
+    "Trinity": "Trinity",
+    "Marty McFly": "Marty McFly",
+    "Doc Brown": {
+      "name": "Doc Brown",
+      "aliases": [
+        "Emmett Brown"
+      ]
+    },
+    "Freddy Krueger": "Freddy Krueger",
+    "Jason Voorhees": "Jason Voorhees",
+    "Michael Myers": "Michael Myers",
+    "Chucky": "Chucky",
+    "Pennywise": "Pennywise",
+    "Ghostface": "Ghostface",
+    "Leatherface": "Leatherface",
+    "Norman Bates": "Norman Bates",
+    "Samara": {
+      "name": "Samara Morgan",
+      "aliases": [
+        "Samara"
+      ]
+    },
+    "Pinhead": "Pinhead",
+    "Annabelle": "Annabelle",
+    "Alien": {
+      "name": "Xenomorph",
+      "aliases": [
+        "Alien"
+      ]
+    },
+    "Ripley": "Ripley",
+    "Predator": {
+      "name": "Predator",
+      "aliases": [
+        "Yautja"
+      ]
+    },
+    "Robocop": "RoboCop",
+    "Mad Max": "Mad Max",
+    "John Wick": "John Wick",
+    "Ethan Hunt": "Ethan Hunt",
+    "Jason Bourne": "Jason Bourne",
+    "Dominic Toretto": "Dominic Toretto",
+    "Vincent Vega": "Vincent Vega",
+    "Beatrix Kiddo": {
+      "name": "Beatrix Kiddo",
+      "aliases": [
+        "The Bride"
+      ]
+    },
+    "Jack Dawson": "Jack Dawson",
+    "Rick Blaine": "Rick Blaine",
+    "Escarlata O'Hara": "Scarlett O'Hara",
+    "Dorothy": {
+      "name": "Dorothy Gale",
+      "aliases": [
+        "Dorothy"
+      ]
+    },
+    "Espantapájaros": "Scarecrow",
+    "Hombre de Hojalata": {
+      "name": "Tin Man",
+      "aliases": [
+        "Tin Woodman"
+      ]
+    },
+    "Bruja Mala del Oeste": {
+      "name": "Wicked Witch of the West",
+      "aliases": [
+        "Elphaba"
+      ]
+    },
+    "Mago de Oz": "The Wizard of Oz",
+    "Glinda": {
+      "name": "Glinda",
+      "aliases": [
+        "Glinda the Good Witch"
+      ]
+    },
+    "Eduardo Manostijeras": "Edward Scissorhands",
+    "Beetlejuice": "Beetlejuice",
+    "Ace Ventura": "Ace Ventura",
+    "La Máscara": {
+      "name": "The Mask",
+      "aliases": [
+        "Stanley Ipkiss"
+      ]
+    },
+    "Austin Powers": "Austin Powers",
+    "Doctor Maligno": "Dr. Evil",
+    "Borat": "Borat",
+    "Johnny English": "Johnny English",
+    "Mr. Bean": "Mr. Bean",
+    "Inspector Clouseau": "Inspector Clouseau",
+    "Karate Kid": {
+      "name": "The Karate Kid",
+      "aliases": [
+        "Daniel LaRusso"
+      ]
+    },
+    "Señor Miyagi": "Mr. Miyagi",
+    "Maverick": {
+      "name": "Maverick",
+      "aliases": [
+        "Pete Mitchell"
+      ]
+    },
+    "Will Turner": "Will Turner",
+    "Elizabeth Swann": "Elizabeth Swann",
+    "Davy Jones": "Davy Jones",
+    "Katniss Everdeen": "Katniss Everdeen",
+    "Peeta": {
+      "name": "Peeta Mellark",
+      "aliases": [
+        "Peeta"
+      ]
+    },
+    "Edward Cullen": "Edward Cullen",
+    "Bella Swan": "Bella Swan",
+    "Jacob Black": "Jacob Black",
+    "Christian Grey": "Christian Grey",
+    "Anastasia Steele": "Anastasia Steele",
+    "Severus Snape": "Severus Snape",
+    "Sirius Black": "Sirius Black",
+    "Hagrid": "Hagrid",
+    "Draco Malfoy": "Draco Malfoy",
+    "Dobby": "Dobby",
+    "Hedwig": "Hedwig",
+    "Luna Lovegood": "Luna Lovegood",
+    "Neville Longbottom": "Neville Longbottom",
+    "Bellatrix Lestrange": "Bellatrix Lestrange",
+    "Ginny Weasley": "Ginny Weasley",
+    "Minerva McGonagall": "Minerva McGonagall",
+    "Dolores Umbridge": "Dolores Umbridge",
+    "Aragorn": "Aragorn",
+    "Legolas": "Legolas",
+    "Gimli": "Gimli",
+    "Sam": {
+      "name": "Samwise Gamgee",
+      "aliases": [
+        "Sam Gamgee",
+        "Samwise",
+        "Sam"
+      ]
+    },
+    "Bilbo Bolsón": {
+      "name": "Bilbo Baggins",
+      "aliases": [
+        "Bilbo"
+      ]
+    },
+    "Sauron": "Sauron",
+    "Saruman": "Saruman",
+    "Arwen": "Arwen",
+    "Galadriel": "Galadriel",
+    "Boromir": "Boromir",
+    "Obi-Wan Kenobi": "Obi-Wan Kenobi",
+    "Padmé Amidala": {
+      "name": "Padmé Amidala",
+      "aliases": [
+        "Queen Amidala"
+      ]
+    },
+    "Palpatine": {
+      "name": "Emperor Palpatine",
+      "aliases": [
+        "Palpatine",
+        "Darth Sidious"
+      ]
+    },
+    "Darth Maul": "Darth Maul",
+    "Boba Fett": "Boba Fett",
+    "C-3PO": "C-3PO",
+    "Lando Calrissian": "Lando Calrissian",
+    "Jabba el Hutt": {
+      "name": "Jabba the Hutt",
+      "aliases": [
+        "Jabba"
+      ]
+    },
+    "Kylo Ren": "Kylo Ren",
+    "Rey": "Rey",
+    "Finn": "Finn",
+    "BB-8": "BB-8",
+    "Mandaloriano": {
+      "name": "The Mandalorian",
+      "aliases": [
+        "Din Djarin",
+        "Mando"
+      ]
+    },
+    "Grogu": "Grogu",
+    "Jar Jar Binks": "Jar Jar Binks",
+    "Ahsoka Tano": "Ahsoka Tano",
+    "Viuda Negra": {
+      "name": "Black Widow",
+      "aliases": [
+        "Natasha Romanoff"
+      ]
+    },
+    "Ojo de Halcón": {
+      "name": "Hawkeye",
+      "aliases": [
+        "Clint Barton"
+      ]
+    },
+    "Loki": "Loki",
+    "Pantera Negra": {
+      "name": "Black Panther",
+      "aliases": [
+        "T'Challa"
+      ]
+    },
+    "Doctor Strange": "Doctor Strange",
+    "Capitana Marvel": {
+      "name": "Captain Marvel",
+      "aliases": [
+        "Carol Danvers"
+      ]
+    },
+    "Bruja Escarlata": {
+      "name": "Scarlet Witch",
+      "aliases": [
+        "Wanda Maximoff",
+        "Wanda"
+      ]
+    },
+    "Visión": "Vision",
+    "Ant-Man": {
+      "name": "Ant-Man",
+      "aliases": [
+        "Scott Lang"
+      ]
+    },
+    "Groot": "Groot",
+    "Rocket Raccoon": "Rocket Raccoon",
+    "Star-Lord": {
+      "name": "Star-Lord",
+      "aliases": [
+        "Peter Quill"
+      ]
+    },
+    "Gamora": "Gamora",
+    "Drax": "Drax",
+    "Nick Fury": "Nick Fury",
+    "Magneto": "Magneto",
+    "Profesor X": {
+      "name": "Professor X",
+      "aliases": [
+        "Charles Xavier"
+      ]
+    },
+    "Tormenta": {
+      "name": "Storm",
+      "aliases": [
+        "Ororo Munroe"
+      ]
+    },
+    "Cíclope": {
+      "name": "Cyclops",
+      "aliases": [
+        "Scott Summers"
+      ]
+    },
+    "Jean Grey": {
+      "name": "Jean Grey",
+      "aliases": [
+        "Phoenix (X-Men)"
+      ]
+    },
+    "Mística": "Mystique",
+    "Venom": "Venom",
+    "Duende Verde": {
+      "name": "Green Goblin",
+      "aliases": [
+        "Norman Osborn"
+      ]
+    },
+    "Doctor Octopus": {
+      "name": "Doctor Octopus",
+      "aliases": [
+        "Doc Ock",
+        "Otto Octavius"
+      ]
+    },
+    "Mary Jane": {
+      "name": "Mary Jane Watson",
+      "aliases": [
+        "Mary Jane",
+        "MJ"
+      ]
+    },
+    "Gwen Stacy": "Gwen Stacy",
+    "Daredevil": "Daredevil",
+    "Punisher": {
+      "name": "The Punisher",
+      "aliases": [
+        "Frank Castle"
+      ]
+    },
+    "Estela Plateada": "Silver Surfer",
+    "Motorista Fantasma": {
+      "name": "Ghost Rider",
+      "aliases": [
+        "Johnny Blaze"
+      ]
+    },
+    "Mr. Fantástico": {
+      "name": "Mister Fantastic",
+      "aliases": [
+        "Mr. Fantastic",
+        "Reed Richards"
+      ]
+    },
+    "La Antorcha Humana": {
+      "name": "The Human Torch",
+      "aliases": [
+        "Johnny Storm"
+      ]
+    },
+    "La Cosa": {
+      "name": "The Thing",
+      "aliases": [
+        "Ben Grimm"
+      ]
+    },
+    "Mujer Invisible": {
+      "name": "Invisible Woman",
+      "aliases": [
+        "Sue Storm",
+        "Invisible Girl"
+      ]
+    },
+    "Doctor Doom": {
+      "name": "Doctor Doom",
+      "aliases": [
+        "Victor von Doom"
+      ]
+    },
+    "Lex Luthor": "Lex Luthor",
+    "Lois Lane": "Lois Lane",
+    "Supergirl": "Supergirl",
+    "Aquaman": "Aquaman",
+    "Linterna Verde": {
+      "name": "Green Lantern",
+      "aliases": [
+        "Hal Jordan"
+      ]
+    },
+    "Cyborg": "Cyborg",
+    "Shazam": "Shazam",
+    "Harley Quinn": "Harley Quinn",
+    "Pingüino": {
+      "name": "The Penguin",
+      "aliases": [
+        "Oswald Cobblepot"
+      ]
+    },
+    "Enigma": {
+      "name": "The Riddler",
+      "aliases": [
+        "Edward Nygma"
+      ]
+    },
+    "Dos Caras": {
+      "name": "Two-Face",
+      "aliases": [
+        "Harvey Dent"
+      ]
+    },
+    "Bane": "Bane",
+    "Hiedra Venenosa": "Poison Ivy",
+    "Alfred": "Alfred",
+    "Batgirl": "Batgirl",
+    "Flecha Verde": {
+      "name": "Green Arrow",
+      "aliases": [
+        "Oliver Queen"
+      ]
+    },
+    "Rorschach": "Rorschach",
+    "Hellboy": "Hellboy",
+    "Spawn": "Spawn",
+    "Judge Dredd": "Judge Dredd",
+    "Spider-Gwen": "Spider-Gwen",
+    "Miles Morales": "Miles Morales",
+    "Lucky Luke": "Lucky Luke",
+    "Idéfix": "Dogmatix",
+    "Panorámix": "Getafix",
+    "Milú": "Snowy",
+    "Capitán Haddock": {
+      "name": "Captain Haddock",
+      "aliases": [
+        "Haddock"
+      ]
+    },
+    "Mortadelo": "Mortadelo",
+    "Filemón": "Filemón",
+    "Zipi": "Zipi",
+    "Zape": "Zape",
+    "Superlópez": "Superlópez",
+    "Rompetechos": "Rompetechos",
+    "Carpanta": "Carpanta",
+    "Anacleto": "Anacleto",
+    "El Botones Sacarino": {
+      "name": "Botones Sacarino",
+      "aliases": [
+        "Sacarino the Bellhop"
+      ]
+    },
+    "Capitán Trueno": {
+      "name": "Capitán Trueno",
+      "aliases": [
+        "Captain Thunder"
+      ]
+    },
+    "Charlie Brown": "Charlie Brown",
+    "Calvin": "Calvin",
+    "Hobbes": "Hobbes",
+    "Olivia": "Olive Oyl",
+    "Brutus": {
+      "name": "Bluto",
+      "aliases": [
+        "Brutus"
+      ]
+    },
+    "Betty Boop": "Betty Boop",
+    "Pájaro Loco": "Woody Woodpecker",
+    "Correcaminos": "Road Runner",
+    "Coyote": {
+      "name": "Wile E. Coyote",
+      "aliases": [
+        "Coyote"
+      ]
+    },
+    "Pato Lucas": {
+      "name": "Daffy Duck",
+      "aliases": [
+        "Daffy"
+      ]
+    },
+    "Porky": {
+      "name": "Porky Pig",
+      "aliases": [
+        "Porky"
+      ]
+    },
+    "Elmer Gruñón": "Elmer Fudd",
+    "Taz": {
+      "name": "Taz",
+      "aliases": [
+        "Tasmanian Devil"
+      ]
+    },
+    "Speedy Gonzales": "Speedy Gonzales",
+    "Marvin el Marciano": "Marvin the Martian",
+    "Lola Bunny": "Lola Bunny",
+    "Pepe Le Pew": "Pepé Le Pew",
+    "Vilma Picapiedra": {
+      "name": "Wilma Flintstone",
+      "aliases": [
+        "Wilma"
+      ]
+    },
+    "Pablo Mármol": "Barney Rubble",
+    "Betty Mármol": "Betty Rubble",
+    "Pebbles": {
+      "name": "Pebbles Flintstone",
+      "aliases": [
+        "Pebbles"
+      ]
+    },
+    "Oso Yogi": {
+      "name": "Yogi Bear",
+      "aliases": [
+        "Yogi"
+      ]
+    },
+    "Bubu": {
+      "name": "Boo-Boo Bear",
+      "aliases": [
+        "Boo-Boo"
+      ]
+    },
+    "Don Gato": "Top Cat",
+    "Velma": {
+      "name": "Velma Dinkley",
+      "aliases": [
+        "Velma"
+      ]
+    },
+    "Daphne": {
+      "name": "Daphne Blake",
+      "aliases": [
+        "Daphne"
+      ]
+    },
+    "Fred Jones": "Fred Jones",
+    "Inspector Gadget": "Inspector Gadget",
+    "He-Man": "He-Man",
+    "Skeletor": "Skeletor",
+    "Leonardo": "Leonardo",
+    "Donatello": "Donatello",
+    "Raphael": "Raphael",
+    "Michelangelo": "Michelangelo",
+    "Splinter": "Splinter",
+    "Optimus Prime": "Optimus Prime",
+    "Bumblebee": "Bumblebee",
+    "Megatron": "Megatron",
+    "Arenita": "Sandy Cheeks",
+    "Don Cangrejo": {
+      "name": "Mr. Krabs",
+      "aliases": [
+        "Eugene Krabs"
+      ]
+    },
+    "Plankton": "Plankton",
+    "Gary": {
+      "name": "Gary the Snail",
+      "aliases": [
+        "Gary"
+      ]
+    },
+    "Phineas": "Phineas",
+    "Ferb": "Ferb",
+    "Perry el ornitorrinco": {
+      "name": "Perry the Platypus",
+      "aliases": [
+        "Agent P",
+        "Perry"
+      ]
+    },
+    "Doofenshmirtz": {
+      "name": "Dr. Doofenshmirtz",
+      "aliases": [
+        "Doofenshmirtz",
+        "Heinz Doofenshmirtz"
+      ]
+    },
+    "Jake el perro": "Jake the Dog",
+    "Rey Hielo": "Ice King",
+    "Princesa Chicle": "Princess Bubblegum",
+    "Marceline": {
+      "name": "Marceline the Vampire Queen",
+      "aliases": [
+        "Marceline"
+      ]
+    },
+    "Pétalo": "Blossom",
+    "Burbuja": "Bubbles",
+    "Cactus": "Buttercup",
+    "Mojo Jojo": "Mojo Jojo",
+    "Dexter": "Dexter",
+    "Johnny Bravo": "Johnny Bravo",
+    "Agallas": {
+      "name": "Courage the Cowardly Dog",
+      "aliases": [
+        "Courage"
+      ]
+    },
+    "Gumball": {
+      "name": "Gumball Watterson",
+      "aliases": [
+        "Gumball"
+      ]
+    },
+    "Ben Tennyson": "Ben Tennyson",
+    "Timmy Turner": "Timmy Turner",
+    "Cosmo": {
+      "name": "Cosmo",
+      "aliases": [
+        "Cosmo Cosma"
+      ]
+    },
+    "Kim Possible": "Kim Possible",
+    "Pocoyó": "Pocoyo",
+    "Elmo": "Elmo",
+    "Epi": "Ernie",
+    "Blas": "Bert",
+    "Gustavo": {
+      "name": "Kermit the Frog",
+      "aliases": [
+        "Kermit"
+      ]
+    },
+    "Peggy": "Miss Piggy",
+    "Grover": "Grover",
+    "Triki": "Cookie Monster",
+    "Gallina Caponata": {
+      "name": "Gallina Caponata",
+      "aliases": [
+        "Caponata"
+      ]
+    },
+    "Bluey": "Bluey",
+    "Bingo": {
+      "name": "Bingo",
+      "aliases": [
+        "Bingo Heeler"
+      ]
+    },
+    "Caillou": "Caillou",
+    "Ladybug": {
+      "name": "Ladybug",
+      "aliases": [
+        "Marinette Dupain-Cheng",
+        "Marinette"
+      ]
+    },
+    "Hello Kitty": "Hello Kitty",
+    "Gohan": "Gohan",
+    "Piccolo": "Piccolo",
+    "Krilin": "Krillin",
+    "Bulma": "Bulma",
+    "Maestro Roshi": {
+      "name": "Master Roshi",
+      "aliases": [
+        "Kame Sennin"
+      ]
+    },
+    "Freezer": "Frieza",
+    "Célula": {
+      "name": "Cell",
+      "aliases": [
+        "Perfect Cell"
+      ]
+    },
+    "Majin Buu": "Majin Buu",
+    "Trunks": "Trunks",
+    "Broly": "Broly",
+    "Sasuke": "Sasuke",
+    "Sakura Haruno": "Sakura Haruno",
+    "Kakashi": "Kakashi",
+    "Itachi": "Itachi",
+    "Jiraiya": "Jiraiya",
+    "Zoro": "Zoro",
+    "Nami": "Nami",
+    "Sanji": "Sanji",
+    "Chopper": "Chopper",
+    "Ash Ketchum": "Ash Ketchum",
+    "Misty": "Misty",
+    "Brock": "Brock",
+    "Meowth": "Meowth",
+    "Charizard": "Charizard",
+    "Bulbasaur": "Bulbasaur",
+    "Squirtle": "Squirtle",
+    "Charmander": "Charmander",
+    "Eevee": "Eevee",
+    "Mewtwo": "Mewtwo",
+    "Jigglypuff": "Jigglypuff",
+    "Snorlax": "Snorlax",
+    "Seiya": {
+      "name": "Pegasus Seiya",
+      "aliases": [
+        "Seiya"
+      ]
+    },
+    "Sakura Kinomoto": {
+      "name": "Sakura Kinomoto",
+      "aliases": [
+        "Cardcaptor Sakura"
+      ]
+    },
+    "Conan Edogawa": {
+      "name": "Conan Edogawa",
+      "aliases": [
+        "Detective Conan",
+        "Shinichi Kudo",
+        "Jimmy Kudo"
+      ]
+    },
+    "Oliver Atom": {
+      "name": "Tsubasa Ozora",
+      "aliases": [
+        "Captain Tsubasa",
+        "Oliver Atom"
+      ]
+    },
+    "Benji Price": {
+      "name": "Genzo Wakabayashi",
+      "aliases": [
+        "Benji Price"
+      ]
+    },
+    "Nobita": {
+      "name": "Nobita",
+      "aliases": [
+        "Nobita Nobi",
+        "Noby"
+      ]
+    },
+    "Light Yagami": "Light Yagami",
+    "L": "L",
+    "Ryuk": "Ryuk",
+    "Eren Jaeger": {
+      "name": "Eren Yeager",
+      "aliases": [
+        "Eren Jaeger",
+        "Eren"
+      ]
+    },
+    "Mikasa": "Mikasa",
+    "Levi Ackerman": "Levi Ackerman",
+    "Tanjiro": "Tanjiro",
+    "Nezuko": "Nezuko",
+    "Saitama": "Saitama",
+    "Gojo": {
+      "name": "Satoru Gojo",
+      "aliases": [
+        "Gojo"
+      ]
+    },
+    "Edward Elric": "Edward Elric",
+    "Inuyasha": "Inuyasha",
+    "Ranma": "Ranma",
+    "Mazinger Z": "Mazinger Z",
+    "Marco": "Marco",
+    "Maya la abeja": "Maya the Bee",
+    "Willy Fog": "Willy Fog",
+    "D'Artacán": "Dogtanian",
+    "David el Gnomo": "David the Gnome",
+    "Vicky el Vikingo": {
+      "name": "Vicky the Viking",
+      "aliases": [
+        "Vic the Viking"
+      ]
+    },
+    "Wario": "Wario",
+    "Waluigi": "Waluigi",
+    "Toad": "Toad",
+    "Diddy Kong": "Diddy Kong",
+    "Kirby": "Kirby",
+    "Samus Aran": "Samus Aran",
+    "Ganondorf": "Ganondorf",
+    "Tails": "Tails",
+    "Knuckles": "Knuckles",
+    "Eggman": {
+      "name": "Dr. Eggman",
+      "aliases": [
+        "Doctor Robotnik",
+        "Eggman"
+      ]
+    },
+    "Shadow": {
+      "name": "Shadow the Hedgehog",
+      "aliases": [
+        "Shadow"
+      ]
+    },
+    "Crash Bandicoot": "Crash Bandicoot",
+    "Spyro": "Spyro",
+    "Kratos": "Kratos",
+    "Master Chief": "Master Chief",
+    "Solid Snake": "Solid Snake",
+    "Nathan Drake": "Nathan Drake",
+    "Joel": "Joel",
+    "Ellie": "Ellie",
+    "Ryu": "Ryu",
+    "Ken Masters": "Ken Masters",
+    "Chun-Li": "Chun-Li",
+    "Blanka": "Blanka",
+    "Scorpion": "Scorpion",
+    "Sub-Zero": "Sub-Zero",
+    "Cloud Strife": "Cloud Strife",
+    "Sephiroth": "Sephiroth",
+    "Mega Man": "Mega Man",
+    "Ezio Auditore": "Ezio Auditore",
+    "Altaïr": {
+      "name": "Altaïr",
+      "aliases": [
+        "Altaïr Ibn-La'Ahad"
+      ]
+    },
+    "Geralt de Rivia": {
+      "name": "Geralt of Rivia",
+      "aliases": [
+        "Geralt"
+      ]
+    },
+    "Arthur Morgan": "Arthur Morgan",
+    "Carl Johnson": "Carl Johnson",
+    "Tommy Vercetti": "Tommy Vercetti",
+    "Steve": {
+      "name": "Steve",
+      "aliases": [
+        "Minecraft Steve"
+      ]
+    },
+    "Creeper": "Creeper",
+    "Leon S. Kennedy": "Leon S. Kennedy",
+    "Jill Valentine": "Jill Valentine",
+    "Rayman": "Rayman",
+    "Jesse Pinkman": "Jesse Pinkman",
+    "Saul Goodman": "Saul Goodman",
+    "Gus Fring": "Gus Fring",
+    "Cersei Lannister": "Cersei Lannister",
+    "Jaime Lannister": "Jaime Lannister",
+    "Arya Stark": "Arya Stark",
+    "Sansa Stark": "Sansa Stark",
+    "Ned Stark": "Ned Stark",
+    "Khal Drogo": "Khal Drogo",
+    "Bran Stark": "Bran Stark",
+    "Mike Wheeler": "Mike Wheeler",
+    "Dustin Henderson": "Dustin Henderson",
+    "Vecna": {
+      "name": "Vecna",
+      "aliases": [
+        "Henry Creel"
+      ]
+    },
+    "Demogorgon": "Demogorgon",
+    "Will Byers": "Will Byers",
+    "Jim Hopper": {
+      "name": "Jim Hopper",
+      "aliases": [
+        "Chief Hopper"
+      ]
+    },
+    "Steve Harrington": "Steve Harrington",
+    "Rachel Green": "Rachel Green",
+    "Ross Geller": "Ross Geller",
+    "Monica Geller": "Monica Geller",
+    "Chandler Bing": {
+      "name": "Chandler Bing",
+      "aliases": [
+        "Chandler"
+      ]
+    },
+    "Joey Tribbiani": "Joey Tribbiani",
+    "Phoebe Buffay": "Phoebe Buffay",
+    "Barney Stinson": "Barney Stinson",
+    "Ted Mosby": "Ted Mosby",
+    "Leonard Hofstadter": "Leonard Hofstadter",
+    "Penny": "Penny",
+    "Howard Wolowitz": "Howard Wolowitz",
+    "Raj Koothrappali": "Raj Koothrappali",
+    "Michael Scott": "Michael Scott",
+    "Dwight Schrute": "Dwight Schrute",
+    "Gregory House": {
+      "name": "Dr. House",
+      "aliases": [
+        "Gregory House",
+        "House"
+      ]
+    },
+    "Meredith Grey": "Meredith Grey",
+    "Dexter Morgan": "Dexter Morgan",
+    "Jack Shepard": "Jack Shepard",
+    "John Locke": "John Locke",
+    "Michael Scofield": "Michael Scofield",
+    "Tokio": "Tokyo",
+    "El Profesor": "The Professor",
+    "Berlín": "Berlin",
+    "Nairobi": "Nairobi",
+    "Denver": "Denver",
+    "Rick Grimes": "Rick Grimes",
+    "Daryl Dixon": "Daryl Dixon",
+    "Negan": "Negan",
+    "Thomas Shelby": "Thomas Shelby",
+    "Ragnar Lothbrok": "Ragnar Lothbrok",
+    "Blair Waldorf": "Blair Waldorf",
+    "Serena van der Woodsen": "Serena van der Woodsen",
+    "Carrie Bradshaw": "Carrie Bradshaw",
+    "Fox Mulder": "Fox Mulder",
+    "Dana Scully": "Dana Scully",
+    "MacGyver": "MacGyver",
+    "Michael Knight": "Michael Knight",
+    "Kitt": "KITT",
+    "M.A. Barracus": {
+      "name": "B.A. Baracus",
+      "aliases": [
+        "Mr. T"
+      ]
+    },
+    "Hannibal Smith": "Hannibal Smith",
+    "El Príncipe de Bel-Air": {
+      "name": "The Fresh Prince of Bel-Air",
+      "aliases": [
+        "Fresh Prince"
+      ]
+    },
+    "Carlton Banks": "Carlton Banks",
+    "Steve Urkel": "Steve Urkel",
+    "Alf": "ALF",
+    "Quico": "Quico",
+    "La Chilindrina": {
+      "name": "La Chilindrina",
+      "aliases": [
+        "Chilindrina"
+      ]
+    },
+    "Don Ramón": "Don Ramón",
+    "Profesor Jirafales": {
+      "name": "Professor Jirafales",
+      "aliases": [
+        "Profesor Jirafales"
+      ]
+    },
+    "Doña Florinda": "Doña Florinda",
+    "La Bruja del 71": {
+      "name": "La Bruja del 71",
+      "aliases": [
+        "Doña Clotilde",
+        "The Witch of 71"
+      ]
+    },
+    "Señor Barriga": "Señor Barriga",
+    "Ñoño": "Ñoño",
+    "Betty la fea": {
+      "name": "Betty la Fea",
+      "aliases": [
+        "Beatriz Pinzón",
+        "Ugly Betty"
+      ]
+    },
+    "Don Armando": "Don Armando",
+    "Homero Addams": {
+      "name": "Gomez Addams",
+      "aliases": [
+        "Gomez"
+      ]
+    },
+    "Morticia Addams": {
+      "name": "Morticia Addams",
+      "aliases": [
+        "Morticia"
+      ]
+    },
+    "Tío Fétido": {
+      "name": "Uncle Fester",
+      "aliases": [
+        "Fester"
+      ]
+    },
+    "Largo": "Lurch",
+    "Dedos": {
+      "name": "Thing",
+      "aliases": [
+        "Thing Addams"
+      ]
+    },
+    "Susanita": "Susanita",
+    "Manolito": "Manolito",
+    "Felipe": "Felipe",
+    "Libertad": "Libertad",
+    "Miguelito": "Miguelito",
+    "Guille": "Guille",
+    "Inodoro Pereyra": "Inodoro Pereyra",
+    "Patoruzú": "Patoruzú",
+    "Patoruzito": "Patoruzito",
+    "Isidoro Cañones": "Isidoro Cañones",
+    "Isidorito": "Isidorito",
+    "Gaturro": "Gaturro",
+    "El Eternauta": {
+      "name": "The Eternaut",
+      "aliases": [
+        "El Eternauta",
+        "Juan Salvo"
+      ]
+    },
+    "Kalimán": "Kalimán",
+    "Memín Pinguín": "Memín Pinguín",
+    "Paquita Salas": "Paquita Salas",
+    "Juan Cuesta": "Juan Cuesta",
+    "Emilio": "Emilio",
+    "Belén": "Belén",
+    "Antonio Recio": "Antonio Recio",
+    "Amador Rivas": "Amador Rivas",
+    "Antonio Alcántara": "Antonio Alcántara",
+    "Luisma": "Luisma",
+    "Torrente": "Torrente",
+    "Manolito Gafotas": "Manolito Gafotas",
+    "Dulcinea": "Dulcinea",
+    "Rocinante": "Rocinante",
+    "Don Juan": {
+      "name": "Don Juan",
+      "aliases": [
+        "Don Juan Tenorio"
+      ]
+    },
+    "Celestina": "Celestina",
+    "Lazarillo de Tormes": {
+      "name": "Lazarillo de Tormes",
+      "aliases": [
+        "Lazarillo"
+      ]
+    },
+    "Hamlet": "Hamlet",
+    "Otelo": "Othello",
+    "Macbeth": "Macbeth",
+    "Lady Macbeth": "Lady Macbeth",
+    "Ofelia": "Ophelia",
+    "Shylock": "Shylock",
+    "Rey Lear": "King Lear",
+    "Doctor Watson": {
+      "name": "Dr. Watson",
+      "aliases": [
+        "John Watson",
+        "Watson"
+      ]
+    },
+    "Moriarty": {
+      "name": "Professor Moriarty",
+      "aliases": [
+        "Moriarty"
+      ]
+    },
+    "Hércules Poirot": {
+      "name": "Hercule Poirot",
+      "aliases": [
+        "Poirot"
+      ]
+    },
+    "Miss Marple": "Miss Marple",
+    "D'Artagnan": "D'Artagnan",
+    "Athos": "Athos",
+    "Porthos": "Porthos",
+    "Aramis": "Aramis",
+    "Milady de Winter": "Milady de Winter",
+    "Conde de Montecristo": {
+      "name": "The Count of Monte Cristo",
+      "aliases": [
+        "Edmond Dantès"
+      ]
+    },
+    "Jean Valjean": "Jean Valjean",
+    "Javert": "Javert",
+    "Cosette": "Cosette",
+    "Phileas Fogg": "Phileas Fogg",
+    "Passepartout": "Passepartout",
+    "Capitán Nemo": "Captain Nemo",
+    "Capitán Ahab": {
+      "name": "Captain Ahab",
+      "aliases": [
+        "Ahab"
+      ]
+    },
+    "Moby Dick": "Moby Dick",
+    "Robinson Crusoe": "Robinson Crusoe",
+    "Viernes": {
+      "name": "Friday",
+      "aliases": [
+        "Man Friday"
+      ]
+    },
+    "Gulliver": {
+      "name": "Gulliver",
+      "aliases": [
+        "Lemuel Gulliver"
+      ]
+    },
+    "Long John Silver": "Long John Silver",
+    "Jim Hawkins": "Jim Hawkins",
+    "Tom Sawyer": "Tom Sawyer",
+    "Huckleberry Finn": "Huckleberry Finn",
+    "Oliver Twist": "Oliver Twist",
+    "Ebenezer Scrooge": "Ebenezer Scrooge",
+    "David Copperfield": "David Copperfield",
+    "Dr. Jekyll": {
+      "name": "Dr. Jekyll",
+      "aliases": [
+        "Henry Jekyll"
+      ]
+    },
+    "Mr. Hyde": {
+      "name": "Mr. Hyde",
+      "aliases": [
+        "Edward Hyde"
+      ]
+    },
+    "Dorian Gray": "Dorian Gray",
+    "Hombre Invisible": "The Invisible Man",
+    "Elizabeth Bennet": "Elizabeth Bennet",
+    "Mr. Darcy": {
+      "name": "Mr. Darcy",
+      "aliases": [
+        "Fitzwilliam Darcy"
+      ]
+    },
+    "Heathcliff": "Heathcliff",
+    "Jane Eyre": "Jane Eyre",
+    "Emma Bovary": {
+      "name": "Emma Bovary",
+      "aliases": [
+        "Madame Bovary"
+      ]
+    },
+    "Ana Karenina": "Anna Karenina",
+    "Raskólnikov": "Raskolnikov",
+    "Gatsby": {
+      "name": "Jay Gatsby",
+      "aliases": [
+        "The Great Gatsby",
+        "Gatsby"
+      ]
+    },
+    "Holden Caulfield": "Holden Caulfield",
+    "Lolita": "Lolita",
+    "El Principito": "The Little Prince",
+    "Fantasma de la Ópera": "The Phantom of the Opera",
+    "Aureliano Buendía": "Aureliano Buendía",
+    "Úrsula Iguarán": "Úrsula Iguarán",
+    "Pippi Calzaslargas": {
+      "name": "Pippi Longstocking",
+      "aliases": [
+        "Pippi"
+      ]
+    },
+    "Momo": "Momo",
+    "Bastian": "Bastian",
+    "Atreyu": "Atreyu",
+    "Fújur": {
+      "name": "Falkor",
+      "aliases": [
+        "Falkor the Luckdragon"
+      ]
+    },
+    "Gerónimo Stilton": "Geronimo Stilton",
+    "Greg Heffley": "Greg Heffley",
+    "Capitán Calzoncillos": "Captain Underpants",
+    "Percy Jackson": "Percy Jackson",
+    "Lisbeth Salander": "Lisbeth Salander",
+    "Robert Langdon": "Robert Langdon",
+    "Hansel": "Hansel",
+    "Gretel": "Gretel",
+    "Patito Feo": "The Ugly Duckling",
+    "Pulgarcito": {
+      "name": "Tom Thumb",
+      "aliases": [
+        "Hop-o'-My-Thumb"
+      ]
+    },
+    "Pulgarcita": "Thumbelina",
+    "Hada Madrina": "Fairy Godmother",
+    "Príncipe Azul": "Prince Charming",
+    "Flautista de Hamelín": {
+      "name": "The Pied Piper of Hamelin",
+      "aliases": [
+        "Pied Piper"
+      ]
+    },
+    "Alí Babá": "Ali Baba",
+    "Simbad": {
+      "name": "Sinbad",
+      "aliases": [
+        "Sinbad the Sailor"
+      ]
+    },
+    "Sherezade": "Scheherazade",
+    "Barba Azul": "Bluebeard",
+    "Rumpelstiltskin": "Rumpelstiltskin",
+    "Hombre del Saco": {
+      "name": "The Bogeyman",
+      "aliases": [
+        "Boogeyman",
+        "The Sack Man"
+      ]
+    },
+    "Coco": {
+      "name": "El Coco",
+      "aliases": [
+        "El Cuco"
+      ]
+    },
+    "Los tres cerditos": {
+      "name": "The Three Little Pigs",
+      "aliases": [
+        "3 Little Pigs"
+      ]
+    },
+    "Peter Rabbit": "Peter Rabbit",
+    "Paddington": {
+      "name": "Paddington Bear",
+      "aliases": [
+        "Paddington"
+      ]
+    },
+    "Charlie Bucket": "Charlie Bucket",
+    "Oompa Loompa": "Oompa Loompa",
+    "Señorita Trunchbull": {
+      "name": "Miss Trunchbull",
+      "aliases": [
+        "Agatha Trunchbull"
+      ]
+    },
+    "Aslan": "Aslan",
+    "Lucy Pevensie": "Lucy Pevensie",
+    "Bruja Blanca": {
+      "name": "The White Witch",
+      "aliases": [
+        "Jadis"
+      ]
+    },
+    "Babar": {
+      "name": "Babar the Elephant",
+      "aliases": [
+        "Babar"
+      ]
+    },
+    "Topo Gigio": "Topo Gigio",
+    "Don Pimpón": "Don Pimpón",
+    "Espinete": "Espinete",
+    "Chema": "Chema",
+    "Kent Brockman": "Kent Brockman",
+    "Otto Mann": "Otto Mann",
+    "Patty Bouvier": "Patty Bouvier",
+    "Selma Bouvier": "Selma Bouvier",
+    "Edna Krabappel": "Edna Krabappel",
+    "Willie": "Groundskeeper Willie",
+    "Troy McClure": "Troy McClure",
+    "Lionel Hutz": "Lionel Hutz",
+    "Nibbler": "Nibbler",
+    "Amy Wong": "Amy Wong",
+    "Hermes Conrad": "Hermes Conrad",
+    "Glenn Quagmire": "Glenn Quagmire",
+    "Butters": {
+      "name": "Butters Stotch",
+      "aliases": [
+        "Butters"
+      ]
+    },
+    "Clarabella": {
+      "name": "Clarabelle Cow",
+      "aliases": [
+        "Clarabelle"
+      ]
+    },
+    "José Carioca": "José Carioca",
+    "Panchito Pistoles": "Panchito Pistoles",
+    "Ludwig von Drake": "Ludwig von Drake",
+    "Launchpad McQuack": "Launchpad McQuack",
+    "Merlín": {
+      "name": "Merlin",
+      "aliases": [
+        "Merlin the Wizard"
+      ]
+    },
+    "Madame Mim": "Madam Mim",
+    "Yzma": "Yzma",
+    "Kronk": "Kronk",
+    "Doctor Facilier": {
+      "name": "Dr. Facilier",
+      "aliases": [
+        "The Shadow Man"
+      ]
+    },
+    "Madre Gothel": "Mother Gothel",
+    "Flynn Rider": "Flynn Rider",
+    "Pascal": "Pascal",
+    "Tamatoa": "Tamatoa",
+    "Hans": {
+      "name": "Hans",
+      "aliases": [
+        "Prince Hans"
+      ]
+    },
+    "Te Fiti": "Te Fiti",
+    "Randall Boggs": "Randall Boggs",
+    "Hopper": "Hopper",
+    "Flik": "Flik",
+    "Syndrome": "Syndrome",
+    "Anton Ego": "Anton Ego",
+    "Linguini": "Linguini",
+    "Auguste Gusteau": "Auguste Gusteau",
+    "Bing Bong": "Bing Bong",
+    "Ernesto de la Cruz": "Ernesto de la Cruz",
+    "Ellie Fredricksen": "Ellie Fredricksen",
+    "Dug": "Dug",
+    "Sid Phillips": "Sid Phillips",
+    "Bo Peep": {
+      "name": "Bo Peep",
+      "aliases": [
+        "Little Bo Peep"
+      ]
+    },
+    "Forky": "Forky",
+    "Slinky": {
+      "name": "Slinky Dog",
+      "aliases": [
+        "Slinky"
+      ]
+    },
+    "Hamm": "Hamm",
+    "Zurg": {
+      "name": "Zurg",
+      "aliases": [
+        "Emperor Zurg"
+      ]
+    },
+    "Kevin": {
+      "name": "Kevin",
+      "aliases": [
+        "Kevin the Minion"
+      ]
+    },
+    "Stuart": "Stuart",
+    "Dave": "Dave",
+    "Tai Lung": "Tai Lung",
+    "Oogway": {
+      "name": "Master Oogway",
+      "aliases": [
+        "Oogway"
+      ]
+    },
+    "Tigresa": {
+      "name": "Tigress",
+      "aliases": [
+        "Master Tigress"
+      ]
+    },
+    "Kitty Zarpas Suaves": "Kitty Softpaws",
+    "Humpty Dumpty": "Humpty Dumpty",
+    "Jack Torrance": "Jack Torrance",
+    "Carrie": "Carrie",
+    "Regan": "Regan MacNeil",
+    "Damien": {
+      "name": "Damien Thorn",
+      "aliases": [
+        "Damien"
+      ]
+    },
+    "Nosferatu": {
+      "name": "Nosferatu",
+      "aliases": [
+        "Count Orlok"
+      ]
+    },
+    "Van Helsing": "Van Helsing",
+    "Renfield": "Renfield",
+    "Mina Harker": "Mina Harker",
+    "Jonathan Harker": "Jonathan Harker",
+    "Lestat": "Lestat",
+    "Imhotep": "Imhotep",
+    "Hombre Lobo": {
+      "name": "The Wolf Man",
+      "aliases": [
+        "Werewolf",
+        "The Wolfman"
+      ]
+    },
+    "Gizmo": "Gizmo",
+    "Jareth": {
+      "name": "Jareth",
+      "aliases": [
+        "The Goblin King"
+      ]
+    },
+    "Sarah Connor": "Sarah Connor",
+    "John Connor": "John Connor",
+    "T-1000": "T-1000",
+    "Rick Deckard": "Rick Deckard",
+    "Roy Batty": "Roy Batty",
+    "HAL 9000": "HAL 9000",
+    "Snake Plissken": "Snake Plissken",
+    "Max Rockatansky": "Max Rockatansky",
+    "Imperator Furiosa": "Imperator Furiosa",
+    "Inmortan Joe": "Immortan Joe",
+    "Tyler Durden": "Tyler Durden",
+    "Travis Bickle": "Travis Bickle",
+    "Jules Winnfield": "Jules Winnfield",
+    "Mia Wallace": "Mia Wallace",
+    "Hans Landa": "Hans Landa",
+    "Django": "Django",
+    "El Nota": {
+      "name": "The Dude",
+      "aliases": [
+        "Jeffrey Lebowski",
+        "The Big Lebowski"
+      ]
+    },
+    "Patrick Bateman": "Patrick Bateman",
+    "Keyser Söze": "Keyser Söze",
+    "Gordon Gekko": "Gordon Gekko",
+    "Alex DeLarge": "Alex DeLarge",
+    "Vivian Ward": "Vivian Ward",
+    "Bridget Jones": "Bridget Jones",
+    "Amélie Poulain": {
+      "name": "Amélie",
+      "aliases": [
+        "Amélie Poulain"
+      ]
+    },
+    "Baby Houseman": {
+      "name": "Baby Houseman",
+      "aliases": [
+        "Baby"
+      ]
+    },
+    "Danny Zuko": "Danny Zuko",
+    "Sandy Olsson": "Sandy Olsson",
+    "Tony Manero": "Tony Manero",
+    "Ferris Bueller": "Ferris Bueller",
+    "Kevin McCallister": "Kevin McCallister",
+    "Regina George": "Regina George",
+    "Elle Woods": "Elle Woods",
+    "Miranda Priestly": "Miranda Priestly",
+    "Andy Dufresne": "Andy Dufresne",
+    "Clarice Starling": "Clarice Starling",
+    "Anton Chigurh": "Anton Chigurh",
+    "Jack Bauer": "Jack Bauer",
+    "Goldfinger": "Goldfinger",
+    "Blofeld": "Blofeld",
+    "M": "M",
+    "Q": "Q",
+    "Moneypenny": {
+      "name": "Miss Moneypenny",
+      "aliases": [
+        "Moneypenny"
+      ]
+    },
+    "Jaws": "Jaws",
+    "Cedric Diggory": "Cedric Diggory",
+    "Cho Chang": "Cho Chang",
+    "Fred Weasley": "Fred Weasley",
+    "George Weasley": "George Weasley",
+    "Molly Weasley": "Molly Weasley",
+    "Lucius Malfoy": "Lucius Malfoy",
+    "Remus Lupin": "Remus Lupin",
+    "Dudley Dursley": "Dudley Dursley",
+    "Fawkes": {
+      "name": "Fawkes",
+      "aliases": [
+        "Fawkes the Phoenix"
+      ]
+    },
+    "Newt Scamander": "Newt Scamander",
+    "Merry": {
+      "name": "Merry Brandybuck",
+      "aliases": [
+        "Merry",
+        "Meriadoc Brandybuck"
+      ]
+    },
+    "Pippin": {
+      "name": "Pippin Took",
+      "aliases": [
+        "Pippin",
+        "Peregrin Took"
+      ]
+    },
+    "Éowyn": "Éowyn",
+    "Faramir": "Faramir",
+    "Elrond": "Elrond",
+    "Smaug": "Smaug",
+    "Thorin": {
+      "name": "Thorin Oakenshield",
+      "aliases": [
+        "Thorin"
+      ]
+    },
+    "Balrog": "Balrog",
+    "Tom Bombadil": "Tom Bombadil",
+    "Bárbol": "Treebeard",
+    "Qui-Gon Jinn": "Qui-Gon Jinn",
+    "Mace Windu": "Mace Windu",
+    "Conde Dooku": "Count Dooku",
+    "General Grievous": "General Grievous",
+    "Ewok Wicket": {
+      "name": "Wicket the Ewok",
+      "aliases": [
+        "Wicket",
+        "Ewok"
+      ]
+    },
+    "Jyn Erso": "Jyn Erso",
+    "Cassian Andor": "Cassian Andor",
+    "Grand Moff Tarkin": "Grand Moff Tarkin",
+    "Thrawn": "Thrawn",
+    "Ultrón": "Ultron",
+    "Jarvis": "Jarvis",
+    "Pepper Potts": "Pepper Potts",
+    "Happy Hogan": "Happy Hogan",
+    "Bucky Barnes": {
+      "name": "Bucky Barnes",
+      "aliases": [
+        "Winter Soldier"
+      ]
+    },
+    "Falcon": {
+      "name": "Falcon",
+      "aliases": [
+        "Sam Wilson"
+      ]
+    },
+    "Hela": "Hela",
+    "Valkiria": "Valkyrie",
+    "Nébula": "Nebula",
+    "Mantis": "Mantis",
+    "Yondu": "Yondu",
+    "Shuri": "Shuri",
+    "Killmonger": "Killmonger",
+    "Shang-Chi": "Shang-Chi",
+    "Wong": "Wong",
+    "Dormammu": "Dormammu",
+    "Galactus": "Galactus",
+    "Kingpin": "Kingpin",
+    "Bullseye": "Bullseye",
+    "Elektra": "Elektra",
+    "Jessica Jones": "Jessica Jones",
+    "Luke Cage": "Luke Cage",
+    "Electro": "Electro",
+    "Mysterio": "Mysterio",
+    "El Lagarto": {
+      "name": "The Lizard",
+      "aliases": [
+        "Curt Connors"
+      ]
+    },
+    "Hombre de Arena": {
+      "name": "Sandman (Spider-Man)",
+      "aliases": [
+        "Flint Marko"
+      ]
+    },
+    "El Buitre": {
+      "name": "Vulture",
+      "aliases": [
+        "Adrian Toomes"
+      ]
+    },
+    "Rhino": "Rhino",
+    "Kraven": {
+      "name": "Kraven the Hunter",
+      "aliases": [
+        "Kraven"
+      ]
+    },
+    "Carnage": "Carnage",
+    "Tía May": {
+      "name": "Aunt May",
+      "aliases": [
+        "May Parker"
+      ]
+    },
+    "J. Jonah Jameson": "J. Jonah Jameson",
+    "Rondador Nocturno": {
+      "name": "Nightcrawler",
+      "aliases": [
+        "Kurt Wagner"
+      ]
+    },
+    "Coloso": "Colossus",
+    "Gambito": "Gambit",
+    "Pícara": "Rogue",
+    "Mariposa Mental": "Psylocke",
+    "Júbilo": "Jubilee",
+    "Dientes de Sable": "Sabretooth",
+    "Cable": "Cable",
+    "Apocalipsis": "Apocalypse",
+    "Juggernaut": "Juggernaut",
+    "Namor": "Namor",
+    "Blade": "Blade",
+    "Caballero Luna": {
+      "name": "Moon Knight",
+      "aliases": [
+        "Marc Spector"
+      ]
+    },
+    "She-Hulk": "She-Hulk",
+    "Ms. Marvel": {
+      "name": "Ms. Marvel",
+      "aliases": [
+        "Kamala Khan"
+      ]
+    },
+    "Darkseid": "Darkseid",
+    "Doomsday": "Doomsday",
+    "Brainiac": "Brainiac",
+    "General Zod": "General Zod",
+    "Jimmy Olsen": "Jimmy Olsen",
+    "Nightwing": "Nightwing",
+    "Comisario Gordon": {
+      "name": "Commissioner Gordon",
+      "aliases": [
+        "Jim Gordon",
+        "James Gordon"
+      ]
+    },
+    "Ra's al Ghul": "Ra's al Ghul",
+    "Mr. Freeze": {
+      "name": "Mr. Freeze",
+      "aliases": [
+        "Victor Fries"
+      ]
+    },
+    "Killer Croc": "Killer Croc",
+    "Deathstroke": "Deathstroke",
+    "Peacemaker": "Peacemaker",
+    "John Constantine": "John Constantine",
+    "La Cosa del Pantano": "Swamp Thing",
+    "Sandman": {
+      "name": "Sandman",
+      "aliases": [
+        "Dream of the Endless"
+      ]
+    },
+    "Doctor Manhattan": "Doctor Manhattan",
+    "Ozymandias": "Ozymandias",
+    "Black Adam": "Black Adam",
+    "Zatanna": "Zatanna",
+    "Raven": "Raven",
+    "Starfire": "Starfire",
+    "Beast Boy": "Beast Boy",
+    "Corto Maltés": "Corto Maltese",
+    "Blacksad": "Blacksad",
+    "Mandrake": {
+      "name": "Mandrake the Magician",
+      "aliases": [
+        "Mandrake"
+      ]
+    },
+    "The Phantom": "The Phantom",
+    "Flash Gordon": "Flash Gordon",
+    "Dick Tracy": "Dick Tracy",
+    "Príncipe Valiente": "Prince Valiant",
+    "Jabato": "Jabato",
+    "Roberto Alcázar": "Roberto Alcázar",
+    "Pedrín": "Pedrín",
+    "El Guerrero del Antifaz": {
+      "name": "El Guerrero del Antifaz",
+      "aliases": [
+        "The Masked Warrior"
+      ]
+    },
+    "Barbarella": "Barbarella",
+    "Conan el Bárbaro": {
+      "name": "Conan the Barbarian",
+      "aliases": [
+        "Conan"
+      ]
+    },
+    "Red Sonja": "Red Sonja",
+    "Spirou": "Spirou",
+    "Fantasio": "Fantasio",
+    "Marsupilami": "Marsupilami",
+    "Gastón Lafitte": {
+      "name": "Gaston Lagaffe",
+      "aliases": [
+        "Gomer Goof"
+      ]
+    },
+    "Iznogud": "Iznogud",
+    "Hernández": {
+      "name": "Thomson",
+      "aliases": [
+        "Thomson and Thompson"
+      ]
+    },
+    "Fernández": "Thompson",
+    "Tornasol": {
+      "name": "Professor Calculus",
+      "aliases": [
+        "Cuthbert Calculus",
+        "Calculus"
+      ]
+    },
+    "Bianca Castafiore": "Bianca Castafiore",
+    "Asurancetúrix": "Cacofonix",
+    "Abraracúrcix": "Vitalstatistix",
+    "Gargamel": "Gargamel",
+    "Azrael": "Azrael",
+    "Pitufo Gruñón": "Grouchy Smurf",
+    "Rantanplán": {
+      "name": "Rantanplan",
+      "aliases": [
+        "Rin Tin Can"
+      ]
+    },
+    "Joe Dalton": "Joe Dalton",
+    "El Superintendente Vicente": "El Superintendente Vicente",
+    "Profesor Bacterio": "Profesor Bacterio",
+    "Doña Urraca": "Doña Urraca",
+    "Las Hermanas Gilda": "Las Hermanas Gilda",
+    "La familia Ulises": "La familia Ulises",
+    "Pepe Gotera": "Pepe Gotera",
+    "Otilio": "Otilio",
+    "Makinavaja": "Makinavaja",
+    "Makoki": "Makoki",
+    "Lucy van Pelt": {
+      "name": "Lucy van Pelt",
+      "aliases": [
+        "Lucy"
+      ]
+    },
+    "Linus": "Linus",
+    "Schroeder": "Schroeder",
+    "Woodstock": "Woodstock",
+    "Patty Pimienta": "Peppermint Patty",
+    "Odie": "Odie",
+    "Jon Arbuckle": "Jon Arbuckle",
+    "Félix el Gato": "Felix the Cat",
+    "Casper": {
+      "name": "Casper the Friendly Ghost",
+      "aliases": [
+        "Casper"
+      ]
+    },
+    "Droopy": "Droopy",
+    "Mr. Magoo": "Mr. Magoo",
+    "Pierre Nodoyuna": "Dick Dastardly",
+    "Patán": "Muttley",
+    "Penélope Glamour": "Penelope Pitstop",
+    "Huckleberry Hound": "Huckleberry Hound",
+    "Maguila Gorila": "Magilla Gorilla",
+    "Súper Ratón": "Mighty Mouse",
+    "Super Sónico": "George Jetson",
+    "Leoncio": "Lippy the Lion",
+    "Tristón": "Hardy Har Har",
+    "Gallo Claudio": "Foghorn Leghorn",
+    "Sam Bigotes": "Yosemite Sam",
+    "Pinky": "Pinky",
+    "Cerebro": {
+      "name": "Brain",
+      "aliases": [
+        "The Brain"
+      ]
+    },
+    "Lion-O": "Lion-O",
+    "Mumm-Ra": "Mumm-Ra",
+    "She-Ra": "She-Ra",
+    "Starscream": "Starscream",
+    "Shredder": "Shredder",
+    "April O'Neil": "April O'Neil",
+    "Krang": "Krang",
+    "Samurai Jack": "Samurai Jack",
+    "Aku": "Aku",
+    "Dee Dee": "Dee Dee",
+    "Pollo": "Chicken",
+    "Vaca": "Cow",
+    "Edd": {
+      "name": "Edd",
+      "aliases": [
+        "Double D"
+      ]
+    },
+    "Billy": "Billy",
+    "Mandy": "Mandy",
+    "Mordecai": "Mordecai",
+    "Rigby": "Rigby",
+    "Darwin": {
+      "name": "Darwin Watterson",
+      "aliases": [
+        "Darwin"
+      ]
+    },
+    "Steven Universe": "Steven Universe",
+    "Garnet": "Garnet",
+    "Bill Cipher": "Bill Cipher",
+    "Dipper": {
+      "name": "Dipper Pines",
+      "aliases": [
+        "Dipper"
+      ]
+    },
+    "Mabel": {
+      "name": "Mabel Pines",
+      "aliases": [
+        "Mabel"
+      ]
+    },
+    "Star Butterfly": "Star Butterfly",
+    "Luz Noceda": "Luz Noceda",
+    "Aang": {
+      "name": "Aang",
+      "aliases": [
+        "Avatar Aang"
+      ]
+    },
+    "Katara": "Katara",
+    "Zuko": "Zuko",
+    "Toph": {
+      "name": "Toph Beifong",
+      "aliases": [
+        "Toph"
+      ]
+    },
+    "Korra": {
+      "name": "Korra",
+      "aliases": [
+        "Avatar Korra"
+      ]
+    },
+    "Jimmy Neutrón": "Jimmy Neutron",
+    "Danny Phantom": "Danny Phantom",
+    "Arnold": {
+      "name": "Arnold",
+      "aliases": [
+        "Hey Arnold",
+        "Arnold Shortman"
+      ]
+    },
+    "Helga": "Helga",
+    "Tommy Pickles": "Tommy Pickles",
+    "Angelica Pickles": {
+      "name": "Angelica Pickles",
+      "aliases": [
+        "Angelica"
+      ]
+    },
+    "Invasor Zim": {
+      "name": "Invader Zim",
+      "aliases": [
+        "Zim"
+      ]
+    },
+    "Rocko": "Rocko",
+    "Daria": {
+      "name": "Daria",
+      "aliases": [
+        "Daria Morgendorffer"
+      ]
+    },
+    "BoJack Horseman": "BoJack Horseman",
+    "Archer": {
+      "name": "Archer",
+      "aliases": [
+        "Sterling Archer"
+      ]
+    },
+    "Homelander": "Homelander",
+    "Billy Butcher": "Billy Butcher",
+    "Omni-Man": "Omni-Man",
+    "Invencible": {
+      "name": "Invincible",
+      "aliases": [
+        "Mark Grayson"
+      ]
+    },
+    "Jinx": "Jinx",
+    "Vi": "Vi",
+    "Caitlyn": "Caitlyn",
+    "Chase": "Chase",
+    "Marshall": "Marshall",
+    "Skye": "Skye",
+    "Ryder": "Ryder",
+    "Kiki": "Kiki",
+    "Mononoke": {
+      "name": "San",
+      "aliases": [
+        "Princess Mononoke"
+      ]
+    },
+    "Howl": "Howl",
+    "Haku": "Haku",
+    "Yubaba": "Yubaba",
+    "Porco Rosso": "Porco Rosso",
+    "Nausicaä": "Nausicaä",
+    "Calcifer": "Calcifer",
+    "Ten Shin Han": {
+      "name": "Tien Shinhan",
+      "aliases": [
+        "Tien"
+      ]
+    },
+    "Yamcha": "Yamcha",
+    "Chaoz": "Chiaotzu",
+    "Androide 18": "Android 18",
+    "Androide 17": "Android 17",
+    "Chi-Chi": "Chi-Chi",
+    "Videl": "Videl",
+    "Bardock": "Bardock",
+    "Raditz": "Raditz",
+    "Nappa": "Nappa",
+    "Mr. Satán": {
+      "name": "Mr. Satan",
+      "aliases": [
+        "Hercule"
+      ]
+    },
+    "Beerus": "Beerus",
+    "Whis": "Whis",
+    "Gogeta": "Gogeta",
+    "Vegetto": "Vegito",
+    "Shenlong": "Shenron",
+    "Hinata": {
+      "name": "Hinata Hyuga",
+      "aliases": [
+        "Hinata"
+      ]
+    },
+    "Gaara": "Gaara",
+    "Rock Lee": "Rock Lee",
+    "Orochimaru": "Orochimaru",
+    "Madara": "Madara",
+    "Obito": {
+      "name": "Obito Uchiha",
+      "aliases": [
+        "Obito",
+        "Tobi"
+      ]
+    },
+    "Tsunade": "Tsunade",
+    "Minato": {
+      "name": "Minato Namikaze",
+      "aliases": [
+        "Minato"
+      ]
+    },
+    "Nico Robin": "Nico Robin",
+    "Usopp": "Usopp",
+    "Brook": "Brook",
+    "Franky": "Franky",
+    "Shanks": "Shanks",
+    "Portgas D. Ace": "Portgas D. Ace",
+    "Trafalgar Law": "Trafalgar Law",
+    "Boa Hancock": "Boa Hancock",
+    "Buggy": "Buggy",
+    "Giovanni": "Giovanni",
+    "Profesor Oak": "Professor Oak",
+    "Lucario": "Lucario",
+    "Greninja": "Greninja",
+    "Gengar": "Gengar",
+    "Psyduck": "Psyduck",
+    "Magikarp": "Magikarp",
+    "Gyarados": "Gyarados",
+    "Mew": "Mew",
+    "Lugia": "Lugia",
+    "Rayquaza": "Rayquaza",
+    "Togepi": "Togepi",
+    "Lapras": "Lapras",
+    "Vaporeon": "Vaporeon",
+    "Shiryu": {
+      "name": "Dragon Shiryu",
+      "aliases": [
+        "Shiryu"
+      ]
+    },
+    "Hyoga": {
+      "name": "Cygnus Hyoga",
+      "aliases": [
+        "Hyoga"
+      ]
+    },
+    "Shun": {
+      "name": "Andromeda Shun",
+      "aliases": [
+        "Shun"
+      ]
+    },
+    "Ikki": {
+      "name": "Phoenix Ikki",
+      "aliases": [
+        "Ikki"
+      ]
+    },
+    "Saori Kido": {
+      "name": "Saori Kido",
+      "aliases": [
+        "Athena"
+      ]
+    },
+    "Rei Hino": {
+      "name": "Sailor Mars",
+      "aliases": [
+        "Rei Hino",
+        "Raye"
+      ]
+    },
+    "Tuxedo Mask": {
+      "name": "Tuxedo Mask",
+      "aliases": [
+        "Mamoru Chiba",
+        "Darien"
+      ]
+    },
+    "Luna": "Luna",
+    "Shaoran": {
+      "name": "Syaoran Li",
+      "aliases": [
+        "Syaoran",
+        "Li Showron"
+      ]
+    },
+    "Kero": {
+      "name": "Kero",
+      "aliases": [
+        "Cerberus",
+        "Keroberos"
+      ]
+    },
+    "Shizuka": {
+      "name": "Shizuka Minamoto",
+      "aliases": [
+        "Shizuka"
+      ]
+    },
+    "Gigante": {
+      "name": "Gian",
+      "aliases": [
+        "Takeshi Goda",
+        "Big G"
+      ]
+    },
+    "Suneo": {
+      "name": "Suneo",
+      "aliases": [
+        "Suneo Honekawa",
+        "Sneech"
+      ]
+    },
+    "Misae": {
+      "name": "Misae Nohara",
+      "aliases": [
+        "Misae",
+        "Mitzi Nohara"
+      ]
+    },
+    "Hiroshi": {
+      "name": "Hiroshi Nohara",
+      "aliases": [
+        "Hiroshi"
+      ]
+    },
+    "Nevado": "Shiro",
+    "Himawari": "Himawari",
+    "Kogoro Mouri": {
+      "name": "Kogoro Mori",
+      "aliases": [
+        "Richard Moore"
+      ]
+    },
+    "Ran Mouri": {
+      "name": "Ran Mori",
+      "aliases": [
+        "Rachel Moore"
+      ]
+    },
+    "Mark Lenders": {
+      "name": "Kojiro Hyuga",
+      "aliases": [
+        "Mark Lenders"
+      ]
+    },
+    "Bruce Harper": {
+      "name": "Ryo Ishizaki",
+      "aliases": [
+        "Bruce Harper"
+      ]
+    },
+    "Arale": {
+      "name": "Arale Norimaki",
+      "aliases": [
+        "Arale"
+      ]
+    },
+    "Lum": {
+      "name": "Lum",
+      "aliases": [
+        "Lum Invader"
+      ]
+    },
+    "Ryo Saeba": "Ryo Saeba",
+    "Lupin III": {
+      "name": "Lupin III",
+      "aliases": [
+        "Lupin the Third",
+        "Lupin the 3rd"
+      ]
+    },
+    "Kenshiro": "Kenshiro",
+    "Rukia": "Rukia",
+    "Ichigo": "Ichigo",
+    "Gon Freecss": "Gon Freecss",
+    "Killua": "Killua",
+    "Hisoka": "Hisoka",
+    "Kurapika": "Kurapika",
+    "Natsu": {
+      "name": "Natsu Dragneel",
+      "aliases": [
+        "Natsu"
+      ]
+    },
+    "Roy Mustang": "Roy Mustang",
+    "Alphonse Elric": "Alphonse Elric",
+    "Winry": "Winry",
+    "Kenshin Himura": {
+      "name": "Kenshin Himura",
+      "aliases": [
+        "Kenshin",
+        "Samurai X"
+      ]
+    },
+    "Shinji Ikari": "Shinji Ikari",
+    "Rei Ayanami": "Rei Ayanami",
+    "Asuka Langley": "Asuka Langley",
+    "Spike Spiegel": "Spike Spiegel",
+    "Motoko Kusanagi": "Motoko Kusanagi",
+    "Kaneda": "Kaneda",
+    "Tetsuo": "Tetsuo",
+    "Deku": "Deku",
+    "Bakugo": {
+      "name": "Katsuki Bakugo",
+      "aliases": [
+        "Bakugo"
+      ]
+    },
+    "All Might": "All Might",
+    "Todoroki": {
+      "name": "Shoto Todoroki",
+      "aliases": [
+        "Todoroki"
+      ]
+    },
+    "Yuji Itadori": "Yuji Itadori",
+    "Sukuna": {
+      "name": "Sukuna",
+      "aliases": [
+        "Ryomen Sukuna"
+      ]
+    },
+    "Megumi Fushiguro": {
+      "name": "Megumi Fushiguro",
+      "aliases": [
+        "Megumi"
+      ]
+    },
+    "Nobara": {
+      "name": "Nobara Kugisaki",
+      "aliases": [
+        "Nobara"
+      ]
+    },
+    "Zenitsu": {
+      "name": "Zenitsu Agatsuma",
+      "aliases": [
+        "Zenitsu"
+      ]
+    },
+    "Inosuke": {
+      "name": "Inosuke Hashibira",
+      "aliases": [
+        "Inosuke"
+      ]
+    },
+    "Muzan": "Muzan",
+    "Rengoku": {
+      "name": "Kyojuro Rengoku",
+      "aliases": [
+        "Rengoku"
+      ]
+    },
+    "Denji": {
+      "name": "Denji",
+      "aliases": [
+        "Chainsaw Man"
+      ]
+    },
+    "Makima": "Makima",
+    "Pochita": "Pochita",
+    "Anya Forger": "Anya Forger",
+    "Loid Forger": "Loid Forger",
+    "Yor Forger": "Yor Forger",
+    "Frieren": "Frieren",
+    "Armin Arlert": "Armin Arlert",
+    "Guts": "Guts",
+    "Griffith": "Griffith",
+    "Alucard": "Alucard",
+    "Hanamichi Sakuragi": "Hanamichi Sakuragi",
+    "Kaede Rukawa": "Kaede Rukawa",
+    "Candy Candy": "Candy Candy",
+    "Terry Grandchester": "Terry Grandchester",
+    "Koji Kabuto": "Koji Kabuto",
+    "Afrodita A": "Aphrodite A",
+    "Clara": {
+      "name": "Clara Sesemann",
+      "aliases": [
+        "Clara"
+      ]
+    },
+    "Pedro": {
+      "name": "Peter the Goatherd",
+      "aliases": [
+        "Goat Peter"
+      ]
+    },
+    "Copito de Nieve": {
+      "name": "Snowflake",
+      "aliases": [
+        "Little Snow"
+      ]
+    },
+    "Señorita Rottenmeier": {
+      "name": "Miss Rottenmeier",
+      "aliases": [
+        "Fräulein Rottenmeier"
+      ]
+    },
+    "Amedio": "Amedio",
+    "Lady Oscar": {
+      "name": "Lady Oscar",
+      "aliases": [
+        "Oscar François de Jarjayes"
+      ]
+    },
+    "Rosalina": "Rosalina",
+    "Bowsy": "Bowser Jr.",
+    "Birdo": "Birdo",
+    "Goomba": "Goomba",
+    "Koopa": {
+      "name": "Koopa Troopa",
+      "aliases": [
+        "Koopa"
+      ]
+    },
+    "Cranky Kong": "Cranky Kong",
+    "Meta Knight": "Meta Knight",
+    "Rey Dedede": "King Dedede",
+    "Falco Lombardi": "Falco Lombardi",
+    "Fox McCloud": "Fox McCloud",
+    "Captain Falcon": "Captain Falcon",
+    "Ness": "Ness",
+    "Marth": "Marth",
+    "Ike": "Ike",
+    "Olimar": "Olimar",
+    "Tom Nook": "Tom Nook",
+    "Canela": "Isabelle",
+    "Navi": "Navi",
+    "Epona": "Epona",
+    "Midna": "Midna",
+    "Skull Kid": "Skull Kid",
+    "Amy Rose": "Amy Rose",
+    "Dr. Neo Cortex": {
+      "name": "Dr. Neo Cortex",
+      "aliases": [
+        "Neo Cortex"
+      ]
+    },
+    "Coco Bandicoot": "Coco Bandicoot",
+    "Aku Aku": "Aku Aku",
+    "Ratchet": "Ratchet",
+    "Clank": "Clank",
+    "Sly Cooper": "Sly Cooper",
+    "Jak": "Jak",
+    "Atreus": "Atreus",
+    "Aloy": "Aloy",
+    "Jin Sakai": "Jin Sakai",
+    "Cortana": "Cortana",
+    "Marcus Fenix": "Marcus Fenix",
+    "Gordon Freeman": "Gordon Freeman",
+    "Alyx Vance": "Alyx Vance",
+    "GLaDOS": "GLaDOS",
+    "Chell": "Chell",
+    "Doomslayer": {
+      "name": "Doom Slayer",
+      "aliases": [
+        "Doomguy",
+        "Doom Marine"
+      ]
+    },
+    "Duke Nukem": "Duke Nukem",
+    "Max Payne": "Max Payne",
+    "Agente 47": "Agent 47",
+    "Sam Fisher": "Sam Fisher",
+    "Big Boss": "Big Boss",
+    "Raiden": "Raiden",
+    "Ocelot": "Ocelot",
+    "Psycho Mantis": "Psycho Mantis",
+    "Dante": "Dante",
+    "Vergil": "Vergil",
+    "Bayonetta": "Bayonetta",
+    "2B": "2B",
+    "Sora": "Sora",
+    "Tifa Lockhart": "Tifa Lockhart",
+    "Aerith": "Aerith",
+    "Barret": "Barret",
+    "Squall Leonhart": "Squall Leonhart",
+    "Tidus": "Tidus",
+    "Yuna": "Yuna",
+    "Vivi": "Vivi",
+    "Chocobo": "Chocobo",
+    "Moguri": "Moogle",
+    "Chris Redfield": "Chris Redfield",
+    "Claire Redfield": "Claire Redfield",
+    "Albert Wesker": "Albert Wesker",
+    "Ada Wong": "Ada Wong",
+    "Nemesis": "Nemesis",
+    "Lady Dimitrescu": "Lady Dimitrescu",
+    "Pyramid Head": "Pyramid Head",
+    "Guile": "Guile",
+    "Dhalsim": "Dhalsim",
+    "Zangief": "Zangief",
+    "E. Honda": "E. Honda",
+    "Vega": "Vega",
+    "M. Bison": "M. Bison",
+    "Akuma": "Akuma",
+    "Cammy": "Cammy",
+    "Liu Kang": "Liu Kang",
+    "Johnny Cage": "Johnny Cage",
+    "Sonya Blade": "Sonya Blade",
+    "Kitana": "Kitana",
+    "Goro": "Goro",
+    "Shao Kahn": "Shao Kahn",
+    "Jin Kazama": "Jin Kazama",
+    "Heihachi": "Heihachi",
+    "Paul Phoenix": "Paul Phoenix",
+    "Yoshimitsu": "Yoshimitsu",
+    "Terry Bogard": "Terry Bogard",
+    "Mai Shiranui": "Mai Shiranui",
+    "Kyo Kusanagi": "Kyo Kusanagi",
+    "Guybrush Threepwood": "Guybrush Threepwood",
+    "LeChuck": "LeChuck",
+    "Elaine Marley": "Elaine Marley",
+    "Manny Calavera": "Manny Calavera",
+    "Simon Belmont": "Simon Belmont",
+    "Niko Bellic": "Niko Bellic",
+    "Trevor Philips": "Trevor Philips",
+    "Michael De Santa": "Michael De Santa",
+    "Franklin Clinton": "Franklin Clinton",
+    "John Marston": "John Marston",
+    "Dutch van der Linde": "Dutch van der Linde",
+    "Ciri": "Ciri",
+    "Yennefer": "Yennefer",
+    "Triss Merigold": "Triss Merigold",
+    "Johnny Silverhand": "Johnny Silverhand",
+    "Commander Shepard": "Commander Shepard",
+    "Garrus": "Garrus",
+    "Enderman": "Enderman",
+    "Herobrine": "Herobrine",
+    "Freddy Fazbear": "Freddy Fazbear",
+    "Bonnie": "Bonnie",
+    "Chica": "Chica",
+    "Foxy": "Foxy",
+    "Huggy Wuggy": "Huggy Wuggy",
+    "Sans": "Sans",
+    "Papyrus": "Papyrus",
+    "Toriel": "Toriel",
+    "Cuphead": "Cuphead",
+    "Mugman": "Mugman",
+    "Hornet": "Hornet",
+    "Madeline": "Madeline",
+    "Tracer": "Tracer",
+    "Mercy": "Mercy",
+    "D.Va": "D.Va",
+    "Reaper": "Reaper",
+    "Winston": "Winston",
+    "Ahri": "Ahri",
+    "Yasuo": "Yasuo",
+    "Teemo": "Teemo",
+    "Lux": "Lux",
+    "Garen": "Garen",
+    "Arthas": "Arthas",
+    "Sylvanas": "Sylvanas",
+    "Thrall": "Thrall",
+    "Kerrigan": "Kerrigan",
+    "Diablo": "Diablo",
+    "Shelly": "Shelly",
+    "Colt": "Colt",
+    "El Primo": "El Primo",
+    "Pekka": "P.E.K.K.A",
+    "Montapuercos": "Hog Rider",
+    "Peely": "Peely",
+    "Jonesy": "Jonesy",
+    "Hank Schrader": "Hank Schrader",
+    "Skyler White": "Skyler White",
+    "Kim Wexler": "Kim Wexler",
+    "Mike Ehrmantraut": "Mike Ehrmantraut",
+    "Theon Greyjoy": "Theon Greyjoy",
+    "Joffrey Baratheon": {
+      "name": "Joffrey Baratheon",
+      "aliases": [
+        "Joffrey"
+      ]
+    },
+    "Brienne de Tarth": {
+      "name": "Brienne of Tarth",
+      "aliases": [
+        "Brienne"
+      ]
+    },
+    "Melisandre": "Melisandre",
+    "Hodor": "Hodor",
+    "Ygritte": "Ygritte",
+    "El Perro": {
+      "name": "The Hound",
+      "aliases": [
+        "Sandor Clegane"
+      ]
+    },
+    "La Montaña": {
+      "name": "The Mountain",
+      "aliases": [
+        "Gregor Clegane"
+      ]
+    },
+    "Tywin Lannister": "Tywin Lannister",
+    "Margaery Tyrell": "Margaery Tyrell",
+    "Petyr Baelish": {
+      "name": "Petyr Baelish",
+      "aliases": [
+        "Littlefinger"
+      ]
+    },
+    "Lord Varys": {
+      "name": "Varys",
+      "aliases": [
+        "Lord Varys"
+      ]
+    },
+    "Rey de la Noche": "The Night King",
+    "Rhaenyra Targaryen": "Rhaenyra Targaryen",
+    "Daemon Targaryen": "Daemon Targaryen",
+    "Alicent Hightower": "Alicent Hightower",
+    "Robb Stark": "Robb Stark",
+    "Max Mayfield": "Max Mayfield",
+    "Lucas Sinclair": "Lucas Sinclair",
+    "Nancy Wheeler": "Nancy Wheeler",
+    "Jonathan Byers": "Jonathan Byers",
+    "Eddie Munson": "Eddie Munson",
+    "Robin Buckley": "Robin Buckley",
+    "Gunther": "Gunther",
+    "Janice": "Janice",
+    "Marshall Eriksen": "Marshall Eriksen",
+    "Lily Aldrin": "Lily Aldrin",
+    "Robin Scherbatsky": "Robin Scherbatsky",
+    "Amy Farrah Fowler": "Amy Farrah Fowler",
+    "Jim Halpert": "Jim Halpert",
+    "Pam Beesly": "Pam Beesly",
+    "Phil Dunphy": "Phil Dunphy",
+    "Claire Dunphy": "Claire Dunphy",
+    "Haley Dunphy": "Haley Dunphy",
+    "Mitchell Pritchett": "Mitchell Pritchett",
+    "Cameron Tucker": "Cameron Tucker",
+    "Gloria Pritchett": "Gloria Pritchett",
+    "Jay Pritchett": "Jay Pritchett",
+    "Charlie Harper": "Charlie Harper",
+    "Alan Harper": "Alan Harper",
+    "Jake Harper": "Jake Harper",
+    "Berta": "Berta",
+    "Cosmo Kramer": {
+      "name": "Cosmo Kramer",
+      "aliases": [
+        "Kramer"
+      ]
+    },
+    "George Costanza": "George Costanza",
+    "Elaine Benes": "Elaine Benes",
+    "Derek Shepherd": {
+      "name": "Derek Shepherd",
+      "aliases": [
+        "McDreamy"
+      ]
+    },
+    "Cristina Yang": "Cristina Yang",
+    "Miranda Bailey": "Miranda Bailey",
+    "Doug Ross": "Doug Ross",
+    "Lisa Cuddy": {
+      "name": "Lisa Cuddy",
+      "aliases": [
+        "Cuddy"
+      ]
+    },
+    "James Wilson": "James Wilson",
+    "Kate Austen": "Kate Austen",
+    "Sawyer": {
+      "name": "Sawyer",
+      "aliases": [
+        "James Ford"
+      ]
+    },
+    "Hurley": {
+      "name": "Hurley",
+      "aliases": [
+        "Hugo Reyes"
+      ]
+    },
+    "Ben Linus": "Ben Linus",
+    "Desmond Hume": "Desmond Hume",
+    "Lincoln Burrows": "Lincoln Burrows",
+    "T-Bag": "T-Bag",
+    "Damon Salvatore": "Damon Salvatore",
+    "Stefan Salvatore": "Stefan Salvatore",
+    "Elena Gilbert": "Elena Gilbert",
+    "Dean Winchester": "Dean Winchester",
+    "Sam Winchester": "Sam Winchester",
+    "Buffy Summers": "Buffy Summers",
+    "Spike": "Spike",
+    "Chuck Bass": "Chuck Bass",
+    "Nate Archibald": "Nate Archibald",
+    "Dan Humphrey": "Dan Humphrey",
+    "Archie Andrews": "Archie Andrews",
+    "Jughead Jones": "Jughead Jones",
+    "Sabrina Spellman": "Sabrina Spellman",
+    "Lorelai Gilmore": "Lorelai Gilmore",
+    "Rory Gilmore": "Rory Gilmore",
+    "Samantha Jones": "Samantha Jones",
+    "Mr. Big": "Mr. Big",
+    "Bree Van de Kamp": "Bree Van de Kamp",
+    "Gabrielle Solis": "Gabrielle Solis",
+    "Susan Mayer": "Susan Mayer",
+    "Lynette Scavo": "Lynette Scavo",
+    "Don Draper": "Don Draper",
+    "Peggy Olson": "Peggy Olson",
+    "Omar Little": "Omar Little",
+    "Jimmy McNulty": "Jimmy McNulty",
+    "Dale Cooper": "Dale Cooper",
+    "Laura Palmer": "Laura Palmer",
+    "Colombo": {
+      "name": "Columbo",
+      "aliases": [
+        "Lieutenant Columbo"
+      ]
+    },
+    "Jessica Fletcher": "Jessica Fletcher",
+    "Kojak": "Kojak",
+    "Starsky": "Starsky",
+    "Hutch": "Hutch",
+    "Sonny Crockett": "Sonny Crockett",
+    "Hannah Montana": "Hannah Montana",
+    "Lizzie McGuire": "Lizzie McGuire",
+    "Carly Shay": "Carly Shay",
+    "Sam Puckett": "Sam Puckett",
+    "Freddie Benson": "Freddie Benson",
+    "Spock": {
+      "name": "Spock",
+      "aliases": [
+        "Mr. Spock"
+      ]
+    },
+    "Capitán Kirk": {
+      "name": "Captain Kirk",
+      "aliases": [
+        "James T. Kirk",
+        "Kirk"
+      ]
+    },
+    "Capitán Picard": {
+      "name": "Captain Picard",
+      "aliases": [
+        "Jean-Luc Picard",
+        "Picard"
+      ]
+    },
+    "Data": "Data",
+    "Doctor Who": {
+      "name": "Doctor Who",
+      "aliases": [
+        "The Doctor"
+      ]
+    },
+    "Dalek": "Dalek",
+    "Otis Milburn": "Otis Milburn",
+    "Maeve Wiley": "Maeve Wiley",
+    "Enola Holmes": "Enola Holmes",
+    "Beth Harmon": "Beth Harmon",
+    "Joe Goldberg": "Joe Goldberg",
+    "Río": "Rio",
+    "Helsinki": "Helsinki",
+    "Lisboa": {
+      "name": "Lisbon",
+      "aliases": [
+        "Raquel Murillo"
+      ]
+    },
+    "Arturo Román": "Arturo Román",
+    "Mauri Hidalgo": "Mauri Hidalgo",
+    "Vicenta": "Vicenta",
+    "Enrique Pastor": "Enrique Pastor",
+    "Estela Reynolds": "Estela Reynolds",
+    "Vicente Maroto": "Vicente Maroto",
+    "Fermín Trujillo": "Fermín Trujillo",
+    "Mercedes Fernández": "Mercedes Fernández",
+    "Carlos Alcántara": "Carlos Alcántara",
+    "Herminia": "Herminia",
+    "Aída García": "Aída García",
+    "Mauricio Colmenero": "Mauricio Colmenero",
+    "Jonathan García": "Jonathan García",
+    "Fidel": "Fidel",
+    "Doctor Vilches": {
+      "name": "Doctor Vilches",
+      "aliases": [
+        "Vilches"
+      ]
+    },
+    "Diego Serrano": "Diego Serrano",
+    "Fiti": "Fiti",
+    "Curro Jiménez": "Curro Jiménez",
+    "Águila Roja": {
+      "name": "Águila Roja",
+      "aliases": [
+        "Red Eagle",
+        "Gonzalo de Montalvo"
+      ]
+    },
+    "Sátur": "Sátur",
+    "Chanquete": "Chanquete",
+    "Piraña": "Piraña",
+    "Zulema Zahir": "Zulema Zahir",
+    "Macarena Ferreiro": "Macarena Ferreiro",
+    "Popis": "Popis",
+    "Godínez": "Godínez",
+    "Doctor Chapatín": "Doctor Chapatín",
+    "Chompiras": "Chompiras",
+    "Botija": "Botija",
+    "Chimoltrufia": "Chimoltrufia",
+    "Jaimito el cartero": {
+      "name": "Jaimito el cartero",
+      "aliases": [
+        "Jaimito the Mailman"
+      ]
+    },
+    "Nicholas Mora": "Nicholas Mora",
+    "Hermes Pinzón": "Hermes Pinzón",
+    "Patricia Fernández": "Patricia Fernández",
+    "Marcela Valencia": "Marcela Valencia",
+    "Hugo Lombardi": "Hugo Lombardi",
+    "Teresa Mendoza": "Teresa Mendoza",
+    "Pedro el Escamoso": "Pedro el Escamoso",
+    "Soraya Montenegro": "Soraya Montenegro",
+    "Marimar": "Marimar",
+    "Paola Bracho": "Paola Bracho",
+    "Paulina Martínez": "Paulina Martínez",
+    "Rubí": "Rubí",
+    "Catalina Creel": "Catalina Creel",
+    "Ludovico P. Luche": "Ludovico P. Luche",
+    "Federica P. Luche": "Federica P. Luche",
+    "Bibi": "Bibi",
+    "Mía Colucci": "Mía Colucci",
+    "Roberta Pardo": "Roberta Pardo",
+    "Pepe Argento": "Pepe Argento",
+    "Moni Argento": "Moni Argento",
+    "Mario Santos": "Mario Santos",
+    "Emilio Ravenna": "Emilio Ravenna",
+    "Pablo Lamponi": "Pablo Lamponi",
+    "Gabriel Medina": "Gabriel Medina",
+    "Tulio Triviño": "Tulio Triviño",
+    "Juan Carlos Bodoque": "Juan Carlos Bodoque",
+    "Patana": "Patana",
+    "Yayita": "Yayita",
+    "Pepe Cortisona": "Pepe Cortisona",
+    "Hijitus": "Hijitus",
+    "Larguirucho": "Larguirucho",
+    "Clemente": "Clemente",
+    "Manuelita": "Manuelita",
+    "Martín Fierro": "Martín Fierro",
+    "Don Segundo Sombra": "Don Segundo Sombra",
+    "Doña Bárbara": "Doña Bárbara",
+    "Pedro Páramo": "Pedro Páramo",
+    "La Maga": "La Maga",
+    "Horacio Oliveira": "Horacio Oliveira",
+    "Remedios la Bella": "Remedios the Beauty",
+    "Melquíades": "Melquíades",
+    "José Arcadio Buendía": "José Arcadio Buendía",
+    "Fermina Daza": "Fermina Daza",
+    "Florentino Ariza": "Florentino Ariza",
+    "Santiago Nasar": "Santiago Nasar",
+    "Funes el memorioso": "Funes the Memorious",
+    "Artemio Cruz": "Artemio Cruz",
+    "Eréndira": "Eréndira",
+    "Tita": "Tita",
+    "Esteban Trueba": "Esteban Trueba",
+    "Clara del Valle": "Clara del Valle",
+    "Capitán Alatriste": {
+      "name": "Captain Alatriste",
+      "aliases": [
+        "Alatriste"
+      ]
+    },
+    "Pepe Carvalho": "Pepe Carvalho",
+    "Fortunata": "Fortunata",
+    "Jacinta": "Jacinta",
+    "Ana Ozores": {
+      "name": "Ana Ozores",
+      "aliases": [
+        "La Regenta"
+      ]
+    },
+    "Fermín de Pas": "Fermín de Pas",
+    "Augusto Pérez": "Augusto Pérez",
+    "Pascual Duarte": "Pascual Duarte",
+    "Bernarda Alba": "Bernarda Alba",
+    "Adela": "Adela",
+    "Max Estrella": "Max Estrella",
+    "Don Latino": "Don Latino",
+    "Calisto": "Calisto",
+    "Melibea": "Melibea",
+    "Segismundo": "Segismundo",
+    "Laurencia": "Laurencia",
+    "Doña Inés": "Doña Inés",
+    "Don Mendo": "Don Mendo",
+    "Sansón Carrasco": "Sansón Carrasco",
+    "Maese Pedro": "Maese Pedro",
+    "Teresa Panza": "Teresa Panza",
+    "Juan de Mairena": "Juan de Mairena",
+    "Platero": "Platero",
+    "Azarías": "Azarías",
+    "Daniel el Mochuelo": {
+      "name": "Daniel el Mochuelo",
+      "aliases": [
+        "Daniel the Owl"
+      ]
+    },
+    "Daniel Sempere": "Daniel Sempere",
+    "Fermín Romero de Torres": "Fermín Romero de Torres",
+    "Amaia Salazar": "Amaia Salazar",
+    "Yago": "Iago",
+    "Desdémona": "Desdemona",
+    "Mercucio": "Mercutio",
+    "Tibaldo": "Tybalt",
+    "Puck": "Puck",
+    "Oberón": "Oberon",
+    "Titania": "Titania",
+    "Próspero": "Prospero",
+    "Calibán": "Caliban",
+    "Falstaff": {
+      "name": "Falstaff",
+      "aliases": [
+        "John Falstaff"
+      ]
+    },
+    "Cordelia": "Cordelia",
+    "Porcia": "Portia",
+    "Tartufo": "Tartuffe",
+    "Harpagón": "Harpagon",
+    "Cándido": "Candide",
+    "Pangloss": "Pangloss",
+    "Fausto": "Faust",
+    "Mefistófeles": "Mephistopheles",
+    "Werther": "Werther",
+    "Arsène Lupin": "Arsène Lupin",
+    "Rouletabille": "Rouletabille",
+    "Comisario Maigret": {
+      "name": "Inspector Maigret",
+      "aliases": [
+        "Jules Maigret",
+        "Maigret"
+      ]
+    },
+    "Sam Spade": "Sam Spade",
+    "Philip Marlowe": "Philip Marlowe",
+    "Auguste Dupin": {
+      "name": "C. Auguste Dupin",
+      "aliases": [
+        "Auguste Dupin"
+      ]
+    },
+    "Padre Brown": "Father Brown",
+    "Irene Adler": "Irene Adler",
+    "Mycroft Holmes": "Mycroft Holmes",
+    "Inspector Lestrade": {
+      "name": "Inspector Lestrade",
+      "aliases": [
+        "Lestrade"
+      ]
+    },
+    "Señora Hudson": "Mrs. Hudson",
+    "Capitán Hastings": {
+      "name": "Captain Hastings",
+      "aliases": [
+        "Arthur Hastings"
+      ]
+    },
+    "Kay Scarpetta": "Kay Scarpetta",
+    "Salvo Montalbano": "Salvo Montalbano",
+    "Kurt Wallander": "Kurt Wallander",
+    "Fantomas": "Fantômas",
+    "Fu Manchú": "Fu Manchu",
+    "Sandokán": "Sandokan",
+    "Yáñez": "Yanez",
+    "Michel Strogoff": "Michael Strogoff",
+    "Ismael": "Ishmael",
+    "Queequeg": "Queequeg",
+    "Capitán Flint": "Captain Flint",
+    "Billy Bones": "Billy Bones",
+    "Quatermain": {
+      "name": "Allan Quatermain",
+      "aliases": [
+        "Quatermain"
+      ]
+    },
+    "Estella Havisham": {
+      "name": "Estella Havisham",
+      "aliases": [
+        "Estella"
+      ]
+    },
+    "Miss Havisham": "Miss Havisham",
+    "Pip": "Pip",
+    "Uriah Heep": "Uriah Heep",
+    "Fagin": "Fagin",
+    "Tiny Tim": "Tiny Tim",
+    "Becky Sharp": "Becky Sharp",
+    "Emma Woodhouse": "Emma Woodhouse",
+    "Elinor Dashwood": "Elinor Dashwood",
+    "Cathy Earnshaw": "Cathy Earnshaw",
+    "Señor Rochester": {
+      "name": "Mr. Rochester",
+      "aliases": [
+        "Edward Rochester"
+      ]
+    },
+    "Señora Danvers": "Mrs. Danvers",
+    "Lady Chatterley": "Lady Chatterley",
+    "Leopold Bloom": "Leopold Bloom",
+    "Stephen Dedalus": "Stephen Dedalus",
+    "Clarissa Dalloway": {
+      "name": "Clarissa Dalloway",
+      "aliases": [
+        "Mrs. Dalloway"
+      ]
+    },
+    "Gregor Samsa": "Gregor Samsa",
+    "Josef K.": "Josef K.",
+    "Meursault": "Meursault",
+    "Winston Smith": "Winston Smith",
+    "Gran Hermano": "Big Brother",
+    "Atticus Finch": "Atticus Finch",
+    "Scout Finch": "Scout Finch",
+    "Tom Joad": "Tom Joad",
+    "Lennie": "Lennie",
+    "Daisy Buchanan": "Daisy Buchanan",
+    "Nick Carraway": "Nick Carraway",
+    "Humbert Humbert": "Humbert Humbert",
+    "Ignatius J. Reilly": "Ignatius J. Reilly",
+    "Guillermo de Baskerville": "William of Baskerville",
+    "Jean-Baptiste Grenouille": "Jean-Baptiste Grenouille",
+    "Oskar Matzerath": "Oskar Matzerath",
+    "Zhivago": {
+      "name": "Yuri Zhivago",
+      "aliases": [
+        "Doctor Zhivago",
+        "Zhivago"
+      ]
+    },
+    "Natasha Rostova": "Natasha Rostova",
+    "Pierre Bezújov": "Pierre Bezukhov",
+    "Iván Karamázov": "Ivan Karamazov",
+    "Conde Vronski": {
+      "name": "Count Vronsky",
+      "aliases": [
+        "Alexei Vronsky"
+      ]
+    },
+    "Fantine": "Fantine",
+    "Gavroche": "Gavroche",
+    "Marius": "Marius",
+    "Thénardier": "Thénardier",
+    "Nana": "Nana",
+    "Bel Ami": "Bel Ami",
+    "Emilio Sinclair": "Emil Sinclair",
+    "Jo March": "Jo March",
+    "Beth March": "Beth March",
+    "Amy March": "Amy March",
+    "Meg March": "Meg March",
+    "Ana de las Tejas Verdes": {
+      "name": "Anne of Green Gables",
+      "aliases": [
+        "Anne Shirley"
+      ]
+    },
+    "Pollyanna": "Pollyanna",
+    "Mary Lennox": "Mary Lennox",
+    "Celia": "Celia",
+    "Guillermo Brown": {
+      "name": "William Brown",
+      "aliases": [
+        "Just William"
+      ]
+    },
+    "El Pequeño Nicolás": {
+      "name": "Little Nicholas",
+      "aliases": [
+        "Le Petit Nicolas"
+      ]
+    },
+    "Fray Perico": "Fray Perico",
+    "Teo": "Teo",
+    "Kika Superbruja": {
+      "name": "Lilli the Witch",
+      "aliases": [
+        "Kika Superbruja"
+      ]
+    },
+    "Elmer": {
+      "name": "Elmer the Patchwork Elephant",
+      "aliases": [
+        "Elmer the Elephant",
+        "Elmer"
+      ]
+    },
+    "Paul Atreides": "Paul Atreides",
+    "Barón Harkonnen": {
+      "name": "Baron Harkonnen",
+      "aliases": [
+        "Vladimir Harkonnen"
+      ]
+    },
+    "Ender Wiggin": "Ender Wiggin",
+    "Hari Seldon": "Hari Seldon",
+    "Arthur Dent": "Arthur Dent",
+    "Marvin": {
+      "name": "Marvin the Paranoid Android",
+      "aliases": [
+        "Marvin"
+      ]
+    },
+    "Zaphod Beeblebrox": "Zaphod Beeblebrox",
+    "Elric": {
+      "name": "Elric of Melniboné",
+      "aliases": [
+        "Elric"
+      ]
+    },
+    "Drizzt": {
+      "name": "Drizzt Do'Urden",
+      "aliases": [
+        "Drizzt"
+      ]
+    },
+    "Kvothe": "Kvothe",
+    "Tris Prior": "Tris Prior",
+    "Primrose Everdeen": "Primrose Everdeen",
+    "Annabeth Chase": "Annabeth Chase",
+    "Grover Underwood": "Grover Underwood",
+    "Hazel Grace": {
+      "name": "Hazel Grace Lancaster",
+      "aliases": [
+        "Hazel Grace"
+      ]
+    },
+    "Augustus Waters": "Augustus Waters",
+    "Edmund Pevensie": "Edmund Pevensie",
+    "Peter Pevensie": "Peter Pevensie",
+    "Susan Pevensie": "Susan Pevensie",
+    "Señor Tumnus": "Mr. Tumnus",
+    "Iorek Byrnison": "Iorek Byrnison",
+    "Lyra Belacqua": "Lyra Belacqua",
+    "Artemis Fowl": "Artemis Fowl",
+    "Miss Honey": {
+      "name": "Miss Honey",
+      "aliases": [
+        "Jennifer Honey"
+      ]
+    },
+    "Augustus Gloop": "Augustus Gloop",
+    "Veruca Salt": "Veruca Salt",
+    "Violet Beauregarde": "Violet Beauregarde",
+    "BFG": {
+      "name": "The BFG",
+      "aliases": [
+        "The Big Friendly Giant"
+      ]
+    },
+    "Señor Fox": {
+      "name": "Mr. Fox",
+      "aliases": [
+        "Fantastic Mr. Fox"
+      ]
+    },
+    "Tío Vernon": {
+      "name": "Uncle Vernon",
+      "aliases": [
+        "Vernon Dursley"
+      ]
+    },
+    "Sapo": {
+      "name": "Mr. Toad",
+      "aliases": [
+        "Toad of Toad Hall"
+      ]
+    },
+    "Topo": "Mole",
+    "Reina de las Nieves": "The Snow Queen",
+    "Soldadito de Plomo": {
+      "name": "The Steadfast Tin Soldier",
+      "aliases": [
+        "Tin Soldier"
+      ]
+    },
+    "La Pequeña Cerillera": "The Little Match Girl",
+    "El Sastrecillo Valiente": {
+      "name": "The Brave Little Tailor",
+      "aliases": [
+        "The Valiant Little Tailor"
+      ]
+    },
+    "La Lechera": "The Milkmaid",
+    "Garbancito": "Garbancito",
+    "La Ratita Presumida": {
+      "name": "La Ratita Presumida",
+      "aliases": [
+        "The Vain Little Mouse"
+      ]
+    },
+    "Cucarachita Martina": {
+      "name": "Martina the Cockroach",
+      "aliases": [
+        "Cucarachita Martina"
+      ]
+    },
+    "Juan sin Miedo": {
+      "name": "Juan sin Miedo",
+      "aliases": [
+        "Fearless John"
+      ]
+    },
+    "Gallina Turuleca": {
+      "name": "La Gallina Turuleca",
+      "aliases": [
+        "Gallina Turuleca"
+      ]
+    },
+    "Baba Yaga": "Baba Yaga",
+    "Drizella": "Drizella",
+    "Anastasia": "Anastasia",
+    "Lady Tremaine": {
+      "name": "Lady Tremaine",
+      "aliases": [
+        "The Wicked Stepmother",
+        "Evil Stepmother"
+      ]
+    },
+    "Gus": "Gus",
+    "Lucifer": "Lucifer",
+    "Pongo": "Pongo",
+    "Perdita": "Perdita",
+    "Golfo": "Tramp",
+    "Reina": "Lady",
+    "Duquesa": "Duchess",
+    "Thomas O'Malley": "Thomas O'Malley",
+    "Marie": "Marie",
+    "Berlioz": "Berlioz",
+    "Toulouse": "Toulouse",
+    "Tod": "Tod",
+    "Toby": "Copper",
+    "Basil": {
+      "name": "Basil of Baker Street",
+      "aliases": [
+        "Basil"
+      ]
+    },
+    "Ratigan": {
+      "name": "Ratigan",
+      "aliases": [
+        "Professor Ratigan"
+      ]
+    },
+    "Little John": "Little John",
+    "Lady Marian": "Maid Marian",
+    "Príncipe Juan": "Prince John",
+    "Tambor": "Thumper",
+    "Flor": "Flower",
+    "Timothy": {
+      "name": "Timothy Q. Mouse",
+      "aliases": [
+        "Timothy Mouse"
+      ]
+    },
+    "Stromboli": "Stromboli",
+    "Monstro": {
+      "name": "Monstro",
+      "aliases": [
+        "Monstro the Whale"
+      ]
+    },
+    "Honrado Juan": "Honest John",
+    "Hada Azul": "The Blue Fairy",
+    "Oruga Azul": {
+      "name": "The Caterpillar",
+      "aliases": [
+        "Absolem",
+        "The Blue Caterpillar"
+      ]
+    },
+    "Tweedledee": "Tweedledee",
+    "Tweedledum": "Tweedledum",
+    "Liebre de Marzo": "March Hare",
+    "Wilson": "Wilson",
+    "Clippy": "Clippy",
+    "Jessica Rabbit": "Jessica Rabbit",
+    "Roger Rabbit": "Roger Rabbit",
+    "Carmen Sandiego": "Carmen Sandiego",
+    "Wally": {
+      "name": "Waldo",
+      "aliases": [
+        "Wally",
+        "Where's Waldo"
+      ]
+    },
+    "Michelín": {
+      "name": "Michelin Man",
+      "aliases": [
+        "Bibendum"
+      ]
+    },
+    "Naranjito": "Naranjito",
+    "Cobi": "Cobi",
+    "Fido Dido": "Fido Dido",
+    "Barbapapá": "Barbapapa",
+    "Miss Pac-Man": "Ms. Pac-Man",
+    "Pitufo Filósofo": "Brainy Smurf",
+    "Los Minions": {
+      "name": "Minion",
+      "aliases": [
+        "The Minions"
+      ]
+    },
+    "León Cobarde": "Cowardly Lion",
+    "Toto": "Toto",
+    "Barney": {
+      "name": "Barney the Dinosaur",
+      "aliases": [
+        "Barney"
+      ]
+    },
+    "Big Bird": "Big Bird",
+    "Oscar el Gruñón": "Oscar the Grouch",
+    "Conde Draco": {
+      "name": "Count von Count",
+      "aliases": [
+        "The Count"
+      ]
+    },
+    "Gonzo": "Gonzo",
+    "Tinky Winky": "Tinky Winky",
+    "Dipsy": "Dipsy",
+    "Laa-Laa": "Laa-Laa",
+    "George Pig": "George Pig",
+    "Mamá Pig": {
+      "name": "Mummy Pig",
+      "aliases": [
+        "Mommy Pig"
+      ]
+    },
+    "Papá Pig": "Daddy Pig",
+    "Swiper": {
+      "name": "Swiper",
+      "aliases": [
+        "Swiper the Fox"
+      ]
+    },
+    "Botas": {
+      "name": "Boots",
+      "aliases": [
+        "Boots the Monkey"
+      ]
+    },
+    "Thomas": {
+      "name": "Thomas the Tank Engine",
+      "aliases": [
+        "Thomas"
+      ]
+    },
+    "Pingu": "Pingu",
+    "Calimero": "Calimero",
+    "Masha": "Masha",
+    "Oveja Shaun": "Shaun the Sheep",
+    "Wallace": "Wallace",
+    "Gromit": "Gromit",
+    "Pingüino Skipper": "Skipper",
+    "Kowalski": "Kowalski",
+    "Meteoro": "Speed Racer",
+    "Astro Boy": "Astro Boy",
+    "Hatsune Miku": "Hatsune Miku",
+    "Kuromi": "Kuromi",
+    "Labubu": "Labubu",
+    "Tung Tung Tung Sahur": "Tung Tung Tung Sahur",
+    "Tralalero Tralala": "Tralalero Tralala",
+    "Ballerina Cappuccina": "Ballerina Cappuccina",
+    "Skibidi Toilet": "Skibidi Toilet",
+    "Baby Shark": "Baby Shark",
+    "Pomni": "Pomni",
+    "Slender Man": "Slender Man",
+    "Jigsaw": {
+      "name": "Jigsaw",
+      "aliases": [
+        "John Kramer"
+      ]
+    },
+    "La Monja": {
+      "name": "The Nun",
+      "aliases": [
+        "Valak"
+      ]
+    },
+    "La Momia": "The Mummy",
+    "La Llorona": {
+      "name": "La Llorona",
+      "aliases": [
+        "The Weeping Woman"
+      ]
+    },
+    "M3GAN": "M3GAN",
+    "Mrs. Doubtfire": "Mrs. Doubtfire",
+    "Stuart Little": "Stuart Little",
+    "Babe": "Babe",
+    "Lassie": "Lassie",
+    "Flipper": "Flipper",
+    "Willy": {
+      "name": "Willy",
+      "aliases": [
+        "Free Willy"
+      ]
+    },
+    "Billy Elliot": "Billy Elliot",
+    "Annie": "Annie",
+    "Ben-Hur": {
+      "name": "Ben-Hur",
+      "aliases": [
+        "Judah Ben-Hur"
+      ]
+    },
+    "Cyrano de Bergerac": "Cyrano de Bergerac",
+    "Carmen": "Carmen",
+    "Fígaro": "Figaro",
+    "Cascanueces": "The Nutcracker",
+    "Rey Arturo": {
+      "name": "King Arthur",
+      "aliases": [
+        "Arthur Pendragon"
+      ]
+    },
+    "Lancelot": {
+      "name": "Lancelot",
+      "aliases": [
+        "Sir Lancelot"
+      ]
+    },
+    "Ginebra": "Guinevere",
+    "Morgana": {
+      "name": "Morgan le Fay",
+      "aliases": [
+        "Morgana"
+      ]
+    },
+    "Ulises": {
+      "name": "Odysseus",
+      "aliases": [
+        "Ulysses"
+      ]
+    },
+    "Penélope": "Penelope",
+    "Aquiles": "Achilles",
+    "Héctor": "Hector",
+    "Polifemo": {
+      "name": "Polyphemus",
+      "aliases": [
+        "Polyphemus the Cyclops"
+      ]
+    },
+    "Edipo": "Oedipus",
+    "Antígona": "Antigone",
+    "Medea": "Medea",
+    "Guillermo Tell": "William Tell",
+    "Tristán": "Tristan",
+    "Isolda": {
+      "name": "Isolde",
+      "aliases": [
+        "Iseult"
+      ]
+    },
+    "Sigfrido": {
+      "name": "Siegfried",
+      "aliases": [
+        "Sigurd"
+      ]
+    },
+    "Ivanhoe": "Ivanhoe",
+    "Agente Smith": "Agent Smith",
+    "Maximus": {
+      "name": "Maximus",
+      "aliases": [
+        "Maximus Decimus Meridius"
+      ]
+    },
+    "Rose DeWitt Bukater": {
+      "name": "Rose DeWitt Bukater",
+      "aliases": [
+        "Rose Dawson"
+      ]
+    },
+    "Apollo Creed": "Apollo Creed",
+    "Ivan Drago": "Ivan Drago",
+    "Jake Sully": "Jake Sully",
+    "Neytiri": "Neytiri",
+    "Poe Dameron": "Poe Dameron",
+    "Jango Fett": "Jango Fett",
+    "Xena": "Xena",
+    "Gabrielle": "Gabrielle",
+    "Enid Sinclair": "Enid Sinclair",
+    "Pugsley": "Pugsley",
+    "Tío Cosa": "Cousin Itt",
+    "Dewey": {
+      "name": "Dewey (Malcolm in the Middle)",
+      "aliases": [
+        "Dewey Wilkerson"
+      ]
+    },
+    "Reese": "Reese",
+    "Malcolm": "Malcolm",
+    "Julius": {
+      "name": "Julius",
+      "aliases": [
+        "Julius Rock"
+      ]
+    },
+    "Tío Phil": {
+      "name": "Uncle Phil",
+      "aliases": [
+        "Philip Banks"
+      ]
+    },
+    "Hilary Banks": "Hilary Banks",
+    "Bernadette Rostenkowski": "Bernadette Rostenkowski",
+    "Michonne": "Michonne",
+    "Carol Peletier": "Carol Peletier",
+    "Glenn Rhee": "Glenn Rhee",
+    "Carl Grimes": "Carl Grimes",
+    "El Gobernador": "The Governor",
+    "Maggie Greene": "Maggie Greene",
+    "Sayid Jarrah": "Sayid Jarrah",
+    "Fernando Sucre": "Fernando Sucre",
+    "Sara Tancredi": "Sara Tancredi",
+    "Alexander Mahone": "Alexander Mahone",
+    "Arthur Shelby": "Arthur Shelby",
+    "Gil Grissom": "Gil Grissom",
+    "Horatio Caine": "Horatio Caine",
+    "Leroy Jethro Gibbs": "Leroy Jethro Gibbs",
+    "Richard Castle": "Richard Castle",
+    "Kate Beckett": "Kate Beckett",
+    "Patrick Jane": "Patrick Jane",
+    "Temperance Brennan": {
+      "name": "Temperance Brennan",
+      "aliases": [
+        "Bones",
+        "Dr. Brennan"
+      ]
+    },
+    "Seeley Booth": "Seeley Booth",
+    "Spencer Reid": "Spencer Reid",
+    "Penelope García": "Penelope Garcia",
+    "Harvey Specter": "Harvey Specter",
+    "Mike Ross": "Mike Ross",
+    "Jake Peralta": "Jake Peralta",
+    "Ron Swanson": "Ron Swanson",
+    "Angela Channing": "Angela Channing",
+    "J.R. Ewing": "J.R. Ewing",
+    "Kunta Kinte": "Kunta Kinte",
+    "Perry Mason": "Perry Mason",
+    "Superagente 86": {
+      "name": "Maxwell Smart",
+      "aliases": [
+        "Agent 86"
+      ]
+    },
+    "Samantha Stephens": "Samantha Stephens",
+    "Betty Cooper": "Betty Cooper",
+    "Veronica Lodge": "Veronica Lodge",
+    "Salem": {
+      "name": "Salem",
+      "aliases": [
+        "Salem Saberhagen"
+      ]
+    },
+    "Castiel": "Castiel",
+    "Klaus Mikaelson": "Klaus Mikaelson",
+    "Hannah Baker": "Hannah Baker",
+    "Clay Jensen": "Clay Jensen",
+    "Rue Bennett": "Rue Bennett",
+    "Penelope Featherington": "Penelope Featherington",
+    "Lady Whistledown": "Lady Whistledown",
+    "Duque de Hastings": {
+      "name": "Duke of Hastings",
+      "aliases": [
+        "Simon Basset"
+      ]
+    },
+    "Emily Cooper": "Emily Cooper",
+    "Seong Gi-hun": {
+      "name": "Seong Gi-hun",
+      "aliases": [
+        "Player 456"
+      ]
+    },
+    "Front Man": {
+      "name": "Front Man",
+      "aliases": [
+        "Hwang In-ho"
+      ]
+    },
+    "Annalise Keating": "Annalise Keating",
+    "Olivia Pope": "Olivia Pope",
+    "Ted Lasso": "Ted Lasso",
+    "Fleabag": "Fleabag",
+    "Logan Roy": "Logan Roy",
+    "Rachel Berry": "Rachel Berry",
+    "Sue Sylvester": "Sue Sylvester",
+    "Dawson Leery": "Dawson Leery",
+    "Pacey Witter": "Pacey Witter",
+    "Brandon Walsh": "Brandon Walsh",
+    "Brenda Walsh": "Brenda Walsh",
+    "Dylan McKay": "Dylan McKay",
+    "Mitch Buchannon": "Mitch Buchannon",
+    "Murdock": {
+      "name": "H.M. Murdock",
+      "aliases": [
+        "Murdock"
+      ]
+    },
+    "Troy Bolton": "Troy Bolton",
+    "Gabriella Montez": "Gabriella Montez",
+    "Sharpay Evans": "Sharpay Evans",
+    "Alex Russo": "Alex Russo",
+    "Drake Parker": "Drake Parker",
+    "Josh Nichols": "Josh Nichols",
+    "Tori Vega": "Tori Vega",
+    "Gibby": "Gibby",
+    "Spencer Shay": "Spencer Shay",
+    "Zack Martin": "Zack Martin",
+    "Cody Martin": "Cody Martin",
+    "Violetta": "Violetta",
+    "Floricienta": "Floricienta",
+    "Patito": "Patito",
+    "Cantinflas": "Cantinflas",
+    "La India María": "La India María",
+    "Papelucho": "Papelucho",
+    "Cri-Cri": {
+      "name": "Cri-Cri",
+      "aliases": [
+        "The Little Singing Cricket"
+      ]
+    },
+    "Petete": "Petete",
+    "Anteojito": "Anteojito",
+    "Estocolmo": {
+      "name": "Stockholm",
+      "aliases": [
+        "Mónica Gaztambide"
+      ]
+    },
+    "Moscú": "Moscow",
+    "Oslo": "Oslo",
+    "Palermo": "Palermo",
+    "Bogotá": "Bogotá",
+    "Alicia Sierra": "Alicia Sierra",
+    "Lola Trujillo": "Lola Trujillo",
+    "Javi Maroto": "Javi Maroto",
+    "Coque": "Coque",
+    "Maite Figueroa": "Maite Figueroa",
+    "Izaskun": "Izaskun",
+    "Fina Palomares": "Fina Palomares",
+    "Araceli Madariaga": "Araceli Madariaga",
+    "Judith Becker": "Judith Becker",
+    "Raquel Villanueva": "Raquel Villanueva",
+    "Marisa Benito": "Marisa Benito",
+    "Paloma Hurtado": "Paloma Hurtado",
+    "Isabel la Hierbas": "Isabel la Hierbas",
+    "Andrés Guerra": "Andrés Guerra",
+    "Fernando Navarro": "Fernando Navarro",
+    "Lucía la Pija": "Lucía la Pija",
+    "Merche": "Merche",
+    "Toni Alcántara": "Toni Alcántara",
+    "Inés Alcántara": "Inés Alcántara",
+    "Nacho Martín": "Nacho Martín",
+    "Juani": "Juani",
+    "Santiago Serrano": "Santiago Serrano",
+    "Teté": "Teté",
+    "Paco Miranda": "Paco Miranda",
+    "Don Lorenzo": "Don Lorenzo",
+    "Povedilla": "Povedilla",
+    "Macu": "Macu",
+    "Barajas": "Barajas",
+    "Lorena García": "Lorena García",
+    "Soraya García": "Soraya García",
+    "Paz Bermejo": "Paz Bermejo",
+    "Pancho": "Pancho",
+    "Koldo": "Koldo",
+    "Carla Rosón": "Carla Rosón",
+    "Guzmán": "Guzmán",
+    "Samuel": "Samuel",
+    "Lucrecia": "Lucrecia",
+    "Doña Rogelia": "Doña Rogelia",
+    "Monchito": "Monchito",
+    "Macario": "Macario",
+    "Curro": "Curro",
+    "Don Limpio": "Mr. Clean",
+    "Tigre Tony": "Tony the Tiger",
+    "Ronald McDonald": "Ronald McDonald",
+    "Conejo Nesquik": {
+      "name": "Nesquik Bunny",
+      "aliases": [
+        "Quicky"
+      ]
+    },
+    "Mimosín": {
+      "name": "Mimosín",
+      "aliases": [
+        "Snuggle Bear",
+        "Snuggle"
+      ]
+    },
+    "Petra": "Petra",
+    "Profesor Franz de Copenhague": "Professor Franz of Copenhagen",
+    "Sigrid": "Sigrid",
+    "Goliath": "Goliath",
+    "Crispín": "Crispín",
+    "Draculaura": "Draculaura",
+    "Frankie Stein": "Frankie Stein",
+    "Rosita Fresita": "Strawberry Shortcake",
+    "Twilight Sparkle": "Twilight Sparkle",
+    "Pinkie Pie": "Pinkie Pie",
+    "Rainbow Dash": "Rainbow Dash",
+    "Fluttershy": "Fluttershy",
+    "Rarity": "Rarity",
+    "Applejack": "Applejack",
+    "Polly Pocket": "Polly Pocket",
+    "Action Man": "Action Man",
+    "My Melody": "My Melody",
+    "Furby": "Furby",
+    "Snake Eyes": "Snake Eyes",
+    "Bloom": "Bloom",
+    "Cat Noir": "Cat Noir",
+    "Hawk Moth": "Hawk Moth",
+    "Wanda de Los padrinos mágicos": {
+      "name": "Wanda from The Fairly OddParents",
+      "aliases": [
+        "Wanda Cosma"
+      ]
+    },
+    "Vicky la niñera": {
+      "name": "Vicky",
+      "aliases": [
+        "Icky Vicky"
+      ]
+    },
+    "Señor Crocker": {
+      "name": "Mr. Crocker",
+      "aliases": [
+        "Denzel Crocker"
+      ]
+    },
+    "Candace": {
+      "name": "Candace Flynn",
+      "aliases": [
+        "Candace"
+      ]
+    },
+    "Isabella García-Shapiro": {
+      "name": "Isabella Garcia-Shapiro",
+      "aliases": [
+        "Isabella"
+      ]
+    },
+    "BMO": "BMO",
+    "Princesa Grumosa": {
+      "name": "Lumpy Space Princess",
+      "aliases": [
+        "LSP"
+      ]
+    },
+    "Perla": "Pearl",
+    "Amatista": "Amethyst",
+    "Sirenoman": "Mermaid Man",
+    "Señora Puff": "Mrs. Puff",
+    "Holandés Errante": "The Flying Dutchman",
+    "Scrappy-Doo": "Scrappy-Doo",
+    "Robotina": {
+      "name": "Rosie the Robot",
+      "aliases": [
+        "Rosey the Robot",
+        "Rosie"
+      ]
+    },
+    "Cometín": {
+      "name": "Elroy Jetson",
+      "aliases": [
+        "Elroy"
+      ]
+    },
+    "Lucero": "Judy Jetson",
+    "Benito Bodoque": "Benny the Ball",
+    "Oficial Matute": "Officer Dibble",
+    "Capitán Cavernícola": "Captain Caveman",
+    "La Hormiga Atómica": "Atom Ant",
+    "Tiro Loco McGraw": "Quick Draw McGraw",
+    "Pepe Pótamo": "Peter Potamus",
+    "Dino": "Dino",
+    "Bam-Bam": {
+      "name": "Bamm-Bamm Rubble",
+      "aliases": [
+        "Bamm-Bamm"
+      ]
+    },
+    "Cocoliso": "Swee'Pea",
+    "Pilón": {
+      "name": "J. Wellington Wimpy",
+      "aliases": [
+        "Wimpy"
+      ]
+    },
+    "Yakko": {
+      "name": "Yakko Warner",
+      "aliases": [
+        "Yakko"
+      ]
+    },
+    "Wakko": {
+      "name": "Wakko Warner",
+      "aliases": [
+        "Wakko"
+      ]
+    },
+    "Dot": {
+      "name": "Dot Warner",
+      "aliases": [
+        "Dot"
+      ]
+    },
+    "Juanito": "Huey",
+    "Jaimito": "Louie",
+    "Webby": {
+      "name": "Webby Vanderquack",
+      "aliases": [
+        "Webby"
+      ]
+    },
+    "Giro Sintornillos": "Gyro Gearloose",
+    "Max Goof": "Max Goof",
+    "Abu": "Abu",
+    "Rajah": "Rajah",
+    "Tritón": {
+      "name": "King Triton",
+      "aliases": [
+        "Triton"
+      ]
+    },
+    "Príncipe Eric": {
+      "name": "Prince Eric",
+      "aliases": [
+        "Eric"
+      ]
+    },
+    "Príncipe Felipe": {
+      "name": "Prince Philip",
+      "aliases": [
+        "Prince Phillip"
+      ]
+    },
+    "Príncipe Encantador": "Prince Charming (Shrek)",
+    "Fauna": "Fauna",
+    "Primavera": "Merryweather",
+    "Señora Potts": "Mrs. Potts",
+    "LeFou": "LeFou",
+    "Shang": {
+      "name": "Li Shang",
+      "aliases": [
+        "Captain Shang",
+        "Shang"
+      ]
+    },
+    "John Smith": "John Smith",
+    "Phil": {
+      "name": "Philoctetes",
+      "aliases": [
+        "Phil"
+      ]
+    },
+    "Bernardo": "Bernard",
+    "Bianca": {
+      "name": "Miss Bianca",
+      "aliases": [
+        "Bianca"
+      ]
+    },
+    "Bolt": "Bolt",
+    "Príncipe Naveen": {
+      "name": "Prince Naveen",
+      "aliases": [
+        "Naveen"
+      ]
+    },
+    "Isabela Madrigal": "Isabela Madrigal",
+    "Luisa Madrigal": "Luisa Madrigal",
+    "Camilo Madrigal": "Camilo Madrigal",
+    "Dolores Madrigal": "Dolores Madrigal",
+    "Antonio Madrigal": "Antonio Madrigal",
+    "Abuela Alma": {
+      "name": "Abuela Alma",
+      "aliases": [
+        "Alma Madrigal"
+      ]
+    },
+    "Hiro Hamada": "Hiro Hamada",
+    "Raya": "Raya",
+    "Heihei": "Heihei",
+    "Crush": "Crush",
+    "Bruce el tiburón": {
+      "name": "Bruce the Shark",
+      "aliases": [
+        "Bruce"
+      ]
+    },
+    "Doc Hudson": "Doc Hudson",
+    "Sally Carrera": "Sally Carrera",
+    "Guido": "Guido",
+    "Jack-Jack": "Jack-Jack",
+    "Roz": "Roz",
+    "Colette": "Colette",
+    "Emile": "Emile",
+    "Vergüenza": "Embarrassment",
+    "Envidia": "Envy",
+    "Ennui": "Ennui",
+    "Nostalgia": "Nostalgia",
+    "Riley": "Riley",
+    "Mamá Coco": "Mama Coco",
+    "Héctor Rivera": "Héctor Rivera",
+    "Mei Lee": {
+      "name": "Meilin Lee",
+      "aliases": [
+        "Mei Lee"
+      ]
+    },
+    "Alberto Scorfano": "Alberto Scorfano",
+    "Ember": {
+      "name": "Ember Lumen",
+      "aliases": [
+        "Ember"
+      ]
+    },
+    "Wade": {
+      "name": "Wade Ripple",
+      "aliases": [
+        "Wade"
+      ]
+    },
+    "Joe Gardner": "Joe Gardner",
+    "Dragona": "Dragon",
+    "Astrid": "Astrid",
+    "Eep": "Eep",
+    "Grug": "Grug",
+    "Poppy": {
+      "name": "Poppy",
+      "aliases": [
+        "Queen Poppy"
+      ]
+    },
+    "Ramón": "Branch",
+    "Margo": "Margo",
+    "Edith": "Edith",
+    "Lucy Wilde": "Lucy Wilde",
+    "Doctor Nefario": "Dr. Nefario",
+    "Blu": "Blu",
+    "Mavis": "Mavis",
+    "Drac": "Drac",
+    "Rumi": "Rumi",
+    "Mira": "Mira",
+    "Zoey": "Zoey",
+    "Jinu": "Jinu",
+    "Jenny Wakeman": "Jenny Wakeman",
+    "Blaze": "Blaze",
+    "Rubble": "Rubble",
+    "Everest": "Everest",
+    "Tadeo Jones": {
+      "name": "Tad Jones",
+      "aliases": [
+        "Tadeo Jones",
+        "Tad the Lost Explorer"
+      ]
+    },
+    "Goten": "Goten",
+    "Pan": "Pan",
+    "Bra": {
+      "name": "Bulla",
+      "aliases": [
+        "Bra"
+      ]
+    },
+    "Jiren": "Jiren",
+    "Goku Black": "Goku Black",
+    "Zamasu": "Zamasu",
+    "Kaiosama": "King Kai",
+    "Mr. Popo": "Mr. Popo",
+    "Dende": "Dende",
+    "Kamisama": "Kami",
+    "Yajirobe": "Yajirobe",
+    "Lunch": "Launch",
+    "Puar": "Puar",
+    "Oolong": "Oolong",
+    "Pilaf": {
+      "name": "Emperor Pilaf",
+      "aliases": [
+        "Pilaf"
+      ]
+    },
+    "Doctor Gero": "Dr. Gero",
+    "Ginyu": {
+      "name": "Captain Ginyu",
+      "aliases": [
+        "Ginyu"
+      ]
+    },
+    "Zarbon": "Zarbon",
+    "Cooler": "Cooler",
+    "Androide 16": "Android 16",
+    "Shikamaru": "Shikamaru",
+    "Neji": "Neji",
+    "Might Guy": "Might Guy",
+    "Killer Bee": "Killer Bee",
+    "Pain": "Pain",
+    "Deidara": "Deidara",
+    "Boruto": "Boruto",
+    "Sarada": "Sarada",
+    "Kurama": "Kurama",
+    "Ino": "Ino",
+    "Kiba": {
+      "name": "Kiba Inuzuka",
+      "aliases": [
+        "Kiba"
+      ]
+    },
+    "Jinbe": "Jinbe",
+    "Sabo": "Sabo",
+    "Barbablanca": {
+      "name": "Whitebeard",
+      "aliases": [
+        "Edward Newgate"
+      ]
+    },
+    "Barbanegra": {
+      "name": "Blackbeard",
+      "aliases": [
+        "Marshall D. Teach"
+      ]
+    },
+    "Doflamingo": {
+      "name": "Donquixote Doflamingo",
+      "aliases": [
+        "Doflamingo"
+      ]
+    },
+    "Mihawk": "Mihawk",
+    "Kaido": "Kaido",
+    "Big Mom": "Big Mom",
+    "Gol D. Roger": "Gol D. Roger",
+    "Garp": "Garp",
+    "Crocodile": "Crocodile",
+    "James": {
+      "name": "James",
+      "aliases": [
+        "James from Team Rocket"
+      ]
+    },
+    "Aioria": {
+      "name": "Leo Aiolia",
+      "aliases": [
+        "Aiolia",
+        "Aioria"
+      ]
+    },
+    "Shaka": {
+      "name": "Virgo Shaka",
+      "aliases": [
+        "Shaka"
+      ]
+    },
+    "Mu": "Aries Mu",
+    "Saga": {
+      "name": "Gemini Saga",
+      "aliases": [
+        "Saga"
+      ]
+    },
+    "Sailor Mercury": {
+      "name": "Sailor Mercury",
+      "aliases": [
+        "Ami Mizuno"
+      ]
+    },
+    "Sailor Venus": {
+      "name": "Sailor Venus",
+      "aliases": [
+        "Minako Aino"
+      ]
+    },
+    "Sailor Jupiter": {
+      "name": "Sailor Jupiter",
+      "aliases": [
+        "Makoto Kino"
+      ]
+    },
+    "Chibiusa": {
+      "name": "Chibiusa",
+      "aliases": [
+        "Sailor Chibi Moon",
+        "Rini"
+      ]
+    },
+    "Artemis": "Artemis",
+    "Agumon": "Agumon",
+    "Gabumon": "Gabumon",
+    "Patamon": "Patamon",
+    "Greymon": "Greymon",
+    "Gatomon": "Gatomon",
+    "Yugi": {
+      "name": "Yugi Muto",
+      "aliases": [
+        "Yugi"
+      ]
+    },
+    "Kaiba": "Kaiba",
+    "Mago Oscuro": "Dark Magician",
+    "Armando Callahan": "Armando Callahan",
+    "Kagome": "Kagome",
+    "Sesshomaru": "Sesshomaru",
+    "Akane Tendo": "Akane Tendo",
+    "Shampoo": "Shampoo",
+    "Ryoga": "Ryoga",
+    "Kirito": "Kirito",
+    "Asuna": "Asuna",
+    "Erza Scarlet": "Erza Scarlet",
+    "Lucy Heartfilia": "Lucy Heartfilia",
+    "Orihime": "Orihime",
+    "Aizen": "Aizen",
+    "Byakuya": "Byakuya",
+    "Renji": "Renji",
+    "Hange": "Hange",
+    "Erwin Smith": "Erwin Smith",
+    "Reiner Braun": "Reiner Braun",
+    "Annie Leonhart": "Annie Leonhart",
+    "Geto": "Geto",
+    "Nanami": "Nanami",
+    "Toji Fushiguro": "Toji Fushiguro",
+    "Mahito": "Mahito",
+    "Maki Zenin": "Maki Zenin",
+    "Giyu Tomioka": "Giyu Tomioka",
+    "Shinobu Kocho": "Shinobu Kocho",
+    "Mitsuri": "Mitsuri",
+    "Tengen Uzui": "Tengen Uzui",
+    "Akaza": "Akaza",
+    "Uraraka": {
+      "name": "Ochaco Uraraka",
+      "aliases": [
+        "Uraraka"
+      ]
+    },
+    "Dabi": "Dabi",
+    "Shigaraki": {
+      "name": "Tomura Shigaraki",
+      "aliases": [
+        "Shigaraki"
+      ]
+    },
+    "Toga": {
+      "name": "Himiko Toga",
+      "aliases": [
+        "Toga"
+      ]
+    },
+    "Endeavor": "Endeavor",
+    "Genos": "Genos",
+    "Tatsumaki": "Tatsumaki",
+    "Misa Amane": "Misa Amane",
+    "Near": "Near",
+    "Power": "Power",
+    "Aki Hayakawa": "Aki Hayakawa",
+    "Reze": "Reze",
+    "Kaneki": "Kaneki",
+    "Sung Jin-Woo": "Sung Jin-Woo",
+    "Jotaro Kujo": "Jotaro Kujo",
+    "Dio Brando": "Dio Brando",
+    "Lelouch": "Lelouch",
+    "Leorio": "Leorio",
+    "Meruem": "Meruem",
+    "Kageyama": "Kageyama",
+    "Isagi": "Isagi",
+    "Bachira": "Bachira",
+    "Fern": "Fern",
+    "Himmel": "Himmel",
+    "Bond Forger": "Bond Forger",
+    "Momo Ayase": "Momo Ayase",
+    "Okarun": "Okarun",
+    "Senku": "Senku",
+    "Thorfinn": "Thorfinn",
+    "Emilia": "Emilia",
+    "Megumin": "Megumin",
+    "Gintoki": "Gintoki",
+    "Tomoyo": "Tomoyo",
+    "Yue": "Yue",
+    "Abuelo de Heidi": {
+      "name": "Heidi's grandfather",
+      "aliases": [
+        "Alm-Uncle",
+        "Grandfather from Heidi"
+      ]
+    },
+    "Niebla": {
+      "name": "Joseph",
+      "aliases": [
+        "Josef"
+      ]
+    },
+    "Dorami": "Dorami",
+    "Kazama": {
+      "name": "Toru Kazama",
+      "aliases": [
+        "Kazama"
+      ]
+    },
+    "Masao": {
+      "name": "Masao Sato",
+      "aliases": [
+        "Masao"
+      ]
+    },
+    "Action Mask": {
+      "name": "Action Kamen",
+      "aliases": [
+        "Action Mask"
+      ]
+    },
+    "Ninja Hattori": "Ninja Hattori",
+    "Devilman": "Devilman",
+    "Capitán Harlock": "Captain Harlock",
+    "Emma Frost": "Emma Frost",
+    "Kitty Pryde": "Kitty Pryde",
+    "Mercurio": {
+      "name": "Quicksilver",
+      "aliases": [
+        "Pietro Maximoff"
+      ]
+    },
+    "Agatha Harkness": "Agatha Harkness",
+    "Kang": {
+      "name": "Kang the Conqueror",
+      "aliases": [
+        "Kang"
+      ]
+    },
+    "Cráneo Rojo": "Red Skull",
+    "Barón Zemo": {
+      "name": "Baron Zemo",
+      "aliases": [
+        "Zemo"
+      ]
+    },
+    "Máquina de Guerra": {
+      "name": "War Machine",
+      "aliases": [
+        "James Rhodes",
+        "Rhodey"
+      ]
+    },
+    "Yelena Belova": "Yelena Belova",
+    "Avispa": {
+      "name": "The Wasp",
+      "aliases": [
+        "Hope van Dyne"
+      ]
+    },
+    "Odín": "Odin",
+    "Heimdall": "Heimdall",
+    "Hombre de Hielo": {
+      "name": "Iceman",
+      "aliases": [
+        "Bobby Drake"
+      ]
+    },
+    "Gata Negra": {
+      "name": "Black Cat",
+      "aliases": [
+        "Felicia Hardy"
+      ]
+    },
+    "Harry Osborn": "Harry Osborn",
+    "Tío Ben": {
+      "name": "Uncle Ben",
+      "aliases": [
+        "Ben Parker"
+      ]
+    },
+    "Morbius": "Morbius",
+    "Ned Leeds": "Ned Leeds",
+    "Peggy Carter": "Peggy Carter",
+    "Ego": {
+      "name": "Ego",
+      "aliases": [
+        "Ego the Living Planet"
+      ]
+    },
+    "Ronan": {
+      "name": "Ronan the Accuser",
+      "aliases": [
+        "Ronan"
+      ]
+    },
+    "Puño de Hierro": {
+      "name": "Iron Fist",
+      "aliases": [
+        "Danny Rand"
+      ]
+    },
+    "X-23": "X-23",
+    "Kate Bishop": "Kate Bishop",
+    "Howard el pato": "Howard the Duck",
+    "Modok": "M.O.D.O.K.",
+    "Red Hood": {
+      "name": "Red Hood",
+      "aliases": [
+        "Jason Todd"
+      ]
+    },
+    "Batwoman": "Batwoman",
+    "Deadshot": "Deadshot",
+    "Bizarro": "Bizarro",
+    "Krypto": "Krypto",
+    "Superboy": "Superboy",
+    "Lobo": "Lobo",
+    "Detective Marciano": {
+      "name": "Martian Manhunter",
+      "aliases": [
+        "J'onn J'onzz"
+      ]
+    },
+    "Hawkgirl": "Hawkgirl",
+    "Hawkman": "Hawkman",
+    "Canario Negro": "Black Canary",
+    "Black Manta": "Black Manta",
+    "Mera": "Mera",
+    "Cheetah": "Cheetah",
+    "Flash Reverso": {
+      "name": "Reverse-Flash",
+      "aliases": [
+        "Eobard Thawne"
+      ]
+    },
+    "Capitán Frío": "Captain Cold",
+    "Gorila Grodd": "Gorilla Grodd",
+    "Wally West": "Wally West",
+    "Kid Flash": "Kid Flash",
+    "Sinestro": "Sinestro",
+    "Átomo": {
+      "name": "The Atom",
+      "aliases": [
+        "Ray Palmer"
+      ]
+    },
+    "Blue Beetle": "Blue Beetle",
+    "Static Shock": "Static Shock",
+    "Máscara Negra": "Black Mask",
+    "Lucius Fox": "Lucius Fox",
+    "Amanda Waller": "Amanda Waller",
+    "King Shark": "King Shark",
+    "Perry White": "Perry White",
+    "Jor-El": "Jor-El",
+    "V de Vendetta": {
+      "name": "V",
+      "aliases": [
+        "V for Vendetta"
+      ]
+    },
+    "Eric Draven": {
+      "name": "Eric Draven",
+      "aliases": [
+        "The Crow"
+      ]
+    },
+    "Kick-Ass": "Kick-Ass",
+    "Hit-Girl": "Hit-Girl",
+    "Starlight": "Starlight",
+    "A-Train": "A-Train",
+    "Soldier Boy": "Soldier Boy",
+    "Black Noir": "Black Noir",
+    "Espectro de Seda": "Silk Spectre",
+    "Cornelius Fudge": "Cornelius Fudge",
+    "Percy Weasley": "Percy Weasley",
+    "Arthur Weasley": "Arthur Weasley",
+    "Lily Potter": "Lily Potter",
+    "James Potter": "James Potter",
+    "Ojoloco Moody": {
+      "name": "Mad-Eye Moody",
+      "aliases": [
+        "Alastor Moody"
+      ]
+    },
+    "Nymphadora Tonks": "Nymphadora Tonks",
+    "Gilderoy Lockhart": "Gilderoy Lockhart",
+    "Filch": {
+      "name": "Argus Filch",
+      "aliases": [
+        "Filch"
+      ]
+    },
+    "Peter Pettigrew": {
+      "name": "Peter Pettigrew",
+      "aliases": [
+        "Wormtail"
+      ]
+    },
+    "Viktor Krum": "Viktor Krum",
+    "Fleur Delacour": "Fleur Delacour",
+    "Myrtle la Llorona": "Moaning Myrtle",
+    "Nick Casi Decapitado": "Nearly Headless Nick",
+    "Buckbeak": "Buckbeak",
+    "Nagini": "Nagini",
+    "Kreacher": "Kreacher",
+    "Petunia Dursley": "Petunia Dursley",
+    "Grindelwald": "Grindelwald",
+    "Crabbe": {
+      "name": "Vincent Crabbe",
+      "aliases": [
+        "Crabbe"
+      ]
+    },
+    "Goyle": {
+      "name": "Gregory Goyle",
+      "aliases": [
+        "Goyle"
+      ]
+    },
+    "Seamus Finnigan": "Seamus Finnigan",
+    "Théoden": {
+      "name": "Théoden",
+      "aliases": [
+        "King Théoden"
+      ]
+    },
+    "Éomer": "Éomer",
+    "Radagast": "Radagast",
+    "Tauriel": "Tauriel",
+    "Isildur": "Isildur",
+    "Denethor": "Denethor",
+    "Rey Brujo de Angmar": {
+      "name": "Witch-king of Angmar",
+      "aliases": [
+        "The Witch-king",
+        "Nazgûl"
+      ]
+    },
+    "Shelob": "Shelob",
+    "Gale Hawthorne": "Gale Hawthorne",
+    "Haymitch": {
+      "name": "Haymitch Abernathy",
+      "aliases": [
+        "Haymitch"
+      ]
+    },
+    "Effie Trinket": "Effie Trinket",
+    "Presidente Snow": {
+      "name": "President Snow",
+      "aliases": [
+        "Coriolanus Snow"
+      ]
+    },
+    "Finnick": {
+      "name": "Finnick Odair",
+      "aliases": [
+        "Finnick"
+      ]
+    },
+    "Rue": "Rue",
+    "Alice Cullen": "Alice Cullen",
+    "Carlisle Cullen": "Carlisle Cullen",
+    "Renesmee": "Renesmee",
+    "Hardin Scott": "Hardin Scott",
+    "Catelyn Stark": "Catelyn Stark",
+    "Stannis Baratheon": "Stannis Baratheon",
+    "Robert Baratheon": "Robert Baratheon",
+    "Samwell Tarly": "Samwell Tarly",
+    "Jorah Mormont": "Jorah Mormont",
+    "Bronn": "Bronn",
+    "Tormund": "Tormund",
+    "Oberyn Martell": "Oberyn Martell",
+    "Ramsay Bolton": "Ramsay Bolton",
+    "Missandei": "Missandei",
+    "Gusano Gris": "Grey Worm",
+    "Viserys Targaryen": "Viserys Targaryen",
+    "Drogon": "Drogon",
+    "Joyce Byers": "Joyce Byers",
+    "Billy Hargrove": "Billy Hargrove",
+    "Erica Sinclair": "Erica Sinclair",
+    "Argyle": "Argyle",
+    "Barb Holland": "Barb Holland",
+    "Mike Hannigan": "Mike Hannigan",
+    "Marie Schrader": "Marie Schrader",
+    "Tuco Salamanca": "Tuco Salamanca",
+    "Lalo Salamanca": "Lalo Salamanca",
+    "Héctor Salamanca": "Hector Salamanca",
+    "Walter Jr.": {
+      "name": "Walter White Jr.",
+      "aliases": [
+        "Walt Jr.",
+        "Flynn White"
+      ]
+    },
+    "Alex Karev": "Alex Karev",
+    "George O'Malley": "George O'Malley",
+    "Izzie Stevens": "Izzie Stevens",
+    "Lexie Grey": "Lexie Grey",
+    "Mark Sloan": "Mark Sloan",
+    "Callie Torres": "Callie Torres",
+    "Arizona Robbins": "Arizona Robbins",
+    "Richard Webber": "Richard Webber",
+    "Eric Foreman": "Eric Foreman",
+    "Robert Chase": "Robert Chase",
+    "Allison Cameron": "Allison Cameron",
+    "Trece": {
+      "name": "Thirteen",
+      "aliases": [
+        "Remy Hadley"
+      ]
+    },
+    "Tío Jesse": {
+      "name": "Uncle Jesse",
+      "aliases": [
+        "Jesse Katsopolis"
+      ]
+    },
+    "Michelle Tanner": "Michelle Tanner",
+    "Debra Morgan": "Debra Morgan",
+    "Alex Dunphy": "Alex Dunphy",
+    "Luke Dunphy": "Luke Dunphy",
+    "Manny Delgado": "Manny Delgado",
+    "Andy Bernard": "Andy Bernard",
+    "Kevin Malone": "Kevin Malone",
+    "Red John": "Red John",
+    "Luna Valente": "Luna Valente",
+    "Charmeleon": "Charmeleon",
+    "Ivysaur": "Ivysaur",
+    "Venusaur": "Venusaur",
+    "Wartortle": "Wartortle",
+    "Raichu": "Raichu",
+    "Pichu": "Pichu",
+    "Caterpie": "Caterpie",
+    "Butterfree": "Butterfree",
+    "Pidgey": "Pidgey",
+    "Pidgeot": "Pidgeot",
+    "Rattata": "Rattata",
+    "Ekans": "Ekans",
+    "Arbok": "Arbok",
+    "Sandshrew": "Sandshrew",
+    "Clefairy": "Clefairy",
+    "Vulpix": "Vulpix",
+    "Ninetales": "Ninetales",
+    "Zubat": "Zubat",
+    "Oddish": "Oddish",
+    "Diglett": "Diglett",
+    "Dugtrio": "Dugtrio",
+    "Growlithe": "Growlithe",
+    "Arcanine": "Arcanine",
+    "Poliwag": "Poliwag",
+    "Abra": "Abra",
+    "Kadabra": "Kadabra",
+    "Alakazam": "Alakazam",
+    "Machop": "Machop",
+    "Machamp": "Machamp",
+    "Geodude": "Geodude",
+    "Onix": "Onix",
+    "Ponyta": "Ponyta",
+    "Rapidash": "Rapidash",
+    "Slowpoke": "Slowpoke",
+    "Slowbro": "Slowbro",
+    "Magnemite": "Magnemite",
+    "Gastly": "Gastly",
+    "Haunter": "Haunter",
+    "Cubone": "Cubone",
+    "Hitmonlee": "Hitmonlee",
+    "Koffing": "Koffing",
+    "Weezing": "Weezing",
+    "Chansey": "Chansey",
+    "Kangaskhan": "Kangaskhan",
+    "Staryu": "Staryu",
+    "Starmie": "Starmie",
+    "Mr. Mime": "Mr. Mime",
+    "Scyther": "Scyther",
+    "Jynx": "Jynx",
+    "Electabuzz": "Electabuzz",
+    "Magmar": "Magmar",
+    "Pinsir": "Pinsir",
+    "Tauros": "Tauros",
+    "Ditto": "Ditto",
+    "Jolteon": "Jolteon",
+    "Flareon": "Flareon",
+    "Porygon": "Porygon",
+    "Kabutops": "Kabutops",
+    "Aerodactyl": "Aerodactyl",
+    "Articuno": "Articuno",
+    "Zapdos": "Zapdos",
+    "Moltres": "Moltres",
+    "Dratini": "Dratini",
+    "Dragonair": "Dragonair",
+    "Chikorita": "Chikorita",
+    "Cyndaquil": "Cyndaquil",
+    "Totodile": "Totodile",
+    "Espeon": "Espeon",
+    "Umbreon": "Umbreon",
+    "Leafeon": "Leafeon",
+    "Glaceon": "Glaceon",
+    "Sylveon": "Sylveon",
+    "Tyranitar": "Tyranitar",
+    "Ho-Oh": "Ho-Oh",
+    "Suicune": "Suicune",
+    "Entei": "Entei",
+    "Raikou": "Raikou",
+    "Celebi": "Celebi",
+    "Wobbuffet": "Wobbuffet",
+    "Treecko": "Treecko",
+    "Torchic": "Torchic",
+    "Mudkip": "Mudkip",
+    "Blaziken": "Blaziken",
+    "Gardevoir": "Gardevoir",
+    "Metagross": "Metagross",
+    "Kyogre": "Kyogre",
+    "Groudon": "Groudon",
+    "Deoxys": "Deoxys",
+    "Jirachi": "Jirachi",
+    "Latios": "Latios",
+    "Latias": "Latias",
+    "Turtwig": "Turtwig",
+    "Chimchar": "Chimchar",
+    "Piplup": "Piplup",
+    "Garchomp": "Garchomp",
+    "Dialga": "Dialga",
+    "Palkia": "Palkia",
+    "Giratina": "Giratina",
+    "Arceus": "Arceus",
+    "Darkrai": "Darkrai",
+    "Snivy": "Snivy",
+    "Tepig": "Tepig",
+    "Oshawott": "Oshawott",
+    "Zekrom": "Zekrom",
+    "Reshiram": "Reshiram",
+    "Zoroark": "Zoroark",
+    "Froakie": "Froakie",
+    "Fennekin": "Fennekin",
+    "Chespin": "Chespin",
+    "Mimikyu": "Mimikyu",
+    "Rowlet": "Rowlet",
+    "Litten": "Litten",
+    "Popplio": "Popplio",
+    "Grookey": "Grookey",
+    "Scorbunny": "Scorbunny",
+    "Sobble": "Sobble",
+    "Sprigatito": "Sprigatito",
+    "Fuecoco": "Fuecoco",
+    "Quaxly": "Quaxly",
+    "Koraidon": "Koraidon",
+    "Miraidon": "Miraidon",
+    "Enfermera Joy": "Nurse Joy",
+    "Agente Mara": "Officer Jenny",
+    "Aura": "May",
+    "Maya": "Dawn",
+    "Gary Oak": "Gary Oak",
+    "Dragonite": "Dragonite",
+    "Blastoise": "Blastoise",
+    "Toadette": "Toadette",
+    "Rey Boo": "King Boo",
+    "Shy Guy": "Shy Guy",
+    "Lakitu": "Lakitu",
+    "Kamek": "Kamek",
+    "Cappy": "Cappy",
+    "Pauline": "Pauline",
+    "Dixie Kong": "Dixie Kong",
+    "Funky Kong": "Funky Kong",
+    "King K. Rool": "King K. Rool",
+    "Bob-omb": "Bob-omb",
+    "Chomp Cadenas": "Chain Chomp",
+    "Planta Piraña": "Piranha Plant",
+    "Impa": "Impa",
+    "Mipha": "Mipha",
+    "Urbosa": "Urbosa",
+    "Tingle": "Tingle",
+    "Ridley": "Ridley",
+    "Slippy Toad": "Slippy Toad",
+    "Pit": "Pit",
+    "Palutena": "Palutena",
+    "Inkling": "Inkling",
+    "Little Mac": "Little Mac",
+    "Lucina": "Lucina",
+    "Aldeano": "Villager",
+    "Ender Dragon": "Ender Dragon",
+    "Wither": "Wither",
+    "Warden": "Warden",
+    "Rouge": {
+      "name": "Rouge the Bat",
+      "aliases": [
+        "Rouge"
+      ]
+    },
+    "Silver": {
+      "name": "Silver the Hedgehog",
+      "aliases": [
+        "Silver"
+      ]
+    },
+    "Metal Sonic": "Metal Sonic",
+    "Crunch": "Crunch",
+    "Uka Uka": "Uka Uka",
+    "Dingodile": "Dingodile",
+    "Sagat": "Sagat",
+    "Fei Long": "Fei Long",
+    "Dee Jay": "Dee Jay",
+    "Juri": "Juri",
+    "Haggar": "Haggar",
+    "Kano": "Kano",
+    "Noob Saibot": "Noob Saibot",
+    "Mileena": "Mileena",
+    "Baraka": "Baraka",
+    "Jax": "Jax",
+    "Kung Lao": "Kung Lao",
+    "Shang Tsung": "Shang Tsung",
+    "Quan Chi": "Quan Chi",
+    "Reptile": "Reptile",
+    "Smoke": "Smoke",
+    "Ermac": "Ermac",
+    "Sindel": "Sindel",
+    "Jade": "Jade",
+    "Kazuya Mishima": "Kazuya Mishima",
+    "Nina Williams": "Nina Williams",
+    "Eddy Gordo": "Eddy Gordo",
+    "Marshall Law": "Marshall Law",
+    "Lei Wulong": "Lei Wulong",
+    "Ling Xiaoyu": "Ling Xiaoyu",
+    "Hwoarang": "Hwoarang",
+    "Iori Yagami": "Iori Yagami",
+    "Geese Howard": "Geese Howard",
+    "Leona": "Leona",
+    "Nightmare": "Nightmare",
+    "Ivy Valentine": {
+      "name": "Ivy Valentine",
+      "aliases": [
+        "Ivy"
+      ]
+    },
+    "Mitsurugi": "Mitsurugi",
+    "Liquid Snake": "Liquid Snake",
+    "Otacon": "Otacon",
+    "Meryl": "Meryl",
+    "Naked Snake": "Naked Snake",
+    "Quiet": "Quiet",
+    "The Boss": "The Boss",
+    "Zack Fair": "Zack Fair",
+    "Yuffie": "Yuffie",
+    "Vincent Valentine": "Vincent Valentine",
+    "Auron": "Auron",
+    "Rikku": "Rikku",
+    "Lightning": "Lightning",
+    "Noctis": "Noctis",
+    "Riku": "Riku",
+    "Kairi": "Kairi",
+    "Roxas": "Roxas",
+    "HUNK": "HUNK",
+    "Rebecca Chambers": "Rebecca Chambers",
+    "Ashley Graham": "Ashley Graham",
+    "Ethan Winters": "Ethan Winters",
+    "Mr. X": "Mr. X",
+    "Carlos Oliveira": "Carlos Oliveira",
+    "Abby": "Abby",
+    "Tess": "Tess",
+    "Dina": "Dina",
+    "Elena Fisher": "Elena Fisher",
+    "Sully": {
+      "name": "Victor Sullivan",
+      "aliases": [
+        "Sully"
+      ]
+    },
+    "Desmond Miles": "Desmond Miles",
+    "Edward Kenway": "Edward Kenway",
+    "Bayek": "Bayek",
+    "Kassandra": "Kassandra",
+    "Eivor": "Eivor",
+    "Vesemir": "Vesemir",
+    "Jaskier": {
+      "name": "Jaskier",
+      "aliases": [
+        "Dandelion"
+      ]
+    },
+    "Lamar Davis": "Lamar Davis",
+    "Big Smoke": "Big Smoke",
+    "Lester Crest": "Lester Crest",
+    "Lucía Caminos": "Lucia Caminos",
+    "Micah Bell": "Micah Bell",
+    "Sadie Adler": "Sadie Adler",
+    "Mimir": "Mimir",
+    "Freya": "Freya",
+    "Baldur": "Baldur",
+    "Brok": "Brok",
+    "Sindri": "Sindri",
+    "Genji": "Genji",
+    "Hanzo": "Hanzo",
+    "Widowmaker": "Widowmaker",
+    "Reinhardt": "Reinhardt",
+    "Doomfist": "Doomfist",
+    "Moira": "Moira",
+    "Brigitte": "Brigitte",
+    "Junkrat": "Junkrat",
+    "Roadhog": "Roadhog",
+    "Bastion": "Bastion",
+    "Mei": "Mei",
+    "Jett": "Jett",
+    "Reyna": "Reyna",
+    "Raze": "Raze",
+    "Sage": "Sage",
+    "Sova": "Sova",
+    "Viper": "Viper",
+    "Omen": "Omen",
+    "Killjoy": "Killjoy",
+    "Cypher": "Cypher",
+    "Phoenix": "Phoenix",
+    "Lee Sin": "Lee Sin",
+    "Zed": "Zed",
+    "Master Yi": "Master Yi",
+    "Darius": "Darius",
+    "Ezreal": "Ezreal",
+    "Ashe": "Ashe",
+    "Miss Fortune": "Miss Fortune",
+    "Katarina": "Katarina",
+    "Akali": "Akali",
+    "Thresh": "Thresh",
+    "Blitzcrank": "Blitzcrank",
+    "Amumu": "Amumu",
+    "Draven": "Draven",
+    "Jhin": "Jhin",
+    "Kayn": "Kayn",
+    "Lucian": "Lucian",
+    "Malphite": "Malphite",
+    "Nasus": "Nasus",
+    "Renekton": "Renekton",
+    "Riven": "Riven",
+    "Senna": "Senna",
+    "Sona": "Sona",
+    "Soraka": "Soraka",
+    "Tristana": "Tristana",
+    "Tryndamere": "Tryndamere",
+    "Twisted Fate": "Twisted Fate",
+    "Vayne": "Vayne",
+    "Veigar": "Veigar",
+    "Yone": "Yone",
+    "Ziggs": "Ziggs",
+    "Ekko": "Ekko",
+    "Silco": "Silco",
+    "Viktor": "Viktor",
+    "Jayce": "Jayce",
+    "Heimerdinger": "Heimerdinger",
+    "Singed": "Singed",
+    "Volibear": "Volibear",
+    "Warwick": "Warwick",
+    "Mordekaiser": "Mordekaiser",
+    "Nidalee": "Nidalee",
+    "Seraphine": "Seraphine",
+    "Crow": "Crow",
+    "Nita": "Nita",
+    "Mortis": "Mortis",
+    "Poco": "Poco",
+    "Dynamike": "Dynamike",
+    "Edgar": "Edgar",
+    "Bull": "Bull",
+    "Piper": "Piper",
+    "Sandy": "Sandy",
+    "Surge": "Surge",
+    "Tara": "Tara",
+    "Emz": "Emz",
+    "Gigante Noble": "Royal Giant",
+    "Megacaballero": "Mega Knight",
+    "Rey Bárbaro": "Barbarian King",
+    "Reina Arquera": "Archer Queen",
+    "Mosquetera": "Musketeer",
+    "Impostor": {
+      "name": "Impostor",
+      "aliases": [
+        "Among Us Impostor"
+      ]
+    },
+    "Springtrap": "Springtrap",
+    "Golden Freddy": "Golden Freddy",
+    "Circus Baby": "Circus Baby",
+    "William Afton": {
+      "name": "William Afton",
+      "aliases": [
+        "Purple Guy"
+      ]
+    },
+    "Glitchtrap": "Glitchtrap",
+    "Mommy Long Legs": "Mommy Long Legs",
+    "Kissy Missy": "Kissy Missy",
+    "CatNap": "CatNap",
+    "DogDay": "DogDay",
+    "Bendy": "Bendy",
+    "Frisk": "Frisk",
+    "Chara": "Chara",
+    "Flowey": "Flowey",
+    "Undyne": "Undyne",
+    "Asgore": "Asgore",
+    "Mettaton": "Mettaton",
+    "Kris": "Kris",
+    "Ralsei": "Ralsei",
+    "Susie": "Susie",
+    "King Dice": "King Dice",
+    "Ragatha": "Ragatha",
+    "Caine": "Caine",
+    "Uzi Doorman": "Uzi Doorman",
+    "Alastor": "Alastor",
+    "Charlie Morningstar": "Charlie Morningstar",
+    "Angel Dust": "Angel Dust",
+    "Vox": "Vox",
+    "Blitzo": "Blitzo",
+    "Loona": "Loona",
+    "Stolas": "Stolas",
+    "Bombardiro Crocodilo": "Bombardiro Crocodilo",
+    "Siren Head": "Siren Head",
+    "Cinnamoroll": "Cinnamoroll",
+    "Pompompurin": "Pompompurin",
+    "Keroppi": "Keroppi",
+    "Gudetama": "Gudetama",
+    "Clawdeen Wolf": "Clawdeen Wolf",
+    "Cleo de Nile": "Cleo de Nile",
+    "Lagoona Blue": "Lagoona Blue",
+    "Lloyd": {
+      "name": "Lloyd Garmadon",
+      "aliases": [
+        "Lloyd"
+      ]
+    },
+    "Emmet Brickowski": "Emmet Brickowski",
+    "Discord": "Discord",
+    "Madelman": "Madelman",
+    "Geyperman": "Geyperman",
+    "Gusiluz": "Glo Worm",
+    "Barriguitas": "Barriguitas",
+    "Coronel Mostaza": "Colonel Mustard",
+    "Señorita Amapola": {
+      "name": "Miss Scarlet",
+      "aliases": [
+        "Miss Scarlett"
+      ]
+    },
+    "Profesor Mora": "Professor Plum",
+    "Juan Valdez": "Juan Valdez",
+    "Rodolfo Langostino": {
+      "name": "Rodolfo Langostino",
+      "aliases": [
+        "Rodolfo the Prawn"
+      ]
+    },
+    "Chester Cheetah": {
+      "name": "Chester Cheetah",
+      "aliases": [
+        "Cheetos Cheetah"
+      ]
+    },
+    "Osito Bimbo": "Bimbo Bear",
+    "Mr. Monopoly": {
+      "name": "Mr. Monopoly",
+      "aliases": [
+        "Monopoly Man",
+        "Rich Uncle Pennybags"
+      ]
+    },
+    "Footix": "Footix",
+    "Zakumi": "Zakumi",
+    "Fuleco": "Fuleco",
+    "Panthro": "Panthro",
+    "Cheetara": "Cheetara",
+    "Snarf": "Snarf",
+    "Orko": "Orko",
+    "Teela": "Teela",
+    "Hordak": "Hordak",
+    "Evil-Lyn": "Evil-Lyn",
+    "Casey Jones": "Casey Jones",
+    "Bebop": "Bebop",
+    "Rocksteady": "Rocksteady",
+    "Doctor Gang": "Dr. Claw",
+    "Sophie": "Sophie",
+    "Soundwave": "Soundwave",
+    "Arcee": "Arcee",
+    "Zordon": "Zordon",
+    "Rita Repulsa": "Rita Repulsa",
+    "Tommy Oliver": "Tommy Oliver",
+    "Cobra Commander": "Cobra Commander",
+    "Capitana Phasma": {
+      "name": "Captain Phasma",
+      "aliases": [
+        "Phasma"
+      ]
+    },
+    "Snoke": "Snoke",
+    "Maz Kanata": "Maz Kanata",
+    "Almirante Ackbar": "Admiral Ackbar",
+    "Greedo": "Greedo",
+    "Capitán Rex": "Captain Rex",
+    "Ezra Bridger": "Ezra Bridger",
+    "Hera Syndulla": "Hera Syndulla",
+    "Sabine Wren": "Sabine Wren",
+    "K-2SO": "K-2SO",
+    "Moff Gideon": "Moff Gideon",
+    "Bo-Katan": "Bo-Katan",
+    "Cal Kestis": "Cal Kestis",
+    "Darth Revan": {
+      "name": "Darth Revan",
+      "aliases": [
+        "Revan"
+      ]
+    },
+    "Darth Plagueis": "Darth Plagueis",
+    "Mon Mothma": "Mon Mothma",
+    "Luthen Rael": "Luthen Rael",
+    "Watto": "Watto",
+    "Sebulba": "Sebulba",
+    "Kit Fisto": "Kit Fisto",
+    "Uhura": {
+      "name": "Uhura",
+      "aliases": [
+        "Nyota Uhura"
+      ]
+    },
+    "Sulu": "Sulu",
+    "Scotty": "Scotty",
+    "McCoy": {
+      "name": "Dr. McCoy",
+      "aliases": [
+        "Leonard McCoy",
+        "Bones McCoy"
+      ]
+    },
+    "Khan": "Khan",
+    "Worf": "Worf",
+    "William Riker": {
+      "name": "William Riker",
+      "aliases": [
+        "Commander Riker"
+      ]
+    },
+    "Siete de Nueve": {
+      "name": "Seven of Nine",
+      "aliases": [
+        "7 of 9"
+      ]
+    },
+    "Capitana Janeway": {
+      "name": "Captain Janeway",
+      "aliases": [
+        "Kathryn Janeway"
+      ]
+    },
+    "Biff Tannen": "Biff Tannen",
+    "Egon Spengler": "Egon Spengler",
+    "Peter Venkman": "Peter Venkman",
+    "Slimer": "Slimer",
+    "Johnny Lawrence": "Johnny Lawrence",
+    "John Kreese": "John Kreese",
+    "Terry Silver": "Terry Silver",
+    "Rhett Butler": "Rhett Butler",
+    "Ilsa Lund": "Ilsa Lund",
+    "Holly Golightly": "Holly Golightly",
+    "Norma Desmond": "Norma Desmond",
+    "George Bailey": "George Bailey",
+    "Thelma": "Thelma",
+    "Louise": "Louise",
+    "Donnie Darko": "Donnie Darko",
+    "Truman Burbank": "Truman Burbank",
+    "Napoleon Dynamite": "Napoleon Dynamite",
+    "Zoolander": "Zoolander",
+    "Lloyd Christmas": "Lloyd Christmas",
+    "Harry Dunne": "Harry Dunne",
+    "Ron Burgundy": "Ron Burgundy",
+    "Marla Singer": "Marla Singer",
+    "Marsellus Wallace": "Marsellus Wallace",
+    "Señor Lobo": {
+      "name": "Mr. Wolf",
+      "aliases": [
+        "Winston Wolfe",
+        "The Wolf"
+      ]
+    },
+    "Hans Gruber": "Hans Gruber",
+    "Axel Foley": "Axel Foley",
+    "Harry el Sucio": {
+      "name": "Dirty Harry",
+      "aliases": [
+        "Harry Callahan"
+      ]
+    },
+    "Martin Riggs": "Martin Riggs",
+    "Jack Reacher": "Jack Reacher",
+    "Jack Ryan": "Jack Ryan",
+    "Riddick": "Riddick",
+    "Selene": "Selene",
+    "Alita": "Alita",
+    "Gremlin Stripe": {
+      "name": "Stripe",
+      "aliases": [
+        "Gremlin"
+      ]
+    },
+    "Mothra": "Mothra",
+    "King Ghidorah": "King Ghidorah",
+    "Rodan": "Rodan",
+    "Mechagodzilla": "Mechagodzilla",
+    "Candyman": "Candyman",
+    "Babadook": "The Babadook",
+    "Art el payaso": "Art the Clown",
+    "Pazuzu": "Pazuzu",
+    "Elvira": {
+      "name": "Elvira",
+      "aliases": [
+        "Elvira, Mistress of the Dark"
+      ]
+    },
+    "Herman Munster": "Herman Munster",
+    "Lily Munster": "Lily Munster",
+    "Abuelo Munster": "Grandpa Munster",
+    "Barry B. Benson": "Barry B. Benson",
+    "Chani": "Chani",
+    "Duncan Idaho": "Duncan Idaho",
+    "Stilgar": "Stilgar",
+    "Lady Jessica": "Lady Jessica",
+    "Feyd-Rautha": "Feyd-Rautha",
+    "Leto Atreides": "Leto Atreides",
+    "Dom Cobb": "Dom Cobb",
+    "Doctor Strangelove": "Dr. Strangelove",
+    "Danny Ocean": "Danny Ocean",
+    "John Keating": "John Keating",
+    "Fiyero": "Fiyero",
+    "Nessarose": "Nessarose",
+    "Jack Frost": "Jack Frost",
+    "Metro Man": "Metro Man",
+    "Ginormica": "Ginormica",
+    "Estoico": {
+      "name": "Stoick the Vast",
+      "aliases": [
+        "Stoick"
+      ]
+    },
+    "Buck": "Buck",
+    "Mort": "Mort",
+    "Maurice": "Maurice",
+    "Buster Moon": "Buster Moon",
+    "Meena": "Meena",
+    "Gidget": "Gidget",
+    "Jesper": "Jesper",
+    "Kida": "Kida",
+    "Milo Thatch": "Milo Thatch",
+    "Kerchak": "Kerchak",
+    "Kala": "Kala",
+    "Tantor": "Tantor",
+    "Terk": "Terk",
+    "Clayton": "Clayton",
+    "Febo": {
+      "name": "Phoebus",
+      "aliases": [
+        "Captain Phoebus"
+      ]
+    },
+    "Arquímedes": "Archimedes",
+    "Sheriff de Nottingham": "Sheriff of Nottingham",
+    "Fray Tuck": "Friar Tuck",
+    "Taron": "Taron",
+    "Charlotte La Bouff": "Charlotte La Bouff",
+    "Sisu": "Sisu",
+    "Asha": "Asha",
+    "Rey Magnífico": "King Magnifico",
+    "Bellwether": {
+      "name": "Dawn Bellwether",
+      "aliases": [
+        "Bellwether"
+      ]
+    },
+    "Jefe Bogo": "Chief Bogo",
+    "Pepa Madrigal": "Pepa Madrigal",
+    "Félix Madrigal": "Félix Madrigal",
+    "Agustín Madrigal": "Agustín Madrigal",
+    "Princesa Atta": "Princess Atta",
+    "Heimlich": "Heimlich",
+    "Gabby Gabby": "Gabby Gabby",
+    "Duke Caboom": "Duke Caboom",
+    "Stinky Pete": "Stinky Pete",
+    "Celia Mae": "Celia Mae",
+    "Waternoose": {
+      "name": "Henry J. Waternoose",
+      "aliases": [
+        "Waternoose"
+      ]
+    },
+    "Gill": "Gill",
+    "Hank el pulpo": {
+      "name": "Hank the Octopus",
+      "aliases": [
+        "Hank"
+      ]
+    },
+    "Chick Hicks": "Chick Hicks",
+    "Cruz Ramírez": "Cruz Ramirez",
+    "Francesco Bernoulli": "Francesco Bernoulli",
+    "Charles Muntz": "Charles Muntz",
+    "Reina Elinor": "Queen Elinor",
+    "Arlo": "Arlo",
+    "Ian Lightfoot": "Ian Lightfoot",
+    "Barley Lightfoot": "Barley Lightfoot",
+    "Giulia Marcovaldo": "Giulia Marcovaldo",
+    "Mamá Imelda": "Mamá Imelda",
+    "Reina Roja": "Red Queen",
+    "Reina Blanca": "White Queen",
+    "Galimatazo": {
+      "name": "Jabberwocky",
+      "aliases": [
+        "Jabberwock"
+      ]
+    },
+    "Tigrilla": "Tiger Lily",
+    "Morla": {
+      "name": "Morla",
+      "aliases": [
+        "Morla the Ancient One"
+      ]
+    },
+    "Emperatriz Infantil": "The Childlike Empress",
+    "Ártax": "Artax",
+    "Gmork": "Gmork",
+    "Señor Nilsson": "Mr. Nilsson",
+    "Mumin": {
+      "name": "Moomin",
+      "aliases": [
+        "Moomintroll"
+      ]
+    },
+    "Nils Holgersson": "Nils Holgersson",
+    "Grúfalo": "The Gruffalo",
+    "Tea Stilton": "Thea Stilton",
+    "Yihad": "Yihad",
+    "Orejones López": "Orejones López",
+    "El Imbécil": "El Imbécil",
+    "Cuchifritín": "Cuchifritín",
+    "Antoñita la Fantástica": "Antoñita la Fantástica",
+    "La Cigarra": {
+      "name": "The Cicada",
+      "aliases": [
+        "The Grasshopper"
+      ]
+    },
+    "La Hormiga": "The Ant",
+    "La Liebre": "The Hare",
+    "La Tortuga": "The Tortoise",
+    "Pastorcito mentiroso": "The Boy Who Cried Wolf",
+    "Rin Rin Renacuajo": {
+      "name": "Rin Rin Renacuajo",
+      "aliases": [
+        "The Strolling Tadpole"
+      ]
+    },
+    "Pobre Viejecita": "Pobre Viejecita",
+    "Simón el Bobito": "Simón el Bobito",
+    "Mirringa Mirronga": "Mirringa Mirronga",
+    "Tío Conejo": {
+      "name": "Uncle Rabbit",
+      "aliases": [
+        "Tío Conejo"
+      ]
+    },
+    "Tío Tigre": {
+      "name": "Uncle Tiger",
+      "aliases": [
+        "Tío Tigre"
+      ]
+    },
+    "Juan Bobo": "Juan Bobo",
+    "Pedro Urdemales": "Pedro Urdemales",
+    "Elpidio Valdés": "Elpidio Valdés",
+    "Paco Yunque": "Paco Yunque",
+    "Supercholo": "Supercholo",
+    "Sapo Pepe": "Sapo Pepe",
+    "La Vaca Lola": {
+      "name": "La Vaca Lola",
+      "aliases": [
+        "Lola the Cow"
+      ]
+    },
+    "Bartolito": "Bartolito",
+    "Gallina Pintadita": {
+      "name": "Gallina Pintadita",
+      "aliases": [
+        "Lottie Dottie Chicken"
+      ]
+    },
+    "Payaso Plim Plim": {
+      "name": "Payaso Plim Plim",
+      "aliases": [
+        "Plim Plim the Clown"
+      ]
+    },
+    "Zamba": "Zamba",
+    "Bozo el payaso": {
+      "name": "Bozo the Clown",
+      "aliases": [
+        "Bozo"
+      ]
+    },
+    "Profesor Neurus": "Profesor Neurus",
+    "Oaky": "Oaky",
+    "Boogie el Aceitoso": {
+      "name": "Boogie el Aceitoso",
+      "aliases": [
+        "Boogie the Oily"
+      ]
+    },
+    "Mendieta": "Mendieta",
+    "Nippur de Lagash": "Nippur of Lagash",
+    "Doctor Merengue": "Doctor Merengue",
+    "Langostino": "Langostino",
+    "Upa": "Upa",
+    "Don Fulgencio": "Don Fulgencio",
+    "Mort Cinder": "Mort Cinder",
+    "Sargento Kirk": "Sargento Kirk",
+    "Minguito Tinguitella": "Minguito Tinguitella",
+    "Coqui Argento": "Coqui Argento",
+    "Paola Argento": "Paola Argento",
+    "Dardo Fuseneco": "Dardo Fuseneco",
+    "María Elena Fuseneco": "María Elena Fuseneco",
+    "Marizza Pía Spirito": "Marizza Pía Spirito",
+    "Pablo Bustamante": "Pablo Bustamante",
+    "Manuel Aguirre": "Manuel Aguirre",
+    "Miguel Arango": "Miguel Arango",
+    "Diego Bustamante": "Diego Bustamante",
+    "Coné": "Coné",
+    "Ungenio": "Ungenio",
+    "Huevoduro": "Huevoduro",
+    "Garganta de Lata": "Garganta de Lata",
+    "Don Chuma": "Don Chuma",
+    "Doña Tremebunda": "Doña Tremebunda",
+    "Don Cuasimodo": "Don Cuasimodo",
+    "Policarpo Avendaño": "Policarpo Avendaño",
+    "Mario Hugo": "Mario Hugo",
+    "Calcetín con Rombos Man": "Calcetín con Rombos Man",
+    "Juanín Juan Harry": "Juanín Juan Harry",
+    "Guaripolo": "Guaripolo",
+    "Tío Pelado": "Tío Pelado",
+    "Borola Burrón": "Borola Burrón",
+    "Regino Burrón": "Regino Burrón",
+    "Hermelinda Linda": "Hermelinda Linda",
+    "Leo San Juan": "Leo San Juan",
+    "Chaparrón Bonaparte": "Chaparrón Bonaparte",
+    "Lucas Tañeda": "Lucas Tañeda",
+    "Doña Nieves": "Doña Nieves",
+    "Longe Moco": "Longe Moco",
+    "Don Chinche": "Don Chinche",
+    "Aura María": "Aura María",
+    "Nicolás Mora": "Nicolás Mora",
+    "Daniel Valencia": "Daniel Valencia",
+    "Juan Reyes": "Juan Reyes",
+    "Norma Elizondo": "Norma Elizondo",
+    "Óscar Reyes": "Óscar Reyes",
+    "Jimena Elizondo": "Jimena Elizondo",
+    "Franco Reyes": "Franco Reyes",
+    "Sarita Elizondo": "Sarita Elizondo",
+    "Rosario Tijeras": "Rosario Tijeras",
+    "Gaviota": "Gaviota",
+    "Aurelio Casillas": "Aurelio Casillas",
+    "Lety": "Lety",
+    "Fernando Mendiola": "Fernando Mendiola",
+    "Carlos Daniel Bracho": "Carlos Daniel Bracho",
+    "Charito": "Charito",
+    "Francesca Maldini": "Francesca Maldini",
+    "Joel Gonzales": "Joel Gonzales",
+    "Don Gilberto": "Don Gilberto",
+    "Teresita": "Teresita",
+    "Pepe Gonzales": "Pepe Gonzales",
+    "Elsa Fernández": "Elsa Fernández",
+    "Marcos Novoa": "Marcos Novoa",
+    "Iván Noiret": "Iván Noiret",
+    "Mariano Delgado": "Mariano Delgado",
+    "Josemi Cuesta": "Josemi Cuesta",
+    "Padre Miguel": "Padre Miguel",
+    "Concha": "Concha",
+    "Alba Recio": "Alba Recio",
+    "Fran Recio": "Fran Recio",
+    "Leo Romaní": "Leo Romaní",
+    "Rebeca Ortiz": "Rebeca Ortiz",
+    "Maxi": "Maxi",
+    "Menchu Carrascosa": "Menchu Carrascosa",
+    "Agustín Gordillo": "Agustín Gordillo",
+    "Nines Chacón": "Nines Chacón",
+    "Gorka": "Gorka",
+    "Cabano": "Cabano",
+    "Ruth": "Ruth",
+    "Yoli": "Yoli",
+    "Magüi Moreno": "Magüi Moreno",
+    "Noemí Argüelles": "Noemí Argüelles",
+    "Rizos": "Rizos",
+    "Saray Vargas": "Saray Vargas",
+    "Altagracia": "Altagracia",
+    "Anabel": "Anabel",
+    "Sole": "Sole",
+    "Paco el Bajo": "Paco el Bajo",
+    "Señorito Iván": {
+      "name": "Señorito Iván",
+      "aliases": [
+        "Master Iván"
+      ]
+    },
+    "Marsella": "Marsella",
+    "Raquel Mendoza": "Raquel Mendoza",
+    "Ares Hidalgo": "Ares Hidalgo",
+    "Nick Leister": "Nick Leister",
+    "Noah Morán": "Noah Morán",
+    "Tessa Young": "Tessa Young",
+    "Sira Quiroga": "Sira Quiroga",
+    "Arnau Estanyol": "Arnau Estanyol",
+    "Antonia Scott": "Antonia Scott",
+    "Jon Gutiérrez": "Jon Gutiérrez",
+    "Lorenzo Falcó": "Lorenzo Falcó",
+    "Íñigo Balboa": "Íñigo Balboa",
+    "Petra Delicado": "Petra Delicado",
+    "Rubén Bevilacqua": "Rubén Bevilacqua",
+    "Julián Carax": "Julián Carax",
+    "Purk": "Purk",
+    "Pumby": "Pumby",
+    "Doctor Cataplasma": "Doctor Cataplasma",
+    "Reporter Tribulete": "Reporter Tribulete",
+    "Gordito Relleno": "Gordito Relleno",
+    "Don Pío": "Don Pío",
+    "Sir Tim O'Theo": "Sir Tim O'Theo",
+    "Rigoberto Picaporte": "Rigoberto Picaporte",
+    "Hug el Troglodita": "Hug el Troglodita",
+    "Benito Boniato": "Benito Boniato",
+    "Diego Valor": "Diego Valor",
+    "Agamenón": "Agamenón",
+    "Pafman": "Pafman",
+    "Don Pablos": {
+      "name": "Don Pablos",
+      "aliases": [
+        "El Buscón",
+        "The Swindler"
+      ]
+    },
+    "Rinconete": "Rinconete",
+    "Cortadillo": "Cortadillo",
+    "Licenciado Vidriera": {
+      "name": "The Glass Graduate",
+      "aliases": [
+        "The Glass Licentiate"
+      ]
+    },
+    "Rucio": "Rucio",
+    "Clavileño": "Clavileño",
+    "Ginés de Pasamonte": "Ginés de Pasamonte",
+    "Caballero de la Blanca Luna": "Knight of the White Moon",
+    "Amadís de Gaula": "Amadís of Gaul",
+    "Tirante el Blanco": {
+      "name": "Tirant lo Blanch",
+      "aliases": [
+        "Tirant the White"
+      ]
+    },
+    "Frondoso": "Frondoso",
+    "Rosaura": "Rosaura",
+    "Don Luis Mejía": "Don Luis Mejía",
+    "Álvaro Mesía": "Álvaro Mesía",
+    "Doña Perfecta": "Doña Perfecta",
+    "Marianela": "Marianela",
+    "Benina": "Benina",
+    "Juanito Santa Cruz": "Juanito Santa Cruz",
+    "Manuel Bueno": {
+      "name": "Manuel Bueno",
+      "aliases": [
+        "Saint Manuel Bueno"
+      ]
+    },
+    "Marqués de Bradomín": "Marquis of Bradomín",
+    "Andrés Hurtado": "Andrés Hurtado",
+    "Zalacaín": "Zalacaín",
+    "Yerma": "Yerma",
+    "Pepe el Romano": "Pepe el Romano",
+    "La Poncia": "La Poncia",
+    "Angustias": "Angustias",
+    "Martirio": "Martirio",
+    "Fernanda del Carpio": "Fernanda del Carpio",
+    "Amaranta": "Amaranta",
+    "Mauricio Babilonia": "Mauricio Babilonia",
+    "Pilar Ternera": "Pilar Ternera",
+    "Juvenal Urbino": "Juvenal Urbino",
+    "Bayardo San Román": "Bayardo San Román",
+    "Ángela Vicario": "Ángela Vicario",
+    "Zavalita": "Zavalita",
+    "El Jaguar": {
+      "name": "El Jaguar",
+      "aliases": [
+        "The Jaguar"
+      ]
+    },
+    "Pantaleón Pantoja": "Pantaleón Pantoja",
+    "Pedro Camacho": "Pedro Camacho",
+    "Juan Preciado": "Juan Preciado",
+    "Susana San Juan": "Susana San Juan",
+    "Rocamadour": "Rocamadour",
+    "Cronopio": "Cronopio",
+    "Emma Zunz": "Emma Zunz",
+    "Pierre Menard": "Pierre Menard",
+    "Juan Pablo Castel": "Juan Pablo Castel",
+    "Erdosain": "Erdosain",
+    "Viejo Vizcacha": "Viejo Vizcacha",
+    "Sargento Cruz": "Sargento Cruz",
+    "Santos Vega": "Santos Vega",
+    "Santos Luzardo": "Santos Luzardo",
+    "Arturo Cova": "Arturo Cova",
+    "Periquillo Sarniento": {
+      "name": "The Mangy Parrot",
+      "aliases": [
+        "Periquillo Sarniento"
+      ]
+    },
+    "Mamá Elena": "Mamá Elena",
+    "Martín Rivas": "Martín Rivas",
+    "Arturo Belano": "Arturo Belano",
+    "Ulises Lima": "Ulises Lima",
+    "Oscar Wao": "Oscar Wao",
+    "Alba Trueba": "Alba Trueba",
+    "Godot": "Godot",
+    "Vladimir": "Vladimir",
+    "Estragon": "Estragon",
+    "Blanche DuBois": "Blanche DuBois",
+    "Stanley Kowalski": "Stanley Kowalski",
+    "Willy Loman": "Willy Loman",
+    "Nora Helmer": "Nora Helmer",
+    "Tío Vania": "Uncle Vanya",
+    "Peer Gynt": "Peer Gynt",
+    "Banquo": "Banquo",
+    "Polonio": "Polonius",
+    "Laertes": "Laertes",
+    "Horacio": "Horatio",
+    "Yorick": "Yorick",
+    "Gertrudis": "Gertrude",
+    "Malvolio": "Malvolio",
+    "Rosalinda": "Rosalind",
+    "Fray Lorenzo": {
+      "name": "Friar Laurence",
+      "aliases": [
+        "Friar Lawrence"
+      ]
+    },
+    "Casio": "Cassio",
+    "Sonia Marmeládova": "Sonya Marmeladova",
+    "Aliosha Karamázov": "Alyosha Karamazov",
+    "Príncipe Myshkin": "Prince Myshkin",
+    "Eugenio Oneguin": {
+      "name": "Eugene Onegin",
+      "aliases": [
+        "Onegin"
+      ]
+    },
+    "Oblómov": "Oblomov",
+    "Julien Sorel": "Julien Sorel",
+    "Vautrin": "Vautrin",
+    "Papá Goriot": {
+      "name": "Père Goriot",
+      "aliases": [
+        "Father Goriot",
+        "Old Goriot"
+      ]
+    },
+    "Rastignac": "Rastignac",
+    "Eugenia Grandet": "Eugénie Grandet",
+    "Charles Swann": "Charles Swann",
+    "Éponine": "Éponine",
+    "Christine Daaé": "Christine Daaé",
+    "Bob Cratchit": "Bob Cratchit",
+    "Jacob Marley": "Jacob Marley",
+    "Lord Henry": "Lord Henry",
+    "Lord Jim": "Lord Jim",
+    "Kurtz": "Kurtz",
+    "Marlow": "Marlow",
+    "Rob Roy": "Rob Roy",
+    "Adso de Melk": "Adso of Melk",
+    "Jorge de Burgos": "Jorge of Burgos",
+    "Boo Radley": "Boo Radley",
+    "Tom Ripley": "Tom Ripley",
+    "Beowulf": "Beowulf",
+    "Perceval": {
+      "name": "Percival",
+      "aliases": [
+        "Perceval",
+        "Parsifal"
+      ]
+    },
+    "Galahad": {
+      "name": "Galahad",
+      "aliases": [
+        "Sir Galahad"
+      ]
+    },
+    "Lady Bracknell": "Lady Bracknell",
+    "Papageno": "Papageno",
+    "Tosca": "Tosca",
+    "Turandot": "Turandot",
+    "Rigoletto": "Rigoletto",
+    "Madama Butterfly": {
+      "name": "Madama Butterfly",
+      "aliases": [
+        "Madame Butterfly"
+      ]
+    },
+    "Don Giovanni": "Don Giovanni",
+    "Odette": "Odette",
+    "Odile": "Odile",
+    "Giselle": "Giselle",
+    "Coppélia": "Coppélia",
+    "Calipso": "Calypso",
+    "Circe": "Circe",
+    "Telémaco": "Telemachus",
+    "Fedra": "Phaedra",
+    "Lisístrata": "Lysistrata",
+    "Eneas": "Aeneas",
+    "Dido": "Dido",
+    "Orfeo": "Orpheus",
+    "Scaramouche": "Scaramouche",
+    "Sinuhé el egipcio": {
+      "name": "Sinuhe the Egyptian",
+      "aliases": [
+        "Sinuhe"
+      ]
+    },
+    "Simon Templar": {
+      "name": "Simon Templar",
+      "aliases": [
+        "The Saint"
+      ]
+    },
+    "Feyre": "Feyre",
+    "Rhysand": "Rhysand",
+    "Violet Sorrengail": "Violet Sorrengail",
+    "Xaden Riorson": "Xaden Riorson",
+    "Luke Castellan": "Luke Castellan",
+    "Nico di Angelo": "Nico di Angelo",
+    "Cuatro": {
+      "name": "Four",
+      "aliases": [
+        "Tobias Eaton"
+      ]
+    },
+    "Lyanna Stark": "Lyanna Stark",
+    "Daniel Faraday": "Daniel Faraday",
+    "Richard Alpert": "Richard Alpert",
+    "Juliet Burke": "Juliet Burke",
+    "Charlie Pace": "Charlie Pace",
+    "Claire Littleton": "Claire Littleton",
+    "Mr. Eko": "Mr. Eko",
+    "Sun Kwon": "Sun Kwon",
+    "Jin Kwon": "Jin Kwon",
+    "Hombre de Negro": {
+      "name": "Man in Black",
+      "aliases": [
+        "The Smoke Monster"
+      ]
+    },
+    "Alfie Solomons": "Alfie Solomons",
+    "Polly Gray": "Polly Gray",
+    "Grace Burgess": "Grace Burgess",
+    "Abby Sciuto": "Abby Sciuto",
+    "Tony DiNozzo": "Tony DiNozzo",
+    "Ziva David": "Ziva David",
+    "Ducky": "Ducky",
+    "Aaron Hotchner": "Aaron Hotchner",
+    "Derek Morgan": "Derek Morgan",
+    "Emily Prentiss": "Emily Prentiss",
+    "Donna Paulsen": "Donna Paulsen",
+    "Louis Litt": "Louis Litt",
+    "Adrian Monk": "Adrian Monk",
+    "Raymond Holt": "Raymond Holt",
+    "Rosa Díaz": "Rosa Diaz",
+    "Amy Santiago": "Amy Santiago",
+    "Leslie Knope": "Leslie Knope",
+    "Andy Dwyer": "Andy Dwyer",
+    "April Ludgate": "April Ludgate",
+    "Stringer Bell": "Stringer Bell",
+    "Avon Barksdale": "Avon Barksdale",
+    "Christopher Moltisanti": "Christopher Moltisanti",
+    "Carmela Soprano": "Carmela Soprano",
+    "Paulie Gualtieri": "Paulie Gualtieri",
+    "Kendall Roy": "Kendall Roy",
+    "Shiv Roy": "Shiv Roy",
+    "Roman Roy": "Roman Roy",
+    "Mark Scout": "Mark Scout",
+    "Carmy": {
+      "name": "Carmy Berzatto",
+      "aliases": [
+        "Carmen Berzatto",
+        "Carmy"
+      ]
+    },
+    "Joan Holloway": "Joan Holloway",
+    "Roger Sterling": "Roger Sterling",
+    "Luke Danes": "Luke Danes",
+    "Paris Geller": "Paris Geller",
+    "Sookie St. James": "Sookie St. James",
+    "Jenny Humphrey": "Jenny Humphrey",
+    "Caroline Forbes": "Caroline Forbes",
+    "Bonnie Bennett": "Bonnie Bennett",
+    "Elijah Mikaelson": "Elijah Mikaelson",
+    "Crowley": "Crowley",
+    "Willow Rosenberg": "Willow Rosenberg",
+    "Xander Harris": "Xander Harris",
+    "Stiles Stilinski": "Stiles Stilinski",
+    "Scott McCall": "Scott McCall",
+    "Derek Hale": "Derek Hale",
+    "Cheryl Blossom": "Cheryl Blossom",
+    "Aria Montgomery": "Aria Montgomery",
+    "Hanna Marin": "Hanna Marin",
+    "Spencer Hastings": "Spencer Hastings",
+    "Alison DiLaurentis": "Alison DiLaurentis",
+    "Finn Hudson": "Finn Hudson",
+    "Kurt Hummel": "Kurt Hummel",
+    "Santana Lopez": "Santana Lopez",
+    "Ryan Atwood": "Ryan Atwood",
+    "Seth Cohen": "Seth Cohen",
+    "Marissa Cooper": "Marissa Cooper",
+    "Kelly Taylor": "Kelly Taylor",
+    "Donna Martin": "Donna Martin",
+    "Steve Sanders": "Steve Sanders",
+    "Jules Vaughn": "Jules Vaughn",
+    "Nate Jacobs": "Nate Jacobs",
+    "Cassie Howard": "Cassie Howard",
+    "Maddy Perez": "Maddy Perez",
+    "Eric Effiong": "Eric Effiong",
+    "Daphne Bridgerton": "Daphne Bridgerton",
+    "Anthony Bridgerton": "Anthony Bridgerton",
+    "Colin Bridgerton": "Colin Bridgerton",
+    "Eloise Bridgerton": "Eloise Bridgerton",
+    "Lady Danbury": "Lady Danbury",
+    "Phoebe Halliwell": "Phoebe Halliwell",
+    "Piper Halliwell": "Piper Halliwell",
+    "Prue Halliwell": "Prue Halliwell",
+    "Paige Matthews": "Paige Matthews",
+    "Clarke Griffin": "Clarke Griffin",
+    "Bellamy Blake": "Bellamy Blake",
+    "Felicity Smoak": "Felicity Smoak",
+    "Cisco Ramon": "Cisco Ramon",
+    "Chloe Sullivan": "Chloe Sullivan",
+    "Blanche Devereaux": "Blanche Devereaux",
+    "Sophia Petrillo": "Sophia Petrillo",
+    "Rose Nylund": "Rose Nylund",
+    "Thomas Magnum": "Thomas Magnum",
+    "Higgins": {
+      "name": "Higgins",
+      "aliases": [
+        "Jonathan Higgins"
+      ]
+    },
+    "Rico Tubbs": "Rico Tubbs",
+    "Walker": {
+      "name": "Walker, Texas Ranger",
+      "aliases": [
+        "Cordell Walker",
+        "Walker"
+      ]
+    },
+    "Sue Ellen": {
+      "name": "Sue Ellen Ewing",
+      "aliases": [
+        "Sue Ellen"
+      ]
+    },
+    "Bobby Ewing": "Bobby Ewing",
+    "Alexis Carrington": "Alexis Carrington",
+    "Charles Ingalls": "Charles Ingalls",
+    "Laura Ingalls": "Laura Ingalls",
+    "Missy Cooper": "Missy Cooper",
+    "Georgie Cooper": "Georgie Cooper",
+    "Stuart Bloom": "Stuart Bloom",
+    "Piper Chapman": "Piper Chapman",
+    "Carlos Solis": "Carlos Solis",
+    "Orson Hodge": "Orson Hodge",
+    "Otto Hightower": "Otto Hightower",
+    "Aemond Targaryen": "Aemond Targaryen",
+    "Criston Cole": "Criston Cole",
+    "Lizzie Stark": "Lizzie Stark",
+    "Zeus": "Zeus",
+    "Poseidón": "Poseidon",
+    "Medusa": "Medusa",
+    "Los siete enanitos": {
+      "name": "The Seven Dwarfs",
+      "aliases": [
+        "The 7 Dwarfs"
+      ]
+    },
+    "Pitufo": "Smurf",
+    "Abuelita de Caperucita": {
+      "name": "Little Red Riding Hood's grandmother",
+      "aliases": [
+        "Red Riding Hood's grandma"
+      ]
+    },
+    "Chita": "Cheeta",
+    "Capitán Planeta": "Captain Planet",
+    "Bob el constructor": "Bob the Builder",
+    "Hugo": "Huey Duck",
+    "Paco": "Dewey Duck",
+    "Luis": "Louie Duck",
+    "Natalia Cuesta": "Natalia Cuesta"
+  }
+}
