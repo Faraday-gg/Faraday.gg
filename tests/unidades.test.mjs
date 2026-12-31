@@ -35,14 +35,16 @@ function page({storage={},languages=['es-ES'],broken=false}={}){
 }
 const metros={id:'m',unit:'metros',answer:452},km={id:'k',unit:'km',answer:66},toallas={id:'t',unit:'toallas',answer:33333},anos={id:'a',unit:'años',answer:2549},grados={id:'g',unit:'°C',answer:37},veces={id:'v',unit:'veces',answer:2};
 
-{ // Qué sale marcado: el idioma, lo elegido antes y nunca una escala.
+{ // Qué sale marcado: la original o su pareja, según el idioma o el sistema elegido antes. La unidad no se recuerda.
   assert.equal(page().U.abrir(metros),'m');
   const us=page({languages:['en-US','es']});assert.equal(us.U.abrir(metros),'pie');assert.equal(us.U.abrir(km),'milla');assert.equal(us.U.abrir(toallas),'unidad');
   const one=page();one.U.elegir(metros,'pie');
-  assert.deepEqual(JSON.parse(one.storage['casi-casi:unidades']),{sistema:'imperial',ultimas:{longitud:'pie'}});
-  const again=page({storage:one.storage});assert.equal(again.U.abrir(metros),'pie');assert.equal(again.U.abrir(km),'milla','Sin pies, la pareja del sistema elegido');
-  again.U.elegir(anos,'siglo');assert.equal(again.U.abrir(anos),'siglo');assert.equal(again.U.sistema(),'imperial','Un siglo no es de ningún sistema');
-  again.U.elegir(km,'km');assert.deepEqual(JSON.parse(one.storage['casi-casi:unidades']),{sistema:'metrico',ultimas:{longitud:'km'}},'Cambiar de sistema olvida lo demás');
+  assert.deepEqual(JSON.parse(one.storage['casi-casi:unidades']),{sistema:'imperial'});
+  const again=page({storage:one.storage});assert.equal(again.U.abrir(metros),'pie');assert.equal(again.U.abrir(km),'milla','La pareja de cada una, no la última');assert.equal(again.U.abrir(anos),'ano');
+  again.U.elegir(km,'milla');assert.equal(again.U.abrir(metros),'pie','Tras unas millas, los metros salen en pies');
+  again.U.elegir(anos,'siglo');assert.equal(again.U.abrir(anos),'ano','Los siglos no se recuerdan');assert.equal(again.U.sistema(),'imperial','Un siglo no es de ningún sistema');
+  again.U.elegir(km,'m');assert.deepEqual(JSON.parse(one.storage['casi-casi:unidades']),{sistema:'metrico'});assert.equal(again.U.abrir(km),'km','Vuelve a la original, no a los metros elegidos');assert.equal(again.U.abrir(metros),'m');
+  const vieja=page({storage:{'casi-casi:unidades':'{"sistema":"metrico","ultimas":{"longitud":"milla"}}'}});assert.equal(vieja.U.abrir(km),'km','Lo que guardaba la regla de antes no cuenta');
   again.U.elegir(toallas,'millones');assert.equal(again.U.abrir(toallas),'unidad','Las escalas no se recuerdan');
   again.U.elegir(metros,'docenas');assert.equal(again.U.sistema(),'metrico','Una opción que no es de la pregunta no hace nada');
   for(const roto of ['no es json','[]','{"sistema":"x","ultimas":7}','null'])assert.equal(page({storage:{'casi-casi:unidades':roto}}).U.abrir(metros),'m',roto);
@@ -83,6 +85,9 @@ const metros={id:'m',unit:'metros',answer:452},km={id:'k',unit:'km',answer:66},t
   const {U,Pistas,ctx}=page(),html=U.control(metros,'pie','guess-input');
   assert.match(html,/role="combobox"/);assert.equal((html.match(/role="option"/g)||[]).length,5);assert.match(html,/data-opcion="pie" aria-label="pies" aria-selected="true"/);assert.equal((html.match(/aria-selected="true"/g)||[]).length,1);
   assert.equal(U.control(veces,'unidad','guess-input'),'<span class="guess-unit">veces</span>');
+  const boton=(q,opcion)=>U.control(q,opcion,'i').match(/unidad-nombre">([^<]*)/)[1],lista=q=>[...U.control(q,'unidad','i').matchAll(/<\/svg>([^<]+)<\/span>/g)].map(m=>m[1]).join();
+  assert.equal(boton(toallas,'miles'),'miles de toallas');assert.equal(boton(toallas,'unidad'),'toallas');assert.equal(boton({id:'d',unit:'miles de millones de dólares'},'milmillones'),'miles de millones de dólares');assert.equal(boton(metros,'km'),'km');
+  assert.equal(lista(toallas),'toallas,miles,millones,miles de millones','La lista sigue con los nombres cortos');
   assert.match(U.etiqueta(km,'milla','guess-input'),/en <span data-unidad-dicha>millas<\/span>/);assert.ok(!U.control({id:'x',unit:'<b>cosas'},'unidad','i').includes('<b>'));
   ctx.localStorage.setItem('casi-casi:pistas','{}');
   const hint=(q,opcion)=>{const line={};ctx.document.getElementById=()=>line;Pistas.enUnidad(q,opcion);return line.innerHTML};

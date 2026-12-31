@@ -487,14 +487,14 @@ document.addEventListener('beforeinput',event=>{
 function parseGuess(text){const [whole,decimals]=readFigure(text),guess=Number(`${whole||0}.${decimals||0}`);return Number.isFinite(guess)&&guess>0?guess:null}
 function submitGuess(event){event.preventDefault();const q=activeDay.questions[activeIndex],unidad={opcion:Unidades.elegida($('#guess-form')),cifra:parseGuess($('#guess-input').value)},guess=Unidades.aOriginal(q,unidad.opcion,unidad.cifra);if(guess===null){$('#guess-help').textContent=unidad.cifra===null?'Escribe un número mayor que cero.':`Escribe una cifra mayor: esa no pasa de cero ${q.unit}.`;$('#guess-input').focus();return}commitGuess(guess,{unidad})}
 // Las cifras escritas (o el ejemplo) se ven siempre enteras al lado de una unidad larga: la letra encoge lo justo y, si
-// tendría que encoger más de un cuarto, antes baja la unidad de línea. Se mide con una copia de la casilla sin ancho.
+// tendría que encoger más de un cuarto o el nombre de la unidad ocupa más de dos líneas, antes baja la unidad de línea. Se mide con una copia de la casilla sin ancho.
 function fitFigure(input){
   const row=input.parentElement;input.style.fontSize=input.style.height=row.style.minHeight='';row.classList.remove('apilada');
   if(!input.clientWidth)return;
   const size=parseFloat(getComputedStyle(input).fontSize),height=input.offsetHeight,probe=input.cloneNode();
   probe.removeAttribute('id');probe.value=input.value||input.placeholder;probe.placeholder='';probe.tabIndex=-1;probe.setAttribute('aria-hidden','true');
   const over=()=>{probe.style.cssText=`position:absolute;visibility:hidden;width:0;flex:none;font-size:${input.style.fontSize}`;row.append(probe);const need=probe.scrollWidth;probe.remove();return need/input.clientWidth};
-  const tall=row.getBoundingClientRect().height;let ratio=over();if(ratio>4/3){row.classList.add('apilada');ratio=over()}
+  const tall=row.getBoundingClientRect().height;let ratio=over();if(ratio>4/3||row.querySelector?.('.unidad-nombre')?.offsetHeight>40){row.classList.add('apilada');ratio=over()}
   for(let px=size;ratio>1&&px>16;ratio=over())input.style.fontSize=(px=Math.max(16,Math.floor(px*Math.min(.97,1/ratio))))+'px';
   if(input.style.fontSize){input.style.height=height+'px';if(!row.classList.contains('apilada'))row.style.minHeight=tall+'px'} // La fila no cambia de alto al encoger la letra.
 }

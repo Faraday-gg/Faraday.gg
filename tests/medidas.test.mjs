@@ -37,8 +37,8 @@ for(const {unit,id,title} of casos){
   for(const sistema of ['metrico','imperial']){
     const marcada=opciones.find(o=>o.id===M.inicial(unit,{sistema},id));
     assert(marcada,`${donde}: se marca una de las que hay`);
-    if(marcada.sistema)assert.equal(marcada.sistema,sistema,`${donde}: se marca una del sistema elegido`);
-    else assert(marcada.original,`${donde}: sin sistema, la original`);
+    if(sistema==='metrico'||!marcada.sistema)assert(marcada.original,`${donde}: con el métrico y en lo que no es una medida, la original`);
+    else assert.equal(marcada.sistema,'imperial',`${donde}: con el imperial, su pareja`);
   }
   if(/\bde cada \d/i.test(title||''))assert.equal(familia,'fija',`${id}: «de cada N» es una proporción; añádela a FIJAS_POR_ID`);
 }
@@ -94,12 +94,16 @@ for(const [a,b] of [['km','kilómetros'],['kg','kilos'],['kg','Kilogramos'],['cm
 assert.equal(M.inicial('km'),'km');
 assert.equal(M.inicial('km',{sistema:'metrico'}),'km');
 assert.equal(M.inicial('km',{sistema:'imperial'}),'milla');
-assert.equal(M.inicial('millas',{sistema:'metrico'}),'km');
-assert.equal(M.inicial('km',{sistema:'imperial',ultima:'m'}),'m','manda la última elegida');
-assert.equal(M.inicial('km',{sistema:'imperial',ultima:'cm'}),'milla','si aquí no se ofrece, el sistema');
-assert.equal(M.inicial('toallas',{sistema:'imperial',ultima:'millones'}),'unidad','las escalas no se recuerdan');
-assert.equal(M.inicial('años',{ultima:'millones:ano'}),'ano');
-assert.equal(M.inicial('millones de dólares',{ultima:'miles'}),'millones');
+assert.equal(M.inicial('millas',{sistema:'metrico'}),'milla','con el métrico, siempre la original');
+for(const unidad of ['toallas','huevos','años','millones de dólares','galletas/s','veces'])
+  assert(M.describir(unidad).opciones.find(o=>o.id===M.inicial(unidad,{sistema:'imperial'})).original,`${unidad}: no es una medida, la original`);
+// La pareja natural de cada medida de las preguntas de hoy. Si una pregunta nueva trae otra, se decide aquí.
+const NATURAL={mm:'pulgadas',cm:'pulgadas',metros:'pies',km:'millas','millones de km':'millones de millas',gramos:'onzas',kg:'libras',toneladas:'toneladas EE. UU.',
+  centímetros:'pulgadas',kilómetros:'millas',kilos:'libras',litros:'galones','km/h':'mph','m²':'pies²','km²':'millas²','°C':'°F','metros al día':'pies/día','km/día':'millas/día'};
+const natural=unidad=>M.describir(unidad).opciones.find(o=>o.id===M.inicial(unidad,{sistema:'imperial'})).nombre;
+for(const [unidad,pareja] of Object.entries(NATURAL))assert.equal(natural(unidad),pareja,unidad);
+const medidas=new Set(preguntas.filter(q=>M.describir(q.unit,q.id).opciones.some(o=>o.original&&o.sistema==='metrico')).map(q=>q.unit));
+assert.deepEqual([...medidas].filter(unidad=>!NATURAL[unidad]),[],'medidas sin pareja comprobada');
 
 // Sistema por el primer idioma.
 for(const [idiomas,sistema] of [[['en-US','es'],'imperial'],[['es-US'],'imperial'],['en-LR','imperial'],[['my-MM'],'imperial'],['en-Latn-US','imperial'],['en_us','imperial'],

@@ -3,14 +3,13 @@
 //
 //   const {familia,opciones}=Medidas.describir(q.unit,q.id);  // opciones: [{id,nombre,largo,sistema,original}, …]
 //   opciones.length>1                                         // con una sola no hay nada que elegir
-//   Medidas.inicial(q.unit,{sistema,ultima},q.id)             // id de la opción que se marca al entrar
+//   Medidas.inicial(q.unit,{sistema},q.id)                    // id de la opción que se marca al entrar
 //   Medidas.aOriginal(5,'pie',q.unit,q.id)                    // 5 pies en una pregunta en metros → 1.524: lo que se envía
 //   Medidas.desdeOriginal(answer,'pie',q.unit,q.id)           // la respuesta, en la opción elegida
 //   Medidas.formatear(cifra)                                  // «1.360», para enseñar una cifra convertida
 //   Medidas.sistemaPorIdioma(navigator.languages)             // 'metrico' o 'imperial', si el jugador no lo ha dicho
 //
 // `nombre` es corto, para el selector («km», «miles»); `largo` se entiende solo («kilómetros», «miles de toallas»).
-// `ultima` es la última opción elegida en esa familia: guárdala por familia y bórrala si cambia de sistema.
 // Con °F, una cifra pequeña da grados negativos en °C: hay que mirar que lo convertido siga siendo mayor que cero.
 //
 // Las opciones salen solo del texto de la unidad y, en las excepciones, del id de la pregunta. NUNCA de la respuesta:
@@ -92,7 +91,7 @@
     'millones:ano':'ano siglo millones:ano',
     c:'c f',f:'c f','m/dia':'m/h m/dia m/mes pie/dia','km/dia':'km/h km/dia mph/dia milla/dia'
   };
-  // La que se marca a quien prefiere el otro sistema.
+  // La natural del otro sistema: la que se marca a quien prefiere el imperial, y la que acompaña a «millones de km» o «millones de millas».
   const PAREJA={mm:'pulgada',cm:'pulgada',m:'pie',km:'milla',pulgada:'cm',pie:'m',yarda:'m',milla:'km',mg:'onza',g:'onza',kg:'libra',t:'tcorta',
     onza:'g',libra:'kg',tcorta:'t',ml:'onzal',l:'galon',m3:'galon',onzal:'ml',galon:'l',mps:'mph',kmh:'mph',kms:'mph',mph:'kmh',
     cm2:'pulgada2',m2:'pie2',ha:'acre',km2:'milla2',pulgada2:'cm2',pie2:'m2',acre:'ha',milla2:'km2',c:'f',f:'c','m/dia':'pie/dia','km/dia':'milla/dia'};
@@ -204,12 +203,11 @@
     const {familia,lista,conocida}=de(unidad,pregunta);
     return {familia,conocida,opciones:lista.map(({id,nombre,largo,sistema,original})=>({id,nombre,largo,sistema,original}))};
   }
-  // Qué se marca al entrar: la última elegida en la familia, si aquí se ofrece; si no, la original o su pareja del sistema
-  // preferido. Las escalas (docenas, miles, millones) no se recuerdan: quien escriba 500 toallas enviaría 500 millones.
-  function inicial(unidad,{sistema,ultima}={},pregunta){
+  // Qué se marca al entrar: la original o, para quien prefiere el imperial, la pareja de una medida métrica. No depende de lo
+  // elegido en otras preguntas: una unidad que no se espera es una respuesta mal enviada.
+  function inicial(unidad,{sistema}={},pregunta){
     const {lista,pareja}=de(unidad,pregunta),original=lista.find(o=>o.original);
-    if(lista.some(o=>o.id===ultima&&!o.escala))return ultima;
-    return sistema&&original.sistema&&original.sistema!==sistema&&lista.some(o=>o.id===pareja)?pareja:original.id;
+    return sistema==='imperial'&&original.sistema==='metrico'&&lista.some(o=>o.id===pareja)?pareja:original.id;
   }
   const exacta=n=>Number.isFinite(n)?Number(n.toPrecision(14)):n; // Quita la cola: 152,40000000000001.
   const enBase=(n,o)=>o.id==='f'?(n-32)*5/9:o.id==='c'?n:n*o.factor;

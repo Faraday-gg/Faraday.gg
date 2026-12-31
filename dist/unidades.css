@@ -1,5 +1,7 @@
 /* Selector de unidad al lado de la casilla de la cifra (unidades.js). Colores de la tarjeta (--g-…), así que vale en el reto y en los duelos. */
 .guess-unit.unidad{position:relative;flex:none;align-self:center;padding:0}
+/* Un nombre que ni en su propia línea cabe («miles de millones de tabletas de chocolate») se parte en dos. */
+.guess-row.apilada .guess-unit.unidad{max-width:100%}
 .unidad-boton{display:flex;align-items:center;gap:7px;max-width:100%;min-height:44px;padding:6px 12px 6px 16px;border:0;border-radius:22px;background:color-mix(in srgb,var(--g-fg) 14%,transparent);color:var(--g-fg);font:700 15px/1.15 var(--font);text-align:left;cursor:pointer;transition:background .15s,scale .1s}
 .unidad-boton:active{scale:.96}
 .unidad-boton[aria-expanded=true]{background:var(--g-fg);color:var(--g-bg)}

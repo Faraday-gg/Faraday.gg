@@ -3,7 +3,7 @@
 //
 //   const opcion=Unidades.abrir(q,borrador);                   // la marcada al entrar; borrador: {texto,opcion} o nada
 //   html=Unidades.control(q,opcion,'guess-input');             // el selector o, con una sola opción, solo el texto
-//   caja.addEventListener('faraday:unidad',e=>e.detail.opcion) // se ha elegido otra; la preferencia ya está guardada
+//   caja.addEventListener('faraday:unidad',e=>e.detail.opcion) // se ha elegido otra; el sistema ya está guardado
 //   const guess=Unidades.aOriginal(q,Unidades.elegida(form),cifra); // lo que se envía, o null si no es mayor que cero
 //   Unidades.apuntar(clave,q,opcion,cifra,guess);              // en qué unidad se respondió
 //   Unidades.resultado(clave,q,guess);                         // {opcion,tu,real,original,convertir}: cifras con su unidad
@@ -23,19 +23,17 @@
   const original=q=>describir(q).opciones.find(o=>o.original).id;
   const valida=(q,opcion)=>describir(q).opciones.some(o=>o.id===opcion);
 
-  // ---------- Preferencias: el sistema elegido y la última opción de cada familia.
+  // ---------- Preferencias: solo el sistema de la última medida elegida. La unidad no se recuerda de una pregunta a otra.
   function sistema(){const {sistema:suyo}=leer(PREFERENCIAS);return suyo==='metrico'||suyo==='imperial'?suyo:root.Medidas.sistemaPorIdioma(root.navigator?.languages||root.navigator?.language)}
   function elegir(q,opcion){
-    const {familia,opciones}=describir(q),nueva=opciones.find(o=>o.id===opcion);if(!nueva)return;
-    const antes=sistema(),{sistema:suyo,ultimas}=leer(PREFERENCIAS),cambia=nueva.sistema&&nueva.sistema!==antes;
-    guardar(PREFERENCIAS,{...(nueva.sistema||suyo?{sistema:nueva.sistema||suyo}:{}),ultimas:{...(cambia?{}:ultimas),[familia]:opcion}});
+    const suyo=describir(q).opciones.find(o=>o.id===opcion)?.sistema;if(suyo)guardar(PREFERENCIAS,{sistema:suyo});
   }
   // La que se marca al abrir la pregunta. Una cifra a medias manda: sigue en la unidad en la que se escribió, y si no se sabe
   // (un borrador de antes de poder elegir), era la original.
   function abrir(q,borrador){
     if(valida(q,borrador?.opcion))return borrador.opcion;
     if(borrador?.texto)return original(q);
-    return root.Medidas.inicial(q.unit,{sistema:sistema(),ultima:leer(PREFERENCIAS).ultimas?.[describir(q).familia]},q.id);
+    return root.Medidas.inicial(q.unit,{sistema:sistema()},q.id);
   }
 
   // ---------- Cuentas
@@ -49,6 +47,11 @@
   function nombre(q,opcion){
     const {familia,opciones}=describir(q),o=opciones.find(o=>o.id===opcion);
     return !o||o.original?q.unit:familia==='cuenta'||familia==='dinero'?o.largo:o.nombre;
+  }
+  // En el botón cerrado, las escalas dicen de qué son («miles de toallas»); en la lista basta con «miles».
+  function enBoton(q,opcion){
+    const {familia,opciones}=describir(q),o=opciones.find(o=>o.id===opcion);
+    return familia==='cuenta'||familia==='dinero'?o.largo:o.nombre;
   }
   // ¿Es la misma cosa contada de mil en mil? Ahí una cifra convertida se entiende peor que la original.
   const escala=(q,opcion)=>opcion!==original(q)&&(['cuenta','dinero'].includes(describir(q).familia)||opcion.includes(':'));
@@ -73,7 +76,7 @@
   function control(q,opcion,entrada){
     const {opciones}=describir(q);if(opciones.length<2)return `<span class="guess-unit">${esc(q.unit)}</span>`;
     const lista=`${entrada}-unidades`,marcada=opciones.find(o=>o.id===opcion)||opciones.find(o=>o.original);
-    return `<span class="guess-unit unidad" data-unidad="${esc(marcada.id)}" data-pregunta="${esc(JSON.stringify({id:q.id,unit:q.unit}))}"><button type="button" class="unidad-boton" role="combobox" aria-label="Unidad de tu respuesta" aria-haspopup="listbox" aria-expanded="false" aria-controls="${lista}"><span class="unidad-nombre">${esc(marcada.nombre)}</span><svg aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button><span class="unidad-lista" id="${lista}" role="listbox" aria-label="Unidad de tu respuesta" hidden>${opciones.map((o,i)=>`<span class="unidad-opcion" role="option" id="${lista}-${i}" data-opcion="${esc(o.id)}" aria-label="${esc(o.largo)}" aria-selected="${o===marcada}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M13.6 2 4.8 13.4h5.9L9.4 22l9.2-12h-6.2z"/></svg>${esc(o.nombre)}</span>`).join('')}</span></span>`;
+    return `<span class="guess-unit unidad" data-unidad="${esc(marcada.id)}" data-pregunta="${esc(JSON.stringify({id:q.id,unit:q.unit}))}"><button type="button" class="unidad-boton" role="combobox" aria-label="Unidad de tu respuesta" aria-haspopup="listbox" aria-expanded="false" aria-controls="${lista}"><span class="unidad-nombre">${esc(enBoton(q,marcada.id))}</span><svg aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button><span class="unidad-lista" id="${lista}" role="listbox" aria-label="Unidad de tu respuesta" hidden>${opciones.map((o,i)=>`<span class="unidad-opcion" role="option" id="${lista}-${i}" data-opcion="${esc(o.id)}" aria-label="${esc(o.largo)}" aria-selected="${o===marcada}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M13.6 2 4.8 13.4h5.9L9.4 22l9.2-12h-6.2z"/></svg>${esc(o.nombre)}</span>`).join('')}</span></span>`;
   }
   // Lo que oye quien llega a la casilla: «Tu estimación, en kilómetros».
   function etiqueta(q,opcion,entrada){return `<label class="sr-only" for="${entrada}">Tu estimación, en <span data-unidad-dicha>${esc(dicha(q,opcion))}</span></label>`}
@@ -103,7 +106,7 @@
   function marcar(caja,opcion){
     const q=JSON.parse(caja.dataset.pregunta),{boton,opciones}=partes(caja),cambia=caja.dataset.unidad!==opcion;cerrar();
     elegir(q,opcion);if(!cambia)return;
-    caja.dataset.unidad=opcion;boton.querySelector('.unidad-nombre').textContent=describir(q).opciones.find(o=>o.id===opcion).nombre;
+    caja.dataset.unidad=opcion;boton.querySelector('.unidad-nombre').textContent=enBoton(q,opcion);
     opciones.forEach(o=>o.setAttribute('aria-selected',String(o.dataset.opcion===opcion)));
     const voz=caja.closest('form')?.querySelector('[data-unidad-dicha]');if(voz)voz.textContent=dicha(q,opcion);
     caja.dispatchEvent(new CustomEvent('faraday:unidad',{bubbles:true,detail:{opcion}}));
