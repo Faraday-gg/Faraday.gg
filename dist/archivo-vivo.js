@@ -1,6 +1,7 @@
 import { MIN_YEAR, MAX_YEAR, MAX_POINTS, scenes, scoreYear } from './archivo-vivo-rondas.js';
 import { mountPanorama } from './archivo-vivo-visor.js';
 
+const t=globalThis.I18n?.de('archivo-vivo')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
 const dialog = document.getElementById('archivo-vivo');
 const body = document.getElementById('archivo-vivo-body');
 const progress = document.getElementById('archivo-vivo-progress');
@@ -9,10 +10,10 @@ const mode = 'archivo-vivo';
 const legacyKey = 'faraday.archivo-vivo.v1';
 const draftKey = 'faraday.archivo-vivo.v2.draft';
 const byId = new Map(scenes.map(scene => [scene.id, scene]));
-const format = new Intl.NumberFormat('es-ES', { useGrouping: 'always' });
+const format = new Intl.NumberFormat(globalThis.I18n?.locale || 'es-ES', { useGrouping: 'always' });
 const validYear = year => Number.isInteger(year) && year >= MIN_YEAR && year <= MAX_YEAR;
 const photoUrl = scene => `assets/archivo-vivo/${scene.id}-foto.jpg`;
-const yearError = `Escribe un año entre ${MIN_YEAR} y ${MAX_YEAR}.`;
+const yearError = t`Escribe un año entre ${MIN_YEAR} y ${MAX_YEAR}.`;
 const panoramaIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4H4v3m13-3h3v3M4 17v3h3m13-3v3h-3"/><ellipse cx="12" cy="12" rx="7" ry="3.5"/><path d="M12 8.5c3 0 3 7 0 7s-3-7 0-7Z"/></svg>';
 
 let run = null;
@@ -132,11 +133,11 @@ function showUnsent(failure) {
   form.elements.year.readOnly = true;
   form.elements.year.value = run.draft;
   for (const button of form.querySelectorAll('[data-av]')) button.disabled = true;
-  form.querySelector('[type="submit"]').textContent = 'Volver a enviar';
-  form.querySelector('#av-year-feedback').textContent = `${failure.status || failure instanceof SyntaxError ? 'No se pudo enviar.' : 'Se ha ido la corriente.'} ` +
-    (!run.sent ? 'Se acabó el tiempo: verás la respuesta al volver la conexión.'
-      : run.over ? `Se acabó el tiempo. Tu ${run.draft} se enviará al volver la conexión, pero puede que ya no cuente.`
-        : `Tu ${run.draft} está guardado y se envía solo. Cuenta si llega antes de que acabe el tiempo.`);
+  form.querySelector('[type="submit"]').textContent = t('Volver a enviar');
+  form.querySelector('#av-year-feedback').textContent = `${failure.status || failure instanceof SyntaxError ? t('No se pudo enviar.') : t('Se ha ido la corriente.')} ` +
+    (!run.sent ? t('Se acabó el tiempo: verás la respuesta al volver la conexión.')
+      : run.over ? t`Se acabó el tiempo. Tu ${run.draft} se enviará al volver la conexión, pero puede que ya no cuente.`
+        : t`Tu ${run.draft} está guardado y se envía solo. Cuenta si llega antes de que acabe el tiempo.`);
 }
 
 function localRead(key) {
@@ -162,13 +163,13 @@ function saveDraft() {
 
 function adopt(data, legacy) {
   if (!Array.isArray(data?.scenes) || !data.scenes.length) {
-    throw Error('No se pudo recuperar la colección fotográfica.');
+    throw Error(t('No se pudo recuperar la colección fotográfica.'));
   }
   if (data.scenes.some(id => !byId.has(id))) {
     // El servidor ya tiene fotos que esta pestaña no conoce. Lleva status para que no se cuente como fallo de red.
     // En la app de iOS las fotos viajan dentro: volver a cargar no las trae, hace falta la versión nueva.
-    if (window.FaradayApp) throw Object.assign(Error('Hay fotos nuevas. Actualiza la aplicación para verlas.'), { status: 409 });
-    throw Object.assign(Error('Hay fotos nuevas. Recarga la página.'), { status: 409, stale: true });
+    if (window.FaradayApp) throw Object.assign(Error(t('Hay fotos nuevas. Actualiza la aplicación para verlas.')), { status: 409 });
+    throw Object.assign(Error(t('Hay fotos nuevas. Recarga la página.')), { status: 409, stale: true });
   }
   const local = localRead(draftKey + '.' + data.id);
   const draft = local && local.index === data.index && /^\d{0,4}$/.test(local.value)
@@ -195,7 +196,7 @@ async function request(action, extra = {}, options = {}) {
     body: JSON.stringify({ mode, action, ...extra }), signal: AbortSignal.timeout(12000)
   });
   const data = await response.json();
-  if (!response.ok) throw Object.assign(Error(data.error || 'No se pudo guardar la partida.'), { status: response.status });
+  if (!response.ok) throw Object.assign(Error(data.error || t('No se pudo guardar la partida.')), { status: response.status });
   return data;
 }
 
@@ -207,7 +208,7 @@ async function load(note = '') {
   run = null;
   pending = false;
   progress.textContent = '';
-  body.innerHTML = '<section class="av-panel"><h3 tabindex="-1">Abriendo Archivo Vivo…</h3></section>';
+  body.innerHTML = `<section class="av-panel"><h3 tabindex="-1">${t('Abriendo Archivo Vivo…')}</h3></section>`;
   const legacy = legacyRun();
   try {
     const data = await request('archivo-estado', legacy ? { legacy: { index: legacy.index, guesses: legacy.guesses } } : {});
@@ -218,15 +219,15 @@ async function load(note = '') {
     if (status) status.textContent = note;
   } catch (error) {
     if (visit !== viewVersion || !dialog.open) return;
-    body.innerHTML = '<section class="av-panel"><h3 tabindex="-1">No se pudo abrir Archivo Vivo</h3><p role="status"></p><button class="av-primary" type="button" data-av="retry" data-reintentar>Reintentar</button></section>';
+    body.innerHTML = `<section class="av-panel"><h3 tabindex="-1">${t('No se pudo abrir Archivo Vivo')}</h3><p role="status"></p><button class="av-primary" type="button" data-av="retry" data-reintentar>${t('Reintentar')}</button></section>`;
     // Con fotos nuevas, reintentar daría lo mismo: hay que recargar.
     if (error.stale) {
       const again = body.querySelector('[data-av="retry"]');
-      again.textContent = 'Recargar';
+      again.textContent = t('Recargar');
       again.dataset.av = 'reload';
       again.removeAttribute('data-reintentar');
     }
-    body.querySelector('[role="status"]').textContent = error.status ? error.message : error instanceof SyntaxError ? '' : 'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.';
+    body.querySelector('[role="status"]').textContent = error.status ? error.message : error instanceof SyntaxError ? '' : t('Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.');
     body.querySelector('h3').focus({ preventScroll: true });
   }
 }
@@ -253,7 +254,7 @@ async function playAction(action, button, extra) {
       const status = body.querySelector('[data-av-error],#av-year-feedback');
       if (status) {
         status.hidden = false;
-        status.textContent = error.status ? error.message : error instanceof SyntaxError ? 'No se pudo guardar la partida.' : 'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.';
+        status.textContent = error.status ? error.message : error instanceof SyntaxError ? t('No se pudo guardar la partida.') : t('Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.');
       }
     }
     return error;
@@ -272,7 +273,7 @@ function stopViewer() {
   viewing.destroy();
   dialog.classList.remove('av-immersive');
   close.innerHTML = '<i class="icon-x" aria-hidden="true"></i>';
-  close.setAttribute('aria-label', 'Cerrar Archivo Vivo');
+  close.setAttribute('aria-label', t('Cerrar Archivo Vivo'));
 }
 
 function stopAvatar(viewing) {
@@ -308,14 +309,14 @@ function drawAvatar(viewing) {
 // answered: con la foto ya respondida el pie no invita a investigarla, solo a volver a entrar.
 function photo(scene, answered) {
   if (!scene.ground) return `<div class="av-photo"><img src="${photoUrl(scene)}" alt="${scene.alt}"></div>
-    <div class="av-photo-caption"><p>Fotografía de archivo</p></div>`;
-  const hint = answered ? 'Vuelve a entrar cuando quieras.'
-    : matchMedia('(pointer: coarse)').matches ? 'Toca la foto para explorarla.' : 'Haz clic en la foto para explorarla.';
+    <div class="av-photo-caption"><p>${t('Fotografía de archivo')}</p></div>`;
+  const hint = answered ? t('Vuelve a entrar cuando quieras.')
+    : matchMedia('(pointer: coarse)').matches ? t('Toca la foto para explorarla.') : t('Haz clic en la foto para explorarla.');
   // La foto y el pie son un solo botón (decisión 0109). En móvil el texto de la acción baja al pie para no tapar la foto.
-  return `<button class="av-enter-hit" type="button" data-av="enter" aria-label="Entrar en el año en 360 grados" aria-describedby="av-photo-description">
+  return `<button class="av-enter-hit" type="button" data-av="enter" aria-label="${t('Entrar en el año en 360 grados')}" aria-describedby="av-photo-description">
     <span class="av-photo"><img id="av-photo-description" src="${photoUrl(scene)}" alt="${scene.alt}">
-      <span class="av-enter">${panoramaIcon} <span class="av-enter-label">Entrar en el año</span> <span class="av-enter-degrees">360°</span></span></span>
-    <span class="av-photo-caption"><span>Fotografía de archivo</span><span class="av-hint">${hint}</span><span class="av-enter-foot">Entrar en el año ›</span></span>
+      <span class="av-enter">${panoramaIcon} <span class="av-enter-label">${t('Entrar en el año')}</span> <span class="av-enter-degrees">360°</span></span></span>
+    <span class="av-photo-caption"><span>${t('Fotografía de archivo')}</span><span class="av-hint">${hint}</span><span class="av-enter-foot">${t('Entrar en el año')} ›</span></span>
   </button>`;
 }
 
@@ -333,17 +334,17 @@ const viewings = new Set();
 function openViewer(stage, scene, { fromKeyboard = false, back = () => null } = {}) {
   stage.innerHTML = `<div class="av-viewer">
     <img src="${photoUrl(scene)}" alt="${scene.alt}">
-    <canvas class="av-panorama" hidden tabindex="0" aria-label="Panorama interactivo. Usa las flechas para girar y + o − para acercar o alejar."></canvas>
+    <canvas class="av-panorama" hidden tabindex="0" aria-label="${t('Panorama interactivo. Usa las flechas para girar y + o − para acercar o alejar.')}"></canvas>
     <canvas class="av-avatar" aria-hidden="true" hidden></canvas>
     <div class="av-viewer-meta">
-      <p class="av-viewer-status" role="status">Cargando panorama…</p>
-      <p class="av-viewer-label">Recreación con IA</p>
+      <p class="av-viewer-status" role="status">${t('Cargando panorama…')}</p>
+      <p class="av-viewer-label">${t('Recreación con IA')}</p>
     </div>
-    <div class="av-viewer-controls" aria-label="Controles del panorama" role="group" hidden>
-      <button class="av-feet" type="button" data-av="feet" hidden>Mirar a mis pies</button>
-      <button type="button" data-av="zoom-out" aria-label="Alejar">−</button>
-      <button type="button" data-av="zoom-in" aria-label="Acercar">+</button>
-      <button type="button" data-av="reset-view" aria-label="Volver al encuadre inicial">⟲</button>
+    <div class="av-viewer-controls" aria-label="${t('Controles del panorama')}" role="group" hidden>
+      <button class="av-feet" type="button" data-av="feet" hidden>${t('Mirar a mis pies')}</button>
+      <button type="button" data-av="zoom-out" aria-label="${t('Alejar')}">−</button>
+      <button type="button" data-av="zoom-in" aria-label="${t('Acercar')}">+</button>
+      <button type="button" data-av="reset-view" aria-label="${t('Volver al encuadre inicial')}">⟲</button>
     </div>
   </div>`;
   const canvas = stage.querySelector('.av-panorama');
@@ -369,8 +370,8 @@ function openViewer(stage, scene, { fromKeyboard = false, back = () => null } = 
       controls.hidden = false;
       image.hidden = true;
       status.textContent = matchMedia('(pointer: coarse)').matches
-        ? 'Arrastra para mirar alrededor.'
-        : 'Arrastra o usa las flechas para mirar alrededor.';
+        ? t('Arrastra para mirar alrededor.')
+        : t('Arrastra o usa las flechas para mirar alrededor.');
       if (fromKeyboard && document.activeElement === back()) {
         canvas.focus({ preventScroll: true });
       }
@@ -389,7 +390,7 @@ function openViewer(stage, scene, { fromKeyboard = false, back = () => null } = 
       controls.hidden = true;
       label.hidden = true;
       image.hidden = false;
-      status.textContent = 'El visor 360° no está disponible. Puedes responder mirando la foto.';
+      status.textContent = t('El visor 360° no está disponible. Puedes responder mirando la foto.');
       if (focusInViewer) back()?.focus({ preventScroll: true });
     }
   });
@@ -413,39 +414,39 @@ function enterPhoto(scene, fromKeyboard) {
   const stage = body.querySelector('.av-stage');
   dialog.classList.add('av-immersive');
   dialog.scrollTop = 0;
-  close.textContent = run.guesses.length === run.index ? 'Volver a responder' : 'Volver al resultado';
+  close.textContent = run.guesses.length === run.index ? t('Volver a responder') : t('Volver al resultado');
   close.removeAttribute('aria-label');
   close.focus({ preventScroll: true });
   immersion = openViewer(stage, scene, { fromKeyboard, back: () => close });
 }
 
 function renderRound(scene, guess) {
-  progress.textContent = `Foto ${run.index + 1} de ${run.scenes.length}`;
+  progress.textContent = t`Foto ${run.index + 1} de ${run.scenes.length}`;
   const content = guess === undefined
-    ? `<h3 tabindex="-1">¿De qué año es esta foto?</h3>
+    ? `<h3 tabindex="-1">${t('¿De qué año es esta foto?')}</h3>
        <form class="av-year-form" novalidate>
-         <label for="av-year">Año de la foto</label>
+         <label for="av-year">${t('Año de la foto')}</label>
          <div class="av-year-controls">
-           <button type="button" data-av="year-down" aria-label="Restar un año">−</button>
+           <button type="button" data-av="year-down" aria-label="${t('Restar un año')}">−</button>
            <input id="av-year" name="year" type="number" inputmode="numeric" step="1" min="${MIN_YEAR}" max="${MAX_YEAR}"
              placeholder="${MIN_YEAR}–${MAX_YEAR}" value="${run.draft}" aria-describedby="av-year-feedback" required>
-           <button type="button" data-av="year-up" aria-label="Sumar un año">+</button>
+           <button type="button" data-av="year-up" aria-label="${t('Sumar un año')}">+</button>
          </div>
          <p class="av-year-feedback" id="av-year-feedback" role="status"></p>
-         <button type="submit" class="av-primary">Confirmar año</button>
+         <button type="submit" class="av-primary">${t('Confirmar año')}</button>
        </form>
-       <p class="av-time-note">Tienes ${SECONDS} segundos por foto. Si se acaban, cuenta el año que hayas marcado.</p>
-       <details class="av-clue"><summary>Pista de la foto original</summary><p>${scene.detail}</p></details>`
-    : `<p class="av-score">${format.format(pointsOf(guess, scene))} de ${format.format(MAX_POINTS)} puntos</p>
-       ${run.late && /^\d+$/.test(run.late) ? `<p>Tu ${run.late} no llegó a tiempo por la conexión: cuenta el ${guess} que habías marcado.</p>` : ''}
+       <p class="av-time-note">${t`Tienes ${SECONDS} segundos por foto. Si se acaban, cuenta el año que hayas marcado.`}</p>
+       <details class="av-clue"><summary>${t('Pista de la foto original')}</summary><p>${scene.detail}</p></details>`
+    : `<p class="av-score">${t`${format.format(pointsOf(guess, scene))} de ${format.format(MAX_POINTS)} puntos`}</p>
+       ${run.late && /^\d+$/.test(run.late) ? `<p>${t`Tu ${run.late} no llegó a tiempo por la conexión: cuenta el ${guess} que habías marcado.`}</p>` : ''}
        <h3 tabindex="-1">${scene.year}</h3>
-       <p>${guess === null ? run.sent ? run.lost ? `Tu ${run.draft} no llegó a tiempo por la conexión: esta foto no puntúa.` : `Se acabó el tiempo antes de confirmar tu ${run.draft}: esta foto no puntúa.` : 'Sin respuesta: se acabó el tiempo.' : guess === scene.year ? '¡Año exacto!' : `Tu respuesta: ${guess} · Diferencia: ${Math.abs(scene.year - guess)} ${Math.abs(scene.year - guess) === 1 ? 'año' : 'años'}`}</p>
+       <p>${guess === null ? run.sent ? run.lost ? t`Tu ${run.draft} no llegó a tiempo por la conexión: esta foto no puntúa.` : t`Se acabó el tiempo antes de confirmar tu ${run.draft}: esta foto no puntúa.` : t('Sin respuesta: se acabó el tiempo.') : guess === scene.year ? t('¡Año exacto!') : Math.abs(scene.year - guess) === 1 ? t`Tu respuesta: ${guess} · Diferencia: 1 año` : t`Tu respuesta: ${guess} · Diferencia: ${Math.abs(scene.year - guess)} años`}</p>
        <p><strong>${scene.title}</strong><br>${scene.place}</p>
        <p>${scene.story}</p>
-       <p class="av-credit">${scene.credit} · ${scene.rights}. <a href="${scene.source}" target="_blank" rel="noopener">Ver ficha de archivo</a>
-         ${scene.ground && scene.ground.reference !== scene.source ? ` · <a href="${scene.ground.reference}" target="_blank" rel="noopener">Referencia de la recreación</a>` : ''}</p>
+       <p class="av-credit">${scene.credit} · ${scene.rights}. <a href="${scene.source}" target="_blank" rel="noopener">${t('Ver ficha de archivo')}</a>
+         ${scene.ground && scene.ground.reference !== scene.source ? ` · <a href="${scene.ground.reference}" target="_blank" rel="noopener">${t('Referencia de la recreación')}</a>` : ''}</p>
        <p role="status" data-av-error hidden></p>
-       <button class="av-primary" type="button" data-av="next">${run.index === run.scenes.length - 1 ? 'Ver resultado' : 'Siguiente foto'}</button>`;
+       <button class="av-primary" type="button" data-av="next">${run.index === run.scenes.length - 1 ? t('Ver resultado') : t('Siguiente foto')}</button>`;
   body.innerHTML = `<div class="av-round">
     <div class="av-stage">${photo(scene, guess !== undefined)}</div>
     <section class="av-panel">${content}</section>
@@ -458,12 +459,12 @@ function renderSummary() {
   const scores = run.guesses.map((year, index) => pointsOf(year, collection[index]));
   const total = format.format(scores.reduce((sum, points) => sum + points, 0));
   body.innerHTML = `<section class="av-summary">
-    <h3 tabindex="-1"><span>${total}</span> de ${format.format(collection.length * MAX_POINTS)} puntos</h3>
+    <h3 tabindex="-1">${t`<span>${total}</span> de ${format.format(collection.length * MAX_POINTS)} puntos`}</h3>
     <ol>${collection.map((scene, index) => `<li>
       <img src="${photoUrl(scene)}" alt="">
       <div><a href="${scene.source}" target="_blank" rel="noopener">${scene.title}</a>
-        <small>${scene.year} · ${run.guesses[index] === null ? 'Sin respuesta' : `Tu respuesta: ${run.guesses[index]}`}</small></div>
-      <strong>${format.format(scores[index])} <small>${scores[index] === 1 ? 'punto' : 'puntos'}</small></strong>
+        <small>${scene.year} · ${run.guesses[index] === null ? t('Sin respuesta') : t`Tu respuesta: ${run.guesses[index]}`}</small></div>
+      <strong>${scores[index] === 1 ? t`${format.format(scores[index])} <small>punto</small>` : t`${format.format(scores[index])} <small>puntos</small>`}</strong>
     </li>`).join('')}</ol>
     <div data-continue-slot="${mode}"></div>
     <div data-plus-slot="archivo-vivo" data-compact="true"></div>
@@ -490,8 +491,8 @@ function updateDraft(input) {
 }
 
 window.PlusOffers?.register(mode, {
-  title: window.FaradayApp?.plus===false ? '' : 'Sigue explorando con Faraday Plus',
-  description: window.FaradayApp?.plus===false ? '' : 'Juega las partidas extra de Archivo Vivo sin anuncios.'
+  title: window.FaradayApp?.plus===false ? '' : t('Sigue explorando con Faraday Plus'),
+  description: window.FaradayApp?.plus===false ? '' : t('Juega las partidas extra de Archivo Vivo sin anuncios.')
 });
 
 window.Continuations?.register(mode, async offer => {

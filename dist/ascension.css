@@ -276,6 +276,8 @@
 .ascension-card.ascension-result h3{margin:0;font-size:clamp(19px,5.3vw,25px);letter-spacing:-.03em}
 .ascension-dialog[data-stage=fly] .ascension-result h3::before{content:'«'}
 .ascension-dialog[data-stage=fly] .ascension-result h3::after{content:'»'}
+html[lang="en"] .ascension-dialog[data-stage=fly] .ascension-result h3::before{content:'“'}
+html[lang="en"] .ascension-dialog[data-stage=fly] .ascension-result h3::after{content:'”'}
 .ascension-result .ascension-eyebrow{margin:0 0 5px;color:var(--tier,var(--as-accent));font:780 clamp(21px,6vw,28px)/1.05 var(--display,sans-serif);letter-spacing:.05em}
 .ascension-result[data-tier=miss] h3{color:var(--as-soft)}
 .ascension-result .ascension-corrected{margin:5px 0 0;color:var(--as-muted);font-size:12px;line-height:1.4;overflow-wrap:anywhere}

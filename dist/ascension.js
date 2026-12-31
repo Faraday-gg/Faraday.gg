@@ -2,13 +2,14 @@
 // Cada pregunta pasa por cuatro momentos (data-stage): leer (read), escribir (answer), volar (fly) y llegar (land).
 // El premio no se enseña hasta que el avatar llega.
 (()=>{
+  const t=window.I18n?.de('ascension')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
   const dialog=document.getElementById('ascension-dialog'),content=document.getElementById('ascension-content'),stage=document.getElementById('ascension-scene');
   if(!dialog||!window.AscensionFlight)return;
   const alert=document.getElementById('ascension-alert'),steps=document.getElementById('ascension-steps'),modeLine=document.getElementById('ascension-mode');
   const dock=document.getElementById('ascension-dock'),input=document.getElementById('ascension-answer'),send=document.getElementById('ascension-submit');
   const clockSlot=document.getElementById('ascension-clock-slot'),alertSlot=alert.parentNode;
-  const fmt=new Intl.NumberFormat('es-ES',{maximumFractionDigits:0,useGrouping:'always'}).format,esc=value=>escapeHtml(String(value??''));
-  const points=n=>`${fmt(n)} ${n===1?'punto':'puntos'}`;
+  const fmt=new Intl.NumberFormat(window.I18n?.locale||'es-ES',{maximumFractionDigits:0,useGrouping:'always'}).format,esc=value=>escapeHtml(String(value??''));
+  const points=n=>n===1?t`${fmt(n)} punto`:t`${fmt(n)} puntos`;
   const metres=document.getElementById('ascension-metres'),zone=document.getElementById('ascension-zone');
   function paintFlight({height,zone:label}){
     const value=fmt(Math.floor(height));
@@ -17,8 +18,8 @@
   }
   const motion=matchMedia('(prefers-reduced-motion: reduce)'),reduced=()=>motion.matches;
   window.PlusOffers?.register('ascension',{
-    title:'Tu próxima aventura empieza en Faraday.',
-    description:window.FaradayApp?.plus===false?'':'Sigue ascendiendo sin anuncios con Faraday Plus. También puedes continuar gratis viendo un anuncio de prueba.'
+    title:t('Tu próxima aventura empieza en Faraday.'),
+    description:window.FaradayApp?.plus===false?'':t('Sigue ascendiendo sin anuncios con Faraday Plus. También puedes continuar gratis viendo un anuncio de prueba.')
   });
   const READ=3000,MATE='faraday:ascension:acompanante';
   let run=null,scene=null,opener=null,token=0,controller=null,pending=false,ticker=0,offset=0,timeoutSent=false,flying=false;
@@ -58,7 +59,7 @@
     if(same?run.phase!=='question':!mine||!saved.key?.startsWith(run.date+':')||saved.key.startsWith(`${run.date}:${run.game}:`))drop();
   }
   const owed=()=>run?.phase==='question'?lostAnswer():''; // Ya puntuada, no queda nada por enviar: no se promete.
-  const cutNote=()=>'Se ha ido la corriente. '+(!owed()?'Revisa tu conexión e inténtalo de nuevo.':run.deadline>serverNow()?'Tu respuesta se envía sola al volver, si queda tiempo.':'Se acabó el tiempo antes de poder enviar tu respuesta.');
+  const cutNote=()=>!owed()?t('Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.'):run.deadline>serverNow()?t('Se ha ido la corriente. Tu respuesta se envía sola al volver, si queda tiempo.'):t('Se ha ido la corriente. Se acabó el tiempo antes de poder enviar tu respuesta.');
   function resend(){
     if(!dialog.open||pending||run?.phase!=='question'||run.deadline<=serverNow()||!lostAnswer())return;
     input.value=lostAnswer();
@@ -113,12 +114,12 @@
   async function request(action,extra={}){
     const stamp=token;
     await playerReady;
-    if(stamp!==token)throw Error('La ascensión cambió de sesión.');
+    if(stamp!==token)throw Error(t('La ascensión cambió de sesión.'));
     const activeController=new AbortController();controller=activeController;
     const timer=setTimeout(()=>activeController.abort(),12000);
     try{
       const response=await fetch('/api/ascension',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...extra}),signal:activeController.signal});
-      const data=await response.json();if(!response.ok)throw Object.assign(new Error(data.error||'No se pudo completar la acción.'),{status:response.status,data});return data;
+      const data=await response.json();if(!response.ok)throw Object.assign(new Error(data.error||t('No se pudo completar la acción.')),{status:response.status,data});return data;
     }finally{clearTimeout(timer);if(controller===activeController)controller=null}
   }
   function adopt(data){run=data;recall();if(Array.isArray(data?.results))window.Progress?.tally?.('ascension',`${data.date}:${data.game}`,data.results.map(one=>one.height),data.rounds,data.results.map(one=>one.points===100));offset=data.now-elapsed();timeoutSent=false;paintTop()}
@@ -126,10 +127,10 @@
   function paintTop(hold=false){
     dialog.dataset.phase=run.phase;
     const done=run.results.length-(hold?1:0);
-    modeLine.innerHTML=`<strong>${run.game?`Práctica ${run.game}`:'Diaria'}</strong><span>${run.phase==='finished'?`${fmt(run.score)} puntos`:`${Math.min(run.round+1,run.rounds)} de ${run.rounds}`}</span>`;
+    modeLine.innerHTML=`<strong>${run.game?t`Práctica ${run.game}`:t('Diaria')}</strong><span>${run.phase==='finished'?t`${fmt(run.score)} puntos`:t`${Math.min(run.round+1,run.rounds)} de ${run.rounds}`}</span>`;
     steps.innerHTML=Array.from({length:run.rounds},(_,i)=>{
       const one=i<done?run.results[i]:null;
-      return `<li class="${one?'done':i===run.round?'active':''}"${one?` data-tier="${esc(tierOf(one))}"`:''} aria-label="Pregunta ${i+1}${one?`, ${one.points} puntos`:''}"></li>`;
+      return `<li class="${one?'done':i===run.round?'active':''}"${one?` data-tier="${esc(tierOf(one))}"`:''} aria-label="${one?t`Pregunta ${i+1}, ${one.points} puntos`:t`Pregunta ${i+1}`}"></li>`;
     }).join('');
   }
   function button(label,action,primary=true,extra=''){return `<button class="game-${primary?'primary':'secondary'}" type="button" data-ascension="${action}" ${extra}>${label}</button>`}
@@ -150,15 +151,15 @@
   }
   function ready(){
     scene.setState('idle',{height:run.height,round:run.results.length});
-    const first=run.round===0;
+    const first=run.round===0,change=window.cambioDeDia?.().hora??t('medianoche de Madrid');
     content.innerHTML=`<section class="ascension-card">
-      <h3 tabindex="-1">¿Hasta dónde<br><em>puedes llegar?</em></h3>
-      <p class="ascension-lead">Encuentra una respuesta válida. Cuanto más rara sea, más lejos volará tu avatar.</p>
-      <div class="ascension-actions">${button(first?'Despegar ↑':`Continuar · pregunta ${run.round+1}`,'start')}</div>
-      <details class="ascension-fine"><summary>Cómo se juega</summary>
-        <p>${run.rounds} preguntas. Tienes ${READ/1000} segundos para leer cada una y ${run.seconds} para responder; al acabar el tiempo se envía lo que hayas escrito. Puedes pasar o probar otra respuesta mientras quede tiempo.</p>
-        <p>Ganas de 10 a 100 puntos por respuesta y 10 m por punto. Lo raro vuela más tiempo y el premio se ve al llegar; un toque salta el vuelo. «1 de un millón» es un nivel editorial de rareza extrema que añade 500 m de impulso.</p>
-        ${run.game?'<p>Las prácticas quedan fuera de la clasificación diaria.</p>':`<p>La edición cambia a ${window.cambioDeDia?.().hora??'medianoche de Madrid'}. Al terminar puedes abrir prácticas con ${window.FaradayApp?.anuncios===false?'una recarga':'un anuncio de prueba o con Plus'}.</p>`}
+      <h3 tabindex="-1">${t('¿Hasta dónde<br><em>puedes llegar?</em>')}</h3>
+      <p class="ascension-lead">${t('Encuentra una respuesta válida. Cuanto más rara sea, más lejos volará tu avatar.')}</p>
+      <div class="ascension-actions">${button(first?t('Despegar ↑'):t`Continuar · pregunta ${run.round+1}`,'start')}</div>
+      <details class="ascension-fine"><summary>${t('Cómo se juega')}</summary>
+        <p>${t`${run.rounds} preguntas. Tienes ${READ/1000} segundos para leer cada una y ${run.seconds} para responder; al acabar el tiempo se envía lo que hayas escrito. Puedes pasar o probar otra respuesta mientras quede tiempo.`}</p>
+        <p>${t('Ganas de 10 a 100 puntos por respuesta y 10 m por punto. Lo raro vuela más tiempo y el premio se ve al llegar; un toque salta el vuelo. «1 de un millón» es un nivel editorial de rareza extrema que añade 500 m de impulso.')}</p>
+        ${run.game?`<p>${t('Las prácticas quedan fuera de la clasificación diaria.')}</p>`:`<p>${window.FaradayApp?.anuncios===false?t`La edición cambia a ${change}. Al terminar puedes abrir prácticas con una recarga.`:t`La edición cambia a ${change}. Al terminar puedes abrir prácticas con un anuncio de prueba o con Plus.`}</p>`}
       </details></section>`;
     setStage('ready');
     content.querySelector('h3').focus({preventScroll:true});
@@ -171,14 +172,14 @@
     content.innerHTML=`<section class="ascension-card ascension-ask">
       <div class="ascension-ask-top">
         <h3 class="ascension-question" id="ascension-question" tabindex="-1">${esc(run.current.title)}</h3>
-        <p class="ascension-countdown" aria-hidden="true">El reloj arranca en <span class="ascension-dial"><b id="ascension-count">${READ/1000}</b></span></p>
+        <p class="ascension-countdown" aria-hidden="true">${t`El reloj arranca en ${`<span class="ascension-dial"><b id="ascension-count">${READ/1000}</b></span>`}`}</p>
         <div class="ascension-ask-row">
-          <details class="ascension-hint"><summary>Qué vale</summary><p>${esc(run.current.description)} Hay ${fmt(run.current.count||0)} respuestas válidas.</p></details>
-          <button type="button" class="ascension-skip" data-ascension="pass">Pasar pregunta</button>
+          <details class="ascension-hint"><summary>${t('Qué vale')}</summary><p>${esc(run.current.description)} ${t`Hay ${fmt(run.current.count||0)} respuestas válidas.`}</p></details>
+          <button type="button" class="ascension-skip" data-ascension="pass">${t('Pasar pregunta')}</button>
         </div>
       </div>
     </section>`;
-    clockSlot.innerHTML=`<div class="ascension-clock ascension-dial" role="timer" aria-label="Tiempo disponible"><strong id="ascension-seconds">${run.seconds}</strong></div>`;
+    clockSlot.innerHTML=`<div class="ascension-clock ascension-dial" role="timer" aria-label="${t('Tiempo disponible')}"><strong id="ascension-seconds">${run.seconds}</strong></div>`;
     dock.removeAttribute?.('aria-hidden');input.tabIndex=0;send.disabled=pending;
     // Con el foco ya en el campo (se pidió en el toque), el lector de pantalla no pasa por el título: se le dice.
     if(document.activeElement===input)window.decir?.(dialog,run.current.title);
@@ -233,7 +234,7 @@
     const canReplay=!flying&&replayKey===viewKey(run)&&!reduced()&&scene?.canReplay?.()!==false&&typeof scene?.replay==='function';
     if(next)next.disabled=pending;
     if(controls)controls.hidden=!flying&&!canReplay;
-    if(label)label.textContent=flying?'En vuelo':'Vuelo completado';
+    if(label)label.textContent=flying?t('En vuelo'):t('Vuelo completado');
     if(skip)skip.hidden=!flying||typeof scene?.finish!=='function';
     if(replay)replay.hidden=!canReplay;
   }
@@ -255,7 +256,7 @@
     const total=content.querySelector('#ascension-points');
     if(total&&!reduced())countUp(total,last.points,last.bonusHeight?1100:700);
     if(replayed)return;
-    window.decir?.(dialog,`${last.tier?.name||''}. ${last.answer}. ${points(last.points)}, ${fmt(last.height)} metros.`);
+    window.decir?.(dialog,t`${last.tier?.name||''}. ${last.answer}. ${points(last.points)}, ${fmt(last.height)} metros.`);
     // Solo vibra lo extraordinario, y solo en la app.
     if(last.points>=100)window.FaradayApp?.vibrar?.(last.bonusHeight?'bien':'fuerte');
   }
@@ -290,12 +291,13 @@
     }finally{finish()}
   }
   function result(animate){
-    const last=run.results.at(-1),tier=last.tier||{id:'miss',name:'Sin impulso'};
+    const last=run.results.at(-1),tier=last.tier||{id:'miss',name:t('Sin impulso')};
     const reaction=Progress.reaction('ascension',cue(last.points),{animate});
     const bonus=Boolean(last.bonusHeight);
-    const answer=last.points?last.answer:last.reason==='timeout'?'Se acabó el tiempo':'Pregunta pasada';
+    const answer=last.points?last.answer:last.reason==='timeout'?t('Se acabó el tiempo'):t('Pregunta pasada');
     const late=last.reason==='timeout'&&lostAnswer();
-    const note=last.corrected?'Ortografía corregida':late?`Tu respuesta, «${esc(late)}», no llegó a tiempo por la conexión.`:last.guess&&!last.points?`Escribiste «${esc(last.guess)}». No puntuó.`:'';
+    const note=last.corrected?t('Ortografía corregida'):late?t`Tu respuesta, «${esc(late)}», no llegó a tiempo por la conexión.`:last.guess&&!last.points?t`Escribiste «${esc(last.guess)}». No puntuó.`:'';
+    const earned=`${last.points?'+':''}<b id="ascension-points">${fmt(last.points)}</b>`;
     const flightOptions={animate,points:last.points,bonus,reaction,round:run.round+1};
     const fly=animate&&last.points>0&&!reduced(),asked=fly&&content.querySelector('.ascension-ask');
     // Durante el vuelo solo se ve la ficha con la respuesta; lo marcado con data-reveal sale al llegar.
@@ -304,16 +306,16 @@
         ${last.points?`<p class="ascension-eyebrow" data-reveal>${esc(tier.name)}</p>`:''}
         <h3 tabindex="-1">${esc(answer)}</h3>
         ${note?`<p class="ascension-corrected" data-reveal>${note}</p>`:''}
-        <p class="ascension-outcome" id="ascension-outcome" data-reveal><strong>${last.points?'+':''}<b id="ascension-points">${fmt(last.points)}</b> ${last.points===1?'punto':'puntos'}</strong><span>${last.height?'+':''}${fmt(last.height)} m</span></p>
-        ${bonus?`<p class="ascension-bonus" data-reveal>Con +${fmt(last.bonusHeight)} m de impulso extra</p>`:''}
+        <p class="ascension-outcome" id="ascension-outcome" data-reveal><strong>${last.points===1?t`${earned} punto`:t`${earned} puntos`}</strong><span>${last.height?'+':''}${fmt(last.height)} m</span></p>
+        ${bonus?`<p class="ascension-bonus" data-reveal>${t`Con +${fmt(last.bonusHeight)} m de impulso extra`}</p>`:''}
       </div>
       <div class="ascension-actions" data-reveal>
-        ${button(run.results.length===run.rounds?'Ver mi ascensión':'Siguiente pregunta','next',true,'id="ascension-next"')}
+        ${button(run.results.length===run.rounds?t('Ver mi ascensión'):t('Siguiente pregunta'),'next',true,'id="ascension-next"')}
       </div>
       ${last.points>0?`<div class="ascension-flight-controls" hidden>
         <span id="ascension-flight-status" class="ascension-sr" role="status"></span>
-        <button class="ascension-flight-action" type="button" data-ascension="skip-flight" hidden>Toca para saltar</button>
-        <button class="ascension-flight-action" type="button" data-ascension="replay-flight" hidden>Repetir vuelo</button>
+        <button class="ascension-flight-action" type="button" data-ascension="skip-flight" hidden>${t('Toca para saltar')}</button>
+        <button class="ascension-flight-action" type="button" data-ascension="replay-flight" hidden>${t('Repetir vuelo')}</button>
       </div>`:''}
     </section>`;
     if(fly){
@@ -339,8 +341,8 @@
     scene.setState('overview',{height:run.height,round:run.rounds,reaction:Progress.reaction('ascension',cue(run.score/run.rounds),{animate:false})});
     setStage('final');
     if(window.AscensionFinal){window.AscensionFinal.render(content,run,{request,refresh:()=>{run=null;load()}});place(true);return}
-    content.innerHTML=`<section class="ascension-card"><p class="ascension-eyebrow">${run.game?'Práctica completada':'Tu ascensión de hoy'}</p>
-      <h3 tabindex="-1">${fmt(run.score)} de ${fmt(run.maxScore||700)} puntos</h3><p class="ascension-lead">${fmt(run.height)} metros.</p>
+    content.innerHTML=`<section class="ascension-card"><p class="ascension-eyebrow">${run.game?t('Práctica completada'):t('Tu ascensión de hoy')}</p>
+      <h3 tabindex="-1">${t`${fmt(run.score)} de ${fmt(run.maxScore||700)} puntos`}</h3><p class="ascension-lead">${t`${fmt(run.height)} metros.`}</p>
       <div data-continue-slot="ascension"></div><div data-plus-slot="ascension"></div></section>`;
     window.PlusOffers?.refresh(content);window.Continuations?.refresh();
     content.querySelector('h3').focus({preventScroll:true});
@@ -350,7 +352,7 @@
     if(pending)return;
     syncAfterFlight=false;
     const stamp=token,key=viewKey(run);
-    pending=true;if(!silent){dockOff();dialog.dataset.phase='loading';dialog.dataset.stage='loading';content.innerHTML='<p class="ascension-loading">Preparando el vuelo…</p>';place()}
+    pending=true;if(!silent){dockOff();dialog.dataset.phase='loading';dialog.dataset.stage='loading';content.innerHTML=`<p class="ascension-loading">${t('Preparando el vuelo…')}</p>`;place()}
     try{
       const data=await request('estado',run?{date:run.date,game:run.game}:{});if(stamp!==token)return;
       adopt(data);pending=false;if(!silent||offline)notice();
@@ -360,8 +362,8 @@
     }catch(error){
       if(stamp!==token)return;
       if(error.data?.code==='edition'){run=null;pending=false;load();return}
-      const why=error.status?error.message:error instanceof SyntaxError?'No se pudo completar la acción.':cutNote()+(owed()?'':' Tu progreso aceptado sigue guardado.');
-      if(!silent)content.innerHTML=`<section class="ascension-card"><h3>No pudimos cargar la partida.</h3><p class="ascension-lead">${esc(why)}</p>${button('Reintentar','refresh')}</section>`;
+      const why=error.status?error.message:error instanceof SyntaxError?t('No se pudo completar la acción.'):cutNote()+(owed()?'':' '+t('Tu progreso aceptado sigue guardado.'));
+      if(!silent)content.innerHTML=`<section class="ascension-card"><h3>${t('No pudimos cargar la partida.')}</h3><p class="ascension-lead">${esc(why)}</p>${button(t('Reintentar'),'refresh')}</section>`;
       notice(silent?why:'',silent&&!error.status);
     }finally{if(stamp===token)pending=false}
   }
@@ -402,10 +404,10 @@
           proposal={original:extra.answer,suggest:error.data.suggest};input.value=proposal.suggest;notice(error.message);
         }
       }
-      else if(unknown&&!extra.final)reject(error.data?.code==='unknown'?'No la encuentro. Prueba otra.':error.message);
-      else notice(error.status?error.message:error instanceof SyntaxError?'No hemos podido confirmar la respuesta. Reintenta o vuelve a cargar la partida.':cutNote(),!error.status);
+      else if(unknown&&!extra.final)reject(error.data?.code==='unknown'?t('No la encuentro. Prueba otra.'):error.message);
+      else notice(error.status?error.message:error instanceof SyntaxError?t('No hemos podido confirmar la respuesta. Reintenta o vuelve a cargar la partida.'):cutNote(),!error.status);
       if(['date','edition'].includes(error.data?.code)){run=null;pending=false;load();return}
-      if(!error.status){alert.innerHTML=`${esc(alert.textContent)} <button type="button" class="duel-link" data-ascension="refresh">Reconectar</button>`;show()}
+      if(!error.status){alert.innerHTML=`${esc(alert.textContent)} <button type="button" class="duel-link" data-ascension="refresh">${t('Reconectar')}</button>`;show()}
     }finally{
       if(stamp===token){
         pending=false;for(const b of buttons())b.disabled=false;
@@ -435,7 +437,7 @@
     if(stamp!==token||!dialog.open)return;
     adopt(data);render();resend(); // Una práctica que se retoma puede tener respuesta por enviar.
   },async()=>{
-    if(pending||flying||run?.phase!=='finished')throw Error('Termina la partida antes de continuar.');
+    if(pending||flying||run?.phase!=='finished')throw Error(t('Termina la partida antes de continuar.'));
     return request('preparar-practica',{...refs(),game:run.continuation?.fromGame??run.game});
   });
   // Sin nada guardado (en un iPhone un toque no enfoca) no se pone el foco en ningún sitio. Si quien abrió ya no se ve
