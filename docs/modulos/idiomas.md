@@ -57,9 +57,13 @@ const t=de('srv-duelos');
 return {error:t`Te faltan ${n} faradios`};
 ```
 
-- `t` traduce en el momento en que se llama, con el idioma de quien hace la petición.
-- Una tabla que se crea al cargar el módulo no puede usar `t`: todavía no hay petición. Sus textos se marcan con `marca('srv-pase')`, que los deja en español, y se traducen al responder con `traducir('srv-pase',texto)`.
-- Un aviso o un correo va en el idioma de quien lo recibe, no de quien lo provoca.
+- `t` traduce en el momento en que se llama, con el idioma de quien hace la petición. `lib/api.mjs` atiende cada petición dentro de `conIdioma(idiomaDe(request), …)`; fuera de una petición, español.
+- Una tabla que se crea al cargar el módulo no puede usar `t`: todavía no hay petición. Sus textos se marcan con `marca('srv-pase')`, que los deja en español, y se traducen al responder con `traducir('srv-pase',texto)`. Vale también con huecos (`` m`Máximo ${RULES.max}` ``). El espacio se escribe ahí mismo, no en una constante. Una respuesta fija guardada en una constante (`const failed={…}`) pasa a ser una función.
+- **Lo que se guarda va en español.** Un texto que acaba en la base de datos se marca con `marca`, no con `t`, y se traduce al enseñarlo. Lo mismo lo que se compara.
+- Los números y las fechas que van dentro de un texto usan `localeActual()`. `log(…)` no se marca.
+- Un aviso o un correo va en el idioma de quien lo recibe, no de quien lo provoca: `conIdioma(await idiomaDeJugador(jugador),()=>…)`. `lib/avisos.mjs` y `lib/stripe.mjs` ya lo hacen, así que ahí basta con marcar.
+- `idiomaDeJugador` (`lib/comunidad.mjs`) lee `stats.idioma` de `player_progress`. Lo apunta la acción `estado` de `/api/progreso` cuando cambia: es el último idioma en que ha jugado con su cuenta. Sin cuenta, español.
+- Los archivos de `dist/` que carga el servidor crean sus tablas en español. Al responder se traducen con el espacio del archivo: `traducir('avatar',pieza.name)`. `lib/catalogo.mjs` y `lib/cofres.mjs` les pasan un `I18n` que sigue el idioma de la petición. Los que se cargan con `import` (`casino-rules`, `archivo-vivo-rondas`) no tienen `window`: su etiqueta se pide con `globalThis.I18n?.de('…')??…`.
 
 ## Dónde está el inglés
 
@@ -97,7 +101,9 @@ Mismo nombre de archivo que el día en español. Solo lleva lo que se lee; nunca
 }
 ```
 
-- `revision` es la de la pregunta en español que se tradujo. Si no coincide con la publicada, el jugador ve esa pregunta en español.
+- `revision` es la de la pregunta en español que se tradujo. Si no coincide con la publicada, el jugador ve esa pregunta en español. También si el título publicado no es el del repositorio (hay identificadores que en la web llevan otra pregunta) o si una lista no tiene los mismos elementos.
+- Las cifras de `referenceExpression` las pasa el servidor a la forma inglesa: no va en el archivo.
+- Lo hace `lib/contenido-idioma.mjs`, con una copia y justo al responder: el día, el calendario, los duelos y el reto extra. Quien enseñe una pregunta en otro sitio la pasa por `traducirPregunta`.
 - Las listas (`sources`, `steps`, `rows`) llevan los mismos elementos y en el mismo orden que en español. Un campo que no existe en español no se pone.
 - `content/en/banco-base.json` es `{"questions": {…}}`, con la misma forma.
 - El nombre del día («Lunes») no va: lo pone el servidor.
@@ -122,10 +128,11 @@ node scripts/idiomas-contenido.mjs content/en/jornadas/2027-01-01.json   # forma
 - Un texto sin marcar que no es para el jugador (un falso aviso) se apunta con `ignorar`, no a mano: varios pueden escribir a la vez en `idiomas/ignorar.json`.
 - En el navegador: `http://127.0.0.1:4173/?idioma=en`. `I18n.faltan` dice qué claves se han pedido y no estaban.
 - Lo que `comprobar` no mira nunca, con su porqué, está en `NO_SE_MIRAN` (`scripts/idiomas.mjs`).
-- `tests/idiomas.test.mjs` prueba las herramientas y falla si los archivos generados no están al día. `tests/idiomas-completo.test.mjs` pasa `comprobar` a todo el juego y mira que cada pregunta tenga su inglés.
+- `tests/idioma-servidor.test.mjs` prueba el idioma de cada petición y por dónde salen las preguntas. `tests/idiomas.test.mjs` prueba las herramientas y falla si los archivos generados no están al día. `tests/idiomas-completo.test.mjs` pasa `comprobar` a todo el juego y mira que cada pregunta tenga su inglés.
 
 ## Qué no se traduce
 
+- Las preguntas de plantilla (`daily-v1-…`) que sigan publicadas de cuando no había jornadas a mano.
 - Lo que escriben los jugadores: nombres, chat y preguntas de la comunidad.
 - Los retos que escriba OpenAI: salen solo en español hasta que el generador escriba también el inglés.
 - La copia de respaldo `dist/questions.js`, que solo se ve si la API no contesta.

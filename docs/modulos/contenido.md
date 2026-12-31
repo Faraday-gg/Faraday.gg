@@ -12,6 +12,7 @@ Las jornadas, las preguntas y sus fotos. Se escriben en el repositorio y la web 
 | `content/banco-base.json` | Preguntas del piloto tal como se publicaron. Base fija del banco |
 | `content/correcciones-web.json` | Correcciones de preguntas que ya solo están en la web |
 | `content/ascension.json`, `content/tendencias*.json` | Bancos de [Ascensión](ascension.md) y [Traza](traza.md) |
+| `content/en/` | El inglés de las preguntas, un archivo por día ([idiomas](idiomas.md#un-día-de-preguntas-en-inglés)). Lo pone `lib/contenido-idioma.mjs` al responder |
 | `content-engine.mjs` | Decide qué jornada toca cada fecha. `LAST_DAY` es el último día con contenido |
 | `lib/publicar.mjs`, `scripts/publicar-contenido.mjs` | Publicación |
 | `lib/generar.mjs`, `scripts/generar-jornada.mjs` | Generación con OpenAI |
@@ -21,6 +22,8 @@ Las jornadas, las preguntas y sus fotos. Se escriben en el repositorio y la web 
 ## Cómo se sirve
 
 La API lee de Supabase. Si una fecha no está publicada o Supabase falla, usa `content-engine.mjs`: archivo, piloto, jornadas a mano y, si falta alguna, un banco finito de plantillas. La misma fecha da siempre lo mismo. **Excepción:** desde el 4-1-2027, un lunes que no se puede leer no sale del repositorio, porque puede estar sustituido: se sirve la última lectura de la instancia o, si no la hay, el navegador lo vuelve a pedir. Una pista solo se cobra de una pregunta que esté en su día o en una práctica de hoy. Todas las fechas son de Madrid.
+
+El inglés no pasa por Supabase ni por el publicador: viaja con la función de Vercel y solo se usa si su `revision` y el título en español son los de la pregunta publicada. **Al corregir una pregunta se corrige también su archivo de `content/en/`**; si no, vuelve a salir en español.
 
 Una pregunta lleva categoría, cifra de referencia, unidad, cálculo por pasos, supuestos y fuentes. Foto, solo si ayuda a imaginar la escala. `ambito` dice si es mundial, de España o de Latinoamérica.
 

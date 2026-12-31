@@ -1,0 +1,142 @@
+// El idioma en el servidor: lib/idioma.mjs, las preguntas en inglés (lib/contenido-idioma.mjs), por dónde salen y el idioma de quien
+// no está. Con la API de verdad y el almacén de archivo; sin red ni credenciales.
+import assert from 'node:assert/strict';
+import {createHash,randomUUID} from 'node:crypto';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {createApi} from '../lib/api.mjs';
+import {PHRASES,createAvisos} from '../lib/avisos.mjs';
+import {createContinuations,fileContinuations} from '../lib/continuaciones.mjs';
+import {cifrasEnInglés,crearContenido} from '../lib/contenido-idioma.mjs';
+import {RULES,memoryDuels} from '../lib/duelos.mjs';
+import {I18nServidor,conIdioma,de,idiomaActual,idiomaDe,localeActual,marca,traducir} from '../lib/idioma.mjs';
+import inglés from '../lib/idiomas-en.mjs';
+import {fileStore} from '../lib/stores.mjs';
+import {editorialDays} from '../content-engine.mjs';
+
+const SITE='https://faraday.test',en=función=>conIdioma('en',función),carpeta=fs.mkdtempSync(path.join(os.tmpdir(),'faraday-idioma-')),plano=dato=>JSON.parse(JSON.stringify(dato));
+const espera=ms=>new Promise(hecho=>setTimeout(hecho,ms));
+try{
+  // ---------- De dónde sale el idioma ----------
+  const pide=(query='',headers={})=>idiomaDe(new Request(SITE+'/api/day'+query,{headers}));
+  assert.equal(pide(),'es');assert.equal(pide('?idioma=en'),'en');assert.equal(pide('',{'X-Faraday-Idioma':'en'}),'en');
+  assert.equal(pide('',{cookie:'a=1; faraday_idioma=en; b=2'}),'en');assert.equal(pide('',{cookie:'otra_faraday_idioma=en'}),'es');
+  assert.equal(pide('?idioma=es',{'X-Faraday-Idioma':'en',cookie:'faraday_idioma=en'}),'es','La dirección manda');
+  assert.equal(pide('',{'X-Faraday-Idioma':'es',cookie:'faraday_idioma=en'}),'es','La cabecera manda sobre la cookie');
+  for(const malo of ['fr','EN','constructor','__proto__','']){assert.equal(pide('?idioma='+malo),'es');assert.equal(pide('?idioma='+malo,{cookie:'faraday_idioma=en'}),'en','Lo que no vale no cuenta');assert.equal(pide('',{cookie:'faraday_idioma='+malo}),'es')}
+
+  // ---------- La etiqueta ----------
+  inglés['srv-prueba']={'Te faltan {0} faradios de {1}':'{1}: {0} faradios short','Hola':'Hi','Máximo {0}':'Up to {0}'};
+  const t=de('srv-prueba'),m=marca('srv-prueba'),MÁXIMO=m`Máximo ${5}`,HOLA=m('Hola');
+  assert.equal(idiomaActual(),'es');assert.equal(localeActual(),'es-ES');assert.equal(conIdioma('fr',idiomaActual),'es');assert.equal(en(localeActual),'en-US');
+  const frase=(a,b)=>t`Te faltan ${a} faradios de ${b}`;
+  assert.equal(frase(3,null),`Te faltan ${3} faradios de ${null}`);assert.equal(t`a\n${1}\t«b»`,`a\n${1}\t«b»`);assert.equal(t('Hola'),'Hola');
+  assert.equal(en(()=>frase(3,'$& {0}')),'$& {0}: 3 faradios short','Lo que va en un hueco no se interpreta');assert.equal(en(()=>t('Hola')),'Hi');
+  assert.equal(en(()=>t`Sin ${1} clave`),'Sin 1 clave');assert.equal(en(()=>t('constructor')),'constructor');assert.equal(en(()=>de('srv-no-existe')('Hola')),'Hola');
+  assert.equal(MÁXIMO,'Máximo 5');assert.equal(traducir('srv-prueba',MÁXIMO),'Máximo 5');
+  en(()=>{assert.equal(traducir('srv-prueba',MÁXIMO),'Up to 5');assert.equal(traducir('srv-prueba',HOLA),'Hi');assert.equal(traducir('srv-prueba','Otra'),'Otra');assert.equal(traducir('srv-prueba',undefined),undefined);assert.equal(I18nServidor.idioma,'en');assert.equal(I18nServidor.de('srv-prueba')('Hola'),'Hi')});
+  // Dos peticiones a la vez no se mezclan.
+  const lenta=async veces=>{const dichos=[];for(let i=0;i<veces;i++){await espera(1);dichos.push(t('Hola'))}return dichos.join()};
+  assert.deepEqual(await Promise.all([en(()=>lenta(4)),conIdioma('es',()=>lenta(4)),en(()=>lenta(3)),lenta(2)]),['Hi,Hi,Hi,Hi','Hola,Hola,Hola,Hola','Hi,Hi,Hi','Hola,Hola']);
+
+  // ---------- Una pregunta y un día ----------
+  const pregunta={id:'p-1',revision:2,category:'lugares',tag:'Playa',title:'¿Cuántas toallas?',detail:'',unit:'toallas',answer:12.5,math:'1.200 × 0,5',referenceExpression:'1.234.567,5 × (4/3 × 0,08) ÷ 1000',assumptions:'Uno',confidence:'Dato',
+    sources:[{title:'Web',url:'https://a.test/es',fact:'Mide 1.200 m'}],reasoning:{heading:'Así',steps:['Uno','Dos']},calc:{intro:'Vamos',rows:[{label:'Largo',value:'1.200 m',source:1},{label:'Ancho',value:'× 0,5',assumed:true}],result:'Toallas'},
+    image:{src:'assets/p.jpg',alt:'Una playa',credit:'Ana',url:'https://foto.test',license:'CC BY'}};
+  const suya={revision:2,tag:'Beach',title:'How many towels?',unit:'towels',math:'1,200 × 0.5',assumptions:'One',confidence:'Fact',answer:99,sources:[{title:'Site',fact:'It is 1,200 m',url:'https://malo.test'}],reasoning:{heading:'Like so',steps:['One','Two']},
+    calc:{intro:"Let's go",rows:[{label:'Length',value:'1,200 m'},{label:'Width',value:'× 0.5'}],result:'Towels'},image:{alt:'A beach',src:'malo.jpg'}};
+  const día={id:'2020-01-06',name:'Lunes',theme:'Arena',questions:[pregunta,{...pregunta,id:'p-2'}]},vieja={...pregunta,revision:1,title:'¿Cuántas toallas caben?'};
+  const raíz=path.join(carpeta,'en');fs.mkdirSync(path.join(raíz,'jornadas'),{recursive:true});fs.mkdirSync(path.join(raíz,'archivo'));
+  fs.writeFileSync(path.join(raíz,'jornadas','2020-01-06.json'),JSON.stringify({id:día.id,theme:'Sand',questions:{'p-1':suya}}));fs.writeFileSync(path.join(raíz,'jornadas','index.json'),'{}');
+  fs.writeFileSync(path.join(raíz,'archivo','2020-01-07.json'),'{roto');fs.writeFileSync(path.join(raíz,'banco-base.json'),JSON.stringify({questions:{'p-1':{...suya,revision:1,title:'How many towels fit?'}}}));
+  const avisado=[],contenido=crearContenido({carpeta:pathToFileURL(raíz+path.sep),días:[día,{id:'2020-01-07',questions:[]}],base:[vieja],log:(...todo)=>avisado.push(todo.join(' '))}),antes=JSON.stringify(día);
+  assert.equal(contenido.traducirPregunta(pregunta),pregunta,'En español, la misma');assert.equal(contenido.traducirDía(día),día);
+  en(()=>{
+    const q=contenido.traducirPregunta(pregunta);
+    assert.deepEqual(q,{...pregunta,tag:'Beach',title:'How many towels?',unit:'towels',math:'1,200 × 0.5',referenceExpression:'1,234,567.5 × (4/3 × 0.08) ÷ 1000',assumptions:'One',confidence:'Fact',
+      sources:[{title:'Site',url:'https://a.test/es',fact:'It is 1,200 m'}],reasoning:suya.reasoning,calc:{intro:"Let's go",rows:[{label:'Length',value:'1,200 m',source:1},{label:'Width',value:'× 0.5',assumed:true}],result:'Towels'},image:{...pregunta.image,alt:'A beach'}});
+    assert.equal(contenido.traducirPregunta(vieja).title,'How many towels fit?','La versión del banco base tiene su propia traducción');
+    for(const otra of [{...pregunta,revision:3},{...pregunta,title:'¿Otra pregunta con el mismo id?'},{...pregunta,sources:[]},{...pregunta,id:'p-9'}])assert.equal(contenido.traducirPregunta(otra),otra,'Sin su traducción, en español');
+    const d=contenido.traducirDía(día);assert.deepEqual([d.id,d.name,d.theme,d.questions[0].title,d.questions[1].title],['2020-01-06','Monday','Sand','How many towels?','¿Cuántas toallas?']);
+    assert.equal(contenido.traducirDía({...día,theme:'Otro',name:'lunes'}).theme,'Otro','El tema de una jornada sustituida no se cambia');assert.equal(contenido.traducirDía({...día,name:'lunes'}).name,'Monday');
+    assert.deepEqual(contenido.traducirCalendario({date:'x',days:[día],archive:[{id:día.id,name:'Lunes',theme:'Arena',categories:['a']}]}).archive,[{id:día.id,name:'Monday',theme:'Sand',categories:['a']}]);
+  });
+  assert.equal(JSON.stringify(día),antes,'El original no se toca');assert.equal(avisado.length,1,'Un archivo roto se dice y se salta');
+  assert.equal(cifrasEnInglés('7e12 × 2,05 ÷ 1000 ÷ 5,9e9 − 365'),'7e12 × 2.05 ÷ 1000 ÷ 5.9e9 − 365');
+
+  // ---------- La API ----------
+  // Un día de los de verdad que ya esté traducido entero.
+  const leído=editorialDays.filter(uno=>uno.id<'2026-12-31').map(uno=>({uno,ruta:new URL(`../content/en/jornadas/${uno.id}.json`,import.meta.url)})).findLast(({uno,ruta})=>{
+    if(!fs.existsSync(ruta))return false;let suyo;try{suyo=JSON.parse(fs.readFileSync(ruta,'utf8'))}catch{return false}
+    return uno.questions.every(q=>suyo.questions?.[q.id]?.revision===(q.revision??1))});
+  assert(leído,'Hace falta algún día traducido en content/en/jornadas/');
+  const real=leído.uno,traducido=JSON.parse(fs.readFileSync(leído.ruta,'utf8')),títulos=real.questions.map(q=>q.title),titles=real.questions.map(q=>traducido.questions[q.id].title);
+  let ahora=Date.parse(real.id+'T10:00:00Z');
+  const jugadores={ana:randomUUID(),beto:randomUUID()},hash=uno=>createHash('sha256').update(uno).digest('hex');
+  const auth={async current(request,read){const player=jugadores[read(request,'quien')];return player?{account:{id:player,player,email:'x@y.z'},cookies:[]}:null}};
+  const store={...fileStore(path.join(carpeta,'answers.json')),duels:memoryDuels()},api=createApi({store,persistDays:false,now:()=>ahora,auth,log:()=>{}});
+  const trae=async(ruta,cookie='')=>{const r=await api.handle(new Request(SITE+ruta,{headers:{cookie}}));assert.equal(r.status,200);return ruta.startsWith('/api')?r.json():r.text()};
+  const manda=async(ruta,body,cookie='')=>{const r=await api.handle(new Request(SITE+ruta,{method:'POST',headers:{cookie},body:JSON.stringify(body)}));return {status:r.status,data:await r.json()}};
+  const EN='faraday_idioma=en',esteDía=await trae('/api/day');
+  assert.deepEqual(esteDía,plano(real),'En español, tal cual');
+  for(const inglesa of [await trae('/api/day','a=b; '+EN),await trae('/api/day?idioma=en'),await trae('/api?route=day&idioma=en&date='+real.id)]){
+    assert.deepEqual(inglesa.questions.map(q=>q.title),titles);assert.equal(inglesa.theme,traducido.theme);assert.match(inglesa.name,/day$/);
+    for(const [i,q] of inglesa.questions.entries()){const es=real.questions[i];assert.deepEqual([q.id,q.answer,q.revision,q.category,q.image?.src,q.sources.map(una=>una.url)],[es.id,es.answer,es.revision,es.category,es.image?.src,es.sources.map(una=>una.url)])}
+  }
+  const deGuion=texto=>new Function('window',texto+';return window.DAILY_CALENDAR')({}),hoy=datos=>datos.days.find(uno=>uno.id===real.id).questions.map(q=>q.title);
+  for(const [ruta,cookie,debe] of [['/daily-content.js',EN,titles],['/daily-content.js?idioma=en','',titles],['/daily-content.js','',títulos],['/daily-content.js?idioma=es',EN,títulos]])assert.deepEqual(hoy(deGuion(await trae(ruta,cookie))),debe);
+  assert.deepEqual(hoy(await trae('/api/calendar',EN)),titles);assert((await trae('/api/calendar',EN)).archive.every(uno=>/day$/.test(uno.name)));
+  assert.deepEqual((await trae('/api/day')).questions.map(q=>q.title),títulos,'Pedirlo en inglés no cambia lo guardado');
+  // Las dos a la vez.
+  const juntas=await Promise.all([trae('/api/day',EN),trae('/api/day'),trae('/api/calendar',EN),trae('/api/calendar')]);assert.deepEqual([juntas[0].questions[0].title,juntas[1].questions[0].title,hoy(juntas[2])[0],hoy(juntas[3])[0]],[titles[0],títulos[0],titles[0],títulos[0]]);
+
+  // ---------- Un duelo con un jugador en cada idioma ----------
+  {
+    const [ana,beto]=[randomUUID(),randomUUID()],duelo=(quién,action,más={})=>manda('/api/duelo',{action,player:quién,...más},quién===beto?EN:'');
+    const {id,code}=(await duelo(ana,'crear',{name:'Ana'})).data;assert.equal((await duelo(beto,'unirse',{code,name:'Beto'})).status,200);
+    const fila=await store.duels.get(id);fila.state.questions=real.questions.map(q=>q.id);assert(await store.duels.save(fila.state,fila.version));
+    ahora+=RULES.introMs+10;
+    const ve=async quién=>(await duelo(quién,'estado',{id})).data;
+    assert.deepEqual([(await ve(ana)).round.question.title,(await ve(beto)).round.question.title],[títulos[0],titles[0]]);
+    for(const quién of [ana,beto])assert.equal((await duelo(quién,'responder',{id,guess:real.questions[0].answer})).status,200);
+    const [a,b]=[await ve(ana),await ve(beto)],q=real.questions[0],suyo=traducido.questions[q.id];
+    assert.deepEqual([a.round.answer,b.round.answer],[q.answer,q.answer]);assert.deepEqual([a.round.source.title,b.round.source.title,b.round.source.url],[q.sources[0].title,suyo.sources[0].title,q.sources[0].url]);
+    assert.deepEqual([a.round.explain.math,b.round.explain.math],[q.math,suyo.math]);
+    await duelo(ana,'salir',{id});assert.deepEqual([(await ve(ana)).rounds[0].question.title,(await ve(beto)).rounds[0].question.title,(await ve(beto)).rounds[0].explain.math],[títulos[0],titles[0],suyo.math],'El repaso, también');
+    assert(!JSON.stringify((await store.duels.get(id)).state).includes(titles[0]),'El duelo no guarda nada en inglés');
+  }
+
+  // ---------- El reto extra se guarda en español ----------
+  {
+    const guardado=fileContinuations(),extra=createContinuations({store:guardado,now:()=>ahora,planOf:async()=>({plus:true}),questions:()=>real.questions});
+    const jugada=await en(()=>extra.handle('ana',{action:'reto-extra',mode:'daily'},true));assert.deepEqual(jugada.questions.map(q=>q.title).sort(),[...titles].sort());
+    const [fila]=await guardado.list('publico',jugada.date,'ana','daily:');assert.deepEqual(fila.state.questions.map(q=>q.title).sort(),[...títulos].sort());
+    assert.deepEqual((await en(()=>extra.handle('ana',{action:'responder-extra',id:jugada.id,index:0,guess:5},true))).questions,jugada.questions);
+    assert.deepEqual((await extra.handle('ana',{action:'reto-extra',mode:'daily',id:jugada.id},true)).questions.map(q=>q.title).sort(),[...títulos].sort());
+  }
+
+  // ---------- El piloto y el idioma de quien no está ----------
+  {
+    const progreso=(quién,action,idioma,más={})=>manda('/api/progreso',{action,...más},`quien=${quién}; faraday_idioma=${idioma}`);
+    assert.equal((await progreso('ana','vitrina','es',{code:'x'})).data.error,'Ese enlace de vitrina no es válido.');assert.equal((await progreso('ana','vitrina','en',{code:'x'})).data.error,"That showcase link isn't valid.");
+    const guardado=async quién=>(await store.community.stats(hash(jugadores[quién])));
+    for(const quién of ['ana','beto'])assert.equal((await progreso(quién,'guardar','es',{state:{v:1},delta:0})).status,200);
+    assert.equal((await progreso('ana','estado','es')).status,200);assert.equal((await guardado('ana')).stats.idioma,undefined,'En español no se apunta nada');
+    await progreso('ana','estado','en');const uno=await guardado('ana');assert.equal(uno.stats.idioma,'en');
+    await progreso('ana','estado','en');assert.equal((await guardado('ana')).version,uno.version,'Sin cambios no se vuelve a guardar');
+    // El aviso va en el idioma de quien lo recibe, lo provoque quien lo provoque.
+    // Las frases son de mentira: dicen en qué idioma se rellenan.
+    PHRASES.amistad.fill([{replace:idiomaActual},{replace:idiomaActual}]);const vistos=[],aparato={id:'a',vinculo:'v',tipo:'ios',zona:'Europe/Madrid',visto:ahora};
+    const avisos=createAvisos({scope:'publico',now:()=>ahora,log:error=>{throw Error(error)},idiomaDeJugador:async quién=>quién==='ana'?'en':'es',push:{ios:true,send:async(todos,{texto})=>{vistos.push(texto);return todos.map(()=>'ok')}},
+      moderation:{silenced:async()=>false,blocked:async()=>new Set()},social:{requests:async()=>[{requested_by:'x'}]},
+      store:{prefs:async()=>({amistad:'sí'}),devices:async()=>[aparato],wait:async()=>{},reserve:async()=>1,release:async()=>{}}});
+    await avisos.request({to:'ana'});await en(()=>avisos.request({to:'beto'}));assert.deepEqual(vistos,['en','es']);
+    await progreso('ana','estado','es');assert.equal((await guardado('ana')).stats.idioma,'es');
+  }
+  // Lo que se lee en marcha viaja con la función de Vercel, y el campo no pasa de lo que admite.
+  const {includeFiles}=JSON.parse(fs.readFileSync(new URL('../vercel.json',import.meta.url),'utf8')).functions['api/index.mjs'];
+  assert(includeFiles.includes('content/en/**/*.json'));assert(includeFiles.length<=256);
+  console.log('Idioma del servidor: petición, etiquetas, preguntas, duelos, reto extra y avisos, bien.');
+}finally{fs.rmSync(carpeta,{recursive:true,force:true})}

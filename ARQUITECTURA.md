@@ -129,7 +129,8 @@ Además: `dist/assets/` (fotos), `dist/fonts/` (tipografías con su licencia) y 
 ## Mapa: el servidor (`lib/`)
 
 **Base**
-- `lib/idiomas-en.mjs`: el inglés del servidor, generado
+- `lib/idioma.mjs`: el idioma de cada petición y las etiquetas para traducir ([idiomas](docs/modulos/idiomas.md)) · `lib/idiomas-en.mjs`: el inglés del servidor, generado
+- `lib/contenido-idioma.mjs`: las preguntas en inglés (`content/en/`), puestas encima al responder
 - `lib/api.mjs`: todas las rutas
 - `lib/stores.mjs`: almacén local y de Supabase
 - `lib/auth.mjs`: sesión con Supabase Auth
