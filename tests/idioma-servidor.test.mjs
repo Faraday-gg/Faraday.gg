@@ -85,7 +85,7 @@ try{
   const jugadores={ana:randomUUID(),beto:randomUUID()},hash=uno=>createHash('sha256').update(uno).digest('hex');
   const auth={async current(request,read){const player=jugadores[read(request,'quien')];return player?{account:{id:player,player,email:'x@y.z'},cookies:[]}:null}};
   const store={...fileStore(path.join(carpeta,'answers.json')),duels:memoryDuels()},api=createApi({store,persistDays:false,now:()=>ahora,auth,log:()=>{}});
-  const trae=async(ruta,cookie='')=>{const r=await api.handle(new Request(SITE+ruta,{headers:{cookie}}));assert.equal(r.status,200);return ruta.startsWith('/api')?r.json():r.text()};
+  const trae=async(ruta,cookie='')=>{const r=await api.handle(new Request(SITE+ruta,{headers:{cookie}}));assert.equal(r.status,200);assert.equal(r.headers.get('cache-control'),'no-store');return ruta.startsWith('/api')?r.json():r.text()};
   const manda=async(ruta,body,cookie='')=>{const r=await api.handle(new Request(SITE+ruta,{method:'POST',headers:{cookie},body:JSON.stringify(body)}));return {status:r.status,data:await r.json()}};
   const EN='faraday_idioma=en',esteDía=await trae('/api/day');
   assert.deepEqual(esteDía,plano(real),'En español, tal cual');
@@ -188,6 +188,11 @@ try{
     const moderación=createModeration({store:{sanction:async()=>Date.parse('2027-01-05T12:00:00Z'),blocks:async()=>[{blocker:'a',blocked:'b',id:'1',name:'Jugador'}]},now:()=>Date.parse('2027-01-01T12:00:00Z')});
     assert.equal((await moderación.silenced('a')).body.error,'No puedes escribir hasta el 5 de enero de 2027 por incumplir las normas.');assert.equal((await en(()=>moderación.silenced('a'))).body.error,"You can't write until January 5, 2027 for breaking the rules.");
     const lista=()=>moderación.handle({player:'a'},{action:'bloqueados'});assert.equal((await lista()).body.blocked[0].name,'Jugador');assert.equal((await en(lista)).body.blocked[0].name,'Player');
+    // Bloquear desde el Circuito a quien no tiene código ni apodo guarda «Jugador» y devuelve el nombre en el idioma del jugador.
+    const link={invitee:'a',inviter:'b',linkedAt:0},guardado=[];
+    const modCircuito=createModeration({store:{blocks:async()=>[],block:async row=>{guardado.push(row)},report:async()=>({id:1})},sources:{referrals:{linkOf:async()=>link,linksOf:async()=>[],profiles:async()=>({})}}});
+    const bloq=await en(()=>modCircuito.handle({player:'a',account:true},{action:'bloquear',kind:'circuito',id:createHash('sha256').update('circuito:a:b').digest('hex').slice(0,12)}));
+    assert.deepEqual([guardado[0].name,bloq.body.name],['Jugador','Player']);
   }
   // ---------- La economía, los rangos, las ligas y el Salón ----------
   {

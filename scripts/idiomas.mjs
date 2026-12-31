@@ -52,6 +52,14 @@ export function escanear(crudo,inicio){
       estado={en:'etiqueta'};
     }else if(estado.en==='etiqueta'){
       if(c==='>'){hay=true;estado={en:'texto'};desde=i+1}
+      else if(c==='='){
+        const valor=/^\s*([^\s"'=<>\x60]+)/.exec(crudo.slice(i+1)),nombre=/([\w:-]+)\s*$/.exec(crudo.slice(0,i))?.[1];
+        if(valor&&LEGIBLES.has(nombre)){
+          desde=i+1+valor[0].length-valor[1].length;guarda(desde+valor[1].length,nombre);
+          for(const uno of valor[1])if(uno===HUECO)huecos.push({en:'atributo',nombre});
+          i+=valor[0].length;
+        }
+      }
       else if(c==='"'||c==="'"){estado={en:'atributo',nombre:/([\w:-]+)\s*=\s*$/.exec(crudo.slice(0,i))?.[1]||'',cierre:c};desde=i+1}
     }else if(c===estado.cierre){hay=true;if(LEGIBLES.has(estado.nombre))guarda(i,estado.nombre);estado={en:'etiqueta'}}
   }
@@ -81,7 +89,7 @@ export function sospechoso(crudo){
 const COMPARA=new Set(['===','!==','==','!=']);
 const LLAMADA_NO=new Set('addEventListener removeEventListener querySelector querySelectorAll closest matches getElementById getElementsByClassName getItem setItem removeItem createElement createElementNS getContext dispatchEvent CustomEvent Event KeyboardEvent getAttribute hasAttribute removeAttribute toggleAttribute split startsWith endsWith includes indexOf lastIndexOf has get delete matchMedia setProperty getPropertyValue import fetch Symbol RegExp URL Date NumberFormat DateTimeFormat PluralRules RelativeTimeFormat ListFormat toLocaleString toLocaleDateString toLocaleTimeString localeCompare require Worker FontFace animate execCommand $ $$ $id byId de marca traducir log'.split(' '));
 const LLAMADA_VISIBLE=new Set('showToast toast alert confirm prompt fillText strokeText createTextNode insertAdjacentText'.split(' '));
-const NOMBRE_NO=new Set('className id type font fillStyle strokeStyle shadowColor cssText href src method mode cache credentials textAlign textBaseline role rel target autocomplete inputMode class event icon color background transform transition easing timeZone weekday month year day hour minute lineCap lineJoin globalCompositeOperation'.split(' '));
+const NOMBRE_NO=new Set('className id type font fillStyle strokeStyle shadowColor cssText href src method mode cache credentials textAlign textBaseline role rel target autocomplete inputMode class event icon color background transform transition easing timeZone lineCap lineJoin globalCompositeOperation'.split(' '));
 const NOMBRE_VISIBLE=new Set('textContent innerText innerHTML outerHTML title placeholder alt ariaLabel text label description heading subtitle'.split(' '));
 
 export function analizarJs(código,archivo=''){
@@ -175,8 +183,8 @@ export function analizarJs(código,archivo=''){
     if(objeto==='console'||objeto==='classList'||LLAMADA_NO.has(quién))return 'no';
     if(/^replace(All)?$/.test(quién))return n?'duda':'no';
     if(quién==='setAttribute')return !n?'no':lista[abre+1].k==='texto'?LEGIBLES.has(lista[abre+1].v)?'sí':'no':'duda';
-    if(quién==='insertAdjacentHTML')return n?'sí':'no';
-    if(LLAMADA_VISIBLE.has(quién)||/^(append|prepend|replaceChildren)$/.test(quién)&&fin(i)+1===lista[abre].par&&!n)return 'sí';
+    if(quién==='insertAdjacentHTML'||quién==='insertAdjacentText')return n?'sí':'no';
+    if(LLAMADA_VISIBLE.has(quién)||/^(append|prepend|replaceChildren)$/.test(quién))return 'sí';
     return 'duda';
   }
   const crudoDe=i=>lista[i].k==='texto'?lista[i].v:lista[i].trozos.join(HUECO);
@@ -187,7 +195,7 @@ export function analizarJs(código,archivo=''){
     return (n?lista[lista[lista[i].huecos[n-1]].par].línea:lista[i].línea)+antes.slice(antes.lastIndexOf(HUECO)+1).split('\n').length-1;
   };
   // «faradio» y «faradios» uno al lado del otro: un singular y su plural.
-  const pareja=i=>{const a=lista[i].v;return lista[i].k==='texto'&&/^\p{Ll}{3,}$/u.test(a)&&[i-2,i+2].some(n=>{const b=lista[n]?.k==='texto'&&lista[n].v;return b&&[',',':'].includes(v((i+n)/2))&&[a+'s',a+'es'].includes(b)||b&&[b+'s',b+'es'].includes(a)&&b.length>2})};
+  const pareja=i=>{const a=lista[i].v;return lista[i].k==='texto'&&/^\p{Ll}{3,}$/u.test(a)&&[i-2,i+2].some(n=>{const b=lista[n]?.k==='texto'&&lista[n].v;return b&&[',',':'].includes(v((i+n)/2))&&([a+'s',a+'es'].includes(b)||[b+'s',b+'es'].includes(a)&&b.length>2)})};
   lista.forEach((uno,i)=>{
     if(uno.k!=='texto'&&uno.k!=='plantilla'||cubiertos.has(i))return;
     const cuál=sitio(i);if(cuál==='no')return;

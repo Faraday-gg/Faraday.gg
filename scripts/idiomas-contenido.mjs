@@ -76,6 +76,7 @@ const TRAZA=/^content\/en\/(tendencias[\w-]*\.json)$/,CATEGORÍA=/^content\/en\/
 let banco;const ascensión=()=>banco??=leer('content/ascension.json');
 // Como las compara el juego, a grandes rasgos: sin tildes, sin mayúsculas y sin signos.
 const llana=texto=>String(texto).normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const llanaInglesa=texto=>llana(String(texto).replace(/&/g,' and '));
 function revisarTraza(relativa,en){
   const errores=[],avisos=[],es=leer('content/'+TRAZA.exec(relativa)[1]);
   for(const id of Object.keys(en))if(!es.some(una=>una.id===id))errores.push(`${relativa}: la gráfica ${id} no existe en español`);
@@ -118,8 +119,9 @@ export function revisarCategoría(relativa,en){
     if(typeof valor!=='string'&&(Object.keys(valor).some(clave=>!['name','aliases'].includes(clave))||(valor.aliases&&(!Array.isArray(valor.aliases)||valor.aliases.some(uno=>typeof uno!=='string'||!uno.trim())))))mal(`«${nombre}»: solo valen name y aliases, y aliases es una lista de textos`);
     if(inglés===nombre)iguales++;
     // Ni el nombre ni un alias pueden servir para dos respuestas en inglés: contaría siempre la primera.
-    for(const forma of [inglés,...(typeof valor==='string'?[]:valor.aliases||[])]){
-      const clave=llana(forma),otra=vistos.get(clave),española=españolas.get(clave);
+    for(const forma of [inglés,...(Array.isArray(valor.aliases)?valor.aliases:[])]){
+      if(typeof forma!=='string')continue;
+      const clave=llanaInglesa(forma),otra=vistos.get(clave),española=españolas.get(llana(forma));
       if(!clave){mal(`«${nombre}»: «${forma}» no tiene letras ni cifras`);continue}
       if(otra&&otra!==nombre)mal(`«${forma}» vale para «${nombre}» y para «${otra}»`);else vistos.set(clave,nombre);
       if(española&&española!==nombre)avisos.push(`${relativa}: «${forma}» es «${nombre}» y en español vale para «${española}»; jugando en inglés gana «${nombre}»`);
@@ -131,7 +133,7 @@ export function revisarCategoría(relativa,en){
     const otra=deducidas.get(forma);
     if(!vistos.has(forma)&&otra&&otra!==nombre)avisos.push(`${relativa}: «${forma}» sale de «${otra}» y de «${nombre}»; cuenta la primera`);else if(!otra)deducidas.set(forma,nombre);
   }
-  for(const guess of Array.isArray(en.excludedGuesses)?en.excludedGuesses:[])if(vistos.has(llana(guess)))avisos.push(`${relativa}: «${guess}» está en excludedGuesses y también es «${vistos.get(llana(guess))}»; se acepta`);
+  for(const guess of Array.isArray(en.excludedGuesses)?en.excludedGuesses:[])if(typeof guess==='string'&&vistos.has(llanaInglesa(guess)))avisos.push(`${relativa}: «${guess}» está en excludedGuesses y también es «${vistos.get(llanaInglesa(guess))}»; se acepta`);
   for(const nombre of nombres)if(!(nombre in suyas)&&faltan++<5)mal(`falta la respuesta «${nombre}»`);
   if(faltan>5)mal(`…y faltan ${faltan-5} respuestas más`);if(sobran>5)mal(`…y sobran ${sobran-5} más`);
   avisos.push(`${relativa}: ${nombres.size} respuestas, ${iguales} se escriben igual que en español`);

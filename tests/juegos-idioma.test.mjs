@@ -31,6 +31,7 @@ try{
   const bank=validateAscensionBank({version:'v',protectedWords:[],categories:ids.map((id,i)=>({id,theme:`tema-${i}`,title:title(i),description:`Descripción ${i}`,sources,answers,excludedGuesses:['mula']}))});
   const nombres={'Caballo':{name:'Horse',aliases:['steed']},'Baya':'Berry','Chándal':'Tracksuit','Pantalón':{name:'Trousers',aliases:['Pants']},'Zorro':'Fox','Caja':'Box','Cereza':'Cherry','Vaso':'Glass','Lobo':{name:'Wolf',aliases:['Fox']},'No existe':'Nothing'};
   // La última categoría se queda sin archivo; la penúltima lleva el inglés de otro título.
+  nombres.Zorro={name:'Fox',aliases:['Darts','Sunglasses']};
   ids.slice(0,7).forEach((id,i)=>escribe(`ascension/${id}.json`,{es:i===6?'Otro título':title(i),title:`Name something in group ${i}`,description:`Description ${i}`,answers:nombres,excludedGuesses:['pony'],sources:['Source']}));
   leerInglésDe(pathToFileURL(carpeta+path.sep));
   const una=bank.categories.find(category=>category.id==='cat-0');
@@ -50,6 +51,7 @@ try{
     assert.equal(di('pants'),'Pantalón');assert.equal(di('the pants'),'Pantalón');assert.equal(di('cherry'),'Cereza');assert.equal(di('cherries'),'Cereza');assert.equal(di('tracksuit'),'Chándal');
     assert.equal(di('fox'),'Zorro','Una forma repetida no rompe nada: gana la primera');assert.equal(di('foxes'),'Zorro');
     assert.equal(di('house'),'¿Horse?','Una palabra corriente se pregunta, no se corrige');
+    for(const intento of ['dart','the dart','sunglass'])assert.equal(ascensionAnswer(una,intento,ascensionWords(bank)).answer,null,'La autocorrección no debe volver a admitir el singular descartado de '+intento);
     for(const nada of ['pony','ponies','mula','the','a','','🦊','zzz'])assert.equal(di(nada),null,nada);
     assert.equal(di('horse',bank.categories.find(category=>category.id==='cat-6')),null,'Sin archivo, solo español');assert.equal(di('horse',bank.categories.find(category=>category.id==='cat-5')),null,'Con el inglés de otro título, también');
   });
@@ -150,6 +152,8 @@ try{
     const pantalón=real.answers.find(una=>una.name==='Pantalón'),choque=revisa({[pantalón.name]:'Pants'});
     assert.deepEqual(choque.errores,[]);assert(choque.avisos.some(aviso=>aviso.includes('«Pants» es «Pantalón»')),'Con un nombre español de otra respuesta, solo avisa');
     assert.match(revisa({'Pantalón':'Same','Falda':'same'}).errores.join(),/vale para/,'Dos respuestas inglesas iguales siguen siendo un error');
+    assert.match(revisa({'Pantalón':'Salt & Pepper','Falda':'Salt and Pepper'}).errores.join(),/vale para/,'El juego lee & como and');
+    assert.match(revisa({'Falda':{name:'Skirt',aliases:{}}}).errores.join(),/aliases/,'Una lista inválida da un diagnóstico sin parar la revisión');
     assert(revisa({'Pantalón':'Leaf','Falda':'Leave'}).avisos.some(aviso=>/«leaves» sale de/.test(aviso)));
     assert.match(revisarCategoría(`content/en/ascension/${dependiente}.json`,{title:'T'}).errores.join(),/Spanish/);
   }

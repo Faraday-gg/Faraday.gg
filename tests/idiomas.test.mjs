@@ -14,7 +14,7 @@ function abrir({url='https://faraday.test/',local={},cookie='',sesión={},app=fa
   let galleta=cookie;const escrito=[],clases=new Set(),dice={recargas:0,url:null};
   const caja=datos=>({getItem:uno=>datos[uno]??null,setItem:(uno,valor)=>{datos[uno]=String(valor)},removeItem:uno=>{delete datos[uno]}});
   const document={title:'Hola',documentElement:{lang:'es',dataset:{i18nNs:'index'},classList:{add:uno=>clases.add(uno),remove:uno=>clases.delete(uno)}},addEventListener(){},write:uno=>escrito.push(uno),
-    querySelector:()=>null,querySelectorAll:()=>[],get cookie(){return galleta},set cookie(valor){if(conCookies)galleta=valor.split(';')[0]}};
+    querySelector:()=>null,querySelectorAll:()=>[],get cookie(){if(conCookies==='denegadas')throw Error('Acceso denegado');return galleta},set cookie(valor){if(conCookies===true)galleta=valor.split(';')[0]}};
   const página={document,URL,localStorage:caja(local),sessionStorage:caja(sesión),navigator:{language:idiomas},history:{state:null,replaceState:(a,b,c)=>{dice.url=c}},location:{href:url,reload:()=>{dice.recargas++}},setTimeout(){}};
   página.window=página;if(app)página.FaradayApp={ios:true};
   vm.runInNewContext(fuente,página);
@@ -56,6 +56,12 @@ function abrir({url='https://faraday.test/',local={},cookie='',sesión={},app=fa
   assert.equal(abrir({url:'https://faraday.test/?idioma=es',cookie:'faraday_idioma=en'}).recargas,1,'también al volver al español');
   assert.equal(abrir({url:'https://faraday.test/?idioma=en',conCookies:false}).recargas,0,'sin cookies no hay bucle');
   assert.equal(abrir({url:'https://faraday.test/?idioma=en',app:true}).recargas,0,'la app no usa la cookie');
+  const app=abrir({url:'https://faraday.test/?idioma=en',app:true,local:{'faraday-idioma':'en'},cookie:'faraday_idioma=en'});
+  assert.equal(app.I18n.idioma,'es','La app no incluye el diccionario ni las páginas legales en inglés');
+  assert.equal(app.escrito,'');app.I18n.cambiar('en');assert.equal(app.recargas,0);
+  assert.equal(abrir({conCookies:'denegadas'}).I18n.idioma,'es');
+  assert.equal(abrir({cookie:'otra=x;faraday_idioma=en'}).I18n.idioma,'en');
+  for(const valor of ['../x','constructor','__proto__','en%0d%0a','%22%3E'])assert.equal(abrir({url:'https://faraday.test/?idioma='+valor}).escrito,'');
   assert.equal(abrir({url:'https://faraday.test/?idioma=fr'}).I18n.idioma,'es');
   assert.equal(abrir({cookie:'faraday_idioma=en'}).I18n.idioma,'en','al vaciar localStorage, el idioma sigue en la cookie');
   const otro=abrir();otro.I18n.cambiar('fr');otro.I18n.cambiar('es');assert.equal(otro.recargas,0);
@@ -90,9 +96,14 @@ for(const [código,...debe] of [
   ['x.innerHTML=`<b class="${a?"uno":"dos"}" title="Abrir ${n}">${n===1?"queda":"quedan"} ${n}</b>`','Abrir …','queda','quedan'],
   ["x.setAttribute('aria-label','cerrar')",'cerrar'],["x.textContent='abrir'",'abrir'],["c.fillText('real',1,2)",'real'],["x=`<p ${a?'title=\"Hola\"':'hidden'}>`",'Hola'],
   ["const t=I18n.de('x');t`<b>${n} ${n>1?'puntos':'punto'}</b>`",'puntos','punto'],["x='te quedan de la otra'",'te quedan de la otra'],["throw Error('No se pudo')",'No se pudo'],
+  ["const r={month:'Cada mes',year:'Cada año',day:'numeric'}",'Cada mes','Cada año'],
+  ["x.append('abrir',icono,'cerrar');x.insertAdjacentText('beforeend','volver')",'abrir','cerrar','volver'],
+  ["x.innerHTML='<i title=abrir>Salir</i>'",'abrir','Salir'],
+  ["x.innerHTML='<i title=\"'+(ok?'abrir':'cerrar')+'\">Ver</i>'",'abrir','cerrar','Ver'],
 ]){assert.deepEqual(sueltos(código).sort(),debe.sort(),código)}
 for(const código of ["x.className='Abierto ahora'","if(a==='Hola')b()","x.addEventListener('Hola',f)","console.warn('No se pudo')","c.font='700 12px Space Grotesk'","x={'Content-Type':'application/json'}","q('.home-friends svg, .portal')",
-  "x.style.cssText='position:fixed;inset:0'","d='M12 3.5 14 8l4.5.6'","m['Hola']","const t=I18n.de('x');t('Hola');t`Van ${n}`","x=`<i class=\"icon ${a?'Is':'no'}\" style=\"--m:${n}%\"></i>`","y='translate(3px, 4px) scale(2)'","e.key==='Escape'?1:2","z='ease-in-out'","fetch('/api/duelo?id=1')"])
+  "x.style.cssText='position:fixed;inset:0'","d='M12 3.5 14 8l4.5.6'","m['Hola']","const t=I18n.de('x');t('Hola');t`Van ${n}`","x=`<i class=\"icon ${a?'Is':'no'}\" style=\"--m:${n}%\"></i>`","y='translate(3px, 4px) scale(2)'","e.key==='Escape'?1:2","z='ease-in-out'","fetch('/api/duelo?id=1')",
+  "new Intl.DateTimeFormat('es-ES',{weekday:'long',month:'short',year:'numeric',day:'2-digit',hour:'2-digit',minute:'2-digit'})","x='premios'+'premio'"])
   assert.deepEqual(sueltos(código),[],código);
 
 // ---------- Las órdenes, en un proyecto de mentira ----------
