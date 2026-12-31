@@ -1,0 +1,152 @@
+{
+  "id": "2026-10-12",
+  "theme": "An undersea cable, tacos, and the Amazon",
+  "questions": {
+    "archivo-2026-10-12-1": {
+      "revision": 1,
+      "tag": "The Atlantic in HD",
+      "title": "How many HD movies per second could MAREA carry as the Atlantic’s highest-capacity cable in 2017?",
+      "detail": "Run the MAREA undersea cable from Sopelana in Spain’s Biscay province to Virginia Beach in the US at design capacity. Use 2-hour HD movies. Popcorn doesn’t travel by fiber.",
+      "unit": "movies/s",
+      "math": "MAREA’s announced capacity was an estimated 160 Tbps, or 1.6 × 10¹⁴ bits per second. An hour of HD video uses up to 3 GB, so a 2-hour movie takes 6 GB = 6 × 10⁹ × 8 = 4.8 × 10¹⁰ bits. 1.6 × 10¹⁴ ÷ 4.8 × 10¹⁰ ≈ 3,333 movies per second.",
+      "assumptions": "Use the design capacity announced in 2017 when crews finished laying the cable, and Netflix’s maximum HD data use. Service began in 2018. Even higher-capacity cables have crossed the Atlantic since.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Microsoft News · Microsoft, Facebook, and Telxius launch MAREA in Spain (June 13, 2017)",
+          "fact": "The 6,600 km cable from Virginia Beach to Sopelana had 8 fiber pairs and an estimated initial bandwidth of 160 Tbps, the highest of any transatlantic cable built to date."
+        },
+        {
+          "title": "Netflix · How to control how much data Netflix uses",
+          "fact": "HD video uses up to 3 GB per hour, SD up to 1 GB, and Ultra HD up to 7 GB."
+        },
+        {
+          "title": "WTKR · Va. Beach to become tech hub teaming up with giants like Microsoft, Facebook",
+          "fact": "MAREA went into service in February 2018."
+        }
+      ],
+      "reasoning": {
+        "heading": "Turn terabits into movies",
+        "steps": [
+          "An HD movie takes a few gigabytes. The cable moves over a hundred trillion bits per second.",
+          "160 Tbps is about 20 TB per second. At around 6 GB per movie, that’s about 3,000 movies.",
+          "At 160 Tbps and 6 GB per movie, you get 3,333 per second. A whole video store’s collection crosses the Atlantic in a blink."
+        ]
+      },
+      "calc": {
+        "intro": "Convert the cable’s capacity to gigabytes per second and divide it into movies.",
+        "rows": [
+          {
+            "label": "Cable capacity at 160 Tbps",
+            "value": "160,000 gigabits/s"
+          },
+          {
+            "label": "Bits per byte",
+            "value": "÷ 8"
+          },
+          {
+            "label": "One hour of HD video",
+            "value": "÷ 3 GB"
+          },
+          {
+            "label": "Hours per movie",
+            "value": "÷ 2"
+          }
+        ],
+        "result": "Movies per second"
+      },
+      "image": {
+        "alt": "Sections of undersea fiber-optic cables next to a 25-cent coin. The thinnest are under 2 cm thick."
+      }
+    },
+    "archivo-2026-10-12-2": {
+      "revision": 1,
+      "tag": "Tacos on the house",
+      "title": "How many tacos al pastor can you make with 50 kilos of pork on a spit?",
+      "detail": "Picture a big vertical spit with 50 kg of marinated pork and a pineapple on top. The taco maker takes it slow and doesn’t skimp.",
+      "unit": "tacos",
+      "math": "A Grupo Califa chef says a 50 to 100 kg spit yields 1,250 to 2,500 tacos, about 25 tacos per kilo. 50 × 25 = 1,250 tacos.",
+      "assumptions": "Portions vary by taco shop. Another taco maker gets 32 tacos per kilo, which would give 1,600. We use about 40 g of meat per taco.",
+      "confidence": "Estimate with assumptions",
+      "sources": [
+        {
+          "title": "Milenio · How many kilos of meat go on a spit for tacos al pastor?",
+          "fact": "Chef José Carlos Palos of Grupo Califa says a spit holds 50 to 100 kilos of pork and yields 1,250 to 2,500 tacos."
+        },
+        {
+          "title": "American Industrial Magazine · Carving al pastor, one of the country’s tastiest jobs",
+          "fact": "A kilo of meat yields about 32 tacos, so a 40-kilo spit makes 1,280 tacos."
+        }
+      ],
+      "reasoning": {
+        "heading": "Turn the pork into tacos",
+        "steps": [
+          "A taco al pastor takes a small handful of meat, about 30–40 grams. A large spit weighs as much as a slim adult.",
+          "50,000 g ÷ 40 g per taco = 1,250 tacos.",
+          "At 25 tacos per kilo, you get 1,250 tacos. That’s enough for a wedding feast for 300 guests at four tacos each."
+        ]
+      },
+      "image": {
+        "alt": "A spit of pork for tacos al pastor turning beside a fire with a pineapple on top"
+      }
+    },
+    "archivo-2026-10-12-3": {
+      "revision": 2,
+      "tag": "A thirsty planet",
+      "title": "How many seconds does the Amazon take to send as much water out to sea as the world drinks in a day?",
+      "detail": "Give everyone on Earth 2 liters a day, babies included. Compare that with the Amazon’s average flow at its mouth.",
+      "unit": "seconds",
+      "math": "There are about 8.3 billion of us. At 2 liters each, that’s 16.6 billion liters, or 16.6 million m³ per day. The Amazon discharges an average of 206,000 m³/s. 16,600,000 ÷ 206,000 ≈ 80.6 seconds.",
+      "assumptions": "Use average flow from 1972 to 2003 with a 6% margin of error and the 2026 population. At 2 liters per person, that’s 8 glasses of 250 ml, the upper end of the UK health service’s recommended 6 to 8 glasses of fluid a day. At 6 glasses (1.5 L), the Amazon would take 60 seconds.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Callède et al. · The Amazon’s freshwater discharge into the Atlantic Ocean (2010)",
+          "fact": "The Amazon discharged an average of 206,000 m³/s into the ocean from 1972 to 2003, with 6% uncertainty."
+        },
+        {
+          "title": "Our World in Data · Population with UN projections",
+          "fact": "The UN projects a world population of 8,300,678,396 in 2026."
+        },
+        {
+          "title": "NHS · Water, drinks and your health",
+          "fact": "The NHS recommends drinking 6 to 8 cups or glasses of fluid a day."
+        }
+      ],
+      "reasoning": {
+        "heading": "The world’s thirst in cubic meters",
+        "steps": [
+          "About 8 billion of us drink a couple of liters a day. The Amazon pours out an ocean of water every second.",
+          "8 billion × 2 L = 16 million m³. Divide by 200,000 m³/s for about 80 seconds.",
+          "With 8.3 billion people and 206,000 m³/s, you get 81 seconds. The Amazon quenches the whole planet’s thirst in under a minute and a half."
+        ]
+      },
+      "calc": {
+        "intro": "Find how much water humanity drinks in a day. Then measure it in seconds of Amazon flow.",
+        "rows": [
+          {
+            "label": "World population in 2026",
+            "value": "8,300,000,000 people"
+          },
+          {
+            "label": "Daily water per person",
+            "value": "× 2 liters"
+          },
+          {
+            "label": "Liters to m³",
+            "value": "÷ 1,000"
+          },
+          {
+            "label": "One day’s water",
+            "value": "= 16,600,000 m³"
+          },
+          {
+            "label": "Average Amazon flow",
+            "value": "÷ 206,000 m³/s"
+          }
+        ],
+        "result": "80.6 seconds"
+      }
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "id": "2026-10-20",
+  "theme": "A denarius, the Great Wall, and the Pan-American Highway",
+  "questions": {
+    "archivo-2026-10-20-1": {
+      "revision": 1,
+      "tag": "Legionary pay",
+      "title": "How many kilos of silver did a Roman legionary earn in 25 years of service?",
+      "detail": "Pay him 225 denarii a year in silver coins weighing 3.9 g each. No deductions for food, equipment, or bets back at camp.",
+      "unit": "kg",
+      "math": "From Julius Caesar’s time, a legionary earned 225 denarii a year. Under Augustus, a denarius weighed 3.9 g (Wikipedia, “Denarius”). 225 × 25 × 3.9 g = 21,937.5 g ≈ 21.9 kg.",
+      "assumptions": "Assume a 3.9 g pure silver denarius and constant pay. The coins were actually about 95% silver, and soldiers paid for food and equipment out of their wages.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Denarius",
+          "fact": "Under Augustus, a denarius weighed 3.9 g (1/84 of a Roman pound). Legionaries had earned 225 denarii annually since Julius Caesar’s time."
+        }
+      ],
+      "reasoning": {
+        "heading": "Coins per year times grams per coin",
+        "steps": [
+          "A denarius is a little coin weighing a few grams. Twenty-five years of pay should fit in a sack without needing a cart.",
+          "225 coins a year for 25 years gives about 5,600 coins. At about 4 g each, that’s roughly 22 kg.",
+          "At exactly 3.9 g, you get 21.9 kg of silver, about as heavy as a packed checked bag."
+        ]
+      }
+    },
+    "archivo-2026-10-20-2": {
+      "revision": 1,
+      "tag": "Guard duty",
+      "title": "Walking 20 km a day, how many years would it take to cover every section of the Great Wall of China?",
+      "detail": "Walk 20 km every day of the year, covering every listed section, trench, and fortification. The sections don’t connect. Skip the bus rides between them.",
+      "unit": "years",
+      "math": "China’s National Cultural Heritage Administration measured 21,196.18 km in its 2012 survey (Wikipedia). 21,196.18 ÷ 20 = 1,060 days. ÷ 365.25 ≈ 2.9 years.",
+      "assumptions": "Include all sections from every dynasty, trenches and natural barriers included. The popular Ming wall measures about 8,850 km.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Great Wall of China",
+          "fact": "The 2012 survey found a total length of 21,196.18 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "Wall length divided by daily distance",
+        "steps": [
+          "The Great Wall is famously endless. Are we talking months? Decades?",
+          "At about 20,000 km and 20 km per day, it takes 1,000 days, about three years.",
+          "The 21,196 km measured in 2012 would take 2.9 years without a day off. The Ming wall alone would take just over a year."
+        ]
+      }
+    },
+    "archivo-2026-10-20-3": {
+      "revision": 2,
+      "tag": "The endless highway",
+      "title": "Driving 8 hours a day at 90 km/h, how many days would it take to cover the entire Pan-American Highway?",
+      "detail": "Take the direct route from Alaska to Ushuaia, from cold to cold through the tropics. Drive 8 hours daily at an average of 90 km/h, no days off. Skip the time on the boat around the Darién Gap, the roadless jungle between Panama and Colombia.",
+      "unit": "days",
+      "math": "The Pan-American Highway runs about 22,400 km from Prudhoe Bay to Ushuaia. 8 h × 90 km/h = 720 km a day. 22,400 ÷ 720 ≈ 31.1 days.",
+      "assumptions": "Use the cycling record route of about 22,400 km from Prudhoe Bay, Alaska, to Ushuaia, Argentina. There’s no single official route. The full network with branches totals about 30,000 km. Exclude the Darién crossing, borders, breakdowns, and breaks.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Cycling Weekly · Lael Wilcox targets a 14,000-mile Pan-American Highway record",
+          "fact": "The record route from Prudhoe Bay to Ushuaia covers about 22,400 km. The highway network totals about 30,000 km."
+        },
+        {
+          "title": "World UltraCycling Association · Ashleigh Myles, Pan American Hwy",
+          "fact": "The record ride from Prudhoe Bay to Ushuaia completed in December 2025 covered 22,412 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "Kilometers divided by kilometers per day",
+        "steps": [
+          "Crossing the Americas from north to south takes tens of thousands of kilometers. Try 20,000. A long day at the wheel covers around 700 km.",
+          "20,000 km divided by 700 km per day gives just under 30 days, almost a month behind the wheel.",
+          "At 22,400 km and 720 km a day, it takes 31.1 days. Add border crossings, roadwork, and the boat around the Darién Gap and it could easily take two months."
+        ]
+      },
+      "calc": {
+        "intro": "Divide the full route by the distance covered each day.",
+        "rows": [
+          {
+            "label": "Prudhoe Bay to Ushuaia",
+            "value": "22,400 km"
+          },
+          {
+            "label": "Driving hours per day",
+            "value": "÷ 8 h"
+          },
+          {
+            "label": "Average speed",
+            "value": "÷ 90 km/h"
+          }
+        ],
+        "result": "31.1 days"
+      }
+    }
+  }
+}

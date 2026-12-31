@@ -1,0 +1,122 @@
+{
+  "id": "2026-10-06",
+  "theme": "Oxford, Old Faithful, and stairs",
+  "questions": {
+    "archivo-2026-10-06-1": {
+      "revision": 1,
+      "tag": "Centuries of classes",
+      "title": "How many four-year graduating classes could Oxford have put through since its first recorded lessons?",
+      "detail": "Run each four-year class back to back, with no overlap or gaps, from the earliest documented lessons through 2026. No pandemics, no wars, and nobody repeats a year.",
+      "unit": "graduating classes",
+      "math": "Teaching was underway at Oxford by 1096. By 2026, that’s 2026 − 1096 = 930 years. 930 ÷ 4 = 232.5 classes.",
+      "assumptions": "Teaching existed “in some form” at Oxford in 1096. The university’s actual founding date is unknown, so this is a ballpark figure.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · University of Oxford",
+          "fact": "Teaching existed in some form at Oxford by 1096, though it’s unclear when the university began."
+        }
+      ],
+      "reasoning": {
+        "heading": "Count the centuries and divide by four",
+        "steps": [
+          "Oxford is the oldest university in the English-speaking world. Teaching began there over 900 years ago, well into the Middle Ages.",
+          "900 years ÷ 4 = 225 classes.",
+          "From 1096 to 2026 is 930 years, or 232.5 classes. Half the last class is still taking exams."
+        ]
+      }
+    },
+    "archivo-2026-10-06-2": {
+      "revision": 1,
+      "tag": "Right on time",
+      "title": "How many times a year does Yellowstone’s Old Faithful geyser erupt?",
+      "detail": "Use a 365.25-day year and one eruption per average interval. No vacations or lazy days. Ignore the tourists applauding each burst.",
+      "unit": "eruptions",
+      "math": "A year has 365.25 × 24 × 60 = 525,960 minutes. Eruptions average about 93 minutes apart. 525,960 ÷ 93 ≈ 5,655 eruptions.",
+      "assumptions": "A study published in 2026 observed 45 eruptions spaced 58 to 140 minutes apart, averaging 93 minutes. We apply that mean to the full year. The park reports a median of 102 minutes in January 2025. Counting eruptions requires the mean.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "IFLScience · The Water Output Of Yellowstone's Old Faithful Geyser Has Finally Been Properly Measured",
+          "fact": "For the 45 observed eruptions, intervals ranged from 58 to 140 minutes, with a mean of 93 and a median of 99."
+        },
+        {
+          "title": "National Park Service · Old Faithful",
+          "fact": "In January 2025, the median interval between eruptions was 102 minutes, give or take 10."
+        }
+      ],
+      "reasoning": {
+        "heading": "A year has half a million minutes",
+        "steps": [
+          "Old Faithful lives up to its name, erupting about every hour and a half.",
+          "That’s roughly 16 eruptions a day. 16 × 365 ≈ 5,800 a year.",
+          "At 525,960 minutes per year and 93 minutes on average, you get 5,655 eruptions. That’s 15 to 16 a day, more punctual than many trains."
+        ]
+      },
+      "calc": {
+        "intro": "Divide the minutes in a year by the minutes between eruptions.",
+        "rows": [
+          {
+            "label": "Minutes per year",
+            "value": "525,960"
+          },
+          {
+            "label": "Average interval",
+            "value": "÷ 93 minutes"
+          }
+        ],
+        "result": "Eruptions per year"
+      }
+    },
+    "archivo-2026-10-06-3": {
+      "revision": 1,
+      "tag": "Everest at home",
+      "title": "If you live four floors up with no elevator, how many times do you climb the height of Everest in a year?",
+      "detail": "Walk up twice a day, every day, climbing four floors of 3 m each. Going down is all downhill, so it doesn’t count. Sherpa not included.",
+      "unit": "Everests",
+      "math": "4 floors × 3 m = 12 m per climb. 12 m × 2 climbs × 365 days = 8,760 m a year. Everest stands 8,848.86 m tall. 8,760 ÷ 8,848.86 ≈ 0.99 Everests.",
+      "assumptions": "A 3 m floor takes about 17 steps with a rise of 17.5 cm, the maximum under Spain’s building code when there’s no elevator. Climb more often or live higher up and you’ll summit before New Year’s Eve.",
+      "confidence": "Estimate with assumptions",
+      "sources": [
+        {
+          "title": "Código Técnico de la Edificación · DB SUA",
+          "fact": "On straight flights, risers measure 13 to 18.5 cm, with a maximum of 17.5 cm where there’s no elevator."
+        },
+        {
+          "title": "Wikipedia · Mount Everest",
+          "fact": "The joint 2020 survey by Nepal and China put the official elevation at 8,848.86 m."
+        }
+      ],
+      "reasoning": {
+        "heading": "From the landing to the summit",
+        "steps": [
+          "Four floors is about 12 m. It sounds small, but you climb it hundreds of times a year.",
+          "12 m × 2 × 365 ≈ 9,000 m. Everest is almost 9,000 m tall, so about one Everest.",
+          "At 8,760 m and 8,848.86 m, you get 0.99 Everests. You’re 89 m short. Make eight more trips out for bread and you’ll summit on your way home."
+        ]
+      },
+      "calc": {
+        "intro": "Add up the meters you climb in a year and compare them with Everest’s height.",
+        "rows": [
+          {
+            "label": "Height of four 3 m floors",
+            "value": "12 m"
+          },
+          {
+            "label": "Climbs per day",
+            "value": "× 2"
+          },
+          {
+            "label": "Days per year",
+            "value": "× 365"
+          },
+          {
+            "label": "Elevation of Everest",
+            "value": "÷ 8,848.86 m"
+          }
+        ],
+        "result": "Everests per year"
+      }
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "id": "2026-10-16",
+  "theme": "Siestas, the horizon, and a toothbrush",
+  "questions": {
+    "archivo-2026-10-16-1": {
+      "revision": 2,
+      "tag": "A nation of nappers",
+      "title": "If one in five people in Spain took a 20-minute nap, how many years of sleep would Spain get in one day?",
+      "detail": "A quick siesta, the kind that leaves no pillow marks. Add up everyone’s minutes and convert them to 365.25-day years.",
+      "unit": "years",
+      "math": "Spain had 49,935,642 residents on October 1, 2026. Take 20% for 9,987,128 people. × 20 min = 199,742,568 minutes. ÷ 60 ÷ 24 ÷ 365.25 ≈ 380 years.",
+      "assumptions": "The 20% and 20 minutes are assumptions for this question. Actual sleep habits may differ. The population figure is provisional.",
+      "confidence": "Official figure + model",
+      "sources": [
+        {
+          "title": "INE · Continuous Population Statistics, October 1, 2026",
+          "fact": "Spain had 49,935,642 residents on October 1, 2026 (provisional figure)."
+        }
+      ],
+      "reasoning": {
+        "heading": "Turn minutes of napping into years",
+        "steps": [
+          "Spain has about 50 million people. One in five gives 10 million nappers.",
+          "10 million × 20 minutes = 200 million minutes. A year has about 525,000 minutes. Divide 200 million by half a million and you get roughly 400 years.",
+          "The October 2026 population gives 380 years of sleep in a day. Almost four centuries of snoozing. Half-hour naps would give 570 years."
+        ]
+      },
+      "calc": {
+        "intro": "Add up all the nap minutes and convert to years.",
+        "rows": [
+          {
+            "label": "Spain’s population",
+            "value": "49,935,642"
+          },
+          {
+            "label": "One in five",
+            "value": "× 0.2"
+          },
+          {
+            "label": "Minutes per nap",
+            "value": "× 20"
+          },
+          {
+            "label": "Minutes to days",
+            "value": "÷ 1,440"
+          },
+          {
+            "label": "Days per year",
+            "value": "÷ 365.25"
+          }
+        ],
+        "result": "Years of sleep"
+      }
+    },
+    "archivo-2026-10-16-2": {
+      "revision": 1,
+      "tag": "Window seat to infinity",
+      "title": "How many kilometers away is the horizon from a plane window at 11,000 meters?",
+      "detail": "You’ve got a window seat. The drink cart just went by and you’re gazing into the distance. Assume a cruising altitude of 11,000 m, a perfectly spherical Earth, and no clouds or haze. Find the geometric horizon, ignoring atmospheric refraction.",
+      "unit": "km",
+      "math": "Distance to the horizon is d ≈ √(2Rh). With R = 6,371 km and h = 11 km, √(2 × 6,371 × 11) = √140,162 ≈ 374 km.",
+      "assumptions": "Assume a smooth, spherical Earth with a mean radius of 6,371 km. Ignore atmospheric refraction, which extends the horizon by about 8%. Haze often keeps you from seeing that far.",
+      "confidence": "Scientific figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Cruise (aeronautics)",
+          "fact": "Commercial planes typically cruise at 31,000 to 38,000 feet (9,400 to 11,600 m)."
+        },
+        {
+          "title": "NASA · Earth Fact Sheet",
+          "fact": "Earth’s volumetric mean radius is 6,371 km."
+        },
+        {
+          "title": "Wikipedia · Horizon",
+          "fact": "The geometric horizon is √(2Rh + h²) away. For heights small relative to the radius, this simplifies to √(2Rh)."
+        }
+      ],
+      "reasoning": {
+        "heading": "Height and radius under a square root",
+        "steps": [
+          "On a beach with your eyes under 2 m high, the horizon is about 5 km away. From a plane 11 km up, it must be much farther.",
+          "Horizon distance grows with the square root of height. 11,000 m is about 6,000 times as high as 1.8 m. The square root of 6,000 is about 77. 5 km × 77 ≈ 385 km. Think hundreds of kilometers.",
+          "√(2 × 6,371 × 11) gives 374 km, farther than Madrid to Valencia as the crow flies. With refraction it would be about 400 km."
+        ]
+      }
+    },
+    "archivo-2026-10-16-3": {
+      "revision": 1,
+      "tag": "Foam adds up",
+      "title": "If you brush twice a day for two minutes each time, how many full days of your life do you spend brushing your teeth?",
+      "detail": "Four foamy minutes a day from age 3 to 80, without missing a single night. Add up the minutes and convert to 24-hour days.",
+      "unit": "days",
+      "math": "From age 3 to 80 is 77 years. 77 × 365.25 = 28,124.25 days. × 4 min = 112,497 minutes. ÷ 1,440 ≈ 78.1 days.",
+      "assumptions": "Brush twice a day for exactly two minutes as dentists recommend, from age 3 to 80. In practice, many people brush for less time.",
+      "confidence": "Recommendation + model",
+      "sources": [
+        {
+          "title": "NHS · How to keep your teeth clean",
+          "fact": "Brush twice a day for about 2 minutes each time."
+        }
+      ],
+      "reasoning": {
+        "heading": "Daily minutes times days of brushing",
+        "steps": [
+          "Four minutes a day sounds short. But how many days do you spend brushing over almost 80 years?",
+          "77 years is about 28,000 days. At 4 minutes each, that’s about 112,000 minutes. A day has 1,440 minutes, so you get about 78 days.",
+          "The exact calculation gives 78.1 days, over two and a half months nonstop. Brush three times daily and add another month."
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "id": "2026-09-19",
+  "theme": "A camel, Don Quixote, and trash",
+  "questions": {
+    "archivo-2026-09-19-1": {
+      "revision": 1,
+      "tag": "Open bar",
+      "title": "How many soda cans could you fill with the water a thirsty camel can drink in one sitting?",
+      "detail": "A parched camel reaches the trough and drinks its fill in one go. Count standard 33 cl cans. Still water, no ice. It’s not picky.",
+      "unit": "cans",
+      "math": "A camel can drink up to 145 liters of water in one sitting. At 0.33 liters per can, that’s 145 ÷ 0.33 = 439.4 cans.",
+      "assumptions": "We use the maximum cited by the San Diego Zoo. A camel that isn’t dehydrated drinks far less. Fill each 33 cl can to the brim.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "San Diego Zoo · Camel",
+          "fact": "A camel can drink up to 32 gallons (145 liters) of water in one sitting."
+        }
+      ],
+      "reasoning": {
+        "heading": "A bathtub for the camel, cans for us",
+        "steps": [
+          "A thirsty camel could down a small bathtub’s worth of water in one go. Let’s say 100 liters.",
+          "Each can holds 0.33 liters, so that’s three cans per liter. 100 liters would fill about 300 cans.",
+          "At 145 liters in one gulp, that’s 439.4 cans, more than 18 cases of 24."
+        ]
+      }
+    },
+    "archivo-2026-09-19-2": {
+      "revision": 1,
+      "tag": "A knight’s tale",
+      "title": "How many hours would it take to read all of Don Quixote at 250 words per minute?",
+      "detail": "Both parts, including the table of contents, prologues, and all the other front matter. Keep up a steady 250 words per minute, with no breaks for a snack or to look up “helm.”",
+      "unit": "hours",
+      "math": "We counted 383,640 words in the full Project Gutenberg edition. At 250 words per minute, 383,640 ÷ 250 = 1,534.6 minutes, or 25.58 hours.",
+      "assumptions": "The word count includes the front matter of one digital edition. Other editions vary slightly. Assume a constant reading speed.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Project Gutenberg · Don Quixote (ebook No. 2000)",
+          "fact": "Our count of both parts in full, excluding the project license, came to 383,640 words."
+        }
+      ],
+      "reasoning": {
+        "heading": "Words per page times pages",
+        "steps": [
+          "A complete edition of Don Quixote runs about 1,000 pages with roughly 350–400 words each. Call it 370,000 words.",
+          "At 250 words per minute, you read 15,000 per hour. 370,000 ÷ 15,000 ≈ 25 hours.",
+          "At 383,640 words, that’s 25.58 hours, a full day of nonstop reading. At 200 words per minute, it would take 32 hours."
+        ]
+      },
+      "calc": {
+        "intro": "Divide the word count by your reading speed.",
+        "rows": [
+          {
+            "label": "Words in the book",
+            "value": "383,640"
+          },
+          {
+            "label": "Words per minute",
+            "value": "÷ 250"
+          },
+          {
+            "label": "Minutes per hour",
+            "value": "÷ 60"
+          }
+        ],
+        "result": "Hours of reading"
+      }
+    },
+    "archivo-2026-09-19-3": {
+      "revision": 2,
+      "tag": "Heavy trash bags",
+      "title": "How many polar bears would weigh as much as the trash a family of four takes out in a year?",
+      "detail": "Include recycling and use Spain’s average per person. Compare the whole year’s haul with a 450 kg male polar bear. Good luck fitting him in the bin, too.",
+      "unit": "polar bears",
+      "math": "Spain collected 474.9 kg of municipal waste per person in 2024. Four people generate 1,899.6 kg. At 450 kg per bear, that’s 4.22 polar bears.",
+      "assumptions": "The average includes waste that cities collect from shops and service businesses, so a household’s share is a little lower. Adult males weigh 300 to 800 kg. A 450 kg bear is midsize.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "INE · Waste collection and treatment statistics, 2024",
+          "fact": "In 2024, municipalities collected 474.9 kilograms of waste per person."
+        },
+        {
+          "title": "Wikipedia · Polar bear",
+          "fact": "Adult males weigh 300 to 800 kg and females weigh 150 to 300 kg."
+        }
+      ],
+      "reasoning": {
+        "heading": "Kilos per person, bears per family",
+        "steps": [
+          "One person tosses out close to a kilo of trash a day. That’s about 400 kg a year, almost a polar bear apiece.",
+          "Four people generate about 1,600 kg, so the family would be in the 3 or 4 bear range.",
+          "Using the 2024 figure of 474.9 kg per person gives 1,900 kg. Imagine hauling 4.22 bears weighing 450 kg each out to the curb."
+        ]
+      },
+      "calc": {
+        "intro": "Add up a year’s trash for four people and divide by the weight of one bear.",
+        "rows": [
+          {
+            "label": "Waste per person in 2024",
+            "value": "474.9 kg"
+          },
+          {
+            "label": "People in the family",
+            "value": "× 4"
+          },
+          {
+            "label": "Weight of a male polar bear",
+            "value": "÷ 450 kg"
+          }
+        ],
+        "result": "Polar bears"
+      }
+    }
+  }
+}

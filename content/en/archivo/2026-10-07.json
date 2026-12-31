@@ -1,0 +1,133 @@
+{
+  "id": "2026-10-07",
+  "theme": "A crater, Livermore, and DNA",
+  "questions": {
+    "archivo-2026-10-07-1": {
+      "revision": 1,
+      "tag": "Soccer in a crater",
+      "title": "How many soccer fields could fit across the opening of Arizona’s Meteor Crater?",
+      "detail": "An iron meteorite dug this hole without a building permit. Use the circle inside the rim and regulation 105 × 68 m fields that fit together like perfect puzzle pieces.",
+      "unit": "fields",
+      "math": "The crater measures 1.186 km across, so its opening is a circle with a 593 m radius. π × 593² ≈ 1,104,724 m². A 105 × 68 m field covers 7,140 m². 1,104,724 ÷ 7,140 ≈ 154.7 fields.",
+      "assumptions": "Treat the opening as a perfect flat circle. Exclude the sloping walls and the much smaller floor. Assume the fields fit without gaps, impossible in a real circle.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Meteor Crater",
+          "fact": "The crater measures 1.186 km (0.737 miles) across and about 170 m deep."
+        }
+      ],
+      "reasoning": {
+        "heading": "Turn the hole into a circle",
+        "steps": [
+          "A famous impact crater sounds huge, but it’s smaller than a city. Guess just over a kilometer across. Picture a 1 km × 1 km square covering 1,000,000 m².",
+          "A soccer field measures about 100 × 70 m, close to 7,000 m². A million divided by 7,000 gives about 140 fields. Think hundreds.",
+          "At the actual diameter of 1.186 km, the circle covers about 1.1 million m², enough for about 155 fields of 105 × 68 m. The circle loses the square’s corners, but the extra width makes up for it."
+        ]
+      },
+      "image": {
+        "alt": "Aerial view of Meteor Crater, a huge circular bowl in the Arizona desert with a road and tiny buildings along the rim"
+      }
+    },
+    "archivo-2026-10-07-2": {
+      "revision": 1,
+      "tag": "The immortal bulb",
+      "title": "How many hours has Livermore’s Centennial Light been burning?",
+      "detail": "It’s lit a California fire station in Livermore since 1901, outlasting one mayor after another. Count exactly 125 years from 1901 to 2026, with 365.25 days per year and no deductions for outages.",
+      "unit": "hours",
+      "math": "From 1901 to 2026 is 125 years. 125 × 365.25 days × 24 h = 1,095,750 hours.",
+      "assumptions": "The exact installation date in 1901 is unknown, so count full years. Ignore the few documented outages (a week during renovations in 1937, 22 minutes during a move in 1976, and about 9.5 hours in 2013). They change the total by at most 0.02%.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Centennial Light · Facts",
+          "fact": "Installed in the L Street hose house in 1901, the bulb was off for a week in 1937 and at least 9.5 hours in May 2013 after a backup power failure."
+        },
+        {
+          "title": "Wikipedia · Centennial Light",
+          "fact": "First lit in 1901, the bulb spent just 22 minutes without power during the 1976 move."
+        }
+      ],
+      "reasoning": {
+        "heading": "Start with the hours in one year",
+        "steps": [
+          "It’s been shining for over a century. Call it 125 years. All you need now is the hours in a year.",
+          "A year has about 365 × 24 ≈ 8,760 hours. Multiply by 125 years and you’re just over a million hours. That’s our ballpark.",
+          "Use 365.25 days to account for leap years and you get 1,095,750 hours. The 1937 and 2013 outages subtract about 180 hours, under 0.02%. For practical purposes, that’s 1.1 million hours."
+        ]
+      },
+      "calc": {
+        "intro": "Convert years to days and days to hours.",
+        "rows": [
+          {
+            "label": "Years from 1901 to 2026",
+            "value": "125"
+          },
+          {
+            "label": "Days per year",
+            "value": "× 365.25"
+          },
+          {
+            "label": "Hours per day",
+            "value": "× 24"
+          }
+        ],
+        "result": "Hours lit"
+      }
+    },
+    "archivo-2026-10-07-3": {
+      "revision": 1,
+      "tag": "DNA to Pluto",
+      "title": "If you stretched out all the DNA in your body, how many times could it reach Pluto?",
+      "detail": "Line up the DNA from every cell with a nucleus in an adult man. Compare it with the average distance from the Sun to Pluto. No knots or tangles.",
+      "unit": "times",
+      "math": "An adult man has about 7 trillion cells with nuclei (7 × 10¹²). Each nucleus holds 2.05 m of DNA. 7 × 10¹² × 2.05 m = 1.435 × 10¹³ m, or 14.350 billion km. Pluto averages 5.9 billion km from the Sun. 14,350 ÷ 5,900 ≈ 2.43 times.",
+      "assumptions": "The cell count comes from a 2023 estimate for a reference man. Red blood cells and platelets lack nuclei, so we exclude them. A 2016 study estimated only about 3 trillion, enough to reach Pluto about 1 time. Use the average Sun–Pluto distance.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Hatton et al., PNAS 2023 · The human cell count and size distribution",
+          "fact": "The reference man has about 7 trillion cells with nuclei (7 billones in Spanish)."
+        },
+        {
+          "title": "Piovesan et al., BMC Research Notes 2019 · Europe PMC",
+          "fact": "The male diploid nuclear genome measures 205.00 cm and the female genome 208.23 cm."
+        },
+        {
+          "title": "NASA · Pluto: Facts",
+          "fact": "Pluto averages 5.9 billion km from the Sun, about 39 astronomical units."
+        }
+      ],
+      "reasoning": {
+        "heading": "Multiply cells by meters of DNA",
+        "steps": [
+          "Each cell with a nucleus holds about 2 m of DNA. We have trillions of them, so the distance is astronomical.",
+          "7 trillion cells × 2 m gives 14 trillion meters, or 14 billion km. Pluto is about 6 billion km away. That’s a little over twice the distance.",
+          "At 2.05 m per nucleus, you get 14.350 billion km, or 2.4 trips to Pluto. And you haven’t left the couch."
+        ]
+      },
+      "calc": {
+        "intro": "Add up the DNA in all the cells and divide by the distance to Pluto.",
+        "rows": [
+          {
+            "label": "Cells with nuclei",
+            "value": "7,000,000,000,000"
+          },
+          {
+            "label": "DNA per nucleus",
+            "value": "× 2.05 m"
+          },
+          {
+            "label": "Meters to kilometers",
+            "value": "÷ 1,000"
+          },
+          {
+            "label": "Sun to Pluto",
+            "value": "÷ 5,900,000,000 km"
+          }
+        ],
+        "result": "Trips to Pluto"
+      }
+    }
+  }
+}

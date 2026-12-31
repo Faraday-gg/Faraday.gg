@@ -1,0 +1,125 @@
+{
+  "id": "2026-10-23",
+  "theme": "Champagne, Altamira, and the Game of the Goose",
+  "questions": {
+    "archivo-2026-10-23-1": {
+      "revision": 1,
+      "tag": "Tower of bubbles",
+      "title": "How many kilometers tall would a stack of all the Champagne bottles shipped in 2025 be?",
+      "detail": "Stand every Champagne bottle shipped in 2025 on top of the next without tipping any over. Use the height of a standard 75 cl Champagne bottle. Whoever pops the last cork gets to watch from below.",
+      "unit": "km",
+      "math": "About 266 million bottles of Champagne shipped in 2025. A 75 cl bottle stands 30 cm tall. 266,000,000 × 0.30 m = 79,800,000 m ≈ 79,800 km.",
+      "assumptions": "Use a 30 cm bottle for every size and imagine a perfectly straight stack.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Comité Champagne · 2025 shipment report",
+          "fact": "In 2025, producers shipped 266 million bottles of Champagne."
+        },
+        {
+          "title": "Saverglass · Eco Design 75 cl Champagne bottle",
+          "fact": "The 75 cl Champagne bottle stands 300 mm tall."
+        }
+      ],
+      "reasoning": {
+        "heading": "How to estimate it",
+        "steps": [
+          "Comité Champagne recorded shipments of 266 million bottles in 2025. That counts bottles sent to market that year.",
+          "A 30 cm bottle is 0.3 m tall. Each million bottles adds 300 km to the stack.",
+          "Multiply 266 by 300 and you get 79,800 km, almost two 40,000 km laps around Earth."
+        ]
+      },
+      "calc": {
+        "intro": "Use the 2025 shipment count and the height of a standard bottle.",
+        "rows": [
+          {
+            "label": "Bottles shipped in 2025",
+            "value": "266,000,000"
+          },
+          {
+            "label": "Height per bottle",
+            "value": "× 0.3 m"
+          },
+          {
+            "label": "Meters per kilometer",
+            "value": "÷ 1,000"
+          }
+        ],
+        "result": "Result"
+      }
+    },
+    "archivo-2026-10-23-2": {
+      "revision": 1,
+      "tag": "Cave ancestors",
+      "title": "How many generations separate us from the first painters in Altamira Cave?",
+      "detail": "Count one generation every 25 years, from parent to child, starting with the earliest dated painting in the Spanish cave and ending today.",
+      "unit": "generations",
+      "math": "The earliest Altamira paintings date to about 35,600 years before present (Wikipedia, 2012 study). 35,600 ÷ 25 = 1,424 generations.",
+      "assumptions": "Use 25-year generations. At 30 years, you’d get about 1,190. The dating gives a minimum age that new studies could revise.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Cave of Altamira",
+          "fact": "A 2012 study pushed the earliest Altamira paintings back to the Aurignacian, about 35,600 years before present."
+        }
+      ],
+      "reasoning": {
+        "heading": "Prehistoric years divided by years per generation",
+        "steps": [
+          "Altamira’s painters seem worlds away, but they were Homo sapiens like us. Hundreds of generations or thousands?",
+          "About 36,000 years divided by 25 gives roughly 1,400 generations. They’d fit in the stands of an indoor arena.",
+          "At 35,600 years, you get 1,424 generations. Pick one person per generation and they’d all fit in a midsize auditorium."
+        ]
+      },
+      "image": {
+        "alt": "Replica of a painted bison in the Altamira cave reconstruction"
+      }
+    },
+    "archivo-2026-10-23-3": {
+      "revision": 2,
+      "tag": "Goose to goose",
+      "title": "How many rolls of a die does it take on average to cover all 63 spaces in the Game of the Goose?",
+      "detail": "Use one die averaging 3.5 per roll. No geese to speed you up or wells, prisons, or skulls to slow you down. Start off the board and finish when you reach or pass space 63.",
+      "unit": "rolls",
+      "math": "The classic board has 63 spaces. A die moves you 3.5 spaces on average. The last roll usually overshoots 63 by an average of 5 ÷ 3 ≈ 1.67 spaces. (63 + 1.67) ÷ 3.5 ≈ 18.5 rolls.",
+      "assumptions": "Start off the board and ignore special spaces. Skip the rule requiring an exact landing on 63, which makes you bounce back and prolongs the game. The average overshoot accounts for all possible rolls.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Game of the Goose",
+          "fact": "The spiral board has 63 spaces. Space 63 is the “Garden of the Goose.”"
+        },
+        {
+          "title": "Universidad Complutense de Madrid · The Game of the Goose on a board with infinitely many spaces (PDF)",
+          "fact": "The expected roll of a six-sided die is 3.5."
+        }
+      ],
+      "reasoning": {
+        "heading": "Spaces divided by distance per roll",
+        "steps": [
+          "A game can take quite a while, often because of penalties. How many rolls would it take without them?",
+          "The die gives 1 to 6, averaging 3.5. Divide 63 spaces by 3.5 and you get about 18.",
+          "The actual average is a bit higher at 18.5 rolls because the last roll often overshoots the finish. Add the well, prison, and skull and you’d better clear your afternoon."
+        ]
+      },
+      "calc": {
+        "intro": "Divide the average distance to finish by the average roll.",
+        "rows": [
+          {
+            "label": "Spaces on the board",
+            "value": "63"
+          },
+          {
+            "label": "Average overshoot",
+            "value": "+ 1.667"
+          },
+          {
+            "label": "Average spaces per roll",
+            "value": "÷ 3.5"
+          }
+        ],
+        "result": "Average rolls"
+      }
+    }
+  }
+}

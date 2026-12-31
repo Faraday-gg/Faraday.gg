@@ -1,0 +1,120 @@
+{
+  "id": "2026-10-21",
+  "theme": "A pilot, Gutenberg, and Harry Potter",
+  "questions": {
+    "archivo-2026-10-21-1": {
+      "revision": 1,
+      "tag": "Cockpit miles",
+      "title": "How many round trips to the Moon could an airline pilot make with a career’s worth of flying?",
+      "detail": "Take a 35-year career at the profession’s average monthly flight time. Assume 800 km/h on average, including takeoffs and landings. Sadly, those miles don’t count toward frequent flier status.",
+      "unit": "trips",
+      "math": "Airline pilots average 75 flight hours a month. 75 × 12 × 35 = 31,500 career hours. 31,500 × 800 km/h = 25.2 million km. A lunar round trip is 2 × 384,400 = 768,800 km. 25,200,000 ÷ 768,800 ≈ 32.8 trips.",
+      "assumptions": "Use 75 hours every month for 35 years. Climbing, descending, and taxiing bring the average to 800 km/h, a bit below cruising speed (830–900 km/h). Use the average Earth–Moon distance.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "U.S. Bureau of Labor Statistics · Airline and Commercial Pilots",
+          "fact": "Airline pilots average 75 flight hours per month."
+        },
+        {
+          "title": "Wikipedia · Cruise (aeronautics)",
+          "fact": "Single-aisle jets cruise at about 830 km/h and wide-body jets at about 900 km/h."
+        },
+        {
+          "title": "NASA · Moon Fact Sheet",
+          "fact": "The semimajor axis of the Moon’s orbit is 384,400 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "Flight hours times speed, divided by a lunar round trip",
+        "steps": [
+          "A pilot flies about a thousand hours a year and works for about three decades. That’s roughly 30,000 hours.",
+          "At about 800 km/h, that’s 24 million kilometers. The Moon and back is about 770,000 km, so roughly 30 trips.",
+          "At 75 hours a month for 35 years, you get 31,500 hours and 32.8 trips. A shorter career or more time on the ground would give about 25."
+        ]
+      }
+    },
+    "archivo-2026-10-21-2": {
+      "revision": 2,
+      "tag": "Hot off the press",
+      "title": "How many pages a day did Gutenberg’s workshop print on average to finish his Bible?",
+      "detail": "Count every page of every copy in the print run. Assume three years of work with 300 workdays each. Zero typos, of course.",
+      "unit": "pages/day",
+      "math": "A complete copy has 1,286 pages and the print run was about 180 copies. 1,286 × 180 = 231,480 pages. Divide by 3 × 300 = 900 workdays for ≈ 257.2 pages per day.",
+      "assumptions": "The exact printing time is unknown. We assume three years (printing began after 1450 and the first copies appeared in 1454–1455). Historians estimate 160 to 185 copies.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Harry Ransom Center · Gutenberg's Blanks",
+          "fact": "Most references list 1,286 pages. Of those, 1,277 have text and nine are blank."
+        },
+        {
+          "title": "Wikipedia · Gutenberg Bible",
+          "fact": "A letter from 1455 mentions 158 or 180 copies. Scholars estimate 160 to 185."
+        }
+      ],
+      "reasoning": {
+        "heading": "Total pages divided by workdays",
+        "steps": [
+          "It’s a hefty Bible and they printed over a hundred copies. But back in the fifteenth century, everything was done by hand. A few dozen pages a day?",
+          "Around 1,300 pages times 180 copies gives over 230,000 pages. Spread over about 900 days, that’s roughly 250 a day.",
+          "The calculation gives 257.2 pages daily. If it took four years instead of three, that would drop to about 190. With several presses running at once, each press worked at a lower rate."
+        ]
+      },
+      "calc": {
+        "intro": "Spread every page in the print run across the workdays.",
+        "rows": [
+          {
+            "label": "Pages per copy",
+            "value": "1,286"
+          },
+          {
+            "label": "Copies printed",
+            "value": "× 180"
+          },
+          {
+            "label": "Total pages",
+            "value": "= 231,480"
+          },
+          {
+            "label": "Years of work",
+            "value": "÷ 3"
+          },
+          {
+            "label": "Workdays per year",
+            "value": "÷ 300"
+          }
+        ],
+        "result": "≈ 257 pages per day"
+      }
+    },
+    "archivo-2026-10-21-3": {
+      "revision": 1,
+      "tag": "Magical library",
+      "title": "How many laps around Earth would all the Harry Potter books ever sold make laid end to end?",
+      "detail": "Lay the books lengthwise on the ground, allowing 20 cm each. Thick or thin, every volume counts the same.",
+      "unit": "laps",
+      "math": "Over 600 million copies have sold (Scholastic). 600 million × 0.2 m = 120,000 km. Divide by the equator’s 40,075 km (Wikipedia) for ≈ 3 laps.",
+      "assumptions": "Assume every edition is 20 cm long. Pocket editions are shorter. The sales figure is a lower bound.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Scholastic · Harry Potter highlights and milestones",
+          "fact": "Over 600 million Harry Potter books have sold worldwide."
+        },
+        {
+          "title": "Wikipedia · Earth",
+          "fact": "Earth’s equatorial circumference is 40,075.017 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "Copies times length vs. the equator",
+        "steps": [
+          "Harry Potter is one of the bestselling series ever. Would the line stretch across Spain or around the planet?",
+          "Five 20 cm books make a meter. With 600 million books, that’s 120 million meters, or 120,000 km. Earth measures 40,000 km around.",
+          "You get 2.99 laps, almost exactly three. If actual sales already exceed 600 million, the third lap is more than complete."
+        ]
+      }
+    }
+  }
+}

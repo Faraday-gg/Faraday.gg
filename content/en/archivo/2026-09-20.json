@@ -1,0 +1,130 @@
+{
+  "id": "2026-09-20",
+  "theme": "A medal, a track, and the Wright brothers",
+  "questions": {
+    "archivo-2026-09-20-1": {
+      "revision": 1,
+      "tag": "All that glitters",
+      "title": "How much is the metal in an Olympic gold medal worth in euros?",
+      "detail": "The most coveted metal in sports is mostly silver. Assume a 500 g medal with the required 6 g of gold and the rest pure silver. Use prices from November 9, 2026.",
+      "unit": "euros",
+      "math": "On November 9, 2026, gold traded at $4,143.30/oz and silver at $53.64/oz. At $1.1193 per € and 31.1035 g per ounce, that’s €119.01/g for gold and €1.54/g for silver. 6 × 119.01 + 494 × 1.54 = 714.07 + 761.09 = €1,475.16.",
+      "assumptions": "We assume a 500 g medal (the Paris 2024 gold medal weighed 529 g) and 100% pure silver, though the Paris medal used 92.5% silver. Prices are from November 9, 2026, at 11:29 PM UTC. Closing prices differed by less than 0.4%. Metal prices change daily.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Kitco · Paris Olympics gold medals contain only six grams of gold",
+          "fact": "A gold medal contains just 6 grams of gold. The Paris 2024 medal weighed 529 g and was 92.5% silver."
+        },
+        {
+          "title": "MetalCharts · Metals Market Report, November 9, 2026",
+          "fact": "On November 9, 2026, gold closed at $4,140.69/oz and silver at $53.44/oz."
+        },
+        {
+          "title": "Banco Central Europeo · Dollar exchange rate, November 9, 2026",
+          "fact": "On November 9, 2026, €1 = $1.1193."
+        }
+      ],
+      "reasoning": {
+        "heading": "Separate the gold from the silver",
+        "steps": [
+          "A gold medal weighs about half a kilo, but the gold is just a coating weighing a few grams. Almost all the metal value comes from silver.",
+          "At about €120/g, 6 g of gold is worth about €700. Almost 500 g of silver at €1.5/g adds another €750. That’s about €1,450 total.",
+          "At November 9, 2026 prices, it comes to €1,475.16. With 92.5% silver, the value drops by about €57. Sentimental value and auction prices are another story."
+        ]
+      },
+      "calc": {
+        "intro": "Price each metal separately and add them up.",
+        "rows": [
+          {
+            "label": "Gold, 6 g at €119.01/g",
+            "value": "€714.07"
+          },
+          {
+            "label": "Silver, 494 g at €1.54/g",
+            "value": "+ €761.09"
+          }
+        ],
+        "result": "Metal value in euros"
+      }
+    },
+    "archivo-2026-09-20-2": {
+      "revision": 1,
+      "tag": "A lap of soccer balls",
+      "title": "How many soccer balls lined up side by side would it take to circle an Olympic running track?",
+      "detail": "Line up regulation size 5 balls so they touch along lane 1, the 400 m lane. Each ball measures 69 cm around. Nobody kicks one into the stands.",
+      "unit": "soccer balls",
+      "math": "A ball with a circumference of 69 cm has a diameter of 0.69 ÷ π = 0.2196 m. Lane 1 is 400 m long. 400 ÷ 0.2196 = 1,821.2 balls.",
+      "assumptions": "Use the midpoint of the regulation range (68–70 cm). Ignore the slight difference in spacing on curves.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "IFAB · Laws of the Game, Law 2 – The Ball",
+          "fact": "The ball must measure 68 to 70 cm around and weigh 410 to 450 g at the start of the match."
+        },
+        {
+          "title": "Wikipedia · Running track",
+          "fact": "Lane 1 of a competition track is 400 m long, measured 0.30 m from the inside edge."
+        }
+      ],
+      "reasoning": {
+        "heading": "Ball diameter and lap length",
+        "steps": [
+          "A soccer ball is a little wider than a handspan, about 20–25 cm.",
+          "That’s four or five balls per meter, so 400 m would take 1,600 to 2,000.",
+          "At 69 cm around, each ball is 21.96 cm across. It takes 1,821.2 balls to complete the lap."
+        ]
+      },
+      "calc": {
+        "intro": "How many balls fit in 400 m? Dividing by the diameter is the same as dividing by the circumference and multiplying by π.",
+        "rows": [
+          {
+            "label": "Length of lane 1",
+            "value": "400 m"
+          },
+          {
+            "label": "Ball circumference",
+            "value": "÷ 0.69 m"
+          },
+          {
+            "label": "Pi (π)",
+            "value": "× 3.14159"
+          }
+        ],
+        "result": "Soccer balls in a row"
+      }
+    },
+    "archivo-2026-09-20-3": {
+      "revision": 1,
+      "tag": "First flight on repeat",
+      "title": "How many times would the Wright brothers have to repeat their first flight to get from Madrid to New York?",
+      "detail": "Twelve seconds in the air in 1903 vs. a modern transatlantic trip. String together 36.6 m flights along the shortest route from Madrid Barajas Airport to JFK.",
+      "unit": "flights",
+      "math": "The first flight covered 120 feet, or 36.576 m. The airports’ coordinates give a great-circle distance of 5,762.3 km between Barajas and JFK. 5,762,316 ÷ 36.576 = 157,544 flights.",
+      "assumptions": "Use the airports’ coordinates on a sphere with a radius of 6,371 km. Actual flight paths are a bit longer.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Smithsonian National Air and Space Museum · 1903 Wright Flyer",
+          "fact": "With Orville at the controls, the first flight lasted 12 seconds and covered 36 m (120 feet)."
+        },
+        {
+          "title": "Wikipedia · Adolfo Suárez Madrid–Barajas Airport",
+          "fact": "Coordinates are 40.4722° N, 3.5608° W."
+        },
+        {
+          "title": "Wikipedia · John F. Kennedy International Airport",
+          "fact": "Coordinates are 40.63972° N, 73.77889° W."
+        }
+      ],
+      "reasoning": {
+        "heading": "From kilometers to meters",
+        "steps": [
+          "The first flight covered barely 36 meters, less than the length of a modern airliner.",
+          "Madrid to New York is about 5,800 km, or 5,800,000 m. Divide by 36 and you get about 160,000 flights.",
+          "With 5,762.3 km and 36.576 m, you get 157,544 flights. At 12 seconds each, that’s about 22 days of nonstop flying."
+        ]
+      }
+    }
+  }
+}

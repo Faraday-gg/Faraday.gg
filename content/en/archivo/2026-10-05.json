@@ -1,0 +1,120 @@
+{
+  "id": "2026-10-05",
+  "theme": "The Nile, El Gordo, and Picasso",
+  "questions": {
+    "archivo-2026-10-05-1": {
+      "revision": 1,
+      "tag": "Message in a bottle",
+      "title": "How many days would a bottle floating at 2 km/h take to travel the entire Nile?",
+      "detail": "The bottle floats from the Nile’s headwaters to the Mediterranean, dodging dams, waterfalls, and curious crocodiles. Assume a steady current of 2 km/h day and night.",
+      "unit": "days",
+      "math": "The Nile is 6,853 km long. At 2 km/h, that’s 6,853 ÷ 2 = 3,426.5 hours. Divide by 24 hours for about 142.8 days.",
+      "assumptions": "The Nile’s length is disputed. Depending on which headwater you choose, estimates range from about 6,650 to over 7,000 km. At 6,650 km, it would take 138.5 days.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia en español · Nile",
+          "fact": "At 6,853 km, it’s considered the world’s longest river, though that ranking is disputed."
+        },
+        {
+          "title": "National Geographic Education · Nile River",
+          "fact": "The Nile flows over 6,800 km before emptying into the Mediterranean Sea."
+        }
+      ],
+      "reasoning": {
+        "heading": "Convert kilometers to hours and hours to days",
+        "steps": [
+          "The Nile is the world’s longest river at nearly 7,000 km. At a slow walking pace, the trip takes months.",
+          "7,000 km ÷ 2 km/h = 3,500 hours. Divide by 24 and you get about 145 days.",
+          "At 6,853 km, it takes 142.8 days. Toss the bottle in during summer and it could reach the Mediterranean by Christmas."
+        ]
+      }
+    },
+    "archivo-2026-10-05-2": {
+      "revision": 1,
+      "tag": "Paycheck vs. luck",
+      "title": "How many years of Spain’s minimum wage would match the prize for a one-tenth share of El Gordo?",
+      "detail": "Save every euro. Ignore taxes and future raises. Compare the 2026 minimum wage with the gross prize for a one-tenth share in Spain’s Christmas lottery.",
+      "unit": "years",
+      "math": "El Gordo pays €400,000 per one-tenth share. The 2026 minimum wage is €1,221/month in 14 payments, or €17,094 a year. 400,000 ÷ 17,094 ≈ 23.4 years.",
+      "assumptions": "Compare gross amounts. The prize is taxable above a threshold and wages have payroll deductions. The minimum wage changes yearly.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "BOE · Royal Decree 126/2026 setting the minimum wage for 2026",
+          "fact": "The decree sets a minimum wage of €40.70/day or €1,221/month, with an annual minimum of €17,094."
+        },
+        {
+          "title": "Público · El Gordo in the 2025 Christmas lottery",
+          "fact": "The top prize pays €4,000,000 per series, or €400,000 per one-tenth share."
+        }
+      ],
+      "reasoning": {
+        "heading": "Prize divided by annual pay",
+        "steps": [
+          "A one-tenth share of El Gordo pays hundreds of thousands of euros. A year on minimum wage pays under twenty thousand.",
+          "400,000 ÷ 20,000 = 20 years. Think two decades.",
+          "At €17,094 a year in 2026, you’d work 23.4 years without spending a cent. Subtract taxes from the prize and the gap shrinks by a few years."
+        ]
+      }
+    },
+    "archivo-2026-10-05-3": {
+      "revision": 1,
+      "tag": "A busy studio",
+      "title": "How many works did Picasso create per day on average over his career?",
+      "detail": "Paintings, prints, illustrations, and ceramics all count equally. Spread the Guinness estimate over his 75-year career, Sundays and vacations included.",
+      "unit": "works/day",
+      "math": "Guinness estimates about 13,500 paintings and designs, 100,000 prints, 34,000 illustrations, and 300 sculptures and ceramics. That’s 147,800 works in 75 years. 147,800 ÷ (75 × 365.25) ≈ 5.4 works a day.",
+      "assumptions": "Guinness doesn’t explain its estimate and nobody knows the exact count. His homes alone held over 45,000 works when he died. A print can have many copies and an illustration can be a quick sketch, so “work” covers a lot of ground.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Guinness World Records · Most prolific painter",
+          "fact": "In a 75-year career, Picasso produced about 13,500 paintings and designs, 100,000 prints, 34,000 book illustrations, and 300 sculptures and ceramics."
+        },
+        {
+          "title": "MoMA · Press release on Picasso’s estate",
+          "fact": "Eleven experts cataloged over 45,000 works in Picasso’s homes, including around 27,000 prints."
+        }
+      ],
+      "reasoning": {
+        "heading": "Add up the catalog and divide by days",
+        "steps": [
+          "Picasso was incredibly prolific. Include prints and he made over a hundred thousand pieces in about seven and a half decades.",
+          "150,000 ÷ (75 × 365) ≈ 5.5. Several works a day, every day.",
+          "The Guinness estimate of 147,800 works gives 5.4 a day. Counting only paintings and designs would bring that below half a work a day."
+        ]
+      },
+      "calc": {
+        "intro": "Spread the Guinness estimate over every day of his career.",
+        "rows": [
+          {
+            "label": "Paintings and designs",
+            "value": "13,500"
+          },
+          {
+            "label": "Prints",
+            "value": "+ 100,000"
+          },
+          {
+            "label": "Book illustrations",
+            "value": "+ 34,000"
+          },
+          {
+            "label": "Sculptures and ceramics",
+            "value": "+ 300"
+          },
+          {
+            "label": "Career length in years",
+            "value": "÷ 75"
+          },
+          {
+            "label": "Days per year",
+            "value": "÷ 365.25"
+          }
+        ],
+        "result": "Works per day"
+      }
+    }
+  }
+}

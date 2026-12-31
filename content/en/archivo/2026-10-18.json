@@ -1,0 +1,108 @@
+{
+  "id": "2026-10-18",
+  "theme": "The Sahara, fiber optics, and heartbeats",
+  "questions": {
+    "archivo-2026-10-18-1": {
+      "revision": 1,
+      "tag": "Plenty of sand",
+      "title": "How many copies of Spain would fit in the Sahara Desert?",
+      "detail": "Cut out all of Spain, islands included, and drop copies onto the desert until it’s full. Compare areas only. No need to puzzle the coastlines into the dunes.",
+      "unit": "Spains",
+      "math": "The Sahara covers about 9,400,000 km² and Spain covers 505,983 km² (INE, Spain in Figures 2026). 9,400,000 ÷ 505,983 ≈ 18.6 Spains.",
+      "assumptions": "The Sahara’s boundaries are fuzzy. Estimates range from 8.6 to 9.4 million km². We use 9.4 million. At 8.6 million, you’d get about 17 Spains. Spain’s area is from 2025.",
+      "confidence": "Documented figure + division",
+      "sources": [
+        {
+          "title": "Live Science · The Sahara: Earth's largest hot desert",
+          "fact": "The Sahara covers 9.4 million km², roughly the size of the United States."
+        },
+        {
+          "title": "Live Science · Biggest Deserts on Earth",
+          "fact": "This source puts the Sahara at 8.6 million km²."
+        },
+        {
+          "title": "INE · Spain in Figures 2026",
+          "fact": "Spain covered 505,983 km² in 2025."
+        }
+      ],
+      "reasoning": {
+        "heading": "Check the map. The Sahara is almost as big as the US",
+        "steps": [
+          "On a map, the Sahara covers most of North Africa from the Atlantic to the Red Sea. Spain looks like a floor tile beside it. A first guess is often “about five or six.”",
+          "Spain covers half a million km². If the Sahara covers about 9 million, division gives about 18. We’re past ten already.",
+          "With 9,400,000 km² and 505,983 km² from INE, Spain’s statistics office, you get 18.6 Spains. The Sahel marks a gradual transition at the southern edge, so other estimates shave off almost a million km²."
+        ]
+      },
+      "calc": {
+        "intro": "Divide the desert’s area by Spain’s area.",
+        "rows": [
+          {
+            "label": "Sahara area",
+            "value": "9,400,000 km²"
+          },
+          {
+            "label": "Spain’s area",
+            "value": "÷ 505,983 km²"
+          }
+        ],
+        "result": "18.6 Spains"
+      }
+    },
+    "archivo-2026-10-18-2": {
+      "revision": 1,
+      "tag": "Message to Tokyo",
+      "title": "How many milliseconds would light take to travel from Madrid to Tokyo through a direct fiber-optic line?",
+      "detail": "Imagine a perfect fiber following the shortest route along Earth’s curve. No routers, no underwater detours. The message just says “hello.”",
+      "unit": "ms",
+      "math": "The cities’ coordinates (Wikipedia) give a Madrid–Tokyo great-circle distance of about 10,762 km. Light travels through glass at about 200,000 km/s (Wikipedia, “Optical fiber”). 10,762 ÷ 200,000 = 0.0538 s ≈ 53.8 ms.",
+      "assumptions": "Use a great-circle route between city centers. Real cables take long detours and equipment adds delay, so an actual ping takes considerably longer.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Optical fiber",
+          "fact": "A fiber-optic signal travels at about 200,000 km/s. Silica glass has a refractive index of about 1.5."
+        },
+        {
+          "title": "Wikipedia · Madrid",
+          "fact": "Coordinates are 40.4169° N, 3.7033° W."
+        },
+        {
+          "title": "Wikipedia · Tokyo",
+          "fact": "Coordinates are 35.68972° N, 139.69222° E."
+        }
+      ],
+      "reasoning": {
+        "heading": "Glass puts the brakes on light",
+        "steps": [
+          "Tokyo is across Eurasia, between 10,000 and 11,000 km away. Light seems instantaneous, so your gut says “almost no time.”",
+          "Light travels 300,000 km per second in a vacuum and a third slower in glass, about 200,000. Divide 10,000 km by 200,000 km/s for 0.05 s, about 50 milliseconds.",
+          "The 10,762 km great-circle route gives 53.8 ms. That’s the physical minimum here. Real cables skirt continents and a round-trip ping usually takes well over 200 ms."
+        ]
+      }
+    },
+    "archivo-2026-10-18-3": {
+      "revision": 1,
+      "tag": "Your inner metronome",
+      "title": "How many times will your heart have beaten by your 80th birthday?",
+      "detail": "Your heart never takes a vacation. Assume a lifelong average of 70 beats per minute. Ignore jump scares, races, and first dates.",
+      "unit": "heartbeats",
+      "math": "A normal adult resting heart rate ranges from 60 to 100 beats per minute (Clínica Universidad de Navarra). At 70 bpm, 70 × 60 × 24 × 365.25 × 80 ≈ 2.945 billion heartbeats.",
+      "assumptions": "Assume a steady 70 bpm. Hearts beat faster in childhood and during exercise, so the actual count could be a bit higher.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Clínica Universidad de Navarra · Medical dictionary, heart rate",
+          "fact": "A healthy adult’s resting heart rate ranges from 60 to 100 beats per minute."
+        }
+      ],
+      "reasoning": {
+        "heading": "Minutes alive times beats per minute",
+        "steps": [
+          "Roughly one beat per second. It’ll be a big number, but millions or billions?",
+          "A year has about 525,000 minutes. At 70 beats a minute, that’s about 37 million a year. Over 80 years, about 3 billion.",
+          "With 365.25 days per year, you get 2.945 billion heartbeats. Average 80 bpm instead of 70 and you’d add another 420 million."
+        ]
+      }
+    }
+  }
+}

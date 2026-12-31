@@ -1,0 +1,88 @@
+{
+  "id": "2026-09-30",
+  "theme": "Lake Titicaca, Mozart, and ENIAC",
+  "questions": {
+    "archivo-2026-09-30-1": {
+      "revision": 1,
+      "tag": "A high-altitude circle",
+      "title": "How many people holding hands would it take to circle Lake Titicaca?",
+      "detail": "Follow the entire shoreline between Peru and Bolivia, 3,800 meters above sea level. Allow 1.5 m per person with arms outstretched. Altitude sickness is extra.",
+      "unit": "people",
+      "math": "The shoreline runs 1,125 km, or 1,125,000 m. At 1.5 m per person, that’s 750,000 people.",
+      "assumptions": "Shoreline length depends on how much detail you measure. Use this figure as a guide and 1.5 m as an adult arm span.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Lake Titicaca",
+          "fact": "The shoreline measures 1,125 km (the article notes that the measurement isn’t well defined)."
+        }
+      ],
+      "reasoning": {
+        "heading": "Shoreline divided by arm span",
+        "steps": [
+          "Titicaca is almost a sea. Count all its bays and the shoreline runs over a thousand kilometers.",
+          "With arms outstretched, each person spans a meter and a half. About 670,000 people fit in 1,000 km.",
+          "At 1,125 km, it takes 750,000 people. That’s three quarters of a million pairs of hands joined together."
+        ]
+      },
+      "image": {
+        "alt": "Lake Titicaca from the Bolivian shore, with the snowcapped Andes in the distance"
+      }
+    },
+    "archivo-2026-09-30-2": {
+      "revision": 1,
+      "tag": "Genius in a hurry",
+      "title": "How many works did Mozart compose per year of his life?",
+      "detail": "Start at birth, even if he didn’t write so much as a lullaby for the first few years. Use the 626 entries in the original Köchel catalog.",
+      "unit": "works/year",
+      "math": "Mozart lived from January 27, 1756, to December 5, 1791, about 35.85 years. 626 ÷ 35.85 ≈ 17.5 works per year.",
+      "assumptions": "Each catalog number counts equally, from a minuet to the Requiem. Later Köchel editions go up to K. 721. Wikipedia lists over 800 completed works, which would give about 22 per year.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Köchel catalogue",
+          "fact": "Köchel’s main sequence listed 626 works, with the Requiem at K. 626. The ninth edition adds numbers up to 721."
+        },
+        {
+          "title": "Wikipedia · Wolfgang Amadeus Mozart",
+          "fact": "Born January 27, 1756, Mozart died December 5, 1791. He completed over 800 works."
+        }
+      ],
+      "reasoning": {
+        "heading": "Spread the catalog over his lifetime",
+        "steps": [
+          "Mozart died at just 35 and left hundreds of works. With around 600, that’s more than ten a year.",
+          "600 ÷ 35 ≈ 17. Think ten to twenty works per year, more than one a month.",
+          "The original 626 works over 35.85 years give 17.5 works per year. Count the 800-plus completed works and it jumps to about 22. And he didn’t write a thing as a baby."
+        ]
+      }
+    },
+    "archivo-2026-09-30-3": {
+      "revision": 1,
+      "tag": "Pocket computers",
+      "title": "How many cell phones would weigh as much as the ENIAC computer?",
+      "detail": "The granddaddy of computers takes on what’s in your pocket. Assume 200 g per phone, case included.",
+      "unit": "phones",
+      "math": "ENIAC weighed over 30 short tons, about 27 t. 27,000 kg ÷ 0.2 kg = 135,000 phones.",
+      "assumptions": "We use 27 t, the rounded metric equivalent of “over 30 short tons.” Actual phones weigh 150 to 250 g.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · ENIAC",
+          "fact": "ENIAC weighed over 30 short tons (27 t) and measured about 30 m long, 3 m tall, and 1 m deep."
+        }
+      ],
+      "reasoning": {
+        "heading": "Convert metric tons to grams",
+        "steps": [
+          "ENIAC filled a room and weighed as much as several trucks, tens of metric tons.",
+          "With 30 t and 200 g phones, 30,000 kg ÷ 0.2 kg = 150,000. We’re talking hundreds of thousands of phones.",
+          "At 27 metric tons, you get 135,000 phones. Today any one of them can do math millions of times faster than that machine."
+        ]
+      },
+      "image": {
+        "alt": "Two women programming ENIAC at the panels and cables of the room-size computer"
+      }
+    }
+  }
+}

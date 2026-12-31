@@ -1,0 +1,133 @@
+{
+  "id": "2026-10-25",
+  "theme": "Plates, Proxima Centauri, and the Harbour Bridge",
+  "questions": {
+    "archivo-2026-10-25-1": {
+      "revision": 2,
+      "tag": "Tower of dishes",
+      "title": "How many Burj Khalifas would it take to match a stack of every plate you’ll wash in your life?",
+      "detail": "Starting at age 12, wash four plates a day (breakfast, lunch, dinner, and that dessert nobody admits to). Stack them instead of putting them away. Use Spain’s life expectancy and plates 2 cm thick. No dishwashers.",
+      "unit": "Burj Khalifas",
+      "math": "Life expectancy at birth in Spain was 84.05 years in 2025. Starting at 12, that’s 72.05 × 365.25 × 4 ≈ 105,265 plates. 105,265 × 0.02 m ≈ 2,105 m. 2,105 ÷ 828 ≈ 2.54 Burj Khalifas.",
+      "assumptions": "Wash four plates every day from age 12 to average life expectancy. Stack 2 cm plates with no gaps. Use the Burj Khalifa’s architectural height of 828 m.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "INE · Vital statistics and basic demographic indicators 2025",
+          "fact": "Life expectancy at birth reached 84.05 years in 2025."
+        },
+        {
+          "title": "Wikipedia · Burj Khalifa",
+          "fact": "The architectural height is 828 m."
+        }
+      ],
+      "reasoning": {
+        "heading": "Plates times thickness, divided by a skyscraper",
+        "steps": [
+          "Four plates a day for about 70 years gives roughly 100,000 plates.",
+          "100,000 plates at 2 cm each make a 2 km stack. The Burj Khalifa stands just under 1 km tall, so that’s two or three.",
+          "At a life expectancy of 84.05 years, you get 105,265 plates, 2,105 m, and 2.54 Burj Khalifas. Thicker soup plates would make the tower taller."
+        ]
+      },
+      "calc": {
+        "intro": "Count a lifetime of plates and measure the stack in skyscrapers.",
+        "rows": [
+          {
+            "label": "Years washing dishes, ages 12 to 84.05",
+            "value": "72.05 years"
+          },
+          {
+            "label": "Days per year",
+            "value": "× 365.25"
+          },
+          {
+            "label": "Plates per day",
+            "value": "× 4"
+          },
+          {
+            "label": "Thickness per plate",
+            "value": "× 0.02 m"
+          },
+          {
+            "label": "Height of the Burj Khalifa",
+            "value": "÷ 828 m"
+          }
+        ],
+        "result": "Burj Khalifas"
+      }
+    },
+    "archivo-2026-10-25-2": {
+      "revision": 1,
+      "tag": "Pocket solar system",
+      "title": "If the Sun were an 8 cm orange, how many kilometers away would Proxima Centauri be?",
+      "detail": "Shrink the universe until the Sun fits in a fruit bowl. Our nearest neighboring star would be another piece of fruit… somewhere.",
+      "unit": "km",
+      "math": "The Sun is about 1.4 million km across (NASA). Proxima Centauri is about 4.25 light-years away, roughly 40 trillion km (NASA). The scale is 0.08 m ÷ 1,400,000,000 m. 40,000,000,000,000 km × 0.08 ÷ 1,400,000,000 ≈ 2,286 km.",
+      "assumptions": "Use a rounded solar diameter and distance. NASA’s 40.208 trillion km would give about 2,298 km, almost the same.",
+      "confidence": "Documented figure + scale model",
+      "sources": [
+        {
+          "title": "NASA Science · Sun facts",
+          "fact": "The Sun’s diameter is about 1.4 million kilometers."
+        },
+        {
+          "title": "NASA Goddard · The Nearest Neighbor Star",
+          "fact": "Proxima Centauri is 4.25 light-years away, about 40,208,000,000,000 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "First the scale, then the distance",
+        "steps": [
+          "If the Sun is an orange, Earth is a grain of sand a few meters away. Where’s the next star? Across town?",
+          "At 8 cm per 1.4 million km, 1 cm represents 175,000 km. Divide 40 trillion km by 175,000 km per cm for 230 million cm, about 2,300 km.",
+          "You get 2,286 km. Put the orange in Madrid and Proxima would be in another country. In between, almost nothing."
+        ]
+      },
+      "calc": {
+        "intro": "Shrink the distance by the same factor as the Sun.",
+        "rows": [
+          {
+            "label": "Rounded actual distance",
+            "value": "40,000,000,000,000 km"
+          },
+          {
+            "label": "Orange diameter",
+            "value": "× 0.08 m"
+          },
+          {
+            "label": "Actual solar diameter",
+            "value": "÷ 1,400,000,000 m"
+          }
+        ],
+        "result": "Kilometers to Proxima Centauri"
+      }
+    },
+    "archivo-2026-10-25-3": {
+      "revision": 1,
+      "tag": "A flock in Sydney",
+      "title": "How many sheep could stand in single file along the Sydney Harbour Bridge?",
+      "detail": "Australia has far more sheep than people. Some of them must need to cross the harbor. Line them up nose to tail along the entire bridge. Allow 1.2 m per sheep. No counting them before bed.",
+      "unit": "sheep",
+      "math": "The Sydney Harbour Bridge is 1,149 m long. An adult sheep takes up about 1.2 m. 1,149 ÷ 1.2 ≈ 958 sheep.",
+      "assumptions": "One line without gaps. Adult sheep measure 1.2 m nose to tail. Lambs take up less room. Include the bridge approaches. The arch alone spans 503 m.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Sydney Harbour Bridge",
+          "fact": "The total length is 1,149 m and the arch spans about 503 m."
+        }
+      ],
+      "reasoning": {
+        "heading": "Bridge length divided by sheep length",
+        "steps": [
+          "Sydney’s bridge is huge, but you can walk across in a quarter of an hour. Call it just over 1 km. A sheep is just over a meter long.",
+          "1,000 m divided by 1 m gives about 1,000 sheep. Think a thousand.",
+          "With 1,149 m and 1.2 m per sheep, you get about 958. About 420 would fit under the arch alone."
+        ]
+      },
+      "image": {
+        "alt": "Sydney Harbour Bridge at night, its steel arch lit up between two stone pylons over the water"
+      }
+    }
+  }
+}
