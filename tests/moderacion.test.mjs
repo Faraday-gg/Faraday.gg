@@ -194,8 +194,8 @@ try{
   // --- Preguntas de la comunidad: con tres denuncias de cuentas distintas se oculta hasta que se revise.
   {
     const {store,call,good}=world('preguntas');for(const who of names)await store.community.credit(hash(uuids[who]),1000,'premio','alta');
-    await good('Beto','comunidad',{action:'proponer',title:'¿Cuántos gatos caben en un autobús?',unit:'gatos',name:'Beto'});await good('Clara','comunidad',{action:'proponer',title:'¿Cuántos perros caben en un tren?',unit:'perros',name:'Clara'});
-    assert.equal((await call('Dani','comunidad',{action:'proponer',title:'¿Cuántos gilipollas caben en un tren?',unit:'personas',name:'Dani'})).data.code,'rechazada');
+    await good('Beto','comunidad',{action:'proponer',openai:true,title:'¿Cuántos gatos caben en un autobús?',unit:'gatos',name:'Beto'});await good('Clara','comunidad',{action:'proponer',openai:true,title:'¿Cuántos perros caben en un tren?',unit:'perros',name:'Clara'});
+    assert.equal((await call('Dani','comunidad',{action:'proponer',openai:true,title:'¿Cuántos gilipollas caben en un tren?',unit:'personas',name:'Dani'})).data.code,'rechazada');
     const list=async who=>(await good(who,'comunidad',{action:'ronda'})).proposals,target=(await list('Ana')).find(one=>one.name==='Beto');
     const report={action:'denunciar',kind:'pregunta',id:target.id,reason:'otro'};assert.equal((await call('guest','moderacion',report)).data.code,'cuenta');
     for(const who of ['Ana','Clara']){await good(who,'moderacion',report);assert.equal((await list(who)).length,2)}
@@ -203,7 +203,7 @@ try{
     // Y tampoco sale en el reto del lunes, aunque sea la más votada.
     const day={date:(await good('Eva','comunidad',{action:'ronda'})).round,community:store.community,resolve:async rows=>{asked.push(...rows.map(one=>one.id));return []},log:()=>{}},asked=[];
     await store.community.vote(target.id,day.date,hash(uuids.Eva),10);await communityDay(day);assert.deepEqual(asked,[target.id]);asked.length=0;
-    await communityDay({...day,hidden:await store.moderation.flagged('pregunta',MODERATION.hide)});assert.deepEqual(asked,[]);
+    await communityDay({...day,hidden:()=>store.moderation.flagged('pregunta',MODERATION.hide)});assert.deepEqual(asked,[]);
     // Bloquear desde la pregunta también oculta las suyas.
     const clara=(await list('Eva'))[0];await good('Eva','moderacion',{action:'bloquear',kind:'pregunta',id:clara.id});assert.equal((await list('Eva')).length,0);assert.equal((await list('Ana')).length,1);
   }

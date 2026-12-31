@@ -32,7 +32,7 @@ async function post(route,body,player){
 }
 const community=(action,player,extra={})=>post('comunidad',{action,...extra},player);
 const progress=(action,player,extra={})=>post('progreso',{action,...extra},player);
-const ask=(player,title,extra={})=>community('proponer',player,{title,unit:'metros',name:'Luis',avatar:{body:'hombre',hat:'gorra',evil:'<x>'},...extra});
+const ask=(player,title,extra={})=>community('proponer',player,{openai:true,title,unit:'metros',name:'Luis',avatar:{body:'hombre',hat:'gorra',evil:'<x>'},...extra});
 
 try{
   // Rondas: la del lunes R se vota del domingo R−8 al sábado R−2.
@@ -121,7 +121,8 @@ try{
   assert.equal(first.id,'comunidad-2026-11-23-1');assert.deepEqual(first.author,{name:'Luis',avatar:{body:'hombre',hat:'gorra'}});assert.equal(first.community.votes,2);
   assert.ok(rest.every(q=>!q.author&&q.id.startsWith('comunidad-2026-11-23-')),'El resto sale del banco editorial');
   const before=(await progress('leer',luis)).data.coins;
-  await chosen.done();
+  const publish=()=>store.community.publishDay('2026-11-23',structuredClone(chosen.day.questions),chosen.prize,'2026-11-22');
+  assert.equal(chosen.prize,RULES.authorPrize);assert.deepEqual(await publish(),{saved:true});
   assert.equal((await progress('leer',luis)).data.coins,before+RULES.authorPrize,'Premio para el autor');
   clock=at('2026-11-23');
   r=await community('ronda',ana);assert.equal(r.data.previous.resolved,true);assert.deepEqual(r.data.previous.winners.map(p=>p.title),['¿Cuántos litros de agua caben en una piscina olímpica?']);
@@ -131,8 +132,8 @@ try{
 
   // generateDay: los lunes prueba antes con la comunidad; los demás días ni la mira.
   let asked=0;const saved=[];
-  const fakeStore={async dayInfo(){return null},async saveGeneratedDay(day){saved.push(day)}};
-  const fromCommunity={day:{id:'2030-03-04',questions:[{title:'¿A?'}]},done:async()=>{asked++}};
+  const fakeStore={async dayInfo(){return null},async saveGeneratedDay(day,source,prize){saved.push(day);if(prize===RULES.authorPrize)asked++}};
+  const fromCommunity={day:{id:'2030-03-04',questions:[{title:'¿A?'}]},prize:RULES.authorPrize};
   r=await generateDay({date:'2030-03-04',store:fakeStore,apiKey:'x',log:()=>{},community:async()=>fromCommunity});
   assert.equal(r.reason,'preguntas de la comunidad');assert.equal(saved[0],fromCommunity.day);assert.equal(asked,1);
   await assert.rejects(generateDay({date:'2030-03-05',store:fakeStore,apiKey:'x',log:()=>{},attempts:1,fetch:async()=>{throw Error('sin red')},community:async()=>{asked+=10;return fromCommunity}}),/sin red/);
@@ -154,8 +155,8 @@ try{
   assert.equal(moves.filter(move=>move.reason==='comunidad-proponer').length,3);
   assert.ok(moves.some(move=>move.reason==='tope'&&move.amount===-5000),'Lo que recorta el tope diario queda apuntado');
   assert.deepEqual((await ledger(ana)).filter(move=>move.reason==='comunidad-votar').map(move=>[move.amount,move.source]),[[-RULES.voteCost,'servidor'],[-RULES.voteCost,'servidor']]);
-  // El premio al autor no se paga dos veces por la misma pregunta.
-  await chosen.done();
+  // El premio al autor no se paga dos veces por la misma pregunta: ya está publicada.
+  assert.equal((await publish()).retry,true);
   assert.equal((await progress('leer',luis)).data.coins,before+RULES.authorPrize);
   // El navegador desglosa el cambio por motivo; lo desconocido o lo que falte va a «sin-desglose».
   const start=(await progress('leer',eva)).data.coins;

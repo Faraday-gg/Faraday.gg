@@ -91,7 +91,7 @@ try{
   assert.equal((await progress('proteger-racha',null)).status,401);
   assert.equal((await progress('proteger-racha',eva)).data.code,'sin-racha');assert.equal(await coinsOf(eva),await coinsOf(eva));
   // Sin saldo no se protege ni se cobra.
-  await progress('pista',ana,{question:'una-pista'});
+  await progress('pista',ana,{question:'piloto-v2-2'});
   let before=await coinsOf(ana);assert.ok(before<SHIELD.price);
   let r=await progress('proteger-racha',ana);assert.equal(r.status,402);assert.equal(r.data.code,'saldo');assert.equal(await coinsOf(ana),before);
   // Con saldo: cobra, apunta el día y la racha sigue donde estaba.

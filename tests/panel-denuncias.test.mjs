@@ -262,7 +262,7 @@ try{
     await solve(ana,await report(store,{target}),'sancionada',1);clock+=3000;const stop=await lobby({action:'chat',text:'dos'});assert.deepEqual([stop.status,stop.data.code],[403,'sancion']);
     await store.community.credit(target,1000,'premio','alta');
     const community=async(user,body)=>(await raw(login(user),{route:'comunidad',body})).json(),autor=supabase.user('autor@example.com');await store.community.credit(hash(autor.app_metadata.jugador),1000,'premio','alta');
-    await community(autor,{action:'proponer',title:'¿Cuántos gatos caben en un tren?',unit:'gatos',name:'Autor'});const seen=async()=>(await community(bad,{action:'ronda'})).proposals.map(one=>one.id),[ref]=await seen();assert(ref);
+    await community(autor,{action:'proponer',openai:true,title:'¿Cuántos gatos caben en un tren?',unit:'gatos',name:'Autor'});const seen=async()=>(await community(bad,{action:'ronda'})).proposals.map(one=>one.id),[ref]=await seen();assert(ref);
     let id;for(let i=0;i<3;i++)id=await report(store,{kind:'pregunta',ref,target:hash(autor.app_metadata.jugador)});clock+=31000;assert.deepEqual(await seen(),[]);await solve(ana,id,'descartada');assert.deepEqual(await seen(),[ref]);
   }
   // --- Supabase: qué se pide exactamente, y antes y después de pegar la migración en la misma instancia.

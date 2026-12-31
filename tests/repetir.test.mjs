@@ -50,7 +50,7 @@ const start=async(player,delta=5000,extra={})=>assert.equal((await progress('gua
   assert.equal((await state(player)).swaps[0].swap[id],first.data.to);
 }
 {
-  const player=randomUUID(),ask=()=>post('/api/comunidad',{action:'proponer',title:'¿Cuántos pisos tiene la torre?',unit:'pisos',name:'Luis',avatar:{}},player);
+  const player=randomUUID(),ask=()=>post('/api/comunidad',{action:'proponer',openai:true,title:'¿Cuántos pisos tiene la torre?',unit:'pisos',name:'Luis',avatar:{}},player);
   await start(player,500);const before=await coinsOf(player);
   const first=await ask(),again=await ask();assert.equal(first.status,200);assert.equal(again.status,200);
   assert.equal(again.data.coins,first.data.coins);assert(before>first.data.coins);assert.equal(await coinsOf(player),first.data.coins);

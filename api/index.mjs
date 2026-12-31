@@ -4,7 +4,7 @@
 //   SUPABASE_SECRET_KEY  clave secreta sb_secret_... (solo servidor; nunca en el navegador)
 //   OPENAI_API_KEY       clave de la API de OpenAI para generar la jornada de cada día (solo Production)
 //   OPENAI_MODEL         opcional; modelo de OpenAI (por defecto, el de lib/generar.mjs)
-//   OPENAI_MODERATION_MODEL opcional; modelo que filtra las preguntas de la comunidad (por defecto, gpt-5-mini)
+//   OPENAI_MODERATION_MODEL opcional; modelo que filtra las preguntas de la comunidad (por defecto, gpt-6.1-terra)
 //   STRIPE_SECRET_KEY    clave secreta de Stripe (sk_...), para cobrar la suscripción (decisión 0077; solo Production)
 //   STRIPE_WEBHOOK_SECRET secreto del aviso de pago de Stripe (whsec_...), para comprobar su firma
 //   STRIPE_PRICE_ID      el precio de la suscripción en Stripe (price_...)
@@ -40,9 +40,8 @@
 // Esquema de la base de datos: docs/base-de-datos.md
 import {createApi,json} from '../lib/api.mjs';
 import {supabaseStore} from '../lib/stores.mjs';
-import {generateDay} from '../lib/generar.mjs';
 import {createAuth} from '../lib/auth.mjs';
-import {communityDay,openaiModerator} from '../lib/comunidad.mjs';
+import {createGenerator,openaiModerator} from '../lib/comunidad.mjs';
 import {createStripe} from '../lib/stripe.mjs';
 import {titularFromEnv} from '../lib/titular.mjs';
 import {correoFromEnv} from '../lib/correo.mjs';
@@ -55,13 +54,10 @@ import {pushFromEnv} from '../lib/push.mjs';
 const store=supabaseStore({url:process.env.SUPABASE_URL,key:process.env.SUPABASE_SECRET_KEY});
 // Solo genera en producción: las Preview comparten base de datos con producción.
 const generator=process.env.VERCEL_ENV==='production'&&process.env.CRON_SECRET&&process.env.OPENAI_API_KEY
-  // Los lunes salen las 3 preguntas más votadas por la comunidad (lib/comunidad.mjs, decisión 0052).
-  ?{secret:process.env.CRON_SECRET,run:date=>{
-    const apiKey=process.env.OPENAI_API_KEY,model=process.env.OPENAI_MODEL||undefined;
-    return generateDay({date,store,apiKey,model,community:async monday=>communityDay({date:monday,community:store.community,apiKey,model,
-      // Una pregunta con varias denuncias sin revisar no sale en el reto. Sin la tabla de denuncias, salen todas.
-      hidden:await store.moderation.flagged('pregunta',MODERATION.hide).catch(()=>[])})});
-  }}
+  // Los lunes salen las 3 preguntas más votadas por la comunidad (lib/comunidad.mjs, decisiones 0052 y 0172).
+  ?createGenerator({store,secret:process.env.CRON_SECRET,apiKey:process.env.OPENAI_API_KEY,model:process.env.OPENAI_MODEL||undefined,
+    // Una pregunta con varias denuncias sin revisar no sale en el reto. Si no se puede mirar, se deja para el siguiente intento.
+    hidden:()=>store.moderation.flagged('pregunta',MODERATION.hide)})
   :undefined;
 // Inicio de sesión (decisión 0018): usa la misma URL y clave secreta; los proveedores se activan en Supabase.
 const auth=createAuth({url:process.env.SUPABASE_URL,key:process.env.SUPABASE_SECRET_KEY,apple:appleAccessFromEnv(),
