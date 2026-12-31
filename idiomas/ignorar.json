@@ -1,9 +1,65 @@
 {
+  "dist/app-ios-pantallas.js": [
+    "de la",
+    "está en venta",
+    "poner en venta",
+    "Lote",
+    "puedes recargar y seguir jugando",
+    "$1 no válida$2",
+    "Recarga"
+  ],
+  "dist/app-ios-plus.js": [
+    "FARADAY PLUS"
+  ],
+  "dist/app-ios.js": [
+    "Load failed",
+    "Network",
+    "Keyboard",
+    "App",
+    "SUCCESS",
+    "WARNING",
+    "ERROR",
+    "MEDIUM",
+    "HEAVY",
+    "LIGHT",
+    "CACHE",
+    "Share canceled"
+  ],
+  "dist/app.js": [
+    "Operación no válida",
+    "Falta un número",
+    "Supr"
+  ],
+  "dist/archivo-vivo-rondas.js": [
+    "John Vachon / Library of Congress",
+    "Acera de State Street",
+    "Marcel Antonisse / Anefo / Nationaal Archief",
+    "Pasillo de ladrillo de la cochera",
+    "Théophile Féau / Paris Musées, Musée Carnavalet",
+    "Frances Benjamin Johnston / Library of Congress",
+    "Charles Nègre / The Metropolitan Museum of Art",
+    "Camino de tierra junto al muro",
+    "Edwin Rosskam / Library of Congress, FSA-OWI",
+    "NASA / Johnson Space Center",
+    "Pasillo enmoquetado detrás de los puestos",
+    "Calzada de piedra y tierra junto al muelle",
+    "Eugène Atget / Paris Musées, Musée Carnavalet",
+    "Adoquines junto al bordillo del mercado",
+    "Jack Delano / Library of Congress, FSA-OWI",
+    "Acera de cemento del distrito comercial"
+  ],
+  "dist/archivo-vivo-visor.js": [
+    "#ifdef GL_FRAGMENT_PRECISION_HIGH precision highp float; #else precision mediump float; #endif varying vec2 screenPoint; uniform sampler2D panorama; uniform vec2 field; uniform vec2 cameraPitch; uniform float yaw; uniform float heightSpan; uniform float horizon; uniform float seamWidth; const float PI = 3.14159265; void main() { vec3 ray = normalize(vec3(screenPoint * field, 1.0)); vec3 direction = vec3(ray.x, ray.y * cameraPitch.x + ray.z * cameraPitch.y, ray.z * cameraPitch.x - ray.y * cameraPitch.y); float u = fract(0.5 + (atan(direction.x, direction.z) + yaw) / (2.0 * PI)); float elevation = asin(direction.y); // Ancla el horizonte de la textura sin perder ni el cenit ni el suelo. float hemisphere = elevation >= 0.0 ? horizon : 1.0 - horizon; float v = horizon - 2.0 * elevation * hemisphere / heightSpan; if (v < 0.0 || v > 1.0) { gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0); } else { float offset = u < 0.5 ? u : u - 1.0; if (abs(offset) < seamWidth) { // Suaviza únicamente la unión trasera de las recreaciones. El original de archivo se muestra entero. vec4 end = texture2D(panorama, vec2(1.0 - abs(offset), v)); vec4 start = texture2D(panorama, vec2(abs(offset), v)); gl_FragColor = mix(end, start, smoothstep(-seamWidth, seamWidth, offset)); } else { gl_FragColor = texture2D(panorama, vec2(u, v)); } } }"
+  ],
   "dist/armario/emotes.js": [
     "Z"
   ],
   "dist/armario/skins.js": [
     "YXZ"
+  ],
+  "dist/ascension-final.js": [
+    "… min",
+    "<… class=\"asf-part is-…\" data-part=\"…\">…"
   ],
   "dist/auth.js": [
     "BORRAR"
@@ -58,12 +114,55 @@
     "ZYX",
     "\"gesture\":"
   ],
+  "dist/casino-tables.js": [
+    "D"
+  ],
+  "dist/casino.js": [
+    "Volta",
+    "Ohm",
+    "Curie",
+    "Tesla",
+    "Avatar no disponible",
+    "E"
+  ],
+  "dist/categories.js": [
+    "Deportes",
+    "Comida",
+    "Espacio",
+    "Naturaleza",
+    "Lugares",
+    "Arquitectura",
+    "Cultura",
+    "Historia",
+    "Transporte",
+    "Tecnología",
+    "Cuerpo humano",
+    "Dinero",
+    "Vida cotidiana"
+  ],
+  "dist/chat-dock.js": [
+    "ChatDock: no ha podido arrancar"
+  ],
+  "dist/circuito.js": [
+    "Jugador"
+  ],
+  "dist/community.js": [
+    "No se pudo sincronizar el día",
+    "Sin comparación",
+    "Jugador"
+  ],
+  "dist/comunidad.js": [
+    "¿"
+  ],
   "dist/duel-chat.js": [
     "y"
   ],
   "dist/duel.js": [
     "Jugador",
     "y"
+  ],
+  "dist/ligas.js": [
+    "Jugador"
   ],
   "dist/market.js": [
     "sin saber",
@@ -79,9 +178,28 @@
   "dist/pistas.js": [
     "cero dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince veinte treinta cuarenta cincuenta sesenta setenta ochenta noventa cien ciento cientos mil miles millón millones billón billones mitad doble triple tercio cuarto docena docenas"
   ],
+  "dist/plus-offers.js": [
+    "FARADAY PLUS",
+    "Modalidad de Plus no válida"
+  ],
+  "dist/plus-page.js": [
+    "FARADAY PLUS"
+  ],
   "dist/progress.js": [
     "FARADAY PLUS",
     "otro jugador"
+  ],
+  "dist/round-timer.js": [
+    "RoundTimer.start necesita una clave",
+    "RoundTimer.start necesita los segundos de la ronda"
+  ],
+  "dist/share-card.js": [
+    "'DM Sans', Arial, sans-serif",
+    "'Space Grotesk', Arial, sans-serif",
+    "'Geist', 'DM Sans', Arial, sans-serif",
+    "300 40px Geist",
+    "400 40px Geist",
+    "500 40px Geist"
   ],
   "lib/api.mjs": [
     "Jugador",

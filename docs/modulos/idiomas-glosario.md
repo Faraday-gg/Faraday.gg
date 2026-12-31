@@ -19,6 +19,7 @@ Lo usa quien traduzca o revise. Si un término no está, se decide una vez, se a
 | 2,5 millones | 2.5 million |
 | mil millones | billion |
 | **billón** (10¹²) | **trillion** |
+| mil billones (10¹⁵) · trillón (10¹⁸) | quadrillion · quintillion |
 | 1 % | 1% |
 | 5 € · 5 céntimos | €5 · 5 cents |
 | 1 de enero de 2027 | January 1, 2027 |
@@ -127,6 +128,22 @@ Los nombres de las piezas están en `idiomas/en/avatar.json`: quien repita uno e
 | Cable pelado · Alta tensión · Jaula de Faraday | Bare wire · High voltage · Faraday cage |
 
 El orden es color, marca y prenda («Navy Por Poco tee»). Las marcas de la casa no se traducen (Inercia, Calambre, Pararrayos, Hilo de Cobre, Casa Leyden, Por Poco).
+
+### El Salón, las medallas y los cofres
+
+| Español | Inglés |
+| --- | --- |
+| Hagan juego · No va más | Place your bets · No more bets |
+| Pleno · caballo · transversal · cuadro · seisena | Straight up · split · street · corner · six line |
+| Pasar · Igualar · Subir · Retirarse · Lo apuesta todo | Check · Call · Raise · Fold · All in |
+| Pareja · Trío · Full · Póker · Escalera real | Pair · Three of a kind · Full house · Four of a kind · Royal flush |
+| Crash: retirarse · reventar · despegar | cash out · crash · liftoff |
+| tirada gratis · Monedero compartido | free spin · Shared wallet |
+| reto redondo · Día redondo · Semana redonda | perfect challenge · Perfect day · Perfect week |
+| Muy cerca · Cerca · Lejos · Fallo · Desastre | Very close · Close · Far off · Miss · Disaster |
+| cofre Rayo · Ponérmelo | Lightning chest · Wear it |
+
+Los nombres de las medallas y de las insignias están en `idiomas/en/medals.json`.
 
 ## Términos que se repiten en las preguntas
 

@@ -1,0 +1,23 @@
+{
+  "Tormenta": "Storm",
+  "Gratis <b></b>": "Free <b></b>",
+  "Multiplicador <b></b>": "Multiplier <b></b>",
+  "Rejilla de la tragaperras": "Slot machine grid",
+  "Buena suerte": "Good luck",
+  "Premios y reglas": "Payouts and rules",
+  "Paga cualquier símbolo que salga <b>{0} veces o más</b>, esté donde esté. Los premiados desaparecen, caen otros y puede volver a pagar. Las <b>esferas</b> multiplican el premio de la tirada. Con <b>4 chispas</b> ganas {1} tiradas gratis, donde el multiplicador se acumula. Premio máximo: {2} veces la apuesta.": "Any symbol that shows up <b>{0} or more times</b> pays, wherever it lands. Winning symbols disappear, new ones drop in, and you can win again. <b>Orbs</b> multiply the spin's win. With <b>4 sparks</b> you get {1} free spins, where the multiplier builds up. Maximum win: {2} times your bet.",
+  "Símbolo": "Symbol",
+  "12 o más": "12 or more",
+  "Chispa": "Spark",
+  "4, 5 o 6: ×{0} y {1} tiradas gratis": "4, 5, or 6: ×{0} and {1} free spins",
+  "Premio": "Win",
+  "¡{0} chispas!": "{0} sparks!",
+  "{0} tiradas gratis": "{0} free spins",
+  "El multiplicador se acumula": "The multiplier builds up",
+  "+{0} tiradas": "+{0} spins",
+  "Tiradas gratis": "Free spins",
+  "¡Buen premio!": "Nice win!",
+  "¡Premio enorme!": "Huge win!",
+  "¡Premio descomunal!": "Monster win!",
+  "Sin premio": "No win"
+}

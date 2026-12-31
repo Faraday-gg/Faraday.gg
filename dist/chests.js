@@ -5,8 +5,9 @@
 // Cada cofre trae varios premios. Un premio es un lote de faradios o una pieza de la tienda que todavía no se tiene.
 // Las probabilidades de cada premio están en `odds` y se enseñan tal cual en la pestaña Cofres.
 (root=>{
+  const t=root.I18n?.de('chests')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
   const RARITIES=['comun','especial','rara','epica','legendaria'];
-  const LABEL={faradios:'Faradios',comun:'Común',especial:'Especial',rara:'Rara',epica:'Épica',legendaria:'Legendaria'};
+  const LABEL={faradios:t('Faradios'),comun:t('Común'),especial:t('Especial'),rara:t('Rara'),epica:t('Épica'),legendaria:t('Legendaria')};
   // Si ya se tienen todas las piezas de una rareza, el premio pasa a ser este lote de faradios. Es una cuarta parte de
   // lo que fue al principio (40, 90, 180, 380 y 800): con el catálogo completo, esos lotes eran la mayor fuente de
   // faradios del juego (decisiones 0056 y 0066).
@@ -19,17 +20,17 @@
   // perk = lo que distingue al cofre cuando no es una garantía (se enseña en su tarjeta). Van de más barato a más caro.
   const CHESTS={
     // El de cada día: barato y sin garantía.
-    chispa:{name:'Chispa',price:120,slots:2,coins:[20,50],
+    chispa:{name:t('Chispa'),price:120,slots:2,coins:[20,50],
       odds:{faradios:.55,comun:.22,especial:.17,rara:.055,epica:.005,legendaria:0}},
     // Atrae piezas: todos sus premios son piezas, nunca lotes de faradios. Sobre todo comunes y especiales.
-    iman:{name:'Imán',price:320,slots:3,coins:[0,0],perk:'Solo piezas',
+    iman:{name:t('Imán'),price:320,slots:3,coins:[0,0],perk:t('Solo piezas'),
       odds:{faradios:0,comun:.4,especial:.45,rara:.13,epica:.018,legendaria:.002}},
-    rayo:{name:'Rayo',price:450,slots:2,coins:[30,70],sure:{rara:.85,epica:.13,legendaria:.02},
+    rayo:{name:t('Rayo'),price:450,slots:2,coins:[30,70],sure:{rara:.85,epica:.13,legendaria:.02},
       odds:{faradios:.5,comun:.15,especial:.25,rara:.08,epica:.018,legendaria:.002}},
     // El que más premios trae: seis, sin garantía.
-    dinamo:{name:'Dinamo',price:750,slots:6,coins:[40,90],perk:'El que más trae',
+    dinamo:{name:t('Dinamo'),price:750,slots:6,coins:[40,90],perk:t('El que más trae'),
       odds:{faradios:.45,comun:.1,especial:.27,rara:.15,epica:.027,legendaria:.003}},
-    tormenta:{name:'Tormenta',price:1100,slots:3,coins:[60,120],sure:{epica:.88,legendaria:.12},
+    tormenta:{name:t('Tormenta'),price:1100,slots:3,coins:[60,120],sure:{epica:.88,legendaria:.12},
       odds:{faradios:.4,comun:0,especial:.25,rara:.25,epica:.085,legendaria:.015}},
     // El mejor: una legendaria segura y cuatro premios más, sin comunes.
     faraday:{name:'Faraday',price:2500,slots:4,coins:[100,200],sure:{legendaria:1},

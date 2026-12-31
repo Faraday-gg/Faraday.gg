@@ -184,6 +184,8 @@ export function analizarJs(código,archivo=''){
     if(/^replace(All)?$/.test(quién))return n?'duda':'no';
     if(quién==='setAttribute')return !n?'no':lista[abre+1].k==='texto'?LEGIBLES.has(lista[abre+1].v)?'sí':'no':'duda';
     if(quién==='insertAdjacentHTML'||quién==='insertAdjacentText')return n?'sí':'no';
+    // headers.append('Set-Cookie',…) y params.append('id',…) no pintan nada en la pantalla.
+    if(quién==='append'&&/^(headers|params|searchParams)$/.test(objeto))return 'no';
     if(LLAMADA_VISIBLE.has(quién)||/^(append|prepend|replaceChildren)$/.test(quién))return 'sí';
     return 'duda';
   }
