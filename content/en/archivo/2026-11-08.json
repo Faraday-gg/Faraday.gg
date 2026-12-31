@@ -5,11 +5,11 @@
     "archivo-2026-11-08-1": {
       "revision": 1,
       "tag": "Coffee harvest",
-      "title": "How many cups of coffee would you get from Colombia’s entire harvest for one year?",
-      "detail": "All of Colombia’s 2025 coffee production turned into 7-gram espressos. Not a single bean exported, and not counting what falls out of the grinder.",
+      "title": "How many cups of coffee would you get from Colombia's entire harvest for one year?",
+      "detail": "All of Colombia's 2025 coffee production turned into 7-gram espressos. Not a single bean exported, and not counting what falls out of the grinder.",
       "unit": "cups",
-      "math": "Colombia’s National Federation of Coffee Growers closed 2025 with 13.67 million 60 kg bags: 820.2 million kg. An espresso takes 7 g. 820,200,000,000 g ÷ 7 g ≈ 117.171 billion cups.",
-      "assumptions": "The bags hold green coffee, which loses weight when roasted, so you’d actually get somewhat fewer cups. We use the 7 g dose of certified Italian espresso.",
+      "math": "Colombia's National Federation of Coffee Growers closed 2025 with 13.67 million 60 kg bags: 820.2 million kg. An espresso takes 7 g. 820,200,000,000 g ÷ 7 g ≈ 117.171 billion cups.",
+      "assumptions": "The bags hold green coffee, which loses weight when roasted, so you'd actually get somewhat fewer cups. We use the 7 g dose of certified Italian espresso.",
       "confidence": "Documented figure + calculation",
       "sources": [
         {
@@ -24,9 +24,9 @@
       "reasoning": {
         "heading": "Bags to kilos, kilos to cups",
         "steps": [
-          "Colombia is one of the world’s great coffee producers, and its harvest is measured in millions of 60 kg bags. Let’s say 12 million: 720 million kg.",
+          "Colombia is one of the world's great coffee producers, and its harvest is measured in millions of 60 kg bags. Let's say 12 million: 720 million kg.",
           "At 7 g per cup, each kilo gives about 140 cups: 720 million × 140 ≈ 100 billion cups.",
-          "With 2025’s 13.67 million bags you get 117.171 billion cups: about 14 for every person on the planet."
+          "With 2025's 13.67 million bags you get 117.171 billion cups: about 14 for every person on the planet."
         ]
       }
     },
@@ -34,7 +34,7 @@
       "revision": 1,
       "tag": "A stroll along the Andes",
       "title": "Walking 7,000 steps a day, how many times would you cover the full length of the Andes in 80 years?",
-      "detail": "7,000 steps of 75 cm a day, every day for 80 years. The Andes run about 7,000 km along South America and, in this version, they’re completely flat.",
+      "detail": "7,000 steps of 75 cm a day, every day for 80 years. The Andes run about 7,000 km along South America and, in this version, they're completely flat.",
       "unit": "times",
       "math": "7,000 steps × 0.75 m = 5.25 km a day. 5.25 × 365 × 80 = 153,300 km. The Andes are about 7,000 km long. 153,300 ÷ 7,000 ≈ 21.9 times.",
       "assumptions": "Steps of 75 cm and 7,000 a day are assumptions of the model. Wikipedia gives about 7,000 km for the range, though it also cites 8,900 km; with that figure it would be 17.2 times.",
@@ -42,14 +42,14 @@
       "sources": [
         {
           "title": "Wikipedia · Andes",
-          "fact": "The range stretches about 7,000 km along the western edge of South America; the article’s introduction gives 8,900 km."
+          "fact": "The range stretches about 7,000 km along the western edge of South America; the article's introduction gives 8,900 km."
         }
       ],
       "reasoning": {
         "heading": "The steps of a lifetime",
         "steps": [
           "7,000 steps of about 75 cm is a little over 5 km a day. In a year, about 1,900 km.",
-          "In 80 years: 1,900 × 80 ≈ 150,000 km. If the Andes are about 7,000 km long, that’s about 20 crossings.",
+          "In 80 years: 1,900 × 80 ≈ 150,000 km. If the Andes are about 7,000 km long, that's about 20 crossings.",
           "With exactly 5.25 km a day you get 153,300 km and 21.9 trips along the range: almost four laps around the Earth just from everyday steps."
         ]
       }
@@ -58,10 +58,10 @@
       "revision": 1,
       "tag": "Air traffic",
       "title": "On July 25, 2019, the day with the most flights that year, how many planes in the air at once did Flightradar24 announce?",
-      "detail": "Flightradar24 is a live flight tracker. That day it posted how many it was following at that moment: passenger, cargo, and private planes, plus light aircraft. Seagulls and your neighbor’s drone don’t count.",
+      "detail": "Flightradar24 is a live flight tracker. That day it posted how many it was following at that moment: passenger, cargo, and private planes, plus light aircraft. Seagulls and your neighbor's drone don't count.",
       "unit": "planes",
       "math": "On July 25, 2019, Flightradar24 announced that more than 20,000 flights could be tracked at that moment. Answer: about 20,000 planes.",
-      "assumptions": "This is the round figure the tracker posted at one point in the day, not the day’s peak. Flightradar24 doesn’t see every plane: it misses many military flights, for example.",
+      "assumptions": "This is the round figure the tracker posted at one point in the day, not the day's peak. Flightradar24 doesn't see every plane: it misses many military flights, for example.",
       "confidence": "Documented figure",
       "sources": [
         {
@@ -69,12 +69,12 @@
           "fact": "On July 25, 2019, Flightradar24 invited people to track more than 20,000 flights at that moment. The day before, it had recorded more than 225,000."
         },
         {
-          "title": "Flightradar24 · Flightradar24’s 2019 by the numbers",
+          "title": "Flightradar24 · Flightradar24's 2019 by the numbers",
           "fact": "The day with the most flights in 2019 was July 25, with 230,409."
         }
       ],
       "reasoning": {
-        "heading": "The day’s flights times hours in the air",
+        "heading": "The day's flights times hours in the air",
         "steps": [
           "About 230,000 flights were recorded that day. Say each one lasts a couple of hours on average: the sky never empties.",
           "230,000 flights × 2 hours ÷ 24 hours ≈ 19,000 planes in the air at once, on average.",

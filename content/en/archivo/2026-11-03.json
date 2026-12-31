@@ -6,7 +6,7 @@
       "revision": 2,
       "tag": "Stone giants",
       "title": "How many Easter Island moai would weigh as much as the Statue of Liberty with its concrete base?",
-      "detail": "On one side of a giant scale, New York’s statue (copper and framework) with its enormous concrete foundation. On the other, moai of average weight, 9.86 metric tons each. Mind your fingers.",
+      "detail": "On one side of a giant scale, New York's statue (copper and framework) with its enormous concrete foundation. On the other, moai of average weight, 9.86 metric tons each. Mind your fingers.",
       "unit": "moai",
       "math": "The National Park Service gives 176,000 pounds of copper, 440,000 of framework, and 54 million pounds of concrete foundation: 54,616,000 pounds ≈ 24,773 metric tons. 24,773 ÷ 9.86 ≈ 2,513 moai.",
       "assumptions": "Average moai of 9.86 t, the revised weight from the team that measured 887 statues; with soaked stone it can weigh up to 10% more. We count the statue and the concrete foundation using National Park Service (NPS) figures, without the stone pedestal.",
@@ -70,7 +70,7 @@
       "detail": "Count the entire 1929 trip, start to finish, including the stops to refuel, dine, and wave to the crowds. We want the overall average, not the cruising speed.",
       "unit": "km/h",
       "math": "The round-the-world trip covered 33,234 km in 21 days, 5 hours, and 31 minutes, stops included. 21 × 24 + 5 + 31/60 ≈ 509.5 h. 33,234 ÷ 509.5 ≈ 65.2 km/h.",
-      "assumptions": "Average over total time, with stops. The distance depends on the source: 32,790 km at the Zeppelin Museum, 33,234 km on Wikipedia, and almost 35,000 km at the German Historical Museum. If you count only flying time, with the Zeppelin Museum’s 32,790 km and 288 hours and 11 minutes, the average rises to about 114 km/h.",
+      "assumptions": "Average over total time, with stops. The distance depends on the source: 32,790 km at the Zeppelin Museum, 33,234 km on Wikipedia, and almost 35,000 km at the German Historical Museum. If you count only flying time, with the Zeppelin Museum's 32,790 km and 288 hours and 11 minutes, the average rises to about 114 km/h.",
       "confidence": "Historical figure + calculation",
       "sources": [
         {
@@ -116,10 +116,10 @@
       "revision": 1,
       "tag": "Milk on a grand scale",
       "title": "How many glasses of milk does it take to make one wheel of Parmigiano Reggiano?",
-      "detail": "A whole wheel of the real Parmesan, the kind stored in cathedrals of shelving. Use 250 ml glasses, and don’t drink any along the way.",
+      "detail": "A whole wheel of the real Parmesan, the kind stored in cathedrals of shelving. Use 250 ml glasses, and don't drink any along the way.",
       "unit": "glasses",
-      "math": "The Consorzio del Parmigiano Reggiano, the cheese’s official consortium, gives about 520 liters of milk per wheel. 520 ÷ 0.25 = 2,080 glasses.",
-      "assumptions": "We use the Consorzio’s average figure; each wheel varies a little depending on the milk and its final weight. Glasses of exactly 250 ml.",
+      "math": "The Consorzio del Parmigiano Reggiano, the cheese's official consortium, gives about 520 liters of milk per wheel. 520 ÷ 0.25 = 2,080 glasses.",
+      "assumptions": "We use the Consorzio's average figure; each wheel varies a little depending on the milk and its final weight. Glasses of exactly 250 ml.",
       "confidence": "Official figure + calculation",
       "sources": [
         {
@@ -132,7 +132,7 @@
         "steps": [
           "A wheel of Parmesan weighs about 40 kg, and cheese concentrates milk a lot: it probably takes about ten liters per kilo, some 400-500 liters.",
           "Each liter fills four glasses, so 500 liters is about 2,000 glasses.",
-          "With the Consorzio’s 520 liters you get 2,080 glasses. In other words, almost six years of a daily glass of milk goes into a single wheel."
+          "With the Consorzio's 520 liters you get 2,080 glasses. In other words, almost six years of a daily glass of milk goes into a single wheel."
         ]
       }
     }

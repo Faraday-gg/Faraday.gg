@@ -6,9 +6,9 @@
       "revision": 2,
       "tag": "Bread-winning stage",
       "title": "How many baguettes in a line would cover the entire Tour de France route?",
-      "detail": "Lay 65 cm baguettes end to end along the 21 stages of the 2026 Tour. The riders can take bites as they go, but then it doesn’t count.",
+      "detail": "Lay 65 cm baguettes end to end along the 21 stages of the 2026 Tour. The riders can take bites as they go, but then it doesn't count.",
       "unit": "baguettes",
-      "math": "The 21 stages of the 2026 Tour de France added up to 3,245 km, or 3,245,000 m. At 0.65 m per baguette, that’s about 4,992,308 baguettes.",
+      "math": "The 21 stages of the 2026 Tour de France added up to 3,245 km, or 3,245,000 m. At 0.65 m per baguette, that's about 4,992,308 baguettes.",
       "assumptions": "We use the usual length of a baguette, about 65 cm; some are up to 1 m. We count the 2026 stages with stages 9 and 21 shortened, without the transfers. The official standings give 3,197 km, 1.5% less.",
       "confidence": "Documented figure + model",
       "sources": [
@@ -30,7 +30,7 @@
         "steps": [
           "The Tour is usually around 3,200-3,500 km. If each loaf is over half a meter long, you need fewer than 2 baguettes per meter.",
           "3,200,000 m divided by 0.65 m gives a little over 4.9 million baguettes.",
-          "With 2026’s 3,245 km, you get 4,992,308 baguettes: almost five million loaves. Somebody warn the baker."
+          "With 2026's 3,245 km, you get 4,992,308 baguettes: almost five million loaves. Somebody warn the baker."
         ]
       },
       "calc": {
@@ -56,10 +56,10 @@
       "revision": 1,
       "tag": "Rice by the grain",
       "title": "How many grains of rice are in a Valencian paella for six?",
-      "detail": "Six servings of 100 g of uncooked rice, with grains weighing 25 mg. The socarrat, that crispy layer at the bottom, isn’t counted separately.",
+      "detail": "Six servings of 100 g of uncooked rice, with grains weighing 25 mg. The socarrat, that crispy layer at the bottom, isn't counted separately.",
       "unit": "grains",
       "math": "Six 100 g servings add up to 600 g of rice. With grains of 0.025 g (25 g per thousand grains): 600 ÷ 0.025 = 24,000 grains.",
-      "assumptions": "We assume 25 mg per grain, or 25 g per thousand. That’s within the range of 15 to 45 g cited for a thousand grains of rice ready for storage. The weight varies by variety, and white rice weighs a bit less than the whole grain because it has lost its husk and bran.",
+      "assumptions": "We assume 25 mg per grain, or 25 g per thousand. That's within the range of 15 to 45 g cited for a thousand grains of rice ready for storage. The weight varies by variety, and white rice weighs a bit less than the whole grain because it has lost its husk and bran.",
       "confidence": "Documented range + model",
       "sources": [
         {
@@ -70,7 +70,7 @@
       "reasoning": {
         "heading": "Weigh a grain, then the whole pan",
         "steps": [
-          "A grain of rice weighs next to nothing: you’d barely notice ten of them in your hand. With 600 g of rice, you get tens of thousands of grains.",
+          "A grain of rice weighs next to nothing: you'd barely notice ten of them in your hand. With 600 g of rice, you get tens of thousands of grains.",
           "If a thousand grains weigh about 25 g, every 100 g is 4,000 grains. Six servings give about 24,000.",
           "The result is 24,000 grains. With 30 mg grains it would be 20,000, and with 20 mg grains, 30,000: the weight of the grain is the key."
         ]

@@ -6,7 +6,7 @@
       "revision": 2,
       "tag": "Blindfold heist",
       "title": "In the time you spend each year with your eyes shut from blinking, how many times could you watch all of Money Heist?",
-      "detail": "You blink 17 times a minute during the 16 hours you’re awake, and each blink leaves you in the dark for 0.15 s. The show, La casa de papel in Spanish: 41 episodes that add up to about 40 hours. The perfect heist: you never see it coming.",
+      "detail": "You blink 17 times a minute during the 16 hours you're awake, and each blink leaves you in the dark for 0.15 s. The show, La casa de papel in Spanish: 41 episodes that add up to about 40 hours. The perfect heist: you never see it coming.",
       "unit": "times",
       "math": "17 blinks × 60 min × 16 h = 16,320 a day; × 365 = 5,956,800 a year; × 0.15 s = 893,520 s ≈ 248.2 hours. The first 15 episodes add up to 1,076 minutes and the other 26 to 1,316: 2,392 min ≈ 39.9 hours. 248.2 ÷ 39.9 ≈ 6.2 times.",
       "assumptions": "A rate of 17 blinks a minute, measured in a lab (people blink less in front of a screen), and 0.15 s per blink, the high end of 100-150 ms. We count the 41 original episodes: the first 15, made for the Spanish channel Antena 3, run over an hour. Netflix split them into 22 shorter ones.",
@@ -29,12 +29,12 @@
         "heading": "Add up tenths of a second until you fill a binge",
         "steps": [
           "A blink is over in no time, but you do it a thousand times an hour or so. Over a year, that has to add up to quite a few hours in the dark.",
-          "About 6 million blinks of 0.15 s is almost 900,000 s: about 250 hours. Divided by the show’s 40 hours, about 6 times.",
+          "About 6 million blinks of 0.15 s is almost 900,000 s: about 250 hours. Divided by the show's 40 hours, about 6 times.",
           "You get 248 hours with your eyes shut, enough to watch all of Money Heist 6.2 times. The Professor would have planned it better."
         ]
       },
       "calc": {
-        "intro": "Add up a year’s time in the dark and divide it by the length of the show.",
+        "intro": "Add up a year's time in the dark and divide it by the length of the show.",
         "rows": [
           {
             "label": "Blinks per minute",
@@ -61,7 +61,7 @@
             "value": "÷ 2,392 min"
           }
         ],
-        "result": "Times you’d watch the show"
+        "result": "Times you'd watch the show"
       }
     },
     "archivo-2026-08-30-2": {
@@ -87,8 +87,8 @@
         "heading": "A small battery at a tiny price",
         "steps": [
           "Your phone seems to devour outlets, but its battery is small: far less than a light bulb left on all day.",
-          "About 15 Wh a day is about 5 or 6 kWh a year. At a bit under 30 cents per kWh, the bill doesn’t even reach a couple of euros.",
-          "It comes to €1.66 a year: about the price of a coffee. Charging an iPhone isn’t the expensive part."
+          "About 15 Wh a day is about 5 or 6 kWh a year. At a bit under 30 cents per kWh, the bill doesn't even reach a couple of euros.",
+          "It comes to €1.66 a year: about the price of a coffee. Charging an iPhone isn't the expensive part."
         ]
       },
       "calc": {
@@ -121,7 +121,7 @@
     "archivo-2026-08-30-3": {
       "revision": 1,
       "tag": "Floating Tetris",
-      "title": "If you lined up all the containers from the world’s biggest container ship, how many kilometers long would the line be?",
+      "title": "If you lined up all the containers from the world's biggest container ship, how many kilometers long would the line be?",
       "detail": "The MSC Irina, the highest-capacity container ship in the world, loaded to the brim with 20-foot containers (6.1 m). We unload them all and line them up single file along the road.",
       "unit": "km",
       "math": "The MSC Irina can carry 24,346 TEU, and each TEU is a 20-foot container 6.1 m long. 24,346 × 6.1 = 148,510.6 m ≈ 148.5 km.",
@@ -130,7 +130,7 @@
       "sources": [
         {
           "title": "Wikipedia · List of largest container ships",
-          "fact": "The MSC Irina class (MSC Irina, MSC Loreto, and others) has a maximum capacity of 24,346 TEU and is 399.9 m long; it’s the largest as of January 2024."
+          "fact": "The MSC Irina class (MSC Irina, MSC Loreto, and others) has a maximum capacity of 24,346 TEU and is 399.9 m long; it's the largest as of January 2024."
         },
         {
           "title": "Wikipedia · Twenty-foot equivalent unit",

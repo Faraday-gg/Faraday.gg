@@ -25,8 +25,8 @@
         "heading": "Subtract the two years",
         "steps": [
           "Six extra hours a year sounds about right, but the real year is about 11 minutes shorter.",
-          "11 minutes a year is about 11,000 minutes in a thousand years. A day has 1,440 minutes, so that’s more than seven and a half days.",
-          "With 0.0078 days a year, you get 7.8 days per millennium. That’s why, in 1582, 10 days had to be skipped in one go: from October 4 to 15."
+          "11 minutes a year is about 11,000 minutes in a thousand years. A day has 1,440 minutes, so that's more than seven and a half days.",
+          "With 0.0078 days a year, you get 7.8 days per millennium. That's why, in 1582, 10 days had to be skipped in one go: from October 4 to 15."
         ]
       },
       "calc": {
@@ -51,8 +51,8 @@
     "archivo-2026-09-12-2": {
       "revision": 1,
       "tag": "Salt mirror",
-      "title": "How many soccer fields fit in the Salar de Uyuni, the world’s largest salt flat?",
-      "detail": "We carpet the salt flat, high on Bolivia’s Altiplano, with 105 × 68 m soccer fields, the size FIFA recommends. No stands and no benches; the ball skids.",
+      "title": "How many soccer fields fit in the Salar de Uyuni, the world's largest salt flat?",
+      "detail": "We carpet the salt flat, high on Bolivia's Altiplano, with 105 × 68 m soccer fields, the size FIFA recommends. No stands and no benches; the ball skids.",
       "unit": "fields",
       "math": "The Salar de Uyuni covers about 10,582 km², or 10.582 billion m². A 105 × 68 m field is 7,140 m². 10,582,000,000 ÷ 7,140 ≈ 1,482,073 fields.",
       "assumptions": "Approximate area of the salt flat, which has irregular edges. Fields right up against each other, with no gaps.",
@@ -71,8 +71,8 @@
         "heading": "Convert square kilometers to fields",
         "steps": [
           "The salt flat is huge: about 100 × 100 km of endless white, more than 10,000 km².",
-          "A soccer field takes up about 7,000 m², so a square kilometer holds about 140. Across 10,000 km², that’s close to 1.4 million.",
-          "With the exact 10,582 km², you get 1,482,073 fields: almost a million and a half. To play on all of them at once, you’d need more than 30 million players."
+          "A soccer field takes up about 7,000 m², so a square kilometer holds about 140. Across 10,000 km², that's close to 1.4 million.",
+          "With the exact 10,582 km², you get 1,482,073 fields: almost a million and a half. To play on all of them at once, you'd need more than 30 million players."
         ]
       },
       "image": {
@@ -83,7 +83,7 @@
       "revision": 1,
       "tag": "Human taco",
       "title": "How many corn tortillas would it take to cover all your skin?",
-      "detail": "We wrap an adult with 1.8 m² of skin in corn taco tortillas 15 cm across, with no overlaps. The gaps between round tortillas don’t count: we only add up area. Salsa to taste.",
+      "detail": "We wrap an adult with 1.8 m² of skin in corn taco tortillas 15 cm across, with no overlaps. The gaps between round tortillas don't count: we only add up area. Salsa to taste.",
       "unit": "tortillas",
       "math": "An adult has between 1.7 and 1.9 m² of body surface: we take 1.8 m². A tortilla 15 cm across has π × 0.075² ≈ 0.01767 m². 1.8 ÷ 0.01767 ≈ 101.9 tortillas.",
       "assumptions": "Average body surface area of an adult, 1.8 m². 15 cm tortillas; we compare only area, without counting the gaps circles leave when they touch.",
@@ -97,9 +97,9 @@
       "reasoning": {
         "heading": "Compare your skin with a plate of tacos",
         "steps": [
-          "An adult’s skin, spread out, covers almost two square meters: about the size of a door.",
+          "An adult's skin, spread out, covers almost two square meters: about the size of a door.",
           "A taco tortilla is a bit smaller than a dessert plate, about 0.02 m². 1.8 divided by 0.02 gives about 90 tortillas.",
-          "With the exact area, you get 101.9 tortillas: about a hundred, or eight packs of twelve and change. If you count the gaps between circles, you’d need quite a few more."
+          "With the exact area, you get 101.9 tortillas: about a hundred, or eight packs of twelve and change. If you count the gaps between circles, you'd need quite a few more."
         ]
       }
     }

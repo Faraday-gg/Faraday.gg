@@ -5,11 +5,11 @@
     "archivo-2026-10-25-1": {
       "revision": 2,
       "tag": "Tower of dishes",
-      "title": "How many Burj Khalifas would it take to match a stack of every plate you’ll wash in your life?",
-      "detail": "Starting at age 12, wash four plates a day (breakfast, lunch, dinner, and that dessert nobody admits to). Stack them instead of putting them away. Use Spain’s life expectancy and plates 2 cm thick. No dishwashers.",
+      "title": "How many Burj Khalifas would it take to match a stack of every plate you'll wash in your life?",
+      "detail": "Starting at age 12, wash four plates a day (breakfast, lunch, dinner, and that dessert nobody admits to). Stack them instead of putting them away. Use Spain's life expectancy and plates 2 cm thick. No dishwashers.",
       "unit": "Burj Khalifas",
-      "math": "Life expectancy at birth in Spain was 84.05 years in 2025. Starting at 12, that’s 72.05 × 365.25 × 4 ≈ 105,265 plates. 105,265 × 0.02 m ≈ 2,105 m. 2,105 ÷ 828 ≈ 2.54 Burj Khalifas.",
-      "assumptions": "Wash four plates every day from age 12 to average life expectancy. Stack 2 cm plates with no gaps. Use the Burj Khalifa’s architectural height of 828 m.",
+      "math": "Life expectancy at birth in Spain was 84.05 years in 2025. Starting at 12, that's 72.05 × 365.25 × 4 ≈ 105,265 plates. 105,265 × 0.02 m ≈ 2,105 m. 2,105 ÷ 828 ≈ 2.54 Burj Khalifas.",
+      "assumptions": "Wash four plates every day from age 12 to average life expectancy. Stack 2 cm plates with no gaps. Use the Burj Khalifa's architectural height of 828 m.",
       "confidence": "Documented figure + model",
       "sources": [
         {
@@ -25,7 +25,7 @@
         "heading": "Plates times thickness, divided by a skyscraper",
         "steps": [
           "Four plates a day for about 70 years gives roughly 100,000 plates.",
-          "100,000 plates at 2 cm each make a 2 km stack. The Burj Khalifa stands just under 1 km tall, so that’s two or three.",
+          "100,000 plates at 2 cm each make a 2 km stack. The Burj Khalifa stands just under 1 km tall, so that's two or three.",
           "At a life expectancy of 84.05 years, you get 105,265 plates, 2,105 m, and 2.54 Burj Khalifas. Thicker soup plates would make the tower taller."
         ]
       },
@@ -63,12 +63,12 @@
       "detail": "Shrink the universe until the Sun fits in a fruit bowl. Our nearest neighboring star would be another piece of fruit… somewhere.",
       "unit": "km",
       "math": "The Sun is about 1.4 million km across (NASA). Proxima Centauri is about 4.25 light-years away, roughly 40 trillion km (NASA). The scale is 0.08 m ÷ 1,400,000,000 m. 40,000,000,000,000 km × 0.08 ÷ 1,400,000,000 ≈ 2,286 km.",
-      "assumptions": "Use a rounded solar diameter and distance. NASA’s 40.208 trillion km would give about 2,298 km, almost the same.",
+      "assumptions": "Use a rounded solar diameter and distance. NASA's 40.208 trillion km would give about 2,298 km, almost the same.",
       "confidence": "Documented figure + scale model",
       "sources": [
         {
           "title": "NASA Science · Sun facts",
-          "fact": "The Sun’s diameter is about 1.4 million kilometers."
+          "fact": "The Sun's diameter is about 1.4 million kilometers."
         },
         {
           "title": "NASA Goddard · The Nearest Neighbor Star",
@@ -78,7 +78,7 @@
       "reasoning": {
         "heading": "First the scale, then the distance",
         "steps": [
-          "If the Sun is an orange, Earth is a grain of sand a few meters away. Where’s the next star? Across town?",
+          "If the Sun is an orange, Earth is a grain of sand a few meters away. Where's the next star? Across town?",
           "At 8 cm per 1.4 million km, 1 cm represents 175,000 km. Divide 40 trillion km by 175,000 km per cm for 230 million cm, about 2,300 km.",
           "You get 2,286 km. Put the orange in Madrid and Proxima would be in another country. In between, almost nothing."
         ]
@@ -120,7 +120,7 @@
       "reasoning": {
         "heading": "Bridge length divided by sheep length",
         "steps": [
-          "Sydney’s bridge is huge, but you can walk across in a quarter of an hour. Call it just over 1 km. A sheep is just over a meter long.",
+          "Sydney's bridge is huge, but you can walk across in a quarter of an hour. Call it just over 1 km. A sheep is just over a meter long.",
           "1,000 m divided by 1 m gives about 1,000 sheep. Think a thousand.",
           "With 1,149 m and 1.2 m per sheep, you get about 958. About 420 would fit under the arch alone."
         ]

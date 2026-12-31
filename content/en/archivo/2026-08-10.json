@@ -5,11 +5,11 @@
     "archivo-2026-08-10-1": {
       "revision": 2,
       "tag": "Tower of toast",
-      "title": "If you stacked every slice of toast you’ll eat in your life, how many stories tall would the tower be?",
-      "detail": "One slice a day from age 3 to Spain’s life expectancy, with 12 mm slices of sandwich bread and 3 m stories. Butter stays off the tower.",
+      "title": "If you stacked every slice of toast you'll eat in your life, how many stories tall would the tower be?",
+      "detail": "One slice a day from age 3 to Spain's life expectancy, with 12 mm slices of sandwich bread and 3 m stories. Butter stays off the tower.",
       "unit": "stories",
-      "math": "Life expectancy in Spain is 84.05 years (INE, Spain’s statistics office, 2025). From age 3, that leaves 81.05 years × 365.25 days ≈ 29,604 slices. At 12 mm each, the stack is about 355 m tall: at 3 m per story, that’s about 118 stories.",
-      "assumptions": "We assume one slice a day from age three, 12 mm slices, and 3 m stories. The stack doesn’t squash.",
+      "math": "Life expectancy in Spain is 84.05 years (INE, Spain's statistics office, 2025). From age 3, that leaves 81.05 years × 365.25 days ≈ 29,604 slices. At 12 mm each, the stack is about 355 m tall: at 3 m per story, that's about 118 stories.",
+      "assumptions": "We assume one slice a day from age three, 12 mm slices, and 3 m stories. The stack doesn't squash.",
       "confidence": "Documented figure + model",
       "sources": [
         {
@@ -22,7 +22,7 @@
         "steps": [
           "INE puts life expectancy at birth in Spain at 84.05 years for 2025. We use that figure for a hypothetical life, with one slice of toast a day from age three.",
           "81 years hold almost 30,000 slices of toast. At 12 mm each, the stack just clears 350 m.",
-          "Every 250 slices add up to three meters, one story in our model. Dividing about 29,600 by 250 gives about 118 stories. With one slice every other day, you’d get 59."
+          "Every 250 slices add up to three meters, one story in our model. Dividing about 29,600 by 250 gives about 118 stories. With one slice every other day, you'd get 59."
         ]
       },
       "calc": {
@@ -59,7 +59,7 @@
       "detail": "Count only the 90 minutes of regulation time, with no stoppage time or halftime, in a healthy adult. Bone marrow never sits on the bench.",
       "unit": "cells",
       "math": "An adult makes about 2.4 million red blood cells per second. A match has 90 × 60 = 5,400 seconds: 2,400,000 × 5,400 ≈ 12.96 billion cells.",
-      "assumptions": "We use the average production rate of an adult at rest. It varies with the person, the altitude, or a recent bleed, and we don’t add stoppage time or halftime.",
+      "assumptions": "We use the average production rate of an adult at rest. It varies with the person, the altitude, or a recent bleed, and we don't add stoppage time or halftime.",
       "confidence": "Documented figure + model",
       "sources": [
         {
@@ -79,16 +79,16 @@
     "archivo-2026-08-10-3": {
       "revision": 2,
       "tag": "Bench with a view",
-      "title": "How many people can sit on the wavy bench at Barcelona’s Park Güell?",
-      "detail": "Share out Gaudí’s famous mosaic bench on the park’s main terrace at 50 cm per person. No lying down for a siesta.",
+      "title": "How many people can sit on the wavy bench at Barcelona's Park Güell?",
+      "detail": "Share out Gaudí's famous mosaic bench on the park's main terrace at 50 cm per person. No lying down for a siesta.",
       "unit": "people",
       "math": "The wavy bench is 150 m long. At 0.5 m per person: 150 ÷ 0.5 = 300 people seated.",
-      "assumptions": "We measure the bench along its curves, since that’s where people sit, and give each person 50 cm. Many websites say 110 m: that’s roughly the edge of the terrace without counting the waves.",
+      "assumptions": "We measure the bench along its curves, since that's where people sit, and give each person 50 cm. Many websites say 110 m: that's roughly the edge of the terrace without counting the waves.",
       "confidence": "Documented figure + model",
       "sources": [
         {
           "title": "Universitat Politècnica de Catalunya · Parc Güell",
-          "fact": "The park’s main terrace is bordered by a wavy bench 150 m long."
+          "fact": "The park's main terrace is bordered by a wavy bench 150 m long."
         },
         {
           "title": "OpenStreetMap · Banc del Park Güell",
@@ -100,7 +100,7 @@
         "steps": [
           "The bench runs around a large terrace. In a straight line it would be about 100 meters, but the curves stretch it quite a bit.",
           "At half a meter per person, each meter seats two. 100 meters would seat 200 people; with the curves, a few more.",
-          "The documented 150 meters seat 300 people. In practice, there’s always someone taking up two spots with a backpack."
+          "The documented 150 meters seat 300 people. In practice, there's always someone taking up two spots with a backpack."
         ]
       },
       "calc": {

@@ -5,7 +5,7 @@
     "archivo-2026-09-09-1": {
       "revision": 1,
       "tag": "Bumper-to-bumper viaduct",
-      "title": "How many cars in a line fit on France’s Millau Viaduct?",
+      "title": "How many cars in a line fit on France's Millau Viaduct?",
       "detail": "A single lane, 4.5 m cars, and a one-meter gap between them. The perfect traffic jam, 270 m above the Tarn River.",
       "unit": "cars",
       "math": "The deck is 2,460 m long. Each car with its gap takes up 4.5 + 1 = 5.5 m. 2,460 ÷ 5.5 ≈ 447 cars.",
@@ -35,13 +35,13 @@
       "title": "How many stacked Eiffel Towers would it take to reach the summit of Aconcagua, in Argentina?",
       "detail": "We put one Eiffel Tower on top of another, antenna included, from sea level to the roof of the Americas. The elevator only goes up the first one.",
       "unit": "Eiffel Towers",
-      "math": "Aconcagua’s official height is 6,960.8 m, and the Eiffel Tower is 330 m tall with its antenna. 6,960.8 ÷ 330 ≈ 21.1 towers.",
-      "assumptions": "Height from sea level. We use the official height from the Universidad Nacional de Cuyo and Argentina’s mapping agency, IGN; other sources give up to 6,967 m, which barely changes the result.",
+      "math": "Aconcagua's official height is 6,960.8 m, and the Eiffel Tower is 330 m tall with its antenna. 6,960.8 ÷ 330 ≈ 21.1 towers.",
+      "assumptions": "Height from sea level. We use the official height from the Universidad Nacional de Cuyo and Argentina's mapping agency, IGN; other sources give up to 6,967 m, which barely changes the result.",
       "confidence": "Documented figure",
       "sources": [
         {
           "title": "Wikipedia · Aconcagua",
-          "fact": "Aconcagua’s official height, 6,960.8 m, was set by the Universidad Nacional de Cuyo and Argentina’s IGN with GPS measurements from 2011 and 2012."
+          "fact": "Aconcagua's official height, 6,960.8 m, was set by the Universidad Nacional de Cuyo and Argentina's IGN with GPS measurements from 2011 and 2012."
         },
         {
           "title": "Wikipedia · Torre Eiffel",
@@ -60,7 +60,7 @@
     "archivo-2026-09-09-3": {
       "revision": 1,
       "tag": "All of humanity doing math",
-      "title": "If all of humanity did one calculation per second, how many days would it take to match one second of the world’s most powerful supercomputer?",
+      "title": "If all of humanity did one calculation per second, how many days would it take to match one second of the world's most powerful supercomputer?",
       "detail": "Eight point three billion people doing one calculation per second, without sleeping or slipping up. On the other side, LineShine, No. 1 on the June 2026 TOP500 list. Calculators are banned.",
       "unit": "days",
       "math": "LineShine reaches 2,198.4 PFlop/s, or 2.1984 × 10¹⁸ operations per second. Split among 8.3 billion people, each would have to do 264.9 million operations: 264,867,470 s ÷ 86,400 ≈ 3,066 days.",

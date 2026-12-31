@@ -34,7 +34,7 @@
         ]
       },
       "calc": {
-        "intro": "Divide the train’s speed by the snail’s, both in millimeters per second.",
+        "intro": "Divide the train's speed by the snail's, both in millimeters per second.",
         "rows": [
           {
             "label": "Speed of the Shinkansen",
@@ -59,11 +59,11 @@
     "archivo-2026-09-05-2": {
       "revision": 2,
       "tag": "Bridge with a hinge",
-      "title": "How many times a year does London’s Tower Bridge lift to let ships through?",
-      "detail": "London’s Tower Bridge raises its two leaves to let tall ships through on the Thames. We count every lift in a year, from April 2025 to March 2026; the red buses wait.",
+      "title": "How many times a year does London's Tower Bridge lift to let ships through?",
+      "detail": "London's Tower Bridge raises its two leaves to let tall ships through on the Thames. We count every lift in a year, from April 2025 to March 2026; the red buses wait.",
       "unit": "lifts",
-      "math": "According to the annual report of the foundation that runs the bridge, it lifted 525 times from April 2025 to March 2026. That’s 525 ÷ 365 ≈ 1.4 lifts a day.",
-      "assumptions": "This is the official count for fiscal year 2025-2026. It changes every year with ship traffic: the year before, it was 570. One page on the bridge’s website mentions about 850, far above both counts.",
+      "math": "According to the annual report of the foundation that runs the bridge, it lifted 525 times from April 2025 to March 2026. That's 525 ÷ 365 ≈ 1.4 lifts a day.",
+      "assumptions": "This is the official count for fiscal year 2025-2026. It changes every year with ship traffic: the year before, it was 570. One page on the bridge's website mentions about 850, far above both counts.",
       "confidence": "Documented figure",
       "sources": [
         {
@@ -80,11 +80,11 @@
         }
       ],
       "reasoning": {
-        "heading": "From one ship to a year’s calendar",
+        "heading": "From one ship to a year's calendar",
         "steps": [
-          "The bridge is one of London’s icons, and closing it to traffic is a hassle, so it won’t open every hour.",
-          "If it opens once or twice a day, that’s between 365 and 730 lifts a year.",
-          "The official 2025-2026 count is 525: a bit more than one a day. If you catch it with its leaves up, you’ll have to wait."
+          "The bridge is one of London's icons, and closing it to traffic is a hassle, so it won't open every hour.",
+          "If it opens once or twice a day, that's between 365 and 730 lifts a year.",
+          "The official 2025-2026 count is 525: a bit more than one a day. If you catch it with its leaves up, you'll have to wait."
         ]
       },
       "calc": {

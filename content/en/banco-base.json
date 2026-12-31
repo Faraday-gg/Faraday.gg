@@ -4,10 +4,10 @@
       "revision": 2,
       "tag": "Beach geometry",
       "title": "How many towels would cover all the sand on Las Canteras beach in Gran Canaria?",
-      "detail": "A whole beach claimed before breakfast. Use 80 × 150 cm towels, with no aisles or overlaps. We estimate equivalent area; the tide won’t sit still.",
+      "detail": "A whole beach claimed before breakfast. Use 80 × 150 cm towels, with no aisles or overlaps. We estimate equivalent area; the tide won't sit still.",
       "unit": "towels",
       "math": "An approximate strip of 3,100 × 50 m comes to 155,000 m². Each towel takes up 1.2 m²: about 129,000 towels.",
-      "assumptions": "A rectangular model with an average width of 50 m. It isn’t an actual capacity or a measurement of the sand available today; the width changes by section and tide.",
+      "assumptions": "A rectangular model with an average width of 50 m. It isn't an actual capacity or a measurement of the sand available today; the width changes by section and tide.",
       "confidence": "Rough model",
       "sources": [
         {
@@ -15,7 +15,7 @@
           "fact": "Reference length of the beach: 3,100 meters."
         },
         {
-          "title": "ULPGC · classification of Gran Canaria’s beaches, 2004",
+          "title": "ULPGC · classification of Gran Canaria's beaches, 2004",
           "fact": "The table entry for Las Canteras gives 3,100 m of length and 50 m of width."
         }
       ],
@@ -23,7 +23,7 @@
         "heading": "Start with the sand, not with counting towels",
         "steps": [
           "The beach looks incredibly long, but what we need is its area. A reasonable first guess would be about 3 km long and a few tens of meters wide. With 50 m you get 150,000 m².",
-          "A spread-out towel takes up a little over a square meter. If you give it 1.2 m², dividing 150,000 by 1.2 leaves about 125,000. We already know we’re talking about hundreds of thousands, not thousands.",
+          "A spread-out towel takes up a little over a square meter. If you give it 1.2 m², dividing 150,000 by 1.2 leaves about 125,000. We already know we're talking about hundreds of thousands, not thousands.",
           "Refining with the documented length of 3,100 m, we get 129,167 equivalent towels. Width rules: if the beach were 20% narrower or wider, the result would also change by 20%. The tide adds more uncertainty than the last decimal."
         ]
       },
@@ -37,8 +37,8 @@
       "title": "How many Spanish hams would weigh as much as the International Space Station?",
       "detail": "The largest object ever built in orbit, measured in the official unit of Spanish weddings: the cured leg of ham. Assume whole hams of 7 kg.",
       "unit": "hams",
-      "math": "The ISS’s reference mass is 419,725 kg. Divided by 7 kg per ham, that’s approximately 60,000 hams.",
-      "assumptions": "We compare masses. Each ham weighs exactly 7 kg in our model; we’re not claiming that’s the universal weight of a ham.",
+      "math": "The ISS's reference mass is 419,725 kg. Divided by 7 kg per ham, that's approximately 60,000 hams.",
+      "assumptions": "We compare masses. Each ham weighs exactly 7 kg in our model; we're not claiming that's the universal weight of a ham.",
       "confidence": "Documented figure + model",
       "sources": [
         {
@@ -47,11 +47,11 @@
         }
       ],
       "reasoning": {
-        "heading": "First picture what you’re weighing",
+        "heading": "First picture what you're weighing",
         "steps": [
-          "The solar panels look enormous, but they’re thin: don’t picture the station as a solid block of metal. The mass is concentrated in modules, structure, and equipment. A plausible starting point is several hundred metric tons.",
-          "Let’s try 400 metric tons and a ham of about 7 kg. In kilos that’s 400,000; divided by 7, it comes to about 57,000 hams. The reference figure should be around there.",
-          "NASA publishes a reference mass of 419,725 kg. With our 7 kg ham you get 59,960.71 equivalent hams: in useful terms, about 60,000. The ISS’s mass isn’t fixed: docked vehicles and cargo make it vary."
+          "The solar panels look enormous, but they're thin: don't picture the station as a solid block of metal. The mass is concentrated in modules, structure, and equipment. A plausible starting point is several hundred metric tons.",
+          "Let's try 400 metric tons and a ham of about 7 kg. In kilos that's 400,000; divided by 7, it comes to about 57,000 hams. The reference figure should be around there.",
+          "NASA publishes a reference mass of 419,725 kg. With our 7 kg ham you get 59,960.71 equivalent hams: in useful terms, about 60,000. The ISS's mass isn't fixed: docked vehicles and cargo make it vary."
         ]
       },
       "image": {
@@ -61,11 +61,11 @@
     "piloto-v2-3": {
       "revision": 2,
       "tag": "Art and stationery",
-      "title": "How many sticky notes would it take to cover Picasso’s Guernica?",
+      "title": "How many sticky notes would it take to cover Picasso's Guernica?",
       "detail": "An office meeting that got out of hand. Square notes, 7.6 cm per side; count equivalent area, and feel free to trim them at the edges.",
       "unit": "notes",
       "math": "The canvas measures 349.3 × 776.6 cm: about 271,266 cm². Each note takes up 57.76 cm². Result: about 4,696 notes.",
-      "assumptions": "No frame, gaps, or overlaps. We divide areas; we don’t work out a grid of whole notes.",
+      "assumptions": "No frame, gaps, or overlaps. We divide areas; we don't work out a grid of whole notes.",
       "confidence": "Documented figure + model",
       "sources": [
         {
@@ -76,9 +76,9 @@
       "reasoning": {
         "heading": "Count rows and columns, even if you multiply areas later",
         "steps": [
-          "Guernica is a mural, not a living-room picture: think about 8 m wide and 3.5 m tall. That’s close to 28 m².",
-          "A typical square note is around 7 or 8 cm per side. At 8 cm, about 12.5 fit per meter in each direction: around 156 per m². Multiplied by 28, that’s about 4,400.",
-          "The museum’s dimensions are 7.766 × 3.493 m. Taking notes of 0.076 m, the ratio of areas gives 4,696.44. The result depends on that note size; the side counts squared. Here we count equivalent area and allow trimming at the edges."
+          "Guernica is a mural, not a living-room picture: think about 8 m wide and 3.5 m tall. That's close to 28 m².",
+          "A typical square note is around 7 or 8 cm per side. At 8 cm, about 12.5 fit per meter in each direction: around 156 per m². Multiplied by 28, that's about 4,400.",
+          "The museum's dimensions are 7.766 × 3.493 m. Taking notes of 0.076 m, the ratio of areas gives 4,696.44. The result depends on that note size; the side counts squared. Here we count equivalent area and allow trimming at the edges."
         ]
       },
       "image": {
@@ -88,7 +88,7 @@
     "piloto-v2-4": {
       "revision": 2,
       "tag": "A whole country in line",
-      "title": "While you spend a minute looking for your boarding pass, how many passengers pass through Spain’s airports?",
+      "title": "While you spend a minute looking for your boarding pass, how many passengers pass through Spain's airports?",
       "detail": "Use the average for all of 2024 across the Spanish network of Aena, the airport operator, at any time of day. Count passenger records, not unique people.",
       "unit": "passengers/min",
       "math": "Aena recorded 309,332,069 passengers in Spain in 2024. Since it was a leap year: 366 × 24 × 60 = 527,040 minutes. Average: about 587 passengers per minute.",
@@ -105,7 +105,7 @@
         "steps": [
           "First think how many passengers big airports like Madrid and Barcelona might add up to, then add the vacation ones and the rest. Hundreds of millions a year is a reasonable scale.",
           "A year has a little over half a million minutes. If you guessed 300 million records a year, the mental division 300,000,000 ÷ 500,000 gives about 600 per minute.",
-          "Aena’s figure for Spain is 309,332,069. Since 2024 had 366 days, we use 527,040 minutes and get 586.92. That doesn’t mean exactly 587 pass through every minute, or that they’re all different people."
+          "Aena's figure for Spain is 309,332,069. Since 2024 had 366 days, we use 527,040 minutes and get 586.92. That doesn't mean exactly 587 pass through every minute, or that they're all different people."
         ]
       },
       "image": {
@@ -116,9 +116,9 @@
       "revision": 2,
       "tag": "Canary Islands haute cuisine",
       "title": "How many stacked Spanish omelettes would you need to match the elevation of Mount Teide?",
-      "detail": "Start from sea level, not from the parking lot of Spain’s highest peak. Each omelette is 4 cm thick and none get squashed. Whether they have onion is irrelevant to this calculation.",
+      "detail": "Start from sea level, not from the parking lot of Spain's highest peak. Each omelette is 4 cm thick and none get squashed. Whether they have onion is irrelevant to this calculation.",
       "unit": "omelettes",
-      "math": "IGN, Spain’s mapping agency, gives an elevation of 3,715 m. At 0.04 m per omelette: 3,715 ÷ 0.04 = 92,875 omelettes.",
+      "math": "IGN, Spain's mapping agency, gives an elevation of 3,715 m. At 0.04 m per omelette: 3,715 ÷ 0.04 = 92,875 omelettes.",
       "assumptions": "An ideal vertical column from sea level. The 4 cm is a condition of the game.",
       "confidence": "Documented figure + model",
       "sources": [
@@ -128,10 +128,10 @@
         }
       ],
       "reasoning": {
-        "heading": "The great onion debate doesn’t change the height",
+        "heading": "The great onion debate doesn't change the height",
         "steps": [
           "Remember that Teide rises almost 4 km above the sea. A thick omelette may be a few centimeters tall; you need to put both sizes in the same unit.",
-          "With 4,000 m and 4 cm omelettes, each meter needs 25 omelettes. So 4,000 × 25 takes us to 100,000. That’s the scale before fine-tuning.",
+          "With 4,000 m and 4 cm omelettes, each meter needs 25 omelettes. So 4,000 × 25 takes us to 100,000. That's the scale before fine-tuning.",
           "IGN puts the summit at 3,715 m. Dividing by 0.04 gives 92,875. This is an ideal stack from sea level: from the visible base of the mountain, it would be a different question."
         ]
       },
@@ -142,10 +142,10 @@
     "piloto-v2-6": {
       "revision": 2,
       "tag": "The field, with extra cheese",
-      "title": "How many medium pizzas would add up to the same area as the grass at Real Madrid’s Bernabéu stadium?",
+      "title": "How many medium pizzas would add up to the same area as the grass at Real Madrid's Bernabéu stadium?",
       "detail": "Pizzas 32 cm in diameter. Compare areas, as if you could rearrange the dough with no waste. No need to work out how to fit circles together.",
       "unit": "pizzas",
-      "math": "The field measures 105 × 68 m: 7,140 m². A pizza takes up π × 0.16² ≈ 0.0804 m². You’d need about 88,779 pizzas.",
+      "math": "The field measures 105 × 68 m: 7,140 m². A pizza takes up π × 0.16² ≈ 0.0804 m². You'd need about 88,779 pizzas.",
       "assumptions": "Only the playing field. Equivalent area, ignoring the gaps between circles.",
       "confidence": "Documented figure + model",
       "sources": [
@@ -158,8 +158,8 @@
         "heading": "A pizza is smaller than it looks in the box",
         "steps": [
           "A large soccer field is around 100 × 70 m: about 7,000 m². A medium pizza is approximately a third of a meter in diameter.",
-          "Its radius is around 0.16 m; square it and multiply by π and you get about 0.08 m². You’d need around twelve and a half pizzas per square meter.",
-          "The documented field measures 105 × 68 m. With pizzas 32 cm in diameter: 7,140 ÷ (π × 0.16²) = 88,778.62. That’s about 89,000 pizzas of equivalent area. We’re not packing circles without gaps."
+          "Its radius is around 0.16 m; square it and multiply by π and you get about 0.08 m². You'd need around twelve and a half pizzas per square meter.",
+          "The documented field measures 105 × 68 m. With pizzas 32 cm in diameter: 7,140 ÷ (π × 0.16²) = 88,778.62. That's about 89,000 pizzas of equivalent area. We're not packing circles without gaps."
         ]
       },
       "image": {
@@ -170,9 +170,9 @@
       "revision": 2,
       "tag": "Royal hotel, extended stay",
       "title": "If you slept in a different room of the Royal Palace of Madrid every night, how many years would it take before you repeated one?",
-      "detail": "We assume every room can fit a bed. Including the ones that clearly shouldn’t. 365-day years.",
+      "detail": "We assume every room can fit a bed. Including the ones that clearly shouldn't. 365-day years.",
       "unit": "years",
-      "math": "The city’s inventory lists 3,418 rooms. One per night: 3,418 ÷ 365 ≈ 9.36 years.",
+      "math": "The city's inventory lists 3,418 rooms. One per night: 3,418 ÷ 365 ≈ 9.36 years.",
       "assumptions": "We go through the 3,418 rooms just once and treat them all as usable bedrooms.",
       "confidence": "Documented count + model",
       "sources": [
@@ -182,11 +182,11 @@
         }
       ],
       "reasoning": {
-        "heading": "Don’t mistake a palace for a small hotel",
+        "heading": "Don't mistake a palace for a small hotel",
         "steps": [
-          "The facade already hints at hundreds of windows and several floors. If you imagine a few dozen rooms in each wing and level, it’s easy to reach thousands.",
+          "The facade already hints at hundreds of windows and several floors. If you imagine a few dozen rooms in each wing and level, it's easy to reach thousands.",
           "A useful mental clue after making that guess: a thousand nights is almost three years. A palace with about 3,000 rooms would have you switching rooms for about eight years.",
-          "The city’s count is 3,418. At one room a night and 365-day years, that gives 9.364 years. Not all of them are bedrooms: the fun of the scenario is allowing a bed in every one."
+          "The city's count is 3,418. At one room a night and 365-day years, that gives 9.364 years. Not all of them are bedrooms: the fun of the scenario is allowing a bed in every one."
         ]
       },
       "image": {
@@ -197,7 +197,7 @@
       "revision": 2,
       "tag": "Paris in office supplies",
       "title": "How many paper clips would weigh as much as the metal structure of the Eiffel Tower?",
-      "detail": "All the tower’s iron, expressed in 1-gram paper clips. The stationery store would like to know if you need a bag.",
+      "detail": "All the tower's iron, expressed in 1-gram paper clips. The stationery store would like to know if you need a bag.",
       "unit": "paper clips",
       "math": "The metal structure weighs about 7,300 metric tons. A metric ton is a million grams: 7.3 billion paper clips of 1 g.",
       "assumptions": "Only the metal structure, not the total weight with its installations. An ideal 1 g paper clip.",
@@ -212,8 +212,8 @@
         "heading": "The structure looks light, but it adds up to thousands of metric tons",
         "steps": [
           "The tower is a lattice, so estimating it as a solid block of iron would give a crazy number. Even with all those gaps, thousands of metric tons makes sense.",
-          "If you try 7,000 metric tons, each one equals a million one-gram paper clips. Just add six zeros and we’re already in the billions.",
-          "The official source gives 7,300 metric tons for the metal structure. That equals 7,300,000,000 paper clips of 1 g. Elevators, shops, and other installations are part of the tower’s total weight, which we don’t count here."
+          "If you try 7,000 metric tons, each one equals a million one-gram paper clips. Just add six zeros and we're already in the billions.",
+          "The official source gives 7,300 metric tons for the metal structure. That equals 7,300,000,000 paper clips of 1 g. Elevators, shops, and other installations are part of the tower's total weight, which we don't count here."
         ]
       },
       "image": {
@@ -224,7 +224,7 @@
       "revision": 2,
       "tag": "Emergency architecture",
       "title": "How many stacked toilet paper rolls would reach the tip of the Sagrada Família?",
-      "detail": "Standing upright, one on top of another, at 10 cm per roll. It’s the most architectural panic buy in Barcelona.",
+      "detail": "Standing upright, one on top of another, at 10 cm per roll. It's the most architectural panic buy in Barcelona.",
       "unit": "rolls",
       "math": "The Tower of Jesus Christ reaches 172.5 m. At 0.10 m per roll, you need 1,725 rolls.",
       "assumptions": "Design height of the main tower, including the cross. Ideal rolls 10 cm wide, with no squashing.",
@@ -238,7 +238,7 @@
       "reasoning": {
         "heading": "Think how many rolls make a meter",
         "steps": [
-          "The basilica’s main tower is on the scale of a building dozens of floors tall: more than a hundred meters, but not a kilometer.",
+          "The basilica's main tower is on the scale of a building dozens of floors tall: more than a hundred meters, but not a kilometer.",
           "A standing roll is approximately as tall as a hand is wide. If you take 10 cm of height, you need ten rolls per meter. A first guess of 170 m would give 1,700 rolls.",
           "The design height, including the cross, is 172.5 m. At 0.10 m per roll, the model gives 1,725. Real rolls vary in width and would also get squashed: both are left out of the ideal stack."
         ]
@@ -263,7 +263,7 @@
         }
       ],
       "reasoning": {
-        "heading": "Kilometers will fool you if you don’t turn them into meters",
+        "heading": "Kilometers will fool you if you don't turn them into meters",
         "steps": [
           "The Moon is several hundred thousand kilometers away. A croquette fits in your hand: on the order of a tenth of a meter. There are a great many croquettes in a single kilometer.",
           "With a round distance of 400,000 km and 10 cm croquettes, you get 10,000 croquettes per kilometer. Multiply and you reach about 4 billion.",
@@ -278,7 +278,7 @@
       "revision": 2,
       "tag": "A bath before takeoff",
       "title": "How many bathtubs could you fill with the fuel an Airbus A380 can hold?",
-      "detail": "150-liter bathtubs, filled to the brim. Compare volumes: nobody’s going to bathe in kerosene.",
+      "detail": "150-liter bathtubs, filled to the brim. Compare volumes: nobody's going to bathe in kerosene.",
       "unit": "bathtubs",
       "math": "The documented maximum capacity is 320,000 liters. At 150 liters per bathtub: about 2,133 bathtubs.",
       "assumptions": "Maximum tank capacity, not the fuel burned on a flight. An ideal 150-liter bathtub.",
@@ -292,9 +292,9 @@
       "reasoning": {
         "heading": "Start by imagining a flight of many hours",
         "steps": [
-          "An A380 carries hundreds of passengers very far. Its tanks won’t be on the scale of a car’s: think hundreds of thousands of liters.",
+          "An A380 carries hundreds of passengers very far. Its tanks won't be on the scale of a car's: think hundreds of thousands of liters.",
           "If you guess 300,000 liters and a large bathtub needs about 150, the division is easy: 300,000 ÷ 150 = 2,000.",
-          "Airbus documents a maximum capacity of 320,000 L. Dividing by 150 L gives 2,133.33 equivalent bathtubs. Maximum capacity and fuel burned on a flight aren’t the same thing."
+          "Airbus documents a maximum capacity of 320,000 L. Dividing by 150 L gives 2,133.33 equivalent bathtubs. Maximum capacity and fuel burned on a flight aren't the same thing."
         ]
       },
       "image": {
@@ -321,7 +321,7 @@
         "steps": [
           "With two bricks you can already shift one relative to the other. As you add more, vertical positions, side positions, and branches appear. The number grows much faster than six times the count for two bricks.",
           "Once you suspect hundreds of millions of builds, compare that with time: a year has about 30 million seconds. A billion tries would take a little over thirty years.",
-          "LEGO House cites 915,103,765 standard builds with six identical bricks. At one per second and 365-day years, that’s 29.018 years. We’re not counting bricks tilted at arbitrary angles or the time to take them apart."
+          "LEGO House cites 915,103,765 standard builds with six identical bricks. At one per second and 365-day years, that's 29.018 years. We're not counting bricks tilted at arbitrary angles or the time to take them apart."
         ]
       },
       "image": {
@@ -330,39 +330,39 @@
     },
     "piloto-v2-13": {
       "revision": 2,
-      "tag": "Patience isn’t enough either",
-      "title": "A computer checks a billion Rubik’s Cube positions per second. How many years would it take to see them all?",
-      "detail": "A classic 3 × 3 cube, only positions you can reach by turning its faces, with no repeats. Maybe it’s better to learn an algorithm. 365-day years.",
+      "tag": "Patience isn't enough either",
+      "title": "A computer checks a billion Rubik's Cube positions per second. How many years would it take to see them all?",
+      "detail": "A classic 3 × 3 cube, only positions you can reach by turning its faces, with no repeats. Maybe it's better to learn an algorithm. 365-day years.",
       "unit": "years",
       "math": "There are 43,252,003,274,489,856,000 legal positions. At 1 billion per second: about 1,371.5 years.",
       "assumptions": "An ideal exhaustive search, with no extra computing cost. This is not the time needed to solve a cube.",
       "confidence": "Mathematical count + model",
       "sources": [
         {
-          "title": "Imperial College London · project on the Rubik’s Cube",
+          "title": "Imperial College London · project on the Rubik's Cube",
           "fact": "The state space has 43,252,003,274,489,856,000 positions."
         }
       ],
       "reasoning": {
         "heading": "A billion per second is still slow at this scale",
         "steps": [
-          "A cube looks small, but you can swap and turn many pieces. Multiplying six faces isn’t enough: each turn rearranges positions that interact with each other.",
+          "A cube looks small, but you can swap and turn many pieces. Multiplying six faces isn't enough: each turn rearranges positions that interact with each other.",
           "The number of legal states is around 4.3 × 10¹⁹. Even at 10⁹ per second, about 4.3 × 10¹⁰ seconds are left. Since a year has about 3.15 × 10⁷, we expect a little over a thousand years.",
-          "The exact count of states is 43,252,003,274,489,856,000. The model gives 1,371.512 years. That’s an imaginary exhaustive search; solving a particular cube doesn’t require visiting every position."
+          "The exact count of states is 43,252,003,274,489,856,000. The model gives 1,371.512 years. That's an imaginary exhaustive search; solving a particular cube doesn't require visiting every position."
         ]
       },
       "image": {
-        "alt": "Reference photo: Rubik’s Cube"
+        "alt": "Reference photo: Rubik's Cube"
       }
     },
     "piloto-v2-14": {
       "revision": 2,
       "tag": "The last-round pool",
       "title": "How many pools like the one at the Singapore World Aquatics Championships would the beer made in Spain in 2024 fill?",
-      "detail": "A whole year’s production, with no foam and no spills. The pool is the competition pool from Singapore 2025.",
+      "detail": "A whole year's production, with no foam and no spills. The pool is the competition pool from Singapore 2025.",
       "unit": "pools",
       "math": "41.29 million hectoliters equals 4.129 billion liters. The 50 × 26 × 3 m pool holds 3.9 million liters. Quotient: about 1,059 pools.",
-      "assumptions": "Production, not consumption or sales. We use the pool’s full geometric volume.",
+      "assumptions": "Production, not consumption or sales. We use the pool's full geometric volume.",
       "confidence": "Industry figures + model",
       "sources": [
         {
@@ -389,11 +389,11 @@
     "piloto-v2-15": {
       "revision": 2,
       "tag": "Gazpacho for the whole neighborhood",
-      "title": "How many liters of gazpacho could you make with the tomatoes from the 2024 Tomatina, Spain’s giant tomato fight?",
-      "detail": "Recipe model: half a kilo of tomatoes per liter of finished gazpacho. Imagine tomatoes fit for cooking and zero waste; the ones at the festival aren’t meant for eating.",
+      "title": "How many liters of gazpacho could you make with the tomatoes from the 2024 Tomatina, Spain's giant tomato fight?",
+      "detail": "Recipe model: half a kilo of tomatoes per liter of finished gazpacho. Imagine tomatoes fit for cooking and zero waste; the ones at the festival aren't meant for eating.",
       "unit": "liters",
-      "math": "The report on that edition by RTVE, Spain’s public broadcaster, puts the tomatoes at 120,000 kg. At 0.5 kg per finished liter: 240,000 liters of gazpacho.",
-      "assumptions": "An ideal recipe chosen for the calculation. It doesn’t describe any actual use of the tomatoes thrown in the battle.",
+      "math": "The report on that edition by RTVE, Spain's public broadcaster, puts the tomatoes at 120,000 kg. At 0.5 kg per finished liter: 240,000 liters of gazpacho.",
+      "assumptions": "An ideal recipe chosen for the calculation. It doesn't describe any actual use of the tomatoes thrown in the battle.",
       "confidence": "Event figure + model",
       "sources": [
         {
@@ -404,9 +404,9 @@
       "reasoning": {
         "heading": "A truck of tomatoes already suggests metric tons",
         "steps": [
-          "La Tomatina isn’t about a few crates from the market: there are several trucks. Guessing tens or hundreds of metric tons is a sensible way to start.",
+          "La Tomatina isn't about a few crates from the market: there are several trucks. Guessing tens or hundreds of metric tons is a sensible way to start.",
           "If you imagine 100 metric tons and half a kilo of tomatoes per finished liter of gazpacho, each kilo would give two liters. So about 100,000 kg would lead to 200,000 liters.",
-          "Reports on the 2024 edition put the tomatoes at 120,000 kg. With our ideal recipe of 0.5 kg per liter, you get 240,000 L. It’s a comparison: the tomatoes used at the festival aren’t reused for cooking."
+          "Reports on the 2024 edition put the tomatoes at 120,000 kg. With our ideal recipe of 0.5 kg per liter, you get 240,000 L. It's a comparison: the tomatoes used at the festival aren't reused for cooking."
         ]
       },
       "image": {
@@ -417,7 +417,7 @@
       "revision": 2,
       "tag": "The eternal book club",
       "title": "Reading one volume a week, how many years would it take you to finish the antique printed books in the library of El Escorial?",
-      "detail": "Count only the antique printed books that Spain’s royal heritage agency describes at this monastery-palace near Madrid. Count years of 52 weeks. Manuscripts aren’t invited to this club.",
+      "detail": "Count only the antique printed books that Spain's royal heritage agency describes at this monastery-palace near Madrid. Count years of 52 weeks. Manuscripts aren't invited to this club.",
       "unit": "years",
       "math": "40,000 volumes ÷ 52 books a year ≈ 769 years.",
       "assumptions": "The source says “up to 40,000”: the result is a rough guide. A set pace of one volume a week, whatever its size.",
@@ -431,9 +431,9 @@
       "reasoning": {
         "heading": "Think of shelves, not a list of titles",
         "steps": [
-          "A historic library with a great hall and several collections can hold tens of thousands of volumes. That’s the order of magnitude to estimate.",
+          "A historic library with a great hall and several collections can hold tens of thousands of volumes. That's the order of magnitude to estimate.",
           "At one book a week you read about fifty a year. Even 10,000 volumes would take two centuries; a collection several times larger takes many centuries.",
-          "Patrimonio Nacional describes up to 40,000 antique printed books. At 52 a year, that gives about 769.23 years. It’s a rough upper limit, not a promise that the catalog has exactly that many different titles."
+          "Patrimonio Nacional describes up to 40,000 antique printed books. At 52 a year, that gives about 769.23 years. It's a rough upper limit, not a promise that the catalog has exactly that many different titles."
         ]
       },
       "image": {
@@ -459,8 +459,8 @@
         "heading": "First turn the canal into a very long road",
         "steps": [
           "The canal crosses an entire isthmus. Thinking of about two hundred kilometers is far more reasonable than picturing a short city canal.",
-          "For a snail doing 4 m an hour, covering one kilometer takes 250 hours: more than ten days without stopping. Multiply that by about 200 km and you’re into several years.",
-          "The official length is 193.30 km. That’s 193,300 ÷ 4 = 48,325 hours; divided by 8,760 hours a year, it gives 5.5166 years. The snail’s speed is an ideal condition of the model, not a biological constant."
+          "For a snail doing 4 m an hour, covering one kilometer takes 250 hours: more than ten days without stopping. Multiply that by about 200 km and you're into several years.",
+          "The official length is 193.30 km. That's 193,300 ÷ 4 = 48,325 hours; divided by 8,760 hours a year, it gives 5.5166 years. The snail's speed is an ideal condition of the model, not a biological constant."
         ]
       },
       "image": {
@@ -474,8 +474,8 @@
       "detail": "One person per console. Include the whole Nintendo DS family and assume they all still work. The Nintendo 3DS belongs to a different family.",
       "unit": "people",
       "math": "Nintendo reports 154.02 million DS family consoles sold. One per person: 154,020,000 players.",
-      "assumptions": "These aren’t active users or consoles still in use; it’s a hypothetical situation with cumulative historical sales.",
-      "confidence": "Manufacturer’s historical sales",
+      "assumptions": "These aren't active users or consoles still in use; it's a hypothetical situation with cumulative historical sales.",
+      "confidence": "Manufacturer's historical sales",
       "sources": [
         {
           "title": "Nintendo · hardware units sold",
@@ -486,8 +486,8 @@
         "heading": "The useful clue is how many generations got to own one",
         "steps": [
           "The DS was a mass-market console and stayed on sale for many years. If you weigh up large markets and years of sales in your head, tens or hundreds of millions is a plausible guess.",
-          "A first pass might be about 15 million units a year for a decade: around 150 million. You don’t need to remember the exact figure to get the scale right.",
-          "Nintendo reports 154.02 million DS family consoles sold. At one person per console, that’s 154,020,000 hypothetical players. We don’t count the 3DS or claim that all those consoles still work."
+          "A first pass might be about 15 million units a year for a decade: around 150 million. You don't need to remember the exact figure to get the scale right.",
+          "Nintendo reports 154.02 million DS family consoles sold. At one person per console, that's 154,020,000 hypothetical players. We don't count the 3DS or claim that all those consoles still work."
         ]
       },
       "image": {
@@ -497,11 +497,11 @@
     "piloto-v2-19": {
       "revision": 2,
       "tag": "The line for El Gordo",
-      "title": "How many kilometers long would a line of every ticket issued for Spain’s 2024 Christmas lottery be?",
+      "title": "How many kilometers long would a line of every ticket issued for Spain's 2024 Christmas lottery be?",
       "detail": "Spaniards buy décimos: tickets for a one-tenth share of a number. Lay each one after the last, taking up 15 cm of the line. We count the whole issue, including the unsold ones. Talk about stretching your luck.",
       "unit": "km",
-      "math": "SELAE, Spain’s state lottery company, issued 193 million tickets. At 0.15 m per ticket: 28,950,000 m, that is, 28,950 km.",
-      "assumptions": "The 15 cm is the spacing chosen for the model, not a claim about the ticket’s physical size.",
+      "math": "SELAE, Spain's state lottery company, issued 193 million tickets. At 0.15 m per ticket: 28,950,000 m, that is, 28,950 km.",
+      "assumptions": "The 15 cm is the spacing chosen for the model, not a claim about the ticket's physical size.",
       "confidence": "Official issue + model",
       "sources": [
         {
@@ -524,24 +524,24 @@
     "piloto-v2-20": {
       "revision": 2,
       "tag": "The tap nobody turned off",
-      "title": "How many years would it take one tap to fill all of Earth’s oceans?",
-      "detail": "A tap running at 10 liters per minute, nonstop and with no evaporation. If you need to run an errand, you’ve got time. 365-day years.",
+      "title": "How many years would it take one tap to fill all of Earth's oceans?",
+      "detail": "A tap running at 10 liters per minute, nonstop and with no evaporation. If you need to run an errand, you've got time. 365-day years.",
       "unit": "years",
       "math": "NOAA estimates about 1.335 billion km³ of ocean water. Each km³ equals a trillion liters. At 10 L/min, it would take about 254 trillion years.",
-      "assumptions": "Fixed-volume model. The 10 L/min flow is a condition of the challenge; it doesn’t describe how the oceans formed.",
+      "assumptions": "Fixed-volume model. The 10 L/min flow is a condition of the challenge; it doesn't describe how the oceans formed.",
       "confidence": "Scientific estimate + model",
       "sources": [
         {
-          "title": "NOAA · Where is all of Earth’s water?",
+          "title": "NOAA · Where is all of Earth's water?",
           "fact": "Reference ocean volume: 1,335,000,000 km³."
         }
       ],
       "reasoning": {
         "heading": "Estimate an ocean from its area and depth",
         "steps": [
-          "The sea’s surface is measured in hundreds of millions of km² and its average depth in a few kilometers. Multiply the two scales and you get around a billion km³.",
+          "The sea's surface is measured in hundreds of millions of km² and its average depth in a few kilometers. Multiply the two scales and you get around a billion km³.",
           "Each km³ holds a trillion liters. A tap at 10 L/min supplies about five million liters a year. The quotient already points to hundreds of trillions of years.",
-          "NOAA estimates 1.335 billion km³ of ocean water. Converted to liters and divided by the yearly flow, that gives about 253.995 trillion years. This only compares volumes; it doesn’t explain where the oceans came from."
+          "NOAA estimates 1.335 billion km³ of ocean water. Converted to liters and divided by the yearly flow, that gives about 253.995 trillion years. This only compares volumes; it doesn't explain where the oceans came from."
         ]
       },
       "image": {
@@ -552,7 +552,7 @@
       "revision": 2,
       "tag": "Pool coffee, hold the chlorine",
       "title": "How many espressos would fill the pool from the Singapore 2025 World Championships?",
-      "detail": "Each espresso adds 30 ml. Just coffee, no crema and no room for the swimmer. It’s the competition pool, not a backyard one.",
+      "detail": "Each espresso adds 30 ml. Just coffee, no crema and no room for the swimmer. It's the competition pool, not a backyard one.",
       "unit": "espressos",
       "math": "The pool measures 50 × 26 × 3 m: 3,900,000 liters. At 0.03 liters per espresso: 130 million coffees.",
       "assumptions": "An ideal 30 ml espresso. Geometric volume of the pool up to its nominal depth.",
@@ -564,7 +564,7 @@
         }
       ],
       "reasoning": {
-        "heading": "A cubic meter holds more coffees than you’d think",
+        "heading": "A cubic meter holds more coffees than you'd think",
         "steps": [
           "A competition pool is tens of meters long, tens of meters wide, and several deep. Before you calculate, expect a few thousand cubic meters.",
           "One m³ is 1,000 liters. If each espresso is about 30 ml, a little over 30,000 coffees fit per m³. About 4,000 m³ times that amount gets close to 120 million.",

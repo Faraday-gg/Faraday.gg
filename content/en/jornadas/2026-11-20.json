@@ -5,7 +5,7 @@
     "jornada-2026-11-20-1": {
       "revision": 1,
       "tag": "The sinking city",
-      "title": "At the rate of its fastest-sinking areas, how many years would Mexico City’s ground take to drop by a person’s height?",
+      "title": "At the rate of its fastest-sinking areas, how many years would Mexico City's ground take to drop by a person's height?",
       "detail": "Mexico City was built on an ancient lake and, as water is pumped from below, the ground compacts and sinks. Take the sinking rate of the worst-hit areas in the 1990s and 2000s and work out how long it would take to drop 1.70 m. The Angel of Independence monument has already needed 14 new steps.",
       "unit": "years",
       "math": "In the 1990s and 2000s, parts of the metropolitan area were sinking about 35 cm a year. A person is 1.70 m = 170 cm tall. 170 ÷ 35 ≈ 4.9 years.",
@@ -20,9 +20,9 @@
       "reasoning": {
         "heading": "First the rate, then the height",
         "steps": [
-          "Sinking that forces you to add steps to a monument can’t be a matter of millimeters: we’re talking tens of centimeters a year in the worst areas.",
+          "Sinking that forces you to add steps to a monument can't be a matter of millimeters: we're talking tens of centimeters a year in the worst areas.",
           "If it were about 30 cm a year, 170 cm would take a little under 6 years.",
-          "With NASA’s 35 cm a year you get 4.9 years: in less than five years, the ground would drop by a person’s height."
+          "With NASA's 35 cm a year you get 4.9 years: in less than five years, the ground would drop by a person's height."
         ]
       },
       "calc": {
@@ -44,7 +44,7 @@
       "revision": 1,
       "tag": "Express construction",
       "title": "How many centimeters did the Buenos Aires Obelisk grow each day while it was being built?",
-      "detail": "The Obelisk, the symbol of Buenos Aires, went up in 1936 in a record 31 days, according to the city’s tourism office. Spread its 67.5 m of height evenly over those 31 days. Faster than any plant on your balcony.",
+      "detail": "The Obelisk, the symbol of Buenos Aires, went up in 1936 in a record 31 days, according to the city's tourism office. Spread its 67.5 m of height evenly over those 31 days. Faster than any plant on your balcony.",
       "unit": "centimeters",
       "math": "The Obelisk is 67.5 m = 6,750 cm tall. It was built in 31 days. 6,750 ÷ 31 ≈ 218 cm a day.",
       "assumptions": "We spread the height evenly over the 31 days given by the city. From the start of the works, on March 20, to the inauguration, on May 23, about two months went by.",
@@ -63,7 +63,7 @@
         "heading": "First the height, then the calendar",
         "steps": [
           "The Obelisk is as tall as a building of about 20 floors: about 70 m. And it was built in a month.",
-          "70 m in 30 days is a little over 2 m a day: more than a person’s height, every single day.",
+          "70 m in 30 days is a little over 2 m a day: more than a person's height, every single day.",
           "With 67.5 m in 31 days you get 218 cm a day: one of the taller basketball players, every day on the job."
         ]
       },
@@ -92,7 +92,7 @@
       "detail": "Inditex, the Spanish group behind Zara, Pull&Bear, and Massimo Dutti, sells clothes all over the world. Take the total weight of the products it put on sale in 2025, mostly clothes, and spread it over the seconds in a year. Hangers not included.",
       "unit": "kilos",
       "math": "The products Inditex put on sale in 2025 contained 705,554 metric tons of materials: 705,554,000 kg. A year has 365 × 24 × 3,600 = 31,536,000 seconds. 705,554,000 ÷ 31,536,000 ≈ 22.4 kg per second.",
-      "assumptions": "Inditex publishes the weight of the materials in its finished products, without packaging or waste, so we measure in kilos. It’s the 2025 figure for the whole group (Zara is its main brand), it includes items that aren’t clothes, and it’s spread evenly over every second of the year.",
+      "assumptions": "Inditex publishes the weight of the materials in its finished products, without packaging or waste, so we measure in kilos. It's the 2025 figure for the whole group (Zara is its main brand), it includes items that aren't clothes, and it's spread evenly over every second of the year.",
       "confidence": "Documented figure + calculation",
       "sources": [
         {
@@ -105,7 +105,7 @@
         "steps": [
           "Inditex has thousands of stores and sells hundreds of millions of garments a year; if a garment weighs a few hundred grams, the total is hundreds of thousands of metric tons.",
           "With about 700,000 metric tons a year and about 31.5 million seconds in a year: 700,000,000 ÷ 31,500,000 is about 22 kg per second.",
-          "With 2025’s 705,554 metric tons you get 22.4 kg per second: almost a 23 kg suitcase full of new clothes, every second."
+          "With 2025's 705,554 metric tons you get 22.4 kg per second: almost a 23 kg suitcase full of new clothes, every second."
         ]
       },
       "calc": {

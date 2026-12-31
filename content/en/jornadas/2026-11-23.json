@@ -30,7 +30,7 @@
         ]
       },
       "calc": {
-        "intro": "The reef’s entire area, in regulation fields.",
+        "intro": "The reef's entire area, in regulation fields.",
         "rows": [
           {
             "label": "Area of the reef",
@@ -108,7 +108,7 @@
     "jornada-2026-11-23-3": {
       "revision": 1,
       "tag": "Mirror with extra cheese",
-      "title": "How many 40 cm pizzas would match the area of a disc as wide as the main mirror of Chile’s ELT?",
+      "title": "How many 40 cm pizzas would match the area of a disc as wide as the main mirror of Chile's ELT?",
       "detail": "Imagine that the 39 m outline of the primary mirror of the Extremely Large Telescope is a solid disc, with no central hole. Compare its area with that of round 40 cm pizzas.",
       "unit": "pizzas",
       "math": "ESO gives 39 m as the approximate diameter. When you compare two discs, area scales with the square of the diameter: (39 ÷ 0.40)² ≈ 9,506 equivalent pizzas.",
@@ -129,7 +129,7 @@
         "steps": [
           "ESO describes a segmented mirror of about 39 m. For this calculation, we draw a disc of that diameter around it and ignore the central opening.",
           "Each pizza is 0.40 m wide. Along the diameter you can fit 97.5 pizza widths. Area grows in both width and length: we square 97.5.",
-          "The result is around 9,500. If you subtracted just a central disc of 11.1 m, you’d lose about 770 equivalent pizzas; it still wouldn’t be an exact measure of the glass."
+          "The result is around 9,500. If you subtracted just a central disc of 11.1 m, you'd lose about 770 equivalent pizzas; it still wouldn't be an exact measure of the glass."
         ]
       },
       "calc": {

@@ -8,7 +8,7 @@
       "title": "How many dollars would a Manhattan apartment the size of a tennis court cost?",
       "detail": "Price a Manhattan apartment the size of a doubles court (23.77 × 10.97 m) at the median price per square foot in the third quarter of 2026. No racket, no ball kids.",
       "unit": "dollars",
-      "math": "The court measures 23.77 × 10.97 m = 260.76 m², or 2,806.8 square feet (10.7639 ft² per m²). At $1,446/ft², that’s $4,058,577.",
+      "math": "The court measures 23.77 × 10.97 m = 260.76 m², or 2,806.8 square feet (10.7639 ft² per m²). At $1,446/ft², that's $4,058,577.",
       "assumptions": "Use the median price per square foot of all apartments sold that quarter. The average and new construction prices are considerably higher. Market prices change quarterly.",
       "confidence": "Documented figure + model",
       "sources": [
@@ -24,9 +24,9 @@
       "reasoning": {
         "heading": "Area times price per square foot",
         "steps": [
-          "A tennis court would make a huge apartment. At about 260 m², it’s the size of four regular apartments.",
-          "A square foot in Manhattan costs about $1,500. At about 2,800 square feet for 260 m², that’s over 4 million.",
-          "At $1,446/ft², you get $4,058,577. And that’s without the bleachers."
+          "A tennis court would make a huge apartment. At about 260 m², it's the size of four regular apartments.",
+          "A square foot in Manhattan costs about $1,500. At about 2,800 square feet for 260 m², that's over 4 million.",
+          "At $1,446/ft², you get $4,058,577. And that's without the bleachers."
         ]
       }
     },
@@ -36,7 +36,7 @@
       "title": "If every Boeing 747 ever built took off full at once, how many 80,000-seat stadiums could they empty?",
       "detail": "All 1,574 jumbo jets take off together with 400 passengers each. Picture stadiums packed with 80,000 fans for a big final. How many would be empty?",
       "unit": "stadiums",
-      "math": "Boeing built 1,574 of its 747 jets. At 400 passengers each, that’s 629,600 people. Divide by 80,000 per stadium for 7.87 stadiums.",
+      "math": "Boeing built 1,574 of its 747 jets. At 400 passengers each, that's 629,600 people. Divide by 80,000 per stadium for 7.87 stadiums.",
       "assumptions": "Assume 400 seats on every plane, even the cargo versions. Each stadium holds exactly 80,000.",
       "confidence": "Documented figure + model",
       "sources": [
@@ -76,7 +76,7 @@
       "revision": 1,
       "tag": "A vitamin soak",
       "title": "How many oranges would it take to fill a bathtub with juice?",
-      "detail": "Fill a standard tub with 150 liters of juice squeezed by hand from medium oranges. Keep the pulp out of the drain and don’t water it down.",
+      "detail": "Fill a standard tub with 150 liters of juice squeezed by hand from medium oranges. Keep the pulp out of the drain and don't water it down.",
       "unit": "oranges",
       "math": "The USDA says one orange yields 86 g of juice and a cup of juice (236.6 ml) weighs 248 g. Each orange yields 86 ÷ 248 × 0.2366 = 0.0820 L. 150 ÷ 0.0820 = 1,828.2 oranges.",
       "assumptions": "Use a full 150 L tub with nobody in it. Juice yield varies widely with orange size and variety.",
@@ -92,11 +92,11 @@
         "steps": [
           "The USDA gives two figures for raw juice, 86 g per orange and 248 g per cup. Divide 86 by 248 to get the fraction of a cup each orange yields, a little over a third.",
           "A US cup is about 237 ml. Just over a third of a cup gives about 82 ml per orange, so a dozen oranges yield almost a liter.",
-          "Multiply twelve oranges by the tub’s 150 liters for a quick estimate of 1,800. Without rounding along the way, it’s about 1,828. A dry or oversized orange would make a bigger difference than rounding."
+          "Multiply twelve oranges by the tub's 150 liters for a quick estimate of 1,800. Without rounding along the way, it's about 1,828. A dry or oversized orange would make a bigger difference than rounding."
         ]
       },
       "calc": {
-        "intro": "Convert one orange’s yield from grams to liters before dividing.",
+        "intro": "Convert one orange's yield from grams to liters before dividing.",
         "rows": [
           {
             "label": "Tub volume",

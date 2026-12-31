@@ -8,7 +8,7 @@
       "title": "If you blow out one candle for each year you turn until 80, how many kilos at most would all those candles weigh?",
       "detail": "You put one candle on the cake when you turn one, two when you turn two, and so on up to 80. To approximate the mass, split the weight of a one-pound shipping box among its 288 candles.",
       "unit": "kg",
-      "math": "From birthday 1 to birthday 80, that’s 3,240 candles. The box of 288 weighs one pound with packaging. Splitting its shipping weight evenly gives about 5.1 kg. The mass of the wax alone will be lower.",
+      "math": "From birthday 1 to birthday 80, that's 3,240 candles. The box of 288 weighs one pound with packaging. Splitting its shipping weight evenly gives about 5.1 kg. The mass of the wax alone will be lower.",
       "assumptions": "The store lists the shipping weight, which includes packaging. Dividing it by the number of candles gives an overestimate, not a measured weight of wax.",
       "confidence": "Shipping weight + approximation",
       "sources": [
@@ -21,7 +21,7 @@
         "heading": "The candles weigh less than the box",
         "steps": [
           "Pair the first birthday with the last: 1 + 80 = 81, and so does 2 + 79. Forty pairs of 81 candles make 3,240.",
-          "The seller’s listing gives a shipping weight of one pound for 288 candles. Split among all of them, that’s about 1.58 g per candle, including its share of the packaging.",
+          "The seller's listing gives a shipping weight of one pound for 288 candles. Split among all of them, that's about 1.58 g per candle, including its share of the packaging.",
           "If taking off the packaging cut the mass per candle to 1 g, the cake would hold about 3.24 kg. The 5.1 kg works as an upper estimate, not as the exact weight of the wax."
         ]
       },
@@ -51,7 +51,7 @@
       "detail": "Measure the statue without the pedestal, from the top of the base to the tip of the torch, and stack 2 cm gummy bears one on top of another. If you eat one, start over.",
       "unit": "gummy bears",
       "math": "From the top of the base to the torch, the statue is 46.05 m tall. A gummy bear is about 2 cm: 46.05 ÷ 0.02 ≈ 2,303 gummy bears.",
-      "assumptions": "We measure only the statue, without the stone pedestal (with it, she reaches about 93 m). We use the typical size of a gummy bear, about 2 cm; some brands’ are a bit bigger and would lower the number.",
+      "assumptions": "We measure only the statue, without the stone pedestal (with it, she reaches about 93 m). We use the typical size of a gummy bear, about 2 cm; some brands' are a bit bigger and would lower the number.",
       "confidence": "Official figure + model",
       "sources": [
         {
@@ -68,7 +68,7 @@
         "steps": [
           "Without the pedestal, the statue is like a building of about 15 stories: about 45 m. A gummy bear is a couple of centimeters.",
           "At 50 bears per meter, 45 m calls for about 2,250 bears: a couple thousand.",
-          "With the National Park Service’s 46.05 m, you get 2,303 gummy bears: a few big bags and a very steady hand."
+          "With the National Park Service's 46.05 m, you get 2,303 gummy bears: a few big bags and a very steady hand."
         ]
       },
       "calc": {
@@ -93,9 +93,9 @@
       "revision": 2,
       "tag": "Beetles in a row",
       "title": "How many laps around Earth would a line of every Volkswagen Beetle ever made stretch?",
-      "detail": "Line up every original Beetle ever built, bumper to bumper, and stretch them along the equator. Over the sea too. It’s a game, after all.",
+      "detail": "Line up every original Beetle ever built, bumper to bumper, and stretch them along the equator. Over the sea too. It's a game, after all.",
       "unit": "laps",
-      "math": "21,529,464 Beetles were built. At 4.07 m each, that’s about 87,625 km of cars. The equator measures 2 × π × 6,378.137 ≈ 40,075 km: 87,625 ÷ 40,075 ≈ 2.19 laps.",
+      "math": "21,529,464 Beetles were built. At 4.07 m each, that's about 87,625 km of cars. The equator measures 2 × π × 6,378.137 ≈ 40,075 km: 87,625 ÷ 40,075 ≈ 2.19 laps.",
       "assumptions": "We use the length of the Beetle 1200, 4.07 m. Other versions are a few centimeters longer or shorter, and the result barely changes. We leave no gap between cars.",
       "confidence": "Documented figure + model",
       "sources": [
@@ -109,7 +109,7 @@
         },
         {
           "title": "NASA · Earth Fact Sheet",
-          "fact": "Earth’s equatorial radius: 6,378.137 km."
+          "fact": "Earth's equatorial radius: 6,378.137 km."
         }
       ],
       "reasoning": {

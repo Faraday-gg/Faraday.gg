@@ -9,7 +9,7 @@
       "detail": "Count every email sent and received worldwide on a day in 2024, spam and newsletters included, and spread them evenly over its 86,400 seconds.",
       "unit": "emails/s",
       "math": "The Radicati Group estimates 361.6 billion emails sent and received per day in 2024. 361,600,000,000 ÷ 86,400 s ≈ 4.19 million emails per second.",
-      "assumptions": "This is a consulting firm’s estimate, not a count. Real traffic is concentrated in working hours, so some seconds see quite a few more.",
+      "assumptions": "This is a consulting firm's estimate, not a count. Real traffic is concentrated in working hours, so some seconds see quite a few more.",
       "confidence": "Published estimate + calculation",
       "sources": [
         {
@@ -21,8 +21,8 @@
         "heading": "From emails per day to emails per second",
         "steps": [
           "Think of how many emails you get a day between work, stores, and spam: easily dozens. With billions of users, the daily total runs into the hundreds of billions.",
-          "If it’s about 350 billion a day and a day has 86,400 seconds, that’s about 4 million per second.",
-          "With Radicati’s figure for 2024, 361.6 billion, you get 4.19 million per second. In the time it took you to read this sentence, about 20 million were sent."
+          "If it's about 350 billion a day and a day has 86,400 seconds, that's about 4 million per second.",
+          "With Radicati's figure for 2024, 361.6 billion, you get 4.19 million per second. In the time it took you to read this sentence, about 20 million were sent."
         ]
       }
     },
@@ -30,7 +30,7 @@
       "revision": 1,
       "tag": "A Roman pace",
       "title": "At 20 Roman miles a day, how many days did a legion take to march the Appian Way from Rome to Brindisi?",
-      "detail": "The legion marches at the military pace demanded by Vegetius, 20 Roman miles a day, from Rome to the heel of Italy’s boot along the Appian Way, with no rest days. The sandals never wear out.",
+      "detail": "The legion marches at the military pace demanded by Vegetius, 20 Roman miles a day, from Rome to the heel of Italy's boot along the Appian Way, with no rest days. The sandals never wear out.",
       "unit": "days",
       "math": "The Appian Way is about 540 km long. The Rome-Capua stretch was 132 Roman miles, 195.4 km, so a Roman mile is 1.48 km and 20 miles is 29.6 km. 540 ÷ 29.6 ≈ 18.2 days.",
       "assumptions": "Vegetius asked recruits for 20 miles in five summer hours; on campaign, armies usually covered less and took rests. Here they march every day without a break.",
@@ -48,9 +48,9 @@
       "reasoning": {
         "heading": "Long road, steady step",
         "steps": [
-          "The Appian Way crosses half of Italy, from Rome to the heel of the boot; let’s say about 500 km. A legion on foot covered about 30 km a day.",
+          "The Appian Way crosses half of Italy, from Rome to the heel of the boot; let's say about 500 km. A legion on foot covered about 30 km a day.",
           "500 ÷ 30 ≈ 17 days.",
-          "With 540 km and Vegetius’s 20 Roman miles (29.6 km) you get 18.2 days: about two and a half weeks in sandals without a single day off."
+          "With 540 km and Vegetius's 20 Roman miles (29.6 km) you get 18.2 days: about two and a half weeks in sandals without a single day off."
         ]
       }
     },
@@ -58,7 +58,7 @@
       "revision": 1,
       "tag": "Legs of steel",
       "title": "Climbing one step per second, how many minutes would you take to reach the top of the Burj Khalifa?",
-      "detail": "The elevator is out of order and you have to walk up to the 160th floor of Dubai’s giant. One step per second, with no stopping to breathe or take selfies.",
+      "detail": "The elevator is out of order and you have to walk up to the 160th floor of Dubai's giant. One step per second, with no stopping to breathe or take selfies.",
       "unit": "minutes",
       "math": "The Burj Khalifa has 2,909 steps from the ground floor to the 160th floor. At one per second: 2,909 s ÷ 60 ≈ 48.5 minutes.",
       "assumptions": "A steady pace of one step per second the whole way up, something very few legs can take. Only up to the 160th floor, not to the tip of the spire.",

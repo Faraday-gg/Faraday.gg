@@ -6,7 +6,7 @@
       "revision": 1,
       "tag": "Searches per second",
       "title": "In the second it takes you to say “hello,” how many Google searches are made around the world?",
-      "detail": "Recipes, soccer scores, “how to remove a coffee stain,” and everything else, in every country at once. Spread a year’s searches evenly over all its seconds, with no peak hours or quiet nights.",
+      "detail": "Recipes, soccer scores, “how to remove a coffee stain,” and everything else, in every country at once. Spread a year's searches evenly over all its seconds, with no peak hours or quiet nights.",
       "unit": "searches",
       "math": "Google said in March 2025 that it now gets more than 5 trillion (5 × 10¹²) searches a year. A year has 365 × 24 × 3,600 = 31,536,000 seconds. 5,000,000,000,000 ÷ 31,536,000 ≈ 158,549 searches per second.",
       "assumptions": "Google gave the figure as a minimum (“more than 5 trillion”) with data from January 2025, so the actual number is somewhat higher. We spread the searches evenly over the year.",
@@ -26,7 +26,7 @@
         ]
       },
       "calc": {
-        "intro": "A year’s searches spread over its seconds.",
+        "intro": "A year's searches spread over its seconds.",
         "rows": [
           {
             "label": "Searches per year",
@@ -44,10 +44,10 @@
       "revision": 1,
       "tag": "An egg in Central Park",
       "title": "While you hard-boil an egg, how many visits does Central Park get on average?",
-      "detail": "Put the egg in boiling water for ten minutes and count how many people enter New York’s great park, spreading the year’s visits evenly over all its minutes, day and night. Squirrels don’t count.",
+      "detail": "Put the egg in boiling water for ten minutes and count how many people enter New York's great park, spreading the year's visits evenly over all its minutes, day and night. Squirrels don't count.",
       "unit": "visits",
       "math": "Central Park gets about 42 million visits a year. A year has 365 × 24 × 60 = 525,600 minutes: about 79.9 visits per minute. In 10 minutes: 42,000,000 ÷ 525,600 × 10 ≈ 799 visits.",
-      "assumptions": "These are visits, not different people: someone who runs there every day counts many times. In reality, almost all of them come during the day and in the good-weather months. The 10 minutes for the hard-boiled egg is the game’s assumption.",
+      "assumptions": "These are visits, not different people: someone who runs there every day counts many times. In reality, almost all of them come during the day and in the good-weather months. The 10 minutes for the hard-boiled egg is the game's assumption.",
       "confidence": "Documented figure + calculation",
       "sources": [
         {
@@ -64,7 +64,7 @@
         ]
       },
       "calc": {
-        "intro": "A year’s visits spread by the minute, times ten minutes of egg.",
+        "intro": "A year's visits spread by the minute, times ten minutes of egg.",
         "rows": [
           {
             "label": "Visits per year",
@@ -93,7 +93,7 @@
       "detail": "Imagine a straight highway from Earth to the point where James Webb orbits, with its huge silver sunshield. You drive at 100 km/h day and night, without sleeping or refueling. Bring a long playlist.",
       "unit": "days",
       "math": "James Webb orbits near the L2 point, about 1.5 million km from Earth. 1,500,000 km ÷ 100 km/h = 15,000 hours; divided by 24, 625 days.",
-      "assumptions": "We use the average distance NASA gives; Webb follows a wide orbit around L2, so the actual distance varies. The constant 100 km/h is the game’s assumption.",
+      "assumptions": "We use the average distance NASA gives; Webb follows a wide orbit around L2, so the actual distance varies. The constant 100 km/h is the game's assumption.",
       "confidence": "Documented figure + calculation",
       "sources": [
         {
@@ -102,11 +102,11 @@
         }
       ],
       "reasoning": {
-        "heading": "It’s a very long way to Webb",
+        "heading": "It's a very long way to Webb",
         "steps": [
-          "According to NASA, Webb orbits the Sun around the L2 region, about 1.5 million kilometers from Earth. It isn’t pinned to that point: it moves around it.",
-          "At 100 km/h you cover 2,400 km in a day if you don’t stop. Dividing 1,500,000 km by 2,400 km a day gives 625 days.",
-          "NASA itself says the spacecraft took about a month to reach that region. The 625 days only compare the distance with a car’s speed, on an ideal route."
+          "According to NASA, Webb orbits the Sun around the L2 region, about 1.5 million kilometers from Earth. It isn't pinned to that point: it moves around it.",
+          "At 100 km/h you cover 2,400 km in a day if you don't stop. Dividing 1,500,000 km by 2,400 km a day gives 625 days.",
+          "NASA itself says the spacecraft took about a month to reach that region. The 625 days only compare the distance with a car's speed, on an ideal route."
         ]
       },
       "calc": {
@@ -128,7 +128,7 @@
         "result": "Days of travel"
       },
       "image": {
-        "alt": "The James Webb telescope’s silver sunshield unfolded in a clean room, with technicians around it for scale"
+        "alt": "The James Webb telescope's silver sunshield unfolded in a clean room, with technicians around it for scale"
       }
     }
   }

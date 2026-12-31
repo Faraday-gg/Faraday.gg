@@ -6,7 +6,7 @@
       "revision": 1,
       "tag": "Nonstop flight",
       "title": "At 900 km/h, how many years would a plane take to cover the average distance from the Sun to Pluto?",
-      "detail": "Keep the plane at 900 km/h the whole way and use Pluto’s average orbital distance from the Sun.",
+      "detail": "Keep the plane at 900 km/h the whole way and use Pluto's average orbital distance from the Sun.",
       "unit": "years",
       "math": "Pluto averages 5.9 billion km from the Sun. At 900 km/h, the trip takes 6,555,556 hours. Divide by 8,766 hours per year for 747.8 years.",
       "assumptions": "Divide a reference distance by an imaginary constant speed. Space lacks the air a commercial plane needs.",
@@ -14,26 +14,26 @@
       "sources": [
         {
           "title": "NASA Science · Pluto Facts",
-          "fact": "Pluto’s average orbital distance from the Sun is about 5.9 billion kilometers."
+          "fact": "Pluto's average orbital distance from the Sun is about 5.9 billion kilometers."
         }
       ],
       "reasoning": {
         "heading": "How to estimate it",
         "steps": [
-          "NASA puts Pluto’s average orbital distance at 5.9 billion kilometers from the Sun. We’ll use that distance, about 39 times the distance from Earth to the Sun.",
+          "NASA puts Pluto's average orbital distance at 5.9 billion kilometers from the Sun. We'll use that distance, about 39 times the distance from Earth to the Sun.",
           "A plane at 900 km/h would travel nearly eight million kilometers in a full year. Divide 5.9 billion by that rate for about 748 years.",
-          "Starting from Earth’s orbit could add or subtract about 150 million kilometers depending on alignment, about 19 years at that speed. Pluto’s elongated orbit also changes the actual distance."
+          "Starting from Earth's orbit could add or subtract about 150 million kilometers depending on alignment, about 19 years at that speed. Pluto's elongated orbit also changes the actual distance."
         ]
       },
       "calc": {
-        "intro": "Use Pluto’s average orbital distance from the Sun for this imaginary trip.",
+        "intro": "Use Pluto's average orbital distance from the Sun for this imaginary trip.",
         "rows": [
           {
             "label": "Average Sun–Pluto distance",
             "value": "5,900,000,000 km"
           },
           {
-            "label": "Imaginary plane’s speed",
+            "label": "Imaginary plane's speed",
             "value": "÷ 900 km/h"
           },
           {
@@ -47,27 +47,27 @@
     "archivo-2026-09-26-2": {
       "revision": 2,
       "tag": "Slow caravan",
-      "title": "At 30 km a day, how many days would a caravan take to travel the Silk Road from Xi’an to Antioch in ancient Syria?",
+      "title": "At 30 km a day, how many days would a caravan take to travel the Silk Road from Xi'an to Antioch in ancient Syria?",
       "detail": "Camels, merchants, and not a gas station in sight. Cover 30 km every day, with no long stays at caravan inns or detours to haggle.",
       "unit": "days",
-      "math": "From Chang’an, now Xi’an, to Antioch was nearly 7,000 km. At 30 km a day, 7,000 ÷ 30 ≈ 233 days, almost eight months.",
-      "assumptions": "We round archaeologist Folke Bergman’s “nearly 7,000” to 7,000 km and assume 30 km a day. The route actually had many branches. Goods usually changed hands along the way, with different caravans covering different legs.",
+      "math": "From Chang'an, now Xi'an, to Antioch was nearly 7,000 km. At 30 km a day, 7,000 ÷ 30 ≈ 233 days, almost eight months.",
+      "assumptions": "We round archaeologist Folke Bergman's “nearly 7,000” to 7,000 km and assume 30 km a day. The route actually had many branches. Goods usually changed hands along the way, with different caravans covering different legs.",
       "confidence": "Documented figure + model",
       "sources": [
         {
           "title": "Digital Silk Road (NII) · Archaeological Researches in Sinkiang, vol. 1, page 49",
-          "fact": "The Silk Road began in Chang’an and probably ended in the west at Antioch in Syria, nearly 7,000 km away."
+          "fact": "The Silk Road began in Chang'an and probably ended in the west at Antioch in Syria, nearly 7,000 km away."
         },
         {
           "title": "The Geography of Transport Systems · The Silk Road and Arab Sea Routes",
-          "fact": "The route ran from Chang’an (Xi’an) to Antioch or Constantinople. Caravans covered individual legs as merchants moved goods between trading hubs."
+          "fact": "The route ran from Chang'an (Xi'an) to Antioch or Constantinople. Caravans covered individual legs as merchants moved goods between trading hubs."
         }
       ],
       "reasoning": {
-        "heading": "First the distance, then the camel’s pace",
+        "heading": "First the distance, then the camel's pace",
         "steps": [
-          "From China to the Mediterranean coast, you cross most of Asia. That’s several thousand kilometers. Try 6,000 km for a first guess.",
-          "At 30 km a day, 6,000 km takes 200 days. We’re already looking at over half a year.",
+          "From China to the Mediterranean coast, you cross most of Asia. That's several thousand kilometers. Try 6,000 km for a first guess.",
+          "At 30 km a day, 6,000 km takes 200 days. We're already looking at over half a year.",
           "Nearly 7,000 km gives 233 days, almost eight months without rest. In practice, caravans stopped, switched animals, and traded goods along the way. A bale of silk took longer."
         ]
       },
@@ -75,7 +75,7 @@
         "intro": "Divide the distance by the ground the caravan covers each day.",
         "rows": [
           {
-            "label": "Xi’an to Antioch",
+            "label": "Xi'an to Antioch",
             "value": "7,000 km"
           },
           {
@@ -105,8 +105,8 @@
         "heading": "Gigabytes divided by megabytes",
         "steps": [
           "A floppy barely holds one phone photo, just over a megabyte.",
-          "100 GB is 100,000 MB. At nearly 1.5 MB per disk, that’s about 70,000 disks.",
-          "The exact calculation is 100,000 ÷ 1.44 = 69,444.4. Swapping disks every 30 seconds, you’d spend 24 days installing the game."
+          "100 GB is 100,000 MB. At nearly 1.5 MB per disk, that's about 70,000 disks.",
+          "The exact calculation is 100,000 ÷ 1.44 = 69,444.4. Swapping disks every 30 seconds, you'd spend 24 days installing the game."
         ]
       }
     }

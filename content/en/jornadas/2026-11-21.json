@@ -37,15 +37,15 @@
         "intro": "The cheetah sets the time; Bolt runs for that long.",
         "rows": [
           {
-            "label": "Cheetah’s time (104 km/h)",
+            "label": "Cheetah's time (104 km/h)",
             "value": "3.46 s"
           },
           {
-            "label": "Bolt’s average speed",
+            "label": "Bolt's average speed",
             "value": "× 10.44 m/s"
           },
           {
-            "label": "Bolt’s meters",
+            "label": "Bolt's meters",
             "value": "= 36.1 m"
           },
           {
@@ -60,7 +60,7 @@
       "revision": 1,
       "tag": "A pyramid to swim in",
       "title": "How many Olympic pools could you fill with the earth and stone of the Pyramid of the Sun at Teotihuacan?",
-      "detail": "Take the whole pyramid apart (in your imagination; INAH, Mexico’s heritage institute, wouldn’t allow it) and pour its volume into Olympic pools 2 m deep. Don’t leave any room for a pool float.",
+      "detail": "Take the whole pyramid apart (in your imagination; INAH, Mexico's heritage institute, wouldn't allow it) and pour its volume into Olympic pools 2 m deep. Don't leave any room for a pool float.",
       "unit": "pools",
       "math": "The pyramid has a volume of a little over 1,175,000 m³. An Olympic pool of 50 × 25 × 2 m holds 2,500 m³. 1,175,000 ÷ 2,500 = 470 pools.",
       "assumptions": "We use the solid volume given by INAH, “slightly over” 1,175,000 m³, and a depth of 2 m, the usual one in these comparisons. The Olympic Games and World Championships now require at least 2.5 m; at that depth it would be 376 pools.",
@@ -88,7 +88,7 @@
         ]
       },
       "calc": {
-        "intro": "The pyramid’s entire volume, split into Olympic pools.",
+        "intro": "The pyramid's entire volume, split into Olympic pools.",
         "rows": [
           {
             "label": "Volume of the pyramid",
@@ -109,9 +109,9 @@
       "revision": 1,
       "tag": "Toy bank",
       "title": "How many Monopoly sets would it take to gather, in play money, all the dollars the Federal Reserve ordered printed for 2026?",
-      "detail": "Each box comes with the full bank of the current US edition. Count the value, not the bills. And no, you can’t pay the rent on Park Place with real money.",
+      "detail": "Each box comes with the full bank of the current US edition. Count the value, not the bills. And no, you can't pay the rent on Park Place with real money.",
       "unit": "sets",
-      "math": "The Federal Reserve’s banknote order for 2026 goes up to 139.56 billion dollars. A Monopoly set comes with $20,580 in play money. 139,560,000,000 ÷ 20,580 ≈ 6.78 million sets.",
+      "math": "The Federal Reserve's banknote order for 2026 goes up to 139.56 billion dollars. A Monopoly set comes with $20,580 in play money. 139,560,000,000 ÷ 20,580 ≈ 6.78 million sets.",
       "assumptions": "We take the top of the 2026 order (it ranges from 108.947 to 139.56 billion dollars). The set is the standard US edition since 2008, with 30 bills of each denomination.",
       "confidence": "Documented figure + calculation",
       "sources": [

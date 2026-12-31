@@ -6,7 +6,7 @@
       "revision": 2,
       "tag": "A nation of nappers",
       "title": "If one in five people in Spain took a 20-minute nap, how many years of sleep would Spain get in one day?",
-      "detail": "A quick siesta, the kind that leaves no pillow marks. Add up everyone’s minutes and convert them to 365.25-day years.",
+      "detail": "A quick siesta, the kind that leaves no pillow marks. Add up everyone's minutes and convert them to 365.25-day years.",
       "unit": "years",
       "math": "Spain had 49,935,642 residents on October 1, 2026. Take 20% for 9,987,128 people. × 20 min = 199,742,568 minutes. ÷ 60 ÷ 24 ÷ 365.25 ≈ 380 years.",
       "assumptions": "The 20% and 20 minutes are assumptions for this question. Actual sleep habits may differ. The population figure is provisional.",
@@ -29,7 +29,7 @@
         "intro": "Add up all the nap minutes and convert to years.",
         "rows": [
           {
-            "label": "Spain’s population",
+            "label": "Spain's population",
             "value": "49,935,642"
           },
           {
@@ -56,7 +56,7 @@
       "revision": 1,
       "tag": "Window seat to infinity",
       "title": "How many kilometers away is the horizon from a plane window at 11,000 meters?",
-      "detail": "You’ve got a window seat. The drink cart just went by and you’re gazing into the distance. Assume a cruising altitude of 11,000 m, a perfectly spherical Earth, and no clouds or haze. Find the geometric horizon, ignoring atmospheric refraction.",
+      "detail": "You've got a window seat. The drink cart just went by and you're gazing into the distance. Assume a cruising altitude of 11,000 m, a perfectly spherical Earth, and no clouds or haze. Find the geometric horizon, ignoring atmospheric refraction.",
       "unit": "km",
       "math": "Distance to the horizon is d ≈ √(2Rh). With R = 6,371 km and h = 11 km, √(2 × 6,371 × 11) = √140,162 ≈ 374 km.",
       "assumptions": "Assume a smooth, spherical Earth with a mean radius of 6,371 km. Ignore atmospheric refraction, which extends the horizon by about 8%. Haze often keeps you from seeing that far.",
@@ -68,7 +68,7 @@
         },
         {
           "title": "NASA · Earth Fact Sheet",
-          "fact": "Earth’s volumetric mean radius is 6,371 km."
+          "fact": "Earth's volumetric mean radius is 6,371 km."
         },
         {
           "title": "Wikipedia · Horizon",
@@ -103,7 +103,7 @@
         "heading": "Daily minutes times days of brushing",
         "steps": [
           "Four minutes a day sounds short. But how many days do you spend brushing over almost 80 years?",
-          "77 years is about 28,000 days. At 4 minutes each, that’s about 112,000 minutes. A day has 1,440 minutes, so you get about 78 days.",
+          "77 years is about 28,000 days. At 4 minutes each, that's about 112,000 minutes. A day has 1,440 minutes, so you get about 78 days.",
           "The exact calculation gives 78.1 days, over two and a half months nonstop. Brush three times daily and add another month."
         ]
       }

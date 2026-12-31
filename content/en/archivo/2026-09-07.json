@@ -5,11 +5,11 @@
     "archivo-2026-09-07-1": {
       "revision": 1,
       "tag": "Quantum laps",
-      "title": "How many laps per second do protons make in CERN’s Large Hadron Collider?",
+      "title": "How many laps per second do protons make in CERN's Large Hadron Collider?",
       "detail": "When the LHC is running, its protons race around a 26,659 m ring beneath the French-Swiss border at almost the speed of light. A circuit with no dangerous curves and no speed cameras.",
       "unit": "laps/s",
       "math": "The ring is 26,659 m around. The protons travel at practically the speed of light, 299,792,458 m/s. 299,792,458 ÷ 26,659 ≈ 11,245 laps per second.",
-      "assumptions": "Protons at the speed of light: at full energy they’re off by less than one part per million. CERN gives the same figure, 11,245 laps per second. The LHC has been shut down for upgrades since June 27, 2026, and CERN expects it to run again in mid-2030.",
+      "assumptions": "Protons at the speed of light: at full energy they're off by less than one part per million. CERN gives the same figure, 11,245 laps per second. The LHC has been shut down for upgrades since June 27, 2026, and CERN expects it to run again in mid-2030.",
       "confidence": "Documented figure",
       "sources": [
         {
@@ -26,7 +26,7 @@
         "steps": [
           "Light covers 300,000 km in one second. The LHC ring is about 27 km around, so it fits in many times over.",
           "300,000 divided by 27 gives a bit more than 10,000 laps per second.",
-          "You get 11,245 laps per second: a proton makes more laps of the ring in the blink of an eye than you’ll make around your block in your whole life."
+          "You get 11,245 laps per second: a proton makes more laps of the ring in the blink of an eye than you'll make around your block in your whole life."
         ]
       },
       "calc": {
@@ -75,7 +75,7 @@
         ]
       },
       "calc": {
-        "intro": "Multiply each night’s floss by every night of an average life.",
+        "intro": "Multiply each night's floss by every night of an average life.",
         "rows": [
           {
             "label": "Floss per night, 18 inches",
@@ -104,12 +104,12 @@
       "detail": "We stretch out small intestines like ropes and hang them one after another from the tip of the Obelisk of Buenos Aires. Each intestine is 22 feet long (6.7 m). Nobody look up from Avenida 9 de Julio, please.",
       "unit": "intestines",
       "math": "The Obelisk is 67.5 m tall. The small intestine is about 22 feet = 6.7056 m long. 67.5 ÷ 6.7056 ≈ 10.07 intestines.",
-      "assumptions": "A stretched intestine of 22 feet; the real length varies quite a bit between people and with how it’s measured.",
+      "assumptions": "A stretched intestine of 22 feet; the real length varies quite a bit between people and with how it's measured.",
       "confidence": "Documented figure + model",
       "sources": [
         {
           "title": "Cleveland Clinic · Small intestine",
-          "fact": "The small intestine is the longest part of the digestive tract: it’s about 22 feet long."
+          "fact": "The small intestine is the longest part of the digestive tract: it's about 22 feet long."
         },
         {
           "title": "Wikipedia · Obelisco de Buenos Aires",
@@ -121,7 +121,7 @@
         "steps": [
           "The Obelisk is like a building of about 20 stories. The small intestine is several meters long.",
           "About 70 m divided by about 7 m gives about 10 intestines.",
-          "You get 10.07 intestines: with ten people, you’re less than half a meter short. Best not to bring it up at dinner."
+          "You get 10.07 intestines: with ten people, you're less than half a meter short. Best not to bring it up at dinner."
         ]
       },
       "calc": {

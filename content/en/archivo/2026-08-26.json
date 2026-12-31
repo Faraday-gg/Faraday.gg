@@ -9,7 +9,7 @@
       "detail": "Use jalapeños of 5,000 Scoville units. The chiles in this game have the same mass; we compare the amount of spicy compounds, not how they feel to eat.",
       "unit": "jalapeños",
       "math": "Guinness lists 1,641,183 Scoville units for the Carolina Reaper tested. For a 5,000-unit jalapeño, the ratio is 328.2. At equal mass, that ratio approximates the amount of capsaicinoids.",
-      "assumptions": "We make the masses equal and use 5,000 Scoville units per jalapeño as the model’s value. Every pepper can have a different mass and concentration.",
+      "assumptions": "We make the masses equal and use 5,000 Scoville units per jalapeño as the model's value. Every pepper can have a different mass and concentration.",
       "confidence": "Documented figure + model",
       "sources": [
         {
@@ -28,9 +28,9 @@
       "reasoning": {
         "heading": "The scale measures concentration",
         "steps": [
-          "Adding more jalapeños doesn’t make jalapeño puree more concentrated. It raises the total amount of spicy compounds, just as a bigger glass of salt water holds more salt without being any saltier.",
+          "Adding more jalapeños doesn't make jalapeño puree more concentrated. It raises the total amount of spicy compounds, just as a bigger glass of salt water holds more salt without being any saltier.",
           "If two chiles weigh the same, you can compare their concentrations to estimate how many match the total amount. 1,641,183 ÷ 5,000 comes to about 328 of our model peppers.",
-          "With 2,500-unit jalapeños, double that. If the weights change too, you’d need the mass of each variety to redo the calculation."
+          "With 2,500-unit jalapeños, double that. If the weights change too, you'd need the mass of each variety to redo the calculation."
         ]
       },
       "calc": {
@@ -94,9 +94,9 @@
       "revision": 1,
       "tag": "Rover in no rush",
       "title": "At top speed, how many days would the Perseverance rover take to get from Madrid to Barcelona along the high-speed rail line?",
-      "detail": "A Mars rover following the 621 km of Spain’s high-speed line, without stopping to collect samples or charge its batteries. Not even for a sandwich in Zaragoza, halfway there.",
+      "detail": "A Mars rover following the 621 km of Spain's high-speed line, without stopping to collect samples or charge its batteries. Not even for a sandwich in Zaragoza, halfway there.",
       "unit": "days",
-      "math": "The rover’s top speed on flat, hard ground is 152 m/h (0.152 km/h). 621 km ÷ 0.152 km/h ≈ 4,086 hours; divided by 24, about 170.2 days.",
+      "math": "The rover's top speed on flat, hard ground is 152 m/h (0.152 km/h). 621 km ÷ 0.152 km/h ≈ 4,086 hours; divided by 24, about 170.2 days.",
       "assumptions": "Constant top speed, 24 hours a day, no breaks. On Mars the rover averages far less because it stops to plan and study the terrain.",
       "confidence": "Documented figure + model",
       "sources": [
@@ -114,11 +114,11 @@
         }
       ],
       "reasoning": {
-        "heading": "A snail’s pace, in a hurry",
+        "heading": "A snail's pace, in a hurry",
         "steps": [
           "The rover is slower than a person out for a stroll: just a few meters per minute. Madrid–Barcelona is more than 600 km.",
           "At about 150 m an hour, 600 km is 4,000 hours: about 170 days nonstop.",
-          "With 152 m/h and the line’s 621 km, you get 170.2 days, almost half a year. In 2026, with speeds limited on several stretches, the fastest train takes about three hours."
+          "With 152 m/h and the line's 621 km, you get 170.2 days, almost half a year. In 2026, with speeds limited on several stretches, the fastest train takes about three hours."
         ]
       },
       "calc": {

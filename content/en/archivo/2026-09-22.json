@@ -4,24 +4,24 @@
   "questions": {
     "archivo-2026-09-22-1": {
       "revision": 1,
-      "tag": "A pharaoh’s inventory",
-      "title": "At three items a day, how many years would it take to catalog everything in Tutankhamun’s tomb?",
+      "tag": "A pharaoh's inventory",
+      "title": "At three items a day, how many years would it take to catalog everything in Tutankhamun's tomb?",
       "detail": "Howard Carter spent a decade emptying the tomb. All you have to do is log each item, three a day, 300 days a year.",
       "unit": "years",
-      "math": "The tomb’s contents were numbered as 5,398 items. At three a day, that’s 1,799.3 workdays. Divide by 300 days a year to get 6 years.",
+      "math": "The tomb's contents were numbered as 5,398 items. At three a day, that's 1,799.3 workdays. Divide by 300 days a year to get 6 years.",
       "assumptions": "Assume a steady pace and equally easy items. In reality, cataloging a gilded shrine takes more work than recording a single bead.",
       "confidence": "Documented figure + model",
       "sources": [
         {
           "title": "Wikipedia · KV62 (tomb of Tutankhamun)",
-          "fact": "The tomb’s inventory listed 5,398 items."
+          "fact": "The tomb's inventory listed 5,398 items."
         }
       ],
       "reasoning": {
         "heading": "Item count divided by pace",
         "steps": [
-          "The tomb was packed with thousands of objects, from chariots to sandals. Let’s say 5,000.",
-          "At three a day, 5,000 items take about 1,700 days. With 300 workdays a year, that’s five to six years.",
+          "The tomb was packed with thousands of objects, from chariots to sandals. Let's say 5,000.",
+          "At three a day, 5,000 items take about 1,700 days. With 300 workdays a year, that's five to six years.",
           "At 5,398 items, it comes to an even 6 years. Carter took about ten to empty the tomb because he also had to preserve each piece."
         ]
       }
@@ -30,10 +30,10 @@
       "revision": 2,
       "tag": "A ceiling of Mona Lisas",
       "title": "How many copies of the Mona Lisa would cover the Sistine Chapel ceiling?",
-      "detail": "Lay full-size Mona Lisas side by side with no gaps. Use the chapel’s floor plan as if the ceiling were flat. Michelangelo gets the day off. Leonardo has his work cut out for him.",
+      "detail": "Lay full-size Mona Lisas side by side with no gaps. Use the chapel's floor plan as if the ceiling were flat. Michelangelo gets the day off. Leonardo has his work cut out for him.",
       "unit": "Mona Lisas",
       "math": "The chapel measures 40.23 × 13.40 m, or 539.08 m². The Mona Lisa measures 79.4 × 53.4 cm, or 0.424 m². 539.08 ÷ 0.424 gives about 1,271 Mona Lisas.",
-      "assumptions": "We use the chapel’s footprint. The curved vault has more surface area, so you’d need more paintings. Exclude the frame. Dimensions come from the Vatican and the Louvre.",
+      "assumptions": "We use the chapel's footprint. The curved vault has more surface area, so you'd need more paintings. Exclude the frame. Dimensions come from the Vatican and the Louvre.",
       "confidence": "Documented figure + model",
       "sources": [
         {
@@ -83,10 +83,10 @@
       "revision": 2,
       "tag": "Raining bananas",
       "title": "How many bananas are harvested worldwide every second?",
-      "detail": "Take a year’s global harvest of dessert bananas, excluding plantains. Assume each banana weighs 180 g with the peel and harvesting continues at a steady pace day and night.",
+      "detail": "Take a year's global harvest of dessert bananas, excluding plantains. Assume each banana weighs 180 g with the peel and harvesting continues at a steady pace day and night.",
       "unit": "bananas/s",
-      "math": "In 2024, growers produced 139.4 million metric tons of bananas. That’s 139.4 trillion grams. At 180 g each, that makes 774.520 billion bananas. Divide by the year’s 31,536,000 seconds for 24,560 bananas per second.",
-      "assumptions": "The 2024 harvest was the latest published by the FAO as of December 2026. We assume 180 g per unpeeled banana. The USDA’s 118 g covers just the edible portion. Using that to divide the harvest weight would mix two different measures. This is an annual average. Actual harvesting rates vary.",
+      "math": "In 2024, growers produced 139.4 million metric tons of bananas. That's 139.4 trillion grams. At 180 g each, that makes 774.520 billion bananas. Divide by the year's 31,536,000 seconds for 24,560 bananas per second.",
+      "assumptions": "The 2024 harvest was the latest published by the FAO as of December 2026. We assume 180 g per unpeeled banana. The USDA's 118 g covers just the edible portion. Using that to divide the harvest weight would mix two different measures. This is an annual average. Actual harvesting rates vary.",
       "confidence": "Documented figure + model",
       "sources": [
         {
@@ -101,9 +101,9 @@
       "reasoning": {
         "heading": "The harvest includes the peel",
         "steps": [
-          "Production measures the weight of harvested fruit. The USDA’s 118 g is the edible portion of a medium banana, so we can’t use it directly.",
-          "Assume 180 g per whole banana. That gives about 5.6 bananas per kilo. Multiply by the year’s 139.414 billion kg and divide by the number of seconds.",
-          "If a whole banana weighed 200 g, you’d get about 22,100 per second. Fruit weight matters more to this estimate than using 365 or 365.25 days."
+          "Production measures the weight of harvested fruit. The USDA's 118 g is the edible portion of a medium banana, so we can't use it directly.",
+          "Assume 180 g per whole banana. That gives about 5.6 bananas per kilo. Multiply by the year's 139.414 billion kg and divide by the number of seconds.",
+          "If a whole banana weighed 200 g, you'd get about 22,100 per second. Fruit weight matters more to this estimate than using 365 or 365.25 days."
         ]
       },
       "calc": {

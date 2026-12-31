@@ -4,12 +4,12 @@
   "questions": {
     "archivo-2026-10-03-1": {
       "revision": 1,
-      "tag": "Blink and you’ll miss it",
+      "tag": "Blink and you'll miss it",
       "title": "How many meters does a Spanish AVE high-speed train cover at top speed while you blink?",
-      "detail": "The train travels at 300 km/h. Allow 0.3 seconds for a slow blink, from the moment your eyelid starts to drop until it’s back up.",
+      "detail": "The train travels at 300 km/h. Allow 0.3 seconds for a slow blink, from the moment your eyelid starts to drop until it's back up.",
       "unit": "meters",
-      "math": "300 km/h is 83.33 m/s. In 0.3 s, that’s 83.33 × 0.3 = 25 meters.",
-      "assumptions": "A full blink lasts 0.1 to 0.4 s. We use 0.3 s. Your eye is fully covered for less time, about 0.15 s. The train covers about 12.5 m while you can’t see.",
+      "math": "300 km/h is 83.33 m/s. In 0.3 s, that's 83.33 × 0.3 = 25 meters.",
+      "assumptions": "A full blink lasts 0.1 to 0.4 s. We use 0.3 s. Your eye is fully covered for less time, about 0.15 s. The train covers about 12.5 m while you can't see.",
       "confidence": "Documented figure + model",
       "sources": [
         {
@@ -29,7 +29,7 @@
         "heading": "Convert km/h to meters per second",
         "steps": [
           "300 km/h is fast, but a blink is incredibly short. Think a few dozen meters.",
-          "Divide by 3.6 to convert km/h to m/s. 300 ÷ 3.6 ≈ 83 m/s. That’s about 28 m in a third of a second.",
+          "Divide by 3.6 to convert km/h to m/s. 300 ÷ 3.6 ≈ 83 m/s. That's about 28 m in a third of a second.",
           "At exactly 0.3 s, you get 25 m, longer than a 20-meter pool. A 0.1 s blink would give 8.3 m."
         ]
       },
@@ -59,7 +59,7 @@
       "detail": "Put an adult male African bush elephant weighing about 6 metric tons on one side of the scale. On the other, pile up 1-cent euro coins. Leave out the coin purse.",
       "unit": "coins",
       "math": "An adult male African bush elephant averages 6.0 metric tons, or 6,000,000 g. A 1-cent coin weighs 2.30 g. 6,000,000 ÷ 2.30 ≈ 2,608,696 coins, worth about €26,087.",
-      "assumptions": "Use the average weight of an adult male in good condition. Females weigh half as much, about 3 metric tons, so you’d need half the coins.",
+      "assumptions": "Use the average weight of an adult male in good condition. Females weigh half as much, about 3 metric tons, so you'd need half the coins.",
       "confidence": "Documented figure + model",
       "sources": [
         {
@@ -75,12 +75,12 @@
         "heading": "Convert metric tons to grams",
         "steps": [
           "An elephant weighs as much as several cars, several metric tons. A cent weighs barely a couple of grams.",
-          "6 metric tons is 6 million grams. At 2 g per coin, that’s about 3 million coins.",
-          "At 2.30 g each, you get 2,608,696 cents, about €26,000. Nice chunk of change. Who’s carrying the purse?"
+          "6 metric tons is 6 million grams. At 2 g per coin, that's about 3 million coins.",
+          "At 2.30 g each, you get 2,608,696 cents, about €26,000. Nice chunk of change. Who's carrying the purse?"
         ]
       },
       "calc": {
-        "intro": "Divide the elephant’s weight by the weight of one coin.",
+        "intro": "Divide the elephant's weight by the weight of one coin.",
         "rows": [
           {
             "label": "Adult male elephant",
@@ -101,7 +101,7 @@
       "detail": "Have adults stretch out their arms and hold hands right along the square base of El Castillo, the great pyramid at Chichén Itzá. Allow 1.5 m per person. No climbing the stairs.",
       "unit": "people",
       "math": "The square base measures 55.5 m on each side. Its perimeter is 4 × 55.5 = 222 m. At 1.5 m each, 222 ÷ 1.5 = 148 people.",
-      "assumptions": "An adult’s arm span roughly matches their height (about 1.6–1.7 m). Holding hands shortens the reach a bit, so we use 1.5 m per person. Ignore the stairs projecting from each side.",
+      "assumptions": "An adult's arm span roughly matches their height (about 1.6–1.7 m). Holding hands shortens the reach a bit, so we use 1.5 m per person. Ignore the stairs projecting from each side.",
       "confidence": "Documented figure + model",
       "sources": [
         {
@@ -112,13 +112,13 @@
       "reasoning": {
         "heading": "First the perimeter, then the people",
         "steps": [
-          "It’s a big pyramid, though smaller than Egypt’s giants. Guess about 50 m per side.",
-          "Four sides of 50 m make 200 m. At 1.5 m each, that’s about 130 people.",
+          "It's a big pyramid, though smaller than Egypt's giants. Guess about 50 m per side.",
+          "Four sides of 50 m make 200 m. At 1.5 m each, that's about 130 people.",
           "At 55.5 m per side, the perimeter is 222 m. That takes 148 people, about three busloads of very friendly tourists."
         ]
       },
       "calc": {
-        "intro": "Measure the perimeter of the base and divide by each person’s reach.",
+        "intro": "Measure the perimeter of the base and divide by each person's reach.",
         "rows": [
           {
             "label": "Sides of the base",

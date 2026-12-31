@@ -6,22 +6,22 @@
       "revision": 1,
       "tag": "No haircuts",
       "title": "If you never cut your hair, how many meters long would it be at age 80?",
-      "detail": "One centimeter a month from birth, with no breakage or shedding. Purely theoretical growth. You’re buying the shampoo.",
+      "detail": "One centimeter a month from birth, with no breakage or shedding. Purely theoretical growth. You're buying the shampoo.",
       "unit": "meters",
-      "math": "Hair typically grows one centimeter a month, according to a dermatologist with the AEDV’s Spanish Trichology Group (Maldita.es). 80 × 12 × 1 cm = 960 cm = 9.6 m.",
+      "math": "Hair typically grows one centimeter a month, according to a dermatologist with the AEDV's Spanish Trichology Group (Maldita.es). 80 × 12 × 1 cm = 960 cm = 9.6 m.",
       "assumptions": "Assume continuous growth. Each hair actually grows for just a few years before falling out, so hardly anyone makes it past a meter.",
       "confidence": "Documented figure + theoretical model",
       "sources": [
         {
           "title": "Maldita.es · How long does hair take to grow?",
-          "fact": "David Saceda of the AEDV’s Spanish Trichology Group says hair typically grows one centimeter a month."
+          "fact": "David Saceda of the AEDV's Spanish Trichology Group says hair typically grows one centimeter a month."
         }
       ],
       "reasoning": {
         "heading": "Centimeters per month times months alive",
         "steps": [
           "Never cut your hair… would it reach the floor? The building entrance?",
-          "80 years is 960 months. At one centimeter a month, that’s almost 10 meters.",
+          "80 years is 960 months. At one centimeter a month, that's almost 10 meters.",
           "You get 9.6 m, the height of a three-story building. Each hair falls out at the end of its cycle, so this hairdo exists only in theory."
         ]
       }
@@ -54,10 +54,10 @@
       "revision": 2,
       "tag": "Airport thirst",
       "title": "How many liters of tap water could you buy for the price of a small bottle of water at an airport?",
-      "detail": "Security just took your water and you’re thirsty. Use the “cheap” 50 cl bottle that Spanish airport operator Aena pledged to offer for €1. Compare it with Spain’s average tap water cost, including wastewater services. Scale up for the €2.50 bottles in some machines.",
+      "detail": "Security just took your water and you're thirsty. Use the “cheap” 50 cl bottle that Spanish airport operator Aena pledged to offer for €1. Compare it with Spain's average tap water cost, including wastewater services. Scale up for the €2.50 bottles in some machines.",
       "unit": "liters",
       "math": "In 2024, tap water in Spain averaged €2.02 per cubic meter, or €0.00202 per liter. €1 ÷ €0.00202/L ≈ 495 liters.",
-      "assumptions": "Use the cheapest bottle Aena pledged to offer in 2018 (€1). Many airport machines and cafes charge much more. Spain’s 2024 average water cost includes supply and wastewater services. Local rates vary.",
+      "assumptions": "Use the cheapest bottle Aena pledged to offer in 2018 (€1). Many airport machines and cafes charge much more. Spain's 2024 average water cost includes supply and wastewater services. Local rates vary.",
       "confidence": "Documented figure + model",
       "sources": [
         {
@@ -74,7 +74,7 @@
         "steps": [
           "Tap water costs a couple of euros per cubic meter, about 0.2 cents per liter.",
           "A €1 bottle buys the equivalent of 500 liters of tap water, more than three 150-liter bathtubs.",
-          "At €2.02 per cubic meter, you get 495 liters. A €2.50 bottle would buy about 1,240 liters. At two liters a day, that’s over a year and a half of drinking water for one person."
+          "At €2.02 per cubic meter, you get 495 liters. A €2.50 bottle would buy about 1,240 liters. At two liters a day, that's over a year and a half of drinking water for one person."
         ]
       },
       "calc": {

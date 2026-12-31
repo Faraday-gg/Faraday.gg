@@ -6,7 +6,7 @@
       "revision": 2,
       "tag": "Thirsty locks",
       "title": "How many Olympic pools of fresh water does the Panama Canal use each day to move ships?",
-      "detail": "Every ship that crosses sends a lake’s worth of fresh water into the sea. Take fiscal year 2026 and count every transit as if it used the water of the Panamax locks.",
+      "detail": "Every ship that crosses sends a lake's worth of fresh water into the sea. Take fiscal year 2026 and count every transit as if it used the water of the Panamax locks.",
       "unit": "pools",
       "math": "Fiscal year 2026 had 13,951 transits: 38.22 a day. Each equivalent transit uses about 55 million gallons, 208,198 m³. 38.22 × 208,198 = 7.96 million m³ a day; at 2,500 m³ per pool, about 3,183 pools.",
       "assumptions": "All transits at the Panamax rate of 55 million gallons; the Neopanamax locks, with water-saving basins, use a bit less. Transits spread evenly over the year. Fiscal year 2026 runs from October 2025 to September 2026.",
@@ -28,13 +28,13 @@
       "reasoning": {
         "heading": "Water per ship times ships per day",
         "steps": [
-          "A lock is a box hundreds of meters long full of water, and each ship needs several. Per transit, we’re talking about hundreds of thousands of cubic meters.",
-          "If about 35 ships cross a day and each uses 200,000 m³, that’s 7 million m³: about 2,800 Olympic pools.",
+          "A lock is a box hundreds of meters long full of water, and each ship needs several. Per transit, we're talking about hundreds of thousands of cubic meters.",
+          "If about 35 ships cross a day and each uses 200,000 m³, that's 7 million m³: about 2,800 Olympic pools.",
           "With 13,951 transits in fiscal year 2026 and 208,198 m³ per transit, you get 3,183 pools a day. The new locks reuse part of the water, so the real figure may be a bit lower."
         ]
       },
       "calc": {
-        "intro": "Work out the water used by a day’s ships and divide it into pools.",
+        "intro": "Work out the water used by a day's ships and divide it into pools.",
         "rows": [
           {
             "label": "Transits in fiscal year 2026",
@@ -63,11 +63,11 @@
     "archivo-2026-09-15-2": {
       "revision": 2,
       "tag": "Grapes by the truckload",
-      "title": "On New Year’s Eve, people in Spain eat 12 grapes at midnight for luck. How many 20-metric-ton trucks would it take to carry them all?",
-      "detail": "A whole country chewing at once in front of the clock at Madrid’s Puerta del Sol. Count the entire resident population, babies included, with 12 grapes of 6 grams each, and trucks loaded with 20 metric tons.",
+      "title": "On New Year's Eve, people in Spain eat 12 grapes at midnight for luck. How many 20-metric-ton trucks would it take to carry them all?",
+      "detail": "A whole country chewing at once in front of the clock at Madrid's Puerta del Sol. Count the entire resident population, babies included, with 12 grapes of 6 grams each, and trucks loaded with 20 metric tons.",
       "unit": "trucks",
       "math": "Spain had 49,935,642 residents on October 1, 2026. Twelve 6 g grapes is 72 g per person: 49,935,642 × 0.072 = 3,595,366 kg. At 20,000 kg per truck: 179.8 trucks.",
-      "assumptions": "Every resident eats all twelve grapes. Average grape of 6 g and trucks loaded with 20 metric tons. The population is the provisional figure from INE, Spain’s statistics office, for October 1, 2026.",
+      "assumptions": "Every resident eats all twelve grapes. Average grape of 6 g and trucks loaded with 20 metric tons. The population is the provisional figure from INE, Spain's statistics office, for October 1, 2026.",
       "confidence": "Documented figure + model",
       "sources": [
         {
@@ -78,9 +78,9 @@
       "reasoning": {
         "heading": "Grapes per person, people per country",
         "steps": [
-          "Twelve grapes don’t weigh much, about 70 grams. But Spain has almost 50 million people.",
+          "Twelve grapes don't weigh much, about 70 grams. But Spain has almost 50 million people.",
           "50 million × 70 g is about 3.5 million kilos: 3,500 metric tons. At 20 t per truck, about 175 trucks.",
-          "With the exact population, you get 3,595 metric tons and 179.8 trucks, so you’d need 180. All to be eaten in twelve chimes of the clock."
+          "With the exact population, you get 3,595 metric tons and 179.8 trucks, so you'd need 180. All to be eaten in twelve chimes of the clock."
         ]
       },
       "calc": {
@@ -116,8 +116,8 @@
       "title": "How many Olympic pools of water go over Niagara Falls in one minute?",
       "detail": "The most famous faucet in the world, wide open for the tourists. Use the minimum flow the treaty requires during the day in tourist season, and 2,500 m³ pools.",
       "unit": "pools",
-      "math": "By day, in tourist season, at least 100,000 cubic feet per second must go over: 2,831.7 m³/s. In a minute that’s 169,901 m³; at 2,500 m³ per pool, about 68 pools.",
-      "assumptions": "Flow equal to the 1950 treaty’s daytime minimum in tourist season. At night and in the off-season, more water is diverted to the power plants and the flow drops by half.",
+      "math": "By day, in tourist season, at least 100,000 cubic feet per second must go over: 2,831.7 m³/s. In a minute that's 169,901 m³; at 2,500 m³ per pool, about 68 pools.",
+      "assumptions": "Flow equal to the 1950 treaty's daytime minimum in tourist season. At night and in the off-season, more water is diverted to the power plants and the flow drops by half.",
       "confidence": "Documented figure + model",
       "sources": [
         {
@@ -132,8 +132,8 @@
       "reasoning": {
         "heading": "Convert the flow to minutes",
         "steps": [
-          "A big river moves thousands of cubic meters per second. In tourist season, the falls have to look the part: let’s say about 3,000 m³/s.",
-          "In 60 seconds that’s 180,000 m³, and at 2,500 m³ per pool you get about 70 pools every minute.",
+          "A big river moves thousands of cubic meters per second. In tourist season, the falls have to look the part: let's say about 3,000 m³/s.",
+          "In 60 seconds that's 180,000 m³, and at 2,500 m³ per pool you get about 70 pools every minute.",
           "The treaty sets 100,000 cubic feet per second (2,831.7 m³/s), which gives 67.96 pools per minute. At night, half is allowed, about 34."
         ]
       },

@@ -5,11 +5,11 @@
     "archivo-2026-10-01-1": {
       "revision": 1,
       "tag": "Roman bleachers",
-      "title": "How many kilometers of seating did Rome’s Colosseum have if each spectator took up 40 cm?",
-      "detail": "Pack the Colosseum with 50,000 spectators, the modern capacity estimate. Seat them elbow to elbow at 40 cm apiece. Lions don’t count.",
+      "title": "How many kilometers of seating did Rome's Colosseum have if each spectator took up 40 cm?",
+      "detail": "Pack the Colosseum with 50,000 spectators, the modern capacity estimate. Seat them elbow to elbow at 40 cm apiece. Lions don't count.",
       "unit": "km",
-      "math": "At 50,000 spectators times 0.4 m each, that’s 20,000 m of seating, or 20 km.",
-      "assumptions": "Capacity estimates range from 50,000 to 80,000 depending on the era. An ancient catalog put it at 87,000. With 80,000, you’d get 32 km.",
+      "math": "At 50,000 spectators times 0.4 m each, that's 20,000 m of seating, or 20 km.",
+      "assumptions": "Capacity estimates range from 50,000 to 80,000 depending on the era. An ancient catalog put it at 87,000. With 80,000, you'd get 32 km.",
       "confidence": "Rough model",
       "sources": [
         {
@@ -20,13 +20,13 @@
       "reasoning": {
         "heading": "Spectators times seat width",
         "steps": [
-          "The Colosseum was Rome’s big stadium. It held tens of thousands of people, like a major soccer stadium.",
+          "The Colosseum was Rome's big stadium. It held tens of thousands of people, like a major soccer stadium.",
           "Seat 50,000 people at just under half a meter each and you get about 20 km of bench seating.",
-          "50,000 × 0.4 m gives 20 km. That’s almost a half marathon on one long bench."
+          "50,000 × 0.4 m gives 20 km. That's almost a half marathon on one long bench."
         ]
       },
       "image": {
-        "alt": "Inside Rome’s Colosseum, with tiers of seating and underground passages beneath the arena"
+        "alt": "Inside Rome's Colosseum, with tiers of seating and underground passages beneath the arena"
       }
     },
     "archivo-2026-10-01-2": {
@@ -35,21 +35,21 @@
       "title": "How many days would it take to circle the world on an electric scooter at 20 km/h nonstop?",
       "detail": "Follow the equator all the way around at a steady 20 km/h. Skip sleep and charging stops and take an imaginary bridge across the oceans.",
       "unit": "days",
-      "math": "Earth’s equatorial radius is 6,378.137 km. Its circumference is 2 × π × 6,378.137 = 40,075 km. At 20 km/h, that takes 2,003.8 hours. Divide by 24 for 83.49 days.",
+      "math": "Earth's equatorial radius is 6,378.137 km. Its circumference is 2 × π × 6,378.137 = 40,075 km. At 20 km/h, that takes 2,003.8 hours. Divide by 24 for 83.49 days.",
       "assumptions": "Assume a perfect equatorial route with no stops or detours. A real road trip would involve seas, mountains, and plenty of recharging.",
       "confidence": "Documented figure + model",
       "sources": [
         {
           "title": "NASA · Earth Fact Sheet",
-          "fact": "Earth’s equatorial radius is 6,378.137 km."
+          "fact": "Earth's equatorial radius is 6,378.137 km."
         }
       ],
       "reasoning": {
         "heading": "Circumference divided by speed",
         "steps": [
-          "It’s about 40,000 km around the world. At 20 km/h nonstop, you cover 480 km a day.",
-          "40,000 ÷ 480 = 83 days, just over Phileas Fogg’s 80 days.",
-          "At 40,075 km, it takes 83.49 days, three and a half days longer than in Jules Verne’s novel."
+          "It's about 40,000 km around the world. At 20 km/h nonstop, you cover 480 km a day.",
+          "40,000 ÷ 480 = 83 days, just over Phileas Fogg's 80 days.",
+          "At 40,075 km, it takes 83.49 days, three and a half days longer than in Jules Verne's novel."
         ]
       }
     },
@@ -57,7 +57,7 @@
       "revision": 1,
       "tag": "A forest each",
       "title": "How many trees are there on Earth per person?",
-      "detail": "Take every tree on the planet according to the biggest count to date and divide them among everyone alive in 2026. You’ll get plenty. Start picking a spot for your hammock.",
+      "detail": "Take every tree on the planet according to the biggest count to date and divide them among everyone alive in 2026. You'll get plenty. Start picking a spot for your hammock.",
       "unit": "trees",
       "math": "A 2015 study estimated 3.04 trillion trees. With about 8.3 billion people in 2026, 3,040,000 ÷ 8,300 = 366.3 trees per person.",
       "assumptions": "The 2015 tree count has a margin of error. Billions of trees have been cut down since then. The 2026 population is approximate.",
@@ -77,7 +77,7 @@
         "steps": [
           "Forests cover nearly a third of the land on Earth. Think trillions of trees, well beyond billions.",
           "With about 3 trillion trees and 8 billion people, we get about 375 trees each.",
-          "With 3.04 trillion trees and 8.3 billion people, that’s 366.3 trees apiece. Everyone gets a little forest."
+          "With 3.04 trillion trees and 8.3 billion people, that's 366.3 trees apiece. Everyone gets a little forest."
         ]
       }
     }

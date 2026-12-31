@@ -6,15 +6,15 @@
       "revision": 1,
       "tag": "A lifetime of walks",
       "title": "How many kilometers does a dog cover on its walks over its whole life?",
-      "detail": "A medium-sized dog that lives 12 years and goes out twice a day, every day, for a 1.5 km walk. Stopping to sniff every lamppost doesn’t add distance.",
+      "detail": "A medium-sized dog that lives 12 years and goes out twice a day, every day, for a 1.5 km walk. Stopping to sniff every lamppost doesn't add distance.",
       "unit": "km",
       "math": "The American Kennel Club puts the average lifespan of medium-sized dogs between 10 and 13 years; we take 12. 2 walks × 1.5 km × 365 days × 12 years = 13,140 km.",
-      "assumptions": "Two 1.5 km walks a day is an assumption of the model: a big, active dog walks quite a bit more and a small one less. We don’t subtract the puppy months or the shorter walks of old age.",
+      "assumptions": "Two 1.5 km walks a day is an assumption of the model: a big, active dog walks quite a bit more and a small one less. We don't subtract the puppy months or the shorter walks of old age.",
       "confidence": "Documented figure + model",
       "sources": [
         {
           "title": "American Kennel Club · How Long Do Dogs Live?",
-          "fact": "The average lifespan of medium breeds is 10 to 13 years; for small ones it’s 10 to 15, and for large ones, 8 to 12."
+          "fact": "The average lifespan of medium breeds is 10 to 13 years; for small ones it's 10 to 15, and for large ones, 8 to 12."
         }
       ],
       "reasoning": {
@@ -30,10 +30,10 @@
       "revision": 2,
       "tag": "Endless loop",
       "title": "How many years of nonstop playback do the YouTube views of the Despacito video add up to?",
-      "detail": "Put the official video on repeat and don’t turn it off until you’ve matched all its views. Every view watches the whole video, start to finish; no skipping the intro.",
+      "detail": "Put the official video on repeat and don't turn it off until you've matched all its views. Every view watches the whole video, start to finish; no skipping the intro.",
       "unit": "years",
-      "math": "On December 25, 2026, the official video had 9,220,676,988 views, and it lasts 282 seconds (4:42). 9,220,676,988 × 282 s ≈ 2.6 trillion seconds. Divided by 31,557,600 s per year, that’s about 82,396 years.",
-      "assumptions": "Every view watches the full video, which doesn’t happen. The counter keeps climbing every day; we use the figure for December 25, 2026.",
+      "math": "On December 25, 2026, the official video had 9,220,676,988 views, and it lasts 282 seconds (4:42). 9,220,676,988 × 282 s ≈ 2.6 trillion seconds. Divided by 31,557,600 s per year, that's about 82,396 years.",
+      "assumptions": "Every view watches the full video, which doesn't happen. The counter keeps climbing every day; we use the figure for December 25, 2026.",
       "confidence": "Dated figure + model",
       "sources": [
         {
@@ -48,7 +48,7 @@
       "reasoning": {
         "heading": "Views times length, then into years",
         "steps": [
-          "Despacito has about 9 billion views. If each one lasts about 5 minutes, that’s 45 billion minutes.",
+          "Despacito has about 9 billion views. If each one lasts about 5 minutes, that's 45 billion minutes.",
           "A year has a little over half a million minutes (525,960). 45 billion divided by half a million gives about 90,000 years.",
           "With 9.221 billion views and exactly 4:42 you get 82,396 years. To reach the end today, someone would have had to press play in the middle of the Ice Age."
         ]
@@ -88,7 +88,7 @@
       "sources": [
         {
           "title": "Swimming World · Bob Bowman on working with Michael Phelps (2003 archive)",
-          "fact": "Bowman describes Phelps’s fall program as a mix of 70,000 to 80,000 yards and meters a week."
+          "fact": "Bowman describes Phelps's fall program as a mix of 70,000 to 80,000 yards and meters a week."
         }
       ],
       "reasoning": {

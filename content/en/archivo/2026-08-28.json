@@ -8,8 +8,8 @@
       "title": "How many people can the meat from a single steer feed at an asado, an Argentine barbecue?",
       "detail": "A 544 kg steer (1,200 pounds), butchered, and the half kilo per person that grill masters swear by. The offal and the chimichurri are extra.",
       "unit": "people",
-      "math": "A 1,200 lb steer gives a 744 lb carcass (62%); after hanging, 718 lb remain, and once it’s cut up, about 481 lb of take-home meat (67%), or about 218 kg. At half a kilo per person: 218.2 ÷ 0.5 ≈ 436 people.",
-      "assumptions": "We use the University of Wisconsin’s example for a finished steer; the yield changes with the breed, the fat, and whether the cuts are bone-in. The half kilo per person is a popular rule, meant for bone-in cuts like short ribs.",
+      "math": "A 1,200 lb steer gives a 744 lb carcass (62%); after hanging, 718 lb remain, and once it's cut up, about 481 lb of take-home meat (67%), or about 218 kg. At half a kilo per person: 218.2 ÷ 0.5 ≈ 436 people.",
+      "assumptions": "We use the University of Wisconsin's example for a finished steer; the yield changes with the breed, the fat, and whether the cuts are bone-in. The half kilo per person is a popular rule, meant for bone-in cuts like short ribs.",
       "confidence": "Documented figure + model",
       "sources": [
         {
@@ -30,7 +30,7 @@
         ]
       },
       "calc": {
-        "intro": "Convert the steer’s meat to kilos and share it out.",
+        "intro": "Convert the steer's meat to kilos and share it out.",
         "rows": [
           {
             "label": "Meat from one steer",
@@ -59,7 +59,7 @@
       "confidence": "Documented figure + model",
       "sources": [
         {
-          "title": "Smithsonian’s National Zoo · Giant panda",
+          "title": "Smithsonian's National Zoo · Giant panda",
           "fact": "A panda needs 70 to 100 pounds of bamboo a day; wild males weigh up to 113 kg and females rarely reach 220 pounds (about 100 kg)."
         }
       ],
@@ -72,7 +72,7 @@
         ]
       },
       "calc": {
-        "intro": "Convert a year of bamboo to kilos and compare it with the panda’s weight.",
+        "intro": "Convert a year of bamboo to kilos and compare it with the panda's weight.",
         "rows": [
           {
             "label": "Pounds of bamboo per day",
@@ -87,7 +87,7 @@
             "value": "× 365"
           },
           {
-            "label": "Panda’s weight in kilos",
+            "label": "Panda's weight in kilos",
             "value": "÷ 100"
           }
         ],
@@ -98,10 +98,10 @@
       "revision": 1,
       "tag": "Bridge by bridge",
       "title": "Crossing three different bridges a day, how many days would it take to cross every bridge in Venice?",
-      "detail": "Just the historic center and three new bridges each day, no repeats. Gondolas don’t count as a shortcut.",
+      "detail": "Just the historic center and three new bridges each day, no repeats. Gondolas don't count as a shortcut.",
       "unit": "days",
-      "math": "Venice’s historic center has 435 bridges connecting 121 islands. At three new bridges a day: 435 ÷ 3 = 145 days.",
-      "assumptions": "We use the figure of 435 bridges in the historic center. Depending on what’s counted (private bridges, nearby islands), other sources give anywhere from 355 to more than 450.",
+      "math": "Venice's historic center has 435 bridges connecting 121 islands. At three new bridges a day: 435 ÷ 3 = 145 days.",
+      "assumptions": "We use the figure of 435 bridges in the historic center. Depending on what's counted (private bridges, nearby islands), other sources give anywhere from 355 to more than 450.",
       "confidence": "Documented figure + model",
       "sources": [
         {
@@ -110,7 +110,7 @@
         },
         {
           "title": "Insula and Comune di Venezia · Urban maintenance brochure",
-          "fact": "Venice’s urban maintenance company says there are 355 bridges."
+          "fact": "Venice's urban maintenance company says there are 355 bridges."
         },
         {
           "title": "Wikipedia · Ponti di Venezia",
@@ -120,9 +120,9 @@
       "reasoning": {
         "heading": "Count bridges before days",
         "steps": [
-          "Venice is a maze of canals; on any walk you’re constantly crossing bridges. There must be a few hundred.",
-          "With 400 bridges at 3 a day, that’s about 130 days: more than four months of vacation.",
-          "With the 435 bridges in the historic center, you get 145 days. If you add the ones in Murano, Burano, and Torcello, about twenty, you’d need around another week."
+          "Venice is a maze of canals; on any walk you're constantly crossing bridges. There must be a few hundred.",
+          "With 400 bridges at 3 a day, that's about 130 days: more than four months of vacation.",
+          "With the 435 bridges in the historic center, you get 145 days. If you add the ones in Murano, Burano, and Torcello, about twenty, you'd need around another week."
         ]
       },
       "calc": {

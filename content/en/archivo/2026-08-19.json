@@ -8,7 +8,7 @@
       "title": "Laid end to end, how many times would all the €10 bills in circulation reach the Moon?",
       "detail": "Line up, lengthwise, every €10 bill in circulation in November 2026 and compare them with the average distance to the Moon. Change will be given in €1 coins.",
       "unit": "trips to the Moon",
-      "math": "In November 2026 there were 3,216,509,393 €10 bills in circulation, each 127 mm long. 3,216,509,393 × 0.127 m ≈ 408,497 km. Divided by 384,400 km to the Moon, that’s about 1.06 trips.",
+      "math": "In November 2026 there were 3,216,509,393 €10 bills in circulation, each 127 mm long. 3,216,509,393 × 0.127 m ≈ 408,497 km. Divided by 384,400 km to the Moon, that's about 1.06 trips.",
       "assumptions": "The number of bills changes every month; we use the November 2026 figure. We lay them lengthwise with no gaps and use the average distance to the Moon, which varies between 363,000 and 405,000 km.",
       "confidence": "Dated documented figure + model",
       "sources": [
@@ -30,7 +30,7 @@
         "steps": [
           "Billions of €10 bills circulate in the euro area, and each one is almost 13 centimeters long.",
           "3 billion × 0.13 m is about 390,000 km: slightly more than the distance to the Moon.",
-          "With 3,216,509,393 bills of 127 mm, you get 408,497 km: 1.06 trips. You’d reach the Moon with about 24,000 km of bills left over for the cab."
+          "With 3,216,509,393 bills of 127 mm, you get 408,497 km: 1.06 trips. You'd reach the Moon with about 24,000 km of bills left over for the cab."
         ]
       },
       "calc": {
@@ -60,10 +60,10 @@
       "revision": 1,
       "tag": "Ring around the Vatican",
       "title": "How many people holding hands would it take to circle Vatican City?",
-      "detail": "Circle the Vatican’s entire border with Italy with a ring of people, arms outstretched, at 1.5 m per person. The Swiss Guard makes sure nobody lets go.",
+      "detail": "Circle the Vatican's entire border with Italy with a ring of people, arms outstretched, at 1.5 m per person. The Swiss Guard makes sure nobody lets go.",
       "unit": "people",
-      "math": "The Vatican’s border with Italy is about 3.5 km long. At 1.5 m per person: 3,500 ÷ 1.5 ≈ 2,333 people.",
-      "assumptions": "We take 1.5 m per person, about the span of an adult with open arms. Sources give between 3.4 and 3.8 km of border depending on how it’s measured, which would move the ring between 2,267 and 2,533 people.",
+      "math": "The Vatican's border with Italy is about 3.5 km long. At 1.5 m per person: 3,500 ÷ 1.5 ≈ 2,333 people.",
+      "assumptions": "We take 1.5 m per person, about the span of an adult with open arms. Sources give between 3.4 and 3.8 km of border depending on how it's measured, which would move the ring between 2,267 and 2,533 people.",
       "confidence": "Documented figure + model",
       "sources": [
         {
@@ -82,8 +82,8 @@
       "reasoning": {
         "heading": "The smallest country in a ring",
         "steps": [
-          "The Vatican is around a kilometer from side to side. Its outline shouldn’t be more than a few kilometers.",
-          "If the border were 3 km, at 1.5 m per person you’d need about 2,000 people: a small arena’s worth.",
+          "The Vatican is around a kilometer from side to side. Its outline shouldn't be more than a few kilometers.",
+          "If the border were 3 km, at 1.5 m per person you'd need about 2,000 people: a small arena's worth.",
           "With a 3.5 km border, you get 2,333 people. A whole country hugged by fewer people than it takes to fill a small concert."
         ]
       },
@@ -102,7 +102,7 @@
         "result": "People"
       },
       "image": {
-        "alt": "Aerial view of Rome with Vatican City at the center: St. Peter’s Basilica, the square, and the gardens surrounded by neighborhoods"
+        "alt": "Aerial view of Rome with Vatican City at the center: St. Peter's Basilica, the square, and the gardens surrounded by neighborhoods"
       }
     },
     "archivo-2026-08-19-3": {

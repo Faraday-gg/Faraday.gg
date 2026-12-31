@@ -55,7 +55,7 @@
       "detail": "Count one generation every 25 years, from parent to child, starting with the earliest dated painting in the Spanish cave and ending today.",
       "unit": "generations",
       "math": "The earliest Altamira paintings date to about 35,600 years before present (Wikipedia, 2012 study). 35,600 ÷ 25 = 1,424 generations.",
-      "assumptions": "Use 25-year generations. At 30 years, you’d get about 1,190. The dating gives a minimum age that new studies could revise.",
+      "assumptions": "Use 25-year generations. At 30 years, you'd get about 1,190. The dating gives a minimum age that new studies could revise.",
       "confidence": "Documented figure + model",
       "sources": [
         {
@@ -66,9 +66,9 @@
       "reasoning": {
         "heading": "Prehistoric years divided by years per generation",
         "steps": [
-          "Altamira’s painters seem worlds away, but they were Homo sapiens like us. Hundreds of generations or thousands?",
-          "About 36,000 years divided by 25 gives roughly 1,400 generations. They’d fit in the stands of an indoor arena.",
-          "At 35,600 years, you get 1,424 generations. Pick one person per generation and they’d all fit in a midsize auditorium."
+          "Altamira's painters seem worlds away, but they were Homo sapiens like us. Hundreds of generations or thousands?",
+          "About 36,000 years divided by 25 gives roughly 1,400 generations. They'd fit in the stands of an indoor arena.",
+          "At 35,600 years, you get 1,424 generations. Pick one person per generation and they'd all fit in a midsize auditorium."
         ]
       },
       "image": {
@@ -99,7 +99,7 @@
         "steps": [
           "A game can take quite a while, often because of penalties. How many rolls would it take without them?",
           "The die gives 1 to 6, averaging 3.5. Divide 63 spaces by 3.5 and you get about 18.",
-          "The actual average is a bit higher at 18.5 rolls because the last roll often overshoots the finish. Add the well, prison, and skull and you’d better clear your afternoon."
+          "The actual average is a bit higher at 18.5 rolls because the last roll often overshoots the finish. Add the well, prison, and skull and you'd better clear your afternoon."
         ]
       },
       "calc": {

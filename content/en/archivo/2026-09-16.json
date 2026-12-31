@@ -14,7 +14,7 @@
       "sources": [
         {
           "title": "Quanser · Roomba Drive (technical documentation)",
-          "fact": "The Roomba’s maximum forward and reverse speeds are 500 mm/s and −500 mm/s."
+          "fact": "The Roomba's maximum forward and reverse speeds are 500 mm/s and −500 mm/s."
         }
       ],
       "reasoning": {
@@ -30,7 +30,7 @@
       "revision": 2,
       "tag": "Busy crossroads",
       "title": "How many people enter Times Square per minute, on average, over the course of a day?",
-      "detail": "The most photographed crossroads on the planet, counted as if it had a turnstile. Spread the day’s pedestrians evenly over 24 hours, even though it’s emptier at four in the morning.",
+      "detail": "The most photographed crossroads on the planet, counted as if it had a turnstile. Spread the day's pedestrians evenly over 24 hours, even though it's emptier at four in the morning.",
       "unit": "people/min",
       "math": "In 2025, an average of 221,457 people a day entered Times Square. A day has 1,440 minutes: 221,457 ÷ 1,440 = 153.8 people per minute.",
       "assumptions": "Daily average for 2025, the latest full year published, spread evenly over 24 hours. At rush hour the number multiplies, and in the small hours it drops a lot.",
@@ -50,11 +50,11 @@
         "steps": [
           "Times Square gets hundreds of thousands of people a day: think 200,000 as a first try.",
           "A day has 1,440 minutes. 200,000 ÷ 1,440 gives about 140 people per minute: more than two per second.",
-          "With 2025’s 221,457 daily visitors, you get 153.8 people per minute. On a peak day of 330,000, it would be 229."
+          "With 2025's 221,457 daily visitors, you get 153.8 people per minute. On a peak day of 330,000, it would be 229."
         ]
       },
       "calc": {
-        "intro": "Spread an average day’s people over the minutes in a day.",
+        "intro": "Spread an average day's people over the minutes in a day.",
         "rows": [
           {
             "label": "People per day in 2025",
@@ -92,7 +92,7 @@
         "steps": [
           "Jordan scored more than 30,000 points. A LEGO brick is just under a centimeter tall.",
           "30,000 centimeters is 300 meters: a real tower, not a toy.",
-          "With 32,292 points and 9.6 mm per brick, you get a 310 m tower: almost the height of the Eiffel Tower with its antenna (330 m). To step on the top brick, you’d have to jump like Jordan."
+          "With 32,292 points and 9.6 mm per brick, you get a 310 m tower: almost the height of the Eiffel Tower with its antenna (330 m). To step on the top brick, you'd have to jump like Jordan."
         ]
       }
     }

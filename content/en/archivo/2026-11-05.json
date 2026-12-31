@@ -6,7 +6,7 @@
       "revision": 2,
       "tag": "An Olympic leap",
       "title": "How many times its own length can a flea jump?",
-      "detail": "Compare a champion flea’s horizontal jump, 50 cm, with its 3 mm body. No pole and no run-up; it doesn’t need one.",
+      "detail": "Compare a champion flea's horizontal jump, 50 cm, with its 3 mm body. No pole and no run-up; it doesn't need one.",
       "unit": "times",
       "math": "The longest jump measured in a dog flea was 50 cm, and its body is about 3 mm long. 500 mm ÷ 3 mm ≈ 167 times its length.",
       "assumptions": "We use the longest jump from a 2000 study of dog and cat fleas and assume a 3 mm body. Fleas measure between 1.5 and 3.3 mm, and most of their jumps are shorter: about 30 cm on average for dog fleas and 20 cm for cat fleas.",
@@ -48,7 +48,7 @@
       "revision": 1,
       "tag": "Moving to a gas giant",
       "title": "How many Earths would fit inside Jupiter?",
-      "detail": "Stuff Earths into Jupiter until it’s full. The Earths squish together like modeling clay and leave no gaps, so all you have to do is compare volumes.",
+      "detail": "Stuff Earths into Jupiter until it's full. The Earths squish together like modeling clay and leave no gaps, so all you have to do is compare volumes.",
       "unit": "Earths",
       "math": "According to NASA, Jupiter has a volume of 143,128 × 10¹⁰ km³ and Earth, 108.321 × 10¹⁰ km³. 143,128 ÷ 108.321 ≈ 1,321 Earths.",
       "assumptions": "We compare volumes, not masses: Jupiter is much less dense than Earth. If they were rigid marbles, there would be gaps and far fewer would fit.",
@@ -56,30 +56,30 @@
       "sources": [
         {
           "title": "NASA · Jupiter Fact Sheet",
-          "fact": "Jupiter’s volume: 143,128 × 10¹⁰ km³; Jupiter/Earth volume ratio: 1,321.33."
+          "fact": "Jupiter's volume: 143,128 × 10¹⁰ km³; Jupiter/Earth volume ratio: 1,321.33."
         },
         {
           "title": "NASA · Earth Fact Sheet",
-          "fact": "Earth’s volume: 108.321 × 10¹⁰ km³."
+          "fact": "Earth's volume: 108.321 × 10¹⁰ km³."
         }
       ],
       "reasoning": {
         "heading": "Volume grows with the cube of the radius",
         "steps": [
           "Jupiter is about 11 times wider than Earth. That may not sound like much, but volume gets cubed.",
-          "11 × 11 × 11 = 1,331. So we already know we’re talking about more than a thousand Earths.",
-          "With NASA’s volumes you get 1,321 Earths. It isn’t 11 cubed because that 11 is rounded: Jupiter’s mean radius is 10.97 times Earth’s."
+          "11 × 11 × 11 = 1,331. So we already know we're talking about more than a thousand Earths.",
+          "With NASA's volumes you get 1,321 Earths. It isn't 11 cubed because that 11 is rounded: Jupiter's mean radius is 10.97 times Earth's."
         ]
       },
       "calc": {
-        "intro": "Jupiter’s volume divided by Earth’s volume, both in 10¹⁰ km³.",
+        "intro": "Jupiter's volume divided by Earth's volume, both in 10¹⁰ km³.",
         "rows": [
           {
-            "label": "Jupiter’s volume",
+            "label": "Jupiter's volume",
             "value": "143,128"
           },
           {
-            "label": "Earth’s volume",
+            "label": "Earth's volume",
             "value": "÷ 108.321"
           }
         ],
@@ -98,7 +98,7 @@
       "sources": [
         {
           "title": "FAO · Yield and nutritional value of the commercially more important fish species (Fisheries Technical Paper 309)",
-          "fact": "For northern bluefin tuna (Thunnus thynnus), edible flesh is 58% of the whole fish’s weight."
+          "fact": "For northern bluefin tuna (Thunnus thynnus), edible flesh is 58% of the whole fish's weight."
         },
         {
           "title": "Wikipedia · Almadraba",
@@ -108,9 +108,9 @@
       "reasoning": {
         "heading": "First the flesh, then the pieces",
         "steps": [
-          "You don’t eat all of a big fish: the head, bones, and skin weigh a lot. Let’s say you use a little over half, about 100-120 kg.",
-          "100 kg is 100,000 g; at 10 g per nigiri, that’s 10,000 pieces.",
-          "With the FAO’s 58% yield you get 116 kg and 11,600 nigiri. At 10 pieces per person, you’d be feeding more than a thousand guests."
+          "You don't eat all of a big fish: the head, bones, and skin weigh a lot. Let's say you use a little over half, about 100-120 kg.",
+          "100 kg is 100,000 g; at 10 g per nigiri, that's 10,000 pieces.",
+          "With the FAO's 58% yield you get 116 kg and 11,600 nigiri. At 10 pieces per person, you'd be feeding more than a thousand guests."
         ]
       }
     }

@@ -6,15 +6,15 @@
       "revision": 2,
       "tag": "Uruguay by bus",
       "title": "How many times over could TransMilenio take all of Uruguay for a ride in a week?",
-      "detail": "TransMilenio, Bogotá’s bus system, averages about 3.8 million trips a day. Count the trips over 7 days in a row and divide them by the entire population of Uruguay. Uruguayans would have to bring their own mate.",
+      "detail": "TransMilenio, Bogotá's bus system, averages about 3.8 million trips a day. Count the trips over 7 days in a row and divide them by the entire population of Uruguay. Uruguayans would have to bring their own mate.",
       "unit": "times",
-      "math": "Bogotá’s system carried 350.2 million passengers in the 92 days of the third quarter of 2026: about 3.81 million a day. In a week that’s about 26.65 million. Uruguay has 3,480,601 inhabitants. 26.65 million ÷ 3,480,601 ≈ 7.7 times.",
-      "assumptions": "Daily average from DANE, Colombia’s statistics office, for the third quarter of 2026 (provisional figure), including trunk lines, feeders, zonal buses, and cable car, with weekends counted. A trip isn’t a different person: many people make two or more a day. Uruguay, according to the official projection for June 30, 2026.",
+      "math": "Bogotá's system carried 350.2 million passengers in the 92 days of the third quarter of 2026: about 3.81 million a day. In a week that's about 26.65 million. Uruguay has 3,480,601 inhabitants. 26.65 million ÷ 3,480,601 ≈ 7.7 times.",
+      "assumptions": "Daily average from DANE, Colombia's statistics office, for the third quarter of 2026 (provisional figure), including trunk lines, feeders, zonal buses, and cable car, with weekends counted. A trip isn't a different person: many people make two or more a day. Uruguay, according to the official projection for June 30, 2026.",
       "confidence": "Documented figure + calculation",
       "sources": [
         {
           "title": "DANE · Urban Passenger Transport Survey, third quarter of 2026",
-          "fact": "Bogotá’s integrated transport system carried 350.2 million passengers in the third quarter of 2026."
+          "fact": "Bogotá's integrated transport system carried 350.2 million passengers in the third quarter of 2026."
         },
         {
           "title": "INE de Uruguay · Projected population, by year and department",
@@ -25,12 +25,12 @@
         "heading": "First Bogotá, then Uruguay",
         "steps": [
           "Bogotá is huge and TransMilenio is its backbone: articulated buses packed at all hours. A few million trips a day seems reasonable.",
-          "If it’s about 4 million a day, a week comes to about 28 million. Uruguay has about 3.5 million people: 28 ÷ 3.5 gives about 8 times.",
-          "With DANE’s 3.81 million daily trips and the 3,480,601 Uruguayans of 2026 you get 7.7: every week, TransMilenio moves “all of Uruguay” more than seven and a half times."
+          "If it's about 4 million a day, a week comes to about 28 million. Uruguay has about 3.5 million people: 28 ÷ 3.5 gives about 8 times.",
+          "With DANE's 3.81 million daily trips and the 3,480,601 Uruguayans of 2026 you get 7.7: every week, TransMilenio moves “all of Uruguay” more than seven and a half times."
         ]
       },
       "calc": {
-        "intro": "One day of TransMilenio already tops Uruguay’s population; a week, far more.",
+        "intro": "One day of TransMilenio already tops Uruguay's population; a week, far more.",
         "rows": [
           {
             "label": "Trips in a quarter",
@@ -54,16 +54,16 @@
     },
     "jornada-2026-11-16-2": {
       "revision": 2,
-      "tag": "The devil’s bathtub",
+      "tag": "The devil's bathtub",
       "title": "How many full bathtubs go over Iguazú Falls every second?",
       "detail": "Take the historical average flow of the falls, on the border between Argentina and Brazil, and measure it in 170 × 70 cm bathtubs filled to the overflow drain (190 liters). No bubbles and no rubber duck.",
       "unit": "bathtubs",
-      "math": "The falls’ historical average flow is 1.5 million liters per second, that is, 1,500 m³/s. A 170 × 70 cm bathtub holds 190 liters. 1,500,000 ÷ 190 ≈ 7,895 bathtubs per second.",
+      "math": "The falls' historical average flow is 1.5 million liters per second, that is, 1,500 m³/s. A 170 × 70 cm bathtub holds 190 liters. 1,500,000 ÷ 190 ≈ 7,895 bathtubs per second.",
       "assumptions": "This is the historical average published by Copel, the power company of the Brazilian state of Paraná, in July 2026: in floods the river can carry several times more water, and in droughts far less. The bathtub is a specific 170 × 70 cm model that holds 190 liters up to the overflow drain.",
       "confidence": "Documented figure + calculation",
       "sources": [
         {
-          "title": "Government of Paraná · Salto Caxias plant records the year’s highest flows",
+          "title": "Government of Paraná · Salto Caxias plant records the year's highest flows",
           "fact": "The historical average flow of Iguazú Falls is 1.5 million liters per second."
         },
         {
@@ -76,7 +76,7 @@
         "steps": [
           "Iguazú is hundreds of cascades along almost 3 km. A big river easily carries more than a thousand cubic meters per second.",
           "At 1,000 m³/s, a million liters already fall every second. A full bathtub holds about 200 liters: 1,000,000 ÷ 200 is 5,000 bathtubs. Iguazú carries more water, so it must be quite a few more.",
-          "The historical average flow is 1,500 m³/s and the 170 × 70 cm bathtub holds 190 liters: that’s about 7,895 bathtubs per second. In a major flood, the number multiplies."
+          "The historical average flow is 1,500 m³/s and the 170 × 70 cm bathtub holds 190 liters: that's about 7,895 bathtubs per second. In a major flood, the number multiplies."
         ]
       },
       "calc": {
@@ -98,7 +98,7 @@
         "result": "Bathtubs per second"
       },
       "image": {
-        "alt": "The Devil’s Throat at Iguazú Falls: a great semicircle of cascades wrapped in a cloud of spray and surrounded by jungle"
+        "alt": "The Devil's Throat at Iguazú Falls: a great semicircle of cascades wrapped in a cloud of spray and surrounded by jungle"
       }
     },
     "jornada-2026-11-16-3": {
@@ -123,7 +123,7 @@
       "reasoning": {
         "heading": "First the centimeters, then the sheets",
         "steps": [
-          "Nobody notices they’re shrinking, so the difference must be small: one or two centimeters at most.",
+          "Nobody notices they're shrinking, so the difference must be small: one or two centimeters at most.",
           "A pack of 500 sheets is about 5 cm thick, so each sheet is a tenth of a millimeter. 2 cm is 20 mm: about 200 sheets.",
           "With the measured average variation, 19.3 mm, and 0.106 mm sheets, you get 182 sheets. More than half is lost in the first hour after getting up."
         ]

@@ -9,7 +9,7 @@
       "detail": "It takes a breath, closes its eyes (so to speak), and dives into darkness to hunt squid. Assume a straight dive at the average speed recorded by electronic tags.",
       "unit": "minutes",
       "math": "Tagged sperm whales descended at an average of 1.45 m/s. 1,000 ÷ 1.45 ≈ 690 s. 690 ÷ 60 ≈ 11.5 minutes.",
-      "assumptions": "Assume a vertical dive at constant speed. The measured speed follows the whale’s actual path, which isn’t always vertical, and varies among whales (±0.19 m/s).",
+      "assumptions": "Assume a vertical dive at constant speed. The measured speed follows the whale's actual path, which isn't always vertical, and varies among whales (±0.19 m/s).",
       "confidence": "Scientific figure + model",
       "sources": [
         {
@@ -24,7 +24,7 @@
       "reasoning": {
         "heading": "Depth divided by dive speed",
         "steps": [
-          "A sperm whale is huge, but it’s no torpedo. Try a brisk walking pace for the dive, say 1.5 m/s.",
+          "A sperm whale is huge, but it's no torpedo. Try a brisk walking pace for the dive, say 1.5 m/s.",
           "At 1.5 m/s, 1,000 m takes about 670 seconds, just over 11 minutes. Think ten minutes or so.",
           "At the measured 1.45 m/s, a straight dive takes 11.5 minutes. The actual angled path is longer and takes 13 to 15 minutes."
         ]
@@ -55,7 +55,7 @@
       "detail": "In 1896, all the athletes were men and you could fit them into a few photos. Compare the first modern Olympics with Paris 2024.",
       "unit": "times",
       "math": "Athens 1896 had 241 athletes and Paris 2024 had 10,714. 10,714 ÷ 241 ≈ 44.5 times as many.",
-      "assumptions": "Count competing athletes only, excluding coaches and officials. Counts vary by source, especially for 1896 because complete lists haven’t survived. Olympedia lists just 176 participants in Athens, which would give about 61 times as many.",
+      "assumptions": "Count competing athletes only, excluding coaches and officials. Counts vary by source, especially for 1896 because complete lists haven't survived. Olympedia lists just 176 participants in Athens, which would give about 61 times as many.",
       "confidence": "Documented figure",
       "sources": [
         {
@@ -75,7 +75,7 @@
         "heading": "A few hundred vs. thousands",
         "steps": [
           "The first modern Olympics were almost a gathering of friends. A few hundred athletes, say 250.",
-          "Today’s Games draw about 10,000 athletes. Divide 10,000 by 250 and you get 40 times as many.",
+          "Today's Games draw about 10,000 athletes. Divide 10,000 by 250 and you get 40 times as many.",
           "With 241 and 10,714, you get 44.5 times as many. The 1896 count is uncertain. Every ten athletes added or subtracted in Athens shifts the result by nearly two points."
         ]
       },
@@ -98,10 +98,10 @@
       "revision": 1,
       "tag": "Golden luggage",
       "title": "How many 12.4 kg gold bars could fit in a carry-on suitcase?",
-      "detail": "Fill a carry-on the size IATA suggests with standard central bank gold bars. Allow for wheels, handle, shell, and gaps between bars. Good luck with the airline’s weight limit.",
+      "detail": "Fill a carry-on the size IATA suggests with standard central bank gold bars. Allow for wheels, handle, shell, and gaps between bars. Good luck with the airline's weight limit.",
       "unit": "bars",
-      "math": "IATA’s suggested maximum is 56 × 45 × 25 cm, or 63 L. If gold fills just 65%, that leaves about 41 L. Gold weighs 19.3 kg per liter. 41 × 19.3 ≈ 790 kg. 790 ÷ 12.4 ≈ 64 bars.",
-      "assumptions": "IATA’s outside dimensions include wheels and handles. Allow 65% of that volume for gold after gaps between trapezoidal bars. Use 400-ounce “Good Delivery” bars (about 12.4 kg). The suitcase would weigh almost 800 kg. Try lifting that, let alone putting it in the overhead bin.",
+      "math": "IATA's suggested maximum is 56 × 45 × 25 cm, or 63 L. If gold fills just 65%, that leaves about 41 L. Gold weighs 19.3 kg per liter. 41 × 19.3 ≈ 790 kg. 790 ÷ 12.4 ≈ 64 bars.",
+      "assumptions": "IATA's outside dimensions include wheels and handles. Allow 65% of that volume for gold after gaps between trapezoidal bars. Use 400-ounce “Good Delivery” bars (about 12.4 kg). The suitcase would weigh almost 800 kg. Try lifting that, let alone putting it in the overhead bin.",
       "confidence": "Physical figure + model",
       "sources": [
         {
@@ -122,7 +122,7 @@
         "steps": [
           "A 12 kg bar is small. Gold is so dense that a bar fits in two cupped hands, just over half a liter. A suitcase could hold dozens.",
           "With about 40 usable liters and 0.65 L per bar, you get about 60 bars. Think dozens.",
-          "With IATA’s 63 L outside volume, 65% usable space, and 19.3 kg per liter, you get about 64 bars and almost 800 kg. A softer bag or smaller gaps could fit a few more."
+          "With IATA's 63 L outside volume, 65% usable space, and 19.3 kg per liter, you get about 64 bars and almost 800 kg. A softer bag or smaller gaps could fit a few more."
         ]
       },
       "calc": {

@@ -6,10 +6,10 @@
       "revision": 1,
       "tag": "The Mars diet",
       "title": "How many kilos would a bathroom scale on Mars show for an astronaut who weighs 80 kg on Earth?",
-      "detail": "Take an ordinary bathroom scale, set for Earth’s gravity, and step on it on the surface of Mars (not counting the spacesuit). The most expensive diet in the solar system.",
+      "detail": "Take an ordinary bathroom scale, set for Earth's gravity, and step on it on the surface of Mars (not counting the spacesuit). The most expensive diet in the solar system.",
       "unit": "kg",
       "math": "Average gravity is 3.73 m/s² on Mars and 9.82 m/s² on Earth. A scale calibrated on Earth would show 80 × 3.73 ÷ 9.82 ≈ 30.4 kg.",
-      "assumptions": "The scale measures the force you push down with and converts it to kilos using Earth’s gravity. The astronaut’s mass is still 80 kg; only the reading changes.",
+      "assumptions": "The scale measures the force you push down with and converts it to kilos using Earth's gravity. The astronaut's mass is still 80 kg; only the reading changes.",
       "confidence": "Official figure + physics",
       "sources": [
         {
@@ -42,9 +42,9 @@
         }
       ],
       "reasoning": {
-        "heading": "A sleep cycle isn’t the same as a dream",
+        "heading": "A sleep cycle isn't the same as a dream",
         "steps": [
-          "The NHLBI describes four to six cycles a night and notes that we usually dream in the REM stage. That source measures cycles; it doesn’t count individual dreams.",
+          "The NHLBI describes four to six cycles a night and notes that we usually dream in the REM stage. That source measures cycles; it doesn't count individual dreams.",
           "We choose five cycles a night and turn them, by convention, into five episodes. Ten episodes make a season, so in this model you finish a season every two nights.",
           "With about 29,220 nights in 80 years, you get 14,610 seasons. With four episodes a night instead of five, it would drop to about 11,700."
         ]
@@ -72,7 +72,7 @@
       "revision": 1,
       "tag": "Columbus in a hurry",
       "title": "If Columbus had crossed the Atlantic on a jet ski at 60 km/h, how many hours would it have taken from La Gomera to Guanahani?",
-      "detail": "Go in a straight line from San Sebastián de La Gomera, in the Canary Islands, to San Salvador Island in the Bahamas (probably Guanahani) at 60 km/h, with no refueling stops. The Catholic Monarchs aren’t paying for gas.",
+      "detail": "Go in a straight line from San Sebastián de La Gomera, in the Canary Islands, to San Salvador Island in the Bahamas (probably Guanahani) at 60 km/h, with no refueling stops. The Catholic Monarchs aren't paying for gas.",
       "unit": "hours",
       "math": "Using the coordinates of San Sebastián de La Gomera (28°5′N 17°7′W) and San Salvador (24°2′N 74°30′W), the shortest distance over the globe is about 5,698 km. At 60 km/h: 5,698 ÷ 60 ≈ 95 hours.",
       "assumptions": "We calculate the straight-line distance over Earth (great-circle distance), with a mean radius of 6,371 km. The real fleet sailed farther, from September 6 to October 12, 1492, and San Salvador is the most widely accepted candidate for Guanahani, but not a certain one.",
@@ -88,7 +88,7 @@
         },
         {
           "title": "Wikipedia · San Salvador Island",
-          "fact": "Coordinates: 24°2′6″N 74°29′51″W; probable site of Columbus’s first landing on October 12, 1492."
+          "fact": "Coordinates: 24°2′6″N 74°29′51″W; probable site of Columbus's first landing on October 12, 1492."
         }
       ],
       "reasoning": {
@@ -96,7 +96,7 @@
         "steps": [
           "Crossing the Atlantic at that latitude is about 5,000-6,000 km. At 60 km/h, about 100 hours.",
           "Dividing 6,000 km by 60 km/h gives 100 hours; with 5,500 km, about 92. A good four days.",
-          "With 5,698 km in a straight line, you get 95 hours: about 4 days versus the fleet’s 36. Then again, nobody would be spotting land after 95 sleepless hours on a jet ski."
+          "With 5,698 km in a straight line, you get 95 hours: about 4 days versus the fleet's 36. Then again, nobody would be spotting land after 95 sleepless hours on a jet ski."
         ]
       }
     }

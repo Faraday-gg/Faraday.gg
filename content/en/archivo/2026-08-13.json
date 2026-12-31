@@ -9,7 +9,7 @@
       "detail": "Use the 40 billion cookies a year the company published in 2019. Spread that output over every second of the year, as if the batches came out at a steady pace.",
       "unit": "cookies/s",
       "math": "In 2019, Mondelēz published an annual output of 40 billion Oreos. We divide by 365.25 × 24 × 3,600 seconds and get about 1,268 per second.",
-      "assumptions": "This is the average you get from a company figure published in 2019. It doesn’t measure current production or mean that every factory runs nonstop.",
+      "assumptions": "This is the average you get from a company figure published in 2019. It doesn't measure current production or mean that every factory runs nonstop.",
       "confidence": "Dated documented figure + model",
       "sources": [
         {
@@ -20,13 +20,13 @@
       "reasoning": {
         "heading": "From a yearly figure to a batch per second",
         "steps": [
-          "Mondelēz adds up the cookies from its factories over a year. That figure doesn’t tell you how fast a batch comes out of any one factory.",
+          "Mondelēz adds up the cookies from its factories over a year. That figure doesn't tell you how fast a batch comes out of any one factory.",
           "A year has about 31.6 million seconds. Dividing 40 billion by 31.6 million leaves about 1,268 cookies per second.",
-          "At 1,000 per second you’d get about 31.6 billion in a year. Since the company says about 40 billion, it makes sense that the equivalent rate tops a thousand."
+          "At 1,000 per second you'd get about 31.6 billion in a year. Since the company says about 40 billion, it makes sense that the equivalent rate tops a thousand."
         ]
       },
       "calc": {
-        "intro": "Spread the company’s yearly figure over every second of the year.",
+        "intro": "Spread the company's yearly figure over every second of the year.",
         "rows": [
           {
             "label": "Reference annual output",
@@ -46,7 +46,7 @@
       "title": "How many beach umbrellas would fit on the sand at Copacabana?",
       "detail": "Fill all the sand at Copacabana, in Rio de Janeiro, with beach umbrellas, leaving 9 m² for each one (umbrella, towels, and a spot for your caipirinha).",
       "unit": "umbrellas",
-      "math": "The beach has about 4.15 km of promenade and a strip of sand 30 to 100 m wide. If we assume a width of 65 m: 4,150 × 65 ≈ 269,750 m². At 9 m² per umbrella, that’s about 29,972 umbrellas.",
+      "math": "The beach has about 4.15 km of promenade and a strip of sand 30 to 100 m wide. If we assume a width of 65 m: 4,150 × 65 ≈ 269,750 m². At 9 m² per umbrella, that's about 29,972 umbrellas.",
       "assumptions": "The 65 m width is an assumption: the midpoint between 30 and 100 m, not a measured average. As a check, the outline of the beach on OpenStreetMap, not counting Leme, encloses about 274,000 m², almost the same. We set aside 9 m² per umbrella, a 3 × 3 m square. The width changes with the tide and the season.",
       "confidence": "Documented figure + geometry",
       "sources": [
@@ -56,7 +56,7 @@
         },
         {
           "title": "OpenStreetMap · Outline of Praia de Copacabana",
-          "fact": "It gives the coordinates of the outline of Copacabana’s sand. We calculated the area they enclose ourselves."
+          "fact": "It gives the coordinates of the outline of Copacabana's sand. We calculated the area they enclose ourselves."
         }
       ],
       "reasoning": {
@@ -90,7 +90,7 @@
       "revision": 1,
       "tag": "Neighbor from the future",
       "title": "How many years separate the building of the Great Pyramid from the reign of Cleopatra?",
-      "detail": "Measure from the standard construction date of the Great Pyramid to the start of Cleopatra VII’s reign. Both are “Ancient Egypt,” but they were hardly neighbors.",
+      "detail": "Measure from the standard construction date of the Great Pyramid to the start of Cleopatra VII's reign. Both are “Ancient Egypt,” but they were hardly neighbors.",
       "unit": "years",
       "math": "Work on the Great Pyramid began around 2600 BC, and Cleopatra VII came to the throne in 51 BC. 2,600 − 51 = 2,549 years.",
       "assumptions": "We count from the start of construction, which took a few decades. The date is approximate: radiocarbon dating gives between 2620 and 2484 BC. Cleopatra reigned from 51 to 30 BC.",
@@ -108,7 +108,7 @@
       "reasoning": {
         "heading": "Put both dates on the same ruler",
         "steps": [
-          "The pyramids seem to belong to Cleopatra’s time, but an eternity separates them. If the pyramids are about 4,500 years old and Cleopatra about 2,000, the gap is around 2,500.",
+          "The pyramids seem to belong to Cleopatra's time, but an eternity separates them. If the pyramids are about 4,500 years old and Cleopatra about 2,000, the gap is around 2,500.",
           "Pyramid around 2600 BC, Cleopatra in the middle of the 1st century BC: subtract and you get about 2,550 years.",
           "With 2600 and 51 BC, the gap is 2,549 years. Cleopatra lived closer to our time (about 2,076 years) than to the building of the Great Pyramid."
         ]
@@ -121,7 +121,7 @@
             "value": "2600 BC"
           },
           {
-            "label": "Cleopatra’s reign begins",
+            "label": "Cleopatra's reign begins",
             "value": "− 51 BC"
           }
         ],

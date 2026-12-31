@@ -6,15 +6,15 @@
       "revision": 1,
       "tag": "Back-to-school tree",
       "title": "How many pencils could you make from the trunk of General Sherman, the largest tree in the world?",
-      "detail": "Use only the trunk of General Sherman, the California giant sequoia that’s the largest tree on the planet by volume, and pencils with 6 cm³ of wood. The branches go in the fireplace (kidding: it’s protected).",
+      "detail": "Use only the trunk of General Sherman, the California giant sequoia that's the largest tree on the planet by volume, and pencils with 6 cm³ of wood. The branches go in the fireplace (kidding: it's protected).",
       "unit": "pencils",
-      "math": "The National Park Service puts the trunk at about 1,486.6 m³, or 1,486,600,000 cm³. At 6 cm³ of wood per pencil, that’s about 247.8 million pencils.",
+      "math": "The National Park Service puts the trunk at about 1,486.6 m³, or 1,486,600,000 cm³. At 6 cm³ of wood per pencil, that's about 247.8 million pencils.",
       "assumptions": "We use 6 cm³ of wood per pencil and a perfect yield from the trunk. A factory would lose wood when removing the bark, drying, and cutting.",
       "confidence": "Official figure + model",
       "sources": [
         {
           "title": "National Park Service · The General Sherman Tree",
-          "fact": "It estimates General Sherman’s volume at 52,500 cubic feet, 1,486.6 m³, and lists it as the largest tree in the world by volume."
+          "fact": "It estimates General Sherman's volume at 52,500 cubic feet, 1,486.6 m³, and lists it as the largest tree in the world by volume."
         },
         {
           "title": "National Park Service · The largest trees in the world",
@@ -24,13 +24,13 @@
       "reasoning": {
         "heading": "It all comes down to pencil size",
         "steps": [
-          "The National Park Service compares trunk volumes; branches don’t count. We start from about 1,487 m³.",
-          "An 18 cm pencil needs an average cross section of a third of a cm² to add up to 6 cm³ of wood. That’s roughly a circle 6.5 mm across: a model you can check with a ruler.",
+          "The National Park Service compares trunk volumes; branches don't count. We start from about 1,487 m³.",
+          "An 18 cm pencil needs an average cross section of a third of a cm² to add up to 6 cm³ of wood. That's roughly a circle 6.5 mm across: a model you can check with a ruler.",
           "1 m³ holds a million cm³, or about 167,000 pieces of 6 cm³. Multiply by about 1,487 m³ and you get to about 248 million, before allowing for waste."
         ]
       },
       "calc": {
-        "intro": "Convert the trunk’s volume to cubic centimeters and divide by the wood in one pencil.",
+        "intro": "Convert the trunk's volume to cubic centimeters and divide by the wood in one pencil.",
         "rows": [
           {
             "label": "Trunk volume",
@@ -48,17 +48,17 @@
         "result": "Result"
       },
       "image": {
-        "alt": "General Sherman’s reddish trunk, with people at its base showing the scale"
+        "alt": "General Sherman's reddish trunk, with people at its base showing the scale"
       }
     },
     "archivo-2026-08-12-2": {
       "revision": 1,
       "tag": "One pixel per person",
       "title": "How many 4K screens would it take to give everyone on the planet one pixel?",
-      "detail": "Every person in the world gets one pixel of a 4K UHD TV, 3,840 × 2,160. Internet cats don’t count.",
+      "detail": "Every person in the world gets one pixel of a 4K UHD TV, 3,840 × 2,160. Internet cats don't count.",
       "unit": "screens",
       "math": "A 4K UHD screen has 3,840 × 2,160 = 8,294,400 pixels. The world population is around 8.3 billion in 2026: 8,300,000,000 ÷ 8,294,400 ≈ 1,001 screens.",
-      "assumptions": "We take about 8.3 billion people in 2026, a rounded figure that grows every day. The UN said the world passed 8 billion in November 2022; with that figure you’d get 965 screens.",
+      "assumptions": "We take about 8.3 billion people in 2026, a rounded figure that grows every day. The UN said the world passed 8 billion in November 2022; with that figure you'd get 965 screens.",
       "confidence": "Approximate figure + calculation",
       "sources": [
         {
@@ -79,7 +79,7 @@
         "steps": [
           "A 4K TV has about 8 million pixels and there are about 8 billion of us, so this is heading for a thousand.",
           "3,840 × 2,160 is exactly 8,294,400 pixels. 8 billion divided by 8.3 million gives about 965 screens.",
-          "With 2026’s 8.3 billion you get 1,001 screens: a thousand or so TVs is all it takes to give everyone on the planet their own pixel."
+          "With 2026's 8.3 billion you get 1,001 screens: a thousand or so TVs is all it takes to give everyone on the planet their own pixel."
         ]
       }
     },
@@ -87,7 +87,7 @@
       "revision": 2,
       "tag": "Double-decker tower",
       "title": "How many London double-decker buses, stacked up, would match the height of the London Eye?",
-      "detail": "Stack red New Routemaster buses, 4.42 m tall, up to the very top of the 135 m Ferris wheel. No hopping off while it’s moving.",
+      "detail": "Stack red New Routemaster buses, 4.42 m tall, up to the very top of the 135 m Ferris wheel. No hopping off while it's moving.",
       "unit": "buses",
       "math": "The London Eye is 135 m tall. A New Routemaster double-decker is 4.42 m tall: 135 ÷ 4.42 ≈ 30.5 buses.",
       "assumptions": "We stack New Routemaster buses with no gaps between them. Other London double-deckers are around 4.4 m tall, so the result barely changes.",
@@ -107,7 +107,7 @@
         "steps": [
           "A double-decker bus is about as tall as a story and a half of a building, a bit over 4 m. The wheel is like a 40-story building.",
           "With 135 m of wheel and about 4.5 m per bus, you get 30: a tower of about 30 buses.",
-          "At the New Routemaster’s 4.42 m, it’s 30.5 buses. Not even the bravest driver would take the top one."
+          "At the New Routemaster's 4.42 m, it's 30.5 buses. Not even the bravest driver would take the top one."
         ]
       },
       "calc": {

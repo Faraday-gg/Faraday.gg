@@ -6,9 +6,9 @@
       "revision": 1,
       "tag": "Red gold",
       "title": "How many saffron flowers does it take to make a kilo of saffron?",
-      "detail": "Count Crocus sativus flowers picked by hand and stripped of their stigmas, which are then toasted until dry. That’s a kilo of dried saffron, ready for the paella. The bees aren’t helping.",
+      "detail": "Count Crocus sativus flowers picked by hand and stripped of their stigmas, which are then toasted until dry. That's a kilo of dried saffron, ready for the paella. The bees aren't helping.",
       "unit": "flowers",
-      "math": "An agronomy reference compiled by Spain’s Ministry of Agriculture puts the yield at 100,000 to 150,000 flowers per dried kilo. At 7 mg per flower, 1,000,000 ÷ 7 gives about 143,000 flowers.",
+      "math": "An agronomy reference compiled by Spain's Ministry of Agriculture puts the yield at 100,000 to 150,000 flowers per dried kilo. At 7 mg per flower, 1,000,000 ÷ 7 gives about 143,000 flowers.",
       "assumptions": "We use 7 mg of dried saffron per flower, which fits the published range. The yield depends on the harvest and the drying.",
       "confidence": "Documented figure + model",
       "sources": [
@@ -20,7 +20,7 @@
       "reasoning": {
         "heading": "Most of the weight dries away",
         "steps": [
-          "The Ministry’s reference describes losing four fifths of the weight between separating the stigmas and drying them. That’s why we count milligrams of dried thread per flower, not whole flowers.",
+          "The Ministry's reference describes losing four fifths of the weight between separating the stigmas and drying them. That's why we count milligrams of dried thread per flower, not whole flowers.",
           "If a kilo takes between 100,000 and 150,000 flowers, each flower provides between 6.7 and 10 mg dried. We use 7 mg: a kilo is a million milligrams.",
           "If the harvest gave 10 mg per flower instead of 7, 100,000 would be enough. That difference in yield matters far more than rounding the result to the nearest thousand."
         ]
@@ -47,10 +47,10 @@
       "revision": 2,
       "tag": "Ocean heavyweight",
       "title": "How many hippos would weigh the same as an adult blue whale?",
-      "detail": "Put the largest documented blue whale on one side of the scale and average-weight adult hippos on the other. Nobody tell the hippo it’s the lightweight in this fight.",
+      "detail": "Put the largest documented blue whale on one side of the scale and average-weight adult hippos on the other. Nobody tell the hippo it's the lightweight in this fight.",
       "unit": "hippos",
       "math": "NOAA says blue whales reach 330,000 pounds: 330,000 × 0.4536 ≈ 149,685 kg. An adult male hippo weighs 1,546 kg on average: 149,685 ÷ 1,546 ≈ 97 hippos.",
-      "assumptions": "We take the maximum weight of a blue whale (the largest Antarctic ones) and the average weight of a male hippo. With females, at 1,385 kg on average, you’d need about 108; with a smaller blue whale, quite a few less.",
+      "assumptions": "We take the maximum weight of a blue whale (the largest Antarctic ones) and the average weight of a male hippo. With females, at 1,385 kg on average, you'd need about 108; with a smaller blue whale, quite a few less.",
       "confidence": "Documented figure + model",
       "sources": [
         {
@@ -65,7 +65,7 @@
       "reasoning": {
         "heading": "Two giants on the same scale",
         "steps": [
-          "A hippo weighs as much as a big car, about a metric ton and a half. A blue whale is around 100-150 metric tons, so we’re talking about a hundred hippos or so.",
+          "A hippo weighs as much as a big car, about a metric ton and a half. A blue whale is around 100-150 metric tons, so we're talking about a hundred hippos or so.",
           "150,000 kg divided by 1,500 kg per hippo is exactly 100. The order of magnitude is clear: a three-digit herd.",
           "With the real figures, 149,685 kg of whale divided by 1,546 kg of hippo gives 96.8. A hippo is a beast of a metric ton and a half, and it still takes almost a hundred of them to match the whale."
         ]
@@ -91,11 +91,11 @@
     },
     "archivo-2026-08-09-3": {
       "revision": 1,
-      "tag": "Pilgrim’s tally",
+      "tag": "Pilgrim's tally",
       "title": "How many steps does it take to walk the Camino Francés from Saint-Jean-Pied-de-Port to Santiago?",
-      "detail": "Walk the whole French Way of the Camino de Santiago, from the Pyrenees to the cathedral square, in 70 cm steps. No taxi shortcuts, and the steps to your hostel don’t count.",
+      "detail": "Walk the whole French Way of the Camino de Santiago, from the Pyrenees to the cathedral square, in 70 cm steps. No taxi shortcuts, and the steps to your hostel don't count.",
       "unit": "steps",
-      "math": "From Saint-Jean-Pied-de-Port to Santiago it’s about 785 km via the Valcarlos route. 785,000 m ÷ 0.7 m ≈ 1,121,429 steps.",
+      "math": "From Saint-Jean-Pied-de-Port to Santiago it's about 785 km via the Valcarlos route. 785,000 m ÷ 0.7 m ≈ 1,121,429 steps.",
       "assumptions": "We use the distance via Valcarlos and a fixed step of 70 cm. Sources give between 764 and 800 km depending on the route and where you measure from, and your real step depends on you and on the hills.",
       "confidence": "Documented figure + model",
       "sources": [
@@ -111,7 +111,7 @@
       "reasoning": {
         "heading": "Kilometers first, then steps",
         "steps": [
-          "The Camino Francés crosses half of Spain: think about 800 km. With steps a little under a meter, that’s close to a million.",
+          "The Camino Francés crosses half of Spain: think about 800 km. With steps a little under a meter, that's close to a million.",
           "At 70 cm a step, each kilometer takes about 1,430 steps. 800 × 1,430 comes close to 1.1 million.",
           "With the documented 785 km via Valcarlos, the total is 1,121,429 steps. Pick another route or take longer strides and you could save yourself a few thousand."
         ]

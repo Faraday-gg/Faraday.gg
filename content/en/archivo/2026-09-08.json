@@ -5,16 +5,16 @@
     "archivo-2026-09-08-1": {
       "revision": 1,
       "tag": "Museum marathon",
-      "title": "At 30 seconds per painting, how many hours would it take to see the Prado Museum’s entire painting collection?",
-      "detail": "Every painting in the Madrid museum’s inventory, including the ones in storage or on loan. Thirty seconds each, with no café and no gift shop.",
+      "title": "At 30 seconds per painting, how many hours would it take to see the Prado Museum's entire painting collection?",
+      "detail": "Every painting in the Madrid museum's inventory, including the ones in storage or on loan. Thirty seconds each, with no café and no gift shop.",
       "unit": "hours",
-      "math": "The Prado’s inventory had 8,529 paintings in December 2025. 8,529 × 30 s = 255,870 s = 71.1 hours.",
+      "math": "The Prado's inventory had 8,529 paintings in December 2025. 8,529 × 30 s = 255,870 s = 71.1 hours.",
       "assumptions": "30 seconds per painting, with no breaks and no walking. Only part of the collection is on display.",
       "confidence": "Documented figure + model",
       "sources": [
         {
           "title": "Museo Nacional del Prado · Image bank",
-          "fact": "The museum’s collection includes 8,529 paintings."
+          "fact": "The museum's collection includes 8,529 paintings."
         },
         {
           "title": "Wikipedia · Museo del Prado",
@@ -24,9 +24,9 @@
       "reasoning": {
         "heading": "Count paintings and multiply by half a minute",
         "steps": [
-          "The Prado has thousands of paintings, though only some are on the walls. Let’s say about 8,000.",
+          "The Prado has thousands of paintings, though only some are on the walls. Let's say about 8,000.",
           "8,000 × 30 s is 240,000 s, about 67 hours: almost three days without sleep.",
-          "With 8,529 paintings, you get 71.1 hours. Spend five minutes in front of Las Meninas and the marathon won’t suffer; do that with all of them and you’ll need a month."
+          "With 8,529 paintings, you get 71.1 hours. Spend five minutes in front of Las Meninas and the marathon won't suffer; do that with all of them and you'll need a month."
         ]
       },
       "calc": {
@@ -64,14 +64,14 @@
         },
         {
           "title": "Wikipedia · Samsung Galaxy A56",
-          "fact": "The Galaxy A56 5G, Samsung’s mid-range phone, is sold with 8 GB or 12 GB of RAM."
+          "fact": "The Galaxy A56 5G, Samsung's mid-range phone, is sold with 8 GB or 12 GB of RAM."
         }
       ],
       "reasoning": {
         "heading": "Convert both to bytes",
         "steps": [
-          "The computer that took humans to the Moon had a laughable amount of memory by today’s standards: a few kilobytes. An ordinary phone has several gigabytes.",
-          "A gigabyte is a million kilobytes, more or less. 8 GB divided by 4 KB gives about 2 million computers, so we already know we’re talking millions.",
+          "The computer that took humans to the Moon had a laughable amount of memory by today's standards: a few kilobytes. An ordinary phone has several gigabytes.",
+          "A gigabyte is a million kilobytes, more or less. 8 GB divided by 4 KB gives about 2 million computers, so we already know we're talking millions.",
           "With the exact figures (2,048 words of 2 bytes against 8 × 1,024³ bytes), you get 2,097,152 Apollo computers: one for every resident of Paris, and your phone still has plenty to spare for looking at cat photos."
         ]
       }

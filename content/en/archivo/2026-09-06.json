@@ -20,7 +20,7 @@
       "reasoning": {
         "heading": "Height divided by one step",
         "steps": [
-          "Kilimanjaro, the roof of Africa, is just shy of 6,000 m. A step is a little less than a hand’s length.",
+          "Kilimanjaro, the roof of Africa, is just shy of 6,000 m. A step is a little less than a hand's length.",
           "About 6,000 m divided by 0.17 m is about 35,000 steps.",
           "You get 34,676 steps: at 100 steps a day, it would take you almost a year to reach the top."
         ]
@@ -42,7 +42,7 @@
         },
         {
           "title": "National Park Service · Statue of Liberty statistics",
-          "fact": "From the ground to the tip of the torch, it’s 305 feet 1 inch (92.99 m)."
+          "fact": "From the ground to the tip of the torch, it's 305 feet 1 inch (92.99 m)."
         }
       ],
       "reasoning": {
@@ -50,7 +50,7 @@
         "steps": [
           "Angel Falls is the tallest waterfall in the world: a drop of almost a kilometer. The Statue of Liberty, with its pedestal, is around 90 m.",
           "1,000 m divided by about 90 m gives a bit more than 10 statues.",
-          "You get 10.5 Statues of Liberty. And the waterfall doesn’t need a torch: it shines all on its own."
+          "You get 10.5 Statues of Liberty. And the waterfall doesn't need a torch: it shines all on its own."
         ]
       },
       "image": {
@@ -61,9 +61,9 @@
       "revision": 1,
       "tag": "Orbital Clásico",
       "title": "How many kilometers does Earth travel around the Sun during a Clásico between Real Madrid and Barcelona?",
-      "detail": "Ninety minutes of El Clásico, Spanish soccer’s biggest rivalry, with no stoppage time or halftime. You don’t leave the couch, but Earth keeps right on going around the Sun.",
+      "detail": "Ninety minutes of El Clásico, Spanish soccer's biggest rivalry, with no stoppage time or halftime. You don't leave the couch, but Earth keeps right on going around the Sun.",
       "unit": "km",
-      "math": "Earth’s average orbital speed is 29.78 km/s. 90 minutes is 5,400 s. 29.78 × 5,400 = 160,812 km.",
+      "math": "Earth's average orbital speed is 29.78 km/s. 90 minutes is 5,400 s. 29.78 × 5,400 = 160,812 km.",
       "assumptions": "Constant average orbital speed and exactly 90 minutes. Earth goes a bit faster in January and a bit slower in July; with halftime and stoppage time, the trip gets longer.",
       "confidence": "Documented figure + model",
       "sources": [
@@ -75,7 +75,7 @@
       "reasoning": {
         "heading": "Orbital speed times ninety minutes",
         "steps": [
-          "Earth travels around the Sun at about 30 km per second, even if you don’t notice it, not even during a penalty kick.",
+          "Earth travels around the Sun at about 30 km per second, even if you don't notice it, not even during a penalty kick.",
           "90 minutes is 5,400 s. 30 km/s × 5,400 s is about 160,000 km.",
           "You get 160,812 km: four laps around Earth while you argue about whether it was offside."
         ]

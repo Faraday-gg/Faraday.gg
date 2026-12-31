@@ -59,7 +59,7 @@
       "detail": "At the 2019 upload rate, more than 500 hours of video per minute, watching everything without sleeping or skipping ads. Kittens included.",
       "unit": "years",
       "math": "500 hours per minute × 1,440 minutes = 720,000 hours in a day. A year has 8,766 hours: 720,000 ÷ 8,766 ≈ 82.1 years.",
-      "assumptions": "We use 500 hours per minute, the 2019 figure (“more than 500”); it’s probably higher today. Year of 365.25 days.",
+      "assumptions": "We use 500 hours per minute, the 2019 figure (“more than 500”); it's probably higher today. Year of 365.25 days.",
       "confidence": "Documented figure + model",
       "sources": [
         {
@@ -72,7 +72,7 @@
         "steps": [
           "Hundreds of hours per minute multiplied by a whole day is a mountain of video. A lifetime, at the very least.",
           "500 × 1,500 ≈ 750,000 hours. A year has about 9,000 hours: about 80 years.",
-          "With 720,000 hours, you get 82.1 years: almost the life expectancy in Spain. And tomorrow they’ll upload another day’s worth."
+          "With 720,000 hours, you get 82.1 years: almost the life expectancy in Spain. And tomorrow they'll upload another day's worth."
         ]
       }
     },
@@ -80,7 +80,7 @@
       "revision": 2,
       "tag": "Perpetual rush hour",
       "title": "How many people board the Tokyo subway for every second of the day?",
-      "detail": "Tokyo Metro lines only, with fiscal year 2025’s daily riders spread over the 86,400 seconds in a day. The white-gloved pushers don’t count.",
+      "detail": "Tokyo Metro lines only, with fiscal year 2025's daily riders spread over the 86,400 seconds in a day. The white-gloved pushers don't count.",
       "unit": "people/s",
       "math": "Tokyo Metro averaged 7.04 million riders a day in fiscal year 2025. 7,040,000 ÷ 86,400 ≈ 81.5 people per second.",
       "assumptions": "Tokyo Metro only, from April 2025 to March 2026; without the Toei lines, which add about 2.6 million more. We spread the riders over 24 hours, even though the subway closes overnight: at rush hour the pace is much higher.",
@@ -100,7 +100,7 @@
         ]
       },
       "calc": {
-        "intro": "Divide a day’s riders by the seconds in a day.",
+        "intro": "Divide a day's riders by the seconds in a day.",
         "rows": [
           {
             "label": "Daily Tokyo Metro riders",

@@ -5,11 +5,11 @@
     "jornada-2026-11-29-1": {
       "revision": 1,
       "tag": "Yesterday and forever",
-      "title": "If you listened to every recorded version of the Beatles’ “Yesterday” back to back, how many hours would it take?",
-      "detail": "“Yesterday” is the Beatles’ most covered song: everyone from Frank Sinatra to Marvin Gaye has recorded it. Put on your headphones and listen to one version after another, each as long as the original, with no breaks or ads.",
+      "title": "If you listened to every recorded version of the Beatles' “Yesterday” back to back, how many hours would it take?",
+      "detail": "“Yesterday” is the Beatles' most covered song: everyone from Frank Sinatra to Marvin Gaye has recorded it. Put on your headphones and listen to one version after another, each as long as the original, with no breaks or ads.",
       "unit": "hours",
-      "math": "The Beatles’ official website mentions more than 2,200 versions of “Yesterday”; we take 2,200. The original lasts 2:03, that is, 123 seconds. 2,200 × 123 = 270,600 seconds; divided by 3,600, about 75.2 hours.",
-      "assumptions": "Nobody has a definitive count: Guinness cited 1,600 versions in 1986, the Beatles’ website gives more than 2,200, and uDiscover Music estimates more than 3,000. With 3,000 you’d get 102.5 hours. We assume they’re all as long as the original; many are longer.",
+      "math": "The Beatles' official website mentions more than 2,200 versions of “Yesterday”; we take 2,200. The original lasts 2:03, that is, 123 seconds. 2,200 × 123 = 270,600 seconds; divided by 3,600, about 75.2 hours.",
+      "assumptions": "Nobody has a definitive count: Guinness cited 1,600 versions in 1986, the Beatles' website gives more than 2,200, and uDiscover Music estimates more than 3,000. With 3,000 you'd get 102.5 hours. We assume they're all as long as the original; many are longer.",
       "confidence": "Documented figure + calculation",
       "sources": [
         {
@@ -17,7 +17,7 @@
           "fact": "The song lasts 2:03 and has more than 2,200 versions."
         },
         {
-          "title": "uDiscover Music · Is The Beatles’ ‘Yesterday’ The Best Song Ever Written?",
+          "title": "uDiscover Music · Is The Beatles' ‘Yesterday’ The Best Song Ever Written?",
           "fact": "There are estimated to be more than 3,000 versions of “Yesterday.”"
         },
         {
@@ -56,10 +56,10 @@
       "revision": 1,
       "tag": "Toothbrushes for life",
       "title": "If you change your toothbrush when dentists say you should, how many do you use in 80 years of life?",
-      "detail": "The American Dental Association recommends changing it every three or four months. Take the midpoint, three and a half months, and count toothbrushes from day one until you turn 80. The one for scrubbing the bathroom grout doesn’t count.",
+      "detail": "The American Dental Association recommends changing it every three or four months. Take the midpoint, three and a half months, and count toothbrushes from day one until you turn 80. The one for scrubbing the bathroom grout doesn't count.",
       "unit": "toothbrushes",
       "math": "The ADA recommends changing your toothbrush every 3 or 4 months: we take 3.5. In 80 years there are 80 × 12 = 960 months. 960 ÷ 3.5 ≈ 274 toothbrushes.",
-      "assumptions": "An 80-year life and a toothbrush from birth are the game’s assumptions; in reality the first one arrives with the first teeth. Every 3 months would give 320 toothbrushes, and every 4, 240.",
+      "assumptions": "An 80-year life and a toothbrush from birth are the game's assumptions; in reality the first one arrives with the first teeth. Every 3 months would give 320 toothbrushes, and every 4, 240.",
       "confidence": "Documented figure + calculation",
       "sources": [
         {
@@ -105,7 +105,7 @@
       "detail": "Take the whole site, with its forest of about 850 columns and its courtyard, and cover it with regulation doubles courts right next to each other. No aisles or stands, and no bouncing the ball back off a column.",
       "unit": "courts",
       "math": "The site measures about 180 × 130 m: 23,400 m². A doubles tennis court measures 23.77 × 10.97 m: 260.76 m². 23,400 ÷ 260.76 ≈ 89.7 courts.",
-      "assumptions": "We count the monument’s outer rectangle, including the Patio de los Naranjos (its courtyard of orange trees), and only the playing area of each court, without the space left around it. In practice, quite a few fewer would fit.",
+      "assumptions": "We count the monument's outer rectangle, including the Patio de los Naranjos (its courtyard of orange trees), and only the playing area of each court, without the space left around it. In practice, quite a few fewer would fit.",
       "confidence": "Documented figure + calculation",
       "sources": [
         {
@@ -120,7 +120,7 @@
       "reasoning": {
         "heading": "Area divided by area",
         "steps": [
-          "The Mosque-Cathedral is huge: a forest of columns where it’s easy to get lost, plus the Patio de los Naranjos. It must be around two hectares.",
+          "The Mosque-Cathedral is huge: a forest of columns where it's easy to get lost, plus the Patio de los Naranjos. It must be around two hectares.",
           "A doubles court is about 24 × 11 m, about 260 m². 23,000 m² divided by 260 gives a little under 90.",
           "The exact calculation gives 89.7 courts: almost ninety doubles matches at once, though with a column in the middle of every court."
         ]

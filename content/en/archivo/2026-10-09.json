@@ -6,9 +6,9 @@
       "revision": 1,
       "tag": "Goal after goal",
       "title": "If every goal in World Cup history came one minute after the last, how many hours would the party last?",
-      "detail": "Count every goal in the men’s World Cup tournaments from Uruguay 1930 to North America 2026, excluding penalty shootouts. One goal a minute, no breaks, no VAR.",
+      "detail": "Count every goal in the men's World Cup tournaments from Uruguay 1930 to North America 2026, excluding penalty shootouts. One goal a minute, no breaks, no VAR.",
       "unit": "hours",
-      "math": "Going into Qatar 2022, World Cup teams had scored 2,548 goals. Qatar 2022 added 172 and the 2026 World Cup added 308. That’s 2,548 + 172 + 308 = 3,028 goals. At one per minute, 3,028 ÷ 60 ≈ 50.5 hours.",
+      "math": "Going into Qatar 2022, World Cup teams had scored 2,548 goals. Qatar 2022 added 172 and the 2026 World Cup added 308. That's 2,548 + 172 + 308 = 3,028 goals. At one per minute, 3,028 ÷ 60 ≈ 50.5 hours.",
       "assumptions": "Like the official stats, count goals during matches and exclude penalty shootouts. Figures include the 2026 World Cup, which ended July 19.",
       "confidence": "Documented figure",
       "sources": [
@@ -28,17 +28,17 @@
       "reasoning": {
         "heading": "About 3,000 goals at 60 an hour",
         "steps": [
-          "There have been 23 World Cups, each with 70 to 300 goals. That’s a few thousand in all.",
+          "There have been 23 World Cups, each with 70 to 300 goals. That's a few thousand in all.",
           "3,000 goals at one per minute takes 3,000 minutes, or 50 hours.",
-          "At 3,028 goals, that’s 50.5 hours. Over two straight days of shouting “Goal!” There goes your voice."
+          "At 3,028 goals, that's 50.5 hours. Over two straight days of shouting “Goal!” There goes your voice."
         ]
       }
     },
     "archivo-2026-10-09-2": {
       "revision": 1,
       "tag": "Express ride",
-      "title": "How many floors per second does the world’s fastest elevator climb?",
-      "detail": "Ride the Guinness record holder at Guangzhou’s CTF Finance Centre in China at top speed. Each floor is 3 m high. Your ears will pop all on their own.",
+      "title": "How many floors per second does the world's fastest elevator climb?",
+      "detail": "Ride the Guinness record holder at Guangzhou's CTF Finance Centre in China at top speed. Each floor is 3 m high. Your ears will pop all on their own.",
       "unit": "floors/s",
       "math": "The CTF Finance Centre elevators reach 21 m/s. With 3 m floors, 21 ÷ 3 = 7 floors per second.",
       "assumptions": "Use peak speed. The trip average is lower because the elevator speeds up and slows down. The sources consulted still listed this record in November 2026.",
@@ -50,15 +50,15 @@
         },
         {
           "title": "Wikipedia · Shanghai Tower",
-          "fact": "Shanghai Tower’s elevators held the record at 20.5 m/s until the CTF Finance Centre beat it in 2017 at 21 m/s."
+          "fact": "Shanghai Tower's elevators held the record at 20.5 m/s until the CTF Finance Centre beat it in 2017 at 21 m/s."
         }
       ],
       "reasoning": {
         "heading": "Convert meters per second to floors",
         "steps": [
-          "An ordinary elevator climbs one or two meters per second. The world’s fastest moves like a car on the highway, about 75 km/h.",
+          "An ordinary elevator climbs one or two meters per second. The world's fastest moves like a car on the highway, about 75 km/h.",
           "75 km/h is about 20 m/s. Divide by 3 m per floor for nearly 7 floors a second.",
-          "At 21 m/s, it’s exactly 7 floors per second. By the time you finish a leisurely “good morning,” you’re seven floors up."
+          "At 21 m/s, it's exactly 7 floors per second. By the time you finish a leisurely “good morning,” you're seven floors up."
         ]
       },
       "calc": {
@@ -96,7 +96,7 @@
         "steps": [
           "Counting 100 billion things sounds like forever. The trick is knowing how many seconds a year has. Multiply 60 × 60 × 24 × 365.",
           "That gives about 31.5 million seconds. Call it 30 million. Divide 100 billion by 30 million for about 3,300 years.",
-          "The exact calculation gives 3,169 years. You’d have to start before Rome was founded. With 400 billion stars, it would take almost 12,700 years."
+          "The exact calculation gives 3,169 years. You'd have to start before Rome was founded. With 400 billion stars, it would take almost 12,700 years."
         ]
       }
     }

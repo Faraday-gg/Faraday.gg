@@ -4,25 +4,25 @@
   "questions": {
     "piloto-v2-13": {
       "revision": 2,
-      "tag": "Patience isn’t enough either",
-      "title": "A computer checks a billion Rubik’s Cube positions per second. How many years would it take to see them all?",
-      "detail": "A classic 3 × 3 cube, only positions you can reach by turning its faces, with no repeats. Maybe it’s better to learn an algorithm. 365-day years.",
+      "tag": "Patience isn't enough either",
+      "title": "A computer checks a billion Rubik's Cube positions per second. How many years would it take to see them all?",
+      "detail": "A classic 3 × 3 cube, only positions you can reach by turning its faces, with no repeats. Maybe it's better to learn an algorithm. 365-day years.",
       "unit": "years",
       "math": "There are 43,252,003,274,489,856,000 legal positions. At 1 billion per second: about 1,371.5 years.",
       "assumptions": "An ideal exhaustive search, with no extra computing cost. This is not the time needed to solve a cube.",
       "confidence": "Mathematical count + model",
       "sources": [
         {
-          "title": "Imperial College London · project on the Rubik’s Cube",
+          "title": "Imperial College London · project on the Rubik's Cube",
           "fact": "The state space has 43,252,003,274,489,856,000 positions."
         }
       ],
       "reasoning": {
         "heading": "A billion per second is still slow at this scale",
         "steps": [
-          "A cube looks small, but you can swap and turn many pieces. Multiplying six faces isn’t enough: each turn rearranges positions that interact with each other.",
+          "A cube looks small, but you can swap and turn many pieces. Multiplying six faces isn't enough: each turn rearranges positions that interact with each other.",
           "The number of legal states is around 4.3 × 10¹⁹. Even at 10⁹ per second, about 4.3 × 10¹⁰ seconds are left. Since a year has about 3.15 × 10⁷, we expect a little over a thousand years.",
-          "The exact count of states is 43,252,003,274,489,856,000. The model gives 1,371.512 years. That’s an imaginary exhaustive search; solving a particular cube doesn’t require visiting every position."
+          "The exact count of states is 43,252,003,274,489,856,000. The model gives 1,371.512 years. That's an imaginary exhaustive search; solving a particular cube doesn't require visiting every position."
         ]
       },
       "calc": {
@@ -47,11 +47,11 @@
     "piloto-v2-15": {
       "revision": 2,
       "tag": "Gazpacho for the whole neighborhood",
-      "title": "How many liters of gazpacho could you make with the tomatoes from the 2024 Tomatina, Spain’s giant tomato fight?",
-      "detail": "Recipe model: half a kilo of tomatoes per liter of finished gazpacho. Imagine tomatoes fit for cooking and zero waste; the ones at the festival aren’t meant for eating.",
+      "title": "How many liters of gazpacho could you make with the tomatoes from the 2024 Tomatina, Spain's giant tomato fight?",
+      "detail": "Recipe model: half a kilo of tomatoes per liter of finished gazpacho. Imagine tomatoes fit for cooking and zero waste; the ones at the festival aren't meant for eating.",
       "unit": "liters",
-      "math": "That day’s news report puts the tomatoes at 120,000 kg. At 0.5 kg per finished liter: 240,000 liters of gazpacho.",
-      "assumptions": "An ideal recipe chosen for the calculation. It doesn’t describe any actual use of the tomatoes thrown in the battle.",
+      "math": "That day's news report puts the tomatoes at 120,000 kg. At 0.5 kg per finished liter: 240,000 liters of gazpacho.",
+      "assumptions": "An ideal recipe chosen for the calculation. It doesn't describe any actual use of the tomatoes thrown in the battle.",
       "confidence": "Event figure + model",
       "sources": [
         {
@@ -62,9 +62,9 @@
       "reasoning": {
         "heading": "A truck of tomatoes already suggests metric tons",
         "steps": [
-          "La Tomatina isn’t about a few crates from the market: there are several trucks. Guessing tens or hundreds of metric tons is a sensible way to start.",
+          "La Tomatina isn't about a few crates from the market: there are several trucks. Guessing tens or hundreds of metric tons is a sensible way to start.",
           "If you imagine 100 metric tons and half a kilo of tomatoes per finished liter of gazpacho, each kilo would give two liters. So about 100,000 kg would lead to 200,000 liters.",
-          "Reports on the 2024 edition put the tomatoes at 120,000 kg. With our ideal recipe of 0.5 kg per liter, you get 240,000 L. It’s a comparison: the tomatoes used at the festival aren’t reused for cooking."
+          "Reports on the 2024 edition put the tomatoes at 120,000 kg. With our ideal recipe of 0.5 kg per liter, you get 240,000 L. It's a comparison: the tomatoes used at the festival aren't reused for cooking."
         ]
       },
       "calc": {
@@ -86,9 +86,9 @@
       "revision": 1,
       "tag": "A round for the world",
       "title": "How many Olympic pools would the beer drunk worldwide in a single day fill?",
-      "detail": "Take all the beer drunk on the planet in 2024 and spread it evenly over its 366 days (it was a leap year). An Olympic pool of 50 × 25 × 2 m. The foam doesn’t spill over.",
+      "detail": "Take all the beer drunk on the planet in 2024 and spread it evenly over its 366 days (it was a leap year). An Olympic pool of 50 × 25 × 2 m. The foam doesn't spill over.",
       "unit": "pools",
-      "math": "Kirin estimates 194.12 million kiloliters of beer in 2024: 194.12 billion liters. Divided by 366 days, that’s about 530 million liters a day. An Olympic pool holds 2.5 million liters. 530.4 ÷ 2.5 ≈ 212 pools.",
+      "math": "Kirin estimates 194.12 million kiloliters of beer in 2024: 194.12 billion liters. Divided by 366 days, that's about 530 million liters a day. An Olympic pool holds 2.5 million liters. 530.4 ÷ 2.5 ≈ 212 pools.",
       "assumptions": "Consumption spread equally over every day, although people drink more in summer and on weekends. A pool 2 m deep, the usual measure for comparing volumes.",
       "confidence": "Documented figure + calculation",
       "sources": [
@@ -104,13 +104,13 @@
       "reasoning": {
         "heading": "From the year to the day, from the day to the pool",
         "steps": [
-          "Hundreds of billions of liters of beer are drunk worldwide each year; let’s say 200 billion.",
-          "Divided by 365 days, that’s about 550 million liters a day. An Olympic pool holds 2.5 million liters: about 220 pools.",
-          "With Kirin’s 194.12 million kiloliters for 2024, you get 212 Olympic pools every day: a new one every seven minutes."
+          "Hundreds of billions of liters of beer are drunk worldwide each year; let's say 200 billion.",
+          "Divided by 365 days, that's about 550 million liters a day. An Olympic pool holds 2.5 million liters: about 220 pools.",
+          "With Kirin's 194.12 million kiloliters for 2024, you get 212 Olympic pools every day: a new one every seven minutes."
         ]
       },
       "calc": {
-        "intro": "First one day’s beer; then, how many pools it fills.",
+        "intro": "First one day's beer; then, how many pools it fills.",
         "rows": [
           {
             "label": "Beer per year",

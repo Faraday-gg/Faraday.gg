@@ -9,7 +9,7 @@
       "detail": "Play all three extended editions back to back, full credits included, on a 24-hour flight with no sleep and no pausing. In-flight meals are served in Rivendell.",
       "unit": "times",
       "math": "With full credits, the extended editions run 228, 235, and 263 minutes: 726 minutes in total. 24 h is 1,440 minutes: 1,440 ÷ 726 ≈ 1.98 times.",
-      "assumptions": "A flight of exactly 24 hours and the running times of the extended editions on DVD. They include about 43 minutes of fan club names; without them it would be 683 minutes and about 2.1 times. The Blu-ray versions differ by a minute or so, and we don’t count boarding time.",
+      "assumptions": "A flight of exactly 24 hours and the running times of the extended editions on DVD. They include about 43 minutes of fan club names; without them it would be 683 minutes and about 2.1 times. The Blu-ray versions differ by a minute or so, and we don't count boarding time.",
       "confidence": "Documented figure + model",
       "sources": [
         {
@@ -29,8 +29,8 @@
         "heading": "Add up the movie minutes",
         "steps": [
           "Each extended movie runs almost four hours. Three movies is about 12 hours, so it looks like the trilogy fits twice into 24 hours.",
-          "3 × 4 h = 12 h, and 24 ÷ 12 = 2. If any of them runs past four hours, we’ll fall just short.",
-          "With 228 + 235 + 263 = 726 minutes, you get 1.98 trilogies: you’d be about 12 minutes short of finishing the second round. You’d touch down right in the final credits."
+          "3 × 4 h = 12 h, and 24 ÷ 12 = 2. If any of them runs past four hours, we'll fall just short.",
+          "With 228 + 235 + 263 = 726 minutes, you get 1.98 trilogies: you'd be about 12 minutes short of finishing the second round. You'd touch down right in the final credits."
         ]
       },
       "calc": {
@@ -52,10 +52,10 @@
       "revision": 2,
       "tag": "Ocean liner loose change",
       "title": "How many €1 coins would weigh the same as the Titanic?",
-      "detail": "Compare the Titanic’s displacement with €1 coins weighing 7.5 g. The iceberg doesn’t count, and you don’t need to bring your piggy bank to the dock.",
+      "detail": "Compare the Titanic's displacement with €1 coins weighing 7.5 g. The iceberg doesn't count, and you don't need to bring your piggy bank to the dock.",
       "unit": "coins",
       "math": "The Titanic displaced 52,310 British long tons of 1,016.047 kg each: about 53,149,000 kg. Each €1 coin weighs 7.5 g (0.0075 kg): 53,149,000 ÷ 0.0075 ≈ 7.087 billion coins.",
-      "assumptions": "We use displacement (the weight of the water the loaded ship pushed aside), not gross tonnage, which measures volume. It’s in long tons, the British unit of the time. A €1 coin weighs exactly 7.50 g.",
+      "assumptions": "We use displacement (the weight of the water the loaded ship pushed aside), not gross tonnage, which measures volume. It's in long tons, the British unit of the time. A €1 coin weighs exactly 7.50 g.",
       "confidence": "Documented figure + division",
       "sources": [
         {
@@ -75,7 +75,7 @@
         "heading": "Turn the ship into grams",
         "steps": [
           "An ocean liner weighs tens of thousands of metric tons and a coin just a few grams, so the answer has to be in the billions.",
-          "50,000 metric tons is 50 billion grams; at 7.5 g per coin, that’s about 6.7 billion euros in loose change.",
+          "50,000 metric tons is 50 billion grams; at 7.5 g per coin, that's about 6.7 billion euros in loose change.",
           "The Titanic displaced about 53,149 metric tons, which gives 7.087 billion coins. Almost one for every person on the planet: quite the collection for one ship."
         ]
       },
@@ -102,15 +102,15 @@
       "revision": 2,
       "tag": "Going the distance together",
       "title": "If you added up the distance run by everyone who finishes the New York City Marathon, how many times could you reach the Moon?",
-      "detail": "Add up the 42.195 km run by each finisher of the 2026 race and compare the total with the average distance from Earth to the Moon. One way only: you’ll take a yellow cab back.",
+      "detail": "Add up the 42.195 km run by each finisher of the 2026 race and compare the total with the average distance from Earth to the Moon. One way only: you'll take a yellow cab back.",
       "unit": "trips to the Moon",
       "math": "In 2026, 61,146 runners finished. 61,146 × 42.195 km ≈ 2,580,055 km. The Moon is 384,400 km away on average: 2,580,055 ÷ 384,400 ≈ 6.7 trips.",
-      "assumptions": "We count only those who crossed the finish line on November 1, 2026, according to the organizers’ preliminary count, and the official marathon distance.",
+      "assumptions": "We count only those who crossed the finish line on November 1, 2026, according to the organizers' preliminary count, and the official marathon distance.",
       "confidence": "Documented figure + model",
       "sources": [
         {
           "title": "Marathon Handbook · The New York City Marathon Becomes the First Marathon With More Than 60,000 Finishers",
-          "fact": "The 2026 race had 61,146 finishers, according to the organizers’ preliminary count; it’s the largest marathon in the world."
+          "fact": "The 2026 race had 61,146 finishers, according to the organizers' preliminary count; it's the largest marathon in the world."
         },
         {
           "title": "NASA Science · Moon Facts",
@@ -126,7 +126,7 @@
         ]
       },
       "calc": {
-        "intro": "Add up everyone’s kilometers and measure them in trips to the Moon.",
+        "intro": "Add up everyone's kilometers and measure them in trips to the Moon.",
         "rows": [
           {
             "label": "Runners who finished in 2026",

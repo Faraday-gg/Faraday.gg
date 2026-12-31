@@ -5,22 +5,22 @@
     "archivo-2026-10-17-1": {
       "revision": 1,
       "tag": "Across the rings",
-      "title": "How many hours would a plane flying at 900 km/h take to cross Saturn’s main rings from edge to edge?",
+      "title": "How many hours would a plane flying at 900 km/h take to cross Saturn's main rings from edge to edge?",
       "detail": "A commercial plane, zero turbulence, and a very patient crew. Fly straight from one outer edge of the A ring to the opposite edge, passing through the planet like fog.",
       "unit": "hours",
-      "math": "The A ring’s outer edge is 136,775 km from Saturn’s center, so the main rings span 273,550 km. 273,550 ÷ 900 ≈ 303.9 hours.",
-      "assumptions": "Fly straight along the diameter at a steady 900 km/h, passing through Saturn too. The main rings end at the A ring’s edge. Faint outer rings like the E ring are much larger.",
+      "math": "The A ring's outer edge is 136,775 km from Saturn's center, so the main rings span 273,550 km. 273,550 ÷ 900 ≈ 303.9 hours.",
+      "assumptions": "Fly straight along the diameter at a steady 900 km/h, passing through Saturn too. The main rings end at the A ring's edge. Faint outer rings like the E ring are much larger.",
       "confidence": "Documented figure + model",
       "sources": [
         {
           "title": "Wikipedia · Rings of Saturn",
-          "fact": "The A ring extends from 122,170 to 136,775 km from Saturn’s center."
+          "fact": "The A ring extends from 122,170 to 136,775 km from Saturn's center."
         }
       ],
       "reasoning": {
         "heading": "A huge diameter at airplane speed",
         "steps": [
-          "Saturn is about nine times as wide as Earth and its rings span twice the planet’s width, about 250,000 km.",
+          "Saturn is about nine times as wide as Earth and its rings span twice the planet's width, about 250,000 km.",
           "At 900 km/h, covering 250,000 km takes about 280 hours, nearly 12 days in the air.",
           "The 273,550 km across the A ring takes 303.9 hours, about 12.7 days. Circling Earth at the equator would take only about 45 hours."
         ]
@@ -46,7 +46,7 @@
         },
         {
           "title": "TLC Help · How Many Yellow Taxis Are on NYC Streets Today?",
-          "fact": "In October 2026, 4,074 of New York City’s 10,236 yellow cabs were Toyota Siennas."
+          "fact": "In October 2026, 4,074 of New York City's 10,236 yellow cabs were Toyota Siennas."
         }
       ],
       "reasoning": {
@@ -54,7 +54,7 @@
         "steps": [
           "The Brooklyn Bridge is long, but you can walk it in half an hour. That puts it under 2 km. A sedan cab is about 5 m long.",
           "2,000 m divided by 5 m gives 400 taxis. Think hundreds.",
-          "With 1,834 m and 4.88 m per Camry, about 376 taxis fit in a row. Leave a meter between cars like a real traffic jam and you’d get about 312."
+          "With 1,834 m and 4.88 m per Camry, about 376 taxis fit in a row. Leave a meter between cars like a real traffic jam and you'd get about 312."
         ]
       },
       "calc": {
@@ -76,7 +76,7 @@
       "revision": 1,
       "tag": "Lightning magnet",
       "title": "How many lightning strikes hit the Empire State Building in a decade?",
-      "detail": "This skyscraper is a giant lightning rod and it knows it. Use the building’s own annual average and assume every year is the same.",
+      "detail": "This skyscraper is a giant lightning rod and it knows it. Use the building's own annual average and assume every year is the same.",
       "unit": "lightning strikes",
       "math": "Lightning hits the Empire State Building about 25 times a year. 25 × 10 = 250 strikes per decade.",
       "assumptions": "Hold the average steady year after year. Actual strikes depend on summer storms and can vary quite a bit.",
@@ -91,8 +91,8 @@
         "heading": "Annual strikes times ten years",
         "steps": [
           "They say lightning never strikes the same place twice. A skyscraper standing apart is the exception. It could take a few dozen hits a year.",
-          "At 20 a year, that’s 200 in a decade. We’re in the hundreds.",
-          "The building’s average of 25 per year gives 250 strikes a decade. A stormy summer can push that up and a dry one can bring it down."
+          "At 20 a year, that's 200 in a decade. We're in the hundreds.",
+          "The building's average of 25 per year gives 250 strikes a decade. A stormy summer can push that up and a dry one can bring it down."
         ]
       }
     }

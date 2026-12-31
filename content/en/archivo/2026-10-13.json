@@ -5,7 +5,7 @@
     "archivo-2026-10-13-1": {
       "revision": 1,
       "tag": "Granite skyscraper",
-      "title": "How many 3 m floors would a building as tall as Yosemite’s El Capitan have?",
+      "title": "How many 3 m floors would a building as tall as Yosemite's El Capitan have?",
       "detail": "Climbers take days to scale it. Some sleep suspended halfway up. Measure from base to summit along the tallest face and use 3 m floors.",
       "unit": "floors",
       "math": "El Capitan rises about 914 m (3,000 feet) from base to summit on its tallest face. 914 ÷ 3 ≈ 304.7 floors.",
@@ -14,13 +14,13 @@
       "sources": [
         {
           "title": "National Park Service · Yosemite geology",
-          "fact": "El Capitan’s vertical wall rises about 3,000 feet above the valley floor."
+          "fact": "El Capitan's vertical wall rises about 3,000 feet above the valley floor."
         }
       ],
       "reasoning": {
         "heading": "How to estimate it",
         "steps": [
-          "The National Park Service describes a rock face rising about 3,000 feet above the valley. At 0.3048 m per foot, that’s about 914 m.",
+          "The National Park Service describes a rock face rising about 3,000 feet above the valley. At 0.3048 m per foot, that's about 914 m.",
           "Three hundred floors of 3 m would already reach 900 m. The last 14 m take nearly five more floors.",
           "The result is 304.7 floors. At 4 m per floor, the same wall would be about 229 floors tall."
         ]
@@ -47,10 +47,10 @@
       "revision": 2,
       "tag": "Telenovela marathon",
       "title": "How many hours would it take to watch every episode of Yo soy Betty, la fea?",
-      "detail": "Watch all 335 episodes of the original Colombian telenovela back to back. Don’t even skip the opening credits. Crying over Don Armando is extra.",
+      "detail": "Watch all 335 episodes of the original Colombian telenovela back to back. Don't even skip the opening credits. Crying over Don Armando is extra.",
       "unit": "hours",
       "math": "Yo soy Betty, la fea has 335 episodes averaging 22 minutes each on streaming platforms. 335 × 22 = 7,370 minutes. 7,370 ÷ 60 ≈ 122.8 hours.",
-      "assumptions": "The average comes from TheTVDB’s 335-episode version, checked in December 2026. Most episodes run about 20 minutes and some reach 40.",
+      "assumptions": "The average comes from TheTVDB's 335-episode version, checked in December 2026. Most episodes run about 20 minutes and some reach 40.",
       "confidence": "Documented figure + model",
       "sources": [
         {
@@ -71,7 +71,7 @@
         "steps": [
           "Long telenovelas run for hundreds of episodes. Betty tops 300, each about as long as a leisurely coffee break.",
           "300 episodes × 20 minutes = 6,000 minutes, or 100 hours.",
-          "With 335 episodes at 22 minutes each, that’s 122.8 hours. A little over five sleepless days to see Betty triumph at Ecomoda."
+          "With 335 episodes at 22 minutes each, that's 122.8 hours. A little over five sleepless days to see Betty triumph at Ecomoda."
         ]
       },
       "calc": {
@@ -99,7 +99,7 @@
       "title": "How many kilos of used diapers does a baby produce before potty training is over?",
       "detail": "Assume a baby stops wearing diapers at two and a half. Count 8 diapers a day for the first year and 6 after that. Weigh the used diapers, contents and all.",
       "unit": "kg",
-      "math": "First year, 365 × 8 = 2,920 diapers. From then to age 2.5, 1.5 × 365 × 6 = 3,285. Total of 6,205 diapers. In Spain’s Balearic Islands, 61 million diapers generated 12,191 metric tons of waste, about 200 g per used diaper. 6,205 × 0.1999 kg ≈ 1,240 kg.",
+      "math": "First year, 365 × 8 = 2,920 diapers. From then to age 2.5, 1.5 × 365 × 6 = 3,285. Total of 6,205 diapers. In Spain's Balearic Islands, 61 million diapers generated 12,191 metric tons of waste, about 200 g per used diaper. 6,205 × 0.1999 kg ≈ 1,240 kg.",
       "assumptions": "The two and a half years and daily counts are assumptions. The 200 g estimate from 2024 Balearic Islands data is on the high side. The Rezero Foundation says “up to” 200 g per used diaper. A 2007 submission to the UK Parliament gives about 150 g, which would yield about 930 kg.",
       "confidence": "Estimate with assumptions",
       "sources": [
@@ -121,7 +121,7 @@
         "steps": [
           "A baby uses plenty of diapers every day for over two years. That adds up to thousands. And a used diaper weighs quite a bit more than a clean one.",
           "6,000 diapers × 0.2 kg = 1,200 kg.",
-          "At 6,205 diapers weighing about 200 g each, you get 1,240 kg. That’s over a metric ton, as much as a small car. So that’s what heroism smells like."
+          "At 6,205 diapers weighing about 200 g each, you get 1,240 kg. That's over a metric ton, as much as a small car. So that's what heroism smells like."
         ]
       },
       "calc": {

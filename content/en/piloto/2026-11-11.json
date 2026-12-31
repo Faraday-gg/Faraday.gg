@@ -6,7 +6,7 @@
       "revision": 1,
       "tag": "Royal hotel",
       "title": "Sleeping in a different room of the Palace of Versailles every night, how many years would it take before you repeated one?",
-      "detail": "Each night you sleep in a different room of the palace, from the Hall of Mirrors to the last servants’ quarters, with no repeats. Breakfast in the gardens, if they let you.",
+      "detail": "Each night you sleep in a different room of the palace, from the Hall of Mirrors to the last servants' quarters, with no repeats. Breakfast in the gardens, if they let you.",
       "unit": "years",
       "math": "The palace has about 2,300 rooms. One per night: 2,300 ÷ 365 ≈ 6.3 years.",
       "assumptions": "We count every room, not just bedrooms, and the figure is approximate. 365-day years.",
@@ -20,9 +20,9 @@
       "reasoning": {
         "heading": "Rooms divided by nights in a year",
         "steps": [
-          "Versailles is gigantic: it doesn’t have hundreds of rooms, but thousands. Let’s say 2,000.",
+          "Versailles is gigantic: it doesn't have hundreds of rooms, but thousands. Let's say 2,000.",
           "2,000 ÷ 365 ≈ 5.5 years.",
-          "With the 2,300 rooms it’s said to have, you get 6.3 years. If you slept only in the museum’s 1,000 or so, you’d finish in under three years."
+          "With the 2,300 rooms it's said to have, you get 6.3 years. If you slept only in the museum's 1,000 or so, you'd finish in under three years."
         ]
       },
       "calc": {
@@ -44,7 +44,7 @@
       "revision": 2,
       "tag": "Paris in office supplies",
       "title": "How many paper clips would weigh as much as the metal structure of the Eiffel Tower?",
-      "detail": "All the tower’s iron, expressed in 1-gram paper clips. The stationery store would like to know if you need a bag.",
+      "detail": "All the tower's iron, expressed in 1-gram paper clips. The stationery store would like to know if you need a bag.",
       "unit": "paper clips",
       "math": "The metal structure weighs about 7,300 metric tons. A metric ton is a million grams: 7.3 billion paper clips of 1 g.",
       "assumptions": "Only the metal structure, not the total weight with its installations. An ideal 1 g paper clip.",
@@ -59,8 +59,8 @@
         "heading": "The structure looks light, but it adds up to thousands of metric tons",
         "steps": [
           "The tower is a lattice, so estimating it as a solid block of iron would give a crazy number. Even with all those gaps, thousands of metric tons makes sense.",
-          "If you try 7,000 metric tons, each one equals a million one-gram paper clips. Just add six zeros and we’re already in the billions.",
-          "The official source gives 7,300 metric tons for the metal structure. That equals 7,300,000,000 paper clips of 1 g. Elevators, shops, and other installations are part of the tower’s total weight, which we don’t count here."
+          "If you try 7,000 metric tons, each one equals a million one-gram paper clips. Just add six zeros and we're already in the billions.",
+          "The official source gives 7,300 metric tons for the metal structure. That equals 7,300,000,000 paper clips of 1 g. Elevators, shops, and other installations are part of the tower's total weight, which we don't count here."
         ]
       },
       "calc": {
@@ -86,7 +86,7 @@
       "revision": 2,
       "tag": "Emergency architecture",
       "title": "How many stacked toilet paper rolls would reach the tip of the Sagrada Família?",
-      "detail": "Standing upright, one on top of another, at 10 cm per roll. It’s the most architectural panic buy in Barcelona.",
+      "detail": "Standing upright, one on top of another, at 10 cm per roll. It's the most architectural panic buy in Barcelona.",
       "unit": "rolls",
       "math": "The Tower of Jesus Christ reaches 172.5 m. At 0.10 m per roll, you need 1,725 rolls.",
       "assumptions": "Design height of the main tower, including the cross. Ideal rolls 10 cm wide, with no squashing.",
@@ -100,7 +100,7 @@
       "reasoning": {
         "heading": "Think how many rolls make a meter",
         "steps": [
-          "The basilica’s main tower is on the scale of a building dozens of floors tall: more than a hundred meters, but not a kilometer.",
+          "The basilica's main tower is on the scale of a building dozens of floors tall: more than a hundred meters, but not a kilometer.",
           "A standing roll is approximately as tall as a hand is wide. If you take 10 cm of height, you need ten rolls per meter. A first guess of 170 m would give 1,700 rolls.",
           "The design height, including the cross, is 172.5 m. At 0.10 m per roll, the model gives 1,725. Real rolls vary in width and would also get squashed: both are left out of the ideal stack."
         ]

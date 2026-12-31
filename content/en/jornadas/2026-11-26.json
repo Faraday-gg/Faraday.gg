@@ -6,10 +6,10 @@
       "revision": 1,
       "tag": "Cosmic kite",
       "title": "How many kilometers per hour did Maradona average on his run for the “Goal of the Century”?",
-      "detail": "Mexico 86, quarterfinal against England: Maradona sets off from his own half and doesn’t stop until he’s left five opponents behind and scored. Work out his average speed from start to finish, with the ball glued to his foot. A casual city bike does about 15 km/h: would it have caught him?",
+      "detail": "Mexico 86, quarterfinal against England: Maradona sets off from his own half and doesn't stop until he's left five opponents behind and scored. Work out his average speed from start to finish, with the ball glued to his foot. A casual city bike does about 15 km/h: would it have caught him?",
       "unit": "km/h",
       "math": "Maradona covered about 60 meters in about 10 seconds: 6 meters per second. Times 3.6 to convert to km/h: 21.6 km/h.",
-      "assumptions": "We use one of the most repeated figures, 60 meters in 10 seconds. Other analyses of the play give between 52 and 68 meters and between 10 and 11 seconds, so the result could range from about 17 to 24 km/h. It’s an average speed: he was faster in the bursts and slower in the cuts.",
+      "assumptions": "We use one of the most repeated figures, 60 meters in 10 seconds. Other analyses of the play give between 52 and 68 meters and between 10 and 11 seconds, so the result could range from about 17 to 24 km/h. It's an average speed: he was faster in the bursts and slower in the cuts.",
       "confidence": "Documented figure + calculation",
       "sources": [
         {
@@ -51,20 +51,20 @@
     "jornada-2026-11-26-2": {
       "revision": 2,
       "tag": "The hose inside you",
-      "title": "If you lined up all of an adult’s blood vessels, how many times would they go around the Earth at the equator?",
-      "detail": "Arteries, veins, and capillaries, from the aorta to the very thinnest, joined one after another like a garden hose. Decimals are allowed. Nobody’s asking you to unroll them.",
+      "title": "If you lined up all of an adult's blood vessels, how many times would they go around the Earth at the equator?",
+      "detail": "Arteries, veins, and capillaries, from the aorta to the very thinnest, joined one after another like a garden hose. Decimals are allowed. Nobody's asking you to unroll them.",
       "unit": "laps",
       "math": "Current estimates range from 9,000 to 19,000 km. The midpoint is 14,000 km. The equator measures 2 × π × 6,378.137 km ≈ 40,075 km. 14,000 ÷ 40,075 ≈ 0.35 laps.",
-      "assumptions": "This estimate was published in 2023 and refers to the finest vessels, which make up almost all the length. We take the midpoint: 9,000 km would give 0.22 laps, and 19,000 km, 0.47. The famous 100,000 km comes from an old calculation with data that isn’t from human muscle. We take the equator as a perfect circle.",
+      "assumptions": "This estimate was published in 2023 and refers to the finest vessels, which make up almost all the length. We take the midpoint: 9,000 km would give 0.22 laps, and 19,000 km, 0.47. The famous 100,000 km comes from an old calculation with data that isn't from human muscle. We take the equator as a perfect circle.",
       "confidence": "Documented figure + calculation",
       "sources": [
         {
           "title": "Poole and Musch, Function 2023 · Capillary-Mitochondrial Oxygen Transport in Muscle",
-          "fact": "The 100,000 km figure is an error that comes from Krogh’s book. The best current estimate is 9,000 to 19,000 km."
+          "fact": "The 100,000 km figure is an error that comes from Krogh's book. The best current estimate is 9,000 to 19,000 km."
         },
         {
           "title": "NASA · Earth Fact Sheet",
-          "fact": "Earth’s equatorial radius: 6,378.137 km."
+          "fact": "Earth's equatorial radius: 6,378.137 km."
         },
         {
           "title": "Poole et al., 2021 · August Krogh: Muscle capillary function and oxygen delivery",
@@ -75,8 +75,8 @@
         "heading": "A myth deflated",
         "steps": [
           "You may have heard of the 100,000 km of blood vessels. That calculation assumed 50 kg of muscle and 2,000 capillaries per mm², too much for a normal person.",
-          "With 23 kg and 300 capillaries per mm², about 7,000 km are left in the muscles. If the rest of the body adds the same again, that’s 14,000 km.",
-          "Once around the Earth is 40,075 km, so you get 0.35 laps. Your hose stops a third of the way around, and that’s already quite a lot."
+          "With 23 kg and 300 capillaries per mm², about 7,000 km are left in the muscles. If the rest of the body adds the same again, that's 14,000 km.",
+          "Once around the Earth is 40,075 km, so you get 0.35 laps. Your hose stops a third of the way around, and that's already quite a lot."
         ]
       },
       "calc": {
@@ -95,7 +95,7 @@
             "value": "÷ 2"
           },
           {
-            "label": "Earth’s equator",
+            "label": "Earth's equator",
             "value": "÷ 40,075 km"
           }
         ],
@@ -106,10 +106,10 @@
       "revision": 2,
       "tag": "Mate after mate",
       "title": "With the yerba an Argentine consumes in a year, how many full mates could they prepare?",
-      "detail": "Mate is South America’s herbal tea, sipped from a gourd packed with yerba leaves. Count each gourd filled with fresh yerba: about 55 grams. You then refill it with hot water many times using the same leaves, but that doesn’t add mates. And no rinsing it out halfway through the round.",
+      "detail": "Mate is South America's herbal tea, sipped from a gourd packed with yerba leaves. Count each gourd filled with fresh yerba: about 55 grams. You then refill it with hot water many times using the same leaves, but that doesn't add mates. And no rinsing it out halfway through the round.",
       "unit": "mates",
       "math": "In 2025, 266.8 million kilos of yerba were consumed in Argentina by 45.85 million inhabitants: about 5.82 kg per person, 5,820 grams. At 55 g per mate: 5,820 ÷ 55 ≈ 106 mates a year.",
-      "assumptions": "Average consumption per inhabitant in 2025 (babies included), calculated by dividing the yerba that left the mills for the domestic market by the population. A true mate drinker uses quite a bit more. We take 55 grams, the midpoint of the 50 to 60 usually recommended; with smaller gourds you’d get more.",
+      "assumptions": "Average consumption per inhabitant in 2025 (babies included), calculated by dividing the yerba that left the mills for the domestic market by the population. A true mate drinker uses quite a bit more. We take 55 grams, the midpoint of the 50 to 60 usually recommended; with smaller gourds you'd get more.",
       "confidence": "Documented figure + calculation",
       "sources": [
         {
@@ -122,19 +122,19 @@
         },
         {
           "title": "El Ancasti · How to prepare a mate",
-          "fact": "Filling the gourd takes approximately 50 to 60 grams of yerba, or until it’s about three-quarters full."
+          "fact": "Filling the gourd takes approximately 50 to 60 grams of yerba, or until it's about three-quarters full."
         }
       ],
       "reasoning": {
         "heading": "Kilos of yerba divided by grams per mate",
         "steps": [
-          "In many homes, a half-kilo pack lasts a week or two. Per person, counting those who don’t drink it, it must be a few kilos a year.",
-          "If it’s about 6 kilos and each mate takes about 50 grams, you get around 120 mates: one every three days.",
-          "With 2025’s consumption (5.82 kg per person) and 55 grams per mate, you get 106 mates a year per Argentine. Each one is refilled dozens of times, so there are far more rounds than that."
+          "In many homes, a half-kilo pack lasts a week or two. Per person, counting those who don't drink it, it must be a few kilos a year.",
+          "If it's about 6 kilos and each mate takes about 50 grams, you get around 120 mates: one every three days.",
+          "With 2025's consumption (5.82 kg per person) and 55 grams per mate, you get 106 mates a year per Argentine. Each one is refilled dozens of times, so there are far more rounds than that."
         ]
       },
       "calc": {
-        "intro": "Each Argentine’s yearly yerba, split into full mates.",
+        "intro": "Each Argentine's yearly yerba, split into full mates.",
         "rows": [
           {
             "label": "Yerba per person per year",

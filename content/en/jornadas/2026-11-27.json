@@ -6,10 +6,10 @@
       "revision": 1,
       "tag": "Cleopatra and the iPhone",
       "title": "How many years closer did Cleopatra live to the first iPhone than to the building of the Great Pyramid?",
-      "detail": "Measure from Cleopatra’s death back to the Great Pyramid of Giza, and forward to the day the first iPhone went on sale. Subtract the two distances. Remember that there’s no year zero, and that Cleopatra had no signal.",
+      "detail": "Measure from Cleopatra's death back to the Great Pyramid of Giza, and forward to the day the first iPhone went on sale. Subtract the two distances. Remember that there's no year zero, and that Cleopatra had no signal.",
       "unit": "years",
       "math": "Construction of the Great Pyramid began around 2600 BC and Cleopatra died in 30 BC: 2,600 − 30 = 2,570 years. From 30 BC to AD 2007 there are 30 + 2,007 − 1 = 2,036 years (there was no year zero). 2,570 − 2,036 = 534 years closer to the iPhone.",
-      "assumptions": "The date of the Great Pyramid is approximate: work began around 2600 BC and lasted a few decades. If you count from the end, the difference shrinks a little. We measure from the year of Cleopatra’s death to the launch of the iPhone in 2007.",
+      "assumptions": "The date of the Great Pyramid is approximate: work began around 2600 BC and lasted a few decades. If you count from the end, the difference shrinks a little. We measure from the year of Cleopatra's death to the launch of the iPhone in 2007.",
       "confidence": "Documented figure + calculation",
       "sources": [
         {
@@ -28,7 +28,7 @@
       "reasoning": {
         "heading": "Two distances and a subtraction",
         "steps": [
-          "The pyramids seem to belong to Cleopatra’s time, but to her they were already ancient monuments. Looking back, there are more than two and a half millennia.",
+          "The pyramids seem to belong to Cleopatra's time, but to her they were already ancient monuments. Looking back, there are more than two and a half millennia.",
           "Looking forward, from the 1st century BC to 2007 is about 2,000 years. Looking back, about 2,500. The difference is around 500 years.",
           "The exact count gives 2,570 years to the pyramid and 2,036 to the iPhone: Cleopatra is 534 years closer to the phone than to the pyramid."
         ]
@@ -51,11 +51,11 @@
     "jornada-2026-11-27-2": {
       "revision": 2,
       "tag": "Stacked infantas",
-      "title": "How many five-year-old girls, one standing on another’s head, would it take to reach the top of Las Meninas?",
-      "detail": "The Infanta Margarita was five when Velázquez painted her at the center of the picture. Imagine a tower of girls her age, of average height, stacked feet to head next to the canvas at the Prado. Decimals allowed; the ladies-in-waiting won’t help hold it up.",
+      "title": "How many five-year-old girls, one standing on another's head, would it take to reach the top of Las Meninas?",
+      "detail": "The Infanta Margarita was five when Velázquez painted her at the center of the picture. Imagine a tower of girls her age, of average height, stacked feet to head next to the canvas at the Prado. Decimals allowed; the ladies-in-waiting won't help hold it up.",
       "unit": "girls",
       "math": "Las Meninas is 320.5 cm tall. The median height of a five-year-old girl, according to the WHO, is 109.4 cm. 320.5 ÷ 109.4 ≈ 2.93 girls.",
-      "assumptions": "We use the WHO’s current median height, not that of a 17th-century girl, who was probably a bit shorter. Some records give the canvas a height of 318 cm; with that measurement you’d get 2.91 girls.",
+      "assumptions": "We use the WHO's current median height, not that of a 17th-century girl, who was probably a bit shorter. Some records give the canvas a height of 318 cm; with that measurement you'd get 2.91 girls.",
       "confidence": "Documented figure + calculation",
       "sources": [
         {
@@ -68,15 +68,15 @@
         },
         {
           "title": "WHO · Child growth standards: height-for-age, girls 2 to 5 years (percentiles)",
-          "fact": "At 5 years and 0 months, a girl’s median height (50th percentile) is 109.4 cm."
+          "fact": "At 5 years and 0 months, a girl's median height (50th percentile) is 109.4 cm."
         }
       ],
       "reasoning": {
         "heading": "A painting taller than a ceiling",
         "steps": [
           "Las Meninas is huge: taller than the ceiling of a house, about 3 meters. A five-year-old girl is a little over a meter tall.",
-          "Three meters divided by one meter is about three girls: the tower wouldn’t be very tall, but it would be pretty wobbly.",
-          "With a 320.5 cm painting and 109.4 cm per girl you get 2.93 girls: the third infanta’s forehead would peek over the top of the canvas."
+          "Three meters divided by one meter is about three girls: the tower wouldn't be very tall, but it would be pretty wobbly.",
+          "With a 320.5 cm painting and 109.4 cm per girl you get 2.93 girls: the third infanta's forehead would peek over the top of the canvas."
         ]
       },
       "calc": {
@@ -101,7 +101,7 @@
       "revision": 1,
       "tag": "Tower of points",
       "title": "If you stacked a one-dollar coin for every point Pau Gasol scored in the NBA, how many meters tall would the tower be?",
-      "detail": "Count all of the Spanish star’s points in the NBA regular season and put one golden dollar coin on top of another for each. No playoffs, and no knocking over the tower.",
+      "detail": "Count all of the Spanish star's points in the NBA regular season and put one golden dollar coin on top of another for each. No playoffs, and no knocking over the tower.",
       "unit": "meters",
       "math": "Pau Gasol scored 20,894 points in the NBA regular season. Each one-dollar coin is 2.00 mm thick: 20,894 × 2 mm = 41,788 mm ≈ 41.8 meters.",
       "assumptions": "Regular season only (1,226 games in 18 seasons); with his 2,098 playoff points, the tower would grow about 4 meters more. We use the nominal thickness of the current US one-dollar coin.",

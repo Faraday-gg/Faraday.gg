@@ -21,8 +21,8 @@
         "heading": "How to estimate it",
         "steps": [
           "Formula 1 gives 3.337 km for one lap of the Monaco track. The game sets a made-up average speed of 200 km/h.",
-          "In an hour you cover 200 km. Three laps would take a bit over 10 km, so for 200 km you’d expect about sixty.",
-          "Sixty laps is 200.22 km. At exactly 200 km you’d have completed 59 laps and be 220 m from finishing the next."
+          "In an hour you cover 200 km. Three laps would take a bit over 10 km, so for 200 km you'd expect about sixty.",
+          "Sixty laps is 200.22 km. At exactly 200 km you'd have completed 59 laps and be 220 m from finishing the next."
         ]
       },
       "calc": {
@@ -44,7 +44,7 @@
       "revision": 1,
       "tag": "Hive of activity",
       "title": "How many flowers do bees have to visit to fill a 500 g jar of honey?",
-      "detail": "An ordinary half-kilo jar of whichever honey you like best. The beekeepers’ rule: about 2 million flowers for every pound of honey (453.6 g). Bees don’t charge overtime.",
+      "detail": "An ordinary half-kilo jar of whichever honey you like best. The beekeepers' rule: about 2 million flowers for every pound of honey (453.6 g). Bees don't charge overtime.",
       "unit": "flowers",
       "math": "It takes about 2 million flowers per pound of honey (453.59 g). For 500 g: 2,000,000 × 500 ÷ 453.59 ≈ 2.2 million flowers.",
       "assumptions": "An average ratio from popular science; it varies with the flower and how much nectar each one has.",
@@ -86,9 +86,9 @@
       "revision": 2,
       "tag": "Jars per minute",
       "title": "How many 750 g jars of Nutella are made worldwide every minute?",
-      "detail": "We turn a year of the world’s Nutella production into 750 g jars and spread it over the minutes of the year, using the figure Ferrero gave in 2026. Spoons not included.",
+      "detail": "We turn a year of the world's Nutella production into 750 g jars and spread it over the minutes of the year, using the figure Ferrero gave in 2026. Spoons not included.",
       "unit": "jars/min",
-      "math": "About 500,000 metric tons of Nutella are produced a year: 500 million kg. In 0.75 kg jars, that’s 666,666,667 jars. A year has 525,600 minutes: 666,666,667 ÷ 525,600 ≈ 1,268 jars per minute.",
+      "math": "About 500,000 metric tons of Nutella are produced a year: 500 million kg. In 0.75 kg jars, that's 666,666,667 jars. A year has 525,600 minutes: 666,666,667 ÷ 525,600 ≈ 1,268 jars per minute.",
       "assumptions": "Rounded annual production given by Ferrero in April 2026, spread evenly over every minute of the year, as if it were all packed in 750 g jars.",
       "confidence": "Documented figure + model",
       "sources": [
@@ -101,12 +101,12 @@
         "heading": "From metric tons to jars and from years to minutes",
         "steps": [
           "Nutella is sold all over the world: production runs to hundreds of thousands of metric tons a year.",
-          "500,000 metric tons is about 670 million 750 g jars. A year has a bit over half a million minutes, so that’s more than a thousand jars a minute.",
+          "500,000 metric tons is about 670 million 750 g jars. A year has a bit over half a million minutes, so that's more than a thousand jars a minute.",
           "The exact calculation gives 1,268 jars every minute, about 21 per second. By the time you finish this sentence, more than forty have rolled out."
         ]
       },
       "calc": {
-        "intro": "Convert a year’s production to jars and spread it over its minutes.",
+        "intro": "Convert a year's production to jars and spread it over its minutes.",
         "rows": [
           {
             "label": "Annual Nutella production",

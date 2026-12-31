@@ -34,34 +34,34 @@
       "revision": 1,
       "tag": "Bright idea",
       "title": "How many 8 W LED bulbs could you light with the power your brain uses?",
-      "detail": "Your brain guzzles energy nonstop, even while you’re watching cat videos. Assume a diet of 2,000 kcal a day, with the brain taking 20%. LED bulbs of 8 W.",
+      "detail": "Your brain guzzles energy nonstop, even while you're watching cat videos. Assume a diet of 2,000 kcal a day, with the brain taking 20%. LED bulbs of 8 W.",
       "unit": "bulbs",
-      "math": "20% of 2,000 kcal is 400 kcal a day = 400 × 4,184 J = 1,673,600 J. Spread over 86,400 s, that’s about 19.4 W. 19.4 ÷ 8 ≈ 2.42 bulbs.",
-      "assumptions": "A 2,000 kcal diet and a constant 20% used by the brain. This is average power: your brain doesn’t spike dramatically when you do a sudoku.",
+      "math": "20% of 2,000 kcal is 400 kcal a day = 400 × 4,184 J = 1,673,600 J. Spread over 86,400 s, that's about 19.4 W. 19.4 ÷ 8 ≈ 2.42 bulbs.",
+      "assumptions": "A 2,000 kcal diet and a constant 20% used by the brain. This is average power: your brain doesn't spike dramatically when you do a sudoku.",
       "confidence": "Documented figure + model",
       "sources": [
         {
-          "title": "PNAS (via PubMed Central) · Raichle and Gusnard, “Appraising the brain’s energy budget”",
-          "fact": "The brain makes up 2% of body weight but uses around 20% of the body’s oxygen and, therefore, of its calories."
+          "title": "PNAS (via PubMed Central) · Raichle and Gusnard, “Appraising the brain's energy budget”",
+          "fact": "The brain makes up 2% of body weight but uses around 20% of the body's oxygen and, therefore, of its calories."
         }
       ],
       "reasoning": {
         "heading": "Turn calories into watts",
         "steps": [
-          "Thinking is tiring, but your brain isn’t an oven. A quick guess: something like a light bulb or two.",
+          "Thinking is tiring, but your brain isn't an oven. A quick guess: something like a light bulb or two.",
           "2,000 kcal a day is about 100 W on average for the whole body. 20% of that is about 20 W: two and a half LED bulbs.",
-          "The precise calculation gives 19.4 W and 2.42 bulbs of 8 W. If you eat more or less, the number moves in proportion; what doesn’t change is that your brain never switches off, not even when you sleep."
+          "The precise calculation gives 19.4 W and 2.42 bulbs of 8 W. If you eat more or less, the number moves in proportion; what doesn't change is that your brain never switches off, not even when you sleep."
         ]
       },
       "calc": {
-        "intro": "Convert the brain’s calories to watts and divide by one bulb.",
+        "intro": "Convert the brain's calories to watts and divide by one bulb.",
         "rows": [
           {
             "label": "Energy per day",
             "value": "2,000 kcal"
           },
           {
-            "label": "The brain’s share",
+            "label": "The brain's share",
             "value": "× 0.2"
           },
           {
@@ -83,24 +83,24 @@
     "archivo-2026-09-02-3": {
       "revision": 1,
       "tag": "Chimes in bulk",
-      "title": "In Spain, people eat twelve grapes to midnight’s twelve chimes on New Year’s Eve. How many New Year’s Eves would a year of Big Ben’s hourly strikes cover?",
-      "detail": "Big Ben’s great bell strikes once at one, twice at two… and twelve times at twelve, twice a day, all year. Each New Year’s Eve takes twelve strikes, one per grape.",
-      "unit": "New Year’s Eves",
-      "math": "From 1 to 12, that’s 1 + 2 + … + 12 = 78 strikes. Twice around a day: 156. × 365 = 56,940 strikes a year. 56,940 ÷ 12 = 4,745 New Year’s Eves.",
-      "assumptions": "Only the great bell on the hour, every day of the year; the quarter chimes don’t count. We ignore shutdowns for restoration, like the silence from 2017 to 2022.",
+      "title": "In Spain, people eat twelve grapes to midnight's twelve chimes on New Year's Eve. How many New Year's Eves would a year of Big Ben's hourly strikes cover?",
+      "detail": "Big Ben's great bell strikes once at one, twice at two… and twelve times at twelve, twice a day, all year. Each New Year's Eve takes twelve strikes, one per grape.",
+      "unit": "New Year's Eves",
+      "math": "From 1 to 12, that's 1 + 2 + … + 12 = 78 strikes. Twice around a day: 156. × 365 = 56,940 strikes a year. 56,940 ÷ 12 = 4,745 New Year's Eves.",
+      "assumptions": "Only the great bell on the hour, every day of the year; the quarter chimes don't count. We ignore shutdowns for restoration, like the silence from 2017 to 2022.",
       "confidence": "Documented figure + model",
       "sources": [
         {
           "title": "Wikipedia · Big Ben",
-          "fact": "The Great Bell strikes the number of the hour (twelve times at twelve o’clock), and four smaller bells chime the quarters."
+          "fact": "The Great Bell strikes the number of the hour (twelve times at twelve o'clock), and four smaller bells chime the quarters."
         }
       ],
       "reasoning": {
         "heading": "Add up the hours and share them out in grapes",
         "steps": [
           "Big Ben strikes a lot: every hour, as many times as the clock says.",
-          "One 12-hour round is 78 strikes; a day, about 150; a year, more than 50,000. Divided by 12 grapes, a few thousand New Year’s Eves.",
-          "You get 4,745 New Year’s Eves: enough grapes to ring in the New Year until the 68th century."
+          "One 12-hour round is 78 strikes; a day, about 150; a year, more than 50,000. Divided by 12 grapes, a few thousand New Year's Eves.",
+          "You get 4,745 New Year's Eves: enough grapes to ring in the New Year until the 68th century."
         ]
       }
     }

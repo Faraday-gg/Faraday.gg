@@ -56,7 +56,7 @@
       "reasoning": {
         "heading": "Around the world and then some",
         "steps": [
-          "Earth’s circumference is 40,000 km, but a sailing ship takes plenty of detours: let’s say about 60,000 km. The voyage took about three years.",
+          "Earth's circumference is 40,000 km, but a sailing ship takes plenty of detours: let's say about 60,000 km. The voyage took about three years.",
           "Three years is about 1,100 days. 60,000 divided by 1,100 gives about 55 km a day: little more than a bike ride.",
           "With 32,000 nautical miles (59,264 km) and 1,125 days, you get 52.7 km a day. Under sail it went faster; the stopovers and calms drag the average down."
         ]
@@ -66,10 +66,10 @@
       "revision": 2,
       "tag": "Leaning encyclopedia",
       "title": "If you printed each article in the Spanish Wikipedia on one sheet of paper, how many Leaning Towers of Pisa tall would the stack be?",
-      "detail": "One article, one sheet, however long it is. Each sheet is 0.1 mm thick, and the stack, unlike the tower, doesn’t lean.",
+      "detail": "One article, one sheet, however long it is. Each sheet is 0.1 mm thick, and the stack, unlike the tower, doesn't lean.",
       "unit": "Towers of Pisa",
       "math": "The Spanish Wikipedia had 2,158,849 articles on December 27, 2026. 2,158,849 × 0.1 mm ≈ 215.9 m. The Leaning Tower of Pisa is 56.67 m tall on its high side: 215.9 ÷ 56.67 ≈ 3.81 Towers of Pisa.",
-      "assumptions": "One sheet per article and 0.1 mm per sheet. The number of articles grows every day. We use the height of the tower’s high side (56.67 m); the low side is 55.86 m.",
+      "assumptions": "One sheet per article and 0.1 mm per sheet. The number of articles grows every day. We use the height of the tower's high side (56.67 m); the low side is 55.86 m.",
       "confidence": "Documented figure + model",
       "sources": [
         {

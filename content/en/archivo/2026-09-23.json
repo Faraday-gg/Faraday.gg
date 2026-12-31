@@ -5,16 +5,16 @@
     "archivo-2026-09-23-1": {
       "revision": 2,
       "tag": "Mexican turnstiles",
-      "title": "How many passengers enter the Mexico City Metro every second it’s open?",
+      "title": "How many passengers enter the Mexico City Metro every second it's open?",
       "detail": "Spread all Mexico City Metro trips in 2025 evenly across operating hours. Assume 19 hours of service every day and no fare dodgers.",
       "unit": "passengers/s",
-      "math": "The Metro recorded 1,241,582,324 trips in 2025. Over 365 days, that’s 3.4 million a day. Divide by 19 hours of service (68,400 s) for 49.73 passengers per second.",
+      "math": "The Metro recorded 1,241,582,324 trips in 2025. Over 365 days, that's 3.4 million a day. Divide by 19 hours of service (68,400 s) for 49.73 passengers per second.",
       "assumptions": "Use weekday hours (5:00 AM to 12:00 AM) all year. The Metro opens later on Saturdays and holidays, so the actual rate during service is a little higher.",
       "confidence": "Documented figure + model",
       "sources": [
         {
           "title": "Crónica · Metro recorded 1.241 billion trips in 2025",
-          "fact": "Mexico City’s public transit system recorded 1,241,582,324 passengers in 2025, up 6% from 2024."
+          "fact": "Mexico City's public transit system recorded 1,241,582,324 passengers in 2025, up 6% from 2024."
         },
         {
           "title": "Wikipedia · Mexico City Metro",
@@ -24,13 +24,13 @@
       "reasoning": {
         "heading": "Annual trips divided by seconds in service",
         "steps": [
-          "Mexico City’s Metro is one of the world’s busiest, with over a billion trips a year, about 3 million a day.",
+          "Mexico City's Metro is one of the world's busiest, with over a billion trips a year, about 3 million a day.",
           "A 19-hour service day lasts almost 70,000 seconds. Divide 3 million by 70,000 for about 43 passengers per second.",
-          "At 1.2416 billion trips, that’s 49.73 per second. Fifty people go through the turnstiles in the time it takes to say “one.”"
+          "At 1.2416 billion trips, that's 49.73 per second. Fifty people go through the turnstiles in the time it takes to say “one.”"
         ]
       },
       "calc": {
-        "intro": "Spread a year’s trips across all seconds of service.",
+        "intro": "Spread a year's trips across all seconds of service.",
         "rows": [
           {
             "label": "Trips in 2025",
@@ -55,11 +55,11 @@
     "archivo-2026-09-23-2": {
       "revision": 1,
       "tag": "The burger index",
-      "title": "How many Big Macs could you buy in Spain on a month’s minimum wage in 2025?",
-      "detail": "The tastiest way to compare pay across countries. Use Spain’s 2025 minimum wage before taxes, paid in 14 installments, and the Spanish Big Mac price in July 2025.",
+      "title": "How many Big Macs could you buy in Spain on a month's minimum wage in 2025?",
+      "detail": "The tastiest way to compare pay across countries. Use Spain's 2025 minimum wage before taxes, paid in 14 installments, and the Spanish Big Mac price in July 2025.",
       "unit": "burgers",
-      "math": "Spain’s 2025 minimum wage was €1,184 a month in 14 payments. A Big Mac cost €5.75 in Spain in July 2025. 1,184 ÷ 5.75 = 205.9 burgers.",
-      "assumptions": "Use gross monthly pay on a 14-payment schedule. The Economist’s benchmark price varies by restaurant.",
+      "math": "Spain's 2025 minimum wage was €1,184 a month in 14 payments. A Big Mac cost €5.75 in Spain in July 2025. 1,184 ÷ 5.75 = 205.9 burgers.",
+      "assumptions": "Use gross monthly pay on a 14-payment schedule. The Economist's benchmark price varies by restaurant.",
       "confidence": "Documented figure",
       "sources": [
         {
@@ -75,19 +75,19 @@
         "heading": "Pay divided by price",
         "steps": [
           "The minimum wage is about €1,200 a month and a Big Mac costs about €6.",
-          "1,200 ÷ 6 = 200 burgers. That’s almost seven a day for a month.",
+          "1,200 ÷ 6 = 200 burgers. That's almost seven a day for a month.",
           "At €1,184 and €5.75, you get 205.9 burgers. Take-home pay after payroll deductions would buy a few fewer."
         ]
       }
     },
     "archivo-2026-09-23-3": {
       "revision": 2,
-      "tag": "Who’s at the door?",
+      "tag": "Who's at the door?",
       "title": "How many packages does Amazon deliver in the United States every second?",
       "detail": "Spread all US deliveries by Amazon Logistics in 2025 evenly over every second of the year, nights and Sundays included. No rest for the driver or your doorman.",
       "unit": "packages/s",
       "math": "In 2025, Amazon Logistics delivered 6.9 billion packages in the US. A year has 31,536,000 seconds. 6,900,000,000 ÷ 31,536,000 = 218.8 packages per second.",
-      "assumptions": "Count only US packages delivered by Amazon’s own network. Exclude shipments handled by other carriers or delivered abroad.",
+      "assumptions": "Count only US packages delivered by Amazon's own network. Exclude shipments handled by other carriers or delivered abroad.",
       "confidence": "Documented figure + model",
       "sources": [
         {
@@ -98,13 +98,13 @@
       "reasoning": {
         "heading": "Annual packages divided by seconds",
         "steps": [
-          "The US has about 340 million people. At around twenty Amazon packages each per year, that’s about 7 billion.",
+          "The US has about 340 million people. At around twenty Amazon packages each per year, that's about 7 billion.",
           "A year has about 31.5 million seconds. Divide 7 billion by 31.5 million for about 220 per second.",
-          "The 6.9 billion packages in 2025 work out to 218.8 per second. That’s over two hundred doorbells ringing at once."
+          "The 6.9 billion packages in 2025 work out to 218.8 per second. That's over two hundred doorbells ringing at once."
         ]
       },
       "calc": {
-        "intro": "Spread a year’s packages across every second of the year.",
+        "intro": "Spread a year's packages across every second of the year.",
         "rows": [
           {
             "label": "Amazon packages in the US in 2025",

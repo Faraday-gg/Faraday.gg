@@ -6,9 +6,9 @@
       "revision": 1,
       "tag": "Supersonic to Buenos Aires",
       "title": "At cruising speed, how many minutes would Concorde take to fly from Madrid to Buenos Aires?",
-      "detail": "Take the shortest path over Earth’s surface from Barajas to Ezeiza at Concorde’s average cruising speed. Skip takeoff and landing and forget about fuel.",
+      "detail": "Take the shortest path over Earth's surface from Barajas to Ezeiza at Concorde's average cruising speed. Skip takeoff and landing and forget about fuel.",
       "unit": "minutes",
-      "math": "Using the airports’ coordinates and an Earth radius of 6,371 km gives a great-circle distance of about 10,085 km. At 2,150 km/h (Mach 2.02), 10,085 ÷ 2,150 × 60 ≈ 281 minutes.",
+      "math": "Using the airports' coordinates and an Earth radius of 6,371 km gives a great-circle distance of about 10,085 km. At 2,150 km/h (Mach 2.02), 10,085 ÷ 2,150 × 60 ≈ 281 minutes.",
       "assumptions": "Assume cruising speed from start to finish. Takeoff, climb, and descent would add time, and Concorde would have needed to refuel along the way.",
       "confidence": "Documented figure + model",
       "sources": [
@@ -18,17 +18,17 @@
         },
         {
           "title": "Wikipedia · Adolfo Suárez Madrid–Barajas Airport",
-          "fact": "The airport’s coordinates are 40.47222° N, 3.56083° W."
+          "fact": "The airport's coordinates are 40.47222° N, 3.56083° W."
         },
         {
           "title": "Wikipedia · Ministro Pistarini International Airport",
-          "fact": "Ezeiza Airport’s coordinates are 34.82222° S, 58.53583° W."
+          "fact": "Ezeiza Airport's coordinates are 34.82222° S, 58.53583° W."
         }
       ],
       "reasoning": {
         "heading": "Distance divided by speed",
         "steps": [
-          "Madrid to Buenos Aires takes about 12 hours on a typical plane at roughly 850 km/h. That’s about 10,000 km. Concorde flew at over twice the speed of sound.",
+          "Madrid to Buenos Aires takes about 12 hours on a typical plane at roughly 850 km/h. That's about 10,000 km. Concorde flew at over twice the speed of sound.",
           "10,000 km ÷ 2,000 km/h = 5 hours, about 300 minutes.",
           "At 10,085 km and 2,150 km/h, it takes 281 minutes, under five hours. You could watch two movies in the time it took to make a trip that lasts over twelve hours today."
         ]
@@ -75,7 +75,7 @@
         "heading": "Add up a lifetime of flights",
         "steps": [
           "The Arctic tern flies from pole to pole every year, tens of thousands of kilometers a season for decades.",
-          "70,000 km × 30 years = 2.1 million km. A trip to the Moon and back is about 770,000 km. That’s almost 3 trips.",
+          "70,000 km × 30 years = 2.1 million km. A trip to the Moon and back is about 770,000 km. That's almost 3 trips.",
           "At 70,900 km a year, you get 2.77 round trips. A bird that weighs as much as an apple flies far enough to reach the Moon and back almost three times."
         ]
       },
@@ -108,11 +108,11 @@
     "archivo-2026-10-11-3": {
       "revision": 1,
       "tag": "Internal filter",
-      "title": "How many bathtubs’ worth of blood flow through your liver every day?",
+      "title": "How many bathtubs' worth of blood flow through your liver every day?",
       "detail": "Take an adult at rest for 24 hours. Use 150-liter household tubs filled to the brim, the kind that take forever to fill.",
       "unit": "bathtubs",
       "math": "Blood flows through the liver at about 1,200–1,800 ml/min. At 1.5 L/min and 1,440 minutes per day, 1.5 × 1,440 = 2,160 liters. With 150-liter tubs, 2,160 ÷ 150 = 14.4 bathtubs.",
-      "assumptions": "Use the midpoint for liver blood flow. At 1.2 L/min you’d get 11.5 bathtubs and at 1.8 L/min, 17.3. We assume 150 liters, the low end for a traditional tub, which can hold up to 300.",
+      "assumptions": "Use the midpoint for liver blood flow. At 1.2 L/min you'd get 11.5 bathtubs and at 1.8 L/min, 17.3. We assume 150 liters, the low end for a traditional tub, which can hold up to 300.",
       "confidence": "Documented figure + model",
       "sources": [
         {
@@ -128,7 +128,7 @@
         "heading": "From liters per minute to bathtubs per day",
         "steps": [
           "The heart pumps about 5 liters a minute. A quarter flows through the liver, just over 1 liter a minute.",
-          "1.5 L × 1,440 minutes ≈ 2,000 liters per day. At 150 L per tub, that’s about 13–14 tubs.",
+          "1.5 L × 1,440 minutes ≈ 2,000 liters per day. At 150 L per tub, that's about 13–14 tubs.",
           "Exactly 2,160 liters gives 14.4 tubs. Your liver takes fourteen baths a day and never gets wrinkly."
         ]
       },

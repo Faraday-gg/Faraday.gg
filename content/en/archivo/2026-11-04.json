@@ -5,7 +5,7 @@
     "archivo-2026-11-04-1": {
       "revision": 1,
       "tag": "A signal in a hurry",
-      "title": "How many milliseconds does a GPS satellite’s signal take to reach your phone?",
+      "title": "How many milliseconds does a GPS satellite's signal take to reach your phone?",
       "detail": "Put the satellite right above your head, at its orbital altitude, and let the signal travel at the speed of light. Ignore the atmosphere, the buildings, and that tunnel where your navigation always gets lost.",
       "unit": "ms",
       "math": "GPS satellites orbit at about 20,200 km. Light travels at 299,792,458 m/s. 20,200,000 ÷ 299,792,458 ≈ 0.0674 s, about 67.4 milliseconds.",
@@ -24,9 +24,9 @@
       "reasoning": {
         "heading": "How to estimate it",
         "steps": [
-          "GPS.gov puts the orbit at an altitude of about 20,200 km. With the satellite right overhead, that’s roughly the distance the signal travels.",
+          "GPS.gov puts the orbit at an altitude of about 20,200 km. With the satellite right overhead, that's roughly the distance the signal travels.",
           "In one millisecond, light travels almost 300 km. Dividing 20,200 km by about 300 km per millisecond gives about 67 ms.",
-          "With the satellite lower in the sky, the signal takes a longer, slanted path. Here we count only the signal’s one-way trip."
+          "With the satellite lower in the sky, the signal takes a longer, slanted path. Here we count only the signal's one-way trip."
         ]
       },
       "calc": {
@@ -51,7 +51,7 @@
     "archivo-2026-11-04-2": {
       "revision": 1,
       "tag": "Stamp by stamp",
-      "title": "How many soccer fields would all the Penny Blacks ever printed, the world’s first stamp, cover?",
+      "title": "How many soccer fields would all the Penny Blacks ever printed, the world's first stamp, cover?",
       "detail": "Lay every Penny Black that was printed side by side, with no gaps. Each stamp measures 3/4 × 7/8 of an inch (19.05 × 22.225 mm) and the field is 105 × 68 m. No licking.",
       "unit": "fields",
       "math": "68,808,000 stamps of 19.05 × 22.225 mm were printed, about 0.000423 m² each: 29,132 m² in total. A 105 × 68 m field measures 7,140 m². 29,132 ÷ 7,140 ≈ 4.1 fields.",
@@ -70,20 +70,20 @@
       "reasoning": {
         "heading": "Tiny, but by the million",
         "steps": [
-          "A stamp is the size of a fingernail: about 2 × 2 cm, 4 cm². Tens of millions of that first stamp were printed; let’s say 70 million.",
+          "A stamp is the size of a fingernail: about 2 × 2 cm, 4 cm². Tens of millions of that first stamp were printed; let's say 70 million.",
           "70 million × 4 cm² is 280 million cm², 28,000 m². A soccer field is about 7,000 m²: about 4 fields.",
-          "With the 68,808,000 stamps at 19.05 × 22.225 mm you get 29,132 m²: 4.1 fields of 105 × 68 m carpeted with Queen Victoria’s face."
+          "With the 68,808,000 stamps at 19.05 × 22.225 mm you get 29,132 m²: 4.1 fields of 105 × 68 m carpeted with Queen Victoria's face."
         ]
       },
       "image": {
-        "alt": "An old letter addressed to London with a black Penny Black, showing Queen Victoria’s profile, in the top right corner"
+        "alt": "An old letter addressed to London with a black Penny Black, showing Queen Victoria's profile, in the top right corner"
       }
     },
     "archivo-2026-11-04-3": {
       "revision": 1,
       "tag": "A Buenos Aires avenue",
       "title": "How many taxis would fit in line in one lane of 9 de Julio Avenue in Buenos Aires?",
-      "detail": "A line of black-and-yellow taxis from one end of the avenue to the other, in a single lane. Each taxi is 4.5 m long and leaves 30 cm to the next one. For once, the traffic lights don’t matter.",
+      "detail": "A line of black-and-yellow taxis from one end of the avenue to the other, in a single lane. Each taxi is 4.5 m long and leaves 30 cm to the next one. For once, the traffic lights don't matter.",
       "unit": "taxis",
       "math": "We take 3.4 km of avenue. Each taxi takes up 4.5 + 0.3 = 4.8 m. 3,400 ÷ 4.8 ≈ 708 taxis.",
       "assumptions": "Sources range from 3 to 3.7 km long, depending on where you say the avenue ends: between 625 and 771 taxis. We use 3.4 km, a middle value. The 4.5 m taxi and the 30 cm gap are our assumptions. Intersections also count as lane.",
@@ -91,11 +91,11 @@
       "sources": [
         {
           "title": "Wikipedia · Avenida 9 de Julio",
-          "fact": "It’s 3.4 km long and 110 m wide, with up to seven lanes each way; it’s described as the widest avenue in the world."
+          "fact": "It's 3.4 km long and 110 m wide, with up to seven lanes each way; it's described as the widest avenue in the world."
         },
         {
           "title": "Turismo de Buenos Aires · 9 sights on Av. 9 de Julio",
-          "fact": "The city’s official tourism website gives it 3 kilometers in length and fourteen lanes in some stretches."
+          "fact": "The city's official tourism website gives it 3 kilometers in length and fourteen lanes in some stretches."
         },
         {
           "title": "La Nación · Lost gems: the 33 blocks demolished to build 9 de Julio",
@@ -105,7 +105,7 @@
       "reasoning": {
         "heading": "Length of the avenue divided by length of the taxi",
         "steps": [
-          "The avenue is famous for its width, but lengthwise it crosses just a few kilometers of downtown Buenos Aires; let’s say 3.",
+          "The avenue is famous for its width, but lengthwise it crosses just a few kilometers of downtown Buenos Aires; let's say 3.",
           "A taxi with its gap takes up about 5 m: 3,000 ÷ 5 = 600 taxis.",
           "With 3.4 km and 4.8 m per taxi you get 708. With seven lanes each way, the whole avenue would swallow almost 10,000 taxis."
         ]

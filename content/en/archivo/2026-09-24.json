@@ -26,7 +26,7 @@
         "steps": [
           "A soccer field covers about 7,000 m². A tennis court with room to run takes up as much space as a 700 m² apartment.",
           "7,000 ÷ 700 = 10 courts, give or take.",
-          "At 105 × 68 m and 36.6 × 18.3 m, you get 10.67. That’s just over ten courts by area, though only seven whole courts fit, six lengthwise and one crosswise."
+          "At 105 × 68 m and 36.6 × 18.3 m, you get 10.67. That's just over ten courts by area, though only seven whole courts fit, six lengthwise and one crosswise."
         ]
       },
       "calc": {
@@ -83,8 +83,8 @@
         "heading": "Marathon calories divided by empanada calories",
         "steps": [
           "Running burns roughly one calorie per kilo per kilometer. 70 kg × 42 km gives about 3,000 kcal.",
-          "A large beef empanada has about 400 kcal. That’s 7 to 8 empanadas.",
-          "At 9.3 METs for 4.22 h, you burn 2,746.9 kcal. At 432.9 kcal each, that’s 6.35 empanadas, a generous half dozen."
+          "A large beef empanada has about 400 kcal. That's 7 to 8 empanadas.",
+          "At 9.3 METs for 4.22 h, you burn 2,746.9 kcal. At 432.9 kcal each, that's 6.35 empanadas, a generous half dozen."
         ]
       }
     },
@@ -92,35 +92,35 @@
       "revision": 1,
       "tag": "Patagonian ice cubes",
       "title": "How many 3 cm ice cubes lined up in a row would span the face of Perito Moreno Glacier?",
-      "detail": "Measure a wall of blue ice that crumbles into Lake Argentino with ice cubes from your drink. Line up cubes 3 cm on each side across the glacier’s face.",
+      "detail": "Measure a wall of blue ice that crumbles into Lake Argentino with ice cubes from your drink. Line up cubes 3 cm on each side across the glacier's face.",
       "unit": "ice cubes",
-      "math": "The glacier’s face is about 5 km wide. 5,000 m ÷ 0.03 m = 166,667 ice cubes.",
-      "assumptions": "Assume a straight 5 km face. Published widths range from about 4.4 to 5 km depending on the method. At 4.4 km, you’d get about 147,000 cubes. Those measurements predate the major retreat in 2026, so the width may have changed.",
+      "math": "The glacier's face is about 5 km wide. 5,000 m ÷ 0.03 m = 166,667 ice cubes.",
+      "assumptions": "Assume a straight 5 km face. Published widths range from about 4.4 to 5 km depending on the method. At 4.4 km, you'd get about 147,000 cubes. Those measurements predate the major retreat in 2026, so the width may have changed.",
       "confidence": "Documented figure + model",
       "sources": [
         {
           "title": "IUGS · Perito Moreno Glacier",
-          "fact": "The glacier’s face stretches 5 km and its ice walls reach 60 m high."
+          "fact": "The glacier's face stretches 5 km and its ice walls reach 60 m high."
         },
         {
           "title": "Frontiers in Earth Science · Seasonal Variations in Ice-Front Position at Glaciar Perito Moreno",
-          "fact": "At the glacier’s face, the lake spans 2.3 km in Canal de los Témpanos and 2.1 km in Brazo Rico, a total of 4.4 km."
+          "fact": "At the glacier's face, the lake spans 2.3 km in Canal de los Témpanos and 2.1 km in Brazo Rico, a total of 4.4 km."
         },
         {
           "title": "Meteored · Perito Moreno retreated 910 meters in 100 days",
-          "fact": "The glacier’s face retreated 910 m in about 100 days in 2026, the largest retreat on record."
+          "fact": "The glacier's face retreated 910 m in about 100 days in 2026, the largest retreat on record."
         }
       ],
       "reasoning": {
         "heading": "Kilometers to centimeters",
         "steps": [
-          "This is quite a wall. It stretches for kilometers. Let’s say 5 km.",
-          "5 km is 500,000 cm. At 3 cm per cube, that’s about 167,000 cubes.",
-          "With 5,000 m you get 166,667 cubes. To stack them up the full 60 m face, you’d need 2,000 cubes per column."
+          "This is quite a wall. It stretches for kilometers. Let's say 5 km.",
+          "5 km is 500,000 cm. At 3 cm per cube, that's about 167,000 cubes.",
+          "With 5,000 m you get 166,667 cubes. To stack them up the full 60 m face, you'd need 2,000 cubes per column."
         ]
       },
       "calc": {
-        "intro": "Divide the width of the glacier’s face by the side length of one cube.",
+        "intro": "Divide the width of the glacier's face by the side length of one cube.",
         "rows": [
           {
             "label": "Glacier face",

@@ -13,7 +13,7 @@
       "confidence": "Documented figure + model",
       "sources": [
         {
-          "title": "Polo de Ondegardo · The notable harm of not preserving the Indians’ own laws",
+          "title": "Polo de Ondegardo · The notable harm of not preserving the Indians' own laws",
           "fact": "From Cusco to Quito is five hundred leagues. He was told that the chasquis ran fifty leagues in a day and a night, and took twenty days at most to go and come back. He received letters at a rate of thirty-five leagues."
         },
         {
@@ -47,11 +47,11 @@
     "archivo-2026-09-04-2": {
       "revision": 1,
       "tag": "Square world",
-      "title": "How many times does Earth’s surface fit into a Minecraft world if each block is 1 m wide?",
+      "title": "How many times does Earth's surface fit into a Minecraft world if each block is 1 m wide?",
       "detail": "A Minecraft Java world out to its default border, flat as a pancake and with 1 × 1 m blocks. Earth, with its total surface area, oceans included.",
       "unit": "times",
       "math": "The world border is 59,999,968 blocks on each side: 59,999,968² ≈ 3.6 × 10¹⁵ m². Earth has 510,072,000 km² = 5.10 × 10¹⁴ m². Ratio ≈ 7.06 times.",
-      "assumptions": "A square world with the default Java Edition border and 1 block = 1 m². Heights and caves don’t count.",
+      "assumptions": "A square world with the default Java Edition border and 1 block = 1 m². Heights and caves don't count.",
       "confidence": "Documented figure + model",
       "sources": [
         {
@@ -60,7 +60,7 @@
         },
         {
           "title": "Wikipedia · Earth",
-          "fact": "Earth’s total surface area: 510,072,000 km²."
+          "fact": "Earth's total surface area: 510,072,000 km²."
         }
       ],
       "reasoning": {
@@ -76,10 +76,10 @@
       "revision": 1,
       "tag": "Mountain of mountains",
       "title": "How many stacked Mount Everests would it take to match the height of Olympus Mons on Mars?",
-      "detail": "We stack Everests, summit upon summit, until we match the height of Olympus Mons above Mars’s reference level. Sherpas charge extra.",
+      "detail": "We stack Everests, summit upon summit, until we match the height of Olympus Mons above Mars's reference level. Sherpas charge extra.",
       "unit": "Everests",
-      "math": "Olympus Mons rises 21,287 m above Mars’s reference level (MOLA measurement). Everest is 8,848.86 m tall. 21,287 ÷ 8,848.86 ≈ 2.41 Everests.",
-      "assumptions": "We compare the volcano’s height above the Martian reference level with Everest’s height above sea level. Measured from the plains around it, the rise is close to 26 km: almost 3 Everests.",
+      "math": "Olympus Mons rises 21,287 m above Mars's reference level (MOLA measurement). Everest is 8,848.86 m tall. 21,287 ÷ 8,848.86 ≈ 2.41 Everests.",
+      "assumptions": "We compare the volcano's height above the Martian reference level with Everest's height above sea level. Measured from the plains around it, the rise is close to 26 km: almost 3 Everests.",
       "confidence": "Documented figure",
       "sources": [
         {
@@ -92,7 +92,7 @@
         }
       ],
       "reasoning": {
-        "heading": "Earth’s highest mountain as a ruler",
+        "heading": "Earth's highest mountain as a ruler",
         "steps": [
           "Olympus Mons is the tallest volcano in the solar system. Everest is just shy of 9 km.",
           "If the Martian volcano tops 20 km, a bit more than two Everests fit.",

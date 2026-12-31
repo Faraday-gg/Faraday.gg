@@ -5,11 +5,11 @@
     "jornada-2026-11-22-1": {
       "revision": 2,
       "tag": "A marathon minute hand",
-      "title": "How many marathons does the tip of Big Ben’s minute hand run in a year?",
+      "title": "How many marathons does the tip of Big Ben's minute hand run in a year?",
       "detail": "The tip makes one full turn every hour, every day of the year, with no rests and no water stations.",
       "unit": "marathons",
       "math": "The UK Parliament calculates that the minute hand travels about 190 km a year. A marathon is 42.195 km: 190 ÷ 42.195 ≈ 4.5 marathons.",
-      "assumptions": "We take the 190 km as the distance covered by the tip. That’s 21.7 m per turn, a radius of about 3.45 m, which fits a dial 7 m in diameter. The whole hand is 4.2 m long, but it can’t all be radius: it would stick out past the dial. We count the year with no maintenance stops.",
+      "assumptions": "We take the 190 km as the distance covered by the tip. That's 21.7 m per turn, a radius of about 3.45 m, which fits a dial 7 m in diameter. The whole hand is 4.2 m long, but it can't all be radius: it would stick out past the dial. We count the year with no maintenance stops.",
       "confidence": "Documented figure + calculation",
       "sources": [
         {
@@ -47,11 +47,11 @@
     "jornada-2026-11-22-2": {
       "revision": 2,
       "tag": "Lottery tickets for all",
-      "title": "How many tickets for Spain’s 2026 Christmas lottery are on sale for each person living in the country?",
-      "detail": "In Spain’s Christmas lottery, people buy décimos: tickets for a one-tenth share of a number. Spread every décimo issued over the whole population, babies included. El Gordo, the top prize, will still go to whoever it goes to.",
+      "title": "How many tickets for Spain's 2026 Christmas lottery are on sale for each person living in the country?",
+      "detail": "In Spain's Christmas lottery, people buy décimos: tickets for a one-tenth share of a number. Spread every décimo issued over the whole population, babies included. El Gordo, the top prize, will still go to whoever it goes to.",
       "unit": "tickets per person",
       "math": "205 series of 100,000 numbers are issued: 205 million tickets. Spain has 49,935,642 inhabitants. 205,000,000 ÷ 49,935,642 ≈ 4.1 tickets per person.",
-      "assumptions": "Provisional resident population from INE, Spain’s statistics office, as of October 1, 2026. We count every ticket issued, sold or not, including those bought by visitors and people living abroad.",
+      "assumptions": "Provisional resident population from INE, Spain's statistics office, as of October 1, 2026. We count every ticket issued, sold or not, including those bought by visitors and people living abroad.",
       "confidence": "Documented figure + calculation",
       "sources": [
         {
@@ -60,7 +60,7 @@
         },
         {
           "title": "INE · Continuous Population Statistics, October 1, 2026",
-          "fact": "Spain’s resident population was 49,935,642 people as of October 1, 2026 (provisional figure)."
+          "fact": "Spain's resident population was 49,935,642 people as of October 1, 2026 (provisional figure)."
         }
       ],
       "reasoning": {
@@ -68,7 +68,7 @@
         "steps": [
           "There are 100,000 different numbers and each one is printed in about 200 series: about 200 million tickets.",
           "Spain has about 50 million inhabitants: 200 ÷ 50 = 4 tickets per person.",
-          "With 2026’s 205 series and 49.9 million inhabitants, you get 4.1 tickets a head: more than 80 euros per person if they all sold."
+          "With 2026's 205 series and 49.9 million inhabitants, you get 4.1 tickets a head: more than 80 euros per person if they all sold."
         ]
       },
       "calc": {
@@ -90,7 +90,7 @@
       "revision": 1,
       "tag": "The Pokédex, episode by episode",
       "title": "If catching each Pokémon species took as long as an episode of the show, how many hours would it take you to complete the Pokédex?",
-      "detail": "One species per 22-minute episode, with no repeats and none getting away. Regional forms and Mega Evolutions don’t count.",
+      "detail": "One species per 22-minute episode, with no repeats and none getting away. Regional forms and Mega Evolutions don't count.",
       "unit": "hours",
       "math": "The National Pokédex has 1,025 species. At 22 minutes each: 1,025 × 22 = 22,550 minutes. 22,550 ÷ 60 ≈ 375.8 hours.",
       "assumptions": "We count the 1,025 species numbered in the games already released; the tenth generation, announced for 2027, will add more. An episode lasts 22 minutes.",

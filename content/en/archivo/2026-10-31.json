@@ -6,10 +6,10 @@
       "revision": 1,
       "tag": "A bath in gold",
       "title": "How many bathtubs would all the gold in Fort Knox fill?",
-      "detail": "Melt every bar in the world’s most famous vault and pour it into 150-liter bathtubs, filled to the brim. Density of gold: 19.3 metric tons per cubic meter. Nobody gets in: each tub would weigh almost three metric tons.",
+      "detail": "Melt every bar in the world's most famous vault and pour it into 150-liter bathtubs, filled to the brim. Density of gold: 19.3 metric tons per cubic meter. Nobody gets in: each tub would weigh almost three metric tons.",
       "unit": "bathtubs",
       "math": "As of November 30, 2026, the US Treasury listed about 147.34 million troy ounces at Fort Knox, about 4,583 metric tons. 4,583 t ÷ 19.3 t/m³ ≈ 237.5 m³. 237.5 m³ ÷ 0.15 m³ ≈ 1,583 bathtubs.",
-      "assumptions": "We use the Treasury’s records as of November 30, 2026, and pure gold at 19.3 g/cm³. The 150-liter bathtub is an assumption of the model; the actual bars aren’t 100% pure gold.",
+      "assumptions": "We use the Treasury's records as of November 30, 2026, and pure gold at 19.3 g/cm³. The 150-liter bathtub is an assumption of the model; the actual bars aren't 100% pure gold.",
       "confidence": "Documented figure + calculation",
       "sources": [
         {
@@ -24,9 +24,9 @@
       "reasoning": {
         "heading": "Gold weighs a ton and takes up next to nothing",
         "steps": [
-          "Fort Knox holds thousands of metric tons of gold; let’s say about 5,000. Gold is almost 20 times denser than water, so each cubic meter weighs about 20 metric tons.",
+          "Fort Knox holds thousands of metric tons of gold; let's say about 5,000. Gold is almost 20 times denser than water, so each cubic meter weighs about 20 metric tons.",
           "5,000 divided by 20 is 250 m³. A 150-liter bathtub is 0.15 m³, so you get about 6 or 7 per cubic meter: 250 × 6.7 ≈ 1,700 bathtubs.",
-          "With the Treasury’s 4,583 metric tons and 19.3 t/m³ you get 237.5 m³ and 1,583 bathtubs. The most closely guarded gold on the planet would fit in the bathrooms of a couple of big hotels."
+          "With the Treasury's 4,583 metric tons and 19.3 t/m³ you get 237.5 m³ and 1,583 bathtubs. The most closely guarded gold on the planet would fit in the bathrooms of a couple of big hotels."
         ]
       },
       "calc": {
@@ -60,7 +60,7 @@
       "sources": [
         {
           "title": "Guinness World Records · Fastest bird (diving)",
-          "fact": "In a series of dives in 1999, Ken Franklin’s peregrine falcon Frightful reached 389.46 km/h, according to his instruments."
+          "fact": "In a series of dives in 1999, Ken Franklin's peregrine falcon Frightful reached 389.46 km/h, according to his instruments."
         },
         {
           "title": "Wikipedia · Peregrine falcon",
@@ -102,7 +102,7 @@
       "revision": 1,
       "tag": "A planetary stroll",
       "title": "Walking 30 km a day, how many days would it take you to go around Mercury along its equator?",
-      "detail": "Space suit, comfy boots, and 30 km a day along the equator of the smallest planet in the solar system. Craters don’t add any distance, and the scorching sun doesn’t count.",
+      "detail": "Space suit, comfy boots, and 30 km a day along the equator of the smallest planet in the solar system. Craters don't add any distance, and the scorching sun doesn't count.",
       "unit": "days",
       "math": "NASA gives Mercury an equatorial radius of 2,440.5 km. Circumference: 2 × π × 2,440.5 ≈ 15,334 km. 15,334 ÷ 30 ≈ 511 days.",
       "assumptions": "Mercury is a perfect sphere and you walk straight along the equator, with no detours or rest days.",
@@ -110,15 +110,15 @@
       "sources": [
         {
           "title": "NASA · Mercury Fact Sheet",
-          "fact": "Mercury’s equatorial radius: 2,440.5 km."
+          "fact": "Mercury's equatorial radius: 2,440.5 km."
         }
       ],
       "reasoning": {
-        "heading": "Work out the planet’s waistline",
+        "heading": "Work out the planet's waistline",
         "steps": [
-          "Mercury is quite a bit smaller than Earth, which is about 40,000 km around. If it’s a little under half the size, its waistline should be around 15,000 km.",
+          "Mercury is quite a bit smaller than Earth, which is about 40,000 km around. If it's a little under half the size, its waistline should be around 15,000 km.",
           "15,000 km at 30 km a day is 500 days: almost a year and a half of walking.",
-          "With NASA’s radius of 2,440.5 km, the way around is 15,334 km and you get 511 days. That’s almost six Mercury years, which last just 88 Earth days."
+          "With NASA's radius of 2,440.5 km, the way around is 15,334 km and you get 511 days. That's almost six Mercury years, which last just 88 Earth days."
         ]
       }
     }

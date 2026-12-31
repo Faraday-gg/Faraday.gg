@@ -29,12 +29,12 @@
         "heading": "From a fraction of a day to a lifetime",
         "steps": [
           "A cat sleeps more than half the day. A little over half of a 13-year life puts us around 7 years.",
-          "14 hours is 14/24 of the day, almost 60%. Take 60% of 13 years and you get about 7.8 years. That’s our ballpark.",
-          "At exactly 14 hours, it’s 7.58 years, over half a lifetime. At 13 hours a day it would be an even 7 years. A senior cat sleeping 18 hours would rack up quite a bit more."
+          "14 hours is 14/24 of the day, almost 60%. Take 60% of 13 years and you get about 7.8 years. That's our ballpark.",
+          "At exactly 14 hours, it's 7.58 years, over half a lifetime. At 13 hours a day it would be an even 7 years. A senior cat sleeping 18 hours would rack up quite a bit more."
         ]
       },
       "calc": {
-        "intro": "Find the fraction of the day spent asleep and apply it to the cat’s life.",
+        "intro": "Find the fraction of the day spent asleep and apply it to the cat's life.",
         "rows": [
           {
             "label": "Hours asleep per day",
@@ -56,7 +56,7 @@
       "revision": 1,
       "tag": "Dinner on the Acropolis",
       "title": "How many family-size pizzas would cover the floor of the Parthenon?",
-      "detail": "Lay round 40 cm pizzas across the temple’s 69.5 × 30.9 m footprint. Just compare areas, as if you could trim the edges to leave no gaps (and eat the scraps).",
+      "detail": "Lay round 40 cm pizzas across the temple's 69.5 × 30.9 m footprint. Just compare areas, as if you could trim the edges to leave no gaps (and eat the scraps).",
       "unit": "pizzas",
       "math": "The Parthenon measures 69.5 × 30.9 m, or 2,147.55 m². A 40 cm pizza covers π × 0.2² = 0.1257 m². 2,147.55 ÷ 0.1257 = 17,090 pizzas.",
       "assumptions": "Use the entire area. Whole round pizzas would leave gaps, so 10% fewer would fit. The columns get in the way, too.",
@@ -71,8 +71,8 @@
         "heading": "Temple area divided by pizza area",
         "steps": [
           "The Parthenon is about half a small soccer field, roughly 70 × 30 m, or over 2,000 m².",
-          "A family-size pizza covers just over a tenth of a square meter. About 8 fit per m², so that’s around 16,000.",
-          "With 2,147.55 m² and 0.1257 m² per pizza, you get 17,090. That’s dinner for a small town."
+          "A family-size pizza covers just over a tenth of a square meter. About 8 fit per m², so that's around 16,000.",
+          "With 2,147.55 m² and 0.1257 m² per pizza, you get 17,090. That's dinner for a small town."
         ]
       },
       "image": {
@@ -85,7 +85,7 @@
       "title": "How many centimeters can giant bamboo grow while you watch a two-hour movie?",
       "detail": "Pick one of the fastest-growing species and use the Guinness record pace for exactly two hours. No need to share your popcorn.",
       "unit": "cm",
-      "math": "Guinness reports that some bamboo species grow up to 91 cm a day. 91 ÷ 24 = 3.79 cm per hour. In two hours, that’s 7.58 cm.",
+      "math": "Guinness reports that some bamboo species grow up to 91 cm a day. 91 ÷ 24 = 3.79 cm per hour. In two hours, that's 7.58 cm.",
       "assumptions": "Assume the Guinness rate holds all day. Normal growth is slower and varies with time and temperature. In the fifties, a researcher in Kyoto measured 121 cm in a day. That would give about 10 cm.",
       "confidence": "Documented figure + model",
       "sources": [
@@ -103,11 +103,11 @@
         "steps": [
           "Bamboo is the fastest-growing plant. Guinness puts the fastest species at nearly a meter a day.",
           "A meter in 24 hours is 4 cm an hour, or about 8 cm per movie.",
-          "At 91 cm a day, it grows 7.58 cm, about a finger’s length by the time the credits roll."
+          "At 91 cm a day, it grows 7.58 cm, about a finger's length by the time the credits roll."
         ]
       },
       "calc": {
-        "intro": "Scale one day’s growth to two hours.",
+        "intro": "Scale one day's growth to two hours.",
         "rows": [
           {
             "label": "Growth in one day",

@@ -5,8 +5,8 @@
     "archivo-2026-10-22-1": {
       "revision": 1,
       "tag": "Caribbean coast",
-      "title": "Walking 25 km a day, how many days would it take to cover Cuba’s entire coastline?",
-      "detail": "Set off from Havana in a hat and flip-flops. Follow the coast around Cuba until you’re back where you started. Walk 25 km a day along the official coastline. Save the cays and the Isle of Youth for another vacation.",
+      "title": "Walking 25 km a day, how many days would it take to cover Cuba's entire coastline?",
+      "detail": "Set off from Havana in a hat and flip-flops. Follow the coast around Cuba until you're back where you started. Walk 25 km a day along the official coastline. Save the cays and the Isle of Youth for another vacation.",
       "unit": "days",
       "math": "The island of Cuba has 5,746 km of coastline. 5,746 ÷ 25 ≈ 230 days.",
       "assumptions": "Count only the main island, excluding the cays and the Isle of Youth. Coastline length depends on the scale used. Walking every twist and turn would take you farther.",
@@ -21,7 +21,7 @@
         "heading": "Coastline divided by daily distance",
         "steps": [
           "Cuba is long and narrow, over 1,000 km from end to end. Going around it means at least two long sides, about 2,500 km, plus all the curves.",
-          "With the coastal curves, try 5,000 km. At 25 km a day, that’s about 200 days, over half a year.",
+          "With the coastal curves, try 5,000 km. At 25 km a day, that's about 200 days, over half a year.",
           "The official 5,746 km gives about 230 days. Following each cove and bay on foot would make the walk even longer."
         ]
       }
@@ -44,8 +44,8 @@
       "reasoning": {
         "heading": "How to estimate it",
         "steps": [
-          "The IAU defines one astronomical unit as exactly 149,597,870,700 m. It’s a useful scale for the distance from Earth to the Sun, which changes as Earth orbits.",
-          "At 120 km/h, you cover 2,880 km a day. Keep that up for a year and you’ll travel just over a million kilometers.",
+          "The IAU defines one astronomical unit as exactly 149,597,870,700 m. It's a useful scale for the distance from Earth to the Sun, which changes as Earth orbits.",
+          "At 120 km/h, you cover 2,880 km a day. Keep that up for a year and you'll travel just over a million kilometers.",
           "Divide 150 million kilometers by just over a million per year and you get about 142 years. Drive eight hours a day and the trip takes three times as long."
         ]
       },
@@ -75,15 +75,15 @@
     "archivo-2026-10-22-3": {
       "revision": 2,
       "tag": "The green bin",
-      "title": "How many 400 g wine bottles would weigh as much as the glass one person drops in Spain’s recycling bins in a year?",
-      "detail": "Compare the weight of all glass containers placed in Spain’s green bins in 2025 per person with empty 400 g wine bottles.",
+      "title": "How many 400 g wine bottles would weigh as much as the glass one person drops in Spain's recycling bins in a year?",
+      "detail": "Compare the weight of all glass containers placed in Spain's green bins in 2025 per person with empty 400 g wine bottles.",
       "unit": "bottles",
       "math": "Ecovidrio estimates that people dropped off 20 kg of glass per person in 2025. 20 ÷ 0.4 = 50 equivalent bottles.",
       "assumptions": "Assume empty 400 g bottles. The 2025 figure includes all glass packaging, from small bottles to jars.",
       "confidence": "Documented figure + model",
       "sources": [
         {
-          "title": "Alimarket · Ecovidrio beats Brussels’ 2025 recycling target by over two percentage points",
+          "title": "Alimarket · Ecovidrio beats Brussels' 2025 recycling target by over two percentage points",
           "fact": "In 2025, each person dropped off 20 kg of glass, equivalent to 68 containers per person."
         }
       ],

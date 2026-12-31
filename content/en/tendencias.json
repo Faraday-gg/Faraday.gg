@@ -12,8 +12,8 @@
   },
   "per-bx-trf-pwkr-dt-gd-zs": {
     "es": "¿Cuánto pesaba el dinero enviado desde el extranjero en Perú?",
-    "title": "How big a part of Peru’s economy was money sent from abroad?",
-    "detail": "Measures personal remittances received, including personal transfers and workers’ pay.",
+    "title": "How big a part of Peru's economy was money sent from abroad?",
+    "detail": "Measures personal remittances received, including personal transfers and workers' pay.",
     "unit": "% of GDP",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -111,7 +111,7 @@
   },
   "cri-ag-lnd-frst-zs": {
     "es": "¿Qué parte de la superficie terrestre de Costa Rica era bosque?",
-    "title": "How much of Costa Rica’s land area was forest?",
+    "title": "How much of Costa Rica's land area was forest?",
     "detail": "Counts forest area as defined by the FAO. Excludes trees grown for farming and city parks.",
     "unit": "% of land area",
     "source": {
@@ -122,8 +122,8 @@
   },
   "fra-sp-dyn-tfrt-in": {
     "es": "¿Cuántos hijos por mujer indica la tasa de fecundidad de Francia?",
-    "title": "How many children per woman does France’s fertility rate show?",
-    "detail": "The number sums up each year’s rates by age. It’s a hypothetical measure, not a count for one generation.",
+    "title": "How many children per woman does France's fertility rate show?",
+    "detail": "The number sums up each year's rates by age. It's a hypothetical measure, not a count for one generation.",
     "unit": "children per woman",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -155,7 +155,7 @@
   },
   "bra-ag-lnd-frst-zs": {
     "es": "¿Qué parte de la superficie terrestre de Brasil era bosque?",
-    "title": "How much of Brazil’s land area was forest?",
+    "title": "How much of Brazil's land area was forest?",
     "detail": "Counts forest area as defined by the FAO. Excludes trees grown for farming and city parks.",
     "unit": "% of land area",
     "source": {
@@ -178,7 +178,7 @@
   "usa-sl-uem-totl-zs": {
     "es": "¿Qué parte de la fuerza laboral buscaba empleo en Estados Unidos?",
     "title": "What share of the labor force was looking for work in the United States?",
-    "detail": "Out of everyone who has a job or wants one, counts those who aren’t working but are available and looking.",
+    "detail": "Out of everyone who has a job or wants one, counts those who aren't working but are available and looking.",
     "unit": "% of the labor force",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -200,7 +200,7 @@
   "per-sh-dyn-mort": {
     "es": "¿Cómo cambió la mortalidad antes de cumplir cinco años en Perú?",
     "title": "How did mortality before age five change in Peru?",
-    "detail": "This is the estimated probability per thousand births, based on each year’s mortality.",
+    "detail": "This is the estimated probability per thousand births, based on each year's mortality.",
     "unit": "per 1,000 live births",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -211,7 +211,7 @@
   "wld-sp-dyn-le00-in": {
     "es": "¿Cómo cambió la esperanza de vida al nacer en el mundo?",
     "title": "How did life expectancy at birth change in the world?",
-    "detail": "A newborn would live this many years if that year’s mortality rates stayed the same.",
+    "detail": "A newborn would live this many years if that year's mortality rates stayed the same.",
     "unit": "years",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -232,7 +232,7 @@
   },
   "arg-sh-xpd-oopc-ch-zs": {
     "es": "¿Cuánto del gasto sanitario salía directamente del bolsillo en Argentina?",
-    "title": "How much health spending came straight out of people’s pockets in Argentina?",
+    "title": "How much health spending came straight out of people's pockets in Argentina?",
     "detail": "Includes direct payments by households. Insurance premiums and contributions are counted separately.",
     "unit": "% of current health spending",
     "source": {
@@ -243,8 +243,8 @@
   },
   "mex-bx-trf-pwkr-dt-gd-zs": {
     "es": "¿Cuánto pesaba el dinero enviado desde el extranjero en México?",
-    "title": "How big a part of Mexico’s economy was money sent from abroad?",
-    "detail": "Measures personal remittances received, including personal transfers and workers’ pay.",
+    "title": "How big a part of Mexico's economy was money sent from abroad?",
+    "detail": "Measures personal remittances received, including personal transfers and workers' pay.",
     "unit": "% of GDP",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -255,7 +255,7 @@
   "esp-sp-dyn-le00-in": {
     "es": "¿Cómo cambió la esperanza de vida al nacer en España?",
     "title": "How did life expectancy at birth change in Spain?",
-    "detail": "A newborn would live this many years if that year’s mortality rates stayed the same.",
+    "detail": "A newborn would live this many years if that year's mortality rates stayed the same.",
     "unit": "years",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -320,7 +320,7 @@
   },
   "ind-sh-xpd-oopc-ch-zs": {
     "es": "¿Cuánto del gasto sanitario salía directamente del bolsillo en India?",
-    "title": "How much health spending came straight out of people’s pockets in India?",
+    "title": "How much health spending came straight out of people's pockets in India?",
     "detail": "Includes direct payments by households. Insurance premiums and contributions are counted separately.",
     "unit": "% of current health spending",
     "source": {
@@ -364,7 +364,7 @@
   },
   "esp-nv-ind-manf-zs": {
     "es": "¿Qué peso tenía la industria manufacturera en España?",
-    "title": "How big a part of Spain’s economy was manufacturing?",
+    "title": "How big a part of Spain's economy was manufacturing?",
     "detail": "Measures the value added by turning materials into products, after subtracting production inputs.",
     "unit": "% of GDP",
     "source": {
@@ -375,7 +375,7 @@
   },
   "kor-sh-xpd-oopc-ch-zs": {
     "es": "¿Cuánto del gasto sanitario salía directamente del bolsillo en Corea del Sur?",
-    "title": "How much health spending came straight out of people’s pockets in South Korea?",
+    "title": "How much health spending came straight out of people's pockets in South Korea?",
     "detail": "Includes direct payments by households. Insurance premiums and contributions are counted separately.",
     "unit": "% of current health spending",
     "source": {
@@ -387,7 +387,7 @@
   "col-sp-dyn-cbrt-in": {
     "es": "¿Cuántos bebés nacían al año por cada 1.000 habitantes en Colombia?",
     "title": "How many babies were born each year per 1,000 people in Colombia?",
-    "detail": "The rate divides the year’s births by the estimated population at the middle of that year.",
+    "detail": "The rate divides the year's births by the estimated population at the middle of that year.",
     "unit": "births per 1,000 people",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -453,7 +453,7 @@
   "bra-eg-use-elec-kh-pc": {
     "es": "¿Cuánta electricidad se consumía por persona en Brasil?",
     "title": "How much electricity was used per person in Brazil?",
-    "detail": "Divides the whole country’s electricity use by its population. It also counts what stores and industry use.",
+    "detail": "Divides the whole country's electricity use by its population. It also counts what stores and industry use.",
     "unit": "kWh per person",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -486,7 +486,7 @@
   "esp-eg-use-elec-kh-pc": {
     "es": "¿Cuánta electricidad se consumía por persona en España?",
     "title": "How much electricity was used per person in Spain?",
-    "detail": "Divides the whole country’s electricity use by its population. It also counts what stores and industry use.",
+    "detail": "Divides the whole country's electricity use by its population. It also counts what stores and industry use.",
     "unit": "kWh per person",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -507,7 +507,7 @@
   },
   "wld-ag-lnd-frst-zs": {
     "es": "¿Qué parte de la superficie terrestre del mundo era bosque?",
-    "title": "How much of the world’s land area was forest?",
+    "title": "How much of the world's land area was forest?",
     "detail": "Counts forest area as defined by the FAO. Excludes trees grown for farming and city parks.",
     "unit": "% of land area",
     "source": {
@@ -551,8 +551,8 @@
   },
   "wld-ny-gdp-mktp-cd": {
     "es": "¿Cómo cambió el tamaño de la economía del mundo?",
-    "title": "How did the size of the world’s economy change?",
-    "detail": "GDP is in each year’s dollars. The series also reflects the effect of prices and exchange rates.",
+    "title": "How did the size of the world's economy change?",
+    "detail": "GDP is in each year's dollars. The series also reflects the effect of prices and exchange rates.",
     "unit": "billion current US dollars",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -562,7 +562,7 @@
   },
   "esp-sp-urb-totl-in-zs": {
     "es": "¿Qué parte de la población de España vivía en ciudades?",
-    "title": "What share of Spain’s population lived in cities?",
+    "title": "What share of Spain's population lived in cities?",
     "detail": "Each country defines what it considers an urban area.",
     "unit": "% of the population",
     "source": {
@@ -617,7 +617,7 @@
   },
   "mex-nv-ind-manf-zs": {
     "es": "¿Qué peso tenía la industria manufacturera en México?",
-    "title": "How big a part of Mexico’s economy was manufacturing?",
+    "title": "How big a part of Mexico's economy was manufacturing?",
     "detail": "Measures the value added by turning materials into products, after subtracting production inputs.",
     "unit": "% of GDP",
     "source": {
@@ -629,7 +629,7 @@
   "ind-sh-dyn-mort": {
     "es": "¿Cómo cambió la mortalidad antes de cumplir cinco años en India?",
     "title": "How did mortality before age five change in India?",
-    "detail": "This is the estimated probability per thousand births, based on each year’s mortality.",
+    "detail": "This is the estimated probability per thousand births, based on each year's mortality.",
     "unit": "per 1,000 live births",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -650,8 +650,8 @@
   },
   "chn-ny-gdp-mktp-cd": {
     "es": "¿Cómo cambió el tamaño de la economía de China?",
-    "title": "How did the size of China’s economy change?",
-    "detail": "GDP is in each year’s dollars. The series also reflects the effect of prices and exchange rates.",
+    "title": "How did the size of China's economy change?",
+    "detail": "GDP is in each year's dollars. The series also reflects the effect of prices and exchange rates.",
     "unit": "billion current US dollars",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -673,7 +673,7 @@
   "bra-sp-dyn-le00-in": {
     "es": "¿Cómo cambió la esperanza de vida al nacer en Brasil?",
     "title": "How did life expectancy at birth change in Brazil?",
-    "detail": "A newborn would live this many years if that year’s mortality rates stayed the same.",
+    "detail": "A newborn would live this many years if that year's mortality rates stayed the same.",
     "unit": "years",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -683,7 +683,7 @@
   },
   "per-sp-urb-totl-in-zs": {
     "es": "¿Qué parte de la población de Perú vivía en ciudades?",
-    "title": "What share of Peru’s population lived in cities?",
+    "title": "What share of Peru's population lived in cities?",
     "detail": "Each country defines what it considers an urban area.",
     "unit": "% of the population",
     "source": {
@@ -695,7 +695,7 @@
   "jpn-sp-pop-65up-to-zs": {
     "es": "¿Qué porcentaje de la gente tenía 65 años o más en Japón?",
     "title": "What percentage of people were 65 or older in Japan?",
-    "detail": "The series shows the group’s share of the total population, including those who are still working.",
+    "detail": "The series shows the group's share of the total population, including those who are still working.",
     "unit": "% of the population",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -705,8 +705,8 @@
   },
   "chl-ny-gdp-mktp-cd": {
     "es": "¿Cómo cambió el tamaño de la economía de Chile?",
-    "title": "How did the size of Chile’s economy change?",
-    "detail": "GDP is in each year’s dollars. The series also reflects the effect of prices and exchange rates.",
+    "title": "How did the size of Chile's economy change?",
+    "detail": "GDP is in each year's dollars. The series also reflects the effect of prices and exchange rates.",
     "unit": "billion current US dollars",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -727,7 +727,7 @@
   },
   "chn-sp-urb-totl-in-zs": {
     "es": "¿Qué parte de la población de China vivía en ciudades?",
-    "title": "What share of China’s population lived in cities?",
+    "title": "What share of China's population lived in cities?",
     "detail": "Each country defines what it considers an urban area.",
     "unit": "% of the population",
     "source": {
@@ -749,7 +749,7 @@
   },
   "sgp-ne-exp-gnfs-zs": {
     "es": "¿Cuánto pesaban las exportaciones en la economía de Singapur?",
-    "title": "How big were exports compared with Singapore’s economy?",
+    "title": "How big were exports compared with Singapore's economy?",
     "detail": "Includes goods and services sold abroad. They can exceed GDP in very open economies.",
     "unit": "% of GDP",
     "source": {
@@ -760,8 +760,8 @@
   },
   "gtm-bx-trf-pwkr-dt-gd-zs": {
     "es": "¿Cuánto pesaba el dinero enviado desde el extranjero en Guatemala?",
-    "title": "How big a part of Guatemala’s economy was money sent from abroad?",
-    "detail": "Measures personal remittances received, including personal transfers and workers’ pay.",
+    "title": "How big a part of Guatemala's economy was money sent from abroad?",
+    "detail": "Measures personal remittances received, including personal transfers and workers' pay.",
     "unit": "% of GDP",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -804,7 +804,7 @@
   },
   "mex-ne-exp-gnfs-zs": {
     "es": "¿Cuánto pesaban las exportaciones en la economía de México?",
-    "title": "How big were exports compared with Mexico’s economy?",
+    "title": "How big were exports compared with Mexico's economy?",
     "detail": "Includes goods and services sold abroad. They can exceed GDP in very open economies.",
     "unit": "% of GDP",
     "source": {
@@ -826,8 +826,8 @@
   },
   "chl-sp-dyn-tfrt-in": {
     "es": "¿Cuántos hijos por mujer indica la tasa de fecundidad de Chile?",
-    "title": "How many children per woman does Chile’s fertility rate show?",
-    "detail": "The number sums up each year’s rates by age. It’s a hypothetical measure, not a count for one generation.",
+    "title": "How many children per woman does Chile's fertility rate show?",
+    "detail": "The number sums up each year's rates by age. It's a hypothetical measure, not a count for one generation.",
     "unit": "children per woman",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -859,8 +859,8 @@
   },
   "kor-sp-dyn-tfrt-in": {
     "es": "¿Cuántos hijos por mujer indica la tasa de fecundidad de Corea del Sur?",
-    "title": "How many children per woman does South Korea’s fertility rate show?",
-    "detail": "The number sums up each year’s rates by age. It’s a hypothetical measure, not a count for one generation.",
+    "title": "How many children per woman does South Korea's fertility rate show?",
+    "detail": "The number sums up each year's rates by age. It's a hypothetical measure, not a count for one generation.",
     "unit": "children per woman",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -871,7 +871,7 @@
   "usa-sp-dyn-cbrt-in": {
     "es": "¿Cuántos bebés nacían al año por cada 1.000 habitantes en Estados Unidos?",
     "title": "How many babies were born each year per 1,000 people in the United States?",
-    "detail": "The rate divides the year’s births by the estimated population at the middle of that year.",
+    "detail": "The rate divides the year's births by the estimated population at the middle of that year.",
     "unit": "births per 1,000 people",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -893,7 +893,7 @@
   "nor-eg-use-elec-kh-pc": {
     "es": "¿Cuánta electricidad se consumía por persona en Noruega?",
     "title": "How much electricity was used per person in Norway?",
-    "detail": "Divides the whole country’s electricity use by its population. It also counts what stores and industry use.",
+    "detail": "Divides the whole country's electricity use by its population. It also counts what stores and industry use.",
     "unit": "kWh per person",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -959,7 +959,7 @@
   "ita-sp-pop-65up-to-zs": {
     "es": "¿Qué porcentaje de la gente tenía 65 años o más en Italia?",
     "title": "What percentage of people were 65 or older in Italy?",
-    "detail": "The series shows the group’s share of the total population, including those who are still working.",
+    "detail": "The series shows the group's share of the total population, including those who are still working.",
     "unit": "% of the population",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -992,7 +992,7 @@
   "ken-sh-dyn-mort": {
     "es": "¿Cómo cambió la mortalidad antes de cumplir cinco años en Kenia?",
     "title": "How did mortality before age five change in Kenya?",
-    "detail": "This is the estimated probability per thousand births, based on each year’s mortality.",
+    "detail": "This is the estimated probability per thousand births, based on each year's mortality.",
     "unit": "per 1,000 live births",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -1035,7 +1035,7 @@
   },
   "esp-ne-exp-gnfs-zs": {
     "es": "¿Cuánto pesaban las exportaciones en la economía de España?",
-    "title": "How big were exports compared with Spain’s economy?",
+    "title": "How big were exports compared with Spain's economy?",
     "detail": "Includes goods and services sold abroad. They can exceed GDP in very open economies.",
     "unit": "% of GDP",
     "source": {
@@ -1058,7 +1058,7 @@
   "arg-sp-pop-65up-to-zs": {
     "es": "¿Qué porcentaje de la gente tenía 65 años o más en Argentina?",
     "title": "What percentage of people were 65 or older in Argentina?",
-    "detail": "The series shows the group’s share of the total population, including those who are still working.",
+    "detail": "The series shows the group's share of the total population, including those who are still working.",
     "unit": "% of the population",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -1080,7 +1080,7 @@
   "esp-sl-uem-totl-zs": {
     "es": "¿Qué parte de la fuerza laboral buscaba empleo en España?",
     "title": "What share of the labor force was looking for work in Spain?",
-    "detail": "Out of everyone who has a job or wants one, counts those who aren’t working but are available and looking.",
+    "detail": "Out of everyone who has a job or wants one, counts those who aren't working but are available and looking.",
     "unit": "% of the labor force",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -1091,7 +1091,7 @@
   "col-sl-uem-totl-zs": {
     "es": "¿Qué parte de la fuerza laboral buscaba empleo en Colombia?",
     "title": "What share of the labor force was looking for work in Colombia?",
-    "detail": "Out of everyone who has a job or wants one, counts those who aren’t working but are available and looking.",
+    "detail": "Out of everyone who has a job or wants one, counts those who aren't working but are available and looking.",
     "unit": "% of the labor force",
     "source": {
       "title": "World Bank · World Development Indicators",
@@ -1101,7 +1101,7 @@
   },
   "deu-nv-ind-manf-zs": {
     "es": "¿Qué peso tenía la industria manufacturera en Alemania?",
-    "title": "How big a part of Germany’s economy was manufacturing?",
+    "title": "How big a part of Germany's economy was manufacturing?",
     "detail": "Measures the value added by turning materials into products, after subtracting production inputs.",
     "unit": "% of GDP",
     "source": {
@@ -1113,7 +1113,7 @@
   "esp-sp-dyn-cbrt-in": {
     "es": "¿Cuántos bebés nacían al año por cada 1.000 habitantes en España?",
     "title": "How many babies were born each year per 1,000 people in Spain?",
-    "detail": "The rate divides the year’s births by the estimated population at the middle of that year.",
+    "detail": "The rate divides the year's births by the estimated population at the middle of that year.",
     "unit": "births per 1,000 people",
     "source": {
       "title": "World Bank · World Development Indicators",

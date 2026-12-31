@@ -6,15 +6,15 @@
       "revision": 1,
       "tag": "The bargain of 1626",
       "title": "How many dollars would the 60 guilders paid for Manhattan be today at 7% annual compound interest?",
-      "detail": "On November 7, 1626, the Dutch government received Pieter Schaghen’s letter reporting the purchase of Manhattan for 60 guilders. Assume they were worth 1,000 dollars, to keep it round, and were invested at 7% a year from 1626 to 2026, with no crashes, wars, or fees.",
+      "detail": "On November 7, 1626, the Dutch government received Pieter Schaghen's letter reporting the purchase of Manhattan for 60 guilders. Assume they were worth 1,000 dollars, to keep it round, and were invested at 7% a year from 1626 to 2026, with no crashes, wars, or fees.",
       "unit": "dollars",
       "math": "We take 1,000 dollars as a round value for the 60 guilders of 1626. At 7% compounded for 400 years: 1,000 × 1.07⁴⁰⁰ ≈ 567 trillion dollars (5.67 × 10¹⁴).",
-      "assumptions": "The 1,000 dollars is a round assumption: converting 1626 guilders into today’s money is very approximate. We mix two things on purpose: the modern value of the payment and a 7% return for four centuries, something no real investment has ever sustained.",
+      "assumptions": "The 1,000 dollars is a round assumption: converting 1626 guilders into today's money is very approximate. We mix two things on purpose: the modern value of the payment and a 7% return for four centuries, something no real investment has ever sustained.",
       "confidence": "Historical figure + extreme model",
       "sources": [
         {
           "title": "Avalon Project (Yale) · Notification of the Purchase of Manhattan by the Dutch",
-          "fact": "Schaghen’s letter, dated November 5, 1626, and received on the 7th, says the island was bought for the value of 60 guilders."
+          "fact": "Schaghen's letter, dated November 5, 1626, and received on the 7th, says the island was bought for the value of 60 guilders."
         },
         {
           "title": "National Geographic · Was Manhattan really sold to the Dutch for just $24?",
@@ -26,7 +26,7 @@
         "steps": [
           "At 7% a year, money doubles roughly every 10 years. In 400 years there are about 40 doublings.",
           "2⁴⁰ is a little over a trillion (10¹²). 1,000 dollars × a trillion would give about 1,000 trillion: a sixteen-digit number.",
-          "The exact math, 1,000 × 1.07⁴⁰⁰, gives about 567 trillion dollars, because at 7% money doubles every 10.2 years, not every 10. A fifteen-digit number out of 60 guilders’ worth of goods: that’s why nobody earns 7% for four centuries."
+          "The exact math, 1,000 × 1.07⁴⁰⁰, gives about 567 trillion dollars, because at 7% money doubles every 10.2 years, not every 10. A fifteen-digit number out of 60 guilders' worth of goods: that's why nobody earns 7% for four centuries."
         ]
       },
       "calc": {
@@ -55,14 +55,14 @@
       "confidence": "Documented figure + calculation",
       "sources": [
         {
-          "title": "FC Barcelona · Leo Messi, the record man in FC Barcelona’s history",
-          "fact": "Messi scored 672 goals in official competitions, more than Pelé’s 643 for Santos, and 709 in total."
+          "title": "FC Barcelona · Leo Messi, the record man in FC Barcelona's history",
+          "fact": "Messi scored 672 goals in official competitions, more than Pelé's 643 for Santos, and 709 in total."
         }
       ],
       "reasoning": {
         "heading": "How to estimate it",
         "steps": [
-          "FC Barcelona records 672 official goals for Messi. Goals in friendlies don’t count toward that figure.",
+          "FC Barcelona records 672 official goals for Messi. Goals in friendlies don't count toward that figure.",
           "One minute per goal adds up to 672 minutes. Seven matches in a row would take 630.",
           "That would leave 42 minutes of applause after the seventh match: 42 ÷ 90 is a little under half a match."
         ]
@@ -88,12 +88,12 @@
     },
     "archivo-2026-11-07-3": {
       "revision": 1,
-      "tag": "A stamp collector’s masterpiece",
+      "tag": "A stamp collector's masterpiece",
       "title": "How many postage stamps would it take to cover Las Meninas?",
-      "detail": "A terrible idea no conservator at Madrid’s Prado Museum would approve: covering Velázquez’s entire canvas with 2.5 × 3 cm stamps, in a grid with no gaps. The infanta wouldn’t be able to come out and say hello.",
+      "detail": "A terrible idea no conservator at Madrid's Prado Museum would approve: covering Velázquez's entire canvas with 2.5 × 3 cm stamps, in a grid with no gaps. The infanta wouldn't be able to come out and say hello.",
       "unit": "stamps",
       "math": "Las Meninas measures 320.5 × 281.5 cm: 90,220.75 cm². Each stamp takes up 2.5 × 3 = 7.5 cm². 90,220.75 ÷ 7.5 ≈ 12,029 stamps.",
-      "assumptions": "Measurements of the canvas without its frame, and stamps with no overlapping perforations. We compare areas; at the edges you’d have to trim a few stamps.",
+      "assumptions": "Measurements of the canvas without its frame, and stamps with no overlapping perforations. We compare areas; at the edges you'd have to trim a few stamps.",
       "confidence": "Documented figure + calculation",
       "sources": [
         {
@@ -106,7 +106,7 @@
         "steps": [
           "Las Meninas is huge: a little over 3 m tall and almost 3 m wide, about 9 m².",
           "9 m² is 90,000 cm². A stamp of about 7.5 cm² fits 12,000 times.",
-          "With the exact measurements, 320.5 × 281.5 cm, you get 12,029 stamps. Velázquez painted himself into the picture; here he’d end up buried under an entire stamp collection."
+          "With the exact measurements, 320.5 × 281.5 cm, you get 12,029 stamps. Velázquez painted himself into the picture; here he'd end up buried under an entire stamp collection."
         ]
       },
       "image": {

@@ -14,7 +14,7 @@
       "sources": [
         {
           "title": "International Mozarteum Foundation, Salzburg · Mozart 225",
-          "fact": "The edition has 200 CDs with all of Mozart’s works and 240 hours of music, including 30 CDs of alternative performances."
+          "fact": "The edition has 200 CDs with all of Mozart's works and 240 hours of music, including 30 CDs of alternative performances."
         },
         {
           "title": "Wikipedia · Wolfgang Amadeus Mozart",
@@ -24,7 +24,7 @@
       "reasoning": {
         "heading": "Hours of music divided by years of life",
         "steps": [
-          "Mozart’s complete works fill about 200 CDs of a little over an hour: about 200 hours.",
+          "Mozart's complete works fill about 200 CDs of a little over an hour: about 200 hours.",
           "200 hours is 12,000 minutes; over 35 years, about 340 minutes per year.",
           "With 240 hours on 200 CDs, minus 30 duplicate CDs, 12,240 minutes are left: 350 minutes per year, almost six hours of music per birthday."
         ]
@@ -56,7 +56,7 @@
       "revision": 1,
       "tag": "Raining ketchup",
       "title": "How many bottles of Heinz ketchup are sold worldwide every second?",
-      "detail": "Spread a year’s sales evenly over all its seconds, day and night. Burgers sold separately.",
+      "detail": "Spread a year's sales evenly over all its seconds, day and night. Burgers sold separately.",
       "unit": "bottles per second",
       "math": "Heinz sells about 650 million bottles of ketchup a year. A year has 31,536,000 seconds. 650,000,000 ÷ 31,536,000 ≈ 20.6 bottles per second.",
       "assumptions": "This is the approximate figure the company itself gave in 2019. A 365-day year and sales spread evenly.",
@@ -70,13 +70,13 @@
       "reasoning": {
         "heading": "From the year to the second",
         "steps": [
-          "A brand found across half the world sells hundreds of millions of bottles a year; let’s say 600 million.",
+          "A brand found across half the world sells hundreds of millions of bottles a year; let's say 600 million.",
           "A year has about 30 million seconds: 600 ÷ 30 = 20 bottles per second.",
-          "With 650 million and 31,536,000 seconds you get 20.6 bottles every second, while you’re still thumping the bottom of yours."
+          "With 650 million and 31,536,000 seconds you get 20.6 bottles every second, while you're still thumping the bottom of yours."
         ]
       },
       "calc": {
-        "intro": "A year’s bottles spread over its seconds.",
+        "intro": "A year's bottles spread over its seconds.",
         "rows": [
           {
             "label": "Bottles per year",
@@ -101,7 +101,7 @@
       "confidence": "Documented figure + calculation",
       "sources": [
         {
-          "title": "Google · Letter from YouTube’s CEO: 4 big bets for 2024",
+          "title": "Google · Letter from YouTube's CEO: 4 big bets for 2024",
           "fact": "Viewers watch an average of more than 1 billion hours of YouTube a day on their TVs (February 6, 2024)."
         }
       ],

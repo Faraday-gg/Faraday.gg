@@ -29,11 +29,11 @@
     "archivo-2026-09-17-2": {
       "revision": 1,
       "tag": "Cosmic umbrellas",
-      "title": "How many open golf umbrellas would it take to cover China’s FAST radio telescope, the largest dish in the world?",
+      "title": "How many open golf umbrellas would it take to cover China's FAST radio telescope, the largest dish in the world?",
       "detail": "A 500 m dish nestled in a valley in Guizhou, covered with very large golf umbrellas, 157 cm from side to side, with no overlaps or gaps. In case it rains in the universe.",
       "unit": "umbrellas",
       "math": "FAST has a collecting area of 196,000 m². A 157 cm golf umbrella covers π × 0.785² ≈ 1.936 m². 196,000 ÷ 1.936 ≈ 101,243 umbrellas.",
-      "assumptions": "We compare only area, without counting the gaps between circles or the curve of the dish. The 157 cm diameter is an assumption: measured straight across, many golf umbrellas are between 135 and 150 cm, and you’d need more of them.",
+      "assumptions": "We compare only area, without counting the gaps between circles or the curve of the dish. The 157 cm diameter is an assumption: measured straight across, many golf umbrellas are between 135 and 150 cm, and you'd need more of them.",
       "confidence": "Documented figure + model",
       "sources": [
         {
@@ -50,7 +50,7 @@
         "steps": [
           "The dish is half a kilometer from side to side, almost five soccer fields end to end. A large golf umbrella covers about 2 m².",
           "A circle 500 m across has about 200,000 m². At 2 m² per umbrella, about 100,000.",
-          "With the official 196,000 m², you get 101,243 golf umbrellas. With ordinary folding umbrellas, 1 m across, you’d need about 250,000."
+          "With the official 196,000 m², you get 101,243 golf umbrellas. With ordinary folding umbrellas, 1 m across, you'd need about 250,000."
         ]
       },
       "calc": {
@@ -99,7 +99,7 @@
         "steps": [
           "Even one of the cheapest new Ferraris now costs a few hundred thousand euros. One euro a day is about 365 a year.",
           "250,000 divided by 365 gives about 700 years.",
-          "With €240,000, you get 657.5 years. If you’d started saving around 1369, about twenty years after the Black Death, you’d be just about to pick it up."
+          "With €240,000, you get 657.5 years. If you'd started saving around 1369, about twenty years after the Black Death, you'd be just about to pick it up."
         ]
       },
       "calc": {

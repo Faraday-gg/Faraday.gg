@@ -25,12 +25,12 @@
         "heading": "A year has about 30 million seconds",
         "steps": [
           "Your brain has tens of billions of neurons, and a year has about 30 million seconds.",
-          "90 billion ÷ 30 million = 3,000 years. We’re talking millennia.",
-          "With 86 billion neurons and 31,557,600 seconds per year, it takes 2,725 years. Start around 700 BC and you’d be finishing now. Depending on the estimate, it could take 1,900 to 3,100 years."
+          "90 billion ÷ 30 million = 3,000 years. We're talking millennia.",
+          "With 86 billion neurons and 31,557,600 seconds per year, it takes 2,725 years. Start around 700 BC and you'd be finishing now. Depending on the estimate, it could take 1,900 to 3,100 years."
         ]
       },
       "calc": {
-        "intro": "Divide the brain’s neuron count by the seconds in a year.",
+        "intro": "Divide the brain's neuron count by the seconds in a year.",
         "rows": [
           {
             "label": "Neurons in the brain",
@@ -48,14 +48,14 @@
       "revision": 1,
       "tag": "The national crunch",
       "title": "How many baguettes do people eat in France every second?",
-      "detail": "Spread a year’s worth of baguettes in France evenly across every second, day and night, Sundays included. Crumbs on the floor don’t count.",
+      "detail": "Spread a year's worth of baguettes in France evenly across every second, day and night, Sundays included. Crumbs on the floor don't count.",
       "unit": "baguettes/s",
       "math": "France eats about 6 billion baguettes a year. A year has 365.25 × 86,400 = 31,557,600 seconds. 6,000,000,000 ÷ 31,557,600 ≈ 190 baguettes per second.",
       "assumptions": "Spread consumption evenly across the year, though most baguettes get eaten at breakfast and lunch. The 6 billion figure is a round number.",
       "confidence": "Documented figure + model",
       "sources": [
         {
-          "title": "France.fr (France’s official tourism website) · French bread in 5 minutes",
+          "title": "France.fr (France's official tourism website) · French bread in 5 minutes",
           "fact": "People in France eat 6 billion baguettes a year, nearly a hundred per person, babies included."
         }
       ],
@@ -64,18 +64,18 @@
         "steps": [
           "France has about 68 million people, and the baguette is practically sacred. Say everyone eats a hundred a year, two per week.",
           "100 × 60 million = 6 billion a year. Divide by 30 million seconds for about 200 per second.",
-          "With 6 billion and 31,557,600 seconds, that’s 190 baguettes per second. By the time you’ve read this question, France has polished off a thousand."
+          "With 6 billion and 31,557,600 seconds, that's 190 baguettes per second. By the time you've read this question, France has polished off a thousand."
         ]
       }
     },
     "archivo-2026-10-02-3": {
       "revision": 1,
-      "tag": "Manhattan’s backyard",
+      "tag": "Manhattan's backyard",
       "title": "How many soccer fields could fit in Central Park?",
-      "detail": "Use FIFA’s recommended 105 × 68 m fields. Count the entire New York City park, lakes, paths, zoo and all. The squirrels can referee.",
+      "detail": "Use FIFA's recommended 105 × 68 m fields. Count the entire New York City park, lakes, paths, zoo and all. The squirrels can referee.",
       "unit": "fields",
       "math": "Central Park covers 843 acres. An acre is 4,046.86 m², so the park covers about 3,411,500 m². A 105 × 68 m field covers 7,140 m². 3,411,500 ÷ 7,140 ≈ 477.8 fields.",
-      "assumptions": "Compare areas and ignore shapes. The park is a long rectangle dotted with lakes, so all those fields wouldn’t actually fit.",
+      "assumptions": "Compare areas and ignore shapes. The park is a long rectangle dotted with lakes, so all those fields wouldn't actually fit.",
       "confidence": "Documented figure + model",
       "sources": [
         {
@@ -90,7 +90,7 @@
       "reasoning": {
         "heading": "Convert acres to square meters",
         "steps": [
-          "Central Park is about 4 km long and almost 1 km wide. At a glance, that’s about 3.4 million m².",
+          "Central Park is about 4 km long and almost 1 km wide. At a glance, that's about 3.4 million m².",
           "A soccer field covers about 7,000 m². 3.4 million ÷ 7,000 ≈ 500 fields.",
           "With 843 acres (3,411,500 m²) and 7,140 m² fields, you get 478 fields. Imagine five hundred matches at once in the heart of Manhattan."
         ]

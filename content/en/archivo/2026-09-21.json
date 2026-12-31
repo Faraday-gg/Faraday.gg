@@ -6,7 +6,7 @@
       "revision": 2,
       "tag": "All Iceland aboard",
       "title": "How many cruise ships like Wonder of the Seas would it take to carry everyone in Iceland?",
-      "detail": "Fill one of the world’s largest cruise ships to its passenger limit, excluding crew. Bring aboard everyone living in Iceland at the end of September 2026. Leave the geysers behind.",
+      "detail": "Fill one of the world's largest cruise ships to its passenger limit, excluding crew. Bring aboard everyone living in Iceland at the end of September 2026. Leave the geysers behind.",
       "unit": "cruise ships",
       "math": "Iceland had 397,710 residents at the end of the third quarter of 2026. Wonder of the Seas can carry up to 6,988 passengers. 397,710 ÷ 6,988 = 56.91 cruise ships.",
       "assumptions": "Use the maximum passenger count in the Wikipedia article (the sidebar says 7,084, and double occupancy gives 5,734). You need another ship for the people left over, so 57 in practice.",
@@ -14,7 +14,7 @@
       "sources": [
         {
           "title": "Statistics Iceland · Population in the 3rd quarter 2026",
-          "fact": "Iceland’s population at the end of the third quarter of 2026 was 397,710."
+          "fact": "Iceland's population at the end of the third quarter of 2026 was 397,710."
         },
         {
           "title": "Wikipedia · Wonder of the Seas",
@@ -26,14 +26,14 @@
         "steps": [
           "Iceland has about 400,000 residents, fewer than many midsize cities.",
           "A mega cruise ship holds about 7,000 people, so think 50 or 60 ships.",
-          "With 397,710 Icelanders and 6,988 spots per ship, that’s 56.91 cruise ships. A fleet of 57 gets everyone off the dock."
+          "With 397,710 Icelanders and 6,988 spots per ship, that's 56.91 cruise ships. A fleet of 57 gets everyone off the dock."
         ]
       },
       "calc": {
-        "intro": "Divide the population by one ship’s passenger capacity.",
+        "intro": "Divide the population by one ship's passenger capacity.",
         "rows": [
           {
-            "label": "Iceland’s population",
+            "label": "Iceland's population",
             "value": "397,710"
           },
           {
@@ -53,13 +53,13 @@
       "title": "How many episodes of The Simpsons could you watch while sunlight travels to Neptune?",
       "detail": "A ray of light leaves the Sun for Neptune at its average distance. You hit the couch and put on The Simpsons. Allow 22 minutes per episode, with no commercials or donut breaks.",
       "unit": "episodes",
-      "math": "Neptune averages 4,514.953 million km from the Sun. At 299,792.458 km/s, light takes 15,060 s, or 251.0 minutes. At 22 minutes each, that’s 11.41 episodes.",
-      "assumptions": "Use the average distance (semimajor axis). It varies by 1% at perihelion and aphelion. A 22-minute episode falls within the show’s listed range of 21–24 minutes.",
+      "math": "Neptune averages 4,514.953 million km from the Sun. At 299,792.458 km/s, light takes 15,060 s, or 251.0 minutes. At 22 minutes each, that's 11.41 episodes.",
+      "assumptions": "Use the average distance (semimajor axis). It varies by 1% at perihelion and aphelion. A 22-minute episode falls within the show's listed range of 21–24 minutes.",
       "confidence": "Documented figure + model",
       "sources": [
         {
           "title": "NASA · Neptune Fact Sheet",
-          "fact": "The semimajor axis of Neptune’s orbit is 4,514.953 million km."
+          "fact": "The semimajor axis of Neptune's orbit is 4,514.953 million km."
         },
         {
           "title": "Wikipedia · The Simpsons",
@@ -71,7 +71,7 @@
         "steps": [
           "Sunlight takes 8 minutes to reach Earth. Neptune is about 30 times as far away, so allow 240 minutes.",
           "240 minutes is 4 hours, enough for about 10 or 11 episodes at 22 minutes each.",
-          "NASA’s 4,515 million km gives 251 minutes and 11.41 episodes. You’re halfway through a season."
+          "NASA's 4,515 million km gives 251 minutes and 11.41 episodes. You're halfway through a season."
         ]
       }
     },
@@ -81,8 +81,8 @@
       "title": "How many bus lengths would a lifetime of fingernail clippings stretch end to end?",
       "detail": "Count all ten fingernails over 80 years and trim off everything that grows. Line up 12-meter city buses end to end.",
       "unit": "buses",
-      "math": "Fingernails grow about 3.5 mm a month. 0.35 cm × 12 months × 80 years × 10 nails = 3,360 cm, or 33.6 m. At 12 m per bus, that’s 2.8 buses.",
-      "assumptions": "Assume the average adult growth rate throughout life. Nails grow faster when you’re young and slow down with age. Use a standard 12 m city bus.",
+      "math": "Fingernails grow about 3.5 mm a month. 0.35 cm × 12 months × 80 years × 10 nails = 3,360 cm, or 33.6 m. At 12 m per bus, that's 2.8 buses.",
+      "assumptions": "Assume the average adult growth rate throughout life. Nails grow faster when you're young and slow down with age. Use a standard 12 m city bus.",
       "confidence": "Documented figure + model",
       "sources": [
         {
@@ -94,7 +94,7 @@
         "heading": "Millimeters a month, meters in a lifetime",
         "steps": [
           "Each nail grows a few millimeters a month. You trim it every couple of weeks.",
-          "At 3 mm a month, each nail grows about 3.6 cm a year. Ten nails give 36 cm a year, or about 29 m in 80 years. That’s two buses and change.",
+          "At 3 mm a month, each nail grows about 3.6 cm a year. Ten nails give 36 cm a year, or about 29 m in 80 years. That's two buses and change.",
           "At 3.5 mm a month, you get 33.6 m, or 2.8 bus lengths of nail clippings."
         ]
       }

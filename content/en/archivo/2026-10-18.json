@@ -6,10 +6,10 @@
       "revision": 1,
       "tag": "Plenty of sand",
       "title": "How many copies of Spain would fit in the Sahara Desert?",
-      "detail": "Cut out all of Spain, islands included, and drop copies onto the desert until it’s full. Compare areas only. No need to puzzle the coastlines into the dunes.",
+      "detail": "Cut out all of Spain, islands included, and drop copies onto the desert until it's full. Compare areas only. No need to puzzle the coastlines into the dunes.",
       "unit": "Spains",
       "math": "The Sahara covers about 9,400,000 km² and Spain covers 505,983 km² (INE, Spain in Figures 2026). 9,400,000 ÷ 505,983 ≈ 18.6 Spains.",
-      "assumptions": "The Sahara’s boundaries are fuzzy. Estimates range from 8.6 to 9.4 million km². We use 9.4 million. At 8.6 million, you’d get about 17 Spains. Spain’s area is from 2025.",
+      "assumptions": "The Sahara's boundaries are fuzzy. Estimates range from 8.6 to 9.4 million km². We use 9.4 million. At 8.6 million, you'd get about 17 Spains. Spain's area is from 2025.",
       "confidence": "Documented figure + division",
       "sources": [
         {
@@ -29,19 +29,19 @@
         "heading": "Check the map. The Sahara is almost as big as the US",
         "steps": [
           "On a map, the Sahara covers most of North Africa from the Atlantic to the Red Sea. Spain looks like a floor tile beside it. A first guess is often “about five or six.”",
-          "Spain covers half a million km². If the Sahara covers about 9 million, division gives about 18. We’re past ten already.",
-          "With 9,400,000 km² and 505,983 km² from INE, Spain’s statistics office, you get 18.6 Spains. The Sahel marks a gradual transition at the southern edge, so other estimates shave off almost a million km²."
+          "Spain covers half a million km². If the Sahara covers about 9 million, division gives about 18. We're past ten already.",
+          "With 9,400,000 km² and 505,983 km² from INE, Spain's statistics office, you get 18.6 Spains. The Sahel marks a gradual transition at the southern edge, so other estimates shave off almost a million km²."
         ]
       },
       "calc": {
-        "intro": "Divide the desert’s area by Spain’s area.",
+        "intro": "Divide the desert's area by Spain's area.",
         "rows": [
           {
             "label": "Sahara area",
             "value": "9,400,000 km²"
           },
           {
-            "label": "Spain’s area",
+            "label": "Spain's area",
             "value": "÷ 505,983 km²"
           }
         ],
@@ -52,9 +52,9 @@
       "revision": 1,
       "tag": "Message to Tokyo",
       "title": "How many milliseconds would light take to travel from Madrid to Tokyo through a direct fiber-optic line?",
-      "detail": "Imagine a perfect fiber following the shortest route along Earth’s curve. No routers, no underwater detours. The message just says “hello.”",
+      "detail": "Imagine a perfect fiber following the shortest route along Earth's curve. No routers, no underwater detours. The message just says “hello.”",
       "unit": "ms",
-      "math": "The cities’ coordinates (Wikipedia) give a Madrid–Tokyo great-circle distance of about 10,762 km. Light travels through glass at about 200,000 km/s (Wikipedia, “Optical fiber”). 10,762 ÷ 200,000 = 0.0538 s ≈ 53.8 ms.",
+      "math": "The cities' coordinates (Wikipedia) give a Madrid–Tokyo great-circle distance of about 10,762 km. Light travels through glass at about 200,000 km/s (Wikipedia, “Optical fiber”). 10,762 ÷ 200,000 = 0.0538 s ≈ 53.8 ms.",
       "assumptions": "Use a great-circle route between city centers. Real cables take long detours and equipment adds delay, so an actual ping takes considerably longer.",
       "confidence": "Documented figure + model",
       "sources": [
@@ -76,7 +76,7 @@
         "steps": [
           "Tokyo is across Eurasia, between 10,000 and 11,000 km away. Light seems instantaneous, so your gut says “almost no time.”",
           "Light travels 300,000 km per second in a vacuum and a third slower in glass, about 200,000. Divide 10,000 km by 200,000 km/s for 0.05 s, about 50 milliseconds.",
-          "The 10,762 km great-circle route gives 53.8 ms. That’s the physical minimum here. Real cables skirt continents and a round-trip ping usually takes well over 200 ms."
+          "The 10,762 km great-circle route gives 53.8 ms. That's the physical minimum here. Real cables skirt continents and a round-trip ping usually takes well over 200 ms."
         ]
       }
     },
@@ -92,15 +92,15 @@
       "sources": [
         {
           "title": "Clínica Universidad de Navarra · Medical dictionary, heart rate",
-          "fact": "A healthy adult’s resting heart rate ranges from 60 to 100 beats per minute."
+          "fact": "A healthy adult's resting heart rate ranges from 60 to 100 beats per minute."
         }
       ],
       "reasoning": {
         "heading": "Minutes alive times beats per minute",
         "steps": [
-          "Roughly one beat per second. It’ll be a big number, but millions or billions?",
-          "A year has about 525,000 minutes. At 70 beats a minute, that’s about 37 million a year. Over 80 years, about 3 billion.",
-          "With 365.25 days per year, you get 2.945 billion heartbeats. Average 80 bpm instead of 70 and you’d add another 420 million."
+          "Roughly one beat per second. It'll be a big number, but millions or billions?",
+          "A year has about 525,000 minutes. At 70 beats a minute, that's about 37 million a year. Over 80 years, about 3 billion.",
+          "With 365.25 days per year, you get 2.945 billion heartbeats. Average 80 bpm instead of 70 and you'd add another 420 million."
         ]
       }
     }

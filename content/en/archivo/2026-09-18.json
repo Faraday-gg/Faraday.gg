@@ -5,7 +5,7 @@
     "archivo-2026-09-18-1": {
       "revision": 1,
       "tag": "Down to the wire",
-      "title": "How many laps around Earth could you make with all the wire in the Golden Gate Bridge’s main cables?",
+      "title": "How many laps around Earth could you make with all the wire in the Golden Gate Bridge's main cables?",
       "detail": "Each of those two cables is as thick as a person and made of thousands of thin wires. Unwind them all and wrap them around the equator.",
       "unit": "laps",
       "math": "The two main cables contain 129,000 km of galvanized steel wire. The equator measures 2π × 6,378.137 = 40,075 km. 129,000 ÷ 40,075 = 3.22 laps.",
@@ -18,13 +18,13 @@
         },
         {
           "title": "NASA · Earth Fact Sheet",
-          "fact": "Earth’s equatorial radius is 6,378.137 km (circumference ≈ 40,075 km)."
+          "fact": "Earth's equatorial radius is 6,378.137 km (circumference ≈ 40,075 km)."
         }
       ],
       "reasoning": {
         "heading": "Thousands of wires inside each cable",
         "steps": [
-          "The bridge authority adds up the lengths of the steel wires in both main cables. That’s how far the strands would stretch end to end, well beyond the length of the bridge.",
+          "The bridge authority adds up the lengths of the steel wires in both main cables. That's how far the strands would stretch end to end, well beyond the length of the bridge.",
           "With an equatorial radius of about 6,378 km, one lap is 2π times that distance, or about 40,075 km.",
           "Three laps take about 120,225 km. That leaves almost 9,000 km of wire, just over a fifth of another lap."
         ]
@@ -44,17 +44,17 @@
         "result": "Result"
       },
       "image": {
-        "alt": "Close-up of the Golden Gate Bridge’s main cables and vertical suspenders from the roadway"
+        "alt": "Close-up of the Golden Gate Bridge's main cables and vertical suspenders from the roadway"
       }
     },
     "archivo-2026-09-18-2": {
       "revision": 1,
       "tag": "Power spin",
-      "title": "How many minutes would a modern wind turbine running at full power take to generate a year’s worth of electricity for one home?",
+      "title": "How many minutes would a modern wind turbine running at full power take to generate a year's worth of electricity for one home?",
       "detail": "A 7.2 MW Vestas V172 onshore turbine in perfect wind conditions takes on the average Spanish household. Windmills and giants, Don Quixote style, with a modern twist.",
       "unit": "minutes",
-      "math": "A Spanish household uses 2,732 to 3,795 kWh a year. We’ll take the midpoint, 3,263.5 kWh. At full power, a 7.2 MW turbine generates 7,200 kWh an hour. 3,263.5 ÷ 7,200 × 60 ≈ 27.2 minutes.",
-      "assumptions": "The turbine runs at rated power throughout, with no grid losses. We use the midpoint of Endesa’s range for household consumption. It’s close to the roughly 3,221 kWh in an IDAE study using 2022 data. Homes in other countries may use much more.",
+      "math": "A Spanish household uses 2,732 to 3,795 kWh a year. We'll take the midpoint, 3,263.5 kWh. At full power, a 7.2 MW turbine generates 7,200 kWh an hour. 3,263.5 ÷ 7,200 × 60 ≈ 27.2 minutes.",
+      "assumptions": "The turbine runs at rated power throughout, with no grid losses. We use the midpoint of Endesa's range for household consumption. It's close to the roughly 3,221 kWh in an IDAE study using 2022 data. Homes in other countries may use much more.",
       "confidence": "Documented figure + model",
       "sources": [
         {
@@ -79,7 +79,7 @@
         ]
       },
       "calc": {
-        "intro": "Divide a home’s yearly electricity use by the turbine’s hourly output.",
+        "intro": "Divide a home's yearly electricity use by the turbine's hourly output.",
         "rows": [
           {
             "label": "Low end of annual household use",
@@ -109,7 +109,7 @@
       "revision": 1,
       "tag": "Island of microstates",
       "title": "How many Vatican Cities could fit on the island of Ibiza?",
-      "detail": "The world’s smallest country meets an island famous for parties and secluded coves. Compare land areas and leave out the sea and the yachts. The pope’s on vacation.",
+      "detail": "The world's smallest country meets an island famous for parties and secluded coves. Compare land areas and leave out the sea and the yachts. The pope's on vacation.",
       "unit": "Vatican Cities",
       "math": "Ibiza covers 572.56 km² and Vatican City covers 0.44 km². 572.56 ÷ 0.44 ≈ 1,301 Vatican Cities.",
       "assumptions": "Use total land area and ignore the shape of each territory.",
@@ -128,8 +128,8 @@
         "heading": "Divide the island by the smallest country",
         "steps": [
           "Ibiza covers several hundred square kilometers. You can walk across the Vatican in half an hour. It covers less than half a square kilometer.",
-          "570 divided by 0.5 gives about 1,100 Vatican Cities. So we’re already over a thousand.",
-          "With 572.56 and 0.44 km², you get 1,301 Vatican Cities. Picture thirteen hundred St. Peter’s Squares tucked between coves and nightclubs."
+          "570 divided by 0.5 gives about 1,100 Vatican Cities. So we're already over a thousand.",
+          "With 572.56 and 0.44 km², you get 1,301 Vatican Cities. Picture thirteen hundred St. Peter's Squares tucked between coves and nightclubs."
         ]
       }
     }

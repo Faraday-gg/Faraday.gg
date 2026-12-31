@@ -6,10 +6,10 @@
       "revision": 1,
       "tag": "Neolithic moving day",
       "title": "How many soccer teams would match the mass of one Stonehenge stone if you assign 100 kg per person?",
-      "detail": "Try an idealized sum: compare the mass of a 25-metric-ton sarsen stone with a made-up share of 100 kg per person and teams of 11. It isn’t meant to reconstruct how the stones were really moved.",
+      "detail": "Try an idealized sum: compare the mass of a 25-metric-ton sarsen stone with a made-up share of 100 kg per person and teams of 11. It isn't meant to reconstruct how the stones were really moved.",
       "unit": "teams",
-      "math": "English Heritage uses 25 metric tons as the reference for an average sarsen. If we assign 100 kg of mass to each person, that’s 250 people; in groups of 11, that’s about 22.7 teams.",
-      "assumptions": "100 kg per person is an imaginary share. To estimate the effort of hauling it, you’d need to know the terrain, the slope, the friction, and how the force was shared.",
+      "math": "English Heritage uses 25 metric tons as the reference for an average sarsen. If we assign 100 kg of mass to each person, that's 250 people; in groups of 11, that's about 22.7 teams.",
+      "assumptions": "100 kg per person is an imaginary share. To estimate the effort of hauling it, you'd need to know the terrain, the slope, the friction, and how the force was shared.",
       "confidence": "Documented figure + model",
       "sources": [
         {
@@ -20,13 +20,13 @@
       "reasoning": {
         "heading": "Mass and force answer different questions",
         "steps": [
-          "English Heritage puts the mass of an average sarsen at about 25 metric tons. That’s the mass of the stone; the effort to move it isn’t measured in kilos.",
+          "English Heritage puts the mass of an average sarsen at about 25 metric tons. That's the mass of the stone; the effort to move it isn't measured in kilos.",
           "In our game, 11 players add up to a share of 1,100 kg. Dividing 25,000 kg by 1,100 kg per team gives about 22.7 teams. If you only accept whole teams, you need 23.",
-          "On flat ground, a sled and a set of rollers can take very different efforts to move that same mass. This result doesn’t tell you how many people worked at Stonehenge."
+          "On flat ground, a sled and a set of rollers can take very different efforts to move that same mass. This result doesn't tell you how many people worked at Stonehenge."
         ]
       },
       "calc": {
-        "intro": "This splits up mass for the game; it doesn’t calculate the force needed to haul the stone.",
+        "intro": "This splits up mass for the game; it doesn't calculate the force needed to haul the stone.",
         "rows": [
           {
             "label": "Mass of an average sarsen",
@@ -48,7 +48,7 @@
       "revision": 1,
       "tag": "Lung party",
       "title": "How many piñatas would you fill with the air you breathe in a day?",
-      "detail": "Calm breathing all day long and round piñatas 40 cm across. We’ve taken out the candy to make room for the air.",
+      "detail": "Calm breathing all day long and round piñatas 40 cm across. We've taken out the candy to make room for the air.",
       "unit": "piñatas",
       "math": "At rest we move about 0.5 liters per breath. At 15 breaths per minute: 0.5 × 15 × 1,440 = 10,800 liters a day. A spherical 40 cm piñata holds 4/3 × π × 20³ ≈ 33,510 cm³ ≈ 33.5 liters: 10,800 ÷ 33.5 ≈ 322 piñatas.",
       "assumptions": "A steady 15 breaths per minute and 500 ml per breath all day, asleep or awake. The 40 cm spherical piñata is an assumption for the game; with exercise, the air skyrockets.",
@@ -68,7 +68,7 @@
         "steps": [
           "We breathe half a liter every few seconds, all day. That adds up to thousands of liters, and a big piñata holds a few dozen.",
           "10,000 liters ÷ 30 liters ≈ 330. The order of magnitude: a few hundred piñatas.",
-          "With 10,800 liters and 33.5-liter piñatas, you get 322. Grab a stick: that’s birthdays sorted for the whole year."
+          "With 10,800 liters and 33.5-liter piñatas, you get 322. Grab a stick: that's birthdays sorted for the whole year."
         ]
       }
     },
@@ -76,7 +76,7 @@
       "revision": 1,
       "tag": "Sweet bubbles",
       "title": "How many teaspoons of sugar are in a 2-liter bottle of Coca-Cola?",
-      "detail": "Original Coca-Cola, with sugar, and level teaspoons like the ones the WHO uses to explain sugar. Don’t stir them into your coffee.",
+      "detail": "Original Coca-Cola, with sugar, and level teaspoons like the ones the WHO uses to explain sugar. Don't stir them into your coffee.",
       "unit": "teaspoons",
       "math": "Original Coca-Cola has 10.6 g of sugars per 100 ml: 2,000 ml has 212 g. The WHO equates 50 g of sugar with about 12 level teaspoons (≈4.17 g each): 212 ÷ (50 ÷ 12) ≈ 50.9 teaspoons.",
       "assumptions": "We use the British label (10.6 g/100 ml); the recipe can vary a little by country. The WHO equivalence is approximate (“about 12 teaspoons”).",

@@ -1,6 +1,6 @@
 {
   "id": "2026-10-19",
-  "theme": "An elephant, Camp Nou, and M&M’s",
+  "theme": "An elephant, Camp Nou, and M&M's",
   "questions": {
     "archivo-2026-10-19-1": {
       "revision": 1,
@@ -21,8 +21,8 @@
         "heading": "Daily food times days alive",
         "steps": [
           "An elephant eats enough for a whole crew, over a hundred kilos a day. That must add up to thousands of metric tons over a lifetime.",
-          "At 150 kg daily, that’s about 55 metric tons a year. Over 50 years, roughly 2,700 metric tons.",
-          "The calculation gives 2,739 metric tons. It’s a rough estimate. Calves eat much less and a large adult male can eat twice as much."
+          "At 150 kg daily, that's about 55 metric tons a year. Over 50 years, roughly 2,700 metric tons.",
+          "The calculation gives 2,739 metric tons. It's a rough estimate. Calves eat much less and a large adult male can eat twice as much."
         ]
       },
       "calc": {
@@ -50,9 +50,9 @@
     },
     "archivo-2026-10-19-2": {
       "revision": 1,
-      "tag": "Can’t sit still",
+      "tag": "Can't sit still",
       "title": "If you switched seats every minute without sleeping, how many days would it take to try every seat at Camp Nou?",
-      "detail": "One seat, one minute, move on. No breaks for food or a match. Use the planned capacity of Barcelona’s Spotify Camp Nou after renovations. Bring a cushion. You’ll need it.",
+      "detail": "One seat, one minute, move on. No breaks for food or a match. Use the planned capacity of Barcelona's Spotify Camp Nou after renovations. Bring a cushion. You'll need it.",
       "unit": "days",
       "math": "The finished Camp Nou will have about 104,000 seats. A day has 1,440 minutes. 104,000 ÷ 1,440 ≈ 72.2 days.",
       "assumptions": "Use projected final capacity after renovations (in March 2026, the stadium held about 62,000 fans). Allow exactly one minute per seat, including the walk to the next, 24 hours a day.",
@@ -66,9 +66,9 @@
       "reasoning": {
         "heading": "Seats divided by minutes per day",
         "steps": [
-          "After renovations, Camp Nou will be Europe’s biggest stadium with about 100,000 seats. A day has 1,440 minutes.",
-          "100,000 divided by 1,440 gives about 70 days. That’s dozens of days without sleep, over two months.",
-          "At the planned 104,000 seats, it takes 72.2 days. With March 2026 capacity of about 62,000, you’d need only 43 days."
+          "After renovations, Camp Nou will be Europe's biggest stadium with about 100,000 seats. A day has 1,440 minutes.",
+          "100,000 divided by 1,440 gives about 70 days. That's dozens of days without sleep, over two months.",
+          "At the planned 104,000 seats, it takes 72.2 days. With March 2026 capacity of about 62,000, you'd need only 43 days."
         ]
       },
       "calc": {
@@ -89,24 +89,24 @@
     "archivo-2026-10-19-3": {
       "revision": 1,
       "tag": "County fair classic",
-      "title": "How many M&M’s fit in a 1.5-liter water bottle?",
-      "detail": "The classic fair contest. Guess how many candies are in the jar and take it home. Pour in regular milk chocolate M&M’s and shake well. Politely ignore the bottleneck.",
-      "unit": "M&M’s",
-      "math": "A regular M&M is a flattened ellipsoid measuring 1.34 × 0.693 cm, about 0.65 cm³. Poured randomly, they fill 68.5% of the space. 1,500 cm³ × 0.685 ÷ 0.6515 ≈ 1,577 M&M’s.",
-      "assumptions": "Model each candy as an ellipsoid of revolution, 4/3·π·0.67²·0.3465 ≈ 0.65 cm³. Use the bottle’s full volume. The neck and walls cost some space, so a real bottle holds a few fewer.",
+      "title": "How many M&M's fit in a 1.5-liter water bottle?",
+      "detail": "The classic fair contest. Guess how many candies are in the jar and take it home. Pour in regular milk chocolate M&M's and shake well. Politely ignore the bottleneck.",
+      "unit": "M&M's",
+      "math": "A regular M&M is a flattened ellipsoid measuring 1.34 × 0.693 cm, about 0.65 cm³. Poured randomly, they fill 68.5% of the space. 1,500 cm³ × 0.685 ÷ 0.6515 ≈ 1,577 M&M's.",
+      "assumptions": "Model each candy as an ellipsoid of revolution, 4/3·π·0.67²·0.3465 ≈ 0.65 cm³. Use the bottle's full volume. The neck and walls cost some space, so a real bottle holds a few fewer.",
       "confidence": "Scientific figure + model",
       "sources": [
         {
-          "title": "Donev et al. · Improving the Density of Jammed Disordered Packings Using Ellipsoids (Science, 2004, author’s version at NYU)",
-          "fact": "Regular M&M’s have axes of 1.34 × 0.693 cm and fill 68.5% ± 1% of the volume when poured randomly."
+          "title": "Donev et al. · Improving the Density of Jammed Disordered Packings Using Ellipsoids (Science, 2004, author's version at NYU)",
+          "fact": "Regular M&M's have axes of 1.34 × 0.693 cm and fill 68.5% ± 1% of the volume when poured randomly."
         }
       ],
       "reasoning": {
         "heading": "Usable volume divided by candy volume",
         "steps": [
           "An M&M takes up more space than a dried chickpea, just over half a cubic centimeter. The bottle holds 1,500 cm³.",
-          "You’d fit about 2,300 without gaps. Leave room for air and you’d fit a little over half to two thirds that many. Think a thousand and change.",
-          "At 0.65 cm³ per candy and the 68.5% fill measured with real M&M’s, you get about 1,577. Spheres leave more gaps, so fewer would fit if they were round balls."
+          "You'd fit about 2,300 without gaps. Leave room for air and you'd fit a little over half to two thirds that many. Think a thousand and change.",
+          "At 0.65 cm³ per candy and the 68.5% fill measured with real M&M's, you get about 1,577. Spheres leave more gaps, so fewer would fit if they were round balls."
         ]
       },
       "calc": {
@@ -125,7 +125,7 @@
             "value": "÷ 0.6515 cm³"
           }
         ],
-        "result": "M&M’s"
+        "result": "M&M's"
       }
     }
   }

@@ -5,11 +5,11 @@
     "archivo-2026-10-15-1": {
       "revision": 1,
       "tag": "Steins per minute",
-      "title": "How many one-liter steins of beer are served per minute at Munich’s Oktoberfest?",
+      "title": "How many one-liter steins of beer are served per minute at Munich's Oktoberfest?",
       "detail": "Sixteen days of festivities, giant tents, and servers carrying a dozen steins at once. Spread all the beer evenly over 12 hours of service a day.",
       "unit": "steins/min",
-      "math": "In 2026, servers poured about 6.7 million liters (Maß) in 16 days. At 12 h of service per day, that’s 16 × 12 × 60 = 11,520 minutes. 6,700,000 ÷ 11,520 ≈ 582 steins per minute.",
-      "assumptions": "We simplify service to 12 hours a day. Hours vary between weekdays and weekends. Beer figures come from the city’s preliminary final report.",
+      "math": "In 2026, servers poured about 6.7 million liters (Maß) in 16 days. At 12 h of service per day, that's 16 × 12 × 60 = 11,520 minutes. 6,700,000 ÷ 11,520 ≈ 582 steins per minute.",
+      "assumptions": "We simplify service to 12 hours a day. Hours vary between weekdays and weekends. Beer figures come from the city's preliminary final report.",
       "confidence": "Official figure + model",
       "sources": [
         {
@@ -30,9 +30,9 @@
       "revision": 1,
       "tag": "Pandora popcorn",
       "title": "If every Avatar ticket came with a 5 L bucket of popcorn, how many Olympic swimming pools would all that popcorn fill?",
-      "detail": "Take one of the biggest box office hits ever. Give each viewer one ticket and a jumbo 5-liter bucket. Estimate tickets by dividing worldwide gross by the average US ticket price in 2010. The blue folks on Pandora don’t eat popcorn. More for us.",
+      "detail": "Take one of the biggest box office hits ever. Give each viewer one ticket and a jumbo 5-liter bucket. Estimate tickets by dividing worldwide gross by the average US ticket price in 2010. The blue folks on Pandora don't eat popcorn. More for us.",
       "unit": "pools",
-      "math": "Avatar grossed $2,923,710,708 worldwide. At $7.95 per ticket, that’s about 368 million tickets. 368 million × 5 L ≈ 1.839 billion liters. An Olympic pool holds 2.5 million liters. 1,839 ÷ 2.5 ≈ 736 pools.",
+      "math": "Avatar grossed $2,923,710,708 worldwide. At $7.95 per ticket, that's about 368 million tickets. 368 million × 5 L ≈ 1.839 billion liters. An Olympic pool holds 2.5 million liters. 1,839 ÷ 2.5 ≈ 736 pools.",
       "assumptions": "Apply the average US ticket price in early 2010, when Avatar was still playing, to worldwide sales. 3D tickets cost more and prices vary by country, so ticket counts are approximate. Include later rereleases. Use a 50 × 25 × 2 m Olympic pool.",
       "confidence": "Documented figure + model",
       "sources": [
@@ -52,8 +52,8 @@
       "reasoning": {
         "heading": "Tickets times buckets, divided by pools",
         "steps": [
-          "Avatar grossed almost $3 billion. At about $10 a ticket, that’s around 300 million viewers.",
-          "300 million buckets of 5 L make 1.5 billion liters. At 2.5 million per pool, that’s about 600 pools. Think hundreds.",
+          "Avatar grossed almost $3 billion. At about $10 a ticket, that's around 300 million viewers.",
+          "300 million buckets of 5 L make 1.5 billion liters. At 2.5 million per pool, that's about 600 pools. Think hundreds.",
           "At $2.924 billion and $7.95 per ticket, you get about 736 pools. A higher worldwide average ticket price, like those for 3D screenings, would mean fewer pools."
         ]
       },
@@ -84,7 +84,7 @@
       "revision": 1,
       "tag": "Going home",
       "title": "How many city buses would it take to get a full crowd home from La Bombonera?",
-      "detail": "A Boca Juniors match in Buenos Aires just ended. Nobody drove and everyone wants the bus, packed in like rush hour. Use stadium capacity and a 12 m city bus filled to the manufacturer’s limit. Singing welcome.",
+      "detail": "A Boca Juniors match in Buenos Aires just ended. Nobody drove and everyone wants the bus, packed in like rush hour. Use stadium capacity and a 12 m city bus filled to the manufacturer's limit. Singing welcome.",
       "unit": "buses",
       "math": "La Bombonera holds 58,840 spectators. A 12 m electric city bus carries up to 118 passengers. 58,840 ÷ 118 ≈ 499 buses.",
       "assumptions": "Assume a full stadium and buses at the legal limit, with most riders standing. Buses with more seats and less standing room would take a much bigger fleet.",
@@ -92,7 +92,7 @@
       "sources": [
         {
           "title": "Vía País · AFA ranks the 9 biggest stadiums in Argentine soccer",
-          "fact": "The Argentine soccer association’s latest official club report, released in February 2026, lists La Bombonera’s capacity at 58,840."
+          "fact": "The Argentine soccer association's latest official club report, released in February 2026, lists La Bombonera's capacity at 58,840."
         },
         {
           "title": "EPD International · Mercedes-Benz eCitaro",
@@ -103,7 +103,7 @@
         "heading": "Stadium capacity divided by bus capacity",
         "steps": [
           "La Bombonera is legendary but modest in size, around 60,000 people. A packed city bus holds about 100.",
-          "60,000 divided by 100 gives 600 buses. That’s hundreds of buses in a convoy several kilometers long.",
+          "60,000 divided by 100 gives 600 buses. That's hundreds of buses in a convoy several kilometers long.",
           "At 58,840 fans and 118 passengers per bus, it takes about 499 buses. Smaller or less crowded buses would push the count over 600."
         ]
       },

@@ -1,8 +1,8 @@
 {
   "estable-clima-madrid": {
     "es": "¿Qué temperaturas hacen por la tarde en el Retiro de Madrid a lo largo del año?",
-    "title": "How warm are afternoons in Madrid’s Retiro Park over the year?",
-    "detail": "Monthly average of the daily high. AEMET, Spain’s weather agency, 1991–2020.",
+    "title": "How warm are afternoons in Madrid's Retiro Park over the year?",
+    "detail": "Monthly average of the daily high. AEMET, Spain's weather agency, 1991–2020.",
     "unit": "°C",
     "labels": [
       "January",
@@ -20,7 +20,7 @@
     ],
     "source": {
       "title": "© AEMET · Madrid, Retiro",
-      "provider": "Information produced by AEMET, Spain’s State Meteorological Agency, and published by the World Meteorological Organization. 1991–2020 normals.",
+      "provider": "Information produced by AEMET, Spain's State Meteorological Agency, and published by the World Meteorological Organization. 1991–2020 normals.",
       "license": "AEMET reuse terms"
     },
     "context": {
@@ -60,7 +60,7 @@
       "license": "CC BY 3.0"
     },
     "context": {
-      "story": "The word covers cassette tapes as well as other cartridges. You’re drawing the path of the word, which can live on after the music format changes."
+      "story": "The word covers cassette tapes as well as other cartridges. You're drawing the path of the word, which can live on after the music format changes."
     }
   },
   "estable-comida-aguacates": {
@@ -152,7 +152,7 @@
       "license": "CC0 1.0"
     },
     "context": {
-      "story": "The record brings together every Dylan in the boys’ series, whatever the name’s family origin."
+      "story": "The record brings together every Dylan in the boys' series, whatever the name's family origin."
     }
   },
   "estable-libros-videogame": {
@@ -252,13 +252,13 @@
       "license": "CC0 1.0"
     },
     "context": {
-      "story": "The curve follows Santiago in the United States. A change here may differ from what you’d see in Spain or in Latin American countries."
+      "story": "The curve follows Santiago in the United States. A change here may differ from what you'd see in Spain or in Latin American countries."
     }
   },
   "estable-clima-igeldo": {
     "es": "¿Qué temperaturas hacen por la noche en el monte Igeldo a lo largo del año?",
     "title": "How cool are nights on Mount Igeldo, in San Sebastián, over the year?",
-    "detail": "Monthly average of the daily low. AEMET, Spain’s weather agency, 1991–2020.",
+    "detail": "Monthly average of the daily low. AEMET, Spain's weather agency, 1991–2020.",
     "unit": "°C",
     "labels": [
       "January",
@@ -276,7 +276,7 @@
     ],
     "source": {
       "title": "© AEMET · Donostia, Igeldo",
-      "provider": "Information produced by AEMET, Spain’s State Meteorological Agency, and published by the World Meteorological Organization. 1991–2020 normals.",
+      "provider": "Information produced by AEMET, Spain's State Meteorological Agency, and published by the World Meteorological Organization. 1991–2020 normals.",
       "license": "AEMET reuse terms"
     },
     "context": {
@@ -294,7 +294,7 @@
       "license": "CC BY 4.0"
     },
     "context": {
-      "story": "A town that grows and gets reclassified as urban can also push the share up. The indicator measures where people live and depends on each country’s definition."
+      "story": "A town that grows and gets reclassified as urban can also push the share up. The indicator measures where people live and depends on each country's definition."
     }
   },
   "estable-libros-telegraph": {
@@ -458,7 +458,7 @@
       "license": "CC BY 3.0"
     },
     "context": {
-      "story": "The frequency measures the word “telephone” against all the words in the corpus. It’s separate from “phone,” the other common English form."
+      "story": "The frequency measures the word “telephone” against all the words in the corpus. It's separate from “phone,” the other common English form."
     }
   },
   "estable-nombres-mateo": {
@@ -500,7 +500,7 @@
       "license": "CC BY 4.0"
     },
     "context": {
-      "story": "A town that grows and gets reclassified as urban can also push the share up. The indicator measures where people live and depends on each country’s definition."
+      "story": "A town that grows and gets reclassified as urban can also push the share up. The indicator measures where people live and depends on each country's definition."
     }
   },
   "estable-libros-pizza": {
@@ -655,8 +655,8 @@
   },
   "estable-clima-barcelona": {
     "es": "¿Qué temperaturas hacen por la noche junto al aeropuerto de Barcelona a lo largo del año?",
-    "title": "How cool are nights by Barcelona’s airport over the year?",
-    "detail": "Monthly average of the daily low. AEMET, Spain’s weather agency, 1991–2020.",
+    "title": "How cool are nights by Barcelona's airport over the year?",
+    "detail": "Monthly average of the daily low. AEMET, Spain's weather agency, 1991–2020.",
     "unit": "°C",
     "labels": [
       "January",
@@ -674,7 +674,7 @@
     ],
     "source": {
       "title": "© AEMET · Barcelona Airport",
-      "provider": "Information produced by AEMET, Spain’s State Meteorological Agency, and published by the World Meteorological Organization. 1991–2020 normals.",
+      "provider": "Information produced by AEMET, Spain's State Meteorological Agency, and published by the World Meteorological Organization. 1991–2020 normals.",
       "license": "AEMET reuse terms"
     },
     "context": {
@@ -697,7 +697,7 @@
   },
   "estable-f1-lewis-hamilton-promedio": {
     "es": "¿Cómo cambió el promedio de podios de Lewis Hamilton en F1?",
-    "title": "How did Lewis Hamilton’s average number of F1 podiums change?",
+    "title": "How did Lewis Hamilton's average number of F1 podiums change?",
     "detail": "Total first, second, and third places in Grands Prix. Each point is the average of the last 5 seasons.",
     "unit": "podiums per season",
     "source": {
@@ -706,7 +706,7 @@
       "license": "CC BY 4.0"
     },
     "context": {
-      "story": "In F1, the podium brings together the top three in the Grand Prix. The average compares multi-season stretches of the same driver’s career."
+      "story": "In F1, the podium brings together the top three in the Grand Prix. The average compares multi-season stretches of the same driver's career."
     }
   },
   "estable-espacio-planetas-acumulados": {
@@ -716,7 +716,7 @@
     "unit": "cumulative exoplanets",
     "source": {
       "title": "NASA Exoplanet Archive · Planetary Systems Composite Data",
-      "provider": "NASA Exoplanet Archive, operated by Caltech for NASA’s Exoplanet Exploration Program.",
+      "provider": "NASA Exoplanet Archive, operated by Caltech for NASA's Exoplanet Exploration Program.",
       "license": "Public data"
     },
     "context": {
@@ -725,7 +725,7 @@
   },
   "estable-f1-fernando-alonso-promedio": {
     "es": "¿Cómo cambió el promedio de podios de Fernando Alonso en F1?",
-    "title": "How did Fernando Alonso’s average number of F1 podiums change?",
+    "title": "How did Fernando Alonso's average number of F1 podiums change?",
     "detail": "Total first, second, and third places in Grands Prix. Each point is the average of the last 5 seasons.",
     "unit": "podiums per season",
     "source": {
@@ -748,7 +748,7 @@
       "license": "CC BY 4.0"
     },
     "context": {
-      "story": "A town that grows and gets reclassified as urban can also push the share up. The indicator measures where people live and depends on each country’s definition."
+      "story": "A town that grows and gets reclassified as urban can also push the share up. The indicator measures where people live and depends on each country's definition."
     }
   },
   "estable-espacio-tres": {
@@ -758,7 +758,7 @@
     "unit": "planets per year",
     "source": {
       "title": "NASA Exoplanet Archive · Planetary Systems Composite Data",
-      "provider": "NASA Exoplanet Archive, operated by Caltech for NASA’s Exoplanet Exploration Program.",
+      "provider": "NASA Exoplanet Archive, operated by Caltech for NASA's Exoplanet Exploration Program.",
       "license": "Public data"
     },
     "context": {
@@ -832,7 +832,7 @@
       "license": "Public data"
     },
     "context": {
-      "story": "The kilos refer to coffee before it’s brewed. A cup adds water, so the curve doesn’t measure the weight of the drink."
+      "story": "The kilos refer to coffee before it's brewed. A cup adds water, so the curve doesn't measure the weight of the drink."
     }
   },
   "estable-libros-solar-energy": {
@@ -868,7 +868,7 @@
       "license": "CC BY 3.0"
     },
     "context": {
-      "story": "The curve includes technical and popular writing. A mention describes the vocabulary of books; it doesn’t count as an installed panel."
+      "story": "The curve includes technical and popular writing. A mention describes the vocabulary of books; it doesn't count as an installed panel."
     }
   },
   "estable-f1-parrilla-promedio": {
@@ -888,7 +888,7 @@
   "estable-clima-alicante": {
     "es": "¿Qué temperaturas hacen por la noche en Alicante a lo largo del año?",
     "title": "How cool are nights in Alicante, Spain, over the year?",
-    "detail": "Monthly average of the daily low. AEMET, Spain’s weather agency, 1991–2020.",
+    "detail": "Monthly average of the daily low. AEMET, Spain's weather agency, 1991–2020.",
     "unit": "°C",
     "labels": [
       "January",
@@ -906,11 +906,11 @@
     ],
     "source": {
       "title": "© AEMET · Alicante",
-      "provider": "Information produced by AEMET, Spain’s State Meteorological Agency, and published by the World Meteorological Organization. 1991–2020 normals.",
+      "provider": "Information produced by AEMET, Spain's State Meteorological Agency, and published by the World Meteorological Organization. 1991–2020 normals.",
       "license": "AEMET reuse terms"
     },
     "context": {
-      "story": "The station takes its readings near the Mediterranean. The month’s daily lows are averaged, so exceptionally hot days carry little weight."
+      "story": "The station takes its readings near the Mediterranean. The month's daily lows are averaged, so exceptionally hot days carry little weight."
     }
   },
   "estable-tecnologia-fijo-no": {
@@ -966,7 +966,7 @@
   "estable-clima-igeldo-sol": {
     "es": "¿Cómo cambian las horas de sol en San Sebastián a lo largo del año?",
     "title": "How do hours of sunshine change in San Sebastián, Spain, over the year?",
-    "detail": "The month’s hours of sunshine divided by its days. AEMET, Spain’s weather agency, 1991–2020.",
+    "detail": "The month's hours of sunshine divided by its days. AEMET, Spain's weather agency, 1991–2020.",
     "unit": "hours per day",
     "labels": [
       "January",
@@ -984,11 +984,11 @@
     ],
     "source": {
       "title": "© AEMET · Donostia, Igeldo",
-      "provider": "Information produced by AEMET, Spain’s State Meteorological Agency, and published by the World Meteorological Organization. 1991–2020 normals.",
+      "provider": "Information produced by AEMET, Spain's State Meteorological Agency, and published by the World Meteorological Organization. 1991–2020 normals.",
       "license": "AEMET reuse terms"
     },
     "context": {
-      "story": "Long days don’t guarantee just as many hours of direct sunshine. Clouds show up in this measure too."
+      "story": "Long days don't guarantee just as many hours of direct sunshine. Clouds show up in this measure too."
     }
   },
   "estable-comida-mozzarella": {
@@ -1002,7 +1002,7 @@
       "license": "Public data"
     },
     "context": {
-      "story": "The kilos of mozzarella include what goes on top of a pizza and what’s sold as table cheese."
+      "story": "The kilos of mozzarella include what goes on top of a pizza and what's sold as table cheese."
     }
   },
   "estable-tecnologia-red-kr": {
@@ -1072,7 +1072,7 @@
   "estable-clima-sevilla": {
     "es": "¿Qué temperaturas hacen por la tarde en Sevilla a lo largo del año?",
     "title": "How warm are afternoons in Seville over the year?",
-    "detail": "Monthly average of the daily high. AEMET, Spain’s weather agency, 1991–2020.",
+    "detail": "Monthly average of the daily high. AEMET, Spain's weather agency, 1991–2020.",
     "unit": "°C",
     "labels": [
       "January",
@@ -1090,11 +1090,11 @@
     ],
     "source": {
       "title": "© AEMET · Seville Airport",
-      "provider": "Information produced by AEMET, Spain’s State Meteorological Agency, and published by the World Meteorological Organization. 1991–2020 normals.",
+      "provider": "Information produced by AEMET, Spain's State Meteorological Agency, and published by the World Meteorological Organization. 1991–2020 normals.",
       "license": "AEMET reuse terms"
     },
     "context": {
-      "story": "This graph averages each day’s high. The values describe the usual month for the period, even if a particular day has a different temperature."
+      "story": "This graph averages each day's high. The values describe the usual month for the period, even if a particular day has a different temperature."
     }
   },
   "estable-comida-naranja": {
@@ -1128,7 +1128,7 @@
   "estable-f1-circuitos-urbanos-promedio": {
     "es": "¿Qué sitio ganaron los circuitos urbanos en el calendario de F1?",
     "title": "How much room did street circuits gain on the F1 calendar?",
-    "detail": "Annual calendar, using F1DB’s circuit types. Each point is the average of the last 5 seasons.",
+    "detail": "Annual calendar, using F1DB's circuit types. Each point is the average of the last 5 seasons.",
     "unit": "races per season",
     "source": {
       "title": "F1DB · results and calendar",
@@ -1136,7 +1136,7 @@
       "license": "CC BY 4.0"
     },
     "context": {
-      "story": "F1DB’s classification for street circuits is applied, and the number of times they were used each season is counted."
+      "story": "F1DB's classification for street circuits is applied, and the number of times they were used each season is counted."
     }
   },
   "estable-ciudades-urbano-br": {
@@ -1150,7 +1150,7 @@
       "license": "CC BY 4.0"
     },
     "context": {
-      "story": "A town that grows and gets reclassified as urban can also push the share up. The indicator measures where people live and depends on each country’s definition."
+      "story": "A town that grows and gets reclassified as urban can also push the share up. The indicator measures where people live and depends on each country's definition."
     }
   },
   "estable-libros-internet": {
@@ -1228,7 +1228,7 @@
   "estable-mundial-media-promedio": {
     "es": "¿Se marcaban más goles por partido en los Mundiales de los años cincuenta?",
     "title": "Were more goals scored per match in the World Cups of the 1950s?",
-    "detail": "Average goals per match at each men’s World Cup. Each point is the average of the last 3 tournaments.",
+    "detail": "Average goals per match at each men's World Cup. Each point is the average of the last 3 tournaments.",
     "unit": "goals per match",
     "labels": [
       1958,
@@ -1348,7 +1348,7 @@
       "license": "CC BY 4.0"
     },
     "context": {
-      "story": "A town that grows and gets reclassified as urban can also push the share up. The indicator measures where people live and depends on each country’s definition."
+      "story": "A town that grows and gets reclassified as urban can also push the share up. The indicator measures where people live and depends on each country's definition."
     }
   },
   "estable-libros-hip-hop": {
@@ -1426,7 +1426,7 @@
       "license": "CC BY 4.0"
     },
     "context": {
-      "story": "A town that grows and gets reclassified as urban can also push the share up. The indicator measures where people live and depends on each country’s definition."
+      "story": "A town that grows and gets reclassified as urban can also push the share up. The indicator measures where people live and depends on each country's definition."
     }
   },
   "estable-espacio-lupa-acumulados": {
@@ -1436,16 +1436,16 @@
     "unit": "cumulative exoplanets",
     "source": {
       "title": "NASA Exoplanet Archive · Planetary Systems Composite Data",
-      "provider": "NASA Exoplanet Archive, operated by Caltech for NASA’s Exoplanet Exploration Program.",
+      "provider": "NASA Exoplanet Archive, operated by Caltech for NASA's Exoplanet Exploration Program.",
       "license": "Public data"
     },
     "context": {
-      "story": "A star can bend the light from a more distant source. When there’s a planet nearby, it leaves a small extra signal in the source’s brightness."
+      "story": "A star can bend the light from a more distant source. When there's a planet nearby, it leaves a small extra signal in the source's brightness."
     }
   },
   "estable-huracan-viento-promedio": {
     "es": "¿Cómo cambió el promedio de los vientos máximos de los huracanes?",
-    "title": "How did the average of hurricanes’ peak winds change?",
+    "title": "How did the average of hurricanes' peak winds change?",
     "detail": "Peak for each season, converted from knots to kilometers per hour. Each point is the average of the last 7 seasons.",
     "unit": "km/h",
     "source": {
@@ -1460,7 +1460,7 @@
   "estable-clima-valencia": {
     "es": "¿Qué temperaturas hacen por la noche en València a lo largo del año?",
     "title": "How cool are nights in Valencia, Spain, over the year?",
-    "detail": "Monthly average of the daily low. AEMET, Spain’s weather agency, 1991–2020.",
+    "detail": "Monthly average of the daily low. AEMET, Spain's weather agency, 1991–2020.",
     "unit": "°C",
     "labels": [
       "January",
@@ -1478,17 +1478,17 @@
     ],
     "source": {
       "title": "© AEMET · Valencia",
-      "provider": "Information produced by AEMET, Spain’s State Meteorological Agency, and published by the World Meteorological Organization. 1991–2020 normals.",
+      "provider": "Information produced by AEMET, Spain's State Meteorological Agency, and published by the World Meteorological Organization. 1991–2020 normals.",
       "license": "AEMET reuse terms"
     },
     "context": {
-      "story": "The average low lets you see when nights turn cold. AEMET brings together 30 years to calculate each month’s value."
+      "story": "The average low lets you see when nights turn cold. AEMET brings together 30 years to calculate each month's value."
     }
   },
   "estable-mundial-media": {
     "es": "¿Cuántos goles se marcaban en un partido típico de un Mundial?",
     "title": "How many goals were scored in a typical World Cup match?",
-    "detail": "Average goals per match at each men’s World Cup.",
+    "detail": "Average goals per match at each men's World Cup.",
     "unit": "goals per match",
     "labels": [
       1950,
@@ -1518,7 +1518,7 @@
       "license": "Public domain"
     },
     "context": {
-      "story": "Dividing by the number of matches lets you compare tournaments with different formats. Extra time counts, and penalty shootouts don’t."
+      "story": "Dividing by the number of matches lets you compare tournaments with different formats. Extra time counts, and penalty shootouts don't."
     }
   },
   "estable-tecnologia-fijo-es": {
@@ -1538,7 +1538,7 @@
   "estable-clima-zaragoza": {
     "es": "¿Qué temperaturas hacen por la tarde en Zaragoza a lo largo del año?",
     "title": "How warm are afternoons in Zaragoza, Spain, over the year?",
-    "detail": "Monthly average of the daily high. AEMET, Spain’s weather agency, 1991–2020.",
+    "detail": "Monthly average of the daily high. AEMET, Spain's weather agency, 1991–2020.",
     "unit": "°C",
     "labels": [
       "January",
@@ -1556,7 +1556,7 @@
     ],
     "source": {
       "title": "© AEMET · Zaragoza Airport",
-      "provider": "Information produced by AEMET, Spain’s State Meteorological Agency, and published by the World Meteorological Organization. 1991–2020 normals.",
+      "provider": "Information produced by AEMET, Spain's State Meteorological Agency, and published by the World Meteorological Organization. 1991–2020 normals.",
       "license": "AEMET reuse terms"
     },
     "context": {
@@ -1570,17 +1570,17 @@
     "unit": "cumulative exoplanets",
     "source": {
       "title": "NASA Exoplanet Archive · Planetary Systems Composite Data",
-      "provider": "NASA Exoplanet Archive, operated by Caltech for NASA’s Exoplanet Exploration Program.",
+      "provider": "NASA Exoplanet Archive, operated by Caltech for NASA's Exoplanet Exploration Program.",
       "license": "Public data"
     },
     "context": {
-      "story": "This series adds up the planets whose main discovery method was direct imaging. A follow-up photo of a planet discovered another way doesn’t count."
+      "story": "This series adds up the planets whose main discovery method was direct imaging. A follow-up photo of a planet discovered another way doesn't count."
     }
   },
   "estable-mundial-partidos-promedio": {
     "es": "¿Cuántos partidos incluía de media un Mundial masculino?",
-    "title": "How many matches did a men’s World Cup have on average?",
-    "detail": "Matches played at the men’s final tournament. Each point is the average of the last 3 tournaments.",
+    "title": "How many matches did a men's World Cup have on average?",
+    "detail": "Matches played at the men's final tournament. Each point is the average of the last 3 tournaments.",
     "unit": "matches per tournament",
     "labels": [
       1958,
@@ -1608,7 +1608,7 @@
       "license": "Public domain"
     },
     "context": {
-      "story": "The number refers to the final tournament’s schedule. Changes in the number of teams and in the format can make it longer."
+      "story": "The number refers to the final tournament's schedule. Changes in the number of teams and in the format can make it longer."
     }
   },
   "estable-nombres-olivia": {
@@ -1622,7 +1622,7 @@
       "license": "CC0 1.0"
     },
     "context": {
-      "story": "The figure is a number of registrations, unlike the baby name lists that show a name’s position in a ranking."
+      "story": "The figure is a number of registrations, unlike the baby name lists that show a name's position in a ranking."
     }
   },
   "estable-tecnologia-movil-br": {
@@ -1760,7 +1760,7 @@
     "unit": "cumulative exoplanets",
     "source": {
       "title": "NASA Exoplanet Archive · Planetary Systems Composite Data",
-      "provider": "NASA Exoplanet Archive, operated by Caltech for NASA’s Exoplanet Exploration Program.",
+      "provider": "NASA Exoplanet Archive, operated by Caltech for NASA's Exoplanet Exploration Program.",
       "license": "Public data"
     },
     "context": {
@@ -1856,7 +1856,7 @@
       "license": "CC0 1.0"
     },
     "context": {
-      "story": "Each point counts registrations, so a jump can combine the name’s popularity with changes in total births."
+      "story": "Each point counts registrations, so a jump can combine the name's popularity with changes in total births."
     }
   },
   "estable-tecnologia-red-br": {
@@ -1884,7 +1884,7 @@
       "license": "CC0 1.0"
     },
     "context": {
-      "story": "The curve follows how often the name appears in individual records, and it can jump even if other names’ rankings barely move."
+      "story": "The curve follows how often the name appears in individual records, and it can jump even if other names' rankings barely move."
     }
   },
   "estable-atmosfera-mauna-loa": {
@@ -1898,12 +1898,12 @@
       "license": "Public data"
     },
     "context": {
-      "story": "The annual average combines months with different concentrations. To see the swing within each year, you have to check NOAA’s monthly record."
+      "story": "The annual average combines months with different concentrations. To see the swing within each year, you have to check NOAA's monthly record."
     }
   },
   "estable-mundial-goles-promedio": {
     "es": "¿Cómo cambió el promedio de goles de un Mundial masculino?",
-    "title": "How did the average number of goals at a men’s World Cup change?",
+    "title": "How did the average number of goals at a men's World Cup change?",
     "detail": "Total goals in the tournament, including extra time. Each point is the average of the last 3 tournaments. The series runs through 2022.",
     "unit": "goals per tournament",
     "labels": [
@@ -1931,7 +1931,7 @@
       "license": "Public domain"
     },
     "context": {
-      "story": "Each tournament’s total includes extra time. Shootouts are tallied separately. With more matches to play, there are also more chances to score."
+      "story": "Each tournament's total includes extra time. Shootouts are tallied separately. With more matches to play, there are also more chances to score."
     }
   },
   "estable-libros-digital-camera": {
@@ -1995,7 +1995,7 @@
       "license": "CC BY 4.0"
     },
     "context": {
-      "story": "A town that grows and gets reclassified as urban can also push the share up. The indicator measures where people live and depends on each country’s definition."
+      "story": "A town that grows and gets reclassified as urban can also push the share up. The indicator measures where people live and depends on each country's definition."
     }
   },
   "estable-nombres-valentina": {
@@ -2187,7 +2187,7 @@
       "license": "CC BY 3.0"
     },
     "context": {
-      "story": "Lowercase “hamburger” is the form searched for. The figure describes books, including cookbooks and stories, and is divided by the year’s total words."
+      "story": "Lowercase “hamburger” is the form searched for. The figure describes books, including cookbooks and stories, and is divided by the year's total words."
     }
   },
   "estable-libros-surfboard": {

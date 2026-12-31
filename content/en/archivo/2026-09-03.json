@@ -4,8 +4,8 @@
   "questions": {
     "archivo-2026-09-03-1": {
       "revision": 1,
-      "tag": "Real Madrid’s long line",
-      "title": "If all of Real Madrid’s club members stood in line, how many kilometers long would it be?",
+      "tag": "Real Madrid's long line",
+      "title": "If all of Real Madrid's club members stood in line, how many kilometers long would it be?",
       "detail": "Every member of Real Madrid, single file, no cutting. Each one takes up 50 cm, scarf included.",
       "unit": "km",
       "math": "The club had 98,272 members according to its president at the 2025 General Assembly. 98,272 × 0.5 m = 49,136 m ≈ 49.1 km.",
@@ -13,7 +13,7 @@
       "confidence": "Documented figure + model",
       "sources": [
         {
-          "title": "Real Madrid · Florentino Pérez’s speech at the 2025 Ordinary General Assembly",
+          "title": "Real Madrid · Florentino Pérez's speech at the 2025 Ordinary General Assembly",
           "fact": "“The almost 100,000 members of Real Madrid, exactly 98,272 members.”"
         }
       ],
@@ -26,7 +26,7 @@
         ]
       },
       "calc": {
-        "intro": "Multiply the members by each one’s space and convert meters to kilometers.",
+        "intro": "Multiply the members by each one's space and convert meters to kilometers.",
         "rows": [
           {
             "label": "Real Madrid members",
@@ -47,7 +47,7 @@
     "archivo-2026-09-03-2": {
       "revision": 1,
       "tag": "Invisible bottles",
-      "title": "How many 1.5 L bottles’ worth of water does each person in Spain use at home per day?",
+      "title": "How many 1.5 L bottles' worth of water does each person in Spain use at home per day?",
       "detail": "Showers, toilet flushes, dishes, and the pot of chickpeas. All the water that comes into the home, measured in 1.5 L bottles.",
       "unit": "bottles",
       "math": "Households used 128 liters per person per day in 2024. 128 ÷ 1.5 = 85.3 bottles.",
@@ -63,8 +63,8 @@
         "heading": "Think of the shower and the toilet",
         "steps": [
           "We drink a liter or two, but at home we use far more. A quick sum: a 5-minute shower is already about 50 liters.",
-          "A shower, a few flushes, the kitchen, and the washing machine add up to a bit over 100 liters. That’s about 70–80 bottles.",
-          "INE, Spain’s statistics office, gives 128 liters per person per day in 2024: 85.3 bottles. Take long showers or water the garden and it shoots up; with a yard and a pool, don’t even ask."
+          "A shower, a few flushes, the kitchen, and the washing machine add up to a bit over 100 liters. That's about 70–80 bottles.",
+          "INE, Spain's statistics office, gives 128 liters per person per day in 2024: 85.3 bottles. Take long showers or water the garden and it shoots up; with a yard and a pool, don't even ask."
         ]
       }
     },
@@ -72,14 +72,14 @@
       "revision": 2,
       "tag": "Ninety-minute paycheck",
       "title": "How many euros does Cristiano Ronaldo earn while a soccer match is being played?",
-      "detail": "We spread what Cristiano earned in a year, salary and endorsements, over every minute of the year, then count the 90 minutes of a match. No stoppage time: the ref doesn’t pay him extra.",
+      "detail": "We spread what Cristiano earned in a year, salary and endorsements, over every minute of the year, then count the 90 minutes of a match. No stoppage time: the ref doesn't pay him extra.",
       "unit": "euros",
-      "math": "Forbes estimates that he earned $300 million between May 2025 and May 2026. At the European Central Bank (ECB) rate for December 24, 2026 ($1.0695/€), that’s about €280.5 million. A year has 365 × 24 × 60 = 525,600 minutes: 280,504,909 ÷ 525,600 × 90 ≈ €48,032.",
+      "math": "Forbes estimates that he earned $300 million between May 2025 and May 2026. At the European Central Bank (ECB) rate for December 24, 2026 ($1.0695/€), that's about €280.5 million. A year has 365 × 24 × 60 = 525,600 minutes: 280,504,909 ÷ 525,600 × 90 ≈ €48,032.",
       "assumptions": "Income before taxes and fees, spread evenly over every minute of the year. The euro-dollar rate is for December 24, 2026; on another date the figure could shift by a few thousand euros.",
       "confidence": "Documented figure + model",
       "sources": [
         {
-          "title": "Forbes Australia · The World’s 10 Highest-Paid Athletes 2026",
+          "title": "Forbes Australia · The World's 10 Highest-Paid Athletes 2026",
           "fact": "Cristiano Ronaldo earned about $300 million (235 on the field and 65 off it) between May 1, 2025, and May 1, 2026."
         },
         {
