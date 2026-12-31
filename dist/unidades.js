@@ -140,5 +140,8 @@
     },true);
   }
 
-  root.Unidades={sistema,elegir,abrir,aOriginal,original,nombre,escala,apuntar,resultado,control,etiqueta,elegida};
+  // Al cerrar sesión, lo que no se pudo guardar tampoco queda para quien entre después (el sistema elegido es del aparato).
+  const forget=()=>{delete memoria[RESPUESTAS]};
+
+  root.Unidades={sistema,elegir,abrir,aOriginal,original,nombre,escala,apuntar,resultado,control,etiqueta,elegida,forget};
 })(typeof window!=='undefined'?window:globalThis);

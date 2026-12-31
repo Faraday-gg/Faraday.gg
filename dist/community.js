@@ -147,7 +147,7 @@ function leaveAccount(player){
 }
 function forgetDays(){
   try{for(const key of Object.keys(localStorage))if(LEAVING.test(key))localStorage.removeItem(key)}catch{}
-  globalThis.Pistas?.forget();sessionGuesses.clear();if(typeof forgetWorkspaces==='function')forgetWorkspaces();if(typeof renderWeek==='function')renderWeek();
+  globalThis.Pistas?.forget();globalThis.Unidades?.forget();sessionGuesses.clear();if(typeof forgetWorkspaces==='function')forgetWorkspaces();if(typeof renderWeek==='function')renderWeek();
 }
 function newNickname(){
   const name='Jugador '+(100+Math.floor(Math.random()*900));
