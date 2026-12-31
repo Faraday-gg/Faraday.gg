@@ -201,6 +201,10 @@
     "400 40px Geist",
     "500 40px Geist"
   ],
+  "dist/sw.js": [
+    "Te han retado a un duelo",
+    "Ese reto ya ha caducado. Puedes devolverlo."
+  ],
   "lib/api.mjs": [
     "Jugador",
     "Generación automática no configurada",

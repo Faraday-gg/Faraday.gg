@@ -171,8 +171,8 @@ try{
     }
     for(const uno of chats)assert.deepEqual(uno,['Te reto a un duelo de Traza la tendencia.','I challenge you to a Trace the Trend duel.']);
     // Los avisos enteros: el de un reto y el del resumen, en el idioma de quien los recibe.
-    const vistos=[],aparato={id:'a',vinculo:'v',tipo:'ios',zona:'Europe/Madrid',visto:ahora},perfil=(player_hash,name)=>({player_hash,name,show_activity:true});
-    const avisos=createAvisos({scope:'publico',now:()=>ahora,log:error=>{throw Error(error)},idiomaDeJugador:async uno=>uno==='ana'?'en':'es',push:{ios:true,send:async(todos,{titulo,texto})=>{vistos.push(titulo+' / '+texto);return todos.map(()=>'ok')}},
+    const vistos=[],tardes=[],aparato={id:'a',vinculo:'v',tipo:'ios',zona:'Europe/Madrid',visto:ahora},perfil=(player_hash,name)=>({player_hash,name,show_activity:true});
+    const avisos=createAvisos({scope:'publico',now:()=>ahora,log:error=>{throw Error(error)},idiomaDeJugador:async uno=>uno==='ana'?'en':'es',push:{ios:true,send:async(todos,{titulo,texto,idioma,tarde})=>{vistos.push(titulo+' / '+texto);tardes.push([idioma,tarde]);return todos.map(()=>'ok')}},
       moderation:{silenced:async()=>false,blocked:async()=>new Set()},leagues:{results:async quienes=>Object.fromEntries(quienes.map(uno=>[uno,Object.fromEntries([-1,0].map(n=>[new Date(ahora+n*86400000).toISOString().slice(0,10),['ana','beto'].includes(uno)?2:1]))]))},
       social:{friends:async()=>['x','y','z'].map(uno=>({first_player:'ana',second_player:uno})),profiles:async()=>[perfil('x','Caro'),perfil('y','Dani'),perfil('z','Eva')]},
       store:{ready:async()=>{},purge:async()=>{},prefs:async()=>({duelo:'sí',superado:'sí'}),devices:async()=>[aparato],wait:async()=>{},reserve:async()=>1,release:async()=>{},waiting:async function*(){},overtaken:async function*(){yield [{player:'ana',zona:'Europe/Madrid'}]}}});
@@ -180,8 +180,10 @@ try{
     await avisos.challenge({from:'x',to:'ana',name:'',game:'traza',code:'ABC234'});await en(()=>avisos.challenge({from:'x',to:'beto',name:'',game:'traza',code:'ABC234'}));
     const suyas=inglés['srv-avisos'];
     assert.deepEqual(vistos.splice(0),[turno.map(una=>rellena(suyas[una],'A friend','Trace the Trend')).join(' / '),turno.map(una=>rellena(una,'Un amigo','Traza la tendencia')).join(' / ')]);
+    // Y lo que enseña el navegador si el reto llega tarde.
+    assert.deepEqual(tardes.splice(0),[['en',{titulo:"You've been challenged to a duel",texto:'That challenge has expired. You can send one back.'}],['es',{titulo:'Te han retado a un duelo',texto:'Ese reto ya ha caducado. Puedes devolverlo.'}]]);
     const hora=ahora;ahora=[17,18].map(h=>Date.parse(`${real.id}T${h}:10:00Z`)).find(uno=>new Intl.DateTimeFormat('es-ES',{hour:'numeric',timeZone:'Europe/Madrid'}).format(uno)==='19');aparato.visto=ahora;
-    await avisos.tick();ahora=hora;assert.equal(vistos.length,1);assert.match(vistos[0],/Caro and 2 more friends finished ahead/);
+    await avisos.tick();ahora=hora;assert.equal(vistos.length,1);assert.match(vistos[0],/Caro and 2 more friends finished ahead/);assert.deepEqual(tardes,[['en',undefined]]);
     // La misma cantidad de huecos con nombre en las dos lenguas.
     for(const [es,suya] of Object.entries(suyas))assert.deepEqual((suya.match(/\{\w+\}/g)||[]).sort(),(es.match(/\{\w+\}/g)||[]).sort(),es);
     // Una sanción lleva la fecha en su idioma, y a quien juega en inglés le vale el nombre que ha visto.
