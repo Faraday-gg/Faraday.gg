@@ -94,8 +94,14 @@ Lo usa quien traduzca o revise. Si un término no está, se decide una vez, se a
 | cofre | chest | |
 | Común, Especial, Rara, Épica, Legendaria, Exclusiva | Common, Special, Rare, Epic, Legendary, Exclusive | Rarezas |
 | Mercado · subasta · puja | Market · auction · bid | |
-| orden de compra · intercambio | buy order · trade | |
+| orden de compra (en pantalla, «oferta») · intercambio | offer · trade | |
 | vitrina · artículo de colección · edición | showcase · collectible · edition | |
+| unidad (ejemplar numerado) · número bajo | copy · low number | |
+| Comprar ya · comprador · vendedor | Buy now · buyer · seller | |
+| anuncio o lote del mercado · poner en venta · retirar de la venta | listing · list for sale · take down | |
+| puja actual · puja mínima · precio inicial · te han superado | current bid · minimum bid · starting price · outbid | |
+| faradios apartados · comisión · valor orientativo | on hold · fee · estimated value | |
+| deseados · coleccionistas | wishlist · collectors | |
 | Plus | Plus | |
 | anuncio | ad | |
 | avisos · recordatorio | notifications · reminder | |

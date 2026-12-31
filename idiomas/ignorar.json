@@ -1,5 +1,24 @@
 {
+  "dist/market.js": [
+    "sin saber",
+    "ABC123",
+    "Jugador"
+  ],
   "dist/pistas.js": [
     "cero dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince veinte treinta cuarenta cincuenta sesenta setenta ochenta noventa cien ciento cientos mil miles millón millones billón billones mitad doble triple tercio cuarto docena docenas"
+  ],
+  "lib/ascension.mjs": [
+    "Alias ambiguo en Ascensión: …/…",
+    "Ascensión necesita al menos siete categorías",
+    "Categoría de Ascensión no válida o repetida",
+    "Categoría vacía de Ascensión: …",
+    "Faltan fuentes de Ascensión: …",
+    "Respuesta de Ascensión no válida: …",
+    "Alias de Ascensión no válido: …",
+    "Rareza extrema de Ascensión no válida: …",
+    "Respuesta repetida en Ascensión: …",
+    "Dificultad editorial de Ascensión no válida",
+    "Categoría de Ascensión sin respuesta de cumbre: …",
+    "Categoría de Ascensión con más de una respuesta extrema: …"
   ]
 }
