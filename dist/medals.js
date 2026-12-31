@@ -64,7 +64,7 @@
     badge('legendario','Legendario','corona','legendary','Consigue una pieza legendaria para tu avatar.'),
     badge('punta-en-blanco','De punta en blanco','pajarita','dressed','Viste a tu avatar con algo en la cabeza, gafas, cuello y un extra a la vez.'),
     badge('semana-redonda','Semana redonda','calendario','weekSet','Recoge las tres misiones de una misma semana.'),
-    badge('pionero','Pionero','bandera','pioneer','Completa un reto en 2026, el año en que nació Faraday.gg.')
+    badge('pionero','Pionero','bandera','pioneer','Completa un reto antes de que acabe 2027. Es para los primeros de Faraday.gg.')
   ];
   const ALL=[...MEDALS,...BADGES],TOTAL=ALL.reduce((sum,def)=>sum+def.goals.length,0);
   const value=(def,stats)=>{const n=Number(stats?.[def.stat]);return Number.isFinite(n)&&n>0?Math.floor(n):0};

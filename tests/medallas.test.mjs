@@ -96,4 +96,10 @@ assert.deepEqual(['racha-1','triplete','casi-4','retos-2','cerca-3'].sort((a,b)=
   assert.ok(saved>0&&saved<played&&played<painted,'showChest: guardar, abrir la animación y repintar, en ese orden');
   assert.match(show,/onClose:\(\)=>setTimeout\(\(\)=>\{refresh\(\);focusChest\(type\)\}\)/,'Al cerrar el cofre se anuncian las medallas pendientes');
 }
+// «Pionero» es la única con fecha: el año que dice su texto es el que mira el juego, y en los dos sitios donde se apunta.
+{
+  const progress=fs.readFileSync(new URL('../dist/progress.js',import.meta.url),'utf8'),until=progress.match(/const PIONEER_UNTIL='(\d{4})-12-31'/)?.[1];
+  assert.equal(until,'2027');assert.equal(progress.match(/madrid\(\)<=PIONEER_UNTIL/g).length,2);
+  assert.match(BADGES.find(def=>def.id==='pionero').text(1),new RegExp('acabe '+until));
+}
 console.log(`OK: ${TOTAL} logros (${MEDALS.length} medallas de 4 niveles y ${BADGES.length} insignias), regla, avance e identificadores.`);
