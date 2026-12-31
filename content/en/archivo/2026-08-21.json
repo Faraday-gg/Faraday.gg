@@ -1,0 +1,126 @@
+{
+  "id": "2026-08-21",
+  "theme": "A hummingbird, an ostrich, and the Trans-Siberian",
+  "questions": {
+    "archivo-2026-08-21-1": {
+      "revision": 1,
+      "tag": "Racing heart",
+      "title": "How many times does a hummingbird’s heart beat while Despacito plays?",
+      "detail": "The original version of the song, from start to finish, with the hummingbird awake and at 1,200 beats per minute. Despacito means “slowly.” The hummingbird didn’t get the memo.",
+      "unit": "beats",
+      "math": "Despacito runs 3:47, or 227 seconds. At 1,200 beats per minute: 1,200 × 227 ÷ 60 = 4,540 beats.",
+      "assumptions": "We use 1,200 beats per minute, close to the measured maximum of 1,260 and above the daytime 1,000. The running time is that of the song (3:47); the music video is longer.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Hummingbird",
+          "fact": "Hummingbirds’ heart rate can reach 1,260 beats per minute (blue-throated hummingbird); during the day it tops 1,000."
+        },
+        {
+          "title": "Wikipedia · Despacito",
+          "fact": "The song runs 3 minutes and 47 seconds."
+        }
+      ],
+      "reasoning": {
+        "heading": "Beats per song",
+        "steps": [
+          "A hummingbird’s heart beats about twenty times a second, and the song lasts almost four minutes. That will be thousands of beats.",
+          "1,000 beats per minute × 4 minutes = 4,000. The order of magnitude is a few thousand.",
+          "At 1,200 beats per minute and 3:47 of song, you get 4,540 beats. In that time, your heart barely reaches 300."
+        ]
+      }
+    },
+    "archivo-2026-08-21-2": {
+      "revision": 1,
+      "tag": "Giant omelette",
+      "title": "How many six-egg Spanish omelettes could you make with a single ostrich egg?",
+      "detail": "An average ostrich egg versus 60-gram chicken eggs, and omelettes made with six eggs. With or without onion? Spain is still arguing about that.",
+      "unit": "omelettes",
+      "math": "We take an ostrich egg of 1.4 kg (1,400 g), within the averages found in studies. At 60 g per chicken egg, that’s 23.3 eggs; at 6 eggs per omelette ≈ 3.9 omelettes.",
+      "assumptions": "Ostrich egg of 1.4 kg: study averages range from 1.2 to 1.6 kg, depending on the breed and the farm. Chicken egg of 60 g, within the European size M (53-63 g). We compare the weight of the whole egg, shell included, in both cases; the ostrich’s shell is thicker, so it would yield a little less in the pan.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Atlantis Press · Internal and External Quality Characteristics of Masai Ostrich Eggs",
+          "fact": "The studies it compares give average weights of between 1,189 and 1,630 g per ostrich egg, depending on the paper."
+        },
+        {
+          "title": "Wikipedia · Chicken egg sizes",
+          "fact": "In the EU, size M runs from 53 to 63 g and size L from 63 to 73 g."
+        }
+      ],
+      "reasoning": {
+        "heading": "Chicken eggs in one giant egg",
+        "steps": [
+          "An ostrich egg is like a small ball. It should be worth a couple dozen ordinary eggs.",
+          "24 eggs ÷ 6 = 4 omelettes. The order of magnitude: a few omelettes, not dozens.",
+          "With 1.4 kg and 60 g eggs, you get 23.3 eggs: 3.9 omelettes. Almost four, and you’ll need a very big bowl to beat it."
+        ]
+      },
+      "calc": {
+        "intro": "Convert the ostrich egg to chicken eggs and divide them into omelettes.",
+        "rows": [
+          {
+            "label": "Ostrich egg",
+            "value": "1,400 g"
+          },
+          {
+            "label": "Chicken egg",
+            "value": "÷ 60 g"
+          },
+          {
+            "label": "Eggs per omelette",
+            "value": "÷ 6"
+          }
+        ],
+        "result": "Omelettes"
+      }
+    },
+    "archivo-2026-08-21-3": {
+      "revision": 2,
+      "tag": "Binge on rails",
+      "title": "How many times could you watch every season of Friends on the Trans-Siberian from Moscow to Vladivostok?",
+      "detail": "From the platform in Moscow to the Pacific on the Rossiya train, watching Friends nonstop: 236 episodes of 22 minutes. How you doin’? In Siberia, thanks.",
+      "unit": "times",
+      "math": "The trip on the Rossiya takes 6 days, 22 h, and 17 min: 166.3 hours. Friends has 236 episodes of about 22 minutes: 5,192 min ≈ 86.5 hours. 166.3 ÷ 86.5 ≈ 1.92 times.",
+      "assumptions": "Train 002 timetable checked in December 2026; it varies by date. This is real travel time, after subtracting the 7-hour time difference between the two cities. Episodes of 22 minutes (the average is 22-23); double episodes count as two.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Tutu.ru · Moscow–Vladivostok train timetable",
+          "fact": "Train 002 Rossiya leaves Moscow at 1:00 AM and reaches Vladivostok at 6:17 AM, local time, after 6 days, 22 hours, and 17 minutes (checked in December 2026)."
+        },
+        {
+          "title": "Wikipedia · List of Friends episodes",
+          "fact": "Friends has 10 seasons and 236 episodes, averaging 22-23 minutes."
+        }
+      ],
+      "reasoning": {
+        "heading": "Train hours divided by TV hours",
+        "steps": [
+          "A week on a train is about 170 hours. Ten seasons of a half-hour comedy sounds like a lot, but it comes to a few dozen hours.",
+          "236 × 20 min ≈ 80 hours. 170 ÷ 80 ≈ 2. There’s time for the whole show more than once.",
+          "With 166.3 hours of train and 86.5 of show, you get 1.92 times. You reach the Pacific with almost 7 hours to go before Rachel gets off the plane for the second time."
+        ]
+      },
+      "calc": {
+        "intro": "Divide the minutes on the train by the minutes of the show.",
+        "rows": [
+          {
+            "label": "Trip of 6 days, 22 h, and 17 min",
+            "value": "9,977 min"
+          },
+          {
+            "label": "Episodes of Friends",
+            "value": "÷ 236"
+          },
+          {
+            "label": "Length of each episode",
+            "value": "÷ 22 min"
+          }
+        ],
+        "result": "Times through the show"
+      }
+    }
+  }
+}

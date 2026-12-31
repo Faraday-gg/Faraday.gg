@@ -1,0 +1,89 @@
+{
+  "id": "2026-08-31",
+  "theme": "Webb, Bolt, and a tortoise",
+  "questions": {
+    "archivo-2026-08-31-1": {
+      "revision": 1,
+      "tag": "Space bedding",
+      "title": "How many 150 × 200 cm bedsheets would it take to match the James Webb telescope’s sunshield?",
+      "detail": "Treat the sunshield as a rectangle, with wrinkle-free sheets and a single layer (Webb has five, but we’re not making the bed five times).",
+      "unit": "sheets",
+      "math": "The sunshield measures 21.197 × 14.162 m = 300.19 m². Each sheet covers 1.5 × 2 = 3 m²: 300.19 ÷ 3 ≈ 100.1 sheets.",
+      "assumptions": "We treat the sunshield, which is kite-shaped, as a rectangle with its maximum dimensions, and count just one of its five layers. Its real area is smaller.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "NASA · Webb’s Sunshield",
+          "fact": "Actual dimensions of the sunshield: 21.197 m × 14.162 m (69.5 × 46.5 feet)."
+        }
+      ],
+      "reasoning": {
+        "heading": "The size of a tennis court",
+        "steps": [
+          "Webb’s sunshield is huge: like a tennis court, about 20 × 14 m, about 300 m².",
+          "A double bedsheet covers 3 m². 300 divided by 3 gives about 100 sheets.",
+          "With 21.197 × 14.162 m, you get 100.1 sheets per layer. All five layers would take about 500, and the real sunshield isn’t rectangular."
+        ]
+      },
+      "image": {
+        "alt": "James Webb telescope sunshield deployed in a clean room, with technicians beside it for scale"
+      }
+    },
+    "archivo-2026-08-31-2": {
+      "revision": 1,
+      "tag": "Lightning stroll",
+      "title": "At the average speed of his 100 m record, how many seconds would Usain Bolt take to run the length of La Rambla in Barcelona?",
+      "detail": "Bolt runs all of La Rambla, from Plaça de Catalunya to the Columbus Monument, at the average speed of his 100 m record. No human statues, no café terraces, and no stopping for ice cream.",
+      "unit": "seconds",
+      "math": "World record: 100 m in 9.58 s (Berlin, 2009), an average of 10.44 m/s. La Rambla is 1.2 km long: 1,200 ÷ 10.44 ≈ 115 s.",
+      "assumptions": "He keeps up the record’s average speed, start included, for 1.2 km. No human can hold that pace beyond about 200 m.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Men’s 100 metres world record progression",
+          "fact": "Usain Bolt holds the 100 m world record at 9.58 s (Olympic Stadium, Berlin, August 16, 2009)."
+        },
+        {
+          "title": "Wikipedia · La Rambla, Barcelona",
+          "fact": "La Rambla is 1.2 km long and connects Plaça de Catalunya with the Columbus Monument."
+        }
+      ],
+      "reasoning": {
+        "heading": "Twelve 100 m records in a row",
+        "steps": [
+          "Bolt runs 100 m in under 10 s. La Rambla is a promenade a bit over a kilometer long.",
+          "1,200 m is 12 stretches of 100 m: about 12 × 10 = 120 s, a couple of minutes.",
+          "At 10.44 m/s, it takes him 115 s: less time than it takes you to order a horchata."
+        ]
+      }
+    },
+    "archivo-2026-08-31-3": {
+      "revision": 1,
+      "tag": "Marathon in no hurry",
+      "title": "How many days would it take a Galápagos giant tortoise to finish a marathon?",
+      "detail": "The tortoise covers a marathon at 0.3 km/h without stopping, day or night. No aid stations and no naps: just determination and a shell.",
+      "unit": "days",
+      "math": "A marathon is 42.195 km. At 0.3 km/h: 42.195 ÷ 0.3 ≈ 140.7 hours. 140.7 ÷ 24 ≈ 5.86 days.",
+      "assumptions": "Constant speed of 0.3 km/h, observed in walking tortoises, for 24 hours a day. In the wild they rest for many hours and cover only a few hundred meters a day.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Galápagos tortoise",
+          "fact": "They have been observed walking at 0.3 km/h."
+        },
+        {
+          "title": "Wikipedia · Marathon",
+          "fact": "The official marathon distance is 42.195 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "Tortoise pace, marathon clock",
+        "steps": [
+          "A giant tortoise walks much more slowly than a person: just a few hundred meters an hour.",
+          "At 0.3 km/h, it needs about 140 hours for 42 km. A day has 24 hours: about 6 days.",
+          "You get 5.86 days without sleep. An amateur runner finishes in about 4 hours: the tortoise arrives almost a week after they’ve taken down the finish line."
+        ]
+      }
+    }
+  }
+}

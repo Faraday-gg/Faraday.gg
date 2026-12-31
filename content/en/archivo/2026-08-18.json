@@ -1,0 +1,128 @@
+{
+  "id": "2026-08-18",
+  "theme": "Venus, the Beatles, and Popocatépetl",
+  "questions": {
+    "archivo-2026-08-18-1": {
+      "revision": 1,
+      "tag": "Never-ending day",
+      "title": "How many hours does a sidereal day on Venus last?",
+      "detail": "Measure how long Venus takes to spin around once relative to the stars, not from sunrise to sunrise. Spoiler: it spins backward.",
+      "unit": "hours",
+      "math": "NASA gives Venus a sidereal rotation period of −5,832.6 hours (the sign means retrograde rotation): about 243 Earth days.",
+      "assumptions": "We take the absolute value of the sidereal period. A solar day on Venus, from sunrise to sunrise, is shorter: 2,802 hours.",
+      "confidence": "Documented figure",
+      "sources": [
+        {
+          "title": "NASA · Venus Fact Sheet",
+          "fact": "Sidereal rotation period: −5,832.6 hours; length of day: 2,802.0 hours."
+        }
+      ],
+      "reasoning": {
+        "heading": "The sign tells you direction, not duration",
+        "steps": [
+          "To measure a sidereal day, picture a mark on the ground and wait until it faces the same distant star again.",
+          "NASA’s fact sheet gives −5,832.6 hours. The minus sign means retrograde rotation; for a duration we count 5,832.6 hours, about 243 Earth days.",
+          "If you watched the Sun instead of the stars, you’d get a solar day of about 2,802 hours. Venus moves along its orbit as it spins, so these are two different measurements."
+        ]
+      },
+      "calc": {
+        "intro": "A sidereal day ends when Venus completes one rotation relative to the stars.",
+        "rows": [
+          {
+            "label": "Sidereal rotation according to NASA",
+            "value": "−5,832.6 h"
+          },
+          {
+            "label": "Duration: the value without its sign",
+            "value": "= 5,832.6 h"
+          }
+        ],
+        "result": "Result"
+      }
+    },
+    "archivo-2026-08-18-2": {
+      "revision": 1,
+      "tag": "Liverpool marathon",
+      "title": "How many hours would it take you to listen to the Beatles’ entire studio discography?",
+      "detail": "Listen straight through the Beatles’ 13 studio albums and the Past Masters compilation, as released in the 2009 remastered box set. No skipping songs, not even Revolution 9.",
+      "unit": "hours",
+      "math": "The 2009 stereo box set, with every Beatles album, runs 10 h 19 min 33 s. In hours: 10 + 19 ÷ 60 + 33 ÷ 3,600 ≈ 10.33 hours.",
+      "assumptions": "We count the official discography released while the band existed, which brings together the 213 songs of the core catalog. The box set includes the orchestral soundtrack from Yellow Submarine and the odd repeated song, and leaves out live albums and recordings released later.",
+      "confidence": "Documented figure + conversion",
+      "sources": [
+        {
+          "title": "Wikipedia · List of songs recorded by the Beatles",
+          "fact": "The core catalog consists of 213 songs: 188 originals and 25 covers."
+        },
+        {
+          "title": "Wikipedia · The Beatles Stereo Box Set",
+          "fact": "The box set with every album in the discography (13 studio albums and Past Masters) runs 10:19:33."
+        }
+      ],
+      "reasoning": {
+        "heading": "Short songs, long catalog",
+        "steps": [
+          "The Beatles recorded about 200 songs, averaging a bit under three minutes. 200 × 3 minutes is 600 minutes: about 10 hours.",
+          "213 songs at an average of 2.8 minutes gives 596 minutes, almost exactly 10 hours.",
+          "The full box set runs 10 h 19 min 33 s: 10.33 hours. It fits into a flight from Madrid to New York with a layover, with time left to sing Hey Jude twice."
+        ]
+      },
+      "calc": {
+        "intro": "The running time of the box set in seconds, converted to hours.",
+        "rows": [
+          {
+            "label": "Running time of the box set (10 h 19 min 33 s)",
+            "value": "37,173 s"
+          },
+          {
+            "label": "Seconds in an hour",
+            "value": "÷ 3,600"
+          }
+        ],
+        "result": "Hours"
+      }
+    },
+    "archivo-2026-08-18-3": {
+      "revision": 2,
+      "tag": "Tower of phones",
+      "title": "How many iPhones, lying flat one on top of another, would reach the summit of Popocatépetl?",
+      "detail": "Stack iPhone 17s, 7.95 mm thick, from sea level to the summit of the Mexican volcano. No cases: they add bulk.",
+      "unit": "iPhones",
+      "math": "Popocatépetl rises 5,419 m above sea level. An iPhone 17 is 7.95 mm thick (0.00795 m): 5,419 ÷ 0.00795 ≈ 681,635 iPhones.",
+      "assumptions": "We count from sea level, not from the base of the volcano. We use the elevation from the 2025 edition by INEGI, Mexico’s statistics institute. Other sources differ by a few dozen meters, and the summit changes with the crater’s activity.",
+      "confidence": "Official figure + model",
+      "sources": [
+        {
+          "title": "INEGI · Geographic coordinates and elevation of the main peaks",
+          "fact": "Popocatépetl volcano has an elevation of 5,419 m above sea level."
+        },
+        {
+          "title": "Apple · iPhone 17 · Technical specifications",
+          "fact": "Thickness: 7.95 mm."
+        }
+      ],
+      "reasoning": {
+        "heading": "Millimeters vs. a mountain",
+        "steps": [
+          "A phone is less than a centimeter thick, so every meter of volcano takes more than a hundred phones.",
+          "At about 8 mm per phone, that’s 125 per meter. 5,400 m × 125 gives about 675,000 iPhones.",
+          "With INEGI’s 5,419 m and Apple’s 7.95 mm, you get 681,635 iPhones. A tower of screens over five kilometers tall, and no signal at the top."
+        ]
+      },
+      "calc": {
+        "intro": "Divide the height of the volcano by the thickness of an iPhone.",
+        "rows": [
+          {
+            "label": "Elevation of Popocatépetl",
+            "value": "5,419 m"
+          },
+          {
+            "label": "Thickness of an iPhone 17 (7.95 mm)",
+            "value": "÷ 0.00795 m"
+          }
+        ],
+        "result": "iPhones stacked"
+      }
+    }
+  }
+}

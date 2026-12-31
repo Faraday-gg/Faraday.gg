@@ -1,0 +1,100 @@
+{
+  "id": "2026-09-16",
+  "theme": "A Roomba, Times Square, and Jordan",
+  "questions": {
+    "archivo-2026-09-16-1": {
+      "revision": 1,
+      "tag": "Well-traveled vacuum",
+      "title": "How many kilometers does a robot vacuum that cleans one hour a day travel in a year?",
+      "detail": "A Roomba that sweeps for an hour a day at its top forward speed, without slowing down in corners or getting stuck under the couch. Cats ride free.",
+      "unit": "km",
+      "math": "A Roomba moves forward at 500 mm/s at most, 0.5 m/s. In an hour it covers 0.5 × 3,600 = 1,800 m. In a year: 1,800 × 365 = 657,000 m = 657 km.",
+      "assumptions": "Constant top speed; in practice it slows, turns, and stops, so the real distance is shorter. One hour of cleaning every day of the year.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Quanser · Roomba Drive (technical documentation)",
+          "fact": "The Roomba’s maximum forward and reverse speeds are 500 mm/s and −500 mm/s."
+        }
+      ],
+      "reasoning": {
+        "heading": "Convert millimeters per second to kilometers",
+        "steps": [
+          "A robot vacuum moves at a gentle pace: half a meter per second, slower than a person walking.",
+          "Half a meter per second is 1.8 km in an hour. Times 365 days, about 650 km.",
+          "The calculation gives 657 km a year: a bit more than going from Madrid to Lisbon by road, sweeping the shoulder. With real-life braking, a bit less."
+        ]
+      }
+    },
+    "archivo-2026-09-16-2": {
+      "revision": 2,
+      "tag": "Busy crossroads",
+      "title": "How many people enter Times Square per minute, on average, over the course of a day?",
+      "detail": "The most photographed crossroads on the planet, counted as if it had a turnstile. Spread the day’s pedestrians evenly over 24 hours, even though it’s emptier at four in the morning.",
+      "unit": "people/min",
+      "math": "In 2025, an average of 221,457 people a day entered Times Square. A day has 1,440 minutes: 221,457 ÷ 1,440 = 153.8 people per minute.",
+      "assumptions": "Daily average for 2025, the latest full year published, spread evenly over 24 hours. At rush hour the number multiplies, and in the small hours it drops a lot.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Times Square Alliance · 2026 Annual Report",
+          "fact": "In 2025 Times Square averaged 221,457 visitors a day, 1.2% more than in 2024."
+        },
+        {
+          "title": "Times Square Alliance · Market Research & Data",
+          "fact": "The busiest days reach 330,000 pedestrians."
+        }
+      ],
+      "reasoning": {
+        "heading": "From pedestrians per day to pedestrians per minute",
+        "steps": [
+          "Times Square gets hundreds of thousands of people a day: think 200,000 as a first try.",
+          "A day has 1,440 minutes. 200,000 ÷ 1,440 gives about 140 people per minute: more than two per second.",
+          "With 2025’s 221,457 daily visitors, you get 153.8 people per minute. On a peak day of 330,000, it would be 229."
+        ]
+      },
+      "calc": {
+        "intro": "Spread an average day’s people over the minutes in a day.",
+        "rows": [
+          {
+            "label": "People per day in 2025",
+            "value": "221,457 people"
+          },
+          {
+            "label": "Minutes in a day",
+            "value": "÷ 1,440 min"
+          }
+        ],
+        "result": "153.8 people per minute"
+      }
+    },
+    "archivo-2026-09-16-3": {
+      "revision": 1,
+      "tag": "Tower of points",
+      "title": "If every point Michael Jordan scored in the NBA were a stacked LEGO brick, how many meters tall would the tower be?",
+      "detail": "One standard LEGO brick for every point Jordan scored in the regular season, each 9.6 mm tall not counting the studs. Playoffs and sneaker ads are out.",
+      "unit": "meters",
+      "math": "Jordan scored 32,292 points in the regular season. Each LEGO brick is 9.6 mm tall. 32,292 × 9.6 = 310,003.2 mm ≈ 310 m.",
+      "assumptions": "Regular season only. Nominal height of 9.6 mm per brick, not counting the studs, which fit into the brick above.",
+      "confidence": "Documented figure",
+      "sources": [
+        {
+          "title": "Wikipedia · Michael Jordan",
+          "fact": "NBA career statistics (regular season): 32,292 points, 30.1 per game."
+        },
+        {
+          "title": "Orionrobots · LEGO specifications",
+          "fact": "A standard LEGO brick is 9.6 mm tall not counting the studs (9.582 mm measured)."
+        }
+      ],
+      "reasoning": {
+        "heading": "Count points, stack centimeters",
+        "steps": [
+          "Jordan scored more than 30,000 points. A LEGO brick is just under a centimeter tall.",
+          "30,000 centimeters is 300 meters: a real tower, not a toy.",
+          "With 32,292 points and 9.6 mm per brick, you get a 310 m tower: almost the height of the Eiffel Tower with its antenna (330 m). To step on the top brick, you’d have to jump like Jordan."
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "id": "2026-08-15",
+  "theme": "Candles, gummy bears, and the Beetle",
+  "questions": {
+    "archivo-2026-08-15-1": {
+      "revision": 1,
+      "tag": "Cake of wax",
+      "title": "If you blow out one candle for each year you turn until 80, how many kilos at most would all those candles weigh?",
+      "detail": "You put one candle on the cake when you turn one, two when you turn two, and so on up to 80. To approximate the mass, split the weight of a one-pound shipping box among its 288 candles.",
+      "unit": "kg",
+      "math": "From birthday 1 to birthday 80, that’s 3,240 candles. The box of 288 weighs one pound with packaging. Splitting its shipping weight evenly gives about 5.1 kg. The mass of the wax alone will be lower.",
+      "assumptions": "The store lists the shipping weight, which includes packaging. Dividing it by the number of candles gives an overestimate, not a measured weight of wax.",
+      "confidence": "Shipping weight + approximation",
+      "sources": [
+        {
+          "title": "WebstaurantStore · Creative Converting 2 1/2\" 24-Count Rainbow Color Spiral Candles",
+          "fact": "Case of 12 packs of 24 candles (288 candles), 2.5 inches tall, with a shipping weight of 1 lb; food-safe wax."
+        }
+      ],
+      "reasoning": {
+        "heading": "The candles weigh less than the box",
+        "steps": [
+          "Pair the first birthday with the last: 1 + 80 = 81, and so does 2 + 79. Forty pairs of 81 candles make 3,240.",
+          "The seller’s listing gives a shipping weight of one pound for 288 candles. Split among all of them, that’s about 1.58 g per candle, including its share of the packaging.",
+          "If taking off the packaging cut the mass per candle to 1 g, the cake would hold about 3.24 kg. The 5.1 kg works as an upper estimate, not as the exact weight of the wax."
+        ]
+      },
+      "calc": {
+        "intro": "Add up the candles from every birthday and use the shipping weight as an overestimate.",
+        "rows": [
+          {
+            "label": "Candles for 80 birthdays",
+            "value": "80 × 81 ÷ 2 = 3,240 candles"
+          },
+          {
+            "label": "Shipping weight per candle",
+            "value": "× (453.6 g ÷ 288 candles)"
+          },
+          {
+            "label": "Conversion to kilograms",
+            "value": "÷ 1,000 g/kg"
+          }
+        ],
+        "result": "Result"
+      }
+    },
+    "archivo-2026-08-15-2": {
+      "revision": 1,
+      "tag": "Monumental candy",
+      "title": "How many gummy bears in a line would match the Statue of Liberty from her feet to her torch?",
+      "detail": "Measure the statue without the pedestal, from the top of the base to the tip of the torch, and stack 2 cm gummy bears one on top of another. If you eat one, start over.",
+      "unit": "gummy bears",
+      "math": "From the top of the base to the torch, the statue is 46.05 m tall. A gummy bear is about 2 cm: 46.05 ÷ 0.02 ≈ 2,303 gummy bears.",
+      "assumptions": "We measure only the statue, without the stone pedestal (with it, she reaches about 93 m). We use the typical size of a gummy bear, about 2 cm; some brands’ are a bit bigger and would lower the number.",
+      "confidence": "Official figure + model",
+      "sources": [
+        {
+          "title": "National Park Service · Statue of Liberty · Statue Statistics",
+          "fact": "From the top of the base to the torch: 151′1″ (46.05 m). From heel to head: 33.86 m."
+        },
+        {
+          "title": "Wikipedia · Gummy bear",
+          "fact": "Gummy bears are approximately 2 cm long."
+        }
+      ],
+      "reasoning": {
+        "heading": "A tower of candy",
+        "steps": [
+          "Without the pedestal, the statue is like a building of about 15 stories: about 45 m. A gummy bear is a couple of centimeters.",
+          "At 50 bears per meter, 45 m calls for about 2,250 bears: a couple thousand.",
+          "With the National Park Service’s 46.05 m, you get 2,303 gummy bears: a few big bags and a very steady hand."
+        ]
+      },
+      "calc": {
+        "intro": "Divide the height of the statue by the height of a gummy bear.",
+        "rows": [
+          {
+            "label": "The statue, without its pedestal",
+            "value": "46.05 m"
+          },
+          {
+            "label": "One gummy bear",
+            "value": "÷ 0.02 m"
+          }
+        ],
+        "result": "Gummy bears"
+      },
+      "image": {
+        "alt": "The whole Statue of Liberty at dusk on her pedestal, with the torch lit"
+      }
+    },
+    "archivo-2026-08-15-3": {
+      "revision": 2,
+      "tag": "Beetles in a row",
+      "title": "How many laps around Earth would a line of every Volkswagen Beetle ever made stretch?",
+      "detail": "Line up every original Beetle ever built, bumper to bumper, and stretch them along the equator. Over the sea too. It’s a game, after all.",
+      "unit": "laps",
+      "math": "21,529,464 Beetles were built. At 4.07 m each, that’s about 87,625 km of cars. The equator measures 2 × π × 6,378.137 ≈ 40,075 km: 87,625 ÷ 40,075 ≈ 2.19 laps.",
+      "assumptions": "We use the length of the Beetle 1200, 4.07 m. Other versions are a few centimeters longer or shorter, and the result barely changes. We leave no gap between cars.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Volkswagen Newsroom · Beetle (Käfer) 1600/1600i (1970–2003)",
+          "fact": "Production ended with a total of 21,529,464 cars."
+        },
+        {
+          "title": "Volkswagen Newsroom · Vehicle data Beetle (Käfer) 1200/1200L",
+          "fact": "The Beetle 1200 is 4,070 mm long."
+        },
+        {
+          "title": "NASA · Earth Fact Sheet",
+          "fact": "Earth’s equatorial radius: 6,378.137 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "Cars lined up along the equator",
+        "steps": [
+          "More than 20 million Beetles were built, each about 4 m long: more than 80,000 km of cars.",
+          "Earth is about 40,000 km around, so the line would make about two laps.",
+          "With 21,529,464 cars at 4.07 m, you get 87,625 km: 2.19 laps around Earth. The longest and cutest traffic jam in history."
+        ]
+      },
+      "calc": {
+        "intro": "Divide the line of cars by one lap of the equator.",
+        "rows": [
+          {
+            "label": "Beetles built",
+            "value": "21,529,464"
+          },
+          {
+            "label": "Length of the Beetle 1200",
+            "value": "× 4.07 m"
+          },
+          {
+            "label": "From meters to kilometers",
+            "value": "÷ 1,000"
+          },
+          {
+            "label": "One lap of the equator, with a radius of 6,378.137 km",
+            "value": "÷ 40,075.017 km"
+          }
+        ],
+        "result": "Laps around Earth"
+      }
+    }
+  }
+}

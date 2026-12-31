@@ -1,0 +1,150 @@
+{
+  "id": "2026-09-07",
+  "theme": "CERN, dental floss, and intestines",
+  "questions": {
+    "archivo-2026-09-07-1": {
+      "revision": 1,
+      "tag": "Quantum laps",
+      "title": "How many laps per second do protons make in CERN’s Large Hadron Collider?",
+      "detail": "When the LHC is running, its protons race around a 26,659 m ring beneath the French-Swiss border at almost the speed of light. A circuit with no dangerous curves and no speed cameras.",
+      "unit": "laps/s",
+      "math": "The ring is 26,659 m around. The protons travel at practically the speed of light, 299,792,458 m/s. 299,792,458 ÷ 26,659 ≈ 11,245 laps per second.",
+      "assumptions": "Protons at the speed of light: at full energy they’re off by less than one part per million. CERN gives the same figure, 11,245 laps per second. The LHC has been shut down for upgrades since June 27, 2026, and CERN expects it to run again in mid-2030.",
+      "confidence": "Documented figure",
+      "sources": [
+        {
+          "title": "CERN · The Large Hadron Collider",
+          "fact": "Circumference: 26,659 m. Number of laps per second: 11,245. The beams travel at almost the speed of light."
+        },
+        {
+          "title": "CERN · Long Shutdown 3",
+          "fact": "The last LHC beams were dumped on June 27, 2026, and the accelerator will run again in mid-2030."
+        }
+      ],
+      "reasoning": {
+        "heading": "Light on a 27 km circuit",
+        "steps": [
+          "Light covers 300,000 km in one second. The LHC ring is about 27 km around, so it fits in many times over.",
+          "300,000 divided by 27 gives a bit more than 10,000 laps per second.",
+          "You get 11,245 laps per second: a proton makes more laps of the ring in the blink of an eye than you’ll make around your block in your whole life."
+        ]
+      },
+      "calc": {
+        "intro": "Divide the distance light covers in a second by the length of the ring.",
+        "rows": [
+          {
+            "label": "Speed of light, meters in one second",
+            "value": "299,792,458 m"
+          },
+          {
+            "label": "LHC ring",
+            "value": "÷ 26,659 m"
+          }
+        ],
+        "result": "Laps per second"
+      },
+      "image": {
+        "alt": "Satellite image of the Geneva area with a yellow circle marking the 27 km LHC ring next to the airport and Lake Geneva"
+      }
+    },
+    "archivo-2026-09-07-2": {
+      "revision": 2,
+      "tag": "A smile for miles",
+      "title": "If you flossed every night, how many kilometers of dental floss would you use in your whole life?",
+      "detail": "You floss every night, no excuses, for the 73.48 years of world life expectancy. Each time, you cut the 18 inches (45.72 cm) dentists recommend.",
+      "unit": "km",
+      "math": "Each use is 45.72 cm. Per year: 0.4572 × 365 ≈ 166.9 m. Over 73.48 years: 166.9 × 73.48 ≈ 12,262 m ≈ 12.3 km.",
+      "assumptions": "One 18-inch use a day for life, even as a baby, and world life expectancy for 2024. Starting at age 10, it would be about 10.6 km.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "American Dental Association · MouthHealthy · Flossing",
+          "fact": "It recommends breaking off about 18 inches of floss for each use."
+        },
+        {
+          "title": "World Bank · Life expectancy at birth, total (years), World",
+          "fact": "Life expectancy at birth worldwide was 73.48 years in 2024."
+        }
+      ],
+      "reasoning": {
+        "heading": "Half a meter a day for a lifetime",
+        "steps": [
+          "Each night you use very little floss, less than half a meter. But a lifetime has a lot of nights.",
+          "Half a meter a day is about 170 m a year; over 70-odd years, more than 10 km.",
+          "You get 12.3 km of dental floss: a 10K race with a warm-up of over two kilometers."
+        ]
+      },
+      "calc": {
+        "intro": "Multiply each night’s floss by every night of an average life.",
+        "rows": [
+          {
+            "label": "Floss per night, 18 inches",
+            "value": "0.4572 m"
+          },
+          {
+            "label": "Nights per year",
+            "value": "× 365"
+          },
+          {
+            "label": "World life expectancy in 2024",
+            "value": "× 73.48 years"
+          },
+          {
+            "label": "Meters in a kilometer",
+            "value": "÷ 1,000"
+          }
+        ],
+        "result": "Kilometers of dental floss"
+      }
+    },
+    "archivo-2026-09-07-3": {
+      "revision": 1,
+      "tag": "Gut check in Buenos Aires",
+      "title": "How many small intestines in a row would it take to match the height of the Obelisk of Buenos Aires?",
+      "detail": "We stretch out small intestines like ropes and hang them one after another from the tip of the Obelisk of Buenos Aires. Each intestine is 22 feet long (6.7 m). Nobody look up from Avenida 9 de Julio, please.",
+      "unit": "intestines",
+      "math": "The Obelisk is 67.5 m tall. The small intestine is about 22 feet = 6.7056 m long. 67.5 ÷ 6.7056 ≈ 10.07 intestines.",
+      "assumptions": "A stretched intestine of 22 feet; the real length varies quite a bit between people and with how it’s measured.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Cleveland Clinic · Small intestine",
+          "fact": "The small intestine is the longest part of the digestive tract: it’s about 22 feet long."
+        },
+        {
+          "title": "Wikipedia · Obelisco de Buenos Aires",
+          "fact": "It is 67.5 m tall."
+        }
+      ],
+      "reasoning": {
+        "heading": "From monument to gut",
+        "steps": [
+          "The Obelisk is like a building of about 20 stories. The small intestine is several meters long.",
+          "About 70 m divided by about 7 m gives about 10 intestines.",
+          "You get 10.07 intestines: with ten people, you’re less than half a meter short. Best not to bring it up at dinner."
+        ]
+      },
+      "calc": {
+        "intro": "Divide the height of the Obelisk by the length of one intestine.",
+        "rows": [
+          {
+            "label": "Height of the Obelisk",
+            "value": "67.5 m"
+          },
+          {
+            "label": "One intestine, in feet",
+            "value": "÷ 22"
+          },
+          {
+            "label": "Meters per foot",
+            "value": "÷ 0.3048"
+          }
+        ],
+        "result": "Intestines"
+      },
+      "image": {
+        "alt": "The Obelisk of Buenos Aires seen from below, with pedestrians and the Argentine flag beside it"
+      }
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "id": "2026-09-04",
+  "theme": "Chasquis, Minecraft, and Olympus",
+  "questions": {
+    "archivo-2026-09-04-1": {
+      "revision": 1,
+      "tag": "Inca express",
+      "title": "How many days did it take chasquis, the Inca relay runners, to carry a message from Cusco to Quito?",
+      "detail": "The chasquis ran in relays along the Inca road, from post to post, day and night. A 16th-century Spanish official wrote down how far they got in a day, according to what he was told. Messages could not be returned to sender.",
+      "unit": "days",
+      "math": "Polo de Ondegardo puts the road from Cusco to Quito at 500 leagues (about 2,500 km), and he wrote that the chasquis covered about 50 leagues (about 250 km) in a day and a night. 500 ÷ 50 = 10 days.",
+      "assumptions": "A steady pace of 50 leagues a day, as recorded by the jurist Polo de Ondegardo, with a league of about 5 km. He writes himself that the round trip between Cusco and Quito took 20 days at most, which fits our calculation. The letters he received, when the Inca system was already gone, traveled at 35 leagues a day.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Polo de Ondegardo · The notable harm of not preserving the Indians’ own laws",
+          "fact": "From Cusco to Quito is five hundred leagues. He was told that the chasquis ran fifty leagues in a day and a night, and took twenty days at most to go and come back. He received letters at a rate of thirty-five leagues."
+        },
+        {
+          "title": "Wikipedia · Chasqui",
+          "fact": "Polo de Ondegardo was a Spanish colonial jurist and official."
+        }
+      ],
+      "reasoning": {
+        "heading": "Relay running through the Andes",
+        "steps": [
+          "From Cusco to Quito there are thousands of kilometers of mountains. Mail on foot sounds like months.",
+          "But the chasquis handed over the message every few kilometers and never stopped: about 250 km a day. 2,500 km divided by 250 gives about 10 days.",
+          "You get 10 days: an Inca message crossed the Andes faster than plenty of certified letters today."
+        ]
+      },
+      "calc": {
+        "intro": "Divide the road by how far the relays got in a day and a night.",
+        "rows": [
+          {
+            "label": "Road from Cusco to Quito",
+            "value": "500 leagues"
+          },
+          {
+            "label": "Progress per day",
+            "value": "÷ 50 leagues"
+          }
+        ],
+        "result": "Days"
+      }
+    },
+    "archivo-2026-09-04-2": {
+      "revision": 1,
+      "tag": "Square world",
+      "title": "How many times does Earth’s surface fit into a Minecraft world if each block is 1 m wide?",
+      "detail": "A Minecraft Java world out to its default border, flat as a pancake and with 1 × 1 m blocks. Earth, with its total surface area, oceans included.",
+      "unit": "times",
+      "math": "The world border is 59,999,968 blocks on each side: 59,999,968² ≈ 3.6 × 10¹⁵ m². Earth has 510,072,000 km² = 5.10 × 10¹⁴ m². Ratio ≈ 7.06 times.",
+      "assumptions": "A square world with the default Java Edition border and 1 block = 1 m². Heights and caves don’t count.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Minecraft Wiki · World border",
+          "fact": "By default, the border is 29,999,984 blocks from the origin: a diameter of 59,999,968 blocks."
+        },
+        {
+          "title": "Wikipedia · Earth",
+          "fact": "Earth’s total surface area: 510,072,000 km²."
+        }
+      ],
+      "reasoning": {
+        "heading": "Square the side",
+        "steps": [
+          "A Minecraft world reaches 30 million blocks from the center in each direction: 60,000 km on each side if every block is a meter.",
+          "60,000 km squared is 3.6 billion km². Earth is around 500 million km², so it fits about 7 times.",
+          "The precise calculation gives 7.06 Earths. And even so, most players never get past their wooden house and the mine next door."
+        ]
+      }
+    },
+    "archivo-2026-09-04-3": {
+      "revision": 1,
+      "tag": "Mountain of mountains",
+      "title": "How many stacked Mount Everests would it take to match the height of Olympus Mons on Mars?",
+      "detail": "We stack Everests, summit upon summit, until we match the height of Olympus Mons above Mars’s reference level. Sherpas charge extra.",
+      "unit": "Everests",
+      "math": "Olympus Mons rises 21,287 m above Mars’s reference level (MOLA measurement). Everest is 8,848.86 m tall. 21,287 ÷ 8,848.86 ≈ 2.41 Everests.",
+      "assumptions": "We compare the volcano’s height above the Martian reference level with Everest’s height above sea level. Measured from the plains around it, the rise is close to 26 km: almost 3 Everests.",
+      "confidence": "Documented figure",
+      "sources": [
+        {
+          "title": "Wikipedia · Olympus Mons",
+          "fact": "According to the MOLA altimeter, it stands 21.287 km above the reference level; from the plains of Amazonis the rise is close to 26 km."
+        },
+        {
+          "title": "Wikipedia · Mount Everest",
+          "fact": "Its official height is 8,848.86 m, announced by Nepal and China in December 2020."
+        }
+      ],
+      "reasoning": {
+        "heading": "Earth’s highest mountain as a ruler",
+        "steps": [
+          "Olympus Mons is the tallest volcano in the solar system. Everest is just shy of 9 km.",
+          "If the Martian volcano tops 20 km, a bit more than two Everests fit.",
+          "With 21,287 m, you get 2.41 Everests: on Mars, the roof of the world is only the first floor."
+        ]
+      },
+      "calc": {
+        "intro": "Divide the height of the volcano by the height of Everest.",
+        "rows": [
+          {
+            "label": "Olympus Mons",
+            "value": "21,287 m"
+          },
+          {
+            "label": "Everest",
+            "value": "÷ 8,848.86 m"
+          }
+        ],
+        "result": "Everests stacked"
+      },
+      "image": {
+        "alt": "View of Olympus Mons, the enormous Martian volcano with its caldera at the summit"
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "2026-08-22",
+  "theme": "Blood, a long jump, and the Mosque of Córdoba",
+  "questions": {
+    "archivo-2026-08-22-1": {
+      "revision": 1,
+      "tag": "Red refreshment",
+      "title": "How many soda cans would you fill with all the blood in an adult?",
+      "detail": "It’s pure arithmetic, no draining anyone: a 65 kg person and 330 ml cans. Hold the fizz, please.",
+      "unit": "cans",
+      "math": "A 65 kg person has about 5 liters of blood. A standard can in Europe is 330 ml: 5,000 ÷ 330 ≈ 15.2 cans.",
+      "assumptions": "We use the 65 kg example; blood is roughly 1/13 of body weight, so it varies from person to person.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Comunidad de Madrid · Blood donation",
+          "fact": "Blood is 1/13 of body weight: about 5 liters in a 65 kg person."
+        },
+        {
+          "title": "Wikipedia · Drink can",
+          "fact": "In Europe, the standard can is 330 ml."
+        }
+      ],
+      "reasoning": {
+        "heading": "Liters divided by cans",
+        "steps": [
+          "An adult carries a few liters of blood, and a can is a third of a liter. That should be a good dozen cans.",
+          "5 liters × 3 cans per liter = 15 cans. The order of magnitude: about fifteen.",
+          "With 5,000 ml and 330 ml cans, you get 15.2 cans. A twelve-pack and a few loose ones."
+        ]
+      }
+    },
+    "archivo-2026-08-22-2": {
+      "revision": 1,
+      "tag": "Record leap",
+      "title": "How many large pizzas in a row does the world long jump record measure?",
+      "detail": "Mike Powell’s jump in Tokyo in 1991, measured in 40 cm family-size pizzas laid in a row, edge to edge. No eating any before you’ve measured.",
+      "unit": "pizzas",
+      "math": "The world record is 8.95 m. With 40 cm pizzas (0.40 m): 8.95 ÷ 0.40 ≈ 22.4 pizzas.",
+      "assumptions": "A family-size pizza 40 cm across, an assumption for the game: “family size” varies by pizzeria.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Men’s long jump world record progression",
+          "fact": "The world record is 8.95 m, set by Mike Powell (USA) in Tokyo on August 30, 1991."
+        }
+      ],
+      "reasoning": {
+        "heading": "Meters divided by pizzas",
+        "steps": [
+          "A record jump is almost the length of two cars; a large pizza, less than half a meter. A couple dozen should fit.",
+          "9 m ÷ 0.4 m = 22.5. The order of magnitude: about twenty pizzas.",
+          "With 8.95 m, you get 22.4 pizzas. A whole birthday party cleared in a single jump."
+        ]
+      }
+    },
+    "archivo-2026-08-22-3": {
+      "revision": 1,
+      "tag": "Monumental dusting",
+      "title": "If you cleaned one column every 15 minutes, how many hours would it take to clean all the columns in the Mosque–Cathedral of Córdoba?",
+      "detail": "Feather duster, ladder, and no breaks. Only the columns still standing today count.",
+      "unit": "hours",
+      "math": "The building still has about 850 columns of jasper, onyx, marble, granite, and porphyry. 850 × 15 minutes = 12,750 minutes; divided by 60, 212.5 hours.",
+      "assumptions": "We take 850 columns; other sources cite 856. We assume 15 minutes per column, with no walking or breaks.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Mosque–Cathedral of Córdoba",
+          "fact": "The current building has approximately 850 columns of jasper, onyx, marble, granite, and porphyry; the original mosque had about 120."
+        }
+      ],
+      "reasoning": {
+        "heading": "Count the forest, not the tree",
+        "steps": [
+          "The prayer hall is a forest of columns that seems to go on forever. A reasonable first guess would be a few hundred, maybe a thousand.",
+          "Four columns an hour: a thousand columns would be 250 hours, more than ten days straight with the duster.",
+          "With the 850 or so columns still there, you get 212.5 hours. If you count 856, as many guidebooks do, it goes up by barely an hour and a half."
+        ]
+      },
+      "image": {
+        "alt": "Forest of columns and two-tone arches inside the Mosque of Córdoba"
+      }
+    }
+  }
+}

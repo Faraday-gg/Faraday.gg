@@ -1,0 +1,134 @@
+{
+  "id": "2026-08-20",
+  "theme": "El Chavo, the fridge, and the 4004",
+  "questions": {
+    "archivo-2026-08-20-1": {
+      "revision": 1,
+      "tag": "Sitcom marathon",
+      "title": "How many hours would it take you to watch every episode of the classic Mexican sitcom El Chavo del Ocho?",
+      "detail": "Every episode aired between 1973 and 1980, one after another, each in its half-hour slot. As El Chavo would say, we did it on purpose by accident.",
+      "unit": "hours",
+      "math": "The press usually counts 290 episodes, and each one filled a half-hour slot: 290 × 30 min = 8,700 min; 8,700 ÷ 60 = 145 hours.",
+      "assumptions": "There’s no official episode count: depending on the source, it runs from 283 to 312. We use 290, the figure the press repeats most. Each episode fills its half-hour slot; without ads it’s a bit shorter.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "La Prensa · Ten fun facts about El Chavo del 8",
+          "fact": "It aired from February 26, 1973, to January 7, 1980, with a total of 290 episodes."
+        },
+        {
+          "title": "Merca2.0 · How many episodes does Chespirito’s “Sin querer queriendo” have?",
+          "fact": "It counts 312 episodes of El Chavo del 8 between 1973 and 1980."
+        },
+        {
+          "title": "SensaCine · El Chavo del Ocho",
+          "fact": "Its page for the show counts 283 episodes."
+        }
+      ],
+      "reasoning": {
+        "heading": "Episodes by the half hour",
+        "steps": [
+          "Seven years of the show, with dozens of episodes per season: a few hundred episodes of under an hour. That’s hundreds of hours, not thousands.",
+          "300 episodes × half an hour = 150 hours. About six days straight without sleep in front of El Chavo’s barrel.",
+          "With 290 half-hour episodes, you get 145 hours. Without the ads it would drop a little, but El Chavo’s beloved ham sandwich is nonnegotiable."
+        ]
+      },
+      "calc": {
+        "intro": "Convert the episodes to hours of airtime.",
+        "rows": [
+          {
+            "label": "Episodes aired",
+            "value": "290"
+          },
+          {
+            "label": "Minutes per slot",
+            "value": "× 30"
+          },
+          {
+            "label": "Minutes in an hour",
+            "value": "÷ 60"
+          }
+        ],
+        "result": "Hours of marathon"
+      }
+    },
+    "archivo-2026-08-20-2": {
+      "revision": 2,
+      "tag": "What did I come here for?",
+      "title": "If you stare inside for ten seconds every time you open the fridge, how many days of your life will you spend looking into it?",
+      "detail": "Twenty openings a day from age 5 to average life expectancy in Spain, ten seconds each. Staring longer won’t make food appear.",
+      "unit": "days",
+      "math": "Life expectancy at birth is 84.05 years (INE, Spain’s statistics office, 2025). From age 5, that leaves 79.05 years × 365.25 days × 20 openings ≈ 577,460 openings. At 10 seconds each, that’s 5,774,603 s; divided by the 86,400 s in a day ≈ 66.8 days.",
+      "assumptions": "Twenty openings a day and ten seconds per opening are assumptions, not statistics. We count from age 5 to average life expectancy at birth.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "INE · Vital Statistics and Basic Demographic Indicators 2025",
+          "fact": "Life expectancy at birth in Spain was 84.05 years in 2025."
+        }
+      ],
+      "reasoning": {
+        "heading": "Seconds that turn into days",
+        "steps": [
+          "Ten seconds seems like nothing, but twenty times a day for eighty years adds up. It has to be more than a few days.",
+          "20 × 10 s = 200 s a day, about 3 minutes. 3 minutes × 365 × 80 years ≈ 88,000 minutes, about 60 days.",
+          "With 79.05 years of fridge, you get 66.8 days: more than two months of your life with the door open and the light on."
+        ]
+      },
+      "calc": {
+        "intro": "Add up the seconds from every opening and convert them to days.",
+        "rows": [
+          {
+            "label": "Life expectancy in Spain in 2025",
+            "value": "84.05 years"
+          },
+          {
+            "label": "Age at first opening",
+            "value": "− 5 years"
+          },
+          {
+            "label": "Days in an average year",
+            "value": "× 365.25"
+          },
+          {
+            "label": "Openings per day",
+            "value": "× 20"
+          },
+          {
+            "label": "Seconds per opening",
+            "value": "× 10 s"
+          },
+          {
+            "label": "Seconds in a day",
+            "value": "÷ 86,400"
+          }
+        ],
+        "result": "Days staring into the fridge"
+      }
+    },
+    "archivo-2026-08-20-3": {
+      "revision": 1,
+      "tag": "Miniature chips",
+      "title": "How many Intel 4004 processors would it take to match the transistors in a modern 50-billion-transistor chip?",
+      "detail": "Gather Intel 4004 processors from 1971 until you match the transistors in a modern chip with 50 billion. You’ll need a very big outlet.",
+      "unit": "processors",
+      "math": "The Intel 4004 had 2,300 transistors. 50,000,000,000 ÷ 2,300 ≈ 21,739,130 processors.",
+      "assumptions": "The modern chip with 50 billion transistors is a round reference; today’s processors range from a few billion to more than a hundred billion.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Intel 4004",
+          "fact": "The Intel 4004 contained 2,300 transistors."
+        }
+      ],
+      "reasoning": {
+        "heading": "Divide transistors by transistors",
+        "steps": [
+          "The first commercial microprocessor had a few thousand transistors, and today’s have tens of billions. The division gives tens of millions.",
+          "50 billion ÷ 2,000 would be 25 million; with 2,300 the number drops a little.",
+          "The result is 21,739,130 4004 processors. Half a century of miniaturization in a single number."
+        ]
+      }
+    }
+  }
+}

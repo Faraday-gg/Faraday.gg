@@ -1,0 +1,108 @@
+{
+  "id": "2026-09-02",
+  "theme": "A Tesla, a brain, and Big Ben",
+  "questions": {
+    "archivo-2026-09-02-1": {
+      "revision": 1,
+      "tag": "Car batteries",
+      "title": "How many AA batteries would it take to match the battery of a Tesla Model 3?",
+      "detail": "We swap the 75 kWh battery of a Tesla Model 3 Long Range for supermarket AA batteries, 1.5 V and 2,500 mAh. No wires, no soldering: just a very heavy trunk.",
+      "unit": "batteries",
+      "math": "A 1.5 V, 2,500 mAh AA battery holds 1.5 × 2.5 = 3.75 Wh. The car battery has 75 kWh = 75,000 Wh. 75,000 ÷ 3.75 = 20,000 batteries.",
+      "assumptions": "75 kWh battery from the Model 3 Long Range up to 2020; current versions range from about 57.5 to 82 kWh. A 2,500 mAh alkaline battery, within the typical range of 1,700–2,850 mAh; under heavy loads it would deliver much less.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Tesla Model 3",
+          "fact": "The Model 3 Long Range had a 75 kWh battery until 2020 and an 82 kWh one from 2021."
+        },
+        {
+          "title": "Wikipedia · AA battery",
+          "fact": "Alkaline AA batteries have a nominal 1.5 V and a capacity of 1,700 to 2,850 mAh."
+        }
+      ],
+      "reasoning": {
+        "heading": "Tiny watt-hours vs. a whole car",
+        "steps": [
+          "An AA battery holds very little energy: just a few watt-hours. An electric car holds tens of thousands.",
+          "75,000 Wh divided by about 4 Wh per battery gives about 19,000 batteries: tens of thousands.",
+          "You get 20,000 batteries, and single-use ones at that. At least you can recharge the Tesla."
+        ]
+      }
+    },
+    "archivo-2026-09-02-2": {
+      "revision": 1,
+      "tag": "Bright idea",
+      "title": "How many 8 W LED bulbs could you light with the power your brain uses?",
+      "detail": "Your brain guzzles energy nonstop, even while you’re watching cat videos. Assume a diet of 2,000 kcal a day, with the brain taking 20%. LED bulbs of 8 W.",
+      "unit": "bulbs",
+      "math": "20% of 2,000 kcal is 400 kcal a day = 400 × 4,184 J = 1,673,600 J. Spread over 86,400 s, that’s about 19.4 W. 19.4 ÷ 8 ≈ 2.42 bulbs.",
+      "assumptions": "A 2,000 kcal diet and a constant 20% used by the brain. This is average power: your brain doesn’t spike dramatically when you do a sudoku.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "PNAS (via PubMed Central) · Raichle and Gusnard, “Appraising the brain’s energy budget”",
+          "fact": "The brain makes up 2% of body weight but uses around 20% of the body’s oxygen and, therefore, of its calories."
+        }
+      ],
+      "reasoning": {
+        "heading": "Turn calories into watts",
+        "steps": [
+          "Thinking is tiring, but your brain isn’t an oven. A quick guess: something like a light bulb or two.",
+          "2,000 kcal a day is about 100 W on average for the whole body. 20% of that is about 20 W: two and a half LED bulbs.",
+          "The precise calculation gives 19.4 W and 2.42 bulbs of 8 W. If you eat more or less, the number moves in proportion; what doesn’t change is that your brain never switches off, not even when you sleep."
+        ]
+      },
+      "calc": {
+        "intro": "Convert the brain’s calories to watts and divide by one bulb.",
+        "rows": [
+          {
+            "label": "Energy per day",
+            "value": "2,000 kcal"
+          },
+          {
+            "label": "The brain’s share",
+            "value": "× 0.2"
+          },
+          {
+            "label": "Joules per kilocalorie",
+            "value": "× 4,184"
+          },
+          {
+            "label": "Seconds in a day",
+            "value": "÷ 86,400"
+          },
+          {
+            "label": "Power of one bulb",
+            "value": "÷ 8 W"
+          }
+        ],
+        "result": "Bulbs"
+      }
+    },
+    "archivo-2026-09-02-3": {
+      "revision": 1,
+      "tag": "Chimes in bulk",
+      "title": "In Spain, people eat twelve grapes to midnight’s twelve chimes on New Year’s Eve. How many New Year’s Eves would a year of Big Ben’s hourly strikes cover?",
+      "detail": "Big Ben’s great bell strikes once at one, twice at two… and twelve times at twelve, twice a day, all year. Each New Year’s Eve takes twelve strikes, one per grape.",
+      "unit": "New Year’s Eves",
+      "math": "From 1 to 12, that’s 1 + 2 + … + 12 = 78 strikes. Twice around a day: 156. × 365 = 56,940 strikes a year. 56,940 ÷ 12 = 4,745 New Year’s Eves.",
+      "assumptions": "Only the great bell on the hour, every day of the year; the quarter chimes don’t count. We ignore shutdowns for restoration, like the silence from 2017 to 2022.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Big Ben",
+          "fact": "The Great Bell strikes the number of the hour (twelve times at twelve o’clock), and four smaller bells chime the quarters."
+        }
+      ],
+      "reasoning": {
+        "heading": "Add up the hours and share them out in grapes",
+        "steps": [
+          "Big Ben strikes a lot: every hour, as many times as the clock says.",
+          "One 12-hour round is 78 strikes; a day, about 150; a year, more than 50,000. Divided by 12 grapes, a few thousand New Year’s Eves.",
+          "You get 4,745 New Year’s Eves: enough grapes to ring in the New Year until the 68th century."
+        ]
+      }
+    }
+  }
+}

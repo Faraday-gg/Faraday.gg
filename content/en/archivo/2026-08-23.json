@@ -1,0 +1,118 @@
+{
+  "id": "2026-08-23",
+  "theme": "Paris, YouTube, and Tokyo",
+  "questions": {
+    "archivo-2026-08-23-1": {
+      "revision": 2,
+      "tag": "Standing room only",
+      "title": "How many cities the size of Paris would it take to fit all of humanity standing up?",
+      "detail": "Four people per square meter, like at a packed concert, within the city limits of Paris. Nobody has to stand in the Seine.",
+      "unit": "Parises",
+      "math": "8.3 billion people at 4 per m² take up 2.075 billion m², or 2,075 km². Paris covers 105.4 km²: 2,075 ÷ 105.4 ≈ 19.7 Parises.",
+      "assumptions": "World population of about 8.3 billion (UN projection for 2026) and 4 people per m² spread evenly, with no streets, buildings, or river.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Paris",
+          "fact": "The city of Paris has an area of 105.4 km²."
+        },
+        {
+          "title": "Our World in Data · Population with UN projections",
+          "fact": "The UN projects 8,300,678,396 people in the world in 2026."
+        }
+      ],
+      "reasoning": {
+        "heading": "People, meters, and Parises",
+        "steps": [
+          "All of humanity squeezed together sounds enormous, but standing up we take very little room. A handful of cities is probably enough.",
+          "8 billion ÷ 4 = 2 billion m², about 2,000 km². Divided by the 100 km² of Paris: about 20.",
+          "With 8.3 billion people and 105.4 km², you get 19.7 Parises. All of humanity, standing, in a square about 46 km on each side."
+        ]
+      },
+      "calc": {
+        "intro": "First, how much ground all of humanity takes up standing. Then, how many times Paris fits into it.",
+        "rows": [
+          {
+            "label": "World population in 2026",
+            "value": "8,300,000,000 people"
+          },
+          {
+            "label": "Space per person, at 4 per m²",
+            "value": "× 0.25 m²"
+          },
+          {
+            "label": "From m² to km²",
+            "value": "÷ 1,000,000"
+          },
+          {
+            "label": "Area of Paris",
+            "value": "÷ 105.4 km²"
+          }
+        ],
+        "result": "19.7 Parises"
+      }
+    },
+    "archivo-2026-08-23-2": {
+      "revision": 1,
+      "tag": "Endless binge",
+      "title": "How many years would it take you to watch all the videos uploaded to YouTube in a single day?",
+      "detail": "At the 2019 upload rate, more than 500 hours of video per minute, watching everything without sleeping or skipping ads. Kittens included.",
+      "unit": "years",
+      "math": "500 hours per minute × 1,440 minutes = 720,000 hours in a day. A year has 8,766 hours: 720,000 ÷ 8,766 ≈ 82.1 years.",
+      "assumptions": "We use 500 hours per minute, the 2019 figure (“more than 500”); it’s probably higher today. Year of 365.25 days.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · YouTube",
+          "fact": "In May 2019, more than 500 hours of video were uploaded per minute."
+        }
+      ],
+      "reasoning": {
+        "heading": "Hours of video, years on the couch",
+        "steps": [
+          "Hundreds of hours per minute multiplied by a whole day is a mountain of video. A lifetime, at the very least.",
+          "500 × 1,500 ≈ 750,000 hours. A year has about 9,000 hours: about 80 years.",
+          "With 720,000 hours, you get 82.1 years: almost the life expectancy in Spain. And tomorrow they’ll upload another day’s worth."
+        ]
+      }
+    },
+    "archivo-2026-08-23-3": {
+      "revision": 2,
+      "tag": "Perpetual rush hour",
+      "title": "How many people board the Tokyo subway for every second of the day?",
+      "detail": "Tokyo Metro lines only, with fiscal year 2025’s daily riders spread over the 86,400 seconds in a day. The white-gloved pushers don’t count.",
+      "unit": "people/s",
+      "math": "Tokyo Metro averaged 7.04 million riders a day in fiscal year 2025. 7,040,000 ÷ 86,400 ≈ 81.5 people per second.",
+      "assumptions": "Tokyo Metro only, from April 2025 to March 2026; without the Toei lines, which add about 2.6 million more. We spread the riders over 24 hours, even though the subway closes overnight: at rush hour the pace is much higher.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Tokyo Metro · Business Situation",
+          "fact": "The company averaged 7.04 million riders a day in fiscal year 2025."
+        }
+      ],
+      "reasoning": {
+        "heading": "Riders divided by seconds",
+        "steps": [
+          "Millions of riders a day, and a day with fewer than a hundred thousand seconds. That should be dozens of people per second.",
+          "7 million ÷ 100,000 = 70. The order of magnitude: a few dozen.",
+          "With 7.04 million riders and 86,400 seconds, you get 81.5 people per second. A full bus every second, all day long."
+        ]
+      },
+      "calc": {
+        "intro": "Divide a day’s riders by the seconds in a day.",
+        "rows": [
+          {
+            "label": "Daily Tokyo Metro riders",
+            "value": "7,040,000"
+          },
+          {
+            "label": "Seconds in a day",
+            "value": "÷ 86,400"
+          }
+        ],
+        "result": "People per second"
+      }
+    }
+  }
+}

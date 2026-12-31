@@ -1,0 +1,134 @@
+{
+  "id": "2026-09-01",
+  "theme": "Olive oil, a Volvo, and the Zócalo",
+  "questions": {
+    "archivo-2026-09-01-1": {
+      "revision": 2,
+      "tag": "Liquid gold",
+      "title": "How many Olympic swimming pools would a year of Spain’s olive oil fill?",
+      "detail": "All the olive oil from Spain’s 2025/26 season, in full Olympic pools. Not a drop left for the tomato toast. Each liter of oil weighs 0.911 kg.",
+      "unit": "pools",
+      "math": "The 2025/26 season produced 1,305,828 t of oil. 1,305,828,000 kg ÷ 0.911 kg/L ≈ 1.433 billion liters = 1,433,401 m³. An Olympic pool holds 2,500 m³: 1,433,401 ÷ 2,500 ≈ 573 pools.",
+      "assumptions": "Total production for the season, using provisional figures from AICA, Spain’s food supply agency, as of September 30, 2026. Density of 0.911 kg/L (specific gravity at 20 °C) and a pool of 50 × 25 × 2 m. The harvest varies a lot from year to year.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Asaja · Olive oil closes the 2025/26 season",
+          "fact": "According to provisional AICA figures as of September 30, 2026, the 2025/26 season totaled 1,305,828 metric tons."
+        },
+        {
+          "title": "Wikipedia · Olive oil",
+          "fact": "Specific gravity of olive oil at 20 °C: 0.911."
+        },
+        {
+          "title": "Wikipedia · Olympic-size swimming pool",
+          "fact": "An Olympic pool of 50 × 25 m and 2 m deep holds about 2,500,000 liters."
+        }
+      ],
+      "reasoning": {
+        "heading": "Go from metric tons to pools",
+        "steps": [
+          "Spain is the world’s largest olive oil producer: more than a million metric tons in a good year.",
+          "A metric ton of oil takes up a bit more than a cubic meter. Almost a million and a half m³ divided by 2,500 m³ per pool gives a few hundred pools.",
+          "With 1,305,828 t, you get 573 Olympic pools. Just don’t expect to get a grip on the ladder."
+        ]
+      },
+      "calc": {
+        "intro": "Convert the weight of the oil to volume and divide it into pools.",
+        "rows": [
+          {
+            "label": "Oil from the 2025/26 season",
+            "value": "1,305,828,000 kg"
+          },
+          {
+            "label": "Weight of a liter of oil",
+            "value": "÷ 0.911 kg/L"
+          },
+          {
+            "label": "Liters per cubic meter",
+            "value": "÷ 1,000"
+          },
+          {
+            "label": "Volume of a pool",
+            "value": "÷ 2,500 m³"
+          }
+        ],
+        "result": "Olympic pools"
+      }
+    },
+    "archivo-2026-09-01-2": {
+      "revision": 1,
+      "tag": "Record revolutions",
+      "title": "How many times did each wheel turn on Irv Gordon’s Volvo P1800, the highest-mileage car in the world?",
+      "detail": "One car, one owner, and more than five million kilometers. We assume wheels 2 m around, and that he never skidded.",
+      "unit": "turns",
+      "math": "In October 2018 the car had 3,260,257 miles on it, 5,246,875 km (5,246,875,000 m). With wheels 2 m around: 5,246,875,000 ÷ 2 ≈ 2.623 billion turns.",
+      "assumptions": "Wheel circumference of 2 m, a round figure for a passenger car. We count the turns at each wheel position, even though the tires were changed many times.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Irv Gordon",
+          "fact": "His Volvo P1800 reached 3,260,257 miles (5,246,875 km) in October 2018, a month before his death."
+        }
+      ],
+      "reasoning": {
+        "heading": "Record kilometers divided by wheel meters",
+        "steps": [
+          "The record is around five million kilometers. A car wheel moves forward about 2 meters per turn.",
+          "Five million km is 5 billion meters: about 2.5 billion turns.",
+          "With 5,246,875 km and 2 m wheels, you get 2,623,437,500 turns. With a slightly smaller wheel, the number would go up a little."
+        ]
+      }
+    },
+    "archivo-2026-09-01-3": {
+      "revision": 2,
+      "tag": "Packed plaza",
+      "title": "How many people would fit standing in the Zócalo, Mexico City’s main square?",
+      "detail": "We fill Mexico City’s Zócalo like at a huge concert: 4 people per square meter, squeezed in but with nobody climbing the flagpole.",
+      "unit": "people",
+      "math": "The square measures 195 × 240 m = 46,800 m². At 4 people per m²: 46,800 × 4 = 187,200 people.",
+      "assumptions": "Area of 46,800 m² according to the Cuauhtémoc borough, all of it usable. Four people per square meter assumes a very tight crowd; we don’t subtract the central flagpole or any stages.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Uno TV · How many people fit in Mexico City’s Zócalo?",
+          "fact": "According to the Cuauhtémoc borough, the Zócalo measures 195 × 240 m: 46,800 m². For a high-density event, it estimates 4 people per m²."
+        },
+        {
+          "title": "N+ · How many people fit in Mexico City’s Zócalo?",
+          "fact": "The Zócalo has an area of 46,800 m²."
+        }
+      ],
+      "reasoning": {
+        "heading": "Area times crowd density",
+        "steps": [
+          "The Zócalo is one of the largest squares in the world: a rectangle that could hold several soccer fields.",
+          "If it’s about 200 × 250 m, that’s 50,000 m². At 4 people per m², about 200,000 fit.",
+          "With 195 × 240 m, you get 187,200 people: a whole midsize city standing in a single square."
+        ]
+      },
+      "calc": {
+        "intro": "Find the area of the square and fill it at 4 people per square meter.",
+        "rows": [
+          {
+            "label": "Width of the square",
+            "value": "195 m"
+          },
+          {
+            "label": "Length of the square",
+            "value": "× 240 m"
+          },
+          {
+            "label": "Area",
+            "value": "= 46,800 m²"
+          },
+          {
+            "label": "People per square meter",
+            "value": "× 4"
+          }
+        ],
+        "result": "187,200 people"
+      }
+    }
+  }
+}

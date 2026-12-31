@@ -1,0 +1,130 @@
+{
+  "id": "2026-09-13",
+  "theme": "Balloons, One Hundred Years of Solitude, and Monopoly",
+  "questions": {
+    "archivo-2026-09-13-1": {
+      "revision": 1,
+      "tag": "Up without the house",
+      "title": "How many helium party balloons would it take to lift a Mini?",
+      "detail": "A 2014 Mini Cooper with 75 kg of driver and luggage, 1,160 kg in total, tied to 11-inch latex balloons full of helium, like the ones at birthday parties. We don’t count the weight of the latex or the strings. Just like the movie Up, but with wheels.",
+      "unit": "balloons",
+      "math": "A 2014 manual Mini Cooper weighs 1,085 kg. With 75 kg of driver and luggage, that’s 1,160 kg. An 11-inch balloon holds 0.5 cubic feet of helium, about 14.16 L. Helium lifts 1.114 g per liter: 15.77 g per balloon. 1,160,000 ÷ 15.77 ≈ 73,546 balloons.",
+      "assumptions": "The 75 kg of driver and luggage is what the European standard adds to the car’s weight. Gross lift of helium at sea level and 0 °C; it doesn’t subtract the weight of the latex or the strings, so in practice you’d need quite a few more balloons.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Auto-Data · Mini Hatch (F56) 3-door Cooper 1.5 (136 Hp)",
+          "fact": "The 2014 3-door manual Mini Cooper weighs 1,085 kg."
+        },
+        {
+          "title": "Go International · How much helium for balloons",
+          "fact": "A standard 11-inch latex balloon uses approximately 0.5 cubic feet of helium."
+        },
+        {
+          "title": "Wikipedia · Lifting gas",
+          "fact": "At sea level, helium lifts 1.114 kg per cubic meter (1.114 g per liter): the difference between the density of air and that of helium."
+        }
+      ],
+      "reasoning": {
+        "heading": "How much a balloon lifts",
+        "steps": [
+          "A party balloon can barely hold up a sheet of paper: just a few grams. A car weighs more than a metric ton.",
+          "If each balloon lifts about 15 g, a metric ton needs about 67,000 balloons. So we already know it’s tens of thousands.",
+          "With 1,160 kg and 15.77 g per balloon, you get 73,546 balloons. Subtract the weight of each latex balloon and the number would rise a lot: blowing them all up would take weeks."
+        ]
+      },
+      "calc": {
+        "intro": "Divide the total weight by what one balloon lifts.",
+        "rows": [
+          {
+            "label": "Weight of the Mini Cooper",
+            "value": "1,085 kg"
+          },
+          {
+            "label": "Driver and luggage",
+            "value": "+ 75 kg"
+          },
+          {
+            "label": "Grams in a kilo",
+            "value": "× 1,000"
+          },
+          {
+            "label": "Helium in one balloon (0.5 cubic feet)",
+            "value": "÷ 14.1584 L"
+          },
+          {
+            "label": "What each liter lifts",
+            "value": "÷ 1.114 g"
+          }
+        ],
+        "result": "Balloons"
+      }
+    },
+    "archivo-2026-09-13-2": {
+      "revision": 1,
+      "tag": "Tower of Macondo",
+      "title": "If you stacked every copy of One Hundred Years of Solitude ever sold, how many times higher than the Space Station’s orbit would you get?",
+      "detail": "We pile up the more than 50 million copies sold of Gabriel García Márquez’s novel, each about 3 cm thick. The Buendías, in a stack; the Space Station, 400 km up.",
+      "unit": "times",
+      "math": "More than 50 million copies have been sold. At 3 cm each, the stack is 50,000,000 × 0.03 m = 1,500,000 m = 1,500 km tall. The Space Station orbits at about 400 km: 1,500 ÷ 400 = 3.75 times.",
+      "assumptions": "Average thickness of 3 cm per copy (the novel has about 420 pages). Minimum sales of 50 million; the real figure is a bit higher.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · One Hundred Years of Solitude",
+          "fact": "Translated into 46 languages, the novel has sold more than 50 million copies."
+        },
+        {
+          "title": "Wikipedia · International Space Station",
+          "fact": "The International Space Station orbits at an altitude of about 400 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "Measure the stack in kilometers",
+        "steps": [
+          "A 400-page book is a couple of fingers thick. The Space Station is about 400 km up.",
+          "50 million books of 3 cm make 1.5 million meters: 1,500 km.",
+          "1,500 divided by 400 gives 3.75 times the height of the Space Station. The astronauts could borrow a copy on their way past."
+        ]
+      }
+    },
+    "archivo-2026-09-13-3": {
+      "revision": 1,
+      "tag": "Cardboard bank",
+      "title": "How many Monopoly dollars come in the classic game’s box?",
+      "detail": "We count every bill in the standard U.S. edition from 2008 to 2025, the one with bills from $1 to $500. Before the bank deals them out and the family feuds begin.",
+      "unit": "dollars",
+      "math": "The box has 30 bills of each of the seven values: $1, 5, 10, 20, 50, 100, and 500. One set of seven bills adds up to $686: 30 × 686 = $20,580.",
+      "assumptions": "Standard U.S. edition sold from September 2008 until the 2025 update. Earlier editions came with $15,140, and those from other countries have different currencies and amounts.",
+      "confidence": "Documented figure",
+      "sources": [
+        {
+          "title": "Wikipedia · Monopoly (game)",
+          "fact": "U.S. editions after September 2008 come with 30 bills of each value: $20,580 in total. In 2025 the starting distribution of bills changed."
+        }
+      ],
+      "reasoning": {
+        "heading": "Add up one set of bills and multiply",
+        "steps": [
+          "The box holds a good wad of colorful bills: the $500 one is the biggest.",
+          "One bill of each value adds up to almost $700. If there are a few dozen of each, the total is around $20,000.",
+          "With 30 bills of each value, you get exactly $20,580. Editions before 2008 came with quite a bit less, $15,140: not even Monopoly escapes inflation."
+        ]
+      },
+      "calc": {
+        "intro": "Add up one bill of each value and multiply by how many there are of each.",
+        "rows": [
+          {
+            "label": "One bill of each value: $1, 5, 10, 20, 50, 100, and 500",
+            "value": "$686"
+          },
+          {
+            "label": "Bills of each value",
+            "value": "× 30"
+          }
+        ],
+        "result": "$20,580"
+      }
+    }
+  }
+}

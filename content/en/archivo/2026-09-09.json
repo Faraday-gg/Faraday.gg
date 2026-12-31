@@ -1,0 +1,89 @@
+{
+  "id": "2026-09-09",
+  "theme": "Millau, Aconcagua, and a supercomputer",
+  "questions": {
+    "archivo-2026-09-09-1": {
+      "revision": 1,
+      "tag": "Bumper-to-bumper viaduct",
+      "title": "How many cars in a line fit on France’s Millau Viaduct?",
+      "detail": "A single lane, 4.5 m cars, and a one-meter gap between them. The perfect traffic jam, 270 m above the Tarn River.",
+      "unit": "cars",
+      "math": "The deck is 2,460 m long. Each car with its gap takes up 4.5 + 1 = 5.5 m. 2,460 ÷ 5.5 ≈ 447 cars.",
+      "assumptions": "A single lane; the viaduct has four, so a total gridlock would hold about 1,800 cars.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Millau Viaduct",
+          "fact": "The deck is 2,460 meters long and carries four lanes of the A75 highway."
+        }
+      ],
+      "reasoning": {
+        "heading": "Measure cars with their gap",
+        "steps": [
+          "The viaduct is more than two kilometers long. A car with its space takes up about 5 meters.",
+          "2,500 m divided by 5 m gives about 500 cars per lane.",
+          "With 2,460 m and 5.5 m per car, you get 447. With all four lanes full, about 1,789: a traffic jam with a view."
+        ]
+      },
+      "image": {
+        "alt": "The Millau Viaduct crossing the Tarn valley on its cable-stayed piers"
+      }
+    },
+    "archivo-2026-09-09-2": {
+      "revision": 1,
+      "tag": "Towers on the mountain",
+      "title": "How many stacked Eiffel Towers would it take to reach the summit of Aconcagua, in Argentina?",
+      "detail": "We put one Eiffel Tower on top of another, antenna included, from sea level to the roof of the Americas. The elevator only goes up the first one.",
+      "unit": "Eiffel Towers",
+      "math": "Aconcagua’s official height is 6,960.8 m, and the Eiffel Tower is 330 m tall with its antenna. 6,960.8 ÷ 330 ≈ 21.1 towers.",
+      "assumptions": "Height from sea level. We use the official height from the Universidad Nacional de Cuyo and Argentina’s mapping agency, IGN; other sources give up to 6,967 m, which barely changes the result.",
+      "confidence": "Documented figure",
+      "sources": [
+        {
+          "title": "Wikipedia · Aconcagua",
+          "fact": "Aconcagua’s official height, 6,960.8 m, was set by the Universidad Nacional de Cuyo and Argentina’s IGN with GPS measurements from 2011 and 2012."
+        },
+        {
+          "title": "Wikipedia · Torre Eiffel",
+          "fact": "Total height with antenna in 2022: 330 m."
+        }
+      ],
+      "reasoning": {
+        "heading": "Divide the mountain into towers",
+        "steps": [
+          "Aconcagua, the highest peak in the Americas, is around 7,000 meters. The Eiffel Tower, about 300.",
+          "7,000 divided by 300 gives a bit more than 23, so you need a couple dozen towers.",
+          "With 6,960.8 m and 330 m, you get 21.1 Eiffel Towers. And the ones at the bottom would have to bear the weight of another twenty."
+        ]
+      }
+    },
+    "archivo-2026-09-09-3": {
+      "revision": 1,
+      "tag": "All of humanity doing math",
+      "title": "If all of humanity did one calculation per second, how many days would it take to match one second of the world’s most powerful supercomputer?",
+      "detail": "Eight point three billion people doing one calculation per second, without sleeping or slipping up. On the other side, LineShine, No. 1 on the June 2026 TOP500 list. Calculators are banned.",
+      "unit": "days",
+      "math": "LineShine reaches 2,198.4 PFlop/s, or 2.1984 × 10¹⁸ operations per second. Split among 8.3 billion people, each would have to do 264.9 million operations: 264,867,470 s ÷ 86,400 ≈ 3,066 days.",
+      "assumptions": "Rmax from the HPL benchmark on the June 2026 TOP500 list. Population of 8.3 billion (2026). Each person does exactly one operation per second without rest.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "TOP500 · June 2026 list",
+          "fact": "LineShine, at the National Supercomputing Center in Shenzhen, is the new No. 1 with an Rmax of 2,198.40 PFlop/s, unseating El Capitan."
+        },
+        {
+          "title": "Wikipedia · World population",
+          "fact": "In 2026 the world population is approximately 8.3 billion people."
+        }
+      ],
+      "reasoning": {
+        "heading": "Split a quintillion among eight billion",
+        "steps": [
+          "A top-tier supercomputer is already past an exaflop: more than a quintillion (10¹⁸) operations per second. There are about 8 billion of us humans.",
+          "10¹⁸ divided by 10¹⁰ people is 10⁸ seconds each, about 100 million seconds: more than a thousand days.",
+          "With 2.1984 × 10¹⁸ operations and 8.3 billion people, you get 3,066 days: more than eight years without sleep to copy a single second of the machine."
+        ]
+      }
+    }
+  }
+}

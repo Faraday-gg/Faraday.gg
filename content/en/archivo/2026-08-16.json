@@ -1,0 +1,104 @@
+{
+  "id": "2026-08-16",
+  "theme": "A scale, dreams, and Columbus",
+  "questions": {
+    "archivo-2026-08-16-1": {
+      "revision": 1,
+      "tag": "The Mars diet",
+      "title": "How many kilos would a bathroom scale on Mars show for an astronaut who weighs 80 kg on Earth?",
+      "detail": "Take an ordinary bathroom scale, set for Earth’s gravity, and step on it on the surface of Mars (not counting the spacesuit). The most expensive diet in the solar system.",
+      "unit": "kg",
+      "math": "Average gravity is 3.73 m/s² on Mars and 9.82 m/s² on Earth. A scale calibrated on Earth would show 80 × 3.73 ÷ 9.82 ≈ 30.4 kg.",
+      "assumptions": "The scale measures the force you push down with and converts it to kilos using Earth’s gravity. The astronaut’s mass is still 80 kg; only the reading changes.",
+      "confidence": "Official figure + physics",
+      "sources": [
+        {
+          "title": "NASA · Mars Fact Sheet",
+          "fact": "Average surface gravity: 3.73 m/s² on Mars and 9.82 m/s² on Earth (ratio 0.380)."
+        }
+      ],
+      "reasoning": {
+        "heading": "Weigh the gravity, not the astronaut",
+        "steps": [
+          "Mars is smaller than Earth and pulls much less: a bit over a third. The scale would show about 30 kg.",
+          "The official ratio is 0.380. 80 × 0.38 = 30.4 kg.",
+          "With 3.73 m/s² against 9.82 m/s², you get 30.4 kg: almost 50 kilos lighter without giving up dessert. Mind you, the ticket home costs more than the gym."
+        ]
+      }
+    },
+    "archivo-2026-08-16-2": {
+      "revision": 1,
+      "tag": "Late-night series",
+      "title": "If every sleep cycle were an episode, how many ten-episode seasons would you dream in 80 years at five cycles a night?",
+      "detail": "For this game, picture one episode per sleep cycle and five cycles every night for 80 years. A season has ten episodes.",
+      "unit": "seasons",
+      "math": "The NHLBI, the U.S. National Heart, Lung, and Blood Institute, describes four to six sleep cycles in a typical night. We choose five and give each cycle one episode: 80 × 365.25 × 5 ÷ 10 = 14,610 seasons.",
+      "assumptions": "One dream per cycle is a made-up rule for the estimate. The real number of dreams, how long they last, and what you remember all vary.",
+      "confidence": "Physiological range + model",
+      "sources": [
+        {
+          "title": "NHLBI (NIH) · Sleep Phases and Stages",
+          "fact": "There are usually four to six cycles a night, each lasting 80 to 100 minutes; dreams usually happen in the REM stage."
+        }
+      ],
+      "reasoning": {
+        "heading": "A sleep cycle isn’t the same as a dream",
+        "steps": [
+          "The NHLBI describes four to six cycles a night and notes that we usually dream in the REM stage. That source measures cycles; it doesn’t count individual dreams.",
+          "We choose five cycles a night and turn them, by convention, into five episodes. Ten episodes make a season, so in this model you finish a season every two nights.",
+          "With about 29,220 nights in 80 years, you get 14,610 seasons. With four episodes a night instead of five, it would drop to about 11,700."
+        ]
+      },
+      "calc": {
+        "intro": "For the game, we count one imaginary episode per sleep cycle.",
+        "rows": [
+          {
+            "label": "Nights in 80 years",
+            "value": "80 × 365.25"
+          },
+          {
+            "label": "Episodes per night",
+            "value": "× 5"
+          },
+          {
+            "label": "Episodes per season",
+            "value": "÷ 10"
+          }
+        ],
+        "result": "Result"
+      }
+    },
+    "archivo-2026-08-16-3": {
+      "revision": 1,
+      "tag": "Columbus in a hurry",
+      "title": "If Columbus had crossed the Atlantic on a jet ski at 60 km/h, how many hours would it have taken from La Gomera to Guanahani?",
+      "detail": "Go in a straight line from San Sebastián de La Gomera, in the Canary Islands, to San Salvador Island in the Bahamas (probably Guanahani) at 60 km/h, with no refueling stops. The Catholic Monarchs aren’t paying for gas.",
+      "unit": "hours",
+      "math": "Using the coordinates of San Sebastián de La Gomera (28°5′N 17°7′W) and San Salvador (24°2′N 74°30′W), the shortest distance over the globe is about 5,698 km. At 60 km/h: 5,698 ÷ 60 ≈ 95 hours.",
+      "assumptions": "We calculate the straight-line distance over Earth (great-circle distance), with a mean radius of 6,371 km. The real fleet sailed farther, from September 6 to October 12, 1492, and San Salvador is the most widely accepted candidate for Guanahani, but not a certain one.",
+      "confidence": "Documented figure + distance model",
+      "sources": [
+        {
+          "title": "Wikipedia · Voyages of Christopher Columbus",
+          "fact": "On September 6, 1492, the ships left San Sebastián de La Gomera; on October 12, they landed on Guanahani."
+        },
+        {
+          "title": "Wikipedia · San Sebastián de La Gomera",
+          "fact": "Coordinates: 28°5′32″N 17°6′36″W."
+        },
+        {
+          "title": "Wikipedia · San Salvador Island",
+          "fact": "Coordinates: 24°2′6″N 74°29′51″W; probable site of Columbus’s first landing on October 12, 1492."
+        }
+      ],
+      "reasoning": {
+        "heading": "From 36 days to 4",
+        "steps": [
+          "Crossing the Atlantic at that latitude is about 5,000-6,000 km. At 60 km/h, about 100 hours.",
+          "Dividing 6,000 km by 60 km/h gives 100 hours; with 5,500 km, about 92. A good four days.",
+          "With 5,698 km in a straight line, you get 95 hours: about 4 days versus the fleet’s 36. Then again, nobody would be spotting land after 95 sleepless hours on a jet ski."
+        ]
+      }
+    }
+  }
+}

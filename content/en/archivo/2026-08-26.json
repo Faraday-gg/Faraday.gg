@@ -1,0 +1,144 @@
+{
+  "id": "2026-08-26",
+  "theme": "The Reaper, ants, and Perseverance",
+  "questions": {
+    "archivo-2026-08-26-1": {
+      "revision": 1,
+      "tag": "Bringing the heat",
+      "title": "If they all weighed the same, how many jalapeños would hold as many capsaicinoids as one Carolina Reaper?",
+      "detail": "Use jalapeños of 5,000 Scoville units. The chiles in this game have the same mass; we compare the amount of spicy compounds, not how they feel to eat.",
+      "unit": "jalapeños",
+      "math": "Guinness lists 1,641,183 Scoville units for the Carolina Reaper tested. For a 5,000-unit jalapeño, the ratio is 328.2. At equal mass, that ratio approximates the amount of capsaicinoids.",
+      "assumptions": "We make the masses equal and use 5,000 Scoville units per jalapeño as the model’s value. Every pepper can have a different mass and concentration.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "BBC Science Focus · Top 8 hottest peppers in the world",
+          "fact": "The Carolina Reaper averages 1,641,183 Scoville units, a figure confirmed by Guinness World Records in 2017."
+        },
+        {
+          "title": "Guinness World Records · Pepper X dethrones Carolina Reaper",
+          "fact": "The Carolina Reaper, the previous record holder, averages 1.64 million Scoville units."
+        },
+        {
+          "title": "UC Agriculture and Natural Resources · Peppers",
+          "fact": "The scale measures concentration; the material cites 2,500 to 8,000 units for jalapeños."
+        }
+      ],
+      "reasoning": {
+        "heading": "The scale measures concentration",
+        "steps": [
+          "Adding more jalapeños doesn’t make jalapeño puree more concentrated. It raises the total amount of spicy compounds, just as a bigger glass of salt water holds more salt without being any saltier.",
+          "If two chiles weigh the same, you can compare their concentrations to estimate how many match the total amount. 1,641,183 ÷ 5,000 comes to about 328 of our model peppers.",
+          "With 2,500-unit jalapeños, double that. If the weights change too, you’d need the mass of each variety to redo the calculation."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the concentrations because both peppers in the model have the same mass.",
+        "rows": [
+          {
+            "label": "Carolina Reaper tested",
+            "value": "1,641,183 SHU"
+          },
+          {
+            "label": "Reference jalapeño",
+            "value": "÷ 5,000 SHU"
+          }
+        ],
+        "result": "Jalapeños"
+      }
+    },
+    "archivo-2026-08-26-2": {
+      "revision": 2,
+      "tag": "Ants for everyone",
+      "title": "If we shared out all the ants on the planet, how many would each person get?",
+      "detail": "Using the count from a 2022 study and the 2026 world population, in equal shares. No returns accepted.",
+      "unit": "ants",
+      "math": "A 2022 study estimates about 20 quadrillion ants (2 × 10¹⁶). Among 8.3 billion people: 2 × 10¹⁶ ÷ 8.3 × 10⁹ ≈ 2,409,639 ants per person.",
+      "assumptions": "The number of ants is a conservative estimate with a lot of uncertainty; E. O. Wilson had estimated between 1 and 10 quadrillion. World population in 2026, according to the UN.",
+      "confidence": "Scientific estimate + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Ant",
+          "fact": "A 2022 study estimated about 20 quadrillion ants on Earth, with 12 megatons of dry carbon."
+        },
+        {
+          "title": "Our World in Data · Population with UN projections",
+          "fact": "The UN projects 8,300,678,396 people in the world in 2026."
+        }
+      ],
+      "reasoning": {
+        "heading": "Ants divided by people",
+        "steps": [
+          "There are ants in every yard, every forest, and almost every kitchen. Our share must be huge: millions.",
+          "2 × 10¹⁶ ÷ 10¹⁰ = 2 × 10⁶. About two million each.",
+          "With 8.3 billion people, you get 2,409,639 ants. A few anthills all to yourself."
+        ]
+      },
+      "calc": {
+        "intro": "Divide all the ants among all the people.",
+        "rows": [
+          {
+            "label": "Ants on Earth",
+            "value": "20 quadrillion"
+          },
+          {
+            "label": "People in 2026",
+            "value": "÷ 8.3 billion"
+          }
+        ],
+        "result": "Ants per person"
+      }
+    },
+    "archivo-2026-08-26-3": {
+      "revision": 1,
+      "tag": "Rover in no rush",
+      "title": "At top speed, how many days would the Perseverance rover take to get from Madrid to Barcelona along the high-speed rail line?",
+      "detail": "A Mars rover following the 621 km of Spain’s high-speed line, without stopping to collect samples or charge its batteries. Not even for a sandwich in Zaragoza, halfway there.",
+      "unit": "days",
+      "math": "The rover’s top speed on flat, hard ground is 152 m/h (0.152 km/h). 621 km ÷ 0.152 km/h ≈ 4,086 hours; divided by 24, about 170.2 days.",
+      "assumptions": "Constant top speed, 24 hours a day, no breaks. On Mars the rover averages far less because it stops to plan and study the terrain.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "NASA · Mars 2020 Perseverance: rover components",
+          "fact": "Its top speed on flat, hard ground is just under 0.1 mph (152 meters per hour)."
+        },
+        {
+          "title": "Wikipedia · Madrid–Zaragoza–Barcelona–French border high-speed line",
+          "fact": "The line is 621 km long between Madrid and Barcelona."
+        },
+        {
+          "title": "Ara · Madrid-Barcelona high-speed train journey will take 25 minutes longer",
+          "fact": "With speeds reduced on several stretches, the fastest high-speed train between Barcelona and Madrid takes at least three hours, in principle until the end of 2026."
+        }
+      ],
+      "reasoning": {
+        "heading": "A snail’s pace, in a hurry",
+        "steps": [
+          "The rover is slower than a person out for a stroll: just a few meters per minute. Madrid–Barcelona is more than 600 km.",
+          "At about 150 m an hour, 600 km is 4,000 hours: about 170 days nonstop.",
+          "With 152 m/h and the line’s 621 km, you get 170.2 days, almost half a year. In 2026, with speeds limited on several stretches, the fastest train takes about three hours."
+        ]
+      },
+      "calc": {
+        "intro": "Distance divided by speed, then hours to days.",
+        "rows": [
+          {
+            "label": "Madrid–Barcelona line",
+            "value": "621 km"
+          },
+          {
+            "label": "Top speed of the rover",
+            "value": "÷ 0.152 km/h"
+          },
+          {
+            "label": "From hours to days",
+            "value": "÷ 24"
+          }
+        ],
+        "result": "Days of travel"
+      }
+    }
+  }
+}

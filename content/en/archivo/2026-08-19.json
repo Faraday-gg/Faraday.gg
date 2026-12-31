@@ -1,0 +1,151 @@
+{
+  "id": "2026-08-19",
+  "theme": "Banknotes, the Vatican, and T. rex",
+  "questions": {
+    "archivo-2026-08-19-1": {
+      "revision": 2,
+      "tag": "Money to the Moon",
+      "title": "Laid end to end, how many times would all the €10 bills in circulation reach the Moon?",
+      "detail": "Line up, lengthwise, every €10 bill in circulation in November 2026 and compare them with the average distance to the Moon. Change will be given in €1 coins.",
+      "unit": "trips to the Moon",
+      "math": "In November 2026 there were 3,216,509,393 €10 bills in circulation, each 127 mm long. 3,216,509,393 × 0.127 m ≈ 408,497 km. Divided by 384,400 km to the Moon, that’s about 1.06 trips.",
+      "assumptions": "The number of bills changes every month; we use the November 2026 figure. We lay them lengthwise with no gaps and use the average distance to the Moon, which varies between 363,000 and 405,000 km.",
+      "confidence": "Dated documented figure + model",
+      "sources": [
+        {
+          "title": "European Central Bank · €10 banknotes in circulation",
+          "fact": "At the end of November 2026 there were 3,216,509,393 €10 bills in circulation (the series is given in thousands)."
+        },
+        {
+          "title": "European Central Bank · Rules for reproducing euro banknotes",
+          "fact": "The €10 bill measures 127 × 67 mm."
+        },
+        {
+          "title": "NASA Science · Moon Facts",
+          "fact": "The Moon is 384,400 km from Earth on average."
+        }
+      ],
+      "reasoning": {
+        "heading": "Bills all the way to the Moon",
+        "steps": [
+          "Billions of €10 bills circulate in the euro area, and each one is almost 13 centimeters long.",
+          "3 billion × 0.13 m is about 390,000 km: slightly more than the distance to the Moon.",
+          "With 3,216,509,393 bills of 127 mm, you get 408,497 km: 1.06 trips. You’d reach the Moon with about 24,000 km of bills left over for the cab."
+        ]
+      },
+      "calc": {
+        "intro": "Divide the length of the line of bills by the distance to the Moon.",
+        "rows": [
+          {
+            "label": "€10 bills",
+            "value": "3,216,509,393"
+          },
+          {
+            "label": "Length of one bill",
+            "value": "× 0.127 m"
+          },
+          {
+            "label": "From meters to kilometers",
+            "value": "÷ 1,000"
+          },
+          {
+            "label": "Average distance to the Moon",
+            "value": "÷ 384,400 km"
+          }
+        ],
+        "result": "Trips to the Moon"
+      }
+    },
+    "archivo-2026-08-19-2": {
+      "revision": 1,
+      "tag": "Ring around the Vatican",
+      "title": "How many people holding hands would it take to circle Vatican City?",
+      "detail": "Circle the Vatican’s entire border with Italy with a ring of people, arms outstretched, at 1.5 m per person. The Swiss Guard makes sure nobody lets go.",
+      "unit": "people",
+      "math": "The Vatican’s border with Italy is about 3.5 km long. At 1.5 m per person: 3,500 ÷ 1.5 ≈ 2,333 people.",
+      "assumptions": "We take 1.5 m per person, about the span of an adult with open arms. Sources give between 3.4 and 3.8 km of border depending on how it’s measured, which would move the ring between 2,267 and 2,533 people.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Geography of Vatican City",
+          "fact": "Border with Italy of 3.5 km."
+        },
+        {
+          "title": "CIA World Factbook, IndexMundi copy · Holy See (Vatican City) Land boundaries",
+          "fact": "It gives a border of 3.4 km, all of it with Italy."
+        },
+        {
+          "title": "Sovereign Limits · Italy–Vatican City Land Boundary",
+          "fact": "It gives a border of 3.8 km between Italy and the Vatican."
+        }
+      ],
+      "reasoning": {
+        "heading": "The smallest country in a ring",
+        "steps": [
+          "The Vatican is around a kilometer from side to side. Its outline shouldn’t be more than a few kilometers.",
+          "If the border were 3 km, at 1.5 m per person you’d need about 2,000 people: a small arena’s worth.",
+          "With a 3.5 km border, you get 2,333 people. A whole country hugged by fewer people than it takes to fill a small concert."
+        ]
+      },
+      "calc": {
+        "intro": "Divide the border among people with their arms open wide.",
+        "rows": [
+          {
+            "label": "Border with Italy",
+            "value": "3,500 m"
+          },
+          {
+            "label": "Span of each person",
+            "value": "÷ 1.5 m"
+          }
+        ],
+        "result": "People"
+      },
+      "image": {
+        "alt": "Aerial view of Rome with Vatican City at the center: St. Peter’s Basilica, the square, and the gardens surrounded by neighborhoods"
+      }
+    },
+    "archivo-2026-08-19-3": {
+      "revision": 1,
+      "tag": "Timeline",
+      "title": "If each year were one millimeter, how many kilometers long would the timeline back to the last Tyrannosaurus rex be?",
+      "detail": "Draw a line where every year from today backward takes up 1 mm, until the last T. rex went extinct. Your whole life would take up a few centimeters.",
+      "unit": "km",
+      "math": "The last Tyrannosaurus rex disappeared in the Cretaceous extinction, about 66 million years ago. At 1 mm per year: 66,000,000 mm = 66 km.",
+      "assumptions": "We use the round date for the Cretaceous–Paleogene extinction. T. rex lived between 69 and 66 million years ago, so the first of them would be about 3 km farther along.",
+      "confidence": "Scientific figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Tyrannosaurus",
+          "fact": "It lived between 69 and 66 million years ago and was one of the last non-avian dinosaurs before the Cretaceous extinction, about 66 million years ago."
+        }
+      ],
+      "reasoning": {
+        "heading": "Prehistoric millimeters",
+        "steps": [
+          "The dinosaurs disappeared tens of millions of years ago. Millions of millimeters are kilometers, so the answer is in the tens.",
+          "A kilometer has a million millimeters. 60-70 million years gives 60-70 km.",
+          "With 66 million years, you get 66 km: a marathon and a half. All of written history, about 5,000 years, would take up the last 5 meters."
+        ]
+      },
+      "calc": {
+        "intro": "Each year takes up one millimeter, and we convert millimeters to kilometers.",
+        "rows": [
+          {
+            "label": "Years since the last T. rex",
+            "value": "66,000,000"
+          },
+          {
+            "label": "Millimeters per year",
+            "value": "× 1 mm"
+          },
+          {
+            "label": "Millimeters in a kilometer",
+            "value": "÷ 1,000,000"
+          }
+        ],
+        "result": "Kilometers of timeline"
+      }
+    }
+  }
+}

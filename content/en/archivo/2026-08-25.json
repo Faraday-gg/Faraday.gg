@@ -1,0 +1,150 @@
+{
+  "id": "2026-08-25",
+  "theme": "The Lion King, pieces of eight, and the Giralda",
+  "questions": {
+    "archivo-2026-08-25-1": {
+      "revision": 1,
+      "tag": "Frame by frame",
+      "title": "How many frames are in the 1994 movie The Lion King?",
+      "detail": "The original animated movie, 88 minutes long, at cinema’s 24 frames per second. Hakuna matata: no need to count them by hand.",
+      "unit": "frames",
+      "math": "88 minutes × 60 = 5,280 seconds. At 24 frames per second: 5,280 × 24 = 126,720 frames.",
+      "assumptions": "Running time of the 1994 theatrical version, credits included. Later versions (with an added song) would give a different number. European TV showed it at 25 fps: it ran a few minutes shorter, but with the same frames.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · The Lion King",
+          "fact": "The movie runs 88 minutes."
+        },
+        {
+          "title": "Wikipedia · Frame rate",
+          "fact": "Between 1927 and 1930, 24 frames per second became the standard for 35 mm sound film."
+        }
+      ],
+      "reasoning": {
+        "heading": "Minutes, seconds, and frames",
+        "steps": [
+          "An hour-and-a-half movie has thousands of seconds, and every second is two dozen images. That will be more than a hundred thousand.",
+          "90 min × 60 = 5,400 s; × 24 ≈ 130,000 frames.",
+          "With 88 minutes, you get 126,720 frames. Many were drawn by hand, like the one of Simba high up on the rock."
+        ]
+      },
+      "calc": {
+        "intro": "Minutes to seconds, then seconds to frames.",
+        "rows": [
+          {
+            "label": "Running time of the movie",
+            "value": "88 min"
+          },
+          {
+            "label": "Seconds in a minute",
+            "value": "× 60"
+          },
+          {
+            "label": "Frames per second",
+            "value": "× 24"
+          }
+        ],
+        "result": "Frames"
+      }
+    },
+    "archivo-2026-08-25-2": {
+      "revision": 2,
+      "tag": "Pirate treasure",
+      "title": "How many euros was the silver in a piece of eight, the coin of pirate treasure, worth at the record price of January 2026?",
+      "detail": "We melt down the coin from the pirate chests (only in our imagination: coin collectors can breathe easy) and sell the pure silver at the January 29, 2026, peak. The parrot takes no commission.",
+      "unit": "euros",
+      "math": "A piece of eight weighed 27.468 g at 93.055% purity: 25.56 g of silver. A troy ounce is 31.1034768 g, so it holds 0.822 ounces. At €101.63/ounce, that’s about €83.52.",
+      "assumptions": "Nominal weight; the weight and purity varied between mints and periods. The price is the intraday high in euros on January 29, 2026; silver changes price every day. We ignore the coin’s collector value, which is usually much higher.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Spanish dollar (real de a ocho)",
+          "fact": "Nominal weight of 27.468 g at 93.055% purity: 25.560 g of silver."
+        },
+        {
+          "title": "GOLD.DE · Silver price all-time high in euros and dollars",
+          "fact": "On January 29, 2026, silver reached 101.63 euros per ounce during the session."
+        },
+        {
+          "title": "Wikipedia · Troy weight",
+          "fact": "A troy ounce is exactly 31.1034768 g."
+        }
+      ],
+      "reasoning": {
+        "heading": "Grams, ounces, and the market price",
+        "steps": [
+          "A piece of eight is a chunky coin, a bit like a medal: about 25-30 grams of almost pure silver. An ounce is about 31 grams.",
+          "So the coin holds about eight tenths of an ounce. If an ounce cost about €100, the silver would be worth about €80.",
+          "With 25.56 g of pure silver and €101.63/ounce, you get €83.52. That day was a record: with silver at half the price, the loot would be worth half as much."
+        ]
+      },
+      "calc": {
+        "intro": "Convert the coin’s silver to ounces and sell it at the record price.",
+        "rows": [
+          {
+            "label": "Pure silver in a piece of eight",
+            "value": "25.56 g"
+          },
+          {
+            "label": "Grams in a troy ounce",
+            "value": "÷ 31.1034768 g"
+          },
+          {
+            "label": "January 29, 2026, record",
+            "value": "× €101.63 per ounce"
+          }
+        ],
+        "result": "€83.52"
+      },
+      "image": {
+        "alt": "Silver eight-real coin with the coat of arms of the Spanish monarchy"
+      }
+    },
+    "archivo-2026-08-25-3": {
+      "revision": 1,
+      "tag": "Ramps fit for a horse",
+      "title": "How many meters do you walk going up the ramps of the Giralda, Seville’s bell tower?",
+      "detail": "Go up by the ramps, designed so you could climb on horseback. Count each ramp as one full side of the tower on the outside, with no photo stops.",
+      "unit": "meters",
+      "math": "The Giralda has 35 ramps, and its square base is 13.5 m on each side. If each ramp covers one side: 35 × 13.5 = 472.5 m.",
+      "assumptions": "We count the outer side, as the question says. The ramps run inside, between a wall more than 2 meters thick and another tower 6 meters on each side: along the middle of the passage, the real walk would be around 270 m. We don’t count the final steps up to the belfry either.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Giralda",
+          "fact": "The tower has 35 ramps; the minaret has a square base 13.5 m on each side, and the total height is 94.69 m."
+        },
+        {
+          "title": "Universidad de Sevilla · Analysis of the Giralda Tower Geotechnical Profile and its Settlements",
+          "fact": "The outer walls are 2.00 to 2.30 m thick, and the inner tower measures 6.00 × 6.00 m. The ramps connect the two."
+        }
+      ],
+      "reasoning": {
+        "heading": "Ramps times sides",
+        "steps": [
+          "The Giralda is almost 100 m tall. Going up a gentle ramp means walking several times that height: maybe half a kilometer.",
+          "If the tower is about 13 m on each side and there are a few dozen ramps, 30 ramps would be about 400 m.",
+          "With 35 ramps and 13.5 m per side, you get 472.5 m. Inside, the ramps are shorter: the real walk comes to about 270 m, almost three times the height of the tower."
+        ]
+      },
+      "calc": {
+        "intro": "Each ramp counts as one full side of the tower.",
+        "rows": [
+          {
+            "label": "Ramps",
+            "value": "35"
+          },
+          {
+            "label": "Side of the tower, outside",
+            "value": "× 13.5 m"
+          }
+        ],
+        "result": "Meters"
+      },
+      "image": {
+        "alt": "The Giralda in Seville seen from the street, giving a sense of its height"
+      }
+    }
+  }
+}

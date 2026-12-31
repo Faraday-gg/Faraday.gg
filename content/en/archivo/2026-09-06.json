@@ -1,0 +1,85 @@
+{
+  "id": "2026-09-06",
+  "theme": "Kilimanjaro, Angel Falls, and El Clásico",
+  "questions": {
+    "archivo-2026-09-06-1": {
+      "revision": 1,
+      "tag": "Stairway to heaven",
+      "title": "How many 17 cm steps would a staircase from the sea to the top of Kilimanjaro have?",
+      "detail": "A straight staircase from sea level to the summit of Kilimanjaro, with 17 cm steps. The porters would appreciate an elevator.",
+      "unit": "steps",
+      "math": "Uhuru Peak, the summit of Kilimanjaro, is at 5,895 m. 5,895 ÷ 0.17 ≈ 34,676 steps.",
+      "assumptions": "Identical 17 cm steps from sea level; only the elevation counts, not the route. Later measurements give between 5,892 and 5,902 m.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Mount Kilimanjaro",
+          "fact": "Tanzania National Parks and UNESCO give Uhuru Peak a height of 5,895 m."
+        }
+      ],
+      "reasoning": {
+        "heading": "Height divided by one step",
+        "steps": [
+          "Kilimanjaro, the roof of Africa, is just shy of 6,000 m. A step is a little less than a hand’s length.",
+          "About 6,000 m divided by 0.17 m is about 35,000 steps.",
+          "You get 34,676 steps: at 100 steps a day, it would take you almost a year to reach the top."
+        ]
+      }
+    },
+    "archivo-2026-09-06-2": {
+      "revision": 1,
+      "tag": "Record drop",
+      "title": "How many stacked Statues of Liberty would it take to match the drop of Angel Falls?",
+      "detail": "We stack Statues of Liberty, pedestal and torch included (93 m each), until we match the total drop of Angel Falls, in Venezuela. The last torch gets wet.",
+      "unit": "statues",
+      "math": "Angel Falls has a total height of 979 m. The Statue of Liberty is 92.99 m from the ground to the torch. 979 ÷ 92.99 ≈ 10.5 statues.",
+      "assumptions": "Total height of the waterfall, rapids included; the uninterrupted drop is 807 m (8.7 statues). The statue counts with its pedestal.",
+      "confidence": "Documented figure",
+      "sources": [
+        {
+          "title": "Wikipedia · Angel Falls",
+          "fact": "Angel Falls has a total height of 979 m, with an uninterrupted drop of 807 m."
+        },
+        {
+          "title": "National Park Service · Statue of Liberty statistics",
+          "fact": "From the ground to the tip of the torch, it’s 305 feet 1 inch (92.99 m)."
+        }
+      ],
+      "reasoning": {
+        "heading": "A 93 m statue as a ruler",
+        "steps": [
+          "Angel Falls is the tallest waterfall in the world: a drop of almost a kilometer. The Statue of Liberty, with its pedestal, is around 90 m.",
+          "1,000 m divided by about 90 m gives a bit more than 10 statues.",
+          "You get 10.5 Statues of Liberty. And the waterfall doesn’t need a torch: it shines all on its own."
+        ]
+      },
+      "image": {
+        "alt": "Angel Falls plunging from the Auyantepui plateau in Canaima, Venezuela"
+      }
+    },
+    "archivo-2026-09-06-3": {
+      "revision": 1,
+      "tag": "Orbital Clásico",
+      "title": "How many kilometers does Earth travel around the Sun during a Clásico between Real Madrid and Barcelona?",
+      "detail": "Ninety minutes of El Clásico, Spanish soccer’s biggest rivalry, with no stoppage time or halftime. You don’t leave the couch, but Earth keeps right on going around the Sun.",
+      "unit": "km",
+      "math": "Earth’s average orbital speed is 29.78 km/s. 90 minutes is 5,400 s. 29.78 × 5,400 = 160,812 km.",
+      "assumptions": "Constant average orbital speed and exactly 90 minutes. Earth goes a bit faster in January and a bit slower in July; with halftime and stoppage time, the trip gets longer.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "NASA · Earth Fact Sheet",
+          "fact": "Average orbital speed: 29.78 km/s."
+        }
+      ],
+      "reasoning": {
+        "heading": "Orbital speed times ninety minutes",
+        "steps": [
+          "Earth travels around the Sun at about 30 km per second, even if you don’t notice it, not even during a penalty kick.",
+          "90 minutes is 5,400 s. 30 km/s × 5,400 s is about 160,000 km.",
+          "You get 160,812 km: four laps around Earth while you argue about whether it was offside."
+        ]
+      }
+    }
+  }
+}

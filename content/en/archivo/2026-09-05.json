@@ -1,0 +1,134 @@
+{
+  "id": "2026-09-05",
+  "theme": "The Shinkansen, Tower Bridge, and spaghetti",
+  "questions": {
+    "archivo-2026-09-05-1": {
+      "revision": 1,
+      "tag": "Bullet vs. slime",
+      "title": "How many times faster than a snail is a Japanese bullet train?",
+      "detail": "We compare a Shinkansen at its top commercial speed with a garden snail at full tilt in a snail race, at 2.4 mm/s. The snail has no ticket.",
+      "unit": "times",
+      "math": "The Shinkansen runs at up to 320 km/h. A racing snail does 2.4 mm/s = 8.64 m/h = 0.00864 km/h. 320 ÷ 0.00864 ≈ 37,037 times.",
+      "assumptions": "Top commercial speed of the E5 trains on the Tōhoku Shinkansen. The snail racing record is 33 cm in 1995, and sources disagree on the time: 2 min 20 s (2.36 mm/s) or 2 min (2.75 mm/s, about 32,300 times). A snail out for a stroll is quite a bit slower.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "JR East · Tohoku Shinkansen",
+          "fact": "E5 series trains have run at 320 km/h since March 16, 2013."
+        },
+        {
+          "title": "National Geographic · Snails Race for Glory, Lettuce",
+          "fact": "In 1995 a snail named Archie set the world record of 2 minutes and 20 seconds over a 33 cm course: about 2.4 mm/s."
+        },
+        {
+          "title": "Guinness World Records · Fastest snail racing",
+          "fact": "For the same 33 cm race by Archie, it gives a time of 2 minutes: 2.75 mm/s."
+        }
+      ],
+      "reasoning": {
+        "heading": "Put both in the same unit",
+        "steps": [
+          "The bullet train is among the fastest in the world; the snail is the very symbol of slowness. The gap has to be enormous.",
+          "A fast snail covers just a few meters an hour, about 0.01 km/h. 320 divided by 0.01 gives about 30,000 times.",
+          "You get 37,037 times: what the train covers in one second takes the snail more than 10 hours."
+        ]
+      },
+      "calc": {
+        "intro": "Divide the train’s speed by the snail’s, both in millimeters per second.",
+        "rows": [
+          {
+            "label": "Speed of the Shinkansen",
+            "value": "320 km/h"
+          },
+          {
+            "label": "Millimeters in a kilometer",
+            "value": "× 1,000,000"
+          },
+          {
+            "label": "Seconds in an hour",
+            "value": "÷ 3,600"
+          },
+          {
+            "label": "Speed of the racing snail",
+            "value": "÷ 2.4 mm/s"
+          }
+        ],
+        "result": "Times faster"
+      }
+    },
+    "archivo-2026-09-05-2": {
+      "revision": 2,
+      "tag": "Bridge with a hinge",
+      "title": "How many times a year does London’s Tower Bridge lift to let ships through?",
+      "detail": "London’s Tower Bridge raises its two leaves to let tall ships through on the Thames. We count every lift in a year, from April 2025 to March 2026; the red buses wait.",
+      "unit": "lifts",
+      "math": "According to the annual report of the foundation that runs the bridge, it lifted 525 times from April 2025 to March 2026. That’s 525 ÷ 365 ≈ 1.4 lifts a day.",
+      "assumptions": "This is the official count for fiscal year 2025-2026. It changes every year with ship traffic: the year before, it was 570. One page on the bridge’s website mentions about 850, far above both counts.",
+      "confidence": "Documented figure",
+      "sources": [
+        {
+          "title": "City Bridge Foundation · Annual report 2025-2026",
+          "fact": "Tower Bridge lifted 525 times in fiscal year 2025-2026, which ended on March 31, 2026."
+        },
+        {
+          "title": "City of London · City Bridge Foundation annual report 2024-2025",
+          "fact": "In fiscal year 2024-2025 the bridge lifted 570 times to let ships through."
+        },
+        {
+          "title": "Tower Bridge · About Tower Bridge",
+          "fact": "Another page on the official website says the bridge lifts about 850 times a year."
+        }
+      ],
+      "reasoning": {
+        "heading": "From one ship to a year’s calendar",
+        "steps": [
+          "The bridge is one of London’s icons, and closing it to traffic is a hassle, so it won’t open every hour.",
+          "If it opens once or twice a day, that’s between 365 and 730 lifts a year.",
+          "The official 2025-2026 count is 525: a bit more than one a day. If you catch it with its leaves up, you’ll have to wait."
+        ]
+      },
+      "calc": {
+        "intro": "The bridge publishes its yearly count, so no other math is needed.",
+        "rows": [
+          {
+            "label": "Lifts from April 2025 to March 2026",
+            "value": "525"
+          },
+          {
+            "label": "Years counted",
+            "value": "× 1"
+          }
+        ],
+        "result": "Lifts"
+      }
+    },
+    "archivo-2026-09-05-3": {
+      "revision": 1,
+      "tag": "Pasta by the meter",
+      "title": "How many meters long is a 500 g pack of spaghetti, laid end to end?",
+      "detail": "We take all the spaghetti out of a 500 g pack and line it up, tip to tip. Each strand is 25 cm long and none of them break on the way out (a miracle).",
+      "unit": "meters",
+      "math": "One manufacturer counted an average of 68 strands per 2-ounce serving (56.7 g). 500 ÷ 56.7 × 68 ≈ 600 strands per pack. × 0.25 m ≈ 149.9 m.",
+      "assumptions": "Spaghetti 25 cm long, the shortest in the usual range of 25–30 cm, and the thickness of one particular brand; thinner spaghetti gives more meters.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Skinner Pasta · Nutrition and serving size FAQ",
+          "fact": "They counted an average of 68 strands of spaghetti per 2-ounce serving."
+        },
+        {
+          "title": "Wikipedia · Spaghetti",
+          "fact": "Spaghetti is mostly sold in lengths of 25–30 cm."
+        }
+      ],
+      "reasoning": {
+        "heading": "Count strands, then meters",
+        "steps": [
+          "A pack holds a lot of spaghetti: hundreds of strands. Each one is a bit longer than your hand.",
+          "If each strand weighs almost a gram, there are about 500 or 600. At a quarter of a meter each, about 150 m.",
+          "You get 149.9 m of pasta: three lengths of an Olympic pool from a single pack."
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "id": "2026-08-29",
+  "theme": "The Mona Lisa, a pyramid, and a microwave",
+  "questions": {
+    "archivo-2026-08-29-1": {
+      "revision": 1,
+      "tag": "Express viewing",
+      "title": "How many seconds does each Louvre visitor get to look at the Mona Lisa?",
+      "detail": "80% of visitors go to see her, one at a time, 10 hours a day and 310 days a year. Selfies count as looking.",
+      "unit": "seconds",
+      "math": "The museum gets about 9 million visitors a year; 80% is 7.2 million. There are 310 days × 10 h × 3,600 s = 11,160,000 s of opening time. 11,160,000 ÷ 7,200,000 = 1.55 seconds per person.",
+      "assumptions": "Model: 80% of visitors in front of the painting, 10 hours a day, 310 days a year, and one person at a time. In reality many people look at once, so everyone gets longer, even if it’s shared.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Elysée · For the new renaissance of the Louvre (January 28, 2025)",
+          "fact": "The Louvre gets about 9 million visitors a year."
+        }
+      ],
+      "reasoning": {
+        "heading": "Share the hours among the crowd",
+        "steps": [
+          "The Louvre is the most visited museum in the world, with millions of visitors a year, and almost all of them want to see the Mona Lisa.",
+          "A year of opening hours is about 3,000 hours: about 11 million seconds. If about 7 million people line up, that’s a little over a second and a half each.",
+          "With 9 million visitors and our model, you get 1.55 seconds per person. That’s why the room works in groups: one at a time, you’d get the blink of an eye."
+        ]
+      }
+    },
+    "archivo-2026-08-29-2": {
+      "revision": 1,
+      "tag": "Pharaonic pace",
+      "title": "If the Great Pyramid went up in 20 years, how many blocks were set in place every working hour?",
+      "detail": "A 20-year job, 300 days a year and 10 hours a day. No siestas in the desert sun.",
+      "unit": "blocks/h",
+      "math": "The pyramid has about 2.3 million blocks. 20 years × 300 days × 10 hours = 60,000 hours of work. 2,300,000 ÷ 60,000 ≈ 38.3 blocks per hour.",
+      "assumptions": "We use the 20 years given by Herodotus and Diodorus; Egyptologists estimate about 26 years. We spread the blocks evenly over the working time.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Great Pyramid of Giza",
+          "fact": "The pyramid is made of about 2.3 million blocks; it’s estimated to have taken about 26 years to build (Herodotus and Diodorus said 20)."
+        }
+      ],
+      "reasoning": {
+        "heading": "Millions of blocks divided by thousands of hours",
+        "steps": [
+          "The pyramid is a mountain of blocks: a few million. Twenty years of building sounds like a long time.",
+          "20 years of 300 ten-hour days is 60,000 hours. With 2 million blocks, that’s more than 30 an hour.",
+          "With 2.3 million blocks, you get 38.3 blocks an hour: one every minute and a half. With the Egyptologists’ 26 years, it would be about 29."
+        ]
+      }
+    },
+    "archivo-2026-08-29-3": {
+      "revision": 1,
+      "tag": "Well-traveled plate",
+      "title": "How many kilometers does the rim of your microwave’s turntable travel in a year?",
+      "detail": "Ten minutes of microwaving a day, all year, with a plate 30 cm across. We’re measuring the trip of a crumb stuck to the rim, the great traveler of your kitchen.",
+      "unit": "km",
+      "math": "The turntable motor spins at 5 rpm on 50 Hz power: 5 × 10 min × 365 days = 18,250 turns a year. Each turn of the rim is π × 0.3 m ≈ 0.94 m. 18,250 × 0.94 ≈ 17,200 m ≈ 17.2 km.",
+      "assumptions": "A 5/6 rpm motor (5 on Europe’s 50 Hz grid), 10 minutes of daily use, and a plate 30 cm across, a common size but an assumed one. Some models are slower and some plates are smaller.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Remle · Microwave turntable motor 5/6 rpm",
+          "fact": "Replacement motor for a microwave turntable: 5/6 rpm at 30 V AC."
+        }
+      ],
+      "reasoning": {
+        "heading": "Slow turns, surprising kilometers",
+        "steps": [
+          "The plate turns slowly, just a few times a minute. It doesn’t seem to be going anywhere.",
+          "Ten minutes a day is about 50 turns; in a year, about 18,000. Each turn of the rim is almost a meter, so that’s more than 15 km.",
+          "With 5 rpm and a 30 cm plate, the rim travels 17.2 km a year: about four fifths of a half marathon, without leaving the appliance."
+        ]
+      },
+      "calc": {
+        "intro": "Count the plate’s turns in a year and multiply by the length of its rim.",
+        "rows": [
+          {
+            "label": "Turns per minute",
+            "value": "5"
+          },
+          {
+            "label": "Minutes of use per day",
+            "value": "× 10"
+          },
+          {
+            "label": "Days in the year",
+            "value": "× 365"
+          },
+          {
+            "label": "Rim of the plate: π × 0.3 m diameter",
+            "value": "× 0.9425 m"
+          },
+          {
+            "label": "Meters in a kilometer",
+            "value": "÷ 1,000"
+          }
+        ],
+        "result": "Kilometers per year"
+      }
+    }
+  }
+}

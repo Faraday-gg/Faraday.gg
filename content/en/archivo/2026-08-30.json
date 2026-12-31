@@ -1,0 +1,153 @@
+{
+  "id": "2026-08-30",
+  "theme": "Blinking, an iPhone, and a container ship",
+  "questions": {
+    "archivo-2026-08-30-1": {
+      "revision": 2,
+      "tag": "Blindfold heist",
+      "title": "In the time you spend each year with your eyes shut from blinking, how many times could you watch all of Money Heist?",
+      "detail": "You blink 17 times a minute during the 16 hours you’re awake, and each blink leaves you in the dark for 0.15 s. The show, La casa de papel in Spanish: 41 episodes that add up to about 40 hours. The perfect heist: you never see it coming.",
+      "unit": "times",
+      "math": "17 blinks × 60 min × 16 h = 16,320 a day; × 365 = 5,956,800 a year; × 0.15 s = 893,520 s ≈ 248.2 hours. The first 15 episodes add up to 1,076 minutes and the other 26 to 1,316: 2,392 min ≈ 39.9 hours. 248.2 ÷ 39.9 ≈ 6.2 times.",
+      "assumptions": "A rate of 17 blinks a minute, measured in a lab (people blink less in front of a screen), and 0.15 s per blink, the high end of 100-150 ms. We count the 41 original episodes: the first 15, made for the Spanish channel Antena 3, run over an hour. Netflix split them into 22 shorter ones.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Blinking",
+          "fact": "Adults blink about 17 times a minute in the lab; each blink lasts 100-150 ms on average."
+        },
+        {
+          "title": "TMDB · Money Heist, season 1",
+          "fact": "It gives the running times of the 15 Antena 3 episodes, from 64 to 90 minutes. Together they come to 1,076 minutes."
+        },
+        {
+          "title": "TVmaze · Money Heist, episodes",
+          "fact": "It gives the running times of the 26 episodes made for Netflix, from 41 to 76 minutes. Together they come to 1,316 minutes."
+        }
+      ],
+      "reasoning": {
+        "heading": "Add up tenths of a second until you fill a binge",
+        "steps": [
+          "A blink is over in no time, but you do it a thousand times an hour or so. Over a year, that has to add up to quite a few hours in the dark.",
+          "About 6 million blinks of 0.15 s is almost 900,000 s: about 250 hours. Divided by the show’s 40 hours, about 6 times.",
+          "You get 248 hours with your eyes shut, enough to watch all of Money Heist 6.2 times. The Professor would have planned it better."
+        ]
+      },
+      "calc": {
+        "intro": "Add up a year’s time in the dark and divide it by the length of the show.",
+        "rows": [
+          {
+            "label": "Blinks per minute",
+            "value": "17"
+          },
+          {
+            "label": "Minutes awake per day",
+            "value": "× 960"
+          },
+          {
+            "label": "Days in a year",
+            "value": "× 365"
+          },
+          {
+            "label": "Time in the dark per blink",
+            "value": "× 0.15 s"
+          },
+          {
+            "label": "From seconds to minutes",
+            "value": "÷ 60"
+          },
+          {
+            "label": "All 41 episodes (1,076 + 1,316)",
+            "value": "÷ 2,392 min"
+          }
+        ],
+        "result": "Times you’d watch the show"
+      }
+    },
+    "archivo-2026-08-30-2": {
+      "revision": 2,
+      "tag": "Pocket-size bill",
+      "title": "How many euros does the electricity to charge an iPhone every day for a year cost?",
+      "detail": "You charge an iPhone 16 from zero to a hundred every day of the year. The charger loses 20% along the way, and you pay the average electricity price for Spanish households.",
+      "unit": "euros",
+      "math": "The iPhone 16 battery holds 13.84 Wh. With 20% losses: 13.84 × 1.2 ≈ 16.6 Wh per charge. × 365 = 6,062 Wh ≈ 6.06 kWh a year. At €0.2739/kWh: 6.06 × 0.2739 ≈ €1.66.",
+      "assumptions": "One full charge a day and 20% lost in the charger, a round, assumed figure. Average price for all households in Spain in the first half of 2026 according to Eurostat, taxes included; the real bill depends on your plan.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · iPhone 16",
+          "fact": "The iPhone 16 battery is 13.84 Wh (3,561 mAh)."
+        },
+        {
+          "title": "Eurostat · Electricity prices for household consumers",
+          "fact": "In the first half of 2026, households in Spain paid an average of €0.2739/kWh, taxes included."
+        }
+      ],
+      "reasoning": {
+        "heading": "A small battery at a tiny price",
+        "steps": [
+          "Your phone seems to devour outlets, but its battery is small: far less than a light bulb left on all day.",
+          "About 15 Wh a day is about 5 or 6 kWh a year. At a bit under 30 cents per kWh, the bill doesn’t even reach a couple of euros.",
+          "It comes to €1.66 a year: about the price of a coffee. Charging an iPhone isn’t the expensive part."
+        ]
+      },
+      "calc": {
+        "intro": "Add up a year of charging and pay for it at the household price.",
+        "rows": [
+          {
+            "label": "iPhone 16 battery",
+            "value": "13.84 Wh"
+          },
+          {
+            "label": "Charger losses, 20% extra",
+            "value": "× 1.2"
+          },
+          {
+            "label": "One charge a day",
+            "value": "× 365"
+          },
+          {
+            "label": "From Wh to kWh",
+            "value": "÷ 1,000"
+          },
+          {
+            "label": "Price of electricity",
+            "value": "× €0.2739 per kWh"
+          }
+        ],
+        "result": "€1.66 a year"
+      }
+    },
+    "archivo-2026-08-30-3": {
+      "revision": 1,
+      "tag": "Floating Tetris",
+      "title": "If you lined up all the containers from the world’s biggest container ship, how many kilometers long would the line be?",
+      "detail": "The MSC Irina, the highest-capacity container ship in the world, loaded to the brim with 20-foot containers (6.1 m). We unload them all and line them up single file along the road.",
+      "unit": "km",
+      "math": "The MSC Irina can carry 24,346 TEU, and each TEU is a 20-foot container 6.1 m long. 24,346 × 6.1 = 148,510.6 m ≈ 148.5 km.",
+      "assumptions": "Maximum nominal capacity in TEU, counting them all as 20-foot containers; in practice many are 40 feet (2 TEU), which would give the same length. Irina class record as of January 2024.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · List of largest container ships",
+          "fact": "The MSC Irina class (MSC Irina, MSC Loreto, and others) has a maximum capacity of 24,346 TEU and is 399.9 m long; it’s the largest as of January 2024."
+        },
+        {
+          "title": "Wikipedia · Twenty-foot equivalent unit",
+          "fact": "A 20-foot (6.1 m) ISO container equals 1 TEU."
+        }
+      ],
+      "reasoning": {
+        "heading": "Unstack the ship and stretch it out",
+        "steps": [
+          "The ship is about 400 m long, but it carries containers stacked high and wide: tens of thousands of them.",
+          "About 24,000 containers of 6 m is about 144,000 m: a line well over 100 km long.",
+          "With 24,346 TEU, you get 148.5 km of containers: three and a half marathons of containers on a single ship."
+        ]
+      },
+      "image": {
+        "alt": "The container ship MSC Irina docked beside the port cranes, its deck piled with containers"
+      }
+    }
+  }
+}
