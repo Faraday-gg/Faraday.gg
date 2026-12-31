@@ -1,8 +1,11 @@
 # 0040. Chat en los duelos: reacciones, frases rápidas y mensajes escritos
 
-- **Estado:** propuesta (código en la PR de `feat/chat-duelos`; no necesita migración)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-12
 - **Quién:** Luis, con Claude Code
+- **Tema:** duelos
+- **Cambiada por:** [0148](0148-pulido-general-y-tema-electrico.md), [0152](0152-aplicacion-de-iphone.md), [0153](0153-denunciar-bloquear-y-borrar-la-cuenta.md)
+- **Nota:** Los mensajes ya pasan por un filtro y se puede denunciar y bloquear. En la app no hay texto escrito.
 - **Amplía:** la [0023](0023-duelos-1vs1.md), que dejaba fuera «emoticonos durante la partida».
 
 ## Contexto

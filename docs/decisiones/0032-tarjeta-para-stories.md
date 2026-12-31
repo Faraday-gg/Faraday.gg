@@ -1,8 +1,10 @@
 # 0032. Tarjeta para stories al compartir el resultado del día
 
-- **Estado:** propuesta (código en la rama `feat/tarjeta-stories`)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-12
 - **Quién:** Luis, con Claude Code
+- **Tema:** reto
+- **Cambiada por:** [0081](0081-avatar-en-las-tarjetas-para-compartir.md), [0132](0132-resumen-del-reto-diario.md), [0148](0148-pulido-general-y-tema-electrico.md)
 - **Número:** se reservó la 0028, pero ya la usaba el avatar de mujer; se pasó a la 0029, pero entró antes en `preprod` la de «Cómo se calcula» por pasos. Como el momento «¡Casi casi!» usa la 0030 y las ligas de amigos la 0031, esta es la 0032.
 
 ## Contexto

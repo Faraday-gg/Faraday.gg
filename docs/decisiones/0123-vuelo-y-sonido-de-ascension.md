@@ -1,9 +1,11 @@
 # 0123. Vuelo, interfaz a pantalla completa y sonido de Ascensión
 
-- **Estado** · Implementada.
-- **Fecha** · 2026-11-24.
-- **Quién** · Álvaro, con Codex.
-- **Antecedentes** · [Montaña y preguntas de Ascensión](0119-montana-y-preguntas-de-ascension.md). La decisión de montaña queda sustituida en la presentación. Se conserva el catálogo editorial.
+- **Estado:** vigente en parte
+- **Fecha:** 2026-11-24
+- **Quién:** Álvaro, con Codex
+- **Tema:** ascension
+- **Cambiada por:** [0136](0136-ascension-pixel-art-y-variedad.md), [0159](0159-ascension-ritmo-y-listas-abiertas.md)
+- **Antecedentes:** [Montaña y preguntas de Ascensión](0119-montana-y-preguntas-de-ascension.md). La decisión de montaña queda sustituida en la presentación. Se conserva el catálogo editorial.
 
 ## Vuelo y composición
 

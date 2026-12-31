@@ -1,8 +1,9 @@
 # 0001. Supabase con un solo entorno (`main`), sin preprod
 
-- **Estado:** aceptada
+- **Estado:** vigente
 - **Fecha:** 2026-11-09
-- **Quién:** Luis (con Claude Code); para conocimiento de Álvaro
+- **Quién:** Luis, con Claude Code
+- **Tema:** plataforma
 
 ## Contexto
 
@@ -29,5 +30,5 @@ Trabajamos con **un único entorno de Supabase**: la rama `main` (*production*) 
 - La rama `preprod` de Git sigue siendo obligatoria para el código, pero preprod y producción usan **la misma base de datos**.
 - Los cambios de esquema se escriben como migraciones SQL en el repositorio, se revisan en su PR y solo se aplican a Supabase tras aceptarla. Ningún agente aplica migraciones, borra datos ni cambia políticas sin confirmación explícita del responsable.
 - Las pruebas automáticas no escriben en Supabase.
-- Todo cambio aplicado en Supabase se anota en [la bitácora](../bitacora/).
+- Todo cambio aplicado en Supabase se anota en [servicios](../servicios.md#cambios).
 - **Revisar esta decisión** cuando haya jugadores reales cuyos datos haya que proteger, o antes del primer despliegue público: en ese momento conviene pasar a Pro con rama `preprod` o crear un segundo proyecto.

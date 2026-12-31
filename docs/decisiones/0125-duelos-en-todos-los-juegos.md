@@ -1,8 +1,10 @@
 # 0125. Duelos de Ascensión, Traza y Archivo Vivo
 
-- **Estado:** prototipo para revisión
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-27
 - **Quién:** Luis, con Claude
+- **Tema:** duelos
+- **Cambiada por:** [0137](0137-duelos-iguales-que-la-partida-individual.md)
 
 ## Contexto
 

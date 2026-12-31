@@ -1,0 +1,27 @@
+# Comprueba en cada PR que los documentos siguen la norma de docs/README.md. Sin secretos y sin instalar nada.
+name: Documentos
+
+on:
+  pull_request:
+    branches: [preprod, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: documentos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  documentos:
+    name: Documentos al día
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node tests/documentos.test.mjs

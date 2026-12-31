@@ -1,8 +1,9 @@
 # 0104. Trazo más estable y lectura junto al punto
 
-- **Estado:** implementada.
-- **Fecha:** 2026-11-19.
-- **Quién:** Álvaro, con Codex.
+- **Estado:** vigente
+- **Fecha:** 2026-11-19
+- **Quién:** Álvaro, con Codex
+- **Tema:** traza
 - **Actualiza:** [0093](0093-guia-y-coordenadas-de-dibujo.md), en la lectura de coordenadas; conserva el aviso de inicio.
 
 ## Contexto

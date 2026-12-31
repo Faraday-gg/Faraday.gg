@@ -1,8 +1,10 @@
 # 0163. Los premios de la pista Plus, a la vista y sin cofres al azar
 
-- **Estado:** implementada
+- **Estado:** vigente en parte
 - **Fecha:** 2026-12-30
-- **Quién:** decide Luis; lo hace Claude Code
+- **Quién:** Luis, con Claude Code
+- **Tema:** economia
+- **Cambiada por:** [0167](0167-temporada-2-y-plus-sin-faradios.md)
 - **Cambia:** la tabla de premios de la [0133](0133-pase-de-batalla-de-misiones.md)
 
 ## Contexto

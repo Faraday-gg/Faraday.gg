@@ -1,8 +1,9 @@
 # 0120. Mesas del Salón dentro de la sala, sala de casino y crash
 
-- **Estado:** prototipo para revisión
+- **Estado:** vigente
 - **Fecha:** 2026-11-23
 - **Quién:** Luis, con Claude
+- **Tema:** salon
 
 ## Contexto
 

@@ -1,10 +1,12 @@
 # 0087. Gráficas ampliadas y partida extra en Traza la tendencia
 
-- **Estado:** en revisión.
-- **Fecha:** 2026-11-17.
-- **Quién:** Álvaro, con Codex.
+- **Estado:** vigente en parte
+- **Fecha:** 2026-11-17
+- **Quién:** Álvaro, con Codex
+- **Tema:** traza
+- **Cambiada por:** [0090](0090-curva-editable-y-banco-de-historias.md), [0091](0091-reanudar-trazos-y-partidas-extra.md), [0092](0092-graficas-con-pendientes-estables.md), [0094](0094-revelacion-y-trazos-individuales.md), [0099](0099-anuncios-para-continuar.md), [0104](0104-trazo-suave-y-lectura-cercana.md)
 - **Amplía:** [decisión 0086](0086-traza-la-tendencia.md).
-- **Actualización** — [Decisión 0090](0090-curva-editable-y-banco-de-historias.md) para editar el trazo y renovar el banco activo.
+- **Actualización:** [Decisión 0090](0090-curva-editable-y-banco-de-historias.md) para editar el trazo y renovar el banco activo.
 
 ## Decisión
 
@@ -16,5 +18,5 @@
 
 ## Consecuencias
 
-- Hace falta la migración `20261117130000_repeticiones_tendencias` después de `20261117120000_tendencias`.
+- Usa las migraciones `20261119111347_tendencias` y `20261119111359_repeticiones_tendencias`.
 - El anuncio de prueba simula la espera y permite ensayar el flujo. Queda pendiente la integración con publicidad real y la confirmación de impresiones del proveedor.

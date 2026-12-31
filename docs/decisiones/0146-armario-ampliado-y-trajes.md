@@ -1,8 +1,10 @@
 # 0146. Armario ampliado: 380 piezas nuevas, trajes completos y dibujos que se cargan aparte
 
-- **Estado:** implementada; pendiente de revisar en la PR
+- **Estado:** vigente en parte
 - **Fecha:** 2026-12-26
 - **Quién:** Luis, con Claude Code y Codex
+- **Tema:** avatar
+- **Cambiada por:** [0149](0149-armario-casi-todo-de-pago.md), [0165](0165-armario-sin-marcas.md)
 - **Relación:** amplía el armario de la [0047](0047-probador-y-cartas-de-la-tienda.md), los dos cuerpos de la [0028](0028-avatar-de-mujer-y-animaciones.md) y las skins de la [0112](0112-skins-de-personajes.md). Alarga la colección que calculó la [0056](0056-cifras-de-la-economia-con-simulador.md). No necesita migración.
 
 ## Contexto

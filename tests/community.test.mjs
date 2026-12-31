@@ -8,7 +8,9 @@ import {randomUUID} from 'node:crypto';
 import {comprobarFotos} from '../lib/fotos.mjs';
 const directory=fs.mkdtempSync(path.join(os.tmpdir(),'casi-community-'));
 let server;
-async function start(){server=spawn(process.execPath,['preview-server.mjs'],{env:{...process.env,PORT:'4174',ANSWERS_FILE:path.join(directory,'answers.json'),DAYS_DIRECTORY:path.join(directory,'days')},stdio:['ignore','pipe','inherit']});await once(server.stdout,'data')}
+// Sin las claves de Supabase que pueda haber en el entorno: con ellas, estas respuestas irían a la base de datos de verdad.
+const {SUPABASE_URL,SUPABASE_SECRET_KEY,...limpio}=process.env;
+async function start(){server=spawn(process.execPath,['preview-server.mjs'],{env:{...limpio,PORT:'4174',ANSWERS_FILE:path.join(directory,'answers.json'),DAYS_DIRECTORY:path.join(directory,'days')},stdio:['ignore','pipe','inherit']});await once(server.stdout,'data')}
 async function post(player,guess,question='piloto-v3-2026-11-09-1'){const response=await fetch('http://127.0.0.1:4174/api/answers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({player,guess,question})});return {status:response.status,data:await response.json()}}
 try{
   await start();const first=randomUUID(),second=randomUUID();

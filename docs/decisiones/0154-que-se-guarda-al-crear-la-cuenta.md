@@ -1,8 +1,10 @@
 # 0154. Qué se guarda al crear la cuenta
 
-- **Estado:** aplicada. Luis la confirma el 2026-12-29
+- **Estado:** vigente en parte
 - **Fecha:** 2026-12-29
-- **Quién:** Claude Code, por encargo de Luis (revisión de la web y la app)
+- **Quién:** Luis, con Claude Code
+- **Tema:** cuentas
+- **Cambiada por:** [0155](0155-varios-dispositivos-se-suman.md)
 - **Cambia a:** la [0065](0065-cierre-de-la-economia-en-el-servidor.md) (lo que se acepta la primera vez), la [0063](0063-cofres-en-el-servidor.md) y la [0071](0071-fundicion.md) (piezas que no se funden)
 
 ## Contexto
@@ -33,7 +35,7 @@ Los faradios de cofres que declara solo cuentan por el de bienvenida, y los cont
 
 **5. La app lo dice.** Al entrar: «Guardado en tu cuenta: 260 faradios, nivel 2 y 3 piezas.» Si algo no ha cabido: «No ha cabido todo: faltan 120 faradios y 2 piezas.» Al recuperar una cuenta que ya existía, lo que tiene.
 
-**6. Una cuenta nueva nunca se queda con el jugador de otra.** Si a alguien se le acaba la sesión y en su dispositivo entra otra persona con un correo nuevo, las dos cuentas compartían progreso. El servidor pregunta antes a la base de datos (`player_taken`) y, si el jugador ya tiene cuenta, da uno nuevo. El navegador olvida los días y el apodo de la otra. Mientras la función no esté aplicada, todo sigue como antes.
+**6. Una cuenta nueva nunca se queda con el jugador de otra.** Si a alguien se le acaba la sesión y en su dispositivo entra otra persona con un correo nuevo, las dos cuentas compartían progreso. El servidor pregunta antes a la base de datos (`player_taken`) y, si el jugador ya tiene cuenta, da uno nuevo. El navegador olvida los días y el apodo de la otra.
 
 **7. El apodo y el historial de duelos viajan con la cuenta**, dentro del progreso (`state.nick`, `state.duelo`), sin migración. El apodo pasa por el filtro de palabras. Si se cambia en dos dispositivos, vale el último que se cambió.
 

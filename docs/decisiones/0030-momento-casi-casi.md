@@ -1,8 +1,10 @@
 # 0030. Momento «¡Casi casi!»: celebrar las respuestas a menos de 1,1×
 
-- **Estado:** propuesta (código en la rama `feat/momento-casi-casi`)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-12
 - **Quién:** Luis, con Claude Code
+- **Tema:** reto
+- **Cambiada por:** [0148](0148-pulido-general-y-tema-electrico.md)
 
 > **Número:** iba a ser la 0029, pero la 0028 (avatar de mujer) y la 0029 («Cómo se calcula» por pasos) ya estaban ocupadas en `preprod`. Las tres mejoras para hacer correr el juego quedaron así: esta 0030, ligas de amigos [0031](0031-ligas-de-amigos.md) y tarjeta para stories [0032](0032-tarjeta-para-stories.md).
 

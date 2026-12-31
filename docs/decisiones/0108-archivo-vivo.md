@@ -1,7 +1,10 @@
 # 0108. Archivo Vivo, adivinar el año desde una foto histórica
 
-- **Fecha:** 2026-11-20.
-- **Estado:** implementada como primera colección de tres fotos. La [decisión 0109](0109-archivo-vivo-primera-persona.md) amplía la vista inmersiva. La [decisión 0111](0111-ampliacion-archivo-vivo.md) incorpora la colección rotativa y las prácticas.
+- **Estado:** vigente en parte
+- **Fecha:** 2026-11-20
+- **Quién:** Álvaro, con Codex
+- **Tema:** archivo-vivo
+- **Cambiada por:** [0109](0109-archivo-vivo-primera-persona.md), [0111](0111-ampliacion-archivo-vivo.md), [0115](0115-archivo-vivo-postura-y-apoyo.md)
 - **Origen:** Álvaro propuso una modalidad de fotografía histórica con exploración inmersiva.
 
 ## Partida

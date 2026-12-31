@@ -1,8 +1,10 @@
 # 0127. Tiempo límite en todos los modos
 
-- **Estado:** prototipo para revisión
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-27
 - **Quién:** Luis, con Claude
+- **Tema:** reto
+- **Cambiada por:** [0131](0131-duelos-2-minutos-y-45-segundos-al-responder.md)
 
 ## Contexto
 

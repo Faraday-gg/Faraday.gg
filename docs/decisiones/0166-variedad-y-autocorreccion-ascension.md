@@ -1,8 +1,11 @@
-# 0103. Variedad de preguntas y autocorrección en Ascensión
+# 0166. Variedad de preguntas y autocorrección en Ascensión
 
-- **Estado:** implementada.
-- **Fecha:** 2026-11-19.
-- **Quién:** Álvaro, con Codex.
+- **Estado:** vigente en parte
+- **Fecha:** 2026-11-19
+- **Quién:** Álvaro, con Codex
+- **Tema:** ascension
+- **Nota:** hasta el 2026-12-30 llevaba el número 0103, que estaba repetido.
+- **Cambiada por:** [0119](0119-montana-y-preguntas-de-ascension.md), [0159](0159-ascension-ritmo-y-listas-abiertas.md)
 - **Amplía:** [0098](0098-ascension-respuestas-raras.md).
 
 ## Auditoría

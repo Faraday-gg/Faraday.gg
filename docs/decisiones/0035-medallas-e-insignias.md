@@ -1,8 +1,10 @@
 # 0035. Medallas e insignias en el perfil
 
-- **Estado:** propuesta (código en la rama `feat/medallas-perfil`)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-12
 - **Quién:** Luis, con Claude Code
+- **Tema:** economia
+- **Cambiada por:** [0148](0148-pulido-general-y-tema-electrico.md)
 - **Amplía a:** la [0024](0024-avatar-faradios-y-misiones.md) (perfil, niveles, racha y misiones), la [0023](0023-duelos-1vs1.md) y la [0031](0031-ligas-de-amigos.md) (la medalla destacada se ve en los duelos y en las ligas).
 
 ## Contexto

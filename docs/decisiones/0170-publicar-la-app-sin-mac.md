@@ -1,8 +1,10 @@
 # 0170. La app se firma y se sube desde GitHub, sin Mac
 
-- **Estado:** programada; falta la cuenta de Apple para estrenarla
+- **Estado:** sin encender
 - **Fecha:** 2026-12-30
-- **Quién:** decide Luis; lo hace Claude Code
+- **Quién:** Luis, con Claude Code
+- **Tema:** app-iphone
+- **Nota:** Falta la cuenta de Apple para estrenarla.
 - **Completa:** [0152](0152-aplicacion-de-iphone.md)
 
 ## Contexto

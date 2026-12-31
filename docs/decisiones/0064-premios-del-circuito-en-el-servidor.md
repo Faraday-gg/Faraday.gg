@@ -1,8 +1,10 @@
 # 0064. El servidor reparte los premios del Circuito de amigos
 
-- **Estado:** propuesta (código en la rama `feat/referidos-servidor`, montada sobre `feat/cofres-servidor`; sin migración nueva)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-15
 - **Quién:** Luis, con Claude Code
+- **Tema:** economia
+- **Cambiada por:** [0157](0157-freno-a-las-cuentas-en-serie.md)
 - **Concreta a:** la [0055](0055-tokenomics-suscripcion-y-mercado.md). Es la entrega 4c de la fase 1 ([0063](0063-cofres-en-el-servidor.md)).
 - **Cambia a:** la [0038](0038-circuito-de-amigos.md), que dejaba la entrega de los premios al navegador. Las reglas del Circuito no cambian.
 
@@ -56,4 +58,3 @@ En la 0038 el servidor ya decidía qué premios tocaban y los marcaba como cobra
 - **Quien juega con cuenta el mismo día que varios amigos** carga 15 de batería por cada uno. Desde la [0157](0157-freno-a-las-cuentas-en-serie.md), solo por los que tienen cuenta y 5 al día como mucho.
 - Lo único que el navegador sigue declarando es el saldo de la primera subida, la `bienvenida` y `otros`. Lo cierra la entrega 5.
 - Sin migración nueva.
-- Hay que aceptar antes la PR de la entrega 4b: esta rama parte de la suya.

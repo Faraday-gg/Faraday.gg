@@ -1,6 +1,9 @@
-# 0134 · Personajes junto a la tarjeta del duelo, con boca que habla
+# 0134. Personajes junto a la tarjeta del duelo, con boca que habla
 
-**Fecha:** 2026-12-01
+- **Estado:** vigente
+- **Fecha:** 2026-12-01
+- **Quién:** Luis, con Claude Code
+- **Tema:** duelos
 
 ## Decisión
 

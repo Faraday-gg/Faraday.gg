@@ -1,8 +1,11 @@
 # 0060. Con cuenta, las apuestas son un bote entre los dos jugadores que lleva el servidor
 
-- **Estado:** propuesta (código en la rama `feat/apuestas-en-bote`; sin migración nueva)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-15
 - **Quién:** Luis, con Claude Code
+- **Tema:** duelos
+- **Cambiada por:** [0157](0157-freno-a-las-cuentas-en-serie.md)
+- **Nota:** El nivel para apostar con cuenta es el del servidor.
 - **Cambia a:** la [0044](0044-apuestas-en-duelos.md): con cuenta, la apuesta deja de ser contra la banca. Sin cuenta sigue como en la 0044.
 - **Concreta a:** la [0055](0055-tokenomics-suscripcion-y-mercado.md) y la [0056](0056-cifras-de-la-economia-con-simulador.md) (apuestas en bote con un 10 % destruido). Es la entrega 3b de la fase 1 ([0059](0059-premios-de-los-duelos-en-el-servidor.md)).
 
@@ -67,4 +70,3 @@ Las apuestas ya no crean faradios: lo que gana uno lo pierde el otro, y la comis
 - **El nivel lo sigue declarando el navegador** hasta la entrega 3c: alguien con el navegador manipulado puede apostar antes del nivel 10. No puede apostar faradios que no tiene.
 - **Cuenta contra jugador sin cuenta:** no hay bote. El jugador sin cuenta sigue viendo su apuesta contra la banca.
 - Si un jugador entra tarde (recarga la página pasada la primera pregunta), no pone su parte y al otro se le devuelve la suya.
-- **Sin migración nueva**, pero siguen pendientes las dos de la 0057.

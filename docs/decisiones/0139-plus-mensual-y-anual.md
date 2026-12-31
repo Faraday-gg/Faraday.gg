@@ -1,8 +1,11 @@
 # 0139. Plus con dos planes, mensual y anual, y página de compra rehecha
 
-- **Estado:** implementada en la rama `feat/rediseno-pagina-plus`. El plan anual se contrata cuando exista su precio en Stripe (ver «Lo que tiene que hacer Luis»).
+- **Estado:** sin encender
 - **Fecha:** 2026-12-02
 - **Quién:** Luis, con Claude Code
+- **Tema:** plus
+- **Cambiada por:** [0164](0164-desistimiento-y-titular.md), [0167](0167-temporada-2-y-plus-sin-faradios.md)
+- **Nota:** La página se ve, con el botón de compra apagado. Faltan la cuenta de Stripe y las variables del cobro.
 - **Sustituye:** la página y la prueba gratis de la [0138](0138-pagina-de-plus.md). **Corregida por:** [0164](0164-desistimiento-y-titular.md) (botón de Stripe, aviso de renovación y desistimiento). **Continúa:** [0077](0077-cobro-con-stripe.md) (cobro con Stripe) y [0133](0133-pase-de-batalla-de-misiones.md) (pase con pista Plus).
 
 ## Contexto
@@ -57,7 +60,7 @@ Quien ya es Plus ve «Ya eres Plus.», hasta cuándo, «Gestionar mi suscripció
 3. **Obligatorio antes de cobrar el anual:** activar en Stripe el correo de aviso de renovación con **al menos 15 días** de antelación (Ley 10/2025, de servicios de atención a la clientela) [12]. Sin ese aviso, el cliente puede rechazar la renovación sin pagar.
 4. Activar el portal de cliente de Stripe con la cancelación, para que darse de baja sea tan fácil como darse de alta (TRLGDCU, art. 62.3).
 
-## Pendiente legal (no se hace en esta PR)
+## Pendiente legal
 
 - **Desistimiento de 14 días.** Según el TJUE (C-234/25, julio de 2026), una suscripción con contenido vivo es un servicio digital con derecho de desistimiento, y no basta una casilla de renuncia [13]. Hay que decidir si se devuelve todo o la parte proporcional, añadir el botón de desistimiento en la cuenta y decirlo en la página. Hasta entonces, la página no promete nada sobre el desistimiento.
 - No es asesoramiento legal: conviene que lo revise alguien con formación jurídica antes de abrir el cobro.

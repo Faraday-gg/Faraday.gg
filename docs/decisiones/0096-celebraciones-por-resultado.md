@@ -1,9 +1,11 @@
 # 0096. Celebraciones elegidas por resultado y modalidad
 
-- **Estado** — Implementada e integrada en `preprod` mediante la [PR #142](https://github.com/Faraday-gg/Faraday.gg/pull/142); Vercel aprobado. Sin promoción a `main` en esta tarea.
-- **Fecha** — 2026-11-19.
-- **Quién** — Álvaro, con Codex.
-- **Amplía** — [0033](0033-avatar-en-el-reto-y-recompensa.md), [0053](0053-bailes-del-avatar.md) y [0087](0087-graficas-y-partida-extra.md).
+- **Estado:** vigente en parte
+- **Fecha:** 2026-11-19
+- **Quién:** Álvaro, con Codex
+- **Tema:** avatar
+- **Cambiada por:** [0129](0129-celebraciones-emotes-y-amigos-con-avatar.md), [0147](0147-gestos-de-pago-y-celebraciones-en-dos-pasos.md), [0149](0149-armario-casi-todo-de-pago.md)
+- **Amplía:** [0033](0033-avatar-en-el-reto-y-recompensa.md), [0053](0053-bailes-del-avatar.md) y [0087](0087-graficas-y-partida-extra.md).
 
 Álvaro pide que el avatar pueda usar celebraciones elegidas por el jugador en los distintos niveles de resultado, como preparación para un futuro juego de respuestas raras.
 
@@ -23,7 +25,7 @@ Los gestos elegidos se mantienen en la celebración, en lugar de volver inmediat
 
 Los 22 gestos existentes siguen incluidos para todos. No se añade todavía una economía de emotes: la obtención de nuevos gestos mediante cofres, tienda y mercado necesita catálogo de piezas y validación del inventario en el servidor. No se deben convertir las preferencias cosméticas en prueba de propiedad de un emote de pago.
 
-Se descarta duplicar umbrales y reglas en cada juego: dificultaría aplicar una elección de forma consistente. Se descarta integrar ya el nuevo juego de rareza: Álvaro pide primero una recomendación sobre la actividad del avatar. La propuesta está en [Ascensión](../ideas/ascension-respuestas-raras.md).
+Se descarta duplicar umbrales y reglas en cada juego: dificultaría aplicar una elección de forma consistente. Se descarta integrar ya el nuevo juego de rareza: Álvaro pide primero una recomendación sobre la actividad del avatar. La propuesta está en [Ascensión](0098-ascension-respuestas-raras.md).
 
 ## Comprobaciones
 

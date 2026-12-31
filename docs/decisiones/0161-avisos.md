@@ -1,8 +1,10 @@
 # 0161. Los avisos: pocos, elegidos y que se apagan solos
 
-- **Estado:** implementada; los de amigos y duelos, apagados hasta poner las claves
+- **Estado:** vigente
 - **Fecha:** 2026-12-29
-- **Quién:** Claude Code, por encargo de Luis («pensar la manera correcta de crear las notificaciones»)
+- **Quién:** Luis, con Claude Code
+- **Tema:** plataforma
+- **Nota:** Los avisos de la web están encendidos; los del iPhone esperan la cuenta de Apple y sus claves.
 
 ## Contexto
 

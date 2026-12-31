@@ -1,8 +1,10 @@
 # 0058. El servidor calcula y paga los faradios del reto del día y del archivo
 
-- **Estado:** propuesta (código en la rama `feat/premios-reto-servidor`; sin migración nueva)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-15
 - **Quién:** Luis, con Claude Code
+- **Tema:** economia
+- **Cambiada por:** [0061](0061-experiencia-y-misiones-en-el-servidor.md), [0065](0065-cierre-de-la-economia-en-el-servidor.md), [0066](0066-cifras-de-la-economia-nueva.md), [0069](0069-protector-de-racha-y-cambio-de-mision.md)
 - **Concreta a:** la [0055](0055-tokenomics-suscripcion-y-mercado.md) (fase 1) y la [0057](0057-libro-contable-de-faradios.md), de la que es la segunda entrega. **Cambia el reparto de entregas de la 0057** (abajo).
 
 ## Contexto
@@ -70,5 +72,4 @@ La 0057 metía las misiones y el premio por nivel en esta entrega. No caben:
 - **El saldo tarda uno o dos segundos en subir** tras completar el reto, lo que tarda la llamada.
 - **Días jugados antes de tener cuenta.** Al entrar, las respuestas de los últimos 30 días pasan a la cuenta. Sus faradios ya van en el saldo inicial, pero un navegador manipulado podría pedir además el premio del servidor por esos días. Está acotado (una vez por día realmente jugado) y desaparece en la entrega 5, cuando el saldo inicial deje de aceptarse tal cual.
 - **Depende de las ligas.** La racha sale de `daily_results`. Si apuntar el resultado falla al responder, el servidor lo calcula y lo apunta al pedir el premio, solo si es el mismo día.
-- **Sin migración nueva**, pero necesita las dos pendientes de la 0057 (`20261115162316_preguntas_comunidad` y `20261115162701_libro_contable`). Sin ellas no hay progreso en la cuenta y todo sigue en el navegador.
 - El resto del saldo se sigue pudiendo falsear hasta la entrega 5.

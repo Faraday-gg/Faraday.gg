@@ -1,8 +1,10 @@
 # 0142. Mercado rehecho para que se entienda a la primera
 
-- **Estado:** prototipo para revisión
+- **Estado:** vigente en parte
 - **Fecha:** 2026-12-04
 - **Quién:** Luis, con Claude
+- **Tema:** economia
+- **Cambiada por:** [0157](0157-freno-a-las-cuentas-en-serie.md)
 
 ## Contexto
 

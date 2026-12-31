@@ -1,8 +1,10 @@
 # 0122. Salón: gestos, correr, saltar y chat entre amigos
 
-- **Estado:** prototipo para revisión
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-23
 - **Quién:** Luis, con Claude
+- **Tema:** salon
+- **Cambiada por:** [0147](0147-gestos-de-pago-y-celebraciones-en-dos-pasos.md), [0148](0148-pulido-general-y-tema-electrico.md), [0153](0153-denunciar-bloquear-y-borrar-la-cuenta.md)
 
 ## Contexto
 

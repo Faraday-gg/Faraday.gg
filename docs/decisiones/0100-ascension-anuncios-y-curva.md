@@ -1,8 +1,10 @@
 # 0100. Anuncios de continuación y curva normal en Ascensión
 
-- **Estado:** implementada.
-- **Fecha:** 2026-11-19.
-- **Quién:** Álvaro, con Codex.
+- **Estado:** vigente en parte
+- **Fecha:** 2026-11-19
+- **Quién:** Álvaro, con Codex
+- **Tema:** ascension
+- **Cambiada por:** [0101](0101-curva-con-muestra-pequena.md)
 - **Amplía:** [0098](0098-ascension-respuestas-raras.md), sustituyendo su acceso a nuevas prácticas sin anuncio.
 
 ## Contexto

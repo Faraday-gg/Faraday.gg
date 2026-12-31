@@ -1,4 +1,4 @@
-/* Portal de duelos (decisión 0112): perfil compacto, un botón grande para jugar ya y los demás modos como fichas
+/* Portal de duelos (decisión 0168): perfil compacto, un botón grande para jugar ya y los demás modos como fichas
    de color. Los botones tienen «labio» inferior y se hunden al pulsarlos, como en los juegos de móvil. */
 .lobby-me,.lobby-hero,.lobby-stage,.lobby-modes,.lobby-rules,.lobby-how,.lobby-soon{--lip:0 4px 0 color-mix(in srgb,var(--tile,#000) 62%,#000)}
 

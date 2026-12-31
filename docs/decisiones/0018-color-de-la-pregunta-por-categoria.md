@@ -1,7 +1,9 @@
-# 0018 — Color de la tarjeta de pregunta según su categoría
+# 0018. Color de la tarjeta de pregunta según su categoría
 
+- **Estado:** vigente
 - **Fecha:** 2026-11-10
 - **Quién:** Luis, con Claude Code
+- **Tema:** interfaz
 
 ## Contexto
 Todas las tarjetas de pregunta eran coral (decisión 0010), así que las tres preguntas de un reto se veían iguales. Luis pidió unos seis colores vivos y llamativos, según la categoría, conservando el coral.

@@ -1,7 +1,10 @@
-# 0012 — Tarjeta de respuesta: solo lo que importa
+# 0012. Tarjeta de respuesta: solo lo que importa
 
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-10
 - **Quién:** Luis, con Claude Code
+- **Tema:** interfaz
+- **Cambiada por:** [0021](0021-explicacion-en-tarjeta-y-seguir-jugando.md), [0033](0033-avatar-en-el-reto-y-recompensa.md), [0148](0148-pulido-general-y-tema-electrico.md)
 
 ## Contexto
 Después de cada pregunta, la tarjeta de respuesta repetía la pregunta y tenía leyendas, párrafos y avisos. Se veía poco nítida. Luis pidió centrarla en cuatro cosas: lo que respondió, la cifra real, el multiplicador y la distribución, y guardar el cálculo detrás de un botón.

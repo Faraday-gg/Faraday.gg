@@ -1,7 +1,11 @@
-# 0010 — Juego a pantalla completa, centrado en la pregunta
+# 0010. Juego a pantalla completa, centrado en la pregunta
 
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-10
 - **Quién:** Luis, con Claude Code
+- **Tema:** interfaz
+- **Cambiada por:** [0011](0011-juego-en-tarjeta.md), [0012](0012-tarjeta-de-respuesta-clara.md), [0016](0016-menu-y-archivo-en-calendario.md), [0018](0018-color-de-la-pregunta-por-categoria.md)
+- **Nota:** Siguen los colores de la respuesta y del resultado, y el botón «atrás».
 
 ## Contexto
 El juego se abría en una ventana modal sobre la portada, con mucho texto, etiquetas de color, sombras y la foto dentro de un marco azul. Luis pidió una experiencia más limpia y profesional, en la que lo importante sea la pregunta y jugar, y fácil de recorrer entre preguntas.

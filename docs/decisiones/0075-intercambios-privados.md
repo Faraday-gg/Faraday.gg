@@ -1,8 +1,10 @@
 # 0075. Intercambios privados de artículos de colección
 
-- **Estado:** propuesta (código en la rama `feat/intercambios`; la migración `20261116005727_intercambios` está **aplicada** desde el 2026-11-16)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-16
 - **Quién:** Luis, con Claude Code
+- **Tema:** economia
+- **Cambiada por:** [0142](0142-mercado-rediseno.md), [0157](0157-freno-a-las-cuentas-en-serie.md)
 - **Concreta a:** la [0055](0055-tokenomics-suscripcion-y-mercado.md). Es la segunda entrega de la fase 4, después del mercado ([0073](0073-mercado-de-ediciones.md) y [0074](0074-mercado-con-pujas-e-indicadores.md)).
 
 ## Contexto

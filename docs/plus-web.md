@@ -50,7 +50,7 @@ En este orden:
 10. **Abrir la venta:** `PLUS_VENTA` con el valor `abierta`, solo en Production, y volver a desplegar. Si falta algo, no se abre y el registro de Vercel dice qué variable.
 11. Comprobar y hacer una compra de verdad: ver Plus en el juego, recibir el correo de confirmación, darse de baja y devolverla desde Stripe.
 
-**Antes de cobrar:** tiene que estar publicado el cambio que quita los faradios de la pista Plus (decidido el 30-12-2026; va con la temporada 2), porque los términos ya lo dicen. **El código no lo comprueba: no abras la venta hasta entonces.**
+**La pista Plus no da faradios**, salvo por una pieza que ya se tenga ([0167](decisiones/0167-temporada-2-y-plus-sin-faradios.md)), y los términos lo dicen. No se los devuelvas sin cambiar antes los términos.
 
 ## Correo de las denuncias
 

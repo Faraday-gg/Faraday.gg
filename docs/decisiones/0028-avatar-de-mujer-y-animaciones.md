@@ -1,8 +1,10 @@
 # 0028. Avatar de hombre o de mujer, con su colección, y animaciones más naturales
 
-- **Estado:** propuesta (código en la rama `feat/avatar-mujer-animaciones`)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-12
 - **Quién:** Luis, con Claude Code
+- **Tema:** avatar
+- **Cambiada por:** [0146](0146-armario-ampliado-y-trajes.md), [0147](0147-gestos-de-pago-y-celebraciones-en-dos-pasos.md), [0165](0165-armario-sin-marcas.md)
 - **Amplía a:** la [0025](0025-avatar-3d.md) (avatar 3D) y la [0026](0026-marcas-reales-en-la-tienda.md) (piezas de marca). No las sustituye.
 
 ## Contexto

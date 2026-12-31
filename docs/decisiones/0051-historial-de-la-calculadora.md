@@ -1,7 +1,9 @@
-# 0051 — Historial de la calculadora como cinta de recibo
+# 0051. Historial de la calculadora como cinta de recibo
 
+- **Estado:** vigente
 - **Fecha:** 2026-11-14
 - **Quién:** Luis, con Claude Code
+- **Tema:** interfaz
 - **Modifica:** el historial del bloc (calculadora y notas)
 
 ## Contexto

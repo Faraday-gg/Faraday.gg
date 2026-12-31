@@ -1,8 +1,9 @@
-# 0158 · Repetir una operación no la cobra dos veces, y la bienvenida de una cuenta nueva la da el servidor
+# 0158. Repetir una operación no la cobra dos veces, y la bienvenida de una cuenta nueva la da el servidor
 
+- **Estado:** vigente
 - **Fecha:** 2026-12-29
-- **Estado:** Aplicada en el código; pendiente de confirmar
 - **Quién:** Luis, con Claude Code
+- **Tema:** economia
 
 ## Contexto
 

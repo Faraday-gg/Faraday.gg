@@ -1,6 +1,19 @@
 # Correcciones de la auditoría de diciembre de 2026
 
-Lista completa de lo que cambió en `fix/datos-preguntas-2026`. El alcance, el método y lo pendiente están en [auditoria-preguntas.md](auditoria-preguntas.md). Lo generó Claude Code a partir de los resultados de los agentes.
+Lista completa de lo que cambió. Es un archivo histórico: el criterio y lo que queda por vigilar están en [auditoria-preguntas.md](../docs/mejoras/auditoria-preguntas.md).
+
+| Conjunto | Revisado | Se corrige |
+| --- | ---: | ---: |
+| Preguntas que aún no han salido (28 de diciembre a 1 de marzo) | 192 de 192, dos veces | 120 |
+| Preguntas ya jugadas (9 de agosto a 27 de diciembre) | 423 de 423, dos veces | 222 |
+| Preguntas que la web enseña distintas del repositorio | 32 de 32 | 8 |
+| Listas de Ascensión | 66 de 66 | 61 |
+| Gráficas de Traza | 108 de 108 | 69 |
+| Fotos de Archivo Vivo | 13 de 13 | 5 |
+
+**Qué se encontró.** De las 647 preguntas, 297 estaban bien del todo y en 202 solo fallaba una frase o una fuente. En 148 cambia la cifra, y en 136 de ellas el jugador lo nota, porque el resultado redondeado es otro. En 47, el cambio pasa del 10 %. De cada diez cifras que cambian, unas seis eran datos viejos, tres estaban mal y una no la respaldaba nadie.
+
+**Cuánto error puede quedar.** Al acabar se sortearon 48 preguntas entre las 615 del repositorio, mitad corregidas y mitad intactas, y cuatro agentes nuevos las comprobaron desde cero sin saber cuáles eran unas y otras. Las 48 respuestas estaban bien y al día; en dos había un detalle del texto o de la fuente, ya corregido. Con una muestra de ese tamaño, si quedaran respuestas malas serían como mucho unas seis de cada cien (con un 95 % de confianza).
 
 ## Preguntas que aún no habían salido
 
@@ -131,7 +144,7 @@ Lista completa de lo que cambió en `fix/datos-preguntas-2026`. El alcance, el m
 
 ## Preguntas ya jugadas
 
-222 de las 423 del 9 de agosto al 27 de diciembre de 2026: 89 cambian la cifra y 133, solo el texto o las fuentes. Conservan su id: en las que cambian la cifra sube `revision` ([decisión 0151](../decisiones/0151-corregir-la-cifra-de-preguntas-jugadas.md)).
+222 de las 423 del 9 de agosto al 27 de diciembre de 2026: 89 cambian la cifra y 133, solo el texto o las fuentes. Conservan su id: en las que cambian la cifra sube `revision` ([decisión 0151](../docs/decisiones/0151-corregir-la-cifra-de-preguntas-jugadas.md)).
 
 | Día | Pregunta | Antes → ahora | Por qué |
 | --- | --- | --- | --- |

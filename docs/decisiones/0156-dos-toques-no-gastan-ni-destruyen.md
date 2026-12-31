@@ -1,8 +1,9 @@
 # 0156. Dos toques seguidos no borran, cobran ni destruyen nada
 
-- **Estado:** implementada; pendiente de revisar
+- **Estado:** vigente
 - **Fecha:** 2026-12-29
-- **Quién:** Claude Code, por encargo de Luis (revisión de la web y la app)
+- **Quién:** Luis, con Claude Code
+- **Tema:** interfaz
 
 ## Contexto
 

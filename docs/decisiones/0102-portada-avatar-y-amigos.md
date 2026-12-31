@@ -1,8 +1,10 @@
 # 0102. Portada de Faraday con avatar y panel de amigos
 
-- **Estado:** implementada y comprobada en local. La migración social queda pendiente de aplicación.
-- **Fecha:** 2026-11-19.
-- **Quién:** Álvaro, con Codex.
+- **Estado:** vigente en parte
+- **Fecha:** 2026-11-19
+- **Quién:** Álvaro, con Codex
+- **Tema:** interfaz
+- **Cambiada por:** [0103](0103-portada-en-una-pantalla.md), [0105](0105-vestibulo-con-progreso-y-amigos.md), [0107](0107-lema-de-portada.md), [0130](0130-reto-diario-boton-principal.md), [0135](0135-amigos-buscar-online-chat-y-retos.md), [0148](0148-pulido-general-y-tema-electrico.md)
 - **Continúa:** [0041](0041-menu-rediseno.md), [0070](0070-avatar-sigue-al-raton-y-dice-ay.md) y [0097](0097-modulo-plus-por-modalidad.md).
 
 ## Referencia

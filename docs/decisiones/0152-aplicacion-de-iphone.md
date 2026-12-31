@@ -1,8 +1,11 @@
 # 0152. Aplicación de iPhone con el mismo proyecto que la web
 
-- **Estado:** implementada (PR #225) y compilada con Xcode 27.2 en GitHub Actions; pendiente de probarla en un iPhone de verdad
+- **Estado:** sin encender
 - **Fecha:** 2026-12-29
 - **Quién:** Luis, con Claude Code
+- **Tema:** app-iphone
+- **Cambiada por:** [0161](0161-avisos.md), [0162](0162-plus-en-el-iphone.md), [0165](0165-armario-sin-marcas.md), [0169](0169-acceso-con-apple-en-la-app.md)
+- **Nota:** La app compila con Xcode en GitHub Actions. Faltan la cuenta de Apple y probarla en un iPhone de verdad.
 - **Relación:** cumple la [0153](0153-denunciar-bloquear-y-borrar-la-cuenta.md), que Apple exige. Sin migración propia
 
 ## Contexto

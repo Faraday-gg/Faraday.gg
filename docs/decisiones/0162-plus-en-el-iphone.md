@@ -1,8 +1,10 @@
 # 0162. Plus en el iPhone con la compra de Apple, apagado hasta tener la cuenta
 
-- **Estado:** implementada y apagada (`APPLE_IAP`)
+- **Estado:** sin encender
 - **Fecha:** 2026-12-30
-- **Quién:** Claude Code, por encargo de Luis
+- **Quién:** Luis, con Claude Code
+- **Tema:** plus
+- **Nota:** Faltan la cuenta de Apple y la variable `APPLE_IAP`.
 - **Antecedentes:** [0139](0139-plus-mensual-y-anual.md) y [0152](0152-aplicacion-de-iphone.md), que dejó Plus fuera de la app.
 
 ## Decisión

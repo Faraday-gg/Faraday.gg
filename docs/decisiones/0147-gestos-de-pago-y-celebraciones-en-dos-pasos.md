@@ -1,8 +1,10 @@
 # 0147. Los gestos se consiguen, y las celebraciones se eligen en dos pasos
 
-- **Estado:** implementada; pendiente de revisar en la PR
+- **Estado:** vigente en parte
 - **Fecha:** 2026-12-26
 - **Quién:** Luis, con Claude Code y Codex
+- **Tema:** avatar
+- **Cambiada por:** [0149](0149-armario-casi-todo-de-pago.md)
 - **Cambia a:** la [0096](0096-celebraciones-por-resultado.md) y la [0129](0129-celebraciones-emotes-y-amigos-con-avatar.md) en lo que decían de que todos los gestos están incluidos, sin precio, rareza ni dueño. Los tramos, la herencia por modo y dónde se guarda la elección no cambian. No necesita migración.
 
 ## Contexto

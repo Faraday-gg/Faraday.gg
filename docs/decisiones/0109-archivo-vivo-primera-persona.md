@@ -1,8 +1,11 @@
 # 0109. El avatar en primera persona en Archivo Vivo
 
-- **Fecha** · 2026-11-21.
-- **Estado** · Implementada. La [decisión 0111](0111-ampliacion-archivo-vivo.md) eleva ambos brazos.
-- **Amplía** · [Archivo Vivo](0108-archivo-vivo.md) y reutiliza el modelo del [avatar 3D](0025-avatar-3d.md).
+- **Estado:** vigente en parte
+- **Fecha:** 2026-11-21
+- **Quién:** Álvaro, con Codex
+- **Tema:** archivo-vivo
+- **Cambiada por:** [0111](0111-ampliacion-archivo-vivo.md), [0115](0115-archivo-vivo-postura-y-apoyo.md), [0148](0148-pulido-general-y-tema-electrico.md)
+- **Amplía:** [Archivo Vivo](0108-archivo-vivo.md) y reutiliza el modelo del [avatar 3D](0025-avatar-3d.md).
 
 ## Entrada y vuelta a la ronda
 

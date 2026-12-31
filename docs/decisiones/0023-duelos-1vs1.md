@@ -1,8 +1,11 @@
 # 0023. Duelos 1 vs 1 con vida, al estilo GeoGuessr
 
-- **Estado:** propuesta (código en la PR de `feat/duelos-1vs1`; la migración, renombrada `20261112005952_duelos`, se aplicó el 2026-11-12)
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-11
 - **Quién:** Luis, con Claude Code
+- **Tema:** duelos
+- **Cambiada por:** [0040](0040-chat-en-los-duelos.md), [0043](0043-clasificatorias-y-rangos.md), [0076](0076-suscripcion-sin-cobro.md), [0083](0083-multiplicadores-personales-en-duelos.md), [0131](0131-duelos-2-minutos-y-45-segundos-al-responder.md), [0157](0157-freno-a-las-cuentas-en-serie.md)
+- **Nota:** Cambian los tiempos, el daño, el chat, los rangos, el tope diario y de dónde sale el nivel. Sigue el motor: 6.000 de vida, puntos de 0 a 5.000 y el servidor manda.
 
 ## Contexto
 
@@ -40,13 +43,12 @@ No copiamos (por ahora): divisiones y clasificación por puntos, misiones, tempo
 ## Alternativas descartadas
 
 - **Supabase Realtime o WebSockets.** Daría avisos instantáneos, pero obliga a usar la clave pública en el navegador (contra la 0002) o a mantener un servidor con conexiones abiertas (no cabe en una función de Vercel). Con consultas cada segundo el retraso máximo es de un segundo, suficiente para este juego.
-- **Clasificación y nivel en el servidor.** Sin cuentas se puede falsear y se pierde al cambiar de dispositivo. Se deja para cuando haya inicio de sesión ([idea](../ideas/login-con-supabase.md)).
+- **Clasificación y nivel en el servidor.** Sin cuentas se puede falsear y se pierde al cambiar de dispositivo. Se deja para cuando haya inicio de sesión ([0022](0022-inicio-de-sesion-desde-el-servidor.md)).
 - **Bots disfrazados de personas** para que siempre haya rival. Sería engañar al jugador.
 - **Reutilizar las tres preguntas del día.** Un duelo dura entre 3 y 10 rondas y destriparía el reto diario.
 
 ## Consecuencias
 
-- **Hasta que se aplique la migración, los duelos no funcionan en Vercel**: la API responde 503 y la web muestra «Los duelos no están disponibles ahora mismo». El resto del juego no se ve afectado. En local funcionan sin base de datos.
 - Cada jugador en un duelo hace una petición por segundo a la función y una lectura a Supabase. Un duelo de 5 minutos son unas 600 peticiones entre los dos. Hay que vigilar los límites del plan Hobby de Vercel y del plan gratuito de Supabase si los duelos crecen.
 - Las Preview de Vercel comparten la tabla con producción ([0001](0001-supabase-un-solo-entorno.md)): alguien en la Preview puede emparejarse con alguien de producción.
 - El apodo lo escribe el jugador y lo ve su rival. Se limpia de HTML, pero no hay filtro de palabras.

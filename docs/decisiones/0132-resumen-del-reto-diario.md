@@ -1,8 +1,10 @@
 # 0132. Nuevo resumen del reto diario
 
-- **Estado:** implementada
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-29
 - **Quién:** Luis, con Claude
+- **Tema:** reto
+- **Cambiada por:** [0148](0148-pulido-general-y-tema-electrico.md)
 
 ## Contexto
 

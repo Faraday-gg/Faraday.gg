@@ -1,8 +1,9 @@
 # 0007. Despliegues de Vercel sin Vercel Authentication
 
-- **Estado:** aceptada. Sustituye en parte a la [0006](0006-vercel-hobby-en-la-cuenta-de-alvaro.md) en lo relativo a quién puede abrir los despliegues Preview.
+- **Estado:** vigente
 - **Fecha:** 2026-11-09
-- **Quién:** Álvaro (con Claude); para conocimiento de Luis
+- **Quién:** Álvaro, con Claude
+- **Tema:** plataforma
 
 ## Contexto
 

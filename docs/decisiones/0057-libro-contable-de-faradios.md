@@ -1,8 +1,11 @@
 # 0057. Libro contable de faradios y reparto de la fase 1 en entregas
 
-- **Estado:** propuesta (código en la rama `feat/libro-contable-faradios`; la migración `20261115162701_libro_contable` está **aplicada el 15 de noviembre de 2026**, en una versión que no borra las funciones antiguas: ver la [bitácora](../bitacora/2026-11.md))
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-15
 - **Quién:** Luis, con Claude Code
+- **Tema:** economia
+- **Cambiada por:** [0058](0058-premios-del-reto-en-el-servidor.md), [0065](0065-cierre-de-la-economia-en-el-servidor.md)
+- **Nota:** El navegador ya solo puede declarar `bienvenida` y `otros`, y no suma saldo.
 - **Concreta a:** la [0055](0055-tokenomics-suscripcion-y-mercado.md) (fase 1, «economía en el servidor»).
 - **Modifica:** el progreso en la cuenta de la [0052](0052-preguntas-de-la-comunidad.md): el servidor sigue aceptando lo que declara el navegador, pero ahora lo apunta con su motivo.
 
@@ -61,8 +64,6 @@ Cada entrega quita motivos de la lista que el navegador puede declarar. Cuando l
 ## Consecuencias
 
 - **El saldo se sigue pudiendo falsear** hasta la entrega 5: el navegador declara lo que gana, con el tope de 1.500 ≈ al día. Esta entrega solo lo deja apuntado.
-- **Hay que aplicar dos migraciones, en orden:** `20261115162316_preguntas_comunidad` y `20261115162701_libro_contable`. Con solo la primera, guardar el progreso y el premio al autor fallan (503). Necesitan la confirmación de Luis.
-- **La migración no se ha ejecutado contra un Postgres real.** No hay base de datos local ni de preprod. La lógica está probada en el almacén local (`tests/comunidad.test.mjs`), que hace lo mismo en JavaScript; el SQL hay que revisarlo y probarlo al aplicarlo.
 - **La tabla crece** unos pocos apuntes por jugador y guardado. Con muchos jugadores habrá que agrupar o archivar los apuntes antiguos del navegador.
 - **Sin cuenta no hay libro.** Los jugadores sin cuenta siguen con todo en su navegador, como decide la 0055.
 - Los motivos del navegador son una declaración, no una prueba: `ledger_daily` sirve para ver la forma de la economía, no para auditar a un jugador.

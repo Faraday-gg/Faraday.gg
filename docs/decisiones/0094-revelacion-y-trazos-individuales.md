@@ -1,9 +1,10 @@
 # 0094. Revelación y trazos individuales
 
-- **Estado** — Implementada.
-- **Fecha** — 2026-11-18.
-- **Quién** — Álvaro, con Codex.
-- **Actualiza** — [Decisión 0091](0091-reanudar-trazos-y-partidas-extra.md).
+- **Estado:** vigente
+- **Fecha:** 2026-11-18
+- **Quién:** Álvaro, con Codex
+- **Tema:** traza
+- **Actualiza:** [Decisión 0091](0091-reanudar-trazos-y-partidas-extra.md).
 
 Al revelar, el jugador sigue en la misma gráfica con el trazo que acaba de dibujar. La línea negra del dato real avanza de izquierda a derecha. Después avanza una sola máscara para dibujar a la vez todas las curvas de los demás. Los trazos de la comunidad usan violeta y 1 píxel de grosor. Cada trazo y su grupo tienen una opacidad del 46 %. El dato real y el trazo propio se dibujan por encima con un borde claro para seguirlos en los cruces. Se respeta la preferencia de reducir las animaciones.
 

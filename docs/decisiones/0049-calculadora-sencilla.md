@@ -1,7 +1,10 @@
-# 0049 — Calculadora sencilla del bloc
+# 0049. Calculadora sencilla del bloc
 
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-14
 - **Quién:** Luis, con Claude Code
+- **Tema:** interfaz
+- **Cambiada por:** [0084](0084-continuar-desde-el-resultado-de-la-calculadora.md)
 - **Modifica:** la calculadora del bloc (`#workspace-panel`), que comparten el reto diario y los duelos
 
 ## Contexto

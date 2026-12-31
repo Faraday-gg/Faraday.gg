@@ -1,8 +1,11 @@
 # 0002. Acceso a Supabase solo desde el servidor
 
-- **Estado:** aceptada
+- **Estado:** vigente en parte
 - **Fecha:** 2026-11-09
-- **Quién:** Luis (con Claude Code); para conocimiento de Álvaro
+- **Quién:** Luis, con Claude Code
+- **Tema:** plataforma
+- **Cambiada por:** [0005](0005-contenido-servido-desde-supabase.md)
+- **Nota:** La excepción son las imágenes: el almacén `imagenes` se lee sin clave. Las tablas siguen cerradas.
 
 ## Contexto
 
