@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffdf7">
+  <meta name="description" content="Which cookies and local storage Faraday.gg uses, on the web and in the iPhone app, and what for.">
+  <title>Cookie policy — Faraday.gg</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../fonts/dmsans-v17-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../fonts/spacegrotesk-v22-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../legal.css">
+</head>
+<body class="legal-page">
+  <header class="legal-header">
+    <div class="legal-header-inner">
+      <a class="home-brand brand-link" href="/" aria-label="Faraday.gg, home"><span class="brand-mark" aria-hidden="true">≈</span><span aria-hidden="true">Faraday<span class="brand-dot">.</span>gg</span></a>
+      <a class="legal-back legal-idioma" href="../cookies.html" hreflang="es" lang="es" data-solo-web>Español</a>
+      <a class="legal-back" href="/">Back to the game</a>
+    </div>
+  </header>
+
+  <main class="legal-main">
+    <p class="section-kicker">LEGAL</p>
+    <h1>Cookie policy</h1>
+    <p class="legal-updated">Last updated: December 30, 2026</p>
+    <p class="legal-cortesia">This is a courtesy translation. If there are any differences, the <a href="../cookies.html" hreflang="es">Spanish version</a> prevails.</p>
+
+    <div class="legal-summary">
+      <p><strong>In short:</strong> our cookies are first-party and technical, essential for saving your game and your session. We don't use analytics cookies.</p>
+      <p data-solo-web><strong>Today</strong>, the ad spaces you see on either side of the game on a computer are simulated: they don't load anything from third parties or set cookies, and that's why we don't show you a notice to accept them.</p>
+      <p data-solo-web><strong>When we turn on real Google ads</strong>, Google may use cookies to serve and measure non-personalized ads. We'll first ask for your permission with a notice, and you'll be able to change your choice in “Privacy and cookie settings”, at the bottom of the home page. If you're a Plus subscriber, you won't see ads.</p>
+    </div>
+
+    <h2>1. What they are</h2>
+    <p>Cookies are small files that a website stores in your browser. Local storage (<em>localStorage</em>) is similar, but its data doesn't travel to the server on every visit. The iPhone app uses both, just like the website.</p>
+
+    <h2>2. Cookies we use</h2>
+    <p>They are all first-party, only our server reads them (they are <code>HttpOnly</code>: the page's code can't read them) and they are exempt from consent because they are necessary for the service you request (Art. 22.2 of the LSSI, Spain's law on information society services, <em lang="es">Ley de Servicios de la Sociedad de la Información</em>).</p>
+    <div class="legal-table-wrap">
+      <table class="legal-table legal-cards">
+        <thead><tr><th scope="col">Cookie</th><th scope="col">What it's for</th><th scope="col">Duration</th></tr></thead>
+        <tbody>
+          <tr><td><code>faraday_jugador</code></td><td>Stores your anonymous player identifier so your progress can be recovered if the browser loses it.</td><td>1 year, renewed when you come back</td></tr>
+          <tr data-solo-web><td><code>faraday_idioma</code></td><td>Remembers which language you want the game in.</td><td>1 year, renewed when you come back</td></tr>
+          <tr><td><code>faraday_sesion</code></td><td>Keeps you signed in if you have an account.</td><td>1 hour</td></tr>
+          <tr><td><code>faraday_refresco</code></td><td>Renews the session without you having to sign in again.</td><td>60 days</td></tr>
+          <tr><td><code>faraday_fin</code></td><td>Remembers that your session has ended, to check whether the account was deleted from another device.</td><td>Until you open the game again, 60 days at most</td></tr>
+          <tr><td><code>faraday_aparato</code></td><td>Only if you turn on friend and duel notifications: recognizes this device, so we stop notifying you on it when you sign out of your account.</td><td>1 year, or until you turn them off or sign out</td></tr>
+          <tr data-solo-web><td><code>faraday_pkce</code></td><td>Protects signing in with Google, Apple, Discord or Twitch.</td><td>10 minutes</td></tr>
+          <tr data-solo-app><td><code>faraday_apple</code></td><td>Protects signing in with Apple. It's only created if you use that button.</td><td>10 minutes, or until you sign in</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. Local storage</h2>
+    <p>In your browser's local storage we keep your anonymous identifier, your progress and your results, the calculator notes, your avatar and preferences such as sound or game mode. If you request a code to sign in, we also keep for a few minutes the email address we sent it to, so you can go check it and come back. Some temporary data, such as an invitation from a friend that you're accepting, is kept only until you close the tab (<em>sessionStorage</em>). It's there so the game works and loads quickly, and it isn't used to track you.</p>
+    <p>If you turn on friend and duel notifications, we store on this device the player identifier, the notification address, the time zone and the day of the last registration, to keep it up to date.</p>
+    <h3>In the iPhone app</h3>
+    <ul>
+      <li>The cookies in the table<span data-solo-web>, with <code>faraday_apple</code> (protects signing in with Apple and lasts 10 minutes) instead of <code>faraday_pkce</code>,</span> and the local storage are kept in the app's private space. Neither Safari nor other apps can read them.</li>
+      <li>It also stores on the phone the challenge calendar, so you can keep playing offline, and the notifications you turn on, along with the time you usually play so it can suggest one.</li>
+      <li>There are no third-party cookies or identifiers to track you.</li>
+      <li>External pages, such as the sources of a question, open in a Safari window and follow their own policy.</li>
+    </ul>
+
+    <h2>4. Third-party services</h2>
+    <p>The fonts are served from Faraday.gg itself, so loading them doesn't send your IP address to anyone else. <span data-solo-app>The app includes the library that draws your avatar in 3D and doesn't request it from anyone either.</span><span data-solo-web>The library that draws your avatar and the Lounge in 3D does come from another service, jsDelivr, which receives your IP address when it loads (the iPhone app has it built in). If you sign in with Google, Apple, Discord or Twitch, that service may use its own cookies on its sign-in page, according to its policy. If you turn on voice in a duel, some Google and Cloudflare servers receive your IP address to connect the two browsers, without using cookies.</span></p>
+    <p data-solo-web>The ads to continue a game and to see a hint are, for now, simulated and don't use cookies.</p>
+
+    <h2 data-solo-app>5. Tracking</h2>
+    <p data-solo-app>There is none. We don't use cookies or identifiers to track you, and we don't share your data with companies that do.</p>
+    <section data-solo-web>
+    <h2>5. Advertising</h2>
+    <p>On a computer with a wide screen, the game may show two columns of ads, one on each side. They don't appear on phones or tablets, or in full-screen modes (casino, Ascent, Living Archive and Trace), or during a duel, or to Plus subscribers, or in the iPhone app.</p>
+    <h3>Today: simulated ads</h3>
+    <p>The columns show a space with the text “Simulated ad”. No third-party code is loaded, no cookies are set and no data is sent to advertisers.</p>
+    <h3>When Google ads are active</h3>
+    <p>You'll know because, before you see any ad, you'll get a consent notice from Google and, at the bottom of the home page, the “Privacy and cookie settings” link.</p>
+    <ul>
+      <li><strong>Who:</strong> Google, as a third party, through its Google AdSense service.</li>
+      <li><strong>What for:</strong> to show <strong>non-personalized</strong> ads, meaning they aren't chosen based on your interests or your history. Google may use cookies or identifiers to serve them, limit how many times you see the same ad, measure them in aggregate form and prevent fraud. We always request non-personalized ads because minors play on Faraday.gg.</li>
+      <li><strong>On what basis:</strong> your consent (Art. 22.2 of the LSSI and Art. 6.1.a of the GDPR, the EU's General Data Protection Regulation). Before using any cookie that isn't necessary, Google's notice asks for your permission. You can accept or reject with equal ease, and the game works the same in both cases.</li>
+      <li><strong>How to change your mind:</strong> tap “Privacy and cookie settings” at the bottom of the home page. You can withdraw your permission at any time.</li>
+      <li><strong>Names and duration:</strong> Google decides them and they may change. It explains them in <a href="https://policies.google.com/technologies/cookies?hl=en" target="_blank" rel="noopener">how Google uses cookies</a>, and what it does with data on the sites that use its services, on <a href="https://policies.google.com/technologies/partner-sites?hl=en" target="_blank" rel="noopener">this Google page</a>.</li>
+    </ul>
+    <p>Our own cookies (the ones in the table in section 2) aren't used for advertising or shared with Google.</p>
+    </section>
+
+    <h2>6. How to delete them</h2>
+    <p>You can delete cookies and local storage from your browser settings; on iPhone they are deleted when you delete the app. If you do this without an account, you'll lose your progress; with an account, you'll get it back when you sign in again.</p>
+
+    <h2>7. More information</h2>
+    <p>To find out how we process your data, see the <a href="privacidad.html">privacy policy</a>.</p>
+  </main>
+
+  <footer class="legal-footer">
+    <nav aria-label="Legal">
+      <a href="/">Faraday.gg</a>
+      <a href="ayuda.html">Help</a>
+      <a href="privacidad.html">Privacy</a>
+      <a href="terminos.html">Terms and legal notice</a>
+      <a href="cookies.html" aria-current="page">Cookies</a>
+    </nav>
+  </footer>
+</body>
+</html>

@@ -115,6 +115,14 @@ Mismo nombre de archivo que el día en español. Solo lleva lo que se lee; nunca
 - Lo hace `lib/juegos-idioma.mjs`, al responder. Si `es` no es el título en español de ahora, sale en español.
 - `content/en/ascension.json` lleva lo general: `{"rarityNote": "…", "attribution": "…"}`.
 
+### Las páginas legales en inglés
+
+- Están en `dist/legal/en/`, con el mismo nombre de archivo que en español. **Vale la española:** la inglesa es una traducción de cortesía y lo dice arriba (menos la de ayuda).
+- Quien cambia una cambia la otra en la misma PR, también la fecha. `tests/titular.test.mjs` compara títulos, `id`, listas, tablas, enlaces y fecha; que digan lo mismo hay que leerlo.
+- No cargan `i18n.js`. Los datos del titular los pone `lib/titular.mjs` en el idioma del `<html lang>` de la página, con las claves de `srv-titular`.
+- `dist/legal/desistir.js` es el mismo para las dos: cada texto lleva sus dos idiomas, `t('español','English')`.
+- El apartado 7 de los términos usa las mismas frases que el correo de Plus (`idiomas/en/srv-correo.json`): si cambia uno, cambia el otro. Lo vigila `tests/desistimiento.test.mjs`.
+
 ## Comprobar
 
 ```bash

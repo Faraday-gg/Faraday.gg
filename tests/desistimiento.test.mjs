@@ -7,6 +7,7 @@ import vm from 'node:vm';
 import {createCorreo,condiciones,enPlazo,últimoDía,vuelveDesde,enEspera} from '../lib/correo.mjs';
 import {titularFromEnv,rellenarLegales} from '../lib/titular.mjs';
 import {createBilling,createStripe,TERMS} from '../lib/stripe.mjs';
+import {conIdioma} from '../lib/idioma.mjs';
 import {createApi} from '../lib/api.mjs';
 import {fileStore,supabaseStore} from '../lib/stores.mjs';
 import {preparar} from '../scripts/stripe-preparar.mjs';
@@ -160,6 +161,11 @@ for(const [nombre,método,ruta] of [['devolver','POST',/^\/refunds$/],['cancelar
   const web=llano(rellenarLegales(html,titular,{clientes:true,venta:true}).replace(/<[^>]+>/g,'')).toLowerCase();
   for(const plan of ['month','year'])for(const una of condiciones({titular,plan,importe:plan==='year'?999:199,moneda:'eur'}))for(const frase of (typeof una==='string'?una:Array.isArray(una)?una[1]:una.título==='Condiciones de Faraday Plus'?'':una.título).split(/(?<=\p{L}\.) /u))
     assert.ok(web.includes(llano(frase).toLowerCase().replace(/, iva incluido\.$/,'')),'Falta en los términos: '+frase);
+  // La página inglesa, igual: las frases del correo en inglés están en su apartado 7.
+  const inglesa=fs.readFileSync('dist/legal/en/terminos.html','utf8'),webEn=llano(rellenarLegales(inglesa,titular,{clientes:true,venta:true}).replace(/<[^>]+>/g,'')).toLowerCase();
+  for(const plan of ['month','year'])for(const una of conIdioma('en',()=>condiciones({titular,plan,importe:plan==='year'?999:199,moneda:'eur'})))for(const frase of (typeof una==='string'?una:Array.isArray(una)?una.join('. '):una.título==='Faraday Plus terms'?'':una.título).split(/(?<=\p{L}\.) /u))
+    assert.ok(webEn.includes(llano(frase).toLowerCase().replace(/, vat included\.$/,'')),'Falta en los términos en inglés: '+frase);
+  assert.match(inglesa,/<p id="desistir">/);assert.match(inglesa,/href="desistir\.html">Withdraw from the contract here</);
   assert.ok(html.includes('href="desistir.html"'));const plus=html.slice(html.indexOf('7. Suscripción Plus'));assert.doesNotMatch(plus,/retirar los premios/i);
   // Pagar no da faradios, y se dice (decisión de Luis del 30-12-2026).
   assert.equal(plus.match(/faradio/gi).length,2);assert.match(plus,/puntos del pase, no faradios/);assert.match(plus,/No se pueden reciclar ni fundir, ni cambiar por faradios/);
@@ -324,10 +330,10 @@ for(const fetch of [async()=>{throw TypeError('Bearer sk_live_secreta no vale en
 
 // Con Plus de Apple y una suscripción de la web, las dos pantallas dejan gestionarla. El botón del perfil abre el plan que anuncia.
 {
-  const lee=nombre=>fs.readFileSync('dist/'+nombre,'utf8'),página=lee('plus-page.js'),perfil=lee('progress.js');
+  const lee=nombre=>fs.readFileSync('dist/'+nombre,'utf8'),página=lee('plus-page.js'),perfil=lee('progress.js'),etiqueta="t=(s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v)"; // La etiqueta de los idiomas, en español.
   const texto=página.slice(página.indexOf('  function checkout(data,where){')).split(/\r?\n  }\r?\n/)[0]+'\n}',con=vm.runInNewContext('('+texto.trim()+')',{});
   assert.match(con({plus:true,apple:true,managed:true}),/data-plus-manage/);assert.doesNotMatch(con({plus:true,apple:true}),/data-plus-manage/);
-  const botón=vm.runInNewContext('(linked,plus,billing,price)=>{const escapeHtml=x=>x;'+/^ *const action=.*$/m.exec(perfil)[0]+'return action}');
+  const botón=vm.runInNewContext(`(linked,plus,billing,price)=>{const escapeHtml=x=>x,${etiqueta};`+/^ *const action=.*$/m.exec(perfil)[0]+'return action}');
   assert.match(botón(true,true,{apple:true,managed:true}),/data-manage-plan>Gestionar mi suscripción de la web/);assert.equal(botón(true,true,{apple:true}),'');assert.match(botón(true,true,{managed:true}),/Gestionar mi suscripción/);
   // Con la venta cerrada: los planes, el botón apagado y ni casilla ni desistir. En el año de espera, su mensaje en vez del botón.
   const lógica=vm.runInNewContext(`data=>{const dayText=x=>new Intl.DateTimeFormat('es-ES',{dateStyle:'long',timeZone:'Europe/Madrid'}).format(x),chosen='year',esc=x=>x,lock='',agreed=false,nagged=false,money=x=>(x/100).toFixed(2).replace('.',',')+' €';${página.slice(página.indexOf('  function waiting(data){')).split(/\r?\n  }\r?\n/)[0]}\n}${texto};return [waiting(data),checkout(data,'panel'),checkout(data,'dock')]}`,{Intl,Date});
@@ -336,7 +342,7 @@ for(const fetch of [async()=>{throw TypeError('Bearer sk_live_secreta no vale en
     assert.match(panel,/Todavía no se puede contratar\. Estos son los precios con IVA incluido que tendrá cuando abra\./);assert.doesNotMatch(panel+barra,/plus-agree|desisti|Hoy pagas|Vende/)}
   assert.deepEqual([...lógica({enabled:true,linked:true,prices:precios,espera})],['Pediste la devolución de Plus el 20 de marzo de 2027. Podrás volver a contratarlo a partir del 20 de marzo de 2028.','','']);assert.match(lógica({enabled:true,linked:true,prices:precios})[1],/plus-agree[^]*data-plus-buy><span>Continuar al pago/);
   assert.match(lógica({plus:true,managed:true,desistir:{hasta:espera.pedido}})[1],/data-plus-manage[^]*desistir\.html/);
-  const ficha=vm.runInNewContext('(linked,plus,billing)=>{const window={},plusUntil=null,escapeHtml=x=>x,madrid=x=>x.toISOString().slice(0,10),dateText=x=>x,planPrice=()=>billing?.price?"1,99 €":"";'+perfil.slice(perfil.indexOf('  function planCard(){')).split(/\r?\n  }\r?\n/)[0]+'\n}return planCard()}',{Date});
+  const ficha=vm.runInNewContext(`(linked,plus,billing)=>{const ${etiqueta};`+'const window={},plusUntil=null,escapeHtml=x=>x,madrid=x=>x.toISOString().slice(0,10),dateText=x=>x,planPrice=()=>billing?.price?"1,99 €":"";'+perfil.slice(perfil.indexOf('  function planCard(){')).split(/\r?\n  }\r?\n/)[0]+'\n}return planCard()}',{Date});
   const fuera=ficha(false,false,null),apagada=ficha(true,false,{enabled:false,price:null,managed:false}),aEspera=ficha(true,false,{enabled:true,price:{},espera});
   assert.match(fuera,/data-plan-login>Entrar y descubrir Plus/);assert.match(apagada,/Ver planes: mensual o anual[^]*Todavía no se puede contratar\. Aquí verás el precio/);assert.match(aEspera,/Ver qué incluye/);for(const una of [fuera,apagada,aEspera])assert.doesNotMatch(una,/data-subscribe|desistir\.html/);
   assert.match(ficha(true,false,{enabled:true,price:{},espera}),/Pediste la devolución el 2027-03-20\. Podrás volver a contratarlo a partir del 2028-03-20/);assert.match(ficha(true,false,{enabled:true,price:{}}),/data-subscribe>Activar Plus · 1,99 €/);
@@ -348,7 +354,7 @@ for(const fetch of [async()=>{throw TypeError('Bearer sk_live_secreta no vale en
 {
   const pedidos=[],caja={innerHTML:'',querySelector:uno=>uno==='h2'?{focus(){}}:{addEventListener:(cuándo,hace)=>{toca[uno]=hace}}},toca={};
   const dato={estado:'abierto',plan:'year',importe:999,moneda:'eur',comprado:Date.parse('2027-03-20T12:00:00Z'),hasta:Date.parse('2027-04-03T12:00:00Z'),nombre:'<i>Yo</i>',correo:YO};let contesta=dato;
-  const ctx=vm.createContext({document:{getElementById:()=>caja},location:{hash:'#t=sub_1.firma',pathname:'/legal/desistir.html'},history:{state:null,replaceState:(a,b,url)=>{ctx.url=url}},URLSearchParams,Intl,AbortSignal,Error,Object,JSON,fetch:async(url,{body})=>{pedidos.push(JSON.parse(body));return Response.json(contesta)}});
+  const ctx=vm.createContext({document:{getElementById:()=>caja,documentElement:{lang:'es'},querySelectorAll:()=>[]},location:{hash:'#t=sub_1.firma',pathname:'/legal/desistir.html'},history:{state:null,replaceState:(a,b,url)=>{ctx.url=url}},URLSearchParams,encodeURIComponent,Intl,AbortSignal,Error,Object,JSON,fetch:async(url,{body})=>{pedidos.push(JSON.parse(body));return Response.json(contesta)}});
   const tic=()=>new Promise(listo=>setTimeout(listo,5));vm.runInContext(fs.readFileSync('dist/legal/desistir.js','utf8'),ctx);await tic();
   assert.equal(ctx.url,'/legal/desistir.html','El enlace no se queda en la barra');assert.deepEqual(pedidos,[{action:'desistir-ver',enlace:'sub_1.firma'}]);
   assert.match(caja.innerHTML,/3 de abril de 2027/);assert.ok(!caja.innerHTML.includes('<i>')&&!/motivo/i.test(caja.innerHTML));
@@ -364,6 +370,23 @@ for(const fetch of [async()=>{throw TypeError('Bearer sk_live_secreta no vale en
   const vuelve=Date.parse('2028-03-23T12:00:00Z');await abre({...dato,vuelve});toca.form({preventDefault(){},target:{elements:{nombre:{value:'Yo'},correo:{value:YO,validity:{valid:true}}}}});
   assert.match(llano(caja.innerHTML),/23 de marzo de 2028/);assert.doesNotMatch(caja.innerHTML,/motivo|seguro que/i);assert.match(await abre({...hecho,vuelve}),/23 de marzo de 2028/);
   const banco=await abre({...hecho,devuelto:0,antes:0,disputa:999});assert.match(banco,/te lo devuelve el banco/);assert.doesNotMatch(banco,/Te devolvemos/);
+}
+// La misma página en inglés: todos sus estados sin una palabra en español, y el servidor contesta en inglés.
+{
+  const caja={innerHTML:'',querySelector:uno=>uno==='h2'?{focus(){}}:{addEventListener:(cuándo,hace)=>{toca[uno]=hace}}},toca={},cabeceras=[],otra={href:'https://juego.example.test/legal/desistir.html'};let contesta,estado=200,formulario=caja;
+  const ctx=vm.createContext({document:{getElementById:uno=>uno==='desistir'?caja:formulario,documentElement:{lang:'en'},querySelectorAll:()=>[otra]},location:{hash:'#t=sub_1.firma',pathname:'/legal/en/desistir.html'},history:{state:null,replaceState(){}},URLSearchParams,Intl,AbortSignal,Error,Object,JSON,encodeURIComponent,fetch:async(url,{headers})=>{cabeceras.push(headers['X-Faraday-Idioma']);return Response.json(contesta,{status:estado})}});
+  const mira=()=>{const texto=llano(caja.innerHTML);assert.doesNotMatch(texto.replace(/<[^>]+>/g,' '),/[ñ¿¡«»áéíóú]|undefined|\b(?:de|el|la|los|para|con|compra|nombre|correo|escríbenos|volver)\b/i);return texto};
+  const abre=async(cuerpo,código=200)=>{contesta=cuerpo;estado=código;otra.href='https://juego.example.test/legal/desistir.html';vm.runInContext(fs.readFileSync('dist/legal/desistir.js','utf8'),ctx);await new Promise(listo=>setTimeout(listo,5));return mira()};
+  const dato={estado:'abierto',plan:'year',importe:999,moneda:'eur',comprado:Date.parse('2027-03-20T12:00:00Z'),hasta:Date.parse('2027-04-03T12:00:00Z'),vuelve:Date.parse('2028-03-23T12:00:00Z'),nombre:'Me',correo:'',pista:'j•••@e•••.test'};
+  assert.match(await abre(dato),/You have through <strong>April 3, 2027<\/strong>[^]*yearly plan, €9\.99, purchased on March 20, 2027[^]*We'll also send it to the email used for the purchase, j•••/);assert.equal(cabeceras[0],'en');
+  assert.equal(otra.href,'https://juego.example.test/legal/desistir.html#t=sub_1.firma','Al cambiar de idioma no se pierde el enlace firmado');
+  toca.form({preventDefault(){},target:{elements:{nombre:{value:'Me'},correo:{value:YO,validity:{valid:true}}}}});assert.match(mira(),/withdrawing from this contract[^]*subscribe to Plus again starting March 23, 2028[^]*>Confirm withdrawal</);
+  const hecho={...dato,nombre:'Me',correo:YO,estado:'hecho',recibido:Date.parse('2027-03-23T10:05:09Z'),terminado:true,enviado:true,devuelto:599,antes:400,disputa:0};
+  assert.match(await abre(hecho),/March 23, 2027, at 11:05:09.AM \(Madrid time\)[^]*We'll refund <strong>€5\.99<\/strong>[^]*We had also already refunded you €4\.00\.[^]*We've sent the confirmation to jugador@/);
+  assert.match(await abre({...hecho,devuelto:0,antes:400,disputa:599,terminado:false,enviado:false,correo:undefined}),/We had already refunded you €4\.00\. You disputed €5\.99 with your bank[^]*finishing the refund[^]*We'll send the confirmation by email\./);
+  assert.match(await abre({...dato,estado:'devuelta'}),/already been refunded/);assert.match(await abre({...dato,estado:'fuera'}),/withdraw through April 3, 2027\. .*“Manage my subscription”/);
+  for(const [code,dice] of [['cuenta',/Which purchase is it\?[^]*“You now have Faraday Plus”[^]*Or use the <a href="terminos\.html#desistir">form in the terms/],['nada',/don't see any purchase/],['sin-venta',/isn't on sale yet/],['apple',/Subscriptions/],['enlace',/isn't valid/],['otro',/couldn't load your purchase/]])assert.match(await abre({error:'x',code},400),dice,code);
+  formulario=null;assert.match(await abre({error:'x',code:'enlace'},400),/or write to us\./);
 }
 
 // ---------- Un año sin volver a contratar tras desistir (decisión de Luis del 30-12-2026) ----------

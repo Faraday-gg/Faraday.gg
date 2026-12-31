@@ -51,7 +51,7 @@ const server=http.createServer(async(req,res)=>{
     if(!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);res.end('No encontrado');return}
     res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff'});
     // Las páginas legales se preparan al vuelo, como al desplegar: los archivos del repositorio no se tocan.
-    if(req.method==='HEAD')res.end();else if(/[\\/]legal[\\/][^\\/]+\.html$/.test(file))res.end(rellenarLegales(fs.readFileSync(file,'utf8'),titular,bloques({venta,stripe,titular,correo})));else fs.createReadStream(file).pipe(res);
+    if(req.method==='HEAD')res.end();else if(/[\\/]legal[\\/](?:en[\\/])?[^\\/]+\.html$/.test(file))res.end(rellenarLegales(fs.readFileSync(file,'utf8'),titular,bloques({venta,stripe,titular,correo})));else fs.createReadStream(file).pipe(res);
   }catch{if(!res.headersSent){res.writeHead(500,{'Content-Type':'application/json; charset=utf-8'});res.end(enSuIdioma(req,()=>JSON.stringify({error:t('No se pudo procesar la solicitud')})))}}
 });
 const port=Number(process.env.PORT||4173),host=process.env.HOST||'127.0.0.1';

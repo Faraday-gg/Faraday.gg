@@ -124,7 +124,7 @@ Cada `.js` puede tener al lado un `.css` con su mismo nombre. `dist/index.html` 
 - `dist/app-ios-pantallas.js`: recarga, avisos de red y vibración
 - `dist/app-ios-plus.js`: Plus con la compra de Apple · `dist/app-ios-valorar.js`: cuándo se pide la valoración
 
-Además: `dist/assets/` (fotos), `dist/fonts/` (tipografías con su licencia) y `dist/legal/` (páginas legales y desistimiento).
+Además: `dist/assets/` (fotos), `dist/fonts/` (tipografías con su licencia) y `dist/legal/` (páginas legales y desistimiento; en inglés, `dist/legal/en/`).
 
 ## Mapa: el servidor (`lib/`)
 
