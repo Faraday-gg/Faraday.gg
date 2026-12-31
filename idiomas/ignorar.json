@@ -5,6 +5,9 @@
   "dist/armario/skins.js": [
     "YXZ"
   ],
+  "dist/auth.js": [
+    "BORRAR"
+  ],
   "dist/avatar-logos.js": [
     "INERCIA",
     "CALAMBRE",
@@ -60,8 +63,18 @@
     "ABC123",
     "Jugador"
   ],
+  "dist/moderacion.js": [
+    "Jugador"
+  ],
+  "dist/momentos.js": [
+    "Momento no válido"
+  ],
   "dist/pistas.js": [
     "cero dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince veinte treinta cuarenta cincuenta sesenta setenta ochenta noventa cien ciento cientos mil miles millón millones billón billones mitad doble triple tercio cuarto docena docenas"
+  ],
+  "dist/progress.js": [
+    "FARADAY PLUS",
+    "otro jugador"
   ],
   "lib/api.mjs": [
     "Jugador",
@@ -73,6 +86,24 @@
     "Usa GET",
     "Sin anuncios configurados",
     "Avisos no configurados"
+  ],
+  "lib/apple-acceso.mjs": [
+    "Apple no ha contestado a tiempo",
+    "sin conexión con Apple",
+    "Apple no ha dado la ficha",
+    "el código es de otra persona"
+  ],
+  "lib/apple-compras.mjs": [
+    "EXPIRED",
+    "REFUND",
+    "REVOKE",
+    "Longitud DER",
+    "Campo DER",
+    "Production",
+    "Firma no válida",
+    "Aviso de otra aplicación",
+    "El aviso y la compra no coinciden",
+    "No se pudo apuntar el aviso"
   ],
   "lib/ascension.mjs": [
     "Alias ambiguo en Ascensión: …/…",
@@ -87,6 +118,17 @@
     "Dificultad editorial de Ascensión no válida",
     "Categoría de Ascensión sin respuesta de cumbre: …",
     "Categoría de Ascensión con más de una respuesta extrema: …"
+  ],
+  "lib/auth.mjs": [
+    "No se pudo comprobar el jugador",
+    "Proveedor no admitido",
+    "Supabase",
+    "la app no ha mandado el código",
+    "no ha llegado con la entrada por la web",
+    "no se puede guardar",
+    "sin red",
+    "No se pudo enlazar la cuenta",
+    "No se pudo borrar la cuenta"
   ],
   "lib/comunidad.mjs": [
     "Jugador",
@@ -107,9 +149,53 @@
     "una de las elegidas tiene denuncias sin revisar",
     "la votación de ese lunes sigue abierta"
   ],
+  "lib/correo.mjs": [
+    "El correo no está configurado",
+    "Falta la dirección o no vale",
+    "No se pudo hablar con Brevo (…)",
+    "Error",
+    "Brevo respondió ……",
+    "mensaje del lobby",
+    "mensaje de un duelo",
+    "mensaje entre amigos",
+    "mensaje del Salón",
+    "nombre de una liga",
+    "pregunta de la comunidad",
+    "insultos u odio",
+    "acoso o amenazas",
+    "otra cosa",
+    "…, por …",
+    "otro contenido",
+    "Denuncia nueva en Faraday.gg",
+    "Hay más denuncias en Faraday.gg",
+    "… … sin revisar en Faraday.gg",
+    "denuncia",
+    "denuncias",
+    "Ha llegado una denuncia nueva.",
+    "Hay más denuncias en esta hora: el …, entre las … y las … (hora de Madrid). En la lista salen todas.",
+    "… sin revisar. Este repaso se manda una vez al día mientras quede alguna.",
+    "Hay 1 denuncia",
+    "Hay … denuncias",
+    "Qué",
+    "Número",
+    "Cuándo",
+    "La primera",
+    "La última",
+    "Abrir las denuncias",
+    "Si pone \"Ruta no disponible\", entra antes en Faraday con este correo y el código que te llega.",
+    "Prometemos revisar cada denuncia en 24 horas."
+  ],
   "lib/duelos.mjs": [
     "Cuenta borrada",
     "Código de duelo repetido",
+    "Jugador"
+  ],
+  "lib/intercambios.mjs": [
+    "intercambios",
+    "intercambio"
+  ],
+  "lib/ligas.mjs": [
+    "Código de liga repetido",
     "Jugador"
   ],
   "lib/moderacion-store.mjs": [
@@ -124,13 +210,62 @@
     "Denuncia … (…, …). Se revisa en la página de denuncias.",
     "y"
   ],
+  "lib/publicidad.mjs": [
+    "google.com, …, DIRECT, …"
+  ],
   "lib/push.mjs": [
     "la clave pública y la privada no son pareja",
     "falta el contacto (mailto: o https:)",
     "JWT"
   ],
+  "lib/rangos.mjs": [
+    "Todo el mundo empieza contando con los dedos.",
+    "Ya sabes si algo son cientos o millones.",
+    "Aciertas el orden de magnitud casi siempre.",
+    "Haces la cuenta de cabeza antes de que el rival abra la calculadora.",
+    "Lo tuyo es el ≈: no sabes la cifra, pero la clavas.",
+    "Cuatro años de tesis para responder «depende», pero con intervalo de confianza.",
+    "Te citan en las sobremesas: «lo ha dicho una eminencia».",
+    "La cumbre: sin divisiones, solo puntos y la clasificación.",
+    "III",
+    "Jugador"
+  ],
   "lib/referidos.mjs": [
     "Código de referido repetido",
     "Jugador"
+  ],
+  "lib/stores.mjs": [
+    "Faltan SUPABASE_URL o SUPABASE_SECRET_KEY",
+    "Supabase respondió …: …",
+    "Supabase",
+    "No se pudo saber si la cuenta existe",
+    "la base de datos estaba ocupada",
+    "La ficha de rango está ocupada",
+    "Falta la jornada de la pregunta …"
+  ],
+  "lib/stripe.mjs": [
+    "No se pudo hablar con Stripe (…)",
+    "Error",
+    "Stripe respondió …: …",
+    "STRIPE_SECRET_KEY (la que hay no es una clave real)",
+    "La factura … no tiene un pago que devolver",
+    "Stripe no ha podido hacer la devolución",
+    "hay una devolución que Stripe no ha podido hacer",
+    "es la segunda del mismo jugador, que ya paga la …",
+    "Stripe no está configurado y el jugador tiene un cliente",
+    "No se pudo mirar en Stripe",
+    "su cuenta ya no existe",
+    "Firma no válida",
+    "sin motivo",
+    "No se pudo apuntar la suscripción",
+    "No se pudo mandar el correo",
+    "No se pudo comprobar la cuenta"
+  ],
+  "lib/titular.mjs": [
+    "No sé qué es … «…» de los textos legales",
+    "la frase",
+    "el bloque",
+    "el dato",
+    "Queda una marca sin cerrar en los textos legales"
   ]
 }

@@ -70,8 +70,8 @@ try{
   for(const uno of viajan.filter(uno=>/^legal\/.*\.html$/.test(uno)))assert.match(leer(uno),/href="\.\.\/app-ios\.css"/);
 
   // De los botones de otras cuentas solo viaja el de Apple, y ya no es un enlace. Con el servidor apagado no se ve nada nuevo.
-  assert.deepEqual([...portada.matchAll(/data-provider="(\w+)"/g)].map(([,uno])=>uno),['apple']);assert.match(portada,/<button type="button" class="auth-provider auth-apple" id="auth-apple" data-provider="apple" hidden><svg[\s\S]*?<span>Continuar con Apple<\/span><\/button>/);
-  assert.match(portada,/id="auth-providers" hidden>/);assert.match(portada,/id="auth-apple-note" hidden>/);assert.match(portada,/id="auth-step-borrada" hidden>/);assert.doesNotMatch(portada,/\/api\/auth\//);
+  assert.deepEqual([...portada.matchAll(/data-provider="(\w+)"/g)].map(([,uno])=>uno),['apple']);assert.match(portada,/<button type="button" class="auth-provider auth-apple" id="auth-apple" data-provider="apple" hidden><svg[\s\S]*?<span data-i18n>Continuar con Apple<\/span><\/button>/);
+  assert.match(portada,/id="auth-providers" hidden>/);assert.match(portada,/id="auth-apple-note" hidden data-i18n>/);assert.match(portada,/id="auth-step-borrada" hidden>/);assert.doesNotMatch(portada,/\/api\/auth\//);
   assert.match(web,/<a class="auth-provider auth-apple" id="auth-apple" data-provider="apple" href="\/api\/auth\/apple" hidden>/,'En la web sigue siendo un enlace');
   assert.throws(()=>transformarIndex(web.replace('data-provider="google"','data-provider="otro"')),/preparar-web/);assert.throws(()=>transformarIndex(web.replace('<a class="auth-provider" id="auth-google"','<a class="auth-provider" data-provider="nuevo" href="#">Nuevo</a>\n<a class="auth-provider" id="auth-google"')),/nuevo/);
   assert.throws(()=>transformarIndex(web.replace('<p class="auth-apple-note"','<a href="/api/auth/apple">x</a><p class="auth-apple-note"')),/api\/auth\/apple/);
@@ -88,7 +88,7 @@ try{
   assert.match(leer('legal/ayuda.html'),/Aquí tienes cómo resolver lo más habitual/);assert.doesNotMatch(leer('legal/ayuda.html'),/Escríbenos a/,'Sin correo todavía, la ayuda no promete ninguno');
   assert.match(origen('legal/desistir.html'),/<a href="ayuda\.html">Ayuda<\/a>/);
   for(const uno of ['index.html','legal/ayuda.html','legal/privacidad.html','legal/terminos.html','legal/cookies.html'])for(const [dónde,texto] of [['web',origen(uno)],['app',leer(uno)]])assert.match(texto,/<a href="(?:legal\/)?ayuda\.html"[^>]*>Ayuda<\/a>/,`${uno} (${dónde}): enlace a la ayuda`);
-  assert.match(portada,/Enviarme un código<\/button>\s*<p class="auth-fine">Para crear una cuenta necesitas 14 años o el permiso de tu madre, padre o tutor\.<\/p>/);
+  assert.match(portada,/Enviarme un código<\/button>\s*<p class="auth-fine" data-i18n>Para crear una cuenta necesitas 14 años o el permiso de tu madre, padre o tutor\.<\/p>/);
   assert.match(leer('legal/cookies.html'),/faraday_apple/);assert.doesNotMatch(leer('legal/cookies.html'),/faraday_pkce/);assert.match(origen('legal/cookies.html'),/<tr data-solo-web><td><code>faraday_pkce/);
   // Al subir, los datos del titular vienen de la web publicada, y solo de una página que diga lo mismo que la del repositorio.
   const nuestras=path.join(carpeta,'nuestras'),publicadas=path.join(carpeta,'publicadas'),nombresLegales=páginas.map(uno=>uno.slice(6));
@@ -159,7 +159,7 @@ try{
   // Todo botón «Reintentar» lleva data-reintentar: app-ios.js los pulsa al volver la red. Los de continuations.js y ascension.js
   // tienen su propia escucha, que también repasa lo que ya se ve.
   for(const uno of vivos.filter(uno=>uno!=='continuations.js'))for(const [botón] of leer(uno).matchAll(/<button[^>]*>Reintentar/g))assert.match(botón,/ data-reintentar[ >]/,`${uno}: ${botón}`);
-  assert.match(portada,/id="auth-erase-what" hidden>[\s\S]*id="auth-erase-now"[\s\S]*id="auth-erase-retry"[^>]* data-reintentar hidden>/,'Hasta saber qué se borra no hay ni lista ni botón de borrar');
+  assert.match(portada,/id="auth-erase-what" hidden>[\s\S]*id="auth-erase-now"[\s\S]*id="auth-erase-retry"[^>]* data-reintentar hidden data-i18n>/,'Hasta saber qué se borra no hay ni lista ni botón de borrar');
 
   // ---------- Palabras que en la app no pueden leerse ----------
   assert.deepEqual(hecho.textos,[],'Quedan textos que en la app no pueden salir. Cámbialos, o explica en scripts/ios/textos.mjs por qué valen');
@@ -203,7 +203,7 @@ try{
     const progreso=leer('progress.js'),línea=busca=>progreso.split('\n').find(una=>una.includes(busca))??assert.fail('progress.js ya no lleva «'+busca+'»');
     for(const [app,dice] of [[true,'Premio de temporada: es para siempre'],[false,'Ganada con Plus: es para siempre']]){
       const página=cargar(app),{Avatar}=página,piezas=[...Avatar.CATALOG].filter(una=>una.pase==='t2');assert.equal(piezas.length,6);
-      const carta=vm.runInContext('(look=>{'+línea('const keptTile=')+';return keptTile})(()=>({body:"hombre"}))',página);
+      const carta=vm.runInContext('(look=>{const t=uno=>uno;'+línea('const keptTile=')+';return keptTile})(()=>({body:"hombre"}))',página);
       for(const una of piezas){const texto=visto(carta(una));assert.ok(texto.includes(una.name)&&texto.includes(dice));if(app)assert.doesNotMatch(texto,NADA)}
       const hueco=(una,tiene)=>vm.runInContext('((owns,extra,part,body)=>{'+línea('Avatar.pieces(part,body).filter(').trim()+'})',página)(()=>tiene,[],una.slot,una.for);
       Avatar.PASES.t2.from='2000-01-01';Avatar.PASES.t2.to='2999-01-01'; // Con la temporada en marcha, sea el día que sea.

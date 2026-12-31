@@ -9,12 +9,13 @@
 // Y las medallas e insignias (decisión 0035): aquí se llevan las cifras que las miden, se guarda lo conseguido y se pinta
 // la pestaña «Medallas» y la vitrina del perfil. El catálogo, la regla y el dibujo están en medals.js.
 (()=>{
+  const t=window.I18n?.de('progress')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
   const KEY='casi-casi:progreso',shell=$('#profile-shell'),layout=shell.querySelector('.profile-layout'),main=$('#profile-main'),chip=$('#home-profile'),stage=$('#home-avatar');
   const homeProgress=$('#home-progress'),homeProgressLevel=$('#home-progress-level'),homeProgressNote=$('#home-progress-note'),homeProgressFill=$('#home-progress-fill');
   // Los formatos se crean una vez: el armario escribe quinientos precios de golpe.
-  const whole=new Intl.NumberFormat('es-ES',{maximumFractionDigits:0,useGrouping:'always'}),int=n=>whole.format(n);
-  const COIN='<span class="coin" aria-hidden="true">≈</span>',coins=n=>`${int(n)} ${COIN}<span class="sr-only"> faradios</span>`;
-  const monedas=n=>`${int(n)}\u00a0${COIN}<span class="sr-only"> faradios</span>`; // La cifra y su signo, sin partirse.
+  const whole=new Intl.NumberFormat(window.I18n?.locale||'es-ES',{maximumFractionDigits:0,useGrouping:'always'}),int=n=>whole.format(n);
+  const COIN='<span class="coin" aria-hidden="true">≈</span>',coins=n=>`${int(n)} ${COIN}<span class="sr-only">${t` faradios`}</span>`;
+  const monedas=n=>`${int(n)}\u00a0${COIN}<span class="sr-only">${t` faradios`}</span>`; // La cifra y su signo, sin partirse.
   const madridDay=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}),madrid=(date=new Date())=>madridDay.format(date);
   const shift=(day,days)=>new Date(Date.parse(day+'T12:00:00Z')+days*86400000).toISOString().slice(0,10);
   const monday=day=>shift(day,-((new Date(day+'T12:00:00Z').getUTCDay()+6)%7));
@@ -42,21 +43,21 @@
   }
   // Lo que queda hoy bajo el tope. Con cuenta lo dice el servidor (room = {day, left}, con el estado o con un premio
   // recortado). Sirve para no prometer faradios que no se van a pagar. dicho = los avisos de reto que aún esperan al servidor.
-  const FULL='Ya tienes todos los faradios de hoy',dicho={};let room=null;
+  const FULL=t('Ya tienes todos los faradios de hoy'),dicho={};let room=null;
   const cabeHoy=()=>{const today=madrid();return !linked&&!link.owner?Math.max(0,REWARD.dayCap-(state.earned?.day===today?state.earned.n:0)):room?.day===today?room.left:Infinity};
   const capped=data=>{if(data?.capped)room={day:madrid(),left:0}};
   const MISSIONS={
-    'reto-hoy':{text:'Completa el reto de hoy',goal:1,coins:20,on:'day',when:d=>d.today},
-    'cerca-2':{text:'Queda a menos de 2× en una pregunta',goal:1,coins:15,on:'answer',when:d=>d.factor<2},
-    'cerca-125':{text:'Clava una: a menos de 1,25×',goal:1,coins:25,on:'answer',when:d=>d.factor<1.25},
-    'seis':{text:'Responde 6 preguntas',goal:6,coins:20,on:'answer'},
-    'archivo':{text:'Completa un reto del archivo',goal:1,coins:15,on:'day',when:d=>!d.today},
-    'duelo':{text:'Juega un duelo',goal:1,coins:15,on:'duel',when:d=>!d.abandoned},
-    'duelo-gana':{text:'Gana un duelo',goal:1,coins:25,on:'duel',when:d=>d.result==='win'},
-    'sem-retos':{text:'Completa 5 retos del día',goal:5,coins:80,on:'day',when:d=>d.today},
-    'sem-cerca':{text:'Queda a menos de 2× en 10 preguntas',goal:10,coins:60,on:'answer',when:d=>d.factor<2},
-    'sem-duelos':{text:'Gana 3 duelos',goal:3,coins:80,on:'duel',when:d=>d.result==='win'},
-    'sem-jugar':{text:'Juega 5 duelos',goal:5,coins:60,on:'duel',when:d=>!d.abandoned}
+    'reto-hoy':{text:t('Completa el reto de hoy'),goal:1,coins:20,on:'day',when:d=>d.today},
+    'cerca-2':{text:t('Queda a menos de 2× en una pregunta'),goal:1,coins:15,on:'answer',when:d=>d.factor<2},
+    'cerca-125':{text:t('Clava una: a menos de 1,25×'),goal:1,coins:25,on:'answer',when:d=>d.factor<1.25},
+    'seis':{text:t('Responde 6 preguntas'),goal:6,coins:20,on:'answer'},
+    'archivo':{text:t('Completa un reto del archivo'),goal:1,coins:15,on:'day',when:d=>!d.today},
+    'duelo':{text:t('Juega un duelo'),goal:1,coins:15,on:'duel',when:d=>!d.abandoned},
+    'duelo-gana':{text:t('Gana un duelo'),goal:1,coins:25,on:'duel',when:d=>d.result==='win'},
+    'sem-retos':{text:t('Completa 5 retos del día'),goal:5,coins:80,on:'day',when:d=>d.today},
+    'sem-cerca':{text:t('Queda a menos de 2× en 10 preguntas'),goal:10,coins:60,on:'answer',when:d=>d.factor<2},
+    'sem-duelos':{text:t('Gana 3 duelos'),goal:3,coins:80,on:'duel',when:d=>d.result==='win'},
+    'sem-jugar':{text:t('Juega 5 duelos'),goal:5,coins:60,on:'duel',when:d=>!d.abandoned}
   };
   const DAILY=['cerca-2','cerca-125','seis','archivo','duelo','duelo-gana'],WEEKLY=['sem-retos','sem-cerca','sem-duelos','sem-jugar'];
   // Las misiones de cada día y cada semana salen de la fecha: son las mismas para todo el mundo.
@@ -198,7 +199,7 @@
   const gift=type=>grant(type);
   // La batería se carga jugando y, al llenarse, da un cofre Chispa. Lo que sobra se conserva.
   function charge(amount){if(linked)return 0;state.charge+=amount;let full=0;while(state.charge>=REWARD.charge.full){state.charge-=REWARD.charge.full;full++}if(full)grant('chispa',full);return full}
-  const chargeNote=full=>full?' · ¡Batería llena: cofre Chispa!':'';
+  const chargeNote=full=>full?t(' · ¡Batería llena: cofre Chispa!'):'';
   const bought=()=>state.bought.day===madrid()?state.bought.count:0;
   // Suma experiencia y faradios. Al subir de nivel hay premio (faradios y un cofre) y se desbloquean las piezas de ese nivel.
   // reason = de dónde salen los faradios, para el libro contable del servidor (decisión 0057).
@@ -213,8 +214,8 @@
     if(after>before)document.dispatchEvent(new CustomEvent('faraday:nivel',{detail:{level:after}})); // La app de iOS vibra.
     return {levelUp:after>before,level:after,levelCoins,unlocked,chests,paid}; // paid = lo que ha cabido bajo el tope del día
   }
-  const levelNote=result=>result.levelUp?` · ¡Nivel ${result.level}! +${result.levelCoins} ≈ y cofre ${result.chests.join(' y ')}${result.unlocked.length?` · Nuevo: ${result.unlocked.map(item=>item.name).join(', ')}`:''}`:'';
-  const missionNote=count=>count?` · ${count===1?'Misión lista':count+' misiones listas'} para recoger`:'';
+  const levelNote=result=>result.levelUp?t` · ¡Nivel ${result.level}! +${result.levelCoins} ≈ y cofre ${result.chests.join(t(' y '))}`+(result.unlocked.length?t` · Nuevo: ${result.unlocked.map(item=>item.name).join(', ')}`:''):'';
+  const missionNote=count=>!count?'':count===1?t(' · Misión lista para recoger'):t` · ${count} misiones listas para recoger`;
 
   // Medallas (decisión 0035). Las cifras salen del progreso (racha, retos, nivel, piezas…) y de los contadores de state.stats.
   const DRESSED=['hat','glasses','neck','extra'];
@@ -244,7 +245,7 @@
     state.medals.fresh=[...new Set([...state.medals.fresh,...fresh])];save();
     if(booted){
       Medals.announce(fresh,()=>open('medallas'));document.dispatchEvent(new CustomEvent('faraday:look'));
-      const won=medalPieces(fresh);if(won.length&&typeof showToast==='function')setTimeout(()=>showToast(`Pieza nueva en tu armario: ${won.map(item=>item.name).join(', ')}`),1500);
+      const won=medalPieces(fresh);if(won.length&&typeof showToast==='function')setTimeout(()=>showToast(t`Pieza nueva en tu armario: ${won.map(item=>item.name).join(', ')}`),1500);
     }
   }
   // La ceremonia enseña las que aún no se han visto y las da por vistas.
@@ -257,7 +258,7 @@
   document.addEventListener('faraday:rango',({detail})=>{
     const from=RANK_IDS.indexOf(detail.before),to=RANK_IDS.indexOf(detail.best),body=look().body;
     const won=Avatar.CATALOG.filter(item=>item.rango&&RANK_IDS.indexOf(item.rango)>from&&RANK_IDS.indexOf(item.rango)<=to&&(!item.for||item.for===body));
-    if(booted&&!detail.known&&won.length&&typeof showToast==='function')setTimeout(()=>showToast(`¡Rango ${rankName(detail.best)}! Pieza nueva en tu armario: ${won.map(item=>item.name).join(', ')}`),1500);
+    if(booted&&!detail.known&&won.length&&typeof showToast==='function')setTimeout(()=>showToast(t`¡Rango ${rankName(detail.best)}! Pieza nueva en tu armario: ${won.map(item=>item.name).join(', ')}`),1500);
     if(booted)refresh();
   });
 
@@ -265,7 +266,7 @@
   function countCasi(detail){
     const result=CasiCasi.record(state.casi,detail);if(!result.counted)return '';
     state.casi=result.record;const n=state.casi.n,body=look().body,unlocked=Avatar.CATALOG.filter(item=>item.casi===n&&(!item.for||item.for===body));
-    return unlocked.length?` · ¡${n} «Casi casi»! Nuevo: ${unlocked.map(item=>item.name).join(', ')}`:'';
+    return unlocked.length?t` · ¡${n} «Casi casi»! Nuevo: ${unlocked.map(item=>item.name).join(', ')}`:'';
   }
   document.addEventListener('faraday:answer',({detail})=>{
     const s=state.stats,factor=detail.factor;state.plays.answers++;
@@ -303,10 +304,10 @@
         const hour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',hour:'2-digit',hourCycle:'h23'}).format(new Date()));if(detail.day===hoy&&hour>=5&&hour<8)s.early=1;
         // Hitos de racha (3, 7, 14, 30, 50, 100…): un cofre Imán, Tormenta o Faraday según el hito.
         const prize=Chests.streakChest(state.streak.count);
-        if(prize){grant(prize);storm=` · ¡${state.streak.count} días: cofre ${Chests.CHESTS[prize].name}!`}
+        if(prize){grant(prize);storm=t` · ¡${state.streak.count} días: cofre ${Chests.CHESTS[prize].name}!`}
       }
       const accuracy=detail.average<1.5?15:detail.average<2?10:detail.average<3?5:0,streak=Math.min(state.streak.count,REWARD.streakCap)*REWARD.streakCoins;
-      gained=REWARD.todayCoins+accuracy+streak;xp=REWARD.todayXp;extra=state.streak.count>1?` · 🔥 ${state.streak.count} días seguidos`:'';
+      gained=REWARD.todayCoins+accuracy+streak;xp=REWARD.todayXp;extra=state.streak.count>1?t` · 🔥 ${state.streak.count} días seguidos`:'';
     }
     // Con cuenta, los faradios del reto los calcula y los paga el servidor (decisión 0058): aquí solo se piden.
     // cuenta = este teléfono tiene una, aunque la app se haya abierto sin red y aún no la haya podido leer.
@@ -314,12 +315,12 @@
     const result=reward({xp,coins:cuenta?0:gained,reason:reto?'reto':'archivo'});
     // Se anuncia lo que cabe; con cuenta, si el servidor paga otra cosa, contado() repite el aviso con su cifra.
     const pay=cuenta?Math.max(0,Math.min(gained,cabeHoy())):result.paid,full=pay<gained;
-    const texto=(amount,full)=>`Reto completado: ${amount||!full?`+${amount} ≈ · `:''}+${xp} XP${extra}${storm}${chargeNote(carga)}${levelNote(result)}${missionNote(done)}${full?` · ${FULL}`:''}`;
+    const texto=(amount,full)=>t`Reto completado: ${amount||!full?`+${amount} ≈ · `:''}+${xp} XP`+`${extra}${storm}${chargeNote(carga)}${levelNote(result)}${missionNote(done)}${full?` · ${FULL}`:''}`;
     if(cuenta){if(reto)link.retos={...link.retos,[detail.day]:espera||expired?'espera':'dicho'};if(!quiet&&!espera&&!expired)dicho[detail.day]={pay,full,texto};claim(detail.day)}
     // Sin red o con el día recién cambiado no se promete nada: lo que se paga lo decide el servidor cuando le llegue.
     if(quiet)return;
-    if(expired)showToast('Reto completado. Tu sesión ha caducado: entra otra vez para cobrar el premio.',6000);
-    else if(espera)showToast(!sinRed?'Reto completado. El día acaba de cambiar: ahora verás lo que paga tu cuenta.':`Reto completado. Sin conexión: recupérala ${detail.day===hoy?'antes de '+horaDe(detail.day):'ya mismo'} para que cuenten tu racha y el premio entero.`,6000);
+    if(expired)showToast(t('Reto completado. Tu sesión ha caducado: entra otra vez para cobrar el premio.'),6000);
+    else if(espera)showToast(!sinRed?t('Reto completado. El día acaba de cambiar: ahora verás lo que paga tu cuenta.'):detail.day===hoy?t`Reto completado. Sin conexión: recupérala antes de ${horaDe(detail.day)} para que cuenten tu racha y el premio entero.`:t('Reto completado. Sin conexión: recupérala ya mismo para que cuenten tu racha y el premio entero.'),6000);
     else showToast(texto(pay,full),full?6000:3000);
   }
   document.addEventListener('faraday:duel',({detail})=>{
@@ -348,22 +349,22 @@
     checkMedals();
     wheelChanged();
     const boxes=chestTotal(),missions=pending(),level=info();
-    if(chip){chip.setAttribute('aria-label',`Tu perfil, nivel ${level.level}, ${int(state.coins)} faradios`);const waiting=missions+boxes+state.medals.fresh.length;chip.innerHTML=`<span class="duel-avatar small">${Avatar.render(look(),{bust:true})}</span><span class="home-profile-text"><b>Nv. ${level.level}</b><span>${coins(state.coins)}</span></span>${waiting?`<i class="profile-dot" aria-label="${waiting} ${waiting===1?'aviso':'avisos'}: misiones por recoger, cofres por abrir o medallas nuevas">${waiting}</i>`:''}`}
+    if(chip){chip.setAttribute('aria-label',t`Tu perfil, nivel ${level.level}, ${int(state.coins)} faradios`);const waiting=missions+boxes+state.medals.fresh.length;chip.innerHTML=`<span class="duel-avatar small">${Avatar.render(look(),{bust:true})}</span><span class="home-profile-text"><b>${t`Nv. ${level.level}`}</b><span>${coins(state.coins)}</span></span>${waiting?`<i class="profile-dot" aria-label="${waiting===1?t('1 aviso: misiones por recoger, cofres por abrir o medallas nuevas'):t`${waiting} avisos: misiones por recoger, cofres por abrir o medallas nuevas`}">${waiting}</i>`:''}`}
     if(homeProgress){
       const remaining=int(level.need-level.done),next=int(level.level+1);
-      const ready=missions===1?'1 misión lista':`${int(missions)} misiones listas`;
-      homeProgressLevel.textContent=`Nivel ${int(level.level)}`;
-      homeProgressNote.textContent=missions?ready:`${remaining} XP para subir`;
+      const ready=missions===1?t('1 misión lista'):t`${int(missions)} misiones listas`;
+      homeProgressLevel.textContent=t`Nivel ${int(level.level)}`;
+      homeProgressNote.textContent=missions?ready:t`${remaining} XP para subir`;
       homeProgressFill.style.width=`${level.ratio*100}%`;
       homeProgress.classList.toggle('has-missions',missions>0);
-      homeProgress.setAttribute('aria-label',`Ver misiones. Nivel ${int(level.level)}. Para subir al nivel ${next} necesitas ${remaining} XP.${missions?` ${ready} para recoger.`:''}`);
+      homeProgress.setAttribute('aria-label',missions?t`Ver misiones. Nivel ${int(level.level)}. Para subir al nivel ${next} necesitas ${remaining} XP. ${ready} para recoger.`:t`Ver misiones. Nivel ${int(level.level)}. Para subir al nivel ${next} necesitas ${remaining} XP.`);
     }
     if(stage){
       const avatar=Avatar.render(look(),{zoom:'home',live:true,emote:'wave',turn:0,reaction:reaction('all','welcome')});
       if(stage.avatar!==avatar){stage.avatar=avatar;stage.innerHTML=avatar}
       const chest=stage.closest('.portal-avatar').querySelector('.portal-chests');
       chest.hidden=!boxes;
-      chest.textContent=boxes===1?'Abrir 1 cofre':`Abrir ${boxes} cofres`;
+      chest.textContent=boxes===1?t('Abrir 1 cofre'):t`Abrir ${boxes} cofres`;
     }
     if(!shell.hidden&&!(sync&&drawn===drawKey()))draw();
   }
@@ -376,7 +377,7 @@
   // enseñan los mismos gestos (piezas del hueco «emote») con las cartas, el buscador y los filtros de las demás.
   // La rueda de Emotes solo se usa en el Salón y en el Lobby: en la app de iOS, que no los tiene, tampoco está su categoría.
   const sinRueda=window.FaradayApp?.salon===false;
-  const GESTURES=sinRueda?['celebraciones']:['celebraciones','emotes'],GESTURE_NAME={celebraciones:'Celebraciones',emotes:'Emotes'};
+  const GESTURES=sinRueda?['celebraciones']:['celebraciones','emotes'],GESTURE_NAME={celebraciones:t('Celebraciones'),emotes:t('Emotes')};
   // Celebraciones va en dos pasos: la lista de momentos (cueOpen vacío) y los gestos del momento abierto. celebrationMode = para qué
   // modo se elige; kind = el tipo de gesto que se enseña; cueScroll = por dónde iba la lista; lastCue = el último momento visto;
   // placing = el gesto que se trae de fuera para ponerlo en un momento; resetting = se ha pedido volver a los de siempre.
@@ -413,8 +414,8 @@
   }
   // Nombre y cuándo pasa, según el modo: Ascensión y Traza puntúan de otra manera.
   const CUE_TEXT={
-    ascension:{clavada:['De cumbre','Respuesta de 100 puntos'],acierto:['Extraordinaria','Respuesta de 85 puntos'],cerca:['Rara','Respuesta de 60 puntos'],lejos:['Ingeniosa','Respuesta de 30 puntos'],fallo:['Conocida','Respuesta de 10 puntos'],ko:['Sin respuesta','Te quedas en 0 puntos']},
-    trends:{clavada:['','De 950 a 1.000 puntos'],acierto:['','De 800 a 949 puntos'],cerca:['','De 600 a 799 puntos'],lejos:['','De 350 a 599 puntos'],fallo:['','Menos de 350 puntos']}
+    ascension:{clavada:[t('De cumbre'),t('Respuesta de 100 puntos')],acierto:[t('Extraordinaria'),t('Respuesta de 85 puntos')],cerca:[t('Rara'),t('Respuesta de 60 puntos')],lejos:[t('Ingeniosa'),t('Respuesta de 30 puntos')],fallo:[t('Conocida'),t('Respuesta de 10 puntos')],ko:[t('Sin respuesta'),t('Te quedas en 0 puntos')]},
+    trends:{clavada:['',t('De 950 a 1.000 puntos')],acierto:['',t('De 800 a 949 puntos')],cerca:['',t('De 600 a 799 puntos')],lejos:['',t('De 350 a 599 puntos')],fallo:['',t('Menos de 350 puntos')]}
   };
   function cueText(id,mode=celebrationMode){const cue=Celebrations.CUES.find(item=>item.id===id),[name,when]=CUE_TEXT[mode]?.[id]||[];return {name:name||cue.name,when:when||cue.when}}
   const modeName=(mode=celebrationMode)=>Celebrations.MODES.find(([id])=>id===mode)[1];
@@ -436,42 +437,42 @@
   // Paso 1: los momentos, cada uno con el gesto que lleva. Con `placing`, tocar uno le pone ese gesto.
   function cueRow(cue,current){
     const {name,when}=cueText(cue.id),clip=reaction(celebrationMode,cue.id).clip,item=emoteOf(clip),rarity=item?Avatar.rarity(item):'comun';
-    const doing=item?.name||'Sin gesto',inherits=celebrationMode!=='all'&&!cueValue(cue.id),note=inherits&&cueValue(cue.id,'all')?'El general':item?GRADE_NAME[rarity]:'Se queda quieto';
-    return `<button type="button" class="cue-row" data-cue-open="${cue.id}" aria-label="${name}: ${when}. Tu avatar hace: ${doing} (${note}). ${placing?`Poner aquí «${emoteOf(placing).name}»`:'Cambiar'}">${cueIcon(cue.id)}<span class="cue-text"><b>${name}</b><small>${when}</small></span><svg class="cue-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></svg><span class="cue-gesture" data-rarity="${rarity}"><span class="cue-photo">${gesturePhoto(clip,current)}</span><b>${doing}</b><small>${note}</small></span></button>`;
+    const doing=item?.name||t('Sin gesto'),inherits=celebrationMode!=='all'&&!cueValue(cue.id),note=inherits&&cueValue(cue.id,'all')?t('El general'):item?GRADE_NAME[rarity]:t('Se queda quieto');
+    return `<button type="button" class="cue-row" data-cue-open="${cue.id}" aria-label="${placing?t`${name}: ${when}. Tu avatar hace: ${doing} (${note}). Poner aquí «${emoteOf(placing).name}»`:t`${name}: ${when}. Tu avatar hace: ${doing} (${note}). Cambiar`}">${cueIcon(cue.id)}<span class="cue-text"><b>${name}</b><small>${when}</small></span><svg class="cue-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></svg><span class="cue-gesture" data-rarity="${rarity}"><span class="cue-photo">${gesturePhoto(clip,current)}</span><b>${doing}</b><small>${note}</small></span></button>`;
   }
   function cueList(current){
     const cues=Celebrations.cuesOf(celebrationMode),changed=Object.keys(mine()[celebrationMode]||{}).some(id=>cueValue(id)&&cues.some(cue=>cue.id===id));
-    const cerca=!CUE_TEXT[celebrationMode]?'<small>Según lo cerca que te quedes de la respuesta.</small>':'';
+    const cerca=!CUE_TEXT[celebrationMode]?`<small>${t('Según lo cerca que te quedes de la respuesta.')}</small>`:'';
     const groups=Celebrations.GROUPS.map(([id,label,ids])=>[id,label,cues.filter(cue=>ids.includes(cue.id))]).filter(([,,list])=>list.length);
     return groups.map(([id,label,list])=>`<h4 class="cue-group" id="cue-${id}">${label}${id==='resultados'?cerca:''}</h4><div class="cue-list" role="group" aria-labelledby="cue-${id}">${list.map(cue=>cueRow(cue,current)).join('')}</div>`).join('')
-      +(changed?`<button type="button" class="duel-link cue-reset" data-reset-celebrations>${resetting?'¿Seguro? Toca otra vez':celebrationMode==='all'?'Volver a los gestos de siempre':'Quitar los cambios de este modo'}</button>`:'');
+      +(changed?`<button type="button" class="duel-link cue-reset" data-reset-celebrations>${resetting?t('¿Seguro? Toca otra vez'):celebrationMode==='all'?t('Volver a los gestos de siempre'):t('Quitar los cambios de este modo')}</button>`:'');
   }
   // Paso 2: los gestos para el momento abierto. Delante, las opciones que no son un gesto del catálogo. En un modo, «El general» solo
   // sale si se ha elegido uno para todos: si no, sería el mismo que el de siempre.
   const general=()=>celebrationMode!=='all'&&!!cueValue(cueOpen,'all');
   function specials(){return general()||cueValue(cueOpen)==='default'?['','default','none']:['','none']}
   function specialCard(value,current=look()){
-    const on=cueValue(cueOpen)===value,clip=cueReaction(cueOpen,value).clip,doing=emoteOf(clip)?.name||'Sin gesto';
-    const [name,note]=value==='none'?['Sin gesto','Se queda quieto']:value===''&&specials().length>2?['El general',doing]:['El de siempre',doing];
-    return `<button type="button" class="profile-tile cue-special${on?' is-on':''}" data-cue-pick="${value}" data-rarity="comun" aria-pressed="${on}"><span class="tile-art">${gesturePhoto(clip,current)}</span>${on?'<span class="tile-badge" aria-hidden="true">✓</span>':''}<span class="tile-name">${name}<small>${note}</small></span><span class="tile-state${on?' on':''}">${on?'Puesto':'Incluido'}</span></button>`;
+    const on=cueValue(cueOpen)===value,clip=cueReaction(cueOpen,value).clip,doing=emoteOf(clip)?.name||t('Sin gesto');
+    const [name,note]=value==='none'?[t('Sin gesto'),t('Se queda quieto')]:value===''&&specials().length>2?[t('El general'),doing]:[t('El de siempre'),doing];
+    return `<button type="button" class="profile-tile cue-special${on?' is-on':''}" data-cue-pick="${value}" data-rarity="comun" aria-pressed="${on}"><span class="tile-art">${gesturePhoto(clip,current)}</span>${on?'<span class="tile-badge" aria-hidden="true">✓</span>':''}<span class="tile-name">${name}<small>${note}</small></span><span class="tile-state${on?' on':''}">${on?t('Puesto'):t('Incluido')}</span></button>`;
   }
   // La carta de un gesto en su sitio: con «Puesto» si es el del momento abierto o, en Emotes, con su estrella para la rueda.
   const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"/></svg>';
   function gestureCard(item,current=look()){
     if(slot==='celebraciones')return tile(item,current,{worn:cueValue(cueOpen)===item.id});
-    const at=wheelIds().indexOf(item.id),card=tile(item,current,{worn:false,badge:at>=0?`Rueda · ${at+1}`:''});if(!owns(item))return card;
-    return `<div class="emote-cell">${card}<button type="button" class="emote-star" data-emote-fav="${item.id}" aria-pressed="${at>=0}" aria-label="${at>=0?`Quitar «${item.name}» de tu rueda`:`Añadir «${item.name}» a tu rueda`}" title="${at>=0?'Quitar de tu rueda':'Añadir a tu rueda'}">${STAR}</button></div>`;
+    const at=wheelIds().indexOf(item.id),card=tile(item,current,{worn:false,badge:at>=0?t`Rueda · ${at+1}`:''});if(!owns(item))return card;
+    return `<div class="emote-cell">${card}<button type="button" class="emote-star" data-emote-fav="${item.id}" aria-pressed="${at>=0}" aria-label="${at>=0?t`Quitar «${item.name}» de tu rueda`:t`Añadir «${item.name}» a tu rueda`}" title="${at>=0?t('Quitar de tu rueda'):t('Añadir a tu rueda')}">${STAR}</button></div>`;
   }
   // Lo que va encima del buscador: en Celebraciones, para qué modo se elige o el momento abierto; en Emotes, la rueda.
   function gestureHead(current=look()){
     if(slot==='emotes')return wheelBox(current);
     if(!cueOpen){
       const own=id=>Celebrations.cuesOf(id).filter(cue=>cueValue(cue.id,id)).length;
-      const modes=Celebrations.MODES.map(([id,name])=>{const n=id==='all'?0:own(id);return `<option value="${id}"${id===celebrationMode?' selected':''}>${name}${n?` · ${n} ${n===1?'cambio':'cambios'}`:''}</option>`}).join('');
-      return `<div class="cue-intro"><div><h3>${placing?`¿Cuándo haces «${emoteOf(placing).name}»?`:'¿Cuándo?'}</h3><p>${placing?'Toca un momento y queda puesto. <button type="button" class="duel-link" data-place-cancel>Cancelar</button>':'Toca un momento y elige qué hace tu avatar.'}</p></div><label class="cue-mode">Vale para:<select class="wardrobe-grade" data-celebration-mode>${modes}</select></label></div>`;
+      const modes=Celebrations.MODES.map(([id,name])=>{const n=id==='all'?0:own(id);return `<option value="${id}"${id===celebrationMode?' selected':''}>${name}${!n?'':n===1?t(' · 1 cambio'):t` · ${n} cambios`}</option>`}).join('');
+      return `<div class="cue-intro"><div><h3>${placing?t`¿Cuándo haces «${emoteOf(placing).name}»?`:t('¿Cuándo?')}</h3><p>${placing?`${t('Toca un momento y queda puesto.')} <button type="button" class="duel-link" data-place-cancel>${t('Cancelar')}</button>`:t('Toca un momento y elige qué hace tu avatar.')}</p></div><label class="cue-mode">${t('Vale para:')}<select class="wardrobe-grade" data-celebration-mode>${modes}</select></label></div>`;
     }
     const {name,when}=cueText(cueOpen),clip=reaction(celebrationMode,cueOpen).clip;
-    return `<button type="button" class="cue-back" data-cue-back aria-label="Volver a los momentos" title="Volver a los momentos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6.5L5.5 12l5.5 5.5"/></svg></button>${cueIcon(cueOpen)}<p class="cue-text"><b>${name}</b><small>${when}${celebrationMode==='all'?'':` · Solo en ${modeName()}`}</small><small>Puesto: <b>${emoteOf(clip)?.name||'Sin gesto'}</b></small></p>`;
+    return `<button type="button" class="cue-back" data-cue-back aria-label="${t('Volver a los momentos')}" title="${t('Volver a los momentos')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6.5L5.5 12l5.5 5.5"/></svg></button>${cueIcon(cueOpen)}<p class="cue-text"><b>${name}</b><small>${when}${celebrationMode==='all'?'':t` · Solo en ${modeName()}`}</small><small>${t`Puesto: <b>${emoteOf(clip)?.name||t('Sin gesto')}</b>`}</small></p>`;
   }
   const redrawHead=()=>{const head=main.querySelector('.gesture-head');if(head)head.innerHTML=gestureHead()};
   // Cambia solo las cartas indicadas (gestos o las opciones de delante), sin rehacer la lista.
@@ -500,12 +501,12 @@
   function pickCue(value){
     const before=cueValue(cueOpen);trying=null;rehearsing='';setCue(celebrationMode,cueOpen,value);
     repaint([before,value]);markTrying();paintTry();redrawHead();act(reaction(celebrationMode,cueOpen));
-    gestureSay(`Guardado en «${cueText(cueOpen).name}»: ${emoteOf(value)?.name||(value==='none'?'sin gesto':value===''&&general()?'el general':'el de siempre')}.`);
+    gestureSay(t`Guardado en «${cueText(cueOpen).name}»: ${emoteOf(value)?.name||(value==='none'?t('sin gesto'):value===''&&general()?t('el general'):t('el de siempre'))}.`);
   }
   // Pone un gesto que se trae de fuera en el momento tocado.
   function placeCue(id){
     const item=emoteOf(placing),{name}=cueText(id);placing='';lastCue=id;setCue(celebrationMode,id,item.id);
-    redrawHead();redrawResults();refocus(`[data-cue-open="${id}"]`);actNow();showToast(`«${item.name}», puesto en «${name}».`);
+    redrawHead();redrawResults();refocus(`[data-cue-open="${id}"]`);actNow();showToast(t`«${item.name}», puesto en «${name}».`);
   }
   const markTrying=()=>{for(const node of main.querySelectorAll('.wardrobe-results [data-item]'))node.classList.toggle('is-trying',!!trying&&node.dataset.item===trying.slot+':'+trying.id)};
 
@@ -523,11 +524,11 @@
     const ids=wheelIds(),max=Celebrations.WHEEL_MAX,at=ids.indexOf(wheelPick),picked=emoteOf(ids[at]);
     const places=Array.from({length:max},(_,i)=>{
       const item=emoteOf(ids[i]);if(!item)return `<li class="wheel-empty" aria-hidden="true"><span class="cue-photo">${i+1}</span></li>`;
-      return `<li><button type="button" data-wheel-pick="${item.id}" aria-pressed="${i===at}" aria-label="Puesto ${i+1}: ${item.name}"><span class="cue-photo">${gesturePhoto(item.id,current)}<i>${i+1}</i></span><span>${item.label}</span></button></li>`;
+      return `<li><button type="button" data-wheel-pick="${item.id}" aria-pressed="${i===at}" aria-label="${t`Puesto ${i+1}: ${item.name}`}"><span class="cue-photo">${gesturePhoto(item.id,current)}<i>${i+1}</i></span><span>${item.label}</span></button></li>`;
     }).join('');
     const move=(step,label,path)=>`<button type="button" data-wheel-move="${step}" aria-label="${label}"${ids[at+step]===undefined?' disabled':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg></button>`;
-    return `<section class="wheel" aria-labelledby="wheel-title"><h3 id="wheel-title">Tu rueda <small>${ids.length} de ${max}</small></h3><p>Los gestos que puedes hacer en el ${window.FaradayApp?.salon===false?'Lobby':'Salón'}, en este orden.</p><ol class="wheel-places">${places}</ol>
-<div class="wheel-bar">${picked?`<b>${picked.name}</b>${move(-1,'Mover antes','M14.5 6L8.5 12l6 6')}${move(1,'Mover después','M9.5 6l6 6-6 6')}<button type="button" data-emote-fav="${picked.id}">Quitar</button>`:`<p>Toca uno para moverlo o quitarlo. Con la estrella de cada carta añades ${ids.length<max?'más':'otros'}.</p>`}</div></section>`;
+    return `<section class="wheel" aria-labelledby="wheel-title"><h3 id="wheel-title">${t`Tu rueda <small>${ids.length} de ${max}</small>`}</h3><p>${window.FaradayApp?.salon===false?t('Los gestos que puedes hacer en el Lobby, en este orden.'):t('Los gestos que puedes hacer en el Salón, en este orden.')}</p><ol class="wheel-places">${places}</ol>
+<div class="wheel-bar">${picked?`<b>${picked.name}</b>${move(-1,t('Mover antes'),'M14.5 6L8.5 12l6 6')}${move(1,t('Mover después'),'M9.5 6l6 6-6 6')}<button type="button" data-emote-fav="${picked.id}">${t('Quitar')}</button>`:`<p>${ids.length<max?t('Toca uno para moverlo o quitarlo. Con la estrella de cada carta añades más.'):t('Toca uno para moverlo o quitarlo. Con la estrella de cada carta añades otros.')}</p>`}</div></section>`;
   }
   // Guarda la rueda y repinta lo justo: la propia rueda y las cartas que han cambiado de puesto.
   function setWheel(list,note,focus){
@@ -540,10 +541,10 @@
   // Añade a la rueda o quita de ella. Devuelve si lo ha hecho.
   function toggleWheel(id){
     const item=emoteOf(id),ids=wheelIds(),on=ids.includes(id),max=Celebrations.WHEEL_MAX;if(!item||!owns(item))return false;
-    if(!on&&ids.length>=max){showToast(`Tu rueda ya tiene ${max} gestos: quita uno para añadir otro.`);return false}
+    if(!on&&ids.length>=max){showToast(t`Tu rueda ya tiene ${max} gestos: quita uno para añadir otro.`);return false}
     if(on&&wheelPick===id)wheelPick='';
     const next=on?ids.filter(one=>one!==id):[...ids,id];
-    setWheel(next,on?next.length?`«${item.name}» ya no está en tu rueda.`:'Vuelve la rueda de serie.':`«${item.name}», en el puesto ${next.length} de tu rueda.`,'[data-wheel-pick]');
+    setWheel(next,on?next.length?t`«${item.name}» ya no está en tu rueda.`:t('Vuelve la rueda de serie.'):t`«${item.name}», en el puesto ${next.length} de tu rueda.`,'[data-wheel-pick]');
     if(!on)act(id);return true;
   }
 
@@ -555,15 +556,15 @@
     if(own&&slot==='celebraciones'){pickCue(item.id);return}
     trying=own||trying===item?null:item;rehearsing='';markTrying();paintTry();
     if(trying||own)act(item.id);else actNow();
-    gestureSay(own?`Vista previa: ${item.name}.`:trying?`Probando ${item.name}.`:'');
+    gestureSay(own?t`Vista previa: ${item.name}.`:trying?t`Probando ${item.name}.`:'');
   }
   // Un gesto recién comprado queda en uso donde se estaba mirando. Devuelve lo que se le cuenta al jugador.
   function settle(item,{part,mode,cue}){
-    if(part==='celebraciones'&&cue){setCue(mode,cue,item.id);return `Puesto en «${cueText(cue,mode).name}».`}
-    if(sinRueda){using=item;return 'Ya puedes ponerlo en Celebraciones.'}
+    if(part==='celebraciones'&&cue){setCue(mode,cue,item.id);return t`Puesto en «${cueText(cue,mode).name}».`}
+    if(sinRueda){using=item;return t('Ya puedes ponerlo en Celebraciones.')}
     if(state.emotes.length&&wheelIds().length<Celebrations.WHEEL_MAX)state.emotes=Celebrations.favorites([...wheelIds(),item.id]);
     const at=wheelIds().indexOf(item.id);if(part!=='emotes')using=item;
-    return at>=0?`Está en tu rueda, en el puesto ${at+1}.`:'Tu rueda está llena: quita uno para añadirlo.';
+    return at>=0?t`Está en tu rueda, en el puesto ${at+1}.`:t('Tu rueda está llena: quita uno para añadirlo.');
   }
   // swapping = la misión que se está a punto de cambiar (pide confirmar); shield = la oferta de proteger la racha que
   // da el servidor a quien tiene cuenta ({days}); shieldTold = ya se avisó en esta visita.
@@ -577,11 +578,11 @@
     if(linked)return shield;
     return state.streak.count>=REWARD.shield.from&&state.streak.last===shift(madrid(),-2)?{days:state.streak.count}:null;
   }
-  const shieldNote=days=>`Ayer no jugaste: tu racha de ${days} días está a punto de perderse. Puedes protegerla en tu perfil.`;
+  const shieldNote=days=>t`Ayer no jugaste: tu racha de ${days} días está a punto de perderse. Puedes protegerla en tu perfil.`;
   // Sin cuenta, el aviso sale de este navegador (con cuenta lo da el servidor, en applyServer).
   const warnGuest=()=>{const offer=!linked&&!shieldTold&&shieldOffer();if(offer){shieldTold=true;showToast(shieldNote(offer.days))}};
   // Cada pieza se enseña sobre el muñeco por defecto, con el encuadre que mejor la muestra.
-  const RARITY={especial:'Especial',rara:'Rara',epica:'Épica',legendaria:'Legendaria',nivel:'Exclusiva'},SLOT_NAME={...Object.fromEntries(Avatar.SLOTS),emote:'Gesto'};
+  const RARITY={especial:t('Especial'),rara:t('Rara'),epica:t('Épica'),legendaria:t('Legendaria'),nivel:t('Exclusiva')},SLOT_NAME={...Object.fromEntries(Avatar.SLOTS),emote:t('Gesto')};
   // Iconos de línea de cada parte del avatar, para las pestañas del probador.
   const SLOT_ICON={
     costume:'M12 3.5 14 8l4.5.6-3.3 3.2.8 4.7-4-2.2-4 2.2.8-4.7L5.5 8.6 10 8zM6 19.5h12',
@@ -599,7 +600,7 @@
     skin:'M12 20.5a8.5 8.5 0 1 1 8.5-8.5c0 1.9-1.4 3-3 3h-2.2a1.8 1.8 0 0 0-1.2 3.1c.8.8.3 2.4-2.1 2.4zM7.5 11.5h.01M10 7.5h.01M14.5 7.5h.01'
   };
   // Orden de las cartas: de menos a más rara; las exclusivas (nivel, «Casi casi», circuito, ediciones), al final.
-  const GRADES=['comun','especial','rara','epica','legendaria','nivel'],GRADE_NAME={comun:'Común',...RARITY};
+  const GRADES=['comun','especial','rara','epica','legendaria','nivel'],GRADE_NAME={comun:t('Común'),...RARITY};
   const gradeOf=item=>GRADES.indexOf(Avatar.rarity(item));
   const byGrade=list=>list.map((item,i)=>[item,i]).sort(([a,i],[b,j])=>gradeOf(a)-gradeOf(b)||(a.edition?.price??a.price??0)-(b.edition?.price??b.price??0)||i-j).map(([item])=>item);
   // Buscador: sin mayúsculas ni tildes; busca en el nombre, la parte del avatar y la rareza.
@@ -625,20 +626,20 @@
   const isWorn=(item,current)=>current[item.slot]===item.id&&(item.slot==='costume'||!current.costume)&&!(current.outfit&&['top','bottom','shoes'].includes(item.slot));
   function tile(item,current,{worn=isWorn(item,current),badge=''}={}){
     const own=owns(item),rarity=Avatar.rarity(item);
-    const gate=own||item.edition?'':item.plus?window.FaradayApp?.plus===false?'':'Suscripción':item.level?`Nivel ${item.level}`:item.casi?`${item.casi} «Casi casi»`:item.rango?`Rango ${rankName(item.rango)}`:item.medalla?Medals.label(item.medalla):item.circuito?(item.circuito==='bienvenida'?'Invitados':item.circuito===1?'1 amigo':item.circuito+' amigos'):item.pase?`Pase · Temporada ${Avatar.PASES[item.pase].n}`:'';
-    const status=worn||badge?`<span class="tile-state on">${badge||'Puesto'}</span>`:own?`<span class="tile-state">${item.edition?`N.º ${serialOf(item)} de ${item.edition.total}`:item.slot==='emote'?'Tuyo':'Tuya'}</span>`:item.edition?`<span class="tile-state price">${coins(item.edition.price)}</span>`:gate?`<span class="tile-state lock">${LOCK}${gate}</span>`:`<span class="tile-state price">${coins(item.price)}</span>`;
-    return `<button type="button" class="profile-tile${worn?' is-on':''}${trying===item?' is-trying':''}${own?'':' is-locked'}${gate?' is-gated':''}" data-item="${item.slot}:${item.id}" data-rarity="${rarity}"${item.finish?` data-finish="${item.finish}"`:''} aria-pressed="${worn}"><span class="tile-art">${Avatar.render(item.slot==='emote'?current:Avatar.preview(item,current.body),Avatar.framing(item))}</span>${item.finish?`<span class="tile-rarity">${Avatar.FINISHES[item.finish].label}</span>`:RARITY[rarity]?`<span class="tile-rarity">${item.edition?'De colección':RARITY[rarity]}</span>`:''}${worn?'<span class="tile-badge" aria-hidden="true">✓</span>':''}<span class="tile-name">${item.name}</span>${status}</button>`;
+    const gate=own||item.edition?'':item.plus?window.FaradayApp?.plus===false?'':t('Suscripción'):item.level?t`Nivel ${item.level}`:item.casi?t`${item.casi} «Casi casi»`:item.rango?t`Rango ${rankName(item.rango)}`:item.medalla?Medals.label(item.medalla):item.circuito?(item.circuito==='bienvenida'?t('Invitados'):item.circuito===1?t('1 amigo'):t`${item.circuito} amigos`):item.pase?t`Pase · Temporada ${Avatar.PASES[item.pase].n}`:'';
+    const status=worn||badge?`<span class="tile-state on">${badge||t('Puesto')}</span>`:own?`<span class="tile-state">${item.edition?t`N.º ${serialOf(item)} de ${item.edition.total}`:item.slot==='emote'?t('Tuyo'):t('Tuya')}</span>`:item.edition?`<span class="tile-state price">${coins(item.edition.price)}</span>`:gate?`<span class="tile-state lock">${LOCK}${gate}</span>`:`<span class="tile-state price">${coins(item.price)}</span>`;
+    return `<button type="button" class="profile-tile${worn?' is-on':''}${trying===item?' is-trying':''}${own?'':' is-locked'}${gate?' is-gated':''}" data-item="${item.slot}:${item.id}" data-rarity="${rarity}"${item.finish?` data-finish="${item.finish}"`:''} aria-pressed="${worn}"><span class="tile-art">${Avatar.render(item.slot==='emote'?current:Avatar.preview(item,current.body),Avatar.framing(item))}</span>${item.finish?`<span class="tile-rarity">${Avatar.FINISHES[item.finish].label}</span>`:RARITY[rarity]?`<span class="tile-rarity">${item.edition?t('De colección'):RARITY[rarity]}</span>`:''}${worn?'<span class="tile-badge" aria-hidden="true">✓</span>':''}<span class="tile-name">${item.name}</span>${status}</button>`;
   }
   // Lo que se dice de una edición de colección al probarla, y el botón de compra si se puede (decisión 0067).
   // editionInfo = {edición: {left}} que da el servidor al abrir el perfil.
   let editionInfo={};
   function editionTry(item,missing){
     const edition=item.edition,left=editionInfo[edition.id]?.left;
-    const note=`<p class="profile-try-note">Edición n.º ${edition.n}: ${left===0?`agotadas las ${int(edition.total)} unidades. Búscala`:`${left>0?`quedan ${int(left)} de ${int(edition.total)}`:`${int(edition.total)} unidades numeradas`}, una por cuenta. Se puede vender`} en el mercado.</p><button type="button" class="game-secondary" data-open-market="${edition.id}">Ver en el mercado</button>`;
-    if(!linked)return note+'<p class="profile-try-note">Se compra con cuenta: entra para conseguir la tuya.</p>';
+    const note=`<p class="profile-try-note">${left===0?t`Edición n.º ${edition.n}: agotadas las ${int(edition.total)} unidades. Búscala en el mercado.`:left>0?t`Edición n.º ${edition.n}: quedan ${int(left)} de ${int(edition.total)}, una por cuenta. Se puede vender en el mercado.`:t`Edición n.º ${edition.n}: ${int(edition.total)} unidades numeradas, una por cuenta. Se puede vender en el mercado.`}</p><button type="button" class="game-secondary" data-open-market="${edition.id}">${t('Ver en el mercado')}</button>`;
+    if(!linked)return note+`<p class="profile-try-note">${t('Se compra con cuenta: entra para conseguir la tuya.')}</p>`;
     if(left===0)return note;
-    if(levelOf(state.xp)<edition.level)return note+`<p class="profile-try-note">Se compra desde el nivel ${edition.level}.</p>`;
-    return note+`<button type="button" class="game-primary" data-buy-edition${missing>0?' disabled':''}>${missing>0?`Te faltan ${coins(missing)}`:`Comprar · ${coins(edition.price)}`}</button>`;
+    if(levelOf(state.xp)<edition.level)return note+`<p class="profile-try-note">${t`Se compra desde el nivel ${edition.level}.`}</p>`;
+    return note+`<button type="button" class="game-primary" data-buy-edition${missing>0?' disabled':''}>${missing>0?t`Te faltan ${coins(missing)}`:t`Comprar · ${coins(edition.price)}`}</button>`;
   }
   async function syncEditions(){
     if(!linked)return;
@@ -648,13 +649,13 @@
   // entrada al mercado, la colección y el cuerpo, los filtros de la categoría elegida y sus cartas.
   function wardrobe(current){
     const gestures=GESTURES.includes(slot),emotes=piecesOf('emote',current.body),all=everything(current),have=all.filter(owns).length,countOf=list=>`${list.filter(item=>item.id&&owns(item)).length}/${list.filter(item=>item.id).length}`;
-    const tabs=[['todo','Todo',countOf(all)],...Avatar.SLOTS.map(([id,label])=>[id,label,countOf(piecesOf(id,current.body))]),...GESTURES.map(id=>[id,GESTURE_NAME[id],countOf(emotes)])];
+    const tabs=[['todo',t('Todo'),countOf(all)],...Avatar.SLOTS.map(([id,label])=>[id,label,countOf(piecesOf(id,current.body))]),...GESTURES.map(id=>[id,GESTURE_NAME[id],countOf(emotes)])];
     const option=(id,label,chosen)=>`<option value="${id}"${id===chosen?' selected':''}>${label}</option>`;
-    const hint=gestures?'Buscar gesto':'Buscar';
+    const hint=gestures?t('Buscar gesto'):t('Buscar');
     // El primer paso de Celebraciones es una lista de doce momentos: ni buscador ni filtros.
-    const tools=slot==='celebraciones'&&!cueOpen?'':`<div class="wardrobe-tools"><label class="wardrobe-search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 1 0 0-13zM15.5 15.5 20 20"/></svg><input type="search" data-search value="${query.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" placeholder="${hint}" aria-label="${gestures?'Buscar gestos':'Buscar piezas'}" autocomplete="off" enterkeyhint="search"></label>${gestures?`<select class="wardrobe-grade" data-kind aria-label="Tipo de gesto"><option value="">Tipo</option>${Celebrations.KINDS.map(([id,name])=>option(id,name,kind)).join('')}</select>`:''}<select class="wardrobe-grade" data-grade aria-label="Rareza"><option value="">Rareza</option>${GRADES.map(id=>option(id,GRADE_NAME[id],grade)).join('')}</select></div>`;
-    return `<div class="wardrobe">${cueOpen&&slot==='celebraciones'?'':`<div class="profile-slots wardrobe-slots" role="tablist" aria-label="Categorías del armario">${tabs.map(([id,label,count])=>`<button type="button" role="tab" aria-selected="${id===slot}" tabindex="${id===slot?0:-1}" data-slot="${id}">${slotIcon(id)}<span>${label}</span><small>${count}</small></button>`).join('')}</div>`}
-${gestures?`<div class="gesture-head${slot==='celebraciones'&&cueOpen?' cue-head':''}">${gestureHead(current)}</div>`:`${marketDoor()}<div class="wardrobe-head"><div class="wardrobe-collection"><p><b>Colección</b><span>${have} / ${all.length}</span></p><div class="mission-bar" role="img" aria-label="Tienes ${have} de ${all.length} piezas"><i style="--m:${have/all.length}"></i></div></div><div class="profile-body" role="group" aria-label="Cuerpo del avatar">${Avatar.BODIES.map(([id,label])=>`<button type="button" aria-pressed="${id===current.body}" data-body="${id}">${label}</button>`).join('')}</div></div>`}
+    const tools=slot==='celebraciones'&&!cueOpen?'':`<div class="wardrobe-tools"><label class="wardrobe-search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 1 0 0-13zM15.5 15.5 20 20"/></svg><input type="search" data-search value="${query.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" placeholder="${hint}" aria-label="${gestures?t('Buscar gestos'):t('Buscar piezas')}" autocomplete="off" enterkeyhint="search"></label>${gestures?`<select class="wardrobe-grade" data-kind aria-label="${t('Tipo de gesto')}"><option value="">${t('Tipo')}</option>${Celebrations.KINDS.map(([id,name])=>option(id,name,kind)).join('')}</select>`:''}<select class="wardrobe-grade" data-grade aria-label="${t('Rareza')}"><option value="">${t('Rareza')}</option>${GRADES.map(id=>option(id,GRADE_NAME[id],grade)).join('')}</select></div>`;
+    return `<div class="wardrobe">${cueOpen&&slot==='celebraciones'?'':`<div class="profile-slots wardrobe-slots" role="tablist" aria-label="${t('Categorías del armario')}">${tabs.map(([id,label,count])=>`<button type="button" role="tab" aria-selected="${id===slot}" tabindex="${id===slot?0:-1}" data-slot="${id}">${slotIcon(id)}<span>${label}</span><small>${count}</small></button>`).join('')}</div>`}
+${gestures?`<div class="gesture-head${slot==='celebraciones'&&cueOpen?' cue-head':''}">${gestureHead(current)}</div>`:`${marketDoor()}<div class="wardrobe-head"><div class="wardrobe-collection"><p><b>${t('Colección')}</b><span>${have} / ${all.length}</span></p><div class="mission-bar" role="img" aria-label="${t`Tienes ${have} de ${all.length} piezas`}"><i style="--m:${have/all.length}"></i></div></div><div class="profile-body" role="group" aria-label="${t('Cuerpo del avatar')}">${Avatar.BODIES.map(([id,label])=>`<button type="button" aria-pressed="${id===current.body}" data-body="${id}">${label}</button>`).join('')}</div></div>`}
 ${tools}
 <div class="wardrobe-results">${wardrobeResults(current,all)}</div>${gestures?'<p class="sr-only gesture-status" role="status" aria-live="polite"></p>':''}</div>`;
   }
@@ -665,18 +666,18 @@ ${tools}
     if(slot==='celebraciones'&&!cueOpen)return cueList(current);
     const gestures=GESTURES.includes(slot),words=plain(query).split(/\s+/).filter(Boolean);
     const pieces=byGrade((slot==='todo'?all:piecesOf(gestures?'emote':slot,current.body)).filter(item=>(!grade||Avatar.rarity(item)===grade)&&(!gestures||!kind||item.kind===kind)&&matches(item,words)));
-    const filters=[['todo',gestures?'Todos':'Todo',pieces],['tuyo',gestures?'Tuyos':'Tuyas',pieces.some(item=>item.id&&owns(item))?pieces.filter(owns):[]],['tienda','Por conseguir',pieces.filter(item=>!owns(item))]],shown=filters.find(([id])=>id===show)[2];
-    const narrowed=words.length||grade||(gestures&&kind),wider=slot!=='todo'&&narrowed&&!gestures?'<button type="button" class="duel-link" data-slot="todo">Buscar en todo el armario</button>':'';
-    const what=gestures?'gestos':'piezas',where=gestures?'':slot==='todo'?' en el armario':` en ${(SLOT_NAME[slot]||'').toLowerCase()}`;
-    const empty=narrowed&&!pieces.length?`No hay ${what}${gestures&&kind?` de tipo ${kindName(kind).toLowerCase()}`:''}${grade?` de rareza ${GRADE_NAME[grade].toLowerCase()}`:''}${words.length?` con «${query.trim().replace(/[<>&"]/g,'')}»`:''}${where}.${wider?'<br>'+wider:''}`:show==='tuyo'?gestures?'Aún no tienes ninguno de estos: pruébalos en «Por conseguir».':'Aún no tienes piezas de este tipo: pruébate las de la tienda.':gestures?'¡Ya los tienes todos!':'¡Ya las tienes todas!';
+    const filters=[['todo',gestures?t('Todos'):t('Todo'),pieces],['tuyo',gestures?t('Tuyos'):t('Tuyas'),pieces.some(item=>item.id&&owns(item))?pieces.filter(owns):[]],['tienda',t('Por conseguir'),pieces.filter(item=>!owns(item))]],shown=filters.find(([id])=>id===show)[2];
+    const narrowed=words.length||grade||(gestures&&kind),wider=slot!=='todo'&&narrowed&&!gestures?`<button type="button" class="duel-link" data-slot="todo">${t('Buscar en todo el armario')}</button>`:'';
+    const where=gestures?'':slot==='todo'?t(' en el armario'):t` en ${(SLOT_NAME[slot]||'').toLowerCase()}`;
+    const empty=narrowed&&!pieces.length?`${gestures?t('No hay gestos'):t('No hay piezas')}${gestures&&kind?t` de tipo ${kindName(kind).toLowerCase()}`:''}${grade?t` de rareza ${GRADE_NAME[grade].toLowerCase()}`:''}${words.length?t` con «${query.trim().replace(/[<>&"]/g,'')}»`:''}${where}.${wider?'<br>'+wider:''}`:show==='tuyo'?gestures?t('Aún no tienes ninguno de estos: pruébalos en «Por conseguir».'):t('Aún no tienes piezas de este tipo: pruébate las de la tienda.'):gestures?t('¡Ya los tienes todos!'):t('¡Ya las tienes todas!');
     const first=gestures&&slot==='celebraciones'&&!narrowed&&show!=='tienda'?specials().map(value=>specialCard(value,current)).join(''):'';
     // «Todo» son más de quinientas cartas: van las primeras, y dealRest reparte las demás en los fotogramas siguientes. Con la lista
     // ya bajada van todas, para que no se mueva de sitio.
     const make=item=>gestures?gestureCard(item,current):tile(item,current),cut=shown.length>150&&layout.scrollTop<400?60:shown.length;
     left=shown.slice(cut).map(item=>()=>make(item));
     const cards=first+shown.slice(0,cut).map(make).join('');
-    return `<div class="wardrobe-filter" role="group" aria-label="Qué ${what} ver">${filters.map(([id,label,list])=>`<button type="button" aria-pressed="${id===show}" data-show="${id}">${label} <small>${list.filter(item=>item.id).length}</small></button>`).join('')}</div>
-<div class="profile-items"${gestures&&cueOpen?` role="group" aria-label="Gestos para «${cueText(cueOpen).name}»"`:''}>${cards||`<p class="wardrobe-empty">${empty}</p>`}</div>`;
+    return `<div class="wardrobe-filter" role="group" aria-label="${gestures?t('Qué gestos ver'):t('Qué piezas ver')}">${filters.map(([id,label,list])=>`<button type="button" aria-pressed="${id===show}" data-show="${id}">${label} <small>${list.filter(item=>item.id).length}</small></button>`).join('')}</div>
+<div class="profile-items"${gestures&&cueOpen?` role="group" aria-label="${t`Gestos para «${cueText(cueOpen).name}»`}"`:''}>${cards||`<p class="wardrobe-empty">${empty}</p>`}</div>`;
   }
   let left=[],dealing=0;
   function dealRest(){
@@ -697,7 +698,7 @@ ${tools}
   }
   function missionRow(period,id){
     const mission=MISSIONS[id],progress=Math.min(mission.goal,period.progress[id]||0),done=progress>=mission.goal,claimed=period.claimed.includes(id);
-    return `<li class="mission${claimed?' is-claimed':done?' is-done':''}" data-mission="${id}"><div><p>${mission.text}</p><div class="mission-bar"><i style="--m:${progress/mission.goal}"></i></div><small>${progress} / ${mission.goal}</small></div>${claimed?'<span class="mission-check" aria-label="Recogida">✓</span>':done?`<button type="button" class="game-primary" aria-label="Recoger${Math.min(mission.coins,cabeHoy())?` ${Math.min(mission.coins,cabeHoy())} faradios`:''}: ${mission.text}" data-claim="${id}">Recoger${Math.min(mission.coins,cabeHoy())?` +${Math.min(mission.coins,cabeHoy())} ${COIN}`:''}</button>`:`<span class="mission-side"><span class="mission-prize">+${coins(mission.coins)}</span>${window.Pase?.pp?.(period===state.missions.day?'day':'week')||''}${canSwap(period,id)?`<button type="button" class="mission-swap" data-swap="${id}" aria-label="${swapping===id?`Confirmar el cambio por ${REWARD.swap} faradios`:'Cambiar'}: ${mission.text}">${swapping===id?`Confirmar · ${REWARD.swap} ≈`:'Cambiar'}</button>`:''}</span>`}</li>`;
+    return `<li class="mission${claimed?' is-claimed':done?' is-done':''}" data-mission="${id}"><div><p>${mission.text}</p><div class="mission-bar"><i style="--m:${progress/mission.goal}"></i></div><small>${progress} / ${mission.goal}</small></div>${claimed?`<span class="mission-check" aria-label="${t('Recogida')}">✓</span>`:done?`<button type="button" class="game-primary" aria-label="${Math.min(mission.coins,cabeHoy())?t`Recoger ${Math.min(mission.coins,cabeHoy())} faradios: ${mission.text}`:t`Recoger: ${mission.text}`}" data-claim="${id}">${Math.min(mission.coins,cabeHoy())?t`Recoger +${Math.min(mission.coins,cabeHoy())} ${COIN}`:t('Recoger')}</button>`:`<span class="mission-side"><span class="mission-prize">+${coins(mission.coins)}</span>${window.Pase?.pp?.(period===state.missions.day?'day':'week')||''}${canSwap(period,id)?`<button type="button" class="mission-swap" data-swap="${id}" aria-label="${swapping===id?t`Confirmar el cambio por ${REWARD.swap} faradios: ${mission.text}`:t`Cambiar: ${mission.text}`}">${swapping===id?t`Confirmar · ${REWARD.swap} ≈`:t('Cambiar')}</button>`:''}</span>`}</li>`;
   }
   // Al recoger, el botón desaparece: el foco pasa a la siguiente misión por recoger o, si no queda ninguna, al título «Hoy».
   function focusMission(id){
@@ -706,8 +707,8 @@ ${tools}
   }
   // Con el tope de hoy lleno, o casi, se dice antes de recoger.
   function capNote(day,week){
-    const cabe=cabeHoy();if(!cabe)return `<p class="mission-chest">${FULL}: las misiones dan solo experiencia.${new Date(madrid()+'T12:00:00Z').getUTCDay()?' Las de la semana puedes recogerlas otro día.':''}</p>`;
-    return [day,week].some(period=>period.ids.some(id=>!period.claimed.includes(id)&&(period.progress[id]||0)>=MISSIONS[id].goal&&MISSIONS[id].coins>cabe))?`<p class="mission-chest">Hoy solo te caben ${monedas(cabe)} más.</p>`:'';
+    const cabe=cabeHoy();if(!cabe)return `<p class="mission-chest">${t`${FULL}: las misiones dan solo experiencia.`}${new Date(madrid()+'T12:00:00Z').getUTCDay()?t(' Las de la semana puedes recogerlas otro día.'):''}</p>`;
+    return [day,week].some(period=>period.ids.some(id=>!period.claimed.includes(id)&&(period.progress[id]||0)>=MISSIONS[id].goal&&MISSIONS[id].coins>cabe))?`<p class="mission-chest">${t`Hoy solo te caben ${monedas(cabe)} más.`}</p>`:'';
   }
   // Abre un cofre. El sorteo se hace y se guarda aquí, antes de la animación: cerrar o recargar no cambia lo que ha tocado.
   const dice=()=>{try{return crypto.getRandomValues(new Uint32Array(1))[0]/2**32}catch{return Math.random()}};
@@ -716,7 +717,7 @@ ${tools}
     // Con cuenta, el cofre se abre en el servidor: allí se sortea y se reparten los premios (decisión 0063).
     if(linked){
       if(opening)return;opening=true;
-      serverAsk('abrir-cofre',{type},'No se pudo abrir el cofre. Inténtalo otra vez.','Ese cofre ya no está.').then(data=>{
+      serverAsk('abrir-cofre',{type},t('No se pudo abrir el cofre. Inténtalo otra vez.'),t('Ese cofre ya no está.')).then(data=>{
         if(!data){opening=false;refresh();syncServer();return}
         applyServer(data,true);opening=false;state.stats.chests++;showChest(type,data.rewards,false);serverCoins(data.coins);
       });
@@ -743,7 +744,7 @@ ${tools}
       if(itemSlot==='emote'){
         const use=useOf(item,[...uses.values()].filter(one=>one.wheel).length);uses.set(key,use);
         const reaction={clip:id,mood:'',then:item.rest,repeat:id==='desmayo'?'':id};
-        return {...reward,key,name:item.name,slot:'Gesto · '+kindName(item.kind),art:gesturePhoto(id,current),figure:Avatar.render(current,{live:true,zoom:'stage',reaction}),moving:true,use:{label:use.label,done:use.done,place:use.place}};
+        return {...reward,key,name:item.name,slot:t`Gesto · ${kindName(item.kind)}`,art:gesturePhoto(id,current),figure:Avatar.render(current,{live:true,zoom:'stage',reaction}),moving:true,use:{label:use.label,done:use.done,place:use.place}};
       }
       return {...reward,key,name:item.name,slot:SLOT_NAME[itemSlot],art:Avatar.render(Avatar.preview(item,current.body),Avatar.framing(item)),figure:Avatar.render(wear(current,itemSlot,id),{live:true,reaction:reaction('all','reward')})};
     });
@@ -764,9 +765,9 @@ ${tools}
   // taken = sitios de la rueda que ya se han ofrecido a otros gestos del mismo cofre.
   function useOf(item,taken){
     const ids=wheelIds();
-    if(!sinRueda&&!ids.includes(item.id)&&ids.length+taken<Celebrations.WHEEL_MAX)return {wheel:true,place:'rueda:'+item.id,label:'Añadir a mi rueda',done:'En tu rueda ✓',apply(){if(!wheelIds().includes(item.id))state.emotes=Celebrations.favorites([...wheelIds(),item.id])}};
+    if(!sinRueda&&!ids.includes(item.id)&&ids.length+taken<Celebrations.WHEEL_MAX)return {wheel:true,place:'rueda:'+item.id,label:t('Añadir a mi rueda'),done:t('En tu rueda ✓'),apply(){if(!wheelIds().includes(item.id))state.emotes=Celebrations.favorites([...wheelIds(),item.id])}};
     const cue={decepcion:'defeat',neutro:'draw'}[item.kind]||'victory',{name}=cueText(cue,'all');
-    return {wheel:false,place:'momento:'+cue,label:`Usar en «${name}»`,done:`En «${name}» ✓`,apply(){setCue('all',cue,item.id)}};
+    return {wheel:false,place:'momento:'+cue,label:t`Usar en «${name}»`,done:t`En «${name}» ✓`,apply(){setCue('all',cue,item.id)}};
   }
   // Comprar un cofre con faradios: como mucho Chests.BUY_CAP al día. Se abre en el momento.
   function buyChest(type){
@@ -774,7 +775,7 @@ ${tools}
     // Con cuenta, la compra la cobra el servidor y después se abre allí.
     if(linked){
       if(opening)return;opening=true;
-      serverAsk('comprar-cofre',{type},'No se pudo comprar el cofre. Inténtalo otra vez.','Hoy ya has comprado todos los cofres que se puede.').then(data=>{
+      serverAsk('comprar-cofre',{type},t('No se pudo comprar el cofre. Inténtalo otra vez.'),t('Hoy ya has comprado todos los cofres que se puede.')).then(data=>{
         opening=false;if(!data)return;
         state.bought={day:madrid(),count:bought()+1};applyServer(data,true);serverCoins(data.coins);openChest(type);
       });
@@ -786,22 +787,22 @@ ${tools}
   function chestTab(){
     // Un cofre con premio seguro no se vende si ya se tienen todas las piezas de las rarezas que garantiza: daría faradios en su lugar.
     const body=look().body,lacks=rarity=>Avatar.CATALOG.some(item=>item.price>0&&!item.level&&!owns(item)&&(!item.for||item.for===body)&&Avatar.rarity(item)===rarity&&!Chests.CHARACTERS.includes(keyOf(item)));
-    const left=Math.max(0,Chests.BUY_CAP-bought()),percent=chance=>(chance*100).toLocaleString('es-ES',{maximumFractionDigits:1})+' %',lower=kind=>Chests.LABEL[kind].toLowerCase();
+    const left=Math.max(0,Chests.BUY_CAP-bought()),percent=chance=>t`${(chance*100).toLocaleString(window.I18n?.locale||'es-ES',{maximumFractionDigits:1})} %`,lower=kind=>Chests.LABEL[kind].toLowerCase();
     const card=type=>{
       const chest=Chests.CHESTS[type],have=state.chests[type],sureKinds=Object.keys(chest.sure||{}),complete=sureKinds.length>0&&!sureKinds.some(lacks);
-      return `<li class="chest-item${have?' has':''}">${have?`<i class="profile-dot chest-count" aria-label="Tienes ${have}">${have}</i>`:''}${ChestOpen.art(type)}<h4>${chest.name}</h4><p>${Chests.count(type)} premios${chest.sure?`<br>1 ${lower(sureKinds[0])}${sureKinds.length>1?' o mejor':' segura'}`:chest.perk?`<br>${chest.perk}`:''}</p>${have?`<button type="button" class="game-primary" data-open-chest="${type}">Abrir</button>`:''}<button type="button" class="chest-buy${chestAsk===type?' is-asking':''}" data-buy-chest="${type}"${state.coins<chest.price||!left||complete?' disabled':''} aria-label="${complete?`Cofre ${chest.name}: ya tienes todas las piezas que garantiza`:`Comprar cofre ${chest.name} por ${int(chest.price)} faradios${chestAsk===type?': confirmar':''}`}">${complete?'Ya lo tienes todo':`${chestAsk===type?'<span class="buy-ask">Confirmar</span>':''}${int(chest.price)} ${COIN}`}</button></li>`;
+      return `<li class="chest-item${have?' has':''}">${have?`<i class="profile-dot chest-count" aria-label="${t`Tienes ${have}`}">${have}</i>`:''}${ChestOpen.art(type)}<h4>${chest.name}</h4><p>${t`${Chests.count(type)} premios`}${chest.sure?`<br>${sureKinds.length>1?t`1 ${lower(sureKinds[0])} o mejor`:t`1 ${lower(sureKinds[0])} segura`}`:chest.perk?`<br>${chest.perk}`:''}</p>${have?`<button type="button" class="game-primary" data-open-chest="${type}">${t('Abrir')}</button>`:''}<button type="button" class="chest-buy${chestAsk===type?' is-asking':''}" data-buy-chest="${type}"${state.coins<chest.price||!left||complete?' disabled':''} aria-label="${complete?t`Cofre ${chest.name}: ya tienes todas las piezas que garantiza`:chestAsk===type?t`Comprar cofre ${chest.name} por ${int(chest.price)} faradios: confirmar`:t`Comprar cofre ${chest.name} por ${int(chest.price)} faradios`}">${complete?t('Ya lo tienes todo'):`${chestAsk===type?`<span class="buy-ask">${t('Confirmar')}</span>`:''}${int(chest.price)} ${COIN}`}</button></li>`;
     };
     // Las probabilidades van en dos tablas de tres cofres, como las filas de arriba: así caben también en el móvil.
-    const odds=types=>`<table><thead><tr><th scope="col">Cada premio</th>${types.map(type=>`<th scope="col">${Chests.CHESTS[type].name}</th>`).join('')}</tr></thead><tbody>${['faradios',...Chests.RARITIES].map(kind=>`<tr data-glow="${kind}"><td><i class="odds-dot" aria-hidden="true"></i>${Chests.LABEL[kind]}</td>${types.map(type=>`<td>${percent(Chests.CHESTS[type].odds[kind])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-    const sure=Chests.TYPES.filter(type=>Chests.CHESTS[type].sure).map(type=>`${Chests.CHESTS[type].name} trae además un premio seguro: ${Object.entries(Chests.CHESTS[type].sure).map(([kind,chance])=>`${lower(kind)} ${percent(chance)}`).join(', ')}.`).join(' ');
+    const odds=types=>`<table><thead><tr><th scope="col">${t('Cada premio')}</th>${types.map(type=>`<th scope="col">${Chests.CHESTS[type].name}</th>`).join('')}</tr></thead><tbody>${['faradios',...Chests.RARITIES].map(kind=>`<tr data-glow="${kind}"><td><i class="odds-dot" aria-hidden="true"></i>${Chests.LABEL[kind]}</td>${types.map(type=>`<td>${percent(Chests.CHESTS[type].odds[kind])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    const sure=Chests.TYPES.filter(type=>Chests.CHESTS[type].sure).map(type=>t`${Chests.CHESTS[type].name} trae además un premio seguro: ${Object.entries(Chests.CHESTS[type].sure).map(([kind,chance])=>`${lower(kind)} ${percent(chance)}`).join(', ')}.`).join(' ');
     // Los personajes que faltan, con su probabilidad (decisión 0165). Sin cuenta no salen, y quien los tiene todos no ve la frase.
     const characters=Avatar.CATALOG.filter(item=>Chests.CHARACTERS.includes(keyOf(item))&&!owns(item)).map(item=>item.name);
-    const rare=linked&&characters.length?`<p>1 de cada ${int(1/Chests.CHARACTER_ODDS)} premios legendarios es un personaje que te falta: ${new Intl.ListFormat('es',{type:'disjunction'}).format(characters)}.</p>`:'';
-    return `<div class="battery"><p><b>Batería</b><span>${Math.floor(state.charge)} / ${REWARD.charge.full}</span></p><div class="battery-bar" role="img" aria-label="Batería al ${Math.floor(state.charge)} por ciento"><i style="--m:${state.charge/REWARD.charge.full}"></i></div><small>Se carga jugando: reto de hoy +${REWARD.charge.today}, reto del archivo +${REWARD.charge.archive}, duelo +20. Llena, da un cofre Chispa.</small></div>
+    const rare=linked&&characters.length?`<p>${t`1 de cada ${int(1/Chests.CHARACTER_ODDS)} premios legendarios es un personaje que te falta: ${new Intl.ListFormat(window.I18n?.locale||'es',{type:'disjunction'}).format(characters)}.`}</p>`:'';
+    return `<div class="battery"><p><b>${t('Batería')}</b><span>${Math.floor(state.charge)} / ${REWARD.charge.full}</span></p><div class="battery-bar" role="img" aria-label="${t`Batería al ${Math.floor(state.charge)} por ciento`}"><i style="--m:${state.charge/REWARD.charge.full}"></i></div><small>${t`Se carga jugando: reto de hoy +${REWARD.charge.today}, reto del archivo +${REWARD.charge.archive}, duelo +20. Llena, da un cofre Chispa.`}</small></div>
 <ul class="chest-shelf">${Chests.TYPES.map(card).join('')}</ul>
-<p class="chest-note">Los cofres se ganan jugando: Chispa al llenar la batería y al subir de nivel; Imán a los 3 días de racha; Rayo con las tres misiones de la semana y cada 5 niveles; Dinamo cada 10 niveles; Tormenta con las rachas de 7, 14, 30 y 50 días; Faraday a los 100 días de racha y cada 100 después. También se compran con faradios: ${left?`hoy puedes comprar ${left} más`:'hoy ya has comprado todos los que se puede'} (máximo ${Chests.BUY_CAP} al día).</p>
-<details class="chest-odds"><summary>Probabilidades</summary>${[Chests.TYPES.slice(0,3),Chests.TYPES.slice(3)].map(odds).join('')}
-${rare}<p>${sure} Imán nunca trae lotes de faradios. Cada pieza de ropa, pantalón, zapatillas o cabeza que sale puede traer además su versión con acabado: ${Object.entries(Chests.FINISH_ODDS).map(([finish,chance])=>`${Avatar.FINISHES[finish].label.toLowerCase()} ${percent(chance)}`).join(', ')}. Nunca sale una pieza que ya tengas: si no quedan de esa rareza, recibes faradios. Si abres ${Chests.PITY} cofres seguidos sin una épica o legendaria, el siguiente la trae seguro (llevas ${Math.min(state.pity,Chests.PITY)}).</p></details>`;
+<p class="chest-note">${t('Los cofres se ganan jugando: Chispa al llenar la batería y al subir de nivel; Imán a los 3 días de racha; Rayo con las tres misiones de la semana y cada 5 niveles; Dinamo cada 10 niveles; Tormenta con las rachas de 7, 14, 30 y 50 días; Faraday a los 100 días de racha y cada 100 después.')} ${left?t`También se compran con faradios: hoy puedes comprar ${left} más (máximo ${Chests.BUY_CAP} al día).`:t`También se compran con faradios: hoy ya has comprado todos los que se puede (máximo ${Chests.BUY_CAP} al día).`}</p>
+<details class="chest-odds"><summary>${t('Probabilidades')}</summary>${[Chests.TYPES.slice(0,3),Chests.TYPES.slice(3)].map(odds).join('')}
+${rare}<p>${sure} ${t`Imán nunca trae lotes de faradios. Cada pieza de ropa, pantalón, zapatillas o cabeza que sale puede traer además su versión con acabado: ${Object.entries(Chests.FINISH_ODDS).map(([finish,chance])=>`${Avatar.FINISHES[finish].label.toLowerCase()} ${percent(chance)}`).join(', ')}. Nunca sale una pieza que ya tengas: si no quedan de esa rareza, recibes faradios. Si abres ${Chests.PITY} cofres seguidos sin una épica o legendaria, el siguiente la trae seguro (llevas ${Math.min(state.pity,Chests.PITY)}).`}</p></details>`;
   }
   // Fundición (decisión 0071), dentro de la pestaña Cofres. foundry = está abierta; melt = las piezas elegidas;
   // melting = lo que se está a punto de hacer con ellas ('reciclar' o 'fundir'), que pide confirmar.
@@ -825,18 +826,18 @@ ${rare}<p>${sure} Imán nunca trae lotes de faradios. Cada pieza de ropa, pantal
     return {next,pool};
   }
   // Las ganadas en la pista Plus se ven apagadas, con el motivo. En la app de iOS, sin nombrar Plus.
-  const keptTile=item=>`<div class="profile-tile is-gated" data-rarity="${Avatar.rarity(item)}"><span class="tile-art">${Avatar.render(item.slot==='emote'?look():Avatar.preview(item,item.for||look().body),Avatar.framing(item))}</span><span class="tile-name">${item.name}</span><span class="tile-state lock">${window.FaradayApp?.plus===false?'Premio de temporada':'Ganada con Plus'}: es para siempre</span></div>`;
-  const foundryDoor=()=>`<div class="foundry-door"><p><b>Fundición</b><small>Recicla las piezas que no uses por faradios, o funde ${REWARD.foundry.need} de la misma rareza para conseguir una de la siguiente.</small></p><button type="button" class="game-secondary" data-foundry>Abrir</button></div>`;
+  const keptTile=item=>`<div class="profile-tile is-gated" data-rarity="${Avatar.rarity(item)}"><span class="tile-art">${Avatar.render(item.slot==='emote'?look():Avatar.preview(item,item.for||look().body),Avatar.framing(item))}</span><span class="tile-name">${item.name}</span><span class="tile-state lock">${window.FaradayApp?.plus===false?t('Premio de temporada: es para siempre'):t('Ganada con Plus: es para siempre')}</span></div>`;
+  const foundryDoor=()=>`<div class="foundry-door"><p><b>${t('Fundición')}</b><small>${t`Recicla las piezas que no uses por faradios, o funde ${REWARD.foundry.need} de la misma rareza para conseguir una de la siguiente.`}</small></p><button type="button" class="game-secondary" data-foundry>${t('Abrir')}</button></div>`;
   function foundryTab(){
     const list=meltable(),kept=byGrade(Avatar.CATALOG.filter(item=>prized.includes(keyOf(item))&&state.owned.includes(keyOf(item)))),body=look().body;melt=melt.filter(key=>list.some(item=>keyOf(item)===key));
     const chosen=list.filter(item=>melt.includes(keyOf(item))),back=chosen.reduce((sum,item)=>sum+recycleValue(item),0),into=smeltInto(chosen);
     const card=item=>{const on=melt.includes(keyOf(item)),rarity=Avatar.rarity(item);
       return `<button type="button" class="profile-tile${on?' is-trying':''}" data-melt="${keyOf(item)}" data-rarity="${rarity}" aria-pressed="${on}"><span class="tile-art">${Avatar.render(item.slot==='emote'?look():Avatar.preview(item,item.for||body),Avatar.framing(item))}</span>${RARITY[rarity]?`<span class="tile-rarity">${RARITY[rarity]}</span>`:''}${on?'<span class="tile-badge" aria-hidden="true">✓</span>':''}<span class="tile-name">${item.name}</span><span class="tile-state price">+${coins(recycleValue(item))}</span></button>`};
-    const smeltLabel=melting==='fundir'?`Confirmar: fundir ${REWARD.foundry.need}`:into?(into.pool.length?`Fundir ${REWARD.foundry.need} → 1 ${GRADE_NAME[into.next].toLowerCase()}`:`Ya tienes todas las de rareza ${GRADE_NAME[into.next].toLowerCase()}`):`Fundir: elige ${REWARD.foundry.need} de la misma rareza`;
-    return `<div class="foundry-head"><button type="button" class="duel-link" data-foundry>← Volver a los cofres</button><h3 class="mission-title">Fundición <small>${chosen.length} ${chosen.length===1?'elegida':'elegidas'}</small></h3>
-<p class="foundry-note">Elige piezas que no lleves puestas y gestos que no uses. <b>Reciclar</b> devuelve el ${Math.round(REWARD.foundry.back*100)}\u00a0% de su precio. <b>Fundir</b> ${REWARD.foundry.need} de la misma rareza da una pieza al azar de la rareza siguiente que no tengas. Las piezas elegidas se pierden; pueden volver a salir en cofres.${fixed.length?` ${fixed.length===1?'Hay una pieza que trajiste':`Hay ${fixed.length} piezas que trajiste`} de jugar sin cuenta: ${fixed.length===1?'se queda contigo y no se funde':'se quedan contigo y no se funden'}.`:''}</p></div>
-<div class="profile-items">${list.length?'':'<p class="wardrobe-empty">No tienes piezas para fundir: valen las compradas o de cofre que no lleves puestas y los gestos que no uses.</p>'}${list.map(card).join('')}${kept.map(keptTile).join('')}</div>
-<div class="foundry-bar"><button type="button" class="game-secondary" data-recycle${chosen.length?'':' disabled'}>${melting==='reciclar'?`Confirmar: reciclar ${chosen.length}`:chosen.length?`Reciclar · +${int(back)} ${COIN}`:'Reciclar'}</button><button type="button" class="game-primary" data-smelt${into&&into.pool.length?'':' disabled'}>${smeltLabel}</button></div>`;
+    const smeltLabel=melting==='fundir'?t`Confirmar: fundir ${REWARD.foundry.need}`:into?(into.pool.length?t`Fundir ${REWARD.foundry.need} → 1 ${GRADE_NAME[into.next].toLowerCase()}`:t`Ya tienes todas las de rareza ${GRADE_NAME[into.next].toLowerCase()}`):t`Fundir: elige ${REWARD.foundry.need} de la misma rareza`;
+    return `<div class="foundry-head"><button type="button" class="duel-link" data-foundry>${t('← Volver a los cofres')}</button><h3 class="mission-title">${t('Fundición')} <small>${chosen.length===1?t('1 elegida'):t`${chosen.length} elegidas`}</small></h3>
+<p class="foundry-note">${t`Elige piezas que no lleves puestas y gestos que no uses. <b>Reciclar</b> devuelve el ${Math.round(REWARD.foundry.back*100)}\u00a0% de su precio. <b>Fundir</b> ${REWARD.foundry.need} de la misma rareza da una pieza al azar de la rareza siguiente que no tengas. Las piezas elegidas se pierden; pueden volver a salir en cofres.`}${!fixed.length?'':fixed.length===1?t(' Hay una pieza que trajiste de jugar sin cuenta: se queda contigo y no se funde.'):t` Hay ${fixed.length} piezas que trajiste de jugar sin cuenta: se quedan contigo y no se funden.`}</p></div>
+<div class="profile-items">${list.length?'':`<p class="wardrobe-empty">${t('No tienes piezas para fundir: valen las compradas o de cofre que no lleves puestas y los gestos que no uses.')}</p>`}${list.map(card).join('')}${kept.map(keptTile).join('')}</div>
+<div class="foundry-bar"><button type="button" class="game-secondary" data-recycle${chosen.length?'':' disabled'}>${melting==='reciclar'?t`Confirmar: reciclar ${chosen.length}`:chosen.length?t`Reciclar · +${int(back)} ${COIN}`:t('Reciclar')}</button><button type="button" class="game-primary" data-smelt${into&&into.pool.length?'':' disabled'}>${smeltLabel}</button></div>`;
   }
   // Quita del armario las piezas fundidas.
   // fixed = las que trajo de jugar sin cuenta y no cabían por precio (decisión 0154): son suyas, pero no se funden.
@@ -844,33 +845,33 @@ ${rare}<p>${sure} Imán nunca trae lotes de faradios. Cada pieza de ropa, pantal
   let fixed=[],prized=[];
   function lose(keys){state.owned=state.owned.filter(key=>!keys.includes(key));melt=[]}
   // La entrada al mercado desde el armario (decisiones 0073 y 0074; la pantalla está en dist/market.js).
-  const marketDoor=()=>'<div class="foundry-door market-door"><p><b>Mercado</b><small>Compra, vende e intercambia las piezas «De colección».</small></p><button type="button" class="game-secondary" data-open-market><span class="door-wide">Abrir</span><span class="door-low">Mercado</span></button></div>';
+  const marketDoor=()=>`<div class="foundry-door market-door"><p><b>${t('Mercado')}</b><small>${t('Compra, vende e intercambia las piezas «De colección».')}</small></p><button type="button" class="game-secondary" data-open-market><span class="door-wide">${t('Abrir')}</span><span class="door-low">${t('Mercado')}</span></button></div>`;
   // Pestaña Medallas: resumen, la ficha de la elegida, las medallas con su nivel y avance, y las insignias.
   let picked='';
-  const dateText=day=>new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Madrid'}).format(new Date(day+'T12:00:00Z'));
+  const dateText=day=>new Intl.DateTimeFormat(window.I18n?.locale||'es-ES',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Madrid'}).format(new Date(day+'T12:00:00Z'));
   function medalTile(def,stats){
     const p=Medals.progress(def,stats),id=Medals.idOf(def,Math.max(1,p.level)),isMedal=def.kind==='medalla',isNew=state.medals.fresh.some(fresh=>Medals.parse(fresh).def===def);
-    const status=p.complete?`<small>${isMedal?'Completada':'Conseguida'}</small>`:`<div class="mission-bar"><i style="--m:${p.ratio}"></i></div><small>${int(Math.min(p.value,p.goal))} / ${int(p.goal)}${p.unit?' '+p.unit:''}</small>`;
-    return `<button type="button" class="medal-tile${p.level?' is-got':''}${picked===def.id?' is-picked':''}" data-medal="${def.id}" aria-pressed="${picked===def.id}">${isNew?'<span class="medal-new">Nueva</span>':''}${Medals.art(id,{locked:!p.level,extra:isNew?'is-new':''})}<b>${def.name}</b>${isMedal?`<span class="medal-tier">${p.level?Medals.tierName(p.level):'Sin conseguir'}</span><span class="medal-pips" aria-hidden="true">${def.goals.map((_,i)=>`<i class="${i<p.level?'on':''}"></i>`).join('')}</span>`:''}${isMedal||def.goals[0]>1||p.complete?status:'<small>Sin conseguir</small>'}</button>`;
+    const status=p.complete?`<small>${isMedal?t('Completada'):t('Conseguida')}</small>`:`<div class="mission-bar"><i style="--m:${p.ratio}"></i></div><small>${int(Math.min(p.value,p.goal))} / ${int(p.goal)}${p.unit?' '+p.unit:''}</small>`;
+    return `<button type="button" class="medal-tile${p.level?' is-got':''}${picked===def.id?' is-picked':''}" data-medal="${def.id}" aria-pressed="${picked===def.id}">${isNew?`<span class="medal-new">${t('Nueva')}</span>`:''}${Medals.art(id,{locked:!p.level,extra:isNew?'is-new':''})}<b>${def.name}</b>${isMedal?`<span class="medal-tier">${p.level?Medals.tierName(p.level):t('Sin conseguir')}</span><span class="medal-pips" aria-hidden="true">${def.goals.map((_,i)=>`<i class="${i<p.level?'on':''}"></i>`).join('')}</span>`:''}${isMedal||def.goals[0]>1||p.complete?status:`<small>${t('Sin conseguir')}</small>`}</button>`;
   }
   function medalDetail(def,stats){
     const p=Medals.progress(def,stats),isMedal=def.kind==='medalla',id=Medals.idOf(def,Math.max(1,p.level)),got=state.medals.got[Medals.idOf(def,p.level)],shown=featured()[0]===id;
     const steps=isMedal?`<ol class="medal-steps">${def.goals.map((goal,i)=>`<li class="${i<p.level?'on':''}"><span aria-hidden="true">${i<p.level?'✓':'·'}</span><b>${Medals.tierName(i+1)}</b><span>${def.text(goal)}</span></li>`).join('')}</ol>`:'';
     return `<section class="medal-detail" aria-live="polite">${Medals.art(id,{locked:!p.level})}<h3>${def.name}${isMedal&&p.level?` · ${Medals.tierName(p.level)}`:''}</h3>
-<p>${isMedal?p.complete?'Tienes los cuatro niveles.':`Siguiente nivel: ${Medals.tierName(p.level+1).toLowerCase()}. Llevas ${int(p.value)} de ${int(p.goal)}.`:def.text()}</p>
-${medalPieces(def.goals.map((goal,i)=>Medals.idOf(def,i+1))).map(item=>`<p class="medal-detail-prize">${owns(item)?'Tienes':'Da'} una pieza para el avatar: <b>${item.name}</b>${isMedal?` (nivel ${Medals.tierName(Medals.parse(item.medalla).tier).toLowerCase()})`:''}.</p>`).join('')}
-<p class="medal-detail-date">${p.level&&got?`Conseguida el ${dateText(got)}`:!isMedal&&def.goals[0]>1?`Llevas ${int(p.value)} de ${int(def.goals[0])}`:'Aún sin conseguir'}</p>${steps}
-<div class="medal-detail-actions">${p.level?shown?'<span>★ Es tu medalla destacada: la ven tus rivales y tu liga</span>':`<button type="button" class="game-primary" data-pin="${def.id}">Destacar junto a mi nombre</button>`:''}<button type="button" class="duel-link" data-medal="${def.id}">Cerrar</button></div></section>`;
+<p>${isMedal?p.complete?t('Tienes los cuatro niveles.'):t`Siguiente nivel: ${Medals.tierName(p.level+1).toLowerCase()}. Llevas ${int(p.value)} de ${int(p.goal)}.`:def.text()}</p>
+${medalPieces(def.goals.map((goal,i)=>Medals.idOf(def,i+1))).map(item=>`<p class="medal-detail-prize">${owns(item)?t`Tienes una pieza para el avatar: <b>${item.name}</b>`:t`Da una pieza para el avatar: <b>${item.name}</b>`}${isMedal?t` (nivel ${Medals.tierName(Medals.parse(item.medalla).tier).toLowerCase()})`:''}.</p>`).join('')}
+<p class="medal-detail-date">${p.level&&got?t`Conseguida el ${dateText(got)}`:!isMedal&&def.goals[0]>1?t`Llevas ${int(p.value)} de ${int(def.goals[0])}`:t('Aún sin conseguir')}</p>${steps}
+<div class="medal-detail-actions">${p.level?shown?`<span>${t('★ Es tu medalla destacada: la ven tus rivales y tu liga')}</span>`:`<button type="button" class="game-primary" data-pin="${def.id}">${t('Destacar junto a mi nombre')}</button>`:''}<button type="button" class="duel-link" data-medal="${def.id}">${t('Cerrar')}</button></div></section>`;
   }
   function medalTab(){
     const stats=medalStats(),count=gotMedals().length,chosen=Medals.ALL.find(def=>def.id===picked);
-    return `<div class="medal-summary"><p><b>${count} de ${Medals.TOTAL}</b><small>medallas e insignias</small></p><div class="mission-bar" role="img" aria-label="${count} de ${Medals.TOTAL} conseguidas"><i style="--m:${count/Medals.TOTAL}"></i></div></div>
+    return `<div class="medal-summary"><p><b>${t`${count} de ${Medals.TOTAL}`}</b><small>${t('medallas e insignias')}</small></p><div class="mission-bar" role="img" aria-label="${t`${count} de ${Medals.TOTAL} conseguidas`}"><i style="--m:${count/Medals.TOTAL}"></i></div></div>
 ${chosen?medalDetail(chosen,stats):''}
-<h3 class="mission-title">Medallas <small>bronce, plata, oro y diamante</small></h3><div class="medal-grid">${Medals.MEDALS.map(def=>medalTile(def,stats)).join('')}</div>
-<h3 class="mission-title">Insignias <small>se consiguen una vez</small></h3><div class="medal-grid">${Medals.BADGES.map(def=>medalTile(def,stats)).join('')}</div>`;
+<h3 class="mission-title">${t('Medallas <small>bronce, plata, oro y diamante</small>')}</h3><div class="medal-grid">${Medals.MEDALS.map(def=>medalTile(def,stats)).join('')}</div>
+<h3 class="mission-title">${t('Insignias <small>se consiguen una vez</small>')}</h3><div class="medal-grid">${Medals.BADGES.map(def=>medalTile(def,stats)).join('')}</div>`;
   }
   const planPrice=()=>billing?.price&&Number.isFinite(billing.price.amount)
-    ?`${new Intl.NumberFormat('es-ES',{style:'currency',currency:(billing.price.currency||'eur').toUpperCase()}).format(billing.price.amount/100)}${{month:' al mes',year:' al año',week:' a la semana',day:' al día'}[billing.price.interval]||''}`:'';
+    ?`${new Intl.NumberFormat(window.I18n?.locale||'es-ES',{style:'currency',currency:(billing.price.currency||'eur').toUpperCase()}).format(billing.price.amount/100)}${{month:t(' al mes'),year:t(' al año'),week:t(' a la semana'),day:t(' al día')}[billing.price.interval]||''}`:'';
   // planOffer = lo que necesitan las ofertas y la página de Plus (dist/plus-page.js, decisión 0139): prices = el mensual
   // y el anual (con la venta cerrada, los de referencia), managed = ya es cliente.
   const planOffer=()=>({plus,pending:!planKnown&&!!link.owner,linked,enabled:!!billing?.enabled,price:planPrice(),
@@ -881,20 +882,20 @@ ${chosen?medalDetail(chosen,stats):''}
   function planCard(){
     if(window.FaradayApp?.plus===false)return '';
     const price=planPrice();
-    const until=plus&&plusUntil?`<small>Activo hasta el ${dateText(madrid(new Date(plusUntil)))}</small>`:'';
-    const action=!linked?'<button type="button" class="game-primary" data-plan-login>Entrar y descubrir Plus →</button>':plus&&billing?.apple&&!billing.managed?'':billing?.managed?`<button type="button" class="game-primary" data-manage-plan>${plus&&billing?.apple?'Gestionar mi suscripción de la web':'Gestionar mi suscripción'}</button>`:!plus&&billing?.enabled&&!billing.espera?`<button type="button" class="game-primary" data-subscribe>Activar Plus${price?` · ${escapeHtml(price)}`:''} →</button>`:'';
-    const undo=plus&&billing?.desistir?`<p class="profile-plan-note"><a href="legal/desistir.html">Desistir del contrato aquí</a> · ${billing.desistir.hasta?`hasta el ${dateText(madrid(new Date(billing.desistir.hasta)))}`:'en los primeros 14 días'}</p>`:'';
-    const note=plus&&billing?.apple?'Lo contrataste en la app de iPhone: se gestiona en los ajustes del iPhone y las devoluciones se piden a Apple, en reportaproblem.apple.com.':plus?'Tus ventajas ya están activas.':!linked?'Entra con tu cuenta para consultar el precio y la disponibilidad.':billing?.espera?`Pediste la devolución el ${dateText(madrid(new Date(billing.espera.pedido)))}. Podrás volver a contratarlo a partir del ${dateText(madrid(new Date(billing.espera.desde)))}.`:billing?.enabled?'Suscripción con renovación automática. Cancela cuando quieras desde tu perfil.':'Todavía no se puede contratar. Aquí verás el precio y podrás activarlo cuando esté disponible.';
+    const until=plus&&plusUntil?`<small>${t`Activo hasta el ${dateText(madrid(new Date(plusUntil)))}`}</small>`:'';
+    const action=!linked?`<button type="button" class="game-primary" data-plan-login>${t('Entrar y descubrir Plus →')}</button>`:plus&&billing?.apple&&!billing.managed?'':billing?.managed?`<button type="button" class="game-primary" data-manage-plan>${plus&&billing?.apple?t('Gestionar mi suscripción de la web'):t('Gestionar mi suscripción')}</button>`:!plus&&billing?.enabled&&!billing.espera?`<button type="button" class="game-primary" data-subscribe>${price?t`Activar Plus · ${escapeHtml(price)} →`:t('Activar Plus →')}</button>`:'';
+    const undo=plus&&billing?.desistir?`<p class="profile-plan-note"><a href="${window.I18n?.legal?.('legal/desistir.html')||'legal/desistir.html'}">${t('Desistir del contrato aquí')}</a> · ${billing.desistir.hasta?t`hasta el ${dateText(madrid(new Date(billing.desistir.hasta)))}`:t('en los primeros 14 días')}</p>`:'';
+    const note=plus&&billing?.apple?t('Lo contrataste en la app de iPhone: se gestiona en los ajustes del iPhone y las devoluciones se piden a Apple, en reportaproblem.apple.com.'):plus?t('Tus ventajas ya están activas.'):!linked?t('Entra con tu cuenta para consultar el precio y la disponibilidad.'):billing?.espera?t`Pediste la devolución el ${dateText(madrid(new Date(billing.espera.pedido)))}. Podrás volver a contratarlo a partir del ${dateText(madrid(new Date(billing.espera.desde)))}.`:billing?.enabled?t('Suscripción con renovación automática. Cancela cuando quieras desde tu perfil.'):t('Todavía no se puede contratar. Aquí verás el precio y podrás activarlo cuando esté disponible.');
     return `<section class="profile-plan${plus?' is-plus':''}" aria-label="Faraday Plus">
-      <p><b>FARADAY PLUS</b><span>${plus?'Activo':'Tu siguiente nivel'}</span></p>
-      <h3>${plus?'Todo listo. Sigue jugando.':'Más juego. Menos pausas.'}</h3>
-      <ul><li><b>Traza y Ascensión sin anuncios</b><span>Una partida tras otra, sin anuncios de continuación.</span></li>
-      <li><b>Retos extra sin anuncios</b><span>Sigue practicando después de la edición diaria.</span></li>
-      <li><b>Duelos ilimitados</b><span>Que las ganas de revancha pongan el límite.</span></li>
-      <li><b>Pase Plus</b><span>La pista Plus del pase de temporada, con misiones e hitos propios.</span></li>
-      <li><b>Hazlo más tuyo</b><span>Piezas de suscriptor y ventas sin tope en el mercado.</span></li></ul>
-      ${action}${plus?'':'<button type="button" class="profile-plan-more" data-open-plus="perfil">'+(billing?.espera?'Ver qué incluye':'Ver planes: mensual o anual')+'</button>'}<p class="profile-plan-note">${note}</p>${undo}${until}
-      <p class="profile-plan-fair">Los premios se ganan jugando. El mismo mérito y las mismas recompensas para todos.</p>
+      <p><b>FARADAY PLUS</b><span>${plus?t('Activo'):t('Tu siguiente nivel')}</span></p>
+      <h3>${plus?t('Todo listo. Sigue jugando.'):t('Más juego. Menos pausas.')}</h3>
+      <ul><li><b>${t('Traza y Ascensión sin anuncios')}</b><span>${t('Una partida tras otra, sin anuncios de continuación.')}</span></li>
+      <li><b>${t('Retos extra sin anuncios')}</b><span>${t('Sigue practicando después de la edición diaria.')}</span></li>
+      <li><b>${t('Duelos ilimitados')}</b><span>${t('Que las ganas de revancha pongan el límite.')}</span></li>
+      <li><b>${t('Pase Plus')}</b><span>${t('La pista Plus del pase de temporada, con misiones e hitos propios.')}</span></li>
+      <li><b>${t('Hazlo más tuyo')}</b><span>${t('Piezas de suscriptor y ventas sin tope en el mercado.')}</span></li></ul>
+      ${action}${plus?'':'<button type="button" class="profile-plan-more" data-open-plus="perfil">'+(billing?.espera?t('Ver qué incluye'):t('Ver planes: mensual o anual'))+'</button>'}<p class="profile-plan-note">${note}</p>${undo}${until}
+      <p class="profile-plan-fair">${t('Los premios se ganan jugando. El mismo mérito y las mismas recompensas para todos.')}</p>
     </section>`;
   }
   // Entrada común para las ofertas de todas las modalidades. Cada juego puede suspender su pantalla.
@@ -912,8 +913,8 @@ ${chosen?medalDetail(chosen,stats):''}
   // Vitrina: las tres mejores, siempre a la vista bajo el nivel.
   function showcase(){
     const best=featured().slice(0,3),count=gotMedals().length;
-    const slot=id=>{if(!id)return '<span class="profile-medal is-empty" aria-hidden="true"><i class="medal-slot"></i></span>';const {def,tier}=Medals.parse(id);return `<button type="button" class="profile-medal" data-tab="medallas" data-show-medal="${def.id}" aria-label="${Medals.label(id)}">${Medals.art(id)}<b>${def.name}</b><small>${def.kind==='medalla'?Medals.tierName(tier):'Insignia'}</small></button>`};
-    return `<div class="profile-medals"><p class="profile-medals-head" style="margin:0"><span>Vitrina</span><small>${count} / ${Medals.TOTAL}</small></p><div class="profile-medals-row">${[0,1,2].map(i=>slot(best[i])).join('')}</div>${count?'':'<p class="profile-medals-note">Completa tu primer reto y estrena la vitrina.</p>'}</div>`;
+    const slot=id=>{if(!id)return '<span class="profile-medal is-empty" aria-hidden="true"><i class="medal-slot"></i></span>';const {def,tier}=Medals.parse(id);return `<button type="button" class="profile-medal" data-tab="medallas" data-show-medal="${def.id}" aria-label="${Medals.label(id)}">${Medals.art(id)}<b>${def.name}</b><small>${def.kind==='medalla'?Medals.tierName(tier):t('Insignia')}</small></button>`};
+    return `<div class="profile-medals"><p class="profile-medals-head" style="margin:0"><span>${t('Vitrina')}</span><small>${count} / ${Medals.TOTAL}</small></p><div class="profile-medals-row">${[0,1,2].map(i=>slot(best[i])).join('')}</div>${count?'':`<p class="profile-medals-note">${t('Completa tu primer reto y estrena la vitrina.')}</p>`}</div>`;
   }
   // Mientras los faradios vuelan hasta el contador (coin-fly.js, decisión 0068), el contador enseña lo que van sumando
   // las monedas que llegan, no el saldo final, aunque el perfil se redibuje entre medias.
@@ -928,13 +929,13 @@ ${chosen?medalDetail(chosen,stats):''}
   const nickname=()=>{try{const value=JSON.parse(localStorage.getItem(NICK));if(typeof value?.name==='string')return value.name}catch{}return ''};
   function profileTab(){
     const account=typeof currentAccount!=='undefined'?currentAccount:null;
-    return `<div class="profile-account"><h3 class="mission-title">Tu perfil</h3>
-<label class="duel-name-field profile-name-field"><span>Tu apodo</span><input id="profile-name" type="text" maxlength="16" autocomplete="nickname" placeholder="Cómo te verán los demás" value="${escapeHtml(nickname())}"></label>
-<p class="profile-account-note">Es el nombre con el que sales en los duelos, las ligas y las preguntas de la comunidad.</p>
-<h3 class="mission-title">Tu cuenta</h3>
-${expired?`<p class="profile-account-note"><b>Tu sesión ha caducado.</b> Entra otra vez para guardar y cobrar lo que juegues. Si sales, este ${window.FaradayApp?'iPhone':'navegador'} empieza de cero.</p><button type="button" class="game-primary" data-plan-login>Entrar otra vez</button><button type="button" class="duel-link profile-erase" data-auth-logout>Salir de la cuenta</button>`
-:account?`<p class="profile-account-note">Sesión iniciada con <b>${escapeHtml(account.email||account.name||'tu cuenta')}</b>. Tu progreso se guarda en tu cuenta.</p><button type="button" class="game-secondary profile-logout" data-auth-logout>Cerrar sesión</button><button type="button" class="duel-link profile-erase" data-auth-borrar>Borrar mi cuenta</button>`
-:`<p class="profile-account-note">Juegas sin cuenta: tu progreso solo está en este ${window.FaradayApp?'iPhone':'navegador'}.</p><button type="button" class="game-primary" data-plan-login>Entrar o crear cuenta</button>`}</div>`;
+    return `<div class="profile-account"><h3 class="mission-title">${t('Tu perfil')}</h3>
+<label class="duel-name-field profile-name-field"><span>${t('Tu apodo')}</span><input id="profile-name" type="text" maxlength="16" autocomplete="nickname" placeholder="${t('Cómo te verán los demás')}" value="${escapeHtml(nickname())}"></label>
+<p class="profile-account-note">${t('Es el nombre con el que sales en los duelos, las ligas y las preguntas de la comunidad.')}</p>
+<h3 class="mission-title">${t('Tu cuenta')}</h3>
+${expired?`<p class="profile-account-note">${window.FaradayApp?t('<b>Tu sesión ha caducado.</b> Entra otra vez para guardar y cobrar lo que juegues. Si sales, este iPhone empieza de cero.'):t('<b>Tu sesión ha caducado.</b> Entra otra vez para guardar y cobrar lo que juegues. Si sales, este navegador empieza de cero.')}</p><button type="button" class="game-primary" data-plan-login>${t('Entrar otra vez')}</button><button type="button" class="duel-link profile-erase" data-auth-logout>${t('Salir de la cuenta')}</button>`
+:account?`<p class="profile-account-note">${t`Sesión iniciada con <b>${escapeHtml(account.email||account.name||t('tu cuenta'))}</b>. Tu progreso se guarda en tu cuenta.`}</p><button type="button" class="game-secondary profile-logout" data-auth-logout>${t('Cerrar sesión')}</button><button type="button" class="duel-link profile-erase" data-auth-borrar>${t('Borrar mi cuenta')}</button>`
+:`<p class="profile-account-note">${window.FaradayApp?t('Juegas sin cuenta: tu progreso solo está en este iPhone.'):t('Juegas sin cuenta: tu progreso solo está en este navegador.')}</p><button type="button" class="game-primary" data-plan-login>${t('Entrar o crear cuenta')}</button>`}</div>`;
   }
   // Estadísticas (decisión 0113): las cifras de cada juego. El dibujo y las cuentas están en stats.js.
   const statsTab=()=>{const m=medalStats();return Stats.render(state.plays,{days:m.days,casi:m.casi,near:m.near,round:m.round,streak:m.streak,duelStreak:m.duelStreak})};
@@ -948,7 +949,7 @@ ${expired?`<p class="profile-account-note"><b>Tu sesión ha caducado.</b> Entra 
     let profile={};try{profile=JSON.parse(localStorage.getItem(NICK))||{}}catch{}
     if(profile.name===name)return;
     try{localStorage.setItem(NICK,JSON.stringify({...profile,name}))}catch{}
-    document.dispatchEvent(new CustomEvent('faraday:apodo',{detail:{name}}));showToast('Apodo guardado.');
+    document.dispatchEvent(new CustomEvent('faraday:apodo',{detail:{name}}));showToast(t('Apodo guardado.'));
   }
   // El apodo y el historial de duelos viajan con la cuenta dentro del progreso (decisión 0154), pero aquí siguen en las claves
   // de duel.js: estas dos los cambian por los de la cuenta y avisan a quien los enseña.
@@ -976,11 +977,11 @@ ${expired?`<p class="profile-account-note"><b>Tu sesión ha caducado.</b> Entra 
   // El recuadro bajo el avatar: la pieza que se prueba, con lo que falta para tenerla, o el gesto propio al que se le busca sitio.
   let buying=''; // La pieza que el servidor está cobrando: hasta que conteste no se puede volver a pedir.
   function tryBox(){
-    if(using&&sinRueda)return `<div class="profile-try is-mine"><p><b>${using.name}</b> es tuyo.</p><button type="button" class="game-primary" data-place>Usarlo en una celebración</button><button type="button" class="duel-link" data-cancel>Cerrar</button></div>`;
-    if(using){const on=wheelIds().includes(using.id);return `<div class="profile-try is-mine"><p><b>${using.name}</b> es tuyo${on?' y está en tu rueda.':'. ¿Dónde lo usas?'}</p><button type="button" class="game-primary" data-place>En una celebración</button><button type="button" class="game-secondary" data-emote-fav="${using.id}">${on?'Quitar de la rueda':'En mi rueda'}</button><button type="button" class="duel-link" data-cancel>Cerrar</button></div>`}
+    if(using&&sinRueda)return `<div class="profile-try is-mine"><p>${t`<b>${using.name}</b> es tuyo.`}</p><button type="button" class="game-primary" data-place>${t('Usarlo en una celebración')}</button><button type="button" class="duel-link" data-cancel>${t('Cerrar')}</button></div>`;
+    if(using){const on=wheelIds().includes(using.id);return `<div class="profile-try is-mine"><p>${on?t`<b>${using.name}</b> es tuyo y está en tu rueda.`:t`<b>${using.name}</b> es tuyo. ¿Dónde lo usas?`}</p><button type="button" class="game-primary" data-place>${t('En una celebración')}</button><button type="button" class="game-secondary" data-emote-fav="${using.id}">${on?t('Quitar de la rueda'):t('En mi rueda')}</button><button type="button" class="duel-link" data-cancel>${t('Cerrar')}</button></div>`}
     if(!trying)return '';
     const missing=(trying.edition?trying.edition.price:trying.price)-state.coins;
-    return `<div class="profile-try"><p><span class="try-word">Probando </span><b>${trying.name}</b></p>${trying.slot==='emote'&&!GESTURES.includes(slot)?`<p class="profile-try-note">Vale para ${sinRueda?'tus celebraciones':'Celebraciones y para tu rueda'}.</p>`:trying.slot==='outfit'?`<p class="profile-try-note">Va en lugar de la ropa, el pantalón y las zapatillas.</p>`:''}${trying.plus?'<p class="profile-try-note">Pieza de suscriptor: se puede llevar mientras la suscripción esté activa.'+(window.FaradayApp?.plus===false?'':' Todavía no se puede contratar.')+'</p>':trying.level?`<p class="profile-try-note">Se desbloquea gratis al llegar al nivel ${trying.level}.</p>`:trying.casi?`<p class="profile-try-note">Exclusiva: se desbloquea gratis al conseguir ${trying.casi} «Casi casi» (respuestas a menos de 1,1×). Llevas ${int(state.casi.n)}.</p>`:trying.rango?`<p class="profile-try-note">Exclusiva de las clasificatorias: se desbloquea al llegar al rango ${rankName(trying.rango)}. Ni se compra ni sale en cofres, y no se pierde si luego bajas de rango.</p>`:trying.medalla?`<p class="profile-try-note">Exclusiva: se desbloquea con «${Medals.label(trying.medalla)}». ${medalText(trying.medalla)} Ni se compra ni sale en cofres.</p>`:trying.circuito?`<p class="profile-try-note">Exclusiva del Circuito de amigos: ${trying.circuito==='bienvenida'?'si un amigo te invita y juegas tu primer reto.':`se desbloquea cuando ${trying.circuito===1?'un amigo que invites juegue':trying.circuito+' amigos que invites jueguen'} 3 retos del día. Llevas ${int(state.circuito.n)}.`}</p><button type="button" class="game-secondary" data-open-circuit>Invitar amigos</button>`:trying.pase?`<p class="profile-try-note">${Avatar.over(trying)?`Fue del pase de batalla de la temporada ${Avatar.PASES[trying.pase].n}.`:`<b>Solo en esta temporada.</b> Se consigue subiendo de nivel en ${trying.soloPlus?'la pista Plus d':''}el pase de batalla. Ni se compra ni sale en cofres.`}</p>`:trying.edition?editionTry(trying,missing):`<button type="button" class="game-primary" data-buy${missing>0||buying===keyOf(trying)?' disabled':''}>${buying===keyOf(trying)?'Comprando…':missing>0?`Te faltan ${int(missing)} ${COIN}`:`Comprar · ${int(trying.price)} ${COIN}`}</button>`}<button type="button" class="duel-link" data-cancel>Quitar</button></div>`;
+    return `<div class="profile-try"><p><span class="try-word">${t('Probando ')}</span><b>${trying.name}</b></p>${trying.slot==='emote'&&!GESTURES.includes(slot)?`<p class="profile-try-note">${sinRueda?t('Vale para tus celebraciones.'):t('Vale para Celebraciones y para tu rueda.')}</p>`:trying.slot==='outfit'?`<p class="profile-try-note">${t('Va en lugar de la ropa, el pantalón y las zapatillas.')}</p>`:''}${trying.plus?'<p class="profile-try-note">'+t('Pieza de suscriptor: se puede llevar mientras la suscripción esté activa.')+(window.FaradayApp?.plus===false?'':t(' Todavía no se puede contratar.'))+'</p>':trying.level?`<p class="profile-try-note">${t`Se desbloquea gratis al llegar al nivel ${trying.level}.`}</p>`:trying.casi?`<p class="profile-try-note">${t`Exclusiva: se desbloquea gratis al conseguir ${trying.casi} «Casi casi» (respuestas a menos de 1,1×). Llevas ${int(state.casi.n)}.`}</p>`:trying.rango?`<p class="profile-try-note">${t`Exclusiva de las clasificatorias: se desbloquea al llegar al rango ${rankName(trying.rango)}. Ni se compra ni sale en cofres, y no se pierde si luego bajas de rango.`}</p>`:trying.medalla?`<p class="profile-try-note">${t`Exclusiva: se desbloquea con «${Medals.label(trying.medalla)}». ${medalText(trying.medalla)} Ni se compra ni sale en cofres.`}</p>`:trying.circuito?`<p class="profile-try-note">${trying.circuito==='bienvenida'?t('Exclusiva del Circuito de amigos: si un amigo te invita y juegas tu primer reto.'):trying.circuito===1?t`Exclusiva del Circuito de amigos: se desbloquea cuando un amigo que invites juegue 3 retos del día. Llevas ${int(state.circuito.n)}.`:t`Exclusiva del Circuito de amigos: se desbloquea cuando ${trying.circuito} amigos que invites jueguen 3 retos del día. Llevas ${int(state.circuito.n)}.`}</p><button type="button" class="game-secondary" data-open-circuit>${t('Invitar amigos')}</button>`:trying.pase?`<p class="profile-try-note">${Avatar.over(trying)?t`Fue del pase de batalla de la temporada ${Avatar.PASES[trying.pase].n}.`:trying.soloPlus?t('<b>Solo en esta temporada.</b> Se consigue subiendo de nivel en la pista Plus del pase de batalla. Ni se compra ni sale en cofres.'):t('<b>Solo en esta temporada.</b> Se consigue subiendo de nivel en el pase de batalla. Ni se compra ni sale en cofres.')}</p>`:trying.edition?editionTry(trying,missing):`<button type="button" class="game-primary" data-buy${missing>0||buying===keyOf(trying)?' disabled':''}>${buying===keyOf(trying)?t('Comprando…'):missing>0?t`Te faltan ${int(missing)} ${COIN}`:t`Comprar · ${int(trying.price)} ${COIN}`}</button>`}<button type="button" class="duel-link" data-cancel>${t('Quitar')}</button></div>`;
   }
   function paintTry(){
     const card=main.querySelector('.profile-card');card.querySelector('.profile-try')?.remove();
@@ -992,7 +993,7 @@ ${expired?`<p class="profile-account-note"><b>Tu sesión ha caducado.</b> Entra 
     const current=look(),preview=trying?wear(current,trying.slot,trying.id):current,level=info(),[day,week]=periods(),waiting=pending()+(window.Pase?.todo?.()||0);
     $('#profile-coins').innerHTML=coins(coinShow??state.coins);
     const side=tab==='perfil'?profileTab():tab==='stats'?statsTab():tab==='medallas'?medalTab():tab==='cofres'?(foundry?foundryTab():chestTab()+foundryDoor()):tab==='armario'?(light?'':wardrobe(current))
-      :paseWrap(`${capNote(day,week)}<h3 class="mission-title" id="mission-today" tabindex="-1" style="outline:none">Hoy <small>cambian a ${window.cambioDeDia?.().hora??'medianoche'}</small></h3><ul class="mission-list">${day.ids.map(id=>missionRow(day,id)).join('')}</ul><p class="mission-chest${day.chest?' is-open':''}">${day.chest?`Las tres de hoy, recogidas${cabeHoy()?`: +${monedas(REWARD.daySet)}`:''} ✓`:cabeHoy()?`Recoge las tres de hoy y llévate ${monedas(Math.min(REWARD.daySet,cabeHoy()))} más`:'Recoge las tres de hoy'}</p><h3 class="mission-title">Esta semana <small>cambian ${window.cambioDeSemana?.()??'el lunes'}</small></h3><ul class="mission-list">${week.ids.map(id=>missionRow(week,id)).join('')}</ul><p class="mission-chest${week.chest?' is-open':''}">${week.chest?'Cofre Rayo de la semana conseguido ✓':'Recoge las tres de la semana y llévate un cofre Rayo'}</p>`);
+      :paseWrap(`${capNote(day,week)}<h3 class="mission-title" id="mission-today" tabindex="-1" style="outline:none">${t`Hoy <small>cambian a ${window.cambioDeDia?.().hora??t('medianoche')}</small>`}</h3><ul class="mission-list">${day.ids.map(id=>missionRow(day,id)).join('')}</ul><p class="mission-chest${day.chest?' is-open':''}">${day.chest?cabeHoy()?t`Las tres de hoy, recogidas: +${monedas(REWARD.daySet)} ✓`:t('Las tres de hoy, recogidas ✓'):cabeHoy()?t`Recoge las tres de hoy y llévate ${monedas(Math.min(REWARD.daySet,cabeHoy()))} más`:t('Recoge las tres de hoy')}</p><h3 class="mission-title">${t`Esta semana <small>cambian ${window.cambioDeSemana?.()??t('el lunes')}</small>`}</h3><ul class="mission-list">${week.ids.map(id=>missionRow(week,id)).join('')}</ul><p class="mission-chest${week.chest?' is-open':''}">${week.chest?t('Cofre Rayo de la semana conseguido ✓'):t('Recoge las tres de la semana y llévate un cofre Rayo')}</p>`);
     // En el armario, el avatar se queda a la vista mientras se mira el catálogo (en el móvil, fijo arriba como un probador).
     const slotsScroll=main.querySelector('.wardrobe-slots')?.scrollLeft||0,paseScroll=main.querySelector('.pase-track')?.scrollLeft,cardScroll=main.querySelector('.profile-card')?.scrollTop;
     // Un control del armario (buscador, filtro, estrella…) conserva el foco aunque el perfil se redibuje entero, por
@@ -1002,10 +1003,10 @@ ${expired?`<p class="profile-account-note"><b>Tu sesión ha caducado.</b> Entra 
     // Con los gestos, el probador enseña el cuerpo entero, con sitio para moverse.
     const gestures=showsGesture();
     dressMain();
-    main.innerHTML=`<section class="profile-card" style="background:${Avatar.background(preview)}"><h2 id="profile-title" class="sr-only">Tu avatar</h2><button type="button" class="profile-edit" data-tab="perfil" aria-pressed="${tab==='perfil'}" aria-label="Editar perfil y cuenta" title="Editar perfil y cuenta"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Perfil</span></button><div class="profile-figure">${Avatar.render(preview,{label:'Tu avatar',live:true,drag:true,zoom:gestures?'stage':''})}</div><p class="profile-hint">Arrastra para girarlo</p><button type="button" class="profile-dance" data-dance><span aria-hidden="true">♪</span> Bailar</button>
+    main.innerHTML=`<section class="profile-card" style="background:${Avatar.background(preview)}"><h2 id="profile-title" class="sr-only">${t('Tu avatar')}</h2><button type="button" class="profile-edit" data-tab="perfil" aria-pressed="${tab==='perfil'}" aria-label="${t('Editar perfil y cuenta')}" title="${t('Editar perfil y cuenta')}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>${t('Perfil')}</span></button><div class="profile-figure">${Avatar.render(preview,{label:t('Tu avatar'),live:true,drag:true,zoom:gestures?'stage':''})}</div><p class="profile-hint">${t('Arrastra para girarlo')}</p><button type="button" class="profile-dance" data-dance><span aria-hidden="true">♪</span> ${t('Bailar')}</button>
 ${tryBox()}
-<div class="profile-level"><span><b>Nivel ${level.level}</b><small>${int(level.done)} / ${int(level.need)} XP</small></span><div class="duel-xpbar"><i style="--xp:${level.ratio}"></i></div>${state.streak.count>1&&state.streak.last>=shift(madrid(),-1)?`<p>🔥 ${state.streak.count} días seguidos</p>`:''}${shieldOffer()?`<div class="profile-shield"><p>🔥 Ayer no jugaste: tu racha de ${shieldOffer().days} días está a punto de perderse.</p><button type="button" class="game-secondary" data-shield${state.coins<REWARD.shield.price?' disabled':''}>${state.coins<REWARD.shield.price?`Te faltan ${int(REWARD.shield.price-state.coins)} ${COIN}`:`Proteger la racha · ${REWARD.shield.price} ${COIN}`}</button></div>`:''}<p class="profile-casi" title="Respuestas a menos de 1,1× de la cifra real"><span aria-hidden="true">🎯</span> ${int(state.casi.n)} «Casi casi»${state.casi.n<CasiCasi.GOAL?` <small>· ${CasiCasi.GOAL-state.casi.n} más para la sudadera exclusiva</small>`:''}</p></div>${showcase()}${planCard()}</section>
-<section class="profile-side"><div class="profile-tabs" role="tablist" aria-label="Perfil"><button type="button" role="tab" aria-selected="${tab==='armario'}"${tab==='armario'||tab==='perfil'?'':' tabindex="-1"'} data-tab="armario">Armario</button><button type="button" role="tab" aria-selected="${tab==='misiones'}"${tab==='misiones'||tab==='perfil'?'':' tabindex="-1"'} data-tab="misiones">Misiones${waiting?`<i class="profile-dot">${waiting}</i>`:''}</button><button type="button" role="tab" aria-selected="${tab==='cofres'}"${tab==='cofres'||tab==='perfil'?'':' tabindex="-1"'} data-tab="cofres">Cofres${chestTotal()?`<i class="profile-dot">${chestTotal()}</i>`:''}</button><button type="button" role="tab" aria-selected="${tab==='medallas'}"${tab==='medallas'||tab==='perfil'?'':' tabindex="-1"'} data-tab="medallas">Medallas${state.medals.fresh.length?`<i class="profile-dot">${state.medals.fresh.length}</i>`:''}</button><button type="button" role="tab" aria-selected="${tab==='stats'}"${tab==='stats'||tab==='perfil'?'':' tabindex="-1"'} data-tab="stats">Stats</button></div>${side}</section>`;
+<div class="profile-level"><span><b>${t`Nivel ${level.level}`}</b><small>${int(level.done)} / ${int(level.need)} XP</small></span><div class="duel-xpbar"><i style="--xp:${level.ratio}"></i></div>${state.streak.count>1&&state.streak.last>=shift(madrid(),-1)?`<p>${t`🔥 ${state.streak.count} días seguidos`}</p>`:''}${shieldOffer()?`<div class="profile-shield"><p>${t`🔥 Ayer no jugaste: tu racha de ${shieldOffer().days} días está a punto de perderse.`}</p><button type="button" class="game-secondary" data-shield${state.coins<REWARD.shield.price?' disabled':''}>${state.coins<REWARD.shield.price?t`Te faltan ${int(REWARD.shield.price-state.coins)} ${COIN}`:t`Proteger la racha · ${REWARD.shield.price} ${COIN}`}</button></div>`:''}<p class="profile-casi" title="${t('Respuestas a menos de 1,1× de la cifra real')}"><span aria-hidden="true">🎯</span> ${t`${int(state.casi.n)} «Casi casi»`}${state.casi.n<CasiCasi.GOAL?t` <small>· ${CasiCasi.GOAL-state.casi.n} más para la sudadera exclusiva</small>`:''}</p></div>${showcase()}${planCard()}</section>
+<section class="profile-side"><div class="profile-tabs" role="tablist" aria-label="${t('Perfil')}"><button type="button" role="tab" aria-selected="${tab==='armario'}"${tab==='armario'||tab==='perfil'?'':' tabindex="-1"'} data-tab="armario">${t('Armario')}</button><button type="button" role="tab" aria-selected="${tab==='misiones'}"${tab==='misiones'||tab==='perfil'?'':' tabindex="-1"'} data-tab="misiones">${t('Misiones')}${waiting?`<i class="profile-dot">${waiting}</i>`:''}</button><button type="button" role="tab" aria-selected="${tab==='cofres'}"${tab==='cofres'||tab==='perfil'?'':' tabindex="-1"'} data-tab="cofres">${t('Cofres')}${chestTotal()?`<i class="profile-dot">${chestTotal()}</i>`:''}</button><button type="button" role="tab" aria-selected="${tab==='medallas'}"${tab==='medallas'||tab==='perfil'?'':' tabindex="-1"'} data-tab="medallas">${t('Medallas')}${state.medals.fresh.length?`<i class="profile-dot">${state.medals.fresh.length}</i>`:''}</button><button type="button" role="tab" aria-selected="${tab==='stats'}"${tab==='stats'||tab==='perfil'?'':' tabindex="-1"'} data-tab="stats">${t('Stats')}</button></div>${side}</section>`;
     const slots=main.querySelector('.wardrobe-slots');if(slots)slots.scrollLeft=slotsScroll;
     if(tab==='armario'&&slot!==slotShown){slotShown=slot;centreSlot()}
     if(cardScroll)main.querySelector('.profile-card').scrollTop=cardScroll;
@@ -1138,14 +1139,14 @@ ${tryBox()}
     const target=event.target.closest('button');if(!target)return;
     // Con cuenta pero sin haberla podido leer (la app se abrió sin red), aquí no se cobra ni se entrega nada: lo lleva el
     // servidor, y al enlazar se perdían la pieza y los faradios que había costado.
-    if(!linked&&link.owner&&(target.hasAttribute('data-buy')||['openChest','buyChest','recycle','smelt','swap','shield','claim'].some(key=>key in target.dataset))){showToast('Aún no hemos podido leer tu cuenta. Revisa tu conexión e inténtalo de nuevo.');reintentar();return}
+    if(!linked&&link.owner&&(target.hasAttribute('data-buy')||['openChest','buyChest','recycle','smelt','swap','shield','claim'].some(key=>key in target.dataset))){showToast(t('Aún no hemos podido leer tu cuenta. Revisa tu conexión e inténtalo de nuevo.'));reintentar();return}
     // Celebraciones: abrir un momento (o ponerle el gesto que se trae), volver, elegir y restablecer, que pide confirmar.
     if(target.dataset.cueOpen){resetting=false;if(placing)placeCue(target.dataset.cueOpen);else openCue(target.dataset.cueOpen);return}
     if('cueBack' in target.dataset){closeCue();return}
     if('cuePick' in target.dataset){pickCue(target.dataset.cuePick);return}
     if('placeCancel' in target.dataset){placing='';redrawSide();return}
     if('resetCelebrations' in target.dataset){
-      if(resetting){state.celebrations[celebrationMode]={};save();gestureSay('Vuelven los gestos de siempre.')}
+      if(resetting){state.celebrations[celebrationMode]={};save();gestureSay(t('Vuelven los gestos de siempre.'))}
       resetting=!resetting;redrawHead();redrawResults();if(!refocus('[data-reset-celebrations]'))refocus('[data-cue-open]');return;
     }
     // Un gesto propio tocado en «Todo»: llevarlo a un momento.
@@ -1156,17 +1157,17 @@ ${tryBox()}
       const ids=wheelIds(),from=ids.indexOf(wheelPick),to=from+Number(target.dataset.wheelMove);if(from<0||ids[to]===undefined)return;
       ids.splice(to,0,ids.splice(from,1)[0]);
       // Si la flecha pulsada se queda sin recorrido (primer o último puesto), el foco pasa a la otra.
-      setWheel(ids,`«${emoteOf(wheelPick).name}», ahora en el puesto ${to+1} de tu rueda.`,`[data-wheel-move="${target.dataset.wheelMove}"]:not(:disabled),[data-wheel-move]:not(:disabled)`);return;
+      setWheel(ids,t`«${emoteOf(wheelPick).name}», ahora en el puesto ${to+1} de tu rueda.`,`[data-wheel-move="${target.dataset.wheelMove}"]:not(:disabled),[data-wheel-move]:not(:disabled)`);return;
     }
     if(target.dataset.emoteFav){
       const id=target.dataset.emoteFav,had=wheelIds().includes(id);if(!toggleWheel(id))return;
-      if(using){using=null;draw();showToast(had?`«${emoteOf(id).name}» ya no está en tu rueda.`:`«${emoteOf(id).name}», en tu rueda. Hazlo en el ${window.FaradayApp?.salon===false?'Lobby':'Salón'}.`)}
+      if(using){using=null;draw();showToast(had?t`«${emoteOf(id).name}» ya no está en tu rueda.`:window.FaradayApp?.salon===false?t`«${emoteOf(id).name}», en tu rueda. Hazlo en el Lobby.`:t`«${emoteOf(id).name}», en tu rueda. Hazlo en el Salón.`)}
       return;
     }
     // Al redibujar, el botón pulsado desaparece: con teclado, el foco sigue en la pestaña o en la medalla elegida.
     if(target.dataset.tab){const held=document.activeElement===target;goto(target.dataset.tab);trying=null;leaveGestures();swapping=null;chestAsk='';foundry=false;melt=[];melting='';picked=target.dataset.showMedal||'';draw();revealTab();if(held)refocus(`.profile-tabs [data-tab="${tab}"],.profile-edit[data-tab="${tab}"]`);if(picked)reveal('.medal-detail',{smooth:true});if(tab==='medallas')celebrateFresh();if(tab==='perfil')reveal('.profile-account',{smooth:true});return}
     if(target.dataset.medal){const held=document.activeElement===target,id=target.dataset.medal;picked=picked===id?'':id;draw();if(held)refocus(`.medal-tile[data-medal="${id}"]`);reveal('.medal-detail',{smooth:true});return}
-    if(target.dataset.pin){state.medals.pin=target.dataset.pin;save();draw();document.dispatchEvent(new CustomEvent('faraday:look'));showToast('Destacada: la verán tus rivales en los duelos y tu grupo en las ligas.');return}
+    if(target.dataset.pin){state.medals.pin=target.dataset.pin;save();draw();document.dispatchEvent(new CustomEvent('faraday:look'));showToast(t('Destacada: la verán tus rivales en los duelos y tu grupo en las ligas.'));return}
     if(target.dataset.slot){slot=target.dataset.slot;trying=null;leaveGestures();listTop();draw();return}
     if(target.dataset.show){show=target.dataset.show;redrawResults();refocus(`[data-show="${show}"]`);return}
     // «Bailar»: un baile al azar de los de la decisión 0053; el nombre sale en el botón.
@@ -1193,11 +1194,11 @@ ${tryBox()}
     }
     if(target.hasAttribute('data-buy-edition')&&trying?.edition&&linked){
       const item=trying,edition=item.edition;if(target.disabled)return;target.disabled=true;
-      serverAsk('comprar-edicion',{edition:edition.id},'No se pudo comprar la edición. Inténtalo otra vez.','No se puede comprar esta edición ahora mismo.',()=>state.editions[edition.id]?{already:true}:null).then(data=>{
+      serverAsk('comprar-edicion',{edition:edition.id},t('No se pudo comprar la edición. Inténtalo otra vez.'),t('No se puede comprar esta edición ahora mismo.'),()=>state.editions[edition.id]?{already:true}:null).then(data=>{
         target.disabled=false;if(!data)return;
-        if(data.already){state.look=wear(look(),item.slot,item.id);if(trying===item)trying=null;showToast(`Ya era tuya: ${item.name}.`);save();refresh();return}
+        if(data.already){state.look=wear(look(),item.slot,item.id);if(trying===item)trying=null;showToast(t`Ya era tuya: ${item.name}.`);save();refresh();return}
         state.editions={...state.editions,[edition.id]:data.serial};state.look=wear(look(),item.slot,item.id);if(trying===item)trying=null;
-        showToast(`${item.name}: ¡tuya! N.º ${data.serial} de ${data.total}`);save();refresh();serverCoins(data.coins);refocus(`[data-item="${keyOf(item)}"]`);syncEditions();
+        showToast(t`${item.name}: ¡tuya! N.º ${data.serial} de ${data.total}`);save();refresh();serverCoins(data.coins);refocus(`[data-item="${keyOf(item)}"]`);syncEditions();
       });
       return;
     }
@@ -1205,15 +1206,15 @@ ${tryBox()}
       const item=trying,key=keyOf(item),from={part:slot,mode:celebrationMode,cue:cueOpen};
       const own=ya=>{
         if(!state.owned.includes(key))state.owned.push(key);state.look=wear(look(),item.slot,item.id);if(trying===item)trying=null;
-        showToast(`${ya?'Ya era tuya:':'¡Conseguido!'} ${item.name}.${item.slot==='emote'?' '+settle(item,from):''}`);save();refresh();
+        showToast((ya?t`Ya era tuya: ${item.name}.`:t`¡Conseguido! ${item.name}.`)+(item.slot==='emote'?' '+settle(item,from):''));save();refresh();
         // El botón de comprar se ha ido: el foco pasa a la carta de lo comprado.
         if(item.slot==='emote')act(item.id);refocus(`[data-item="${key}"]`);
       };
       if(!linked){move(-item.price,'tienda');own();return}
       // Con cuenta, la compra la cobra el servidor al precio de su catálogo y apunta la pieza (decisión 0062).
-      if(target.disabled||buying)return;buying=key;target.disabled=true;target.textContent='Comprando…';
+      if(target.disabled||buying)return;buying=key;target.disabled=true;target.textContent=t('Comprando…');
       // repetida: el 409 llega tras repetirse sola esta misma compra (se perdió la respuesta), así que es una compra hecha.
-      serverAsk('comprar',{item:key},'No se pudo comprar. Inténtalo otra vez.','Un momento: comprobando tu compra…',repetida=>state.owned.includes(key)?{already:!repetida}:null).then(async data=>{
+      serverAsk('comprar',{item:key},t('No se pudo comprar. Inténtalo otra vez.'),t('Un momento: comprobando tu compra…'),repetida=>state.owned.includes(key)?{already:!repetida}:null).then(async data=>{
         // Si la respuesta se perdió, puede que ya esté cobrada: lo dice el inventario de la cuenta. El saldo llega con el guardado.
         if(!data){await syncItems();await balance()}
         buying='';if(data||state.owned.includes(key))own(data?.already);else paintTry();
@@ -1238,11 +1239,11 @@ ${tryBox()}
       if(melting!==mode){melting=mode;draw();return}
       melting='';if(target.disabled)return;
       const keys=[...melt],chosen=meltable().filter(item=>keys.includes(keyOf(item)));if(!chosen.length||chosen.length!==keys.length){draw();return}
-      const recycled=(amount,count)=>showToast(`${count===1?'Pieza reciclada':count+' piezas recicladas'}: +${int(amount)} ≈`);
-      const smelted=key=>{const [part,id]=key.split(':'),item=Avatar.find(part,id);if(!state.owned.includes(key))state.owned.push(key);save();draw();showToast(`¡Fundición! ${item?`${item.name} (${GRADE_NAME[Avatar.rarity(item)].toLowerCase()})`:'Tienes una pieza nueva'}`)};
+      const recycled=(amount,count)=>showToast(count===1?t`Pieza reciclada: +${int(amount)} ≈`:t`${count} piezas recicladas: +${int(amount)} ≈`);
+      const smelted=key=>{const [part,id]=key.split(':'),item=Avatar.find(part,id);if(!state.owned.includes(key))state.owned.push(key);save();draw();showToast(item?t`¡Fundición! ${item.name} (${GRADE_NAME[Avatar.rarity(item)].toLowerCase()})`:t('¡Fundición! Tienes una pieza nueva'))};
       if(mode==='reciclar'){
         if(!linked){const amount=chosen.reduce((sum,item)=>sum+recycleValue(item),0);lose(keys);move(amount,'reciclaje');save();refresh();recycled(amount,keys.length)}
-        else{target.disabled=true;serverAsk('reciclar',{items:keys},'No se pudo reciclar. Inténtalo otra vez.','Alguna de esas piezas ya no es tuya.').then(data=>{
+        else{target.disabled=true;serverAsk('reciclar',{items:keys},t('No se pudo reciclar. Inténtalo otra vez.'),t('Alguna de esas piezas ya no es tuya.')).then(data=>{
           if(!data){syncItems();return draw()}
           lose(data.items);serverCoins(data.coins);save();draw();recycled(data.amount,data.items.length);
         })}
@@ -1250,7 +1251,7 @@ ${tryBox()}
       }
       const into=smeltInto(chosen);if(!into||!into.pool.length){draw();return}
       if(!linked){lose(keys);smelted(keyOf(into.pool[Math.floor(dice()*into.pool.length)]))}
-      else{target.disabled=true;serverAsk('fundir',{items:keys},'No se pudo fundir. Inténtalo otra vez.','No se pueden fundir esas piezas.').then(data=>{
+      else{target.disabled=true;serverAsk('fundir',{items:keys},t('No se pudo fundir. Inténtalo otra vez.'),t('No se pueden fundir esas piezas.')).then(data=>{
         if(!data){syncItems();return draw()}
         lose(data.items);smelted(data.item);
       })}
@@ -1266,16 +1267,16 @@ ${tryBox()}
         const period=periods().find(p=>p.ids.includes(id));if(!period)return draw(); // Puede haber llegado lo de otro dispositivo.
         if(!MISSIONS[to]||!period.ids.includes(id))return draw();
         period.ids[period.ids.indexOf(id)]=to;period.swapped=[...(period.swapped||[]),to];period.out=[...(period.out||[]),id];
-        delete period.progress[id];period.progress[to]=progress;save();draw();showToast(`Misión nueva: ${MISSIONS[to].text}`);
+        delete period.progress[id];period.progress[to]=progress;save();draw();showToast(t`Misión nueva: ${MISSIONS[to].text}`);
         // El foco pasa a la misión nueva, que así se lee.
         const row=main.querySelector(`[data-mission="${to}"]`);if(row){row.tabIndex=-1;row.style.outline='none';row.focus({preventScroll:true})}
       };
       if(!linked){
         const pool=(period===state.missions.day?DAILY:WEEKLY).filter(other=>!period.ids.includes(other)&&!(period.out||[]).includes(other));
-        if(!pool.length){showToast('No hay otra misión por la que cambiarla.');draw();return}
-        if(!spend(REWARD.swap,'cambio-mision')){showToast('No te llegan los faradios.');draw();return}
+        if(!pool.length){showToast(t('No hay otra misión por la que cambiarla.'));draw();return}
+        if(!spend(REWARD.swap,'cambio-mision')){showToast(t('No te llegan los faradios.'));draw();return}
         apply(pool[Math.floor(Math.random()*pool.length)]);
-      }else if(!target.disabled){target.disabled=true;serverAsk('cambiar-mision',{id},'No se pudo cambiar la misión. Inténtalo otra vez.','No hay otra misión por la que cambiarla.').then(data=>{
+      }else if(!target.disabled){target.disabled=true;serverAsk('cambiar-mision',{id},t('No se pudo cambiar la misión. Inténtalo otra vez.'),t('No hay otra misión por la que cambiarla.')).then(data=>{
         if(!data)return draw();
         serverCoins(data.coins);apply(data.to,data.progress);
       })}
@@ -1291,20 +1292,20 @@ ${tryBox()}
     if('subscribe' in target.dataset){window.PlusPage?.prefer?.('month');openPlan({mode:'perfil'});window.PlusPage?.prefer?.();return}
     if('managePlan' in target.dataset){
       if(target.disabled)return;target.disabled=true;
-      serverAsk('gestionar-suscripcion',{},'No se pudo abrir la página de gestión. Inténtalo otra vez.').then(data=>{if(data?.url)location.href=data.url;else target.disabled=false});
+      serverAsk('gestionar-suscripcion',{},t('No se pudo abrir la página de gestión. Inténtalo otra vez.')).then(data=>{if(data?.url)location.href=data.url;else target.disabled=false});
       return;
     }
     if('shield' in target.dataset){
       const offer=shieldOffer();if(!offer||target.disabled)return;
-      const done=days=>{state.streak={count:days,last:shift(madrid(),-1)};shield=null;save();draw();showToast(`Racha protegida: sigues con ${days} días. Juega hoy para sumar otro.`)};
+      const done=days=>{state.streak={count:days,last:shift(madrid(),-1)};shield=null;save();draw();showToast(t`Racha protegida: sigues con ${days} días. Juega hoy para sumar otro.`)};
       if(!linked){if(spend(REWARD.shield.price,'protector'))done(offer.days)}
-      else{target.disabled=true;serverAsk('proteger-racha',{},'No se pudo proteger la racha. Inténtalo otra vez.','Tu racha ya no se puede proteger.').then(data=>{if(!data)return draw();serverCoins(data.coins);done(Number.isInteger(data.streak)?data.streak:offer.days)})}
+      else{target.disabled=true;serverAsk('proteger-racha',{},t('No se pudo proteger la racha. Inténtalo otra vez.'),t('Tu racha ya no se puede proteger.')).then(data=>{if(!data)return draw();serverCoins(data.coins);done(Number.isInteger(data.streak)?data.streak:offer.days)})}
       return;
     }
     if(target.dataset.claim){
       const id=target.dataset.claim,now=periods().find(p=>p.ids.includes(id));
       // La hoja puede ser de antes de medianoche: esa misión ya no está, y no es que le falte algo.
-      if(!now||(now.progress[id]||0)<MISSIONS[id].goal){refresh();showToast(id.startsWith('sem-')?'Esa misión era de la semana pasada.':'Esa misión era de ayer. Ya tienes las de hoy.');return}
+      if(!now||(now.progress[id]||0)<MISSIONS[id].goal){refresh();showToast(id.startsWith('sem-')?t('Esa misión era de la semana pasada.'):t('Esa misión era de ayer. Ya tienes las de hoy.'));return}
       // De dónde salen las monedas: el botón, tal como está ahora (al recoger se redibuja y desaparece).
       const origin=target.getBoundingClientRect(),before=state.coins;
       const take=data=>{
@@ -1316,7 +1317,7 @@ ${tryBox()}
       capped(data);
       // Lo pagado de verdad: lo dice el servidor o, sin cuenta, lo que ha cabido.
       const result=reward({xp:REWARD.missionXp,coins:linked?0:gained,reason:'misiones'}),paid=data?(data.amount||0)+(data.bonus||0):result.paid,full=data?!!data.capped:paid<gained;
-      showToast(`${paid?`+${paid} ≈ · `:''}+${REWARD.missionXp} XP${won?` · ¡Cofre ${Chests.CHESTS[won].name}!`:''}${levelNote(result)}${full?` · ${FULL}`:''}`,full?6000:3000);
+      showToast(`${paid?`+${paid} ≈ · `:''}+${REWARD.missionXp} XP${won?t` · ¡Cofre ${Chests.CHESTS[won].name}!`:''}${levelNote(result)}${full?` · ${FULL}`:''}`,full?6000:3000);
       if(!linked)flyCoins(origin,before);
       focusMission(id);
       if(won&&!linked){tab='cofres';draw();openChest(won)}
@@ -1326,9 +1327,9 @@ ${tryBox()}
       else if(!target.disabled){target.disabled=true;
         // Un 409 también es «ya está recogida» (en otro dispositivo): lo dice el estado de la cuenta.
         const collected=()=>periods().find(p=>p.ids.includes(id))?.claimed.includes(id)?{already:true}:null;
-        serverAsk('mision',{id},'No se pudo recoger la misión. Inténtalo otra vez.','El servidor todavía no da esa misión por completada. Prueba en unos segundos.',collected).then(data=>{
+        serverAsk('mision',{id},t('No se pudo recoger la misión. Inténtalo otra vez.'),t('El servidor todavía no da esa misión por completada. Prueba en unos segundos.'),collected).then(data=>{
         target.disabled=false;if(!data)return;
-        if(data.already){save();refresh();draw();focusMission(id);showToast('Esa misión ya estaba recogida.');return}
+        if(data.already){save();refresh();draw();focusMission(id);showToast(t('Esa misión ya estaba recogida.'));return}
         take(data);serverCoins(data.coins);flyCoins(origin,before);window.Pase?.load(true);
         // Si con esta se completan las tres, el servidor da el cofre: se trae y se abre.
         syncServer().then(()=>{if(data.chest){tab='cofres';draw();openChest(data.chest)}});
@@ -1352,15 +1353,15 @@ ${tryBox()}
   function circuitPrizes(prizes,connections,server=null){
     const notes=[],had=JSON.stringify(state.circuito);let open=null;
     for(const prize of prizes){
-      if(prize.kind==='bienvenida'){state.circuito.welcome=true;gift(prize.chest);open=prize.chest;notes.push(`¡Bienvenida al Circuito! Cofre Rayo y ${look().body==='mujer'?'gorro':'gorra'} Enchufe`)}
-      if(prize.kind==='conexion-invitado'){if(!server)move(prize.coins,'referidos');notes.push(`Conexión hecha: +${prize.coins} ≈`)}
-      if(prize.kind==='conexion'){if(prize.chest){gift(prize.chest);open??=prize.chest;notes.push('Amigo conectado: ¡cofre Rayo!')}else if(prize.coins){if(!server)move(prize.coins,'referidos');notes.push(`Amigo conectado: +${prize.coins} ≈`)}}
+      if(prize.kind==='bienvenida'){state.circuito.welcome=true;gift(prize.chest);open=prize.chest;notes.push(look().body==='mujer'?t('¡Bienvenida al Circuito! Cofre Rayo y gorro Enchufe'):t('¡Bienvenida al Circuito! Cofre Rayo y gorra Enchufe'))}
+      if(prize.kind==='conexion-invitado'){if(!server)move(prize.coins,'referidos');notes.push(t`Conexión hecha: +${prize.coins} ≈`)}
+      if(prize.kind==='conexion'){if(prize.chest){gift(prize.chest);open??=prize.chest;notes.push(t('Amigo conectado: ¡cofre Rayo!'))}else if(prize.coins){if(!server)move(prize.coins,'referidos');notes.push(t`Amigo conectado: +${prize.coins} ≈`)}}
     }
     const before=state.circuito.n;if(Number.isInteger(connections)&&connections>before)state.circuito.n=connections;
     const body=look().body,unlocked=Avatar.CATALOG.filter(item=>Number.isInteger(item.circuito)&&item.circuito>before&&item.circuito<=state.circuito.n&&(!item.for||item.for===body));
-    if(unlocked.length)notes.push(`Nuevo: ${unlocked.map(item=>item.name).join(', ')}`);
+    if(unlocked.length)notes.push(t`Nuevo: ${unlocked.map(item=>item.name).join(', ')}`);
     // Escalón de 3 amigos: un cofre Tormenta, una sola vez.
-    if(state.circuito.n>=3&&!state.circuito.storm){state.circuito.storm=true;gift('tormenta');notes.push('¡3 amigos conectados: cofre Tormenta!')}
+    if(state.circuito.n>=3&&!state.circuito.storm){state.circuito.storm=true;gift('tormenta');notes.push(t('¡3 amigos conectados: cofre Tormenta!'))}
     // Abrir la app no es un cambio: solo se guarda si hay algo nuevo.
     if(prizes.length||had!==JSON.stringify(state.circuito))save();refresh();
     if(server){applyServer(server,true);serverCoins(server.coins)}
@@ -1377,7 +1378,7 @@ ${tryBox()}
     // Solo se recuerdan los días que el servidor aún puede enseñar (los últimos 7): los anteriores ya no vuelven.
     const oldest=shift(madrid(),-8);for(const key of Object.keys(state.circuito.current))if(key.slice(-10)<oldest)delete state.circuito.current[key];
     if(had!==JSON.stringify(state.circuito))save();refresh();
-    return names.length?`⚡ Corriente con ${[...new Set(names)].join(' y ')}: +${amount*names.length} de batería${chargeNote(full)}`:'';
+    return names.length?t`⚡ Corriente con ${[...new Set(names)].join(t(' y '))}: +${amount*names.length} de batería`+chargeNote(full):'';
   }
   // Progreso en la cuenta (decisión 0052). Con sesión iniciada, el progreso también se guarda en el servidor
   // (/api/progreso) y se recupera en otro dispositivo. El saldo de faradios lo lleva el servidor: aquí solo se manda
@@ -1407,7 +1408,7 @@ ${tryBox()}
   // Antes de invitar se pregunta una vez si la cuenta sigue existiendo (community.js): si se borró desde otro dispositivo, se
   // vacía el navegador y no hay a qué entrar. asking = se espera esa respuesta; sure = ya se sabe que solo ha caducado.
   let expired=false,lostTimer=0,asking=false,sure=false;
-  const LOST='Tu sesión ha caducado. Entra otra vez.';
+  const LOST=t('Tu sesión ha caducado. Entra otra vez.');
   function expire(){
     if(expired||!linked||stored(LINK)?.owner!==link.owner)return;
     expired=true;document.dispatchEvent(new CustomEvent('faraday:sesion'));tellExpired();
@@ -1560,7 +1561,7 @@ ${tryBox()}
     // Lo cobrado puede haber dado un cofre (batería, racha, nivel).
     syncServer();
   }
-  const horaDe=day=>window.cambioDeDia?.(day).hora??'medianoche';
+  const horaDe=day=>window.cambioDeDia?.(day).hora??t('medianoche');
   // Lo que contesta el servidor de un reto del día (link.retos = {fecha: 'dicho' | 'espera'}): si hubo que esperar se dice lo
   // pagado, y si llegó otro día se explica y la racha de aquí deja de contarlo.
   function contado(day,data,error){
@@ -1569,7 +1570,7 @@ ${tryBox()}
       if(data&&link.retos?.[day]!=='espera'&&!(data.reason==='archivo'&&link.retos?.[day])&&(data.capped&&!antes.full||data.amount!==antes.pay&&(data.amount||data.capped)))showToast(antes.texto(data.amount,!!data.capped),6000)}
     const como=link.retos?.[day];if(!como)return;
     if(link.claims&&day in link.claims){
-      if(como==='dicho'&&!(error?.status<500)&&day===madrid()){link.retos[day]='espera';showToast(`Tu reto aún no ha llegado a tu cuenta: recupera la conexión antes de ${horaDe(day)} para que cuenten tu racha y el premio entero.`,6000)}
+      if(como==='dicho'&&!(error?.status<500)&&day===madrid()){link.retos[day]='espera';showToast(t`Tu reto aún no ha llegado a tu cuenta: recupera la conexión antes de ${horaDe(day)} para que cuenten tu racha y el premio entero.`,6000)}
       return;
     }
     delete link.retos[day];
@@ -1578,8 +1579,8 @@ ${tryBox()}
       const {count,last}=state.streak,tras=Math.round((Date.parse(last)-Date.parse(day))/86400000);
       if(tras>=0&&tras<count){state.streak=tras?{count:tras,last}:{count:count-1,last:count>1?shift(day,-1):''};save();refresh()}
       shieldTold=true; // Que el aviso de la racha en peligro no tape la explicación: la oferta está en el perfil.
-      showToast(`El reto del ${dateText(day)} llegó después del cambio de día: se paga como archivo${data.amount?` (+${data.amount} ≈)`:''} y no suma racha.${lleno}`,7000);
-    }else if(data&&como==='espera')showToast((data.amount?`Reto del ${dateText(day)} en tu cuenta: +${data.amount} ≈.`:'Tu reto ya está en tu cuenta.')+lleno,5000);
+      showToast((data.amount?t`El reto del ${dateText(day)} llegó después del cambio de día: se paga como archivo (+${data.amount} ≈) y no suma racha.`:t`El reto del ${dateText(day)} llegó después del cambio de día: se paga como archivo y no suma racha.`)+lleno,7000);
+    }else if(data&&como==='espera')showToast((data.amount?t`Reto del ${dateText(day)} en tu cuenta: +${data.amount} ≈.`:t('Tu reto ya está en tu cuenta.'))+lleno,5000);
   }
   // La app de iOS acaba de mandar lo que quedó sin red (app-ios-pantallas.js): se cobra ya, sin esperar al siguiente guardado.
   document.addEventListener('faraday:enviado',function luego(){setTimeout(()=>sending||collecting?luego():collect(),1500)});
@@ -1607,7 +1608,7 @@ ${tryBox()}
       if(link.moves)for(const [reason,amount] of Object.entries(moves)){link.moves[reason]=(link.moves[reason]||0)-amount;if(!link.moves[reason])delete link.moves[reason]}
       // Lo ganado o gastado mientras viajaba la petición se conserva.
       state.coins=Math.max(0,coins+(state.coins-sent));link.acked=coins;link.nick=rest.nick;link.rev=next;{const all=bases();keepBases({[next]:all[next]})}keepLink();store();refresh(true);
-      if(saved)announce(`Guardado en tu cuenta: ${listOf(saved)}.${saved.out?` No ha cabido todo: ${Object.values(saved.out).reduce((sum,n)=>sum+n,0)===1?'falta':'faltan'} ${listOf(saved.out)}.`:''}`);
+      if(saved)announce(t`Guardado en tu cuenta: ${listOf(saved)}.`+(!saved.out?'':Object.values(saved.out).reduce((sum,n)=>sum+n,0)===1?t` No ha cabido todo: falta ${listOf(saved.out)}.`:t` No ha cabido todo: faltan ${listOf(saved.out)}.`));
     }catch(error){
       if(gone())return;
       // Otro dispositivo ha guardado antes: se junta lo suyo con lo de aquí y se vuelve a mandar.
@@ -1615,8 +1616,8 @@ ${tryBox()}
       if(error.code==='version'&&error.data?.state){adopt(error.data);store();refresh(true);retry=tries<3;await syncItems()}else unsure=true;
     }finally{sending=false;if(retry)push(tries+1);else if(again)schedule();else collect()}
   }
-  const listOf=({coins,level,levels,pieces,chests})=>new Intl.ListFormat('es').format([[coins,'faradio'],[level&&'nivel '+level],[levels,'nivel','niveles'],[pieces,'pieza'],[chests,'cofre']]
-    .filter(([n])=>n).map(([n,one,more=one+'s'])=>one?`${int(n)} ${n===1?one:more}`:n));
+  const listOf=({coins,level,levels,pieces,chests})=>new Intl.ListFormat(window.I18n?.locale||'es').format([coins&&(coins===1?t('1 faradio'):t`${int(coins)} faradios`),level&&t`nivel ${level}`,levels&&(levels===1?t('1 nivel'):t`${int(levels)} niveles`),
+    pieces&&(pieces===1?t('1 pieza'):t`${int(pieces)} piezas`),chests&&(chests===1?t('1 cofre'):t`${int(chests)} cofres`)].filter(Boolean));
   // Con la ventana de entrar abierta, espera a que se cierre: si no, lo taparía el aviso de haber entrado.
   function announce(text){const box=$('#auth-dialog'),say=()=>showToast(text,6000);if(box?.open)box.addEventListener('close',say,{once:true});else say()}
   // Pide al servidor que pague una misión completada. Devuelve el saldo, o null si no la da por completada o falla.
@@ -1651,7 +1652,7 @@ ${tryBox()}
     // Con una petición en marcha no se toca: su respuesta está al llegar.
     if(data?.done&&!collecting&&link.ops){
       const late=Object.keys(link.ops).filter(key=>data.done.includes(link.ops[key]));for(const key of late)delete link.ops[key];
-      if(late.length){keepLink();showToast('Lo último que pediste sí llegó a hacerse: ya está aquí.')} // Sin ninguna, su respuesta llegó entre medias.
+      if(late.length){keepLink();showToast(t('Lo último que pediste sí llegó a hacerse: ya está aquí.'))} // Sin ninguna, su respuesta llegó entre medias.
     }
     if(data?.guide){state.guia=guideOf(data.guide);guideKnown=true;document.dispatchEvent(new CustomEvent('faraday:guia'))}
     if(!data?.chests||typeof data.chests!=='object')return;
@@ -1667,7 +1668,7 @@ ${tryBox()}
     // La experiencia también es la del servidor (decisión 0065): así el nivel que se ve es el que cuenta.
     if(Number.isInteger(data.xp)&&data.xp>=0)state.xp=data.xp;
     store();refresh(true);
-    if(!quiet&&chestTotal()>before)showToast(chestTotal()-before===1?'¡Tienes un cofre nuevo!':`¡Tienes ${chestTotal()-before} cofres nuevos!`);
+    if(!quiet&&chestTotal()>before)showToast(chestTotal()-before===1?t('¡Tienes un cofre nuevo!'):t`¡Tienes ${chestTotal()-before} cofres nuevos!`);
   }
   // hechos = lo que el servidor ya ha hecho a petición de esta pestaña. Lo que se le preguntó antes y llega después es viejo (sin
   // la pieza recién comprada, con el cofre recién abierto): se pregunta otra vez.
@@ -1720,7 +1721,7 @@ ${tryBox()}
       if(error.code==='sustituida')window.refreshDailyCalendar?.();
       if(error.status===401)tellExpired(true);else if(error.status===402)await balance();
       else if(error.status===409){const late=syncItems().then(balance);if(other){await late;const found=await other(repetida);if(found)return found}}
-      showToast(error.status===401?LOST:error.status===402?'No te llegan los faradios.':error.status===409&&!['espera','pendiente','sustituida'].includes(error.code)?notYet:['nivel','dias','cuenta','espera','pendiente','sustituida'].includes(error.code)&&error.data?.error?error.data.error:error.status||error instanceof SyntaxError?failed:'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.');return null
+      showToast(error.status===401?LOST:error.status===402?t('No te llegan los faradios.'):error.status===409&&!['espera','pendiente','sustituida'].includes(error.code)?notYet:['nivel','dias','cuenta','espera','pendiente','sustituida'].includes(error.code)&&error.data?.error?error.data.error:error.status||error instanceof SyntaxError?failed:t('Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.'));return null
     }
     finally{collecting=false;if(again)schedule()}
   }
@@ -1737,13 +1738,13 @@ ${tryBox()}
   async function pay(amount,reason,ref){
     if(!linked)return spend(amount,reason);
     if(!(amount>0)||state.coins<amount)return false;
-    const data=await serverAsk('pista',{question:ref},'No se pudo usar la pista. Inténtalo otra vez.');
+    const data=await serverAsk('pista',{question:ref},t('No se pudo usar la pista. Inténtalo otra vez.'));
     if(!data)return false;serverCoins(data.coins);return true;
   }
   async function collectTrendPrize(day){
     if(!linked)return null;
     const owner=link.owner;
-    const data=await serverAsk('premio-traza',{day},'No se pudo guardar el premio de Traza. Puedes reintentarlo.');
+    const data=await serverAsk('premio-traza',{day},t('No se pudo guardar el premio de Traza. Puedes reintentarlo.'));
     if(!linked||link.owner!==owner)return null;
     if(data){capped(data);serverCoins(data.coins);applyServer(data,true)}
     return data;
@@ -1757,9 +1758,9 @@ ${tryBox()}
     if(!Object.hasOwn(prizes,id))return null;
     // Con cuenta pero sin enlazar (ha fallado `leer` al arrancar), lo pagado aquí se perdería al recargar: se cobra al enlazar.
     const who=Guia.payer({linked,account:typeof currentAccount!=='undefined'&&!!currentAccount,owner:link.owner});
-    if(who==='luego'){showToast('Capítulo terminado. El premio llegará cuando conecte tu cuenta.');return null}
+    if(who==='luego'){showToast(t('Capítulo terminado. El premio llegará cuando conecte tu cuenta.'));return null}
     if(who==='servidor'){
-      const data=await serverAsk('guia',{id},'No se ha podido cobrar. Prueba otra vez desde la guía.');if(!data)return null;
+      const data=await serverAsk('guia',{id},t('No se ha podido cobrar. Prueba otra vez desde la guía.'));if(!data)return null;
       serverCoins(data.coins);applyServer(data,true);amount=data.amount||0;chest=data.chest||'';
     }else{
       if(!guide.paid.includes(id)){guide.paid.push(id);amount=prizes[id];move(amount,'guia')}
@@ -1797,7 +1798,7 @@ ${tryBox()}
     }
     linked=true;store();refresh();takeCarried();
     await push();
-    syncItems().then(()=>{if(has&&!known&&linked&&booted)announce(`Hemos recuperado tu cuenta: ${listOf({coins:state.coins,level:levelOf(state.xp),pieces:state.owned.length})}.${guest?' Lo que ganaste aquí sin cuenta no se suma'+(carried?', salvo el reto de hoy':'')+'.':''}`)});
+    syncItems().then(()=>{if(has&&!known&&linked&&booted)announce(t`Hemos recuperado tu cuenta: ${listOf({coins:state.coins,level:levelOf(state.xp),pieces:state.owned.length})}.`+(!guest?'':carried?t(' Lo que ganaste aquí sin cuenta no se suma, salvo el reto de hoy.'):t(' Lo que ganaste aquí sin cuenta no se suma.')))});
     // arrived = ha llegado el progreso de una cuenta que este navegador no tenía (guia.js: quien ya jugaba no es nuevo).
     document.dispatchEvent(new CustomEvent('faraday:progreso',{detail:{arrived:!!has&&!known,days:state.days.length,nueva:!has&&state.welcome==='cuenta'}}));wheelChanged();
   }
@@ -1821,9 +1822,9 @@ ${tryBox()}
   if(paid&&window.FaradayApp?.plus!==false){
     history.replaceState(null,'',location.pathname);
     if(paid==='ok'){
-      let tries=0;const check=async()=>{if(linked)await syncServer();if(plus){showToast('¡Suscripción activa! Gracias.');if(!shell.hidden)draw();return}if(++tries<10)setTimeout(check,2000);else showToast('El pago está hecho; la suscripción aparecerá en unos minutos.')};
-      setTimeout(()=>{showToast('Pago recibido: activando tu suscripción…');check()},1500);
-    }else setTimeout(()=>showToast('No se ha hecho ningún cobro.'),1500);
+      let tries=0;const check=async()=>{if(linked)await syncServer();if(plus){showToast(t('¡Suscripción activa! Gracias.'));if(!shell.hidden)draw();return}if(++tries<10)setTimeout(check,2000);else showToast(t('El pago está hecho; la suscripción aparecerá en unos minutos.'))};
+      setTimeout(()=>{showToast(t('Pago recibido: activando tu suscripción…'));check()},1500);
+    }else setTimeout(()=>showToast(t('No se ha hecho ningún cobro.')),1500);
   }
   // Si el servidor no contesta, la oferta de Plus no se queda oculta para siempre.
   setTimeout(()=>{if(!planKnown){planKnown=true;document.dispatchEvent(new CustomEvent('faraday:plan'))}},8000);

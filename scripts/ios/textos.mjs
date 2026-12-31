@@ -83,7 +83,7 @@ export const PERMITIDAS=[
   ['pase.js',/Pase Plus activo|Desbloquear el Pase Plus|El Pase Plus va con|misiones Plus al día/,'cabecera del pase: en la app se queda en la rama gratuita',"else if(gratis())cta='';"],
   ['pase.js',/^Misiones Plus|^Las misiones Plus/,'lista de misiones Plus: en la app no se pinta',"if(!view?.season||gratis())return '';"],
   ['pase.js',/^…? ?Plus$|^…? ?Plus … \/|^Te espera con Plus$|Pase Plus/,'etiquetas de lo que es de Plus: la app lo quita de lo que manda el servidor','view=sinPlus(next)'],
-  ['progress.js',/^FARADAY PLUS|^Faraday Plus$|^Entrar y descubrir Plus|^Activar Plus|Gestionar mi suscripción|^Suscripción con renovación/,'tarjeta de Plus del perfil: en la app no se pinta',TARJETA],
+  ['progress.js',/^FARADAY PLUS|^Faraday Plus$|^Entrar y descubrir Plus|^Activar Plus|Gestionar mi suscripción|^Suscripción con renovación|^Traza y Ascensión sin anuncios$|^Una partida tras otra, sin anuncios de continuación\.$|^Retos extra sin anuncios$|^Pase Plus$|^La pista Plus del pase de temporada, con misiones e hitos propios\.$|^Piezas de suscriptor y ventas sin tope en el mercado\.$/,'tarjeta de Plus del perfil: en la app no se pinta',TARJETA],
   ['progress.js',/^Ya tienes la suscripción activa/,'respuesta a los botones de esa misma tarjeta',TARJETA],
   ['progress.js',/^¡Suscripción activa!|^El pago está hecho; la suscripción|activando tu suscripción/,'vuelta de la página de pago, que la app no abre nunca',"get('suscripcion')"],
 ];
