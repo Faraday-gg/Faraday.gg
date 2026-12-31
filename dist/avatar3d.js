@@ -8,6 +8,7 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 import {simbolo,estampar,telaLeyden,onda} from './avatar-logos.js';
 import {createSkins} from './avatar-skins.js';
+const tAvatar3d=globalThis.I18n?.de('avatar3d')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
 
 const INK='#1b1f27',PAPER='#fffdf7',GOLD='#ffc93c';
 const {SKIN,HAIR:HAIR_COLORS,CLOTH,DENIM}=window.Avatar.PALETTE;
@@ -233,11 +234,11 @@ const FLAGS={
 // Piezas que solo se ganan (decisión 0080). '%rango': la prenda toma el color del rango (los de lib/rangos.mjs), lleva
 // su escudo en el pecho y su nombre a la espalda. '&medalla': un disco dorado con el icono de la medalla (los trazos de
 // dist/medals.js, en un lienzo de 24 × 24) y su nombre a la espalda.
-const RANK_PRINTS={oro:['ORO','#d29a1e'],calculista:['CALCULISTA','#1f9a8a'],estimador:['ESTIMADOR','#2f74d0'],doctorando:['DOCTORANDO','#7a4cd0'],eminencia:['EMINENCIA','#c43d6c'],cientifico:['CIENTÍFICO','#ff5a36']};
+const RANK_PRINTS={oro:[tAvatar3d('ORO'),'#d29a1e'],calculista:[tAvatar3d('CALCULISTA'),'#1f9a8a'],estimador:[tAvatar3d('ESTIMADOR'),'#2f74d0'],doctorando:[tAvatar3d('DOCTORANDO'),'#7a4cd0'],eminencia:[tAvatar3d('EMINENCIA'),'#c43d6c'],cientifico:[tAvatar3d('CIENTÍFICO'),'#ff5a36']};
 const MEDAL_PRINTS={
-  racha:['RACHA DE 30','M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.2 2-4 .2 1.6 1 2.4 1.8 2.6C11 9.5 10.5 6 12 3z'],
-  clavo:['EN EL CLAVO','M6 12a6 6 0 1 0 12 0a6 6 0 1 0-12 0M12 2v5M12 17v5M2 12h5M17 12h5M11.5 12h1'],
-  duelista:['DUELISTA','M5 4l9.5 9.5M5 4v3M5 4h3M19 4l-9.5 9.5M19 4v3M19 4h-3M8 14l-3.5 3.5 2 2L10 16M16 14l3.5 3.5-2 2L14 16']
+  racha:[tAvatar3d('RACHA DE 30'),'M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.2 2-4 .2 1.6 1 2.4 1.8 2.6C11 9.5 10.5 6 12 3z'],
+  clavo:[tAvatar3d('EN EL CLAVO'),'M6 12a6 6 0 1 0 12 0a6 6 0 1 0-12 0M12 2v5M12 17v5M2 12h5M17 12h5M11.5 12h1'],
+  duelista:[tAvatar3d('DUELISTA'),'M5 4l9.5 9.5M5 4v3M5 4h3M19 4l-9.5 9.5M19 4v3M19 4h-3M8 14l-3.5 3.5 2 2L10 16M16 14l3.5 3.5-2 2L14 16']
 };
 const SHIELD='M24 3l20 7v17c0 13-9 22-20 27C13 49 4 40 4 27V10z';
 function torsoTexture(type,main,trim,print,{stretch=2.6,k=1}={}){
@@ -266,11 +267,11 @@ function torsoTexture(type,main,trim,print,{stretch=2.6,k=1}={}){
         c.scale(2.1*scale,2.1*scale);c.translate(-12,-12);c.lineWidth=2.2;c.lineCap=c.lineJoin='round';c.strokeStyle=INK;c.stroke(new Path2D(MEDAL_PRINTS[emblem][1]));
       });
       if(print==='frdy')word('FRDY',x,Y(v),40*scale,trim,onTrim);
-      if(print==='tag')at(x,Y(v),()=>{c.rotate(-.14);c.font=`italic 900 ${46*scale}px "Arial Black",Arial,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.lineWidth=9*scale;c.lineJoin='round';c.strokeStyle=INK;c.strokeText('1,2×',0,0);c.fillStyle=trim;c.fillText('1,2×',0,0);c.fillStyle=PAPER;c.fillRect(-52*scale,24*scale,104*scale,5*scale)});
+      if(print==='tag')at(x,Y(v),()=>{c.rotate(-.14);c.font=`italic 900 ${46*scale}px "Arial Black",Arial,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.lineWidth=9*scale;c.lineJoin='round';c.strokeStyle=INK;c.strokeText(tAvatar3d('1,2×'),0,0);c.fillStyle=trim;c.fillText(tAvatar3d('1,2×'),0,0);c.fillStyle=PAPER;c.fillRect(-52*scale,24*scale,104*scale,5*scale)});
       // Sudadera exclusiva «Casi casi» (decisión 0030): «1,1×» sobre una diana delante y el lema a la espalda.
       // Piezas exclusivas del Circuito de amigos (decisión 0038): un rayo dentro de un círculo.
       if(print==='rayo')at(x,Y(v),()=>{c.fillStyle=trim;c.beginPath();c.arc(0,0,34*scale,0,7);c.fill();c.lineWidth=5*scale;c.strokeStyle=INK;c.stroke();c.beginPath();for(const [px,py] of [[6,-26],[-14,4],[-1,4],[-7,26],[15,-6],[2,-6],[8,-26]])c.lineTo(px*scale,py*scale);c.closePath();c.fillStyle=INK;c.fill()});
-      if(print==='casi'){at(x,Y(v),()=>{c.lineWidth=5*scale;c.strokeStyle=trim;for(const r of [36,24,12]){c.beginPath();c.arc(0,0,r*scale,0,7);c.stroke()}c.rotate(-.12);c.font=`italic 900 ${42*scale}px "Arial Black",Arial,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.lineWidth=10*scale;c.lineJoin='round';c.strokeStyle=INK;c.strokeText('1,1×',0,0);c.fillStyle=PAPER;c.fillText('1,1×',0,0)})}
+      if(print==='casi'){at(x,Y(v),()=>{c.lineWidth=5*scale;c.strokeStyle=trim;for(const r of [36,24,12]){c.beginPath();c.arc(0,0,r*scale,0,7);c.stroke()}c.rotate(-.12);c.font=`italic 900 ${42*scale}px "Arial Black",Arial,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.lineWidth=10*scale;c.lineJoin='round';c.strokeStyle=INK;c.strokeText(tAvatar3d('1,1×'),0,0);c.fillStyle=PAPER;c.fillText(tAvatar3d('1,1×'),0,0)})}
     };
     c.fillStyle=main;c.fillRect(0,0,S,S);
     if(print==='ajedrez'&&type!=='universitaria'){const n=32,h=(Y(.3)-Y(.46))/2;for(let i=0;i<n;i++)for(let j=0;j<2;j++){c.fillStyle=(i+j)%2?PAPER:INK;c.fillRect(i*S/n,Y(.46)+j*h,S/n+1,h+1)}}
@@ -288,7 +289,7 @@ function torsoTexture(type,main,trim,print,{stretch=2.6,k=1}={}){
     }
     if(type==='sudadera'){
       stamp();bands(0,.09,[dark]);c.fillStyle=dark;c.beginPath();c.roundRect(F(-.5),Y(.36),F(.5)-F(-.5),Y(.12)-Y(.36),18);c.fill();c.strokeStyle=shade(main,.6);c.lineWidth=3;c.stroke();
-      graphic(F(0),.62,1.25*k);if(brand)/* ya va estampada */;else if(print==='casi')word('CASI CASI',B(0),Y(.7),30,trim,null);else if(emblem)word(MEDAL_PRINTS[emblem][0],B(0),Y(.7),30,trim,null);else if(print==='rayo')word('CIRCUITO',B(0),Y(.7),30,trim,null);else if(flag)word(FLAGS[flag][0],B(0),Y(.7),34,trim,INK,false);else word('FRDY',B(0),Y(.7),30,on,null);
+      graphic(F(0),.62,1.25*k);if(brand)/* ya va estampada */;else if(print==='casi')word(tAvatar3d('CASI CASI'),B(0),Y(.7),30,trim,null);else if(emblem)word(MEDAL_PRINTS[emblem][0],B(0),Y(.7),30,trim,null);else if(print==='rayo')word(tAvatar3d('CIRCUITO'),B(0),Y(.7),30,trim,null);else if(flag)word(FLAGS[flag][0],B(0),Y(.7),34,trim,INK,false);else word('FRDY',B(0),Y(.7),30,on,null);
     }
     if(type==='camiseta'){stamp();bands(.93,1,[dark]);graphic(F(0),.6,1.5*k);if(flag){at(B(0),Y(.8),()=>drawFlag(c,flag,30,20));word(FLAGS[flag][0],B(0),Y(.56),64,trim,INK,false)}else badge(B(0),Y(.8),14,on,main)}
     if(type==='chandal'){

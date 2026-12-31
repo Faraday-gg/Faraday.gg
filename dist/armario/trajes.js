@@ -2,6 +2,7 @@
 // Arriba, las piezas comunes (perneras, calzado, torso pintado, mangas, faldones); abajo, los trajes de cada casilla, el de hombre (-h) y el de mujer (-m).
 import {skinTools} from '../avatar-skins.js';
 export default kit=>{
+  const tTrajes=globalThis.I18n?.de('armario-trajes')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
   const {THREE,add,mat,flat,metal,shade,shell,lathe,paint,stripes,heart,rand,HEAD}=kit,{wrapTex}=skinTools(kit),PI=Math.PI,O=.03,TINTA='#1b1f27',PAPEL='#fffdf7';
   // Las formas de siempre con menos lados: un traje tiene muchas piezas y a este tamaño no se nota.
   const sphere=(r=1,w=22,h=15)=>new THREE.SphereGeometry(r,w,h),capsule=(r,l,a=5,b=16)=>new THREE.CapsuleGeometry(r,l,a,b),ring=(r,t,arco=PI*2)=>new THREE.TorusGeometry(r,t,7,28,arco),box=(n=4)=>kit.blob(sphere(1,24,16),n);
@@ -294,7 +295,7 @@ export default kit=>{
   const bomberos=({color,cinta,luz,casco,escudo,botas})=>({hat:'cubre',draw(ctx){
     const {fem,up,legs,arms,K}=ctx,b=(c,t,v,q=.13)=>{banda(c,t,cinta,v,q);banda(c,t,luz,v-q*.3,q*.4)},tira=mat(null,stripes([cinta,luz,cinta]));
     pantalon(ctx,color,{r:.178});for(const leg of legs)add(leg,cil(.183*K,.183*K,.075,24),tira,[0,-.27,0],[1,1,.97]);bota(ctx,botas,{suela:'#1b1f27',puntera:'#ffc93c',alto:.17,r:.165});
-    torso(ctx,(c,t)=>{const {F,B,Y}=t;fondo(c,t,color);b(c,t,.66);b(c,t,.2);linea(c,shade(color,.55),20,[F(0),Y(1)],[F(0),Y(0)]);bolsillo(c,t,F(.55),.46,shade(color,.85),66,40);c.textAlign='center';c.fillStyle=cinta;c.font='900 34px system-ui';if(!fem)c.fillText('BOMBEROS',B(0),Y(.38))},'ancho');
+    torso(ctx,(c,t)=>{const {F,B,Y}=t;fondo(c,t,color);b(c,t,.66);b(c,t,.2);linea(c,shade(color,.55),20,[F(0),Y(1)],[F(0),Y(0)]);bolsillo(c,t,F(.55),.46,shade(color,.85),66,40);c.textAlign='center';c.fillStyle=cinta;c.font='900 34px system-ui';if(!fem)c.fillText(tTrajes('BOMBEROS'),B(0),Y(.38))},'ancho');
     // Cierres de gancho y emisora.
     for(const y of [1.03,.88,.72]){pega(ctx,cubo(6),metal('#e8edf3'),0,y,[.05,.02,.016],.12,1.03)}
     pega(ctx,cubo(5),mat('#23262f'),-.62,1.02,[.045,.07,.025],.08,1.05);const [x,y,z]=ctx.onTorso(-.66,1.13,1.06);add(up,capsule(.01,.09),mat('#23262f'),[x,y,z],[],[],.5);pega(ctx,bola(.014),flat('#ff5a36'),-.6,1.055,[],0,1.12);
@@ -571,8 +572,8 @@ export default kit=>{
     'huerta-m':huerta({camisa:'#fff3c9',raya:'#f2b632',peto:'#4f9a8b',botas:'#ff7a5c',adorno:'#ffc93c',suela:'#8c3a2a'}),
     'carreras-h':carreras({color:'#d93434',dos:'#22304f',claro:PAPEL,dibujo(c,t){const {F,B,Y,S}=t;banda(c,t,PAPEL,.74,.26);cuadros(c,0,Y(.72),32,2,16);c.fillStyle='#d93434';c.fillRect(0,Y(.55),S,5);punto(c,PAPEL,F(.5),Y(.4),0);c.textAlign='center';punto(c,PAPEL,B(0),Y(.42),46);c.fillStyle='#22304f';c.font='900 62px system-ui';c.fillText('20',B(0),Y(.42)+22);for(const s of LADOS)linea(c,'#22304f',16,[F(s*.75),Y(.44)],[F(s*.55),Y(.1)])}}),
     'carreras-m':carreras({color:'#1f7f86',dos:'#ff5fa2',claro:'#fff3c9',dibujo(c,t){const {F,B,Y}=t;for(const s of LADOS)poli(c,'#ff5fa2',[F(s),Y(1)],[F(s*.62),Y(.85)],[F(s*.4),Y(.45)],[F(s*.62),Y(.1)],[F(s*1.05),Y(0)]);rayo(c,TINTA,F(0)+4,Y(.52)+3,96);rayo(c,'#ffd94d',F(0),Y(.52),96);rayo(c,'#ffd94d',B(0),Y(.52),130)}}),
-    'boxeo-h':boxeo({bata:'#26376b',vivo:'#f2c14e',guante:'#d93434',pantalon:PAPEL,lema:['KILO','VATIO']}),
-    'boxeo-m':boxeo({bata:'#f4eefc',vivo:'#7b4fd0',guante:'#7b4fd0',pantalon:'#2c2540',lema:['MEGA','VATIA']}),
+    'boxeo-h':boxeo({bata:'#26376b',vivo:'#f2c14e',guante:'#d93434',pantalon:PAPEL,lema:tTrajes('KILO VATIO').split(' ')}),
+    'boxeo-m':boxeo({bata:'#f4eefc',vivo:'#7b4fd0',guante:'#7b4fd0',pantalon:'#2c2540',lema:tTrajes('MEGA VATIA').split(' ')}),
     'armadura-h':armadura({acero:'#e4ecf5',ribete:'#f6f6f6',capa:'#2f56b5',tela:'#2a3350'}),
     'armadura-m':armadura({acero:'#ffd3e0',ribete:'#f6f6f6',capa:'#8c2342',tela:'#4a2233',rosa:true}),
     // ---------- Oficios y agua

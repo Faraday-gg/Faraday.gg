@@ -2,6 +2,7 @@
 // Todo se apoya en la superficie de la prenda (onTorso), así que la misma pieza vale para una camiseta y para un plumas. Las
 // partes del mismo material se funden en una sola malla, con el contorno sacado hacia fuera por sus normales.
 export default kit=>{
+  const tCuello=globalThis.I18n?.de('armario-cuello')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
   const {THREE,mat,flat,metal,sphere,paint,rand,tinted,INK}=kit,PI=Math.PI;
   const {sin,cos,abs,min,max,sqrt}=Math,V=(x,y,z)=>new THREE.Vector3(x,y,z),mezcla=(a,b,k)=>a+(b-a)*k,liso=(a,b,x)=>{const k=min(1,max(0,(x-a)/(b-a)));return k*k*(3-2*k)};
 
@@ -198,7 +199,7 @@ export default kit=>{
       pon(tubo(aro(1.0,1.25,1.21,2),.026,.011,{cierra:true,n:3,rep:8}),mat(null,paint((c,S)=>{c.fillStyle='#2b6de0';c.fillRect(0,0,S,S);c.fillStyle='#ffffff';c.beginPath();c.arc(S/2,S/2,S*.17,0,7);c.fill()},64)));
       const m=(...q)=>cuelga(0,1.0,.03).multiply(T(...q));
       pon([[caja(4,12,8),m(0,-.03,0,0,0,0,[.022,.032,.017])],[aroG(.02,.008,12,6),m(0,-.066,0)]],metal('#dfe5ee'),.007);
-      const f=paint((c,S)=>{c.fillStyle='#ffffff';c.fillRect(0,0,S,S);c.fillStyle='#e5383b';c.fillRect(0,0,S,S*.3);c.fillStyle='#ffffff';c.font=`900 ${S*.2}px Arial,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText('PRENSA',S/2,S*.17,S*.84);c.fillStyle='#cfe3f7';c.fillRect(S*.1,S*.38,S*.4,S*.52);c.fillStyle='#4a5568';c.beginPath();c.arc(S*.3,S*.56,S*.1,0,7);c.fill();c.beginPath();c.ellipse(S*.3,S*.88,S*.17,S*.19,0,PI,0);c.fill();c.fillStyle='#8a94a6';for(const [y,w] of [[.42,.34],[.55,.34],[.68,.22]])c.fillRect(S*.57,S*y,S*w,S*.07)},256);
+      const f=paint((c,S)=>{c.fillStyle='#ffffff';c.fillRect(0,0,S,S);c.fillStyle='#e5383b';c.fillRect(0,0,S,S*.3);c.fillStyle='#ffffff';c.font=`900 ${S*.2}px Arial,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(tCuello('PRENSA'),S/2,S*.17,S*.84);c.fillStyle='#cfe3f7';c.fillRect(S*.1,S*.38,S*.4,S*.52);c.fillStyle='#4a5568';c.beginPath();c.arc(S*.3,S*.56,S*.1,0,7);c.fill();c.beginPath();c.ellipse(S*.3,S*.88,S*.17,S*.19,0,PI,0);c.fill();c.fillStyle='#8a94a6';for(const [y,w] of [[.42,.34],[.55,.34],[.68,.22]])c.fillRect(S*.57,S*y,S*w,S*.07)},256);
       colores([[caja(7,28,20),m(0,-.175,0,0,0,0,[.115,.1,.014]),'#ffffff']],.011);
       pon([[new THREE.PlaneGeometry(.205,.178),m(0,-.175,.0165)]],mat(null,f),0);
     }),
