@@ -24,7 +24,7 @@ const CDN='https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js',VEN
 export const FUERA=['ads.js','side-ads.js','side-ads.css','plus-page.js','plus-page.css','plus-offers.css','bets.js','bets-rules.js','bets.css','voice.js','voice.css','casino.css',
   'casino.js','casino-rules.js','casino-chat.js','casino-friends.js','casino-slots.js','casino-sound.js','casino-tables.js','casino-world.js','sw.js','legal/desistir.html','legal/desistir.js',
   'chat-dock.js','chat-dock.css', // El chat de la plaza, que ya no se carga: sin ella no tiene con quién hablar.
-  'i18n/en.js']; // La app va todavía solo en español: ni diccionario ni selector (data-solo-web).
+  'i18n/en.js']; // La app va todavía solo en español: ni diccionario, ni selector (data-solo-web), ni páginas legales en inglés (legal/en/, abajo).
 // Solo existen en la app: la web no los pide nunca y aquí tienen un sitio fijo. Los de COMPARTIDOS puede pedirlos también la web.
 export const PROPIOS=['app-ios.js','app-ios-valorar.js','app-ios-plus.js','app-ios-pantallas.js','app-ios.css','avisos.js','avisos.css'],COMPARTIDOS=['avisos.js','avisos.css'];
 // De los propios, el único que solo va si se pide.
@@ -172,7 +172,7 @@ export async function preparar({raiz,destino,three,sinRed=false,web=WEB,api=serv
   fs.rmSync(destino,{recursive:true,force:true});
   fs.cpSync(origen,destino,{recursive:true,filter:archivo=>{
     const ruta=path.relative(origen,archivo).replaceAll('\\','/');
-    return !(FUERA.includes(ruta)||!plus&&ruta===PLUS||ruta.startsWith('.well-known')||ruta.startsWith('assets/')&&!IMAGENES.test(ruta));
+    return !(FUERA.includes(ruta)||!plus&&ruta===PLUS||ruta.startsWith('.well-known')||ruta.startsWith('legal/en')||ruta.startsWith('assets/')&&!IMAGENES.test(ruta));
   }});
   const leer=nombre=>fs.readFileSync(path.join(destino,nombre),'utf8'),guardar=(nombre,texto)=>fs.writeFileSync(path.join(destino,nombre),texto);
   const nombres=carpeta=>fs.readdirSync(path.join(destino,carpeta)).map(uno=>carpeta?carpeta+'/'+uno:uno);

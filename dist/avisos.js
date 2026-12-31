@@ -4,6 +4,7 @@
 // Primero va el planificador, sin página ni teléfono (entra el estado y la hora, salen los avisos: tests/avisos.test.mjs); después, lo
 // que los programa, los de amigos, la pantalla «Avisos» del menú y la invitación al acabar el reto.
 (()=>{
+  const t=window.I18n?.de('avisos')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
   const MADRID='Europe/Madrid',H=60,MAÑANA=9*H,NOCHE=21*H,TARDE=20*H+30,SEIS=18*H,DOS_HORAS=72e5;
   // Los días sin entrar en los que se avisa. Después del 21, silencio hasta que se vuelva a abrir la app.
   const DÍAS=[0,1,2,3,4,5,6,7,10,14,21];
@@ -12,49 +13,49 @@
   // Las frases tienen que ser ciertas aunque lleguen tarde o el reto ya esté jugado en la web: ni «te falta» ni «te espera».
   const FRASES={
     reto:[
-      ['El reto del día está servido','Tres preguntas. La calculadora no ayuda, lo hemos mirado.'],
-      ['Hora de calcular a ojo','El reto del día trae tres cifras que nadie se sabe de memoria.'],
-      ['¿Cuánto te acercas?','Tres preguntas y mucha intuición. El reto del día no pide más.'],
-      ['Faraday sabía pocas matemáticas','Y mira hasta dónde llegó. El reto del día va de eso.'],
-      ['Tres cifras buscan a alguien con ojo','El reto del día se juega sin fórmulas.'],
-      ['Se admite contar con los dedos','En el reto del día lo importante es acercarse.'],
-      ['Tu instinto tiene trabajo','Tres preguntas en el reto del día. Perfeccionistas, respirad hondo.'],
-      ['¿Miles o millones?','El reto del día suele empezar por esa duda.'],
-      ['Un chispazo al día','Tres preguntas, minuto y medio como mucho para cada una.'],
-      ['Equivocarse también tiene su gracia','En el reto del día, sobre todo si es por mil.'],
-      ['Aquí nadie pide decimales','El reto del día se conforma con que andes cerca.'],
-      ['Todos conocemos a alguien que lo sabe todo','El reto del día trae tres cifras para comprobarlo.']],
+      [t('El reto del día está servido'),t('Tres preguntas. La calculadora no ayuda, lo hemos mirado.')],
+      [t('Hora de calcular a ojo'),t('El reto del día trae tres cifras que nadie se sabe de memoria.')],
+      [t('¿Cuánto te acercas?'),t('Tres preguntas y mucha intuición. El reto del día no pide más.')],
+      [t('Faraday sabía pocas matemáticas'),t('Y mira hasta dónde llegó. El reto del día va de eso.')],
+      [t('Tres cifras buscan a alguien con ojo'),t('El reto del día se juega sin fórmulas.')],
+      [t('Se admite contar con los dedos'),t('En el reto del día lo importante es acercarse.')],
+      [t('Tu instinto tiene trabajo'),t('Tres preguntas en el reto del día. Perfeccionistas, respirad hondo.')],
+      [t('¿Miles o millones?'),t('El reto del día suele empezar por esa duda.')],
+      [t('Un chispazo al día'),t('Tres preguntas, minuto y medio como mucho para cada una.')],
+      [t('Equivocarse también tiene su gracia'),t('En el reto del día, sobre todo si es por mil.')],
+      [t('Aquí nadie pide decimales'),t('El reto del día se conforma con que andes cerca.')],
+      [t('Todos conocemos a alguien que lo sabe todo'),t('El reto del día trae tres cifras para comprobarlo.')]],
     racha:[
-      ['{n} días con la luz encendida','El reto del día mantiene la corriente.'],
-      ['Dejaste la racha en {n} días','Tres cifras y sigue dando chispas.'],
-      ['{n} días seguidos: corriente continua','El reto del día es el siguiente tramo de cable.'],
-      ['Tu contador marcó {n} días','Con el reto del día se suma otro.'],
-      ['{n} días sin apagones','El reto del día se hace en lo que tarda un café.'],
-      ['Una racha de {n} días no se improvisa','Las respuestas del reto del día, en cambio, sí.'],
-      ['{n} días: Faraday tomaría apuntes','El reto del día trae tres cifras más para la libreta.'],
-      ['Batería de la racha: {n} días','Se recarga con el reto del día.'],
-      ['{n} días afinando el ojo','El reto del día es buen sitio para seguir.']],
+      [t('{n} días con la luz encendida'),t('El reto del día mantiene la corriente.')],
+      [t('Dejaste la racha en {n} días'),t('Tres cifras y sigue dando chispas.')],
+      [t('{n} días seguidos: corriente continua'),t('El reto del día es el siguiente tramo de cable.')],
+      [t('Tu contador marcó {n} días'),t('Con el reto del día se suma otro.')],
+      [t('{n} días sin apagones'),t('El reto del día se hace en lo que tarda un café.')],
+      [t('Una racha de {n} días no se improvisa'),t('Las respuestas del reto del día, en cambio, sí.')],
+      [t('{n} días: Faraday tomaría apuntes'),t('El reto del día trae tres cifras más para la libreta.')],
+      [t('Batería de la racha: {n} días'),t('Se recarga con el reto del día.')],
+      [t('{n} días afinando el ojo'),t('El reto del día es buen sitio para seguir.')]],
     liga:[
-      ['Tu liga echa el cierre','La clasificación se apaga {cierre}. El reto del día cuenta.'],
-      ['Final de semana en la liga','Gana la media más baja, y se decide {cierre}.'],
-      ['Jornada de liga','Sin césped ni árbitro, solo el reto del día. Cierra {cierre}.'],
-      ['Recuento en tu liga','Se cierra {cierre} y la semana siguiente empieza de cero.'],
-      ['La liga baja la persiana','Será {cierre}. El último reto de la semana también puntúa.'],
-      ['Último cable de la semana','La liga cierra {cierre}. Las remontadas no necesitan enchufe.']],
+      [t('Tu liga echa el cierre'),t('La clasificación se apaga {cierre}. El reto del día cuenta.')],
+      [t('Final de semana en la liga'),t('Gana la media más baja, y se decide {cierre}.')],
+      [t('Jornada de liga'),t('Sin césped ni árbitro, solo el reto del día. Cierra {cierre}.')],
+      [t('Recuento en tu liga'),t('Se cierra {cierre} y la semana siguiente empieza de cero.')],
+      [t('La liga baja la persiana'),t('Será {cierre}. El último reto de la semana también puntúa.')],
+      [t('Último cable de la semana'),t('La liga cierra {cierre}. Las remontadas no necesitan enchufe.')]],
     premio:[
-      ['¿Queda algún cofre cerrado?','En tu perfil se ve. Ellos solos no se abren.'],
-      ['Los cofres no caducan','Pero dentro está muy oscuro. Mira si te queda alguno.'],
-      ['Un cofre cerrado es un misterio','Por si te queda alguno, están en tu perfil.'],
-      ['Schrödinger tenía un gato. Tú, cofres','Hasta que no se abren, no se sabe qué hay.'],
-      ['Se oyen ruiditos en tu perfil','Puede ser un cofre sin abrir. O el avatar bailando.'],
-      ['Revisión de cofres','Pasa por tu perfil, por si quedó alguno cerrado.']],
+      [t('¿Queda algún cofre cerrado?'),t('En tu perfil se ve. Ellos solos no se abren.')],
+      [t('Los cofres no caducan'),t('Pero dentro está muy oscuro. Mira si te queda alguno.')],
+      [t('Un cofre cerrado es un misterio'),t('Por si te queda alguno, están en tu perfil.')],
+      [t('Schrödinger tenía un gato. Tú, cofres'),t('Hasta que no se abren, no se sabe qué hay.')],
+      [t('Se oyen ruiditos en tu perfil'),t('Puede ser un cofre sin abrir. O el avatar bailando.')],
+      [t('Revisión de cofres'),t('Pasa por tu perfil, por si quedó alguno cerrado.')]],
     ascension:[
-      ['Hay Ascensión del día','El vértigo va incluido.'],
-      ['Hoy también se puede subir','La Ascensión del día está abierta. No hace falta casco.'],
-      ['Ascensión nueva cada día','La de hoy ya tiene las escaleras puestas.'],
-      ['Las alturas han cambiado de preguntas','Hay Ascensión del día. Las respuestas obvias suben poco.'],
-      ['Se busca respuesta que no se le ocurra a nadie','En la Ascensión del día, eso es lo que más sube.'],
-      ['Ascensor averiado. Ascensión, no','La del día está lista para quien quiera subir.']],
+      [t('Hay Ascensión del día'),t('El vértigo va incluido.')],
+      [t('Hoy también se puede subir'),t('La Ascensión del día está abierta. No hace falta casco.')],
+      [t('Ascensión nueva cada día'),t('La de hoy ya tiene las escaleras puestas.')],
+      [t('Las alturas han cambiado de preguntas'),t('Hay Ascensión del día. Las respuestas obvias suben poco.')],
+      [t('Se busca respuesta que no se le ocurra a nadie'),t('En la Ascensión del día, eso es lo que más sube.')],
+      [t('Ascensor averiado. Ascensión, no'),t('La del día está lista para quien quiera subir.')]],
   };
 
   // ---------- Fechas ----------
@@ -75,7 +76,10 @@
     for(const ms of [antes,después])if(ms+desfase(ms)===quiero)return ms;
     return Math.max(antes,después);
   }
-  const reloj=min=>`${Math.floor(min/H)}:${String(min%H).padStart(2,'0')}`,aLas=min=>(Math.floor(min/H)===1?'a la ':'a las ')+reloj(min);
+  const reloj=min=>`${Math.floor(min/H)}:${String(min%H).padStart(2,'0')}`,aLas=min=>{
+    const hora=window.I18n?.idioma==='en'?new Intl.DateTimeFormat(window.I18n.locale,{hour:'numeric',minute:'2-digit',timeZone:'UTC'}).format(min*6e4):reloj(min);
+    return Math.floor(min/H)===1?t`a la ${hora}`:t`a las ${hora}`;
+  };
   // Una hora que nadie ha elegido a mano no suena de noche. Quien juega de madrugada es de los tardíos, no de los madrugadores.
   const deDía=min=>min<4*H||min>TARDE?TARDE:Math.max(MAÑANA,min);
   // La hora a la que suele jugar: la mediana, en cuartos. El día se corta a las 4:00 para que las 23:50 y las 0:10 vayan juntas.
@@ -128,9 +132,10 @@
         const suyo=tipos[tipo]?TOCA[tipo](dia):null;if(suyo===null)continue;
         const cuando=instante(dia,suyo,zona);if(cuando<=ahora||jugados.includes(partes(cuando,MADRID).dia))continue;
         const cuál=frase(tipo,dia);if(cuál<0)continue;
-        const fin=tipo==='liga'?partes(cierreLiga(dia),zona):null,día=uno=>['domingo','lunes','martes','miércoles','jueves','viernes','sábado'][semana(uno)];
-        const cierre=fin&&(fin.min?`el ${día(fin.dia)} ${aLas(fin.min)}`:`el ${día(sumar(fin.dia,-1))} a medianoche`);
-        const [titulo,texto]=FRASES[tipo][cuál].map(una=>una.replace('{n}',racha?.count).replace('{cierre}',cierre));
+        const fin=tipo==='liga'?partes(cierreLiga(dia),zona):null,día=uno=>new Intl.DateTimeFormat(window.I18n?.locale||'es-ES',{weekday:'long',timeZone:'UTC'}).format(utc(uno));
+        const cierre=fin&&(fin.min?t`el ${día(fin.dia)} ${aLas(fin.min)}`:t`el ${día(sumar(fin.dia,-1))} a medianoche`);
+        const días=window.I18n?.idioma==='en'?racha?.count?.toLocaleString(window.I18n.locale):racha?.count;
+        const [titulo,texto]=FRASES[tipo][cuál].map(una=>una.replace('{n}',días).replace('{cierre}',cierre));
         const real=partes(cuando,zona);if(real.dia!==dia)continue;
         plan.push({id:100+i,tipo,dia,min:real.min,cuando,frase:cuál,titulo,texto});break;
       }
@@ -239,11 +244,11 @@
         clearTimeout(espera);
         await enOrden(async()=>{await quitar((await puestos()).map(({id})=>id));tirar(TELÉFONO);guardar(TELÉFONO,{...nuevo,plan:[]})});
       }
-      throw Error('No se ha podido guardar el cambio. Libera espacio y vuelve a intentarlo.');
+      throw Error(t('No se ha podido guardar el cambio. Libera espacio y vuelve a intentarlo.'));
     }
     if(await repasar())return true;
     cambiar(suyo=>{for(const uno of tipos)if(previos[uno])suyo.tipos[uno]=true});
-    throw Error('El iPhone no ha confirmado el cambio. Inténtalo de nuevo.');
+    throw Error(t('El iPhone no ha confirmado el cambio. Inténtalo de nuevo.'));
   }
   const ponerHora=min=>{cambiar(suyo=>{suyo.min=min;suyo.manual=true});return repasar()};
   // Al borrar la cuenta (auth.js, por FaradayApp.recordatorio): ni un aviso ni un dato.
@@ -258,11 +263,11 @@
   const quién=()=>{try{return localStorage.getItem('casi-casi:anonymous-player')}catch{return null}};
   async function pedir(action,resto={}){
     const player=cuentaActiva;
-    if(!player||player!==quién())throw Error('La cuenta ha cambiado. Vuelve a abrir el juego.');
+    if(!player||player!==quién())throw Error(t('La cuenta ha cambiado. Vuelve a abrir el juego.'));
     const r=await fetch('/api/avisos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,player,...resto}),signal:AbortSignal.timeout(8000)}),dicho=await r.json().catch(()=>({}));
-    if(player!==cuentaActiva||player!==quién())throw Error('La cuenta ha cambiado. Vuelve a abrir el juego.');
+    if(player!==cuentaActiva||player!==quién())throw Error(t('La cuenta ha cambiado. Vuelve a abrir el juego.'));
     if(r.status===401){await mirar(false);if(Web)pantalla?.close()}
-    if(!r.ok)throw Error(dicho.error||'No se ha podido guardar. Inténtalo de nuevo.');return dicho;
+    if(!r.ok)throw Error(dicho.error||t('No se ha podido guardar. Inténtalo de nuevo.'));return dicho;
   }
   const suscripción=async()=>(await navigator.serviceWorker.getRegistration('/'))?.pushManager.getSubscription();
   const enBytes=texto=>Uint8Array.from(atob(texto.replaceAll('-','+').replaceAll('_','/')),uno=>uno.charCodeAt(0));
@@ -278,8 +283,8 @@
     }
     return await new Promise((bien,mal)=>{
       const oídos=[],fin=(hacer,dato)=>{clearTimeout(plazo);for(const uno of oídos)Promise.resolve(uno).then(oído=>oído?.remove?.()).catch(()=>{});hacer(dato)};
-      const plazo=setTimeout(()=>fin(mal,Error('El iPhone no contesta. Inténtalo de nuevo.')),10000);
-      oídos.push(Remoto.addListener('registration',({value})=>fin(bien,{tipo:'ios',destino:value})),Remoto.addListener('registrationError',()=>fin(mal,Error('El iPhone no ha podido activar los avisos.'))));
+      const plazo=setTimeout(()=>fin(mal,Error(t('El iPhone no contesta. Inténtalo de nuevo.'))),10000);
+      oídos.push(Remoto.addListener('registration',({value})=>fin(bien,{tipo:'ios',destino:value})),Remoto.addListener('registrationError',()=>fin(mal,Error(t('El iPhone no ha podido activar los avisos.')))));
       Promise.resolve(Remoto.register()).catch(error=>fin(mal,error));
     });
   }
@@ -359,24 +364,24 @@
   // ---------- La pantalla «Avisos» ----------
   const RAYO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 2 4.8 13.4h5.9L9.4 22l9.2-12h-6.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
   const CAMPANA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V10.5a6 6 0 0 1 12 0V16l1.6 2H4.4z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg>';
-  const MÍOS=[['reto','Reto del día','A tu hora, si aún no has jugado'],['racha','Racha en peligro','Desde 3 días seguidos'],['liga','Tu liga cierra','El domingo por la tarde'],['premio','Cofres sin abrir','Una vez por premio, al día siguiente'],['ascension','Ascensión nueva','Dos por semana, si sueles jugarla']];
-  const AMIGOS=[['duelo','Te retan a un duelo','Solo tus amigos'],['amistad','Solicitudes de amistad','Todas juntas en un aviso'],['superado','Te han superado','Un resumen, si ya has jugado']];
+  const MÍOS=[['reto',t('Reto del día'),t('A tu hora, si aún no has jugado')],['racha',t('Racha en peligro'),t('Desde 3 días seguidos')],['liga',t('Tu liga cierra'),t('El domingo por la tarde')],['premio',t('Cofres sin abrir'),t('Una vez por premio, al día siguiente')],['ascension',t('Ascensión nueva'),t('Dos por semana, si sueles jugarla')]];
+  const AMIGOS=[['duelo',t('Te retan a un duelo'),t('Solo tus amigos')],['amistad',t('Solicitudes de amistad'),t('Todas juntas en un aviso')],['superado',t('Te han superado'),t('Un resumen, si ya has jugado')]];
   const caja=(etiqueta,clase,html)=>{const uno=document.createElement(etiqueta);uno.className=clase;uno.innerHTML=html;return uno};
   const fila=([tipo,nombre,nota])=>`<button type="button" class="avisos-fila" role="switch" aria-checked="false" data-tipo="${tipo}"><span><b>${nombre}</b><small>${nota}</small></span><span class="app-interruptor" aria-hidden="true"><i>${RAYO}</i></span></button>`;
-  const NEGADO=(Web?'Este navegador':'El iPhone')+' tiene apagados los avisos de Faraday.';
+  const NEGADO=Web?t('Este navegador tiene apagados los avisos de Faraday.'):t('El iPhone tiene apagados los avisos de Faraday.');
   let pantalla=null,calma=0;
   function montar(){
     if(pantalla)return pantalla;
-    const míos=`<h3>Mi juego</h3><div class="avisos-grupo">${MÍOS.slice(0,2).map(fila).join('')}<label class="avisos-hora" hidden><span><b>A qué hora</b><small></small></span><input type="time" required></label>${MÍOS.slice(2).map(fila).join('')}</div>`;
-    pantalla=caja('dialog','avisos',`<button type="button" class="avisos-cerrar" data-cerrar aria-label="Cerrar"><i class="icon-x" aria-hidden="true"></i></button>
-<header><span class="app-aviso-icono">${CAMPANA}</span><div><h2 id="avisos-titulo" tabindex="-1" autofocus>Avisos</h2><p class="avisos-proximo"></p></div></header>
-<section class="avisos-negado" tabindex="-1" hidden><p><b>${NEGADO}</b> ${Web?'Ábrelos en los permisos de esta página, junto a la dirección, y vuelve a intentarlo.</p>':'Toca «Abrir Ajustes», entra en Notificaciones y activa «Permitir notificaciones».</p><button type="button" data-ajustes>Abrir Ajustes</button>'}</section>
-${Web?'':míos}<div class="avisos-amigos" hidden><h3>Amigos y duelos</h3><div class="avisos-grupo">${AMIGOS.map(fila).join('')}</div><p class="avisos-nota">Dos de amigos al día, como mucho, en todos los aparatos donde los enciendas. Verás el nombre de tu amigo, nunca sus mensajes. Para mandarlos guardamos la dirección de avisos de este aparato y su zona horaria.</p></div>
-<p class="avisos-nota">${Web?'De 21:00 a 9:00, silencio.':'Uno de tu juego al día, como mucho. De 21:00 a 9:00, silencio, salvo que elijas tú esa hora.'}</p>
-<button type="button" class="avisos-todos" data-todos>Apagar todos</button><p class="sr-only" role="status"></p>`);
+    const míos=`<h3>${t('Mi juego')}</h3><div class="avisos-grupo">${MÍOS.slice(0,2).map(fila).join('')}<label class="avisos-hora" hidden><span><b>${t('A qué hora')}</b><small></small></span><input type="time" required></label>${MÍOS.slice(2).map(fila).join('')}</div>`;
+    pantalla=caja('dialog','avisos',`<button type="button" class="avisos-cerrar" data-cerrar aria-label="${t('Cerrar')}"><i class="icon-x" aria-hidden="true"></i></button>
+<header><span class="app-aviso-icono">${CAMPANA}</span><div><h2 id="avisos-titulo" tabindex="-1" autofocus>${t('Avisos')}</h2><p class="avisos-proximo"></p></div></header>
+<section class="avisos-negado" tabindex="-1" hidden><p><b>${NEGADO}</b> ${Web?t('Ábrelos en los permisos de esta página, junto a la dirección, y vuelve a intentarlo.</p>'):t('Toca «Abrir Ajustes», entra en Notificaciones y activa «Permitir notificaciones».</p><button type="button" data-ajustes>Abrir Ajustes</button>')}</section>
+${Web?'':míos}<div class="avisos-amigos" hidden><h3>${t('Amigos y duelos')}</h3><div class="avisos-grupo">${AMIGOS.map(fila).join('')}</div><p class="avisos-nota">${t('Dos de amigos al día, como mucho, en todos los aparatos donde los enciendas. Verás el nombre de tu amigo, nunca sus mensajes. Para mandarlos guardamos la dirección de avisos de este aparato y su zona horaria.')}</p></div>
+<p class="avisos-nota">${Web?t('De 21:00 a 9:00, silencio.'):t('Uno de tu juego al día, como mucho. De 21:00 a 9:00, silencio, salvo que elijas tú esa hora.')}</p>
+<button type="button" class="avisos-todos" data-todos>${t('Apagar todos')}</button><p class="sr-only" role="status"></p>`);
     pantalla.setAttribute('aria-labelledby','avisos-titulo');document.body.append(pantalla);
     const hora=pantalla.querySelector('input'),decir=texto=>{pantalla.querySelector('[role=status]').textContent=texto};
-    const avisar=error=>{const nota=pantalla.querySelector('.avisos-proximo');nota.textContent=error?.name==='Error'&&error.message||'No se ha podido guardar. Inténtalo de nuevo.';decir(nota.textContent)};
+    const avisar=error=>{const nota=pantalla.querySelector('.avisos-proximo');nota.textContent=error?.name==='Error'&&error.message||t('No se ha podido guardar. Inténtalo de nuevo.');decir(nota.textContent)};
     pantalla.addEventListener('click',async({target})=>{
       if(target===pantalla||target.closest('[data-cerrar]'))return pantalla.close();
       if(target.closest('[data-ajustes]'))return App.abrirWeb('app-settings:');
@@ -387,7 +392,7 @@ ${Web?'':míos}<div class="avisos-amigos" hidden><h3>Amigos y duelos</h3><div cl
         pantalla.inert=false;
         const fallo=resultados.find(uno=>uno.status==='rejected');
         if(fallo){await pintar();avisar(fallo.reason);return}
-        await pintar();decir('Todos los avisos están apagados.');pantalla.querySelector('h2').focus({preventScroll:true});return;
+        await pintar();decir(t('Todos los avisos están apagados.'));pantalla.querySelector('h2').focus({preventScroll:true});return;
       }
       const tipo=target.closest('[data-tipo]')?.dataset.tipo;if(!tipo||pantalla.inert)return;
       pantalla.inert=true;let puede=true,fallo=null;const deAmigos=AMIGAS.includes(tipo);
@@ -410,18 +415,18 @@ ${Web?'':míos}<div class="avisos-amigos" hidden><h3>Amigos y duelos</h3><div cl
     return pantalla;
   }
   function cuándo(uno){
-    const falta=entre(partes(Date.now(),zona()).dia,uno.dia),día=falta===0?'hoy':falta===1?'mañana':new Intl.DateTimeFormat('es-ES',{weekday:'long',...(falta>6&&{day:'numeric',month:'long'}),timeZone:'UTC'}).format(utc(uno.dia));
-    return `${falta>1?'el ':''}${día} ${aLas(uno.min)}`;
+    const falta=entre(partes(Date.now(),zona()).dia,uno.dia),día=falta===0?t('hoy'):falta===1?t('mañana'):new Intl.DateTimeFormat(window.I18n?.locale||'es-ES',{weekday:'long',...(falta>6&&{day:'numeric',month:'long'}),timeZone:'UTC'}).format(utc(uno.dia));
+    return falta>1?t`el ${día} ${aLas(uno.min)}`:t`${día} ${aLas(uno.min)}`;
   }
   async function pintar(){
     const puede=await permiso(),suyo=prefs(),ver=busca=>pantalla.querySelector(busca),mío=encendidos(suyo),alguna=puede==='granted'&&AMIGAS.some(tipo=>amigas[tipo]),alguno=mío||alguna;
     ver('.avisos-negado').hidden=puede!=='denied';ver('.avisos-amigos').hidden=Avisos.push===false;ver('.avisos-todos').hidden=!alguno&&!otros;
     for(const uno of pantalla.querySelectorAll('[data-tipo]'))uno.setAttribute('aria-checked',AMIGAS.includes(uno.dataset.tipo)?alguna&&!!amigas[uno.dataset.tipo]:!!suyo.tipos[uno.dataset.tipo]);
-    ver('.avisos-proximo').textContent=puede==='denied'?'Ahora no puede sonar ninguno.':!alguno?'Todos apagados. Enciende solo los que quieras.':!mío?'Encendidos. Suenan cuando pasa algo.':suyo.plan.length?`El próximo, ${cuándo(suyo.plan[0])}, si no has jugado.`:'Encendidos. Ahora no hay ninguno pendiente.';
-    if(otros)ver('.avisos-proximo').textContent=(mío?ver('.avisos-proximo').textContent+' ':'')+'Hay avisos de amigos activos en tu cuenta. «Apagar todos» los quita en todos los aparatos.';
+    ver('.avisos-proximo').textContent=puede==='denied'?t('Ahora no puede sonar ninguno.'):!alguno?t('Todos apagados. Enciende solo los que quieras.'):!mío?t('Encendidos. Suenan cuando pasa algo.'):suyo.plan.length?t`El próximo, ${cuándo(suyo.plan[0])}, si no has jugado.`:t('Encendidos. Ahora no hay ninguno pendiente.');
+    if(otros)ver('.avisos-proximo').textContent=(mío?ver('.avisos-proximo').textContent+' ':'')+t('Hay avisos de amigos activos en tu cuenta. «Apagar todos» los quita en todos los aparatos.');
     if(Web)return;
     const min=horaDe(suyo),hora=ver('input'),conHora=suyo.tipos.reto||suyo.tipos.racha;
-    ver('.avisos-hora').hidden=!conHora;ver('.avisos-hora small').textContent=suyo.manual?'La has elegido tú':cuenta().horas.length>2?'Cuando sueles jugar':'Cámbiala cuando quieras';
+    ver('.avisos-hora').hidden=!conHora;ver('.avisos-hora small').textContent=suyo.manual?t('La has elegido tú'):cuenta().horas.length>2?t('Cuando sueles jugar'):t('Cámbiala cuando quieras');
     if(document.activeElement!==hora)hora.value=reloj(min).padStart(5,'0');
   }
   async function abrir(){
@@ -433,7 +438,7 @@ ${Web?'':míos}<div class="avisos-amigos" hidden><h3>Amigos y duelos</h3><div cl
   function enMenú(){
     const listaTú=[...document.querySelectorAll('#menu-drawer .menu-list')].at(-1);if(Web&&!Avisos.push){puerta?.remove();puerta=null;return}
     if(!listaTú||puerta)return;
-    const suya=puerta=caja('li','app-avisos',`<button type="button" class="menu-link" data-tone="coral" data-open-avisos aria-haspopup="dialog"><span class="menu-ico" aria-hidden="true">${CAMPANA}</span><span class="menu-text"><b>Avisos</b><small>${Web?'Retos y solicitudes de amigos':'Elige cuáles y a qué hora'}</small></span><svg class="menu-chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>`);
+    const suya=puerta=caja('li','app-avisos',`<button type="button" class="menu-link" data-tone="coral" data-open-avisos aria-haspopup="dialog"><span class="menu-ico" aria-hidden="true">${CAMPANA}</span><span class="menu-text"><b>${t('Avisos')}</b><small>${Web?t('Retos y solicitudes de amigos'):t('Elige cuáles y a qué hora')}</small></span><svg class="menu-chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>`);
     suya.addEventListener('click',abrir);listaTú.append(suya);
   }
   enMenú();
@@ -450,8 +455,8 @@ ${Web?'':míos}<div class="avisos-amigos" hidden><h3>Amigos y duelos</h3><div cl
     await cola;const extra=document.getElementById('summary-extra');
     if(!extra||extra.querySelector('.app-aviso')||!enResumen()||await permiso()==='denied')return 'nada';
     const min=horaDe(prefs()),conoce=cuenta().horas.length>2;
-    const tarjeta=caja('section','sum-card app-aviso',`<span class="app-aviso-icono">${CAMPANA}</span><div class="app-aviso-texto"><h3>¿Te aviso cuando haya reto nuevo?</h3><p role="status">Uno al día como mucho, ${aLas(min)}${conoce?', que es cuando sueles jugar':''}, y ninguno si ya has jugado. La hora se cambia cuando quieras.</p></div>
-<div class="app-aviso-botones"><button type="button" class="sum-dark" data-aviso="si">Avísame</button><button type="button" class="sum-link" data-aviso="no">Ahora no</button></div>`);
+    const tarjeta=caja('section','sum-card app-aviso',`<span class="app-aviso-icono">${CAMPANA}</span><div class="app-aviso-texto"><h3>${t('¿Te aviso cuando haya reto nuevo?')}</h3><p role="status">${conoce?t`Uno al día como mucho, ${aLas(min)}, que es cuando sueles jugar, y ninguno si ya has jugado. La hora se cambia cuando quieras.`:t`Uno al día como mucho, ${aLas(min)}, y ninguno si ya has jugado. La hora se cambia cuando quieras.`}</p></div>
+<div class="app-aviso-botones"><button type="button" class="sum-dark" data-aviso="si">${t('Avísame')}</button><button type="button" class="sum-link" data-aviso="no">${t('Ahora no')}</button></div>`);
     return new Promise(resolver=>{
       let plazo=0,mira=null;
       const fin=qué=>{clearTimeout(plazo);mira?.disconnect();document.removeEventListener('faraday:view',seVa);resolver(qué)},seVa=()=>fin('nada');
@@ -461,8 +466,8 @@ ${Web?'':míos}<div class="avisos-amigos" hidden><h3>Amigos y duelos</h3><div cl
         vista();sinContestar=false;fin(elige);if(elige==='no'){tarjeta.remove();return}
         const botones=tarjeta.querySelector('.app-aviso-botones');botones.inert=true;
         const puesto=await encender(['reto','racha'],min);botones.remove();
-        tarjeta.querySelector('h3').textContent=puesto?'Hecho':NEGADO;
-        tarjeta.querySelector('p').textContent=puesto?`Te avisaré ${aLas(min)} si aún no has jugado, también cuando tu racha esté en juego. Lo cambias en Menú › Avisos.`:'Para activarlos, entra en Menú › Avisos.';
+        tarjeta.querySelector('h3').textContent=puesto?t('Hecho'):NEGADO;
+        tarjeta.querySelector('p').textContent=puesto?t`Te avisaré ${aLas(min)} si aún no has jugado, también cuando tu racha esté en juego. Lo cambias en Menú › Avisos.`:t('Para activarlos, entra en Menú › Avisos.');
         if(puesto)App.vibrar?.('suave');
       });
       extra.prepend(tarjeta);document.addEventListener('faraday:view',seVa);

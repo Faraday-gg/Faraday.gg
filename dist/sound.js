@@ -1,6 +1,7 @@
 // Sonido compartido: tonos y ruido generados en el navegador con Web Audio (sin archivos). Lo usan los duelos (duel.js),
 // la apertura de cofres (chest-open.js, que añade campanillas con reverberación y una cama de fondo, decisión 0037) y el momento «¡Casi casi!» (casi.js). El silencio y el volumen son los mismos para todo el juego y se guardan en este navegador.
 (()=>{
+  const tSonido=window.I18n?.de('sound')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
   const KEY='casi-casi:duelo:sonido',VOLUME_KEY='casi-casi:sonido:volumen';
   let audio=null,master=null,on=true,volume=1,hiss=null,hall=null;
   try{on=JSON.parse(localStorage.getItem(KEY))??true}catch{}
@@ -284,7 +285,7 @@
     const wrap=document.createElement('span'),pop=document.createElement('div'),id='sound-pop-'+Math.random().toString(36).slice(2,8);
     wrap.className='sound-control';button.replaceWith(wrap);wrap.append(button,pop);
     pop.className='sound-pop';pop.id=id;pop.hidden=true;
-    pop.innerHTML=`<output class="sound-value" aria-hidden="true"></output><div class="sound-slider" role="slider" tabindex="0" aria-label="Volumen" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100"><span class="sound-track"><span class="sound-fill"></span></span><span class="sound-thumb"></span></div><button type="button" class="sound-mute">${ICON}</button>`;
+    pop.innerHTML=`<output class="sound-value" aria-hidden="true"></output><div class="sound-slider" role="slider" tabindex="0" aria-label="${tSonido('Volumen')}" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100"><span class="sound-track"><span class="sound-fill"></span></span><span class="sound-thumb"></span></div><button type="button" class="sound-mute">${ICON}</button>`;
     button.setAttribute('aria-controls',id);button.setAttribute('aria-expanded','false');
     const slider=pop.querySelector('.sound-slider'),track=pop.querySelector('.sound-track'),value=pop.querySelector('.sound-value'),mute=pop.querySelector('.sound-mute');
     let pointer='mouse',timer=0,dragging=false,returning=false;
@@ -294,8 +295,8 @@
     const later=()=>{clearTimeout(timer);timer=setTimeout(hide,350)};
     function paint(){
       const percent=on?Math.round(volume*100):0;
-      button.setAttribute('aria-pressed',String(on));mute.setAttribute('aria-pressed',String(on));mute.setAttribute('aria-label',on?'Silenciar':'Activar sonido');
-      slider.setAttribute('aria-valuenow',String(percent));slider.setAttribute('aria-valuetext',on?percent+' %':'Silenciado');
+      button.setAttribute('aria-pressed',String(on));mute.setAttribute('aria-pressed',String(on));mute.setAttribute('aria-label',on?tSonido('Silenciar'):tSonido('Activar sonido'));
+      slider.setAttribute('aria-valuenow',String(percent));slider.setAttribute('aria-valuetext',on?tSonido`${percent} %`:tSonido('Silenciado'));
       slider.style.setProperty('--level',String(percent/100));value.textContent=String(percent);
     }
     // Llevar la barra a cero silencia; subirla desde el silencio vuelve a activar el sonido.
