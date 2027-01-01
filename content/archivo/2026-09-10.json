@@ -5,7 +5,7 @@
   "questions": [
     {
       "id": "archivo-2026-09-10-1",
-      "revision": 1,
+      "revision": 2,
       "verifiedAt": "2026-11-17",
       "category": "deportes",
       "tag": "Carrusel de lujo",
@@ -27,7 +27,7 @@
       "reasoning": {
         "heading": "Cómo estimarlo",
         "steps": [
-          "La Fórmula 1 mide 3,337 km para una vuelta al trazado de Mónaco. El juego da una velocidad media ficticia de 200 km/h.",
+          "Según la Fórmula 1, una vuelta al trazado de Mónaco mide 3,337 km. El juego da una velocidad media ficticia de 200 km/h.",
           "En una hora recorres 200 km. Tres vueltas ocuparían algo más de 10 km, así que para 200 km esperas unas sesenta.",
           "Sesenta vueltas son 200,22 km. A 200 km exactos habrías cerrado 59 vueltas y estarías a 220 m de acabar la siguiente."
         ]

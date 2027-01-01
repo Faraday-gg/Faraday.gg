@@ -374,7 +374,7 @@
     }
   },
   "historia-mundial-ventaja": {
-    "es": "¿Cuántos goles hubo en la mayor goleada de cada Mundial?",
+    "es": "¿De cuántos goles de diferencia fue la mayor goleada de cada Mundial?",
     "title": "How many goals separated the teams in the biggest blowout of each World Cup?",
     "detail": "Largest goal difference between winner and loser.",
     "unit": "goal margin",
@@ -622,8 +622,8 @@
     }
   },
   "historia-huracan-tropicos": {
-    "es": "¿Cuántos huracanes llegaron a fuerza de huracán al sur de los 20° N?",
-    "title": "How many hurricanes reached hurricane strength south of 20° N?",
+    "es": "¿Cuántos ciclones llegaron a fuerza de huracán al sur de los 20° N?",
+    "title": "How many storms reached hurricane strength south of 20° N?",
     "detail": "At least one observation at hurricane strength south of that latitude.",
     "unit": "hurricanes per season",
     "source": {
@@ -1508,7 +1508,7 @@
       "license": "CC BY 4.0"
     },
     "context": {
-      "story": "Podiums are counted by car number and driver in Grands Prix, including when Vettel changed teams."
+      "story": "Every Grand Prix podium Vettel reached counts, whichever team he was driving for."
     }
   },
   "historia-nombres-leonardo": {
