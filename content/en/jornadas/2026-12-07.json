@@ -1,0 +1,144 @@
+{
+  "id": "2026-12-07",
+  "theme": "Asteroid, agave and La Bombonera",
+  "questions": {
+    "jornada-2026-12-07-1": {
+      "revision": 1,
+      "tag": "Dinosaur rock",
+      "title": "How many stacked Eiffel Towers would it take to match the width of the asteroid that wiped out the dinosaurs?",
+      "detail": "66 million years ago, a space rock hit what is now the Yucatán Peninsula. Stack 330 m Eiffel Towers one on top of another until you match its diameter. The dinosaurs didn't have time to do the math.",
+      "unit": "Eiffel Towers",
+      "math": "The asteroid was almost 10 km across: 10,000 m. The Eiffel Tower is 330 m tall with its antennas. 10,000 ÷ 330 ≈ 30.3 towers.",
+      "assumptions": "We take 10 km across, the round figure given by the NSF; other estimates range from 10 to 15 km. Eiffel Tower of 330 m, antennas included.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "NSF · A moment that changed Earth",
+          "fact": "An asteroid almost 10 km wide hit the Earth about 66 million years ago and opened a cavity 100 km wide."
+        },
+        {
+          "title": "Wikipedia · Eiffel Tower",
+          "fact": "The Eiffel Tower is 330 m tall with its antennas (300 m without them)."
+        }
+      ],
+      "reasoning": {
+        "heading": "A flying city",
+        "steps": [
+          "The asteroid was the size of a small city: taller than Everest if you set it on the ground. The Eiffel Tower, on the other hand, you can climb on foot in no time.",
+          "Ten kilometers is 10,000 m; divided by about 300 m per tower, that's around 30.",
+          "With 10,000 m and 330 m per tower: 30.3 stacked Eiffel Towers. And the cavity it opened was 100 km wide, ten times more."
+        ]
+      },
+      "calc": {
+        "intro": "The asteroid's diameter, in Eiffel Tower heights.",
+        "rows": [
+          {
+            "label": "Asteroid's diameter",
+            "value": "10,000 m"
+          },
+          {
+            "label": "One Eiffel Tower",
+            "value": "÷ 330 m"
+          }
+        ],
+        "result": "Eiffel Towers"
+      }
+    },
+    "jornada-2026-12-07-2": {
+      "revision": 1,
+      "tag": "Tequila piña",
+      "title": "How many 750 ml bottles of tequila do you get from a single blue agave heart?",
+      "detail": "The heart of the agave, called the piña, is cooked, crushed, fermented and distilled. Take a medium-sized one and fill 750 ml bottles. The hangover isn't part of the math.",
+      "unit": "bottles",
+      "math": "A ripe piña weighs about 32 kg on average, about 70 pounds: 70 × 0.4536 = 31.75 kg. A liter of tequila takes between 6.5 and 7 kg of agave; we use 6.75 kg. A 0.75 L bottle needs 6.75 × 0.75 = 5.06 kg. 31.75 ÷ 5.06 ≈ 6.3 bottles.",
+      "assumptions": "There's no official average weight, and piñas vary a lot, from 10 to 100 kg. We use an average of about 70 pounds (32 kg); in a Mexican study of nine plants the average was 50 kg, which would give almost 10 bottles. Yield of 6.75 kg of agave per liter, the midpoint of 6.5 to 7 kg. We don't adjust for the strength of the bottled tequila.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Vinmonopolet · How tequila and mezcal are made",
+          "fact": "A ripe piña weighs 32 kilos on average, though it can range from 10 to 100. It takes about 7 kilos per liter of 100% agave tequila."
+        },
+        {
+          "title": "Selecciones · The tequila of my homeland",
+          "fact": "Making a liter of tequila takes between 6.5 and 7 kilos of blue agave, on average."
+        },
+        {
+          "title": "Revista Mexicana de Ciencias Agrícolas · Some physical properties of Agave tequilana Weber",
+          "fact": "The average weight of the piñas measured was 50 kg, with a minimum of 41 kg and a maximum of 60 kg."
+        }
+      ],
+      "reasoning": {
+        "heading": "From the fields of Jalisco to the bottle",
+        "steps": [
+          "An agave heart looks like a giant pineapple and weighs as much as a ten-year-old. But much of it is fiber and water: the tequila comes only from its sugars.",
+          "If a piña weighs about 30 kg and it takes about 7 kg per liter, you get about 4 liters: a little over 5 bottles.",
+          "With a 31.75 kg piña and 6.75 kg per liter you get 4.7 liters, enough to fill 6.3 bottles of 750 ml."
+        ]
+      },
+      "calc": {
+        "intro": "The kilos in the piña divided by the kilos each bottle needs.",
+        "rows": [
+          {
+            "label": "Average piña",
+            "value": "70 lb"
+          },
+          {
+            "label": "Kilos per pound",
+            "value": "× 0.4536"
+          },
+          {
+            "label": "Agave per liter",
+            "value": "÷ 6.75 kg"
+          },
+          {
+            "label": "Liters per bottle",
+            "value": "÷ 0.75"
+          }
+        ],
+        "result": "Bottles"
+      }
+    },
+    "jornada-2026-12-07-3": {
+      "revision": 2,
+      "tag": "Partying by the stadium",
+      "title": "How many full Bomboneras, Boca Juniors' stadium, would it take to hold everyone who celebrated the 2022 World Cup in Buenos Aires?",
+      "detail": "On December 20, 2022, Argentina's champions set out to tour the city by bus. The crowd was so big that they ended up waving from helicopters. Fit all those people into stadiums like Boca's, with 58,840 places each, leaving nobody outside.",
+      "unit": "Bomboneras",
+      "math": "The security minister estimated five million people in the streets. La Bombonera holds 58,840 spectators. 5,000,000 ÷ 58,840 ≈ 85 Bomboneras.",
+      "assumptions": "We use the most quoted official estimate, five million; the City Police spoke of at least four million, which would make about 68 Bomboneras. Capacity according to the AFA, Argentina's soccer association, in 2026, without the planned expansion.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Unidiversidad (UNCuyo) · What the historic turnout to greet the world champions left behind",
+          "fact": "Five million people packed the streets of Buenos Aires on December 20, 2022, according to security minister Aníbal Fernández; the City Police spoke of at least four million."
+        },
+        {
+          "title": "Vía País · AFA published the ranking of the 9 largest stadiums in Argentine soccer",
+          "fact": "The AFA's latest official club report, released in February 2026, gives La Bombonera 58,840 people."
+        }
+      ],
+      "reasoning": {
+        "heading": "First, the crowd",
+        "steps": [
+          "It was one of the largest gatherings in Argentina's history: millions of people. A big stadium holds about 50,000, so it will take dozens of stadiums.",
+          "If it were 5 million and each stadium held 50,000, you'd get 100. La Bombonera is a bit bigger, so you'll need fewer.",
+          "With 5,000,000 people and 58,840 places: 85 full Bomboneras. With the police's four million, about 68."
+        ]
+      },
+      "calc": {
+        "intro": "Everyone in the street, split among Boca stadiums.",
+        "rows": [
+          {
+            "label": "People celebrating",
+            "value": "5,000,000"
+          },
+          {
+            "label": "Capacity of La Bombonera",
+            "value": "÷ 58,840"
+          }
+        ],
+        "result": "Bomboneras"
+      }
+    }
+  }
+}

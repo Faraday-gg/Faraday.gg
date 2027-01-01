@@ -1,0 +1,143 @@
+{
+  "id": "2027-01-08",
+  "theme": "Pesetas, windows and purring",
+  "questions": {
+    "jornada-2027-01-08-1-v2": {
+      "revision": 1,
+      "tag": "Coins under the couch",
+      "title": "If you split the pesetas that were never exchanged for euros among everyone in Spain, how many pesetas would each person get?",
+      "detail": "The peseta was Spain's currency before the euro. The deadline to swap it passed in 2021, leaving 1.575 billion euros in piggy banks, old coats and drawers. Each euro was 166.386 pesetas.",
+      "unit": "pesetas",
+      "math": "1.575 billion euros × 166.386 is 262 billion pesetas. Divided by 49.9 million inhabitants: 5,248 pesetas.",
+      "assumptions": "We split it among the population as of October 1, 2026. 5,248 pesetas is about 32 euros.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Banco de España · Peseta exchange period ends",
+          "fact": "Pesetas worth 1.575 billion euros were never exchanged."
+        },
+        {
+          "title": "INE · Continuous Population Statistics, October 1, 2026",
+          "fact": "Spain had 49,935,642 inhabitants as of October 1, 2026 (provisional figure)."
+        }
+      ],
+      "reasoning": {
+        "heading": "The treasure in the drawers",
+        "steps": [
+          "1.575 billion euros among almost 50 million people is about 32 euros a head.",
+          "Each euro was worth 166 pesetas: 30 euros is about 5,000.",
+          "It comes out to 5,248 pesetas per person, a five-thousand bill and some change. In the nineties that bought you a nice dinner."
+        ]
+      },
+      "calc": {
+        "intro": "We turn the euros into pesetas and share them out.",
+        "rows": [
+          {
+            "label": "Unexchanged pesetas",
+            "value": "€1,575,000,000"
+          },
+          {
+            "label": "Pesetas per euro",
+            "value": "× 166.386"
+          },
+          {
+            "label": "People in Spain",
+            "value": "÷ 49,935,642"
+          }
+        ],
+        "result": "Pesetas per person"
+      }
+    },
+    "jornada-2027-01-08-2-v2": {
+      "revision": 1,
+      "tag": "Shut it, there's a draft",
+      "title": "A storm is coming. Closing one window every 20 seconds, how many hours would it take you to close every window in the monastery of El Escorial?",
+      "detail": "Philip II ordered a building near Madrid that is a palace, a church, a library and a tomb for kings. And nobody thought about who'd have to close up.",
+      "unit": "hours",
+      "math": "2,673 windows × 20 seconds is 53,460 seconds: 14.9 hours.",
+      "assumptions": "This is the traditional count, already given in a 1922 guidebook; some guides round it. The pace doesn't include getting lost in the hallways.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "El Debate · Guide to visiting Spain's largest monastery",
+          "fact": "The monastery has 2,673 windows and more than 1,200 doors."
+        },
+        {
+          "title": "Universitat Autònoma de Barcelona · Guide to the monastery of El Escorial, Julián Zarco Cuevas",
+          "fact": "The building has 16 courtyards, 15 cloisters, 1,200 doors and 2,673 windows."
+        }
+      ],
+      "reasoning": {
+        "heading": "Three windows a minute",
+        "steps": [
+          "At 20 seconds a window, you close 180 in an hour, with no breaks.",
+          "2,000 windows would already take 11 hours, and the building has quite a few more.",
+          "All 2,673 take 14.9 hours. By then the storm would be in Portugal."
+        ]
+      },
+      "calc": {
+        "intro": "We multiply the windows by the time for each one.",
+        "rows": [
+          {
+            "label": "Windows",
+            "value": "2,673"
+          },
+          {
+            "label": "Time per window",
+            "value": "× 20 s"
+          },
+          {
+            "label": "Seconds in an hour",
+            "value": "÷ 3,600"
+          }
+        ],
+        "result": "Hours of closing"
+      },
+      "image": {
+        "alt": "A long gray stone facade of the monastery of El Escorial, with rows of small windows and a tower"
+      }
+    },
+    "jornada-2027-01-08-3": {
+      "revision": 1,
+      "tag": "Cat engine",
+      "title": "How many vibrations does a cat make purring in your lap for an hour?",
+      "detail": "A purr is a very steady vibration of the throat. And yes, for that whole hour you can't get up: those are the rules.",
+      "unit": "vibrations",
+      "math": "A cat purrs at about 25 vibrations per second. In 3,600 seconds: 90,000.",
+      "assumptions": "The frequency varies from cat to cat, from about 20 to about 30 vibrations per second; we use a typical value.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Purr",
+          "fact": "A purr has a frequency of about 25 hertz, meaning 25 vibrations per second."
+        },
+        {
+          "title": "University of Vienna, on EurekAlert · Cats purr differently than previously thought",
+          "fact": "Cats produce sounds of 20 to 30 hertz when they purr."
+        }
+      ],
+      "reasoning": {
+        "heading": "A very small engine",
+        "steps": [
+          "A purr sounds deep because it's slow: a hummingbird beats its wings faster.",
+          "At 25 vibrations per second, that's 1,500 a minute, like a car engine idling.",
+          "In an hour, 90,000. And you haven't felt your legs since number 20,000."
+        ]
+      },
+      "calc": {
+        "intro": "We multiply the vibrations by the seconds in an hour.",
+        "rows": [
+          {
+            "label": "Vibrations per second",
+            "value": "25"
+          },
+          {
+            "label": "Seconds in an hour",
+            "value": "× 3,600"
+          }
+        ],
+        "result": "Vibrations"
+      }
+    }
+  }
+}

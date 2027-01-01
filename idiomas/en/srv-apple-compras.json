@@ -1,0 +1,9 @@
+{
+  "Esta compra no es de Faraday.": "This purchase isn't from Faraday.",
+  "Esta compra no es de Faraday Plus.": "This purchase isn't for Faraday Plus.",
+  "Esta compra es de un entorno de pruebas y aquí no vale.": "This purchase is from a test environment and isn't valid here.",
+  "Esta compra no se puede usar aquí.": "This purchase can't be used here.",
+  "Plus todavía no se puede comprar aquí.": "Plus can't be purchased here yet.",
+  "No hemos podido comprobar la compra con Apple.": "We couldn't verify the purchase with Apple.",
+  "Esta compra es de otra cuenta de Faraday. Entra con esa cuenta para usar Plus.": "This purchase belongs to another Faraday account. Sign in to that account to use Plus."
+}

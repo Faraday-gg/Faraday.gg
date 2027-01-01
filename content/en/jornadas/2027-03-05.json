@@ -1,0 +1,163 @@
+{
+  "id": "2027-03-05",
+  "theme": "Sun, butter and borders",
+  "questions": {
+    "jornada-2027-03-05-1": {
+      "revision": 1,
+      "tag": "A very unfair split",
+      "title": "If the whole solar system weighed 1,000 kilos, how many grams would the Earth be?",
+      "detail": "That includes the Sun, the planets, the moons and every last rock. Warning: the Sun helped itself first.",
+      "unit": "grams",
+      "math": "The Sun keeps 998 kg. It weighs 332,900 times more than the Earth: 998,000 g ÷ 332,900 = 3 g.",
+      "assumptions": "NASA rounds the Sun's share to 99.8%. Other calculations give 99.86%, and the result hardly changes.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "NASA · Sun: Facts",
+          "fact": "The Sun holds 99.8% of the mass of the solar system."
+        },
+        {
+          "title": "NASA · Sun Fact Sheet",
+          "fact": "The Sun has 332,900 times the mass of the Earth."
+        }
+      ],
+      "reasoning": {
+        "heading": "The Sun's leftovers",
+        "steps": [
+          "Of the 1,000 kilos, 998 belong to the Sun. That leaves 2 kilos for everyone else.",
+          "The Earth is more than 300,000 times lighter than the Sun. A metric ton divided by 300,000 is about 3 grams.",
+          "The exact figures give almost 3 grams. In there are the oceans, the mountains and your to-do list."
+        ]
+      },
+      "calc": {
+        "intro": "We set aside the Sun's share and compare it with the Earth.",
+        "rows": [
+          {
+            "label": "The whole solar system",
+            "value": "1,000,000 g"
+          },
+          {
+            "label": "Share that's Sun",
+            "value": "× 0.998"
+          },
+          {
+            "label": "Earths the Sun weighs",
+            "value": "÷ 332,900"
+          }
+        ],
+        "result": "Grams of Earth"
+      }
+    },
+    "jornada-2027-03-05-2": {
+      "revision": 1,
+      "tag": "Puff pastry math",
+      "title": "You wrap a layer of butter in dough and fold it all in three, three times in a row. How many layers of butter does your croissant have?",
+      "detail": "The dough is rolled out between folds. Count only the layers of butter, not the dough. The crumbs on your shirt are separate.",
+      "unit": "layers",
+      "math": "1 layer × 3 × 3 × 3 = 27 layers of butter.",
+      "assumptions": "This is the theoretical count for the sheet of dough, before rolling each croissant and as long as the butter doesn't break. Some recipes use other folds, and anyone who also counts the dough gets more.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "The Takeout · For 5x Flakier Croissants, Avoid This Common Mistake",
+          "fact": "Pastry chef Michael Kurowski counts 27 layers of butter with three single folds."
+        },
+        {
+          "title": "Institute of Culinary Education · The Science of Making Croissants",
+          "fact": "This cooking school explains that a letter fold creates three layers."
+        }
+      ],
+      "reasoning": {
+        "heading": "Three by three by three",
+        "steps": [
+          "Folding in three, like a letter, puts three floors where there was one.",
+          "The first fold leaves 3 layers and the second, 9. You don't add: you multiply.",
+          "With the third you reach 27. You eat them in four bites and nobody congratulates you."
+        ]
+      },
+      "calc": {
+        "intro": "Each fold triples the layers.",
+        "rows": [
+          {
+            "label": "Starting layer",
+            "value": "1"
+          },
+          {
+            "label": "First fold",
+            "value": "× 3"
+          },
+          {
+            "label": "Second fold",
+            "value": "× 3"
+          },
+          {
+            "label": "Third fold",
+            "value": "× 3"
+          }
+        ],
+        "result": "Layers of butter"
+      }
+    },
+    "jornada-2027-03-05-3": {
+      "revision": 1,
+      "tag": "Joint custody",
+      "title": "Pheasant Island changes country twice a year. How many days of 2027 does France get it?",
+      "detail": "It's in the Bidasoa River, on the border between Spain and France. Spain has it from February 1 to July 31 and then hands it over to France. Nobody argues over who keeps the TV.",
+      "unit": "days",
+      "math": "January, 31 days. August to December, 153. In total, 184.",
+      "assumptions": "We count the calendar year 2027, which has 365 days. In leap years the extra day goes to Spain. The island belongs to both countries at once; what they take turns at is being in charge.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Public Sénat · Pheasant Island, the smallest condominium in the world",
+          "fact": "The island is under Spanish authority from February 1 to July 31 and under French authority from August 1 to January 31."
+        },
+        {
+          "title": "Vozpópuli · The Navy prepares to take Pheasant Island",
+          "fact": "In January 2026 the Spanish Navy noted that the island returns to Spanish jurisdiction on February 1."
+        }
+      ],
+      "reasoning": {
+        "heading": "Blame February",
+        "steps": [
+          "Half a year is 182 and a half days, so the answer is close to that.",
+          "Spain gets February, the short month: it ends up with 181 days.",
+          "France enjoys 184. That's three more days of island."
+        ]
+      },
+      "calc": {
+        "intro": "We add up the days in the six French months.",
+        "rows": [
+          {
+            "label": "January",
+            "value": "31 days"
+          },
+          {
+            "label": "August",
+            "value": "+ 31"
+          },
+          {
+            "label": "September",
+            "value": "+ 30"
+          },
+          {
+            "label": "October",
+            "value": "+ 31"
+          },
+          {
+            "label": "November",
+            "value": "+ 30"
+          },
+          {
+            "label": "December",
+            "value": "+ 31"
+          }
+        ],
+        "result": "French days"
+      },
+      "image": {
+        "alt": "Pheasant Island, small and covered in trees, in the middle of the Bidasoa River"
+      }
+    }
+  }
+}

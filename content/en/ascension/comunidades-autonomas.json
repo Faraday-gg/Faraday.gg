@@ -1,0 +1,80 @@
+{
+  "es": "Nombra una comunidad o ciudad autónoma de España",
+  "title": "Name an autonomous community or city of Spain",
+  "description": "Spain's 17 autonomous communities (its regions) count, and so do the autonomous cities of Ceuta and Melilla, by their official or usual name. Provinces don't count separately.",
+  "answers": {
+    "Andalucía": "Andalusia",
+    "Cataluña": "Catalonia",
+    "Comunidad de Madrid": {
+      "name": "Community of Madrid",
+      "aliases": [
+        "Madrid"
+      ]
+    },
+    "Galicia": "Galicia",
+    "País Vasco": {
+      "name": "Basque Country",
+      "aliases": [
+        "The Basque Country"
+      ]
+    },
+    "Canarias": {
+      "name": "Canary Islands",
+      "aliases": [
+        "The Canaries",
+        "Canaries"
+      ]
+    },
+    "Comunidad Valenciana": {
+      "name": "Valencian Community",
+      "aliases": [
+        "Valencia",
+        "Valencia region"
+      ]
+    },
+    "Castilla y León": {
+      "name": "Castile and León",
+      "aliases": [
+        "Castile & León"
+      ]
+    },
+    "Castilla-La Mancha": {
+      "name": "Castilla-La Mancha",
+      "aliases": [
+        "Castile-La Mancha"
+      ]
+    },
+    "Islas Baleares": {
+      "name": "Balearic Islands",
+      "aliases": [
+        "The Balearics",
+        "Balearics"
+      ]
+    },
+    "Asturias": "Asturias",
+    "Aragón": "Aragon",
+    "Extremadura": "Extremadura",
+    "Región de Murcia": {
+      "name": "Region of Murcia",
+      "aliases": [
+        "Murcia"
+      ]
+    },
+    "Navarra": "Navarre",
+    "Cantabria": "Cantabria",
+    "La Rioja": "La Rioja",
+    "Ceuta": "Ceuta",
+    "Melilla": "Melilla"
+  },
+  "excludedGuesses": [
+    "Bilbao",
+    "Barcelona",
+    "Seville",
+    "city of Valencia",
+    "Gibraltar",
+    "Palencia"
+  ],
+  "sources": [
+    "INE (Spain's statistics institute): autonomous communities and cities with their codes"
+  ]
+}

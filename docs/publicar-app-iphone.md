@@ -82,7 +82,7 @@ En [Identifiers](https://developer.apple.com/account/resources/identifiers/list)
 **La clave de Supabase caduca a los seis meses.** Si no se repite el paso 3, deja de funcionar el botón de la web. El de la app no la usa.
 
 ### 4.3. La ficha
-En [App Store Connect](https://appstoreconnect.apple.com/) › **Apps › + › New App**: iOS, nombre `Faraday.gg`, subtítulo «Ponle cifra a tu intuición» (se pone después, en *App Information*), idioma español (España), *Bundle ID* `gg.faraday.app`, SKU `faraday-gg-ios`. Rellena lo demás con [ficha-app-store.md](ficha-app-store.md).
+En [App Store Connect](https://appstoreconnect.apple.com/) › **Apps › + › New App**: iOS, nombre `Faraday.gg`, subtítulo «Ponle cifra a tu intuición» (se pone después, en *App Information*), idioma español (España), *Bundle ID* `gg.faraday.app`, SKU `faraday-gg-ios`. Rellena lo demás con [ficha-app-store.md](ficha-app-store.md) y añade el inglés, **English (U.K.)**, con su [apartado 9](ficha-app-store.md#9-la-ficha-en-inglés).
 
 **No contestes el cuestionario de bienes digitales de la UE sin leer antes la ficha:** la respuesta queda [fijada 12 meses](https://developer.apple.com/help/app-store-connect/manage-app-information/complete-the-digital-goods-and-services-questionnaire/).
 
@@ -114,6 +114,7 @@ En **App Store Connect › TestFlight**, crea un grupo interno con Luis y Álvar
 - [ ] «Continuar con Apple» con el correo compartido, con el correo oculto y cancelando a medias.
 - [ ] Borrar una cuenta de Apple: Faraday desaparece de **Ajustes › tu nombre › Iniciar sesión con Apple**.
 - [ ] Entrar con el código por correo y con una cuenta ya creada en la web.
+- [ ] Pasar la app a inglés: textos, avisos, los botones «OK» y «Cancel» al borrar el historial de la calculadora, y que siga en inglés al cerrarla y abrirla.
 - [ ] Un reto, un duelo y una Ascensión; avatar fluido; vibración, compartir, avisos y teclado.
 - [ ] Modo avión: sigue abriendo y se puede jugar el reto del día.
 - [ ] Denunciar y bloquear. Privacidad, términos y ayuda se abren y enseñan tus datos.

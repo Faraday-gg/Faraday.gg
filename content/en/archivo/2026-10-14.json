@@ -1,0 +1,152 @@
+{
+  "id": "2026-10-14",
+  "theme": "A sperm whale, Athens 1896, and gold bars",
+  "questions": {
+    "archivo-2026-10-14-1": {
+      "revision": 1,
+      "tag": "Deep-sea elevator",
+      "title": "How many minutes does a sperm whale take to dive to a depth of 1,000 meters?",
+      "detail": "It takes a breath, closes its eyes (so to speak), and dives into darkness to hunt squid. Assume a straight dive at the average speed recorded by electronic tags.",
+      "unit": "minutes",
+      "math": "Tagged sperm whales descended at an average of 1.45 m/s. 1,000 ÷ 1.45 ≈ 690 s. 690 ÷ 60 ≈ 11.5 minutes.",
+      "assumptions": "Assume a vertical dive at constant speed. The measured speed follows the whale's actual path, which isn't always vertical, and varies among whales (±0.19 m/s).",
+      "confidence": "Scientific figure + model",
+      "sources": [
+        {
+          "title": "Miller et al., Journal of Experimental Biology 2004 · Europe PMC",
+          "fact": "Digital tags on 23 sperm whales recorded an average descent speed of 1.45 ± 0.19 m/s, slower than the ascent (1.63 ± 0.22 m/s)."
+        },
+        {
+          "title": "Yasuhiko Naito · Diving in sperm whales and two beaked whale species (table with data from Watwood et al., 2006)",
+          "fact": "Sperm whales descend at 1.1 to 1.3 m/s with their bodies angled at 51.7 to 57.9 degrees."
+        }
+      ],
+      "reasoning": {
+        "heading": "Depth divided by dive speed",
+        "steps": [
+          "A sperm whale is huge, but it's no torpedo. Try a brisk walking pace for the dive, say 1.5 m/s.",
+          "At 1.5 m/s, 1,000 m takes about 670 seconds, just over 11 minutes. Think ten minutes or so.",
+          "At the measured 1.45 m/s, a straight dive takes 11.5 minutes. The actual angled path is longer and takes 13 to 15 minutes."
+        ]
+      },
+      "calc": {
+        "intro": "Divide depth by speed and convert seconds to minutes.",
+        "rows": [
+          {
+            "label": "Meters down",
+            "value": "1,000"
+          },
+          {
+            "label": "Meters per second on the way down",
+            "value": "÷ 1.45"
+          },
+          {
+            "label": "Seconds per minute",
+            "value": "÷ 60"
+          }
+        ],
+        "result": "Minutes to descend"
+      }
+    },
+    "archivo-2026-10-14-2": {
+      "revision": 1,
+      "tag": "Olympic growth",
+      "title": "By what factor did the Olympic athlete count grow from Athens 1896 to Paris 2024?",
+      "detail": "In 1896, all the athletes were men and you could fit them into a few photos. Compare the first modern Olympics with Paris 2024.",
+      "unit": "times",
+      "math": "Athens 1896 had 241 athletes and Paris 2024 had 10,714. 10,714 ÷ 241 ≈ 44.5 times as many.",
+      "assumptions": "Count competing athletes only, excluding coaches and officials. Counts vary by source, especially for 1896 because complete lists haven't survived. Olympedia lists just 176 participants in Athens, which would give about 61 times as many.",
+      "confidence": "Documented figure",
+      "sources": [
+        {
+          "title": "Wikipedia · 1896 Summer Olympics",
+          "fact": "The figure of 241 athletes, all men, is disputed."
+        },
+        {
+          "title": "Wikipedia · 2024 Summer Olympics",
+          "fact": "10,714 athletes."
+        },
+        {
+          "title": "Olympedia · 1896 Summer Olympics Overview",
+          "fact": "Athens 1896 had 176 participants from 13 countries."
+        }
+      ],
+      "reasoning": {
+        "heading": "A few hundred vs. thousands",
+        "steps": [
+          "The first modern Olympics were almost a gathering of friends. A few hundred athletes, say 250.",
+          "Today's Games draw about 10,000 athletes. Divide 10,000 by 250 and you get 40 times as many.",
+          "With 241 and 10,714, you get 44.5 times as many. The 1896 count is uncertain. Every ten athletes added or subtracted in Athens shifts the result by nearly two points."
+        ]
+      },
+      "calc": {
+        "intro": "Divide the Paris athlete count by the Athens count.",
+        "rows": [
+          {
+            "label": "Athletes at Paris 2024",
+            "value": "10,714"
+          },
+          {
+            "label": "Athletes at Athens 1896",
+            "value": "÷ 241"
+          }
+        ],
+        "result": "≈ 44.5 times"
+      }
+    },
+    "archivo-2026-10-14-3": {
+      "revision": 1,
+      "tag": "Golden luggage",
+      "title": "How many 12.4 kg gold bars could fit in a carry-on suitcase?",
+      "detail": "Fill a carry-on the size IATA suggests with standard central bank gold bars. Allow for wheels, handle, shell, and gaps between bars. Good luck with the airline's weight limit.",
+      "unit": "bars",
+      "math": "IATA's suggested maximum is 56 × 45 × 25 cm, or 63 L. If gold fills just 65%, that leaves about 41 L. Gold weighs 19.3 kg per liter. 41 × 19.3 ≈ 790 kg. 790 ÷ 12.4 ≈ 64 bars.",
+      "assumptions": "IATA's outside dimensions include wheels and handles. Allow 65% of that volume for gold after gaps between trapezoidal bars. Use 400-ounce “Good Delivery” bars (about 12.4 kg). The suitcase would weigh almost 800 kg. Try lifting that, let alone putting it in the overhead bin.",
+      "confidence": "Physical figure + model",
+      "sources": [
+        {
+          "title": "IATA · Passenger Baggage Rules",
+          "fact": "As a general guide, many airlines limit carry-ons to 56 × 45 × 25 cm, including wheels and handles."
+        },
+        {
+          "title": "Wikipedia · Gold",
+          "fact": "Gold has a density of 19.3 g/cm³."
+        },
+        {
+          "title": "Wikipedia · Gold bar",
+          "fact": "A “Good Delivery” bar has a nominal weight of 400 troy ounces, about 12.4 kg (range of 350 to 430 ounces)."
+        }
+      ],
+      "reasoning": {
+        "heading": "Liters of luggage to kilos of gold",
+        "steps": [
+          "A 12 kg bar is small. Gold is so dense that a bar fits in two cupped hands, just over half a liter. A suitcase could hold dozens.",
+          "With about 40 usable liters and 0.65 L per bar, you get about 60 bars. Think dozens.",
+          "With IATA's 63 L outside volume, 65% usable space, and 19.3 kg per liter, you get about 64 bars and almost 800 kg. A softer bag or smaller gaps could fit a few more."
+        ]
+      },
+      "calc": {
+        "intro": "Convert suitcase volume to kilos of gold, then to bars.",
+        "rows": [
+          {
+            "label": "Suitcase volume (56 × 45 × 25 cm)",
+            "value": "63 L"
+          },
+          {
+            "label": "Usable fraction",
+            "value": "× 0.65"
+          },
+          {
+            "label": "Kilos of gold per liter",
+            "value": "× 19.3"
+          },
+          {
+            "label": "Weight per bar",
+            "value": "÷ 12.4 kg"
+          }
+        ],
+        "result": "Gold bars"
+      }
+    }
+  }
+}

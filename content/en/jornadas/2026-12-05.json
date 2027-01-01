@@ -1,0 +1,136 @@
+{
+  "id": "2026-12-05",
+  "theme": "Ships, sneakers and sonnets",
+  "questions": {
+    "jornada-2026-12-05-1": {
+      "revision": 1,
+      "tag": "Supermarket checkout",
+      "title": "If the Suez Canal were a supermarket checkout, how many ship “customers” did it serve on an average day in 2025?",
+      "detail": "All the vessels that crossed the canal in 2025, spread over 365 days. Still a slow year: many shipping companies were steering clear of the Red Sea.",
+      "unit": "ships",
+      "math": "According to the Canal Authority, 12,758 vessels crossed it in 2025. Divided by 365 days: about 35 ships a day.",
+      "assumptions": "2025 annual total from the Suez Canal Authority; in 2023, before the detours around the Red Sea, it was 26,434 (about 72 a day).",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Hansa · Suez Canal crisis costs Egypt billions, May 19, 2026",
+          "fact": "According to the Suez Canal Authority's annual report, the number of vessels crossing fell from 26,434 in 2023 to 12,758 in 2025."
+        }
+      ],
+      "reasoning": {
+        "heading": "A slow year at the register",
+        "steps": [
+          "A huge share of world trade goes through Suez, but each ship takes hours to cross: it won't be thousands a day, but dozens.",
+          "In a normal year about 25,000 vessels went through; if 2025 was half that, about 12,500 ÷ 365 ≈ 34 a day.",
+          "With the official figure, 12,758 ÷ 365 = 34.95 ships a day. In 2023 it was about 72: the checkout served half as many customers."
+        ]
+      },
+      "calc": {
+        "intro": "All of 2025's ships, spread over the days.",
+        "rows": [
+          {
+            "label": "Vessels that crossed in 2025",
+            "value": "12,758"
+          },
+          {
+            "label": "Days in the year",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Ships per day"
+      }
+    },
+    "jornada-2026-12-05-2": {
+      "revision": 1,
+      "tag": "Sneaker line",
+      "title": "If everyone who finished the 2025 New York City Marathon stood in single file, how many marathons long would the line be?",
+      "detail": "One meter per runner, nose to neck, medals on. Compare the line with the race's 42.195 km.",
+      "unit": "marathons",
+      "math": "59,226 runners finished. At one meter each, the line is 59,226 m long; divided by the marathon's 42,195 m: 1.4 marathons.",
+      "assumptions": "One meter per person in single file is a round assumption. Only finishers of the November 2, 2025, edition, a world record for participation at the time. New York broke it again in 2026, with 61,146.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "ABC7 New York · TCS NYC Marathon breaks record for largest marathon ever, November 4, 2025",
+          "fact": "59,226 runners finished the 2025 New York City Marathon, the largest marathon in history up to that date."
+        },
+        {
+          "title": "Wikipedia · Marathon",
+          "fact": "The official marathon distance, 42.195 km, was set by the IAAF in 1921."
+        },
+        {
+          "title": "Marathon Handbook · NYC Marathon Sets World Record With 61,146 Finishers",
+          "fact": "61,146 runners finished the 2026 New York City Marathon, a new world record."
+        }
+      ],
+      "reasoning": {
+        "heading": "Tens of thousands of meters against 42 kilometers",
+        "steps": [
+          "It's the biggest marathon in the world: tens of thousands of runners. At one meter each, the line will be tens of kilometers long.",
+          "With about 60,000 runners you get a 60 km line; divided by 42 km, about 1.4 marathons.",
+          "With the exact figure: 59,226 ÷ 42,195 = 1.40 marathons. The line would start on Staten Island, cross the finish in Central Park and still have 17 km to spare."
+        ]
+      },
+      "calc": {
+        "intro": "One meter per runner, compared with the marathon distance.",
+        "rows": [
+          {
+            "label": "Runners who finished",
+            "value": "59,226 m"
+          },
+          {
+            "label": "Marathon distance",
+            "value": "÷ 42,195 m"
+          }
+        ],
+        "result": "Marathons"
+      }
+    },
+    "jornada-2026-12-05-3": {
+      "revision": 1,
+      "tag": "To be or not to be… out loud",
+      "title": "How many 8-hour office days would it take you to read the complete works of Shakespeare out loud?",
+      "detail": "All his plays, poems and sonnets, at audiobook pace: 150 words a minute, with no coffee breaks. Your boss doesn't need to know.",
+      "unit": "workdays",
+      "math": "The Folger counts 884,647 words. At 150 words a minute that's 5,897.6 minutes, about 98.3 hours; divided by 8 hours per workday: about 12.3 workdays.",
+      "assumptions": "Marvin Spevack's count, quoted by the Folger Shakespeare Library; other counts vary a little. We assume a reading pace of 150 words a minute, typical for audiobooks.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Folger Shakespeare Library · Shakespeare FAQ",
+          "fact": "According to Marvin Spevack's concordances, Shakespeare's complete works add up to 884,647 words and 118,406 lines."
+        }
+      ],
+      "reasoning": {
+        "heading": "Almost a million words, at 150 a minute",
+        "steps": [
+          "It's almost forty plays plus the sonnets: a mountain of text you won't get through in a weekend.",
+          "With about 900,000 words at 150 a minute: 6,000 minutes, 100 hours. Divided by 8 hours a day, about 12 workdays.",
+          "With the exact 884,647 words: 98.3 hours, or 12.29 workdays. Two and a half weeks at the office talking like Hamlet."
+        ]
+      },
+      "calc": {
+        "intro": "Words divided by reading pace, then hours divided into workdays.",
+        "rows": [
+          {
+            "label": "Words in the complete works",
+            "value": "884,647"
+          },
+          {
+            "label": "Audiobook pace",
+            "value": "÷ 150 per minute"
+          },
+          {
+            "label": "Minutes in an hour",
+            "value": "÷ 60"
+          },
+          {
+            "label": "One workday",
+            "value": "÷ 8 h"
+          }
+        ],
+        "result": "Workdays"
+      }
+    }
+  }
+}

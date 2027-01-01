@@ -1,0 +1,184 @@
+{
+  "es": "Nombra un país o territorio de América",
+  "title": "Name a country or territory in the Americas",
+  "description": "North, Central and South America all count, with their countries and territories, like the Caribbean islands.",
+  "answers": {
+    "Argentina": "Argentina",
+    "Brasil": "Brazil",
+    "Canadá": "Canada",
+    "Chile": "Chile",
+    "Colombia": "Colombia",
+    "Estados Unidos": {
+      "name": "United States",
+      "aliases": [
+        "USA",
+        "US",
+        "America",
+        "United States of America",
+        "the States"
+      ]
+    },
+    "México": "Mexico",
+    "Perú": "Peru",
+    "Bahamas": {
+      "name": "Bahamas",
+      "aliases": [
+        "The Bahamas"
+      ]
+    },
+    "Barbados": "Barbados",
+    "Bolivia": "Bolivia",
+    "Costa Rica": "Costa Rica",
+    "Cuba": "Cuba",
+    "Ecuador": "Ecuador",
+    "El Salvador": "El Salvador",
+    "Guatemala": "Guatemala",
+    "Haití": "Haiti",
+    "Honduras": "Honduras",
+    "Jamaica": "Jamaica",
+    "Nicaragua": "Nicaragua",
+    "Panamá": "Panama",
+    "Paraguay": "Paraguay",
+    "Puerto Rico": "Puerto Rico",
+    "República Dominicana": {
+      "name": "Dominican Republic",
+      "aliases": [
+        "The Dominican Republic"
+      ]
+    },
+    "Trinidad y Tobago": {
+      "name": "Trinidad and Tobago",
+      "aliases": [
+        "Trinidad",
+        "Trinidad & Tobago"
+      ]
+    },
+    "Uruguay": "Uruguay",
+    "Venezuela": "Venezuela",
+    "Aruba": "Aruba",
+    "Belice": "Belize",
+    "Bermudas": "Bermuda",
+    "Dominica": "Dominica",
+    "Granada": "Grenada",
+    "Guyana": "Guyana",
+    "San Cristóbal y Nieves": {
+      "name": "Saint Kitts and Nevis",
+      "aliases": [
+        "St. Kitts",
+        "Saint Kitts & Nevis",
+        "St. Kitts and Nevis",
+        "St. Kitts & Nevis"
+      ]
+    },
+    "San Martín": {
+      "name": "Saint Martin",
+      "aliases": [
+        "St. Martin"
+      ]
+    },
+    "Santa Lucía": {
+      "name": "Saint Lucia",
+      "aliases": [
+        "St. Lucia"
+      ]
+    },
+    "San Vicente y las Granadinas": {
+      "name": "Saint Vincent and the Grenadines",
+      "aliases": [
+        "St. Vincent",
+        "Saint Vincent",
+        "Saint Vincent & the Grenadines",
+        "St. Vincent and the Grenadines",
+        "St. Vincent & the Grenadines"
+      ]
+    },
+    "Surinam": "Suriname",
+    "Anguila": "Anguilla",
+    "Antigua y Barbuda": {
+      "name": "Antigua and Barbuda",
+      "aliases": [
+        "Antigua",
+        "Antigua & Barbuda"
+      ]
+    },
+    "Caribe neerlandés": {
+      "name": "Caribbean Netherlands",
+      "aliases": [
+        "Bonaire",
+        "Dutch Caribbean",
+        "Bonaire, Sint Eustatius and Saba"
+      ]
+    },
+    "Curazao": "Curaçao",
+    "Groenlandia": "Greenland",
+    "Guadalupe": "Guadeloupe",
+    "Guayana Francesa": "French Guiana",
+    "Isla Bouvet": "Bouvet Island",
+    "Islas Caimán": {
+      "name": "Cayman Islands",
+      "aliases": [
+        "Cayman",
+        "The Caymans",
+        "Caymans"
+      ]
+    },
+    "Islas Georgia del Sur y Sandwich del Sur": {
+      "name": "South Georgia and the South Sandwich Islands",
+      "aliases": [
+        "South Georgia",
+        "South Georgia & the South Sandwich Islands"
+      ]
+    },
+    "Islas Malvinas": {
+      "name": "Falkland Islands",
+      "aliases": [
+        "Falklands",
+        "The Falklands"
+      ]
+    },
+    "Islas Turcas y Caicos": {
+      "name": "Turks and Caicos Islands",
+      "aliases": [
+        "Turks and Caicos",
+        "Turks & Caicos Islands"
+      ]
+    },
+    "Islas Vírgenes Británicas": {
+      "name": "British Virgin Islands",
+      "aliases": [
+        "BVI"
+      ]
+    },
+    "Islas Vírgenes de EE. UU.": {
+      "name": "U.S. Virgin Islands",
+      "aliases": [
+        "United States Virgin Islands",
+        "USVI"
+      ]
+    },
+    "Martinica": "Martinique",
+    "Montserrat": "Montserrat",
+    "San Pedro y Miquelón": {
+      "name": "Saint Pierre and Miquelon",
+      "aliases": [
+        "Saint Pierre & Miquelon",
+        "St. Pierre and Miquelon",
+        "St. Pierre & Miquelon"
+      ]
+    },
+    "Sint Maarten": "Sint Maarten",
+    "San Bartolomé": {
+      "name": "Saint Barthélemy",
+      "aliases": [
+        "St. Barts",
+        "Saint Barts",
+        "St. Barths",
+        "St. Barthélemy"
+      ]
+    }
+  },
+  "sources": [
+    "Unicode CLDR 46: territory names and groupings",
+    "CLDR 46: continental grouping"
+  ]
+}

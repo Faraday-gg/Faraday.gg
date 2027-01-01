@@ -1,0 +1,33 @@
+{
+  "es": "¿Qué película de Pixar ganó el Óscar a mejor largometraje animado?",
+  "title": "Which Pixar movie won the Oscar for Best Animated Feature?",
+  "description": "Ceremonies through 2026 count. The original title or the one from your country counts.",
+  "answers": {
+    "Buscando a Nemo": {
+      "name": "Finding Nemo",
+      "aliases": [
+        "Nemo"
+      ]
+    },
+    "Coco": "Coco",
+    "Ratatouille": "Ratatouille",
+    "Del revés": "Inside Out",
+    "Los Increíbles": {
+      "name": "The Incredibles",
+      "aliases": [
+        "Incredibles"
+      ]
+    },
+    "Up": "Up",
+    "WALL·E": "WALL-E",
+    "Toy Story 3": "Toy Story 3",
+    "Toy Story 4": "Toy Story 4",
+    "Valiente": "Brave",
+    "Soul": "Soul"
+  },
+  "sources": [
+    "Pixar's official filmography",
+    "Official Academy Awards database",
+    "Academy of Motion Picture Arts and Sciences: 98th Academy Awards (2026)"
+  ]
+}

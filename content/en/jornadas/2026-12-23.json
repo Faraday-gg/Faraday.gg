@@ -1,0 +1,139 @@
+{
+  "id": "2026-12-23",
+  "theme": "Fried chicken, snowy volcanoes and express wars",
+  "questions": {
+    "jornada-2026-12-23-1": {
+      "revision": 1,
+      "tag": "Crispy Christmas Eve",
+      "title": "In Japan it's a tradition to eat KFC fried chicken at Christmas. At three people per family, how many 80,000-seat stadiums would those diners fill?",
+      "detail": "The custom was born from an ad campaign in the seventies. Some people reserve their bucket of chicken weeks ahead.",
+      "unit": "stadiums",
+      "math": "3.6 million families times 3 people is 10.8 million. Divided by 80,000: 135 stadiums.",
+      "assumptions": "The number of families is an estimate reported by the BBC in December 2016. Three people per family is an assumption.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "BBC · Why Japan celebrates Christmas with KFC",
+          "fact": "An estimated 3.6 million Japanese families eat KFC chicken every Christmas (2016 article)."
+        }
+      ],
+      "reasoning": {
+        "heading": "A whole country in line for chicken",
+        "steps": [
+          "Japan has more than 120 million inhabitants, and millions of families follow this tradition.",
+          "If it were 10 million people and each stadium had 80,000 seats, you'd get 125 stadiums.",
+          "With 3.6 million families of three it's 135 full stadiums, greasy fingers everywhere."
+        ]
+      },
+      "calc": {
+        "intro": "We go from families to people and from people to stadiums.",
+        "rows": [
+          {
+            "label": "Families eating chicken",
+            "value": "3,600,000"
+          },
+          {
+            "label": "People per family",
+            "value": "× 3"
+          },
+          {
+            "label": "Seats per stadium",
+            "value": "÷ 80,000"
+          }
+        ],
+        "result": "Full stadiums"
+      }
+    },
+    "jornada-2026-12-23-2": {
+      "revision": 1,
+      "tag": "The sneaky mountain",
+      "title": "Measured from its base on the seafloor, how many meters taller than Everest is Hawaii's Mauna Kea?",
+      "detail": "More than half of the volcano is underwater. And yes, even though it's in Hawaii, its summit gets covered in snow in winter.",
+      "unit": "meters",
+      "math": "Mauna Kea is about 10,210 m from base to summit. Everest, 8,849 m above sea level. 10,210 − 8,849 = 1,361 m.",
+      "assumptions": "We're comparing two different measurements on purpose: base to summit in one case and height above sea level in the other. For Everest we use the official 2020 height, 8,848.86 m, rounded. Above the sea, Mauna Kea only reaches 4,207 m.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "NOAA · What is the highest point on Earth?",
+          "fact": "Mauna Kea is the tallest mountain from base to summit, at more than 10,210 m."
+        },
+        {
+          "title": "The Kathmandu Post · 8,848.86 metres. That's the height of Mt Everest now",
+          "fact": "Everest's official height, announced in 2020 by Nepal and China, is 8,848.86 m."
+        },
+        {
+          "title": "USGS · Mauna Kea",
+          "fact": "Mauna Kea reaches 4,207 m above sea level."
+        }
+      ],
+      "reasoning": {
+        "heading": "The part you can't see",
+        "steps": [
+          "Everest is the highest point above sea level, but it stands on a plateau that's already more than 4,000 meters up.",
+          "Mauna Kea rises from the floor of the Pacific, about 6,000 meters down, and sticks out another 4,200.",
+          "In total it tops 10,200 meters and beats Everest by 1,361: a lead of more than four Eiffel Towers."
+        ]
+      },
+      "calc": {
+        "intro": "We subtract Everest's height from that of the whole volcano.",
+        "rows": [
+          {
+            "label": "Mauna Kea, base to summit",
+            "value": "10,210 m"
+          },
+          {
+            "label": "Everest above sea level",
+            "value": "− 8,849 m"
+          }
+        ],
+        "result": "Meters ahead"
+      },
+      "image": {
+        "alt": "The snow-covered summit of Mauna Kea above a field of black volcanic rock, in black and white"
+      }
+    },
+    "jornada-2026-12-23-3": {
+      "revision": 1,
+      "tag": "Express war",
+      "title": "How many times does the shortest war in history fit into a 90-minute soccer match?",
+      "detail": "On August 27, 1896, Britain's ultimatum to the sultan of Zanzibar ran out, and the ships opened fire after breakfast. By mid-morning the war was over.",
+      "unit": "times",
+      "math": "The Anglo-Zanzibar War lasted about 38 minutes. 90 ÷ 38 = 2.4 times.",
+      "assumptions": "Sources give between 38 and 45 minutes; we use the most quoted figure. We don't count the match's stoppage time.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Anglo-Zanzibar War",
+          "fact": "The conflict lasted between 38 and 45 minutes, the shortest war on record."
+        },
+        {
+          "title": "Historic UK · The Shortest War in History",
+          "fact": "The British ultimatum ran out at 9 in the morning. That's when the order came to bombard the palace, and by 9:40 it was all over, after 38 minutes."
+        }
+      ],
+      "reasoning": {
+        "heading": "Shorter than a first half",
+        "steps": [
+          "Zanzibar had a wooden palace and a yacht; facing them were five British warships.",
+          "It didn't even last the 45 minutes of a first half, so more than two fit in a match.",
+          "With 38 minutes it's 2.4 times: two full wars, with time left over for the coach's team talk."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the match by how long the war lasted.",
+        "rows": [
+          {
+            "label": "One soccer match",
+            "value": "90 min"
+          },
+          {
+            "label": "Length of the war",
+            "value": "÷ 38 min"
+          }
+        ],
+        "result": "Times"
+      }
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "id": "2027-02-05",
+  "theme": "Heavy clouds, lighthouses and chicken",
+  "questions": {
+    "jornada-2027-02-05-1": {
+      "revision": 1,
+      "tag": "Light as a… nope",
+      "title": "How many 6-metric-ton elephants does one of those fluffy white clouds weigh?",
+      "detail": "The kind children draw, a kilometer on each side. It's floating right over your head, and there you are without a care.",
+      "unit": "elephants",
+      "math": "A 1 km³ cloud holds about 500,000 kg of water. Divided by 6,000: 83 elephants.",
+      "assumptions": "A normal fair-weather cloud, with half a gram of water per cubic meter. A storm cloud weighs far more.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "USGS · How much does a cloud weigh?",
+          "fact": "A typical 1 km³ cumulus cloud holds about 500,000 kg of water."
+        },
+        {
+          "title": "Wikipedia · African bush elephant",
+          "fact": "An adult male weighs between 5.2 and 6.9 metric tons."
+        }
+      ],
+      "reasoning": {
+        "heading": "Eighty floating elephants",
+        "steps": [
+          "Each cubic meter of cloud holds half a gram of water: next to nothing, just a few drops.",
+          "But a cubic kilometer has a billion cubic meters.",
+          "That's 500 metric tons, 83 elephants. It doesn't fall because the water is spread out in tiny droplets."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the water in the cloud by one elephant.",
+        "rows": [
+          {
+            "label": "Water in the cloud",
+            "value": "500,000 kg"
+          },
+          {
+            "label": "One elephant",
+            "value": "÷ 6,000 kg"
+          }
+        ],
+        "result": "Elephants in the sky"
+      }
+    },
+    "jornada-2027-02-05-2": {
+      "revision": 1,
+      "tag": "Land ahoy",
+      "title": "On a perfectly clear day, how many kilometers out to sea can you start to see the tip of Spain's Tower of Hercules?",
+      "detail": "It's the Roman lighthouse of A Coruña, in northwestern Spain: almost two thousand years in the same job. Keep in mind that the Earth is round and gets in the way.",
+      "unit": "km",
+      "math": "The tip is 57 + 55 = 112 m above the sea. √(2 × 6,371 × 0.112) = 37.8 km.",
+      "assumptions": "With your eyes at water level. From high up on a ship, you'd see it sooner.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Torre de Hércules (Tower of Hercules)",
+          "fact": "It's 55 meters tall and is the oldest working lighthouse in the world."
+        },
+        {
+          "title": "Wikipedia · Tower of Hercules",
+          "fact": "It stands 57 meters above sea level."
+        }
+      ],
+      "reasoning": {
+        "heading": "The Earth ducks down",
+        "steps": [
+          "The sea isn't flat: in the distance, its own curve hides whatever lies behind.",
+          "Someone standing on the beach sees the horizon about 5 kilometers away. The higher something is, the farther away you can see it from.",
+          "At 112 meters up, it's 37.8 km. Roman ships were grateful; pirates, even more so."
+        ]
+      },
+      "calc": {
+        "intro": "The height and the radius of the Earth give us the distance.",
+        "rows": [
+          {
+            "label": "Height of the hill",
+            "value": "57 m"
+          },
+          {
+            "label": "Height of the tower",
+            "value": "+ 55 m"
+          },
+          {
+            "label": "Square root of 2 × radius of the Earth × height",
+            "value": "√(2 × 6,371 × 0.112)"
+          }
+        ],
+        "result": "Kilometers out to sea"
+      },
+      "image": {
+        "alt": "The Tower of Hercules, a tall, square stone lighthouse, on a grassy hill"
+      }
+    },
+    "jornada-2027-02-05-3": {
+      "revision": 1,
+      "tag": "The cursed number",
+      "title": "With nuggets sold in boxes of 6, 9 and 20, what's the largest number you can't order exactly?",
+      "detail": "A mathematician came up with it while eating with his son and solved the problem on a napkin. It's the most studied order in history.",
+      "unit": "nuggets",
+      "math": "Every number from 44 to 49 can be ordered, and adding boxes of 6 gives you all the ones after that. There's no way to get 43.",
+      "assumptions": "Classic McDonald's box sizes. If they also sell you the box of 4, the number drops to 11.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Coin problem",
+          "fact": "With boxes of 6, 9 and 20, 43 is the largest number of nuggets that can't be ordered."
+        }
+      ],
+      "reasoning": {
+        "heading": "43, and not one more",
+        "steps": [
+          "44 is 20 + 6 + 6 + 6 + 6. 45 is five boxes of 9. 46 is 20 + 20 + 6. And so on up to 49.",
+          "Six numbers in a row and the job is done: for 50 you add a box of 6 to the 44, and so on.",
+          "43 won't budge: whatever you try, there's always one too many or too few. Order 44 and give one away."
+        ]
+      },
+      "calc": {
+        "intro": "We look for six numbers in a row that do work.",
+        "rows": [
+          {
+            "label": "First number in the run",
+            "value": "44"
+          },
+          {
+            "label": "The one just before it",
+            "value": "− 1"
+          }
+        ],
+        "result": "Impossible nuggets"
+      }
+    }
+  }
+}

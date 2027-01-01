@@ -1,0 +1,151 @@
+{
+  "id": "2027-03-04",
+  "theme": "Running, diving and dripping",
+  "questions": {
+    "jornada-2027-03-04-1": {
+      "revision": 1,
+      "tag": "Slow and steady",
+      "title": "A Japanese runner started the Olympic marathon in 1912 and crossed the finish line in 1967. How many meters a day did he cover, on average?",
+      "detail": "Shizo Kanaguri dropped out because of the heat and left without telling anyone. The story goes that Sweden listed him as missing. That Stockholm marathon was slightly shorter than today's.",
+      "unit": "meters a day",
+      "math": "40,200 meters ÷ 19,972 days = 2 meters a day.",
+      "assumptions": "We spread the course over the days between July 14, 1912 and March 20, 1967. In reality he ran one stretch in 1912 and the finish in 1967. His surname is also spelled Kanakuri.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Olympic Museum (IOC) · Exactly 42.195 kilometres?",
+          "fact": "At the 1912 Games the marathon was 40.2 kilometers."
+        },
+        {
+          "title": "Guinness World Records · Longest marathon in history",
+          "fact": "He finished it on March 20, 1967. According to Guinness, he was listed as missing in Sweden."
+        },
+        {
+          "title": "Olympedia · Marathon, Men (1912)",
+          "fact": "The race started on July 14, 1912 and was 40,200 meters long."
+        }
+      ],
+      "reasoning": {
+        "heading": "At the pace of a retired snail",
+        "steps": [
+          "It's almost 55 years. At 365 days each, about 20,000 days.",
+          "The course was about 40 km: 40,000 meters. Over 20,000 days, that's two each.",
+          "The exact figures also give 2 meters a day. On arrival he said it had been a long trip, and that along the way he'd gotten married and had six children."
+        ]
+      },
+      "calc": {
+        "intro": "We spread the course over the days he took.",
+        "rows": [
+          {
+            "label": "1912 marathon",
+            "value": "40,200 meters"
+          },
+          {
+            "label": "Days to the finish line",
+            "value": "÷ 19,972 days"
+          }
+        ],
+        "result": "Meters a day"
+      }
+    },
+    "jornada-2027-03-04-2": {
+      "revision": 1,
+      "tag": "Move over, Nessie",
+      "title": "If we emptied Loch Ness and filled it with people, how many times would all of humanity fit?",
+      "detail": "We count 60 liters per person and no gaps in between. It's the only sure way to find out if Nessie is down there.",
+      "unit": "humanities",
+      "math": "7.452 billion m³ ÷ (8.301 billion people × 0.06 m³) = 15.",
+      "assumptions": "The 60 liters are an assumption: the body weighs almost the same as water, so that's a person of about 60 kg. The population is for 2026.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "NatureScot · Freshwater lochs",
+          "fact": "Loch Ness holds 7.452 billion cubic meters, more water than all the lakes in England and Wales combined."
+        },
+        {
+          "title": "Worldometer · World Population by Year (UN data)",
+          "fact": "In 2026 there are 8,300,678,396 people in the world."
+        },
+        {
+          "title": "ILEC, World Lake Database · Loch Ness",
+          "fact": "It's about 39 km long and 1.5 wide, with a mean depth of 132 meters and 7.45 km³ of water."
+        }
+      ],
+      "reasoning": {
+        "heading": "Narrow, but very deep",
+        "steps": [
+          "The loch is about 39 km long, 1.5 wide and 132 meters deep on average: more than 7 km³ of water.",
+          "8.3 billion people at 60 liters each take up only half a cubic kilometer.",
+          "We all fit 15 times over. If Nessie still doesn't show up, it'll be time to think about apologizing to the tourists."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the volume of the loch by that of all humanity.",
+        "rows": [
+          {
+            "label": "Volume of the loch",
+            "value": "7,452,000,000 m³"
+          },
+          {
+            "label": "Inhabitants",
+            "value": "÷ 8,300,678,396"
+          },
+          {
+            "label": "Volume of one person",
+            "value": "÷ 0.06 m³"
+          }
+        ],
+        "result": "Humanities"
+      },
+      "image": {
+        "alt": "Loch Ness, in Scotland, with two tiny boats and the hills in the background"
+      }
+    },
+    "jornada-2027-03-04-3": {
+      "revision": 1,
+      "tag": "Drip, drip, drip",
+      "title": "A faucet drips once a second. How many full bathtubs does it waste in a year?",
+      "detail": "We count 150-liter bathtubs. By day you can't hear it; at three in the morning it sounds like a drum.",
+      "unit": "bathtubs",
+      "math": "3,000 gallons × 3.785 liters = 11,356 liters. Divided by 150: 76 bathtubs.",
+      "assumptions": "The US environmental agency says “more than 3,000 gallons”; we take 3,000. It depends on the size of the drop: with the quarter-milliliter ones its geological survey uses, it would be about 53 bathtubs.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "EPA · Fix a Leak Week",
+          "fact": "A faucet leaking one drop per second can waste more than 3,000 gallons a year."
+        },
+        {
+          "title": "USGS · Drip calculator",
+          "fact": "The US Geological Survey calculates with quarter-milliliter drops: 4,000 per liter."
+        }
+      ],
+      "reasoning": {
+        "heading": "Drop by drop, a swimming pool",
+        "steps": [
+          "A year has about 31.5 million seconds: just as many drops.",
+          "At about three drops per milliliter, that's about 10,500 liters. The official figure is a little higher: about 11,400.",
+          "That's 76 bathtubs. Fixing it usually costs one tiny washer and an afternoon looking for the wrench."
+        ]
+      },
+      "calc": {
+        "intro": "We turn the leak into liters and pour it into bathtubs.",
+        "rows": [
+          {
+            "label": "Water lost per year",
+            "value": "3,000 gallons"
+          },
+          {
+            "label": "Liters per gallon",
+            "value": "× 3.785411784"
+          },
+          {
+            "label": "One bathtub",
+            "value": "÷ 150 liters"
+          }
+        ],
+        "result": "Bathtubs a year"
+      }
+    }
+  }
+}

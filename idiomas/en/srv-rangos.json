@@ -1,0 +1,13 @@
+{
+  "Bronce": "Bronze",
+  "Plata": "Silver",
+  "Oro": "Gold",
+  "Calculista": "Number Cruncher",
+  "Estimador": "Estimator",
+  "Doctorando": "PhD Candidate",
+  "Eminencia": "Eminence",
+  "Científico": "Scientist",
+  "Sin clasificar": "Unranked",
+  "Jugador": "Player",
+  "Jugador bloqueado": "Blocked player"
+}

@@ -1,0 +1,143 @@
+{
+  "id": "2026-12-16",
+  "theme": "Carols in orbit and runaway socks",
+  "questions": {
+    "jornada-2026-12-16-1": {
+      "revision": 1,
+      "tag": "Orbital carol",
+      "title": "How many kilometers did the Gemini 6 spacecraft travel while its astronauts played 20 seconds of “Jingle Bells”?",
+      "detail": "On December 16, 1965, two astronauts reported a strange object from orbit, hinting that it was Santa Claus. Then they pulled out a smuggled harmonica and some jingle bells and started playing.",
+      "unit": "km",
+      "math": "In low orbit you travel at about 7.8 km per second. In 20 seconds: 7.8 × 20 = 156 km.",
+      "assumptions": "The 20 seconds are an assumption. The speed is the average for a low Earth orbit like Gemini 6's.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Jingle Bells",
+          "fact": "Gemini 6 astronauts Tom Stafford and Wally Schirra played the song in space on December 16, 1965."
+        },
+        {
+          "title": "Wikipedia · Low Earth orbit",
+          "fact": "The average speed needed to stay in low orbit is about 7.8 km/s."
+        },
+        {
+          "title": "Smithsonian Magazine · Sixty Years Ago, When Instruments Were Played in Space for the First Time, It Was ‘Jingle Bells’ All the Way",
+          "fact": "Stafford reported an object that looked like a satellite, hinting that it was Santa Claus, and then they played with a harmonica and some jingle bells."
+        }
+      ],
+      "reasoning": {
+        "heading": "A chorus at full speed",
+        "steps": [
+          "To keep from falling, a spacecraft in low orbit has to go almost 8 kilometers per second, about 23 times the speed of sound.",
+          "At 8 km per second, 20 seconds of music is about 160 km.",
+          "At 7.8 km per second it's 156 km: more than three and a half marathons in the time it takes to play a chorus."
+        ]
+      },
+      "calc": {
+        "intro": "We multiply the orbital speed by how long the music lasts.",
+        "rows": [
+          {
+            "label": "Speed in low orbit",
+            "value": "7.8 km/s"
+          },
+          {
+            "label": "Length of the carol",
+            "value": "× 20 s"
+          }
+        ],
+        "result": "Kilometers"
+      },
+      "image": {
+        "alt": "The black and white Gemini 7 capsule floating in orbit above the Earth, photographed from Gemini 6"
+      }
+    },
+    "jornada-2026-12-16-2": {
+      "revision": 1,
+      "tag": "Runaway socks",
+      "title": "How many socks does a person lose over 80 years of life?",
+      "detail": "We mean the ones that go into the washing machine and never come back. Each sock counts separately, because they never run off in pairs.",
+      "unit": "socks",
+      "math": "A study worked out that we lose 1.3 socks a month. 1.3 × 12 × 80 = 1,248.",
+      "assumptions": "The figure comes from a survey of 2,000 people in the United Kingdom, commissioned by a washing machine maker. We assume the same rate from the day you're born.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Samsung · Mystery of missing socks is solved",
+          "fact": "Each participant lost an average of 1.3 socks a month, more than 15 a year."
+        }
+      ],
+      "reasoning": {
+        "heading": "From one drawer to a lifetime",
+        "steps": [
+          "Almost everyone has a drawer of widowed socks. The study put a number on the mystery: a little over one a month.",
+          "At one a month it would be 12 a year and about 960 in 80 years; the actual figure is a bit higher.",
+          "At 1.3 a month you get 1,248 socks: more than three years of wearing a new odd one every day."
+        ]
+      },
+      "calc": {
+        "intro": "We go from a month to a year and from a year to a lifetime.",
+        "rows": [
+          {
+            "label": "Socks lost per month",
+            "value": "1.3"
+          },
+          {
+            "label": "Months in a year",
+            "value": "× 12"
+          },
+          {
+            "label": "Years of life",
+            "value": "× 80"
+          }
+        ],
+        "result": "Socks lost"
+      }
+    },
+    "jornada-2026-12-16-3": {
+      "revision": 1,
+      "tag": "Tomato runner",
+      "title": "If ketchup ran a marathon at the speed it leaves the bottle, how many days would it take to reach the finish line?",
+      "detail": "Heinz measures the speed of its ketchup: if it flows too fast, it fails the test. No water stations, and no fries along the way.",
+      "unit": "days",
+      "math": "At 0.045 km/h, the 42.195 km of a marathon take about 938 hours, or about 39 days.",
+      "assumptions": "We use the maximum speed the brand allows, 0.028 miles per hour, and assume it keeps going without a break.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Heinz · Sustainability",
+          "fact": "The ketchup must leave the bottle at no more than 0.028 miles per hour."
+        },
+        {
+          "title": "Empack Madrid · Heinz ketchup has an official starting speed",
+          "fact": "0.028 miles per hour is about 0.045 km/h."
+        }
+      ],
+      "reasoning": {
+        "heading": "The sauce that's never in a hurry",
+        "steps": [
+          "Good ketchup is thick on purpose: it moves about 45 meters an hour, more or less like a patient snail.",
+          "At 45 meters an hour, one kilometer takes almost a full day; 42 km will be about 40 days.",
+          "The exact math gives 39 days. An amateur runner finishes in four hours: the ketchup would get there more than a month later."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the distance by the speed and turn it into days.",
+        "rows": [
+          {
+            "label": "One marathon",
+            "value": "42.195 km"
+          },
+          {
+            "label": "Ketchup speed",
+            "value": "÷ 0.045 km/h"
+          },
+          {
+            "label": "Hours in a day",
+            "value": "÷ 24 h"
+          }
+        ],
+        "result": "Days of running"
+      }
+    }
+  }
+}

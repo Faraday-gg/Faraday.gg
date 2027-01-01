@@ -1,0 +1,151 @@
+{
+  "id": "2027-02-24",
+  "theme": "Heists, birthdays and ice",
+  "questions": {
+    "jornada-2027-02-24-1": {
+      "revision": 1,
+      "tag": "Bella ciao, bye-bye back",
+      "title": "In the first heist of “Money Heist,” the gang gets away with 984 million euros in 50-euro bills. How many metric tons did they weigh?",
+      "detail": "They were unmarked bills, fresh off the press at Madrid's Royal Mint. The Professor's plan had thought of everything except their backs.",
+      "unit": "metric tons",
+      "math": "984 million ÷ 50 = 19.68 million bills. At 1 gram each: 19.7 metric tons.",
+      "assumptions": "A €50 bill weighs about one gram; we round it.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Money Heist",
+          "fact": "In the first heist they print and take 984 million euros."
+        },
+        {
+          "title": "Forbes Argentina · Money Heist in numbers",
+          "fact": "The bills the robbers make at the Royal Mint of Spain are 50-euro ones."
+        }
+      ],
+      "reasoning": {
+        "heading": "The police weren't the problem",
+        "steps": [
+          "A million euros in 50s is 20,000 bills: 20 kilos, one full suitcase.",
+          "A billion would be a thousand suitcases like that. Here it's 984.",
+          "They weighed 19.7 metric tons, more than three elephants. No wonder they dug a tunnel: it was never going out the door."
+        ]
+      },
+      "calc": {
+        "intro": "We count the bills and weigh them.",
+        "rows": [
+          {
+            "label": "Money stolen",
+            "value": "€984,000,000"
+          },
+          {
+            "label": "Value of one bill",
+            "value": "÷ €50"
+          },
+          {
+            "label": "Weight of one bill",
+            "value": "× 1 g"
+          },
+          {
+            "label": "Grams per metric ton",
+            "value": "÷ 1,000,000"
+          }
+        ],
+        "result": "Metric tons of bills"
+      }
+    },
+    "jornada-2027-02-24-2": {
+      "revision": 1,
+      "tag": "Eat my shorts!",
+      "title": "If Bart Simpson had birthdays like everyone else, how old would he be today?",
+      "detail": "He was 10 when the show premiered in December 1989, and there he still is, in fourth grade. Do the math carefully: it isn't December yet.",
+      "unit": "years",
+      "math": "From December 1989 to today, February 2027, is 37 full years. 10 + 37 = 47.",
+      "assumptions": "We count exactly 10 years old on premiere day. The earlier shorts, from 1987, don't count.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Bart Simpson",
+          "fact": "The character is ten years old and is Homer and Marge's eldest child."
+        },
+        {
+          "title": "Wikipedia · The Simpsons",
+          "fact": "The show premiered on December 17, 1989."
+        }
+      ],
+      "reasoning": {
+        "heading": "Older than his dad",
+        "steps": [
+          "More than 37 years have gone by and Bart still hasn't moved up a grade.",
+          "The catch is the month: it won't be 38 until December 2027.",
+          "He'd be 47, several years older than Homer, who's around 39. And he'd finally understand why his dad kept chasing him."
+        ]
+      },
+      "calc": {
+        "intro": "We add the full years gone by to his age.",
+        "rows": [
+          {
+            "label": "Age at the premiere",
+            "value": "10"
+          },
+          {
+            "label": "December 1989 to December 2026",
+            "value": "+ 37"
+          }
+        ],
+        "result": "Bart's age"
+      }
+    },
+    "jornada-2027-02-24-3-v2": {
+      "revision": 1,
+      "tag": "Ice for your soda",
+      "title": "Iceberg A23a once weighed almost a trillion metric tons. Melted, how many years of drinking water would it give all of humanity?",
+      "detail": "A trillion is a 1 with twelve zeros. It was the biggest in the world, twice the size of London, and it has since broken to pieces.",
+      "unit": "years",
+      "math": "A trillion metric tons is a quadrillion liters. At 2 liters per person per day: 165 years.",
+      "assumptions": "We round the weight to a trillion. The population is the UN's estimate for 2026. Two liters a day is what a person drinks, not counting cooking or showers.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "CBS News · World's largest iceberg weighs almost 1 trillion tons",
+          "fact": "Iceberg A23a weighed almost a trillion metric tons."
+        },
+        {
+          "title": "Worldometer · World Population by Year (UN data)",
+          "fact": "In 2026 there are 8,300,678,396 people in the world."
+        }
+      ],
+      "reasoning": {
+        "heading": "The biggest glass in the world",
+        "steps": [
+          "A metric ton of ice turns into a thousand liters of fresh water, with no salt at all.",
+          "All of humanity drinks about 16.6 billion liters a day.",
+          "There'd be water for 165 years. The problem is the usual one: who goes to get it, and with what straw."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the iceberg's water by what we drink.",
+        "rows": [
+          {
+            "label": "Water in the iceberg",
+            "value": "1,000 trillion L"
+          },
+          {
+            "label": "Inhabitants",
+            "value": "÷ 8,300,678,396"
+          },
+          {
+            "label": "Liters a day",
+            "value": "÷ 2"
+          },
+          {
+            "label": "Days in a year",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Years of water"
+      },
+      "image": {
+        "alt": "A long, flat iceberg, similar to the one in the question, floating in the Southern Ocean"
+      }
+    }
+  }
+}

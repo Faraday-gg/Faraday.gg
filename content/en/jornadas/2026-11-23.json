@@ -1,0 +1,155 @@
+{
+  "id": "2026-11-23",
+  "theme": "A reef, banknotes, and a telescope",
+  "questions": {
+    "jornada-2026-11-23-1": {
+      "revision": 1,
+      "tag": "Undersea league",
+      "title": "How many soccer fields fit in the Great Barrier Reef?",
+      "detail": "Regulation fields of 105 × 68 m, laid side by side with no gaps over the entire area of the marine park. The fish are the crowd.",
+      "unit": "fields",
+      "math": "The Great Barrier Reef covers about 344,400 km², that is, 344,400,000,000 m². A 105 × 68 m field is 7,140 m². 344,400,000,000 ÷ 7,140 ≈ 48.2 million fields.",
+      "assumptions": "We use the area of the protected zone (344,400 km²), which includes open sea between the reefs, not just the coral. A 105 × 68 m field, the size recommended by FIFA.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Great Barrier Reef",
+          "fact": "It covers about 344,400 km² and stretches for more than 2,300 km."
+        },
+        {
+          "title": "LALIGA · History of the Santiago Bernabéu",
+          "fact": "The playing field measures 105 × 68 m, the size FIFA recommends."
+        }
+      ],
+      "reasoning": {
+        "heading": "From square kilometers to fields",
+        "steps": [
+          "The reef is more than 2,000 km long and more than 100 km wide on average: on the order of 300,000 km².",
+          "A field takes up about 7,000 m², so about 140 fit in a km². 300,000 × 140 ≈ 42 million fields.",
+          "With 344,400 km² and fields of 7,140 m² you get 48.2 million fields: a very, very long championship."
+        ]
+      },
+      "calc": {
+        "intro": "The reef's entire area, in regulation fields.",
+        "rows": [
+          {
+            "label": "Area of the reef",
+            "value": "344,400 km²"
+          },
+          {
+            "label": "In square meters",
+            "value": "= 344,400,000,000 m²"
+          },
+          {
+            "label": "One 105 × 68 m field",
+            "value": "÷ 7,140 m²"
+          }
+        ],
+        "result": "Soccer fields"
+      },
+      "image": {
+        "alt": "Aerial view of the Great Barrier Reef: turquoise patches of reef and a white sandbank in the middle of the blue sea, stretching to the horizon"
+      }
+    },
+    "jornada-2026-11-23-2": {
+      "revision": 1,
+      "tag": "Banknotes to the Moon",
+      "title": "If you laid every 100-dollar bill in the world end to end, how many times would you reach the Moon?",
+      "detail": "Bills laid lengthwise, one after another, in a straight line. Count one-way trips only, at the average distance to the Moon.",
+      "unit": "trips to the Moon",
+      "math": "There are 19.9 billion $100 bills in circulation. Each one is 6.14 inches (15.6 cm) long. 19,900,000,000 × 15.6 cm ≈ 3.1 million km. Divided by the 384,400 km to the Moon: about 8.1 times.",
+      "assumptions": "Bills in circulation as of December 31, 2025. We measure the bills lengthwise, with no gaps between them.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Federal Reserve · Currency in Circulation: Volume",
+          "fact": "As of December 31, 2025, there were 19.9 billion $100 bills in circulation."
+        },
+        {
+          "title": "U.S. Currency Education Program · $100 note",
+          "fact": "Since 1929, Federal Reserve notes have measured 6.14 × 2.61 inches."
+        },
+        {
+          "title": "NASA · Moon facts",
+          "fact": "The Moon is an average of 384,400 km away."
+        }
+      ],
+      "reasoning": {
+        "heading": "Lots of short bills",
+        "steps": [
+          "A bill is about 15 cm long. The $100 is the most common bill in circulation: tens of billions of them.",
+          "20 billion × 15 cm = 3 billion meters: 3 million km. The Moon is about 400,000 km away: about 7 or 8 times.",
+          "With 19.9 billion bills of 15.6 cm you get 3.1 million km: 8.1 trips to the Moon."
+        ]
+      },
+      "calc": {
+        "intro": "Every 100-dollar bill, one after another.",
+        "rows": [
+          {
+            "label": "$100 bills in circulation",
+            "value": "19,900,000,000"
+          },
+          {
+            "label": "Length of a bill",
+            "value": "× 15.6 cm"
+          },
+          {
+            "label": "The full line",
+            "value": "= 3,103,524 km"
+          },
+          {
+            "label": "Distance to the Moon",
+            "value": "÷ 384,400 km"
+          }
+        ],
+        "result": "Trips to the Moon"
+      }
+    },
+    "jornada-2026-11-23-3": {
+      "revision": 1,
+      "tag": "Mirror with extra cheese",
+      "title": "How many 40 cm pizzas would match the area of a disc as wide as the main mirror of Chile's ELT?",
+      "detail": "Imagine that the 39 m outline of the primary mirror of the Extremely Large Telescope is a solid disc, with no central hole. Compare its area with that of round 40 cm pizzas.",
+      "unit": "pizzas",
+      "math": "ESO gives 39 m as the approximate diameter. When you compare two discs, area scales with the square of the diameter: (39 ÷ 0.40)² ≈ 9,506 equivalent pizzas.",
+      "assumptions": "We use an ideal disc with the outer diameter. The actual mirror is segmented and has a central hole, so it collects light over a smaller area. We compare areas, without trying to tile a circle with pizzas.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "ESO · ELT, primary mirror M1",
+          "fact": "The nominal diameter of the primary mirror is 39 m; it is made up of 798 segments."
+        },
+        {
+          "title": "ESO · Optical design of the ELT",
+          "fact": "The optical design sheet lists a central obstruction of 11.1 m in the primary."
+        }
+      ],
+      "reasoning": {
+        "heading": "Scale up the diameter and the area grows twice over",
+        "steps": [
+          "ESO describes a segmented mirror of about 39 m. For this calculation, we draw a disc of that diameter around it and ignore the central opening.",
+          "Each pizza is 0.40 m wide. Along the diameter you can fit 97.5 pizza widths. Area grows in both width and length: we square 97.5.",
+          "The result is around 9,500. If you subtracted just a central disc of 11.1 m, you'd lose about 770 equivalent pizzas; it still wouldn't be an exact measure of the glass."
+        ]
+      },
+      "calc": {
+        "intro": "We compare two ideal discs: the 39 m outer outline and a 40 cm pizza.",
+        "rows": [
+          {
+            "label": "Outer diameter of the model",
+            "value": "39 m"
+          },
+          {
+            "label": "Diameter of the pizza",
+            "value": "÷ 0.40 m"
+          },
+          {
+            "label": "Ratio of areas",
+            "value": "= (39 ÷ 0.40)²"
+          }
+        ],
+        "result": "Family-size pizzas"
+      }
+    }
+  }
+}

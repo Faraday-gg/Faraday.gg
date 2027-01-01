@@ -1,0 +1,136 @@
+{
+  "id": "2026-11-25",
+  "theme": "Tortoises, huaraches, and a skyscraper",
+  "questions": {
+    "jornada-2026-11-25-1": {
+      "revision": 2,
+      "tag": "Tortoises by weight",
+      "title": "How many Galápagos giant tortoises weigh as much as a Volkswagen Beetle?",
+      "detail": "Very large males, at the maximum weight given by the San Diego Zoo, against the classic Beetle (the “vocho” in Mexico). The tortoises refuse to get on the scale all at once.",
+      "unit": "tortoises",
+      "math": "The Beetle weighs between 730 and 930 kg depending on the version: 830 kg on average. A very large male giant tortoise weighs 260 kg. 830 ÷ 260 ≈ 3.2 tortoises.",
+      "assumptions": "We take the midpoint of the Beetle's weight and the maximum weight the San Diego Zoo gives for a male. With smaller tortoises you'd need more. The heaviest ever measured reached 417 kg: about two of those would do.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "San Diego Zoo · Galápagos Giant Tortoise",
+          "fact": "Male Galápagos giant tortoises weigh up to 260 kg."
+        },
+        {
+          "title": "Wikipedia · Volkswagen Beetle",
+          "fact": "The Beetle (Type 1) has a curb weight of 730 to 930 kg; the last one was built in Puebla, Mexico, in 2003."
+        },
+        {
+          "title": "Guinness World Records · Largest tortoise (specimen)",
+          "fact": "The largest tortoise ever measured, a Galápagos specimen named Goliath, weighed 417 kg."
+        }
+      ],
+      "reasoning": {
+        "heading": "A small car and some enormous tortoises",
+        "steps": [
+          "A small old car weighs a little under a metric ton; an adult giant tortoise, a few hundred kilos.",
+          "With an 800 kg car and a 250 kg tortoise, you get about 3.2 tortoises.",
+          "With an 830 kg car and a 260 kg tortoise, you also get 3.2: a little over three tortoises per Beetle."
+        ]
+      },
+      "calc": {
+        "intro": "The weight of the car divided by that of a very large male tortoise.",
+        "rows": [
+          {
+            "label": "Beetle (average of 730 and 930 kg)",
+            "value": "830 kg"
+          },
+          {
+            "label": "Very large male tortoise",
+            "value": "÷ 260 kg"
+          }
+        ],
+        "result": "Tortoises"
+      }
+    },
+    "jornada-2026-11-25-2": {
+      "revision": 1,
+      "tag": "Long-distance sandals",
+      "title": "How many steps does a Rarámuri woman take in a 100 km race in huaraches?",
+      "detail": "Think of Lorena Ramírez, a runner from Mexico's Rarámuri people, who in 2025 finished the Hong Kong 100 ultramarathon, actually 103 km long, in sandals and a traditional skirt. Each step is as long as an average female runner's.",
+      "unit": "steps",
+      "math": "Female recreational runners take steps of 0.91 m on average. 100 km is 100,000 m: 100,000 ÷ 0.91 ≈ 109,890 steps.",
+      "assumptions": "Average step of female recreational runners on a treadmill, at a comfortable pace. In a 26-hour ultramarathon you walk some of the way and your steps get shorter, so the real number would be higher.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Claro Sports · Lorena Ramírez completes the Hong Kong ultramarathon",
+          "fact": "The Rarámuri runner finished the Hong Kong 100 ultramarathon (January 2025) in huaraches in 26:02:12. The article rounds the course to 100 km."
+        },
+        {
+          "title": "Malisoux et al. (2023) · Orthopaedic Journal of Sports Medicine",
+          "fact": "Among 860 recreational runners, the women's average step is 0.91 m (1.07 m for men), at 164 steps per minute."
+        },
+        {
+          "title": "South China Morning Post · HK100 records smashed in men's, women's races",
+          "fact": "In January 2025, the main race of the Hong Kong 100 was 103 km long."
+        }
+      ],
+      "reasoning": {
+        "heading": "Meter by meter",
+        "steps": [
+          "When you run, each step is about a meter long.",
+          "100 km is 100,000 m: about 100,000 steps.",
+          "With a female runner's average step, 0.91 m, you get 109,890 steps. Spread over 26 hours, the time Lorena Ramírez took, that would be about 4,200 an hour."
+        ]
+      },
+      "calc": {
+        "intro": "The race distance divided by the length of a step.",
+        "rows": [
+          {
+            "label": "Race distance",
+            "value": "100,000 m"
+          },
+          {
+            "label": "One runner's step",
+            "value": "÷ 0.91 m"
+          }
+        ],
+        "result": "Steps"
+      }
+    },
+    "jornada-2026-11-25-3": {
+      "revision": 1,
+      "tag": "The human elevator",
+      "title": "How many floors per minute did the record-holder climb in the Empire State Building stair race?",
+      "detail": "The annual race climbs 1,576 steps to the 86th floor. The record-holder did it with no elevator, no photo stop, and, we assume, no breath left.",
+      "unit": "floors per minute",
+      "math": "Paul Crake climbed the 86 floors in 9 min 33 s, that is, 9.55 minutes. 86 ÷ 9.55 ≈ 9.0 floors per minute.",
+      "assumptions": "Average pace over the whole climb; we count the race's 86 floors as equal.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Guinness World Records · Fastest run up the Empire State Building (male)",
+          "fact": "Paul Crake (Australia) climbed the 1,576 steps to the 86th floor in 9 min 33 s on February 4, 2003."
+        }
+      ],
+      "reasoning": {
+        "heading": "Floors divided by minutes",
+        "steps": [
+          "Walking up 86 floors takes half an hour or more; a champion does it in about 10 minutes.",
+          "86 floors in 10 minutes is about 8 or 9 floors per minute.",
+          "With the record of 9 min 33 s you get 9 floors per minute: about 2.75 steps every second."
+        ]
+      },
+      "calc": {
+        "intro": "The race's floors divided by the record time.",
+        "rows": [
+          {
+            "label": "Floors in the race",
+            "value": "86"
+          },
+          {
+            "label": "Record time (9 min 33 s)",
+            "value": "÷ 9.55 min"
+          }
+        ],
+        "result": "Floors per minute"
+      }
+    }
+  }
+}

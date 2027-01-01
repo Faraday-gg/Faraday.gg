@@ -1,0 +1,136 @@
+{
+  "id": "2027-02-20",
+  "theme": "Chickens, emojis and ransoms",
+  "questions": {
+    "jornada-2027-02-20-1-v2": {
+      "revision": 1,
+      "tag": "We're outnumbered",
+      "title": "How many chickens are there in the world for every person?",
+      "detail": "It's the most numerous bird on the planet, by a very long way. So far, they haven't gotten organized.",
+      "unit": "chickens",
+      "math": "27.681 billion birds ÷ 8.301 billion people = 3.3.",
+      "assumptions": "These are the birds alive at any one time, with data from 2024, the latest year published. The population is for 2026. Many more are raised over a year.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "FAO (FAOSTAT), via Statistics of the World · Chickens, number of birds",
+          "fact": "In 2024 there were 27,680,730,000 chickens in the world."
+        },
+        {
+          "title": "Worldometer · World Population by Year",
+          "fact": "The world population in 2026 is 8,300,678,396 people."
+        }
+      ],
+      "reasoning": {
+        "heading": "A planet of feathers",
+        "steps": [
+          "At one per person there'd be 8.3 billion. There are more than three times as many.",
+          "No other bird comes close: house sparrows are estimated at about 1.6 billion.",
+          "That's 3.3 each. If they ever reach an agreement, we're in trouble."
+        ]
+      },
+      "calc": {
+        "intro": "We divide one population by the other.",
+        "rows": [
+          {
+            "label": "Chickens",
+            "value": "27,680,730,000"
+          },
+          {
+            "label": "People",
+            "value": "÷ 8,300,678,396"
+          }
+        ],
+        "result": "Chickens per person"
+      }
+    },
+    "jornada-2027-02-20-2": {
+      "revision": 1,
+      "tag": "An emoji a day",
+      "title": "Using a different emoji every day, how many years would it take you to try them all?",
+      "detail": "Counting skin tones, flags and that one nobody knows what to do with. In practice, you always use the same five.",
+      "unit": "years",
+      "math": "3,972 emojis ÷ 365 = 10.9 years.",
+      "assumptions": "Official emojis in the 2026 version, counting every variant. A few more are added each year.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Emoji",
+          "fact": "As of Unicode 18.0 there are 3,972 emojis, counting variants."
+        }
+      ],
+      "reasoning": {
+        "heading": "A decade of little faces",
+        "steps": [
+          "The count climbs fast because a single waving hand has six versions, depending on skin tone.",
+          "At one a day, you use up 365 in a year.",
+          "It would take you 10.9 years. Good luck on the day you get the flag of an uninhabited island."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the emojis by the days in a year.",
+        "rows": [
+          {
+            "label": "Official emojis",
+            "value": "3,972"
+          },
+          {
+            "label": "Days in a year",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Years of emojis"
+      }
+    },
+    "jornada-2027-02-20-3": {
+      "revision": 1,
+      "tag": "Atahualpa's ransom",
+      "title": "The Inca emperor Atahualpa offered to fill a room with gold in exchange for his freedom. Melted down, how many millimeters thick would that gold be on the floor?",
+      "detail": "It happened in Cajamarca, Peru, in 1532. Jewelry and vessels were gathered from all over the empire: 6,087 kg of gold. We assume a room of 7.3 × 5.5 meters.",
+      "unit": "mm",
+      "math": "6,087 kg of gold take up 0.315 m³. Spread over 40 m² of floor: 7.9 mm.",
+      "assumptions": "The room is an assumption: witnesses give anything from about 6 × 4.6 meters to 9 × 10.7. The gold was 22.5 karat, but we count it as pure, at 19,300 kg per cubic meter.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "El Comercio · Hunters of Inca treasure",
+          "fact": "The melted-down ransom came to 6,087 kg of 22.5-karat gold and 11,793 kg of silver."
+        },
+        {
+          "title": "PBS · Conquistadors, Pizarro",
+          "fact": "Atahualpa offered to fill a room. Jerez describes it as 22 × 17 feet, Mena as 25 × 15, Hernando Pizarro as 30 × 35 and Ruiz de Arce as 20 × 15."
+        }
+      ],
+      "reasoning": {
+        "heading": "A room full of air",
+        "steps": [
+          "With whole vessels and masks, the room looked full as high as a hand could reach.",
+          "Once melted, it was nearly all empty space: the gold would fit in a couple of bathtubs.",
+          "The layer would be 7.9 millimeters thick. Atahualpa kept his word; Pizarro took the ransom and never let him go."
+        ]
+      },
+      "calc": {
+        "intro": "We turn the gold into volume and spread it across the floor.",
+        "rows": [
+          {
+            "label": "Gold from the ransom",
+            "value": "6,087 kg"
+          },
+          {
+            "label": "Weight of 1 m³ of gold",
+            "value": "÷ 19,300 kg"
+          },
+          {
+            "label": "Floor of the room",
+            "value": "÷ 40.15 m²"
+          },
+          {
+            "label": "Millimeters per meter",
+            "value": "× 1,000"
+          }
+        ],
+        "result": "Millimeters of gold"
+      }
+    }
+  }
+}

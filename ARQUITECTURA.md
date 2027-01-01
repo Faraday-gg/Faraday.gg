@@ -46,6 +46,7 @@ Una ruta con más de un nivel tiene que estar en `rewrites` de `vercel.json`, y 
 Cada `.js` puede tener al lado un `.css` con su mismo nombre. `dist/index.html` es la página del juego y carga los archivos en orden: unos usan variables globales de otros. Las legales están aparte, en `dist/legal/`.
 
 **Base y pantallas comunes**
+- `dist/i18n.js`: idioma de la web; va el primero. `dist/i18n/en.js`: el inglés, generado ([idiomas](docs/modulos/idiomas.md))
 - `dist/app.js`: el reto, el bloc, la navegación y la protección contra dobles toques
 - `dist/community.js`: cliente de la API, jugador, gráficos y resultados
 - `dist/auth.js`: inicio de sesión y «Tu cuenta»
@@ -65,6 +66,8 @@ Cada `.js` puede tener al lado un `.css` con su mismo nombre. `dist/index.html` 
 - `dist/round-timer.js`: reloj del reto, Traza y Archivo Vivo
 - `dist/reactions.js`: el avatar junto a la pregunta · `dist/casi.js`: momento «¡Casi casi!»
 - `dist/pistas.js`: una pista por pregunta
+- `dist/medidas.js`: en qué unidades se puede responder a cada pregunta y sus conversiones, sin pantalla
+- `dist/unidades.js`, `dist/unidades.css`: el selector de unidad de la casilla en el reto y los duelos, y las cifras del resultado en la unidad elegida
 - `dist/share-card.js`: imagen para compartir el día o un duelo
 
 **Traza, Ascensión y Archivo Vivo**
@@ -123,11 +126,14 @@ Cada `.js` puede tener al lado un `.css` con su mismo nombre. `dist/index.html` 
 - `dist/app-ios-pantallas.js`: recarga, avisos de red y vibración
 - `dist/app-ios-plus.js`: Plus con la compra de Apple · `dist/app-ios-valorar.js`: cuándo se pide la valoración
 
-Además: `dist/assets/` (fotos), `dist/fonts/` (tipografías con su licencia) y `dist/legal/` (páginas legales y desistimiento).
+Además: `dist/assets/` (fotos), `dist/fonts/` (tipografías con su licencia) y `dist/legal/` (páginas legales y desistimiento; en inglés, `dist/legal/en/`).
 
 ## Mapa: el servidor (`lib/`)
 
 **Base**
+- `lib/idioma.mjs`: el idioma de cada petición y las etiquetas para traducir ([idiomas](docs/modulos/idiomas.md)) · `lib/idiomas-en.mjs`: el inglés del servidor, generado
+- `lib/contenido-idioma.mjs`: las preguntas en inglés (`content/en/`), puestas encima al responder
+- `lib/juegos-idioma.mjs`: Ascensión y Traza en inglés, igual · `lib/ascension-ingles.mjs`: plurales, artículos y palabras corrientes del inglés para comparar respuestas
 - `lib/api.mjs`: todas las rutas
 - `lib/stores.mjs`: almacén local y de Supabase
 - `lib/auth.mjs`: sesión con Supabase Auth
@@ -182,6 +188,8 @@ Además: `dist/assets/` (fotos), `dist/fonts/` (tipografías con su licencia) y 
 - `scripts/ios/preparar-web.mjs`, `scripts/ios/textos.mjs`: copia de la web para la app y textos que no pueden ir
 - `scripts/ios/simulador.mjs`, `scripts/ios/capturas.mjs`: iPhone simulado y capturas de la tienda
 - `scripts/ios/simulador/apple.mjs`, `scripts/ios/simulador/cuentas.mjs`, `scripts/ios/simulador/letra.mjs`, `scripts/ios/simulador/telefono.mjs`, `scripts/ios/simulador/tienda.mjs`: piezas de ese simulador
+- `scripts/idiomas.mjs`: textos sin marcar o sin traducir y diccionarios del inglés (`idiomas/en/`); `scripts/idiomas-lector.mjs`: su lector de JavaScript y HTML
+- `scripts/idiomas-contenido.mjs`: comprueba las preguntas traducidas al inglés (`content/en/`): forma, revisión y cifras
 - `scripts/documentos.mjs`: genera el índice de decisiones
 - `scripts/ios/legales.mjs`: titular en los textos legales de la app
 - `content/`: jornadas y bancos privados · `research/`: fuentes y preparación editorial

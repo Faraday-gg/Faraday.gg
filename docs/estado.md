@@ -1,6 +1,6 @@
 # Cómo está todo hoy
 
-**Repasado:** 2026-12-31
+**Repasado:** 2027-01-01
 
 Esta página se **cambia**, no crece: se borra lo que deja de ser verdad. Cómo se llegó aquí está en el [historial](historial.md) y el porqué, en las [decisiones](decisiones/README.md).
 
@@ -16,6 +16,7 @@ Esta página se **cambia**, no crece: se borra lo que deja de ser verdad. Cómo 
 | --- | --- | --- |
 | Reto diario, Traza, Ascensión, Archivo Vivo, duelos, Salón, ligas, amigos, armario, mercado y pase | Encendido | Nada |
 | Retos escritos a mano | Hasta el 28-3-2027 (`content/jornadas/`) | Los que siguen |
+| El juego en inglés, en la web y en la app | Encendido. Por defecto sale en español; el inglés se elige en el pie de la portada, en «Tu cuenta» o con `?idioma=en` | Que lo lea alguien de habla inglesa: [idiomas](modulos/idiomas.md) |
 | Entrar con Google | Encendido, pero **sin confirmar que vuelva a la dirección actual** de la web | Probarlo. Si acaba en `faraday-gg.vercel.app`, se arregla en [Supabase](servicios.md#supabase) |
 | Entrar con un código por correo | A medias: solo llega a direcciones del equipo de Supabase | Dominio y Brevo |
 | Avisos de amigos y duelos en la web | Encendidos | Ver llegar uno de verdad |
@@ -24,8 +25,8 @@ Esta página se **cambia**, no crece: se borra lo que deja de ser verdad. Cómo 
 | Datos del titular en los textos legales | Sin poner | Las variables `LEGAL_…` |
 | Página para resolver denuncias (`/api/denuncias`) | Apagada; responde 404 | `MODERATION_EMAILS`: [guía](plus-web.md#correo-de-las-denuncias) |
 | Entrar con Apple, y avisos de amigos y duelos en el iPhone | Apagados. Los recordatorios del propio teléfono no dependen de esto | Cuenta de Apple y sus claves: [guía](publicar-app-iphone.md) |
-| Preguntas de la comunidad | En pausa: ni se propone, ni se vota, ni se cobra. Al encenderlo, cada lunes es suyo | Una migración y la clave de OpenAI: [guía](mejoras/activar-jornada-diaria.md) |
-| Retos escritos por OpenAI | Hechos y sin activar. Harán falta desde el 29-3-2027 | Lo mismo que la fila de arriba |
+| Preguntas de la comunidad | Encendidas: cada lunes es suyo, si hay preguntas con votos | Ver salir bien el primer lunes: [qué mirar](mejoras/activar-jornada-diaria.md) |
+| Retos escritos por OpenAI | Encendidos, pero solo escriben desde el 29-3-2027, cuando acaban los escritos a mano. Desde ese día gastan aunque no juegue nadie | Saldo en OpenAI o más retos a mano |
 | Lobby 3D de la portada | Retirado; el código sigue en el repositorio | Nada: no se va a encender |
 
 ## Qué viene, por orden

@@ -3,19 +3,20 @@
 // y el resultado «+18 PR» con su animación al subir o bajar. El rango se recuerda en este navegador solo para pintarlo
 // al momento; manda lo que diga el servidor.
 (()=>{
+  const t=window.I18n?.de('ranked')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
   const KEY='casi-casi:rango:',MIN_LEVEL=10; // mismo umbral que lib/rangos.mjs (RANKED_MIN_LEVEL) y las apuestas
   const saved={get(key,fallback){try{return JSON.parse(localStorage.getItem(KEY+key))??fallback}catch{return fallback}},set(key,value){try{localStorage.setItem(KEY+key,JSON.stringify(value))}catch{}}};
-  const int=n=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:0,useGrouping:'always'}).format(n);
+  const int=n=>new Intl.NumberFormat(window.I18n?.locale||'es-ES',{maximumFractionDigits:0,useGrouping:'always'}).format(n);
   const RANKS={
-    bronce:{name:'Bronce',color:'#b0703f',line:'Todo el mundo empieza contando con los dedos.'},
-    plata:{name:'Plata',color:'#8d9aa8',line:'Ya sabes si algo son cientos o millones.'},
-    oro:{name:'Oro',color:'#d29a1e',line:'Aciertas el orden de magnitud casi siempre.'},
-    calculista:{name:'Calculista',color:'#1f9a8a',line:'Haces la cuenta de cabeza antes de que el rival abra la calculadora.'},
-    estimador:{name:'Estimador',color:'#2f74d0',line:'Lo tuyo es el ≈: no sabes la cifra, pero la clavas.'},
-    doctorando:{name:'Doctorando',color:'#7a4cd0',line:'Cuatro años de tesis para responder «depende», pero con intervalo de confianza.'},
-    eminencia:{name:'Eminencia',color:'#c43d6c',line:'Te citan en las sobremesas: «lo ha dicho una eminencia».'},
-    cientifico:{name:'Científico',color:'#ff5a36',line:'La cumbre: sin divisiones, solo puntos y la clasificación.'},
-    'sin-rango':{name:'Sin clasificar',color:'#8a8f98',line:'Juega 5 partidas de posicionamiento para conocer tu rango.'}
+    bronce:{name:t('Bronce'),color:'#b0703f',line:t('Todo el mundo empieza contando con los dedos.')},
+    plata:{name:t('Plata'),color:'#8d9aa8',line:t('Ya sabes si algo son cientos o millones.')},
+    oro:{name:t('Oro'),color:'#d29a1e',line:t('Aciertas el orden de magnitud casi siempre.')},
+    calculista:{name:t('Calculista'),color:'#1f9a8a',line:t('Haces la cuenta de cabeza antes de que el rival abra la calculadora.')},
+    estimador:{name:t('Estimador'),color:'#2f74d0',line:t('Lo tuyo es el ≈: no sabes la cifra, pero la clavas.')},
+    doctorando:{name:t('Doctorando'),color:'#7a4cd0',line:t('Cuatro años de tesis para responder «depende», pero con intervalo de confianza.')},
+    eminencia:{name:t('Eminencia'),color:'#c43d6c',line:t('Te citan en las sobremesas: «lo ha dicho una eminencia».')},
+    cientifico:{name:t('Científico'),color:'#ff5a36',line:t('La cumbre: sin divisiones, solo puntos y la clasificación.')},
+    'sin-rango':{name:t('Sin clasificar'),color:'#8a8f98',line:t('Juega 5 partidas de posicionamiento para conocer tu rango.')}
   };
   // Icono de cada rango, en blanco sobre el escudo (viewBox 48×56, centro en 24,27).
   const S='fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
@@ -39,9 +40,9 @@
     const crown=id==='cientifico'?`<path d="M14 6l5 4 5-6 5 6 5-4-1.5 7h-17z" fill="#ffd25e" stroke="#7a2a12" stroke-width="1"/>`:'';
     return `<svg class="ranked-badge" data-rank="${id}" viewBox="0 0 48 56" width="${size}" height="${Math.round(size*56/48)}" ${label?`role="img" aria-label="${escapeHtml(rank?.label||info.name)}"`:'aria-hidden="true"'}><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${info.color}" stop-opacity=".72"/><stop offset=".55" stop-color="${info.color}"/><stop offset="1" stop-color="#20263066"/></linearGradient></defs><path d="M24 3l20 7v17c0 13-9 22-20 27C13 49 4 40 4 27V10z" fill="${info.color}"/><path d="M24 3l20 7v17c0 13-9 22-20 27C13 49 4 40 4 27V10z" fill="url(#${g})" stroke="#20263055" stroke-width="1.5"/><path d="M24 7.5l16 5.6V27c0 10.4-7 17.7-16 22-9-4.3-16-11.6-16-22V13.1z" fill="none" stroke="#ffffff55" stroke-width="1.2"/>${ICONS[id]}${marks}${crown}</svg>`;
   }
-  const text=rank=>!rank||rank.placing?`Sin clasificar${rank?.placementLeft?` · ${rank.placementLeft} de posicionamiento`:''}`:rank.top?`Científico · ${int(rank.pr)} PR`:`${rank.label} · ${rank.pr} PR`;
+  const text=rank=>!rank||rank.placing?(rank?.placementLeft?t`Sin clasificar · ${rank.placementLeft} de posicionamiento`:t('Sin clasificar')):rank.top?t`Científico · ${int(rank.pr)} PR`:t`${rank.label} · ${rank.pr} PR`;
   // Chip pequeño para el marcador y la presentación del duelo.
-  const chip=rank=>rank?`<span class="ranked-chip" title="${escapeHtml(text(rank))}">${badge(rank,{size:16,label:false})}<span>${escapeHtml(rank.placing?'Posic.':rank.label)}</span></span>`:'';
+  const chip=rank=>rank?`<span class="ranked-chip" title="${escapeHtml(text(rank))}">${badge(rank,{size:16,label:false})}<span>${escapeHtml(rank.placing?t('Posic.'):rank.label)}</span></span>`:'';
 
   const level=()=>window.Progress?.level?.()??1;
   const unlocked=()=>level()>=MIN_LEVEL;
@@ -75,51 +76,52 @@
   // Barra de PR dentro de la división (o de las partidas de posicionamiento).
   const bar=(rank,ratio=null)=>{const value=ratio??(rank?.placing?(5-rank.placementLeft)/5:rank?.top?1:(rank?.pr||0)/100);return `<div class="ranked-bar"><i style="--pr:${Math.max(0,Math.min(1,value))}"></i></div>`};
   function card(){
-    if(!unlocked())return `<div class="ranked-card is-locked">${badge(null,{size:44,label:false})}<div><b>Clasificatoria</b><small><span aria-hidden="true">🔒</span> Se desbloquea en el nivel ${MIN_LEVEL}${level()<MIN_LEVEL?` · llevas el ${level()}`:''}</small></div></div>`;
+    if(!unlocked())return `<div class="ranked-card is-locked">${badge(null,{size:44,label:false})}<div><b>${t('Clasificatoria')}</b><small><span aria-hidden="true">🔒</span> ${level()<MIN_LEVEL?t`Se desbloquea en el nivel ${MIN_LEVEL} · llevas el ${level()}`:t`Se desbloquea en el nivel ${MIN_LEVEL}`}</small></div></div>`;
     const rank=mine;
-    return `<div class="ranked-card">${badge(rank,{size:44})}<div><b>${escapeHtml(rank&&!rank.placing?rank.label:'Sin clasificar')}${rank?.top&&position?` <em>n.º ${position}</em>`:''}</b><small>${rank&&!rank.placing?rank.top?`${int(rank.pr)} PR`:`${rank.pr} / 100 PR`:`Posicionamiento: ${5-(rank?.placementLeft??5)} de 5 partidas jugadas`}</small>${bar(rank)}</div>${top.length?`<details class="ranked-top"><summary>Cumbre</summary><ol>${top.map(row=>`<li class="${row.you?'you':''}"><span>${row.position}</span><b>${escapeHtml(row.name)}</b><i>${int(row.pr)} PR</i>${row.you||row.blocked?'':window.Moderation?.tools({kind:'cumbre',name:row.name,position:row.position},row.name)||''}</li>`).join('')}</ol></details>`:''}</div>`;
+    return `<div class="ranked-card">${badge(rank,{size:44})}<div><b>${escapeHtml(rank&&!rank.placing?rank.label:t('Sin clasificar'))}${rank?.top&&position?` <em>${t`n.º ${position}`}</em>`:''}</b><small>${rank&&!rank.placing?rank.top?t`${int(rank.pr)} PR`:t`${rank.pr} / 100 PR`:t`Posicionamiento: ${5-(rank?.placementLeft??5)} de 5 partidas jugadas`}</small>${bar(rank)}</div>${top.length?`<details class="ranked-top"><summary>${t('Cumbre')}</summary><ol>${top.map(row=>`<li class="${row.you?'you':''}"><span>${row.position}</span><b>${escapeHtml(window.Duel?.displayName?.(row.name)??row.name)}</b><i>${t`${int(row.pr)} PR`}</i>${row.you||row.blocked?'':window.Moderation?.tools({kind:'cumbre',name:row.name,position:row.position},row.name)||''}</li>`).join('')}</ol></details>`:''}</div>`;
   }
   // Selector del portal del duelo: «Normal» o «Clasificatoria» (con candado por debajo del nivel 10).
   function lobby(){
     const current=mode(),lock=!unlocked();
-    return `<div class="ranked-lobby" id="ranked-lobby"><div class="ranked-modes" role="radiogroup" aria-label="Modo de juego"><button type="button" role="radio" aria-checked="${current==='normal'}" data-ranked-mode="normal">Normal</button><button type="button" role="radio" aria-checked="${current==='ranked'}" data-ranked-mode="ranked"${lock?' aria-disabled="true" title="Se desbloquea en el nivel '+MIN_LEVEL+'"':''}>${lock?'<span aria-hidden="true">🔒</span> ':''}Clasificatoria</button></div><div id="ranked-card-slot">${card()}</div></div>`;
+    return `<div class="ranked-lobby" id="ranked-lobby"><div class="ranked-modes" role="radiogroup" aria-label="${t('Modo de juego')}"><button type="button" role="radio" aria-checked="${current==='normal'}" data-ranked-mode="normal">${t('Normal')}</button><button type="button" role="radio" aria-checked="${current==='ranked'}" data-ranked-mode="ranked"${lock?` aria-disabled="true" title="${t`Se desbloquea en el nivel ${MIN_LEVEL}`}"`:''}>${lock?'<span aria-hidden="true">🔒</span> ':''}${t('Clasificatoria')}</button></div><div id="ranked-card-slot">${card()}</div></div>`;
   }
   function paint(){
     const slot=document.getElementById('ranked-card-slot');if(slot)slot.innerHTML=card();
     // Portal de duelos (decisión 0168): el botón grande y su título cambian con el modo elegido.
-    const on=mode()==='ranked',quick=document.querySelector('#duel-content [data-duel="quick"]');if(quick)quick.textContent=on?'Buscar rival':'Jugar';
-    const hero=document.querySelector('#duel-content .lobby-hero');if(hero){hero.classList.toggle('is-ranked',on);const title=hero.querySelector('h3');if(title)title.textContent=on?'Clasificatoria':'Partida rápida'}
+    const on=mode()==='ranked',quick=document.querySelector('#duel-content [data-duel="quick"]');if(quick)quick.textContent=on?t('Buscar rival'):t('Jugar');
+    const hero=document.querySelector('#duel-content .lobby-hero');if(hero){hero.classList.toggle('is-ranked',on);const title=hero.querySelector('h3');if(title)title.textContent=on?t('Clasificatoria'):t('Partida rápida')}
     injectProfile();
   }
   document.addEventListener('click',event=>{
     const button=event.target.closest('[data-ranked-mode]');if(!button)return;
-    if(button.dataset.rankedMode==='ranked'&&!unlocked()){if(typeof showToast==='function')showToast(`Las clasificatorias se desbloquean en el nivel ${MIN_LEVEL}.`);return}
+    if(button.dataset.rankedMode==='ranked'&&!unlocked()){if(typeof showToast==='function')showToast(t`Las clasificatorias se desbloquean en el nivel ${MIN_LEVEL}.`);return}
     saved.set('modo',button.dataset.rankedMode);
     document.querySelectorAll('[data-ranked-mode]').forEach(other=>other.setAttribute('aria-checked',String(other===button)));paint();
   });
 
   // Resultado de una clasificatoria en la pantalla final: «+18 PR», barra y animación al cambiar de división o rango.
-  const CHANGE={'rank-up':'¡Subes de rango!','division-up':'¡Subes de división!','rank-down':'Bajas de rango','division-down':'Bajas de división','placed':'¡Ya tienes rango!'};
-  const placement=left=>`Te ${left===1?'queda':'quedan'} ${left} ${left===1?'partida':'partidas'} de posicionamiento`;
+  const CHANGE={'rank-up':t('¡Subes de rango!'),'division-up':t('¡Subes de división!'),'rank-down':t('Bajas de rango'),'division-down':t('Bajas de división'),'placed':t('¡Ya tienes rango!')};
+  const placement=left=>left===1?t('Te queda 1 partida de posicionamiento'):t`Te quedan ${left} partidas de posicionamiento`;
   // Al abandonar no hay pantalla final: esto es lo que se dice al volver a la portada.
   function leftNote(r){
-    if(!r?.rank)return 'Has abandonado la clasificatoria: cuenta como derrota.';
+    if(!r?.rank)return t('Has abandonado la clasificatoria: cuenta como derrota.');
     const rank=r.rank;keep(rank);
-    return `Clasificatoria abandonada: ${r.delta>0?'+':r.delta<0?'−':'±'}${Math.abs(r.delta)} PR. ${rank.placing?placement(rank.placementLeft):`Te quedas en ${rank.label}, ${rank.top?int(rank.pr)+' PR':rank.pr+' / 100 PR'}`}.`;
+    const delta=`${r.delta>0?'+':r.delta<0?'−':'±'}${Math.abs(r.delta)}`;
+    return t`Clasificatoria abandonada: ${delta} PR. ${rank.placing?placement(rank.placementLeft):rank.top?t`Te quedas en ${rank.label}, ${int(rank.pr)} PR`:t`Te quedas en ${rank.label}, ${rank.pr} / 100 PR`}.`;
   }
   function result(duel){
     if(duel?.mode!=='ranked')return '';
     const r=duel.rankResult;
-    if(!r)return `<div class="ranked-result" id="ranked-result" data-pending="1"><p class="ranked-pending">Calculando tus PR…</p></div>`;
+    if(!r)return `<div class="ranked-result" id="ranked-result" data-pending="1"><p class="ranked-pending">${t('Calculando tus PR…')}</p></div>`;
     const rank=r.rank,up=r.delta>0,changed=CHANGE[r.change],dir=/up|placed/.test(r.change)?'up':/down/.test(r.change)?'down':'';
     keep(rank);
     const from=r.change==='same'?Math.max(0,(rank.pr-r.delta)/100):0;
     return `<div class="ranked-result${dir?' is-'+dir:''}" id="ranked-result" data-change="${r.change}">
 <div class="ranked-result-badge">${badge(rank,{size:64})}${dir?'<span class="ranked-burst" aria-hidden="true"></span>':''}</div>
-<div class="ranked-result-info"><p class="ranked-result-head"><b>${escapeHtml(rank.placing?'Posicionamiento':rank.label)}</b><span class="ranked-delta ${up?'up':r.delta<0?'down':'even'}">${r.delta>0?'+':r.delta<0?'−':'±'}${Math.abs(r.delta)} PR</span></p>
+<div class="ranked-result-info"><p class="ranked-result-head"><b>${escapeHtml(rank.placing?t('Posicionamiento'):rank.label)}</b><span class="ranked-delta ${up?'up':r.delta<0?'down':'even'}">${t`${r.delta>0?'+':r.delta<0?'−':'±'}${Math.abs(r.delta)} PR`}</span></p>
 ${changed?`<p class="ranked-change">${changed}</p>`:''}
 <div class="ranked-bar"><i style="--pr:${from}" data-pr="${rank.placing?(5-rank.placementLeft)/5:rank.top?1:rank.pr/100}"></i></div>
-<small>${rank.placing?placement(rank.placementLeft):rank.top?`${int(rank.pr)} PR en la cumbre`:`${rank.pr} / 100 PR`}${r.shielded?' · <b>Colchón:</b> acabas de subir y no bajas de división':''}${r.score===.5?' · Empate: nadie gana ni pierde PR':''}</small></div></div>`;
+<small>${rank.placing?placement(rank.placementLeft):rank.top?t`${int(rank.pr)} PR en la cumbre`:t`${rank.pr} / 100 PR`}${r.shielded?' · '+t('<b>Colchón:</b> acabas de subir y no bajas de división'):''}${r.score===.5?' · '+t('Empate: nadie gana ni pierde PR'):''}</small></div></div>`;
   }
   // Tras pintar la pantalla final: la barra se llena y, si cambia el rango, suena y la insignia salta.
   function animate(){

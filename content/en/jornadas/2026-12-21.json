@@ -1,0 +1,124 @@
+{
+  "id": "2026-12-21",
+  "theme": "Polar night, sloths and coffee",
+  "questions": {
+    "jornada-2026-12-21-1": {
+      "revision": 1,
+      "tag": "Blinds down",
+      "title": "By Christmas Eve, how many days has someone living at the North Pole gone without seeing the Sun?",
+      "detail": "Today is the December solstice, and it's still night at Santa's place. Count from the last sunset to December 24.",
+      "unit": "days",
+      "math": "The Sun sets around September 25. That leaves 5 days in September, 31 in October, 30 in November and 24 in December: 90 days.",
+      "assumptions": "Approximate date of the last sunset at 90° north. After that come weeks of twilight before full darkness.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Polar night",
+          "fact": "At the North Pole, polar night runs from about September 25 to March 17."
+        }
+      ],
+      "reasoning": {
+        "heading": "One sunset a year",
+        "steps": [
+          "At the North Pole there's only one sunrise and one sunset a year: the Sun leaves with the fall and comes back with the spring.",
+          "Fall starts in late September, so by Christmas Eve about three months have gone by.",
+          "From September 25 to December 24 is 90 days. And it's almost as many again until it's back."
+        ]
+      },
+      "calc": {
+        "intro": "We add up the days in each month since the Sun left.",
+        "rows": [
+          {
+            "label": "September, from the 25th",
+            "value": "5 days"
+          },
+          {
+            "label": "October and November",
+            "value": "+ 61 days"
+          },
+          {
+            "label": "December, through the 24th",
+            "value": "+ 24 days"
+          }
+        ],
+        "result": "Days without Sun"
+      }
+    },
+    "jornada-2026-12-21-2": {
+      "revision": 1,
+      "tag": "Weekly bathroom break",
+      "title": "How many times a year does a three-toed sloth climb down from its tree to go to the bathroom?",
+      "detail": "The sloth is one of the best-loved animals in Costa Rica and Panama. It does everything slowly, this included.",
+      "unit": "times",
+      "math": "It comes down roughly once a week: 365 ÷ 7 = 52 times a year.",
+      "assumptions": "It's an average: it depends on the species and what it eats. Some studies give a little over a week between trips.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Sloth",
+          "fact": "Three-toed sloths come down to the ground to urinate and defecate about once a week."
+        }
+      ],
+      "reasoning": {
+        "heading": "Holding it for a week",
+        "steps": [
+          "A sloth uses so little energy that its digestion can take a whole month.",
+          "Climbing down is dangerous, because jaguars are waiting on the ground, so it does it as little as possible.",
+          "Once a week is 52 a year. A person goes to the bathroom more often in eight days than a sloth does in twelve months."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the year by the time between one trip and the next.",
+        "rows": [
+          {
+            "label": "Days in a year",
+            "value": "365"
+          },
+          {
+            "label": "Days between trips",
+            "value": "÷ 7"
+          }
+        ],
+        "result": "Trips per year"
+      }
+    },
+    "jornada-2026-12-21-3": {
+      "revision": 1,
+      "tag": "Coffee in G major",
+      "title": "Beethoven counted the coffee beans for his cup one by one. At one cup every morning, how many beans did he count in a year?",
+      "detail": "He always used exactly the same number of beans, especially when he had guests. A genius with his quirks.",
+      "unit": "beans",
+      "math": "He used 60 beans per cup. 60 × 365 = 21,900 beans a year.",
+      "assumptions": "The story comes from his secretary, Anton Schindler, who wasn't always reliable. We assume just one cup a day.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Project Gutenberg · Anton Schindler, Life of Beethoven",
+          "fact": "Schindler says Beethoven used sixty beans per cup and made a point of counting them, especially when he had visitors."
+        }
+      ],
+      "reasoning": {
+        "heading": "First, one cup",
+        "steps": [
+          "A strong cup of coffee takes about 8 grams, and each roasted bean weighs a little over a tenth of a gram.",
+          "That gives between 50 and 80 beans per cup. Beethoven had no doubts: not one more or one less than 60.",
+          "60 times 365 mornings is 21,900 beans. At one a second, that's six hours a year just counting."
+        ]
+      },
+      "calc": {
+        "intro": "We multiply the beans in one cup by the days in a year.",
+        "rows": [
+          {
+            "label": "Beans per cup",
+            "value": "60"
+          },
+          {
+            "label": "Cups per year",
+            "value": "× 365"
+          }
+        ],
+        "result": "Beans per year"
+      }
+    }
+  }
+}

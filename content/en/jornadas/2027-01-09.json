@@ -1,0 +1,148 @@
+{
+  "id": "2027-01-09",
+  "theme": "Beaches, one centimeter and chocolate",
+  "questions": {
+    "jornada-2027-01-09-1-v2": {
+      "revision": 1,
+      "tag": "Endless summer",
+      "title": "If you went to a different beach every day, how many years would it take to set foot on every one in Spain?",
+      "detail": "This counts the seaside beaches of the mainland, the islands, and Ceuta and Melilla, Spain's two cities in North Africa. No going back to the one with the good beach bar.",
+      "unit": "years",
+      "math": "4,027 beaches at one a day: 4,027 ÷ 365 = 11 years.",
+      "assumptions": "Count reported in May 2026 with the Blue Flag awards. The total depends on which coves you include: a 2024 map using ministry data lists 3,551.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "RTVC · 52 Canary Islands beaches earn a Blue Flag",
+          "fact": "Spain has 4,027 seaside beaches, according to news coverage of the May 2026 Blue Flags."
+        },
+        {
+          "title": "Eltiempo.es · How many beaches are there in Spain?",
+          "fact": "Galicia is the region with the most beaches: 872."
+        },
+        {
+          "title": "datos.gob.es · The Great Map of Spain's Beaches",
+          "fact": "The map by RTVE, Spain's public broadcaster, built on the ministry's database and published in 2024, lists 3,551 beaches."
+        }
+      ],
+      "reasoning": {
+        "heading": "Eleven years with a towel over your shoulder",
+        "steps": [
+          "Say “Spanish beach” and people picture the Mediterranean, but the champion is Galicia, on the Atlantic, with 872. Spain as a whole has around 4,000.",
+          "At one a day, you'd cover 3,650 in a decade, so you need a little longer.",
+          "That's 11 years of sun, sand and sandwiches. January included: this challenge shows no mercy."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the beaches by the days in a year.",
+        "rows": [
+          {
+            "label": "Beaches in Spain",
+            "value": "4,027"
+          },
+          {
+            "label": "Days in a year",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Years of beach"
+      }
+    },
+    "jornada-2027-01-09-2": {
+      "revision": 1,
+      "tag": "By a hair",
+      "title": "How many centimeters higher than a soccer goal did Cuba's Javier Sotomayor jump to set his world record?",
+      "detail": "It was in 1993 and nobody has beaten it since. A goal's height is measured to the bottom edge of the crossbar. Just think: someone cleared that with no pole and no trampoline.",
+      "unit": "cm",
+      "math": "Sotomayor jumped 2.45 m. The crossbar is 2.44 m off the ground. 245 − 244 = 1 cm.",
+      "assumptions": "The official height of the goal, 2.44 m, is measured to the bottom edge of the crossbar, which can be up to 12 cm thick.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Guinness World Records · Highest high jump (male)",
+          "fact": "Javier Sotomayor jumped 2.45 m in Salamanca, Spain, and holds the men's record."
+        },
+        {
+          "title": "Wikipedia · Goal (sports)",
+          "fact": "The crossbar of a soccer goal is 2.44 m off the ground."
+        },
+        {
+          "title": "Olympedia · Javier Sotomayor",
+          "fact": "Sotomayor was 193 cm tall."
+        }
+      ],
+      "reasoning": {
+        "heading": "The goal as a yardstick",
+        "steps": [
+          "A goal is 2.44 meters high. A goalkeeper jumps to touch the crossbar with their hands; getting your whole body up there is another matter.",
+          "Sotomayor was 1.93 tall and cleared a bar set half a meter above his own head.",
+          "He jumped 2.45: one centimeter more than the goal. It's one of the oldest records in track and field."
+        ]
+      },
+      "calc": {
+        "intro": "We subtract the height of the goal from the height of the jump.",
+        "rows": [
+          {
+            "label": "Sotomayor's record",
+            "value": "245 cm"
+          },
+          {
+            "label": "Height of the goal",
+            "value": "− 244 cm"
+          }
+        ],
+        "result": "Centimeters to spare"
+      }
+    },
+    "jornada-2027-01-09-3": {
+      "revision": 1,
+      "tag": "Edible wallet",
+      "title": "In ancient Mexico, people paid with cacao beans. With the beans in a 100-gram bar of pure chocolate, how many tamales could you buy?",
+      "detail": "A tamale cost one bean. Eating your money was, quite literally, an option.",
+      "unit": "tamales",
+      "math": "It takes about 400 beans to make a pound of chocolate (453.6 g). For 100 g: 88 beans, 88 tamales.",
+      "assumptions": "Price of a tamale from a 16th-century document. Prices varied with the times and the quality of the beans.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Cocoa bean",
+          "fact": "It takes about 400 dried beans to make a pound of chocolate."
+        },
+        {
+          "title": "Smithsonian Magazine · A Brief History of Chocolate",
+          "fact": "Cacao beans served as currency, and one of them bought a tamale, according to a 16th-century Aztec document."
+        }
+      ],
+      "reasoning": {
+        "heading": "Money did grow on trees",
+        "steps": [
+          "The peoples of Mesoamerica did their shopping with cacao. Some even forged beans by stuffing them with clay.",
+          "A pound of chocolate takes about 400 beans, so each gram needs nearly one.",
+          "100 grams is 88 beans: 88 tamales. What's a snack today would have fed the whole neighborhood back then."
+        ]
+      },
+      "calc": {
+        "intro": "We work out how many beans go into the bar.",
+        "rows": [
+          {
+            "label": "Beans per pound of chocolate",
+            "value": "400"
+          },
+          {
+            "label": "One bar",
+            "value": "× 100 g"
+          },
+          {
+            "label": "One pound",
+            "value": "÷ 453.6 g"
+          },
+          {
+            "label": "Price of a tamale",
+            "value": "÷ 1 bean"
+          }
+        ],
+        "result": "Tamales"
+      }
+    }
+  }
+}

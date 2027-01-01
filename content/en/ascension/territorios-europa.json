@@ -1,0 +1,128 @@
+{
+  "es": "Nombra un país o territorio de Europa",
+  "title": "Name a country or territory in Europe",
+  "description": "Countries count, and so do territories with a name of their own. Vatican City, Kosovo and Cyprus are included. Turkey, Georgia, Armenia, Azerbaijan and Kazakhstan count in Asia. England, Scotland, Wales and Northern Ireland count together as the United Kingdom.",
+  "answers": {
+    "Alemania": "Germany",
+    "España": "Spain",
+    "Francia": "France",
+    "Italia": "Italy",
+    "Portugal": "Portugal",
+    "Reino Unido": {
+      "name": "United Kingdom",
+      "aliases": [
+        "UK",
+        "Great Britain",
+        "Britain"
+      ]
+    },
+    "Rusia": {
+      "name": "Russia",
+      "aliases": [
+        "Russian Federation"
+      ]
+    },
+    "Austria": "Austria",
+    "Bélgica": "Belgium",
+    "Chequia": {
+      "name": "Czech Republic",
+      "aliases": [
+        "Czechia"
+      ]
+    },
+    "Dinamarca": "Denmark",
+    "Finlandia": "Finland",
+    "Grecia": "Greece",
+    "Irlanda": {
+      "name": "Ireland",
+      "aliases": [
+        "Republic of Ireland"
+      ]
+    },
+    "Islandia": "Iceland",
+    "Noruega": "Norway",
+    "Países Bajos": {
+      "name": "Netherlands",
+      "aliases": [
+        "Holland",
+        "The Netherlands"
+      ]
+    },
+    "Polonia": "Poland",
+    "Rumanía": "Romania",
+    "Suecia": "Sweden",
+    "Suiza": "Switzerland",
+    "Ucrania": "Ukraine",
+    "Albania": "Albania",
+    "Andorra": "Andorra",
+    "Bielorrusia": "Belarus",
+    "Bosnia y Herzegovina": {
+      "name": "Bosnia and Herzegovina",
+      "aliases": [
+        "Bosnia"
+      ]
+    },
+    "Bulgaria": "Bulgaria",
+    "Ciudad del Vaticano": {
+      "name": "Vatican City",
+      "aliases": [
+        "Vatican",
+        "The Vatican",
+        "Holy See"
+      ]
+    },
+    "Croacia": "Croatia",
+    "Eslovaquia": "Slovakia",
+    "Eslovenia": "Slovenia",
+    "Estonia": "Estonia",
+    "Hungría": "Hungary",
+    "Kosovo": "Kosovo",
+    "Letonia": "Latvia",
+    "Liechtenstein": "Liechtenstein",
+    "Lituania": "Lithuania",
+    "Luxemburgo": "Luxembourg",
+    "Macedonia del Norte": {
+      "name": "North Macedonia",
+      "aliases": [
+        "Macedonia"
+      ]
+    },
+    "Malta": "Malta",
+    "Moldavia": "Moldova",
+    "Mónaco": "Monaco",
+    "Montenegro": "Montenegro",
+    "Serbia": "Serbia",
+    "Gibraltar": "Gibraltar",
+    "Guernesey": "Guernsey",
+    "Isla de Man": "Isle of Man",
+    "Islas Aland": {
+      "name": "Åland Islands",
+      "aliases": [
+        "Åland"
+      ]
+    },
+    "Islas Feroe": {
+      "name": "Faroe Islands",
+      "aliases": [
+        "Faroes",
+        "Faeroe Islands"
+      ]
+    },
+    "Jersey": "Jersey",
+    "San Marino": "San Marino",
+    "Sark": "Sark",
+    "Svalbard y Jan Mayen": {
+      "name": "Svalbard and Jan Mayen",
+      "aliases": [
+        "Svalbard",
+        "Svalbard & Jan Mayen"
+      ]
+    },
+    "Chipre": "Cyprus"
+  },
+  "sources": [
+    "Unicode CLDR 46: territory names and groupings",
+    "CLDR 46: continental grouping",
+    "European Union: member countries (Cyprus)"
+  ]
+}

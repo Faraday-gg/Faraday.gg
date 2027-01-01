@@ -4,6 +4,7 @@
 
 // Los gestos son los de la rueda del jugador (Progress.emoteWheel, la misma del Lobby). «id» es el nombre del gesto en avatar3d.js
 // (CLIPS) y el que viaja al servidor (SALON_ACTS en lib/casino.mjs). Los diez tienen tecla: del 1 al 0.
+const t=globalThis.I18n?.de('casino-chat')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
 const MAX=140,LINES=40;
 
 export function casinoChat({root,onSay,onEmote,onJump,onReport}){
@@ -11,15 +12,15 @@ export function casinoChat({root,onSay,onEmote,onJump,onReport}){
   const box=document.createElement('div');
   box.className='casino-social';
   box.innerHTML=`<div class="casino-bubbles" aria-hidden="true"></div>
-    <section class="casino-chat" aria-label="Chat del Salón">
+    <section class="casino-chat" aria-label="${t('Chat del Salón')}">
       <ol class="casino-chat-log" aria-live="polite" aria-relevant="additions"></ol>
-      <form><label class="sr-only" for="casino-chat-input">Mensaje para el chat</label>
-        <input id="casino-chat-input" type="text" maxlength="${MAX}" autocomplete="off" enterkeyhint="send" placeholder="${coarse.matches?'Escribe un mensaje':'Escribe aquí (Enter)'}"></form>
+      <form><label class="sr-only" for="casino-chat-input">${t('Mensaje para el chat')}</label>
+        <input id="casino-chat-input" type="text" maxlength="${MAX}" autocomplete="off" enterkeyhint="send" placeholder="${coarse.matches?t('Escribe un mensaje'):t('Escribe aquí (Enter)')}"></form>
     </section>
-    <div class="casino-emotes" id="casino-emotes" role="group" aria-label="Gestos" hidden></div>
+    <div class="casino-emotes" id="casino-emotes" role="group" aria-label="${t('Gestos')}" hidden></div>
     <div class="casino-acts">
-      <button type="button" data-act="emotes" aria-expanded="false" aria-controls="casino-emotes"><span aria-hidden="true">👋</span> Gestos</button>
-      <button type="button" data-act="jump"><span aria-hidden="true">⤴</span> Saltar</button>
+      <button type="button" data-act="emotes" aria-expanded="false" aria-controls="casino-emotes"><span aria-hidden="true">👋</span> ${t('Gestos')}</button>
+      <button type="button" data-act="jump"><span aria-hidden="true">⤴</span> ${t('Saltar')}</button>
     </div>`;
   root.append(box);
   const layer=box.querySelector('.casino-bubbles'),log=box.querySelector('.casino-chat-log'),form=box.querySelector('form'),input=box.querySelector('input');
@@ -49,7 +50,7 @@ export function casinoChat({root,onSay,onEmote,onJump,onReport}){
     // El nombre de otro jugador es un botón: abre la denuncia de ese mensaje (dist/moderacion.js).
     const reportable=!mine&&n!=null&&onReport,who=document.createElement(reportable?'button':'b');
     who.textContent=name+': ';
-    if(reportable){who.type='button';who.setAttribute('aria-label',`${name}: denunciar o bloquear`);who.addEventListener('click',event=>{event.stopPropagation();onReport({n,name,text:String(text)})})}
+    if(reportable){who.type='button';who.setAttribute('aria-label',t`${name}: denunciar o bloquear`);who.addEventListener('click',event=>{event.stopPropagation();onReport({n,name,text:String(text)})})}
     line([who,String(text)],mine?'is-mine':'');
     if(quiet)return;
     bubbles.get(id)?.el.remove();

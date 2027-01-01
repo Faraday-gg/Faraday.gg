@@ -1,0 +1,146 @@
+{
+  "id": "2026-12-14",
+  "theme": "Cable cars, goals and redwoods",
+  "questions": {
+    "jornada-2026-12-14-1": {
+      "revision": 2,
+      "tag": "Busy cabin",
+      "title": "How many passengers a day, on average, ride in each cabin of Mi Teleférico, the cable car network of La Paz and El Alto?",
+      "detail": "Spread a day's riders on Bolivia's urban cable cars over all of its cabins. Views of the Andes included in the fare.",
+      "unit": "passengers",
+      "math": "Mi Teleférico carried 97,395,626 passengers in the first 354 days of 2026: about 275,000 a day. With 1,403 cabins: 275,000 ÷ 1,403 ≈ 196 passengers per cabin per day.",
+      "assumptions": "Passengers from January 1 to December 20, 2026, a record year. The number of cabins is from April 2024, the latest total we've found; not all of them run at the same time. The average treats workdays and holidays alike.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "La Razón, on eju.tv · Record: Mi Teleférico carried more than 97 million passengers in 2026",
+          "fact": "Mi Teleférico carried 97,395,626 passengers in 2026 up to December 20, more than in all of 2019, its previous record."
+        },
+        {
+          "title": "Gestión (EFE) · A decade of the cable car that joins two cities",
+          "fact": "In April 2024, the Mi Teleférico network had 1,403 cabins and 30.5 km of cable."
+        }
+      ],
+      "reasoning": {
+        "heading": "From the whole network to a single cabin",
+        "steps": [
+          "Mi Teleférico is the daily ride of hundreds of thousands of people in La Paz and El Alto, with more than 30 km of cable and more than a thousand cabins.",
+          "If it were about 300,000 people and about 1,500 cabins, each cabin would carry about 200 people a day.",
+          "With about 275,000 riders and 1,403 cabins you get 196 passengers per cabin per day: like filling a ten-person cabin about 20 times, from morning to night."
+        ]
+      },
+      "calc": {
+        "intro": "We work out the average passengers per day and spread them over all the cabins.",
+        "rows": [
+          {
+            "label": "Passengers in 2026, up to December 20",
+            "value": "97,395,626"
+          },
+          {
+            "label": "Days counted",
+            "value": "÷ 354"
+          },
+          {
+            "label": "Cabins in the network",
+            "value": "÷ 1,403"
+          }
+        ],
+        "result": "Passengers per cabin"
+      },
+      "image": {
+        "alt": "Red Mi Teleférico cabins hanging from the cable above the houses of La Paz, in Bolivia"
+      }
+    },
+    "jornada-2026-12-14-2": {
+      "revision": 1,
+      "tag": "Goal party",
+      "title": "If Pelé had celebrated every goal for 30 seconds, how many minutes of celebration would that add up to?",
+      "detail": "Every goal in Pelé's Guinness record, with half a minute of jumping, hugging and fist pumping for each one. A very patient referee.",
+      "unit": "minutes",
+      "math": "Pelé scored 1,279 goals according to Guinness. 1,279 × 30 s = 38,370 s, which divided by 60 gives 639.5 minutes: about 10 hours and 40 minutes.",
+      "assumptions": "We use the Guinness record of 1,279 goals in 1,363 matches (1956–1977), which includes friendlies. The 30 seconds per celebration is an assumption of the model.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Guinness World Records · Most career goals (football)",
+          "fact": "Pelé scored 1,279 goals in 1,363 matches between September 7, 1956, and October 1, 1977."
+        }
+      ],
+      "reasoning": {
+        "heading": "From one goal to a very long party",
+        "steps": [
+          "Pelé is famous for scoring more than a thousand goals, each with his trademark leap and raised fist.",
+          "If it were about 1,200 goals at half a minute each, you'd get 600 minutes: about 10 hours.",
+          "With the Guinness record's 1,279 goals it's 639.5 minutes: more than seven full 90-minute matches of nonstop celebrating."
+        ]
+      },
+      "calc": {
+        "intro": "Half a minute per goal, then we turn the seconds into minutes.",
+        "rows": [
+          {
+            "label": "Pelé's goals",
+            "value": "1,279"
+          },
+          {
+            "label": "Celebration per goal",
+            "value": "× 30 s"
+          },
+          {
+            "label": "Seconds into minutes",
+            "value": "÷ 60"
+          }
+        ],
+        "result": "Minutes of celebration"
+      }
+    },
+    "jornada-2026-12-14-3": {
+      "revision": 1,
+      "tag": "Giant pencil",
+      "title": "How many pencils could you make from the wood of Hyperion, the tallest tree in the world?",
+      "detail": "Use the whole trunk of Hyperion, the California redwood that stands more than 116 m tall, and pencils that take 6 cm³ of wood. The area is closed to the public, so leave the saw at home.",
+      "unit": "pencils",
+      "math": "Hyperion's trunk has about 530 m³ of wood, or 530,000,000 cm³. Divided by 6 cm³ per pencil: about 88.3 million pencils.",
+      "assumptions": "We assume all the wood in the trunk is used and each pencil needs about 6 cm³ (a stick about 18 cm long and 0.7 cm thick). In practice a lot of wood is lost, and the tree is protected in Redwood National Park.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Hyperion (tree)",
+          "fact": "Hyperion is 116.22 m tall and its trunk has a volume of about 530 m³."
+        },
+        {
+          "title": "National Park Service · Should I Hike to Hyperion?",
+          "fact": "The area around Hyperion is closed to the public to protect it; visitors' footsteps have damaged the base of the tree."
+        }
+      ],
+      "reasoning": {
+        "heading": "From the tallest tree to your pencil case",
+        "steps": [
+          "Hyperion is taller than a 35-story building, but its trunk is thinner than a giant sequoia's: it has hundreds of cubic meters of wood.",
+          "A pencil needs about 6 cm³ of wood, so one cubic meter makes about 170,000 pencils. About 500 m³ would make about 85 million.",
+          "With the trunk's 530 m³ you get 88.3 million pencils: one for everyone in Germany, with a few million left over."
+        ]
+      },
+      "calc": {
+        "intro": "We turn the trunk into cubic centimeters and cut it into pencils.",
+        "rows": [
+          {
+            "label": "Wood in the trunk",
+            "value": "530 m³"
+          },
+          {
+            "label": "In cubic centimeters",
+            "value": "× 1,000,000"
+          },
+          {
+            "label": "Wood in one pencil",
+            "value": "÷ 6 cm³"
+          }
+        ],
+        "result": "Pencils"
+      },
+      "image": {
+        "alt": "Redwood trunks seen from the ground in Tall Trees Grove, Redwood National Park, the same species as Hyperion"
+      }
+    }
+  }
+}

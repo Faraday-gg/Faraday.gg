@@ -14,11 +14,9 @@ Una fila por jornada publicada.
 | --- | --- | --- |
 | `id` | `date`, clave primaria | Fecha de la jornada en `Europe/Madrid`. Es el `day.id` de la app. |
 | `name`, `theme` | texto | Día de la semana y lema. |
-| `source` | `piloto` o `banco-editorial` | `piloto`: escrita a mano (`content/archivo/`, `dist/questions.json` y `content/jornadas/`). `banco-editorial`: sale de `content-engine.mjs`. |
+| `source` | `piloto`, `banco-editorial` o `ia` | `piloto`: escrita a mano (`content/archivo/`, `dist/questions.json` y `content/jornadas/`). `banco-editorial`: sale de `content-engine.mjs`. `ia`: generada con OpenAI o de la comunidad. |
 
-`source = 'ia'` (jornadas generadas con OpenAI) **todavía no se admite**: lo añade la migración `20261231120000_jornadas_de_la_comunidad`, sin aplicar.
-
-La misma migración crea `save_generated_day(p_day, p_questions, p_source, p_prize)`, solo para `service_role`: guarda la jornada y sus tres preguntas de una vez y quita las que hubiera. Si son de la comunidad, en la misma transacción comprueba que sus propuestas siguen pudiendo salir, les pone el apodo, el avatar y los votos que tienen, las marca `publicada` y paga `p_prize` a cada autor. Devuelve `{saved: true}`; `{saved: false, reason}` si ya tenía respuestas o ya estaba generada, o `{saved: false, retry: true, reason}` si una elegida ha cambiado. Con `p_day` nulo responde `{ready: true}`, y así sabe el servidor que está puesta.
+La migración `20261231120000_jornadas_de_la_comunidad` crea `save_generated_day(p_day, p_questions, p_source, p_prize)`, solo para `service_role`: guarda la jornada y sus tres preguntas de una vez y quita las que hubiera. Si son de la comunidad, en la misma transacción comprueba que sus propuestas siguen pudiendo salir, les pone el apodo, el avatar y los votos que tienen, las marca `publicada` y paga `p_prize` a cada autor. Devuelve `{saved: true}`; `{saved: false, reason}` si ya tenía respuestas o ya estaba generada, o `{saved: false, retry: true, reason}` si una elegida ha cambiado. Con `p_day` nulo responde `{ready: true}`, y así sabe el servidor que está puesta.
 
 ## `questions`
 

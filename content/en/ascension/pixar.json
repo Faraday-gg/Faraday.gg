@@ -1,0 +1,81 @@
+{
+  "es": "¿Qué largometraje estrenó Pixar hasta 2026?",
+  "title": "Which feature film did Pixar release through 2026?",
+  "description": "The studio's feature films through 2026 count. You can use the original title or the one from your country.",
+  "answers": {
+    "Buscando a Nemo": {
+      "name": "Finding Nemo",
+      "aliases": [
+        "Nemo"
+      ]
+    },
+    "Cars": "Cars",
+    "Coco": "Coco",
+    "Los Increíbles": {
+      "name": "The Incredibles",
+      "aliases": [
+        "Incredibles"
+      ]
+    },
+    "Ratatouille": "Ratatouille",
+    "Toy Story": "Toy Story",
+    "Up": "Up",
+    "Buscando a Dory": {
+      "name": "Finding Dory",
+      "aliases": [
+        "Dory"
+      ]
+    },
+    "Del revés": "Inside Out",
+    "Luca": "Luca",
+    "Monstruos S. A.": {
+      "name": "Monsters, Inc.",
+      "aliases": [
+        "Monsters Incorporated"
+      ]
+    },
+    "Soul": "Soul",
+    "Toy Story 2": "Toy Story 2",
+    "Toy Story 3": "Toy Story 3",
+    "Toy Story 4": "Toy Story 4",
+    "Valiente": "Brave",
+    "WALL·E": "WALL-E",
+    "Bichos": {
+      "name": "A Bug's Life",
+      "aliases": [
+        "Bug's Life"
+      ]
+    },
+    "Cars 2": "Cars 2",
+    "Cars 3": "Cars 3",
+    "Del revés 2": "Inside Out 2",
+    "Elemental": "Elemental",
+    "Los Increíbles 2": {
+      "name": "Incredibles 2",
+      "aliases": [
+        "The Incredibles 2"
+      ]
+    },
+    "Monstruos University": "Monsters University",
+    "Red": "Turning Red",
+    "Elio": "Elio",
+    "Lightyear": {
+      "name": "Lightyear",
+      "aliases": [
+        "Buzz Lightyear"
+      ]
+    },
+    "Onward": "Onward",
+    "El viaje de Arlo": {
+      "name": "The Good Dinosaur",
+      "aliases": [
+        "Good Dinosaur"
+      ]
+    },
+    "Toy Story 5": "Toy Story 5",
+    "Hoppers": "Hoppers"
+  },
+  "sources": [
+    "Pixar's official filmography"
+  ]
+}

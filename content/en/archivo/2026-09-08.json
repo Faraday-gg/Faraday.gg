@@ -1,0 +1,104 @@
+{
+  "id": "2026-09-08",
+  "theme": "The Prado, Apollo 11, and a million",
+  "questions": {
+    "archivo-2026-09-08-1": {
+      "revision": 1,
+      "tag": "Museum marathon",
+      "title": "At 30 seconds per painting, how many hours would it take to see the Prado Museum's entire painting collection?",
+      "detail": "Every painting in the Madrid museum's inventory, including the ones in storage or on loan. Thirty seconds each, with no café and no gift shop.",
+      "unit": "hours",
+      "math": "The Prado's inventory had 8,529 paintings in December 2025. 8,529 × 30 s = 255,870 s = 71.1 hours.",
+      "assumptions": "30 seconds per painting, with no breaks and no walking. Only part of the collection is on display.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Museo Nacional del Prado · Image bank",
+          "fact": "The museum's collection includes 8,529 paintings."
+        },
+        {
+          "title": "Wikipedia · Museo del Prado",
+          "fact": "As of December 2025, the inventory comprises 39,755 items, of which 8,529 are paintings."
+        }
+      ],
+      "reasoning": {
+        "heading": "Count paintings and multiply by half a minute",
+        "steps": [
+          "The Prado has thousands of paintings, though only some are on the walls. Let's say about 8,000.",
+          "8,000 × 30 s is 240,000 s, about 67 hours: almost three days without sleep.",
+          "With 8,529 paintings, you get 71.1 hours. Spend five minutes in front of Las Meninas and the marathon won't suffer; do that with all of them and you'll need a month."
+        ]
+      },
+      "calc": {
+        "intro": "Half a minute for every painting in the collection.",
+        "rows": [
+          {
+            "label": "Paintings at the Prado",
+            "value": "8,529"
+          },
+          {
+            "label": "Seconds per painting",
+            "value": "× 30"
+          },
+          {
+            "label": "Seconds in an hour",
+            "value": "÷ 3,600"
+          }
+        ],
+        "result": "Hours looking at paintings"
+      }
+    },
+    "archivo-2026-09-08-2": {
+      "revision": 1,
+      "tag": "Moon memory",
+      "title": "How many Apollo 11 computers would it take to match the RAM in a mid-range phone?",
+      "detail": "We add up the erasable memory (RAM) of Apollo 11 guidance computers until we match the 8 GB of RAM in a mid-range phone like the Samsung Galaxy A56. They took Armstrong to the Moon; your phone takes you to cat memes.",
+      "unit": "computers",
+      "math": "The Apollo guidance computer had 2,048 words of RAM of 16 bits each (2 bytes): 4,096 bytes, 4 KB. A phone with 8 GB has 8 × 1,024³ = 8,589,934,592 bytes. 8,589,934,592 ÷ 4,096 = 2,097,152 computers.",
+      "assumptions": "We compare only erasable memory (RAM), not the 36,864 words of fixed memory or the speed. We use binary units (1 GB = 1,024³ bytes). A phone with 8 GB of RAM, the base version of the Galaxy A56.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Apollo Guidance Computer",
+          "fact": "The Block II computer had 2,048 words of erasable magnetic-core memory (RAM) and 36,864 words of fixed memory; each word was 16 bits."
+        },
+        {
+          "title": "Wikipedia · Samsung Galaxy A56",
+          "fact": "The Galaxy A56 5G, Samsung's mid-range phone, is sold with 8 GB or 12 GB of RAM."
+        }
+      ],
+      "reasoning": {
+        "heading": "Convert both to bytes",
+        "steps": [
+          "The computer that took humans to the Moon had a laughable amount of memory by today's standards: a few kilobytes. An ordinary phone has several gigabytes.",
+          "A gigabyte is a million kilobytes, more or less. 8 GB divided by 4 KB gives about 2 million computers, so we already know we're talking millions.",
+          "With the exact figures (2,048 words of 2 bytes against 8 × 1,024³ bytes), you get 2,097,152 Apollo computers: one for every resident of Paris, and your phone still has plenty to spare for looking at cat photos."
+        ]
+      }
+    },
+    "archivo-2026-09-08-3": {
+      "revision": 1,
+      "tag": "Bed of money",
+      "title": "How many double mattresses would a million euros in €50 bills cover, laid side by side?",
+      "detail": "You spread out 20,000 €50 bills with no gaps or overlaps, like tiles, and compare them with double mattresses of 150 × 190 cm. Sleeping on your money, quite literally.",
+      "unit": "mattresses",
+      "math": "A million euros is 20,000 €50 bills. Each one measures 140 × 77 mm = 0.01078 m²: 215.6 m² in total. A 150 × 190 cm mattress takes up 2.85 m². 215.6 ÷ 2.85 ≈ 75.6 mattresses.",
+      "assumptions": "Bills with no gaps or overlaps. Double mattress of 150 × 190 cm, a common size in Spain.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · 50 euro note",
+          "fact": "The €50 bill measures 140 mm × 77 mm."
+        }
+      ],
+      "reasoning": {
+        "heading": "First the carpet, then the beds",
+        "steps": [
+          "A million in 50s is 20,000 bills. Each one is a bit smaller than an open hand.",
+          "About 100 bills cover a square meter, so 20,000 cover about 200 m². A double mattress is around 3 m², which gives about 70 beds.",
+          "With the exact measurements, you get 215.6 m² and 75.6 mattresses: a small hotel with every bed covered in orange bills."
+        ]
+      }
+    }
+  }
+}

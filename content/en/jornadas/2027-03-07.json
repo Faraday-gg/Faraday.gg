@@ -1,0 +1,152 @@
+{
+  "id": "2027-03-07",
+  "theme": "Votes, addresses and olives",
+  "questions": {
+    "jornada-2027-03-07-1": {
+      "revision": 1,
+      "tag": "La, la, la",
+      "title": "Spain's Massiel won Eurovision 1968 with “La, la, la.” Out of every 100 votes cast, how many went to her?",
+      "detail": "17 countries voted, with 10 votes each. She beat Britain's Cliff Richard by a single vote. You already know the words to the chorus.",
+      "unit": "votes out of 100",
+      "math": "17 countries × 10 votes = 170. Massiel got 29: 29 ÷ 170 × 100 = 17.1.",
+      "assumptions": "Each country had a jury of ten people, with one vote per person, and couldn't vote for its own song.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Eurovision Song Contest · London 1968, Final",
+          "fact": "Spain won with 29 points and the United Kingdom came second with 28. The scoreboard shows 17 countries and adds up to 170 points."
+        },
+        {
+          "title": "Eurovisionworld · Eurovision 1968 Results",
+          "fact": "Each country had 10 jurors and each juror gave one point to one song."
+        }
+      ],
+      "reasoning": {
+        "heading": "Winning with very little",
+        "steps": [
+          "Seventeen countries at 10 votes each is 170 votes in total.",
+          "With 17 songs, an even split would be 10 votes each. Winning took quite a bit more, but not half.",
+          "Massiel got 29: just 17 out of every 100. That, and a whole lot of “la,” was enough."
+        ]
+      },
+      "calc": {
+        "intro": "We compare her votes with all the votes cast.",
+        "rows": [
+          {
+            "label": "Votes for Massiel",
+            "value": "29"
+          },
+          {
+            "label": "Countries with a jury",
+            "value": "÷ 17"
+          },
+          {
+            "label": "Votes per country",
+            "value": "÷ 10"
+          },
+          {
+            "label": "Out of every 100",
+            "value": "× 100"
+          }
+        ],
+        "result": "Votes out of 100"
+      }
+    },
+    "jornada-2027-03-07-2": {
+      "revision": 1,
+      "tag": "Not enough to go around",
+      "title": "If you handed out the classic internet addresses, one per person, how many out of every 100 people would go without?",
+      "detail": "These are IPv4 addresses, the ones with four numbers and dots, like 192.0.2.53. Count every possible one, even if some are reserved. They were designed when the internet fit in an address book.",
+      "unit": "people out of 100",
+      "math": "There are 4.295 billion addresses for 8.301 billion people. That's 4.006 billion short: 48.3 out of every 100.",
+      "assumptions": "The population is the UN's estimate for 2026. If we take out the reserved addresses, even more people would go without. IPv6 addresses, which are newer, don't count here.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "ARIN · IPv4, Not Enough Addresses",
+          "fact": "There are 4,294,967,296 IPv4 addresses."
+        },
+        {
+          "title": "Worldometer · World Population by Year (UN data)",
+          "fact": "The world population in 2026 is 8,300,678,396 people."
+        }
+      ],
+      "reasoning": {
+        "heading": "Half of humanity offline",
+        "steps": [
+          "Each address uses 32 zeros and ones: enough for about 4.3 billion combinations.",
+          "There are about 8.3 billion of us. It covers just over half.",
+          "48 out of every 100 would have no address. That's why the devices in a home usually share one, and why IPv6 exists."
+        ]
+      },
+      "calc": {
+        "intro": "We count those who miss out and compare them with the total.",
+        "rows": [
+          {
+            "label": "People",
+            "value": "8,300,678,396"
+          },
+          {
+            "label": "IPv4 addresses",
+            "value": "− 4,294,967,296"
+          },
+          {
+            "label": "Divided by everyone",
+            "value": "÷ 8,300,678,396"
+          },
+          {
+            "label": "Out of every 100",
+            "value": "× 100"
+          }
+        ],
+        "result": "People out of 100"
+      }
+    },
+    "jornada-2027-03-07-3": {
+      "revision": 1,
+      "tag": "Squeezed to the last drop",
+      "title": "How many olives does it take to fill a one-liter bottle of olive oil?",
+      "detail": "They're the picual variety, from unirrigated trees in Córdoba, in southern Spain. All their oil gets used. The ones in your martini don't count.",
+      "unit": "olives",
+      "math": "A liter weighs 916 g. At 20.62% oil, you need 4,442 g of olives. At 2.2 g each: 2,019.",
+      "assumptions": "Weight and oil come from an official trial in Espejo (Córdoba), from 2006 to 2017. They change with the variety, the irrigation and the year: in the same trial, irrigated trees gave olives of up to 2.86 g. The mill always loses a little oil. A liter of oil weighs between 910 and 916 g; we take 916.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "IFAPA, Junta de Andalucía · Paper for the 39th National Irrigation Congress",
+          "fact": "On unirrigated picual olive trees in Espejo (Córdoba), each olive weighed 2.20 g on average and yielded 20.62% oil."
+        },
+        {
+          "title": "FAO and WHO, Codex Alimentarius · Standards for vegetable fats and oils",
+          "fact": "Virgin olive oil weighs between 0.910 and 0.916 times as much as water, at 20 °C."
+        }
+      ],
+      "reasoning": {
+        "heading": "Two thousand for one salad",
+        "steps": [
+          "Only a fifth of the olive is oil. A liter takes about 4 and a half kilos.",
+          "Each olive weighs just over 2 grams: about 450 make a kilo.",
+          "It comes to about 2,000 olives per bottle. Treat the last drop with respect."
+        ]
+      },
+      "calc": {
+        "intro": "We go from the weight of the oil to the weight of the olives.",
+        "rows": [
+          {
+            "label": "Weight of one liter",
+            "value": "916 g"
+          },
+          {
+            "label": "Share that's oil",
+            "value": "÷ 0.2062"
+          },
+          {
+            "label": "Weight of one olive",
+            "value": "÷ 2.2 g"
+          }
+        ],
+        "result": "Olives per liter"
+      }
+    }
+  }
+}

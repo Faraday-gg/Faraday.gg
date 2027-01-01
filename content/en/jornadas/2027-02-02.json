@@ -1,0 +1,139 @@
+{
+  "id": "2027-02-02",
+  "theme": "Mountains, groundhogs and horses",
+  "questions": {
+    "jornada-2027-02-02-1": {
+      "revision": 1,
+      "tag": "What the sea is hiding",
+      "title": "How many stacked Empire State Buildings would match Mount Teide, in the Canary Islands, measured from the ocean floor?",
+      "detail": "Tenerife's volcano rises 3,715 meters above the sea, but half the mountain is underwater. It's an iceberg made of rock.",
+      "unit": "skyscrapers",
+      "math": "Teide rises 7,500 m from the floor of the Atlantic. At 443 m per skyscraper: 16.9.",
+      "assumptions": "We count the Empire State Building up to the tip of its antenna.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Teide",
+          "fact": "It rises about 7,500 meters from the ocean floor, which makes it the third-tallest volcano in the world."
+        },
+        {
+          "title": "Empire State Building · Facts & figures",
+          "fact": "It's 443 meters tall including the antenna."
+        }
+      ],
+      "reasoning": {
+        "heading": "The half nobody climbs",
+        "steps": [
+          "From the beach it looks like a 3,700-meter mountain. You still have to count what's below the water.",
+          "From its base it's 7,500 meters, a little more than double.",
+          "That's 16.9 skyscrapers. King Kong would have taken the cable car."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the whole mountain by one building.",
+        "rows": [
+          {
+            "label": "Teide from the ocean floor",
+            "value": "7,500 m"
+          },
+          {
+            "label": "Empire State with antenna",
+            "value": "÷ 443 m"
+          }
+        ],
+        "result": "Stacked skyscrapers"
+      },
+      "image": {
+        "alt": "Mount Teide with a little snow on its summit, surrounded by a volcanic landscape"
+      }
+    },
+    "jornada-2027-02-02-2": {
+      "revision": 1,
+      "tag": "That song again",
+      "title": "If Bill Murray spent ten years trapped in Groundhog Day and heard the whole alarm clock song every morning, how many hours did he listen to it?",
+      "detail": "In the movie “Groundhog Day,” “I Got You Babe” always comes on at six o'clock sharp. It lasts 3 minutes and 11 seconds.",
+      "unit": "hours",
+      "math": "10 years is 3,652 mornings. Times 191 seconds and divided by 3,600: 194 hours.",
+      "assumptions": "The movie never says how long he's trapped. Ten years is what the director once estimated, though he later had doubts and gave higher figures.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Groundhog Day (film)",
+          "fact": "The director, Harold Ramis, once said the story lasted about ten years."
+        },
+        {
+          "title": "Wikipedia · I Got You Babe",
+          "fact": "Sonny and Cher's song lasts 3 minutes and 11 seconds."
+        }
+      ],
+      "reasoning": {
+        "heading": "Nonstop Sonny and Cher",
+        "steps": [
+          "Today is Groundhog Day in the United States, so the alarm clock is going off again.",
+          "Three minutes every morning is nothing. But ten years have 3,652 mornings.",
+          "They add up to 194 hours: eight whole days of the same song. You can see why he smashed the radio."
+        ]
+      },
+      "calc": {
+        "intro": "We multiply the mornings by the length of the song.",
+        "rows": [
+          {
+            "label": "Mornings in ten years",
+            "value": "3,652.5"
+          },
+          {
+            "label": "Length of the song",
+            "value": "× 191 s"
+          },
+          {
+            "label": "Seconds per hour",
+            "value": "÷ 3,600"
+          }
+        ],
+        "result": "Hours of song"
+      }
+    },
+    "jornada-2027-02-02-3": {
+      "revision": 1,
+      "tag": "Real horses",
+      "title": "How many flesh-and-blood horses, going all out, does it take to match the 1,500-horsepower engine of a Bugatti Chiron?",
+      "detail": "Get ready for a surprise: a real horse has quite a bit more than one horsepower when it gives a good pull.",
+      "unit": "horses",
+      "math": "A horse reaches about 15.1 horsepower in a short burst. 1,500 ÷ 15.1 = 99.",
+      "assumptions": "This is peak power, which lasts only a few seconds. Working all day, a horse puts out more or less one.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Horsepower",
+          "fact": "The highest power measured in a horse over a few seconds is 14.88 hp, about 15.1 metric horsepower."
+        },
+        {
+          "title": "Wikipedia · Bugatti Chiron",
+          "fact": "Its engine delivers 1,500 metric horsepower."
+        }
+      ],
+      "reasoning": {
+        "heading": "James Watt cheated",
+        "steps": [
+          "The engineer James Watt came up with “horsepower” to sell steam engines, based on what the animal delivers over a long working day.",
+          "In a short burst, a real horse gives fifteen times more.",
+          "The Chiron equals 99 horses at full effort. And they eat less than it does."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the car's power by that of one animal.",
+        "rows": [
+          {
+            "label": "Chiron engine",
+            "value": "1,500 horsepower"
+          },
+          {
+            "label": "One horse at full effort",
+            "value": "÷ 15.1 horsepower"
+          }
+        ],
+        "result": "Real horses"
+      }
+    }
+  }
+}

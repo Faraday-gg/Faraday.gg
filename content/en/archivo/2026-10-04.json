@@ -1,0 +1,116 @@
+{
+  "id": "2026-10-04",
+  "theme": "A mop, Halley's Comet, and QR codes",
+  "questions": {
+    "archivo-2026-10-04-1": {
+      "revision": 1,
+      "tag": "The tireless mop",
+      "title": "How many tennis courts' worth of floor does a mop clean in its lifetime?",
+      "detail": "Mop a 60 m² apartment three times a week with the same mop head until it's time to retire it. Use doubles tennis courts, alleys included.",
+      "unit": "courts",
+      "math": "The manufacturer recommends replacing the mop head every six months, about 26 weeks. 60 m² × 3 cleanings × 26 weeks = 4,680 m². A doubles court measures 23.77 × 10.97 = 260.76 m². 4,680 ÷ 260.76 ≈ 17.9 courts.",
+      "assumptions": "Assume 60 m² of mop-friendly flooring and three cleanings a week. Mop daily or live in a bigger home and you could get close to 40 courts.",
+      "confidence": "Estimate with assumptions",
+      "sources": [
+        {
+          "title": "Vileda · Mop heads washing guide",
+          "fact": "Vileda recommends replacing the mop head every six months to keep it working well."
+        },
+        {
+          "title": "Wikipedia · Tennis court",
+          "fact": "A doubles court is 23.77 m long and 10.97 m wide."
+        },
+        {
+          "title": "Roland-Garros · 2021 – The transformation of Roland Garros",
+          "fact": "After renovations ended in 2021, the stadium had 18 courts in all."
+        }
+      ],
+      "reasoning": {
+        "heading": "Add up the square meters week by week",
+        "steps": [
+          "A mop lasts half a year and cleans an average apartment several times a week. That's thousands of square meters.",
+          "60 m² × 3 times × 26 weeks ≈ 5,000 m². At about 250 m² per tennis court, that's roughly 20 courts.",
+          "With 4,680 m² and 260.76 m² courts, you get almost 18 courts. You've mopped nearly all of Roland Garros without a single round of applause."
+        ]
+      },
+      "calc": {
+        "intro": "Add up the area mopped over six months and divide by the area of a doubles court.",
+        "rows": [
+          {
+            "label": "Apartment floor area",
+            "value": "60 m²"
+          },
+          {
+            "label": "Cleanings per week",
+            "value": "× 3"
+          },
+          {
+            "label": "Weeks before replacement",
+            "value": "× 26"
+          },
+          {
+            "label": "Doubles court area",
+            "value": "÷ 260.76 m²"
+          }
+        ],
+        "result": "Tennis courts"
+      }
+    },
+    "archivo-2026-10-04-2": {
+      "revision": 1,
+      "tag": "Comet sightings",
+      "title": "How many times has Halley's Comet passed close to the Sun since Rome was founded?",
+      "detail": "Count from 753 BC to 2026 using a fixed 76-year orbit. Remember, there was no year zero.",
+      "unit": "passes",
+      "math": "From 753 BC to AD 2026 is 2,778 years (there's no year 0). 2,778 ÷ 76 ≈ 36.6 orbits, or about 36 full passes.",
+      "assumptions": "Planetary gravity makes the period vary from about 74.4 to 79.3 years, so the actual count may differ by one. Tradition puts Rome's founding in 753 BC, but the date is uncertain.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "NASA · 1P/Halley",
+          "fact": "Its orbital period averages 76 years (ranging from 74.4 to 79.3). Its last perihelion was February 9, 1986, and it will return in 2061."
+        },
+        {
+          "title": "Wikipedia · Founding of Rome",
+          "fact": "Varro's chronology dates Rome's founding to 753 BC."
+        }
+      ],
+      "reasoning": {
+        "heading": "Count the years and divide by the orbital period",
+        "steps": [
+          "Rome was founded about 2,800 years ago. Halley returns every 76 years. Expect a few dozen visits.",
+          "2,800 ÷ 76 ≈ 37. Somewhere in the thirties or forties.",
+          "Exactly 2,778 years gives 36.6 orbits. That's 36 full passes, with the next due in 2061. The period varies by a few years per orbit, so the actual count could be off by one."
+        ]
+      }
+    },
+    "archivo-2026-10-04-3": {
+      "revision": 1,
+      "tag": "Pi in little squares",
+      "title": "How many QR codes would it take to store pi to a million decimal places?",
+      "detail": "Use the largest QR codes (version 40) with the lowest error correction level and digits only. Skip the initial “3.”",
+      "unit": "codes",
+      "math": "A version 40 QR code with level L correction holds up to 7,089 digits. 1,000,000 ÷ 7,089 ≈ 141.06. In practice you need 142 codes, the last one almost empty.",
+      "assumptions": "Use maximum numeric capacity. Higher error correction leaves much less room in each code, so you'd need many more.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · QR code",
+          "fact": "Version 40 with level L correction has the maximum capacity of 7,089 numeric characters."
+        },
+        {
+          "title": "DENSO WAVE · QR code versions",
+          "fact": "Version 40 is the largest at 177 × 177 modules."
+        }
+      ],
+      "reasoning": {
+        "heading": "Total digits divided by digits per code",
+        "steps": [
+          "A large QR code holds a few thousand digits. A million is a lot more. Expect over a hundred codes.",
+          "At 7,000 digits per code, 1,000,000 ÷ 7,000 ≈ 143. That's well over a hundred.",
+          "With exactly 7,089 digits, you get 141.06 codes, or 142 in practice. At the highest error correction level, each code would hold less than half as much."
+        ]
+      }
+    }
+  }
+}

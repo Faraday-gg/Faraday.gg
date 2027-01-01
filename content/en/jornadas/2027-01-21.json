@@ -1,0 +1,135 @@
+{
+  "id": "2027-01-21",
+  "theme": "Vines, tenants and words",
+  "questions": {
+    "jornada-2027-01-21-1-v2": {
+      "revision": 1,
+      "tag": "A little plot of grapes",
+      "title": "If Spain's vineyards were shared out among its residents, how many square meters of vines would each one get?",
+      "detail": "It has more vineyards than any other country on the planet, ahead of France and Italy. Harvesting your share is up to you.",
+      "unit": "m²",
+      "math": "919,000 hectares is 9.19 billion m². Split among 49.9 million residents: 184 m².",
+      "assumptions": "Vineyards in 2025, preliminary figure, and population on October 1, 2026, provisional figure. Includes grapes for wine, for eating and for raisins.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "OIV · State of the World Wine Sector in 2025",
+          "fact": "Spain has the largest vineyard area in the world, with 919,000 hectares in 2025."
+        },
+        {
+          "title": "INE, Spain's statistics office · Continuous Population Statistics, October 1, 2026",
+          "fact": "Spain had 49,935,642 residents on October 1, 2026."
+        }
+      ],
+      "reasoning": {
+        "heading": "A vineyard bigger than your home",
+        "steps": [
+          "A hectare is 10,000 square meters, a little more than a soccer field.",
+          "Spain has almost a million hectares of vines for almost 50 million people: one hectare for every fifty-something.",
+          "That's 184 m² a head, twice the size of a normal apartment. Enough for about 40 vines and several long dinners."
+        ]
+      },
+      "calc": {
+        "intro": "We convert the hectares to meters and share them out.",
+        "rows": [
+          {
+            "label": "Vineyards in Spain",
+            "value": "919,000 ha"
+          },
+          {
+            "label": "Square meters per ha",
+            "value": "× 10,000"
+          },
+          {
+            "label": "Residents",
+            "value": "÷ 49,935,642"
+          }
+        ],
+        "result": "Square meters"
+      },
+      "image": {
+        "alt": "Rows of green vines stretching to the horizon in La Rioja"
+      }
+    },
+    "jornada-2027-01-21-2": {
+      "revision": 1,
+      "tag": "Outnumbered at home",
+      "title": "How many bacteria live in your body for every human cell you have?",
+      "detail": "They're on your skin, in your mouth and, above all, in your gut. They don't pay rent, but they do help with digestion.",
+      "unit": "bacteria",
+      "math": "There are about 38 trillion bacteria and about 35 trillion human cells. 38 ÷ 35 = 1.1.",
+      "assumptions": "Estimates of human cells range from 30 to 40 trillion; we use the middle. A trillion is a million million.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Human microbiome",
+          "fact": "Estimates point to about 38 trillion bacteria and between 30 and 40 trillion human cells."
+        }
+      ],
+      "reasoning": {
+        "heading": "Too close to call",
+        "steps": [
+          "For decades people repeated that there were ten bacteria for every one of your cells. It was a quick calculation nobody had checked.",
+          "When someone finally did the math properly, it came out almost even.",
+          "There are 1.1 bacteria per cell. But they're so small that all of them together weigh only about 200 grams."
+        ]
+      },
+      "calc": {
+        "intro": "We divide one population by the other.",
+        "rows": [
+          {
+            "label": "Bacteria in the body",
+            "value": "38 trillion"
+          },
+          {
+            "label": "Human cells",
+            "value": "÷ 35 trillion"
+          }
+        ],
+        "result": "Bacteria per cell"
+      }
+    },
+    "jornada-2027-01-21-3": {
+      "revision": 1,
+      "tag": "Ten words a day",
+      "title": "Learning ten new words a day, how many years would it take to know the whole dictionary of the Royal Spanish Academy?",
+      "detail": "The 24th edition of Spanish's official dictionary came out in October 2026 with 99,990 entries. Ten short of a round number, and they left it that way.",
+      "unit": "years",
+      "math": "99,990 entries at ten a day is 9,999 days: 27.4 years.",
+      "assumptions": "We count entries, not meanings: there are about 209,000 of those. And we assume you never forget one, which is a lot to assume.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Diccionario de la lengua española (Dictionary of the Spanish Language)",
+          "fact": "The 24th edition, from October 30, 2026, has 99,990 entries and close to 209,000 meanings."
+        }
+      ],
+      "reasoning": {
+        "heading": "Vocabulary for half a lifetime",
+        "steps": [
+          "An adult knows about 30,000 words and uses far fewer each day.",
+          "Ten a day is 3,650 a year: in ten years, 36,500.",
+          "The 99,990 would take 27.4 years. By the time you finished there'd be a new edition, and back to square one."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the entries by the ones you learn in a year.",
+        "rows": [
+          {
+            "label": "Dictionary entries",
+            "value": "99,990"
+          },
+          {
+            "label": "Words per day",
+            "value": "÷ 10"
+          },
+          {
+            "label": "Days in a year",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Years of study"
+      }
+    }
+  }
+}

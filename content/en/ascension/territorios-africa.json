@@ -1,0 +1,156 @@
+{
+  "es": "Nombra un país o territorio de África",
+  "title": "Name a country or territory in Africa",
+  "description": "Countries count, and so do territories with a name of their own, Western Sahara included.",
+  "answers": {
+    "Argelia": "Algeria",
+    "Camerún": "Cameroon",
+    "Egipto": "Egypt",
+    "Etiopía": "Ethiopia",
+    "Ghana": "Ghana",
+    "Kenia": "Kenya",
+    "Marruecos": "Morocco",
+    "Nigeria": "Nigeria",
+    "Senegal": "Senegal",
+    "Sudáfrica": "South Africa",
+    "Túnez": "Tunisia",
+    "Angola": "Angola",
+    "Benín": "Benin",
+    "Botsuana": "Botswana",
+    "Burkina Faso": "Burkina Faso",
+    "Burundi": "Burundi",
+    "Cabo Verde": {
+      "name": "Cape Verde",
+      "aliases": [
+        "Cabo Verde"
+      ]
+    },
+    "Chad": "Chad",
+    "Congo": {
+      "name": "Republic of the Congo",
+      "aliases": [
+        "Congo-Brazzaville",
+        "Congo"
+      ]
+    },
+    "Côte d’Ivoire": {
+      "name": "Ivory Coast",
+      "aliases": [
+        "Côte d'Ivoire"
+      ]
+    },
+    "Eritrea": "Eritrea",
+    "Esuatini": {
+      "name": "Eswatini",
+      "aliases": [
+        "Swaziland"
+      ]
+    },
+    "Gabón": "Gabon",
+    "Gambia": {
+      "name": "Gambia",
+      "aliases": [
+        "The Gambia"
+      ]
+    },
+    "Guinea": "Guinea",
+    "Guinea-Bisáu": "Guinea-Bissau",
+    "Guinea Ecuatorial": "Equatorial Guinea",
+    "Lesoto": "Lesotho",
+    "Liberia": "Liberia",
+    "Libia": "Libya",
+    "Madagascar": "Madagascar",
+    "Malaui": "Malawi",
+    "Mali": "Mali",
+    "Mauricio": "Mauritius",
+    "Mauritania": "Mauritania",
+    "Mozambique": "Mozambique",
+    "Namibia": "Namibia",
+    "Níger": "Niger",
+    "República Centroafricana": {
+      "name": "Central African Republic",
+      "aliases": [
+        "CAR"
+      ]
+    },
+    "República Democrática del Congo": {
+      "name": "Democratic Republic of the Congo",
+      "aliases": [
+        "DR Congo",
+        "DRC",
+        "Congo-Kinshasa",
+        "Zaire"
+      ]
+    },
+    "Ruanda": "Rwanda",
+    "Sierra Leona": "Sierra Leone",
+    "Somalia": "Somalia",
+    "Sudán": "Sudan",
+    "Sudán del Sur": "South Sudan",
+    "Tanzania": "Tanzania",
+    "Togo": "Togo",
+    "Uganda": "Uganda",
+    "Yibuti": "Djibouti",
+    "Zambia": "Zambia",
+    "Zimbabue": "Zimbabwe",
+    "Canarias": {
+      "name": "Canary Islands",
+      "aliases": [
+        "The Canaries",
+        "Canaries"
+      ]
+    },
+    "Ceuta y Melilla": {
+      "name": "Ceuta and Melilla",
+      "aliases": [
+        "Ceuta & Melilla"
+      ]
+    },
+    "Comoras": "Comoros",
+    "Mayotte": "Mayotte",
+    "Reunión": {
+      "name": "Réunion",
+      "aliases": [
+        "Reunion Island"
+      ]
+    },
+    "Sáhara Occidental": "Western Sahara",
+    "Santo Tomé y Príncipe": {
+      "name": "São Tomé and Príncipe",
+      "aliases": [
+        "São Tomé",
+        "São Tomé & Príncipe"
+      ]
+    },
+    "Seychelles": {
+      "name": "Seychelles",
+      "aliases": [
+        "The Seychelles"
+      ]
+    },
+    "Territorio Británico del Océano Índico": {
+      "name": "British Indian Ocean Territory",
+      "aliases": [
+        "Chagos Archipelago",
+        "Chagos Islands",
+        "BIOT"
+      ]
+    },
+    "Territorios Australes Franceses": {
+      "name": "French Southern Territories",
+      "aliases": [
+        "French Southern and Antarctic Lands"
+      ]
+    },
+    "Santa Elena": {
+      "name": "Saint Helena",
+      "aliases": [
+        "St. Helena"
+      ]
+    }
+  },
+  "sources": [
+    "Unicode CLDR 46: territory names and groupings",
+    "CLDR 46: continental grouping"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "Cerrar sin recargar": "Close without recharging",
+  "Recargando…": "Recharging…",
+  "Se enciende tu partida al llegar arriba. Si cierras antes, no cuenta.": "Your game powers up when this is full. Close early and it doesn't count.",
+  "Se enciende tu pista al llegar arriba. Si cierras antes, no cuenta.": "Your hint powers up when this is full. Close early and it doesn't count.",
+  "Jugar la partida extra →": "Play the extra game →",
+  "Ver la pista →": "See the hint →",
+  "Quedan 1 segundos": "1 second left",
+  "Quedan {0} segundos": "{0} seconds left",
+  "Cerrar y jugar luego": "Close and play later",
+  "Cerrar y ver la pista": "Close and see the hint",
+  "¡Recarga completa!": "Fully recharged!",
+  "Tu partida ya tiene corriente. Si cierras, te espera.": "Your game's charged up. It'll be here when you come back.",
+  "Tu pista ya tiene corriente.": "Your hint's charged up.",
+  "Vuelve la corriente: ya hay conexión.": "The power's back: you're online again.",
+  "Sin conexión. El reto de hoy se puede jugar igual.": "You're offline. You can still play today's challenge.",
+  "Sin conexión. Lo jugado está guardado.": "You're offline. Your progress is saved."
+}

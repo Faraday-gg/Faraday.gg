@@ -1,7 +1,7 @@
 // Los datos del titular en los textos legales de la app que se sube a la tienda (.github/workflows/testflight.yml). El repositorio
 // no los lleva: los pone el despliegue de la web (scripts/escribir-titular.mjs), y aquí se toman de ella.
 //
-//   node scripts/ios/legales.mjs --publicadas <carpeta> [--legal dist/legal]   copia a dist/legal las páginas bajadas de la web
+//   node scripts/ios/legales.mjs --publicadas <carpeta> [--legal dist/legal]   copia a dist/legal las páginas bajadas de la web (las inglesas, en <carpeta>/en)
 //   node scripts/ios/legales.mjs --faltan <carpeta>                             escribe qué variables faltan en esas páginas; nada, si no falta ninguna
 //
 //   node scripts/ios/legales.mjs --huellas <carpeta>                            escribe, en JSON, la huella (SHA-256) de cada página tal como tiene que ir en la app
@@ -16,8 +16,8 @@ import {rellenarLegales,titularFromEnv} from '../../lib/titular.mjs';
 import {FUERA,opciones,páginaLegal} from './preparar-web.mjs';
 
 const leer=archivo=>fs.readFileSync(archivo,'utf8').replace(/\r\n/g,'\n');
-// Las de Plus que no viajan en la app no se miran.
-const páginas=carpeta=>fs.readdirSync(carpeta).filter(uno=>uno.endsWith('.html')&&!FUERA.includes('legal/'+uno)).sort();
+// Las españolas y las inglesas («en/ayuda.html»). Las de Plus que no viajan en la app no se miran.
+const páginas=carpeta=>['','en/'].flatMap(dentro=>fs.existsSync(path.join(carpeta,dentro))?fs.readdirSync(path.join(carpeta,dentro)).map(uno=>dentro+uno):[]).filter(uno=>uno.endsWith('.html')&&!FUERA.includes('legal/'+uno)).sort();
 // Los tres estados de Plus en la web (lib/stripe.mjs, bloques). En la app se quita todo lo suyo, pero la página publicada lo lleva.
 const PLUS=[{},{clientes:true},{clientes:true,venta:true}];
 // Lo que hay entre dos textos, si no lleva etiquetas ni pasa de 300 caracteres. Sin expresión regular: un texto hecho a propósito no la cuelga.
@@ -26,7 +26,7 @@ function entre(texto,abre,...cierra){
   const trozo=texto.slice(desde+abre.length,desde+abre.length+320),fin=Math.min(...cierra.map(uno=>trozo.indexOf(uno)).filter(uno=>uno>=0));
   const dato=trozo.slice(0,Number.isFinite(fin)?fin:0);return dato.length>300||/[<>]/.test(dato)?'':dato.replace(/&#(\d+);/g,(_,n)=>String.fromCharCode(n));
 }
-// Los datos que enseñan la política de privacidad y los términos, sacados de las frases de lib/titular.mjs. Si se leyera uno mal, la
+// Los datos que enseñan la política de privacidad y los términos en español (las inglesas llevan los mismos), sacados de las frases de lib/titular.mjs. Si se leyera uno mal, la
 // página no saldría igual al volver a prepararla.
 export function datosDe({privacidad='',terminos=''}){
   const FIN=['. Puedes escribirnos a ','.</p>'];

@@ -1,6 +1,6 @@
 # Ficha de la App Store: qué poner en cada pantalla
 
-Para rellenar App Store Connect de arriba abajo, copiando cada bloque entero. Versión 1.0: **solo España, gratis, sin compras y con «Continuar con Apple» encendido**.
+Para rellenar App Store Connect de arriba abajo, copiando cada bloque entero. La versión en inglés está en el [apartado 9](#9-la-ficha-en-inglés). Versión 1.0: **solo España, gratis, sin compras y con «Continuar con Apple» encendido**.
 
 **[S]** = supuesto o interpretación nuestra. Los nombres de los menús también lo son: sin cuenta no se ven en español, así que va al lado el nombre en inglés.
 
@@ -207,35 +207,38 @@ Quien revisa no puede leer nuestro correo, así que entra con un código fijo. E
 - **Es necesario iniciar sesión** (*Sign-in required*): marcado. **Usuario:** `[correo de revisión]`. **Contraseña:** `[código]`, no `REVIEW_PASSWORD`.
 - **Contacto:** `[titular]`, `[teléfono]` con +34 y `[correo de contacto]`.
 
-**Notas** (2.578/4.000 bytes, con los corchetes sin rellenar). Pega el bloque en inglés.
+**Notas** (2.670/4.000 bytes, con los corchetes sin rellenar). Pega el bloque en inglés. Es uno solo para todos los idiomas, y nombra los botones como salen en inglés.
 
 ```text
-Faraday.gg is a number-estimation game in Spanish. Players get a question, type a number and score by how close they are. There are three new questions a day, plus duels, chart drawing, word categories and historical photos.
+Faraday.gg is a number-estimation game in Spanish and English. Players get a question, type a number and score by how close they are. There are three new questions a day, plus duels, chart drawing, word categories and historical photos.
+
+LANGUAGE
+The app opens in Spanish. To use it in English: home screen > scroll to the bottom > "English". The buttons below are named as in English.
 
 NO ACCOUNT NEEDED
 You can play right away without signing in. An account is needed for friends, chat, and proposing or voting on community questions.
 
 HOW TO SIGN IN
-Tap the menu (top left) > "Entrar o crear cuenta". Then either:
-- Tap "Continuar con Apple" (Sign in with Apple), or
-- Type [correo de revisión], tap "Enviarme un código" and enter the fixed code [código]. No email is sent for this review account.
+Tap the menu (top left) > "Sign in or sign up". Then either:
+- Tap "Continue with Apple", or
+- Type [correo de revisión], tap "Send me a code" and enter the fixed code [código]. No email is sent for this review account.
 
 DUELS WITHOUT ANOTHER PLAYER
-"Duelos" > "Práctica" starts a match against our bot.
+"Duels" > "Practice" starts a match against our bot.
 
 DELETE ACCOUNT
-Menu > tap your email > "Borrar mi cuenta" > "Borrar para siempre". If you signed in with Apple, we also revoke the Apple token. Without an account: menu > "Entrar o crear cuenta" > "Borrar mis datos".
+Menu > tap your email > "Delete my account" > "Delete forever". If you signed in with Apple, we also revoke the Apple token. Without an account: menu > "Sign in or sign up" > "Delete my data".
 
 USER-GENERATED CONTENT
 A filter hides common insults and players accept the rules before writing. Free-text chat exists only between accepted friends. In duels the app only sends preset phrases and reactions.
-- Friend chat: tap a message > "Denunciar". "Bloquear amistad" is below the chat.
-- Duels: open the chat > "Denunciar" or "Bloquear".
-- Leagues: "Denunciar un nombre", below the ranking.
-- Community questions: "Denunciar" on each question (signed in).
-We review every report within 24 hours. Contact details are in "Ayuda", at the bottom of the home screen.
+- Friend chat: tap a message > "Report". "Block friend" is below the chat.
+- Duels: open the chat > "Report" or "Block".
+- Leagues: "Report a name", below the ranking.
+- Community questions: "Report" on each question (signed in).
+We review every report within 24 hours. Contact details are in "Help", at the bottom of the home screen.
 
 VIRTUAL ITEMS
-The app has no purchases and no ads. The in-game currency ("faradios") is earned by playing. It cannot be bought with money, cashed out or used outside the game. Chests are earned by playing or cost faradios, never money, so we answered "No" to loot boxes. Their odds are shown anyway: menu > "Avatar, misiones y medallas" > "Cofres" > "Probabilidades".
+The app has no purchases and no ads. The in-game currency ("farads") is earned by playing. It cannot be bought with money, cashed out or used outside the game. Chests are earned by playing or cost farads, never money, so we answered "No" to loot boxes. Their odds are shown anyway: menu > "Avatar, missions, and medals" > "Chests" > "Odds".
 Some extra games and hints show a 15 or 60 second countdown. It is a waiting time, not an ad.
 The market and trades open at level 10.
 All clothing brands and characters in the avatar wardrobe are fictional and made by us. Real brands appear only as facts in questions.
@@ -244,12 +247,14 @@ AI
 Proposed community questions are reviewed by OpenAI. We ask for consent with a checkbox first and send only the question, its unit and its note.
 
 BUILT FOR IPHONE
-Haptic feedback; an optional daily reminder scheduled on the device (menu > "Avisos"); the native share sheet with an image of your result; Sign in with Apple; and offline play: today's challenge can be played without a connection and is sent when it returns.
+Haptic feedback; an optional daily reminder scheduled on the device (menu > "Notifications"); the native share sheet with an image of your result; Sign in with Apple; and offline play: today's challenge can be played without a connection and is sent when it returns.
 ```
 
 **Traducción, para que sepas qué dice (no se pega):**
 
-> Juego de estimar cifras, en español: tres preguntas nuevas al día, duelos, gráficas, categorías y fotos históricas.
+> Juego de estimar cifras, en español y en inglés: tres preguntas nuevas al día, duelos, gráficas, categorías y fotos históricas.
+>
+> **Idioma:** arranca en español; el inglés se elige al final de la portada, y los botones de estas notas van con su nombre en inglés.
 >
 > **Sin cuenta** se juega; hace falta para los amigos, el chat y proponer o votar preguntas. **Entrar:** menú (arriba a la izquierda) › «Entrar o crear cuenta», con Apple o con el correo de revisión y su código fijo; no se envía ningún correo. **Duelos sin rival:** «Duelos» › «Práctica», contra el bot.
 >
@@ -276,3 +281,79 @@ Haptic feedback; an optional daily reminder scheduled on the device (menu > "Avi
 ## 8. Si una versión futura lleva Plus
 
 Cambian la descripción, las notas, la privacidad (se añade «Historial de compras»), los textos legales, la declaración de comerciante y el cuestionario de bienes digitales. No adelantes nada de esto en la 1.0. Los pasos están en [plus-iphone.md](plus-iphone.md).
+
+## 9. La ficha en inglés
+
+La app lleva los dos idiomas y arranca en español. La ficha en inglés la ven quienes tienen el iPhone en inglés.
+
+**Dónde se añade:** en la página de la versión, el menú de idioma de arriba a la derecha (pone «Español (España)») › **English (U.K.)**. Es el inglés que [Apple enseña en la tienda de España](https://developer.apple.com/help/app-store-connect/reference/app-information/app-store-localizations/); el de Estados Unidos no saldría. El nombre, el subtítulo y la dirección de privacidad se ponen en **Información de la app**, con el mismo menú. El idioma principal sigue siendo Español (España). [S]
+
+**Capturas:** si no se suben otras, salen las españolas. Convienen las mismas ocho con la app en inglés. Aún no están hechas.
+
+**Nombre** (10/30) y **subtítulo** (30/30, justo):
+
+```text
+Faraday.gg
+```
+
+```text
+Put a number on your intuition
+```
+
+**Texto promocional** (152/170 caracteres):
+
+```text
+Three new questions every day and one rule: whoever gets closest wins. Challenge your friends, draw real charts and step inside photos from another era.
+```
+
+**Descripción** (1.927/4.000 caracteres). El último párrafo dice cómo pasar la app al inglés.
+
+```text
+How many ants weigh as much as you? How tall is a tower you've seen a thousand times? You don't have to know. You have to get close.
+
+Faraday.gg is a game about making good guesses. We ask a question, you type a number and see how close you got. Nobody knows the exact answer, and that's the fun: you think, compare, hesitate between thousands and millions, and go for it.
+
+DAILY CHALLENGE
+Three new questions every day, the same for everyone. You get 90 seconds for each, a calculator, and a hint if you're stuck. At the end you see the answer, where it comes from and how you did. Share your result and see who can beat it.
+
+DUELS
+Play against one or two opponents. Whoever gets closer takes health from the other. Send a friend a link, find an opponent or practice with Faraday-bot.
+
+TRACE THE TREND
+You see half of a real chart. Draw what happened next with your finger, then find out what really did.
+
+ASCENT
+We give you a category and you give us an answer. The rarer it is, the higher you climb. The first thing that comes to mind won't take you far.
+
+LIVING ARCHIVE
+Step inside an old photo, look around and guess the year before time runs out.
+
+WITH YOUR FRIENDS
+Start a league with your group: every week, whoever gets closest wins. Chat with your friends and challenge them whenever you like.
+
+YOUR QUESTIONS
+Submit a question and vote on everyone else's.
+
+YOUR CHARACTER
+Play to level up, complete missions and earn medals, and dress your character your way.
+
+You can play without an account. If you create one, your progress is saved and waiting for you on any device. And if you lose your connection, you can still play today's challenge.
+
+Faraday is named after Michael Faraday, who knew little math and still changed electricity. His thing was imagining the answer and then checking it. That's the game.
+
+The app opens in Spanish. To switch to English, scroll to the bottom of the home screen and tap "English".
+```
+
+**Palabras clave** (97/100 bytes):
+
+```text
+estimate,guess,trivia,quiz,duel,friends,daily,challenge,facts,brain,math,questions,puzzle,general
+```
+
+**Novedades** (152/4.000 caracteres). No sale en la primera versión: solo si el inglés llega en una actualización.
+
+```text
+You can now play in English. Scroll to the bottom of the home screen and tap "English". Questions, duels, charts and notifications will switch with you.
+```
+
+**Direcciones:** privacidad, `https://[dominio]/legal/en/privacidad.html`; asistencia, `https://[dominio]/legal/en/ayuda.html`; marketing, `https://[dominio]/?idioma=en`.

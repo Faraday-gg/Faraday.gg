@@ -1,0 +1,140 @@
+{
+  "id": "2026-12-25",
+  "theme": "Cookies, pyramids and Mariah Carey",
+  "questions": {
+    "jornada-2026-12-25-1": {
+      "revision": 1,
+      "tag": "World's biggest bellyache",
+      "title": "If Santa ate one cookie in every home with children in the world, how many metric tons would he gain tonight?",
+      "detail": "Small cookies, 50 kilocalories each. We'll leave the milk for the reindeer.",
+      "unit": "metric tons",
+      "math": "802 million homes × 50 kcal is 40.1 billion kcal. A kilo of fat equals about 7,700 kcal: about 5,200 metric tons.",
+      "assumptions": "We assume 2.5 children per home and that he burns no energy all night. The 7,700 kcal per kilo is a rule of thumb.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "World Bank · Population ages 0 to 14",
+          "fact": "In 2025 there were about 2.005 billion children ages 0 to 14 in the world."
+        },
+        {
+          "title": "National Library of Medicine · What is the required energy deficit per unit weight loss?",
+          "fact": "The usual rule is 3,500 kcal per pound of weight, about 7,700 kcal per kilo."
+        }
+      ],
+      "reasoning": {
+        "heading": "One cookie is nothing, 800 million is something",
+        "steps": [
+          "Yesterday we counted about 800 million homes with children. One cookie in each adds up to 40 billion kilocalories.",
+          "It takes about 7,700 extra kcal to gain a kilo: about 150 cookies per kilo.",
+          "It comes out to 5,200 metric tons, the weight of about 870 elephants. That would explain why he only uses the chimney once a year."
+        ]
+      },
+      "calc": {
+        "intro": "We add up calories and turn them into kilos.",
+        "rows": [
+          {
+            "label": "Homes with children",
+            "value": "802,000,000"
+          },
+          {
+            "label": "One cookie",
+            "value": "× 50 kcal"
+          },
+          {
+            "label": "Calories per kilo",
+            "value": "÷ 7,700 kcal"
+          },
+          {
+            "label": "Kilos per metric ton",
+            "value": "÷ 1,000"
+          }
+        ],
+        "result": "Metric tons gained"
+      }
+    },
+    "jornada-2026-12-25-2": {
+      "revision": 1,
+      "tag": "A gift fit for a pharaoh",
+      "title": "How many rolls of wrapping paper would it take to wrap the Great Pyramid of Giza?",
+      "detail": "Rolls of 10 meters by 70 centimeters. We cover all four faces, not the base, and we'll talk about the bow later.",
+      "unit": "rolls",
+      "math": "The four faces add up to 2 × 230.33 × 186.43 = 85,881 m². Each roll covers 7 m²: about 12,270 rolls.",
+      "assumptions": "We use the original measurements, with smooth faces. The 186.43 m is the height of each sloping face, worked out from the base and the 146.6 m height. No overlapping paper.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Great Pyramid of Giza",
+          "fact": "The base was 230.33 m on each side and the original height was 146.6 m."
+        }
+      ],
+      "reasoning": {
+        "heading": "Four enormous triangles",
+        "steps": [
+          "Each face is a triangle with a base of 230 meters and a height of about 186: more than 21,000 m², three soccer fields.",
+          "Four faces is about 86,000 m². A normal roll covers 7.",
+          "It comes out to about 12,270 rolls. And the tape, under the Egyptian sun, wouldn't last an afternoon."
+        ]
+      },
+      "calc": {
+        "intro": "We add up the four faces and divide by one roll.",
+        "rows": [
+          {
+            "label": "Side of the base",
+            "value": "230.33 m"
+          },
+          {
+            "label": "Four faces of 186.43 m",
+            "value": "× 2 × 186.43 m"
+          },
+          {
+            "label": "Paper in one roll",
+            "value": "÷ 7 m²"
+          }
+        ],
+        "result": "Rolls of paper"
+      }
+    },
+    "jornada-2026-12-25-3": {
+      "revision": 1,
+      "tag": "Christmas on a loop",
+      "title": "If a store played nothing but “All I Want for Christmas Is You” nonstop from December 1 to 24, how many times would it play?",
+      "detail": "Mariah Carey's song, day and night, one play after another. Our thoughts are with whoever works at that store.",
+      "unit": "times",
+      "math": "24 days is 2,073,600 seconds. The song runs 4:01, or 241 seconds: about 8,600 times.",
+      "assumptions": "We count all 24 hours of each day and no pause between one play and the next.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · All I Want for Christmas Is You",
+          "fact": "The original version runs 4 minutes and 1 second."
+        }
+      ],
+      "reasoning": {
+        "heading": "Four minutes on a loop",
+        "steps": [
+          "The song lasts about four minutes: it fits 15 times in an hour and 360 in a day.",
+          "In 24 days, 360 × 24 is about 8,640 times.",
+          "With that extra second it's 8,604. You'd hear the high note at the end more often than the cash register."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the seconds in 24 days by those in the song.",
+        "rows": [
+          {
+            "label": "Days at the store",
+            "value": "24"
+          },
+          {
+            "label": "Seconds in a day",
+            "value": "× 86,400"
+          },
+          {
+            "label": "The song",
+            "value": "÷ 241 s"
+          }
+        ],
+        "result": "Times on a loop"
+      }
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "id": "2026-12-02",
+  "theme": "Noses, churros and bulls",
+  "questions": {
+    "jornada-2026-12-02-1": {
+      "revision": 1,
+      "tag": "Presidential nose",
+      "title": "How many human noses, stacked one on top of another, would it take to match Washington's nose on Mount Rushmore?",
+      "detail": "5 cm noses, from bridge to tip, stacked vertically. Measure George Washington's, the longest on the monument. No sneezing.",
+      "unit": "noses",
+      "math": "The National Park Service puts Washington's nose at 6.4 m. Divided by 0.05 m per human nose: 128 noses.",
+      "assumptions": "A 5 cm human nose, set for the game. We use Washington's nose (6.4 m); the other three presidents' are about 6 m long.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "National Park Service · Mount Rushmore: How Big Are The Heads?",
+          "fact": "George Washington's head is 60 feet (18.3 m) tall and his nose, 21 feet (6.4 m)."
+        }
+      ],
+      "reasoning": {
+        "heading": "A six-story head has a two-story nose",
+        "steps": [
+          "Each head is as tall as a building of several floors, and the nose takes up roughly a third of the face. It must be several meters long.",
+          "If the face is about 18 m and the nose is a third of it, that's about 6 m. With 5 cm noses: 6 ÷ 0.05 = 120 noses.",
+          "The official figure is 6.4 m: 6.4 ÷ 0.05 = 128 stacked human noses. In other words, a ladder of noses as tall as a two-story house."
+        ]
+      },
+      "calc": {
+        "intro": "The stone nose against a normal 5 cm nose.",
+        "rows": [
+          {
+            "label": "Washington's nose",
+            "value": "6.4 m"
+          },
+          {
+            "label": "One human nose",
+            "value": "÷ 0.05 m"
+          }
+        ],
+        "result": "Noses"
+      },
+      "image": {
+        "alt": "The four heads of Mount Rushmore with maintenance workers hanging from ropes, tiny next to the faces."
+      }
+    },
+    "jornada-2026-12-02-2": {
+      "revision": 1,
+      "tag": "Breakfast by the kilometer",
+      "title": "How many churros in a line would it take to get from one end of Madrid's Gran Vía to the other?",
+      "detail": "Straight 15 cm churros, end to end, along the city's most famous avenue, from Calle de Alcalá to Plaza de España. Save the hot chocolate for later.",
+      "unit": "churros",
+      "math": "Gran Vía is 1,316 m long according to its original plan. Divided by 0.15 m per churro: about 8,773 churros.",
+      "assumptions": "Length of 1,316 m from the street's original plan; other sources give between 1,300 and 1,360 m depending on where you measure. Straight 15 cm churro, set for the game.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Gran Vía (Madrid)",
+          "fact": "It starts at Calle de Alcalá and ends at Plaza de España; the total planned length is 1,316 m."
+        }
+      ],
+      "reasoning": {
+        "heading": "Turn meters into churros",
+        "steps": [
+          "You can walk Gran Vía in a quarter of an hour: it's a little over a kilometer long. A churro fits in your hand.",
+          "With 1,300 m and 15 cm churros, that's about 6.7 churros per meter: 1,300 × 6.7 ≈ 8,700 churros.",
+          "With the plan's 1,316 m: 1,316 ÷ 0.15 = 8,773 churros. At a dozen each, that's breakfast for 731 people."
+        ]
+      },
+      "calc": {
+        "intro": "The whole street, measured in 15 cm churros.",
+        "rows": [
+          {
+            "label": "Length of Gran Vía",
+            "value": "1,316 m"
+          },
+          {
+            "label": "One churro",
+            "value": "÷ 0.15 m"
+          }
+        ],
+        "result": "Churros"
+      }
+    },
+    "jornada-2026-12-02-3": {
+      "revision": 1,
+      "tag": "A brisk stroll",
+      "title": "In the fastest running of the bulls at Pamplona's San Fermín festival, how many times faster than someone out for a stroll were the bulls?",
+      "detail": "The fastest since the runs have been televised: 875 m in 2 minutes and 5 seconds, against a relaxed walk at 5 km/h. Average speed for the whole run, including the sharp turn onto Estafeta street.",
+      "unit": "times",
+      "math": "875 m in 125 s is 7 m/s, or 25.2 km/h. Against a 5 km/h stroll: 25.2 ÷ 5 = 5.04 times faster.",
+      "assumptions": "We take the fastest run with footage (2 min 5 s, July 14, 2015, Miura bulls). The press gave one in 1975 a time of 1 min 50 s, but there's no recording. The 875 m is sanfermin.com's measurement; the news agency EFE says 848 m, which would give 4.9 times. The 5 km/h stroll is an assumption.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Sanfermin.com · The fastest running of the bulls in history",
+          "fact": "The course is 875 m long. The fastest run on its list, made up of those that can be verified, took 2 min 5 s, on July 14, 2015, with Miura bulls."
+        },
+        {
+          "title": "EFE in Infobae · Who runs the bull run course faster, a bull or a person?",
+          "fact": "The 2015 Miuras are the fastest herd since there have been TV images. In 1975 a newspaper report gave the Benítez Cubero bulls 1 minute and 50 seconds. The course is 848 meters long."
+        }
+      ],
+      "reasoning": {
+        "heading": "First turn minutes and meters into kilometers per hour",
+        "steps": [
+          "Almost a kilometer in just over two minutes: that's real running, a lot faster than a stroll.",
+          "Rounding, 900 m in 2 minutes is 450 m a minute, about 27 km/h. Divided by a 5 km/h stroll, a little over 5 times.",
+          "With the exact figures: 875 ÷ 125 = 7 m/s; × 3.6 = 25.2 km/h. And 25.2 ÷ 5 = 5.04 times. That day, the balcony was the place to be."
+        ]
+      },
+      "calc": {
+        "intro": "The herd's average speed against a stroll.",
+        "rows": [
+          {
+            "label": "Length of the course",
+            "value": "875 m"
+          },
+          {
+            "label": "Fastest run",
+            "value": "÷ 125 s"
+          },
+          {
+            "label": "From m/s to km/h",
+            "value": "× 3.6"
+          },
+          {
+            "label": "Strolling pace",
+            "value": "÷ 5 km/h"
+          }
+        ],
+        "result": "Times faster"
+      }
+    }
+  }
+}

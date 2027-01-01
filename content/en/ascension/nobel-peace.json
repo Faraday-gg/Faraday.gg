@@ -1,0 +1,296 @@
+{
+  "es": "Nombra una persona o entidad premiada con el Nobel de la Paz",
+  "title": "Name a person or organization that won the Nobel Peace Prize",
+  "description": "Laureates from 1901 to 2026 count, even if they have died. A last name alone only counts when it points to a single person on the list.",
+  "answers": {
+    "Barack H. Obama": {
+      "name": "Barack Obama",
+      "aliases": [
+        "Obama"
+      ]
+    },
+    "Mother Teresa": {
+      "name": "Mother Teresa",
+      "aliases": [
+        "Saint Teresa of Calcutta",
+        "Teresa of Calcutta"
+      ]
+    },
+    "Nelson Mandela": "Nelson Mandela",
+    "Aung San Suu Kyi": "Aung San Suu Kyi",
+    "Dalai Lama": {
+      "name": "Dalai Lama",
+      "aliases": [
+        "The Dalai Lama",
+        "14th Dalai Lama"
+      ]
+    },
+    "Desmond Tutu": "Desmond Tutu",
+    "European Union": {
+      "name": "European Union",
+      "aliases": [
+        "The European Union"
+      ]
+    },
+    "Henry Kissinger": "Henry Kissinger",
+    "International Committee of the Red Cross": {
+      "name": "International Committee of the Red Cross",
+      "aliases": [
+        "Red Cross",
+        "ICRC",
+        "International Red Cross"
+      ]
+    },
+    "Malala Yousafzai": "Malala Yousafzai",
+    "Martin Luther King Jr.": {
+      "name": "Martin Luther King Jr.",
+      "aliases": [
+        "Martin Luther King",
+        "MLK",
+        "Dr. King"
+      ]
+    },
+    "Médecins Sans Frontières": {
+      "name": "Doctors Without Borders",
+      "aliases": [
+        "Médecins Sans Frontières",
+        "MSF"
+      ]
+    },
+    "Mikhail Gorbachev": "Mikhail Gorbachev",
+    "Rigoberta Menchú Tum": "Rigoberta Menchú Tum",
+    "UNICEF": {
+      "name": "UNICEF",
+      "aliases": [
+        "United Nations Children's Fund"
+      ]
+    },
+    "United Nations": {
+      "name": "United Nations",
+      "aliases": [
+        "UN",
+        "The United Nations"
+      ]
+    },
+    "Adolfo Pérez Esquivel": "Adolfo Pérez Esquivel",
+    "Carlos Saavedra Lamas": "Carlos Saavedra Lamas",
+    "Denis Mukwege": "Denis Mukwege",
+    "Jimmy Carter": "Jimmy Carter",
+    "Juan Manuel Santos": "Juan Manuel Santos",
+    "Kofi Annan": "Kofi Annan",
+    "Lech Walesa": "Lech Walesa",
+    "Linus Pauling": "Linus Pauling",
+    "Liu Xiaobo": "Liu Xiaobo",
+    "Nadia Murad": "Nadia Murad",
+    "Oscar Arias Sánchez": "Oscar Arias Sánchez",
+    "Shirin Ebadi": "Shirin Ebadi",
+    "Abiy Ahmed Ali": "Abiy Ahmed Ali",
+    "Albert Gobat": "Albert Gobat",
+    "Albert Lutuli": "Albert Lutuli",
+    "Albert Schweitzer": "Albert Schweitzer",
+    "Ales Bialiatski": "Ales Bialiatski",
+    "Alfonso García Robles": "Alfonso García Robles",
+    "Alfred Fried": "Alfred Fried",
+    "Al Gore": "Al Gore",
+    "Alva Myrdal": "Alva Myrdal",
+    "American Friends Service Committee": {
+      "name": "American Friends Service Committee",
+      "aliases": [
+        "AFSC"
+      ]
+    },
+    "Amnesty International": "Amnesty International",
+    "Andrei Sakharov": "Andrei Sakharov",
+    "Anwar al-Sadat": {
+      "name": "Anwar Sadat",
+      "aliases": [
+        "Anwar al-Sadat"
+      ]
+    },
+    "Aristide Briand": "Aristide Briand",
+    "Arthur Henderson": "Arthur Henderson",
+    "Auguste Beernaert": "Auguste Beernaert",
+    "Bertha von Suttner": "Bertha von Suttner",
+    "Betty Williams": "Betty Williams",
+    "Carlos Filipe Ximenes Belo": "Carlos Filipe Ximenes Belo",
+    "Carl von Ossietzky": "Carl von Ossietzky",
+    "Center for Civil Liberties": "Center for Civil Liberties",
+    "Charles G. Dawes": "Charles G. Dawes",
+    "Christian Lange": "Christian Lange",
+    "Cordell Hull": "Cordell Hull",
+    "Dag Hammarskjöld": "Dag Hammarskjöld",
+    "David Trimble": "David Trimble",
+    "Dmitry Muratov": "Dmitry Muratov",
+    "Eisaku Satō": "Eisaku Satō",
+    "Élie Ducommun": "Élie Ducommun",
+    "Elie Wiesel": "Elie Wiesel",
+    "Elihu Root": "Elihu Root",
+    "Ellen Johnson Sirleaf": "Ellen Johnson Sirleaf",
+    "Emily Greene Balch": "Emily Greene Balch",
+    "Ernesto Teodoro Moneta": "Ernesto Teodoro Moneta",
+    "Ferdinand Buisson": "Ferdinand Buisson",
+    "Frank B. Kellogg": "Frank B. Kellogg",
+    "Frédéric Passy": "Frédéric Passy",
+    "Fridtjof Nansen": "Fridtjof Nansen",
+    "Friends Service Council": {
+      "name": "Friends Service Council",
+      "aliases": [
+        "Quakers"
+      ]
+    },
+    "F.W. de Klerk": "F.W. de Klerk",
+    "George C. Marshall": "George C. Marshall",
+    "Georges Pire": "Georges Pire",
+    "Grameen Bank": "Grameen Bank",
+    "Gustav Stresemann": "Gustav Stresemann",
+    "Henri La Fontaine": "Henri La Fontaine",
+    "Henry Dunant": "Henry Dunant",
+    "Hjalmar Branting": "Hjalmar Branting",
+    "Institute of International Law": "Institute of International Law",
+    "Intergovernmental Panel on Climate Change": {
+      "name": "Intergovernmental Panel on Climate Change",
+      "aliases": [
+        "IPCC",
+        "UN climate panel"
+      ]
+    },
+    "International Atomic Energy Agency": {
+      "name": "International Atomic Energy Agency",
+      "aliases": [
+        "IAEA",
+        "Atomic Energy Agency"
+      ]
+    },
+    "International Campaign to Abolish Nuclear Weapons": "International Campaign to Abolish Nuclear Weapons",
+    "International Campaign to Ban Landmines": "International Campaign to Ban Landmines",
+    "International Labour Organization": {
+      "name": "International Labour Organization",
+      "aliases": [
+        "International Labor Organization",
+        "ILO"
+      ]
+    },
+    "International Physicians for the Prevention of Nuclear War": "International Physicians for the Prevention of Nuclear War",
+    "Jane Addams": "Jane Addams",
+    "Jody Williams": "Jody Williams",
+    "John Boyd Orr": "John Boyd Orr",
+    "John Hume": "John Hume",
+    "John R. Mott": "John R. Mott",
+    "Joseph Rotblat": "Joseph Rotblat",
+    "José Ramos-Horta": "José Ramos-Horta",
+    "Kailash Satyarthi": "Kailash Satyarthi",
+    "Kim Dae-jung": "Kim Dae-jung",
+    "Klas Pontus Arnoldson": "Klas Pontus Arnoldson",
+    "League of Red Cross Societies": {
+      "name": "League of Red Cross Societies",
+      "aliases": [
+        "Red Crescent",
+        "International Federation of Red Cross and Red Crescent Societies",
+        "IFRC"
+      ]
+    },
+    "Le Duc Tho": "Le Duc Tho",
+    "Léon Bourgeois": "Léon Bourgeois",
+    "Léon Jouhaux": "Léon Jouhaux",
+    "Lester Bowles Pearson": "Lester Bowles Pearson",
+    "Leymah Gbowee": "Leymah Gbowee",
+    "Louis Renault": "Louis Renault",
+    "Ludwig Quidde": "Ludwig Quidde",
+    "Mairead Corrigan": "Mairead Corrigan",
+    "Maria Corina Machado": "Maria Corina Machado",
+    "Maria Ressa": "Maria Ressa",
+    "Martti Ahtisaari": "Martti Ahtisaari",
+    "Memorial": "Memorial",
+    "Menachem Begin": "Menachem Begin",
+    "Mohamed ElBaradei": "Mohamed ElBaradei",
+    "Muhammad Yunus": "Muhammad Yunus",
+    "Nansen International Office for Refugees": {
+      "name": "Nansen International Office for Refugees",
+      "aliases": [
+        "Nansen Office"
+      ]
+    },
+    "Narges Mohammadi": "Narges Mohammadi",
+    "Nathan Söderblom": "Nathan Söderblom",
+    "National Dialogue Quartet": {
+      "name": "National Dialogue Quartet",
+      "aliases": [
+        "Tunisian National Dialogue Quartet",
+        "Tunisian Quartet"
+      ]
+    },
+    "Nicholas Murray Butler": "Nicholas Murray Butler",
+    "Nihon Hidankyo": "Nihon Hidankyo",
+    "Norman Borlaug": "Norman Borlaug",
+    "Office of the United Nations High Commissioner for Refugees": {
+      "name": "UN High Commissioner for Refugees",
+      "aliases": [
+        "UNHCR",
+        "UN Refugee Agency",
+        "Office of the United Nations High Commissioner for Refugees",
+        "United Nations High Commissioner for Refugees"
+      ]
+    },
+    "Organisation for the Prohibition of Chemical Weapons": {
+      "name": "Organisation for the Prohibition of Chemical Weapons",
+      "aliases": [
+        "Organization for the Prohibition of Chemical Weapons",
+        "OPCW"
+      ]
+    },
+    "Paul Henri d'Estournelles de Constant": "Paul Henri d'Estournelles de Constant",
+    "Permanent International Peace Bureau": {
+      "name": "Permanent International Peace Bureau",
+      "aliases": [
+        "International Peace Bureau"
+      ]
+    },
+    "Philip Noel-Baker": "Philip Noel-Baker",
+    "Pugwash Conferences on Science and World Affairs": {
+      "name": "Pugwash Conferences on Science and World Affairs",
+      "aliases": [
+        "Pugwash Conferences",
+        "Pugwash",
+        "Pugwash Conferences on Science & World Affairs"
+      ]
+    },
+    "Ralph Bunche": "Ralph Bunche",
+    "Randal Cremer": "Randal Cremer",
+    "René Cassin": "René Cassin",
+    "Robert Cecil": "Robert Cecil",
+    "Seán MacBride": "Seán MacBride",
+    "Shimon Peres": "Shimon Peres",
+    "Sir Austen Chamberlain": "Sir Austen Chamberlain",
+    "Sir Norman Angell": "Sir Norman Angell",
+    "Tawakkol Karman": "Tawakkol Karman",
+    "Theodore Roosevelt": "Theodore Roosevelt",
+    "Tobias Asser": "Tobias Asser",
+    "United Nations Peacekeeping Forces": {
+      "name": "UN Peacekeeping Forces",
+      "aliases": [
+        "UN peacekeepers",
+        "United Nations Peacekeeping Forces",
+        "Blue Helmets",
+        "peacekeepers",
+        "UN peacekeeping"
+      ]
+    },
+    "Wangari Maathai": "Wangari Maathai",
+    "Willy Brandt": "Willy Brandt",
+    "Woodrow Wilson": "Woodrow Wilson",
+    "World Food Programme": {
+      "name": "World Food Programme",
+      "aliases": [
+        "World Food Program",
+        "WFP"
+      ]
+    },
+    "Yasser Arafat": "Yasser Arafat",
+    "Yitzhak Rabin": "Yitzhak Rabin",
+    "Fredrik Bajer": "Fredrik Bajer",
+    "Navi Pillay": "Navi Pillay"
+  },
+  "sources": [
+    "Nobel Prize API: laureates and categories, as of 2026"
+  ]
+}

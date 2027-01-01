@@ -6,8 +6,10 @@ self.addEventListener('push',event=>{
   let aviso={};try{aviso=event.data.json()}catch{}
   // Hay que enseñar siempre algo: si no, Safari retira la suscripción. Un reto que llega tarde ya no reta.
   const tarde=aviso.tipo==='duelo'&&aviso.caduca<Date.now(),tipo=String(aviso.tipo||'faraday');
-  event.waitUntil(self.registration.showNotification(tarde?'Te han retado a un duelo':aviso.titulo||'Faraday',{body:tarde?'Ese reto ya ha caducado. Puedes devolverlo.':aviso.texto||'',
-    tag:tipo,icon:'/favicon.svg',lang:'es',data:{tipo,url:tarde?'/?aviso=amistad':aviso.url}}));
+  // El servidor manda las frases en el idioma de quien lo recibe; las de aquí son la reserva de un aviso de un servidor anterior.
+  const dice=tarde?aviso.tarde||{titulo:'Te han retado a un duelo',texto:'Ese reto ya ha caducado. Puedes devolverlo.'}:aviso;
+  event.waitUntil(self.registration.showNotification(dice.titulo||'Faraday',{body:dice.texto||'',
+    tag:tipo,icon:'/favicon.svg',lang:aviso.idioma||'es',data:{tipo,url:tarde?'/?aviso=amistad':aviso.url}}));
 });
 self.addEventListener('notificationclick',event=>{
   event.notification.close();

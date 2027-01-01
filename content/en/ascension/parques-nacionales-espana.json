@@ -1,0 +1,60 @@
+{
+  "es": "Nombra un parque nacional de España",
+  "title": "Name a national park in Spain",
+  "description": "The 16 parks in Spain's national park network count, from Picos de Europa (1918) to Sierra de las Nieves (2021). The recognizable part of the name is enough, like “Ordesa.”",
+  "answers": {
+    "Doñana": {
+      "name": "Doñana",
+      "aliases": [
+        "Coto Doñana"
+      ]
+    },
+    "Teide": {
+      "name": "Teide",
+      "aliases": [
+        "Mount Teide"
+      ]
+    },
+    "Picos de Europa": "Picos de Europa",
+    "Sierra Nevada": "Sierra Nevada",
+    "Ordesa y Monte Perdido": {
+      "name": "Ordesa y Monte Perdido",
+      "aliases": [
+        "Ordesa and Monte Perdido"
+      ]
+    },
+    "Timanfaya": "Timanfaya",
+    "Garajonay": "Garajonay",
+    "Monfragüe": "Monfragüe",
+    "Caldera de Taburiente": "Caldera de Taburiente",
+    "Sierra de Guadarrama": "Sierra de Guadarrama",
+    "Islas Atlánticas de Galicia": {
+      "name": "Atlantic Islands of Galicia",
+      "aliases": [
+        "Atlantic Islands",
+        "Cíes Islands"
+      ]
+    },
+    "Cabañeros": "Cabañeros",
+    "Tablas de Daimiel": "Tablas de Daimiel",
+    "Aigüestortes i Estany de Sant Maurici": "Aigüestortes i Estany de Sant Maurici",
+    "Archipiélago de Cabrera": "Cabrera Archipelago",
+    "Sierra de las Nieves": "Sierra de las Nieves"
+  },
+  "excludedGuesses": [
+    "Covadonga",
+    "Montseny",
+    "Cazorla",
+    "Sierra de Cazorla",
+    "Albufera",
+    "Ebro Delta",
+    "Urdaibai",
+    "Gredos",
+    "Sierra de Gredos",
+    "Montes de Toledo",
+    "Mar de las Calmas"
+  ],
+  "sources": [
+    "MITECO (Spain's environment ministry): National Parks Network"
+  ]
+}

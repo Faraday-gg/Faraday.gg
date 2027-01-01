@@ -1,0 +1,12 @@
+{
+  "Demasiados intentos. Espera 15 minutos y vuelve a probar.": "Too many attempts. Wait 15 minutes and try again.",
+  "El código no es correcto o ha caducado": "The code is incorrect or has expired",
+  "No hemos podido iniciar sesión. Inténtalo más tarde.": "We couldn't sign you in. Try again later.",
+  "Escribe un correo válido": "Enter a valid email address",
+  "Has pedido demasiados códigos. Espera un poco y vuelve a intentarlo.": "You've requested too many codes. Wait a bit and try again.",
+  "No hemos podido enviar el código. Inténtalo más tarde.": "We couldn't send the code. Try again later.",
+  "Escribe el código que te hemos enviado": "Enter the code we sent you",
+  "No hemos podido comprobar el código. Espera un momento y vuelve a intentarlo.": "We couldn't check the code. Wait a moment and try again.",
+  "No hemos podido entrar con Apple. Vuelve a intentarlo.": "We couldn't sign you in with Apple. Try again.",
+  "No hemos podido comprobar tu cuenta de Apple. Espera un momento y vuelve a intentarlo.": "We couldn't verify your Apple account. Wait a moment and try again."
+}

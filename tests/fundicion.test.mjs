@@ -15,7 +15,7 @@ import {PLUS_WON} from '../lib/comunidad.mjs';
 assert.deepEqual(RARITY_ORDER,Array.from(Chests.RARITIES));
 assert.ok(fs.readFileSync(new URL('../dist/progress.js',import.meta.url),'utf8').includes(`foundry:{need:${FOUNDRY.need},back:${String(FOUNDRY.back).replace(/^0/,'')},max:${FOUNDRY.max}}`),'dist/progress.js y el servidor usan las mismas cifras');
 // Lo ganado en la pista Plus (decisión 0167): la pantalla lo aparta por el mismo origen que apunta el servidor, y en la app no nombra Plus.
-{const screen=fs.readFileSync(new URL('../dist/progress.js',import.meta.url),'utf8');assert.ok(screen.includes(`prized=from('${PLUS_WON}')`)&&screen.includes('!prized.includes(keyOf(item))'));assert.ok(screen.includes("window.FaradayApp?.plus===false?'Premio de temporada':'Ganada con Plus'}: es para siempre"))}
+{const screen=fs.readFileSync(new URL('../dist/progress.js',import.meta.url),'utf8');assert.ok(screen.includes(`prized=from('${PLUS_WON}')`)&&screen.includes('!prized.includes(keyOf(item))'));assert.ok(screen.includes("window.FaradayApp?.plus===false?t('Premio de temporada: es para siempre'):t('Ganada con Plus: es para siempre')}"))}
 assert.equal(recycleValue(100),20);assert.equal(recycleValue(1400),280);
 
 // Piezas del cuerpo «hombre» (y las que valen para los dos), por rareza y de más barata a más cara.

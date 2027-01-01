@@ -1,0 +1,144 @@
+{
+  "id": "2027-03-15",
+  "theme": "Toys, salt and giants",
+  "questions": {
+    "jornada-2027-03-15-1": {
+      "revision": 1,
+      "tag": "To infinity",
+      "title": "If Pixar had had just one machine to render the images of “Toy Story,” how many years would it have taken?",
+      "detail": "We count the machine hours it took to render the final cut in 1995. It works day and night, with no vacation and no stopping to install updates.",
+      "unit": "years",
+      "math": "800,000 hours ÷ (24 × 365) hours a year = 91.3 years.",
+      "assumptions": "These are the machine hours published by the press at the time, adding up all the computers. We mean a machine like those of 1995: one from today would go much faster.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wired · The Toy Story Story (1995)",
+          "fact": "The final cut took 800,000 machine hours, with 117 computers."
+        },
+        {
+          "title": "Tech Monitor · Toy Story: Pixar's computer animation (1996)",
+          "fact": "The final cut took 800,000 machine hours, with 117 computers."
+        }
+      ],
+      "reasoning": {
+        "heading": "…and beyond the deadline",
+        "steps": [
+          "It runs about 80 minutes, at 24 frames per second: about 115,000 frames.",
+          "At about seven hours per frame, that's close to 800,000 hours. A year has 8,760.",
+          "That's 91.3 years: if the machine had started in 1995, it would finish around 2086. Pixar ran 117 at once."
+        ]
+      },
+      "calc": {
+        "intro": "We turn the machine hours into years without a break.",
+        "rows": [
+          {
+            "label": "Machine hours",
+            "value": "800,000 hours"
+          },
+          {
+            "label": "Hours in a day",
+            "value": "÷ 24"
+          },
+          {
+            "label": "Days in a year",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Years of work"
+      }
+    },
+    "jornada-2027-03-15-2": {
+      "revision": 1,
+      "tag": "A very salty bath",
+      "title": "How many kilos of salt are there in a bathtub full of water from the Dead Sea?",
+      "detail": "It's a 150-liter bathtub. We count all the dissolved salts, not just table salt. Floating is a breeze; rinsing your hair, not so much.",
+      "unit": "kilos",
+      "math": "150 liters × 342 grams per liter = 51,300 grams: 51.3 kg.",
+      "assumptions": "Salinity changes somewhat with depth and year: studies give between 337 and 350 grams per liter. The 150-liter bathtub is an assumption.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Water (MDPI) · Groundwater Flow Regime at the Dead Sea Coastal Aquifer",
+          "fact": "The Dead Sea has about 342 grams of dissolved salts per liter."
+        },
+        {
+          "title": "NOAA · Why is the ocean salty?",
+          "fact": "On average, salts make up 3.5% of the weight of ocean water."
+        }
+      ],
+      "reasoning": {
+        "heading": "Less like soup, more like brine",
+        "steps": [
+          "Normal seawater has about 35 grams of salt per liter: in the bathtub that would be about 5 kilos.",
+          "Dead Sea water has almost ten times more.",
+          "At 342 grams per liter it comes to 51.3 kilos. It's like taking a bath with a small person made of salt."
+        ]
+      },
+      "calc": {
+        "intro": "We multiply the liters by the salt in each one.",
+        "rows": [
+          {
+            "label": "Water in the bathtub",
+            "value": "150 liters"
+          },
+          {
+            "label": "Salts per liter",
+            "value": "× 342 grams"
+          },
+          {
+            "label": "Grams per kilo",
+            "value": "÷ 1,000"
+          }
+        ],
+        "result": "Kilos of salt"
+      }
+    },
+    "jornada-2027-03-15-3": {
+      "revision": 1,
+      "tag": "Mind your head",
+      "title": "Robert Wadlow is the tallest person on record. How many centimeters did he have to duck to get through a 2-meter door?",
+      "detail": "We count his height in 1940, the last time he was measured, at age 22. As a teenager he was a Boy Scout, with a custom-made uniform, tent and sleeping bag.",
+      "unit": "centimeters",
+      "math": "272 cm − 200 cm = 72 cm.",
+      "assumptions": "A door 2 meters high, the minimum Spain's building code requires today. Some are a little taller and some shorter. We count just enough not to touch the frame, without shoes.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Guinness World Records · Tallest man ever",
+          "fact": "Robert Wadlow was 2.72 meters tall on June 27, 1940."
+        },
+        {
+          "title": "Código Técnico de la Edificación · Safety of use",
+          "fact": "The clear height of doorways is 2 meters at minimum."
+        },
+        {
+          "title": "Guinness World Records · Robert Wadlow",
+          "fact": "He was a Boy Scout from the age of 13, with a custom-made uniform, tent and sleeping bag."
+        }
+      ],
+      "reasoning": {
+        "heading": "A world built too small",
+        "steps": [
+          "A very tall basketball player is 2.20: he'd have to duck 20 centimeters.",
+          "Robert had more than half a meter on that player: he was 2.72.",
+          "That's 72 centimeters at every door. The world wasn't built to his size, and he's still remembered today as the gentle giant."
+        ]
+      },
+      "calc": {
+        "intro": "We subtract the height of the door from his.",
+        "rows": [
+          {
+            "label": "Robert's height",
+            "value": "272 cm"
+          },
+          {
+            "label": "Height of the door",
+            "value": "− 200 cm"
+          }
+        ],
+        "result": "Extra centimeters"
+      }
+    }
+  }
+}

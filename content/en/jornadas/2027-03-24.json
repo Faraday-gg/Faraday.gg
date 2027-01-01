@@ -1,0 +1,136 @@
+{
+  "id": "2027-03-24",
+  "theme": "Stones, soccer balls and islands",
+  "questions": {
+    "jornada-2027-03-24-1": {
+      "revision": 1,
+      "tag": "Heavy money",
+      "title": "On the island of Yap, big stone wheels are used as money. How many one-euro coins weigh the same as one of the largest?",
+      "detail": "Yap is in Micronesia, in the middle of the Pacific. The biggest stones don't move when you pay: they change owners and stay where they are. Try doing that with coins.",
+      "unit": "coins",
+      "math": "6 metric tons is 6,000,000 grams. Divided by 7.5 grams per coin: 800,000 coins.",
+      "assumptions": "We take 6 metric tons, the maximum given by the museums of the National Bank of Belgium and Citéco, in Paris. Other sources give 4 metric tons for the largest surviving one: that would be about 533,000 coins.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Museum of the National Bank of Belgium · The stone of Yap",
+          "fact": "The biggest stones are 4 meters in diameter and can weigh up to 6 metric tons. They change owners without moving."
+        },
+        {
+          "title": "European Central Bank · Common sides",
+          "fact": "The 1-euro coin weighs 7.50 grams."
+        }
+      ],
+      "reasoning": {
+        "heading": "A fortune that won't fit in your pocket",
+        "steps": [
+          "A one-euro coin weighs 7.5 grams: a million would weigh 7.5 metric tons.",
+          "The largest stones reach 6 metric tons, a bit less than that million coins.",
+          "It comes to 800,000. Yap solved it elegantly: all it takes is for everyone to know whose stone it is."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the weight of the stone by the weight of a coin.",
+        "rows": [
+          {
+            "label": "One of the largest stones",
+            "value": "6 metric tons"
+          },
+          {
+            "label": "Grams per metric ton",
+            "value": "× 1,000,000"
+          },
+          {
+            "label": "One-euro coin",
+            "value": "÷ 7.5 g"
+          }
+        ],
+        "result": "One-euro coins"
+      }
+    },
+    "jornada-2027-03-24-2": {
+      "revision": 1,
+      "tag": "The ideal goalkeeper",
+      "title": "How many soccer balls does it take to cover an entire goal, lined up in rows and columns?",
+      "detail": "A single layer of regulation balls 22 cm across, touching, with none squashed or cut. There are little gaps, but no other ball is getting through.",
+      "unit": "soccer balls",
+      "math": "33 balls fit across and 11 fit up. 33 × 11 = 363.",
+      "assumptions": "On the inside, the goal is 7.32 × 2.44 meters. The rules call for balls 68 to 70 cm around, about 22 cm across. We only count whole balls: there are 6 cm to spare across and 2 up.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "IFAB · Law 1, the field of play",
+          "fact": "It's 7.32 m between the posts, and 2.44 m from the crossbar to the ground."
+        },
+        {
+          "title": "IFAB · Law 2, the ball",
+          "fact": "The ball must be between 68 and 70 cm in circumference."
+        }
+      ],
+      "reasoning": {
+        "heading": "A wall of leather",
+        "steps": [
+          "Between 4 and 5 balls in a row fit in one meter.",
+          "The goal is over 7 meters wide and almost two and a half high: 33 columns and 11 rows.",
+          "That's 363 balls. No goalkeeper covers that much, and these don't argue with the referee either."
+        ]
+      },
+      "calc": {
+        "intro": "We count columns and rows of whole balls.",
+        "rows": [
+          {
+            "label": "Balls across",
+            "value": "33"
+          },
+          {
+            "label": "Balls up",
+            "value": "× 11"
+          }
+        ],
+        "result": "Balls in the goal"
+      }
+    },
+    "jornada-2027-03-24-3": {
+      "revision": 1,
+      "tag": "Island hopping",
+      "title": "Visiting a different island every day, how many years would it take you to set foot on all of Indonesia's?",
+      "detail": "Every one with an official name counts, from Java and Bali to the last islet. No days off and no repeating a beach, however lovely.",
+      "unit": "years",
+      "math": "17,380 islands ÷ 365 days = 47.6 years.",
+      "assumptions": "These are the islands with a name and coordinates recognized by Indonesia's mapping agency, in its 2025 catalog. The figure changes a little depending on the year and who's counting. Years of 365 days.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Badan Informasi Geospasial (Indonesia) · Gazeter Republik Indonesia 2025",
+          "fact": "The 2025 island catalog lists 17,380 official names."
+        },
+        {
+          "title": "Badan Informasi Geospasial (Indonesia) · Press release on the number of islands",
+          "fact": "Indonesia had 17,380 islands with a name and coordinates in 2024."
+        }
+      ],
+      "reasoning": {
+        "heading": "A vacation that lasts half a lifetime",
+        "steps": [
+          "At one island a day, in ten years you'd see 3,650.",
+          "Indonesia has more than 17,000: almost five times that many.",
+          "That's 47.6 years. If you start at 20, you finish at 67, with plenty of sun and an awful lot of sand in your suitcase."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the islands by the days in a year.",
+        "rows": [
+          {
+            "label": "Islands in Indonesia",
+            "value": "17,380"
+          },
+          {
+            "label": "Days in a year",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Years of island hopping"
+      }
+    }
+  }
+}

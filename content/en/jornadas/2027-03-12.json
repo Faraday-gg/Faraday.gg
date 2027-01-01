@@ -1,0 +1,155 @@
+{
+  "id": "2027-03-12",
+  "theme": "Olympia, Bogotá and Mars",
+  "questions": {
+    "jornada-2027-03-12-1": {
+      "revision": 1,
+      "tag": "No rest for Olympia",
+      "title": "The ancient Olympic Games were held every four years, from 776 BC to AD 393. How many editions were there?",
+      "detail": "Count the first and the last, without skipping any. Watch out for the calendar: there was no year zero. No medals either: the winner got an olive wreath.",
+      "unit": "editions",
+      "math": "From 776 BC to AD 393 is 1,168 years. Divided by 4 that's 292, plus the first one: 293.",
+      "assumptions": "These are the traditional dates. The end date is disputed: some historians believe the Games went on into the fifth century. We assume every edition was held.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Guinness World Records · Last original Olympics",
+          "fact": "The original Games, first held around 776 BC, had their last edition in AD 393."
+        },
+        {
+          "title": "EBSCO · Olympic Games in the Ancient World",
+          "fact": "They were held once every four years."
+        },
+        {
+          "title": "Greek Reporter · The Last Ever Ancient Olympic Games",
+          "fact": "393 is the most widely accepted end date, but several historians dispute it."
+        }
+      ],
+      "reasoning": {
+        "heading": "More than eleven centuries of competition",
+        "steps": [
+          "Add the years BC and AD: 776 plus 393 is 1,169. Take away one, because there was no year zero.",
+          "1,168 years hold 292 periods of four.",
+          "You still have to add the edition that started the count: 293. And with no torch relay, which is a twentieth-century invention."
+        ]
+      },
+      "calc": {
+        "intro": "We count the years and split them into fours.",
+        "rows": [
+          {
+            "label": "Years BC",
+            "value": "776"
+          },
+          {
+            "label": "Years AD",
+            "value": "+ 393"
+          },
+          {
+            "label": "The year zero that never was",
+            "value": "− 1"
+          },
+          {
+            "label": "Years between editions",
+            "value": "÷ 4"
+          },
+          {
+            "label": "The first edition",
+            "value": "+ 1"
+          }
+        ],
+        "result": "Ancient Games"
+      }
+    },
+    "jornada-2027-03-12-2": {
+      "revision": 1,
+      "tag": "Next door to the stars",
+      "title": "Bogotá boasts of being “2,600 meters closer to the stars.” How many nanoseconds sooner does their light reach the city than the beach?",
+      "detail": "A second has a billion nanoseconds. Picture a star right overhead and a cloudless night, which in Bogotá is already a lot to ask.",
+      "unit": "nanoseconds",
+      "math": "2,600 m ÷ 299,792,458 m/s = 8,673 nanoseconds.",
+      "assumptions": "We use the slogan's 2,600 meters, which is a round figure: the altitude changes by neighborhood. The beach is at sea level. We take the speed of light in a vacuum; in air it's almost the same.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Alcaldía de Bogotá · Council approves city brand for Bogotá",
+          "fact": "The city's brand is “Bogotá, 2,600 meters closer to the stars.”"
+        },
+        {
+          "title": "NIST · CODATA Value: speed of light in vacuum",
+          "fact": "Light travels in a vacuum at 299,792,458 meters per second."
+        }
+      ],
+      "reasoning": {
+        "heading": "A very slim lead",
+        "steps": [
+          "Light covers about 300,000 km per second. In one nanosecond it moves just 30 centimeters.",
+          "See how many 30-centimeter stretches fit in 2,600 meters: almost 8,700.",
+          "That's 8,673 nanoseconds, less than a hundred-thousandth of a second. The slogan is true, but there's no time even to make a wish."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the altitude by the speed of light.",
+        "rows": [
+          {
+            "label": "Altitude in the slogan",
+            "value": "2,600 m"
+          },
+          {
+            "label": "Speed of light",
+            "value": "÷ 299,792,458 m/s"
+          },
+          {
+            "label": "Nanoseconds per second",
+            "value": "× 1,000,000,000"
+          }
+        ],
+        "result": "Nanoseconds ahead"
+      }
+    },
+    "jornada-2027-03-12-3": {
+      "revision": 1,
+      "tag": "A canyon from another world",
+      "title": "How many Grand Canyons, end to end, would match the length of Valles Marineris, the great canyon of Mars?",
+      "detail": "It's the scar across the planet in the photo, the biggest canyon in the solar system. We measure Arizona's along the river. The lookout on Mars doesn't have a gift shop yet.",
+      "unit": "Grand Canyons",
+      "math": "3,870 km ÷ 446 km = 8.7 Grand Canyons.",
+      "assumptions": "The length of Valles Marineris depends on where you put the end: other NASA and ESA pages give from 3,000 to more than 4,000 km. The Grand Canyon's is along the course of the Colorado River.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "NASA · Mars: Facts",
+          "fact": "Valles Marineris is about 3,870 km long and is the biggest canyon in the solar system."
+        },
+        {
+          "title": "US National Park Service · Grand Canyon, Frequently Asked Questions",
+          "fact": "Following the river, the Grand Canyon is 446 km long."
+        }
+      ],
+      "reasoning": {
+        "heading": "A crack the size of a country",
+        "steps": [
+          "The canyon on Mars is so long it would stretch from California to New York: almost 4,000 km.",
+          "The Grand Canyon is around 450 km following the bends of the river.",
+          "8.7 of them fit, end to end. Mars is smaller than the Earth, but it didn't hold back on canyons."
+        ]
+      },
+      "calc": {
+        "intro": "We divide one canyon by the other.",
+        "rows": [
+          {
+            "label": "Valles Marineris",
+            "value": "3,870 km"
+          },
+          {
+            "label": "Grand Canyon",
+            "value": "÷ 446 km"
+          }
+        ],
+        "result": "Grand Canyons"
+      },
+      "image": {
+        "alt": "The planet Mars seen from space, with the Valles Marineris canyon crossing it from side to side"
+      }
+    }
+  }
+}

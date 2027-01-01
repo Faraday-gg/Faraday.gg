@@ -1,0 +1,129 @@
+{
+  "id": "2026-09-14",
+  "theme": "An aqueduct, showers, and a galleon",
+  "questions": {
+    "archivo-2026-09-14-1": {
+      "revision": 1,
+      "tag": "Roman faucet",
+      "title": "How many bathtubs a day could the Roman Aqueduct of Segovia, in Spain, fill?",
+      "detail": "Two thousand years of plumbing without a drop of cement. We assume the channel at full flow for 24 hours and 150-liter bathtubs. The Romans didn't turn off the tap at night.",
+      "unit": "bathtubs",
+      "math": "Segovia's city council gives a maximum flow of 20-30 L/s; we take the midpoint, 25 L/s. In a day: 25 × 86,400 = 2,160,000 liters. At 150 L per bathtub: 14,400 bathtubs.",
+      "assumptions": "Constant flow equal to the midpoint of the documented range; this is the channel's maximum capacity, not consumption measured in Roman times. Bathtub of 150 L.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Junta de Castilla y León / Ayuntamiento de Segovia · brochure “The Aqueduct of Segovia, World Heritage Site”",
+          "fact": "Maximum flow: 20-30 liters/second; channel of 25 × 30 × 30 cm; total length of 16,220 m."
+        }
+      ],
+      "reasoning": {
+        "heading": "Think of a tap that never closes",
+        "steps": [
+          "The channel at the top is small, barely a hand's length wide: more like a big hose than a river. Let's say a few dozen liters per second.",
+          "At 20 L/s, a day of 86,400 seconds gives 1.7 million liters: more than 10,000 bathtubs.",
+          "At 25 L/s, you get 2,160,000 liters and 14,400 bathtubs a day. The low end would give 11,520 and the high end 17,280."
+        ]
+      },
+      "image": {
+        "alt": "Granite arches of the Aqueduct of Segovia above Plaza del Azoguejo, with people at its base giving the scale"
+      }
+    },
+    "archivo-2026-09-14-2": {
+      "revision": 2,
+      "tag": "Olympic shower",
+      "title": "Showering for eight minutes every day, how many years would it take you to use up the water in an Olympic pool?",
+      "detail": "One 8-minute shower a day at 10 liters per minute, singing all the way, until you've drained an Olympic pool. No skipping days, not even on vacation.",
+      "unit": "years",
+      "math": "A nominal Olympic pool holds 2,500 m³: 2,500,000 liters. Each shower uses 8 × 10 = 80 liters, so it takes 31,250 showers. At one a day: 31,250 ÷ 365 ≈ 85.6 years.",
+      "assumptions": "Flow of 10 L/min, toward the low end of the range of 8 to 15 L/min. One shower a day, no leap years. We count a pool 2 m deep; the ones at the Games hold more water.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Olympic-size swimming pool",
+          "fact": "50 × 25 m and 2 m deep: 2,500 m³ (2.5 million liters) of nominal volume."
+        },
+        {
+          "title": "Endesa · How to save water in the shower",
+          "fact": "Every minute of showering uses between 8 and 15 liters of water."
+        }
+      ],
+      "reasoning": {
+        "heading": "Count showers and turn them into years",
+        "steps": [
+          "An eight-minute shower uses about half a large drum of water: about 80 liters. An Olympic pool holds millions of liters.",
+          "2.5 million divided by 80 gives about 30,000 showers. At one a day, about 80 or 90 years.",
+          "The exact calculation gives 85.6 years: a whole lifetime of showers. At 15 L/min you'd be done much sooner: in 57 years."
+        ]
+      },
+      "calc": {
+        "intro": "Count how many showers fit in the pool and convert them to years.",
+        "rows": [
+          {
+            "label": "Water in the pool",
+            "value": "2,500,000 L"
+          },
+          {
+            "label": "Minutes per shower",
+            "value": "÷ 8"
+          },
+          {
+            "label": "Liters per minute",
+            "value": "÷ 10"
+          },
+          {
+            "label": "Days in a year",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Years of showers"
+      }
+    },
+    "archivo-2026-09-14-3": {
+      "revision": 1,
+      "tag": "Across the Pacific and back",
+      "title": "How many crossings did the Manila Galleon make during the years its route was running?",
+      "detail": "The first great trade route linking Asia and the Americas, with no GPS and little more than Guam for stretching your legs. Count one crossing out and one back each year, with no shipwrecks and no skipped years.",
+      "unit": "crossings",
+      "math": "The service opened in 1565, with Urdaneta's return voyage, and the last ship sailed from Acapulco in 1815: 250 years. At two crossings a year, 250 × 2 = 500 crossings.",
+      "assumptions": "One trip out and one back per year. In reality there were years with more ships, years with no galleon, and shipwrecks.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Galeón de Manila",
+          "fact": "The service opened in 1565 and the last ship sailed from Acapulco in 1815. The trip from Acapulco to the Philippines included a stop in Guam."
+        }
+      ],
+      "reasoning": {
+        "heading": "Count years, not ships",
+        "steps": [
+          "The route was born in the 16th century and died with Mexico's independence, in the early 19th. That's about two and a half centuries.",
+          "If one ship leaves in each direction every year, 250 years gives about 500 crossings. The order of magnitude is hundreds, not thousands.",
+          "With 1565 and 1815 as the start and end, you get exactly 500 crossings in the model. The real number was uneven: some years two galleons sailed and others none, and several sank."
+        ]
+      },
+      "calc": {
+        "intro": "Subtract the two dates and count two crossings a year.",
+        "rows": [
+          {
+            "label": "Last ship",
+            "value": "1815"
+          },
+          {
+            "label": "Route opened",
+            "value": "− 1565"
+          },
+          {
+            "label": "Years of service",
+            "value": "= 250 years"
+          },
+          {
+            "label": "Crossings per year, one out and one back",
+            "value": "× 2"
+          }
+        ],
+        "result": "500 crossings"
+      }
+    }
+  }
+}

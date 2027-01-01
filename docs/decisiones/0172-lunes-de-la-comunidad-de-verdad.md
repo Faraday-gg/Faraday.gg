@@ -1,10 +1,10 @@
 # 0172. Los lunes son de la comunidad, aunque haya reto escrito a mano
 
-- **Estado:** sin encender
+- **Estado:** vigente
 - **Fecha:** 2026-12-31
 - **Quién:** Luis, con Claude Code
 - **Tema:** contenido
-- **Nota:** Faltan la migración `20261231120000_jornadas_de_la_comunidad` y `OPENAI_API_KEY`. Mientras tanto, proponer y votar están en pausa.
+- **Nota:** Encendida el 2027-01-01. Falta ver salir el primer lunes.
 - **Cambia a:** la [0017](0017-jornada-diaria-generada-con-openai.md) y la [0145](0145-jornadas-a-mano-hasta-marzo.md), en que lo escrito a mano va siempre antes, y la [0052](0052-preguntas-de-la-comunidad.md), en cómo se resuelve la ronda.
 
 ## Contexto
@@ -34,7 +34,7 @@ Proponer cuesta 50 faradios y votar, 10, y la pantalla promete que las tres más
 ## Consecuencias
 
 - El reto a mano sustituido ya no sale ese día. Sus preguntas siguen en el repositorio.
-- Cada lunes cuesta dinero en OpenAI. El cálculo está en la [guía para encenderlo](../mejoras/activar-jornada-diaria.md#cuánto-cuesta).
+- Cada lunes cuesta dinero en OpenAI. El cálculo está en la [guía](../mejoras/activar-jornada-diaria.md#cuánto-cuesta).
 - Los topes de tres por autor y 300 por ronda se miran al proponer. Las que pasan de ronda cuentan para ellos y pueden superarlos: ya están pagadas, y se enseñan igual.
 - Desde el 4-1-2027, si un lunes no se puede leer no se enseña el reto a mano, tampoco con la comunidad apagada: podría rechazarse lo que se responda o se pague en él. Es preferible que tarde en salir.
 - Una pregunta ya publicada no se retira: solo su autoría. Está en [mejoras](../mejoras/README.md).

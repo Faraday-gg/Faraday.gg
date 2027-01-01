@@ -1,0 +1,147 @@
+{
+  "id": "2026-11-16",
+  "theme": "Buses, waterfalls, and a pillow",
+  "questions": {
+    "jornada-2026-11-16-1": {
+      "revision": 2,
+      "tag": "Uruguay by bus",
+      "title": "How many times over could TransMilenio take all of Uruguay for a ride in a week?",
+      "detail": "TransMilenio, Bogotá's bus system, averages about 3.8 million trips a day. Count the trips over 7 days in a row and divide them by the entire population of Uruguay. Uruguayans would have to bring their own mate.",
+      "unit": "times",
+      "math": "Bogotá's system carried 350.2 million passengers in the 92 days of the third quarter of 2026: about 3.81 million a day. In a week that's about 26.65 million. Uruguay has 3,480,601 inhabitants. 26.65 million ÷ 3,480,601 ≈ 7.7 times.",
+      "assumptions": "Daily average from DANE, Colombia's statistics office, for the third quarter of 2026 (provisional figure), including trunk lines, feeders, zonal buses, and cable car, with weekends counted. A trip isn't a different person: many people make two or more a day. Uruguay, according to the official projection for June 30, 2026.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "DANE · Urban Passenger Transport Survey, third quarter of 2026",
+          "fact": "Bogotá's integrated transport system carried 350.2 million passengers in the third quarter of 2026."
+        },
+        {
+          "title": "INE de Uruguay · Projected population, by year and department",
+          "fact": "Uruguay has 3,480,601 inhabitants as of June 30, 2026, according to the official projection."
+        }
+      ],
+      "reasoning": {
+        "heading": "First Bogotá, then Uruguay",
+        "steps": [
+          "Bogotá is huge and TransMilenio is its backbone: articulated buses packed at all hours. A few million trips a day seems reasonable.",
+          "If it's about 4 million a day, a week comes to about 28 million. Uruguay has about 3.5 million people: 28 ÷ 3.5 gives about 8 times.",
+          "With DANE's 3.81 million daily trips and the 3,480,601 Uruguayans of 2026 you get 7.7: every week, TransMilenio moves “all of Uruguay” more than seven and a half times."
+        ]
+      },
+      "calc": {
+        "intro": "One day of TransMilenio already tops Uruguay's population; a week, far more.",
+        "rows": [
+          {
+            "label": "Trips in a quarter",
+            "value": "350,200,000"
+          },
+          {
+            "label": "Days in the quarter",
+            "value": "÷ 92"
+          },
+          {
+            "label": "One week",
+            "value": "× 7 days"
+          },
+          {
+            "label": "Population of Uruguay",
+            "value": "÷ 3,480,601"
+          }
+        ],
+        "result": "Times Uruguay"
+      }
+    },
+    "jornada-2026-11-16-2": {
+      "revision": 2,
+      "tag": "The devil's bathtub",
+      "title": "How many full bathtubs go over Iguazú Falls every second?",
+      "detail": "Take the historical average flow of the falls, on the border between Argentina and Brazil, and measure it in 170 × 70 cm bathtubs filled to the overflow drain (190 liters). No bubbles and no rubber duck.",
+      "unit": "bathtubs",
+      "math": "The falls' historical average flow is 1.5 million liters per second, that is, 1,500 m³/s. A 170 × 70 cm bathtub holds 190 liters. 1,500,000 ÷ 190 ≈ 7,895 bathtubs per second.",
+      "assumptions": "This is the historical average published by Copel, the power company of the Brazilian state of Paraná, in July 2026: in floods the river can carry several times more water, and in droughts far less. The bathtub is a specific 170 × 70 cm model that holds 190 liters up to the overflow drain.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Government of Paraná · Salto Caxias plant records the year's highest flows",
+          "fact": "The historical average flow of Iguazú Falls is 1.5 million liters per second."
+        },
+        {
+          "title": "Gala · Data sheet for a 170 × 70 cm enameled steel bathtub",
+          "fact": "The 170 × 70 × 38.5 cm bathtub has a water capacity of 190 liters up to the overflow drain."
+        }
+      ],
+      "reasoning": {
+        "heading": "First the river, then the bathtub",
+        "steps": [
+          "Iguazú is hundreds of cascades along almost 3 km. A big river easily carries more than a thousand cubic meters per second.",
+          "At 1,000 m³/s, a million liters already fall every second. A full bathtub holds about 200 liters: 1,000,000 ÷ 200 is 5,000 bathtubs. Iguazú carries more water, so it must be quite a few more.",
+          "The historical average flow is 1,500 m³/s and the 170 × 70 cm bathtub holds 190 liters: that's about 7,895 bathtubs per second. In a major flood, the number multiplies."
+        ]
+      },
+      "calc": {
+        "intro": "About a million and a half liters fall every second.",
+        "rows": [
+          {
+            "label": "Historical average flow",
+            "value": "1,500 m³/s"
+          },
+          {
+            "label": "Liters in a cubic meter",
+            "value": "× 1,000"
+          },
+          {
+            "label": "A 170 × 70 cm bathtub",
+            "value": "÷ 190 L"
+          }
+        ],
+        "result": "Bathtubs per second"
+      },
+      "image": {
+        "alt": "The Devil's Throat at Iguazú Falls: a great semicircle of cascades wrapped in a cloud of spray and surrounded by jungle"
+      }
+    },
+    "jornada-2026-11-16-3": {
+      "revision": 1,
+      "tag": "Pillow height",
+      "title": "How many stacked sheets of paper equal the height you lose between getting up and going to bed?",
+      "detail": "Over the day, the discs in your spine get squashed a little and you lose height; at night you get it back. Measure that average difference in sheets of 80 g/m² paper, 0.106 mm thick. A scientific excuse to always measure yourself in the morning.",
+      "unit": "sheets",
+      "math": "In a classic study, height varied by an average of 19.3 mm between morning and night. A sheet of 80 g/m² paper is 0.106 mm thick. 19.3 ÷ 0.106 ≈ 182 sheets.",
+      "assumptions": "We use the average variation of 19.3 mm (1.1% of height) measured in 8 young adults in 1985; other studies give somewhat lower figures, around 1 cm. The thickness is that of a specific 80 g/m² office paper.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "PubMed · Tyrrell, Reilly, and Troup: Circadian variation in stature and the effects of spinal loading (Spine, 1985)",
+          "fact": "The average circadian variation in height was 19.3 mm (1.1% of height) in eight young adults."
+        },
+        {
+          "title": "Antalis · Data sheet for Xerox Recycled Supreme 100% 80 g/m²",
+          "fact": "80 g/m² paper has a thickness (caliper) of 106 µm."
+        }
+      ],
+      "reasoning": {
+        "heading": "First the centimeters, then the sheets",
+        "steps": [
+          "Nobody notices they're shrinking, so the difference must be small: one or two centimeters at most.",
+          "A pack of 500 sheets is about 5 cm thick, so each sheet is a tenth of a millimeter. 2 cm is 20 mm: about 200 sheets.",
+          "With the measured average variation, 19.3 mm, and 0.106 mm sheets, you get 182 sheets. More than half is lost in the first hour after getting up."
+        ]
+      },
+      "calc": {
+        "intro": "You shrink a couple of centimeters; each sheet is a tenth of a millimeter.",
+        "rows": [
+          {
+            "label": "Height lost during the day",
+            "value": "19.3 mm"
+          },
+          {
+            "label": "One sheet of 80 g/m² paper",
+            "value": "÷ 0.106 mm"
+          }
+        ],
+        "result": "Sheets"
+      }
+    }
+  }
+}

@@ -86,7 +86,7 @@ assert.equal(decide().show,false);assert.equal(decide({}).show,false);
 const html=fs.readFileSync(new URL('../dist/index.html',import.meta.url),'utf8');
 assert.match(html,/<script src="ads\.js" defer><\/script>\s*<script src="side-ads\.js" defer><\/script>/);
 assert.match(html,/<link rel="stylesheet" href="side-ads\.css">/);
-assert.match(html,/<a href="legal\/cookies\.html" data-privacy-choices hidden>/,'El enlace de privacidad empieza oculto y cae a la política de cookies');
+assert.match(html,/<a href="legal\/cookies\.html" data-privacy-choices hidden data-i18n>/,'El enlace de privacidad empieza oculto y cae a la política de cookies');
 assert.ok(source.indexOf('requestNonPersonalizedAds=1')<source.indexOf("document.createElement('script')"),'Solo anuncios no personalizados, fijado antes de cargar el script');
 assert.match(source,/crossOrigin='anonymous'/);
 assert.match(source,/data-open-plus="anuncios"/);

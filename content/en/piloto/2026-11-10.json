@@ -1,0 +1,128 @@
+{
+  "id": "2026-11-10",
+  "theme": "Boarding, Mount Teide, and the Bernabéu",
+  "questions": {
+    "piloto-v3-2026-11-10-1": {
+      "revision": 2,
+      "tag": "Takeoffs per minute",
+      "title": "While you spend a minute looking for your boarding pass, how many passengers take off around the world?",
+      "detail": "Spread the passengers IATA, the airline association, expects for 2026 evenly over every minute of the year. Each flight a person takes counts as one passenger, and nobody misses their plane.",
+      "unit": "passengers/min",
+      "math": "IATA estimates 5.002 billion passengers in 2026. A 365-day year has 525,600 minutes. 5,002,000,000 ÷ 525,600 ≈ 9,517 passengers per minute.",
+      "assumptions": "This is IATA's estimate published in December 2026; the final figure for the year will come out in 2027. We spread it equally over day and night, although far fewer take off in the early hours.",
+      "confidence": "Official forecast + calculation",
+      "sources": [
+        {
+          "title": "IATA · Industry Statistics (December 2026)",
+          "fact": "IATA estimates 5.002 billion passengers in 2026, counting one for each flight segment."
+        }
+      ],
+      "reasoning": {
+        "heading": "From the year to the minute",
+        "steps": [
+          "Billions of passengers fly around the world each year; let's say 5 billion.",
+          "A year has about 500,000 minutes (365 × 1,440). 5 billion ÷ 500,000 = 10,000 passengers per minute.",
+          "With IATA's estimate of 5.002 billion and 525,600 minutes, you get 9,517 passengers per minute: about 159 every second while you dig through your bag."
+        ]
+      },
+      "calc": {
+        "intro": "Billions of passengers a year, spread over the minutes in a year.",
+        "rows": [
+          {
+            "label": "Passengers per year",
+            "value": "5,002,000,000"
+          },
+          {
+            "label": "Minutes in a year",
+            "value": "÷ 525,600"
+          }
+        ],
+        "result": "Passengers per minute"
+      }
+    },
+    "piloto-v2-5": {
+      "revision": 2,
+      "tag": "Canary Islands haute cuisine",
+      "title": "How many stacked Spanish omelettes would you need to match the elevation of Mount Teide?",
+      "detail": "Start from sea level, not from the parking lot of Spain's highest peak. Each omelette is 4 cm thick and none get squashed. Whether they have onion is irrelevant to this calculation.",
+      "unit": "omelettes",
+      "math": "IGN, Spain's mapping agency, gives an elevation of 3,715 m. At 0.04 m per omelette: 3,715 ÷ 0.04 = 92,875 omelettes.",
+      "assumptions": "An ideal vertical column from sea level. The 4 cm is a condition of the game.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "CNIG / IGN · Teide National Park",
+          "fact": "Elevation of the peak: 3,715 meters."
+        }
+      ],
+      "reasoning": {
+        "heading": "The great onion debate doesn't change the height",
+        "steps": [
+          "Remember that Teide rises almost 4 km above the sea. A thick omelette may be a few centimeters tall; you need to put both sizes in the same unit.",
+          "With 4,000 m and 4 cm omelettes, each meter needs 25 omelettes. So 4,000 × 25 takes us to 100,000. That's the scale before fine-tuning.",
+          "IGN puts the summit at 3,715 m. Dividing by 0.04 gives 92,875. This is an ideal stack from sea level: from the visible base of the mountain, it would be a different question."
+        ]
+      },
+      "calc": {
+        "intro": "A thick omelette is 4 cm; Teide, almost four kilometers.",
+        "rows": [
+          {
+            "label": "Elevation of Teide",
+            "value": "3,715 m"
+          },
+          {
+            "label": "Thickness of an omelette",
+            "value": "÷ 0.04 m"
+          }
+        ],
+        "result": "Omelettes"
+      }
+    },
+    "piloto-v2-6": {
+      "revision": 2,
+      "tag": "The field, with extra cheese",
+      "title": "How many medium pizzas would add up to the same area as the grass at Real Madrid's Bernabéu stadium?",
+      "detail": "Pizzas 32 cm in diameter. Compare areas, as if you could rearrange the dough with no waste. No need to work out how to fit circles together.",
+      "unit": "pizzas",
+      "math": "The field measures 105 × 68 m: 7,140 m². A pizza takes up π × 0.16² ≈ 0.0804 m². You'd need about 88,779 pizzas.",
+      "assumptions": "Only the playing field. Equivalent area, ignoring the gaps between circles.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "LALIGA · History of the Santiago Bernabéu",
+          "fact": "Field dimensions: 105 × 68 meters."
+        }
+      ],
+      "reasoning": {
+        "heading": "A pizza is smaller than it looks in the box",
+        "steps": [
+          "A large soccer field is around 100 × 70 m: about 7,000 m². A medium pizza is approximately a third of a meter in diameter.",
+          "Its radius is around 0.16 m; square it and multiply by π and you get about 0.08 m². You'd need around twelve and a half pizzas per square meter.",
+          "The documented field measures 105 × 68 m. With pizzas 32 cm in diameter: 7,140 ÷ (π × 0.16²) = 88,778.62. That's about 89,000 pizzas of equivalent area. We're not packing circles without gaps."
+        ]
+      },
+      "calc": {
+        "intro": "A soccer field against a pizza 32 cm in diameter.",
+        "rows": [
+          {
+            "label": "Length of the grass",
+            "value": "105 m"
+          },
+          {
+            "label": "Width of the grass",
+            "value": "× 68 m"
+          },
+          {
+            "label": "Area",
+            "value": "= 7,140 m²"
+          },
+          {
+            "label": "One pizza (π × 0.16²)",
+            "value": "÷ 0.0804 m²"
+          }
+        ],
+        "result": "Pizzas"
+      }
+    }
+  }
+}

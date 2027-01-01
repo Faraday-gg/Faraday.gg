@@ -1,0 +1,144 @@
+{
+  "id": "2026-08-28",
+  "theme": "Asado, a panda, and Venice",
+  "questions": {
+    "archivo-2026-08-28-1": {
+      "revision": 1,
+      "tag": "Asado for everyone",
+      "title": "How many people can the meat from a single steer feed at an asado, an Argentine barbecue?",
+      "detail": "A 544 kg steer (1,200 pounds), butchered, and the half kilo per person that grill masters swear by. The offal and the chimichurri are extra.",
+      "unit": "people",
+      "math": "A 1,200 lb steer gives a 744 lb carcass (62%); after hanging, 718 lb remain, and once it's cut up, about 481 lb of take-home meat (67%), or about 218 kg. At half a kilo per person: 218.2 ÷ 0.5 ≈ 436 people.",
+      "assumptions": "We use the University of Wisconsin's example for a finished steer; the yield changes with the breed, the fat, and whether the cuts are bone-in. The half kilo per person is a popular rule, meant for bone-in cuts like short ribs.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "University of Wisconsin-Madison Extension · How much meat should a beef animal yield?",
+          "fact": "Example: 1,200 lb live weight × 62% = 744 lb carcass; after shrinkage, 718 lb; × 67% = 481 lb of take-home meat."
+        },
+        {
+          "title": "Diario de Cuyo · Secrets of the grill masters",
+          "fact": "The popular rule is half a kilo of meat per person for an asado; with boneless cuts, about 400 g is enough."
+        }
+      ],
+      "reasoning": {
+        "heading": "Kilos of meat divided by guests",
+        "steps": [
+          "A steer like this weighs more than half a metric ton, but only part of it ends up on the grill. That should be hundreds of guests.",
+          "500 kg × 40% ≈ 200 kg of meat; at half a kilo each, about 400 people.",
+          "With 481 lb (218 kg) of meat, you get 436 people. A barbecue for a whole village from a single steer."
+        ]
+      },
+      "calc": {
+        "intro": "Convert the steer's meat to kilos and share it out.",
+        "rows": [
+          {
+            "label": "Meat from one steer",
+            "value": "481 lb"
+          },
+          {
+            "label": "Kilos per pound",
+            "value": "× 0.45359237"
+          },
+          {
+            "label": "Meat per person",
+            "value": "÷ 0.5 kg"
+          }
+        ],
+        "result": "People"
+      }
+    },
+    "archivo-2026-08-28-2": {
+      "revision": 1,
+      "tag": "Bamboo in bulk",
+      "title": "How many times its own weight in bamboo does a giant panda eat in a year?",
+      "detail": "A 100 kg adult panda eating 85 pounds of bamboo a day, the middle of the range given by the zoo in Washington. Not a single day of dieting.",
+      "unit": "times",
+      "math": "85 pounds is 38.56 kg of bamboo a day. In a year: 38.56 × 365 ≈ 14,073 kg. Divided by 100 kg of panda: ≈ 140.7 times its weight.",
+      "assumptions": "We take the midpoint of the range of 70 to 100 pounds a day and a 100 kg panda (wild males reach 113 kg and females rarely reach 100).",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Smithsonian's National Zoo · Giant panda",
+          "fact": "A panda needs 70 to 100 pounds of bamboo a day; wild males weigh up to 113 kg and females rarely reach 220 pounds (about 100 kg)."
+        }
+      ],
+      "reasoning": {
+        "heading": "A year of bamboo divided by kilos of panda",
+        "steps": [
+          "A panda eats more than a third of its weight every day, so in a year it gets through its weight more than a hundred times over.",
+          "40 kg × 365 ≈ 14,600 kg; divided by 100 kg, about 146 times.",
+          "With 38.56 kg a day, you get 140.7 times its weight. A bamboo forest a year per panda."
+        ]
+      },
+      "calc": {
+        "intro": "Convert a year of bamboo to kilos and compare it with the panda's weight.",
+        "rows": [
+          {
+            "label": "Pounds of bamboo per day",
+            "value": "85"
+          },
+          {
+            "label": "Kilos in a pound",
+            "value": "× 0.45359237"
+          },
+          {
+            "label": "Days in the year",
+            "value": "× 365"
+          },
+          {
+            "label": "Panda's weight in kilos",
+            "value": "÷ 100"
+          }
+        ],
+        "result": "Times its weight"
+      }
+    },
+    "archivo-2026-08-28-3": {
+      "revision": 1,
+      "tag": "Bridge by bridge",
+      "title": "Crossing three different bridges a day, how many days would it take to cross every bridge in Venice?",
+      "detail": "Just the historic center and three new bridges each day, no repeats. Gondolas don't count as a shortcut.",
+      "unit": "days",
+      "math": "Venice's historic center has 435 bridges connecting 121 islands. At three new bridges a day: 435 ÷ 3 = 145 days.",
+      "assumptions": "We use the figure of 435 bridges in the historic center. Depending on what's counted (private bridges, nearby islands), other sources give anywhere from 355 to more than 450.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Geopop · Venice has over 400 bridges connecting more than 120 islands",
+          "fact": "According to city data, Venice has 435 bridges connecting 121 islands; the number changes depending on which crossings you count."
+        },
+        {
+          "title": "Insula and Comune di Venezia · Urban maintenance brochure",
+          "fact": "Venice's urban maintenance company says there are 355 bridges."
+        },
+        {
+          "title": "Wikipedia · Ponti di Venezia",
+          "fact": "The list by island includes 10 bridges in Murano, 8 in Burano, and 1 in Torcello."
+        }
+      ],
+      "reasoning": {
+        "heading": "Count bridges before days",
+        "steps": [
+          "Venice is a maze of canals; on any walk you're constantly crossing bridges. There must be a few hundred.",
+          "With 400 bridges at 3 a day, that's about 130 days: more than four months of vacation.",
+          "With the 435 bridges in the historic center, you get 145 days. If you add the ones in Murano, Burano, and Torcello, about twenty, you'd need around another week."
+        ]
+      },
+      "calc": {
+        "intro": "Divide the bridges by the number you cross each day.",
+        "rows": [
+          {
+            "label": "Bridges in the historic center",
+            "value": "435"
+          },
+          {
+            "label": "New bridges per day",
+            "value": "÷ 3"
+          }
+        ],
+        "result": "Days of walking"
+      }
+    }
+  }
+}

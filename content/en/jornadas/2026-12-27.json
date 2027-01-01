@@ -1,0 +1,135 @@
+{
+  "id": "2026-12-27",
+  "theme": "The empty glass, the giant snowwoman and the lunar leap",
+  "questions": {
+    "jornada-2026-12-27-1": {
+      "revision": 2,
+      "tag": "Desert patience",
+      "title": "If you left a 10 cm tall glass out in the open in Arica, Chile, how many years would it take to fill with rain?",
+      "detail": "Arica sits next to the Atacama Desert and is said to be the driest city in the world. We assume nobody drinks the water and none evaporates.",
+      "unit": "years",
+      "math": "Arica gets an average of 2.3 mm of rain a year. For 100 mm: 100 ÷ 2.3 = 43 years.",
+      "assumptions": "Straight-sided glass and no evaporation. We use the airport's normal annual rainfall, checked in December 2026. Any given year can be very different: more than 19 mm fell in 2026.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Dirección Meteorológica de Chile · Rainfall at Chacalluta, Arica",
+          "fact": "Normal annual rainfall at the Arica airport station is 2.3 mm. In 2026, 19.4 mm had accumulated as of December 27."
+        }
+      ],
+      "reasoning": {
+        "heading": "Just over two millimeters a year",
+        "steps": [
+          "A millimeter of rain is a layer of water that thick. Arica gets a little over two in a whole year.",
+          "At about two millimeters a year, 100 millimeters takes close to half a century.",
+          "It comes out to 43 years. In Madrid or Mexico City, the same glass would fill up in a few months."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the height of the glass by one year's rain.",
+        "rows": [
+          {
+            "label": "Height of the glass",
+            "value": "100 mm"
+          },
+          {
+            "label": "Rain per year",
+            "value": "÷ 2.3 mm"
+          }
+        ],
+        "result": "Years of waiting"
+      },
+      "image": {
+        "alt": "The Morro de Arica, a dry, earth-colored hill, behind a row of palm trees"
+      }
+    },
+    "jornada-2026-12-27-2": {
+      "revision": 1,
+      "tag": "Lady of the snow",
+      "title": "How many 1.5-meter snowmen, stacked one on top of another, would match the tallest snowwoman in history?",
+      "detail": "Her name was Olympia, a town in Maine built her, and she had whole trees for arms.",
+      "unit": "snowmen",
+      "math": "Olympia was 37.21 m tall. Divided by 1.5 m per snowman: about 25.",
+      "assumptions": "The 1.5-meter snowmen are stacked whole, hat and carrot included, without getting squashed.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Guinness World Records · Tallest snowperson",
+          "fact": "The snowwoman in Bethel, Maine, completed on February 26, 2008, was 37.21 m tall."
+        },
+        {
+          "title": "Bangor Daily News · Maine still holds the world record for the tallest snowman",
+          "fact": "Olympia had a 130-foot scarf (about 40 m), two spruce trees for arms and skis for eyelashes."
+        }
+      ],
+      "reasoning": {
+        "heading": "A building made of snow",
+        "steps": [
+          "A backyard snowman comes up to an adult's shoulder. Olympia was as tall as a twelve-story building.",
+          "At 1.5 meters per snowman, 20 of them already make 30 meters.",
+          "Getting to 37.21 takes almost 25. Her eyelashes were skis, and her scarf was about forty meters long."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the record height by one normal snowman.",
+        "rows": [
+          {
+            "label": "Olympia's height",
+            "value": "37.21 m"
+          },
+          {
+            "label": "One backyard snowman",
+            "value": "÷ 1.5 m"
+          }
+        ],
+        "result": "Stacked snowmen"
+      }
+    },
+    "jornada-2026-12-27-3": {
+      "revision": 1,
+      "tag": "Space dunk",
+      "title": "If Michael Jordan made his best jump on the Moon, how many seconds would he be in the air?",
+      "detail": "Same push, less gravity and no spacesuit. On Earth he's credited with a hang time of 0.92 seconds.",
+      "unit": "seconds",
+      "math": "On the Moon, gravity is 9.8 ÷ 1.62 = 6 times weaker, so the flight lasts 6 times longer: 0.92 × 6.05 = 5.6 seconds.",
+      "assumptions": "We assume he takes off at the same speed as on Earth. The 0.92 seconds is the figure usually quoted for his dunk from the free-throw line.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "ScienceABC · Michael Jordan's hang time",
+          "fact": "The longest hang time he is credited with is 0.92 seconds."
+        },
+        {
+          "title": "NASA · Moon Fact Sheet",
+          "fact": "Gravity on the lunar surface is 1.62 m/s², compared with 9.80 on Earth."
+        }
+      ],
+      "reasoning": {
+        "heading": "Six times longer to pose",
+        "steps": [
+          "If you jump with the same force, your time in the air depends only on gravity.",
+          "On the Moon it's about six times weaker, so every jump lasts six times longer.",
+          "The 0.92 seconds turn into 5.6. He'd have time to stick out his tongue, wave at the camera and pick a basket."
+        ]
+      },
+      "calc": {
+        "intro": "We stretch the jump to match the change in gravity.",
+        "rows": [
+          {
+            "label": "Hang time on Earth",
+            "value": "0.92 s"
+          },
+          {
+            "label": "Earth's gravity",
+            "value": "× 9.8 m/s²"
+          },
+          {
+            "label": "Moon's gravity",
+            "value": "÷ 1.62 m/s²"
+          }
+        ],
+        "result": "Seconds in the air"
+      }
+    }
+  }
+}

@@ -15,6 +15,7 @@ No uses git, no toques otras carpetas ni archivos que no sean los de tus días, 
 5. **Tono:** como `dist/questions.json` (títulos con gracia que acaban en «?»; `detail` con las condiciones del juego y una broma; razonamiento en 3 pasos: explica qué se ha medido, cómo haces la cuenta y qué comprueba su escala o cómo cambia si varía un supuesto).
 6. **Datos reales:** cada cifra sale de una página que hayas abierto con WebFetch (organismos oficiales, fabricantes, federaciones, museos, agencias espaciales, prensa seria; Wikipedia como último recurso). Nunca inventes datos, URL ni citas. Incluye el valor, la unidad y el alcance exacto que aporta cada fuente. Fecha los datos que cambian con el tiempo y separa lo medido de los supuestos que introduce el juego. De 1 a 3 fuentes por pregunta. Usa el último dato publicado: si hay una edición o un recuento más nuevo, vale ese. Si las fuentes serias no coinciden, dilo en `assumptions`.
 7. **Cuenta:** calcula `answer` con Node; debe coincidir con `math`, `referenceExpression` (solo números sin separador de miles, coma decimal, ×, ÷, +, − y paréntesis) y `calc`.
+8. **Unidad:** una sola, en plural y, si es una medida, métrica. Quien juega puede responder en otras; cuáles, lo dice `dist/medidas.js`. Si usas una unidad que no está ahí, añádela a la lista que le toque sin mirar la respuesta: lo comprueba `node tests/medidas.test.mjs`.
 
 ## Formato
 

@@ -2,9 +2,15 @@
 
 Qué ha cambiado y cuándo, lo más nuevo arriba. **Una línea por cambio que note quien juega**, o que cambie cómo se trabaja, con su PR o su decisión. El detalle está en la PR; cómo está hoy, en [estado.md](estado.md).
 
+## Enero de 2027
+
+- 2027-01-01 · Las preguntas de la comunidad se encienden: se puede proponer y votar, y el primer lunes suyo puede ser el 4 de enero. ([0172](decisiones/0172-lunes-de-la-comunidad-de-verdad.md))
+
 ## Diciembre de 2026
 
-- 2026-12-31 · Los lunes serán de las preguntas de la comunidad. Hasta encenderlo, proponer y votar están en pausa y no se cobra. ([0172](decisiones/0172-lunes-de-la-comunidad-de-verdad.md))
+- 2026-12-31 · El juego entero se puede poner en inglés: pantallas, preguntas, Traza, Ascensión, avisos, correos, páginas legales y la app. Por defecto sigue en español. ([0174](decisiones/0174-el-juego-tambien-en-ingles.md))
+- 2026-12-31 · Se puede elegir la unidad al responder en el reto y en los duelos: pies, millas o libras, y miles, millones o docenas. ([0173](decisiones/0173-elegir-la-unidad-al-responder.md))
+- 2026-12-31 · Los lunes serán de las preguntas de la comunidad. ([0172](decisiones/0172-lunes-de-la-comunidad-de-verdad.md))
 - 2026-12-31 · La insignia «Pionero» se puede ganar durante todo 2027. ([0035](decisiones/0035-medallas-e-insignias.md))
 - 2026-12-31 · Documentos rehechos: normas cortas, estado de hoy, un archivo por tema y una prueba que los vigila. Se cierra la bitácora. ([0171](decisiones/0171-documentos-cortos-y-vigilados.md))
 - 2026-12-30 · Página privada para resolver denuncias, apagada hasta poner su variable. (#240, [0153](decisiones/0153-denunciar-bloquear-y-borrar-la-cuenta.md))

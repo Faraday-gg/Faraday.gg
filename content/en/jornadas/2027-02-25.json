@@ -1,0 +1,132 @@
+{
+  "id": "2027-02-25",
+  "theme": "Continents, cowboys and doors",
+  "questions": {
+    "jornada-2027-02-25-1": {
+      "revision": 1,
+      "tag": "Columbus would have farther to go",
+      "title": "Since Columbus's first voyage, in 1492, how many meters have the Americas moved away from Europe?",
+      "detail": "The Atlantic never stops widening, at about the speed your fingernails grow. No need to run and say goodbye.",
+      "unit": "meters",
+      "math": "535 years at 2.5 cm a year is 1,337 cm: 13.4 meters.",
+      "assumptions": "We use the average for the whole ocean. In the North Atlantic the plates separate a little more slowly.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Mid-Atlantic Ridge",
+          "fact": "The floor of the Atlantic spreads by about 2.5 cm a year on average."
+        }
+      ],
+      "reasoning": {
+        "heading": "Pack for a slightly longer trip",
+        "steps": [
+          "The ocean floor is split down the middle, and new rock comes up through that crack and pushes both sides apart.",
+          "2.5 centimeters a year is 2.5 meters in a century.",
+          "In 535 years, 13.4 meters: the length of a bus. Columbus wouldn't even have noticed; he was busy thinking it was Asia."
+        ]
+      },
+      "calc": {
+        "intro": "We multiply the years by the yearly spread.",
+        "rows": [
+          {
+            "label": "Years since 1492",
+            "value": "535"
+          },
+          {
+            "label": "Spread per year",
+            "value": "× 2.5 cm"
+          },
+          {
+            "label": "Centimeters per meter",
+            "value": "÷ 100"
+          }
+        ],
+        "result": "Meters farther away"
+      }
+    },
+    "jornada-2027-02-25-2-v2": {
+      "revision": 1,
+      "tag": "The Wild West is in Spain",
+      "title": "Watching nonstop the nearly 500 spaghetti westerns released in Italy between 1962 and 1980, how many days would you spend on the couch?",
+      "detail": "Clint Eastwood wasn't riding through Texas but through the Tabernas Desert, in southern Spain. The Native Americans were locals from the villages nearby.",
+      "unit": "days",
+      "math": "493 movies at 95 minutes each is 46,835 minutes. Divided by 1,440 a day: 32.5 days.",
+      "assumptions": "493 is historian Austin Fisher's count of Italian westerns released in Italy between 1962 and 1980. 95 minutes per movie is an assumption. Not all of them were shot in Tabernas, but the most famous ones were.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Austin Fisher · Spaghetti Western Box-Office Stats",
+          "fact": "He estimates that 493 Italian westerns were released in Italy between 1962 and 1980."
+        },
+        {
+          "title": "El Español · Europe's only desert",
+          "fact": "Sergio Leone's spaghetti westerns were shot in the Tabernas Desert."
+        }
+      ],
+      "reasoning": {
+        "heading": "A lot of duels in the sun",
+        "steps": [
+          "Shooting there was cheap, it was sunny all year and the landscape was a dead ringer for Arizona.",
+          "A full day, without sleep, fits about 15 movies. For 500 you'd need about 33 days.",
+          "With 493 it comes to 32.5 days. By the end you'd be squinting at everyone."
+        ]
+      },
+      "calc": {
+        "intro": "We add up the minutes and turn them into days.",
+        "rows": [
+          {
+            "label": "Movies",
+            "value": "493"
+          },
+          {
+            "label": "Average length",
+            "value": "× 95 min"
+          },
+          {
+            "label": "Minutes per day",
+            "value": "÷ 1,440"
+          }
+        ],
+        "result": "Days on the couch"
+      }
+    },
+    "jornada-2027-02-25-3": {
+      "revision": 1,
+      "tag": "Want to switch doors?",
+      "title": "There's a car behind one of three doors. You pick one, the host opens another that's empty and lets you switch. If you play 90 times and always switch, how many cars do you win?",
+      "detail": "The host knows where the prize is and never opens that door. The puzzle is so treacherous that even very serious mathematicians got it wrong.",
+      "unit": "cars",
+      "math": "Your first pick is wrong 2 out of every 3 times, and in those, switching gets you the car. 90 × 2 ÷ 3 = 60.",
+      "assumptions": "That's the average outcome. Over 90 real games it could be off by a few.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Monty Hall problem",
+          "fact": "Switching doors wins two out of every three times; staying, only one in three."
+        }
+      ],
+      "reasoning": {
+        "heading": "Your first pick is usually bad",
+        "steps": [
+          "With three doors you get it right first time once in every three. The other two times, the car is behind one of the others.",
+          "The host does you a favor by opening the empty one. If you were wrong, the door that's left has the prize for sure.",
+          "Always switching wins 60 out of 90; staying, just 30. And if you don't believe it, try it with three cups."
+        ]
+      },
+      "calc": {
+        "intro": "We count the times the first pick is wrong.",
+        "rows": [
+          {
+            "label": "Games",
+            "value": "90"
+          },
+          {
+            "label": "Times switching wins",
+            "value": "× 2 ÷ 3"
+          }
+        ],
+        "result": "Cars won"
+      }
+    }
+  }
+}

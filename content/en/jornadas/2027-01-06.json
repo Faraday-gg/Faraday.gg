@@ -1,0 +1,132 @@
+{
+  "id": "2027-01-06",
+  "theme": "Kings, camels and a very patient planet",
+  "questions": {
+    "jornada-2027-01-06-1": {
+      "revision": 1,
+      "tag": "A line with a surprise inside",
+      "title": "If you lined up all the Three Kings cakes eaten in Spain in one season, how many kilometers long would the line be?",
+      "detail": "Ring-shaped cakes 30 centimeters across, one touching the next. Somewhere inside there's a dried bean, and somewhere else, the figurine that makes you king for a day.",
+      "unit": "km",
+      "math": "30 million cakes × 30 cm = 9,000 km.",
+      "assumptions": "The figure is the industry's forecast for the 2026-2027 season, close to 30 million. The 30 cm size is for a family cake.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "elDiario.es · No frills for the Three Kings cake",
+          "fact": "The baking industry association expects close to thirty million cakes this season."
+        },
+        {
+          "title": "INE · Continuous Population Statistics, October 1, 2026",
+          "fact": "Spain had 19,953,529 households on October 1, 2026."
+        }
+      ],
+      "reasoning": {
+        "heading": "One cake per home, plus a spare",
+        "steps": [
+          "Spain has almost 20 million households, so that's a cake and a half per home.",
+          "Three 30 cm cakes make almost a meter. Ten million meters is 10,000 km.",
+          "It comes out to 9,000 km of cake: the distance from Madrid to Mexico City, with whipped cream all the way."
+        ]
+      },
+      "calc": {
+        "intro": "We multiply the cakes by their diameter.",
+        "rows": [
+          {
+            "label": "Cakes sold",
+            "value": "30,000,000"
+          },
+          {
+            "label": "Diameter of one",
+            "value": "× 0.3 m"
+          },
+          {
+            "label": "Meters in a km",
+            "value": "÷ 1,000"
+          }
+        ],
+        "result": "Kilometers of cake"
+      }
+    },
+    "jornada-2027-01-06-2-v2": {
+      "revision": 1,
+      "tag": "Camels in a hurry",
+      "title": "If the Three Wise Men left Babylon on Christmas Eve and reached Bethlehem on January 6, how many kilometers did they average each night?",
+      "detail": "They traveled by night so as not to lose the star. In a straight line, thirteen nights and zero rest stops.",
+      "unit": "km",
+      "math": "Babylon to Bethlehem is about 872 km in a straight line. Divided by 13 nights: 67 km a night.",
+      "assumptions": "The Gospel only says they came “from the East”; Babylon is one of the theories. Distance calculated from the coordinates of both cities. We count from the night of December 24 to the night of January 5.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Babylon",
+          "fact": "The ruins of Babylon are at 32°32′ N, 44°25′ E, in present-day Iraq."
+        },
+        {
+          "title": "Wikipedia · Bethlehem",
+          "fact": "Coordinates of Bethlehem: 31°42′ N, 35°12′ E."
+        }
+      ],
+      "reasoning": {
+        "heading": "Thirteen nights across the desert",
+        "steps": [
+          "Between Babylon, in present-day Iraq, and Bethlehem lies almost 900 kilometers of desert.",
+          "A loaded camel walks at about 5 km/h: on a long winter night it can cover 50 or 60 km.",
+          "To arrive on time they had to do 67 every night. Either the camels trotted, or the gold weighed less than they claimed."
+        ]
+      },
+      "calc": {
+        "intro": "We split the route among the nights of the trip.",
+        "rows": [
+          {
+            "label": "Babylon to Bethlehem",
+            "value": "872.5 km"
+          },
+          {
+            "label": "Nights of travel",
+            "value": "÷ 13"
+          }
+        ],
+        "result": "Kilometers per night"
+      }
+    },
+    "jornada-2027-01-06-3": {
+      "revision": 1,
+      "tag": "Happy first birthday",
+      "title": "As of 2027, how many years are left until Pluto completes its first trip around the Sun since we discovered it?",
+      "detail": "A farm boy turned astronomer found it in 1930. It has gone from planet to dwarf planet without even turning one.",
+      "unit": "years",
+      "math": "Pluto takes 247.94 years to go around once. 97 have passed since 1930: 151 to go.",
+      "assumptions": "We count from the year of the discovery, announced in March 1930.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "NASA · Pluto Fact Sheet",
+          "fact": "Pluto's orbital period is 247.94 years, and it was discovered on February 18, 1930."
+        }
+      ],
+      "reasoning": {
+        "heading": "A year that lasts almost 248",
+        "steps": [
+          "Pluto is so far away that its year lasts almost 248 of ours.",
+          "Clyde Tombaugh discovered it in 1930: 97 years have gone by since then, a little over a third of the trip.",
+          "There are 151 left. The party will be in 2178, so there's time to decide all over again whether it's a planet."
+        ]
+      },
+      "calc": {
+        "intro": "We take the years that have passed away from the full trip.",
+        "rows": [
+          {
+            "label": "One Pluto year",
+            "value": "247.94 years"
+          },
+          {
+            "label": "Years since 1930",
+            "value": "− 97 years"
+          }
+        ],
+        "result": "Years until the party"
+      }
+    }
+  }
+}

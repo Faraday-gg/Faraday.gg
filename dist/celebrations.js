@@ -2,24 +2,25 @@
 // puntos ni premios. Los gestos son piezas del catálogo (avatar.js, hueco «emote»), con su precio y su rareza (decisión 0147);
 // aquí no se mira de quién son: quien llama (progress.js) solo pasa los que el jugador tiene.
 (()=>{
+  const t=window.I18n?.de('celebrations')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
   const EMOTES=Array.from(window.Avatar.CATALOG).filter(item=>item.slot==='emote').map(item=>({...item,label:item.label||item.name}));
-  const MODES=[['all','Todos los modos'],['daily','Reto diario'],['archive','Archivo'],['duel','Duelo 1 vs 1'],['duel3','Duelo de tres'],['ranked','Clasificatorias'],['trends','Traza la tendencia'],['ascension','Ascensión']];
+  const MODES=[['all',t('Todos los modos')],['daily',t('Reto diario')],['archive',t('Archivo')],['duel',t('Duelo 1 vs 1')],['duel3',t('Duelo de tres')],['ranked',t('Clasificatorias')],['trends',t('Traza la tendencia')],['ascension',t('Ascensión')]];
   // when = cuándo pasa, para quien no se sabe las reglas: un ejemplo que cae dentro de `max` (lo que se desvía la respuesta).
   const TIERS=[
-    {id:'clavada',max:window.CasiCasi?.LIMIT||1.1,clip:'clavada',rest:'cheer',name:'¡Casi casi!',when:'Es 100 y dices 95'},
-    {id:'acierto',max:1.9,clip:'salto',rest:'cheer',name:'Muy cerca',when:'Es 100 y dices 150',label:'¡Muy cerca!'},
-    {id:'cerca',max:5,clip:'casi',rest:'',name:'Cerca',when:'Es 100 y dices 300'},
-    {id:'lejos',max:10,clip:'encoger',rest:'meh',name:'Lejos',when:'Es 100 y dices 700'},
-    {id:'fallo',max:20,clip:'facepalm',rest:'sad',name:'Fallo',when:'Es 100 y dices 1.500'},
-    {id:'desastre',max:100,clip:'horror',rest:'sad',name:'Desastre',when:'Es 100 y dices 5.000'},
-    {id:'ko',max:Infinity,clip:'desmayo',rest:'ko',name:'Ni de cerca',when:'Te vas lejísimos o no respondes'}
+    {id:'clavada',max:window.CasiCasi?.LIMIT||1.1,clip:'clavada',rest:'cheer',name:t('¡Casi casi!'),when:t('Es 100 y dices 95')},
+    {id:'acierto',max:1.9,clip:'salto',rest:'cheer',name:t('Muy cerca'),when:t('Es 100 y dices 150'),label:t('¡Muy cerca!')},
+    {id:'cerca',max:5,clip:'casi',rest:'',name:t('Cerca'),when:t('Es 100 y dices 300')},
+    {id:'lejos',max:10,clip:'encoger',rest:'meh',name:t('Lejos'),when:t('Es 100 y dices 700')},
+    {id:'fallo',max:20,clip:'facepalm',rest:'sad',name:t('Fallo'),when:t('Es 100 y dices 1.500')},
+    {id:'desastre',max:100,clip:'horror',rest:'sad',name:t('Desastre'),when:t('Es 100 y dices 5.000')},
+    {id:'ko',max:Infinity,clip:'desmayo',rest:'ko',name:t('Ni de cerca'),when:t('Te vas lejísimos o no respondes')}
   ];
   const EXTRA=[
-    {id:'victory',name:'Victoria',when:'Ganas un duelo',clip:'salto',rest:'cheer'},
-    {id:'draw',name:'Empate',when:'Empatas un duelo',clip:'encoger',rest:''},
-    {id:'defeat',name:'Derrota',when:'Pierdes un duelo',clip:'suspiro',rest:'sad'},
-    {id:'welcome',name:'Saludo',when:'Entras en la portada',clip:'saludo',rest:''},
-    {id:'reward',name:'Premio',when:'Te toca una pieza muy buena en un cofre',clip:'salto',rest:'cheer'}
+    {id:'victory',name:t('Victoria'),when:t('Ganas un duelo'),clip:'salto',rest:'cheer'},
+    {id:'draw',name:t('Empate'),when:t('Empatas un duelo'),clip:'encoger',rest:''},
+    {id:'defeat',name:t('Derrota'),when:t('Pierdes un duelo'),clip:'suspiro',rest:'sad'},
+    {id:'welcome',name:t('Saludo'),when:t('Entras en la portada'),clip:'saludo',rest:''},
+    {id:'reward',name:t('Premio'),when:t('Te toca una pieza muy buena en un cofre'),clip:'salto',rest:'cheer'}
   ];
   const CUES=[...TIERS,...EXTRA],valid=value=>value==='default'||value==='none'||EMOTES.some(item=>item.id===value);
   function normalize(raw){
@@ -79,13 +80,13 @@
 
   // ---- Categorías «Celebraciones» y «Emotes» del armario (progress.js).
   // Momentos que tiene cada modo, por grupos.
-  const GROUPS=[['resultados','Al responder',TIERS.map(tier=>tier.id)],['duelo','Al acabar un duelo',['victory','draw','defeat']],['otros','Otros',['welcome','reward']]];
+  const GROUPS=[['resultados',t('Al responder'),TIERS.map(tier=>tier.id)],['duelo',t('Al acabar un duelo'),['victory','draw','defeat']],['otros',t('Otros'),['welcome','reward']]];
   const ONLY={ascension:['clavada','acierto','cerca','lejos','fallo','ko'],trends:['clavada','acierto','cerca','lejos','fallo']},DUELS=['duel','duel3','ranked'];
   function cuesOf(mode){
     const allowed=ONLY[mode]||(mode==='all'?CUES.map(cue=>cue.id):[...GROUPS[0][2],...(DUELS.includes(mode)?GROUPS[1][2]:[])]);
     return CUES.filter(cue=>allowed.includes(cue.id));
   }
-  const KINDS=[['celebracion','Alegría'],['baile','Baile'],['decepcion','Chasco'],['neutro','Indiferente']];
+  const KINDS=[['celebracion',t('Alegría')],['baile',t('Baile')],['decepcion',t('Chasco')],['neutro',t('Indiferente')]];
   // La rueda de emotes: los favoritos del jugador (hasta WHEEL_MAX, en su orden) o, si no ha elegido, los tres gratis y
   // detrás los que haya conseguido (mine). Las dos caben en las teclas del 1 al 0.
   const WHEEL=['saludo','salto','encoger'],WHEEL_MAX=10;

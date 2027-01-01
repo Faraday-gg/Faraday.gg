@@ -1,0 +1,122 @@
+{
+  "id": "2026-08-17",
+  "theme": "Baguettes, paella, and Route 66",
+  "questions": {
+    "archivo-2026-08-17-1": {
+      "revision": 2,
+      "tag": "Bread-winning stage",
+      "title": "How many baguettes in a line would cover the entire Tour de France route?",
+      "detail": "Lay 65 cm baguettes end to end along the 21 stages of the 2026 Tour. The riders can take bites as they go, but then it doesn't count.",
+      "unit": "baguettes",
+      "math": "The 21 stages of the 2026 Tour de France added up to 3,245 km, or 3,245,000 m. At 0.65 m per baguette, that's about 4,992,308 baguettes.",
+      "assumptions": "We use the usual length of a baguette, about 65 cm; some are up to 1 m. We count the 2026 stages with stages 9 and 21 shortened, without the transfers. The official standings give 3,197 km, 1.5% less.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Domestique · Tour de France 2026, Race overview",
+          "fact": "The 2026 Tour had 21 stages and a total distance of 3,245 km."
+        },
+        {
+          "title": "Tour de France · Official classifications, Stage 21",
+          "fact": "The final 2026 general classification lists 3,197 km covered."
+        },
+        {
+          "title": "Wikipedia · Baguette",
+          "fact": "Usual length of about 65 cm, though it can reach 1 m."
+        }
+      ],
+      "reasoning": {
+        "heading": "Kilometers of bread",
+        "steps": [
+          "The Tour is usually around 3,200-3,500 km. If each loaf is over half a meter long, you need fewer than 2 baguettes per meter.",
+          "3,200,000 m divided by 0.65 m gives a little over 4.9 million baguettes.",
+          "With 2026's 3,245 km, you get 4,992,308 baguettes: almost five million loaves. Somebody warn the baker."
+        ]
+      },
+      "calc": {
+        "intro": "Convert the route to meters and divide it into baguettes.",
+        "rows": [
+          {
+            "label": "2026 Tour route",
+            "value": "3,245 km"
+          },
+          {
+            "label": "In meters",
+            "value": "× 1,000"
+          },
+          {
+            "label": "Length of a baguette",
+            "value": "÷ 0.65 m"
+          }
+        ],
+        "result": "Baguettes"
+      }
+    },
+    "archivo-2026-08-17-2": {
+      "revision": 1,
+      "tag": "Rice by the grain",
+      "title": "How many grains of rice are in a Valencian paella for six?",
+      "detail": "Six servings of 100 g of uncooked rice, with grains weighing 25 mg. The socarrat, that crispy layer at the bottom, isn't counted separately.",
+      "unit": "grains",
+      "math": "Six 100 g servings add up to 600 g of rice. With grains of 0.025 g (25 g per thousand grains): 600 ÷ 0.025 = 24,000 grains.",
+      "assumptions": "We assume 25 mg per grain, or 25 g per thousand. That's within the range of 15 to 45 g cited for a thousand grains of rice ready for storage. The weight varies by variety, and white rice weighs a bit less than the whole grain because it has lost its husk and bran.",
+      "confidence": "Documented range + model",
+      "sources": [
+        {
+          "title": "Wikipedia (German) · Tausendkornmasse",
+          "fact": "A thousand grains of rice ready for storage weigh 15 to 45 g on average."
+        }
+      ],
+      "reasoning": {
+        "heading": "Weigh a grain, then the whole pan",
+        "steps": [
+          "A grain of rice weighs next to nothing: you'd barely notice ten of them in your hand. With 600 g of rice, you get tens of thousands of grains.",
+          "If a thousand grains weigh about 25 g, every 100 g is 4,000 grains. Six servings give about 24,000.",
+          "The result is 24,000 grains. With 30 mg grains it would be 20,000, and with 20 mg grains, 30,000: the weight of the grain is the key."
+        ]
+      },
+      "calc": {
+        "intro": "Divide the weight of all the rice by the weight of one grain.",
+        "rows": [
+          {
+            "label": "Uncooked rice per serving",
+            "value": "100 g"
+          },
+          {
+            "label": "Servings",
+            "value": "× 6"
+          },
+          {
+            "label": "Weight of one grain",
+            "value": "÷ 0.025 g"
+          }
+        ],
+        "result": "Grains of rice"
+      }
+    },
+    "archivo-2026-08-17-3": {
+      "revision": 1,
+      "tag": "Kicks on Route 66",
+      "title": "Walking 25 km a day, how many days would it take you to cover Route 66 from Chicago to Los Angeles?",
+      "detail": "Walk historic Route 66, from Chicago to Santa Monica, next to Los Angeles, at 25 km a day with no rest days. The Cadillac convertible stays in the garage.",
+      "unit": "days",
+      "math": "Historic Route 66 was 2,448 miles long, about 3,940 km, from Chicago to Santa Monica. Walking 25 km a day: 3,940 ÷ 25 ≈ 157.6 days.",
+      "assumptions": "We use the length of the original road. Today some stretches are closed or replaced by interstates, and 25 km every single day is a demanding pace without rest.",
+      "confidence": "Documented figure + division",
+      "sources": [
+        {
+          "title": "Wikipedia · U.S. Route 66",
+          "fact": "It ran 2,448 miles (3,940 km) from Chicago, Illinois, to Santa Monica, California."
+        }
+      ],
+      "reasoning": {
+        "heading": "Crossing America on foot",
+        "steps": [
+          "Route 66 crosses most of the United States: think about 4,000 km.",
+          "At 25 km a day, 4,000 km is 160 days: about five months of walking.",
+          "With the documented 3,940 km, you get 157.6 days: five months and change of boots, motels, and desert."
+        ]
+      }
+    }
+  }
+}

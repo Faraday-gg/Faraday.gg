@@ -1,0 +1,128 @@
+{
+  "id": "2026-11-12",
+  "theme": "Croquettes, the A380, and LEGO",
+  "questions": {
+    "piloto-v2-10": {
+      "revision": 2,
+      "tag": "The longest tapa",
+      "title": "How many croquettes in a row would link the center of the Earth to the center of the Moon?",
+      "detail": "Spanish croquettes, 12 cm each, tip to tip. Use the average distance between the centers. No sampling the béchamel filling, not even one.",
+      "unit": "croquettes",
+      "math": "The average distance is 384,400 km = 384,400,000 m. Divided by 0.12 m: approximately 3.203 billion croquettes.",
+      "assumptions": "Distance between centers, not surfaces. A length of 12 cm per croquette, set for the game.",
+      "confidence": "Astronomical figure + model",
+      "sources": [
+        {
+          "title": "NASA JPL · definition of lunar distance",
+          "fact": "One reference lunar distance equals 384,400 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "Kilometers will fool you if you don't turn them into meters",
+        "steps": [
+          "The Moon is several hundred thousand kilometers away. A croquette fits in your hand: on the order of a tenth of a meter. There are a great many croquettes in a single kilometer.",
+          "With a round distance of 400,000 km and 10 cm croquettes, you get 10,000 croquettes per kilometer. Multiply and you reach about 4 billion.",
+          "Refining to 384,400 km between centers and 12 cm per croquette, we get 3,203,333,333.33 equivalent croquettes. It matters that the distance is between centers: a row between the surfaces alone would be a bit shorter."
+        ]
+      },
+      "calc": {
+        "intro": "A croquette is 12 cm long; the Moon is 384,400 km away.",
+        "rows": [
+          {
+            "label": "Distance to the Moon",
+            "value": "384,400 km"
+          },
+          {
+            "label": "Meters in a kilometer",
+            "value": "× 1,000"
+          },
+          {
+            "label": "One croquette",
+            "value": "÷ 0.12 m"
+          }
+        ],
+        "result": "Croquettes"
+      }
+    },
+    "piloto-v2-11": {
+      "revision": 2,
+      "tag": "A bath before takeoff",
+      "title": "How many bathtubs could you fill with the fuel an Airbus A380 can hold?",
+      "detail": "150-liter bathtubs, filled to the brim. Compare volumes: nobody's going to bathe in kerosene.",
+      "unit": "bathtubs",
+      "math": "We round the usable capacity on the EASA data sheet to 320,000 liters. A bathtub in the game holds 150 L: 320,000 ÷ 150 ≈ 2,133.",
+      "assumptions": "We round to 320,000 L and assume each bathtub is filled with 150 L. A real bathtub and the amount of fuel a plane carries can vary.",
+      "confidence": "Manufacturer figure + model",
+      "sources": [
+        {
+          "title": "EASA · Airbus A380 type certificate, § 3.3",
+          "fact": "The 2026 certificate lists 324,339 liters of usable fuel, including 793 liters in the systems. We round to 320,000 L for this estimate."
+        }
+      ],
+      "reasoning": {
+        "heading": "Tank capacity isn't what it always carries",
+        "steps": [
+          "The EASA certificate gives 324,339 usable L with the systems included. For the estimate we round to 320,000 L. If you used the unrounded figure, you'd get about 2,162 bathtubs instead of 2,133.",
+          "Every 1,000 liters is 1 m³. The tank is 320 m³ and a 150-liter bathtub is 0.15 m³. The quotient is about 2,133 bathtubs.",
+          "Check with easy numbers: 2,000 bathtubs of 150 L would need 300,000 L. The remaining 20,000 L would be enough for about 133 more."
+        ]
+      },
+      "calc": {
+        "intro": "We round the usable fuel capacity and compare it with a 150-liter bathtub.",
+        "rows": [
+          {
+            "label": "Usable fuel, rounded",
+            "value": "≈ 320,000 L"
+          },
+          {
+            "label": "Water in one of the game's bathtubs",
+            "value": "÷ 150 L"
+          }
+        ],
+        "result": "Bathtubs"
+      }
+    },
+    "piloto-v2-12": {
+      "revision": 2,
+      "tag": "Six bricks, one lifetime",
+      "title": "If you tried a different six-brick LEGO build every second, how many years would you need to see them all?",
+      "detail": "Six 2 × 4 bricks of the same color, joined in the usual ways counted by LEGO House. No repeats and no sleep. 365-day years.",
+      "unit": "years",
+      "math": "LEGO publishes 915,103,765 combinations for six 2 × 4 bricks. At one per second that's 915,103,765 seconds; dividing by 31,536,000 seconds per year gives about 29 years.",
+      "assumptions": "This is the standard count of connected builds with six identical bricks, not a list that includes arbitrary angles.",
+      "confidence": "Documented count + model",
+      "sources": [
+        {
+          "title": "LEGO · The stud and tube principle",
+          "fact": "LEGO counts 915,103,765 ways to combine six bricks of size 2 × 4."
+        }
+      ],
+      "reasoning": {
+        "heading": "The hard part is going through every combination",
+        "steps": [
+          "LEGO gives the number for six 2 × 4 bricks. Changing their relative position, rotation, or connection points opens up different configurations; we're not just counting towers.",
+          "A 365-day year has 31,536,000 seconds. At one configuration per second, you could try about 31.5 million every year.",
+          "Thirty years at that pace would cover about 946 million, a little more than LEGO's total. If each configuration took two seconds, the time would go up to about 58 years."
+        ]
+      },
+      "calc": {
+        "intro": "We turn the combinations published by LEGO into years, at one try per second.",
+        "rows": [
+          {
+            "label": "Combinations of six 2 × 4 bricks",
+            "value": "915,103,765"
+          },
+          {
+            "label": "Combinations tried per second",
+            "value": "÷ 1/s"
+          },
+          {
+            "label": "Seconds in a 365-day year",
+            "value": "÷ (365 × 24 × 3,600)"
+          }
+        ],
+        "result": "Years"
+      }
+    }
+  }
+}

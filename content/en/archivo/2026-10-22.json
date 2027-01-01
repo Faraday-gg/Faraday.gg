@@ -1,0 +1,114 @@
+{
+  "id": "2026-10-22",
+  "theme": "Cuba, the Sun, and glass",
+  "questions": {
+    "archivo-2026-10-22-1": {
+      "revision": 1,
+      "tag": "Caribbean coast",
+      "title": "Walking 25 km a day, how many days would it take to cover Cuba's entire coastline?",
+      "detail": "Set off from Havana in a hat and flip-flops. Follow the coast around Cuba until you're back where you started. Walk 25 km a day along the official coastline. Save the cays and the Isle of Youth for another vacation.",
+      "unit": "days",
+      "math": "The island of Cuba has 5,746 km of coastline. 5,746 ÷ 25 ≈ 230 days.",
+      "assumptions": "Count only the main island, excluding the cays and the Isle of Youth. Coastline length depends on the scale used. Walking every twist and turn would take you farther.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Geography of Cuba",
+          "fact": "The island of Cuba covers 104,338 km² and has 5,746 km of coastline."
+        }
+      ],
+      "reasoning": {
+        "heading": "Coastline divided by daily distance",
+        "steps": [
+          "Cuba is long and narrow, over 1,000 km from end to end. Going around it means at least two long sides, about 2,500 km, plus all the curves.",
+          "With the coastal curves, try 5,000 km. At 25 km a day, that's about 200 days, over half a year.",
+          "The official 5,746 km gives about 230 days. Following each cove and bay on foot would make the walk even longer."
+        ]
+      }
+    },
+    "archivo-2026-10-22-2": {
+      "revision": 1,
+      "tag": "Sunny getaway",
+      "title": "How many years would it take to drive to the Sun at 120 km/h?",
+      "detail": "Imagine a straight highway to the Sun, no tolls or gas stations. Drive at the Spanish highway speed limit and use the average Earth–Sun distance. Bring sunscreen. Lots of it.",
+      "unit": "years",
+      "math": "The average distance to the Sun is 149,597,870.7 km. 149,597,870.7 ÷ 120 ≈ 1,246,649 hours. ÷ 24 ÷ 365.25 ≈ 142.2 years.",
+      "assumptions": "Drive nonstop at a steady 120 km/h for one astronomical unit (the average distance, with Earth 1.7% closer in January and 1.7% farther away in July).",
+      "confidence": "Scientific figure",
+      "sources": [
+        {
+          "title": "International Astronomical Union · Resolution B2 of 2012 (Paris Observatory copy)",
+          "fact": "One astronomical unit equals exactly 149,597,870,700 m."
+        }
+      ],
+      "reasoning": {
+        "heading": "How to estimate it",
+        "steps": [
+          "The IAU defines one astronomical unit as exactly 149,597,870,700 m. It's a useful scale for the distance from Earth to the Sun, which changes as Earth orbits.",
+          "At 120 km/h, you cover 2,880 km a day. Keep that up for a year and you'll travel just over a million kilometers.",
+          "Divide 150 million kilometers by just over a million per year and you get about 142 years. Drive eight hours a day and the trip takes three times as long."
+        ]
+      },
+      "calc": {
+        "intro": "Divide one astronomical unit by the distance the car covers in a year.",
+        "rows": [
+          {
+            "label": "Reference distance to the Sun",
+            "value": "149,597,870.7 km"
+          },
+          {
+            "label": "Constant speed",
+            "value": "÷ 120 km/h"
+          },
+          {
+            "label": "Hours per day",
+            "value": "÷ 24 h"
+          },
+          {
+            "label": "Days in an average year",
+            "value": "÷ 365.25"
+          }
+        ],
+        "result": "Result"
+      }
+    },
+    "archivo-2026-10-22-3": {
+      "revision": 2,
+      "tag": "The green bin",
+      "title": "How many 400 g wine bottles would weigh as much as the glass one person drops in Spain's recycling bins in a year?",
+      "detail": "Compare the weight of all glass containers placed in Spain's green bins in 2025 per person with empty 400 g wine bottles.",
+      "unit": "bottles",
+      "math": "Ecovidrio estimates that people dropped off 20 kg of glass per person in 2025. 20 ÷ 0.4 = 50 equivalent bottles.",
+      "assumptions": "Assume empty 400 g bottles. The 2025 figure includes all glass packaging, from small bottles to jars.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Alimarket · Ecovidrio beats Brussels' 2025 recycling target by over two percentage points",
+          "fact": "In 2025, each person dropped off 20 kg of glass, equivalent to 68 containers per person."
+        }
+      ],
+      "reasoning": {
+        "heading": "How to estimate it",
+        "steps": [
+          "Ecovidrio estimates that Spain collected 20 kg of glass per person in 2025. That covers many kinds of containers.",
+          "Imagine all that glass as empty 400 g bottles. Each kilo would equal 2.5 bottles, and 20 kg would equal 50.",
+          "Ecovidrio reports 68 actual containers per person. That puts the average below 300 g each. The count changes because the bin holds a mix of sizes."
+        ]
+      },
+      "calc": {
+        "intro": "Express the glass collected in green bins as bottles of a fixed weight.",
+        "rows": [
+          {
+            "label": "Glass collected per person in 2025",
+            "value": "20 kg"
+          },
+          {
+            "label": "Weight of one empty bottle",
+            "value": "÷ 0.4 kg"
+          }
+        ],
+        "result": "Result"
+      }
+    }
+  }
+}

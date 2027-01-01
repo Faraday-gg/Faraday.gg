@@ -1,0 +1,128 @@
+{
+  "id": "2027-03-11",
+  "theme": "Engines, volcanoes and neckties",
+  "questions": {
+    "jornada-2027-03-11-1": {
+      "revision": 1,
+      "tag": "The first road trip",
+      "title": "In 1888, Bertha Benz made the first long car trip in history. What was her average speed in km/h?",
+      "detail": "She took her two sons and her husband's invention, without telling him first. It was about 100 km of dirt roads, from Mannheim to Pforzheim. Stops count, including the one to buy fuel at a pharmacy.",
+      "unit": "km/h",
+      "math": "100 km ÷ 12 hours = 8.3 km/h.",
+      "assumptions": "Mercedes-Benz says “more than 100 km” and “more than twelve hours”; we use the round figures. Other sources give 104 or 106 km, and the average barely changes. We only count the outward trip, in August 1888.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Mercedes-Benz Group · Bertha Benz",
+          "fact": "The trip from Mannheim to Pforzheim took more than twelve hours and covered over 100 km, almost all of it unpaved."
+        }
+      ],
+      "reasoning": {
+        "heading": "Faster than walking",
+        "steps": [
+          "They left early and arrived at the end of the day: about twelve hours on the road.",
+          "That's 100 km over 12 hours. Walking at 5 km/h would have taken them 20.",
+          "The average is 8.3 km/h, like someone jogging in no hurry. And with nobody honking behind them, because there were no other cars."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the distance by the hours on the road.",
+        "rows": [
+          {
+            "label": "Outward distance",
+            "value": "100 km"
+          },
+          {
+            "label": "Length of the trip",
+            "value": "÷ 12 h"
+          }
+        ],
+        "result": "Average speed"
+      }
+    },
+    "jornada-2027-03-11-2": {
+      "revision": 1,
+      "tag": "The farthest sound",
+      "title": "In 1883, the eruption of Krakatoa was heard 4,777 km away, on Rodrigues Island. How many hours did the sound take to get there?",
+      "detail": "It was a tragedy, with tens of thousands of victims in Indonesia. On that island in the Indian Ocean, the chief of police noted a sound like distant cannons. Assume the air is at 20 °C.",
+      "unit": "hours",
+      "math": "4,777 km at 343 meters per second is 13,927 seconds: 3.9 hours.",
+      "assumptions": "The distance comes from the table in the Royal Society's 1888 report: 2,968 miles. Another page of the same report gives 3,080. Wind and air temperature can change the real time.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Royal Society · The Eruption of Krakatoa (1888)",
+          "fact": "The table of places where it was heard puts Rodrigues at 2,968 miles, about 4,777 km. The chief of police compared it to distant cannons."
+        },
+        {
+          "title": "OpenStax · University Physics, Speed of Sound",
+          "fact": "At 20 °C, sound travels through air at 343 meters per second."
+        }
+      ],
+      "reasoning": {
+        "heading": "A late-running noise",
+        "steps": [
+          "In a storm, every 3 seconds between the lightning and the thunder is close to a kilometer.",
+          "At that rate, sound covers just over 1,200 km in an hour.",
+          "It took about 3.9 hours to reach Rodrigues. By the time they heard it there, the explosion had happened earlier that morning, on the other side of the ocean."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the distance by the speed of sound.",
+        "rows": [
+          {
+            "label": "Distance in meters",
+            "value": "4,777,000 m"
+          },
+          {
+            "label": "Speed of sound",
+            "value": "÷ 343 m/s"
+          },
+          {
+            "label": "Seconds per hour",
+            "value": "÷ 3,600"
+          }
+        ],
+        "result": "Hours of travel"
+      }
+    },
+    "jornada-2027-03-11-3": {
+      "revision": 1,
+      "tag": "A knot a day",
+      "title": "If you wore a different tie knot every day, how many years would it take you to do them all?",
+      "detail": "We mean every knot you can tie with a normal necktie, according to the mathematicians who counted them in 2015. Your uncle has worn the same one his whole life.",
+      "unit": "years",
+      "math": "266,682 knots ÷ 365 days = 731 years.",
+      "assumptions": "This is the count by Hirsch and his colleagues, with length limits so the knot fits on a normal tie. An earlier study counted 85, because it only allowed knots with a smooth front.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "arXiv · More ties than we thought (paper published in PeerJ Computer Science)",
+          "fact": "The authors count 266,682 different knots that seem possible with a normal necktie."
+        }
+      ],
+      "reasoning": {
+        "heading": "Seven centuries at the mirror",
+        "steps": [
+          "With the 85 knots in the first count you'd be done in under three months.",
+          "But each turn can be crossed or tucked in several ways, and the combinations multiply until they pass 266,000.",
+          "At one a day, that's 731 years. To finish today, you'd have to have started in the Middle Ages, when there were no neckties."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the possible knots by the days in a year.",
+        "rows": [
+          {
+            "label": "Different knots",
+            "value": "266,682"
+          },
+          {
+            "label": "Days in a year",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Years of knots"
+      }
+    }
+  }
+}

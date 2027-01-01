@@ -25,6 +25,7 @@ final class FaradayViewController: CAPBridgeViewController {
         dialogos.capacitor = webView?.uiDelegate
         dialogos.pantalla = self
         webView?.uiDelegate = dialogos
+        webView?.configuration.userContentController.add(dialogos, name: "idioma")
         AvisoInicial.shared.entregar(a: bridge)
     }
 

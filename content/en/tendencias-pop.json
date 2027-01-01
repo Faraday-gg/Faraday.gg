@@ -1,0 +1,1133 @@
+{
+  "wiki-Pok%C3%A9mon_GO": {
+    "es": "¿Cómo cambió el interés por Pokémon GO en Wikipedia?",
+    "title": "How did interest in Pokémon GO change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    },
+    "context": {
+      "story": "The July 2016 peak coincides with the game's launch on iOS and Android."
+    }
+  },
+  "wiki-La_casa_de_papel": {
+    "es": "¿Cómo cambió el interés por La casa de papel en Wikipedia?",
+    "title": "How did interest in Money Heist (La casa de papel) change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    },
+    "context": {
+      "story": "Netflix released the first two parts worldwide in 2018. In April, it announced a third part."
+    }
+  },
+  "wiki-Lionel_Messi": {
+    "es": "¿Cómo cambió el interés por Lionel Messi en Wikipedia?",
+    "title": "How did interest in Lionel Messi change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    },
+    "context": {
+      "story": "In December 2022, Messi won his first World Cup. He scored twice in the final before Argentina beat France on penalties."
+    }
+  },
+  "wiki-Shakira": {
+    "es": "¿Cómo cambió el interés por Shakira en Wikipedia?",
+    "title": "How did interest in Shakira change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-D%C3%ADa_de_Muertos": {
+    "es": "¿Cómo cambió el interés por el Día de Muertos en Wikipedia?",
+    "title": "How did interest in the Day of the Dead change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "nor-eg-use-elec-kh-pc": {
+    "es": "¿Cuánta electricidad se consumía por persona en Noruega?",
+    "title": "How much electricity was used per person in Norway?",
+    "detail": "Divides the whole country's electricity use by its population. It also counts what stores and industry use.",
+    "unit": "kWh per person",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "IEA Energy Statistics Data Browser, International Energy Agency (IEA), uri: https://www.iea.org/data-and-statistics/data-tools/energy-statistics-data-browser, publisher: International Energy Agency (IEA), date accessed: 2025-03-25",
+      "license": "CC BY 4.0"
+    }
+  },
+  "wiki-Among_Us": {
+    "es": "¿Cómo cambió el interés por Among Us en Wikipedia?",
+    "title": "How did interest in Among Us change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Barbie_%28pel%C3%ADcula%29": {
+    "es": "¿Cómo cambió el interés por Barbie en Wikipedia?",
+    "title": "How did interest in the movie Barbie change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "esp-eg-use-elec-kh-pc": {
+    "es": "¿Cuánta electricidad se consumía por persona en España?",
+    "title": "How much electricity was used per person in Spain?",
+    "detail": "Divides the whole country's electricity use by its population. It also counts what stores and industry use.",
+    "unit": "kWh per person",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "IEA Energy Statistics Data Browser, International Energy Agency (IEA), uri: https://www.iea.org/data-and-statistics/data-tools/energy-statistics-data-browser, publisher: International Energy Agency (IEA), date accessed: 2025-03-25",
+      "license": "CC BY 4.0"
+    }
+  },
+  "wiki-Copa_Mundial_de_F%C3%BAtbol": {
+    "es": "¿Cómo cambió el interés por la Copa Mundial de Fútbol en Wikipedia?",
+    "title": "How did interest in the FIFA World Cup change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Daft_Punk": {
+    "es": "¿Cómo cambió el interés por Daft Punk en Wikipedia?",
+    "title": "How did interest in Daft Punk change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "fra-st-int-arvl": {
+    "es": "¿Cuántas llegadas de turistas internacionales registraba Francia?",
+    "title": "How many international tourist arrivals did France record?",
+    "detail": "These are arrivals, not unique people. Depending on the national source, they may be recorded at the border or at lodgings.",
+    "unit": "million arrivals",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "Yearbook of Tourism Statistics, Compendium of Tourism Statistics and data files, UN Tourism",
+      "license": "CC BY 4.0"
+    }
+  },
+  "wiki-Eclipse_solar": {
+    "es": "¿Cómo cambió el interés por los eclipses solares en Wikipedia?",
+    "title": "How did interest in solar eclipses change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Nintendo_Switch": {
+    "es": "¿Cómo cambió el interés por Nintendo Switch en Wikipedia?",
+    "title": "How did interest in the Nintendo Switch change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "col-it-cel-sets-p2": {
+    "es": "¿Cuántas líneas móviles había por cada 100 personas en Colombia?",
+    "title": "How many cell phone lines were there for every 100 people in Colombia?",
+    "detail": "One person can have several lines. The value can go above 100.",
+    "unit": "lines per 100 people",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "wiki-Shrek": {
+    "es": "¿Cómo cambió el interés por Shrek en Wikipedia?",
+    "title": "How did interest in Shrek change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Club_Atl%C3%A9tico_Boca_Juniors": {
+    "es": "¿Cómo cambió el interés por Boca Juniors en Wikipedia?",
+    "title": "How did interest in Boca Juniors change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Bizarrap": {
+    "es": "¿Cómo cambió el interés por Bizarrap en Wikipedia?",
+    "title": "How did interest in Bizarrap change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Agujero_negro": {
+    "es": "¿Cómo cambió el interés por los agujeros negros en Wikipedia?",
+    "title": "How did interest in black holes change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-PlayStation_5": {
+    "es": "¿Cómo cambió el interés por PlayStation 5 en Wikipedia?",
+    "title": "How did interest in the PlayStation 5 change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "chn-it-cel-sets-p2": {
+    "es": "¿Cuántas líneas móviles había por cada 100 personas en China?",
+    "title": "How many cell phone lines were there for every 100 people in China?",
+    "detail": "One person can have several lines. The value can go above 100.",
+    "unit": "lines per 100 people",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "wiki-Stranger_Things": {
+    "es": "¿Cómo cambió el interés por Stranger Things en Wikipedia?",
+    "title": "How did interest in Stranger Things change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Club_Atl%C3%A9tico_River_Plate": {
+    "es": "¿Cómo cambió el interés por River Plate en Wikipedia?",
+    "title": "How did interest in River Plate change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "jpn-is-air-psgr": {
+    "es": "¿Cuántos pasajeros transportaban las aerolíneas registradas en Japón?",
+    "title": "How many passengers flew on airlines registered in Japan?",
+    "detail": "Adds up domestic and international trips. The same person can count several times.",
+    "unit": "million passengers",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "Civil Aviation Statistics of the World, International Civil Aviation Organization (ICAO), uri: https://data.icao.int/newdataplus/#:~:text=ICAO%20data%20is%20comprised%20of,information%20about%20commercial%20air%20carriers;\nICAO Staff estimates, International Civil Aviation Organization (ICAO), uri: https://data.icao.int/newdataplus/#:~:text=ICAO%20data%20is%20comprised%20of,information%20about%20commercial%20air%20carriers",
+      "license": "CC BY 4.0"
+    }
+  },
+  "wiki-Adele": {
+    "es": "¿Cómo cambió el interés por Adele en Wikipedia?",
+    "title": "How did interest in Adele change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Arepa": {
+    "es": "¿Cómo cambió el interés por la arepa en Wikipedia?",
+    "title": "How did interest in arepas change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "mex-is-air-psgr": {
+    "es": "¿Cuántos pasajeros transportaban las aerolíneas registradas en México?",
+    "title": "How many passengers flew on airlines registered in Mexico?",
+    "detail": "Adds up domestic and international trips. The same person can count several times.",
+    "unit": "million passengers",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "Civil Aviation Statistics of the World, International Civil Aviation Organization (ICAO), uri: https://data.icao.int/newdataplus/#:~:text=ICAO%20data%20is%20comprised%20of,information%20about%20commercial%20air%20carriers;\nICAO Staff estimates, International Civil Aviation Organization (ICAO), uri: https://data.icao.int/newdataplus/#:~:text=ICAO%20data%20is%20comprised%20of,information%20about%20commercial%20air%20carriers",
+      "license": "CC BY 4.0"
+    }
+  },
+  "wiki-Animal_Crossing%3A_New_Horizons": {
+    "es": "¿Cómo cambió el interés por Animal Crossing: New Horizons en Wikipedia?",
+    "title": "How did interest in Animal Crossing: New Horizons change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Avatar_%28pel%C3%ADcula%29": {
+    "es": "¿Cómo cambió el interés por Avatar en Wikipedia?",
+    "title": "How did interest in the movie Avatar change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "ury-it-net-bbnd-p2": {
+    "es": "¿Cómo se extendió la banda ancha fija en Uruguay?",
+    "title": "How did fixed broadband spread in Uruguay?",
+    "detail": "Counts fixed connections, such as fiber or cable. Excludes mobile data.",
+    "unit": "connections per 100 people",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "wiki-Copa_Libertadores": {
+    "es": "¿Cómo cambió el interés por Copa Libertadores en Wikipedia?",
+    "title": "How did interest in the Copa Libertadores change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-BTS_%28banda%29": {
+    "es": "¿Cómo cambió el interés por BTS en Wikipedia?",
+    "title": "How did interest in BTS change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Aurora_polar": {
+    "es": "¿Cómo cambió el interés por las auroras polares en Wikipedia?",
+    "title": "How did interest in polar auroras change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Clash_Royale": {
+    "es": "¿Cómo cambió el interés por Clash Royale en Wikipedia?",
+    "title": "How did interest in Clash Royale change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Coco_%28pel%C3%ADcula%29": {
+    "es": "¿Cómo cambió el interés por Coco en Wikipedia?",
+    "title": "How did interest in the movie Coco change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wld-ag-lnd-frst-zs": {
+    "es": "¿Qué parte de la superficie terrestre del mundo era bosque?",
+    "title": "How much of the world's land area was forest?",
+    "detail": "Counts forest area as defined by the FAO. Excludes trees grown for farming and city parks.",
+    "unit": "% of land area",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "FAOSTAT, Food and Agriculture Organization of the United Nations (FAO), uri: https://www.fao.org/faostat/en/#data/RL, publisher: Food and Agriculture Organization of the United Nations (FAO)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "wiki-Cristiano_Ronaldo": {
+    "es": "¿Cómo cambió el interés por Cristiano Ronaldo en Wikipedia?",
+    "title": "How did interest in Cristiano Ronaldo change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Bad_Bunny": {
+    "es": "¿Cómo cambió el interés por Bad Bunny en Wikipedia?",
+    "title": "How did interest in Bad Bunny change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "ken-it-cel-sets-p2": {
+    "es": "¿Cuántas líneas móviles había por cada 100 personas en Kenia?",
+    "title": "How many cell phone lines were there for every 100 people in Kenya?",
+    "detail": "One person can have several lines. The value can go above 100.",
+    "unit": "lines per 100 people",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "wiki-Chocolate": {
+    "es": "¿Cómo cambió el interés por el chocolate en Wikipedia?",
+    "title": "How did interest in chocolate change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Five_Nights_at_Freddy%27s": {
+    "es": "¿Cómo cambió el interés por Five Nights at Freddy's en Wikipedia?",
+    "title": "How did interest in Five Nights at Freddy's change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "bra-eg-use-elec-kh-pc": {
+    "es": "¿Cuánta electricidad se consumía por persona en Brasil?",
+    "title": "How much electricity was used per person in Brazil?",
+    "detail": "Divides the whole country's electricity use by its population. It also counts what stores and industry use.",
+    "unit": "kWh per person",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "IEA Energy Statistics Data Browser, International Energy Agency (IEA), uri: https://www.iea.org/data-and-statistics/data-tools/energy-statistics-data-browser, publisher: International Energy Agency (IEA), date accessed: 2025-03-25",
+      "license": "CC BY 4.0"
+    }
+  },
+  "wiki-Dragon_Ball": {
+    "es": "¿Cómo cambió el interés por Dragon Ball en Wikipedia?",
+    "title": "How did interest in Dragon Ball change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Fernando_Alonso": {
+    "es": "¿Cómo cambió el interés por Fernando Alonso en Wikipedia?",
+    "title": "How did interest in Fernando Alonso change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "usa-ag-yld-crel-kg": {
+    "es": "¿Cuánto cereal se cosechaba por hectárea en Estados Unidos?",
+    "title": "How much grain was harvested per hectare in the United States?",
+    "detail": "Covers cereals harvested for dry grain, such as corn, wheat, and rice.",
+    "unit": "metric tons per hectare",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "FAO electronic files and web site, Food and Agriculture Organization of the United Nations (FAO), uri: https://www.fao.org/faostat/en/#data/QCL, publisher: Food and Agriculture Organization of the United Nations (FAO)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "wiki-Dua_Lipa": {
+    "es": "¿Cómo cambió el interés por Dua Lipa en Wikipedia?",
+    "title": "How did interest in Dua Lipa change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Cometa_Halley": {
+    "es": "¿Cómo cambió el interés por el cometa Halley en Wikipedia?",
+    "title": "How did interest in Halley's Comet change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Fortnite": {
+    "es": "¿Cómo cambió el interés por Fortnite en Wikipedia?",
+    "title": "How did interest in Fortnite change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-El_viaje_de_Chihiro": {
+    "es": "¿Cómo cambió el interés por El viaje de Chihiro en Wikipedia?",
+    "title": "How did interest in Spirited Away change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-F%C3%BAtbol_Club_Barcelona": {
+    "es": "¿Cómo cambió el interés por el FC Barcelona en Wikipedia?",
+    "title": "How did interest in FC Barcelona change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "esp-eg-elc-rnew-zs": {
+    "es": "¿Cuánta electricidad se generaba con renovables en España?",
+    "title": "How much electricity was generated from renewables in Spain?",
+    "detail": "Includes water, wind, and sun, among other sources. The percentage is of all electricity generated.",
+    "unit": "% of electricity generated",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "IEA Energy Statistics Data Browser, International Energy Agency (IEA), uri: https://www.iea.org/data-and-statistics/data-tools/energy-statistics-data-browser, publisher: International Energy Agency (IEA), date accessed: 2025-03-25",
+      "license": "CC BY 4.0"
+    }
+  },
+  "wiki-Duki": {
+    "es": "¿Cómo cambió el interés por Duki en Wikipedia?",
+    "title": "How did interest in Duki change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Empanada": {
+    "es": "¿Cómo cambió el interés por las empanadas en Wikipedia?",
+    "title": "How did interest in empanadas change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "dnk-eg-elc-rnew-zs": {
+    "es": "¿Cuánta electricidad se generaba con renovables en Dinamarca?",
+    "title": "How much electricity was generated from renewables in Denmark?",
+    "detail": "Includes water, wind, and sun, among other sources. The percentage is of all electricity generated.",
+    "unit": "% of electricity generated",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "IEA Energy Statistics Data Browser, International Energy Agency (IEA), uri: https://www.iea.org/data-and-statistics/data-tools/energy-statistics-data-browser, publisher: International Energy Agency (IEA), date accessed: 2025-03-25",
+      "license": "CC BY 4.0"
+    }
+  },
+  "wiki-Genshin_Impact": {
+    "es": "¿Cómo cambió el interés por Genshin Impact en Wikipedia?",
+    "title": "How did interest in Genshin Impact change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Frozen_%28pel%C3%ADcula_de_2013%29": {
+    "es": "¿Cómo cambió el interés por Frozen en Wikipedia?",
+    "title": "How did interest in the movie Frozen change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "esp-it-net-user-zs": {
+    "es": "¿Cuánta gente usaba Internet en España?",
+    "title": "How many people used the internet in Spain?",
+    "detail": "Counts people who had gone online in the previous three months, from anywhere.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU), uri: https://datahub.itu.int/",
+      "license": "CC BY 4.0"
+    }
+  },
+  "wiki-Juegos_Ol%C3%ADmpicos": {
+    "es": "¿Cómo cambió el interés por los Juegos Olímpicos en Wikipedia?",
+    "title": "How did interest in the Olympic Games change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Gustavo_Cerati": {
+    "es": "¿Cómo cambió el interés por Gustavo Cerati en Wikipedia?",
+    "title": "How did interest in Gustavo Cerati change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "esp-ag-yld-crel-kg": {
+    "es": "¿Cuánto cereal se cosechaba por hectárea en España?",
+    "title": "How much grain was harvested per hectare in Spain?",
+    "detail": "Covers cereals harvested for dry grain, such as corn, wheat, and rice.",
+    "unit": "metric tons per hectare",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "FAO electronic files and web site, Food and Agriculture Organization of the United Nations (FAO), uri: https://www.fao.org/faostat/en/#data/QCL, publisher: Food and Agriculture Organization of the United Nations (FAO)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "wiki-Estaci%C3%B3n_Espacial_Internacional": {
+    "es": "¿Cómo cambió el interés por la Estación Espacial Internacional en Wikipedia?",
+    "title": "How did interest in the International Space Station change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Grand_Theft_Auto_V": {
+    "es": "¿Cómo cambió el interés por Grand Theft Auto V en Wikipedia?",
+    "title": "How did interest in Grand Theft Auto V change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Juego_de_tronos_%28serie_de_televisi%C3%B3n%29": {
+    "es": "¿Cómo cambió el interés por Juego de tronos en Wikipedia?",
+    "title": "How did interest in Game of Thrones change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Max_Verstappen": {
+    "es": "¿Cómo cambió el interés por Max Verstappen en Wikipedia?",
+    "title": "How did interest in Max Verstappen change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Karol_G": {
+    "es": "¿Cómo cambió el interés por Karol G en Wikipedia?",
+    "title": "How did interest in Karol G change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "kor-it-net-bbnd-p2": {
+    "es": "¿Cómo se extendió la banda ancha fija en Corea del Sur?",
+    "title": "How did fixed broadband spread in South Korea?",
+    "detail": "Counts fixed connections, such as fiber or cable. Excludes mobile data.",
+    "unit": "connections per 100 people",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "wiki-Mate_%28infusi%C3%B3n%29": {
+    "es": "¿Cómo cambió el interés por el mate en Wikipedia?",
+    "title": "How did interest in the drink mate change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-League_of_Legends": {
+    "es": "¿Cómo cambió el interés por League of Legends en Wikipedia?",
+    "title": "How did interest in League of Legends change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "mex-it-net-user-zs": {
+    "es": "¿Cuánta gente usaba Internet en México?",
+    "title": "How many people used the internet in Mexico?",
+    "detail": "Counts people who had gone online in the previous three months, from anywhere.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU), uri: https://datahub.itu.int/",
+      "license": "CC BY 4.0"
+    }
+  },
+  "wiki-Kung_Fu_Panda": {
+    "es": "¿Cómo cambió el interés por Kung Fu Panda en Wikipedia?",
+    "title": "How did interest in Kung Fu Panda change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Rafael_Nadal": {
+    "es": "¿Cómo cambió el interés por Rafael Nadal en Wikipedia?",
+    "title": "How did interest in Rafael Nadal change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "bra-ag-lnd-frst-zs": {
+    "es": "¿Qué parte de la superficie terrestre de Brasil era bosque?",
+    "title": "How much of Brazil's land area was forest?",
+    "detail": "Counts forest area as defined by the FAO. Excludes trees grown for farming and city parks.",
+    "unit": "% of land area",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "FAOSTAT, Food and Agriculture Organization of the United Nations (FAO), uri: https://www.fao.org/faostat/en/#data/RL, publisher: Food and Agriculture Organization of the United Nations (FAO)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "wiki-Lady_Gaga": {
+    "es": "¿Cómo cambió el interés por Lady Gaga en Wikipedia?",
+    "title": "How did interest in Lady Gaga change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Paella": {
+    "es": "¿Cómo cambió el interés por la paella en Wikipedia?",
+    "title": "How did interest in paella change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "esp-st-int-arvl": {
+    "es": "¿Cuántas llegadas de turistas internacionales registraba España?",
+    "title": "How many international tourist arrivals did Spain record?",
+    "detail": "These are arrivals, not unique people. Depending on the national source, they may be recorded at the border or at lodgings.",
+    "unit": "million arrivals",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "Yearbook of Tourism Statistics, Compendium of Tourism Statistics and data files, UN Tourism",
+      "license": "CC BY 4.0"
+    }
+  },
+  "wiki-Mario_Kart": {
+    "es": "¿Cómo cambió el interés por Mario Kart en Wikipedia?",
+    "title": "How did interest in Mario Kart change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Los_Simpson": {
+    "es": "¿Cómo cambió el interés por Los Simpson en Wikipedia?",
+    "title": "How did interest in The Simpsons change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Real_Madrid_Club_de_F%C3%BAtbol": {
+    "es": "¿Cómo cambió el interés por el Real Madrid en Wikipedia?",
+    "title": "How did interest in Real Madrid change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Luis_Miguel": {
+    "es": "¿Cómo cambió el interés por Luis Miguel en Wikipedia?",
+    "title": "How did interest in Luis Miguel change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Telescopio_espacial_James_Webb": {
+    "es": "¿Cómo cambió el interés por el telescopio James Webb en Wikipedia?",
+    "title": "How did interest in the James Webb telescope change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "ind-it-net-user-zs": {
+    "es": "¿Cuánta gente usaba Internet en India?",
+    "title": "How many people used the internet in India?",
+    "detail": "Counts people who had gone online in the previous three months, from anywhere.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU), uri: https://datahub.itu.int/",
+      "license": "CC BY 4.0"
+    }
+  },
+  "wiki-Minecraft": {
+    "es": "¿Cómo cambió el interés por Minecraft en Wikipedia?",
+    "title": "How did interest in Minecraft change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Mi_vecino_Totoro": {
+    "es": "¿Cómo cambió el interés por Mi vecino Totoro en Wikipedia?",
+    "title": "How did interest in My Neighbor Totoro change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "chl-eg-elc-rnew-zs": {
+    "es": "¿Cuánta electricidad se generaba con renovables en Chile?",
+    "title": "How much electricity was generated from renewables in Chile?",
+    "detail": "Includes water, wind, and sun, among other sources. The percentage is of all electricity generated.",
+    "unit": "% of electricity generated",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "IEA Energy Statistics Data Browser, International Energy Agency (IEA), uri: https://www.iea.org/data-and-statistics/data-tools/energy-statistics-data-browser, publisher: International Energy Agency (IEA), date accessed: 2025-03-25",
+      "license": "CC BY 4.0"
+    }
+  },
+  "wiki-Serena_Williams": {
+    "es": "¿Cómo cambió el interés por Serena Williams en Wikipedia?",
+    "title": "How did interest in Serena Williams change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Queen": {
+    "es": "¿Cómo cambió el interés por Queen en Wikipedia?",
+    "title": "How did interest in the band Queen change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "cri-ag-lnd-frst-zs": {
+    "es": "¿Qué parte de la superficie terrestre de Costa Rica era bosque?",
+    "title": "How much of Costa Rica's land area was forest?",
+    "detail": "Counts forest area as defined by the FAO. Excludes trees grown for farming and city parks.",
+    "unit": "% of land area",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "FAOSTAT, Food and Agriculture Organization of the United Nations (FAO), uri: https://www.fao.org/faostat/en/#data/RL, publisher: Food and Agriculture Organization of the United Nations (FAO)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "wiki-Toyota_Corolla": {
+    "es": "¿Cómo cambió el interés por Toyota Corolla en Wikipedia?",
+    "title": "How did interest in the Toyota Corolla change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Roblox": {
+    "es": "¿Cómo cambió el interés por Roblox en Wikipedia?",
+    "title": "How did interest in Roblox change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "esp-it-net-bbnd-p2": {
+    "es": "¿Cómo se extendió la banda ancha fija en España?",
+    "title": "How did fixed broadband spread in Spain?",
+    "detail": "Counts fixed connections, such as fiber or cable. Excludes mobile data.",
+    "unit": "connections per 100 people",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "wiki-Oppenheimer_%28pel%C3%ADcula%29": {
+    "es": "¿Cómo cambió el interés por Oppenheimer en Wikipedia?",
+    "title": "How did interest in the movie Oppenheimer change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Simone_Biles": {
+    "es": "¿Cómo cambió el interés por Simone Biles en Wikipedia?",
+    "title": "How did interest in Simone Biles change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Rihanna": {
+    "es": "¿Cómo cambió el interés por Rihanna en Wikipedia?",
+    "title": "How did interest in Rihanna change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Super_Mario_Bros.": {
+    "es": "¿Cómo cambió el interés por Super Mario Bros. en Wikipedia?",
+    "title": "How did interest in Super Mario Bros. change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Toy_Story": {
+    "es": "¿Cómo cambió el interés por Toy Story en Wikipedia?",
+    "title": "How did interest in Toy Story change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "esp-is-air-psgr": {
+    "es": "¿Cuántos pasajeros transportaban las aerolíneas registradas en España?",
+    "title": "How many passengers flew on airlines registered in Spain?",
+    "detail": "Adds up domestic and international trips. The same person can count several times.",
+    "unit": "million passengers",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "Civil Aviation Statistics of the World, International Civil Aviation Organization (ICAO), uri: https://data.icao.int/newdataplus/#:~:text=ICAO%20data%20is%20comprised%20of,information%20about%20commercial%20air%20carriers;\nICAO Staff estimates, International Civil Aviation Organization (ICAO), uri: https://data.icao.int/newdataplus/#:~:text=ICAO%20data%20is%20comprised%20of,information%20about%20commercial%20air%20carriers",
+      "license": "CC BY 4.0"
+    }
+  },
+  "wiki-Super_Bowl": {
+    "es": "¿Cómo cambió el interés por el Super Bowl en Wikipedia?",
+    "title": "How did interest in the Super Bowl change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Rosal%C3%ADa_%28cantante%29": {
+    "es": "¿Cómo cambió el interés por Rosalía en Wikipedia?",
+    "title": "How did interest in Rosalía change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "mex-st-int-arvl": {
+    "es": "¿Cuántas llegadas de turistas internacionales registraba México?",
+    "title": "How many international tourist arrivals did Mexico record?",
+    "detail": "These are arrivals, not unique people. Depending on the national source, they may be recorded at the border or at lodgings.",
+    "unit": "million arrivals",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "Yearbook of Tourism Statistics, Compendium of Tourism Statistics and data files, UN Tourism",
+      "license": "CC BY 4.0"
+    }
+  },
+  "wiki-The_Legend_of_Zelda%3A_Breath_of_the_Wild": {
+    "es": "¿Cómo cambió el interés por The Legend of Zelda: Breath of the Wild en Wikipedia?",
+    "title": "How did interest in The Legend of Zelda: Breath of the Wild change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "wiki-Tour_de_Francia": {
+    "es": "¿Cómo cambió el interés por Tour de Francia en Wikipedia?",
+    "title": "How did interest in the Tour de France change on Spanish Wikipedia?",
+    "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
+    "unit": "thousand views per month",
+    "source": {
+      "title": "Wikimedia Foundation · views per article",
+      "provider": "Wikimedia Analytics API · Spanish Wikipedia · user traffic",
+      "license": "CC0 1.0"
+    }
+  },
+  "mex-ag-yld-crel-kg": {
+    "es": "¿Cuánto cereal se cosechaba por hectárea en México?",
+    "title": "How much grain was harvested per hectare in Mexico?",
+    "detail": "Covers cereals harvested for dry grain, such as corn, wheat, and rice.",
+    "unit": "metric tons per hectare",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "FAO electronic files and web site, Food and Agriculture Organization of the United Nations (FAO), uri: https://www.fao.org/faostat/en/#data/QCL, publisher: Food and Agriculture Organization of the United Nations (FAO)",
+      "license": "CC BY 4.0"
+    }
+  }
+}

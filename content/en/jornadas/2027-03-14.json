@@ -1,0 +1,143 @@
+{
+  "id": "2027-03-14",
+  "theme": "Pi, pineapples and city walls",
+  "questions": {
+    "jornada-2027-03-14-1": {
+      "revision": 1,
+      "tag": "Pi Day",
+      "title": "At the Middle of the World, in Ecuador, you wrap a rope snugly around the Earth and then make it one meter longer. How many centimeters does it lift off the ground?",
+      "detail": "The gap is the same all the way around, and the Earth is a smooth ball, with no mountains or seas in the way. Today is March 14, 3/14: Pi Day. That's no coincidence.",
+      "unit": "centimeters",
+      "math": "100 cm ÷ (2 × π) = 15.9 cm.",
+      "assumptions": "We assume a perfectly round Earth and a rope that doesn't stretch. The size of the planet doesn't change the result: it cancels out.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "The Worlds of David Darling · Rope around the Earth puzzle",
+          "fact": "It's a classic puzzle: with one extra meter of rope, it sits about 16 cm off the ground all the way around."
+        },
+        {
+          "title": "Exploratorium · Pi Day",
+          "fact": "Pi Day has been celebrated on March 14 (3/14) since 1988."
+        }
+      ],
+      "reasoning": {
+        "heading": "The meter that lifts the world",
+        "steps": [
+          "It's natural to think a meter spread over 40,000 kilometers won't show.",
+          "But a circle's circumference is about 6.28 times its radius. If it grows by 100 centimeters, the radius grows by 100 divided by 6.28.",
+          "That's 15.9 centimeters, and it would be the same with a tennis ball. A cat could squeeze through that gap, all over the planet at once."
+        ]
+      },
+      "calc": {
+        "intro": "What the circumference gains, divided by two times pi.",
+        "rows": [
+          {
+            "label": "Extra rope",
+            "value": "100 cm"
+          },
+          {
+            "label": "Two times pi",
+            "value": "÷ 6.2832"
+          }
+        ],
+        "result": "Centimeters of gap"
+      }
+    },
+    "jornada-2027-03-14-2": {
+      "revision": 1,
+      "tag": "Raining pineapples",
+      "title": "Costa Rica exports more fresh pineapple than any other country. How many pineapples does it ship abroad every second?",
+      "detail": "We count 1.6 kg pineapples, crown included, and spread the 2025 total over every second of the year, nights too. On pizza, we have no comment.",
+      "unit": "pineapples",
+      "math": "2.3 million metric tons ÷ 1.6 kg ÷ 31,536,000 seconds = 45.6 pineapples.",
+      "assumptions": "Exports for 2025, a provisional figure published by the FAO in October 2026. The weight is an assumption: 1.6 kg with the crown is one of the official sizes in the international standard, and there are bigger and smaller ones.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "FAO · Major Tropical Fruits Market Review 2025",
+          "fact": "Costa Rica, the world's largest exporter, sold about 2.3 million metric tons of pineapple abroad in 2025."
+        },
+        {
+          "title": "Codex Alimentarius · Standard for pineapples",
+          "fact": "Size D corresponds to an average weight of 1,600 grams with the crown."
+        }
+      ],
+      "reasoning": {
+        "heading": "A pineapple faucet",
+        "steps": [
+          "If a small country exported a million metric tons a year, that would be about 32 kilos per second.",
+          "Costa Rica exports 2.3 million: about 73 kilos per second.",
+          "At 1.6 kilos each, that's 45.6 pineapples. In the time you've spent reading this, several hundred have shipped."
+        ]
+      },
+      "calc": {
+        "intro": "We turn the metric tons into pineapples and spread them over the seconds in a year.",
+        "rows": [
+          {
+            "label": "Pineapple exported in 2025",
+            "value": "2,300,000 metric tons"
+          },
+          {
+            "label": "Kilos per metric ton",
+            "value": "× 1,000"
+          },
+          {
+            "label": "Weight of one pineapple",
+            "value": "÷ 1.6 kg"
+          },
+          {
+            "label": "Seconds in a year",
+            "value": "÷ 31,536,000"
+          }
+        ],
+        "result": "Pineapples per second"
+      }
+    },
+    "jornada-2027-03-14-3": {
+      "revision": 1,
+      "tag": "Roman marathon",
+      "title": "If you ran a marathon on top of the Roman wall of Lugo, in northwestern Spain, how many laps of the old town would you do?",
+      "detail": "It goes all the way around the old quarter and you can walk along the top, so not a single traffic light. The marathon is the official one, 42.195 km. The Romans built the wall to wear out the enemy, not you.",
+      "unit": "laps",
+      "math": "42,195 meters ÷ 2,117 meters = 19.9 laps.",
+      "assumptions": "We use the length given by UNESCO. Spain's tourist board gives about 2,120 meters, almost the same, and some newspapers publish 2,266, which would make it 18.6 laps.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "UNESCO · Roman Walls of Lugo",
+          "fact": "The wall is 2,117 meters long in total, and its perimeter and upper walkway are intact."
+        },
+        {
+          "title": "World Athletics · Marathon",
+          "fact": "A marathon is 42.195 km long."
+        }
+      ],
+      "reasoning": {
+        "heading": "Running in circles, with a view",
+        "steps": [
+          "You can walk across an old quarter in about ten minutes. Going all the way around is about two kilometers.",
+          "At exactly two kilometers per lap, the marathon would be 21 laps.",
+          "The wall is 2,117 meters long: that makes 19.9. Almost twenty times past the same spot, but with better views than the gym treadmill."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the marathon by the length of one lap.",
+        "rows": [
+          {
+            "label": "One marathon",
+            "value": "42,195 meters"
+          },
+          {
+            "label": "One lap of the wall",
+            "value": "÷ 2,117 meters"
+          }
+        ],
+        "result": "Laps of the wall"
+      },
+      "image": {
+        "alt": "The Roman wall of Lugo seen from above, with one of its round towers and the upper walkway, beside a street of houses"
+      }
+    }
+  }
+}

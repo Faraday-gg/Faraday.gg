@@ -1,0 +1,140 @@
+{
+  "id": "2027-03-03",
+  "theme": "Soup, teeth and Vikings",
+  "questions": {
+    "jornada-2027-03-03-1": {
+      "revision": 1,
+      "tag": "The girl who never grows up",
+      "title": "For every year Mafalda ran in the press, how many has she gone without a new strip?",
+      "detail": "Quino launched his comic-strip girl in Argentina in September 1964 and said goodbye to her in June 1973. We count from that last strip to today, March 3, 2027.",
+      "unit": "years",
+      "math": "19,609 days with no new strips ÷ 3,191 days in print = 6.1 years for each one.",
+      "assumptions": "We count the days between the two dates, although there was a break in between. Quino drew her again for campaigns, but no longer in strips.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Argentina.gob.ar · Quino: a one-of-a-kind creator in our popular culture",
+          "fact": "The first strip was published on September 29, 1964 in Primera Plana. On June 25, 1973 Quino decided to draw no more strips."
+        },
+        {
+          "title": "La Tercera · Quino and the story of how Mafalda was created",
+          "fact": "Mafalda reached newsstands on September 29, 1964 and her last day was June 25, 1973."
+        }
+      ],
+      "reasoning": {
+        "heading": "Short run, long fight",
+        "steps": [
+          "September 1964 to June 1973 is just short of nine years: 8.7.",
+          "From 1973 to 2027 is almost 54 years. Divided by 9, you'd get 6.",
+          "With the exact days it's 6.1 years of silence for every year of strips. And we still think she was right, even about the soup."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the time without strips by the time with them.",
+        "rows": [
+          {
+            "label": "Days with no new strips",
+            "value": "19,609 days"
+          },
+          {
+            "label": "Days in print",
+            "value": "÷ 3,191 days"
+          }
+        ],
+        "result": "Years without Mafalda for each year with her"
+      }
+    },
+    "jornada-2027-03-03-2": {
+      "revision": 1,
+      "tag": "Eleven against eleven, tooth and nail",
+      "title": "How many teeth do the 22 players in a soccer match grow over their whole lives?",
+      "detail": "Count baby teeth and wisdom teeth, and we'll assume everyone grew the full set. Any lost at a corner kick aren't deducted.",
+      "unit": "teeth",
+      "math": "20 baby teeth + 32 permanent = 52. Times 22 players: 1,144.",
+      "assumptions": "These are the numbers for a full set, with all four wisdom teeth. Many people are missing a few.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "KidsHealth, via Children's Wisconsin · Mouth and teeth",
+          "fact": "The first set has 20 baby teeth and the second, 32 permanent ones, including wisdom teeth."
+        },
+        {
+          "title": "MedlinePlus · Teething",
+          "fact": "There are 20 baby teeth."
+        }
+      ],
+      "reasoning": {
+        "heading": "Two sets each",
+        "steps": [
+          "As a kid you have 10 teeth on top and 10 on the bottom: 20 baby teeth.",
+          "As an adult, 16 on top and 16 on the bottom if your wisdom teeth come in: 32 more. That's 52 so far.",
+          "Times 22 players, that's 1,144 teeth. And the tooth fairy only pays for the first 440."
+        ]
+      },
+      "calc": {
+        "intro": "We add the two sets and multiply by the players.",
+        "rows": [
+          {
+            "label": "Baby teeth",
+            "value": "20"
+          },
+          {
+            "label": "Permanent teeth",
+            "value": "+ 32"
+          },
+          {
+            "label": "Players",
+            "value": "× 22"
+          }
+        ],
+        "result": "Teeth in total"
+      }
+    },
+    "jornada-2027-03-03-3": {
+      "revision": 1,
+      "tag": "The war nobody remembered",
+      "title": "In 1809, Huéscar, a town in southern Spain, declared war on Denmark and then forgot to make peace. How many years did the war last?",
+      "detail": "There wasn't a single battle. One day someone found the document in the archives and, for the peace signing, 300 Danes turned up by bus, some dressed as Vikings.",
+      "unit": "years",
+      "math": "From November 1809 to November 1981: exactly 172 years.",
+      "assumptions": "We count from the town council's resolution of November 11, 1809 to the signing of the peace, on November 11, 1981. It was a symbolic peace: Spain and Denmark had long since stopped being at war.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Ministry of Foreign Affairs of Denmark · Kolding og Huéscar",
+          "fact": "Huéscar declared war on November 11, 1809 and peace was signed there on November 11, 1981, 172 years later."
+        },
+        {
+          "title": "El Debate · The longest war in Spain's history",
+          "fact": "Six buses carrying 300 Danes came to the signing, some of them dressed as Vikings."
+        },
+        {
+          "title": "Vozpópuli · A documentary premieres on Spain's longest war",
+          "fact": "No fighting ever took place."
+        }
+      ],
+      "reasoning": {
+        "heading": "The clue is the bus",
+        "steps": [
+          "Denmark was an ally of Napoleon, and Huéscar took the order to break with it very seriously.",
+          "If people came to the peace by bus, it was well into the twentieth century: at least 100 years later. And to dress up over a war, it has to be very far behind you.",
+          "It was signed in 1981, exactly 172 years later. Casualties: none. Hangovers: not on record."
+        ]
+      },
+      "calc": {
+        "intro": "We subtract the year war was declared from the year of peace.",
+        "rows": [
+          {
+            "label": "Peace signed",
+            "value": "1981"
+          },
+          {
+            "label": "War declared",
+            "value": "− 1809"
+          }
+        ],
+        "result": "Years of war"
+      }
+    }
+  }
+}

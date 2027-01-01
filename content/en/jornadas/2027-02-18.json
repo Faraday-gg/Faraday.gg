@@ -1,0 +1,135 @@
+{
+  "id": "2027-02-18",
+  "theme": "Classics, castles and distant neighbors",
+  "questions": {
+    "jornada-2027-02-18-1": {
+      "revision": 1,
+      "tag": "Museum on wheels",
+      "title": "If you parked every classic car in Cuba along Havana's seafront, the Malecón, how many rows would you need?",
+      "detail": "They call them “almendrones”: Chevrolets, Fords and Dodges from the fifties, kept alive with ingenuity and washing machine parts. The promenade is 8 km long.",
+      "unit": "rows",
+      "math": "60,000 cars at 5.2 m each make 312 km. Divided by the Malecón's 8 km: 39 rows.",
+      "assumptions": "There's no official figure: estimates from a few years ago range from 60,000 to 75,000 cars, and we use the lowest. The 5.2 meters per car is an assumption; we leave no gaps between them.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "OnCubaNews · Vintage cars in Cuba: a race against time",
+          "fact": "In 2018, between 60,000 and 75,000 vintage cars were said to be on the road in Cuba, although the figure isn't official."
+        },
+        {
+          "title": "EcuRed · Havana's Malecón",
+          "fact": "The Malecón is eight kilometers long."
+        }
+      ],
+      "reasoning": {
+        "heading": "Three hundred kilometers of chrome",
+        "steps": [
+          "Cars back then were enormous: over 5 meters long, not counting the owner's pride.",
+          "About 1,500 fit in a single row along the 8 kilometers of the promenade.",
+          "You'd need 39 rows. They wouldn't fit even if you removed the sea."
+        ]
+      },
+      "calc": {
+        "intro": "We measure the whole line and cut it into 8 km pieces.",
+        "rows": [
+          {
+            "label": "Classic cars",
+            "value": "60,000"
+          },
+          {
+            "label": "Length of each one",
+            "value": "× 5.2 m"
+          },
+          {
+            "label": "Havana's Malecón",
+            "value": "÷ 8,000 m"
+          }
+        ],
+        "result": "Rows of cars"
+      },
+      "image": {
+        "alt": "A sky-blue classic American car parked in Havana"
+      }
+    },
+    "jornada-2027-02-18-2-v2": {
+      "revision": 1,
+      "tag": "Princes not included",
+      "title": "Visiting a different castle every weekend, how many years would it take you to see all the castles in Spain?",
+      "detail": "There are more than ten thousand, counting towers and fortresses. Some are hotels, some are still whole, and some are four stones with a very nice view.",
+      "unit": "years",
+      "math": "10,361 castles at one a week: 10,361 ÷ 52 = 199 years.",
+      "assumptions": "This is the catalog of Spain's castle society, the Asociación Española de Amigos de los Castillos, checked in December 2026. It includes towers, walls and ruins. Many can't be visited.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Asociación Española de Amigos de los Castillos · Castle finder",
+          "fact": "The catalog lists a total of 10,361 castles."
+        }
+      ],
+      "reasoning": {
+        "heading": "Two centuries of weekends",
+        "steps": [
+          "There's a reason some Spanish regions are called Castile: centuries of shifting borders leave a lot of walls behind.",
+          "At one a week, in ten years you'd see 520, a twentieth of them.",
+          "You'd need 199 years. You'd have to have started before Spain had trains, and never caught the flu."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the castles by the weeks in a year.",
+        "rows": [
+          {
+            "label": "Castles and fortresses",
+            "value": "10,361"
+          },
+          {
+            "label": "Weeks per year",
+            "value": "÷ 52"
+          }
+        ],
+        "result": "Years of visits"
+      }
+    },
+    "jornada-2027-02-18-3": {
+      "revision": 1,
+      "tag": "The upstairs neighbors",
+      "title": "At Point Nemo, the spot in the ocean farthest from land, how many times closer are the astronauts than the nearest island?",
+      "detail": "It's in the South Pacific. When the Space Station passes overhead, its crew are the nearest humans. Say hi.",
+      "unit": "times",
+      "math": "The nearest land is 2,688 km away; the Space Station is about 400 km up. 2,688 ÷ 400 = 6.7.",
+      "assumptions": "The station is only that close for the short time it's passing directly overhead. Its altitude varies a little.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Pole of inaccessibility",
+          "fact": "Point Nemo is about 2,688 km from the three nearest pieces of land."
+        },
+        {
+          "title": "Wikipedia · International Space Station",
+          "fact": "It orbits at an average altitude of about 400 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "There are people above, but none around",
+        "steps": [
+          "Point Nemo is so far from everything that ships almost never pass by.",
+          "The station, on the other hand, orbits just 400 kilometers up: the distance of a short road trip.",
+          "They're 6.7 times closer. That's why old spacecraft are sunk there: there's nobody to bother."
+        ]
+      },
+      "calc": {
+        "intro": "We divide one distance by the other.",
+        "rows": [
+          {
+            "label": "The nearest island",
+            "value": "2,688 km"
+          },
+          {
+            "label": "The Space Station",
+            "value": "÷ 400 km"
+          }
+        ],
+        "result": "Times closer"
+      }
+    }
+  }
+}

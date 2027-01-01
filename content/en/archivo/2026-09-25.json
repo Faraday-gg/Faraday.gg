@@ -1,0 +1,124 @@
+{
+  "id": "2026-09-25",
+  "theme": "Machu Picchu, the Sydney Opera House, and Chupa Chups",
+  "questions": {
+    "archivo-2026-09-25-1": {
+      "revision": 1,
+      "tag": "A line in the Andes",
+      "title": "How many kilometers would the line stretch if everyone who visited Machu Picchu from January through September 2025 lined up together?",
+      "detail": "Put all Peruvian and international visitors to the Inca citadel in the first nine months of 2025 in single file. Allow 50 cm per person, backpack and hiking pole included.",
+      "unit": "km",
+      "math": "From January through September 2025, Machu Picchu welcomed 917,419 international visitors and 252,970 Peruvians, or 1,170,389 people. At 0.5 m each, that's 585,194.5 m, or 585.2 km.",
+      "assumptions": "At 50 cm per person, it's a tight squeeze. More space would make the line longer. Count just nine months of the year.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Andina · Over 1.17 million tourists visit Machu Picchu from Jan to Sept 2025",
+          "fact": "From January through September 2025, 78.4% of visitors (917,419) came from abroad and 21.6% (252,970) were Peruvian."
+        }
+      ],
+      "reasoning": {
+        "heading": "Half a meter per visitor",
+        "steps": [
+          "Machu Picchu caps admission at a few thousand people a day. Over nine months, that's just over a million.",
+          "A million people at half a meter each make a 500 km line.",
+          "With 1,170,389 visitors, you get 585.2 km, almost the driving distance from Madrid to Barcelona."
+        ]
+      },
+      "image": {
+        "alt": "The Inca citadel of Machu Picchu among the mountains, with Huayna Picchu behind it"
+      }
+    },
+    "archivo-2026-09-25-2": {
+      "revision": 1,
+      "tag": "One tile at a time",
+      "title": "How many days would it take to tile the Sydney Opera House roof at one tile every 30 seconds?",
+      "detail": "One person tiles the most famous sails in architecture by hand. Lay one tile every 30 seconds, working 24 hours a day without a break.",
+      "unit": "days",
+      "math": "The Opera House roofs have 1,056,006 tiles. At 30 s each, that's 31,680,180 seconds. Divide by 86,400 s per day for 366.7 days.",
+      "assumptions": "One person, 30 seconds per tile, no breaks. The actual builders grouped the tiles into panels before installing them on the roof.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Sydney Opera House · The spherical solution",
+          "fact": "The roof has 1,056,006 tiles grouped into 4,228 panels for installation."
+        }
+      ],
+      "reasoning": {
+        "heading": "How fast can you lay a million tiles?",
+        "steps": [
+          "The Opera House counts 1,056,006 roof tiles. The builders grouped them into over four thousand panels before installation. Here you're laying them individually.",
+          "Two tiles a minute means 120 an hour and 2,880 a day nonstop. Divide the total by that pace and you get nearly 367 days.",
+          "Working eight hours a day would cut daily output to a third. The same job under ideal conditions would then take about three years."
+        ]
+      },
+      "calc": {
+        "intro": "Find how long one person would take at a steady pace.",
+        "rows": [
+          {
+            "label": "Roof tiles",
+            "value": "1,056,006"
+          },
+          {
+            "label": "Time per tile",
+            "value": "× 30 s"
+          },
+          {
+            "label": "Seconds per day",
+            "value": "÷ 86,400 s/day"
+          }
+        ],
+        "result": "Result"
+      },
+      "image": {
+        "alt": "Close-up of white and cream tiles on one of the Sydney Opera House sails"
+      }
+    },
+    "archivo-2026-09-25-3": {
+      "revision": 1,
+      "tag": "A candy trail",
+      "title": "How many kilometers would all the lollipops Chupa Chups made on its record day in 2006 stretch end to end?",
+      "detail": "Line up the lollipops invented by Enric Bernat. Use the brand's own production figure. Each Chupa Chups lollipop measures 11 cm, stick included.",
+      "unit": "km",
+      "math": "Chupa Chups says it set a production record in 2006 with 3,015,585 lollipops in one day. At 11 cm each, 3,015,585 × 0.11 = 331,714 m, about 331.7 km.",
+      "assumptions": "Assume 11 cm per lollipop. The company doesn't say which factory set the record. It's not the daily total for all its factories.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Chupa Chups · History",
+          "fact": "The brand says it set a world production record in 2006 with 3,015,585 Chupa Chups lollipops in a day. It credits Enric Bernat with the idea."
+        },
+        {
+          "title": "FundingUniverse · History of Chupa Chups S.A.",
+          "fact": "The company celebrated its 10 billionth lollipop around 1980 and its 40 billionth in the late nineties."
+        }
+      ],
+      "reasoning": {
+        "heading": "Count times length",
+        "steps": [
+          "A Chupa Chups with its stick is about as long as a short pen, around 11 cm.",
+          "Three million lollipops times 0.11 m gives about 330,000 m, or 330 km.",
+          "With 3,015,585 lollipops, that's 331.7 km, roughly the drive from Madrid to Valencia."
+        ]
+      },
+      "calc": {
+        "intro": "Multiply the count by the length of each lollipop and convert to kilometers.",
+        "rows": [
+          {
+            "label": "Lollipops made on the record day",
+            "value": "3,015,585 units"
+          },
+          {
+            "label": "Length including stick",
+            "value": "× 0.11 m"
+          },
+          {
+            "label": "Meters per kilometer",
+            "value": "÷ 1,000"
+          }
+        ],
+        "result": "Kilometers"
+      }
+    }
+  }
+}

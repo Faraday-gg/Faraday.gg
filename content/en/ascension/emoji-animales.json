@@ -1,0 +1,434 @@
+{
+  "es": "Nombra un animal que tenga emoji oficial",
+  "title": "Name an animal that has an official emoji",
+  "description": "Any real animal with an emoji counts, living or extinct. Fantasy creatures like the unicorn, the dragon or the phoenix don't count.",
+  "answers": {
+    "abeja": {
+      "name": "bee",
+      "aliases": [
+        "honeybee",
+        "bumblebee"
+      ]
+    },
+    "ballena": {
+      "name": "whale",
+      "aliases": [
+        "spouting whale"
+      ]
+    },
+    "caballo": {
+      "name": "horse",
+      "aliases": [
+        "pony"
+      ]
+    },
+    "cerdo": {
+      "name": "pig",
+      "aliases": [
+        "hog",
+        "piglet",
+        "swine"
+      ]
+    },
+    "conejo": {
+      "name": "rabbit",
+      "aliases": [
+        "bunny",
+        "hare"
+      ]
+    },
+    "delfín": "dolphin",
+    "elefante": "elephant",
+    "gato": {
+      "name": "cat",
+      "aliases": [
+        "kitten",
+        "kitty",
+        "black cat"
+      ]
+    },
+    "león": "lion",
+    "mariposa": {
+      "name": "butterfly",
+      "aliases": [
+        "monarch butterfly"
+      ]
+    },
+    "mono": {
+      "name": "monkey",
+      "aliases": [
+        "ape",
+        "macaque"
+      ]
+    },
+    "pájaro": "bird",
+    "perro": {
+      "name": "dog",
+      "aliases": [
+        "puppy",
+        "doggy"
+      ]
+    },
+    "pez": "fish",
+    "rana": {
+      "name": "frog",
+      "aliases": [
+        "toad"
+      ]
+    },
+    "ratón": "mouse",
+    "serpiente": {
+      "name": "snake",
+      "aliases": [
+        "viper",
+        "serpent"
+      ]
+    },
+    "tigre": "tiger",
+    "tortuga": {
+      "name": "turtle",
+      "aliases": [
+        "tortoise"
+      ]
+    },
+    "vaca": "cow",
+    "águila": {
+      "name": "eagle",
+      "aliases": [
+        "bald eagle"
+      ]
+    },
+    "araña": "spider",
+    "cabra": "goat",
+    "cangrejo": "crab",
+    "canguro": "kangaroo",
+    "caracol": {
+      "name": "snail",
+      "aliases": [
+        "sea snail",
+        "seashell"
+      ]
+    },
+    "cocodrilo": {
+      "name": "crocodile",
+      "aliases": [
+        "alligator",
+        "croc",
+        "gator"
+      ]
+    },
+    "gallina": {
+      "name": "chicken",
+      "aliases": [
+        "hen"
+      ]
+    },
+    "gallo": {
+      "name": "rooster",
+      "aliases": [
+        "cock",
+        "cockerel"
+      ]
+    },
+    "gamba": {
+      "name": "shrimp",
+      "aliases": [
+        "prawn"
+      ]
+    },
+    "gorila": "gorilla",
+    "hormiga": "ant",
+    "koala": {
+      "name": "koala",
+      "aliases": [
+        "koala bear"
+      ]
+    },
+    "loro": {
+      "name": "parrot",
+      "aliases": [
+        "macaw",
+        "parakeet",
+        "budgie"
+      ]
+    },
+    "oso": "bear",
+    "oveja": {
+      "name": "sheep",
+      "aliases": [
+        "ewe",
+        "lamb"
+      ]
+    },
+    "panda": {
+      "name": "panda",
+      "aliases": [
+        "giant panda",
+        "panda bear"
+      ]
+    },
+    "pato": {
+      "name": "duck",
+      "aliases": [
+        "mallard"
+      ]
+    },
+    "pingüino": "penguin",
+    "pulpo": "octopus",
+    "tiburón": "shark",
+    "alce": {
+      "name": "moose",
+      "aliases": [
+        "elk"
+      ]
+    },
+    "ardilla": {
+      "name": "squirrel",
+      "aliases": [
+        "chipmunk"
+      ]
+    },
+    "bicho": {
+      "name": "bug",
+      "aliases": [
+        "caterpillar",
+        "insect"
+      ]
+    },
+    "bisonte": {
+      "name": "bison",
+      "aliases": [
+        "American buffalo"
+      ]
+    },
+    "bogavante": "lobster",
+    "buey": {
+      "name": "ox",
+      "aliases": [
+        "bull"
+      ]
+    },
+    "búfalo de agua": {
+      "name": "water buffalo",
+      "aliases": [
+        "buffalo"
+      ]
+    },
+    "búho": "owl",
+    "burro": {
+      "name": "donkey",
+      "aliases": [
+        "ass",
+        "mule"
+      ]
+    },
+    "calamar": "squid",
+    "camello": {
+      "name": "two-hump camel",
+      "aliases": [
+        "camel",
+        "Bactrian camel"
+      ]
+    },
+    "caniche": "poodle",
+    "carnero": "ram",
+    "castor": "beaver",
+    "cebra": "zebra",
+    "ciervo": {
+      "name": "deer",
+      "aliases": [
+        "stag",
+        "fawn",
+        "buck",
+        "doe"
+      ]
+    },
+    "cisne": "swan",
+    "coral": "coral",
+    "cucaracha": {
+      "name": "cockroach",
+      "aliases": [
+        "roach"
+      ]
+    },
+    "dodo": {
+      "name": "dodo",
+      "aliases": [
+        "dodo bird"
+      ]
+    },
+    "dromedario": {
+      "name": "dromedary",
+      "aliases": [
+        "one-hump camel",
+        "Arabian camel"
+      ]
+    },
+    "erizo": "hedgehog",
+    "escarabajo": "beetle",
+    "escorpión": "scorpion",
+    "flamenco": "flamingo",
+    "foca": "seal",
+    "grillo": {
+      "name": "cricket",
+      "aliases": [
+        "grasshopper"
+      ]
+    },
+    "gusano": {
+      "name": "worm",
+      "aliases": [
+        "earthworm"
+      ]
+    },
+    "hámster": "hamster",
+    "hipopótamo": {
+      "name": "hippopotamus",
+      "aliases": [
+        "hippo"
+      ]
+    },
+    "jabalí": {
+      "name": "boar",
+      "aliases": [
+        "wild boar",
+        "wild pig"
+      ]
+    },
+    "jirafa": "giraffe",
+    "lagarto": {
+      "name": "lizard",
+      "aliases": [
+        "gecko"
+      ]
+    },
+    "leopardo": "leopard",
+    "llama": {
+      "name": "llama",
+      "aliases": [
+        "alpaca"
+      ]
+    },
+    "lobo": "wolf",
+    "mamut": {
+      "name": "mammoth",
+      "aliases": [
+        "woolly mammoth"
+      ]
+    },
+    "mapache": "raccoon",
+    "mariquita": {
+      "name": "ladybug",
+      "aliases": [
+        "ladybird",
+        "lady beetle"
+      ]
+    },
+    "medusa": "jellyfish",
+    "mofeta": "skunk",
+    "mosca": {
+      "name": "fly",
+      "aliases": [
+        "housefly"
+      ]
+    },
+    "mosquito": "mosquito",
+    "murciélago": "bat",
+    "nutria": "otter",
+    "oca": "goose",
+    "orangután": "orangutan",
+    "ostra": "oyster",
+    "paloma": {
+      "name": "dove",
+      "aliases": [
+        "pigeon"
+      ]
+    },
+    "pavo": "turkey",
+    "pavo real": {
+      "name": "peacock",
+      "aliases": [
+        "peafowl"
+      ]
+    },
+    "perezoso": "sloth",
+    "perro guía": {
+      "name": "guide dog",
+      "aliases": [
+        "service dog",
+        "seeing eye dog",
+        "assistance dog"
+      ]
+    },
+    "pez globo": {
+      "name": "blowfish",
+      "aliases": [
+        "pufferfish",
+        "puffer fish"
+      ]
+    },
+    "pez tropical": "tropical fish",
+    "pollito": {
+      "name": "chick",
+      "aliases": [
+        "baby chick",
+        "hatching chick"
+      ]
+    },
+    "rata": "rat",
+    "rinoceronte": {
+      "name": "rhinoceros",
+      "aliases": [
+        "rhino"
+      ]
+    },
+    "saurópodo": {
+      "name": "sauropod",
+      "aliases": [
+        "dinosaur",
+        "long-necked dinosaur",
+        "brontosaurus",
+        "brachiosaurus",
+        "diplodocus"
+      ]
+    },
+    "t-rex": {
+      "name": "T. rex",
+      "aliases": [
+        "Tyrannosaurus rex",
+        "tyrannosaurus"
+      ]
+    },
+    "zorro": "fox",
+    "tejón": "badger",
+    "oso polar": {
+      "name": "polar bear",
+      "aliases": [
+        "white bear"
+      ]
+    },
+    "pájaro negro": {
+      "name": "blackbird",
+      "aliases": [
+        "crow",
+        "raven",
+        "black bird",
+        "rook"
+      ]
+    },
+    "orca": {
+      "name": "orca",
+      "aliases": [
+        "killer whale"
+      ]
+    }
+  },
+  "excludedGuesses": [
+    "eel",
+    "sparrow"
+  ],
+  "sources": [
+    "Unicode Emoji 18.0: official emoji list",
+    "CLDR 49.1: Spanish emoji names"
+  ]
+}

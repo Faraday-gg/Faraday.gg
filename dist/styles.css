@@ -1310,6 +1310,7 @@ body.lightbox-open{overflow:hidden}
   .hint-photo .photo-zoom{border-radius:2px;overflow:hidden}
   .hint-photo .photo-zoom img{width:100%;height:auto;aspect-ratio:1;max-height:none;object-fit:cover;border-radius:2px;background:#e9e4d8}
   .hint-photo .photo-zoom::after{content:'Toca para ampliar';display:block;padding:7px 0 1px;font:800 11px/1.2 var(--font);color:var(--muted);text-align:center}
+  html[lang="en"] .hint-photo .photo-zoom::after{content:'Tap to enlarge'}
   .hint-photo .question-photo figcaption{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;margin:2px 0 6px;font-size:11px;line-height:1.35;text-align:center;color:var(--muted);overflow-wrap:anywhere}
   .hint-photo .question-photo figcaption a{color:inherit}
   .hint-photo+#game-title{text-wrap:pretty}

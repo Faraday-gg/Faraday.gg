@@ -1,0 +1,139 @@
+{
+  "id": "2026-12-01",
+  "theme": "Palace, messages and heartbreak",
+  "questions": {
+    "jornada-2026-12-01-1": {
+      "revision": 2,
+      "tag": "Imperial hotel",
+      "title": "If you slept in a different room of the Forbidden City every night, how many years would it take to try them all?",
+      "detail": "Use the rooms from the Palace Museum's 2012 count, one per night with no repeats. Years of 365 days. Imperial breakfast not included.",
+      "unit": "years",
+      "math": "The Palace Museum counted 9,371 rooms in 2012. At one a night, that's 9,371 nights; divided by 365 nights a year, about 25.7 years.",
+      "assumptions": "We use the 2012 count of 9,371 rooms (the palace's traditional “rooms,” the spaces between four columns), not the legendary 9,999. An earlier count, from the twentieth century, gave 8,707. Later building work has changed the number slightly. Years of 365 days, no leap years.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Aisixiang · Zhou Qian: 故宫古建筑的营造之道 (how the ancient buildings of the Forbidden City were built)",
+          "fact": "The Palace Museum's 2012 count gave 9,371 rooms; an earlier one, from the twentieth century, 8,707. A room is the space between four columns."
+        },
+        {
+          "title": "Our China Story · 9371 rooms",
+          "fact": "In 2012, a team from the Palace Museum spent five months counting and recorded 1,200 buildings and 9,371 rooms."
+        }
+      ],
+      "reasoning": {
+        "heading": "Legend says almost ten thousand; the count, a bit less",
+        "steps": [
+          "It's the largest imperial palace still standing: we're not talking dozens of rooms, but thousands. And a year only has about 365 nights.",
+          "If there were about 10,000 rooms, as legend has it, you'd get 10,000 ÷ 365 ≈ 27 years. The ballpark is two or three decades.",
+          "With the 2012 count, 9,371 rooms: 9,371 ÷ 365 = 25.67 years. Start at 20 and you'd finish the tour past 45."
+        ]
+      },
+      "calc": {
+        "intro": "One room a night, never the same one twice.",
+        "rows": [
+          {
+            "label": "Rooms in the palace",
+            "value": "9,371 nights"
+          },
+          {
+            "label": "Nights in a year",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Years"
+      },
+      "image": {
+        "alt": "Aerial view of the Forbidden City in Beijing, with its courtyards and golden roofs in line."
+      }
+    },
+    "jornada-2026-12-01-2": {
+      "revision": 1,
+      "tag": "Global double check",
+      "title": "If you shared out one day's WhatsApp messages among everyone on the planet, how many would each person get?",
+      "detail": "Everyone counts: babies, grandparents without a phone, and people who've muted the family group. Use the 100 billion daily messages and the 2026 world population.",
+      "unit": "messages",
+      "math": "WhatsApp reports 100 billion messages a day. The UN estimates 8,300,678,396 people in mid-2026: 100,000,000,000 ÷ 8,300,678,396 ≈ 12 messages per person.",
+      "assumptions": "Message figure reported by the company (quoted by Rest of World in December 2024); it may have grown. Estimated population as of July 1, 2026.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Rest of World · How WhatsApp ate the world, December 9, 2024",
+          "fact": "According to the company, WhatsApp has 2 billion daily users who send 100 billion messages a day."
+        },
+        {
+          "title": "Worldometer · World population (UN data, WPP 2024)",
+          "fact": "Estimated world population as of July 1, 2026: 8,300,678,396 people."
+        }
+      ],
+      "reasoning": {
+        "heading": "You have to count the people who don't text, too",
+        "steps": [
+          "You may send dozens a day, but half of humanity doesn't use WhatsApp or doesn't write anything. The average per inhabitant has to be quite a bit lower than an active user's.",
+          "If it were about 100 billion messages among about 8 billion people, you'd get 100 ÷ 8 ≈ 12.5 messages a head.",
+          "With the estimated 2026 population, 8,300,678,396 people, it's 12.05 messages per person per day. Actual users, about 2 billion a day, send about 50 on average."
+        ]
+      },
+      "calc": {
+        "intro": "One day's messages, split evenly.",
+        "rows": [
+          {
+            "label": "WhatsApp messages per day",
+            "value": "100 billion"
+          },
+          {
+            "label": "World population in 2026",
+            "value": "÷ 8,300,678,396"
+          }
+        ],
+        "result": "Messages per person"
+      }
+    },
+    "jornada-2026-12-01-3": {
+      "revision": 2,
+      "tag": "Endless Despechá",
+      "title": "If you played every Spotify stream of Rosalía's “Despechá” back to back, how many years would your kitchen speaker go without stopping?",
+      "detail": "Every stream of the Spanish star's hit through December 26, 2026, at 2 minutes and 37 seconds each, one after another, day and night. Years of 365 days. The neighbors already know the chorus.",
+      "unit": "years",
+      "math": "The song runs 2:37, or 157 seconds. Its 1.388 billion streams add up to 217.916 billion seconds. A year has 31,536,000 seconds: that's about 6,910 years.",
+      "assumptions": "Streams of the original song, not the remix, as of December 26, 2026, rounded to the nearest million; the figure grows every day. Each stream counts as a full play. Years of 365 days.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Kworb · ROSALÍA - Spotify Top Songs",
+          "fact": "“Despechá” has 1,388,366,737 streams on Spotify as of December 26, 2026."
+        },
+        {
+          "title": "Wikipedia · Despechá",
+          "fact": "The song runs 2:37."
+        }
+      ],
+      "reasoning": {
+        "heading": "A short song, times more than a billion",
+        "steps": [
+          "Each play lasts under three minutes, but a song this famous has more than a billion of them: the total has to run into thousands of years, not dozens.",
+          "About 1.4 billion streams of 150 seconds make 210 billion seconds. A year has about 30 million seconds: about 7,000 years.",
+          "With 1.388 billion streams, 157 seconds and years of 31,536,000 seconds, you get 6,910 years. If it started playing today, it would end around the year 8900."
+        ]
+      },
+      "calc": {
+        "intro": "Every stream in a row, with no gap in between.",
+        "rows": [
+          {
+            "label": "Spotify streams",
+            "value": "1.388 billion"
+          },
+          {
+            "label": "Length of the song",
+            "value": "× 157 s"
+          },
+          {
+            "label": "Seconds in a year",
+            "value": "÷ 31,536,000"
+          }
+        ],
+        "result": "Years"
+      }
+    }
+  }
+}

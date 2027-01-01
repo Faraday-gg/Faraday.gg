@@ -1,0 +1,128 @@
+{
+  "id": "2026-12-20",
+  "theme": "A little donkey, a Sun on a diet and ten friends",
+  "questions": {
+    "jornada-2026-12-20-1": {
+      "revision": 1,
+      "tag": "Solar diet",
+      "title": "How many elephants' worth of weight does the Sun lose every second?",
+      "detail": "The Sun never stops turning part of its mass into light. We measure what it loses in 6-metric-ton African elephants.",
+      "unit": "elephants/s",
+      "math": "The Sun turns 4.26 billion kg into energy every second. Divided by 6,000 kg per elephant: 710,000 elephants.",
+      "assumptions": "We only count the mass turned into energy by fusion, not what escapes with the solar wind.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Sun",
+          "fact": "The Sun converts mass into energy at a rate of 4.26 billion kg per second."
+        },
+        {
+          "title": "Wikipedia · African bush elephant",
+          "fact": "An adult male weighs between 5.2 and 6.9 metric tons."
+        }
+      ],
+      "reasoning": {
+        "heading": "Light has weight too",
+        "steps": [
+          "According to Einstein's famous formula, energy comes from mass: the Sun shines because it's losing weight.",
+          "It loses about 4 million metric tons a second. With 6-metric-ton elephants, that's going to be hundreds of thousands.",
+          "It comes out to 710,000 elephants per second. Don't worry: it's so big that at this rate you won't notice for billions of years."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the mass it loses in one second by one elephant.",
+        "rows": [
+          {
+            "label": "Mass lost per second",
+            "value": "4,260,000,000 kg"
+          },
+          {
+            "label": "One African elephant",
+            "value": "÷ 6,000 kg"
+          }
+        ],
+        "result": "Elephants per second"
+      }
+    },
+    "jornada-2026-12-20-2": {
+      "revision": 1,
+      "tag": "On the road to Bethlehem",
+      "title": "If there were a road over the sea, how many days would it take the little donkey from “El burrito sabanero” to get from Caracas to Bethlehem?",
+      "detail": "The Venezuelan carol, about riding a little donkey to Bethlehem, never says which route. In a straight line, eight hours a day at 5 km/h, with the morning star as GPS.",
+      "unit": "days",
+      "math": "Caracas to Bethlehem is about 10,517 km in a straight line. At 40 km a day: about 263 days.",
+      "assumptions": "Distance over the Earth's surface calculated from the coordinates of the two cities. The pace and the hours of walking are our assumptions.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Caracas",
+          "fact": "Coordinates of Caracas: 10°30′ N, 66°55′ W."
+        },
+        {
+          "title": "Wikipedia · Bethlehem",
+          "fact": "Coordinates of Bethlehem: 31°42′ N, 35°12′ E."
+        }
+      ],
+      "reasoning": {
+        "heading": "One ocean and a lot of carrots",
+        "steps": [
+          "Between Venezuela and Bethlehem lie the Atlantic, North Africa and half the Mediterranean: more than a quarter of the way around the world.",
+          "A little donkey going 5 km/h for 8 hours covers 40 km a day. For 10,000 km it needs 250 days.",
+          "With 10,517 km it's 263 days. To arrive on Christmas Eve, it would have to leave in early April."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the trip by how far the donkey gets each day.",
+        "rows": [
+          {
+            "label": "Caracas to Bethlehem",
+            "value": "10,517 km"
+          },
+          {
+            "label": "Distance per day",
+            "value": "÷ 40 km"
+          }
+        ],
+        "result": "Days on the road"
+      }
+    },
+    "jornada-2026-12-20-3": {
+      "revision": 1,
+      "tag": "Secret draw",
+      "title": "Ten friends are doing a Secret Santa. In how many different ways can the draw turn out with nobody getting themselves?",
+      "detail": "In Spain it's called the “invisible friend.” Each person draws a slip of paper, and nobody can draw their own name.",
+      "unit": "draws",
+      "math": "There are 3,628,800 ways to hand out 10 slips. Take away the ones where someone gets themselves and 1,334,961 are left.",
+      "assumptions": "We count each complete set of assignments as a different draw. The exact result is 1,334,961; dividing by the number e and rounding gives the same figure.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Derangement",
+          "fact": "With 10 items there are 1,334,961 permutations in which none stays in its place."
+        }
+      ],
+      "reasoning": {
+        "heading": "Slips of paper that multiply",
+        "steps": [
+          "The first person can draw 10 slips, the next one 9, then 8… Multiply them and you get 3,628,800 assignments.",
+          "You have to remove the ones where someone draws their own name. A curious result says about 37% are always left.",
+          "37% of 3.6 million is 1,334,961 valid draws. At one a year, that's enough for more than a million Christmases."
+        ]
+      },
+      "calc": {
+        "intro": "We count every assignment and keep the valid ones.",
+        "rows": [
+          {
+            "label": "Possible assignments",
+            "value": "3,628,800"
+          },
+          {
+            "label": "With nobody getting themselves",
+            "value": "÷ 2.71828"
+          }
+        ],
+        "result": "Valid draws"
+      }
+    }
+  }
+}

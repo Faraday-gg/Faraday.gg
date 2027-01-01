@@ -5,6 +5,7 @@
 // «por 1»: lo que vuelve por cada faradio apostado, apuesta incluida (0 = se pierde).
 // La parte de la casa no es una comisión aparte: sale de la tabla de pagos de cada juego (ver EDGE).
 (root=>{
+  const t=globalThis.I18n?.de('casino-rules')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
   // Límites: apuesta mínima y máxima por jugada, y lo más que se puede perder en un día (hora de Madrid).
   const MIN_BET=5,MAX_BET=100,DAILY_LOSS=500,START=1000,FLOOR=100;
   const CHIPS=[5,10,25,50,100];
@@ -27,33 +28,33 @@
   spot('n0','0',[0],{x:0,y:0,w:1,h:3});
   for(let n=1;n<=36;n++){
     spot('n'+n,String(n),[n],{x:column(n),y:row(n),w:1,h:1});
-    if(n<=33)spot(`s${n}-${n+3}`,`Caballo ${n}-${n+3}`,[n,n+3],{x:column(n)+1,y:row(n)+.5});
+    if(n<=33)spot(`s${n}-${n+3}`,t`Caballo ${n}-${n+3}`,[n,n+3],{x:column(n)+1,y:row(n)+.5});
     if(n%3){
-      spot(`s${n}-${n+1}`,`Caballo ${n}-${n+1}`,[n,n+1],{x:column(n)+.5,y:row(n)});
-      if(n<=32)spot('c'+n,`Cuadro ${n}-${n+4}`,[n,n+1,n+3,n+4],{x:column(n)+1,y:row(n)});
+      spot(`s${n}-${n+1}`,t`Caballo ${n}-${n+1}`,[n,n+1],{x:column(n)+.5,y:row(n)});
+      if(n<=32)spot('c'+n,t`Cuadro ${n}-${n+4}`,[n,n+1,n+3,n+4],{x:column(n)+1,y:row(n)});
     }
     if(n%3===1){
-      spot('t'+n,`Transversal ${n}-${n+2}`,range(n,n+2),{x:column(n)+.5,y:3});
-      if(n<=31)spot('l'+n,`Seisena ${n}-${n+5}`,range(n,n+5),{x:column(n)+1,y:3});
+      spot('t'+n,t`Transversal ${n}-${n+2}`,range(n,n+2),{x:column(n)+.5,y:3});
+      if(n<=31)spot('l'+n,t`Seisena ${n}-${n+5}`,range(n,n+5),{x:column(n)+1,y:3});
     }
   }
-  for(const n of [1,2,3])spot('s0-'+n,`Caballo 0-${n}`,[0,n],{x:1,y:row(n)+.5});
-  spot('t0-1-2','Transversal 0-1-2',[0,1,2],{x:1,y:2});
-  spot('t0-2-3','Transversal 0-2-3',[0,2,3],{x:1,y:1});
-  spot('c0','Cuadro 0-1-2-3',[0,1,2,3],{x:1,y:3});
+  for(const n of [1,2,3])spot('s0-'+n,t`Caballo 0-${n}`,[0,n],{x:1,y:row(n)+.5});
+  spot('t0-1-2',t('Transversal 0-1-2'),[0,1,2],{x:1,y:2});
+  spot('t0-2-3',t('Transversal 0-2-3'),[0,2,3],{x:1,y:1});
+  spot('c0',t('Cuadro 0-1-2-3'),[0,1,2,3],{x:1,y:3});
   for(const k of [1,2,3]){
-    spot('col'+k,'2 a 1',range(1,36).filter(n=>row(n)===3-k),{x:13,y:3-k,w:1,h:1});
-    spot('dozen'+k,`${k}.ª docena`,range(k*12-11,k*12),{x:k*4-3,y:3,w:4,h:.8});
+    spot('col'+k,t('2 a 1'),range(1,36).filter(n=>row(n)===3-k),{x:13,y:3-k,w:1,h:1});
+    spot('dozen'+k,[t('1.ª docena'),t('2.ª docena'),t('3.ª docena')][k-1],range(k*12-11,k*12),{x:k*4-3,y:3,w:4,h:.8});
   }
-  [['low','1–18',n=>n<=18],['even','Par',n=>n%2===0],['red','Rojo',n=>RED.has(n)],['black','Negro',n=>!RED.has(n)],
-    ['odd','Impar',n=>n%2===1],['high','19–36',n=>n>=19]].forEach(([id,name,wins],i)=>
+  [['low','1–18',n=>n<=18],['even',t('Par'),n=>n%2===0],['red',t('Rojo'),n=>RED.has(n)],['black',t('Negro'),n=>!RED.has(n)],
+    ['odd',t('Impar'),n=>n%2===1],['high','19–36',n=>n>=19]].forEach(([id,name,wins],i)=>
     spot(id,name,range(1,36).filter(wins),{x:1+i*2,y:3.8,w:2,h:.8}));
   // Apuestas anunciadas: sectores de la rueda que se cubren con varias fichas a la vez. [casilla, fichas].
   const CALLS={
-    zero:{name:'Zona cero',chips:[['s0-3',1],['s12-15',1],['n26',1],['s32-35',1]]},
-    voisins:{name:'Vecinos del cero',chips:[['t0-2-3',2],['s4-7',1],['s12-15',1],['s18-21',1],['s19-22',1],['c25',2],['s32-35',1]]},
-    tiers:{name:'Tercio',chips:[['s5-8',1],['s10-11',1],['s13-16',1],['s23-24',1],['s27-30',1],['s33-36',1]]},
-    orphans:{name:'Huérfanos',chips:[['n1',1],['s6-9',1],['s14-17',1],['s17-20',1],['s31-34',1]]}
+    zero:{name:t('Zona cero'),chips:[['s0-3',1],['s12-15',1],['n26',1],['s32-35',1]]},
+    voisins:{name:t('Vecinos del cero'),chips:[['t0-2-3',2],['s4-7',1],['s12-15',1],['s18-21',1],['s19-22',1],['c25',2],['s32-35',1]]},
+    tiers:{name:t('Tercio'),chips:[['s5-8',1],['s10-11',1],['s13-16',1],['s23-24',1],['s27-30',1],['s33-36',1]]},
+    orphans:{name:t('Huérfanos'),chips:[['n1',1],['s6-9',1],['s14-17',1],['s17-20',1],['s31-34',1]]}
   };
   const spin=(rand=Math.random)=>Math.floor(rand()*37);
   // Lo que devuelve por 1 la casilla «id» si sale n.
@@ -82,15 +83,15 @@
     const COLS=6,ROWS=5,NEED=8,SCATTER=9,ORB=100,MAX=500,FREE=10,MORE=5,FREE_CAP=30;
     // pays = lo que paga por 8–9, 10–11 y 12 o más iguales.
     const SYMBOLS=[
-      {id:'zafiro',name:'Zafiro',weight:20,pays:[.2,.65,1.8]},
-      {id:'esmeralda',name:'Esmeralda',weight:19,pays:[.35,.8,3.6]},
-      {id:'amatista',name:'Amatista',weight:18,pays:[.45,.9,4.5]},
-      {id:'topacio',name:'Topacio',weight:16,pays:[.65,1.1,7.5]},
-      {id:'rubi',name:'Rubí',weight:14,pays:[.9,1.35,9]},
-      {id:'iman',name:'Imán',weight:11,pays:[1.35,1.8,11]},
-      {id:'bombilla',name:'Bombilla',weight:10,pays:[1.8,4.5,13.5]},
-      {id:'bobina',name:'Bobina',weight:8,pays:[2.25,9,22.5]},
-      {id:'corona',name:'Corona',weight:6,pays:[9,22.5,45]}
+      {id:'zafiro',name:t('Zafiro'),weight:20,pays:[.2,.65,1.8]},
+      {id:'esmeralda',name:t('Esmeralda'),weight:19,pays:[.35,.8,3.6]},
+      {id:'amatista',name:t('Amatista'),weight:18,pays:[.45,.9,4.5]},
+      {id:'topacio',name:t('Topacio'),weight:16,pays:[.65,1.1,7.5]},
+      {id:'rubi',name:t('Rubí'),weight:14,pays:[.9,1.35,9]},
+      {id:'iman',name:t('Imán'),weight:11,pays:[1.35,1.8,11]},
+      {id:'bombilla',name:t('Bombilla'),weight:10,pays:[1.8,4.5,13.5]},
+      {id:'bobina',name:t('Bobina'),weight:8,pays:[2.25,9,22.5]},
+      {id:'corona',name:t('Corona'),weight:6,pays:[9,22.5,45]}
     ];
     const TOTAL=SYMBOLS.reduce((sum,s)=>sum+s.weight,0);
     // Esferas: [multiplicador, peso]. Probabilidad por casilla de chispa y de esfera (más esferas en las gratis).
@@ -173,7 +174,7 @@
   // Texas Hold'em sin límite: dos cartas por jugador y cinco comunes. Aquí no hay casa: los jugadores se juegan
   // el bote entre ellos. El estado es un objeto plano (se guarda tal cual en el servidor) y solo lo cambian
   // start, act y leave.
-  const HAND_NAMES=['Carta alta','Pareja','Doble pareja','Trío','Escalera','Color','Full','Póker','Escalera de color'];
+  const HAND_NAMES=[t('Carta alta'),t('Pareja'),t('Doble pareja'),t('Trío'),t('Escalera'),t('Color'),t('Full'),t('Póker'),t('Escalera de color'),t('Escalera real')];
   const compare=(a,b)=>{for(let i=0;i<Math.max(a.length,b.length);i++)if((a[i]||0)!==(b[i]||0))return (a[i]||0)-(b[i]||0);return 0};
   function straightHigh(ranks){
     const have=new Set(ranks);if(have.has(14))have.add(1);
@@ -197,7 +198,7 @@
     else if(pairs.length>1)score=[2,pairs[0],pairs[1],...rest(pairs.slice(0,2),1)];
     else if(pairs.length)score=[1,pairs[0],...rest(pairs,3)];
     else score=[0,...ranks.slice(0,5)];
-    return {score,name:score[0]===8&&score[1]===14?'Escalera real':HAND_NAMES[score[0]]};
+    return {score,name:HAND_NAMES[score[0]===8&&score[1]===14?9:score[0]]};
   }
   function put(player,amount){
     const paid=Math.min(amount,player.stack);

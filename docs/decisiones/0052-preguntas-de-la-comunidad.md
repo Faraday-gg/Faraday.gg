@@ -5,7 +5,6 @@
 - **Quién:** Luis, con Claude Code
 - **Tema:** contenido
 - **Cambiada por:** [0065](0065-cierre-de-la-economia-en-el-servidor.md), [0145](0145-jornadas-a-mano-hasta-marzo.md), [0153](0153-denunciar-bloquear-y-borrar-la-cuenta.md), [0155](0155-varios-dispositivos-se-suman.md), [0172](0172-lunes-de-la-comunidad-de-verdad.md)
-- **Nota:** Proponer y votar están en pausa hasta que se encienda la 0172.
 - **Modifica:** la generación diaria de la [decisión 0017](0017-jornada-diaria-generada-con-openai.md) (los lunes), los faradios de la [0024](0024-avatar-faradios-y-misiones.md) (con cuenta, también en el servidor) y la cuenta de la [0022](0022-inicio-de-sesion-desde-el-servidor.md)
 
 > **Nota (2026-11-15):** la [0065](0065-cierre-de-la-economia-en-el-servidor.md) quita el tope de 1.500 ≈ al día (el navegador ya no suma ganancias) y cambia el de 5.000 ≈ de la primera vez por uno que depende de los días jugados.

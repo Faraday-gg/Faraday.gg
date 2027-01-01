@@ -1,0 +1,140 @@
+{
+  "id": "2027-01-03",
+  "theme": "Rapunzel was right",
+  "questions": {
+    "jornada-2027-01-03-1": {
+      "revision": 1,
+      "tag": "Hanging by a hair",
+      "title": "If the weight were spread evenly, how many African elephants could hang from a full head of hair?",
+      "detail": "A single hair holds about 100 grams before it snaps. You have about 120,000 on your head. Your scalp would rather not comment.",
+      "unit": "elephants",
+      "math": "120,000 hairs × 100 g is 12,000 kg. Divided by 6,000 kg per elephant: 2 elephants.",
+      "assumptions": "This is the strength of the hair, not the skin: your scalp would give way long before. In the lab, a hair snaps at between 70 and 100 grams; we use the high end. We assume every hair pulls at once.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "HairFinder · Facts about hair weight",
+          "fact": "One hair holds 100 grams, and a full head of hair, 12 metric tons: the weight of two elephants."
+        },
+        {
+          "title": "Wikipedia · African bush elephant",
+          "fact": "An adult male weighs between 5.2 and 6.9 metric tons."
+        },
+        {
+          "title": "Journal of Cosmetic Science · Volume 60, No 6",
+          "fact": "Tests usually give a breaking force of between 70 and 100 grams per hair."
+        }
+      ],
+      "reasoning": {
+        "heading": "Strength in numbers",
+        "steps": [
+          "A single hair only holds a bar of chocolate. That doesn't sound like much, but nobody has just one hair.",
+          "With 100,000 hairs at 100 grams each, you're already at 10,000 kilos.",
+          "With 120,000 it's 12 metric tons: two elephants. Anyone climbing Rapunzel's braid had plenty to spare."
+        ]
+      },
+      "calc": {
+        "intro": "We add up what each hair can hold and divide by one elephant.",
+        "rows": [
+          {
+            "label": "Hairs on your head",
+            "value": "120,000"
+          },
+          {
+            "label": "Weight each one holds",
+            "value": "× 0.1 kg"
+          },
+          {
+            "label": "One elephant",
+            "value": "÷ 6,000 kg"
+          }
+        ],
+        "result": "Elephants hanging"
+      }
+    },
+    "jornada-2027-01-03-2": {
+      "revision": 1,
+      "tag": "Giants with blades",
+      "title": "If Don Quixote came back today and took on one wind turbine a day, how many years would it take him to attack every one in Spain?",
+      "detail": "The windmills of La Mancha are too small for him now: Spain is full of giants a hundred meters tall. His horse, Rocinante, is asking for time off.",
+      "unit": "years",
+      "math": "Spain has 22,433 wind turbines. At one a day: 22,433 ÷ 365 = 61 years.",
+      "assumptions": "2026 figure from the wind industry, onshore only. We don't count days off to recover from the bruises.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Energías Renovables · Wind power strengthens its share in Spain",
+          "fact": "Spain has 22,433 wind turbines spread across 1,454 wind farms."
+        }
+      ],
+      "reasoning": {
+        "heading": "From thirty giants to twenty thousand",
+        "steps": [
+          "In the novel, Don Quixote sees thirty or forty windmills and already thinks they're an army.",
+          "Today there are more than twenty thousand, spread over more than a thousand wind farms. At one a day, every 3,650 takes ten years.",
+          "All 22,433 add up to 61 years of battle. Since the old knight is around fifty, he'd finish past 110."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the wind turbines by the days in a year.",
+        "rows": [
+          {
+            "label": "Wind turbines in Spain",
+            "value": "22,433"
+          },
+          {
+            "label": "Days in a year",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Years of battle"
+      }
+    },
+    "jornada-2027-01-03-3": {
+      "revision": 1,
+      "tag": "Polar bargain",
+      "title": "When the United States bought Alaska from Russia in 1867, how many soccer fields did it get for each dollar?",
+      "detail": "Critics mocked the deal and called it “Seward's icebox.” Then came the gold and the oil.",
+      "unit": "fields",
+      "math": "1,518,800 km² for $7.2 million is 210,900 m² per dollar. Divided by 7,140 m² per field: about 30.",
+      "assumptions": "1867 dollars, not adjusted for inflation: today it would be more than 150 million. Field of 105 × 68 m.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Alaska Purchase",
+          "fact": "Russia sold Alaska for $7.2 million: 586,412 square miles, about 1,518,800 km²."
+        }
+      ],
+      "reasoning": {
+        "heading": "The best dollar ever spent",
+        "steps": [
+          "Alaska is huge: it covers more ground than Spain, France and Germany combined.",
+          "Split that area among 7 million dollars, and each dollar buys about 200,000 m².",
+          "That's almost 30 soccer fields per dollar. Today, that won't even get you a coffee in Alaska."
+        ]
+      },
+      "calc": {
+        "intro": "We split the area among the dollars and measure it in soccer fields.",
+        "rows": [
+          {
+            "label": "Area of Alaska",
+            "value": "1,518,800 km²"
+          },
+          {
+            "label": "From km² to m²",
+            "value": "× 1,000,000"
+          },
+          {
+            "label": "Price paid",
+            "value": "÷ $7,200,000"
+          },
+          {
+            "label": "One field",
+            "value": "÷ 7,140 m²"
+          }
+        ],
+        "result": "Fields per dollar"
+      }
+    }
+  }
+}

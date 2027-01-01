@@ -1,0 +1,130 @@
+{
+  "id": "2026-10-26",
+  "theme": "An atomic clock, Amsterdam, and a koala",
+  "questions": {
+    "archivo-2026-10-26-1": {
+      "revision": 1,
+      "tag": "Perfect timing",
+      "title": "How many years would it take the NIST-F1 atomic clock to drift by one minute?",
+      "detail": "Let the error build up steadily at one second every 100 million years. Nobody changes the battery or sets it back in October.",
+      "unit": "years",
+      "math": "NIST-F1 was expected to go over 100 million years without gaining or losing a second (Wikipedia). A minute has 60 seconds. 60 × 100,000,000 = 6 billion years.",
+      "assumptions": "Assume steady, linear drift as if the clock were still running. NIST-F1 served as the US standard from 2000 to 2015 and is now retired. NIST-F4 is an upgraded version of its apparatus.",
+      "confidence": "Documented figure + multiplication",
+      "sources": [
+        {
+          "title": "Wikipedia · NIST-F1",
+          "fact": "It was expected to go over 100 million years without gaining or losing a second."
+        },
+        {
+          "title": "NIST · NIST's Cesium Fountain Atomic Clocks",
+          "fact": "NIST-F1 served as the primary standard from 2000 to 2015. NIST-F4 upgrades its apparatus."
+        },
+        {
+          "title": "NIST · The Accuracy and Stability of Quartz Watches",
+          "fact": "A budget quartz watch manufacturer quotes an accuracy of ±15 seconds per month."
+        }
+      ],
+      "reasoning": {
+        "heading": "Seconds of drift times years per second",
+        "steps": [
+          "A quartz watch drifts about 15 seconds a month, a minute in roughly four months. An atomic clock… millions of years?",
+          "One second every 100 million years. A minute has 60 seconds, so that's 6 billion years.",
+          "You get 6 billion years, longer than Earth's age of roughly 4.5 billion years."
+        ]
+      },
+      "calc": {
+        "intro": "Multiply the seconds in a minute by the time it takes to drift by one second.",
+        "rows": [
+          {
+            "label": "Seconds per minute",
+            "value": "60"
+          },
+          {
+            "label": "Years to drift one second",
+            "value": "× 100,000,000"
+          }
+        ],
+        "result": "Years to drift one minute"
+      }
+    },
+    "archivo-2026-10-26-2": {
+      "revision": 2,
+      "tag": "Pedaling to Madrid",
+      "title": "If you lined up all the bikes in Amsterdam, how many times would they span the distance to Madrid?",
+      "detail": "Line up every bike in Amsterdam wheel to wheel heading south. Allow 1.8 m per bike and use the straight-line distance between city centers. Skip the bikes that end up in the canals, quite a few every year.",
+      "unit": "times",
+      "math": "Amsterdam had just over 900,000 bikes in 2017. 900,000 × 1.8 m = 1,620 km. Madrid is about 1,481 km from Amsterdam as the crow flies. 1,620 ÷ 1,481 ≈ 1.09 times.",
+      "assumptions": "The 2017 figure is the latest official estimate we found. Use 1.8 m bikes with no gaps. Calculate the great-circle distance from the cities' coordinates on an Earth with a 6,371 km radius. It's much farther by road.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "City of Amsterdam · State of the City, Mobility 2019",
+          "fact": "Amsterdam had just over 900,000 bikes in 2017."
+        },
+        {
+          "title": "Wikipedia · Amsterdam",
+          "fact": "Coordinates are 52°22′22″ N, 4°53′37″ E."
+        },
+        {
+          "title": "Wikipedia · Madrid",
+          "fact": "Coordinates are 40°25′01″ N, 3°42′12″ W."
+        }
+      ],
+      "reasoning": {
+        "heading": "Bikes times length, divided by distance",
+        "steps": [
+          "Amsterdam has about as many bikes as people, close to a million. Each measures almost 2 m.",
+          "A million bikes at 1.8 m each gives 1,800 km. Madrid is about 1,500 km away in a straight line. That's roughly once.",
+          "With 900,000 bikes, you get 1,620 km against 1,481 km. The line reaches Madrid with 139 km of bikes to spare."
+        ]
+      },
+      "calc": {
+        "intro": "Compare the length of the line with the distance to Madrid.",
+        "rows": [
+          {
+            "label": "Bikes in Amsterdam",
+            "value": "900,000"
+          },
+          {
+            "label": "Length per bike",
+            "value": "× 1.8 m"
+          },
+          {
+            "label": "Meters per kilometer",
+            "value": "÷ 1,000"
+          },
+          {
+            "label": "Amsterdam to Madrid",
+            "value": "÷ 1,481 km"
+          }
+        ],
+        "result": "1.09 times"
+      }
+    },
+    "archivo-2026-10-26-3": {
+      "revision": 1,
+      "tag": "Eucalyptus special",
+      "title": "How many kilos of eucalyptus leaves does a koala eat in a year?",
+      "detail": "Take an adult koala, the same menu every day and no dessert. Use the midpoint of the Australian Koala Foundation's daily intake range. No wonder it sleeps most of the day digesting it.",
+      "unit": "kg",
+      "math": "A koala eats 200 to 500 g of leaves daily. The midpoint is 350 g. 0.35 kg × 365 ≈ 127.8 kg a year.",
+      "assumptions": "Assume a steady 350 g per day (midway between 200 and 500 g). Count only leaves eaten. A koala may pick and discard many more.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Australian Koala Foundation · Koala diet and digestion",
+          "fact": "Each koala eats about 200 to 500 grams of leaves per day."
+        }
+      ],
+      "reasoning": {
+        "heading": "Daily serving times days per year",
+        "steps": [
+          "A koala weighs about as much as a small child and eats a few hundred grams of leaves daily. Try 300 g.",
+          "300 g × 365 days gives about 110 kg, a large person's weight in leaves.",
+          "At the midpoint of 350 g, you get 127.8 kg. Depending on the koala, it could be 73 kg (200 g daily) to 183 kg (500 g daily)."
+        ]
+      }
+    }
+  }
+}

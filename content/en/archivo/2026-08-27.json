@@ -1,0 +1,116 @@
+{
+  "id": "2026-08-27",
+  "theme": "Golf, the Victoria, and Wikipedia",
+  "questions": {
+    "archivo-2026-08-27-1": {
+      "revision": 1,
+      "tag": "Interview classic",
+      "title": "How many golf balls fit in a yellow school bus?",
+      "detail": "A school bus with no seats and an interior of 12 × 2.3 × 1.9 m, filled with regulation balls and well shaken. The driver stays outside.",
+      "unit": "balls",
+      "math": "The interior measures 12 × 2.3 × 1.9 = 52.44 m³. A ball 42.67 mm across takes up 4/3 × π × 0.021335³ ≈ 0.0000407 m³. If the balls fill 64% of the space: 52.44 × 0.64 ÷ 0.0000407 ≈ 825,000 balls.",
+      "assumptions": "Assumed interior dimensions for a large school bus (regulations limit the outside width to 2.59 m). The 64% is the typical packing of equal spheres placed at random.",
+      "confidence": "Rough model",
+      "sources": [
+        {
+          "title": "Wikipedia · School bus",
+          "fact": "In the U.S. and Canada, school buses are at most 2.59 m wide and 13.7 m long."
+        },
+        {
+          "title": "Wikipedia · Golf ball",
+          "fact": "The rules of golf require a minimum diameter of 42.67 mm."
+        },
+        {
+          "title": "Wikipedia · Random close pack",
+          "fact": "Equal spheres placed at random fill around 64% of the volume."
+        }
+      ],
+      "reasoning": {
+        "heading": "Bus volume divided by ball volume",
+        "steps": [
+          "A bus is a box of a few dozen cubic meters, and a golf ball fits in your fist. That will be hundreds of thousands.",
+          "50 m³ × 0.64 ≈ 32 m³ usable; each ball takes up about 40 cm³, so 32,000,000 ÷ 40 ≈ 800,000.",
+          "With 52.44 m³ and 42.67 mm balls, you get about 825,000. The job interview answer that sounds like “almost a million.”"
+        ]
+      }
+    },
+    "archivo-2026-08-27-2": {
+      "revision": 1,
+      "tag": "Around the world at a good clip",
+      "title": "How many kilometers a day did the ship Victoria average on the first voyage around the world?",
+      "detail": "From the dock in Seville in 1519 to the return to Seville in 1522, on the voyage begun by Magellan and finished by Elcano. Spread the distance over every day, dead calms and repair stops included.",
+      "unit": "km/day",
+      "math": "The expedition covered 32,000 nautical miles: 32,000 × 1.852 = 59,264 km. From August 10, 1519, to September 8, 1522, there are 1,125 days: 59,264 ÷ 1,125 ≈ 52.7 km a day.",
+      "assumptions": "The distance of 32,000 miles is a historical estimate; other sources give higher figures. We spread the kilometers over every day, stopovers included.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Fundación Nao Victoria · History of the first voyage around the world",
+          "fact": "The ships left Seville on August 10, 1519; the Victoria returned to Seville on September 8, 1522, after covering 32,000 nautical miles."
+        },
+        {
+          "title": "Wikipedia · Nautical mile",
+          "fact": "The international nautical mile is exactly 1,852 m."
+        }
+      ],
+      "reasoning": {
+        "heading": "Around the world and then some",
+        "steps": [
+          "Earth's circumference is 40,000 km, but a sailing ship takes plenty of detours: let's say about 60,000 km. The voyage took about three years.",
+          "Three years is about 1,100 days. 60,000 divided by 1,100 gives about 55 km a day: little more than a bike ride.",
+          "With 32,000 nautical miles (59,264 km) and 1,125 days, you get 52.7 km a day. Under sail it went faster; the stopovers and calms drag the average down."
+        ]
+      }
+    },
+    "archivo-2026-08-27-3": {
+      "revision": 2,
+      "tag": "Leaning encyclopedia",
+      "title": "If you printed each article in the Spanish Wikipedia on one sheet of paper, how many Leaning Towers of Pisa tall would the stack be?",
+      "detail": "One article, one sheet, however long it is. Each sheet is 0.1 mm thick, and the stack, unlike the tower, doesn't lean.",
+      "unit": "Towers of Pisa",
+      "math": "The Spanish Wikipedia had 2,158,849 articles on December 27, 2026. 2,158,849 × 0.1 mm ≈ 215.9 m. The Leaning Tower of Pisa is 56.67 m tall on its high side: 215.9 ÷ 56.67 ≈ 3.81 Towers of Pisa.",
+      "assumptions": "One sheet per article and 0.1 mm per sheet. The number of articles grows every day. We use the height of the tower's high side (56.67 m); the low side is 55.86 m.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia en español · Special:Statistics",
+          "fact": "Number of articles: 2,158,849 (checked on December 27, 2026)."
+        },
+        {
+          "title": "Wikipedia · Leaning Tower of Pisa",
+          "fact": "The tower is 55.86 m tall on its low side and 56.67 m on the high side."
+        }
+      ],
+      "reasoning": {
+        "heading": "Sheets, meters, and towers",
+        "steps": [
+          "Two million sheets is about 4,000 packs of 500. Each pack is about 5 cm thick, so the stack tops a hundred meters.",
+          "2 million × 0.1 mm = 200 m. Divided by about 55 m of tower: between 3 and 4 Towers of Pisa.",
+          "With 2,158,849 articles, you get a stack of 215.9 m: 3.81 Towers of Pisa, all perfectly straight."
+        ]
+      },
+      "calc": {
+        "intro": "Divide the height of the stack by the height of the tower.",
+        "rows": [
+          {
+            "label": "Articles, at one sheet each",
+            "value": "2,158,849"
+          },
+          {
+            "label": "Thickness of a sheet",
+            "value": "× 0.1 mm"
+          },
+          {
+            "label": "From millimeters to meters",
+            "value": "÷ 1,000"
+          },
+          {
+            "label": "Leaning Tower of Pisa, high side",
+            "value": "÷ 56.67 m"
+          }
+        ],
+        "result": "Towers of Pisa"
+      }
+    }
+  }
+}

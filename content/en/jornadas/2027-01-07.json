@@ -1,0 +1,143 @@
+{
+  "id": "2027-01-07",
+  "theme": "Axolotls, zeros and hiccups",
+  "questions": {
+    "jornada-2027-01-07-1": {
+      "revision": 1,
+      "tag": "A library with gills",
+      "title": "How many times more DNA does the Mexican axolotl have than you?",
+      "detail": "It lives in the canals of Xochimilco, in Mexico City, it's always smiling, and it can grow back an entire leg. All that has to be written down somewhere.",
+      "unit": "times",
+      "math": "The axolotl genome has 32 billion bases; the human one, 3.1 billion. 32,000 ÷ 3,100 = 10.3 times.",
+      "assumptions": "We compare genome size. More DNA doesn't mean more intelligence or more useful genes: a lot of it is repeated text.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Axolotl",
+          "fact": "Its genome, at 32 billion base pairs, is one of the largest ever sequenced."
+        },
+        {
+          "title": "Wikipedia · Human genome",
+          "fact": "The human genome has about 3.1 billion base pairs."
+        }
+      ],
+      "reasoning": {
+        "heading": "The axolotl's very thick book",
+        "steps": [
+          "DNA is like an instruction book. The human one has about 3 billion letters.",
+          "The axolotl's has more than 30 billion, so the answer is around ten times.",
+          "It comes out to 10.3. You can't regrow a leg, but it can't read this."
+        ]
+      },
+      "calc": {
+        "intro": "We divide one genome by the other.",
+        "rows": [
+          {
+            "label": "Axolotl genome",
+            "value": "32 billion"
+          },
+          {
+            "label": "Human genome",
+            "value": "÷ 3.1 billion"
+          }
+        ],
+        "result": "Times more DNA"
+      },
+      "image": {
+        "alt": "A white axolotl with feathery red gills on either side of its head"
+      }
+    },
+    "jornada-2027-01-07-2": {
+      "revision": 1,
+      "tag": "Zeros in the trash",
+      "title": "How many zeros in total did Venezuela knock off its currency, the bolívar, between 2008 and 2021?",
+      "detail": "Inflation was climbing so fast that in 2018 everyday groceries cost millions. There were three cuts: in 2008, in 2018 and in 2021.",
+      "unit": "zeros",
+      "math": "Three zeros in 2008, five in 2018 and six in 2021: 3 + 5 + 6 = 14.",
+      "assumptions": "We count the zeros from the three official currency redenominations.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Venezuelan bolívar",
+          "fact": "The bolívar lost three zeros in 2008, five in 2018 and six in 2021."
+        },
+        {
+          "title": "AFP in La Prensa · Venezuela, a country of millionaires... poor ones",
+          "fact": "In June 2018, buying flour, rice or bread meant paying seven- or eight-digit sums every day."
+        }
+      ],
+      "reasoning": {
+        "heading": "Three snips of the scissors",
+        "steps": [
+          "The first cut, in 2008, removed three zeros: a thousand bolívars became one.",
+          "Ten years later five more went, and in 2021 another six, the biggest cut of all.",
+          "In total, 14 zeros. One 2021 bolívar is worth 100 trillion of the 2007 ones: a one followed by fourteen zeros."
+        ]
+      },
+      "calc": {
+        "intro": "We add up the zeros from each cut.",
+        "rows": [
+          {
+            "label": "2008 cut",
+            "value": "3 zeros"
+          },
+          {
+            "label": "2018 cut",
+            "value": "+ 5 zeros"
+          },
+          {
+            "label": "2021 cut",
+            "value": "+ 6 zeros"
+          }
+        ],
+        "result": "Zeros removed"
+      }
+    },
+    "jornada-2027-01-07-3": {
+      "revision": 1,
+      "tag": "Hip, hip, hiccup",
+      "title": "Charles Osborne had the hiccups for 68 years straight. If he hiccuped 430 million times, how many is that per minute, on average?",
+      "detail": "They started in 1922 while he was weighing a hog and lasted until 1990. The 430 million is an estimate. Yes, people tried scaring him.",
+      "unit": "times/min",
+      "math": "68 years is 35.8 million minutes. 430 million ÷ 35.8 million = 12 per minute.",
+      "assumptions": "We spread the estimated total over the whole period, day and night. Reports speak of 20 to 40 hiccups a minute, more than we get here: the two estimates don't match each other.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Smithsonian Magazine · The Curious Case of Charles Osborne",
+          "fact": "He is estimated to have hiccuped 430 million times in total. It also says he had 20 to 40 spasms a minute."
+        },
+        {
+          "title": "Guinness World Records · Extreme measures person with 68-year attack of hiccups took",
+          "fact": "He hiccuped nonstop for 68 years, from 1922 to 1990. He married twice and had eight children."
+        }
+      ],
+      "reasoning": {
+        "heading": "The world's most stubborn hiccups",
+        "steps": [
+          "A year has a little over half a million minutes; 68 years is about 36 million.",
+          "Spread 430 million hiccups over 36 million minutes and you get more than ten in each one.",
+          "It comes out to 12 a minute, one every five seconds. He still married twice and had eight children."
+        ]
+      },
+      "calc": {
+        "intro": "We spread the hiccups over the minutes in 68 years.",
+        "rows": [
+          {
+            "label": "Total hiccups",
+            "value": "430,000,000"
+          },
+          {
+            "label": "Years with hiccups",
+            "value": "÷ 68"
+          },
+          {
+            "label": "Minutes in a year",
+            "value": "÷ 525,960"
+          }
+        ],
+        "result": "Hiccups per minute"
+      }
+    }
+  }
+}

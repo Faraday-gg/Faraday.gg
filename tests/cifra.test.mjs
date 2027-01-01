@@ -8,8 +8,9 @@ const app=fs.readFileSync(new URL('../dist/app.js',import.meta.url),'utf8'),duel
 const from=app.indexOf('// La casilla de la cifra, la misma'),to=app.indexOf('function submitGuess');
 assert.ok(from>0&&to>from,'dist/app.js ya no tiene la casilla de la cifra donde se esperaba');
 
-function page(language='es-ES'){
-  const listeners=[],ctx={navigator:{language},Intl,Event:class{constructor(type){this.type=type}},document:{addEventListener:(type,run)=>listeners.push(run)}};
+const etiqueta=(s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v); // La de dist/i18n.js cuando se juega en español.
+function page(language='es-ES',idioma='es'){
+  const listeners=[],ctx={navigator:{language},I18n:{idioma},Intl,Event:class{constructor(type){this.type=type}},document:{addEventListener:(type,run)=>listeners.push(run)}};
   vm.createContext(ctx);vm.runInContext(app.slice(from,to),ctx,{filename:'dist/app.js'});
   // Un campo que se porta como el del navegador: avisa antes de cambiar (beforeinput), cambia y avisa después (input).
   function field(){
@@ -104,18 +105,18 @@ for(const shown of ['1.500','1.500,5','0,5','400,','253.995.433.789.954']){const
 // Lo que se envía: la coma final sobra, y sin una cifra mayor que cero no hay respuesta.
 for(const [text,number] of [['400,',400],['12,',12],['1.500,5',1500.5],['739.9',739.9],['0,5',.5],['',null],[',',null],['0',null],['0,00',null],['   ',null]])assert.equal(spain.parse(text),number,`«${text}»`);
 // El duelo usa la misma casilla y la misma cuenta.
-assert.match(duel,/formatEstimateInput\(event\.target\)/);assert.match(duel,/parseGuess\(\$\('#duel-guess'\)\.value\)/);
+assert.match(duel,/formatEstimateInput\(event\.target\)/);assert.match(duel,/parseGuess\(\$\('#duel-guess'\)\?\.value/);
 
 // Lo que oye quien usa lector de pantalla: la moneda por su nombre y una frase para cuando se queda corto y otra para cuando se pasa.
 {
-  const ctx={spotOn:(a,b)=>a===b,score:(a,b)=>Math.max(a/b,b/a),times:f=>String(Math.round(f*10)/10).replace('.',',')+'×'};
+  const ctx={tApp:etiqueta,spotOn:(a,b)=>a===b,score:(a,b)=>Math.max(a/b,b/a),times:f=>String(Math.round(f*10)/10).replace('.',',')+'×'};
   vm.createContext(ctx);
   vm.runInContext(app.slice(app.indexOf('const hablado='),app.indexOf('function announceView'))+';this.hablado=hablado;this.distancia=distancia',ctx);
   assert.equal(ctx.hablado('Pista desbloqueada: −100 ≈'),'Pista desbloqueada: −100 faradios');
   assert.equal(ctx.hablado('+1 ≈ · tienes 1.001 ≈'),'+1 faradio · tienes 1.001 faradios');
   assert.equal(ctx.hablado('Real ≈ 1.500'),'Real ≈ 1.500','«≈» delante de una cifra es «unos», no la moneda');
   // El aviso flotante: el signo se ve y lo que se oye concuerda con la cantidad.
-  const line=app.split('\n').find(text=>text.includes('toast.innerHTML=')),said=message=>{const toast={};new Function('toast','message','escapeHtml',line)(toast,message,String);return toast.innerHTML.replace(/<span aria-hidden="true">≈<\/span>/g,'').replace(/<[^>]+>/g,'').replace(/ +/g,' ')};
+  const line=app.split('\n').find(text=>text.includes('toast.innerHTML=')),said=message=>{const toast={};new Function('toast','message','escapeHtml','tApp',line)(toast,message,String,etiqueta);return toast.innerHTML.replace(/<span aria-hidden="true">≈<\/span>/g,'').replace(/<[^>]+>/g,'').replace(/ +/g,' ')};
   assert.equal(said('+1 ≈ · tienes 1.001 ≈'),'+1 faradio · tienes 1.001 faradios');
   assert.equal(ctx.distancia(300,158),'Te has pasado: 1,9 veces la cifra real.');
   assert.equal(ctx.distancia(79,158),'Por debajo, a 2 veces.');
@@ -136,6 +137,36 @@ assert.match(duel,/formatEstimateInput\(event\.target\)/);assert.match(duel,/par
   const long=fit('740.000.000');assert.ok(long.size<30&&11*long.size*.5<=160&&!long.stacked);assert.equal(long.height,'52px');assert.equal(long.row,'62.2px','Con la unidad en dos líneas la fila tampoco baila al escribir');
   const huge=fit('999.999.999.999.000');assert.ok(huge.stacked&&huge.row===''&&19*huge.size*.5<=320);
   assert.match(app,/watchFigure\(input\);dicho=''/);assert.match(duel,/watchFigure\?\.\(\$\('#duel-guess'\)\)/);
+}
+
+// En inglés, los signos al revés: la coma agrupa y el punto es el decimal. El número que se envía es el mismo.
+{
+  const usa=page('en-US','en'),madrid=page('es-ES','en');
+  for(const where of [usa,madrid]){
+    for(const [text,shown,number] of [['739.9','739.9',739.9],['1500000','1,500,000',1500000],['1234.5','1,234.5',1234.5],['1,500,000','1,500,000',1500000],['1,500.5','1,500.5',1500.5],['1.500','1.500',1.5],['.5','.5',.5],['1.','1.',1]])assert.deepEqual(typed(text,where),[shown,number],text);
+    for(const [text,shown,number] of [['1,500','1,500',1500],['1,234,567.8','1,234,567.8',1234567.8],['1.234,56','1,234.56',1234.56],['28.3 times','28.3',28.3]]){const one=where.field().paste(text);assert.deepEqual([one.shown,one.number],[shown,number],'Pegar '+text)}
+    const dot=where.field().type('1234567');dot.go(6).back();assert.equal(dot.shown,'123,567','Detrás de la coma de miles, borra el 4');assert.equal(dot.at,3);
+  }
+  assert.deepEqual(typed('1,500',usa),['1,500',1500]);assert.deepEqual(typed('1,500',madrid),['1.500',1.5],'Quien solo tiene la coma en el teclado la usa de decimal');
+  // Con las mismas teclas (el punto por la coma), el mismo número que en español.
+  let seed=11;const random=()=>(seed=seed*16807%2147483647)/2147483647,turn=text=>text.replace(/[.,]/g,sign=>sign==='.'?',':'.');
+  for(let i=0;i<1500;i++){const text=Array.from({length:1+Math.floor(random()*9)},()=>random()<.15?'.':random()<.15?',':String(Math.floor(random()*10))).join(''),es=spain.field().type(text),en=usa.field().type(turn(text));assert.equal(en.shown,turn(es.shown),text);assert.equal(en.number,es.number,text)}
+}
+// La calculadora: en inglés entiende y enseña «800,000 × 2.5», y guarda la operación a la española.
+{
+  const start=app.indexOf('function calcCompact'),end=app.indexOf('function insertInNote'),signs=app.slice(app.indexOf('const INGLÉS='),app.indexOf('const DOT_THOUSANDS')),paste=app.match(/^const calcPasted=.*$/m)[0];assert.ok(start>0&&end>start&&signs);
+  const calculator=idioma=>{
+    const input={value:'',selectionStart:0,selectionEnd:0,focus(){},setSelectionRange(a,b){this.selectionStart=a;this.selectionEnd=b}},output={replaceChildren(){}},ctx={I18n:{idioma},Intl,tApp:etiqueta,workspaceData:{history:[]},saveWorkspace(){},renderHistory(){},matchMedia:()=>({matches:false}),document:{createElement:()=>({})},$:selector=>selector==='#scratch-expression'?input:output};
+    vm.createContext(ctx);vm.runInContext(signs+app.slice(start,end)+paste+';this.pega=text=>pressCalcKey(calcPasted(otraForma(text)))',ctx);
+    return {input,output,ctx,press(keys){for(const key of keys)ctx.pressCalcKey(key);return input.value}};
+  };
+  const es=calculator('es'),en=calculator('en'),keys=[...'800000×2,5'];
+  assert.equal(es.press(keys),'800.000 × 2,5');assert.equal(en.press(keys),'800,000 × 2.5');
+  assert.equal(es.press('='),'2.000.000');assert.equal(en.press('='),'2,000,000');
+  for(const one of [es,en])assert.equal(JSON.stringify(one.ctx.workspaceData.history),'[{"expression":"800.000 × 2,5","result":2000000}]');
+  assert.equal(en.press(['C',...'10÷4=']),'2.5');assert.equal(es.press(['C',...'10÷4=']),'2,5');
+  for(const [text,shown] of [['1,500.5','1,500.5'],['1,500','1,500'],['2.5','2.5']]){en.press('C');en.ctx.pega(text);assert.equal(en.input.value,shown)}
+  en.press('C');en.press('1234567');en.input.setSelectionRange(6,6);assert.equal(en.press('⌫'),'123,567');
 }
 
 console.log('cifra: OK');

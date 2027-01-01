@@ -1,0 +1,144 @@
+{
+  "id": "2027-03-21",
+  "theme": "The Maya, abysses and atoms",
+  "questions": {
+    "jornada-2027-03-21-1": {
+      "revision": 1,
+      "tag": "Two planners at once",
+      "title": "The Maya kept two calendars at once, one of 260 days and one of 365. How many years go by before they line up again?",
+      "detail": "Both start together on the same day and neither one stops. We count years of 365 days. Imagine keeping track of birthdays with two planners.",
+      "unit": "years",
+      "math": "The first number that's a multiple of both 260 and 365 is 18,980 days. Divided by 365: 52 years.",
+      "assumptions": "These are years of exactly 365 days, with no leap years, like those of the Maya haab calendar. The 260-day one is called the tzolkin.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "National Museum of the American Indian, Smithsonian · The Maya Calendar System",
+          "fact": "A combination of the 260-day and 365-day calendars doesn't repeat until 18,980 days have passed, which is 52 years of 365."
+        }
+      ],
+      "reasoning": {
+        "heading": "Two wheels turning together",
+        "steps": [
+          "Picture two gears, with 260 and 365 teeth. If they had nothing in common, they'd take 260 years to get back to the starting point.",
+          "But both numbers divide by 5, and that makes the wait five times shorter: 260 ÷ 5.",
+          "That's 52 years. In Maya tradition, that's the age when you reach the wisdom of the elders. There's still hope."
+        ]
+      },
+      "calc": {
+        "intro": "We find the first day when both end at once and turn it into years.",
+        "rows": [
+          {
+            "label": "Ritual calendar",
+            "value": "260 days"
+          },
+          {
+            "label": "Solar calendar",
+            "value": "× 365 days"
+          },
+          {
+            "label": "Common divisor",
+            "value": "÷ 5"
+          },
+          {
+            "label": "Days in each year",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Years until they line up"
+      }
+    },
+    "jornada-2027-03-21-2": {
+      "revision": 1,
+      "tag": "Everest goes for a dip",
+      "title": "If you put Everest in the deepest part of the Mariana Trench, how many meters of water would there be above the summit?",
+      "detail": "We stand it on the seabed at its full official height. It's the only way up that calls for a swimsuit.",
+      "unit": "meters",
+      "math": "10,935 meters of trench − 8,848.86 meters of mountain = 2,086 meters.",
+      "assumptions": "The depth is the one published in 2021 from submarine dives, with a margin of 6 meters. Measurements made with sound range from about 10,920 to 10,984 meters. Everest's height is the official one, above sea level.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "NOAA, Deep-Sea Research · Revised depth of the Challenger Deep",
+          "fact": "The deepest point observed in the Challenger Deep is at 10,935 meters, with a margin of 6 meters."
+        },
+        {
+          "title": "The Kathmandu Post · 8,848.86 metres. That's the height of Mt Everest now",
+          "fact": "Everest's official height, announced by Nepal and China in 2020, is 8,848.86 meters."
+        }
+      ],
+      "reasoning": {
+        "heading": "A mountain in over its head",
+        "steps": [
+          "Everest is around 8,800 meters: it's the tallest mountain above sea level.",
+          "The trench is deeper still: almost 11 kilometers of water, straight down.",
+          "There are 2,086 meters to spare. The summit would be more than two kilometers below the surface, and with no lines at last."
+        ]
+      },
+      "calc": {
+        "intro": "We subtract the mountain from the depth.",
+        "rows": [
+          {
+            "label": "Depth of the trench",
+            "value": "10,935 m"
+          },
+          {
+            "label": "Height of Everest",
+            "value": "− 8,848.86 m"
+          }
+        ],
+        "result": "Meters of water above"
+      }
+    },
+    "jornada-2027-03-21-3": {
+      "revision": 1,
+      "tag": "Zooming in too far",
+      "title": "The Atomium in Brussels is an iron crystal enlarged 165 billion times. At that scale, how many kilometers across would a red blood cell be?",
+      "detail": "It's that building with nine shiny balls joined by tubes, 102 meters tall. We measure the red blood cell from side to side. Warning: it wasn't going to fit in Brussels.",
+      "unit": "km",
+      "math": "7.5 thousandths of a millimeter × 165 billion = 1,237.5 km.",
+      "assumptions": "We take a human red blood cell 7.5 thousandths of a millimeter across. They normally measure between 7 and 8, which would make it between 1,155 and 1,320 km.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Atomium · History (archived copy of the official website)",
+          "fact": "The Atomium is 102 meters tall and represents an elementary iron crystal enlarged 165 billion times."
+        },
+        {
+          "title": "Lecturio · Erythrocytes: Histology",
+          "fact": "A red blood cell is 7.5 microns in diameter."
+        },
+        {
+          "title": "HORIBA · Erythrocyte (typical shape)",
+          "fact": "The typical size of a red blood cell is 7 to 8 microns."
+        }
+      ],
+      "reasoning": {
+        "heading": "Small, but not that small",
+        "steps": [
+          "A millimeter enlarged that much would measure 165,000 kilometers, almost half the distance to the Moon.",
+          "About 133 red blood cells in a row fit in one millimeter.",
+          "Each one would be 1,237.5 kilometers across. Compared with an atom, your blood is enormous."
+        ]
+      },
+      "calc": {
+        "intro": "We enlarge the red blood cell as much as the crystal.",
+        "rows": [
+          {
+            "label": "Red blood cell",
+            "value": "7.5 microns"
+          },
+          {
+            "label": "Atomium enlargement",
+            "value": "× 165 billion"
+          },
+          {
+            "label": "Microns per kilometer",
+            "value": "÷ 1,000,000,000"
+          }
+        ],
+        "result": "Kilometers of red blood cell"
+      }
+    }
+  }
+}

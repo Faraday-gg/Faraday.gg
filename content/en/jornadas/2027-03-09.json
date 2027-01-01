@@ -1,0 +1,135 @@
+{
+  "id": "2027-03-09",
+  "theme": "Mules, silk and fastballs",
+  "questions": {
+    "jornada-2027-03-09-1": {
+      "revision": 1,
+      "tag": "The other heroines",
+      "title": "San Martín crossed the Andes in 1817 with thousands of men. How many mules did he gather for each one?",
+      "detail": "He was the general who led Argentina's fight for independence. We count all the men: those who fought and those who carried the load. There were horses too, but they don't count. The mules didn't sign any war dispatches.",
+      "unit": "mules",
+      "math": "3,987 fighters + 1,392 support men = 5,379 men. 10,600 mules ÷ 5,379 = 2.0.",
+      "assumptions": "These are the mules gathered for the campaign. Other sources count 9,281 at departure, which would make it 1.7 per man.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Academia Nacional de la Historia (Argentina) · How the Army of the Andes was organized",
+          "fact": "The army had 3,987 fighters and 1,392 support men, and gathered 10,600 mules, 2,000 of them pack mules."
+        }
+      ],
+      "reasoning": {
+        "heading": "An army with long ears",
+        "steps": [
+          "Everyone crossed on a mule, so you need at least one per man.",
+          "Add the pack mules and the spares: there's nowhere to change mules in the mountains.",
+          "It comes to almost two each. San Martín was in command in the Andes, but the mules had the majority."
+        ]
+      },
+      "calc": {
+        "intro": "We split the mules among all the men.",
+        "rows": [
+          {
+            "label": "Mules gathered",
+            "value": "10,600"
+          },
+          {
+            "label": "Fighters and support men",
+            "value": "÷ 5,379"
+          }
+        ],
+        "result": "Mules per man"
+      }
+    },
+    "jornada-2027-03-09-2": {
+      "revision": 1,
+      "tag": "Hanging by a thread",
+      "title": "How many silkworm cocoons would it take for their thread, stretched out, to reach from sea level to the top of Everest?",
+      "detail": "Each cocoon is a single wound-up thread, and we take one of average length. We tie each thread to the next and pull upward. Climbing it is not recommended.",
+      "unit": "cocoons",
+      "math": "(600 + 1,500) ÷ 2 = 1,050 meters per cocoon. 8,848.86 ÷ 1,050 = 8.4 cocoons.",
+      "assumptions": "The thread in a cocoon is 600 to 1,500 meters long, depending on the breed of silkworm. We take the midpoint. The industry uses around 80%; here we count all of it.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "FAO · Silk reeling and testing manual",
+          "fact": "The thread in a cocoon has a total length of between 600 and 1,500 meters."
+        },
+        {
+          "title": "Nepali Times · Mt Everest grows by 86cm",
+          "fact": "Nepal and China announced a height of 8,848.86 meters in 2020."
+        }
+      ],
+      "reasoning": {
+        "heading": "A handful for Everest",
+        "steps": [
+          "A cocoon fits between two fingers, but its thread is incredibly fine and very long: around a kilometer.",
+          "Everest is almost 9 kilometers high, so you'll need about 9 cocoons.",
+          "At 1,050 meters per cocoon it comes to 8.4. The tallest mountain in the world fits in your pocket."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the height by the thread in one cocoon.",
+        "rows": [
+          {
+            "label": "Height of Everest",
+            "value": "8,848.86 m"
+          },
+          {
+            "label": "Thread in an average cocoon",
+            "value": "÷ 1,050 m"
+          }
+        ],
+        "result": "Cocoons"
+      },
+      "image": {
+        "alt": "A large pile of yellow silkworm cocoons on a cloth, with a metal bowl on top"
+      }
+    },
+    "jornada-2027-03-09-3": {
+      "revision": 1,
+      "tag": "Don't blink",
+      "title": "How many seconds would the fastest jai alai ball ever take to cross a soccer field from end to end?",
+      "detail": "Jai alai is the Basque ball game in which you hurl the ball with a curved basket. The record belongs to a Spaniard, Ibon Aldazabal. The field is 105 meters long and we assume the ball doesn't slow down. Use decimals.",
+      "unit": "seconds",
+      "math": "305.77 km/h ÷ 3.6 = 84.9 meters per second. 105 ÷ 84.9 = 1.24 seconds.",
+      "assumptions": "Guinness record from 2017, still standing when this question was checked. In reality the air would slow the ball and it would take a little longer.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Guinness World Records · Fastest Jai-Alai (Pelota) throw",
+          "fact": "Ibon Aldazabal threw the ball at 305.77 km/h on November 24, 2017."
+        },
+        {
+          "title": "FIFA · Pitch dimensions and surrounding areas",
+          "fact": "FIFA recommends a playing field of 105 × 68 meters."
+        }
+      ],
+      "reasoning": {
+        "heading": "Too fast for the goalkeeper",
+        "steps": [
+          "A car on the highway, at 108 km/h, covers 30 meters per second.",
+          "The ball goes almost three times as fast: about 85 meters every second.",
+          "It crosses the 105 meters in 1.24 seconds. The goalkeeper would still be lining up the wall."
+        ]
+      },
+      "calc": {
+        "intro": "We turn the speed into meters per second and divide.",
+        "rows": [
+          {
+            "label": "Length of the field",
+            "value": "105 m"
+          },
+          {
+            "label": "Record speed",
+            "value": "÷ 305.77 km/h"
+          },
+          {
+            "label": "From m/s to km/h",
+            "value": "× 3.6"
+          }
+        ],
+        "result": "Seconds"
+      }
+    }
+  }
+}

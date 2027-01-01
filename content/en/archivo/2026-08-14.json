@@ -1,0 +1,122 @@
+{
+  "id": "2026-08-14",
+  "theme": "A reef, the Trevi Fountain, and Hubble",
+  "questions": {
+    "archivo-2026-08-14-1": {
+      "revision": 1,
+      "tag": "Long-distance dive",
+      "title": "Swimming nonstop at 2 km/h, how many days would it take you to cover the length of the Great Barrier Reef?",
+      "detail": "Swim from one end of the reef to the other at 2 km/h, 24 hours a day, without sleeping or stopping to say hi to the clownfish.",
+      "unit": "days",
+      "math": "The Great Barrier Reef is about 2,300 km long. At 2 km/h that's 1,150 hours; at 24 h a day, about 47.9 days.",
+      "assumptions": "The reference length is how far the marine park stretches along the coast. It isn't a measured sailing route or the sum of all the reefs. We ignore currents, stops, and detours.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Great Barrier Reef Marine Park Authority · Marine park facts",
+          "fact": "The marine park stretches about 2,300 km along the Queensland coast."
+        }
+      ],
+      "reasoning": {
+        "heading": "Turn your speed into kilometers per day",
+        "steps": [
+          "The park authority gives about 2,300 km from end to end along the coast. This isn't about swimming around the edge of every reef.",
+          "If you kept up 2 km/h for 24 hours, you'd cover 48 km a day. Dividing 2,300 by 48 gives almost 48 days.",
+          "Swimming just 12 hours a day, you'd cover 24 km daily and take about 96 days. Halve the daily hours and you double the days."
+        ]
+      },
+      "calc": {
+        "intro": "Take the length of the marine park and assume a constant swimming speed.",
+        "rows": [
+          {
+            "label": "Length of the marine park",
+            "value": "≈ 2,300 km"
+          },
+          {
+            "label": "Swimming speed",
+            "value": "÷ 2 km/h"
+          },
+          {
+            "label": "Hours per day",
+            "value": "÷ 24 h/day"
+          }
+        ],
+        "result": "Result"
+      }
+    },
+    "archivo-2026-08-14-2": {
+      "revision": 2,
+      "tag": "Wishes in small change",
+      "title": "How many coins do tourists toss into the Trevi Fountain every day?",
+      "detail": "Assume all the money that ends up in the water is 50-cent euro coins. One coin, one wish; two, and you'll return to Rome with someone special.",
+      "unit": "coins",
+      "math": "In 2025, about €1.86 million was collected from the fountain. Over 365 days that's about €5,096 a day; at €0.50 per coin, about 10,192 coins a day.",
+      "assumptions": "An average coin of 50 cents, which is an assumption, and an even spread over the year. Coins of every value and country land in the fountain. The total is for 2025 and changes from year to year.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Affaritaliani · Where the Trevi Fountain coins end up",
+          "fact": "According to a June 2026 report by the charity Caritas, €1.86 million landed in the fountain in 2025 and a little over €1.93 million in 2024."
+        },
+        {
+          "title": "LRT · Millions from the Trevi Fountain go to people in need",
+          "fact": "The fountain money handed to Caritas in Rome came to €1.86 million in 2025."
+        }
+      ],
+      "reasoning": {
+        "heading": "From euros a year to coins a day",
+        "steps": [
+          "The fountain takes in almost two million euros a year. Spread over 365 days, that's about €5,000 a day.",
+          "If the average coin is worth 50 cents, each euro is two coins: about 10,000 a day.",
+          "At 1.86 million a year, you get 10,192 coins a day. If they were all 10-cent coins, the number would be five times higher: it all hinges on the value of the coin."
+        ]
+      },
+      "calc": {
+        "intro": "Divide a year's haul by the days and convert to coins.",
+        "rows": [
+          {
+            "label": "Money collected in 2025",
+            "value": "€1,860,000"
+          },
+          {
+            "label": "Days in the year",
+            "value": "÷ 365"
+          },
+          {
+            "label": "Average value of a coin",
+            "value": "÷ €0.50"
+          }
+        ],
+        "result": "10,192 coins a day"
+      }
+    },
+    "archivo-2026-08-14-3": {
+      "revision": 1,
+      "tag": "Reel-time orbits",
+      "title": "How many times does the Hubble telescope orbit Earth while you watch the Godfather trilogy?",
+      "detail": "Watch all three Godfather movies back to back, in their theatrical cuts, while Hubble circles Earth. It's an offer the telescope can't refuse.",
+      "unit": "orbits",
+      "math": "The three Godfather movies add up to 539 minutes. Hubble takes 94 minutes per orbit: 539 ÷ 94 ≈ 5.7 orbits.",
+      "assumptions": "We add up the running times of the three movies with no breaks. Hubble's orbital period shifts a little over the years because its orbit is slowly dropping.",
+      "confidence": "Documented figure + division",
+      "sources": [
+        {
+          "title": "Wikipedia · The Godfather (film series)",
+          "fact": "The three movies add up to 539 minutes."
+        },
+        {
+          "title": "Wikipedia · Hubble Space Telescope",
+          "fact": "Orbital period of 94.0 minutes."
+        }
+      ],
+      "reasoning": {
+        "heading": "Movie minutes vs. orbit minutes",
+        "steps": [
+          "The Godfather runs almost three hours, the second a bit longer, and the third close to three: about 9 hours in total.",
+          "Hubble takes an hour and a half per orbit. 9 hours divided by 1.5 gives about 6 orbits.",
+          "With 539 minutes of trilogy and 94 minutes per orbit, you get 5.7 orbits: Hubble sees almost six sunrises while Michael Corleone gets up to no good."
+        ]
+      }
+    }
+  }
+}

@@ -16,6 +16,8 @@ Un archivo por tema: qué es, dónde está, cómo funciona, qué no se puede rom
 | [plus](plus.md) | Faraday Plus, anuncios y continuaciones |
 | [contenido](contenido.md) | Jornadas, bancos, publicación y generación diaria |
 | [app-iphone](app-iphone.md) | La app de iPhone |
+| [idiomas](idiomas.md) | Español e inglés: cómo se marca un texto, dónde va la traducción y cómo se comprueba |
+| [idiomas-glosario](idiomas-glosario.md) | Términos del juego en inglés, estilo y cómo se escriben las cifras |
 
 Para saber qué hace un archivo concreto, [ARQUITECTURA.md](../../ARQUITECTURA.md). Por qué algo es así, [decisiones](../decisiones/README.md).
 

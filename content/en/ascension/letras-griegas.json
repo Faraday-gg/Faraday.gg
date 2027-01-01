@@ -1,0 +1,38 @@
+{
+  "es": "¿Qué letra del alfabeto griego reconoces?",
+  "title": "Which letter of the Greek alphabet do you know?",
+  "description": "Type the usual name of any of its 24 letters.",
+  "answers": {
+    "Alfa": "Alpha",
+    "Beta": "Beta",
+    "Delta": "Delta",
+    "Omega": "Omega",
+    "Épsilon": "Epsilon",
+    "Gamma": "Gamma",
+    "Pi": "Pi",
+    "Sigma": "Sigma",
+    "Zeta": "Zeta",
+    "Eta": "Eta",
+    "Iota": "Iota",
+    "Kappa": "Kappa",
+    "Lambda": "Lambda",
+    "Ómicron": "Omicron",
+    "Phi": "Phi",
+    "Psi": "Psi",
+    "Tau": "Tau",
+    "Theta": "Theta",
+    "Chi": "Chi",
+    "Ípsilon": "Upsilon",
+    "Mu": "Mu",
+    "Nu": "Nu",
+    "Rho": "Rho",
+    "Xi": "Xi"
+  },
+  "excludedGuesses": [
+    "Koppa",
+    "Qoppa"
+  ],
+  "sources": [
+    "Unicode: Greek letter repertoire"
+  ]
+}

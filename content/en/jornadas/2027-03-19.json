@@ -1,0 +1,131 @@
+{
+  "id": "2027-03-19",
+  "theme": "Skips, hugs and sucres",
+  "questions": {
+    "jornada-2027-03-19-1": {
+      "revision": 1,
+      "tag": "Skipping is allowed",
+      "title": "“Hopscotch,” the novel by Argentina's Julio Cortázar, has 155 chapters. How many can you skip with the author's permission?",
+      "detail": "The novel opens with instructions for reading it, and one of the options is to stop long before the end. At school this doesn't work with any other book.",
+      "unit": "chapters",
+      "math": "155 chapters − the 56 in the first reading = 99.",
+      "assumptions": "We count the first of the two readings Cortázar proposes, from chapter 1 to 56 in order. The second starts at 73 and jumps around.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Biografías y Vidas · Hopscotch, by Julio Cortázar",
+          "fact": "The third part, “Expendable Chapters,” runs from chapter 57 to 155."
+        },
+        {
+          "title": "La Colmena, Universidad Autónoma del Estado de México · Article on Hopscotch",
+          "fact": "The linear reading ends at chapter 56, and after that “the reader may ignore what follows with a clean conscience.”"
+        }
+      ],
+      "reasoning": {
+        "heading": "Every student's dream",
+        "steps": [
+          "The book came out in 1963 with a “Table of Instructions” proposing two ways to read it.",
+          "The first ends at chapter 56. The rest, says Cortázar, can be ignored “with a clean conscience.”",
+          "That's 99 chapters, almost two out of every three. Mind you, many are very short, and skipping them means missing the game."
+        ]
+      },
+      "calc": {
+        "intro": "We subtract the chapters in the first reading.",
+        "rows": [
+          {
+            "label": "Chapters in the novel",
+            "value": "155"
+          },
+          {
+            "label": "Chapters in the first reading",
+            "value": "− 56"
+          }
+        ],
+        "result": "Expendable chapters"
+      }
+    },
+    "jornada-2027-03-19-2": {
+      "revision": 1,
+      "tag": "Group hug",
+      "title": "How many people holding hands does it take to circle the trunk of the Tule Tree, in Oaxaca, Mexico?",
+      "detail": "It's the living tree with the widest trunk in the world, according to Guinness, among those with a single trunk. Each person covers 1.65 meters with their arms outstretched. The tree doesn't hug back.",
+      "unit": "people",
+      "math": "36.18 meters around ÷ 1.65 meters per person = 21.9.",
+      "assumptions": "This is the 2005 measurement, with a tape pulled tight 1.3 meters off the ground. The sign in the village says it's 58 meters around: with that figure it would be about 35 people. The 1.65 meters is an assumption for adults.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Guinness World Records · Greatest circumference trunk on a living tree",
+          "fact": "In 2005, a tape pulled tight around the trunk at a height of 1.3 meters read 36.18 meters."
+        }
+      ],
+      "reasoning": {
+        "heading": "Two soccer teams and a tree",
+        "steps": [
+          "The trunk is around 10 meters from side to side: it wouldn't fit in most living rooms.",
+          "The distance around is a bit more than triple: 30-something meters. With the tape around it, it was 36.",
+          "At 1.65 meters per person it comes to 21.9. With the 22 players in a match, the hug is complete."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the distance around by one person's outstretched arms.",
+        "rows": [
+          {
+            "label": "Distance around the trunk",
+            "value": "36.18 m"
+          },
+          {
+            "label": "Outstretched arms",
+            "value": "÷ 1.65 m"
+          }
+        ],
+        "result": "People in the hug"
+      },
+      "image": {
+        "alt": "The enormous Tule Tree next to the white church of Santa María del Tule, in Oaxaca"
+      }
+    },
+    "jornada-2027-03-19-3": {
+      "revision": 1,
+      "tag": "Pocket-sized millionaires",
+      "title": "When Ecuador switched from the sucre to the dollar, in 2000, how many dollars did you get for a million sucres?",
+      "detail": "The law set a single exchange rate for the whole country. A clue: the year before there were already 50,000-sucre bills, and they didn't go far.",
+      "unit": "dollars",
+      "math": "1,000,000 sucres ÷ 25,000 sucres per dollar = 40 dollars.",
+      "assumptions": "We use the fixed rate in the law of March 2000. These are dollars of the time, not adjusted to today's prices.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Ministerio de Finanzas del Ecuador · Law for the Economic Transformation of Ecuador",
+          "fact": "The Central Bank will exchange sucres at a fixed and unalterable rate of 25,000 per dollar."
+        },
+        {
+          "title": "Primicias · Dollarization turns a quarter of a century old in Ecuador",
+          "fact": "Ecuador went as far as issuing a 50,000-sucre bill; in late 1999, a baguette cost as much as 5,000."
+        }
+      ],
+      "reasoning": {
+        "heading": "A million that fit in your wallet",
+        "steps": [
+          "In late 1999 a loaf of bread cost as much as 5,000 sucres. If that was about 20 US cents, each dollar was worth 25,000.",
+          "The 50,000 bill came to just two dollars, and 20 of them were enough to make a million.",
+          "The whole million was 40 dollars. Behind it was a very harsh crisis, in which many families saw a lifetime of savings shrink."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the million by the sucres a dollar was worth.",
+        "rows": [
+          {
+            "label": "Sucres to exchange",
+            "value": "1,000,000"
+          },
+          {
+            "label": "Sucres per dollar",
+            "value": "÷ 25,000"
+          }
+        ],
+        "result": "Dollars"
+      }
+    }
+  }
+}

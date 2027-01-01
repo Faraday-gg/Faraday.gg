@@ -1,0 +1,194 @@
+{
+  "es": "¿Qué moneda actual lleva «dólar», «peso» o «franco» en su nombre?",
+  "title": "Which current currency has “dollar,” “peso” or “franc” in its name?",
+  "description": "Currencies that are legal tender on December 26, 2026 count. Name the specific currency or type its ISO code: “CFA franc” alone isn't enough, because there are two.",
+  "answers": {
+    "dólar estadounidense": {
+      "name": "US dollar",
+      "aliases": [
+        "American dollar",
+        "United States dollar"
+      ]
+    },
+    "peso argentino": {
+      "name": "Argentine peso",
+      "aliases": [
+        "Argentinian peso"
+      ]
+    },
+    "peso chileno": "Chilean peso",
+    "peso colombiano": "Colombian peso",
+    "peso mexicano": "Mexican peso",
+    "dólar australiano": "Australian dollar",
+    "dólar canadiense": "Canadian dollar",
+    "franco suizo": "Swiss franc",
+    "peso cubano": "Cuban peso",
+    "peso dominicano": "Dominican peso",
+    "peso uruguayo": "Uruguayan peso",
+    "dólar bahameño": {
+      "name": "Bahamian dollar",
+      "aliases": [
+        "Bahamas dollar"
+      ]
+    },
+    "dólar barbadense": {
+      "name": "Barbadian dollar",
+      "aliases": [
+        "Barbados dollar"
+      ]
+    },
+    "dólar beliceño": {
+      "name": "Belize dollar",
+      "aliases": [
+        "Belizean dollar"
+      ]
+    },
+    "dólar bermudeño": {
+      "name": "Bermudian dollar",
+      "aliases": [
+        "Bermuda dollar"
+      ]
+    },
+    "dólar bruneano": {
+      "name": "Brunei dollar",
+      "aliases": [
+        "Bruneian dollar"
+      ]
+    },
+    "dólar de las Islas Caimán": {
+      "name": "Cayman Islands dollar",
+      "aliases": [
+        "Cayman dollar",
+        "Caymanian dollar"
+      ]
+    },
+    "dólar del Caribe Oriental": {
+      "name": "Eastern Caribbean dollar",
+      "aliases": [
+        "East Caribbean dollar"
+      ]
+    },
+    "dólar de Trinidad y Tobago": {
+      "name": "Trinidad and Tobago dollar",
+      "aliases": [
+        "Trinidadian dollar",
+        "Trinidad & Tobago dollar"
+      ]
+    },
+    "dólar guyanés": {
+      "name": "Guyanese dollar",
+      "aliases": [
+        "Guyana dollar"
+      ]
+    },
+    "dólar hongkonés": "Hong Kong dollar",
+    "dólar jamaicano": "Jamaican dollar",
+    "dólar liberiano": "Liberian dollar",
+    "dólar neozelandés": {
+      "name": "New Zealand dollar",
+      "aliases": [
+        "Kiwi dollar"
+      ]
+    },
+    "dólar singapurense": {
+      "name": "Singapore dollar",
+      "aliases": [
+        "Singaporean dollar"
+      ]
+    },
+    "franco CFA de África Central": {
+      "name": "Central African CFA franc",
+      "aliases": [
+        "Central African franc"
+      ]
+    },
+    "franco CFA de África Occidental": {
+      "name": "West African CFA franc",
+      "aliases": [
+        "West African franc"
+      ]
+    },
+    "franco congoleño": "Congolese franc",
+    "franco guineano": {
+      "name": "Guinean franc",
+      "aliases": [
+        "Guinea franc"
+      ]
+    },
+    "franco ruandés": {
+      "name": "Rwandan franc",
+      "aliases": [
+        "Rwanda franc"
+      ]
+    },
+    "nuevo dólar taiwanés": {
+      "name": "New Taiwan dollar",
+      "aliases": [
+        "Taiwan dollar",
+        "Taiwanese dollar"
+      ]
+    },
+    "peso filipino": {
+      "name": "Philippine peso",
+      "aliases": [
+        "Filipino peso"
+      ]
+    },
+    "dólar fiyiano": {
+      "name": "Fijian dollar",
+      "aliases": [
+        "Fiji dollar"
+      ]
+    },
+    "dólar namibio": {
+      "name": "Namibian dollar",
+      "aliases": [
+        "Namibia dollar"
+      ]
+    },
+    "dólar salomonense": {
+      "name": "Solomon Islands dollar",
+      "aliases": [
+        "Solomon dollar"
+      ]
+    },
+    "dólar surinamés": {
+      "name": "Surinamese dollar",
+      "aliases": [
+        "Suriname dollar"
+      ]
+    },
+    "franco burundés": {
+      "name": "Burundian franc",
+      "aliases": [
+        "Burundi franc"
+      ]
+    },
+    "franco CFP": {
+      "name": "CFP franc",
+      "aliases": [
+        "Pacific franc"
+      ]
+    },
+    "franco yibutiano": {
+      "name": "Djiboutian franc",
+      "aliases": [
+        "Djibouti franc"
+      ]
+    },
+    "franco comorense": {
+      "name": "Comorian franc",
+      "aliases": [
+        "Comoros franc"
+      ]
+    }
+  },
+  "excludedGuesses": [
+    "CFA franc"
+  ],
+  "sources": [
+    "Unicode CLDR 49.1: currencies by territory, with history",
+    "Unicode CLDR 49.1: Spanish currency names",
+    "ISO 4217: official list of current currencies"
+  ]
+}

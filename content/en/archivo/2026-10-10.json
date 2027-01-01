@@ -1,0 +1,99 @@
+{
+  "id": "2026-10-10",
+  "theme": "The Pantheon, dollars, and the Pony Express",
+  "questions": {
+    "archivo-2026-10-10-1": {
+      "revision": 1,
+      "tag": "Fill the dome",
+      "title": "How many liters of water would fill a sphere that fits exactly under the dome of Rome's Pantheon?",
+      "detail": "The Pantheon was designed to hold a perfect sphere, as wide as the distance from floor to oculus. Fill that imaginary sphere with water. Don't worry about the hole in the roof.",
+      "unit": "liters",
+      "math": "The inside diameter is 43.3 m, so the radius is 21.65 m. Volume = 4/3 × π × 21.65³ ≈ 42,507 m³. Each m³ holds 1,000 liters, giving about 42.5 million liters.",
+      "assumptions": "Use a perfect sphere with the rotunda's inside diameter. The actual building is a cylinder topped by a hemisphere, so it could hold more water.",
+      "confidence": "Documented figure + geometry",
+      "sources": [
+        {
+          "title": "Wikipedia · Pantheon, Rome",
+          "fact": "The height to the oculus equals the inside diameter, about 43 m. Elsewhere the article specifies 43.3 m."
+        }
+      ],
+      "reasoning": {
+        "heading": "The radius gets cubed",
+        "steps": [
+          "Picture a ball over 40 meters across, as tall as a 14-story building. Its volume is 4/3 × π × r³, roughly 4 × r³.",
+          "With a radius of about 20 m, r³ = 8,000 and 4 × 8,000 = 32,000 m³. That's tens of millions of liters.",
+          "The actual radius of 21.65 m gives about 42,507 m³, or 42.5 million liters. Add a meter to the radius and the result changes by 14%. When you cube it, every centimeter counts."
+        ]
+      },
+      "image": {
+        "alt": "Inside Rome's Pantheon, with the coffered dome and oculus towering over tiny visitors below"
+      }
+    },
+    "archivo-2026-10-10-2": {
+      "revision": 1,
+      "tag": "Worth your weight in cash",
+      "title": "How many dollars in $100 bills would weigh as much as a 70 kg person?",
+      "detail": "Pile crisp, dry $100 bills on one side of a scale, with no rubber bands or briefcases. On the other side, a 70 kg person finally worth their weight in gold… almost.",
+      "unit": "dollars",
+      "math": "A US bill weighs about 1 g regardless of denomination. 70 kg is 70,000 g, so you need 70,000 bills. At $100 each, 70,000 × 100 = $7,000,000.",
+      "assumptions": "One gram per bill is an official approximation. Used or damp bills would weigh a bit more.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "U.S. Currency Education Program (Federal Reserve) · Currency Facts",
+          "fact": "A bill weighs about 1 gram regardless of denomination."
+        }
+      ],
+      "reasoning": {
+        "heading": "One bill, one gram",
+        "steps": [
+          "A bill weighs about as much as a paper clip, roughly a gram.",
+          "70 kg is 70,000 g, so you need 70,000 bills. At $100 each, that's 7 million.",
+          "Exactly $7,000,000. Get paid your weight in $100 bills and you'd be a millionaire seven times over. Start the diet after you get paid."
+        ]
+      }
+    },
+    "archivo-2026-10-10-3": {
+      "revision": 1,
+      "tag": "Galloping relay",
+      "title": "How many relay horses would it take to cover the entire Pony Express route?",
+      "detail": "In 1860, riders switched horses every few miles to keep the mail galloping along. Use a fresh horse every 12.5 miles (about 20 km) over a 1,900-mile route.",
+      "unit": "horses",
+      "math": "The route from St. Joseph, Missouri, to Sacramento, California, ran nearly 1,900 miles (about 3,058 km). Change horses every 12.5 miles, midway through the NPS range of 10–15 miles. 1,900 ÷ 12.5 = 152 horses.",
+      "assumptions": "Use one horse per leg for a single one-way delivery, switching every 12.5 miles. The National Park Service (NPS) also lists 75 horses per one-way trip, a change every 25 miles. That conflicts with the same page's 10–15 miles. The service kept many more horses for two-way runs and reserves.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "National Park Service · Pony Express NHT maps",
+          "fact": "The historic route spans nearly 1,900 miles across eight states."
+        },
+        {
+          "title": "National Park Service · The First Ride",
+          "fact": "The Pony Express provided a fresh horse every 10–15 miles and a fresh rider every 75–100 miles. The page lists 75 horses for a one-way trip."
+        }
+      ],
+      "reasoning": {
+        "heading": "Break the route into galloping stretches",
+        "steps": [
+          "The route crossed half the US, about 2,000 miles. A horse can gallop only a few miles before tiring.",
+          "Switch every 10 miles and you need 200 horses. Switch every 20 and it's 100. Think well over a hundred.",
+          "Using the NPS distance of 1,900 miles and switching every 12.5 miles gives 152 horses for one trip. Every 10 miles would take 190 horses and every 15 would take about 127."
+        ]
+      },
+      "calc": {
+        "intro": "Divide the route into legs with a fresh horse for each.",
+        "rows": [
+          {
+            "label": "Route length",
+            "value": "1,900 miles"
+          },
+          {
+            "label": "Distance between changes, midpoint of 10–15 miles",
+            "value": "÷ 12.5 miles"
+          }
+        ],
+        "result": "152 horses"
+      }
+    }
+  }
+}

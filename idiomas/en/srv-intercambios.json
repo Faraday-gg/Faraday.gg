@@ -1,0 +1,20 @@
+{
+  "Jugador": "Player",
+  "Los intercambios no están disponibles ahora mismo.": "Trades aren't available right now.",
+  "Ese intercambio ya no está abierto.": "That trade is no longer open.",
+  "En ese intercambio ya hay dos jugadores.": "That trade already has two players.",
+  "Alguno de esos artículos ya no se puede intercambiar: no es tuyo o está anunciado en el mercado.": "One of those items can't be traded anymore: it isn't yours or it's listed on the Market.",
+  "Todavía no ha entrado nadie con tu código.": "No one has joined with your code yet.",
+  "La oferta ha cambiado: revísala antes de confirmar.": "The offer has changed: check it before you confirm.",
+  "Poned al menos un artículo.": "Add at least one item between you.",
+  "No se pudo hacer.": "We couldn't do that.",
+  "Se puede intercambiar desde el nivel {0}.": "You can trade from level {0}.",
+  "Se puede intercambiar con {0} días de cuenta: falta 1 día.": "You can trade once your account is {0} days old: 1 day to go.",
+  "Se puede intercambiar con {0} días de cuenta: faltan {1} días.": "You can trade once your account is {0} days old: {1} days to go.",
+  "Ya tienes {0} intercambios abiertos: cancela alguno.": "You already have {0} open trades: cancel one.",
+  "Ese código no es válido: son 6 letras y números.": "That code isn't valid: codes are 6 letters and numbers.",
+  "Intercambio no válido": "Invalid trade",
+  "Ese intercambio no existe.": "That trade doesn't exist.",
+  "Se pueden ofrecer hasta {0} artículos de colección, sin repetir.": "You can offer up to {0} collectibles, with no repeats.",
+  "Confirmación no válida": "Invalid confirmation"
+}

@@ -1,0 +1,90 @@
+{
+  "es": "¿Qué ave real tiene su propio emoji?",
+  "title": "Which real bird has its own emoji?",
+  "description": "Any real bird with an emoji counts. Versions of the same animal count together, like the different chicks.",
+  "answers": {
+    "gallina": {
+      "name": "chicken",
+      "aliases": [
+        "hen"
+      ]
+    },
+    "pájaro": "bird",
+    "pato": {
+      "name": "duck",
+      "aliases": [
+        "mallard"
+      ]
+    },
+    "pingüino": "penguin",
+    "pollito": {
+      "name": "chick",
+      "aliases": [
+        "baby chick",
+        "hatching chick"
+      ]
+    },
+    "águila": {
+      "name": "eagle",
+      "aliases": [
+        "bald eagle"
+      ]
+    },
+    "búho": "owl",
+    "gallo": {
+      "name": "rooster",
+      "aliases": [
+        "cock",
+        "cockerel"
+      ]
+    },
+    "loro": {
+      "name": "parrot",
+      "aliases": [
+        "macaw",
+        "parakeet",
+        "budgie"
+      ]
+    },
+    "paloma": {
+      "name": "dove",
+      "aliases": [
+        "pigeon"
+      ]
+    },
+    "cisne": "swan",
+    "flamenco": "flamingo",
+    "pavo": "turkey",
+    "pavo real": {
+      "name": "peacock",
+      "aliases": [
+        "peafowl"
+      ]
+    },
+    "oca": "goose",
+    "pájaro negro": {
+      "name": "blackbird",
+      "aliases": [
+        "crow",
+        "raven",
+        "black bird",
+        "rook"
+      ]
+    },
+    "dodo": {
+      "name": "dodo",
+      "aliases": [
+        "dodo bird"
+      ]
+    }
+  },
+  "excludedGuesses": [
+    "deer",
+    "eel",
+    "cow"
+  ],
+  "sources": [
+    "Unicode Emoji 18.0: official emoji list",
+    "CLDR 49.1: Spanish emoji names"
+  ]
+}

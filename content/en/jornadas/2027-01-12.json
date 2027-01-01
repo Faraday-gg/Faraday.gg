@@ -1,0 +1,143 @@
+{
+  "id": "2027-01-12",
+  "theme": "Lightning, libraries and a lake",
+  "questions": {
+    "jornada-2027-01-12-1": {
+      "revision": 1,
+      "tag": "No flashlight needed",
+      "title": "How many lightning flashes light up a single stormy night over the Catatumbo River in Venezuela?",
+      "detail": "Where this river meets Lake Maracaibo, there are storms about 300 nights a year. Sailors used them as a lighthouse.",
+      "unit": "flashes",
+      "math": "From 16 to 40 flashes a minute, about 28 on average, for 9 hours: 28 × 60 × 9 = 15,120.",
+      "assumptions": "We use the middle of the range and count the whole night, from seven in the evening to four in the morning. Some nights are calmer, and in some seasons the storm almost disappears.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Universidad del Zulia · Electro-atmospheric model of the lightning over the Catatumbo River",
+          "fact": "There are between 16 and 40 discharges a minute, and the display can be seen between 7 PM and 4 AM."
+        },
+        {
+          "title": "Bulletin of the American Meteorological Society · Where Are the Lightning Hotspots on Earth?",
+          "fact": "Nighttime thunderstorms form over Lake Maracaibo on an average of 297 days a year."
+        }
+      ],
+      "reasoning": {
+        "heading": "A flickering lamp",
+        "steps": [
+          "Half a flash per second is like having a faulty light bulb in the sky.",
+          "At about 30 a minute, that's 1,800 in an hour.",
+          "The nine hours add up to 15,120 flashes. Forget counting sheep there: they'd all be floodlit."
+        ]
+      },
+      "calc": {
+        "intro": "We multiply the flashes by the minutes in a night.",
+        "rows": [
+          {
+            "label": "Flashes per minute",
+            "value": "28"
+          },
+          {
+            "label": "Minutes in an hour",
+            "value": "× 60"
+          },
+          {
+            "label": "Hours of storm",
+            "value": "× 9"
+          }
+        ],
+        "result": "Flashes per night"
+      },
+      "image": {
+        "alt": "A branching bolt of lightning crosses the night sky over the Catatumbo"
+      }
+    },
+    "jornada-2027-01-12-2": {
+      "revision": 1,
+      "tag": "One room of Babel",
+      "title": "Reading one book a week, how many years would it take to finish a single room of Borges's Library of Babel?",
+      "detail": "In the Argentine writer's story there is an indefinite, perhaps infinite, number of rooms. Each has four walls with five shelves of 32 books. Almost none of them make any sense.",
+      "unit": "years",
+      "math": "4 walls × 5 shelves × 32 books = 640 books. At 52 a year: 12.3 years.",
+      "assumptions": "We use the measurements from the final version of the story. The challenge of reading one nonsensical book a week is our own idea.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Ciudad Seva · “The Library of Babel,” by Jorge Luis Borges",
+          "fact": "Each of the walls has five shelves, and each shelf holds thirty-two books of uniform format."
+        }
+      ],
+      "reasoning": {
+        "heading": "A drop of infinity",
+        "steps": [
+          "Borges describes the room with an architect's precision: twenty shelves in all, with 32 books on each.",
+          "That's 640 books. At 50 a year, you'd have read 500 in ten years.",
+          "The whole room takes 12.3 years. And the library has more rooms than there are atoms in the universe."
+        ]
+      },
+      "calc": {
+        "intro": "We count the books in the room and spread them over the weeks.",
+        "rows": [
+          {
+            "label": "Walls with books",
+            "value": "4"
+          },
+          {
+            "label": "Shelves per wall",
+            "value": "× 5"
+          },
+          {
+            "label": "Books per shelf",
+            "value": "× 32"
+          },
+          {
+            "label": "Weeks in a year",
+            "value": "÷ 52"
+          }
+        ],
+        "result": "Years per room"
+      }
+    },
+    "jornada-2027-01-12-3": {
+      "revision": 1,
+      "tag": "Old school",
+      "title": "When the Mexica founded Tenochtitlan, how many years had classes already been running at the University of Oxford?",
+      "detail": "We tend to picture the Aztecs as an ancient people and Oxford as something almost modern. Well, brace yourself.",
+      "unit": "years",
+      "math": "Tenochtitlan was founded in 1325. Teaching already existed at Oxford in 1096. 1325 − 1096 = 229 years.",
+      "assumptions": "1325 is the traditional founding date. 1096 is the earliest date with evidence of teaching at Oxford.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "INAH, Mexico's institute of anthropology and history · Bulletin 316 of 2025",
+          "fact": "It places the founding of Mexico-Tenochtitlan in the year 2 House, 1325 of our era."
+        },
+        {
+          "title": "Wikipedia · University of Oxford",
+          "fact": "There is evidence of teaching at Oxford as early as 1096."
+        }
+      ],
+      "reasoning": {
+        "heading": "History doesn't line up",
+        "steps": [
+          "Tenochtitlan, the Aztec capital, dates from the early 14th century: the Middle Ages in Europe.",
+          "Oxford dates from the late 11th century, so the gap has to be about two centuries.",
+          "It comes to 229 years. When the eagle landed on the cactus, students in England were already cheating on their exams."
+        ]
+      },
+      "calc": {
+        "intro": "We subtract the two dates.",
+        "rows": [
+          {
+            "label": "Founding of Tenochtitlan",
+            "value": "1325"
+          },
+          {
+            "label": "First classes at Oxford",
+            "value": "− 1096"
+          }
+        ],
+        "result": "Years of head start"
+      }
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "id": "2027-03-08",
+  "theme": "Medals, galaxies and goals",
+  "questions": {
+    "jornada-2027-03-08-1": {
+      "revision": 1,
+      "tag": "No room in the photo",
+      "title": "How many men have won a Nobel for every woman who has one?",
+      "detail": "We count different people, from 1901 to 2026, without organizations. Marie Curie won two, in two different sciences, and here she only counts once. We're sure she'd understand.",
+      "unit": "men",
+      "math": "1,000 people awarded − 69 women = 931 men. 931 ÷ 69 = 13.5.",
+      "assumptions": "Data from the prize's official website after the 2026 announcements, including Economics. The 28 organizations awarded don't count.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Nobel Prize · Nobel Prize facts",
+          "fact": "Between 1901 and 2026, 1,000 people and 28 different organizations have received the Nobel."
+        },
+        {
+          "title": "Nobel Prize · Nobel Prize awarded women",
+          "fact": "Between 1901 and 2026, 69 women have won it. Marie Curie is the only one with two."
+        }
+      ],
+      "reasoning": {
+        "heading": "The table is lopsided",
+        "steps": [
+          "Since 1901 the Nobel has gone to about a thousand people.",
+          "If you guess about 70 women, that leaves 930 men: about 13 for each one.",
+          "With the exact figures it's 13.5. Marie Curie should get two chairs."
+        ]
+      },
+      "calc": {
+        "intro": "We subtract the women and divide.",
+        "rows": [
+          {
+            "label": "People awarded",
+            "value": "1,000"
+          },
+          {
+            "label": "Women awarded",
+            "value": "− 69"
+          },
+          {
+            "label": "Men awarded",
+            "value": "= 931"
+          },
+          {
+            "label": "Women awarded",
+            "value": "÷ 69"
+          }
+        ],
+        "result": "Men for each woman"
+      }
+    },
+    "jornada-2027-03-08-2": {
+      "revision": 1,
+      "tag": "Smile, universe",
+      "title": "How many of your phone's photos fit in a single photo from the camera at the Vera Rubin Observatory, in Chile?",
+      "detail": "Your phone takes 12-megapixel photos. This camera is the size of a small car and no good for selfies. It's named after the astronomer who convinced us dark matter exists.",
+      "unit": "photos",
+      "math": "3,200 megapixels ÷ 12 megapixels = 266.7 photos.",
+      "assumptions": "We compare only the number of pixels. The phone's 12 megapixels are an assumption: it's a very common photo size, although some take bigger ones.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Rubin Observatory · LSST Camera",
+          "fact": "The sensor has 3,200 megapixels and the camera is the size of a small car."
+        },
+        {
+          "title": "Rubin Observatory · Who was Vera Rubin?",
+          "fact": "American astronomer whose work provided convincing evidence of dark matter."
+        }
+      ],
+      "reasoning": {
+        "heading": "A whole album in every shot",
+        "steps": [
+          "It's the largest camera ever built for astronomy: think thousands of megapixels.",
+          "1,200 megapixels would already fit 100 phone photos. It has 3,200.",
+          "It comes to 266.7. Vera Rubin saw that the stars at the edges of galaxies were moving too fast: something invisible was holding on to them."
+        ]
+      },
+      "calc": {
+        "intro": "We divide one set of pixels by the other.",
+        "rows": [
+          {
+            "label": "Observatory camera",
+            "value": "3,200 megapixels"
+          },
+          {
+            "label": "Phone photo",
+            "value": "÷ 12 megapixels"
+          }
+        ],
+        "result": "Phone photos"
+      },
+      "image": {
+        "alt": "The Vera Rubin Observatory's camera seen from the front, with its huge round lens, in the lab where it was built"
+      }
+    },
+    "jornada-2027-03-08-3": {
+      "revision": 1,
+      "tag": "The queen of goals",
+      "title": "If Marta played a 38-match league season at her World Cup pace, how many goals would she score?",
+      "detail": "The Brazilian is the top scorer in Women's World Cup history: nobody has more. We count every match she's played in them up to 2023. We haven't asked the goalkeepers.",
+      "unit": "goals",
+      "math": "17 goals ÷ 23 matches × 38 matches = 28.1 goals.",
+      "assumptions": "Data up to the 2023 World Cup, the latest one played. Full matches and short appearances count the same. The 38-match league is an assumption.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "FOX Sports · Marta's World Cup career by the numbers",
+          "fact": "Marta has played 23 matches and scored 17 goals at World Cups."
+        },
+        {
+          "title": "Guinness World Records · Most goals scored in FIFA World Cup Finals",
+          "fact": "Marta scored 17 goals at World Cups between 2003 and 2019."
+        }
+      ],
+      "reasoning": {
+        "heading": "A scorer with a crown",
+        "steps": [
+          "A very good forward scores one goal every two matches: over 38, that would be 19.",
+          "Marta does better: 17 goals in 23 matches, almost three every four.",
+          "Over a full season it would be 28.1 goals. And that's against the best national teams in the world."
+        ]
+      },
+      "calc": {
+        "intro": "We work out her scoring rate and stretch it over a season.",
+        "rows": [
+          {
+            "label": "World Cup goals",
+            "value": "17"
+          },
+          {
+            "label": "World Cup matches",
+            "value": "÷ 23"
+          },
+          {
+            "label": "Matches in a season",
+            "value": "× 38"
+          }
+        ],
+        "result": "Goals in the season"
+      }
+    }
+  }
+}

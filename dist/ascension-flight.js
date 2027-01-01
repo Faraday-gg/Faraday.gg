@@ -6,15 +6,17 @@
 // En cada vuelo se cruzan las balizas de los niveles: el avatar se para en la de su respuesta, y hasta entonces no se
 // sabe cuál es. Por eso el empuje de salida es el mismo para todas.
 (()=>{
+  // No se llama t: en este archivo t es el tiempo. Los rótulos en mayúsculas se pintan con las letras de «glyphs».
+  const tFlight=window.I18n?.de('ascension-flight')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
   const mounted=new WeakMap(),spaceHeight=3500;
   const zones=[
-    {height:0,name:'Plataforma'},
-    {height:150,name:'Cielo abierto'},
-    {height:700,name:'Atardecer'},
-    {height:1300,name:'Crepúsculo'},
-    {height:2000,name:'Noche'},
-    {height:spaceHeight,name:'Espacio'},
-    {height:5200,name:'Espacio profundo'}
+    {height:0,name:tFlight('Plataforma')},
+    {height:150,name:tFlight('Cielo abierto')},
+    {height:700,name:tFlight('Atardecer')},
+    {height:1300,name:tFlight('Crepúsculo')},
+    {height:2000,name:tFlight('Noche')},
+    {height:spaceHeight,name:tFlight('Espacio')},
+    {height:5200,name:tFlight('Espacio profundo')}
   ];
   // Una respuesta rara ya cambia de cielo: atardecer a 700 m, noche a 2.000 y espacio a 3.500.
   const skies=[
@@ -28,19 +30,19 @@
   ];
   // Hitos que pasan durante el vuelo, de uno en uno. Los metros son del juego, no del mundo real.
   const milestones=[
-    [420,'TECHO DE LOS PÁJAROS'],
-    [1100,'RUTA DE LOS AVIONES'],
-    [1600,'ÚLTIMOS GLOBOS'],
-    [2600,'AURORAS'],
-    [3000,'ESTRELLAS FUGACES'],
-    [3500,'EMPIEZA EL ESPACIO'],
-    [4300,'ESTACIÓN ESPACIAL'],
-    [5200,'RUMBO A LA LUNA'],
-    [6500,'CAMINO DE MARTE'],
-    [8000,'ANILLOS DE SATURNO']
+    [420,tFlight('TECHO DE LOS PÁJAROS')],
+    [1100,tFlight('RUTA DE LOS AVIONES')],
+    [1600,tFlight('ÚLTIMOS GLOBOS')],
+    [2600,tFlight('AURORAS')],
+    [3000,tFlight('ESTRELLAS FUGACES')],
+    [3500,tFlight('EMPIEZA EL ESPACIO')],
+    [4300,tFlight('ESTACIÓN ESPACIAL')],
+    [5200,tFlight('RUMBO A LA LUNA')],
+    [6500,tFlight('CAMINO DE MARTE')],
+    [8000,tFlight('ANILLOS DE SATURNO')]
   ];
   // Balizas: una por nivel, a la altura de su premio. Colores de `--tier` (ascension-final.css).
-  const TIERS=[[10,'CONOCIDA','#b9c6d6'],[15,'MUY VISTA','#f0986f'],[30,'INGENIOSA','#8fdcae'],[60,'RARA','#7cc6ff'],[85,'EXTRAORDINARIA','#c5a9ff'],[100,'DE CUMBRE','#ffd257']];
+  const TIERS=[[10,tFlight('CONOCIDA'),'#b9c6d6'],[15,tFlight('MUY VISTA'),'#f0986f'],[30,tFlight('INGENIOSA'),'#8fdcae'],[60,tFlight('RARA'),'#7cc6ff'],[85,tFlight('EXTRAORDINARIA'),'#c5a9ff'],[100,tFlight('DE CUMBRE'),'#ffd257']];
   const METRES=10;
   // Lo raro vuela más tiempo. GOLD: el tramo dorado de «1 de un millón», que sigue subiendo tras la última baliza.
   const TIMES=[[10,2200],[15,2400],[30,2600],[60,3000],[85,3600],[100,4200]],MILLION=4800,GOLD=1000;
@@ -962,7 +964,7 @@
       // Las balizas se colocan desde donde se despega; solo cuentan las que este vuelo puede alcanzar o rozar.
       gates=TIERS.map(([value,name,color])=>({at:data.from+value*METRES,label:`${name} ${value}`,color,lit:false,flash:0}));
       // La de «1 de un millón» queda muy por encima de la cumbre: no se ve ni se nombra hasta que empieza el impulso dorado.
-      if(extra)gates.push({at:data.to,label:'1 DE UN MILLÓN',color:'#fff0b8',lit:false,flash:0,bonus:true});
+      if(extra)gates.push({at:data.to,label:tFlight('1 DE UN MILLÓN'),color:'#fff0b8',lit:false,flash:0,bonus:true});
       return new Promise(resolve=>{
         flight={...data,...timing,extra,curve:climb(rise,timing.duration,extra),resolve,onCue,start:null,gold:false,speed:0,sample:{height:data.from,boost:0,lift:0}};
         sounds=0;lastCamera=data.from;lastThrust=0;

@@ -1,0 +1,144 @@
+{
+  "id": "2027-01-26",
+  "theme": "Chocolate, bees and self-portraits",
+  "questions": {
+    "jornada-2027-01-26-1-v2": {
+      "revision": 1,
+      "tag": "An emperor with a sweet tooth",
+      "title": "If the Aztec emperor Moctezuma drank 50 cups of chocolate a day, how many bathtubs would he fill in a year?",
+      "detail": "He took it cold, frothy, spicy and in a golden goblet. Count 200 ml cups and 150-liter bathtubs.",
+      "unit": "bathtubs",
+      "math": "50 cups × 0.2 liters is 10 liters a day. In a year, 3,650 liters: 24 bathtubs.",
+      "assumptions": "The 50 cups are a legend. The chronicler Bernal Díaz wrote that he saw some fifty large jugs brought in at one meal, not that the emperor drank them all. The cup size is an assumption.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Bernal Díaz del Castillo · The True History of the Conquest of New Spain",
+          "fact": "He writes that at Moctezuma's meals he saw some fifty large jugs of frothy cacao brought in, and that the emperor drank from them."
+        },
+        {
+          "title": "History Collection · Details About the History of Chocolate",
+          "fact": "According to legend, Moctezuma drank 50 cups of chocolate a day from a golden goblet."
+        }
+      ],
+      "reasoning": {
+        "heading": "Ten liters of chocolate a day",
+        "steps": [
+          "50 cups a day is one every 19 minutes while you're awake.",
+          "That's 10 liters a day, a whole bucket. In a year, 3,650 liters.",
+          "He'd fill 24 bathtubs. Either the legend exaggerates or the emperor never slept."
+        ]
+      },
+      "calc": {
+        "intro": "We go from cups to liters and from liters to bathtubs.",
+        "rows": [
+          {
+            "label": "Cups per day",
+            "value": "50"
+          },
+          {
+            "label": "One cup",
+            "value": "× 0.2 L"
+          },
+          {
+            "label": "Days in a year",
+            "value": "× 365"
+          },
+          {
+            "label": "One bathtub",
+            "value": "÷ 150 L"
+          }
+        ],
+        "result": "Bathtubs of chocolate"
+      }
+    },
+    "jornada-2027-01-26-2": {
+      "revision": 1,
+      "tag": "Mother of the year",
+      "title": "How many eggs does a queen bee lay during a 90-minute soccer match?",
+      "detail": "In spring she does nothing else, day and night. The other bees feed her, clean her and never ask how she's doing.",
+      "unit": "eggs",
+      "math": "About 1,500 eggs a day, a little over one a minute. In 90 minutes: 94.",
+      "assumptions": "This is the pace of a good queen in the height of spring. In winter she lays far fewer, or none.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Queen bee",
+          "fact": "A high-quality queen can lay about 1,500 eggs a day in spring, more than her own weight."
+        }
+      ],
+      "reasoning": {
+        "heading": "More than one a minute",
+        "steps": [
+          "A day has 1,440 minutes and the queen lays about 1,500 eggs: a little over one egg a minute, with no sleep.",
+          "In 90 minutes it'll be a little over ninety.",
+          "Exactly 94: more than four full teams in each half. And by the end of the day she's laid her own weight in eggs."
+        ]
+      },
+      "calc": {
+        "intro": "We go from eggs per day to eggs per match.",
+        "rows": [
+          {
+            "label": "Eggs per day",
+            "value": "1,500"
+          },
+          {
+            "label": "Minutes in a day",
+            "value": "÷ 1,440"
+          },
+          {
+            "label": "Minutes in a match",
+            "value": "× 90"
+          }
+        ],
+        "result": "Eggs per match"
+      }
+    },
+    "jornada-2027-01-26-3-v2": {
+      "revision": 1,
+      "tag": "The subject I know best",
+      "title": "Out of every 100 paintings by Frida Kahlo, how many featured Frida herself?",
+      "detail": "The Mexican artist spent long stretches in bed, with a mirror hung above her. “I paint myself because I am so often alone,” she said.",
+      "unit": "paintings",
+      "math": "55 self-portraits out of 152 paintings: 55 ÷ 152 = 36 out of every 100.",
+      "assumptions": "Counts vary a little by catalog. The total comes from Taschen's 2021 catalog, and the self-portraits are counted by the Harry Ransom Center. Drawings and her diary aren't included.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Harry Ransom Center · Self-Portrait with Thorn Necklace and Hummingbird",
+          "fact": "Frida Kahlo painted 55 self-portraits over her lifetime."
+        },
+        {
+          "title": "Taschen · Frida Kahlo. The Complete Paintings",
+          "fact": "The book brings together all of Kahlo's paintings: 152."
+        }
+      ],
+      "reasoning": {
+        "heading": "Long before selfies",
+        "steps": [
+          "She painted 152 pictures, not many for someone so famous.",
+          "A third of 152 would be 51. There are 55 self-portraits, so the answer is above 33.",
+          "It's 36 out of every 100. Rembrandt painted himself a lot too, but he didn't have a monkey or a hummingbird."
+        ]
+      },
+      "calc": {
+        "intro": "We compare the self-portraits with the total.",
+        "rows": [
+          {
+            "label": "Self-portraits",
+            "value": "55"
+          },
+          {
+            "label": "Total paintings",
+            "value": "÷ 152"
+          },
+          {
+            "label": "Out of every 100",
+            "value": "× 100"
+          }
+        ],
+        "result": "Paintings with her in them"
+      }
+    }
+  }
+}

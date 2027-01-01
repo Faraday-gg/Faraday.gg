@@ -1,0 +1,21 @@
+{
+  "Jugador": "Player",
+  "Desconectado": "Offline",
+  "Acción del Salón no válida.": "Invalid Lounge action.",
+  "Activa tu perfil de amigos para entrar al Salón compartido.": "Turn on your friends profile to enter the shared Lounge.",
+  "Vuelve a entrar al Salón compartido.": "Enter the shared Lounge again.",
+  "Escribe un mensaje.": "Write a message.",
+  "Vas muy rápido. Espera un momento.": "You're going too fast. Wait a moment.",
+  "Ya estás jugando en una mesa.": "You're already playing at a table.",
+  "Esta mesa ya no está disponible.": "This table is no longer available.",
+  "Espera a la siguiente mano.": "Wait for the next hand.",
+  "No tienes fichas para esta mano.": "You don't have chips for this hand.",
+  "Hace falta una mesa con dos o más jugadores para repartir.": "You need a table with two or more players to deal.",
+  "Todos deben estar listos para esta mano.": "Everyone has to be ready for this hand.",
+  "Alguien en la mesa está desconectado o no tiene fichas suficientes.": "Someone at the table is offline or doesn't have enough chips.",
+  "La mesa solo está disponible entre amigos.": "The table is only available among friends.",
+  "Esta mano ya terminó.": "This hand is already over.",
+  "Jugada no válida.": "Invalid move.",
+  "No es tu turno o esa jugada no vale ahora.": "It's not your turn or that move isn't valid now.",
+  "La mesa se está actualizando. Inténtalo de nuevo.": "The table is updating. Try again."
+}

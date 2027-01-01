@@ -1,8 +1,9 @@
+const tApp=window.I18n?.de('app')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
 let DAYS = window.PILOT_DAYS;
 
 const $ = (selector) => document.querySelector(selector);
-const format = (n, digits=2) => new Intl.NumberFormat('es-ES',{maximumFractionDigits:digits,useGrouping:'always'}).format(n);
-const prettyDate = (id) => new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Madrid'}).format(new Date(`${id}T12:00:00Z`));
+const format = (n, digits=2) => new Intl.NumberFormat(window.I18n?.locale||'es-ES',{maximumFractionDigits:digits,useGrouping:'always'}).format(n);
+const prettyDate = (id) => new Intl.DateTimeFormat(window.I18n?.locale||'es-ES',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Madrid'}).format(new Date(`${id}T12:00:00Z`));
 const dateParts = Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(part=>[part.type,part.value]));
 let todayKey = window.DAILY_CALENDAR?.date || `${dateParts.year}-${dateParts.month}-${dateParts.day}`;
 let currentDay = DAYS.find(day=>day.id===todayKey) || null;
@@ -25,7 +26,7 @@ let workspaceData = {note:'',history:[]};
 // privado, cuota llena), para que duren al menos hasta cerrar la pestaña.
 function getGuesses(day){if(day.practice||day.guesses)return day.guesses||[];if(sessionGuesses.has(day.id))return ownGuesses(day,sessionGuesses.get(day.id));try{const saved=JSON.parse(localStorage.getItem(`casi-casi:v2:${day.id}`)||'[]');return Array.isArray(saved)?ownGuesses(day,saved):[]}catch{return []}}
 // Si otra pestaña ya ha apuntado otras preguntas en esos sitios, esta es la del reto de antes: sus cifras se quedan aquí, sin pisar.
-function saveGuesses(day,guesses){if(day.practice||day.guesses||savedIds(day.id).some((id,i)=>i<guesses.length&&id&&id!==day.questions?.[i]?.id)){day.guesses=guesses;return;}markIds(day,guesses.length);try{localStorage.setItem(`casi-casi:v2:${day.id}`,JSON.stringify(guesses));sessionGuesses.delete(day.id)}catch{sessionGuesses.set(day.id,guesses);showToast('Las respuestas durarán solo hasta que cierres.')}}
+function saveGuesses(day,guesses){if(day.practice||day.guesses||savedIds(day.id).some((id,i)=>i<guesses.length&&id&&id!==day.questions?.[i]?.id)){day.guesses=guesses;return;}markIds(day,guesses.length);try{localStorage.setItem(`casi-casi:v2:${day.id}`,JSON.stringify(guesses));sessionGuesses.delete(day.id)}catch{sessionGuesses.set(day.id,guesses);showToast(tApp('Las respuestas durarán solo hasta que cierres.'))}}
 // De qué preguntas es lo guardado de un día, por posición y en otra clave para no tocar lo que ya había: un lunes puede
 // cambiar de preguntas (las de la comunidad sustituyen a las escritas a mano). Lo que no está apuntado vale.
 const sessionIds=new Map();
@@ -68,25 +69,25 @@ function art(kind){
 const archiveInstead=()=>!currentDay&&archiveDays().length>0;
 // El de hoy existe, pero el servidor no lo ha podido leer (un lunes): community.js lo vuelve a pedir solo.
 const dailyUnread=()=>!currentDay&&!!window.DAILY_CALENDAR?.unread?.includes(todayKey);
-const noDailyNote=()=>window.FaradayApp?.conectada===false||window.diaSinConfirmar?'Sin conexión: el reto de hoy llegará cuando vuelva':dailyUnread()?'El reto de hoy no ha cargado. Lo volvemos a intentar en un momento.':'El reto de hoy se está preparando';
+const noDailyNote=()=>window.FaradayApp?.conectada===false||window.diaSinConfirmar?tApp('Sin conexión: el reto de hoy llegará cuando vuelva'):dailyUnread()?tApp('El reto de hoy no ha cargado. Lo volvemos a intentar en un momento.'):tApp('El reto de hoy se está preparando');
 document.addEventListener('faraday:red',()=>{if(!currentDay)renderWeek()}); // App de iOS: la red va y viene.
 function renderWeek(){
-  $('#home-daily-number').textContent=currentDay?'Reto n.º\u00a0'+editionNumber(todayKey):dailyUnread()?'Sin cargar':'En preparación';
+  $('#home-daily-number').textContent=currentDay?tApp`Reto n.º\u00a0${editionNumber(todayKey)}`:dailyUnread()?tApp('Sin cargar'):tApp('En preparación');
   const toArchive=archiveInstead(),cta=$('#home-daily-cta');
   document.querySelectorAll('[data-play]').forEach(button=>button.disabled=!currentDay&&!toArchive);
   cta.classList.toggle('is-archive',toArchive);
-  cta.lastElementChild.textContent=toArchive?'Jugar un reto del archivo':'Reto diario';
+  cta.lastElementChild.textContent=toArchive?tApp('Jugar un reto del archivo'):tApp('Reto diario');
   $('#home-daily-note').hidden=!toArchive;$('#home-daily-note').textContent=noDailyNote();
   if(toArchive)cta.setAttribute('aria-describedby','home-daily-note');else cta.removeAttribute('aria-describedby');
   // Un día con alguna pregunta sin respuesta está terminado, pero sin media: no se da por «3 de 3».
   const guesses=currentDay?getGuesses(currentDay):[],played=guesses.length,answered=guesses.filter(guess=>!unanswered(guess)).length,blank=played===3&&answered<3;
   $('#hero-play').classList.toggle('has-progress',played>0);
-  $('#home-daily-action').textContent=!currentDay?(dailyUnread()?'Un momento…':'Próximamente'):played===3?'Ver resultado':played?'Continuar reto':'Jugar reto';
+  $('#home-daily-action').textContent=!currentDay?(dailyUnread()?tApp('Un momento…'):tApp('Próximamente')):played===3?tApp('Ver resultado'):played?tApp('Continuar reto'):tApp('Jugar reto');
   const dailySteps=$('#home-daily-steps');
   dailySteps.hidden=!currentDay;
   dailySteps.querySelectorAll('i').forEach((step,index)=>step.classList.toggle('is-done',index<played&&!unanswered(guesses[index])));
   $('#home-daily-count').textContent=answered+'/3';
-  $('#home-daily-status').textContent=!currentDay?'':blank?`Reto terminado, sin media: ${answered} de 3 preguntas respondidas`:`${played} de 3 preguntas respondidas`;
+  $('#home-daily-status').textContent=!currentDay?'':blank?tApp`Reto terminado, sin media: ${answered} de 3 preguntas respondidas`:tApp`${played} de 3 preguntas respondidas`;
   renderArchives();if(menuOpen())renderMenuToday();
 }
 const storedDay=id=>loadedDays.get(id)||DAYS.find(d=>d.id===id&&d.questions);
@@ -94,7 +95,7 @@ async function openDate(id){
   let day=storedDay(id);
   if(!day){
     try{const response=await fetch('/api/day?date='+encodeURIComponent(id),{signal:AbortSignal.timeout(8000)});if(!response.ok)throw Error();day=await response.json();loadedDays.set(id,day)}
-    catch{showToast(window.FaradayApp?.conectada===false?'Sin conexión. Vuelve a tocar ese día cuando la recuperes.':'No se ha podido cargar ese día. Inténtalo de nuevo.');return}
+    catch{showToast(window.FaradayApp?.conectada===false?tApp('Sin conexión. Vuelve a tocar ese día cuando la recuperes.'):tApp('No se ha podido cargar ese día. Inténtalo de nuevo.'));return}
   }
   openDay(day);
 }
@@ -152,25 +153,26 @@ function startClock(){
   stopClock();if(!window.RoundTimer)return;
   const day=activeDay,index=getGuesses(day).length;if(index>=day.questions.length)return;
   questionClock=RoundTimer.start({key:clockKey(day,index),seconds:QUESTION_SECONDS,maxPause:PAUSE_SECONDS,mount:[$('#question-timer'),$('#duel-shell').hidden?workspaceTimer():null],
-    label:activeIndex===index?'Tiempo restante':`Tiempo restante de la pregunta ${index+1}`,pauseWhen:hintAd,quietWhen:()=>!dailyInFront(),onExpire:()=>timeUp(day,index)});
+    label:activeIndex===index?tApp('Tiempo restante'):tApp`Tiempo restante de la pregunta ${index+1}`,pauseWhen:hintAd,quietWhen:()=>!dailyInFront(),onExpire:()=>timeUp(day,index)});
 }
 // duel.js devuelve el bloc al cerrar el duelo: el reloj de la pregunta abierta vuelve a su cabecera.
 function resumeDailyClock(){if(!$('#game-shell').hidden&&$('#question-timer')&&staleIndex===null)startClock()}
-// Borrador de la cifra, por pregunta (la misma clave que su reloj). Se guarda en cada pulsación: salir a la portada,
+// Borrador de la cifra, por pregunta (la misma clave que su reloj), escrita a la española aunque se juegue en inglés. Se guarda en cada pulsación: salir a la portada,
 // recargar o repasar otra pregunta no lo pierden, y es lo que se envía si el tiempo se agota sin el campo en pantalla.
+// Si la pregunta deja elegir unidad, el borrador es {texto,opcion}: la cifra sola no dice cuánto es (unidades.js).
 const DRAFTS='casi-casi:borradores';
 let draftMemory={},draftsOffline=false;
 function readDrafts(){
   if(!draftsOffline)try{const all=JSON.parse(localStorage.getItem(DRAFTS)||'{}');return all&&typeof all==='object'&&!Array.isArray(all)?all:{}}catch{draftsOffline=true}
   return draftMemory;
 }
-function getDraft(key){const value=readDrafts()[key];return typeof value==='string'?value:''}
-function setDraft(key,value){
-  const all=readDrafts();if(value)all[key]=String(value).slice(0,40);else if(key in all)delete all[key];else return;
+function getDraft(key){const value=readDrafts()[key];return {texto:typeof value==='string'?value:typeof value?.texto==='string'?value.texto:'',opcion:value?.opcion}}
+function setDraft(key,value,opcion){
+  const all=readDrafts(),texto=String(value).slice(0,40);if(opcion)all[key]={texto,opcion};else if(texto)all[key]=texto;else if(key in all)delete all[key];else return;
   const keys=Object.keys(all);for(const old of keys.slice(0,Math.max(0,keys.length-12)))delete all[old];
   draftMemory=all;if(!draftsOffline)try{localStorage.setItem(DRAFTS,JSON.stringify(all))}catch{draftsOffline=true}
 }
-// Se acabó el tiempo de la pregunta abierta: si hay una cifra válida escrita se envía tal cual; si no, la pregunta se
+// Se acabó el tiempo de la pregunta abierta: si hay una cifra válida escrita se envía, pasada a la unidad de la pregunta; si no, la pregunta se
 // cierra sin respuesta. Vale también cuando se está repasando otra pregunta (se usa el borrador). Si en ese momento el
 // reto no es lo que está delante, se cierra en silencio: sin aviso, sin tocar el bloc (puede ser del duelo) ni el foco.
 function timeUp(day,index){
@@ -178,15 +180,16 @@ function timeUp(day,index){
   if(getGuesses(day).length!==index){syncGame();return} // Otra pestaña ya la ha respondido: no se pisa.
   // Margen de pausa agotado con el anuncio de la pista aún en marcha: no se le corta; la pregunta se cierra al terminar.
   if(adOpen()){setTimeout(()=>timeUp(day,index),400);return}
-  const front=dailyInFront(),guess=parseGuess(getDraft(clockKey(day,index)));
+  const front=dailyInFront(),draft=getDraft(clockKey(day,index)),q=day.questions[index],unidad={opcion:Unidades.abrir(q,draft),cifra:parseGuess(otraForma(draft.texto))},guess=Unidades.aOriginal(q,unidad.opcion,unidad.cifra);
   document.querySelector('dialog.hint-dialog[open]')?.close();
   if(front){
     if(!$('#workspace-panel').hidden)toggleWorkspace(false);
     showToast(timeUpNote(index,guess));
   }
-  commitGuess(guess,{day,index,quiet:!front});
+  commitGuess(guess,{day,index,quiet:!front,unidad});
 }
-const timeUpNote=(index,guess)=>`Se acabó el tiempo${activeIndex===index?'':` de la pregunta ${index+1}`}${guess===null?'.':': se envía tu cifra.'}`;
+const timeUpNote=(index,guess)=>activeIndex===index?(guess===null?tApp('Se acabó el tiempo.'):tApp('Se acabó el tiempo: se envía tu cifra.'))
+  :guess===null?tApp`Se acabó el tiempo de la pregunta ${index+1}.`:tApp`Se acabó el tiempo de la pregunta ${index+1}: se envía tu cifra.`;
 // Pregunta recién cerrada (o cambiada desde otra pestaña): se enseña su resultado. Con el reto tapado no se repinta
 // nada hasta que vuelve a estar delante; entonces se pinta, se avisa de lo que pasó y se cuenta para el progreso.
 let staleIndex=null,staleDay=null,staleTimer=0,staleAfter=null;
@@ -230,18 +233,18 @@ function decir(host,text){
   region.timer=setTimeout(()=>{region.textContent=hablado(text);region.timer=setTimeout(()=>region.textContent='',9000)},150);
 }
 // El signo de la moneda se lee «casi igual a»: una cantidad («50 ≈») se dice en faradios.
-const hablado=text=>String(text).replace(/(\d[\d.]*)\s?≈/g,(_,n)=>`${n} faradio${n==='1'?'':'s'}`);
+const hablado=text=>String(text).replace(/(\d[\d.,]*)\s?≈/g,(_,n)=>n==='1'?tApp`${n} faradio`:tApp`${n} faradios`);
 // La distancia dicha en palabras (el signo × se lee mal).
 const distancia=(guess,answer)=>{
-  if(spotOn(guess,answer))return '¡Exacto!';
-  const veces=times(score(guess,answer)).replace('×',' veces');
-  return guess<answer?`Por debajo, a ${veces}.`:`Te has pasado: ${veces} la cifra real.`;
+  if(spotOn(guess,answer))return tApp('¡Exacto!');
+  const veces=times(score(guess,answer)).replace('×','');
+  return guess<answer?tApp`Por debajo, a ${veces} veces.`:tApp`Te has pasado: ${veces} veces la cifra real.`;
 };
 function announceView(detail){document.dispatchEvent(new CustomEvent('faraday:view',{detail}))}
 function renderBar(guesses){
-  $('#game-edition').textContent=activeDay.practice?'RETO EXTRA':'N.º\u00a0'+editionNumber(activeDay.id);
-  const steps=activeDay.questions.map((q,i)=>`<button type="button" class="game-step${i<guesses.length?' done':''}" data-step="${i}"${i>guesses.length?' disabled':''}${i===activeIndex?' aria-current="step"':''} aria-label="Pregunta ${i+1}${i<guesses.length?', respondida':''}">${window.categoryIcon?.(q.category,'cat-icon')||''}<span>${i+1}</span></button>`);
-  steps.push(`<button type="button" class="game-step${guesses.length===3?' done':''}" data-step="3"${guesses.length<3?' disabled':''}${activeIndex===3?' aria-current="step"':''}><span>Total</span></button>`);
+  $('#game-edition').textContent=activeDay.practice?tApp('RETO EXTRA'):tApp`N.º\u00a0${editionNumber(activeDay.id)}`;
+  const steps=activeDay.questions.map((q,i)=>`<button type="button" class="game-step${i<guesses.length?' done':''}" data-step="${i}"${i>guesses.length?' disabled':''}${i===activeIndex?' aria-current="step"':''} aria-label="${i<guesses.length?tApp`Pregunta ${i+1}, respondida`:tApp`Pregunta ${i+1}`}">${window.categoryIcon?.(q.category,'cat-icon')||''}<span>${i+1}</span></button>`);
+  steps.push(`<button type="button" class="game-step${guesses.length===3?' done':''}" data-step="3"${guesses.length<3?' disabled':''}${activeIndex===3?' aria-current="step"':''}><span>${tApp('Total')}</span></button>`);
   $('#game-steps').innerHTML=steps.join('');
 }
 // Preguntas de la comunidad (decisión 0052): el autor sale con su nombre, su avatar y los votos que tuvo.
@@ -251,44 +254,50 @@ document.addEventListener('faraday:bloqueo',({detail})=>{const {on,target}=detai
   if(!on){localStorage.removeItem(AUTORES);return}
   if(target?.kind!=='pregunta')return;localStorage.setItem(AUTORES,JSON.stringify([...hiddenAuthors(),target.id]));
 }catch{}document.querySelectorAll('.question-author').forEach(line=>{if(line.dataset.proposal===target?.id)line.remove()})});
-function authorLine(q){const id=q.community?.proposal;if(!q.author?.name||hiddenAuthors().includes(id))return '';const n=q.community?.votes;return `<p class="question-author"${id?` data-proposal="${id}"`:''}><span class="duel-avatar small" aria-hidden="true">${window.Avatar?Avatar.render(q.author.avatar||{},{bust:true}):''}</span><span><small>Pregunta de la comunidad${n?` · ${n} ${n===1?'voto':'votos'}`:''}</small><b>Propuesta por ${escapeHtml(q.author.name)}</b></span>${id&&window.Moderation?.tools({kind:'pregunta',id},q.author.name,{text:q.title})||''}</p>`}
+function authorLine(q){const id=q.community?.proposal;if(!q.author?.name||hiddenAuthors().includes(id))return '';const n=q.community?.votes;return `<p class="question-author"${id?` data-proposal="${id}"`:''}><span class="duel-avatar small" aria-hidden="true">${window.Avatar?Avatar.render(q.author.avatar||{},{bust:true}):''}</span><span><small>${!n?tApp('Pregunta de la comunidad'):n===1?tApp`Pregunta de la comunidad · ${n} voto`:tApp`Pregunta de la comunidad · ${n} votos`}</small><b>${tApp`Propuesta por ${escapeHtml(q.author.name)}`}</b></span>${id&&window.Moderation?.tools({kind:'pregunta',id},q.author.name,{text:q.title})||''}</p>`}
 // Bajo el reloj, siempre a la vista, qué pasa cuando se agota (antes solo lo decía un aviso la primera vez).
-const timerNote=()=>`<p class="timer-note" id="timer-note">Si se acaba el tiempo se envía lo que hayas escrito; sin cifra, ${activeDay.practice?'la pregunta queda sin respuesta':'el día queda sin media'}.</p>`;
+const timerNote=()=>`<p class="timer-note" id="timer-note">${activeDay.practice?tApp('Si se acaba el tiempo se envía lo que hayas escrito; sin cifra, la pregunta queda sin respuesta.'):tApp('Si se acaba el tiempo se envía lo que hayas escrito; sin cifra, el día queda sin media.')}</p>`;
 // Repasando una pregunta ya respondida con la siguiente abierta y su reloj en marcha: el reloj sigue a la vista, con un
 // botón para volver a ella. Si no se ha llegado a abrir, su tiempo aún no ha empezado y no hay nada que enseñar.
 function awayClock(guesses){
   const open=guesses.length;
   if(activeIndex>=open||open>=activeDay.questions.length||!window.RoundTimer?.peek(clockKey(activeDay,open),PAUSE_SECONDS))return '';
-  return `<div class="question-away"><span class="question-away-label">Pregunta ${open+1} en curso</span><div class="question-timer" id="question-timer"></div><button type="button" class="question-away-back" data-open-step="${open}">Volver <span aria-hidden="true">→</span></button></div>`;
+  return `<div class="question-away"><span class="question-away-label">${tApp`Pregunta ${open+1} en curso`}</span><div class="question-timer" id="question-timer"></div><button type="button" class="question-away-back" data-open-step="${open}">${tApp('Volver')} <span aria-hidden="true">→</span></button></div>`;
 }
-function renderQuestion(){const q=activeDay.questions[activeIndex],workspaceOpen=!$('#workspace-panel').hidden;$('#game-content').innerHTML=`<div class="question-timer" id="question-timer"></div>${timerNote()}${q.image?`<div class="hint-photo">${questionMedia(q,{eager:true,links:false})}</div>`:''}${authorLine(q)}<h2 id="game-title">${escapeHtml(q.title)}</h2>${window.Pistas?.markup(q)||''}<form id="guess-form" novalidate><label class="sr-only" for="guess-input">Tu estimación, en ${escapeHtml(q.unit)}</label><div class="guess-row"><input id="guess-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Tu estimación" aria-describedby="game-title${window.Pistas?.used(q.id)?' hint-text':''} guess-help timer-note" required><span class="guess-unit">${escapeHtml(q.unit)}</span></div><div class="form-error" id="guess-help" role="alert"></div><div class="game-actions"><button class="workspace-launch" type="button" id="workspace-toggle" aria-label="${workspaceOpen?'Cerrar':'Abrir'} calculadora y notas" aria-expanded="${workspaceOpen}" aria-controls="workspace-panel" title="Calculadora y notas"><svg aria-hidden="true" viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="1.5" width="25" height="33" rx="3.5"/><rect x="8" y="6" width="16" height="7" rx="1"/><path d="M9 19h3m6 0h3M9 24h3m6 0h3M9 29h3m6 0h3"/></svg></button>${window.Pistas?.button(q)||''}<button class="game-primary" type="submit">Confirmar <span aria-hidden="true">→</span></button></div></form>`;const input=$('#guess-input'),draft=getDraft(clockKey(activeDay,activeIndex));if(draft){input.value=draft;formatEstimateInput(input)}watchFigure(input);dicho='';input.focus()}
+function renderQuestion(){const q=activeDay.questions[activeIndex],draft=getDraft(clockKey(activeDay,activeIndex)),opcion=Unidades.abrir(q,draft),workspaceOpen=!$('#workspace-panel').hidden;$('#game-content').innerHTML=`<div class="question-timer" id="question-timer"></div>${timerNote()}${q.image?`<div class="hint-photo">${questionMedia(q,{eager:true,links:false})}</div>`:''}${authorLine(q)}<h2 id="game-title">${escapeHtml(q.title)}</h2>${window.Pistas?.markup(q,opcion)||''}<form id="guess-form" novalidate>${Unidades.etiqueta(q,opcion,'guess-input')}<div class="guess-row"><input id="guess-input" type="text" inputmode="decimal" autocomplete="off" placeholder="${tApp('Tu estimación')}" aria-describedby="game-title${window.Pistas?.used(q.id)?' hint-text':''} guess-help timer-note" required>${Unidades.control(q,opcion,'guess-input')}</div><div class="form-error" id="guess-help" role="alert"></div><div class="game-actions"><button class="workspace-launch" type="button" id="workspace-toggle" aria-label="${workspaceOpen?tApp('Cerrar calculadora y notas'):tApp('Abrir calculadora y notas')}" aria-expanded="${workspaceOpen}" aria-controls="workspace-panel" title="${tApp('Calculadora y notas')}"><svg aria-hidden="true" viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="1.5" width="25" height="33" rx="3.5"/><rect x="8" y="6" width="16" height="7" rx="1"/><path d="M9 19h3m6 0h3M9 24h3m6 0h3M9 29h3m6 0h3"/></svg></button>${window.Pistas?.button(q)||''}<button class="game-primary" type="submit">${tApp('Confirmar')} <span aria-hidden="true">→</span></button></div></form>`;const input=$('#guess-input');if(draft.texto){input.value=otraForma(draft.texto);formatEstimateInput(input)}watchFigure(input);dicho='';input.focus()}
 // Al resolver, el foco va a «Siguiente»: la cifra real y lo cerca que has quedado se dicen aparte, una vez por resultado
 // aunque la tarjeta se vuelva a pintar.
 let dicho='';
+// Las cifras de un resultado en la unidad en la que se respondió. La práctica repite preguntas del archivo: se apunta aparte.
+const claveUnidad=(day,q)=>day.practice?'extra:'+q.id:q.id;
+const enSuUnidad=(q,guess)=>Unidades.resultado(claveUnidad(activeDay,q),q,guess);
 function sayResult(q,guess){
   const key=`${activeDay.id}:${activeIndex}`;if(key===dicho&&!justAnswered)return;dicho=key;
-  const none=unanswered(guess);
-  decir($('#game-layout'),`${none?'Sin respuesta. ':''}La cifra real es ${rounded(q.answer)} ${q.unit}. ${none?'':distancia(guess,q.answer)}`);
+  const none=unanswered(guess),{real,original}=enSuUnidad(q,guess),cifra=rounded(real.cifra);
+  const cifras=original?none?tApp`Sin respuesta. La cifra real es ${cifra} ${real.unidad}, que son ${rounded(original.cifra)} ${original.unidad}.`:tApp`La cifra real es ${cifra} ${real.unidad}, que son ${rounded(original.cifra)} ${original.unidad}.`
+    :none?tApp`Sin respuesta. La cifra real es ${cifra} ${real.unidad}.`:tApp`La cifra real es ${cifra} ${real.unidad}.`;
+  decir($('#game-layout'),`${cifras} ${none?'':distancia(guess,q.answer)}`);
 }
 // Tarjeta de respuesta (decisión 0012): tu cifra frente a la real arriba, debajo el multiplicador y la distribución.
 // La pregunta y la explicación no se ven; «Cómo se calcula» abre un panel dentro de la tarjeta.
-const whole=(n)=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:n<10?2:0,useGrouping:'always'}).format(n);
-const rounded=(n)=>new Intl.NumberFormat('es-ES',{maximumSignificantDigits:3,useGrouping:'always'}).format(n);
+const whole=(n)=>new Intl.NumberFormat(window.I18n?.locale||'es-ES',{maximumFractionDigits:n<10?2:0,useGrouping:'always'}).format(n);
+const rounded=(n)=>new Intl.NumberFormat(window.I18n?.locale||'es-ES',{maximumSignificantDigits:3,useGrouping:'always'}).format(n);
 // Desde el billón la cifra exacta ya no cabe ni dice nada.
-const times=(f)=>f>=1e12?'>1 billón×':new Intl.NumberFormat('es-ES',{maximumFractionDigits:f<10?2:f<100?1:0,useGrouping:'always'}).format(f)+'×';
+const times=(f)=>f>=1e12?tApp('>1 billón×'):new Intl.NumberFormat(window.I18n?.locale||'es-ES',{maximumFractionDigits:f<10?2:f<100?1:0,useGrouping:'always'}).format(f)+'×';
 // Lo que se enseña como «1×» está clavado: ni corto ni pasado, aunque la cifra real lleve decimales que no se ven.
 const spotOn=(guess,answer)=>times(score(guess,answer))==='1×';
-const CARD_TOOLS='<button class="workspace-launch" type="button" id="workspace-toggle" aria-label="Abrir calculadora y notas" aria-expanded="false" aria-controls="workspace-panel" title="Calculadora y notas"><svg aria-hidden="true" viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="1.5" width="25" height="33" rx="3.5"/><rect x="8" y="6" width="16" height="7" rx="1"/><path d="M9 19h3m6 0h3M9 24h3m6 0h3M9 29h3m6 0h3"/></svg></button><button class="explain-toggle" type="button" id="explain-toggle" aria-expanded="false" aria-controls="explain-panel">Cómo se calcula <span aria-hidden="true">▴</span></button>';
+const CARD_TOOLS=`<button class="workspace-launch" type="button" id="workspace-toggle" aria-label="${tApp('Abrir calculadora y notas')}" aria-expanded="false" aria-controls="workspace-panel" title="${tApp('Calculadora y notas')}"><svg aria-hidden="true" viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="1.5" width="25" height="33" rx="3.5"/><rect x="8" y="6" width="16" height="7" rx="1"/><path d="M9 19h3m6 0h3M9 24h3m6 0h3M9 29h3m6 0h3"/></svg></button><button class="explain-toggle" type="button" id="explain-toggle" aria-expanded="false" aria-controls="explain-panel">${tApp('Cómo se calcula')} <span aria-hidden="true">▴</span></button>`;
 // Los billones no caben en media tarjeta del móvil: si hay que partirlos, solo tras un punto de miles.
-const byThousands=text=>text.replace(/\./g,'.<wbr>');
+const byThousands=text=>text.replaceAll(MILES,MILES+'<wbr>');
 // Tarjeta de una pregunta sin respuesta: la cifra real y su explicación, sin multiplicador ni comparación con los demás
 // (no hay cifra tuya que situar en la distribución). El avatar reacciona con el tramo «ko», el de «sin respuesta».
 function renderUnanswered(q){
-  $('#game-content').innerHTML=`${awayClock(getGuesses(activeDay))}<h2 id="game-title" class="sr-only">Resultado de la pregunta ${activeIndex+1}: ${escapeHtml(q.title)}</h2>
-${authorLine(q)}<dl class="ledger"><div><dt>Tú</dt><dd>—</dd></div><div class="ledger-real"><dt>Real</dt><dd>≈ ${byThousands(rounded(q.answer))}</dd><p class="ledger-unit">${escapeHtml(q.unit)}</p><p class="ledger-source">${sourceLine(q)}</p></div></dl>
-<div class="verdict verdict-timeout is-long"><strong class="verdict-x">Sin respuesta</strong><span class="verdict-chip">Se acabó el tiempo</span></div>
-<p class="timeout-note">${activeDay.practice?'En la práctica no pasa nada: mira cómo se calcula y sigue con la siguiente.':'Esta pregunta no entra en las estadísticas y el día se queda sin distancia media: no cuenta para la racha, las ligas ni el premio del reto.'}</p>
-<div class="card-actions">${CARD_TOOLS}<button class="game-primary" id="next-question" type="button">${activeIndex===2?'Ver total':'Siguiente'} <span aria-hidden="true">→</span></button></div>
+  const {real,original}=enSuUnidad(q,null);
+  $('#game-content').innerHTML=`${awayClock(getGuesses(activeDay))}<h2 id="game-title" class="sr-only">${tApp`Resultado de la pregunta ${activeIndex+1}: ${escapeHtml(q.title)}`}</h2>
+${authorLine(q)}<dl class="ledger${rounded(real.cifra).length>=9?' is-long':''}"><div><dt>${tApp('Tú')}</dt><dd>—</dd></div><div class="ledger-real"><dt>${tApp('Real')}</dt><dd>≈ ${byThousands(rounded(real.cifra))}</dd><p class="ledger-unit">${escapeHtml(real.unidad)}</p>${original?`<p class="ledger-original">${rounded(original.cifra)} ${escapeHtml(original.unidad)}</p>`:''}<p class="ledger-source">${sourceLine(q)}</p></div></dl>
+<div class="verdict verdict-timeout is-long"><strong class="verdict-x">${tApp('Sin respuesta')}</strong><span class="verdict-chip">${tApp('Se acabó el tiempo')}</span></div>
+<p class="timeout-note">${activeDay.practice?tApp('En la práctica no pasa nada: mira cómo se calcula y sigue con la siguiente.'):tApp('Esta pregunta no entra en las estadísticas y el día se queda sin distancia media: no cuenta para la racha, las ligas ni el premio del reto.')}</p>
+<div class="card-actions">${CARD_TOOLS}<button class="game-primary" id="next-question" type="button">${activeIndex===2?tApp('Ver total'):tApp('Siguiente')} <span aria-hidden="true">→</span></button></div>
 <div class="explain-panel" id="explain-panel" role="region" aria-labelledby="explain-toggle" hidden><div class="explain-inner">${explainMarkup(q)}</div></div>`;
   $('#next-question').focus();sayResult(q,getGuesses(activeDay)[activeIndex]);
   return {factor:Infinity,fresh:justAnswered,settle:0,streak:0};
@@ -298,13 +307,13 @@ const firstTimes=guesses=>!activeDay.practice&&guesses.findIndex(guess=>!unanswe
 function renderResult(guesses){
   const q=activeDay.questions[activeIndex],guess=guesses[activeIndex],factor=score(guess,q.answer);
   if(unanswered(guess))return renderUnanswered(q);
-  const verdict=spotOn(guess,q.answer)?['exact','✓','Exacto']:guess<q.answer?['low','↓','Corto']:['high','↑','Te pasaste'],mine=format(guess,6);
-  $('#game-content').innerHTML=`${awayClock(guesses)}<h2 id="game-title" class="sr-only">Resultado de la pregunta ${activeIndex+1}: ${escapeHtml(q.title)}</h2>
-${authorLine(q)}<dl class="ledger${Math.max(mine.length,rounded(q.answer).length)>=9?' is-long':''}"><div><dt>Tú</dt><dd>${byThousands(mine)}</dd><p class="ledger-unit">${escapeHtml(q.unit)}${window.Pistas?.used(q.id)?' · <span class="hint-used">con pista</span>':''}</p></div><div class="ledger-real"><dt>Real</dt><dd>≈ ${byThousands(rounded(q.answer))}</dd><p class="ledger-unit">${escapeHtml(q.unit)}</p><p class="ledger-source">${sourceLine(q)}</p></div></dl>
+  const verdict=spotOn(guess,q.answer)?['exact','✓',tApp('Exacto')]:guess<q.answer?['low','↓',tApp('Corto')]:['high','↑',tApp('Te pasaste')],{tu,real,original}=enSuUnidad(q,guess),mine=format(tu.cifra,6);
+  $('#game-content').innerHTML=`${awayClock(guesses)}<h2 id="game-title" class="sr-only">${tApp`Resultado de la pregunta ${activeIndex+1}: ${escapeHtml(q.title)}`}</h2>
+${authorLine(q)}<dl class="ledger${Math.max(mine.length,rounded(real.cifra).length)>=9?' is-long':''}"><div><dt>${tApp('Tú')}</dt><dd>${byThousands(mine)}</dd><p class="ledger-unit">${escapeHtml(tu.unidad)}${window.Pistas?.used(q.id)?' · <span class="hint-used">'+tApp('con pista')+'</span>':''}</p></div><div class="ledger-real"><dt>${tApp('Real')}</dt><dd>≈ ${byThousands(rounded(real.cifra))}</dd><p class="ledger-unit">${escapeHtml(real.unidad)}</p>${original?`<p class="ledger-original">${rounded(original.cifra)} ${escapeHtml(original.unidad)}</p>`:''}<p class="ledger-source">${sourceLine(q)}</p></div></dl>
 <div class="verdict verdict-${verdict[0]}${times(factor).length>=11?' is-long is-xlong':times(factor).length>=8?' is-long':''}"><strong class="verdict-x">${times(factor)}</strong><span class="verdict-chip"><span aria-hidden="true">${verdict[1]}</span> ${verdict[2]}</span><span class="verdict-rank" id="rank-${q.id}" aria-live="polite"></span></div>
-${firstTimes(guesses)?'<p class="verdict-help">1× es clavarla. Con 2×, te has ido al doble o a la mitad.</p>':''}
+${firstTimes(guesses)?`<p class="verdict-help">${tApp('1× es clavarla. Con 2×, te has ido al doble o a la mitad.')}</p>`:''}
 ${populationMarkup(q)}
-<div class="card-actions">${CARD_TOOLS}<button class="game-primary" id="next-question" type="button">${activeIndex===2?'Ver total':'Siguiente'} <span aria-hidden="true">→</span></button></div>
+<div class="card-actions">${CARD_TOOLS}<button class="game-primary" id="next-question" type="button">${activeIndex===2?tApp('Ver total'):tApp('Siguiente')} <span aria-hidden="true">→</span></button></div>
 <div class="explain-panel" id="explain-panel" role="region" aria-labelledby="explain-toggle" hidden><div class="explain-inner">${explainMarkup(q)}</div></div>`;
   window.CasiCasi?.card(q,factor,{today:activeDay.id===todayKey}); // Momento «¡Casi casi!» (casi.js, decisión 0030).
   const settle=animateTimes($('.verdict-x'),factor);loadDistribution(q,guess);$('#next-question').focus();sayResult(q,guess);
@@ -313,13 +322,13 @@ ${populationMarkup(q)}
 }
 // Por debajo de este multiplicador la respuesta cuenta como acierto y se celebra (reactions.js).
 const HIT=1.9;
-function sourceLine(q){const source=q.sources?.[0];if(!source)return '';const title=source.title.length>70?source.title.slice(0,68).trimEnd()+'…':source.title;return `Fuente: ${sourceLink({title,url:source.url})}`}
+function sourceLine(q){const source=q.sources?.[0];if(!source)return '';const title=source.title.length>70?source.title.slice(0,68).trimEnd()+'…':source.title;return tApp`Fuente: ${sourceLink({title,url:source.url})}`}
 // El multiplicador sube desde 1× hasta su valor en escala logarítmica, para que 2× y 961.538× tarden lo mismo (decisión 0020):
 // siempre con los decimales de la cifra final y su ancho reservado, para que no baile, y frenando despacio al llegar.
 function animateTimes(element,factor){
   if(!element||factor<=1.01||factor>=1e12||matchMedia('(prefers-reduced-motion: reduce)').matches)return 0;
-  const final=times(factor),digits=(final.split(',')[1]||'').replace(/\D/g,'').length,
-    fmt=new Intl.NumberFormat('es-ES',{minimumFractionDigits:digits,maximumFractionDigits:digits,useGrouping:'always'}),
+  const final=times(factor),digits=(final.split(DECIMAL)[1]||'').replace(/\D/g,'').length,
+    fmt=new Intl.NumberFormat(window.I18n?.locale||'es-ES',{minimumFractionDigits:digits,maximumFractionDigits:digits,useGrouping:'always'}),
     start=performance.now()+420,duration=Math.min(2200,1300+Math.log10(factor)*180),end=Math.log10(factor);
   element.style.minWidth=element.getBoundingClientRect().width+'px';
   element.classList.add('counting');
@@ -352,35 +361,35 @@ function markMore(panel){panel.classList.toggle('more',panel.scrollTop+panel.cli
 document.addEventListener('scroll',event=>{if(event.target.id==='explain-panel')markMore(event.target)},true);
 // Media de los últimos 7 días en su casilla: cifra corta para que quepa a 320 px (la completa va en el nombre accesible).
 // Los cortes son 99,95 y 999,5 para que el redondeo no dé «100,0» ni «1000».
-function dayShort(value){if(!value)return '✓';if(value>=1e9)return '>999 M×';let n=value,unit='';
-  if(n>=999.5){n/=1000;unit=' mil';if(n>=999.5){n/=1000;unit=' M'}}
-  return new Intl.NumberFormat('es-ES',{maximumFractionDigits:n<99.95?1:0,useGrouping:'always'}).format(n)+unit+'×'}
-const sumPhrase=average=>!Number.isFinite(average)?'Se fue la luz a mitad.':average<1.1?'Chispazo de genio.':average<2?'Buen contacto.':average<5?'Hay corriente.':average<20?'Algún cable suelto.':'Cortocircuito. Mañana se arregla.';
+function dayShort(value){if(!value)return '✓';if(value>=1e9)return INGLÉS?'>999M×':'>999 M×';let n=value,unit='';
+  if(n>=999.5){n/=1000;unit=INGLÉS?'K':' mil';if(n>=999.5){n/=1000;unit=INGLÉS?'M':' M'}}
+  return new Intl.NumberFormat(window.I18n?.locale||'es-ES',{maximumFractionDigits:n<99.95?1:0,useGrouping:'always'}).format(n)+unit+'×'}
+const sumPhrase=average=>!Number.isFinite(average)?tApp('Se fue la luz a mitad.'):average<1.1?tApp('Chispazo de genio.'):average<2?tApp('Buen contacto.'):average<5?tApp('Hay corriente.'):average<20?tApp('Algún cable suelto.'):tApp('Cortocircuito. Mañana se arregla.');
 // Resumen del día (decisión 0132): una tarjeta con la puntuación, cómo le fue a todos y las tres preguntas, y debajo,
 // fuera de la tarjeta, el próximo reto, tus últimos 7 días con tus cifras y, al final, Plus. Inspirado en fermi.gg.
-const dirArrow=(guess,answer)=>unanswered(guess)||spotOn(guess,answer)?'':guess<answer?'<span class="sum-dir" title="Por debajo" aria-label="Por debajo">↓</span>':'<span class="sum-dir" title="Te pasaste" aria-label="Te pasaste">↑</span>';
+const dirArrow=(guess,answer)=>unanswered(guess)||spotOn(guess,answer)?'':guess<answer?`<span class="sum-dir" title="${tApp('Por debajo')}" aria-label="${tApp('Por debajo')}">↓</span>`:`<span class="sum-dir" title="${tApp('Te pasaste')}" aria-label="${tApp('Te pasaste')}">↑</span>`;
 const resultEmoji=value=>!Number.isFinite(value)?'⬜':value<1.1?'🎯':value<2?'🟩':value<5?'🟨':'🟥';
 function renderSummary(){const guesses=getGuesses(activeDay),scores=activeDay.questions.map((q,i)=>score(guesses[i],q.answer)),average=scores.reduce((a,b)=>a+b,0)/3;
   // Con alguna pregunta sin respuesta el día no tiene media: ni comparación, ni tarjeta para compartir, ni reto extra
   // (el servidor solo da por completado un día con sus tres cifras).
   const complete=Number.isFinite(average),official=!activeDay.practice;
-  const rows=activeDay.questions.map((q,i)=>`<button type="button" class="sum-row" data-review-index="${i}" title="${escapeHtml(q.title)}"><span class="sum-row-title">${escapeHtml(q.title)}</span><strong>${Number.isFinite(scores[i])?dirArrow(guesses[i],q.answer)+times(scores[i]):'Sin respuesta'}</strong></button>`).join('');
-  $('#game-content').innerHTML=`<h2 id="game-title" class="sr-only">Tu resultado · ${activeDay.name} · ${prettyDate(activeDay.date||activeDay.id)}</h2>
+  const rows=activeDay.questions.map((q,i)=>`<button type="button" class="sum-row" data-review-index="${i}" title="${escapeHtml(q.title)}"><span class="sum-row-title">${escapeHtml(q.title)}</span><strong>${Number.isFinite(scores[i])?dirArrow(guesses[i],q.answer)+times(scores[i]):tApp('Sin respuesta')}</strong></button>`).join('');
+  $('#game-content').innerHTML=`<h2 id="game-title" class="sr-only">${tApp`Tu resultado · ${activeDay.name} · ${prettyDate(activeDay.date||activeDay.id)}`}</h2>
   <div class="sum-grid">
-    <section class="sum-score-col" aria-label="Tu puntuación">
-      <p class="sum-label">Puntuación</p>
-      <p class="sum-score${complete?'':' is-blank'}"${complete?` style="--chars:${times(average).length}"`:''}>${complete?times(average):'Sin media'}</p>
+    <section class="sum-score-col" aria-label="${tApp('Tu puntuación')}">
+      <p class="sum-label">${tApp('Puntuación')}</p>
+      <p class="sum-score${complete?'':' is-blank'}"${complete?` style="--chars:${times(average).length}"`:''}>${complete?times(average):tApp('Sin media')}</p>
       <p class="sum-phrase">${sumPhrase(average)}</p>
       <p class="sum-rank" id="daily-score-rank" hidden></p>
-      ${complete&&official?'<p class="sum-label sum-label-chart">Cómo le fue a todos</p><div id="daily-score-chart" class="sum-chart" aria-hidden="true"></div>':''}
-      <p class="sum-caption" id="daily-score-caption" aria-live="polite">${complete?'Consultando las puntuaciones del día…':'Dejaste alguna pregunta sin responder: este día no tiene media y no cuenta para la racha, las ligas ni el premio.'}</p>
+      ${complete&&official?`<p class="sum-label sum-label-chart">${tApp('Cómo le fue a todos')}</p><div id="daily-score-chart" class="sum-chart" aria-hidden="true"></div>`:''}
+      <p class="sum-caption" id="daily-score-caption" aria-live="polite">${complete?tApp('Consultando las puntuaciones del día…'):tApp('Dejaste alguna pregunta sin responder: este día no tiene media y no cuenta para la racha, las ligas ni el premio.')}</p>
     </section>
-    <section class="sum-q-col" aria-label="Tus tres preguntas">
-      <p class="sum-label">Preguntas</p>
+    <section class="sum-q-col" aria-label="${tApp('Tus tres preguntas')}">
+      <p class="sum-label">${tApp('Preguntas')}</p>
       <div class="sum-rows">${rows}</div>
     </section>
   </div>
-  ${official&&complete?'<div class="sum-actions"><button class="sum-share" id="share-result" type="button">Compartir</button><button class="sum-copy" id="copy-result" type="button">Copiar texto</button></div>':''}`;
+  ${official&&complete?`<div class="sum-actions"><button class="sum-share" id="share-result" type="button">${tApp('Compartir')}</button><button class="sum-copy" id="copy-result" type="button">${tApp('Copiar texto')}</button></div>`:''}`;
   renderSummaryExtra(complete);
   if(complete||!official)loadDailyDistribution(activeDay,guesses)}
 // Lo que va debajo de la tarjeta, en tarjetas blancas: próximo reto, tus últimos 7 días y tus cifras, y Plus al final.
@@ -388,14 +397,14 @@ function renderSummaryExtra(complete){
   $('#summary-extra')?.remove();
   const extra=document.createElement('div');extra.id='summary-extra';extra.className='sum-extra';
   const isToday=activeDay.id===todayKey;
-  const next=activeDay.practice?'<section class="sum-card"><p class="sum-label">Práctica extra</p><p class="sum-note">No cambia el reto oficial, la racha, las ligas ni los premios diarios.</p></section>':todayCard();
+  const next=activeDay.practice?`<section class="sum-card"><p class="sum-label">${tApp('Práctica extra')}</p><p class="sum-note">${tApp('No cambia el reto oficial, la racha, las ligas ni los premios diarios.')}</p></section>`:todayCard();
   const plus=(!activeDay.practice&&complete&&isToday)||activeDay.practice?'<section class="sum-card sum-plus"><div data-plus-slot="daily" data-compact="true"></div><div data-continue-slot="daily"></div></section>':'';
   // Solo al terminar el primer reto: es el único día con media de todos los guardados (el archivo también cuenta).
-  const why=!activeDay.practice&&complete&&archiveDays().map(dayScore).filter(Number.isFinite).length===1?'<section class="sum-card"><p class="sum-label">Por qué Faraday</p><p class="sum-note">Michael Faraday cambió la electricidad casi sin saber matemáticas: intuición y a comprobar. Lo que acabas de hacer tú, vaya.</p></section>':'';
-  extra.innerHTML=`${why}${next}${weekMarkup()}${plus}<button type="button" class="sum-home" id="another-day">Volver al inicio</button>`;
+  const why=!activeDay.practice&&complete&&archiveDays().map(dayScore).filter(Number.isFinite).length===1?`<section class="sum-card"><p class="sum-label">${tApp('Por qué Faraday')}</p><p class="sum-note">${tApp('Michael Faraday cambió la electricidad casi sin saber matemáticas: intuición y a comprobar. Lo que acabas de hacer tú, vaya.')}</p></section>`:'';
+  extra.innerHTML=`${why}${next}${weekMarkup()}${plus}<button type="button" class="sum-home" id="another-day">${tApp('Volver al inicio')}</button>`;
   $('.game-card').after(extra);
 }
-function todayCard(){return !activeDay.practice&&currentDay&&activeDay.id!==todayKey&&getGuesses(currentDay).length<3?`<section class="sum-card sum-next"><div><p class="sum-label">Reto de hoy</p><p class="sum-next-today">N.º\u00a0${editionNumber(todayKey)} · aún sin jugar</p></div><button type="button" class="sum-dark" data-open-day="${todayKey}">Jugar el reto de hoy →</button></section>`:''}
+function todayCard(){return !activeDay.practice&&currentDay&&activeDay.id!==todayKey&&getGuesses(currentDay).length<3?`<section class="sum-card sum-next"><div><p class="sum-label">${tApp('Reto de hoy')}</p><p class="sum-next-today">${tApp`N.º\u00a0${editionNumber(todayKey)} · aún sin jugar`}</p></div><button type="button" class="sum-dark" data-open-day="${todayKey}">${tApp('Jugar el reto de hoy →')}</button></section>`:''}
 // Con el resumen abierto pueden cambiar el día o la racha (progress.js la corrige al cobrar): se repintan el acceso al reto
 // de hoy, la semana y las cifras, y se quita la oferta del día que ya pasó. El resultado y el desplazamiento no se mueven.
 function refreshSummary(){
@@ -408,36 +417,40 @@ function refreshSummary(){
 for(const name of ['faraday:dia','faraday:racha'])document.addEventListener(name,refreshSummary);
 // Tus últimos 7 días (hasta hoy) y tus cifras de todos los retos jugados en este navegador.
 function weekMarkup(){
-  const all=archiveDays(),days=new Map(all.map(d=>[d.id,d])),base=new Date(todayKey+'T12:00:00Z'),label=new Intl.DateTimeFormat('es-ES',{weekday:'short',timeZone:'UTC'});
+  const all=archiveDays(),days=new Map(all.map(d=>[d.id,d])),base=new Date(todayKey+'T12:00:00Z'),label=new Intl.DateTimeFormat(window.I18n?.locale||'es-ES',{weekday:'short',timeZone:'UTC'});
   const cells=Array.from({length:7},(_,i)=>{const date=new Date(base);date.setUTCDate(base.getUTCDate()-6+i);const id=date.toISOString().slice(0,10),day=days.get(id),value=day?dayScore(day):null;
     const text=value==null?'':value===Infinity?'—':dayShort(value),name=label.format(date).replace('.','');
-    const said=`${name}: ${value==null?'sin jugar':value===Infinity?'sin media':value?times(value):'jugado'}`;
+    const said=value==null?tApp`${name}: sin jugar`:value===Infinity?tApp`${name}: sin media`:value?`${name}: ${times(value)}`:tApp`${name}: jugado`;
     const cls=`sum-day${value!=null?' is-played':''}${id===activeDay.id?' is-current':''}`;
     return day&&id!==activeDay.id?`<button type="button" class="${cls}" data-open-day="${id}" aria-label="${said}"><b>${text||'▸'}</b><small>${name}</small></button>`:`<div class="${cls}"${value!=null?` role="img" aria-label="${said}"`:''}><b>${text}</b><small>${name}</small></div>`});
   const values=all.map(dayScore).filter(v=>v!=null),finite=values.filter(Number.isFinite);
   const cell=value=>!value?'—':value<1e6?times(value):dayShort(value); // Son dos por fila: una media disparatada pisaría la de al lado.
   const mean=finite.length?finite.reduce((a,b)=>a+b,0)/finite.length:null,best=finite.length?Math.min(...finite):null,streak=window.Progress?.streak?.()??0;
-  return `<section class="sum-card sum-days"><div class="sum-card-head"><p class="sum-label">Tus últimos 7 días</p><button type="button" class="sum-link" id="more-calendar">Explorar el archivo →</button></div><div class="sum-week">${cells.join('')}</div>
-    <p class="sum-label">Tus cifras</p><dl class="sum-stats"><div><dd>${cell(mean)}</dd><dt>Media</dt></div><div><dd>${streak}</dd><dt>Racha</dt></div><div><dd>${cell(best)}</dd><dt>Mejor día</dt></div><div><dd>${values.length}</dd><dt>Retos jugados</dt></div></dl></section>`;
+  return `<section class="sum-card sum-days"><div class="sum-card-head"><p class="sum-label">${tApp('Tus últimos 7 días')}</p><button type="button" class="sum-link" id="more-calendar">${tApp('Explorar el archivo →')}</button></div><div class="sum-week">${cells.join('')}</div>
+    <p class="sum-label">${tApp('Tus cifras')}</p><dl class="sum-stats"><div><dd>${cell(mean)}</dd><dt>${tApp('Media')}</dt></div><div><dd>${streak}</dd><dt>${tApp('Racha')}</dt></div><div><dd>${cell(best)}</dd><dt>${tApp('Mejor día')}</dt></div><div><dd>${values.length}</dd><dt>${tApp('Retos jugados')}</dt></div></dl></section>`;
 }
 // «Copiar texto»: el resultado sin destripar las respuestas, para pegarlo en cualquier chat.
 async function copyResult(){const guesses=getGuesses(activeDay),scores=activeDay.questions.map((q,i)=>score(guesses[i],q.answer)),average=scores.reduce((a,b)=>a+b,0)/3;
-  const text=`Faraday.gg N.º\u00a0${editionNumber(activeDay.id)} · ${times(average)} · ${sumPhrase(average)}\n${scores.map(resultEmoji).join('')} ${scores.map(times).join(' · ')}\n${inviteUrl()}`;
-  try{await navigator.clipboard.writeText(text);showToast('Resultado copiado. Pégalo donde quieras.')}catch{showToast('No se ha podido copiar el resultado.')}}
+  const text=`${tApp`Faraday.gg N.º\u00a0${editionNumber(activeDay.id)} · ${times(average)} · ${sumPhrase(average)}`}\n${scores.map(resultEmoji).join('')} ${scores.map(times).join(' · ')}\n${inviteUrl()}`;
+  try{await navigator.clipboard.writeText(text);showToast(tApp('Resultado copiado. Pégalo donde quieras.'))}catch{showToast(tApp('No se ha podido copiar el resultado.'))}}
 // «Otros días» (decisión 0021): el día anterior y el siguiente del archivo, con su estado, y el calendario completo en el menú.
-function moreDaysMarkup(day){if(day.practice)return '<p class="daily-population-caption">Práctica extra: no cambia el reto oficial, la racha, las ligas ni los premios diarios.</p>';
+function moreDaysMarkup(day){if(day.practice)return `<p class="daily-population-caption">${tApp('Práctica extra: no cambia el reto oficial, la racha, las ligas ni los premios diarios.')}</p>`;
   const days=archiveDays(),i=days.findIndex(d=>d.id===day.id),prev=i>0?days[i-1]:null,next=i>=0&&i<days.length-1?days[i+1]:null;
-  const short=id=>new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'short',timeZone:'Europe/Madrid'}).format(new Date(id+'T12:00:00Z')).replace('.','');
-  const state=d=>{const value=dayScore(d);return value==null?(getGuesses(d).length?'A medias':'Sin jugar'):value===Infinity?'Sin media':times(value)};
-  const link=(d,dir)=>d?`<button type="button" class="more-day more-day-${dir}" data-open-day="${d.id}"><span class="more-day-arrow" aria-hidden="true">${dir==='prev'?'←':'→'}</span><span><small>${dir==='prev'?'Anterior':'Siguiente'} · N.º\u00a0${editionNumber(d.id)}</small><b>${d.id===todayKey?'Hoy':short(d.id)}</b><em>${state(d)}</em></span></button>`:'<span class="more-day more-day-empty" aria-hidden="true"></span>';
-  const today=currentDay&&day.id!==todayKey&&getGuesses(currentDay).length<3?`<button type="button" class="game-primary more-today" data-open-day="${todayKey}">Jugar el reto de hoy <span aria-hidden="true">→</span></button>`:'';
-  return `<section class="more-days" aria-labelledby="more-days-title"><h3 id="more-days-title">Seguir jugando</h3>${today}<div class="more-days-nav">${link(prev,'prev')}<button type="button" class="more-calendar" id="more-calendar"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Elegir día</span></button>${link(next,'next')}</div></section>`;
+  const short=id=>new Intl.DateTimeFormat(window.I18n?.locale||'es-ES',{day:'numeric',month:'short',timeZone:'Europe/Madrid'}).format(new Date(id+'T12:00:00Z')).replace('.','');
+  const state=d=>{const value=dayScore(d);return value==null?(getGuesses(d).length?tApp('A medias'):tApp('Sin jugar')):value===Infinity?tApp('Sin media'):times(value)};
+  const link=(d,dir)=>d?`<button type="button" class="more-day more-day-${dir}" data-open-day="${d.id}"><span class="more-day-arrow" aria-hidden="true">${dir==='prev'?'←':'→'}</span><span><small>${dir==='prev'?tApp`Anterior · N.º\u00a0${editionNumber(d.id)}`:tApp`Siguiente · N.º\u00a0${editionNumber(d.id)}`}</small><b>${d.id===todayKey?tApp('Hoy'):short(d.id)}</b><em>${state(d)}</em></span></button>`:'<span class="more-day more-day-empty" aria-hidden="true"></span>';
+  const today=currentDay&&day.id!==todayKey&&getGuesses(currentDay).length<3?`<button type="button" class="game-primary more-today" data-open-day="${todayKey}">${tApp('Jugar el reto de hoy')} <span aria-hidden="true">→</span></button>`:'';
+  return `<section class="more-days" aria-labelledby="more-days-title"><h3 id="more-days-title">${tApp('Seguir jugando')}</h3>${today}<div class="more-days-nav">${link(prev,'prev')}<button type="button" class="more-calendar" id="more-calendar"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>${tApp('Elegir día')}</span></button>${link(next,'next')}</div></section>`;
 }
 // La casilla de la cifra, la misma en el reto y en los duelos (#guess-input y #duel-guess). Se enseña en español: los puntos de
 // miles los pone ella. El teclado de cifras de medio continente solo trae el punto, así que vale como coma decimal, salvo si
 // agrupa de tres en tres: «1.500» son mil quinientos, pegado o tecleado por quien usa la coma para los decimales. Si un punto
 // solo es la coma en el idioma de quien escribe (México, Perú…), lo que teclea es siempre decimal.
-const DOT_THOUSANDS=new Intl.NumberFormat(navigator.language||'es').format(1.5).includes(',');
+// En inglés es igual con los signos al revés («1,500.5»). Por dentro, y en lo que se guarda, la cifra va siempre a la española:
+// otraForma cambia los signos al leer lo que hay en pantalla y al enseñarlo. En español no hace nada.
+const INGLÉS=globalThis.I18n?.idioma==='en',DECIMAL=INGLÉS?'.':',',MILES=INGLÉS?',':'.';
+const otraForma=INGLÉS?text=>String(text).replace(/[.,]/g,sign=>sign==='.'?',':'.'):text=>text;
+const DOT_THOUSANDS=new Intl.NumberFormat(navigator.language||'es').format(1.5).includes(DECIMAL);
 // [enteros, decimales] de un texto; sin decimales si no hay coma.
 function readFigure(text,dots=true){
   const clean=String(text).replace(/[^\d.,]/g,''),cut=Math.max(clean.lastIndexOf('.'),clean.lastIndexOf(',')),digits=part=>part.replace(/\D/g,'');
@@ -452,7 +465,7 @@ function readFigure(text,dots=true){
 // acabar siendo de miles o decimal); from, dónde estaba el cursor justo antes de escribir.
 const estimates=new WeakMap(),estimateOf=input=>estimates.get(input)||estimates.set(input,{shown:'',text:''}).get(input);
 function formatEstimateInput(input){
-  const last=estimateOf(input),raw=input.value,caret=input.selectionStart??raw.length;if(raw===last.shown)return;
+  const last=estimateOf(input),raw=otraForma(input.value),caret=input.selectionStart??raw.length;if(raw===last.shown)return;
   let from=0;const limit=Math.min(last.from??raw.length,caret);while(from<limit&&raw[from]===last.shown[from])from++;
   const tail=raw.slice(caret),added=raw.slice(from,caret),plain=part=>part.replace(/[^\d,]/g,'');
   let piece=added.length>1?readFigure(added).join(','):added.replace(/[^\d.,]/g,''),left='',right='',text;
@@ -470,27 +483,27 @@ function formatEstimateInput(input){
   }
   const shown=whole.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(decimals===undefined?'':','+decimals);
   let position=right?0:shown.length;while(right&&count>0&&position<shown.length)if(/[\d,]/.test(shown[position++]))count--;
-  estimates.set(input,{shown,text:shown===last.shown?last.text:text});input.value=shown;input.setSelectionRange(position,position);
+  estimates.set(input,{shown,text:shown===last.shown?last.text:text});input.value=otraForma(shown);input.setSelectionRange(position,position);
 }
 document.addEventListener('beforeinput',event=>{
   const input=event.target;if(!input.matches?.('#guess-input,#duel-guess'))return;
   const {value,selectionStart:at,selectionEnd:end}=input,back=event.inputType==='deleteContentBackward';estimateOf(input).from=at;
   // Borrar un punto de miles borra la cifra de su lado.
-  if(at!==end||(back?value[at-1]:event.inputType==='deleteContentForward'&&value[at])!=='.')return;
+  if(at!==end||(back?value[at-1]:event.inputType==='deleteContentForward'&&value[at])!==MILES)return;
   event.preventDefault();input.setRangeText('',back?at-2:at,back?at:at+2,'end');input.dispatchEvent(new Event('input',{bubbles:true}));
 });
 // La cifra escrita en el campo («1.500,5», «400,») como número, o null si no es un número mayor que cero.
-function parseGuess(text){const [whole,decimals]=readFigure(text),guess=Number(`${whole||0}.${decimals||0}`);return Number.isFinite(guess)&&guess>0?guess:null}
-function submitGuess(event){event.preventDefault();const guess=parseGuess($('#guess-input').value);if(guess===null){$('#guess-help').textContent='Escribe un número mayor que cero.';$('#guess-input').focus();return}commitGuess(guess)}
+function parseGuess(text){const [whole,decimals]=readFigure(otraForma(text)),guess=Number(`${whole||0}.${decimals||0}`);return Number.isFinite(guess)&&guess>0?guess:null}
+function submitGuess(event){event.preventDefault();const q=activeDay.questions[activeIndex],unidad={opcion:Unidades.elegida($('#guess-form')),cifra:parseGuess($('#guess-input').value)},guess=Unidades.aOriginal(q,unidad.opcion,unidad.cifra);if(guess===null){$('#guess-help').textContent=unidad.cifra===null?tApp('Escribe un número mayor que cero.'):tApp`Escribe una cifra mayor: esa no pasa de cero ${q.unit}.`;$('#guess-input').focus();return}commitGuess(guess,{unidad})}
 // Las cifras escritas (o el ejemplo) se ven siempre enteras al lado de una unidad larga: la letra encoge lo justo y, si
-// tendría que encoger más de un cuarto, antes baja la unidad de línea. Se mide con una copia de la casilla sin ancho.
+// tendría que encoger más de un cuarto o el nombre de la unidad ocupa más de dos líneas, antes baja la unidad de línea. Se mide con una copia de la casilla sin ancho.
 function fitFigure(input){
   const row=input.parentElement;input.style.fontSize=input.style.height=row.style.minHeight='';row.classList.remove('apilada');
   if(!input.clientWidth)return;
   const size=parseFloat(getComputedStyle(input).fontSize),height=input.offsetHeight,probe=input.cloneNode();
   probe.removeAttribute('id');probe.value=input.value||input.placeholder;probe.placeholder='';probe.tabIndex=-1;probe.setAttribute('aria-hidden','true');
   const over=()=>{probe.style.cssText=`position:absolute;visibility:hidden;width:0;flex:none;font-size:${input.style.fontSize}`;row.append(probe);const need=probe.scrollWidth;probe.remove();return need/input.clientWidth};
-  const tall=row.getBoundingClientRect().height;let ratio=over();if(ratio>4/3){row.classList.add('apilada');ratio=over()}
+  const tall=row.getBoundingClientRect().height;let ratio=over();if(ratio>4/3||row.querySelector?.('.unidad-nombre')?.offsetHeight>40){row.classList.add('apilada');ratio=over()}
   for(let px=size;ratio>1&&px>16;ratio=over())input.style.fontSize=(px=Math.max(16,Math.floor(px*Math.min(.97,1/ratio))))+'px';
   if(input.style.fontSize){input.style.height=height+'px';if(!row.classList.contains('apilada'))row.style.minHeight=tall+'px'} // La fila no cambia de alto al encoger la letra.
 }
@@ -502,7 +515,8 @@ addEventListener('resize',()=>document.querySelectorAll('#guess-input,#duel-gues
 // Una pregunta sin respuesta no avisa a progress.js (ni experiencia ni misiones) y deja el día sin completar: no se
 // lanza faraday:day, igual que el servidor, que solo cuenta para la racha, las ligas y el premio un día con sus tres cifras.
 // Vale para la pregunta abierta del día aunque en pantalla haya otra (repaso): day e index dicen cuál es. quiet: el
-// reto no está delante, así que el resultado se pinta (y el progreso se cuenta) cuando vuelva a estarlo.
+// reto no está delante, así que el resultado se pinta (y el progreso se cuenta) cuando vuelva a estarlo. guess va siempre en
+// la unidad de la pregunta; unidad ({opcion,cifra}) es cómo se escribió, para enseñar así el resultado.
 let sendingGuess=false,finishedNow=null;
 // El final del reto de hoy o de un reto extra, una vez por partida: al pintar el total recién contestada la tercera, no al
 // reabrirlo, al repasar una pregunta ni si la cerró otra pestaña. De él depende qué ventanas salen después (momentos.js).
@@ -512,13 +526,14 @@ function announceFinal(guesses,average){
   const near=day.questions.every((q,i)=>score(guesses[i],q.answer)<2);
   document.dispatchEvent(new CustomEvent('faraday:final',{detail:{modo:'daily',id:day.id,puntos:Number.isFinite(average)?average:null,bueno:near,practica:!!day.practice}}));
 }
-async function commitGuess(guess,{day=activeDay,index=activeIndex,quiet=false}={}){
+async function commitGuess(guess,{day=activeDay,index=activeIndex,quiet=false,unidad=null}={}){
+  const q=day.questions[index],apunta=()=>Unidades.apuntar(claveUnidad(day,q),q,unidad?.opcion,unidad?.cifra,guess);
   // Se relee lo guardado: si otra pestaña ya ha respondido esta pregunta, no se pisa.
   const guesses=getGuesses(day),key=clockKey(day,index);if(guesses.length!==index){if(day===activeDay)syncGame();return}
   if(day.practice){
     // El reto extra vive en el servidor (continuations.js): hasta que responde no se pasa a la tarjeta de resultado.
     if(sendingGuess)return;sendingGuess=true;const button=$('#guess-form button[type=submit]');if(button)button.disabled=true;
-    try{const result=await window.Continuations.answer(day.extraId,index,guess);if(activeDay!==day)return;day.guesses=result.guesses;if(result.guesses.length===3)finishedNow=day;window.RoundTimer?.clear(key);setDraft(key,'');showClosed(index,{quiet})}
+    try{const result=await window.Continuations.answer(day.extraId,index,guess);apunta();if(activeDay!==day)return;day.guesses=result.guesses;if(result.guesses.length===3)finishedNow=day;window.RoundTimer?.clear(key);setDraft(key,'');showClosed(index,{quiet})}
     catch(error){
       if(activeDay!==day)return;
       const help=$('#guess-help');if(help&&activeIndex===index)help.textContent=error.message;if(button?.isConnected)button.disabled=false;
@@ -526,12 +541,12 @@ async function commitGuess(guess,{day=activeDay,index=activeIndex,quiet=false}={
       if(window.RoundTimer?.peek(key,PAUSE_SECONDS)?.expired)setTimeout(()=>timeUp(day,index),3000);
     }finally{sendingGuess=false}
     return}
-  guesses.push(guess);saveGuesses(day,guesses);setDraft(key,'');if(guesses.length===3)finishedNow=day;
+  guesses.push(guess);saveGuesses(day,guesses);apunta();setDraft(key,'');if(guesses.length===3)finishedNow=day;
   // La fecha vencida de una pregunta sin respuesta se conserva: si el progreso se restaura desde la cuenta, sigue cerrada.
   if(!unanswered(guess))window.RoundTimer?.clear(key);
   showClosed(index,{quiet,after:()=>{if(quiet)showToast(timeUpNote(index,guess));if(!unanswered(guess))notifyProgress(guess,guesses,day,index)}})}
 // Pista de la pregunta (pistas.js, decisión 0039): al desbloquearla se coloca bajo el título sin borrar lo que se haya escrito.
-function askHint(){const q=activeDay.questions[activeIndex];window.Pistas?.open(q,(html,via)=>{if(activeDay.questions[activeIndex]?.id!==q.id||!$('#guess-form'))return;$('#game-title').insertAdjacentHTML('afterend',html);$('#hint-toggle')?.remove();$('#guess-help').textContent='';const input=$('#guess-input');input.focus();showToast(via==='coins'?`Pista desbloqueada: −${window.Pistas.COST} ≈`:'Pista desbloqueada');
+function askHint(){const q=activeDay.questions[activeIndex];window.Pistas?.open(q,(html,via)=>{if(activeDay.questions[activeIndex]?.id!==q.id||!$('#guess-form'))return;$('#game-title').insertAdjacentHTML('afterend',html);$('#hint-toggle')?.remove();$('#guess-help').textContent='';window.Pistas.enUnidad(q,Unidades.elegida($('#guess-form')));const input=$('#guess-input');input.focus();showToast(via==='coins'?tApp`Pista desbloqueada: −${window.Pistas.COST} ≈`:tApp('Pista desbloqueada'));
   // La pista se dice una vez; pasa a la descripción de la casilla después, para que al enfocarla ahora no se lea dos veces.
   decir($('#game-layout'),[...$('#hint-text').querySelectorAll('p:not(.hint-kicker)')].map(p=>p.textContent).join(' ').replaceAll(' · ',', '));
   setTimeout(()=>input.setAttribute('aria-describedby','game-title hint-text guess-help timer-note'),1000)})}
@@ -549,23 +564,23 @@ let workspaceId=null;
 const dailyWorkspaceId=()=>activeDay?`${activeDay.id}:${activeIndex}`:'';
 function switchWorkspace(id=dailyWorkspaceId()){if(id===workspaceId)return;workspaceId=id;workspaceData=loadWorkspace(id);renderWorkspace();pruneWorkspaces(id)}
 function pruneWorkspaces(id){if(!id||id.endsWith(':'))return;const prefix='casi-casi:workspace:',group=key=>key.slice(0,Math.max(0,key.lastIndexOf(':'))),isDuel=g=>g.startsWith('duelo'),current=group(id);try{for(let i=localStorage.length-1;i>=0;i--){const key=localStorage.key(i);if(!key?.startsWith(prefix))continue;const g=group(key.slice(prefix.length));if(!g||(isDuel(g)===isDuel(current)&&g!==current&&g!==todayKey))localStorage.removeItem(key)}}catch{}}
-function saveWorkspace(){const id=workspaceId||dailyWorkspaceId();sessionWorkspaces.set(id,workspaceData);try{localStorage.setItem(`casi-casi:workspace:${id}`,JSON.stringify(workspaceData))}catch{showToast('El bloc durará solo hasta que cierres.')}}
+function saveWorkspace(){const id=workspaceId||dailyWorkspaceId();sessionWorkspaces.set(id,workspaceData);try{localStorage.setItem(`casi-casi:workspace:${id}`,JSON.stringify(workspaceData))}catch{showToast(tApp('El bloc durará solo hasta que cierres.'))}}
 // Al cerrar sesión: community.js borra lo guardado y aquí se vacía lo que hay en memoria y a la vista.
 function forgetWorkspaces(){sessionWorkspaces.clear();workspaceData={note:'',history:[]};renderWorkspace()}
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))}
 function renderWorkspace(){$('#scratch-note').value=workspaceData.note;$('#scratch-expression').value='';$('#scratch-result').textContent='=';renderHistory()}
 // Historial (decisión 0051): una cinta de recibo encima de la pantalla. Se guarda del más nuevo al más viejo y la
 // lista va en column-reverse: el último cálculo queda abajo, pegado a la pantalla, como el papel de una sumadora.
-const formatTape=n=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:6,useGrouping:'always'}).format(n);
+const formatTape=n=>new Intl.NumberFormat(window.I18n?.locale||'es-ES',{maximumFractionDigits:6,useGrouping:'always'}).format(n);
 function renderHistory(){
   const list=$('#history-list'),items=workspaceData.history,count=items.length;
   $('#clear-history').hidden=!count;
-  list.innerHTML=count?items.map((item,index)=>{const value=formatTape(item.result),expression=escapeHtml(item.expression);return `<li class="history-item"><button type="button" class="history-use" data-use-result="${index}" title="${expression} = ${value}" aria-label="Usar ${value}, resultado de ${expression}"><span class="history-expression">${expression}</span><strong class="history-result"><span aria-hidden="true">=</span> ${value}</strong></button><button type="button" class="history-remove" data-remove-history="${index}" aria-label="Borrar el cálculo ${expression}">×</button></li>`}).join(''):'<li class="history-empty">Tus cálculos aparecerán aquí. Toca uno para volver a usarlo.</li>'
+  list.innerHTML=count?items.map((item,index)=>{const value=formatTape(item.result),expression=escapeHtml(otraForma(item.expression));return `<li class="history-item"><button type="button" class="history-use" data-use-result="${index}" title="${expression} = ${value}" aria-label="${tApp`Usar ${value}, resultado de ${expression}`}"><span class="history-expression">${expression}</span><strong class="history-result"><span aria-hidden="true">=</span> ${value}</strong></button><button type="button" class="history-remove" data-remove-history="${index}" aria-label="${tApp`Borrar el cálculo ${expression}`}">×</button></li>`}).join(''):`<li class="history-empty">${tApp('Tus cálculos aparecerán aquí. Toca uno para volver a usarlo.')}</li>`
 }
 // Al tocar un cálculo su resultado vuelve a la calculadora: se añade a la operación si esta termina en un operador
 // (para encadenar, «× 3») y la sustituye en los demás casos.
 function useHistoryResult(index,row){
-  const value=calcFromNumber(workspaceData.history[index].result),current=calcCompact($('#scratch-expression').value);
+  const value=calcFromNumber(workspaceData.history[index].result),current=calcCompact(otraForma($('#scratch-expression').value));
   setCalc(/[+−×÷]$/.test(current)?current+value:value);
   for(const element of [row,$('.scratch-display')]){element.classList.remove('is-used');void element.offsetWidth;element.classList.add('is-used')}
 }
@@ -573,15 +588,16 @@ function useHistoryResult(index,row){
 function behindBloc(){const panel=$('#workspace-panel'),covers=!panel.hidden&&matchMedia('(max-width:760px)').matches;for(const node of document.querySelectorAll('.game-panel,.duel-panel'))node.inert=covers&&node.parentNode===panel.parentNode}
 new MutationObserver(behindBloc).observe($('#workspace-panel'),{attributes:true,attributeFilter:['hidden']});
 matchMedia('(max-width:760px)').addEventListener('change',behindBloc);
-function toggleWorkspace(open){const panel=$('#workspace-panel'),toggle=$('#workspace-toggle'),covers=matchMedia('(max-width:760px)').matches;panel.hidden=!open;behindBloc();$('#game-layout').classList.toggle('workspace-open',open);if(toggle){toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',`${open?'Cerrar':'Abrir'} calculadora y notas`)}if(open)$(covers?'#workspace-close':'#scratch-expression').focus();else if(!$('#game-shell').hidden)(toggle||$('#next-question')||$('#menu-toggle')).focus()}
+function toggleWorkspace(open){const panel=$('#workspace-panel'),toggle=$('#workspace-toggle'),covers=matchMedia('(max-width:760px)').matches;panel.hidden=!open;behindBloc();$('#game-layout').classList.toggle('workspace-open',open);if(toggle){toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?tApp('Cerrar calculadora y notas'):tApp('Abrir calculadora y notas'))}if(open)$(covers?'#workspace-close':'#scratch-expression').focus();else if(!$('#game-shell').hidden)(toggle||$('#next-question')||$('#menu-toggle')).focus()}
 // Calculadora del bloc (decisión 0049): dígitos, coma decimal, + − × ÷, π y multiplicación implícita (2π).
 // El campo enseña la operación en formato es-ES (800.000 × 2,5). Por dentro se trabaja con la forma «compacta»: sin espacios ni puntos de miles.
+// En inglés solo cambia lo que se ve y lo que se escribe (800,000 × 2.5): entra y sale del campo por otraForma.
 function calcCompact(text){let out='',comma=false;for(const c of String(text).replace(/pi/gi,'π').replace(/\*/g,'×').replace(/[/:]/g,'÷').replace(/-/g,'−').replace(/x/gi,'×').replace(/[^\d,+−×÷π]/g,'')){if(c===','){if(comma)continue;comma=true;if(!/\d$/.test(out))out+='0'}else if(!/\d/.test(c))comma=false;out+=c}return out}
 function calcDisplay(compact){return compact.replace(/(\d+)(,\d*)?/g,(_,int,dec='')=>int.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+dec).replace(/([\d,π])([+−×÷])/g,'$1 $2 ')}
 const calcFromNumber=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:6,useGrouping:false}).format(n).replace('.',',').replace('-','−');
 const calcResultFormat=new Intl.NumberFormat('es-ES',{maximumSignificantDigits:17,useGrouping:false});
 // Pinta la forma compacta en el campo y deja el cursor tras `count` caracteres significativos (los que no son espacios ni puntos de miles).
-function setCalc(compact,count=compact.length){const input=$('#scratch-expression'),display=calcDisplay(compact);if(!touchCalculator)input.focus();input.value=display;let i=0;for(;i<display.length&&count>0;i++)if(!/[\s.]/.test(display[i]))count--;while(display[i]===' ')i++;input.setSelectionRange(i,i);if(touchCalculator)input.scrollLeft=input.scrollWidth;$('#scratch-result').textContent='='}
+function setCalc(compact,count=compact.length){const input=$('#scratch-expression'),display=calcDisplay(compact);if(!touchCalculator)input.focus();input.value=otraForma(display);let i=0;for(;i<display.length&&count>0;i++)if(!/[\s.]/.test(display[i]))count--;while(display[i]===' ')i++;input.setSelectionRange(i,i);if(touchCalculator)input.scrollLeft=input.scrollWidth;$('#scratch-result').textContent='='}
 function evaluateCalculation(source){
   const expression=calcCompact(source).replace(/,/g,'.').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');
   // Un resultado reutilizado puede ocupar hasta 327 caracteres sin notación científica.
@@ -594,13 +610,13 @@ function evaluateCalculation(source){
   const result=addition();if(index!==expression.length||!Number.isFinite(result))throw Error('Operación no válida');return result
 }
 function calculate(){
-  const input=$('#scratch-expression'),output=$('#scratch-result'),source=input.value.trim();
+  const input=$('#scratch-expression'),output=$('#scratch-result'),source=otraForma(input.value.trim());
   let result;
-  try{result=evaluateCalculation(source)}catch{output.textContent='Revisa la operación';return}
+  try{result=evaluateCalculation(source)}catch{output.textContent=tApp('Revisa la operación');return}
   setCalc(calcCompact(calcResultFormat.format(result)));
   const announcement=document.createElement('span');
   announcement.className='sr-only';
-  announcement.textContent=`Resultado: ${input.value}`;
+  announcement.textContent=tApp`Resultado: ${input.value}`;
   output.replaceChildren(announcement);
   workspaceData.history.unshift({expression:source,result});
   workspaceData.history=workspaceData.history.slice(0,40);
@@ -612,7 +628,7 @@ const touchCalculator=matchMedia('(pointer:coarse)').matches;
 // key: una tecla (C, ⌫, Supr, =, la coma, un operador, π o un dígito) o un texto pegado.
 function pressCalcKey(key){
   const input=$('#scratch-expression');if(key==='='){calculate();return}
-  const value=input.value,start=input.selectionStart??value.length,end=input.selectionEnd??start,strip=text=>text.replace(/[\s.]/g,'');
+  const value=otraForma(input.value),start=input.selectionStart??value.length,end=input.selectionEnd??start,strip=text=>text.replace(/[\s.]/g,'');
   let before=strip(value.slice(0,start)),after=strip(value.slice(end));
   if(key==='C')before=after='';
   else if(key==='⌫'){if(start===end)before=before.slice(0,-1)}
@@ -628,7 +644,7 @@ function showToast(message,ms=3000){
   message=String(message).replace(/(\d) (?=[≈%])/g,'$1\u00a0'); // La cifra no se separa de su signo al partir la línea.
   const toast=$('#toast');toast.textContent=message;
   // Con cantidades, el signo de la moneda se ve igual pero el lector dice «faradios».
-  if(/\d\s?≈/.test(message))toast.innerHTML=escapeHtml(message).replace(/(\d[\d.]*)(\s?)≈/g,(_,n,gap)=>`${n}${gap}<span aria-hidden="true">≈</span><span class="sr-only"> faradio${n==='1'?'':'s'}</span>`);
+  if(/\d\s?≈/.test(message))toast.innerHTML=escapeHtml(message).replace(/(\d[\d.,]*)(\s?)≈/g,(_,n,gap)=>n==='1'?tApp`${n}${gap}<span aria-hidden="true">≈</span><span class="sr-only"> faradio</span>`:tApp`${n}${gap}<span aria-hidden="true">≈</span><span class="sr-only"> faradios</span>`);
   toast.togglePopover?.(false);if($('dialog[open]'))toast.togglePopover?.(true);
   echoToast(message);
   placeToast();toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>{toast.classList.remove('show');toastEcho?.remove();toastTimer=setTimeout(()=>toast.textContent='',250)},ms); // Vacío: invisible se seguía leyendo.
@@ -664,7 +680,7 @@ function placeToast(){
 // Compartir abre la tarjeta para stories (share-card.js, decisión 0032); si no ha cargado, se comparte solo el texto.
 // Enlace del juego con tu código del Circuito de amigos (?de=, circuito.js), para que compartir sea invitar.
 const inviteUrl=()=>window.Circuito?Circuito.link(location.origin+location.pathname):location.href;
-async function shareResult(){if(window.ShareCard)return window.ShareCard.open(activeDay,getGuesses(activeDay),editionNumber(activeDay.id));const guesses=getGuesses(activeDay),scores=activeDay.questions.map((q,i)=>score(guesses[i],q.answer)),average=scores.reduce((a,b)=>a+b,0)/3,text=`Faraday.gg · ${activeDay.name} ${prettyDate(activeDay.date||activeDay.id)}\nMi distancia media: ${times(average)}\n${scores.map((s,i)=>`${i+1}. ${times(s)}`).join(' · ')}\n¿Y tú qué tanto te acercas?`;try{if(navigator.share){await navigator.share({title:'Mi resultado en Faraday.gg',text,url:inviteUrl()});return}await navigator.clipboard.writeText(`${text}\n${inviteUrl()}`);showToast('Resultado copiado al portapapeles.')}catch{showToast('No se pudo compartir ahora mismo.')}}
+async function shareResult(){if(window.ShareCard)return window.ShareCard.open(activeDay,getGuesses(activeDay),editionNumber(activeDay.id));const guesses=getGuesses(activeDay),scores=activeDay.questions.map((q,i)=>score(guesses[i],q.answer)),average=scores.reduce((a,b)=>a+b,0)/3,text=tApp`Faraday.gg · ${activeDay.name} ${prettyDate(activeDay.date||activeDay.id)}\nMi distancia media: ${times(average)}\n${scores.map((s,i)=>`${i+1}. ${times(s)}`).join(' · ')}\n¿Y tú qué tanto te acercas?`;try{if(navigator.share){await navigator.share({title:tApp('Mi resultado en Faraday.gg'),text,url:inviteUrl()});return}await navigator.clipboard.writeText(`${text}\n${inviteUrl()}`);showToast(tApp('Resultado copiado al portapapeles.'))}catch{showToast(tApp('No se pudo compartir ahora mismo.'))}}
 
 // Menú hamburguesa (decisión 0016): en el juego y en la portada. Reto de hoy, volver al inicio y el archivo para saltar a otro día.
 const menuArchive=createArchive($('#menu-archive'),{compact:true});
@@ -676,10 +692,10 @@ let menuOpener=null;
 function renderMenuToday(){
   const todayGuesses=currentDay?getGuesses(currentDay):[],played=todayGuesses.length,blank=played===3&&todayGuesses.some(unanswered);
   const toArchive=archiveInstead();
-  $('#menu-today').disabled=!currentDay&&!toArchive;$('#menu-today-number').textContent=currentDay?'N.º\u00a0'+editionNumber(todayKey):'';
+  $('#menu-today').disabled=!currentDay&&!toArchive;$('#menu-today-number').textContent=currentDay?tApp`N.º\u00a0${editionNumber(todayKey)}`:'';
   $('#menu-today').classList.toggle('is-done',played===3);
-  $('#menu-today-title').textContent=toArchive?'Jugar un reto del archivo':!currentDay?(dailyUnread()?'Sin cargar':'En preparación'):blank?'Reto terminado · sin media':played===3?'Reto completado':played===2?'Te queda 1 pregunta':played?'Te quedan 2 preguntas':'Tres preguntas nuevas';
-  $('#menu-today-sub').textContent=toArchive?noDailyNote():played===3?'Mira tu resultado':prettyDate(todayKey);
+  $('#menu-today-title').textContent=toArchive?tApp('Jugar un reto del archivo'):!currentDay?(dailyUnread()?tApp('Sin cargar'):tApp('En preparación')):blank?tApp('Reto terminado · sin media'):played===3?tApp('Reto completado'):played===2?tApp('Te queda 1 pregunta'):played?tApp('Te quedan 2 preguntas'):tApp('Tres preguntas nuevas');
+  $('#menu-today-sub').textContent=toArchive?noDailyNote():played===3?tApp('Mira tu resultado'):prettyDate(todayKey);
 }
 function menuOpen(){return document.body.classList.contains('menu-open')}
 function toggleMenu(open=!menuOpen(),{archive=false,opener=null}={}){
@@ -687,7 +703,7 @@ function toggleMenu(open=!menuOpen(),{archive=false,opener=null}={}){
   const drawer=$('#menu-drawer'),inGame=!$('#game-shell').hidden,toggle=$(inGame?'#menu-toggle':'#home-menu-toggle');
   document.body.classList.toggle('menu-open',open);drawer.setAttribute('aria-hidden',String(!open));drawer.inert=!open;
   window.HomeCover?.sync?.(); // Lo de detrás deja de alcanzarse, y al cerrar vuelve antes de devolver el foco.
-  document.querySelectorAll('.menu-toggle').forEach(button=>{button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú')});
+  document.querySelectorAll('.menu-toggle').forEach(button=>{button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?tApp('Cerrar menú'):tApp('Abrir menú'))});
   $('#menu-home').hidden=!inGame;
   if(open){
     menuOpener=opener;
@@ -746,19 +762,21 @@ if(touchCalculator){$('#scratch-expression').readOnly=true;$('#scratch-expressio
 $('#scratch-expression').addEventListener('keydown',event=>{if(event.ctrlKey||event.metaKey||event.altKey)return;const key={Enter:'=','=':'=','.':',',',':',',Decimal:',',Backspace:'⌫',Delete:'Supr'}[event.key];if(key){event.preventDefault();pressCalcKey(key)}});
 // Texto pegado o insertado de golpe: «1.500» o «1.500,5» llevan puntos de miles; «2.5», punto decimal.
 const calcPasted=text=>/^[.,]$/.test(text)?',':calcCompact(text.includes(',')||/\d\.\d{3}(?!\d)/.test(text)?text.replace(/\./g,''):text.replace(/\./g,','));
-$('#scratch-expression').addEventListener('paste',event=>{event.preventDefault();pressCalcKey(calcPasted(event.clipboardData?.getData('text')||''))});
-$('#scratch-expression').addEventListener('beforeinput',event=>{if(event.inputType==='insertText'&&/[.,]/.test(event.data||'')){event.preventDefault();pressCalcKey(calcPasted(event.data))}});
-$('#scratch-expression').addEventListener('input',event=>{const input=event.target,caret=input.selectionEnd??input.value.length;setCalc(calcCompact(input.value),calcCompact(input.value.slice(0,caret)).length)});
+$('#scratch-expression').addEventListener('paste',event=>{event.preventDefault();pressCalcKey(calcPasted(otraForma(event.clipboardData?.getData('text')||'')))});
+$('#scratch-expression').addEventListener('beforeinput',event=>{if(event.inputType==='insertText'&&/[.,]/.test(event.data||'')){event.preventDefault();pressCalcKey(calcPasted(otraForma(event.data)))}});
+$('#scratch-expression').addEventListener('input',event=>{const input=event.target,value=otraForma(input.value),caret=input.selectionEnd??value.length;setCalc(calcCompact(value),calcCompact(value.slice(0,caret)).length)});
 $('#scratch-note').addEventListener('input',event=>{workspaceData.note=event.target.value;saveWorkspace()});
 $('#insert-bullet').addEventListener('click',()=>{const input=$('#scratch-note'),before=input.value.slice(0,input.selectionStart??input.value.length);insertInNote(before&&!before.endsWith('\n')?'\n• ':'• ')});
 $('#insert-paragraph').addEventListener('click',()=>insertInNote('\n\n'));
-$('#clear-note').addEventListener('click',()=>{if(workspaceData.note&&window.confirm('¿Borrar la nota de esta pregunta?')){workspaceData.note='';$('#scratch-note').value='';saveWorkspace();$('#scratch-note').focus()}});
-$('#clear-history').addEventListener('click',()=>{if(workspaceData.history.length&&window.confirm('¿Borrar todo el historial de esta pregunta?')){workspaceData.history=[];saveWorkspace();renderHistory()}});
+$('#clear-note').addEventListener('click',()=>{if(workspaceData.note&&window.confirm(tApp('¿Borrar la nota de esta pregunta?'))){workspaceData.note='';$('#scratch-note').value='';saveWorkspace();$('#scratch-note').focus()}});
+$('#clear-history').addEventListener('click',()=>{if(workspaceData.history.length&&window.confirm(tApp('¿Borrar todo el historial de esta pregunta?'))){workspaceData.history=[];saveWorkspace();renderHistory()}});
 $('#clear-history').addEventListener('click',()=>{if(!workspaceData.history.length)$('#history-list').focus({preventScroll:true})});
 $('#history-list').addEventListener('click',event=>{const use=event.target.closest('[data-use-result]'),remove=event.target.closest('[data-remove-history]');if(use)useHistoryResult(Number(use.dataset.useResult),use.closest('.history-item'));if(remove){const index=Number(remove.dataset.removeHistory),scroll=$('#history-list').scrollTop;workspaceData.history.splice(index,1);saveWorkspace();renderHistory();$('#history-list').scrollTop=scroll;const next=$(`#history-list [data-remove-history="${Math.min(index,workspaceData.history.length-1)}"]`);(next||(touchCalculator?$('#history-list'):$('#scratch-expression'))).focus({preventScroll:true})}});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menuOpen()&&$('#game-shell').hidden){toggleMenu(false);return}if(event.key==='Escape'&&!$('#game-shell').hidden&&!document.querySelector('dialog[open],.plus-page:not([hidden]),#market-shell:not([hidden])')){if(menuOpen()){toggleMenu(false)}else if(!$('#workspace-panel').hidden)toggleWorkspace(false);else if($('#explain-panel')&&!$('#explain-panel').hidden){toggleExplain(false);$('#explain-toggle').focus()}else closeGame()}});
 $('#game-content').addEventListener('submit',event=>{if(event.target.id==='guess-form')submitGuess(event)});
-$('#game-content').addEventListener('input',event=>{if(event.target.id!=='guess-input')return;if(!event.isComposing)formatEstimateInput(event.target);$('#guess-help').textContent='';setDraft(clockKey(activeDay,activeIndex),event.target.value)});
+$('#game-content').addEventListener('input',event=>{if(event.target.id!=='guess-input')return;if(!event.isComposing)formatEstimateInput(event.target);$('#guess-help').textContent='';setDraft(clockKey(activeDay,activeIndex),otraForma(event.target.value),Unidades.elegida($('#guess-form')))});
+// Otra unidad con la misma cifra escrita: se apunta en el borrador, que es lo que se envía si se acaba el tiempo.
+$('#game-content').addEventListener('faraday:unidad',({detail})=>{const input=$('#guess-input');$('#guess-help').textContent='';setDraft(clockKey(activeDay,activeIndex),otraForma(input.value),detail.opcion);window.Pistas?.enUnidad(activeDay.questions[activeIndex],detail.opcion);fitFigure(input)});
 $('#game-content').addEventListener('click',event=>{if($('.game-card.explaining')&&event.target.closest('.verdict,.ledger,.population,.casi-moment')){toggleExplain(false);return}const id=event.target.closest('button')?.id;if(id==='workspace-toggle')toggleWorkspace($('#workspace-panel').hidden);if(id==='hint-toggle')askHint();if(id==='explain-toggle')toggleExplain();if(id==='explain-close')toggleExplain(false);if(id==='next-question'){activeIndex++;renderGame()}const back=event.target.closest('[data-open-step]');if(back){activeIndex=Number(back.dataset.openStep);renderGame()}if(id==='share-result')shareResult();if(id==='copy-result')copyResult();if(id==='another-day')closeGame();if(id==='more-calendar')toggleMenu(true,{archive:true,opener:event.target.closest('button')});const other=event.target.closest('[data-open-day]');if(other)openDate(other.dataset.openDay);});
 $('.game-stage').addEventListener('click',event=>{if(!event.target.closest('#summary-extra'))return;const id=event.target.closest('button')?.id;if(id==='another-day')closeGame();if(id==='more-calendar')toggleMenu(true,{archive:true,opener:event.target.closest('button')});const other=event.target.closest('[data-open-day]');if(other)openDate(other.dataset.openDay)});
 $('#game-steps').addEventListener('click',event=>{const step=event.target.closest('[data-step]');if(step&&!step.disabled){activeIndex=Number(step.dataset.step);renderGame()}});
@@ -786,7 +804,7 @@ discScene.addEventListener('click',event=>{
   if(!onDisc(event)||onAvatar(event))return;
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)discStage.classList.add('is-spinning');
   try{discTold||=sessionStorage.getItem('casi-casi:disco')==='1';sessionStorage.setItem('casi-casi:disco','1')}catch{}
-  if(!discTold)showToast('28 de octubre de 1831: Faraday giró un disco de cobre y salió corriente. Acabas de repetirlo.',5000);
+  if(!discTold)showToast(tApp('28 de octubre de 1831: Faraday giró un disco de cobre y salió corriente. Acabas de repetirlo.'),5000);
   discTold=true;
 });
 // El recuadro del foco es para quien maneja la web con el teclado. Safari y la app lo pintan también al abrir un diálogo o
@@ -812,7 +830,7 @@ discScene.addEventListener('click',event=>{
     const at=performance.now(),sig=what(event.target);
     if(last?.el?.control===event.target&&at-last.at<60)return; // El eco de tocar una etiqueta, en su casilla.
     // El mismo botón de antes cuenta aunque lleve la suma en su texto (las fichas de una casilla), salvo que ahora pida confirmar.
-    const same=last?.el&&ctrl(event.target)===last.el&&!/^\s*confirmar/i.test(last.el.textContent);
+    const same=last?.el&&ctrl(event.target)===last.el&&!/^\s*confirm(ar|\b)/i.test(last.el.textContent);
     if(!same&&last&&at-last.at<400&&Math.hypot(event.clientX-last.x,event.clientY-last.y)<40&&sig!==last.sig&&what(document.elementFromPoint(last.x,last.y))!==last.sig){
       event.preventDefault();event.stopImmediatePropagation();last.at=at;return;
     }

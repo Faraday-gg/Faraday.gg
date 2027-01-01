@@ -1,0 +1,1804 @@
+{
+  "historia-comida-aguacates": {
+    "es": "¿Cuánto aguacate había para cada persona en Estados Unidos?",
+    "title": "How much avocado was there per person in the United States?",
+    "detail": "The USDA divides the annual food supply by the population.",
+    "unit": "kg per person per year",
+    "source": {
+      "title": "USDA ERS · Food Availability",
+      "provider": "United States Department of Agriculture, Economic Research Service.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "In 2006, there was enough for a kilo and a half per person. In 2020, it was close to four kilos. The jump is measured across the national market, with no breakdown of how it was shared among households."
+    }
+  },
+  "historia-f1-fernando-alonso": {
+    "es": "¿Cuántas veces subía al podio Fernando Alonso en una temporada de F1?",
+    "title": "How many times did Fernando Alonso reach the podium in an F1 season?",
+    "detail": "Total first, second, and third places in Grands Prix.",
+    "unit": "podiums per season",
+    "source": {
+      "title": "F1DB · results and calendar",
+      "provider": "F1DB contributors",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "After two full seasons off the grid, Alonso came back in 2021. In 2023 he racked up eight podiums with Aston Martin, and in 2024 he finished with none."
+    }
+  },
+  "historia-espacio-planetas": {
+    "es": "¿Cuántos exoplanetas se descubrían en un año?",
+    "title": "How many exoplanets were discovered each year?",
+    "detail": "Each planet counts in the discovery year listed in the archive.",
+    "unit": "planets per year",
+    "source": {
+      "title": "NASA Exoplanet Archive · Planetary Systems Composite Data",
+      "provider": "NASA Exoplanet Archive, operated by Caltech for NASA's Exoplanet Exploration Program.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "The catalog dates more than fifteen hundred discoveries to 2016. A single announcement can confirm many planets at once, and the year doesn't tell you when the original images were taken."
+    }
+  },
+  "historia-nombres-luna": {
+    "es": "¿Cuántos registros hubo de niñas llamadas Luna?",
+    "title": "How many baby girls were registered with the name Luna?",
+    "detail": "Social Security applications in the United States, by year of birth.",
+    "unit": "registrations per year",
+    "source": {
+      "title": "Social Security Administration · National Baby Names",
+      "provider": "Social Security Administration. Copy of the national file through 2020.",
+      "license": "CC0 1.0"
+    },
+    "context": {
+      "story": "The series counts Luna separately from its variants. A four-letter name can follow a very different path from another that sounds similar."
+    }
+  },
+  "historia-mundial-goles": {
+    "es": "¿Cuántos goles cabían en un Mundial masculino?",
+    "title": "How many goals fit into one men's World Cup?",
+    "detail": "Total goals in the tournament, including extra time.",
+    "unit": "goals per tournament",
+    "labels": [
+      1950,
+      1954,
+      1958,
+      1962,
+      1966,
+      1970,
+      1974,
+      1978,
+      1982,
+      1986,
+      1990,
+      1994,
+      1998,
+      2002,
+      2006,
+      2010,
+      2014,
+      2018,
+      2022,
+      2026
+    ],
+    "source": {
+      "title": "OpenFootball · World Cup",
+      "provider": "OpenFootball",
+      "license": "Public domain"
+    },
+    "context": {
+      "story": "In 2022, 172 goals were scored. In 2026, the tournament grew to 48 teams and ended with 308 in 104 matches."
+    }
+  },
+  "historia-huracan-formacion": {
+    "es": "¿Cuántas tormentas del Atlántico llegaron a ser huracanes?",
+    "title": "How many Atlantic storms became hurricanes?",
+    "detail": "Systems that reached hurricane strength at least once.",
+    "unit": "hurricanes per season",
+    "source": {
+      "title": "NOAA · Atlantic HURDAT2",
+      "provider": "NOAA National Hurricane Center, February 2026 edition.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "A storm can move up and down the categories along its path. If it reached hurricane strength, it counts just once."
+    }
+  },
+  "historia-comida-mantequilla": {
+    "es": "¿Qué cantidad de mantequilla había disponible por persona en Estados Unidos?",
+    "title": "How much butter was available per person in the United States?",
+    "detail": "The USDA divides the annual food supply by the population.",
+    "unit": "kg per person per year",
+    "source": {
+      "title": "USDA ERS · Food Availability",
+      "provider": "United States Department of Agriculture, Economic Research Service.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "The figure includes butter that ends up in recipes or restaurants. The annual number adds up uses across the whole food chain."
+    }
+  },
+  "historia-f1-kimi-raikkonen": {
+    "es": "¿Cuántas veces subía al podio Kimi Räikkönen en una temporada de F1?",
+    "title": "How many times did Kimi Räikkönen reach the podium in an F1 season?",
+    "detail": "Total first, second, and third places in Grands Prix.",
+    "unit": "podiums per season",
+    "source": {
+      "title": "F1DB · results and calendar",
+      "provider": "F1DB contributors",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "The yearly count also shows the years when Räikkönen stepped away from Formula 1."
+    }
+  },
+  "historia-nombres-liam": {
+    "es": "¿Cuántos registros hubo de niños llamados Liam?",
+    "title": "How many baby boys were registered with the name Liam?",
+    "detail": "Social Security applications in the United States, by year of birth.",
+    "unit": "registrations per year",
+    "source": {
+      "title": "Social Security Administration · National Baby Names",
+      "provider": "Social Security Administration. Copy of the national file through 2020.",
+      "license": "CC0 1.0"
+    },
+    "context": {
+      "story": "Each point counts registrations, so a jump can combine the name's popularity with changes in the total number of births."
+    }
+  },
+  "historia-espacio-gigantes": {
+    "es": "¿Cuántos gigantes de más de diez radios terrestres se descubrieron por año?",
+    "title": "How many giants more than ten times Earth's radius were discovered each year?",
+    "detail": "Published radius more than ten times Earth's.",
+    "unit": "planets per year",
+    "source": {
+      "title": "NASA Exoplanet Archive · Planetary Systems Composite Data",
+      "provider": "NASA Exoplanet Archive, operated by Caltech for NASA's Exoplanet Exploration Program.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "This size is in the same range as Jupiter's. Size alone doesn't tell you how much mass each world has."
+    }
+  },
+  "historia-mundial-tres": {
+    "es": "¿Cuántos goles sumó el partido con más goles de cada Mundial?",
+    "title": "How many goals were scored in the highest-scoring match of each World Cup?",
+    "detail": "Most goals in a single match.",
+    "unit": "goals in one match",
+    "labels": [
+      1950,
+      1954,
+      1958,
+      1962,
+      1966,
+      1970,
+      1974,
+      1978,
+      1982,
+      1986,
+      1990,
+      1994,
+      1998,
+      2002,
+      2006,
+      2010,
+      2014,
+      2018,
+      2022,
+      2026
+    ],
+    "source": {
+      "title": "OpenFootball · World Cup",
+      "provider": "OpenFootball",
+      "license": "Public domain"
+    },
+    "context": {
+      "story": "Here, the biggest combined score wins. A 4–4 draw could beat a 7–0."
+    }
+  },
+  "historia-huracan-categoria5": {
+    "es": "¿Cuántos huracanes llegaban a la máxima categoría en el Atlántico?",
+    "title": "How many hurricanes reached the top category in the Atlantic?",
+    "detail": "Category 5, from 137 knots.",
+    "unit": "hurricanes per season",
+    "source": {
+      "title": "NOAA · Atlantic HURDAT2",
+      "provider": "NOAA National Hurricane Center, February 2026 edition.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "These seasons usually have few cases. No Category 5 doesn't mean the Atlantic was calm."
+    }
+  },
+  "historia-comida-pomelos": {
+    "es": "¿Qué cantidad de pomelo fresco había disponible por persona en Estados Unidos?",
+    "title": "How much fresh grapefruit was available per person in the United States?",
+    "detail": "The USDA divides the annual food supply by the population.",
+    "unit": "kg per person per year",
+    "source": {
+      "title": "USDA ERS · Food Availability",
+      "provider": "United States Department of Agriculture, Economic Research Service.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "Whole fruit and juice are counted in separate series. The kilos in this chart are fresh fruit."
+    }
+  },
+  "historia-f1-lewis-hamilton": {
+    "es": "¿Cuántas veces subía al podio Lewis Hamilton en una temporada de F1?",
+    "title": "How many times did Lewis Hamilton reach the podium in an F1 season?",
+    "detail": "Total first, second, and third places in Grands Prix.",
+    "unit": "podiums per season",
+    "source": {
+      "title": "F1DB · results and calendar",
+      "provider": "F1DB contributors",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "Every podium counts the same, whether he won the race or finished third. Adding them up by season reveals the changes of pace throughout his career."
+    }
+  },
+  "historia-nombres-valentina": {
+    "es": "¿Cuántos registros hubo de niñas llamadas Valentina?",
+    "title": "How many baby girls were registered with the name Valentina?",
+    "detail": "Social Security applications in the United States, by year of birth.",
+    "unit": "registrations per year",
+    "source": {
+      "title": "Social Security Administration · National Baby Names",
+      "provider": "Social Security Administration. Copy of the national file through 2020.",
+      "license": "CC0 1.0"
+    },
+    "context": {
+      "story": "The same spelling is used in several countries. This series comes from Social Security applications in the United States."
+    }
+  },
+  "historia-espacio-subneptuno": {
+    "es": "¿Cuántos mundos descubiertos tenían entre dos y cuatro radios terrestres?",
+    "title": "How many of the worlds discovered were between two and four times Earth's radius?",
+    "detail": "More than two and up to four Earth radii.",
+    "unit": "planets per year",
+    "source": {
+      "title": "NASA Exoplanet Archive · Planetary Systems Composite Data",
+      "provider": "NASA Exoplanet Archive, operated by Caltech for NASA's Exoplanet Exploration Program.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "This size range separates worlds larger than Earth from the giants. It uses the radius in the archive and leaves out cases with no estimate."
+    }
+  },
+  "historia-mundial-mundial-mexico": {
+    "es": "¿Cuántos goles marcó México en cada Mundial masculino?",
+    "title": "How many goals did Mexico score at each men's World Cup?",
+    "detail": "Goals by the national team in the final tournament.",
+    "unit": "goals per tournament",
+    "labels": [
+      1950,
+      1954,
+      1958,
+      1962,
+      1966,
+      1970,
+      1974,
+      1978,
+      1982,
+      1986,
+      1990,
+      1994,
+      1998,
+      2002,
+      2006,
+      2010,
+      2014,
+      2018,
+      2022,
+      2026
+    ],
+    "source": {
+      "title": "OpenFootball · World Cup",
+      "provider": "OpenFootball",
+      "license": "Public domain"
+    },
+    "context": {
+      "story": "A tournament the team missed counts as zero. The total also depends on how many matches the team played."
+    }
+  },
+  "historia-huracan-septiembre": {
+    "es": "¿Cuántos huracanes estuvieron activos en septiembre en el Atlántico?",
+    "title": "How many hurricanes were active in the Atlantic in September?",
+    "detail": "Each hurricane counts once in the month.",
+    "unit": "hurricanes each September",
+    "source": {
+      "title": "NOAA · Atlantic HURDAT2",
+      "provider": "NOAA National Hurricane Center, February 2026 edition.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "It doesn't have to have formed in September. Spending part of its path as a hurricane during the month is enough."
+    }
+  },
+  "historia-comida-arandanos": {
+    "es": "¿Qué cantidad de arándanos azules frescos había disponible por persona en Estados Unidos?",
+    "title": "How many kilos of fresh blueberries were available per person in the United States?",
+    "detail": "The USDA divides the annual food supply by the population.",
+    "unit": "kg per person per year",
+    "source": {
+      "title": "USDA ERS · Food Availability",
+      "provider": "United States Department of Agriculture, Economic Research Service.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "This chart is all about blueberries. The USDA keeps a separate count for cranberries."
+    }
+  },
+  "historia-f1-pole": {
+    "es": "¿Con qué frecuencia ganaba el piloto que salía desde la pole?",
+    "title": "How often did the driver starting from pole win?",
+    "detail": "Share of races won from first place on the grid.",
+    "unit": "% of races",
+    "source": {
+      "title": "F1DB · results and calendar",
+      "provider": "F1DB contributors",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "This count uses the actual starting position. A grid penalty can separate Saturday's fastest driver from the one who starts first."
+    }
+  },
+  "historia-nombres-dylan": {
+    "es": "¿Cuántos registros hubo de niños llamados Dylan?",
+    "title": "How many baby boys were registered with the name Dylan?",
+    "detail": "Social Security applications in the United States, by year of birth.",
+    "unit": "registrations per year",
+    "source": {
+      "title": "Social Security Administration · National Baby Names",
+      "provider": "Social Security Administration. Copy of the national file through 2020.",
+      "license": "CC0 1.0"
+    },
+    "context": {
+      "story": "The records bring together every Dylan in the male series, whatever the family origin of the name."
+    }
+  },
+  "historia-espacio-foto": {
+    "es": "¿Cuántos planetas se podían encontrar en una imagen directa?",
+    "title": "How many planets were found through direct imaging?",
+    "detail": "Discoveries classified as direct imaging.",
+    "unit": "planets per year",
+    "source": {
+      "title": "NASA Exoplanet Archive · Planetary Systems Composite Data",
+      "provider": "NASA Exoplanet Archive, operated by Caltech for NASA's Exoplanet Exploration Program.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "The method tries to separate the planet's faint light from the glare of its star, instead of measuring the star's movement."
+    }
+  },
+  "historia-mundial-ventaja": {
+    "es": "¿Cuántos goles hubo en la mayor goleada de cada Mundial?",
+    "title": "How many goals separated the teams in the biggest blowout of each World Cup?",
+    "detail": "Largest goal difference between winner and loser.",
+    "unit": "goal margin",
+    "labels": [
+      1950,
+      1954,
+      1958,
+      1962,
+      1966,
+      1970,
+      1974,
+      1978,
+      1982,
+      1986,
+      1990,
+      1994,
+      1998,
+      2002,
+      2006,
+      2010,
+      2014,
+      2018,
+      2022,
+      2026
+    ],
+    "source": {
+      "title": "OpenFootball · World Cup",
+      "provider": "OpenFootball",
+      "license": "Public domain"
+    },
+    "context": {
+      "story": "A 6–1 is a five-goal margin. The question measures how lopsided the score was, not the total number of goals the crowd saw."
+    }
+  },
+  "historia-huracan-viento": {
+    "es": "¿Qué viento máximo llegó a registrar un huracán en el Atlántico?",
+    "title": "What was the highest wind speed reached by a hurricane in the Atlantic?",
+    "detail": "Season maximum, converted from knots to kilometers per hour.",
+    "unit": "km/h",
+    "source": {
+      "title": "NOAA · Atlantic HURDAT2",
+      "provider": "NOAA National Hurricane Center, February 2026 edition.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "The figure measures sustained wind from the official estimate. It doesn't measure the strongest gust a person might have felt."
+    }
+  },
+  "historia-comida-pinya": {
+    "es": "¿Qué cantidad de piña fresca había disponible por persona en Estados Unidos?",
+    "title": "How much fresh pineapple was available per person in the United States?",
+    "detail": "The USDA divides the annual food supply by the population.",
+    "unit": "kg per person per year",
+    "source": {
+      "title": "USDA ERS · Food Availability",
+      "provider": "United States Department of Agriculture, Economic Research Service.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "The series tracks fresh pineapple. The canned kind, even if you eat it by the spoonful, has its own table."
+    }
+  },
+  "historia-f1-largada": {
+    "es": "¿Cuántos ganadores de F1 salían fuera de los tres primeros puestos?",
+    "title": "How many F1 race winners started outside the top three?",
+    "detail": "Winners with a numbered grid position of fourth or lower.",
+    "unit": "races per season",
+    "source": {
+      "title": "F1DB · results and calendar",
+      "provider": "F1DB contributors",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "Only comebacks that ended in victory count. It uses the actual grid after penalties."
+    }
+  },
+  "historia-nombres-mia": {
+    "es": "¿Cuántos registros hubo de niñas llamadas Mia?",
+    "title": "How many baby girls were registered with the name Mia?",
+    "detail": "Social Security applications in the United States, by year of birth.",
+    "unit": "registrations per year",
+    "source": {
+      "title": "Social Security Administration · National Baby Names",
+      "provider": "Social Security Administration. Copy of the national file through 2020.",
+      "license": "CC0 1.0"
+    },
+    "context": {
+      "story": "The short spelling Mia has a series of its own. The changes show up in the number of registrations, not in its place on a list."
+    }
+  },
+  "historia-espacio-silla": {
+    "es": "¿Cuántos planetas registró el observatorio de La Silla, en Chile?",
+    "title": "How many planets were credited to La Silla Observatory in Chile?",
+    "detail": "Discovery facility: “La Silla Observatory”.",
+    "unit": "planets per year",
+    "source": {
+      "title": "NASA Exoplanet Archive · Planetary Systems Composite Data",
+      "provider": "NASA Exoplanet Archive, operated by Caltech for NASA's Exoplanet Exploration Program.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "Chile has several observatories, but this series only counts the discoveries the archive credits to La Silla."
+    }
+  },
+  "historia-mundial-media": {
+    "es": "¿Cuántos goles se marcaban en un partido típico de un Mundial?",
+    "title": "How many goals were scored in a typical World Cup match?",
+    "detail": "Average goals per match at each men's World Cup.",
+    "unit": "goals per match",
+    "labels": [
+      1950,
+      1954,
+      1958,
+      1962,
+      1966,
+      1970,
+      1974,
+      1978,
+      1982,
+      1986,
+      1990,
+      1994,
+      1998,
+      2002,
+      2006,
+      2010,
+      2014,
+      2018,
+      2022,
+      2026
+    ],
+    "source": {
+      "title": "OpenFootball · World Cup",
+      "provider": "OpenFootball",
+      "license": "Public domain"
+    },
+    "context": {
+      "story": "Dividing by the number of matches lets you compare tournaments with different formats. Extra time counts, and penalty shootouts are left out."
+    }
+  },
+  "historia-huracan-octubre": {
+    "es": "¿Cuántos huracanes siguieron activos en octubre en el Atlántico?",
+    "title": "How many hurricanes were still active in the Atlantic in October?",
+    "detail": "Systems observed as a hurricane on any date in October.",
+    "unit": "hurricanes each October",
+    "source": {
+      "title": "NOAA · Atlantic HURDAT2",
+      "provider": "NOAA National Hurricane Center, February 2026 edition.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "October follows the same rule as any other month. A cyclone can appear in two months if it keeps its hurricane strength."
+    }
+  },
+  "historia-comida-helado": {
+    "es": "¿Qué cantidad de helado tradicional había disponible por persona en Estados Unidos?",
+    "title": "How much regular ice cream was available per person in the United States?",
+    "detail": "The USDA divides the annual food supply by the population.",
+    "unit": "kg per person per year",
+    "source": {
+      "title": "USDA ERS · Food Availability",
+      "provider": "United States Department of Agriculture, Economic Research Service.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "The USDA estimates ice cream availability from production. Low-fat ice cream and frozen yogurt have their own rows."
+    }
+  },
+  "historia-f1-michael-schumacher": {
+    "es": "¿Cuántas veces subía al podio Michael Schumacher en una temporada de F1?",
+    "title": "How many times did Michael Schumacher reach the podium in an F1 season?",
+    "detail": "Total first, second, and third places in Grands Prix.",
+    "unit": "podiums per season",
+    "source": {
+      "title": "F1DB · results and calendar",
+      "provider": "F1DB contributors",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "The series brings together his races with different teams. A year without racing counts as zero podiums."
+    }
+  },
+  "historia-nombres-thiago": {
+    "es": "¿Cuántos registros hubo de niños llamados Thiago?",
+    "title": "How many baby boys were registered with the name Thiago?",
+    "detail": "Social Security applications in the United States, by year of birth.",
+    "unit": "registrations per year",
+    "source": {
+      "title": "Social Security Administration · National Baby Names",
+      "provider": "Social Security Administration. Copy of the national file through 2020.",
+      "license": "CC0 1.0"
+    },
+    "context": {
+      "story": "Thiago and Tiago are counted separately. The early years with fewer than five cases are suppressed in the source."
+    }
+  },
+  "historia-espacio-doble-radio": {
+    "es": "¿Cuántos mundos encontrados tenían entre una y dos Tierras de radio?",
+    "title": "How many of the worlds found were between one and two times Earth's radius?",
+    "detail": "Published radius of more than one and up to two Earth radii.",
+    "unit": "planets per year",
+    "source": {
+      "title": "NASA Exoplanet Archive · Planetary Systems Composite Data",
+      "provider": "NASA Exoplanet Archive, operated by Caltech for NASA's Exoplanet Exploration Program.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "Doubling a sphere's radius multiplies its volume by eight. The chart only groups sizes and doesn't assume they all have the same density."
+    }
+  },
+  "historia-mundial-mundial-brazil": {
+    "es": "¿Cuántos goles marcó Brasil en cada Mundial masculino?",
+    "title": "How many goals did Brazil score at each men's World Cup?",
+    "detail": "Goals by the national team in the final tournament.",
+    "unit": "goals per tournament",
+    "labels": [
+      1950,
+      1954,
+      1958,
+      1962,
+      1966,
+      1970,
+      1974,
+      1978,
+      1982,
+      1986,
+      1990,
+      1994,
+      1998,
+      2002,
+      2006,
+      2010,
+      2014,
+      2018,
+      2022,
+      2026
+    ],
+    "source": {
+      "title": "OpenFootball · World Cup",
+      "provider": "OpenFootball",
+      "license": "Public domain"
+    },
+    "context": {
+      "story": "A tournament the team missed counts as zero. The total also depends on how many matches the team played."
+    }
+  },
+  "historia-huracan-tropicos": {
+    "es": "¿Cuántos huracanes llegaron a fuerza de huracán al sur de los 20° N?",
+    "title": "How many hurricanes reached hurricane strength south of 20° N?",
+    "detail": "At least one observation at hurricane strength south of that latitude.",
+    "unit": "hurricanes per season",
+    "source": {
+      "title": "NOAA · Atlantic HURDAT2",
+      "provider": "NOAA National Hurricane Center, February 2026 edition.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "The 20° N line crosses the Caribbean. It counts systems with hurricane strength there, even if they peaked farther north."
+    }
+  },
+  "historia-comida-congeladas": {
+    "es": "¿Qué cantidad de productos de papa congelados había disponible por persona en Estados Unidos?",
+    "title": "How many kilos of frozen potato products were available per person in the United States?",
+    "detail": "The USDA divides the annual food supply by the population.",
+    "unit": "kg per person per year",
+    "source": {
+      "title": "USDA ERS · Food Availability",
+      "provider": "United States Department of Agriculture, Economic Research Service.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "Precooked fries fall into the same category as other frozen potato products."
+    }
+  },
+  "historia-f1-ferrari": {
+    "es": "¿Cuántos Grandes Premios ganaba Ferrari en una temporada?",
+    "title": "How many Grands Prix did Ferrari win in a season?",
+    "detail": "Race wins by the constructor.",
+    "unit": "wins per season",
+    "source": {
+      "title": "F1DB · results and calendar",
+      "provider": "F1DB contributors",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "It counts one win for the constructor that put the winner on track. Points and the other car's result don't change the figure."
+    }
+  },
+  "historia-nombres-mateo": {
+    "es": "¿Cuántos registros hubo de niños llamados Mateo?",
+    "title": "How many baby boys were registered with the name Mateo?",
+    "detail": "Social Security applications in the United States, by year of birth.",
+    "unit": "registrations per year",
+    "source": {
+      "title": "Social Security Administration · National Baby Names",
+      "provider": "Social Security Administration. Copy of the national file through 2020.",
+      "license": "CC0 1.0"
+    },
+    "context": {
+      "story": "Mateo, Matheo, and Matthew have separate lines in this database. Each year counts only the exact spelling Mateo."
+    }
+  },
+  "historia-espacio-transito": {
+    "es": "¿Cuántos exoplanetas delataban su presencia al tapar parte de una estrella?",
+    "title": "How many exoplanets gave themselves away by blocking part of a star?",
+    "detail": "Transit method only.",
+    "unit": "planets per year",
+    "source": {
+      "title": "NASA Exoplanet Archive · Planetary Systems Composite Data",
+      "provider": "NASA Exoplanet Archive, operated by Caltech for NASA's Exoplanet Exploration Program.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "A transit causes a small dip in the star's brightness. The archive treats that technique as different from capturing an image of the planet."
+    }
+  },
+  "historia-mundial-mundial-argentina": {
+    "es": "¿Cuántos goles marcó Argentina en cada Mundial masculino?",
+    "title": "How many goals did Argentina score at each men's World Cup?",
+    "detail": "Goals by the national team in the final tournament.",
+    "unit": "goals per tournament",
+    "labels": [
+      1950,
+      1954,
+      1958,
+      1962,
+      1966,
+      1970,
+      1974,
+      1978,
+      1982,
+      1986,
+      1990,
+      1994,
+      1998,
+      2002,
+      2006,
+      2010,
+      2014,
+      2018,
+      2022,
+      2026
+    ],
+    "source": {
+      "title": "OpenFootball · World Cup",
+      "provider": "OpenFootball",
+      "license": "Public domain"
+    },
+    "context": {
+      "story": "A tournament the team missed counts as zero. The total also depends on how many matches the team played."
+    }
+  },
+  "historia-huracan-categoria4": {
+    "es": "¿Cuántos huracanes del Atlántico alcanzaban categoría 4 o 5?",
+    "title": "How many Atlantic hurricanes reached Category 4 or 5?",
+    "detail": "Maximum winds of 113 knots or more while a hurricane.",
+    "unit": "hurricanes per season",
+    "source": {
+      "title": "NOAA · Atlantic HURDAT2",
+      "provider": "NOAA National Hurricane Center, February 2026 edition.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "A Category 5 hurricane also counts in this series. The record takes the highest intensity observed at any point."
+    }
+  },
+  "historia-comida-yogur": {
+    "es": "¿Qué cantidad de yogur había disponible por persona en Estados Unidos?",
+    "title": "How much yogurt was available per person in the United States?",
+    "detail": "The USDA divides the annual food supply by the population.",
+    "unit": "kg per person per year",
+    "source": {
+      "title": "USDA ERS · Food Availability",
+      "provider": "United States Department of Agriculture, Economic Research Service.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "This counts refrigerated yogurt. A frozen tub goes in the dessert group, even with the same word on the label."
+    }
+  },
+  "historia-f1-parrilla": {
+    "es": "¿Cuántos pilotos tomaban la salida en una carrera típica de F1?",
+    "title": "How many drivers started a typical F1 race?",
+    "detail": "Average number of drivers who started, including from the pit lane.",
+    "unit": "drivers per race",
+    "source": {
+      "title": "F1DB · results and calendar",
+      "provider": "F1DB contributors",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "Drivers who never got to start aren't included. Every race carries the same weight within its year."
+    }
+  },
+  "historia-nombres-olivia": {
+    "es": "¿Cuántos registros hubo de niñas llamadas Olivia?",
+    "title": "How many baby girls were registered with the name Olivia?",
+    "detail": "Social Security applications in the United States, by year of birth.",
+    "unit": "registrations per year",
+    "source": {
+      "title": "Social Security Administration · National Baby Names",
+      "provider": "Social Security Administration. Copy of the national file through 2020.",
+      "license": "CC0 1.0"
+    },
+    "context": {
+      "story": "The figure is a number of registrations, unlike the name lists that show a position in a ranking."
+    }
+  },
+  "historia-espacio-keck": {
+    "es": "¿Cuántos planetas se descubrieron desde el observatorio Keck?",
+    "title": "How many planets were discovered from the Keck Observatory?",
+    "detail": "The archive credits the discovery to the W. M. Keck Observatory.",
+    "unit": "planets per year",
+    "source": {
+      "title": "NASA Exoplanet Archive · Planetary Systems Composite Data",
+      "provider": "NASA Exoplanet Archive, operated by Caltech for NASA's Exoplanet Exploration Program.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "Facility and method are two separate fields. This adds up every method credited to Keck."
+    }
+  },
+  "historia-mundial-penales": {
+    "es": "¿Cuántos partidos del Mundial se decidían por penales?",
+    "title": "How many World Cup matches were decided on penalties?",
+    "detail": "Penalty shootouts only.",
+    "unit": "shootouts per tournament",
+    "labels": [
+      1950,
+      1954,
+      1958,
+      1962,
+      1966,
+      1970,
+      1974,
+      1978,
+      1982,
+      1986,
+      1990,
+      1994,
+      1998,
+      2002,
+      2006,
+      2010,
+      2014,
+      2018,
+      2022,
+      2026
+    ],
+    "source": {
+      "title": "OpenFootball · World Cup",
+      "provider": "OpenFootball",
+      "license": "Public domain"
+    },
+    "context": {
+      "story": "A penalty kick during play doesn't count as a shootout. The early zeros reflect tournaments with no such tiebreaker on record."
+    }
+  },
+  "historia-huracan-categoria3": {
+    "es": "¿Cuántos huracanes grandes aparecían en el Atlántico?",
+    "title": "How many major hurricanes were there in the Atlantic?",
+    "detail": "At least Category 3 at some point along its path.",
+    "unit": "hurricanes per season",
+    "source": {
+      "title": "NOAA · Atlantic HURDAT2",
+      "provider": "NOAA National Hurricane Center, February 2026 edition.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "Here, “major” refers to the wind, not the size on the map. The threshold is 96 knots."
+    }
+  },
+  "historia-comida-mozzarella": {
+    "es": "¿Qué cantidad de mozzarella había disponible por persona en Estados Unidos?",
+    "title": "How much mozzarella was available per person in the United States?",
+    "detail": "The USDA divides the annual food supply by the population.",
+    "unit": "kg per person per year",
+    "source": {
+      "title": "USDA ERS · Food Availability",
+      "provider": "United States Department of Agriculture, Economic Research Service.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "The kilos of mozzarella include what goes on top of a pizza and what is sold as table cheese."
+    }
+  },
+  "historia-f1-circuitos-urbanos": {
+    "es": "¿Cuántas carreras corría la F1 en circuitos urbanos?",
+    "title": "How many races did F1 hold on street circuits?",
+    "detail": "Annual calendar, using F1DB's circuit types.",
+    "unit": "races per season",
+    "source": {
+      "title": "F1DB · results and calendar",
+      "provider": "F1DB contributors",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "F1DB classifies races by track. That makes it possible to separate races on city streets from those held at permanent circuits."
+    }
+  },
+  "historia-nombres-santiago": {
+    "es": "¿Cuántos registros hubo de niños llamados Santiago?",
+    "title": "How many baby boys were registered with the name Santiago?",
+    "detail": "Social Security applications in the United States, by year of birth.",
+    "unit": "registrations per year",
+    "source": {
+      "title": "Social Security Administration · National Baby Names",
+      "provider": "Social Security Administration. Copy of the national file through 2020.",
+      "license": "CC0 1.0"
+    },
+    "context": {
+      "story": "The curve follows Santiago in the United States. A change here may differ from what you'd see in Spain or in Latin American countries."
+    }
+  },
+  "historia-espacio-tess": {
+    "es": "¿Cuántos planetas se han asociado al telescopio TESS?",
+    "title": "How many planets have been linked to the TESS telescope?",
+    "detail": "Annual count of discoveries credited to TESS.",
+    "unit": "planets per year",
+    "source": {
+      "title": "NASA Exoplanet Archive · Planetary Systems Composite Data",
+      "provider": "NASA Exoplanet Archive, operated by Caltech for NASA's Exoplanet Exploration Program.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "The line uses the recorded year of discovery. A candidate that hasn't been confirmed yet isn't included in this count."
+    }
+  },
+  "historia-mundial-mundial-france": {
+    "es": "¿Cuántos goles marcó Francia en cada Mundial masculino?",
+    "title": "How many goals did France score at each men's World Cup?",
+    "detail": "Goals by the national team in the final tournament.",
+    "unit": "goals per tournament",
+    "labels": [
+      1950,
+      1954,
+      1958,
+      1962,
+      1966,
+      1970,
+      1974,
+      1978,
+      1982,
+      1986,
+      1990,
+      1994,
+      1998,
+      2002,
+      2006,
+      2010,
+      2014,
+      2018,
+      2022,
+      2026
+    ],
+    "source": {
+      "title": "OpenFootball · World Cup",
+      "provider": "OpenFootball",
+      "license": "Public domain"
+    },
+    "context": {
+      "story": "A tournament the team missed counts as zero. The total also depends on how many matches the team played."
+    }
+  },
+  "historia-huracan-tormentas": {
+    "es": "¿Cuántos ciclones del Atlántico alcanzaban fuerza de tormenta tropical?",
+    "title": "How many Atlantic cyclones reached tropical storm strength?",
+    "detail": "Includes those that later became hurricanes.",
+    "unit": "cyclones per season",
+    "source": {
+      "title": "NOAA · Atlantic HURDAT2",
+      "provider": "NOAA National Hurricane Center, February 2026 edition.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "It counts the system, not each measurement. A cyclone that lasts many days adds the same to the total as a brief one."
+    }
+  },
+  "historia-comida-naranja": {
+    "es": "¿Qué cantidad de jugo de naranja había disponible por persona en Estados Unidos?",
+    "title": "How much orange juice was available per person in the United States?",
+    "detail": "The USDA divides the annual food supply by the population.",
+    "unit": "liters per person per year",
+    "source": {
+      "title": "USDA ERS · Food Availability",
+      "provider": "United States Department of Agriculture, Economic Research Service.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "The unit is equivalent to ready-to-drink juice. Concentrate is expressed as its diluted equivalent."
+    }
+  },
+  "historia-f1-sergio-perez": {
+    "es": "¿Cuántas veces subía al podio Sergio «Checo» Pérez en una temporada de F1?",
+    "title": "How many times did Sergio “Checo” Pérez reach the podium in an F1 season?",
+    "detail": "Total first, second, and third places in Grands Prix.",
+    "unit": "podiums per season",
+    "source": {
+      "title": "F1DB · results and calendar",
+      "provider": "F1DB contributors",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "One podium in a race counts as one. Qualifying sessions and sprints are left out of the series."
+    }
+  },
+  "historia-nombres-elsa": {
+    "es": "¿Cuántos registros hubo de niñas llamadas Elsa?",
+    "title": "How many baby girls were registered with the name Elsa?",
+    "detail": "Social Security applications in the United States, by year of birth.",
+    "unit": "registrations per year",
+    "source": {
+      "title": "Social Security Administration · National Baby Names",
+      "provider": "Social Security Administration. Copy of the national file through 2020.",
+      "license": "CC0 1.0"
+    },
+    "context": {
+      "story": "The series lets you follow a name that existed long before Elsa appeared in the movie Frozen. The records don't ask what inspired the choice."
+    }
+  },
+  "historia-espacio-varios": {
+    "es": "¿Cuántos planetas nuevos vivían en sistemas con compañía?",
+    "title": "How many new planets lived in systems with company?",
+    "detail": "Systems with two or more known planets in this archive.",
+    "unit": "planets per year",
+    "source": {
+      "title": "NASA Exoplanet Archive · Planetary Systems Composite Data",
+      "provider": "NASA Exoplanet Archive, operated by Caltech for NASA's Exoplanet Exploration Program.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "The label reflects what is known about the system today. A planet counted here may have looked like a loner on the day it was announced."
+    }
+  },
+  "historia-mundial-ambos": {
+    "es": "¿En qué porcentaje de partidos del Mundial marcaban ambos equipos?",
+    "title": "In what percentage of World Cup matches did both teams score?",
+    "detail": "Each team had to score at least one goal before any shootout.",
+    "unit": "% of matches",
+    "labels": [
+      1950,
+      1954,
+      1958,
+      1962,
+      1966,
+      1970,
+      1974,
+      1978,
+      1982,
+      1986,
+      1990,
+      1994,
+      1998,
+      2002,
+      2006,
+      2010,
+      2014,
+      2018,
+      2022,
+      2026
+    ],
+    "source": {
+      "title": "OpenFootball · World Cup",
+      "provider": "OpenFootball",
+      "license": "Public domain"
+    },
+    "context": {
+      "story": "A 1–1 and a 4–1 count the same. A 4–0 is left out, no matter how many goals went in."
+    }
+  },
+  "historia-huracan-julio": {
+    "es": "¿Cuántas tormentas tropicales estuvieron activas en julio en el Atlántico?",
+    "title": "How many tropical storms were active in the Atlantic in July?",
+    "detail": "Systems with at least one observation at tropical storm strength in July.",
+    "unit": "cyclones each July",
+    "source": {
+      "title": "NOAA · Atlantic HURDAT2",
+      "provider": "NOAA National Hurricane Center, February 2026 edition.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "A storm that forms in June and is still active on July 1 goes into July's count."
+    }
+  },
+  "historia-comida-cafe": {
+    "es": "¿Cuánto café había disponible por persona en Estados Unidos?",
+    "title": "How much coffee was available per person in the United States?",
+    "detail": "Retail weight of all the coffee in the table, converted to kilograms.",
+    "unit": "kg per person per year",
+    "source": {
+      "title": "USDA ERS · Food Availability",
+      "provider": "United States Department of Agriculture, Economic Research Service.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "The kilos refer to coffee before it's brewed. A cup adds water, so the curve doesn't measure the weight of the drink."
+    }
+  },
+  "historia-f1-williams": {
+    "es": "¿Cuántos Grandes Premios ganaba Williams en una temporada?",
+    "title": "How many Grands Prix did Williams win in a season?",
+    "detail": "Race wins by the constructor.",
+    "unit": "wins per season",
+    "source": {
+      "title": "F1DB · results and calendar",
+      "provider": "F1DB contributors",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "It counts one win for the constructor that put the winner on track. Points and the other car's result don't change the figure."
+    }
+  },
+  "historia-nombres-camila": {
+    "es": "¿Cuántos registros hubo de niñas llamadas Camila?",
+    "title": "How many baby girls were registered with the name Camila?",
+    "detail": "Social Security applications in the United States, by year of birth.",
+    "unit": "registrations per year",
+    "source": {
+      "title": "Social Security Administration · National Baby Names",
+      "provider": "Social Security Administration. Copy of the national file through 2020.",
+      "license": "CC0 1.0"
+    },
+    "context": {
+      "story": "The difference between Camila and Camilla matters: Social Security publishes frequencies by spelling."
+    }
+  },
+  "historia-espacio-tres": {
+    "es": "¿Cuántos planetas nuevos pertenecían a sistemas con al menos tres mundos conocidos?",
+    "title": "How many new planets belonged to systems with at least three known worlds?",
+    "detail": "Three or more planets in the system, according to the table.",
+    "unit": "planets per year",
+    "source": {
+      "title": "NASA Exoplanet Archive · Planetary Systems Composite Data",
+      "provider": "NASA Exoplanet Archive, operated by Caltech for NASA's Exoplanet Exploration Program.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "The series counts planets, so announcing three worlds in a single system adds three."
+    }
+  },
+  "historia-mundial-mundial-spain": {
+    "es": "¿Cuántos goles marcó España en cada Mundial masculino?",
+    "title": "How many goals did Spain score at each men's World Cup?",
+    "detail": "Goals by the national team in the final tournament.",
+    "unit": "goals per tournament",
+    "labels": [
+      1950,
+      1954,
+      1958,
+      1962,
+      1966,
+      1970,
+      1974,
+      1978,
+      1982,
+      1986,
+      1990,
+      1994,
+      1998,
+      2002,
+      2006,
+      2010,
+      2014,
+      2018,
+      2022,
+      2026
+    ],
+    "source": {
+      "title": "OpenFootball · World Cup",
+      "provider": "OpenFootball",
+      "license": "Public domain"
+    },
+    "context": {
+      "story": "A tournament the team missed counts as zero. The total also depends on how many matches the team played."
+    }
+  },
+  "historia-huracan-presion": {
+    "es": "¿Hasta dónde cayó la presión central del huracán más profundo de cada temporada?",
+    "title": "How low did the central pressure drop in each season's deepest hurricane?",
+    "detail": "Lowest pressure observed while the system was a hurricane.",
+    "unit": "hectopascals",
+    "source": {
+      "title": "NOAA · Atlantic HURDAT2",
+      "provider": "NOAA National Hurricane Center, February 2026 edition.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "In this chart, the record is at the bottom. Lower pressure means a deeper low, although on its own it doesn't measure wind or damage."
+    }
+  },
+  "historia-comida-cerezas": {
+    "es": "¿Qué cantidad de cerezas frescas había disponible por persona en Estados Unidos?",
+    "title": "How many kilos of fresh cherries were available per person in the United States?",
+    "detail": "The USDA divides the annual food supply by the population.",
+    "unit": "kg per person per year",
+    "source": {
+      "title": "USDA ERS · Food Availability",
+      "provider": "United States Department of Agriculture, Economic Research Service.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "Each point covers a full year of availability. That's why the line jumps from one harvest to the next, and the peak doesn't represent a single month."
+    }
+  },
+  "historia-f1-mclaren": {
+    "es": "¿Cuántos Grandes Premios ganaba McLaren en una temporada?",
+    "title": "How many Grands Prix did McLaren win in a season?",
+    "detail": "Race wins by the constructor.",
+    "unit": "wins per season",
+    "source": {
+      "title": "F1DB · results and calendar",
+      "provider": "F1DB contributors",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "It counts one win for the constructor that put the winner on track. Points and the other car's result don't change the figure."
+    }
+  },
+  "historia-nombres-ariel": {
+    "es": "¿Cuántos registros hubo de niñas llamadas Ariel?",
+    "title": "How many baby girls were registered with the name Ariel?",
+    "detail": "Social Security applications in the United States, by year of birth.",
+    "unit": "registrations per year",
+    "source": {
+      "title": "Social Security Administration · National Baby Names",
+      "provider": "Social Security Administration. Copy of the national file through 2020.",
+      "license": "CC0 1.0"
+    },
+    "context": {
+      "story": "Social Security separates registrations by sex. This chart follows girls named Ariel."
+    }
+  },
+  "historia-espacio-varios-ojos": {
+    "es": "¿Cuántos planetas se acreditaron a varios observatorios a la vez?",
+    "title": "How many planets were credited to several observatories at once?",
+    "detail": "Discovery facility: “Multiple Observatories”.",
+    "unit": "planets per year",
+    "source": {
+      "title": "NASA Exoplanet Archive · Planetary Systems Composite Data",
+      "provider": "NASA Exoplanet Archive, operated by Caltech for NASA's Exoplanet Exploration Program.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "Some discoveries aren't credited to a single telescope. The chart follows that specific label in the archive."
+    }
+  },
+  "historia-mundial-empates": {
+    "es": "¿Qué proporción de cruces de un Mundial acababa empatada?",
+    "title": "What share of World Cup matches ended in a draw?",
+    "detail": "Score at the end of extra time, when it was played.",
+    "unit": "% of matches",
+    "labels": [
+      1950,
+      1954,
+      1958,
+      1962,
+      1966,
+      1970,
+      1974,
+      1978,
+      1982,
+      1986,
+      1990,
+      1994,
+      1998,
+      2002,
+      2006,
+      2010,
+      2014,
+      2018,
+      2022,
+      2026
+    ],
+    "source": {
+      "title": "OpenFootball · World Cup",
+      "provider": "OpenFootball",
+      "license": "Public domain"
+    },
+    "context": {
+      "story": "A shootout settles a knockout tie, but for this figure the match ended with the score level."
+    }
+  },
+  "historia-huracan-golfo": {
+    "es": "¿Cuántos huracanes cruzaron la zona central del Golfo de México?",
+    "title": "How many hurricanes crossed the central Gulf of Mexico?",
+    "detail": "Hurricane strength between 22° and 29° N, 90° and 96° W.",
+    "unit": "hurricanes per season",
+    "source": {
+      "title": "NOAA · Atlantic HURDAT2",
+      "provider": "NOAA National Hurricane Center, February 2026 edition.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "The box covers one section of the Gulf. A hurricane near Florida, outside the box, belongs to another part of the map."
+    }
+  },
+  "historia-comida-manzana": {
+    "es": "¿Qué cantidad de jugo de manzana había disponible por persona en Estados Unidos?",
+    "title": "How much apple juice was available per person in the United States?",
+    "detail": "The USDA divides the annual food supply by the population.",
+    "unit": "liters per person per year",
+    "source": {
+      "title": "USDA ERS · Food Availability",
+      "provider": "United States Department of Agriculture, Economic Research Service.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "The liters include both not-from-concentrate and reconstituted juice. Apples sold whole are measured in another series."
+    }
+  },
+  "historia-f1-ganadores": {
+    "es": "¿Cuántos pilotos distintos ganaban al menos un Gran Premio en un año?",
+    "title": "How many different drivers won at least one Grand Prix in a year?",
+    "detail": "Count of unique winners per season.",
+    "unit": "drivers per season",
+    "source": {
+      "title": "F1DB · results and calendar",
+      "provider": "F1DB contributors",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "A driver who wins ten races adds one to the total, just like a driver who wins only one."
+    }
+  },
+  "historia-nombres-enzo": {
+    "es": "¿Cuántos registros hubo de niños llamados Enzo?",
+    "title": "How many baby boys were registered with the name Enzo?",
+    "detail": "Social Security applications in the United States, by year of birth.",
+    "unit": "registrations per year",
+    "source": {
+      "title": "Social Security Administration · National Baby Names",
+      "provider": "Social Security Administration. Copy of the national file through 2020.",
+      "license": "CC0 1.0"
+    },
+    "context": {
+      "story": "Enzo is counted with exactly that spelling, and only in United States records."
+    }
+  },
+  "historia-espacio-k2": {
+    "es": "¿Cuántos planetas encontró la segunda etapa de Kepler?",
+    "title": "How many planets did Kepler's second act find?",
+    "detail": "Uses the K2 facility separately from Kepler.",
+    "unit": "planets per year",
+    "source": {
+      "title": "NASA Exoplanet Archive · Planetary Systems Composite Data",
+      "provider": "NASA Exoplanet Archive, operated by Caltech for NASA's Exoplanet Exploration Program.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "K2 appears under its own name in the archive. That way, its discoveries can be compared with those of the original mission."
+    }
+  },
+  "historia-mundial-sin-goles": {
+    "es": "¿Cuántos partidos de un Mundial acababan 0–0?",
+    "title": "How many matches at a World Cup ended 0–0?",
+    "detail": "Score at the end of the match, including extra time.",
+    "unit": "matches per tournament",
+    "labels": [
+      1950,
+      1954,
+      1958,
+      1962,
+      1966,
+      1970,
+      1974,
+      1978,
+      1982,
+      1986,
+      1990,
+      1994,
+      1998,
+      2002,
+      2006,
+      2010,
+      2014,
+      2018,
+      2022,
+      2026
+    ],
+    "source": {
+      "title": "OpenFootball · World Cup",
+      "provider": "OpenFootball",
+      "license": "Public domain"
+    },
+    "context": {
+      "story": "A 0–0 still counts as one even if penalties later decide who goes through."
+    }
+  },
+  "historia-huracan-noviembre": {
+    "es": "¿Cuántas tormentas tropicales alcanzaron noviembre en el Atlántico?",
+    "title": "How many tropical storms were active in the Atlantic in November?",
+    "detail": "Tropical activity observed in November, whatever month the storm formed.",
+    "unit": "cyclones each November",
+    "source": {
+      "title": "NOAA · Atlantic HURDAT2",
+      "provider": "NOAA National Hurricane Center, February 2026 edition.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "The last stretch of the year can bring activity too. The full-year record doesn't have to match November's."
+    }
+  },
+  "historia-comida-chips": {
+    "es": "¿Qué cantidad de papas fritas de bolsa había disponible por persona en Estados Unidos?",
+    "title": "How many kilos of potato chips were available per person in the United States?",
+    "detail": "The USDA divides the annual food supply by the population.",
+    "unit": "kg per person per year",
+    "source": {
+      "title": "USDA ERS · Food Availability",
+      "provider": "United States Department of Agriculture, Economic Research Service.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "The table measures the weight of the product sold at retail, already sliced and fried. Those kilos aren't the same as the weight of freshly harvested potatoes."
+    }
+  },
+  "historia-f1-calendario": {
+    "es": "¿Cuántas carreras tenía una temporada de Fórmula 1?",
+    "title": "How many races were there in a Formula 1 season?",
+    "detail": "Grands Prix held.",
+    "unit": "races per season",
+    "source": {
+      "title": "F1DB · results and calendar",
+      "provider": "F1DB contributors",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "The length of a season changes as races are added, dropped, or canceled."
+    }
+  },
+  "historia-nombres-isabella": {
+    "es": "¿Cuántos registros hubo de niñas llamadas Isabella?",
+    "title": "How many baby girls were registered with the name Isabella?",
+    "detail": "Social Security applications in the United States, by year of birth.",
+    "unit": "registrations per year",
+    "source": {
+      "title": "Social Security Administration · National Baby Names",
+      "provider": "Social Security Administration. Copy of the national file through 2020.",
+      "license": "CC0 1.0"
+    },
+    "context": {
+      "story": "The curve covers Isabella with a double L, as recorded. Isabel, Isabela, and Bella keep their own series."
+    }
+  },
+  "historia-espacio-vaiven": {
+    "es": "¿Cuántos planetas revelaba el vaivén de su estrella?",
+    "title": "How many planets were revealed by their star's wobble?",
+    "detail": "Planets discovered by radial velocity.",
+    "unit": "planets per year",
+    "source": {
+      "title": "NASA Exoplanet Archive · Planetary Systems Composite Data",
+      "provider": "NASA Exoplanet Archive, operated by Caltech for NASA's Exoplanet Exploration Program.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "The planet's gravity moves its star too. Changes in the star's spectrum make that movement detectable."
+    }
+  },
+  "historia-mundial-partidos": {
+    "es": "¿Cuántos partidos veía quien seguía todo el Mundial?",
+    "title": "How many matches would you see if you watched the whole World Cup?",
+    "detail": "Matches played in the men's final tournament.",
+    "unit": "matches per tournament",
+    "labels": [
+      1950,
+      1954,
+      1958,
+      1962,
+      1966,
+      1970,
+      1974,
+      1978,
+      1982,
+      1986,
+      1990,
+      1994,
+      1998,
+      2002,
+      2006,
+      2010,
+      2014,
+      2018,
+      2022,
+      2026
+    ],
+    "source": {
+      "title": "OpenFootball · World Cup",
+      "provider": "OpenFootball",
+      "license": "Public domain"
+    },
+    "context": {
+      "story": "The final tournament's schedule changes as the competition expands. Qualifiers are played separately."
+    }
+  },
+  "historia-huracan-dias-activos": {
+    "es": "¿Cuántos días hubo alguna tormenta tropical activa en el Atlántico?",
+    "title": "On how many days was there an active tropical storm in the Atlantic?",
+    "detail": "Distinct days, even if there was more than one system at once.",
+    "unit": "days per season",
+    "source": {
+      "title": "NOAA · Atlantic HURDAT2",
+      "provider": "NOAA National Hurricane Center, February 2026 edition.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "Two storms active on the same Tuesday add just one day to the total. That shows how long the activity lasted."
+    }
+  },
+  "historia-comida-kiwi": {
+    "es": "¿Qué cantidad de kiwi fresco había disponible por persona en Estados Unidos?",
+    "title": "How much fresh kiwi was available per person in the United States?",
+    "detail": "The USDA divides the annual food supply by the population.",
+    "unit": "kg per person per year",
+    "source": {
+      "title": "USDA ERS · Food Availability",
+      "provider": "United States Department of Agriculture, Economic Research Service.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "The change between dates measures supply per person. It includes what was produced in the country and the balance of imports and exports."
+    }
+  },
+  "historia-f1-sebastian-vettel": {
+    "es": "¿Cuántas veces subía al podio Sebastian Vettel en una temporada de F1?",
+    "title": "How many times did Sebastian Vettel reach the podium in an F1 season?",
+    "detail": "Total first, second, and third places in Grands Prix.",
+    "unit": "podiums per season",
+    "source": {
+      "title": "F1DB · results and calendar",
+      "provider": "F1DB contributors",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "Podiums are counted by car number and driver in Grands Prix, including when Vettel changed teams."
+    }
+  },
+  "historia-nombres-leonardo": {
+    "es": "¿Cuántos registros hubo de niños llamados Leonardo?",
+    "title": "How many baby boys were registered with the name Leonardo?",
+    "detail": "Social Security applications in the United States, by year of birth.",
+    "unit": "registrations per year",
+    "source": {
+      "title": "Social Security Administration · National Baby Names",
+      "provider": "Social Security Administration. Copy of the national file through 2020.",
+      "license": "CC0 1.0"
+    },
+    "context": {
+      "story": "The curve follows the number of individual registrations, and it can jump even if the ranking of other names barely moves."
+    }
+  },
+  "historia-espacio-lupa": {
+    "es": "¿Cuántos planetas se encontraban gracias a una lupa gravitatoria?",
+    "title": "How many planets were found thanks to a gravitational lens?",
+    "detail": "The archive classifies this method as gravitational microlensing.",
+    "unit": "planets per year",
+    "source": {
+      "title": "NASA Exoplanet Archive · Planetary Systems Composite Data",
+      "provider": "NASA Exoplanet Archive, operated by Caltech for NASA's Exoplanet Exploration Program.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "An object passing in front of a more distant star bends its light. A planet can add a small signal to that magnification."
+    }
+  },
+  "historia-mundial-selecciones": {
+    "es": "¿Cuántas selecciones llegaban a la fase final del Mundial?",
+    "title": "How many teams played in the final tournament of each World Cup?",
+    "detail": "Different teams that played at least one match.",
+    "unit": "teams per tournament",
+    "labels": [
+      1950,
+      1954,
+      1958,
+      1962,
+      1966,
+      1970,
+      1974,
+      1978,
+      1982,
+      1986,
+      1990,
+      1994,
+      1998,
+      2002,
+      2006,
+      2010,
+      2014,
+      2018,
+      2022,
+      2026
+    ],
+    "source": {
+      "title": "OpenFootball · World Cup",
+      "provider": "OpenFootball",
+      "license": "Public domain"
+    },
+    "context": {
+      "story": "It counts the teams that played and shows when the tournament expanded. Hosts count like any other team."
+    }
+  },
+  "historia-huracan-lejos-atlantico": {
+    "es": "¿Cuántos huracanes alcanzaron su fuerza en el Atlántico oriental?",
+    "title": "How many hurricanes reached hurricane strength in the eastern Atlantic?",
+    "detail": "At least one hurricane observation east of 40° W.",
+    "unit": "hurricanes per season",
+    "source": {
+      "title": "NOAA · Atlantic HURDAT2",
+      "provider": "NOAA National Hurricane Center, February 2026 edition.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "The statistic uses a meridian to mark off the eastern part of the basin. The same storm can leave that area later on."
+    }
+  },
+  "historia-comida-mangos": {
+    "es": "¿Qué cantidad de mango fresco había disponible por persona en Estados Unidos?",
+    "title": "How much fresh mango was available per person in the United States?",
+    "detail": "The USDA divides the annual food supply by the population.",
+    "unit": "kg per person per year",
+    "source": {
+      "title": "USDA ERS · Food Availability",
+      "provider": "United States Department of Agriculture, Economic Research Service.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "Mango is counted here as fresh fruit. Juice or frozen mango belongs to another statistic."
+    }
+  },
+  "historia-f1-monaco": {
+    "es": "¿Cuánto duraba el Gran Premio de Mónaco para quien lo ganaba?",
+    "title": "How long did the Monaco Grand Prix last for the winner?",
+    "detail": "The winner's official race time, in minutes.",
+    "unit": "minutes of racing",
+    "source": {
+      "title": "F1DB · results and calendar",
+      "provider": "F1DB contributors",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "The figure measures the entire race. Stoppages, rain, and different paces mean that two Grands Prix on the same streets don't last the same time."
+    }
+  },
+  "historia-nombres-arya": {
+    "es": "¿Cuántos registros hubo de niñas llamadas Arya?",
+    "title": "How many baby girls were registered with the name Arya?",
+    "detail": "Social Security applications in the United States, by year of birth.",
+    "unit": "registrations per year",
+    "source": {
+      "title": "Social Security Administration · National Baby Names",
+      "provider": "Social Security Administration. Copy of the national file through 2020.",
+      "license": "CC0 1.0"
+    },
+    "context": {
+      "story": "Long before a name is in fashion, the series can start with just a few cases. The source protects groups with fewer than five registrations."
+    }
+  },
+  "historia-espacio-kepler": {
+    "es": "¿Cuántos planetas se atribuyen a Kepler cada año?",
+    "title": "How many planets are credited to Kepler each year?",
+    "detail": "The archive must list Kepler as the discovery facility.",
+    "unit": "planets per year",
+    "source": {
+      "title": "NASA Exoplanet Archive · Planetary Systems Composite Data",
+      "provider": "NASA Exoplanet Archive, operated by Caltech for NASA's Exoplanet Exploration Program.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "A detection can be confirmed long after the telescope observes the star. The year is the one published by the archive."
+    }
+  },
+  "historia-mundial-mundial-uruguay": {
+    "es": "¿Cuántos goles marcó Uruguay en cada Mundial masculino?",
+    "title": "How many goals did Uruguay score at each men's World Cup?",
+    "detail": "Goals by the national team in the final tournament.",
+    "unit": "goals per tournament",
+    "labels": [
+      1950,
+      1954,
+      1958,
+      1962,
+      1966,
+      1970,
+      1974,
+      1978,
+      1982,
+      1986,
+      1990,
+      1994,
+      1998,
+      2002,
+      2006,
+      2010,
+      2014,
+      2018,
+      2022,
+      2026
+    ],
+    "source": {
+      "title": "OpenFootball · World Cup",
+      "provider": "OpenFootball",
+      "license": "Public domain"
+    },
+    "context": {
+      "story": "A tournament the team missed counts as zero. The total also depends on how many matches the team played."
+    }
+  },
+  "historia-huracan-tierra-firme": {
+    "es": "¿Cuántos huracanes tocaron tierra con fuerza de huracán?",
+    "title": "How many hurricanes made landfall at hurricane strength?",
+    "detail": "Landfall marked in the record, on any coast in the Atlantic basin.",
+    "unit": "hurricanes per season",
+    "source": {
+      "title": "NOAA · Atlantic HURDAT2",
+      "provider": "NOAA National Hurricane Center, February 2026 edition.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "It counts distinct systems. If a hurricane made landfall twice, it adds one to the total."
+    }
+  },
+  "historia-comida-fresas": {
+    "es": "¿Qué cantidad de fresas frescas había disponible por persona en Estados Unidos?",
+    "title": "How many kilos of fresh strawberries were available per person in the United States?",
+    "detail": "The USDA divides the annual food supply by the population.",
+    "unit": "kg per person per year",
+    "source": {
+      "title": "USDA ERS · Food Availability",
+      "provider": "United States Department of Agriculture, Economic Research Service.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "What matters for this curve is the strawberries that reach the market as fresh fruit. Those frozen for smoothies are counted separately."
+    }
+  },
+  "historia-f1-margen": {
+    "es": "¿A cuántos segundos terminaba el segundo en una carrera típica de F1?",
+    "title": "How many seconds behind the winner was second place in a typical F1 race?",
+    "detail": "Annual median of gaps recorded in seconds.",
+    "unit": "seconds",
+    "source": {
+      "title": "F1DB · results and calendar",
+      "provider": "F1DB contributors",
+      "license": "CC BY 4.0"
+    },
+    "context": {
+      "story": "The median keeps one race with an exceptional gap from defining the whole year. Second places with a gap expressed in laps are left out."
+    }
+  },
+  "historia-nombres-sofia": {
+    "es": "¿Cuántos registros hubo de niñas llamadas Sofia?",
+    "title": "How many baby girls were registered with the name Sofia?",
+    "detail": "Social Security applications in the United States, by year of birth.",
+    "unit": "registrations per year",
+    "source": {
+      "title": "Social Security Administration · National Baby Names",
+      "provider": "Social Security Administration. Copy of the national file through 2020.",
+      "license": "CC0 1.0"
+    },
+    "context": {
+      "story": "The table records Sofia with this spelling. Sophia is a different series and isn't in the chart."
+    }
+  },
+  "historia-espacio-tierra": {
+    "es": "¿Cuántos mundos descubiertos tenían un radio parecido al de la Tierra?",
+    "title": "How many of the worlds discovered had a radius similar to Earth's?",
+    "detail": "Published radius between 0.8 and 1.25 Earth radii.",
+    "unit": "planets per year",
+    "source": {
+      "title": "NASA Exoplanet Archive · Planetary Systems Composite Data",
+      "provider": "NASA Exoplanet Archive, operated by Caltech for NASA's Exoplanet Exploration Program.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "A similar radius tells you something about size. The curve doesn't say whether the planet has air, oceans, or a temperature fit for life."
+    }
+  },
+  "historia-mundial-goleadas": {
+    "es": "¿Cuántos partidos del Mundial llegaron a cinco goles?",
+    "title": "How many World Cup matches reached five goals?",
+    "detail": "Both teams' goals are added together.",
+    "unit": "matches per tournament",
+    "labels": [
+      1950,
+      1954,
+      1958,
+      1962,
+      1966,
+      1970,
+      1974,
+      1978,
+      1982,
+      1986,
+      1990,
+      1994,
+      1998,
+      2002,
+      2006,
+      2010,
+      2014,
+      2018,
+      2022,
+      2026
+    ],
+    "source": {
+      "title": "OpenFootball · World Cup",
+      "provider": "OpenFootball",
+      "license": "Public domain"
+    },
+    "context": {
+      "story": "A 5–0 and a 3–2 count the same. The chart follows goal-packed matches, even when the result is close."
+    }
+  },
+  "historia-huracan-dias-hu": {
+    "es": "¿Cuántos días hubo algún huracán activo en el Atlántico?",
+    "title": "On how many days was there an active hurricane in the Atlantic?",
+    "detail": "At least one observation marked as a hurricane that day.",
+    "unit": "days per season",
+    "source": {
+      "title": "NOAA · Atlantic HURDAT2",
+      "provider": "NOAA National Hurricane Center, February 2026 edition.",
+      "license": "Public data"
+    },
+    "context": {
+      "story": "A day with several hurricanes counts only once. The curve measures calendar time, not the number of systems."
+    }
+  }
+}

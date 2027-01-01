@@ -1,0 +1,13 @@
+{
+  "{0}, con NIF {1} y domicilio en {2}": "{0}, with Tax ID (NIF) {1} and address at {2}",
+  "{0}, con NIF {1}": "{0}, with Tax ID (NIF) {1}",
+  "{0}, con domicilio en {1}": "{0}, with address at {1}",
+  "NIF del titular: {0}.": "Owner's Tax ID (NIF): {0}.",
+  "Domicilio del titular: {0}.": "Owner's address: {0}.",
+  "En cumplimiento de la Ley 34/2002 de Servicios de la Sociedad de la Información (LSSI), el titular de Faraday.gg es {0}.": "In compliance with Ley 34/2002 de Servicios de la Sociedad de la Información (LSSI), Spain's law on information society services, the owner of Faraday.gg is {0}.",
+  "Contacto: {0}.": "Contact: {0}.",
+  "El responsable del tratamiento es {0}.": "The data controller is {0}.",
+  "Puedes escribirnos a {0} para cualquier asunto de privacidad.": "You can write to us at {0} about any privacy matter.",
+  "Escríbenos a {0} indicando tu apodo o el correo de tu cuenta.": "Write to us at {0} and include your nickname or your account's email.",
+  "<strong>¿Algo no funciona o tienes una duda?</strong> Escríbenos a {0}. Respondemos en 15 días como máximo. Si es un fallo, dinos qué estabas haciendo y en qué móvil u ordenador.": "<strong>Something not working, or have a question?</strong> Write to us at {0}. We'll reply within 15 days at most. If it's a bug, tell us what you were doing and on which phone or computer."
+}

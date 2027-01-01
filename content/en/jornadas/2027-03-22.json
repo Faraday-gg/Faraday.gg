@@ -1,0 +1,143 @@
+{
+  "id": "2027-03-22",
+  "theme": "Termites, hot dogs and chess",
+  "questions": {
+    "jornada-2027-03-22-1": {
+      "revision": 1,
+      "tag": "Mud skyscrapers",
+      "title": "If a 4-millimeter cathedral termite were 1.70 meters tall, how many meters high would its biggest mounds be?",
+      "detail": "They live in Australia and build towers like the one in the photo out of soil, saliva and droppings. They have no architects, but no neighbors to complain either.",
+      "unit": "meters",
+      "math": "8 meters ÷ 4 millimeters = 2,000 times its size. Times 1.70 meters: 3,400 meters.",
+      "assumptions": "The 4 millimeters are our own assumption, close to what follows from Guinness's comparison. A description from 1898 puts it at about 6: that would make it about 2,100 meters. Other species build taller mounds.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Guinness World Records · Tallest termite mound",
+          "fact": "Cathedral termite mounds reach 8 meters. On a human scale that equals about four Burj Khalifa towers, at 829.8 meters each, one on top of another."
+        }
+      ],
+      "reasoning": {
+        "heading": "Four skyscrapers, one on top of another",
+        "steps": [
+          "The biggest ones reach 8 meters: the height of a two- or three-story house.",
+          "For a 4-millimeter bug, that's 2,000 times its own size.",
+          "At 1.70 tall, that would be 3,400 meters, about four times the tallest building in the world. And no elevator."
+        ]
+      },
+      "calc": {
+        "intro": "We see how many termites tall the tower is and swap them for people.",
+        "rows": [
+          {
+            "label": "One of the tallest mounds",
+            "value": "8 m"
+          },
+          {
+            "label": "Length of a termite",
+            "value": "÷ 0.004 m"
+          },
+          {
+            "label": "Height of a person",
+            "value": "× 1.70 m"
+          }
+        ],
+        "result": "Meters on a human scale"
+      },
+      "image": {
+        "alt": "A tall, pointed mound of reddish mud among trees in northern Australia"
+      }
+    },
+    "jornada-2027-03-22-2": {
+      "revision": 1,
+      "tag": "Ten minutes of fame",
+      "title": "When Joey Chestnut broke the world record for eating hot dogs, how many seconds did each one take him?",
+      "detail": "It was in Las Vegas, in 2024: ten minutes on the clock, buns included. There's no record of him having time to ask for mustard.",
+      "unit": "seconds",
+      "math": "Ten minutes is 600 seconds. Divided by 83 hot dogs: 7.2 seconds.",
+      "assumptions": "It's the average over the ten minutes. The record is from September 2, 2024 and we haven't found a higher one as of December 2026. At Nathan's contest, the most famous one, the best mark is also his: 76, in 2021.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "NPR · Top dog Joey Chestnut beats his archrival and his own hot dog-eating world record",
+          "fact": "Chestnut ate 83 hot dogs with buns in 10 minutes and beat his own world record, 76."
+        },
+        {
+          "title": "ABC13 · Joey Chestnut and Miki Sudo repeat in Fourth of July contest",
+          "fact": "In 2026 he won Nathan's contest with 66. That contest's record is the 76 he ate in 2021."
+        }
+      ],
+      "reasoning": {
+        "heading": "No time to unfold the napkin",
+        "steps": [
+          "One every ten seconds already sounds impossible, and in ten minutes that would be 60.",
+          "He got to 83, more than eight a minute.",
+          "It comes to 7.2 seconds per hot dog. You take longer to decide if you want onions."
+        ]
+      },
+      "calc": {
+        "intro": "We split up the contest time.",
+        "rows": [
+          {
+            "label": "Length",
+            "value": "10 minutes"
+          },
+          {
+            "label": "Seconds per minute",
+            "value": "× 60"
+          },
+          {
+            "label": "Hot dogs eaten",
+            "value": "÷ 83"
+          }
+        ],
+        "result": "Seconds per hot dog"
+      }
+    },
+    "jornada-2027-03-22-3": {
+      "revision": 1,
+      "tag": "Human in check",
+      "title": "Deep Blue, the machine that beat Kasparov, looked at 200 million chess positions per second. At one per second, how many years would it take you to look at them?",
+      "detail": "It was in New York, in 1997. You look at one position per second, without sleeping, eating or asking how the knight moved again.",
+      "unit": "years",
+      "math": "200 million seconds ÷ 31,536,000 seconds in a year = 6.3 years.",
+      "assumptions": "The speed is the one given by IBM, which built the machine. Looking at one position per second is an assumption, and a very generous one. Years of 365 days.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "IBM · Deep Blue",
+          "fact": "Deep Blue could evaluate 200 million chess positions per second. It beat Kasparov in the 1997 rematch, in New York."
+        }
+      ],
+      "reasoning": {
+        "heading": "A very long second",
+        "steps": [
+          "A day has 86,400 seconds. At one position per second, in a whole year you look at about 31.5 million.",
+          "To reach 200 million you need a little over six years of that.",
+          "It takes 6.3 years to match a single second of the machine. And then it would be your move."
+        ]
+      },
+      "calc": {
+        "intro": "We turn 200 million seconds into years.",
+        "rows": [
+          {
+            "label": "Positions in one second",
+            "value": "200,000,000"
+          },
+          {
+            "label": "Positions you look at per second",
+            "value": "÷ 1"
+          },
+          {
+            "label": "Seconds in a day",
+            "value": "÷ 86,400"
+          },
+          {
+            "label": "Days in a year",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Years staring at the board"
+      }
+    }
+  }
+}

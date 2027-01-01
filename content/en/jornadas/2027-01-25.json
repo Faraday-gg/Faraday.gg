@@ -1,0 +1,143 @@
+{
+  "id": "2027-01-25",
+  "theme": "Scarce goals, theater seats and lunar golf",
+  "questions": {
+    "jornada-2027-01-25-1": {
+      "revision": 1,
+      "tag": "Just enough to win",
+      "title": "When Spain won the 2010 soccer World Cup, how many minutes did it take, on average, to score each goal?",
+      "detail": "Spain became champion with just 8 goals in seven matches, the last one with extra time. It won again in 2026, but that first title was a lot more nerve-racking.",
+      "unit": "minutes",
+      "math": "Seven 90-minute matches plus 30 of extra time is 660 minutes. 660 ÷ 8 = 82.5.",
+      "assumptions": "We don't count stoppage time.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Spain at the FIFA World Cup",
+          "fact": "In 2010 Spain played 7 matches, scored 8 goals and became champion; it won the title again in 2026."
+        }
+      ],
+      "reasoning": {
+        "heading": "One goal a game, if that",
+        "steps": [
+          "Spain lost its first match and won the last four by the same score: 1 to 0.",
+          "Eight goals in seven matches is just over one per game.",
+          "One every 82.5 minutes. The most famous, Iniesta's in the final, took 116 to arrive."
+        ]
+      },
+      "calc": {
+        "intro": "We add up the minutes played and divide by the goals.",
+        "rows": [
+          {
+            "label": "Seven matches",
+            "value": "630 min"
+          },
+          {
+            "label": "Extra time in the final",
+            "value": "+ 30 min"
+          },
+          {
+            "label": "Goals scored",
+            "value": "÷ 8"
+          }
+        ],
+        "result": "Minutes per goal"
+      }
+    },
+    "jornada-2027-01-25-2-v2": {
+      "revision": 1,
+      "tag": "A show for everyone",
+      "title": "How many sold-out nights in a row would the Teatro Colón opera house need for everyone in Buenos Aires to pass through it?",
+      "detail": "It has some of the best acoustics in the world: they say you can hear someone unwrapping a candy in the back row.",
+      "unit": "nights",
+      "math": "It holds 2,478 people seated and about 500 standing: 2,978. 3,065,991 residents ÷ 2,978 = 1,030 nights.",
+      "assumptions": "We count only the city, not its metropolitan area, which tops 16 million. The population is the one projected by INDEC, Argentina's statistics office, for July 2026.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Teatro Colón · The Theater",
+          "fact": "The hall has 2,478 seats and room for about 500 people standing."
+        },
+        {
+          "title": "INDEC · Population estimates and projections. Jurisdictions. Years 2022-2040",
+          "fact": "The Autonomous City of Buenos Aires has 3,065,991 residents in 2026, according to the projection."
+        }
+      ],
+      "reasoning": {
+        "heading": "Three million tickets",
+        "steps": [
+          "A full house is almost 3,000 people per show.",
+          "In a hundred nights, about 300,000 would pass through. For three million you need a little over a thousand.",
+          "That's 1,030 nights, almost three years of daily opera. Someone should get the tenor some honey and a vacation."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the population by how many fit each night.",
+        "rows": [
+          {
+            "label": "Residents of Buenos Aires",
+            "value": "3,065,991"
+          },
+          {
+            "label": "Seats",
+            "value": "÷ (2,478"
+          },
+          {
+            "label": "Standing room",
+            "value": "+ 500)"
+          }
+        ],
+        "result": "Nights of shows"
+      },
+      "image": {
+        "alt": "The façade of the Teatro Colón in Buenos Aires, in pale stone with rows of windows and columns"
+      }
+    },
+    "jornada-2027-01-25-3": {
+      "revision": 1,
+      "tag": "Miles and miles",
+      "title": "How many times farther did the record tournament golf drive on Earth go than Alan Shepard's best shot on the Moon?",
+      "detail": "In 1971 the astronaut sneaked a club aboard Apollo 14, hit two balls and said they flew for “miles and miles.” Half a century later, someone measured it.",
+      "unit": "times",
+      "math": "The record drive went 515 yards (471 m); the lunar one, 40 yards (37 m). 515 ÷ 40 = 12.9 times.",
+      "assumptions": "The Earth record belongs to Mike Austin, in 1974, with a strong tailwind. We don't count Carl Cooper's in 1992, of about 787 yards: it bounced along a concrete path and couldn't be confirmed. Shepard swung with one hand, in a spacesuit.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Astronomy · Alan Shepard smacked golf balls on the Moon",
+          "fact": "Analysis of the photos shows that the second ball went only 40 yards."
+        },
+        {
+          "title": "Golf Channel · Mike Austin Record Holder for Longest Drive Dead at 95",
+          "fact": "His 515-yard drive of 1974, with a tailwind, is listed as the longest in a professional tournament."
+        },
+        {
+          "title": "Guinness World Records · Longest golf drive on the PGA Tour",
+          "fact": "Carl Cooper's 787-yard drive in 1992 bounced along a concrete path and can't be officially confirmed."
+        }
+      ],
+      "reasoning": {
+        "heading": "The farthest little fib",
+        "steps": [
+          "On the Moon there's no air and gravity is six times weaker: a well-struck ball would fly for kilometers.",
+          "But in a stiff suit and with only one hand, Shepard barely moved it 37 meters.",
+          "The record on Earth is almost 13 times longer. Even so, nobody has matched the views from his course."
+        ]
+      },
+      "calc": {
+        "intro": "We divide one shot by the other.",
+        "rows": [
+          {
+            "label": "Record on Earth",
+            "value": "515 yards"
+          },
+          {
+            "label": "Shot on the Moon",
+            "value": "÷ 40 yards"
+          }
+        ],
+        "result": "Times farther"
+      }
+    }
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "id": "2027-01-15",
+  "theme": "Moon rocks, gas and a wager",
+  "questions": {
+    "jornada-2027-01-15-1": {
+      "revision": 1,
+      "tag": "Excess baggage",
+      "title": "If the Apollo astronauts had checked in their Moon rocks, how many 23-kilo suitcases would they have needed?",
+      "detail": "Six missions brought back rocks and dust from the Moon. At 60 dollars per extra bag, NASA might have thought twice.",
+      "unit": "suitcases",
+      "math": "They brought back 381 kg of samples. 381 ÷ 23 = 16.6: you need 17 suitcases.",
+      "assumptions": "Weight on Earth. On the Moon, where they were collected, they weighed six times less.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Moon rock",
+          "fact": "The six Apollo missions that landed brought back 2,200 samples weighing 381 kg."
+        }
+      ],
+      "reasoning": {
+        "heading": "A very expensive souvenir",
+        "steps": [
+          "Each mission brought back more than the one before: the first, 22 kilos; the last, 110.",
+          "The six together come to almost 400 kilos, and each suitcase holds 23.",
+          "That's 16.6 suitcases. Fifty years on, some of that luggage still hasn't been opened, saved for the future on purpose."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the weight of the rocks by one suitcase.",
+        "rows": [
+          {
+            "label": "Moon samples",
+            "value": "381 kg"
+          },
+          {
+            "label": "One checked suitcase",
+            "value": "÷ 23 kg"
+          }
+        ],
+        "result": "Suitcases"
+      },
+      "image": {
+        "alt": "Rocks brought back from the Moon inside a laboratory display case with round windows"
+      }
+    },
+    "jornada-2027-01-15-2": {
+      "revision": 1,
+      "tag": "It wasn't me",
+      "title": "How many times does a person pass gas over 80 years of life?",
+      "detail": "Everybody does it and nobody owns up. Doctors have counted, and it's far more normal than you'd admit in public.",
+      "unit": "times",
+      "math": "The usual range is 8 to 14 times a day, about 11 on average. 11 × 365 × 80 = 321,200.",
+      "assumptions": "We use the middle of the usual range given by doctors. Up to 25 a day is considered normal. A recent study with sensors in people's underwear counted 32 a day on average, so we may be falling short.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "NIDDK · Symptoms & causes of gas in the digestive tract",
+          "fact": "People pass gas about 8 to 14 times a day, and up to 25 is considered normal."
+        },
+        {
+          "title": "University of Maryland · UMD Scientists Create ‘Smart Underwear’ to Measure Human Flatulence",
+          "fact": "With a sensor in their underwear, healthy adults passed gas an average of 32 times a day, between 4 and 59 depending on the person."
+        },
+        {
+          "title": "Gut · Investigation of normal flatus production in healthy volunteers",
+          "fact": "People produce gas more slowly asleep than awake: 16 milliliters per hour versus 34."
+        }
+      ],
+      "reasoning": {
+        "heading": "The most silent of statistics",
+        "steps": [
+          "It happens in your sleep too, though you make less gas than during the day. Nobody is spared.",
+          "At about ten times a day, that's 3,650 a year; over 80 years, almost 300,000.",
+          "With 11 it comes to 321,200. The dog usually gets the blame, but the math points at you."
+        ]
+      },
+      "calc": {
+        "intro": "We multiply one day's count by the days in a lifetime.",
+        "rows": [
+          {
+            "label": "Times a day",
+            "value": "11"
+          },
+          {
+            "label": "Days in a year",
+            "value": "× 365"
+          },
+          {
+            "label": "Years of life",
+            "value": "× 80"
+          }
+        ],
+        "result": "Times in a lifetime"
+      }
+    },
+    "jornada-2027-01-15-3": {
+      "revision": 1,
+      "tag": "Phileas Fogg, unhurried",
+      "title": "To go around the world in 80 days without ever stopping, not even at night, how many km/h do you have to go?",
+      "detail": "Jules Verne's hero used trains, ships, a sled and an elephant. Work out the average speed along the equator.",
+      "unit": "km/h",
+      "math": "40,075 km in 80 days of 24 hours, or 1,920 hours: 20.9 km/h.",
+      "assumptions": "A lap along the equator, with no detours or stops. Fogg took a longer way around: according to the novel he covered 26,000 miles, more than 41,000 km, and had to wait around too.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Project Gutenberg · Around the World in Eighty Days, by Jules Verne",
+          "fact": "Phileas Fogg has 80 days to go around the world and, because of the detours, has to cover 26,000 miles."
+        },
+        {
+          "title": "Wikipedia · Earth",
+          "fact": "The Earth's circumference at the equator is about 40,075 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "Around the world by bike",
+        "steps": [
+          "In 1873 it sounded crazy: 80 days for 40,000 kilometers, 500 kilometers every day.",
+          "But a day has 24 hours, and 500 divided by 24 is just over 20.",
+          "It works out to 20.9 km/h, the speed of a relaxed bike ride. The trick isn't going fast: it's never stopping."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the distance by the hours of the trip.",
+        "rows": [
+          {
+            "label": "One lap of the Earth",
+            "value": "40,075 km"
+          },
+          {
+            "label": "Days in the wager",
+            "value": "÷ 80"
+          },
+          {
+            "label": "Hours in a day",
+            "value": "÷ 24"
+          }
+        ],
+        "result": "Average speed"
+      }
+    }
+  }
+}

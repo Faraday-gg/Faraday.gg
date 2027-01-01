@@ -33,6 +33,31 @@ Estaban al día el 27-12-2026, pero es fácil que cambien antes de que salga la 
 | 12/2 | Cuenta de Big Mac de Don Gorske | Guinness |
 | Archivo | Salario mínimo de 2027 (1.286 € según el BOE) y visitantes del Louvre de 2026 | BOE y museo |
 
+## Dudas vistas al traducir
+
+Salieron al pasar las preguntas y las gráficas al inglés. No se ha tocado el español ni se han abierto las fuentes. Al corregir una, sube su `revision` y corrige también su inglés (`content/en/`).
+
+| Dónde | Qué |
+| --- | --- |
+| 2026-12-29-2 (lince) | «28 veces más» debería ser «28 veces»: 2.663 ÷ 94 = 28 |
+| `historia-mundial-ventaja` (Traza) | El título pregunta cuántos goles hubo y la gráfica mide la diferencia. El inglés ya pregunta por la diferencia |
+| 2026-08-13 | El tema dice «Donuts» y la pregunta 1 es de Oreo |
+| 2026-12-13-1, paso 3 | «un estadio lleno, y aún sobraría gente para la grada» no se entiende |
+| 2026-12-11-1, paso 1 | Dice «cientos de millones de toneladas» y son 139,4 millones |
+| 2027-03-19-2 | «58 metros de grosor», pero se usa como contorno |
+| 2026-09-18-3, último paso | Compara Estados con plazas de San Pedro |
+| 2026-10-21-3 | Da por cerrada la tercera vuelta y salen 2,99 |
+| Tomatina (`dist/questions.json` y `content/banco-base.json`), paso 2 | «unas 100.000 kg» → «unos» |
+| 2026-09-21-1 | 6.988 plazas en la fuente y 7.084 en la ficha |
+| 2026-10-02-2 | Parte de 68 millones de habitantes y usa 60 |
+| 2026-09-20-1 | «casi todo el valor es plata», frente a 714,07 € y 761,09 € |
+| 2026-10-10-3 | Los 75 caballos no encajan con relevos cada 10-15 millas |
+| 2026-10-16-1 | 9.987.128 está redondeado antes de multiplicar |
+| 2027-03-15-1 | Dos fuentes con el mismo `fact` |
+| `wiki-La_casa_de_papel` (Traza) | Fecha en 2018 el estreno en Netflix; puede ser diciembre de 2017 |
+| 2026-08-22-3, 2026-08-30-1 y 2026-09-10-1 | Redacción: «Con las unas 850 columnas», «das miles cada hora» (son 1.020) y «La Fórmula 1 mide 3,337 km» |
+| `historia-huracan-tropicos`, `historia-f1-sebastian-vettel`, `wiki-Copa_Libertadores`, `wiki-Tour_de_Francia` (Traza) | Redacción: una frase redundante, «por dorsal y piloto» no se entiende y a dos títulos les falta el artículo |
+
 ## Preguntas doradas de la PR #211
 
 Las 31 preguntas de esa PR, sin fusionar, también se comprobaron. No se han tocado. Antes de fusionarla conviene corregir diez:

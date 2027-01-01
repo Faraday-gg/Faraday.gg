@@ -1,9 +1,10 @@
 // Salón: la tragaperras «Tormenta» en pantalla. Aquí están el dibujo de los símbolos, la rejilla que cae, los
 // premios que estallan, las esferas, las tiradas gratis y el sonido. Qué sale y cuánto paga lo decide STORM en
 // casino-rules.js: aquí solo se reproduce una jugada ya resuelta. El monedero lo lleva casino.js.
+const t=globalThis.I18n?.de('casino-slots')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v)),LOCALE=globalThis.I18n?.locale||'es-ES';
 const INK='#1b1f27';
-const int=n=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:0,useGrouping:'always'}).format(n);
-const times=n=>String(n).replace('.',',');
+const int=n=>new Intl.NumberFormat(LOCALE,{maximumFractionDigits:0,useGrouping:'always'}).format(n);
+const times=n=>LOCALE==='es-ES'?String(n).replace('.',','):String(n);
 
 // ---------- Símbolos ----------
 const TONES=[['#8fd0ff','#1f58c9'],['#9af2b8','#178a4e'],['#dcb4ff','#7435c9'],['#ffe09a','#e0851a'],['#ffa494','#c9242f'],
@@ -56,21 +57,21 @@ export function slotBody(R){
   const S=R.STORM;
   return `<div class="st" id="st">${defs}
     <div class="st-top">
-      <p class="st-logo"><span aria-hidden="true">≈</span> Tormenta <span aria-hidden="true">≈</span></p>
-      <p class="st-meter" id="st-free" hidden>Gratis <b></b></p>
-      <p class="st-meter is-mult" id="st-mult" hidden>Multiplicador <b></b></p>
+      <p class="st-logo"><span aria-hidden="true">≈</span> ${t('Tormenta')} <span aria-hidden="true">≈</span></p>
+      <p class="st-meter" id="st-free" hidden>${t('Gratis <b></b>')}</p>
+      <p class="st-meter is-mult" id="st-mult" hidden>${t('Multiplicador <b></b>')}</p>
     </div>
     <div class="st-frame" id="st-frame">
-      <div class="st-grid" id="st-grid" role="img" aria-label="Rejilla de la tragaperras"></div>
+      <div class="st-grid" id="st-grid" role="img" aria-label="${t('Rejilla de la tragaperras')}"></div>
       <div class="st-fx" id="st-fx" aria-hidden="true"></div>
       <div class="st-banner" id="st-banner" hidden></div>
     </div>
-    <p class="st-win" id="st-win" aria-hidden="true">Buena suerte</p>
-    <details class="st-pays"><summary>Premios y reglas</summary>
-      <p>Paga cualquier símbolo que salga <b>${S.NEED} veces o más</b>, esté donde esté. Los premiados desaparecen, caen otros y puede volver a pagar. Las <b>esferas</b> multiplican el premio de la tirada. Con <b>4 chispas</b> ganas ${S.FREE} tiradas gratis, donde el multiplicador se acumula. Premio máximo: ${S.MAX} veces la apuesta.</p>
-      <table><thead><tr><th>Símbolo</th><th>8–9</th><th>10–11</th><th>12 o más</th></tr></thead><tbody>
+    <p class="st-win" id="st-win" aria-hidden="true">${t('Buena suerte')}</p>
+    <details class="st-pays"><summary>${t('Premios y reglas')}</summary>
+      <p>${t`Paga cualquier símbolo que salga <b>${S.NEED} veces o más</b>, esté donde esté. Los premiados desaparecen, caen otros y puede volver a pagar. Las <b>esferas</b> multiplican el premio de la tirada. Con <b>4 chispas</b> ganas ${S.FREE} tiradas gratis, donde el multiplicador se acumula. Premio máximo: ${S.MAX} veces la apuesta.`}</p>
+      <table><thead><tr><th>${t('Símbolo')}</th><th>8–9</th><th>10–11</th><th>${t('12 o más')}</th></tr></thead><tbody>
         ${S.SYMBOLS.map((symbol,i)=>`<tr><th>${icon(i)}<span>${symbol.name}</span></th>${symbol.pays.map(pay=>`<td>×${times(pay)}</td>`).join('')}</tr>`).reverse().join('')}
-        <tr><th>${icon(S.SCATTER)}<span>Chispa</span></th><td colspan="3">4, 5 o 6: ×${Object.values(S.SCATTER_PAYS).join(', ×')} y ${S.FREE} tiradas gratis</td></tr>
+        <tr><th>${icon(S.SCATTER)}<span>${t('Chispa')}</span></th><td colspan="3">${t`4, 5 o 6: ×${Object.values(S.SCATTER_PAYS).join(', ×')} y ${S.FREE} tiradas gratis`}</td></tr>
       </tbody></table>
     </details>
   </div>`;
@@ -149,7 +150,7 @@ export function mountSlots(root,{R,reduced,grid:shown}){
     frame.classList.remove(kind);void frame.offsetWidth;frame.classList.add(kind);
   }
   // El marcador de premio sube contando, con un tic por paso.
-  async function count(to,label='Premio'){
+  async function count(to,label=t('Premio')){
     const from=meterValue;meterValue=to;
     const write=value=>{meter.innerHTML=`${label} <b>${int(Math.round(value))} ≈</b>`};
     if(still()||Math.round(to)===Math.round(from)){write(to);return}
@@ -258,17 +259,17 @@ export function mountSlots(root,{R,reduced,grid:shown}){
       sfx.bonus();flash();
       sum+=first.scatterPay*bet;
       await count(sum);
-      await announce(`<small>¡${first.scatters} chispas!</small><b>${first.award} tiradas gratis</b><small>El multiplicador se acumula</small>`,2600,'is-bonus');
+      await announce(`<small>${t`¡${first.scatters} chispas!`}</small><b>${t`${first.award} tiradas gratis`}</b><small>${t('El multiplicador se acumula')}</small>`,2600,'is-bonus');
       root.classList.add('is-free');freeEl.hidden=multEl.hidden=false;setMult(0);
       let left=first.award;
       for(const spin of free){
         left--;freeEl.querySelector('b').textContent=left+1;
         sum+=await run(spin,bet,sum);
-        if(spin.award){left+=spin.award;sfx.bonus();await announce(`<b>+${spin.award} tiradas</b>`,1300,'is-bonus')}
+        if(spin.award){left+=spin.award;sfx.bonus();await announce(`<b>${t`+${spin.award} tiradas`}</b>`,1300,'is-bonus')}
         await pause(260);
       }
       freeEl.querySelector('b').textContent=0;
-      await announce(`<small>Tiradas gratis</small><b>${int(Math.round(sum))} ≈</b>`,2400,'is-bonus');
+      await announce(`<small>${t('Tiradas gratis')}</small><b>${int(Math.round(sum))} ≈</b>`,2400,'is-bonus');
       root.classList.remove('is-free');freeEl.hidden=multEl.hidden=true;
     }
     // Lo que se cobra de verdad: el total de la jugada, ya con su tope.
@@ -276,7 +277,7 @@ export function mountSlots(root,{R,reduced,grid:shown}){
     if(tier>=0&&!still()){
       sfx.big(tier);flash();
       banner.className='st-banner is-big is-tier'+tier;
-      banner.innerHTML=`<small>${['¡Buen premio!','¡Premio enorme!','¡Premio descomunal!'][tier]}</small><b id="st-big">0 ≈</b>${'<i class="st-coin"></i>'.repeat(26)}`;
+      banner.innerHTML=`<small>${[t('¡Buen premio!'),t('¡Premio enorme!'),t('¡Premio descomunal!')][tier]}</small><b id="st-big">0 ≈</b>${'<i class="st-coin"></i>'.repeat(26)}`;
       banner.querySelectorAll('.st-coin').forEach(coin=>{coin.style.cssText=`left:${Math.random()*100}%;animation-delay:${Math.random()*1.4}s;animation-duration:${1.2+Math.random()}s`});
       banner.hidden=false;
       const big=banner.querySelector('#st-big'),steps=40+tier*20;
@@ -286,7 +287,7 @@ export function mountSlots(root,{R,reduced,grid:shown}){
       banner.hidden=true;banner.innerHTML='';
     }else if(round.total>=1)sfx.nice();
     meterValue=paid;
-    meter.innerHTML=paid?`Premio <b>${int(paid)} ≈</b>`:'Sin premio';
+    meter.innerHTML=paid?`${t('Premio')} <b>${int(paid)} ≈</b>`:t('Sin premio');
     banner.hidden=true;frame.classList.remove('is-tense');
     skip=false;
     return cells.map(column=>column.map(el=>el.code));
