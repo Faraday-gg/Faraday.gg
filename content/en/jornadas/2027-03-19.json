@@ -44,19 +44,23 @@
         "result": "Expendable chapters"
       }
     },
-    "jornada-2027-03-19-2": {
+    "jornada-2027-03-19-2-v2": {
       "revision": 1,
       "tag": "Group hug",
       "title": "How many people holding hands does it take to circle the trunk of the Tule Tree, in Oaxaca, Mexico?",
       "detail": "It's the living tree with the widest trunk in the world, according to Guinness, among those with a single trunk. Each person covers 1.65 meters with their arms outstretched. The tree doesn't hug back.",
       "unit": "people",
       "math": "36.18 meters around ÷ 1.65 meters per person = 21.9.",
-      "assumptions": "This is the 2005 measurement, with a tape pulled tight 1.3 meters off the ground. The sign in the village says it's 58 meters around: with that figure it would be about 35 people. The 1.65 meters is an assumption for adults.",
+      "assumptions": "This is the 2005 measurement, with a tape pulled tight 1.3 meters off the ground. Other sources say almost 44 meters around: with that figure it would be about 27 people. The often-quoted 58 meters is the crown, not the trunk. The 1.65 meters is an assumption for adults.",
       "confidence": "Documented figure + model",
       "sources": [
         {
           "title": "Guinness World Records · Greatest circumference trunk on a living tree",
           "fact": "In 2005, a tape pulled tight around the trunk at a height of 1.3 meters read 36.18 meters."
+        },
+        {
+          "title": "México Desconocido · Visit the Tule Tree and discover its legends",
+          "fact": "The trunk is almost 44 meters around, and the crown is estimated at 58 meters around."
         }
       ],
       "reasoning": {

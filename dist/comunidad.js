@@ -30,7 +30,10 @@
   ];
   // Lo mismo que hace el servidor con el título (checkProposal en lib/comunidad.mjs), para la vista previa.
   const polish=text=>{
-    let title=String(text||'').replace(/\s+/g,' ').trim();if(!title)return '';
+    const english=window.I18n?.idioma==='en'; // en inglés no hay «¿»: se quita, esté donde esté
+    let title=String(text||'');if(english)title=title.replace(/¿/g,'');
+    title=title.replace(/\s+/g,' ').trim();if(!title)return '';
+    if(english)return title.charAt(0).toLocaleUpperCase('en-US')+title.slice(1)+(title.endsWith('?')?'':'?');
     if(!/\?$/.test(title))title=(title.startsWith('¿')?title:'¿'+title)+'?';
     if(!title.startsWith('¿'))title='¿'+title;
     return '¿'+title.slice(1).charAt(0).toLocaleUpperCase('es')+title.slice(2);

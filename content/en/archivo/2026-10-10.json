@@ -54,13 +54,13 @@
       }
     },
     "archivo-2026-10-10-3": {
-      "revision": 1,
+      "revision": 2,
       "tag": "Galloping relay",
       "title": "How many relay horses would it take to cover the entire Pony Express route?",
       "detail": "In 1860, riders switched horses every few miles to keep the mail galloping along. Use a fresh horse every 12.5 miles (about 20 km) over a 1,900-mile route.",
       "unit": "horses",
       "math": "The route from St. Joseph, Missouri, to Sacramento, California, ran nearly 1,900 miles (about 3,058 km). Change horses every 12.5 miles, midway through the NPS range of 10–15 miles. 1,900 ÷ 12.5 = 152 horses.",
-      "assumptions": "Use one horse per leg for a single one-way delivery, switching every 12.5 miles. The National Park Service (NPS) also lists 75 horses per one-way trip, a change every 25 miles. That conflicts with the same page's 10–15 miles. The service kept many more horses for two-way runs and reserves.",
+      "assumptions": "Use one horse per leg for a single one-way delivery, switching every 12.5 miles. The National Park Service (NPS) also lists 75 horses per one-way trip, a change every 25 miles. Its historic study says stations started out 20–25 miles apart and more were added later, some 12–15 miles apart. We use the shorter legs. The service kept many more horses for two-way runs and reserves.",
       "confidence": "Documented figure + model",
       "sources": [
         {
@@ -70,6 +70,10 @@
         {
           "title": "National Park Service · The First Ride",
           "fact": "The Pony Express provided a fresh horse every 10–15 miles and a fresh rider every 75–100 miles. The page lists 75 horses for a one-way trip."
+        },
+        {
+          "title": "National Park Service · Pony Express, Historic Resource Study, chapter 3 (Internet Archive copy)",
+          "fact": "Relay stations were about 20–25 miles apart at first. More were added later, some 12–15 miles apart. A one-way trip took about 75 horses."
         }
       ],
       "reasoning": {

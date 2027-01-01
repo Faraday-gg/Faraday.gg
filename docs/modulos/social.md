@@ -51,6 +51,7 @@ Quien invita y quien es invitado ganan. Todos los enlaces que se comparten lleva
 Con cuenta, se proponen preguntas (50 ≈, tres por ronda) y se votan las de los demás (10 ≈ por voto). Las tres más votadas forman el reto del lunes ([0172](../decisiones/0172-lunes-de-la-comunidad-de-verdad.md)), con el nombre y el avatar de su autor, que gana 200 ≈.
 
 - La ronda de un lunes se propone y vota del domingo de ocho días antes al sábado de dos días antes.
+- El título se guarda como pregunta, con «¿» y «?». Si quien la propone juega en inglés, solo con «?».
 - El domingo, víspera del lunes, `communityDay` mira las seis más votadas de la ronda (con un voto al menos; las que tienen denuncias por revisar no salen) y toma las tres primeras válidas. **Sustituyen al reto escrito a mano si nadie lo ha respondido.** Con una o dos, se completa con ese reto o, si no lo hay, con la jornada generada; sin ninguna, el lunes se queda como estaba.
 - Solo se descarta la que no tiene una cifra fiable, y sin una búsqueda terminada no hay cifra. Si falla OpenAI o una fuente, la propuesta sigue abierta y se reintenta ese domingo; desde las 16:00 de Madrid se guarda lo que haya.
 - `save_generated_day` guarda, marca y paga de una vez; si una elegida cambia mientras tanto, se vuelve a elegir. Un apodo retirado después cambia también en el reto, y una cuenta borrada pierde la autoría.

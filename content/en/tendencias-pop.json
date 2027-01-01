@@ -24,7 +24,7 @@
       "license": "CC0 1.0"
     },
     "context": {
-      "story": "Netflix released the first two parts worldwide in 2018. In April, it announced a third part."
+      "story": "Netflix released the first part worldwide in December 2017 and the second in April 2018. That same month, it announced a third part."
     }
   },
   "wiki-Lionel_Messi": {
@@ -339,7 +339,7 @@
     }
   },
   "wiki-Copa_Libertadores": {
-    "es": "¿Cómo cambió el interés por Copa Libertadores en Wikipedia?",
+    "es": "¿Cómo cambió el interés por la Copa Libertadores en Wikipedia?",
     "title": "How did interest in the Copa Libertadores change on Spanish Wikipedia?",
     "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
     "unit": "thousand views per month",
@@ -1109,7 +1109,7 @@
     }
   },
   "wiki-Tour_de_Francia": {
-    "es": "¿Cómo cambió el interés por Tour de Francia en Wikipedia?",
+    "es": "¿Cómo cambió el interés por el Tour de Francia en Wikipedia?",
     "title": "How did interest in the Tour de France change on Spanish Wikipedia?",
     "detail": "Monthly views of the article on Spanish Wikipedia, from all devices.",
     "unit": "thousand views per month",

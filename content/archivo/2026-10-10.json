@@ -73,8 +73,8 @@
     },
     {
       "id": "archivo-2026-10-10-3",
-      "revision": 1,
-      "verifiedAt": "2026-12-27",
+      "revision": 2,
+      "verifiedAt": "2027-01-01",
       "category": "historia",
       "tag": "Relevo galopante",
       "title": "¿Cuántos caballos de relevo harían falta para cubrir la ruta del Pony Express de punta a punta?",
@@ -83,7 +83,7 @@
       "answer": 152,
       "math": "La ruta de St. Joseph (Misuri) a Sacramento (California) tenía cerca de 1.900 millas (unos 3.058 km). Con un caballo fresco cada 12,5 millas, punto medio de las 10-15 millas del NPS: 1.900 ÷ 12,5 = 152 caballos.",
       "referenceExpression": "1900 ÷ 12,5",
-      "assumptions": "Un caballo por tramo para un único envío de punta a punta, con todos los relevos a 12,5 millas. El Servicio de Parques Nacionales (NPS) habla de 75 caballos por viaje de ida, que equivalen a un relevo cada 25 millas: no encaja con las 10-15 millas que da la misma página. El Pony Express tenía muchos más animales en total, porque corría en los dos sentidos y necesitaba reservas.",
+      "assumptions": "Un caballo por tramo para un único envío de punta a punta, con todos los relevos a 12,5 millas. El Servicio de Parques Nacionales (NPS) habla de 75 caballos por viaje de ida, que equivalen a un relevo cada 25 millas. Su estudio histórico explica que al principio las postas estaban a 20-25 millas y que después se añadieron más, algunas a 12-15: aquí usamos los relevos cortos. El Pony Express tenía muchos más animales en total, porque corría en los dos sentidos y necesitaba reservas.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
@@ -95,6 +95,11 @@
           "title": "National Park Service · The First Ride",
           "url": "https://www.nps.gov/poex/learn/historyculture/the-first-ride.htm",
           "fact": "El Pony Express se organizó para dar un caballo fresco cada 10-15 millas y un jinete fresco cada 75-100 millas. La página cifra en 75 los caballos necesarios para un viaje de ida."
+        },
+        {
+          "title": "National Park Service · Pony Express, Historic Resource Study, capítulo 3 (copia en Internet Archive)",
+          "url": "https://web.archive.org/web/20211202132421/https://www.nps.gov/parkhistory/online_books/poex/hrs/hrs3a.htm",
+          "fact": "Al principio, las postas de relevo estaban a unas 20-25 millas; después se añadieron más, algunas a 12-15 millas. Un viaje de ida necesitaba unos 75 caballos."
         }
       ],
       "reasoning": {

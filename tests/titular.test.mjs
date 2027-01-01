@@ -86,7 +86,7 @@ assert.ok(hecho.includes('Nombre &#60;b&#62;de&#60;/b&#62; &#34;Mentira&#34; &#3
   // En inglés, lo mismo.
   const off=plus('en/terminos.html',{}),on=plus('en/terminos.html',TODO),closed=plus('en/terminos.html',CERRADA);
   assert.match(off,/isn't on sale yet: today you can't subscribe/);assert.doesNotMatch(off,/Withdraw|14 calendar days|1\.99|000 000 000/);assert.match(closed,/Right now Plus isn't on sale/);assert.doesNotMatch(on,/isn't on sale/);
-  for(const uno of [on,closed]){assert.match(uno,/Withdrawal form/);assert.match(uno,/€1\.99 per month or €9\.99 per year, VAT included/);assert.match(uno,/Complaints\. Write to us at contacto@example\.test, call 000 000 000 or use Calle/)}
+  for(const uno of [on,closed]){assert.match(uno,/Withdrawal form/);assert.match(uno,/€1\.99 per month or €9\.99 per year, VAT included/);assert.match(uno,/Complaints\. Write to us at contacto@example\.test, call 000 000 000 or send a letter to Calle/)}
 }
 // Qué bloques tocan: atender pide la clave de Stripe y el titular completo; vender, además, todo lo demás y el interruptor.
 {

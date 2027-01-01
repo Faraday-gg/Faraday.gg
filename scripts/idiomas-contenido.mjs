@@ -3,8 +3,8 @@
 //
 //   node scripts/idiomas-contenido.mjs [archivo…] [--todo] [--estricto]
 //
-// Sin archivos mira todos los que haya en content/en/: los días (jornadas, archivo, piloto y banco-base.json), las gráficas de
-// Traza (tendencias*.json) y Ascensión (ascension.json y ascension/<categoría>.json).
+// Sin archivos mira todos los que haya en content/en/: los días (jornadas, archivo, piloto y banco-base.json), lo que solo está
+// en la web (solo-web.json, que lleva dentro su español), las gráficas de Traza (tendencias*.json) y Ascensión (ascension.json y ascension/<categoría>.json).
 // --todo: además da por error cada día, gráfica o categoría en español que todavía no tiene su archivo en inglés.
 // --nombres <categoría…> [--alias]: no comprueba nada; enseña lo que hay que traducir de esas categorías de Ascensión.
 // --estricto: una cifra que no cuadra entre el español y el inglés cuenta como error. Sin ella solo se avisa.
@@ -151,9 +151,39 @@ function origenDe(relativa){
   const ruta=`${ORÍGENES[carpeta]}/${nombre}`;
   return fs.existsSync(path.join(raíz,ruta))?{día:leer(ruta)}:{};
 }
+// Lo publicado que el repositorio no tiene. El español va en el propio archivo; si además hay una corrección en
+// content/correcciones-web.json, tiene que ser el de la pregunta ya corregida: con otra revisión saldría en español.
+const SOLO_WEB='content/en/solo-web.json';
+export function revisarSoloWeb(en,correcciones=leer('content/correcciones-web.json')){
+  const errores=[],avisos=[],mal=texto=>errores.push(`${SOLO_WEB}: ${texto}`),objeto=uno=>uno&&typeof uno==='object'&&!Array.isArray(uno);
+  for(const clave of Object.keys(en))if(!['days','questions'].includes(clave))mal(`campo que no puede ir: ${clave}`);
+  for(const clave of ['days','questions'])if(!objeto(en[clave]))mal(`${clave} tiene que ser un objeto`);
+  if(errores.length)return {errores,avisos};
+  for(const [id,tema] of Object.entries(en.days)){
+    if(!/^\d{4}-\d\d-\d\d$/.test(id))mal(`«${id}» no es una fecha`);
+    for(const campo of ['es','en'])if(typeof tema?.[campo]!=='string'||!tema[campo].trim())mal(`${id}: falta el tema (${campo})`);
+    if(/[¿¡«»]/.test(tema?.en))mal(`${id}: el tema lleva signos del español (¿ ¡ « »)`);
+  }
+  for(const [id,una] of Object.entries(en.questions)){
+    const donde=`${SOLO_WEB} · ${id}`;
+    if(!objeto(una?.es)||!Number.isInteger(una.es.revision)||!una.es.title||!una.es.unit){errores.push(`${donde}: «es» tiene que llevar revision, title, unit y lo demás que se lee`);continue}
+    for(const clave of Object.keys(una.es))if(!PERMITIDOS.has(clave))errores.push(`${donde}: campo que no puede ir en «es»: ${clave}`);
+    const visto=revisarPregunta(una.es,una.en,donde);errores.push(...visto.errores);avisos.push(...visto.avisos);
+  }
+  // Lo que se lee de un campo, sin direcciones ni marcas: así se compara una corrección con lo apuntado.
+  const leído=valor=>Array.isArray(valor)?valor.map(leído):objeto(valor)?Object.fromEntries(['title','fact','heading','steps','intro','rows','result','label','value','alt'].filter(c=>valor[c]!=null).map(c=>[c,leído(valor[c])])):valor;
+  for(const {id,title,revision,fields} of correcciones){
+    const es=en.questions[id]?.es;
+    if(!es||es.title!==(fields.title??title)){mal(`falta ${id}, que tiene una corrección en content/correcciones-web.json`);continue}
+    if(es.revision!==revision)mal(`${id}: «es» es de la revisión ${es.revision} y la corrección, de la ${revision}`);
+    for(const campo of Object.keys(fields))if(PERMITIDOS.has(campo)&&JSON.stringify(leído(fields[campo]))!==JSON.stringify(leído(es[campo])))mal(`${id}: ${campo} no es el de content/correcciones-web.json`);
+  }
+  return {errores,avisos};
+}
 export function revisarArchivo(relativa){
   const errores=[],avisos=[];let en;
   try{en=leer(relativa)}catch(fallo){return {errores:[`${relativa}: no es JSON válido (${fallo.message})`],avisos}}
+  if(relativa===SOLO_WEB)return revisarSoloWeb(en);
   if(TRAZA.test(relativa))return revisarTraza(relativa,en);
   if(CATEGORÍA.test(relativa))return revisarCategoría(relativa,en);
   if(relativa==='content/en/ascension.json'){const faltan=['rarityNote','attribution'].filter(campo=>typeof en[campo]!=='string'||!en[campo].trim());return {errores:faltan.map(campo=>`${relativa}: falta ${campo}`),avisos}}
@@ -180,7 +210,7 @@ export function repaso(){
     const días=carpeta==='piloto'?leer(origen).map(día=>día.id+'.json'):fs.readdirSync(path.join(raíz,origen)).filter(nombre=>nombre.endsWith('.json'));
     for(const nombre of días){const ruta=`content/en/${carpeta}/${nombre}`;(fs.existsSync(path.join(raíz,ruta))?hay:faltan).push(ruta)}
   }
-  const más=['content/en/banco-base.json','content/en/ascension.json',...fs.readdirSync(path.join(raíz,'content')).filter(nombre=>/^tendencias[\w-]*\.json$/.test(nombre)).map(nombre=>'content/en/'+nombre),...ascensión().categories.map(una=>`content/en/ascension/${una.id}.json`)];
+  const más=['content/en/banco-base.json',SOLO_WEB,'content/en/ascension.json',...fs.readdirSync(path.join(raíz,'content')).filter(nombre=>/^tendencias[\w-]*\.json$/.test(nombre)).map(nombre=>'content/en/'+nombre),...ascensión().categories.map(una=>`content/en/ascension/${una.id}.json`)];
   for(const ruta of más)(fs.existsSync(path.join(raíz,ruta))?hay:faltan).push(ruta);
   return {hay,faltan};
 }

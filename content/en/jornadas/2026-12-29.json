@@ -45,12 +45,12 @@
       }
     },
     "jornada-2026-12-29-2": {
-      "revision": 1,
+      "revision": 2,
       "tag": "The return of the lynx",
       "title": "In 2002 there were only 94 Iberian lynxes left. By what factor had the population grown by 2025?",
       "detail": "It came close to being the first cat species to go extinct since the saber-toothed cats. This is one of nature's best happy endings.",
       "unit": "times",
-      "math": "The 2025 census counted 2,663 lynxes in Spain and Portugal. 2,663 ÷ 94 = 28 times more.",
+      "math": "The 2025 census counted 2,663 lynxes in Spain and Portugal. 2,663 ÷ 94 = 28 times as many.",
       "assumptions": "The 2002 figure counts the animals in the two populations left in Andalusia, in southern Spain. The 2025 one includes adults and cubs.",
       "confidence": "Documented figure + calculation",
       "sources": [
@@ -68,7 +68,7 @@
         "steps": [
           "In 2002, all the Iberian lynxes in the world would have fit in a small movie theater.",
           "Two decades of captive breeding, and of rabbits in the wild, have taken them past two thousand.",
-          "2,663 divided by 94 gives 28 times more. If the human population grew that much, there would be more than 200 billion of us."
+          "2,663 divided by 94 gives 28 times the 2002 population. If the human population grew that much, there would be more than 200 billion of us."
         ]
       },
       "calc": {
@@ -83,7 +83,7 @@
             "value": "÷ 94"
           }
         ],
-        "result": "Times more"
+        "result": "Times as many"
       },
       "image": {
         "alt": "An Iberian lynx with a spotted coat and tufted ears, standing in the grass"

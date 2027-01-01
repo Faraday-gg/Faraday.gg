@@ -55,7 +55,7 @@
     },
     {
       "id": "jornada-2026-12-29-2",
-      "revision": 1,
+      "revision": 2,
       "verifiedAt": "2026-12-25",
       "category": "naturaleza",
       "ambito": "espana",
@@ -64,7 +64,7 @@
       "detail": "Estuvo a punto de ser el primer felino en extinguirse desde los dientes de sable. Este es uno de los mejores finales felices de la naturaleza.",
       "unit": "veces",
       "answer": 28.329787234042552,
-      "math": "El censo de 2025 contó 2.663 linces en España y Portugal. 2.663 ÷ 94 = 28 veces más.",
+      "math": "El censo de 2025 contó 2.663 linces en España y Portugal. 2.663 ÷ 94 = 28 veces.",
       "referenceExpression": "2663 ÷ 94",
       "assumptions": "El dato de 2002 cuenta los ejemplares de las dos poblaciones que quedaban en Andalucía. El de 2025 suma adultos y cachorros.",
       "confidence": "Dato documentado + cálculo",
@@ -93,7 +93,7 @@
         "steps": [
           "En 2002, todos los linces ibéricos del mundo habrían cabido en una sala de cine pequeña.",
           "Dos décadas de cría en cautividad y de conejos en el campo los han llevado a pasar de dos mil.",
-          "2.663 entre 94 da 28 veces más. Si la población humana creciera igual, seríamos más de 200.000 millones."
+          "2.663 entre 94 da 28 veces la población de 2002. Si la población humana creciera igual, seríamos más de 200.000 millones."
         ]
       },
       "calc": {
@@ -110,7 +110,7 @@
             "source": 2
           }
         ],
-        "result": "Veces más"
+        "result": "Veces"
       }
     },
     {

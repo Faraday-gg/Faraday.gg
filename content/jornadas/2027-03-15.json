@@ -4,9 +4,9 @@
   "theme": "Juguetes, sal y gigantes",
   "questions": [
     {
-      "id": "jornada-2027-03-15-1",
+      "id": "jornada-2027-03-15-1-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-30",
+      "verifiedAt": "2027-01-01",
       "category": "tecnologia",
       "ambito": "mundial",
       "tag": "Hasta el infinito",
@@ -16,18 +16,18 @@
       "answer": 91.32420091324201,
       "math": "800.000 horas ÷ (24 × 365) horas al año = 91,3 años.",
       "referenceExpression": "800000 ÷ (24 × 365)",
-      "assumptions": "Son las horas de máquina que publicó la prensa de la época, sumando las de todos los equipos. Hablamos de una máquina como las de 1995: una de hoy iría mucho más rápido.",
+      "assumptions": "Son las horas de máquina que publicó la prensa de la época, sumando las de todos los equipos. Hablamos de una máquina como las de 1995: una de hoy iría mucho más rápido. Tech Monitor cuenta 144.000 imágenes, más de las que salen por la duración; la respuesta no depende de ese número.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
           "title": "Wired · The Toy Story Story (1995)",
           "url": "https://www.wired.com/1995/12/toy-story/",
-          "fact": "Hicieron falta 800.000 horas de máquina para el montaje final, con 117 equipos."
+          "fact": "La película, de 77 minutos, necesitó 800.000 horas de máquina solo para el montaje final. Las imágenes se generaron en 117 equipos Sun SPARC 20."
         },
         {
           "title": "Tech Monitor · Toy Story: Pixar’s computer animation (1996)",
           "url": "https://www.techmonitor.ai/?p=141073",
-          "fact": "Hicieron falta 800.000 horas de máquina para el montaje final, con 117 equipos."
+          "fact": "Da las mismas 800.000 horas y 117 equipos, y cuenta 144.000 imágenes en la película."
         }
       ],
       "reasoning": {

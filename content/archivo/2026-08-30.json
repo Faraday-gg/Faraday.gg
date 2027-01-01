@@ -5,7 +5,7 @@
   "questions": [
     {
       "id": "archivo-2026-08-30-1",
-      "revision": 2,
+      "revision": 3,
       "verifiedAt": "2026-12-27",
       "category": "cuerpo",
       "tag": "Atraco a ciegas",
@@ -37,7 +37,7 @@
       "reasoning": {
         "heading": "Suma décimas de segundo hasta llenar un maratón de series",
         "steps": [
-          "Un parpadeo no dura nada, pero das miles cada hora. Al año tienen que sumar bastantes horas a oscuras.",
+          "Un parpadeo no dura nada, pero das más de mil cada hora. Al año tienen que sumar bastantes horas a oscuras.",
           "Unos 6 millones de parpadeos de 0,15 s son casi 900.000 s: unas 250 horas. Entre las 40 horas de la serie, unas 6 veces.",
           "Salen 248 horas con los ojos cerrados, que dan para ver La casa de papel entera 6,2 veces. El Profesor lo habría planeado mejor."
         ]

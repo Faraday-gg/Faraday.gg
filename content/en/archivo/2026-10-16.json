@@ -3,13 +3,13 @@
   "theme": "Siestas, the horizon, and a toothbrush",
   "questions": {
     "archivo-2026-10-16-1": {
-      "revision": 2,
+      "revision": 3,
       "tag": "A nation of nappers",
       "title": "If one in five people in Spain took a 20-minute nap, how many years of sleep would Spain get in one day?",
       "detail": "A quick siesta, the kind that leaves no pillow marks. Add up everyone's minutes and convert them to 365.25-day years.",
       "unit": "years",
-      "math": "Spain had 49,935,642 residents on October 1, 2026. Take 20% for 9,987,128 people. × 20 min = 199,742,568 minutes. ÷ 60 ÷ 24 ÷ 365.25 ≈ 380 years.",
-      "assumptions": "The 20% and 20 minutes are assumptions for this question. Actual sleep habits may differ. The population figure is provisional.",
+      "math": "Spain had 49,935,642 residents on October 1, 2026. Take 20% for about 9.99 million people. × 20 min ≈ 199.7 million minutes. ÷ 60 ÷ 24 ÷ 365.25 ≈ 380 years.",
+      "assumptions": "The 20% and 20 minutes are assumptions for this question. Actual sleep habits may differ. The population figure is provisional. We count everyone living in Spain, whatever their nationality.",
       "confidence": "Official figure + model",
       "sources": [
         {
