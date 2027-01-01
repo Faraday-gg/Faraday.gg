@@ -98,6 +98,7 @@ Guías que aún hacen falta: [encender los lunes de la comunidad y los retos de 
 | Ventanas de confirmar del navegador | Renovar el enlace de amistad y bloquear a un amigo usan `confirm()` (`dist/social.js`) y no parecen del juego |
 | Pistas en las fotos | El texto alternativo y el autor se leen mientras se responde (`dist/community.js`) y podrían dar pistas. No se han revisado |
 | «1 victorias», «1 faradios», «Quedan 1 segundos» | Lo que oye quien usa un lector de pantalla no distingue el singular, en ninguno de los dos idiomas: el historial de duelos y los puntos de una ronda (`dist/duel.js`, `dist/duel-games.js`), el saldo (`dist/market.js`, `dist/progress.js`) y el reloj (`dist/round-timer.js`, `dist/app-ios-pantallas.js`) |
+| «1 pies» al responder en otra unidad | El resultado, la voz y la tarjeta de compartir no ponen el singular («1 pies», «1 feet»): `nombre`, en `dist/unidades.js`, da el del selector |
 | Abandonar un duelo de tres | El aviso dice «los otros dos seguirán jugando» aunque ya solo quede un rival (`close`, en `dist/duel.js`) |
 | `moreDaysMarkup` no la llama nadie | Está en `dist/app.js`. Se puede borrar |
 
@@ -113,6 +114,9 @@ Guías que aún hacen falta: [encender los lunes de la comunidad y los retos de 
 | Duelo a 320 px | Un apodo largo en «está pensando» puede quedar tapado por «Confirmar» |
 | Duelo de Ascensión a 375 px | El panel de la pregunta queda en una columna estrecha encima del dibujo, con el texto partido palabra a palabra, y «Confirmar» se sale. Visto en Chrome a 375 px, en español y en inglés; falta verlo en un móvil (`dist/duel-games.js`, `dist/ascension.css`) |
 | Estampados largos de la espalda | CALCULISTA, DOCTORANDO, CIENTÍFICO, ESTIMADOR, RACHA DE 30 y EN EL CLAVO pierden el borde de las letras de los lados, también en español. Se arregla bajando el ancho máximo de `word` (`dist/avatar3d.js`) |
+| Lista de unidades a 375 px | Si no cabe debajo, se abre hacia arriba y tapa parte del enunciado hasta que se elige; con «miles de millones de dólares» tapa también la casilla (`dist/unidades.js`, `dist/unidades.css`). Falta verla con el teclado del móvil abierto |
+| Ronda de un duelo respondida en otra unidad | La cifra de cada jugador sale sin su unidad y debajo va la original; la unidad solo está arriba, junto a la real. En el repaso final sí sale (`dist/duel.js`) |
+| Eje de la gráfica de la comunidad | En español pone «5840,7 M», sin punto de millares (`compactNumber`, en `dist/community.js`) |
 | Teclas del Salón a 375 px | La tira de teclas (WASD…) se corta por los lados y en un móvil sobra |
 
 ### Contenido
@@ -139,6 +143,7 @@ Guías que aún hacen falta: [encender los lunes de la comunidad y los retos de 
 | Respuestas que escribiría un estadounidense | Faltan en Ascensión, también en español: Santa Claus, Tooth Fairy, Saturday Night Live, Arrested Development, baseball player, St. Paul, Brooklyn (`content/ascension.json`) |
 | Fallos del banco de Ascensión vistos al traducir | Epi y Blas tienen cruzados los alias «Beto» y «Enrique»; «Dos sabuesos: Música maestro» no parece un título real; la serie de Buzz Lightyear y los sobrinos de Donald salen dos veces; Tuyuyú y Jabirú son la misma ave |
 | Nombres españoles que en inglés son otra respuesta | Jugando en inglés gana lo inglés, también el plural que deduce el juego: «natillas» cuenta como Natilla colombiana y no como Natillas. Son 21 nombres y habría que mirarlos uno a uno (`lib/ascension.mjs`, `lib/ascension-ingles.mjs`) |
+| Unidades de la comunidad escritas en inglés | `dist/medidas.js` solo reconoce unidades en español: «meters» ofrece miles y millones en vez de pies, y «miles» se lee como los miles españoles y queda sin selector. La cuenta es correcta. Jugando en inglés una pregunta escrita en español, el resultado mezcla idiomas: «36,000 minutes · 600 horas» |
 | El filtro de textos de la app se fía de la línea | `scripts/ios/textos.mjs` da por protegido un texto si en su misma línea hay una guarda `window.FaradayApp`, aunque la guarda sea de la otra rama. Hoy no hay ningún caso |
 | Dudas del español vistas al traducir las preguntas | Están en [datos de las preguntas](auditoria-preguntas.md#dudas-vistas-al-traducir). El inglés traduce lo que dice el español |
 

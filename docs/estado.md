@@ -1,6 +1,6 @@
 # Cómo está todo hoy
 
-**Repasado:** 2026-12-31
+**Repasado:** 2027-01-01
 
 Esta página se **cambia**, no crece: se borra lo que deja de ser verdad. Cómo se llegó aquí está en el [historial](historial.md) y el porqué, en las [decisiones](decisiones/README.md).
 

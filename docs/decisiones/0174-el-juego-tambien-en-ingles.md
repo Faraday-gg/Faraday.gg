@@ -17,7 +17,7 @@ Todo el juego estaba solo en español: pantallas, preguntas, gráficas, respuest
 - **Las preguntas, las gráficas y las respuestas en inglés se ponen encima de las españolas al responder** (`content/en/`). Si la pregunta española ha cambiado desde que se tradujo, sale en español antes que una traducción vieja.
 - **Los avisos y los correos van en el idioma de quien los recibe**, no de quien los provoca.
 - **En Ascensión, jugando en inglés gana el nombre inglés.** Se siguen aceptando los nombres en español, y siempre se guarda la respuesta española: la rareza y las clasificaciones son las mismas para todos.
-- **No se convierten unidades ni monedas.** Las cifras son las mismas; solo cambia cómo se escriben. La moneda del juego es *farads*.
+- **Al traducir no se convierten unidades ni monedas.** Las cifras son las mismas; solo cambia cómo se escriben. Quien juega sí puede [responder en otra unidad](0173-elegir-la-unidad-al-responder.md), con las mismas opciones y cuentas en los dos idiomas. La moneda del juego es *farads*.
 - **De las páginas legales vale la española.** La inglesa es una traducción de cortesía y lo dice.
 - **Cambiar de idioma recarga la página.**
 - Cómo se marca un texto y dónde está cada cosa: [idiomas](../modulos/idiomas.md). Términos y tono: [glosario](../modulos/idiomas-glosario.md).
