@@ -9,7 +9,7 @@ const leer=nombre=>fs.readFileSync(new URL('../dist/'+nombre,import.meta.url),'u
 // archivo de la web renovado, que si no pierde el día que sale del calendario.
 const código=leer('community.js'),desde=código.indexOf('// El reto es el de la fecha de Madrid'),hasta=código.indexOf('// Con un 0 %',desde);
 let respuesta,fecha='2027-01-04';const hechos=[];
-const página={diaDeMadrid:()=>fecha,setInterval(){},noDailyNote:()=>'Sin conexión: el reto de hoy llegará cuando vuelva',DAYS:[{id:'2027-01-04'}],todayKey:'2027-01-04',currentDay:{id:'2027-01-04'},AbortSignal,
+const página={tCommunity:(s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v),diaDeMadrid:()=>fecha,setInterval(){},noDailyNote:()=>'Sin conexión: el reto de hoy llegará cuando vuelva',DAYS:[{id:'2027-01-04'}],todayKey:'2027-01-04',currentDay:{id:'2027-01-04'},AbortSignal,
   fetch:async()=>({ok:true,json:async()=>respuesta}),renderWeek:()=>hechos.push('portada'),showToast:texto=>hechos.push(texto),
   CustomEvent:class{constructor(type,{detail}){this.type=type;this.detail=detail}},document:{dispatchEvent:evento=>hechos.push([evento.type,{...evento.detail}]),addEventListener(tipo,hacer){if(tipo==='click')tocar=hacer}}};
 let tocar;
@@ -17,6 +17,14 @@ página.window=página;página.DAILY_CALENDAR={archive:['viejo']};vm.createConte
 vm.runInContext(código.slice(desde,hasta),página);
 respuesta={date:'2027-01-04',days:[{id:'2027-01-04'}],archive:['igual']};await página.refreshDailyCalendar();
 assert.deepEqual(hechos,[],'El mismo día no repinta ni avisa');
+{
+  const antigua={id:fecha,questions:[{id:'p',revision:1,answer:10}]},nueva={id:fecha,questions:[{id:'p',revision:2,answer:17}]};
+  página.I18n={idioma:'en'};página.DAYS=[antigua];página.currentDay=página.activeDay=antigua;
+  respuesta={date:fecha,days:[nueva]};await página.refreshDailyCalendar({quiet:true});
+  assert.equal(página.currentDay,nueva,'La revisión nueva se usará al volver a abrir el reto');
+  assert.equal(página.activeDay,antigua,'La partida en curso conserva su pregunta');
+  delete página.I18n;delete página.activeDay;hechos.length=0;
+}
 fecha='2027-01-05';
 respuesta={date:'2027-01-05',days:[{id:'2027-01-05'}],archive:['2027-01-04']};await página.refreshDailyCalendar();
 assert.deepEqual(hechos,['portada','Ya está el reto de hoy.',['faraday:dia',{antes:'2027-01-04',día:'2027-01-05'}]]);

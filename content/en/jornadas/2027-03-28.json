@@ -1,0 +1,148 @@
+{
+  "id": "2027-03-28",
+  "theme": "Easter, naps and money",
+  "questions": {
+    "jornada-2027-03-28-1": {
+      "revision": 1,
+      "tag": "A holiday that won't sit still",
+      "title": "Easter Sunday changes date every year. How many different days of the calendar can it fall on?",
+      "detail": "This year it's today, March 28. The rule: it's the Sunday after the first full moon from March 21 on, when the Church considers that northern spring has begun. We count the Easter of Catholics and Protestants.",
+      "unit": "dates",
+      "math": "March 22 to 31 is 10 dates. April 1 to 25, 25. In total, 35.",
+      "assumptions": "The full moon is the one in the Church's tables, which may not match the one in the sky. Many Orthodox Churches use another calendar and usually celebrate it on a different day.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "U.S. Naval Observatory · The Date of Easter",
+          "fact": "Easter can never fall before March 22 or after April 25."
+        },
+        {
+          "title": "EarthSky · Easter is April 5 and Orthodox Easter is April 12",
+          "fact": "There are 35 dates Easter can fall on. It last fell on March 22 in 1818 and will do so again in 2285."
+        }
+      ],
+      "reasoning": {
+        "heading": "The Moon is in charge",
+        "steps": [
+          "The earliest: a full moon on March 21, on a Saturday. Easter would be the next day, the 22nd.",
+          "The latest: the full moon is delayed four weeks, until April 18, and on top of that it falls on a Sunday. You have to wait until the 25th.",
+          "From March 22 to April 25 there are 35 dates. The first is extremely rare: it hasn't come up since 1818 and won't return until 2285."
+        ]
+      },
+      "calc": {
+        "intro": "We count the possible dates, month by month.",
+        "rows": [
+          {
+            "label": "Dates in March, from the 22nd to the 31st",
+            "value": "10"
+          },
+          {
+            "label": "Dates in April, from the 1st to the 25th",
+            "value": "+ 25"
+          }
+        ],
+        "result": "Possible dates"
+      }
+    },
+    "jornada-2027-03-28-2": {
+      "revision": 1,
+      "tag": "Aesop's rematch",
+      "title": "A hare and a giant tortoise race over one kilometer. How many minutes can the hare sleep and still finish at exactly the same time?",
+      "detail": "In Aesop's fable it overslept. This time it sets an alarm. The tortoise is from the Galápagos and doesn't even stop to say hello; the hare always runs flat out.",
+      "unit": "minutes",
+      "math": "The tortoise takes 104.2 minutes. The hare, 0.8. The difference is the nap: 103.3 minutes.",
+      "assumptions": "The tortoise goes at 0.16 meters per second, the average measured in five adults from the Galápagos. The hare goes at 72 km/h, the top speed it's usually credited with, without an official measurement; we assume it keeps that up for the whole kilometer.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Journal of Experimental Biology, on Europe PMC · Giant Galapagos tortoises walk without inverted pendulum mechanical-energy exchange",
+          "fact": "Five adult giant tortoises walked at an average of 0.16 meters per second."
+        },
+        {
+          "title": "BBC Countryfile · Hare guide",
+          "fact": "Hares have been seen running at 72 km/h to escape danger."
+        },
+        {
+          "title": "Project Gutenberg · Aesop's Fables",
+          "fact": "In the fable, the hare lies down to sleep and the tortoise wins the race."
+        }
+      ],
+      "reasoning": {
+        "heading": "A nap with an alarm",
+        "steps": [
+          "A giant tortoise covers about 10 meters a minute. For a kilometer it needs more than an hour and a half.",
+          "The hare, at 72 km/h, does it in 50 seconds.",
+          "It has 103.3 minutes to spare: a nap of an hour and three quarters. Aesop was right: the problem was not waking up."
+        ]
+      },
+      "calc": {
+        "intro": "We subtract the hare's time from the tortoise's.",
+        "rows": [
+          {
+            "label": "Race",
+            "value": "1,000 m"
+          },
+          {
+            "label": "The tortoise's pace",
+            "value": "÷ 0.16 m/s"
+          },
+          {
+            "label": "Seconds per minute",
+            "value": "÷ 60"
+          },
+          {
+            "label": "Time the hare takes",
+            "value": "− 0.83 min"
+          }
+        ],
+        "result": "Minutes of nap"
+      }
+    },
+    "jornada-2027-03-28-3": {
+      "revision": 1,
+      "tag": "Easier said than earned",
+      "title": "How many dollars does the world economy produce while you say “money”?",
+      "detail": "Saying it takes you one second. We count everything every country produces in 2026, spread evenly over day and night, workdays and Sundays. Say it slowly and you get more.",
+      "unit": "dollars",
+      "math": "128 trillion dollars a year ÷ 31,536,000 seconds = about 4.06 million.",
+      "assumptions": "This is world GDP for 2026 at current prices, as estimated by the International Monetary Fund in its October 2026 report. It's a forecast and may change a little. A trillion is a million million.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "International Monetary Fund · GDP, current prices (World Economic Outlook, October 2026)",
+          "fact": "World GDP for 2026 is estimated at 128,003.776 billion dollars."
+        }
+      ],
+      "reasoning": {
+        "heading": "The most expensive word",
+        "steps": [
+          "The world economy produces about 128 trillion dollars a year: a 128 with twelve zeros.",
+          "A year has about 31.5 million seconds.",
+          "That's about 4.06 million dollars per second. Saying “supercalifragilisticexpialidocious” would be a fortune."
+        ]
+      },
+      "calc": {
+        "intro": "We spread what the world produces in a year over its seconds.",
+        "rows": [
+          {
+            "label": "World GDP for 2026",
+            "value": "$128,003,776 million"
+          },
+          {
+            "label": "Days in a year",
+            "value": "÷ 365"
+          },
+          {
+            "label": "Seconds in a day",
+            "value": "÷ 86,400"
+          },
+          {
+            "label": "Time it takes to say it",
+            "value": "× 1 s"
+          }
+        ],
+        "result": "Dollars per word"
+      }
+    }
+  }
+}

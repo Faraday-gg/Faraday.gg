@@ -7,44 +7,45 @@
 // solo es de la pantalla (vistos, saltos, recordatorios) se guarda en `casi-casi:guia`.
 // Un fallo de la guía nunca bloquea la web: `safe` la cierra y devuelve el foco y el desplazamiento.
 (()=>{
+  const t=window.I18n?.de('guia')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
   // target = lo que señala: el primero que se vea de la lista. Sin target, o si no está en pantalla, el aviso va centrado;
   // con optional, se pasa al siguiente. art = dibujo de los avisos que no señalan nada. Textos: dos líneas a 375 px.
   const CHAPTERS=[
-    {id:'bienvenida',name:'Bienvenida',note:'Qué es Faraday y dónde está todo',place:'portada',steps:[
-      {target:'#home-daily-cta',text:'Acierta cifras a ojo. Cada día, tres preguntas nuevas: cuanto más cerca, mejor.'},
-      {target:'.portal-mode-grid',text:'Aquí tienes más juegos: duelos, gráficas, fotos antiguas y una subida al cielo.'},
-      {target:'#home-profile',text:'Tu avatar, tu nivel y tus faradios ≈, la moneda con la que se compra su ropa.'},
-      {target:'#guia-boton',text:'La guía vive aquí. Cada capítulo da faradios y, al acabar todos, un cofre Rayo.'}]},
-    {id:'reto',name:'Reto diario',note:'Responder, calculadora y pistas',place:'portada',steps:[
-      {target:'#home-daily-cta',text:'Son tres preguntas. Escribe la cifra que te parezca: nadie se la sabe exacta.'},
-      {art:'nota',text:'1× es clavarla. Con 2×, te has ido al doble o a la mitad.'},
-      {art:'calculadora',text:'Tienes 90 segundos por pregunta y una calculadora a mano.'},
-      {art:'pista',text:'¿Sin ideas? La bombilla da una pista, por faradios o '+(window.FaradayApp?.anuncios===false?'una recarga.':'un anuncio.')}]},
-    {id:'armario',name:'Armario',note:'Probar y comprar ropa',place:'armario',steps:[
-      {target:'.profile-figure',text:'Este es tu probador. Toca una pieza y mira cómo te queda antes de comprarla.'},
-      {target:'.wardrobe-slots',text:'Un apartado para cada cosa: pelo, ropa, zapatos… Deslízalos para verlos todos.'},
-      {target:'.wardrobe-tools [data-grade]',optional:true,text:'Hay piezas de común a legendaria. Cuanto más raras, más cuestan.'},
-      {target:'.profile-items .profile-tile:has(.tile-state.price)',text:'Se compran con faradios. Los de esta guía son para que estrenes el armario.'}]},
-    {id:'misiones',name:'Misiones y cofres',note:'Misiones, pase y cofres',place:'misiones',steps:[
-      {target:'.mission-list',small:'.mission-list>*',text:'Tres misiones al día y tres a la semana. Cúmplelas jugando y toca «Recoger».'},
-      {target:'.pase-hero',optional:true,text:'Con tu cuenta, las misiones también suben el pase, que da premios por nivel.'},
-      {target:'[data-tab=cofres]',text:'Aquí esperan los cofres que ganes. Dentro hay piezas para tu avatar.'}]},
-    {id:'duelos',name:'Duelos',note:'Partida rápida, amigos y rangos',place:'duelos',steps:[
-      {target:'.duel-games',optional:true,text:'Elige a qué juego va el duelo. Abajo, en «¿Cómo se juega?», tienes sus reglas.'},
-      {target:'.lobby-play',text:'Te buscamos rival y empezáis. Quien se acerca más le quita vida al otro.'},
-      {target:'.lobby-tile[data-duel=friends]:not([data-focus])',text:'¿Contra alguien que conoces? Crea un enlace, mándaselo y a jugar.'},
-      {target:'[data-ranked-mode=ranked]',optional:true,text:'La clasificatoria es para subir de rango. Se abre en el nivel 10.'}]},
-    {id:'juegos',name:'Los otros juegos',note:'Traza, Ascensión y Archivo Vivo',place:'portada',steps:[
-      {game:'trends',target:'.portal-mode[data-open-trends]',text:'Traza: ves media gráfica real y dibujas con el dedo cómo siguió.'},
-      {game:'ascension',target:'.portal-mode[data-open-ascension]',text:'Ascensión: cuanto más rara tu respuesta, más subes. Dentro está «Cómo se juega».'},
-      {game:'archivo',target:'.portal-mode[data-open-archivo-vivo]',text:'Archivo Vivo: entra en una foto antigua y adivina el año antes de 45 segundos.'}]},
-    {id:'amigos',name:'Amigos y ligas',note:'Amigos, ligas e invitaciones',place:'amigos',steps:[
-      {target:'#social-friends',text:'Añade a tus amigos para ver quién está en línea, chatear y retarles.'},
-      {target:'[data-social-league],#league-create',text:'Monta una liga con tu grupo: cada semana gana quien más se acerca.'},
-      {target:'[data-social-circuit],#circuit-shell .league-share',text:'Invita a alguien nuevo: si juega tres retos del día, os lleváis premio los dos.'}]},
+    {id:'bienvenida',name:t('Bienvenida'),note:t('Qué es Faraday y dónde está todo'),place:'portada',steps:[
+      {target:'#home-daily-cta',text:t('Acierta cifras a ojo. Cada día, tres preguntas nuevas: cuanto más cerca, mejor.')},
+      {target:'.portal-mode-grid',text:t('Aquí tienes más juegos: duelos, gráficas, fotos antiguas y una subida al cielo.')},
+      {target:'#home-profile',text:t('Tu avatar, tu nivel y tus faradios ≈, la moneda con la que se compra su ropa.')},
+      {target:'#guia-boton',text:t('La guía vive aquí. Cada capítulo da faradios y, al acabar todos, un cofre Rayo.')}]},
+    {id:'reto',name:t('Reto diario'),note:t('Responder, calculadora y pistas'),place:'portada',steps:[
+      {target:'#home-daily-cta',text:t('Son tres preguntas. Escribe la cifra que te parezca: nadie se la sabe exacta.')},
+      {art:'nota',text:t('1× es clavarla. Con 2×, te has ido al doble o a la mitad.')},
+      {art:'calculadora',text:t('Tienes 90 segundos por pregunta y una calculadora a mano.')},
+      {art:'pista',text:window.FaradayApp?.anuncios===false?t('¿Sin ideas? La bombilla da una pista, por faradios o una recarga.'):t('¿Sin ideas? La bombilla da una pista, por faradios o un anuncio.')}]},
+    {id:'armario',name:t('Armario'),note:t('Probar y comprar ropa'),place:'armario',steps:[
+      {target:'.profile-figure',text:t('Este es tu probador. Toca una pieza y mira cómo te queda antes de comprarla.')},
+      {target:'.wardrobe-slots',text:t('Un apartado para cada cosa: pelo, ropa, zapatos… Deslízalos para verlos todos.')},
+      {target:'.wardrobe-tools [data-grade]',optional:true,text:t('Hay piezas de común a legendaria. Cuanto más raras, más cuestan.')},
+      {target:'.profile-items .profile-tile:has(.tile-state.price)',text:t('Se compran con faradios. Los de esta guía son para que estrenes el armario.')}]},
+    {id:'misiones',name:t('Misiones y cofres'),note:t('Misiones, pase y cofres'),place:'misiones',steps:[
+      {target:'.mission-list',small:'.mission-list>*',text:t('Tres misiones al día y tres a la semana. Cúmplelas jugando y toca «Recoger».')},
+      {target:'.pase-hero',optional:true,text:t('Con tu cuenta, las misiones también suben el pase, que da premios por nivel.')},
+      {target:'[data-tab=cofres]',text:t('Aquí esperan los cofres que ganes. Dentro hay piezas para tu avatar.')}]},
+    {id:'duelos',name:t('Duelos'),note:t('Partida rápida, amigos y rangos'),place:'duelos',steps:[
+      {target:'.duel-games',optional:true,text:t('Elige a qué juego va el duelo. Abajo, en «¿Cómo se juega?», tienes sus reglas.')},
+      {target:'.lobby-play',text:t('Te buscamos rival y empezáis. Quien se acerca más le quita vida al otro.')},
+      {target:'.lobby-tile[data-duel=friends]:not([data-focus])',text:t('¿Contra alguien que conoces? Crea un enlace, mándaselo y a jugar.')},
+      {target:'[data-ranked-mode=ranked]',optional:true,text:t('La clasificatoria es para subir de rango. Se abre en el nivel 10.')}]},
+    {id:'juegos',name:t('Los otros juegos'),note:t('Traza, Ascensión y Archivo Vivo'),place:'portada',steps:[
+      {game:'trends',target:'.portal-mode[data-open-trends]',text:t('Traza: ves media gráfica real y dibujas con el dedo cómo siguió.')},
+      {game:'ascension',target:'.portal-mode[data-open-ascension]',text:t('Ascensión: cuanto más rara tu respuesta, más subes. Dentro está «Cómo se juega».')},
+      {game:'archivo',target:'.portal-mode[data-open-archivo-vivo]',text:t('Archivo Vivo: entra en una foto antigua y adivina el año antes de 45 segundos.')}]},
+    {id:'amigos',name:t('Amigos y ligas'),note:t('Amigos, ligas e invitaciones'),place:'amigos',steps:[
+      {target:'#social-friends',text:t('Añade a tus amigos para ver quién está en línea, chatear y retarles.')},
+      {target:'[data-social-league],#league-create',text:t('Monta una liga con tu grupo: cada semana gana quien más se acerca.')},
+      {target:'[data-social-circuit],#circuit-shell .league-share',text:t('Invita a alguien nuevo: si juega tres retos del día, os lleváis premio los dos.')}]},
     // El mercado ya tiene su bienvenida (market.js): verla cuenta como el capítulo. Este aviso es para quien ya la vio.
-    {id:'mercado',name:'Mercado',note:'Comprar y vender piezas',place:'mercado',own:true,steps:[
-      {target:'#market-help',text:'Aquí se compran y venden piezas de colección. Si dudas, toca este botón.'}]}
+    {id:'mercado',name:t('Mercado'),note:t('Comprar y vender piezas'),place:'mercado',own:true,steps:[
+      {target:'#market-help',text:t('Aquí se compran y venden piezas de colección. Si dudas, toca este botón.')}]}
   ];
   const PRIZES={bienvenida:50,reto:30,armario:30,misiones:30,duelos:30,juegos:30,amigos:30,mercado:30},CHEST='rayo';
   const chapterOf=id=>CHAPTERS.find(one=>one.id===id);
@@ -154,8 +155,8 @@
 
   // ---------- Pantalla
   const KEY='casi-casi:guia',$id=id=>document.getElementById(id),P=()=>window.Progress;
-  const whole=new Intl.NumberFormat('es-ES',{maximumFractionDigits:0,useGrouping:'always'}),int=n=>whole.format(n);
-  const COIN='<span class="coin" aria-hidden="true">≈</span><span class="sr-only"> faradios</span>';
+  const whole=new Intl.NumberFormat(window.I18n?.locale||'es-ES',{maximumFractionDigits:0,useGrouping:'always'}),int=n=>whole.format(n);
+  const COIN=t('<span class="coin" aria-hidden="true">≈</span><span class="sr-only"> faradios</span>');
   const dayFormat=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}),today=()=>dayFormat.format(new Date());
   const wait=ms=>new Promise(done=>setTimeout(done,ms));
   const svg=(path,width=2)=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
@@ -227,9 +228,9 @@
     if(box)return box;
     box=document.createElement('dialog');box.className='guia guia-capa';box.setAttribute('aria-labelledby','guia-nombre');box.setAttribute('aria-describedby','guia-texto');
     box.innerHTML=`<div class="guia-foco" aria-hidden="true"></div><section class="guia-aviso">
-<header><p class="guia-nombre"><span class="guia-rayo" aria-hidden="true">${BOLT}</span><b id="guia-nombre"></b><span id="guia-cuenta"></span></p><button type="button" class="guia-saltar" data-guia="saltar">Saltar</button></header>
+<header><p class="guia-nombre"><span class="guia-rayo" aria-hidden="true">${BOLT}</span><b id="guia-nombre"></b><span id="guia-cuenta"></span></p><button type="button" class="guia-saltar" data-guia="saltar">${t('Saltar')}</button></header>
 <div class="guia-cuerpo" aria-live="polite" aria-atomic="true"><span class="guia-dibujo" aria-hidden="true" hidden></span><p id="guia-texto"></p></div>
-<footer><button type="button" class="guia-atras" data-guia="atras">Atrás</button><button type="button" class="guia-seguir" data-guia="seguir"></button></footer><i class="guia-punta" aria-hidden="true"></i></section>`;
+<footer><button type="button" class="guia-atras" data-guia="atras">${t('Atrás')}</button><button type="button" class="guia-seguir" data-guia="seguir"></button></footer><i class="guia-punta" aria-hidden="true"></i></section>`;
     document.body.append(box);
     box.addEventListener('click',safe(event=>{
       const what=event.target.closest('[data-guia]')?.dataset.guia;
@@ -312,14 +313,14 @@
   function paint(){
     const {chapter,steps,index}=run,step=steps[index],repeat=paid().includes(chapter.id),lastOne=!steps.slice(index+1).some(one=>!one.optional||targetOf(one));
     const shownSteps=steps.filter((one,i)=>i===index||!one.optional||targetOf(one));
-    $id('guia-nombre').textContent=chapter.name;$id('guia-cuenta').textContent=`${shownSteps.indexOf(step)+1} de ${shownSteps.length}`;
+    $id('guia-nombre').textContent=chapter.name;$id('guia-cuenta').textContent=t`${shownSteps.indexOf(step)+1} de ${shownSteps.length}`;
     $id('guia-texto').textContent=step.text;
     // El signo de la moneda, tras decir «faradios», no se lee.
-    if(step.text.includes('faradios ≈'))$id('guia-texto').innerHTML=step.text.replace('≈','<span aria-hidden="true">≈</span>');
+    if(step.text.includes('≈'))$id('guia-texto').innerHTML=step.text.replace('≈','<span aria-hidden="true">≈</span>');
     const art=box.querySelector('.guia-dibujo');art.hidden=!step.art;art.innerHTML=ART[step.art]||'';
     const back=box.querySelector('.guia-atras'),next=box.querySelector('.guia-seguir');
-    back.textContent='Atrás';back.disabled=shownSteps[0]===step;box.querySelector('.guia-saltar').hidden=false;
-    next.innerHTML=!lastOne?'Siguiente':repeat?'Terminar':`Recoger ${PRIZES[chapter.id]} ${COIN}`;next.classList.toggle('is-premio',lastOne&&!repeat);
+    back.textContent=t('Atrás');back.disabled=shownSteps[0]===step;box.querySelector('.guia-saltar').hidden=false;
+    next.innerHTML=!lastOne?t('Siguiente'):repeat?t('Terminar'):t`Recoger ${PRIZES[chapter.id]} ${COIN}`;next.classList.toggle('is-premio',lastOne&&!repeat);
     run.node=targetOf(step);
     if(run.node&&!bring(run.node)&&step.small){const less=targetOf({target:step.small});if(less&&bring(less))run.node=less}
     locate();
@@ -401,7 +402,7 @@
     const stop=result.stop||(result.amount&&pill?fly(pill,origin,result.amount):null);
     // Dura lo que el vuelo más largo y su «+N».
     if(stop){ground();const one=flight={stop,place:place()};setTimeout(()=>{if(flight===one)flight=null},3500);keep()}
-    const text=`${result.amount?`+${result.amount} ≈ · `:''}${left?`Te ${left===1?'queda 1 capítulo':`quedan ${left} capítulos`}`:'¡Guía completa!'}`;
+    const text=`${result.amount?`+${result.amount} ≈ · `:''}${left===1?t('Te queda 1 capítulo'):left?t`Te quedan ${left} capítulos`:t('¡Guía completa!')}`;
     // Nunca encima de una partida: el botón ya decía cuánto era, y el saldo y el panel lo enseñan.
     if(!clockRunning()&&place())toast(text);
     if(result.chest)crown=true;
@@ -421,10 +422,10 @@
     if(run||dialogs().length||!(P().chests()[CHEST]>0))return;
     build();const from=document.activeElement;
     run={finale:true,node:null,scrolls:new Map(),from:from instanceof HTMLElement&&from!==document.body?from:null,timer:0};
-    $id('guia-nombre').textContent='Guía completa';$id('guia-cuenta').textContent='';$id('guia-texto').textContent='Ya conoces todo Faraday. Aquí tienes tu cofre Rayo.';
+    $id('guia-nombre').textContent=t('Guía completa');$id('guia-cuenta').textContent='';$id('guia-texto').textContent=t('Ya conoces todo Faraday. Aquí tienes tu cofre Rayo.');
     const art=box.querySelector('.guia-dibujo'),back=box.querySelector('.guia-atras'),next=box.querySelector('.guia-seguir');
     art.hidden=false;art.innerHTML=ART.cofre;box.querySelector('.guia-saltar').hidden=true;
-    back.disabled=false;back.textContent='Luego';next.textContent='Abrir cofre';next.classList.add('is-premio');
+    back.disabled=false;back.textContent=t('Luego');next.textContent=t('Abrir cofre');next.classList.add('is-premio');
     box.showModal();locate();next.focus({preventScroll:true});
   }
   // Los botones del final no pasan avisos: abren el cofre o lo dejan para luego.
@@ -435,16 +436,16 @@
   const total=list=>list.reduce((sum,id)=>sum+PRIZES[id],0);
   function card(kind){
     hideCard();notePlace=place();
-    const pending=pendingOf(paid()),prize=`${total(pending)} ≈ y un cofre Rayo`;
-    const text={nuevo:['Nuevo: guía con premios',`${prize} por conocer Faraday.`,'Ver la guía','Ahora no'],
-      vuelta:[pending.length===1?'Te queda 1 capítulo de la guía':`Te quedan ${pending.length} capítulos de la guía`,`Aún hay ${prize} para ti.`,'Seguir','Ahora no'],
-      silencio:['No te molesto más','La guía sigue en el menú, con sus premios.','Deshacer','']}[kind];
+    const pending=pendingOf(paid());
+    const text={nuevo:[t('Nuevo: guía con premios'),t`${total(pending)} ≈ y un cofre Rayo por conocer Faraday.`,t('Ver la guía'),t('Ahora no')],
+      vuelta:[pending.length===1?t('Te queda 1 capítulo de la guía'):t`Te quedan ${pending.length} capítulos de la guía`,t`Aún hay ${total(pending)} ≈ y un cofre Rayo para ti.`,t('Seguir'),t('Ahora no')],
+      silencio:[t('No te molesto más'),t('La guía sigue en el menú, con sus premios.'),t('Deshacer'),'']}[kind];
     note=document.createElement('section');note.className='guia-tarjeta';note.dataset.tipo=kind;note.setAttribute('role','status');
-    note.innerHTML=`<span class="guia-rayo" aria-hidden="true">${BOLT}</span><p><b>${text[0]}</b><span>${text[1].replace(/(\d )≈/,'$1<span aria-hidden="true">≈</span><span class="sr-only"> faradios</span>')}</span></p><div>${text[3]?`<button type="button" class="guia-atras" data-guia-tarjeta="no">${text[3]}</button>`:''}<button type="button" class="guia-seguir" data-guia-tarjeta="si">${text[2]}</button></div>`;
+    note.innerHTML=`<span class="guia-rayo" aria-hidden="true">${BOLT}</span><p><b>${text[0]}</b><span>${text[1].replace(/(\d )≈/,'$1'+t('<span aria-hidden="true">≈</span><span class="sr-only"> faradios</span>'))}</span></p><div>${text[3]?`<button type="button" class="guia-atras" data-guia-tarjeta="no">${text[3]}</button>`:''}<button type="button" class="guia-seguir" data-guia-tarjeta="si">${text[2]}</button></div>`;
     note.addEventListener('click',safe(event=>{
       const what=event.target.closest('[data-guia-tarjeta]')?.dataset.guiaTarjeta;if(!what)return;
       hideCard();if(what!=='si'||clockRunning()||place()!==notePlace)return;
-      if(kind==='silencio'){write(after.turn(read(),true));toast('Hecho: la guía te seguirá avisando.')}
+      if(kind==='silencio'){write(after.turn(read(),true));toast(t('Hecho: la guía te seguirá avisando.'))}
       else if(kind==='nuevo')openPanel();else begin(pending[0]);
     }));
     // Con un diálogo abierto, lo de fuera no se puede tocar: la tarjeta va dentro del de encima.
@@ -477,11 +478,11 @@
   }
   function paintPanel(){
     const done=paid(),state=read(),count=CHAPTERS.length-pendingOf(done).length,all=count===CHAPTERS.length;
-    panel.innerHTML=`<div class="guia-hoja"><header><h2 id="guia-titulo"><span class="guia-rayo" aria-hidden="true">${BOLT}</span>Guía</h2><button type="button" class="game-back" data-guia-cierra aria-label="Cerrar la guía"><i class="icon-x" aria-hidden="true"></i></button></header>
-<div class="guia-avance"><p><b>${count} de ${CHAPTERS.length}</b> ${all?'Guía completa: cofre Rayo conseguido':'Al completarla, un cofre Rayo'}</p><span class="guia-cofre${all?' is-hecho':''}" aria-hidden="true">${ART.cofre}</span><div class="guia-barra" role="img" aria-label="${count} de ${CHAPTERS.length} capítulos"><i style="transform:scaleX(${count/CHAPTERS.length})"></i></div></div>
+    panel.innerHTML=`<div class="guia-hoja"><header><h2 id="guia-titulo"><span class="guia-rayo" aria-hidden="true">${BOLT}</span>${t('Guía')}</h2><button type="button" class="game-back" data-guia-cierra aria-label="${t('Cerrar la guía')}"><i class="icon-x" aria-hidden="true"></i></button></header>
+<div class="guia-avance"><p><b>${t`${count} de ${CHAPTERS.length}`}</b> ${all?t('Guía completa: cofre Rayo conseguido'):t('Al completarla, un cofre Rayo')}</p><span class="guia-cofre${all?' is-hecho':''}" aria-hidden="true">${ART.cofre}</span><div class="guia-barra" role="img" aria-label="${t`${count} de ${CHAPTERS.length} capítulos`}"><i style="transform:scaleX(${count/CHAPTERS.length})"></i></div></div>
 <ul>${CHAPTERS.map(({id,name,note})=>{const ok=done.includes(id),due=!ok&&state.due.includes(id);
-      return `<li><button type="button" class="guia-fila${ok?' is-hecho':''}" data-guia-${due?'cobra':'abre'}="${id}"><span class="guia-marca" aria-hidden="true">${ok?'✓':''}</span><span class="guia-que"><b>${name}</b><small>${note}</small></span><span class="guia-premio">${ok?'Repetir':due?`Recoger ${PRIZES[id]} ${COIN}`:`+${PRIZES[id]} ${COIN}`}</span></button></li>`}).join('')}</ul>
-<label class="guia-sola"><span><b>Que salga sola</b><small>La primera vez que entras en cada sitio</small></span><input type="checkbox" role="switch" id="guia-sola"${state.auto?' checked':''}></label></div>`;
+      return `<li><button type="button" class="guia-fila${ok?' is-hecho':''}" data-guia-${due?'cobra':'abre'}="${id}"><span class="guia-marca" aria-hidden="true">${ok?'✓':''}</span><span class="guia-que"><b>${name}</b><small>${note}</small></span><span class="guia-premio">${ok?t('Repetir'):due?t`Recoger ${PRIZES[id]} ${COIN}`:`+${PRIZES[id]} ${COIN}`}</span></button></li>`}).join('')}</ul>
+<label class="guia-sola"><span><b>${t('Que salga sola')}</b><small>${t('La primera vez que entras en cada sitio')}</small></span><input type="checkbox" role="switch" id="guia-sola"${state.auto?' checked':''}></label></div>`;
   }
   // Empieza un capítulo desde el panel o la tarjeta: lleva a su sitio y espera a que esté.
   const OPEN={armario:()=>P().open('armario'),misiones:()=>P().open('misiones'),duelos:()=>document.querySelector('[data-open-duel]').click(),
@@ -490,7 +491,7 @@
   async function begin(id){
     const chapter=chapterOf(id);if(opening||run||!chapter)return;
     // Con una ronda en marcha no se saca a nadie de su partida.
-    if(clockRunning()&&!place()){window.showToast?.('Termina antes la ronda: la guía te espera.');return}
+    if(clockRunning()&&!place()){window.showToast?.(t('Termina antes la ronda: la guía te espera.'));return}
     opening=true;
     try{
       if(panel?.open)panel.close();
@@ -501,7 +502,7 @@
         await OPEN[chapter.place]?.();
         for(let i=0;i<(chapter.place==='portada'?15:50)&&place()!==chapter.place;i++)await wait(100);
         // No se puede empezar desde aquí: queda a la vista en el panel.
-        if(place()!==chapter.place){openPanel();window.showToast?.('Ahora no se puede abrir. Prueba desde la portada.');return}
+        if(place()!==chapter.place){openPanel();window.showToast?.(t('Ahora no se puede abrir. Prueba desde la portada.'));return}
         // La pantalla entra con un movimiento corto y termina de pintarse.
         await wait(400);
       }
@@ -557,8 +558,8 @@
   const xp=()=>{const level=P()?.info?.();return level?(level.level-1)*100+level.done:0};
   function refresh(){
     const left=pendingOf(paid()).length,button=$id('guia-boton'),small=$id('guia-menu-nota');
-    if(button&&button.dataset.left!==String(left)){button.dataset.left=left;button.classList.toggle('is-pendiente',left>0);button.setAttribute('aria-label',left?`Guía: ${left} ${left===1?'capítulo pendiente':'capítulos pendientes'} con premio`:'Guía')}
-    if(small)small.textContent=left?`${CHAPTERS.length-left} de ${CHAPTERS.length} · con premios`:'Completa';
+    if(button&&button.dataset.left!==String(left)){button.dataset.left=left;button.classList.toggle('is-pendiente',left>0);button.setAttribute('aria-label',left===1?t('Guía: 1 capítulo pendiente con premio'):left?t`Guía: ${left} capítulos pendientes con premio`:t('Guía'))}
+    if(small)small.textContent=left?t`${CHAPTERS.length-left} de ${CHAPTERS.length} · con premios`:t('Completa');
   }
   const tick=safe(()=>{try{look()}finally{keep()}});
   function look(){

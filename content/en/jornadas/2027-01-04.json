@@ -1,0 +1,128 @@
+{
+  "id": "2027-01-04",
+  "theme": "Endless matches, impossible towers and submarines",
+  "questions": {
+    "jornada-2027-01-04-1": {
+      "revision": 1,
+      "tag": "Last point, for real this time",
+      "title": "How many 90-minute soccer matches fit inside the longest tennis match in history?",
+      "detail": "John Isner and Nicolas Mahut started on a Tuesday at Wimbledon and finished on a Thursday. The electronic scoreboard gave up before they did.",
+      "unit": "matches",
+      "math": "The match lasted 11 hours and 5 minutes: 665 minutes. 665 ÷ 90 = 7.4 matches.",
+      "assumptions": "We only count playing time, spread over three days in June 2010.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Isner–Mahut match",
+          "fact": "The match lasted 11 hours and 5 minutes of play, over three days."
+        }
+      ],
+      "reasoning": {
+        "heading": "Three days for one match",
+        "steps": [
+          "The fifth set ended 70 to 68 and lasted more than eight hours all by itself.",
+          "Eleven hours is 660 minutes. With 90-minute matches, seven already make 630.",
+          "It comes out to 7.4 soccer matches. Wimbledon has since changed the rules: nobody wanted a repeat."
+        ]
+      },
+      "calc": {
+        "intro": "We turn the match into minutes and divide.",
+        "rows": [
+          {
+            "label": "Isner vs. Mahut",
+            "value": "665 min"
+          },
+          {
+            "label": "One soccer match",
+            "value": "÷ 90 min"
+          }
+        ],
+        "result": "Soccer matches"
+      }
+    },
+    "jornada-2027-01-04-2": {
+      "revision": 1,
+      "tag": "Don't touch it",
+      "title": "How many kilometers tall could a tower of LEGO bricks get before the bottom one was crushed?",
+      "detail": "Some engineers put a brick in a press and squeezed until it gave in. Each brick is 9.6 millimeters tall.",
+      "unit": "km",
+      "math": "The brick can take the weight of about 375,000 others like it. 375,000 × 9.6 mm = 3.6 km.",
+      "assumptions": "A perfectly straight tower with no wind. In real life it would topple over long, long before that.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "BBC · How tall can a Lego tower get?",
+          "fact": "A 2 × 2 brick withstood about 4,240 newtons, the weight of about 375,000 bricks: a tower about 3.5 km tall."
+        }
+      ],
+      "reasoning": {
+        "heading": "The hero on the ground floor",
+        "steps": [
+          "A LEGO brick weighs just over a gram, but it can take more than 400 kilos: like six people standing on it.",
+          "That's the same as hundreds of thousands of bricks. At a centimeter each, several kilometers.",
+          "The tower would reach 3.6 km, taller than the highest peak in the Pyrenees. And stepping on it barefoot would hurt just as much."
+        ]
+      },
+      "calc": {
+        "intro": "We multiply the bricks by the height of each one.",
+        "rows": [
+          {
+            "label": "Bricks it can hold",
+            "value": "375,000"
+          },
+          {
+            "label": "Height of one brick",
+            "value": "× 9.6 mm"
+          },
+          {
+            "label": "Millimeters in a km",
+            "value": "÷ 1,000,000"
+          }
+        ],
+        "result": "Kilometers of tower"
+      }
+    },
+    "jornada-2027-01-04-3": {
+      "revision": 1,
+      "tag": "A misleading title",
+      "title": "How many times around the Earth, along the equator, are the famous “20,000 leagues” of Jules Verne's novel?",
+      "detail": "The title is about how far Captain Nemo's submarine travels, not how deep it dives.",
+      "unit": "laps",
+      "math": "With metric leagues of 4 km, 20,000 leagues is 80,000 km. 80,000 ÷ 40,075 = 2 laps.",
+      "assumptions": "There are many kinds of league. We use the French metric one, 4 km, which is the one that fits the novel.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Twenty Thousand Leagues Under the Seas",
+          "fact": "The title refers to the distance traveled under the sea: about 80,000 km, almost twice around the Earth."
+        },
+        {
+          "title": "Wikipedia · Earth",
+          "fact": "The Earth's circumference at the equator is about 40,075 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "Forward, not down",
+        "steps": [
+          "If the 20,000 leagues were depth, the submarine would go through the Earth and out the other side six times.",
+          "What the title counts is the journey: 20,000 leagues of four kilometers each is 80,000 kilometers.",
+          "Since the equator is about 40,000, that's almost exactly two trips around the world. With a giant octopus along the way."
+        ]
+      },
+      "calc": {
+        "intro": "We turn the leagues into kilometers and divide.",
+        "rows": [
+          {
+            "label": "20,000 leagues of 4 km",
+            "value": "80,000 km"
+          },
+          {
+            "label": "Around the Earth",
+            "value": "÷ 40,075 km"
+          }
+        ],
+        "result": "Trips around the world"
+      }
+    }
+  }
+}

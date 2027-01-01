@@ -4,6 +4,7 @@
 // Cerrar con la X un anuncio ya visto no pierde nada: la pista se enseña y la partida queda esperando (false, y
 // continuations.js guarda el recibo).
 (()=>{
+  const t=window.I18n?.de('ads')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
   const SECONDS=15;
   let dialog=null,pending=null,timer=null,hint=false;
 
@@ -11,12 +12,12 @@
     if(dialog)return dialog;
     dialog=document.createElement('dialog');
     dialog.className='ad-dialog';dialog.setAttribute('aria-labelledby','ad-title');
-    dialog.innerHTML=`<p class="ad-top"><span class="ad-label">Publicidad</span><button type="button" class="ad-close" aria-label="Cerrar el anuncio" data-ad-close><i class="icon-x" aria-hidden="true"></i></button></p>
-<h2 id="ad-title" class="sr-only">Anuncio</h2>
-<div class="ad-slot" aria-hidden="true"><span class="ad-mock-mark">≈</span><b>Aquí irá el anuncio</b><small>Anuncio simulado · aún no hay anuncios reales</small></div>
+    dialog.innerHTML=`<p class="ad-top"><span class="ad-label">${t('Publicidad')}</span><button type="button" class="ad-close" aria-label="${t('Cerrar el anuncio')}" data-ad-close><i class="icon-x" aria-hidden="true"></i></button></p>
+<h2 id="ad-title" class="sr-only">${t('Anuncio')}</h2>
+<div class="ad-slot" aria-hidden="true"><span class="ad-mock-mark">≈</span><b>${t('Aquí irá el anuncio')}</b><small>${t('Anuncio simulado · aún no hay anuncios reales')}</small></div>
 <div class="ad-progress" aria-hidden="true"><i></i></div>
 <p class="ad-status" aria-live="polite"></p>
-<button type="button" class="game-primary ad-done" hidden>Ver la pista <span aria-hidden="true">→</span></button>`;
+<button type="button" class="game-primary ad-done" hidden>${t('Ver la pista <span aria-hidden="true">→</span>')}</button>`;
     document.body.append(dialog);
     dialog.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopPropagation()}); // Que Escape cierre el anuncio, no el juego.
     const close=()=>finish(hint&&!dialog.querySelector('.ad-done').hidden);
@@ -42,12 +43,12 @@
     const duration=Number.isFinite(seconds)&&seconds>0?seconds:(window.Ads.SECONDS||SECONDS);
     const total=duration*1000,start=Date.now();
     const challenge=kind==='tendencias'||kind==='continuation';
-    done.textContent=doneLabel||(challenge?'Jugar la partida extra →':'Ver la pista →');
+    done.textContent=doneLabel||(challenge?t('Jugar la partida extra →'):t('Ver la pista →'));
     done.hidden=true;hint=kind==='pista';bar.style.setProperty('--p','0');
     const tick=()=>{
       const left=Math.max(0,total-(Date.now()-start));bar.style.setProperty('--p',String(1-left/total));
-      if(left>0){status.textContent=challenge?`La partida extra se desbloquea en ${Math.ceil(left/1000)} s`:`La pista llega en ${Math.ceil(left/1000)} s · si lo cierras antes, no hay pista`;return}
-      clearInterval(timer);timer=null;status.textContent=challenge?'¡Listo! Ya puedes jugar la partida extra.':'¡Listo! Ya puedes ver tu pista.';done.hidden=false;done.focus();
+      if(left>0){status.textContent=challenge?t`La partida extra se desbloquea en ${Math.ceil(left/1000)} s`:t`La pista llega en ${Math.ceil(left/1000)} s · si lo cierras antes, no hay pista`;return}
+      clearInterval(timer);timer=null;status.textContent=challenge?t('¡Listo! Ya puedes jugar la partida extra.'):t('¡Listo! Ya puedes ver tu pista.');done.hidden=false;done.focus();
     };
     tick();timer=setInterval(tick,250);
     d.showModal();

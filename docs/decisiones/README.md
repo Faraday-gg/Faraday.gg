@@ -246,6 +246,7 @@ Este índice se genera con `node scripts/documentos.mjs` a partir de la cabecera
 | [0144](0144-revision-local-y-workspaces.md) | Revisión local y espacios de trabajo en Orca | vigente en parte · [0171](0171-documentos-cortos-y-vigilados.md) | 2026-12-23 |
 | [0161](0161-avisos.md) | Los avisos: pocos, elegidos y que se apagan solos | vigente | 2026-12-29 |
 | [0171](0171-documentos-cortos-y-vigilados.md) | Documentos cortos, verdaderos hoy y vigilados por una prueba | vigente | 2026-12-31 |
+| [0174](0174-el-juego-tambien-en-ingles.md) | El juego también en inglés, con el español de origen | vigente | 2026-12-31 |
 
 ## Ya no valen
 

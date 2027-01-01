@@ -7,14 +7,23 @@ import vm from 'node:vm';
 const read=name=>fs.readFileSync(new URL('../dist/'+name,import.meta.url),'utf8').replace(/\r/g,''),app=read('app.js');
 const cut=(from,to)=>{const a=app.indexOf(from),b=app.indexOf(to,a);assert.ok(a>=0&&b>a,`dist/app.js ya no tiene «${from}» donde se esperaba`);return app.slice(a,b)};
 const plano=value=>JSON.parse(JSON.stringify(value));
+// Las etiquetas de idioma de cada archivo. En español, lo mismo que sin ellas; en inglés, con el diccionario de verdad.
+let INGLES;vm.runInNewContext(read('i18n/en.js'),{I18n:{cargar:(_,todo)=>INGLES=todo,pagina(){}}});
+const faltan=new Set(),ETIQUETAS="const tApp=etiqueta('app'),tCommunity=etiqueta('community');";
+function idiomaDe(ctx,idioma='es'){
+  const de=espacio=>(s,...v)=>{const suelto=typeof s==='string';if(idioma==='es')return suelto?s:String.raw({raw:s},...v);
+    const clave=suelto?s:s.reduce((todo,uno,i)=>`${todo}{${i-1}}${uno}`),texto=INGLES[espacio]?.[clave];if(!texto){faltan.add(espacio+'|'+clave);return suelto?s:String.raw({raw:s},...v)}
+    return texto.replace(/\{(\d+)\}/g,(_,n)=>v[n])};
+  ctx.etiqueta=de;if(idioma!=='es')ctx.I18n={idioma,locale:'en-US',de};
+}
 // Pasar el mismo `storage` a otra página equivale a recargar.
-function page({storage={},languages=['es-ES'],broken=false}={}){
+function page({storage={},languages=['es-ES'],broken=false,idioma='es'}={}){
   const sent=[],toasts=[],help={textContent:''},form={opcion:undefined,querySelector:()=>form.opcion===undefined?null:{dataset:{unidad:form.opcion}}},field={value:'',focus(){}};
   const ctx={Intl,console,navigator:{language:languages[0],languages},sent,toasts,help,form,field,
     localStorage:{getItem:key=>storage[key]??null,setItem(key,value){if(broken)throw Error('lleno');storage[key]=String(value)},removeItem(key){delete storage[key]}},
     document:{addEventListener(){},querySelector:()=>null,querySelectorAll:()=>[]},addEventListener(){},
     $:selector=>({'#guess-input':field,'#guess-form':form,'#guess-help':help})[selector]||{hidden:true}};
-  ctx.window=ctx;vm.createContext(ctx);
+  ctx.window=ctx;idiomaDe(ctx,idioma);vm.createContext(ctx);vm.runInContext(ETIQUETAS,ctx);
   for(const name of ['medidas.js','unidades.js','pistas.js'])vm.runInContext(read(name),ctx,{filename:'dist/'+name});
   vm.runInContext(`let activeDay=null,activeIndex=0;const clockKey=(day,index)=>day.id+':'+index;let guesses=[];
     const getGuesses=()=>guesses,saveGuesses=(day,list)=>{guesses=list;sent.push(list.at(-1))},syncGame=()=>{},adOpen=()=>false,dailyInFront=()=>true,toggleWorkspace=()=>{},showToast=text=>toasts.push(text);
@@ -100,7 +109,7 @@ const metros={id:'m',unit:'metros',answer:452},km={id:'k',unit:'km',answer:66},t
   const mesa=(q,{storage={},pestana={}}={})=>{
     const p=page({storage}),{ctx}=p;ctx.sessionStorage={getItem:key=>pestana[key]??null,setItem(key,value){pestana[key]=value}};
     ctx.casilla=ctx.field;ctx.caja=ctx.form;ctx.q=q;
-    vm.runInContext(`{const $=s=>s==='#duel-guess'?casilla:s==='#duel-form'?caja:s==='#duel-help'?help:null,KEY='casi-casi:duelo:',enviado=[];
+    vm.runInContext(`{const t=etiqueta('duel'),$=s=>s==='#duel-guess'?casilla:s==='#duel-form'?caja:s==='#duel-help'?help:null,KEY='casi-casi:duelo:',enviado=[];
       const escapeHtml=String,rounded=n=>new Intl.NumberFormat('es-ES',{maximumSignificantDigits:3,useGrouping:'always'}).format(n),format=(n,digits=2)=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:digits,useGrouping:'always'}).format(n);
       let duel={id:'d',you:1,phase:'question',round:{number:2,question:q}},busy=false;const playsGame=()=>false,call=async(action,{guess})=>{enviado.push(guess);return {ok:false,status:0,data:{}}},tell=()=>{},UNSENT='';
       ${trozo('  const claveUnidad=','  function renderAnswerBox(')}${trozo('  const typed=','  async function poll')}${trozo('  async function submit(','  // Chat de la partida')}
@@ -177,11 +186,11 @@ function dom(){
   return {document,body,Evento,CustomEvent:class extends Evento{},El};
 }
 // Una pantalla con el reto o con un duelo corriendo sobre ese DOM.
-function pantalla({storage={},pestana={},languages=['es-ES'],broken=false}={}){
+function pantalla({storage={},pestana={},languages=['es-ES'],broken=false,idioma}={}){
   const D=dom(),ctx={Intl,console,navigator:{language:languages[0],languages},document:D.document,CustomEvent:D.CustomEvent,Event:D.Evento,addEventListener(){},
     localStorage:{getItem:key=>storage[key]??null,setItem(key,value){if(broken)throw Error('lleno');storage[key]=String(value)},removeItem(key){delete storage[key]}},
     sessionStorage:{getItem:key=>pestana[key]??null,setItem(key,value){pestana[key]=value}}};
-  ctx.window=ctx;vm.createContext(ctx);
+  ctx.window=ctx;idiomaDe(ctx,idioma);vm.createContext(ctx);vm.runInContext(ETIQUETAS,ctx);
   D.body.innerHTML='<div id="game-shell"><div id="game-content"></div></div><div id="workspace-panel" hidden></div><div id="duel-content"></div>';
   for(const name of ['medidas.js','unidades.js'])vm.runInContext(read(name),ctx,{filename:'dist/'+name});
   const $=s=>D.body.querySelector(s),run=code=>vm.runInContext(code,ctx);
@@ -268,6 +277,36 @@ const tarjeta=p=>{const [tu,real]=p.$('.ledger').hijos.filter(h=>typeof h!=='str
   p.tecla('keydown','.unidad-boton','ArrowDown');p.tecla('keydown','.unidad-boton','ArrowDown');assert.equal(p.tecla('keydown','.unidad-boton',' ').defaultPrevented,true);
   assert.equal(p.unidad(),'km');assert.equal(p.tecla('keyup','.unidad-boton',' ').defaultPrevented,true);assert.equal(p.tecla('keyup','.unidad-boton',' ').defaultPrevented,false,'Solo ese');
 }
+{ // En inglés: las opciones y las cuentas salen de la unidad española (unitEs) y todo lo que se lee, de la inglesa.
+  const meters={...metros,unit:'meters',unitEs:'metros'},towels={...toallas,unit:'towels',unitEs:'toallas'},money={id:'d',unit:'million dollars',unitEs:'millones de dólares',answer:50},heat={...grados,unitEs:'°C'};
+  const lista=p=>p.D.body.querySelectorAll('.unidad-opcion').map(o=>[o.textContent,o.getAttribute('aria-label')].join('|'));
+  const p=reto({idioma:'en'});p.pregunta(meters);assert.equal(p.boton(),'meters');assert.deepEqual(plano(lista(p)),['cm|centimeters','meters|meters','km|kilometers','feet|feet','miles|miles']);
+  p.escribe('#guess-input','1,234.5');p.elige('pie');assert.equal(p.boton(),'feet');assert.equal(p.$('#guess-input').value,'1,234.5');assert.match(p.$('.sr-only[for="guess-input"]').textContent,/^Your estimate in feet$/);
+  assert.deepEqual(p.borrador(),{texto:'1.234,5',opcion:'pie'},'El borrador se guarda a la española, como siempre');
+  // Con los dos signos el lector reconoce ambos idiomas. Con uno solo, confundir el punto de miles divide la respuesta por mil.
+  const fin=page({idioma:'en'});fin.open(meters);fin.draft('1.234','pie');fin.timeUp();assert.deepEqual(fin.sent,[376.1232]);
+  const pista={};fin.ctx.document.getElementById=()=>pista;fin.Pistas.enUnidad(meters,'pie');
+  assert.equal(pista.innerHTML,'The answer is <b>between 328 and 3,280</b> feet.');
+  const libre={id:'comunidad-2',unit:'<b>"&',answer:5};
+  for(const html of [fin.U.control(libre,'miles','i'),fin.U.etiqueta(libre,'miles','i')]){
+    assert.match(html,/thousand &lt;b&gt;&quot;&amp;/);assert(!html.includes('<b>'));
+  }
+  // Con la respuesta a medias se cambia al español: ni la cifra ni la unidad cambian.
+  const es=reto({storage:p.storage});es.pregunta(metros);assert.equal(es.$('#guess-input').value,'1.234,5');assert.equal(es.boton(),'pies');
+  p.confirma();es.confirma();assert.deepEqual(p.ctx.enviado,[376.2756]);assert.deepEqual(es.ctx.enviado,p.ctx.enviado,'La misma cifra en los dos idiomas');
+  p.resultado(376.2756);assert.deepEqual(tarjeta(p),{tu:['1,234.5','feet'],real:['≈ 1,480','feet'],original:'452 meters'});assert.match(p.run('voz'),/^The actual number is 1,480 feet, which is 452 meters\. /);
+  // Y respondida en inglés, el resultado se lee en español.
+  const luego=reto({storage:p.storage});luego.abre(metros);luego.resultado(376.2756);assert.deepEqual(tarjeta(luego),{tu:['1.234,5','pies'],real:['≈ 1.480','pies'],original:'452 metros'});
+  const t=reto({idioma:'en'});t.pregunta(towels);assert.deepEqual(plano(lista(t)),['towels|towels','thousand|thousand towels','million|million towels','billion|billion towels']);
+  t.elige('miles');assert.equal(t.boton(),'thousand towels');t.escribe('#guess-input','40');t.confirma();assert.deepEqual(t.ctx.enviado,[40000]);t.resultado(40000);assert.deepEqual(tarjeta(t),{tu:['40','thousand towels'],real:['≈ 33.3','thousand towels'],original:'33,300 towels'});
+  const d=reto({idioma:'en'});d.pregunta(money);assert.equal(d.boton(),'million dollars');d.elige('milmillones');assert.equal(d.boton(),'billion dollars');d.escribe('#guess-input','1.5');d.confirma();assert.deepEqual(d.ctx.enviado,[1500]);
+  const tiny=reto({idioma:'en'}),beats={id:'l',unit:'heartbeats',unitEs:'latidos',answer:61920};tiny.pregunta(beats);tiny.elige('milmillones');tiny.escribe('#guess-input','3');tiny.confirma();assert.equal(tiny.grafica(beats,3e9).pie,'actual · in heartbeats');
+  const f=reto({idioma:'en'});f.pregunta(heat);f.elige('f');f.escribe('#guess-input','20');f.confirma();assert.equal(f.ctx.enviado.length,0);assert.equal(f.$('#guess-help').textContent,'Enter a larger number. Your answer must be above 0 °C.');
+  // Una pregunta de la comunidad no se traduce: su unidad es la que escribió el autor.
+  const c=reto({idioma:'en'});c.pregunta({id:'comunidad-1',unit:'toallas',answer:5});c.elige('miles');assert.equal(c.boton(),'thousand toallas');c.escribe('#guess-input','2');c.confirma();assert.deepEqual(c.ctx.enviado,[2000]);
+  const us=reto({idioma:'en',languages:['en-US']});us.pregunta(meters);assert.equal(us.unidad(),'pie');
+  assert.deepEqual([...faltan],[],'Textos sin traducir');
+}
 { // Al cerrar sesión se olvida también lo que solo estaba en memoria.
   const p=reto({broken:true});p.pregunta(metros);p.elige('pie');p.escribe('#guess-input','5');p.confirma();assert.equal(p.U.resultado('m',metros,1.524).opcion,'pie');
   p.ctx.sessionGuesses=new Map();p.run(`${lineaDe(comunidad,'const LEAVING=')}\n${trozoDe(comunidad,'function forgetDays(){','function newNickname')}forgetDays()`);
@@ -278,7 +317,7 @@ const tarjeta=p=>{const [tu,real]=p.$('.ledger').hijos.filter(h=>typeof h!=='str
   const duelo=read('duel.js');
   const mesa=(q,opciones)=>{
     const p=pantalla(opciones);p.ctx.q=q;p.ctx.enviado=[];
-    p.run(`const $=s=>document.querySelector(s),KEY='casi-casi:duelo:',content=$('#duel-content'),panel={hidden:true},calcIcon='',UNSENT='';
+    p.run(`const t=etiqueta('duel'),$=s=>document.querySelector(s),KEY='casi-casi:duelo:',content=$('#duel-content'),panel={hidden:true},calcIcon='',UNSENT='';
       content.innerHTML='<div id="duel-answer"></div>';
       let duel={id:'d',you:1,phase:'question',round:{number:2,question:q}},busy=false,expired='';
       const three=()=>false,playsGame=()=>false,isOut=()=>false,updateRivalState=()=>{},alertBar=()=>{},tell=()=>{},call=async(action,{guess})=>{enviado.push(guess);return {ok:false,status:0,data:{}}};
@@ -302,5 +341,12 @@ const tarjeta=p=>{const [tu,real]=p.$('.ledger').hijos.filter(h=>typeof h!=='str
   dolares.elige('unidad');dolares.escribe('#duel-guess','400');dolares.run('agotado(500)');await new Promise(resolve=>setImmediate(resolve));
   assert.equal(dolares.run('ver(4e-7,4e-7)').original,'<small class="en-original">0,0000004 miles de millones de dólares</small>');
   const us=mesa(metros,{languages:['en-US']});assert.deepEqual(plano(us.run('ver(500,null)')),{texto:'1.640',unidad:'pies',original:'<small class="en-original">500 metros</small>',real:'pies'},'Sin respuesta tuya, en la que te habría salido marcada');
+  // En inglés, lo escrito a medias se guarda a la española: al recargar en el otro idioma es la misma cifra.
+  const meters={...metros,unit:'meters',unitEs:'metros'},i=mesa(meters,{idioma:'en'});i.escribe('#duel-guess','1,234.5');i.elige('pie');assert.equal(i.boton(),'feet');
+  const e=mesa(metros,{pestana:i.pestana});assert.equal(e.$('#duel-guess').value,'1.234,5');assert.equal(e.unidad(),'pie');
+  await i.run('submit()');await e.run('submit()');assert.deepEqual(plano(i.ctx.enviado),[376.2756]);assert.deepEqual(plano(e.ctx.enviado),[376.2756]);
+  assert.equal(i.run('ver(376.2756,376.2756)').unidad,'feet');assert.deepEqual([...faltan],[]);
+  const reloj=mesa(meters,{idioma:'en',pestana:i.pestana});reloj.run('agotado(500)');await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(plano(reloj.ctx.enviado),[376.2756]);
 }
 console.log('Unidades al responder correctas.');

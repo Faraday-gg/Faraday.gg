@@ -5,6 +5,8 @@ const INK='#1b1f27',PAPER='#fffdf7',CORAL='#ff6548',YELLOW='#ffdb70',BLUE='#b9d6
 const GOLD='#d9a84e',WOOD='#5b3423',WOOD_DARK='#3a2418',FELT='#1f7a55',WINE='#7a1f31',CREAM='#efe2c4',WALL='#2c3254';
 const CHIP_TONES={1:'#7f879b',5:'#d8402f',10:'#2f6fd0',25:'#2f9d63',50:'#c9781a'};
 
+const t=globalThis.I18n?.de('casino-world')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
+
 export const ROOM={w:26,d:20,h:6};
 const RT={x:-6.5,z:-2.5},PK={x:6.5,z:-2.5},SL={x:0,z:-8.3},CR={x:ROOM.w/2-.25,z:3.6},BAR={x:-ROOM.w/2,z:3.5};
 // Sitios alrededor de la mesa de póker, por ángulo (90° = delante, mirando desde la entrada). La crupier va detrás.
@@ -17,10 +19,10 @@ export const pokerSeats=[90,180,0,222].map(a=>around(a));
 const rivalSeats=[180,222,318,0].map(a=>around(a));
 // Juegos a los que uno se acerca. Con «box» = [medio ancho, medio fondo] es una caja; con «r», un círculo.
 export const STATIONS=[
-  {id:'roulette',name:'la ruleta',x:RT.x,z:RT.z,box:[2.8,1.2]},
-  {id:'slots',name:'las tragaperras',x:SL.x,z:SL.z+.3,box:[5.5,1.6]},
-  {id:'poker',name:'el póker',x:PK.x,z:PK.z,r:3.45},
-  {id:'crash',name:'crash',x:CR.x-1.25,z:CR.z,box:[.8,3.4]}
+  {id:'roulette',prompt:t('Jugar a la ruleta'),x:RT.x,z:RT.z,box:[2.8,1.2]},
+  {id:'slots',prompt:t('Jugar a las tragaperras'),x:SL.x,z:SL.z+.3,box:[5.5,1.6]},
+  {id:'poker',prompt:t('Jugar al póker'),x:PK.x,z:PK.z,r:3.45},
+  {id:'crash',prompt:t('Jugar a crash'),x:CR.x-1.25,z:CR.z,box:[.8,3.4]}
 ];
 // Lo que no se puede atravesar.
 export const SOLIDS=[
@@ -174,7 +176,7 @@ export function createWorld({THREE,R,scene,screens,rivals=[],lite=false}){
         if(i<3){const rope=solid(new THREE.CylinderGeometry(.035,.035,1.6,8),toon(WINE),[side*1.95,.86,pz-.8],scene,false);rope.rotation.x=Math.PI/2}
       }
     }
-    sign('SALÓN ≈',YELLOW,[0,4.75,D-.5],5).rotation.y=Math.PI;
+    sign(t('SALÓN ≈'),YELLOW,[0,4.75,D-.5],5).rotation.y=Math.PI;
     for(const [x,z] of [[RT.x,RT.z],[PK.x,PK.z]])chandelier(x,z,1,1.15);
     chandelier(0,1.2,1.5,1.3);chandelier(SL.x,SL.z+2.6,.9,1);chandelier(0,7.4,.9,1);
     plant(-11.7,-8.7);plant(11.7,-8.7);plant(-5.2,9);plant(5.2,9);plant(-11.7,8.8);
@@ -201,7 +203,7 @@ export function createWorld({THREE,R,scene,screens,rivals=[],lite=false}){
         const shade=solid(new THREE.ConeGeometry(.3,.36,16,1,true),toon(CORAL),[x+2.3,3.3,sz+.7],scene,false);shade.material.side=THREE.DoubleSide;
         solid(new THREE.CylinderGeometry(.015,.015,H-3.48,6),plain(INK),[x+2.3,(H+3.48)/2,sz+.7],scene,false);glow('#ffb070',1.5,[x+2.3,3.18,sz+.7],scene,.7)}
     }
-    sign('BAR',CORAL,[x+.75,4.35,z],2.6).rotation.y=Math.PI/2;
+    sign(t('BAR'),CORAL,[x+.75,4.35,z],2.6).rotation.y=Math.PI/2;
   }
 
   // ---------- Ruleta: mesa larga con la rueda a un lado, el tapete al otro y la crupier detrás ----------
@@ -266,7 +268,7 @@ export function createWorld({THREE,R,scene,screens,rivals=[],lite=false}){
     [[CORAL,5],[YELLOW,7],['#2f6fd0',4],['#2f9d63',6],[INK,3],[CORAL,6]].forEach(([color,count],i)=>{
       for(let k=0;k<count;k++)drum(.085,.035,color,[-.55+i*.2,1.18+k*.036,-.82],group,16,k===count-1);
     });
-    sign('RULETA',CORAL,[0,3.6,0],3,group,true);
+    sign(t('RULETA'),CORAL,[0,3.6,0],3,group,true);
   }
 
   // ---------- Tragaperras ----------
@@ -292,7 +294,7 @@ export function createWorld({THREE,R,scene,screens,rivals=[],lite=false}){
       ball(.16,plain('#fff3cf'),[dx,3.02,0],group).castShadow=false;glow(color,1.5,[dx,3.05,.2],group,.5);
       drum(.05,.6,GOLD,[dx,.3,1.5],group,10,false);drum(.3,.14,WINE,[dx,.66,1.5],group,24);
     });
-    sign('TORMENTA ≈',YELLOW,[0,4.2,.2],4.6,group);
+    sign(t('TORMENTA ≈'),YELLOW,[0,4.2,.2],4.6,group);
   }
 
   // ---------- Póker: mesa ovalada, la crupier al fondo y los cuatro jugadores de la casa sentados ----------
@@ -329,7 +331,7 @@ export function createWorld({THREE,R,scene,screens,rivals=[],lite=false}){
     for(const seat of [...pokerSeats,rivalSeats[2]]){
       drum(.3,.06,GOLD,[seat.x,.03,seat.z],scene,20,false);drum(.07,.4,INK,[seat.x,.22,seat.z],scene,12,false);drum(.4,.16,WINE,[seat.x,.44,seat.z],scene,24);
     }
-    sign('PÓKER',BLUE,[0,3.6,0],3,group,true);
+    sign(t('PÓKER'),BLUE,[0,3.6,0],3,group,true);
   }
   // Mesa de póker: cartas comunes, quién sigue en la mano (el jugador y los cuatro de la casa) y si hay bote.
   function poker(state){
@@ -355,7 +357,7 @@ export function createWorld({THREE,R,scene,screens,rivals=[],lite=false}){
     const slope=box(.7,.06,6.2,INK,[x-1.3,1.14,z],scene,false);slope.rotation.z=.25;
     for(let i=0;i<9;i++)drum(.07,.05,[CORAL,YELLOW,'#9bddb0'][i%3],[x-1.4,1.17,z-2.6+i*.65],scene,12,false);
     for(let i=0;i<3;i++){const sz=z-2+i*2;drum(.24,.05,GOLD,[x-2.3,.025,sz],scene,20,false);drum(.05,.66,GOLD,[x-2.3,.36,sz],scene,10,false);drum(.3,.14,WINE,[x-2.3,.74,sz],scene,24)}
-    sign('CRASH',CORAL,[x-.2,4.95,z],3.4).rotation.y=-Math.PI/2;
+    sign(t('CRASH'),CORAL,[x-.2,4.95,z],3.4).rotation.y=-Math.PI/2;
   }
 
   // ---------- Lo que no se mueve, junto ----------
@@ -441,7 +443,7 @@ export function createWorld({THREE,R,scene,screens,rivals=[],lite=false}){
   // La crupier respira, sigue con la mirada a quien pasa y tiene las manos sobre la mesa. «gesture» va de 1 a 0
   // mientras lanza la bola o reparte.
   function pose(who,now,dt,target,still){
-    const {upper,neck,arms}=who.model.parts,t=now/1000+who.seed;
+    const {upper,neck,arms}=who.model.parts,time=now/1000+who.seed;
     upper.rotation.set(.07+(still?0:Math.sin(t*1.3)*.012),still?0:Math.sin(t*.45)*.05,0);
     const dx=target.x-who.x,dz=target.z-who.z,want=Math.hypot(dx,dz)<10?Math.max(-.75,Math.min(.75,turn(Math.atan2(dx,dz)-who.heading))):0;
     neck.rotation.y+=(want-neck.rotation.y)*Math.min(1,dt*4);
@@ -483,7 +485,7 @@ export function createWorld({THREE,R,scene,screens,rivals=[],lite=false}){
       }
       for(const id in dealers)pose(dealers[id],now,dt,target,reduced);
       if(guests.visible&&!reduced)for(const who of sitters){
-        const {upper,neck,arms}=who.model.parts,t=now/1000+who.seed;
+        const {upper,neck,arms}=who.model.parts,time=now/1000+who.seed;
         upper.rotation.set(.16+Math.sin(t*.8)*.02,Math.sin(t*.37)*.08,0);neck.rotation.y=Math.sin(t*.23)*.3;
         arms.forEach(({arm,fore,side})=>{arm.rotation.set(-.5,0,side*.22);fore.rotation.set(-.95+Math.sin(t*.9+side)*.04,0,side*-.3)});
       }

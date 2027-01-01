@@ -1,0 +1,140 @@
+{
+  "id": "2026-10-30",
+  "theme": "Terracotta, Pisa, and the washing machine",
+  "questions": {
+    "archivo-2026-10-30-1": {
+      "revision": 1,
+      "tag": "An imperial greeting",
+      "title": "At ten seconds each, how many hours would it take you to greet every terracotta warrior and horse in Xi'an?",
+      "detail": "Ten seconds per figure: a bow, a “good morning,” and on to the next. Horses count too, even if they don't answer; chariots don't. And no stopping, not even for lunch.",
+      "unit": "hours",
+      "math": "The museum's director estimates that the three pits hold close to 8,000 figures, counting warriors and horses. 8,000 × 10 s = 80,000 s; 80,000 ÷ 3,600 ≈ 22.2 hours.",
+      "assumptions": "We use the round estimate of 8,000 figures from December 2024; many are still buried and unexcavated. We assume they're all accessible and that you lose no time walking between pits.",
+      "confidence": "Estimated figure + model",
+      "sources": [
+        {
+          "title": "Global Times · New discoveries made at Terracotta Warriors site",
+          "fact": "Li Gang, the museum's director, estimates about 6,000 figures and horses in pit 1 and a total close to 8,000 with pits 2 and 3."
+        },
+        {
+          "title": "Wikipedia · Terracotta Army",
+          "fact": "The pits hold 520 chariot horses and 150 cavalry horses, according to 2007 estimates."
+        }
+      ],
+      "reasoning": {
+        "heading": "Count figures and turn them into time",
+        "steps": [
+          "The Terracotta Army sounds like thousands of figures. If there were 10,000, at ten seconds each you'd have 100,000 seconds.",
+          "An hour has 3,600 seconds, so 100,000 seconds is almost 28 hours: more than a full day of greetings.",
+          "With the estimate of about 8,000 figures you get 80,000 seconds, or 22.2 hours. Most are soldiers: there are only a few hundred horses, and they barely take up a couple of hours."
+        ]
+      },
+      "calc": {
+        "intro": "We multiply the figures by the time per greeting and convert it to hours.",
+        "rows": [
+          {
+            "label": "Warriors and horses",
+            "value": "8,000"
+          },
+          {
+            "label": "Time per greeting",
+            "value": "× 10 s"
+          },
+          {
+            "label": "Total seconds",
+            "value": "= 80,000 s"
+          },
+          {
+            "label": "Seconds in an hour",
+            "value": "÷ 3,600"
+          }
+        ],
+        "result": "≈ 22.2 hours"
+      },
+      "image": {
+        "alt": "Rows of terracotta warriors in pit 1 at Xi'an, fading into the distance"
+      }
+    },
+    "archivo-2026-10-30-2": {
+      "revision": 1,
+      "tag": "Tower of tennis balls",
+      "title": "How many tennis balls would fit in the Leaning Tower of Pisa if it had no walls or stairs?",
+      "detail": "Take the tower's entire outer volume, as if it were a giant glass, and fill it with balls 6.7 cm across. Treat it as an upright cylinder; the lean doesn't change the volume, just your nerves.",
+      "unit": "balls",
+      "math": "A cylinder 15.484 m in outer diameter and 55.86 m tall: π × 7.742² × 55.86 ≈ 10,519 m³. A 6.7 cm ball takes up about 0.0001575 m³. With 64% packing: 10,519 × 0.64 ÷ 0.0001575 ≈ 42.7 million.",
+      "assumptions": "Full-cylinder model using the outer diameter of the base and the height of the low side. The real tower does have a hollow core, but a much narrower one. Equal spheres piled at random fill around 64% of the space. We use the middle of the official ITF range (6.54-6.86 cm).",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Leaning Tower of Pisa",
+          "fact": "Height of 55.86 m on the low side and outer base diameter of 15.484 m."
+        },
+        {
+          "title": "Wikipedia · Tennis ball",
+          "fact": "The ITF sets an official diameter of 6.54 to 6.86 cm."
+        },
+        {
+          "title": "Ingenio · Gli interventi che hanno portato alla stabilizzazione della Torre di Pisa",
+          "fact": "The tower's central body is a hollow cylinder."
+        }
+      ],
+      "reasoning": {
+        "heading": "Tower volume divided by ball volume",
+        "steps": [
+          "The tower is about 55 m tall and about 15 m wide. As a cylinder: 3 × 7.5² × 55 gives about 9,000-10,000 m³.",
+          "A tennis ball fits in a cube of about 7 cm: some 3,000 balls per cubic meter if you stack them in a grid. 10,000 × 3,000 is about 30 million.",
+          "With the sphere's actual volume and 64% random packing you get 42.7 million. Far fewer would fit in the real tower: only the hollow core is free."
+        ]
+      },
+      "calc": {
+        "intro": "We work out the tower's volume and divide it by that of one ball.",
+        "rows": [
+          {
+            "label": "Area of the base, with a 7.742 m radius",
+            "value": "188.3026 m²"
+          },
+          {
+            "label": "Height of the low side",
+            "value": "× 55.86 m"
+          },
+          {
+            "label": "Share filled by the balls",
+            "value": "× 0.64"
+          },
+          {
+            "label": "Volume of a 6.7 cm ball",
+            "value": "÷ 0.00015747914 m³"
+          }
+        ],
+        "result": "Tennis balls"
+      },
+      "image": {
+        "alt": "The Leaning Tower of Pisa, with its arcaded galleries of white marble"
+      }
+    },
+    "archivo-2026-10-30-3": {
+      "revision": 1,
+      "tag": "Laundry by the tubful",
+      "title": "How many bathtubs of water does a family of four use on laundry over a year?",
+      "detail": "Five loads a week, every week of the year, in a modern washing machine that uses 49 liters per cycle. The bathtub holds 150 liters, and nobody bathes with their clothes on.",
+      "unit": "bathtubs",
+      "math": "Siemens cites 49 liters per cycle for a 10 kg load. 5 loads × 52 weeks = 260 loads; 260 × 49 = 12,740 liters. 12,740 ÷ 150 ≈ 85 bathtubs.",
+      "assumptions": "We use the consumption of an efficient model; older machines or long programs use more. Five loads a week and a 150 L bathtub are assumptions of the model.",
+      "confidence": "Manufacturer figure + model",
+      "sources": [
+        {
+          "title": "Siemens Electrodomésticos · Washing machine water use",
+          "fact": "Its washing machines can use as little as 49 liters per cycle with a 10 kg load."
+        }
+      ],
+      "reasoning": {
+        "heading": "Loads per year times liters per load",
+        "steps": [
+          "Five loads a week is about 250 a year. If each uses about 50 liters, you're already at 12,500 liters.",
+          "A full bathtub is about 150 liters, so 12,500 divided by 150 is a little over 80 bathtubs.",
+          "With an efficient machine's 49 liters per cycle and exactly 260 loads, you get 85 bathtubs. An old machine that uses twice as much would put you at about 170."
+        ]
+      }
+    }
+  }
+}

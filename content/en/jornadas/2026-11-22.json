@@ -1,0 +1,144 @@
+{
+  "id": "2026-11-22",
+  "theme": "Big Ben, El Gordo, and the Pokédex",
+  "questions": {
+    "jornada-2026-11-22-1": {
+      "revision": 2,
+      "tag": "A marathon minute hand",
+      "title": "How many marathons does the tip of Big Ben's minute hand run in a year?",
+      "detail": "The tip makes one full turn every hour, every day of the year, with no rests and no water stations.",
+      "unit": "marathons",
+      "math": "The UK Parliament calculates that the minute hand travels about 190 km a year. A marathon is 42.195 km: 190 ÷ 42.195 ≈ 4.5 marathons.",
+      "assumptions": "We take the 190 km as the distance covered by the tip. That's 21.7 m per turn, a radius of about 3.45 m, which fits a dial 7 m in diameter. The whole hand is 4.2 m long, but it can't all be radius: it would stick out past the dial. We count the year with no maintenance stops.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "UK Parliament · Great Clock facts",
+          "fact": "The minute hands are 4.2 m long and travel the equivalent of 190 km a year; the dials are 7 m in diameter."
+        },
+        {
+          "title": "World Athletics · Marathon",
+          "fact": "The marathon is 42.195 km long."
+        }
+      ],
+      "reasoning": {
+        "heading": "One lap an hour",
+        "steps": [
+          "The dial is about 7 m across, so the tip turns about 3.5 m from the center: about 22 m every hour.",
+          "22 m × 24 hours is about 530 m a day and about 190 km a year: between four and five marathons.",
+          "The UK Parliament gives that same 190 km a year: 4.5 marathons without leaving Westminster."
+        ]
+      },
+      "calc": {
+        "intro": "The tip of the minute hand goes around once an hour, and the UK Parliament publishes how much that adds up to in a year.",
+        "rows": [
+          {
+            "label": "Distance per year",
+            "value": "190 km"
+          },
+          {
+            "label": "One marathon",
+            "value": "÷ 42.195 km"
+          }
+        ],
+        "result": "Marathons"
+      }
+    },
+    "jornada-2026-11-22-2": {
+      "revision": 2,
+      "tag": "Lottery tickets for all",
+      "title": "How many tickets for Spain's 2026 Christmas lottery are on sale for each person living in the country?",
+      "detail": "In Spain's Christmas lottery, people buy décimos: tickets for a one-tenth share of a number. Spread every décimo issued over the whole population, babies included. El Gordo, the top prize, will still go to whoever it goes to.",
+      "unit": "tickets per person",
+      "math": "205 series of 100,000 numbers are issued: 205 million tickets. Spain has 49,935,642 inhabitants. 205,000,000 ÷ 49,935,642 ≈ 4.1 tickets per person.",
+      "assumptions": "Provisional resident population from INE, Spain's statistics office, as of October 1, 2026. We count every ticket issued, sold or not, including those bought by visitors and people living abroad.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Onda Vasca · Tickets for the 2026 Christmas lottery are now on sale",
+          "fact": "The issue is 205 series of 100,000 numbers: 205 million tickets for 4.1 billion euros."
+        },
+        {
+          "title": "INE · Continuous Population Statistics, October 1, 2026",
+          "fact": "Spain's resident population was 49,935,642 people as of October 1, 2026 (provisional figure)."
+        }
+      ],
+      "reasoning": {
+        "heading": "Series times numbers",
+        "steps": [
+          "There are 100,000 different numbers and each one is printed in about 200 series: about 200 million tickets.",
+          "Spain has about 50 million inhabitants: 200 ÷ 50 = 4 tickets per person.",
+          "With 2026's 205 series and 49.9 million inhabitants, you get 4.1 tickets a head: more than 80 euros per person if they all sold."
+        ]
+      },
+      "calc": {
+        "intro": "Every ticket in the draw spread over the whole population.",
+        "rows": [
+          {
+            "label": "Tickets issued",
+            "value": "205,000,000"
+          },
+          {
+            "label": "Population of Spain",
+            "value": "÷ 49,935,642"
+          }
+        ],
+        "result": "Tickets per person"
+      }
+    },
+    "jornada-2026-11-22-3": {
+      "revision": 1,
+      "tag": "The Pokédex, episode by episode",
+      "title": "If catching each Pokémon species took as long as an episode of the show, how many hours would it take you to complete the Pokédex?",
+      "detail": "One species per 22-minute episode, with no repeats and none getting away. Regional forms and Mega Evolutions don't count.",
+      "unit": "hours",
+      "math": "The National Pokédex has 1,025 species. At 22 minutes each: 1,025 × 22 = 22,550 minutes. 22,550 ÷ 60 ≈ 375.8 hours.",
+      "assumptions": "We count the 1,025 species numbered in the games already released; the tenth generation, announced for 2027, will add more. An episode lasts 22 minutes.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · List of Pokémon",
+          "fact": "The franchise has 1,025 species; so far, only 3 are known from the tenth generation (Winds and Waves, 2027)."
+        },
+        {
+          "title": "Pokémon · Pokédex",
+          "fact": "Pokédex numbers run from 1 to 1025."
+        },
+        {
+          "title": "Wikipedia · Pokémon (TV series)",
+          "fact": "Each episode of the show lasts 22 minutes."
+        }
+      ],
+      "reasoning": {
+        "heading": "A thousand species, one episode each",
+        "steps": [
+          "There are about a thousand Pokémon species, and an episode lasts a little over 20 minutes.",
+          "1,000 × 20 minutes = 20,000 minutes: about 330 hours.",
+          "With 1,025 species and 22 minutes you get 375.8 hours: more than 15 days straight without letting go of the Poké Ball."
+        ]
+      },
+      "calc": {
+        "intro": "One species for each episode of the show.",
+        "rows": [
+          {
+            "label": "Species in the Pokédex",
+            "value": "1,025"
+          },
+          {
+            "label": "One episode",
+            "value": "× 22 min"
+          },
+          {
+            "label": "Total minutes",
+            "value": "= 22,550 min"
+          },
+          {
+            "label": "Minutes in an hour",
+            "value": "÷ 60"
+          }
+        ],
+        "result": "Hours"
+      }
+    }
+  }
+}

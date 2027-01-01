@@ -1,0 +1,159 @@
+{
+  "es": "Nombra un elemento químico de la tabla periódica",
+  "title": "Name a chemical element from the periodic table",
+  "description": "Any of the 118 elements counts, by its name or its symbol.",
+  "answers": {
+    "Carbono": "Carbon",
+    "Helio": "Helium",
+    "Hidrógeno": "Hydrogen",
+    "Hierro": "Iron",
+    "Oro": "Gold",
+    "Oxígeno": "Oxygen",
+    "Plata": "Silver",
+    "Aluminio": {
+      "name": "Aluminum",
+      "aliases": [
+        "Aluminium"
+      ]
+    },
+    "Argón": "Argon",
+    "Azufre": {
+      "name": "Sulfur",
+      "aliases": [
+        "Sulphur"
+      ]
+    },
+    "Berilio": "Beryllium",
+    "Boro": "Boron",
+    "Calcio": "Calcium",
+    "Cloro": "Chlorine",
+    "Cobalto": "Cobalt",
+    "Cobre": "Copper",
+    "Cromo": {
+      "name": "Chromium",
+      "aliases": [
+        "Chrome"
+      ]
+    },
+    "Escandio": "Scandium",
+    "Estaño": "Tin",
+    "Flúor": "Fluorine",
+    "Fósforo": "Phosphorus",
+    "Litio": "Lithium",
+    "Magnesio": "Magnesium",
+    "Manganeso": "Manganese",
+    "Mercurio": {
+      "name": "Mercury",
+      "aliases": [
+        "Quicksilver"
+      ]
+    },
+    "Neón": "Neon",
+    "Níquel": "Nickel",
+    "Nitrógeno": "Nitrogen",
+    "Platino": "Platinum",
+    "Plomo": "Lead",
+    "Plutonio": "Plutonium",
+    "Potasio": "Potassium",
+    "Silicio": "Silicon",
+    "Sodio": "Sodium",
+    "Titanio": "Titanium",
+    "Uranio": "Uranium",
+    "Vanadio": "Vanadium",
+    "Yodo": "Iodine",
+    "Zinc": "Zinc",
+    "Antimonio": "Antimony",
+    "Arsénico": "Arsenic",
+    "Bario": "Barium",
+    "Bromo": "Bromine",
+    "Cadmio": "Cadmium",
+    "Cesio": {
+      "name": "Cesium",
+      "aliases": [
+        "Caesium"
+      ]
+    },
+    "Circonio": "Zirconium",
+    "Estroncio": "Strontium",
+    "Galio": "Gallium",
+    "Germanio": "Germanium",
+    "Indio": "Indium",
+    "Itrio": "Yttrium",
+    "Kriptón": "Krypton",
+    "Molibdeno": "Molybdenum",
+    "Neodimio": "Neodymium",
+    "Niobio": "Niobium",
+    "Paladio": "Palladium",
+    "Rodio": "Rhodium",
+    "Rubidio": "Rubidium",
+    "Rutenio": "Ruthenium",
+    "Selenio": "Selenium",
+    "Tecnecio": "Technetium",
+    "Telurio": "Tellurium",
+    "Wolframio": {
+      "name": "Tungsten",
+      "aliases": [
+        "Wolfram"
+      ]
+    },
+    "Xenón": "Xenon",
+    "Actinio": "Actinium",
+    "Americio": "Americium",
+    "Astato": "Astatine",
+    "Berkelio": "Berkelium",
+    "Bismuto": "Bismuth",
+    "Bohrio": "Bohrium",
+    "Californio": "Californium",
+    "Cerio": "Cerium",
+    "Copernicio": "Copernicium",
+    "Curio": "Curium",
+    "Darmstadtio": "Darmstadtium",
+    "Disprosio": "Dysprosium",
+    "Dubnio": "Dubnium",
+    "Einstenio": "Einsteinium",
+    "Erbio": "Erbium",
+    "Europio": "Europium",
+    "Fermio": "Fermium",
+    "Flerovio": "Flerovium",
+    "Francio": "Francium",
+    "Gadolinio": "Gadolinium",
+    "Hafnio": "Hafnium",
+    "Hasio": "Hassium",
+    "Holmio": "Holmium",
+    "Iridio": "Iridium",
+    "Iterbio": "Ytterbium",
+    "Lantano": "Lanthanum",
+    "Lawrencio": "Lawrencium",
+    "Livermorio": "Livermorium",
+    "Lutecio": "Lutetium",
+    "Meitnerio": "Meitnerium",
+    "Mendelevio": "Mendelevium",
+    "Moscovio": "Moscovium",
+    "Neptunio": "Neptunium",
+    "Nihonio": "Nihonium",
+    "Nobelio": "Nobelium",
+    "Oganesón": "Oganesson",
+    "Osmio": "Osmium",
+    "Polonio": "Polonium",
+    "Praseodimio": "Praseodymium",
+    "Prometio": "Promethium",
+    "Radio": "Radium",
+    "Radón": "Radon",
+    "Renio": "Rhenium",
+    "Roentgenio": "Roentgenium",
+    "Rutherfordio": "Rutherfordium",
+    "Samario": "Samarium",
+    "Seaborgio": "Seaborgium",
+    "Talio": "Thallium",
+    "Tántalo": "Tantalum",
+    "Teneso": "Tennessine",
+    "Terbio": "Terbium",
+    "Torio": "Thorium",
+    "Tulio": "Thulium",
+    "Protactinio": "Protactinium"
+  },
+  "sources": [
+    "IUPAC: periodic table of the elements",
+    "Spanish Royal Society of Chemistry: names in Spanish"
+  ]
+}

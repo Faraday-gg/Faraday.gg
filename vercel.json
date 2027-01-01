@@ -11,7 +11,7 @@
     { "source": "/api/:route", "destination": "/api?route=:route" }
   ],
   "functions": {
-    "api/index.mjs": { "includeFiles": "{lib/panel-denuncias.html,dist/questions.json,dist/categories.js,dist/avatar.js,dist/chests.js,content/banco-base.json,content/ascension.json,content/tendencias*.json,content/archivo/*.json,content/jornadas/*.json}", "maxDuration": 300 }
+    "api/index.mjs": { "includeFiles": "{lib/panel-denuncias.html,dist/questions.json,dist/categories.js,dist/avatar.js,dist/chests.js,content/banco-base.json,content/ascension.json,content/tendencias*.json,content/archivo/*.json,content/jornadas/*.json,content/en/**/*.json}", "maxDuration": 300 }
   },
   "headers": [
     { "source": "/fonts/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }

@@ -1,0 +1,71 @@
+{
+  "es": "¿Qué animal elegirías del zodiaco chino?",
+  "title": "Which animal of the Chinese zodiac would you choose?",
+  "description": "There are twelve animals in this traditional cycle. Their usual names in English count.",
+  "answers": {
+    "Dragón": "Dragon",
+    "Perro": "Dog",
+    "Tigre": "Tiger",
+    "Conejo": {
+      "name": "Rabbit",
+      "aliases": [
+        "Hare",
+        "Bunny"
+      ]
+    },
+    "Mono": {
+      "name": "Monkey",
+      "aliases": [
+        "Ape"
+      ]
+    },
+    "Serpiente": {
+      "name": "Snake",
+      "aliases": [
+        "Serpent"
+      ]
+    },
+    "Caballo": "Horse",
+    "Cerdo": {
+      "name": "Pig",
+      "aliases": [
+        "Boar",
+        "Hog"
+      ]
+    },
+    "Gallo": {
+      "name": "Rooster",
+      "aliases": [
+        "Chicken",
+        "Hen",
+        "Cock"
+      ]
+    },
+    "Rata": {
+      "name": "Rat",
+      "aliases": [
+        "Mouse"
+      ]
+    },
+    "Buey": {
+      "name": "Ox",
+      "aliases": [
+        "Cow",
+        "Bull",
+        "Buffalo"
+      ]
+    },
+    "Cabra": {
+      "name": "Goat",
+      "aliases": [
+        "Sheep",
+        "Ram",
+        "Lamb"
+      ]
+    }
+  },
+  "sources": [
+    "Smithsonian: the twelve animals of the Lunar New Year",
+    "Victoria and Albert Museum: the lunar zodiac"
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "id": "2027-02-21",
+  "theme": "Fine print, long trains and shortcuts",
+  "questions": {
+    "jornada-2027-02-21-1": {
+      "revision": 1,
+      "tag": "I have read and accept",
+      "title": "If you actually read every privacy policy you accept, how many minutes a day would you have to spend on it?",
+      "detail": "It's the most repeated lie on the internet. Researchers worked out that really reading them would take 244 hours a year.",
+      "unit": "minutes",
+      "math": "244 hours are 14,640 minutes. Divided by 365 days: 40 minutes a day.",
+      "assumptions": "The study is from 2008 and from the United States. Since then there are more websites, and the texts haven't shrunk.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "ABA Journal · Want to actually read online privacy policies?",
+          "fact": "Reading every privacy policy you come across would take about 244 hours a year, 40 minutes a day."
+        }
+      ],
+      "reasoning": {
+        "heading": "The novel nobody finishes",
+        "steps": [
+          "Each one takes about ten minutes, and you visit a huge number of sites a year.",
+          "244 hours is more than ten full days, without sleep, reading fine print.",
+          "That's 40 minutes a day: one episode of a TV show. And it always ends the same way: you accept."
+        ]
+      },
+      "calc": {
+        "intro": "We turn the hours into minutes and spread them out.",
+        "rows": [
+          {
+            "label": "Hours of reading a year",
+            "value": "244"
+          },
+          {
+            "label": "Minutes per hour",
+            "value": "× 60"
+          },
+          {
+            "label": "Days in a year",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Minutes a day"
+      }
+    },
+    "jornada-2027-02-21-2": {
+      "revision": 1,
+      "tag": "Turn off your engine",
+      "title": "If the longest train in history went through a crossing at 60 km/h, how many minutes would you wait at the barrier?",
+      "detail": "It ran in South Africa in 2026 with 696 cars. Count from when the locomotive arrives until the last car is gone.",
+      "unit": "minutes",
+      "math": "The train was 7.602 km long. At 60 km/h it covers 1 km a minute: 7.6 minutes.",
+      "assumptions": "The 60 km/h is a reasonable assumption for a freight train. We don't count the time the barrier takes to go up.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Longest trains",
+          "fact": "The longest to date belongs to Transnet, in South Africa: 7.602 km and 696 cars, in 2026."
+        }
+      ],
+      "reasoning": {
+        "heading": "Seven kilometers of train cars",
+        "steps": [
+          "A long passenger train measures 400 meters. This one is almost twenty times that.",
+          "At 60 km/h, the train moves one kilometer every minute.",
+          "You'd wait 7.6 minutes. Enough for two songs, half an argument and counting 696 cars."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the length of the train by its speed.",
+        "rows": [
+          {
+            "label": "Length of the train",
+            "value": "7.602 km"
+          },
+          {
+            "label": "Speed",
+            "value": "÷ 60 km/h"
+          },
+          {
+            "label": "Minutes per hour",
+            "value": "× 60"
+          }
+        ],
+        "result": "Minutes of waiting"
+      }
+    },
+    "jornada-2027-02-21-3-v2": {
+      "revision": 1,
+      "tag": "The priciest shortcut",
+      "title": "How many days of travel does a ship save by taking the Panama Canal instead of going around South America?",
+      "detail": "It's going from New York to San Francisco. The detour is about 14,600 km longer, through the Strait of Magellan and the kind of waves you see in movies. The ship does 37 km/h.",
+      "unit": "days",
+      "math": "The canal saves 7,873 nautical miles, which is 14,581 km. At 37 km/h a ship covers 888 km a day: 16.4 days.",
+      "assumptions": "This is the New York to San Francisco route; with other ports the saving changes. 37 km/h is 20 knots, a normal speed for a container ship. We don't count the wait to get in.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "University of South Florida · Trade Routes and Distances by the Panama Canal",
+          "fact": "From New York to San Francisco it's 13,135 nautical miles via Magellan and 5,262 via Panama: a saving of 7,873."
+        },
+        {
+          "title": "Bloomberg Línea · Asian shipping company pays a record US$5.3 million to cross the Panama Canal",
+          "fact": "In 2026 a shipping company bid 5.3 million dollars at auction to secure its slot in the canal."
+        }
+      ],
+      "reasoning": {
+        "heading": "Two long weeks in 80 kilometers",
+        "steps": [
+          "The canal is 80 kilometers long and takes about ten hours to cross.",
+          "Going around adds about 14,600: more than a third of a trip around the world. At almost 900 km a day, that's over two weeks.",
+          "The saving is 16.4 days, with all their fuel and coffee. That's why in 2026 a shipping company bid 5.3 million dollars at auction to secure its turn."
+        ]
+      },
+      "calc": {
+        "intro": "We turn the detour into kilometers and divide it by how far the ship travels.",
+        "rows": [
+          {
+            "label": "Detour avoided",
+            "value": "7,873 nautical miles"
+          },
+          {
+            "label": "Kilometers per nautical mile",
+            "value": "× 1.852"
+          },
+          {
+            "label": "Speed of the ship",
+            "value": "÷ 37 km/h"
+          },
+          {
+            "label": "Hours in a day",
+            "value": "÷ 24"
+          }
+        ],
+        "result": "Days saved"
+      },
+      "image": {
+        "alt": "A ship loaded with containers enters the Miraflores locks, on the Panama Canal, with the help of a tugboat"
+      }
+    }
+  }
+}

@@ -1,0 +1,495 @@
+{
+  "es": "Nombra un idioma del mundo",
+  "title": "Name a language of the world",
+  "description": "Almost any widely spoken language counts, plus Latin and Esperanto. Type its name in English. Asturian, Cantonese, Berber and Nahuatl are not on the list.",
+  "answers": {
+    "alemán": "German",
+    "chino": {
+      "name": "Chinese",
+      "aliases": [
+        "Mandarin",
+        "Mandarin Chinese"
+      ]
+    },
+    "español": {
+      "name": "Spanish",
+      "aliases": [
+        "Castilian"
+      ]
+    },
+    "francés": "French",
+    "inglés": "English",
+    "italiano": "Italian",
+    "japonés": "Japanese",
+    "portugués": "Portuguese",
+    "aimara": "Aymara",
+    "árabe": "Arabic",
+    "catalán": {
+      "name": "Catalan",
+      "aliases": [
+        "Valencian"
+      ]
+    },
+    "coreano": "Korean",
+    "danés": "Danish",
+    "euskera": {
+      "name": "Basque",
+      "aliases": [
+        "Euskara"
+      ]
+    },
+    "finés": "Finnish",
+    "gallego": "Galician",
+    "griego": {
+      "name": "Greek",
+      "aliases": [
+        "Modern Greek"
+      ]
+    },
+    "guaraní": "Guarani",
+    "hebreo": "Hebrew",
+    "hindi": "Hindi",
+    "latín": "Latin",
+    "neerlandés": {
+      "name": "Dutch",
+      "aliases": [
+        "Flemish"
+      ]
+    },
+    "noruego": "Norwegian",
+    "polaco": "Polish",
+    "quechua": "Quechua",
+    "rumano": {
+      "name": "Romanian",
+      "aliases": [
+        "Moldovan"
+      ]
+    },
+    "ruso": "Russian",
+    "sueco": "Swedish",
+    "turco": "Turkish",
+    "ucraniano": "Ukrainian",
+    "afrikáans": "Afrikaans",
+    "akan": "Akan",
+    "albanés": "Albanian",
+    "amárico": "Amharic",
+    "aragonés": "Aragonese",
+    "armenio": "Armenian",
+    "asamés": "Assamese",
+    "azerbaiyano": {
+      "name": "Azerbaijani",
+      "aliases": [
+        "Azeri"
+      ]
+    },
+    "bambara": "Bambara",
+    "bengalí": {
+      "name": "Bengali",
+      "aliases": [
+        "Bangla"
+      ]
+    },
+    "bielorruso": "Belarusian",
+    "birmano": {
+      "name": "Burmese",
+      "aliases": [
+        "Myanmar"
+      ]
+    },
+    "bosnio": "Bosnian",
+    "bretón": "Breton",
+    "búlgaro": "Bulgarian",
+    "cachemir": "Kashmiri",
+    "canarés": "Kannada",
+    "checheno": "Chechen",
+    "checo": "Czech",
+    "cingalés": {
+      "name": "Sinhala",
+      "aliases": [
+        "Sinhalese"
+      ]
+    },
+    "corso": "Corsican",
+    "cree": "Cree",
+    "criollo haitiano": {
+      "name": "Haitian Creole",
+      "aliases": [
+        "Haitian",
+        "Creole"
+      ]
+    },
+    "croata": "Croatian",
+    "divehi": {
+      "name": "Dhivehi",
+      "aliases": [
+        "Maldivian"
+      ]
+    },
+    "eslavo eclesiástico": {
+      "name": "Church Slavonic",
+      "aliases": [
+        "Old Church Slavonic",
+        "Church Slavic"
+      ]
+    },
+    "eslovaco": {
+      "name": "Slovak",
+      "aliases": [
+        "Slovakian"
+      ]
+    },
+    "esloveno": {
+      "name": "Slovenian",
+      "aliases": [
+        "Slovene"
+      ]
+    },
+    "esperanto": "Esperanto",
+    "estonio": "Estonian",
+    "ewé": "Ewe",
+    "feroés": "Faroese",
+    "fiyiano": "Fijian",
+    "frisón occidental": {
+      "name": "Western Frisian",
+      "aliases": [
+        "West Frisian",
+        "Frisian"
+      ]
+    },
+    "gaélico escocés": {
+      "name": "Scottish Gaelic",
+      "aliases": [
+        "Scots Gaelic",
+        "Gaelic"
+      ]
+    },
+    "galés": "Welsh",
+    "georgiano": "Georgian",
+    "groenlandés": {
+      "name": "Greenlandic",
+      "aliases": [
+        "Kalaallisut"
+      ]
+    },
+    "guyaratí": "Gujarati",
+    "hausa": "Hausa",
+    "húngaro": {
+      "name": "Hungarian",
+      "aliases": [
+        "Magyar"
+      ]
+    },
+    "ido": "Ido",
+    "igbo": "Igbo",
+    "indonesio": {
+      "name": "Indonesian",
+      "aliases": [
+        "Bahasa Indonesia"
+      ]
+    },
+    "interlingua": "Interlingua",
+    "interlingue": {
+      "name": "Interlingue",
+      "aliases": [
+        "Occidental"
+      ]
+    },
+    "irlandés": {
+      "name": "Irish",
+      "aliases": [
+        "Irish Gaelic"
+      ]
+    },
+    "islandés": "Icelandic",
+    "javanés": "Javanese",
+    "jemer": {
+      "name": "Khmer",
+      "aliases": [
+        "Cambodian"
+      ]
+    },
+    "kazajo": "Kazakh",
+    "kinyarwanda": {
+      "name": "Kinyarwanda",
+      "aliases": [
+        "Rwandan"
+      ]
+    },
+    "kirguís": "Kyrgyz",
+    "kongo": {
+      "name": "Kongo",
+      "aliases": [
+        "Kikongo"
+      ]
+    },
+    "kurdo": "Kurdish",
+    "lao": {
+      "name": "Lao",
+      "aliases": [
+        "Laotian"
+      ]
+    },
+    "letón": "Latvian",
+    "lingala": "Lingala",
+    "lituano": "Lithuanian",
+    "luxemburgués": "Luxembourgish",
+    "macedonio": "Macedonian",
+    "malayálam": "Malayalam",
+    "malayo": {
+      "name": "Malay",
+      "aliases": [
+        "Bahasa Melayu"
+      ]
+    },
+    "malgache": "Malagasy",
+    "maltés": "Maltese",
+    "manés": "Manx",
+    "maorí": "Māori",
+    "maratí": "Marathi",
+    "mongol": "Mongolian",
+    "navajo": "Navajo",
+    "ndebele septentrional": {
+      "name": "Northern Ndebele",
+      "aliases": [
+        "North Ndebele"
+      ]
+    },
+    "nepalí": {
+      "name": "Nepali",
+      "aliases": [
+        "Nepalese"
+      ]
+    },
+    "noruego bokmal": {
+      "name": "Norwegian Bokmål",
+      "aliases": [
+        "Bokmål"
+      ]
+    },
+    "noruego nynorsk": {
+      "name": "Norwegian Nynorsk",
+      "aliases": [
+        "Nynorsk"
+      ]
+    },
+    "nyanja": {
+      "name": "Chichewa",
+      "aliases": [
+        "Nyanja",
+        "Chewa"
+      ]
+    },
+    "occitano": "Occitan",
+    "oriya": {
+      "name": "Odia",
+      "aliases": [
+        "Oriya"
+      ]
+    },
+    "oromo": "Oromo",
+    "pastún": {
+      "name": "Pashto",
+      "aliases": [
+        "Pushto"
+      ]
+    },
+    "persa": {
+      "name": "Persian",
+      "aliases": [
+        "Farsi"
+      ]
+    },
+    "punyabí": "Punjabi",
+    "romanche": {
+      "name": "Romansh",
+      "aliases": [
+        "Romansch"
+      ]
+    },
+    "sami septentrional": {
+      "name": "Northern Sami",
+      "aliases": [
+        "North Sami",
+        "Sami"
+      ]
+    },
+    "samoano": "Samoan",
+    "sánscrito": "Sanskrit",
+    "sardo": "Sardinian",
+    "serbio": "Serbian",
+    "shona": "Shona",
+    "sindi": "Sindhi",
+    "somalí": "Somali",
+    "suajili": {
+      "name": "Swahili",
+      "aliases": [
+        "Kiswahili"
+      ]
+    },
+    "sundanés": "Sundanese",
+    "tagalo": {
+      "name": "Tagalog",
+      "aliases": [
+        "Filipino"
+      ]
+    },
+    "tailandés": "Thai",
+    "tamil": "Tamil",
+    "tártaro": "Tatar",
+    "tayiko": "Tajik",
+    "telugu": "Telugu",
+    "tibetano": "Tibetan",
+    "tigriña": "Tigrinya",
+    "tongano": "Tongan",
+    "turcomano": "Turkmen",
+    "uigur": {
+      "name": "Uyghur",
+      "aliases": [
+        "Uighur"
+      ]
+    },
+    "urdu": "Urdu",
+    "uzbeko": "Uzbek",
+    "vietnamita": "Vietnamese",
+    "xhosa": "Xhosa",
+    "yidis": "Yiddish",
+    "yoruba": "Yoruba",
+    "zulú": {
+      "name": "Zulu",
+      "aliases": [
+        "isiZulu"
+      ]
+    },
+    "abjasio": {
+      "name": "Abkhaz",
+      "aliases": [
+        "Abkhazian"
+      ]
+    },
+    "afar": "Afar",
+    "avar": {
+      "name": "Avar",
+      "aliases": [
+        "Avaric"
+      ]
+    },
+    "avéstico": "Avestan",
+    "baskir": "Bashkir",
+    "bislama": "Bislama",
+    "chamorro": "Chamorro",
+    "chuvasio": "Chuvash",
+    "córnico": "Cornish",
+    "dzongkha": {
+      "name": "Dzongkha",
+      "aliases": [
+        "Bhutanese"
+      ]
+    },
+    "fula": {
+      "name": "Fula",
+      "aliases": [
+        "Fulani",
+        "Fulah"
+      ]
+    },
+    "ganda": {
+      "name": "Luganda",
+      "aliases": [
+        "Ganda"
+      ]
+    },
+    "herero": "Herero",
+    "inuktitut": {
+      "name": "Inuktitut",
+      "aliases": [
+        "Inuit"
+      ]
+    },
+    "inupiaq": "Iñupiaq",
+    "kanuri": "Kanuri",
+    "kikuyu": {
+      "name": "Kikuyu",
+      "aliases": [
+        "Gikuyu"
+      ]
+    },
+    "kirundi": {
+      "name": "Kirundi",
+      "aliases": [
+        "Rundi"
+      ]
+    },
+    "komi": "Komi",
+    "kuanyama": {
+      "name": "Kwanyama",
+      "aliases": [
+        "Kuanyama"
+      ]
+    },
+    "limburgués": "Limburgish",
+    "luba-katanga": "Luba-Katanga",
+    "marshalés": "Marshallese",
+    "nauruano": "Nauruan",
+    "ndebele meridional": {
+      "name": "Southern Ndebele",
+      "aliases": [
+        "South Ndebele"
+      ]
+    },
+    "ndonga": "Ndonga",
+    "ojibwa": {
+      "name": "Ojibwe",
+      "aliases": [
+        "Ojibwa",
+        "Ojibway"
+      ]
+    },
+    "osético": {
+      "name": "Ossetian",
+      "aliases": [
+        "Ossetic"
+      ]
+    },
+    "pali": "Pali",
+    "sango": "Sango",
+    "setsuana": {
+      "name": "Tswana",
+      "aliases": [
+        "Setswana"
+      ]
+    },
+    "sotho meridional": {
+      "name": "Sesotho",
+      "aliases": [
+        "Southern Sotho",
+        "Sotho"
+      ]
+    },
+    "suazi": {
+      "name": "Swazi",
+      "aliases": [
+        "Swati",
+        "siSwati"
+      ]
+    },
+    "tahitiano": "Tahitian",
+    "tsonga": "Tsonga",
+    "twi": "Twi",
+    "valón": "Walloon",
+    "venda": "Venda",
+    "volapük": "Volapük",
+    "wólof": "Wolof",
+    "yi de Sichuán": {
+      "name": "Sichuan Yi",
+      "aliases": [
+        "Nuosu"
+      ]
+    },
+    "zhuang": "Zhuang",
+    "hiri motu": "Hiri Motu"
+  },
+  "sources": [
+    "Library of Congress: ISO 639-1 and 639-2 codes",
+    "Unicode CLDR 46: Spanish language names"
+  ]
+}

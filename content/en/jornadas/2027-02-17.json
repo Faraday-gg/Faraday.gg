@@ -1,0 +1,124 @@
+{
+  "id": "2027-02-17",
+  "theme": "Playing cards, tortillas and patience",
+  "questions": {
+    "jornada-2027-02-17-1": {
+      "revision": 1,
+      "tag": "Nintendo before Nintendo",
+      "title": "How many years had Nintendo been around when the Game Boy went on sale?",
+      "detail": "Before Mario it made all sorts of things: instant rice, toys and even a vacuum cleaner. It started out with playing cards.",
+      "unit": "years",
+      "math": "Nintendo was founded in 1889 and the Game Boy came out in 1989: 100 years in round numbers.",
+      "assumptions": "We subtract only the years. With the exact dates, from September 23, 1889 to April 21, 1989 in Japan, it's 99 years and 7 months.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Nintendo",
+          "fact": "It was founded on September 23, 1889 in Kyoto to make Japanese playing cards."
+        },
+        {
+          "title": "Wikipedia · Game Boy",
+          "fact": "It went on sale in Japan on April 21, 1989."
+        }
+      ],
+      "reasoning": {
+        "heading": "A 19th-century company",
+        "steps": [
+          "When Nintendo was born, the Eiffel Tower had just opened and Van Gogh was still painting.",
+          "Its first games were handmade Japanese cards, and it still sells them.",
+          "The Game Boy came along almost 100 years later, five months short of the centennial. Mario dates from 1981: a newcomer."
+        ]
+      },
+      "calc": {
+        "intro": "We subtract the two dates.",
+        "rows": [
+          {
+            "label": "Game Boy goes on sale",
+            "value": "1989"
+          },
+          {
+            "label": "Nintendo is founded",
+            "value": "− 1889"
+          }
+        ],
+        "result": "Years in business"
+      }
+    },
+    "jornada-2027-02-17-2-v2": {
+      "revision": 1,
+      "tag": "Another dozen, please",
+      "title": "How many corn tortillas does a person in Mexico eat in a year?",
+      "detail": "They come with breakfast, lunch and dinner. And if there's no spoon, they double as a spoon too.",
+      "unit": "tortillas",
+      "math": "65.8 kg per person per year. With 30 g tortillas: 2,193.",
+      "assumptions": "Average consumption and approximate weight of a tortilla according to Profeco, Mexico's consumer protection agency, in November 2025.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Profeco · Revista del Consumidor, November 2025 buying guide",
+          "fact": "Corn tortilla consumption per person is 65.8 kg a year, and one tortilla weighs approximately 30 g."
+        }
+      ],
+      "reasoning": {
+        "heading": "Your own weight in tortillas",
+        "steps": [
+          "A kilo holds about 33 tortillas.",
+          "65 kilos a year is roughly what an adult weighs: you eat yourself in corn.",
+          "That's 2,193 a year, about six a day. And there's never quite one left for the last of the salsa."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the consumption by the weight of one.",
+        "rows": [
+          {
+            "label": "Tortillas per year",
+            "value": "65,800 g"
+          },
+          {
+            "label": "One tortilla",
+            "value": "÷ 30 g"
+          }
+        ],
+        "result": "Tortillas per year"
+      }
+    },
+    "jornada-2027-02-17-3": {
+      "revision": 1,
+      "tag": "Who'll tire first?",
+      "title": "In the longest point in tennis history, how many times a minute did the ball cross the net?",
+      "detail": "It was in 1984, between Americans Vicki Nelson and Jean Hepner: 643 shots in 29 minutes. A single point.",
+      "unit": "shots",
+      "math": "643 shots divided by 29 minutes: 22.2 a minute.",
+      "assumptions": "We assume every shot crossed the net except the last, so one more or less makes no difference.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Vicki Nelson",
+          "fact": "Her match against Jean Hepner included a point of 643 shots and 29 minutes, the longest on record."
+        }
+      ],
+      "reasoning": {
+        "heading": "A half-hour point",
+        "steps": [
+          "A normal point lasts less than ten seconds and has four or five shots.",
+          "At 20 shots a minute, 29 minutes would give 580. There were a few more.",
+          "22.2 a minute, one every 2.7 seconds. When it was over, Nelson went down with cramps. And she had won the point."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the shots by the minutes.",
+        "rows": [
+          {
+            "label": "Shots in the point",
+            "value": "643"
+          },
+          {
+            "label": "Length",
+            "value": "÷ 29 min"
+          }
+        ],
+        "result": "Shots per minute"
+      }
+    }
+  }
+}

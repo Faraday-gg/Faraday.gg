@@ -1,0 +1,196 @@
+{
+  "es": "¿Qué deporte formó parte de los Juegos Olímpicos de París 2024?",
+  "title": "Which sport was part of the Paris 2024 Olympic Games?",
+  "description": "Any of the 32 sports on the program counts. You can name a discipline and it's grouped with its sport.",
+  "answers": {
+    "Atletismo": {
+      "name": "Track and field",
+      "aliases": [
+        "Athletics",
+        "marathon",
+        "race walking",
+        "high jump",
+        "long jump",
+        "pole vault",
+        "triple jump",
+        "javelin",
+        "javelin throw",
+        "shot put",
+        "discus",
+        "discus throw",
+        "hammer throw",
+        "decathlon",
+        "heptathlon",
+        "hurdles",
+        "sprinting",
+        "running",
+        "steeplechase",
+        "relay",
+        "Track & field"
+      ]
+    },
+    "Baloncesto": {
+      "name": "Basketball",
+      "aliases": [
+        "3x3 basketball"
+      ]
+    },
+    "Ciclismo": {
+      "name": "Cycling",
+      "aliases": [
+        "BMX",
+        "mountain biking",
+        "track cycling",
+        "road cycling",
+        "BMX freestyle",
+        "BMX racing"
+      ]
+    },
+    "Fútbol": {
+      "name": "Soccer",
+      "aliases": [
+        "football"
+      ]
+    },
+    "Natación y deportes acuáticos": {
+      "name": "Swimming",
+      "aliases": [
+        "aquatics",
+        "diving",
+        "water polo",
+        "artistic swimming",
+        "synchronized swimming",
+        "open water swimming",
+        "marathon swimming"
+      ]
+    },
+    "Tenis": "Tennis",
+    "Balonmano": "Handball",
+    "Boxeo": "Boxing",
+    "Gimnasia": {
+      "name": "Gymnastics",
+      "aliases": [
+        "artistic gymnastics",
+        "rhythmic gymnastics",
+        "trampoline"
+      ]
+    },
+    "Golf": "Golf",
+    "Hockey sobre césped": {
+      "name": "Field hockey",
+      "aliases": [
+        "hockey"
+      ]
+    },
+    "Judo": "Judo",
+    "Rugby": {
+      "name": "Rugby sevens",
+      "aliases": [
+        "rugby"
+      ]
+    },
+    "Surf": "Surfing",
+    "Voleibol": {
+      "name": "Volleyball",
+      "aliases": [
+        "beach volleyball"
+      ]
+    },
+    "Bádminton": "Badminton",
+    "Breaking": {
+      "name": "Breaking",
+      "aliases": [
+        "breakdancing"
+      ]
+    },
+    "Escalada deportiva": {
+      "name": "Sport climbing",
+      "aliases": [
+        "climbing",
+        "rock climbing",
+        "speed climbing",
+        "bouldering"
+      ]
+    },
+    "Esgrima": {
+      "name": "Fencing",
+      "aliases": [
+        "foil",
+        "saber",
+        "épée",
+        "sabre"
+      ]
+    },
+    "Levantamiento de pesas": "Weightlifting",
+    "Patineta": "Skateboarding",
+    "Remo": "Rowing",
+    "Taekwondo": "Taekwondo",
+    "Tenis de mesa": {
+      "name": "Table tennis",
+      "aliases": [
+        "ping-pong"
+      ]
+    },
+    "Tiro con arco": "Archery",
+    "Tiro deportivo": {
+      "name": "Shooting",
+      "aliases": [
+        "sport shooting",
+        "skeet",
+        "trap shooting"
+      ]
+    },
+    "Triatlón": "Triathlon",
+    "Vela": {
+      "name": "Sailing",
+      "aliases": [
+        "windsurfing",
+        "kitesurfing",
+        "kiteboarding"
+      ]
+    },
+    "Hípica": {
+      "name": "Equestrian",
+      "aliases": [
+        "dressage",
+        "show jumping",
+        "eventing",
+        "horse riding",
+        "horseback riding"
+      ]
+    },
+    "Lucha": {
+      "name": "Wrestling",
+      "aliases": [
+        "freestyle wrestling",
+        "Greco-Roman wrestling"
+      ]
+    },
+    "Piragüismo": {
+      "name": "Canoeing",
+      "aliases": [
+        "canoe slalom",
+        "canoe sprint",
+        "kayaking",
+        "kayak cross"
+      ]
+    },
+    "Pentatlón moderno": {
+      "name": "Modern pentathlon",
+      "aliases": [
+        "pentathlon"
+      ]
+    }
+  },
+  "excludedGuesses": [
+    "Baseball",
+    "Karate",
+    "Futsal",
+    "Biathlon",
+    "Softball",
+    "Cricket"
+  ],
+  "sources": [
+    "IOC: official lists of sports and disciplines for Paris 2024 and Milano Cortina 2026"
+  ]
+}

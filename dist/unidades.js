@@ -8,8 +8,10 @@
 //   Unidades.apuntar(clave,q,opcion,cifra,guess);              // en qué unidad se respondió
 //   Unidades.resultado(clave,q,guess);                         // {opcion,tu,real,original,convertir}: cifras con su unidad
 //
+// En inglés, q.unit es la unidad que se lee y q.unitEs, la española, con la que medidas.js decide y convierte.
 // Cambiar de unidad no toca la cifra escrita: quien pone 100 y pasa a millas quiere decir 100 millas.
 (root=>{
+  const t=root.I18n?.de('unidades')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
   const PREFERENCIAS='casi-casi:unidades',RESPUESTAS='casi-casi:respondido-en',TOPE=900;
   const memoria={}; // Lo que no se ha podido guardar dura hasta cerrar la pestaña.
   function leer(clave){
@@ -19,7 +21,7 @@
   function guardar(clave,dato){try{localStorage.setItem(clave,JSON.stringify(dato));delete memoria[clave]}catch{memoria[clave]=dato}}
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-  const describir=q=>root.Medidas.describir(q.unit,q.id);
+  const base=q=>q.unitEs??q.unit,describir=q=>root.Medidas.describir(base(q),q.id,q.unit);
   const original=q=>describir(q).opciones.find(o=>o.original).id;
   const valida=(q,opcion)=>describir(q).opciones.some(o=>o.id===opcion);
 
@@ -33,14 +35,14 @@
   function abrir(q,borrador){
     if(valida(q,borrador?.opcion))return borrador.opcion;
     if(borrador?.texto)return original(q);
-    return root.Medidas.inicial(q.unit,{sistema:sistema()},q.id);
+    return root.Medidas.inicial(base(q),{sistema:sistema()},q.id);
   }
 
   // ---------- Cuentas
   // La cifra escrita, en la unidad de la pregunta; null si no hay o si no es mayor que cero (pasa con pocos °F).
   function aOriginal(q,opcion,cifra){
     if(cifra==null)return null;
-    const n=valida(q,opcion)?root.Medidas.aOriginal(cifra,opcion,q.unit,q.id):cifra;
+    const n=valida(q,opcion)?root.Medidas.aOriginal(cifra,opcion,base(q),q.id):cifra;
     return Number.isFinite(n)&&n>0?n:null;
   }
   // Cómo se llama una opción al lado de una cifra: «docenas de huevos» y no «docenas»; la original, como la escribe la pregunta.
@@ -67,9 +69,9 @@
   }
   // Sin respuesta, en la que le habría salido marcada.
   function resultado(clave,q,guess){
-    const sin=guess==null,[opcion,cifra,suya]=sin?[root.Medidas.inicial(q.unit,{sistema:sistema()},q.id)]:[].concat(leer(RESPUESTAS)[clave]??[]);
+    const sin=guess==null,[opcion,cifra,suya]=sin?[root.Medidas.inicial(base(q),{sistema:sistema()},q.id)]:[].concat(leer(RESPUESTAS)[clave]??[]);
     const vale=(sin||Number.isFinite(cifra)&&Math.abs(suya-guess)<=Math.abs(guess)*1e-9&&valida(q,opcion))&&opcion!==original(q);
-    const convertir=n=>vale?root.Medidas.desdeOriginal(n,opcion,q.unit,q.id):n,unidad=vale?nombre(q,opcion):q.unit;
+    const convertir=n=>vale?root.Medidas.desdeOriginal(n,opcion,base(q),q.id):n,unidad=vale?nombre(q,opcion):q.unit;
     return {opcion:vale?opcion:original(q),tu:{cifra:vale?cifra:guess,unidad},real:{cifra:convertir(q.answer),unidad},original:vale?{cifra:q.answer,unidad:q.unit}:null,convertir};
   }
 
@@ -78,10 +80,10 @@
   function control(q,opcion,entrada){
     const {opciones}=describir(q);if(opciones.length<2)return `<span class="guess-unit">${esc(q.unit)}</span>`;
     const lista=`${entrada}-unidades`,marcada=opciones.find(o=>o.id===opcion)||opciones.find(o=>o.original);
-    return `<span class="guess-unit unidad" data-unidad="${esc(marcada.id)}" data-pregunta="${esc(JSON.stringify({id:q.id,unit:q.unit}))}"><button type="button" class="unidad-boton" role="combobox" aria-label="Unidad de tu respuesta" aria-haspopup="listbox" aria-expanded="false" aria-controls="${lista}"><span class="unidad-nombre">${esc(enBoton(q,marcada.id))}</span><svg aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button><span class="unidad-lista" id="${lista}" role="listbox" aria-label="Unidad de tu respuesta" hidden>${opciones.map((o,i)=>`<span class="unidad-opcion" role="option" id="${lista}-${i}" data-opcion="${esc(o.id)}" aria-label="${esc(o.largo)}" aria-selected="${o===marcada}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M13.6 2 4.8 13.4h5.9L9.4 22l9.2-12h-6.2z"/></svg>${esc(o.nombre)}</span>`).join('')}</span></span>`;
+    return `<span class="guess-unit unidad" data-unidad="${esc(marcada.id)}" data-pregunta="${esc(JSON.stringify({id:q.id,unit:q.unit,unitEs:q.unitEs}))}"><button type="button" class="unidad-boton" role="combobox" aria-label="${t('Unidad de tu respuesta')}" aria-haspopup="listbox" aria-expanded="false" aria-controls="${lista}"><span class="unidad-nombre">${esc(enBoton(q,marcada.id))}</span><svg aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button><span class="unidad-lista" id="${lista}" role="listbox" aria-label="${t('Unidad de tu respuesta')}" hidden>${opciones.map((o,i)=>`<span class="unidad-opcion" role="option" id="${lista}-${i}" data-opcion="${esc(o.id)}" aria-label="${esc(o.largo)}" aria-selected="${o===marcada}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M13.6 2 4.8 13.4h5.9L9.4 22l9.2-12h-6.2z"/></svg>${esc(o.nombre)}</span>`).join('')}</span></span>`;
   }
   // Lo que oye quien llega a la casilla: «Tu estimación, en kilómetros».
-  function etiqueta(q,opcion,entrada){return `<label class="sr-only" for="${entrada}">Tu estimación, en <span data-unidad-dicha>${esc(dicha(q,opcion))}</span></label>`}
+  function etiqueta(q,opcion,entrada){return `<label class="sr-only" for="${entrada}">${t`Tu estimación, en ${`<span data-unidad-dicha>${esc(dicha(q,opcion))}</span>`}`}</label>`}
   const dicha=(q,opcion)=>{const o=describir(q).opciones.find(o=>o.id===opcion);return !o||o.original?q.unit:o.largo};
   const elegida=caja=>caja?.querySelector?.('[data-unidad]')?.dataset.unidad;
 

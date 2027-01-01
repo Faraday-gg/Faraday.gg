@@ -1,0 +1,132 @@
+{
+  "id": "2027-03-20",
+  "theme": "Equinox, puzzle pieces and scales",
+  "questions": {
+    "jornada-2027-03-20-1": {
+      "revision": 1,
+      "tag": "A lopsided year",
+      "title": "There are more days from the March equinox to the September one than on the way back. How many more?",
+      "detail": "Today is an equinox: day and night last almost the same. The equinoxes cut the year in two halves, but whoever sliced the cake didn't have a steady hand.",
+      "unit": "days",
+      "math": "186.40 days on the way out − 178.84 days on the way back = 7.6 days.",
+      "assumptions": "We use the exact times of the equinoxes in March and September 2027 and March 2028. It changes very little from one year to the next.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "U.S. Naval Observatory · Earth's seasons, 2027",
+          "fact": "2027 equinoxes, in Universal Time: March 20 at 20:25 and September 23 at 06:02. The Earth is farthest from the Sun on July 5."
+        },
+        {
+          "title": "U.S. Naval Observatory · Earth's seasons, 2028",
+          "fact": "March 2028 equinox: the 20th at 02:17, Universal Time."
+        }
+      ],
+      "reasoning": {
+        "heading": "Even the Earth slows down in July",
+        "steps": [
+          "The orbit isn't a perfect circle: in early July we're at the farthest point from the Sun, and there the Earth moves more slowly.",
+          "Count on the calendar: from March 20 to September 23 is about 186 days. That leaves about 179 to finish the year.",
+          "With the exact times, the difference is 7.6 days. Spring and summer together last a good week longer in the north than in the south."
+        ]
+      },
+      "calc": {
+        "intro": "We subtract one half of the year from the other.",
+        "rows": [
+          {
+            "label": "March to September",
+            "value": "186.4007 days"
+          },
+          {
+            "label": "September to March",
+            "value": "− 178.8438 days"
+          }
+        ],
+        "result": "Days of difference"
+      }
+    },
+    "jornada-2027-03-20-2": {
+      "revision": 1,
+      "tag": "Edges first",
+      "title": "In a 1,000-piece jigsaw puzzle, how many are edge pieces?",
+      "detail": "A rectangular one, 40 pieces long by 25 high. Corners count too, and the missing one is always under the couch.",
+      "unit": "pieces",
+      "math": "Two sides of 40 and two of 25 is 130. We take away the 4 corners counted twice: 126.",
+      "assumptions": "This is the 40 × 25 cut. Not every brand uses it: Ravensburger makes its puzzles 36 × 28, which is 1,008 pieces in total and 124 on the edge.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Robotime · How to work out the edge pieces in a 1000-piece puzzle",
+          "fact": "A rectangular 1,000-piece puzzle, 40 × 25, usually has 126 edge pieces."
+        },
+        {
+          "title": "Ravensburger · Puzzle FAQ",
+          "fact": "Its 1,000-piece puzzles have 36 on the long side and 28 on the short one: 1,008 in total."
+        }
+      ],
+      "reasoning": {
+        "heading": "The trick is in the corners",
+        "steps": [
+          "Add up the four sides: 40 + 40 + 25 + 25 = 130.",
+          "Each corner belongs to two sides, so you've counted it twice. That's 4 too many.",
+          "That leaves 126, about one in every eight. The other 874 are blue sky, all identical."
+        ]
+      },
+      "calc": {
+        "intro": "We add the four sides and take away the repeated corners.",
+        "rows": [
+          {
+            "label": "The two long sides",
+            "value": "80 pieces"
+          },
+          {
+            "label": "The two short sides",
+            "value": "+ 50 pieces"
+          },
+          {
+            "label": "Repeated corners",
+            "value": "− 4"
+          }
+        ],
+        "result": "Edge pieces"
+      }
+    },
+    "jornada-2027-03-20-3": {
+      "revision": 1,
+      "tag": "A landslide win",
+      "title": "On a pair of scales, how many times heavier is humanity than all the world's wild land mammals put together?",
+      "detail": "On one side, every person. On the other, elephants, deer, wild boar, field mice and the rest. Whales stay in the water, and cows and dogs don't count as wild.",
+      "unit": "times",
+      "math": "420 million metric tons of people ÷ 20 million of wild land mammals = 21.",
+      "assumptions": "These are rounded estimates from a 2025 study, with the 2020 population. The one for wild animals is the least certain, because many species have barely been counted.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Nature Communications · The global biomass of mammals since 1850",
+          "fact": "Humanity weighs about 420 million metric tons and wild land mammals, about 20 million."
+        }
+      ],
+      "reasoning": {
+        "heading": "The scales tip our way",
+        "steps": [
+          "About 8 billion people, at a little over 50 kilos on average counting children, is 420 million metric tons.",
+          "Elephants are impressive, but there aren't many left. All the wild land mammals add up to about 20 million: 2.5 kilos per person.",
+          "We weigh 21 times more. And that's without putting the cows on the scales."
+        ]
+      },
+      "calc": {
+        "intro": "We divide one side of the scales by the other.",
+        "rows": [
+          {
+            "label": "Weight of humanity",
+            "value": "420 million t"
+          },
+          {
+            "label": "Wild land mammals",
+            "value": "÷ 20 million t"
+          }
+        ],
+        "result": "Times heavier"
+      }
+    }
+  }
+}

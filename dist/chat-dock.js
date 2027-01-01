@@ -14,6 +14,7 @@
   // STALE: sin vistas del lobby durante este tiempo, el chat se da por caído. Dentro de un juego el pulso va cada 8 s
   // y un fallo de red se reintenta a los 3 y a los 6 s: el margen cubre dos fallos seguidos sin dar falsas alarmas.
   const W=window,MAX=140,KEEP=60,STALE=40000,KEY='casi-casi:lobby:chat';
+  const t=window.I18n?.de('chat-dock')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
   // Pantallas, de la que más tapa a la que menos. «el» es su id; «dialog», que se abre con showModal(); «bar», la barra
   // de la que se cuelga la caja (null: en esa pantalla no hay chat del lobby); «keep», lo que el panel desplegado no
   // debe tapar en escritorio (el reloj, el enunciado y el campo de respuesta de ese juego).
@@ -71,13 +72,16 @@
   const badge=count=>count>99?'99+':count>0?String(count):'';
   function roomTitle(room){
     const n=Number(room?.n),count=Number(room?.count);
-    if(!Number.isFinite(n)||n<1)return 'Lobby';
-    return `Lobby ${n}`+(Number.isFinite(count)&&count>0?` · ${count} ${count===1?'jugador':'jugadores'}`:'');
+    if(!Number.isFinite(n)||n<1)return t('Lobby');
+    if(!(Number.isFinite(count)&&count>0))return t`Lobby ${n}`;
+    return count===1?t`Lobby ${n} · 1 jugador`:t`Lobby ${n} · ${count} jugadores`;
   }
   function clock(at){
     const time=typeof at==='number'?(at<1e11?at*1000:at):Date.parse(at);
     if(!Number.isFinite(time))return '';
-    const date=new Date(time),two=value=>String(value).padStart(2,'0');
+    const date=new Date(time);
+    if(W.I18n?.idioma==='en')return date.toLocaleTimeString(W.I18n.locale,{hour:'numeric',minute:'2-digit'});
+    const two=value=>String(value).padStart(2,'0');
     return `${two(date.getHours())}:${two(date.getMinutes())}`;
   }
   // Un mensaje suma al contador si es de otro, no es del historial que llega al conectar, su autor no está silenciado,
@@ -133,22 +137,22 @@
     const fab=el('button','cdock-fab',{type:'button','aria-controls':'cdock-panel','aria-expanded':'false',html:ICON.chat});
     const fabLabel=el('span','cdock-fab-label'),mark=el('span','cdock-badge',{'aria-hidden':'true'});mark.hidden=true;
     fab.append(fabLabel,mark);
-    const panel=el('section','cdock-panel',{id:'cdock-panel','aria-label':'Chat del lobby'});
-    const title=el('span','cdock-room',{text:'Lobby'});
-    const more=el('button','cdock-more',{type:'button','aria-label':'Opciones del chat','aria-expanded':'false','aria-controls':'cdock-menu',html:ICON.more});
-    const shut=el('button','cdock-x',{type:'button','aria-label':'Cerrar el chat',html:'<i class="icon-x" aria-hidden="true"></i><span aria-hidden="true">–</span>'});
+    const panel=el('section','cdock-panel',{id:'cdock-panel','aria-label':t('Chat del lobby')});
+    const title=el('span','cdock-room',{text:t('Lobby')});
+    const more=el('button','cdock-more',{type:'button','aria-label':t('Opciones del chat'),'aria-expanded':'false','aria-controls':'cdock-menu',html:ICON.more});
+    const shut=el('button','cdock-x',{type:'button','aria-label':t('Cerrar el chat'),html:'<i class="icon-x" aria-hidden="true"></i><span aria-hidden="true">–</span>'});
     const head=el('div','cdock-head');head.append(title,more,shut);
-    const menu=el('div','cdock-menu',{id:'cdock-menu',role:'group','aria-label':'Opciones del chat'});menu.hidden=true;
-    const list=el('ol','cdock-log',{'aria-live':'polite','aria-relevant':'additions','aria-label':'Mensajes del lobby'});
-    const empty=el('li','cdock-note cdock-empty',{text:'Nadie ha escrito todavía. Saluda al lobby.'});list.append(empty);
-    const off=el('div','cdock-off',{role:'status',text:'Conectando con el lobby…'});
+    const menu=el('div','cdock-menu',{id:'cdock-menu',role:'group','aria-label':t('Opciones del chat')});menu.hidden=true;
+    const list=el('ol','cdock-log',{'aria-live':'polite','aria-relevant':'additions','aria-label':t('Mensajes del lobby')});
+    const empty=el('li','cdock-note cdock-empty',{text:t('Nadie ha escrito todavía. Saluda al lobby.')});list.append(empty);
+    const off=el('div','cdock-off',{role:'status',text:t('Conectando con el lobby…')});
     const form=el('form','cdock-form',{autocomplete:'off'});
-    const input=el('input','cdock-input',{id:'cdock-input',type:'text',maxlength:String(MAX),autocomplete:'off',enterkeyhint:'send',placeholder:'Escribe al lobby…'});
+    const input=el('input','cdock-input',{id:'cdock-input',type:'text',maxlength:String(MAX),autocomplete:'off',enterkeyhint:'send',placeholder:t('Escribe al lobby…')});
     const left=el('span','cdock-count',{'aria-hidden':'true'});
-    form.append(el('label','cdock-sr',{for:'cdock-input',text:'Mensaje para el lobby'}),input,left,el('button','cdock-send',{type:'submit','aria-label':'Enviar',html:ICON.send}));
+    form.append(el('label','cdock-sr',{for:'cdock-input',text:t('Mensaje para el lobby')}),input,left,el('button','cdock-send',{type:'submit','aria-label':t('Enviar'),html:ICON.send}));
     panel.append(head,menu,list,off,form);
-    const show=el('button','cdock-show',{type:'button','aria-label':'Mostrar el chat del lobby',html:ICON.chat});
-    show.append(el('span','cdock-show-label',{text:'Mostrar chat'}));show.hidden=true;
+    const show=el('button','cdock-show',{type:'button','aria-label':t('Mostrar el chat del lobby'),html:ICON.chat});
+    show.append(el('span','cdock-show-label',{text:t('Mostrar chat')}));show.hidden=true;
     root.append(fab,panel,show);
 
     const log=createLog(KEEP),muted=new Map(),born=Date.now();
@@ -196,12 +200,12 @@
       root.classList.toggle('is-off',!live);
       fab.hidden=prefs.oculto;show.hidden=!prefs.oculto;panel.hidden=prefs.oculto||!open;
       fab.setAttribute('aria-expanded',String(open));
-      fab.setAttribute('aria-label',open?'Cerrar el chat del lobby':unread?`Abrir el chat del lobby (${unread} sin leer)`:'Abrir el chat del lobby');
+      fab.setAttribute('aria-label',open?t('Cerrar el chat del lobby'):unread?t`Abrir el chat del lobby (${unread} sin leer)`:t('Abrir el chat del lobby'));
       mark.hidden=!count;setText(mark,count);
-      setText(title,name);setText(fabLabel,`Chat · ${name}`);
-      shut.setAttribute('aria-label',place==='slot'?'Plegar el chat':'Cerrar el chat');
+      setText(title,name);setText(fabLabel,t`Chat · ${name}`);
+      shut.setAttribute('aria-label',place==='slot'?t('Plegar el chat'):t('Cerrar el chat'));
       form.hidden=!live;off.hidden=live;
-      setText(off,ever||Date.now()-born>12000?'Chat no disponible':'Conectando con el lobby…');
+      setText(off,ever||Date.now()-born>12000?t('Chat no disponible'):t('Conectando con el lobby…'));
     }
 
     function closeMenu(focus){
@@ -275,8 +279,8 @@
     function showMute(id,name,on){
       if(on)muted.set(id,name);else muted.delete(id);
       for(const item of log.items)if(item.kind==='msg'&&!item.mine&&item.id===id&&item.el)item.el.hidden=on;
-      if(on)note(`Has silenciado a ${name}.`,{action:['Deshacer',()=>setMute(id,name,false)]});
-      else note(`Vuelves a leer a ${name}.`);
+      if(on)note(t`Has silenciado a ${name}.`,{action:[t('Deshacer'),()=>setMute(id,name,false)]});
+      else note(t`Vuelves a leer a ${name}.`);
       if(!on)scrollEnd();
     }
     // Desde la caja: además avisa a lobby.js, que deja de mandar sus mensajes y lo recuerda para otras visitas.
@@ -299,13 +303,13 @@
       const id=data.id==null?'':String(data.id),mine=data.mine===true;
       if(!mine&&id&&isMuted(id))return;
       // «quiet»: historial que ya estaba al conectar (o que lobby.js marca como antiguo, «old»); no cuenta como sin leer.
-      const item={kind:'msg',n:data.n,id,name:clean(data.name).slice(0,32)||'Jugador',text,mine,at:data.at,quiet:!primed||data.old===true};
+      const item={kind:'msg',n:data.n,id,name:clean(data.name).slice(0,32)||t('Jugador'),text,mine,at:data.at,quiet:!primed||data.old===true};
       const line=el('li','cdock-msg'+(mine?' is-mine':'')),time=clock(item.at);
       if(time)line.setAttribute('title',time);
       // Pulsar el nombre de otro jugador ofrece silenciarlo.
-      const who=mine?el('span','cdock-who',{text:'Tú'}):el('button','cdock-who',{type:'button','aria-haspopup':'true',text:item.name});
-      if(!mine&&id)who.addEventListener('click',()=>openMenu([[isMuted(id)?`Dejar de silenciar a ${item.name}`:`Silenciar a ${item.name}`,()=>setMute(id,item.name,!isMuted(id))],
-        ...(W.Moderation?[['Denunciar este mensaje',()=>W.Moderation.report({kind:'lobby',to:id,n:Number(item.n)},{name:item.name,text:item.text})],[`Bloquear a ${item.name}`,()=>W.Moderation.block({kind:'lobby',to:id},{name:item.name})]]:[])],who));
+      const who=mine?el('span','cdock-who',{text:t('Tú')}):el('button','cdock-who',{type:'button','aria-haspopup':'true',text:item.name});
+      if(!mine&&id)who.addEventListener('click',()=>openMenu([[isMuted(id)?t`Dejar de silenciar a ${item.name}`:t`Silenciar a ${item.name}`,()=>setMute(id,item.name,!isMuted(id))],
+        ...(W.Moderation?[[t('Denunciar este mensaje'),()=>W.Moderation.report({kind:'lobby',to:id,n:Number(item.n)},{name:item.name,text:item.text})],[t`Bloquear a ${item.name}`,()=>W.Moderation.block({kind:'lobby',to:id},{name:item.name})]]:[])],who));
       line.append(who,el('span','cdock-text',{text}));item.el=line;
       if(!push(item))return;
       if(countsUnread(item,{muted:false,hidden:prefs.oculto,reading:reading()})){unread++;paint()}
@@ -316,7 +320,7 @@
       let moved=false;
       if(view.room&&typeof view.room==='object'){
         // Otro lobby: su numeración de mensajes es otra y conviene decir que la gente ha cambiado.
-        if(room&&Number(room.n)!==Number(view.room.n)){moved=true;log.forget();cursor=0;if(primed&&Number(view.room.n)>0)note(`Has pasado al Lobby ${Number(view.room.n)}.`)}
+        if(room&&Number(room.n)!==Number(view.room.n)){moved=true;log.forget();cursor=0;if(primed&&Number(view.room.n)>0)note(t`Has pasado al Lobby ${Number(view.room.n)}.`)}
         room={n:view.room.n,count:view.room.count,cap:view.room.cap};
       }
       // El servidor nunca devuelve un cursor menor que el que se le manda: una vista con el cursor por detrás del ya
@@ -377,7 +381,7 @@
     show.addEventListener('click',()=>hide(false));
     more.addEventListener('click',()=>{
       if(!menu.hidden&&menuFrom===more){closeMenu(true);return}
-      openMenu([['Ocultar chat',()=>hide(true)],...[...mutedAll()].map(([id,name])=>[`Dejar de silenciar a ${name}`,()=>setMute(id,name,false)]),...(W.Moderation?[['Jugadores bloqueados',()=>W.Moderation.blocked()]]:[])],more);
+      openMenu([[t('Ocultar chat'),()=>hide(true)],...[...mutedAll()].map(([id,name])=>[t`Dejar de silenciar a ${name}`,()=>setMute(id,name,false)]),...(W.Moderation?[[t('Jugadores bloqueados'),()=>W.Moderation.blocked()]]:[])],more);
     });
     input.addEventListener('input',()=>{const text=counter(input.value.length);setText(left,text);left.classList.toggle('is-low',text!==''&&Number(text)<=10)});
     form.addEventListener('submit',async event=>{
@@ -390,7 +394,7 @@
       try{result=await W.Lobby.say(text)}catch{}
       sending=false;root.classList.remove('is-sending');
       // El error del servidor (ir demasiado rápido, por ejemplo) se enseña tal cual y el borrador se conserva.
-      if(!result||result.error){note(String(result?.error||'').replace(/\s+/g,' ').trim().slice(0,200)||'No se ha podido enviar el mensaje.',{error:true});return}
+      if(!result||result.error){note(String(result?.error||'').replace(/\s+/g,' ').trim().slice(0,200)||t('No se ha podido enviar el mensaje.'),{error:true});return}
       if(clean(input.value)===text){input.value='';setText(left,'');left.classList.remove('is-low')}
     });
     // Tocar fuera del menú lo cierra. Y nada de lo que pasa dentro de la caja sube al juego que la aloja: sus

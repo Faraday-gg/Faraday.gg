@@ -1,0 +1,50 @@
+{
+  "es": "Nombra uno de los dioses del Olimpo griego",
+  "title": "Name one of the gods of Greek Mount Olympus",
+  "description": "The twelve Olympians of Greek mythology count, including both Hestia and Dionysus, who take turns on the lists. Type the Greek name; Roman names like Jupiter or Venus don't count. Hades lives in the underworld and isn't included.",
+  "answers": {
+    "Zeus": "Zeus",
+    "Poseidón": "Poseidon",
+    "Afrodita": "Aphrodite",
+    "Atenea": {
+      "name": "Athena",
+      "aliases": [
+        "Pallas Athena",
+        "Athene"
+      ]
+    },
+    "Hera": "Hera",
+    "Apolo": "Apollo",
+    "Ares": "Ares",
+    "Hermes": "Hermes",
+    "Artemisa": "Artemis",
+    "Dioniso": "Dionysus",
+    "Hefesto": {
+      "name": "Hephaestus",
+      "aliases": [
+        "Hephaistos"
+      ]
+    },
+    "Deméter": "Demeter",
+    "Hestia": "Hestia"
+  },
+  "excludedGuesses": [
+    "Hades",
+    "Jupiter",
+    "Venus",
+    "Mars",
+    "Neptune",
+    "Minerva",
+    "Bacchus",
+    "Cupid",
+    "Eros",
+    "Hercules",
+    "Heracles",
+    "Cronus",
+    "Gaia",
+    "Persephone"
+  ],
+  "sources": [
+    "Encyclopaedia Britannica: Twelve Olympians"
+  ]
+}

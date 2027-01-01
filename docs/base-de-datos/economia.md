@@ -44,6 +44,7 @@ Una fila por jugador con cuenta.
 | `since`, `at`, `counted` | Cuándo empezó la cuenta y qué se contó de lo jugado antes. Nada de eso se paga otra vez ([0154](../decisiones/0154-que-se-guarda-al-crear-la-cuenta.md)). |
 | `ops` | Las 20 últimas operaciones repetibles y su respuesta, para que un reintento no cobre dos veces ([0158](../decisiones/0158-repetir-no-cobra-dos-veces.md)). |
 | `welcome` | Ya se dio el cofre de bienvenida. |
+| `idioma` | Último idioma en que ha jugado (`es` o `en`), para sus avisos y correos. Sin apuntar, español ([idiomas](../modulos/idiomas.md)). |
 
 ## `ledger`
 

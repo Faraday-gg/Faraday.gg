@@ -1,0 +1,132 @@
+{
+  "id": "2027-03-06",
+  "theme": "Waits, clocks and hurries",
+  "questions": {
+    "jornada-2027-03-06-1": {
+      "revision": 1,
+      "tag": "Great expectations",
+      "title": "While an Asian elephant waits for her calf, how many pregnancies in a row could a golden hamster complete?",
+      "detail": "It's just a game: the hamster starts one pregnancy the moment the last one ends, with no break. Don't suggest it to any hamsters.",
+      "unit": "pregnancies",
+      "math": "659 days ÷ 16 days = 41.2 pregnancies.",
+      "assumptions": "We use the average given by the US national zoo; an Asian elephant's pregnancy lasts 18 to 22 months. In real life the hamster needs time to raise each litter.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Smithsonian's National Zoo · Elephant FAQs",
+          "fact": "An Asian elephant's pregnancy lasts about 659 days on average."
+        },
+        {
+          "title": "Animal Diversity Web, University of Michigan · Mesocricetus auratus",
+          "fact": "A golden hamster's gestation lasts 16 days, and litters usually have 8 to 12 pups."
+        }
+      ],
+      "reasoning": {
+        "heading": "One calf against a crowd",
+        "steps": [
+          "The elephant takes almost two years: about 660 days.",
+          "The hamster gets it done in just over two weeks. A month fits almost two pregnancies.",
+          "41 and a bit fit. At 8 pups per litter, that's more than 300 hamsters against a single elephant."
+        ]
+      },
+      "calc": {
+        "intro": "We divide one wait by the other.",
+        "rows": [
+          {
+            "label": "Elephant pregnancy",
+            "value": "659 days"
+          },
+          {
+            "label": "Hamster pregnancy",
+            "value": "÷ 16 days"
+          }
+        ],
+        "result": "Hamster pregnancies"
+      }
+    },
+    "jornada-2027-03-06-2": {
+      "revision": 1,
+      "tag": "The revolutionary clock",
+      "title": "The French Revolution split the day into 10 hours instead of 24. How many of our minutes did each one last?",
+      "detail": "The day was still just as long; only the clock changed. They said each hour had 100 minutes, but those were their own minutes. Imagine arranging lunch.",
+      "unit": "minutes",
+      "math": "A day has 24 × 60 = 1,440 minutes. Divided by 10 hours: 144 minutes.",
+      "assumptions": "This is the decimal hour decreed by the Convention on November 24, 1793. Its mandatory use was suspended on April 7, 1795.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Fondation Napoléon · Revolutionary period skeleton clock",
+          "fact": "The decree of November 24, 1793 divided the day into ten hours of 100 minutes. The measure was suspended on April 7, 1795."
+        }
+      ],
+      "reasoning": {
+        "heading": "The one-hour meeting",
+        "steps": [
+          "If you split 24 hours into 10, each piece lasts a little over two.",
+          "That's 2.4 of our hours: two hours and 24 minutes.",
+          "In all, 144 minutes. A one-hour meeting was reason enough for another revolution."
+        ]
+      },
+      "calc": {
+        "intro": "We split the minutes in a day into ten.",
+        "rows": [
+          {
+            "label": "Hours in a day",
+            "value": "24"
+          },
+          {
+            "label": "Minutes per hour",
+            "value": "× 60"
+          },
+          {
+            "label": "Revolutionary hours",
+            "value": "÷ 10"
+          }
+        ],
+        "result": "Minutes per hour"
+      }
+    },
+    "jornada-2027-03-06-3": {
+      "revision": 1,
+      "tag": "Full speed ahead",
+      "title": "In 1896, England's Walter Arnold got the first speeding ticket. How many times the speed limit was he going?",
+      "detail": "He was driving a Benz through the village of Paddock Wood. According to Guinness, a policeman on a bicycle chased him and caught him. That might help you.",
+      "unit": "times the limit",
+      "math": "8 miles per hour ÷ 2 miles per hour = 4 times.",
+      "assumptions": "It's the first according to Guinness World Records. The speed is the one given by Guinness and the Kent press; a review by Snopes couldn't confirm it in documents from the time. The limit of 2 miles per hour was the one for towns and cities.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Guinness World Records · Bizarre story of the horseless carriage charged with first speeding offence",
+          "fact": "Arnold was doing 8 miles per hour, about 13 km/h, in a 2 zone, about 3 km/h."
+        },
+        {
+          "title": "Kent Online · The story behind the UK's first speeding fine",
+          "fact": "He was doing 8 miles per hour, four times the limit, and a policeman chased him by bicycle."
+        }
+      ],
+      "reasoning": {
+        "heading": "Fugitive at 13 an hour",
+        "steps": [
+          "The limit in towns was 2 miles per hour: about 3 km/h, slower than a stroll.",
+          "A bicycle caught him, so he wasn't exactly flying either. He was doing 8 miles per hour, about 13 km/h.",
+          "That's 4 times the limit. Today anyone late for the bus would overtake him."
+        ]
+      },
+      "calc": {
+        "intro": "We divide his speed by the one allowed.",
+        "rows": [
+          {
+            "label": "Arnold's speed",
+            "value": "8 miles/h"
+          },
+          {
+            "label": "Limit in town",
+            "value": "÷ 2 miles/h"
+          }
+        ],
+        "result": "Times the limit"
+      }
+    }
+  }
+}

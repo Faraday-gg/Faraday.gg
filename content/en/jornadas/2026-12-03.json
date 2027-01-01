@@ -1,0 +1,140 @@
+{
+  "id": "2026-12-03",
+  "theme": "Elevators, records and naps",
+  "questions": {
+    "jornada-2026-12-03-1": {
+      "revision": 1,
+      "tag": "All of humanity, going up",
+      "title": "How many days does it take Otis elevators and escalators to carry the equivalent of all of humanity?",
+      "detail": "Count each ride as one person carried and compare it with the 2026 world population. No elevator music, please.",
+      "unit": "days",
+      "math": "Otis says it moves 2.5 billion people a day. The 2026 world population is about 8,300,678,396: 8,300,678,396 ÷ 2,500,000,000 ≈ 3.3 days.",
+      "assumptions": "Figure from Otis itself (it includes the elevators, escalators and moving walkways it maintains); it counts rides, not different people. Estimated population as of July 1, 2026.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Otis · U.S. corporate page",
+          "fact": "“We move 2.5 billion people a day” and maintain about 2.5 million units worldwide."
+        },
+        {
+          "title": "Worldometer · World population (UN data, WPP 2024)",
+          "fact": "Estimated world population as of July 1, 2026: 8,300,678,396 people."
+        }
+      ],
+      "reasoning": {
+        "heading": "Just one brand, but all over the world",
+        "steps": [
+          "Otis is the world's biggest elevator maker, and every building makes thousands of trips a day. Even so, moving 8 billion people takes a while.",
+          "If it moved about 2 billion a day, it would take 8,000 ÷ 2,000 = 4 days to match the world population.",
+          "With its figure of 2.5 billion a day and 8,300,678,396 inhabitants: 3.32 days. From Monday morning to Thursday afternoon."
+        ]
+      },
+      "calc": {
+        "intro": "The world population divided by Otis's daily rides.",
+        "rows": [
+          {
+            "label": "World population in 2026",
+            "value": "8,300,678,396 people"
+          },
+          {
+            "label": "People Otis moves per day",
+            "value": "÷ 2,500,000,000"
+          }
+        ],
+        "result": "Days"
+      }
+    },
+    "jornada-2026-12-03-2": {
+      "revision": 1,
+      "tag": "Tower of Thriller",
+      "title": "If you stacked one CD for every copy sold of Michael Jackson's “Thriller,” how many kilometers tall would the tower be?",
+      "detail": "Discs with no case, 1.2 mm thick, one on top of another. Use the copies recognized by Guinness. Nobody dares pull out the bottom one.",
+      "unit": "kilometers",
+      "math": "Guinness recognizes 67 million copies. 67,000,000 × 1.2 mm = 80,400,000 mm, or 80.4 km.",
+      "assumptions": "Every copy counts as a 1.2 mm CD with no case, although many were sold on vinyl or cassette. Guinness figure from August 2021; other estimates give 70 million or more.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Guinness World Records · Best-selling album",
+          "fact": "Michael Jackson's “Thriller” has sold more than 67 million copies worldwide (figure as of August 20, 2021)."
+        },
+        {
+          "title": "Wikipedia · Compact disc",
+          "fact": "Discs are 1.2 mm thick and 120 mm in diameter."
+        }
+      ],
+      "reasoning": {
+        "heading": "A CD is super thin, but there are tens of millions of them",
+        "steps": [
+          "A disc is barely a millimeter thick, so a thousand of them make a little over a meter. With tens of millions, the tower reaches tens of kilometers.",
+          "With about 70 million copies and 1 mm per disc: 70 million mm = 70 km.",
+          "With 67 million and 1.2 mm: 80.4 km. About nine times the height of Everest and well above where planes fly."
+        ]
+      },
+      "calc": {
+        "intro": "Every copy sold, one 1.2 mm CD on the pile.",
+        "rows": [
+          {
+            "label": "Copies sold",
+            "value": "67,000,000"
+          },
+          {
+            "label": "Thickness of a CD",
+            "value": "× 1.2 mm"
+          },
+          {
+            "label": "Millimeters in a kilometer",
+            "value": "÷ 1,000,000"
+          }
+        ],
+        "result": "Kilometers"
+      }
+    },
+    "jornada-2026-12-03-3": {
+      "revision": 1,
+      "tag": "Martian naps",
+      "title": "If your days were as long as a day on Mars, how many 20-minute naps could you take in a year with the extra time?",
+      "detail": "A Martian solar day against a 24-hour one, for 365 days. All the extra time goes to the couch in 20-minute naps.",
+      "unit": "naps",
+      "math": "NASA gives the Martian day 24.6597 h: 0.6597 h = 39.58 extra minutes every day. Over 365 days that's 14,447 minutes; divided by 20, about 722 naps.",
+      "assumptions": "Mean solar day on Mars (24.6597 h) versus 24 h. Year of 365 Earth days. 20-minute nap, set for the game.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "NASA · Mars Fact Sheet",
+          "fact": "Length of day: 24.6597 hours on Mars versus 24.0000 on Earth."
+        }
+      ],
+      "reasoning": {
+        "heading": "Forty minutes a day goes a long way",
+        "steps": [
+          "A Martian day lasts a little over 24 and a half hours: each one gives you almost forty extra minutes, two short naps.",
+          "With 40 extra minutes a day and 365 days: 14,600 minutes. Divided by 20, about 730 naps.",
+          "With the exact figure, 0.6597 h × 60 = 39.58 minutes a day; × 365 = 14,447 minutes; ÷ 20 = 722 naps. More than ten full days of extra rest."
+        ]
+      },
+      "calc": {
+        "intro": "The extra time in each Martian day, turned into naps.",
+        "rows": [
+          {
+            "label": "Extra hours per day",
+            "value": "0.6597 h"
+          },
+          {
+            "label": "Minutes in an hour",
+            "value": "× 60"
+          },
+          {
+            "label": "Days in a year",
+            "value": "× 365"
+          },
+          {
+            "label": "One nap",
+            "value": "÷ 20 min"
+          }
+        ],
+        "result": "Naps"
+      }
+    }
+  }
+}

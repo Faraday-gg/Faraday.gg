@@ -1,0 +1,1124 @@
+{
+  "idn-sh-sta-bass-zs": {
+    "es": "¿Cuánta gente tenía saneamiento básico en Indonesia?",
+    "title": "How many people had basic sanitation in Indonesia?",
+    "detail": "Counts access to an improved facility that is not shared with other households.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "WHO/UNICEF Joint Monitoring Programme (JMP) for Water Supply, Sanitation and Hygiene, World Health Organization (WHO), uri: washdata.org, publisher: WHO/UNICEF Joint Monitoring Programme (JMP) for Water Supply, Sanitation and Hygiene (washdata.org), date accessed: 2025-09-30, date published: 2025-08-25;\nUN Children's Fund (UNICEF), uri: washdata.org, note: WHO/UNICEF Joint Monitoring Programme (JMP) for Water Supply, Sanitation and Hygiene",
+      "license": "CC BY 4.0"
+    }
+  },
+  "per-bx-trf-pwkr-dt-gd-zs": {
+    "es": "¿Cuánto pesaba el dinero enviado desde el extranjero en Perú?",
+    "title": "How big a part of Peru's economy was money sent from abroad?",
+    "detail": "Measures personal remittances received, including personal transfers and workers' pay.",
+    "unit": "% of GDP",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "Staff estimates, World Bank (WB);\nIMF balance of payments data, International Monetary Fund (IMF);\nWorld Bank GDP estimates, World Bank (WB);\nOECD GDP estimates, Organisation for Economic Co-operation and Development (OECD)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "esp-sh-xpd-chex-gd-zs": {
+    "es": "¿Cuánta actividad económica representaba el gasto en salud en España?",
+    "title": "How much of the economy went to health spending in Spain?",
+    "detail": "Includes current public and private health spending, but not capital investment.",
+    "unit": "% of GDP",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "Global Health Expenditure Database, updated December 12th, 2025, World Health Organization (WHO), uri: https://apps.who.int/nha/database",
+      "license": "CC BY 4.0"
+    }
+  },
+  "mex-ag-yld-crel-kg": {
+    "es": "¿Cuánto cereal se cosechaba por hectárea en México?",
+    "title": "How much grain was harvested per hectare in Mexico?",
+    "detail": "Covers cereals harvested for dry grain, such as corn, wheat, and rice.",
+    "unit": "metric tons per hectare",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "FAO electronic files and web site, Food and Agriculture Organization of the United Nations (FAO), uri: https://www.fao.org/faostat/en/#data/QCL, publisher: Food and Agriculture Organization of the United Nations (FAO)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "gbr-fp-cpi-totl-zg": {
+    "es": "¿Cuánto subían los precios al consumidor en Reino Unido?",
+    "title": "How fast were consumer prices rising in the United Kingdom?",
+    "detail": "Measures the annual change in the cost of a basket of consumer goods. If the number drops below zero, that basket got cheaper.",
+    "unit": "% annual change",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "International Financial Statistics database, International Monetary Fund (IMF)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "chl-eg-elc-rnew-zs": {
+    "es": "¿Cuánta electricidad se generaba con renovables en Chile?",
+    "title": "How much electricity was generated from renewables in Chile?",
+    "detail": "Includes water, wind, and sun, among other sources. The percentage is of all electricity generated.",
+    "unit": "% of electricity generated",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "IEA Energy Statistics Data Browser, International Energy Agency (IEA), uri: https://www.iea.org/data-and-statistics/data-tools/energy-statistics-data-browser, publisher: International Energy Agency (IEA), date accessed: 2025-03-25",
+      "license": "CC BY 4.0"
+    }
+  },
+  "ind-sl-agr-empl-zs": {
+    "es": "¿Cuánta gente trabajaba en el campo o en la pesca en India?",
+    "title": "How many people worked in farming or fishing in India?",
+    "detail": "Out of everyone with a job, groups together crop farming, livestock, forestry, and fishing.",
+    "unit": "% of employment",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+      "license": "CC BY 4.0"
+    }
+  },
+  "col-sh-h2o-basw-zs": {
+    "es": "¿Cuánta gente tenía acceso básico a agua potable en Colombia?",
+    "title": "How many people had basic access to drinking water in Colombia?",
+    "detail": "The source is improved, and it takes no more than 30 minutes to get there, collect the water, and come back.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "WHO/UNICEF Joint Monitoring Programme (JMP) for Water Supply, Sanitation and Hygiene, World Health Organization (WHO), uri: washdata.org, publisher: WHO/UNICEF Joint Monitoring Programme (JMP) for Water Supply, Sanitation and Hygiene (washdata.org), date accessed: 2025-09-30, date published: 2025-08-25;\nUN Children's Fund (UNICEF), uri: washdata.org, note: WHO/UNICEF Joint Monitoring Programme (JMP) for Water Supply, Sanitation and Hygiene",
+      "license": "CC BY 4.0"
+    }
+  },
+  "usa-sh-xpd-chex-gd-zs": {
+    "es": "¿Cuánta actividad económica representaba el gasto en salud en Estados Unidos?",
+    "title": "How much of the economy went to health spending in the United States?",
+    "detail": "Includes current public and private health spending, but not capital investment.",
+    "unit": "% of GDP",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "Global Health Expenditure Database, updated December 12th, 2025, World Health Organization (WHO), uri: https://apps.who.int/nha/database",
+      "license": "CC BY 4.0"
+    }
+  },
+  "chn-it-cel-sets-p2": {
+    "es": "¿Cuántas líneas móviles había por cada 100 personas en China?",
+    "title": "How many cell phone lines were there for every 100 people in China?",
+    "detail": "One person can have several lines. The value can go above 100.",
+    "unit": "lines per 100 people",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "cri-ag-lnd-frst-zs": {
+    "es": "¿Qué parte de la superficie terrestre de Costa Rica era bosque?",
+    "title": "How much of Costa Rica's land area was forest?",
+    "detail": "Counts forest area as defined by the FAO. Excludes trees grown for farming and city parks.",
+    "unit": "% of land area",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "FAOSTAT, Food and Agriculture Organization of the United Nations (FAO), uri: https://www.fao.org/faostat/en/#data/RL, publisher: Food and Agriculture Organization of the United Nations (FAO)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "fra-sp-dyn-tfrt-in": {
+    "es": "¿Cuántos hijos por mujer indica la tasa de fecundidad de Francia?",
+    "title": "How many children per woman does France's fertility rate show?",
+    "detail": "The number sums up each year's rates by age. It's a hypothetical measure, not a count for one generation.",
+    "unit": "children per woman",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs);\nDemographic Statistics, Eurostat (ESTAT)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "mex-st-int-arvl": {
+    "es": "¿Cuántas llegadas de turistas internacionales registraba México?",
+    "title": "How many international tourist arrivals did Mexico record?",
+    "detail": "These are arrivals, not unique people. Depending on the national source, they may be recorded at the border or at lodgings.",
+    "unit": "million arrivals",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "Yearbook of Tourism Statistics, Compendium of Tourism Statistics and data files, UN Tourism",
+      "license": "CC BY 4.0"
+    }
+  },
+  "wld-sh-imm-meas": {
+    "es": "¿Qué parte de la infancia había recibido la vacuna del sarampión en el mundo?",
+    "title": "What share of young children in the world had received the measles vaccine?",
+    "detail": "This is the estimated coverage among children ages 12 to 23 months.",
+    "unit": "% of children ages 12–23 months",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Health Organization (WHO), uri: http://www.who.int/immunization/monitoring_surveillance/en/;\nUN Children's Fund (UNICEF), uri: https://data.unicef.org/topic/child-health/immunization/",
+      "license": "CC BY 4.0"
+    }
+  },
+  "bra-ag-lnd-frst-zs": {
+    "es": "¿Qué parte de la superficie terrestre de Brasil era bosque?",
+    "title": "How much of Brazil's land area was forest?",
+    "detail": "Counts forest area as defined by the FAO. Excludes trees grown for farming and city parks.",
+    "unit": "% of land area",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "FAOSTAT, Food and Agriculture Organization of the United Nations (FAO), uri: https://www.fao.org/faostat/en/#data/RL, publisher: Food and Agriculture Organization of the United Nations (FAO)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "gtm-eg-elc-accs-zs": {
+    "es": "¿A cuánta gente le llegaba la electricidad en Guatemala?",
+    "title": "How many people had electricity in Guatemala?",
+    "detail": "Measures access to electricity, either through the grid or from an off-grid source.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "SDG 7.1.1 Electrification Dataset, World Bank (WB), uri: https://trackingsdg7.esmap.org/downloads, note: Data is downloaded from ESMAP website. Data is released when a new Tracking SDG7 report is released., publisher: World Bank (WB), date accessed: 2024-05-16, date published: 2023",
+      "license": "CC BY 4.0"
+    }
+  },
+  "usa-sl-uem-totl-zs": {
+    "es": "¿Qué parte de la fuerza laboral buscaba empleo en Estados Unidos?",
+    "title": "What share of the labor force was looking for work in the United States?",
+    "detail": "Out of everyone who has a job or wants one, counts those who aren't working but are available and looking.",
+    "unit": "% of the labor force",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+      "license": "CC BY 4.0"
+    }
+  },
+  "esp-it-net-user-zs": {
+    "es": "¿Cuánta gente usaba Internet en España?",
+    "title": "How many people used the internet in Spain?",
+    "detail": "Counts people who had gone online in the previous three months, from anywhere.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU), uri: https://datahub.itu.int/",
+      "license": "CC BY 4.0"
+    }
+  },
+  "per-sh-dyn-mort": {
+    "es": "¿Cómo cambió la mortalidad antes de cumplir cinco años en Perú?",
+    "title": "How did mortality before age five change in Peru?",
+    "detail": "This is the estimated probability per thousand births, based on each year's mortality.",
+    "unit": "per 1,000 live births",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "UN Inter-agency Group for Child Mortality Estimation, UN Children's Fund (UNICEF), uri: www.childmortality.org, publisher: UNICEF, WHO, World Bank, United Nations Population Division;\nWorld Health Organization (WHO), uri: www.childmortality.org, note: UN Inter-agency Group for Child Mortality Estimation;\nWorld Bank (WB), uri: www.childmortality.org, note: UN Inter-agency Group for Child Mortality Estimation;\nUnited Nations (UN), uri: www.childmortality.org, note: UN Inter-agency Group for Child Mortality Estimation, publisher: UN Population Division",
+      "license": "CC BY 4.0"
+    }
+  },
+  "wld-sp-dyn-le00-in": {
+    "es": "¿Cómo cambió la esperanza de vida al nacer en el mundo?",
+    "title": "How did life expectancy at birth change in the world?",
+    "detail": "A newborn would live this many years if that year's mortality rates stayed the same.",
+    "unit": "years",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Population Prospects, United Nations (UN), uri: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs), note: Derived from male and female life expectancy at birth from sources such as statistical databases and publications from national statistical offices.;\nDemographic Statistics, Eurostat (ESTAT), note: Derived from male and female life expectancy at birth from sources such as Eurostat: Demographic Statistics.",
+      "license": "CC BY 4.0"
+    }
+  },
+  "ind-sp-pop-totl": {
+    "es": "¿Cuántas personas vivían en India?",
+    "title": "How many people lived in India?",
+    "detail": "This is the estimated resident population at the middle of each year.",
+    "unit": "million people",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Population Prospects, United Nations (UN), uri: https://population.un.org/wpp/, publisher: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs), uri: https://unstats.un.org/home/nso_sites/, publisher: National Statistical Offices;\nEurostat: Demographic Statistics, Eurostat (ESTAT), uri: https://ec.europa.eu/eurostat/data/database?node_code=earn_ses_monthly, publisher: Eurostat;\nPopulation and Vital Statistics Report (various years), United Nations (UN), uri: https://unstats.un.org, publisher: UN Statistics Division",
+      "license": "CC BY 4.0"
+    }
+  },
+  "arg-sh-xpd-oopc-ch-zs": {
+    "es": "¿Cuánto del gasto sanitario salía directamente del bolsillo en Argentina?",
+    "title": "How much health spending came straight out of people's pockets in Argentina?",
+    "detail": "Includes direct payments by households. Insurance premiums and contributions are counted separately.",
+    "unit": "% of current health spending",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "Global Health Expenditure Database, updated December 12th, 2025, World Health Organization (WHO), uri: http://apps.who.int/nha/database",
+      "license": "CC BY 4.0"
+    }
+  },
+  "mex-bx-trf-pwkr-dt-gd-zs": {
+    "es": "¿Cuánto pesaba el dinero enviado desde el extranjero en México?",
+    "title": "How big a part of Mexico's economy was money sent from abroad?",
+    "detail": "Measures personal remittances received, including personal transfers and workers' pay.",
+    "unit": "% of GDP",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "Staff estimates, World Bank (WB);\nIMF balance of payments data, International Monetary Fund (IMF);\nWorld Bank GDP estimates, World Bank (WB);\nOECD GDP estimates, Organisation for Economic Co-operation and Development (OECD)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "esp-sp-dyn-le00-in": {
+    "es": "¿Cómo cambió la esperanza de vida al nacer en España?",
+    "title": "How did life expectancy at birth change in Spain?",
+    "detail": "A newborn would live this many years if that year's mortality rates stayed the same.",
+    "unit": "years",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Population Prospects, United Nations (UN), uri: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs), note: Derived from male and female life expectancy at birth from sources such as statistical databases and publications from national statistical offices.;\nDemographic Statistics, Eurostat (ESTAT), note: Derived from male and female life expectancy at birth from sources such as Eurostat: Demographic Statistics.",
+      "license": "CC BY 4.0"
+    }
+  },
+  "bra-sh-sta-bass-zs": {
+    "es": "¿Cuánta gente tenía saneamiento básico en Brasil?",
+    "title": "How many people had basic sanitation in Brazil?",
+    "detail": "Counts access to an improved facility that is not shared with other households.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "WHO/UNICEF Joint Monitoring Programme (JMP) for Water Supply, Sanitation and Hygiene, World Health Organization (WHO), uri: washdata.org, publisher: WHO/UNICEF Joint Monitoring Programme (JMP) for Water Supply, Sanitation and Hygiene (washdata.org), date accessed: 2025-09-30, date published: 2025-08-25;\nUN Children's Fund (UNICEF), uri: washdata.org, note: WHO/UNICEF Joint Monitoring Programme (JMP) for Water Supply, Sanitation and Hygiene",
+      "license": "CC BY 4.0"
+    }
+  },
+  "jpn-is-air-psgr": {
+    "es": "¿Cuántos pasajeros transportaban las aerolíneas registradas en Japón?",
+    "title": "How many passengers flew on airlines registered in Japan?",
+    "detail": "Adds up domestic and international trips. The same person can count several times.",
+    "unit": "million passengers",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "Civil Aviation Statistics of the World, International Civil Aviation Organization (ICAO), uri: https://data.icao.int/newdataplus/#:~:text=ICAO%20data%20is%20comprised%20of,information%20about%20commercial%20air%20carriers;\nICAO Staff estimates, International Civil Aviation Organization (ICAO), uri: https://data.icao.int/newdataplus/#:~:text=ICAO%20data%20is%20comprised%20of,information%20about%20commercial%20air%20carriers",
+      "license": "CC BY 4.0"
+    }
+  },
+  "esp-st-int-arvl": {
+    "es": "¿Cuántas llegadas de turistas internacionales registraba España?",
+    "title": "How many international tourist arrivals did Spain record?",
+    "detail": "These are arrivals, not unique people. Depending on the national source, they may be recorded at the border or at lodgings.",
+    "unit": "million arrivals",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "Yearbook of Tourism Statistics, Compendium of Tourism Statistics and data files, UN Tourism",
+      "license": "CC BY 4.0"
+    }
+  },
+  "fra-st-int-arvl": {
+    "es": "¿Cuántas llegadas de turistas internacionales registraba Francia?",
+    "title": "How many international tourist arrivals did France record?",
+    "detail": "These are arrivals, not unique people. Depending on the national source, they may be recorded at the border or at lodgings.",
+    "unit": "million arrivals",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "Yearbook of Tourism Statistics, Compendium of Tourism Statistics and data files, UN Tourism",
+      "license": "CC BY 4.0"
+    }
+  },
+  "esp-eg-elc-rnew-zs": {
+    "es": "¿Cuánta electricidad se generaba con renovables en España?",
+    "title": "How much electricity was generated from renewables in Spain?",
+    "detail": "Includes water, wind, and sun, among other sources. The percentage is of all electricity generated.",
+    "unit": "% of electricity generated",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "IEA Energy Statistics Data Browser, International Energy Agency (IEA), uri: https://www.iea.org/data-and-statistics/data-tools/energy-statistics-data-browser, publisher: International Energy Agency (IEA), date accessed: 2025-03-25",
+      "license": "CC BY 4.0"
+    }
+  },
+  "ind-sh-xpd-oopc-ch-zs": {
+    "es": "¿Cuánto del gasto sanitario salía directamente del bolsillo en India?",
+    "title": "How much health spending came straight out of people's pockets in India?",
+    "detail": "Includes direct payments by households. Insurance premiums and contributions are counted separately.",
+    "unit": "% of current health spending",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "Global Health Expenditure Database, updated December 12th, 2025, World Health Organization (WHO), uri: http://apps.who.int/nha/database",
+      "license": "CC BY 4.0"
+    }
+  },
+  "chn-en-ghg-co2-pc-ce-ar5": {
+    "es": "¿Cuánto CO₂ se emitía por habitante en China?",
+    "title": "How much CO₂ was emitted per person in China?",
+    "detail": "Divides CO₂ emissions by population. Excludes forestry and land-use change.",
+    "unit": "metric tons of CO₂ per person",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "EDGAR (Emissions Database for Global Atmospheric Research) Community GHG Database, Joint Research Centre (JRC) - European Commission, uri: https://edgar.jrc.ec.europa.eu/dataset_ghg2024, publisher: JRC European Commission, date published: 2024;\nInternational Energy Agency (IEA), uri: https://edgar.jrc.ec.europa.eu/dataset_ghg2024, publisher: JRC European Commission, date published: 2024",
+      "license": "CC BY 4.0"
+    }
+  },
+  "chl-sl-emp-totl-sp-fe-zs": {
+    "es": "¿Cómo cambió la proporción de mujeres adultas con empleo en Chile?",
+    "title": "How did the share of adult women with jobs change in Chile?",
+    "detail": "Counts women ages 15 and over with a job, out of all women in that age group.",
+    "unit": "% of women ages 15 and over",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+      "license": "CC BY 4.0"
+    }
+  },
+  "esp-en-pop-dnst": {
+    "es": "¿Cuán concentrada estaba la población de España?",
+    "title": "How densely populated was Spain?",
+    "detail": "Divides the number of inhabitants by land area, not counting inland waters.",
+    "unit": "people per km²",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "FAO population estimates, Food and Agriculture Organization of the United Nations (FAO), publisher: Food and Agriculture Organization of the United Nations (FAO);\nWorld Bank population estimates, World Bank (WB), publisher: World Bank (WB)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "esp-nv-ind-manf-zs": {
+    "es": "¿Qué peso tenía la industria manufacturera en España?",
+    "title": "How big a part of Spain's economy was manufacturing?",
+    "detail": "Measures the value added by turning materials into products, after subtracting production inputs.",
+    "unit": "% of GDP",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "Country official statistics, National Statistical Offices (NSOs);\nNational Accounts data files, Central Banks;\nStaff estimates, World Bank (WB)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "kor-sh-xpd-oopc-ch-zs": {
+    "es": "¿Cuánto del gasto sanitario salía directamente del bolsillo en Corea del Sur?",
+    "title": "How much health spending came straight out of people's pockets in South Korea?",
+    "detail": "Includes direct payments by households. Insurance premiums and contributions are counted separately.",
+    "unit": "% of current health spending",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "Global Health Expenditure Database, updated December 12th, 2025, World Health Organization (WHO), uri: http://apps.who.int/nha/database",
+      "license": "CC BY 4.0"
+    }
+  },
+  "col-sp-dyn-cbrt-in": {
+    "es": "¿Cuántos bebés nacían al año por cada 1.000 habitantes en Colombia?",
+    "title": "How many babies were born each year per 1,000 people in Colombia?",
+    "detail": "The rate divides the year's births by the estimated population at the middle of that year.",
+    "unit": "births per 1,000 people",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs);\nDemographic Statistics, Eurostat (ESTAT);\nPopulation and Vital Statistics Report (various years), United Nations (UN), publisher: UN Statistical Division",
+      "license": "CC BY 4.0"
+    }
+  },
+  "ken-it-cel-sets-p2": {
+    "es": "¿Cuántas líneas móviles había por cada 100 personas en Kenia?",
+    "title": "How many cell phone lines were there for every 100 people in Kenya?",
+    "detail": "One person can have several lines. The value can go above 100.",
+    "unit": "lines per 100 people",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "deu-sl-emp-totl-sp-fe-zs": {
+    "es": "¿Cómo cambió la proporción de mujeres adultas con empleo en Alemania?",
+    "title": "How did the share of adult women with jobs change in Germany?",
+    "detail": "Counts women ages 15 and over with a job, out of all women in that age group.",
+    "unit": "% of women ages 15 and over",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+      "license": "CC BY 4.0"
+    }
+  },
+  "usa-ag-yld-crel-kg": {
+    "es": "¿Cuánto cereal se cosechaba por hectárea en Estados Unidos?",
+    "title": "How much grain was harvested per hectare in the United States?",
+    "detail": "Covers cereals harvested for dry grain, such as corn, wheat, and rice.",
+    "unit": "metric tons per hectare",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "FAO electronic files and web site, Food and Agriculture Organization of the United Nations (FAO), uri: https://www.fao.org/faostat/en/#data/QCL, publisher: Food and Agriculture Organization of the United Nations (FAO)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "chl-sh-xpd-chex-gd-zs": {
+    "es": "¿Cuánta actividad económica representaba el gasto en salud en Chile?",
+    "title": "How much of the economy went to health spending in Chile?",
+    "detail": "Includes current public and private health spending, but not capital investment.",
+    "unit": "% of GDP",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "Global Health Expenditure Database, updated December 12th, 2025, World Health Organization (WHO), uri: https://apps.who.int/nha/database",
+      "license": "CC BY 4.0"
+    }
+  },
+  "ind-sh-h2o-basw-zs": {
+    "es": "¿Cuánta gente tenía acceso básico a agua potable en India?",
+    "title": "How many people had basic access to drinking water in India?",
+    "detail": "The source is improved, and it takes no more than 30 minutes to get there, collect the water, and come back.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "WHO/UNICEF Joint Monitoring Programme (JMP) for Water Supply, Sanitation and Hygiene, World Health Organization (WHO), uri: washdata.org, publisher: WHO/UNICEF Joint Monitoring Programme (JMP) for Water Supply, Sanitation and Hygiene (washdata.org), date accessed: 2025-09-30, date published: 2025-08-25;\nUN Children's Fund (UNICEF), uri: washdata.org, note: WHO/UNICEF Joint Monitoring Programme (JMP) for Water Supply, Sanitation and Hygiene",
+      "license": "CC BY 4.0"
+    }
+  },
+  "bra-eg-use-elec-kh-pc": {
+    "es": "¿Cuánta electricidad se consumía por persona en Brasil?",
+    "title": "How much electricity was used per person in Brazil?",
+    "detail": "Divides the whole country's electricity use by its population. It also counts what stores and industry use.",
+    "unit": "kWh per person",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "IEA Energy Statistics Data Browser, International Energy Agency (IEA), uri: https://www.iea.org/data-and-statistics/data-tools/energy-statistics-data-browser, publisher: International Energy Agency (IEA), date accessed: 2025-03-25",
+      "license": "CC BY 4.0"
+    }
+  },
+  "kor-it-net-bbnd-p2": {
+    "es": "¿Cómo se extendió la banda ancha fija en Corea del Sur?",
+    "title": "How did fixed broadband spread in South Korea?",
+    "detail": "Counts fixed connections, such as fiber or cable. Excludes mobile data.",
+    "unit": "connections per 100 people",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "usa-en-ghg-co2-pc-ce-ar5": {
+    "es": "¿Cuánto CO₂ se emitía por habitante en Estados Unidos?",
+    "title": "How much CO₂ was emitted per person in the United States?",
+    "detail": "Divides CO₂ emissions by population. Excludes forestry and land-use change.",
+    "unit": "metric tons of CO₂ per person",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "EDGAR (Emissions Database for Global Atmospheric Research) Community GHG Database, Joint Research Centre (JRC) - European Commission, uri: https://edgar.jrc.ec.europa.eu/dataset_ghg2024, publisher: JRC European Commission, date published: 2024;\nInternational Energy Agency (IEA), uri: https://edgar.jrc.ec.europa.eu/dataset_ghg2024, publisher: JRC European Commission, date published: 2024",
+      "license": "CC BY 4.0"
+    }
+  },
+  "esp-eg-use-elec-kh-pc": {
+    "es": "¿Cuánta electricidad se consumía por persona en España?",
+    "title": "How much electricity was used per person in Spain?",
+    "detail": "Divides the whole country's electricity use by its population. It also counts what stores and industry use.",
+    "unit": "kWh per person",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "IEA Energy Statistics Data Browser, International Energy Agency (IEA), uri: https://www.iea.org/data-and-statistics/data-tools/energy-statistics-data-browser, publisher: International Energy Agency (IEA), date accessed: 2025-03-25",
+      "license": "CC BY 4.0"
+    }
+  },
+  "bra-ag-prd-food-xd": {
+    "es": "¿Cómo cambió la producción de alimentos en Brasil?",
+    "title": "How did food production change in Brazil?",
+    "detail": "The index weights foods by their value. A score of 100 equals the 2014 to 2016 average.",
+    "unit": "index (2014–2016 = 100)",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "FAO electronic files and web site, Food and Agriculture Organization of the United Nations (FAO), publisher: Food and Agriculture Organization of the United Nations (FAO)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "wld-ag-lnd-frst-zs": {
+    "es": "¿Qué parte de la superficie terrestre del mundo era bosque?",
+    "title": "How much of the world's land area was forest?",
+    "detail": "Counts forest area as defined by the FAO. Excludes trees grown for farming and city parks.",
+    "unit": "% of land area",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "FAOSTAT, Food and Agriculture Organization of the United Nations (FAO), uri: https://www.fao.org/faostat/en/#data/RL, publisher: Food and Agriculture Organization of the United Nations (FAO)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "mex-sh-imm-meas": {
+    "es": "¿Qué parte de la infancia había recibido la vacuna del sarampión en México?",
+    "title": "What share of young children in Mexico had received the measles vaccine?",
+    "detail": "This is the estimated coverage among children ages 12 to 23 months.",
+    "unit": "% of children ages 12–23 months",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Health Organization (WHO), uri: http://www.who.int/immunization/monitoring_surveillance/en/;\nUN Children's Fund (UNICEF), uri: https://data.unicef.org/topic/child-health/immunization/",
+      "license": "CC BY 4.0"
+    }
+  },
+  "esp-en-ghg-co2-pc-ce-ar5": {
+    "es": "¿Cuánto CO₂ se emitía por habitante en España?",
+    "title": "How much CO₂ was emitted per person in Spain?",
+    "detail": "Divides CO₂ emissions by population. Excludes forestry and land-use change.",
+    "unit": "metric tons of CO₂ per person",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "EDGAR (Emissions Database for Global Atmospheric Research) Community GHG Database, Joint Research Centre (JRC) - European Commission, uri: https://edgar.jrc.ec.europa.eu/dataset_ghg2024, publisher: JRC European Commission, date published: 2024;\nInternational Energy Agency (IEA), uri: https://edgar.jrc.ec.europa.eu/dataset_ghg2024, publisher: JRC European Commission, date published: 2024",
+      "license": "CC BY 4.0"
+    }
+  },
+  "per-sl-agr-empl-zs": {
+    "es": "¿Cuánta gente trabajaba en el campo o en la pesca en Perú?",
+    "title": "How many people worked in farming or fishing in Peru?",
+    "detail": "Out of everyone with a job, groups together crop farming, livestock, forestry, and fishing.",
+    "unit": "% of employment",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+      "license": "CC BY 4.0"
+    }
+  },
+  "wld-ny-gdp-mktp-cd": {
+    "es": "¿Cómo cambió el tamaño de la economía del mundo?",
+    "title": "How did the size of the world's economy change?",
+    "detail": "GDP is in each year's dollars. The series also reflects the effect of prices and exchange rates.",
+    "unit": "billion current US dollars",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "Country official statistics, National Statistical Organizations and/or Central Banks;\nNational Accounts data files, Organisation for Economic Co-operation and Development (OECD);\nStaff estimates, World Bank (WB)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "esp-sp-urb-totl-in-zs": {
+    "es": "¿Qué parte de la población de España vivía en ciudades?",
+    "title": "What share of Spain's population lived in cities?",
+    "detail": "Each country defines what it considers an urban area.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Urbanization Prospects, United Nations (UN), uri: https://population.un.org/wup/, note: United Nations Population Division's World Urbanization Prospects, National definitions, publisher: UN Population Division",
+      "license": "CC BY 4.0"
+    }
+  },
+  "col-it-cel-sets-p2": {
+    "es": "¿Cuántas líneas móviles había por cada 100 personas en Colombia?",
+    "title": "How many cell phone lines were there for every 100 people in Colombia?",
+    "detail": "One person can have several lines. The value can go above 100.",
+    "unit": "lines per 100 people",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "mex-is-air-psgr": {
+    "es": "¿Cuántos pasajeros transportaban las aerolíneas registradas en México?",
+    "title": "How many passengers flew on airlines registered in Mexico?",
+    "detail": "Adds up domestic and international trips. The same person can count several times.",
+    "unit": "million passengers",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "Civil Aviation Statistics of the World, International Civil Aviation Organization (ICAO), uri: https://data.icao.int/newdataplus/#:~:text=ICAO%20data%20is%20comprised%20of,information%20about%20commercial%20air%20carriers;\nICAO Staff estimates, International Civil Aviation Organization (ICAO), uri: https://data.icao.int/newdataplus/#:~:text=ICAO%20data%20is%20comprised%20of,information%20about%20commercial%20air%20carriers",
+      "license": "CC BY 4.0"
+    }
+  },
+  "esp-it-net-bbnd-p2": {
+    "es": "¿Cómo se extendió la banda ancha fija en España?",
+    "title": "How did fixed broadband spread in Spain?",
+    "detail": "Counts fixed connections, such as fiber or cable. Excludes mobile data.",
+    "unit": "connections per 100 people",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "ind-it-net-user-zs": {
+    "es": "¿Cuánta gente usaba Internet en India?",
+    "title": "How many people used the internet in India?",
+    "detail": "Counts people who had gone online in the previous three months, from anywhere.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU), uri: https://datahub.itu.int/",
+      "license": "CC BY 4.0"
+    }
+  },
+  "mex-nv-ind-manf-zs": {
+    "es": "¿Qué peso tenía la industria manufacturera en México?",
+    "title": "How big a part of Mexico's economy was manufacturing?",
+    "detail": "Measures the value added by turning materials into products, after subtracting production inputs.",
+    "unit": "% of GDP",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "Country official statistics, National Statistical Offices (NSOs);\nNational Accounts data files, Central Banks;\nStaff estimates, World Bank (WB)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "ind-sh-dyn-mort": {
+    "es": "¿Cómo cambió la mortalidad antes de cumplir cinco años en India?",
+    "title": "How did mortality before age five change in India?",
+    "detail": "This is the estimated probability per thousand births, based on each year's mortality.",
+    "unit": "per 1,000 live births",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "UN Inter-agency Group for Child Mortality Estimation, UN Children's Fund (UNICEF), uri: www.childmortality.org, publisher: UNICEF, WHO, World Bank, United Nations Population Division;\nWorld Health Organization (WHO), uri: www.childmortality.org, note: UN Inter-agency Group for Child Mortality Estimation;\nWorld Bank (WB), uri: www.childmortality.org, note: UN Inter-agency Group for Child Mortality Estimation;\nUnited Nations (UN), uri: www.childmortality.org, note: UN Inter-agency Group for Child Mortality Estimation, publisher: UN Population Division",
+      "license": "CC BY 4.0"
+    }
+  },
+  "nld-en-pop-dnst": {
+    "es": "¿Cuán concentrada estaba la población de Países Bajos?",
+    "title": "How densely populated was the Netherlands?",
+    "detail": "Divides the number of inhabitants by land area, not counting inland waters.",
+    "unit": "people per km²",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "FAO population estimates, Food and Agriculture Organization of the United Nations (FAO), publisher: Food and Agriculture Organization of the United Nations (FAO);\nWorld Bank population estimates, World Bank (WB), publisher: World Bank (WB)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "chn-ny-gdp-mktp-cd": {
+    "es": "¿Cómo cambió el tamaño de la economía de China?",
+    "title": "How did the size of China's economy change?",
+    "detail": "GDP is in each year's dollars. The series also reflects the effect of prices and exchange rates.",
+    "unit": "billion current US dollars",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "Country official statistics, National Statistical Organizations and/or Central Banks;\nNational Accounts data files, Organisation for Economic Co-operation and Development (OECD);\nStaff estimates, World Bank (WB)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "mex-it-net-user-zs": {
+    "es": "¿Cuánta gente usaba Internet en México?",
+    "title": "How many people used the internet in Mexico?",
+    "detail": "Counts people who had gone online in the previous three months, from anywhere.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU), uri: https://datahub.itu.int/",
+      "license": "CC BY 4.0"
+    }
+  },
+  "bra-sp-dyn-le00-in": {
+    "es": "¿Cómo cambió la esperanza de vida al nacer en Brasil?",
+    "title": "How did life expectancy at birth change in Brazil?",
+    "detail": "A newborn would live this many years if that year's mortality rates stayed the same.",
+    "unit": "years",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Population Prospects, United Nations (UN), uri: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs), note: Derived from male and female life expectancy at birth from sources such as statistical databases and publications from national statistical offices.;\nDemographic Statistics, Eurostat (ESTAT), note: Derived from male and female life expectancy at birth from sources such as Eurostat: Demographic Statistics.",
+      "license": "CC BY 4.0"
+    }
+  },
+  "per-sp-urb-totl-in-zs": {
+    "es": "¿Qué parte de la población de Perú vivía en ciudades?",
+    "title": "What share of Peru's population lived in cities?",
+    "detail": "Each country defines what it considers an urban area.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Urbanization Prospects, United Nations (UN), uri: https://population.un.org/wup/, note: United Nations Population Division's World Urbanization Prospects, National definitions, publisher: UN Population Division",
+      "license": "CC BY 4.0"
+    }
+  },
+  "jpn-sp-pop-65up-to-zs": {
+    "es": "¿Qué porcentaje de la gente tenía 65 años o más en Japón?",
+    "title": "What percentage of people were 65 or older in Japan?",
+    "detail": "The series shows the group's share of the total population, including those who are still working.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Population Prospects, United Nations (UN), publisher: UN Population Division",
+      "license": "CC BY 4.0"
+    }
+  },
+  "chl-ny-gdp-mktp-cd": {
+    "es": "¿Cómo cambió el tamaño de la economía de Chile?",
+    "title": "How did the size of Chile's economy change?",
+    "detail": "GDP is in each year's dollars. The series also reflects the effect of prices and exchange rates.",
+    "unit": "billion current US dollars",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "Country official statistics, National Statistical Organizations and/or Central Banks;\nNational Accounts data files, Organisation for Economic Co-operation and Development (OECD);\nStaff estimates, World Bank (WB)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "esp-fp-cpi-totl-zg": {
+    "es": "¿Cuánto subían los precios al consumidor en España?",
+    "title": "How fast were consumer prices rising in Spain?",
+    "detail": "Measures the annual change in the cost of a basket of consumer goods. If the number drops below zero, that basket got cheaper.",
+    "unit": "% annual change",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "International Financial Statistics database, International Monetary Fund (IMF)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "chn-sp-urb-totl-in-zs": {
+    "es": "¿Qué parte de la población de China vivía en ciudades?",
+    "title": "What share of China's population lived in cities?",
+    "detail": "Each country defines what it considers an urban area.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Urbanization Prospects, United Nations (UN), uri: https://population.un.org/wup/, note: United Nations Population Division's World Urbanization Prospects, National definitions, publisher: UN Population Division",
+      "license": "CC BY 4.0"
+    }
+  },
+  "esp-ag-yld-crel-kg": {
+    "es": "¿Cuánto cereal se cosechaba por hectárea en España?",
+    "title": "How much grain was harvested per hectare in Spain?",
+    "detail": "Covers cereals harvested for dry grain, such as corn, wheat, and rice.",
+    "unit": "metric tons per hectare",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "FAO electronic files and web site, Food and Agriculture Organization of the United Nations (FAO), uri: https://www.fao.org/faostat/en/#data/QCL, publisher: Food and Agriculture Organization of the United Nations (FAO)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "sgp-ne-exp-gnfs-zs": {
+    "es": "¿Cuánto pesaban las exportaciones en la economía de Singapur?",
+    "title": "How big were exports compared with Singapore's economy?",
+    "detail": "Includes goods and services sold abroad. They can exceed GDP in very open economies.",
+    "unit": "% of GDP",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "Country official statistics, National Statistical Offices (NSOs);\nNational Accounts data files, Central Banks;\nStaff estimates, World Bank (WB)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "gtm-bx-trf-pwkr-dt-gd-zs": {
+    "es": "¿Cuánto pesaba el dinero enviado desde el extranjero en Guatemala?",
+    "title": "How big a part of Guatemala's economy was money sent from abroad?",
+    "detail": "Measures personal remittances received, including personal transfers and workers' pay.",
+    "unit": "% of GDP",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "Staff estimates, World Bank (WB);\nIMF balance of payments data, International Monetary Fund (IMF);\nWorld Bank GDP estimates, World Bank (WB);\nOECD GDP estimates, Organisation for Economic Co-operation and Development (OECD)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "esp-is-air-psgr": {
+    "es": "¿Cuántos pasajeros transportaban las aerolíneas registradas en España?",
+    "title": "How many passengers flew on airlines registered in Spain?",
+    "detail": "Adds up domestic and international trips. The same person can count several times.",
+    "unit": "million passengers",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "Civil Aviation Statistics of the World, International Civil Aviation Organization (ICAO), uri: https://data.icao.int/newdataplus/#:~:text=ICAO%20data%20is%20comprised%20of,information%20about%20commercial%20air%20carriers;\nICAO Staff estimates, International Civil Aviation Organization (ICAO), uri: https://data.icao.int/newdataplus/#:~:text=ICAO%20data%20is%20comprised%20of,information%20about%20commercial%20air%20carriers",
+      "license": "CC BY 4.0"
+    }
+  },
+  "isl-eg-fec-rnew-zs": {
+    "es": "¿Cuánto del consumo de energía en Islandia venía de fuentes renovables?",
+    "title": "How much of the energy used in Iceland came from renewable sources?",
+    "detail": "Includes end uses such as transportation and heating, as well as electricity.",
+    "unit": "% of final energy consumption",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "IEA Energy Statistics Data Browser, International Energy Agency (IEA), uri: https://www.iea.org/data-and-statistics/data-tools/energy-statistics-data-browser, publisher: International Energy Agency (IEA), date accessed: 2025-03-25",
+      "license": "CC BY 4.0"
+    }
+  },
+  "wld-ag-prd-food-xd": {
+    "es": "¿Cómo cambió la producción de alimentos en el mundo?",
+    "title": "How did food production change in the world?",
+    "detail": "The index weights foods by their value. A score of 100 equals the 2014 to 2016 average.",
+    "unit": "index (2014–2016 = 100)",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "FAO electronic files and web site, Food and Agriculture Organization of the United Nations (FAO), publisher: Food and Agriculture Organization of the United Nations (FAO)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "mex-ne-exp-gnfs-zs": {
+    "es": "¿Cuánto pesaban las exportaciones en la economía de México?",
+    "title": "How big were exports compared with Mexico's economy?",
+    "detail": "Includes goods and services sold abroad. They can exceed GDP in very open economies.",
+    "unit": "% of GDP",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "Country official statistics, National Statistical Offices (NSOs);\nNational Accounts data files, Central Banks;\nStaff estimates, World Bank (WB)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "sgp-en-pop-dnst": {
+    "es": "¿Cuán concentrada estaba la población de Singapur?",
+    "title": "How densely populated was Singapore?",
+    "detail": "Divides the number of inhabitants by land area, not counting inland waters.",
+    "unit": "people per km²",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "FAO population estimates, Food and Agriculture Organization of the United Nations (FAO), publisher: Food and Agriculture Organization of the United Nations (FAO);\nWorld Bank population estimates, World Bank (WB), publisher: World Bank (WB)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "chl-sp-dyn-tfrt-in": {
+    "es": "¿Cuántos hijos por mujer indica la tasa de fecundidad de Chile?",
+    "title": "How many children per woman does Chile's fertility rate show?",
+    "detail": "The number sums up each year's rates by age. It's a hypothetical measure, not a count for one generation.",
+    "unit": "children per woman",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs);\nDemographic Statistics, Eurostat (ESTAT)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "arg-ag-prd-food-xd": {
+    "es": "¿Cómo cambió la producción de alimentos en Argentina?",
+    "title": "How did food production change in Argentina?",
+    "detail": "The index weights foods by their value. A score of 100 equals the 2014 to 2016 average.",
+    "unit": "index (2014–2016 = 100)",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "FAO electronic files and web site, Food and Agriculture Organization of the United Nations (FAO), publisher: Food and Agriculture Organization of the United Nations (FAO)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "jpn-sp-pop-totl": {
+    "es": "¿Cuántas personas vivían en Japón?",
+    "title": "How many people lived in Japan?",
+    "detail": "This is the estimated resident population at the middle of each year.",
+    "unit": "million people",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Population Prospects, United Nations (UN), uri: https://population.un.org/wpp/, publisher: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs), uri: https://unstats.un.org/home/nso_sites/, publisher: National Statistical Offices;\nEurostat: Demographic Statistics, Eurostat (ESTAT), uri: https://ec.europa.eu/eurostat/data/database?node_code=earn_ses_monthly, publisher: Eurostat;\nPopulation and Vital Statistics Report (various years), United Nations (UN), uri: https://unstats.un.org, publisher: UN Statistics Division",
+      "license": "CC BY 4.0"
+    }
+  },
+  "kor-sp-dyn-tfrt-in": {
+    "es": "¿Cuántos hijos por mujer indica la tasa de fecundidad de Corea del Sur?",
+    "title": "How many children per woman does South Korea's fertility rate show?",
+    "detail": "The number sums up each year's rates by age. It's a hypothetical measure, not a count for one generation.",
+    "unit": "children per woman",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs);\nDemographic Statistics, Eurostat (ESTAT)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "usa-sp-dyn-cbrt-in": {
+    "es": "¿Cuántos bebés nacían al año por cada 1.000 habitantes en Estados Unidos?",
+    "title": "How many babies were born each year per 1,000 people in the United States?",
+    "detail": "The rate divides the year's births by the estimated population at the middle of that year.",
+    "unit": "births per 1,000 people",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs);\nDemographic Statistics, Eurostat (ESTAT);\nPopulation and Vital Statistics Report (various years), United Nations (UN), publisher: UN Statistical Division",
+      "license": "CC BY 4.0"
+    }
+  },
+  "ind-eg-elc-accs-zs": {
+    "es": "¿A cuánta gente le llegaba la electricidad en India?",
+    "title": "How many people had electricity in India?",
+    "detail": "Measures access to electricity, either through the grid or from an off-grid source.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "SDG 7.1.1 Electrification Dataset, World Bank (WB), uri: https://trackingsdg7.esmap.org/downloads, note: Data is downloaded from ESMAP website. Data is released when a new Tracking SDG7 report is released., publisher: World Bank (WB), date accessed: 2024-05-16, date published: 2023",
+      "license": "CC BY 4.0"
+    }
+  },
+  "nor-eg-use-elec-kh-pc": {
+    "es": "¿Cuánta electricidad se consumía por persona en Noruega?",
+    "title": "How much electricity was used per person in Norway?",
+    "detail": "Divides the whole country's electricity use by its population. It also counts what stores and industry use.",
+    "unit": "kWh per person",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "IEA Energy Statistics Data Browser, International Energy Agency (IEA), uri: https://www.iea.org/data-and-statistics/data-tools/energy-statistics-data-browser, publisher: International Energy Agency (IEA), date accessed: 2025-03-25",
+      "license": "CC BY 4.0"
+    }
+  },
+  "ind-sh-sta-bass-zs": {
+    "es": "¿Cuánta gente tenía saneamiento básico en India?",
+    "title": "How many people had basic sanitation in India?",
+    "detail": "Counts access to an improved facility that is not shared with other households.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "WHO/UNICEF Joint Monitoring Programme (JMP) for Water Supply, Sanitation and Hygiene, World Health Organization (WHO), uri: washdata.org, publisher: WHO/UNICEF Joint Monitoring Programme (JMP) for Water Supply, Sanitation and Hygiene (washdata.org), date accessed: 2025-09-30, date published: 2025-08-25;\nUN Children's Fund (UNICEF), uri: washdata.org, note: WHO/UNICEF Joint Monitoring Programme (JMP) for Water Supply, Sanitation and Hygiene",
+      "license": "CC BY 4.0"
+    }
+  },
+  "deu-eg-fec-rnew-zs": {
+    "es": "¿Cuánto del consumo de energía en Alemania venía de fuentes renovables?",
+    "title": "How much of the energy used in Germany came from renewable sources?",
+    "detail": "Includes end uses such as transportation and heating, as well as electricity.",
+    "unit": "% of final energy consumption",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "IEA Energy Statistics Data Browser, International Energy Agency (IEA), uri: https://www.iea.org/data-and-statistics/data-tools/energy-statistics-data-browser, publisher: International Energy Agency (IEA), date accessed: 2025-03-25",
+      "license": "CC BY 4.0"
+    }
+  },
+  "ecu-sh-imm-meas": {
+    "es": "¿Qué parte de la infancia había recibido la vacuna del sarampión en Ecuador?",
+    "title": "What share of young children in Ecuador had received the measles vaccine?",
+    "detail": "This is the estimated coverage among children ages 12 to 23 months.",
+    "unit": "% of children ages 12–23 months",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Health Organization (WHO), uri: http://www.who.int/immunization/monitoring_surveillance/en/;\nUN Children's Fund (UNICEF), uri: https://data.unicef.org/topic/child-health/immunization/",
+      "license": "CC BY 4.0"
+    }
+  },
+  "esp-sl-emp-totl-sp-fe-zs": {
+    "es": "¿Cómo cambió la proporción de mujeres adultas con empleo en España?",
+    "title": "How did the share of adult women with jobs change in Spain?",
+    "detail": "Counts women ages 15 and over with a job, out of all women in that age group.",
+    "unit": "% of women ages 15 and over",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+      "license": "CC BY 4.0"
+    }
+  },
+  "mex-sp-pop-totl": {
+    "es": "¿Cuántas personas vivían en México?",
+    "title": "How many people lived in Mexico?",
+    "detail": "This is the estimated resident population at the middle of each year.",
+    "unit": "million people",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Population Prospects, United Nations (UN), uri: https://population.un.org/wpp/, publisher: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs), uri: https://unstats.un.org/home/nso_sites/, publisher: National Statistical Offices;\nEurostat: Demographic Statistics, Eurostat (ESTAT), uri: https://ec.europa.eu/eurostat/data/database?node_code=earn_ses_monthly, publisher: Eurostat;\nPopulation and Vital Statistics Report (various years), United Nations (UN), uri: https://unstats.un.org, publisher: UN Statistics Division",
+      "license": "CC BY 4.0"
+    }
+  },
+  "ita-sp-pop-65up-to-zs": {
+    "es": "¿Qué porcentaje de la gente tenía 65 años o más en Italia?",
+    "title": "What percentage of people were 65 or older in Italy?",
+    "detail": "The series shows the group's share of the total population, including those who are still working.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Population Prospects, United Nations (UN), publisher: UN Population Division",
+      "license": "CC BY 4.0"
+    }
+  },
+  "ken-sl-agr-empl-zs": {
+    "es": "¿Cuánta gente trabajaba en el campo o en la pesca en Kenia?",
+    "title": "How many people worked in farming or fishing in Kenya?",
+    "detail": "Out of everyone with a job, groups together crop farming, livestock, forestry, and fishing.",
+    "unit": "% of employment",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+      "license": "CC BY 4.0"
+    }
+  },
+  "cri-eg-fec-rnew-zs": {
+    "es": "¿Cuánto del consumo de energía en Costa Rica venía de fuentes renovables?",
+    "title": "How much of the energy used in Costa Rica came from renewable sources?",
+    "detail": "Includes end uses such as transportation and heating, as well as electricity.",
+    "unit": "% of final energy consumption",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "IEA Energy Statistics Data Browser, International Energy Agency (IEA), uri: https://www.iea.org/data-and-statistics/data-tools/energy-statistics-data-browser, publisher: International Energy Agency (IEA), date accessed: 2025-03-25",
+      "license": "CC BY 4.0"
+    }
+  },
+  "ken-sh-dyn-mort": {
+    "es": "¿Cómo cambió la mortalidad antes de cumplir cinco años en Kenia?",
+    "title": "How did mortality before age five change in Kenya?",
+    "detail": "This is the estimated probability per thousand births, based on each year's mortality.",
+    "unit": "per 1,000 live births",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "UN Inter-agency Group for Child Mortality Estimation, UN Children's Fund (UNICEF), uri: www.childmortality.org, publisher: UNICEF, WHO, World Bank, United Nations Population Division;\nWorld Health Organization (WHO), uri: www.childmortality.org, note: UN Inter-agency Group for Child Mortality Estimation;\nWorld Bank (WB), uri: www.childmortality.org, note: UN Inter-agency Group for Child Mortality Estimation;\nUnited Nations (UN), uri: www.childmortality.org, note: UN Inter-agency Group for Child Mortality Estimation, publisher: UN Population Division",
+      "license": "CC BY 4.0"
+    }
+  },
+  "dnk-eg-elc-rnew-zs": {
+    "es": "¿Cuánta electricidad se generaba con renovables en Dinamarca?",
+    "title": "How much electricity was generated from renewables in Denmark?",
+    "detail": "Includes water, wind, and sun, among other sources. The percentage is of all electricity generated.",
+    "unit": "% of electricity generated",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "IEA Energy Statistics Data Browser, International Energy Agency (IEA), uri: https://www.iea.org/data-and-statistics/data-tools/energy-statistics-data-browser, publisher: International Energy Agency (IEA), date accessed: 2025-03-25",
+      "license": "CC BY 4.0"
+    }
+  },
+  "mex-fp-cpi-totl-zg": {
+    "es": "¿Cuánto subían los precios al consumidor en México?",
+    "title": "How fast were consumer prices rising in Mexico?",
+    "detail": "Measures the annual change in the cost of a basket of consumer goods. If the number drops below zero, that basket got cheaper.",
+    "unit": "% annual change",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "International Financial Statistics database, International Monetary Fund (IMF)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "ken-sh-h2o-basw-zs": {
+    "es": "¿Cuánta gente tenía acceso básico a agua potable en Kenia?",
+    "title": "How many people had basic access to drinking water in Kenya?",
+    "detail": "The source is improved, and it takes no more than 30 minutes to get there, collect the water, and come back.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "WHO/UNICEF Joint Monitoring Programme (JMP) for Water Supply, Sanitation and Hygiene, World Health Organization (WHO), uri: washdata.org, publisher: WHO/UNICEF Joint Monitoring Programme (JMP) for Water Supply, Sanitation and Hygiene (washdata.org), date accessed: 2025-09-30, date published: 2025-08-25;\nUN Children's Fund (UNICEF), uri: washdata.org, note: WHO/UNICEF Joint Monitoring Programme (JMP) for Water Supply, Sanitation and Hygiene",
+      "license": "CC BY 4.0"
+    }
+  },
+  "esp-ne-exp-gnfs-zs": {
+    "es": "¿Cuánto pesaban las exportaciones en la economía de España?",
+    "title": "How big were exports compared with Spain's economy?",
+    "detail": "Includes goods and services sold abroad. They can exceed GDP in very open economies.",
+    "unit": "% of GDP",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "Country official statistics, National Statistical Offices (NSOs);\nNational Accounts data files, Central Banks;\nStaff estimates, World Bank (WB)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "ury-it-net-bbnd-p2": {
+    "es": "¿Cómo se extendió la banda ancha fija en Uruguay?",
+    "title": "How did fixed broadband spread in Uruguay?",
+    "detail": "Counts fixed connections, such as fiber or cable. Excludes mobile data.",
+    "unit": "connections per 100 people",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "arg-sp-pop-65up-to-zs": {
+    "es": "¿Qué porcentaje de la gente tenía 65 años o más en Argentina?",
+    "title": "What percentage of people were 65 or older in Argentina?",
+    "detail": "The series shows the group's share of the total population, including those who are still working.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Population Prospects, United Nations (UN), publisher: UN Population Division",
+      "license": "CC BY 4.0"
+    }
+  },
+  "ken-eg-elc-accs-zs": {
+    "es": "¿A cuánta gente le llegaba la electricidad en Kenia?",
+    "title": "How many people had electricity in Kenya?",
+    "detail": "Measures access to electricity, either through the grid or from an off-grid source.",
+    "unit": "% of the population",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "SDG 7.1.1 Electrification Dataset, World Bank (WB), uri: https://trackingsdg7.esmap.org/downloads, note: Data is downloaded from ESMAP website. Data is released when a new Tracking SDG7 report is released., publisher: World Bank (WB), date accessed: 2024-05-16, date published: 2023",
+      "license": "CC BY 4.0"
+    }
+  },
+  "esp-sl-uem-totl-zs": {
+    "es": "¿Qué parte de la fuerza laboral buscaba empleo en España?",
+    "title": "What share of the labor force was looking for work in Spain?",
+    "detail": "Out of everyone who has a job or wants one, counts those who aren't working but are available and looking.",
+    "unit": "% of the labor force",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+      "license": "CC BY 4.0"
+    }
+  },
+  "col-sl-uem-totl-zs": {
+    "es": "¿Qué parte de la fuerza laboral buscaba empleo en Colombia?",
+    "title": "What share of the labor force was looking for work in Colombia?",
+    "detail": "Out of everyone who has a job or wants one, counts those who aren't working but are available and looking.",
+    "unit": "% of the labor force",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+      "license": "CC BY 4.0"
+    }
+  },
+  "deu-nv-ind-manf-zs": {
+    "es": "¿Qué peso tenía la industria manufacturera en Alemania?",
+    "title": "How big a part of Germany's economy was manufacturing?",
+    "detail": "Measures the value added by turning materials into products, after subtracting production inputs.",
+    "unit": "% of GDP",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "Country official statistics, National Statistical Offices (NSOs);\nNational Accounts data files, Central Banks;\nStaff estimates, World Bank (WB)",
+      "license": "CC BY 4.0"
+    }
+  },
+  "esp-sp-dyn-cbrt-in": {
+    "es": "¿Cuántos bebés nacían al año por cada 1.000 habitantes en España?",
+    "title": "How many babies were born each year per 1,000 people in Spain?",
+    "detail": "The rate divides the year's births by the estimated population at the middle of that year.",
+    "unit": "births per 1,000 people",
+    "source": {
+      "title": "World Bank · World Development Indicators",
+      "provider": "World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs);\nDemographic Statistics, Eurostat (ESTAT);\nPopulation and Vital Statistics Report (various years), United Nations (UN), publisher: UN Statistical Division",
+      "license": "CC BY 4.0"
+    }
+  }
+}

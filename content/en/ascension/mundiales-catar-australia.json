@@ -1,0 +1,52 @@
+{
+  "es": "¿Qué país jugó el Mundial masculino de 2022 y el femenino de 2023?",
+  "title": "Which country played in both the 2022 men's and the 2023 women's World Cup?",
+  "description": "The country's team must have reached the final tournament of both soccer World Cups.",
+  "answers": {
+    "Argentina": "Argentina",
+    "Brasil": "Brazil",
+    "España": "Spain",
+    "Estados Unidos": {
+      "name": "United States",
+      "aliases": [
+        "USA",
+        "US",
+        "America",
+        "United States of America",
+        "the States"
+      ]
+    },
+    "Inglaterra": "England",
+    "Alemania": "Germany",
+    "Francia": "France",
+    "Japón": "Japan",
+    "Países Bajos": {
+      "name": "Netherlands",
+      "aliases": [
+        "Holland",
+        "The Netherlands"
+      ]
+    },
+    "Australia": "Australia",
+    "Canadá": "Canada",
+    "Corea del Sur": {
+      "name": "South Korea",
+      "aliases": [
+        "Republic of Korea",
+        "Korea"
+      ]
+    },
+    "Marruecos": "Morocco",
+    "Portugal": "Portugal",
+    "Dinamarca": "Denmark",
+    "Suiza": "Switzerland",
+    "Costa Rica": "Costa Rica"
+  },
+  "excludedGuesses": [
+    "North Korea"
+  ],
+  "sources": [
+    "FIFA: teams and groups at Qatar 2022",
+    "FIFA: teams qualified for the 2023 Women's World Cup"
+  ]
+}

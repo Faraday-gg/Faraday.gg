@@ -1,0 +1,641 @@
+{
+  "es": "Nombra un país o territorio del mundo",
+  "title": "Name a country or territory of the world",
+  "description": "Countries count, and so do territories with a name of their own, like Greenland or Puerto Rico. Vatican City, Palestine and Kosovo are included. England, Scotland, Wales and Northern Ireland count together as the United Kingdom.",
+  "answers": {
+    "Alemania": "Germany",
+    "Argentina": "Argentina",
+    "Australia": "Australia",
+    "Brasil": "Brazil",
+    "Canadá": "Canada",
+    "Chile": "Chile",
+    "China": "China",
+    "Colombia": "Colombia",
+    "España": "Spain",
+    "Estados Unidos": {
+      "name": "United States",
+      "aliases": [
+        "USA",
+        "US",
+        "America",
+        "United States of America",
+        "the States"
+      ]
+    },
+    "Francia": "France",
+    "India": "India",
+    "Italia": "Italy",
+    "Japón": "Japan",
+    "México": "Mexico",
+    "Nueva Zelanda": {
+      "name": "New Zealand",
+      "aliases": [
+        "Aotearoa"
+      ]
+    },
+    "Perú": "Peru",
+    "Portugal": "Portugal",
+    "Reino Unido": {
+      "name": "United Kingdom",
+      "aliases": [
+        "UK",
+        "Great Britain",
+        "Britain"
+      ]
+    },
+    "Rusia": {
+      "name": "Russia",
+      "aliases": [
+        "Russian Federation"
+      ]
+    },
+    "Afganistán": "Afghanistan",
+    "Arabia Saudí": "Saudi Arabia",
+    "Argelia": "Algeria",
+    "Austria": "Austria",
+    "Bahamas": {
+      "name": "Bahamas",
+      "aliases": [
+        "The Bahamas"
+      ]
+    },
+    "Bangladés": "Bangladesh",
+    "Barbados": "Barbados",
+    "Bélgica": "Belgium",
+    "Bolivia": "Bolivia",
+    "Camerún": "Cameroon",
+    "Catar": "Qatar",
+    "Chequia": {
+      "name": "Czech Republic",
+      "aliases": [
+        "Czechia"
+      ]
+    },
+    "Corea del Norte": {
+      "name": "North Korea",
+      "aliases": [
+        "DPRK"
+      ]
+    },
+    "Corea del Sur": {
+      "name": "South Korea",
+      "aliases": [
+        "Republic of Korea",
+        "Korea"
+      ]
+    },
+    "Costa Rica": "Costa Rica",
+    "Cuba": "Cuba",
+    "Dinamarca": "Denmark",
+    "Ecuador": "Ecuador",
+    "Egipto": "Egypt",
+    "El Salvador": "El Salvador",
+    "Emiratos Árabes Unidos": {
+      "name": "United Arab Emirates",
+      "aliases": [
+        "UAE",
+        "Emirates"
+      ]
+    },
+    "Etiopía": "Ethiopia",
+    "Filipinas": {
+      "name": "Philippines",
+      "aliases": [
+        "The Philippines"
+      ]
+    },
+    "Finlandia": "Finland",
+    "Fiyi": "Fiji",
+    "Ghana": "Ghana",
+    "Grecia": "Greece",
+    "Guatemala": "Guatemala",
+    "Haití": "Haiti",
+    "Honduras": "Honduras",
+    "Indonesia": "Indonesia",
+    "Irak": "Iraq",
+    "Irán": "Iran",
+    "Irlanda": {
+      "name": "Ireland",
+      "aliases": [
+        "Republic of Ireland"
+      ]
+    },
+    "Islandia": "Iceland",
+    "Israel": "Israel",
+    "Jamaica": "Jamaica",
+    "Jordania": "Jordan",
+    "Kenia": "Kenya",
+    "Kuwait": "Kuwait",
+    "Líbano": "Lebanon",
+    "Malasia": "Malaysia",
+    "Marruecos": "Morocco",
+    "Nicaragua": "Nicaragua",
+    "Nigeria": "Nigeria",
+    "Noruega": "Norway",
+    "Países Bajos": {
+      "name": "Netherlands",
+      "aliases": [
+        "Holland",
+        "The Netherlands"
+      ]
+    },
+    "Pakistán": "Pakistan",
+    "Panamá": "Panama",
+    "Paraguay": "Paraguay",
+    "Polonia": "Poland",
+    "Puerto Rico": "Puerto Rico",
+    "República Dominicana": {
+      "name": "Dominican Republic",
+      "aliases": [
+        "The Dominican Republic"
+      ]
+    },
+    "Rumanía": "Romania",
+    "Senegal": "Senegal",
+    "Singapur": "Singapore",
+    "Siria": "Syria",
+    "Sudáfrica": "South Africa",
+    "Suecia": "Sweden",
+    "Suiza": "Switzerland",
+    "Tailandia": "Thailand",
+    "Trinidad y Tobago": {
+      "name": "Trinidad and Tobago",
+      "aliases": [
+        "Trinidad",
+        "Trinidad & Tobago"
+      ]
+    },
+    "Túnez": "Tunisia",
+    "Turquía": {
+      "name": "Turkey",
+      "aliases": [
+        "Türkiye"
+      ]
+    },
+    "Ucrania": "Ukraine",
+    "Uruguay": "Uruguay",
+    "Venezuela": "Venezuela",
+    "Vietnam": "Vietnam",
+    "Albania": "Albania",
+    "Andorra": "Andorra",
+    "Angola": "Angola",
+    "Antártida": "Antarctica",
+    "Armenia": "Armenia",
+    "Aruba": "Aruba",
+    "Azerbaiyán": "Azerbaijan",
+    "Baréin": "Bahrain",
+    "Belice": "Belize",
+    "Benín": "Benin",
+    "Bermudas": "Bermuda",
+    "Bielorrusia": "Belarus",
+    "Bosnia y Herzegovina": {
+      "name": "Bosnia and Herzegovina",
+      "aliases": [
+        "Bosnia"
+      ]
+    },
+    "Botsuana": "Botswana",
+    "Brunéi": "Brunei",
+    "Bulgaria": "Bulgaria",
+    "Burkina Faso": "Burkina Faso",
+    "Burundi": "Burundi",
+    "Cabo Verde": {
+      "name": "Cape Verde",
+      "aliases": [
+        "Cabo Verde"
+      ]
+    },
+    "Camboya": "Cambodia",
+    "Chad": "Chad",
+    "Chipre": "Cyprus",
+    "Ciudad del Vaticano": {
+      "name": "Vatican City",
+      "aliases": [
+        "Vatican",
+        "The Vatican",
+        "Holy See"
+      ]
+    },
+    "Congo": {
+      "name": "Republic of the Congo",
+      "aliases": [
+        "Congo-Brazzaville",
+        "Congo"
+      ]
+    },
+    "Côte d’Ivoire": {
+      "name": "Ivory Coast",
+      "aliases": [
+        "Côte d'Ivoire"
+      ]
+    },
+    "Croacia": "Croatia",
+    "Dominica": "Dominica",
+    "Eritrea": "Eritrea",
+    "Eslovaquia": "Slovakia",
+    "Eslovenia": "Slovenia",
+    "Estonia": "Estonia",
+    "Esuatini": {
+      "name": "Eswatini",
+      "aliases": [
+        "Swaziland"
+      ]
+    },
+    "Gabón": "Gabon",
+    "Gambia": {
+      "name": "Gambia",
+      "aliases": [
+        "The Gambia"
+      ]
+    },
+    "Georgia": "Georgia",
+    "Granada": "Grenada",
+    "Guinea": "Guinea",
+    "Guinea-Bisáu": "Guinea-Bissau",
+    "Guinea Ecuatorial": "Equatorial Guinea",
+    "Guyana": "Guyana",
+    "Hungría": "Hungary",
+    "Isla de Navidad": "Christmas Island",
+    "Kazajistán": "Kazakhstan",
+    "Kirguistán": "Kyrgyzstan",
+    "Kosovo": "Kosovo",
+    "Laos": "Laos",
+    "Lesoto": "Lesotho",
+    "Letonia": "Latvia",
+    "Liberia": "Liberia",
+    "Libia": "Libya",
+    "Liechtenstein": "Liechtenstein",
+    "Lituania": "Lithuania",
+    "Luxemburgo": "Luxembourg",
+    "Macedonia del Norte": {
+      "name": "North Macedonia",
+      "aliases": [
+        "Macedonia"
+      ]
+    },
+    "Madagascar": "Madagascar",
+    "Malaui": "Malawi",
+    "Maldivas": {
+      "name": "Maldives",
+      "aliases": [
+        "The Maldives"
+      ]
+    },
+    "Mali": "Mali",
+    "Malta": "Malta",
+    "Mauricio": "Mauritius",
+    "Mauritania": "Mauritania",
+    "Micronesia": {
+      "name": "Micronesia",
+      "aliases": [
+        "Federated States of Micronesia"
+      ]
+    },
+    "Moldavia": "Moldova",
+    "Mónaco": "Monaco",
+    "Mongolia": "Mongolia",
+    "Montenegro": "Montenegro",
+    "Mozambique": "Mozambique",
+    "Myanmar (Birmania)": {
+      "name": "Myanmar",
+      "aliases": [
+        "Burma"
+      ]
+    },
+    "Namibia": "Namibia",
+    "Nepal": "Nepal",
+    "Níger": "Niger",
+    "Omán": "Oman",
+    "Papúa Nueva Guinea": "Papua New Guinea",
+    "RAE de Hong Kong (China)": "Hong Kong",
+    "RAE de Macao (China)": {
+      "name": "Macau",
+      "aliases": [
+        "Macao"
+      ]
+    },
+    "República Centroafricana": {
+      "name": "Central African Republic",
+      "aliases": [
+        "CAR"
+      ]
+    },
+    "República Democrática del Congo": {
+      "name": "Democratic Republic of the Congo",
+      "aliases": [
+        "DR Congo",
+        "DRC",
+        "Congo-Kinshasa",
+        "Zaire"
+      ]
+    },
+    "Ruanda": "Rwanda",
+    "Samoa": "Samoa",
+    "Samoa Americana": "American Samoa",
+    "San Cristóbal y Nieves": {
+      "name": "Saint Kitts and Nevis",
+      "aliases": [
+        "St. Kitts",
+        "Saint Kitts & Nevis",
+        "St. Kitts and Nevis",
+        "St. Kitts & Nevis"
+      ]
+    },
+    "San Martín": {
+      "name": "Saint Martin",
+      "aliases": [
+        "St. Martin"
+      ]
+    },
+    "Santa Lucía": {
+      "name": "Saint Lucia",
+      "aliases": [
+        "St. Lucia"
+      ]
+    },
+    "San Vicente y las Granadinas": {
+      "name": "Saint Vincent and the Grenadines",
+      "aliases": [
+        "St. Vincent",
+        "Saint Vincent",
+        "Saint Vincent & the Grenadines",
+        "St. Vincent and the Grenadines",
+        "St. Vincent & the Grenadines"
+      ]
+    },
+    "Serbia": "Serbia",
+    "Sierra Leona": "Sierra Leone",
+    "Somalia": "Somalia",
+    "Sri Lanka": "Sri Lanka",
+    "Sudán": "Sudan",
+    "Sudán del Sur": "South Sudan",
+    "Surinam": "Suriname",
+    "Taiwán": "Taiwan",
+    "Tanzania": "Tanzania",
+    "Tayikistán": "Tajikistan",
+    "Territorios Palestinos": {
+      "name": "Palestine",
+      "aliases": [
+        "Palestinian Territories",
+        "State of Palestine"
+      ]
+    },
+    "Togo": "Togo",
+    "Turkmenistán": "Turkmenistan",
+    "Uganda": "Uganda",
+    "Uzbekistán": "Uzbekistan",
+    "Vanuatu": "Vanuatu",
+    "Yemen": "Yemen",
+    "Yibuti": "Djibouti",
+    "Zambia": "Zambia",
+    "Zimbabue": "Zimbabwe",
+    "Anguila": "Anguilla",
+    "Antigua y Barbuda": {
+      "name": "Antigua and Barbuda",
+      "aliases": [
+        "Antigua",
+        "Antigua & Barbuda"
+      ]
+    },
+    "Canarias": {
+      "name": "Canary Islands",
+      "aliases": [
+        "The Canaries",
+        "Canaries"
+      ]
+    },
+    "Caribe neerlandés": {
+      "name": "Caribbean Netherlands",
+      "aliases": [
+        "Bonaire",
+        "Dutch Caribbean",
+        "Bonaire, Sint Eustatius and Saba"
+      ]
+    },
+    "Ceuta y Melilla": {
+      "name": "Ceuta and Melilla",
+      "aliases": [
+        "Ceuta & Melilla"
+      ]
+    },
+    "Comoras": "Comoros",
+    "Curazao": "Curaçao",
+    "Diego García": "Diego Garcia",
+    "Gibraltar": "Gibraltar",
+    "Groenlandia": "Greenland",
+    "Guadalupe": "Guadeloupe",
+    "Guam": "Guam",
+    "Guayana Francesa": "French Guiana",
+    "Guernesey": "Guernsey",
+    "Isla Bouvet": "Bouvet Island",
+    "Isla Clipperton": "Clipperton Island",
+    "Isla de la Ascensión": {
+      "name": "Ascension Island",
+      "aliases": [
+        "Ascension"
+      ]
+    },
+    "Isla de Man": "Isle of Man",
+    "Isla Norfolk": "Norfolk Island",
+    "Islas Aland": {
+      "name": "Åland Islands",
+      "aliases": [
+        "Åland"
+      ]
+    },
+    "Islas Caimán": {
+      "name": "Cayman Islands",
+      "aliases": [
+        "Cayman",
+        "The Caymans",
+        "Caymans"
+      ]
+    },
+    "Islas Cocos": {
+      "name": "Cocos Islands",
+      "aliases": [
+        "Cocos (Keeling) Islands",
+        "Keeling Islands"
+      ]
+    },
+    "Islas Cook": "Cook Islands",
+    "Islas Feroe": {
+      "name": "Faroe Islands",
+      "aliases": [
+        "Faroes",
+        "Faeroe Islands"
+      ]
+    },
+    "Islas Georgia del Sur y Sandwich del Sur": {
+      "name": "South Georgia and the South Sandwich Islands",
+      "aliases": [
+        "South Georgia",
+        "South Georgia & the South Sandwich Islands"
+      ]
+    },
+    "Islas Heard y McDonald": {
+      "name": "Heard and McDonald Islands",
+      "aliases": [
+        "Heard Island and McDonald Islands",
+        "Heard Island",
+        "Heard & McDonald Islands"
+      ]
+    },
+    "Islas Malvinas": {
+      "name": "Falkland Islands",
+      "aliases": [
+        "Falklands",
+        "The Falklands"
+      ]
+    },
+    "Islas Marianas del Norte": {
+      "name": "Northern Mariana Islands",
+      "aliases": [
+        "Northern Marianas"
+      ]
+    },
+    "Islas Marshall": "Marshall Islands",
+    "Islas menores alejadas de EE. UU.": {
+      "name": "U.S. Outlying Islands",
+      "aliases": [
+        "United States Minor Outlying Islands",
+        "U.S. Minor Outlying Islands"
+      ]
+    },
+    "Islas Pitcairn": {
+      "name": "Pitcairn Islands",
+      "aliases": [
+        "Pitcairn Island"
+      ]
+    },
+    "Islas Salomón": {
+      "name": "Solomon Islands",
+      "aliases": [
+        "Solomons"
+      ]
+    },
+    "Islas Turcas y Caicos": {
+      "name": "Turks and Caicos Islands",
+      "aliases": [
+        "Turks and Caicos",
+        "Turks & Caicos Islands"
+      ]
+    },
+    "Islas Vírgenes Británicas": {
+      "name": "British Virgin Islands",
+      "aliases": [
+        "BVI"
+      ]
+    },
+    "Islas Vírgenes de EE. UU.": {
+      "name": "U.S. Virgin Islands",
+      "aliases": [
+        "United States Virgin Islands",
+        "USVI"
+      ]
+    },
+    "Jersey": "Jersey",
+    "Kiribati": "Kiribati",
+    "Martinica": "Martinique",
+    "Mayotte": "Mayotte",
+    "Montserrat": "Montserrat",
+    "Nauru": "Nauru",
+    "Niue": "Niue",
+    "Nueva Caledonia": "New Caledonia",
+    "Palaos": "Palau",
+    "Polinesia Francesa": {
+      "name": "French Polynesia",
+      "aliases": [
+        "Tahiti"
+      ]
+    },
+    "Reunión": {
+      "name": "Réunion",
+      "aliases": [
+        "Reunion Island"
+      ]
+    },
+    "Sáhara Occidental": "Western Sahara",
+    "San Marino": "San Marino",
+    "San Pedro y Miquelón": {
+      "name": "Saint Pierre and Miquelon",
+      "aliases": [
+        "Saint Pierre & Miquelon",
+        "St. Pierre and Miquelon",
+        "St. Pierre & Miquelon"
+      ]
+    },
+    "Santo Tomé y Príncipe": {
+      "name": "São Tomé and Príncipe",
+      "aliases": [
+        "São Tomé",
+        "São Tomé & Príncipe"
+      ]
+    },
+    "Sark": "Sark",
+    "Seychelles": {
+      "name": "Seychelles",
+      "aliases": [
+        "The Seychelles"
+      ]
+    },
+    "Sint Maarten": "Sint Maarten",
+    "Territorio Británico del Océano Índico": {
+      "name": "British Indian Ocean Territory",
+      "aliases": [
+        "Chagos Archipelago",
+        "Chagos Islands",
+        "BIOT"
+      ]
+    },
+    "Territorios Australes Franceses": {
+      "name": "French Southern Territories",
+      "aliases": [
+        "French Southern and Antarctic Lands"
+      ]
+    },
+    "Timor-Leste": {
+      "name": "East Timor",
+      "aliases": [
+        "Timor-Leste"
+      ]
+    },
+    "Tonga": "Tonga",
+    "Tristán de Acuña": "Tristan da Cunha",
+    "Tuvalu": "Tuvalu",
+    "Wallis y Futuna": {
+      "name": "Wallis and Futuna",
+      "aliases": [
+        "Wallis & Futuna"
+      ]
+    },
+    "Bután": "Bhutan",
+    "San Bartolomé": {
+      "name": "Saint Barthélemy",
+      "aliases": [
+        "St. Barts",
+        "Saint Barts",
+        "St. Barths",
+        "St. Barthélemy"
+      ]
+    },
+    "Santa Elena": {
+      "name": "Saint Helena",
+      "aliases": [
+        "St. Helena"
+      ]
+    },
+    "Svalbard y Jan Mayen": {
+      "name": "Svalbard and Jan Mayen",
+      "aliases": [
+        "Svalbard",
+        "Svalbard & Jan Mayen"
+      ]
+    },
+    "Tokelau": "Tokelau"
+  },
+  "sources": [
+    "Unicode CLDR 46: territory names and groupings",
+    "CLDR 46: regular region codes"
+  ]
+}

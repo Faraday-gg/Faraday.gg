@@ -19,6 +19,7 @@
 //   Voice.active()          true si el jugador está en la llamada (para sondear más deprisa en la pantalla final)
 (()=>{
   'use strict';
+  const t=window.I18n?.de('voice')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
   // Servidores STUN: solo sirven para que cada navegador descubra su dirección pública. Son servicios externos
   // gratuitos (Google y Cloudflare); para cambiarlos o añadir un TURN propio basta con tocar esta constante.
   const ICE_SERVERS=[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']}];
@@ -94,10 +95,10 @@
   // ── Micrófono ───────────────────────────────────────────────────────────────────────────────────────────────
   function micError(error){
     const name=error?.name||'';
-    if(name==='NotAllowedError'||name==='SecurityError'||name==='PermissionDeniedError')return 'Permiso del micrófono denegado. Actívalo en el navegador para usar la voz.';
-    if(name==='NotFoundError'||name==='DevicesNotFoundError'||name==='OverconstrainedError')return 'No se ha encontrado ningún micrófono.';
-    if(name==='NotReadableError'||name==='TrackStartError'||name==='AbortError')return 'El micrófono está ocupado en otra aplicación.';
-    return 'No se ha podido usar el micrófono.';
+    if(name==='NotAllowedError'||name==='SecurityError'||name==='PermissionDeniedError')return t('Permiso del micrófono denegado. Actívalo en el navegador para usar la voz.');
+    if(name==='NotFoundError'||name==='DevicesNotFoundError'||name==='OverconstrainedError')return t('No se ha encontrado ningún micrófono.');
+    if(name==='NotReadableError'||name==='TrackStartError'||name==='AbortError')return t('El micrófono está ocupado en otra aplicación.');
+    return t('No se ha podido usar el micrófono.');
   }
   // Activa la voz en este duelo: pide el micrófono y, si lo hay, apunta la adhesión en el servidor.
   async function join(){
@@ -110,18 +111,18 @@
     const own=(()=>{try{return media.getAudioTracks()[0]||null}catch{return null}})();
     if(token!==joinToken||duelId!==id||!own){
       stopStream(media);
-      if(token===joinToken){joining=false;say(own?'':'No se ha encontrado ningún micrófono.');render()}
+      if(token===joinToken){joining=false;say(own?'':t('No se ha encontrado ningún micrófono.'));render()}
       return;
     }
     own.enabled=false; // cerrado hasta que se abra la ventana de habla
     stream=media;track=own;joined=true;joining=false;mismatch=0;retries=0;deadGen=-1;
-    try{own.addEventListener('ended',()=>{if(track===own)leave('Se ha perdido el micrófono.')})}catch{}
+    try{own.addEventListener('ended',()=>{if(track===own)leave(t('Se ha perdido el micrófono.'))})}catch{}
     store.set('sessionStorage',SESSION+id,'1');
     startMeter();startTicker();render();
     optPending++;
     const response=await post({op:'opt',on:true},id);
     optPending--;
-    if(!response.ok&&token===joinToken&&joined)leave(typeof response.data?.error==='string'?response.data.error:'No se ha podido activar la voz.',{bye:false});
+    if(!response.ok&&token===joinToken&&joined)leave(typeof response.data?.error==='string'?response.data.error:t('No se ha podido activar la voz.'),{bye:false});
   }
   function stopLocal(){
     stopStream(stream);stream=null;track=null;
@@ -239,7 +240,7 @@
     }
     giveUp();
   }
-  function giveUp(){leave('No se ha podido conectar la voz.')}
+  function giveUp(){leave(t('No se ha podido conectar la voz.'))}
   // Pone la conexión al día con lo que dice el servidor: quién está, qué intento toca y qué señal ha llegado.
   function sync(){
     try{
@@ -303,7 +304,7 @@
         if(!micMuted&&level(meter.local)>SPEAK)spokeMe=now;
         if(level(meter.remote)>SPEAK)spokeRival=now;
       }else spokeMe=spokeRival=0;
-      if((joined||joining)&&finalOver()){leave('La llamada ha terminado.');return}
+      if((joined||joining)&&finalOver()){leave(t('La llamada ha terminado.'));return}
       render();
     }catch{}
   }
@@ -352,7 +353,7 @@
     // Si el servidor insiste en que no tengo la voz activada (la quité en otra pestaña), se cuelga aquí también.
     if(joined&&!optPending){
       if(voice.opt.me)mismatch=0;
-      else if(++mismatch>=3){dropLocal();autoTried=true;say('La voz se ha desactivado.')}
+      else if(++mismatch>=3){dropLocal();autoTried=true;say(t('La voz se ha desactivado.'))}
     }
     // Se vuelve a entrar sola únicamente si el jugador ya la activó en ESTE duelo (recarga de la página)
     // o si marcó «Activar siempre la voz en mis duelos».
@@ -373,19 +374,19 @@
       <span class="voice-dot" aria-hidden="true"></span>
       <div class="voice-text">
         <p class="voice-status"><span class="voice-label" role="status" aria-live="polite"></span><span class="voice-count" aria-hidden="true"></span></p>
-        <p class="voice-who" hidden><span class="voice-chip" data-who="me">Tú</span><span class="voice-chip" data-who="rival"></span></p>
+        <p class="voice-who" hidden><span class="voice-chip" data-who="me">${t('Tú')}</span><span class="voice-chip" data-who="rival"></span></p>
       </div>
       <div class="voice-actions">
-        <button type="button" class="voice-btn voice-join" data-voice="join">${svg(MIC)}<span class="voice-join-text">Activar voz</span></button>
+        <button type="button" class="voice-btn voice-join" data-voice="join">${svg(MIC)}<span class="voice-join-text">${t('Activar voz')}</span></button>
         <button type="button" class="voice-btn voice-mic" data-voice="mic" hidden>${svg(MIC,'class="voice-on"')}${svg(MIC+'<path d="m4 4 16 16"/>','class="voice-off"')}<span class="voice-mic-text"></span></button>
         <button type="button" class="voice-icon voice-spk" data-voice="spk" hidden>${svg(SPEAKER+'<path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>','class="voice-on"')}${svg(SPEAKER+'<path d="m16 9.5 5 5m0-5-5 5"/>','class="voice-off"')}</button>
         <button type="button" class="voice-icon voice-leave" data-voice="leave" hidden>${svg('<path d="M3.5 14.6c5-4.6 12-4.6 17 0l-2.2 2.6-3.3-1.6v-2.4a9 9 0 0 0-6 0v2.4l-3.3 1.6z"/>')}</button>
-        <button type="button" class="voice-icon voice-more" data-voice="more" aria-expanded="false" aria-controls="voice-extra" aria-label="Opciones de voz" title="Opciones de voz"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="5.5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18.5" cy="12" r="1.7"/></svg></button>
+        <button type="button" class="voice-icon voice-more" data-voice="more" aria-expanded="false" aria-controls="voice-extra" aria-label="${t('Opciones de voz')}" title="${t('Opciones de voz')}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="5.5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18.5" cy="12" r="1.7"/></svg></button>
       </div>
     </div>
     <div class="voice-extra" id="voice-extra" hidden>
-      <label class="voice-always"><input type="checkbox" data-voice="always"><span>Activar siempre la voz en mis duelos</span></label>
-      <p class="voice-note">Solo se oye si los dos la activáis, y solo al acabar cada pregunta. El audio va directo de un navegador a otro y no se graba; al conectar, tu rival puede ver tu dirección IP. Mientras estés en la llamada, el navegador mantendrá encendido el indicador del micrófono durante todo el duelo, aunque solo se transmita en la pausa entre preguntas; «Salir de la llamada» lo apaga.</p>
+      <label class="voice-always"><input type="checkbox" data-voice="always"><span>${t('Activar siempre la voz en mis duelos')}</span></label>
+      <p class="voice-note">${t('Solo se oye si los dos la activáis, y solo al acabar cada pregunta. El audio va directo de un navegador a otro y no se graba; al conectar, tu rival puede ver tu dirección IP. Mientras estés en la llamada, el navegador mantendrá encendido el indicador del micrófono durante todo el duelo, aunque solo se transmita en la pausa entre preguntas; «Salir de la llamada» lo apaga.')}</p>
     </div>
     <audio class="voice-audio" autoplay playsinline hidden></audio>`;
   function say(message){
@@ -408,7 +409,7 @@
     const shell=document.getElementById('duel-shell');if(!shell)return false;
     if(!bar){
       bar=document.createElement('section');bar.className='voice-bar';bar.id='voice-bar';bar.hidden=true;
-      bar.setAttribute('role','group');bar.setAttribute('aria-label','Voz con tu rival');
+      bar.setAttribute('role','group');bar.setAttribute('aria-label',t('Voz con tu rival'));
       bar.innerHTML=TEMPLATE;
       const find=selector=>bar.querySelector(selector);
       els={label:find('.voice-label'),count:find('.voice-count'),who:find('.voice-who'),me:find('[data-who=me]'),rival:find('[data-who=rival]'),
@@ -446,24 +447,24 @@
       startTicker();
       const open=joined&&windowOpen(),live=open&&connected,now=Date.now();
       let state='off',label='',count='';
-      if(joining){state='asking';label='Pidiendo permiso del micrófono…'}
-      else if(!joined){state=note?'notice':'off';label=note||(over?'La llamada ha terminado.':armed?'Lee el aviso y pulsa otra vez':voice.opt.rival?'Tu rival ha activado la voz':'Voz desactivada')}
-      else if(!voice.opt.rival){state='waiting';label=voice.left?'Tu rival ha salido de la llamada':'Esperando a que tu rival active la voz'}
-      else if(!connected){state='connecting';label=lost||retries?'Reconectando…':'Conectando…'}
-      else if(live){state='live';label=micMuted?'En directo (tu micro está silenciado)':'En directo';count=` · ${Math.max(0,Math.ceil((windowEnd()-serverNow())/1000))} s`}
-      else{state='closed';label=document.hidden?'Voz en pausa':phase==='reveal'||phase==='finished'?'Micros cerrados':'Micros cerrados hasta el final de la pregunta'}
+      if(joining){state='asking';label=t('Pidiendo permiso del micrófono…')}
+      else if(!joined){state=note?'notice':'off';label=note||(over?t('La llamada ha terminado.'):armed?t('Lee el aviso y pulsa otra vez'):voice.opt.rival?t('Tu rival ha activado la voz'):t('Voz desactivada'))}
+      else if(!voice.opt.rival){state='waiting';label=voice.left?t('Tu rival ha salido de la llamada'):t('Esperando a que tu rival active la voz')}
+      else if(!connected){state='connecting';label=lost||retries?t('Reconectando…'):t('Conectando…')}
+      else if(live){state='live';label=micMuted?t('En directo (tu micro está silenciado)'):t('En directo');count=` · ${Math.max(0,Math.ceil((windowEnd()-serverNow())/1000))} s`}
+      else{state='closed';label=document.hidden?t('Voz en pausa'):phase==='reveal'||phase==='finished'?t('Micros cerrados'):t('Micros cerrados hasta el final de la pregunta')}
       attr(bar,'data-state',state);
       put(els.label,label);put(els.count,count);
-      hide(els.join,joined||joining||over);put(els.joinText,armed?'Entendido, activar':'Activar voz');
+      hide(els.join,joined||joining||over);put(els.joinText,armed?t('Entendido, activar'):t('Activar voz'));
       hide(els.mic,!joined);hide(els.spk,!joined);hide(els.leave,!joined&&!joining);
       attr(els.mic,'data-muted',micMuted?'1':'0');
-      put(els.micText,micMuted?'Activar micro':'Silenciar');
-      attr(els.mic,'aria-label',micMuted?'Activar mi micrófono (tecla M)':'Silenciar mi micrófono (tecla M)');attr(els.mic,'title',micMuted?'Activar mi micrófono (M)':'Silenciar mi micrófono (M)');
+      put(els.micText,micMuted?t('Activar micro'):t('Silenciar'));
+      attr(els.mic,'aria-label',micMuted?t('Activar mi micrófono (tecla M)'):t('Silenciar mi micrófono (tecla M)'));attr(els.mic,'title',micMuted?t('Activar mi micrófono (M)'):t('Silenciar mi micrófono (M)'));
       attr(els.spk,'data-muted',spkMuted?'1':'0');
-      attr(els.spk,'aria-label',spkMuted?'Volver a oír a tu rival':'Silenciar a tu rival');attr(els.spk,'title',spkMuted?'Volver a oír a tu rival':'Silenciar a tu rival');
-      attr(els.leave,'aria-label',joining?'Cancelar':'Salir de la llamada');attr(els.leave,'title',joining?'Cancelar':'Salir de la llamada');
+      attr(els.spk,'aria-label',spkMuted?t('Volver a oír a tu rival'):t('Silenciar a tu rival'));attr(els.spk,'title',spkMuted?t('Volver a oír a tu rival'):t('Silenciar a tu rival'));
+      attr(els.leave,'aria-label',joining?t('Cancelar'):t('Salir de la llamada'));attr(els.leave,'title',joining?t('Cancelar'):t('Salir de la llamada'));
       hide(els.who,!live||!meter);
-      put(els.rival,rivalName||'Rival'); // nombre de otro jugador: siempre como texto
+      put(els.rival,rivalName||t('Rival')); // nombre de otro jugador: siempre como texto
       els.me.classList.toggle('is-speaking',live&&now-spokeMe<SPEAK_HOLD_MS);
       els.rival.classList.toggle('is-speaking',live&&!spkMuted&&now-spokeRival<SPEAK_HOLD_MS);
       els.mic.classList.toggle('is-speaking',live&&now-spokeMe<SPEAK_HOLD_MS);

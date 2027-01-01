@@ -1,0 +1,293 @@
+{
+  "es": "Nombra un objeto de papelería, correo u oficina con emoji oficial",
+  "title": "Name a stationery, mail or office item that has an official emoji",
+  "description": "Any stationery, mail or office item with an emoji counts, including typical office machines.",
+  "answers": {
+    "bolígrafo": {
+      "name": "pen",
+      "aliases": [
+        "ballpoint pen",
+        "biro"
+      ]
+    },
+    "lápiz": "pencil",
+    "libro": {
+      "name": "book",
+      "aliases": [
+        "open book",
+        "closed book",
+        "textbook"
+      ]
+    },
+    "regla": {
+      "name": "ruler",
+      "aliases": [
+        "straight ruler"
+      ]
+    },
+    "tijeras": "scissors",
+    "calendario": {
+      "name": "calendar",
+      "aliases": [
+        "tear-off calendar",
+        "spiral calendar",
+        "planner",
+        "diary"
+      ]
+    },
+    "carpeta de archivos": {
+      "name": "folder",
+      "aliases": [
+        "file folder",
+        "open file folder"
+      ]
+    },
+    "chincheta": {
+      "name": "pushpin",
+      "aliases": [
+        "thumbtack",
+        "drawing pin",
+        "tack"
+      ]
+    },
+    "clip": {
+      "name": "paper clip",
+      "aliases": [
+        "paperclip",
+        "linked paperclips"
+      ]
+    },
+    "cuaderno": "notebook",
+    "papelera": {
+      "name": "wastebasket",
+      "aliases": [
+        "trash can",
+        "trash",
+        "garbage can",
+        "waste bin",
+        "bin"
+      ]
+    },
+    "periódico": {
+      "name": "newspaper",
+      "aliases": [
+        "rolled-up newspaper"
+      ]
+    },
+    "sobre": {
+      "name": "envelope",
+      "aliases": [
+        "letter",
+        "incoming envelope"
+      ]
+    },
+    "archivador": {
+      "name": "file cabinet",
+      "aliases": [
+        "filing cabinet"
+      ]
+    },
+    "bandeja de entrada": {
+      "name": "inbox",
+      "aliases": [
+        "inbox tray"
+      ]
+    },
+    "bandeja de salida": {
+      "name": "outbox",
+      "aliases": [
+        "outbox tray"
+      ]
+    },
+    "buzón": {
+      "name": "postbox",
+      "aliases": [
+        "mailbox",
+        "letterbox"
+      ]
+    },
+    "correo electrónico": {
+      "name": "email",
+      "aliases": [
+        "mail"
+      ]
+    },
+    "cuaderno de notas": {
+      "name": "memo",
+      "aliases": [
+        "note",
+        "notes"
+      ]
+    },
+    "escuadra": {
+      "name": "triangular ruler",
+      "aliases": [
+        "set square",
+        "triangle ruler"
+      ]
+    },
+    "estilográfica": "fountain pen",
+    "etiqueta": {
+      "name": "label",
+      "aliases": [
+        "tag"
+      ]
+    },
+    "gráfico de barras": {
+      "name": "bar chart",
+      "aliases": [
+        "chart",
+        "graph",
+        "bar graph"
+      ]
+    },
+    "lápiz de cera": "crayon",
+    "maletín": "briefcase",
+    "marcadores": "bookmark tabs",
+    "marcapáginas": "bookmark",
+    "página doblada": {
+      "name": "page with curl",
+      "aliases": [
+        "curled page"
+      ]
+    },
+    "página hacia arriba": {
+      "name": "page facing up",
+      "aliases": [
+        "document",
+        "sheet of paper",
+        "page",
+        "paper"
+      ]
+    },
+    "paquete": {
+      "name": "package",
+      "aliases": [
+        "parcel",
+        "box",
+        "cardboard box"
+      ]
+    },
+    "pergamino": {
+      "name": "scroll",
+      "aliases": [
+        "parchment"
+      ]
+    },
+    "pincel": {
+      "name": "paintbrush",
+      "aliases": [
+        "brush"
+      ]
+    },
+    "pluma negra": {
+      "name": "black nib",
+      "aliases": [
+        "nib"
+      ]
+    },
+    "portapapeles": "clipboard",
+    "separador de fichas": {
+      "name": "card index dividers",
+      "aliases": [
+        "file dividers"
+      ]
+    },
+    "urna con papeleta": {
+      "name": "ballot box with ballot",
+      "aliases": [
+        "ballot box"
+      ]
+    },
+    "archivador de tarjetas": {
+      "name": "card file box",
+      "aliases": [
+        "file box"
+      ]
+    },
+    "bloc de notas de espiral": {
+      "name": "spiral notepad",
+      "aliases": [
+        "notepad",
+        "spiral notebook"
+      ]
+    },
+    "buzón abierto con la bandera bajada": "open mailbox with lowered flag",
+    "buzón abierto con la bandera levantada": "open mailbox with raised flag",
+    "buzón cerrado con la bandera bajada": "closed mailbox with lowered flag",
+    "buzón cerrado con la bandera levantada": "closed mailbox with raised flag",
+    "cuaderno con tapa decorativa": "notebook with decorative cover",
+    "gráfica de evolución ascendente": {
+      "name": "chart increasing",
+      "aliases": [
+        "line graph going up",
+        "upward trend chart"
+      ]
+    },
+    "gráfica de evolución descendente": {
+      "name": "chart decreasing",
+      "aliases": [
+        "line graph going down",
+        "downward trend chart"
+      ]
+    },
+    "libro de contabilidad": {
+      "name": "ledger",
+      "aliases": [
+        "account book"
+      ]
+    },
+    "organizador de fichas": {
+      "name": "card index",
+      "aliases": [
+        "Rolodex",
+        "index cards"
+      ]
+    },
+    "goma de borrar": {
+      "name": "eraser",
+      "aliases": [
+        "rubber"
+      ]
+    },
+    "impresora": "printer",
+    "ordenador": {
+      "name": "computer",
+      "aliases": [
+        "laptop",
+        "desktop computer",
+        "PC"
+      ]
+    },
+    "teléfono": {
+      "name": "telephone",
+      "aliases": [
+        "phone",
+        "landline"
+      ]
+    },
+    "fax": {
+      "name": "fax machine",
+      "aliases": [
+        "fax"
+      ]
+    },
+    "recibo": {
+      "name": "receipt",
+      "aliases": [
+        "invoice",
+        "bill"
+      ]
+    },
+    "lupa": {
+      "name": "magnifying glass",
+      "aliases": [
+        "magnifier"
+      ]
+    }
+  },
+  "sources": [
+    "Unicode Emoji 18.0: official emoji list",
+    "CLDR 49.1: Spanish emoji names"
+  ]
+}

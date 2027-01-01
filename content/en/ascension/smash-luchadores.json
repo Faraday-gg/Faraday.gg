@@ -1,0 +1,141 @@
+{
+  "es": "Nombra un luchador de Super Smash Bros. Ultimate",
+  "title": "Name a fighter from Super Smash Bros. Ultimate",
+  "description": "The Nintendo Switch roster counts, including downloadable fighters and their playable variants.",
+  "answers": {
+    "Donkey Kong": "Donkey Kong",
+    "Kirby": "Kirby",
+    "Link": "Link",
+    "Luigi": "Luigi",
+    "Mario": "Mario",
+    "Pikachu": "Pikachu",
+    "Sonic": "Sonic",
+    "Bowser": "Bowser",
+    "Captain Falcon": {
+      "name": "Captain Falcon",
+      "aliases": [
+        "C. Falcon"
+      ]
+    },
+    "Cloud": "Cloud",
+    "Diddy Kong": "Diddy Kong",
+    "Fox": "Fox",
+    "Mewtwo": "Mewtwo",
+    "Ness": "Ness",
+    "Pac-Man": "Pac-Man",
+    "Peach": "Peach",
+    "Ryu": "Ryu",
+    "Samus": "Samus",
+    "Steve": "Steve",
+    "Wario": "Wario",
+    "Yoshi": "Yoshi",
+    "Zelda": "Zelda",
+    "Aldeano": "Villager",
+    "Alex": "Alex",
+    "Banjo y Kazooie": {
+      "name": "Banjo & Kazooie",
+      "aliases": [
+        "Banjo and Kazooie"
+      ]
+    },
+    "Bayonetta": "Bayonetta",
+    "Bowser Jr.": "Bowser Jr.",
+    "Byleth": "Byleth",
+    "Canela": "Isabelle",
+    "Charizard": "Charizard",
+    "Chrom": "Chrom",
+    "Corrin": "Corrin",
+    "Daisy": "Daisy",
+    "Dark Pit": "Dark Pit",
+    "Dark Samus": "Dark Samus",
+    "Dr. Mario": "Dr. Mario",
+    "Dúo Duck Hunt": {
+      "name": "Duck Hunt",
+      "aliases": [
+        "Duck Hunt Duo",
+        "Duck Hunt Dog"
+      ]
+    },
+    "Enderman": "Enderman",
+    "Entrenador Pokémon": {
+      "name": "Pokémon Trainer",
+      "aliases": [
+        "Red"
+      ]
+    },
+    "Falco": "Falco",
+    "Ganondorf": "Ganondorf",
+    "Greninja": "Greninja",
+    "Héroe": "Hero",
+    "Ice Climbers": "Ice Climbers",
+    "Ike": "Ike",
+    "Incineroar": "Incineroar",
+    "Inkling": "Inkling",
+    "Ivysaur": "Ivysaur",
+    "Joker": "Joker",
+    "Kazuya": "Kazuya",
+    "Ken": "Ken",
+    "King Dedede": "King Dedede",
+    "King K. Rool": "King K. Rool",
+    "Little Mac": "Little Mac",
+    "Lucario": "Lucario",
+    "Lucas": "Lucas",
+    "Lucina": "Lucina",
+    "Marth": "Marth",
+    "Mega Man": "Mega Man",
+    "Meta Knight": "Meta Knight",
+    "Min Min": "Min Min",
+    "Mr. Game & Watch": {
+      "name": "Mr. Game & Watch",
+      "aliases": [
+        "G&W"
+      ]
+    },
+    "Mythra": "Mythra",
+    "Olimar": {
+      "name": "Olimar",
+      "aliases": [
+        "Captain Olimar"
+      ]
+    },
+    "Palutena": "Palutena",
+    "Pichu": "Pichu",
+    "Pit": "Pit",
+    "Pyra": "Pyra",
+    "Richter Belmont": "Richter Belmont",
+    "Ridley": "Ridley",
+    "R.O.B.": "R.O.B.",
+    "Robin": "Robin",
+    "Rosalina y Destello": "Rosalina & Luma",
+    "Roy": "Roy",
+    "Sephiroth": "Sephiroth",
+    "Sheik": "Sheik",
+    "Shulk": "Shulk",
+    "Simon Belmont": "Simon Belmont",
+    "Snake": "Snake",
+    "Sora": "Sora",
+    "Squirtle": "Squirtle",
+    "Terry Bogard": "Terry Bogard",
+    "Toon Link": "Toon Link",
+    "Wolf": "Wolf",
+    "Young Link": "Young Link",
+    "Zero Suit Samus": "Zero Suit Samus",
+    "Zombie": "Zombie",
+    "Entrenadora de Wii Fit": "Wii Fit Trainer",
+    "Luchador Mii": "Mii Brawler",
+    "Planta Piraña": "Piranha Plant",
+    "Tirador Mii": "Mii Gunner",
+    "Espadachín Mii": "Mii Swordfighter",
+    "Jigglypuff": "Jigglypuff",
+    "Larry": "Larry",
+    "Roy Koopa": "Roy Koopa",
+    "Wendy": "Wendy",
+    "Iggy": "Iggy",
+    "Morton": "Morton",
+    "Lemmy": "Lemmy",
+    "Ludwig": "Ludwig"
+  },
+  "sources": [
+    "Nintendo: official Super Smash Bros. Ultimate roster"
+  ]
+}

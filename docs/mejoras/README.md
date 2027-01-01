@@ -40,6 +40,8 @@ Guías que aún hacen falta: [encender los lunes de la comunidad y los retos de 
 | Fijar por contenido el paquete de Swift de archivos | `@capacitor/filesystem` baja `ion-ios-filesystem` por etiqueta, y una etiqueta se puede mover. Hay que guardar `Package.resolved` y archivar con `-onlyUsePackageVersionsFromResolvedFile`. | Un Mac, por ejemplo el del ensayo de TestFlight |
 | Los enlaces no abren la app | Un enlace de duelo, liga o amistad se abre en Safari aunque la app esté instalada. Faltan `applinks:` en `App.entitlements` y el archivo `apple-app-site-association` en la web. La app ya sabe qué hacer con el enlace. | Cuenta de Apple y dominio |
 | Dos detalles de las capturas | El título de Ascensión queda sobre las nubes, y varias medallas seguidas tapan el perfil. | Un cambio pequeño |
+| El inglés de la app, sin compilar | El paso del idioma a la parte nativa y sus diálogos en inglés se escribieron en Swift desde Windows, sin compilar ni probar. El permiso de fotos de `Info.plist` sigue solo en español ([idiomas](../modulos/idiomas.md)). | Un Mac: el ensayo de TestFlight |
+| Ficha y capturas en inglés | El texto está en la [ficha](../ficha-app-store.md). Las capturas en inglés no están hechas y el idioma se añade a mano en App Store Connect. | Cuenta de Apple |
 
 ## Pruebas con cuentas, teléfonos y personas de verdad
 
@@ -53,6 +55,7 @@ Guías que aún hacen falta: [encender los lunes de la comunidad y los retos de 
 | Sonidos (Luis) | Se hicieron sin poder oírlos: reto, medallas, duelos, cofres, «¡Casi casi!», «¡Ay!» y reacciones del avatar, monedas, ruleta del archivo y tragaperras. También la barra de volumen en un móvil |
 | Gestos del avatar (Luis) | Verlos a velocidad real: se revisaron fotograma a fotograma |
 | Fotos de la web | En noviembre había 13 rotas en cinco jornadas. Pasar `node scripts/comprobar-fotos.mjs` por la web publicada |
+| El inglés | Lo han traducido y revisado modelos. Falta que alguien de habla inglesa juegue un rato y lo lea, y ver llegar en inglés un aviso del navegador y un correo de Plus de verdad |
 
 ## Cuando haya jugadores
 
@@ -84,6 +87,7 @@ Guías que aún hacen falta: [encender los lunes de la comunidad y los retos de 
 | Un progreso grande falla solo en local | `preview-server.mjs` corta `/api/progreso` en 65.536 bytes y el servidor admite 120.000 (`stateBytes`, en `lib/comunidad.mjs`) |
 | Tres segundos de lectura en Ascensión | La partida individual los da antes de arrancar el reloj (`lib/ascension.mjs`) y el duelo no (`lib/duelos-juegos.mjs`). La [0137](../decisiones/0137-duelos-iguales-que-la-partida-individual.md) los quiere iguales |
 | Un reto con menos de tres preguntas | `dist/app.js` da por hecho que son tres y enseña una tarjeta vacía. El servidor lo evita si el repositorio tiene la jornada entera |
+| La casilla de la cifra borra las letras | Quien escribe «2 millones» se queda con «2», sin aviso (reto del día) |
 | La racha del perfil puede no ser la del servidor | El perfil pinta la del navegador y solo copia la otra al protegerla (`applyServer`, en `dist/progress.js`) |
 | Fecha del tope de duelos sin cuenta | Usa la del aparato (`dist/duel.js`); las misiones, la de Madrid |
 | Dos pestañas sin conexión | Con la misma cuenta, los aciertos pueden contarse dos veces o perderse |
@@ -93,6 +97,9 @@ Guías que aún hacen falta: [encender los lunes de la comunidad y los retos de 
 | Cambiar un precio en el mercado | Retira el anuncio y lo vuelve a poner. En otro aparato, el historial dice «La retiraste de la venta». Hace falta una acción propia en `lib/mercado.mjs` |
 | Ventanas de confirmar del navegador | Renovar el enlace de amistad y bloquear a un amigo usan `confirm()` (`dist/social.js`) y no parecen del juego |
 | Pistas en las fotos | El texto alternativo y el autor se leen mientras se responde (`dist/community.js`) y podrían dar pistas. No se han revisado |
+| «1 victorias», «1 faradios», «Quedan 1 segundos» | Lo que oye quien usa un lector de pantalla no distingue el singular, en ninguno de los dos idiomas: el historial de duelos y los puntos de una ronda (`dist/duel.js`, `dist/duel-games.js`), el saldo (`dist/market.js`, `dist/progress.js`) y el reloj (`dist/round-timer.js`, `dist/app-ios-pantallas.js`) |
+| «1 pies» al responder en otra unidad | El resultado, la voz y la tarjeta de compartir no ponen el singular («1 pies», «1 feet»): `nombre`, en `dist/unidades.js`, da el del selector |
+| Abandonar un duelo de tres | El aviso dice «los otros dos seguirán jugando» aunque ya solo quede un rival (`close`, en `dist/duel.js`) |
 | `moreDaysMarkup` no la llama nadie | Está en `dist/app.js`. Se puede borrar |
 
 ### Avatar y pantallas
@@ -105,6 +112,12 @@ Guías que aún hacen falta: [encender los lunes de la comunidad y los retos de 
 | La silueta de reserva no enseña los acabados | Solo se nota antes de cargar el 3D o si el navegador no puede con él ([0072](../decisiones/0072-acabados.md)) |
 | Póker a 375 px | Unas cartas tapan la ficha de otro jugador y la de tu apuesta puede quedar sobre las comunes (`dist/casino.css`) |
 | Duelo a 320 px | Un apodo largo en «está pensando» puede quedar tapado por «Confirmar» |
+| Duelo de Ascensión a 375 px | El panel de la pregunta queda en una columna estrecha encima del dibujo, con el texto partido palabra a palabra, y «Confirmar» se sale. Visto en Chrome a 375 px, en español y en inglés; falta verlo en un móvil (`dist/duel-games.js`, `dist/ascension.css`) |
+| Estampados largos de la espalda | CALCULISTA, DOCTORANDO, CIENTÍFICO, ESTIMADOR, RACHA DE 30 y EN EL CLAVO pierden el borde de las letras de los lados, también en español. Se arregla bajando el ancho máximo de `word` (`dist/avatar3d.js`) |
+| Lista de unidades a 375 px | Si no cabe debajo, se abre hacia arriba y tapa parte del enunciado hasta que se elige; con «miles de millones de dólares» tapa también la casilla (`dist/unidades.js`, `dist/unidades.css`). Falta verla con el teclado del móvil abierto |
+| Ronda de un duelo respondida en otra unidad | La cifra de cada jugador sale sin su unidad y debajo va la original; la unidad solo está arriba, junto a la real. En el repaso final sí sale (`dist/duel.js`) |
+| Eje de la gráfica de la comunidad | En español pone «5840,7 M», sin punto de millares (`compactNumber`, en `dist/community.js`) |
+| Teclas del Salón a 375 px | La tira de teclas (WASD…) se corta por los lados y en un móvil sobra |
 
 ### Contenido
 
@@ -116,6 +129,23 @@ Guías que aún hacen falta: [encender los lunes de la comunidad y los retos de 
 | Puntos del Nobel en Ascensión | Casi todas las respuestas de seis categorías valen 85: un nombre famoso y uno desconocido puntúan igual |
 | Preparadores de `research/` atrasados | Los de Ascensión y Traza generan los datos de antes de la auditoría. **Si se ejecutan tal cual, devuelven los valores viejos** |
 | `dist/questions.js` y `dist/questions.json` | Son dos copias que se mantienen a mano. La primera debería generarse |
+
+### Inglés
+
+| Qué | Por qué importa |
+| --- | --- |
+| Retos de OpenAI y lunes de la comunidad | `lib/generar.mjs` solo escribe en español, y las preguntas de la comunidad salen en el idioma de quien las propone, unidad incluida: quien juegue en inglés las verá en español. Hará falta desde el 29-3-2027 y cada lunes cuando se encienda |
+| «¿» en las preguntas de la comunidad | `polish` (`dist/comunidad.js`) y `checkProposal` (`lib/comunidad.mjs`) ponen «¿» delante también a quien propone en inglés |
+| Correos para entrar con código | La plantilla está en el panel de Supabase y solo en español |
+| Buscadores | El inglés no tiene dirección propia ni `hreflang`: Google solo ve la web en español |
+| Página que no existe | En la web contesta Vercel y no se ha mirado en qué idioma sale |
+| Ocho frases legales en inglés | Son decisiones legales, no de traducción: «fingerprint» (la huella del correo), «legal guarantee of conformity», «from the day you subscribe», «of legal age», «Spanish version prevails», «Complaints», «Tax ID (NIF)» y «willful misconduct or gross negligence» (`dist/legal/en/`, `idiomas/en/srv-correo.json`) |
+| Respuestas que escribiría un estadounidense | Faltan en Ascensión, también en español: Santa Claus, Tooth Fairy, Saturday Night Live, Arrested Development, baseball player, St. Paul, Brooklyn (`content/ascension.json`) |
+| Fallos del banco de Ascensión vistos al traducir | Epi y Blas tienen cruzados los alias «Beto» y «Enrique»; «Dos sabuesos: Música maestro» no parece un título real; la serie de Buzz Lightyear y los sobrinos de Donald salen dos veces; Tuyuyú y Jabirú son la misma ave |
+| Nombres españoles que en inglés son otra respuesta | Jugando en inglés gana lo inglés, también el plural que deduce el juego: «natillas» cuenta como Natilla colombiana y no como Natillas. Son 21 nombres y habría que mirarlos uno a uno (`lib/ascension.mjs`, `lib/ascension-ingles.mjs`) |
+| Unidades de la comunidad escritas en inglés | `dist/medidas.js` solo reconoce unidades en español: «meters» ofrece miles y millones en vez de pies, y «miles» se lee como los miles españoles y queda sin selector. La cuenta es correcta. Jugando en inglés una pregunta escrita en español, el resultado mezcla idiomas: «36,000 minutes · 600 horas» |
+| El filtro de textos de la app se fía de la línea | `scripts/ios/textos.mjs` da por protegido un texto si en su misma línea hay una guarda `window.FaradayApp`, aunque la guarda sea de la otra rama. Hoy no hay ningún caso |
+| Dudas del español vistas al traducir las preguntas | Están en [datos de las preguntas](auditoria-preguntas.md#dudas-vistas-al-traducir). El inglés traduce lo que dice el español |
 
 ### Código y servicios
 

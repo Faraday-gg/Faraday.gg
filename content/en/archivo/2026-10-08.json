@@ -1,0 +1,88 @@
+{
+  "id": "2026-10-08",
+  "theme": "The Guggenheim, chess, and churros",
+  "questions": {
+    "archivo-2026-10-08-1": {
+      "revision": 1,
+      "tag": "Shiny titanium",
+      "title": "At one titanium panel per minute, how many 8-hour workdays would it take to clean the Guggenheim Museum Bilbao?",
+      "detail": "Frank Gehry dressed the museum in titanium scales. Somebody has to polish them. One panel per minute, no coffee breaks, 8-hour days.",
+      "unit": "workdays",
+      "math": "About 33,000 titanium panels cover the museum. An 8 h workday has 480 minutes. 33,000 ÷ 480 = 68.75 workdays.",
+      "assumptions": "Keep up one panel per minute, even on the hardest-to-reach roofs. Ignore travel time, scaffolding, and rainy days, which Bilbao has plenty of.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Museo Guggenheim Bilbao · The construction",
+          "fact": "The exterior uses about 33,000 extremely thin titanium sheets."
+        }
+      ],
+      "reasoning": {
+        "heading": "Count panels and turn them into minutes",
+        "steps": [
+          "A building like this has thousands of panels, maybe tens of thousands. Try 30,000. That's 30,000 minutes of work.",
+          "An 8-hour day has 480 minutes, almost 500. Divide 30,000 by 500 for 60 workdays. Think weeks of work.",
+          "The museum says about 33,000 panels, so that's 68.75 workdays, about three working months. The panel count is approximate. Each extra 1,000 adds about two workdays."
+        ]
+      },
+      "image": {
+        "alt": "Close-up of titanium panels overlapping like scales on the Guggenheim Museum Bilbao facade"
+      }
+    },
+    "archivo-2026-10-08-2": {
+      "revision": 1,
+      "tag": "Exponential wheat",
+      "title": "How many metric tons of wheat does the chessboard legend call for if the grain count doubles on every square?",
+      "detail": "One grain on the first square, two on the second, four on the third… all the way to square 64. Use 0.04 g per grain. You're going to need a bigger barn.",
+      "unit": "metric tons",
+      "math": "The sum of 1 + 2 + 4 + … + 2⁶³ is 2⁶⁴ − 1 = 18,446,744,073,709,551,615 grains. At 0.04 g each, that's about 7.38 × 10¹⁷ g, or about 738 billion metric tons.",
+      "assumptions": "A thousand wheat grains weigh about 27 to 51 g depending on variety and harvest. We use 40 g (0.04 g per grain). At 0.05 g per grain, the total rises to about 922 billion metric tons.",
+      "confidence": "Exact calculation + agricultural figure",
+      "sources": [
+        {
+          "title": "Grainews · Seeding with thousand kernel rates",
+          "fact": "A thousand wheat kernels weighed 33.66 to 48.46 g in Saskatchewan and 26.59 to 50.84 g in southern Alberta (20/20 Seed Labs data, 2013)."
+        }
+      ],
+      "reasoning": {
+        "heading": "Powers of two can fool you",
+        "steps": [
+          "The first few squares look laughable. 1, 2, 4, 8… But every 10 squares, the pile grows by a factor of about 1,000 (2¹⁰ = 1,024).",
+          "Over 64 squares, that's six thousandfold jumps and then some, about 18 quintillion grains (1.8 × 10¹⁹). At 0.04 g each, that's roughly 7 × 10¹⁷ g, hundreds of billions of metric tons.",
+          "The exact count is 2⁶⁴ − 1 grains, about 738 billion metric tons. Grain weight is the wild card. At 0.027 to 0.051 g, the total ranges from about 500 to 940 billion metric tons. Either way, that's hundreds of global harvests."
+        ]
+      }
+    },
+    "archivo-2026-10-08-3": {
+      "revision": 1,
+      "tag": "A chocolate hug",
+      "title": "How many churros would reach from hand to hand across Christ the Redeemer?",
+      "detail": "Line up 15 cm churros end to end along the outstretched arms of the statue in Rio de Janeiro. You bring the dipping chocolate.",
+      "unit": "churros",
+      "math": "Christ the Redeemer's arms span 28 m. A churro is about 15 cm long. 28 ÷ 0.15 ≈ 186.7 churros.",
+      "assumptions": "Some churros are shorter and porras, their thicker cousins, are much longer. With 10 cm churros, you'd need 280.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Christ the Redeemer (statue)",
+          "fact": "The statue stands 30 m tall excluding its 8 m pedestal, and its arms span 28 m."
+        },
+        {
+          "title": "HOLA! · Homemade churros recipe",
+          "fact": "The recipe calls for strips of churro dough about 15 cm long."
+        }
+      ],
+      "reasoning": {
+        "heading": "Measure the arms in churros",
+        "steps": [
+          "The statue is enormous. Its arms span the length of a ten-story building laid on its side, about 30 m.",
+          "30 m ÷ 0.15 m = 200 churros.",
+          "A 28 m arm span gives 186.7 churros, about 30 servings from a churro shop. Breakfast with a view of Copacabana."
+        ]
+      },
+      "image": {
+        "alt": "Aerial view of Christ the Redeemer in Rio de Janeiro, arms outstretched above a platform crowded with visitors"
+      }
+    }
+  }
+}

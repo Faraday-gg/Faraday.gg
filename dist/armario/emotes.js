@@ -1,6 +1,7 @@
 // Emotes: gestos animados para saludar, bailar o hablar sin palabras. Ampliación del armario (decisión 0146): lo carga avatar3d.js cuando hace falta.
 // Los pasos están inventados aquí, a compás propio: ninguno copia la coreografía de una canción, un vídeo ni un juego.
 export default kit=>{
+  const tEmotes=globalThis.I18n?.de('armario-emotes')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
   const {THREE,add,mat,flat,metal,shade,sphere,capsule,ring,limb,box,lathe,paint,INK,PAPER,GOLD,WAIST,NECK,ease,hold,both,glide,arc,win,spring,thump,puff}=kit;
   const PI=Math.PI,TAU=PI*2,{sin,cos,abs,max,min,floor}=Math,mix=(a,b,k)=>a+(b-a)*k,mix3=(a,b,k)=>a.map((v,i)=>mix(v,b[i],k));
   // Suma varias posturas canal a canal.
@@ -317,7 +318,7 @@ export default kit=>{
       for(let i=0;i<3;i++){const p=(t*1.6+i/3)%1,px=x+(.3-.62*p)*U,py=y-.1*p*U,r=.1*U;c.globalAlpha=amount*sin(p*PI);for(const [color,w] of [[INK,5],[GOLD,2.6]]){c.strokeStyle=color;c.lineWidth=line*w;c.beginPath();c.moveTo(px+r*.6,py-r);c.lineTo(px-r*.4,py);c.lineTo(px+r*.6,py+r);c.stroke()}}}},
     // Bocadillo de silencio.
     {key:'emoChis',draw(c,{amount,U,at,head,inked}){
-      const [x0,y]=at(head.x-1.02,head.y+.5),r=.32*U*amount,x=max(x0,r*1.22);c.beginPath();c.ellipse(x,y,r*1.15,r*.72,0,.55,TAU+.1);c.lineTo(x+r*1.5,y+r*.75);c.closePath();inked(PAPER);c.fillStyle=INK;c.textAlign='center';c.textBaseline='middle';c.font=`900 ${r*.72}px system-ui,sans-serif`;c.fillText('Shhh',x,y+r*.03)}},
+      const [x0,y]=at(head.x-1.02,head.y+.5),r=.32*U*amount,x=max(x0,r*1.22);c.beginPath();c.ellipse(x,y,r*1.15,r*.72,0,.55,TAU+.1);c.lineTo(x+r*1.5,y+r*.75);c.closePath();inked(PAPER);c.fillStyle=INK;c.textAlign='center';c.textBaseline='middle';c.font=`900 ${r*.72}px system-ui,sans-serif`;c.fillText(tEmotes('Shhh'),x,y+r*.03)}},
     // Zetas que suben.
     {key:'emoZeta',draw(c,{amount,U,line,at,head,t}){
       c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';

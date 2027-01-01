@@ -1,0 +1,12 @@
+{
+  "Jugador": "Player",
+  "Liga": "League",
+  "Jugador no válido": "Invalid player",
+  "Ponle un nombre a la liga": "Give the league a name",
+  "Puedes estar en {0} ligas como mucho. Sal de alguna para crear otra.": "You can be in {0} leagues at most. Leave one to create another.",
+  "El código tiene 6 letras o números": "The code is 6 letters or numbers",
+  "No hay ninguna liga con ese código": "There's no league with that code",
+  "Puedes estar en {0} ligas como mucho. Sal de alguna para unirte a otra.": "You can be in {0} leagues at most. Leave one to join another.",
+  "La liga está completa: ya tiene {0} personas": "The league is full: it already has {0} people",
+  "Acción no válida": "Invalid action"
+}

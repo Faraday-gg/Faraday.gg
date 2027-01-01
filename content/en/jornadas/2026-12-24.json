@@ -1,0 +1,128 @@
+{
+  "id": "2026-12-24",
+  "theme": "Lotteries, chimneys and toasts",
+  "questions": {
+    "jornada-2026-12-24-1": {
+      "revision": 1,
+      "tag": "Infinite patience",
+      "title": "If you bought just one ticket every Christmas, how many years would it take, on average, to win Spain's El Gordo once?",
+      "detail": "El Gordo, “the Fat One,” is the top prize in Spain's Christmas Lottery: a single number out of all those in the drum. Holiday nougat sold separately.",
+      "unit": "years",
+      "math": "There are 100,000 numbers in the drum and only one is El Gordo. With one number a year, you win on average once every 100,000 years.",
+      "assumptions": "It's an average: you could win in the first year or never. We don't count the other prizes.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Spanish Christmas Lottery",
+          "fact": "Since 2011 all 100,000 numbers have taken part, from 00000 to 99999."
+        }
+      ],
+      "reasoning": {
+        "heading": "One number out of the whole drum",
+        "steps": [
+          "Tickets carry five-digit numbers, from 00000 to 99999: there are 100,000 possible ones.",
+          "Every year you have one chance in 100,000, so on average it takes 100,000 draws.",
+          "100,000 years is a lot: back then there were still Neanderthals in Europe."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the numbers in the drum by the ones you play.",
+        "rows": [
+          {
+            "label": "Numbers in the drum",
+            "value": "100,000"
+          },
+          {
+            "label": "Numbers you play per year",
+            "value": "÷ 1"
+          }
+        ],
+        "result": "Years of waiting"
+      }
+    },
+    "jornada-2026-12-24-2": {
+      "revision": 1,
+      "tag": "Rush delivery",
+      "title": "To visit the home of every child in the world in a single night, how many homes per second would Santa have to serve?",
+      "detail": "Thanks to time zones, if he travels from east to west his night lasts about 31 hours. We count children under 15, at 2.5 per home.",
+      "unit": "homes/s",
+      "math": "2.005 billion children at 2.5 per home is 802 million homes. Divided by 111,600 seconds: about 7,190 per second.",
+      "assumptions": "We assume he visits everyone, whether or not they celebrate Christmas, and that they've all been good. The 31 hours and the 2.5 children per home are classic assumptions for this calculation.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "World Bank · Population ages 0 to 14",
+          "fact": "In 2025 there were about 2.005 billion children ages 0 to 14 in the world."
+        }
+      ],
+      "reasoning": {
+        "heading": "A 31-hour night",
+        "steps": [
+          "There are about 2 billion children under 15 in the world. Grouped into families, that's about 800 million homes.",
+          "The night, chased westward, lasts about 31 hours: a little over 100,000 seconds.",
+          "It comes out to about 7,190 homes per second. Each one gets just over a ten-thousandth of a second, cookie included."
+        ]
+      },
+      "calc": {
+        "intro": "We go from children to homes and spread the homes over the night.",
+        "rows": [
+          {
+            "label": "Children in the world",
+            "value": "2,005,453,953"
+          },
+          {
+            "label": "Children per home",
+            "value": "÷ 2.5"
+          },
+          {
+            "label": "Seconds in 31 hours",
+            "value": "÷ 111,600"
+          }
+        ],
+        "result": "Homes per second"
+      }
+    },
+    "jornada-2026-12-24-3": {
+      "revision": 1,
+      "tag": "Cheers!",
+      "title": "At a Christmas Eve dinner, twelve people all toast with one another. How many times do two glasses clink?",
+      "detail": "Each pair clinks glasses just once. The cousin who tries to toast twice doesn't count.",
+      "unit": "clinks",
+      "math": "Each of the 12 people toasts with 11 others: 132. Since every clink takes two, divide by 2: 66.",
+      "assumptions": "We count one clink per pair, with no group toasts or repeats.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wolfram MathWorld · Handshake Problem",
+          "fact": "The number of handshakes among n people, everyone with everyone, is n(n−1)/2."
+        }
+      ],
+      "reasoning": {
+        "heading": "The handshake problem",
+        "steps": [
+          "You toast with 11 people. The other 11 do the same, so it looks like 12 × 11 = 132.",
+          "But the clink between you and your grandma is the same one seen from both sides: you have to divide by two.",
+          "That leaves 66 clinks. If eight more guests show up, it would be 190: toasts grow much faster than the table does."
+        ]
+      },
+      "calc": {
+        "intro": "We count the pairs you can make.",
+        "rows": [
+          {
+            "label": "People at the table",
+            "value": "12"
+          },
+          {
+            "label": "Toasts for each one",
+            "value": "× 11"
+          },
+          {
+            "label": "Every clink takes two",
+            "value": "÷ 2"
+          }
+        ],
+        "result": "Clinks"
+      }
+    }
+  }
+}

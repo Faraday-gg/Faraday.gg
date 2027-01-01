@@ -34,6 +34,7 @@
 // Avisos: visual en los últimos 10 s, un tic por segundo en los últimos 5 (sound.js, con su mismo interruptor) y una
 // región aria-live educada que solo habla a los 30, 10 y 5 s y al agotarse.
 (()=>{
+  const t=window.I18n?.de('round-timer')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
   const STORE='faraday:relojes',KEEP=60*86400000,TICK=200,MARKS=[30,10,5];
   const SECONDS={reto:90,traza:45,archivo:45};
   const ICON='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg>';
@@ -74,7 +75,7 @@
     const said=new Set(MARKS.filter(mark=>mark>=left));
     return secs=>{
       const mark=secs>0&&MARKS.find(value=>secs<=value&&!said.has(value)&&total>value);if(!mark)return '';
-      MARKS.filter(value=>value>=secs).forEach(value=>said.add(value));return `Quedan ${secs} segundos`;
+      MARKS.filter(value=>value>=secs).forEach(value=>said.add(value));return t`Quedan ${secs} segundos`;
     };
   }
   const capOf=maxPause=>(maxPause===undefined?60:Math.max(0,Number(maxPause)||0))*1000;
@@ -84,7 +85,7 @@
     const root=make('div','round-timer'),pill=make('span','round-timer-pill'),icon=make('span','round-timer-icon'),time=make('b','round-timer-time'),
       note=make('small','round-timer-note'),bar=make('span','round-timer-bar'),fill=make('i','round-timer-fill');
     root.setAttribute('role','timer');root.setAttribute('aria-label',label);
-    icon.setAttribute('aria-hidden','true');icon.innerHTML=ICON;note.textContent='en pausa';note.hidden=true;
+    icon.setAttribute('aria-hidden','true');icon.innerHTML=ICON;note.textContent=t('en pausa');note.hidden=true;
     bar.setAttribute('aria-hidden','true');bar.append(fill);pill.append(icon,time,note);root.append(pill,bar);
     // Una sola región hablada aunque el reloj se pinte en dos sitios.
     let live=null;
@@ -94,7 +95,7 @@
   }
 
   function start(options={}){
-    const {key,seconds,mount,onExpire,deadline,pauseWhen,quietWhen,label='Tiempo restante',sound=true}=options,cap=capOf(options.maxPause);
+    const {key,seconds,mount,onExpire,deadline,pauseWhen,quietWhen,label=t('Tiempo restante'),sound=true}=options,cap=capOf(options.maxPause);
     if(typeof key!=='string'||!key)throw new TypeError('RoundTimer.start necesita una clave');
     let entry=read(key);
     if(Number.isFinite(deadline))entry={end:deadline,total:entry?.total||seconds*1000,held:entry?.held||0};
@@ -130,7 +131,7 @@
     }
     function expire(){
       if(fired||stopped)return;
-      fired=true;halt();paint();say('Se acabó el tiempo');
+      fired=true;halt();paint();say(t('Se acabó el tiempo'));
       try{onExpire?.(clock)}catch(error){console.error('RoundTimer:',error)}
     }
     function pause(manual=true){

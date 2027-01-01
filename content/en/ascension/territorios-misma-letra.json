@@ -1,0 +1,57 @@
+{
+  "es": "¿Qué país o territorio empieza y acaba por la misma letra?",
+  "title": "Which country or territory starts and ends with the same letter in Spanish?",
+  "description": "It's the Spanish name that counts, including the one used in Latin America: Japan, for instance, is “Japón.” Accents don't change the letter. You can answer in English.",
+  "answers": {
+    "Alemania": "Germany",
+    "Argentina": "Argentina",
+    "Australia": "Australia",
+    "Andorra": "Andorra",
+    "Antártida": "Antarctica",
+    "Arabia Saudita": "Saudi Arabia",
+    "Argelia": "Algeria",
+    "Austria": "Austria",
+    "Albania": "Albania",
+    "Angola": "Angola",
+    "Antigua y Barbuda": {
+      "name": "Antigua and Barbuda",
+      "aliases": [
+        "Antigua",
+        "Antigua & Barbuda"
+      ]
+    },
+    "Armenia": "Armenia",
+    "Aruba": "Aruba",
+    "San Cristóbal y Nieves": {
+      "name": "Saint Kitts and Nevis",
+      "aliases": [
+        "St. Kitts",
+        "Saint Kitts & Nevis",
+        "St. Kitts and Nevis",
+        "St. Kitts & Nevis"
+      ]
+    },
+    "San Vicente y las Granadinas": {
+      "name": "Saint Vincent and the Grenadines",
+      "aliases": [
+        "St. Vincent",
+        "Saint Vincent",
+        "Saint Vincent & the Grenadines",
+        "St. Vincent and the Grenadines",
+        "St. Vincent & the Grenadines"
+      ]
+    },
+    "Anguila": "Anguilla",
+    "Seychelles": {
+      "name": "Seychelles",
+      "aliases": [
+        "The Seychelles"
+      ]
+    }
+  },
+  "sources": [
+    "Unicode CLDR 46: territory names and groupings",
+    "CLDR 46: regular region codes",
+    "FundéuRAE: “Arabia Saudí” and “Arabia Saudita”"
+  ]
+}

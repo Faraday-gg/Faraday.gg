@@ -8,12 +8,13 @@
 //   onPointer(event)  → se llama al dibujar (la partida individual hace que el avatar mire el puntero)
 //   onChange()        → el trazo ha cambiado y el dedo está levantado (la partida individual lo guarda)
 (()=>{
+  const t=window.I18n?.de('tendencias-tablero')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
   const samplesPerPeriod=10;
-  const number=new Intl.NumberFormat('es-ES',{maximumFractionDigits:4,useGrouping:'always'});
+  const number=new Intl.NumberFormat(window.I18n?.locale||'es-ES',{maximumFractionDigits:4,useGrouping:'always'});
   const fmt=value=>number.format(value);
   // Un valor de la serie, solo para leerlo: tres cifras significativas, sin redondear nunca las unidades (1.022, no 1.020)
   // ni enseñar menos decimales que los que trae la propia serie. El trazo que se guarda y se envía no pasa por aquí.
-  const digits=Array.from({length:5},(_,maximumFractionDigits)=>new Intl.NumberFormat('es-ES',{maximumFractionDigits,useGrouping:'always'}));
+  const digits=Array.from({length:5},(_,maximumFractionDigits)=>new Intl.NumberFormat(window.I18n?.locale||'es-ES',{maximumFractionDigits,useGrouping:'always'}));
   const decimalsOf=value=>(String(value).split('.')[1]||'').length;
   function fmtValue(q,value){
     const own=Math.max(0,...[...(q.history||[]),...(q.actual||[])].map(decimalsOf));
@@ -22,12 +23,12 @@
   }
   const text=value=>escapeHtml(String(value));
   const clamp=(value,min,max)=>Math.min(max,Math.max(min,value));
-  const shortDate=new Intl.DateTimeFormat('es',{month:'short',year:'2-digit',timeZone:'UTC'});
-  const longDate=new Intl.DateTimeFormat('es',{month:'long',year:'numeric',timeZone:'UTC'});
+  const shortDate=new Intl.DateTimeFormat(window.I18n?.locale||'es',{month:'short',year:'2-digit',timeZone:'UTC'});
+  const longDate=new Intl.DateTimeFormat(window.I18n?.locale||'es',{month:'long',year:'numeric',timeZone:'UTC'});
   function dateLabel(q,period,short=false){
     if(q.labels){
       const label=q.labels[period-q.start];
-      if(q.period==='season'&&short)return String(label).slice(0,3)+'.';
+      if(q.period==='season'&&short)return String(label).length>3?String(label).slice(0,3)+'.':String(label); // En inglés, «May» ya está entero.
       if(q.period==='biennium'&&!short)return `${label-1}–${label}`;
       return String(label);
     }
@@ -35,13 +36,17 @@
     const date=new Date(Date.UTC(Math.floor(period/12),period%12,1));
     return (short?shortDate:longDate).format(date);
   }
-  const unitOfTime=q=>({month:'mes',season:'mes',edition:'edición',biennium:'bienio'})[q.period]||'año';
-  const timeLabel=q=>({month:'Mes',season:'Mes',edition:'Edición',biennium:'Bienio'})[q.period]||'Año';
+  // «67,08 % de la población» en español; en inglés, el % va pegado a la cifra.
+  const conUnidad=(value,unit)=>window.I18n?.idioma==='en'&&unit.startsWith('%')?value+unit:`${value} ${unit}`;
+  const unitOfTime=q=>({month:t('mes'),season:t('mes'),edition:t('edición'),biennium:t('bienio')})[q.period]||t('año');
+  const timeLabel=q=>({month:t('Mes'),season:t('Mes'),edition:t('Edición'),biennium:t('Bienio')})[q.period]||t('Año');
   const missing=(q,count)=>{
-    const [one,many]=({month:['mes','meses'],season:['mes','meses'],edition:['edición','ediciones'],biennium:['bienio','bienios']})[q.period]||['año','años'];
-    return count===1?`Falta 1 ${one}`:`Faltan ${count} ${many}`;
+    if(q.period==='month'||q.period==='season')return count===1?t('Falta 1 mes'):t`Faltan ${count} meses`;
+    if(q.period==='edition')return count===1?t('Falta 1 edición'):t`Faltan ${count} ediciones`;
+    if(q.period==='biennium')return count===1?t('Falta 1 bienio'):t`Faltan ${count} bienios`;
+    return count===1?t('Falta 1 año'):t`Faltan ${count} años`;
   };
-  const times=q=>({month:'meses trazados',season:'meses trazados',edition:'ediciones trazadas',biennium:'bienios trazados'})[q.period]||'años trazados';
+  const times=q=>({month:t('meses trazados'),season:t('meses trazados'),edition:t('ediciones trazadas'),biennium:t('bienios trazados')})[q.period]||t('años trazados');
 
   // compact() → true para la gráfica estrecha (la del móvil); por defecto, según el ancho de la pantalla.
   function create({element,locked=()=>false,onPointer=()=>{},onChange=()=>{},compact=()=>matchMedia('(max-width: 560px)').matches}){
@@ -72,12 +77,12 @@
     // others: trazos de otros jugadores {traces, simulated, name}; name cambia la etiqueta del grupo (en el duelo, «Rival»).
     function labelEnds(graph,result,showActual,community){
       const compact=box.width===360;
-      const labels=result.blank?[]:[{kind:'own',name:'Tu trazo',value:result.guess.at(-1)}];
-      if(showActual)labels.push({kind:'actual',name:'Dato real',value:result.actual.at(-1)});
+      const labels=result.blank?[]:[{kind:'own',name:t('Tu trazo'),value:result.guess.at(-1)}];
+      if(showActual)labels.push({kind:'actual',name:t('Dato real'),value:result.actual.at(-1)});
       if(community?.traces.length){
         // Ancla la etiqueta del grupo a un trazo existente en el centro de sus extremos.
         const ends=community.traces.map(trace=>trace.at(-1)).sort((a,b)=>a-b);
-        const name=community.name||(community.simulated?(window.FaradayApp?(compact?'De ejemplo':'Trazos de ejemplo'):compact?'Simulados':'Trazos simulados'):(compact?'Otros':'Otros jugadores'));
+        const name=community.name||(community.simulated?(window.FaradayApp?(compact?t('De ejemplo'):t('Trazos de ejemplo')):compact?t('Simulados'):t('Trazos simulados')):(compact?t('Otros'):t('Otros jugadores')));
         labels.push({kind:'peers',name,value:ends[Math.floor(ends.length/2)]});
       }
       const endpoints=labels.map(label=>({...label,end:y(result,label.value)})).sort((a,b)=>a.end-b.end);
@@ -105,7 +110,7 @@
           <circle class="trends-start-ring" cx="${marker}" cy="${y(q,q.history.at(-1))}" r="13"/>
           <g transform="translate(${middle} ${(box.top+box.bottom)/2})">
             <rect class="trends-hint-panel" x="${-width/2}" y="${-height/2}" width="${width}" height="${height}" rx="${height/2}"/>
-            <text class="trends-hint-text" x="${compact?-14:-8}" text-anchor="middle" dominant-baseline="central">Dibuja el resto</text>
+            <text class="trends-hint-text" x="${compact?-14:-8}" text-anchor="middle" dominant-baseline="central">${t('Dibuja el resto')}</text>
             <path class="trends-hint-arrow" d="M${width/2-(compact?27:35)} 0h12m-5-5 5 5-5 5"/>
           </g>
         </g>
@@ -117,8 +122,8 @@
 
     // Lo que se ve de la curva, contado para quien no la ve: cómo empieza, su máximo y el último dato.
     function known(q){
-      const at=index=>`${fmtValue(q,q.history[index])} en ${dateLabel(q,q.start+index)}`,top=q.history.indexOf(Math.max(...q.history));
-      return `Gráfica hasta ${dateLabel(q,q.start+q.cut)}: empieza en ${at(0)}, su máximo es ${at(top)} y el último dato conocido es ${at(q.history.length-1)}. El tramo sombreado es el que debes completar.`;
+      const at=index=>t`${fmtValue(q,q.history[index])} en ${dateLabel(q,q.start+index)}`,top=q.history.indexOf(Math.max(...q.history));
+      return t`Gráfica hasta ${dateLabel(q,q.start+q.cut)}: empieza en ${at(0)}, su máximo es ${at(top)} y el último dato conocido es ${at(q.history.length-1)}. El tramo sombreado es el que debes completar.`;
     }
 
     // peers: trazos de otros jugadores que se pintan ya en el resultado (en el duelo, los de los rivales).
@@ -151,11 +156,11 @@
         return `<line class="trends-guide" x1="${at}" x2="${at}" y1="${box.top}" y2="${box.bottom}"/>`;
       }).join('');
       const clip=kind=>`<clipPath id="trends-clip-${kind}"><rect x="${marker-4}" y="${box.top-4}" width="${box.right-marker+8}" height="${box.bottom-box.top+8}"/></clipPath>`;
-      const historyLabel=q.period==='season'?(box.width===360?'Meses':'Meses visibles'):'Historial';
-      return `<svg class="trends-plot${result?'':' is-drawing'}" viewBox="0 0 ${box.width} ${box.height}" role="img" aria-label="${result?'Comparación de tu trazo con el dato real y los demás trazos':text(known(q))}">
+      const historyLabel=q.period==='season'?(box.width===360?t('Meses'):t('Meses visibles')):t('Historial');
+      return `<svg class="trends-plot${result?'':' is-drawing'}" viewBox="0 0 ${box.width} ${box.height}" role="img" aria-label="${result?t('Comparación de tu trazo con el dato real y los demás trazos'):text(known(q))}">
         <rect class="trends-zone" x="${marker}" y="${box.top}" width="${box.right-marker}" height="${box.bottom-box.top}"/>
         <text class="trends-axis-title" x="${box.left}" y="${box.top-11}">${historyLabel}</text>
-        ${result?`<text class="trends-axis-title" x="${marker+10}" y="${box.top-11}">Tramo revelado</text>`:''}
+        ${result?`<text class="trends-axis-title" x="${marker+10}" y="${box.top-11}">${t('Tramo revelado')}</text>`:''}
         ${result?'':'<g class="trends-period-band" visibility="hidden" aria-hidden="true"><rect/><path/></g>'}
         ${minorTicks}${ticks}${guides}<line class="trends-cut" x1="${marker}" x2="${marker}" y1="${box.top}" y2="${box.bottom}"/>${dates}
         <polyline class="trends-history" points="${points(q,q.history)}"/>
@@ -193,22 +198,22 @@
     }
     // Las instrucciones, el editor por periodo y los botones. reveal = el botón de revelar (en el duelo, el de enviar);
     // note = la línea final (premio de la diaria o, en el duelo, nada).
-    function controlsInner(q,{seconds,reveal='<button class="game-primary" type="button" data-trends-reveal disabled>Revelar</button>',note='',closing='al agotarse se revela el trazo que lleves'}){
+    function controlsInner(q,{seconds,reveal=`<button class="game-primary" type="button" data-trends-reveal disabled>${t('Revelar')}</button>`,note='',closing=t('al agotarse se revela el trazo que lleves')}){
       const cut=q.start+q.cut;
       const options=draft.map((_,i)=>`<option value="${i}">${text(dateLabel(q,cut+i+1))}</option>`).join('');
       return `<div class="trends-actions">
-          <button class="game-secondary" type="button" data-trends-clear disabled>Borrar trazo</button>
+          <button class="game-secondary" type="button" data-trends-clear disabled>${t('Borrar trazo')}</button>
           ${reveal}
         </div>
         <p class="trends-caption" data-trends-count aria-live="polite"></p>
-        <p class="trends-caption">Arrastra desde el punto amarillo hasta ${text(dateLabel(q,q.end))}. Agarra la línea para ajustarla. Tienes ${seconds} segundos: ${closing}.</p>
-        <details class="trends-editor"><summary>Editar valores por ${unitOfTime(q)}</summary>
+        <p class="trends-caption">${t`Arrastra desde el punto amarillo hasta ${text(dateLabel(q,q.end))}. Agarra la línea para ajustarla. Tienes ${seconds} segundos: ${closing}.`}</p>
+        <details class="trends-editor"><summary>${t`Editar valores por ${unitOfTime(q)}`}</summary>
           <div class="trends-controls">
             <label>${timeLabel(q)}<select data-trends-year>${options}</select></label>
-            <label>Tu estimación<input data-trends-value type="number" min="${q.min}" max="${q.max}" step="any"></label>
-            <button class="game-secondary" type="button" data-trends-set>Guardar punto</button>
+            <label>${t('Tu estimación')}<input data-trends-value type="number" min="${q.min}" max="${q.max}" step="any"></label>
+            <button class="game-secondary" type="button" data-trends-set>${t('Guardar punto')}</button>
           </div>
-          <p class="trends-caption">Último dato conocido: ${text(dateLabel(q,cut))} · ${fmtValue(q,q.history.at(-1))} ${text(q.unit)}.</p>
+          <p class="trends-caption">${t`Último dato conocido: ${text(dateLabel(q,cut))} · ${conUnidad(fmtValue(q,q.history.at(-1)),text(q.unit))}.`}</p>
         </details>
         ${note?`<p class="trends-caption">${note}</p>`:''}`;
     }
@@ -277,7 +282,7 @@
         handle.setAttribute('visibility',busy||end===trace.length-1?'hidden':'visible');
       }
       // Al levantar el dedo sin haber llegado al final, dice lo que falta y por dónde seguir.
-      const caption=stroke||!count||count===draft.length?`${count} de ${draft.length} ${times(chart)}`:`${missing(chart,draft.length-count)}: sigue desde el punto amarillo`;
+      const caption=stroke||!count||count===draft.length?t`${count} de ${draft.length} ${times(chart)}`:t`${missing(chart,draft.length-count)}: sigue desde el punto amarillo`;
       const counter=element('[data-trends-count]');
       if(counter&&counter.textContent!==caption)counter.textContent=caption;
       const reveal=element('[data-trends-reveal]'),clear=element('[data-trends-clear]');
@@ -441,7 +446,7 @@
       if(locked())return;
       const input=element('[data-trends-value]');
       if(!Number.isFinite(input.valueAsNumber)||!input.validity.valid){
-        input.setCustomValidity(Number.isFinite(input.valueAsNumber)?'Usa un valor dentro de la escala.':'Escribe un valor.');
+        input.setCustomValidity(Number.isFinite(input.valueAsNumber)?t('Usa un valor dentro de la escala.'):t('Escribe un valor.'));
         input.reportValidity();
         input.setCustomValidity('');
         return;
@@ -534,5 +539,5 @@
       complete:()=>!!draft&&draft.every(value=>value!==null)};
   }
 
-  window.TrendsBoard={create,dateLabel,unitOfTime,timeLabel,times,fmt,fmtValue,samplesPerPeriod};
+  window.TrendsBoard={conUnidad,create,dateLabel,unitOfTime,timeLabel,times,fmt,fmtValue,samplesPerPeriod};
 })();

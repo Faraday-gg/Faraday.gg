@@ -1,0 +1,155 @@
+{
+  "id": "2026-10-11",
+  "theme": "Concorde, an Arctic tern, and the liver",
+  "questions": {
+    "archivo-2026-10-11-1": {
+      "revision": 1,
+      "tag": "Supersonic to Buenos Aires",
+      "title": "At cruising speed, how many minutes would Concorde take to fly from Madrid to Buenos Aires?",
+      "detail": "Take the shortest path over Earth's surface from Barajas to Ezeiza at Concorde's average cruising speed. Skip takeoff and landing and forget about fuel.",
+      "unit": "minutes",
+      "math": "Using the airports' coordinates and an Earth radius of 6,371 km gives a great-circle distance of about 10,085 km. At 2,150 km/h (Mach 2.02), 10,085 ÷ 2,150 × 60 ≈ 281 minutes.",
+      "assumptions": "Assume cruising speed from start to finish. Takeoff, climb, and descent would add time, and Concorde would have needed to refuel along the way.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Concorde",
+          "fact": "Average cruising speed was Mach 2.02 (2,150 km/h)."
+        },
+        {
+          "title": "Wikipedia · Adolfo Suárez Madrid–Barajas Airport",
+          "fact": "The airport's coordinates are 40.47222° N, 3.56083° W."
+        },
+        {
+          "title": "Wikipedia · Ministro Pistarini International Airport",
+          "fact": "Ezeiza Airport's coordinates are 34.82222° S, 58.53583° W."
+        }
+      ],
+      "reasoning": {
+        "heading": "Distance divided by speed",
+        "steps": [
+          "Madrid to Buenos Aires takes about 12 hours on a typical plane at roughly 850 km/h. That's about 10,000 km. Concorde flew at over twice the speed of sound.",
+          "10,000 km ÷ 2,000 km/h = 5 hours, about 300 minutes.",
+          "At 10,085 km and 2,150 km/h, it takes 281 minutes, under five hours. You could watch two movies in the time it took to make a trip that lasts over twelve hours today."
+        ]
+      },
+      "calc": {
+        "intro": "Divide the distance by the speed and convert to minutes.",
+        "rows": [
+          {
+            "label": "Barajas to Ezeiza",
+            "value": "10,085.432 km"
+          },
+          {
+            "label": "Cruising speed",
+            "value": "÷ 2,150 km/h"
+          },
+          {
+            "label": "Minutes per hour",
+            "value": "× 60"
+          }
+        ],
+        "result": "Travel time in minutes"
+      }
+    },
+    "archivo-2026-10-11-2": {
+      "revision": 1,
+      "tag": "Frequent flier",
+      "title": "How many round trips to the Moon could an Arctic tern make with its lifetime flight distance?",
+      "detail": "An Arctic tern weighs under 125 g and flies from the Arctic to Antarctica and back every year for 30 years. Use the average distance to the Moon for each leg.",
+      "unit": "trips",
+      "math": "Terns tracked with geolocators averaged 70,900 km a year. Over 30 years, 70,900 × 30 = 2,127,000 km. A lunar round trip is 2 × 384,400 = 768,800 km. 2,127,000 ÷ 768,800 ≈ 2.77 trips.",
+      "assumptions": "The study gives annual distances of 59,500 to 81,600 km depending on the bird and a lifespan of “over 30 years.” The authors round that to about three round trips.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Egevang et al., PNAS 2010 · Tracking of Arctic terns Sterna paradisaea reveals longest animal migration",
+          "fact": "Annual migration averaged 70,900 km (ranging from 59,500 to 81,600). Since terns can live over 30 years, they could travel over 2.4 million km in a lifetime."
+        },
+        {
+          "title": "NASA · Moon Facts",
+          "fact": "The Moon averages 384,400 km from Earth."
+        }
+      ],
+      "reasoning": {
+        "heading": "Add up a lifetime of flights",
+        "steps": [
+          "The Arctic tern flies from pole to pole every year, tens of thousands of kilometers a season for decades.",
+          "70,000 km × 30 years = 2.1 million km. A trip to the Moon and back is about 770,000 km. That's almost 3 trips.",
+          "At 70,900 km a year, you get 2.77 round trips. A bird that weighs as much as an apple flies far enough to reach the Moon and back almost three times."
+        ]
+      },
+      "calc": {
+        "intro": "Divide a lifetime of flying by one lunar round trip.",
+        "rows": [
+          {
+            "label": "Distance flown per year",
+            "value": "70,900 km"
+          },
+          {
+            "label": "Years of life",
+            "value": "× 30"
+          },
+          {
+            "label": "Out and back",
+            "value": "÷ 2"
+          },
+          {
+            "label": "Distance to the Moon",
+            "value": "÷ 384,400 km"
+          }
+        ],
+        "result": "Round trips"
+      },
+      "image": {
+        "alt": "Arctic tern, a small white bird with a red bill and a black cap"
+      }
+    },
+    "archivo-2026-10-11-3": {
+      "revision": 1,
+      "tag": "Internal filter",
+      "title": "How many bathtubs' worth of blood flow through your liver every day?",
+      "detail": "Take an adult at rest for 24 hours. Use 150-liter household tubs filled to the brim, the kind that take forever to fill.",
+      "unit": "bathtubs",
+      "math": "Blood flows through the liver at about 1,200–1,800 ml/min. At 1.5 L/min and 1,440 minutes per day, 1.5 × 1,440 = 2,160 liters. With 150-liter tubs, 2,160 ÷ 150 = 14.4 bathtubs.",
+      "assumptions": "Use the midpoint for liver blood flow. At 1.2 L/min you'd get 11.5 bathtubs and at 1.8 L/min, 17.3. We assume 150 liters, the low end for a traditional tub, which can hold up to 300.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Deranged Physiology · Hepatic blood flow",
+          "fact": "The liver receives about 1,200–1,800 ml/min of blood, around 25% of cardiac output."
+        },
+        {
+          "title": "Comunidad de Madrid · Guide to water and energy efficiency",
+          "fact": "A traditional bathtub holds 150 to 300 liters."
+        }
+      ],
+      "reasoning": {
+        "heading": "From liters per minute to bathtubs per day",
+        "steps": [
+          "The heart pumps about 5 liters a minute. A quarter flows through the liver, just over 1 liter a minute.",
+          "1.5 L × 1,440 minutes ≈ 2,000 liters per day. At 150 L per tub, that's about 13–14 tubs.",
+          "Exactly 2,160 liters gives 14.4 tubs. Your liver takes fourteen baths a day and never gets wrinkly."
+        ]
+      },
+      "calc": {
+        "intro": "Find the daily volume in liters and divide it into tubs.",
+        "rows": [
+          {
+            "label": "Blood flow through the liver",
+            "value": "1.5 L/min"
+          },
+          {
+            "label": "Minutes per day",
+            "value": "× 1,440"
+          },
+          {
+            "label": "One full bathtub",
+            "value": "÷ 150 L"
+          }
+        ],
+        "result": "Bathtubs per day"
+      }
+    }
+  }
+}

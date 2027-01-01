@@ -1,0 +1,104 @@
+{
+  "id": "2026-10-27",
+  "theme": "The Moon, ham, and water",
+  "questions": {
+    "archivo-2026-10-27-1": {
+      "revision": 1,
+      "tag": "Runaway Moon",
+      "title": "The Moon drifts away 3.8 cm a year. How many years would it take to move a distance equal to Lionel Messi's height?",
+      "detail": "The Moon is waving a very slow goodbye. Measure its getaway in Messis, each 1.70 m tall according to his player profile. Even his best footwork can't stop it.",
+      "unit": "years",
+      "math": "Laser measurements show the Moon moving away about 3.8 cm a year. Messi stands 1.70 m tall, or 170 cm. 170 ÷ 3.8 ≈ 44.7 years.",
+      "assumptions": "Use a constant rate of 3.8 cm per year, measured over recent decades using reflectors left by the Apollo missions.",
+      "confidence": "Scientific figure",
+      "sources": [
+        {
+          "title": "NASA Goddard · Measuring the Moon's Distance",
+          "fact": "Measurements show the Moon moving away from Earth at about 3.8 centimeters per year."
+        },
+        {
+          "title": "Wikipedia · Lionel Messi",
+          "fact": "His height is 1.70 m."
+        }
+      ],
+      "reasoning": {
+        "heading": "Height divided by annual drift",
+        "steps": [
+          "3.8 cm a year is roughly how fast your nails grow. Messi is 170 cm tall.",
+          "170 divided by 4 gives about 42 years. Think decades.",
+          "At exactly 3.8 cm, you get 44.7 years. Since Messi was born in 1987, the Moon has already moved away just over 1.4 m. Almost a whole Messi."
+        ]
+      }
+    },
+    "archivo-2026-10-27-2": {
+      "revision": 1,
+      "tag": "Slice by slice",
+      "title": "How many thin slices can you get from an 8 kg acorn-fed Iberian ham?",
+      "detail": "Carve it by hand into thin 5 g slices. Exclude the bone, rind, and outer fat. The carver doesn't sneak a single slice.",
+      "unit": "slices",
+      "math": "Hand-carved acorn-fed Iberian ham yields about 43% of its weight (La Estrella del Jamón). 8,000 g × 0.43 = 3,440 g. ÷ 5 g = 688 slices.",
+      "assumptions": "A specialty shop gives this rough yield. Each ham varies. One acorn-fed ham producer puts the sliced yield at 38% to 48% of total weight. That range gives 608 to 768 slices at 5 g each.",
+      "confidence": "Approximate figure + model",
+      "sources": [
+        {
+          "title": "La Estrella del Jamón · What is the yield of a jamón?",
+          "fact": "Hand-carved acorn-fed Iberian ham (50% Iberian breed) has an approximate yield of 43%."
+        },
+        {
+          "title": "Cárdeno · 100% Iberian acorn-fed ham",
+          "fact": "Slicing yields about 38% to 48% of the whole ham's weight."
+        }
+      ],
+      "reasoning": {
+        "heading": "First the yield, then the slices",
+        "steps": [
+          "A whole ham makes a lot of servings. Hundreds of slices or thousands?",
+          "Over half the weight is bone, rind, and fat that never make it to the plate. With about 3.5 kg left at 5 g per slice, you'd get about 700.",
+          "A 43% yield gives 688 slices. If the carver cuts 3 g slices, that jumps to almost 1,150."
+        ]
+      },
+      "calc": {
+        "intro": "Find the usable weight of the ham, then count the slices.",
+        "rows": [
+          {
+            "label": "Whole ham",
+            "value": "8,000 g"
+          },
+          {
+            "label": "Usable fraction",
+            "value": "× 0.43"
+          },
+          {
+            "label": "One thin slice",
+            "value": "÷ 5 g"
+          }
+        ],
+        "result": "Slices"
+      }
+    },
+    "archivo-2026-10-27-3": {
+      "revision": 1,
+      "tag": "Human water jug",
+      "title": "How many 1.5-liter bottles of water does a 70 kg adult carry inside their body?",
+      "detail": "Take a 70 kg adult man who's 60% water by weight. Each kilo of water is a liter. No wringing anyone out.",
+      "unit": "bottles",
+      "math": "Water accounts for 60% of an adult man's body weight (MSD Manual). 70 × 0.6 = 42 L. 42 ÷ 1.5 = 28 bottles.",
+      "assumptions": "1 kg of water = 1 L. Women have a lower percentage (around 50%) because they have more fatty tissue.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "MSD Manual · Introduction to body water",
+          "fact": "Water accounts for 60% of body weight in men and 50% in women."
+        }
+      ],
+      "reasoning": {
+        "heading": "Weight times percentage, then into bottles",
+        "steps": [
+          "They say we're mostly water. A couple of jugs or a whole pack?",
+          "If 60% of 70 kg is water, that's about 40 liters. In 1.5 L bottles, that's about 27.",
+          "You get exactly 42 liters and 28 bottles, just over four six-packs."
+        ]
+      }
+    }
+  }
+}

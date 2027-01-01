@@ -1,0 +1,144 @@
+{
+  "id": "2026-12-26",
+  "theme": "Magical rain, bathrooms and crumbly cookies",
+  "questions": {
+    "jornada-2026-12-26-1": {
+      "revision": 1,
+      "tag": "Deluge in Macondo",
+      "title": "In “One Hundred Years of Solitude,” how many days in a row did it rain in Macondo?",
+      "detail": "Gabriel García Márquez gives the exact length of the deluge in the novel's fictional town. Fernanda found an umbrella in a wardrobe, but half its ribs were gone.",
+      "unit": "days",
+      "math": "The novel says four years, eleven months and two days: 1,461 + 335 + 2, about 1,798 days.",
+      "assumptions": "We use the average length of a year (365.25 days) and of a month (30.44 days).",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · One Hundred Years of Solitude",
+          "fact": "The rains over Macondo go on for four years, eleven months and two days."
+        },
+        {
+          "title": "Duke University · One Hundred Years of Solitude, bilingual edition, chapter XVI",
+          "fact": "The novel says it rained for four years, eleven months and two days, and that Fernanda found an umbrella with half its ribs missing in a wardrobe."
+        }
+      ],
+      "reasoning": {
+        "heading": "Almost five years without a break",
+        "steps": [
+          "It's one of the most famous lines in the book: the deluge lasts four years, eleven months and two days.",
+          "That's almost half a decade. Five years would be 1,826 days, so the answer is a little below that.",
+          "The math gives 1,798 days. If you'd done your laundry on day one, it would still be damp."
+        ]
+      },
+      "calc": {
+        "intro": "We turn years and months into days.",
+        "rows": [
+          {
+            "label": "Four years",
+            "value": "1,461 days"
+          },
+          {
+            "label": "Eleven months",
+            "value": "+ 334.8 days"
+          },
+          {
+            "label": "Two days",
+            "value": "+ 2 days"
+          }
+        ],
+        "result": "Days of rain"
+      }
+    },
+    "jornada-2026-12-26-2": {
+      "revision": 1,
+      "tag": "The 21-second rule",
+      "title": "How many full days of your life do you spend peeing?",
+      "detail": "Scientists discovered that almost all large mammals take the same time, elephants included, and won an Ig Nobel Prize for it.",
+      "unit": "days",
+      "math": "21 seconds times 7 a day is 147 seconds. In 80 years that adds up to 4.3 million seconds: about 50 days.",
+      "assumptions": "The 21-second average applies to mammals over 3 kilos. The 7 times a day and the 80 years are assumptions.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "PNAS · Duration of urination does not change with body size",
+          "fact": "Mammals over 3 kg empty their bladder in an almost constant time: 21 seconds, with a deviation of 13."
+        }
+      ],
+      "reasoning": {
+        "heading": "The time nobody counts",
+        "steps": [
+          "Big bladders have longer pipes and more pressure: that's why an elephant finishes at almost the same time as you.",
+          "About 20 seconds, 7 times a day, is a little over two minutes daily: about 15 hours a year.",
+          "In 80 years it's about 50 days. More than a month and a half staring at the tiles."
+        ]
+      },
+      "calc": {
+        "intro": "We go from one bathroom visit to a whole lifetime.",
+        "rows": [
+          {
+            "label": "Average time",
+            "value": "21 s"
+          },
+          {
+            "label": "Times per day",
+            "value": "× 7"
+          },
+          {
+            "label": "Days in 80 years",
+            "value": "× 29,200"
+          },
+          {
+            "label": "Seconds in a day",
+            "value": "÷ 86,400"
+          }
+        ],
+        "result": "Total days"
+      }
+    },
+    "jornada-2026-12-26-3": {
+      "revision": 2,
+      "tag": "No whistling with your mouth full",
+      "title": "If all the Christmas shortbread the town of Estepa makes in one season were shared among everyone in Spain, how many pieces would each person get?",
+      "detail": "Estepa, near Seville, is the world capital of polvorones and mantecados, Christmas treats that crumble if you so much as look at them. 35 grams each.",
+      "unit": "polvorones",
+      "math": "15 million kilos in 35 g pieces is about 429 million. Divided among 49.9 million inhabitants: 8.6, almost 9.",
+      "assumptions": "Production is the round figure published in the press in December 2026. The population is as of October 1, 2026. The 35 grams per piece is an assumption.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "El Debate · Estepa still smells of polvorón, but now of chocolate too",
+          "fact": "About twenty companies in Estepa produce around 15 million kilos in a few months."
+        },
+        {
+          "title": "INE · Continuous Population Statistics",
+          "fact": "Spain had 49,935,642 inhabitants as of October 1, 2026."
+        }
+      ],
+      "reasoning": {
+        "heading": "A town that sweetens a country",
+        "steps": [
+          "Estepa has about 12,000 inhabitants, but thousands of metric tons come out of its ovens every fall.",
+          "15 million kilos among almost 50 million people is about 300 grams a head.",
+          "At 35 grams apiece, that's almost 9 per person. A tip: don't try to say “Pamplona” with one in your mouth."
+        ]
+      },
+      "calc": {
+        "intro": "We go from kilos to pieces and share them out.",
+        "rows": [
+          {
+            "label": "Estepa's production",
+            "value": "15,000,000 kg"
+          },
+          {
+            "label": "One piece",
+            "value": "÷ 0.035 kg"
+          },
+          {
+            "label": "Inhabitants of Spain",
+            "value": "÷ 49,935,642"
+          }
+        ],
+        "result": "Pieces per inhabitant"
+      }
+    }
+  }
+}

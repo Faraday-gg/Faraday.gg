@@ -1,4 +1,4 @@
-// Prepara dist/legal/*.html (lib/titular.mjs): escribe los datos del titular que haya y descubre los bloques de Plus que tocan. Lo ejecuta Vercel en cada despliegue, antes de publicar
+// Prepara dist/legal/*.html y dist/legal/en/*.html (lib/titular.mjs): escribe los datos del titular que haya y descubre los bloques de Plus que tocan. Lo ejecuta Vercel en cada despliegue, antes de publicar
 // el contenido (buildCommand de vercel.json): si falla, el despliegue se para, no se publica nada y sigue la web de antes.
 // Fuera de Vercel no hace nada, para no dejar esos datos en el repositorio. En local los pone el servidor al vuelo.
 import fs from 'node:fs';
@@ -10,7 +10,7 @@ import {correoFromEnv} from '../lib/correo.mjs';
 
 // Primero prepara todas las páginas y solo entonces escribe. Devuelve las que han cambiado.
 export function escribirTitular({carpeta,titular,...plus}){
-  const páginas=fs.readdirSync(carpeta).filter(uno=>uno.endsWith('.html')).map(uno=>{
+  const páginas=fs.readdirSync(carpeta,{recursive:true}).filter(uno=>uno.endsWith('.html')).map(uno=>uno.replaceAll('\\','/')).sort().map(uno=>{
     const archivo=path.join(carpeta,uno),antes=fs.readFileSync(archivo,'utf8').replace(/\r\n/g,'\n');return {uno,archivo,antes,después:rellenarLegales(antes,titular,plus)};
   }).filter(({antes,después})=>antes!==después);
   if(!páginas.length)throw Error('no hay ninguna marca que rellenar en '+path.basename(carpeta)+'/: ¿han cambiado los textos o ya se ha ejecutado?');

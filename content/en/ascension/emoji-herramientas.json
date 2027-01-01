@@ -1,0 +1,172 @@
+{
+  "es": "¿Qué herramienta tiene su propio emoji?",
+  "title": "Which tool has its own emoji?",
+  "description": "Any tool or work utensil with an emoji counts. Weapons don't.",
+  "answers": {
+    "destornillador": "screwdriver",
+    "llave inglesa": {
+      "name": "wrench",
+      "aliases": [
+        "spanner",
+        "adjustable wrench"
+      ]
+    },
+    "martillo": "hammer",
+    "balanza": {
+      "name": "balance scale",
+      "aliases": [
+        "scale",
+        "scales"
+      ]
+    },
+    "engranaje": {
+      "name": "gear",
+      "aliases": [
+        "cog",
+        "cogwheel"
+      ]
+    },
+    "escalera": "ladder",
+    "gancho": {
+      "name": "hook",
+      "aliases": [
+        "fishhook"
+      ]
+    },
+    "hacha": {
+      "name": "axe",
+      "aliases": [
+        "ax",
+        "hatchet"
+      ]
+    },
+    "imán": "magnet",
+    "bastón": {
+      "name": "white cane",
+      "aliases": [
+        "cane",
+        "walking stick"
+      ]
+    },
+    "cadenas": {
+      "name": "chains",
+      "aliases": [
+        "broken chain"
+      ]
+    },
+    "caja de herramientas": {
+      "name": "toolbox",
+      "aliases": [
+        "tool kit",
+        "tools"
+      ]
+    },
+    "eslabón": {
+      "name": "link",
+      "aliases": [
+        "chain link"
+      ]
+    },
+    "martillo y pico": {
+      "name": "hammer and pick",
+      "aliases": [
+        "hammer & pick"
+      ]
+    },
+    "pala": {
+      "name": "shovel",
+      "aliases": [
+        "spade"
+      ]
+    },
+    "pico": {
+      "name": "pick",
+      "aliases": [
+        "pickaxe"
+      ]
+    },
+    "tornillo y tuerca": {
+      "name": "nut and bolt",
+      "aliases": [
+        "bolt",
+        "nut",
+        "screw",
+        "nut & bolt"
+      ]
+    },
+    "martillo y llave inglesa": {
+      "name": "hammer and wrench",
+      "aliases": [
+        "hammer and spanner",
+        "hammer & wrench"
+      ]
+    },
+    "sierra de carpintería": {
+      "name": "carpentry saw",
+      "aliases": [
+        "saw",
+        "handsaw"
+      ]
+    },
+    "tornillo de banco": {
+      "name": "clamp",
+      "aliases": [
+        "vise",
+        "vice"
+      ]
+    },
+    "tijeras": "scissors",
+    "cuchillo de cocina": {
+      "name": "kitchen knife",
+      "aliases": [
+        "knife"
+      ]
+    },
+    "aguja de coser": {
+      "name": "sewing needle",
+      "aliases": [
+        "needle"
+      ]
+    },
+    "linterna": {
+      "name": "flashlight",
+      "aliases": [
+        "torch"
+      ]
+    },
+    "desatascador": "plunger",
+    "red con mango": {
+      "name": "net",
+      "aliases": [
+        "butterfly net",
+        "fishing net"
+      ]
+    },
+    "lupa": {
+      "name": "magnifying glass",
+      "aliases": [
+        "magnifier"
+      ]
+    },
+    "regla": {
+      "name": "ruler",
+      "aliases": [
+        "straight ruler",
+        "set square"
+      ]
+    },
+    "pincel": {
+      "name": "paintbrush",
+      "aliases": [
+        "brush"
+      ]
+    }
+  },
+  "excludedGuesses": [
+    "chisel"
+  ],
+  "sources": [
+    "Unicode Emoji 18.0: official emoji list",
+    "CLDR 49.1: Spanish emoji names"
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "id": "2027-01-18",
+  "theme": "Roads, roast pig and stairs",
+  "questions": {
+    "jornada-2027-01-18-1": {
+      "revision": 1,
+      "tag": "Hiking like an Inca",
+      "title": "Walking 30 km a day, how many years would it take to cover the entire road network of the Inca Empire?",
+      "detail": "The Qhapaq Ñan crossed six of today's countries, from Colombia to Argentina, without a single wheel. Wear comfortable shoes.",
+      "unit": "years",
+      "math": "About 40,000 km of roads. At 30 km a day that's 1,333 days: 3.7 years.",
+      "assumptions": "Main network and branches. We assume 30 km a day, every day, even at 4,000 meters above sea level.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Inca road system",
+          "fact": "The Inca road network was about 40,000 km long in total."
+        }
+      ],
+      "reasoning": {
+        "heading": "Around the world without leaving the Andes",
+        "steps": [
+          "40,000 kilometers is a full lap of the Earth, only with hills.",
+          "At 30 km a day, you'd do about 11,000 in a year.",
+          "You'd need 3.7 years. Inca messengers were faster, but they worked in relays, so no fair."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the roads by what you walk in a day and in a year.",
+        "rows": [
+          {
+            "label": "Inca roads",
+            "value": "40,000 km"
+          },
+          {
+            "label": "Daily stage",
+            "value": "÷ 30 km"
+          },
+          {
+            "label": "Days in a year",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Years of walking"
+      }
+    },
+    "jornada-2027-01-18-2": {
+      "revision": 1,
+      "tag": "Open since 1725",
+      "title": "If the world's oldest restaurant, according to Guinness, had served dinner every night since it opened, how many nights would that be?",
+      "detail": "Botín, in Madrid, boasts of being open since 1725. Legend adds that the painter Goya washed dishes there as a young man. It says nothing about the tips.",
+      "unit": "nights",
+      "math": "From 1725 to 2027 is 302 years. 302 × 365 = 110,230 nights.",
+      "assumptions": "We assume it never closed, not even at Christmas. The date is the one recognized by Guinness. A 2026 historical study argues that it's a legend and that the place opened in 1865.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Guinness World Records · Oldest operating restaurant",
+          "fact": "It recognizes Casa Botín, in Madrid, as the oldest restaurant in the world still in operation, open since 1725."
+        },
+        {
+          "title": "Revista Aportes · Quevedo, Velázquez, Goya and Hemingway at Botín",
+          "fact": "It treats the 1725 date as part of a legend: Cándido Remis set up shop on Calle de Cuchilleros in 1865."
+        }
+      ],
+      "reasoning": {
+        "heading": "Three centuries with the oven on",
+        "steps": [
+          "In 1725 there was no United States and no light bulb, but Botín, legend has it, already smelled of roast pig.",
+          "300 years times 365 nights is 109,500.",
+          "Two more years make it 110,230 dinners. They boast that the wood-fired oven has never been allowed to go out."
+        ]
+      },
+      "calc": {
+        "intro": "We count the years and convert them to nights.",
+        "rows": [
+          {
+            "label": "Current year",
+            "value": "2027"
+          },
+          {
+            "label": "Opening year",
+            "value": "− 1725"
+          },
+          {
+            "label": "Nights per year",
+            "value": "× 365"
+          }
+        ],
+        "result": "Nights of dinner"
+      }
+    },
+    "jornada-2027-01-18-3-v2": {
+      "revision": 1,
+      "tag": "Stairway to nowhere",
+      "title": "Riding a different one every minute, how many hours would it take to try every escalator in the Madrid Metro?",
+      "detail": "Few metros in the world have more escalators. Stand on the right: someone running late is coming up on the left.",
+      "unit": "hours",
+      "math": "1,712 escalators at one a minute: 1,712 ÷ 60 = 28.5 hours.",
+      "assumptions": "Escalators in service in October 2026. We don't count travel between stations or the ones that are out of order.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Moncloa.com · Madrid Metro to invest 16.4 million in replacing 294 escalators",
+          "fact": "In October 2026 the Madrid Metro had 1,712 escalators in service."
+        }
+      ],
+      "reasoning": {
+        "heading": "Over a day without taking a step",
+        "steps": [
+          "The Madrid Metro has about 300 stations, many of them deep: that's several escalators per station.",
+          "At one a minute, you'd try 1,440 in 24 hours.",
+          "All 1,712 take 28.5 hours. The metro closes at night, so you'd have to spread it over two days."
+        ]
+      },
+      "calc": {
+        "intro": "We convert the minutes to hours.",
+        "rows": [
+          {
+            "label": "Escalators",
+            "value": "1,712"
+          },
+          {
+            "label": "Escalators per hour",
+            "value": "÷ 60"
+          }
+        ],
+        "result": "Hours of escalators"
+      }
+    }
+  }
+}

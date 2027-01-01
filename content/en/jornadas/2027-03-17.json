@@ -1,0 +1,140 @@
+{
+  "id": "2027-03-17",
+  "theme": "Clovers, balls and fire",
+  "questions": {
+    "jornada-2027-03-17-1": {
+      "revision": 1,
+      "tag": "You make your own luck",
+      "title": "Checking one clover per second, how many minutes would it take you on average to find a four-leaf one?",
+      "detail": "It's St. Patrick's Day and the field is full of them. No blinking, no checking the same clover twice and no sticking on an extra leaf to cheat.",
+      "unit": "minutes",
+      "math": "5,076 clovers at one per second is 5,076 seconds. ÷ 60 = 84.6 minutes.",
+      "assumptions": "We use the 2017 count of about 5.7 million clovers. Many people repeat that it's one in every 10,000. It's an average: you might get lucky with the first or take all day.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "University of Georgia · Four-leaf clover spotting",
+          "fact": "According to a Swiss count, there's one four-leaf clover for every 5,076 three-leaf ones."
+        },
+        {
+          "title": "The Weather Network · What are your odds of finding a four-leaf clover?",
+          "fact": "The analysis of 5.7 million clovers is from 2017 and covered six countries."
+        }
+      ],
+      "reasoning": {
+        "heading": "Easier than they say",
+        "steps": [
+          "The fourth leaf is a genetic oddity. The question is whether it turns up in one in a hundred, in a thousand or in ten thousand.",
+          "The count says roughly one in every 5,000. At 60 clovers a minute, you check 3,600 in an hour.",
+          "It would take you 84.6 minutes, the length of a short movie. Luck exists, but it comes with a sore back."
+        ]
+      },
+      "calc": {
+        "intro": "We turn the clovers into seconds and the seconds into minutes.",
+        "rows": [
+          {
+            "label": "Clovers for each four-leaf one",
+            "value": "5,076"
+          },
+          {
+            "label": "Clovers per minute",
+            "value": "÷ 60"
+          }
+        ],
+        "result": "Minutes of searching"
+      }
+    },
+    "jornada-2027-03-17-2": {
+      "revision": 1,
+      "tag": "It's all in the hips",
+      "title": "How many soccer balls weigh the same as the rubber ball from the Mesoamerican ball game, the one you hit with your hip?",
+      "detail": "It's solid rubber, with no air inside at all. In Sinaloa, Mexico, they still play it, and nobody suggests heading the ball.",
+      "unit": "soccer balls",
+      "math": "4 kg is 4,000 grams. ÷ 430 grams per soccer ball = 9.3.",
+      "assumptions": "We take the 4 kg that INAH, Mexico's anthropology and history institute, gives for the heaviest ball in ulama, the modern game descended from the ancient one; other sources give between 3 and 4 kg. The rules call for soccer balls of 410 to 450 grams: we use the midpoint, 430.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "INAH · Bulletin 79 of 2026, ulama in Sinaloa",
+          "fact": "Ulama is played with a natural rubber ball of 500 grams or 4 kilos, depending on the version."
+        },
+        {
+          "title": "IFAB · Law 2, the ball",
+          "fact": "The ball must weigh between 410 and 450 grams at the start of the match."
+        },
+        {
+          "title": "Chilango · What ulama is and how it's played",
+          "fact": "The ball hit with the hip weighs between three and four kilos."
+        }
+      ],
+      "reasoning": {
+        "heading": "A watermelon that bounces",
+        "steps": [
+          "A soccer ball is almost all air: it weighs less than half a kilo.",
+          "The rubber ball is smaller but solid, and gets up to 4 kilos. Like a cat, only airborne.",
+          "It comes to 9.3 soccer balls. No wonder the players protect their hips."
+        ]
+      },
+      "calc": {
+        "intro": "We divide one weight by the other.",
+        "rows": [
+          {
+            "label": "Rubber ball",
+            "value": "4,000 g"
+          },
+          {
+            "label": "Soccer ball",
+            "value": "÷ 430 g"
+          }
+        ],
+        "result": "Soccer balls"
+      }
+    },
+    "jornada-2027-03-17-3": {
+      "revision": 1,
+      "tag": "Hurry, they're about to burn",
+      "title": "At five minutes each and without sleeping, how many hours do you need to see all of Valencia's fallas?",
+      "detail": "They're the giant street sculptures of the city's festival. Count the big ones and the children's ones, and getting from one to the next is free. Be quick: on the night of March 19 they burn them.",
+      "unit": "hours",
+      "math": "760 fallas × 5 minutes = 3,800 minutes. ÷ 60 = 63.3 hours.",
+      "assumptions": "These are the ones entered in the 2026 competition: 380 big and 380 children's, according to the festival's governing body, the Junta Central Fallera. We don't count the city's own two. The tourist board rounds to 800, which would be 66.7 hours.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Junta Central Fallera · Minutes of the plenary, 2026 prize allocation",
+          "fact": "In 2026, 380 big fallas and 380 children's ones entered the competition."
+        },
+        {
+          "title": "Visit València · 2026 Fallas map",
+          "fact": "Every year 800 falla monuments are set up at 400 locations around the city."
+        }
+      ],
+      "reasoning": {
+        "heading": "A museum with an expiration date",
+        "steps": [
+          "Almost every neighborhood puts up its own, with a smaller one for the kids beside it: 380 places, two fallas in each.",
+          "At five minutes per falla, you see 12 in an hour.",
+          "You'd need 63.3 hours, more than two and a half days straight. And without stopping for fried pumpkin doughnuts, which really is impossible."
+        ]
+      },
+      "calc": {
+        "intro": "We add up the minutes and turn them into hours.",
+        "rows": [
+          {
+            "label": "Fallas in competition in 2026",
+            "value": "760"
+          },
+          {
+            "label": "Minutes at each one",
+            "value": "× 5 min"
+          },
+          {
+            "label": "Minutes per hour",
+            "value": "÷ 60"
+          }
+        ],
+        "result": "Hours of touring"
+      }
+    }
+  }
+}

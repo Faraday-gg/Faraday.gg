@@ -1,0 +1,135 @@
+{
+  "id": "2026-12-30",
+  "theme": "Suitcases, rodents and temples",
+  "questions": {
+    "jornada-2026-12-30-1": {
+      "revision": 1,
+      "tag": "Well-traveled suitcase",
+      "title": "In much of Latin America, people walk a suitcase around the block on New Year's Eve to travel a lot that year. How many laps of the block would equal a trip around the world?",
+      "detail": "A block 100 meters on each side, so 400 meters per lap. Keep the suitcase empty, you have enough on your plate.",
+      "unit": "laps",
+      "math": "The Earth is 40,075 km around at the equator. Divided by 0.4 km per lap: about 100,200 laps.",
+      "assumptions": "The square 100-meter block is typical of many Latin American cities; some are bigger and some smaller.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Earth",
+          "fact": "The Earth's circumference at the equator is about 40,075 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "From the corner to the equator",
+        "steps": [
+          "Going around a block 100 meters on each side is 400 meters. Two and a half laps make a kilometer.",
+          "The Earth is about 40,000 kilometers around: 2.5 laps for each one is 100,000.",
+          "Fine-tuning it with 40,075 kilometers, you get about 100,200 laps. At one per new year, the trip would run a little long."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the trip around the world by the trip around the block.",
+        "rows": [
+          {
+            "label": "Around the Earth",
+            "value": "40,075 km"
+          },
+          {
+            "label": "Around the block",
+            "value": "÷ 0.4 km"
+          }
+        ],
+        "result": "Laps of the block"
+      }
+    },
+    "jornada-2026-12-30-2": {
+      "revision": 1,
+      "tag": "Pocket-sized cousin",
+      "title": "How many guinea pigs does it take to match the weight of one capybara?",
+      "detail": "They're relatives: the capybara is the biggest rodent in the world, and the guinea pig is the cousin that fits in your hands.",
+      "unit": "guinea pigs",
+      "math": "A capybara weighs an average of 48.9 kg in the Llanos, Venezuela's great plains. A guinea pig, about 0.95 kg. 48.9 ÷ 0.95 = 51.",
+      "assumptions": "We use the middle of the range for an adult guinea pig, 700 to 1,200 grams.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Capybara",
+          "fact": "In the Venezuelan Llanos they weigh 48.9 kg on average."
+        },
+        {
+          "title": "Wikipedia · Guinea pig",
+          "fact": "An adult guinea pig weighs between 700 and 1,200 grams."
+        }
+      ],
+      "reasoning": {
+        "heading": "Same family, different scales",
+        "steps": [
+          "A capybara weighs as much as a small person; a guinea pig fits in two hands and weighs as much as a one-liter bottle.",
+          "At a kilo per guinea pig, you'd need about 49.",
+          "With a more precise weight it's 51. Just don't put them all in the bathtub: both love vegetables, but only one likes to swim."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the big one's weight by the small one's.",
+        "rows": [
+          {
+            "label": "Weight of a capybara",
+            "value": "48.9 kg"
+          },
+          {
+            "label": "Weight of a guinea pig",
+            "value": "÷ 0.95 kg"
+          }
+        ],
+        "result": "Guinea pigs"
+      },
+      "image": {
+        "alt": "A capybara walking through the grass, with pink-flowering trees in the background"
+      }
+    },
+    "jornada-2026-12-30-3": {
+      "revision": 1,
+      "tag": "No-rush construction",
+      "title": "In the time Barcelona's Sagrada Família had been under construction by 2026, how many Great Pyramids could the Egyptians have finished, one after another?",
+      "detail": "Its architect, Antoni Gaudí, used to say his client was in no hurry. The pharaohs, apparently, were.",
+      "unit": "pyramids",
+      "math": "The Sagrada Família was begun in 1882: 144 years by 2026. For the Great Pyramid we assume 26 years. 144 ÷ 26 = 5.5.",
+      "assumptions": "Nobody knows how long the pyramid took to build: estimates range from about 20 years to the 27 that Pharaoh Khufu reigned, at least. We assume 26. With 20 years it would be 7.2 pyramids.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Sagrada Família · History of the Temple",
+          "fact": "The first stone was laid on March 19, 1882."
+        },
+        {
+          "title": "HISTORY · How Long Did It Take to Build the Great Pyramid?",
+          "fact": "Estimates suggest that construction took about two decades."
+        },
+        {
+          "title": "Smithsonian Magazine · The World's Oldest Papyrus",
+          "fact": "The diary of a man who hauled stone describes the finishing touches on the pyramid and is dated to year 27 of Khufu's reign."
+        }
+      ],
+      "reasoning": {
+        "heading": "Two giants, two calendars",
+        "steps": [
+          "The pyramid had thousands of people working at once for a single pharaoh. The Barcelona temple moves forward on donations and ticket sales.",
+          "From 1882 to 2026 is 144 years; at a quarter of a century per pyramid, between five and six fit.",
+          "It comes out to 5.5 pyramids. Then again, the Egyptians didn't have to stop for a civil war or for the neighbors' view."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the years of one project by those of the other.",
+        "rows": [
+          {
+            "label": "Under construction, 1882 to 2026",
+            "value": "144 years"
+          },
+          {
+            "label": "Building the pyramid",
+            "value": "÷ 26 years"
+          }
+        ],
+        "result": "Pyramids"
+      }
+    }
+  }
+}

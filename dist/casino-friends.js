@@ -4,6 +4,8 @@
 import {pokerTable,pokerActions,runClocks} from './casino-tables.js';
 import {casinoSound as sfx} from './casino-sound.js';
 
+const t=globalThis.I18n?.de('casino-friends')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
+
 export function casinoFriends({panel,shell,onPresence,position,closeSalon,onChat,onNotice}){
   let enabled=false,active=false,working=false,state=null,error='',raise=0,turnKey='',signature='',epoch=0,timer,flight,receivedAt=0;
   // Reloj del turno: cuándo se acaba (en tiempo de este navegador), cuánto dura y el último segundo que sonó.
@@ -12,7 +14,7 @@ export function casinoFriends({panel,shell,onPresence,position,closeSalon,onChat
   // Chat y gestos: el último gesto propio, el número del último mensaje ya enseñado y si es la primera respuesta.
   let act=null,heard=0,first=true;
   const escape=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-  const money=n=>new Intl.NumberFormat('es-ES',{useGrouping:'always'}).format(n)+' ≈';
+  const money=n=>new Intl.NumberFormat(globalThis.I18n?.locale||'es-ES',{useGrouping:'always'}).format(n)+' ≈';
   const button=(action,label,disabled=false,kind='casino-option')=>`<button type="button" class="${kind}" data-casino-action="${action}" ${disabled?'disabled':''}>${label}</button>`;
   const actions=(...buttons)=>`<div class="stage-actions">${buttons.join('')}</div>`;
   async function request(action,extra={}){
@@ -20,49 +22,49 @@ export function casinoFriends({panel,shell,onPresence,position,closeSalon,onChat
       method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({action,...extra}),signal:AbortSignal.timeout(5500)
     }).catch(()=>null);
-    if(!response)return {ok:false,status:0,error:'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.'};
+    if(!response)return {ok:false,status:0,error:t('Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.')};
     return {ok:response.ok,status:response.status,...await response.json()};
   }
   // Lo que se ve: la mesa (para pokerTable) y la barra de abajo.
   function view(){
-    const alone={seats:[{name:'Tú',look:window.Progress?.look?.()}],say:'Mesa de amigos'};
-    if(!enabled)return {...alone,center:'<p>Comparte tu avatar y tu posición con tus amigos mientras estés en el Salón y sentaos a jugar juntos.</p>',
-      bar:actions(button('enable','Entrar con amigos',working,'casino-play'),button('profile','Abrir el panel de amigos'))};
-    if(!state)return {...alone,center:'<p>Conectando con el Salón…</p>',bar:actions(button('exit','Cancelar'))};
+    const alone={seats:[{name:t('Tú'),look:window.Progress?.look?.()}],say:t('Mesa de amigos')};
+    if(!enabled)return {...alone,center:`<p>${t('Comparte tu avatar y tu posición con tus amigos mientras estés en el Salón y sentaos a jugar juntos.')}</p>`,
+      bar:actions(button('enable',t('Entrar con amigos'),working,'casino-play'),button('profile',t('Abrir el panel de amigos')))};
+    if(!state)return {...alone,center:`<p>${t('Conectando con el Salón…')}</p>`,bar:actions(button('exit',t('Cancelar')))};
     const {table,tables,players,coins,small,big,cap}=state;
-    const balance=`<p class="casino-shared-balance">Monedero compartido <strong>${money(coins)}</strong></p>`;
+    const balance=`<p class="casino-shared-balance">${t`Monedero compartido <strong>${money(coins)}</strong>`}</p>`;
     if(!table)return {...alone,
-      center:`<p>${players.length?'En el Salón: '+players.map(peer=>escape(peer.name)).join(', ')+'.':'Tus amigos aparecerán aquí cuando entren en el Salón compartido.'}</p>
-        <p>Texas Hold'em para 2 a 4 amigos. Ciegas ${small} y ${big}. Cada uno juega la mano con lo que tenga, hasta ${money(cap)}.</p>
-        ${tables.length?`<ul class="casino-seats">${tables.map(room=>`<li><span>Mesa de ${escape(room.name)} · ${room.seats}/4</span><button class="casino-option" type="button" data-casino-action="join" data-room="${escape(room.id)}">Sentarme</button></li>`).join('')}</ul>`:''}`,
-      bar:balance+actions(button('create','Abrir mi mesa',false,'casino-play'),button('exit','Dejar de compartir'))};
+      center:`<p>${players.length?t`En el Salón: ${players.map(peer=>escape(peer.name)).join(', ')}.`:t('Tus amigos aparecerán aquí cuando entren en el Salón compartido.')}</p>
+        <p>${t`Texas Hold'em para 2 a 4 amigos. Ciegas ${small} y ${big}. Cada uno juega la mano con lo que tenga, hasta ${money(cap)}.`}</p>
+        ${tables.length?`<ul class="casino-seats">${tables.map(room=>`<li><span>${t`Mesa de ${escape(room.name)} · ${room.seats}/4`}</span><button class="casino-option" type="button" data-casino-action="join" data-room="${escape(room.id)}">${t('Sentarme')}</button></li>`).join('')}</ul>`:''}`,
+      bar:balance+actions(button('create',t('Abrir mi mesa'),false,'casino-play'),button('exit',t('Dejar de compartir')))};
     const {round,seats,host}=table,me=seats.find(seat=>seat.mine),live=!!round&&round.stage!=='done';
     const mine=round?round.seats.findIndex(seat=>seat.mine):-1;
-    const stand=button('stand','Levantarme');
+    const stand=button('stand',t('Levantarme'));
     // La última mano se sigue viendo hasta que se reparte la siguiente; quien acaba de llegar ve los asientos.
     if(round&&(live||mine>=0)){
       const list=round.seats.map((seat,i)=>({...seat,bet:live?seat.bet:0,button:i===round.button,turn:i===round.turn,clock:live&&i===round.turn,allin:seat.allin&&live,
         cards:seat.cards||(seat.folded&&!live?undefined:null)}));
       const at=Math.max(0,mine),turn=round.seats[round.turn];
       return {seats:[...list.slice(at),...list.slice(0,at)],board:round.board,pot:live?round.pot:0,
-        say:!live?'Mano terminada':round.turn===mine?'Tú hablas':`Habla ${turn?.name||''}`,
-        mine:live&&round.turn!==mine?`A ${escape(turn?.name||'')} le quedan <strong><span data-clock-text></span> s</strong>`:'',
+        say:!live?t('Mano terminada'):round.turn===mine?t('Tú hablas'):t`Habla ${turn?.name||''}`,
+        mine:live&&round.turn!==mine?t`A ${escape(turn?.name||'')} le quedan <strong><span data-clock-text></span> s</strong>`:'',
         bar:round.legal?pokerActions(round.legal,raise,big,{pot:round.pot,current:Math.max(0,...round.seats.map(seat=>seat.bet||0)),stack:round.seats[mine]?.stack,clock:true})
-          :live?`<div class="stage-actions"><p class="pk-wait">${mine>=0&&!round.seats[mine].folded?`Habla ${escape(turn?.name||'')}…`:'Esperando a la siguiente mano.'}</p>${stand}</div>`
-          :balance+actions(button('ready',me?.ready?'Mejor espero':'Quiero otra mano',!me?.ready&&coins<big,'casino-play'),
-            host?button('deal','Repartir',seats.length<2||seats.some(seat=>!seat.ready)):'',stand)};
+          :live?`<div class="stage-actions"><p class="pk-wait">${mine>=0&&!round.seats[mine].folded?t`Habla ${escape(turn?.name||'')}…`:t('Esperando a la siguiente mano.')}</p>${stand}</div>`
+          :balance+actions(button('ready',me?.ready?t('Mejor espero'):t('Quiero otra mano'),!me?.ready&&coins<big,'casino-play'),
+            host?button('deal',t('Repartir'),seats.length<2||seats.some(seat=>!seat.ready)):'',stand)};
     }
-    const at=Math.max(0,seats.indexOf(me)),list=seats.map(seat=>({...seat,note:seat.ready?'Dentro':'Esperando'}));
-    return {seats:[...list.slice(at),...list.slice(0,at)],say:'Hagan juego',
-      center:`<p>${seats.length<2?'Esperando a que se siente algún amigo.':`Ciegas ${small} y ${big}. Cuando estéis todos listos, quien abrió la mesa reparte.`}</p>`,
-      bar:balance+actions(button('ready',me?.ready?'Mejor espero':'Quiero jugar',!me?.ready&&coins<big,'casino-play'),
-        host?button('deal','Repartir',seats.length<2||seats.some(seat=>!seat.ready)):'',stand)};
+    const at=Math.max(0,seats.indexOf(me)),list=seats.map(seat=>({...seat,note:seat.ready?t('Dentro'):t('Esperando')}));
+    return {seats:[...list.slice(at),...list.slice(0,at)],say:t('Hagan juego'),
+      center:`<p>${seats.length<2?t('Esperando a que se siente algún amigo.'):t`Ciegas ${small} y ${big}. Cuando estéis todos listos, quien abrió la mesa reparte.`}</p>`,
+      bar:balance+actions(button('ready',me?.ready?t('Mejor espero'):t('Quiero jugar'),!me?.ready&&coins<big,'casino-play'),
+        host?button('deal',t('Repartir'),seats.length<2||seats.some(seat=>!seat.ready)):'',stand)};
   }
   function render(){
     if(!active)return;
     const {bar,...table}=view();
     // En móvil, corto: tiene que caber en una línea junto al saldo.
-    const html=shell(window.matchMedia('(max-width: 760px)').matches?'Con amigos':'Póker con amigos',"Salón compartido · Texas Hold'em",pokerTable(table),`<p class="casino-shared-error" role="status">${escape(error)}</p>${bar}`);
+    const html=shell(window.matchMedia('(max-width: 760px)').matches?t('Con amigos'):t('Póker con amigos'),t("Salón compartido · Texas Hold'em"),pokerTable(table),`<p class="casino-shared-error" role="status">${escape(error)}</p>${bar}`);
     if(html===signature)return;
     const focus=document.activeElement;
     const field=panel.contains(focus)?[...focus.attributes].find(attr=>attr.name==='data-poker'||attr.name==='data-casino-action'||attr.name==='data-casino-leave'):null;
@@ -138,7 +140,7 @@ export function casinoFriends({panel,shell,onPresence,position,closeSalon,onChat
       if(!data.ok){
         if(action==='chat'){onNotice?.(data.error);return}
         error=data.error;
-        if(data.status===401||(action==='pulse'&&data.status===409&&data.error.startsWith('Activa'))){
+        if(data.status===401||(action==='pulse'&&data.status===409&&(data.code==='perfil-amigos'||data.error.startsWith('Activa')))){
           enabled=false;state=null;onPresence(null);clearInterval(timer);
         }
         return;
@@ -146,7 +148,7 @@ export function casinoFriends({panel,shell,onPresence,position,closeSalon,onChat
       error='';
       update(data);
     }catch{
-      if(generation===epoch)error='No se ha podido completar. Inténtalo de nuevo.';
+      if(generation===epoch)error=t('No se ha podido completar. Inténtalo de nuevo.');
     }finally{
       if(generation===epoch){working=false;render()}
     }

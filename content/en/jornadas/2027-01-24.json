@@ -1,0 +1,147 @@
+{
+  "id": "2027-01-24",
+  "theme": "Volcanoes, brushes and little balls",
+  "questions": {
+    "jornada-2027-01-24-1-v2": {
+      "revision": 1,
+      "tag": "Surprise in the cornfield",
+      "title": "In 1943 a volcano sprang up in a Mexican farmer's field. During its first year, how many centimeters a day did it grow?",
+      "detail": "Dionisio Pulido watched the ground open as he got ready to sow. Parícutin went from crack to mountain in twelve months.",
+      "unit": "cm",
+      "math": "336 meters in a year is 33,600 cm. Divided by 365 days: 92 cm a day.",
+      "assumptions": "Height measured on February 20, 1944, its first birthday. It's an average: on the first day it grew tens of meters, then it gradually slowed down.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "USGS · Erosion studies at Parícutin (Bulletin 965-A)",
+          "fact": "On February 20, 1944 the cone stood 336 meters above its original base."
+        },
+        {
+          "title": "Guinness World Records · Youngest volcano",
+          "fact": "The cone grew to 336 meters during its first year."
+        },
+        {
+          "title": "Wikipedia · Parícutin",
+          "fact": "It appeared suddenly in 1943 in Dionisio Pulido's cornfield, in Michoacán."
+        }
+      ],
+      "reasoning": {
+        "heading": "The neighbor who grows too fast",
+        "steps": [
+          "A normal volcano takes thousands of years to form. This one was in a hurry.",
+          "Think of a mountain about 300 meters high, like a very tall skyscraper: in one year, that's almost a meter every day.",
+          "It was 336 meters tall on its first birthday: an average of 92 centimeters a day. A child takes more than two years to get that tall."
+        ]
+      },
+      "calc": {
+        "intro": "We convert the meters to centimeters and spread them over the days.",
+        "rows": [
+          {
+            "label": "Height after one year",
+            "value": "336 m"
+          },
+          {
+            "label": "Centimeters per meter",
+            "value": "× 100"
+          },
+          {
+            "label": "Days in a year",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Centimeters per day"
+      },
+      "image": {
+        "alt": "The church tower of San Juan Parangaricutiro rises above Parícutin's field of black lava"
+      }
+    },
+    "jornada-2027-01-24-2": {
+      "revision": 1,
+      "tag": "One more coat",
+      "title": "Counting every time the Eiffel Tower has been painted, how many 6-metric-ton elephants does all that paint weigh?",
+      "detail": "It gets repainted about every seven years, by hand, with brushes. It has been red, yellow and brown.",
+      "unit": "elephants",
+      "math": "It has been painted 20 times with about 60 metric tons each time: 1,200 metric tons, 200 elephants.",
+      "assumptions": "We assume 60 metric tons for every campaign. Not all of it is still up there: about 15 metric tons are lost to erosion between one campaign and the next.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Eiffel Tower · Painting the Eiffel Tower",
+          "fact": "The tower has been repainted 20 times in 136 years, once every seven years on average. About 15 metric tons of paint are lost to erosion between campaigns."
+        },
+        {
+          "title": "France.fr · Eiffel Tower anecdotes",
+          "fact": "The tower has 7,300 metric tons of iron and 60 metric tons of paint."
+        }
+      ],
+      "reasoning": {
+        "heading": "A tower with many layers",
+        "steps": [
+          "Each coat of paint takes 60 metric tons: ten elephants.",
+          "At one every seven years, more than 130 years gives you about 20 coats.",
+          "In total, 200 elephants of paint. Nobody knows what color it'll be next time, but somebody will complain."
+        ]
+      },
+      "calc": {
+        "intro": "We multiply the campaigns by the paint and divide.",
+        "rows": [
+          {
+            "label": "Times it's been painted",
+            "value": "20"
+          },
+          {
+            "label": "Paint per campaign",
+            "value": "× 60 t"
+          },
+          {
+            "label": "One elephant",
+            "value": "÷ 6 t"
+          }
+        ],
+        "result": "Elephants of paint"
+      }
+    },
+    "jornada-2027-01-24-3-v2": {
+      "revision": 1,
+      "tag": "Silly plan, serious math",
+      "title": "How many million ping-pong balls would it take to float the Titanic back to the surface?",
+      "detail": "In a 1949 comic, Donald Duck raised a ship by filling it with ping-pong balls. Let's do it on a grand scale.",
+      "unit": "million balls",
+      "math": "The Titanic weighed 53,149 metric tons. Each ball lifts 33.5 − 2.7 = 30.8 grams: about 1,726 million balls.",
+      "assumptions": "We assume they withstand the pressure, and they wouldn't: almost 4 km down, they'd be crushed. Also, steel weighs a little less underwater.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Woods Hole Oceanographic Institution · History of RMS Titanic",
+          "fact": "The ship displaced 52,310 long tons of 2,240 pounds each. That equals 53,149 metric tons."
+        },
+        {
+          "title": "Table Tennis England · The Laws of Table Tennis",
+          "fact": "The ball is 40 mm in diameter and weighs 2.7 grams."
+        }
+      ],
+      "reasoning": {
+        "heading": "Pocket-sized lift",
+        "steps": [
+          "A 40-millimeter ball displaces 33.5 grams of water and weighs only 2.7. The difference is what pushes it up.",
+          "That's about 31 grams per ball: lifting one metric ton takes more than 32,000.",
+          "For 53,149 metric tons, about 1,726 million. Counting them at one per second would take you almost 55 years."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the weight of the ship by what one ball lifts. Metric tons divided by grams gives millions.",
+        "rows": [
+          {
+            "label": "Weight of the Titanic",
+            "value": "53,149 t"
+          },
+          {
+            "label": "Lift of one ball (33.5 − 2.7)",
+            "value": "÷ 30.8 g"
+          }
+        ],
+        "result": "Millions of balls"
+      }
+    }
+  }
+}

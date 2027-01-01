@@ -30,6 +30,7 @@ Subirla a la tienda: [publicar la app](../publicar-app-iphone.md). Texto y captu
 - **Qué no lleva:** Salón, apuestas, anuncios, voz ni el chat de la plaza. En el chat de los duelos solo hay frases y reacciones. Donde la web enseña un anuncio, la app enseña una recarga con los mismos tiempos.
 - **Plus** solo viaja si se prepara con `FARADAY_PLUS=1`, y aun así está apagado hasta que el servidor lo enciende.
 - **API.** Llama a la web publicada con la cabecera `X-Faraday-App: ios`. `FARADAY_API` cambia el servidor al prepararla.
+- **Idioma.** Español por defecto, con el mismo selector que la web. Se guarda en el teléfono y la página se recarga. `app-ios.js` lo manda en cada petición con `X-Faraday-Idioma`, guarda un calendario por idioma y se lo dice al Swift para los botones de `alert()` y `confirm()` (`DialogosEnEspanol.swift`). El diccionario viaja sin las pantallas que no van ([idiomas](idiomas.md)). El texto del permiso de fotos solo está en español.
 - **Sin red** se juega el reto de hoy y se envía al volver. Si la primera respuesta llega ya pasada la medianoche de Madrid, cuenta como archivo: el servidor no se fía de la hora del teléfono. Si alguna llegó antes, quedan 10 minutos para acabarlo como reto del día.
 - **Enlaces.** El que llega con una partida en marcha espera a que se cierre esa pantalla. Vale el último.
 
@@ -37,7 +38,7 @@ Subirla a la tienda: [publicar la app](../publicar-app-iphone.md). Texto y captu
 
 - **Todo cambio en `dist/` llega a la app.** Lo que solo es de la web se marca con `data-solo-web`; lo que solo es de la app se mira con `window.FaradayApp`, nunca por el navegador.
 - **Nada dormido ni oculto dentro de la app:** Apple no lo admite. Por eso lo que no se usa no se empaqueta.
-- **Un texto que hable de anuncios, Plus o el Salón para la preparación** y hace fallar `tests/app-ios.test.mjs`. Las palabras y las pocas excepciones, cada una con su motivo, están en `scripts/ios/textos.mjs`.
+- **Un texto que hable de anuncios, Plus o el Salón para la preparación** y hace fallar `tests/app-ios.test.mjs`, también si solo está mal la traducción. Las palabras de cada idioma y las pocas excepciones, cada una con su motivo, están en `scripts/ios/textos.mjs`.
 - **Una pantalla que no cargue sin red lleva un botón «Reintentar» con `data-reintentar`:** al volver la conexión, la app lo pulsa sola.
 - **No se pregunta si le gusta antes de pedir la valoración** ni se premia: Apple lo prohíbe.
 - Tras crear un `.swift`: `node ios-app/herramientas/registrar-swift.mjs`. Tras cambiar un complemento: `npm run sincronizar`, dentro de `ios-app/`. La raíz del repositorio sigue sin dependencias: van en `ios-app/package.json`.

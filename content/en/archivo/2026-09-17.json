@@ -1,0 +1,121 @@
+{
+  "id": "2026-09-17",
+  "theme": "Saliva, FAST, and a Ferrari",
+  "questions": {
+    "archivo-2026-09-17-1": {
+      "revision": 1,
+      "tag": "Mouthwatering",
+      "title": "How many bathtubs would you fill with the saliva you produce over your lifetime?",
+      "detail": "An experiment nobody wants to try at home. Assume 1 liter of saliva a day for 80 years and 150-liter bathtubs.",
+      "unit": "bathtubs",
+      "math": "An adult produces between 1 and 1.5 liters of saliva a day; we take 1 L. In 80 years: 1 × 365.25 × 80 = 29,220 liters. At 150 L per bathtub: 194.8 bathtubs.",
+      "assumptions": "Constant production of 1 L/day from birth, at the low end of the adult range. Bathtub of 150 L.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Kenhub · Salivary glands",
+          "fact": "Total daily saliva production in an adult is between 1 and 1.5 liters."
+        }
+      ],
+      "reasoning": {
+        "heading": "A liter a day goes a long way",
+        "steps": [
+          "We swallow saliva all day without noticing: around a one-liter bottle daily.",
+          "A year is about 365 liters; eighty years, about 29,000. With 150 L bathtubs, about 200.",
+          "At 1 L/day, you get 194.8 bathtubs. At 1.5 L/day, the high end, it would be 292."
+        ]
+      }
+    },
+    "archivo-2026-09-17-2": {
+      "revision": 1,
+      "tag": "Cosmic umbrellas",
+      "title": "How many open golf umbrellas would it take to cover China's FAST radio telescope, the largest dish in the world?",
+      "detail": "A 500 m dish nestled in a valley in Guizhou, covered with very large golf umbrellas, 157 cm from side to side, with no overlaps or gaps. In case it rains in the universe.",
+      "unit": "umbrellas",
+      "math": "FAST has a collecting area of 196,000 m². A 157 cm golf umbrella covers π × 0.785² ≈ 1.936 m². 196,000 ÷ 1.936 ≈ 101,243 umbrellas.",
+      "assumptions": "We compare only area, without counting the gaps between circles or the curve of the dish. The 157 cm diameter is an assumption: measured straight across, many golf umbrellas are between 135 and 150 cm, and you'd need more of them.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Five-hundred-meter Aperture Spherical Telescope",
+          "fact": "The FAST dish is 500 m across and has a collecting area of 196,000 m²."
+        },
+        {
+          "title": "Vessel Golf · What Size of Golf Umbrella Should You Buy",
+          "fact": "Size is measured along the curve of the fabric: a 62-inch umbrella covers about 53 straight across, and a 68-inch one about 59."
+        }
+      ],
+      "reasoning": {
+        "heading": "Dish area divided by umbrella area",
+        "steps": [
+          "The dish is half a kilometer from side to side, almost five soccer fields end to end. A large golf umbrella covers about 2 m².",
+          "A circle 500 m across has about 200,000 m². At 2 m² per umbrella, about 100,000.",
+          "With the official 196,000 m², you get 101,243 golf umbrellas. With ordinary folding umbrellas, 1 m across, you'd need about 250,000."
+        ]
+      },
+      "calc": {
+        "intro": "Divide the area of the dish by the area one umbrella covers.",
+        "rows": [
+          {
+            "label": "FAST collecting area",
+            "value": "196,000 m²"
+          },
+          {
+            "label": "Pi, for the area of the circle",
+            "value": "÷ 3.141593"
+          },
+          {
+            "label": "Radius of the umbrella",
+            "value": "÷ 0.785 m"
+          },
+          {
+            "label": "Radius, again",
+            "value": "÷ 0.785 m"
+          }
+        ],
+        "result": "Golf umbrellas"
+      },
+      "image": {
+        "alt": "The big white dish of the FAST radio telescope nestled among green mountains, ringed by metal towers that give the scale"
+      }
+    },
+    "archivo-2026-09-17-3": {
+      "revision": 1,
+      "tag": "Luxury piggy bank",
+      "title": "Saving €1 a day, how many years would it take you to buy a Ferrari?",
+      "detail": "One euro a day in the piggy bank until you can pay cash for a Ferrari Amalfi, the 2025 entry-level model, at its list price of €240,000 including sales tax (VAT) in Italy. No interest, no inflation, and no extra charge for red.",
+      "unit": "years",
+      "math": "The Ferrari Amalfi costs €240,000 including VAT. Saving €1 a day, you put away €365 a year. 240,000 ÷ 365 ≈ 657.5 years.",
+      "assumptions": "List price in Italy, VAT included; in Spain it may vary with taxes and options. No interest or price increases, and years of 365 days.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Auto.it · Ferrari Amalfi",
+          "fact": "List price of the Ferrari Amalfi 3.9 F1 DCT: €240,000, VAT included (Italy)."
+        }
+      ],
+      "reasoning": {
+        "heading": "Divide the price by what you save in a year",
+        "steps": [
+          "Even one of the cheapest new Ferraris now costs a few hundred thousand euros. One euro a day is about 365 a year.",
+          "250,000 divided by 365 gives about 700 years.",
+          "With €240,000, you get 657.5 years. If you'd started saving around 1369, about twenty years after the Black Death, you'd be just about to pick it up."
+        ]
+      },
+      "calc": {
+        "intro": "Divide the price by what you save in a year.",
+        "rows": [
+          {
+            "label": "Price of the Ferrari Amalfi",
+            "value": "€240,000"
+          },
+          {
+            "label": "A year of savings, at €1 a day",
+            "value": "÷ €365"
+          }
+        ],
+        "result": "657.5 years"
+      }
+    }
+  }
+}

@@ -19,6 +19,7 @@ Se ve una foto histórica y hay que decir de qué año es. En las que tienen rec
 - **Puntos.** Hasta 1000 por foto, y bajan rápido al alejarse: `1000 × e^(−años de diferencia / 12)`.
 - **Prácticas.** Otras tres fotos por anuncio, o sin él con Plus. Salen antes las no vistas. Si van a repetirse, el botón lo dice antes de hacer esperar (`fresh`).
 - **Visor.** El avatar se pinta en una capa transparente encima del panorama y con su propia cámara: el zoom agranda la foto, no las manos. Si Three.js falla, la foto sigue disponible.
+- **En inglés.** En la partida, el servidor solo manda qué fotos tocan y sus textos los traduce la pantalla. En el duelo sí los manda, ya traducidos con el diccionario `archivo-vivo-rondas`.
 - **Dónde se guarda.** En el almacén de las continuaciones, con un ámbito propio por entorno. El día de esa fila es técnico: la fecha de verdad va dentro.
 
 ## Qué no se puede romper
@@ -32,7 +33,7 @@ Se ve una foto histórica y hay que decir de qué año es. En las que tienen rec
 
 ## Cómo se prueba
 
-`archivo-vivo`, `archivo-vivo-anuncios`, `tiempos` y `duelos-juegos` (`node tests/<nombre>.test.mjs`).
+`archivo-vivo`, `archivo-vivo-anuncios`, `tiempos`, `duelos-juegos` y `juegos-idioma` (`node tests/<nombre>.test.mjs`).
 
 En pantalla: entra en una foto, gira, mira a los pies, amplía y vuelve sin perder el año escrito. Pruébalo también en ancho de móvil.
 

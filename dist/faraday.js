@@ -1,7 +1,7 @@
 // «¿Por qué Faraday?» (pie de la portada) y qué es un faradio (saldo del perfil): un solo cuadro que enseña el texto que toca.
 (()=>{
   const $id=id=>document.getElementById(id),dialog=$id('faraday-dialog'),steps=[...dialog.querySelectorAll('.auth-step')];
-  const int=n=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:0,useGrouping:'always'}).format(n);
+  const int=n=>new Intl.NumberFormat(window.I18n?.locale||'es-ES',{maximumFractionDigits:0,useGrouping:'always'}).format(n);
   let opener=null,pressedOut=false;
   function open(button,name){
     for(const step of steps)step.hidden=step.id!==`faraday-${name}`;

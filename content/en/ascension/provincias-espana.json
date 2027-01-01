@@ -1,0 +1,83 @@
+{
+  "es": "Nombra una provincia de España",
+  "title": "Name a province of Spain",
+  "description": "All 50 provinces count, with their official or traditional names, or in English. Ceuta and Melilla are autonomous cities, not provinces.",
+  "answers": {
+    "Barcelona": "Barcelona",
+    "Madrid": "Madrid",
+    "Málaga": "Málaga",
+    "Sevilla": "Seville",
+    "Valencia": "Valencia",
+    "A Coruña": {
+      "name": "A Coruña",
+      "aliases": [
+        "Corunna"
+      ]
+    },
+    "Alicante": "Alicante",
+    "Asturias": "Asturias",
+    "Bizkaia": "Biscay",
+    "Cádiz": "Cádiz",
+    "Córdoba": "Córdoba",
+    "Granada": "Granada",
+    "Islas Baleares": {
+      "name": "Balearic Islands",
+      "aliases": [
+        "The Balearics",
+        "Balearics"
+      ]
+    },
+    "Las Palmas": "Las Palmas",
+    "Murcia": "Murcia",
+    "Santa Cruz de Tenerife": "Santa Cruz de Tenerife",
+    "Zaragoza": {
+      "name": "Zaragoza",
+      "aliases": [
+        "Saragossa"
+      ]
+    },
+    "Álava": "Álava",
+    "Albacete": "Albacete",
+    "Almería": "Almería",
+    "Badajoz": "Badajoz",
+    "Burgos": "Burgos",
+    "Cáceres": "Cáceres",
+    "Cantabria": "Cantabria",
+    "Castellón": "Castellón",
+    "Ciudad Real": "Ciudad Real",
+    "Gipuzkoa": "Gipuzkoa",
+    "Girona": "Girona",
+    "Huelva": "Huelva",
+    "Huesca": "Huesca",
+    "Jaén": "Jaén",
+    "La Rioja": "La Rioja",
+    "León": "León",
+    "Lleida": "Lleida",
+    "Navarra": "Navarre",
+    "Ourense": "Ourense",
+    "Pontevedra": "Pontevedra",
+    "Salamanca": "Salamanca",
+    "Segovia": "Segovia",
+    "Tarragona": "Tarragona",
+    "Toledo": "Toledo",
+    "Valladolid": "Valladolid",
+    "Ávila": "Ávila",
+    "Cuenca": "Cuenca",
+    "Guadalajara": "Guadalajara",
+    "Lugo": "Lugo",
+    "Soria": "Soria",
+    "Teruel": "Teruel",
+    "Zamora": "Zamora",
+    "Palencia": "Palencia"
+  },
+  "excludedGuesses": [
+    "Mérida",
+    "Palma",
+    "Palma de Mallorca",
+    "Majorca",
+    "Ibiza"
+  ],
+  "sources": [
+    "INE (Spain's statistics institute): provinces by autonomous community"
+  ]
+}

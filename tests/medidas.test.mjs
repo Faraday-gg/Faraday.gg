@@ -2,6 +2,7 @@
 // propósito, que las opciones no dependan de la respuesta y que las conversiones sean exactas.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import vm from 'node:vm';
 import '../dist/medidas.js';
 
 const M=globalThis.Medidas,leer=f=>JSON.parse(fs.readFileSync(new URL('../'+f,import.meta.url),'utf8'));
@@ -168,6 +169,43 @@ for(const [unidad,familia,original] of [['cm³','volumen','ml'],['centímetros c
   const d=M.describir(unidad);assert.equal(d.familia,familia,unidad);assert.equal(d.opciones.find(o=>o.original).id,original,unidad);
 }
 assert.equal(M.describir('miles de millones de dólares').familia,'dinero','las escalas del dinero siguen igual');
+
+// En inglés: las mismas opciones y las mismas cuentas que en español, con los nombres en inglés (docs/modulos/idiomas.md).
+{
+  let textos;vm.runInNewContext(fs.readFileSync(new URL('../dist/i18n/en.js',import.meta.url),'utf8'),{I18n:{cargar:(_,todo)=>textos=todo.medidas,pagina(){}}});
+  const faltan=new Set(),de=()=>(s,...v)=>{const clave=typeof s==='string'?s:s.reduce((todo,uno,i)=>`${todo}{${i-1}}${uno}`);if(!textos[clave]){faltan.add(clave);return null}return textos[clave].replace(/\{(\d+)\}/g,(_,n)=>v[n])};
+  const ctx={Intl,I18n:{idioma:'en',locale:'en-US',de}};vm.createContext(ctx);vm.runInContext(codigo,ctx);const E=ctx.Medidas;
+  const inglesas=new Map();for(const q of ['archivo','piloto','jornadas'].flatMap(d=>carpeta('content/en/'+d)).concat(leer('content/en/banco-base.json')))for(const [id,una] of Object.entries(q.questions))inglesas.set(id,una.unit);
+  const suyas=preguntas.filter(q=>inglesas.has(q.id));assert(new Set(suyas.map(q=>q.id)).size>=696,'se leen las preguntas en inglés');
+  // Palabras españolas que salen en los nombres, menos las que en inglés se escriben igual o están en la unidad inglesa de la pregunta.
+  const palabras=texto=>texto.toLowerCase().match(/\p{L}+/gu)||[],españolas=new Set(['de','al','por','miles de','millones','docenas','día','mes','año','semana',...Object.keys(textos).flatMap(palabras)]);
+  for(const ingles of Object.values(textos))for(const una of palabras(ingles))españolas.delete(una);
+  for(const q of suyas){
+    const leida=inglesas.get(q.id),es=M.describir(q.unit,q.id),en=E.describir(q.unit,q.id,leida),donde=`${q.id}: ${q.unit} → ${leida}`,forma=d=>JSON.stringify([d.familia,d.conocida,d.opciones.map(o=>[o.id,o.sistema,o.original])]);
+    assert.equal(forma(en),forma(es),donde);
+    for(const campo of ['nombre','largo'])assert.equal(new Set(en.opciones.map(o=>o[campo])).size,en.opciones.length,`${donde}: ${campo} repetido`);
+    const deLaPregunta=new Set(palabras(leida)),cosa=new Set(palabras(q.unit).filter(una=>!deLaPregunta.has(una)));
+    for(const [i,o] of en.opciones.entries()){
+      for(const nombre of [o.nombre,o.largo]){assert(nombre.trim()&&!/undefined|null|\{/.test(nombre),`${donde}: «${nombre}»`);for(const una of palabras(nombre))assert(deLaPregunta.has(una)||!españolas.has(una)&&(!cosa.has(una)||Object.values(textos).some(t=>palabras(t).includes(una))),`${donde}: «${nombre}» lleva «${una}»`)}
+      for(const n of [.37,1,12345.678]){assert.equal(E.aOriginal(n,o.id,q.unit,q.id),M.aOriginal(n,o.id,q.unit,q.id),donde);assert.equal(E.desdeOriginal(n,o.id,q.unit,q.id),M.desdeOriginal(n,o.id,q.unit,q.id),donde)}
+      if(o.original&&['cuenta','dinero','fija'].includes(en.familia))assert.equal(o.largo,leida,`${donde}: la original, como la escribe la pregunta`);
+      if(/^(unidad)$/.test(o.id)===false&&['cuenta','dinero'].includes(en.familia))assert.match(o.largo,/^(dozen|thousand|million|billion) (?!thousand|million|billion)\S/,donde);
+    }
+    for(const sistema of ['metrico','imperial'])assert.equal(E.inicial(q.unit,{sistema},q.id),M.inicial(q.unit,{sistema},q.id));
+  }
+  const nombres=(unidad,leida,campo='largo')=>E.describir(unidad,undefined,leida).opciones.map(o=>o[campo]).join(' · ');
+  assert.equal(nombres('huevos','eggs'),'eggs · dozen eggs · thousand eggs · million eggs · billion eggs');
+  assert.equal(nombres('miles de millones de dólares','billion dollars'),'dollars · thousand dollars · million dollars · billion dollars');
+  assert.equal(nombres('millones de km','million km','nombre'),'km · million km · miles · million miles');
+  assert.equal(nombres('pisos por minuto','floors per minute','nombre'),'floors/s · floors/min · floors/h · floors/day');
+  assert.equal(nombres('pisos por minuto','floors per minute'),'floors per second · floors per minute · floors per hour · floors per day');
+  assert.equal(nombres('metros al día','meters a day','nombre'),'meters/h · meters/day · meters/month · feet/day');
+  assert.equal(nombres('toneladas','metric tons','nombre'),'kg · metric tons · million metric tons · pounds · US tons');
+  assert.equal(nombres('toallas'),'toallas · thousand toallas · million toallas · billion toallas','Sin traducir, la cosa como la escribió su autor');
+  // El resto de la tabla, aunque hoy no haya preguntas: ningún nombre sin su inglés.
+  for(const {unit} of casos)E.describir(unit);assert.deepEqual([...faltan],[]);
+  assert.equal(E.formatear(1357.6),'1,360');
+}
 
 // Las opciones no pueden depender de la respuesta: ninguna función que las da la recibe.
 assert(!/answer/.test(codigo.replace(/^\s*\/\/.*$/gm,'')),'dist/medidas.js no mira la respuesta');

@@ -638,7 +638,7 @@ try{
   // El premio de un duelo sin faradios que sube de nivel dice de dónde salen los faradios.
   {
     const body=duelJs.slice(duelJs.indexOf('function rewardMarkup('),duelJs.indexOf('const fillBar='));
-    const reward=new Function('Progress','int','escapeHtml',`${body};return rewardMarkup`)({info:()=>({level:4,done:10,need:100,ratio:.1})},String,String);
+    const reward=new Function('Progress','int','escapeHtml','t',`${body};return rewardMarkup`)({info:()=>({level:4,done:10,need:100,ratio:.1})},String,String,(s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
     const result={state:'paid',gained:160,coins:0,levelCoins:30,levelUp:true,parts:[['Victoria',100]],extras:[],notes:['Archivo Vivo: sin faradios'],streak:1,fromRatio:0};
     assert(/<li>Por subir de nivel <b>\+30 <span aria-hidden="true">≈<\/span><span class="sr-only"> faradios<\/span><\/b><\/li>/.test(reward(result)),'Los faradios del nivel se explican, también de viva voz');
     assert(!reward({...result,levelCoins:0,levelUp:false}).includes('Por subir de nivel'));

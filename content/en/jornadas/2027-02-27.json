@@ -1,0 +1,139 @@
+{
+  "id": "2027-02-27",
+  "theme": "Tunnels, belly laughs and little frogs",
+  "questions": {
+    "jornada-2027-02-27-1": {
+      "revision": 1,
+      "tag": "Express train to the other side",
+      "title": "If there were a tunnel straight through the center of the Earth and you let yourself fall, how many minutes would it take to come out the other side?",
+      "detail": "No engine needed: gravity takes you to the center and momentum carries you out the other side. Grab onto something when you arrive, or you'll fall back in.",
+      "unit": "minutes",
+      "math": "The trip takes π × √(radius ÷ gravity) = 3.14 × 806 = 2,533 seconds: 42 minutes.",
+      "assumptions": "A planet equally dense all the way through, with no air in the tunnel and no molten rock. In other words, a more comfortable planet.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Gravity train",
+          "fact": "Falling through a straight tunnel across the Earth would take about 42 minutes."
+        }
+      ],
+      "reasoning": {
+        "heading": "The cheapest trip in history",
+        "steps": [
+          "As you fall you go faster and faster. You'd pass the center at about 28,000 km/h.",
+          "From there gravity gradually slows you down, and you reach the top at exactly zero speed.",
+          "It takes 42 minutes. The strangest part: if the tunnel didn't go through the center, it would take exactly the same time."
+        ]
+      },
+      "calc": {
+        "intro": "The radius and gravity set the time.",
+        "rows": [
+          {
+            "label": "Radius of the Earth",
+            "value": "6,371,000 m"
+          },
+          {
+            "label": "Divided by gravity",
+            "value": "÷ 9.8 m/s²"
+          },
+          {
+            "label": "Square root",
+            "value": "806 s"
+          },
+          {
+            "label": "Times π, and into minutes",
+            "value": "× 3.14 ÷ 60"
+          }
+        ],
+        "result": "Minutes in the tunnel"
+      }
+    },
+    "jornada-2027-02-27-2": {
+      "revision": 1,
+      "tag": "Ha, ha, ha",
+      "title": "How many times does a person laugh in 80 years of life?",
+      "detail": "An adult laughs about 18 times a day, almost always in company and almost never at a joke. On a rainy Monday, not quite so many.",
+      "unit": "laughs",
+      "math": "18 laughs a day × 365 days × 80 years = 525,600.",
+      "assumptions": "It's an average for adults. Children laugh more, so we're probably on the low side.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Laughter",
+          "fact": "An adult laughs about 18 times a day on average."
+        }
+      ],
+      "reasoning": {
+        "heading": "Half a million laughs",
+        "steps": [
+          "18 a day is more than 6,500 laughs a year.",
+          "In ten years, about 65,700. In eighty, eight times more.",
+          "It comes to 525,600, and what a coincidence: that's exactly how many minutes there are in a year. One laugh a minute for a whole year."
+        ]
+      },
+      "calc": {
+        "intro": "We multiply the daily laughs by the days in a lifetime.",
+        "rows": [
+          {
+            "label": "Laughs a day",
+            "value": "18"
+          },
+          {
+            "label": "Days in a year",
+            "value": "× 365"
+          },
+          {
+            "label": "Years of life",
+            "value": "× 80"
+          }
+        ],
+        "result": "Laughs in a lifetime"
+      }
+    },
+    "jornada-2027-02-27-3": {
+      "revision": 1,
+      "tag": "Free concert",
+      "title": "How many little coquí frogs could live in a patch of Puerto Rican forest the size of a soccer field?",
+      "detail": "It's a tiny frog that sings its own name, “co-KEE,” all night long and at an incredible volume. Puerto Ricans can't sleep without it.",
+      "unit": "frogs",
+      "math": "Estimates have gone as high as about 20,000 per hectare. A soccer field covers 0.714 hectares: 14,280 frogs.",
+      "assumptions": "We use the highest density published for Puerto Rico, from 1996. Counts vary a lot: others in the same forest give between 2,000 and 5,000 per hectare, which would make it 1,400 to 3,600 frogs. The field measures 105 × 68 meters.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "IUCN · Global Invasive Species Database, Eleutherodactylus coqui",
+          "fact": "The coquí reaches about 20,000 per hectare, one of the highest densities known for an amphibian."
+        },
+        {
+          "title": "U.S. Forest Service · Coqui frog populations are negatively affected by canopy opening",
+          "fact": "In the Luquillo forest it has been estimated at up to 20,570 frogs per hectare. This 2014 study counted about 2,500 and, on reviewing earlier data, got between 2,000 and 5,000."
+        }
+      ],
+      "reasoning": {
+        "heading": "Up to two frogs per square meter",
+        "steps": [
+          "A hectare is 10,000 square meters. In the highest estimate there are two frogs in each one: 20,000.",
+          "The field is a bit smaller than a hectare, so it'll be under 20,000.",
+          "Up to about 14,280, and it's the males that sing. No stadium has ever had such devoted fans."
+        ]
+      },
+      "calc": {
+        "intro": "We multiply the highest density by the size of a soccer field.",
+        "rows": [
+          {
+            "label": "Frogs per hectare, at most",
+            "value": "20,000"
+          },
+          {
+            "label": "One soccer field",
+            "value": "× 0.714 ha"
+          }
+        ],
+        "result": "Frogs on the field"
+      },
+      "image": {
+        "alt": "A little coquí frog singing on a leaf with its throat puffed up like a balloon"
+      }
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "id": "2027-02-22",
+  "theme": "Dinosaurs, mammoths and steam",
+  "questions": {
+    "jornada-2027-02-22-1": {
+      "revision": 1,
+      "tag": "Where are the dinosaurs?",
+      "title": "Out of every 100 minutes of the 1993 movie “Jurassic Park,” how many have dinosaurs in them?",
+      "detail": "The movie runs 127 minutes. Spielberg shows them far less than you remember: the rest is mud, rain and people screaming.",
+      "unit": "minutes",
+      "math": "They appear in 15 of the 127 minutes: 11.8 out of every 100.",
+      "assumptions": "We add up the animatronic ones and the digital ones.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Jurassic Park (film)",
+          "fact": "Of the movie's 127 minutes, dinosaurs appear in 15: nine with animatronics and six with digital effects."
+        }
+      ],
+      "reasoning": {
+        "heading": "The trick of showing very little",
+        "steps": [
+          "In your memory the T. rex is everywhere. In reality, it makes cameos.",
+          "A tenth of 127 would be 12.7 minutes. They're on for 15, a little more.",
+          "That's 11.8 minutes out of every 100. The trembling glass of water is scarier than any dinosaur."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the dinosaur time by the total.",
+        "rows": [
+          {
+            "label": "Minutes with dinosaurs",
+            "value": "15"
+          },
+          {
+            "label": "Length of the movie",
+            "value": "÷ 127"
+          },
+          {
+            "label": "Out of every 100",
+            "value": "× 100"
+          }
+        ],
+        "result": "Minutes with dinosaurs"
+      }
+    },
+    "jornada-2027-02-22-2": {
+      "revision": 1,
+      "tag": "Neighbors on the calendar",
+      "title": "When the Great Pyramid of Giza went up, there were still living mammoths. How many more years did they last?",
+      "detail": "The last ones lived on Wrangel Island, north of Siberia. No, they didn't help carry the stones.",
+      "unit": "years",
+      "math": "The pyramid was finished around 2560 BC and the last mammoths died out around 2000 BC: about 560 years later.",
+      "assumptions": "Both dates are approximate. Construction started a few decades earlier, and the mammoth date comes from bones about 4,000 years old.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Woolly mammoth",
+          "fact": "The last woolly mammoths lived on Wrangel Island until about 4,000 years ago."
+        },
+        {
+          "title": "HISTORY · How Long Did It Take to Build the Great Pyramid?",
+          "fact": "Several estimates put the completion of the Great Pyramid between 2560 and 2540 BC."
+        }
+      ],
+      "reasoning": {
+        "heading": "Pharaohs and mammoths, at the same time",
+        "steps": [
+          "We picture mammoths alongside cavemen. Most of them were, but a few ended up cut off on an island.",
+          "4,000 years ago is roughly the year 2000 BC.",
+          "They shared the world with the pyramid for about 560 years: more than what separates us from Columbus. Nobody told the pharaoh."
+        ]
+      },
+      "calc": {
+        "intro": "We subtract the two BC dates.",
+        "rows": [
+          {
+            "label": "Great Pyramid finished",
+            "value": "2560 BC"
+          },
+          {
+            "label": "Last mammoths",
+            "value": "− 2000 BC"
+          }
+        ],
+        "result": "Years of overlap"
+      }
+    },
+    "jornada-2027-02-22-3-v2": {
+      "revision": 1,
+      "tag": "Scoot over",
+      "title": "If everyone in Finland got into a sauna at the same time, how many people would there be in each one?",
+      "detail": "Finland has saunas in homes, offices, boats and even Parliament. You go in naked and don't say much.",
+      "unit": "people",
+      "math": "5.66 million inhabitants ÷ 2.4 million saunas = 2.4 people.",
+      "assumptions": "Inhabitants as of November 2026. Nobody has counted every sauna: we use the 2.4 million the statistics office gives as a minimum. UNESCO puts it at 3.3 million, which would make it 1.7 people each.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Statistics Finland · Tarina jatkuu uusilla luvuilla",
+          "fact": "Finland is estimated to have more than 2.4 million saunas. More than half of all homes have their own."
+        },
+        {
+          "title": "Statistics Finland · Preliminary population statistics 2026, November",
+          "fact": "Finland had 5,664,457 inhabitants at the end of November 2026, according to preliminary data."
+        },
+        {
+          "title": "UNESCO · Sauna culture in Finland",
+          "fact": "UNESCO puts it at 3.3 million saunas in a country of 5.5 million people."
+        }
+      ],
+      "reasoning": {
+        "heading": "Almost one sauna per household",
+        "steps": [
+          "The average Finnish household has two people. That works out to about five saunas for every six households.",
+          "One sauna per person would take more than five million. There are a bit under half that.",
+          "That's 2.4 people per sauna: the whole country fits, with bench to spare. Very few countries can say that."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the inhabitants by the saunas.",
+        "rows": [
+          {
+            "label": "Inhabitants",
+            "value": "5,664,457"
+          },
+          {
+            "label": "Saunas",
+            "value": "÷ 2,400,000"
+          }
+        ],
+        "result": "People per sauna"
+      }
+    }
+  }
+}

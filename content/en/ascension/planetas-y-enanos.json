@@ -1,0 +1,28 @@
+{
+  "es": "¿Qué planeta o planeta enano del sistema solar visitarías?",
+  "title": "Which planet or dwarf planet of the solar system would you visit?",
+  "description": "The eight planets count, and so do the five dwarf planets on NASA's list.",
+  "answers": {
+    "Júpiter": "Jupiter",
+    "Marte": "Mars",
+    "Saturno": "Saturn",
+    "Tierra": {
+      "name": "Earth",
+      "aliases": [
+        "The Earth"
+      ]
+    },
+    "Mercurio": "Mercury",
+    "Neptuno": "Neptune",
+    "Urano": "Uranus",
+    "Venus": "Venus",
+    "Plutón": "Pluto",
+    "Ceres": "Ceres",
+    "Eris": "Eris",
+    "Haumea": "Haumea",
+    "Makemake": "Makemake"
+  },
+  "sources": [
+    "NASA: planets of the solar system"
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "id": "2026-11-18",
+  "theme": "A rocket, a canal, and a burger",
+  "questions": {
+    "jornada-2026-11-18-1": {
+      "revision": 1,
+      "tag": "A human tower to space",
+      "title": "How many people, each standing on the next one's head, would it take to reach the tip of Starship?",
+      "detail": "Starship, SpaceX's rocket, is the tallest ever built. Stack people 1.70 m tall, feet to head, from the pad to the tip of the ship, with the full rocket (booster plus ship). Sneezing is forbidden.",
+      "unit": "people",
+      "math": "The full Starship (version 3) is 124.4 m tall. Each person is 1.70 m tall. 124.4 ÷ 1.70 ≈ 73 people.",
+      "assumptions": "We use the height of Block 3 (V3), 124.4 m; the previous version was 123.1 m. The 1.70 m person is a model, and we don't account for the human tower getting squashed.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · SpaceX Starship",
+          "fact": "The full rocket is 121.3 m tall in Block 1, 123.1 m in Block 2, and 124.4 m in Block 3."
+        }
+      ],
+      "reasoning": {
+        "heading": "First the rocket, then the human tower",
+        "steps": [
+          "It's taller than the Statue of Liberty with its pedestal: a building of about 40 floors, more than 100 m.",
+          "With about 120 m and people of 1.7 m: 120 ÷ 1.7 is about 70 people.",
+          "With the 124.4 m of Starship V3 you get 73 people. The passengers on one full bus would do... plus a bit of balance."
+        ]
+      },
+      "calc": {
+        "intro": "The rocket is over 120 meters tall; each person, 1.70.",
+        "rows": [
+          {
+            "label": "Height of Starship V3",
+            "value": "124.4 m"
+          },
+          {
+            "label": "One person",
+            "value": "÷ 1.70 m"
+          }
+        ],
+        "result": "People"
+      }
+    },
+    "jornada-2026-11-18-2": {
+      "revision": 1,
+      "tag": "Fishing for bikes",
+      "title": "How many bicycles are pulled out of Amsterdam's canals every day?",
+      "detail": "Amsterdam has so many bikes that plenty end up in the water: stolen, dumped, or pushed. A claw crane on a barge fishes them out all year round. Spread the yearly total over the 365 days. Nobody's using a rod.",
+      "unit": "bicycles",
+      "math": "Waternet, Amsterdam's water authority, pulls between 12,000 and 15,000 bicycles out of the canals each year. With 15,000: 15,000 ÷ 365 ≈ 41 bicycles a day.",
+      "assumptions": "Guinness gives between 12,000 and 15,000 a year and we use the high figure; with 12,000 it would be about 33 a day. These are estimates, not an exact count. We spread them evenly over every day of the year.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Guinness World Records · Most bicycles recovered from waterways (city)",
+          "fact": "Between 12,000 and 15,000 bicycles are recovered from Amsterdam's canals each year; Waternet pulls them out with a claw on a crane mounted on a barge."
+        }
+      ],
+      "reasoning": {
+        "heading": "First the year, then the day",
+        "steps": [
+          "In a city with hundreds of thousands of bikes and canals everywhere, a few falling in each day sounds believable, but not hundreds.",
+          "If it were about 10,000 a year, dividing by 365 days gives about 30 a day.",
+          "With 15,000 bicycles a year, the highest figure Guinness gives, you get 41 a day: almost two an hour, day and night."
+        ]
+      },
+      "calc": {
+        "intro": "Thousands of bikes a year, spread over every day.",
+        "rows": [
+          {
+            "label": "Bikes pulled out per year",
+            "value": "15,000"
+          },
+          {
+            "label": "Days in a year",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Bicycles per day"
+      }
+    },
+    "jornada-2026-11-18-3": {
+      "revision": 1,
+      "tag": "Tower of cheese",
+      "title": "How many stacked burgers would it take to reach the tip of the Burj Khalifa?",
+      "detail": "The Burj Khalifa, in Dubai, is the tallest building in the world. Stack double burgers 7 cm tall, one on top of another, from the ground to the tip of the spire. With pickles, for grip.",
+      "unit": "burgers",
+      "math": "The Burj Khalifa is 829.8 m tall to the tip. A Big Mac-style burger is 6.4 to 7.6 cm tall; we take 7 cm = 0.07 m. 829.8 ÷ 0.07 ≈ 11,854 burgers.",
+      "assumptions": "We take 7 cm, the middle of a Big Mac's 6.4 to 7.6 cm range, and assume they don't get squashed. If you used the architectural height of 828 m, the difference would be about 26 burgers.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Burj Khalifa",
+          "fact": "Architectural height of 828 m and height to the tip of 829.8 m."
+        },
+        {
+          "title": "KitchPrep · How big is a Big Mac?",
+          "fact": "A Big Mac is about 10 cm in diameter and 6.4 to 7.6 cm tall."
+        }
+      ],
+      "reasoning": {
+        "heading": "First the tower, then the bun",
+        "steps": [
+          "The Burj Khalifa is over 800 m: almost a kilometer of building.",
+          "A double burger is about a third of a hand span tall, about 7 cm: about 14 fit in a meter. 800 × 14 is about 11,000.",
+          "With the 829.8 m to the tip and 7 cm burgers, you get 11,854. You'd need a very fast cook."
+        ]
+      },
+      "calc": {
+        "intro": "Almost a kilometer of tower, measured in 7 cm burgers.",
+        "rows": [
+          {
+            "label": "Height to the tip",
+            "value": "829.8 m"
+          },
+          {
+            "label": "One burger",
+            "value": "÷ 0.07 m"
+          }
+        ],
+        "result": "Burgers"
+      }
+    }
+  }
+}

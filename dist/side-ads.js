@@ -7,6 +7,7 @@
 // (Salón, Ascensión, Archivo Vivo, Traza), en duelos en curso ni con un diálogo abierto. Las políticas de AdSense
 // prohíben anuncios pegados a controles de juego o que inviten a clics accidentales.
 (()=>{
+  const t=window.I18n?.de('side-ads')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
   // Formatos estándar de AdSense: rascacielos ancho y media página.
   const SIZES=[{width:160,height:600},{width:300,height:600}];
   const MARGIN=24;      // Distancia mínima entre la columna y cualquier elemento del juego.
@@ -170,16 +171,16 @@
   let scriptLoaded=false;
   function build(side){
     const aside=document.createElement('aside');
-    aside.className=`side-ad is-${side}`;aside.hidden=true;aside.setAttribute('aria-label','Publicidad');
-    aside.innerHTML=`<p class="side-ad-label" aria-hidden="true">Publicidad</p><div class="side-ad-slot"></div>
-<button type="button" class="side-ad-plus" data-open-plus="anuncios">Quitar anuncios con Plus</button>`;
+    aside.className=`side-ad is-${side}`;aside.hidden=true;aside.setAttribute('aria-label',t('Publicidad'));
+    aside.innerHTML=`<p class="side-ad-label" aria-hidden="true">${t('Publicidad')}</p><div class="side-ad-slot"></div>
+<button type="button" class="side-ad-plus" data-open-plus="anuncios">${t('Quitar anuncios con Plus')}</button>`;
     document.body.append(aside);columns.push(aside);
     parts[side]={aside,slot:aside.querySelector('.side-ad-slot')};
   }
   function mock(slot,size){
     if(slot.dataset.mock===`${size.width}x${size.height}`)return;
     slot.dataset.mock=`${size.width}x${size.height}`;
-    slot.innerHTML=`<div class="side-ad-mock" aria-hidden="true"><span class="side-ad-mark">≈</span><b>Aquí irá el anuncio</b><small>Anuncio simulado · aún no hay anuncios reales</small><small class="side-ad-format">${size.width} × ${size.height}</small></div>`;
+    slot.innerHTML=`<div class="side-ad-mock" aria-hidden="true"><span class="side-ad-mark">≈</span><b>${t('Aquí irá el anuncio')}</b><small>${t('Anuncio simulado · aún no hay anuncios reales')}</small><small class="side-ad-format">${size.width} × ${size.height}</small></div>`;
   }
   function loadScript(){
     if(scriptLoaded)return;scriptLoaded=true;
@@ -283,7 +284,7 @@
   });
 
   // La página de Plus abierta desde «Quitar anuncios con Plus» habla de anuncios.
-  try{window.PlusOffers?.register?.('anuncios',{title:'Juega sin anuncios.',description:'Con Plus no verás publicidad en Faraday.'})}catch{}
+  try{window.PlusOffers?.register?.('anuncios',{title:t('Juega sin anuncios.'),description:t('Con Plus no verás publicidad en Faraday.')})}catch{}
 
   async function start(){
     build('left');build('right');

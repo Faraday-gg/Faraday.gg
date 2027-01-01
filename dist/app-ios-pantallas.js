@@ -5,6 +5,7 @@
 // programan son de avisos.js.
 (()=>{
   const App=window.FaradayApp;if(!App)return;
+  const t=window.I18n?.de('app-ios-pantallas')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
   const caja=(etiqueta,clase,html)=>{const uno=document.createElement(etiqueta);uno.className=clase;uno.innerHTML=html;return uno};
 
   // 1 · La recarga. Ocupa en la app el sitio de los anuncios de la web, con el contrato de ads.js: Ads.rewarded() da una
@@ -17,7 +18,7 @@
   let recarga=null,espera=null,reloj=0,despierta=null,alCerrar=false;
   function montar(){
     if(recarga)return recarga;
-    recarga=caja('dialog','ad-dialog recarga',`<button type="button" class="recarga-cerrar" data-recarga-cerrar aria-label="Cerrar sin recargar"><i class="icon-x" aria-hidden="true"></i></button>
+    recarga=caja('dialog','ad-dialog recarga',`<button type="button" class="recarga-cerrar" data-recarga-cerrar aria-label="${t('Cerrar sin recargar')}"><i class="icon-x" aria-hidden="true"></i></button>
 <div class="recarga-pila" aria-hidden="true"><span class="recarga-rayo"><i></i></span></div>
 <h2 id="recarga-titulo" tabindex="-1" autofocus></h2>
 <p class="recarga-nota" id="recarga-nota"></p>
@@ -39,28 +40,28 @@
     if(kind==='pista'&&window.Progress?.plus?.())return Promise.resolve(true); // Como en la web: con la suscripción no se espera.
     if(espera)return Promise.resolve(false);
     const d=montar(),ver=busca=>d.querySelector(busca),partida=kind==='tendencias'||kind==='continuation',listo=ver('.ad-done'),dicho=ver('[role=status]');
-    const total=(Number.isFinite(seconds)&&seconds>0?seconds:SEGUNDOS)*1000,desde=Date.now(),premio=partida?'tu partida':'tu pista';
+    const total=(Number.isFinite(seconds)&&seconds>0?seconds:SEGUNDOS)*1000,desde=Date.now();
     let quedan=0,leído=0;
-    alCerrar=false;ver('[data-recarga-cerrar]').setAttribute('aria-label','Cerrar sin recargar');
-    d.classList.remove('is-lista');ver('h2').textContent='Recargando…';
-    ver('.recarga-nota').textContent=`Se enciende ${premio} al llegar arriba. Si cierras antes, no cuenta.`;
-    listo.textContent=doneLabel||(partida?'Jugar la partida extra →':'Ver la pista →');listo.hidden=true;ver('.recarga-cifra').hidden=false;dicho.textContent='';
+    alCerrar=false;ver('[data-recarga-cerrar]').setAttribute('aria-label',t('Cerrar sin recargar'));
+    d.classList.remove('is-lista');ver('h2').textContent=t('Recargando…');
+    ver('.recarga-nota').textContent=partida?t('Se enciende tu partida al llegar arriba. Si cierras antes, no cuenta.'):t('Se enciende tu pista al llegar arriba. Si cierras antes, no cuenta.');
+    listo.textContent=doneLabel||(partida?t('Jugar la partida extra →'):t('Ver la pista →'));listo.hidden=true;ver('.recarga-cifra').hidden=false;dicho.textContent='';
     const paso=()=>{
       const falta=Math.max(0,total-(Date.now()-desde)),ahora=Math.ceil(falta/1000);
       ver('.recarga-pila').style.setProperty('--p',String(1-falta/total));
       if(falta>0){
         if(ahora!==quedan){quedan=ahora;ver('.recarga-cifra b').textContent=ahora}
         // El lector de pantalla no canta cada segundo: al empezar, cada veinte y a falta de cinco.
-        const tramo=ahora<=5?5:Math.ceil(ahora/20)*20;if(tramo!==leído){leído=tramo;dicho.textContent=`Quedan ${ahora} segundos`}
+        const tramo=ahora<=5?5:Math.ceil(ahora/20)*20;if(tramo!==leído){leído=tramo;dicho.textContent=ahora===1?t('Quedan 1 segundos'):t`Quedan ${ahora} segundos`}
         return;
       }
       clearInterval(reloj);reloj=0;d.classList.add('is-lista');alCompletar?.(); // Ya está ganado: quien lo pide lo apunta aquí.
-      alCerrar=!partida;ver('[data-recarga-cerrar]').setAttribute('aria-label',partida?'Cerrar y jugar luego':'Cerrar y ver la pista');
-      ver('h2').textContent='¡Recarga completa!';ver('.recarga-nota').textContent=partida?'Tu partida ya tiene corriente. Si cierras, te espera.':'Tu pista ya tiene corriente.';
+      alCerrar=!partida;ver('[data-recarga-cerrar]').setAttribute('aria-label',partida?t('Cerrar y jugar luego'):t('Cerrar y ver la pista'));
+      ver('h2').textContent=t('¡Recarga completa!');ver('.recarga-nota').textContent=partida?t('Tu partida ya tiene corriente. Si cierras, te espera.'):t('Tu pista ya tiene corriente.');
       // El foco va al título y no al botón: así el lector lo dice y el botón no sale con el cerco del teclado.
       // Si el título ya tenía el foco (lo normal), enfocarlo otra vez no dice nada: lo dice la región viva.
       const titulo=ver('h2'),enfocado=document.activeElement===titulo;
-      dicho.textContent=enfocado?'¡Recarga completa!':'';ver('.recarga-cifra').hidden=true;listo.hidden=false;if(!enfocado)titulo.focus({preventScroll:true});App.vibrar?.('suave');
+      dicho.textContent=enfocado?t('¡Recarga completa!'):'';ver('.recarga-cifra').hidden=true;listo.hidden=false;if(!enfocado)titulo.focus({preventScroll:true});App.vibrar?.('suave');
     };
     // La hora manda, no los latidos: si se sale de la app y se vuelve, cuenta lo que ha pasado (y así lo mira el servidor).
     reloj=setInterval(paso,250);d.showModal();paso();
@@ -75,7 +76,14 @@
   // dice «lote» («oferta» ya es la de quien quiere comprar).
   const ARTÍCULOS={un:'una',el:'la',ese:'esa',este:'esta',otro:'otra',los:'las',del:'de la',al:'a la'};
   const femenino=palabra=>palabra[0]===palabra[0].toLowerCase()?ARTÍCULOS[palabra]:ARTÍCULOS[palabra.toLowerCase()].replace(/^./,letra=>letra.toUpperCase());
+  // En inglés solo hay que cambiar «ad»: lo del mercado se llama «listing», que no se confunde con la publicidad.
+  const ENGLISH=window.I18n?.idioma==='en';
+  function sinAds(texto){
+    return texto.replace('check the options to keep playing','recharge to keep playing') // duelos.mjs
+      .replace(/\b(?:test|simulated) (?=ads?\b)/gi,'').replace(/\b(a)n (?=ad\b)/gi,'$1 ').replace(/\bad(s?)\b/g,'recharge$1').replace(/\bAd(s?)\b/g,'Recharge$1');
+  }
   function sinAnuncios(texto,mercado=false){
+    if(ENGLISH)return mercado?texto:sinAds(texto);
     if(mercado)return texto.replace(/está anunciad[oa]\b/g,'está en venta').replace(/\banunciar\b/g,'poner en venta').replace(/anuncio/g,'lote').replace(/Anuncio/g,'Lote');
     return texto.replace('puedes consultar las opciones para seguir jugando','puedes recargar y seguir jugando') // duelos.mjs
       .replace(/(anuncios?) de prueba\b/gi,'$1').replace(/\b(un|el|ese|este|otro|los|del|al) (?=anuncio)/gi,(_,artículo)=>femenino(artículo)+' ')
@@ -120,17 +128,17 @@
     if(respuesta.status>=500)fallo(ruta,opciones?.body);
     if(respuesta.ok){if(ruta==='/api/jugador')conJugador=true;return respuesta}
     const texto=await respuesta.text(),{status,headers}=respuesta;
-    return new Response(/anunci|consultar las opciones/i.test(texto)?sinAnuncios(texto,ruta==='/api/progreso'):texto||null,{status,headers});
+    return new Response((ENGLISH?/\bads?\b|check the options/i:/anunci|consultar las opciones/i).test(texto)?sinAnuncios(texto,ruta==='/api/progreso'):texto||null,{status,headers});
   };
   function conexión(hay){
     clearTimeout(plazo);
-    if(hay){if(avisado)showToast('Vuelve la corriente: ya hay conexión.');avisado=false;enviar();return}
+    if(hay){if(avisado)showToast(t('Vuelve la corriente: ya hay conexión.'));avisado=false;enviar();return}
     // Un corte de un instante (el ascensor, cambiar de wifi a datos) no se cuenta.
     plazo=setTimeout(()=>{
       if(window.Duel?.live?.())return; // El duelo ya lo dice en su cabecera, y ahí no hay reto que valga.
       // Lo del reto solo se dice en la portada o dentro de él: en otra partida no ayuda.
       const reto=typeof currentDay!=='undefined'&&currentDay&&getGuesses(currentDay).length<3&&!document.querySelector('dialog[open],#duel-shell:not([hidden])');
-      avisado=true;showToast(reto?'Sin conexión. El reto de hoy se puede jugar igual.':'Sin conexión. Lo jugado está guardado.',4000);
+      avisado=true;showToast(reto?t('Sin conexión. El reto de hoy se puede jugar igual.'):t('Sin conexión. Lo jugado está guardado.'),4000);
     },1500);
   }
   document.addEventListener('faraday:red',({detail})=>conexión(detail.conectada));
@@ -151,7 +159,7 @@
   document.addEventListener('faraday:nivel',()=>setTimeout(()=>App.vibrar?.('bien'),500));
 
   // 5 · Estilos de todo lo anterior.
-  document.head.append(Object.assign(document.createElement('style'),{textContent:`
+  const ESTILO=`
 .recarga{width:min(330px,calc(100% - 32px));padding:26px 22px 22px;border-radius:30px;background:var(--ink);color:var(--paper);box-shadow:0 0 0 1px #ffffff1c,0 30px 70px -20px #000b}
 .recarga-cerrar{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#fffdf7b0}
 .recarga-cerrar:active{background:#ffffff1a}
@@ -170,7 +178,8 @@
 @keyframes recarga-lista{40%{transform:scale(1.09)}}
 @media(prefers-reduced-motion:reduce){.recarga[open],.recarga.is-lista .recarga-pila{animation:none}.recarga-rayo i,.recarga-pila::before{transition:none}}
 @media(max-height:600px){.recarga-rayo{height:112px}.recarga-pila{margin-bottom:10px}}
-`}));
+`;
+  document.head.append(Object.assign(document.createElement('style'),{textContent:ESTILO}));
 
   window.FaradayPantallas={sinAnuncios}; // Para tests/app-pantallas.test.mjs.
 })();

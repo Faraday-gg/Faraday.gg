@@ -10,12 +10,13 @@
 // es (sfx.reveal), y por debajo suena una cama de fondo (Sound.bed) que crece con los toques, se calla antes del
 // estallido y se queda en un acorde más lleno según lo que va saliendo. Un lote de faradios nunca suena a premio gordo.
 (()=>{
+  const t=window.I18n?.de('chest-open')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
   const COLOR={comun:'#efe7d4',especial:'#3fa9f5',rara:'#9a7df0',epica:'#ff6548',legendaria:'#ffc93c'};
   // Duraciones en milisegundos. Hasta el estallido pasan unos dos segundos desde el último toque.
   const T={drop:800,riser:1100,hint:400,hush:230,burst:750,deal:160,flip:520,walkSlot:700,walkRarity:850};
   const TAPS=3,PARTICLES=[60,90,120,160,200];
-  const PLURAL={comun:'comunes',especial:'especiales',rara:'raras',epica:'épicas',legendaria:'legendarias'};
-  const int=n=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:0,useGrouping:'always'}).format(n);
+  const FULL={comun:t('Ya tienes todas las comunes'),especial:t('Ya tienes todas las especiales'),rara:t('Ya tienes todas las raras'),epica:t('Ya tienes todas las épicas'),legendaria:t('Ya tienes todas las legendarias')};
+  const int=n=>new Intl.NumberFormat(window.I18n?.locale||'es-ES',{maximumFractionDigits:0,useGrouping:'always'}).format(n);
   const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Vibración (solo en móviles que la tienen). El navegador la bloquea si todavía no ha habido un toque real.
   const buzz=pattern=>{try{if(navigator.userActivation?.hasBeenActive!==false)navigator.vibrate?.(pattern)}catch{}};
@@ -95,7 +96,7 @@
 
   let stage=null;
   // El botón de cada pieza en el resumen: qué pone, qué queda puesto al tocarlo y dónde.
-  const useOf=reward=>reward.use||{label:'Ponérmelo',done:'Puesto ✓',place:reward.slot};
+  const useOf=reward=>reward.use||{label:t('Ponérmelo'),done:t('Puesto ✓'),place:reward.slot};
   // rewards: premios ya preparados por progress.js ({kind:'coins', amount, instead?} o {kind:'item', rarity, name,
   // slot, art, figure, key}). moving = en el resumen se enseña su figura animada, no la foto (los gestos); use = {label, done, place}
   // de su botón, si no es «Ponérmelo»: en cada sitio (place) solo cabe uno. more: cofres que quedan por abrir. onEquip(key) pone la
@@ -109,10 +110,10 @@
     let phase='enter',charge=0,flipped=0,shown=0,bed=Sound.bed();
     const later=(fn,ms)=>timers.push(setTimeout(fn,ms));
     stage=document.createElement('div');stage.className='chest-stage';stage.dataset.type=type;stage.dataset.phase=phase;stage.dataset.charge='0';
-    stage.setAttribute('role','dialog');stage.setAttribute('aria-modal','true');stage.setAttribute('aria-label',`Abrir cofre ${chest.name}`);
+    stage.setAttribute('role','dialog');stage.setAttribute('aria-modal','true');stage.setAttribute('aria-label',t`Abrir cofre ${chest.name}`);
     stage.innerHTML=`<canvas class="chest-fx" aria-hidden="true"></canvas><div class="chest-rays" aria-hidden="true"></div><div class="chest-flash" aria-hidden="true"></div>
-<div class="chest-bar"><button type="button" class="chest-mute" aria-pressed="${Sound.on}" aria-label="Sonido" title="Sonido"><span aria-hidden="true">♪</span></button><button type="button" class="chest-skip">Saltar</button></div>
-<div class="chest-scene"><p class="chest-kicker">Cofre ${chest.name}</p><button type="button" class="chest-box" aria-label="Tocar para abrir el cofre ${chest.name}">${art(type)}</button><p class="chest-hint">Toca para abrir · ${rewards.length} premios</p><p class="chest-pips" aria-hidden="true">${'<i></i>'.repeat(TAPS)}</p></div>
+<div class="chest-bar"><button type="button" class="chest-mute" aria-pressed="${Sound.on}" aria-label="${t('Sonido')}" title="${t('Sonido')}"><span aria-hidden="true">♪</span></button><button type="button" class="chest-skip">${t('Saltar')}</button></div>
+<div class="chest-scene"><p class="chest-kicker">${t`Cofre ${chest.name}`}</p><button type="button" class="chest-box" aria-label="${t`Tocar para abrir el cofre ${chest.name}`}">${art(type)}</button><p class="chest-hint">${t`Toca para abrir · ${rewards.length} premios`}</p><p class="chest-pips" aria-hidden="true">${'<i></i>'.repeat(TAPS)}</p></div>
 <div class="chest-cards" hidden></div><div class="chest-walk" hidden></div><div class="chest-summary" hidden></div><p class="sr-only" aria-live="polite"></p>`;
     document.body.append(stage);document.body.classList.add('chest-on');Sound.control(stage.querySelector('.chest-mute'));
     const find=selector=>stage.querySelector(selector),box=find('.chest-box'),cards=find('.chest-cards'),walk=find('.chest-walk'),summary=find('.chest-summary'),live=find('[aria-live]');
@@ -121,7 +122,7 @@
     const center=element=>{const rect=element.getBoundingClientRect();return [rect.left+rect.width/2,rect.top+rect.height/2]};
     // Con las cartas fuera, la escena del cofre ya no se ve: inert la quita también del lector de pantalla y del teclado.
     const set=name=>{phase=name;stage.dataset.phase=name;if(name==='cards'||name==='summary')find('.chest-scene').inert=true};
-    const describe=reward=>reward.kind==='coins'?`${int(reward.amount)} faradios`:`${reward.name}, ${reward.slot}, ${Chests.LABEL[reward.rarity]}`;
+    const describe=reward=>reward.kind==='coins'?t`${int(reward.amount)} faradios`:`${reward.name}, ${reward.slot}, ${Chests.LABEL[reward.rarity]}`;
 
     // 1. El cofre cae y se queda esperando.
     function enter(){later(()=>sfx.land(),T.drop*.5);later(()=>{set('ready');box.focus()},T.drop)}
@@ -130,7 +131,7 @@
       if(phase!=='ready')return;
       charge++;stage.dataset.charge=charge;box.classList.remove('hit');void box.offsetWidth;box.classList.add('hit');
       sfx.charge(charge);bed.lift(charge);buzz(15);fx.burst(...center(box),8*charge,['#ffffff','#ffdb70'],{power:5+charge*2,life:40});
-      live.textContent=charge<TAPS?`${charge} de ${TAPS}. ${TAPS-charge===1?'Un toque más':'Toca otra vez'}`:'Abriendo el cofre';
+      live.textContent=charge<TAPS?(TAPS-charge===1?t`${charge} de ${TAPS}. Un toque más`:t`${charge} de ${TAPS}. Toca otra vez`):t('Abriendo el cofre');
       if(charge>=TAPS)rumble();
     }
     // 3. Tensión, 4. pista de rareza y silencio, 5. estallido.
@@ -143,11 +144,11 @@
     }
     // 6. Las cartas salen boca abajo, con el brillo de su rareza.
     const front=reward=>reward.kind==='coins'
-      ?`<span class="card-coin" aria-hidden="true">≈</span><b class="card-amount" data-to="${reward.amount}">${calm?int(reward.amount):0}</b><small>faradios</small>${reward.instead?`<em>Ya tienes todas las ${PLURAL[reward.instead]}</em>`:''}`
+      ?`<span class="card-coin" aria-hidden="true">≈</span><b class="card-amount" data-to="${reward.amount}">${calm?int(reward.amount):0}</b><small>${t('faradios')}</small>${reward.instead?`<em>${FULL[reward.instead]}</em>`:''}`
       :`<span class="card-art">${reward.art}</span><b class="card-name">${reward.name}</b><small class="card-rarity">${Chests.LABEL[reward.rarity]}</small><em>${reward.slot}</em>`;
     function deal(){
       set('cards');cards.hidden=false;
-      cards.innerHTML=`<p class="chest-kicker">Toca cada carta</p><div class="chest-hand" data-count="${rewards.length}">${rewards.map((reward,i)=>`<button type="button" class="chest-card" data-index="${i}" data-glow="${glowOf(reward)}" data-state="down" style="--i:${i}" aria-label="Carta ${i+1} de ${rewards.length}: tocar para girar"><span class="card-inner"><span class="card-back"><span aria-hidden="true">≈</span></span><span class="card-front">${front(reward)}</span></span></button>`).join('')}</div>`;
+      cards.innerHTML=`<p class="chest-kicker">${t('Toca cada carta')}</p><div class="chest-hand" data-count="${rewards.length}">${rewards.map((reward,i)=>`<button type="button" class="chest-card" data-index="${i}" data-glow="${glowOf(reward)}" data-state="down" style="--i:${i}" aria-label="${t`Carta ${i+1} de ${rewards.length}: tocar para girar`}"><span class="card-inner"><span class="card-back"><span aria-hidden="true">≈</span></span><span class="card-front">${front(reward)}</span></span></button>`).join('')}</div>`;
       rewards.forEach((_,i)=>sfx.deal(i*T.deal/1000));
       later(()=>cards.querySelector('.chest-card')?.focus(),rewards.length*T.deal);
     }
@@ -169,14 +170,14 @@
     }
     function count(element,to){
       const start=performance.now(),ms=Math.min(900,400+to*4);let last=-1;
-      const step=now=>{if(!element.isConnected)return;const t=Math.min(1,(now-start)/ms),value=Math.round(to*(1-(1-t)**3));if(value!==last&&value%5===0)sfx.coin(value/5);last=value;element.textContent=int(value);if(t<1)requestAnimationFrame(step)};
+      const step=now=>{if(!element.isConnected)return;const u=Math.min(1,(now-start)/ms),value=Math.round(to*(1-(1-u)**3));if(value!==last&&value%5===0)sfx.coin(value/5);last=value;element.textContent=int(value);if(u<1)requestAnimationFrame(step)};
       requestAnimationFrame(step);
     }
     // Presentación por pasos de una pieza épica o legendaria: tipo de pieza → rareza → el avatar con ella puesta.
     function present(card,reward){
       const level=rank(reward.rarity);
       set('walk');stage.dataset.rarity=reward.rarity;walk.hidden=false;walk.dataset.glow=reward.rarity;walk.dataset.step='1';
-      walk.innerHTML=`<p class="walk-slot">${reward.slot}</p><p class="walk-rarity">${Chests.LABEL[reward.rarity]}</p><div class="walk-figure">${reward.figure}</div><p class="walk-name">${reward.name}</p><button type="button" class="game-primary walk-go" hidden>Continuar <span aria-hidden="true">→</span></button>`;
+      walk.innerHTML=`<p class="walk-slot">${reward.slot}</p><p class="walk-rarity">${Chests.LABEL[reward.rarity]}</p><div class="walk-figure">${reward.figure}</div><p class="walk-name">${reward.name}</p><button type="button" class="game-primary walk-go" hidden>${t('Continuar')} <span aria-hidden="true">→</span></button>`;
       sfx.drum();buzz(20);
       later(()=>{walk.dataset.step='2';sfx.hint(level);buzz(30)},T.walkSlot);
       later(()=>{
@@ -194,9 +195,9 @@
     // 8. Resumen: todo lo que ha tocado, con la opción de ponerse cada pieza.
     function finish(){
       timers.forEach(clearTimeout);timers.length=0;shown=Math.max(shown,top);bed.resolve(shown);set('summary');stage.dataset.rarity=best;cards.hidden=true;walk.hidden=true;summary.hidden=false;
-      summary.innerHTML=`<p class="chest-kicker">Cofre ${chest.name}</p><h2>¡Tus premios!</h2><ul class="chest-loot">${rewards.map((reward,i)=>`<li data-glow="${glowOf(reward)}">${reward.kind==='coins'?`<span class="card-coin" aria-hidden="true">≈</span><b>+${int(reward.amount)} faradios</b>${reward.instead?`<small>Ya tienes todas las ${PLURAL[reward.instead]}</small>`:''}`:`<span class="card-art">${reward.moving?reward.figure:reward.art}</span><b>${reward.name}</b><small class="card-rarity">${Chests.LABEL[reward.rarity]}</small><small>${reward.slot}</small><button type="button" class="chest-wear" data-wear="${i}">${useOf(reward).label}</button>`}</li>`).join('')}</ul>
-<div class="chest-actions">${more?`<button type="button" class="game-primary" data-more>Abrir otro (${more}) <span aria-hidden="true">→</span></button>`:''}<button type="button" class="${more?'game-secondary':'game-primary'}" data-done>Listo</button></div>`;
-      live.textContent='Premios: '+rewards.map(describe).join('; ');
+      summary.innerHTML=`<p class="chest-kicker">${t`Cofre ${chest.name}`}</p><h2>${t('¡Tus premios!')}</h2><ul class="chest-loot">${rewards.map((reward,i)=>`<li data-glow="${glowOf(reward)}">${reward.kind==='coins'?`<span class="card-coin" aria-hidden="true">≈</span><b>${t`+${int(reward.amount)} faradios`}</b>${reward.instead?`<small>${FULL[reward.instead]}</small>`:''}`:`<span class="card-art">${reward.moving?reward.figure:reward.art}</span><b>${reward.name}</b><small class="card-rarity">${Chests.LABEL[reward.rarity]}</small><small>${reward.slot}</small><button type="button" class="chest-wear" data-wear="${i}">${useOf(reward).label}</button>`}</li>`).join('')}</ul>
+<div class="chest-actions">${more?`<button type="button" class="game-primary" data-more>${t`Abrir otro (${more})`} <span aria-hidden="true">→</span></button>`:''}<button type="button" class="${more?'game-secondary':'game-primary'}" data-done>${t('Listo')}</button></div>`;
+      live.textContent=t`Premios: ${rewards.map(describe).join('; ')}`;
       find(more?'[data-more]':'[data-done]').focus();
     }
     function close(next){

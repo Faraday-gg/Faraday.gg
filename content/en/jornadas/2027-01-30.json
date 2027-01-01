@@ -1,0 +1,151 @@
+{
+  "id": "2027-01-30",
+  "theme": "Pools of coins, cows and orange trees",
+  "questions": {
+    "jornada-2027-01-30-1": {
+      "revision": 1,
+      "tag": "A millionaire's dip",
+      "title": "How many million dollars in quarters would it take to swim like Scrooge McDuck in a backyard pool?",
+      "detail": "Donald Duck's uncle never seems to get hurt. The pool is 8 × 4 meters and a meter and a half deep. Do not try it headfirst.",
+      "unit": "million dollars",
+      "math": "48 m³, 60% metal and the rest gaps. Each coin takes up 0.809 cm³: 35.6 million coins, 8.9 million dollars.",
+      "assumptions": "60% is the share coins usually fill when dumped in a heap. We use the current quarter, the 25-cent coin.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Quarter (United States coin)",
+          "fact": "The coin is 24.26 mm in diameter and 1.75 mm thick."
+        },
+        {
+          "title": "Wikipedia · Scrooge McDuck",
+          "fact": "The character keeps his fortune in a vault full of coins and goes swimming in it."
+        }
+      ],
+      "reasoning": {
+        "heading": "Cheaper than it looks",
+        "steps": [
+          "A 25-cent coin takes up less than a cubic centimeter, but there are gaps between the coins.",
+          "About 35 million fit in the pool, at four to the dollar.",
+          "That's 8.9 million dollars. They'd weigh about 200 metric tons, so warn the downstairs neighbor."
+        ]
+      },
+      "calc": {
+        "intro": "We count the coins in the pool and convert them to dollars.",
+        "rows": [
+          {
+            "label": "Volume of the pool",
+            "value": "48,000,000 cm³"
+          },
+          {
+            "label": "Share that is metal",
+            "value": "× 0.6"
+          },
+          {
+            "label": "Volume of one coin",
+            "value": "÷ 0.809 cm³"
+          },
+          {
+            "label": "Value of each one",
+            "value": "× $0.25"
+          }
+        ],
+        "result": "Millions of dollars"
+      }
+    },
+    "jornada-2027-01-30-2": {
+      "revision": 1,
+      "tag": "Balloon factory",
+      "title": "How many 10-liter balloons could a cow inflate in one day with nothing but its burps?",
+      "detail": "Almost all of its methane comes out the front, not the back. The cow doesn't mean to, and puts on its best “wasn't me” face.",
+      "unit": "balloons",
+      "math": "A cow burps about 100 kg of methane a year, 152,000 liters. Divided by 365 days: 417 liters, about 42 balloons.",
+      "assumptions": "We count only the methane. One kilo takes up about 1,520 liters at room temperature. Keep away from candles.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Cattle",
+          "fact": "Each cow burps about 100 kg of methane a year."
+        }
+      ],
+      "reasoning": {
+        "heading": "A party in the barn",
+        "steps": [
+          "Methane forms in the cow's stomach, where microbes digest the grass.",
+          "100 kilos a year is about 270 grams a day. Since it's a gas, that takes up more than 400 liters.",
+          "It's enough for 42 balloons a day. On a farm with a hundred cows, that's a birthday party you could see from space."
+        ]
+      },
+      "calc": {
+        "intro": "We go from kilos per year to liters per day.",
+        "rows": [
+          {
+            "label": "Methane per year",
+            "value": "100 kg"
+          },
+          {
+            "label": "Density of methane",
+            "value": "÷ 0.657 kg/m³"
+          },
+          {
+            "label": "Liters per m³",
+            "value": "× 1,000"
+          },
+          {
+            "label": "Days in a year",
+            "value": "÷ 365"
+          },
+          {
+            "label": "One balloon",
+            "value": "÷ 10 L"
+          }
+        ],
+        "result": "Balloons per day"
+      }
+    },
+    "jornada-2027-01-30-3-v2": {
+      "revision": 1,
+      "tag": "Shade with a catch",
+      "title": "If you lined up the orange trees on Seville's streets, one every 4 meters, how many kilometers long would the walk be?",
+      "detail": "They smell wonderful in spring. The oranges are so bitter that only one tourist per tree tries them, and only once.",
+      "unit": "km",
+      "math": "There are about 52,000 orange trees. One every 4 meters: 208 km.",
+      "assumptions": "The number of orange trees is for the whole city, in February 2026. The 4-meter spacing is an assumption.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Teleprensa (Europa Press) · City Council completes 98% of the bitter orange harvest",
+          "fact": "There are approximately 52,000 orange trees in the city of Seville, according to the City Council, in February 2026."
+        }
+      ],
+      "reasoning": {
+        "heading": "A tunnel of orange blossom",
+        "steps": [
+          "With one tree every 4 meters, 250 fit in a kilometer.",
+          "A thousand kilometers would take 250,000 trees. Seville has about 52,000, a fifth of that.",
+          "It comes to 208 km: roughly Seville to Málaga by road, all in the shade. In August you'd be grateful."
+        ]
+      },
+      "calc": {
+        "intro": "We multiply the trees by the spacing.",
+        "rows": [
+          {
+            "label": "Orange trees in Seville",
+            "value": "52,000"
+          },
+          {
+            "label": "Spacing",
+            "value": "× 4 m"
+          },
+          {
+            "label": "Meters per km",
+            "value": "÷ 1,000"
+          }
+        ],
+        "result": "Kilometers of walk"
+      },
+      "image": {
+        "alt": "Two ripe bitter oranges among the leaves of an orange tree"
+      }
+    }
+  }
+}

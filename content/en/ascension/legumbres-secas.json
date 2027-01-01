@@ -1,0 +1,152 @@
+{
+  "es": "¿Qué legumbre se cosecha como semilla seca para comer?",
+  "title": "Which legume is harvested as a dry seed for food?",
+  "description": "Varieties and regional names count under their type. Soybeans and peanuts don't count: they are grown mostly for oil.",
+  "answers": {
+    "Garbanzo": {
+      "name": "Chickpea",
+      "aliases": [
+        "garbanzo bean"
+      ]
+    },
+    "Judía seca": {
+      "name": "Dry bean",
+      "aliases": [
+        "bean",
+        "beans",
+        "common bean",
+        "kidney bean",
+        "black bean",
+        "pinto bean",
+        "navy bean",
+        "white bean",
+        "red bean",
+        "lima bean",
+        "butter bean",
+        "mung bean",
+        "adzuki bean",
+        "azuki bean",
+        "cannellini bean",
+        "great northern bean",
+        "haricot bean",
+        "cranberry bean",
+        "borlotti bean",
+        "runner bean",
+        "tepary bean"
+      ]
+    },
+    "Lenteja": {
+      "name": "Lentil",
+      "aliases": [
+        "red lentil",
+        "green lentil",
+        "black lentil",
+        "brown lentil"
+      ]
+    },
+    "Guisante seco": {
+      "name": "Dry pea",
+      "aliases": [
+        "pea",
+        "peas",
+        "split pea",
+        "green pea",
+        "dried pea"
+      ]
+    },
+    "Haba seca": {
+      "name": "Fava bean",
+      "aliases": [
+        "broad bean",
+        "faba bean",
+        "field bean",
+        "horse bean"
+      ]
+    },
+    "Altramuz": {
+      "name": "Lupin",
+      "aliases": [
+        "lupini bean",
+        "lupine",
+        "lupin bean"
+      ]
+    },
+    "Caupí": {
+      "name": "Cowpea",
+      "aliases": [
+        "black-eyed pea",
+        "black-eyed bean",
+        "crowder pea",
+        "field pea"
+      ]
+    },
+    "Guandú": {
+      "name": "Pigeon pea",
+      "aliases": [
+        "gungo pea",
+        "toor dal",
+        "congo pea"
+      ]
+    },
+    "Veza": {
+      "name": "Vetch",
+      "aliases": [
+        "common vetch"
+      ]
+    },
+    "Frijol alado": "Winged bean",
+    "Frijol bambara": {
+      "name": "Bambara groundnut",
+      "aliases": [
+        "Bambara bean",
+        "Bambara nut"
+      ]
+    },
+    "Frijol espada": "Sword bean",
+    "Almorta": {
+      "name": "Grass pea",
+      "aliases": [
+        "chickling pea",
+        "chickling vetch"
+      ]
+    },
+    "Zarandaja": {
+      "name": "Hyacinth bean",
+      "aliases": [
+        "lablab bean",
+        "Indian bean",
+        "Egyptian bean"
+      ]
+    },
+    "Canavalia": "Jack bean",
+    "Guar": {
+      "name": "Guar bean",
+      "aliases": [
+        "guar",
+        "cluster bean"
+      ]
+    },
+    "Mucuna": "Velvet bean",
+    "Judía ñame africana": {
+      "name": "African yam bean",
+      "aliases": [
+        "yam bean"
+      ]
+    }
+  },
+  "excludedGuesses": [
+    "Green bean",
+    "String bean",
+    "Soybean",
+    "Soy",
+    "Soya",
+    "Soya bean",
+    "Peanut"
+  ],
+  "sources": [
+    "FAO: definition and types of pulses",
+    "FAO: which plants count as pulses",
+    "FAO: Pulses, nutritious seeds for a sustainable future",
+    "UN: World Pulses Day"
+  ]
+}

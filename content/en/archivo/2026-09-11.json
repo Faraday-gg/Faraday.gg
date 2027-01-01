@@ -1,0 +1,104 @@
+{
+  "id": "2026-09-11",
+  "theme": "Voyager, TV, and Boléro",
+  "questions": {
+    "archivo-2026-09-11-1": {
+      "revision": 1,
+      "tag": "Long-distance message",
+      "title": "How many hours does a message sent by the Voyager 1 probe take to reach Earth?",
+      "detail": "We calculate it for November 18, 2026, when Voyager 1, launched in 1977, is about 25.9 billion km away. The message travels at the speed of light; NASA's reply takes just as long to get back.",
+      "unit": "hours",
+      "math": "On November 18, 2026, Voyager 1 is 25.902 billion km away. Light covers 299,792.458 km per second: 25,902,000,000 ÷ 299,792.458 ≈ 86,400 s, or 24 hours.",
+      "assumptions": "Distance from Earth on the date given; since the probe keeps moving away, the delay grows over the years. Speed of light in a vacuum.",
+      "confidence": "Documented figure",
+      "sources": [
+        {
+          "title": "NASA · Where are Voyager 1 and Voyager 2 now?",
+          "fact": "On November 18, 2026, Voyager 1 will be 25.902 billion km from Earth: one light-day, the distance light travels in 24 hours."
+        }
+      ],
+      "reasoning": {
+        "heading": "Divide the distance by the speed of light",
+        "steps": [
+          "Voyager 1 is the most distant human-made object: it's tens of billions of kilometers away, far beyond Pluto.",
+          "Light covers about 300,000 km per second, about 1 billion km per hour. 25 billion km gives about 25 hours.",
+          "With NASA's distance, you get 24.0 hours: a message sent at lunchtime arrives at lunchtime the next day. A question and its answer take two days."
+        ]
+      }
+    },
+    "archivo-2026-09-11-2": {
+      "revision": 2,
+      "tag": "Lifelong couch",
+      "title": "How many years of your life will you spend in front of the TV?",
+      "detail": "Add up regular TV and everything else you do on a TV set (streaming, game consoles…) at Spain's average pace for 2025, over a whole average lifetime. Remote sold separately.",
+      "unit": "years",
+      "math": "In 2025, people in Spain watched 162 minutes of traditional TV a day, plus 54 of other uses of the TV set: 216 minutes. That's 216 ÷ 1,440 = 15% of the day. 84.05 years × 0.15 ≈ 12.6 years.",
+      "assumptions": "Average use per person in Spain in 2025, kept up for a whole life, from birth. The per-person average includes people who watch nothing and people who never turn it off.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Espinof · TV viewing in 2025 (Barlovento data)",
+          "fact": "In 2025, people watched about 162 minutes of traditional TV per person per day, and other uses of the TV set added about 54 minutes."
+        },
+        {
+          "title": "INE · Vital Statistics and Basic Demographic Indicators 2025",
+          "fact": "Life expectancy at birth in Spain was 84.05 years in 2025."
+        }
+      ],
+      "reasoning": {
+        "heading": "Work out the fraction of the day",
+        "steps": [
+          "Three and a half hours a day doesn't sound like much, but it's almost a sixth of the day, and a life lasts more than 80 years.",
+          "A sixth of 84 years is 14 years. With a little less than a sixth, about 12.",
+          "With 216 minutes and 84.05 years, you get 12.6 years. Counting only traditional TV it would be 9.5 years; count only waking hours and it looks even worse."
+        ]
+      },
+      "calc": {
+        "intro": "Apply the share of the day we spend in front of the TV to a whole lifetime.",
+        "rows": [
+          {
+            "label": "Traditional TV per day",
+            "value": "162 min"
+          },
+          {
+            "label": "Other uses of the TV set per day",
+            "value": "+ 54 min"
+          },
+          {
+            "label": "Minutes in a day",
+            "value": "÷ 1,440"
+          },
+          {
+            "label": "Life expectancy in Spain in 2025",
+            "value": "× 84.05 years"
+          }
+        ],
+        "result": "Years in front of the TV"
+      }
+    },
+    "archivo-2026-09-11-3": {
+      "revision": 1,
+      "tag": "Obsessive drumbeat",
+      "title": "How many times is the snare drum struck in Ravel's Boléro, from start to finish?",
+      "detail": "The famous two-measure rhythm is played 169 times over the whole piece. Count every drumstick stroke in that rhythm, with no pauses or flourishes.",
+      "unit": "strokes",
+      "math": "The rhythm repeats 169 times. Each repetition (two measures of 3/4) has 10 strokes in the first measure and 14 in the second: 24. 169 × 24 = 4,056 strokes.",
+      "assumptions": "Standard snare rhythm of the Boléro: eighth note, sixteenth-note triplet, eighth note, triplet, two eighth notes; and in the second measure, two triplets at the end. A single snare drum.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Boléro",
+          "fact": "The ostinato rhythm is played 169 times on one or more snare drums; an average performance lasts about 15 minutes."
+        }
+      ],
+      "reasoning": {
+        "heading": "Count strokes per measure",
+        "steps": [
+          "The Boléro lasts about 15 minutes and the snare never stops: thousands of strokes.",
+          "The two-measure rhythm has about 24 strokes and repeats around 170 times: about 4,000 strokes.",
+          "With 169 repetitions of 24 strokes, you get 4,056. About 4.5 strokes per second for 15 minutes: the drummer walks off dizzy."
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "id": "2027-01-02",
+  "theme": "Big jumps, giant hearts and stars on the ground",
+  "questions": {
+    "jornada-2027-01-02-1": {
+      "revision": 1,
+      "tag": "Land however you can",
+      "title": "How many Airbus A380 planes, parked nose to tail, would the world-record ski jump fly over?",
+      "detail": "Slovenia's Domen Prevc flew 254.5 meters with no engine, no wings and no drinks service. The A380 is the biggest passenger plane in the world.",
+      "unit": "planes",
+      "math": "254.5 m of flight divided by the 72.72 m length of an A380: 3.5 planes.",
+      "assumptions": "Official record as of late 2026, measured along the slope. In 2024 Japan's Ryōyū Kobayashi reached 291 m, but on a special hill and without official recognition.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Ski flying",
+          "fact": "Domen Prevc holds the world record with 254.5 m, set in Planica in 2025."
+        },
+        {
+          "title": "Wikipedia · Airbus A380",
+          "fact": "The A380 is 72.72 m long."
+        }
+      ],
+      "reasoning": {
+        "heading": "A runway in the air",
+        "steps": [
+          "The Wright brothers' longest flight, on day one, was 260 meters. Prevc almost matches it with two planks on his feet.",
+          "An A380 is about 73 meters long: three of them already make almost 220.",
+          "Three and a half planes fit in 254.5 meters. And you even get points for landing gracefully."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the flight by the length of one plane.",
+        "rows": [
+          {
+            "label": "Ski flying record",
+            "value": "254.5 m"
+          },
+          {
+            "label": "Length of an A380",
+            "value": "÷ 72.72 m"
+          }
+        ],
+        "result": "Planes in a row"
+      }
+    },
+    "jornada-2027-01-02-2": {
+      "revision": 1,
+      "tag": "Big-hearted",
+      "title": "How many human hearts weigh the same as a blue whale's?",
+      "detail": "The blue whale's heart is the biggest that has ever existed, as far as we know. Even so, it beats only a few times a minute during a dive.",
+      "unit": "hearts",
+      "math": "A blue whale's heart weighs about 180 kg; a human one, about 0.3 kg. 180 ÷ 0.3 = 600.",
+      "assumptions": "We use 300 grams, the middle of the human range (250 to 350 g).",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Blue whale",
+          "fact": "One blue whale heart was measured at about 180 kg."
+        },
+        {
+          "title": "Wikipedia · Heart",
+          "fact": "An adult's heart weighs between 250 and 350 grams."
+        }
+      ],
+      "reasoning": {
+        "heading": "A heart the size of a couch",
+        "steps": [
+          "A human heart weighs as much as two apples. The whale's, as much as two and a half adults.",
+          "At three human hearts per kilo, 180 kilos is more than 500.",
+          "It comes out to 600 hearts. Funnily enough, legend had it that it was the size of a car: it's big, but not that big."
+        ]
+      },
+      "calc": {
+        "intro": "We divide one heart by the other.",
+        "rows": [
+          {
+            "label": "Blue whale heart",
+            "value": "180 kg"
+          },
+          {
+            "label": "Human heart",
+            "value": "÷ 0.3 kg"
+          }
+        ],
+        "result": "Human hearts"
+      }
+    },
+    "jornada-2027-01-02-3-v2": {
+      "revision": 1,
+      "tag": "Eyes on the ground",
+      "title": "Stopping for five seconds at each star, how many hours would it take you to read the entire Hollywood Walk of Fame?",
+      "detail": "There are singers, actresses, TV hosts and even Godzilla and Mickey Mouse. Selfies don't count.",
+      "unit": "hours",
+      "math": "2,866 stars × 5 seconds is 14,330 seconds: almost 4 hours.",
+      "assumptions": "Stars as of December 15, 2026; about 30 are added every year. The five seconds include stepping over to the next one.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Latin Times · Robert Downey Jr. Finally Gets His Own Walk of Fame Star",
+          "fact": "Robert Downey Jr. received star number 2,866 on the walk on December 15, 2026."
+        },
+        {
+          "title": "NBC Los Angeles · Who will be on Hollywood Walk of Fame in 2027?",
+          "fact": "The class of 2027 adds 32 names to the walk."
+        }
+      ],
+      "reasoning": {
+        "heading": "A stroll with your head down",
+        "steps": [
+          "At 5 seconds a star, you get through 12 names in a minute and 720 in an hour.",
+          "With more than 2,000 stars, you'll need several hours.",
+          "2,866 divided by 720 is almost 4 hours: as long as a long movie plus its sequel, with a sore neck thrown in."
+        ]
+      },
+      "calc": {
+        "intro": "We multiply the stars by the time spent on each one.",
+        "rows": [
+          {
+            "label": "Stars on the walk",
+            "value": "2,866"
+          },
+          {
+            "label": "Seconds per star",
+            "value": "× 5 s"
+          },
+          {
+            "label": "Seconds in an hour",
+            "value": "÷ 3,600"
+          }
+        ],
+        "result": "Hours of walking"
+      },
+      "image": {
+        "alt": "A pink star on the Hollywood Walk of Fame set in the black sidewalk, with the shadow of a tree"
+      }
+    }
+  }
+}

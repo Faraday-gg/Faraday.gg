@@ -1,5 +1,5 @@
 // Prueba los datos del titular (lib/titular.mjs) en las páginas legales: que no quede ningún hueco, qué se ve
-// de Plus según se venda o no, que van escapados, el guion del despliegue, el servidor local y la copia de la app. Sin red, y sin tocar dist/.
+// de Plus según se venda o no, que las inglesas (legal/en/) dicen lo mismo y tienen los mismos apartados, que van escapados, el guion del despliegue, el servidor local y la copia de la app. Sin red, y sin tocar dist/.
 import assert from 'node:assert/strict';
 import {spawn,spawnSync} from 'node:child_process';
 import fs from 'node:fs';
@@ -11,7 +11,7 @@ import {sinSoloWeb} from '../scripts/ios/preparar-web.mjs';
 import {escribirTitular} from '../scripts/escribir-titular.mjs';
 
 const ENV={LEGAL_NOMBRE:'Nombre <b>de</b> "Mentira" & Cía $& $1',LEGAL_NIF:'00000000-FALSO',LEGAL_DOMICILIO:"Calle D'Inventada 0,\n 00000 Ningún Sitio",LEGAL_CORREO:'contacto@example.test',LEGAL_TELEFONO:'000 000 000'};
-const LEGAL='dist/legal',PÁGINAS=fs.readdirSync(LEGAL).filter(uno=>uno.endsWith('.html')),leer=(carpeta,uno)=>fs.readFileSync(path.join(carpeta,uno),'utf8').replace(/\r\n/g,'\n');
+const LEGAL='dist/legal',ESPAÑOLAS=fs.readdirSync(LEGAL).filter(uno=>uno.endsWith('.html')),INGLESAS=ESPAÑOLAS.map(uno=>'en/'+uno),PÁGINAS=[...ESPAÑOLAS,...INGLESAS],leer=(carpeta,uno)=>fs.readFileSync(path.join(carpeta,uno),'utf8').replace(/\r\n/g,'\n');
 const sin=(...quita)=>Object.fromEntries(Object.entries(ENV).filter(([uno])=>!quita.includes(uno)));
 
 const TODO={clientes:true,venta:true},CERRADA={clientes:true},llano=html=>html.replace(/<[^>]+>/g,'').replace(/\s+/g,' ');
@@ -33,8 +33,37 @@ for(let bits=0;bits<32;bits++){
   const quita=claves.filter((_,at)=>bits&1<<at),t=titularFromEnv(sin(...quita));
   for(const página of PÁGINAS){
     const hecha=rellenarLegales(leer(LEGAL,página),t),caso=página+' sin '+quita;limpia(hecha,caso);
-    for(const una of claves)assert.equal(hecha.includes(escapar(ENV[una].replace(/\s+/g,' '))),!quita.includes(una)&&!!AQUÍ[página]?.includes(una),caso+': '+una);
+    for(const una of claves)assert.equal(hecha.includes(escapar(ENV[una].replace(/\s+/g,' '))),!quita.includes(una)&&!!AQUÍ[página.replace('en/','')]?.includes(una),caso+': '+una);
   }
+}
+// Las mismas con cada combinación, y las frases del titular en su idioma. Un «lang» en otra etiqueta no cambia el de la página.
+{
+  const t=titularFromEnv(ENV),es=uno=>limpia(rellenarLegales(leer(LEGAL,uno),t)),en=uno=>limpia(rellenarLegales(leer(LEGAL,'en/'+uno),t));
+  assert.match(es('terminos.html'),/En cumplimiento de la Ley 34\/2002 .*, con NIF 00000000-FALSO y domicilio en Calle.*\. Contacto: contacto@example\.test\./);
+  assert.match(en('terminos.html'),/In compliance with Ley 34\/2002 de Servicios de la Sociedad de la Información \(LSSI\), .*, with Tax ID \(NIF\) 00000000-FALSO and address at Calle.*\. Contact: contacto@example\.test\./);
+  assert.match(en('privacidad.html'),/The data controller is Nombre .* You can write to us at contacto@example\.test about any privacy matter\..*Write to us at contacto@example\.test and include your nickname/);assert.match(en('ayuda.html'),/Write to us at contacto@example\.test\. We'll reply within 15 days/);
+  const suelto=limpia(rellenarLegales(leer(LEGAL,'en/terminos.html'),titularFromEnv(sin('LEGAL_NOMBRE'))));assert.match(suelto,/in the iPhone app\. Owner's Tax ID \(NIF\): 00000000-FALSO\. Owner's address: Calle/);
+  for(const uno of INGLESAS)for(const más of [{},TODO,CERRADA])assert.doesNotMatch(limpia(rellenarLegales(leer(LEGAL,uno),t,más)).replace(/Español|Agencia Española de Protección de Datos|(?:Ley 34\/2002|Ley) de Servicios de la Sociedad de la Información|Nombre .{0,70}? \$1|Calle D.{0,60}?Ningún Sitio/g,''),/[ñ¿¡«»áéíóú]|\b(?:los|las|para|con|del|titular|correo)\b/i,uno);
+  assert.doesNotMatch(rellenarLegales('<html lang="es"><a lang="en"></a><!--titular:aviso-->x<!--/titular-->',t),/compliance/);
+}
+// Cada página española tiene su inglesa y ninguna sobra: mismos títulos, id, celdas, puntos, marcas y direcciones, y un enlace de una a otra.
+{
+  assert.deepEqual(fs.readdirSync(path.join(LEGAL,'en')).sort(),[...ESPAÑOLAS].sort());
+  const saca=(html,patrón)=>[...html.matchAll(patrón)].map(uno=>uno[1]);
+  for(const página of ESPAÑOLAS){
+    const es=leer(LEGAL,página),en=leer(LEGAL,'en/'+página),nota=/ *<p class="legal-cortesia">.*<\/p>\n/,cuerpo=en.replace(nota,'');
+    assert.match(es,/<html lang="es">/);assert.match(en,/<html lang="en">/);assert.equal(nota.test(en),página!=='ayuda.html',página);
+    if(página!=='ayuda.html')assert.ok(nota.exec(en)[0].includes(`<a href="../${página}" hreflang="es">Spanish version</a> prevails`),página);
+    for(const patrón of [/<(h[1-6])\b/g,/\sid="([^"]+)"/g,/<(p|li|tr|t[dh]|ul|ol|table|section|strong)\b/g,/(data-solo-(?:web|app))/g,/(<!--\/?[a-z]+:?[a-z]*)/g,/<code>([^<]*)/g,/\{([a-z]+)\}/g,/<h[23][^>]*>(\d+)\./g])assert.deepEqual(saca(cuerpo,patrón),saca(es,patrón),página+' '+patrón);
+    // Los enlaces, los mismos: los de Google piden la página en inglés, y el de idioma va a la otra.
+    const enlaces=html=>saca(html.replace(/ *<a class="legal-back legal-idioma".*\n/,''),/<a\b[^>]*\shref="([^"]+)"/g);assert.deepEqual(enlaces(cuerpo),enlaces(es).map(uno=>uno.replace('?hl=es','?hl=en')),página);
+    const soloWeb=página==='desistir.html'?' data-solo-web':''; // Las demás también viajan en la app, en los dos idiomas.
+    assert.ok(es.includes(`<a class="legal-back legal-idioma" href="en/${página}" hreflang="en" lang="en"${soloWeb}>English</a>`)&&en.includes(`<a class="legal-back legal-idioma" href="../${página}" hreflang="es" lang="es"${soloWeb}>Español</a>`),página);
+    for(const [html,carpeta] of [[es,LEGAL],[en,LEGAL+'/en']])for(const url of saca(html,/(?:src|href)="([^"]+)"/g))if(!/^(?:https:|\/$)/.test(url))assert.ok(fs.existsSync(path.join(carpeta,url.split('#')[0])),`${página}: ${url}`);
+  }
+  // La fecha, la misma en las dos.
+  const MESES='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' ');
+  for(const página of ESPAÑOLAS.filter(uno=>uno!=='desistir.html')){const [,día,mes,año]=/Última actualización: (\d+) de (\p{L}+) de (\d+)/u.exec(leer(LEGAL,página)),fecha=new Intl.DateTimeFormat('en-US',{dateStyle:'long',timeZone:'UTC'}).format(Date.UTC(año,MESES.indexOf(mes),día));assert.ok(leer(LEGAL,'en/'+página).includes('Last updated: '+fecha),página)}
 }
 // Solo el correo, lo previsto para enero: sale como forma de contacto en las dos páginas, y nada más cambia.
 {
@@ -53,7 +82,11 @@ assert.ok(hecho.includes('Nombre &#60;b&#62;de&#60;/b&#62; &#34;Mentira&#34; &#3
   assert.match(apagado,/aún no se vende: hoy no se puede contratar/);assert.doesNotMatch(apagado,/pronto|enero|Desistir|14 días naturales|Formulario de desistimiento|1,99|000 000 000/);
   for(const uno of [abierto,cerrado]){assert.match(uno,/Formulario de desistimiento/);assert.match(uno,/Reclamaciones\. Escríbenos a contacto@example\.test, llama al 000 000 000 o usa Calle/);assert.match(uno,/volver a contratarlo pasado un año/);assert.doesNotMatch(uno,/aún no se vende/)}
   assert.match(cerrado,/Ahora mismo Plus no se vende/);assert.doesNotMatch(abierto,/no se vende: no se puede/);
-  const desistir=más=>rellenarLegales(leer(LEGAL,'desistir.html'),null,más);assert.ok(desistir(CERRADA).includes('hay-formulario')&&desistir(CERRADA).includes('terminos.html#desistir'));assert.doesNotMatch(desistir({}),/hay-formulario|#desistir"/);
+  for(const página of ['desistir.html','en/desistir.html']){const desistir=más=>rellenarLegales(leer(LEGAL,página),null,más);assert.ok(desistir(CERRADA).includes('hay-formulario')&&desistir(CERRADA).includes('terminos.html#desistir'));assert.doesNotMatch(desistir({}),/hay-formulario|#desistir"/)}
+  // En inglés, lo mismo.
+  const off=plus('en/terminos.html',{}),on=plus('en/terminos.html',TODO),closed=plus('en/terminos.html',CERRADA);
+  assert.match(off,/isn't on sale yet: today you can't subscribe/);assert.doesNotMatch(off,/Withdraw|14 calendar days|1\.99|000 000 000/);assert.match(closed,/Right now Plus isn't on sale/);assert.doesNotMatch(on,/isn't on sale/);
+  for(const uno of [on,closed]){assert.match(uno,/Withdrawal form/);assert.match(uno,/€1\.99 per month or €9\.99 per year, VAT included/);assert.match(uno,/Complaints\. Write to us at contacto@example\.test, call 000 000 000 or use Calle/)}
 }
 // Qué bloques tocan: atender pide la clave de Stripe y el titular completo; vender, además, todo lo demás y el interruptor.
 {
@@ -73,10 +106,10 @@ for(const env of [{},{LEGAL_CORREO:ENV.LEGAL_CORREO},ENV])for(const página of [
 const carpeta=fs.mkdtempSync(path.join(os.tmpdir(),'faraday-titular-'));
 try{
   // El guion escribe siempre, con lo que haya. Si una página tiene una marca que no conoce, no escribe ninguna.
-  const copiar=()=>PÁGINAS.forEach(uno=>fs.copyFileSync(path.join(LEGAL,uno),path.join(carpeta,uno)));copiar();
-  assert.deepEqual(escribirTitular({carpeta,titular:titularFromEnv({})}),['ayuda.html','desistir.html','privacidad.html','terminos.html']);assert.equal(leer(carpeta,'terminos.html'),rellenarLegales(leer(LEGAL,'terminos.html')));
+  fs.mkdirSync(path.join(carpeta,'en'));const copiar=()=>PÁGINAS.forEach(uno=>fs.copyFileSync(path.join(LEGAL,uno),path.join(carpeta,uno)));copiar();
+  assert.deepEqual(escribirTitular({carpeta,titular:titularFromEnv({})}),['ayuda.html','desistir.html','en/ayuda.html','en/desistir.html','en/privacidad.html','en/terminos.html','privacidad.html','terminos.html']);assert.equal(leer(carpeta,'terminos.html'),rellenarLegales(leer(LEGAL,'terminos.html')));
   assert.throws(()=>escribirTitular({carpeta,titular:titularFromEnv(ENV)}),/ninguna marca/);
-  copiar();escribirTitular({carpeta,titular:titularFromEnv(ENV),...TODO});assert.equal(leer(carpeta,'terminos.html'),rellenarLegales(leer(LEGAL,'terminos.html'),titularFromEnv(ENV),TODO));
+  copiar();escribirTitular({carpeta,titular:titularFromEnv(ENV),...TODO});assert.equal(leer(carpeta,'terminos.html'),rellenarLegales(leer(LEGAL,'terminos.html'),titularFromEnv(ENV),TODO));assert.equal(leer(carpeta,'en/terminos.html'),rellenarLegales(leer(LEGAL,'en/terminos.html'),titularFromEnv(ENV),TODO));
   copiar();fs.appendFileSync(path.join(carpeta,'terminos.html'),'<!--si:raro x-->');
   assert.throws(()=>escribirTitular({carpeta,titular:titularFromEnv(ENV)}),/raro/);assert.equal(leer(carpeta,'privacidad.html'),leer(LEGAL,'privacidad.html'));
 }finally{fs.rmSync(carpeta,{recursive:true,force:true})}
@@ -97,7 +130,7 @@ assert.deepEqual(PÁGINAS.map(uno=>leer(LEGAL,uno)),antes);
       const r=despliega(env);assert.equal(r.status,0,r.stderr);assert.match(r.stdout,dice);assert.equal((r.stderr.match(/LEGAL_\w+/g)||[]).length,faltan);assert.doesNotMatch(r.stdout+r.stderr,/Inventada|@|mentira/i);
     }
     assert.match(despliega({...ENV,...PLUS,PLUS_VENTA:'abierta',VERCEL_ENV:'preview'}).stdout,/venta cerrada/,'Una Preview no vende');despliega({...sin('LEGAL_NIF'),...PLUS,PLUS_VENTA:'abierta'});
-    assert.deepEqual([leer(copia+'/dist/legal','terminos.html').includes('Formulario de desistimiento'),leer(copia+'/dist/legal','terminos.html').includes('Ningún Sitio')],[false,true]);
+    for(const [uno,formulario] of [['terminos.html','Formulario de desistimiento'],['en/terminos.html','Withdrawal form']])assert.deepEqual([leer(copia+'/dist/legal',uno).includes(formulario),leer(copia+'/dist/legal',uno).includes('Ningún Sitio')],[false,true]);
   }finally{fs.rmSync(copia,{recursive:true,force:true})}
 }
 
@@ -117,6 +150,7 @@ assert.deepEqual(PÁGINAS.map(uno=>leer(LEGAL,uno)),antes);
   try{
     await new Promise((sí,no)=>{servidor.stdout.once('data',sí);servidor.once('exit',()=>no(Error('El servidor no arranca')))});
     const página=await (await fetch(`http://127.0.0.1:${puerto}/legal/terminos.html`)).text();assert.equal(página,hecho);
+    assert.equal(await (await fetch(`http://127.0.0.1:${puerto}/legal/en/terminos.html`)).text(),rellenarLegales(leer(LEGAL,'en/terminos.html'),titularFromEnv(ENV)));
     assert.equal(await (await fetch(`http://127.0.0.1:${puerto}/legal/legal.css`)).text().then(uno=>uno.replace(/\r\n/g,'\n')),leer(LEGAL,'legal.css'));
   }finally{servidor.removeAllListeners('exit');servidor.kill()}
   assert.deepEqual(PÁGINAS.map(uno=>leer(LEGAL,uno)),antes,'Sin tocar los archivos');

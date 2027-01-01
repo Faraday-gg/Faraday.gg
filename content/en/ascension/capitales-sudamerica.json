@@ -1,0 +1,31 @@
+{
+  "es": "¿Qué ciudad es capital de un país de Sudamérica?",
+  "title": "Which city is the capital of a South American country?",
+  "description": "The capitals of South America's 12 sovereign countries count. Bolivia has two: La Paz, the seat of government, and Sucre, the constitutional capital. Rio de Janeiro is no longer the capital of Brazil.",
+  "answers": {
+    "Buenos Aires": "Buenos Aires",
+    "Lima": "Lima",
+    "Bogotá": "Bogotá",
+    "Santiago de Chile": "Santiago",
+    "Caracas": "Caracas",
+    "Montevideo": "Montevideo",
+    "Quito": "Quito",
+    "Brasilia": "Brasília",
+    "La Paz": "La Paz",
+    "Asunción": "Asunción",
+    "Sucre": "Sucre",
+    "Georgetown": "Georgetown",
+    "Paramaribo": "Paramaribo"
+  },
+  "excludedGuesses": [
+    "Rio de Janeiro",
+    "São Paulo",
+    "Cayenne",
+    "Medellín",
+    "Córdoba"
+  ],
+  "sources": [
+    "UN: Demographic Yearbook 2022, population of capital cities",
+    "Spain's Ministry of Foreign Affairs: profile of Bolivia and its two capitals"
+  ]
+}

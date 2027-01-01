@@ -1,0 +1,143 @@
+{
+  "id": "2027-02-23",
+  "theme": "Meadows, stones and a jump",
+  "questions": {
+    "jornada-2027-02-23-1": {
+      "revision": 1,
+      "tag": "The grandmother of the Mediterranean",
+      "title": "A Posidonia, an underwater plant off the Spanish island of Formentera, may be about 100,000 years old. How many times older than the Great Pyramid would it be?",
+      "detail": "It isn't seaweed: it's a flowering plant that lives underwater. And it's a single one, which has spent all that time copying itself.",
+      "unit": "times",
+      "math": "The pyramid is about 4,586 years old. 100,000 ÷ 4,586 = 21.8 times.",
+      "assumptions": "This is the age announced in 2012 by CSIC, Spain's national research council, worked out from the plant's size and how slowly it grows. The study gives between 80,000 and 200,000 years if it grew without ever stopping, and its authors consider that unlikely: when the sea was lower, that area was dry land. The pyramid was finished around 2560 BC; we subtract 1 because there was no year zero.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "SINC / CSIC · “Posidonia oceanica” is the longest-lived species in the biosphere",
+          "fact": "CSIC researchers found a Posidonia clone in Formentera that they believe is 100,000 years old."
+        },
+        {
+          "title": "PLOS ONE · Implications of Extreme Life Span in Clonal Organisms",
+          "fact": "Identical clones turn up at two spots in Formentera 15 km apart. If they only grew by cloning, they'd be at least 80,000 to 200,000 years old, something the authors consider unlikely."
+        },
+        {
+          "title": "HISTORY · How Long Did It Take to Build the Great Pyramid?",
+          "fact": "Several estimates put the completion of the Great Pyramid between 2560 and 2540 BC."
+        }
+      ],
+      "reasoning": {
+        "heading": "When it was born, Ibiza was empty",
+        "steps": [
+          "100,000 years ago, Neanderthals lived in Europe and nobody had invented farming.",
+          "The Great Pyramid, which seems ancient to us, isn't even 5,000 years old. At exactly 5,000 you'd get 20 times.",
+          "The pyramid is about 4,586 years old, so the Posidonia would be 21.8 times older. There are copies of it 15 kilometers apart, and an anchor can wreck in a minute what took centuries to grow."
+        ]
+      },
+      "calc": {
+        "intro": "We work out the pyramid's age and divide.",
+        "rows": [
+          {
+            "label": "Age of the Posidonia",
+            "value": "100,000 years"
+          },
+          {
+            "label": "Age of the pyramid",
+            "value": "÷ 4,586 years"
+          }
+        ],
+        "result": "Times older"
+      }
+    },
+    "jornada-2027-02-23-2": {
+      "revision": 1,
+      "tag": "Inca jigsaw",
+      "title": "How many 1.5-metric-ton cars does the biggest stone at Sacsayhuamán, the Inca fortress in Cusco, weigh?",
+      "detail": "It fits its neighbors so tightly that not even a sheet of paper gets in. No cement, no cranes and no wheels.",
+      "unit": "cars",
+      "math": "128 metric tons ÷ 1.5 = 85 cars.",
+      "assumptions": "It's an estimate: the ones we've found range from 125 to almost 200 metric tons. We use 128, one of the more cautious. The 1.5-metric-ton car is an assumption.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Sacsayhuamán",
+          "fact": "Estimates of the biggest stone's weight range from 128 to almost 200 metric tons."
+        },
+        {
+          "title": "Andina · Sacsayhuamán: the Inca archaeological site that amazes tourists",
+          "fact": "It estimates that the biggest stone weighs 125 metric tons."
+        }
+      ],
+      "reasoning": {
+        "heading": "Eighty-five cars in a single stone",
+        "steps": [
+          "One person can drag a few dozen kilos at most. It would take hundreds pulling at once.",
+          "A hundred metric tons is already 67 cars. This one is well past that.",
+          "It weighs as much as 85 cars. The Incas moved it with ropes, ramps and a great many people who had no choice."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the weight of the stone by one car.",
+        "rows": [
+          {
+            "label": "Biggest stone",
+            "value": "128 t"
+          },
+          {
+            "label": "One car",
+            "value": "÷ 1.5 t"
+          }
+        ],
+        "result": "Cars' worth of stone"
+      },
+      "image": {
+        "alt": "Several people next to a wall of giant stones at Sacsayhuamán, much taller than they are"
+      }
+    },
+    "jornada-2027-02-23-3-v2": {
+      "revision": 1,
+      "tag": "The jump from the stratosphere",
+      "title": "In 2012 Felix Baumgartner fell 36,402 meters in 4 minutes and 20 seconds before opening his parachute. What was his average speed in km/h?",
+      "detail": "The Austrian jumped from a balloon 39 km up. His top speed broke the sound barrier, but the average is another story.",
+      "unit": "km/h",
+      "math": "4 minutes and 20 seconds is 260 seconds. 36,402.6 ÷ 260 = 140 m/s: 504 km/h.",
+      "assumptions": "We only count the free fall, not the stretch with the parachute.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Guinness World Records · Farthest distance in freefall without a drogue",
+          "fact": "He fell 36,402.6 meters over 4 minutes and 20 seconds before opening his parachute, on October 14, 2012."
+        },
+        {
+          "title": "WorldTempus · Baumgartner's Supersonic Freefall",
+          "fact": "The mission's final data confirm the 4 minutes and 20 seconds and a top speed of 1,357.6 km/h."
+        }
+      ],
+      "reasoning": {
+        "heading": "Fast up high, slow down low",
+        "steps": [
+          "Up there, there's almost no air to slow you down: in under a minute he passed 1,300 km/h.",
+          "On the way down the air gets thicker and slows him to about 200 km/h.",
+          "The average is 504 km/h. An airliner goes faster, but nobody rides on the outside."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the distance by the time.",
+        "rows": [
+          {
+            "label": "Free fall",
+            "value": "36,402.6 m"
+          },
+          {
+            "label": "Time",
+            "value": "÷ 260 s"
+          },
+          {
+            "label": "From m/s to km/h",
+            "value": "× 3.6"
+          }
+        ],
+        "result": "Average speed"
+      }
+    }
+  }
+}

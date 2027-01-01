@@ -6,18 +6,19 @@
 // solicitud que el otro acepta). Retar es mandar por el chat el código de un duelo recién creado (Duel.create); quien
 // lo recibe entra con Duel.join. Estilos: amigos.css.
 (()=>{
+  const t=window.I18n?.de('social')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
   const drawer=$('#social-drawer'),friendsSection=$('#social-friends'),chat=$('#social-chat');
   const feedback=$('#social-feedback'),messages=chat.querySelector('.social-messages'),form=$('#social-message-form');
   const field=$('#social-message'),send=form.querySelector('button');
   const searchBox=$('#social-search'),searchForm=$('#social-search-form'),searchField=$('#social-search-q'),searchResults=$('#social-search-results');
   const chatGames=$('#social-chat-games');
   const invitePattern=/^#amigo=([a-f0-9]{32})$/;
-  const date=new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'short',timeZone:'Europe/Madrid'});
-  const hour=new Intl.DateTimeFormat('es-ES',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Madrid'});
+  const date=new Intl.DateTimeFormat(window.I18n?.locale||'es-ES',{day:'numeric',month:'short',timeZone:'Europe/Madrid'});
+  const hour=new Intl.DateTimeFormat(window.I18n?.locale||'es-ES',{hour:window.I18n?.idioma==='en'?'numeric':'2-digit',minute:'2-digit',timeZone:'Europe/Madrid'});
   const escape=escapeHtml;
   // RETO_MS: lo que dura vivo un reto (como en el servidor). SEEN_KEY: hasta qué mensaje de cada amigo se ha leído.
   // ASIDE_KEY: los avisos de reto apartados o aceptados. GONE: lo que se dice al llegar tarde a un reto.
-  const RETO_MS=10*60_000,SEEN_KEY='faraday:amigos-leido',ASIDE_KEY='faraday:retos-apartados',GONE='Ese reto ya no está disponible.';
+  const RETO_MS=10*60_000,SEEN_KEY='faraday:amigos-leido',ASIDE_KEY='faraday:retos-apartados',GONE=t('Ese reto ya no está disponible.');
   let invite=null,enabled=null,friends=[],friend=null,opener=null;
   let generation=0,chatRequest=0,busy=false,sendRetry=null,lastInteraction=Date.now(),pendingLogin=false;
   // list = la última respuesta de «amigos» (se conserva si un refresco falla); listError = por qué no hay lista;
@@ -36,7 +37,7 @@
     try{localStorage.setItem(SEEN_KEY,JSON.stringify(seen))}catch{}
   }
   const liveReto=player=>player.reto&&Date.parse(player.reto.at)>Date.now()-RETO_MS?player.reto:null;
-  const gameName=id=>(window.Duel?.GAMES||[]).find(game=>game.id===id)?.name||'Estimación';
+  const gameName=id=>(window.Duel?.GAMES||[]).find(game=>game.id===id)?.name||t('Estimación');
   // La lista de la portada: se inserta en «Con amigos», entre el botón y los atajos. PORTAL_MAX = amigos por grupo.
   const PORTAL_MAX=6,portalHost=document.querySelector('.portal-social'),portal=portalHost?document.createElement('div'):null;
   if(portal){
@@ -65,13 +66,13 @@
       const response=await fetch('/api/social',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...extra}),signal:AbortSignal.timeout(6500)});
       const data=await response.json();
       return {ok:response.ok,status:response.status,...data};
-    }catch(fallo){return {ok:false,error:fallo instanceof SyntaxError?'No se ha podido completar. Inténtalo de nuevo.':'Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.'}}
+    }catch(fallo){return {ok:false,error:fallo instanceof SyntaxError?t('No se ha podido completar. Inténtalo de nuevo.'):t('Se ha ido la corriente. Revisa tu conexión e inténtalo de nuevo.')}}
   }
 
   function renderGuest(){
-    friendsSection.innerHTML=`<h3>${invite?'Te han invitado a conectar':'Conecta con tus amigos'}</h3>
-      <p>Entra con tu cuenta para aceptar invitaciones, buscar a tus amigos por su nombre, ver quién está en línea, chatear y retarles.</p>
-      <button class="game-primary" type="button" data-social-login>Entrar o crear cuenta</button>`;
+    friendsSection.innerHTML=`<h3>${invite?t('Te han invitado a conectar'):t('Conecta con tus amigos')}</h3>
+      <p>${t('Entra con tu cuenta para aceptar invitaciones, buscar a tus amigos por su nombre, ver quién está en línea, chatear y retarles.')}</p>
+      <button class="game-primary" type="button" data-social-login>${t('Entrar o crear cuenta')}</button>`;
   }
   // El apodo ya elegido en los duelos, las ligas o el perfil. El que se pone solo («Jugador 123») no vale para que te busquen.
   function nickname(){
@@ -86,49 +87,49 @@
     document.dispatchEvent(new CustomEvent('faraday:apodo',{detail:{name}}));
   }
   function renderSetup(){
-    friendsSection.innerHTML=`<h3>${invite?'Activa tu perfil para aceptar la invitación':'Activa tu perfil de amigos'}</h3>
-      <p>Tus amistades podrán ver tu apodo, tu personaje, si estás en línea y cuándo jugaste. Con ese apodo te podrán buscar para pedirte amistad. Puedes ocultar la actividad en cualquier momento.</p>
-      <form id="social-setup"><label for="social-name">Tu apodo</label><input id="social-name" name="nickname" maxlength="16" autocomplete="nickname" placeholder="Cómo te verán tus amigos" value="${escape(nickname())}" required><button class="game-primary" type="submit">Activar amigos</button></form>`;
+    friendsSection.innerHTML=`<h3>${invite?t('Activa tu perfil para aceptar la invitación'):t('Activa tu perfil de amigos')}</h3>
+      <p>${t('Tus amistades podrán ver tu apodo, tu personaje, si estás en línea y cuándo jugaste. Con ese apodo te podrán buscar para pedirte amistad. Puedes ocultar la actividad en cualquier momento.')}</p>
+      <form id="social-setup"><label for="social-name">${t('Tu apodo')}</label><input id="social-name" name="nickname" maxlength="16" autocomplete="nickname" placeholder="${t('Cómo te verán tus amigos')}" value="${escape(nickname())}" required><button class="game-primary" type="submit">${t('Activar amigos')}</button></form>`;
   }
   function activity(player){
-    if(!player.activity)return 'Actividad privada';
-    const played=player.played?' · Jugó el '+date.format(new Date(player.played)):'';
-    return (player.online?'En línea':'Fuera de línea')+played;
+    if(!player.activity)return t('Actividad privada');
+    const played=player.played?' · '+t`Jugó el ${date.format(new Date(player.played))}`:'';
+    return (player.online?t('En línea'):t('Fuera de línea'))+played;
   }
   // El personaje del amigo, de cuerpo entero, con el punto de estado. Sin aspecto, el avatar por defecto.
   // El aspecto llega del servidor (lo escribió el navegador del amigo): antes de volverse HTML pasa por
   // Avatar.normalize, que solo deja piezas del catálogo.
   const safeLook=look=>{try{return Avatar.normalize(look&&typeof look==='object'?look:{})}catch{return {}}};
   const figure=(player,dot=true)=>`<span class="friend-figure${player.online?' is-online':''}" aria-hidden="true">${window.Avatar?Avatar.render(safeLook(player.look)):''}${dot?`<i class="social-status-dot friend-dot${player.online?' is-online':''}"></i>`:''}</span>`;
-  const groupsOf=all=>[['online','En línea',all.filter(player=>player.online)],['offline','Desconectados',all.filter(player=>!player.online)]];
+  const groupsOf=all=>[['online',t('En línea'),all.filter(player=>player.online)],['offline',t('Desconectados'),all.filter(player=>!player.online)]];
   // Elegir juego para retar: un botón por juego de los duelos.
-  const gamesMenu=id=>`<div class="friend-games" role="group" aria-label="Elige el juego del duelo">${(window.Duel?.GAMES||[{id:'estimacion',name:'Estimación'}]).map(game=>`<button type="button" class="game-secondary" data-social-game="${escape(game.id)}" data-friend="${escape(id)}">${escape(game.name)}</button>`).join('')}<button type="button" class="friend-games-cancel" data-social-game-cancel>Cancelar</button></div>`;
+  const gamesMenu=id=>`<div class="friend-games" role="group" aria-label="${t('Elige el juego del duelo')}">${(window.Duel?.GAMES||[{id:'estimacion',name:t('Estimación')}]).map(game=>`<button type="button" class="game-secondary" data-social-game="${escape(game.id)}" data-friend="${escape(id)}">${escape(game.name)}</button>`).join('')}<button type="button" class="friend-games-cancel" data-social-game-cancel>${t('Cancelar')}</button></div>`;
 
   // Lista compacta de la portada. Solo se toca el DOM si cambia algo: el refresco periódico no mueve nada ni roba el foco.
   function paintPortal(){
     paintMenu();paintReto();
     if(!portal)return;
     const cta=(action,title,note)=>`<button type="button" class="friends-cta" ${action}><span><b>${title}</b>${note?`<small>${note}</small>`:''}</span><span aria-hidden="true">›</span></button>`;
-    let state='loading',markup='<p class="friends-note">Cargando amigos…</p>';
+    let state='loading',markup=`<p class="friends-note">${t('Cargando amigos…')}</p>`;
     if(!known);
-    else if(!currentAccount){state='guest';markup=cta('data-portal-login','Entra para ver a tus amigos','Quién está en línea, chat y retos')}
-    else if(enabled===false){state='setup';markup=cta('data-portal-open','Activa tu perfil de amigos','Para ver quién está conectado')}
+    else if(!currentAccount){state='guest';markup=cta('data-portal-login',t('Entra para ver a tus amigos'),t('Quién está en línea, chat y retos'))}
+    else if(enabled===false){state='setup';markup=cta('data-portal-open',t('Activa tu perfil de amigos'),t('Para ver quién está conectado'))}
     else if(list){
       const asks=list.requests?.recibidas?.length||0;
-      const head=asks?cta('data-portal-open',asks===1?`${escape(list.requests.recibidas[0].name)} quiere ser tu amigo`:`${asks} solicitudes de amistad`,'Abre Amigos para aceptarlas'):'';
-      if(!list.friends.length){state='empty';markup=head+'<p class="friends-note">Aún no tienes amigos aquí.</p>'+cta('data-portal-search','Busca a tus amigos','Por su nombre de usuario')+cta('data-portal-invite','Invita a alguien','Comparte tu enlace de amistad')}
+      const head=asks?cta('data-portal-open',asks===1?t`${escape(list.requests.recibidas[0].name)} quiere ser tu amigo`:t`${asks} solicitudes de amistad`,t('Abre Amigos para aceptarlas')):'';
+      if(!list.friends.length){state='empty';markup=head+`<p class="friends-note">${t('Aún no tienes amigos aquí.')}</p>`+cta('data-portal-search',t('Busca a tus amigos'),t('Por su nombre de usuario'))+cta('data-portal-invite',t('Invita a alguien'),t('Comparte tu enlace de amistad'))}
       else{
         const row=player=>{
-          const reto=liveReto(player),note=reto?`Te reta: ${gameName(reto.game)}`:unread(player)?'Mensaje nuevo':activity(player);
-          return `<li><button type="button" class="friend-row${reto?' has-reto':''}" data-portal-friend="${escape(player.id)}" aria-label="${escape(player.name)}. ${escape(note)}. Abrir chat">${figure(player)}<span class="friend-text"><b>${escape(player.name)}</b><small>${escape(note)}</small></span>${reto||unread(player)?'<i class="friend-badge" aria-hidden="true"></i>':''}</button></li>`;
+          const reto=liveReto(player),note=reto?t`Te reta: ${gameName(reto.game)}`:unread(player)?t('Mensaje nuevo'):activity(player);
+          return `<li><button type="button" class="friend-row${reto?' has-reto':''}" data-portal-friend="${escape(player.id)}" aria-label="${t`${escape(player.name)}. ${escape(note)}. Abrir chat`}">${figure(player)}<span class="friend-text"><b>${escape(player.name)}</b><small>${escape(note)}</small></span>${reto||unread(player)?'<i class="friend-badge" aria-hidden="true"></i>':''}</button></li>`;
         };
         const groups=groupsOf(list.friends);
         state='ready';
-        markup=head+groups.map(([id,label,all])=>`<section class="friends-group" data-group="${id}"><h3>${label} <span>(${all.length})</span></h3>${all.length?`<ul>${all.slice(0,PORTAL_MAX).map(row).join('')}</ul>`:`<p class="friends-none">${id==='online'?'Nadie conectado ahora.':'Nadie desconectado.'}</p>`}</section>`).join('')
-          +(groups.some(([,,all])=>all.length>PORTAL_MAX)?`<button type="button" class="friends-more" data-portal-open>Ver todos (${list.friends.length})</button>`:'');
+        markup=head+groups.map(([id,label,all])=>`<section class="friends-group" data-group="${id}"><h3>${label} <span>(${all.length})</span></h3>${all.length?`<ul>${all.slice(0,PORTAL_MAX).map(row).join('')}</ul>`:`<p class="friends-none">${id==='online'?t('Nadie conectado ahora.'):t('Nadie desconectado.')}</p>`}</section>`).join('')
+          +(groups.some(([,,all])=>all.length>PORTAL_MAX)?`<button type="button" class="friends-more" data-portal-open>${t`Ver todos (${list.friends.length})`}</button>`:'');
       }
     }
-    else if(listError){state='error';markup='<p class="friends-note">No se han podido cargar tus amigos.</p>'+cta('data-portal-retry data-reintentar','Reintentar','')}
+    else if(listError){state='error';markup=`<p class="friends-note">${t('No se han podido cargar tus amigos.')}</p>`+cta('data-portal-retry data-reintentar',t('Reintentar'),'')}
     if(portal.markup===markup)return;
     const focused=portal.contains(document.activeElement)?document.activeElement:null;
     const mark=focused&&[...focused.attributes].find(({name})=>name.startsWith('data-portal-'));
@@ -141,7 +142,7 @@
     if(!menuNote)return;
     const online=list?list.friends.filter(player=>player.online).length:0;
     const news=list?list.friends.filter(player=>liveReto(player)||unread(player)).length+(list.requests?.recibidas?.length||0):0;
-    const text=!list?menuDefault:[online?`${online} en línea`:'Nadie en línea',news?`${news} ${news===1?'novedad':'novedades'}`:''].filter(Boolean).join(' · ');
+    const text=!list?menuDefault:[online?t`${online} en línea`:t('Nadie en línea'),news?news===1?t('1 novedad'):t`${news} novedades`:''].filter(Boolean).join(' · ');
     if(menuNote.textContent!==text)menuNote.textContent=text;
     menuNote.closest('button')?.classList.toggle('has-news',!!news);
     // La marca, también en lo que se ve sin abrir nada: el botón «Amigos» de la portada y el de las tres rayas.
@@ -176,18 +177,18 @@
         const reto=notice.reto;setAside(reto);notice.hidden=true;
         if(!('retoJoin' in button.dataset))return;
         // La pregunta puede tardar (red lenta): se dice desde el toque.
-        window.showToast?.('Entrando en el duelo…',2500);
+        window.showToast?.(t('Entrando en el duelo…'),2500);
         const stop=await late(reto.code);
         // Sin conexión, el aviso vuelve: el reto puede seguir en pie.
         if(stop){if(stop===GONE)refreshList();else setAside(reto,false);window.showToast?.(stop,4000);return}
         // Mientras tanto se ha empezado otra cosa: no se le abre el duelo encima; el aviso vuelve al salir.
-        if(document.querySelector(OCUPADO)){setAside(reto,false);window.showToast?.('El reto te espera al salir.',4000);return}
+        if(document.querySelector(OCUPADO)){setAside(reto,false);window.showToast?.(t('El reto te espera al salir.'),4000);return}
         const result=await Promise.resolve().then(()=>window.Duel.join(reto.code)).catch(()=>null);
-        if(!result||result.error)window.showToast?.(result?.error||'No se ha podido entrar en el duelo.',4000);
+        if(!result||result.error)window.showToast?.(result?.error||t('No se ha podido entrar en el duelo.'),4000);
       });
       document.body.append(notice);
     }
-    const reto=liveReto(player),{game}=reto,markup=`<p><b>${escape(player.name)}</b> te reta a un duelo de ${escape(gameName(game))}</p><button type="button" class="reto-si" data-reto-join>Aceptar</button><button type="button" class="reto-no" data-reto-no aria-label="Ahora no"><i class="icon-x" aria-hidden="true"></i></button>`;
+    const reto=liveReto(player),{game}=reto,markup=`<p>${t`<b>${escape(player.name)}</b> te reta a un duelo de ${escape(gameName(game))}`}</p><button type="button" class="reto-si" data-reto-join>${t('Aceptar')}</button><button type="button" class="reto-no" data-reto-no aria-label="${t('Ahora no')}"><i class="icon-x" aria-hidden="true"></i></button>`;
     notice.reto=reto;if(notice.markup!==markup){notice.innerHTML=markup;notice.markup=markup}
     notice.hidden=false;
   }
@@ -205,27 +206,27 @@
   function renderFriends(data){
     const share=new URL('/',location.origin);
     share.hash='amigo='+data.invite;
-    const invitation=invite?`<div class="social-invite"><p>Te han invitado a conectar como amigos.</p>
-      <button class="game-primary" type="button" data-social-accept>Aceptar amistad</button>
-      <button class="game-secondary" type="button" data-social-dismiss>Descartar</button></div>`:'';
+    const invitation=invite?`<div class="social-invite"><p>${t('Te han invitado a conectar como amigos.')}</p>
+      <button class="game-primary" type="button" data-social-accept>${t('Aceptar amistad')}</button>
+      <button class="game-secondary" type="button" data-social-dismiss>${t('Descartar')}</button></div>`:'';
     const asks=data.requests?.recibidas||[],sent=data.requests?.enviadas||[];
-    const askRow=player=>`<li class="friend-card"><div class="friend-who">${figure({...player,online:false},false)}<div><b>${escape(player.name)}</b><small>Quiere ser tu amigo</small></div></div><span class="friend-actions"><button class="game-primary" type="button" data-social-request-accept="${escape(player.id)}">Aceptar</button><button class="game-secondary" type="button" data-social-request-reject="${escape(player.id)}" aria-label="Rechazar a ${escape(player.name)}">Rechazar</button></span>${window.Moderation?`<span class="friend-safety"><button type="button" data-social-ask-report="${escape(player.id)}" aria-label="Denunciar a ${escape(player.name)}">Denunciar</button><button type="button" data-social-ask-block="${escape(player.id)}" aria-label="Bloquear a ${escape(player.name)}">Bloquear</button></span>`:''}</li>`;
-    const requests=asks.length?`<section class="friend-requests" aria-labelledby="social-requests-title"><h3 id="social-requests-title">Solicitudes de amistad <span>(${asks.length})</span></h3><ul class="social-list">${asks.map(askRow).join('')}</ul></section>`:'';
+    const askRow=player=>`<li class="friend-card"><div class="friend-who">${figure({...player,online:false},false)}<div><b>${escape(player.name)}</b><small>${t('Quiere ser tu amigo')}</small></div></div><span class="friend-actions"><button class="game-primary" type="button" data-social-request-accept="${escape(player.id)}">${t('Aceptar')}</button><button class="game-secondary" type="button" data-social-request-reject="${escape(player.id)}" aria-label="${t`Rechazar a ${escape(player.name)}`}">${t('Rechazar')}</button></span>${window.Moderation?`<span class="friend-safety"><button type="button" data-social-ask-report="${escape(player.id)}" aria-label="${t`Denunciar a ${escape(player.name)}`}">${t('Denunciar')}</button><button type="button" data-social-ask-block="${escape(player.id)}" aria-label="${t`Bloquear a ${escape(player.name)}`}">${t('Bloquear')}</button></span>`:''}</li>`;
+    const requests=asks.length?`<section class="friend-requests" aria-labelledby="social-requests-title"><h3 id="social-requests-title">${t`Solicitudes de amistad <span>(${asks.length})</span>`}</h3><ul class="social-list">${asks.map(askRow).join('')}</ul></section>`:'';
     const row=player=>{
       const reto=liveReto(player),news=unread(player);
-      return `<li class="friend-card${reto?' has-reto':''}"><div class="friend-who">${figure(player)}<div><b>${escape(player.name)}</b><small>${escape(activity(player))}</small>${reto?`<small class="friend-reto">Te reta a un duelo de ${escape(gameName(reto.game))}</small>`:''}</div></div>
-        <span class="friend-actions">${reto?`<button class="game-primary" type="button" data-social-join="${escape(player.id)}">Aceptar reto</button>`:''}<button class="game-secondary${news?' has-news':''}" type="button" data-social-chat="${escape(player.id)}" aria-label="Chatear con ${escape(player.name)}${news?' (mensaje nuevo)':''}">Chat${news?'<i class="friend-badge" aria-hidden="true"></i>':''}</button><button class="game-secondary" type="button" data-social-challenge="${escape(player.id)}" aria-expanded="${picking===player.id}" aria-label="Retar a ${escape(player.name)}">Retar</button></span>
+      return `<li class="friend-card${reto?' has-reto':''}"><div class="friend-who">${figure(player)}<div><b>${escape(player.name)}</b><small>${escape(activity(player))}</small>${reto?`<small class="friend-reto">${t`Te reta a un duelo de ${escape(gameName(reto.game))}`}</small>`:''}</div></div>
+        <span class="friend-actions">${reto?`<button class="game-primary" type="button" data-social-join="${escape(player.id)}">${t('Aceptar reto')}</button>`:''}<button class="game-secondary${news?' has-news':''}" type="button" data-social-chat="${escape(player.id)}" aria-label="${news?t`Chatear con ${escape(player.name)} (mensaje nuevo)`:t`Chatear con ${escape(player.name)}`}">${t('Chat')}${news?'<i class="friend-badge" aria-hidden="true"></i>':''}</button><button class="game-secondary" type="button" data-social-challenge="${escape(player.id)}" aria-expanded="${picking===player.id}" aria-label="${t`Retar a ${escape(player.name)}`}">${t('Retar')}</button></span>
         ${picking===player.id?gamesMenu(player.id):''}</li>`;
     };
-    const rows=data.friends.length?groupsOf(data.friends).map(([id,label,all])=>`<h4 class="friend-group-title" id="social-group-${id}">${label} <span>(${all.length})</span></h4>${all.length?`<ul class="social-list" aria-labelledby="social-group-${id}">${all.map(row).join('')}</ul>`:`<p class="friend-none">${id==='online'?'Ahora mismo no hay nadie conectado.':'No hay nadie desconectado.'}</p>`}`).join('')
-      :'<p>Aún no tienes amigos aquí. Búscalos por su nombre de usuario o comparte tu enlace.</p>';
-    const pending=sent.length?`<details class="friend-sent"><summary>Solicitudes enviadas (${sent.length})</summary><ul class="social-list">${sent.map(player=>`<li><div class="friend-who">${figure({...player,online:false},false)}<div><b>${escape(player.name)}</b><small>Esperando respuesta</small></div></div><button class="game-secondary" type="button" data-social-request-reject="${escape(player.id)}" aria-label="Cancelar la solicitud a ${escape(player.name)}">Cancelar</button>${window.Moderation?Moderation.tools({kind:'amigo',id:player.id},player.name):''}</li>`).join('')}</ul></details>`:'';
-    const markup=`${invitation}${requests}<h3>Tus amigos</h3>${rows}${pending}
-      <details class="social-invite"><summary>Invitar a un amigo</summary>
-        <label for="social-link">Enlace de amistad</label><input id="social-link" type="url" readonly value="${escape(share.href)}">
-        <button class="game-primary" type="button" data-social-copy>Copiar enlace</button>
-        <button class="game-secondary" type="button" data-social-renew>Renovar enlace</button></details>
-      <label class="social-privacy"><input type="checkbox" id="social-privacy" ${data.activity?'checked':''}> Mostrar mi actividad a mis amigos</label>${window.Moderation?'<button class="social-block" type="button" data-mod-blocked>Jugadores bloqueados</button>':''}`;
+    const rows=data.friends.length?groupsOf(data.friends).map(([id,label,all])=>`<h4 class="friend-group-title" id="social-group-${id}">${label} <span>(${all.length})</span></h4>${all.length?`<ul class="social-list" aria-labelledby="social-group-${id}">${all.map(row).join('')}</ul>`:`<p class="friend-none">${id==='online'?t('Ahora mismo no hay nadie conectado.'):t('No hay nadie desconectado.')}</p>`}`).join('')
+      :`<p>${t('Aún no tienes amigos aquí. Búscalos por su nombre de usuario o comparte tu enlace.')}</p>`;
+    const pending=sent.length?`<details class="friend-sent"><summary>${t`Solicitudes enviadas (${sent.length})`}</summary><ul class="social-list">${sent.map(player=>`<li><div class="friend-who">${figure({...player,online:false},false)}<div><b>${escape(player.name)}</b><small>${t('Esperando respuesta')}</small></div></div><button class="game-secondary" type="button" data-social-request-reject="${escape(player.id)}" aria-label="${t`Cancelar la solicitud a ${escape(player.name)}`}">${t('Cancelar')}</button>${window.Moderation?Moderation.tools({kind:'amigo',id:player.id},player.name):''}</li>`).join('')}</ul></details>`:'';
+    const markup=`${invitation}${requests}<h3>${t('Tus amigos')}</h3>${rows}${pending}
+      <details class="social-invite"><summary>${t('Invitar a un amigo')}</summary>
+        <label for="social-link">${t('Enlace de amistad')}</label><input id="social-link" type="url" readonly value="${escape(share.href)}">
+        <button class="game-primary" type="button" data-social-copy>${t('Copiar enlace')}</button>
+        <button class="game-secondary" type="button" data-social-renew>${t('Renovar enlace')}</button></details>
+      <label class="social-privacy"><input type="checkbox" id="social-privacy" ${data.activity?'checked':''}> ${t('Mostrar mi actividad a mis amigos')}</label>${window.Moderation?`<button class="social-block" type="button" data-mod-blocked>${t('Jugadores bloqueados')}</button>`:''}`;
     // Evita que el sondeo interrumpa la lectura del teclado o cierre el enlace al copiarlo.
     if(friendsSection.markup!==markup){
       const opened=[...friendsSection.querySelectorAll('details')].filter(details=>details.open).map(details=>details.className);
@@ -250,7 +251,7 @@
       if(enabled!==true){
         const state=await call('estado');
         if(mine!==era)return;
-        if(!state.ok){listError=state.error||'No se han podido cargar tus amigos.';return}
+        if(!state.ok){listError=state.error||t('No se han podido cargar tus amigos.');return}
         enabled=state.enabled;
       }
       if(!enabled){list=null;listError='';return}
@@ -258,7 +259,7 @@
       if(mine!==era)return;
       if(data.ok&&Array.isArray(data.friends)){list=data;friends=data.friends;listError='';settleFound()}
       else if(data.status===409){enabled=false;list=null;listError=''}
-      else listError=data.error||'No se han podido cargar tus amigos.';
+      else listError=data.error||t('No se han podido cargar tus amigos.');
     })();
     loading=job;job.finally(()=>{if(loading===job)loading=null});
     return job;
@@ -271,8 +272,8 @@
     if(enabled===false){if(!friendsSection.querySelector('#social-setup'))renderSetup();return}
     if(list){renderFriends(list);return}
     // El error y el «Cargando» se pintan una vez: un refresco que vuelve a fallar no quita el foco de «Reintentar».
-    if(listError){if(!friendsSection.querySelector('[data-social-retry]')){friendsSection.innerHTML='<button class="game-secondary" type="button" data-social-retry data-reintentar>Reintentar</button>';friendsSection.markup='';say(listError)}return}
-    if(!friendsSection.querySelector('.friend-loading')){friendsSection.innerHTML='<p class="friend-loading">Cargando amigos…</p>';friendsSection.markup=''}
+    if(listError){if(!friendsSection.querySelector('[data-social-retry]')){friendsSection.innerHTML=`<button class="game-secondary" type="button" data-social-retry data-reintentar>${t('Reintentar')}</button>`;friendsSection.markup='';say(listError)}return}
+    if(!friendsSection.querySelector('.friend-loading')){friendsSection.innerHTML=`<p class="friend-loading">${t('Cargando amigos…')}</p>`;friendsSection.markup=''}
   }
   function paint(){paintPortal();paintDrawer()}
   // retry = el jugador pide volver a intentarlo: se quita el error y se ve «Cargando» mientras tanto.
@@ -287,12 +288,12 @@
   // ---------- Búsqueda por nombre de usuario ----------
   function paintResults(){
     if(!found){searchResults.innerHTML='';return}
-    if(!found.length){searchResults.innerHTML='<li class="friend-none">No hay nadie con ese nombre.</li>';return}
-    const action=player=>player.status==='amigo'?`<button class="game-secondary" type="button" data-social-chat="${escape(player.id)}">Chat</button>`
-      :player.status==='enviada'?'<span class="friend-tag">Solicitud enviada</span>'
-      :player.status==='recibida'?`<button class="game-primary" type="button" data-social-request-accept="${escape(player.id)}">Aceptar</button>`
-      :`<button class="game-primary" type="button" data-social-request="${escape(player.token)}" aria-label="Añadir a ${escape(player.name)}">Añadir</button>`;
-    searchResults.innerHTML=found.map(player=>`<li><div class="friend-who">${figure({...player,online:false},false)}<div><b>${escape(player.name)}</b>${player.status==='amigo'?'<small>Ya sois amigos</small>':''}</div></div>${action(player)}${window.Moderation?Moderation.tools({kind:'perfil',name:player.name,token:player.token},player.name):''}</li>`).join('');
+    if(!found.length){searchResults.innerHTML=`<li class="friend-none">${t('No hay nadie con ese nombre.')}</li>`;return}
+    const action=player=>player.status==='amigo'?`<button class="game-secondary" type="button" data-social-chat="${escape(player.id)}">${t('Chat')}</button>`
+      :player.status==='enviada'?`<span class="friend-tag">${t('Solicitud enviada')}</span>`
+      :player.status==='recibida'?`<button class="game-primary" type="button" data-social-request-accept="${escape(player.id)}">${t('Aceptar')}</button>`
+      :`<button class="game-primary" type="button" data-social-request="${escape(player.token)}" aria-label="${t`Añadir a ${escape(player.name)}`}">${t('Añadir')}</button>`;
+    searchResults.innerHTML=found.map(player=>`<li><div class="friend-who">${figure({...player,online:false},false)}<div><b>${escape(player.name)}</b>${player.status==='amigo'?`<small>${t('Ya sois amigos')}</small>`:''}</div></div>${action(player)}${window.Moderation?Moderation.tools({kind:'perfil',name:player.name,token:player.token},player.name):''}</li>`).join('');
   }
   // Quien ya sale en «Tus amigos» deja de verse como «Solicitud enviada» (o «Aceptar») en lo que se buscó.
   function settleFound(){
@@ -303,13 +304,13 @@
   searchForm.addEventListener('submit',async event=>{
     event.preventDefault();
     const q=searchField.value.trim();
-    if(q.length<2){say('Escribe al menos dos letras del nombre de usuario.');return}
-    const mine=era;say('Buscando…');
+    if(q.length<2){say(t('Escribe al menos dos letras del nombre de usuario.'));return}
+    const mine=era;say(t('Buscando…'));
     const data=await call('buscar',{q});
     if(mine!==era)return;
     if(!data.ok){say(data.error);return}
     found=data.results;paintResults();
-    say(found.length?`${found.length===1?'Un resultado':found.length+' resultados'} para «${q}».`:'');
+    say(!found.length?'':found.length===1?t`Un resultado para «${q}».`:t`${found.length} resultados para «${q}».`);
   });
   searchResults.addEventListener('click',async event=>{
     const button=event.target.closest('[data-social-request]');
@@ -320,8 +321,8 @@
     const data=await call('solicitar',{name:player.name,token:player.token});
     busy=false;
     if(!data.ok){button.disabled=false;say(data.error);return}
-    if(data.friend){player.status='amigo';player.id=data.friend.id;say(`Ahora ${player.name} y tú sois amigos.`)}
-    else{player.status='enviada';player.id=data.id;say(`Solicitud enviada a ${player.name}.`)}
+    if(data.friend){player.status='amigo';player.id=data.friend.id;say(t`Ahora ${player.name} y tú sois amigos.`)}
+    else{player.status='enviada';player.id=data.id;say(t`Solicitud enviada a ${player.name}.`)}
     paintResults();refreshList();
   });
 
@@ -334,13 +335,13 @@
       if(message.kind==='reto'){
         // closed = el servidor dice que ese duelo ya no espera rival (cancelado o jugado).
         const live=Date.parse(message.at)>Date.now()-RETO_MS,game=escape(gameName(message.game));
-        const body=message.mine?`Has retado a un duelo de <b>${game}</b>.`:`Te reta a un duelo de <b>${game}</b>.`;
-        const join=!live?'<small>Reto caducado</small>':message.closed?'<small>Reto cerrado</small>':message.mine?'':`<button class="game-primary" type="button" data-social-join-code="${escape(message.code)}">Aceptar reto</button>`;
-        return `<li class="is-reto${message.mine?' mine':''}"><span class="sr-only">${message.mine?'Tú: ':'Tu amigo: '}</span>⚔ ${body} ${join}${when}</li>`;
+        const body=message.mine?t`Has retado a un duelo de <b>${game}</b>.`:t`Te reta a un duelo de <b>${game}</b>.`;
+        const join=!live?`<small>${t('Reto caducado')}</small>`:message.closed?`<small>${t('Reto cerrado')}</small>`:message.mine?'':`<button class="game-primary" type="button" data-social-join-code="${escape(message.code)}">${t('Aceptar reto')}</button>`;
+        return `<li class="is-reto${message.mine?' mine':''}"><span class="sr-only">${message.mine?t('Tú: '):t('Tu amigo: ')}</span>⚔ ${body} ${join}${when}</li>`;
       }
-      return `<li${message.mine?' class="mine"':window.Moderation?` data-social-message="${escape(message.id)}"`:''}><span class="sr-only">${message.mine?'Tú: ':'Tu amigo: '}</span>${escape(message.text)}${when}${message.mine||message.id!==touched?'':'<button type="button" class="social-report" data-social-report>Denunciar</button>'}</li>`;
+      return `<li${message.mine?' class="mine"':window.Moderation?` data-social-message="${escape(message.id)}"`:''}><span class="sr-only">${message.mine?t('Tú: '):t('Tu amigo: ')}</span>${escape(message.text)}${when}${message.mine||message.id!==touched?'':'<button type="button" class="social-report" data-social-report>'+t('Denunciar')+'</button>'}</li>`;
     };
-    const markup=list.length?list.map(item).join(''):'<li>Todavía no hay mensajes. Saluda o rétale a un duelo.</li>';
+    const markup=list.length?list.map(item).join(''):`<li>${t('Todavía no hay mensajes. Saluda o rétale a un duelo.')}</li>`;
     if(markup===messages.markup)return;
     messages.innerHTML=markup;messages.markup=markup;
     if(nearBottom)messages.scrollTop=messages.scrollHeight;
@@ -380,28 +381,28 @@
   // Si el mensaje no sale, el duelo se cancela: nadie va a entrar en él.
   async function challenge(player,game){
     if(busy)return;
-    if(!window.Duel?.create){say('Los duelos no están disponibles ahora mismo.');return}
-    busy=true;say(`Creando el duelo para ${player.name}…`);
+    if(!window.Duel?.create){say(t('Los duelos no están disponibles ahora mismo.'));return}
+    busy=true;say(t`Creando el duelo para ${player.name}…`);
     let made=null;
     try{made=await window.Duel.create({game,rival:player.name})}catch{}
-    if(!made?.code){busy=false;say(made?.error||'No se ha podido crear el duelo.');return}
+    if(!made?.code){busy=false;say(made?.error||t('No se ha podido crear el duelo.'));return}
     const data=await call('retar',{id:player.id,game,code:made.code,message:crypto.randomUUID()});
     busy=false;picking=null;chatGames.hidden=true;
-    if(!data.ok){await Promise.resolve(window.Duel.cancel?.()).catch(()=>{});say(data.error||'No se ha podido enviar el reto.');paintDrawer();return}
+    if(!data.ok){await Promise.resolve(window.Duel.cancel?.()).catch(()=>{});say(data.error||t('No se ha podido enviar el reto.'));paintDrawer();return}
     drawer.close();
   }
   // Entra en el duelo de un reto. Si sale bien, el cajón se cierra y queda el duelo a la vista.
   async function joinDuel(code){
     if(busy)return;
-    if(!window.Duel?.join){say('Los duelos no están disponibles ahora mismo.');return}
-    busy=true;say('Entrando en el duelo…');
+    if(!window.Duel?.join){say(t('Los duelos no están disponibles ahora mismo.'));return}
+    busy=true;say(t('Entrando en el duelo…'));
     const stop=await late(code);
     if(stop){busy=false;say(stop);if(stop===GONE){refreshList();refreshChat()}return}
     const reto=friends.map(liveReto).find(one=>one?.code===code);
     let result=null;
     try{result=await window.Duel.join(code)}catch{}
     busy=false;
-    if(!result||result.error){say(result?.error||'No se ha podido entrar en el duelo.');return}
+    if(!result||result.error){say(result?.error||t('No se ha podido entrar en el duelo.'));return}
     setAside(reto);drawer.close();
   }
 
@@ -457,7 +458,7 @@
     const game=event.target.closest('[data-social-game]');
     if(game){const target=friends.find(entry=>entry.id===game.dataset.friend)||friend;if(target)challenge(target,game.dataset.socialGame)}
     const join=event.target.closest('[data-social-join]');
-    if(join){const reto=liveReto(friends.find(entry=>entry.id===join.dataset.socialJoin)||{});if(reto)joinDuel(reto.code);else say('Ese reto ya ha caducado.')}
+    if(join){const reto=liveReto(friends.find(entry=>entry.id===join.dataset.socialJoin)||{});if(reto)joinDuel(reto.code);else say(t('Ese reto ya ha caducado.'))}
     const joinCode=event.target.closest('[data-social-join-code]');
     if(joinCode)joinDuel(joinCode.dataset.socialJoinCode);
     // Solicitudes por nombre: aceptar la recibida; rechazarla, o cancelar la enviada.
@@ -475,10 +476,10 @@
     if(event.target.closest('[data-social-dismiss]')){forgetInvite();refreshList()}
     if(event.target.closest('[data-social-copy]')){
       const link=$('#social-link');link.select();
-      navigator.clipboard?.writeText(link.value)?.then(()=>say('Enlace copiado.'),()=>say('Copia el enlace seleccionado.'))??say('Copia el enlace seleccionado.');
+      navigator.clipboard?.writeText(link.value)?.then(()=>say(t('Enlace copiado.')),()=>say(t('Copia el enlace seleccionado.')))??say(t('Copia el enlace seleccionado.'));
     }
     if(event.target.closest('[data-social-accept]'))mutate('agregar',{code:invite});
-    if(event.target.closest('[data-social-renew]')&&confirm('¿Renovar tu enlace? El anterior dejará de funcionar.'))mutate('renovar');
+    if(event.target.closest('[data-social-renew]')&&confirm(t('¿Renovar tu enlace? El anterior dejará de funcionar.')))mutate('renovar');
     // Denunciar: tocando un mensaje suyo o, desde debajo del chat, eligiéndolo en una lista.
     const bubble=event.target.closest('[data-social-message]'),about=message=>({target:{kind:'amigo',id:friend.id,...(message?{message:message.id}:{})},name:friend.name,text:message?.text||'',friend:true});
     if(bubble&&friend){
@@ -488,9 +489,9 @@
     }
     if(event.target.closest('[data-social-report-chat]')&&friend){
       const theirs=said.filter(message=>!message.mine&&message.kind!=='reto').slice(-20).reverse();
-      Moderation.pick('¿Qué quieres denunciar?',[{label:`Su apodo: ${friend.name}`,...about()},...theirs.map(message=>({label:`«${message.text.length>90?message.text.slice(0,88)+'…':message.text}»`,...about(message)}))]);
+      Moderation.pick(t('¿Qué quieres denunciar?'),[{label:t`Su apodo: ${friend.name}`,...about()},...theirs.map(message=>({label:t`«${message.text.length>90?message.text.slice(0,88)+'…':message.text}»`,...about(message)}))]);
     }
-    if(event.target.closest('[data-social-block]')&&friend&&confirm('¿Bloquear esta amistad? Se borrará vuestra conversación y dejaréis de aparecer en la lista del otro.'))mutate('bloquear',{id:friend.id});
+    if(event.target.closest('[data-social-block]')&&friend&&confirm(t('¿Bloquear esta amistad? Se borrará vuestra conversación y dejaréis de aparecer en la lista del otro.')))mutate('bloquear',{id:friend.id});
   });
 
   async function mutate(action,extra={}){
@@ -510,7 +511,7 @@
       if(stale)await stale;
       await refreshList();
       if(serial!==generation||!drawer.open)return;
-      say(({activar:'Perfil de amigos activado.',agregar:'Amistad aceptada.',aceptar:'Amistad aceptada.',rechazar:asked?'Solicitud rechazada.':'Solicitud retirada.',renovar:'Enlace renovado.',privacidad:'Preferencia guardada.',bloquear:'Amistad bloqueada.'})[action]);
+      say(({activar:t('Perfil de amigos activado.'),agregar:t('Amistad aceptada.'),aceptar:t('Amistad aceptada.'),rechazar:asked?t('Solicitud rechazada.'):t('Solicitud retirada.'),renovar:t('Enlace renovado.'),privacidad:t('Preferencia guardada.'),bloquear:t('Amistad bloqueada.')})[action]);
     }else{
       if(action==='agregar'&&data.status===404){forgetInvite();paintDrawer()} // Ese enlace ya no vale: fuera la invitación.
       say(data.error);

@@ -1,0 +1,305 @@
+{
+  "es": "Nombra una prenda o accesorio con emoji oficial",
+  "title": "Name a piece of clothing or accessory that has an official emoji",
+  "description": "Any garment, shoe or accessory with its own emoji counts. Things only seen on a person, like the turban, don't.",
+  "answers": {
+    "camiseta": {
+      "name": "T-shirt",
+      "aliases": [
+        "tee",
+        "shirt"
+      ]
+    },
+    "gafas": {
+      "name": "glasses",
+      "aliases": [
+        "eyeglasses",
+        "spectacles"
+      ]
+    },
+    "gorra": {
+      "name": "baseball cap",
+      "aliases": [
+        "cap",
+        "billed cap"
+      ]
+    },
+    "pantalones vaqueros": {
+      "name": "jeans",
+      "aliases": [
+        "pants",
+        "trousers",
+        "denim"
+      ]
+    },
+    "vestido": "dress",
+    "abrigo": {
+      "name": "coat",
+      "aliases": [
+        "jacket"
+      ]
+    },
+    "anillo": "ring",
+    "bañador": {
+      "name": "one-piece swimsuit",
+      "aliases": [
+        "swimsuit",
+        "bathing suit",
+        "swimming costume"
+      ]
+    },
+    "bikini": "bikini",
+    "bolso": "handbag",
+    "bufanda": "scarf",
+    "calcetines": {
+      "name": "socks",
+      "aliases": [
+        "sock"
+      ]
+    },
+    "chancla": {
+      "name": "flip-flop",
+      "aliases": [
+        "thong sandal"
+      ]
+    },
+    "corbata": {
+      "name": "tie",
+      "aliases": [
+        "necktie",
+        "dress shirt",
+        "shirt and tie"
+      ]
+    },
+    "guantes": "gloves",
+    "mochila": {
+      "name": "backpack",
+      "aliases": [
+        "rucksack",
+        "school bag",
+        "knapsack"
+      ]
+    },
+    "zapatilla deportiva": {
+      "name": "sneaker",
+      "aliases": [
+        "running shoe",
+        "tennis shoe",
+        "trainer",
+        "athletic shoe"
+      ]
+    },
+    "abanico abierto": {
+      "name": "folding hand fan",
+      "aliases": [
+        "fan",
+        "hand fan"
+      ]
+    },
+    "bailarina": {
+      "name": "ballet flat",
+      "aliases": [
+        "flat shoe",
+        "flats"
+      ]
+    },
+    "bata de laboratorio": "lab coat",
+    "birrete": {
+      "name": "graduation cap",
+      "aliases": [
+        "mortarboard"
+      ]
+    },
+    "blusa": {
+      "name": "blouse",
+      "aliases": [
+        "woman's clothes"
+      ]
+    },
+    "bolsas de compras": {
+      "name": "shopping bags",
+      "aliases": [
+        "shopping bag"
+      ]
+    },
+    "bolso de mano": {
+      "name": "clutch bag",
+      "aliases": [
+        "clutch",
+        "pouch"
+      ]
+    },
+    "bota de mujer": {
+      "name": "woman's boot",
+      "aliases": [
+        "boot"
+      ]
+    },
+    "bota de senderismo": {
+      "name": "hiking boot",
+      "aliases": [
+        "walking boot"
+      ]
+    },
+    "casco militar": {
+      "name": "military helmet",
+      "aliases": [
+        "helmet",
+        "army helmet"
+      ]
+    },
+    "chaleco de seguridad": {
+      "name": "safety vest",
+      "aliases": [
+        "vest",
+        "hi-vis vest",
+        "high-visibility vest"
+      ]
+    },
+    "corona": "crown",
+    "gafas de protección": {
+      "name": "goggles",
+      "aliases": [
+        "safety goggles"
+      ]
+    },
+    "gafas de sol": {
+      "name": "sunglasses",
+      "aliases": [
+        "shades"
+      ]
+    },
+    "kimono": "kimono",
+    "monedero": {
+      "name": "coin purse",
+      "aliases": [
+        "purse",
+        "wallet"
+      ]
+    },
+    "pantalones cortos": "shorts",
+    "peineta": {
+      "name": "hair pick",
+      "aliases": [
+        "comb",
+        "afro pick"
+      ]
+    },
+    "piedra preciosa": {
+      "name": "gemstone",
+      "aliases": [
+        "gem",
+        "diamond",
+        "jewel"
+      ]
+    },
+    "pintalabios": "lipstick",
+    "ropa interior": {
+      "name": "underwear",
+      "aliases": [
+        "briefs",
+        "underpants",
+        "panties",
+        "boxers"
+      ]
+    },
+    "rosario": {
+      "name": "prayer beads",
+      "aliases": [
+        "rosary",
+        "necklace"
+      ]
+    },
+    "sandalia de mujer": {
+      "name": "woman's sandal",
+      "aliases": [
+        "sandal"
+      ]
+    },
+    "sombrero de copa": {
+      "name": "top hat",
+      "aliases": [
+        "hat"
+      ]
+    },
+    "sombrero de mujer": {
+      "name": "woman's hat",
+      "aliases": [
+        "sun hat"
+      ]
+    },
+    "zapatillas de ballet": {
+      "name": "ballet shoes",
+      "aliases": [
+        "pointe shoes",
+        "ballet slippers"
+      ]
+    },
+    "zapato de hombre": {
+      "name": "man's shoe",
+      "aliases": [
+        "shoe",
+        "dress shoe",
+        "loafer"
+      ]
+    },
+    "zapato de tacón": {
+      "name": "high-heeled shoe",
+      "aliases": [
+        "high heel",
+        "heels",
+        "stiletto"
+      ]
+    },
+    "casco con una cruz blanca": {
+      "name": "rescue worker's helmet",
+      "aliases": [
+        "rescue helmet"
+      ]
+    },
+    "sari": {
+      "name": "sari",
+      "aliases": [
+        "saree"
+      ]
+    },
+    "reloj": {
+      "name": "watch",
+      "aliases": [
+        "wristwatch"
+      ]
+    },
+    "paraguas": {
+      "name": "umbrella",
+      "aliases": [
+        "parasol"
+      ]
+    },
+    "camiseta sin mangas": {
+      "name": "running shirt",
+      "aliases": [
+        "tank top",
+        "singlet"
+      ]
+    },
+    "uniforme de artes marciales": {
+      "name": "martial arts uniform",
+      "aliases": [
+        "karate gi",
+        "gi",
+        "judo gi",
+        "karate uniform"
+      ]
+    },
+    "lazo": {
+      "name": "ribbon",
+      "aliases": [
+        "bow"
+      ]
+    }
+  },
+  "sources": [
+    "Unicode Emoji 18.0: official emoji list",
+    "CLDR 49.1: Spanish emoji names"
+  ]
+}

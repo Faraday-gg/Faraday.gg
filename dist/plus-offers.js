@@ -1,15 +1,16 @@
 // Oferta común de Plus: las cuotas y el acceso siguen decidiéndose en el servidor.
 (()=>{
+  const t=window.I18n?.de('plus-offers')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
   const modes=new Map([
-    ['home',{title:'Una ronda más.',description:'Partidas extra sin anuncios.'}],
-    ['daily',{title:'¿Te has quedado con ganas de más?',description:'El reto de hoy ya está completo. Mañana tendrás tres preguntas nuevas; mientras, sigue explorando Faraday.'}],
-    ['trends',{title:'¿Y si la siguiente fuera tu mejor curva?',description:'Quédate con las ganas de jugar, sin las pausas. Descubre las opciones de Plus para Traza.'}],
-    ['duel',{title:'Que la revancha no se quede para mañana.',description:'Descubre Plus y sigue buscando tu mejor duelo.'}],
-    ['duel3',{title:'La próxima ronda os espera a los tres.',description:'Más preguntas, más rivales y otra oportunidad de remontar. Descubre las opciones de Plus.'}],
-    ['ranked',{title:'Tu próxima victoria aún está por jugar.',description:'Sigue poniendo a prueba tu intuición. Descubre las opciones de Plus para los duelos.'}],
-    ['practice',{title:'La práctica no tiene por qué acabar aquí.',description:'Otra oportunidad de afinar tu intuición con Faraday-bot. Descubre las opciones de Plus.'}]
+    ['home',{title:t('Una ronda más.'),description:t('Partidas extra sin anuncios.')}],
+    ['daily',{title:t('¿Te has quedado con ganas de más?'),description:t('El reto de hoy ya está completo. Mañana tendrás tres preguntas nuevas; mientras, sigue explorando Faraday.')}],
+    ['trends',{title:t('¿Y si la siguiente fuera tu mejor curva?'),description:t('Quédate con las ganas de jugar, sin las pausas. Descubre las opciones de Plus para Traza.')}],
+    ['duel',{title:t('Que la revancha no se quede para mañana.'),description:t('Descubre Plus y sigue buscando tu mejor duelo.')}],
+    ['duel3',{title:t('La próxima ronda os espera a los tres.'),description:t('Más preguntas, más rivales y otra oportunidad de remontar. Descubre las opciones de Plus.')}],
+    ['ranked',{title:t('Tu próxima victoria aún está por jugar.'),description:t('Sigue poniendo a prueba tu intuición. Descubre las opciones de Plus para los duelos.')}],
+    ['practice',{title:t('La práctica no tiene por qué acabar aquí.'),description:t('Otra oportunidad de afinar tu intuición con Faraday-bot. Descubre las opciones de Plus.')}]
   ]);
-  const generic={title:'¿Te apetece seguir jugando?',description:'Descubre Faraday Plus y consulta las ventajas disponibles para esta modalidad.'};
+  const generic={title:t('¿Te apetece seguir jugando?'),description:t('Descubre Faraday Plus y consulta las ventajas disponibles para esta modalidad.')};
   const duelModes=new Set(['duel','duel3','ranked','practice']);
   const escape=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const integer=value=>Number.isSafeInteger(value)&&value>=0?value:null;
@@ -25,13 +26,13 @@
     // Con cuenta guardada, hasta que el servidor diga si es Plus no se pinta la oferta (evita que aparezca y se esconda).
     const plus=window.FaradayApp?.plus===false||(typeof options.plus==='boolean'?options.plus:!!offer.plus||!!offer.pending); // En la app no hay ofertas.
     const quota=limit!==null&&remaining!==null
-      ?exhausted?`Has usado los ${limit} duelos gratuitos de hoy.`:`Hoy te quedan ${Math.min(limit,remaining)} de ${limit} duelos gratuitos.`
-      :exhausted?'Has llegado al límite gratuito de hoy.':'';
-    const quotaText=duelModes.has(mode)&&quota?`${quota} El cupo se comparte entre duelos, clasificatorias y práctica.`:
-      !duelModes.has(mode)&&limit!==null&&remaining!==null?`Hoy te quedan ${Math.min(limit,remaining)} de ${limit} partidas gratuitas.`:'';
-    const note=offer.enabled?(offer.price?`${offer.price} · renovación automática · cancela cuando quieras`:'Consulta el precio y las condiciones en tu perfil.'):
-      offer.linked?'La contratación todavía no está disponible. Consulta las ventajas en tu perfil.':'Entra con tu cuenta para consultar las ventajas y la disponibilidad.';
-    const value={mode,plus,title:copy.title,description:copy.description,benefits:copy.benefits??(mode==='home'?'':'Partidas extra sin anuncios con Plus. Consulta las ventajas actuales en tu perfil.'),cta:offer.enabled?(copy.cta||'Ver opciones de Plus'):'Descubrir Plus',note,quota:quotaText,
+      ?exhausted?t`Has usado los ${limit} duelos gratuitos de hoy.`:t`Hoy te quedan ${Math.min(limit,remaining)} de ${limit} duelos gratuitos.`
+      :exhausted?t('Has llegado al límite gratuito de hoy.'):'';
+    const quotaText=duelModes.has(mode)&&quota?`${quota} ${t('El cupo se comparte entre duelos, clasificatorias y práctica.')}`:
+      !duelModes.has(mode)&&limit!==null&&remaining!==null?t`Hoy te quedan ${Math.min(limit,remaining)} de ${limit} partidas gratuitas.`:'';
+    const note=offer.enabled?(offer.price?t`${offer.price} · renovación automática · cancela cuando quieras`:t('Consulta el precio y las condiciones en tu perfil.')):
+      offer.linked?t('La contratación todavía no está disponible. Consulta las ventajas en tu perfil.'):t('Entra con tu cuenta para consultar las ventajas y la disponibilidad.');
+    const value={mode,plus,title:copy.title,description:copy.description,benefits:copy.benefits??(mode==='home'?'':t('Partidas extra sin anuncios con Plus. Consulta las ventajas actuales en tu perfil.')),cta:offer.enabled?(copy.cta||t('Ver opciones de Plus')):t('Descubrir Plus'),note,quota:quotaText,
       compact:options.compact===true,limit,remaining,exhausted,snapshot:typeof options.plus==='boolean'?options.plus:null};
     value.key=fingerprint(value);return value;
   }
@@ -100,13 +101,13 @@
   const beforeLaunch=()=>/^(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+)$/.test(window.location?.hostname||'');
   // Qué cambia Plus en cada juego: solo lo que ya hace el servidor (decisiones 0076 y 0099).
   const SHEETS={
-    daily:['Reto diario','Tres preguntas más, del tirón.',()=>'Cada reto extra empieza con un anuncio. Con Plus entras directo, las veces que quieras.'],
-    trends:['Traza','La siguiente curva, sin pausa.',()=>'Cada tanda extra de tres gráficas empieza con un anuncio. Con Plus, una curva detrás de otra.'],
-    ascension:['Ascensión','Otra subida, sin cuenta atrás.',()=>'Cada práctica empieza con un anuncio. Con Plus despegas al momento.'],
-    'archivo-vivo':['Archivo Vivo','Otras tres fotos, ahora mismo.',()=>'Cada partida extra empieza con un anuncio. Con Plus sigues mirando sin parar.'],
-    duel:['Duelos','La revancha, sin hacer cola.',()=>`Gratis tienes ${window.Progress?.REWARD?.freeDuels??5} duelos al día y, después, un anuncio por cada uno. Con Plus no hay tope.`]
+    daily:[t('Reto diario'),t('Tres preguntas más, del tirón.'),()=>t('Cada reto extra empieza con un anuncio. Con Plus entras directo, las veces que quieras.')],
+    trends:[t('Traza'),t('La siguiente curva, sin pausa.'),()=>t('Cada tanda extra de tres gráficas empieza con un anuncio. Con Plus, una curva detrás de otra.')],
+    ascension:[t('Ascensión'),t('Otra subida, sin cuenta atrás.'),()=>t('Cada práctica empieza con un anuncio. Con Plus despegas al momento.')],
+    'archivo-vivo':[t('Archivo Vivo'),t('Otras tres fotos, ahora mismo.'),()=>t('Cada partida extra empieza con un anuncio. Con Plus sigues mirando sin parar.')],
+    duel:[t('Duelos'),t('La revancha, sin hacer cola.'),()=>t`Gratis tienes ${window.Progress?.REWARD?.freeDuels??5} duelos al día y, después, un anuncio por cada uno. Con Plus no hay tope.`]
   };
-  const sheetOf=mode=>SHEETS[duelModes.has(mode)?'duel':mode]||['Faraday','Otra partida, sin esperar.',()=>'Cada partida extra empieza con un anuncio. Con Plus empieza al momento.'];
+  const sheetOf=mode=>SHEETS[duelModes.has(mode)?'duel':mode]||['Faraday',t('Otra partida, sin esperar.'),()=>t('Cada partida extra empieza con un anuncio. Con Plus empieza al momento.')];
   const span=seconds=>{const minutes=Math.floor(seconds/60),rest=seconds%60;return [minutes?`${minutes}\u00a0min`:'',rest||!minutes?`${rest}\u00a0s`:''].filter(Boolean).join(' ')};
   // ¿Se le puede enseñar hoy? Lo que depende de la persona; el turno y las 24 h los lleva el gestor.
   function fit(){
@@ -122,7 +123,7 @@
     return data&&(data.enabled||beforeLaunch())&&Object.keys(data.labels||{}).length&&fit()?data:null;
   }
   let sheet=null,answer=null,chosen='year',shown=0,below=null; // below = la entrada del historial del juego que tiene debajo.
-  const note=data=>data.enabled?`${data.labels[chosen]}, IVA incluido. Se renueva sola y se cancela cuando quieras.`:'Todavía no se puede contratar: estos serán sus precios, con IVA incluido.';
+  const note=data=>data.enabled?t`${data.labels[chosen]}, IVA incluido. Se renueva sola y se cancela cuando quieras.`:t('Todavía no se puede contratar: estos serán sus precios, con IVA incluido.');
   function close(value){const done=answer;answer=null;if(sheet?.open)sheet.close();done?.(value)}
   // Devuelve 'plus', 'gratis', 'cerrar' (la X, Escape o el fondo), 'fuera' (se cerró sola) o 'nada' (no llegó a abrirse).
   function open(view){
@@ -144,12 +145,12 @@
     const {labels,saving}=view.data,ids=Object.keys(labels);chosen=ids.includes('year')?'year':ids[0];sheet.view=view;
     sheet.innerHTML=`<div class="plus-hoja-caja">
       <div class="plus-hoja-cara">${window.PlusPage?.avatar?.()||''}<p><span class="plus-offer-badge">FARADAY PLUS</span><b>${escape(view.game)}</b></p>
-        <button type="button" class="plus-hoja-cerrar" data-hoja="cerrar" aria-label="Cerrar"><i class="icon-x" aria-hidden="true"></i></button></div>
+        <button type="button" class="plus-hoja-cerrar" data-hoja="cerrar" aria-label="${t('Cerrar')}"><i class="icon-x" aria-hidden="true"></i></button></div>
       <h2 id="plus-hoja-titulo" tabindex="-1">${escape(view.title)}</h2>
       <p id="plus-hoja-texto">${escape(view.text)}</p>
-      ${ids.length>1?`<fieldset class="plus-hoja-planes"><legend class="sr-only">Elige tu plan</legend>${ids.map(id=>`<label class="plus-hoja-plan"><input type="radio" name="plus-hoja-plan" value="${id}"${id===chosen?' checked':''}>
-        <span><small>${id==='year'?'Anual':'Mensual'}${id==='year'&&saving>0?` · ahorra ${saving}\u00a0%`:''}</small><b>${escape(labels[id])}</b></span></label>`).join('')}</fieldset>`:''}
-      <div class="plus-hoja-salidas"><button type="button" class="game-primary" data-hoja="plus">${escape(view.data.enabled?view.yes:'Ver Plus')}</button>
+      ${ids.length>1?`<fieldset class="plus-hoja-planes"><legend class="sr-only">${t('Elige tu plan')}</legend>${ids.map(id=>`<label class="plus-hoja-plan"><input type="radio" name="plus-hoja-plan" value="${id}"${id===chosen?' checked':''}>
+        <span><small>${id!=='year'?t('Mensual'):saving>0?t`Anual · ahorra ${saving}\u00a0%`:t('Anual')}</small><b>${escape(labels[id])}</b></span></label>`).join('')}</fieldset>`:''}
+      <div class="plus-hoja-salidas"><button type="button" class="game-primary" data-hoja="plus">${escape(view.data.enabled?view.yes:t('Ver Plus'))}</button>
         <button type="button" class="game-secondary" data-hoja="gratis">${escape(view.free)}</button></div>
       <small class="plus-hoja-nota" data-hoja-nota>${escape(note(view.data))}</small></div>`;
     try{sheet.showModal()}catch{return Promise.resolve('nada')}
@@ -177,13 +178,13 @@
       async mostrar(ctx){
         const data=await priced(),waited=window.Momentos.estado().anuncios7;
         if(!data||waited.veces<WAITS||!window.Momentos.libre(ctx.modo))return 'nada';
-        const said=await open({game:sheetOf(ctx.variante||ctx.modo)[0],title:`Esta semana has esperado ${span(waited.segundos)} de anuncios.`,text:'Con Plus, nada: cada partida extra empieza al momento.',yes:'Ver Plus',free:'Seguir gratis',data});
+        const said=await open({game:sheetOf(ctx.variante||ctx.modo)[0],title:t`Esta semana has esperado ${span(waited.segundos)} de anuncios.`,text:t('Con Plus, nada: cada partida extra empieza al momento.'),yes:t('Ver Plus'),free:t('Seguir gratis'),data});
         if(said==='plus')buy(ctx.variante||ctx.modo);
         return said==='plus'?'si':said==='nada'?'nada':said==='fuera'?'visto':'no';
       },
       async limite({modo,gratis,vale}){
         const data=await priced();if(!data||vale&&!vale())return 'nada';
-        const [game,title,text]=sheetOf(modo),said=await open({game,title,text:text(),yes:'Seguir sin esperas con Plus',free:gratis?.texto||'Seguir gratis',data});
+        const [game,title,text]=sheetOf(modo),said=await open({game,title,text:text(),yes:t('Seguir sin esperas con Plus'),free:gratis?.texto||t('Seguir gratis'),data});
         if(said==='plus')buy(modo);
         return said==='fuera'?'cerrar':said;
       },

@@ -1,7 +1,8 @@
 // Archivo de retos (decisión 0016): un calendario por meses con la puntuación de cada día jugado y un «Reto sorpresa».
 // Se abre desde la portada y desde el menú del juego. Usa las variables globales de app.js (DAYS, todayKey, getGuesses…).
-const ARC_MONTH = new Intl.DateTimeFormat('es-ES',{month:'long',timeZone:'UTC'});
-const ARC_WEEKDAY = new Intl.DateTimeFormat('es-ES',{weekday:'long',timeZone:'UTC'});
+const tArchive=window.I18n?.de('archive')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
+const ARC_MONTH = new Intl.DateTimeFormat(window.I18n?.locale||'es-ES',{month:'long',timeZone:'UTC'});
+const ARC_WEEKDAY = new Intl.DateTimeFormat(window.I18n?.locale||'es-ES',{weekday:'long',timeZone:'UTC'});
 const ARC_DICE = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="7" fill="currentColor"/><g fill="var(--arc-pip,#202630)"><circle cx="10.5" cy="10.5" r="2.4"/><circle cx="21.5" cy="10.5" r="2.4"/><circle cx="16" cy="16" r="2.4"/><circle cx="10.5" cy="21.5" r="2.4"/><circle cx="21.5" cy="21.5" r="2.4"/></g></svg>';
 const archives = [];
 const monthKey = (id) => id.slice(0,7);
@@ -26,23 +27,23 @@ function dayScore(day){
   }
   try{const saved=Number(localStorage.getItem(key));return saved>=1?saved:0}catch{return 0}
 }
-const shortTimes = (value) => value===Infinity?'—':value?new Intl.NumberFormat('es-ES',value<1000?{maximumFractionDigits:value<10?1:0}:{notation:'compact',maximumFractionDigits:0}).format(value).replace(/\s/g,' ')+'×':'✓';
+const shortTimes = (value) => value===Infinity?'—':value?new Intl.NumberFormat(window.I18n?.locale||'es-ES',value<1000?{maximumFractionDigits:value<10?1:0}:{notation:'compact',maximumFractionDigits:0}).format(value).replace(/\s/g,' ')+'×':'✓';
 
 function createArchive(container,{compact=false}={}){
   const state={container,compact,month:monthKey(todayKey),visible:false,rolling:false,direction:0};
   container.classList.add('arc');if(compact)container.classList.add('arc-compact');
   container.innerHTML=`<div class="arc-top">
-    <div class="arc-progress"><p><strong data-arc-played>0</strong> de <span data-arc-total>0</span> <span class="arc-progress-label">retos jugados</span></p><div class="arc-bar" aria-hidden="true"><i data-arc-fill></i></div></div>
-    <button class="arc-dice" type="button" data-arc-random><span class="arc-dice-icon">${ARC_DICE}</span><span>Reto sorpresa</span></button>
+    <div class="arc-progress"><p>${tArchive('<strong data-arc-played>0</strong> de <span data-arc-total>0</span> <span class="arc-progress-label">retos jugados</span>')}</p><div class="arc-bar" aria-hidden="true"><i data-arc-fill></i></div></div>
+    <button class="arc-dice" type="button" data-arc-random><span class="arc-dice-icon">${ARC_DICE}</span><span>${tArchive('Reto sorpresa')}</span></button>
   </div>
   <div class="arc-month">
-    <button class="arc-nav" type="button" data-arc-step="-1" aria-label="Mes anterior">←</button>
+    <button class="arc-nav" type="button" data-arc-step="-1" aria-label="${tArchive('Mes anterior')}">←</button>
     <h3 class="arc-month-name" aria-live="polite"></h3>
-    <button class="arc-nav" type="button" data-arc-step="1" aria-label="Mes siguiente">→</button>
+    <button class="arc-nav" type="button" data-arc-step="1" aria-label="${tArchive('Mes siguiente')}">→</button>
   </div>
-  <div class="arc-weekdays" aria-hidden="true"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+  <div class="arc-weekdays" aria-hidden="true"><span>${tArchive('L')}</span><span>${tArchive('M')}</span><span>${tArchive('X')}</span><span>${tArchive('J')}</span><span>${tArchive('V')}</span><span>${tArchive('S')}</span><span>${tArchive('D')}</span></div>
   <div class="arc-grid" data-arc-grid></div>
-  <div class="arc-legend" aria-hidden="true"><span><i class="arc-key-done"></i>Jugado</span><span><i class="arc-key-open"></i>Por jugar</span><span><i class="arc-key-today"></i>Hoy</span></div>
+  <div class="arc-legend" aria-hidden="true"><span><i class="arc-key-done"></i>${tArchive('Jugado')}</span><span><i class="arc-key-open"></i>${tArchive('Por jugar')}</span><span><i class="arc-key-today"></i>${tArchive('Hoy')}</span></div>
   <div class="arc-peek" data-arc-peek aria-live="polite"></div>`;
   container.addEventListener('click',event=>{
     const step=event.target.closest('[data-arc-step]');
@@ -81,9 +82,10 @@ function renderArchive(state){
     if(!day){cells.push(`<span class="arc-cell arc-tile arc-off" style="--i:${i}"><span class="arc-n">${n}</span></span>`);continue}
     const value=dayScore(day),done=value!==null,today=id===todayKey;
     const dots=categoriesOf(day).map(key=>`<i class="cat-${window.CATEGORIES?.[key]?.color||'paper'}"></i>`).join('');
-    const label=`Reto número ${editionNumber(id)}, ${prettyDate(id)}${today?', el de hoy':''}${done?(value===Infinity?', jugado, con preguntas sin responder':`, jugado: ${shortTimes(value)}`):', sin jugar'}`;
+    const which=today?tArchive`Reto número ${editionNumber(id)}, ${prettyDate(id)}, el de hoy`:tArchive`Reto número ${editionNumber(id)}, ${prettyDate(id)}`;
+    const label=!done?tArchive`${which}, sin jugar`:value===Infinity?tArchive`${which}, jugado, con preguntas sin responder`:tArchive`${which}, jugado: ${shortTimes(value)}`;
     const big=value>=1000&&value<Infinity; // «247 mil» y «891 M» van sin «×»: con él no caben en la casilla.
-    cells.push(`<button type="button" class="arc-cell arc-tile ${done?'arc-done':'arc-open'}${today?' arc-today':''}" data-date="${id}" style="--i:${i}" aria-label="${label}"><span class="arc-n">${n}</span>${done?`<b class="arc-score${big?' is-big':''}">${big?shortTimes(value).slice(0,-1):shortTimes(value)}</b>`:`<span class="arc-dots" aria-hidden="true">${dots}</span>`}${today?'<span class="arc-flag">Hoy</span>':''}</button>`);
+    cells.push(`<button type="button" class="arc-cell arc-tile ${done?'arc-done':'arc-open'}${today?' arc-today':''}" data-date="${id}" style="--i:${i}" aria-label="${label}"><span class="arc-n">${n}</span>${done?`<b class="arc-score${big?' is-big':''}">${big?shortTimes(value).slice(0,-1):shortTimes(value)}</b>`:`<span class="arc-dots" aria-hidden="true">${dots}</span>`}${today?`<span class="arc-flag">${tArchive('Hoy')}</span>`:''}</button>`);
   }
   const grid=$in('[data-arc-grid]');
   grid.dataset.direction=state.direction<0?'prev':state.direction>0?'next':'';
@@ -94,12 +96,13 @@ function renderArchive(state){
 function renderPeek(state,id){
   const days=archiveDays(),peek=state.container.querySelector('[data-arc-peek]');
   const day=id?days.find(d=>d.id===id):[...days].reverse().find(d=>getGuesses(d).length<3);
-  if(!day){state.peekKey='';peek.innerHTML='<p class="arc-peek-done">Has jugado todo el archivo. Mañana, otro reto.</p>';return}
+  if(!day){state.peekKey='';peek.innerHTML=`<p class="arc-peek-done">${tArchive('Has jugado todo el archivo. Mañana, otro reto.')}</p>`;return}
   const done=getGuesses(day).length===3,today=day.id===todayKey,value=done?dayScore(day):null;
   // pointerover salta al pasar por cada elemento de la casilla: solo se redibuja si cambia el día o su estado.
   const key=`${day.id}|${done}|${!!id}`;if(key===state.peekKey)return;state.peekKey=key;
-  const kicker=id?(today?'El\u00a0de\u00a0hoy':done?'Ya\u00a0jugado':'Por\u00a0jugar'):'Te\u00a0espera';
-  peek.innerHTML=`<button type="button" class="arc-peek-card" data-date="${day.id}"><span class="arc-peek-kicker">${kicker}\u00a0· N.º\u00a0${editionNumber(day.id)}</span><strong>${titleCase(ARC_WEEKDAY.format(new Date(day.id+'T12:00:00Z')))} ${prettyDate(day.id).replace(/ de \d{4}$/,'')}</strong><span class="arc-peek-theme">${escapeHtml(day.theme||'')}</span><span class="arc-peek-icons" aria-hidden="true">${icons(day,'cat-icon')}</span><span class="arc-peek-go">${done?`${shortTimes(value)} · Repasar`:'Jugar'} <span aria-hidden="true">→</span></span></button>`;
+  const kicker=id?(today?tArchive('El\u00a0de\u00a0hoy'):done?tArchive('Ya\u00a0jugado'):tArchive('Por\u00a0jugar')):tArchive('Te\u00a0espera');
+  const weekday=titleCase(ARC_WEEKDAY.format(new Date(day.id+'T12:00:00Z'))),date=prettyDate(day.id).replace(/( de|,) \d{4}$/,'');
+  peek.innerHTML=`<button type="button" class="arc-peek-card" data-date="${day.id}"><span class="arc-peek-kicker">${tArchive`${kicker}\u00a0· N.º\u00a0${editionNumber(day.id)}`}</span><strong>${window.I18n?.idioma==='en'?`${weekday}, ${date}`:`${weekday} ${date}`}</strong><span class="arc-peek-theme">${escapeHtml(day.theme||'')}</span><span class="arc-peek-icons" aria-hidden="true">${icons(day,'cat-icon')}</span><span class="arc-peek-go">${done?tArchive`${shortTimes(value)} · Repasar`:tArchive('Jugar')} <span aria-hidden="true">→</span></span></button>`;
 }
 // Sonido de la ruleta (sound.js, mismo silencio y volumen que el resto del juego): un soplo al arrancar, un clic seco en
 // cada salto, que baja un poco de tono según se frena, y una campanilla al caer en el día elegido.

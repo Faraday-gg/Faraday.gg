@@ -1,0 +1,147 @@
+{
+  "id": "2027-03-13",
+  "theme": "Volcanoes, statuettes and pennies",
+  "questions": {
+    "jornada-2027-03-13-1": {
+      "revision": 1,
+      "tag": "Tower of volcanoes",
+      "title": "How many Vesuviuses would you have to stack to match the height of Ojos del Salado, the tallest volcano in the world?",
+      "detail": "It's on the border between Chile and Argentina, high in the Andes, and it's the one in the photo. We measure both from sea level. Don't try this at home, least of all in Naples.",
+      "unit": "Vesuviuses",
+      "math": "6,891 m ÷ 1,281 m = 5.4 Vesuviuses.",
+      "assumptions": "We use the height of Ojos del Salado validated by Chile's Military Geographic Institute in 2007. Other measurements give between 6,864 and 6,893 meters, and the result doesn't change. It's the tallest above sea level, not from its base.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Emol · Study confirms Aconcagua is the highest peak in the Americas",
+          "fact": "Ojos del Salado is 6,891 meters high, according to a measurement validated by Chile's Military Geographic Institute, and is the tallest volcano on the planet."
+        },
+        {
+          "title": "INGV · Vesuvius",
+          "fact": "Vesuvius is 1,281 meters above sea level."
+        }
+      ],
+      "reasoning": {
+        "heading": "The famous one is the small one",
+        "steps": [
+          "Ojos del Salado is the second-highest peak in the Americas, behind only Aconcagua: almost 7,000 meters.",
+          "Vesuvius is hugely famous, but it doesn't reach 1,300 meters.",
+          "You'd need 5.4. A volcano's fame doesn't go by the meter: Vesuvius had Pompeii next door."
+        ]
+      },
+      "calc": {
+        "intro": "We divide one height by the other.",
+        "rows": [
+          {
+            "label": "Height of Ojos del Salado",
+            "value": "6,891 m"
+          },
+          {
+            "label": "Height of Vesuvius",
+            "value": "÷ 1,281 m"
+          }
+        ],
+        "result": "Vesuviuses stacked"
+      },
+      "image": {
+        "alt": "The Ojos del Salado volcano, with patches of snow at the top, above a desert plain in the Andes"
+      }
+    },
+    "jornada-2027-03-13-2": {
+      "revision": 1,
+      "tag": "Reinforced shelving",
+      "title": "How many kilos do all the Oscar statuettes of Walt Disney, the person who has won the most, weigh together?",
+      "detail": "He took home 26 awards, but two weren't the statuette: one was a certificate and the other, a bronze bust. The 2027 ones are handed out around now, in case anyone wants to start catching up.",
+      "unit": "kg",
+      "math": "26 awards − 2 = 24 statuettes. At 3.86 kg each: 92.5 kg.",
+      "assumptions": "We count them all at today's weight, 8.5 pounds; until 1945 the size of the base varied. The Snow White award also came with seven miniature statuettes, which we don't weigh. Disney's websites speak of 32 awards because they add others won by his studio.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Guinness World Records · Most Oscars won, lifetime",
+          "fact": "Walt Disney won 26 awards between 1932 and 1969, more than anyone. The one for “Fantasia” was a certificate."
+        },
+        {
+          "title": "The Academy · Oscar Statuette",
+          "fact": "The statuette weighs 8.5 pounds, about 3.86 kg."
+        },
+        {
+          "title": "The Walt Disney Family Museum · Walt's Honorary Oscars",
+          "fact": "His Academy awards include the Irving G. Thalberg, which is a bronze bust."
+        }
+      ],
+      "reasoning": {
+        "heading": "They weigh as much as a person",
+        "steps": [
+          "Take away the certificate and the bust: 24 statuettes are left.",
+          "Each one weighs almost 4 kilos, like a cat. That's why more than one winner's arm shakes during the speech.",
+          "In all, 92.5 kilos. And we still haven't weighed the seven dwarfs."
+        ]
+      },
+      "calc": {
+        "intro": "We count the statuettes and put them on the scale.",
+        "rows": [
+          {
+            "label": "Walt Disney's awards",
+            "value": "26"
+          },
+          {
+            "label": "A certificate and a bust",
+            "value": "− 2"
+          },
+          {
+            "label": "Weight of one statuette",
+            "value": "× 3.8555 kg"
+          }
+        ],
+        "result": "Kilos of Oscars"
+      }
+    },
+    "jornada-2027-03-13-3": {
+      "revision": 1,
+      "tag": "Not worth a cent",
+      "title": "In 2025 the United States stopped making pennies, its one-cent coins, for circulation. How many cents did it cost to make each one?",
+      "detail": "Count the metal, the manufacturing, the Mint's overhead and the distribution. Even making money takes money.",
+      "unit": "cents",
+      "math": "2.32 for manufacturing + 0.67 for overhead + 0.03 for distribution = 3.02 cents.",
+      "assumptions": "This is the cost in fiscal year 2025, from October 2024 to September 2025, the latest annual report published as of late 2026. A year earlier it was 3.69 cents.",
+      "confidence": "Documented figure",
+      "sources": [
+        {
+          "title": "U.S. Treasury · Audit of the United States Mint's Financial Statements for Fiscal Year 2025",
+          "fact": "In fiscal year 2025, each penny cost 3.02 cents: 2.32 for manufacturing, 0.67 for overhead and 0.03 for distribution."
+        },
+        {
+          "title": "Federal Reserve Bank of St. Louis · When a Penny Costs More Than a Penny",
+          "fact": "The last penny for circulation was struck in Philadelphia on November 12, 2025."
+        }
+      ],
+      "reasoning": {
+        "heading": "The worst deal in the world",
+        "steps": [
+          "If it cost less than a cent, they'd still be making it. The clue is that it got retired.",
+          "Although it's almost all zinc, it has to be cut, struck and shipped: manufacturing alone is over two cents.",
+          "With the other costs it comes to 3.02 cents. Every new coin lost two, and they were made by the billion."
+        ]
+      },
+      "calc": {
+        "intro": "We add up what it cost to make and distribute it.",
+        "rows": [
+          {
+            "label": "Manufacturing",
+            "value": "2.32 cents"
+          },
+          {
+            "label": "Overhead",
+            "value": "+ 0.67 cents"
+          },
+          {
+            "label": "Distribution",
+            "value": "+ 0.03 cents"
+          }
+        ],
+        "result": "Cents per coin"
+      }
+    }
+  }
+}

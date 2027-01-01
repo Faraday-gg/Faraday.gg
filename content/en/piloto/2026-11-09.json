@@ -1,0 +1,142 @@
+{
+  "id": "2026-11-09",
+  "theme": "Plaza de España, the ISS, and The Last Supper",
+  "questions": {
+    "piloto-v3-2026-11-09-1": {
+      "revision": 1,
+      "tag": "Towel on the plaza",
+      "title": "How many beach towels would it take to cover the Plaza de España in Seville?",
+      "detail": "Cover the whole plaza, buildings included, with 100 × 150 cm towels, with no gaps or overlaps. The canal and the tiled benches stay underneath, well protected from the sun.",
+      "unit": "towels",
+      "math": "The Plaza de España covers about 50,000 m² in total. Each towel measures 1 × 1.5 m = 1.5 m². 50,000 ÷ 1.5 ≈ 33,333 towels.",
+      "assumptions": "We take the 50,000 m² for the full site published by Turismo de Sevilla, the city's tourist board, buildings included. The 100 × 150 cm towel is an assumption. We compare areas without counting trimming or overlaps.",
+      "confidence": "Approximate figure + calculation",
+      "sources": [
+        {
+          "title": "Turismo de Sevilla · Plaza de España",
+          "fact": "The plaza, designed for the Ibero-American Exposition of 1929, has a total area of 50,000 m²."
+        }
+      ],
+      "reasoning": {
+        "heading": "Every three square meters takes two towels",
+        "steps": [
+          "Turismo de Sevilla gives 50,000 m² for the whole plaza; the comparison covers the site's footprint, not each floor of the buildings separately.",
+          "A 100 × 150 cm towel measures 1 × 1.5 m; a pair covers 3 m². About 16,667 pairs fit in the total area: about 33,333 towels.",
+          "If you use 1 m² towels, the count goes up to 50,000. The area of each towel drives the result: going from 1 m² to 1.5 m² cuts it to two-thirds."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the site's total area by the area of one open towel.",
+        "rows": [
+          {
+            "label": "Total area of the site",
+            "value": "≈ 50,000 m²"
+          },
+          {
+            "label": "Area of a towel",
+            "value": "÷ (1 m × 1.5 m)"
+          }
+        ],
+        "result": "Towels"
+      },
+      "image": {
+        "alt": "Aerial view of the Plaza de España in Seville: the great semicircular brick building with its towers, the esplanade, and the fountain"
+      }
+    },
+    "piloto-v2-2": {
+      "revision": 2,
+      "tag": "Orbital deli",
+      "title": "How many Spanish hams would weigh as much as the International Space Station?",
+      "detail": "The largest object ever built in orbit, measured in the official unit of Spanish weddings: the cured leg of ham. Assume whole hams of 7 kg.",
+      "unit": "hams",
+      "math": "The ISS's reference mass is 419,725 kg. Divided by 7 kg per ham, that's approximately 60,000 hams.",
+      "assumptions": "We compare masses. Each ham weighs exactly 7 kg in our model; we're not claiming that's the universal weight of a ham.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "NASA · ISS: facts and figures",
+          "fact": "Mass of the station: 419,725 kg."
+        },
+        {
+          "title": "NASA · International Space Station",
+          "fact": "It's the largest human-made object ever to orbit the Earth. Its figures vary because cargo spacecraft come and go often."
+        }
+      ],
+      "reasoning": {
+        "heading": "Compare masses in the same unit",
+        "steps": [
+          "NASA's fact sheet gives 419,725 kg, about 420 metric tons. That mass can change as spacecraft and cargo dock or leave.",
+          "A metric ton holds a little over 140 hams of 7 kg. Another way to do it in your head: 420,000 ÷ 7 = 60,000.",
+          "Using the mass on the fact sheet, you get close to 59,961 equivalent hams. If they weighed 8 kg each, you'd need about 52,500; choosing the size of the ham matters more than fine-tuning the metric tons."
+        ]
+      },
+      "calc": {
+        "intro": "NASA publishes the station's mass; the weight of the ham is our assumption.",
+        "rows": [
+          {
+            "label": "Reference mass of the station",
+            "value": "419,725 kg"
+          },
+          {
+            "label": "Mass of each ham",
+            "value": "÷ 7 kg"
+          }
+        ],
+        "result": "Hams"
+      }
+    },
+    "piloto-v3-2026-11-09-3": {
+      "revision": 1,
+      "tag": "Renaissance sticky notes",
+      "title": "How many sticky notes would it take to cover Leonardo da Vinci's The Last Supper?",
+      "detail": "Cover the entire mural with classic 3 × 3 inch sticky notes (7.62 cm per side), with no gaps or overlaps. Only in your imagination: the refectory guards wouldn't approve.",
+      "unit": "notes",
+      "math": "The mural measures 460 × 880 cm: 404,800 cm². Each 7.62 × 7.62 cm note takes up 58.06 cm². 404,800 ÷ 58.06 ≈ 6,972 notes.",
+      "assumptions": "We treat the mural as a full rectangle, ignoring the door that was cut into its lower part. A 3 × 3 inch note, the typical size.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · The Last Supper (Leonardo)",
+          "fact": "The mural measures 460 × 880 cm."
+        },
+        {
+          "title": "Wikipedia · Post-it Note",
+          "fact": "The typical Post-it note measures 3 × 3 inches, although many sizes are sold today."
+        }
+      ],
+      "reasoning": {
+        "heading": "Big mural, small note",
+        "steps": [
+          "The mural fills the end wall of a convent dining hall: about 4 or 5 m tall and almost 9 wide. Let's say 4.5 × 9 = 40 m².",
+          "A sticky note is about 7.5 cm per side, a little under 60 cm². About 170 fit in a square meter: 40 × 170 ≈ 6,800 notes.",
+          "With the measured 460 × 880 cm and 7.62 cm notes, you get 6,972 notes: about 70 pads of 100."
+        ]
+      },
+      "calc": {
+        "intro": "The mural is enormous; a sticky note is a little 7.6 cm square.",
+        "rows": [
+          {
+            "label": "Height of the mural",
+            "value": "460 cm"
+          },
+          {
+            "label": "Width of the mural",
+            "value": "× 880 cm"
+          },
+          {
+            "label": "Area",
+            "value": "= 404,800 cm²"
+          },
+          {
+            "label": "One 7.62 × 7.62 cm note",
+            "value": "÷ 58.06 cm²"
+          }
+        ],
+        "result": "Notes"
+      },
+      "image": {
+        "alt": "Leonardo's The Last Supper on the refectory wall of Santa Maria delle Grazie, in Milan, with a door below that gives a sense of its size"
+      }
+    }
+  }
+}

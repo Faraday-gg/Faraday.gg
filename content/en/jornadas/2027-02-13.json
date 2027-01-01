@@ -1,0 +1,127 @@
+{
+  "id": "2027-02-13",
+  "theme": "Eternal love, parties and patience",
+  "questions": {
+    "jornada-2027-02-13-1": {
+      "revision": 1,
+      "tag": "The weight of love",
+      "title": "In 2015 Paris removed the padlocks that couples had left on a bridge. How many 1,500 kg cars did they weigh?",
+      "detail": "You'd snap on the padlock and throw the key into the Seine. One piece of railing had already collapsed under so much love.",
+      "unit": "cars",
+      "math": "45 metric tons of padlocks ÷ 1.5 = 30 cars.",
+      "assumptions": "The City of Paris speaks of almost 45 metric tons on the Pont des Arts. Guinness gives 45, but includes the padlocks from a neighboring bridge. We don't count the keys, which are still at the bottom of the river.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "City of Paris · The Pont des Arts gets a makeover",
+          "fact": "The padlocks loaded the Pont des Arts with almost 45 extra metric tons, and in 2015 the railings' wire mesh was replaced with glass panels."
+        },
+        {
+          "title": "Guinness World Records · Most love-locks removed from a bridge",
+          "fact": "The padlocks were removed from the Pont des Arts in June 2015. Together with those from the neighboring Pont de l'Archevêché, they weighed 45 metric tons."
+        }
+      ],
+      "reasoning": {
+        "heading": "Thirty cars hanging from a railing",
+        "steps": [
+          "A small padlock weighs less than an apple. The problem is that people left hundreds of thousands of them.",
+          "Ten metric tons would already be almost seven cars. There was more than four times that.",
+          "It came to 30 cars. Many of those romances probably didn't last as long as the padlock."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the padlocks by the weight of one car.",
+        "rows": [
+          {
+            "label": "Padlocks removed",
+            "value": "45 t"
+          },
+          {
+            "label": "One car",
+            "value": "÷ 1.5 t"
+          }
+        ],
+        "result": "Cars' worth of padlocks"
+      },
+      "image": {
+        "alt": "The railing of a bridge in Paris completely covered in colorful padlocks"
+      }
+    },
+    "jornada-2027-02-13-2-v2": {
+      "revision": 1,
+      "tag": "You too?",
+      "title": "Out of every 100 parties with 23 people, how many will have two guests who share a birthday?",
+      "detail": "It sounds like you'd need a lot more guests. Try it at your next dinner or in your classroom.",
+      "unit": "parties",
+      "math": "The second guest has 364 free days to avoid a match; the third, 363; and so on to the 23rd, with 343. The probability that nobody matches is 364 × 363 × … × 343 ÷ 365²²: 49.3%. In 50.7 out of every 100 parties, there is a match.",
+      "assumptions": "We assume births are spread evenly over every day and leave out February 29.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Birthday problem",
+          "fact": "With 23 people, the probability that two share a birthday is over 50%."
+        }
+      ],
+      "reasoning": {
+        "heading": "Don't look for your birthday, look for pairs",
+        "steps": [
+          "The trap is thinking about your own date. Any match between any two guests counts here.",
+          "With 23 people you can form 253 pairs, and each one has its own small chance.",
+          "There's a match in 50.7 out of every 100 parties: a coin toss. With 50 guests, it's almost certain. Get two cakes, just in case."
+        ]
+      },
+      "calc": {
+        "intro": "We work out how many parties have no match and subtract them.",
+        "rows": [
+          {
+            "label": "Parties",
+            "value": "100"
+          },
+          {
+            "label": "No matches: 364 × 363 × … × 343 ÷ 365²² × 100",
+            "value": "− 49.27"
+          }
+        ],
+        "result": "Parties with a match"
+      }
+    },
+    "jornada-2027-02-13-3": {
+      "revision": 1,
+      "tag": "Don't leave, it's almost over",
+      "title": "A concert that began in 2001 is still playing in a German church and will end in 2640. How many years does it have left?",
+      "detail": "It's a piece by John Cage called “As Slow as Possible.” When it's time to change notes, people travel to see it.",
+      "unit": "years",
+      "math": "2640 − 2027 = 613 years.",
+      "assumptions": "We assume the organ holds out and nobody gets bored. It lasts 639 years in total.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · As Slow as Possible",
+          "fact": "The Halberstadt concert began in 2001 and will end in 2640."
+        }
+      ],
+      "reasoning": {
+        "heading": "Save the encore for another century",
+        "steps": [
+          "Each note can sound for months or years. The latest change came in August 2026.",
+          "They've been playing for more than 25 years and haven't even reached the one-twentieth mark.",
+          "There are 613 years left. The first year and a half, by the way, was silence: the piece opens with a rest."
+        ]
+      },
+      "calc": {
+        "intro": "We subtract the current year from the final one.",
+        "rows": [
+          {
+            "label": "Year it ends",
+            "value": "2640"
+          },
+          {
+            "label": "Current year",
+            "value": "− 2027"
+          }
+        ],
+        "result": "Years of concert"
+      }
+    }
+  }
+}

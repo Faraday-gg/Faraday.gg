@@ -1,0 +1,124 @@
+{
+  "id": "2027-02-26",
+  "theme": "Messages, gunpowder and tea",
+  "questions": {
+    "jornada-2027-02-26-1": {
+      "revision": 1,
+      "tag": "Samurai, you've got a fax",
+      "title": "For how many years did the fax machine and the samurai exist at the same time?",
+      "detail": "The fax feels like something from an eighties office, but it's older than the telephone. The samurai stopped carrying swords in 1876.",
+      "unit": "years",
+      "math": "The first fax was patented in 1843. In 1876 samurai were banned from carrying swords: 33 years.",
+      "assumptions": "We take that ban as the end of the samurai. The first fax was an experimental machine with pendulums.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Fax",
+          "fact": "Alexander Bain patented his machine on May 27, 1843."
+        },
+        {
+          "title": "University of Tsukuba · The Budō Crisis",
+          "fact": "In 1876 came the edict that banned carrying swords in public, the symbol of the warrior class."
+        }
+      ],
+      "reasoning": {
+        "heading": "Two eras cross paths",
+        "steps": [
+          "Scotland's Alexander Bain invented a machine for sending drawings down a wire more than thirty years before the telephone.",
+          "In Japan, meanwhile, there were still warriors with two swords at their waist.",
+          "They overlapped for 33 years. Abraham Lincoln was alive too: he could have received a fax from a samurai."
+        ]
+      },
+      "calc": {
+        "intro": "We subtract the two dates.",
+        "rows": [
+          {
+            "label": "End of the samurai",
+            "value": "1876"
+          },
+          {
+            "label": "First fax",
+            "value": "− 1843"
+          }
+        ],
+        "result": "Years of overlap"
+      }
+    },
+    "jornada-2027-02-26-2-v2": {
+      "revision": 1,
+      "tag": "Valencia's alarm clock",
+      "title": "How many kilos of gunpowder did Valencia plan for the 19 midday mascletàs of its 2026 Fallas festival, one a day from March 1 to 19?",
+      "detail": "They aren't for watching but for hearing: firecrackers at two in the afternoon, in broad daylight, that you feel in your chest.",
+      "unit": "kg",
+      "math": "The first ten added up to 1,524.6 kg and the last nine, 1,940.5 kg. In total, 3,465 kg.",
+      "assumptions": "We only count the midday ones in the city hall square, using the kilos of pyrotechnic material in the city's 2026 program. It's what was planned: rain may have changed a show or two.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Ayuntamiento de València · Valencia will set off more than 7 metric tons of gunpowder this Fallas",
+          "fact": "It gives the kilos for each of the 19 mascletàs in the city hall square in 2026 and the total: 3,465.11 kilos of pyrotechnic material."
+        }
+      ],
+      "reasoning": {
+        "heading": "Music with a fuse",
+        "steps": [
+          "A mascletà lasts about six minutes and burns, at a rough guess, about 200 kilos of gunpowder.",
+          "Twenty days at 200 kilos would be 4,000. It's 19 days and not all of them reach that much, so it drops a little.",
+          "The program added up to 3,465 kilos, about 182 a day: the weight of more than two cars, in powder. The tourist taking a siesta isn't asleep anymore."
+        ]
+      },
+      "calc": {
+        "intro": "We add up the kilos planned for each day.",
+        "rows": [
+          {
+            "label": "Mascletàs from March 1 to 10",
+            "value": "1,524.633 kg"
+          },
+          {
+            "label": "Mascletàs from March 11 to 19",
+            "value": "+ 1,940.48 kg"
+          }
+        ],
+        "result": "Kilos of gunpowder"
+      }
+    },
+    "jornada-2027-02-26-3": {
+      "revision": 1,
+      "tag": "Keep calm",
+      "title": "How many cups of tea are drunk every second in the United Kingdom?",
+      "detail": "There's tea for celebrating, tea for bad news and tea for when you don't know what to say. In other words, always.",
+      "unit": "cups",
+      "math": "100 million cups a day ÷ 86,400 seconds = 1,157 per second.",
+      "assumptions": "Average over 24 hours. At three in the morning it probably drops a little.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "UK Tea & Infusions Association · Tea FAQs",
+          "fact": "About 100 million cups of tea are drunk in the United Kingdom every day."
+        }
+      ],
+      "reasoning": {
+        "heading": "A steady drizzle of tea",
+        "steps": [
+          "There are about 70 million inhabitants: almost a cup and a half per person per day, babies included.",
+          "In an hour, more than four million cups go down.",
+          "That's 1,157 per second. In the time it takes to say “milk?” another thousand are gone."
+        ]
+      },
+      "calc": {
+        "intro": "We spread a day's cups over its seconds.",
+        "rows": [
+          {
+            "label": "Cups a day",
+            "value": "100,000,000"
+          },
+          {
+            "label": "Seconds in a day",
+            "value": "÷ 86,400"
+          }
+        ],
+        "result": "Cups per second"
+      }
+    }
+  }
+}

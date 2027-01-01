@@ -1,0 +1,83 @@
+{
+  "es": "Nombra una selección del Mundial femenino de 2023",
+  "title": "Name a team from the 2023 Women's World Cup",
+  "description": "Find the 32 teams that played in the final tournament in Australia and New Zealand.",
+  "answers": {
+    "Australia": "Australia",
+    "España": "Spain",
+    "Estados Unidos": {
+      "name": "United States",
+      "aliases": [
+        "USA",
+        "US",
+        "America",
+        "United States of America",
+        "the States"
+      ]
+    },
+    "Inglaterra": "England",
+    "Nueva Zelanda": {
+      "name": "New Zealand",
+      "aliases": [
+        "Aotearoa"
+      ]
+    },
+    "Alemania": "Germany",
+    "Argentina": "Argentina",
+    "Brasil": "Brazil",
+    "Canadá": "Canada",
+    "Colombia": "Colombia",
+    "Francia": "France",
+    "Japón": "Japan",
+    "Países Bajos": {
+      "name": "Netherlands",
+      "aliases": [
+        "Holland",
+        "The Netherlands"
+      ]
+    },
+    "Suecia": "Sweden",
+    "China": "China",
+    "Corea del Sur": {
+      "name": "South Korea",
+      "aliases": [
+        "Republic of Korea",
+        "Korea"
+      ]
+    },
+    "Costa Rica": "Costa Rica",
+    "Dinamarca": "Denmark",
+    "Irlanda": {
+      "name": "Ireland",
+      "aliases": [
+        "Republic of Ireland"
+      ]
+    },
+    "Italia": "Italy",
+    "Marruecos": "Morocco",
+    "Nigeria": "Nigeria",
+    "Noruega": "Norway",
+    "Panamá": "Panama",
+    "Portugal": "Portugal",
+    "Sudáfrica": "South Africa",
+    "Suiza": "Switzerland",
+    "Filipinas": {
+      "name": "Philippines",
+      "aliases": [
+        "The Philippines"
+      ]
+    },
+    "Jamaica": "Jamaica",
+    "Vietnam": "Vietnam",
+    "Zambia": "Zambia",
+    "Haití": "Haiti"
+  },
+  "excludedGuesses": [
+    "North Korea",
+    "Northern Ireland",
+    "Gambia"
+  ],
+  "sources": [
+    "FIFA: teams qualified for the 2023 Women's World Cup"
+  ]
+}

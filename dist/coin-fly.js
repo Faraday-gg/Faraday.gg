@@ -38,7 +38,7 @@
   // «+N» que sube junto al contador cuando termina el cobro.
   function plus(pill,amount){
     const rect=pill.getBoundingClientRect(),label=document.createElement('span');
-    label.className='coin-fly-plus';label.textContent=`+${amount}`;
+    label.className='coin-fly-plus';label.textContent=`+${window.I18n?.idioma==='en'?amount.toLocaleString(window.I18n.locale):amount}`;
     label.style.left=`${rect.left+rect.width/2}px`;label.style.top=`${rect.bottom+4}px`;host().append(label);
     const done=()=>label.remove();
     try{label.animate([{opacity:0,transform:'translate(-50%,6px) scale(.8)'},{opacity:1,transform:'translate(-50%,0) scale(1.05)',offset:.25},{opacity:1,transform:'translate(-50%,-4px) scale(1)',offset:.7},{opacity:0,transform:'translate(-50%,-14px) scale(1)'}],{duration:1100,easing:'ease-out'}).onfinish=done}catch{done()}

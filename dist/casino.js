@@ -14,6 +14,7 @@ import {slotBody,mountSlots} from './casino-slots.js';
 import {casinoChat} from './casino-chat.js';
 import {createWorld,ROOM,STATIONS,SOLIDS,CAMERAS,pokerSeats} from './casino-world.js';
 
+const t=globalThis.I18n?.de('casino')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v)),LOCALE=globalThis.I18n?.locale||'es-ES';
 let THREE;
 let opening = false;
 
@@ -21,8 +22,8 @@ const R=window.CasinoRules,dialog=document.getElementById('casino');
 const INK='#1b1f27',PAPER='#fffdf7',CORAL='#ff6548',YELLOW='#ffdb70',BLUE='#b9d6e1',NIGHT='#1c2030',PANEL='#2a2e42';
 const KEY='casi-casi:casino',reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
-const int=n=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:0,useGrouping:'always'}).format(n);
-const coins=n=>`${int(n)} <span class="casino-coin" aria-hidden="true">≈</span><span class="sr-only"> faradios de prueba</span>`;
+const int=n=>new Intl.NumberFormat(LOCALE,{maximumFractionDigits:0,useGrouping:'always'}).format(n);
+const coins=n=>`${int(n)} <span class="casino-coin" aria-hidden="true">≈</span><span class="sr-only"> ${t('faradios de prueba')}</span>`;
 const madrid=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date());
 
 // El monedero de prueba empieza con la misma cantidad para todos.
@@ -37,21 +38,21 @@ let pending=0;
 function stakes(){
   if(game==='poker'&&pk.seated){
     const me=pk.hand?.seats[0],live=pk.hand&&pk.hand.stage!=='done';
-    return [['En la mesa',me?me.stack:pk.stacks[0],'Fichas con las que juegas. Vuelven a tu saldo al levantarte.'],
-      ['En esta mano',live?me.total:0,'Lo que has metido en el bote en esta mano.']];
+    return [[t('En la mesa'),me?me.stack:pk.stacks[0],t('Fichas con las que juegas. Vuelven a tu saldo al levantarte.')],
+      [t('En esta mano'),live?me.total:0,t('Lo que has metido en el bote en esta mano.')]];
   }
-  if(game==='roulette')return [['En el tapete',rtTotal(),'Lo que has apostado en este giro.']];
-  if(game==='slots')return [['Por tirada',bet,'Lo que cuesta cada tirada.']];
-  if(game==='crash')return cr.bet?[['En vuelo',cr.bet,'Tu apuesta en esta ronda. Retírate antes de que reviente.']]
-    :cr.next?[['Próxima ronda',cr.next,'Se cobra cuando despegue.']]:[];
+  if(game==='roulette')return [[t('En el tapete'),rtTotal(),t('Lo que has apostado en este giro.')]];
+  if(game==='slots')return [[t('Por tirada'),bet,t('Lo que cuesta cada tirada.')]];
+  if(game==='crash')return cr.bet?[[t('En vuelo'),cr.bet,t('Tu apuesta en esta ronda. Retírate antes de que reviente.')]]
+    :cr.next?[[t('Próxima ronda'),cr.next,t('Se cobra cuando despegue.')]]:[];
   return [];
 }
 function showWallet(){
   const lost=Math.max(0,wallet.net),left=Math.max(0,R.DAILY_LOSS-lost);
-  $('casino-wallet').innerHTML=`<p class="cw-main"><span>Tu saldo <small>de prueba</small></span><b>${coins(wallet.coins-pending)}</b></p>
+  $('casino-wallet').innerHTML=`<p class="cw-main"><span>${t('Tu saldo <small>de prueba</small>')}</span><b>${coins(wallet.coins-pending)}</b></p>
     ${stakes().map(([label,amount,hint])=>`<p class="cw-row" title="${hint}"><span>${label}</span><b>${coins(amount)}</b></p>`).join('')}
-    <p class="cw-limit${left?'':' is-out'}" title="Lo que se puede perder en un día en el Salón. Vuelve a empezar cada día."><span class="cw-meter" style="--used:${Math.min(1,lost/R.DAILY_LOSS).toFixed(3)}" aria-hidden="true"></span>
-      <small>${left?`Puedes perder ${int(left)} más hoy`:'Límite de hoy alcanzado'}</small></p>`;
+    <p class="cw-limit${left?'':' is-out'}" title="${t('Lo que se puede perder en un día en el Salón. Vuelve a empezar cada día.')}"><span class="cw-meter" style="--used:${Math.min(1,lost/R.DAILY_LOSS).toFixed(3)}" aria-hidden="true"></span>
+      <small>${left?t`Puedes perder ${int(left)} más hoy`:t('Límite de hoy alcanzado')}</small></p>`;
 }
 // Lo que se acaba de ganar o perder sale un momento bajo el saldo.
 function flashWallet(delta){
@@ -61,7 +62,7 @@ function flashWallet(delta){
   tag.textContent=`${delta>0?'+':'−'}${int(Math.abs(delta))} ≈`;
   corner.append(tag);setTimeout(()=>tag.remove(),reduced?1200:1900);
 }
-const WHY={bet:`La apuesta va de ${R.MIN_BET} a ${R.MAX_BET}.`,coins:'No te llegan los faradios de prueba.',limit:'Elige una ficha más pequeña o vuelve mañana.'};
+const WHY={bet:t`La apuesta va de ${R.MIN_BET} a ${R.MAX_BET}.`,coins:t('No te llegan los faradios de prueba.'),limit:t('Elige una ficha más pequeña o vuelve mañana.')};
 
 // ---------- Mundo ----------
 // La sala la construye casino-world.js; aquí se mueve el personaje y la cámara.
@@ -172,7 +173,7 @@ function showPeers(players,seat=null){
   dialog.classList.toggle('is-seated',mySeat!==null);
   const status=$('casino-presence');
   status.hidden=!players;
-  status.textContent=presence.length?`Con amigos · ${presence.map(peer=>peer.name).join(', ')}`:'Salón compartido · Esperando a tus amigos';
+  status.textContent=presence.length?t`Con amigos · ${presence.map(peer=>peer.name).join(', ')}`:t('Salón compartido · Esperando a tus amigos');
   const ids=new Set(presence.map(peer=>peer.id));
   for(const [id,peer] of peers){
     if(ids.has(id))continue;
@@ -318,7 +319,7 @@ function tick(now){
   const next=game||mySeat!==null?null:nearest();
   near=next;
   const prompt=$('casino-prompt'),seated=mySeat!==null&&!game;
-  const label=seated?'Volver a la mesa':near?`${`Jugar a ${near.name}`.replace('a el ','al ')} <kbd>E</kbd>`:'';
+  const label=seated?t('Volver a la mesa'):near?`${near.prompt} <kbd>E</kbd>`:'';
   if(prompt.dataset.label!==label){prompt.dataset.label=label;prompt.hidden=!label;prompt.innerHTML=label}
   // Las tragaperras tapan el salón: mientras tanto no hace falta pintarlo.
   if(!game||live){easeOff(real,now);renderer.render(scene,camera)}
@@ -352,9 +353,9 @@ function emote(id){
 }
 let hinted=false;
 const chat=casinoChat({root:dialog,onEmote:emote,onJump:jump,onReport:({n,name,text})=>window.Moderation?.report({kind:'salon',n},{name,text}),onSay(text){
-  chat.say({id:'me',name:'Tú',text,mine:true});
+  chat.say({id:'me',name:t('Tú'),text,mine:true});
   // Sin el Salón compartido abierto, el mensaje no sale de este navegador.
-  if(!friends.say(text)&&!hinted){hinted=true;chat.note('De momento solo lo ves tú. Entra en «Amigos» para que te lean tus amigos del Salón.')}
+  if(!friends.say(text)&&!hinted){hinted=true;chat.note(t('De momento solo lo ves tú. Entra en «Amigos» para que te lean tus amigos del Salón.'))}
 }});
 dialog.addEventListener('keyup',event=>{if(KEYS[event.code])keys[KEYS[event.code]]=0});
 window.addEventListener('blur',()=>{for(const key in keys)keys[key]=0});
@@ -379,17 +380,17 @@ $('casino-prompt').addEventListener('click',()=>{
 // ---------- Juegos ----------
 // Sentarse a una mesa cambia la pantalla entera: se ve la mesa, con su crupier, y no un cuadro encima del salón.
 const stage=$('casino-stage'),H=R.HOLDEM;
-const shell=(title,note,body,bar,after='')=>`<header class="stage-head"><button class="casino-exit" type="button" data-casino-leave aria-label="Volver al salón">← <span>Salón</span></button>
+const shell=(title,note,body,bar,after='')=>`<header class="stage-head"><button class="casino-exit" type="button" data-casino-leave aria-label="${t('Volver al salón')}">← <span>${t('Salón')}</span></button>
   <div><h3>${title}</h3><p>${note}</p></div></header><div class="stage-body">${body}${after}</div><footer class="stage-bar">${bar}</footer>`;
 const friends=casinoFriends({
   panel:stage,shell,onPresence:showPeers,position:()=>({...pos,heading}),closeSalon:()=>dialog.close(),
   onChat:message=>chat.say({id:message.id,name:message.name,text:message.text,quiet:message.old,n:message.n}),onNotice:text=>chat.note(text)
 });
 let bet=R.CHIPS[1],busy=false;
-const chips=(values=R.CHIPS,on=bet)=>`<div class="casino-chips" role="group" aria-label="Valor de la ficha">${values.map(n=>`<button type="button" class="casino-chip is-${n}${n===on?' is-on':''}" data-bet="${n}" aria-pressed="${n===on}">${n}</button>`).join('')}</div>`;
-// Con «Ganas» o «Pierdes» delante, el importe va sin signo.
-const change=last=>`<b>${/(Ganas|Pierdes)$/.test(last.text)||!last.delta?'':last.delta>0?'+':'−'}${coins(Math.abs(last.delta))}</b>`;
-const outcome=last=>!last?'<p class="casino-result" aria-live="polite"></p>':`<p class="casino-result ${last.delta>0?'is-win':last.delta<0?'is-loss':''}" aria-live="polite">${last.text} ${change(last)}</p>`;
+const chips=(values=R.CHIPS,on=bet)=>`<div class="casino-chips" role="group" aria-label="${t('Valor de la ficha')}">${values.map(n=>`<button type="button" class="casino-chip is-${n}${n===on?' is-on':''}" data-bet="${n}" aria-pressed="${n===on}">${n}</button>`).join('')}</div>`;
+// Lo ganado o perdido, con su signo; y el texto del último resultado, que ya lo lleva dentro.
+const change=delta=>`<b>${!delta?'':delta>0?'+':'−'}${coins(Math.abs(delta))}</b>`;
+const outcome=last=>!last?'<p class="casino-result" aria-live="polite"></p>':`<p class="casino-result ${last.delta>0?'is-win':last.delta<0?'is-loss':''}" aria-live="polite">${last.text}</p>`;
 const plus='<div data-plus-slot="casino" data-compact="true"></div>';
 function refreshWallet(){wallet=loadWallet();showWallet()}
 const say=text=>{const bubble=stage.querySelector('[data-dealer-say]');if(bubble)bubble.textContent=text};
@@ -399,23 +400,23 @@ const rt={bets:{},moves:[],previous:null,history:[],chip:5,wheel:null,note:'',hi
 const rtTotal=()=>Object.values(rt.bets).reduce((sum,n)=>sum+n,0);
 function rouletteView(){
   // Dentro de la sala, la rueda y la crupier son las de la mesa; sin 3D se dibujan aquí.
-  const number='<output class="rt-number" id="rt-number" aria-label="Número que ha salido"></output>';
-  return shell('Ruleta','Europea, un solo cero. Pleno 35 a 1, caballo 17 a 1, transversal 11 a 1, cuadro 8 a 1, seisena 5 a 1.',`
+  const number=`<output class="rt-number" id="rt-number" aria-label="${t('Número que ha salido')}"></output>`;
+  return shell(t('Ruleta'),t('Europea, un solo cero. Pleno 35 a 1, caballo 17 a 1, transversal 11 a 1, cuadro 8 a 1, seisena 5 a 1.'),`
     <div class="rt">
       ${liveShot()?'':`<div class="rt-wheel"><canvas id="rt-canvas" aria-hidden="true"></canvas>${number}</div>`}
-      <div class="rt-dealer">${dealer('Hagan juego')}${liveShot()?number:''}<ol class="rt-history" id="rt-history" aria-label="Últimos números"></ol></div>
+      <div class="rt-dealer">${dealer(t('Hagan juego'))}${liveShot()?number:''}<ol class="rt-history" id="rt-history" aria-label="${t('Últimos números')}"></ol></div>
       <div class="rt-felt">
-        <div class="rt-layout" id="rt-layout" role="group" aria-label="Tapete de apuestas">${rouletteLayout(R)}</div>
-        <div class="rt-calls" role="group" aria-label="Apuestas anunciadas">${Object.entries(R.CALLS).map(([id,call])=>`<button type="button" class="casino-option" data-call="${id}">${call.name} <small>${call.chips.reduce((sum,[,n])=>sum+n,0)} fichas</small></button>`).join('')}</div>
+        <div class="rt-layout" id="rt-layout" role="group" aria-label="${t('Tapete de apuestas')}">${rouletteLayout(R)}</div>
+        <div class="rt-calls" role="group" aria-label="${t('Apuestas anunciadas')}">${Object.entries(R.CALLS).map(([id,call])=>`<button type="button" class="casino-option" data-call="${id}">${call.name} <small>${t`${call.chips.reduce((sum,[,n])=>sum+n,0)} fichas`}</small></button>`).join('')}</div>
       </div>
     </div>`,`
     ${chips(R.TABLE_CHIPS,rt.chip)}
     <p class="rt-total" id="rt-total"></p>
     <div class="stage-actions">
-      <button type="button" class="casino-option" data-rt="undo">Deshacer</button>
-      <button type="button" class="casino-option" data-rt="clear">Borrar</button>
-      <button type="button" class="casino-option" data-rt="repeat">Repetir</button>
-      <button type="button" class="casino-play" data-spin>Girar</button>
+      <button type="button" class="casino-option" data-rt="undo">${t('Deshacer')}</button>
+      <button type="button" class="casino-option" data-rt="clear">${t('Borrar')}</button>
+      <button type="button" class="casino-option" data-rt="repeat">${t('Repetir')}</button>
+      <button type="button" class="casino-play" data-spin>${t('Girar')}</button>
     </div>
     <p class="casino-result" id="rt-result" aria-live="polite"></p>`,'<div id="rt-plus"></div>');
 }
@@ -428,7 +429,7 @@ function updateRoulette(){
     chip.textContent=amount;chip.dataset.tone=R.TABLE_CHIPS.findLast(n=>n<=amount);
   }
   for(const button of stage.querySelectorAll('[data-bet]')){const on=Number(button.dataset.bet)===rt.chip;button.classList.toggle('is-on',on);button.setAttribute('aria-pressed',on)}
-  $('rt-total').innerHTML=`Sobre la mesa <b>${coins(total)}</b><small>De ${R.MIN_BET} a ${R.MAX_BET} por giro</small>`;
+  $('rt-total').innerHTML=t`Sobre la mesa <b>${coins(total)}</b><small>De ${R.MIN_BET} a ${R.MAX_BET} por giro</small>`;
   stage.querySelector('[data-rt="undo"]').disabled=stage.querySelector('[data-rt="clear"]').disabled=busy||!total;
   stage.querySelector('[data-rt="repeat"]').disabled=busy||!!total||!rt.previous;
   stage.querySelector('[data-spin]').disabled=busy||total<R.MIN_BET;
@@ -441,7 +442,7 @@ function updateRoulette(){
 function placeChips(list){
   if(busy)return;
   const amount=list.reduce((sum,[,n])=>sum+n,0);
-  if(rtTotal()+amount>R.MAX_BET){rt.note=`El máximo por giro son ${R.MAX_BET} faradios de prueba.`;sfx.deny()}
+  if(rtTotal()+amount>R.MAX_BET){rt.note=t`El máximo por giro son ${R.MAX_BET} faradios de prueba.`;sfx.deny()}
   else{for(const [id,n] of list)rt.bets[id]=(rt.bets[id]||0)+n;rt.moves.push(list);rt.note='';sfx.chips(amount)}
   updateRoulette();
 }
@@ -475,14 +476,14 @@ async function spinRoulette(){
   stage.classList.add('is-rolling');$('rt-result').textContent='';$('rt-plus').innerHTML='';
   $('rt-number').textContent='';$('rt-number').className='rt-number';
   stage.querySelectorAll('.is-hit,.is-won,.is-lost').forEach(el=>el.classList.remove('is-hit','is-won','is-lost'));
-  updateRoulette();say('No va más');
+  updateRoulette();say(t('No va más'));
   if(!reduced)sfx.ball(6200);
   await (rt.wheel?rt.wheel.spin(n):world.spin(n,reduced));
   pending=0;showWallet();flashWallet(result.delta);
   if(result.delta>0)sfx.win();else if(back)sfx.gather();else sfx.lose();
   rt.history=[n,...rt.history].slice(0,12);rt.hit=n;world?.felt(rt.bets,n);
-  const tone={green:'verde',red:'rojo',black:'negro'}[R.color(n)];
-  say(`¡${n}, ${tone}${n?n%2?', impar':', par':''}!`);
+  const tone={green:t('verde'),red:t('rojo'),black:t('negro')}[R.color(n)];
+  say(!n?t`¡${n}, ${tone}!`:n%2?t`¡${n}, ${tone}, impar!`:t`¡${n}, ${tone}, par!`);
   $('rt-number').textContent=n;$('rt-number').className=`rt-number is-${R.color(n)}`;
   for(const button of stage.querySelectorAll('[data-spot]')){
     const id=button.dataset.spot;
@@ -492,7 +493,7 @@ async function spinRoulette(){
   showHit();
   const text=$('rt-result');
   text.className=`casino-result ${result.delta>0?'is-win':result.delta<0?'is-loss':''}`;
-  text.innerHTML=`Sale el ${n}, ${tone}. ${back?`Cobras ${coins(back)}${result.delta?` (${change({text:'',delta:result.delta})})`:''}`:`Pierdes <b>${coins(total)}</b>`}`;
+  text.innerHTML=`${t`Sale el ${n}, ${tone}.`} ${back?`${t`Cobras ${coins(back)}`}${result.delta?` (${change(result.delta)})`:''}`:t`Pierdes <b>${coins(total)}</b>`}`;
   $('rt-history').innerHTML=rt.history.map(k=>`<li class="is-${R.color(k)}">${k}</li>`).join('');
   // También con «reducir movimiento»: es el tiempo para leer qué ha salido.
   await new Promise(resolve=>setTimeout(resolve,2600));
@@ -501,17 +502,17 @@ async function spinRoulette(){
   if(game!=='roulette')return world?.felt();
   stage.querySelectorAll('.is-won,.is-lost').forEach(el=>el.classList.remove('is-won','is-lost'));
   // Con el tapete deslizado, el bocadillo caería sobre los números.
-  say(stage.querySelector('.stage-body').scrollTop?'':'Hagan juego');updateRoulette();$('rt-plus').innerHTML=plus;
+  say(stage.querySelector('.stage-body').scrollTop?'':t('Hagan juego'));updateRoulette();$('rt-plus').innerHTML=plus;
 }
 
 // ---- Tragaperras «Tormenta»: rejilla de 6 × 5 sin líneas, con caídas, esferas y tiradas gratis (STORM en
 // casino-rules.js). La jugada se resuelve y se cobra al pulsar; casino-slots.js la reproduce en pantalla.
 const sl={ui:null,grid:null,fast:false,last:null,note:''};
 function slotsView(){
-  return shell('Tormenta','Sin líneas: 8 iguales o más pagan estén donde estén, caen y pueden volver a pagar. 4 chispas dan tiradas gratis.',slotBody(R),`
+  return shell(t('Tormenta'),t('Sin líneas: 8 iguales o más pagan estén donde estén, caen y pueden volver a pagar. 4 chispas dan tiradas gratis.'),slotBody(R),`
     ${chips()}
     <div class="stage-actions">
-      <button type="button" class="casino-option st-toggle" data-slot="fast" aria-pressed="false">Rápido</button>
+      <button type="button" class="casino-option st-toggle" data-slot="fast" aria-pressed="false">${t('Rápido')}</button>
       <button type="button" class="casino-play st-spin" data-slot="spin"></button>
     </div>
     <p class="casino-result" id="st-result" aria-live="polite"></p>`,'<div id="st-plus"></div>');
@@ -520,13 +521,13 @@ function updateSlots(){
   const status=R.check(wallet,bet),spin=stage.querySelector('[data-slot="spin"]'),result=$('st-result');
   for(const button of stage.querySelectorAll('[data-bet]')){const on=Number(button.dataset.bet)===bet;button.classList.toggle('is-on',on);button.setAttribute('aria-pressed',on);button.disabled=busy}
   // Con la jugada en marcha, el botón sirve para saltarse lo que queda de animación.
-  spin.innerHTML=busy?'Saltar':`Girar <small>${int(bet)} ≈</small>`;spin.disabled=!busy&&!status.ok;
+  spin.innerHTML=busy?t('Saltar'):`${t('Girar')} <small>${int(bet)} ≈</small>`;spin.disabled=!busy&&!status.ok;
   stage.querySelector('[data-slot="fast"]').setAttribute('aria-pressed',sl.fast);
   showWallet();
   if(busy){result.className='casino-result';result.textContent='';return}
   const why=status.ok?'':WHY[status.reason],last=sl.last;
   result.className=`casino-result ${why?'is-loss':last?.delta>0?'is-win':last?.delta<0?'is-loss':''}`;
-  result.innerHTML=why||(last?`${last.text} ${change(last)}`:'');
+  result.innerHTML=why||(last?last.text:'');
 }
 async function pullSlots(){
   refreshWallet();
@@ -540,7 +541,7 @@ async function pullSlots(){
   sl.grid=await sl.ui.play(round,stake);
   pending=0;showWallet();flashWallet(result.delta);
   const free=round.spins.length-1;
-  sl.last={delta:result.delta,text:back?`${free?`${free} tiradas gratis. `:''}${back>stake?'Ganas':back===stake?'Recuperas la apuesta':`Vuelven ${int(back)} de ${int(stake)}`}`:'Sin premio'};
+  sl.last={delta:result.delta,text:back?`${free?`${t`${free} tiradas gratis.`} `:''}${back>stake?t`Ganas <b>${coins(result.delta)}</b>`:back===stake?`${t('Recuperas la apuesta')} ${change(0)}`:`${t`Vuelven ${int(back)} de ${int(stake)}`} ${change(result.delta)}`}`:`${t('Sin premio')} ${change(result.delta)}`};
   busy=false;
   if(game!=='slots')return;
   updateSlots();$('st-plus').innerHTML=plus;
@@ -554,7 +555,7 @@ const RIVALS=[
   {name:'Volta',look:{hair:'cortina',hairColor:'rubio',top:'cam-azul-tag'}},{name:'Ohm',look:{hairColor:'castano',skin:'canela'}},
   {name:'Curie',look:{body:'mujer',hairColor:'negro',skin:'cacao'}},{name:'Tesla',look:{hairColor:'pelirrojo',skin:'clara'}}
 ];
-const pk={seated:false,hand:null,stacks:[0,BUYIN,BUYIN,BUYIN,BUYIN],button:0,notes:[],run:0,raise:0,cards:0,shown:-1,message:'',say:'¿Te sientas?',
+const pk={seated:false,hand:null,stacks:[0,BUYIN,BUYIN,BUYIN,BUYIN],button:0,notes:[],run:0,raise:0,cards:0,shown:-1,message:'',say:t('¿Te sientas?'),
   clock:{seat:null,deadline:0,timer:0,second:0}};
 // Cada jugada tiene tiempo limitado, como en las salas en línea: la barra del reloj se vacía bajo el nombre de quien
 // habla y, en los últimos segundos, suena. Si se te acaba, pasas si puedes y, si no, te retiras. Los de la casa
@@ -608,14 +609,14 @@ function standPoker(){
   pk.run++;stopClock();
   if(pk.hand&&pk.hand.stage!=='done')H.leave(pk.hand,0);
   credit(pk.hand?pk.hand.seats[0].stack:pk.stacks[0]);
-  Object.assign(pk,{seated:false,hand:null,message:'',say:'¿Te sientas?'});pk.stacks[0]=0;
+  Object.assign(pk,{seated:false,hand:null,message:'',say:t('¿Te sientas?')});pk.stacks[0]=0;
 }
 function dealPoker(){
   if(!pk.seated||(pk.hand&&pk.hand.stage!=='done'))return;
   pk.stacks=pk.stacks.map((stack,i)=>i&&stack<BLINDS[1]*10?BUYIN:stack);
   pk.button=(pk.button+1)%pk.stacks.length;
   pk.hand=H.start({stacks:[...pk.stacks],button:pk.button,small:BLINDS[0],big:BLINDS[1],deck:R.deck()});
-  Object.assign(pk,{notes:[],raise:0,cards:0,shown:-1,message:'',say:'Cartas repartidas'});
+  Object.assign(pk,{notes:[],raise:0,cards:0,shown:-1,message:'',say:t('Cartas repartidas')});
   // Las ciegas a la mesa y dos cartas para cada uno.
   sfx.chips(BLINDS[1]);sfx.deal(pk.hand.seats.length);
   keepSeat();playPoker();
@@ -647,19 +648,19 @@ function rivalMove(s,i){
   if(rules.canCheck)return rules.canRaise&&Math.random()<.07?{type:'raise',to:rules.minTo}:{type:'check'};
   return strength>price+.24||(strength>.44&&rules.toCall<=s.big*2)?{type:'call'}:{type:'fold'};
 }
-const moveNote=(move,s,before)=>move.type==='fold'?'':move.type==='check'?'Pasa':move.type==='call'?'Iguala':before?`Sube a ${int(move.to)}`:`Apuesta ${int(move.to)}`;
+const moveNote=(move,s,before)=>move.type==='fold'?'':move.type==='check'?t('Pasa'):move.type==='call'?t('Iguala'):before?t`Sube a ${int(move.to)}`:t`Apuesta ${int(move.to)}`;
 async function playPoker(){
   const run=++pk.run,s=pk.hand;
   for(;;){
     if(s.board.length!==pk.cards){
       const added=s.board.length-pk.cards;
       if(added>0)setTimeout(()=>{if(run===pk.run)sfx.board(added)},reduced?0:320);
-      pk.cards=s.board.length;pk.notes=[];pk.say=['','','','El flop','El turn','El river'][pk.cards]||'';
+      pk.cards=s.board.length;pk.notes=[];pk.say=['','','',t('El flop'),t('El turn'),t('El river')][pk.cards]||'';
     }
     if(s.turn===null)break;
     startClock(s.turn,run);
     if(game==='poker')render();
-    if(s.turn===0){pk.say='Tú hablas';if(game==='poker')render();sfx.turn();return}
+    if(s.turn===0){pk.say=t('Tú hablas');if(game==='poker')render();sfx.turn();return}
     await new Promise(resolve=>setTimeout(resolve,reduced?250:700+Math.random()*700));
     if(run!==pk.run)return;
     const i=s.turn,before=s.current,move=rivalMove(s,i),was={...s.seats[i]};
@@ -667,13 +668,13 @@ async function playPoker(){
   }
   stopClock();
   pk.stacks=s.seats.map(p=>p.stack);
-  const names=s.result.winners.map(i=>i?RIVALS[i-1].name:'Tú');
-  pk.say=names.length?`${names.join(' y ')} ${names.length>1||!names.includes('Tú')?names.length>1?'se reparten':'se lleva':'te llevas'} el bote`:'Bote devuelto';
+  const {winners}=s.result,names=winners.map(i=>i?RIVALS[i-1].name:t('Tú')).join(t(' y '));
+  pk.say=!winners.length?t('Bote devuelto'):winners.length>1?t`${names} se reparten el bote`:winners[0]?t`${names} se lleva el bote`:t('Tú te llevas el bote');
   pk.notes=[];
   // Lo que has ganado o perdido en la mano: sale bajo el saldo y suena según quién se lleva el bote.
   const net=(s.result.won[0]||0)-s.seats[0].total;
   setTimeout(()=>{if(run!==pk.run)return;if(s.result.winners.includes(0))sfx.win();else sfx.gather();flashWallet(net)},reduced?0:450);
-  if(pk.stacks[0]<BLINDS[1]){credit(pk.stacks[0]);pk.stacks[0]=0;pk.seated=false;pk.message='Te has quedado sin fichas en la mesa.'}
+  if(pk.stacks[0]<BLINDS[1]){credit(pk.stacks[0]);pk.stacks[0]=0;pk.seated=false;pk.message=t('Te has quedado sin fichas en la mesa.')}
   else keepSeat();
   if(game==='poker')render();
 }
@@ -684,37 +685,38 @@ function pokerMove(type,timedOut=false){
   const rules=H.legal(s),before=s.current,was={...s.seats[0]},move={type,to:Math.min(rules.maxTo,Math.max(rules.minTo,pk.raise||rules.minTo))};
   if(!H.act(s,0,move))return;
   stopClock();moveSound(move,s.seats[0],was);
-  pk.notes[0]=timedOut?`Sin tiempo · ${type==='check'?'Pasa':'Se retira'}`:moveNote(move,s,before);
-  if(timedOut)pk.say='Se te acabó el tiempo';
+  pk.notes[0]=timedOut?type==='check'?t('Sin tiempo · Pasa'):t('Sin tiempo · Se retira'):moveNote(move,s,before);
+  if(timedOut)pk.say=t('Se te acabó el tiempo');
   pk.raise=0;keepSeat();playPoker();
 }
 function pokerView(){
   const s=pk.hand,done=s?.stage==='done',rules=s&&s.turn===0?H.legal(s):null;
-  const seats=[{name:'Tú',look:window.Progress?.look?.()},...RIVALS].map((player,i)=>{
+  const seats=[{name:t('Tú'),look:window.Progress?.look?.()},...RIVALS].map((player,i)=>{
     const p=s?.seats[i];
     return {...player,stack:p?p.stack:i?pk.stacks[i]:pk.seated?pk.stacks[0]:undefined,bet:done?0:p?.bet,folded:p?.folded,allin:p?.allin&&!done,
       cards:!p?.cards?undefined:!i||(done&&s.result.showdown&&!p.folded)?p.cards:null,
       button:!!s&&s.button===i,turn:s?.turn===i,clock:s?.turn===i&&pk.clock.seat===i,note:pk.notes[i],won:done?s.result.won[i]>p.total?s.result.won[i]:0:0,hand:done&&s.result.hands[i]||''};
   });
-  const mine=s&&!s.seats[0].folded&&s.board.length?`Llevas <b>${H.best([...s.seats[0].cards,...s.board]).name}</b>`:'';
-  const center=pk.seated?'':`<p>${pk.message||`Texas Hold'em sin límite. Ciegas ${BLINDS.join(' y ')}.`}</p>
-    <p class="pk-buyin">Te sientas con <b>${coins(BUYIN)}</b>. Al levantarte recuperas lo que te quede.</p>
-    <p class="pk-buyin">Tienes ${TURN_MS/1000} s para cada jugada.</p>`;
+  const mine=s&&!s.seats[0].folded&&s.board.length?t`Llevas <b>${H.best([...s.seats[0].cards,...s.board]).name}</b>`:'';
+  const center=pk.seated?'':`<p>${pk.message||t`Texas Hold'em sin límite. Ciegas ${BLINDS[0]} y ${BLINDS[1]}.`}</p>
+    <p class="pk-buyin">${t`Te sientas con <b>${coins(BUYIN)}</b>. Al levantarte recuperas lo que te quede.`}</p>
+    <p class="pk-buyin">${t`Tienes ${TURN_MS/1000} s para cada jugada.`}</p>`;
   const why=pk.seated?'':(status=>status.ok?'':WHY[status.reason])(R.check(wallet,BUYIN));
   const bar=rules?pokerActions(rules,pk.raise,BLINDS[1],{pot:H.pot(s),current:s.current,stack:s.seats[0].stack,clock:pk.clock.seat===0})
-    :!pk.seated?`<div class="stage-actions"><button type="button" class="casino-play" data-poker="sit"${why?' disabled':''}>Sentarme con ${int(BUYIN)} ≈</button>
-        <button type="button" class="casino-option" data-casino-friends>Jugar con amigos</button></div>${why?`<p class="casino-result is-loss">${why}</p>`:''}`
-    :done?`<div class="stage-actions"><button type="button" class="casino-play" data-poker="deal">Repartir otra mano</button>
-        <button type="button" class="casino-option" data-poker="stand">Levantarme y cobrar ${int(pk.stacks[0])} ≈</button></div>`
-    :`<div class="stage-actions"><p class="pk-wait">Juega ${RIVALS[s.turn-1]?.name||'la mesa'}…</p><button type="button" class="casino-option" data-poker="stand">Levantarme</button></div>`;
-  return shell('Póker',`Texas Hold'em · ciegas ${BLINDS.join('/')} · dos cartas para ti y cinco en la mesa.`,
+    :!pk.seated?`<div class="stage-actions"><button type="button" class="casino-play" data-poker="sit"${why?' disabled':''}>${t`Sentarme con ${int(BUYIN)} ≈`}</button>
+        <button type="button" class="casino-option" data-casino-friends>${t('Jugar con amigos')}</button></div>${why?`<p class="casino-result is-loss">${why}</p>`:''}`
+    :done?`<div class="stage-actions"><button type="button" class="casino-play" data-poker="deal">${t('Repartir otra mano')}</button>
+        <button type="button" class="casino-option" data-poker="stand">${t`Levantarme y cobrar ${int(pk.stacks[0])} ≈`}</button></div>`
+    :`<div class="stage-actions"><p class="pk-wait">${RIVALS[s.turn-1]?t`Juega ${RIVALS[s.turn-1].name}…`:t('Juega la mesa…')}</p><button type="button" class="casino-option" data-poker="stand">${t('Levantarme')}</button></div>`;
+  return shell(t('Póker'),t`Texas Hold'em · ciegas ${BLINDS.join('/')} · dos cartas para ti y cinco en la mesa.`,
     pokerTable({seats,board:s?.board,pot:s&&!done?H.pot(s):0,say:pk.say,center,mine}),bar,done?plus:'');
 }
 
 // ---- Crash: las rondas corren solas en las pantallas de la sala, se juegue o no. Se apuesta mientras se espera la
 // salida, la apuesta se cobra al despegar y hay que retirarse antes de que reviente.
 const BETS_MS=7000,BUST_MS=3800;
-const times=m=>m.toFixed(2).replace('.',',')+'×';
+const decimal=(n,digits)=>LOCALE==='es-ES'?n.toFixed(digits).replace('.',','):n.toFixed(digits);
+const times=m=>decimal(m,2)+'×';
 const blank=(width,height)=>Object.assign(document.createElement('canvas'),{width,height});
 const crashScreens={main:blank(1024,512),history:blank(400,512),guide:blank(400,512)};
 const cr={phase:'bets',from:0,point:1,m:1,history:[],next:0,bet:0,result:null,cashed:0,note:''};
@@ -727,27 +729,27 @@ function drawCrash(now){
   for(let x=60;x<w;x+=96){c.moveTo(x,0);c.lineTo(x,h)}
   for(let y=82;y<h;y+=76){c.moveTo(0,y);c.lineTo(w,y)}
   c.stroke();
-  c.textBaseline='middle';c.textAlign='left';c.fillStyle=CORAL;c.font=type(34);c.fillText('CRASH ≈',34,44);
-  if(cr.bet||cr.next){c.textAlign='right';c.fillStyle=YELLOW;c.font=type(28);c.fillText(cr.bet?`Tu apuesta: ${int(cr.bet)} ≈`:`Apuestas ${int(cr.next)} ≈`,w-34,44)}
+  c.textBaseline='middle';c.textAlign='left';c.fillStyle=CORAL;c.font=type(34);c.fillText(t('CRASH ≈'),34,44);
+  if(cr.bet||cr.next){c.textAlign='right';c.fillStyle=YELLOW;c.font=type(28);c.fillText(cr.bet?t`Tu apuesta: ${int(cr.bet)} ≈`:t`Apuestas ${int(cr.next)} ≈`,w-34,44)}
   c.textAlign='center';
   if(cr.phase==='bets'){
     const left=Math.max(0,BETS_MS-(now-cr.from));
-    c.fillStyle='#cfd3e6';c.font=type(40);c.fillText('PRÓXIMA RONDA',w/2,160);
-    c.fillStyle=PAPER;c.font=type(170,800);c.fillText((left/1000).toFixed(1).replace('.',',')+' s',w/2,290);
+    c.fillStyle='#cfd3e6';c.font=type(40);c.fillText(t('PRÓXIMA RONDA'),w/2,160);
+    c.fillStyle=PAPER;c.font=type(170,800);c.fillText(decimal(left/1000,1)+' s',w/2,290);
     c.fillStyle='#ffffff22';c.fillRect(212,410,600,16);c.fillStyle=YELLOW;c.fillRect(212,410,600*left/BETS_MS,16);
     return;
   }
   const bust=cr.phase==='crash',m=cr.m,T=Math.max(.001,R.CRASH.time(m)),spanT=Math.max(6,T*1.12),spanM=Math.max(1.8,m*1.15);
-  const X=t=>60+(w-130)*t/spanT,Y=v=>h-46-(h-150)*(v-1)/(spanM-1);
+  const X=s=>60+(w-130)*s/spanT,Y=v=>h-46-(h-150)*(v-1)/(spanM-1);
   c.beginPath();c.moveTo(X(0),Y(1));
-  for(let i=1;i<=48;i++){const t=T*i/48;c.lineTo(X(t),Y(Math.min(m,R.CRASH.at(t))))}
+  for(let i=1;i<=48;i++){const s=T*i/48;c.lineTo(X(s),Y(Math.min(m,R.CRASH.at(s))))}
   c.lineWidth=9;c.lineJoin='round';c.strokeStyle=bust?CORAL:'#9bddb0';c.stroke();
   c.lineTo(X(T),Y(1));c.closePath();c.fillStyle=bust?'#ff654826':'#9bddb026';c.fill();
   c.beginPath();c.arc(X(T),Y(m),15,0,7);c.fillStyle=bust?CORAL:YELLOW;c.fill();
   c.fillStyle=bust?CORAL:PAPER;c.font=type(180,800);c.fillText(times(m),w/2,236);
   c.font=type(40);
-  if(bust)c.fillText('¡REVENTÓ!',w/2,110);
-  else if(cr.cashed){c.fillStyle=YELLOW;c.fillText(`Te retiraste a ${times(cr.cashed)}`,w/2,110)}
+  if(bust)c.fillText(t('¡REVENTÓ!'),w/2,110);
+  else if(cr.cashed){c.fillStyle=YELLOW;c.fillText(t`Te retiraste a ${times(cr.cashed)}`,w/2,110)}
 }
 // Las dos pantallas pequeñas: las últimas rondas y cómo se juega.
 function drawCrashSides(){
@@ -757,15 +759,15 @@ function drawCrashSides(){
     c.fillStyle='#ffffff30';c.fillRect(40,88,320,3);
     return c;
   };
-  let c=panel(crashScreens.history,'ÚLTIMAS');
+  let c=panel(crashScreens.history,t('ÚLTIMAS'));
   c.font=type(50,800);
   cr.history.slice(0,7).forEach((m,i)=>{c.fillStyle={'is-top':YELLOW,'is-good':'#9bddb0','is-low':'#ff8a75'}[crashTone(m)];c.globalAlpha=1-i*.09;c.fillText(times(m),200,136+i*56)});
   c.globalAlpha=1;
-  if(!cr.history.length){c.fillStyle='#cfd3e6';c.font=type(30);c.fillText('Primera ronda',200,270)}
-  c=panel(crashScreens.guide,'CÓMO SE JUEGA');
+  if(!cr.history.length){c.fillStyle='#cfd3e6';c.font=type(30);c.fillText(t('Primera ronda'),200,270)}
+  c=panel(crashScreens.guide,t('CÓMO SE JUEGA'));
   c.font=type(34);
-  [['1',YELLOW,'Apuesta antes','de la salida'],['2','#9bddb0','Mira cómo','sube'],['3','#ff8a75','Retírate antes','de que reviente']].forEach(([n,tone,a,b],i)=>{
-    const y=150+i*124;
+  [['1',YELLOW,t('Apuesta antes / de la salida')],['2','#9bddb0',t('Mira cómo / sube')],['3','#ff8a75',t('Retírate antes / de que reviente')]].forEach(([n,tone,text],i)=>{
+    const y=150+i*124,[a,b]=text.split(' / '); // La barra dice dónde se parte la línea.
     c.fillStyle=tone;c.beginPath();c.arc(64,y+20,30,0,7);c.fill();c.fillStyle='#0d1020';c.fillText(n,64,y+22);
     c.fillStyle=PAPER;c.fillText(a,236,y);c.fillText(b,236,y+42);
   });
@@ -775,7 +777,7 @@ function cashOut(){
   if(cr.phase!=='fly'||!cr.bet)return;
   const m=R.CRASH.cash(cr.m),back=Math.round(cr.bet*m);
   const delta=back-cr.bet;
-  Object.assign(cr,{result:{delta,text:`Te retiras a ${times(m)}. ${back>cr.bet?'Ganas':'Recuperas la apuesta'}`},cashed:m,bet:0});
+  Object.assign(cr,{result:{delta,text:`${t`Te retiras a ${times(m)}.`} ${back>cr.bet?t`Ganas <b>${coins(delta)}</b>`:`${t('Recuperas la apuesta')} ${change(delta)}`}`},cashed:m,bet:0});
   pay(back);sfx.cash();flashWallet(delta);
 }
 // Avanza la ronda. Lo llama el mundo en cada fotograma (o, sin 3D, la propia pantalla del juego).
@@ -797,7 +799,7 @@ function stepCrash(now){
     cr.m=R.CRASH.at((now-cr.from)/1000);
     if(cr.m>=cr.point){
       if(game==='crash')sfx.bust();
-      if(cr.bet){cr.result={delta:-cr.bet,text:`Reventó a ${times(cr.point)}. Pierdes`};flashWallet(-cr.bet)}
+      if(cr.bet){cr.result={delta:-cr.bet,text:`${t`Reventó a ${times(cr.point)}.`} ${t`Pierdes <b>${coins(cr.bet)}</b>`}`};flashWallet(-cr.bet)}
       Object.assign(cr,{phase:'crash',from:now,m:cr.point,bet:0,history:[cr.point,...cr.history].slice(0,12)});
       drawCrashSides();changed=true;
     }
@@ -809,7 +811,7 @@ function stepCrash(now){
 // Lo que cambia en cada fotograma mientras se mira el juego: el marcador y lo que se cobraría al retirarse.
 function crashHud(now){
   const text=(id,value)=>{const el=$(id);if(el&&el.textContent!==value)el.textContent=value};
-  text('cr-now',cr.phase==='bets'?`Sale en ${Math.ceil(Math.max(0,BETS_MS-(now-cr.from))/1000)} s`:cr.phase==='fly'?times(cr.m):`Reventó a ${times(cr.point)}`);
+  text('cr-now',cr.phase==='bets'?t`Sale en ${Math.ceil(Math.max(0,BETS_MS-(now-cr.from))/1000)} s`:cr.phase==='fly'?times(cr.m):t`Reventó a ${times(cr.point)}`);
   if(cr.bet)text('cr-cash',`${int(Math.round(cr.bet*R.CRASH.cash(cr.m)))} ≈`);
   $('cr-canvas')?.getContext('2d').drawImage(crashScreens.main,0,0);
 }
@@ -820,19 +822,19 @@ function crashFrame(now){
 function crashView(){
   const flying=cr.phase==='fly',status=R.check(wallet,bet),why=cr.note||(flying||cr.next||status.ok?'':WHY[status.reason]);
   const main=flying
-    ?cr.bet?'<button class="casino-play is-cash" type="button" data-crash="cash">Retirarme con <b id="cr-cash"></b></button>'
-      :`<button class="casino-play" type="button" disabled>${cr.cashed?'Te has retirado':'Ronda en vuelo'}</button>`
-    :cr.next?`<button class="casino-option" type="button" data-crash="cancel">Quitar mi apuesta de ${int(cr.next)} ≈</button>`
-      :`<button class="casino-play" type="button" data-crash="bet"${status.ok?'':' disabled'}>Apostar ${int(bet)} ≈</button>`;
-  return shell('Crash','El multiplicador sube hasta que revienta. Retírate antes y cobras tu apuesta por lo que marque.',`
+    ?cr.bet?`<button class="casino-play is-cash" type="button" data-crash="cash">${t('Retirarme con <b id="cr-cash"></b>')}</button>`
+      :`<button class="casino-play" type="button" disabled>${cr.cashed?t('Te has retirado'):t('Ronda en vuelo')}</button>`
+    :cr.next?`<button class="casino-option" type="button" data-crash="cancel">${t`Quitar mi apuesta de ${int(cr.next)} ≈`}</button>`
+      :`<button class="casino-play" type="button" data-crash="bet"${status.ok?'':' disabled'}>${t`Apostar ${int(bet)} ≈`}</button>`;
+  return shell(t('Crash'),t('El multiplicador sube hasta que revienta. Retírate antes y cobras tu apuesta por lo que marque.'),`
     <div class="cr">
       ${liveShot()?'':'<canvas class="cr-screen" id="cr-canvas" width="1024" height="512" aria-hidden="true"></canvas>'}
       <p class="cr-now is-${cr.phase}" id="cr-now" aria-hidden="true"></p>
-      <ol class="cr-history" aria-label="Últimas rondas">${cr.history.map(m=>`<li class="${crashTone(m)}">${times(m)}</li>`).join('')}</ol>
+      <ol class="cr-history" aria-label="${t('Últimas rondas')}">${cr.history.map(m=>`<li class="${crashTone(m)}">${times(m)}</li>`).join('')}</ol>
     </div>`,`
     ${chips()}
     <div class="stage-actions">${main}</div>
-    ${why?`<p class="casino-result is-loss">${why}</p>`:cr.next?'<p class="casino-result" aria-live="polite">Apuesta puesta para la próxima ronda.</p>':outcome(cr.result)}`,cr.result&&!flying?plus:'');
+    ${why?`<p class="casino-result is-loss">${why}</p>`:cr.next?`<p class="casino-result" aria-live="polite">${t('Apuesta puesta para la próxima ronda.')}</p>`:outcome(cr.result)}`,cr.result&&!flying?plus:'');
 }
 
 const VIEWS={roulette:rouletteView,slots:slotsView,poker:pokerView,crash:crashView};
@@ -943,7 +945,7 @@ async function open(){
   refreshWallet();recoverSeat();keep();
   dialog.showModal();document.body.classList.add('modal-open');
   const status=$('casino-fallback');
-  status.textContent='Cargando el salón 3D… Puedes elegir una mesa mientras tanto.';
+  status.textContent=t('Cargando el salón 3D… Puedes elegir una mesa mientras tanto.');
   opening=true;
   try{
     // La sala tarda en construirse: primero se pinta el marco, que es la respuesta al toque.
@@ -963,7 +965,7 @@ async function open(){
     if(!game&&document.activeElement===dialog.querySelector('[data-casino-close]'))$('casino-canvas').focus();
   }catch(error){
     console.warn('Salón 3D:',error);
-    status.textContent='No se pudo cargar el mundo 3D. Elige una mesa para jugar.';
+    status.textContent=t('No se pudo cargar el mundo 3D. Elige una mesa para jugar.');
   }finally{opening=false}
 }
 document.querySelectorAll('[data-open-casino]').forEach(button=>button.addEventListener('click',open));
@@ -980,8 +982,8 @@ window.addEventListener('resize',resize);
 window.addEventListener('pagehide',()=>friends.stop());
 document.addEventListener('faraday:cuenta',event=>{if(event.detail&&'account' in event.detail)friends.stop()});
 window.PlusOffers?.register('casino',{
-  title:'Descubre Faraday Plus',
-  description:'Consulta el plan desde tu perfil.',
+  title:t('Descubre Faraday Plus'),
+  description:t('Consulta el plan desde tu perfil.'),
   benefits:''
 });
 document.addEventListener('faraday:before-plan',event=>{

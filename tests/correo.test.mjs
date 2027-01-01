@@ -2,8 +2,9 @@
 // confirmación una sola vez, el aviso de renovación y las altas cerradas con clientes. Con el Stripe simulado y un Brevo de
 // mentira; sin red.
 import assert from 'node:assert/strict';
-import {createCorreo,correoFromEnv,correoAlta,correoDesistimiento,correoRenovacion,fecha,últimoDía,uuidDe} from '../lib/correo.mjs';
+import {createCorreo,correoFromEnv,correoAlta,correoDesistimiento,correoRenovacion,correoDenuncias,fecha,últimoDía,uuidDe} from '../lib/correo.mjs';
 import {titularFromEnv} from '../lib/titular.mjs';
+import {conIdioma} from '../lib/idioma.mjs';
 import {createBilling,createStripe,BILLING,PLUS_PRICES} from '../lib/stripe.mjs';
 import {preparar} from '../scripts/stripe-preparar.mjs';
 import {createSimulado} from '../scripts/stripe/simulado.mjs';
@@ -146,6 +147,34 @@ for(const [quita,más,otros] of [['STRIPE_PRICE_ID',{price:''},{}],['STRIPE_PRIC
 {
   const uno=await mundo();await uno.pedir('suscribirse',{plan:'year'});uno.falso.pagar(uno.falso.ver('checkout.session')[0].id);uno.billing=uno.montar({}, {correo:createCorreo()});
   await uno.entregar();assert.ok(uno.plus());assert.equal(uno.falso.pendientes.length,0);assert.match(uno.registro.join('\n'),/no se manda el correo de alta\. Falta: BREVO_API_KEY/);
+}
+
+// Cada correo va en el idioma de quien lo recibe, no en el de quien hace la petición. Si no se sabe, en español.
+{
+  const recibe=async(idiomaDeJugador,pide)=>{
+    const uno=await mundo();uno.billing=uno.montar({},idiomaDeJugador?{idiomaDeJugador}:{});
+    return conIdioma(pide,async()=>{
+      const {subscription}=await uno.comprar(),fin=uno.falso.ver('subscription',subscription).items.data[0].current_period_end*1000;
+      uno.falso.adelantar(2*DAY);const {status,body}=await uno.billing.withdraw({action:'desistir',nombre:'Ana',correo:YO},{player:PLAYER});assert.deepEqual([status,body.enviado],[200,true]);
+      const otro=await mundo();otro.billing=otro.montar({},idiomaDeJugador?{idiomaDeJugador}:{});await otro.comprar();otro.falso.adelantar(fin-29*DAY-otro.falso.ahora());await otro.entregar();
+      const cartas=[...uno.post.enviados,otro.post.enviados[1]].map(({subject,textContent,htmlContent})=>[subject,textContent,htmlContent].map(texto=>llano(texto).replace(/sub_\w+\.[\w-]{43}/g,'sub')));assert.equal(cartas.length,3);return cartas;
+    });
+  };
+  const nadie=await recibe(null,'es'),español=await recibe(async()=>'es','en'),raro=await recibe(async()=>undefined,'en'),inglés=await recibe(async uno=>uno===PLAYER?'en':'es','es');
+  assert.deepEqual(español,nadie);assert.deepEqual(raro,nadie);
+  assert.deepEqual(nadie.map(([asunto])=>asunto),['Ya tienes Faraday Plus','Hemos recibido tu desistimiento de Faraday Plus','Tu Plus anual se renueva el 30 de diciembre de 2027']);
+  assert.deepEqual(inglés.map(([asunto])=>asunto),['You now have Faraday Plus',"We've received your withdrawal from Faraday Plus",'Your yearly Plus renews on December 30, 2027']);
+  // Ningún resto en español, ni en el texto ni en el HTML (los nombres de archivo y los datos del titular no cuentan).
+  for(const carta of inglés)for(const parte of carta){
+    const suyo=[...Object.values(LEGAL),'Nombre de &#60;Mentira&#62;','terminos.html','desistir.html','juego.example.test'].reduce((texto,uno)=>texto.replaceAll(uno,''),parte);
+    assert.doesNotMatch(suyo,/[áéíóúñ¿¡«»]|\b(?:el|la|los|las|de|del|tu|que|para|con|por|hasta|correo|hora|lang="es")\b/i);
+  }
+  const [alta,acuse,renueva]=inglés.map(([,texto])=>texto);
+  assert.match(alta,/yearly, €9\.99 per year, VAT included/);assert.match(alta,/14 calendar days/);assert.match(alta,/within 14 days at most/);assert.match(alta,/you have through January 13, 2027/);assert.match(alta,/\/legal\/en\/desistir\.html#t=sub/);assert.match(alta,/\/legal\/en\/terminos\.html/);
+  assert.match(acuse,/on January 1, 2027 at 11:00:00 AM \(Madrid time\)/);assert.match(acuse,/We'll refund €9\.99/);assert.match(renueva,/on December 30, 2027 for €9\.99, VAT included/);
+  assert.match(inglés[0][2],/<html lang="en">/);assert.match(nadie[0][2],/<html lang="es">/);
+  // El del equipo, siempre en español, aunque la denuncia la ponga quien juega en inglés.
+  const denuncia={modo:'una',panel:WEB,denuncias:[{id:1,kind:'amigo',reason:'spam',at:0}]};assert.deepEqual(conIdioma('en',()=>correoDenuncias(denuncia)),correoDenuncias(denuncia));
 }
 assert.equal(BILLING.notice,15*DAY);
 console.log('correo: OK');

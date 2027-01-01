@@ -1,0 +1,131 @@
+{
+  "id": "2027-01-05",
+  "theme": "Candy, king cake and a volcano that cheats",
+  "questions": {
+    "jornada-2027-01-05-1": {
+      "revision": 1,
+      "tag": "It's raining candy",
+      "title": "How many pieces of candy did the Three Kings throw at Madrid's 2026 parade?",
+      "detail": "1,200 kilos rained down from the floats. Opening your umbrella upside down to catch more is very bad manners and works like a charm.",
+      "unit": "candies",
+      "math": "1,200 kg divided by 5 grams per candy: 240,000 candies.",
+      "assumptions": "5 grams apiece is a common size for a soft wrapped candy.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "El Español · Madrid Three Kings Parade 2026",
+          "fact": "Melchior, Caspar and Balthazar finished their route after throwing 1,200 kilos of candy."
+        }
+      ],
+      "reasoning": {
+        "heading": "From the scale to your pocket",
+        "steps": [
+          "On the night of January 5, in Spain, the Three Kings parade through the streets throwing sweets to the crowd.",
+          "A kilo holds about 200 candies of 5 grams each.",
+          "200 times 1,200 kilos is 240,000. Madrid's dentists love the Three Kings too."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the kilos thrown by the weight of one candy.",
+        "rows": [
+          {
+            "label": "Candy thrown",
+            "value": "1,200 kg"
+          },
+          {
+            "label": "One candy",
+            "value": "÷ 0.005 kg"
+          }
+        ],
+        "result": "Candies"
+      }
+    },
+    "jornada-2027-01-05-2": {
+      "revision": 1,
+      "tag": "My tiny slice",
+      "title": "When Mexico City shared out its giant Three Kings cake in January 2026, how many centimeters did each person get?",
+      "detail": "It was 400 meters long and was shared among 28,000 people. The key is not getting the little figurine: whoever finds it buys the tamales.",
+      "unit": "cm",
+      "math": "400 meters is 40,000 cm. Divided among 28,000 people: 1.4 cm per person.",
+      "assumptions": "We split the length evenly. Out on the street, the slices weren't quite so equal.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "El Financiero · Giant Three Kings cake at the Angel of Independence",
+          "fact": "A 400-meter cake was shared among about 28,000 people."
+        }
+      ],
+      "reasoning": {
+        "heading": "A lot of guests for one cake",
+        "steps": [
+          "400 meters of sweet bread sounds endless: almost four soccer fields laid end to end.",
+          "But 28,000 people is an awful lot. If each one got 10 cm, you'd need 2.8 km.",
+          "It comes out to 1.4 cm a head: just enough for two bites, and nowhere for the figurine to hide."
+        ]
+      },
+      "calc": {
+        "intro": "We turn the cake into centimeters and share it out.",
+        "rows": [
+          {
+            "label": "Length of the cake",
+            "value": "400 m"
+          },
+          {
+            "label": "Centimeters in a meter",
+            "value": "× 100"
+          },
+          {
+            "label": "People",
+            "value": "÷ 28,000"
+          }
+        ],
+        "result": "Centimeters per person"
+      }
+    },
+    "jornada-2027-01-05-3": {
+      "revision": 1,
+      "tag": "Champion in disguise",
+      "title": "Measured from the center of the Earth, by how many 3-meter floors does Ecuador's Chimborazo beat Everest?",
+      "detail": "The Earth is a bit chubby around the equator, and this volcano sits right on top of the belly. No wonder.",
+      "unit": "floors",
+      "math": "According to NOAA, the U.S. ocean and atmosphere agency, the summit of Chimborazo is a little over 2,072 m farther from the center of the Earth than Everest's. 2,072 ÷ 3 = 691 floors.",
+      "assumptions": "We use NOAA's figure. Other calculations give more: the U.S. Library of Congress says 2,163 meters, or 721 floors. Above sea level, Everest wins by a mile: 8,849 meters versus about 6,260.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "NOAA · What is the highest point on Earth as measured from Earth's center?",
+          "fact": "The summit of Chimborazo is more than 2,072 m farther from the center of the Earth than Everest's."
+        },
+        {
+          "title": "Library of Congress · Extremities of the Earth: Farthest Point from the Center of the Earth",
+          "fact": "Chimborazo is 2,163 m farther from the center of the Earth than the summit of Everest."
+        }
+      ],
+      "reasoning": {
+        "heading": "The mountain that cheats",
+        "steps": [
+          "The Earth isn't a perfect sphere: it spins, so it bulges at the equator by about 21 kilometers.",
+          "Chimborazo is almost on the equator, so it gets a big head start, even though it's 2,600 meters shorter than Everest.",
+          "In the end it wins by about 2,072 meters: a 691-story building. It's the point on the planet closest to the stars."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the lead by the height of one floor.",
+        "rows": [
+          {
+            "label": "Chimborazo's lead",
+            "value": "2,072 m"
+          },
+          {
+            "label": "One floor",
+            "value": "÷ 3 m"
+          }
+        ],
+        "result": "Floors ahead"
+      },
+      "image": {
+        "alt": "Chimborazo volcano with its snowy summit and clouds to one side, above green fields"
+      }
+    }
+  }
+}

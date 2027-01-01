@@ -1,0 +1,143 @@
+{
+  "id": "2026-10-03",
+  "theme": "High-speed rail, cents, and Chichén Itzá",
+  "questions": {
+    "archivo-2026-10-03-1": {
+      "revision": 1,
+      "tag": "Blink and you'll miss it",
+      "title": "How many meters does a Spanish AVE high-speed train cover at top speed while you blink?",
+      "detail": "The train travels at 300 km/h. Allow 0.3 seconds for a slow blink, from the moment your eyelid starts to drop until it's back up.",
+      "unit": "meters",
+      "math": "300 km/h is 83.33 m/s. In 0.3 s, that's 83.33 × 0.3 = 25 meters.",
+      "assumptions": "A full blink lasts 0.1 to 0.4 s. We use 0.3 s. Your eye is fully covered for less time, about 0.15 s. The train covers about 12.5 m while you can't see.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Renfe Class 103",
+          "fact": "Class 103 AVE trains reach a maximum operating speed of 300 km/h."
+        },
+        {
+          "title": "Wikipedia · Blinking",
+          "fact": "A blink lasts 100 to 150 ms on average. Other sources give 100 to 400 ms."
+        },
+        {
+          "title": "BioNumbers (Harvard) · Time during which the pupil is occluded during a normal blink",
+          "fact": "During a normal blink, the eyelid covers the pupil and blocks vision for 100 to 150 ms."
+        }
+      ],
+      "reasoning": {
+        "heading": "Convert km/h to meters per second",
+        "steps": [
+          "300 km/h is fast, but a blink is incredibly short. Think a few dozen meters.",
+          "Divide by 3.6 to convert km/h to m/s. 300 ÷ 3.6 ≈ 83 m/s. That's about 28 m in a third of a second.",
+          "At exactly 0.3 s, you get 25 m, longer than a 20-meter pool. A 0.1 s blink would give 8.3 m."
+        ]
+      },
+      "calc": {
+        "intro": "Convert speed to meters per second and multiply by the length of a blink.",
+        "rows": [
+          {
+            "label": "Train speed",
+            "value": "300 km/h"
+          },
+          {
+            "label": "From km/h to m/s",
+            "value": "÷ 3.6"
+          },
+          {
+            "label": "Blink duration",
+            "value": "× 0.3 s"
+          }
+        ],
+        "result": "Meters"
+      }
+    },
+    "archivo-2026-10-03-2": {
+      "revision": 1,
+      "tag": "An elephant in change",
+      "title": "How many one-cent euro coins would weigh as much as an African elephant?",
+      "detail": "Put an adult male African bush elephant weighing about 6 metric tons on one side of the scale. On the other, pile up 1-cent euro coins. Leave out the coin purse.",
+      "unit": "coins",
+      "math": "An adult male African bush elephant averages 6.0 metric tons, or 6,000,000 g. A 1-cent coin weighs 2.30 g. 6,000,000 ÷ 2.30 ≈ 2,608,696 coins, worth about €26,087.",
+      "assumptions": "Use the average weight of an adult male in good condition. Females weigh half as much, about 3 metric tons, so you'd need half the coins.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "European Central Bank · Euro coins",
+          "fact": "The 1-cent coin weighs 2.30 g and measures 16.25 mm across."
+        },
+        {
+          "title": "Wikipedia · African bush elephant",
+          "fact": "In optimal conditions, adult males average 6.0 metric tons and females 3.0 metric tons."
+        }
+      ],
+      "reasoning": {
+        "heading": "Convert metric tons to grams",
+        "steps": [
+          "An elephant weighs as much as several cars, several metric tons. A cent weighs barely a couple of grams.",
+          "6 metric tons is 6 million grams. At 2 g per coin, that's about 3 million coins.",
+          "At 2.30 g each, you get 2,608,696 cents, about €26,000. Nice chunk of change. Who's carrying the purse?"
+        ]
+      },
+      "calc": {
+        "intro": "Divide the elephant's weight by the weight of one coin.",
+        "rows": [
+          {
+            "label": "Adult male elephant",
+            "value": "6,000,000 g"
+          },
+          {
+            "label": "1-cent coin",
+            "value": "÷ 2.3 g"
+          }
+        ],
+        "result": "Coins"
+      }
+    },
+    "archivo-2026-10-03-3": {
+      "revision": 2,
+      "tag": "A Maya circle",
+      "title": "How many people holding hands would it take to surround the Pyramid of Kukulcán at Chichén Itzá?",
+      "detail": "Have adults stretch out their arms and hold hands right along the square base of El Castillo, the great pyramid at Chichén Itzá. Allow 1.5 m per person. No climbing the stairs.",
+      "unit": "people",
+      "math": "The square base measures 55.5 m on each side. Its perimeter is 4 × 55.5 = 222 m. At 1.5 m each, 222 ÷ 1.5 = 148 people.",
+      "assumptions": "An adult's arm span roughly matches their height (about 1.6–1.7 m). Holding hands shortens the reach a bit, so we use 1.5 m per person. Ignore the stairs projecting from each side.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "INAH · Bulletin 180 of 2026 (PDF)",
+          "fact": "El Castillo, also known as the Pyramid of Kukulcán, measures 55.5 meters on each side and stands 30 meters tall."
+        }
+      ],
+      "reasoning": {
+        "heading": "First the perimeter, then the people",
+        "steps": [
+          "It's a big pyramid, though smaller than Egypt's giants. Guess about 50 m per side.",
+          "Four sides of 50 m make 200 m. At 1.5 m each, that's about 130 people.",
+          "At 55.5 m per side, the perimeter is 222 m. That takes 148 people, about three busloads of very friendly tourists."
+        ]
+      },
+      "calc": {
+        "intro": "Measure the perimeter of the base and divide by each person's reach.",
+        "rows": [
+          {
+            "label": "Sides of the base",
+            "value": "4"
+          },
+          {
+            "label": "Length of each side",
+            "value": "× 55.5 m"
+          },
+          {
+            "label": "Space per person",
+            "value": "÷ 1.5 m"
+          }
+        ],
+        "result": "People"
+      },
+      "image": {
+        "alt": "The Pyramid of Kukulcán (El Castillo) at Chichén Itzá, with its stairways and square base on the plaza"
+      }
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "id": "2027-02-07",
+  "theme": "Music, dancing and tears",
+  "questions": {
+    "jornada-2027-02-07-1": {
+      "revision": 1,
+      "tag": "Driving with the music on",
+      "title": "The car Elon Musk launched into space in 2018 was playing “Space Oddity” nonstop. If it were still working, how many times would it have played the song by now?",
+      "detail": "At the wheel is a mannequin in a spacesuit. The David Bowie song lasts 5 minutes and 15 seconds.",
+      "unit": "times",
+      "math": "From February 6, 2018 to today is 3,288 days, 284 million seconds. Divided by 315: about 902,000 times.",
+      "assumptions": "This is hypothetical: the battery lasted a few hours, and in a vacuum nobody could hear it.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Elon Musk's Tesla Roadster",
+          "fact": "The car was launched on February 6, 2018 with “Space Oddity” playing on a loop."
+        },
+        {
+          "title": "Wikipedia · Space Oddity",
+          "fact": "The album version lasts 5 minutes and 15 seconds."
+        }
+      ],
+      "reasoning": {
+        "heading": "The worst neighbor in the solar system",
+        "steps": [
+          "In an hour it would play eleven and a half times. In a day, 274.",
+          "A year is about 100,000 plays, and the car has been circling the Sun for nine.",
+          "That would be about 902,000 times. In 2028 it would hit a million, and the mannequin still wouldn't have changed the record."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the travel time by the song.",
+        "rows": [
+          {
+            "label": "Days in space",
+            "value": "3,288"
+          },
+          {
+            "label": "Seconds per day",
+            "value": "× 86,400"
+          },
+          {
+            "label": "Length of the song",
+            "value": "÷ 315 s"
+          }
+        ],
+        "result": "Plays"
+      }
+    },
+    "jornada-2027-02-07-2-v2": {
+      "revision": 1,
+      "tag": "On with the devil dance",
+      "title": "At the Oruro Carnival in Bolivia, how many dancers set off along the route every minute?",
+      "detail": "More than 60,000 people parade for twenty hours, many in devil masks that weigh several kilos. And all of it at 3,700 meters above sea level.",
+      "unit": "dancers",
+      "math": "60,000 dancers divided by 1,200 minutes: 50 a minute.",
+      "assumptions": "We assume they pass at a steady rate. The number of dancers is the one the Bolivian press gave in 2026, not an official count; the twenty hours come from UNESCO. The musicians are extra.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "eju.tv · The bands put on a show of their own at the Oruro Carnival",
+          "fact": "The 2026 Oruro Carnival brought together more than 60,000 dancers."
+        },
+        {
+          "title": "UNESCO · Carnival of Oruro",
+          "fact": "The dancers parade for twenty hours without a break."
+        }
+      ],
+      "reasoning": {
+        "heading": "A river of masks",
+        "steps": [
+          "Twenty hours is 1,200 minutes without the music stopping.",
+          "At 40 a minute you'd get 48,000 dancers: still quite a few short.",
+          "It's 50 every minute, almost one per second. Like a busload of devils pulling up every minute."
+        ]
+      },
+      "calc": {
+        "intro": "We spread the dancers over the minutes.",
+        "rows": [
+          {
+            "label": "Dancers",
+            "value": "60,000"
+          },
+          {
+            "label": "Hours of parade",
+            "value": "÷ 20"
+          },
+          {
+            "label": "Minutes per hour",
+            "value": "÷ 60"
+          }
+        ],
+        "result": "Dancers per minute"
+      },
+      "image": {
+        "alt": "Rows of dancers in colorful costumes and masks parade down a street at the Oruro Carnival"
+      }
+    },
+    "jornada-2027-02-07-3-v2": {
+      "revision": 1,
+      "tag": "A bath of tears",
+      "title": "How many years would it take you to fill a 150-liter bathtub with your tears?",
+      "detail": "No need to watch sad movies: your eyes make tears all day long, just to keep from drying out. Heartbreak is a bonus.",
+      "unit": "years",
+      "math": "Eyes produce between 1.44 and 5.76 milliliters a day, about 3.6 in the middle. 150,000 ÷ 3.6 ÷ 365 = 114 years.",
+      "assumptions": "We use the middle of the range; the extremes would give from 71 to 285 years. Almost all tears drain through a tiny tube into your nose without you noticing, and here we assume you collect every one. A much higher figure is going around, tens of liters a year, but measurements don't back it up.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Live Science · What are tears made of?",
+          "fact": "A person produces 1 to 4 microliters of tears per minute, that is, 1.44 to 5.76 milliliters a day."
+        },
+        {
+          "title": "University of California, Berkeley · Human Lacrimal Production Rates from Modified Schirmer-Tear Test",
+          "fact": "In eight people, each eye produced between almost 0 and about 2 microliters of tears per minute."
+        }
+      ],
+      "reasoning": {
+        "heading": "You cry less than you think",
+        "steps": [
+          "Each blink spreads a very thin layer of tears over your eye. In a day it's less than a teaspoon: call it 4 milliliters.",
+          "In a year that's almost a liter and a half. For 150 liters you'd need about 100 years.",
+          "At 3.6 milliliters a day it takes 114 years. You'll have to leave the half-filled tub to your grandchildren."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the bathtub by one day's tears and convert the days to years.",
+        "rows": [
+          {
+            "label": "A 150-liter bathtub",
+            "value": "150,000 ml"
+          },
+          {
+            "label": "Tears per day",
+            "value": "÷ 3.6 ml"
+          },
+          {
+            "label": "Days in a year",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Years of tears"
+      }
+    }
+  }
+}

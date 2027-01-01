@@ -1,0 +1,132 @@
+{
+  "id": "2027-01-27",
+  "theme": "Long weeks, human rings and hams",
+  "questions": {
+    "jornada-2027-01-27-1": {
+      "revision": 1,
+      "tag": "Monday every ten hours",
+      "title": "How many days go by on Jupiter in one Earth week?",
+      "detail": "It's the biggest planet and also the fastest spinner. The alarm clock goes off a lot more often there.",
+      "unit": "days",
+      "math": "A week is 168 hours. A day on Jupiter lasts 9.93 hours: 168 ÷ 9.93 = 16.9 days.",
+      "assumptions": "We use NASA's figure for the length of Jupiter's day. It's a gas planet, and not every part of it spins at the same rate.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "NASA · Jupiter Fact Sheet",
+          "fact": "A day on Jupiter lasts 9.9259 hours."
+        }
+      ],
+      "reasoning": {
+        "heading": "The giant that can't sit still",
+        "steps": [
+          "More than a thousand Earths would fit inside Jupiter, yet it makes a full turn in under ten hours.",
+          "One of our days holds almost two and a half of theirs.",
+          "In a week, 16.9. More than two Mondays for every Monday: we'd rather stay here."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the hours in a week by one day on Jupiter.",
+        "rows": [
+          {
+            "label": "Hours in a week",
+            "value": "168 h"
+          },
+          {
+            "label": "One day on Jupiter",
+            "value": "÷ 9.9259 h"
+          }
+        ],
+        "result": "Days on Jupiter"
+      }
+    },
+    "jornada-2027-01-27-2": {
+      "revision": 1,
+      "tag": "Worth your weight in… almost",
+      "title": "You carry a tiny bit of gold inside your body. How many people would it take to collect enough for a 4-gram ring?",
+      "detail": "It's true: there's a trace of gold in you, mostly in your blood. Jewelers would still rather use mines.",
+      "unit": "people",
+      "math": "Each person carries about 0.2 milligrams of gold. 4 grams ÷ 0.0002 = 20,000 people.",
+      "assumptions": "Estimated amount for a 70 kg adult. The ring would be pure gold.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Gold-Traders · How much gold is found in the human body?",
+          "fact": "A 70 kg body contains about 0.2 milligrams of gold, mostly in the blood. It would form a cube 0.22 millimeters across, according to the book The Elements, by John Emsley."
+        },
+        {
+          "title": "USGS · Table of sediment grain sizes",
+          "fact": "The boundary between medium and fine sand is at 0.25 millimeters, and between fine and very fine sand at 0.125."
+        }
+      ],
+      "reasoning": {
+        "heading": "A stadium's worth of jewelry",
+        "steps": [
+          "0.2 milligrams of gold makes a tiny cube 0.22 millimeters across, the size of a grain of fine sand.",
+          "Five people add up to one milligram; 5,000 people, to one gram.",
+          "For the 4 grams you need 20,000: half the stands of a stadium. Proposing this way takes some planning."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the ring by the gold in one person.",
+        "rows": [
+          {
+            "label": "One gold ring",
+            "value": "4 g"
+          },
+          {
+            "label": "Gold per person",
+            "value": "÷ 0.0002 g"
+          }
+        ],
+        "result": "People"
+      }
+    },
+    "jornada-2027-01-27-3-v2": {
+      "revision": 1,
+      "tag": "More than two each",
+      "title": "If all the hams produced in Spain in a year were shared out among its residents, how many would each one get?",
+      "detail": "Only the hind legs count: the front ones are called paletas, and mixing them up in Spain can cost you a friendship.",
+      "unit": "hams",
+      "math": "56 million pigs × 2 hams = 112 million. Split among 49.9 million residents: 2.2.",
+      "assumptions": "Pigs from all of 2025, including suckling pigs, and population on October 1, 2026. In reality a good share is exported and many legs are sold fresh.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Ministerio de Agricultura · Annual survey of livestock slaughter 2025",
+          "fact": "In 2025, 56,016,746 pigs were slaughtered in Spain."
+        },
+        {
+          "title": "INE, Spain's statistics office · Continuous Population Statistics",
+          "fact": "Spain had 49,935,642 residents on October 1, 2026, a provisional figure."
+        }
+      ],
+      "reasoning": {
+        "heading": "The land of hanging hams",
+        "steps": [
+          "Spain produces more pigs a year than it has people: 56 million versus almost 50.",
+          "Each one gives two hams, so it has to come to a little over two per person.",
+          "It works out to 2.2. Enough to always have one open in the kitchen and another waiting its turn."
+        ]
+      },
+      "calc": {
+        "intro": "We count two hams per pig and share them out.",
+        "rows": [
+          {
+            "label": "Pigs in 2025",
+            "value": "56,016,746"
+          },
+          {
+            "label": "Hams per pig",
+            "value": "× 2"
+          },
+          {
+            "label": "Residents of Spain",
+            "value": "÷ 49,935,642"
+          }
+        ],
+        "result": "Hams per person"
+      }
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "id": "2026-09-24",
+  "theme": "Estadio Azteca, empanadas, and Perito Moreno",
+  "questions": {
+    "archivo-2026-09-24-1": {
+      "revision": 2,
+      "tag": "Tennis at the Azteca",
+      "title": "How many tennis courts could fit on the grass at Estadio Azteca?",
+      "detail": "Use regulation courts with room to chase the ball (about 37 × 18 m each) on a 105 × 68 m soccer field. Getting them to fit is a whole other game. Just compare areas.",
+      "unit": "courts",
+      "math": "The field measures 105 × 68 m, or 7,140 m². A court with clearance takes up 120 × 60 feet, or 36.576 × 18.288 m, for 668.9 m². 7,140 ÷ 668.9 = 10.67 courts.",
+      "assumptions": "Divide the areas and ignore the layout. Fewer whole rectangles fit (seven, with six lengthwise and one crosswise). Include the recommended clearance.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Estadio Azteca",
+          "fact": "The field measures 105 × 68 meters."
+        },
+        {
+          "title": "Wikipedia · Tennis court",
+          "fact": "The court measures 23.77 × 10.97 m. With the recommended clearance it takes up 120 × 60 feet (about 37 × 18 m)."
+        }
+      ],
+      "reasoning": {
+        "heading": "Soccer field divided by tennis court",
+        "steps": [
+          "A soccer field covers about 7,000 m². A tennis court with room to run takes up as much space as a 700 m² apartment.",
+          "7,000 ÷ 700 = 10 courts, give or take.",
+          "At 105 × 68 m and 36.6 × 18.3 m, you get 10.67. That's just over ten courts by area, though only seven whole courts fit, six lengthwise and one crosswise."
+        ]
+      },
+      "calc": {
+        "intro": "Divide the field area by the area of a court with room to run.",
+        "rows": [
+          {
+            "label": "Field length",
+            "value": "105 m"
+          },
+          {
+            "label": "Field width",
+            "value": "× 68 m"
+          },
+          {
+            "label": "Court length with clearance",
+            "value": "÷ 36.576 m"
+          },
+          {
+            "label": "Court width with clearance",
+            "value": "÷ 18.288 m"
+          }
+        ],
+        "result": "Courts by area alone"
+      }
+    },
+    "archivo-2026-09-24-2": {
+      "revision": 1,
+      "tag": "Fuel for 42 km",
+      "title": "How many empanadas would a 70 kg runner burn off in a marathon?",
+      "detail": "Run the full 42.195 km at 10 km/h, a recreational pace. Count regular 130 g beef empanadas and skip the aid stations.",
+      "unit": "empanadas",
+      "math": "Running at about 10 km/h takes 9.3 METs, or 9.3 kcal per kilo per hour. The marathon takes 4.2195 h. 9.3 × 70 × 4.2195 = 2,746.9 kcal. A 130 g beef empanada has 130 × 3.33 = 432.9 kcal. 2,746.9 ÷ 432.9 = 6.35 empanadas.",
+      "assumptions": "METs include energy burned at rest and reflect population averages. Running efficiency varies. We use a standard USDA empanada. Homemade ones vary widely.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Compendium of Physical Activities · Running",
+          "fact": "Running at 6–6.3 mph (about 10 km/h) takes 9.3 METs."
+        },
+        {
+          "title": "Wikipedia · Metabolic equivalent of task",
+          "fact": "One MET equals 1 kcal per kilo of body weight per hour."
+        },
+        {
+          "title": "USDA FoodData Central · Empanada, beef",
+          "fact": "A regular empanada weighs 130 g and has 333 kcal per 100 g."
+        },
+        {
+          "title": "Wikipedia · Marathon",
+          "fact": "The official distance is 42.195 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "Marathon calories divided by empanada calories",
+        "steps": [
+          "Running burns roughly one calorie per kilo per kilometer. 70 kg × 42 km gives about 3,000 kcal.",
+          "A large beef empanada has about 400 kcal. That's 7 to 8 empanadas.",
+          "At 9.3 METs for 4.22 h, you burn 2,746.9 kcal. At 432.9 kcal each, that's 6.35 empanadas, a generous half dozen."
+        ]
+      }
+    },
+    "archivo-2026-09-24-3": {
+      "revision": 1,
+      "tag": "Patagonian ice cubes",
+      "title": "How many 3 cm ice cubes lined up in a row would span the face of Perito Moreno Glacier?",
+      "detail": "Measure a wall of blue ice that crumbles into Lake Argentino with ice cubes from your drink. Line up cubes 3 cm on each side across the glacier's face.",
+      "unit": "ice cubes",
+      "math": "The glacier's face is about 5 km wide. 5,000 m ÷ 0.03 m = 166,667 ice cubes.",
+      "assumptions": "Assume a straight 5 km face. Published widths range from about 4.4 to 5 km depending on the method. At 4.4 km, you'd get about 147,000 cubes. Those measurements predate the major retreat in 2026, so the width may have changed.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "IUGS · Perito Moreno Glacier",
+          "fact": "The glacier's face stretches 5 km and its ice walls reach 60 m high."
+        },
+        {
+          "title": "Frontiers in Earth Science · Seasonal Variations in Ice-Front Position at Glaciar Perito Moreno",
+          "fact": "At the glacier's face, the lake spans 2.3 km in Canal de los Témpanos and 2.1 km in Brazo Rico, a total of 4.4 km."
+        },
+        {
+          "title": "Meteored · Perito Moreno retreated 910 meters in 100 days",
+          "fact": "The glacier's face retreated 910 m in about 100 days in 2026, the largest retreat on record."
+        }
+      ],
+      "reasoning": {
+        "heading": "Kilometers to centimeters",
+        "steps": [
+          "This is quite a wall. It stretches for kilometers. Let's say 5 km.",
+          "5 km is 500,000 cm. At 3 cm per cube, that's about 167,000 cubes.",
+          "With 5,000 m you get 166,667 cubes. To stack them up the full 60 m face, you'd need 2,000 cubes per column."
+        ]
+      },
+      "calc": {
+        "intro": "Divide the width of the glacier's face by the side length of one cube.",
+        "rows": [
+          {
+            "label": "Glacier face",
+            "value": "5,000 m"
+          },
+          {
+            "label": "Side of one cube",
+            "value": "÷ 0.03 m"
+          }
+        ],
+        "result": "Ice cubes in a row"
+      },
+      "image": {
+        "alt": "The bluish ice wall of Perito Moreno Glacier above Lake Argentino"
+      }
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "id": "2027-02-14",
+  "theme": "Commercials, kisses and conquests",
+  "questions": {
+    "jornada-2027-02-14-1-v2": {
+      "revision": 1,
+      "tag": "Lots of show, little ball",
+      "title": "How many games like the Super Bowl would it take to add up to the 90 minutes of play in a soccer match?",
+      "detail": "Today is the big game. It lasts more than three hours, but the ball is only in play for about 18 minutes. The rest is breaks, commercials and snacks.",
+      "unit": "games",
+      "math": "A game has about 18 minutes of actual play. 90 ÷ 18 = 5 games.",
+      "assumptions": "18 minutes is the average of ten games from the 2019 season. It's a small sample, and another one from 2010 came out lower. Soccer doesn't play its full 90 either: the ball is moving for less than 60.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "FiveThirtyEight · How Much Football Is Even In A Football Broadcast?",
+          "fact": "The average NFL broadcast lasts more than three hours and has only 18 minutes of play. They timed ten regular-season games."
+        }
+      ],
+      "reasoning": {
+        "heading": "Eighteen minutes in three hours",
+        "steps": [
+          "The clock shows 60 minutes, but it keeps running while the teams line up and talk things over.",
+          "Each play lasts just a few seconds. All together, about 18 minutes: less than a third of the clock.",
+          "You'd need 5 games. The commercials, on the other hand, you get to enjoy in full."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the 90 minutes by the actual play.",
+        "rows": [
+          {
+            "label": "One soccer match",
+            "value": "90 min"
+          },
+          {
+            "label": "Actual play in football",
+            "value": "÷ 18 min"
+          }
+        ],
+        "result": "Games"
+      }
+    },
+    "jornada-2027-02-14-2-v2": {
+      "revision": 1,
+      "tag": "Romance under the microscope",
+      "title": "How many minutes of kissing does it take to swap as many bacteria as there are people in the world?",
+      "detail": "A ten-second kiss passes on about 80 million. Happy Valentine's Day. They're harmless, don't worry.",
+      "unit": "minutes",
+      "math": "8.301 billion ÷ 80 million = 104 ten-second kisses: 1,038 seconds, 17 minutes.",
+      "assumptions": "World population in 2026. We assume the pace holds up. In reality, couples who kiss a lot end up with very similar bacteria.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Live Science · Kissing swaps 80 million bacteria",
+          "fact": "A ten-second kiss can pass on 80 million bacteria."
+        },
+        {
+          "title": "Worldometer · World Population by Year",
+          "fact": "In 2026 there are about 8.301 billion people in the world."
+        }
+      ],
+      "reasoning": {
+        "heading": "A whole planet in your mouth",
+        "steps": [
+          "Every second of kissing is eight million bacteria: more than the population of Paraguay.",
+          "In one minute, 480 million. You'd need more than fifteen.",
+          "After 17 minutes you've passed on a whole humanity. If you do the counting mid-kiss, it'll probably be your last."
+        ]
+      },
+      "calc": {
+        "intro": "We see how many kisses it takes and convert them to minutes.",
+        "rows": [
+          {
+            "label": "People in the world",
+            "value": "8,300,678,396"
+          },
+          {
+            "label": "Bacteria per kiss",
+            "value": "÷ 80,000,000"
+          },
+          {
+            "label": "Length of the kiss",
+            "value": "× 10 s"
+          },
+          {
+            "label": "Seconds per minute",
+            "value": "÷ 60"
+          }
+        ],
+        "result": "Minutes of kissing"
+      }
+    },
+    "jornada-2027-02-14-3": {
+      "revision": 1,
+      "tag": "Don Juan's catalog",
+      "title": "At one conquest a week, how many years would it have taken Don Juan to complete his list in Mozart's opera “Don Giovanni”?",
+      "detail": "His servant sings it out: 640 in Italy, 231 in Germany, 100 in France, 91 in Turkey and, in Spain, already 1,003.",
+      "unit": "years",
+      "math": "The list adds up to 2,065 conquests. At one a week, 52 a year: 39.7 years.",
+      "assumptions": "We take the word of the servant, who was paid to keep count. The character was born in Spanish theater, in Seville.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · Madamina, il catalogo è questo",
+          "fact": "The catalog adds up 640 Italian women, 231 Germans, 100 French, 91 Turks and 1,003 Spaniards."
+        }
+      ],
+      "reasoning": {
+        "heading": "A liar with nice handwriting",
+        "steps": [
+          "Almost half the list is in Spain: he had home advantage.",
+          "At one a week, that's 52 a year. In twenty years he wouldn't get past 1,040.",
+          "He'd need 39.7 years without missing a week. Either he exaggerated or he didn't even have time for dinner."
+        ]
+      },
+      "calc": {
+        "intro": "We add up the list and spread it over the weeks.",
+        "rows": [
+          {
+            "label": "Conquests on the list",
+            "value": "2,065"
+          },
+          {
+            "label": "Weeks per year",
+            "value": "÷ 52"
+          }
+        ],
+        "result": "Years of conquests"
+      }
+    }
+  }
+}

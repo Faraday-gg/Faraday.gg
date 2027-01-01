@@ -3,6 +3,7 @@
 // Las dos tarjetas llevan el avatar del jugador, y hay una segunda para el resultado de un duelo (decisión 0081):
 // duel.js llama a window.ShareCard.openDuel(datos).
 (() => {
+  const t=window.I18n?.de('share-card')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
   const W = 1080, H = 1920;
   const TONES = {coral:'#ff6548', mostaza:'#ffb627', verde:'#2fd67b', cian:'#3fc5f0', violeta:'#b49bff', rosa:'#ff7aa8'};
   const INK = '#202630', PAPER = '#fffdf7', NIGHT = '#23395b', CREAM = '#fff8ec';
@@ -11,14 +12,14 @@
   const CLOSE = 1.1; // «¡Casi casi!»: a menos de 1,1× de la cifra real.
 
   const score = (guess, answer) => Math.max(guess / answer, answer / guess);
-  const times = f => f >= 1e12 ? '>1 billón×' : new Intl.NumberFormat('es-ES', {maximumFractionDigits: f < 10 ? 2 : f < 100 ? 1 : 0, useGrouping: 'always'}).format(f) + '×';
-  const whole = n => new Intl.NumberFormat('es-ES', {maximumFractionDigits: 6, useGrouping: 'always'}).format(n); // Tu cifra, tal como la escribiste.
-  const longDate = id => new Intl.DateTimeFormat('es-ES', {day: 'numeric', month: 'long', timeZone: 'Europe/Madrid'}).format(new Date(`${id}T12:00:00Z`));
+  const times = f => f >= 1e12 ? t('>1 billón×') : new Intl.NumberFormat(window.I18n?.locale||'es-ES', {maximumFractionDigits: f < 10 ? 2 : f < 100 ? 1 : 0, useGrouping: 'always'}).format(f) + '×';
+  const whole = n => new Intl.NumberFormat(window.I18n?.locale||'es-ES', {maximumFractionDigits: 6, useGrouping: 'always'}).format(n); // Tu cifra, tal como la escribiste.
+  const longDate = id => new Intl.DateTimeFormat(window.I18n?.locale||'es-ES', {day: 'numeric', month: 'long', timeZone: 'Europe/Madrid'}).format(new Date(`${id}T12:00:00Z`));
 
   // Una marca por pregunta: 🎯 < 1,1× · 🟩 < 1,5× · 🟨 < 3× · 🟥 el resto.
   const markOf = f => f < CLOSE ? 'target' : f < 1.5 ? 'green' : f < 3 ? 'yellow' : 'red';
   const EMOJI = {target: '🎯', green: '🟩', yellow: '🟨', red: '🟥'};
-  const MARK_LABEL = {target: 'diana', green: 'verde', yellow: 'amarillo', red: 'rojo'};
+  const MARK_LABEL = {target: t('diana'), green: t('verde'), yellow: t('amarillo'), red: t('rojo')};
 
   function summarize(day, guesses) {
     const scores = day.questions.map((q, i) => score(guesses[i], q.answer));
@@ -32,14 +33,14 @@
   }
 
   // La app de iOS no pinta una dirección en la imagen: el enlace de verdad va en el texto.
-  const SITE = window.FaradayApp ? 'Juega a Faraday →' : 'Juega en faraday.gg →';
+  const SITE = window.FaradayApp ? t('Juega a Faraday →') : t('Juega en faraday.gg →');
   function shareText(day, sum, edition) {
     return [
-      `Faraday.gg · N.º\u00a0${edition} · ${day.name} ${longDate(day.id)}`,
+      t`Faraday.gg · N.º\u00a0${edition} · ${day.name} ${longDate(day.id)}`,
       sum.marks.map(m => EMOJI[m]).join(''),
-      `Distancia media: ${times(sum.average)}`,
-      sum.golden ? `¡Casi casi! Clavé ${['una', 'dos', 'las tres'][sum.marks.filter(m => m === 'target').length - 1]}.` : '¿Te acercas más que yo?',
-      window.Circuito ? `Juega conmigo: ${Circuito.link(location.origin + location.pathname)}` : 'Juega en faraday.gg'
+      t`Distancia media: ${times(sum.average)}`,
+      sum.golden ? [t('¡Casi casi! Clavé una.'), t('¡Casi casi! Clavé dos.'), t('¡Casi casi! Clavé las tres.')][sum.marks.filter(m => m === 'target').length - 1] : t('¿Te acercas más que yo?'),
+      playLink()
     ].join('\n');
   }
 
@@ -125,7 +126,7 @@
     ctx.save(); ctx.fillStyle = '#20263026'; ctx.beginPath(); ctx.ellipse(x, bottom - height * .075, width * .3, height * .028, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
     ctx.drawImage(shot, x - width / 2, bottom - height, width, height);
   }
-  const playLink = () => window.Circuito ? `Juega conmigo: ${Circuito.link(location.origin + location.pathname)}` : 'Juega en faraday.gg';
+  const playLink = () => window.Circuito ? t`Juega conmigo: ${Circuito.link(location.origin + location.pathname)}` : t('Juega en faraday.gg');
 
   // «Yo dije…», en la unidad en la que se respondió (unidades.js).
   function said(q, guess) {
@@ -159,14 +160,14 @@
     ctx.fillStyle = sum.golden ? GOLD[1] : tone; ctx.font = `500 56px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('≈', 110, HY + 20);
     ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.font = `700 54px ${DISPLAY}`; ctx.fillText('Faraday', 170, HY + 19);
     const fw = ctx.measureText('Faraday').width; ctx.fillStyle = PAPER; ctx.fillText('.', 170 + fw, HY + 19); ctx.fillStyle = INK; ctx.fillText('gg', 170 + fw + ctx.measureText('.').width, HY + 19);
-    ctx.textAlign = 'right'; ctx.font = `800 30px ${FONT}`; ctx.fillText(`RETO N.º\u00a0${edition}`, W - 70, HY - 6);
+    ctx.textAlign = 'right'; ctx.font = `800 30px ${FONT}`; ctx.fillText(t`RETO N.º\u00a0${edition}`, W - 70, HY - 6);
     ctx.font = `600 30px ${FONT}`; ctx.fillText(`${day.name} · ${longDate(day.id)}`.toUpperCase(), W - 70, HY + 34);
     ctx.textAlign = 'left';
 
     let y = 290;
     if (sum.golden) {
       ctx.fillStyle = INK; roundRect(ctx, 70, y, 360, 74, 37); ctx.fill();
-      ctx.fillStyle = GOLD[0]; ctx.font = `800 36px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('¡CASI CASI!', 250, y + 50); ctx.textAlign = 'left';
+      ctx.fillStyle = GOLD[0]; ctx.font = `800 36px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText(t('¡CASI CASI!'), 250, y + 50); ctx.textAlign = 'left';
       y += 104;
     }
 
@@ -183,12 +184,12 @@
       ctx.save(); roundRect(ctx, cx + 28, cardTop + 28, cw - 56, ph, 36); ctx.clip(); drawCover(ctx, photo, cx + 28, cardTop + 28, cw - 56, ph); ctx.restore();
       ty = cardTop + 28 + ph + 34;
       ctx.fillStyle = '#666a6d'; ctx.font = `500 22px ${FONT}`;
-      const credit = `Foto: ${q.image.credit} · ${q.image.license}`;
+      const credit = t`Foto: ${q.image.credit} · ${q.image.license}`;
       ctx.fillText(wrap(ctx, credit, cw - 2 * pad, 1)[0], cx + pad, ty); ty += 56;
     }
-    const kicker = window.CATEGORIES?.[q.category]?.label || 'Pregunta';
+    const kicker = window.CATEGORIES?.[q.category]?.label || t('Pregunta');
     ctx.fillStyle = INK; ctx.font = `800 26px ${FONT}`;
-    ctx.fillText(`PREGUNTA ${sum.pick + 1} · ${kicker.toUpperCase()}`, cx + pad, ty); ty += 26;
+    ctx.fillText(t`PREGUNTA ${sum.pick + 1} · ${kicker.toUpperCase()}`, cx + pad, ty); ty += 26;
     // «Yo dije» y la cifra real tapada, abajo de la tarjeta; la pregunta, entera, en el espacio que queda encima.
     const BOX = 230, boxY = cardBottom - pad - BOX, half = (cw - 2 * pad - 24) / 2;
     // La pregunta se lee entera: la letra baja hasta que cabe (sin foto se prefiere no pasar de cuatro líneas).
@@ -206,7 +207,7 @@
     const room = boxY - ty - 60;
     if (!photo && room > 120) drawIcon(ctx, q.category, W / 2, ty + 30 + room / 2, Math.min(room, 300), tone);
     ctx.fillStyle = '#f2ece0'; roundRect(ctx, cx + pad, boxY, half, BOX, 32); ctx.fill();
-    ctx.fillStyle = '#4d5359'; ctx.font = `800 24px ${FONT}`; ctx.fillText('YO DIJE', cx + pad + 32, boxY + 54);
+    ctx.fillStyle = '#4d5359'; ctx.font = `800 24px ${FONT}`; ctx.fillText(t('YO DIJE'), cx + pad + 32, boxY + 54);
     ctx.fillStyle = INK; fit(ctx, mine.figure, half - 64, 400, 84, NUM, 24); ctx.fillText(mine.figure, cx + pad + 32, boxY + 146);
     ctx.fillStyle = '#4d5359'; ctx.font = `600 28px ${FONT}`; ctx.fillText(wrap(ctx, mine.unit, half - 64, 1)[0], cx + pad + 32, boxY + 196);
 
@@ -216,16 +217,16 @@
     ctx.strokeStyle = '#ffffff14'; ctx.lineWidth = 18;
     for (let s = -BOX; s < half; s += 46) { ctx.beginPath(); ctx.moveTo(rx + s, boxY + BOX); ctx.lineTo(rx + s + BOX, boxY); ctx.stroke(); }
     ctx.restore();
-    ctx.fillStyle = '#fff8ecbb'; ctx.font = `800 24px ${FONT}`; ctx.fillText('LA REAL', rx + 32, boxY + 54);
+    ctx.fillStyle = '#fff8ecbb'; ctx.font = `800 24px ${FONT}`; ctx.fillText(t('LA REAL'), rx + 32, boxY + 54);
     ctx.fillStyle = '#ffdb70'; ctx.font = `400 84px ${NUM}`; ctx.fillText('? ? ?', rx + 32, boxY + 146);
-    ctx.fillStyle = CREAM; fit(ctx, '¿Cuántas son de verdad?', half - 64, 700, 28, FONT, 18); ctx.fillText('¿Cuántas son de verdad?', rx + 32, boxY + 196);
+    ctx.fillStyle = CREAM; fit(ctx, t('¿Cuántas son de verdad?'), half - 64, 700, 28, FONT, 18); ctx.fillText(t('¿Cuántas son de verdad?'), rx + 32, boxY + 196);
 
     // Marcas por pregunta y distancia media.
     const size = 112, gap = 32, rowW = sum.marks.length * size + (sum.marks.length - 1) * gap;
     if (me) stand(ctx, me, 210, 1800, 470);
     sum.marks.forEach((m, i) => drawMark(ctx, m, mid - rowW / 2 + i * (size + gap), 1376, size));
     ctx.textAlign = 'center'; ctx.fillStyle = INK;
-    ctx.font = `800 28px ${FONT}`; ctx.fillText('DISTANCIA MEDIA', mid, 1546);
+    ctx.font = `800 28px ${FONT}`; ctx.fillText(t('DISTANCIA MEDIA'), mid, 1546);
     ctx.font = `300 112px ${NUM}`; ctx.fillText(times(sum.average), mid, 1650);
 
     // Llamada a jugar.
@@ -239,19 +240,23 @@
 
   // ---- Tarjeta de duelo (decisión 0081) ----
   // info = {result: 'win' | 'draw' | 'loss', name, rival, won, lost (rondas), level, ranked, rank, rankColor, medal}.
-  const RESULT = {win: ['¡VICTORIA!', 'He ganado'], draw: ['EMPATE', 'He empatado'], loss: ['DERROTA', 'He perdido']};
+  // De cada resultado, el titular y la frase con el rival.
+  const RESULT = {win: [t('¡VICTORIA!'), rival => t`He ganado contra ${rival}`], draw: [t('EMPATE'), rival => t`He empatado contra ${rival}`], loss: [t('DERROTA'), rival => t`He perdido contra ${rival}`]};
+  // El puesto, con su frase entera: en inglés cada número tiene su terminación.
+  const PLACE = {2: [t('2.º PUESTO'), rival => t`He quedado 2.º contra ${rival}`], 3: [t('3.º PUESTO'), rival => t`He quedado 3.º contra ${rival}`]};
   // En un duelo de tres (info.place = puesto) no hay «derrota»: se dice en qué puesto se ha quedado.
   const resultOf = info => !info.place || info.result === 'win' ? RESULT[info.result] || RESULT.loss
-    : [`${info.place}.º PUESTO`, info.result === 'draw' ? 'He empatado en cabeza' : `He quedado ${info.place}.º`];
-  const rivalOf = info => info.rivals ? info.rivals.join(' y ') : info.rival;
+    : [PLACE[info.place]?.[0] || t`${info.place}.º PUESTO`, info.result === 'draw' ? rival => t`He empatado en cabeza contra ${rival}` : PLACE[info.place]?.[1] || (rival => t`He quedado ${info.place}.º contra ${rival}`)];
+  const rivalOf = info => info.rivals ? info.rivals.reduce((one, other) => t`${one} y ${other}`) : info.rival;
+  const saidOf = info => resultOf(info)[1](rivalOf(info));
   // Un duelo que acaba porque alguien se va no se cuenta por rondas: podía ir perdiendo quien ha ganado.
-  const howOf = info => info.abandoned ? 'por abandono' : `${info.won}–${info.lost} en rondas`;
+  const howOf = info => info.abandoned ? t('por abandono') : t`${info.won}–${info.lost} en rondas`;
   function duelText(info) {
     return [
-      `Faraday.gg · Duelo${info.rivals ? ' de tres' : info.ranked ? ' clasificatorio' : ''}`,
-      `${resultOf(info)[1]} contra ${rivalOf(info)} · ${howOf(info)}`,
+      info.rivals ? t('Faraday.gg · Duelo de tres') : info.ranked ? t('Faraday.gg · Duelo clasificatorio') : t('Faraday.gg · Duelo'),
+      `${saidOf(info)} · ${howOf(info)}`,
       [info.rank, info.medal].filter(Boolean).join(' · '),
-      info.result === 'win' ? '¿Me ganas tú?' : '¿Lo haces mejor?',
+      info.result === 'win' ? t('¿Me ganas tú?') : t('¿Lo haces mejor?'),
       playLink()
     ].filter(Boolean).join('\n');
   }
@@ -274,12 +279,12 @@
     ctx.fillStyle = accent; ctx.font = `500 56px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('≈', 110, HY + 20);
     ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.font = `700 54px ${DISPLAY}`; ctx.fillText('Faraday', 170, HY + 19);
     const fw = ctx.measureText('Faraday').width; ctx.fillStyle = PAPER; ctx.fillText('.', 170 + fw, HY + 19); ctx.fillStyle = INK; ctx.fillText('gg', 170 + fw + ctx.measureText('.').width, HY + 19);
-    ctx.textAlign = 'right'; ctx.font = `800 30px ${FONT}`; ctx.fillText(info.rivals ? 'DUELO DE TRES' : info.ranked ? 'CLASIFICATORIA' : 'DUELO 1 VS 1', W - 70, HY + 14);
+    ctx.textAlign = 'right'; ctx.font = `800 30px ${FONT}`; ctx.fillText(info.rivals ? t('DUELO DE TRES') : info.ranked ? t('CLASIFICATORIA') : t('DUELO 1 VS 1'), W - 70, HY + 14);
     // Resultado y rival.
     ctx.textAlign = 'center'; ctx.fillStyle = INK;
     fit(ctx, resultOf(info)[0], W - 160, 700, 156, DISPLAY, 80); ctx.fillText(resultOf(info)[0], W / 2, 420);
     // En un duelo de tres, un rival en cada línea: así caben los dos apodos enteros.
-    (info.rivals ? [`contra ${info.rivals[0]}`, `y ${info.rivals[1]}`] : [`contra ${info.rival}`]).forEach((line, i, all) => {
+    (info.rivals ? [t`contra ${info.rivals[0]}`, t`y ${info.rivals[1]}`] : [t`contra ${info.rival}`]).forEach((line, i, all) => {
       fit(ctx, line, W - 200, 600, all.length > 1 ? 42 : 46, FONT, 30); ctx.fillText(wrap(ctx, line, W - 200, 1)[0], W / 2, (all.length > 1 ? 484 : 492) + i * 48);
     });
     // Foco claro y, encima, el avatar de cuerpo entero.
@@ -295,7 +300,7 @@
     ctx.fillStyle = INK; roundRect(ctx, (W - plate) / 2, 1336, plate, 92, 46); ctx.fill();
     ctx.fillStyle = PAPER; ctx.fillText(info.name, W / 2, 1401);
     // Lo que se presume: nivel, rango y medalla destacada.
-    const chips = [[`Nivel ${info.level}`, PAPER, INK], info.rank && [info.rank, info.rankColor || NIGHT, '#ffffff'], info.medal && [info.medal, PAPER, INK]].filter(Boolean);
+    const chips = [[t`Nivel ${info.level}`, PAPER, INK], info.rank && [info.rank, info.rankColor || NIGHT, '#ffffff'], info.medal && [info.medal, PAPER, INK]].filter(Boolean);
     let chipSize = 30, widths;
     for (; chipSize >= 20; chipSize -= 2) { ctx.font = `800 ${chipSize}px ${FONT}`; widths = chips.map(([label]) => ctx.measureText(label).width + chipSize * 1.8); if (widths.reduce((a, b) => a + b, 0) + (chips.length - 1) * 16 <= W - 120) break; }
     let cx = (W - widths.reduce((a, b) => a + b, 0) - (chips.length - 1) * 16) / 2;
@@ -305,13 +310,13 @@
     });
     // Rondas ganadas y perdidas, y la llamada a jugar.
     ctx.fillStyle = INK;
-    if (info.abandoned) { ctx.font = `700 64px ${DISPLAY}`; ctx.fillText('Por abandono', W / 2, 1626); }
+    if (info.abandoned) { ctx.font = `700 64px ${DISPLAY}`; ctx.fillText(t('Por abandono'), W / 2, 1626); }
     else {
-      ctx.font = `800 28px ${FONT}`; ctx.fillText('RONDAS', W / 2, 1566);
+      ctx.font = `800 28px ${FONT}`; ctx.fillText(t('RONDAS'), W / 2, 1566);
       ctx.font = `300 100px ${NUM}`; ctx.fillText(`${info.won}–${info.lost}`, W / 2, 1658);
     }
     ctx.font = `800 34px ${FONT}`;
-    const cta = win ? (window.FaradayApp ? '¿Me ganas en Faraday? →' : '¿Me ganas? faraday.gg →') : SITE, ctaW = ctx.measureText(cta).width + 80;
+    const cta = win ? (window.FaradayApp ? t('¿Me ganas en Faraday? →') : t('¿Me ganas? faraday.gg →')) : SITE, ctaW = ctx.measureText(cta).width + 80;
     ctx.fillStyle = INK; roundRect(ctx, (W - ctaW) / 2, 1688, ctaW, 84, 42); ctx.fill();
     ctx.fillStyle = PAPER; ctx.fillText(cta, W / 2, 1742);
     ctx.textAlign = 'left';
@@ -329,12 +334,12 @@
     if (dialog) return dialog;
     dialog = document.createElement('dialog');
     dialog.className = 'share-dialog'; dialog.setAttribute('aria-labelledby', 'share-title');
-    dialog.innerHTML = `<button type="button" class="share-close" aria-label="Cerrar" data-share-close><i class="icon-x" aria-hidden="true"></i></button>
-<h2 id="share-title">Tu tarjeta del día</h2>
-<p class="share-hint" id="share-hint">Súbela a tus stories: la cifra real va tapada para que nadie se la salte.</p>
-<div class="share-preview" aria-busy="true"><img id="share-image" alt="" hidden><p class="share-loading" role="status">Preparando la imagen…</p></div>
-<pre class="share-text" id="share-text" aria-label="Texto que se comparte"></pre>
-<div class="share-actions"><button type="button" class="share-primary" id="share-go">Compartir</button><button type="button" class="share-secondary" id="share-download">Descargar</button></div>
+    dialog.innerHTML = `<button type="button" class="share-close" aria-label="${t('Cerrar')}" data-share-close><i class="icon-x" aria-hidden="true"></i></button>
+<h2 id="share-title">${t('Tu tarjeta del día')}</h2>
+<p class="share-hint" id="share-hint">${t('Súbela a tus stories: la cifra real va tapada para que nadie se la salte.')}</p>
+<div class="share-preview" aria-busy="true"><img id="share-image" alt="" hidden><p class="share-loading" role="status">${t('Preparando la imagen…')}</p></div>
+<pre class="share-text" id="share-text" aria-label="${t('Texto que se comparte')}"></pre>
+<div class="share-actions"><button type="button" class="share-primary" id="share-go">${t('Compartir')}</button><button type="button" class="share-secondary" id="share-download">${t('Descargar')}</button></div>
 <p class="share-status" id="share-status" role="status" aria-live="polite"></p>`;
     document.body.append(dialog);
     dialog.addEventListener('keydown', e => { if (e.key === 'Escape') e.stopPropagation(); }); // Que Escape cierre solo la vista previa, no el juego.
@@ -352,18 +357,18 @@
   function download() {
     if (!state?.blob) return;
     const a = document.createElement('a'); a.href = state.url; a.download = state.fileName; document.body.append(a); a.click(); a.remove();
-    toast('Imagen descargada. Súbela a tus stories.');
+    toast(t('Imagen descargada. Súbela a tus stories.'));
   }
   async function share() {
     if (!state) return;
     const {blob, text, fileName} = state;
     const file = blob ? new File([blob], fileName, {type: 'image/png'}) : null;
     try {
-      if (file && navigator.canShare?.({files: [file]})) { await navigator.share({files: [file], text, title: state.title || 'Mi resultado en Faraday.gg'}); return; }
+      if (file && navigator.canShare?.({files: [file]})) { await navigator.share({files: [file], text, title: state.title || t('Mi resultado en Faraday.gg')}); return; }
       const copied = await copyText(text);
-      if (blob) { download(); toast(copied ? 'Texto copiado e imagen descargada.' : 'Imagen descargada.'); }
-      else toast(copied ? 'Resultado copiado al portapapeles.' : 'No se pudo compartir ahora mismo.');
-    } catch (e) { if (e?.name !== 'AbortError') toast('No se pudo compartir ahora mismo.'); }
+      if (blob) { download(); toast(copied ? t('Texto copiado e imagen descargada.') : t('Imagen descargada.')); }
+      else toast(copied ? t('Resultado copiado al portapapeles.') : t('No se pudo compartir ahora mismo.'));
+    } catch (e) { if (e?.name !== 'AbortError') toast(t('No se pudo compartir ahora mismo.')); }
   }
 
   // La ventana se abre por arriba: sin preventScroll, el foco en «Compartir» la arrastra hasta el botón en móviles bajos.
@@ -377,10 +382,10 @@
     const sum = summarize(day, guesses), text = shareText(day, sum, edition), d = ensureDialog();
     const img = d.querySelector('#share-image'), loading = d.querySelector('.share-loading'), preview = d.querySelector('.share-preview');
     d.classList.toggle('is-golden', sum.golden);
-    d.querySelector('#share-title').textContent = 'Tu tarjeta del día';
-    d.querySelector('#share-hint').textContent = 'Súbela a tus stories: la cifra real va tapada para que nadie se la salte.';
+    d.querySelector('#share-title').textContent = t('Tu tarjeta del día');
+    d.querySelector('#share-hint').textContent = t('Súbela a tus stories: la cifra real va tapada para que nadie se la salte.');
     d.querySelector('#share-text').textContent = text; d.querySelector('#share-status').textContent = '';
-    img.hidden = true; loading.hidden = false; loading.textContent = 'Preparando la imagen…'; preview.setAttribute('aria-busy', 'true');
+    img.hidden = true; loading.hidden = false; loading.textContent = t('Preparando la imagen…'); preview.setAttribute('aria-busy', 'true');
     const token = state = {text, fileName: `faraday-${day.id}.png`, blob: null, url: null};
     reveal(d);
     try {
@@ -388,11 +393,12 @@
       if (state !== token) return;
       token.blob = blob; token.url = URL.createObjectURL(blob);
       const q = day.questions[sum.pick], mine = said(q, guesses[sum.pick]);
-      img.alt = `Tarjeta de Faraday.gg, reto N.º\u00a0${edition}. Pregunta destacada: ${q.title} Yo dije ${mine.figure} ${mine.unit}; la cifra real va tapada. Marcas: ${sum.marks.map(m => MARK_LABEL[m]).join(', ')}. Distancia media ${times(sum.average)}.${sum.golden ? ' Variante dorada: ¡Casi casi!' : ''}`;
+      const dice = t`Tarjeta de Faraday.gg, reto N.º\u00a0${edition}. Pregunta destacada: ${q.title} Yo dije ${mine.figure} ${mine.unit}; la cifra real va tapada. Marcas: ${sum.marks.map(m => MARK_LABEL[m]).join(', ')}. Distancia media ${times(sum.average)}.`;
+      img.alt = sum.golden ? `${dice} ${t('Variante dorada: ¡Casi casi!')}` : dice;
       img.src = token.url; img.hidden = false; loading.hidden = true;
     } catch {
       if (state !== token) return;
-      loading.textContent = 'No se pudo preparar la imagen. Puedes compartir el texto.';
+      loading.textContent = t('No se pudo preparar la imagen. Puedes compartir el texto.');
       d.querySelector('#share-download').disabled = true;
     } finally { preview.setAttribute('aria-busy', 'false'); }
     d.querySelector('#share-download').disabled = !token.blob;
@@ -403,21 +409,23 @@
     const text = duelText(info), d = ensureDialog();
     const img = d.querySelector('#share-image'), loading = d.querySelector('.share-loading'), preview = d.querySelector('.share-preview');
     d.classList.toggle('is-golden', info.result === 'win');
-    d.querySelector('#share-title').textContent = 'Tu tarjeta del duelo';
-    d.querySelector('#share-hint').textContent = 'Súbela a tus stories y reta a quien la vea.';
+    d.querySelector('#share-title').textContent = t('Tu tarjeta del duelo');
+    d.querySelector('#share-hint').textContent = t('Súbela a tus stories y reta a quien la vea.');
     d.querySelector('#share-text').textContent = text; d.querySelector('#share-status').textContent = '';
-    img.hidden = true; loading.hidden = false; loading.textContent = 'Preparando la imagen…'; preview.setAttribute('aria-busy', 'true');
-    const token = state = {text, fileName: `faraday-duelo-${new Date().toISOString().slice(0, 10)}.png`, blob: null, url: null, back, title: 'Mi duelo en Faraday.gg'};
+    img.hidden = true; loading.hidden = false; loading.textContent = t('Preparando la imagen…'); preview.setAttribute('aria-busy', 'true');
+    const token = state = {text, fileName: `faraday-duelo-${new Date().toISOString().slice(0, 10)}.png`, blob: null, url: null, back, title: t('Mi duelo en Faraday.gg')};
     reveal(d);
     try {
       const blob = await toBlob(await drawDuel(info));
       if (state !== token) return;
       token.blob = blob; token.url = URL.createObjectURL(blob);
-      img.alt = `Tarjeta de Faraday.gg de un duelo${info.ranked ? ' clasificatorio' : ''}. ${resultOf(info)[1]} contra ${rivalOf(info)}, ${info.abandoned ? 'por abandono' : `${info.won} a ${info.lost} en rondas`}. Sale el avatar de ${info.name}, nivel ${info.level}${info.rank ? ', ' + info.rank : ''}${info.medal ? ', medalla ' + info.medal : ''}.`;
+      const kind = info.ranked ? t('Tarjeta de Faraday.gg de un duelo clasificatorio.') : t('Tarjeta de Faraday.gg de un duelo.'), how = info.abandoned ? t('por abandono') : t`${info.won} a ${info.lost} en rondas`;
+      const shown = [t`Sale el avatar de ${info.name}, nivel ${info.level}`, info.rank, info.medal && t`medalla ${info.medal}`].filter(Boolean).join(', ');
+      img.alt = `${kind} ${saidOf(info)}, ${how}. ${shown}.`;
       img.src = token.url; img.hidden = false; loading.hidden = true;
     } catch {
       if (state !== token) return;
-      loading.textContent = 'No se pudo preparar la imagen. Puedes compartir el texto.';
+      loading.textContent = t('No se pudo preparar la imagen. Puedes compartir el texto.');
     } finally { preview.setAttribute('aria-busy', 'false'); }
     d.querySelector('#share-download').disabled = !token.blob;
   }

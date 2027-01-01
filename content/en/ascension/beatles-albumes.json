@@ -1,0 +1,46 @@
+{
+  "es": "¿Qué álbum de estudio publicaron los Beatles?",
+  "title": "Which studio album did the Beatles release?",
+  "description": "The twelve LPs in the British catalog from 1963 to 1970 count, plus “Magical Mystery Tour,” part of the official catalog. Singles, compilations and live albums don't count.",
+  "answers": {
+    "Abbey Road": "Abbey Road",
+    "Let It Be": "Let It Be",
+    "Sgt. Pepper's Lonely Hearts Club Band": "Sgt. Pepper's Lonely Hearts Club Band",
+    "Revolver": "Revolver",
+    "Help!": "Help!",
+    "Yellow Submarine": "Yellow Submarine",
+    "The Beatles": {
+      "name": "The Beatles",
+      "aliases": [
+        "The White Album",
+        "White Album",
+        "Beatles"
+      ]
+    },
+    "A Hard Day's Night": {
+      "name": "A Hard Day's Night",
+      "aliases": [
+        "Hard Day's Night"
+      ]
+    },
+    "Rubber Soul": "Rubber Soul",
+    "Magical Mystery Tour": "Magical Mystery Tour",
+    "Please Please Me": "Please Please Me",
+    "With the Beatles": "With the Beatles",
+    "Beatles for Sale": "Beatles for Sale"
+  },
+  "excludedGuesses": [
+    "1",
+    "Anthology",
+    "Love",
+    "Hey Jude",
+    "Yesterday",
+    "Past Masters",
+    "Live at the BBC",
+    "Imagine",
+    "Let It Be... Naked"
+  ],
+  "sources": [
+    "The Beatles: official discography"
+  ]
+}

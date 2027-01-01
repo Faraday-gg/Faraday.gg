@@ -11,7 +11,7 @@ import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {COMPARTIDOS,FUERA,PLUS,PROPIOS,WEB,conPlus,niegaCompras,preparar,servidorDeLaApi,sinSoloWeb,transformarIndex,transformarJs} from '../scripts/ios/preparar-web.mjs';
-import {PERMITIDAS,cadenas,revisarArmario,revisarArchivo,revisarTextos,visibleDe} from '../scripts/ios/textos.mjs';
+import {PERMITIDAS,cadenas,diccionarioDe,revisarArmario,revisarArchivo,revisarDiccionario,revisarTextos,visibleDe} from '../scripts/ios/textos.mjs';
 import {datosDe,faltan,huellas,traer} from '../scripts/ios/legales.mjs';
 import {rellenarLegales} from '../lib/titular.mjs';
 import {passBox,passView} from '../lib/pase.mjs';
@@ -46,16 +46,32 @@ try{
   for(const uno of vivosDe(viajan))assert.doesNotMatch(leer(uno),/apple-compra|Plugins\??\.Compras|\bPlusApp\b/,`${uno}: sin ${PLUS}, nadie habla con la tienda`);
   const conÉl=await hacer('plus',{plus:true,probar:true}),suyo=nombre=>fs.readFileSync(path.join(conÉl.destino,nombre),'utf8');
   assert.deepEqual(todos(conÉl.destino).filter(uno=>!viajan.includes(uno)),[PLUS]);assert.deepEqual(conÉl.textos,[]);assert.deepEqual(guiones(suyo('index.html')).slice(-2),[PLUS,'app-ios-pantallas.js']);
-  assert.deepEqual(viajan.filter(uno=>!fs.readFileSync(path.join(conÉl.destino,uno)).equals(fs.readFileSync(path.join(hecho.destino,uno)))),['index.html']);
+  assert.deepEqual(viajan.filter(uno=>!fs.readFileSync(path.join(conÉl.destino,uno)).equals(fs.readFileSync(path.join(hecho.destino,uno)))),['i18n/en.js','index.html'],'Con Plus cambian la portada y el diccionario, que gana sus frases');
   for(const uno of [hecho,conÉl])assert.ok(!uno.avisos.some(aviso=>aviso.includes(PLUS)),'La excepción de sus textos no sobra porque no viaje');
   assert.deepEqual([undefined,'','0','1'].map(conPlus),[false,false,false,true]);for(const uno of ['true','si','2'])assert.throws(()=>conPlus(uno),/FARADAY_PLUS/);
 
   // Con Plus dentro, los textos legales no pueden decir que no hay compras: se para y dice qué cambiar. Con ellos cambiados, sigue.
-  await assert.rejects(hacer('niega',{plus:true}),/legal\/privacidad\.html y legal\/terminos\.html dicen que la app no incluye compras.*docs\/plus-iphone\.md/);
+  await assert.rejects(hacer('niega',{plus:true}),/legal\/privacidad\.html y .*legal\/en\/terminos\.html.* dicen que la app|legal\/en\/.*legal\/terminos\.html dicen que la app no incluye compras.*docs\/plus-iphone\.md/);
   assert.deepEqual(['No incluye <b>compras</b>.','no hay\n compras','No tiene ninguna compra'].map(niegaCompras),[true,true,true]);assert.ok(!niegaCompras('Incluye compras. No incluye anuncios.'));
-  const copia=path.join(carpeta,'copia');fs.cpSync(dist,path.join(copia,'dist'),{recursive:true,filter:uno=>!/^assets/.test(path.relative(dist,uno))});
-  for(const uno of ['privacidad','terminos']){const archivo=path.join(copia,'dist/legal',uno+'.html');fs.writeFileSync(archivo,fs.readFileSync(archivo,'utf8').replace('no incluye compras','incluye una suscripción opcional'))}
+  assert.deepEqual(["doesn't include <b>purchases</b>",'It has no in-app purchases','does not offer any purchases','Purchases are optional. No ads.'].map(niegaCompras),[true,true,true,false]);
+  const copia=path.join(carpeta,'copia');fs.cpSync(dist,path.join(copia,'dist'),{recursive:true,filter:uno=>!/^assets/.test(path.relative(dist,uno))});fs.cpSync(path.join(raiz,'idiomas'),path.join(copia,'idiomas'),{recursive:true});
+  for(const uno of ['privacidad','terminos','en/privacidad','en/terminos']){const archivo=path.join(copia,'dist/legal',uno+'.html');fs.writeFileSync(archivo,fs.readFileSync(archivo,'utf8').replace('no incluye compras','incluye una suscripción opcional').replace("doesn't include purchases",'includes an optional subscription'))}
   assert.equal((await hacer('admite',{raiz:copia,plus:true})).plus,true);
+
+  // ---------- El inglés ----------
+  // Viaja el diccionario, sin las pantallas que se quedan fuera, y se puede elegir idioma. dist/ no se toca.
+  const inglés=diccionarioDe(leer('i18n/en.js'));
+  for(const uno of ['app','index','progress','duel','app-ios-pantallas'])assert.ok(Object.keys(inglés[uno]||{}).length,uno+': su inglés viaja');
+  for(const uno of ['ads','side-ads','bets','bets-rules','casino','chat-dock','voice','plus-page','plus-offers','app-ios-plus'])assert.ok(!inglés[uno],uno+': su inglés no viaja');
+  assert.ok(diccionarioDe(suyo('i18n/en.js'))['app-ios-plus']);assert.equal(leer('i18n.js'),fs.readFileSync(path.join(dist,'i18n.js'),'utf8').replace(/\r\n/g,'\n'),'El idioma se decide igual que en la web');
+  assert.match(leer('index.html'),/data-idioma="en"/,'El selector de idioma está en la app');
+  for(const uno of ['ayuda','privacidad','terminos','cookies'])assert.ok(viajan.includes('legal/en/'+uno+'.html'));assert.ok(!viajan.includes('legal/en/desistir.html'));
+  // La lista de palabras vale también para la traducción; la excepción del texto español cubre la suya.
+  const enInglés=(es,en,código)=>revisarDiccionario('I18n.cargar("en",'+JSON.stringify({prueba:{[es]:en}})+');',{'prueba.js':"const t=I18n.de('prueba');"+código}).length;
+  assert.equal(enInglés('Sigue jugando','Watch an ad','x=t`Sigue jugando`'),1);assert.equal(enInglés('Sigue jugando','Keep playing','x=t`Sigue jugando`'),0);
+  assert.equal(enInglés('Sigue jugando',"<i title='Watch an ad'>OK</i>","x=t('Sigue jugando')"),1,'También se leen los atributos con comillas simples');
+  assert.equal(enInglés('un anuncio','an ad',"x=window.FaradayApp?.anuncios===false?t('una recarga'):t('un anuncio')"),0,'Con su guarda al lado, es el texto de la web');
+  assert.equal(enInglés('un anuncio','an ad',"x=window.FaradayApp?.anuncios===false?t('una recarga'):t('un anuncio');\ny=t('un anuncio')"),1,'La guarda tiene que estar en todos sus sitios');
 
   // ---------- La portada ----------
   const portada=leer('index.html'),orden=guiones(portada),web=fs.readFileSync(path.join(dist,'index.html'),'utf8');
@@ -67,11 +83,11 @@ try{
   assert.match(portada,/legal\/privacidad\.html/,'Apple pide la política de privacidad dentro de la app');
   for(const uno of PROPIOS)if(!COMPARTIDOS.includes(uno))assert.ok(!web.includes(uno),`La web no carga ${uno}`);
   assert.deepEqual(orden.filter(uno=>!PROPIOS.includes(uno)),guiones(web).filter(uno=>!FUERA.includes(uno)&&!PROPIOS.includes(uno)),'Los demás guiones, en el orden de la web');
-  for(const uno of viajan.filter(uno=>/^legal\/.*\.html$/.test(uno)))assert.match(leer(uno),/href="\.\.\/app-ios\.css"/);
+  for(const uno of viajan.filter(uno=>/^legal\/.*\.html$/.test(uno)))assert.ok(leer(uno).includes(`href="${uno.startsWith('legal/en/')?'../../':'../'}app-ios.css"`),uno);
 
   // De los botones de otras cuentas solo viaja el de Apple, y ya no es un enlace. Con el servidor apagado no se ve nada nuevo.
-  assert.deepEqual([...portada.matchAll(/data-provider="(\w+)"/g)].map(([,uno])=>uno),['apple']);assert.match(portada,/<button type="button" class="auth-provider auth-apple" id="auth-apple" data-provider="apple" hidden><svg[\s\S]*?<span>Continuar con Apple<\/span><\/button>/);
-  assert.match(portada,/id="auth-providers" hidden>/);assert.match(portada,/id="auth-apple-note" hidden>/);assert.match(portada,/id="auth-step-borrada" hidden>/);assert.doesNotMatch(portada,/\/api\/auth\//);
+  assert.deepEqual([...portada.matchAll(/data-provider="(\w+)"/g)].map(([,uno])=>uno),['apple']);assert.match(portada,/<button type="button" class="auth-provider auth-apple" id="auth-apple" data-provider="apple" hidden><svg[\s\S]*?<span data-i18n>Continuar con Apple<\/span><\/button>/);
+  assert.match(portada,/id="auth-providers" hidden>/);assert.match(portada,/id="auth-apple-note" hidden data-i18n>/);assert.match(portada,/id="auth-step-borrada" hidden>/);assert.doesNotMatch(portada,/\/api\/auth\//);
   assert.match(web,/<a class="auth-provider auth-apple" id="auth-apple" data-provider="apple" href="\/api\/auth\/apple" hidden>/,'En la web sigue siendo un enlace');
   assert.throws(()=>transformarIndex(web.replace('data-provider="google"','data-provider="otro"')),/preparar-web/);assert.throws(()=>transformarIndex(web.replace('<a class="auth-provider" id="auth-google"','<a class="auth-provider" data-provider="nuevo" href="#">Nuevo</a>\n<a class="auth-provider" id="auth-google"')),/nuevo/);
   assert.throws(()=>transformarIndex(web.replace('<p class="auth-apple-note"','<a href="/api/auth/apple">x</a><p class="auth-apple-note"')),/api\/auth\/apple/);
@@ -88,11 +104,11 @@ try{
   assert.match(leer('legal/ayuda.html'),/Aquí tienes cómo resolver lo más habitual/);assert.doesNotMatch(leer('legal/ayuda.html'),/Escríbenos a/,'Sin correo todavía, la ayuda no promete ninguno');
   assert.match(origen('legal/desistir.html'),/<a href="ayuda\.html">Ayuda<\/a>/);
   for(const uno of ['index.html','legal/ayuda.html','legal/privacidad.html','legal/terminos.html','legal/cookies.html'])for(const [dónde,texto] of [['web',origen(uno)],['app',leer(uno)]])assert.match(texto,/<a href="(?:legal\/)?ayuda\.html"[^>]*>Ayuda<\/a>/,`${uno} (${dónde}): enlace a la ayuda`);
-  assert.match(portada,/Enviarme un código<\/button>\s*<p class="auth-fine">Para crear una cuenta necesitas 14 años o el permiso de tu madre, padre o tutor\.<\/p>/);
+  assert.match(portada,/Enviarme un código<\/button>\s*<p class="auth-fine" data-i18n>Para crear una cuenta necesitas 14 años o el permiso de tu madre, padre o tutor\.<\/p>/);
   assert.match(leer('legal/cookies.html'),/faraday_apple/);assert.doesNotMatch(leer('legal/cookies.html'),/faraday_pkce/);assert.match(origen('legal/cookies.html'),/<tr data-solo-web><td><code>faraday_pkce/);
   // Al subir, los datos del titular vienen de la web publicada, y solo de una página que diga lo mismo que la del repositorio.
   const nuestras=path.join(carpeta,'nuestras'),publicadas=path.join(carpeta,'publicadas'),nombresLegales=páginas.map(uno=>uno.slice(6));
-  const poner=(donde,cambiar=uno=>uno)=>{fs.rmSync(donde,{recursive:true,force:true});fs.mkdirSync(donde);for(const uno of nombresLegales)fs.writeFileSync(path.join(donde,uno),cambiar(origen('legal/'+uno),uno))};
+  const poner=(donde,cambiar=uno=>uno)=>{fs.rmSync(donde,{recursive:true,force:true});fs.mkdirSync(path.join(donde,'en'),{recursive:true});for(const uno of nombresLegales)fs.writeFileSync(path.join(donde,uno),cambiar(origen('legal/'+uno),uno))};
   const DATOS={nombre:'Nombre <de> "Mentira" & Cía. $&',nif:'00000000-FALSO',domicilio:'Calle Inventada, 0, 1.º, Ningún Sitio',correo:'contacto@example.test',telefono:'000 000 000'},VARIABLES=['LEGAL_NOMBRE','LEGAL_NIF','LEGAL_DOMICILIO','LEGAL_CORREO'];
   const publica=(datos=DATOS,plus={},estropear=texto=>texto)=>{poner(nuestras);poner(publicadas,(texto,uno)=>estropear(rellenarLegales(texto,datos,plus),uno))},copiada=uno=>fs.readFileSync(path.join(nuestras,uno),'utf8');
   // Con cualquier combinación de datos y de Plus, lo publicado se reconoce, se copia tal cual y se dice qué falta.
@@ -104,14 +120,14 @@ try{
   publica();traer({publicadas,legal:nuestras});assert.match(copiada('ayuda.html'),/Escríbenos a contacto@example\.test\. Respondemos en 15 días como máximo/);
   // Con esos textos se prepara la app de la tienda: salen los datos y nada de Plus, aunque la web lo venda.
   publica(DATOS,{clientes:true,venta:true});traer({publicadas,legal:nuestras});for(const uno of nombresLegales){const texto=sinSoloWeb(rellenarLegales(copiada(uno)),uno);assert.doesNotMatch(texto,/Plus|desist/i,uno);assert.doesNotMatch(texto,/<!--/)}
-  for(const estropear of [texto=>texto.replace('30 de diciembre','29 de diciembre'),(texto,uno)=>uno==='ayuda.html'?'No encontrado':texto,texto=>texto.replace('00000000-FALSO','<script>x</script>'),texto=>texto+'<p>más</p>',(texto,uno)=>uno==='ayuda.html'?texto.replace('contacto@','otro@'):texto,texto=>texto.replaceAll('00000000-FALSO','a'.repeat(301))]){
+  for(const estropear of [texto=>texto.replace('30 de diciembre','29 de diciembre').replace('December 30','December 29'),(texto,uno)=>uno==='ayuda.html'?'No encontrado':texto,texto=>texto.replace('00000000-FALSO','<script>x</script>'),texto=>texto+'<p>más</p>',(texto,uno)=>uno==='ayuda.html'?texto.replace('contacto@','otro@'):texto,texto=>texto.replaceAll('00000000-FALSO','a'.repeat(301))]){
     publica(DATOS,{},estropear);assert.throws(()=>traer({publicadas,legal:nuestras}),/no tiene los mismos textos/);
     for(const uno of nombresLegales)assert.equal(copiada(uno),origen('legal/'+uno),'Si una no vale, no se copia ninguna');
   }
   fs.rmSync(path.join(publicadas,'ayuda.html'));assert.throws(()=>traer({publicadas,legal:nuestras}),/ayuda\.html/);
   const inicio=Date.now();datosDe({privacidad:'El responsable del tratamiento es '+', con NIF '.repeat(200000),terminos:', llama al '.repeat(200000)});assert.ok(Date.now()-inicio<5000,'Un texto adverso no cuelga la comprobación');
 
-  // Justo antes de firmar, el flujo compara las cuatro páginas del archivo con las publicadas, ya preparadas para la app. Se ejecuta
+  // Justo antes de firmar, el flujo compara las ocho páginas del archivo con las publicadas, ya preparadas para la app. Se ejecuta
   // el mismo guion de Python que va en testflight.yml.
   publica(DATOS,{clientes:true,venta:true},texto=>texto.replace(/\n/g,'\r\n'));traer({publicadas,legal:nuestras});const esperadas=huellas(nuestras,null);assert.deepEqual(Object.keys(esperadas),nombresLegales);
   const flujo=fs.readFileSync(path.join(raiz,'.github/workflows/testflight.yml'),'utf8').replace(/\r\n/g,'\n'),recibido=path.join(carpeta,'recibido.py');
@@ -159,7 +175,7 @@ try{
   // Todo botón «Reintentar» lleva data-reintentar: app-ios.js los pulsa al volver la red. Los de continuations.js y ascension.js
   // tienen su propia escucha, que también repasa lo que ya se ve.
   for(const uno of vivos.filter(uno=>uno!=='continuations.js'))for(const [botón] of leer(uno).matchAll(/<button[^>]*>Reintentar/g))assert.match(botón,/ data-reintentar[ >]/,`${uno}: ${botón}`);
-  assert.match(portada,/id="auth-erase-what" hidden>[\s\S]*id="auth-erase-now"[\s\S]*id="auth-erase-retry"[^>]* data-reintentar hidden>/,'Hasta saber qué se borra no hay ni lista ni botón de borrar');
+  assert.match(portada,/id="auth-erase-what" hidden>[\s\S]*id="auth-erase-now"[\s\S]*id="auth-erase-retry"[^>]* data-reintentar hidden data-i18n>/,'Hasta saber qué se borra no hay ni lista ni botón de borrar');
 
   // ---------- Palabras que en la app no pueden leerse ----------
   assert.deepEqual(hecho.textos,[],'Quedan textos que en la app no pueden salir. Cámbialos, o explica en scripts/ios/textos.mjs por qué valen');
@@ -203,7 +219,7 @@ try{
     const progreso=leer('progress.js'),línea=busca=>progreso.split('\n').find(una=>una.includes(busca))??assert.fail('progress.js ya no lleva «'+busca+'»');
     for(const [app,dice] of [[true,'Premio de temporada: es para siempre'],[false,'Ganada con Plus: es para siempre']]){
       const página=cargar(app),{Avatar}=página,piezas=[...Avatar.CATALOG].filter(una=>una.pase==='t2');assert.equal(piezas.length,6);
-      const carta=vm.runInContext('(look=>{'+línea('const keptTile=')+';return keptTile})(()=>({body:"hombre"}))',página);
+      const carta=vm.runInContext('(look=>{const t=uno=>uno;'+línea('const keptTile=')+';return keptTile})(()=>({body:"hombre"}))',página);
       for(const una of piezas){const texto=visto(carta(una));assert.ok(texto.includes(una.name)&&texto.includes(dice));if(app)assert.doesNotMatch(texto,NADA)}
       const hueco=(una,tiene)=>vm.runInContext('((owns,extra,part,body)=>{'+línea('Avatar.pieces(part,body).filter(').trim()+'})',página)(()=>tiene,[],una.slot,una.for);
       Avatar.PASES.t2.from='2000-01-01';Avatar.PASES.t2.to='2999-01-01'; // Con la temporada en marcha, sea el día que sea.
@@ -214,7 +230,7 @@ try{
   // ---------- El adaptador, con un Capacitor de mentira ----------
   // responder(petición) hace de servidor: lo que devuelve es lo que da CapacitorHttp, o un Error si no hay red.
   // hay = lo que se ve en la página ({trozo de selector: elemento}). cambia() avisa de que algo se ha abierto o cerrado.
-  function abrir({guion=leer('app-ios.js'),responder=()=>({status:200,data:{}}),nativa=true,permiso='granted',almacén={},hay={},botones=[],letra={px:17},entrar=null}={}){
+  function abrir({guion=leer('app-ios.js'),responder=()=>({status:200,data:{}}),nativa=true,permiso='granted',almacén={},hay={},botones=[],letra={px:17},entrar=null,webkit,I18n,cookie=''}={}){
     const estilo={};letra.puesto=estilo;
     let cambia=()=>{};const dichos=[],oyentes={},documento={},visitas=[],pedido=[],fuera=[],avisos=[],llamadas=[];
     const complemento=(nombre,métodos)=>({addListener(evento,hacer){(oyentes[nombre+'.'+evento]??=[]).push(hacer);return {remove(){}}},...Object.fromEntries(Object.entries(métodos).map(([uno,hacer])=>[uno,async opciones=>{llamadas.push([nombre+'.'+uno,opciones]);return hacer(opciones)}]))});
@@ -228,8 +244,8 @@ try{
     const página={Capacitor:nativa?{isNativePlatform:()=>true,Plugins}:undefined,location:lugar,navigator:{onLine:true},localStorage:{getItem:uno=>almacén[uno]??null,setItem(uno,valor){almacén[uno]=valor}},
       document:{documentElement:{classList:{add(){}},append(){},style:{getPropertyValue:uno=>estilo[uno]??'',setProperty(uno,valor){estilo[uno]=String(valor)}}},createElement:()=>({setAttribute(){},remove(){}}),addEventListener(evento,hacer){(documento[evento]??=[]).push(hacer)},dispatchEvent(evento){for(const uno of documento[evento.type]||[])uno(evento)},querySelector:uno=>Object.entries(hay).find(([trozo])=>uno.includes(trozo))?.[1]??null,querySelectorAll:uno=>uno==='[data-reintentar]'?botones:[],body:{}},showToast(uno){dichos.push(uno)},
       getComputedStyle:()=>({fontSize:letra.px+'px'}),dispatchEvent(){},Event,addEventListener(){},fetch:async uno=>{fuera.push(uno);return new Response('de la web')},CustomEvent:class{constructor(type,{detail}={}){Object.assign(this,{type,detail})}},MutationObserver:class{constructor(hacer){cambia=hacer}observe(){}},
-      Headers,Response,URL,AbortSignal,AbortController,DOMException,TypeError,Promise,setTimeout,clearTimeout,requestAnimationFrame:setTimeout,console};
-    página.window=página;vm.runInNewContext(guion,página);
+      Headers,Response,URL,AbortSignal,AbortController,DOMException,TypeError,Promise,setTimeout,clearTimeout,requestAnimationFrame:setTimeout,console,webkit,I18n};
+    página.document.cookie=cookie;página.window=página;vm.runInNewContext(guion,página);
     return {página,app:página.FaradayApp,cambia:()=>cambia(),dichos,visitas,pedido,fuera,avisos,llamadas,almacén,emitir:(evento,datos)=>{for(const uno of oyentes[evento]||[])uno(datos)},oír:(evento,hacer)=>página.document.addEventListener(evento,hacer)};
   }
   assert.equal(abrir({nativa:false}).app,undefined,'Fuera del teléfono no hace nada');
@@ -283,6 +299,38 @@ try{
   const nuevo=abrir({responder:()=>({status:200,data:{date:'2026-12-29',days:[{id:'d'}]}})});await (await nuevo.página.fetch('/api/calendar')).json();
   assert.equal(nuevo.pedido.filter(una=>una.url.endsWith('/api/calendar')).length,1,'El calendario se adelanta y no se pide dos veces');assert.match(nuevo.almacén['faraday:app:calendario'],/"id":"d"/);
 
+  // El idioma: lo guardado manda desde el primer guion. Va en cada petición y se le dice al Swift; el calendario se guarda aparte.
+  {
+    const dichos=[],webkit={messageHandlers:{idioma:{postMessage:uno=>dichos.push(uno)}}},hoyEn={date:hoy,days:[{id:hoy,title:'Today',questions:[{id:'p',text:'How many?'}]}]};
+    for(const [almacén,sale] of [[{},'es'],[{'faraday-idioma':'en'},'en'],[{'faraday-idioma':'fr'},'es']]){const suya=abrir({almacén,webkit});await suya.página.fetch('/api/duelo');assert.equal(suya.pedido.at(-1).headers['x-faraday-idioma'],sale);assert.equal(dichos.at(-1),sale)}
+    const eligió=abrir({I18n:{idioma:'en',de:()=>s=>s}});await eligió.página.fetch('/api/duelo');assert.equal(eligió.pedido.at(-1).headers['x-faraday-idioma'],'en','Manda el de la pantalla');
+    const sinPreferencia=abrir({cookie:'otra=x; faraday_idioma=en',webkit,responder:()=>({status:200,data:hoyEn})});
+    await sinPreferencia.página.fetch('/api/calendar');
+    assert.deepEqual([sinPreferencia.pedido[0].headers['x-faraday-idioma'],dichos.at(-1)],['en','en'],'Si queda solo la cookie, el adelanto y Swift coinciden con i18n.js');
+    assert.ok(sinPreferencia.almacén['faraday:app:calendario:en']);assert.equal(sinPreferencia.almacén['faraday:app:calendario'],undefined);
+    // La caché inglesa anterior al selector no conoce la unidad original. No debe usarse al arrancar ni recuperarse si falla la lectura de un día.
+    const viejo={date:hoy,days:[{id:hoy,questions:[{id:'p',unit:'meters'}]}]},reserva={date:hoy,days:[{id:hoy,questions:[{id:'p',unit:'metros'}]}]};
+    const antigua=abrir({almacén:{'faraday-idioma':'en','faraday:app:calendario:en':JSON.stringify(viejo)},responder:()=>({status:200,data:{date:hoy,days:[{id:'2026-01-01'}],unread:[hoy]}})});
+    assert.deepEqual(días(antigua.página)(reserva),reserva);
+    await antigua.página.fetch('/api/calendar');
+    assert.deepEqual(JSON.parse(antigua.almacén['faraday:app:calendario:en']).days,[{id:'2026-01-01'}]);
+    // Con el calendario que viaja, que está en español, los textos se cambian al llegar los ingleses.
+    const suya=abrir({almacén:{'faraday-idioma':'en'},responder:()=>({status:200,data:hoyEn})}),viaja={date:hoy,days:[{id:hoy,title:'Hoy',questions:[{id:'p',text:'¿Cuántos?'}]}]};
+    suya.página.DAILY_CALENDAR=suya.página.FaradayCalendario(viaja);const pregunta=viaja.days[0].questions[0];await (await suya.página.fetch('/api/calendar')).json();
+    assert.equal(pregunta.text,'How many?');assert.equal(viaja.days[0].title,'Today');assert.ok(suya.almacén['faraday:app:calendario:en']);assert.equal(suya.almacén['faraday:app:calendario'],undefined);
+    assert.equal(días(abrir({almacén:suya.almacén}).página)({date:'2099-01-01',days:[{id:'c'}]}).days[0].title,'Today','En inglés, el guardado con el día de hoy vale más que el que viaja');
+    const parcial={date:hoy,days:[{id:'2026-01-01'}],unread:[hoy]},respuestas=[parcial,hoyEn];
+    const reintento=abrir({almacén:{'faraday-idioma':'en'},responder:()=>({status:200,data:respuestas.shift()})}).página;
+    const pendiente={id:'p',text:'¿Cuántos?'};
+    reintento.DAILY_CALENDAR=reintento.FaradayCalendario({date:hoy,days:[{id:hoy,questions:[pendiente]}]});
+    await reintento.fetch('/api/calendar');assert.equal(pendiente.text,'¿Cuántos?');
+    await reintento.fetch('/api/calendar');assert.equal(pendiente.text,'How many?','Si el día faltaba en la primera lectura, se traduce al reintentar');
+    const anterior={id:'p',revision:1,answer:10},corregida={...anterior,revision:2,answer:17};
+    const cambio=abrir({almacén:{'faraday-idioma':'en'},responder:()=>({status:200,data:{date:hoy,days:[{id:hoy,questions:[corregida]}]}})}).página;
+    cambio.DAILY_CALENDAR=cambio.FaradayCalendario({date:hoy,days:[{id:hoy,questions:[anterior]}]});
+    await cambio.fetch('/api/calendar');assert.equal(anterior.answer,10,'Una revisión distinta no puede cambiar la respuesta de la pregunta abierta');
+  }
+
   // Un día que el servidor no ha podido leer no borra del teléfono el que ya se tenía; los anteriores al primero que viene, sí.
   const sinLeer=abrir({almacén:{'faraday:app:calendario':JSON.stringify({date:'2027-01-04',days:[{id:'2027-01-02'},{id:'2027-01-03'},{id:'2027-01-04'}]})},responder:()=>({status:200,data:{date:'2027-01-04',days:[{id:'2027-01-03'}],unread:['2027-01-04']}})});
   await (await sinLeer.página.fetch('/api/calendar')).json();
@@ -333,7 +381,7 @@ try{
 
   // El texto libre de un rival de la web no se lee en la app ni al denunciarlo; la denuncia sigue llevando el número del mensaje.
   const trozo=/function suspects\(\)\{[\s\S]*?\n  \}/.exec(fs.readFileSync(path.join(dist,'duel-chat.js'),'utf8'))[0];
-  const denunciado=(soloFrases,size)=>new Function('last','soloFrases','duelId','free',trozo+';return suspects()')({you:0,size,players:[{name:'Ana'},{name:'Beto'}],chat:[{n:7,from:'rival',seat:1,kind:'text',value:'texto del rival'}]},soloFrases,'d1',()=>true)[0];
+  const denunciado=(soloFrases,size)=>new Function('last','soloFrases','duelId','free','t',trozo+';return suspects()')({you:0,size,players:[{name:'Ana'},{name:'Beto'}],chat:[{n:7,from:'rival',seat:1,kind:'text',value:'texto del rival'}]},soloFrases,'d1',()=>true,s=>s)[0];
   for(const size of [undefined,3]){
     const enApp=denunciado(true,size),enWeb=denunciado(false,size);
     assert.equal(enApp.n,7);assert.ok(enApp.text&&!enApp.text.includes('texto del rival'));assert.equal(enWeb.n,7);assert.equal(enWeb.text,'texto del rival');

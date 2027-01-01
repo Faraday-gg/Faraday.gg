@@ -7,9 +7,10 @@
 // Con cuenta (decisión 0060), la apuesta es un bote entre los dos jugadores y la cobra y la paga el servidor: se juega
 // la más baja de las dos apuestas y quien gana se lleva el bote menos un 10 %. Aquí solo se pide y se enseña.
 (()=>{
+  const tApuesta=window.I18n?.de('bets')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
   const KEY='casi-casi:apuestas',R=window.BetRules;
-  const int=n=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:0,useGrouping:'always'}).format(n);
-  const COIN='<span class="coin" aria-hidden="true">≈</span>',coins=n=>`${int(n)} ${COIN}<span class="sr-only"> faradios</span>`;
+  const int=n=>new Intl.NumberFormat(window.I18n?.locale||'es-ES',{maximumFractionDigits:0,useGrouping:'always'}).format(n);
+  const COIN='<span class="coin" aria-hidden="true">≈</span>',coins=n=>`${int(n)} ${COIN}<span class="sr-only">${tApuesta(' faradios')}</span>`;
   const madrid=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date());
   const load=()=>{try{return R.normalize(JSON.parse(localStorage.getItem(KEY)))}catch{return R.empty()}};
   const store=ledger=>{try{localStorage.setItem(KEY,JSON.stringify(ledger))}catch{}};
@@ -36,15 +37,16 @@
     const lvl=level(),chosen=choice(),left=Math.max(0,R.DAILY_CAP-R.usedToday(load(),madrid())),locked=lvl<R.UNLOCK;
     const card=id=>{
       const t=R.TIERS[id],s=status(id),on=chosen===id,index=R.IDS.indexOf(id)+1;
-      const note=!R.unlocked(id,lvl)?`${lock}Nivel ${t.level}`:s.reason==='saldo'?'No te llega':s.reason==='tope'?'Tope de hoy':online()?`Hasta +${int(R.pot(t.amount).win)}`:`Ganas +${int(t.amount)}`;
-      return `<button type="button" class="bet-card" data-bet="${id}" data-tier="${index}" aria-pressed="${on}"${s.ok?'':' disabled'} aria-label="${t.name}: apostar ${t.amount} faradios${s.ok?'':'. '+note.replace(/<[^>]+>/g,'')}"><span class="bet-bolts" aria-hidden="true">${bolt.repeat(index)}</span><b class="bet-name">${t.name}</b><span class="bet-amount">${coins(t.amount)}</span><small class="bet-note">${note}</small></button>`;
+      const note=!R.unlocked(id,lvl)?tApuesta`${lock}Nivel ${t.level}`:s.reason==='saldo'?tApuesta('No te llega'):s.reason==='tope'?tApuesta('Tope de hoy'):online()?tApuesta`Hasta +${int(R.pot(t.amount).win)}`:tApuesta`Ganas +${int(t.amount)}`;
+      return `<button type="button" class="bet-card" data-bet="${id}" data-tier="${index}" aria-pressed="${on}"${s.ok?'':' disabled'} aria-label="${tApuesta`${t.name}: apostar ${t.amount} faradios${s.ok?'':'. '+note.replace(/<[^>]+>/g,'')}`}"><span class="bet-bolts" aria-hidden="true">${bolt.repeat(index)}</span><b class="bet-name">${t.name}</b><span class="bet-amount">${coins(t.amount)}</span><small class="bet-note">${note}</small></button>`;
     };
-    const head=locked?`<p class="bet-lock">${lock}<span>Se desbloquea en el nivel ${R.UNLOCK}</span></p>`
-      :online()?`<p class="bet-help">Bote entre los jugadores: se juega la apuesta más baja de todos y tienen que apostar todos. Quien gana se lleva el bote menos un 10 %; si empatáis, cada uno recupera lo suyo; abandonar es perder. ${left?`Hoy te ${left===1?'queda 1 apuesta':`quedan ${left} apuestas`}.`:'Hoy ya no quedan apuestas.'} Contra el bot no se apuesta.</p>`
-      :`<p class="bet-help">Contra la banca: si ganas, doblas; si pierdes o abandonas, la pierdes; si empatáis, la recuperas. ${left?`Hoy te ${left===1?'queda 1 apuesta':`quedan ${left} apuestas`}.`:'Hoy ya no quedan apuestas.'} Contra el bot no se apuesta.</p>`;
+    const remaining=left===1?tApuesta('Hoy te queda 1 apuesta.'):left?tApuesta`Hoy te quedan ${left} apuestas.`:tApuesta('Hoy ya no quedan apuestas.');
+    const head=locked?`<p class="bet-lock">${lock}<span>${tApuesta`Se desbloquea en el nivel ${R.UNLOCK}`}</span></p>`
+      :online()?`<p class="bet-help">${tApuesta`Bote entre los jugadores: se juega la apuesta más baja de todos y tienen que apostar todos. Quien gana se lleva el bote menos un 10 %; si empatáis, cada uno recupera lo suyo; abandonar es perder. ${remaining} Contra el bot no se apuesta.`}</p>`
+      :`<p class="bet-help">${tApuesta`Contra la banca: si ganas, doblas; si pierdes o abandonas, la pierdes; si empatáis, la recuperas. ${remaining} Contra el bot no se apuesta.`}</p>`;
     return `<section class="bet-picker${compact?' is-compact':''}${locked?' is-locked':''}" id="bet-picker" aria-labelledby="bet-title">
-<div class="bet-top"><h3 id="bet-title">Apuesta${compact?' para la siguiente':''}</h3><span class="bet-balance">Tienes <span data-bet-saldo>${coins(balance())}</span></span></div>
-<div class="bet-cards" role="group" aria-label="Nivel de apuesta"><button type="button" class="bet-card bet-none" data-bet="" aria-pressed="${!chosen}"${locked?' disabled':''}><span class="bet-bolts" aria-hidden="true">—</span><b class="bet-name">Sin apuesta</b><span class="bet-amount">0 ${COIN}</span><small class="bet-note">Solo por honor</small></button>${R.IDS.map(card).join('')}</div>
+<div class="bet-top"><h3 id="bet-title">${compact?tApuesta('Apuesta para la siguiente'):tApuesta('Apuesta')}</h3><span class="bet-balance">${tApuesta`Tienes <span data-bet-saldo>${coins(balance())}</span>`}</span></div>
+<div class="bet-cards" role="group" aria-label="${tApuesta('Nivel de apuesta')}"><button type="button" class="bet-card bet-none" data-bet="" aria-pressed="${!chosen}"${locked?' disabled':''}><span class="bet-bolts" aria-hidden="true">—</span><b class="bet-name">${tApuesta('Sin apuesta')}</b><span class="bet-amount">0 ${COIN}</span><small class="bet-note">${tApuesta('Solo por honor')}</small></button>${R.IDS.map(card).join('')}</div>
 ${head}</section>`;
   }
   function repaint(){const element=document.getElementById('bet-picker');if(element)element.outerHTML=picker({compact:element.classList.contains('is-compact')})}
@@ -55,7 +57,7 @@ ${head}</section>`;
     // Con cuenta se enseña lo que de verdad hay en juego: la apuesta más baja de las dos, o nada si el rival no apuesta.
     const both=online()&&current?.players?.length>1,amount=both?R.shared(...current.players.map(one=>one.bet)):t.amount;
     if(!amount)return '';
-    return `<span class="bet-chip" data-tier="${R.IDS.indexOf(player.bet)+1}" title="Apuesta ${t.name}: ${amount} faradios"><span aria-hidden="true">${bolt}</span>${int(amount)} ${COIN}<span class="sr-only"> apostados</span></span>`;
+    return `<span class="bet-chip" data-tier="${R.IDS.indexOf(player.bet)+1}" title="${tApuesta`Apuesta ${t.name}: ${amount} faradios`}"><span aria-hidden="true">${bolt}</span>${int(amount)} ${COIN}<span class="sr-only">${tApuesta(' apostados')}</span></span>`;
   }
 
   // Cobra y liquida según el estado que llega del servidor. Se llama en cada estado: lo que ya está hecho no se repite.
@@ -72,8 +74,8 @@ ${head}</section>`;
       const result=R.stake(ledger,view.id,id,{level:level(),coins:balance(),day:madrid(),now:Date.now()});
       if(result.charged&&window.Progress?.spend?.(result.charged,'apuestas')){
         store(result.ledger);ledger=result.ledger;
-        window.showToast?.(`Apuesta ${R.TIERS[id].name}: −${int(result.charged)} ≈. Si ganas, te llevas ${int(result.charged*2)} ≈.`);
-      }else if(result.reason!=='repetida')window.showToast?.(result.reason==='tope'?'Ya has hecho las apuestas de hoy: este duelo va sin apuesta.':'No te llegan los faradios: este duelo va sin apuesta.');
+        window.showToast?.(tApuesta`Apuesta ${R.TIERS[id].name}: −${int(result.charged)} ≈. Si ganas, te llevas ${int(result.charged*2)} ≈.`);
+      }else if(result.reason!=='repetida')window.showToast?.(result.reason==='tope'?tApuesta('Ya has hecho las apuestas de hoy: este duelo va sin apuesta.'):tApuesta('No te llegan los faradios: este duelo va sin apuesta.'));
     }
     if(view.status==='finished')pay(view.id,R.outcome(view));
   }
@@ -88,8 +90,8 @@ ${head}</section>`;
         if(ok){
           now.duels[view.id]={tier:id,amount:data.stake,status:'open',delta:-data.stake,at:Date.now(),server:true};now.count=R.usedToday(now,day)+1;now.day=day;store(now);
           window.Progress?.serverCoins?.(data.coins);
-          window.showToast?.(`Al bote: −${int(data.stake)} ≈. Si ganas, te llevas ${int(data.stake+R.pot(data.stake,view.players.length).win)} ≈.`);
-        }else if(data.code==='saldo'||data.code==='tope')window.showToast?.(data.code==='tope'?'Ya has hecho las apuestas de hoy: este duelo va sin apuesta.':'No te llegan los faradios: este duelo va sin apuesta.');
+          window.showToast?.(tApuesta`Al bote: −${int(data.stake)} ≈. Si ganas, te llevas ${int(data.stake+R.pot(data.stake,view.players.length).win)} ≈.`);
+        }else if(data.code==='saldo'||data.code==='tope')window.showToast?.(data.code==='tope'?tApuesta('Ya has hecho las apuestas de hoy: este duelo va sin apuesta.'):tApuesta('No te llegan los faradios: este duelo va sin apuesta.'));
       }).catch(()=>{}).finally(()=>busy.delete(view.id));
     }
     if(entry?.server&&entry.status==='open'&&view.status==='finished')settleServer(view.id);
@@ -122,19 +124,19 @@ ${head}</section>`;
   function result(view){
     const entry=view&&load().duels[view.id];
     // El bote lo liquida el servidor: mientras llega la respuesta se deja el hueco, que settleServer rellena.
-    if(entry?.server&&entry.status==='open')return `<div class="bet-result is-even" id="bet-result-slot" data-duel="${view.id}" role="status"><span class="bet-result-tag">${bolt}Apuesta</span><p>Repartiendo el bote…</p></div>`;
+    if(entry?.server&&entry.status==='open')return `<div class="bet-result is-even" id="bet-result-slot" data-duel="${view.id}" role="status"><span class="bet-result-tag">${bolt}${tApuesta('Apuesta')}</span><p>${tApuesta('Repartiendo el bote…')}</p></div>`;
     if(!entry||entry.status==='open')return '';
     const t=R.TIERS[entry.tier],delta=entry.delta;
     const sign=delta>0?'+':delta<0?'−':'±',kind=delta>0?'up':delta<0?'down':'even';
-    const text=entry.server?(entry.status==='won'?`Te llevas el bote de ${int(entry.amount*(view.size||2))} ≈ menos el 10 %.`
-      :entry.status==='draw'?'Empate: cada uno recupera lo suyo.'
-      :entry.status==='void'?'Tu rival no llegó a poner su parte: recuperas lo tuyo.'
-      :view.reason==='abandono'&&view.winner==='rival'?'Abandonar cuenta como perder: el bote es para tu rival.':view.size===3?'El bote es para quien ha ganado.':'El bote es para tu rival.')
-      :entry.status==='won'?`Recuperas tus ${int(t.amount)} ≈ y la banca te da otros ${int(t.amount)}.`
-      :entry.status==='draw'?'Empate: recuperas lo apostado.'
-      :entry.status==='void'?'Duelo anulado: recuperas lo apostado.'
-      :view.reason==='abandono'&&view.winner==='rival'?'Abandonar cuenta como perder: la apuesta se queda en la banca.':'La apuesta se queda en la banca.';
-    return `<div class="bet-result is-${kind}" role="status"><span class="bet-result-tag">${bolt.repeat(R.IDS.indexOf(entry.tier)+1)}Apuesta ${t.name}</span><strong class="bet-delta">${sign}${int(Math.abs(delta))} ${COIN}<span class="sr-only"> faradios</span></strong><p>${text.replace(/(\d )≈/g,'$1<span aria-hidden="true">≈</span><span class="sr-only"> faradios</span>')}</p><small aria-live="off">Saldo: <span data-bet-saldo>${coins(balance())}</span></small></div>`;
+    const text=entry.server?(entry.status==='won'?tApuesta`Te llevas el bote de ${int(entry.amount*(view.size||2))} ≈ menos el 10 %.`
+      :entry.status==='draw'?tApuesta('Empate: cada uno recupera lo suyo.')
+      :entry.status==='void'?tApuesta('Tu rival no llegó a poner su parte: recuperas lo tuyo.')
+      :view.reason==='abandono'&&view.winner==='rival'?tApuesta('Abandonar cuenta como perder: el bote es para tu rival.'):view.size===3?tApuesta('El bote es para quien ha ganado.'):tApuesta('El bote es para tu rival.'))
+      :entry.status==='won'?tApuesta`Recuperas tus ${int(t.amount)} ≈ y la banca te da otros ${int(t.amount)}.`
+      :entry.status==='draw'?tApuesta('Empate: recuperas lo apostado.')
+      :entry.status==='void'?tApuesta('Duelo anulado: recuperas lo apostado.')
+      :view.reason==='abandono'&&view.winner==='rival'?tApuesta('Abandonar cuenta como perder: la apuesta se queda en la banca.'):tApuesta('La apuesta se queda en la banca.');
+    return `<div class="bet-result is-${kind}" role="status"><span class="bet-result-tag">${bolt.repeat(R.IDS.indexOf(entry.tier)+1)}${tApuesta`Apuesta ${t.name}`}</span><strong class="bet-delta">${sign}${int(Math.abs(delta))} ${COIN}<span class="sr-only">${tApuesta(' faradios')}</span></strong><p>${text.replace(/(\d )≈/g,`$1<span aria-hidden="true">≈</span><span class="sr-only">${tApuesta(' faradios')}</span>`)}</p><small aria-live="off">${tApuesta`Saldo: <span data-bet-saldo>${coins(balance())}</span>`}</small></div>`;
   }
 
   // Si se cerró la página en mitad de un duelo con apuesta, al volver se pregunta cómo acabó y se liquida.
@@ -143,12 +145,12 @@ ${head}</section>`;
     const open=Object.entries(load().duels).filter(([,entry])=>entry.status==='open').map(([id])=>id);if(!open.length||typeof playerId!=='function')return;
     try{await playerReady}catch{}
     for(const id of open){
-      if(load().duels[id].server){const done=await settleServer(id);if(done?.status==='won')window.showToast?.(`Ganaste un duelo con apuesta: +${int(done.delta)} ≈.`);continue}
+      if(load().duels[id].server){const done=await settleServer(id);if(done?.status==='won')window.showToast?.(tApuesta`Ganaste un duelo con apuesta: +${int(done.delta)} ≈.`);continue}
       try{
         const response=await fetch('/api/duelo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'estado',player:playerId(),id}),signal:AbortSignal.timeout(8000)});
         if(response.status===404||response.status===403){pay(id,'lost');continue}
         if(!response.ok)continue;
-        const view=await response.json();if(view.status==='finished'){const done=pay(id,R.outcome(view));if(done.paid&&done.entry.status==='won')window.showToast?.(`Ganaste un duelo con apuesta: +${int(done.entry.delta)} ≈.`)}
+        const view=await response.json();if(view.status==='finished'){const done=pay(id,R.outcome(view));if(done.paid&&done.entry.status==='won')window.showToast?.(tApuesta`Ganaste un duelo con apuesta: +${int(done.entry.delta)} ≈.`)}
       }catch{}
     }
   }

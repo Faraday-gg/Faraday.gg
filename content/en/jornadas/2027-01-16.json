@@ -1,0 +1,143 @@
+{
+  "id": "2027-01-16",
+  "theme": "The priciest pizza, tiny naps and a thousand ice creams",
+  "questions": {
+    "jornada-2027-01-16-1": {
+      "revision": 1,
+      "tag": "The pizza of regret",
+      "title": "In 2010 someone paid 10,000 bitcoins for two pizzas. At the record price of 2025, how many millions of dollars would each slice be worth?",
+      "detail": "A programmer in Florida ordered them to prove the currency was good for something. Two pizzas, eight slices each. We hope they were tasty.",
+      "unit": "million dollars",
+      "math": "10,000 bitcoins at $126,210 is $1.262 billion. Split into 16 slices: $79 million each.",
+      "assumptions": "We use the peak of October 6, 2025. The price swings a lot: by mid-2026 it had fallen to less than half.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Wikipedia · History of bitcoin",
+          "fact": "In May 2010, 10,000 bitcoins were paid for two pizzas; the record price was $126,210, on October 6, 2025."
+        }
+      ],
+      "reasoning": {
+        "heading": "Two pizzas, one fortune",
+        "steps": [
+          "That day the 10,000 bitcoins were worth about $41: a normal price for two delivered pizzas.",
+          "Fifteen years later, a single bitcoin topped $120,000. Multiply by ten thousand.",
+          "That's $1.262 billion for dinner, 79 million per slice. At ten bites a slice, each bite was worth almost 8 million."
+        ]
+      },
+      "calc": {
+        "intro": "We price the pizzas and cut them into slices.",
+        "rows": [
+          {
+            "label": "Price of the pizzas",
+            "value": "10,000 bitcoins"
+          },
+          {
+            "label": "Bitcoin's record",
+            "value": "× $126,210"
+          },
+          {
+            "label": "Slices in two pizzas",
+            "value": "÷ 16"
+          },
+          {
+            "label": "Dollars in a million",
+            "value": "÷ 1,000,000"
+          }
+        ],
+        "result": "Millions per slice"
+      }
+    },
+    "jornada-2027-01-16-2": {
+      "revision": 1,
+      "tag": "Napping champion",
+      "title": "The chinstrap penguin sleeps in 4-second micronaps, about 10,000 of them a day. How many hours of sleep does that add up to?",
+      "detail": "It lives in Antarctica and can't let its guard down: if it really shuts its eyes, someone steals its egg.",
+      "unit": "hours",
+      "math": "10,000 naps × 4 seconds is 40,000 seconds: 11.1 hours.",
+      "assumptions": "Data from penguins incubating eggs on King George Island. Four seconds is the average length.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Chinstrap penguin",
+          "fact": "They sleep in more than 10,000 microsleeps a day of about 4 seconds each, some 11 hours in total."
+        }
+      ],
+      "reasoning": {
+        "heading": "Sleep in tiny bites",
+        "steps": [
+          "You nod off for four seconds on the couch too, just not ten thousand times a day.",
+          "Every 900 naps make an hour. With 10,000 you get about eleven.",
+          "That's 11.1 hours a day, more than you. And no alarm could ever wake it: it's already awake."
+        ]
+      },
+      "calc": {
+        "intro": "We add up all the naps and convert them to hours.",
+        "rows": [
+          {
+            "label": "Micronaps per day",
+            "value": "10,000"
+          },
+          {
+            "label": "Length of each one",
+            "value": "× 4 s"
+          },
+          {
+            "label": "Seconds in an hour",
+            "value": "÷ 3,600"
+          }
+        ],
+        "result": "Hours slept"
+      },
+      "image": {
+        "alt": "A chinstrap penguin, with its black line under the chin, walks across the grass with its flippers spread"
+      }
+    },
+    "jornada-2027-01-16-3-v2": {
+      "revision": 1,
+      "tag": "Flavor of the day",
+      "title": "Trying a different flavor every day, how many years would it take to finish the menu at Venezuela's Coromoto ice cream parlor?",
+      "detail": "This shop in the city of Mérida held the world record for flavors for years. It even had garlic, beans, and mac and cheese.",
+      "unit": "years",
+      "math": "889 flavors at one a day: 889 ÷ 365 = 2.4 years.",
+      "assumptions": "This is the latest figure we've found, from November 2023. It adds up every flavor the shop has ever created: they weren't all available at once.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "El Diario · Why the Coromoto ice cream parlor in Mérida closed temporarily",
+          "fact": "The shop holds a Guinness record for its flavors, with a total of 889."
+        },
+        {
+          "title": "BBC News · The Venezuelan ice-cream parlour",
+          "fact": "The flavors include garlic and macaroni and cheese."
+        },
+        {
+          "title": "The Christian Science Monitor · Ice cream flavors and more to come",
+          "fact": "The reporter tried the smoked trout ice cream and the black beans and rice one."
+        }
+      ],
+      "reasoning": {
+        "heading": "From vanilla to avocado",
+        "steps": [
+          "A normal ice cream shop has about 20 flavors: you'd try them all in three weeks.",
+          "With 900 you'd need about two and a half years, with no repeats, not even on Sundays.",
+          "The 889 take 2.4 years. You'd start with the easy ones and save the trout for the very last day."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the flavors by the days in a year.",
+        "rows": [
+          {
+            "label": "Flavors on the menu",
+            "value": "889"
+          },
+          {
+            "label": "Days in a year",
+            "value": "÷ 365"
+          }
+        ],
+        "result": "Years of ice cream"
+      }
+    }
+  }
+}

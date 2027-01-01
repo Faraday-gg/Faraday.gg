@@ -1,0 +1,156 @@
+{
+  "id": "2027-03-26",
+  "theme": "Acorns, dominoes and pilgrims",
+  "questions": {
+    "jornada-2027-03-26-1": {
+      "revision": 1,
+      "tag": "All you can eat under the oaks",
+      "title": "How many acorns does a free-roaming Iberian pig eat in a day?",
+      "detail": "This is the montanera: the fall and winter months when Spain's famous ham pigs fatten up among the oaks, on acorns and grass. They peel each one in their mouths and spit out the shell. Table manners: minimal.",
+      "unit": "acorns",
+      "math": "On average, 7.75 kg of acorns a day. At 5.7 g each: about 1,360.",
+      "assumptions": "This is the average of two seasons, 2003-2004 and 2004-2005, in an oak pasture in Córdoba, in southern Spain. In the first they ate 8.37 kg a day and in the second, 7.13. Acorn size varies a lot from one oak to another.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Universidad de Córdoba, in the journal Ganadería · Food resources eaten by Iberian pigs during the montanera",
+          "fact": "The pigs ate 8.37 kg of whole acorns a day in one season and 7.13 in the other. The acorns weighed 5.7 g on average. Counted one by one, it came to 1,469 and 1,251 a day."
+        }
+      ],
+      "reasoning": {
+        "heading": "One after another",
+        "steps": [
+          "A pig weighing over a hundred kilos eats a lot: say between 7 and 8 kilos of acorns a day.",
+          "An acorn weighs about 5 or 6 grams, so a kilo holds about 175.",
+          "It comes to about 1,360 a day. We know because researchers followed them around the countryside counting bites. It's a living."
+        ]
+      },
+      "calc": {
+        "intro": "We turn the kilos of acorns into grams and divide by the weight of one.",
+        "rows": [
+          {
+            "label": "Kilos a day, first season",
+            "value": "8.37 kg"
+          },
+          {
+            "label": "Kilos a day, second season",
+            "value": "+ 7.13 kg"
+          },
+          {
+            "label": "Average of the two",
+            "value": "÷ 2"
+          },
+          {
+            "label": "Grams per kilo",
+            "value": "× 1,000"
+          },
+          {
+            "label": "Weight of one acorn",
+            "value": "÷ 5.7 g"
+          }
+        ],
+        "result": "Acorns a day"
+      }
+    },
+    "jornada-2027-03-26-2": {
+      "revision": 1,
+      "tag": "The double nine",
+      "title": "Cuban dominoes go all the way up to the double nine. How many dots are there on all the tiles put together?",
+      "detail": "There's one tile for each pair of numbers, from the double blank to the double nine, with no repeats. In a game some are always left sleeping. Here we wake them all up.",
+      "unit": "dots",
+      "math": "55 tiles × 9 dots on average = 495.",
+      "assumptions": "We count the dots painted on both halves of each tile. In Cuba people also play with the double six set, especially in the east of the island. One website says they add up to 459: if you count them one by one, you get 495.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Pagat · Cuban Dominoes",
+          "fact": "Dominoes is played with great enthusiasm in Cuba, almost always with the double nine set, of 55 tiles."
+        },
+        {
+          "title": "EcuRed · Dominoes",
+          "fact": "Dominoes in Cuba has 55 tiles, from 0 to 9; 40 are played and 15 sleep."
+        }
+      ],
+      "reasoning": {
+        "heading": "The pairing trick",
+        "steps": [
+          "The blank is on ten tiles. The one appears on nine new ones, the two on eight, and so on up to the double nine: 55 tiles.",
+          "The lightest adds up to 0 and the heaviest, 18. Every tile has its opposite, and the average is 9.",
+          "That's 55 × 9 = 495 dots. Now you can slam the table."
+        ]
+      },
+      "calc": {
+        "intro": "We count the tiles and multiply them by their average.",
+        "rows": [
+          {
+            "label": "Tiles in the double nine set",
+            "value": "55"
+          },
+          {
+            "label": "Average dots per tile",
+            "value": "× 9"
+          }
+        ],
+        "result": "Dots in total"
+      }
+    },
+    "jornada-2027-03-26-3": {
+      "revision": 1,
+      "tag": "Pilgrim by air",
+      "title": "How many swings would the Botafumeiro, Santiago de Compostela's giant censer, need to cover the 100 km required of a pilgrim on foot?",
+      "detail": "It hangs in the cathedral at the end of Spain's Camino de Santiago. It's suspended from about 20 meters up and, in full flight, rises almost to horizontal on each side. One swing goes from one end to the other, blister-free.",
+      "unit": "swings",
+      "math": "One swing is an arc with a 20-meter radius and 164 degrees: 57.2 meters. 100,000 ÷ 57.2 = about 1,747 swings.",
+      "assumptions": "We count 20 meters of rope and 82 degrees on each side, the most it reaches, on every swing. Many guides mention a 65-meter arc, which doesn't fit those measurements: it would be 1,538 swings. The 100 km is the minimum to apply for the Compostela, the pilgrim's certificate, on foot.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Catedral de Santiago · Botafumeiro",
+          "fact": "It weighs 53 kg, is 1.50 meters tall, hangs from a height of 20 meters and can reach 68 km/h."
+        },
+        {
+          "title": "Oficina del Peregrino · The Compostela",
+          "fact": "To receive the Compostela on foot you have to walk 100 continuous km toward Santiago."
+        },
+        {
+          "title": "Turismo de Santiago · City guide",
+          "fact": "The Botafumeiro gets to form an angle of 82 degrees with the vertical."
+        }
+      ],
+      "reasoning": {
+        "heading": "A round-trip Camino",
+        "steps": [
+          "Picture a 20-meter rope. Half a circle with that radius measures about 63 meters.",
+          "The Botafumeiro almost completes it: it stops 8 degrees short of horizontal on each side. That's about 57 meters per swing.",
+          "It would need about 1,747 swings. At 53 kilos, and with no backpack, it would be quite a Camino too."
+        ]
+      },
+      "calc": {
+        "intro": "We work out how far it goes in one swing and divide up the route.",
+        "rows": [
+          {
+            "label": "Minimum route on foot",
+            "value": "100 km"
+          },
+          {
+            "label": "Meters per kilometer",
+            "value": "× 1,000"
+          },
+          {
+            "label": "Length of the rope",
+            "value": "÷ 20 m"
+          },
+          {
+            "label": "Two times pi, for the full circle",
+            "value": "÷ 6.2832"
+          },
+          {
+            "label": "Share of the circle: 164 of 360 degrees",
+            "value": "÷ 0.45556"
+          }
+        ],
+        "result": "Botafumeiro swings"
+      }
+    }
+  }
+}

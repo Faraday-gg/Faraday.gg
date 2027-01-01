@@ -1,0 +1,139 @@
+{
+  "id": "2027-02-01",
+  "theme": "Wings, tamales and trains",
+  "questions": {
+    "jornada-2027-02-01-1": {
+      "revision": 1,
+      "tag": "Without lifting a wing",
+      "title": "An Andean condor flew 172 km without flapping even once. How many marathons is that?",
+      "detail": "It took more than five hours, gliding from one air current to the next. Anyone who has run a real one is jealous.",
+      "unit": "marathons",
+      "math": "172 km divided by the 42.195 of a marathon: 4.1 marathons.",
+      "assumptions": "Scientists recorded the flight with devices attached to the birds, in Argentine Patagonia.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Swansea University · Soaring birds",
+          "fact": "A condor flew for more than five hours without flapping and covered 172 km."
+        },
+        {
+          "title": "Wikipedia · Marathon",
+          "fact": "The official marathon distance is 42.195 km."
+        }
+      ],
+      "reasoning": {
+        "heading": "The art of not getting tired",
+        "steps": [
+          "The condor weighs up to 15 kilos and flapping is exhausting, so it hardly ever does it.",
+          "It rides the warm air that rises and the wind that hits the mountains.",
+          "172 kilometers is more than four marathons in a row. And it doesn't post a single photo at the finish line."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the flight by one marathon.",
+        "rows": [
+          {
+            "label": "Flight without flapping",
+            "value": "172 km"
+          },
+          {
+            "label": "One marathon",
+            "value": "÷ 42.195 km"
+          }
+        ],
+        "result": "Marathons glided"
+      },
+      "image": {
+        "alt": "An Andean condor glides with its wings fully spread under a cloudy sky"
+      }
+    },
+    "jornada-2027-02-01-2": {
+      "revision": 1,
+      "tag": "Whoever got the figurine pays",
+      "title": "If you lined up all the tamales sold in Mexico for Candlemas, how many kilometers long would the line be?",
+      "detail": "They're eaten every February 2. The treat is on whoever found the little figurine in the Three Kings cake in January, and oddly enough nobody ever admits to seeing it.",
+      "unit": "km",
+      "math": "About 30 million tamales, 15 cm each: 4,500 km.",
+      "assumptions": "ANPEC, an association of small retailers, forecast between 25 and 30 million tamales sold in 2025; we use the upper end. Homemade ones aren't counted. The 15 cm per tamale is an assumption.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "ANPEC · Candlemas tamales 15% more expensive",
+          "fact": "It forecast that between 25 and 30 million tamales would be sold in Mexico on February 2, 2025."
+        }
+      ],
+      "reasoning": {
+        "heading": "A road of dough and salsa",
+        "steps": [
+          "Six and a half tamales, end to end, make a meter.",
+          "A million tamales is 150 kilometers. Thirty million, thirty times more.",
+          "The line is 4,500 km long, more than from Mexico City to New York. And they're always out of the green salsa ones."
+        ]
+      },
+      "calc": {
+        "intro": "We multiply the tamales by their length.",
+        "rows": [
+          {
+            "label": "Tamales sold",
+            "value": "30,000,000"
+          },
+          {
+            "label": "Length of a tamale",
+            "value": "× 0.15 m"
+          },
+          {
+            "label": "Meters per km",
+            "value": "÷ 1,000"
+          }
+        ],
+        "result": "Kilometers of tamales"
+      }
+    },
+    "jornada-2027-02-01-3-v2": {
+      "revision": 1,
+      "tag": "Train after train after train",
+      "title": "How many 200-meter AVE trains, end to end, would it take to fill Spain's entire high-speed rail network?",
+      "detail": "It's the longest network in Europe and the second longest in the world, after China's. There'd be no room for any of them to move.",
+      "unit": "trains",
+      "math": "4,091 km ÷ 0.2 km per train = 20,455 trains.",
+      "assumptions": "Length given by Spain's Ministry of Transport in November 2025, counted with a single line of trains. Other counts are stricter: Eurostat gives 3,192 km with 2024 data.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "La Moncloa · Óscar Puente previews the plan to buy new trains",
+          "fact": "In November 2025, the minister of transport put Spain's high-speed network at 4,091 km."
+        },
+        {
+          "title": "Wikipedia · AVE Class 103",
+          "fact": "The train has eight cars of about 25 meters each."
+        },
+        {
+          "title": "Ara · Why Spain is the EU country with the most kilometers of high-speed rail",
+          "fact": "Eurostat counts 3,192 km of high-speed track in Spain, with 2024 data."
+        }
+      ],
+      "reasoning": {
+        "heading": "The fastest traffic jam in the world",
+        "steps": [
+          "Each eight-car train is 200 meters long: five fit in a kilometer.",
+          "The network is around 4,000 kilometers. Times five, that's about 20,000 trains.",
+          "With the government's 4,091 kilometers it comes to 20,455 trains, with more than eight million seats. All with a view of another train."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the network by the length of one train.",
+        "rows": [
+          {
+            "label": "High-speed network",
+            "value": "4,091 km"
+          },
+          {
+            "label": "One train",
+            "value": "÷ 0.2 km"
+          }
+        ],
+        "result": "Trains in a line"
+      }
+    }
+  }
+}

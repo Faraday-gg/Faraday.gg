@@ -7,8 +7,9 @@
 // consigue una sola vez. Identificadores: «racha-3» = medalla «racha», nivel 3 (oro); «triplete» = insignia.
 // Sin presión ni castigos (juegan menores): nada caduca, nada se pierde y ninguna pide jugar de noche.
 (root=>{
-  const TIERS=[['bronce','Bronce'],['plata','Plata'],['oro','Oro'],['diamante','Diamante']];
-  const int=n=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:0,useGrouping:'always'}).format(n);
+  const t=globalThis.I18n?.de('medals')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
+  const TIERS=[['bronce',t('Bronce')],['plata',t('Plata')],['oro',t('Oro')],['diamante',t('Diamante')]];
+  const int=n=>new Intl.NumberFormat(globalThis.I18n?.locale||'es-ES',{maximumFractionDigits:0,useGrouping:'always'}).format(n);
   // Iconos: trazos sencillos en un lienzo de 24 × 24, grabados en el metal.
   const dot=(x,y,r=1.2)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="currentColor" stroke="none"/>`,ring=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}"/>`,path=d=>`<path d="${d}"/>`;
   const ICONS={
@@ -36,35 +37,36 @@
     bandera:path('M6 21V4M6 5h11l-2.5 4 2.5 4H6'),
     pajarita:path('M4 7l8 5-8 5zM20 7l-8 5 8 5z')+dot(12,12,1.6)
   };
-  // stat = la cifra del jugador que la mide (las reúne progress.js); goals = lo que pide cada nivel; text = cómo se consigue.
-  const medal=(id,name,icon,stat,goals,text,unit)=>({kind:'medalla',id,name,icon,stat,goals,text,unit});
-  const badge=(id,name,icon,stat,text,goal=1)=>({kind:'insignia',id,name,icon,stat,goals:[goal],text:()=>text,unit:''});
+  // stat = la cifra del jugador que la mide (las reúne progress.js); goals = lo que pide cada nivel; text = cómo se consigue;
+  // unit = lo que se cuenta, y one = lo mismo en singular, para las que empiezan en 1.
+  const medal=(id,name,icon,stat,goals,text,unit,one=unit)=>({kind:'medalla',id,name,icon,stat,goals,text,unit,one});
+  const badge=(id,name,icon,stat,text,goal=1)=>({kind:'insignia',id,name,icon,stat,goals:[goal],text:()=>text,unit:'',one:''});
   const MEDALS=[
-    medal('racha','Corriente continua','llama','streak',[3,7,30,100],n=>`Juega el reto del día ${int(n)} días seguidos.`,'días'),
-    medal('retos','Circuito cerrado','circuito','days',[5,25,100,365],n=>`Completa ${int(n)} retos, de hoy o del archivo.`,'retos'),
-    medal('casi','Pulso fino','diana','casi',[1,10,50,200],n=>n===1?'Consigue tu primer «Casi casi»: una respuesta a menos de 1,1×.':`Consigue ${int(n)} «Casi casi» (respuestas a menos de 1,1×).`,'«Casi casi»'),
-    medal('cerca','Buen ojo','ojo','near',[10,50,250,1000],n=>`Queda a menos de 2× en ${int(n)} preguntas.`,'preguntas'),
-    medal('redondo','Día redondo','estrella','round',[1,5,25,100],n=>n===1?'Termina un reto con una media por debajo de 1,5×.':`Termina ${int(n)} retos con una media por debajo de 1,5×.`,'retos'),
-    medal('duelista','Duelista','espadas','wins',[1,10,50,200],n=>n===1?'Gana tu primer duelo contra otra persona.':`Gana ${int(n)} duelos contra otras personas.`,'victorias'),
-    medal('imparable','Imparable','subida','duelStreak',[2,3,5,10],n=>`Gana ${int(n)} duelos seguidos contra otras personas.`,'seguidos'),
-    medal('voltaje','Subida de tensión','rayo','level',[5,10,20,35],n=>`Llega al nivel ${int(n)}.`,'nivel'),
-    medal('armario','Fondo de armario','percha','pieces',[3,15,50,120],n=>`Consigue ${int(n)} piezas para tu avatar, de la tienda o de los cofres.`,'piezas'),
-    medal('cofres','Cazatormentas','cofre','chests',[1,10,50,150],n=>n===1?'Abre tu primer cofre.':`Abre ${int(n)} cofres.`,'cofres'),
-    medal('misiones','Manos a la obra','lista','missions',[5,30,100,300],n=>`Recoge ${int(n)} misiones.`,'misiones'),
-    medal('liga','Campeón de liga','trofeo','leagueWins',[1,3,10,25],n=>n===1?'Gana una semana en una liga con amigos.':`Gana ${int(n)} semanas en ligas con amigos.`,'semanas')
+    medal('racha',t('Corriente continua'),'llama','streak',[3,7,30,100],n=>t`Juega el reto del día ${int(n)} días seguidos.`,t('días')),
+    medal('retos',t('Circuito cerrado'),'circuito','days',[5,25,100,365],n=>t`Completa ${int(n)} retos, de hoy o del archivo.`,t('retos')),
+    medal('casi',t('Pulso fino'),'diana','casi',[1,10,50,200],n=>n===1?t('Consigue tu primer «Casi casi»: una respuesta a menos de 1,1×.'):t`Consigue ${int(n)} «Casi casi» (respuestas a menos de 1,1×).`,t('«Casi casi»')),
+    medal('cerca',t('Buen ojo'),'ojo','near',[10,50,250,1000],n=>t`Queda a menos de 2× en ${int(n)} preguntas.`,t('preguntas')),
+    medal('redondo',t('Día redondo'),'estrella','round',[1,5,25,100],n=>n===1?t('Termina un reto con una media por debajo de 1,5×.'):t`Termina ${int(n)} retos con una media por debajo de 1,5×.`,t('retos'),t('reto')),
+    medal('duelista',t('Duelista'),'espadas','wins',[1,10,50,200],n=>n===1?t('Gana tu primer duelo contra otra persona.'):t`Gana ${int(n)} duelos contra otras personas.`,t('victorias'),t('victoria')),
+    medal('imparable',t('Imparable'),'subida','duelStreak',[2,3,5,10],n=>t`Gana ${int(n)} duelos seguidos contra otras personas.`,t('seguidos')),
+    medal('voltaje',t('Subida de tensión'),'rayo','level',[5,10,20,35],n=>t`Llega al nivel ${int(n)}.`,t('nivel')),
+    medal('armario',t('Fondo de armario'),'percha','pieces',[3,15,50,120],n=>t`Consigue ${int(n)} piezas para tu avatar, de la tienda o de los cofres.`,t('piezas')),
+    medal('cofres',t('Cazatormentas'),'cofre','chests',[1,10,50,150],n=>n===1?t('Abre tu primer cofre.'):t`Abre ${int(n)} cofres.`,t('cofres'),t('cofre')),
+    medal('misiones',t('Manos a la obra'),'lista','missions',[5,30,100,300],n=>t`Recoge ${int(n)} misiones.`,t('misiones')),
+    medal('liga',t('Campeón de liga'),'trofeo','leagueWins',[1,3,10,25],n=>n===1?t('Gana una semana en una liga con amigos.'):t`Gana ${int(n)} semanas en ligas con amigos.`,t('semanas'),t('semana'))
   ];
   const BADGES=[
-    badge('primera-chispa','Primera chispa','chispa','first','Completa tu primer reto.'),
-    badge('en-el-clavo','En el clavo','mira','exact','Responde a menos de 1,01× de la cifra real.'),
-    badge('triplete','Triplete','tres','trio','Deja las tres respuestas de un mismo reto a menos de 2×.'),
-    badge('madrugador','Madrugador','sol','early','Completa el reto de hoy entre las 5:00 y las 8:00 de la mañana.'),
-    badge('arqueologo','Arqueólogo','columna','archive','Completa 10 retos del archivo.',10),
-    badge('intacto','Intacto','escudo','flawless','Gana un duelo contra otra persona sin perder nada de vida.'),
-    badge('en-equipo','En equipo','equipo','league','Crea una liga con amigos o únete a una.'),
-    badge('legendario','Legendario','corona','legendary','Consigue una pieza legendaria para tu avatar.'),
-    badge('punta-en-blanco','De punta en blanco','pajarita','dressed','Viste a tu avatar con algo en la cabeza, gafas, cuello y un extra a la vez.'),
-    badge('semana-redonda','Semana redonda','calendario','weekSet','Recoge las tres misiones de una misma semana.'),
-    badge('pionero','Pionero','bandera','pioneer','Completa un reto antes de que acabe 2027. Es para los primeros de Faraday.gg.')
+    badge('primera-chispa',t('Primera chispa'),'chispa','first',t('Completa tu primer reto.')),
+    badge('en-el-clavo',t('En el clavo'),'mira','exact',t('Responde a menos de 1,01× de la cifra real.')),
+    badge('triplete',t('Triplete'),'tres','trio',t('Deja las tres respuestas de un mismo reto a menos de 2×.')),
+    badge('madrugador',t('Madrugador'),'sol','early',t('Completa el reto de hoy entre las 5:00 y las 8:00 de la mañana.')),
+    badge('arqueologo',t('Arqueólogo'),'columna','archive',t('Completa 10 retos del archivo.'),10),
+    badge('intacto',t('Intacto'),'escudo','flawless',t('Gana un duelo contra otra persona sin perder nada de vida.')),
+    badge('en-equipo',t('En equipo'),'equipo','league',t('Crea una liga con amigos o únete a una.')),
+    badge('legendario',t('Legendario'),'corona','legendary',t('Consigue una pieza legendaria para tu avatar.')),
+    badge('punta-en-blanco',t('De punta en blanco'),'pajarita','dressed',t('Viste a tu avatar con algo en la cabeza, gafas, cuello y un extra a la vez.')),
+    badge('semana-redonda',t('Semana redonda'),'calendario','weekSet',t('Recoge las tres misiones de una misma semana.')),
+    badge('pionero',t('Pionero'),'bandera','pioneer',t('Completa un reto antes de que acabe 2027. Es para los primeros de Faraday.gg.'))
   ];
   const ALL=[...MEDALS,...BADGES],TOTAL=ALL.reduce((sum,def)=>sum+def.goals.length,0);
   const value=(def,stats)=>{const n=Number(stats?.[def.stat]);return Number.isFinite(n)&&n>0?Math.floor(n):0};
@@ -83,8 +85,8 @@
   // Avance hacia el siguiente nivel (o el último, si ya están todos).
   function progress(def,stats){
     const done=level(def,stats),goal=def.goals[Math.min(done,def.goals.length-1)],now=value(def,stats);
-    // Con meta 1 la unidad va en singular: «0 / 1 reto». A todas las que empiezan en 1 les basta con quitar la «s».
-    return {level:done,complete:done===def.goals.length,value:now,goal,unit:goal===1?def.unit.replace(/s$/,''):def.unit,ratio:Math.min(1,now/goal)};
+    // Con meta 1 la unidad va en singular: «0 / 1 reto».
+    return {level:done,complete:done===def.goals.length,value:now,goal,unit:goal===1?def.one:def.unit,ratio:Math.min(1,now/goal)};
   }
   const tierName=tier=>TIERS[tier-1]?.[1]||'';
   const label=id=>{const found=parse(id);return found?found.def.kind==='medalla'?`${found.def.name} · ${tierName(found.tier)}`:found.def.name:''};
@@ -127,7 +129,7 @@
     if(banner)return;
     const ids=pending,top=best(ids),found=parse(top);
     banner=document.createElement('button');banner.type='button';banner.className='medal-banner';
-    banner.innerHTML=`${art(top)}<span><small>${ids.length>1?`${ids.length} logros nuevos`:found.def.kind==='medalla'?'Medalla conseguida':'Insignia conseguida'}</small><b>${label(top)}</b></span><span class="medal-banner-go" aria-hidden="true">→</span>`;
+    banner.innerHTML=`${art(top)}<span><small>${ids.length>1?t`${ids.length} logros nuevos`:found.def.kind==='medalla'?t('Medalla conseguida'):t('Insignia conseguida')}</small><b>${label(top)}</b></span><span class="medal-banner-go" aria-hidden="true">→</span>`;
     banner.addEventListener('click',()=>{hide();opener?.()});document.body.append(banner);root.placeToast?.();
     requestAnimationFrame(()=>banner?.classList.add('show'));clearTimeout(bannerTimer);since=Date.now();bannerTimer=setTimeout(hide,left);
     if(rung)return;rung=true;
@@ -157,11 +159,11 @@
     function show(){
       const id=queue[index],{def,tier}=parse(id),last=index===queue.length-1;
       stage.dataset.tier=def.kind==='medalla'?TIERS[tier-1][0]:'insignia';
-      stage.innerHTML=`<span class="medal-rays" aria-hidden="true"></span><div class="medal-stage-box"><p class="medal-stage-kicker">${def.kind==='medalla'?'Medalla conseguida':'Insignia conseguida'}${queue.length>1?` · ${index+1} de ${queue.length}`:''}</p>
+      stage.innerHTML=`<span class="medal-rays" aria-hidden="true"></span><div class="medal-stage-box"><p class="medal-stage-kicker">${def.kind==='medalla'?t('Medalla conseguida'):t('Insignia conseguida')}${queue.length>1?t` · ${index+1} de ${queue.length}`:''}</p>
 <div class="medal-stage-art">${art(id,{extra:'is-new'})}</div>
 <h2 id="medal-stage-title">${def.name}</h2>${def.kind==='medalla'?`<p class="medal-stage-tier">${tierName(tier)}</p>`:''}
 <p class="medal-stage-text">${def.text(def.goals[tier-1])}</p>
-<button type="button" class="game-primary" data-medal-next>${last?'Ver mis medallas':'Siguiente'} <span aria-hidden="true">→</span></button></div>`;
+<button type="button" class="game-primary" data-medal-next>${last?t('Ver mis medallas'):t('Siguiente')} <span aria-hidden="true">→</span></button></div>`;
       stage.querySelector('button').focus();
       try{[523,659,784,1047,1319].forEach((f,i)=>root.Sound?.tone?.(f,i*.1,.4,{type:'triangle',gain:calm()?.02:.06}))}catch{}
     }

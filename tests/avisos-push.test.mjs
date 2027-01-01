@@ -161,7 +161,8 @@ try{
     assert.notEqual(ana.jar.faraday_aparato,deviceId(device));
     assert.equal(hash(ana.jar.faraday_aparato),(await w.base.avisos.devices('publico',h('ana')))[0].vinculo);
     const code=await w.challenge(beto,w.links.anabeto),[got,...more]=await arrived();assert.equal(more.length,0);
-    assert.deepEqual(Object.keys(got.body).sort(),['caduca','texto','tipo','titulo','url']);
+    assert.deepEqual(Object.keys(got.body).sort(),['caduca','idioma','tarde','texto','tipo','titulo','url']);
+    assert.equal(got.body.idioma,'es');assert.deepEqual(got.body.tarde,{titulo:'Te han retado a un duelo',texto:'Ese reto ya ha caducado. Puedes devolverlo.'});
     assert.equal(got.body.tipo,'duelo');assert.equal(got.body.url,'/?duelo='+code);assert.equal(got.body.caduca,now+5*MIN);
     assert.match(got.body.titulo+got.body.texto,/Beto/);assert.match(got.body.texto,/Traza la tendencia/);
     assert.equal(got.headers['content-encoding'],'aes128gcm');assert.equal(got.headers.ttl,'300');assert.equal(got.headers.urgency,'high');assert.equal(got.headers.topic,'duelo');
@@ -373,6 +374,9 @@ try{
     await run('push',{data:{json:()=>({titulo:'T',texto:'X',tipo:'duelo',url:'/?duelo=ABC234',caduca:Date.now()+9999})}});assert.equal(shown[0][0],'T');assert.equal(shown[0][1].tag,'duelo');
     await run('push',{data:{json:()=>({titulo:'T',tipo:'duelo',url:'/?duelo=ABC234',caduca:Date.now()-1})}});assert.match(shown[1][1].body,/caducado/);assert.doesNotMatch(shown[1][1].data.url,/duelo=/);
     await run('push',{data:null});assert.equal(shown[2][0],'Faraday','Siempre se enseña algo');
+    assert.equal(shown[1][0],'Te han retado a un duelo','Sin frases en el aviso, las de reserva');assert.equal(shown[1][1].lang,'es');
+    const tardío=caduca=>run('push',{data:{json:()=>({titulo:'T',texto:'X',idioma:'en',tarde:{titulo:'Late',texto:'Gone'},tipo:'duelo',url:'/?duelo=ABC234',caduca})}});
+    await tardío(Date.now()-1);assert.deepEqual([shown[3][0],shown[3][1].body,shown[3][1].lang],['Late','Gone','en']);await tardío(Date.now()+9999);assert.deepEqual([shown[4][0],shown[4][1].body],['T','X']);
     const click=url=>run('notificationclick',{notification:{close(){},data:{tipo:'duelo',url}}});
     await click('/?duelo=ABC234');await click('https://malo.test/');assert.deepEqual(opened,[SITE+'/?duelo=ABC234',SITE+'/']);
     tabs=[{visibilityState:'visible',focus:async()=>{},postMessage:data=>posted.push(data)}];await click('/?duelo=ABC234');assert.equal(opened.length,2);assert.equal(posted[0].url,'/?duelo=ABC234');

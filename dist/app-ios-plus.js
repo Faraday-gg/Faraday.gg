@@ -5,17 +5,19 @@
 // límite y la entrada del menú, con el precio que da Apple. Quien da Plus es el servidor: aquí se le lleva cada compra firmada.
 (()=>{
   const App=window.FaradayApp,P=window.Capacitor?.Plugins||{};if(!App?.ios||!P.Compras)return;
+  const t=window.I18n?.de('app-ios-plus')??((s,...v)=>typeof s==='string'?s:String.raw({raw:s},...v));
   const esc=valor=>String(valor??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const pedir=cuerpo=>fetch('/api/progreso',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cuerpo),signal:AbortSignal.timeout(20000)})
     .then(async dicho=>({status:dicho.status,data:await dicho.json().catch(()=>null)}),()=>({status:0,data:null}));
+  const legal=página=>window.I18n?.legal?.(página)||página;
   // «30 de diciembre», con el año si no es este.
-  const día=fecha=>new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'long',...(new Date(fecha).getFullYear()!==new Date().getFullYear()&&{year:'numeric'}),timeZone:'Europe/Madrid'}).format(new Date(fecha));
+  const día=fecha=>new Intl.DateTimeFormat(window.I18n?.locale||'es-ES',{day:'numeric',month:'long',...(new Date(fecha).getFullYear()!==new Date().getFullYear()&&{year:'numeric'}),timeZone:'Europe/Madrid'}).format(new Date(fecha));
   const SEMANA=7*86400000,DESCANSO=30*86400000,ESPERAS=3,DÍAS=3;
   // oferta = lo que dice el servidor ({enabled, products, account, plus, until, source}); planes = lo que dice Apple de cada uno.
   let oferta=null,planes={},elegido='year',modo='general',página=null,hoja=null,contesta=null,ocupada=false,dicho='',registrado=false,preguntando=null,respondió=false,escucha=false;
 
   // ---------- El servidor y la tienda ----------
-  const cada=plan=>plan==='year'?'al año':'al mes',precio=plan=>`${planes[plan].precio}\u00a0${cada(plan)}`;
+  const precio=plan=>plan==='year'?t`${planes[plan].precio}\u00a0al año`:t`${planes[plan].precio}\u00a0al mes`;
   let sesión=0;
   async function saber(prepararApple){
     const turno=sesión;
@@ -70,41 +72,41 @@
     if(ocupada)return;
     if(!oferta?.account){cerrar();window.Auth?.open?.();return}
     const turno=sesión,cuenta=oferta.account,plan=elegido;
-    ocupada=true;decir('Abriendo la compra de Apple…');
+    ocupada=true;decir(t('Abriendo la compra de Apple…'));
     try{
       // Nunca cobrar con el resultado de una consulta anterior, ni si ha cambiado la cuenta o el plan elegido.
       await preguntando;
       const {transacciones}=await P.Compras.vigentes();
-      if(turno!==sesión||!oferta?.account||!Array.isArray(transacciones))return decir('Comprueba tu cuenta y vuelve a intentarlo.');
+      if(turno!==sesión||!oferta?.account||!Array.isArray(transacciones))return decir(t('Comprueba tu cuenta y vuelve a intentarlo.'));
       const actual=transacciones.find(una=>Object.values(oferta.products).includes(una.producto));
       if(actual){
         const resultado=await apuntar(actual);
-        return decir(resultado.data?.plus?'Ya tienes Plus.':resultado.data?.error||'Ya tienes una compra en Apple. Toca «Restaurar compras».');
+        return decir(resultado.data?.plus?t('Ya tienes Plus.'):resultado.data?.error||t('Ya tienes una compra en Apple. Toca «Restaurar compras».'));
       }
       if(!await saber(cuenta)||turno!==sesión||oferta?.account!==cuenta||plan!==elegido)
-        return decir('No hemos podido confirmar tu cuenta y tu plan. Revísalos antes de volver a intentarlo.');
+        return decir(t('No hemos podido confirmar tu cuenta y tu plan. Revísalos antes de volver a intentarlo.'));
       if(!página?.open||!oferta.enabled||oferta.plus||!planes[plan])return decir('');
       const hecho=await P.Compras.comprar({id:planes[plan].id,cuenta});
-      if(hecho.estado==='pendiente')return decir('La compra espera una aprobación. En cuanto llegue, Plus se activa solo.');
+      if(hecho.estado==='pendiente')return decir(t('La compra espera una aprobación. En cuanto llegue, Plus se activa solo.'));
       if(hecho.estado!=='comprada')return decir('');
       document.dispatchEvent(new CustomEvent('faraday:cobro'));
-      if(turno!==sesión||cuenta!==oferta?.account)return decir('Entra en la cuenta con la que compraste Plus y toca «Restaurar compras».');
+      if(turno!==sesión||cuenta!==oferta?.account)return decir(t('Entra en la cuenta con la que compraste Plus y toca «Restaurar compras».'));
       const uno=await apuntar(hecho.transaccion);
-      if(uno.status===200&&uno.data?.plus){App.vibrar?.('bien');decir('¡Listo! Ya tienes Plus.')}
-      else decir(uno.data?.code==='otra-cuenta'?uno.data.error:'La compra está hecha, pero ahora no hemos podido activarla. Se activará sola al volver la conexión; si no, toca «Restaurar compras».');
-    }catch{decir('No se ha podido comprobar la compra. Antes de intentarlo de nuevo, toca «Restaurar compras».')}
+      if(uno.status===200&&uno.data?.plus){App.vibrar?.('bien');decir(t('¡Listo! Ya tienes Plus.'))}
+      else decir(uno.data?.code==='otra-cuenta'?uno.data.error:t('La compra está hecha, pero ahora no hemos podido activarla. Se activará sola al volver la conexión; si no, toca «Restaurar compras».'));
+    }catch{decir(t('No se ha podido comprobar la compra. Antes de intentarlo de nuevo, toca «Restaurar compras».'))}
     finally{ocupada=false;pinta()}
   }
   async function restaurar(){
     if(ocupada)return;
     if(!oferta?.account){cerrar();window.Auth?.open?.();return}
-    ocupada=true;decir('Buscando tus compras…');
+    ocupada=true;decir(t('Buscando tus compras…'));
     try{
       const {transacciones=[]}=await P.Compras.restaurar();let último=null;
       for(const una of transacciones)último=await apuntar(una);
-      decir(!transacciones.length?'No hay ninguna compra de Plus en este Apple ID.':oferta.plus?'Compra restaurada: ya tienes Plus.':
-        último?.data?.code==='otra-cuenta'?último.data.error:'No hemos podido restaurar la compra ahora. Inténtalo de nuevo en un momento.');
-    }catch{decir('No se ha podido conectar con el App Store. Inténtalo de nuevo en un momento.')}
+      decir(!transacciones.length?t('No hay ninguna compra de Plus en este Apple ID.'):oferta.plus?t('Compra restaurada: ya tienes Plus.'):
+        último?.data?.code==='otra-cuenta'?último.data.error:t('No hemos podido restaurar la compra ahora. Inténtalo de nuevo en un momento.'));
+    }catch{decir(t('No se ha podido conectar con el App Store. Inténtalo de nuevo en un momento.'))}
     finally{ocupada=false;pinta()}
   }
 
@@ -115,31 +117,32 @@
   const ahorro=()=>{const {month:m,year:a}=planes;return m&&a&&m.moneda===a.moneda&&m.importe>0?Math.floor((1-a.importe/(m.importe*12))*100):0};
   function elegir(nombre='plus-app-plan'){
     const ids=['year','month'].filter(plan=>planes[plan]);if(!planes[elegido])elegido=ids[0];
-    return `<fieldset class="plus-app-planes"><legend class="sr-only">Elige tu plan</legend>${ids.map(plan=>`<label class="plus-app-plan"><input type="radio" name="${nombre}" value="${plan}"${plan===elegido?' checked':''}>
-      <span><small>${plan==='year'?'Anual':'Mensual'}${plan==='year'&&ahorro()>0?` · ahorra ${ahorro()}\u00a0%`:''}</small><b>${esc(precio(plan))}</b></span></label>`).join('')}</fieldset>`;
+    return `<fieldset class="plus-app-planes"><legend class="sr-only">${t('Elige tu plan')}</legend>${ids.map(plan=>`<label class="plus-app-plan"><input type="radio" name="${nombre}" value="${plan}"${plan===elegido?' checked':''}>
+      <span><small>${plan!=='year'?t('Mensual'):ahorro()>0?t`Anual · ahorra ${ahorro()}\u00a0%`:t('Anual')}</small><b>${esc(precio(plan))}</b></span></label>`).join('')}</fieldset>`;
   }
   // Lo que Apple pide tener junto al botón: qué es, cuánto cuesta cada periodo, que se renueva sola y cómo se cancela.
-  const letra=()=>`Faraday Plus ${elegido==='year'?'anual':'mensual'}: ${precio(elegido)}. Se renueva sola cada ${elegido==='year'?'año':'mes'} por el mismo precio hasta que la canceles. Puedes cancelarla cuando quieras en los ajustes de tu iPhone (tu nombre › Suscripciones), hasta 24 horas antes de la renovación, y mantienes Plus hasta el final del periodo pagado. El cobro se hace en tu cuenta de Apple al confirmar la compra.`;
+  const letra=()=>elegido==='year'?t`Faraday Plus anual: ${precio(elegido)}. Se renueva sola cada año por el mismo precio hasta que la canceles. Puedes cancelarla cuando quieras en los ajustes de tu iPhone (tu nombre › Suscripciones), hasta 24 horas antes de la renovación, y mantienes Plus hasta el final del periodo pagado. El cobro se hace en tu cuenta de Apple al confirmar la compra.`:
+    t`Faraday Plus mensual: ${precio(elegido)}. Se renueva sola cada mes por el mismo precio hasta que la canceles. Puedes cancelarla cuando quieras en los ajustes de tu iPhone (tu nombre › Suscripciones), hasta 24 horas antes de la renovación, y mantienes Plus hasta el final del periodo pagado. El cobro se hace en tu cuenta de Apple al confirmar la compra.`;
   function cuerpo(){
     const duelos=window.Progress?.REWARD?.freeDuels??5,tiene=!!oferta?.plus,hay=Object.keys(planes).length>0;
     // La fecha solo se dice cuando no hay renovación de por medio: la de una suscripción la da quien la cobra.
-    const suyo=!tiene?'':oferta.source==='apple'?`<p>Tu suscripción está en marcha. Cuándo se renueva, el cambio de plan y la cancelación están en tu cuenta de Apple.</p><button type="button" class="game-primary plus-app-boton" data-plus-app="gestionar">Gestionar la suscripción</button>`:
-      oferta.source==='stripe'?'<p>Tu suscripción se hizo en la web de Faraday y vale también aquí. Para cambiarla o cancelarla, entra en tu perfil desde la web.</p>':
-      `<p>${oferta.until?`Activo hasta el ${día(oferta.until)}.`:'Tus ventajas ya están en marcha.'}</p>`;
+    const suyo=!tiene?'':oferta.source==='apple'?`<p>${t('Tu suscripción está en marcha. Cuándo se renueva, el cambio de plan y la cancelación están en tu cuenta de Apple.')}</p><button type="button" class="game-primary plus-app-boton" data-plus-app="gestionar">${t('Gestionar la suscripción')}</button>`:
+      oferta.source==='stripe'?`<p>${t('Tu suscripción se hizo en la web de Faraday y vale también aquí. Para cambiarla o cancelarla, entra en tu perfil desde la web.')}</p>`:
+      `<p>${oferta.until?t`Activo hasta el ${día(oferta.until)}.`:t('Tus ventajas ya están en marcha.')}</p>`;
     return `<header class="plus-app-cara"><span class="plus-app-sello">FARADAY PLUS</span>
-        <button type="button" class="plus-app-cerrar" data-plus-app="cerrar" aria-label="Cerrar"><i class="icon-x" aria-hidden="true"></i></button>
-        <h2 id="plus-app-titulo" tabindex="-1">${tiene?'Ya tienes Plus.':esc(TITULOS[modo]?.[1]||'Juega sin esperas.')}</h2></header>
+        <button type="button" class="plus-app-cerrar" data-plus-app="cerrar" aria-label="${t('Cerrar')}"><i class="icon-x" aria-hidden="true"></i></button>
+        <h2 id="plus-app-titulo" tabindex="-1">${tiene?t('Ya tienes Plus.'):esc(TITULOS[modo]?.[1]||t('Juega sin esperas.'))}</h2></header>
       <div class="plus-app-caja">
-        <ul class="plus-app-ventajas" aria-label="Qué incluye Plus">
-          <li>${dibujo('rayo')}<span><b>Sin esperas</b>Las partidas extra del reto, Traza, Ascensión y Archivo Vivo empiezan al momento.</span></li>
-          <li>${dibujo('duelos')}<span><b>Duelos sin tope</b>Gratis tienes ${duelos} al día y, después, una espera por cada uno. Con Plus, todos los que quieras.</span></li>
+        <ul class="plus-app-ventajas" aria-label="${t('Qué incluye Plus')}">
+          <li>${dibujo('rayo')}<span>${t('<b>Sin esperas</b>Las partidas extra del reto, Traza, Ascensión y Archivo Vivo empiezan al momento.')}</span></li>
+          <li>${dibujo('duelos')}<span>${t`<b>Duelos sin tope</b>Gratis tienes ${duelos} al día y, después, una espera por cada uno. Con Plus, todos los que quieras.`}</span></li>
         </ul>
-        ${tiene?`<section class="plus-app-suyo" aria-label="Tu suscripción">${suyo}</section>`:!hay?'<p class="plus-app-letra">No se han podido cargar los precios. Cierra y vuelve a intentarlo en un momento.</p>':`${elegir()}
-        <button type="button" class="game-primary plus-app-boton" data-plus-app="comprar"${ocupada?' disabled':''}>${oferta?.account?`Suscribirme · ${esc(precio(elegido))}`:'Entrar para suscribirme'}</button>
+        ${tiene?`<section class="plus-app-suyo" aria-label="${t('Tu suscripción')}">${suyo}</section>`:!hay?`<p class="plus-app-letra">${t('No se han podido cargar los precios. Cierra y vuelve a intentarlo en un momento.')}</p>`:`${elegir()}
+        <button type="button" class="game-primary plus-app-boton" data-plus-app="comprar"${ocupada?' disabled':''}>${oferta?.account?t`Suscribirme · ${esc(precio(elegido))}`:t('Entrar para suscribirme')}</button>
         <p class="plus-app-letra" data-plus-app-letra>${esc(letra())}</p>`}
         <p class="plus-app-aviso" role="status" aria-live="polite">${esc(dicho)}</p>
-        <p class="plus-app-justo">Las preguntas, los premios y las clasificaciones son iguales para todos. Si eres menor de edad, pide a una persona adulta que la contrate contigo.</p>
-        <p class="plus-app-enlaces">${tiene?'':'<button type="button" data-plus-app="restaurar">Restaurar compras</button>'}<a href="legal/terminos.html">Condiciones de uso</a><a href="legal/privacidad.html">Política de privacidad</a></p>
+        <p class="plus-app-justo">${t('Las preguntas, los premios y las clasificaciones son iguales para todos. Si eres menor de edad, pide a una persona adulta que la contrate contigo.')}</p>
+        <p class="plus-app-enlaces">${tiene?'':`<button type="button" data-plus-app="restaurar">${t('Restaurar compras')}</button>`}<a href="${legal('legal/terminos.html')}">${t('Condiciones de uso')}</a><a href="${legal('legal/privacidad.html')}">${t('Política de privacidad')}</a></p>
       </div>`;
   }
   function decir(texto){dicho=texto;const uno=página?.querySelector('.plus-app-aviso');if(uno)uno.textContent=texto}
@@ -156,7 +159,7 @@
       página.addEventListener('click',suceso=>{
         const qué=suceso.target.closest?.('[data-plus-app]')?.dataset.plusApp;
         if(qué==='cerrar')cerrar();else if(qué==='comprar')comprar();else if(qué==='restaurar')restaurar();
-        else if(qué==='gestionar')Promise.resolve(P.Compras.gestionar()).then(repasar,()=>decir('No se ha podido abrir. Está en los ajustes de tu iPhone: tu nombre › Suscripciones.'));
+        else if(qué==='gestionar')Promise.resolve(P.Compras.gestionar()).then(repasar,()=>decir(t('No se ha podido abrir. Está en los ajustes de tu iPhone: tu nombre › Suscripciones.')));
       });
       página.addEventListener('change',({target})=>{if(target.name==='plus-app-plan'){elegido=target.value;pinta()}});
       // Escape cierra solo esta página: el juego de debajo, que también lo escucha, se queda como está.
@@ -174,11 +177,11 @@
   // ---------- La media pantalla: al tocar «seguir» en un límite (una al día, la reparte momentos.js) y, a quien lleva varias
   // esperas en la semana, al acabar una partida. Las dos salidas juntas y del mismo tamaño; la gratis hace lo de siempre.
   const TITULOS={
-    daily:['Reto diario','Tres preguntas más, del tirón.','Cada reto extra empieza con una espera. Con Plus entras directo, las veces que quieras.'],
-    trends:['Traza','La siguiente curva, sin pausa.','Cada tanda extra de tres gráficas empieza con una espera. Con Plus, una curva detrás de otra.'],
-    ascension:['Ascensión','Otra subida, sin cuenta atrás.','Cada práctica empieza con una espera. Con Plus despegas al momento.'],
-    'archivo-vivo':['Archivo Vivo','Otras tres fotos, ahora mismo.','Cada partida extra empieza con una espera. Con Plus sigues mirando sin parar.'],
-    duel:['Duelos','La revancha, sin hacer cola.',()=>`Gratis tienes ${window.Progress?.REWARD?.freeDuels??5} duelos al día y, después, una espera por cada uno. Con Plus no hay tope.`]
+    daily:[t('Reto diario'),t('Tres preguntas más, del tirón.'),t('Cada reto extra empieza con una espera. Con Plus entras directo, las veces que quieras.')],
+    trends:[t('Traza'),t('La siguiente curva, sin pausa.'),t('Cada tanda extra de tres gráficas empieza con una espera. Con Plus, una curva detrás de otra.')],
+    ascension:[t('Ascensión'),t('Otra subida, sin cuenta atrás.'),t('Cada práctica empieza con una espera. Con Plus despegas al momento.')],
+    'archivo-vivo':[t('Archivo Vivo'),t('Otras tres fotos, ahora mismo.'),t('Cada partida extra empieza con una espera. Con Plus sigues mirando sin parar.')],
+    duel:[t('Duelos'),t('La revancha, sin hacer cola.'),()=>t`Gratis tienes ${window.Progress?.REWARD?.freeDuels??5} duelos al día y, después, una espera por cada uno. Con Plus no hay tope.`]
   };
   for(const otro of ['duel3','ranked','practice'])TITULOS[otro]=TITULOS.duel;
   const tramo=segundos=>{const minutos=Math.floor(segundos/60),resto=segundos%60;return [minutos?`${minutos}\u00a0min`:'',resto||!minutos?`${resto}\u00a0s`:''].filter(Boolean).join(' ')};
@@ -189,7 +192,7 @@
     const e=M.estado(),valorada=e.ultimos.valorar?.ultimo;
     return !e.primerDia&&!e.rachaRotaHoy&&!(valorada&&M.dia(valorada)===e.hoy);
   }
-  const nota=()=>`${precio(elegido)}. Se renueva sola y se cancela cuando quieras.`;
+  const nota=()=>t`${precio(elegido)}. Se renueva sola y se cancela cuando quieras.`;
   let abiertaDesde=0;
   function soltar(valor){const uno=contesta;contesta=null;if(hoja?.open)hoja.close();uno?.(valor)}
   // Devuelve 'plus', 'gratis', 'cerrar' (la X, Escape o el fondo), 'fuera' (se cerró sola) o 'nada' (no llegó a abrirse).
@@ -211,7 +214,7 @@
     }
     elegido=planes.year?'year':'month';
     hoja.innerHTML=`<div class="plus-app-cara"><span class="plus-app-sello">FARADAY PLUS</span><b>${esc(juego)}</b>
-        <button type="button" class="plus-app-cerrar" data-hoja="cerrar" aria-label="Cerrar"><i class="icon-x" aria-hidden="true"></i></button></div>
+        <button type="button" class="plus-app-cerrar" data-hoja="cerrar" aria-label="${t('Cerrar')}"><i class="icon-x" aria-hidden="true"></i></button></div>
       <div class="plus-app-caja"><h2 id="plus-app-hoja-titulo" tabindex="-1">${esc(título)}</h2><p id="plus-app-hoja-texto">${esc(texto)}</p>
         ${elegir('plus-app-hoja-plan')}
         <div class="plus-app-salidas"><button type="button" class="game-primary" data-hoja="plus">${esc(sí)}</button><button type="button" class="game-secondary" data-hoja="gratis">${esc(gratis)}</button></div>
@@ -229,14 +232,14 @@
     async mostrar(ctx){
       const esperado=window.Momentos.estado().anuncios7;
       if(!cabe()||esperado.veces<ESPERAS||!window.Momentos.libre(ctx.modo))return 'nada';
-      const juego=ctx.variante||ctx.modo,dijo=await media({juego:(TITULOS[juego]||['Faraday'])[0],título:`Esta semana has esperado ${tramo(esperado.segundos)}.`,texto:'Con Plus, nada: cada partida extra empieza al momento.',sí:'Ver Plus',gratis:'Seguir gratis'});
+      const juego=ctx.variante||ctx.modo,dijo=await media({juego:(TITULOS[juego]||['Faraday'])[0],título:t`Esta semana has esperado ${tramo(esperado.segundos)}.`,texto:t('Con Plus, nada: cada partida extra empieza al momento.'),sí:t('Ver Plus'),gratis:t('Seguir gratis')});
       if(dijo==='plus')abrir(juego);
       return dijo==='plus'?'si':dijo==='nada'?'nada':dijo==='fuera'?'visto':'no';
     },
     async limite({modo:juego,gratis}){
       if(!cabe())return 'nada';
-      const [nombre,título,texto]=TITULOS[juego]||['Faraday','Otra partida, sin esperar.','Cada partida extra empieza con una espera. Con Plus empieza al momento.'];
-      const dijo=await media({juego:nombre,título,texto:typeof texto==='function'?texto():texto,sí:'Seguir sin esperas con Plus',gratis:gratis?.texto||'Seguir gratis'});
+      const [nombre,título,texto]=TITULOS[juego]||['Faraday',t('Otra partida, sin esperar.'),t('Cada partida extra empieza con una espera. Con Plus empieza al momento.')];
+      const dijo=await media({juego:nombre,título,texto:typeof texto==='function'?texto():texto,sí:t('Seguir sin esperas con Plus'),gratis:gratis?.texto||t('Seguir gratis')});
       if(dijo==='plus')abrir(juego);
       return dijo==='fuera'?'cerrar':dijo;
     },
@@ -298,7 +301,7 @@
 @media(prefers-reduced-motion:reduce){.plus-app-hoja[open]{animation:none}}`;
   const FILA=`<button type="button" class="menu-link" data-tone="yellow" data-plus-app-menu><span class="menu-ico" aria-hidden="true">${dibujo('rayo')}</span><span class="menu-text"><b>Faraday Plus</b><small></small></span><svg class="menu-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>`;
   // La entrada del menú dice cómo está: «Activo» o lo que quita.
-  function marca(){const uno=document.querySelector('[data-plus-app-menu] small');if(uno)uno.textContent=oferta?.plus?'Activo':'Juega sin esperas'}
+  function marca(){const uno=document.querySelector('[data-plus-app-menu] small');if(uno)uno.textContent=oferta?.plus?t('Activo'):t('Juega sin esperas')}
   function encender(){
     if(!document.getElementById('plus-app-estilo'))document.head.append(Object.assign(document.createElement('style'),{id:'plus-app-estilo',textContent:ESTILO}));
     const lista=[...document.querySelectorAll('#menu-drawer .menu-list')].at(-1);

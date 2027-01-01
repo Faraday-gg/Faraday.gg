@@ -63,7 +63,7 @@ for (const scene of scenes) {
   }
 }
 // Una foto que la pestaña no conoce pide recargar: lleva status para no contarse como un fallo de red.
-assert.match(readFileSync(new URL('../dist/archivo-vivo.js', import.meta.url), 'utf8'), /Error\('Hay fotos nuevas\. Recarga la página\.'\), \{ status: 409, stale: true \}/);
+assert.match(readFileSync(new URL('../dist/archivo-vivo.js', import.meta.url), 'utf8'), /Error\(t\('Hay fotos nuevas\. Recarga la página\.'\)\), \{ status: 409, stale: true \}/);
 console.log('Archivo Vivo: puntuación, créditos, recursos y cobertura del visor correctos');
 
 // El año marcado cuenta aunque el plazo venza con la app parada (una llamada, iOS la cierra): el navegador lo apunta

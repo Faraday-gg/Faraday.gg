@@ -1,0 +1,143 @@
+{
+  "id": "2027-03-18",
+  "theme": "Comics, crystals and rushing",
+  "questions": {
+    "jornada-2027-03-18-1": {
+      "revision": 1,
+      "tag": "An eleventh-century comic",
+      "title": "The Bayeux Tapestry tells the story of a war picture by picture, like a comic. How many comic book pages in a row would match its length?",
+      "detail": "It tells of the conquest of England in 1066, with horses, ships and captions. Each page is 17 cm wide. Staples not included.",
+      "unit": "pages",
+      "math": "68.58 meters is 6,858 cm. ÷ 17 cm per page = 403.",
+      "assumptions": "This is the length the museum gives in 2025; other sources say 68.38 meters, one page less. The 17 cm is the usual width of a comic book. The end of the tapestry is missing, so it was once longer.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Bayeux Tapestry Museum · 2025 press kit",
+          "fact": "Nine pieces of linen joined along 68.58 meters, with 58 scenes and 626 characters."
+        }
+      ],
+      "reasoning": {
+        "heading": "To be continued, with needle and thread",
+        "steps": [
+          "There are 58 scenes, each taking up a little over a meter: almost 70 meters of embroidery.",
+          "A meter fits about six comic pages, side by side.",
+          "That would be 403 pages, one hefty volume. And with no eraser: here, every mistake had to be unpicked."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the length of the tapestry by the width of a page.",
+        "rows": [
+          {
+            "label": "Length of the tapestry",
+            "value": "6,858 cm"
+          },
+          {
+            "label": "Width of a page",
+            "value": "÷ 17 cm"
+          }
+        ],
+        "result": "Comic book pages"
+      },
+      "image": {
+        "alt": "Embroidered scene from the Bayeux Tapestry: Norman knights on horseback and archers at the Battle of Hastings"
+      }
+    },
+    "jornada-2027-03-18-2": {
+      "revision": 1,
+      "tag": "The patience of stone",
+      "title": "At the slowest rate measured in the giant crystals of Naica, Mexico, how many years does it take them to get one centimeter thicker?",
+      "detail": "They're gypsum beams as thick as a tree, born in a cave flooded with hot water. Count the growth of a single face, at 55 °C.",
+      "unit": "years",
+      "math": "One centimeter is 10 million nanometers. At 0.000014 nanometers per second: about 22,600 years.",
+      "assumptions": "This is the rate measured in the lab with water from the mine at 55 °C, with a margin of 14%. One degree warmer and they grow nearly twice as fast. Other studies, which date the crystals in the cave, estimate a rate about three times higher. A year is 31,557,600 seconds.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "PNAS · Ultraslow growth rates of giant gypsum crystals (2011)",
+          "fact": "At 55 °C the crystal face grows 1.4 ± 0.2 × 10⁻⁵ nanometers per second, the slowest rate ever measured directly in a crystal. A beam one meter thick would need close to a million years."
+        },
+        {
+          "title": "New Mexico Mineral Symposium · Abstract on the Naica crystals",
+          "fact": "Another study, from 2008, estimates growth of 1.45 millimeters every thousand years."
+        }
+      ],
+      "reasoning": {
+        "heading": "Slower than a Monday",
+        "steps": [
+          "At that rate, a beam one meter thick would need close to a million years.",
+          "It grows on both sides, so each face moves about 50 centimeters in that million: 20,000 years per centimeter.",
+          "With the measured rate it comes to about 22,600 years. If it had started in the middle of the Ice Age, it would be finishing now."
+        ]
+      },
+      "calc": {
+        "intro": "We divide one centimeter by how much the face grows each year.",
+        "rows": [
+          {
+            "label": "One centimeter",
+            "value": "10,000,000 nm"
+          },
+          {
+            "label": "Growth per second",
+            "value": "÷ 0.000014 nm"
+          },
+          {
+            "label": "Seconds per year",
+            "value": "÷ 31,557,600"
+          }
+        ],
+        "result": "Years per centimeter"
+      }
+    },
+    "jornada-2027-03-18-3": {
+      "revision": 1,
+      "tag": "Nonstop",
+      "title": "At the top speed of the Parker probe, the fastest object ever built, how many seconds is it from New York to London?",
+      "detail": "It's the NASA spacecraft that skims past the Sun. In a straight line on the map, with no customs and no time even to pick a movie.",
+      "unit": "seconds",
+      "math": "687,000 km per hour is 191 km per second. 5,570 km ÷ 191 = 29 seconds.",
+      "assumptions": "This is its speed relative to the Sun at its closest approach: a record from December 2024, last matched in September 2026, according to NASA. The distance is from city center to city center.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "NASA · Parker Solar Probe Makes 27th Swing Around the Sun",
+          "fact": "The probe reaches about 687,000 km/h, the record it set in December 2024."
+        },
+        {
+          "title": "DistanceFYI · London to New York City",
+          "fact": "London and New York are 5,570 km apart in a straight line over the surface."
+        },
+        {
+          "title": "NASA · After Latest Swing Past Sun, Parker Solar Probe Checks In",
+          "fact": "The record has been matched on seven passes, the last on September 4, 2026."
+        }
+      ],
+      "reasoning": {
+        "heading": "Buckle up, we're almost there",
+        "steps": [
+          "A plane at 900 km per hour needs more than six hours to cross the Atlantic.",
+          "The probe is more than 750 times faster: 191 kilometers every second.",
+          "It would take 29 seconds. The bad news is your suitcase would still arrive the next day."
+        ]
+      },
+      "calc": {
+        "intro": "We turn the speed into kilometers per second and divide.",
+        "rows": [
+          {
+            "label": "From New York to London",
+            "value": "5,570 km"
+          },
+          {
+            "label": "Speed of the probe",
+            "value": "÷ 687,000 km/h"
+          },
+          {
+            "label": "Seconds per hour",
+            "value": "× 3,600"
+          }
+        ],
+        "result": "Seconds of travel"
+      }
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "id": "2027-02-06",
+  "theme": "Carnival, altitude and flocks",
+  "questions": {
+    "jornada-2027-02-06-1": {
+      "revision": 1,
+      "tag": "Forty days of partying",
+      "title": "How many times longer than Rio de Janeiro's Carnival is the one in Montevideo, Uruguay?",
+      "detail": "Rio gets the fame and the feathers. Uruguay's has satirical choirs, candombe drumming and a whole lot more stamina.",
+      "unit": "times",
+      "math": "In Montevideo it lasts about 40 days; in Rio, 5. 40 ÷ 5 = 8.",
+      "assumptions": "For Rio we count the five days of Carnival, from Friday to Ash Wednesday. Its program of street parties is much longer: in 2026 it ran from January 17 to February 22.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Wikipedia · Uruguayan Carnival",
+          "fact": "The main celebration is in Montevideo and can last up to 40 days."
+        },
+        {
+          "title": "Wikipedia · Rio Carnival",
+          "fact": "Rio's Carnival lasts 5 days, from Friday to Ash Wednesday."
+        },
+        {
+          "title": "O Povo · Rio's official street Carnival starts next weekend",
+          "fact": "The official program of Rio's 2026 street Carnival started on January 17 and ran until February 22."
+        }
+      ],
+      "reasoning": {
+        "heading": "The longest Carnival in the world",
+        "steps": [
+          "Five days of samba would wear anyone out.",
+          "In Montevideo the party starts in January and ends in March.",
+          "It lasts eight times longer. Bad news for any Uruguayan neighbors hoping to sleep."
+        ]
+      },
+      "calc": {
+        "intro": "We divide one party by the other.",
+        "rows": [
+          {
+            "label": "Montevideo Carnival",
+            "value": "40 days"
+          },
+          {
+            "label": "Rio Carnival",
+            "value": "÷ 5 days"
+          }
+        ],
+        "result": "Times longer"
+      }
+    },
+    "jornada-2027-02-06-2-v2": {
+      "revision": 1,
+      "tag": "Tea at four thousand meters",
+      "title": "At the highest point of Argentina's Train to the Clouds, at how many degrees Celsius does water boil?",
+      "detail": "The train climbs to 4,220 meters. Water boils sooner up there, so pasta takes longer, strange as it sounds.",
+      "unit": "°C",
+      "math": "The table gives 85.9 °C at 4,191 m and 85.6 °C at 4,267 m. The train reaches 4,220 m, between the two: water boils at 85.8 °C.",
+      "assumptions": "Pure water and normal pressure for that altitude. The weather can shift it by a few tenths.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "Engineering ToolBox · Water - Boiling Points vs. Altitude",
+          "fact": "Water boils at 85.9 °C at an altitude of 4,191 meters and at 85.6 °C at 4,267 meters."
+        },
+        {
+          "title": "Canal 26 · The Argentine train that climbs to 4,220 meters",
+          "fact": "The Train to the Clouds reaches 4,220 meters above sea level, at the La Polvorilla viaduct."
+        }
+      ],
+      "reasoning": {
+        "heading": "Boiling, but not as hot",
+        "steps": [
+          "Up there, less air is pressing on the water, so bubbles have an easier time getting out.",
+          "Water boils at about 1 °C less for every 300 meters you climb. At 4,220 meters that's about 14 degrees less.",
+          "It boils at 85.8 °C. The tea comes out weak and the potatoes hard. But the view from the train makes up for it."
+        ]
+      },
+      "calc": {
+        "intro": "We start from the closest altitude in the table and climb the rest.",
+        "rows": [
+          {
+            "label": "Water boils at 4,191 m",
+            "value": "85.9 °C"
+          },
+          {
+            "label": "Drop over the 29 m left to reach the train",
+            "value": "− 0.1145 °C"
+          }
+        ],
+        "result": "Degrees at boiling point"
+      },
+      "image": {
+        "alt": "The metal La Polvorilla viaduct of the Train to the Clouds crossing a dry ravine"
+      }
+    },
+    "jornada-2027-02-06-3-v2": {
+      "revision": 1,
+      "tag": "Counting sheep for real",
+      "title": "Counting one sheep per second, without falling asleep, how many years would it take to count every sheep in the world?",
+      "detail": "Today marks the start of the Year of the Goat in China, also translated as the Year of the Sheep. A good time for a roll call.",
+      "unit": "years",
+      "math": "1.363 billion sheep ÷ 31,536,000 seconds a year = 43 years.",
+      "assumptions": "Live sheep in 2024, the FAO's latest figure. We assume none of them wander off.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "FAO (FAOSTAT), via Statistics of the World · Sheep, number of head",
+          "fact": "In 2024 there were 1,362,590,940 sheep in the world."
+        },
+        {
+          "title": "Wikipedia · Goat (zodiac)",
+          "fact": "The Year of the Goat, or Sheep, starts on February 6, 2027."
+        }
+      ],
+      "reasoning": {
+        "heading": "The longest nap that never was",
+        "steps": [
+          "A day has 86,400 seconds, so you'd count 86,400 sheep.",
+          "Just getting to a billion would take 32 years.",
+          "With all 1.363 billion, 43 years. And lambs keep being born while you count: it's a trap."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the sheep by the seconds in a year.",
+        "rows": [
+          {
+            "label": "Sheep in the world",
+            "value": "1,362,590,940"
+          },
+          {
+            "label": "Seconds per year",
+            "value": "÷ 31,536,000"
+          }
+        ],
+        "result": "Years of counting"
+      }
+    }
+  }
+}

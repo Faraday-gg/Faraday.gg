@@ -1,0 +1,132 @@
+{
+  "id": "2027-01-17",
+  "theme": "Dolls, traffic jams and bug bites",
+  "questions": {
+    "jornada-2027-01-17-1-v2": {
+      "revision": 1,
+      "tag": "Think pink",
+      "title": "How many Barbie dolls are sold around the world while you watch the movie “Barbie”?",
+      "detail": "A few leave the toy stores every second. The Margot Robbie movie runs 114 minutes, not counting the time it takes to pick a pink outfit.",
+      "unit": "dolls",
+      "math": "86 million Barbies a year is about 164 a minute. Over the movie's 114 minutes, about 18,650 dolls.",
+      "assumptions": "Sales are from 2021, the latest annual doll figure we've found. We assume the pace has held and is the same all year round.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "PBS News · 6 things to know about Barbie as the new film sets box office records",
+          "fact": "Mattel, the company behind the brand, sold 86 million dolls in 2021."
+        },
+        {
+          "title": "Box Office Mojo · Barbie (2023)",
+          "fact": "The movie runs 1 hour and 54 minutes."
+        }
+      ],
+      "reasoning": {
+        "heading": "Almost three per second",
+        "steps": [
+          "A year has a little over half a million minutes. If about 80 million dolls are sold, that's about 150 a minute.",
+          "The movie lasts almost two hours: 150 times 114 minutes is about 17,000.",
+          "With the 86 million from 2021 it comes to about 18,650. And Ken, meanwhile, is just Ken."
+        ]
+      },
+      "calc": {
+        "intro": "We convert a year's sales to minutes and multiply by the length of the movie.",
+        "rows": [
+          {
+            "label": "Barbies sold in a year",
+            "value": "86,000,000"
+          },
+          {
+            "label": "Minutes in a year",
+            "value": "÷ 525,600"
+          },
+          {
+            "label": "Length of the movie",
+            "value": "× 114 min"
+          }
+        ],
+        "result": "Barbies sold"
+      }
+    },
+    "jornada-2027-01-17-2-v2": {
+      "revision": 1,
+      "tag": "Quicker on foot",
+      "title": "In 1980, France had a 176 km traffic jam between Lyon and Paris. How many hours would it have taken you to walk it, in between the cars?",
+      "detail": "Thousands of families were driving home from skiing at once, and the weather was bad too. At 5 km/h, with no stopping to chat.",
+      "unit": "hours",
+      "math": "176 km at 5 km/h: 35.2 hours of walking.",
+      "assumptions": "We assume a steady pace of 5 km/h, with no sleeping or eating.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Guinness World Records · Longest traffic jam (distance)",
+          "fact": "On February 16, 1980, a traffic jam stretched 176 km from Lyon toward Paris."
+        },
+        {
+          "title": "SWI swissinfo.ch · Swiss holiday traffic jams: it could have been worse",
+          "fact": "They were travelers returning from winter vacations in the French Alps who ran into bad weather."
+        }
+      ],
+      "reasoning": {
+        "heading": "A very long stroll",
+        "steps": [
+          "176 kilometers is more than four marathons, all with cars at a standstill on either side.",
+          "At 5 km/h, a full day without sleep would get you 120.",
+          "You'd need 35.2 hours. The sad part is that you might have beaten the cars."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the length of the jam by your pace.",
+        "rows": [
+          {
+            "label": "Length of the jam",
+            "value": "176 km"
+          },
+          {
+            "label": "Walking pace",
+            "value": "÷ 5 km/h"
+          }
+        ],
+        "result": "Hours of walking"
+      }
+    },
+    "jornada-2027-01-17-3": {
+      "revision": 1,
+      "tag": "Summer banquet",
+      "title": "How many mosquitoes would it take to drink all of a person's blood?",
+      "detail": "An adult has about 5 liters. Each mosquito (only the females bite) takes one tiny drop and leaves the itch as a gift.",
+      "unit": "mosquitoes",
+      "math": "Each bite takes about 5 microliters. 5 liters is 5 million microliters: 1 million mosquitoes.",
+      "assumptions": "One drink per mosquito. It would be fatal long before the end: lose half and you wouldn't live to tell the tale.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "WeatherSTEM · Female mosquitoes",
+          "fact": "A mosquito draws about 5 microliters of blood per bite, up to three times its own weight."
+        }
+      ],
+      "reasoning": {
+        "heading": "One drop, a million times",
+        "steps": [
+          "A drop of water is about 50 microliters: each bite takes a tenth of a drop.",
+          "A liter has a million microliters, so one liter is enough for 200,000 mosquitoes.",
+          "Five liters, for a million. Sleeping with the window open is still a personal choice."
+        ]
+      },
+      "calc": {
+        "intro": "We divide the blood in the body by one bite.",
+        "rows": [
+          {
+            "label": "Blood in an adult",
+            "value": "5 L"
+          },
+          {
+            "label": "One bite",
+            "value": "÷ 0.000005 L"
+          }
+        ],
+        "result": "Mosquitoes"
+      }
+    }
+  }
+}

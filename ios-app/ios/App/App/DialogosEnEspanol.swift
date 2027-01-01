@@ -1,25 +1,31 @@
 import UIKit
 import WebKit
 
-/// Los `alert()` y `confirm()` de la página, con los botones en español: Capacitor los pone fijos en inglés
-/// (WebViewDelegationHandler.swift). Las ventanas nuevas siguen en el delegado de Capacitor, que las abre en Safari.
+/// Los `alert()` y `confirm()` de la página, con los botones en el idioma de la pantalla: Capacitor los pone fijos en
+/// inglés (WebViewDelegationHandler.swift). Las ventanas nuevas siguen en el delegado de Capacitor, que las abre en Safari.
 /// Los métodos llevan la misma firma que los suyos. El juego no usa `prompt()`, el micrófono ni la cámara.
-final class DialogosEnEspanol: NSObject, WKUIDelegate {
+final class DialogosEnEspanol: NSObject, WKUIDelegate, WKScriptMessageHandler {
     weak var capacitor: WKUIDelegate?
     weak var pantalla: UIViewController?
+    private var enIngles = false
+
+    /// dist/app-ios.js dice «es» o «en» al cargar cada página: con un diálogo abierto ya no se le puede preguntar.
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        enIngles = message.body as? String == "en"
+    }
 
     func webView(_ webView: WKWebView, runJavaScriptAlertPanelWithMessage message: String, initiatedByFrame frame: WKFrameInfo,
                  completionHandler: @escaping () -> Void) {
         let dialogo = UIAlertController(title: nil, message: message, preferredStyle: .alert)
-        dialogo.addAction(UIAlertAction(title: "Aceptar", style: .default) { _ in completionHandler() })
+        dialogo.addAction(UIAlertAction(title: enIngles ? "OK" : "Aceptar", style: .default) { _ in completionHandler() })
         if !mostrar(dialogo) { completionHandler() }
     }
 
     func webView(_ webView: WKWebView, runJavaScriptConfirmPanelWithMessage message: String, initiatedByFrame frame: WKFrameInfo,
                  completionHandler: @escaping (Bool) -> Void) {
         let dialogo = UIAlertController(title: nil, message: message, preferredStyle: .alert)
-        dialogo.addAction(UIAlertAction(title: "Cancelar", style: .cancel) { _ in completionHandler(false) })
-        dialogo.addAction(UIAlertAction(title: "Aceptar", style: .default) { _ in completionHandler(true) })
+        dialogo.addAction(UIAlertAction(title: enIngles ? "Cancel" : "Cancelar", style: .cancel) { _ in completionHandler(false) })
+        dialogo.addAction(UIAlertAction(title: enIngles ? "OK" : "Aceptar", style: .default) { _ in completionHandler(true) })
         if !mostrar(dialogo) { completionHandler(false) }
     }
 

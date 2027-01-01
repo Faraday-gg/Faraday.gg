@@ -1,0 +1,143 @@
+{
+  "id": "2026-12-22",
+  "theme": "Odd sleighs, light bulbs and alarm clocks",
+  "questions": {
+    "jornada-2026-12-22-1": {
+      "revision": 1,
+      "tag": "Mexican sleigh",
+      "title": "How many chihuahuas weigh the same as Santa's nine reindeer, Rudolph included?",
+      "detail": "Imagine the reindeer get sick and Mexico lends out its most famous dogs. It remains to be seen whether the sleigh takes off or just trembles.",
+      "unit": "chihuahuas",
+      "math": "Nine reindeer at 150 kg is 1,350 kg. Divided by 2 kg per chihuahua: 675.",
+      "assumptions": "An adult reindeer weighs between 109 and 318 kg; we use 150 kg. For the dog we use the middle of the breed standard, 1.5 to 2.5 kg.",
+      "confidence": "Documented figure + calculation",
+      "sources": [
+        {
+          "title": "National Geographic · Caribou",
+          "fact": "A reindeer or caribou weighs between 240 and 700 pounds, or 109 to 318 kg."
+        },
+        {
+          "title": "Wikipedia · Chihuahua",
+          "fact": "The international standard prefers dogs of between 1.5 and 2.5 kg."
+        }
+      ],
+      "reasoning": {
+        "heading": "From the snow to a handbag",
+        "steps": [
+          "A reindeer weighs as much as two adults; a chihuahua, as much as a two-kilo bag of rice.",
+          "It will take about 75 dogs per reindeer, and there are nine reindeer.",
+          "75 × 9 = 675 chihuahuas. You'd hear the barking from the Moon, if you could hear anything in space."
+        ]
+      },
+      "calc": {
+        "intro": "We weigh the reindeer and divide by one chihuahua.",
+        "rows": [
+          {
+            "label": "Reindeer on the sleigh",
+            "value": "9"
+          },
+          {
+            "label": "Weight of a reindeer",
+            "value": "× 150 kg"
+          },
+          {
+            "label": "Weight of a chihuahua",
+            "value": "÷ 2 kg"
+          }
+        ],
+        "result": "Chihuahuas"
+      }
+    },
+    "jornada-2026-12-22-2": {
+      "revision": 1,
+      "tag": "Bulb by bulb",
+      "title": "Screwing in one bulb every 10 seconds, how many hours would it take you to put up all the lights on the Rockefeller Center tree?",
+      "detail": "New York's most famous tree lights up every Christmas next to the skating rink. You have a ladder, but you're on your own.",
+      "unit": "hours",
+      "math": "The tree has about 50,000 lights. At 10 seconds each, that's 500,000 seconds: about 139 hours.",
+      "assumptions": "The pace is an assumption. In reality the lights come already strung on wires and a whole crew puts them up.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "New York City Tourism · Rockefeller Christmas Tree 2026",
+          "fact": "The 2026 tree is 76 feet tall, about 23 meters, and has more than 50,000 lights."
+        }
+      ],
+      "reasoning": {
+        "heading": "A 23-meter tree in your hands",
+        "steps": [
+          "A tree at home has about 200 lights. Rockefeller's is more than 20 meters tall and needs thousands.",
+          "At 10 seconds a bulb you put in 360 an hour. For 50,000 you'll need more than a hundred hours.",
+          "50,000 divided by 360 is 139 hours: almost six days without sleep, or three and a half weeks of office hours."
+        ]
+      },
+      "calc": {
+        "intro": "We multiply the lights by the time for each one.",
+        "rows": [
+          {
+            "label": "Lights on the tree",
+            "value": "50,000"
+          },
+          {
+            "label": "Time per bulb",
+            "value": "× 10 s"
+          },
+          {
+            "label": "Seconds in an hour",
+            "value": "÷ 3,600"
+          }
+        ],
+        "result": "Hours of screwing in bulbs"
+      },
+      "image": {
+        "alt": "The Rockefeller Center Christmas tree lit up at the foot of a skyscraper, between two rows of angels with trumpets"
+      }
+    },
+    "jornada-2026-12-22-3": {
+      "revision": 1,
+      "tag": "Just five more minutes",
+      "title": "If you snooze every morning for as long as people who use that button do, how many full days of your life do you spend snoozing in 60 years?",
+      "detail": "A study measured how long we spend in that limbo between the first alarm and actually getting up.",
+      "unit": "days",
+      "math": "11 minutes a day is 4,015 a year, 2.8 days. In 60 years: about 167 days.",
+      "assumptions": "The 11-minute average is for nights recorded in the Sleep Cycle app. We assume you do it every day.",
+      "confidence": "Documented figure + model",
+      "sources": [
+        {
+          "title": "Mass General Brigham · Don't hit snooze",
+          "fact": "More than half of the recorded nights ended with the snooze button, for an average of 11 minutes a day."
+        }
+      ],
+      "reasoning": {
+        "heading": "The seven a.m. limbo",
+        "steps": [
+          "Researchers analyzed three million nights and found that those extra moments in bed last 11 minutes on average.",
+          "Ten minutes a day is about 60 hours a year, two and a half days. In 60 years, about 150 days.",
+          "With 11 minutes it's 167 days: five and a half months of your life in “I'm coming” mode."
+        ]
+      },
+      "calc": {
+        "intro": "We go from minutes a day to days in a lifetime.",
+        "rows": [
+          {
+            "label": "Minutes snoozed per day",
+            "value": "11"
+          },
+          {
+            "label": "Days in a year",
+            "value": "× 365"
+          },
+          {
+            "label": "Minutes in a day",
+            "value": "÷ 1,440"
+          },
+          {
+            "label": "Years with an alarm clock",
+            "value": "× 60"
+          }
+        ],
+        "result": "Days of “five more minutes”"
+      }
+    }
+  }
+}

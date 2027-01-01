@@ -1,0 +1,9 @@
+{
+  "Confirma que quieres borrar tus datos.": "Confirm that you want to delete your data.",
+  "Ahora mismo no podemos borrar la cuenta desde aquí. Escríbenos al correo de contacto y la borramos nosotros.": "We can't delete your account from here right now. Write to our contact email and we'll delete it for you.",
+  "Este progreso es de una cuenta. Entra en ella para poder borrarla.": "This progress belongs to an account. Sign in to it to delete it.",
+  "Jugador no válido": "Invalid player",
+  "No hemos podido comprobar que no te queda ninguna suscripción por cancelar, así que no hemos borrado nada. Inténtalo de nuevo en unos minutos.": "We couldn't confirm that you have no subscription left to cancel, so we haven't deleted anything. Try again in a few minutes.",
+  "No se ha podido borrar. Inténtalo de nuevo.": "We couldn't delete it. Try again.",
+  "Tus datos ya están borrados, pero no hemos podido cerrar la cuenta. Pulsa otra vez para terminar.": "Your data has been deleted, but we couldn't close the account. Press again to finish."
+}
