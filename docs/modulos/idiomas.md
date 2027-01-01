@@ -6,10 +6,11 @@ El juego se escribe en español y se traduce al inglés. El español es el texto
 
 - Hay dos: `es` y `en` (inglés de Estados Unidos, `en-US`).
 - Por defecto, español. No se mira el idioma del navegador: `DETECTAR` en `dist/i18n.js` está en `false`.
-- Se elige en el selector (pie de la portada y «Tu cuenta») o abriendo la web con `?idioma=en` (o `?idioma=es`). Se guarda en `localStorage` (`faraday-idioma`) y en la cookie `faraday_idioma`, que es la que lee el servidor.
+- Se elige en la cabecera de la portada (`ES | EN`), en su pie, en «Tu cuenta» o abriendo la web con `?idioma=en` (o `?idioma=es`). Se guarda en `localStorage` (`faraday-idioma`) y en la cookie `faraday_idioma`, que es la que lee el servidor.
 - Si falta lo guardado en `localStorage`, vale la cookie: borrar la cuenta vacía el almacenamiento y el idioma no se pierde.
 - Si al cargar la cookie no coincide con el idioma, la página se recarga una vez porque `daily-content.js` ha podido pedirse ya en el otro. Si no se puede guardar la cookie o recargar, se vuelve a pedir el calendario con `?idioma=` antes de arrancar el juego.
-- Cambiar de idioma recarga la página: el idioma no cambia con la página abierta.
+- El selector lleva códigos y no banderas porque una bandera es un país, no un idioma: la de España deja fuera a quien juega desde América.
+- Cambiar de idioma recarga la página: el idioma no cambia con la página abierta. Por eso el selector no está en las barras de juego.
 - Un botón con `data-idioma="en"` cambia el idioma sin más código. La app de iPhone lleva el mismo selector. Al prepararla, `scripts/ios/preparar-web.mjs` quita de `i18n/en.js` los textos de las pantallas que no viajan; `scripts/ios/textos.mjs` busca en el inglés palabras que allí no pueden salir ([app de iPhone](app-iphone.md)).
 - El servidor mira por orden `?idioma=` en la dirección, la cabecera `X-Faraday-Idioma` y la cookie `faraday_idioma`. Si no hay nada, elige español. Tanto la app de iPhone como la web mandan la cabecera al pedir `/api/…` para que cambiar de idioma en otra pestaña no afecte a la partida abierta. En la web, `daily-content.js` se pide con la cookie.
 
