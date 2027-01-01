@@ -10,9 +10,9 @@
   "Cerrar y jugar luego": "Close and play later",
   "Cerrar y ver la pista": "Close and see the hint",
   "¡Recarga completa!": "Fully recharged!",
-  "Tu partida ya tiene corriente. Si cierras, te espera.": "Your game has power. If you close this, it'll wait for you.",
-  "Tu pista ya tiene corriente.": "Your hint has power.",
+  "Tu partida ya tiene corriente. Si cierras, te espera.": "Your game's charged up. It'll be here when you come back.",
+  "Tu pista ya tiene corriente.": "Your hint's charged up.",
   "Vuelve la corriente: ya hay conexión.": "The power's back: you're online again.",
   "Sin conexión. El reto de hoy se puede jugar igual.": "You're offline. You can still play today's challenge.",
-  "Sin conexión. Lo jugado está guardado.": "You're offline. What you've played is saved."
+  "Sin conexión. Lo jugado está guardado.": "You're offline. Your progress is saved."
 }

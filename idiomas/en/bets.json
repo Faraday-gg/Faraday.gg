@@ -1,7 +1,7 @@
 {
   " faradios": " farads",
   "{0}Nivel {1}": "{0}Level {1}",
-  "No te llega": "Too low",
+  "No te llega": "Funds low",
   "Tope de hoy": "Daily cap",
   "Hasta +{0}": "Up to +{0}",
   "Ganas +{0}": "Win +{0}",
@@ -10,12 +10,12 @@
   "Hoy te quedan {0} apuestas.": "You have {0} bets left today.",
   "Hoy ya no quedan apuestas.": "You're out of bets for today.",
   "Se desbloquea en el nivel {0}": "Unlocks at level {0}",
-  "Bote entre los jugadores: se juega la apuesta más baja de todos y tienen que apostar todos. Quien gana se lleva el bote menos un 10 %; si empatáis, cada uno recupera lo suyo; abandonar es perder. {0} Contra el bot no se apuesta.": "Shared pot: everyone has to bet, and everyone puts in the lowest bet. The winner takes the pot minus 10%. A tie gets everyone their bet back. Quitting counts as a loss. {0} No betting against the bot.",
+  "Bote entre los jugadores: se juega la apuesta más baja de todos y tienen que apostar todos. Quien gana se lleva el bote menos un 10 %; si empatáis, cada uno recupera lo suyo; abandonar es perder. {0} Contra el bot no se apuesta.": "Everyone has to bet. Each player puts the lowest bet into the pot. The winner gets the pot minus 10%. If you tie, everyone gets their bet back. Quitting counts as a loss. {0} No betting against the bot.",
   "Contra la banca: si ganas, doblas; si pierdes o abandonas, la pierdes; si empatáis, la recuperas. {0} Contra el bot no se apuesta.": "Against the house: win to double your bet. Lose or quit and it's gone. Tie and you get it back. {0} No betting against the bot.",
   "Apuesta para la siguiente": "Bet on the next duel",
   "Apuesta": "Bet",
   "Tienes <span data-bet-saldo>{0}</span>": "You have <span data-bet-saldo>{0}</span>",
-  "Nivel de apuesta": "Bet size",
+  "Nivel de apuesta": "Bet level",
   "Sin apuesta": "No bet",
   "Solo por honor": "For glory",
   "Apuesta {0}: {1} faradios": "{0} bet: {1} farads",
@@ -38,5 +38,5 @@
   "La apuesta se queda en la banca.": "The house keeps your bet.",
   "Apuesta {0}": "{0} bet",
   "Saldo: <span data-bet-saldo>{0}</span>": "Balance: <span data-bet-saldo>{0}</span>",
-  "Ganaste un duelo con apuesta: +{0} ≈.": "You won your bet on a duel: +{0} ≈."
+  "Ganaste un duelo con apuesta: +{0} ≈.": "You won a duel with a bet on the line: +{0} ≈."
 }

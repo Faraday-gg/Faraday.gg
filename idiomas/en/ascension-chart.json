@@ -6,7 +6,7 @@
   "700 puntos": "700 points",
   "Resultados reales": "Actual results",
   "Curva normal ajustada": "Fitted normal curve",
-  "La curva aproxima la media y la dispersión de otros jugadores; las barras muestran sus resultados reales.": "The curve approximates the average and spread of other players' scores; the bars show their actual results.",
+  "La curva aproxima la media y la dispersión de otros jugadores; las barras muestran sus resultados reales.": "The curve estimates the average and spread of other players' scores. The bars show their actual results.",
   "La curva aparecerá a partir de dos resultados de otros jugadores.": "The curve will appear once there are two results from other players.",
   "Los resultados coinciden: no hay dispersión suficiente para ajustar una curva normal.": "The results are all the same: there isn't enough spread to fit a normal curve.",
   "Compartes el primer puesto.": "You're tied for first place.",
@@ -14,7 +14,7 @@
   "Superas al {0} % de las otras ascensiones completadas de esta edición.": "You beat {0}% of the other Ascents completed in this edition.",
   "Puesto {0} de {1}": "No. {0} of {1}",
   "Compartes el primer puesto": "You're tied for first place",
-  "Vas en cabeza": "You're in the lead",
+  "Vas en cabeza": "You lead",
   "Mejor que el {0} %": "Better than {0}%",
   "Mañana, otra oportunidad": "Another chance tomorrow"
 }
