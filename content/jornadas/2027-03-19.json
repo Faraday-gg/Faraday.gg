@@ -56,9 +56,9 @@
       }
     },
     {
-      "id": "jornada-2027-03-19-2",
+      "id": "jornada-2027-03-19-2-v2",
       "revision": 1,
-      "verifiedAt": "2026-12-30",
+      "verifiedAt": "2027-01-01",
       "category": "naturaleza",
       "ambito": "latam",
       "tag": "Abrazo en equipo",
@@ -68,13 +68,18 @@
       "answer": 21.92727272727273,
       "math": "36,18 metros de contorno ÷ 1,65 metros por persona = 21,9.",
       "referenceExpression": "36,18 ÷ 1,65",
-      "assumptions": "Es la medida de 2005 con una cinta tensa a 1,3 metros del suelo. La placa del pueblo da 58 metros de grosor: con esa cifra serían unas 35 personas. Los 1,65 metros son un supuesto para adultos.",
+      "assumptions": "Es la medida de 2005 con una cinta tensa a 1,3 metros del suelo. Otras fuentes dan casi 44 metros de contorno: con esa cifra serían unas 27 personas. Los 58 metros que se citan a menudo son de la copa, no del tronco. Los 1,65 metros son un supuesto para adultos.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
           "title": "Guinness World Records · Greatest circumference trunk on a living tree",
           "url": "https://guinnessworldrecords.com/world-records/living-tree-with-greatest-girth",
           "fact": "En 2005, una cinta tensada alrededor del tronco a 1,3 metros de altura marcó 36,18 metros."
+        },
+        {
+          "title": "México Desconocido · Visita el árbol del Tule y conoce sus leyendas",
+          "url": "https://escapadas.mexicodesconocido.com.mx/visita-el-arbol-del-tule-y-conoce-sus-leyendas/",
+          "fact": "El tronco tiene una circunferencia de casi 44 metros, y la de la copa se calcula en 58 metros."
         }
       ],
       "image": {

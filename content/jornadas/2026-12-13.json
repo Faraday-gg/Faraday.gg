@@ -5,7 +5,7 @@
   "questions": [
     {
       "id": "jornada-2026-12-13-1",
-      "revision": 1,
+      "revision": 2,
       "verifiedAt": "2026-11-12",
       "category": "historia",
       "ambito": "mundial",
@@ -30,7 +30,7 @@
         "steps": [
           "El muro no solo cortaba Berlín por la mitad: rodeaba entera la parte occidental, así que medía más de cien kilómetros.",
           "Si fueran unos 150 km y cada persona ocupa metro y medio con los brazos abiertos, harían falta unas 100.000 personas.",
-          "Con los 155 km oficiales salen 103.333 personas: un estadio lleno, y aún sobraría gente para la grada."
+          "Con los 155 km oficiales salen 103.333 personas: llenarías un estadio de los grandes y aún sobraría gente."
         ]
       },
       "calc": {

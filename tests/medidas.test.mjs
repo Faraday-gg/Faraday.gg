@@ -176,12 +176,14 @@ assert.equal(M.describir('miles de millones de dólares').familia,'dinero','las 
   const faltan=new Set(),de=()=>(s,...v)=>{const clave=typeof s==='string'?s:s.reduce((todo,uno,i)=>`${todo}{${i-1}}${uno}`);if(!textos[clave]){faltan.add(clave);return null}return textos[clave].replace(/\{(\d+)\}/g,(_,n)=>v[n])};
   const ctx={Intl,I18n:{idioma:'en',locale:'en-US',de}};vm.createContext(ctx);vm.runInContext(codigo,ctx);const E=ctx.Medidas;
   const inglesas=new Map();for(const q of ['archivo','piloto','jornadas'].flatMap(d=>carpeta('content/en/'+d)).concat(leer('content/en/banco-base.json')))for(const [id,una] of Object.entries(q.questions))inglesas.set(id,una.unit);
-  const suyas=preguntas.filter(q=>inglesas.has(q.id));assert(new Set(suyas.map(q=>q.id)).size>=696,'se leen las preguntas en inglés');
+  // Las que solo están en la web llevan su español: van aparte, porque alguna comparte identificador con otra del repositorio.
+  const web=Object.entries(leer('content/en/solo-web.json').questions).map(([id,{es,en}])=>({id,unit:es.unit,leida:en.unit}));
+  const suyas=[...preguntas.filter(q=>inglesas.has(q.id)),...web];assert(new Set(suyas.map(q=>q.id)).size>=696,'se leen las preguntas en inglés');
   // Palabras españolas que salen en los nombres, menos las que en inglés se escriben igual o están en la unidad inglesa de la pregunta.
   const palabras=texto=>texto.toLowerCase().match(/\p{L}+/gu)||[],españolas=new Set(['de','al','por','miles de','millones','docenas','día','mes','año','semana',...Object.keys(textos).flatMap(palabras)]);
   for(const ingles of Object.values(textos))for(const una of palabras(ingles))españolas.delete(una);
   for(const q of suyas){
-    const leida=inglesas.get(q.id),es=M.describir(q.unit,q.id),en=E.describir(q.unit,q.id,leida),donde=`${q.id}: ${q.unit} → ${leida}`,forma=d=>JSON.stringify([d.familia,d.conocida,d.opciones.map(o=>[o.id,o.sistema,o.original])]);
+    const leida=q.leida||inglesas.get(q.id),es=M.describir(q.unit,q.id),en=E.describir(q.unit,q.id,leida),donde=`${q.id}: ${q.unit} → ${leida}`,forma=d=>JSON.stringify([d.familia,d.conocida,d.opciones.map(o=>[o.id,o.sistema,o.original])]);
     assert.equal(forma(en),forma(es),donde);
     for(const campo of ['nombre','largo'])assert.equal(new Set(en.opciones.map(o=>o[campo])).size,en.opciones.length,`${donde}: ${campo} repetido`);
     const deLaPregunta=new Set(palabras(leida)),cosa=new Set(palabras(q.unit).filter(una=>!deLaPregunta.has(una)));

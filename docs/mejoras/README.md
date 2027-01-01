@@ -127,6 +127,7 @@ Guías que aún hacen falta: [vigilar los lunes de la comunidad y los retos de O
 | Español de España en el archivo | Quedan palabras como «móvil», «ordenador» o «patata» ([0046](../decisiones/0046-preguntas-de-latinoamerica.md)) |
 | Calorías de la empanada (`archivo-2026-09-24-2`) | No se ha encontrado una ficha oficial que respalde las 333 kcal por 100 g y los 130 g por pieza |
 | Puntos del Nobel en Ascensión | Casi todas las respuestas de seis categorías valen 85: un nombre famoso y uno desconocido puntúan igual |
+| Errata de la Tomatina en el banco | «unas 100.000 kg» sigue en `content/banco-base.json`, que no se puede tocar; en la web y en `dist/questions.json` ya está corregida |
 | Preparadores de `research/` atrasados | Los de Ascensión y Traza generan los datos de antes de la auditoría. **Si se ejecutan tal cual, devuelven los valores viejos** |
 | `dist/questions.js` y `dist/questions.json` | Son dos copias que se mantienen a mano. La primera debería generarse |
 
@@ -134,18 +135,17 @@ Guías que aún hacen falta: [vigilar los lunes de la comunidad y los retos de O
 
 | Qué | Por qué importa |
 | --- | --- |
-| Retos de OpenAI y lunes de la comunidad | `lib/generar.mjs` solo escribe en español, y las preguntas de la comunidad salen en el idioma de quien las propone, unidad incluida: quien juegue en inglés las verá en español. Hará falta desde el 29-3-2027 y cada lunes cuando se encienda |
-| «¿» en las preguntas de la comunidad | `polish` (`dist/comunidad.js`) y `checkProposal` (`lib/comunidad.mjs`) ponen «¿» delante también a quien propone en inglés |
+| Retos de OpenAI y lunes de la comunidad | `lib/generar.mjs` solo escribe en español, y las preguntas de la comunidad salen en el idioma de quien las propone, unidad incluida: quien juegue en inglés las verá en español. Hace falta cada lunes con preguntas de jugadores y, desde el 29-3-2027, a diario. Tampoco se sabe qué hace con una pregunta en inglés el editor que resuelve el lunes (`resolutionPrompt`), que escribe en español: podría traducirla o ponerle «¿» |
 | Correos para entrar con código | La plantilla está en el panel de Supabase y solo en español |
+| Lo publicado que cambie sin pasar por el repositorio | El inglés solo casa con la pregunta que conoce el repositorio o `content/en/solo-web.json`. Si en la web cambia otra, sale en español y nada avisa. El 1-1-2027 se midió a mano, pidiendo a la web los 146 días jugados |
 | Buscadores | El inglés no tiene dirección propia ni `hreflang`: Google solo ve la web en español |
 | Página que no existe | En la web contesta Vercel y no se ha mirado en qué idioma sale |
-| Ocho frases legales en inglés | Son decisiones legales, no de traducción: «fingerprint» (la huella del correo), «legal guarantee of conformity», «from the day you subscribe», «of legal age», «Spanish version prevails», «Complaints», «Tax ID (NIF)» y «willful misconduct or gross negligence» (`dist/legal/en/`, `idiomas/en/srv-correo.json`) |
+| Las páginas legales en inglés no las ha visto un abogado | Los términos están elegidos y explicados en el [glosario](../modulos/idiomas-glosario.md#las-páginas-legales-y-el-correo-de-plus). Vale la versión española |
 | Respuestas que escribiría un estadounidense | Faltan en Ascensión, también en español: Santa Claus, Tooth Fairy, Saturday Night Live, Arrested Development, baseball player, St. Paul, Brooklyn (`content/ascension.json`) |
 | Fallos del banco de Ascensión vistos al traducir | Epi y Blas tienen cruzados los alias «Beto» y «Enrique»; «Dos sabuesos: Música maestro» no parece un título real; la serie de Buzz Lightyear y los sobrinos de Donald salen dos veces; Tuyuyú y Jabirú son la misma ave |
 | Nombres españoles que en inglés son otra respuesta | Jugando en inglés gana lo inglés, también el plural que deduce el juego: «natillas» cuenta como Natilla colombiana y no como Natillas. Son 21 nombres y habría que mirarlos uno a uno (`lib/ascension.mjs`, `lib/ascension-ingles.mjs`) |
 | Unidades de la comunidad escritas en inglés | `dist/medidas.js` solo reconoce unidades en español: «meters» ofrece miles y millones en vez de pies, y «miles» se lee como los miles españoles y queda sin selector. La cuenta es correcta. Jugando en inglés una pregunta escrita en español, el resultado mezcla idiomas: «36,000 minutes · 600 horas» |
 | El filtro de textos de la app se fía de la línea | `scripts/ios/textos.mjs` da por protegido un texto si en su misma línea hay una guarda `window.FaradayApp`, aunque la guarda sea de la otra rama. Hoy no hay ningún caso |
-| Dudas del español vistas al traducir las preguntas | Están en [datos de las preguntas](auditoria-preguntas.md#dudas-vistas-al-traducir). El inglés traduce lo que dice el español |
 
 ### Código y servicios
 

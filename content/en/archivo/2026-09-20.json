@@ -3,13 +3,13 @@
   "theme": "A medal, a track, and the Wright brothers",
   "questions": {
     "archivo-2026-09-20-1": {
-      "revision": 1,
+      "revision": 2,
       "tag": "All that glitters",
       "title": "How much is the metal in an Olympic gold medal worth in euros?",
       "detail": "The most coveted metal in sports is mostly silver. Assume a 500 g medal with the required 6 g of gold and the rest pure silver. Use prices from November 9, 2026.",
       "unit": "euros",
-      "math": "On November 9, 2026, gold traded at $4,143.30/oz and silver at $53.64/oz. At $1.1193 per € and 31.1035 g per ounce, that's €119.01/g for gold and €1.54/g for silver. 6 × 119.01 + 494 × 1.54 = 714.07 + 761.09 = €1,475.16.",
-      "assumptions": "We assume a 500 g medal (the Paris 2024 gold medal weighed 529 g) and 100% pure silver, though the Paris medal used 92.5% silver. Prices are from November 9, 2026, at 11:29 PM UTC. Closing prices differed by less than 0.4%. Metal prices change daily.",
+      "math": "On November 9, 2026, gold closed at $4,140.69/oz and silver at $53.44/oz. At $1.1193 per € and 31.1034768 g per ounce, that's about €118.937/g for gold and €1.53501/g for silver. 6 × 118.937 + 494 × 1.53501 ≈ 713.622 + 758.295 ≈ €1,471.92.",
+      "assumptions": "We assume a 500 g medal (the Paris 2024 gold medal weighed 529 g) and 100% pure silver, though the Paris medal used 92.5% silver. Prices are closing prices from November 9, 2026. Per-gram prices are shown rounded. Metal prices change daily.",
       "confidence": "Documented figure + model",
       "sources": [
         {
@@ -28,21 +28,21 @@
       "reasoning": {
         "heading": "Separate the gold from the silver",
         "steps": [
-          "A gold medal weighs about half a kilo, but the gold is just a coating weighing a few grams. Almost all the metal value comes from silver.",
+          "A gold medal weighs about half a kilo, but the gold is just a coating weighing a few grams. Almost all the weight is silver, yet those few grams of gold are worth nearly as much as all of it.",
           "At about €120/g, 6 g of gold is worth about €700. Almost 500 g of silver at €1.5/g adds another €750. That's about €1,450 total.",
-          "At November 9, 2026 prices, it comes to €1,475.16. With 92.5% silver, the value drops by about €57. Sentimental value and auction prices are another story."
+          "At November 9, 2026 closing prices, it comes to €1,471.92. With 92.5% silver, the value drops by about €57. Sentimental value and auction prices are another story."
         ]
       },
       "calc": {
         "intro": "Price each metal separately and add them up.",
         "rows": [
           {
-            "label": "Gold, 6 g at €119.01/g",
-            "value": "€714.07"
+            "label": "Gold, 6 g at €118.937/g",
+            "value": "€713.622"
           },
           {
-            "label": "Silver, 494 g at €1.54/g",
-            "value": "+ €761.09"
+            "label": "Silver, 494 g at €1.53501/g",
+            "value": "+ €758.295"
           }
         ],
         "result": "Metal value in euros"

@@ -4,6 +4,7 @@ Qué ha cambiado y cuándo, lo más nuevo arriba. **Una línea por cambio que no
 
 ## Enero de 2027
 
+- 2027-01-01 · Repaso tras la traducción: quince preguntas y seis gráficas de Traza corregidas (cambian dos respuestas: las bananas, 3.447 vueltas, y la medalla olímpica, 1.471,92 €), y las 32 preguntas ya jugadas que faltaban salen también en inglés. ([0151](decisiones/0151-corregir-la-cifra-de-preguntas-jugadas.md), [0174](decisiones/0174-el-juego-tambien-en-ingles.md))
 - 2027-01-01 · Las preguntas de la comunidad se encienden: se puede proponer y votar, y el primer lunes suyo puede ser el 4 de enero. ([0172](decisiones/0172-lunes-de-la-comunidad-de-verdad.md))
 
 ## Diciembre de 2026

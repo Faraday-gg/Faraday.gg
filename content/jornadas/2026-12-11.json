@@ -5,24 +5,24 @@
   "questions": [
     {
       "id": "jornada-2026-12-11-1",
-      "revision": 2,
-      "verifiedAt": "2026-12-27",
+      "revision": 3,
+      "verifiedAt": "2027-01-01",
       "category": "comida",
       "ambito": "mundial",
       "tag": "Cinturón amarillo",
       "title": "Si pusieras en fila todas las bananas que se producen en un año, ¿cuántas vueltas darían a la Tierra por el ecuador?",
       "detail": "Toda la cosecha mundial de bananas (o plátanos) de un año, una detrás de otra, punta con punta, y bananas medianas de unos 18 cm. Los monos del mundo siguen la fila con mucho interés.",
       "unit": "vueltas",
-      "answer": 3478.819213973799,
-      "math": "En 2024 se produjeron 139,4 millones de toneladas de bananas. Con 180 g por banana, piel incluida, salen unos 775.000 millones de bananas. A 18 cm cada una suman unos 139 millones de km, que divididos entre los 40.075 km del ecuador dan unas 3.479 vueltas.",
-      "referenceExpression": "139413680 × 1000 ÷ 0,18 × 0,18 ÷ 1000 ÷ 40075",
-      "assumptions": "Cosecha de 2024, la última que había publicado la FAO en diciembre de 2026. Contamos solo las bananas de postre, sin los plátanos para cocinar. La cosecha se pesa con piel, así que suponemos 180 g por banana: los 118 g de la tabla del USDA son solo la parte que se come. Una banana mediana mide de 18 a 20 cm; tomamos 18 cm de punta a punta.",
+      "answer": 3447.2004885839056,
+      "math": "En 2025 se produjeron 138,1 millones de toneladas de bananas. Con 180 g por banana, piel incluida, salen unos 767.000 millones de bananas. A 18 cm cada una suman unos 138 millones de km, que divididos entre los 40.075 km del ecuador dan unas 3.447 vueltas.",
+      "referenceExpression": "138146559,58 × 1000 ÷ 0,18 × 0,18 ÷ 1000 ÷ 40075",
+      "assumptions": "Cosecha de 2025, la última que ha publicado la FAO (31 de diciembre de 2026). Contamos solo las bananas de postre, sin los plátanos para cocinar. La cosecha se pesa con piel, así que suponemos 180 g por banana: los 118 g de la tabla del USDA son solo la parte que se come. Una banana mediana mide de 18 a 20 cm; tomamos 18 cm de punta a punta.",
       "confidence": "Dato documentado + cálculo",
       "sources": [
         {
-          "title": "FAO, en Our World in Data · Banana production",
-          "url": "https://ourworldindata.org/grapher/banana-production.csv",
-          "fact": "La producción mundial de bananas fue de 139.413.680 toneladas en 2024."
+          "title": "FAOSTAT · Cultivos y productos de ganadería (actualizado el 31-12-2026)",
+          "url": "https://www.fao.org/faostat/en/#data/QCL",
+          "fact": "La producción mundial de bananas fue de 138.146.559,58 toneladas en 2025."
         },
         {
           "title": "NutritionValue.org · Bananas, raw (datos del USDA)",
@@ -38,17 +38,17 @@
       "reasoning": {
         "heading": "De la frutería a la vuelta al mundo",
         "steps": [
-          "En el mundo se comen bananas a todas horas y en todas partes: la cosecha anual se mide en cientos de millones de toneladas, y cada banana con su piel pesa casi 200 g.",
+          "En el mundo se comen bananas a todas horas y en todas partes: la cosecha anual pasa de los cien millones de toneladas, y cada banana con su piel pesa casi 200 g.",
           "Si son unos 100 millones de toneladas y 200 g por banana, sale medio billón de bananas. A unos 20 cm cada una, 100 millones de km: miles de vueltas de 40.000 km.",
-          "Con 139,4 millones de toneladas, 180 g por banana y 18 cm de largo, la fila mide unos 139 millones de km: 3.479 vueltas al ecuador. Más que suficiente para llegar a la Luna y volver unas 180 veces."
+          "Con 138,1 millones de toneladas, 180 g por banana y 18 cm de largo, la fila mide unos 138 millones de km: 3.447 vueltas al ecuador. Más que suficiente para llegar a la Luna y volver unas 180 veces."
         ]
       },
       "calc": {
         "intro": "Primero contamos las bananas y luego las ponemos en fila.",
         "rows": [
           {
-            "label": "Cosecha mundial (2024)",
-            "value": "139.413.680 t",
+            "label": "Cosecha mundial (2025)",
+            "value": "138.146.559,58 t",
             "source": 1
           },
           {

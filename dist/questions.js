@@ -705,7 +705,7 @@ window.PILOT_DAYS = [
           "heading": "Un camión de tomates ya sugiere toneladas",
           "steps": [
             "En la Tomatina no hablamos de unas cajas de mercado: hay varios camiones. Apostar por decenas o cientos de toneladas es una forma sensata de arrancar.",
-            "Si imaginas 100 toneladas y medio kilo de tomates por litro final de gazpacho, cada kilo daría dos litros. Por tanto, unas 100.000 kg llevarían a 200.000 litros.",
+            "Si imaginas 100 toneladas y medio kilo de tomates por litro final de gazpacho, cada kilo daría dos litros. Por tanto, unos 100.000 kg llevarían a 200.000 litros.",
             "La información de la edición de 2024 cifra los tomates en 120.000 kg. Bajo nuestra receta ideal de 0,5 kg por litro, salen 240.000 L. Es una comparación: los tomates usados en la fiesta no se reutilizan para cocinar."
           ]
         },

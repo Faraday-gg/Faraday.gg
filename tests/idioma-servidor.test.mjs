@@ -9,7 +9,7 @@ import {pathToFileURL} from 'node:url';
 import {createApi} from '../lib/api.mjs';
 import {PHRASES,createAvisos} from '../lib/avisos.mjs';
 import {createContinuations,fileContinuations} from '../lib/continuaciones.mjs';
-import {cifrasEnInglés,crearContenido,traducirDía} from '../lib/contenido-idioma.mjs';
+import {cifrasEnInglés,crearContenido,traducirDía,traducirPregunta} from '../lib/contenido-idioma.mjs';
 import {RULES,memoryDuels} from '../lib/duelos.mjs';
 import {I18nServidor,conIdioma,de,idiomaActual,idiomaDe,localeActual,marca,traducir} from '../lib/idioma.mjs';
 import inglés from '../lib/idiomas-en.mjs';
@@ -23,6 +23,7 @@ import {createSocial} from '../lib/social.mjs';
 import {fileSocial} from '../lib/social-store.mjs';
 import {fileStore} from '../lib/stores.mjs';
 import {editorialDays} from '../content-engine.mjs';
+import {revisarSoloWeb} from '../scripts/idiomas-contenido.mjs';
 
 const SITE='https://faraday.test',en=función=>conIdioma('en',función),carpeta=fs.mkdtempSync(path.join(os.tmpdir(),'faraday-idioma-')),plano=dato=>JSON.parse(JSON.stringify(dato));
 const espera=ms=>new Promise(hecho=>setTimeout(hecho,ms));
@@ -62,6 +63,9 @@ try{
   const raíz=path.join(carpeta,'en');fs.mkdirSync(path.join(raíz,'jornadas'),{recursive:true});fs.mkdirSync(path.join(raíz,'archivo'));
   fs.writeFileSync(path.join(raíz,'jornadas','2020-01-06.json'),JSON.stringify({id:día.id,theme:'Sand',questions:{'p-1':suya}}));fs.writeFileSync(path.join(raíz,'jornadas','index.json'),'{}');
   fs.writeFileSync(path.join(raíz,'archivo','2020-01-07.json'),'{roto');fs.writeFileSync(path.join(raíz,'banco-base.json'),JSON.stringify({questions:{'p-1':{...suya,revision:1,title:'How many towels fit?'}}}));
+  // Lo que solo está en la web: el mismo identificador y el mismo día con otra pregunta y otro tema, y una pregunta que no está en ningún sitio más.
+  const deWeb={...pregunta,title:'¿Cuántas sombrillas?'},plantilla={...pregunta,id:'daily-v1-0-0-abc',revision:undefined,title:'¿Cuántos folios?'};
+  fs.writeFileSync(path.join(raíz,'solo-web.json'),JSON.stringify({days:{[día.id]:{es:'Playa · Papel',en:'Beach · Paper'}},questions:{'p-1':{es:{revision:2,title:deWeb.title},en:{...suya,title:'How many umbrellas?'}},[plantilla.id]:{es:{revision:1,title:plantilla.title},en:{...suya,revision:1,title:'How many sheets?'}}}}));
   const avisado=[],contenido=crearContenido({carpeta:pathToFileURL(raíz+path.sep),días:[día,{id:'2020-01-07',questions:[]}],base:[vieja],log:(...todo)=>avisado.push(todo.join(' '))}),antes=JSON.stringify(día);
   assert.equal(contenido.traducirPregunta(pregunta),pregunta,'En español, la misma');assert.equal(contenido.traducirDía(día),día);
   en(()=>{
@@ -70,12 +74,28 @@ try{
       sources:[{title:'Site',url:'https://a.test/es',fact:'It is 1,200 m'}],reasoning:suya.reasoning,calc:{intro:"Let's go",rows:[{label:'Length',value:'1,200 m',source:1},{label:'Width',value:'× 0.5',assumed:true}],result:'Towels'},image:{...pregunta.image,alt:'A beach'}});
     assert.equal(contenido.traducirPregunta(vieja).title,'How many towels fit?','La versión del banco base tiene su propia traducción');
     for(const otra of [{...pregunta,revision:3},{...pregunta,title:'¿Otra pregunta con el mismo id?'},{...pregunta,sources:[]},{...pregunta,id:'p-9'}])assert.equal(contenido.traducirPregunta(otra),otra,'Sin su traducción, en español');
+    for(const [es,título] of [[deWeb,'How many umbrellas?'],[plantilla,'How many sheets?']]){
+      const q=contenido.traducirPregunta(es);assert.deepEqual([q.title,q.unit,q.unitEs,q.answer],[título,'towels','toallas',es.answer],'Solo en la web');
+      for(const otra of [{...es,id:es.id+'-x'},{...es,revision:7},{...es,title:es.title+' '}])assert.equal(contenido.traducirPregunta(otra),otra,'Si cambia el identificador, la revisión o el título, en español');
+    }
+    assert.equal(contenido.traducirPregunta(pregunta).title,'How many towels?','La del repositorio sigue con la suya');
+    const suDía={id:día.id,name:'Lunes',theme:'Playa · Papel',questions:[plantilla]};assert.deepEqual([contenido.traducirDía(suDía).theme,contenido.traducirDía(suDía).questions[0].title],['Beach · Paper','How many sheets?']);
+    assert.equal(contenido.traducirDía({...suDía,id:'2020-01-08'}).theme,'Playa · Papel','El tema solo vale para su día');
     const d=contenido.traducirDía(día);assert.deepEqual([d.id,d.name,d.theme,d.questions[0].title,d.questions[1].title],['2020-01-06','Monday','Sand','How many towels?','¿Cuántas toallas?']);
     assert.equal(contenido.traducirDía({...día,theme:'Otro',name:'lunes'}).theme,'Otro','El tema de una jornada sustituida no se cambia');assert.equal(contenido.traducirDía({...día,name:'lunes'}).name,'Monday');
     assert.deepEqual(contenido.traducirCalendario({date:'x',days:[día],archive:[{id:día.id,name:'Lunes',theme:'Arena',categories:['a']}]}).archive,[{id:día.id,name:'Monday',theme:'Sand',categories:['a']}]);
   });
   assert.equal(JSON.stringify(día),antes,'El original no se toca');assert.equal(avisado.length,1,'Un archivo roto se dice y se salta');
   assert.equal(cifrasEnInglés('7e12 × 2,05 ÷ 1000 ÷ 5,9e9 − 365'),'7e12 × 2.05 ÷ 1000 ÷ 5.9e9 − 365');
+
+  // Las de verdad: todas las de content/en/solo-web.json salen en inglés partiendo de su español, y el comprobador se entera de una corrección nueva.
+  const web=JSON.parse(fs.readFileSync(new URL('../content/en/solo-web.json',import.meta.url),'utf8'));
+  en(()=>{for(const [id,una] of Object.entries(web.questions)){const q=traducirPregunta({...una.es,id});assert.deepEqual([q.title,q.unit,q.unitEs],[una.en.title,una.en.unit,una.es.unit],id)}
+    for(const [id,tema] of Object.entries(web.days))assert.equal(traducirDía({id,name:'Lunes',theme:tema.es}).theme,tema.en,id)});
+  assert.deepEqual(revisarSoloWeb(web).errores,[]);
+  const primera=Object.keys(web.questions)[0];
+  assert.match(revisarSoloWeb(web,[{id:primera,title:web.questions[primera].es.title,revision:9,fields:{math:'Otra'}}]).errores.join(),/revisión 1 y la corrección, de la 9.*math no es/);
+  assert.match(revisarSoloWeb(web,[{id:'no-esta',title:'¿?',revision:2,fields:{}}]).errores.join(),/falta no-esta/);
 
   // ---------- La API ----------
   // Un día de los de verdad que ya esté traducido entero.
