@@ -113,6 +113,17 @@ Lo usa quien traduzca o revise. Si un término no está, se decide una vez, se a
 | Estimación (el juego) · premio · recoger | Estimation · prize · collect | |
 | fundición · fundir · reciclar | Foundry · fuse · recycle | |
 | voz del duelo · panel de amigos | voice chat · friends panel | |
+| PR · partida de posicionamiento · colchón | RP · placement match · shield | Clasificatorias |
+| partida (uno solo) · partida (contra otro) · revancha | game · match · rematch | |
+| racha de victorias · derrota | win streak · loss | |
+| Pase Plus · pista Plus | Plus Pass · Plus track | La pista del pase es *track*; la ayuda de una pregunta, *hint* |
+| recompensa | reward | *prize* es lo que se gana; *reward*, lo que da el pase o una misión |
+| gráfica · trazo · bienio | chart · line · two-year span | Traza |
+| puntos porcentuales | percentage points | |
+| insignia · logro · acabado | badge · achievement · finish | |
+| rueda (de gestos) · copia sin dueño | wheel · unclaimed copy | |
+| batería · recarga · corriente compartida | battery · recharge · shared current | Circuito |
+| Enchufe (prenda) · enchufe (ranura del Circuito) | Plug · socket | |
 
 ### El armario
 
@@ -139,6 +150,7 @@ El orden es color, marca y prenda («Navy Por Poco tee»). Las marcas de la casa
 | Pareja · Trío · Full · Póker · Escalera real | Pair · Three of a kind · Full house · Four of a kind · Royal flush |
 | Crash: retirarse · reventar · despegar | cash out · crash · liftoff |
 | tirada gratis · Monedero compartido | free spin · Shared wallet |
+| banca · ficha · mano · ciegas · tirada | house · chip · hand · blinds · spin |
 | reto redondo · Día redondo · Semana redonda | perfect challenge · Perfect day · Perfect week |
 | Muy cerca · Cerca · Lejos · Fallo · Desastre | Very close · Close · Far off · Miss · Disaster |
 | cofre Rayo · Ponérmelo | Lightning chest · Wear it |

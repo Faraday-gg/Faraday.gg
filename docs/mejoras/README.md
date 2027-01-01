@@ -97,6 +97,8 @@ Guías que aún hacen falta: [encender los lunes de la comunidad y los retos de 
 | Cambiar un precio en el mercado | Retira el anuncio y lo vuelve a poner. En otro aparato, el historial dice «La retiraste de la venta». Hace falta una acción propia en `lib/mercado.mjs` |
 | Ventanas de confirmar del navegador | Renovar el enlace de amistad y bloquear a un amigo usan `confirm()` (`dist/social.js`) y no parecen del juego |
 | Pistas en las fotos | El texto alternativo y el autor se leen mientras se responde (`dist/community.js`) y podrían dar pistas. No se han revisado |
+| «1 victorias», «1 faradios», «Quedan 1 segundos» | Lo que oye quien usa un lector de pantalla no distingue el singular, en ninguno de los dos idiomas: el historial de duelos y los puntos de una ronda (`dist/duel.js`, `dist/duel-games.js`), el saldo (`dist/market.js`, `dist/progress.js`) y el reloj (`dist/round-timer.js`, `dist/app-ios-pantallas.js`) |
+| Abandonar un duelo de tres | El aviso dice «los otros dos seguirán jugando» aunque ya solo quede un rival (`close`, en `dist/duel.js`) |
 | `moreDaysMarkup` no la llama nadie | Está en `dist/app.js`. Se puede borrar |
 
 ### Avatar y pantallas
