@@ -109,6 +109,15 @@ Mismo nombre de archivo que el día en español. Solo lleva lo que se lee; nunca
 - `content/en/banco-base.json` es `{"questions": {…}}`, con la misma forma.
 - El nombre del día («Lunes») no va: lo pone el servidor.
 
+### Las unidades en inglés
+
+- Una pregunta traducida lleva dos unidades: `unit`, la que se lee («million dollars»), y `unitEs`, la española («millones de dólares»). La pone `lib/contenido-idioma.mjs`; quien arme una pregunta campo a campo, como los duelos, tiene que pasarla.
+- Qué opciones hay y cómo se convierte lo decide siempre la española ([elegir la unidad](../decisiones/0173-elegir-la-unidad-al-responder.md)). La inglesa solo da nombres: otra conversión sería una respuesta mal puntuada.
+- Los nombres de las medidas y las escalas están en `idiomas/en/medidas.json`. Lo que se cuenta sale de `unit`, sin su escala ni su ritmo: por eso se escribe `million …`, `billion …`, `…/s` o `… per minute`.
+- En qué unidad se respondió se guarda por identificador, y la cifra a medias, a la española: cambiar de idioma no las cambia.
+- Sin `unitEs` (las preguntas de la comunidad) manda `unit`: «thousand toallas».
+- Las listas que pasan por `lista(…)` en `dist/medidas.js` reconocen unidades españolas y no se traducen: `comprobar` se las salta (`RECONOCEN`).
+
 ### Traza y Ascensión en inglés
 
 - Traza: `{"<id>": {"es": "<título en español>", "title", "detail", "unit", "labels", "source": {"title", "provider", "license"}, "context": {"story"}}}`. Solo los campos que la gráfica tenga. `es` sirve para avisar si el español cambia.

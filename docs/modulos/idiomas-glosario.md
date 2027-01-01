@@ -29,7 +29,7 @@ Lo usa quien traduzca o revise. Si un término no está, se decide una vez, se a
 | n.º 3 · 1.º | No. 3 · 1st |
 | hora peninsular | Madrid time |
 
-- Las unidades no se convierten nunca: metros, kilos, litros, grados Celsius y euros se quedan como están. Cambiar la unidad cambiaría la respuesta.
+- Las unidades de una pregunta no se convierten al traducir (quien juega sí puede elegir otra al responder): metros, kilos, litros, grados Celsius y euros se quedan como están. Cambiar la unidad cambiaría la respuesta.
 - Las cifras son las mismas que en español, solo cambia cómo se escriben. No se redondea ni se corrige nada al traducir.
 - Los símbolos del juego no cambian: `×`, `≈`, `÷`, `…`.
 
@@ -167,7 +167,11 @@ Los nombres de las medallas y de las insignias están en `idiomas/en/medals.json
 | fútbol americano · partido (NBA, béisbol) | football · game |
 | Mundial · Copa de Europa | World Cup · European Cup |
 | prórroga · descuento | extra time · stoppage time |
-| tonelada | metric ton (`t` en los cálculos) |
+| tonelada · tonelada de EE. UU. | metric ton (`t` en los cálculos) · US ton |
+| metros · pies · millas · libras · galones | meters · feet · miles · pounds · gallons |
+| pies² · pulgadas² · millas² · onzas líquidas | sq ft · sq in · sq mi · fl oz |
+| miles · millones · miles de millones · docenas de huevos | thousand · million · billion · dozen eggs (sin *of* ni plural) |
+| galletas/s · al día | cookies/s · per day |
 | auto, coche | car |
 | piso de un edificio · de N pisos | floor · N-story |
 | vueltas (a la Tierra) | laps |

@@ -4,7 +4,8 @@ Qué ha cambiado y cuándo, lo más nuevo arriba. **Una línea por cambio que no
 
 ## Diciembre de 2026
 
-- 2026-12-31 · El juego entero se puede poner en inglés: pantallas, preguntas, Traza, Ascensión, avisos, correos, páginas legales y la app. Por defecto sigue en español. ([0173](decisiones/0173-el-juego-tambien-en-ingles.md))
+- 2026-12-31 · El juego entero se puede poner en inglés: pantallas, preguntas, Traza, Ascensión, avisos, correos, páginas legales y la app. Por defecto sigue en español. ([0174](decisiones/0174-el-juego-tambien-en-ingles.md))
+- 2026-12-31 · Se puede elegir la unidad al responder en el reto y en los duelos: pies, millas o libras, y miles, millones o docenas. ([0173](decisiones/0173-elegir-la-unidad-al-responder.md))
 - 2026-12-31 · Los lunes serán de las preguntas de la comunidad. Hasta encenderlo, proponer y votar están en pausa y no se cobra. ([0172](decisiones/0172-lunes-de-la-comunidad-de-verdad.md))
 - 2026-12-31 · La insignia «Pionero» se puede ganar durante todo 2027. ([0035](decisiones/0035-medallas-e-insignias.md))
 - 2026-12-31 · Documentos rehechos: normas cortas, estado de hoy, un archivo por tema y una prueba que los vigila. Se cierra la bitácora. ([0171](decisiones/0171-documentos-cortos-y-vigilados.md))

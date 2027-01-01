@@ -66,6 +66,8 @@ Cada `.js` puede tener al lado un `.css` con su mismo nombre. `dist/index.html` 
 - `dist/round-timer.js`: reloj del reto, Traza y Archivo Vivo
 - `dist/reactions.js`: el avatar junto a la pregunta · `dist/casi.js`: momento «¡Casi casi!»
 - `dist/pistas.js`: una pista por pregunta
+- `dist/medidas.js`: en qué unidades se puede responder a cada pregunta y sus conversiones, sin pantalla
+- `dist/unidades.js`, `dist/unidades.css`: el selector de unidad de la casilla en el reto y los duelos, y las cifras del resultado en la unidad elegida
 - `dist/share-card.js`: imagen para compartir el día o un duelo
 
 **Traza, Ascensión y Archivo Vivo**

@@ -66,7 +66,7 @@ try{
   assert.equal(contenido.traducirPregunta(pregunta),pregunta,'En español, la misma');assert.equal(contenido.traducirDía(día),día);
   en(()=>{
     const q=contenido.traducirPregunta(pregunta);
-    assert.deepEqual(q,{...pregunta,tag:'Beach',title:'How many towels?',unit:'towels',math:'1,200 × 0.5',referenceExpression:'1,234,567.5 × (4/3 × 0.08) ÷ 1000',assumptions:'One',confidence:'Fact',
+    assert.deepEqual(q,{...pregunta,tag:'Beach',title:'How many towels?',unit:'towels',unitEs:pregunta.unit,math:'1,200 × 0.5',referenceExpression:'1,234,567.5 × (4/3 × 0.08) ÷ 1000',assumptions:'One',confidence:'Fact',
       sources:[{title:'Site',url:'https://a.test/es',fact:'It is 1,200 m'}],reasoning:suya.reasoning,calc:{intro:"Let's go",rows:[{label:'Length',value:'1,200 m',source:1},{label:'Width',value:'× 0.5',assumed:true}],result:'Towels'},image:{...pregunta.image,alt:'A beach'}});
     assert.equal(contenido.traducirPregunta(vieja).title,'How many towels fit?','La versión del banco base tiene su propia traducción');
     for(const otra of [{...pregunta,revision:3},{...pregunta,title:'¿Otra pregunta con el mismo id?'},{...pregunta,sources:[]},{...pregunta,id:'p-9'}])assert.equal(contenido.traducirPregunta(otra),otra,'Sin su traducción, en español');
@@ -94,7 +94,7 @@ try{
   assert.deepEqual(esteDía,plano(real),'En español, tal cual');
   for(const inglesa of [await trae('/api/day','a=b; '+EN),await trae('/api/day?idioma=en'),await trae('/api?route=day&idioma=en&date='+real.id)]){
     assert.deepEqual(inglesa.questions.map(q=>q.title),titles);assert.equal(inglesa.theme,traducido.theme);assert.match(inglesa.name,/day$/);
-    for(const [i,q] of inglesa.questions.entries()){const es=real.questions[i];assert.deepEqual([q.id,q.answer,q.revision,q.category,q.image?.src,q.sources.map(una=>una.url)],[es.id,es.answer,es.revision,es.category,es.image?.src,es.sources.map(una=>una.url)])}
+    for(const [i,q] of inglesa.questions.entries()){const es=real.questions[i];assert.deepEqual([q.id,q.answer,q.revision,q.category,q.image?.src,q.sources.map(una=>una.url)],[es.id,es.answer,es.revision,es.category,es.image?.src,es.sources.map(una=>una.url)]);assert.deepEqual([q.unit,q.unitEs],[traducido.questions[q.id].unit,es.unit],'Con la unidad española se convierte la respuesta')}
   }
   const deGuion=texto=>new Function('window',texto+';return window.DAILY_CALENDAR')({}),hoy=datos=>datos.days.find(uno=>uno.id===real.id).questions.map(q=>q.title);
   for(const [ruta,cookie,debe] of [['/daily-content.js',EN,titles],['/daily-content.js?idioma=en','',titles],['/daily-content.js','',títulos],['/daily-content.js?idioma=es',EN,títulos]])assert.deepEqual(hoy(deGuion(await trae(ruta,cookie))),debe);
@@ -114,11 +114,12 @@ try{
     ahora+=RULES.introMs+10;
     const ve=async quién=>(await duelo(quién,'estado',{id})).data;
     assert.deepEqual([(await ve(ana)).round.question.title,(await ve(beto)).round.question.title],[títulos[0],titles[0]]);
+    assert.deepEqual([(await ve(ana)).round.question.unitEs,(await ve(beto)).round.question.unitEs],[undefined,real.questions[0].unit],'La unidad española, solo a quien juega en inglés');
     for(const quién of [ana,beto])assert.equal((await duelo(quién,'responder',{id,guess:real.questions[0].answer})).status,200);
     const [a,b]=[await ve(ana),await ve(beto)],q=real.questions[0],suyo=traducido.questions[q.id];
     assert.deepEqual([a.round.answer,b.round.answer],[q.answer,q.answer]);assert.deepEqual([a.round.source.title,b.round.source.title,b.round.source.url],[q.sources[0].title,suyo.sources[0].title,q.sources[0].url]);
     assert.deepEqual([a.round.explain.math,b.round.explain.math],[q.math,suyo.math]);
-    await duelo(ana,'salir',{id});assert.deepEqual([(await ve(ana)).rounds[0].question.title,(await ve(beto)).rounds[0].question.title,(await ve(beto)).rounds[0].explain.math],[títulos[0],titles[0],suyo.math],'El repaso, también');
+    await duelo(ana,'salir',{id});assert.deepEqual([(await ve(ana)).rounds[0].question.title,(await ve(beto)).rounds[0].question.title,(await ve(beto)).rounds[0].explain.math],[títulos[0],titles[0],suyo.math],'El repaso, también');assert.equal((await ve(beto)).rounds[0].question.unitEs,q.unit);
     assert(!JSON.stringify((await store.duels.get(id)).state).includes(titles[0]),'El duelo no guarda nada en inglés');
     const final=await store.duels.get(id);final.state.mode='ranked';final.state.rankSettled=true;
     for(const jugador of final.state.players)jugador.rank=rankOf(0);
@@ -131,7 +132,7 @@ try{
   // ---------- El reto extra se guarda en español ----------
   {
     const guardado=fileContinuations(),extra=createContinuations({store:guardado,now:()=>ahora,planOf:async()=>({plus:true}),questions:()=>real.questions});
-    const jugada=await en(()=>extra.handle('ana',{action:'reto-extra',mode:'daily'},true));assert.deepEqual(jugada.questions.map(q=>q.title).sort(),[...titles].sort());
+    const jugada=await en(()=>extra.handle('ana',{action:'reto-extra',mode:'daily'},true));assert.deepEqual(jugada.questions.map(q=>q.title).sort(),[...titles].sort());assert.deepEqual(jugada.questions.map(q=>q.unitEs).sort(),real.questions.map(q=>q.unit).sort());
     const [fila]=await guardado.list('publico',jugada.date,'ana','daily:');assert.deepEqual(fila.state.questions.map(q=>q.title).sort(),[...títulos].sort());
     assert.deepEqual((await en(()=>extra.handle('ana',{action:'responder-extra',id:jugada.id,index:0,guess:5},true))).questions,jugada.questions);
     assert.deepEqual((await extra.handle('ana',{action:'reto-extra',mode:'daily',id:jugada.id},true)).questions.map(q=>q.title).sort(),[...títulos].sort());

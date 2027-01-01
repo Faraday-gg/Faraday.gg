@@ -21,6 +21,9 @@ const NO_SE_MIRAN={
   'lib/palabras.mjs':'listas del filtro de palabras','lib/generar.mjs':'instrucciones para OpenAI: esos retos salen en español','lib/publicar.mjs':'guion de despliegue','lib/lobby.mjs':'la plaza no se carga','lib/fotos.mjs':'guion de despliegue',
 };
 
+// Funciones cuyos textos sirven para reconocer lo escrito en español, no para enseñarlo. Apuntarlos con «ignorar» obligaría a repetir la lista entera con cada palabra nueva.
+const RECONOCEN={'dist/medidas.js':'lista'};
+
 // ---------- Qué es un texto para el jugador ----------
 const LEGIBLES=new Set(['aria-label','aria-description','aria-roledescription','aria-valuetext','title','placeholder','alt','label']);
 const NEUTRAS=/^(?:Faraday(?:\.gg)?|Plus|PLUS|Google|Discord|Twitch|GitHub|Apple|iPhone|PP|XP|VS|OK|DM|AM|PM|px|km|kg|cm|mm|ms|m|s|h|x|X|gg|https?)$/;
@@ -185,6 +188,7 @@ export function analizarJs(código,archivo=''){
     if(!(lista[abre-1]?.k==='id'&&!esPalabra(quién)||quién==='import'||[')',']','?.'].includes(quién)))return ['if','while','for','switch'].includes(quién)?'duda':sitio(abre);
     let n=0;for(let k=abre+1;k<i;k=fin(k)+1)if(v(k)===',')n++;
     let objeto=abre-2;if(v(objeto)==='.'||v(objeto)==='?.')objeto=v(objeto-1);else objeto='';
+    if(RECONOCEN[archivo]===quién)return 'no';
     if(objeto==='console'||objeto==='classList'||LLAMADA_NO.has(quién))return 'no';
     if(/^replace(All)?$/.test(quién))return n?'duda':'no';
     if(quién==='setAttribute')return !n?'no':lista[abre+1].k==='texto'?LEGIBLES.has(lista[abre+1].v)?'sí':'no':'duda';

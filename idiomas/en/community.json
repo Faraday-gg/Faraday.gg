@@ -42,7 +42,9 @@
   "{0} respuestas de otros jugadores": "{0} answers from other players",
   "Distribución de ejemplo": "Example distribution",
   "Distribución simulada": "Simulated distribution",
+  "{0}. Tu estimación {1}; referencia {2} {3}. Escala logarítmica.": "{0}. Your estimate: {1}. Actual: {2} {3}. Logarithmic scale.",
   "{0}. Tu estimación {1}; referencia {2}. Escala logarítmica.": "{0}. Your estimate: {1}. Actual: {2}. Logarithmic scale.",
+  "real · en {0}": "actual · in {0}",
   "real": "actual",
   "simulación": "simulated",
   "Fotografía ampliada": "Enlarged photo"

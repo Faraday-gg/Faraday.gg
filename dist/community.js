@@ -136,7 +136,7 @@ async function uploadLocalDays(progress){
 // Con él se van sus ligas (daban la insignia «En equipo» a quien quedaba), su borrador de pregunta y qué mensajes ha
 // leído. También el reloj, las notas y la cifra a medias de cada pregunta: quien entre después empieza el reto con los suyos, y las
 // pistas que desbloqueó. El apodo vuelve a ser uno de los que se ponen solos.
-const LEAVING=/^(casi-casi:(v2:|preguntas:|workspace:|ligas:|circuito:perfil$|comunidad:borrador$|borradores$|pistas$)|faraday:(amigos-leido|relojes)$)/;
+const LEAVING=/^(casi-casi:(v2:|preguntas:|workspace:|ligas:|circuito:perfil$|comunidad:borrador$|borradores$|pistas$|respondido-en$)|faraday:(amigos-leido|relojes)$)/;
 function leaveAccount(player){
   syncTurn++;lastSync=null; // Lo que se hubiera preguntado antes de salir ya no vale.
   currentAccount=null;anonymousPlayer=validPlayer(player)?player:crypto.randomUUID();
@@ -148,7 +148,7 @@ function leaveAccount(player){
 }
 function forgetDays(){
   try{for(const key of Object.keys(localStorage))if(LEAVING.test(key))localStorage.removeItem(key)}catch{}
-  globalThis.Pistas?.forget();sessionGuesses.clear();if(typeof forgetWorkspaces==='function')forgetWorkspaces();if(typeof renderWeek==='function')renderWeek();
+  globalThis.Pistas?.forget();globalThis.Unidades?.forget();sessionGuesses.clear();if(typeof forgetWorkspaces==='function')forgetWorkspaces();if(typeof renderWeek==='function')renderWeek();
 }
 // Se guarda en español en los dos idiomas: progress.js y social.js reconocen por esa forma el apodo que no ha elegido nadie.
 function newNickname(){
@@ -195,7 +195,8 @@ function explainMarkup(q){
   const sources=q.sources?.length?`<div class="explain-sources"><strong>${tCommunity('De dónde salen los datos')}</strong><ul>${q.sources.map(s=>`<li>${sourceLink(s)}${s.fact?`<span>${escapeHtml(s.fact)}</span>`:''}</li>`).join('')}</ul></div>`:'';
   return `${explanation?`<p class="calc-intro">${escapeHtml(explanation)}</p>`:''}${table}${expression}${q.assumptions?`<p class="explain-note">${tCommunity`<strong>Supuestos: </strong>${escapeHtml(q.assumptions)}`}</p>`:''}${sources}${steps}${questionMedia(q)}`;
 }
-function compactNumber(value){return new Intl.NumberFormat(window.I18n?.locale||'es-ES',value>=1e12?{notation:'compact',compactDisplay:'long',maximumFractionDigits:0}:{notation:'compact',maximumFractionDigits:1}).format(value)}
+// Por debajo de 1 (una respuesta en miles de millones), cifras significativas: con un decimal como mucho saldría «0».
+function compactNumber(value){return new Intl.NumberFormat(window.I18n?.locale||'es-ES',value>=1e12?{notation:'compact',compactDisplay:'long',maximumFractionDigits:0}:value<1?{maximumSignificantDigits:3}:{notation:'compact',maximumFractionDigits:1}).format(value)}
 function reasoningMarkup(q){
   if(!q.reasoning)return `<section class="reasoning"><h3>${tCommunity('Cómo se calcula')}</h3><p>${escapeHtml(q.math)}</p></section>`;
   return `<section class="reasoning"><h3>${tCommunity('Cómo se calcula')}</h3><ol>${q.reasoning.steps.map(step=>`<li>${escapeHtml(step)}</li>`).join('')}</ol><details class="reference-calculation"><summary>${tCommunity('Ver el cálculo de referencia')}</summary><code>${escapeHtml(q.referenceExpression||'')}</code><p>= ${format(q.answer,6)} ${escapeHtml(q.unit)}</p><p>${escapeHtml(q.math)}</p></details></section>`;
@@ -360,7 +361,11 @@ function distributionSvg(q,guess,{bins,low,high,count,simulated}){
     // «Simulación» va a la derecha; si la chapa «Tú» cae ahí, pasa a la izquierda. 125 es su ancho con la letra del móvil y algo de aire.
     simLeft=tagX+tagWidth>540-125,
     whose=!simulated?tCommunity`${count} respuestas de otros jugadores`:window.FaradayApp?tCommunity('Distribución de ejemplo'):tCommunity('Distribución simulada');
-  return `<svg class="distribution-svg" viewBox="0 0 560 214" role="img" aria-label="${tCommunity`${whose}. Tu estimación ${format(guess)}; referencia ${format(q.answer)}. Escala logarítmica.`}"><path class="chart-grid" d="M20 166H540"/><g class="distribution-bars">${bars}</g><path class="reference-line" d="M${answer} 40V172"/><path class="guess-line" d="M${own} 36V172"/><rect class="you-tag" x="${tagX}" y="10" width="${tagWidth}" height="24" rx="12"/><text class="you-tag-text" x="${tagX+tagWidth/2}" y="27" text-anchor="middle">${label}</text><text class="axis-label" x="20" y="192">${compactNumber(q.answer*10**low)}</text><text class="axis-label answer-axis" x="${answer}" y="192" text-anchor="middle">${compactNumber(q.answer)}</text><text class="axis-label" x="540" y="192" text-anchor="end">${compactNumber(q.answer*10**high)}</text><text class="axis-caption" x="${answer}" y="209" text-anchor="middle">${tCommunity('real')}</text>${simulated?`<text class="chart-sim-label" x="${simLeft?20:540}" y="26" text-anchor="${simLeft?'start':'end'}">${tCommunity('simulación')}</text>`:''}</svg>`;
+    // Las cifras del eje, en la unidad en la que se respondió: son las de «Tú» y «Real» de encima. Salvo con una escala que las
+    // deje diminutas (0,0000619 miles de millones): ahí el eje sigue en la unidad de la pregunta, y lo dice.
+    suya=enSuUnidad(q,guess),corto=Unidades.escala(q,suya.opcion)&&suya.convertir(q.answer)<.01,convertir=corto?n=>n:suya.convertir,
+    dicha=n=>n<1?compactNumber(n):format(n);
+  return `<svg class="distribution-svg" viewBox="0 0 560 214" role="img" aria-label="${corto?tCommunity`${whose}. Tu estimación ${dicha(guess)}; referencia ${dicha(q.answer)} ${escapeHtml(q.unit)}. Escala logarítmica.`:tCommunity`${whose}. Tu estimación ${dicha(suya.tu.cifra)}; referencia ${dicha(convertir(q.answer))}. Escala logarítmica.`}"><path class="chart-grid" d="M20 166H540"/><g class="distribution-bars">${bars}</g><path class="reference-line" d="M${answer} 40V172"/><path class="guess-line" d="M${own} 36V172"/><rect class="you-tag" x="${tagX}" y="10" width="${tagWidth}" height="24" rx="12"/><text class="you-tag-text" x="${tagX+tagWidth/2}" y="27" text-anchor="middle">${label}</text><text class="axis-label" x="20" y="192">${compactNumber(convertir(q.answer*10**low))}</text><text class="axis-label answer-axis" x="${answer}" y="192" text-anchor="middle">${compactNumber(convertir(q.answer))}</text><text class="axis-label" x="540" y="192" text-anchor="end">${compactNumber(convertir(q.answer*10**high))}</text><text class="axis-caption" x="${answer}" y="209" text-anchor="middle">${corto?tCommunity`real · en ${escapeHtml(q.unit)}`:tCommunity('real')}</text>${simulated?`<text class="chart-sim-label" x="${simLeft?20:540}" y="26" text-anchor="${simLeft?'start':'end'}">${tCommunity('simulación')}</text>`:''}</svg>`;
 }
 document.addEventListener('click',event=>{const button=event.target.closest('[data-refresh-distribution]');if(!button)return;const index=activeDay.questions.findIndex(q=>q.id===button.dataset.refreshDistribution);if(index>=0)loadDistribution(activeDay.questions[index],getGuesses(activeDay)[index])});
 

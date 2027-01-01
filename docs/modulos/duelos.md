@@ -12,12 +12,14 @@ Dos o tres personas responden a la vez a lo mismo. Quien queda peor pierde vida.
 | `lib/apuestas.mjs`, `dist/bets-rules.js`, `dist/bets.js` | Apuestas |
 | `lib/voz.mjs`, `dist/voice.js` | Voz entre preguntas |
 | `dist/duel.js` | Portal, marcador y final. `window.Duel` sirve para retar desde otras pantallas |
+| `dist/unidades.js`, `dist/medidas.js` | La unidad en la que se responde en estimación, igual que en el [reto](reto.md) |
 | `dist/duel-games.js` | Los otros tres juegos, con las piezas de su partida individual |
 | `dist/duel-chat.js`, `dist/reconectar.js` | Chat y vuelta a un duelo en marcha |
 
 ## Cómo funciona
 
 - **El servidor manda.** Guarda el duelo y lo pone al día con el reloj en cada petición. El navegador pregunta cada segundo durante el juego (cada 1,5 s buscando rival, cada 3 al terminar) y pinta. La única conexión abierta es la de la voz. La cifra real y la respuesta del rival llegan al acabar la ronda.
+- **Unidad.** En estimación se elige al lado de la casilla, con las reglas del [reto](reto.md). El navegador la convierte antes de enviar, también al acabarse el tiempo: el servidor recibe la de la pregunta. «Tu respuesta», el resultado y el repaso enseñan todas las cifras en la unidad en la que respondiste (sin respuesta, en la que te habría salido marcada), con la original al lado. El rival ve la ronda en la suya.
 - **Vida y puntos.** 6000 de vida. Una respuesta vale de 0 a 5000 en todos los juegos. Quien queda por debajo del primero pierde la diferencia por el multiplicador del que gana.
 - **Multiplicador.** Cada uno empieza en ×1 y suma 0,5 al ganar una ronda en solitario, desde la siguiente. Con empate arriba se usa el mayor de los empatados. Contra el bot hay uno común que sube con las rondas.
 - **Tiempos.**
@@ -47,14 +49,15 @@ Quien responde primero da a los demás ese tiempo completo aunque quedara menos,
 - **Las cantidades de las apuestas están en dos sitios** (`lib/apuestas.mjs` y `dist/bets-rules.js`) y tienen que coincidir. `DAILY_CAP = 0` las apaga en el navegador.
 - **El servidor no comprueba que el rival tenga la ropa o el gesto que enseña:** es solo apariencia. No le des ningún efecto en la partida.
 - **La voz enseña la dirección IP de cada uno al otro**, y se avisa antes de activarla. No hay servidor intermedio (TURN), así que en algunas redes no conecta y el duelo sigue sin ella.
+- **La unidad elegida solo está en el navegador de quien responde,** y se apunta antes de enviar. Si no se sabe, o la cifra guardada no es la misma, la ronda se enseña en la original. Lo escrito sin confirmar se guarda en la pestaña con su unidad, así que repintar la casilla no lo pierde.
 - **La acción `marcar` guarda el año o el trazo a medias** por si el teléfono para la página. El rival no lo ve.
 - La oferta de Plus nunca sale durante una ronda.
 - Un cambio en el tablero de Traza, el vuelo de Ascensión o el visor de Archivo Vivo cambia también el duelo.
 
 ## Cómo se prueba
 
-`duelos`, `duelos-tres`, `duelos-juegos`, `voz`, `rangos`, `apuestas`, `ganadas`, `nivel-servidor`, `trampas` y `tiempos` (`node tests/<nombre>.test.mjs`).
+`duelos`, `unidades`, `duelos-tres`, `duelos-juegos`, `voz`, `rangos`, `apuestas`, `ganadas`, `nivel-servidor`, `trampas` y `tiempos` (`node tests/<nombre>.test.mjs`).
 
-En pantalla: abre dos navegadores, crea un reto con código en uno y entra desde el otro. Cierra uno a mitad y vuelve. Contra el bot basta con uno.
+En pantalla: abre dos navegadores, crea un reto con código en uno y entra desde el otro. Cierra uno a mitad y vuelve. Contra el bot basta con uno. Responde una ronda en otra unidad y deja que se acabe el tiempo en otra con una cifra escrita.
 
 Por qué es así: [decisiones](../decisiones/README.md), tema `duelos`.

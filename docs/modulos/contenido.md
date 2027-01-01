@@ -27,6 +27,8 @@ El inglés no pasa por Supabase ni por el publicador: viaja con la función de V
 
 Una pregunta lleva categoría, cifra de referencia, unidad, cálculo por pasos, supuestos y fuentes. Foto, solo si ayuda a imaginar la escala. `ambito` dice si es mundial, de España o de Latinoamérica.
 
+La unidad es una sola, pero quien juega puede [responder en otras](reto.md) (pies, millas, miles, docenas…). Cuáles se ofrecen lo dice `dist/medidas.js` a partir del texto de la unidad. **Una unidad que no esté ahí hay que añadirla,** a la lista que le toque: si no, falla la prueba `medidas`. Las opciones nunca se eligen mirando la respuesta ([0173](../decisiones/0173-elegir-la-unidad-al-responder.md)).
+
 ## Añadir jornadas
 
 1. Lee [research/jornadas-instrucciones.md](../../research/jornadas-instrucciones.md).

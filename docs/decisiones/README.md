@@ -19,6 +19,7 @@ Este índice se genera con `node scripts/documentos.mjs` a partir de la cabecera
 | [0085](0085-fuentes-junto-al-calculo.md) | Explicar de dónde sale cada cifra del cálculo | vigente | 2026-11-17 |
 | [0127](0127-tiempo-limite-en-todos-los-modos.md) | Tiempo límite en todos los modos | vigente en parte · [0131](0131-duelos-2-minutos-y-45-segundos-al-responder.md) | 2026-11-27 |
 | [0132](0132-resumen-del-reto-diario.md) | Nuevo resumen del reto diario | vigente en parte · [0148](0148-pulido-general-y-tema-electrico.md) | 2026-11-29 |
+| [0173](0173-elegir-la-unidad-al-responder.md) | Elegir la unidad al responder | vigente | 2026-12-31 |
 
 ## Traza la tendencia
 
@@ -245,7 +246,7 @@ Este índice se genera con `node scripts/documentos.mjs` a partir de la cabecera
 | [0144](0144-revision-local-y-workspaces.md) | Revisión local y espacios de trabajo en Orca | vigente en parte · [0171](0171-documentos-cortos-y-vigilados.md) | 2026-12-23 |
 | [0161](0161-avisos.md) | Los avisos: pocos, elegidos y que se apagan solos | vigente | 2026-12-29 |
 | [0171](0171-documentos-cortos-y-vigilados.md) | Documentos cortos, verdaderos hoy y vigilados por una prueba | vigente | 2026-12-31 |
-| [0173](0173-el-juego-tambien-en-ingles.md) | El juego también en inglés, con el español de origen | vigente | 2026-12-31 |
+| [0174](0174-el-juego-tambien-en-ingles.md) | El juego también en inglés, con el español de origen | vigente | 2026-12-31 |
 
 ## Ya no valen
 

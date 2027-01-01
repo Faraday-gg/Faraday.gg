@@ -41,15 +41,33 @@
   }
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-  function box(q){
-    const [low,high]=range(q.answer),names=data(q);
+  // Una cifra convertida, con sus tres cifras significativas: 328, 3,28 millones.
+  function amount(n){
+    const round=value=>new Intl.NumberFormat(window.I18n?.locale||'es-ES',{maximumSignificantDigits:3,useGrouping:'always'}).format(value);
+    if(n>=1e12)return round(n/1e12)==='1'?t('1 billón'):t`${round(n/1e12)} billones`;
+    if(n>=1e9&&window.I18n?.idioma==='en')return t`${round(n/1e9)} mil millones`;
+    if(n>=1e6)return round(n/1e6)==='1'?t('1 millón'):t`${round(n/1e6)} millones`;
+    return round(n);
+  }
+  // Los límites, en la unidad con la que se está respondiendo (unidades.js). Se convierten los de siempre: buscar otras
+  // potencias de 10 en cada unidad dejaría estrechar la respuesta cambiando de una a otra. Si solo cambia la escala (docenas,
+  // miles, millones), se quedan en la original, que se entiende mejor.
+  function where(q,opcion){
+    const U=window.Unidades,other=opcion&&U&&opcion!==U.original(q)&&!U.escala(q,opcion),exp=Math.floor(Math.log10(q.answer)+1e-9);
+    const [low,high]=other?[exp,exp+1].map(e=>amount(window.Medidas.desdeOriginal(Number(`1e${e}`),opcion,q.unitEs??q.unit,q.id))):range(q.answer);
+    const unit=esc(other?U.nombre(q,opcion):q.unit);
     // «Entre 10 y 100 metros», pero «entre 1 millón y 10 millones de metros».
-    const entre=/ll(ón|ones)$/.test(high)?t`La respuesta está <b>entre ${low} y ${high}</b> de ${esc(q.unit)}.`:t`La respuesta está <b>entre ${low} y ${high}</b> ${esc(q.unit)}.`;
-    return `<aside class="hint-box" id="hint-text" aria-label="${t('Pista')}"><p class="hint-kicker"><span aria-hidden="true">💡</span> ${t('Pista')}</p><p>${entre}</p>${names.length?`<p class="hint-start">${t`Se calcula con: ${names.map(esc).join(' · ')}`}</p>`:''}</aside>`;
+    return /ll(ón|ones)$/.test(high)?t`La respuesta está <b>entre ${low} y ${high}</b> de ${unit}.`:t`La respuesta está <b>entre ${low} y ${high}</b> ${unit}.`;
+  }
+  function box(q,opcion){
+    const names=data(q);
+    return `<aside class="hint-box" id="hint-text" aria-label="${t('Pista')}"><p class="hint-kicker"><span aria-hidden="true">💡</span> ${t('Pista')}</p><p id="hint-range">${where(q,opcion)}</p>${names.length?`<p class="hint-start">${t`Se calcula con: ${names.map(esc).join(' · ')}`}</p>`:''}</aside>`;
   }
   const BULB='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3Z"/></svg>';
   // Lo que se pinta en la pregunta: la pista si ya está desbloqueada; si no, nada (el botón va aparte).
-  const markup=q=>used(q.id)?box(q):'';
+  const markup=(q,opcion)=>used(q.id)?box(q,opcion):'';
+  // Con la pista a la vista, se ha elegido otra unidad.
+  const enUnidad=(q,opcion)=>{const line=document.getElementById('hint-range');if(line)line.innerHTML=where(q,opcion)};
   const button=q=>used(q.id)?'':`<button class="workspace-launch hint-launch" type="button" id="hint-toggle" aria-haspopup="dialog" title="${t('Pedir una pista')}">${BULB}<span class="sr-only">${t('Pedir una pista')}</span></button>`;
 
   // Ventana de oferta: pagar faradios o ver un anuncio.
@@ -115,5 +133,5 @@ ${ad?`<button type="button" class="game-secondary" data-hint-ad>${window.Faraday
     current={q,onUnlock};build();render();dialog.showModal();
   }
 
-  window.Pistas={COST,used,markup,button,open,range,data,forget};
+  window.Pistas={COST,used,markup,enUnidad,button,open,range,data,forget};
 })();

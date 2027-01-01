@@ -169,6 +169,30 @@
     "ABC123",
     "Jugador"
   ],
+  "dist/medidas.js": [
+    "milímetro",
+    "centímetro",
+    "kms|kilómetro",
+    "t|tonelada|toneladas métricas",
+    "mililitro|cm³|cm3|centímetro cúbico|centímetros cúbicos",
+    "m3|metro cúbico|m cúbicos",
+    "onzas líquidas|fl oz",
+    "galón|gal",
+    "kph|km por hora",
+    "km por segundo",
+    "cm2|centímetro cuadrado|cm cuadrados",
+    "ha|hectárea",
+    "km2|kilómetro cuadrado|km cuadrados",
+    "día",
+    "año",
+    "década",
+    "ºC|grados centígrados",
+    "m2 ha pie2 acre",
+    "m2 ha km2 acre milla2",
+    "ha km2 acre milla2",
+    "m2 ha pie2 acre milla2",
+    "«…» no es una opción de «…»"
+  ],
   "dist/moderacion.js": [
     "Jugador"
   ],

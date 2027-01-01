@@ -1,4 +1,4 @@
-# 0173. El juego también en inglés, con el español de origen
+# 0174. El juego también en inglés, con el español de origen
 
 - **Estado:** vigente
 - **Fecha:** 2026-12-31
