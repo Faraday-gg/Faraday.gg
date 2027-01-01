@@ -94,8 +94,8 @@ Avisos del panel de Supabase que son normales:
 | Tarea | Cuándo | Qué hace | Estado |
 | --- | --- | --- | --- |
 | `enviar-avisos` | Cada 15 minutos | Borra los apuntes de más de 30 días y los aparatos sin renovar en 90. Si queda algún aparato de la web publicada y existe el secreto, llama a `/api/avisos-enviar` | Funcionando |
-| `generar-jornada` | 22:01 y 23:01 UTC | Llama a `/api/generar-dia`, que crea la jornada siguiente con OpenAI. Vercel también la llama a diario como respaldo (`crons` de `vercel.json`) | Sin aplicar ([pasos](mejoras/activar-jornada-diaria.md)) |
-| `reintentar-lunes` | Domingos, 6:11, 10:11, 15:11, 18:11 y 20:11 UTC | Llama a lo mismo, por si el lunes de la comunidad aún no ha salido. Si ya está, no hace nada | Sin aplicar, en la misma migración |
+| `generar-jornada` | 22:01 y 23:01 UTC | Llama a `/api/generar-dia`, que crea la jornada siguiente con OpenAI. Vercel también la llama a diario como respaldo (`crons` de `vercel.json`) | Programada |
+| `reintentar-lunes` | Domingos, 6:11, 10:11, 15:11, 18:11 y 20:11 UTC | Llama a lo mismo, por si el lunes de la comunidad aún no ha salido. Si ya está, no hace nada | Programada |
 
 La dirección `https://faraday-gg-two.vercel.app` está escrita dentro de las tres tareas. **Si la web deja de responder ahí, hay que volver a programarlas**: cambiar el dominio en Vercel no las cambia.
 
@@ -160,6 +160,6 @@ Para probar una función sin dejar rastro, escribe un bloque `do $$ … $$` que 
 | `20261230130000` | [avisos](../supabase/migrations/20261230130000_avisos.sql) | Tablas de los avisos, `aviso_reservar`, `enviar-avisos` y `account_erase` con el borrado de los avisos | aplicada el 2026-12-30 |
 | `20261231100000` | [compras_de_apple](../supabase/migrations/20261231100000_compras_de_apple.sql) | `apple_purchases` y sus dos disparadores | aplicada el 2026-12-30 |
 | `20261231110000` | [denuncias_una_vez](../supabase/migrations/20261231110000_denuncias_una_vez.sql) | `reports.resolved_by`; `report_resolve` y `report_add` nuevas | aplicada el 2026-12-30 |
-| `20261231120000` | [jornadas_de_la_comunidad](../supabase/migrations/20261231120000_jornadas_de_la_comunidad.sql) | Admite `source = 'ia'`, crea `save_generated_day`, `community_carry` y el disparador de la autoría, cambia `community_propose` y programa `generar-jornada` y `reintentar-lunes` ([pasos](mejoras/activar-jornada-diaria.md)) | sin aplicar |
+| `20261231120000` | [jornadas_de_la_comunidad](../supabase/migrations/20261231120000_jornadas_de_la_comunidad.sql) | Admite `source = 'ia'`, crea `save_generated_day`, `community_carry` y el disparador de la autoría, cambia `community_propose` y programa `generar-jornada` y `reintentar-lunes` | aplicada el 2027-01-01 |
 
 Supabase tiene además aplicada `20261111125432_nombres_de_usuario`, que creó `usernames`. Su archivo no está en el repositorio.

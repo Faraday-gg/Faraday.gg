@@ -1,26 +1,13 @@
-# Encender los lunes de la comunidad y los retos de OpenAI
+# Vigilar los lunes de la comunidad y los retos de OpenAI
 
-Con esto, cada lunes sale el reto con las preguntas más votadas ([0172](../decisiones/0172-lunes-de-la-comunidad-de-verdad.md)). Desde el 29-3-2027, cuando se acaban los retos escritos a mano, también se escribe solo el de cada día ([0017](../decisiones/0017-jornada-diaria-generada-con-openai.md)).
+Encendido el 2027-01-01. Cada lunes sale el reto con las preguntas más votadas ([0172](../decisiones/0172-lunes-de-la-comunidad-de-verdad.md)). Desde el 29-3-2027, cuando se acaban los retos escritos a mano, también se escribe solo el de cada día ([0017](../decisiones/0017-jornada-diaria-generada-con-openai.md)).
 
-Lo hace Luis. **Hasta terminar, la comunidad está en pausa y no se cobra a nadie.** Si se hace antes del domingo 3 de enero, la primera ronda puede ser la del lunes 4. **Nunca se ha probado contra OpenAI de verdad:** mira bien el primer lunes.
-
-**No escribas la clave de OpenAI en el repositorio ni en un chat.**
-
-## Pasos
-
-Antes, esta versión tiene que estar publicada en `main`.
-
-1. **Pegar el SQL.** En Supabase, abre *SQL Editor*, pega entero el archivo [`20261231120000_jornadas_de_la_comunidad.sql`](../../supabase/migrations/20261231120000_jornadas_de_la_comunidad.sql) y pulsa *Run*. Tiene que decir *Success*. Pegarlo dos veces no estropea nada. Si la web ya tiene otra dirección, cambia antes las dos que lleva dentro.
-2. **Crear la clave.** En [platform.openai.com](https://platform.openai.com), con una cuenta que pague la API: la suscripción de ChatGPT no sirve.
-   - En *Billing*, mete 10 $ y **deja apagada la recarga automática**. Así no se puede gastar más de lo que has metido.
-   - En *Limits*, pon además un aviso de 10 $ al mes. Súbelo a 30 $ en abril.
-   - En *API keys*, crea una y guárdala en el gestor de contraseñas: solo se ve una vez.
-3. **Ponerla en Vercel.** En el proyecto, *Settings › Environment Variables*, añade `OPENAI_API_KEY` solo en *Production*.
-4. **Volver a desplegar.** En *Deployments*, abre el último de producción y elige *Redeploy*. Sin esto, la clave no se usa.
+**Nunca se ha probado contra OpenAI de verdad:** mira bien el primer lunes. La clave no se escribe en el repositorio ni en un chat.
 
 ## Cómo saber que funciona
 
-- **En unos minutos:** abre *Comunidad* en la web. Si ya no dice que está en pausa y deja proponer, está encendida. Si sigue en pausa, falta uno de los pasos.
+- **Encendido o en pausa:** lo dice *Comunidad* en la web. Está en pausa si falta `OPENAI_API_KEY`, `CRON_SECRET` o la migración. Después de tocar una variable en Vercel hay que volver a desplegar.
+- **La clave:** propón una pregunta. Si la acepta o explica por qué no encaja, OpenAI contesta. Si dice «No hemos podido revisar tu pregunta», mira el saldo y la clave.
 - **El reloj:** pega esto en el editor SQL. Tiene que salir `1`; no enseña el secreto. Con `0`, la web parece encendida pero Supabase no llama al reloj y solo queda el intento diario de Vercel: díselo a un agente.
 
   ```sql
@@ -49,6 +36,8 @@ Para apagarlo, quita `OPENAI_API_KEY` de Vercel y vuelve a desplegar: la comunid
 
 ## Cuánto cuesta
 
+**Sin propuestas no se gasta nada hasta el 27 de marzo, ese día incluido:** los relojes llaman a nuestra web, ven que no hay nada que hacer y no llegan a OpenAI. Desde las 00:01 del 28 se escribe un reto al día, juegue alguien o no.
+
 Es un cálculo, no una factura. Precios de [OpenAI](https://developers.openai.com/api/docs/pricing.md), mirados el 31-12-2026.
 
 | Qué | Cálculo | Al mes |
@@ -61,4 +50,4 @@ Un domingo en que todo falle repite los intentos y puede costar varias veces má
 
 ## Al terminar
 
-Díselo a un agente para que anote la migración y la variable en [servicios](../servicios.md#cambios), marque la migración como aplicada en [base de datos](../base-de-datos.md), cambie las filas de [estado](../estado.md) y borre esta guía.
+Cuando haya salido bien un lunes, pasa lo que siga haciendo falta a [contenido](../modulos/contenido.md) y borra esta guía.

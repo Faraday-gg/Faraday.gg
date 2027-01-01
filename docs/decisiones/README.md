@@ -205,13 +205,13 @@ Este índice se genera con `node scripts/documentos.mjs` a partir de la cabecera
 | [0005](0005-contenido-servido-desde-supabase.md) | El contenido se sirve desde Supabase | vigente | 2026-11-09 |
 | [0008](0008-categorias-y-archivo.md) | Categorías con icono y archivo desde el 9 de agosto de 2026 | vigente en parte · [0013](0013-preguntas-de-cultura-general.md), [0016](0016-menu-y-archivo-en-calendario.md), [0130](0130-reto-diario-boton-principal.md) | 2026-11-10 |
 | [0013](0013-preguntas-de-cultura-general.md) | Preguntas de cultura general, referentes conocidos y foto solo cuando ayuda | vigente en parte · [0046](0046-preguntas-de-latinoamerica.md) | 2026-11-10 |
-| [0017](0017-jornada-diaria-generada-con-openai.md) | La jornada de cada día se genera sola con la API de OpenAI | sin encender · [0046](0046-preguntas-de-latinoamerica.md), [0145](0145-jornadas-a-mano-hasta-marzo.md), [0172](0172-lunes-de-la-comunidad-de-verdad.md) | 2026-11-10 |
+| [0017](0017-jornada-diaria-generada-con-openai.md) | La jornada de cada día se genera sola con la API de OpenAI | vigente en parte · [0046](0046-preguntas-de-latinoamerica.md), [0145](0145-jornadas-a-mano-hasta-marzo.md), [0172](0172-lunes-de-la-comunidad-de-verdad.md) | 2026-11-10 |
 | [0046](0046-preguntas-de-latinoamerica.md) | Preguntas para jugadores de España y de Latinoamérica | vigente | 2026-11-12 |
 | [0052](0052-preguntas-de-la-comunidad.md) | Preguntas de la comunidad y progreso en la cuenta | vigente en parte · [0065](0065-cierre-de-la-economia-en-el-servidor.md), [0145](0145-jornadas-a-mano-hasta-marzo.md), [0153](0153-denunciar-bloquear-y-borrar-la-cuenta.md), [0155](0155-varios-dispositivos-se-suman.md), [0172](0172-lunes-de-la-comunidad-de-verdad.md) | 2026-11-14 |
 | [0088](0088-conservar-referencias-publicadas.md) | Conservar la referencia con la que se juega una pregunta | vigente en parte · [0151](0151-corregir-la-cifra-de-preguntas-jugadas.md) | 2026-11-17 |
 | [0145](0145-jornadas-a-mano-hasta-marzo.md) | Jornadas escritas a mano hasta el 28 de marzo de 2027 | vigente en parte · [0172](0172-lunes-de-la-comunidad-de-verdad.md) | 2026-12-25 |
 | [0151](0151-corregir-la-cifra-de-preguntas-jugadas.md) | Corregir la cifra de una pregunta ya jugada subiendo su revisión | vigente | 2026-12-27 |
-| [0172](0172-lunes-de-la-comunidad-de-verdad.md) | Los lunes son de la comunidad, aunque haya reto escrito a mano | sin encender | 2026-12-31 |
+| [0172](0172-lunes-de-la-comunidad-de-verdad.md) | Los lunes son de la comunidad, aunque haya reto escrito a mano | vigente | 2026-12-31 |
 
 ## Cuentas, seguridad y moderación
 

@@ -46,7 +46,7 @@ Sin las dos de Supabase, la web publicada no puede guardar nada. Si falta otra, 
 | --- | --- | --- | --- |
 | `SUPABASE_URL`, `SUPABASE_SECRET_KEY` | Base de datos | PV | Sí |
 | `CRON_SECRET` | Relojes de Vercel y de Supabase | P | Sí |
-| `OPENAI_API_KEY` | Escribir retos ([0017](decisiones/0017-jornada-diaria-generada-con-openai.md)) y resolver y filtrar las preguntas de la comunidad ([0172](decisiones/0172-lunes-de-la-comunidad-de-verdad.md)). Sin ella, proponer y votar están en pausa | P | Por comprobar |
+| `OPENAI_API_KEY` | Escribir retos ([0017](decisiones/0017-jornada-diaria-generada-con-openai.md)) y resolver y filtrar las preguntas de la comunidad ([0172](decisiones/0172-lunes-de-la-comunidad-de-verdad.md)). Sin ella, proponer y votar están en pausa | P | Sí |
 | `OPENAI_MODEL`, `OPENAI_MODERATION_MODEL` | Cambiar el modelo de cada cosa (por defecto, `gpt-6.2-sol` y `gpt-6.1-terra`). Opcionales | P | No |
 | `PUSH_VAPID_PUBLIC_KEY`, `PUSH_VAPID_SUBJECT` | Avisos en la web ([guía](avisos.md)) | PV | Sí |
 | `PUSH_VAPID_PRIVATE_KEY` | Firmar los avisos de la web | P | Sí |
@@ -77,6 +77,8 @@ Lo que se ha hecho fuera del código, lo más nuevo arriba. Una fila por cambio.
 
 | Fecha | Dónde | Qué | Quién |
 | --- | --- | --- | --- |
+| 2027-01-01 | Supabase | Aplicada `20261231120000_jornadas_de_la_comunidad` | Luis |
+| 2027-01-01 | OpenAI y Vercel | Clave nueva con saldo, puesta como `OPENAI_API_KEY` solo en Production, y `main` desplegada otra vez para que la use | Luis, con Claude Code |
 | 2026-12-30 | Supabase | Aplicadas `20261231110000_denuncias_una_vez`, `20261231100000_compras_de_apple`, `20261230130000_avisos` y `20261126120100_amigos_aspecto`; guardado `cron_secret` en Vault | Luis |
 | 2026-12-30 | Vercel | Añadidas las cuatro variables de los avisos | Luis |
 | 2026-12-29 | Supabase | Aplicadas `20261230100000_moderacion`, `20261230110000_borrar_cuenta` y `20261230120000_guardado_con_version` | Luis |
