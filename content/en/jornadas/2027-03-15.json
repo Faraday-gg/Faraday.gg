@@ -2,23 +2,23 @@
   "id": "2027-03-15",
   "theme": "Toys, salt and giants",
   "questions": {
-    "jornada-2027-03-15-1": {
+    "jornada-2027-03-15-1-v2": {
       "revision": 1,
       "tag": "To infinity",
       "title": "If Pixar had had just one machine to render the images of “Toy Story,” how many years would it have taken?",
       "detail": "We count the machine hours it took to render the final cut in 1995. It works day and night, with no vacation and no stopping to install updates.",
       "unit": "years",
       "math": "800,000 hours ÷ (24 × 365) hours a year = 91.3 years.",
-      "assumptions": "These are the machine hours published by the press at the time, adding up all the computers. We mean a machine like those of 1995: one from today would go much faster.",
+      "assumptions": "These are the machine hours published by the press at the time, adding up all the computers. We mean a machine like those of 1995: one from today would go much faster. Tech Monitor counts 144,000 frames, more than the running time gives; the answer does not depend on that number.",
       "confidence": "Documented figure + calculation",
       "sources": [
         {
           "title": "Wired · The Toy Story Story (1995)",
-          "fact": "The final cut took 800,000 machine hours, with 117 computers."
+          "fact": "The 77-minute film took 800,000 machine hours just to produce the final cut. The images were rendered on 117 Sun SPARC 20 computers."
         },
         {
           "title": "Tech Monitor · Toy Story: Pixar's computer animation (1996)",
-          "fact": "The final cut took 800,000 machine hours, with 117 computers."
+          "fact": "Gives the same 800,000 hours and 117 computers, and counts 144,000 frames in the movie."
         }
       ],
       "reasoning": {

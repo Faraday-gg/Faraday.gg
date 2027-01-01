@@ -3,7 +3,7 @@
   "theme": "A medal, a track, and the Wright brothers",
   "questions": {
     "archivo-2026-09-20-1": {
-      "revision": 1,
+      "revision": 2,
       "tag": "All that glitters",
       "title": "How much is the metal in an Olympic gold medal worth in euros?",
       "detail": "The most coveted metal in sports is mostly silver. Assume a 500 g medal with the required 6 g of gold and the rest pure silver. Use prices from November 9, 2026.",
@@ -28,7 +28,7 @@
       "reasoning": {
         "heading": "Separate the gold from the silver",
         "steps": [
-          "A gold medal weighs about half a kilo, but the gold is just a coating weighing a few grams. Almost all the metal value comes from silver.",
+          "A gold medal weighs about half a kilo, but the gold is just a coating weighing a few grams. Almost all the weight is silver, yet those few grams of gold are worth nearly as much as all of it.",
           "At about €120/g, 6 g of gold is worth about €700. Almost 500 g of silver at €1.5/g adds another €750. That's about €1,450 total.",
           "At November 9, 2026 prices, it comes to €1,475.16. With 92.5% silver, the value drops by about €57. Sentimental value and auction prices are another story."
         ]

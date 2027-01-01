@@ -5,8 +5,8 @@
   "questions": [
     {
       "id": "archivo-2026-09-20-1",
-      "revision": 1,
-      "verifiedAt": "2026-12-27",
+      "revision": 2,
+      "verifiedAt": "2027-01-01",
       "category": "dinero",
       "tag": "Oro con truco",
       "title": "¿Cuántos euros vale en metal una medalla de oro olímpica?",
@@ -37,7 +37,7 @@
       "reasoning": {
         "heading": "Separa el oro de la plata",
         "steps": [
-          "Una medalla de oro pesa como medio kilo, pero el oro es solo una capa de unos gramos. Casi todo el valor en metal es plata.",
+          "Una medalla de oro pesa como medio kilo, pero el oro es solo una capa de unos gramos. Casi todo el peso es plata, pero esos pocos gramos de oro valen casi tanto como toda ella.",
           "Si el oro va a unos 120 €/g, 6 g son unos 700 €. Casi 500 g de plata a 1,5 €/g suman otros 750 €. Total: unos 1.450 €.",
           "Con los precios del 9-11-2026 salen 1.475,16 €. Con plata al 92,5% el valor baja unos 57 €; el valor sentimental y de subasta es otra historia."
         ]

@@ -55,8 +55,8 @@
     },
     {
       "id": "archivo-2026-10-02-2",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2027-01-01",
       "category": "comida",
       "tag": "Crujiente nacional",
       "title": "¿Cuántas baguettes se comen en Francia cada segundo?",
@@ -72,13 +72,18 @@
           "title": "France.fr (web oficial de turismo de Francia) · 5 minutes pour tout savoir sur le pain français",
           "url": "https://www.france.fr/fr/actualite/liste/5-minutes-pour-tout-savoir-sur-le-pain-francais",
           "fact": "Los franceses consumen 6.000 millones de baguettes al año: casi un centenar por habitante, bebés incluidos."
+        },
+        {
+          "title": "Insee · Population au 1er janvier",
+          "url": "https://www.insee.fr/fr/statistiques/5225246",
+          "fact": "Francia tenía 69.082.000 habitantes el 1 de enero de 2026 (dato provisional)."
         }
       ],
       "reasoning": {
         "heading": "Un año tiene unos 30 millones de segundos",
         "steps": [
-          "Francia tiene unos 68 millones de habitantes y la baguette es casi sagrada: pongamos que cada uno se come un centenar al año, dos por semana.",
-          "100 × 60 millones = 6.000 millones al año. Entre 30 millones de segundos salen unas 200 por segundo.",
+          "Francia tiene unos 69 millones de habitantes y la baguette es casi sagrada: pongamos que cada uno se come unas 90 al año, casi dos por semana.",
+          "90 × 69 millones son unos 6.200 millones al año. Entre 30 millones de segundos salen unas 200 por segundo.",
           "Con 6.000 millones y 31.557.600 segundos salen 190 baguettes por segundo: mientras lees esta pregunta, Francia ya se ha zampado un millar."
         ]
       }

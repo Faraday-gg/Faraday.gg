@@ -3,7 +3,7 @@
   "theme": "Bananas, commercials and telescopes",
   "questions": {
     "jornada-2026-12-11-1": {
-      "revision": 2,
+      "revision": 3,
       "tag": "Yellow belt",
       "title": "If you lined up all the bananas grown in a year, how many times would they go around the Earth at the equator?",
       "detail": "The entire world banana harvest for one year, one after another, tip to tip, using medium bananas about 18 cm long. The world's monkeys are following the line with great interest.",
@@ -28,7 +28,7 @@
       "reasoning": {
         "heading": "From the fruit stand to around the world",
         "steps": [
-          "People eat bananas everywhere, at all hours: the yearly harvest is measured in hundreds of millions of metric tons, and each banana weighs almost 200 g with its peel.",
+          "People eat bananas everywhere, at all hours: the yearly harvest tops a hundred million metric tons, and each banana weighs almost 200 g with its peel.",
           "If it's about 100 million metric tons and 200 g per banana, that's half a trillion bananas. At about 20 cm each, 100 million km: thousands of laps of 40,000 km.",
           "With 139.4 million metric tons, 180 g per banana and 18 cm in length, the line is about 139 million km long: 3,479 times around the equator. More than enough to get to the Moon and back about 180 times."
         ]

@@ -45,7 +45,7 @@
       }
     },
     "archivo-2026-10-02-2": {
-      "revision": 1,
+      "revision": 2,
       "tag": "The national crunch",
       "title": "How many baguettes do people eat in France every second?",
       "detail": "Spread a year's worth of baguettes in France evenly across every second, day and night, Sundays included. Crumbs on the floor don't count.",
@@ -57,13 +57,17 @@
         {
           "title": "France.fr (France's official tourism website) · French bread in 5 minutes",
           "fact": "People in France eat 6 billion baguettes a year, nearly a hundred per person, babies included."
+        },
+        {
+          "title": "Insee · Population on January 1",
+          "fact": "France had 69,082,000 residents on January 1, 2026 (provisional figure)."
         }
       ],
       "reasoning": {
         "heading": "A year has about 30 million seconds",
         "steps": [
-          "France has about 68 million people, and the baguette is practically sacred. Say everyone eats a hundred a year, two per week.",
-          "100 × 60 million = 6 billion a year. Divide by 30 million seconds for about 200 per second.",
+          "France has about 69 million people, and the baguette is practically sacred. Say everyone eats about 90 a year, almost two per week.",
+          "90 × 69 million is about 6.2 billion a year. Divide by 30 million seconds for about 200 per second.",
           "With 6 billion and 31,557,600 seconds, that's 190 baguettes per second. By the time you've read this question, France has polished off a thousand."
         ]
       }

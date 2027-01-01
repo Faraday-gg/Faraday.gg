@@ -89,7 +89,7 @@
       }
     },
     "archivo-2026-10-21-3": {
-      "revision": 1,
+      "revision": 2,
       "tag": "Magical library",
       "title": "How many laps around Earth would all the Harry Potter books ever sold make laid end to end?",
       "detail": "Lay the books lengthwise on the ground, allowing 20 cm each. Thick or thin, every volume counts the same.",
@@ -112,7 +112,7 @@
         "steps": [
           "Harry Potter is one of the bestselling series ever. Would the line stretch across Spain or around the planet?",
           "Five 20 cm books make a meter. With 600 million books, that's 120 million meters, or 120,000 km. Earth measures 40,000 km around.",
-          "You get 2.99 laps, almost exactly three. If actual sales already exceed 600 million, the third lap is more than complete."
+          "You get 2.99 laps, almost exactly three. Finishing the third takes about 601.1 million books. With “more than 600 million” sold, it may already be complete."
         ]
       }
     }

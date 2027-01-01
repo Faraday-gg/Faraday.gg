@@ -110,8 +110,8 @@
     },
     {
       "id": "archivo-2026-10-21-3",
-      "revision": 1,
-      "verifiedAt": "2026-11-10",
+      "revision": 2,
+      "verifiedAt": "2027-01-01",
       "category": "cultura",
       "tag": "Biblioteca mágica",
       "title": "¿Cuántas vueltas a la Tierra daría una fila con todos los libros de Harry Potter vendidos?",
@@ -139,7 +139,7 @@
         "steps": [
           "Harry Potter es una de las series más vendidas de la historia. ¿Daría la fila para cruzar España o para rodear el planeta?",
           "Cinco libros de 20 cm hacen un metro; 600 millones de libros son 120 millones de metros, 120.000 km. La Tierra mide 40.000 km de vuelta.",
-          "Salen 2,99 vueltas: casi exactamente tres. Si las ventas reales ya pasan de 600 millones, la tercera vuelta está más que cerrada."
+          "Salen 2,99 vueltas: casi exactamente tres. Para cerrar la tercera harían falta unos 601,1 millones de libros; como se han vendido «más de 600», puede que ya esté cerrada."
         ]
       }
     }

@@ -5,8 +5,8 @@
   "questions": [
     {
       "id": "jornada-2026-12-11-1",
-      "revision": 2,
-      "verifiedAt": "2026-12-27",
+      "revision": 3,
+      "verifiedAt": "2027-01-01",
       "category": "comida",
       "ambito": "mundial",
       "tag": "Cinturón amarillo",
@@ -38,7 +38,7 @@
       "reasoning": {
         "heading": "De la frutería a la vuelta al mundo",
         "steps": [
-          "En el mundo se comen bananas a todas horas y en todas partes: la cosecha anual se mide en cientos de millones de toneladas, y cada banana con su piel pesa casi 200 g.",
+          "En el mundo se comen bananas a todas horas y en todas partes: la cosecha anual pasa de los cien millones de toneladas, y cada banana con su piel pesa casi 200 g.",
           "Si son unos 100 millones de toneladas y 200 g por banana, sale medio billón de bananas. A unos 20 cm cada una, 100 millones de km: miles de vueltas de 40.000 km.",
           "Con 139,4 millones de toneladas, 180 g por banana y 18 cm de largo, la fila mide unos 139 millones de km: 3.479 vueltas al ecuador. Más que suficiente para llegar a la Luna y volver unas 180 veces."
         ]
