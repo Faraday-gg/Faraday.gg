@@ -9,7 +9,7 @@
       "detail": "A quick siesta, the kind that leaves no pillow marks. Add up everyone's minutes and convert them to 365.25-day years.",
       "unit": "years",
       "math": "Spain had 49,935,642 residents on October 1, 2026. Take 20% for about 9.99 million people. × 20 min ≈ 199.7 million minutes. ÷ 60 ÷ 24 ÷ 365.25 ≈ 380 years.",
-      "assumptions": "The 20% and 20 minutes are assumptions for this question. Actual sleep habits may differ. The population figure is provisional.",
+      "assumptions": "The 20% and 20 minutes are assumptions for this question. Actual sleep habits may differ. The population figure is provisional. We count everyone living in Spain, whatever their nationality.",
       "confidence": "Official figure + model",
       "sources": [
         {

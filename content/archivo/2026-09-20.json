@@ -12,10 +12,10 @@
       "title": "¿Cuántos euros vale en metal una medalla de oro olímpica?",
       "detail": "El metal más deseado del deporte es, sobre todo, plata. Supón una medalla de 500 g con los 6 g de oro reglamentarios y el resto plata pura, a precios del 9 de noviembre de 2026.",
       "unit": "euros",
-      "answer": 1475.1622327360083,
-      "math": "El 9 de noviembre de 2026 el oro cotizaba a 4.143,30 $/onza y la plata a 53,64 $/onza; con 1,1193 $/€ y 31,1035 g por onza: 119,01 €/g de oro y 1,54 €/g de plata. 6 × 119,01 + 494 × 1,54 = 714,07 + 761,09 = 1.475,16 €.",
-      "referenceExpression": "6 × 4143,30 ÷ 1,1193 ÷ 31,1034768 + 494 × 53,637 ÷ 1,1193 ÷ 31,1034768",
-      "assumptions": "Medalla de 500 g (la de oro de París 2024 pesaba 529 g) y plata al 100%, aunque la de París llevaba un 92,5%. Precios del 9 de noviembre de 2026 a las 23:29 UTC; el cierre de ese día fue casi igual, con menos de un 0,4% de diferencia. Los precios de los metales cambian cada día.",
+      "answer": 1471.917074769488,
+      "math": "El 9 de noviembre de 2026 el oro cerró a 4.140,69 $/onza y la plata a 53,44 $/onza; con 1,1193 $/€ y 31,1034768 g por onza: unos 118,937 €/g de oro y 1,53501 €/g de plata. 6 × 118,937 + 494 × 1,53501 ≈ 713,622 + 758,295 ≈ 1.471,92 €.",
+      "referenceExpression": "6 × 4140,69 ÷ 1,1193 ÷ 31,1034768 + 494 × 53,44 ÷ 1,1193 ÷ 31,1034768",
+      "assumptions": "Medalla de 500 g (la de oro de París 2024 pesaba 529 g) y plata al 100%, aunque la de París llevaba un 92,5%. Precios de cierre del 9 de noviembre de 2026; los precios por gramo se muestran redondeados. Los precios de los metales cambian cada día.",
       "confidence": "Dato documentado + modelo",
       "sources": [
         {
@@ -39,19 +39,19 @@
         "steps": [
           "Una medalla de oro pesa como medio kilo, pero el oro es solo una capa de unos gramos. Casi todo el peso es plata, pero esos pocos gramos de oro valen casi tanto como toda ella.",
           "Si el oro va a unos 120 €/g, 6 g son unos 700 €. Casi 500 g de plata a 1,5 €/g suman otros 750 €. Total: unos 1.450 €.",
-          "Con los precios del 9-11-2026 salen 1.475,16 €. Con plata al 92,5% el valor baja unos 57 €; el valor sentimental y de subasta es otra historia."
+          "Con los precios de cierre del 9-11-2026 salen 1.471,92 €. Con plata al 92,5% el valor baja unos 57 €; el valor sentimental y de subasta es otra historia."
         ]
       },
       "calc": {
         "intro": "Se valora cada metal por separado y se suma.",
         "rows": [
           {
-            "label": "Oro: 6 g a 119,01 €/g",
-            "value": "714,07 €"
+            "label": "Oro: 6 g a 118,937 €/g",
+            "value": "713,622 €"
           },
           {
-            "label": "Plata: 494 g a 1,54 €/g",
-            "value": "+ 761,09 €"
+            "label": "Plata: 494 g a 1,53501 €/g",
+            "value": "+ 758,295 €"
           }
         ],
         "result": "Euros en metal"

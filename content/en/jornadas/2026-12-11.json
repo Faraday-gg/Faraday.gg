@@ -8,13 +8,13 @@
       "title": "If you lined up all the bananas grown in a year, how many times would they go around the Earth at the equator?",
       "detail": "The entire world banana harvest for one year, one after another, tip to tip, using medium bananas about 18 cm long. The world's monkeys are following the line with great interest.",
       "unit": "laps",
-      "math": "In 2024, 139.4 million metric tons of bananas were grown. At 180 g per banana, peel included, that's about 775 billion bananas. At 18 cm each they add up to about 139 million km, which divided by the 40,075 km of the equator gives about 3,479 laps.",
-      "assumptions": "2024 harvest, the latest the FAO had published as of December 2026. We only count dessert bananas, not cooking plantains. The harvest is weighed with the peel on, so we assume 180 g per banana: the 118 g in the USDA table is just the part you eat. A medium banana is 18 to 20 cm long; we use 18 cm from tip to tip.",
+      "math": "In 2025, 138.1 million metric tons of bananas were grown. At 180 g per banana, peel included, that's about 767 billion bananas. At 18 cm each they add up to about 138 million km, which divided by the 40,075 km of the equator gives about 3,447 laps.",
+      "assumptions": "2025 harvest, the latest the FAO has published (December 31, 2026). We only count dessert bananas, not cooking plantains. The harvest is weighed with the peel on, so we assume 180 g per banana: the 118 g in the USDA table is just the part you eat. A medium banana is 18 to 20 cm long; we use 18 cm from tip to tip.",
       "confidence": "Documented figure + calculation",
       "sources": [
         {
-          "title": "FAO, in Our World in Data · Banana production",
-          "fact": "World banana production was 139,413,680 metric tons in 2024."
+          "title": "FAOSTAT · Crops and livestock products (updated December 31, 2026)",
+          "fact": "World banana production was 138,146,559.58 metric tons in 2025."
         },
         {
           "title": "NutritionValue.org · Bananas, raw (USDA data)",
@@ -30,15 +30,15 @@
         "steps": [
           "People eat bananas everywhere, at all hours: the yearly harvest tops a hundred million metric tons, and each banana weighs almost 200 g with its peel.",
           "If it's about 100 million metric tons and 200 g per banana, that's half a trillion bananas. At about 20 cm each, 100 million km: thousands of laps of 40,000 km.",
-          "With 139.4 million metric tons, 180 g per banana and 18 cm in length, the line is about 139 million km long: 3,479 times around the equator. More than enough to get to the Moon and back about 180 times."
+          "With 138.1 million metric tons, 180 g per banana and 18 cm in length, the line is about 138 million km long: 3,447 times around the equator. More than enough to get to the Moon and back about 180 times."
         ]
       },
       "calc": {
         "intro": "First we count the bananas, then we line them up.",
         "rows": [
           {
-            "label": "World harvest (2024)",
-            "value": "139,413,680 t"
+            "label": "World harvest (2025)",
+            "value": "138,146,559.58 t"
           },
           {
             "label": "Kilos per metric ton",

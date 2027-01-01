@@ -15,7 +15,7 @@
       "answer": 379.7676020990189,
       "math": "España tenía 49.935.642 habitantes el 1 de octubre de 2026. El 20 % son unos 9,99 millones de personas. × 20 min ≈ 199,7 millones de minutos. ÷ 60 ÷ 24 ÷ 365,25 ≈ 380 años.",
       "referenceExpression": "49935642 × 0,2 × 20 ÷ 60 ÷ 24 ÷ 365,25",
-      "assumptions": "El 20 % y los 20 minutos son condiciones de la pregunta, no una estadística de hábitos de sueño. La población es provisional.",
+      "assumptions": "El 20 % y los 20 minutos son condiciones de la pregunta, no una estadística de hábitos de sueño. La población es provisional. Contamos a todas las personas que viven en España, sea cual sea su nacionalidad.",
       "confidence": "Dato oficial + modelo",
       "sources": [
         {

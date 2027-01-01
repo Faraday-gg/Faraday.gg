@@ -51,7 +51,7 @@
       "detail": "Spread a year's worth of baguettes in France evenly across every second, day and night, Sundays included. Crumbs on the floor don't count.",
       "unit": "baguettes/s",
       "math": "France eats about 6 billion baguettes a year. A year has 365.25 × 86,400 = 31,557,600 seconds. 6,000,000,000 ÷ 31,557,600 ≈ 190 baguettes per second.",
-      "assumptions": "Spread consumption evenly across the year, though most baguettes get eaten at breakfast and lunch. The 6 billion figure is a round number.",
+      "assumptions": "Spread consumption evenly across the year, though most baguettes get eaten at breakfast and lunch. The 6 billion figure is a round estimate from France.fr and the bakers' confederation. Others go as high as 10 billion, or about 320 per second.",
       "confidence": "Documented figure + model",
       "sources": [
         {
@@ -61,6 +61,14 @@
         {
           "title": "Insee · Population on January 1",
           "fact": "France had 69,082,000 residents on January 1, 2026 (provisional figure)."
+        },
+        {
+          "title": "CNBPF · Fête du Pain 2025 press kit",
+          "fact": "France sells 6 billion baguettes a year."
+        },
+        {
+          "title": "ADEME · Recipes and tips to cut food waste (2024)",
+          "fact": "Another estimate: 320 baguettes produced and eaten per second in France, or 10 billion a year."
         }
       ],
       "reasoning": {
