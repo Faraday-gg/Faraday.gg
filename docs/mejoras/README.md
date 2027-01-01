@@ -139,7 +139,7 @@ Guías que aún hacen falta: [vigilar los lunes de la comunidad y los retos de O
 | Correos para entrar con código | La plantilla está en el panel de Supabase y solo en español |
 | Buscadores | El inglés no tiene dirección propia ni `hreflang`: Google solo ve la web en español |
 | Página que no existe | En la web contesta Vercel y no se ha mirado en qué idioma sale |
-| Ocho frases legales en inglés | Son decisiones legales, no de traducción: «fingerprint» (la huella del correo), «legal guarantee of conformity», «from the day you subscribe», «of legal age», «Spanish version prevails», «Complaints», «Tax ID (NIF)» y «willful misconduct or gross negligence» (`dist/legal/en/`, `idiomas/en/srv-correo.json`) |
+| Las páginas legales en inglés no las ha visto un abogado | Los términos están elegidos y explicados en el [glosario](../modulos/idiomas-glosario.md#las-páginas-legales-y-el-correo-de-plus). Vale la versión española |
 | Respuestas que escribiría un estadounidense | Faltan en Ascensión, también en español: Santa Claus, Tooth Fairy, Saturday Night Live, Arrested Development, baseball player, St. Paul, Brooklyn (`content/ascension.json`) |
 | Fallos del banco de Ascensión vistos al traducir | Epi y Blas tienen cruzados los alias «Beto» y «Enrique»; «Dos sabuesos: Música maestro» no parece un título real; la serie de Buzz Lightyear y los sobrinos de Donald salen dos veces; Tuyuyú y Jabirú son la misma ave |
 | Nombres españoles que en inglés son otra respuesta | Jugando en inglés gana lo inglés, también el plural que deduce el juego: «natillas» cuenta como Natilla colombiana y no como Natillas. Son 21 nombres y habría que mirarlos uno a uno (`lib/ascension.mjs`, `lib/ascension-ingles.mjs`) |

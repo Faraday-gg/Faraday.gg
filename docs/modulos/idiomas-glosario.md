@@ -159,6 +159,21 @@ El orden es color, marca y prenda («Navy Por Poco tee»). Las marcas de la casa
 
 Los nombres de las medallas y de las insignias están en `idiomas/en/medals.json`.
 
+### Las páginas legales y el correo de Plus
+
+Los eligió Claude el 1-1-2027 por encargo de Luis, pegados al texto español, que es el que vale. No los ha visto un abogado.
+
+| Español | Inglés | Por qué |
+| --- | --- | --- |
+| reclamaciones | complaints | Es el término de las normas de consumo de la UE en inglés |
+| mayor de edad | of legal age | Sin cifra, como el español: depende de la ley de cada uno |
+| dolo o culpa grave | willful misconduct or gross negligence | El equivalente habitual en contratos |
+| garantía legal de conformidad | legal guarantee of conformity | Así la llama la UE en inglés |
+| desde que contratas | from the day you subscribe | |
+| NIF | Tax ID (NIF) | Se explica y se deja la sigla, que es la que sale en una factura |
+| huella del correo · huella del dispositivo | one-way hash · device fingerprint | *Fingerprint* a secas se lee como huella dactilar |
+| usa {domicilio} | send a letter to {address} | |
+
 ## Términos que se repiten en las preguntas
 
 | Español | Inglés |
