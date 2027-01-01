@@ -188,7 +188,8 @@ export function analizarJs(código,archivo=''){
     if(!(lista[abre-1]?.k==='id'&&!esPalabra(quién)||quién==='import'||[')',']','?.'].includes(quién)))return ['if','while','for','switch'].includes(quién)?'duda':sitio(abre);
     let n=0;for(let k=abre+1;k<i;k=fin(k)+1)if(v(k)===',')n++;
     let objeto=abre-2;if(v(objeto)==='.'||v(objeto)==='?.')objeto=v(objeto-1);else objeto='';
-    if(RECONOCEN[archivo]===quién)return 'no';
+    // Solo «const … = lista('una|otra')», no un método de pantalla llamado lista ni sus otros argumentos.
+    if(RECONOCEN[archivo]===quién&&v(abre-2)==='='&&v(abre-4)==='const'&&i===abre+1&&!lista[i].huecos?.length&&crudoDe(i).includes('|'))return 'no';
     if(objeto==='console'||objeto==='classList'||LLAMADA_NO.has(quién))return 'no';
     if(/^replace(All)?$/.test(quién))return n?'duda':'no';
     if(quién==='setAttribute')return !n?'no':lista[abre+1].k==='texto'?LEGIBLES.has(lista[abre+1].v)?'sí':'no':'duda';

@@ -115,6 +115,7 @@ Mismo nombre de archivo que el día en español. Solo lleva lo que se lee; nunca
 - Qué opciones hay y cómo se convierte lo decide siempre la española ([elegir la unidad](../decisiones/0173-elegir-la-unidad-al-responder.md)). La inglesa solo da nombres: otra conversión sería una respuesta mal puntuada.
 - Los nombres de las medidas y las escalas están en `idiomas/en/medidas.json`. Lo que se cuenta sale de `unit`, sin su escala ni su ritmo: por eso se escribe `million …`, `billion …`, `…/s` o `… per minute`.
 - En qué unidad se respondió se guarda por identificador, y la cifra a medias, a la española: cambiar de idioma no las cambia.
+- En iPhone, el calendario inglés guardado antes del selector no trae la unidad original. La app solo reutiliza copias inglesas con `conUnidadesOriginales`, también al recuperar días que el servidor no ha podido leer. Hasta recibir una copia nueva usa el calendario en español que viaja en la app, si lo hay.
 - Sin `unitEs` (las preguntas de la comunidad) manda `unit`: «thousand toallas».
 - Las listas que pasan por `lista(…)` en `dist/medidas.js` reconocen unidades españolas y no se traducen: `comprobar` se las salta (`RECONOCEN`).
 

@@ -97,8 +97,12 @@ try{
     for(const [i,q] of inglesa.questions.entries()){const es=real.questions[i];assert.deepEqual([q.id,q.answer,q.revision,q.category,q.image?.src,q.sources.map(una=>una.url)],[es.id,es.answer,es.revision,es.category,es.image?.src,es.sources.map(una=>una.url)]);assert.deepEqual([q.unit,q.unitEs],[traducido.questions[q.id].unit,es.unit],'Con la unidad española se convierte la respuesta')}
   }
   const deGuion=texto=>new Function('window',texto+';return window.DAILY_CALENDAR')({}),hoy=datos=>datos.days.find(uno=>uno.id===real.id).questions.map(q=>q.title);
-  for(const [ruta,cookie,debe] of [['/daily-content.js',EN,titles],['/daily-content.js?idioma=en','',titles],['/daily-content.js','',títulos],['/daily-content.js?idioma=es',EN,títulos]])assert.deepEqual(hoy(deGuion(await trae(ruta,cookie))),debe);
-  const calendario=await trae('/api/calendar',EN);assert.deepEqual(hoy(calendario),titles);
+  const unidadesOriginales=lista=>{for(const q of lista)assert.equal(q.unitEs,real.questions.find(una=>una.id===q.id).unit,q.id)};
+  for(const [ruta,cookie,debe] of [['/daily-content.js',EN,titles],['/daily-content.js?idioma=en','',titles],['/daily-content.js','',títulos],['/daily-content.js?idioma=es',EN,títulos]]){
+    const datos=deGuion(await trae(ruta,cookie));assert.deepEqual(hoy(datos),debe);
+    if(debe===titles)unidadesOriginales(datos.days.find(d=>d.id===real.id).questions);
+  }
+  const calendario=await trae('/api/calendar',EN);assert.deepEqual(hoy(calendario),titles);unidadesOriginales(calendario.days.find(d=>d.id===real.id).questions);
   assert(calendario.archive.length>0&&calendario.archive.every(uno=>/day$/.test(uno.name)));
   const cabecera=await api.handle(new Request(SITE+'/api/day',{headers:{'X-Faraday-Idioma':'es',cookie:EN}}));
   assert.deepEqual((await cabecera.json()).questions.map(q=>q.title),títulos,'La cabecera de la pestaña prevalece sobre la cookie compartida');
@@ -132,7 +136,7 @@ try{
   // ---------- El reto extra se guarda en español ----------
   {
     const guardado=fileContinuations(),extra=createContinuations({store:guardado,now:()=>ahora,planOf:async()=>({plus:true}),questions:()=>real.questions});
-    const jugada=await en(()=>extra.handle('ana',{action:'reto-extra',mode:'daily'},true));assert.deepEqual(jugada.questions.map(q=>q.title).sort(),[...titles].sort());assert.deepEqual(jugada.questions.map(q=>q.unitEs).sort(),real.questions.map(q=>q.unit).sort());
+    const jugada=await en(()=>extra.handle('ana',{action:'reto-extra',mode:'daily'},true));assert.deepEqual(jugada.questions.map(q=>q.title).sort(),[...titles].sort());unidadesOriginales(jugada.questions);
     const [fila]=await guardado.list('publico',jugada.date,'ana','daily:');assert.deepEqual(fila.state.questions.map(q=>q.title).sort(),[...títulos].sort());
     assert.deepEqual((await en(()=>extra.handle('ana',{action:'responder-extra',id:jugada.id,index:0,guess:5},true))).questions,jugada.questions);
     assert.deepEqual((await extra.handle('ana',{action:'reto-extra',mode:'daily',id:jugada.id},true)).questions.map(q=>q.title).sort(),[...títulos].sort());

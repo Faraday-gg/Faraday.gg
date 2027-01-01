@@ -116,7 +116,7 @@
   "Seguir jugando": "Keep playing",
   "Elegir día": "Pick a day",
   "Escribe un número mayor que cero.": "Enter a number greater than zero.",
-  "Escribe una cifra mayor: esa no pasa de cero {0}.": "Enter a larger number: that one isn't above zero {0}.",
+  "Escribe una cifra mayor: esa no pasa de cero {0}.": "Enter a larger number. Your answer must be above 0 {0}.",
   "Pista desbloqueada: −{0} ≈": "Hint unlocked: −{0} ≈",
   "Pista desbloqueada": "Hint unlocked",
   "El bloc durará solo hasta que cierres.": "Your Scratchpad clears when you close the page.",

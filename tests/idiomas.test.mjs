@@ -107,6 +107,9 @@ assert.equal(comoInner('<path d="M0" hidden/><a href=x>R&D</a>'),'<path d="M0" h
 
 // ---------- Textos sin marcar ----------
 const sueltos=código=>analizarJs(código).sueltos.map(uno=>uno.texto);
+const enMedidas=código=>analizarJs(código,'dist/medidas.js').sueltos.map(uno=>uno.texto);
+assert.deepEqual(enMedidas("const FIJAS=lista('veces|veces más granos');"),[]);
+assert.deepEqual(enMedidas("panel.lista('Elige una unidad'); const título=lista('Tu respuesta');"),['Elige una unidad','Tu respuesta']);
 for(const [código,...debe] of [
   ["toast('Premio recogido.')",'Premio recogido.'],["x='Cofre'",'Cofre'],["x=a?' hoy':''",'hoy'],["f(n,'premio','premios')",'premio','premios'],
   ['x.innerHTML=`<b class="${a?"uno":"dos"}" title="Abrir ${n}">${n===1?"queda":"quedan"} ${n}</b>`','Abrir …','queda','quedan'],

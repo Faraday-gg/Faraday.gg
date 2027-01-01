@@ -54,6 +54,11 @@
   // 2 · Red. Todas las peticiones del juego son fetch('/api/…'): se cambia ese único punto. Van por URLSession, que
   // guarda las cookies HttpOnly y no manda Origin (lib/api.mjs rechaza los orígenes ajenos). El resto, como siempre.
   const deLaWeb=window.fetch.bind(window),CALENDARIO='faraday:app:calendario'+(alEmpezar==='es'?'':':'+alEmpezar); // Uno por idioma: trae los textos de las preguntas.
+  // Antes del selector se guardaba «meters» sin «metros». Con esa copia un borrador en pies se enviaría como metros.
+  function calendarioGuardado(){
+    let datos;try{datos=JSON.parse(localStorage.getItem(CALENDARIO))}catch{return null}
+    return alEmpezar==='es'||datos?.conUnidadesOriginales?datos:null;
+  }
   const TRADUCE=new Set(['/api/auth/estado','/api/calendar']),SOBRAN=/^(set-cookie|content-length|content-encoding|transfer-encoding|connection)$/i;
   function rutaApi(recurso){
     let url;try{url=new URL(recurso,location.href)}catch{return null}
@@ -65,8 +70,8 @@
     if(ruta==='/api/calendar'&&datos?.days?.length){
       // Un día que el servidor no ha podido leer no viene, y no borra el que ya estaba guardado en el teléfono.
       try{
-        const antes=JSON.parse(localStorage.getItem(CALENDARIO)||'null')?.days||[],vienen=new Set(datos.days.map(d=>d.id)),desde=datos.days[0].id;
-        localStorage.setItem(CALENDARIO,JSON.stringify({...datos,days:[...datos.days,...antes.filter(d=>d.id>=desde&&!vienen.has(d.id))].sort((a,b)=>a.id<b.id?-1:1)}));
+        const antes=calendarioGuardado()?.days||[],vienen=new Set(datos.days.map(d=>d.id)),desde=datos.days[0].id;
+        localStorage.setItem(CALENDARIO,JSON.stringify({...datos,...(alEmpezar==='en'?{conUnidadesOriginales:true}:{}),days:[...datos.days,...antes.filter(d=>d.id>=desde&&!vienen.has(d.id))].sort((a,b)=>a.id<b.id?-1:1)}));
       }catch{}
       if(window.DAILY_CALENDAR)window.DAILY_CALENDAR.archive=datos.archive; // archive.js lo lee de ahí y la web no lo renueva.
       if(enEspañol)alInglés(datos.days,datos.unread);
@@ -138,7 +143,7 @@
 
   // 3 · Calendario. daily-content.js llama aquí con el que se empaquetó; vale el último recibido y se renueva al cargar.
   window.FaradayCalendario=empaquetado=>{
-    let datos=null;try{datos=JSON.parse(localStorage.getItem(CALENDARIO)||'null')}catch{}
+    let datos=calendarioGuardado();
     const vale=datos?.days?.length&&(!(empaquetado?.date>datos.date)||alEmpezar!=='es'&&datos.days.some(día=>día.id===díaDe()));
     if(!vale){datos=empaquetado;enEspañol=alEmpezar!=='es'}
     return datos&&{...datos,date:díaDe()};

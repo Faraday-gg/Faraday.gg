@@ -308,6 +308,12 @@ try{
     await sinPreferencia.página.fetch('/api/calendar');
     assert.deepEqual([sinPreferencia.pedido[0].headers['x-faraday-idioma'],dichos.at(-1)],['en','en'],'Si queda solo la cookie, el adelanto y Swift coinciden con i18n.js');
     assert.ok(sinPreferencia.almacén['faraday:app:calendario:en']);assert.equal(sinPreferencia.almacén['faraday:app:calendario'],undefined);
+    // La caché inglesa anterior al selector no conoce la unidad original. No debe usarse al arrancar ni recuperarse si falla la lectura de un día.
+    const viejo={date:hoy,days:[{id:hoy,questions:[{id:'p',unit:'meters'}]}]},reserva={date:hoy,days:[{id:hoy,questions:[{id:'p',unit:'metros'}]}]};
+    const antigua=abrir({almacén:{'faraday-idioma':'en','faraday:app:calendario:en':JSON.stringify(viejo)},responder:()=>({status:200,data:{date:hoy,days:[{id:'2026-01-01'}],unread:[hoy]}})});
+    assert.deepEqual(días(antigua.página)(reserva),reserva);
+    await antigua.página.fetch('/api/calendar');
+    assert.deepEqual(JSON.parse(antigua.almacén['faraday:app:calendario:en']).days,[{id:'2026-01-01'}]);
     // Con el calendario que viaja, que está en español, los textos se cambian al llegar los ingleses.
     const suya=abrir({almacén:{'faraday-idioma':'en'},responder:()=>({status:200,data:hoyEn})}),viaja={date:hoy,days:[{id:hoy,title:'Hoy',questions:[{id:'p',text:'¿Cuántos?'}]}]};
     suya.página.DAILY_CALENDAR=suya.página.FaradayCalendario(viaja);const pregunta=viaja.days[0].questions[0];await (await suya.página.fetch('/api/calendar')).json();

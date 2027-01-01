@@ -231,7 +231,7 @@
   "No se ha podido empezar el duelo.": "Couldn't start the duel.",
   "Esta invitación ya no vale.": "This invite is no longer valid.",
   "Escribe un número mayor que cero.": "Enter a number greater than zero.",
-  "Escribe una cifra mayor: esa no pasa de cero {0}.": "Enter a larger number: that one isn't above zero {0}.",
+  "Escribe una cifra mayor: esa no pasa de cero {0}.": "Enter a larger number. Your answer must be above 0 {0}.",
   "¡Primero! A los demás les quedan <b>{0} s</b>": "First! Everyone else has <b>{0} s</b> left",
   "¡Primero! A <b>{0}</b> le quedan <b>{1} s</b>": "First! <b>{0}</b> has <b>{1} s</b> left",
   "No se ha podido enviar. Inténtalo otra vez.": "Couldn't send your answer. Try again.",
